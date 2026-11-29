@@ -1927,7 +1927,7 @@
   {
     "key": "office.marketplace",
     "where": "Office — Marketplace button + panel title (2026-09-28: inventory + Supplies shop together)",
-    "english": "Marketplace",
+    "english": "Market",
     "placeholders": null,
     "notes": null
   },
@@ -2158,7 +2158,7 @@
   {
     "key": "office.reputation_and_results",
     "where": "Office — menu button",
-    "english": "Reputation and Results",
+    "english": "Reputation",
     "placeholders": null,
     "notes": "The Office button that opens a menu holding Important Stakeholders and Your Record. Also that menu's heading."
   },
@@ -7555,7 +7555,7 @@
   {
     "key": "assign.items_none",
     "where": "Staff Assignments, no staff items held",
-    "english": "You hold no coffee or tea. They are sold in the Marketplace.",
+    "english": "You hold no coffee or tea. They are sold in the Market.",
     "placeholders": null,
     "notes": "2026-11-16 staff assignments (Cameron). Claude's draft."
   },
@@ -8101,7 +8101,7 @@
   {
     "key": "draft.cost_over_limit",
     "where": "Draft a Bill, the cost is above the Funds limit",
-    "english": "Drafting costs {funds}円, more than your Funds limit of {limit}円, so you cannot afford it yet. Buy the {petition} in the Marketplace to raise the limit.",
+    "english": "Drafting costs {funds}円, more than your Funds limit of {limit}円, so you cannot afford it yet. Buy the {petition} in the Market to raise the limit.",
     "placeholders": "funds, limit, petition",
     "notes": "2026-11-17 panel P4 (Claude's draft)"
   },
