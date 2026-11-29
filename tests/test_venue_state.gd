@@ -165,16 +165,17 @@ func test_every_suit_chip_reads_at_4_5_to_1_against_its_white_name() -> void:
 		assert_gte(PartyDisplay.contrast(Color.WHITE, color), 4.5, "%s chip contrast" % suit)
 
 
-const SUIT_PHRASES := {"Earnest": "earnest rhetoric", "Emotional": "emotive rhetoric", "Appeal": "appealing rhetoric",
+func _suit_phrases() -> Dictionary:
+	return {"Earnest": "earnest rhetoric", "Emotional": "emotive rhetoric", "Appeal": "appealing rhetoric",
 	"Data Driven": Text.say("tips.rhetoric_data_driven"), "Divisive": "divisive rhetoric", "Duplicitous": "double-speak"}
 
 
 func test_each_suit_has_its_own_phrase_with_the_agreed_wording() -> void:
-	assert_eq(DataDB.suits.size(), SUIT_PHRASES.size())
+	assert_eq(DataDB.suits.size(), _suit_phrases().size())
 	var seen := {}
 	for suit: Dictionary in DataDB.suits:
 		var phrase := VenueViews.rhetoric_phrase(str(suit["element"]))
-		assert_eq(phrase, SUIT_PHRASES[str(suit["element"])], "%s" % suit["element"])
+		assert_eq(phrase, _suit_phrases()[str(suit["element"])], "%s" % suit["element"])
 		seen[phrase] = true
 	assert_eq(seen.size(), DataDB.suits.size(), "each suit has its own phrase")
 
@@ -187,7 +188,7 @@ func test_no_text_row_builds_rhetoric_of_a_suit_or_prints_a_bare_suit_name_in_a_
 	for key: String in ["venue.tip_responds", "venue.tip_responds_stage", "tips.briefing_responds", "tips.briefing_if_seated"]:
 		var sentence := Text.say(key, {"target": "X", "name": "X", "rhetoric": "PHRASE"})
 		assert_true(sentence.contains("PHRASE"), "%s takes the suit phrase" % key)
-		for suit: String in SUIT_PHRASES:
+		for suit: String in _suit_phrases():
 			assert_false(sentence.contains(suit), "%s does not print the bare suit name %s" % [key, suit])
 
 
