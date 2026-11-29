@@ -7,7 +7,8 @@ extends RefCounted
 ##   party_id, booster_id, directive_cue, range ("40-100": the organization's standing must be inside it for the row to apply),
 ##   target_change (+10: raise it by at least 10; -15: lower it by at least 15), reward and penalty (target/delta lists).
 ##
-## A Directive is a plain Dictionary kept in the run: { week, party_id, booster_id, start, target, cue, reward, penalty, seen }.
+## A Directive is a plain Dictionary kept in the run: { week, party_id, booster_id, start, target, cue, reward, penalty, cue_seen, seen }.
+## It reaches the player in two steps: the whip's picture and cue (cue_seen), then the information card (seen).
 ## Pure and UI-free (CLAUDE.md section 12): standing comes in as a Dictionary, and the random roll comes in as a number from 0 to 1.
 
 
@@ -50,7 +51,7 @@ static func make(row: Dictionary, week: int, start: int) -> Dictionary:
 		"week": week, "party_id": str(row.get("party_id", "")), "booster_id": str(row.get("booster_id", "")),
 		"start": start, "target": int(row.get("target_change", 0)), "cue": str(row.get("directive_cue", "")),
 		"reward": (row.get("reward", []) as Array).duplicate(true), "penalty": (row.get("penalty", []) as Array).duplicate(true),
-		"seen": false,
+		"cue_seen": false, "seen": false,
 	}
 
 

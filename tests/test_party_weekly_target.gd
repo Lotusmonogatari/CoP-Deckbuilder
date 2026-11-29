@@ -100,6 +100,20 @@ func test_a_week_with_a_matching_row_gets_a_directive_with_the_starting_standing
 	assert_false(GameState.weekly_directive_unseen())
 
 
+func test_a_directive_reaches_the_player_in_two_steps_cue_then_information() -> void:
+	DataDB.party_weekly_targets = [_row("BO10", 0, 100, 10)]
+	GameState.booster_standing["BO10"] = 40
+	GameState.ensure_weekly_directive()
+	assert_true(GameState.weekly_directive_cue_unseen(), "first the whip's cue")
+	assert_true(GameState.weekly_directive_unseen())
+	GameState.mark_weekly_directive_cue_seen()
+	assert_false(GameState.weekly_directive_cue_unseen(), "the cue is read")
+	assert_true(GameState.weekly_directive_unseen(), "the information card is still to come")
+	GameState.mark_weekly_directive_seen()
+	assert_false(GameState.weekly_directive_unseen())
+	assert_eq(str(GameState.weekly_directive_view()["whip_id"]), str(DataDB.get_party_by_id(GameState._player_party_id())["chief_whip_opp_id"]), "the whip is the party's Chief Whip")
+
+
 func test_a_week_with_no_matching_row_has_no_directive_and_is_not_rolled_again() -> void:
 	DataDB.party_weekly_targets = [_row("BO10", 90, 100, 5)]
 	GameState.booster_standing["BO10"] = 20

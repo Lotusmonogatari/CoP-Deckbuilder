@@ -5667,6 +5667,16 @@ func mark_weekly_directive_seen() -> void:
 		weekly_directive["seen"] = true
 
 
+## True while the whip has not yet said the cue (step one: the whip's picture and the cue card; step two is the information card).
+func weekly_directive_cue_unseen() -> bool:
+	return weekly_directive_unseen() and not bool(weekly_directive.get("cue_seen", false))
+
+
+func mark_weekly_directive_cue_seen() -> void:
+	if weekly_directive_active():
+		weekly_directive["cue_seen"] = true
+
+
 ## What the screens show of this week's Directive, or {} when there is none: { whip, whip_title, cue, booster, target, moved, on_track,
 ## reward, penalty } (reward and penalty are the target/delta lists, for the screen to word).
 func weekly_directive_view() -> Dictionary:
@@ -5679,7 +5689,7 @@ func weekly_directive_view() -> Dictionary:
 	var booster_name := str(DataDB.get_booster(booster_id).get("name_en", booster_id))
 	var now := int(booster_standing.get(booster_id, 0))
 	return {
-		"whip": str(whip.get("name", "")), "whip_title": str(whip.get("title", "")),
+		"whip": str(whip.get("name", "")), "whip_title": str(whip.get("title", "")), "whip_id": str(party.get("chief_whip_opp_id", "")),
 		"cue": PartyWeeklyTarget.cue_text(weekly_directive, booster_name, str(leader.get("name", ""))),
 		"booster": booster_name, "booster_id": booster_id, "target": int(weekly_directive["target"]),
 		"moved": PartyWeeklyTarget.moved(weekly_directive, now), "on_track": PartyWeeklyTarget.is_met(weekly_directive, now),

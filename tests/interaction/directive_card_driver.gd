@@ -27,13 +27,24 @@ func _run() -> void:
 	await _open_office()
 	var office := get_tree().current_scene
 	var panel := office.get_node("DirectivePanel") as Overlay
+	# Step one: the whip's picture and the cue.
 	var shown := _texts(panel)
-	_expect(panel.visible, "the Directive card is up when the Office opens")
-	_expect(shown.contains("The Whip's Directive"), "it has its title")
-	_expect(shown.contains("Nobuko Ezaki"), "it says who asks")
+	_expect(panel.visible, "the whip's cue card is up when the Office opens")
+	_expect(panel.find_child("WhipPicture", true, false) != null, "it shows the whip's picture")
+	_expect(shown.contains("Nobuko Ezaki"), "it says who is speaking")
 	_expect(shown.contains("working well with the Agricultural Cooperatives"), "it carries the cue with the organization's name")
+	_expect(not shown.contains("Raise your standing"), "the information waits for the next card")
+	_expect(GameState.weekly_directive_unseen() and GameState.weekly_directive_cue_unseen(), "the cue has not been read yet")
+	await _click(_button_with(panel, "Continue"))
+	await get_tree().create_timer(0.6).timeout
+	# Step two: the information card.
+	shown = _texts(panel)
+	_expect(panel.visible, "a second card follows the cue")
+	_expect(panel.find_child("WhipPicture", true, false) == null, "it is the information card, not the picture again")
+	_expect(shown.contains("The Whip's Directive"), "it has its title")
 	_expect(shown.contains("Raise your standing with Agricultural Cooperatives by 10 or more"), "it states the target before the player acts")
 	_expect(shown.contains("Party Headquarters +3") and shown.contains("Party Headquarters -4"), "it says what meeting it pays and missing it costs")
+	_expect(not GameState.weekly_directive_cue_unseen() and GameState.weekly_directive_unseen(), "the cue is read, the information is not")
 	await _click(_button_with(panel, "Understood"))
 	await get_tree().create_timer(0.6).timeout
 	_expect(not panel.visible, "Understood closes it")
@@ -44,7 +55,7 @@ func _run() -> void:
 	await get_tree().create_timer(0.6).timeout
 	var report := _texts(office.get_node("NewWeekPanel"))
 	_expect(report.contains("Directive was met"), "going home says the target was met")
-	_expect(GameState.weekly_directive_active() and GameState.weekly_directive_unseen(), "and the new week has a Directive waiting")
+	_expect(GameState.weekly_directive_active() and GameState.weekly_directive_cue_unseen(), "and the new week has a Directive waiting, from its cue")
 	OS.set_environment("COP_NO_RANDOM_EVENTS", "1")
 	OS.set_environment("COP_NO_DIRECTIVE_CARD", "1")
 	_finish()

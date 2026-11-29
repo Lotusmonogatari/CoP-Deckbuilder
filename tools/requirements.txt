@@ -1,0 +1,5 @@
+# Python packages the project's tools need (not game dependencies: the game is Godot only).
+# Installed by tools/setup_tools.sh, and automatically by tools/verify.sh and tools/subset_font.py when one is missing.
+openpyxl>=3.1      # tools/export_data.py reads the design workbook (never writes it: edits go through tools/workbook/wbx.py)
+fonttools>=4.40    # tools/subset_font.py shrinks the Japanese fallback font to the characters the game uses
+Pillow>=10.0       # a few art and report tools

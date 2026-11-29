@@ -1,6 +1,6 @@
-# Coliseum of Parliament: new session start-up (2026-11-22)
+# Coliseum of Parliament: new session start-up (2026-11-29)
 
-Point the assistant at this file at the start of a new session. The brief and the working rules are in `CLAUDE.md`; `README.md` is the short snapshot. This guide replaces the 2026-11-20 version.
+Point the assistant at this file at the start of a new session. The brief and the working rules are in `CLAUDE.md`; `README.md` is the short snapshot. This guide replaces the 2026-11-22 version.
 
 ## 1. Executive summary
 
@@ -9,8 +9,8 @@ Point the assistant at this file at the start of a new session. The brief and th
 | Game | Godot 4.5, GDScript, portrait mobile card battler. Fictional nation Yezo (101 seats, floor majority 51, no early elections). |
 | Repo and branches | `lotusmonogatari/cop-deckbuilder`. Work on the designated session branch; merge to `main` only after `tools/verify.sh` says "All checks passed". The two-offices build (slices 1 to 7) is merged to `main`, one `--no-ff` merge per slice. |
 | Workbook | `design/Game_Workbook.xlsx` |
-| Content (`data/`) | 289 stage rows, 122 levels, 70 cards, 32 organizations, 131 opponents, 50 floor-vote bills, 174 visitors and 467 visitor questions, 103 events (EV105 to EV110 are train encounters), 44 shop items (SH42 to SH44 are travel tickets), 21 staff, 64 staff tasks in 8 families, 180 bill components, 9 cosmetic packages (three of them the UI styles), 112 Places rows, 1 Decision! scene, about 1,400 Text rows, 359 Balance levers |
-| Tests | About 2,450 GUT tests (about 230 scripts) and 54 real-click interaction tests. `tools/verify.sh` (export, compile of every script, unit tests, click tests, and the text sweep in three styles at three text sizes) takes about 9 minutes. |
+| Content (`data/`) | 290 stage rows, 122 levels, 70 cards, 32 organizations, 134 opponents (OP133 and OP134 are the whips), 52 floor-vote bills, 194 visitors (VI175 and VI176 the whips, VI177 to VI194 the area characters promoted) and 581 visitor questions, 127 events, 44 shop items, 21 staff, 64 staff tasks in 8 families, 180 bill components, 9 cosmetic packages, 118 Places, 25 Decision! scenes, 127 Area Characters, 6 Campaign Staff, 107 Party Weekly Targets, 52 Venue Milestones, about 3,900 Opponent Cues rows and about 1,950 Text rows. `design/CHANGELOG.md` has the detail. |
+| Tests | About 2,950 GUT tests (about 280 scripts) and 61 real-click interaction tests. `tools/verify.sh` (export, compile of every script, unit tests, click tests, and the text sweep in three styles at three text sizes) takes about 15 to 18 minutes; two click tests (`aspect_matrix_test`, `hand_input_test`) are known flakes: rerun the gate, and see open item 25. |
 | Missing | All audio files, most character art (opponents, students, PC02/PC03; every visitor now has a picture), 8 goods icons, `OUT_NEIGHBORHOOD`, and the two-offices art (four District office pictures, `TRAIN_INTERIOR`, `TICKET_*` icons, the three District rooms; a labelled placeholder shows until each exists). No real-phone build yet (milestone M6). |
 
 ## 2. The document map
@@ -40,7 +40,8 @@ Point the assistant at this file at the start of a new session. The brief and th
 ## 4. Commands
 
 ```
-tools/get_godot.sh                         # if .tools/godot is missing
+tools/setup_tools.sh                       # a fresh machine or session: Godot (tools/get_godot.sh) plus the Python packages in tools/requirements.txt (openpyxl, fonttools, Pillow)
+tools/get_godot.sh                         # just Godot, if .tools/godot is missing
 .tools/godot --headless --path . --import  # after adding a class_name script
 python3 tools/export_data.py               # must say "No errors" (add --accept-wording when Text rows change)
 python3 tools/workbook/check_formulas.py   # Excel-repair check; verify.sh runs it
@@ -48,6 +49,7 @@ python3 tools/workbook/check_formulas.py   # Excel-repair check; verify.sh runs 
 tools/verify.sh                            # the whole gate, about 15 to 18 minutes; run it once, right before a merge (merge only on "All checks passed")
 tools/verify.sh --quick                    # data, boot and unit tests only, about 3 to 4 minutes: use while working
 tools/click_test.sh NAME [NAME...]         # just the click tests you name (12 to 36 s each); --list shows them all
+python3 tools/subset_font.py               # re-cut the Japanese fallback font when test_font_coverage says a new name is missing (installs fonttools itself if needed)
 python3 tools/cue_coverage.py              # which opponent bill-line pools would repeat inside 30 turns
 python3 tools/outdoor_backgrounds.py       # the outside scenes: drawn?, who uses them, art prompts
 xvfb-run -a -s "-screen 0 1080x2340x24" .tools/godot --path . --resolution 1080x2340 <scene>   # screenshots / one click test
@@ -74,9 +76,24 @@ The code-level ones are in `design/ARCHITECTURE.md` section 8. Workbook and cont
 13. **Place tokens** (`{place:harbor}`, `{office_city}`) are filled when a protagonist is chosen (`DataDB.use_protagonist`); text read before that shows the token. An event that uses a token must list its type in Needs Place.
 14. **The strategy bot knows the offices** (`tools/strategy_playtest.gd`): `PLAYTEST_OFFICES=0` plays the older way (offices ignored, no travel hours), the default plays as a batching player on the rail pass. Runs of 30 weeks take about 1 to 2 minutes each; `tools/strategy_runs.sh` runs four at a time.
 
-## 6. What was done most recently (2026-11-06 to 2026-11-22)
+15. **Python tools install themselves.** `tools/requirements.txt` lists the packages (openpyxl, fonttools, Pillow); `tools/setup_tools.sh` installs them with Godot, and `tools/verify.sh` and `tools/subset_font.py` fetch them when missing, so nothing depends on what a session happened to have installed. Re-cut the Japanese font (`python3 tools/subset_font.py`) whenever new names add characters; `tests/test_font_coverage.gd` says when.
+16. **Click-test switches.** `verify.sh` and `click_test.sh` export `COP_NO_RANDOM_EVENTS`, `COP_NO_CONTINUE_DELAY`, `COP_NO_TRAVEL_FADE` and `COP_NO_DIRECTIVE_CARD`. A test that needs the party whip's Directive card (`directive_card_test`) unsets the last one; a test that turns chance events on must keep it set or the card stands in front of the scene.
+17. **A panel's Back and Confirm are a pinned foot.** In `Overlay` (every plain panel) they sit below the scrolling column, not at its end, and the list's own bottom margin is raised by the foot's height (`Layout.set_designed_margin`). A click test that scrolls must not aim at the foot's rows; unit tests look for the buttons under `Foot/FootColumn`.
+18. **Redraw in place when you can.** A screen thrown away and rebuilt after a change starts at the top for a frame or two (the Market's jolt, 2026-11-29). The Market now updates only what changed (`OfficeScreenFrame.replace_row`, `set_chips`); other Office screens still rebuild.
+19. **Words come from the workbook, including button names.** Two Office buttons had their text fixed in the scene file (`OfficeScreen.tscn`), so renaming them in the Text tab did nothing; `OfficeScreen._build` now sets them. A test must compare against `Text.say(...)`, never a typed name; `test_campaign_staff` and `test_venue_activity_state` now read the workbook's own rows.
+20. **File names are plain ASCII.** Picture and icon names are file names the code pulls ("DRIED_HOKKAIDO_SCALLOPS"); the accent belongs in the display name ("Dried Hokkaidō Scallops"). The exporter refuses an accent in a Shop, Cosmetic Packages, Venues or Venue Activities icon or background.
+21. **Romaji follows the Japanese name order** (family first) in Visitors, Area Characters and Campaign Staff; the English Name column stays given-first. Names written given-first in Japanese (foreign names with a middle dot) keep that order.
+
+## 6. What was done most recently (2026-11-06 to 2026-11-29)
 
 Details are the sections at the end of `design/CHANGELOG.md`. In short:
+
+- **2026-11-23 to 2026-11-26 (merged):** the CPTPP Decision! sequence and two whips (P15); Capitol venues, the Library's Codex and activities, the Sapporo Stage, Area Characters and overheard lines (P16, P18); the economy rebalance and its map (P17, P19); election cycles, the Campaign Office, Campaign Moment! scenes and the end of the run (P20); Political Capital, Blunders!, credibility and the PC sinks (P21); campaign skins (P22); two save files; run statistics.
+- **2026-11-29, this branch (`claude/focused-rubin-dz896z`, not merged; the gate passes):**
+  - **Party Weekly Targets:** at each week's start the player's party whip brings a Directive in two steps: the whip's picture with the cue, then an information card (the target for one organization's standing, and what meeting or missing it pays, always standing with Party Headquarters). Settled at the start of Going Home. `PartyWeeklyTarget`, `GameState.weekly_directive`, 107 workbook rows (Cameron's text).
+  - **Visitors VI175 to VI194:** 114 draft questions, rooms and rewards; whip cue lines for OP133 and OP134 (drafts); names across the Area Characters and Campaign Staff tabs; romaji in Japanese order; CA46, VEN04 and VEN05 stay single names.
+  - **Seven tester reports** (`design/review/TESTER_REPORTS_2026-11-28.md`): the hour counters refresh, Office tiles fit at Large text, Back is a pinned foot on every panel, Office Hours' Continue stays on screen.
+  - **Market and Reputation** are the new button names; the Market updates in place after a Buy; Venue Milestones read their new Venue ID column and work for every kind of activity.
 
 - **Decision! scenes (new, 2026-11-21, four phases, merged):** the **Decision Scenes** tab. A scene wraps an event (Mandatory: opens by itself on its date and moves you; Optional: opened from the Events screen inside a window, and lapses with the reserved choice `L` as its penalty), with follow-ups (up to five per first scene, branching), `Activates` (a level, stage, named Floor Vote, event or unlock) and its own speakers and pictures. Only DS01 (EV47) exists; how to write more is in `design/CONTENT_GUIDE.md` and `design/proposals/DECISION_SCENES_SCHEME_2026-11-21.md`.
 - **UI styles (changed 2026-11-21):** **Woodblock is the default** (Rules tab `default_ui_style`); the old Living Office is the package **Yezo Office** (CP09); all three are packages at 1 XP; the style picked on the New Game screen is owned free; a run or save with no pick is given Woodblock free. Known issue: organization icons on Woodblock's light paper reach about 2.8 to 1 on some chips.
@@ -127,7 +144,11 @@ Details are the sections at the end of `design/CHANGELOG.md`. In short:
 | 21 | Merged branches | The `feature/decision-scenes-*`, `feature/visitor-images-*`, `feature/ui-default-woodblock`, `feature/visitors-vi168-vi169` and docs branches are merged; deleting them needs Cameron's OK |
 | 22 | Keyboard on Android | A phone keyboard coming up must not resize other screens: check at the mobile build (M6) |
 | 23 | Seven tester reports (2026-11-28, Android): **fixed on branch `claude/focused-rubin-dz896z`, awaiting the full gate and a look on the phone** | `design/review/TESTER_REPORTS_2026-11-28.md` has the diagnoses: the calendar and docket hours were not refreshed after hours were spent; Woodblock tiles cut words at Large text; Back sat at the end of a 27,000 px list (now a pinned foot on every panel); Office Hours' Continue left the screen after a promise note |
-| 24 | Party Weekly Targets (2026-11-29) | Built on branch `claude/focused-rubin-dz896z`; the whip's Directive card, settlement at going home, 12 unit tests and a click test. Open: the full gate, a look on a phone, and Cameron's rewrite of the cues |
+| 24 | Party Weekly Targets (2026-11-29) | Built on branch `claude/focused-rubin-dz896z` and through the gate: a two-step Directive (the whip's picture and cue, then the information card), settlement at going home, unit tests and a click test. Open: a look on a phone, and Cameron's rewrite of the draft whip lines and the cues |
+| 26 | Draft content from 2026-11-29 | 114 questions for VI175 to VI194 (rooms are the ordinary Office Hours list), 18 whip cue rows (OP133, OP134), CB40 Nonno Mukashika, the Campaign Staff Japanese names and romaji. All for Cameron to rewrite |
+| 27 | Milestone gifts on listen, read and watch activities | The exporter and the counting accept them; whether those screens show the gift text has not been checked |
+| 28 | Other Office screens still rebuild after a change | The Market is the model for updating in place |
+| 29 | Duplicate people | VI177 to VI194 are the same people as Area Characters rows: a name change has to be made in both tabs |
 | 25 | `aspect_matrix_test` flake is a real layout bug | It fails about one run in four, **on Cameron's untouched main too** (measured 2026-11-29): "Battle(large text) at 1080x1920: EndTurnButton is cut off the bottom (ends at 1997)". Something random in the battle (an opponent or cue that wraps to more lines) pushes the End Turn button 77 px past a 1920-tall screen at Large text. A phone of that shape would show it. Needs a fit like the Office's (the picture or the text gives way) |
 | 13 | Branches | Four old remote branches (`ccr-1bbd9851-yg8on5`, `claude/happy-ramanujan-e0mrxj`, `claude/optimistic-noether-1j0yqh`, `claude/new-session-s1juv4`) could not be deleted from a session (no permission); Cameron asked for them to be deleted, so he must do it on GitHub |
 

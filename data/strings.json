@@ -13676,5 +13676,12 @@
     "english": "1 hour left this weekend",
     "placeholders": null,
     "notes": "Tester reports (2026-11-28); a draft for Cameron to edit. The docket line for a single weekend hour left."
+  },
+  {
+    "key": "directive.cue_tag",
+    "where": "Party Weekly Targets: directive.cue_tag",
+    "english": "THE WHIP",
+    "placeholders": null,
+    "notes": "Party Weekly Targets (2026-11-29); a draft for Cameron to edit. The tag on the first card of the Directive: the whip's picture and what the whip says."
   }
 ]

@@ -588,6 +588,7 @@
   "desk.tip_line": "The audience in the {stage} responds to {phrase}.",
   "details.rules_hide": "Hide room rules",
   "details.rules_show": "Room rules",
+  "directive.cue_tag": "THE WHIP",
   "directive.from": "{whip}, {title}",
   "directive.if_met": "If you do: {effects}.",
   "directive.if_missed": "If you do not: {effects}.",

@@ -931,8 +931,9 @@ func _show_campaign_card_if_due() -> bool:
 	return false
 
 
-## The party whip's Directive for the week, as a card: who asks, what they ask, and what meeting or missing it pays, all before the player acts.
-## True when the card went up. Read once: the card closes into a fresh build, which checks for the next thing owed.
+## The party whip's Directive for the week, in two steps. First the whip's picture and what the whip says (the cue card); then the information
+## card: what is asked, and what meeting or missing it pays, all before the player acts. True when a card went up. Each is read once and
+## closes into a fresh build, which checks for the next thing owed.
 func _show_directive_if_unseen() -> bool:
 	GameState.ensure_weekly_directive()
 	# Real-click tests switch the card off with COP_NO_DIRECTIVE_CARD (some of them turn chance events on, and the card would stand in
@@ -940,10 +941,25 @@ func _show_directive_if_unseen() -> bool:
 	if GameState.is_in_level() or _directive_panel == null or not GameState.weekly_directive_unseen() or OS.has_environment("COP_NO_DIRECTIVE_CARD"):
 		return false
 	var view := GameState.weekly_directive_view()
+	if GameState.weekly_directive_cue_unseen():
+		var picture := PlaceholderArt.new()
+		picture.name = "WhipPicture"
+		picture.kind = PlaceholderArt.Kind.CHARACTER
+		picture.art_id = str(view["whip_id"])
+		picture.expression = "neutral"
+		picture.show_label = false
+		picture.custom_minimum_size = Vector2(0, 560)
+		picture.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		var cue_body: Array[Control] = [
+			picture,
+			UiKit.line(str(view["whip_title"]), "SmallLabel"),
+			UiKit.line(str(view["cue"])),
+		]
+		_directive_panel.open_card({"tag": Text.say("directive.cue_tag"), "tag_kind": PopupCardStyles.ACCENT, "title": str(view["whip"]),
+			"body": cue_body}, Text.say("event.continue"))
+		return true
 	var target := int(view["target"])
 	var body: Array[Control] = [
-		UiKit.line(Text.say("directive.from", {"whip": str(view["whip"]), "title": str(view["whip_title"])}), "SmallLabel"),
-		UiKit.line(str(view["cue"])),
 		UiKit.line(Text.say("directive.target_up" if target > 0 else "directive.target_down", {"booster": str(view["booster"]), "count": absi(target)})),
 		UiKit.line(Text.say("directive.if_met", {"effects": GameState.weekly_directive_effects_text(view["reward"])}), "SmallLabel"),
 		UiKit.line(Text.say("directive.if_missed", {"effects": GameState.weekly_directive_effects_text(view["penalty"])}), "SmallLabel"),
@@ -953,9 +969,13 @@ func _show_directive_if_unseen() -> bool:
 	return true
 
 
-## The Directive is read: it is marked, and the Office builds again to check for the next card.
+## A Directive card is read: the cue card leads to the information card, and that one is the end of it. The Office builds again to
+## show the next card or to check for the next thing owed.
 func _on_directive_read() -> void:
-	GameState.mark_weekly_directive_seen()
+	if GameState.weekly_directive_cue_unseen():
+		GameState.mark_weekly_directive_cue_seen()
+	else:
+		GameState.mark_weekly_directive_seen()
 	SaveManager.autosave()
 	_build.call_deferred()
 

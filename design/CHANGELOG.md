@@ -2562,3 +2562,13 @@ A tester saw the Market jolt after buying, "as if wanting to scroll back to the 
 | Coming back from an item's detail view | The screen has to be drawn again (the detail took it). It now keeps its scroll place (`_market_scroll_memory`) and stays invisible for the two frames until it is back in place. The Market button always opens at the top. |
 | Tests | `tests/interaction/market_in_place_test.tscn` presses a real Buy and checks: the same screen node, the scroll place never moves, never hidden, the Funds chip changes, and a new tab starts at the top (it fails when the old rebuild is switched back on). |
 | Other screens | Buying a style (the Styles tab) and any other redraw still rebuild; they now at least keep their place without a flash. Other Office screens that rebuild after a change are a candidate for the same treatment later. |
+
+## The Directive in two steps; Sap stays single; Campaign Staff Japanese names; self-installing tools; docs refreshed (2026-11-29, Cameron; branch `claude/focused-rubin-dz896z`)
+
+| Piece | What was done |
+|---|---|
+| Directive, two steps | The whip's **picture and cue** come first (a card with the Chief Whip's picture, the post and the cue; Continue), then the **information card** (the target, what meeting it pays and missing it costs; Understood). `weekly_directive` keeps `cue_seen` and `seen`; a save between the two cards resumes at the second. New Text row `directive.cue_tag`. `directive_card_test` clicks both. |
+| CA46, VEN04, VEN05 | All three are single names. CA46 is **Sap** (サプ, `Sap`) again: the family name I added on 2026-11-29 is removed. |
+| Campaign Staff | Japanese names and romaji: CS01 伴弘人 (`Ban Hiroto`), CS02 ダン・ブロンコ (`Dan Buronko`), CS03 普泉寺蓮 (`Fusenji Ren`), CS04 ルミナ・コタ (`Rumina Kota`), CS05 太田瞳 (`Ota Hitomi`), CS06 昔鹿シリ (`Mukashika Shiri`). Drafts for Cameron. |
+| Tools install themselves | `tools/requirements.txt` (openpyxl, fonttools, Pillow), `tools/setup_tools.sh` (Godot and the packages), `tools/verify.sh` and `tools/subset_font.py` install a missing package themselves (proved by uninstalling fonttools and re-cutting the font). The Japanese font was re-cut for the new names. |
+| Documents | `CLAUDE.md` (the data snapshot, the tools, the click-test switches, the "words and tests read the workbook" rule) and `design/NEW_CHAT_STARTUP.md` (counts, commands, things that bite 15 to 21, what was done 2026-11-23 to 2026-11-29, open items 23 to 29) were refreshed. |

@@ -37,6 +37,7 @@ You are the sole programmer on a solo-developer mobile game. The designer (Camer
 | Path | What |
 |---|---|
 | `data/` | JSON exported from the workbook (the source of truth); a few hand-written files (section 6) |
+| `tools/requirements.txt`, `tools/setup_tools.sh` | The Python packages the tools need (openpyxl, fonttools, Pillow) and the one script that fetches them and Godot; `verify.sh` and `subset_font.py` also fetch what is missing |
 | `design/Game_Workbook.xlsx` | The design workbook, exported by `tools/export_data.py` |
 | `scripts/autoload/` | `DataDB`, `EventBus`, `Text`, `GameState`, `SaveManager`, `Audio`, `Layout` |
 | `scripts/rules/` | Pure rules: no UI, no autoloads, no files (tests prove it) |
@@ -60,7 +61,7 @@ You are the sole programmer on a solo-developer mobile game. The designer (Camer
 
 ## 6. Data contract
 
-`design/Game_Workbook.xlsx` is exported by `tools/export_data.py` into `data/*.json`; the exporter maps each tab (some outputs are objects or nested structures) and validates cross-references, wording and ID ranges. `DataDB` loads every file, validates it again, and prints a readable error report. The current snapshot: 122 levels, 289 stages, 32 organizations, 53 backings, 70 cards, 131 opponents, 6 parties, 50 floor-vote bills, 174 visitors, 103 events, 44 shop items, 21 staff, 64 staff tasks, 180 bill components, 9 cosmetic packages, 1 Decision! scene, about 1,400 Text rows (`design/NEW_CHAT_STARTUP.md` keeps the current counts).
+`design/Game_Workbook.xlsx` is exported by `tools/export_data.py` into `data/*.json`; the exporter maps each tab (some outputs are objects or nested structures) and validates cross-references, wording and ID ranges. `DataDB` loads every file, validates it again, and prints a readable error report. The current snapshot (2026-11-29): 122 levels, 290 stages, 32 organizations, 53 backings, 70 cards, 134 opponents, 6 parties, 52 floor-vote bills, 194 visitors (581 visitor questions), 127 events, 44 shop items, 21 staff, 64 staff tasks, 180 bill components, 9 cosmetic packages, 25 Decision! scenes, 127 Area Characters, 6 Campaign Staff, 107 Party Weekly Targets, about 1,950 Text rows (`design/NEW_CHAT_STARTUP.md` keeps the current counts).
 
 | Group | Files (`data/`) |
 |---|---|
@@ -144,11 +145,13 @@ How the code is organised (autoloads, the rules-versus-screens split, the battle
 ## 14. Working notes that still apply
 
 - **Workbook edits.** Never save `design/Game_Workbook.xlsx` with openpyxl (it corrupts values and wipes formula caches). Edit raw XML with `tools/workbook/wbx.py` (`tools/workbook/README.md`). After every edit run `python3 tools/export_data.py` (it must say "No errors"); `--accept-wording` refreshes `tests/wording_snapshot.json` when Text rows change on purpose.
-- **Verification (option A, Cameron 2026-11-23).** The full `tools/verify.sh` is **the gate before a merge** and takes about 15 to 18 minutes (its three parts: data, boot and about 2,450 unit tests about 3.5 minutes; 54 real-click tests about 10; the text sweep in three styles about 5). **While working**, run `tools/verify.sh --quick` (about 3 to 4 minutes) and `tools/click_test.sh <name>...` for the click tests of the area you touched, then run the full gate once, right before the merge. Wait for the real "All checks passed" line. A click test that fails under load and passes alone (`hand_input_test`, `aspect_matrix_test`) is a known flake: rerun the gate, do not skip it. GUT alone: `.tools/godot --headless --path . -s addons/gut/gut_cmdln.gd -gdir=res://tests -ginclude_subdirs -gexit`. A new `class_name` script needs `.tools/godot --headless --path . --import` before tests see it.
+- **Python tools (2026-11-29).** The tools need the packages in `tools/requirements.txt`; `tools/setup_tools.sh` installs them (and Godot), and `tools/verify.sh` and `tools/subset_font.py` install a missing one themselves, so a fresh session never depends on a hand install. After new names add characters, `python3 tools/subset_font.py` re-cuts the Japanese font (`tests/test_font_coverage.gd` says when).
+- **Verification (option A, Cameron 2026-11-23).** The full `tools/verify.sh` is **the gate before a merge** and takes about 15 to 18 minutes (its three parts: data, boot and about 2,450 unit tests about 3.5 minutes; 54 real-click tests about 10; the text sweep in three styles about 5). **While working**, run `tools/verify.sh --quick` (about 3 to 4 minutes) and `tools/click_test.sh <name>...` for the click tests of the area you touched, then run the full gate once, right before the merge. Wait for the real "All checks passed" line. A click test that fails under load and passes alone (`hand_input_test`, `aspect_matrix_test`) is a known flake: rerun the gate, do not skip it. (`aspect_matrix_test` is also a real Large-text battle layout bug that shows about one run in four, on `main` too: `NEW_CHAT_STARTUP.md` item 25.) The gate and `click_test.sh` export `COP_NO_RANDOM_EVENTS`, `COP_NO_CONTINUE_DELAY`, `COP_NO_TRAVEL_FADE` and `COP_NO_DIRECTIVE_CARD`; a test about chance events must keep the last one set. GUT alone: `.tools/godot --headless --path . -s addons/gut/gut_cmdln.gd -gdir=res://tests -ginclude_subdirs -gexit`. A new `class_name` script needs `.tools/godot --headless --path . --import` before tests see it.
 - **Scripted edits.** Change files with the Edit tool, or from a script with `tools/safe_edit.py` (`replace_once`, `replace_block`): they refuse an empty, missing or repeated search text and a block whose markers are backwards, and leave the file untouched when they refuse. Never cut a block with `text[text.index(a):text.index(b)]` and then `text.replace(block, new)`: when `b` comes before `a` the block is empty and `replace` inserts the new text between every character (this corrupted a test file twice, 2026-11-19).
 - **Screenshots** need a real display (`xvfb-run -a -s "-screen 0 1080x2340x24" ... --path .`), not `--headless`. Click drivers must be added to the scene root; delete throwaway drivers before committing.
 - **Memory leaks.** A lambda stored in a long-lived object must capture what it needs, not `self`; a Node must not `await` a timer.
 - **Scene builders.** Only the builders listed in `design/ARCHITECTURE.md` section 8 may be re-run; the Office and battle scenes are edited by hand.
+- **Words and tests read the workbook (Cameron, 2026-11-29).** The code pulls every name, sentence and number from the workbook so it can change freely, including button names (set in `OfficeScreen._build`, not in the scene file) and the contents of tests: a test compares against `Text.say(...)` or the loaded rows, never a typed name or count. File names (icons, backgrounds, pictures) are plain ASCII; accents belong in display names.
 - **Content is draft.** Anything written by Claude in the workbook (cues, questions, bills, components) is a draft for Cameron to rewrite; never decide canon.
 - **Documents.** When a change alters how the game works, update `design/GAME_SYSTEMS.md` (and `GAME_DESIGN.md` if the story changes), add a `##` section to the end of `design/CHANGELOG.md`, and add one line to the index below.
 
@@ -381,10 +384,11 @@ The September and October 2026 work is summarized at the top of `design/CHANGELO
 - P21 phase B: gaffes and Blunders! (2026-11-26, Cameron; branch `feature/p21b-blunders`)
 - P22: campaign skins, Samurai and Gladiator, with the player's party colour (2026-11-26, Cameron; branch `feature/p22-campaign-skins`)
 - P21 phases C and E: segments and credibility, and the Political Capital sinks (2026-11-26, Cameron; branch `feature/p21b-blunders`)
-- Romaji follows the Japanese name order; CA46 gets a family name (2026-11-29, Cameron; branch `claude/focused-rubin-dz896z`)
+- Romaji follows the Japanese name order (CA46 first got a family name, then went back to a single name, 2026-11-29, Cameron; branch `claude/focused-rubin-dz896z`)
 - VI175 to VI194: 114 draft visitor questions, rooms and rewards for the new visitors (2026-11-29, Cameron; branch `claude/focused-rubin-dz896z`)
 - File names with accent marks fixed; the exporter now refuses them (2026-11-29, Cameron; branch `claude/focused-rubin-dz896z`)
 - Party Weekly Targets: the party whip's weekly Directive (2026-11-29, Cameron; branch `claude/focused-rubin-dz896z`)
 - The seven tester reports: hours counters, Large text, a pinned Back (2026-11-29, Cameron; branch `claude/focused-rubin-dz896z`)
 - Shorter Office button names: Market and Reputation (2026-11-29, Cameron)
 - The Market updates in place after a purchase (2026-11-29, Cameron; branch `claude/focused-rubin-dz896z`)
+- The Directive in two steps, Sap and the Campaign Staff Japanese names, and the Python tools that install themselves (2026-11-29, Cameron; branch `claude/focused-rubin-dz896z`)

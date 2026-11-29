@@ -14,7 +14,8 @@ so after adding content run this again if that test says so.
 The full font lives at tools/fonts/NotoSansJP[wght].full.ttf (not shipped).
 
     PYTHONPATH=<where fonttools is installed> python3 tools/subset_font.py
-Needs the fonttools package (pip install fonttools); it is not a game dependency.
+Needs the fonttools package (tools/requirements.txt; installed by tools/setup_tools.sh, and by this script itself when it is missing);
+it is not a game dependency.
 """
 import glob
 import json
@@ -22,8 +23,21 @@ import re
 import sys
 from pathlib import Path
 
-from fontTools import subset
-from fontTools.ttLib import TTFont
+import subprocess
+
+try:
+    from fontTools import subset
+    from fontTools.ttLib import TTFont
+except ImportError:
+    # The package is listed in tools/requirements.txt (tools/setup_tools.sh installs it). A session that does not have it yet gets it here,
+    # so re-cutting the font never waits on someone installing it by hand.
+    print("fonttools is not installed: installing it from tools/requirements.txt ...", file=sys.stderr)
+    requirements = str(Path(__file__).resolve().parent / "requirements.txt")
+    for extra in ([], ["--break-system-packages"]):
+        if subprocess.call([sys.executable, "-m", "pip", "install", "--quiet", "--disable-pip-version-check", "-r", requirements] + extra) == 0:
+            break
+    from fontTools import subset
+    from fontTools.ttLib import TTFont
 
 ROOT = Path(__file__).resolve().parent.parent
 FULL = ROOT / "tools/fonts/NotoSansJP[wght].full.ttf"
