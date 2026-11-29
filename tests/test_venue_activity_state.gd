@@ -53,44 +53,68 @@ func test_the_saisenbako_costs_1000_yen_and_refuses_with_too_little_funds() -> v
 	assert_eq(GameState.work_hours_left(), 40, "it takes no hours")
 
 
+## The shrine's gifts come from the Venue Milestones tab, so these tests read the rows instead of remembering them: whatever the workbook
+## says is at the Nth respect is what the Nth respect must give (Funds, standing, district awareness, an item, and the sentence).
+func _shrine_milestones() -> Array:
+	var rows: Array = []
+	for row: Dictionary in DataDB.venue_milestones:
+		if str(row.get("activity_id", "")) == "VA11":
+			rows.append(row)
+	rows.sort_custom(func(a: Dictionary, b: Dictionary) -> bool: return int(a["count"]) < int(b["count"]))
+	return rows
+
+
 func test_paying_respects_counts_and_gives_each_gift_once_at_its_count() -> void:
+	var rows := _shrine_milestones()
+	assert_gt(rows.size(), 0, "the shrine has milestones in the workbook")
+	var row: Dictionary = rows[0]
+	var count := int(row["count"])
+	var funds := int(row["funds_delta"]) if row.get("funds_delta") != null else 0
 	GameState.meta["Funds"] = 0
-	GameState.venue_activity_totals["VA11"] = 4
-	var fifth := GameState.do_activity("VA11")
-	assert_eq((fifth["gifts"] as Array).size(), 1, "the 5th respect finds money")
-	assert_eq(int(GameState.meta["Funds"]), 1000)
-	assert_eq(str(fifth["gifts"][0]["text"]), "You found a loose 1,000円 note.")
+	GameState.venue_activity_totals["VA11"] = count - 1
+	var reached := GameState.do_activity("VA11")
+	assert_eq((reached["gifts"] as Array).size(), 1, "the respect that reaches a milestone brings its gift")
+	assert_eq(str(reached["gifts"][0]["text"]), str(row["result_text"]))
+	assert_eq(int(GameState.meta["Funds"]), funds)
 	_next_day()
-	assert_eq((GameState.do_activity("VA11")["gifts"] as Array).size(), 0, "the 6th respect gives nothing more")
-	assert_eq(GameState.activity_times_done("VA11"), 6)
+	assert_eq(GameState.activity_times_done("VA11"), count)
+	var next_count := int(rows[1]["count"]) if rows.size() > 1 else count + 2
+	if next_count > count + 1:
+		assert_eq((GameState.do_activity("VA11")["gifts"] as Array).size(), 0, "the respect after it gives nothing more")
+		assert_eq(GameState.activity_times_done("VA11"), count + 1)
 
 
-func test_the_66th_respect_gives_a_training_coupon() -> void:
-	GameState.venue_activity_totals["VA11"] = 65
-	var coupons := GameState.item_count(str(DataDB.get_rule("training_coupon_item", "SH21")))
-	var done := GameState.do_activity("VA11")
-	assert_eq(str(done["gifts"][0]["text"]), "You found one coupon for a free rhetoric training session.")
-	assert_eq(GameState.item_count(str(DataDB.get_rule("training_coupon_item", "SH21"))), coupons + 1)
-
-
-func test_the_78th_and_134th_respects_give_standing_and_district_awareness() -> void:
-	# Cameron's 2026-11-29 shrine milestones: the 78th (standing, awareness and a token of 100,000円) and the 134th (the small matsuri).
-	GameState.venue_activity_totals["VA11"] = 133
-	var aware := int(GameState.awareness["district"])
-	var standing := _standing("BO20")
-	GameState.do_activity("VA11")
-	assert_eq(_standing("BO20"), standing + 15)
-	assert_eq(int(GameState.awareness["district"]), aware + 15)
-	_next_day()
-	GameState.venue_activity_totals["VA11"] = 77
-	GameState.meta["Funds"] = 0
-	aware = int(GameState.awareness["district"])
-	standing = _standing("BO20")
-	var done := GameState.do_activity("VA11")
-	assert_eq(_standing("BO20"), standing + 25)
-	assert_eq(int(GameState.awareness["district"]), aware + 25)
-	assert_eq(int(GameState.meta["Funds"]), 100000, "and a token of the locals' appreciation")
-	assert_eq((done["gifts"] as Array).size(), 1)
+func test_every_shrine_milestone_gives_exactly_what_the_workbook_says() -> void:
+	for row: Dictionary in _shrine_milestones():
+		before_each()
+		var count := int(row["count"])
+		var funds := int(row["funds_delta"]) if row.get("funds_delta") != null else 0
+		var district := int(row["district_delta"]) if row.get("district_delta") != null else 0
+		var rewards: Array = row["rewards"] if row.get("rewards") is Array else []
+		var item_before := {}
+		for entry: Dictionary in rewards:
+			var target := str(entry["target"])
+			if target.begins_with("BO"):
+				GameState.booster_standing[target] = 20   # well inside 0 to 100, so no clamp hides the change
+			elif target.begins_with("SH"):
+				item_before[target] = GameState.item_count(target)
+		GameState.meta["Funds"] = 0
+		GameState.venue_activity_totals["VA11"] = count - 1
+		var aware := int(GameState.awareness["district"])
+		var done := GameState.do_activity("VA11")
+		var where := "%s (the %dth respect)" % [row["milestone_id"], count]
+		assert_true(bool(done["ok"]), where)
+		assert_eq((done["gifts"] as Array).size(), 1, where)
+		assert_eq(str(done["gifts"][0]["text"]), str(row["result_text"]), where)
+		assert_eq(int(GameState.meta["Funds"]), funds, "%s: Funds" % where)
+		if district != 0:
+			assert_eq(int(GameState.awareness["district"]), mini(aware + district, GameState.awareness_max()), "%s: district awareness" % where)
+		for entry: Dictionary in rewards:
+			var target := str(entry["target"])
+			if target.begins_with("BO") and entry.get("delta") != null:
+				assert_eq(_standing(target), 20 + int(entry["delta"]), "%s: %s" % [where, target])
+			elif target.begins_with("SH"):
+				assert_eq(GameState.item_count(target), int(item_before[target]) + 1, "%s: the item %s" % [where, target])
 
 
 func test_the_shotengai_activities_cost_and_give_what_they_say() -> void:

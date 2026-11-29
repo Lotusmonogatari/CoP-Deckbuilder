@@ -4833,8 +4833,8 @@ def check_venues(data, report):
     for row in milestones:
         where = f"Venue Milestones {row.get('milestone_id')}"
         activity = acts.get(str(row.get("activity_id")))
-        if activity is None or activity.get("kind") != "act":
-            report.error(where, f"Activity ID {row.get('activity_id')!r} is not a Kind act row in Venue Activities")
+        if activity is None:
+            report.error(where, f"Activity ID {row.get('activity_id')!r} is not a row in Venue Activities")   # any Kind may have milestones (Cameron, 2026-11-29)
         count = row.get("count")
         if count is None or int(count) < 1:
             report.error(where, "Count must be 1 or more")

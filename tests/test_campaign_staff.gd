@@ -13,11 +13,16 @@ func _d(text: String) -> int:
 	return WeekCalendar.parse_date(text)
 
 
-func test_the_six_placeholder_staff_are_in_the_data() -> void:
-	assert_eq(DataDB.campaign_staff.size(), 6)
-	assert_eq(_row("CS01")["role"], "Campaign Organizer")
-	assert_eq(_row("CS04")["name"], "Umina Kota")
-	assert_eq([CampaignStaff.highest_tier(_row("CS01")), CampaignStaff.highest_tier(_row("CS02"))], [1, 2])
+## Names, roles and tiers come from the Campaign Staff tab, so the workbook can change them freely: this checks the shape, not the content.
+func test_the_campaign_staff_are_in_the_data_with_a_name_a_role_and_tiers() -> void:
+	assert_gt(DataDB.campaign_staff.size(), 0)
+	for row: Dictionary in DataDB.campaign_staff:
+		var id := str(row["staff_id"])
+		assert_false(str(row["name"]).strip_edges().is_empty(), "%s has a name" % id)
+		assert_false(str(row["role"]).strip_edges().is_empty(), "%s has a role" % id)
+		assert_eq(_row(id)["name"], row["name"])
+		assert_eq(CampaignStaff.highest_tier(row), int(row["highest_tier"]), "%s: the code reads the row's own top tier" % id)
+		assert_between(int(row["starting_tier"]), 0, CampaignStaff.highest_tier(row), "%s starts at or below its top tier" % id)
 
 
 func test_hire_and_upgrade_prices_double_each_step() -> void:

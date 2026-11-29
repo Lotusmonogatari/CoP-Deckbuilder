@@ -83,7 +83,7 @@
     "party_id": "PT03",
     "booster_id": "BO10",
     "booster_name": "Agricultural Cooperatives",
-    "directive_cue": "{Party Leader} is meeting with representatives from the {Booster Name} next week. Best that your style resonates this week so that you come up in the disucssion next week.",
+    "directive_cue": "{Party Leader} is meeting with representatives from the {Booster Name} next week. Best that your style resonates this week so that you come up in the discussion next week.",
     "range": "0-75",
     "target_change": 25,
     "reward": [
@@ -163,7 +163,7 @@
     "party_id": "PT02",
     "booster_id": "BO28",
     "booster_name": "Ainu Community Council",
-    "directive_cue": "{Party Leader} is meeting with representatives from the {Booster Name} next week. Best that your style resonates this week so that you come up in the disucssion next week.",
+    "directive_cue": "{Party Leader} is meeting with representatives from the {Booster Name} next week. Best that your style resonates this week so that you come up in the discussion next week.",
     "range": "0-75",
     "target_change": 25,
     "reward": [
@@ -203,7 +203,7 @@
     "party_id": "PT02",
     "booster_id": "BO29",
     "booster_name": "Ainu Language and Culture Foundation",
-    "directive_cue": "{Party Leader} is meeting with representatives from the {Booster Name} next week. Best that your style resonates this week so that you come up in the disucssion next week.",
+    "directive_cue": "{Party Leader} is meeting with representatives from the {Booster Name} next week. Best that your style resonates this week so that you come up in the discussion next week.",
     "range": "0-75",
     "target_change": 25,
     "reward": [
@@ -283,7 +283,7 @@
     "party_id": "PT01",
     "booster_id": "BO19",
     "booster_name": "Buddhist Temples Association",
-    "directive_cue": "{Party Leader} is meeting with representatives from the {Booster Name} next week. Best that your style resonates this week so that you come up in the disucssion next week.",
+    "directive_cue": "{Party Leader} is meeting with representatives from the {Booster Name} next week. Best that your style resonates this week so that you come up in the discussion next week.",
     "range": "0-75",
     "target_change": 25,
     "reward": [
@@ -463,7 +463,7 @@
     "party_id": "PT05",
     "booster_id": "BO05",
     "booster_name": "Chamber of Commerce",
-    "directive_cue": "{Party Leader} is meeting with representatives from the {Booster Name} next week. Best that your style resonates this week so that you come up in the disucssion next week.",
+    "directive_cue": "{Party Leader} is meeting with representatives from the {Booster Name} next week. Best that your style resonates this week so that you come up in the discussion next week.",
     "range": "0-75",
     "target_change": 25,
     "reward": [
@@ -563,7 +563,7 @@
     "party_id": "PT04",
     "booster_id": "BO18",
     "booster_name": "Constituency Voters",
-    "directive_cue": "{Party Leader} is meeting with voters from your district next week. Best that your style resonates this week so that you come up in the disucssion next week.",
+    "directive_cue": "{Party Leader} is meeting with voters from your district next week. Best that your style resonates this week so that you come up in the discussion next week.",
     "range": "0-75",
     "target_change": 25,
     "reward": [
@@ -1123,7 +1123,7 @@
     "party_id": "PT04",
     "booster_id": "BO03",
     "booster_name": "Local Kōenkai",
-    "directive_cue": "{Party Leader} is meeting with representatives from your local kōenkai next week. Best that your style resonates this week so that you come up in the disucssion next week.",
+    "directive_cue": "{Party Leader} is meeting with representatives from your local kōenkai next week. Best that your style resonates this week so that you come up in the discussion next week.",
     "range": "0-75",
     "target_change": 25,
     "reward": [
@@ -1143,7 +1143,7 @@
     "party_id": "PT06",
     "booster_id": "BO03",
     "booster_name": "Local Kōenkai",
-    "directive_cue": "{Party Leader} is meeting with representatives from your local kōenkai next week. Best that your style resonates this week so that you come up in the disucssion next week.",
+    "directive_cue": "{Party Leader} is meeting with representatives from your local kōenkai next week. Best that your style resonates this week so that you come up in the discussion next week.",
     "range": "0-75",
     "target_change": 25,
     "reward": [
@@ -1483,7 +1483,7 @@
     "party_id": "PT06",
     "booster_id": "BO15",
     "booster_name": "Our Traditional Society",
-    "directive_cue": "{Party Leader} is meeting with representatives from {Booster Name} next week. Best that your style resonates this week so that you come up in the disucssion next week.",
+    "directive_cue": "{Party Leader} is meeting with representatives from {Booster Name} next week. Best that your style resonates this week so that you come up in the discussion next week.",
     "range": "0-75",
     "target_change": 25,
     "reward": [
@@ -1583,7 +1583,7 @@
     "party_id": "PT03",
     "booster_id": "BO30",
     "booster_name": "Rural Revitalization Council",
-    "directive_cue": "{Party Leader} is meeting with representatives from the {Booster Name} next week. Best that your style resonates this week so that you come up in the disucssion next week.",
+    "directive_cue": "{Party Leader} is meeting with representatives from the {Booster Name} next week. Best that your style resonates this week so that you come up in the discussion next week.",
     "range": "0-75",
     "target_change": 25,
     "reward": [
@@ -1643,7 +1643,7 @@
     "party_id": "PT01",
     "booster_id": "BO20",
     "booster_name": "Shrine Association",
-    "directive_cue": "{Party Leader} is meeting with representatives from the {Booster Name} next week. Best that your style resonates this week so that you come up in the disucssion next week.",
+    "directive_cue": "{Party Leader} is meeting with representatives from the {Booster Name} next week. Best that your style resonates this week so that you come up in the discussion next week.",
     "range": "0-75",
     "target_change": 25,
     "reward": [
@@ -1923,7 +1923,7 @@
     "party_id": "PT05",
     "booster_id": "BO23",
     "booster_name": "Taxpayers' Alliance",
-    "directive_cue": "{Party Leader} is meeting with representatives from the {Booster Name} next week. Best that your style resonates this week so that you come up in the disucssion next week.",
+    "directive_cue": "{Party Leader} is meeting with representatives from the {Booster Name} next week. Best that your style resonates this week so that you come up in the discussion next week.",
     "range": "0-75",
     "target_change": 25,
     "reward": [

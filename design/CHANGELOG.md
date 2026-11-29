@@ -2504,3 +2504,13 @@ At each week's start the whip of your own party brings one **Directive**: an org
 | Shrine tests | `test_venue_activity_state` follows the new VA11 numbers (5th: 1,000円; 66th: the coupon; 78th: standing, awareness and 100,000円; 134th: the small matsuri). |
 | Stage performers | `StageEvents.performers` counted anyone with Days or Months as a performer, but 83 area people now keep schedules for their own sake. A scheduled person is a performer only when the Stage is named in their **Site**. |
 | **Open: 24 export errors** | 24 milestones (VM25 onward) are on VA05 Sit and Listen, VA02 Browse the Shelves and VA03 People Watching. The exporter allows milestones only on Kind `act` activities, so these rows are not used yet. Awaiting Cameron: allow milestones on every kind (a small code change), or move them. |
+
+## Ministry of Foreign Affairs, milestones on every kind, CB40, typos (2026-11-29, Cameron; branch `claude/focused-rubin-dz896z`)
+
+| Piece | What was done |
+|---|---|
+| Ministry | DI37 is now "Student, Ministry of Foreign Affairs National High School"; CB10 "Ministry of Foreign Affairs Staff" (was "Ministry on"). |
+| Milestones | The exporter no longer requires Kind `act`: the 24 rows on Sit and Listen, Browse the Shelves and People Watching are valid (the code already counted every kind). The export is back to "No errors". |
+| CB40 | Now **Nonno Mukashika** (昔鹿ノンノ, `Mukashika Nonno`): the surname CS06 Shiri Mukashika keeps, with a different female Ainu first name (ノンノ, "flower"). Draft. |
+| Typos | "disucssion" in 12 Weekly Targets cues; team titles "Boys's / Boy's / Girl's" now "Boys' / Girls'" (CA31, CA32, CA30, DI15 to DI20); the double space in "Hakodate City  Men's Hockey" (CA20 to CA22) and in the Modifiers romaji "Shōtengai  no Kai". A spell check of the new cues, questions and titles found nothing else. |
+| Tests read the workbook | `test_campaign_staff` no longer remembers a name: it checks every row has a name, a role and sensible tiers (CS04 is now Lumina Kota without a test change). `test_venue_activity_state` checks every VA11 milestone against its own workbook row (count, sentence, Funds, standing, district awareness, item). |
