@@ -163,6 +163,8 @@ func _show_opponent(engine: BattleEngine) -> void:
 	# committee they are without counting.
 	_name_label.text = who if caption.is_empty() else Text.say("battle.who_and_caption",
 		{"who": who, "caption": caption})
+	# A long name and title may take two lines, never three (Large text pushed End Turn off a 1920-tall screen): the font gives way.
+	LineFit.fit.call_deferred(_name_label, 2)
 
 	_wear(str(opponent.get("opp_id", "")), _face_for(engine))
 
@@ -195,6 +197,7 @@ func _show_journalist(question: Dictionary) -> void:
 	var org := OpponentDisplay.affiliation_name_for(asker, DataDB.boosters)
 	_name_label.text = who if org.is_empty() else Text.say("battle.speaker_and_org",
 		{"who": who, "org": org})
+	LineFit.fit.call_deferred(_name_label, 2)   # two lines at most, as for an opponent (a long title shrinks the font)
 	# Asking a question is doing their job, not emoting at you.
 	_wear(str(asker.get("opp_id", "")), NEUTRAL)
 

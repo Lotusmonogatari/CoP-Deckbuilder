@@ -471,6 +471,10 @@ func _on_do_activity(activity_id: String) -> void:
 			var person := DataDB.get_area_character(str(heard.get("speaker", "")))
 			extra.append(Text.say("stage.watched", {"name": str(person.get("name", ""))}))
 			extra.append_array(done["effects"])
+		# A milestone this use reached (Cameron, 2026-11-29: milestones work on every kind of activity) is told here too.
+		for gift: Dictionary in done["gifts"]:
+			extra.append(str(gift["text"]))
+			extra.append_array(gift["effects"])
 		_show_heard(venue_id, {"ok": true, "kind": "overheard", "speaker": str(heard.get("speaker", "")), "text": str(heard.get("text", "")), "hint": {},
 			"unlocked": "", "last": true, "where": ""}, true, Text.say("stage.back"), extra)
 		return

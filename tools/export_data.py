@@ -4607,6 +4607,26 @@ def check_party_weekly_targets(data, report):
                     report.error(where, f"{column.title()} names {entry.get('target')}, which is not an organization")
 
 
+def check_people_in_two_tabs(data, report):
+    """A person who is in the Visitors tab and in the Area Characters tab (VI177 to VI194 are Area Characters promoted to visitors) is kept
+    by hand in both: when a visitor shares the English name, the Japanese name or the romaji with an area character, all three and the
+    title must match, or the export warns (Cameron, 2026-11-29: leave both tabs, add a check)."""
+    area = data.get("area_characters", [])
+    for visitor in data.get("visitors", []):
+        v_keys = {"name": visitor.get("name_en"), "name_jp": visitor.get("name_jp"), "romaji": visitor.get("romaji")}
+        for person in area:
+            a_keys = {"name": person.get("name"), "name_jp": person.get("name_jp"), "romaji": person.get("romaji")}
+            shared = [k for k in v_keys if v_keys[k] and str(v_keys[k]).strip() == str(a_keys[k] or "").strip()]
+            if not shared:
+                continue
+            differs = [k for k in v_keys if str(v_keys[k] or "").strip() != str(a_keys[k] or "").strip()]
+            if str(visitor.get("title") or "").strip() != str(person.get("title") or "").strip():
+                differs.append("title")
+            if differs:
+                report.warn(f"Visitors {visitor.get('visitor_id')} / Area Characters {person.get('character_id')}",
+                            f"the same person (they share {', '.join(shared)}) but {', '.join(differs)} differ: keep both tabs in step")
+
+
 def check_campaign_staff(data, report):
     """Campaign Staff (P20): CS IDs, one of the three campaign roles, tiers 0 to 2 with the starting tier not above the highest, Available
     office or chain, and gift likes and dislikes that are shop items. Prices and rewards are Balance rows, so no such columns exist."""
@@ -6156,6 +6176,7 @@ def main():
     check_campaign_staff(data, report)
     check_segment_map(data, report)
     check_party_weekly_targets(data, report)
+    check_people_in_two_tabs(data, report)
     check_campaign_choices(data, report)
     check_venue_choices(data, report)
     check_venues(data, report)
