@@ -182,8 +182,11 @@ The Sanban tab's "low/high threshold consequence" notes (for example "LV10 canno
 
 **Each level end:** rewards from the level's bonus ranges and per-organization deltas; laws with an "every level" effect pay out; item purchase limits reset; level buffs end; cooldown starts; if a special level is due, the next one is forced in.
 
+**The party whip's Directive (2026-11-29, Cameron).** At each week's start the whip of the player's own party (the Chief Whip in the Parties tab) brings a **Directive**: one organization and a target movement in its standing, for example "raise the Fisheries Cooperative by 15 or more". It is rolled (`ensure_weekly_directive`) from the **Party Weekly Targets** tab: the rows of the player's party whose range ("40-100") holds that organization's standing now; one is picked at random, and the standing at that moment is the starting point. A week with no matching row has no Directive, and is not rolled again until the next week. The Office shows it as a card (who asks, the whip's cue, the target, and **what meeting it pays and missing it costs**, all before the player acts) and the week-end cost box says how far it has come. **At the start of Going Home**, before dues, awareness effects and decay move anything, it is settled: a positive target is met by a rise of at least that much, a negative one by a fall of at least that much; the row's Reward (met) or Penalty (missed), a target/delta list of organizations (today always Party Headquarters, BO01), is applied, and the new-week report says which. Then the next week's Directive is rolled from where the decay has left every organization. The pure rule is `PartyWeeklyTarget`; the run keeps `weekly_directive` (saved).
+
 **Each week end (Going Home):**
 
+0. The week's Directive is settled (above).
 1. Party dues are settled (shown, with the staff wages that follow them, as **End of Week Payments**: the Office box's total, its breakdown on a tap and in the week-over pop-up; `WeekPayments`, which calls the same functions as the settlement) (base 50,000円, plus 5,000円 per full 15 points of Party support above 40, plus 15% of the Funds earned Monday to Friday (counted as earned, before the Funds limit clamps a win), at most 90,000円 a week, less any National-awareness reduction, which still lowers what is owed under the limit; P17, 2026-11-24).
 2. Week-end awareness effects run.
 3. Election strength moves toward its potential.
@@ -327,6 +330,7 @@ Everything below lives in the autoload `GameState`. **Saved** means it is in `_S
 | Variable | Meaning | Saved |
 |---|---|---|
 | `bill_stance` | The lean taken on this level's bill, the standing it has cost, whether the vote was cast | yes |
+| `weekly_directive` | The party whip's Directive for this week: week, party, organization, starting standing, target, cue, reward, penalty, whether it has been read; `{ "week", "none": true }` for a week with nothing to give | yes |
 | `bill_assist` | Seats won over or worked against for the vote in front of the player | yes |
 | `statute_book` | One entry per bill voted on (Legislative Work) | yes |
 | `bills_flipped_by_influence` | Bills the influence swing turned | yes |

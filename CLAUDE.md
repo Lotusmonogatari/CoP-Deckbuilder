@@ -384,3 +384,4 @@ The September and October 2026 work is summarized at the top of `design/CHANGELO
 - Romaji follows the Japanese name order; CA46 gets a family name (2026-11-29, Cameron; branch `claude/focused-rubin-dz896z`)
 - VI175 to VI194: 114 draft visitor questions, rooms and rewards for the new visitors (2026-11-29, Cameron; branch `claude/focused-rubin-dz896z`)
 - File names with accent marks fixed; the exporter now refuses them (2026-11-29, Cameron; branch `claude/focused-rubin-dz896z`)
+- Party Weekly Targets: the party whip's weekly Directive (2026-11-29, Cameron; branch `claude/focused-rubin-dz896z`)

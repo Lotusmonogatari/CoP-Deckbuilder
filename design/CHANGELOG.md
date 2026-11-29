@@ -2465,3 +2465,17 @@ A global replace had put "ō" into names the code pulls as **file names**, so th
 | Venue Activities | VA09, VA12, VA13 Icon | `ACT_Shōtengai` | `ACT_SHOTENGAI` (the picture exists) |
 
 **Guard:** `tools/export_data.py` (check 3b) now errors on any accent mark in an icon or background name of Shop, Cosmetic Packages, Venues and Venue Activities, so this cannot slip in again. **Left alone on purpose:** the event tag `shōtengai` (the Event Options tag and the Organization Tastes lists agree with each other, and a tag is matched, not loaded) and the hand-written `art.json` search label "Shotengai and town street".
+
+## Party Weekly Targets: the party whip's weekly Directive (2026-11-29, Cameron; branch `claude/focused-rubin-dz896z`)
+
+At each week's start the whip of your own party brings one **Directive**: an organization and a target movement in how it feels about you. By the week's end a met target pays the reward and a missed one the penalty (today always standing with Party Headquarters).
+
+| Piece | What was done |
+|---|---|
+| Data | The **Party Weekly Targets** tab exports to `data/party_weekly_targets.json` (107 rows: party, organization, cue, standing range, target change, reward, penalty). Exporter checks: real party and organization, `lo-hi` range inside 0 to 100, a target that is not 0 and can be reached, only `{Booster Name}` and `{Party Leader}` in the cue, one row per party and organization, reward and penalty naming organizations. |
+| Rules | `scripts/rules/PartyWeeklyTarget.gd` (pure): range, eligible rows, the pick, making a Directive, met or missed, the cue's names. |
+| Run | `GameState`: `weekly_directive` (saved), `ensure_weekly_directive`, `weekly_directive_view`, `settle_weekly_directive`. Settled at the **start** of Going Home, before dues, awareness and decay; the next week's is rolled after the decay. A week with no matching row has no Directive. |
+| Screen | A card in the Office when the week's Directive has not been read (who asks, the cue, the target, what meeting it pays and missing it costs); a progress line in the week-end cost box; a result line in the new-week report. 13 Text rows (`directive.*`, `record.cause_directive`). |
+| Tests | `tests/test_party_weekly_target.gd`, 12 tests: the rules, the data, a met and a missed week, going home, saving. |
+| Decisions (Cameron, 2026-11-29) | The whip always delivers it (never the researcher); the reward and penalty are standing with Party Headquarters as written; a week with no matching row has no Directive. |
+| Open | The cues spell "disucssion" in the "{Party Leader} is meeting..." lines (left as written). The Booster Name column is only checked against the Boosters tab; the game shows the Boosters tab's name. |

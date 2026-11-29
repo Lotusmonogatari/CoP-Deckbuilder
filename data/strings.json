@@ -13564,5 +13564,96 @@
     "english": "Rush request on: pick a room (tap again to turn it off)",
     "placeholders": null,
     "notes": "P21 phase E (2026-11-26); a draft for Cameron to edit."
+  },
+  {
+    "key": "record.cause_directive",
+    "where": "Party Weekly Targets: record.cause_directive",
+    "english": "The whip's Directive",
+    "placeholders": null,
+    "notes": "Party Weekly Targets (2026-11-29); a draft for Cameron to edit. Shown in your Record as the reason a standing changed."
+  },
+  {
+    "key": "directive.title",
+    "where": "Party Weekly Targets: directive.title",
+    "english": "The Whip's Directive",
+    "placeholders": null,
+    "notes": "Party Weekly Targets (2026-11-29); a draft for Cameron to edit. The title of the card the party whip brings at the start of each week."
+  },
+  {
+    "key": "directive.tag",
+    "where": "Party Weekly Targets: directive.tag",
+    "english": "DIRECTIVE",
+    "placeholders": null,
+    "notes": "Party Weekly Targets (2026-11-29); a draft for Cameron to edit. The small tag above the card's title."
+  },
+  {
+    "key": "directive.from",
+    "where": "Party Weekly Targets: directive.from",
+    "english": "{whip}, {title}",
+    "placeholders": "title, whip",
+    "notes": "Party Weekly Targets (2026-11-29); a draft for Cameron to edit. Who is speaking: the party whip's name and post."
+  },
+  {
+    "key": "directive.target_up",
+    "where": "Party Weekly Targets: directive.target_up",
+    "english": "Raise your standing with {booster} by {count} or more by the end of the week.",
+    "placeholders": "booster, count",
+    "notes": "Party Weekly Targets (2026-11-29); a draft for Cameron to edit. What the Directive asks when the target is a rise."
+  },
+  {
+    "key": "directive.target_down",
+    "where": "Party Weekly Targets: directive.target_down",
+    "english": "Lower your standing with {booster} by {count} or more by the end of the week.",
+    "placeholders": "booster, count",
+    "notes": "Party Weekly Targets (2026-11-29); a draft for Cameron to edit. What the Directive asks when the target is a fall."
+  },
+  {
+    "key": "directive.if_met",
+    "where": "Party Weekly Targets: directive.if_met",
+    "english": "If you do: {effects}.",
+    "placeholders": "effects",
+    "notes": "Party Weekly Targets (2026-11-29); a draft for Cameron to edit. What meeting the Directive pays, shown before the player acts."
+  },
+  {
+    "key": "directive.if_missed",
+    "where": "Party Weekly Targets: directive.if_missed",
+    "english": "If you do not: {effects}.",
+    "placeholders": "effects",
+    "notes": "Party Weekly Targets (2026-11-29); a draft for Cameron to edit. What missing the Directive costs, shown before the player acts."
+  },
+  {
+    "key": "directive.understood",
+    "where": "Party Weekly Targets: directive.understood",
+    "english": "Understood",
+    "placeholders": null,
+    "notes": "Party Weekly Targets (2026-11-29); a draft for Cameron to edit. The button that closes the Directive card."
+  },
+  {
+    "key": "directive.progress",
+    "where": "Party Weekly Targets: directive.progress",
+    "english": "Directive: {booster} {moved} so far, target {target}.",
+    "placeholders": "booster, moved, target",
+    "notes": "Party Weekly Targets (2026-11-29); a draft for Cameron to edit. A line in the week-end cost box: how far the week's target has come."
+  },
+  {
+    "key": "directive.progress_on_track",
+    "where": "Party Weekly Targets: directive.progress_on_track",
+    "english": "Directive: {booster} {moved} so far. You have met the target.",
+    "placeholders": "booster, moved",
+    "notes": "Party Weekly Targets (2026-11-29); a draft for Cameron to edit. The same line once the target is already met."
+  },
+  {
+    "key": "directive.result_met",
+    "where": "Party Weekly Targets: directive.result_met",
+    "english": "{whip}'s Directive was met: {booster} moved {moved}. {effects}.",
+    "placeholders": "booster, effects, moved, whip",
+    "notes": "Party Weekly Targets (2026-11-29); a draft for Cameron to edit. A line in the new-week report when the target was met."
+  },
+  {
+    "key": "directive.result_missed",
+    "where": "Party Weekly Targets: directive.result_missed",
+    "english": "{whip}'s Directive was missed: {booster} moved {moved}, the target was {target}. {effects}.",
+    "placeholders": "booster, effects, moved, target, whip",
+    "notes": "Party Weekly Targets (2026-11-29); a draft for Cameron to edit. A line in the new-week report when the target was missed."
   }
 ]

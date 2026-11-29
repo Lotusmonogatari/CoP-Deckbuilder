@@ -1420,6 +1420,22 @@ SHEETS = {
     # P20 (2026-11-26, Cameron): the election cycles. Banners < Campaign Open < Election Day (YY.MM.DD). Exactly one cycle may have Player Runs N,
     # and it is the last: the player steps aside and the run ends on its Election Day.
     # P21 phase C (2026-11-26, Cameron): which organizations each segment is made of and the suit that moves it. An organization may be in several segments.
+    # Party Weekly Targets (2026-11-29, Cameron): at each week's start the party whip sets one Directive, a target opinion movement for one
+    # organization; by the week's end the movement is met (Reward) or missed (Penalty). A row is one party's Directive for one organization.
+    "Party Weekly Targets": {
+        "out": "party_weekly_targets.json",
+        "optional_sheet": True,
+        "columns": [
+            ("Party ID", "party_id", "id"),
+            ("Booster ID", "booster_id", "id"),
+            ("Booster Name", "booster_name", "str"),
+            ("Directive Cue", "directive_cue", "str"),
+            ("Trigger Opinion Range Threshold", "range", "str"),
+            ("Target Opinion Change at end of week", "target_change", "int"),
+            ("Reward", "reward", "target_delta_list"),
+            ("Penalty", "penalty", "target_delta_list"),
+        ],
+    },
     "Segment Map": {
         "out": "segment_map.json",
         "key": "segment_id",
@@ -4543,6 +4559,52 @@ def check_segment_map(data, report):
                 report.error("Segment Map", f"{sid} names {org}, which is not an organization")
 
 
+def check_party_weekly_targets(data, report):
+    """Party Weekly Targets: each row names a party and an organization that exist, an opinion range 'lo-hi' inside 0 to 100, a target change
+    that is not 0 and fits the range (+ must still be reachable below 100, - above 0), a cue that only uses {Booster Name} and {Party Leader},
+    and a reward and a penalty that name organizations. A pair of party and organization appears once."""
+    parties = {str(p.get("party_id")) for p in data.get("parties", [])}
+    boosters = {str(b.get("booster_id")): str(b.get("name_en")) for b in data.get("boosters", [])}
+    seen = set()
+    for index, row in enumerate(data.get("party_weekly_targets", []), 1):
+        where = f"Party Weekly Targets row {index + 1} ({row.get('party_id')} {row.get('booster_id')})"
+        if row.get("party_id") not in parties:
+            report.error(where, f"{row.get('party_id')} is not a party in the Parties tab")
+        if row.get("booster_id") not in boosters:
+            report.error(where, f"{row.get('booster_id')} is not an organization")
+        elif str(row.get("booster_name")) != boosters[row["booster_id"]]:
+            report.warn(where, f"Booster Name '{row.get('booster_name')}' differs from the Boosters tab ('{boosters[row['booster_id']]}'); the game shows the Boosters tab's")
+        pair = (row.get("party_id"), row.get("booster_id"))
+        if pair in seen:
+            report.error(where, "this party and organization already have a Directive; keep one row for each pair")
+        seen.add(pair)
+        match = re.fullmatch(r"(\d{1,3})-(\d{1,3})", str(row.get("range") or "").strip())
+        if not match or not (0 <= int(match.group(1)) <= int(match.group(2)) <= 100):
+            report.error(where, f"Trigger Opinion Range '{row.get('range')}' must look like 40-100 (low to high, 0 to 100)")
+        else:
+            high = int(match.group(2))
+            low = int(match.group(1))
+            change = row.get("target_change")
+            if not change:
+                report.error(where, "Target Opinion Change must be a number other than 0")
+            elif change > 0 and high + change > 100 + 0 and low + change > 100:
+                report.error(where, f"a rise of {change} cannot be reached from {low} to {high}: standing stops at 100")
+            elif change < 0 and low + change < 0 and high + change < 0:
+                report.error(where, f"a fall of {-change} cannot be reached from {low} to {high}: standing stops at 0")
+        placeholders = set(re.findall(r"\{([^}]*)\}", str(row.get("directive_cue") or "")))
+        if not row.get("directive_cue"):
+            report.error(where, "the Directive Cue is empty")
+        for name in placeholders - {"Booster Name", "Party Leader"}:
+            report.error(where, f"the cue uses {{{name}}}; only {{Booster Name}} and {{Party Leader}} are filled in")
+        for column in ("reward", "penalty"):
+            entries = row.get(column) or []
+            if not entries:
+                report.error(where, f"{column.title()} is empty")
+            for entry in entries:
+                if str(entry.get("target")) not in boosters:
+                    report.error(where, f"{column.title()} names {entry.get('target')}, which is not an organization")
+
+
 def check_campaign_staff(data, report):
     """Campaign Staff (P20): CS IDs, one of the three campaign roles, tiers 0 to 2 with the starting tier not above the highest, Available
     office or chain, and gift likes and dislikes that are shop items. Prices and rewards are Balance rows, so no such columns exist."""
@@ -6091,6 +6153,7 @@ def main():
     check_election_cycles(data, report)
     check_campaign_staff(data, report)
     check_segment_map(data, report)
+    check_party_weekly_targets(data, report)
     check_campaign_choices(data, report)
     check_venue_choices(data, report)
     check_venues(data, report)

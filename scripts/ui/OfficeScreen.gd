@@ -168,6 +168,8 @@ var _campaign_card_panel: Overlay
 var _campaign_end_panel: Overlay
 ## The Blunder! card and its result (P21 phase B).
 var _blunder_panel: Overlay
+## The party whip's Directive for the week (2026-11-29): a card at the start of each week, read once.
+var _directive_panel: Overlay
 var _draft_ids: Array = []
 ## The draft adds a second member visit (2026-11-05).
 var _draft_extra_visit := false
@@ -558,7 +560,7 @@ func _build() -> void:
 	_refresh_resources()
 	_refresh_calendar()
 	# The campaign's own cards come before anything else that day (P20 phase D); each closes into a fresh build, which checks for the next.
-	if not _week_report_open and (_show_campaign_card_if_due() or _show_blunder_if_any()):
+	if not _week_report_open and (_show_campaign_card_if_due() or _show_blunder_if_any() or _show_directive_if_unseen()):
 		_building = false
 		return
 	_show_trigger_alerts_if_any()
@@ -665,6 +667,12 @@ func _build_week_controls() -> void:
 	_campaign_card_panel.show_back = false
 	_campaign_card_panel.confirmed.connect(_on_campaign_card_done)
 	add_child(_campaign_card_panel)
+	_directive_panel = Overlay.new()
+	_directive_panel.name = "DirectivePanel"
+	_directive_panel.dismissable = false
+	_directive_panel.show_back = false
+	_directive_panel.confirmed.connect(_on_directive_read)
+	add_child(_directive_panel)
 	_blunder_panel = Overlay.new()
 	_blunder_panel.name = "BlunderPanel"
 	_blunder_panel.dismissable = false
@@ -863,6 +871,10 @@ func _week_cost_rows() -> Array[Control]:
 			out.append(UiKit.line(Text.say("office.week_cost_backings", {"names": ", ".join(PackedStringArray(withdrawn))}), "SmallLabel"))
 	if int(staff["wages_missed"]) > 0:
 		out.append(UiKit.line(Text.say("staff.week_warning", {"yen": int(staff["wages"])}), "SmallLabel"))
+	if GameState.weekly_directive_active():
+		var directive := GameState.weekly_directive_view()
+		out.append(UiKit.line(Text.say("directive.progress_on_track" if bool(directive["on_track"]) else "directive.progress",
+			{"booster": str(directive["booster"]), "moved": "%+d" % int(directive["moved"]), "target": "%+d" % int(directive["target"])}), "SmallLabel"))
 	out.append(UiKit.line(Text.say("office.week_cost_settle"), "SmallLabel"))
 	return out
 
@@ -910,6 +922,33 @@ func _show_campaign_card_if_due() -> bool:
 		CampaignLook.end()
 		return true
 	return false
+
+
+## The party whip's Directive for the week, as a card: who asks, what they ask, and what meeting or missing it pays, all before the player acts.
+## True when the card went up. Read once: the card closes into a fresh build, which checks for the next thing owed.
+func _show_directive_if_unseen() -> bool:
+	GameState.ensure_weekly_directive()
+	if GameState.is_in_level() or _directive_panel == null or not GameState.weekly_directive_unseen():
+		return false
+	var view := GameState.weekly_directive_view()
+	var target := int(view["target"])
+	var body: Array[Control] = [
+		UiKit.line(Text.say("directive.from", {"whip": str(view["whip"]), "title": str(view["whip_title"])}), "SmallLabel"),
+		UiKit.line(str(view["cue"])),
+		UiKit.line(Text.say("directive.target_up" if target > 0 else "directive.target_down", {"booster": str(view["booster"]), "count": absi(target)})),
+		UiKit.line(Text.say("directive.if_met", {"effects": GameState.weekly_directive_effects_text(view["reward"])}), "SmallLabel"),
+		UiKit.line(Text.say("directive.if_missed", {"effects": GameState.weekly_directive_effects_text(view["penalty"])}), "SmallLabel"),
+	]
+	_directive_panel.open_card({"tag": Text.say("directive.tag"), "tag_kind": PopupCardStyles.ACCENT, "title": Text.say("directive.title"),
+		"body": body}, Text.say("directive.understood"))
+	return true
+
+
+## The Directive is read: it is marked, and the Office builds again to check for the next card.
+func _on_directive_read() -> void:
+	GameState.mark_weekly_directive_seen()
+	SaveManager.autosave()
+	_build.call_deferred()
 
 
 ## The first waiting Blunder! (P21 phase B), as a card: what it costs, and a button to have a Media Spokesperson handle it (with its price in PC and why not,
@@ -978,6 +1017,8 @@ var _week_report_open := false
 ## The week's report is closed: the phase banner the new date brings (P20) comes next.
 func _on_new_week_closed() -> void:
 	_week_report_open = false
+	if _show_directive_if_unseen():
+		return
 	if not _show_campaign_card_if_due() and _venues != null:
 		_venues.show_campaign_banner_if_due()
 
@@ -996,6 +1037,8 @@ func _go_home() -> void:
 	rows.append_array(_dues_report_rows(result.get("dues", {})))
 	rows.append_array(StaffAssignmentsView.report_rows(GameState.take_staff_report()))
 	rows.append_array(StaffLoyaltyView.week_rows(result.get("staff", {})))
+	for directive_line: String in result.get("directive", []):
+		rows.append(UiKit.line(directive_line))
 	for awareness_line: String in result.get("awareness", []):
 		rows.append(UiKit.line(awareness_line, "SmallLabel"))
 	for campaign_line: String in result.get("campaign", []):

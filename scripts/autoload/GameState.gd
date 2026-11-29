@@ -612,6 +612,10 @@ var patron_news: Dictionary = {}
 ## cleared when a level begins, ends or is abandoned.
 var bill_stance: Dictionary = {}
 
+## The party whip's Directive for this week (2026-11-29, PartyWeeklyTarget): {} before the week's is rolled; { "week", "none": true } for a
+## week with no row to give; otherwise the Directive itself. Saved, so a week in progress keeps its target and its starting standing.
+var weekly_directive: Dictionary = {}
+
 
 func _ready() -> void:
 	protagonist_id = str(DataDB.player.get("player_id", ""))
@@ -708,7 +712,7 @@ const _SAVED_FIELDS := [
 	"town_hall_active", "steering_committee_active", "funding_frozen_active", "time_units", "calendar", "week_funds_earned", "dues_balance", "awareness", "awareness_streaks", "election_strength", "xp_earned_total", "campaign_fund", "campaign_capital", "venues_opened", "campaign_staff_hired", "campaign_staff_unlocked", "campaign_van_tier", "campaign_actions_week", "campaign_staff_weeks", "campaign_howto_seen", "campaign_banners_shown", "campaign_moments_week", "campaign_moment_open", "campaign_draw_day", "scene_cooldowns", "scene_colleagues", "campaign_challenges", "campaign_favors", "van_speech_done", "trims_done", "staff_mentored", "staff_pepped", "rush_day", "suit_plays", "segment_debits", "decay_holds", "hold_streaks", "cap_calls_done", "awareness_paid_months", "funds_cap_petitions", "selection_results", "campaign_polls", "campaign_last_poll", "campaign_poll_parts", "campaign_poll_late", "campaign_office_opened_on", "election_results", "event_last_at", "discovered_levels", "dated_events_done", "decision_log", "pending_activations", "scene_runtime", "whip_picks", "whip_locks", "run_seed", "venue_days", "venue_heard_once", "venue_activity_log", "venue_activity_totals", "staff_activity_hours", "overheard_moves", "overheard_fired", "overheard_recent", "venue_choice_rolls", "codex_found", "room_files", "held_tips", "special_levels", "special_forced",
 	"stage_type_results", "lifetime_gaffes", "stages_lost_to_gaffes",
 	"gaffe_penalty_applied", "bills_flipped_by_influence", "statute_book", "faced_people", "met_characters", "run_stats",
-	"bill_stance",
+	"bill_stance", "weekly_directive",
 	"patron_requests", "enacted_components", "patron_runtime", "patron_composed", "patron_armed",
 	"bill_assist", "patron_news", "patron_drafts", "draft_counter", "last_draft_at",
 	"promises", "promises_broken_unseen", "promise_serial", "scheduled_events",
@@ -947,6 +951,7 @@ func reset_crisis_triggers() -> void:
 	week_funds_earned = 0
 	dues_balance = 0
 	reset_awareness()
+	weekly_directive = {}
 	election_strength = 0.0
 	xp_earned_total = 0
 	campaign_fund = 0
@@ -5602,6 +5607,7 @@ func end_work_week() -> void:
 func go_home() -> Dictionary:
 	if not in_weekend():
 		end_work_week()
+	var directive_lines := settle_weekly_directive()   # first: the week's own work counts, before dues, awareness and decay move anything
 	var dues := _settle_dues()
 	staff_day_sync(true)   # the day being left counts if it was confirmed
 	var staff_report := _settle_staff_week()
@@ -5616,9 +5622,93 @@ func go_home() -> Dictionary:
 	_apply_week_decay()
 	var decay_lines := _apply_pc_and_meter_decay()
 	_recover_credibility()
+	ensure_weekly_directive()   # the new week's Directive, from where the decay has left every organization
 	check_crisis_triggers()
 	event_roll_due = true
-	return {"date": calendar_date_text(), "dues": dues, "awareness": awareness_lines, "staff": staff_report, "campaign": campaign_lines, "decay": decay_lines}
+	return {"date": calendar_date_text(), "dues": dues, "awareness": awareness_lines, "staff": staff_report, "campaign": campaign_lines, "decay": decay_lines, "directive": directive_lines}
+
+
+# ---------------------------------------------------------------------------
+# The party whip's weekly Directive (2026-11-29, Cameron). PartyWeeklyTarget holds the rules; this is the run's side of it.
+
+## Rolls this week's Directive if the week has none: one row of the player's own party whose range holds the organization's standing now.
+## A week with nothing to give is remembered as such, so the roll is not repeated every time the Office draws.
+func ensure_weekly_directive() -> void:
+	var week := int(calendar.get("week", 0))
+	if not weekly_directive.is_empty() and int(weekly_directive.get("week", -1)) == week:
+		return
+	weekly_directive = {"week": week, "none": true}
+	var party_id := _player_party_id()
+	if party_id.is_empty():
+		return
+	var row := PartyWeeklyTarget.pick(PartyWeeklyTarget.eligible(DataDB.party_weekly_targets, party_id, booster_standing), randf())
+	if row.is_empty():
+		return
+	weekly_directive = PartyWeeklyTarget.make(row, week, int(booster_standing.get(str(row["booster_id"]), 0)))
+
+
+func weekly_directive_active() -> bool:
+	return weekly_directive.has("booster_id")
+
+
+## True while the whip's Directive for the week has not been read yet (the Office shows it as a card).
+func weekly_directive_unseen() -> bool:
+	return weekly_directive_active() and not bool(weekly_directive.get("seen", false))
+
+
+func mark_weekly_directive_seen() -> void:
+	if weekly_directive_active():
+		weekly_directive["seen"] = true
+
+
+## What the screens show of this week's Directive, or {} when there is none: { whip, whip_title, cue, booster, target, moved, on_track,
+## reward, penalty } (reward and penalty are the target/delta lists, for the screen to word).
+func weekly_directive_view() -> Dictionary:
+	if not weekly_directive_active():
+		return {}
+	var party := DataDB.get_party_by_id(str(weekly_directive.get("party_id", "")))
+	var whip := DataDB.get_opponent(str(party.get("chief_whip_opp_id", "")))
+	var leader := DataDB.get_opponent(str(party.get("leader_opp_id", "")))
+	var booster_id := str(weekly_directive["booster_id"])
+	var booster_name := str(DataDB.get_booster(booster_id).get("name_en", booster_id))
+	var now := int(booster_standing.get(booster_id, 0))
+	return {
+		"whip": str(whip.get("name", "")), "whip_title": str(whip.get("title", "")),
+		"cue": PartyWeeklyTarget.cue_text(weekly_directive, booster_name, str(leader.get("name", ""))),
+		"booster": booster_name, "booster_id": booster_id, "target": int(weekly_directive["target"]),
+		"moved": PartyWeeklyTarget.moved(weekly_directive, now), "on_track": PartyWeeklyTarget.is_met(weekly_directive, now),
+		"reward": weekly_directive["reward"], "penalty": weekly_directive["penalty"],
+	}
+
+
+## "Party Headquarters +3, Party Faction -1" for a reward or penalty list ({ target, delta } entries), for the card that shows what is at stake.
+func weekly_directive_effects_text(entries: Array) -> String:
+	var parts: Array[String] = []
+	for entry: Variant in entries:
+		if entry is Dictionary:
+			var id := str((entry as Dictionary).get("target", ""))
+			parts.append("%s %+d" % [DataDB.get_booster(id).get("name_en", id), int((entry as Dictionary).get("delta", 0))])
+	return ", ".join(PackedStringArray(parts))
+
+
+## The week ends: the Directive is met or missed, its reward or penalty is applied, and the lines for the week's report come back.
+func settle_weekly_directive() -> Array[String]:
+	var lines: Array[String] = []
+	if not weekly_directive_active():
+		weekly_directive = {}
+		return lines
+	var view := weekly_directive_view()
+	var directive := weekly_directive
+	weekly_directive = {}
+	var met := PartyWeeklyTarget.is_met(directive, int(booster_standing.get(str(directive["booster_id"]), 0)))
+	var before := _cause
+	_cause = Text.say("record.cause_directive")
+	var applied := _apply_reward_entries((directive["reward"] if met else directive["penalty"]) as Array)
+	_cause = before
+	lines.append(Text.say("directive.result_met" if met else "directive.result_missed",
+		{"whip": str(view["whip"]), "booster": str(view["booster"]), "moved": "%+d" % int(view["moved"]), "target": "%+d" % int(view["target"]),
+		"effects": _describe_grant_outcomes(applied)}))
+	return lines
 
 
 ## What the awareness effects take off the base dues (National Awareness at 80

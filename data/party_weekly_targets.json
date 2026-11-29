@@ -1,0 +1,2142 @@
+[
+  {
+    "party_id": "PT05",
+    "booster_id": "BO10",
+    "booster_name": "Agricultural Cooperatives",
+    "directive_cue": "Lobbyists from the {Booster Name} are talking you up in the hallways. Surely you can see how that is causing confusion among our members. Please address that this week.",
+    "range": "40-100",
+    "target_change": -15,
+    "reward": [
+      {
+        "target": "BO01",
+        "delta": 3
+      }
+    ],
+    "penalty": [
+      {
+        "target": "BO01",
+        "delta": -4
+      }
+    ]
+  },
+  {
+    "party_id": "PT01",
+    "booster_id": "BO10",
+    "booster_name": "Agricultural Cooperatives",
+    "directive_cue": "Our whips want to see you working well with the {Booster Name} more this week.",
+    "range": "0-30",
+    "target_change": 5,
+    "reward": [
+      {
+        "target": "BO01",
+        "delta": 1
+      }
+    ],
+    "penalty": [
+      {
+        "target": "BO01",
+        "delta": -1
+      }
+    ]
+  },
+  {
+    "party_id": "PT06",
+    "booster_id": "BO10",
+    "booster_name": "Agricultural Cooperatives",
+    "directive_cue": "The party wants to focus on improving relationships with the {Booster Name}. You can help us achieve that goal, right?",
+    "range": "0-45",
+    "target_change": 10,
+    "reward": [
+      {
+        "target": "BO01",
+        "delta": 2
+      }
+    ],
+    "penalty": [
+      {
+        "target": "BO01",
+        "delta": -2
+      }
+    ]
+  },
+  {
+    "party_id": "PT02",
+    "booster_id": "BO10",
+    "booster_name": "Agricultural Cooperatives",
+    "directive_cue": "The {Booster Name} are a priority this week. Please make sure they like how you are speaking and acting.",
+    "range": "0-50",
+    "target_change": 15,
+    "reward": [
+      {
+        "target": "BO01",
+        "delta": 3
+      }
+    ],
+    "penalty": [
+      {
+        "target": "BO01",
+        "delta": -4
+      }
+    ]
+  },
+  {
+    "party_id": "PT03",
+    "booster_id": "BO10",
+    "booster_name": "Agricultural Cooperatives",
+    "directive_cue": "{Party Leader} is meeting with representatives from the {Booster Name} next week. Best that your style resonates this week so that you come up in the disucssion next week.",
+    "range": "0-75",
+    "target_change": 25,
+    "reward": [
+      {
+        "target": "BO01",
+        "delta": 5
+      }
+    ],
+    "penalty": [
+      {
+        "target": "BO01",
+        "delta": -10
+      }
+    ]
+  },
+  {
+    "party_id": "PT06",
+    "booster_id": "BO28",
+    "booster_name": "Ainu Community Council",
+    "directive_cue": "Lobbyists from the {Booster Name} are talking you up in the hallways. Surely you can see how that is causing confusion among our members. Please address that this week.",
+    "range": "40-100",
+    "target_change": -15,
+    "reward": [
+      {
+        "target": "BO01",
+        "delta": 3
+      }
+    ],
+    "penalty": [
+      {
+        "target": "BO01",
+        "delta": -4
+      }
+    ]
+  },
+  {
+    "party_id": "PT04",
+    "booster_id": "BO28",
+    "booster_name": "Ainu Community Council",
+    "directive_cue": "Our whips noticed the folks from the {Booster Name} floating around you frequently. You should tone that down this week. Understand?",
+    "range": "50-100",
+    "target_change": -5,
+    "reward": [
+      {
+        "target": "BO01",
+        "delta": 1
+      }
+    ],
+    "penalty": [
+      {
+        "target": "BO01",
+        "delta": -1
+      }
+    ]
+  },
+  {
+    "party_id": "PT03",
+    "booster_id": "BO28",
+    "booster_name": "Ainu Community Council",
+    "directive_cue": "Our whips want to see you working well with the {Booster Name} more this week.",
+    "range": "0-30",
+    "target_change": 5,
+    "reward": [
+      {
+        "target": "BO01",
+        "delta": 1
+      }
+    ],
+    "penalty": [
+      {
+        "target": "BO01",
+        "delta": -1
+      }
+    ]
+  },
+  {
+    "party_id": "PT02",
+    "booster_id": "BO28",
+    "booster_name": "Ainu Community Council",
+    "directive_cue": "{Party Leader} is meeting with representatives from the {Booster Name} next week. Best that your style resonates this week so that you come up in the disucssion next week.",
+    "range": "0-75",
+    "target_change": 25,
+    "reward": [
+      {
+        "target": "BO01",
+        "delta": 5
+      }
+    ],
+    "penalty": [
+      {
+        "target": "BO01",
+        "delta": -10
+      }
+    ]
+  },
+  {
+    "party_id": "PT05",
+    "booster_id": "BO29",
+    "booster_name": "Ainu Language and Culture Foundation",
+    "directive_cue": "Party leaders are concerned about how you are favoring the {Booster Name}. Can you put some distance between you and them this week?",
+    "range": "45-100",
+    "target_change": -10,
+    "reward": [
+      {
+        "target": "BO01",
+        "delta": 2
+      }
+    ],
+    "penalty": [
+      {
+        "target": "BO01",
+        "delta": -2
+      }
+    ]
+  },
+  {
+    "party_id": "PT02",
+    "booster_id": "BO29",
+    "booster_name": "Ainu Language and Culture Foundation",
+    "directive_cue": "{Party Leader} is meeting with representatives from the {Booster Name} next week. Best that your style resonates this week so that you come up in the disucssion next week.",
+    "range": "0-75",
+    "target_change": 25,
+    "reward": [
+      {
+        "target": "BO01",
+        "delta": 5
+      }
+    ],
+    "penalty": [
+      {
+        "target": "BO01",
+        "delta": -10
+      }
+    ]
+  },
+  {
+    "party_id": "PT02",
+    "booster_id": "BO19",
+    "booster_name": "Buddhist Temples Association",
+    "directive_cue": "Our whips noticed the folks from the {Booster Name} floating around you frequently. You should tone that down this week. Understand?",
+    "range": "50-100",
+    "target_change": -5,
+    "reward": [
+      {
+        "target": "BO01",
+        "delta": 1
+      }
+    ],
+    "penalty": [
+      {
+        "target": "BO01",
+        "delta": -1
+      }
+    ]
+  },
+  {
+    "party_id": "PT05",
+    "booster_id": "BO19",
+    "booster_name": "Buddhist Temples Association",
+    "directive_cue": "Our whips noticed the folks from the {Booster Name} floating around you frequently. You should tone that down this week. Understand?",
+    "range": "50-100",
+    "target_change": -5,
+    "reward": [
+      {
+        "target": "BO01",
+        "delta": 1
+      }
+    ],
+    "penalty": [
+      {
+        "target": "BO01",
+        "delta": -1
+      }
+    ]
+  },
+  {
+    "party_id": "PT06",
+    "booster_id": "BO19",
+    "booster_name": "Buddhist Temples Association",
+    "directive_cue": "Our whips noticed the folks from the {Booster Name} floating around you frequently. You should tone that down this week. Understand?",
+    "range": "50-100",
+    "target_change": -5,
+    "reward": [
+      {
+        "target": "BO01",
+        "delta": 1
+      }
+    ],
+    "penalty": [
+      {
+        "target": "BO01",
+        "delta": -1
+      }
+    ]
+  },
+  {
+    "party_id": "PT01",
+    "booster_id": "BO19",
+    "booster_name": "Buddhist Temples Association",
+    "directive_cue": "{Party Leader} is meeting with representatives from the {Booster Name} next week. Best that your style resonates this week so that you come up in the disucssion next week.",
+    "range": "0-75",
+    "target_change": 25,
+    "reward": [
+      {
+        "target": "BO01",
+        "delta": 5
+      }
+    ],
+    "penalty": [
+      {
+        "target": "BO01",
+        "delta": -10
+      }
+    ]
+  },
+  {
+    "party_id": "PT01",
+    "booster_id": "BO32",
+    "booster_name": "Candidate Selection Committee",
+    "directive_cue": "The party wants to focus on improving relationships with the {Booster Name}. You can help us achieve that goal, right?",
+    "range": "0-45",
+    "target_change": 10,
+    "reward": [
+      {
+        "target": "BO01",
+        "delta": 2
+      }
+    ],
+    "penalty": [
+      {
+        "target": "BO01",
+        "delta": -2
+      }
+    ]
+  },
+  {
+    "party_id": "PT02",
+    "booster_id": "BO21",
+    "booster_name": "Care and Welfare Council",
+    "directive_cue": "Our whips want to see you working well with the {Booster Name} more this week.",
+    "range": "0-30",
+    "target_change": 5,
+    "reward": [
+      {
+        "target": "BO01",
+        "delta": 1
+      }
+    ],
+    "penalty": [
+      {
+        "target": "BO01",
+        "delta": -1
+      }
+    ]
+  },
+  {
+    "party_id": "PT03",
+    "booster_id": "BO21",
+    "booster_name": "Care and Welfare Council",
+    "directive_cue": "Our whips want to see you working well with the {Booster Name} more this week.",
+    "range": "0-30",
+    "target_change": 5,
+    "reward": [
+      {
+        "target": "BO01",
+        "delta": 1
+      }
+    ],
+    "penalty": [
+      {
+        "target": "BO01",
+        "delta": -1
+      }
+    ]
+  },
+  {
+    "party_id": "PT01",
+    "booster_id": "BO21",
+    "booster_name": "Care and Welfare Council",
+    "directive_cue": "This is coming from the top. You need to make sure the {Booster Name} is talking up your name. Focus on that this week.",
+    "range": "0-65",
+    "target_change": 20,
+    "reward": [
+      {
+        "target": "BO01",
+        "delta": 4
+      }
+    ],
+    "penalty": [
+      {
+        "target": "BO01",
+        "delta": -8
+      }
+    ]
+  },
+  {
+    "party_id": "PT01",
+    "booster_id": "BO05",
+    "booster_name": "Chamber of Commerce",
+    "directive_cue": "Lobbyists from the {Booster Name} are talking you up in the hallways. Surely you can see how that is causing confusion among our members. Please address that this week.",
+    "range": "40-100",
+    "target_change": -15,
+    "reward": [
+      {
+        "target": "BO01",
+        "delta": 3
+      }
+    ],
+    "penalty": [
+      {
+        "target": "BO01",
+        "delta": -4
+      }
+    ]
+  },
+  {
+    "party_id": "PT02",
+    "booster_id": "BO05",
+    "booster_name": "Chamber of Commerce",
+    "directive_cue": "Party leaders are concerned about how you are favoring the {Booster Name}. Can you put some distance between you and them this week?",
+    "range": "45-100",
+    "target_change": -10,
+    "reward": [
+      {
+        "target": "BO01",
+        "delta": 2
+      }
+    ],
+    "penalty": [
+      {
+        "target": "BO01",
+        "delta": -2
+      }
+    ]
+  },
+  {
+    "party_id": "PT03",
+    "booster_id": "BO05",
+    "booster_name": "Chamber of Commerce",
+    "directive_cue": "Party leaders are concerned about how you are favoring the {Booster Name}. Can you put some distance between you and them this week?",
+    "range": "45-100",
+    "target_change": -10,
+    "reward": [
+      {
+        "target": "BO01",
+        "delta": 2
+      }
+    ],
+    "penalty": [
+      {
+        "target": "BO01",
+        "delta": -2
+      }
+    ]
+  },
+  {
+    "party_id": "PT04",
+    "booster_id": "BO05",
+    "booster_name": "Chamber of Commerce",
+    "directive_cue": "The party wants to focus on improving relationships with the {Booster Name}. You can help us achieve that goal, right?",
+    "range": "0-45",
+    "target_change": 10,
+    "reward": [
+      {
+        "target": "BO01",
+        "delta": 2
+      }
+    ],
+    "penalty": [
+      {
+        "target": "BO01",
+        "delta": -2
+      }
+    ]
+  },
+  {
+    "party_id": "PT05",
+    "booster_id": "BO05",
+    "booster_name": "Chamber of Commerce",
+    "directive_cue": "{Party Leader} is meeting with representatives from the {Booster Name} next week. Best that your style resonates this week so that you come up in the disucssion next week.",
+    "range": "0-75",
+    "target_change": 25,
+    "reward": [
+      {
+        "target": "BO01",
+        "delta": 5
+      }
+    ],
+    "penalty": [
+      {
+        "target": "BO01",
+        "delta": -10
+      }
+    ]
+  },
+  {
+    "party_id": "PT06",
+    "booster_id": "BO14",
+    "booster_name": "Commuter Committee",
+    "directive_cue": "Party leaders are concerned about how you are favoring the {Booster Name}. Can you put some distance between you and them this week?",
+    "range": "45-100",
+    "target_change": -10,
+    "reward": [
+      {
+        "target": "BO01",
+        "delta": 2
+      }
+    ],
+    "penalty": [
+      {
+        "target": "BO01",
+        "delta": -2
+      }
+    ]
+  },
+  {
+    "party_id": "PT03",
+    "booster_id": "BO14",
+    "booster_name": "Commuter Committee",
+    "directive_cue": "Our whips want to see you working well with the {Booster Name} more this week.",
+    "range": "0-30",
+    "target_change": 5,
+    "reward": [
+      {
+        "target": "BO01",
+        "delta": 1
+      }
+    ],
+    "penalty": [
+      {
+        "target": "BO01",
+        "delta": -1
+      }
+    ]
+  },
+  {
+    "party_id": "PT05",
+    "booster_id": "BO14",
+    "booster_name": "Commuter Committee",
+    "directive_cue": "Our whips want to see you working well with the {Booster Name} more this week.",
+    "range": "0-30",
+    "target_change": 5,
+    "reward": [
+      {
+        "target": "BO01",
+        "delta": 1
+      }
+    ],
+    "penalty": [
+      {
+        "target": "BO01",
+        "delta": -1
+      }
+    ]
+  },
+  {
+    "party_id": "PT01",
+    "booster_id": "BO14",
+    "booster_name": "Commuter Committee",
+    "directive_cue": "The {Booster Name} is a priority this week. Please make sure they like how you are speaking and acting.",
+    "range": "0-50",
+    "target_change": 15,
+    "reward": [
+      {
+        "target": "BO01",
+        "delta": 3
+      }
+    ],
+    "penalty": [
+      {
+        "target": "BO01",
+        "delta": -4
+      }
+    ]
+  },
+  {
+    "party_id": "PT04",
+    "booster_id": "BO18",
+    "booster_name": "Constituency Voters",
+    "directive_cue": "{Party Leader} is meeting with voters from your district next week. Best that your style resonates this week so that you come up in the disucssion next week.",
+    "range": "0-75",
+    "target_change": 25,
+    "reward": [
+      {
+        "target": "BO01",
+        "delta": 5
+      }
+    ],
+    "penalty": [
+      {
+        "target": "BO01",
+        "delta": -10
+      }
+    ]
+  },
+  {
+    "party_id": "PT05",
+    "booster_id": "BO26",
+    "booster_name": "Consumer Advocacy Network",
+    "directive_cue": "{Party Leader} wants you to push the {Booster Name} away or the party will keep you off committees. Make progress on this by the end of the week.",
+    "range": "25-100",
+    "target_change": -25,
+    "reward": [
+      {
+        "target": "BO01",
+        "delta": 5
+      }
+    ],
+    "penalty": [
+      {
+        "target": "BO01",
+        "delta": -10
+      }
+    ]
+  },
+  {
+    "party_id": "PT06",
+    "booster_id": "BO26",
+    "booster_name": "Consumer Advocacy Network",
+    "directive_cue": "This is coming from the top. You need to reverse course with the {Booster Name}. Can we trust you to work on that?",
+    "range": "30-100",
+    "target_change": -20,
+    "reward": [
+      {
+        "target": "BO01",
+        "delta": 4
+      }
+    ],
+    "penalty": [
+      {
+        "target": "BO01",
+        "delta": -8
+      }
+    ]
+  },
+  {
+    "party_id": "PT01",
+    "booster_id": "BO26",
+    "booster_name": "Consumer Advocacy Network",
+    "directive_cue": "Our whips want to see you working well with the {Booster Name} more this week.",
+    "range": "0-30",
+    "target_change": 5,
+    "reward": [
+      {
+        "target": "BO01",
+        "delta": 1
+      }
+    ],
+    "penalty": [
+      {
+        "target": "BO01",
+        "delta": -1
+      }
+    ]
+  },
+  {
+    "party_id": "PT03",
+    "booster_id": "BO26",
+    "booster_name": "Consumer Advocacy Network",
+    "directive_cue": "Our whips want to see you working well with the {Booster Name} more this week.",
+    "range": "0-30",
+    "target_change": 5,
+    "reward": [
+      {
+        "target": "BO01",
+        "delta": 1
+      }
+    ],
+    "penalty": [
+      {
+        "target": "BO01",
+        "delta": -1
+      }
+    ]
+  },
+  {
+    "party_id": "PT04",
+    "booster_id": "BO12",
+    "booster_name": "Family Network",
+    "directive_cue": "This is coming from the top. You need to reverse course with the {Booster Name}. Can we trust you to work on that?",
+    "range": "30-100",
+    "target_change": -20,
+    "reward": [
+      {
+        "target": "BO01",
+        "delta": 4
+      }
+    ],
+    "penalty": [
+      {
+        "target": "BO01",
+        "delta": -8
+      }
+    ]
+  },
+  {
+    "party_id": "PT01",
+    "booster_id": "BO12",
+    "booster_name": "Family Network",
+    "directive_cue": "The party wants to focus on improving relationships with the {Booster Name}. You can help us achieve that goal, right?",
+    "range": "0-45",
+    "target_change": 10,
+    "reward": [
+      {
+        "target": "BO01",
+        "delta": 2
+      }
+    ],
+    "penalty": [
+      {
+        "target": "BO01",
+        "delta": -2
+      }
+    ]
+  },
+  {
+    "party_id": "PT06",
+    "booster_id": "BO12",
+    "booster_name": "Family Network",
+    "directive_cue": "The party wants to focus on improving relationships with the {Booster Name}. You can help us achieve that goal, right?",
+    "range": "0-45",
+    "target_change": 10,
+    "reward": [
+      {
+        "target": "BO01",
+        "delta": 2
+      }
+    ],
+    "penalty": [
+      {
+        "target": "BO01",
+        "delta": -2
+      }
+    ]
+  },
+  {
+    "party_id": "PT03",
+    "booster_id": "BO12",
+    "booster_name": "Family Network",
+    "directive_cue": "The {Booster Name} is a priority this week. Please make sure they like how you are speaking and acting.",
+    "range": "0-50",
+    "target_change": 15,
+    "reward": [
+      {
+        "target": "BO01",
+        "delta": 3
+      }
+    ],
+    "penalty": [
+      {
+        "target": "BO01",
+        "delta": -4
+      }
+    ]
+  },
+  {
+    "party_id": "PT01",
+    "booster_id": "BO24",
+    "booster_name": "Financial Industry Association",
+    "directive_cue": "{Party Leader} wants you to push the {Booster Name} away or the party will keep you off committees. Make progress on this by the end of the week.",
+    "range": "25-100",
+    "target_change": -25,
+    "reward": [
+      {
+        "target": "BO01",
+        "delta": 5
+      }
+    ],
+    "penalty": [
+      {
+        "target": "BO01",
+        "delta": -10
+      }
+    ]
+  },
+  {
+    "party_id": "PT02",
+    "booster_id": "BO24",
+    "booster_name": "Financial Industry Association",
+    "directive_cue": "This is coming from the top. You need to reverse course with the {Booster Name}. Can we trust you to work on that?",
+    "range": "30-100",
+    "target_change": -20,
+    "reward": [
+      {
+        "target": "BO01",
+        "delta": 4
+      }
+    ],
+    "penalty": [
+      {
+        "target": "BO01",
+        "delta": -8
+      }
+    ]
+  },
+  {
+    "party_id": "PT03",
+    "booster_id": "BO24",
+    "booster_name": "Financial Industry Association",
+    "directive_cue": "Our whips noticed the folks from the {Booster Name} floating around you frequently. You should tone that down this week. Understand?",
+    "range": "50-100",
+    "target_change": -5,
+    "reward": [
+      {
+        "target": "BO01",
+        "delta": 1
+      }
+    ],
+    "penalty": [
+      {
+        "target": "BO01",
+        "delta": -1
+      }
+    ]
+  },
+  {
+    "party_id": "PT04",
+    "booster_id": "BO24",
+    "booster_name": "Financial Industry Association",
+    "directive_cue": "Our whips want to see you working well with the {Booster Name} more this week.",
+    "range": "0-30",
+    "target_change": 5,
+    "reward": [
+      {
+        "target": "BO01",
+        "delta": 1
+      }
+    ],
+    "penalty": [
+      {
+        "target": "BO01",
+        "delta": -1
+      }
+    ]
+  },
+  {
+    "party_id": "PT05",
+    "booster_id": "BO24",
+    "booster_name": "Financial Industry Association",
+    "directive_cue": "This is coming from the top. You need to make sure the {Booster Name} is talking up your name. Focus on that this week.",
+    "range": "0-65",
+    "target_change": 20,
+    "reward": [
+      {
+        "target": "BO01",
+        "delta": 4
+      }
+    ],
+    "penalty": [
+      {
+        "target": "BO01",
+        "delta": -8
+      }
+    ]
+  },
+  {
+    "party_id": "PT05",
+    "booster_id": "BO07",
+    "booster_name": "Fisheries Cooperative",
+    "directive_cue": "Lobbyists from the {Booster Name} are talking you up in the hallways. Surely you can see how that is causing confusion among our members. Please address that this week.",
+    "range": "40-100",
+    "target_change": -15,
+    "reward": [
+      {
+        "target": "BO01",
+        "delta": 3
+      }
+    ],
+    "penalty": [
+      {
+        "target": "BO01",
+        "delta": -4
+      }
+    ]
+  },
+  {
+    "party_id": "PT02",
+    "booster_id": "BO07",
+    "booster_name": "Fisheries Cooperative",
+    "directive_cue": "This is coming from the top. You need to make sure the {Booster Name} is talking up your name. Focus on that this week.",
+    "range": "0-65",
+    "target_change": 20,
+    "reward": [
+      {
+        "target": "BO01",
+        "delta": 4
+      }
+    ],
+    "penalty": [
+      {
+        "target": "BO01",
+        "delta": -8
+      }
+    ]
+  },
+  {
+    "party_id": "PT03",
+    "booster_id": "BO07",
+    "booster_name": "Fisheries Cooperative",
+    "directive_cue": "This is coming from the top. You need to make sure the {Booster Name} is talking up your name. Focus on that this week.",
+    "range": "0-65",
+    "target_change": 20,
+    "reward": [
+      {
+        "target": "BO01",
+        "delta": 4
+      }
+    ],
+    "penalty": [
+      {
+        "target": "BO01",
+        "delta": -8
+      }
+    ]
+  },
+  {
+    "party_id": "PT06",
+    "booster_id": "BO16",
+    "booster_name": "Innovation Society",
+    "directive_cue": "{Party Leader} wants you to push the {Booster Name} away or the party will keep you off committees. Make progress on this by the end of the week.",
+    "range": "25-100",
+    "target_change": -25,
+    "reward": [
+      {
+        "target": "BO01",
+        "delta": 5
+      }
+    ],
+    "penalty": [
+      {
+        "target": "BO01",
+        "delta": -10
+      }
+    ]
+  },
+  {
+    "party_id": "PT04",
+    "booster_id": "BO16",
+    "booster_name": "Innovation Society",
+    "directive_cue": "Lobbyists from the {Booster Name} are talking you up in the hallways. Surely you can see how that is causing confusion among our members. Please address that this week.",
+    "range": "40-100",
+    "target_change": -15,
+    "reward": [
+      {
+        "target": "BO01",
+        "delta": 3
+      }
+    ],
+    "penalty": [
+      {
+        "target": "BO01",
+        "delta": -4
+      }
+    ]
+  },
+  {
+    "party_id": "PT02",
+    "booster_id": "BO16",
+    "booster_name": "Innovation Society",
+    "directive_cue": "Party leaders are concerned about how you are favoring the {Booster Name}. Can you put some distance between you and them this week?",
+    "range": "45-100",
+    "target_change": -10,
+    "reward": [
+      {
+        "target": "BO01",
+        "delta": 2
+      }
+    ],
+    "penalty": [
+      {
+        "target": "BO01",
+        "delta": -2
+      }
+    ]
+  },
+  {
+    "party_id": "PT03",
+    "booster_id": "BO16",
+    "booster_name": "Innovation Society",
+    "directive_cue": "The {Booster Name} is a priority this week. Please make sure they like how you are speaking and acting.",
+    "range": "0-50",
+    "target_change": 15,
+    "reward": [
+      {
+        "target": "BO01",
+        "delta": 3
+      }
+    ],
+    "penalty": [
+      {
+        "target": "BO01",
+        "delta": -4
+      }
+    ]
+  },
+  {
+    "party_id": "PT05",
+    "booster_id": "BO16",
+    "booster_name": "Innovation Society",
+    "directive_cue": "This is coming from the top. You need to make sure the {Booster Name} is talking up your name. Focus on that this week.",
+    "range": "0-65",
+    "target_change": 20,
+    "reward": [
+      {
+        "target": "BO01",
+        "delta": 4
+      }
+    ],
+    "penalty": [
+      {
+        "target": "BO01",
+        "delta": -8
+      }
+    ]
+  },
+  {
+    "party_id": "PT06",
+    "booster_id": "BO09",
+    "booster_name": "Labor Federation",
+    "directive_cue": "{Party Leader} wants you to push the {Booster Name} away or the party will keep you off committees. Make progress on this by the end of the week.",
+    "range": "25-100",
+    "target_change": -25,
+    "reward": [
+      {
+        "target": "BO01",
+        "delta": 5
+      }
+    ],
+    "penalty": [
+      {
+        "target": "BO01",
+        "delta": -10
+      }
+    ]
+  },
+  {
+    "party_id": "PT04",
+    "booster_id": "BO09",
+    "booster_name": "Labor Federation",
+    "directive_cue": "Lobbyists from the {Booster Name} are talking you up in the hallways. Surely you can see how that is causing confusion among our members. Please address that this week.",
+    "range": "40-100",
+    "target_change": -15,
+    "reward": [
+      {
+        "target": "BO01",
+        "delta": 3
+      }
+    ],
+    "penalty": [
+      {
+        "target": "BO01",
+        "delta": -4
+      }
+    ]
+  },
+  {
+    "party_id": "PT02",
+    "booster_id": "BO09",
+    "booster_name": "Labor Federation",
+    "directive_cue": "Our whips noticed the folks from the {Booster Name} floating around you frequently. You should tone that down this week. Understand?",
+    "range": "50-100",
+    "target_change": -5,
+    "reward": [
+      {
+        "target": "BO01",
+        "delta": 1
+      }
+    ],
+    "penalty": [
+      {
+        "target": "BO01",
+        "delta": -1
+      }
+    ]
+  },
+  {
+    "party_id": "PT01",
+    "booster_id": "BO09",
+    "booster_name": "Labor Federation",
+    "directive_cue": "The party wants to focus on improving relationships with the {Booster Name}. You can help us achieve that goal, right?",
+    "range": "0-45",
+    "target_change": 10,
+    "reward": [
+      {
+        "target": "BO01",
+        "delta": 2
+      }
+    ],
+    "penalty": [
+      {
+        "target": "BO01",
+        "delta": -2
+      }
+    ]
+  },
+  {
+    "party_id": "PT03",
+    "booster_id": "BO09",
+    "booster_name": "Labor Federation",
+    "directive_cue": "The party wants to focus on improving relationships with the {Booster Name}. You can help us achieve that goal, right?",
+    "range": "0-45",
+    "target_change": 10,
+    "reward": [
+      {
+        "target": "BO01",
+        "delta": 2
+      }
+    ],
+    "penalty": [
+      {
+        "target": "BO01",
+        "delta": -2
+      }
+    ]
+  },
+  {
+    "party_id": "PT02",
+    "booster_id": "BO03",
+    "booster_name": "Local Kōenkai",
+    "directive_cue": "Our whips want to see you working well with your local kōenkai more this week.",
+    "range": "0-30",
+    "target_change": 5,
+    "reward": [
+      {
+        "target": "BO01",
+        "delta": 1
+      }
+    ],
+    "penalty": [
+      {
+        "target": "BO01",
+        "delta": -1
+      }
+    ]
+  },
+  {
+    "party_id": "PT04",
+    "booster_id": "BO03",
+    "booster_name": "Local Kōenkai",
+    "directive_cue": "{Party Leader} is meeting with representatives from your local kōenkai next week. Best that your style resonates this week so that you come up in the disucssion next week.",
+    "range": "0-75",
+    "target_change": 25,
+    "reward": [
+      {
+        "target": "BO01",
+        "delta": 5
+      }
+    ],
+    "penalty": [
+      {
+        "target": "BO01",
+        "delta": -10
+      }
+    ]
+  },
+  {
+    "party_id": "PT06",
+    "booster_id": "BO03",
+    "booster_name": "Local Kōenkai",
+    "directive_cue": "{Party Leader} is meeting with representatives from your local kōenkai next week. Best that your style resonates this week so that you come up in the disucssion next week.",
+    "range": "0-75",
+    "target_change": 25,
+    "reward": [
+      {
+        "target": "BO01",
+        "delta": 5
+      }
+    ],
+    "penalty": [
+      {
+        "target": "BO01",
+        "delta": -10
+      }
+    ]
+  },
+  {
+    "party_id": "PT06",
+    "booster_id": "BO04",
+    "booster_name": "Mayors' Network",
+    "directive_cue": "Party leaders are concerned about how you are favoring the {Booster Name}. Can you put some distance between you and them this week?",
+    "range": "45-100",
+    "target_change": -10,
+    "reward": [
+      {
+        "target": "BO01",
+        "delta": 2
+      }
+    ],
+    "penalty": [
+      {
+        "target": "BO01",
+        "delta": -2
+      }
+    ]
+  },
+  {
+    "party_id": "PT01",
+    "booster_id": "BO04",
+    "booster_name": "Mayors' Network",
+    "directive_cue": "Our whips noticed the folks from the {Booster Name} floating around you frequently. You should tone that down this week. Understand?",
+    "range": "50-100",
+    "target_change": -5,
+    "reward": [
+      {
+        "target": "BO01",
+        "delta": 1
+      }
+    ],
+    "penalty": [
+      {
+        "target": "BO01",
+        "delta": -1
+      }
+    ]
+  },
+  {
+    "party_id": "PT04",
+    "booster_id": "BO04",
+    "booster_name": "Mayors' Network",
+    "directive_cue": "This is coming from the top. You need to make sure the {Booster Name} is talking up your name. Focus on that this week.",
+    "range": "0-65",
+    "target_change": 20,
+    "reward": [
+      {
+        "target": "BO01",
+        "delta": 4
+      }
+    ],
+    "penalty": [
+      {
+        "target": "BO01",
+        "delta": -8
+      }
+    ]
+  },
+  {
+    "party_id": "PT04",
+    "booster_id": "BO17",
+    "booster_name": "Members of Parliament",
+    "directive_cue": "Our whips want to see you working well with {Booster Name} more this week.",
+    "range": "0-30",
+    "target_change": 5,
+    "reward": [
+      {
+        "target": "BO01",
+        "delta": 1
+      }
+    ],
+    "penalty": [
+      {
+        "target": "BO01",
+        "delta": -1
+      }
+    ]
+  },
+  {
+    "party_id": "PT06",
+    "booster_id": "BO17",
+    "booster_name": "Members of Parliament",
+    "directive_cue": "The party wants to focus on improving relationships with {Booster Name}. You can help us achieve that goal, right?",
+    "range": "0-45",
+    "target_change": 10,
+    "reward": [
+      {
+        "target": "BO01",
+        "delta": 2
+      }
+    ],
+    "penalty": [
+      {
+        "target": "BO01",
+        "delta": -2
+      }
+    ]
+  },
+  {
+    "party_id": "PT06",
+    "booster_id": "BO08",
+    "booster_name": "National Media",
+    "directive_cue": "{Party Leader} wants you to push the {Booster Name} away or the party will keep you off committees. Make progress on this by the end of the week.",
+    "range": "25-100",
+    "target_change": -25,
+    "reward": [
+      {
+        "target": "BO01",
+        "delta": 5
+      }
+    ],
+    "penalty": [
+      {
+        "target": "BO01",
+        "delta": -10
+      }
+    ]
+  },
+  {
+    "party_id": "PT03",
+    "booster_id": "BO08",
+    "booster_name": "National Media",
+    "directive_cue": "Journalists from the {Booster Name} are talking you up in the hallways. Surely you can see how that is causing confusion among our members. Please address that this week.",
+    "range": "40-100",
+    "target_change": -15,
+    "reward": [
+      {
+        "target": "BO01",
+        "delta": 3
+      }
+    ],
+    "penalty": [
+      {
+        "target": "BO01",
+        "delta": -4
+      }
+    ]
+  },
+  {
+    "party_id": "PT01",
+    "booster_id": "BO08",
+    "booster_name": "National Media",
+    "directive_cue": "Party leaders are concerned about how you are favoring the {Booster Name}. Can you put some distance between you and them this week?",
+    "range": "45-100",
+    "target_change": -10,
+    "reward": [
+      {
+        "target": "BO01",
+        "delta": 2
+      }
+    ],
+    "penalty": [
+      {
+        "target": "BO01",
+        "delta": -2
+      }
+    ]
+  },
+  {
+    "party_id": "PT04",
+    "booster_id": "BO08",
+    "booster_name": "National Media",
+    "directive_cue": "The {Booster Name} is a priority this week. Please make sure they like how you are speaking and acting.",
+    "range": "0-50",
+    "target_change": 15,
+    "reward": [
+      {
+        "target": "BO01",
+        "delta": 3
+      }
+    ],
+    "penalty": [
+      {
+        "target": "BO01",
+        "delta": -4
+      }
+    ]
+  },
+  {
+    "party_id": "PT05",
+    "booster_id": "BO08",
+    "booster_name": "National Media",
+    "directive_cue": "The {Booster Name} is a priority this week. Please make sure they like how you are speaking and acting.",
+    "range": "0-50",
+    "target_change": 15,
+    "reward": [
+      {
+        "target": "BO01",
+        "delta": 3
+      }
+    ],
+    "penalty": [
+      {
+        "target": "BO01",
+        "delta": -4
+      }
+    ]
+  },
+  {
+    "party_id": "PT03",
+    "booster_id": "BO06",
+    "booster_name": "Neighborhood Associations",
+    "directive_cue": "The party wants to focus on improving relationships with the {Booster Name}. You can help us achieve that goal, right?",
+    "range": "0-45",
+    "target_change": 10,
+    "reward": [
+      {
+        "target": "BO01",
+        "delta": 2
+      }
+    ],
+    "penalty": [
+      {
+        "target": "BO01",
+        "delta": -2
+      }
+    ]
+  },
+  {
+    "party_id": "PT04",
+    "booster_id": "BO06",
+    "booster_name": "Neighborhood Associations",
+    "directive_cue": "The {Booster Name} are a priority this week. Please make sure they like how you are speaking and acting.",
+    "range": "0-50",
+    "target_change": 15,
+    "reward": [
+      {
+        "target": "BO01",
+        "delta": 3
+      }
+    ],
+    "penalty": [
+      {
+        "target": "BO01",
+        "delta": -4
+      }
+    ]
+  },
+  {
+    "party_id": "PT03",
+    "booster_id": "BO15",
+    "booster_name": "Our Traditional Society",
+    "directive_cue": "This is coming from the top. You need to reverse course with {Booster Name}. Can we trust you to work on that?",
+    "range": "30-100",
+    "target_change": -20,
+    "reward": [
+      {
+        "target": "BO01",
+        "delta": 4
+      }
+    ],
+    "penalty": [
+      {
+        "target": "BO01",
+        "delta": -8
+      }
+    ]
+  },
+  {
+    "party_id": "PT05",
+    "booster_id": "BO15",
+    "booster_name": "Our Traditional Society",
+    "directive_cue": "This is coming from the top. You need to reverse course with {Booster Name}. Can we trust you to work on that?",
+    "range": "30-100",
+    "target_change": -20,
+    "reward": [
+      {
+        "target": "BO01",
+        "delta": 4
+      }
+    ],
+    "penalty": [
+      {
+        "target": "BO01",
+        "delta": -8
+      }
+    ]
+  },
+  {
+    "party_id": "PT04",
+    "booster_id": "BO15",
+    "booster_name": "Our Traditional Society",
+    "directive_cue": "Lobbyists from {Booster Name} are talking you up in the hallways. Surely you can see how that is causing confusion among our members. Please address that this week.",
+    "range": "40-100",
+    "target_change": -15,
+    "reward": [
+      {
+        "target": "BO01",
+        "delta": 3
+      }
+    ],
+    "penalty": [
+      {
+        "target": "BO01",
+        "delta": -4
+      }
+    ]
+  },
+  {
+    "party_id": "PT02",
+    "booster_id": "BO15",
+    "booster_name": "Our Traditional Society",
+    "directive_cue": "Our whips want to see you working well with {Booster Name} more this week.",
+    "range": "0-30",
+    "target_change": 5,
+    "reward": [
+      {
+        "target": "BO01",
+        "delta": 1
+      }
+    ],
+    "penalty": [
+      {
+        "target": "BO01",
+        "delta": -1
+      }
+    ]
+  },
+  {
+    "party_id": "PT06",
+    "booster_id": "BO15",
+    "booster_name": "Our Traditional Society",
+    "directive_cue": "{Party Leader} is meeting with representatives from {Booster Name} next week. Best that your style resonates this week so that you come up in the disucssion next week.",
+    "range": "0-75",
+    "target_change": 25,
+    "reward": [
+      {
+        "target": "BO01",
+        "delta": 5
+      }
+    ],
+    "penalty": [
+      {
+        "target": "BO01",
+        "delta": -10
+      }
+    ]
+  },
+  {
+    "party_id": "PT05",
+    "booster_id": "BO30",
+    "booster_name": "Rural Revitalization Council",
+    "directive_cue": "Lobbyists from the {Booster Name} are talking you up in the hallways. Surely you can see how that is causing confusion among our members. Please address that this week.",
+    "range": "40-100",
+    "target_change": -15,
+    "reward": [
+      {
+        "target": "BO01",
+        "delta": 3
+      }
+    ],
+    "penalty": [
+      {
+        "target": "BO01",
+        "delta": -4
+      }
+    ]
+  },
+  {
+    "party_id": "PT01",
+    "booster_id": "BO30",
+    "booster_name": "Rural Revitalization Council",
+    "directive_cue": "Our whips want to see you working well with the {Booster Name} more this week.",
+    "range": "0-30",
+    "target_change": 5,
+    "reward": [
+      {
+        "target": "BO01",
+        "delta": 1
+      }
+    ],
+    "penalty": [
+      {
+        "target": "BO01",
+        "delta": -1
+      }
+    ]
+  },
+  {
+    "party_id": "PT02",
+    "booster_id": "BO30",
+    "booster_name": "Rural Revitalization Council",
+    "directive_cue": "This is coming from the top. You need to make sure the {Booster Name} is talking up your name. Focus on that this week.",
+    "range": "0-65",
+    "target_change": 20,
+    "reward": [
+      {
+        "target": "BO01",
+        "delta": 4
+      }
+    ],
+    "penalty": [
+      {
+        "target": "BO01",
+        "delta": -8
+      }
+    ]
+  },
+  {
+    "party_id": "PT06",
+    "booster_id": "BO30",
+    "booster_name": "Rural Revitalization Council",
+    "directive_cue": "This is coming from the top. You need to make sure the {Booster Name} is talking up your name. Focus on that this week.",
+    "range": "0-65",
+    "target_change": 20,
+    "reward": [
+      {
+        "target": "BO01",
+        "delta": 4
+      }
+    ],
+    "penalty": [
+      {
+        "target": "BO01",
+        "delta": -8
+      }
+    ]
+  },
+  {
+    "party_id": "PT03",
+    "booster_id": "BO30",
+    "booster_name": "Rural Revitalization Council",
+    "directive_cue": "{Party Leader} is meeting with representatives from the {Booster Name} next week. Best that your style resonates this week so that you come up in the disucssion next week.",
+    "range": "0-75",
+    "target_change": 25,
+    "reward": [
+      {
+        "target": "BO01",
+        "delta": 5
+      }
+    ],
+    "penalty": [
+      {
+        "target": "BO01",
+        "delta": -10
+      }
+    ]
+  },
+  {
+    "party_id": "PT02",
+    "booster_id": "BO20",
+    "booster_name": "Shrine Association",
+    "directive_cue": "Our whips noticed the folks from the {Booster Name} floating around you frequently. You should tone that down this week. Understand?",
+    "range": "50-100",
+    "target_change": -5,
+    "reward": [
+      {
+        "target": "BO01",
+        "delta": 1
+      }
+    ],
+    "penalty": [
+      {
+        "target": "BO01",
+        "delta": -1
+      }
+    ]
+  },
+  {
+    "party_id": "PT05",
+    "booster_id": "BO20",
+    "booster_name": "Shrine Association",
+    "directive_cue": "Our whips noticed the folks from the {Booster Name} floating around you frequently. You should tone that down this week. Understand?",
+    "range": "50-100",
+    "target_change": -5,
+    "reward": [
+      {
+        "target": "BO01",
+        "delta": 1
+      }
+    ],
+    "penalty": [
+      {
+        "target": "BO01",
+        "delta": -1
+      }
+    ]
+  },
+  {
+    "party_id": "PT01",
+    "booster_id": "BO20",
+    "booster_name": "Shrine Association",
+    "directive_cue": "{Party Leader} is meeting with representatives from the {Booster Name} next week. Best that your style resonates this week so that you come up in the disucssion next week.",
+    "range": "0-75",
+    "target_change": 25,
+    "reward": [
+      {
+        "target": "BO01",
+        "delta": 5
+      }
+    ],
+    "penalty": [
+      {
+        "target": "BO01",
+        "delta": -10
+      }
+    ]
+  },
+  {
+    "party_id": "PT03",
+    "booster_id": "BO25",
+    "booster_name": "Small Business Owners' Association",
+    "directive_cue": "The party wants to focus on improving relationships with the {Booster Name}. You can help us achieve that goal, right?",
+    "range": "0-45",
+    "target_change": 10,
+    "reward": [
+      {
+        "target": "BO01",
+        "delta": 2
+      }
+    ],
+    "penalty": [
+      {
+        "target": "BO01",
+        "delta": -2
+      }
+    ]
+  },
+  {
+    "party_id": "PT04",
+    "booster_id": "BO25",
+    "booster_name": "Small Business Owners' Association",
+    "directive_cue": "The party wants to focus on improving relationships with the {Booster Name}. You can help us achieve that goal, right?",
+    "range": "0-45",
+    "target_change": 10,
+    "reward": [
+      {
+        "target": "BO01",
+        "delta": 2
+      }
+    ],
+    "penalty": [
+      {
+        "target": "BO01",
+        "delta": -2
+      }
+    ]
+  },
+  {
+    "party_id": "PT06",
+    "booster_id": "BO25",
+    "booster_name": "Small Business Owners' Association",
+    "directive_cue": "The party wants to focus on improving relationships with the {Booster Name}. You can help us achieve that goal, right?",
+    "range": "0-45",
+    "target_change": 10,
+    "reward": [
+      {
+        "target": "BO01",
+        "delta": 2
+      }
+    ],
+    "penalty": [
+      {
+        "target": "BO01",
+        "delta": -2
+      }
+    ]
+  },
+  {
+    "party_id": "PT05",
+    "booster_id": "BO25",
+    "booster_name": "Small Business Owners' Association",
+    "directive_cue": "This is coming from the top. You need to make sure the {Booster Name} is talking up your name. Focus on that this week.",
+    "range": "0-65",
+    "target_change": 20,
+    "reward": [
+      {
+        "target": "BO01",
+        "delta": 4
+      }
+    ],
+    "penalty": [
+      {
+        "target": "BO01",
+        "delta": -8
+      }
+    ]
+  },
+  {
+    "party_id": "PT04",
+    "booster_id": "BO11",
+    "booster_name": "Students United",
+    "directive_cue": "This is coming from the top. You need to reverse course with {Booster Name}. Can we trust you to work on that?",
+    "range": "30-100",
+    "target_change": -20,
+    "reward": [
+      {
+        "target": "BO01",
+        "delta": 4
+      }
+    ],
+    "penalty": [
+      {
+        "target": "BO01",
+        "delta": -8
+      }
+    ]
+  },
+  {
+    "party_id": "PT06",
+    "booster_id": "BO11",
+    "booster_name": "Students United",
+    "directive_cue": "This is coming from the top. You need to reverse course with {Booster Name}. Can we trust you to work on that?",
+    "range": "30-100",
+    "target_change": -20,
+    "reward": [
+      {
+        "target": "BO01",
+        "delta": 4
+      }
+    ],
+    "penalty": [
+      {
+        "target": "BO01",
+        "delta": -8
+      }
+    ]
+  },
+  {
+    "party_id": "PT05",
+    "booster_id": "BO11",
+    "booster_name": "Students United",
+    "directive_cue": "Party leaders are concerned about how you are favoring {Booster Name}. Can you put some distance between you and them this week?",
+    "range": "45-100",
+    "target_change": -10,
+    "reward": [
+      {
+        "target": "BO01",
+        "delta": 2
+      }
+    ],
+    "penalty": [
+      {
+        "target": "BO01",
+        "delta": -2
+      }
+    ]
+  },
+  {
+    "party_id": "PT01",
+    "booster_id": "BO11",
+    "booster_name": "Students United",
+    "directive_cue": "The party wants to focus on improving relationships with {Booster Name}. You can help us achieve that goal, right?",
+    "range": "0-45",
+    "target_change": 10,
+    "reward": [
+      {
+        "target": "BO01",
+        "delta": 2
+      }
+    ],
+    "penalty": [
+      {
+        "target": "BO01",
+        "delta": -2
+      }
+    ]
+  },
+  {
+    "party_id": "PT02",
+    "booster_id": "BO23",
+    "booster_name": "Taxpayers' Alliance",
+    "directive_cue": "This is coming from the top. You need to reverse course with the {Booster Name}. Can we trust you to work on that?",
+    "range": "30-100",
+    "target_change": -20,
+    "reward": [
+      {
+        "target": "BO01",
+        "delta": 4
+      }
+    ],
+    "penalty": [
+      {
+        "target": "BO01",
+        "delta": -8
+      }
+    ]
+  },
+  {
+    "party_id": "PT03",
+    "booster_id": "BO23",
+    "booster_name": "Taxpayers' Alliance",
+    "directive_cue": "This is coming from the top. You need to reverse course with the {Booster Name}. Can we trust you to work on that?",
+    "range": "30-100",
+    "target_change": -20,
+    "reward": [
+      {
+        "target": "BO01",
+        "delta": 4
+      }
+    ],
+    "penalty": [
+      {
+        "target": "BO01",
+        "delta": -8
+      }
+    ]
+  },
+  {
+    "party_id": "PT01",
+    "booster_id": "BO23",
+    "booster_name": "Taxpayers' Alliance",
+    "directive_cue": "Lobbyists from the {Booster Name} are talking you up in the hallways. Surely you can see how that is causing confusion among our members. Please address that this week.",
+    "range": "40-100",
+    "target_change": -15,
+    "reward": [
+      {
+        "target": "BO01",
+        "delta": 3
+      }
+    ],
+    "penalty": [
+      {
+        "target": "BO01",
+        "delta": -4
+      }
+    ]
+  },
+  {
+    "party_id": "PT04",
+    "booster_id": "BO23",
+    "booster_name": "Taxpayers' Alliance",
+    "directive_cue": "Party leaders are concerned about how you are favoring the {Booster Name}. Can you put some distance between you and them this week?",
+    "range": "45-100",
+    "target_change": -10,
+    "reward": [
+      {
+        "target": "BO01",
+        "delta": 2
+      }
+    ],
+    "penalty": [
+      {
+        "target": "BO01",
+        "delta": -2
+      }
+    ]
+  },
+  {
+    "party_id": "PT06",
+    "booster_id": "BO23",
+    "booster_name": "Taxpayers' Alliance",
+    "directive_cue": "The {Booster Name} is a priority this week. Please make sure they like how you are speaking and acting.",
+    "range": "0-50",
+    "target_change": 15,
+    "reward": [
+      {
+        "target": "BO01",
+        "delta": 3
+      }
+    ],
+    "penalty": [
+      {
+        "target": "BO01",
+        "delta": -4
+      }
+    ]
+  },
+  {
+    "party_id": "PT05",
+    "booster_id": "BO23",
+    "booster_name": "Taxpayers' Alliance",
+    "directive_cue": "{Party Leader} is meeting with representatives from the {Booster Name} next week. Best that your style resonates this week so that you come up in the disucssion next week.",
+    "range": "0-75",
+    "target_change": 25,
+    "reward": [
+      {
+        "target": "BO01",
+        "delta": 5
+      }
+    ],
+    "penalty": [
+      {
+        "target": "BO01",
+        "delta": -10
+      }
+    ]
+  },
+  {
+    "party_id": "PT05",
+    "booster_id": "BO27",
+    "booster_name": "Urban Neighborhood Alliance",
+    "directive_cue": "Lobbyists from the {Booster Name} are talking you up in the hallways. Surely you can see how that is causing confusion among our members. Please address that this week.",
+    "range": "40-100",
+    "target_change": -15,
+    "reward": [
+      {
+        "target": "BO01",
+        "delta": 3
+      }
+    ],
+    "penalty": [
+      {
+        "target": "BO01",
+        "delta": -4
+      }
+    ]
+  },
+  {
+    "party_id": "PT03",
+    "booster_id": "BO27",
+    "booster_name": "Urban Neighborhood Alliance",
+    "directive_cue": "Our whips noticed the folks from the {Booster Name} floating around you frequently. You should tone that down this week. Understand?",
+    "range": "50-100",
+    "target_change": -5,
+    "reward": [
+      {
+        "target": "BO01",
+        "delta": 1
+      }
+    ],
+    "penalty": [
+      {
+        "target": "BO01",
+        "delta": -1
+      }
+    ]
+  },
+  {
+    "party_id": "PT04",
+    "booster_id": "BO27",
+    "booster_name": "Urban Neighborhood Alliance",
+    "directive_cue": "Our whips noticed the folks from the {Booster Name} floating around you frequently. You should tone that down this week. Understand?",
+    "range": "50-100",
+    "target_change": -5,
+    "reward": [
+      {
+        "target": "BO01",
+        "delta": 1
+      }
+    ],
+    "penalty": [
+      {
+        "target": "BO01",
+        "delta": -1
+      }
+    ]
+  },
+  {
+    "party_id": "PT03",
+    "booster_id": "BO22",
+    "booster_name": "Veterans' Association",
+    "directive_cue": "Our whips noticed the folks from the {Booster Name} floating around you frequently. You should tone that down this week. Understand?",
+    "range": "50-100",
+    "target_change": -5,
+    "reward": [
+      {
+        "target": "BO01",
+        "delta": 1
+      }
+    ],
+    "penalty": [
+      {
+        "target": "BO01",
+        "delta": -1
+      }
+    ]
+  },
+  {
+    "party_id": "PT05",
+    "booster_id": "BO22",
+    "booster_name": "Veterans' Association",
+    "directive_cue": "Our whips want to see you working well with the {Booster Name} more this week.",
+    "range": "0-30",
+    "target_change": 5,
+    "reward": [
+      {
+        "target": "BO01",
+        "delta": 1
+      }
+    ],
+    "penalty": [
+      {
+        "target": "BO01",
+        "delta": -1
+      }
+    ]
+  },
+  {
+    "party_id": "PT06",
+    "booster_id": "BO22",
+    "booster_name": "Veterans' Association",
+    "directive_cue": "Our whips want to see you working well with the {Booster Name} more this week.",
+    "range": "0-30",
+    "target_change": 5,
+    "reward": [
+      {
+        "target": "BO01",
+        "delta": 1
+      }
+    ],
+    "penalty": [
+      {
+        "target": "BO01",
+        "delta": -1
+      }
+    ]
+  },
+  {
+    "party_id": "PT05",
+    "booster_id": "BO13",
+    "booster_name": "Yezo Artisans Guild",
+    "directive_cue": "Party leaders are concerned about how you are favoring the {Booster Name}. Can you put some distance between you and them this week?",
+    "range": "45-100",
+    "target_change": -10,
+    "reward": [
+      {
+        "target": "BO01",
+        "delta": 2
+      }
+    ],
+    "penalty": [
+      {
+        "target": "BO01",
+        "delta": -2
+      }
+    ]
+  },
+  {
+    "party_id": "PT01",
+    "booster_id": "BO13",
+    "booster_name": "Yezo Artisans Guild",
+    "directive_cue": "Our whips want to see you working well with the {Booster Name} more this week.",
+    "range": "0-30",
+    "target_change": 5,
+    "reward": [
+      {
+        "target": "BO01",
+        "delta": 1
+      }
+    ],
+    "penalty": [
+      {
+        "target": "BO01",
+        "delta": -1
+      }
+    ]
+  },
+  {
+    "party_id": "PT06",
+    "booster_id": "BO13",
+    "booster_name": "Yezo Artisans Guild",
+    "directive_cue": "Our whips want to see you working well with the {Booster Name} more this week.",
+    "range": "0-30",
+    "target_change": 5,
+    "reward": [
+      {
+        "target": "BO01",
+        "delta": 1
+      }
+    ],
+    "penalty": [
+      {
+        "target": "BO01",
+        "delta": -1
+      }
+    ]
+  },
+  {
+    "party_id": "PT02",
+    "booster_id": "BO13",
+    "booster_name": "Yezo Artisans Guild",
+    "directive_cue": "This is coming from the top. You need to make sure the {Booster Name} is talking up your name. Focus on that this week.",
+    "range": "0-65",
+    "target_change": 20,
+    "reward": [
+      {
+        "target": "BO01",
+        "delta": 4
+      }
+    ],
+    "penalty": [
+      {
+        "target": "BO01",
+        "delta": -8
+      }
+    ]
+  }
+]
