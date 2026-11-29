@@ -2533,3 +2533,10 @@ The diagnoses are in `design/review/TESTER_REPORTS_2026-11-28.md`; each was repr
 | Back never leaves | Confirm and Back are in a **foot pinned below the scrolling column of every plain panel** (they used to sit at the end of it; the Levels list is about 27,000 px). A tap on the foot is not a tap outside. |
 | Office Hours at Large text | The visitor screen re-fits after every question and after a promise note, so Continue stays on the screen. |
 | Tests | `test_overlay_foot`, `test_office_tile_text`, click tests `hours_counters_test` and `visitor_large_text_test` (the latter fails without the fix: Continue at 2424 of 2340). |
+
+## Gate fixes after the tester-report work (2026-11-29, Cameron; branch `claude/focused-rubin-dz896z`)
+
+| Piece | What was done |
+|---|---|
+| Directive card switch | Four click tests (`event`, `optional_scene`, `whip_fight`, `scene_activation`) turn chance events on, and the new Directive card then stood in front of the scene they were about (one of them hung). The card has its own switch, `COP_NO_DIRECTIVE_CARD`, exported by `tools/verify.sh` and `tools/click_test.sh`; `directive_card_test` turns it on. |
+| Pinned foot | The first version laid the foot over the bottom of the scrolling list, so a row scrolled to the edge sat under it (the inventory click test clicked Back instead of a level). The foot is now a child of the panel and the list's own bottom margin is raised by the foot's height (`Layout.set_designed_margin`), so the list ends where the foot begins. The end-of-list spacer is gone. Unit tests that expected Back inside the column follow the new structure. |

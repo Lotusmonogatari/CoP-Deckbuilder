@@ -171,6 +171,12 @@ func _on_node_added(node: Node) -> void:
 		_apply(node as MarginContainer)
 
 
+## Changes what a panel's margin was designed to be on one side (a panel whose foot takes room at the bottom), keeping the safe-area rule.
+func set_designed_margin(margin: MarginContainer, side: String, value: int) -> void:
+	margin.set_meta("designed_margin_" + side, value)
+	_apply(margin)
+
+
 func _apply(margin: MarginContainer) -> void:
 	if margin.name not in NAMES:
 		return

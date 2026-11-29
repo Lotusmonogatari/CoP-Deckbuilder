@@ -23,6 +23,7 @@ func _run() -> void:
 	GameState.booster_standing["BO01"] = 50
 	GameState.weekly_directive = {}
 	OS.unset_environment("COP_NO_RANDOM_EVENTS")
+	OS.unset_environment("COP_NO_DIRECTIVE_CARD")
 	await _open_office()
 	var office := get_tree().current_scene
 	var panel := office.get_node("DirectivePanel") as Overlay
@@ -45,6 +46,7 @@ func _run() -> void:
 	_expect(report.contains("Directive was met"), "going home says the target was met")
 	_expect(GameState.weekly_directive_active() and GameState.weekly_directive_unseen(), "and the new week has a Directive waiting")
 	OS.set_environment("COP_NO_RANDOM_EVENTS", "1")
+	OS.set_environment("COP_NO_DIRECTIVE_CARD", "1")
 	_finish()
 
 

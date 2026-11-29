@@ -56,6 +56,8 @@ const POPUP_Z := 10
 var _body: VBoxContainer
 ## Width of the content column: the 1080 base width less 40 px margins.
 const COLUMN_WIDTH := 1000.0
+## The panel's margin on every side, in pixels.
+const PANEL_MARGIN := 40
 
 var _title: Label
 var _back: Button
@@ -66,7 +68,6 @@ var _confirm: Button
 var _foot: PanelContainer
 var _foot_column: VBoxContainer
 var _foot_plate: StyleBoxFlat
-var _foot_spacer: Control
 ## The panel's own box, kept so the Office frame can recolour it and give it back (P13, 2026-11-20).
 var _backdrop: StyleBoxFlat
 ## The Office frame being shown (open_frame), or null. While it is up the plain column is hidden.
@@ -110,7 +111,7 @@ func _build() -> void:
 	margin.name = "Margin"
 	margin.set_anchors_preset(Control.PRESET_FULL_RECT)
 	for side in ["left", "right", "top", "bottom"]:
-		margin.add_theme_constant_override("margin_" + side, 40)
+		margin.add_theme_constant_override("margin_" + side, PANEL_MARGIN)
 	add_child(margin)
 
 	var scroll := ScrollContainer.new()
@@ -122,23 +123,23 @@ func _build() -> void:
 	_foot = PanelContainer.new()
 	_foot.name = "Foot"
 	_foot.size_flags_vertical = Control.SIZE_SHRINK_END
+	_foot.size_flags_horizontal = Control.SIZE_FILL
 	_foot_plate = StyleBoxFlat.new()
 	_foot_plate.bg_color = BACKDROP
 	_foot_plate.content_margin_top = 14.0
 	_foot.add_theme_stylebox_override("panel", _foot_plate)
-	margin.add_child(_foot)
+	add_child(_foot)   # a child of the panel, not of the margin: the margin's own bottom edge is what keeps the list clear of it
 	_foot_column = VBoxContainer.new()
 	_foot_column.name = "FootColumn"
 	_foot_column.add_theme_constant_override("separation", 14)
 	_foot_column.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 	_foot_column.custom_minimum_size = Vector2(COLUMN_WIDTH, 0)
 	_foot.add_child(_foot_column)
-	_foot_spacer = Control.new()
-	_foot_spacer.name = "FootSpacer"
 	_foot_column.minimum_size_changed.connect(_update_foot.call_deferred)
 	DragScroll.attach(scroll)
 	# Text wraps; nothing in a panel should ever need a sideways scroll.
 	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	margin.visibility_changed.connect(_update_foot)   # the foot follows the plain column: gone while a frame or a card is showing
 
 	var centre := CenterContainer.new()
 	centre.name = "Centre"
@@ -160,7 +161,6 @@ func _build() -> void:
 	_title.theme_type_variation = "HeaderLabel"
 	_title.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_body.add_child(_title)
-	_body.add_child(_foot_spacer)   # parented at once, like the buttons: a panel that is never opened must not leave nodes floating
 
 	_back = Button.new()
 	_back.name = "Back"
@@ -209,8 +209,7 @@ func open(heading: String, rows: Array[Control], confirm_text: String = "",
 	for child in _body.get_children():
 		if child != _title:
 			_body.remove_child(child)
-			if child != _foot_spacer:
-				child.queue_free()
+			child.queue_free()
 
 	for row: Control in rows:
 		_body.add_child(row)
@@ -219,7 +218,6 @@ func open(heading: String, rows: Array[Control], confirm_text: String = "",
 	_confirm.text = confirm_text
 	_confirm.disabled = not confirm_enabled
 	_confirm.visible = not confirm_text.is_empty()
-	_body.add_child(_foot_spacer)
 	_back.visible = show_back
 	_update_foot()
 
@@ -379,16 +377,20 @@ func content_rect() -> Rect2:
 	return _body.get_global_rect().merge(_foot.get_global_rect()) if _foot != null and _foot.visible else _body.get_global_rect()
 
 
-## The foot shows only while it holds a visible button, and the column keeps that much room clear at its end.
+## The foot shows only on the plain column and only while it holds a visible button. The list's own bottom margin is raised by the foot's
+## height, so the scroll area ends where the foot begins: a row scrolled to the bottom edge is fully visible, not under the foot.
 func _update_foot() -> void:
 	if _foot == null:
 		return
-	var any := (_confirm != null and _confirm.visible) or (_back != null and _back.visible)
+	var margin := get_node_or_null("Margin") as MarginContainer
+	var plain := margin != null and margin.visible and _card_host == null and _frame == null
+	var any := plain and ((_confirm != null and _confirm.visible) or (_back != null and _back.visible))
 	# The plate matches the plates behind the labels (paper in Woodblock, dark in the others) so the foot reads as part of the screen.
 	var plate := UiStyle.plate_colour()
 	_foot_plate.bg_color = Color(plate.r, plate.g, plate.b, 0.94)
 	_foot.visible = any
-	_foot_spacer.custom_minimum_size.y = (_foot.get_combined_minimum_size().y + 18.0) if any else 0.0
+	if margin != null:
+		Layout.set_designed_margin(margin, "bottom", PANEL_MARGIN + (int(ceilf(_foot.get_combined_minimum_size().y)) if any else 0))
 
 
 func _input(event: InputEvent) -> void:
