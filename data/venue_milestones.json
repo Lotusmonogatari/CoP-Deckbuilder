@@ -1,6 +1,16 @@
 [
   {
     "venue_id": "VN08",
+    "milestone_id": "VM08",
+    "activity_id": "VA11",
+    "count": 4,
+    "result_text": "A chilly wind brushes your shoulders.",
+    "rewards": null,
+    "district_delta": null,
+    "funds_delta": null
+  },
+  {
+    "venue_id": "VN08",
     "milestone_id": "VM01",
     "activity_id": "VA11",
     "count": 5,
@@ -8,6 +18,16 @@
     "rewards": null,
     "district_delta": null,
     "funds_delta": 1000
+  },
+  {
+    "venue_id": "VN08",
+    "milestone_id": "VM09",
+    "activity_id": "VA11",
+    "count": 14,
+    "result_text": "A pocket of frigid air lingers over you with each step across the grounds.",
+    "rewards": null,
+    "district_delta": null,
+    "funds_delta": null
   },
   {
     "venue_id": "VN08",
@@ -21,6 +41,16 @@
   },
   {
     "venue_id": "VN08",
+    "milestone_id": "VM10",
+    "activity_id": "VA11",
+    "count": 24,
+    "result_text": "A dark black raven observes you from atop the torii gate.",
+    "rewards": null,
+    "district_delta": null,
+    "funds_delta": null
+  },
+  {
+    "venue_id": "VN08",
     "milestone_id": "VM03",
     "activity_id": "VA11",
     "count": 43,
@@ -31,16 +61,11 @@
   },
   {
     "venue_id": "VN08",
-    "milestone_id": "VM04",
+    "milestone_id": "VM11",
     "activity_id": "VA11",
-    "count": 66,
-    "result_text": "You found one coupon for a free rhetoric training session.",
-    "rewards": [
-      {
-        "target": "SH21",
-        "delta": null
-      }
-    ],
+    "count": 44,
+    "result_text": "The soil in the middle of the sandō lays more sunken and moist than usual for this time of day.",
+    "rewards": null,
     "district_delta": null,
     "funds_delta": null
   },
@@ -65,6 +90,21 @@
       }
     ],
     "district_delta": 10,
+    "funds_delta": null
+  },
+  {
+    "venue_id": "VN08",
+    "milestone_id": "VM04",
+    "activity_id": "VA11",
+    "count": 66,
+    "result_text": "You found one coupon for a free rhetoric training session.",
+    "rewards": [
+      {
+        "target": "SH21",
+        "delta": null
+      }
+    ],
+    "district_delta": null,
     "funds_delta": null
   },
   {
@@ -111,46 +151,6 @@
       }
     ],
     "district_delta": 15,
-    "funds_delta": null
-  },
-  {
-    "venue_id": "VN08",
-    "milestone_id": "VM08",
-    "activity_id": "VA11",
-    "count": 4,
-    "result_text": "A chilly wind brushes your shoulders.",
-    "rewards": null,
-    "district_delta": null,
-    "funds_delta": null
-  },
-  {
-    "venue_id": "VN08",
-    "milestone_id": "VM09",
-    "activity_id": "VA11",
-    "count": 14,
-    "result_text": "A pocket of frigid air lingers over you with each step across the grounds.",
-    "rewards": null,
-    "district_delta": null,
-    "funds_delta": null
-  },
-  {
-    "venue_id": "VN08",
-    "milestone_id": "VM10",
-    "activity_id": "VA11",
-    "count": 24,
-    "result_text": "A dark black raven observes you from atop the torii gate.",
-    "rewards": null,
-    "district_delta": null,
-    "funds_delta": null
-  },
-  {
-    "venue_id": "VN08",
-    "milestone_id": "VM11",
-    "activity_id": "VA11",
-    "count": 44,
-    "result_text": "The soil in the middle of the sandō lays more sunken and moist than usual for this time of day.",
-    "rewards": null,
-    "district_delta": null,
     "funds_delta": null
   },
   {
