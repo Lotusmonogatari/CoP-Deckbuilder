@@ -435,12 +435,6 @@ func _on_research_briefing() -> void:
 	_show_influence_and_preview()
 
 
-## A thin gold line between two blocks of information (draft 2026-11-08);
-## the same gold as the cue banner's edges.
-func _gold_rule() -> ColorRect:
-	return UiKit.gold_rule()
-
-
 ## The Influence Status pop-up: whether the player's influence can sway
 ## other parties yet, and what is still missing.
 func _open_influence_status() -> void:

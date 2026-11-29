@@ -434,13 +434,6 @@
     "notes": "One door for everything you can spend."
   },
   {
-    "key": "office.organisations",
-    "where": "Office — buttons",
-    "english": "Important Stakeholders",
-    "placeholders": null,
-    "notes": null
-  },
-  {
     "key": "office.in_order",
     "where": "Office",
     "english": "The office is in order.",
@@ -1505,13 +1498,6 @@
     "notes": null
   },
   {
-    "key": "intro.title",
-    "where": "Intro (title) screen, heading",
-    "english": "Coliseum of Parliament",
-    "placeholders": null,
-    "notes": null
-  },
-  {
     "key": "intro.continue",
     "where": "Intro (title) screen, button",
     "english": "Continue",
@@ -1797,13 +1783,6 @@
     "english": "You already have a session in progress — finish that one first.",
     "placeholders": null,
     "notes": "Shown when 'See a card' is tapped on a different session while a draw is already open; only one draw can be in progress at a time."
-  },
-  {
-    "key": "office.your_record",
-    "where": "Office — main screen, button + panel title",
-    "english": "Your Record",
-    "placeholders": null,
-    "notes": "The Office's new stats page: bills flipped by the Floor Vote influence swing, and level/tier clear counts."
   },
   {
     "key": "office.record_bills_heading",
@@ -2590,30 +2569,9 @@
     "notes": "2026-10-15 manual backup slot / save flash. Flash after each stage."
   },
   {
-    "key": "office.backup_now",
-    "where": "Office — Administration",
-    "english": "Save Game",
-    "placeholders": null,
-    "notes": "2026-10-15 manual backup slot / save flash. Writes the one manual backup slot."
-  },
-  {
     "key": "office.backup_restore",
     "where": "Office — Administration",
     "english": "Load Game",
-    "placeholders": null,
-    "notes": "2026-10-15 manual backup slot / save flash."
-  },
-  {
-    "key": "office.backup_made",
-    "where": "Office — Administration",
-    "english": "Game saved.",
-    "placeholders": null,
-    "notes": "2026-10-15 manual backup slot / save flash."
-  },
-  {
-    "key": "office.backup_failed",
-    "where": "Office — Administration",
-    "english": "The backup could not be written.",
     "placeholders": null,
     "notes": "2026-10-15 manual backup slot / save flash."
   },
@@ -2888,20 +2846,6 @@
     "where": "Office — Administration",
     "english": "Saved game: {backup}\nCurrent run: {current}\nLoading replaces your current run. A safety copy of it is kept so you can undo once.",
     "placeholders": "backup, current",
-    "notes": "2026-10-15 2026-10-15 vote result tiles, law popup, backup label."
-  },
-  {
-    "key": "office.backup_overwrite",
-    "where": "Office — Administration",
-    "english": "Replace the backup ({backup}) with your current run?",
-    "placeholders": "backup",
-    "notes": "2026-10-15 2026-10-15 vote result tiles, law popup, backup label."
-  },
-  {
-    "key": "office.backup_overwrite_confirm",
-    "where": "Office — Administration",
-    "english": "Replace it",
-    "placeholders": null,
     "notes": "2026-10-15 2026-10-15 vote result tiles, law popup, backup label."
   },
   {
@@ -4697,13 +4641,6 @@
     "notes": "2026-10-23 election strength."
   },
   {
-    "key": "election.c_experience",
-    "where": "Your Record, input name",
-    "english": "Experience",
-    "placeholders": null,
-    "notes": "2026-10-23 election strength."
-  },
-  {
     "key": "election.c_record",
     "where": "Your Record, input name",
     "english": "Legislative record",
@@ -6447,13 +6384,6 @@
     "notes": "2026-11-08 Floor Vote draft: influence gate behind a button. Claude's draft for Cameron."
   },
   {
-    "key": "floor_vote.projection_label",
-    "where": "Floor Vote",
-    "english": "{choice} - Likely {result}",
-    "placeholders": "choice, result",
-    "notes": "2026-11-08 Floor Vote draft: Vote Projections and Influence Status rows. Claude's draft for Cameron."
-  },
-  {
     "key": "floor_vote.projection_passes",
     "where": "Floor Vote",
     "english": "Passes",
@@ -7308,13 +7238,6 @@
     "notes": "2026-11-16 staff assignments (Cameron). Claude's draft."
   },
   {
-    "key": "assign.outcome_line",
-    "where": "Task popup, one fit",
-    "english": "{fit} ({role}): {result}",
-    "placeholders": "fit, role, result",
-    "notes": "2026-11-16 staff assignments (Cameron). Claude's draft."
-  },
-  {
     "key": "assign.outcome_nothing",
     "where": "Task popup, no effect",
     "english": "nothing happens",
@@ -7339,41 +7262,6 @@
     "key": "assign.give_heading",
     "where": "Task popup, who can do it",
     "english": "Choose a person",
-    "placeholders": null,
-    "notes": "2026-11-16 staff assignments (Cameron). Claude's draft."
-  },
-  {
-    "key": "assign.give_to",
-    "where": "Task popup, button",
-    "english": "{name} ({fit})",
-    "placeholders": "name, fit",
-    "notes": "2026-11-16 staff assignments (Cameron). Claude's draft."
-  },
-  {
-    "key": "assign.already_theirs",
-    "where": "Task popup, button when they already have it",
-    "english": "{name} already has it",
-    "placeholders": "name",
-    "notes": "2026-11-16 staff assignments (Cameron). Claude's draft."
-  },
-  {
-    "key": "assign.refuse_locked",
-    "where": "Task popup, button when the day is locked",
-    "english": "{name}: today's work is locked in",
-    "placeholders": "name",
-    "notes": "2026-11-16 staff assignments (Cameron). Claude's draft."
-  },
-  {
-    "key": "assign.refuse_blocks",
-    "where": "Task popup, button when their day is full",
-    "english": "{name} has no room left today",
-    "placeholders": "name",
-    "notes": "2026-11-16 staff assignments (Cameron). Claude's draft."
-  },
-  {
-    "key": "assign.take_back",
-    "where": "Task popup, button",
-    "english": "Take it back",
     "placeholders": null,
     "notes": "2026-11-16 staff assignments (Cameron). Claude's draft."
   },
@@ -7560,20 +7448,6 @@
     "notes": "2026-11-16 staff assignments (Cameron). Claude's draft."
   },
   {
-    "key": "assign.item_caption",
-    "where": "Staff Assignments, a staff item card",
-    "english": "+{hours} hours · {free} left",
-    "placeholders": "hours, free",
-    "notes": "2026-11-16 staff assignments (Cameron). Claude's draft."
-  },
-  {
-    "key": "assign.item_caption_one",
-    "where": "Staff Assignments, a staff item card, one hour",
-    "english": "+1 hour · {free} left",
-    "placeholders": "free",
-    "notes": "2026-11-16 staff assignments (Cameron). Claude's draft."
-  },
-  {
     "key": "assign.item_in_box",
     "where": "Staff Assignments, a staff item in a person's box",
     "english": "+{hours} hours",
@@ -7689,27 +7563,6 @@
     "key": "assign.office_has_it",
     "where": "Item popup, the item is already in the Office box",
     "english": "Already in the Office box",
-    "placeholders": null,
-    "notes": "2026-11-16 staff assignments (Cameron). Claude's draft."
-  },
-  {
-    "key": "assign.why_line",
-    "where": "Staff Assignments, why today's tasks look as they do",
-    "english": "{note}: {family} {amount}",
-    "placeholders": "note, family, amount",
-    "notes": "2026-11-16 staff assignments (Cameron). Claude's draft."
-  },
-  {
-    "key": "assign.max_line",
-    "where": "Staff Assignments, the most tasks today",
-    "english": "Most tasks today: {count}",
-    "placeholders": "count",
-    "notes": "2026-11-16 staff assignments (Cameron). Claude's draft."
-  },
-  {
-    "key": "assign.family_max",
-    "where": "Staff Assignments, the name of the day's maximum in a reason",
-    "english": "most tasks a day",
     "placeholders": null,
     "notes": "2026-11-16 staff assignments (Cameron). Claude's draft."
   },
@@ -8008,13 +7861,6 @@
     "notes": "2026-11-16 item uses (Cameron). Claude's draft."
   },
   {
-    "key": "assign.tile_nothing",
-    "where": "Item popup, refusal, short",
-    "english": "Nothing to clear",
-    "placeholders": null,
-    "notes": "2026-11-16 item uses (Cameron). Claude's draft."
-  },
-  {
     "key": "assign.office_no_tasks",
     "where": "Item popup, refusal, no tasks today",
     "english": "Today has no tasks.",
@@ -8139,20 +7985,6 @@
     "english": "Dues {dues} · Staff wages {wages}",
     "placeholders": "dues, wages",
     "notes": "2026-11-29 End of Week Payments read the same way (Claude's draft)"
-  },
-  {
-    "key": "office.week_payments_parts_none",
-    "where": "Office, End of Week Payments box, no staff hired",
-    "english": "Dues {dues} · Staff wages · none",
-    "placeholders": "dues",
-    "notes": "2026-11-17 panel P9 (Claude's draft)"
-  },
-  {
-    "key": "office.week_payments_no_staff",
-    "where": "End of Week Payments breakdown, no staff hired",
-    "english": "Staff wages · none",
-    "placeholders": null,
-    "notes": "2026-11-17 panel P9 (Claude's draft)"
   },
   {
     "key": "office.week_payments_short",
@@ -9254,13 +9086,6 @@
     "notes": "P13 (2026-11-20): Claude's draft for Cameron to reword."
   },
   {
-    "key": "admin.chip_save",
-    "where": "Administration — value chip on the Save Game row",
-    "english": "Save",
-    "placeholders": null,
-    "notes": "P13 (2026-11-20): Claude's draft for Cameron to reword."
-  },
-  {
     "key": "admin.chip_load",
     "where": "Administration — value chip on the Load Game row",
     "english": "Load",
@@ -9597,13 +9422,6 @@
     "notes": "P14 (2026-11-20): Claude's draft for Cameron to reword; approved as written."
   },
   {
-    "key": "event.delegate_who",
-    "where": "P14 pop-up card, kind tags and notes (spec section 4)",
-    "english": "{name} goes · 0 h of yours",
-    "placeholders": "name",
-    "notes": "P14 (2026-11-20): Claude's draft for Cameron to reword; approved as written."
-  },
-  {
     "key": "rhetoric.coupon_line",
     "where": "P14 pop-up card, kind tags and notes (spec section 4)",
     "english": "You hold {count} coaching coupon: use it from your items for a free Tier {tier} session.",
@@ -9842,32 +9660,11 @@
     "notes": "2026-11-21 (Cameron's Decision! scenes plan, phase 4). Claude's draft for Cameron to reword."
   },
   {
-    "key": "rhetoric.coach_title",
-    "where": "Office Management, Rhetoric Training: the heading beside the speech coach's picture",
-    "english": "Speech Coach",
-    "placeholders": null,
-    "notes": "2026-11-22 (Cameron's SPEECH_COACH upload). Title only: no name yet. Claude's draft for Cameron to reword."
-  },
-  {
     "key": "rhetoric.session_one",
     "where": "Office — Rhetoric Training, one row, a one-hour session",
     "english": "Tier {tier} session  —  {price}  —  1 hour",
     "placeholders": "tier, price",
     "notes": "2026-11-23 (Cameron: a session takes an hour per tier). Claude's draft for Cameron to reword."
-  },
-  {
-    "key": "rhetoric.coach_name",
-    "where": "Office Management, Rhetoric Training: the speech coach's name",
-    "english": "Masayuki Katō",
-    "placeholders": null,
-    "notes": "2026-11-23 (Cameron: the speech coach is Masayuki Katō, 加藤)."
-  },
-  {
-    "key": "rhetoric.coach_name_jp",
-    "where": "Office Management, Rhetoric Training: the speech coach's name in kanji, a muted accent beside his name",
-    "english": "加藤正幸",
-    "placeholders": null,
-    "notes": "2026-11-23 (Cameron: the speech coach is Masayuki Katō, 加藤; given name 正幸 added the same day)."
   },
   {
     "key": "calendar.refuse_decision",
@@ -10307,13 +10104,6 @@
     "key": "venue.come_back",
     "where": "Greyed button after 8 lines",
     "english": "Come back tomorrow",
-    "placeholders": null,
-    "notes": "P16 (2026-11-23): Claude's draft for Cameron to rewrite."
-  },
-  {
-    "key": "venue.overhear_lead",
-    "where": "Gardens lead-in (one of several)",
-    "english": "You overhear two aides on the bench behind the hedge.",
     "placeholders": null,
     "notes": "P16 (2026-11-23): Claude's draft for Cameron to rewrite."
   },

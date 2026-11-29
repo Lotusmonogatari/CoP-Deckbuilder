@@ -14,14 +14,13 @@ const ANTAKA_DISPLAY := "res://assets/fonts/AntakaBrushDisplay-Regular.ttf"
 const NOTO := "res://assets/fonts/NotoSansJP[wght].ttf"
 const BARLOW := "res://assets/fonts/BarlowCondensed-BoldItalic.woff2"
 const SHIPPORI := "res://assets/fonts/ShipporiMinchoB1-Regular.woff2"
-const ZEN := "res://assets/fonts/ZenKakuGothicNew-Regular.woff2"
 ## Accented Latin letters (2026-11-21, a tester's report: the Ō in "Ōminato" was drawn in a different font from its sentence).
-## Shippori Mincho B1 and Zen Kaku Gothic New have no ō, Ō, ū, Ū, ā or ī at all (not even in their Latin-extended pieces), so
+## Shippori Mincho B1 (the Gladiator campaign skin's face) has no ō, Ō, ū, Ū, ā or ī at all (not even in their Latin-extended pieces), so
 ## those letters come from Antaka Brush Text, which has them; Barlow Condensed has them in its Latin-extended piece. Noto Sans JP
 ## stays behind both for Japanese and the symbols none of them has (−, ×, →).
 const ANTAKA_TEXT := "res://assets/fonts/AntakaBrushText-Regular.ttf"
 const BARLOW_EXT := "res://assets/fonts/BarlowCondensed-BoldItalic-LatinExt.woff2"
-const ACCENT_FALLBACK := {BARLOW: BARLOW_EXT, SHIPPORI: ANTAKA_TEXT, ZEN: ANTAKA_TEXT}
+const ACCENT_FALLBACK := {BARLOW: BARLOW_EXT, SHIPPORI: ANTAKA_TEXT}
 
 ## Label types that take the display face, and the ones that take the body face.
 const DISPLAY_TYPES := ["TitleLabel", "HeaderLabel", "CueBanner", "CueSpeaker"]
@@ -39,8 +38,8 @@ static func font_paths(style: String) -> Dictionary:
 			return {"display": BARLOW, "body": NOTO}
 		UiStyles.WOODBLOCK:
 			return {"display": ANTAKA_DISPLAY, "body": ANTAKA_TEXT}
-	# Woodblock and Living Office both use Antaka Brush Text for body text (Cameron, 2026-11-24); SHIPPORI and ZEN are kept for the
-	# font files still in the project (see design/CLEANUP_CANDIDATES.md).
+	# Woodblock and Living Office both use Antaka Brush Text for body text (Cameron, 2026-11-24); SHIPPORI stays for the Gladiator
+	# campaign skin (CampaignLook).
 	return {"display": ANTAKA_DISPLAY, "body": ANTAKA_TEXT}
 
 
@@ -61,7 +60,7 @@ static func face(path: String) -> Font:
 		behind.append(load(accents) as Font)
 	behind.append(japanese)
 	variation.fallbacks = behind
-	# Zen Kaku, Shippori and Noto set their lines about a quarter taller than Antaka (50 px against
+	# Shippori and Noto set their lines about a quarter taller than Antaka (50 px against
 	# 40 at size 34). Trimmed to Antaka's line height so no screen grows when a style's body font is
 	# swapped in (the text sweep caught it at Large text on the 9:16 shape).
 	var excess := base.get_height(34) - ANTAKA_LINE_AT_34

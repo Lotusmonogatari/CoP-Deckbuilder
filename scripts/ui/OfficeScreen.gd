@@ -20,7 +20,6 @@ var _title_party: Label
 @onready var _report: Label = %Report
 @onready var _start_button: Button = %StartButton
 @onready var _reputation_button: Button = %ReputationButton
-@onready var _organisations_panel: Overlay = %OrganisationsPanel
 var _standing_panel: Overlay = null
 @onready var _briefing_panel: LevelBriefingPanel = %BriefingPanel
 @onready var _levels_panel: Overlay = %LevelsPanel
@@ -55,9 +54,6 @@ var _travel_mode: String = Travel.PASS
 var _notices_label: Label
 @onready var _management_button: Button = %ManagementButton
 @onready var _management_panel: Overlay = %ManagementPanel
-@onready var _cards_panel: Overlay = %CardsPanel
-@onready var _deck_panel: Overlay = %DeckPanel
-@onready var _backing_panel: Overlay = %BackingPanel
 @onready var _staff_panel: Overlay = %StaffPanel
 
 ## The deck being built, while the deck screen is open. Kept here rather
@@ -138,11 +134,10 @@ var _briefing_went_in := false
 var _event_launch := {}
 ## The picture chosen for each event as it was shown, reused on its result screen.
 var _event_pictures: Dictionary = {}
-## The biggest a staff picture is drawn on the profile, and the gap above it.
+## The biggest a staff picture is drawn on the profile.
 ## The speech coach's Area Characters row (his name, kanji and title come from it; his picture is its ID).
 const COACH_ID := "VEN01"
 const STAFF_PORTRAIT_MAX := Vector2(480, 860)
-const STAFF_TOP_GAP := 88.0
 var _election_panel: Overlay
 var _events_button: Button
 var _events_panel: Overlay
@@ -228,7 +223,6 @@ func _ready() -> void:
 	_start_button.pressed.connect(_on_start_pressed)
 	_briefing_panel.confirmed.connect(_on_start)
 	_briefing_panel.closed.connect(_on_briefing_closed)
-	_deck_panel.confirmed.connect(_on_deck_confirmed)
 	_reputation_button.pressed.connect(_show_reputation_menu)
 	_management_button.pressed.connect(_show_management)
 	_build_inventory()
@@ -2305,46 +2299,6 @@ func _chosen_style() -> String:
 	return UiStyle.current()
 
 
-## A row of square buttons in a strip you swipe sideways: a heading and `entries` ([id, label] pairs), the
-## selected one pressed in. Two squares show at once so the third peeks out as the cue to swipe.
-func _swipe_strip(strip_name: String, heading: String, entries: Array, selected: String, on_pick: Callable) -> Control:
-	var column := VBoxContainer.new()
-	column.name = strip_name
-	column.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	column.add_theme_constant_override("separation", 6)
-	var title := UiKit.heading(heading)
-	# Two strips share one row: each heading wraps inside its half rather than pushing the row wider.
-	title.custom_minimum_size = Vector2(0, 0)
-	title.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	column.custom_minimum_size.x = (UiKit.LINE_WIDTH - 20.0) * 0.5
-	column.add_child(title)
-	# Three small squares that fit their half of the row: nothing to scroll or cut off.
-	var strip := HBoxContainer.new()
-	strip.name = "Squares"
-	strip.add_theme_constant_override("separation", NEW_GAME_SQUARE_GAP)
-	column.add_child(strip)
-	for entry: Array in entries:
-		var button := Button.new()
-		button.name = "%s_%s" % [strip_name, str(entry[0])]
-		button.text = str(entry[1])
-		# As wide as their share of the half row (at least NEW_GAME_SQUARE), so they never overflow or wrap mid-word.
-		button.custom_minimum_size = Vector2(NEW_GAME_SQUARE, NEW_GAME_SQUARE)
-		button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		button.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-		button.clip_text = true
-		button.add_theme_font_size_override("font_size", NEW_GAME_SQUARE_FONT)
-		button.toggle_mode = true
-		button.button_pressed = str(entry[0]) == selected
-		button.pressed.connect(Haptics.confirm)
-		button.pressed.connect(on_pick.bind(str(entry[0])))
-		strip.add_child(button)
-	return column
-
-
-## The least a square gets: three of them and their gaps (3 x 104 + 2 x 8 = 328) fit even the narrowest half row (370).
-const NEW_GAME_SQUARE := 104.0
-const NEW_GAME_SQUARE_GAP := 8
-const NEW_GAME_SQUARE_FONT := 22
 
 
 ## A theme picked on the New Game screen: try it at once. The look is read as a screen builds, so the
@@ -3331,36 +3285,6 @@ func _on_backup_confirmed() -> void:
 		get_tree().reload_current_scene.call_deferred()
 
 
-## The settings buttons are shared with a stage's own menu (SettingsRows.gd);
-## each redraws this menu after it changes something.
-func _text_size_button() -> Button:
-	return SettingsRows.text_size_button(_show_administration_menu)
-
-
-func _image_scroll_button() -> Button:
-	return SettingsRows.image_scroll_button(_show_administration_menu)
-
-
-func _image_pan_button() -> Button:
-	return SettingsRows.image_pan_button(_show_administration_menu)
-
-
-## One row of a menu: a button that runs `opener` (which opens `panel`) and
-## then brings `panel` to the front. Panels are drawn in the order they were
-## added, and the menus were added after some of them, so without this the
-## menu would sit on top of the very panel it just opened.
-func _menu_button(button_name: String, text_key: String, opener: Callable,
-		panel: Overlay) -> Button:
-	var button := UiKit.action_button(Text.say(text_key), "", func() -> void:
-		opener.call()
-		move_child(panel, get_child_count() - 1), 100.0)
-	button.name = button_name
-	# As wide as the text column of every other panel, so a menu's buttons
-	# are not shrunk to their own labels.
-	button.custom_minimum_size.x = UiKit.LINE_WIDTH
-	return button
-
-
 ## Purely decorative — an outfit, an Office background, and music. A
 ## package (data/cosmetic_packages.json) is the PURCHASE unit; each of its
 ## three slots (Outfit / Office Background / Music) is equipped
@@ -3799,49 +3723,6 @@ func _on_use_style(package_id: String) -> void:
 func _on_market_tab(tab: String) -> void:
 	_market_tab = tab
 	_show_marketplace()
-
-
-func _supply_row(item: Dictionary) -> Control:
-	var item_id := str(item.get("item_id", ""))
-	var row := HBoxContainer.new()
-	row.name = "Supply_" + item_id
-	row.add_theme_constant_override("separation", 16)
-
-	var icon := TextureRect.new()
-	icon.texture = ArtLoader.item_icon(InventoryPanel.icon_name(item))
-	icon.custom_minimum_size = Vector2(120, 120)
-	icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-	row.add_child(icon)
-
-	var box := UiKit.tight_column()
-	row.add_child(box)
-
-	var title := UiKit.line(Text.say("shop.item_title", {
-		"name": item.get("name", item_id), "price": _price_text(item)}))
-	title.custom_minimum_size = Vector2(620, 0)
-	# An item a promise owes says so (2026-10-31).
-	if GameState.item_is_promised(item_id):
-		title.text = Text.say("shop.promised", {"title": title.text})
-	box.add_child(title)
-	var line := UiKit.line(str(item.get("description", "")), "SmallLabel")
-	line.custom_minimum_size = Vector2(620, 0)
-	box.add_child(line)
-
-	var bought := int(GameState.shop_bought_this_level.get(item_id, 0))
-	var refusal := Items.buy_refusal(item, GameState.item_count(item_id), bought,
-		GameState.xp, int(GameState.meta.get("Funds", 0)), Text.phrase(), GameState.funds_limit(), GameState.funds_cap_item_name())
-	if refusal.is_empty() and GameState.is_staff_slot_item(item):
-		refusal = GameState.staff_slot_refusal(item)
-	var button := UiKit.action_button(Text.say("shop.buy"), refusal, _on_buy_item.bind(item_id))
-	button.name = "Buy"
-	box.add_child(button)
-
-	# Out of Stock greys the whole row, not just its button, so a sold-out
-	# item reads as unavailable at a glance.
-	if Items.is_out_of_stock(item, bought):
-		row.modulate = Color(1, 1, 1, 0.45)
-	return row
 
 
 ## "40 XP", "10000 Yen", both joined, or "Free".
@@ -4331,24 +4212,6 @@ func _staff_candidate_row(candidate: Dictionary) -> Control:
 		box.modulate = Color(1, 1, 1, 0.5)
 	else:
 		box.add_child(_profile_button(summary, staff_id))
-	return box
-
-
-## The one candidate hired into a role: a button that opens their profile,
-## where Upgrade and Fire now live beside the tiers they act on.
-func _staff_hired_row(_role: String, hired: Dictionary, tag_primary: bool = false) -> Control:
-	var candidate := DataDB.get_staff(str(hired.get("staff_id", "")))
-	var box := UiKit.tight_column()
-	var text := Text.say("office.staff_hired", {
-		"name": candidate.get("name", hired.get("staff_id", "")),
-		"tier": int(hired.get("tier", 0)),
-		"highest": int(candidate.get("highest_tier", 0)),
-	})
-	# With more than one place in the role, the primary is marked.
-	if tag_primary:
-		text += "  ·  " + Text.say("office.staff_primary_tag")
-	box.add_child(_profile_button(text, str(hired.get("staff_id", ""))))
-	box.add_child(UiKit.line(StaffLoyaltyView.summary(str(hired.get("staff_id", "")))))
 	return box
 
 

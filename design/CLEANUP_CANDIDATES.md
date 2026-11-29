@@ -275,3 +275,30 @@ The manual Save Game button is gone, so nothing asks for: `office.backup_now`, `
 ## Left by the End of Week Payments wording (2026-11-29)
 
 Text rows nothing asks for since the box and the breakdown read "None" or "##円": `office.week_payments_parts_none` ("Dues {dues} · Staff wages · none") and `office.week_payments_no_staff` ("Staff wages · none"). Remove only with Cameron's say-so.
+
+## Cleanup pass (2026-11-29, Cameron: "Remove the cleanup candidates")
+
+Cameron chose: the safe candidates, plus the finished working papers and the unused font; the schema-level ones stay listed.
+
+**Removed (still in git history):**
+
+| What | Detail |
+|---|---|
+| Dead code in `OfficeScreen` | `_text_size_button`, `_image_scroll_button`, `_image_pan_button`, `_menu_button`, `_supply_row`, `_staff_hired_row`, `_swipe_strip` with the `NEW_GAME_SQUARE*` constants, `STAFF_TOP_GAP`; `FloorVoteScreen._gold_rule`. |
+| Scene panels nothing opens | `OrganisationsPanel`, `CardsPanel`, `DeckPanel` and `BackingPanel` (the scene nodes, their `@onready` lines and the `_deck_panel.confirmed` connection). |
+| 30 Text rows (script: `tools/workbook/archive/cleanup_2026-11-29.py`) | `admin.chip_save`, `election.c_experience`, `event.delegate_who`, `floor_vote.projection_label`, `intro.title`, `office.backup_now`, `office.backup_made`, `office.backup_failed`, `office.backup_overwrite`, `office.backup_overwrite_confirm`, `office.organisations`, `office.your_record`, `rhetoric.coach_name`, `rhetoric.coach_name_jp`, `rhetoric.coach_title`, `venue.overhear_lead`, twelve `assign.*` rows (`already_theirs`, `family_max`, `give_to`, `item_caption`, `item_caption_one`, `max_line`, `outcome_line`, `refuse_blocks`, `refuse_locked`, `take_back`, `tile_nothing`, `why_line`) and the two payments rows `office.week_payments_parts_none`, `office.week_payments_no_staff`. |
+| Working-paper folders (about 210 MB) | In `design/review/`: `director_shots_2026-11-17`, `p3_text_sweep_2026-11-17`, `p2_card_faces_2026-11-17`, `p4_information_2026-11-17`, `p9_ui_styles_2026-11-17`, `p12_level_preview_2026-11-19`, `hand_third_overlap_2026-11-19`, `card_play_spot_2026-11-19`, `p10_brand_b_2026-11-18`, `card_overlap_2026-11-19`, `report_2026-11-19`, `level_bonus_build_2026-11-19`, `level_bonus_outline_2026-11-19`, `resign_hold_2026-11-19`. |
+| Zen Kaku Gothic New | The four font files and the `ZEN` constant. |
+
+**Kept on purpose, with the reason:**
+
+| What | Why |
+|---|---|
+| Shippori Mincho B1 | The Gladiator campaign skin's display face (`CampaignLook`); the earlier note was wrong that nothing uses it. |
+| `design/proposals/img/` (74 MB) | The mock-ups and the UI-style PDFs Cameron supplied; code comments cite them (`LevelBriefingStyles.gd`) and the screens were built to them. They are references, not evidence screenshots. |
+| `brand.hook`, `office.backup_restore`, `pressure.pick`, `pressure.picked`, `shop.supplies`, `how_to_play.campaign_1` to `_5`, `hint.*` rows | The exporter says nothing asks for them, but code builds their keys at runtime or tools read them. |
+| `campaign.staff.title`, `campaign.staff.chain`, `campaign.van.price`, `directive.from`, `office.cosmetics_owned_heading`, `office.deck_ready`, `office.funds_buys`, `venue.responds_to` | Unused wording that was not on this list; left for Cameron to decide. |
+| Code-built `RecordPanel`, `ElectionPanel`, `PartiesPanel` | Still the parents of live pop-ups (the law pop-up, the factors pop-up, the allies pop-up). |
+| `VenueViews.speaker_row`'s `narration_lead` argument | Harmless; a line that wants a lead can still pass one. |
+
+**Still listed, not removed (they change the workbook's schema or old saves; each needs its own go):** the unread workbook columns (`stages.win_pct`, `bar_value_kind`, `segment_check`; `shop.bonus_condition_1` and `_2`; `sanban` consequence cells; `cards`, `suits` and `opponents` reference columns; empty `bill_components` columns; Patron Bills request, accept and decline lines; the Venues Icon column), the Shop effect code and columns no item uses, `segment_favorability` and its saved field, `GameState.xp_earned_total`, and `SaveManager.LEGACY_MANUAL_PATH`.
