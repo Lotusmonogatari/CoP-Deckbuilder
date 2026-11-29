@@ -555,6 +555,10 @@ func _build() -> void:
 
 	# A save taken between the stages of a level comes back here, and the
 	# button goes straight back into that level rather than choosing another.
+	# Two buttons carry their words in the scene file; the workbook's words win (the Text rows office.management and
+	# office.reputation_and_results), so the names can be changed there ("Reputation", 2026-11-29).
+	_management_button.text = Text.say("office.management")
+	_reputation_button.text = Text.say("office.reputation_and_results")
 	_start_button.text = Text.say(
 		"office.resume_level" if GameState.is_in_level() else "office.choose_level")
 	_report.text = _report_text()
@@ -2623,7 +2627,7 @@ func _build_inventory() -> void:
 	button.text = Text.say("office.marketplace")
 	button.custom_minimum_size = _management_button.custom_minimum_size
 	button.size_flags_horizontal = _management_button.size_flags_horizontal
-	button.pressed.connect(_show_marketplace)
+	button.pressed.connect(_open_marketplace)
 	var parent := _management_button.get_parent()
 	parent.add_child(button)
 	parent.move_child(button, _management_button.get_index() + 1)
@@ -3536,12 +3540,15 @@ func _on_equip_cosmetic(slot: String, package_id: String) -> void:
 ## tapping a held item still drills into its own detail view exactly as it
 ## always has.
 func _show_marketplace() -> void:
-	# Buying redraws the screen: keep the place the player had scrolled to, unless the tab changed.
+	# Drawn again on the same tab (after an item's detail view, a style bought): keep the place the player had scrolled to. A new tab, or the
+	# Market opened from its button, starts at the top.
 	var keep_scroll := 0
-	if _inventory_panel.visible and _inventory_panel.has_frame() and _market_tab == _market_drawn_tab:
-		var old_scroll := _inventory_panel.find_child("FrameScroll", true, false) as ScrollContainer
-		if old_scroll != null:
-			keep_scroll = old_scroll.scroll_vertical
+	if _market_tab == _market_drawn_tab:
+		keep_scroll = _market_scroll_memory
+		if _inventory_panel.visible and _inventory_panel.has_frame():
+			var old_scroll := _inventory_panel.find_child("FrameScroll", true, false) as ScrollContainer
+			if old_scroll != null:
+				keep_scroll = old_scroll.scroll_vertical
 	# The Office frame (P13, 2026-11-20): chips for Funds against the limit and XP, the same three tabs (Cameron,
 	# 2026-10-31), a "You have" card, and one card of the same shape for every item on offer. The old row builder is
 	# replaced by MarketModel (what to show) and MarketView (how it is drawn); buying is unchanged.
@@ -3551,16 +3558,13 @@ func _show_marketplace() -> void:
 		rows.append_array(_style_cards(look))
 	else:
 		# At the Funds limit (or above it), say what the limit does (panel P4, item 3; Cameron's wording).
-		if int(GameState.meta.get("Funds", 0)) >= GameState.funds_limit():
-			var note_card := OfficeFrameStyles.card(look)
-			var limit_note := UiKit.line(Text.say("shop.funds_limit_note"), "SmallLabel")
-			limit_note.name = "MarketLimitNote"
-			limit_note.custom_minimum_size.x = 0.0
-			note_card.get_node("Column").add_child(limit_note)
-			rows.append(note_card)
+		if _market_wants_limit_note():
+			rows.append(_market_limit_card(look))
 		rows.append(_ground_line(Text.say("shop.supplies_blurb" if _market_tab == Items.PERSONAL else "shop.office_blurb"), look))
 		rows.append(MarketView.held_card(look, _inventory_panel.inventory_rows(_market_tab)))
+		_market_sigs = {}
 		for item: Dictionary in MarketModel.items(_market_tab, {"price_text": _price_text}):
+			_market_sigs[str(item["item_id"])] = var_to_str(item)
 			rows.append(MarketView.item_card(look, item, _on_buy_item))
 	var frame := OfficeScreenFrame.new()
 	frame.setup({
@@ -3577,9 +3581,86 @@ func _show_marketplace() -> void:
 		"rows": rows,
 	})
 	frame.tab_chosen.connect(_on_market_tab)
+	frame.scrolled.connect(_on_market_scrolled)
 	_inventory_panel.open_frame(frame, Text.say("ui.back_office"))
 	_market_drawn_tab = _market_tab
 	frame.restore_scroll(keep_scroll)
+
+
+## Where the Market was last scrolled to, kept for when it is drawn again on the same tab (an item's detail view takes the screen).
+var _market_scroll_memory := 0
+## What each item card was drawn from (the item's data as text), so a purchase redraws only the cards that changed.
+var _market_sigs: Dictionary = {}
+
+
+func _on_market_scrolled(value: int) -> void:
+	_market_scroll_memory = value
+
+
+## The Market button: it opens at the top.
+func _open_marketplace() -> void:
+	_market_drawn_tab = ""
+	_market_scroll_memory = 0
+	_show_marketplace()
+
+
+## At the Funds limit (or above it) the Market says what the limit does (panel P4, item 3; Cameron's wording).
+func _market_wants_limit_note() -> bool:
+	return int(GameState.meta.get("Funds", 0)) >= GameState.funds_limit()
+
+
+func _market_limit_card(look: Dictionary) -> Control:
+	var note_card := OfficeFrameStyles.card(look)
+	note_card.name = "MarketLimitCard"
+	var limit_note := UiKit.line(Text.say("shop.funds_limit_note"), "SmallLabel")
+	limit_note.name = "MarketLimitNote"
+	limit_note.custom_minimum_size.x = 0.0
+	note_card.get_node("Column").add_child(limit_note)
+	return note_card
+
+
+## What a purchase changes, changed where it stands: the Funds and XP chips, the Funds-limit note if it should now show or go, the "You have"
+## card, and only the item cards whose data changed (a refusal appearing, Out of Stock). The screen, its scroll box and every other card
+## stay as they are, so nothing is rebuilt and nothing jumps. False when the Market is not showing the same tab (or anything is missing):
+## the caller draws it again.
+func _update_marketplace_in_place() -> bool:
+	if not _inventory_panel.visible or not _inventory_panel.has_frame() or _market_tab != _market_drawn_tab or _market_tab == STYLES_TAB:
+		return false
+	var frame := _inventory_panel.current_frame()
+	if frame == null:
+		return false
+	var held := frame.row_named("MarketHeld")
+	if held == null:
+		return false
+	var look := OfficeFrameStyles.look()
+	var cards: Array[Control] = []
+	var items := MarketModel.items(_market_tab, {"price_text": _price_text})
+	for item: Dictionary in items:
+		var card := frame.row_named("Supply_" + str(item["item_id"]))
+		if card == null:
+			return false
+		cards.append(card)
+	frame.set_chips(MarketModel.chips())
+	var note := frame.row_named("MarketLimitCard")
+	if _market_wants_limit_note() and note == null:
+		frame.insert_row(_market_limit_card(look), 0)
+	elif not _market_wants_limit_note() and note != null:
+		frame.remove_row(note)
+	frame.replace_row(held, MarketView.held_card(look, _inventory_panel.inventory_rows(_market_tab)))
+	for index in items.size():
+		var item: Dictionary = items[index]
+		var item_id := str(item["item_id"])
+		var sig := var_to_str(item)
+		if str(_market_sigs.get(item_id, "")) != sig:
+			frame.replace_row(cards[index], MarketView.item_card(look, item, _on_buy_item))
+			_market_sigs[item_id] = sig
+	return true
+
+
+## After a purchase: update the Market where it stands, or draw it again when that is not possible.
+func _refresh_marketplace() -> void:
+	if not _update_marketplace_in_place():
+		_show_marketplace()
 
 
 ## The Marketplace's third tab (P9, 2026-11-17): one card per UI style with its state, and a
@@ -3785,7 +3866,7 @@ func _on_buy_item(item_id: String) -> void:
 	if refusal.is_empty():
 		_report.text = Text.say("shop.item_bought",
 			{"name": DataDB.get_shop_item(item_id).get("name", item_id)})
-	_after_spending(refusal, _show_marketplace)
+	_after_spending(refusal, _refresh_marketplace)
 
 
 ## Shared by every "takes effect on purchase" branch above: { "ok", "message" }.
@@ -3793,9 +3874,9 @@ func _report_purchase_result(result: Dictionary) -> void:
 	var message := str(result.get("message", ""))
 	if result.get("ok", false):
 		_report.text = message
-		_after_spending("", _show_marketplace)
+		_after_spending("", _refresh_marketplace)
 	else:
-		_after_spending(message, _show_marketplace)
+		_after_spending(message, _refresh_marketplace)
 
 
 ## A Rhetoric Training offer: the card itself, front then back, with Learn

@@ -386,3 +386,5 @@ The September and October 2026 work is summarized at the top of `design/CHANGELO
 - File names with accent marks fixed; the exporter now refuses them (2026-11-29, Cameron; branch `claude/focused-rubin-dz896z`)
 - Party Weekly Targets: the party whip's weekly Directive (2026-11-29, Cameron; branch `claude/focused-rubin-dz896z`)
 - The seven tester reports: hours counters, Large text, a pinned Back (2026-11-29, Cameron; branch `claude/focused-rubin-dz896z`)
+- Shorter Office button names: Market and Reputation (2026-11-29, Cameron)
+- The Market updates in place after a purchase (2026-11-29, Cameron; branch `claude/focused-rubin-dz896z`)

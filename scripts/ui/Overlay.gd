@@ -344,6 +344,11 @@ func has_frame() -> bool:
 	return _frame != null
 
 
+## The Office frame being shown, or null.
+func current_frame() -> OfficeScreenFrame:
+	return _frame
+
+
 func _pin_to_top() -> void:
 	var scroll := _body.get_parent().get_parent() as ScrollContainer
 	if scroll != null and visible:

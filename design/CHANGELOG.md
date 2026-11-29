@@ -2545,7 +2545,20 @@ The diagnoses are in `design/review/TESTER_REPORTS_2026-11-28.md`; each was repr
 
 | Was | Now | Where |
 |---|---|---|
-| Marketplace | **Market** | The Office button and the panel's title (`office.marketplace`), the Library of sentences that name it: `assign.items_none`, `draft.cost_over_limit`, two How To Play bodies and the entry "Market and staff". |
+| Marketplace | **Market** | The Office button and the panel's title (`office.marketplace`), and the sentences that name it: `assign.items_none`, `draft.cost_over_limit`, two How To Play bodies and the entry "Market and staff". |
 | Reputation and Results | **Reputation** | The Office button and the panel's title (`office.reputation_and_results`). |
 
 The internal names (`InventoryButton`, `ReputationButton`, `_show_marketplace`) are unchanged. The Supplies heading inside the Market stays.
+
+**Also (2026-11-29):** the Office's *Reputation* and *Office Management* buttons had their words fixed in the scene file, so a change in the Text tab did not reach them (it is why "Reputation and Results" stayed after the Text row changed). `OfficeScreen._build` now sets both from `office.reputation_and_results` and `office.management`.
+
+## The Market updates in place after a purchase (2026-11-29, Cameron; branch `claude/focused-rubin-dz896z`)
+
+A tester saw the Market jolt after buying, "as if wanting to scroll back to the top but it catches". The cause: the whole screen was thrown away and drawn again after every Buy, and the new copy sat at the top for two frames before being scrolled back. Cameron chose to update in place.
+
+| Piece | What was done |
+|---|---|
+| In place | After a Buy, `OfficeScreen._update_marketplace_in_place` changes only what changed: the Funds and XP chips (`OfficeScreenFrame.set_chips`), the Funds-limit note if it should now show or go, the "You have" card, and the item cards whose data changed (a refusal appearing, Out of Stock), each swapped at its own place (`replace_row`, `insert_row`, `remove_row`). The screen, its scroll box and every other card stay. When that is not possible (another tab, a missing card) it draws the Market again, as before. |
+| Coming back from an item's detail view | The screen has to be drawn again (the detail took it). It now keeps its scroll place (`_market_scroll_memory`) and stays invisible for the two frames until it is back in place. The Market button always opens at the top. |
+| Tests | `tests/interaction/market_in_place_test.tscn` presses a real Buy and checks: the same screen node, the scroll place never moves, never hidden, the Funds chip changes, and a new tab starts at the top (it fails when the old rebuild is switched back on). |
+| Other screens | Buying a style (the Styles tab) and any other redraw still rebuild; they now at least keep their place without a flash. Other Office screens that rebuild after a change are a candidate for the same treatment later. |

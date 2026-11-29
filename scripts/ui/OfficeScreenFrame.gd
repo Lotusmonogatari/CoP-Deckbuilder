@@ -15,6 +15,9 @@ extends PanelContainer
 ## A tab was tapped (its id).
 signal tab_chosen(tab_id: String)
 
+## Fired as the column scrolls, so a screen can remember where the player was (the Market keeps the place across an item's detail view).
+signal scrolled(value: int)
+
 var _look: Dictionary
 var _back_slot: HBoxContainer
 var _chips: HFlowContainer
@@ -73,9 +76,8 @@ func setup(config: Dictionary) -> void:
 	_body.add_theme_constant_override("separation", int(OfficeFrameStyles.len_px(10.0)))
 	_scroll.add_child(_body)
 	for row: Control in config.get("rows", []):
-		_body.add_child(row)
-		UiKit.wrap_all(row)
-		release_fixed_widths(row)
+		_add_row(row)
+	_scroll.get_v_scroll_bar().value_changed.connect(_on_scroll_value_changed)
 
 	_footer_slot = VBoxContainer.new()
 	_footer_slot.name = "FrameFooter"
@@ -119,15 +121,66 @@ func scroll_value() -> int:
 	return _scroll.scroll_vertical if _scroll != null else 0
 
 
-## Scrolls the column to `value` once it has been laid out (a screen drawn again after a purchase keeps the player's place; a tester's idea,
-## 2026-11-24). Waits two frames so the cards have their heights; never past the end.
+## A row of the column by its node name, or null.
+func row_named(row_name: String) -> Control:
+	return _body.get_node_or_null(row_name) as Control if _body != null else null
+
+
+## Puts `new_row` where `old` is, in one step: nothing is drawn between the two, and the scroll box (and so the player's place) is untouched.
+func replace_row(old: Node, new_row: Control) -> void:
+	var index := old.get_index()
+	_body.remove_child(old)   # first, so the new row can take the old one's node name
+	old.queue_free()
+	_add_row(new_row)
+	_body.move_child(new_row, index)
+
+
+## Adds `new_row` to the column at `index` (a row that was not there before).
+func insert_row(new_row: Control, index: int) -> void:
+	_add_row(new_row)
+	_body.move_child(new_row, mini(index, _body.get_child_count() - 1))
+
+
+## Takes a row out of the column.
+func remove_row(old: Node) -> void:
+	_body.remove_child(old)
+	old.queue_free()
+
+
+## The chips again (Funds, XP) after something changed them, without drawing the screen again.
+func set_chips(chips: Array) -> void:
+	if _chips == null:
+		return
+	for child: Node in _chips.get_children():
+		_chips.remove_child(child)
+		child.queue_free()
+	for text: Variant in chips:
+		_chips.add_child(OfficeFrameStyles.chip(_look, str(text)))
+
+
+func _add_row(row: Control) -> void:
+	_body.add_child(row)
+	UiKit.wrap_all(row)
+	release_fixed_widths(row)
+
+
+## Scrolls the column to `value` once it has been laid out (a screen drawn again keeps the player's place; a tester's idea, 2026-11-24).
+## Waits two frames so the cards have their heights; never past the end. The frame is invisible until then: drawn at once it showed the
+## top for two frames and jumped back (a tester's report, 2026-11-29).
 func restore_scroll(value: int) -> void:
 	if _scroll == null or value <= 0:
 		return
+	modulate.a = 0.0
 	await get_tree().process_frame
 	await get_tree().process_frame
 	if is_instance_valid(_scroll) and _scroll.is_inside_tree():
 		_scroll.scroll_vertical = value
+	if is_inside_tree():
+		modulate.a = 1.0
+
+
+func _on_scroll_value_changed(value: float) -> void:
+	scrolled.emit(int(value))
 
 
 ## Scrolls the column back to the top (a tab change shows its list from the start).
