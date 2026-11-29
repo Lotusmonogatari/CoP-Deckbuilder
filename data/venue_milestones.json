@@ -1445,5 +1445,50 @@
     ],
     "district_delta": null,
     "funds_delta": null
+  },
+  {
+    "venue_id": "OFFICE",
+    "milestone_id": "VM89",
+    "activity_id": "VA19",
+    "count": 5,
+    "result_text": "A reimbursement you forgot to file turns up under the stapler. It is still valid.",
+    "rewards": null,
+    "district_delta": null,
+    "funds_delta": 1000
+  },
+  {
+    "venue_id": "OFFICE",
+    "milestone_id": "VM90",
+    "activity_id": "VA19",
+    "count": 20,
+    "result_text": "A clerk calls to say an old claim was approved after all.",
+    "rewards": null,
+    "district_delta": null,
+    "funds_delta": 3000
+  },
+  {
+    "venue_id": "OFFICE",
+    "milestone_id": "VM91",
+    "activity_id": "VA19",
+    "count": 50,
+    "result_text": "A colleague's office admires how quickly your replies go out.",
+    "rewards": [
+      {
+        "target": "BO17",
+        "delta": 2
+      }
+    ],
+    "district_delta": null,
+    "funds_delta": null
+  },
+  {
+    "venue_id": "OFFICE",
+    "milestone_id": "VM92",
+    "activity_id": "VA19",
+    "count": 100,
+    "result_text": "The finance office flags an overpayment on your account, in your favor.",
+    "rewards": null,
+    "district_delta": null,
+    "funds_delta": 10000
   }
 ]

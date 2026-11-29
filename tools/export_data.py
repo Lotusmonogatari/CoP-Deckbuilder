@@ -1634,7 +1634,7 @@ SHEETS = {
     "Venue Milestones": {
         "out": "venue_milestones.json",
         "key": "milestone_id",
-        "id_pattern": r"^VN\d+$",   # the first column is the venue (the row's own ID is the second, VMnn)
+        "id_pattern": r"^(VN\d+|OFFICE)$",   # the first column is the venue, or OFFICE for the desk (the row's own ID is the second, VMnn)
         "optional_sheet": True,
         "optional": ["Rewards", "District Awareness Δ", "Funds Δ"],
         "columns": [
