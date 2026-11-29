@@ -19,6 +19,8 @@ signal tab_chosen(tab_id: String)
 signal scrolled(value: int)
 
 var _look: Dictionary
+## Which screen this is: its title and chosen tab. A frame drawn again in place of one with the same identity keeps the player's scroll place.
+var _identity := ""
 var _back_slot: HBoxContainer
 var _chips: HFlowContainer
 var _tabs_row: HFlowContainer
@@ -38,6 +40,7 @@ var _subtitle_label: Label
 ##   rows       Array of Control, the cards in the scrolling column
 ##   footer     a Button for the fixed footer, or null
 func setup(config: Dictionary) -> void:
+	_identity = "%s|%s" % [str(config.get("title", "")), str(config.get("active_tab", ""))]
 	_look = OfficeFrameStyles.look()
 	name = "OfficeScreenFrame"
 	theme = OfficeFrameStyles.frame_theme()
@@ -119,6 +122,11 @@ func body() -> VBoxContainer:
 ## How far the column is scrolled now.
 func scroll_value() -> int:
 	return _scroll.scroll_vertical if _scroll != null else 0
+
+
+## The screen's identity (title and chosen tab).
+func identity() -> String:
+	return _identity
 
 
 ## A row of the column by its node name, or null.

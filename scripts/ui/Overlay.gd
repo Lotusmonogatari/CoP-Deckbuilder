@@ -234,6 +234,11 @@ func open(heading: String, rows: Array[Control], confirm_text: String = "",
 ## out are exactly what they were. Opening anything else with `open` puts the plain column and Back back.
 func open_frame(frame: OfficeScreenFrame, back_text: String) -> void:
 	_build()
+	# Drawn again while it is on screen, as the same screen (same title and tab): the player keeps their place instead of being thrown
+	# to the top (a tester's report, 2026-11-29). A screen opened afresh, or on another tab, starts at the top.
+	var keep_scroll := 0
+	if visible and _frame != null and _frame.identity() == frame.identity():
+		keep_scroll = _frame.scroll_value()
 	_leave_frame()
 	var margin := get_node("Margin") as Control
 	margin.hide()
@@ -250,6 +255,8 @@ func open_frame(frame: OfficeScreenFrame, back_text: String) -> void:
 	_back.visible = show_back
 	_frame = frame
 	show()
+	if keep_scroll > 0:
+		frame.restore_scroll(keep_scroll)
 
 
 ## Opens it as a pop-up card (P14, 2026-11-20): the room stays visible behind a scrim, and one card carries a kind tag, a title,
