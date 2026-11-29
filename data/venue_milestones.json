@@ -860,5 +860,590 @@
     ],
     "district_delta": null,
     "funds_delta": null
+  },
+  {
+    "venue_id": "VN01",
+    "milestone_id": "VM53",
+    "activity_id": "VA01",
+    "count": 3,
+    "result_text": "A member from another bench slides over with a tray and asks how your week is going.",
+    "rewards": [
+      {
+        "target": "BO17",
+        "delta": 2
+      }
+    ],
+    "district_delta": null,
+    "funds_delta": null
+  },
+  {
+    "venue_id": "VN01",
+    "milestone_id": "VM54",
+    "activity_id": "VA01",
+    "count": 12,
+    "result_text": "Your faction keeps a seat for you by the window. The table talks quietly about what comes next.",
+    "rewards": [
+      {
+        "target": "BO02",
+        "delta": 3
+      }
+    ],
+    "district_delta": null,
+    "funds_delta": null
+  },
+  {
+    "venue_id": "VN01",
+    "milestone_id": "VM55",
+    "activity_id": "VA01",
+    "count": 30,
+    "result_text": "Two party activists in town for the day recognize you from home and insist on paying for your tea.",
+    "rewards": [
+      {
+        "target": "BO31",
+        "delta": 3
+      }
+    ],
+    "district_delta": null,
+    "funds_delta": null
+  },
+  {
+    "venue_id": "VN01",
+    "milestone_id": "VM56",
+    "activity_id": "VA01",
+    "count": 60,
+    "result_text": "A senior member tells the whole table that you are the one to ask about the committee schedule.",
+    "rewards": [
+      {
+        "target": "BO17",
+        "delta": 5
+      },
+      {
+        "target": "BO01",
+        "delta": 2
+      }
+    ],
+    "district_delta": null,
+    "funds_delta": null
+  },
+  {
+    "venue_id": "VN01",
+    "milestone_id": "VM57",
+    "activity_id": "VA01",
+    "count": 100,
+    "result_text": "A senior party figure stops at your table and says something kind where the others can hear it.",
+    "rewards": [
+      {
+        "target": "BO01",
+        "delta": 5
+      },
+      {
+        "target": "BO32",
+        "delta": 3
+      }
+    ],
+    "district_delta": null,
+    "funds_delta": null
+  },
+  {
+    "venue_id": "VN08",
+    "milestone_id": "VM58",
+    "activity_id": "VA08",
+    "count": 3,
+    "result_text": "A priest nods to you from the gate and says nothing, which seems to be the highest praise here.",
+    "rewards": [
+      {
+        "target": "BO20",
+        "delta": 2
+      }
+    ],
+    "district_delta": null,
+    "funds_delta": null
+  },
+  {
+    "venue_id": "VN08",
+    "milestone_id": "VM59",
+    "activity_id": "VA08",
+    "count": 12,
+    "result_text": "An old woman who comes every morning leaves a thermos of tea on the step beside your broom.",
+    "rewards": [
+      {
+        "target": "BO20",
+        "delta": 3
+      },
+      {
+        "target": "BO15",
+        "delta": 2
+      }
+    ],
+    "district_delta": null,
+    "funds_delta": null
+  },
+  {
+    "venue_id": "VN08",
+    "milestone_id": "VM60",
+    "activity_id": "VA08",
+    "count": 30,
+    "result_text": "A school group on an outing is told to thank the person who keeps the path. They do, loudly.",
+    "rewards": [
+      {
+        "target": "BO20",
+        "delta": 4
+      }
+    ],
+    "district_delta": 5,
+    "funds_delta": null
+  },
+  {
+    "venue_id": "VN08",
+    "milestone_id": "VM61",
+    "activity_id": "VA08",
+    "count": 60,
+    "result_text": "The shrine's caretaker presses a small amulet into your hand and says the kami notice who comes back.",
+    "rewards": [
+      {
+        "target": "BO20",
+        "delta": 6
+      },
+      {
+        "target": "BO19",
+        "delta": 3
+      }
+    ],
+    "district_delta": null,
+    "funds_delta": null
+  },
+  {
+    "venue_id": "VN08",
+    "milestone_id": "VM62",
+    "activity_id": "VA08",
+    "count": 100,
+    "result_text": "The festival committee asks you to walk near the front of the procession this year.",
+    "rewards": [
+      {
+        "target": "BO20",
+        "delta": 10
+      },
+      {
+        "target": "BO15",
+        "delta": 5
+      }
+    ],
+    "district_delta": 10,
+    "funds_delta": null
+  },
+  {
+    "venue_id": "VN09",
+    "milestone_id": "VM63",
+    "activity_id": "VA09",
+    "count": 2,
+    "result_text": "A fishmonger tucks a flyer into the window beside the day's catch.",
+    "rewards": [
+      {
+        "target": "BO25",
+        "delta": 1
+      }
+    ],
+    "district_delta": null,
+    "funds_delta": null
+  },
+  {
+    "venue_id": "VN09",
+    "milestone_id": "VM64",
+    "activity_id": "VA09",
+    "count": 10,
+    "result_text": "Two shop owners compare notes on your flyer over the counter and agree you at least show up.",
+    "rewards": [
+      {
+        "target": "BO03",
+        "delta": 2
+      },
+      {
+        "target": "BO25",
+        "delta": 2
+      }
+    ],
+    "district_delta": null,
+    "funds_delta": null
+  },
+  {
+    "venue_id": "VN09",
+    "milestone_id": "VM65",
+    "activity_id": "VA09",
+    "count": 25,
+    "result_text": "The shotengai's loudspeaker reads out your office hours between two songs.",
+    "rewards": null,
+    "district_delta": 5,
+    "funds_delta": null
+  },
+  {
+    "venue_id": "VN09",
+    "milestone_id": "VM66",
+    "activity_id": "VA09",
+    "count": 40,
+    "result_text": "A shop owner politely asks you to stop leaving flyers on parked bicycles.",
+    "rewards": [
+      {
+        "target": "BO06",
+        "delta": -2
+      }
+    ],
+    "district_delta": null,
+    "funds_delta": null
+  },
+  {
+    "venue_id": "VN09",
+    "milestone_id": "VM67",
+    "activity_id": "VA09",
+    "count": 60,
+    "result_text": "The shop owners' association pins your flyer to its board for the whole month.",
+    "rewards": [
+      {
+        "target": "BO03",
+        "delta": 3
+      }
+    ],
+    "district_delta": 8,
+    "funds_delta": null
+  },
+  {
+    "venue_id": "VN09",
+    "milestone_id": "VM68",
+    "activity_id": "VA09",
+    "count": 90,
+    "result_text": "A regular at the tofu shop tells everyone in line that your office answered their letter.",
+    "rewards": [
+      {
+        "target": "BO18",
+        "delta": 5
+      },
+      {
+        "target": "BO05",
+        "delta": 3
+      }
+    ],
+    "district_delta": null,
+    "funds_delta": null
+  },
+  {
+    "venue_id": "VN08",
+    "milestone_id": "VM69",
+    "activity_id": "VA10",
+    "count": 7,
+    "result_text": "A five-yen coin tied with a red string lies beneath the box. Someone left it there on purpose.",
+    "rewards": [
+      {
+        "target": "BO20",
+        "delta": 1
+      }
+    ],
+    "district_delta": null,
+    "funds_delta": null
+  },
+  {
+    "venue_id": "VN08",
+    "milestone_id": "VM70",
+    "activity_id": "VA10",
+    "count": 25,
+    "result_text": "The caretaker returns a bottle of sake from the shrine's offerings, tied with a paper strip.",
+    "rewards": [
+      {
+        "target": "SH32",
+        "delta": null
+      }
+    ],
+    "district_delta": null,
+    "funds_delta": null
+  },
+  {
+    "venue_id": "VN08",
+    "milestone_id": "VM71",
+    "activity_id": "VA10",
+    "count": 50,
+    "result_text": "The head priest, who has watched you from a window for weeks, comes out to say the offerings are noticed.",
+    "rewards": [
+      {
+        "target": "BO20",
+        "delta": 5
+      },
+      {
+        "target": "BO19",
+        "delta": 3
+      },
+      {
+        "target": "BO15",
+        "delta": 3
+      }
+    ],
+    "district_delta": null,
+    "funds_delta": null
+  },
+  {
+    "venue_id": "VN08",
+    "milestone_id": "VM72",
+    "activity_id": "VA10",
+    "count": 100,
+    "result_text": "The caretaker hands you an envelope: a regular's gift, returned to the one who never forgets.",
+    "rewards": null,
+    "district_delta": null,
+    "funds_delta": 30000
+  },
+  {
+    "venue_id": "VN02",
+    "milestone_id": "VM73",
+    "activity_id": "VA15",
+    "count": 3,
+    "result_text": "A librarian slides a second volume across the desk before you ask.",
+    "rewards": [
+      {
+        "target": "BO16",
+        "delta": 1
+      }
+    ],
+    "district_delta": null,
+    "funds_delta": null
+  },
+  {
+    "venue_id": "VN02",
+    "milestone_id": "VM74",
+    "activity_id": "VA15",
+    "count": 15,
+    "result_text": "A researcher at the next table asks which chapter you are on and says it helped their own office.",
+    "rewards": [
+      {
+        "target": "BO16",
+        "delta": 2
+      }
+    ],
+    "district_delta": null,
+    "funds_delta": null
+  },
+  {
+    "venue_id": "VN02",
+    "milestone_id": "VM75",
+    "activity_id": "VA15",
+    "count": 40,
+    "result_text": "A note in the margin of a borrowed volume saves you a week of trial and error.",
+    "rewards": [
+      {
+        "target": "BO16",
+        "delta": 4
+      },
+      {
+        "target": "BO17",
+        "delta": 2
+      }
+    ],
+    "district_delta": null,
+    "funds_delta": null
+  },
+  {
+    "venue_id": "VN02",
+    "milestone_id": "VM76",
+    "activity_id": "VA15",
+    "count": 75,
+    "result_text": "A trade bulletin cites your reading list: reformers like it and taxpayers like the savings.",
+    "rewards": [
+      {
+        "target": "BO16",
+        "delta": 6
+      },
+      {
+        "target": "BO23",
+        "delta": 3
+      }
+    ],
+    "district_delta": null,
+    "funds_delta": null
+  },
+  {
+    "venue_id": "VN04",
+    "milestone_id": "VM77",
+    "activity_id": "VA16",
+    "count": 5,
+    "result_text": "The coach nods once, which is more than anyone gets on a first visit.",
+    "rewards": null,
+    "district_delta": null,
+    "funds_delta": null
+  },
+  {
+    "venue_id": "VN04",
+    "milestone_id": "VM78",
+    "activity_id": "VA16",
+    "count": 20,
+    "result_text": "The coach slips a coupon across the table. 'On the house. Use it while you still remember this.'",
+    "rewards": [
+      {
+        "target": "SH21",
+        "delta": null
+      }
+    ],
+    "district_delta": null,
+    "funds_delta": null
+  },
+  {
+    "venue_id": "VN04",
+    "milestone_id": "VM79",
+    "activity_id": "VA16",
+    "count": 50,
+    "result_text": "A reporter waiting for the next studio slot hears your run-through through the door and remembers it.",
+    "rewards": [
+      {
+        "target": "BO08",
+        "delta": 3
+      }
+    ],
+    "district_delta": null,
+    "funds_delta": null
+  },
+  {
+    "venue_id": "VN04",
+    "milestone_id": "VM80",
+    "activity_id": "VA16",
+    "count": 100,
+    "result_text": "The coach hands over a second coupon and a clean copy of your talking points.",
+    "rewards": [
+      {
+        "target": "SH21",
+        "delta": null
+      },
+      {
+        "target": "BO08",
+        "delta": 3
+      }
+    ],
+    "district_delta": null,
+    "funds_delta": null
+  },
+  {
+    "venue_id": "VN04",
+    "milestone_id": "VM81",
+    "activity_id": "VA17",
+    "count": 5,
+    "result_text": "The coach claps out the beat. 'Again, and leave the silence alone.'",
+    "rewards": [
+      {
+        "target": "BO08",
+        "delta": 1
+      }
+    ],
+    "district_delta": null,
+    "funds_delta": null
+  },
+  {
+    "venue_id": "VN04",
+    "milestone_id": "VM82",
+    "activity_id": "VA17",
+    "count": 20,
+    "result_text": "The coach slips a coupon across the table. 'Your pauses are starting to work for you.'",
+    "rewards": [
+      {
+        "target": "SH21",
+        "delta": null
+      }
+    ],
+    "district_delta": null,
+    "funds_delta": null
+  },
+  {
+    "venue_id": "VN04",
+    "milestone_id": "VM83",
+    "activity_id": "VA17",
+    "count": 50,
+    "result_text": "A producer waiting for the next studio slot says your pauses are the best part.",
+    "rewards": [
+      {
+        "target": "BO08",
+        "delta": 3
+      }
+    ],
+    "district_delta": null,
+    "funds_delta": null
+  },
+  {
+    "venue_id": "VN04",
+    "milestone_id": "VM84",
+    "activity_id": "VA17",
+    "count": 100,
+    "result_text": "A member you have never spoken to quotes your timing back to you in the corridor.",
+    "rewards": [
+      {
+        "target": "BO08",
+        "delta": 5
+      },
+      {
+        "target": "BO17",
+        "delta": 3
+      }
+    ],
+    "district_delta": null,
+    "funds_delta": null
+  },
+  {
+    "venue_id": "VN02",
+    "milestone_id": "VM85",
+    "activity_id": "VA18",
+    "count": 3,
+    "result_text": "The archivist sets aside a folder before you have finished asking.",
+    "rewards": [
+      {
+        "target": "BO17",
+        "delta": 1
+      }
+    ],
+    "district_delta": null,
+    "funds_delta": null
+  },
+  {
+    "venue_id": "VN02",
+    "milestone_id": "VM86",
+    "activity_id": "VA18",
+    "count": 15,
+    "result_text": "A volume on the older place names of Yezo comes back with a note from a community scholar.",
+    "rewards": [
+      {
+        "target": "BO28",
+        "delta": 2
+      },
+      {
+        "target": "BO29",
+        "delta": 2
+      }
+    ],
+    "district_delta": null,
+    "funds_delta": null
+  },
+  {
+    "venue_id": "VN02",
+    "milestone_id": "VM87",
+    "activity_id": "VA18",
+    "count": 40,
+    "result_text": "A reference librarian forwards your question to a university department, which writes back at length.",
+    "rewards": [
+      {
+        "target": "BO16",
+        "delta": 3
+      },
+      {
+        "target": "BO21",
+        "delta": 2
+      }
+    ],
+    "district_delta": null,
+    "funds_delta": null
+  },
+  {
+    "venue_id": "VN02",
+    "milestone_id": "VM88",
+    "activity_id": "VA18",
+    "count": 75,
+    "result_text": "An out-of-print volume is held at the desk with your name on the slip.",
+    "rewards": [
+      {
+        "target": "BO16",
+        "delta": 4
+      }
+    ],
+    "district_delta": null,
+    "funds_delta": null
   }
 ]
