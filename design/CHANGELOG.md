@@ -2585,3 +2585,13 @@ A tester saw the Market jolt after buying, "as if wanting to scroll back to the 
 | Environment | A personal cloud environment `cop-deckbuilder` (setup script: `tools/setup_tools.sh`) was created for this repository; it is unproven until a fresh session starts on it. |
 
 **Place-keeping on every frame screen (2026-11-29).** `Overlay.open_frame` now notes the scroll place of the frame on screen and, when the new frame is the same screen (same title and tab, `OfficeScreenFrame.identity()`) and the panel is still showing, scrolls it back and keeps it hidden until it is there (`restore_scroll`). About 20 screens that redraw after a tap no longer jump to the top; a new tab, another screen or a panel opened afresh starts at the top. `tests/test_overlay_frame_scroll.gd`. The Market-style update in place (changing only what changed) is still to come for Staff Assignments, Office Management and the Events list.
+
+## End of Week Payments read the same way (2026-11-29, Cameron; branch `claude/focused-rubin-dz896z`)
+
+| Piece | What was done |
+|---|---|
+| The box | Each part reads **"None"** when it costs nothing and **"12,000円"** when it does: "Dues None · Staff wages None", "Dues 12,000円 · Staff wages None", and so on. Before, a week with no staff said "Dues 0 · Staff wages · none", and a week with staff showed bare numbers with no 円. |
+| The tap-through breakdown | Same rule: "Party dues: None" when nothing is due this week, and a "Staff wages: None" line when there is nobody to pay (it used to be a sentence, "Staff wages · none"). The total, the Funds after paying and each person's wage still read "##円". One helper (`WeekPaymentsView.amount_or_none`) serves both. |
+| Exporter | The Text tab's English column is a new column type, `sentence`, in which only a blank cell is empty. The exporter treats the word "None" (like "N/A" and "TBD") as an empty cell everywhere else, which would have rejected a Text row that says "None". No other tab changes. |
+| Text rows | New: `office.week_payments_none` (None), `week_end.breakdown_wages` (Staff wages). Changed: `office.week_payments_parts` ("Dues {dues} · Staff wages {wages}"). Unused now and listed in `CLEANUP_CANDIDATES.md`: `office.week_payments_parts_none`, `office.week_payments_no_staff`. |
+| Tests | `tests/test_week_payments.gd` (three new). Also fixes a test the last gate caught: `test_venue_state.gd` looked up a sentence inside a `const`, which Godot refuses; it is a function now. |

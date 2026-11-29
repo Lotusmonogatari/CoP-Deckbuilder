@@ -88,10 +88,9 @@ static func refresh(square: PanelContainer) -> void:
 	var dues_total := int((pay["dues"] as Dictionary)["total"])
 	(square.find_child("TitleLine", true, false) as Label).text = Text.say("office.week_payments_title")
 	(square.find_child("TotalLine", true, false) as Label).text = WeekPaymentsView.yen(int(pay["total"]))
-	var parts := Text.say("office.week_payments_parts_none", {"dues": Phrase.with_separators(dues_total)})
-	if (pay["wages"] as Array).size() > 0:
-		parts = Text.say("office.week_payments_parts", {"dues": Phrase.with_separators(dues_total),
-			"wages": Phrase.with_separators(int(pay["wages_total"]))})
+	# Each part reads "None" when it costs nothing, otherwise "##円" (Cameron, 2026-11-29).
+	var parts := Text.say("office.week_payments_parts", {"dues": WeekPaymentsView.amount_or_none(dues_total),
+		"wages": WeekPaymentsView.amount_or_none(int(pay["wages_total"]))})
 	(square.find_child("PartsLine", true, false) as Label).text = parts
 	(square.find_child("FundsLine", true, false) as Label).text = Text.say("dues.box_funds",
 		{"funds": Phrase.with_separators(int(preview["funds"]["now"]))})

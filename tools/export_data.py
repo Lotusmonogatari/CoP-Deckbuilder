@@ -875,7 +875,7 @@ SHEETS = {
         "columns": [
             ("Key", "key", "id"),
             ("Where", "where", "str"),
-            ("English", "english", "str"),
+            ("English", "english", "sentence"),
             ("Placeholders", "placeholders", "str"),
             ("Notes", "notes", "str"),
         ],
@@ -2547,6 +2547,9 @@ def is_null(value):
 
 def coerce(value, kind, where, report):
     """Turns one spreadsheet cell into the right kind of JSON value."""
+    # "sentence" (the Text tab's English column): only a blank cell is empty, so a row may say "None" (2026-11-29).
+    if kind == "sentence":
+        return None if value is None or not str(value).strip() else str(value).strip()
     if is_null(value):
         return None
 

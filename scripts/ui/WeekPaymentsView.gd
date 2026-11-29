@@ -38,6 +38,11 @@ static func yen(amount: int) -> String:
 	return "%s円" % Phrase.with_separators(amount)
 
 
+## "None" when nothing is due, otherwise "12,000円": the one way the payments box and its breakdown say an amount.
+static func amount_or_none(amount: int) -> String:
+	return yen(amount) if amount > 0 else Text.say("office.week_payments_none")
+
+
 ## The breakdown rows: dues (and what is still owed), each person's wage, the
 ## total, Funds after, and, when Funds are short, who goes unpaid.
 static func rows(preview: Dictionary, with_heading: bool = true) -> Array[Control]:
@@ -47,12 +52,12 @@ static func rows(preview: Dictionary, with_heading: bool = true) -> Array[Contro
 	if with_heading:
 		out.append(UiKit.heading(Text.say("office.week_payments_title")))
 	var this_week := int(dues["total"]) - int(dues["carried"])
-	out.append(pair(Text.say("week_end.breakdown_dues"), yen(this_week)))
+	out.append(pair(Text.say("week_end.breakdown_dues"), amount_or_none(this_week)))
 	if int(dues["carried"]) > 0:
 		out.append(pair(Text.say("week_end.breakdown_owed"), yen(int(dues["carried"]))))
 	var wages: Array = pay["wages"]
-	if wages.is_empty():
-		out.append(UiKit.line(Text.say("office.week_payments_no_staff")))
+	if int(pay["wages_total"]) <= 0:
+		out.append(pair(Text.say("week_end.breakdown_wages"), amount_or_none(0)))
 	for line: Dictionary in wages:
 		var key := "week_end.breakdown_wage_raised" if bool(line["raised"]) else "week_end.breakdown_wage"
 		out.append(pair(Text.say(key, {"name": str(line["name"])}), yen(int(line["wage"])), false, not bool(line["paid"])))

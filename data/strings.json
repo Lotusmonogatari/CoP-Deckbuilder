@@ -8135,10 +8135,10 @@
   },
   {
     "key": "office.week_payments_parts",
-    "where": "Office, End of Week Payments box, the two parts",
-    "english": "Dues {dues} · Wages {wages}",
+    "where": "Office, End of Week Payments box, the two parts (each reads None or ##円)",
+    "english": "Dues {dues} · Staff wages {wages}",
     "placeholders": "dues, wages",
-    "notes": "2026-11-17 panel P9 (Claude's draft)"
+    "notes": "2026-11-29 End of Week Payments read the same way (Claude's draft)"
   },
   {
     "key": "office.week_payments_parts_none",
@@ -13683,5 +13683,19 @@
     "english": "THE WHIP",
     "placeholders": null,
     "notes": "Party Weekly Targets (2026-11-29); a draft for Cameron to edit. The tag on the first card of the Directive: the whip's picture and what the whip says."
+  },
+  {
+    "key": "office.week_payments_none",
+    "where": "End of Week Payments, a part that costs nothing this week",
+    "english": "None",
+    "placeholders": null,
+    "notes": "2026-11-29 End of Week Payments read the same way (Claude's draft)"
+  },
+  {
+    "key": "week_end.breakdown_wages",
+    "where": "End of Week Payments breakdown, staff wages when there is no one to pay",
+    "english": "Staff wages",
+    "placeholders": null,
+    "notes": "2026-11-29 End of Week Payments read the same way (Claude's draft)"
   }
 ]

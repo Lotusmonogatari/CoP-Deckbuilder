@@ -91,3 +91,39 @@ func test_the_pure_function_pays_primary_first_and_never_part_pays() -> void:
 	assert_false(bool((pay["wages"] as Array)[1]["paid"]), "45,000 left cannot cover 40,000 twice")
 	assert_eq(pay["unpaid"], ["A"])
 	assert_eq(int((pay["funds"] as Dictionary)["after"]), 5000)
+
+
+# --- One way to say an amount (Cameron, 2026-11-29) --------------------------
+
+func test_an_amount_reads_none_when_it_is_zero_and_the_yen_figure_when_it_is_not() -> void:
+	assert_eq(WeekPaymentsView.amount_or_none(0), Text.say("office.week_payments_none"))
+	assert_eq(WeekPaymentsView.amount_or_none(12000), "%s円" % Phrase.with_separators(12000))
+
+
+func _box_line_for(dues_total: int, wages_total: int) -> String:
+	return Text.say("office.week_payments_parts", {"dues": WeekPaymentsView.amount_or_none(dues_total),
+		"wages": WeekPaymentsView.amount_or_none(wages_total)})
+
+
+func test_the_box_line_says_none_for_both_parts_when_neither_costs_anything() -> void:
+	var line := _box_line_for(0, 0)
+	assert_eq(line.count(Text.say("office.week_payments_none")), 2, "both parts read None")
+	assert_false(line.contains("0円"), "no 0円 beside a None")
+
+
+func test_the_breakdown_of_a_week_with_no_staff_reads_none_for_wages_and_for_zero_dues() -> void:
+	GameState.staff_hired = {}
+	GameState.staff_extra = {}
+	GameState.week_funds_earned = 0
+	var preview := GameState.week_end_preview()
+	var texts := []
+	for row: Control in WeekPaymentsView.rows(preview):
+		for label: Node in row.find_children("*", "Label", true, false):
+			texts.append((label as Label).text)
+		if row is Label:
+			texts.append((row as Label).text)
+	var none: String = Text.say("office.week_payments_none")
+	assert_true(texts.has(Text.say("week_end.breakdown_wages")), "a Staff wages line is still there")
+	assert_gte(texts.count(none), 1, "the wages read None")
+	if int((preview["payments"] as Dictionary)["wages_total"]) == 0 and int(((preview["payments"] as Dictionary)["dues"] as Dictionary)["total"]) == 0:
+		assert_gte(texts.count(none), 2, "zero dues read None too")
