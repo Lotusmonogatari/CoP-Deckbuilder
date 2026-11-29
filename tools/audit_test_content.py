@@ -35,6 +35,8 @@ def workbook_strings() -> dict:
         path = ROOT / f"data/{name}.json"
         if path.exists():
             for row in json.loads(path.read_text(encoding="utf-8")):
+                if not isinstance(row, dict):
+                    continue   # a hand-written file's _README entry
                 for key in keys:
                     add(row.get(key), f"{name}.{key}")
     return found
