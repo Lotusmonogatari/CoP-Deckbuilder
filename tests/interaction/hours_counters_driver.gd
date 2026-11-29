@@ -20,23 +20,27 @@ func _run() -> void:
 	await get_tree().process_frame
 	await get_tree().create_timer(0.8).timeout
 	var office := get_tree().current_scene
-	_expect(_text(office, "CalendarHours") == "4 Work Hours", "the square starts at 4 Work Hours (%s)" % _text(office, "CalendarHours"))
-	_expect(_text(office, "DocketHours") == "28 hours left this week", "the docket starts at 28 hours left this week (%s)" % _text(office, "DocketHours"))
+	_expect(_text(office, "CalendarHours") == _work(4), "the square starts at 4 work hours (%s)" % _text(office, "CalendarHours"))
+	_expect(_text(office, "DocketHours") == Text.say("office.docket_hours", {"count": 28}), "the docket starts at 28 hours left (%s)" % _text(office, "DocketHours"))
 
 	GameState.spend_hours(1)   # what a venue activity or the paperwork does
 	office._refresh_resources()   # what they all call afterwards
-	_expect(_text(office, "CalendarHours") == "3 Work Hours", "one hour later the square says 3 Work Hours (%s)" % _text(office, "CalendarHours"))
-	_expect(_text(office, "DocketHours") == "27 hours left this week", "and the docket 27 hours left this week (%s)" % _text(office, "DocketHours"))
+	_expect(_text(office, "CalendarHours") == _work(3), "one hour later the square says 3 (%s)" % _text(office, "CalendarHours"))
+	_expect(_text(office, "DocketHours") == Text.say("office.docket_hours", {"count": 27}), "and the docket 27 (%s)" % _text(office, "DocketHours"))
 
 	GameState.spend_hours(2)
 	office._refresh_resources()
-	_expect(_text(office, "CalendarHours") == "1 Work Hour", "three hours later: 1 Work Hour (%s)" % _text(office, "CalendarHours"))
+	_expect(_text(office, "CalendarHours") == _work(1), "three hours later: 1 (%s)" % _text(office, "CalendarHours"))
 
 	GameState.calendar = {"week": 2, "phase": "weekend", "hours": 7}   # the last weekend hour
 	office._refresh_resources()
-	_expect(_text(office, "CalendarHours") == "1 Weekend Hour", "the weekend square says 1 Weekend Hour (%s)" % _text(office, "CalendarHours"))
-	_expect(_text(office, "DocketHours") == "1 hour left this weekend", "and the docket says so in the weekend's words (%s)" % _text(office, "DocketHours"))
+	_expect(_text(office, "CalendarHours") == Text.say("calendar.hours_weekend", {"hours": 1, "count": 1}), "the weekend square says 1 (%s)" % _text(office, "CalendarHours"))
+	_expect(_text(office, "DocketHours") == Text.say("office.docket_hours_weekend", {"count": 1}), "and the docket says so in the weekend's words (%s)" % _text(office, "DocketHours"))
 	_finish()
+
+
+func _work(hours: int) -> String:
+	return Text.say("calendar.hours_work", {"hours": hours, "count": hours})
 
 
 func _text(office: Node, label_name: String) -> String:

@@ -105,13 +105,19 @@ func test_the_weekday_follows_the_date() -> void:
 	assert_eq(WeekCalendar.weekday_index(state, _cfg), 6, "the first weekend day is a Saturday")
 
 
+## The English of a Text row, straight from the loaded workbook data.
+func _english(key: String) -> String:
+	return str(DataDB.strings.get(key, ""))
+
+
 func test_exactly_one_hour_is_written_in_the_singular() -> void:
 	var phrase := Phrase.new(DataDB.strings)
 	assert_eq(phrase.say("event.hours_line", {"hours": 1, "count": 1}), "It took 1 hour.")
 	assert_eq(phrase.say("event.hours_line", {"hours": 2, "count": 2}), "It took 2 hours.")
-	assert_eq(phrase.say("calendar.hours_work", {"hours": 1, "count": 1}), "1 Work Hour")
-	assert_eq(phrase.say("calendar.hours_work", {"hours": 8, "count": 8}), "8 Work Hours")
-	assert_eq(phrase.say("calendar.hours_weekend", {"hours": 1, "count": 1}), "1 Weekend Hour")
+	# The calendar square's words are the workbook's to change: one hour takes the ".one" row, any other number the plain row.
+	for key: String in ["calendar.hours_work", "calendar.hours_weekend"]:
+		assert_eq(phrase.say(key, {"hours": 1, "count": 1}), _english(key + ".one").replace("{hours}", "1"), key + " for one hour")
+		assert_eq(phrase.say(key, {"hours": 8, "count": 8}), _english(key).replace("{hours}", "8"), key + " for eight hours")
 	assert_eq(phrase.say("office.end_work_week_body", {"hours": 1, "count": 1}),
 		"You still have 1 work hour this week. End the work week now?")
 	assert_eq(phrase.say("event.row_free", {"title": "Tea", "hours": 1, "count": 1}), "Tea (1 hour)")

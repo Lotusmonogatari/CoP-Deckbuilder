@@ -50,7 +50,7 @@ func _check_monday() -> void:
 	var date := _screen().find_child("CalendarDate", true, false) as Label
 	var hours := _screen().find_child("CalendarHours", true, false) as Label
 	_expect(date != null and date.text == "18.10.01", "calendar date starts at 18.10.01, got %s" % (date.text if date else "none"))
-	_expect(hours != null and hours.text == "8 Work Hours", "bottom row reads 8 Work Hours, got %s" % (hours.text if hours else "none"))
+	_expect(hours != null and hours.text == Text.say("calendar.hours_work", {"hours": 8, "count": 8}), "bottom row reads the work hours (8), got %s" % (hours.text if hours else "none"))
 	var button := _screen().find_child("WeekButton", true, false) as Button
 	_expect(button != null and not button.visible, "no week button on a Monday")
 
@@ -78,7 +78,7 @@ func _friday_flow() -> void:
 	_expect(GameState.time_units == 6, "the 6 unused work hours still pass, got %d" % GameState.time_units)
 	var date := _screen().find_child("CalendarDate", true, false) as Label
 	_expect(date.text == "18.10.06", "Saturday is 18.10.06, got %s" % date.text)
-	_expect((_screen().find_child("CalendarHours", true, false) as Label).text == "4 Weekend Hours", "weekend hours row")
+	_expect((_screen().find_child("CalendarHours", true, false) as Label).text == Text.say("calendar.hours_weekend", {"hours": 4, "count": 4}), "weekend hours row (4)")
 	_expect(GameState.level_calendar_refusal(DataDB.get_level("LV01")) == "Not a weekend level", "ordinary levels wait for the work week")
 	_expect(GameState.level_calendar_refusal(DataDB.get_level("LV83")) == "", "the Town Hall special level is weekend-OK")
 	_save_shot("week_weekend")

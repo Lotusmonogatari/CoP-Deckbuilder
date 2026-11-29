@@ -4468,14 +4468,14 @@
   {
     "key": "calendar.hours_work",
     "where": "Office, calendar square, bottom row on a weekday",
-    "english": "{hours} Work Hours",
+    "english": "{hours} Work Hours Left Today",
     "placeholders": "hours",
     "notes": "2026-10-23 calendar."
   },
   {
     "key": "calendar.hours_weekend",
     "where": "Office, calendar square, bottom row on a weekend day",
-    "english": "{hours} Weekend Hours",
+    "english": "{hours} Work Hours Left Today",
     "placeholders": "hours",
     "notes": "2026-10-23 calendar."
   },
@@ -5049,14 +5049,14 @@
   {
     "key": "calendar.hours_work.one",
     "where": "Office, calendar square, bottom row on a weekday",
-    "english": "{hours} Work Hour",
+    "english": "{hours} Work Hour Left Today",
     "placeholders": "hours",
     "notes": "Singular for exactly one hour (2026-10-26, Cameron)."
   },
   {
     "key": "calendar.hours_weekend.one",
     "where": "Office, calendar square, bottom row on a weekend day",
-    "english": "{hours} Weekend Hour",
+    "english": "{hours} Work Hour Left Today",
     "placeholders": "hours",
     "notes": "Singular for exactly one hour (2026-10-26, Cameron)."
   },
