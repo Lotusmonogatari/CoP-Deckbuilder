@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dtf6kr3ycgqoc"
-path="res://.godot/imported/ACT_CAMPAIGN_FUNDRAISE-Photoroom.png-d53d82c0710f8fbb9dda98dbb27bf039.ctex"
+uid="uid://bf3va0xtq0mbl"
+path="res://.godot/imported/CS06.png-4b6d708c301585f43d3a300dde5ed3cc.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/icons/ACT_CAMPAIGN_FUNDRAISE-Photoroom.png"
-dest_files=["res://.godot/imported/ACT_CAMPAIGN_FUNDRAISE-Photoroom.png-d53d82c0710f8fbb9dda98dbb27bf039.ctex"]
+source_file="res://assets/characters/campaign_staff/CS06.png"
+dest_files=["res://.godot/imported/CS06.png-4b6d708c301585f43d3a300dde5ed3cc.ctex"]
 
 [params]
 

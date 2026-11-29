@@ -85,9 +85,14 @@
     "card": "res://assets/cards/art/",
     "background": "res://assets/backgrounds/",
     "icon": "res://assets/icons/",
-    "area": "res://assets/characters/area/"
+    "area": "res://assets/characters/area/",
+    "campaign_staff": "res://assets/characters/campaign_staff/"
   },
-  "character_aliases": {"OP132": "VI29", "OP133": "VI175", "OP134": "VI176"},
+  "character_aliases": {
+    "OP132": "VI29",
+    "OP133": "VI175",
+    "OP134": "VI176"
+  },
   "character_prefixes": {
     "PC": "protagonist",
     "OP": "opponent",
@@ -96,7 +101,8 @@
     "VEN": "area",
     "CA": "area",
     "CB": "area",
-    "DI": "area"
+    "DI": "area",
+    "CS": "campaign_staff"
   },
   "expressions": [
     "neutral",

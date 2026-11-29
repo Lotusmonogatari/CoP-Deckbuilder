@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://ccf7grmcktimn"
-path="res://.godot/imported/CS04.png-9c5619f1ffab3d210c04c3d9957d81c2.ctex"
+path="res://.godot/imported/CS04.png-10c15e3f8bea4e73706b722810237e4f.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/characters/area/CS04.png"
-dest_files=["res://.godot/imported/CS04.png-9c5619f1ffab3d210c04c3d9957d81c2.ctex"]
+source_file="res://assets/characters/campaign_staff/CS04.png"
+dest_files=["res://.godot/imported/CS04.png-10c15e3f8bea4e73706b722810237e4f.ctex"]
 
 [params]
 

@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://brhyypdmk0jg8"
-path="res://.godot/imported/ACT_CAMPAIGN_VAN-Photoroom.png-ea55daa71e2b954b59612eb55e6788d5.ctex"
+uid="uid://nnysncdivn56"
+path="res://.godot/imported/ACT_CAMPAIGN_MAILINGS.png-57e118bc3e04c24a03fc308625290bac.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/icons/ACT_CAMPAIGN_VAN-Photoroom.png"
-dest_files=["res://.godot/imported/ACT_CAMPAIGN_VAN-Photoroom.png-ea55daa71e2b954b59612eb55e6788d5.ctex"]
+source_file="res://assets/icons/ACT_CAMPAIGN_MAILINGS.png"
+dest_files=["res://.godot/imported/ACT_CAMPAIGN_MAILINGS.png-57e118bc3e04c24a03fc308625290bac.ctex"]
 
 [params]
 

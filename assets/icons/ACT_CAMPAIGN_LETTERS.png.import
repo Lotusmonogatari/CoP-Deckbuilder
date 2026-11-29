@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://cg5eeqmkaa7xx"
-path="res://.godot/imported/ACT_CAMPAIGN_LETTERS-Photoroom.png-c279ebf8ab24f872f9fb28d86e2333ed.ctex"
+path="res://.godot/imported/ACT_CAMPAIGN_LETTERS.png-4685bf3d789c142798658460d8b42022.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/icons/ACT_CAMPAIGN_LETTERS-Photoroom.png"
-dest_files=["res://.godot/imported/ACT_CAMPAIGN_LETTERS-Photoroom.png-c279ebf8ab24f872f9fb28d86e2333ed.ctex"]
+source_file="res://assets/icons/ACT_CAMPAIGN_LETTERS.png"
+dest_files=["res://.godot/imported/ACT_CAMPAIGN_LETTERS.png-4685bf3d789c142798658460d8b42022.ctex"]
 
 [params]
 

@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bmc7rcau820ak"
-path="res://.godot/imported/CS05.png-a5b14c9c26d69e8dd2c492df98e6c49f.ctex"
+uid="uid://brhyypdmk0jg8"
+path="res://.godot/imported/ACT_CAMPAIGN_VAN.png-e036c6ba667f69cbbb626fe12fec35e3.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/characters/area/CS05.png"
-dest_files=["res://.godot/imported/CS05.png-a5b14c9c26d69e8dd2c492df98e6c49f.ctex"]
+source_file="res://assets/icons/ACT_CAMPAIGN_VAN.png"
+dest_files=["res://.godot/imported/ACT_CAMPAIGN_VAN.png-e036c6ba667f69cbbb626fe12fec35e3.ctex"]
 
 [params]
 

@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cuy8uhgd58fr3"
-path="res://.godot/imported/CS02.png-ce2a16aa84210f50586e8e6a53019724.ctex"
+uid="uid://b4dyu7p3d15iv"
+path="res://.godot/imported/CS01.png-505c440bd3e53b312245e83a8dd434b6.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/characters/area/CS02.png"
-dest_files=["res://.godot/imported/CS02.png-ce2a16aa84210f50586e8e6a53019724.ctex"]
+source_file="res://assets/characters/campaign_staff/CS01.png"
+dest_files=["res://.godot/imported/CS01.png-505c440bd3e53b312245e83a8dd434b6.ctex"]
 
 [params]
 

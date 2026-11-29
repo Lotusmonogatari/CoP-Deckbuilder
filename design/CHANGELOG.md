@@ -2487,3 +2487,11 @@ At each week's start the whip of your own party brings one **Directive**: an org
 | Whip cues | OP133 Isamu Takaoka (Deputy Party Whip) and OP134 Nobuko Ezaki (Chief Party Whip) each get 9 general Opponent Cues rows (Divisive, Emotional, Earnest; attack, gain, block; 5 lines each), OC3874 to OC3891, scoped to ST290. They already had 6 bill-specific CPTPP rows each; I wrongly said they had none. **Drafts for Cameron to rewrite.** |
 | Japanese font | `tools/subset_font.py` re-run (it needs the `fonttools` Python package, installed for the session only) so the shrunk fallback font has 澪, 翔 and 颯 from the new names. |
 | Golden file | `tests/fixtures/level_briefing_golden.json` now records "Hokkaidō Shinkansen Acceleration", the accented display name the workbook uses. |
+
+## Campaign staff pictures get their own folder; four campaign icons renamed (2026-11-29, Cameron's answers; branch `claude/focused-rubin-dz896z`)
+
+| Piece | What was done |
+|---|---|
+| CS01 to CS06 | Moved from `assets/characters/area/` to **`assets/characters/campaign_staff/`**, registered in `data/art.json` (`folders.campaign_staff`, and the prefix `CS`), so the Area Characters picture test no longer expects a row for them and the staff pictures are found by ID. |
+| Campaign icons | `ACT_CAMPAIGN_FUNDRAISE-Photoroom.png` and the LETTERS, MAILINGS and VAN files are now `ACT_CAMPAIGN_FUNDRAISE.png` and so on. The Venue Activities tab already named them without "-Photoroom", so these four icons were not being found before. |
+| Still failing (not from these changes) | `test_campaign_staff` (CS04 is "Lumina Kota" in the workbook, the test says "Umina Kota"), `test_canon_names` (DI37's "Ministry of International Relations National High School"), `test_sapporo_stage` and `test_venue_activity_state` (see the next section when investigated). |
