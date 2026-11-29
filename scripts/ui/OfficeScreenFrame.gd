@@ -40,7 +40,7 @@ var _subtitle_label: Label
 ##   rows       Array of Control, the cards in the scrolling column
 ##   footer     a Button for the fixed footer, or null
 func setup(config: Dictionary) -> void:
-	_identity = "%s|%s" % [str(config.get("title", "")), str(config.get("active_tab", ""))]
+	_identity = make_identity(str(config.get("title", "")), str(config.get("active_tab", "")))
 	_look = OfficeFrameStyles.look()
 	name = "OfficeScreenFrame"
 	theme = OfficeFrameStyles.frame_theme()
@@ -87,6 +87,7 @@ func setup(config: Dictionary) -> void:
 	column.add_child(_footer_slot)
 	var footer: Variant = config.get("footer")
 	if footer is Button:
+		(footer as Button).set_meta(SIGNATURE_META, signature(footer as Node))
 		LevelBriefingStyles.dress_button(footer as Button, _look, true, not (footer as Button).disabled)
 		(footer as Button).custom_minimum_size.y = maxf((footer as Button).custom_minimum_size.y, OfficeFrameStyles.touch_height())
 		_footer_slot.add_child(footer as Button)
@@ -129,6 +130,11 @@ func identity() -> String:
 	return _identity
 
 
+## The identity a screen with this title and tab has, so a caller can ask "is that screen the one showing?" before it draws.
+static func make_identity(title: String, tab: String) -> String:
+	return "%s|%s" % [title, tab]
+
+
 ## A row of the column by its node name, or null.
 func row_named(row_name: String) -> Control:
 	return _body.get_node_or_null(row_name) as Control if _body != null else null
@@ -166,7 +172,115 @@ func set_chips(chips: Array) -> void:
 		_chips.add_child(OfficeFrameStyles.chip(_look, str(text)))
 
 
+## Brings the column up to date with `new_rows` (the rows the screen would be drawn with now), changing only what differs
+## (Cameron, 2026-11-29: true in-place updates). Each new row is compared with the row in the same place by its signature (what
+## it was drawn from); a row that matches is dropped unused, so the old one, its scroll place and its look stay exactly as
+## they were. A row that differs takes the old one's place in one step; rows beyond the old column are added, old rows beyond
+## the new column are removed. Returns how many rows were replaced, added or removed.
+func sync_rows(new_rows: Array[Control]) -> int:
+	var changed := 0
+	var old: Array[Node] = _body.get_children()
+	for index in new_rows.size():
+		var fresh := new_rows[index]
+		if index < old.size() and str(old[index].get_meta(SIGNATURE_META, "")) == signature(fresh):
+			fresh.free()
+		elif index < old.size():
+			replace_row(old[index], fresh)
+			changed += 1
+		else:
+			_add_row(fresh)
+			changed += 1
+	for index in range(new_rows.size(), old.size()):
+		remove_row(old[index])
+		changed += 1
+	return changed
+
+
+## The foot button the same way: the new one is used only when it reads or acts differently (text, greyed, the reason).
+func sync_footer(footer: Button) -> void:
+	if _footer_slot == null:
+		if footer != null:
+			footer.free()
+		return
+	var current: Node = _footer_slot.get_child(0) if _footer_slot.get_child_count() > 0 else null
+	if footer == null:
+		if current != null:
+			_footer_slot.remove_child(current)
+			current.queue_free()
+		return
+	if current != null and str(current.get_meta(SIGNATURE_META, "")) == signature(footer):
+		footer.free()
+		return
+	var sign_now := signature(footer)
+	LevelBriefingStyles.dress_button(footer, _look, true, not footer.disabled)
+	footer.custom_minimum_size.y = maxf(footer.custom_minimum_size.y, OfficeFrameStyles.touch_height())
+	footer.set_meta(SIGNATURE_META, sign_now)
+	if current != null:
+		_footer_slot.remove_child(current)
+		current.queue_free()
+	_footer_slot.add_child(footer)
+
+
+## What a row (or button) was drawn from, as one line of text: for every control in it, its kind, name, text, greyed state,
+## colours and the plain values its script keeps (a chip's task, a bar's numbers). Two rows with the same signature look and behave
+## the same. Functions and other objects are left out: they are the same every time the screen is drawn.
+static func signature(root: Node) -> String:
+	var parts: Array[String] = []
+	_sign_into(root, parts)
+	return "\n".join(parts)
+
+
+const SIGNATURE_META := "row_signature"
+const _SIGNED_PROPERTIES := ["text", "disabled", "tooltip_text", "visible", "custom_minimum_size", "modulate", "self_modulate",
+	"value", "max_value", "button_pressed", "color", "alignment"]
+
+
+static func _sign_into(node: Node, parts: Array[String]) -> void:
+	var script := node.get_script() as Script
+	# A name Godot made up ("@Label@20") changes every time the screen is built, so it says nothing about the data.
+	var own_name := "" if str(node.name).begins_with("@") else str(node.name)
+	var line := "%s|%s|%s" % [node.get_class(), own_name, script.resource_path if script != null else ""]
+	for property: String in _SIGNED_PROPERTIES:
+		if property in node:
+			line += "|%s=%s" % [property, var_to_str(node.get(property))]
+	if "texture" in node and node.get("texture") is Texture2D:
+		var texture := node.get("texture") as Texture2D
+		line += "|texture=%s" % (texture.resource_path if texture.resource_path != "" else str(texture.get_size()))
+	if script != null:
+		for entry: Dictionary in node.get_property_list():
+			if int(entry["usage"]) & PROPERTY_USAGE_SCRIPT_VARIABLE and _is_plain(node.get(str(entry["name"]))):
+				line += "|%s=%s" % [entry["name"], var_to_str(node.get(str(entry["name"])))]
+	if node is Control:
+		var control := node as Control
+		if control.has_theme_color_override("font_color"):
+			line += "|ink=%s" % var_to_str(control.get_theme_color("font_color"))
+		for box_name: String in ["panel", "normal"]:
+			if control.has_theme_stylebox_override(box_name) and control.get_theme_stylebox(box_name) is StyleBoxFlat:
+				var box := control.get_theme_stylebox(box_name) as StyleBoxFlat
+				line += "|%s=%s,%s" % [box_name, var_to_str(box.bg_color), var_to_str(box.border_color)]
+	parts.append(line)
+	for child: Node in node.get_children():
+		_sign_into(child, parts)
+
+
+## Whether a value is plain data (numbers, text, colours, lists and dictionaries of those), safe to write down and compare.
+static func _is_plain(value: Variant) -> bool:
+	match typeof(value):
+		TYPE_OBJECT, TYPE_CALLABLE, TYPE_SIGNAL, TYPE_RID:
+			return false
+		TYPE_ARRAY:
+			for item: Variant in value:
+				if not _is_plain(item):
+					return false
+		TYPE_DICTIONARY:
+			for key: Variant in value:
+				if not _is_plain(key) or not _is_plain(value[key]):
+					return false
+	return true
+
+
 func _add_row(row: Control) -> void:
+	row.set_meta(SIGNATURE_META, signature(row))   # before wrapping and width changes, so a fresh row compares like with like
 	_body.add_child(row)
 	UiKit.wrap_all(row)
 	release_fixed_widths(row)

@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://tests/interaction/assign_in_place_test.gd" id="1_assigninplacetest"]
+
+[node name="AssignInPlaceTest" type="Node"]
+script = ExtResource("1_assigninplacetest")

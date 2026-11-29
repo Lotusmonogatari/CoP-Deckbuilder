@@ -1115,6 +1115,8 @@ func _show_events(tab: String) -> void:
 			rows.append(_ground_line(Text.say("event.none"), look))
 		for event: Dictionary in arrangeable:
 			rows.append(EventsView.event_card(look, event, _on_arrange_event))
+	if _sync_frame(_events_panel, Text.say("event.list_title"), _events_tab, EventsModel.chips(), rows, null):
+		return
 	var frame := OfficeScreenFrame.new()
 	frame.setup({
 		"title": Text.say("event.list_title"),
@@ -1918,12 +1920,15 @@ func _show_management_tab(tab: String) -> void:
 			footer = UiKit.action_button(Text.say("office.staff_assignments"), "", _show_staff_assignments, OfficeFrameStyles.touch_height())
 			footer.name = "StaffAssignmentsButton"
 	_management_tab = tab
+	var chips: Array = [Text.say("office.funds", {"count": int(GameState.meta.get("Funds", 0))}), Text.say("office.xp", {"count": GameState.xp}),
+		Text.say("office.deck_count", {"count": GameState.deck.size(), "size": GameState.deck_size()})]
+	if _sync_frame(_management_panel, Text.say("office.management"), tab, chips, rows, footer):
+		return
 	var frame := OfficeScreenFrame.new()
 	frame.setup({
 		"title": Text.say("office.management"),
 		"subtitle": Text.say("office.subtitle_jp_management"),
-		"chips": [Text.say("office.funds", {"count": int(GameState.meta.get("Funds", 0))}), Text.say("office.xp", {"count": GameState.xp}),
-			Text.say("office.deck_count", {"count": GameState.deck.size(), "size": GameState.deck_size()})],
+		"chips": chips,
 		"tabs": [
 			{"id": "staff", "text": Text.say("office.staff")},
 			{"id": "deck", "text": Text.say("office.your_deck")},
@@ -4553,17 +4558,37 @@ func _assignment_handlers() -> Dictionary:
 func _show_staff_assignments() -> void:
 	GameState.staff_ensure_day()
 	var handlers := _assignment_handlers()
-	var frame := OfficeScreenFrame.new()
 	var confirm := StaffAssignmentsView.confirm_button(handlers) if not GameState.staff_members().is_empty() \
 		and not GameState.staff_day_pool.is_empty() else null
+	var rows := StaffAssignmentsView.rows(handlers, false)
+	# After a gift, a take-back or an assignment the screen is the same one: change only the cards that changed.
+	if _sync_frame(_assignments_panel, Text.say("assign.title"), "", EventsModel.chips(), rows, confirm):
+		return
+	var frame := OfficeScreenFrame.new()
 	frame.setup({
 		"title": Text.say("assign.title"),
 		"subtitle": "",
 		"chips": EventsModel.chips(),
-		"rows": StaffAssignmentsView.rows(handlers, false),
+		"rows": rows,
 		"footer": confirm,
 	})
 	_assignments_panel.open_frame(frame, Text.say("ui.back_office"))
+
+
+## A frame screen drawn again where it stands (Cameron, 2026-11-29: true in-place updates, as the Market does). When `panel` is
+## showing this very screen (same title and tab), the chips are renewed, only the rows and the foot button that differ from what
+## was drawn are replaced, and the scroll box, the place in it and every unchanged card stay as they are; true. False when the
+## screen must be drawn afresh (it is not showing, or it is another screen or tab): nothing is touched and the caller draws it.
+func _sync_frame(panel: Overlay, title: String, tab: String, chips: Array, rows: Array[Control], footer: Button) -> bool:
+	if not panel.visible or not panel.has_frame():
+		return false
+	var frame := panel.current_frame()
+	if frame == null or frame.identity() != OfficeScreenFrame.make_identity(title, tab):
+		return false
+	frame.set_chips(chips)
+	frame.sync_rows(rows)
+	frame.sync_footer(footer)
+	return true
 
 
 func _on_task_tapped(uid: String) -> void:
