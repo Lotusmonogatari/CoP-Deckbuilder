@@ -100,14 +100,14 @@ func test_an_event_with_no_reason_can_be_arranged_and_one_with_a_reason_is_greye
 	button.pressed.emit()
 	assert_eq(arranged, ["EV1"] as Array[String])
 	var no := ok.duplicate()
-	no["refusal"] = "Not enough Funds"
+	no["refusal"] = Text.say("event.refuse_funds")
 	var greyed := EventsView.event_card(look, no, func(id: String) -> void: arranged.append(id))
 	add_child_autofree(greyed)
 	var b2 := greyed.find_child("Arrange_EV1", true, false) as Button
 	assert_true(b2.disabled)
 	assert_eq(b2.text, Text.say("event.arrange"))
 	var why := greyed.find_child("EventRefusal", true, false) as Label
-	assert_eq(why.text, "Not enough Funds")
+	assert_eq(why.text, Text.say("event.refuse_funds"))
 	assert_eq(why.get_theme_color("font_color"), look["down"])
 	assert_eq(arranged.size(), 1, "a greyed button runs nothing")
 

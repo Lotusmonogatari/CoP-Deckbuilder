@@ -41,7 +41,7 @@ func _run() -> void:
 	shown = _texts(panel)
 	_expect(panel.visible, "a second card follows the cue")
 	_expect(panel.find_child("WhipPicture", true, false) == null, "it is the information card, not the picture again")
-	_expect(shown.contains("The Whip's Directive"), "it has its title")
+	_expect(shown.contains(Text.say("directive.title")), "it has its title")
 	_expect(shown.contains("Raise your standing with Agricultural Cooperatives by 10 or more"), "it states the target before the player acts")
 	_expect(shown.contains("Party Headquarters +3") and shown.contains("Party Headquarters -4"), "it says what meeting it pays and missing it costs")
 	_expect(not GameState.weekly_directive_cue_unseen() and GameState.weekly_directive_unseen(), "the cue is read, the information is not")

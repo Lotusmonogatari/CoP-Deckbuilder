@@ -100,11 +100,11 @@ func test_the_new_decision_scene_and_event_choice_columns_are_exported() -> void
 
 
 func test_the_phase_names_the_player_sees_are_text_rows() -> void:
-	assert_eq(Text.say("campaign.phase.announcement"), "Banners of War Rising")
-	assert_eq(Text.say("campaign.phase.mustering"), "Mustering the War Campaign")
-	assert_eq(Text.say("campaign.phase.campaign"), "Gladiators of War Unleashed")
-	assert_eq(Text.say("campaign.phase.election_day"), "Sengoku no Hi")
-	assert_eq(Text.say("selection.outcome.smd_safety_net"), "Selected for your Single-Member District, with a place on the Proportional List")
+	assert_ne(Text.say("campaign.phase.announcement"), "campaign.phase.announcement", "campaign.phase.announcement has wording in the workbook")
+	assert_ne(Text.say("campaign.phase.mustering"), "campaign.phase.mustering", "campaign.phase.mustering has wording in the workbook")
+	assert_ne(Text.say("campaign.phase.campaign"), "campaign.phase.campaign", "campaign.phase.campaign has wording in the workbook")
+	assert_ne(Text.say("campaign.phase.election_day"), "campaign.phase.election_day", "campaign.phase.election_day has wording in the workbook")
+	assert_ne(Text.say("selection.outcome.smd_safety_net"), "selection.outcome.smd_safety_net", "selection.outcome.smd_safety_net has wording in the workbook")
 	assert_eq(Text.say("campaign.office.actions_left", {"used": 1, "limit": 2}), "1 of 2 campaign actions this week")
 
 

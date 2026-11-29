@@ -115,7 +115,7 @@ func _trip(style: String) -> void:
 	_expect(GameState.office_location == Offices.CAPITOL and _left() == 40, where + "a short drag takes no trip")
 	_expect(button.progress() == 0.0, where + "and the train is back at the start (%.2f)" % button.progress())
 	var report := office.get_node("%Report") as Label
-	_expect(report.text.begins_with("You are at the Capitol."), where + "the Office says where you are (%s)" % report.text)
+	_expect(report.text.begins_with(Text.say("travel.here_capitol")), where + "the Office says where you are (%s)" % report.text)
 
 	# At the Capitol: Capitol and Either levels are listed, District levels are not.
 	office.get("_venues").call("close_all")
@@ -147,7 +147,7 @@ func _trip(style: String) -> void:
 	# Take it.
 	_tap(button)
 	await get_tree().create_timer(0.3).timeout
-	var go := _find_button(panel, "Take the trip")
+	var go := _find_button(panel, Text.say("travel.confirm_go"))
 	_expect(go != null, where + "the popup has the button that takes the trip")
 	if go == null:
 		return
@@ -180,7 +180,7 @@ func _trip(style: String) -> void:
 	_expect(button != null and button.disabled and button.text == "The trip takes 7 h and the week has less left.", where + "too few hours: greyed, with the reason (%s)" % [button.text if button != null else "none"])
 	GameState.calendar = {"week": 0, "phase": WeekCalendar.WEEKEND, "hours": 0}
 	button = await _strip_here()
-	_expect(button != null and button.disabled and button.text == "No travel at the weekend.", where + "at the weekend: greyed, with the reason (%s)" % [button.text if button != null else "none"])
+	_expect(button != null and button.disabled and button.text == Text.say("travel.refuse_weekend"), where + "at the weekend: greyed, with the reason (%s)" % [button.text if button != null else "none"])
 	GameState.office_location = Offices.CAPITOL
 	GameState.calendar = {"week": 0, "phase": WeekCalendar.WORK, "hours": 36}
 	_expect(await _strip_here() == null, where + "at the Capitol the concourse's To the tracks button is greyed when the trip is refused")
@@ -282,7 +282,7 @@ func _tickets(style: String) -> void:
 	await get_tree().create_timer(0.3).timeout
 	var panel := office.get_node("TravelPanel") as Overlay
 	_expect(_texts(panel).has("Go to the Capitol: 2 h by plane ticket. Uses one plane ticket."), where + "the plane's confirm (%s)" % [_texts(panel)])
-	var go := _find_button(panel, "Take the trip")
+	var go := _find_button(panel, Text.say("travel.confirm_go"))
 	go.pressed.emit()
 	await get_tree().create_timer(0.4).timeout
 	_expect(GameState.office_location == Offices.CAPITOL and GameState.item_count("SH44") == 1, where + "the plane took the player to the Capitol and used one ticket")
@@ -315,7 +315,7 @@ func _tickets(style: String) -> void:
 	strip = await _strip_here()
 	await _drag(strip, 0.9)
 	var event_panel := office.get_node("EventPanel") as Overlay
-	_expect(event_panel.visible and _texts(event_panel).has("On the train"), where + "the trip brought an encounter (%s)" % [_texts(event_panel)])
+	_expect(event_panel.visible and _texts(event_panel).has(Text.say("event.heading_train")), where + "the trip brought an encounter (%s)" % [_texts(event_panel)])
 	_expect(event_panel.find_child("EventChoice_C", true, false) != null, where + "with its choices")
 	event_panel.close()
 	DataDB.balance["travel_encounter_one_in"] = 8

@@ -166,7 +166,7 @@ func test_every_suit_chip_reads_at_4_5_to_1_against_its_white_name() -> void:
 
 
 const SUIT_PHRASES := {"Earnest": "earnest rhetoric", "Emotional": "emotive rhetoric", "Appeal": "appealing rhetoric",
-	"Data Driven": "logical rhetoric and data", "Divisive": "divisive rhetoric", "Duplicitous": "double-speak"}
+	"Data Driven": Text.say("tips.rhetoric_data_driven"), "Divisive": "divisive rhetoric", "Duplicitous": "double-speak"}
 
 
 func test_each_suit_has_its_own_phrase_with_the_agreed_wording() -> void:
@@ -208,8 +208,8 @@ func test_the_tip_box_and_the_briefing_marks_use_the_suit_phrase() -> void:
 		var words := ""
 		for label: Node in mark.find_children("*", "Label", true, false):
 			words += (label as Label).text + " "
-		assert_true(words.contains("logical rhetoric and data"), "%s mark: %s" % [kind, words])
-		assert_true(words.contains("heard in the Cafeteria"))
+		assert_true(words.contains(Text.say("tips.rhetoric_data_driven")), "%s mark: %s" % [kind, words])
+		assert_true(words.contains(Text.say("tips.briefing_from")))
 		if kind == "opponent_suit":
 			assert_true(words.contains("is seated here, they respond to"), "the opponent mark reads as a condition")
 

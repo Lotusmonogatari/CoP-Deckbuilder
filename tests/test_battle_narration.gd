@@ -157,7 +157,7 @@ func test_an_attack_says_what_the_guard_ate_and_what_got_through() -> void:
 func test_an_attack_fully_absorbed_says_nothing_got_through() -> void:
 	var line := BattleNarration.opponent_move(
 		{"verb": "attack", "absorbed": 5, "damage": 0}, SEATS, _state(_room()), "Ito")
-	assert_string_contains(line, "nothing got through")
+	assert_string_contains(line, Text.say("narration.nothing_through"))
 
 
 func test_an_unnamed_opponent_is_still_described() -> void:

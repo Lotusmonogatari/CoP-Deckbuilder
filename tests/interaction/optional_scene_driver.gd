@@ -40,7 +40,7 @@ func _run() -> void:
 	_expect(_texts(office).contains("Optional · 5 days left"), "with its days left")
 	await _click(open_button)
 	await get_tree().create_timer(0.4).timeout
-	_expect(panel.visible and _texts(panel).contains("Optional. You chose to open this one."), "opening shows the card with the Optional note")
+	_expect(panel.visible and _texts(panel).contains(Text.say("event.scene_note_optional")), "opening shows the card with the Optional note")
 	await _click(panel.find_child("EventChoice_A", true, false))
 	_expect(GameState.decision_log.has("DS_O1"), "answering records it")
 	_expect(GameState.optional_scenes_open().is_empty(), "it does not come back")

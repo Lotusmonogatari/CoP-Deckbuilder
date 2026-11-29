@@ -61,14 +61,14 @@ func _friday_flow() -> void:
 	GameState.meta["Party support"] = 40
 	await _open_office()
 	var button := _screen().find_child("WeekButton", true, false) as Button
-	_expect(button != null and button.visible and button.text == "End the Work Week", "Friday shows End the Work Week")
+	_expect(button != null and button.visible and button.text == Text.say("office.end_work_week"), "Friday shows End the Work Week")
 	if button == null:
 		return
 	button.pressed.emit()
 	await get_tree().process_frame
 	var confirm := _screen().get_node("WeekConfirmPanel") as Overlay
 	_expect(confirm.visible, "ending the week asks first")
-	var yes := _find_button(confirm, "End the Work Week")
+	var yes := _find_button(confirm, Text.say("office.end_work_week"))
 	_expect(yes != null, "the confirm panel has its button")
 	if yes != null:
 		yes.pressed.emit()
@@ -79,11 +79,11 @@ func _friday_flow() -> void:
 	var date := _screen().find_child("CalendarDate", true, false) as Label
 	_expect(date.text == "18.10.06", "Saturday is 18.10.06, got %s" % date.text)
 	_expect((_screen().find_child("CalendarHours", true, false) as Label).text == Text.say("calendar.hours_weekend", {"hours": 4, "count": 4}), "weekend hours row (4)")
-	_expect(GameState.level_calendar_refusal(DataDB.get_level("LV01")) == "Not a weekend level", "ordinary levels wait for the work week")
+	_expect(GameState.level_calendar_refusal(DataDB.get_level("LV01")) == Text.say("calendar.refuse_not_weekend"), "ordinary levels wait for the work week")
 	_expect(GameState.level_calendar_refusal(DataDB.get_level("LV83")) == "", "the Town Hall special level is weekend-OK")
 	_save_shot("week_weekend")
 	button = _screen().find_child("WeekButton", true, false) as Button
-	_expect(button.visible and button.text == "Pay Party Dues and Go Home", "weekend button reads Pay Party Dues and Go Home")
+	_expect(button.visible and button.text == Text.say("office.go_home"), "weekend button reads Pay Party Dues and Go Home")
 	button.pressed.emit()
 	await get_tree().process_frame
 	await get_tree().create_timer(0.3).timeout
@@ -94,7 +94,7 @@ func _friday_flow() -> void:
 	_expect(int(GameState.meta["Funds"]) == 50000, "50,000 of PC01's 100,000 went to the party, got %d" % int(GameState.meta["Funds"]))
 	_expect(not GameState.in_weekend() and int(GameState.calendar["week"]) == 1, "back to a work week")
 	_save_shot("week_new")
-	var go := _find_button(popup, "Start the Week")
+	var go := _find_button(popup, Text.say("office.new_week_go"))
 	if go != null:
 		go.pressed.emit()
 	await get_tree().process_frame
@@ -106,8 +106,8 @@ func _week_over_flow() -> void:
 	await _open_office()
 	var panel := _screen().get_node("WeekOverPanel") as Overlay
 	_expect(panel.visible, "a full work week offers the weekend or home")
-	var weekend := _find_button(panel, "Work the Weekend")
-	_expect(weekend != null and _find_button(panel, "Pay Party Dues and Go Home") != null, "both choices are there")
+	var weekend := _find_button(panel, Text.say("office.weekend_work"))
+	_expect(weekend != null and _find_button(panel, Text.say("office.go_home")) != null, "both choices are there")
 	if weekend != null:
 		weekend.pressed.emit()
 	await get_tree().process_frame
@@ -131,7 +131,7 @@ func _hours_spent_while_open_flow() -> void:
 	await get_tree().create_timer(1.6).timeout
 	_expect(panel.visible, "hours spent without a rebuild still bring up the week-over choice")
 	var button := _screen().find_child("WeekButton", true, false) as Button
-	_expect(button != null and button.visible and button.text == "The Work Week Is Over",
+	_expect(button != null and button.visible and button.text == Text.say("office.week_over_button"),
 		"the week button stays when the work week is over, got %s" % (button.text if button else "none"))
 	# Opened under another pop-up it waits, then shows once that is closed.
 	panel.close()

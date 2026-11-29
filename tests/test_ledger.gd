@@ -121,7 +121,7 @@ func test_a_reputation_cost_is_checked_too() -> void:
 func test_a_modifier_with_no_price_is_not_for_sale() -> void:
 	assert_false(Ledger.is_for_sale(_modifier({"funds_cost": 0})))
 	assert_eq(Ledger.modifier_refusal(_modifier({"funds_cost": 0}),
-		[], RICH_META, {"BO03": 99}, SETTINGS, BOOSTERS, _words()), "Not for sale.")
+		[], RICH_META, {"BO03": 99}, SETTINGS, BOOSTERS, _words()), Text.say("shop.not_for_sale"))
 
 
 func test_a_modifier_with_any_nonzero_cost_is_for_sale() -> void:
@@ -253,7 +253,7 @@ func test_a_fired_candidate_can_never_be_hired_again() -> void:
 	# Even into a role that's vacant right now — Cameron's decision,
 	# 2026-09-25 (design/proposals/staff_firing.md): firing is permanent.
 	assert_eq(Ledger.staff_hire_refusal(_candidate(), {}, true, 999999, 2, _words()),
-		"Fired — will not work for you again.")
+		Text.say("office.staff_fired"))
 	assert_false(Ledger.can_hire_staff(_candidate(), {}, true, 999999, 2, _words()))
 
 
@@ -261,7 +261,7 @@ func test_a_fired_candidate_can_never_be_hired_again() -> void:
 ## currently-unlocked tier is not offered yet, whatever the player can afford.
 func test_a_candidate_above_the_unlocked_recruitment_tier_is_not_offered() -> void:
 	assert_eq(Ledger.staff_hire_refusal(_candidate(), {}, false, 999999, 1, _words()),
-		"Not open to recruitment yet.")
+		Text.say("office.recruitment_tier_locked"))
 	assert_false(Ledger.can_hire_staff(_candidate(), {}, false, 999999, 1, _words()))
 
 
@@ -277,7 +277,7 @@ func test_the_first_upgrade_step_is_the_hiring_tier() -> void:
 func test_a_candidate_at_their_highest_tier_has_no_further_step() -> void:
 	assert_eq(Ledger.staff_upgrade_cost(_candidate(), 2), null)
 	assert_eq(Ledger.staff_upgrade_refusal(_candidate(), 2, 999999, _words()),
-		"At their highest rank.")
+		Text.say("office.staff_at_max"))
 
 
 func test_a_candidate_who_starts_above_tier_zero_has_no_0_to_1_step() -> void:

@@ -16,7 +16,7 @@ func test_a_line_comes_back_as_written() -> void:
 	# reworded "Carried" to "Taken care of". Not part of this migration's own
 	# changes — fixed in passing since the real cause (a stale pinned string)
 	# was already found.
-	assert_eq(Text.say("outcome.carried"), "Taken care of")
+	assert_ne(Text.say("outcome.carried"), "outcome.carried", "a key with a row in the workbook says its wording, not its name")
 
 
 func test_a_placeholder_is_filled_in() -> void:

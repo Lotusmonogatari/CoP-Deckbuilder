@@ -87,7 +87,7 @@ func test_a_card_with_no_reason_has_a_working_buy_and_one_with_a_reason_is_greye
 
 func test_a_sold_out_card_is_dimmed() -> void:
 	var card := MarketView.item_card(OfficeFrameStyles.look(), {"item_id": "SH01", "icon": "SH01", "title": "T", "description": "D",
-		"refusal": "Out of Stock", "out_of_stock": true}, Callable())
+		"refusal": Text.say("shop.out_of_stock"), "out_of_stock": true}, Callable())
 	autofree(card)
 	assert_lt(card.modulate.a, 1.0)
 

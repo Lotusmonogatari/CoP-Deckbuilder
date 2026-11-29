@@ -88,5 +88,5 @@ func test_the_note_after_a_choice_says_the_hours_and_the_promise() -> void:
 	var note := GameState.commitment_note(list, paid)
 	assert_true(note.begins_with("2 hours pass."), note)
 	assert_true(note.contains("You promised Emi Takasugi"), note)
-	assert_eq(GameState.commitment_note([{"kind": "hours", "amount": 1}], []), "1 hour passes.")
+	assert_eq(GameState.commitment_note([{"kind": "hours", "amount": 1}], []), Text.say("commit.hours_passed.one"))
 	assert_eq(GameState.commitment_note([], []), "")

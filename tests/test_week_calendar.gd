@@ -112,7 +112,7 @@ func _english(key: String) -> String:
 
 func test_exactly_one_hour_is_written_in_the_singular() -> void:
 	var phrase := Phrase.new(DataDB.strings)
-	assert_eq(phrase.say("event.hours_line", {"hours": 1, "count": 1}), "It took 1 hour.")
+	assert_eq(phrase.say("event.hours_line", {"hours": 1, "count": 1}), Text.say("choice.result_hour"))
 	assert_eq(phrase.say("event.hours_line", {"hours": 2, "count": 2}), "It took 2 hours.")
 	# The calendar square's words are the workbook's to change: one hour takes the ".one" row, any other number the plain row.
 	for key: String in ["calendar.hours_work", "calendar.hours_weekend"]:
