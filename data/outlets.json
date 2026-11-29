@@ -1,0 +1,51 @@
+[
+  {
+    "outlet_id": "PR01",
+    "outlet": "Yezo Political Insider",
+    "reach": "National",
+    "lodges": "Both",
+    "note": "Named in the poll cards (Text poll.source.pr01). Reach and Lodges: Claude's draft 2026-11-29."
+  },
+  {
+    "outlet_id": "PR02",
+    "outlet": "Yezo News Nightly",
+    "reach": "National",
+    "lodges": "Both",
+    "note": "Named in the poll cards (Text poll.source.pr02). Reach and Lodges: Claude's draft 2026-11-29."
+  },
+  {
+    "outlet_id": "PR03",
+    "outlet": "Sapporo Broadcasting Center",
+    "reach": "District",
+    "lodges": "Rumor!",
+    "note": "Named in the poll cards (Text poll.source.pr03). Reach and Lodges: Claude's draft 2026-11-29."
+  },
+  {
+    "outlet_id": "PR04",
+    "outlet": "Sapporo Digital Networks",
+    "reach": "District",
+    "lodges": "Both",
+    "note": "Named in the Office ticker. Reach and Lodges: Claude's draft 2026-11-29."
+  },
+  {
+    "outlet_id": "PR05",
+    "outlet": "Otaru Radio 今日",
+    "reach": "District",
+    "lodges": "Rumor!",
+    "note": "Named in the Office ticker. Reach and Lodges: Claude's draft 2026-11-29."
+  },
+  {
+    "outlet_id": "PR06",
+    "outlet": "Aomori's Morning Mori",
+    "reach": "District",
+    "lodges": "Rumor!",
+    "note": "Named in the Office ticker. Reach and Lodges: Claude's draft 2026-11-29."
+  },
+  {
+    "outlet_id": "PR07",
+    "outlet": "青森の青空109.9!",
+    "reach": "District",
+    "lodges": "Rumor!",
+    "note": "Named in the Office ticker (Japanese only there). Cameron: an English name, and Reach and Lodges, are yours. Claude's draft 2026-11-29."
+  }
+]
