@@ -163,6 +163,8 @@ var _campaign_card_panel: Overlay
 var _campaign_end_panel: Overlay
 ## The Blunder! card and its result (P21 phase B).
 var _blunder_panel: Overlay
+## The Rumor! or Scandal! card (P21 phase D, 2026-11-29): the accusation, what answering costs, and then what came of it.
+var _accusation_panel: Overlay
 ## The party whip's Directive for the week (2026-11-29): a card at the start of each week, read once.
 var _directive_panel: Overlay
 var _draft_ids: Array = []
@@ -559,7 +561,7 @@ func _build() -> void:
 	_refresh_resources()
 	_refresh_calendar()
 	# The campaign's own cards come before anything else that day (P20 phase D); each closes into a fresh build, which checks for the next.
-	if not _week_report_open and (_show_campaign_card_if_due() or _show_blunder_if_any() or _show_directive_if_unseen()):
+	if not _week_report_open and (_show_campaign_card_if_due() or _show_blunder_if_any() or _show_accusation_if_any() or _show_directive_if_unseen()):
 		_building = false
 		return
 	_show_trigger_alerts_if_any()
@@ -678,6 +680,12 @@ func _build_week_controls() -> void:
 	_blunder_panel.show_back = false
 	_blunder_panel.confirmed.connect(_on_blunder_card_done)
 	add_child(_blunder_panel)
+	_accusation_panel = Overlay.new()
+	_accusation_panel.name = "AccusationPanel"
+	_accusation_panel.dismissable = false
+	_accusation_panel.show_back = false
+	_accusation_panel.confirmed.connect(_on_accusation_card_done)
+	add_child(_accusation_panel)
 	_campaign_end_panel = Overlay.new()
 	_campaign_end_panel.name = "CampaignEndPanel"
 	_campaign_end_panel.dismissable = false
@@ -1022,6 +1030,76 @@ func _on_blunder_card_done() -> void:
 	_build.call_deferred()
 
 
+## The first waiting Rumor! or Scandal! (P21 phase D) as a card: who says it, in which paper, what it costs if it stands, and every way to answer, each
+## with its price (a grey button says why it cannot be pressed). True when a card went up.
+func _show_accusation_if_any() -> bool:
+	if GameState.is_in_level() or _accusation_panel == null or GameState.accusation_next().is_empty():
+		return false
+	var view := GameState.accusation_view()
+	var is_rumor := str(view["kind"]) == Accusations.RUMOR
+	var body: Array[Control] = []
+	if bool(view["grew"]):
+		body.append(UiKit.line(Text.say("rumor.grew"), "SmallLabel"))
+	if str(view["target"]) == Accusations.TARGET_COLLEAGUE:
+		body.append(UiKit.line(Text.say("colleague.accused", {"colleague": str(view["colleague"])}), "SmallLabel"))
+	body.append(UiKit.line(Text.say("accusation.lodged", {"outlet": str(view["outlet"])}), "SmallLabel"))
+	body.append(UiKit.line(str(view["text"])))
+	if str(view["target"]) == Accusations.TARGET_PLAYER and not bool(view["reopened"]):
+		var penalty: Dictionary = view["penalty"]
+		var slots := {"constituency": int(penalty["constituency"]), "reputation": int(penalty["reputation"]), "standing": int(penalty["standing"]),
+			"organization": str(view["organization"])}
+		body.append(UiKit.line(Text.say("accusation.if_stands_rumor" if is_rumor else "accusation.if_stands_scandal", slots), "SmallLabel"))
+	if is_rumor and int(view["days_left"]) >= 0 and str(view["target"]) == Accusations.TARGET_PLAYER:
+		body.append(UiKit.line(Text.say("rumor.open", {"days": int(view["days_left"])}), "SmallLabel"))
+	var buttons: Array[Control] = []
+	for option: Dictionary in view["options"]:
+		var button := UiKit.action_button(_accusation_option_text(option), str(option.get("refusal", "")), _on_accusation_choice.bind(str(option["id"])), 100.0)
+		button.name = "Accusation_" + str(option["id"])
+		buttons.append(button)
+	_accusation_panel.open_card({"tag": str(view["tag"]).to_upper(), "tag_kind": PopupCardStyles.ALARM, "title": str(view["tag"]), "body": body, "buttons": buttons})
+	return true
+
+
+## What an answer's button says, with its price.
+func _accusation_option_text(option: Dictionary) -> String:
+	match str(option["id"]):
+		"credibility": return Text.say("accusation.answer_credibility", {"cost": int(option["cost"])})
+		"pc": return Text.say("accusation.answer_pc", {"spokesperson": str(option["spokesperson"]), "price": int(option["price"])})
+		"half_credibility": return Text.say("accusation.half_credibility", {"cost": int(option["cost"])})
+		"half_pc": return Text.say("accusation.half_pc", {"spokesperson": str(option["spokesperson"]), "price": int(option["price"])})
+		"favor": return Text.say("accusation.favor", {"colleague": str(option["colleague"])})
+		"lend": return Text.say("accusation.lend", {"cost": int(option["cost"])})
+		"stay_out": return Text.say("accusation.stay_out")
+	return Text.say("accusation.let_stand")
+
+
+## The player's answer: settle it, then show what came of it on the same card.
+func _on_accusation_choice(option: String) -> void:
+	var done := GameState.resolve_accusation(option)
+	SaveManager.autosave()
+	_refresh_resources()
+	if not bool(done["ok"]):
+		_show_accusation_if_any()
+		return
+	var body: Array[Control] = [UiKit.line(str(done["text"]))]
+	for line: String in done["lines"]:
+		body.append(UiKit.line(line, "SmallLabel"))
+	var tag := Text.say("rumor.title") if str(done["kind"]) == Accusations.RUMOR else Text.say("scandal.title")
+	_accusation_panel.open_card({"tag": tag.to_upper(), "title": tag, "body": body}, Text.say("event.continue"))
+
+
+## The result is read: the Office builds again and shows the next waiting accusation, if any.
+func _on_accusation_card_done() -> void:
+	_build.call_deferred()
+
+
+## An open Rumor! is put back on a card from the Events screen, to be answered before it grows.
+func _on_open_rumor() -> void:
+	if GameState.reopen_rumor():
+		_events_panel.close()
+		_show_accusation_if_any()
+
+
 ## A selection or poll card is read: the Office builds again and checks for the next thing owed.
 func _on_campaign_card_done() -> void:
 	_build.call_deferred()
@@ -1104,6 +1182,9 @@ func _show_events(tab: String) -> void:
 		# Optional Decision! scenes open now: opened from here, at their own office (phase 4).
 		for entry: Dictionary in EventsModel.optional_rows():
 			rows.append(EventsView.optional_card(look, entry, _on_open_optional))
+		var open_rumor := GameState.open_rumor_status()
+		if not open_rumor.is_empty():
+			rows.append(EventsView.rumor_card(look, open_rumor, _on_open_rumor))
 		var arrangeable := EventsModel.rows()
 		if arrangeable.is_empty():
 			rows.append(_ground_line(Text.say("event.none"), look))
@@ -4648,6 +4729,9 @@ func _apply_office_look() -> void:
 func _report_text() -> String:
 	var last := _last_level_report()
 	var here := TravelText.here_line()
+	var rumor := GameState.open_rumor_status()
+	if not rumor.is_empty():
+		here = "%s\n%s" % [here, Text.say("rumor.open", {"days": int(rumor["days"])})]
 	return here if last.is_empty() else "%s\n%s" % [here, last]
 
 

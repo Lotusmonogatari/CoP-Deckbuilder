@@ -96,6 +96,12 @@ def main():
     overlap = [cycle("EC01", "21.10.11", "21.11.30", "21.12.12"), cycle("EC02", "21.12.01", "22.01.10", "22.02.01")]
     expect(any("EC02" in w and "after the Election Day" in m for w, m in run_cycles(overlap).errors), "a cycle that starts before the last one ends fails")
 
+    # --- Hand-made accusations (P21 phase D): accusation:H01 in Activates names a Claims row with Source Hand-made
+    pool = {"claims": [{"claim_id": "H01", "source": "Hand-made"}, {"claim_id": "R01", "source": "Blunder!"}]}
+    expect(not run_scenes([scene("DS40", activates="accusation:H01")], extra=pool).errors, "accusation:H01 (a hand-made claim) passes")
+    expect(any("accusation:R01" in m for w, m in run_scenes([scene("DS40", activates="accusation:R01")], extra=pool).errors), "a Blunder! claim cannot be fired by hand")
+    expect(any("accusation:H99" in m for w, m in run_scenes([scene("DS40", activates="accusation:H99")], extra=pool).errors), "an unknown claim fails")
+
     # --- Campaign Staff
     expect(not run_staff([staff("CS01"), staff("CS02", highest_tier=2, available="chain")]).errors, "valid campaign staff pass")
     expect(any("CS03" in w and "Role" in m for w, m in run_staff([staff("CS03", role="Media Spokesperson")]).errors), "a regular staff role fails")

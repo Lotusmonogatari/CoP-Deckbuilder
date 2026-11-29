@@ -396,3 +396,4 @@ The September and October 2026 work is summarized at the top of `design/CHANGELO
 - True in-place updates on Staff Assignments, Office Management and Events (2026-11-29, Cameron; branch `claude/focused-rubin-dz896z`)
 - Cleanup pass, start-up guide refresh and a content review (2026-11-29, Cameron; branch `claude/focused-rubin-dz896z`)
 - Drafted: the Rumor! and Scandal! pool and 40 venue milestones (2026-11-29, Cameron; branch `claude/focused-rubin-dz896z`)
+- P21 phase D: Rumor! and Scandal! cards, answers, growth and colleagues (2026-11-29, Cameron; branch `claude/focused-rubin-dz896z`)

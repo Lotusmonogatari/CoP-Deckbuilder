@@ -34,7 +34,7 @@ const DATA_PATH := "res://data/"
 const REQUIRED_FILES := [
 	"affinity", "art", "balance", "booster_standing", "boosters", "cards",
 	"bill_components", "bill_level_templates", "patron_bills", "party_values",
-	"visit_questions", "visit_answers", "trade_questions", "lobbyist_lines", "places", "venues", "venue_activities", "venue_milestones", "library_documents", "area_characters", "stage_events", "election_cycles", "segment_map", "party_weekly_targets", "campaign_staff", "venue_choices", "venue_lines",
+	"visit_questions", "visit_answers", "trade_questions", "lobbyist_lines", "places", "venues", "venue_activities", "venue_milestones", "library_documents", "area_characters", "stage_events", "election_cycles", "segment_map", "party_weekly_targets", "accusers", "claims", "outlets", "campaign_staff", "venue_choices", "venue_lines",
 	"floor_votes", "how_to_play", "law_effects", "level_intro_thoughts", "level_intros", "level_opponent_overrides",
 	"level_visitor_overrides", "levels",
 	"modifiers", "opponent_cues", "opponents", "parties", "party_standing", "party_stakeholders", "standing_links",
@@ -283,6 +283,10 @@ var segment_map: Array = []
 
 ## Party Weekly Targets (2026-11-29): the whip's weekly Directives, one row per party and organization (PartyWeeklyTarget).
 var party_weekly_targets: Array = []
+## The Rumor! and Scandal! pool (P21 phase D, 2026-11-29): the Accusers, Claims and Outlets tabs.
+var accusers: Array = []
+var claims: Array = []
+var outlets: Array = []
 var campaign_staff: Array = []
 var venue_lines: Array = []
 ## The text of rows that ask for place tokens, as loaded, so choosing another protagonist refills them.
@@ -474,6 +478,9 @@ func load_all() -> void:
 			"election_cycles": election_cycles = content if content is Array else []
 			"segment_map": segment_map = content if content is Array else []
 			"party_weekly_targets": party_weekly_targets = content if content is Array else []
+			"accusers": accusers = content if content is Array else []
+			"claims": claims = content if content is Array else []
+			"outlets": outlets = content if content is Array else []
 			"campaign_staff": campaign_staff = content if content is Array else []
 			"venue_lines": venue_lines = content if content is Array else []
 			"questions": questions = content

@@ -4189,7 +4189,7 @@ def check_event_leads(data, report):
 
 SCENE_KINDS = ("Mandatory", "Optional", "Random")
 MAX_SCENE_FOLLOW_UPS = 5
-SCENE_ACTIVATIONS = ("level", "stage", "vote", "event", "unlock", "venue", "campaign_staff", "challenge")
+SCENE_ACTIVATIONS = ("level", "stage", "vote", "event", "unlock", "venue", "campaign_staff", "challenge", "accusation")
 SCENE_CARDS = ("Decision", "Campaign")
 CAMPAIGN_PHASES = ("any", "building", "mustering", "campaign")
 CAMPAIGN_NEEDS = ("office_open", "van", "van_speech_done", "campaign_staff_hired", "campaign_staff_free")
@@ -4321,6 +4321,12 @@ def check_decision_scenes(data, report):
                     report.error(where, f"'{piece}' is not challenge:<activity>x<count>in<days> with a count and days of 1 or more")
                 elif m.group(1) not in {str(a.get("activity_id")) for a in data.get("venue_activities", []) if str(a.get("kind", "")).startswith("campaign_")}:
                     report.error(where, f"challenge:{ident} names '{m.group(1)}', which is not a campaign activity")
+                continue
+            if kind == "accusation":
+                # P21 phase D: accusation:H01 names a Claims row with Source Hand-made.
+                hand = {str(c.get("claim_id")) for c in data.get("claims", []) if c.get("source") == "Hand-made"}
+                if ident not in hand:
+                    report.error(where, f"accusation:{ident} is not a Claims row with Source Hand-made")
                 continue
             known = {"level": set(level_ids), "unlock": set(level_ids), "stage": stage_ids, "vote": bill_ids,
                      "event": {str(e.get('event_id')) for e in data.get('events', [])},

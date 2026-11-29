@@ -13487,5 +13487,208 @@
     "english": "Staff wages",
     "placeholders": null,
     "notes": "2026-11-29 End of Week Payments read the same way (Claude's draft)"
+  },
+  {
+    "key": "rumor.title",
+    "where": "Rumor! and Scandal!: The card's tag and title for a Rumor!.",
+    "english": "Rumor!",
+    "placeholders": null,
+    "notes": "P21 phase D (2026-11-29); a draft for Cameron to edit."
+  },
+  {
+    "key": "scandal.title",
+    "where": "Rumor! and Scandal!: The card's tag and title for a Scandal!.",
+    "english": "Scandal!",
+    "placeholders": null,
+    "notes": "P21 phase D (2026-11-29); a draft for Cameron to edit."
+  },
+  {
+    "key": "accusation.lodged",
+    "where": "Rumor! and Scandal!: Above the accusation's sentence.",
+    "english": "{outlet} reports:",
+    "placeholders": "outlet",
+    "notes": "P21 phase D (2026-11-29); a draft for Cameron to edit."
+  },
+  {
+    "key": "accusation.accuser_full",
+    "where": "Rumor! and Scandal!: The slot {accuser_full} in a claim.",
+    "english": "{accuser}, {accuser_title} of the {group}",
+    "placeholders": "accuser, accuser_title, group",
+    "notes": "P21 phase D (2026-11-29); a draft for Cameron to edit."
+  },
+  {
+    "key": "accusation.if_stands_rumor",
+    "where": "Rumor! and Scandal!: What a Rumor! costs, before the choice.",
+    "english": "If it stands, you lose {reputation} Reputation and {standing} standing with {organization}.",
+    "placeholders": "organization, reputation, standing",
+    "notes": "P21 phase D (2026-11-29); a draft for Cameron to edit."
+  },
+  {
+    "key": "accusation.if_stands_scandal",
+    "where": "Rumor! and Scandal!: What a Scandal! costs, before the choice.",
+    "english": "If it stands, you lose {constituency} Constituency support, {reputation} Reputation and {standing} standing with {organization}.",
+    "placeholders": "constituency, organization, reputation, standing",
+    "notes": "P21 phase D (2026-11-29); a draft for Cameron to edit."
+  },
+  {
+    "key": "accusation.answer_credibility",
+    "where": "Rumor! and Scandal!: Button.",
+    "english": "Answer it with credibility ({cost})",
+    "placeholders": "cost",
+    "notes": "P21 phase D (2026-11-29); a draft for Cameron to edit."
+  },
+  {
+    "key": "accusation.answer_pc",
+    "where": "Rumor! and Scandal!: Button.",
+    "english": "Have {spokesperson} answer it ({price} PC)",
+    "placeholders": "price, spokesperson",
+    "notes": "P21 phase D (2026-11-29); a draft for Cameron to edit."
+  },
+  {
+    "key": "accusation.half_credibility",
+    "where": "Rumor! and Scandal!: Button.",
+    "english": "Answer part of it with credibility ({cost}): half the damage",
+    "placeholders": "cost",
+    "notes": "P21 phase D (2026-11-29); a draft for Cameron to edit."
+  },
+  {
+    "key": "accusation.half_pc",
+    "where": "Rumor! and Scandal!: Button.",
+    "english": "Have {spokesperson} answer part of it ({price} PC): half the damage",
+    "placeholders": "price, spokesperson",
+    "notes": "P21 phase D (2026-11-29); a draft for Cameron to edit."
+  },
+  {
+    "key": "accusation.favor",
+    "where": "Rumor! and Scandal!: Button; uses one favor a colleague owes.",
+    "english": "Ask {colleague} to vouch for you",
+    "placeholders": "colleague",
+    "notes": "P21 phase D (2026-11-29); a draft for Cameron to edit."
+  },
+  {
+    "key": "accusation.let_stand",
+    "where": "Rumor! and Scandal!: Button.",
+    "english": "Let it stand",
+    "placeholders": null,
+    "notes": "P21 phase D (2026-11-29); a draft for Cameron to edit."
+  },
+  {
+    "key": "accusation.refuse_no_favor",
+    "where": "Rumor! and Scandal!: Why the favor button is grey.",
+    "english": "No colleague owes you a favor.",
+    "placeholders": null,
+    "notes": "P21 phase D (2026-11-29); a draft for Cameron to edit."
+  },
+  {
+    "key": "accusation.cleared",
+    "where": "Rumor! and Scandal!: Result.",
+    "english": "The story runs once and goes no further.",
+    "placeholders": null,
+    "notes": "P21 phase D (2026-11-29); a draft for Cameron to edit."
+  },
+  {
+    "key": "accusation.half",
+    "where": "Rumor! and Scandal!: Result.",
+    "english": "The story runs, but it loses its edge.",
+    "placeholders": null,
+    "notes": "P21 phase D (2026-11-29); a draft for Cameron to edit."
+  },
+  {
+    "key": "accusation.stood",
+    "where": "Rumor! and Scandal!: Result.",
+    "english": "The story runs, and people repeat it.",
+    "placeholders": null,
+    "notes": "P21 phase D (2026-11-29); a draft for Cameron to edit."
+  },
+  {
+    "key": "accusation.favor_used",
+    "where": "Rumor! and Scandal!: Result of a favor.",
+    "english": "{colleague} puts in a word for you.",
+    "placeholders": "colleague",
+    "notes": "P21 phase D (2026-11-29); a draft for Cameron to edit."
+  },
+  {
+    "key": "accusation.effect_standing",
+    "where": "Rumor! and Scandal!: One standing line after an accusation.",
+    "english": "{name} {delta}",
+    "placeholders": "delta, name",
+    "notes": "P21 phase D (2026-11-29); a draft for Cameron to edit."
+  },
+  {
+    "key": "accusation.effect_meta",
+    "where": "Rumor! and Scandal!: One meter line after an accusation.",
+    "english": "{name} {delta}",
+    "placeholders": "delta, name",
+    "notes": "P21 phase D (2026-11-29); a draft for Cameron to edit."
+  },
+  {
+    "key": "accusation.effect_credibility",
+    "where": "Rumor! and Scandal!: Credibility spent.",
+    "english": "Credibility {delta}",
+    "placeholders": "delta",
+    "notes": "P21 phase D (2026-11-29); a draft for Cameron to edit."
+  },
+  {
+    "key": "accusation.effect_pc",
+    "where": "Rumor! and Scandal!: Political Capital spent.",
+    "english": "Political Capital {delta}",
+    "placeholders": "delta",
+    "notes": "P21 phase D (2026-11-29); a draft for Cameron to edit."
+  },
+  {
+    "key": "rumor.open",
+    "where": "Rumor! and Scandal!: Under an open Rumor! and on its card.",
+    "english": "Unanswered: it grows into a Scandal! in {days} days.",
+    "placeholders": "days",
+    "notes": "P21 phase D (2026-11-29); a draft for Cameron to edit."
+  },
+  {
+    "key": "rumor.open_button",
+    "where": "Rumor! and Scandal!: Office button.",
+    "english": "A Rumor! is still open: answer it ({days} days left)",
+    "placeholders": "days",
+    "notes": "P21 phase D (2026-11-29); a draft for Cameron to edit."
+  },
+  {
+    "key": "rumor.grew",
+    "where": "Rumor! and Scandal!: Top of the Scandal! that a Rumor! became.",
+    "english": "The rumor has grown.",
+    "placeholders": null,
+    "notes": "P21 phase D (2026-11-29); a draft for Cameron to edit."
+  },
+  {
+    "key": "colleague.accused",
+    "where": "Rumor! and Scandal!: Top of a colleague's accusation card.",
+    "english": "{colleague} is in the papers.",
+    "placeholders": "colleague",
+    "notes": "P21 phase D (2026-11-29); a draft for Cameron to edit."
+  },
+  {
+    "key": "accusation.lend",
+    "where": "Rumor! and Scandal!: Button on a colleague's card.",
+    "english": "Lend credibility ({cost})",
+    "placeholders": "cost",
+    "notes": "P21 phase D (2026-11-29); a draft for Cameron to edit."
+  },
+  {
+    "key": "accusation.stay_out",
+    "where": "Rumor! and Scandal!: Button on a colleague's card.",
+    "english": "Stay out of it",
+    "placeholders": null,
+    "notes": "P21 phase D (2026-11-29); a draft for Cameron to edit."
+  },
+  {
+    "key": "accusation.lent",
+    "where": "Rumor! and Scandal!: Result of lending.",
+    "english": "You stand beside {colleague} in public. {colleague} will remember it.",
+    "placeholders": "colleague",
+    "notes": "P21 phase D (2026-11-29); a draft for Cameron to edit."
+  },
+  {
+    "key": "accusation.stayed_out",
+    "where": "Rumor! and Scandal!: Result of staying out.",
+    "english": "You say nothing, and the story runs.",
+    "placeholders": null,
+    "notes": "P21 phase D (2026-11-29); a draft for Cameron to edit."
   }
 ]

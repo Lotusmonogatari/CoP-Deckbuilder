@@ -292,7 +292,9 @@ const KIND_UNLOCK := "unlock"
 const KIND_VENUE := "venue"
 const KIND_CAMPAIGN_STAFF := "campaign_staff"
 const KIND_CHALLENGE := "challenge"
-const ACTIVATION_KINDS: Array[String] = [KIND_LEVEL, KIND_STAGE, KIND_VOTE, KIND_EVENT, KIND_UNLOCK, KIND_VENUE, KIND_CAMPAIGN_STAFF, KIND_CHALLENGE]
+## A hand-made Rumor! or Scandal! (P21 phase D): `accusation:H01` names a Claims row with Source Hand-made.
+const KIND_ACCUSATION := "accusation"
+const ACTIVATION_KINDS: Array[String] = [KIND_LEVEL, KIND_STAGE, KIND_VOTE, KIND_EVENT, KIND_UNLOCK, KIND_VENUE, KIND_CAMPAIGN_STAFF, KIND_CHALLENGE, KIND_ACCUSATION]
 ## The kinds that begin as a level, in a battle or vote screen.
 const LEVEL_KINDS: Array[String] = [KIND_LEVEL, KIND_STAGE, KIND_VOTE]
 ## The ID prefix of the one-stage levels built for stage and vote activations.

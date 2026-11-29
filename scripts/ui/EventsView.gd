@@ -68,6 +68,25 @@ static func optional_card(look: Dictionary, entry: Dictionary, on_open: Callable
 	return card
 
 
+## The Rumor! the player let stand and has not answered (P21 phase D): what it is, the days before it grows, and a button that puts it back on a card.
+static func rumor_card(look: Dictionary, status: Dictionary, on_open: Callable) -> Control:
+	var card := OfficeFrameStyles.danger_card(look, Text.say("rumor.title"))
+	card.name = "OpenRumor"
+	var column := card.get_node("Column") as VBoxContainer
+	var line := UiKit.line(Text.say("rumor.open", {"days": int(status["days"])}), "SmallLabel")
+	line.custom_minimum_size.x = 0.0
+	column.add_child(line)
+	var button := Button.new()
+	button.name = "OpenRumorButton"
+	button.text = Text.say("rumor.open_button", {"days": int(status["days"])})
+	button.custom_minimum_size.y = OfficeFrameStyles.touch_height()
+	OfficeFrameStyles.dress_card_button(button, look, true)
+	button.pressed.connect(Haptics.confirm)
+	button.pressed.connect(on_open)
+	column.add_child(button)
+	return card
+
+
 ## One event that can be arranged here. `on_arrange` is called with the event's id when Arrange it is pressed (never when
 ## it is greyed).
 static func event_card(look: Dictionary, event: Dictionary, on_arrange: Callable) -> Control:

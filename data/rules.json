@@ -532,5 +532,11 @@
     "options": "a party ID",
     "question": "The party whose colour fills a nobori when the player's own party is one of the others (the Frontier Party).",
     "notes": "P22 (2026-11-26, Cameron's answer to edge case 1)."
+  },
+  "colleague_lend_segment": {
+    "value": "SG02",
+    "options": "a Segment Map ID",
+    "question": "Which segment (the Party Members) gains favorability when the player lends credibility to a colleague?",
+    "notes": "P21 phase D (2026-11-29). Segment Map tab."
   }
 }
