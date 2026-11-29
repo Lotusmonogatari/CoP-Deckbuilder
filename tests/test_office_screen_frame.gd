@@ -110,7 +110,7 @@ func test_opening_an_ordinary_panel_after_a_frame_restores_the_plain_column() ->
 	await get_tree().process_frame
 	assert_null(overlay.find_child("OfficeScreenFrame", true, false), "the frame is gone")
 	var back := overlay.find_child("Back", true, false) as Button
-	assert_eq(back.get_parent().name, "Column", "Back is back at the foot of the column")
+	assert_eq(back.get_parent().name, "FootColumn", "Back is back in the panel's foot (pinned below the scrolling column)")
 	assert_eq(back.text, Text.say("ui.back"))
 	assert_eq(back.custom_minimum_size.y, 110.0)
 	assert_true((overlay.get_node("Margin") as Control).visible)

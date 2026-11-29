@@ -119,7 +119,7 @@ func test_an_ordinary_panel_after_a_card_gets_its_plain_column_back() -> void:
 	assert_false(overlay.has_card())
 	assert_null(overlay.find_child("PopupCard", true, false), "the card is gone")
 	var back := overlay.find_child("Back", true, false) as Button
-	assert_eq(back.get_parent().name, "Column")
+	assert_eq(back.get_parent().name, "FootColumn")   # the panel's foot, below the scrolling column
 	assert_eq(back.custom_minimum_size.y, 110.0)
 	assert_true((overlay.get_node("Margin") as Control).visible)
 	assert_eq(overlay.find_children("SlantPlate", "", true, false).size(), 0, "no leftover plate on a lent button")
