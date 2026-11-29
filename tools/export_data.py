@@ -5828,6 +5828,15 @@ def check_audit_gaps(data, report):
                 icon = row.get(key)
                 if icon and str(icon).strip() not in have:
                     report.error(tab, f"{row.get(id_field)} names icon '{icon}', which is not a file in assets/icons")
+    # 3b. Picture and icon names are file names the code pulls, so they stay plain ASCII capitals: "Hokkaidō" belongs in the
+    # display name, never in the file name (a global find-and-replace once put it in SH27's icon, 2026-11-29).
+    for tab, fields, id_field in (("shop", ("icon",), "item_id"), ("cosmetic_packages", ("icon",), "package_id"),
+                                  ("venues", ("icon", "background"), "venue_id"), ("venue_activities", ("icon",), "activity_id")):
+        for row in data.get(tab, []):
+            for field in fields:
+                value = str(row.get(field) or "")
+                if any(ord(ch) > 127 for ch in value):
+                    report.error(tab, f"{row.get(id_field)} {field} '{value}' has an accent mark: file names are plain ASCII (the accent belongs in the display name)")
     # 4. Visitors that name a stage that does not exist.
     stage_ids = {row.get("stage_id") for row in data.get("stages", [])}
     for row in data.get("visitors", []):

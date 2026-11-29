@@ -383,3 +383,4 @@ The September and October 2026 work is summarized at the top of `design/CHANGELO
 - P21 phases C and E: segments and credibility, and the Political Capital sinks (2026-11-26, Cameron; branch `feature/p21b-blunders`)
 - Romaji follows the Japanese name order; CA46 gets a family name (2026-11-29, Cameron; branch `claude/focused-rubin-dz896z`)
 - VI175 to VI194: 114 draft visitor questions, rooms and rewards for the new visitors (2026-11-29, Cameron; branch `claude/focused-rubin-dz896z`)
+- File names with accent marks fixed; the exporter now refuses them (2026-11-29, Cameron; branch `claude/focused-rubin-dz896z`)

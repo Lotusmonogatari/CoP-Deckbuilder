@@ -2452,3 +2452,16 @@ All names, wording and effect numbers are **drafts for Cameron to rewrite**.
 | Visitors tab | VI177 to VI194 get a Stage list (the ordinary Office Hours rooms, the same list as VI01), a Reward and a Penalty drawn from each person's title (for example Rera Yamamaru, salmon and scallops: Fisheries Cooperative +1-2, Rural Revitalization Council +1, penalty Fisheries Cooperative -2). Location was already set by Cameron. |
 | Test | `tests/test_visitors_175_to_194.gd` (written without a Godot runner: run it before merging). `tests/test_offices_content.gd`'s visitor count is now Capitol 40, District 138, Either 16. |
 | Open | **No picture** for VI175, VI176 and VI177 in `assets/characters/visitors/` (the others have one). VI177 is the same person as CA01, whose picture is in the area folder. |
+
+## File names with accent marks fixed; the exporter now refuses them (2026-11-29, Cameron; branch `claude/focused-rubin-dz896z`)
+
+A global replace had put "ō" into names the code pulls as **file names**, so the picture was never found (and the export stopped on SH27). The display names were already right ("Dried Hokkaidō Scallops", "Local Shōtengai"); the game data has no plain "Hokkaido" or "Shotengai" left in anything the player reads.
+
+| Tab | Cell | Was | Now |
+|---|---|---|---|
+| Shop | SH27 Icon | `DRIED_Hokkaidō_SCALLOPS` | `DRIED_HOKKAIDO_SCALLOPS` |
+| Venues | VN09 Icon | `VEN_Shōtengai` | `VEN_SHOTENGAI` (no picture file yet, so the fallback shows, as for the other venue icons) |
+| Venues | VN09 Background | `AREA_Shōtengai_{PC_ID}` | `AREA_SHOTENGAI_{PC_ID}` (the four backgrounds exist) |
+| Venue Activities | VA09, VA12, VA13 Icon | `ACT_Shōtengai` | `ACT_SHOTENGAI` (the picture exists) |
+
+**Guard:** `tools/export_data.py` (check 3b) now errors on any accent mark in an icon or background name of Shop, Cosmetic Packages, Venues and Venue Activities, so this cannot slip in again. **Left alone on purpose:** the event tag `shōtengai` (the Event Options tag and the Organization Tastes lists agree with each other, and a tag is matched, not loaded) and the hand-written `art.json` search label "Shotengai and town street".
