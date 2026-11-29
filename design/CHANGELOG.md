@@ -2514,3 +2514,10 @@ At each week's start the whip of your own party brings one **Directive**: an org
 | CB40 | Now **Nonno Mukashika** (昔鹿ノンノ, `Mukashika Nonno`): the surname CS06 Shiri Mukashika keeps, with a different female Ainu first name (ノンノ, "flower"). Draft. |
 | Typos | "disucssion" in 12 Weekly Targets cues; team titles "Boys's / Boy's / Girl's" now "Boys' / Girls'" (CA31, CA32, CA30, DI15 to DI20); the double space in "Hakodate City  Men's Hockey" (CA20 to CA22) and in the Modifiers romaji "Shōtengai  no Kai". A spell check of the new cues, questions and titles found nothing else. |
 | Tests read the workbook | `test_campaign_staff` no longer remembers a name: it checks every row has a name, a role and sensible tiers (CS04 is now Lumina Kota without a test change). `test_venue_activity_state` checks every VA11 milestone against its own workbook row (count, sentence, Funds, standing, district awareness, item). |
+
+## The Directive card in the click tests; the tester reports on the work list (2026-11-29, Cameron; branch `claude/focused-rubin-dz896z`)
+
+| Piece | What was done |
+|---|---|
+| Click tests | The Directive card is hidden by `COP_NO_RANDOM_EVENTS` like the other pop-ups the click tests are not about (without it the card covered the Office and `office_menus_test` failed). New `directive_card_test` unsets it and clicks through the card, the result line and the next week's Directive. |
+| Work list | Seven tester problem reports from 2026-11-28 added as item 23 in `design/NEW_CHAT_STARTUP.md`, with `design/review/TESTER_REPORTS_2026-11-28.md`: to be reviewed, diagnosed and fixed **before merging**. |

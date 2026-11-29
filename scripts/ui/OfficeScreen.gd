@@ -928,7 +928,8 @@ func _show_campaign_card_if_due() -> bool:
 ## True when the card went up. Read once: the card closes into a fresh build, which checks for the next thing owed.
 func _show_directive_if_unseen() -> bool:
 	GameState.ensure_weekly_directive()
-	if GameState.is_in_level() or _directive_panel == null or not GameState.weekly_directive_unseen():
+	# Real-click tests switch pop-ups they are not about off with COP_NO_RANDOM_EVENTS, as they do for chance events.
+	if GameState.is_in_level() or _directive_panel == null or not GameState.weekly_directive_unseen() or OS.has_environment("COP_NO_RANDOM_EVENTS"):
 		return false
 	var view := GameState.weekly_directive_view()
 	var target := int(view["target"])
