@@ -2441,3 +2441,14 @@ The steady player falls short of the 40 line, which is the point of the bot chec
 | Left as they were | VI177, VI178, CA01, CA02, CA08, VI180 and VEN01 (already family-first). Campaign Staff has no Romaji values yet. |
 | CA46 | The single name Sap became **Sap Tomita** (富田サプ, `Tomita Sap`), the same rule as the other Ainu first names. DRAFT: the family name is Claude's choice. |
 | Data | `tools/export_data.py` regenerated `data/*.json` from the revised workbook. **Open export error, not from this change:** SH27's icon is spelled `DRIED_Hokkaidō_SCALLOPS` in the workbook but the file is `DRIED_HOKKAIDO_SCALLOPS.png`. |
+
+## VI175 to VI194: 114 draft visitor questions (2026-11-29, Cameron's "6 questions each, whips too"; branch `claude/focused-rubin-dz896z`)
+
+All names, wording and effect numbers are **drafts for Cameron to rewrite**.
+
+| Piece | What was done |
+|---|---|
+| Questions | VQ468 to VQ581: three for each whip (VI175, VI176; each now has six) and six for each of the 18 area characters promoted to visitors (VI177 to VI194). Each follows the content budget (friend-pleaser, middle path, refusal, rival-pleaser; a gain always has a cost); the right answer rotates through A to D; the friend choice costs 1 hour in some questions; seasonal matters carry a Seasons cell. |
+| Visitors tab | VI177 to VI194 get a Stage list (the ordinary Office Hours rooms, the same list as VI01), a Reward and a Penalty drawn from each person's title (for example Rera Yamamaru, salmon and scallops: Fisheries Cooperative +1-2, Rural Revitalization Council +1, penalty Fisheries Cooperative -2). Location was already set by Cameron. |
+| Test | `tests/test_visitors_175_to_194.gd` (written without a Godot runner: run it before merging). `tests/test_offices_content.gd`'s visitor count is now Capitol 40, District 138, Either 16. |
+| Open | **No picture** for VI175, VI176 and VI177 in `assets/characters/visitors/` (the others have one). VI177 is the same person as CA01, whose picture is in the area folder. |

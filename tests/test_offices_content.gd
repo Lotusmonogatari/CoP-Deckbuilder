@@ -41,7 +41,7 @@ func test_the_visitors_and_notices_are_tagged() -> void:
 	var visitors := {"Capitol": 0, "District": 0, "Either": 0}
 	for visitor: Dictionary in DataDB.visitors:
 		visitors[Offices.normalize(visitor.get("location"))] += 1
-	assert_eq(visitors, {"Capitol": 27, "District": 133, "Either": 16})   # VI175 and VI176, the new party whips (P15)
+	assert_eq(visitors, {"Capitol": 40, "District": 138, "Either": 16})   # VI175 and VI176, the new party whips (P15); VI177 to VI194 (2026-11-29): 13 Capitol and 5 District people from the Area Characters
 	var greeting: Dictionary = {}
 	for row: Dictionary in DataDB.office_notices:
 		if str(row["notice_id"]) == "ON01":

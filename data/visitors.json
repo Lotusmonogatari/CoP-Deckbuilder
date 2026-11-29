@@ -6942,9 +6942,64 @@
     "name_jp": "佐藤結衣",
     "romaji": "Satō Yui",
     "title": "Deputy Director, Nishiya Shōtengai Improvement Club",
-    "stages": null,
-    "reward": null,
-    "penalty": null,
+    "stages": [
+      "ST07",
+      "ST101",
+      "ST102",
+      "ST103",
+      "ST104",
+      "ST105",
+      "ST106",
+      "ST107",
+      "ST108",
+      "ST109",
+      "ST110",
+      "ST111",
+      "ST112",
+      "ST113",
+      "ST114",
+      "ST115",
+      "ST116",
+      "ST117",
+      "ST118",
+      "ST119",
+      "ST120",
+      "ST121",
+      "ST145",
+      "ST153",
+      "ST170",
+      "ST176",
+      "ST181",
+      "ST193",
+      "ST213",
+      "ST227",
+      "ST243",
+      "ST253",
+      "ST274",
+      "ST275",
+      "ST276",
+      "ST281",
+      "ST282"
+    ],
+    "reward": [
+      {
+        "target": "BO25",
+        "delta": {
+          "min": 1,
+          "max": 3
+        }
+      },
+      {
+        "target": "BO06",
+        "delta": 1
+      }
+    ],
+    "penalty": [
+      {
+        "target": "BO25",
+        "delta": -2
+      }
+    ],
     "location": "Capitol"
   },
   {
@@ -6953,9 +7008,64 @@
     "name_jp": "玉王ラリー",
     "romaji": "Gyokuō Rarī",
     "title": "Deputy Director, Kitasanken Basketball League",
-    "stages": null,
-    "reward": null,
-    "penalty": null,
+    "stages": [
+      "ST07",
+      "ST101",
+      "ST102",
+      "ST103",
+      "ST104",
+      "ST105",
+      "ST106",
+      "ST107",
+      "ST108",
+      "ST109",
+      "ST110",
+      "ST111",
+      "ST112",
+      "ST113",
+      "ST114",
+      "ST115",
+      "ST116",
+      "ST117",
+      "ST118",
+      "ST119",
+      "ST120",
+      "ST121",
+      "ST145",
+      "ST153",
+      "ST170",
+      "ST176",
+      "ST181",
+      "ST193",
+      "ST213",
+      "ST227",
+      "ST243",
+      "ST253",
+      "ST274",
+      "ST275",
+      "ST276",
+      "ST281",
+      "ST282"
+    ],
+    "reward": [
+      {
+        "target": "BO06",
+        "delta": {
+          "min": 1,
+          "max": 2
+        }
+      },
+      {
+        "target": "BO12",
+        "delta": 1
+      }
+    ],
+    "penalty": [
+      {
+        "target": "BO06",
+        "delta": -2
+      }
+    ],
     "location": "Capitol"
   },
   {
@@ -6964,9 +7074,64 @@
     "name_jp": "緒方勝",
     "romaji": "Ogata Masaru",
     "title": "Executive, Shiribeshi Trucking K.K.",
-    "stages": null,
-    "reward": null,
-    "penalty": null,
+    "stages": [
+      "ST07",
+      "ST101",
+      "ST102",
+      "ST103",
+      "ST104",
+      "ST105",
+      "ST106",
+      "ST107",
+      "ST108",
+      "ST109",
+      "ST110",
+      "ST111",
+      "ST112",
+      "ST113",
+      "ST114",
+      "ST115",
+      "ST116",
+      "ST117",
+      "ST118",
+      "ST119",
+      "ST120",
+      "ST121",
+      "ST145",
+      "ST153",
+      "ST170",
+      "ST176",
+      "ST181",
+      "ST193",
+      "ST213",
+      "ST227",
+      "ST243",
+      "ST253",
+      "ST274",
+      "ST275",
+      "ST276",
+      "ST281",
+      "ST282"
+    ],
+    "reward": [
+      {
+        "target": "BO05",
+        "delta": {
+          "min": 1,
+          "max": 2
+        }
+      },
+      {
+        "target": "BO14",
+        "delta": 1
+      }
+    ],
+    "penalty": [
+      {
+        "target": "BO05",
+        "delta": -2
+      }
+    ],
     "location": "Capitol"
   },
   {
@@ -6975,9 +7140,64 @@
     "name_jp": "高橋花",
     "romaji": "Takahashi Hana",
     "title": "Retiree",
-    "stages": null,
-    "reward": null,
-    "penalty": null,
+    "stages": [
+      "ST07",
+      "ST101",
+      "ST102",
+      "ST103",
+      "ST104",
+      "ST105",
+      "ST106",
+      "ST107",
+      "ST108",
+      "ST109",
+      "ST110",
+      "ST111",
+      "ST112",
+      "ST113",
+      "ST114",
+      "ST115",
+      "ST116",
+      "ST117",
+      "ST118",
+      "ST119",
+      "ST120",
+      "ST121",
+      "ST145",
+      "ST153",
+      "ST170",
+      "ST176",
+      "ST181",
+      "ST193",
+      "ST213",
+      "ST227",
+      "ST243",
+      "ST253",
+      "ST274",
+      "ST275",
+      "ST276",
+      "ST281",
+      "ST282"
+    ],
+    "reward": [
+      {
+        "target": "BO21",
+        "delta": {
+          "min": 1,
+          "max": 2
+        }
+      },
+      {
+        "target": "BO06",
+        "delta": 1
+      }
+    ],
+    "penalty": [
+      {
+        "target": "BO21",
+        "delta": -2
+      }
+    ],
     "location": "Capitol"
   },
   {
@@ -6986,9 +7206,64 @@
     "name_jp": "イーファ・オ・マイルリアン",
     "romaji": "Īfa O Mairuriyan",
     "title": "Tourist",
-    "stages": null,
-    "reward": null,
-    "penalty": null,
+    "stages": [
+      "ST07",
+      "ST101",
+      "ST102",
+      "ST103",
+      "ST104",
+      "ST105",
+      "ST106",
+      "ST107",
+      "ST108",
+      "ST109",
+      "ST110",
+      "ST111",
+      "ST112",
+      "ST113",
+      "ST114",
+      "ST115",
+      "ST116",
+      "ST117",
+      "ST118",
+      "ST119",
+      "ST120",
+      "ST121",
+      "ST145",
+      "ST153",
+      "ST170",
+      "ST176",
+      "ST181",
+      "ST193",
+      "ST213",
+      "ST227",
+      "ST243",
+      "ST253",
+      "ST274",
+      "ST275",
+      "ST276",
+      "ST281",
+      "ST282"
+    ],
+    "reward": [
+      {
+        "target": "BO05",
+        "delta": {
+          "min": 1,
+          "max": 2
+        }
+      },
+      {
+        "target": "BO29",
+        "delta": 1
+      }
+    ],
+    "penalty": [
+      {
+        "target": "BO05",
+        "delta": -2
+      }
+    ],
     "location": "Capitol"
   },
   {
@@ -6997,9 +7272,64 @@
     "name_jp": "山丸レラ",
     "romaji": "Yamamaru Rera",
     "title": "Associate, Salmon and Scallops G.K.",
-    "stages": null,
-    "reward": null,
-    "penalty": null,
+    "stages": [
+      "ST07",
+      "ST101",
+      "ST102",
+      "ST103",
+      "ST104",
+      "ST105",
+      "ST106",
+      "ST107",
+      "ST108",
+      "ST109",
+      "ST110",
+      "ST111",
+      "ST112",
+      "ST113",
+      "ST114",
+      "ST115",
+      "ST116",
+      "ST117",
+      "ST118",
+      "ST119",
+      "ST120",
+      "ST121",
+      "ST145",
+      "ST153",
+      "ST170",
+      "ST176",
+      "ST181",
+      "ST193",
+      "ST213",
+      "ST227",
+      "ST243",
+      "ST253",
+      "ST274",
+      "ST275",
+      "ST276",
+      "ST281",
+      "ST282"
+    ],
+    "reward": [
+      {
+        "target": "BO07",
+        "delta": {
+          "min": 1,
+          "max": 2
+        }
+      },
+      {
+        "target": "BO30",
+        "delta": 1
+      }
+    ],
+    "penalty": [
+      {
+        "target": "BO07",
+        "delta": -2
+      }
+    ],
     "location": "Capitol"
   },
   {
@@ -7008,9 +7338,64 @@
     "name_jp": "平田七海",
     "romaji": "Hirata Nanami",
     "title": "Guide, Sapporo Steps and Tours K.K.",
-    "stages": null,
-    "reward": null,
-    "penalty": null,
+    "stages": [
+      "ST07",
+      "ST101",
+      "ST102",
+      "ST103",
+      "ST104",
+      "ST105",
+      "ST106",
+      "ST107",
+      "ST108",
+      "ST109",
+      "ST110",
+      "ST111",
+      "ST112",
+      "ST113",
+      "ST114",
+      "ST115",
+      "ST116",
+      "ST117",
+      "ST118",
+      "ST119",
+      "ST120",
+      "ST121",
+      "ST145",
+      "ST153",
+      "ST170",
+      "ST176",
+      "ST181",
+      "ST193",
+      "ST213",
+      "ST227",
+      "ST243",
+      "ST253",
+      "ST274",
+      "ST275",
+      "ST276",
+      "ST281",
+      "ST282"
+    ],
+    "reward": [
+      {
+        "target": "BO05",
+        "delta": {
+          "min": 1,
+          "max": 2
+        }
+      },
+      {
+        "target": "BO27",
+        "delta": 1
+      }
+    ],
+    "penalty": [
+      {
+        "target": "BO05",
+        "delta": -2
+      }
+    ],
     "location": "Capitol"
   },
   {
@@ -7019,9 +7404,64 @@
     "name_jp": "杉浦千尋",
     "romaji": "Sugiura Chihiro",
     "title": "Executive, Yezo-Songhai Investment Exchange G.K.",
-    "stages": null,
-    "reward": null,
-    "penalty": null,
+    "stages": [
+      "ST07",
+      "ST101",
+      "ST102",
+      "ST103",
+      "ST104",
+      "ST105",
+      "ST106",
+      "ST107",
+      "ST108",
+      "ST109",
+      "ST110",
+      "ST111",
+      "ST112",
+      "ST113",
+      "ST114",
+      "ST115",
+      "ST116",
+      "ST117",
+      "ST118",
+      "ST119",
+      "ST120",
+      "ST121",
+      "ST145",
+      "ST153",
+      "ST170",
+      "ST176",
+      "ST181",
+      "ST193",
+      "ST213",
+      "ST227",
+      "ST243",
+      "ST253",
+      "ST274",
+      "ST275",
+      "ST276",
+      "ST281",
+      "ST282"
+    ],
+    "reward": [
+      {
+        "target": "BO24",
+        "delta": {
+          "min": 1,
+          "max": 3
+        }
+      },
+      {
+        "target": "BO16",
+        "delta": 1
+      }
+    ],
+    "penalty": [
+      {
+        "target": "BO24",
+        "delta": -3
+      }
+    ],
     "location": "Capitol"
   },
   {
@@ -7030,9 +7470,64 @@
     "name_jp": "森岡達也",
     "romaji": "Morioka Tatsuya",
     "title": "Manager, Frozen Winds Digital Records K.K.",
-    "stages": null,
-    "reward": null,
-    "penalty": null,
+    "stages": [
+      "ST07",
+      "ST101",
+      "ST102",
+      "ST103",
+      "ST104",
+      "ST105",
+      "ST106",
+      "ST107",
+      "ST108",
+      "ST109",
+      "ST110",
+      "ST111",
+      "ST112",
+      "ST113",
+      "ST114",
+      "ST115",
+      "ST116",
+      "ST117",
+      "ST118",
+      "ST119",
+      "ST120",
+      "ST121",
+      "ST145",
+      "ST153",
+      "ST170",
+      "ST176",
+      "ST181",
+      "ST193",
+      "ST213",
+      "ST227",
+      "ST243",
+      "ST253",
+      "ST274",
+      "ST275",
+      "ST276",
+      "ST281",
+      "ST282"
+    ],
+    "reward": [
+      {
+        "target": "BO16",
+        "delta": {
+          "min": 1,
+          "max": 2
+        }
+      },
+      {
+        "target": "BO26",
+        "delta": 1
+      }
+    ],
+    "penalty": [
+      {
+        "target": "BO16",
+        "delta": -2
+      }
+    ],
     "location": "Capitol"
   },
   {
@@ -7041,9 +7536,64 @@
     "name_jp": "日高ムックリ",
     "romaji": "Hidaka Mukkuri",
     "title": "Distributor, Akan Harp Trade Shop G.K.",
-    "stages": null,
-    "reward": null,
-    "penalty": null,
+    "stages": [
+      "ST07",
+      "ST101",
+      "ST102",
+      "ST103",
+      "ST104",
+      "ST105",
+      "ST106",
+      "ST107",
+      "ST108",
+      "ST109",
+      "ST110",
+      "ST111",
+      "ST112",
+      "ST113",
+      "ST114",
+      "ST115",
+      "ST116",
+      "ST117",
+      "ST118",
+      "ST119",
+      "ST120",
+      "ST121",
+      "ST145",
+      "ST153",
+      "ST170",
+      "ST176",
+      "ST181",
+      "ST193",
+      "ST213",
+      "ST227",
+      "ST243",
+      "ST253",
+      "ST274",
+      "ST275",
+      "ST276",
+      "ST281",
+      "ST282"
+    ],
+    "reward": [
+      {
+        "target": "BO13",
+        "delta": {
+          "min": 1,
+          "max": 2
+        }
+      },
+      {
+        "target": "BO28",
+        "delta": 1
+      }
+    ],
+    "penalty": [
+      {
+        "target": "BO13",
+        "delta": -2
+      }
+    ],
     "location": "Capitol"
   },
   {
@@ -7052,9 +7602,64 @@
     "name_jp": "杉本明",
     "romaji": "Sugimoto Akira",
     "title": "Japan Cultural Heritage Conservancy Lobbyist",
-    "stages": null,
-    "reward": null,
-    "penalty": null,
+    "stages": [
+      "ST07",
+      "ST101",
+      "ST102",
+      "ST103",
+      "ST104",
+      "ST105",
+      "ST106",
+      "ST107",
+      "ST108",
+      "ST109",
+      "ST110",
+      "ST111",
+      "ST112",
+      "ST113",
+      "ST114",
+      "ST115",
+      "ST116",
+      "ST117",
+      "ST118",
+      "ST119",
+      "ST120",
+      "ST121",
+      "ST145",
+      "ST153",
+      "ST170",
+      "ST176",
+      "ST181",
+      "ST193",
+      "ST213",
+      "ST227",
+      "ST243",
+      "ST253",
+      "ST274",
+      "ST275",
+      "ST276",
+      "ST281",
+      "ST282"
+    ],
+    "reward": [
+      {
+        "target": "BO15",
+        "delta": {
+          "min": 1,
+          "max": 2
+        }
+      },
+      {
+        "target": "BO20",
+        "delta": 1
+      }
+    ],
+    "penalty": [
+      {
+        "target": "BO15",
+        "delta": -2
+      }
+    ],
     "location": "Capitol"
   },
   {
@@ -7063,9 +7668,64 @@
     "name_jp": "神谷涼太",
     "romaji": "Kamiya Ryota",
     "title": "Nippon-Nanbei Maritime Association Lobbyist",
-    "stages": null,
-    "reward": null,
-    "penalty": null,
+    "stages": [
+      "ST07",
+      "ST101",
+      "ST102",
+      "ST103",
+      "ST104",
+      "ST105",
+      "ST106",
+      "ST107",
+      "ST108",
+      "ST109",
+      "ST110",
+      "ST111",
+      "ST112",
+      "ST113",
+      "ST114",
+      "ST115",
+      "ST116",
+      "ST117",
+      "ST118",
+      "ST119",
+      "ST120",
+      "ST121",
+      "ST145",
+      "ST153",
+      "ST170",
+      "ST176",
+      "ST181",
+      "ST193",
+      "ST213",
+      "ST227",
+      "ST243",
+      "ST253",
+      "ST274",
+      "ST275",
+      "ST276",
+      "ST281",
+      "ST282"
+    ],
+    "reward": [
+      {
+        "target": "BO07",
+        "delta": {
+          "min": 1,
+          "max": 2
+        }
+      },
+      {
+        "target": "BO05",
+        "delta": 1
+      }
+    ],
+    "penalty": [
+      {
+        "target": "BO07",
+        "delta": -2
+      }
+    ],
     "location": "Capitol"
   },
   {
@@ -7074,9 +7734,64 @@
     "name_jp": "小野さやか",
     "romaji": "Ono Sayaka",
     "title": "Japan-Yezo Digital Media Collaborative Lobbyist",
-    "stages": null,
-    "reward": null,
-    "penalty": null,
+    "stages": [
+      "ST07",
+      "ST101",
+      "ST102",
+      "ST103",
+      "ST104",
+      "ST105",
+      "ST106",
+      "ST107",
+      "ST108",
+      "ST109",
+      "ST110",
+      "ST111",
+      "ST112",
+      "ST113",
+      "ST114",
+      "ST115",
+      "ST116",
+      "ST117",
+      "ST118",
+      "ST119",
+      "ST120",
+      "ST121",
+      "ST145",
+      "ST153",
+      "ST170",
+      "ST176",
+      "ST181",
+      "ST193",
+      "ST213",
+      "ST227",
+      "ST243",
+      "ST253",
+      "ST274",
+      "ST275",
+      "ST276",
+      "ST281",
+      "ST282"
+    ],
+    "reward": [
+      {
+        "target": "BO08",
+        "delta": {
+          "min": 1,
+          "max": 2
+        }
+      },
+      {
+        "target": "BO16",
+        "delta": 1
+      }
+    ],
+    "penalty": [
+      {
+        "target": "BO08",
+        "delta": -2
+      }
+    ],
     "location": "Capitol"
   },
   {
@@ -7085,9 +7800,64 @@
     "name_jp": "メリディス・タナー",
     "romaji": "Meridisu Tanā",
     "title": "Owner, Inutachi Care and Boarding K.K.",
-    "stages": null,
-    "reward": null,
-    "penalty": null,
+    "stages": [
+      "ST07",
+      "ST101",
+      "ST102",
+      "ST103",
+      "ST104",
+      "ST105",
+      "ST106",
+      "ST107",
+      "ST108",
+      "ST109",
+      "ST110",
+      "ST111",
+      "ST112",
+      "ST113",
+      "ST114",
+      "ST115",
+      "ST116",
+      "ST117",
+      "ST118",
+      "ST119",
+      "ST120",
+      "ST121",
+      "ST145",
+      "ST153",
+      "ST170",
+      "ST176",
+      "ST181",
+      "ST193",
+      "ST213",
+      "ST227",
+      "ST243",
+      "ST253",
+      "ST274",
+      "ST275",
+      "ST276",
+      "ST281",
+      "ST282"
+    ],
+    "reward": [
+      {
+        "target": "BO25",
+        "delta": {
+          "min": 1,
+          "max": 2
+        }
+      },
+      {
+        "target": "BO26",
+        "delta": 1
+      }
+    ],
+    "penalty": [
+      {
+        "target": "BO25",
+        "delta": -2
+      }
+    ],
     "location": "District"
   },
   {
@@ -7096,9 +7866,64 @@
     "name_jp": "水島コンルサン",
     "romaji": "Mizushima Konrusan",
     "title": "Researcher, Tōhoku Kelp and Aquaculture K.K.",
-    "stages": null,
-    "reward": null,
-    "penalty": null,
+    "stages": [
+      "ST07",
+      "ST101",
+      "ST102",
+      "ST103",
+      "ST104",
+      "ST105",
+      "ST106",
+      "ST107",
+      "ST108",
+      "ST109",
+      "ST110",
+      "ST111",
+      "ST112",
+      "ST113",
+      "ST114",
+      "ST115",
+      "ST116",
+      "ST117",
+      "ST118",
+      "ST119",
+      "ST120",
+      "ST121",
+      "ST145",
+      "ST153",
+      "ST170",
+      "ST176",
+      "ST181",
+      "ST193",
+      "ST213",
+      "ST227",
+      "ST243",
+      "ST253",
+      "ST274",
+      "ST275",
+      "ST276",
+      "ST281",
+      "ST282"
+    ],
+    "reward": [
+      {
+        "target": "BO07",
+        "delta": {
+          "min": 1,
+          "max": 2
+        }
+      },
+      {
+        "target": "BO16",
+        "delta": 1
+      }
+    ],
+    "penalty": [
+      {
+        "target": "BO07",
+        "delta": -2
+      }
+    ],
     "location": "District"
   },
   {
@@ -7107,9 +7932,64 @@
     "name_jp": "菊地ヌプリ",
     "romaji": "Kikuchi Nupuri",
     "title": "Youth Sports Organizer, City Department of Recreation",
-    "stages": null,
-    "reward": null,
-    "penalty": null,
+    "stages": [
+      "ST07",
+      "ST101",
+      "ST102",
+      "ST103",
+      "ST104",
+      "ST105",
+      "ST106",
+      "ST107",
+      "ST108",
+      "ST109",
+      "ST110",
+      "ST111",
+      "ST112",
+      "ST113",
+      "ST114",
+      "ST115",
+      "ST116",
+      "ST117",
+      "ST118",
+      "ST119",
+      "ST120",
+      "ST121",
+      "ST145",
+      "ST153",
+      "ST170",
+      "ST176",
+      "ST181",
+      "ST193",
+      "ST213",
+      "ST227",
+      "ST243",
+      "ST253",
+      "ST274",
+      "ST275",
+      "ST276",
+      "ST281",
+      "ST282"
+    ],
+    "reward": [
+      {
+        "target": "BO06",
+        "delta": {
+          "min": 1,
+          "max": 2
+        }
+      },
+      {
+        "target": "BO12",
+        "delta": 1
+      }
+    ],
+    "penalty": [
+      {
+        "target": "BO06",
+        "delta": -2
+      }
+    ],
     "location": "District"
   },
   {
@@ -7118,9 +7998,64 @@
     "name_jp": "柴田智也",
     "romaji": "Shibata Tomoya",
     "title": "Shop Flyer Distributor",
-    "stages": null,
-    "reward": null,
-    "penalty": null,
+    "stages": [
+      "ST07",
+      "ST101",
+      "ST102",
+      "ST103",
+      "ST104",
+      "ST105",
+      "ST106",
+      "ST107",
+      "ST108",
+      "ST109",
+      "ST110",
+      "ST111",
+      "ST112",
+      "ST113",
+      "ST114",
+      "ST115",
+      "ST116",
+      "ST117",
+      "ST118",
+      "ST119",
+      "ST120",
+      "ST121",
+      "ST145",
+      "ST153",
+      "ST170",
+      "ST176",
+      "ST181",
+      "ST193",
+      "ST213",
+      "ST227",
+      "ST243",
+      "ST253",
+      "ST274",
+      "ST275",
+      "ST276",
+      "ST281",
+      "ST282"
+    ],
+    "reward": [
+      {
+        "target": "BO25",
+        "delta": {
+          "min": 1,
+          "max": 2
+        }
+      },
+      {
+        "target": "BO27",
+        "delta": 1
+      }
+    ],
+    "penalty": [
+      {
+        "target": "BO25",
+        "delta": -2
+      }
+    ],
     "location": "District"
   },
   {
@@ -7129,9 +8064,64 @@
     "name_jp": "小笠原エカシバ",
     "romaji": "Ogasawara Ekashiba",
     "title": "Agent, Morning Dew Real Estate K.K.",
-    "stages": null,
-    "reward": null,
-    "penalty": null,
+    "stages": [
+      "ST07",
+      "ST101",
+      "ST102",
+      "ST103",
+      "ST104",
+      "ST105",
+      "ST106",
+      "ST107",
+      "ST108",
+      "ST109",
+      "ST110",
+      "ST111",
+      "ST112",
+      "ST113",
+      "ST114",
+      "ST115",
+      "ST116",
+      "ST117",
+      "ST118",
+      "ST119",
+      "ST120",
+      "ST121",
+      "ST145",
+      "ST153",
+      "ST170",
+      "ST176",
+      "ST181",
+      "ST193",
+      "ST213",
+      "ST227",
+      "ST243",
+      "ST253",
+      "ST274",
+      "ST275",
+      "ST276",
+      "ST281",
+      "ST282"
+    ],
+    "reward": [
+      {
+        "target": "BO05",
+        "delta": {
+          "min": 1,
+          "max": 2
+        }
+      },
+      {
+        "target": "BO06",
+        "delta": 1
+      }
+    ],
+    "penalty": [
+      {
+        "target": "BO05",
+        "delta": -2
+      }
+    ],
     "location": "District"
   }
 ]
