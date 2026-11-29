@@ -365,6 +365,7 @@ var _compact := false
 ## too tall, the page scrolls (the Scroll box in the scene). At 1080 x 2340 and Normal text
 ## nothing changes.
 func _fit_portrait() -> void:
+	OfficeLayouts.fit_tile_text(self)   # Large text: no tile cuts its longest word off
 	var scroll := get_node_or_null("Safe/Scroll") as ScrollContainer
 	var column := get_node_or_null("Safe/Scroll/Column") as Control
 	if scroll == null or column == null or _portrait_behind == null:
@@ -456,7 +457,7 @@ func _install_room_objects() -> void:
 ## seal in Woodblock). The button, its name and its handler are the same in every style.
 func _dress_docket() -> void:
 	if _start_button.has_node("DocketHours"):
-		(_start_button.get_node("DocketHours") as Label).text = Text.say("office.docket_hours", {"count": GameState.work_hours_left()})
+		(_start_button.get_node("DocketHours") as Label).text = GameState.hours_left_line()
 		return
 	var style := UiStyle.current()
 	_start_button.custom_minimum_size.y = 160.0
@@ -472,7 +473,7 @@ func _dress_docket() -> void:
 	var sub := Label.new()
 	sub.name = "DocketHours"
 	sub.theme_type_variation = &"SmallLabel"
-	sub.text = Text.say("office.docket_hours", {"count": GameState.work_hours_left()})
+	sub.text = GameState.hours_left_line()
 	sub.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	sub.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	sub.set_anchors_preset(Control.PRESET_BOTTOM_WIDE)
@@ -700,6 +701,8 @@ func _refresh_calendar() -> void:
 	if _venues != null:
 		_venues.refresh_button()
 	CalendarSquare.refresh(_calendar_square)
+	if _start_button != null and _start_button.has_node("DocketHours"):
+		_dress_docket()   # the docket's "hours left" line follows the calendar
 	DuesBox.refresh(_dues_box)
 	if _promises_button != null:
 		_promises_button.visible = not GameState.promises.is_empty()
@@ -1803,6 +1806,9 @@ func _on_abandon_level_chosen() -> void:
 ## What stays out here is the warning. A deck that is not legal cannot start
 ## a level, and a player must not have to open a panel to discover that.
 func _refresh_resources() -> void:
+	# Everything that spends hours (a venue activity, the paperwork, an item, a purchase) calls this, so the calendar square and the
+	# docket's hours line move with it; they used to keep the old number until the Office was rebuilt (tester reports, 2026-11-28).
+	_refresh_calendar()
 	# The funds box under the calendar shows Funds, which every purchase changes.
 	DuesBox.refresh(_dues_box)
 	# Step out follows where the player stands, whether a level is running and the hours left (P16).
@@ -4746,7 +4752,7 @@ func _show_travel_page() -> void:
 	var here := OfficeFrameStyles.card(look, Text.say("travel.where_title"))
 	here.name = "TravelHereCard"
 	here.get_node("Column").add_child(UiKit.line(TravelText.here_line()))
-	here.get_node("Column").add_child(UiKit.line(Text.say("office.docket_hours", {"count": GameState.work_hours_left()}), "SmallLabel"))
+	here.get_node("Column").add_child(UiKit.line(GameState.hours_left_line(), "SmallLabel"))
 	rows.append(here)
 
 	var there := OfficeFrameStyles.card(look, Text.say("travel.destination", {"place": TravelText.place_name(destination)}))
@@ -4836,7 +4842,7 @@ func _show_levels() -> void:
 	var rows: Array[Control] = []
 	rows.append(UiKit.line(Text.say("office.levels_blurb")))
 	# The hours left, at the top of the list (all styles; P9 review).
-	rows.append(UiKit.line(Text.say("office.docket_hours", {"count": GameState.work_hours_left()}), "HeaderLabel"))
+	rows.append(UiKit.line(GameState.hours_left_line(), "HeaderLabel"))
 	# The rhetoric tips the player holds (P16, 2026-11-23): a button with their count opens the Tips you hold pop-up.
 	var tips_button := Button.new()
 	tips_button.name = "TipsButton"

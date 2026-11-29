@@ -60,6 +60,13 @@ const COLUMN_WIDTH := 1000.0
 var _title: Label
 var _back: Button
 var _confirm: Button
+## The foot: Confirm above Back, pinned to the bottom of the panel and outside the scrolling column, so a long list can never carry the
+## way out off the screen (a tester's report, 2026-11-28: the Levels list is thousands of pixels long and Back was at its end). The
+## spacer at the end of the column keeps the last rows clear of the foot.
+var _foot: PanelContainer
+var _foot_column: VBoxContainer
+var _foot_plate: StyleBoxFlat
+var _foot_spacer: Control
 ## The panel's own box, kept so the Office frame can recolour it and give it back (P13, 2026-11-20).
 var _backdrop: StyleBoxFlat
 ## The Office frame being shown (open_frame), or null. While it is up the plain column is hidden.
@@ -109,6 +116,26 @@ func _build() -> void:
 	var scroll := ScrollContainer.new()
 	scroll.name = "Scroll"
 	margin.add_child(scroll)
+
+	# The foot sits over the bottom of the margin (a Container puts a SHRINK_END child at its own height against the bottom edge);
+	# its plate is the panel's backdrop so rows scrolling beneath it do not show through.
+	_foot = PanelContainer.new()
+	_foot.name = "Foot"
+	_foot.size_flags_vertical = Control.SIZE_SHRINK_END
+	_foot_plate = StyleBoxFlat.new()
+	_foot_plate.bg_color = BACKDROP
+	_foot_plate.content_margin_top = 14.0
+	_foot.add_theme_stylebox_override("panel", _foot_plate)
+	margin.add_child(_foot)
+	_foot_column = VBoxContainer.new()
+	_foot_column.name = "FootColumn"
+	_foot_column.add_theme_constant_override("separation", 14)
+	_foot_column.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+	_foot_column.custom_minimum_size = Vector2(COLUMN_WIDTH, 0)
+	_foot.add_child(_foot_column)
+	_foot_spacer = Control.new()
+	_foot_spacer.name = "FootSpacer"
+	_foot_column.minimum_size_changed.connect(_update_foot.call_deferred)
 	DragScroll.attach(scroll)
 	# Text wraps; nothing in a panel should ever need a sideways scroll.
 	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
@@ -133,6 +160,7 @@ func _build() -> void:
 	_title.theme_type_variation = "HeaderLabel"
 	_title.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_body.add_child(_title)
+	_body.add_child(_foot_spacer)   # parented at once, like the buttons: a panel that is never opened must not leave nodes floating
 
 	_back = Button.new()
 	_back.name = "Back"
@@ -145,7 +173,7 @@ func _build() -> void:
 	# outside the tree, and nothing ever freed them: about 6 objects and
 	# 0.4 MB of text-layout memory per Office load (stress test, 2026-10-14).
 	# open() takes them out and puts them back at the bottom of the column.
-	_body.add_child(_back)
+	_foot_column.add_child(_back)
 
 	# Hidden unless a caller asks for it. It sits ABOVE Back so the action
 	# the player most likely wants is the one under their thumb.
@@ -155,7 +183,10 @@ func _build() -> void:
 	_confirm.hide()
 	_confirm.pressed.connect(Haptics.confirm)
 	_confirm.pressed.connect(_on_confirmed)
-	_body.add_child(_confirm)
+	_foot_column.add_child(_confirm)
+	_foot_column.move_child(_confirm, 0)   # Confirm above Back
+	_back.visibility_changed.connect(_update_foot)
+	_confirm.visibility_changed.connect(_update_foot)
 
 
 ## Opens it with a heading and a list of nodes to show between the heading
@@ -178,7 +209,7 @@ func open(heading: String, rows: Array[Control], confirm_text: String = "",
 	for child in _body.get_children():
 		if child != _title:
 			_body.remove_child(child)
-			if child != _back and child != _confirm:
+			if child != _foot_spacer:
 				child.queue_free()
 
 	for row: Control in rows:
@@ -188,9 +219,9 @@ func open(heading: String, rows: Array[Control], confirm_text: String = "",
 	_confirm.text = confirm_text
 	_confirm.disabled = not confirm_enabled
 	_confirm.visible = not confirm_text.is_empty()
-	_body.add_child(_confirm)
-	_body.add_child(_back)
+	_body.add_child(_foot_spacer)
 	_back.visible = show_back
+	_update_foot()
 
 	show()
 	# Filling the scroll area's height is what pins the content to the top: the
@@ -267,10 +298,11 @@ func has_card() -> bool:
 func _leave_frame() -> void:
 	if _card_host != null:
 		for lent: Button in [_confirm, _back]:
-			if lent.get_parent() != null and lent.get_parent() != _body:
+			if lent.get_parent() != null and lent.get_parent() != _foot_column:
 				lent.get_parent().remove_child(lent)
-				_body.add_child(lent)
+				_foot_column.add_child(lent)
 			PopupCardStyles.undress(lent)
+		_foot_column.move_child(_confirm, 0)
 		remove_child(_card_host)
 		_card_host.queue_free()
 		_card_host = null
@@ -284,9 +316,9 @@ func _leave_frame() -> void:
 		return
 	if _frame == null:
 		return
-	if _back.get_parent() != _body:
+	if _back.get_parent() != _foot_column:
 		_back.get_parent().remove_child(_back)
-		_body.add_child(_back)
+		_foot_column.add_child(_back)
 	OfficeFrameStyles.undress_back(_back)
 	remove_child(_frame)
 	_frame.queue_free()
@@ -341,7 +373,22 @@ func content_rect() -> Rect2:
 		return _card.get_global_rect()
 	if _frame != null:
 		return _frame.get_global_rect()
-	return _body.get_global_rect() if _body != null else Rect2()
+	if _body == null:
+		return Rect2()
+	# The foot is part of the panel too: a tap on Confirm or Back is not a tap outside it.
+	return _body.get_global_rect().merge(_foot.get_global_rect()) if _foot != null and _foot.visible else _body.get_global_rect()
+
+
+## The foot shows only while it holds a visible button, and the column keeps that much room clear at its end.
+func _update_foot() -> void:
+	if _foot == null:
+		return
+	var any := (_confirm != null and _confirm.visible) or (_back != null and _back.visible)
+	# The plate matches the plates behind the labels (paper in Woodblock, dark in the others) so the foot reads as part of the screen.
+	var plate := UiStyle.plate_colour()
+	_foot_plate.bg_color = Color(plate.r, plate.g, plate.b, 0.94)
+	_foot.visible = any
+	_foot_spacer.custom_minimum_size.y = (_foot.get_combined_minimum_size().y + 18.0) if any else 0.0
 
 
 func _input(event: InputEvent) -> void:

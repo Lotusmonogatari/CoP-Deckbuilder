@@ -245,7 +245,7 @@ func _zone_heading(zone: String) -> String:
 
 
 func _chips() -> Array:
-	return [TravelText.level_badge(GameState.office_location), Text.say("office.docket_hours", {"count": GameState.work_hours_left()})]
+	return [TravelText.level_badge(GameState.office_location), GameState.hours_left_line()]
 
 
 ## A venue's card on the map: its name with the Japanese accent, its blurb, and Go (or Coming soon, greyed).

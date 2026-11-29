@@ -58,6 +58,47 @@ static func install(office: Control, buttons: Dictionary) -> void:
 	_style_start(start, style)
 
 
+## The font size at which the longest word of a tile's label fits the tile: the base size when it already fits, otherwise scaled down in
+## proportion, never below 70% of the base. At Large text "Marketplace" and "Management" were wider than a third of the Office and were
+## cut off at the letter (a tester's report, 2026-11-28). Pure, so the rule can be tested.
+static func fit_font_size(base_size: int, longest_word_width: float, available_width: float) -> int:
+	if longest_word_width <= available_width or longest_word_width <= 0.0 or available_width <= 0.0:
+		return base_size
+	return maxi(int(floorf(float(base_size) * 0.7)), int(floorf(float(base_size) * available_width / longest_word_width)))
+
+
+## Sizes every tile's label so its longest word fits the tile. Run whenever the page is re-fitted: the text-size setting can change
+## in Administration without the Office being rebuilt.
+static func fit_tile_text(office: Node) -> void:
+	var grid := office.get_node_or_null("Safe/Scroll/Column/" + GRID_NAME) as GridContainer
+	if grid == null or grid.get_child_count() == 0:
+		return
+	var columns := maxi(1, grid.columns)
+	var separation := float(grid.get_theme_constant("h_separation"))
+	var tile_width := (grid.size.x - separation * float(columns - 1)) / float(columns)
+	for child: Node in grid.get_children():
+		var tile := child as Button
+		if tile == null or not tile.visible:
+			continue
+		# Only when something it depends on changed, so a fit does not set off another fit.
+		var stamp := "%s|%d|%s" % [Layout.text_size_setting, int(tile_width), tile.text]
+		if str(tile.get_meta("fit_stamp", "")) == stamp:
+			continue
+		tile.set_meta("fit_stamp", stamp)
+		if tile.has_theme_font_size_override("font_size"):
+			tile.remove_theme_font_size_override("font_size")
+		var base := tile.get_theme_font_size("font_size")
+		var box := tile.get_theme_stylebox("normal")
+		var inner := tile_width - (box.get_margin(SIDE_LEFT) + box.get_margin(SIDE_RIGHT)) - 6.0
+		var font := tile.get_theme_font("font")
+		var widest := 0.0
+		for word: String in tile.text.split(" ", false):
+			widest = maxf(widest, font.get_string_size(word, HORIZONTAL_ALIGNMENT_LEFT, -1, base).x)
+		var wanted := fit_font_size(base, widest, inner)
+		if wanted < base:
+			tile.add_theme_font_size_override("font_size", wanted)
+
+
 static func _into(button: Button, parent: Control, style: String) -> void:
 	var was_unique := button.unique_name_in_owner
 	var office: Node = button.owner

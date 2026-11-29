@@ -104,6 +104,13 @@ func _ready() -> void:
 ## box over its top left corner; the organization chips sit where the spoken
 ## line's band normally is; and the question and the choices sit below the
 ## window, in the plain panel, with the spoken line popping up over them.
+## Lays the screen out now and again once the labels have their final line counts (a wrapped label only knows its height after a layout pass).
+func _refit() -> void:
+	_fit_layout.call_deferred()
+	if not get_tree().process_frame.is_connected(_fit_layout):
+		get_tree().process_frame.connect(_fit_layout, CONNECT_ONE_SHOT)
+
+
 func _fit_layout() -> void:
 	if not is_inside_tree():
 		return
@@ -207,6 +214,8 @@ func _show_visitor() -> void:
 
 	_continue_button.disabled = true
 	_continue_button.text = Text.say("office_hours.continue")
+	# Each question has its own length: the window gives up (or takes back) room so Continue stays on the screen at Large text.
+	_refit()
 	_speak_question.call_deferred()
 
 
@@ -268,6 +277,9 @@ func _show_commit_note(text: String) -> void:
 		column.move_child(note, _choice_a.get_parent().get_index() + 1)
 	note.text = text
 	note.visible = not text.is_empty()
+	# The note adds lines under the choices (a promise at Large text is two or three): the picture gives up the room they take
+	# rather than pushing Continue off the bottom of the screen (a tester's report, 2026-11-28).
+	_refit()
 
 
 func _on_continue() -> void:

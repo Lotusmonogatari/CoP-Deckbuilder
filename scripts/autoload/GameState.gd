@@ -5302,6 +5302,12 @@ func work_hours_left() -> int:
 	return WeekCalendar.hours_left(calendar, calendar_config())
 
 
+## "21 hours left this week" on a work week, "4 hours left this weekend" at the weekend, "1 hour left ..." for one. The one line every
+## screen uses for the hours still ahead, so none of them says something the calendar square does not (a tester's report, 2026-11-28).
+func hours_left_line() -> String:
+	return Text.say("office.docket_hours_weekend" if in_weekend() else "office.docket_hours", {"count": work_hours_left()})
+
+
 func can_end_work_week_early() -> bool:
 	return WeekCalendar.can_end_work_week_early(calendar, calendar_config())
 

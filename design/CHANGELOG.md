@@ -2521,3 +2521,15 @@ At each week's start the whip of your own party brings one **Directive**: an org
 |---|---|
 | Click tests | The Directive card is hidden by `COP_NO_RANDOM_EVENTS` like the other pop-ups the click tests are not about (without it the card covered the Office and `office_menus_test` failed). New `directive_card_test` unsets it and clicks through the card, the result line and the next week's Directive. |
 | Work list | Seven tester problem reports from 2026-11-28 added as item 23 in `design/NEW_CHAT_STARTUP.md`, with `design/review/TESTER_REPORTS_2026-11-28.md`: to be reviewed, diagnosed and fixed **before merging**. |
+
+## The seven tester reports: hours counters, Large text, a pinned Back (2026-11-29, Cameron; branch `claude/focused-rubin-dz896z`)
+
+The diagnoses are in `design/review/TESTER_REPORTS_2026-11-28.md`; each was reproduced on the phone's window shape first.
+
+| Fix | What changed |
+|---|---|
+| Hours counters agree | The calendar square and the docket's "hours left" line refresh whenever hours are spent (a venue activity, the paperwork, an item, a purchase). One `GameState.hours_left_line()` words it: "28 hours left this week", "4 hours left this weekend", "1 hour left ...". 3 Text rows. |
+| Large text, Office tiles | A tile's font shrinks until its longest word fits ("Marketplace", "Office Management"). |
+| Back never leaves | Confirm and Back are in a **foot pinned below the scrolling column of every plain panel** (they used to sit at the end of it; the Levels list is about 27,000 px). A tap on the foot is not a tap outside. |
+| Office Hours at Large text | The visitor screen re-fits after every question and after a promise note, so Continue stays on the screen. |
+| Tests | `test_overlay_foot`, `test_office_tile_text`, click tests `hours_counters_test` and `visitor_large_text_test` (the latter fails without the fix: Continue at 2424 of 2340). |

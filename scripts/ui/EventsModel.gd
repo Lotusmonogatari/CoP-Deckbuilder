@@ -112,4 +112,4 @@ static func _weekday(number: int) -> String:
 
 ## The chips: where the player stands and the hours left this week.
 static func chips() -> Array[String]:
-	return [TravelText.level_badge(GameState.office_location), Text.say("office.docket_hours", {"count": GameState.work_hours_left()})]
+	return [TravelText.level_badge(GameState.office_location), GameState.hours_left_line()]

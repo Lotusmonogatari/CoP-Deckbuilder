@@ -13655,5 +13655,26 @@
     "english": "{whip}'s Directive was missed: {booster} moved {moved}, the target was {target}. {effects}.",
     "placeholders": "booster, effects, moved, target, whip",
     "notes": "Party Weekly Targets (2026-11-29); a draft for Cameron to edit. A line in the new-week report when the target was missed."
+  },
+  {
+    "key": "office.docket_hours.one",
+    "where": "Tester reports 2026-11-28: office.docket_hours.one",
+    "english": "1 hour left this week",
+    "placeholders": null,
+    "notes": "Tester reports (2026-11-28); a draft for Cameron to edit. The docket line for a single hour left in the work week."
+  },
+  {
+    "key": "office.docket_hours_weekend",
+    "where": "Tester reports 2026-11-28: office.docket_hours_weekend",
+    "english": "{count} hours left this weekend",
+    "placeholders": "count",
+    "notes": "Tester reports (2026-11-28); a draft for Cameron to edit. The docket line at the weekend: the weekend's hours, not the work week's."
+  },
+  {
+    "key": "office.docket_hours_weekend.one",
+    "where": "Tester reports 2026-11-28: office.docket_hours_weekend.one",
+    "english": "1 hour left this weekend",
+    "placeholders": null,
+    "notes": "Tester reports (2026-11-28); a draft for Cameron to edit. The docket line for a single weekend hour left."
   }
 ]
