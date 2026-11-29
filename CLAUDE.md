@@ -394,3 +394,4 @@ The September and October 2026 work is summarized at the top of `design/CHANGELO
 - The Directive in two steps, Sap and the Campaign Staff Japanese names, and the Python tools that install themselves (2026-11-29, Cameron; branch `claude/focused-rubin-dz896z`)
 - End of Week Payments read the same way: "None" or "##円" for each part (2026-11-29, Cameron; branch `claude/focused-rubin-dz896z`)
 - True in-place updates on Staff Assignments, Office Management and Events (2026-11-29, Cameron; branch `claude/focused-rubin-dz896z`)
+- Cleanup pass, start-up guide refresh and a content review (2026-11-29, Cameron; branch `claude/focused-rubin-dz896z`)
