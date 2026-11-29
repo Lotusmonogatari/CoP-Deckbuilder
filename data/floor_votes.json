@@ -247,7 +247,7 @@
   },
   "BI04": {
     "bill_id": "BI04",
-    "bill_name": "Hokkaido Shinkansen Acceleration Act",
+    "bill_name": "Hokkaidō Shinkansen Acceleration Act",
     "bill_description": "Moves up the Sapporo extension timeline and funds freight upgrades between Aomori and Hakodate.",
     "favorability_delta_supportive": 1,
     "favorability_delta_opposed": -1,
@@ -658,7 +658,7 @@
   "BI09": {
     "bill_id": "BI09",
     "bill_name": "Prefectural Fiscal Devolution Act",
-    "bill_description": "Transfers revenue-raising and budget authority to the Hokkaido, Aomori, and Chishima prefectural assemblies.",
+    "bill_description": "Transfers revenue-raising and budget authority to the Hokkaidō, Aomori, and Chishima prefectural assemblies.",
     "favorability_delta_supportive": 5,
     "favorability_delta_opposed": -5,
     "favorability_delta_neutral": 0,
@@ -2134,7 +2134,7 @@
   "BI27": {
     "bill_id": "BI27",
     "bill_name": "Regional Minimum Wage Act",
-    "bill_description": "Raises the minimum wage and sets a single rate across Hokkaido, Aomori, and Chishima.",
+    "bill_description": "Raises the minimum wage and sets a single rate across Hokkaidō, Aomori, and Chishima.",
     "favorability_delta_supportive": 5,
     "favorability_delta_opposed": -5,
     "favorability_delta_neutral": 0,
@@ -2462,7 +2462,7 @@
   "BI31": {
     "bill_id": "BI31",
     "bill_name": "Wilderness and Wildlife Protection Act",
-    "bill_description": "Sets aside protected wilderness across Hokkaido, limits logging and development inside it, and funds ranger stations.",
+    "bill_description": "Sets aside protected wilderness across Hokkaidō, limits logging and development inside it, and funds ranger stations.",
     "favorability_delta_supportive": 3,
     "favorability_delta_opposed": -2,
     "favorability_delta_neutral": 0,

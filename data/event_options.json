@@ -52,9 +52,9 @@
     "step": 1,
     "slot": null,
     "option_id": "T4",
-    "choice_text": "Stroll the shotengai",
+    "choice_text": "Stroll the shōtengai",
     "tags": [
-      "shotengai",
+      "shōtengai",
       "small_business",
       "local",
       "neighborhood"
@@ -510,7 +510,7 @@
     "step": 1,
     "slot": "Drink",
     "option_id": "DD4",
-    "choice_text": "Hokkaido craft beer",
+    "choice_text": "Hokkaidō craft beer",
     "tags": [
       "local",
       "modern",

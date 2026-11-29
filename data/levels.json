@@ -3016,7 +3016,7 @@
   },
   {
     "level_id": "LV34",
-    "description": "Hokkaido Shinkansen Acceleration Act",
+    "description": "Hokkaidō Shinkansen Acceleration Act",
     "cooldown": 7488,
     "tier": 0,
     "unlock_cost_vacant": 50,
@@ -3077,7 +3077,7 @@
     "special_trigger": null,
     "seasons": null,
     "event_only": null,
-    "purpose": "The Hokkaido Shinkansen Acceleration Act is heading for a floor vote in the National Assembly. Commuters, freight shippers, and tourist towns are for it; taxpayers are wary.",
+    "purpose": "The Hokkaidō Shinkansen Acceleration Act is heading for a floor vote in the National Assembly. Commuters, freight shippers, and tourist towns are for it; taxpayers are wary.",
     "purpose_speaker": "Policy Research Assistant",
     "location": "Capitol",
     "travel_trips": 2,

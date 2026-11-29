@@ -3,7 +3,7 @@
     "visitor_id": "VI01",
     "name_en": "Hanako Okuda",
     "name_jp": "奥田花子",
-    "romaji": "Hanako Okuda",
+    "romaji": "Okuda Hanako",
     "title": "Neighborhood Association Chair",
     "stages": [
       "ST07",
@@ -69,7 +69,7 @@
     "visitor_id": "VI02",
     "name_en": "Gen Tsukamoto",
     "name_jp": "塚本玄",
-    "romaji": "Gen Tsukamoto",
+    "romaji": "Tsukamoto Gen",
     "title": "Fisherman",
     "stages": [
       "ST07",
@@ -135,7 +135,7 @@
     "visitor_id": "VI03",
     "name_en": "Inra Mori",
     "name_jp": "森インラ",
-    "romaji": "Inra Mori",
+    "romaji": "Mori Inra",
     "title": "Reporter",
     "stages": [
       "ST07",
@@ -201,7 +201,7 @@
     "visitor_id": "VI04",
     "name_en": "Ryo Kawabata",
     "name_jp": "川端亮",
-    "romaji": "Ryo Kawabata",
+    "romaji": "Kawabata Ryo",
     "title": "Union Representative",
     "stages": [
       "ST07",
@@ -271,7 +271,7 @@
     "visitor_id": "VI05",
     "name_en": "Fumiko Sugawara",
     "name_jp": "菅原ふみ子",
-    "romaji": "Fumiko Sugawara",
+    "romaji": "Sugawara Fumiko",
     "title": "Dairy Farmer",
     "stages": [
       "ST07",
@@ -341,7 +341,7 @@
     "visitor_id": "VI06",
     "name_en": "Kaito Nishimura",
     "name_jp": "西村海斗",
-    "romaji": "Kaito Nishimura",
+    "romaji": "Nishimura Kaito",
     "title": "Student Council President",
     "stages": [
       "ST07",
@@ -411,7 +411,7 @@
     "visitor_id": "VI07",
     "name_en": "Yuri Hasegawa",
     "name_jp": "長谷川ゆり",
-    "romaji": "Yuri Hasegawa",
+    "romaji": "Hasegawa Yuri",
     "title": "Parent",
     "stages": [
       "ST07",
@@ -477,7 +477,7 @@
     "visitor_id": "VI08",
     "name_en": "Daigo Ishikari",
     "name_jp": "石狩大吾",
-    "romaji": "Daigo Ishikari",
+    "romaji": "Ishikari Daigo",
     "title": "Woodcarver",
     "stages": [
       "ST07",
@@ -547,7 +547,7 @@
     "visitor_id": "VI09",
     "name_en": "Emi Takasugi",
     "name_jp": "高杉えみ",
-    "romaji": "Emi Takasugi",
+    "romaji": "Takasugi Emi",
     "title": "Commuter",
     "stages": [
       "ST07",
@@ -617,7 +617,7 @@
     "visitor_id": "VI10",
     "name_en": "Hiroshi Wada",
     "name_jp": "和田宏",
-    "romaji": "Hiroshi Wada",
+    "romaji": "Wada Hiroshi",
     "title": "Shrine Priest",
     "stages": [
       "ST07",
@@ -687,7 +687,7 @@
     "visitor_id": "VI11",
     "name_en": "Lele Aoyama",
     "name_jp": "青山レレ",
-    "romaji": "Rere Aoyama",
+    "romaji": "Aoyama Rere",
     "title": "Startup Founder",
     "stages": [
       "ST07",
@@ -757,7 +757,7 @@
     "visitor_id": "VI12",
     "name_en": "Kiyoshi Murata",
     "name_jp": "村田清",
-    "romaji": "Kiyoshi Murata",
+    "romaji": "Murata Kiyoshi",
     "title": "Town Mayor",
     "stages": [
       "ST07",
@@ -823,7 +823,7 @@
     "visitor_id": "VI13",
     "name_en": "Tomoko Ide",
     "name_jp": "井出智子",
-    "romaji": "Tomoko Ide",
+    "romaji": "Ide Tomoko",
     "title": "Shop Owner",
     "stages": [
       "ST07",
@@ -893,7 +893,7 @@
     "visitor_id": "VI14",
     "name_en": "Shuhei Sakurai",
     "name_jp": "桜井周平",
-    "romaji": "Shuhei Sakurai",
+    "romaji": "Sakurai Shuhei",
     "title": "Local Party Activist",
     "stages": [
       "ST07",
@@ -963,7 +963,7 @@
     "visitor_id": "VI15",
     "name_en": "Shinji Ogawa",
     "name_jp": "小川真司",
-    "romaji": "Shinji Ogawa",
+    "romaji": "Ogawa Shinji",
     "title": "Faction Boss",
     "stages": [
       "ST07",
@@ -1033,7 +1033,7 @@
     "visitor_id": "VI16",
     "name_en": "Yuki Kirishima",
     "name_jp": "霧島ユキ",
-    "romaji": "Yuki Kirishima",
+    "romaji": "Kirishima Yuki",
     "title": "Celebrity",
     "stages": [
       "ST07",
@@ -1103,7 +1103,7 @@
     "visitor_id": "VI17",
     "name_en": "Haruto Ebina",
     "name_jp": "蝦名春人",
-    "romaji": "Haruto Ebina",
+    "romaji": "Ebina Haruto",
     "title": "Ski Resort Owner",
     "stages": [
       "ST07",
@@ -1239,7 +1239,7 @@
     "visitor_id": "VI19",
     "name_en": "Sora Kudo",
     "name_jp": "工藤そら",
-    "romaji": "Sora Kudo",
+    "romaji": "Kudo Sora",
     "title": "Ferry Captain",
     "stages": [
       "ST07",
@@ -1309,7 +1309,7 @@
     "visitor_id": "VI20",
     "name_en": "Akemi Ito",
     "name_jp": "伊藤明美",
-    "romaji": "Akemi Ito",
+    "romaji": "Ito Akemi",
     "title": "University Professor",
     "stages": [
       "ST07",
@@ -1519,7 +1519,7 @@
     "visitor_id": "VI23",
     "name_en": "Aso Takeda",
     "name_jp": "武田あそ",
-    "romaji": "Aso Takeda",
+    "romaji": "Takeda Aso",
     "title": "Company Boss",
     "stages": [
       "ST07",
@@ -1589,7 +1589,7 @@
     "visitor_id": "VI24",
     "name_en": "Hiroshi Furuya",
     "name_jp": "古屋 弘志",
-    "romaji": "Hiroshi Furuya",
+    "romaji": "Furuya Hiroshi",
     "title": "Party Steering Committee Member",
     "stages": [
       "ST22"
@@ -1623,7 +1623,7 @@
     "visitor_id": "VI25",
     "name_en": "Masato Fujimoto",
     "name_jp": "藤本正人",
-    "romaji": "Masato Fujimoto",
+    "romaji": "Fujimoto Masato",
     "title": "Assistant Chief of Staff to the Party Secretary-General",
     "stages": [
       "ST22"
@@ -1657,7 +1657,7 @@
     "visitor_id": "VI26",
     "name_en": "Rera Kayano",
     "name_jp": "茅野レラ",
-    "romaji": "Rera Kayano",
+    "romaji": "Kayano Rera",
     "title": "Party Youth Wing Leader",
     "stages": [
       "ST22"
@@ -1717,7 +1717,7 @@
     "visitor_id": "VI28",
     "name_en": "Kenji Arai-Mitchell",
     "name_jp": "荒井健二・ミッチェル",
-    "romaji": "Kenji Arai-Mitchell",
+    "romaji": "Arai Kenji Mitchell",
     "title": "Party Treasurer",
     "stages": [
       "ST22"
@@ -1751,7 +1751,7 @@
     "visitor_id": "VI29",
     "name_en": "Tomoe Sakamoto",
     "name_jp": "坂本朋恵",
-    "romaji": "Tomoe Sakamoto",
+    "romaji": "Sakamoto Tomoe",
     "title": "Assistant Party Whip",
     "stages": [
       "ST22"
@@ -1849,7 +1849,7 @@
     "visitor_id": "VI32",
     "name_en": "Yoshiko Tanabe",
     "name_jp": "田辺良子",
-    "romaji": "Yoshiko Tanabe",
+    "romaji": "Tanabe Yoshiko",
     "title": "Party Elder",
     "stages": [
       "ST22"
@@ -1883,7 +1883,7 @@
     "visitor_id": "VI33",
     "name_en": "Shiro Kannari",
     "name_jp": "金成四郎",
-    "romaji": "Shiro Kannari",
+    "romaji": "Kannari Shiro",
     "title": "Faction Elder",
     "stages": [
       "ST22"
@@ -1913,7 +1913,7 @@
     "visitor_id": "VI34",
     "name_en": "Gordon Hale-Takeda",
     "name_jp": "ゴードン・竹田ヘイル",
-    "romaji": "Gordon Hale-Takeda",
+    "romaji": "Gordon Takeda-Hale",
     "title": "Faction Fundraiser",
     "stages": [
       "ST22"
@@ -1947,7 +1947,7 @@
     "visitor_id": "VI35",
     "name_en": "Haruka Chiri",
     "name_jp": "知里ハルカ",
-    "romaji": "Haruka Chiri",
+    "romaji": "Chiri Haruka",
     "title": "Faction Strategist",
     "stages": [
       "ST22"
@@ -2041,7 +2041,7 @@
     "visitor_id": "VI38",
     "name_en": "Tetsuo Aoki",
     "name_jp": "青木哲夫",
-    "romaji": "Tetsuo Aoki",
+    "romaji": "Aoki Tetsuo",
     "title": "Former Ministerial Aide",
     "stages": [
       "ST22"
@@ -2109,7 +2109,7 @@
     "visitor_id": "VI40",
     "name_en": "Sachi Morikawa",
     "name_jp": "森川幸",
-    "romaji": "Sachi Morikawa",
+    "romaji": "Morikawa Sachi",
     "title": "Forest Ranger",
     "stages": [
       "ST101"
@@ -2143,7 +2143,7 @@
     "visitor_id": "VI41",
     "name_en": "Tomoya Harada",
     "name_jp": "原田智也",
-    "romaji": "Tomoya Harada",
+    "romaji": "Harada Tomoya",
     "title": "Village Doctor",
     "stages": [
       "ST102"
@@ -2177,7 +2177,7 @@
     "visitor_id": "VI42",
     "name_en": "Nao Kuramoto",
     "name_jp": "倉本菜央",
-    "romaji": "Nao Kuramoto",
+    "romaji": "Kuramoto Nao",
     "title": "Software Engineer",
     "stages": [
       "ST103"
@@ -2211,7 +2211,7 @@
     "visitor_id": "VI43",
     "name_en": "Eri Shiratori",
     "name_jp": "白鳥絵里",
-    "romaji": "Eri Shiratori",
+    "romaji": "Shiratori Eri",
     "title": "Regional Newsreader",
     "stages": [
       "ST104"
@@ -2245,7 +2245,7 @@
     "visitor_id": "VI44",
     "name_en": "Katsu Mizuhara",
     "name_jp": "水原勝",
-    "romaji": "Katsu Mizuhara",
+    "romaji": "Mizuhara Katsu",
     "title": "Campaign Treasurer",
     "stages": [
       "ST105"
@@ -2279,7 +2279,7 @@
     "visitor_id": "VI45",
     "name_en": "Ryo Tachibana",
     "name_jp": "橘亮",
-    "romaji": "Ryo Tachibana",
+    "romaji": "Tachibana Ryo",
     "title": "Factory Owner",
     "stages": [
       "ST106"
@@ -2313,7 +2313,7 @@
     "visitor_id": "VI46",
     "name_en": "Mika Hoshino",
     "name_jp": "星野美香",
-    "romaji": "Mika Hoshino",
+    "romaji": "Hoshino Mika",
     "title": "Greenhouse Grower",
     "stages": [
       "ST107"
@@ -2347,7 +2347,7 @@
     "visitor_id": "VI47",
     "name_en": "Daigo Nakaura",
     "name_jp": "中浦大悟",
-    "romaji": "Daigo Nakaura",
+    "romaji": "Nakaura Daigo",
     "title": "Boat Captain",
     "stages": [
       "ST108"
@@ -2377,7 +2377,7 @@
     "visitor_id": "VI48",
     "name_en": "Hideo Funakoshi",
     "name_jp": "船越秀夫",
-    "romaji": "Hideo Funakoshi",
+    "romaji": "Funakoshi Hideo",
     "title": "Shipyard Welder",
     "stages": [
       "ST109"
@@ -2411,7 +2411,7 @@
     "visitor_id": "VI49",
     "name_en": "Itsuki Sawamura",
     "name_jp": "沢村樹",
-    "romaji": "Itsuki Sawamura",
+    "romaji": "Sawamura Itsuki",
     "title": "Constitutional Scholar",
     "stages": [
       "ST110"
@@ -2445,7 +2445,7 @@
     "visitor_id": "VI50",
     "name_en": "Yuna Kitahara",
     "name_jp": "北原優奈",
-    "romaji": "Yuna Kitahara",
+    "romaji": "Kitahara Yuna",
     "title": "Customs Officer",
     "stages": [
       "ST111"
@@ -2479,7 +2479,7 @@
     "visitor_id": "VI51",
     "name_en": "Saya Shimabuku",
     "name_jp": "島袋紗綾",
-    "romaji": "Saaya Shimabuku",
+    "romaji": "Shimabuku Saaya",
     "title": "Islander Elder",
     "stages": [
       "ST112"
@@ -2513,7 +2513,7 @@
     "visitor_id": "VI52",
     "name_en": "Kenji Aizawa",
     "name_jp": "相沢健二",
-    "romaji": "Kenji Aizawa",
+    "romaji": "Aizawa Kenji",
     "title": "Export Trader",
     "stages": [
       "ST113"
@@ -2547,7 +2547,7 @@
     "visitor_id": "VI53",
     "name_en": "Haruka Nomura",
     "name_jp": "野村遥",
-    "romaji": "Haruka Nomura",
+    "romaji": "Nomura Haruka",
     "title": "Young Farmer",
     "stages": [
       "ST114"
@@ -2581,7 +2581,7 @@
     "visitor_id": "VI54",
     "name_en": "Satomi Ibuki",
     "name_jp": "伊吹里美",
-    "romaji": "Satomi Ibuki",
+    "romaji": "Ibuki Satomi",
     "title": "Research Lab Director",
     "stages": [
       "ST115"
@@ -2615,7 +2615,7 @@
     "visitor_id": "VI55",
     "name_en": "Aya Tsukishima",
     "name_jp": "月島彩",
-    "romaji": "Aya Tsukishima",
+    "romaji": "Tsukishima Aya",
     "title": "Factory Line Supervisor",
     "stages": [
       "ST116"
@@ -2649,7 +2649,7 @@
     "visitor_id": "VI56",
     "name_en": "Kota Hirayama",
     "name_jp": "平山洸太",
-    "romaji": "Kota Hirayama",
+    "romaji": "Hirayama Kota",
     "title": "New Father",
     "stages": [
       "ST117"
@@ -2679,7 +2679,7 @@
     "visitor_id": "VI57",
     "name_en": "Mitsuru Aoyagi",
     "name_jp": "青柳満",
-    "romaji": "Mitsuru Aoyagi",
+    "romaji": "Aoyagi Mitsuru",
     "title": "Station Master",
     "stages": [
       "ST118"
@@ -2713,7 +2713,7 @@
     "visitor_id": "VI58",
     "name_en": "Fumiko Daidoji",
     "name_jp": "大道寺文子",
-    "romaji": "Fumiko Daidoji",
+    "romaji": "Daidoji Fumiko",
     "title": "Village Clerk",
     "stages": [
       "ST119"
@@ -2747,7 +2747,7 @@
     "visitor_id": "VI59",
     "name_en": "Jun Ogasawara",
     "name_jp": "小笠原純",
-    "romaji": "Jun Ogasawara",
+    "romaji": "Ogasawara Jun",
     "title": "Party Branch Secretary",
     "stages": [
       "ST120"
@@ -2781,7 +2781,7 @@
     "visitor_id": "VI60",
     "name_en": "Sannyoaino Masanori",
     "name_jp": "正典サンニョアイノ",
-    "romaji": "Sannyoaino Masanori",
+    "romaji": "Masanori Sannyoaino",
     "title": "Sirur Council Envoy",
     "stages": [
       "ST121"
@@ -2815,7 +2815,7 @@
     "visitor_id": "VI61",
     "name_en": "Atanemat Masanori",
     "name_jp": "正典アタネマッ",
-    "romaji": "Atanemat Masanori",
+    "romaji": "Masanori Atanemat",
     "title": "Turnip Cooperative Advisor",
     "stages": [
       "ST145"
@@ -2849,7 +2849,7 @@
     "visitor_id": "VI62",
     "name_en": "Junko Watanabe",
     "name_jp": "渡辺純子",
-    "romaji": "Junko Watanabe",
+    "romaji": "Watanabe Junko",
     "title": "Coastal Care Chief",
     "stages": [
       "ST153"
@@ -2879,7 +2879,7 @@
     "visitor_id": "VI63",
     "name_en": "Kenji Masanori",
     "name_jp": "正典健二",
-    "romaji": "Kenji Masanori",
+    "romaji": "Masanori Kenji",
     "title": "Yezo Newscasters Liaison",
     "stages": [
       "ST170"
@@ -2913,7 +2913,7 @@
     "visitor_id": "VI64",
     "name_en": "Shōichi Satō",
     "name_jp": "佐藤正一",
-    "romaji": "Shōichi Satō",
+    "romaji": "Satō Shōichi",
     "title": "Sutra Refuge Spokesman",
     "stages": [
       "ST176"
@@ -2947,7 +2947,7 @@
     "visitor_id": "VI65",
     "name_en": "Tadashi Kunimoto",
     "name_jp": "国本正",
-    "romaji": "Tadashi Kunimoto",
+    "romaji": "Kunimoto Tadashi",
     "title": "Parliamentary Liaison",
     "stages": [
       "ST181"
@@ -2981,7 +2981,7 @@
     "visitor_id": "VI66",
     "name_en": "Tadayoshi Muto",
     "name_jp": "武藤忠義",
-    "romaji": "Tadayoshi Mutō",
+    "romaji": "Mutō Tadayoshi",
     "title": "Veterans' Association Representative",
     "stages": [
       "ST193"
@@ -3015,7 +3015,7 @@
     "visitor_id": "VI67",
     "name_en": "Riichi Fukuda",
     "name_jp": "福田利一",
-    "romaji": "Riichi Fukuda",
+    "romaji": "Fukuda Riichi",
     "title": "Kita Corporate Group Lobbyist",
     "stages": [
       "ST213"
@@ -3049,7 +3049,7 @@
     "visitor_id": "VI68",
     "name_en": "Ushio Hamano",
     "name_jp": "浜野潮",
-    "romaji": "Ushio Hamano",
+    "romaji": "Hamano Ushio",
     "title": "Tsugaru Strait Fisheries Lobbyist",
     "stages": [
       "ST227"
@@ -3083,7 +3083,7 @@
     "visitor_id": "VI69",
     "name_en": "Tsutomu Chikaraishi",
     "name_jp": "力石勤",
-    "romaji": "Tsutomu Chikaraishi",
+    "romaji": "Chikaraishi Tsutomu",
     "title": "Cross Strait Labor Union Lobbyist",
     "stages": [
       "ST243"
@@ -3117,7 +3117,7 @@
     "visitor_id": "VI70",
     "name_en": "Den’ichi Moriyama",
     "name_jp": "守山伝一",
-    "romaji": "Den’ichi Moriyama",
+    "romaji": "Moriyama Den’ichi",
     "title": "Our Traditional Society Spokesman",
     "stages": [
       "ST253"
@@ -3151,7 +3151,7 @@
     "visitor_id": "VI71",
     "name_en": "Minoru Minoda",
     "name_jp": "実田稔",
-    "romaji": "Minoru Minoda",
+    "romaji": "Minoda Minoru",
     "title": "Ringo and Rice United Lobbyist",
     "stages": [
       "ST07",
@@ -3221,7 +3221,7 @@
     "visitor_id": "VI72",
     "name_en": "Shiro Wakaba",
     "name_jp": "若葉志郎",
-    "romaji": "Shirō Wakaba",
+    "romaji": "Wakaba Shirō",
     "title": "Yezo Colleges Student Board Member",
     "stages": [
       "ST07",
@@ -3291,7 +3291,7 @@
     "visitor_id": "VI73",
     "name_en": "Kizuna Ienaga",
     "name_jp": "家永絆",
-    "romaji": "Kizuna Ienaga",
+    "romaji": "Ienaga Kizuna",
     "title": "Western Winds Family Club Member",
     "stages": [
       "ST07",
@@ -3361,7 +3361,7 @@
     "visitor_id": "VI74",
     "name_en": "Takumi Ezono",
     "name_jp": "蝦夷野匠",
-    "romaji": "Takumi Ezono",
+    "romaji": "Ezono Takumi",
     "title": "Yezo Artisans Guild Publicist",
     "stages": [
       "ST07",
@@ -3431,7 +3431,7 @@
     "visitor_id": "VI75",
     "name_en": "Kohei Kunimitsu",
     "name_jp": "国光公平",
-    "romaji": "Kōhei Kunimitsu",
+    "romaji": "Kunimitsu Kōhei",
     "title": "National Assembly Associates Staffer",
     "stages": [
       "ST07",
@@ -3501,7 +3501,7 @@
     "visitor_id": "VI76",
     "name_en": "Megumi Fukui",
     "name_jp": "福井恵",
-    "romaji": "Megumi Fukui",
+    "romaji": "Fukui Megumi",
     "title": "Yezo Vermillion Messenger",
     "stages": [
       "ST07",
@@ -3571,7 +3571,7 @@
     "visitor_id": "VI77",
     "name_en": "Kiyoshi Torii",
     "name_jp": "鳥居清",
-    "romaji": "Kiyoshi Torii",
+    "romaji": "Torii Kiyoshi",
     "title": "Cradle to Care Coalition Advocate",
     "stages": [
       "ST07",
@@ -3641,7 +3641,7 @@
     "visitor_id": "VI78",
     "name_en": "Yui Machida",
     "name_jp": "町田結",
-    "romaji": "Yui Machida",
+    "romaji": "Machida Yui",
     "title": "Shitamachi Alliance Advocate",
     "stages": [
       "ST07",
@@ -3711,7 +3711,7 @@
     "visitor_id": "VI79",
     "name_en": "Rera Saru",
     "name_jp": "沙流レラ",
-    "romaji": "Rera Saru",
+    "romaji": "Saru Rera",
     "title": "First Language Board Member",
     "stages": [
       "ST07",
@@ -3781,7 +3781,7 @@
     "visitor_id": "VI80",
     "name_en": "Koichi Satomi",
     "name_jp": "里見興一",
-    "romaji": "Kōichi Satomi",
+    "romaji": "Satomi Kōichi",
     "title": "Inaka Heritage Group Advocate",
     "stages": [
       "ST07",
@@ -3851,7 +3851,7 @@
     "visitor_id": "VI81",
     "name_en": "Takashi Hamada",
     "name_jp": "浜田孝",
-    "romaji": "Takashi Hamada",
+    "romaji": "Hamada Takashi",
     "title": "Yezo Festivals Committee Member",
     "stages": [
       "ST264",
@@ -3885,7 +3885,7 @@
     "visitor_id": "VI82",
     "name_en": "Michiko Sasaki",
     "name_jp": "佐々木美智子",
-    "romaji": "Michiko Sasaki",
+    "romaji": "Sasaki Michiko",
     "title": "Shrine Caretaker",
     "stages": [
       "ST264",
@@ -3919,7 +3919,7 @@
     "visitor_id": "VI83",
     "name_en": "Daisuke Kondo",
     "name_jp": "近藤大輔",
-    "romaji": "Daisuke Kondo",
+    "romaji": "Kondo Daisuke",
     "title": "Town Office Clerk",
     "stages": [
       "ST264",
@@ -3953,7 +3953,7 @@
     "visitor_id": "VI84",
     "name_en": "Ichiro Watanabe",
     "name_jp": "渡辺一郎",
-    "romaji": "Ichiro Watanabe",
+    "romaji": "Watanabe Ichiro",
     "title": "Mountain Village Headman",
     "stages": [
       "ST264",
@@ -3987,7 +3987,7 @@
     "visitor_id": "VI85",
     "name_en": "Yoshie Narita",
     "name_jp": "成田良江",
-    "romaji": "Yoshie Narita",
+    "romaji": "Narita Yoshie",
     "title": "Apple Orchard Farmer",
     "stages": [
       "ST264",
@@ -4017,7 +4017,7 @@
     "visitor_id": "VI86",
     "name_en": "Kazuo Abe",
     "name_jp": "阿部和夫",
-    "romaji": "Kazuo Abe",
+    "romaji": "Abe Kazuo",
     "title": "Hunting Club Member",
     "stages": [
       "ST264",
@@ -4051,7 +4051,7 @@
     "visitor_id": "VI87",
     "name_en": "Akemi Fujiwara",
     "name_jp": "藤原明美",
-    "romaji": "Akemi Fujiwara",
+    "romaji": "Fujiwara Akemi",
     "title": "Onsen Town Ryokan Owner",
     "stages": [
       "ST264",
@@ -4085,7 +4085,7 @@
     "visitor_id": "VI88",
     "name_en": "Hiroshi Kimura",
     "name_jp": "木村博",
-    "romaji": "Hiroshi Kimura",
+    "romaji": "Kimura Hiroshi",
     "title": "Ski Resort Manager",
     "stages": [
       "ST264",
@@ -4119,7 +4119,7 @@
     "visitor_id": "VI89",
     "name_en": "Rina Kurosawa",
     "name_jp": "黒沢里奈",
-    "romaji": "Rina Kurosawa",
+    "romaji": "Kurosawa Rina",
     "title": "Mountain Guide and Hut Keeper",
     "stages": [
       "ST264",
@@ -4153,7 +4153,7 @@
     "visitor_id": "VI90",
     "name_en": "Noboru Ishikawa",
     "name_jp": "石川昇",
-    "romaji": "Noboru Ishikawa",
+    "romaji": "Ishikawa Noboru",
     "title": "Scenic Park Ranger",
     "stages": [
       "ST264",
@@ -4187,7 +4187,7 @@
     "visitor_id": "VI91",
     "name_en": "Fumiko Sato",
     "name_jp": "佐藤文子",
-    "romaji": "Fumiko Sato",
+    "romaji": "Sato Fumiko",
     "title": "Fisheries Cooperative Stallholder",
     "stages": [
       "ST264",
@@ -4221,7 +4221,7 @@
     "visitor_id": "VI92",
     "name_en": "Tetsuya Ota",
     "name_jp": "太田哲也",
-    "romaji": "Tetsuya Ota",
+    "romaji": "Ota Tetsuya",
     "title": "Snow Removal Contractor",
     "stages": [
       "ST264",
@@ -4255,7 +4255,7 @@
     "visitor_id": "VI93",
     "name_en": "Haruko Mori",
     "name_jp": "森春子",
-    "romaji": "Haruko Mori",
+    "romaji": "Mori Haruko",
     "title": "Retired Schoolteacher",
     "stages": [
       "ST264",
@@ -4289,7 +4289,7 @@
     "visitor_id": "VI94",
     "name_en": "Yuto Matsuda",
     "name_jp": "松田裕斗",
-    "romaji": "Yuto Matsuda",
+    "romaji": "Matsuda Yuto",
     "title": "Returnee Remote Worker",
     "stages": [
       "ST264",
@@ -4323,7 +4323,7 @@
     "visitor_id": "VI95",
     "name_en": "Masaru Takeda",
     "name_jp": "武田勝",
-    "romaji": "Masaru Takeda",
+    "romaji": "Takeda Masaru",
     "title": "Rice Farmer",
     "stages": [
       "ST265"
@@ -4349,7 +4349,7 @@
     "visitor_id": "VI96",
     "name_en": "Chiyo Hayashi",
     "name_jp": "林千代",
-    "romaji": "Chiyo Hayashi",
+    "romaji": "Hayashi Chiyo",
     "title": "Potato Grower",
     "stages": [
       "ST265"
@@ -4379,7 +4379,7 @@
     "visitor_id": "VI97",
     "name_en": "Genji Endo",
     "name_jp": "遠藤源治",
-    "romaji": "Genji Endo",
+    "romaji": "Endo Genji",
     "title": "Sake Brewer",
     "stages": [
       "ST265"
@@ -4409,7 +4409,7 @@
     "visitor_id": "VI98",
     "name_en": "Shinobu Kikuchi",
     "name_jp": "菊地忍",
-    "romaji": "Shinobu Kikuchi",
+    "romaji": "Kikuchi Shinobu",
     "title": "Salmon Fisher",
     "stages": [
       "ST265"
@@ -4435,7 +4435,7 @@
     "visitor_id": "VI99",
     "name_en": "Emi Yoshida",
     "name_jp": "吉田恵美",
-    "romaji": "Emi Yoshida",
+    "romaji": "Yoshida Emi",
     "title": "School Lunch Dietitian",
     "stages": [
       "ST265"
@@ -4465,7 +4465,7 @@
     "visitor_id": "VI100",
     "name_en": "Kenta Aoki",
     "name_jp": "青木健太",
-    "romaji": "Kenta Aoki",
+    "romaji": "Aoki Kenta",
     "title": "Scarecrow Festival Organizer",
     "stages": [
       "ST265"
@@ -4495,7 +4495,7 @@
     "visitor_id": "VI101",
     "name_en": "Sachiko Nomura",
     "name_jp": "野村幸子",
-    "romaji": "Sachiko Nomura",
+    "romaji": "Nomura Sachiko",
     "title": "Farmers' Market Manager",
     "stages": [
       "ST265"
@@ -4525,7 +4525,7 @@
     "visitor_id": "VI102",
     "name_en": "Tomekichi Sakai",
     "name_jp": "酒井留吉",
-    "romaji": "Tomekichi Sakai",
+    "romaji": "Sakai Tomekichi",
     "title": "Eighty-Four-Year-Old Farmer",
     "stages": [
       "ST265"
@@ -4555,7 +4555,7 @@
     "visitor_id": "VI103",
     "name_en": "Ryo Hasegawa",
     "name_jp": "長谷川亮",
-    "romaji": "Ryo Hasegawa",
+    "romaji": "Hasegawa Ryo",
     "title": "Ice Sculptor",
     "stages": [
       "ST266"
@@ -4581,7 +4581,7 @@
     "visitor_id": "VI104",
     "name_en": "Misao Ogawa",
     "name_jp": "小川操",
-    "romaji": "Misao Ogawa",
+    "romaji": "Ogawa Misao",
     "title": "Snow Festival Treasurer",
     "stages": [
       "ST266"
@@ -4611,7 +4611,7 @@
     "visitor_id": "VI105",
     "name_en": "Noriko Taniguchi",
     "name_jp": "谷口紀子",
-    "romaji": "Noriko Taniguchi",
+    "romaji": "Taniguchi Noriko",
     "title": "Village Nurse",
     "stages": [
       "ST266"
@@ -4641,7 +4641,7 @@
     "visitor_id": "VI106",
     "name_en": "Satoru Imai",
     "name_jp": "今井悟",
-    "romaji": "Satoru Imai",
+    "romaji": "Imai Satoru",
     "title": "Ice Fishing Guide",
     "stages": [
       "ST266"
@@ -4671,7 +4671,7 @@
     "visitor_id": "VI107",
     "name_en": "Kunio Fukuda",
     "name_jp": "福田邦夫",
-    "romaji": "Kunio Fukuda",
+    "romaji": "Fukuda Kunio",
     "title": "Rural Bus Driver",
     "stages": [
       "ST266"
@@ -4701,7 +4701,7 @@
     "visitor_id": "VI108",
     "name_en": "Mai Nishimura",
     "name_jp": "西村舞",
-    "romaji": "Mai Nishimura",
+    "romaji": "Nishimura Mai",
     "title": "Ski School Instructor",
     "stages": [
       "ST266"
@@ -4731,7 +4731,7 @@
     "visitor_id": "VI109",
     "name_en": "Isamu Kato",
     "name_jp": "加藤勇",
-    "romaji": "Isamu Kato",
+    "romaji": "Kato Isamu",
     "title": "Hotel Heating Manager",
     "stages": [
       "ST266"
@@ -4761,7 +4761,7 @@
     "visitor_id": "VI110",
     "name_en": "Reiko Shimizu",
     "name_jp": "清水玲子",
-    "romaji": "Reiko Shimizu",
+    "romaji": "Shimizu Reiko",
     "title": "Drift-Ice Tour Operator",
     "stages": [
       "ST266"
@@ -4791,7 +4791,7 @@
     "visitor_id": "VI111",
     "name_en": "Haruo Kimura",
     "name_jp": "木村春男",
-    "romaji": "Haruo Kimura",
+    "romaji": "Kimura Haruo",
     "title": "Bakery Owner",
     "stages": [
       "ST267",
@@ -4823,7 +4823,7 @@
     "visitor_id": "VI112",
     "name_en": "Emi Sasaki",
     "name_jp": "佐々木恵美",
-    "romaji": "Emi Sasaki",
+    "romaji": "Sasaki Emi",
     "title": "Commuter Waiting for the Bus",
     "stages": [
       "ST267",
@@ -4855,7 +4855,7 @@
     "visitor_id": "VI113",
     "name_en": "Ryo Takeda",
     "name_jp": "武田亮",
-    "romaji": "Ryo Takeda",
+    "romaji": "Takeda Ryo",
     "title": "Convenience Store Clerk",
     "stages": [
       "ST267",
@@ -4887,7 +4887,7 @@
     "visitor_id": "VI114",
     "name_en": "Sachiko Ono",
     "name_jp": "小野幸子",
-    "romaji": "Sachiko Ono",
+    "romaji": "Ono Sachiko",
     "title": "Retired Schoolteacher",
     "stages": [
       "ST267",
@@ -4919,7 +4919,7 @@
     "visitor_id": "VI115",
     "name_en": "Daichi Mori",
     "name_jp": "森大地",
-    "romaji": "Daichi Mori",
+    "romaji": "Mori Daichi",
     "title": "Delivery Driver",
     "stages": [
       "ST267",
@@ -4951,7 +4951,7 @@
     "visitor_id": "VI116",
     "name_en": "Mayumi Hayashi",
     "name_jp": "林真由美",
-    "romaji": "Mayumi Hayashi",
+    "romaji": "Hayashi Mayumi",
     "title": "Fishmonger",
     "stages": [
       "ST267",
@@ -4983,7 +4983,7 @@
     "visitor_id": "VI117",
     "name_en": "Kaede Okuda",
     "name_jp": "奥田楓佳",
-    "romaji": "Kaede Okuda",
+    "romaji": "Okuda Kaede",
     "title": "Student Walking Home",
     "stages": [
       "ST267",
@@ -5015,7 +5015,7 @@
     "visitor_id": "VI118",
     "name_en": "Fumiko Inoue",
     "name_jp": "井上文子",
-    "romaji": "Fumiko Inoue",
+    "romaji": "Inoue Fumiko",
     "title": "Florist",
     "stages": [
       "ST267",
@@ -5047,7 +5047,7 @@
     "visitor_id": "VI119",
     "name_en": "Takuya Fujita",
     "name_jp": "藤田拓也",
-    "romaji": "Takuya Fujita",
+    "romaji": "Fujita Takuya",
     "title": "Taxi Driver",
     "stages": [
       "ST267",
@@ -5079,7 +5079,7 @@
     "visitor_id": "VI120",
     "name_en": "Yoshie Nakajima",
     "name_jp": "中島良枝",
-    "romaji": "Yoshie Nakajima",
+    "romaji": "Nakajima Yoshie",
     "title": "Grandmother with a Shopping Cart",
     "stages": [
       "ST267",
@@ -5111,7 +5111,7 @@
     "visitor_id": "VI121",
     "name_en": "Shinji Ishikawa",
     "name_jp": "石川慎二",
-    "romaji": "Shinji Ishikawa",
+    "romaji": "Ishikawa Shinji",
     "title": "Barber",
     "stages": [
       "ST267",
@@ -5143,7 +5143,7 @@
     "visitor_id": "VI122",
     "name_en": "Reiko Tanabe",
     "name_jp": "田辺玲子",
-    "romaji": "Reiko Tanabe",
+    "romaji": "Tanabe Reiko",
     "title": "Pharmacist",
     "stages": [
       "ST267",
@@ -5239,7 +5239,7 @@
     "visitor_id": "VI125",
     "name_en": "Kaori Matsuda",
     "name_jp": "松田香織",
-    "romaji": "Kaori Matsuda",
+    "romaji": "Matsuda Kaori",
     "title": "Night-Shift Nurse",
     "stages": [
       "ST268",
@@ -5271,7 +5271,7 @@
     "visitor_id": "VI126",
     "name_en": "Tetsuo Nishida",
     "name_jp": "西田哲夫",
-    "romaji": "Tetsuo Nishida",
+    "romaji": "Nishida Tetsuo",
     "title": "Retired Fisherman with a Bad Back",
     "stages": [
       "ST268",
@@ -5303,7 +5303,7 @@
     "visitor_id": "VI127",
     "name_en": "Yuko Sakamoto",
     "name_jp": "坂本裕子",
-    "romaji": "Yuko Sakamoto",
+    "romaji": "Sakamoto Yuko",
     "title": "Mother with a Feverish Toddler",
     "stages": [
       "ST268",
@@ -5335,7 +5335,7 @@
     "visitor_id": "VI128",
     "name_en": "Hiroshi Ueda",
     "name_jp": "上田浩",
-    "romaji": "Hiroshi Ueda",
+    "romaji": "Ueda Hiroshi",
     "title": "Clinic Director",
     "stages": [
       "ST268",
@@ -5367,7 +5367,7 @@
     "visitor_id": "VI129",
     "name_en": "Natsuki Hirano",
     "name_jp": "平野夏樹",
-    "romaji": "Natsuki Hirano",
+    "romaji": "Hirano Natsuki",
     "title": "Home-Care Worker",
     "stages": [
       "ST268",
@@ -5399,7 +5399,7 @@
     "visitor_id": "VI130",
     "name_en": "Genji Okada",
     "name_jp": "岡田源二",
-    "romaji": "Genji Okada",
+    "romaji": "Okada Genji",
     "title": "Farm Cooperative Member, Knee Pain",
     "stages": [
       "ST268",
@@ -5431,7 +5431,7 @@
     "visitor_id": "VI131",
     "name_en": "Ayako Kudo",
     "name_jp": "工藤綾子",
-    "romaji": "Ayako Kudo",
+    "romaji": "Kudo Ayako",
     "title": "Social Worker",
     "stages": [
       "ST268",
@@ -5463,7 +5463,7 @@
     "visitor_id": "VI132",
     "name_en": "Katsumi Shimizu",
     "name_jp": "清水勝美",
-    "romaji": "Katsumi Shimizu",
+    "romaji": "Shimizu Katsumi",
     "title": "Ambulance Driver",
     "stages": [
       "ST268",
@@ -5495,7 +5495,7 @@
     "visitor_id": "VI133",
     "name_en": "Megumi Ishii",
     "name_jp": "石井恵",
-    "romaji": "Megumi Ishii",
+    "romaji": "Ishii Megumi",
     "title": "Dentist",
     "stages": [
       "ST268",
@@ -5527,7 +5527,7 @@
     "visitor_id": "VI134",
     "name_en": "Taro Yoshida",
     "name_jp": "吉田太郎",
-    "romaji": "Taro Yoshida",
+    "romaji": "Yoshida Taro",
     "title": "Hospital Cleaner",
     "stages": [
       "ST268",
@@ -5559,7 +5559,7 @@
     "visitor_id": "VI135",
     "name_en": "Satomi Morita",
     "name_jp": "森田里美",
-    "romaji": "Satomi Morita",
+    "romaji": "Morita Satomi",
     "title": "Pregnant Woman at the Check-up",
     "stages": [
       "ST268",
@@ -5591,7 +5591,7 @@
     "visitor_id": "VI136",
     "name_en": "Isamu Hasegawa",
     "name_jp": "長谷川勇",
-    "romaji": "Isamu Hasegawa",
+    "romaji": "Hasegawa Isamu",
     "title": "Retired Teacher in a Wheelchair",
     "stages": [
       "ST268",
@@ -5623,7 +5623,7 @@
     "visitor_id": "VI137",
     "name_en": "Noriko Maeda",
     "name_jp": "前田典子",
-    "romaji": "Noriko Maeda",
+    "romaji": "Maeda Noriko",
     "title": "Pharmacy Assistant",
     "stages": [
       "ST268",
@@ -5655,7 +5655,7 @@
     "visitor_id": "VI138",
     "name_en": "Ichiro Kawai",
     "name_jp": "河合一郎",
-    "romaji": "Ichiro Kawai",
+    "romaji": "Kawai Ichiro",
     "title": "Elderly Man Waiting for a Blood Test",
     "stages": [
       "ST268",
@@ -5687,7 +5687,7 @@
     "visitor_id": "VI139",
     "name_en": "Akemi Suzuki",
     "name_jp": "鈴木明美",
-    "romaji": "Akemi Suzuki",
+    "romaji": "Suzuki Akemi",
     "title": "Elementary Teacher",
     "stages": [
       "ST269",
@@ -5719,7 +5719,7 @@
     "visitor_id": "VI140",
     "name_en": "Masao Taniguchi",
     "name_jp": "谷口正夫",
-    "romaji": "Masao Taniguchi",
+    "romaji": "Taniguchi Masao",
     "title": "Principal",
     "stages": [
       "ST269",
@@ -5751,7 +5751,7 @@
     "visitor_id": "VI141",
     "name_en": "Chihiro Endo",
     "name_jp": "遠藤千尋",
-    "romaji": "Chihiro Endo",
+    "romaji": "Endo Chihiro",
     "title": "Parent of Three",
     "stages": [
       "ST269",
@@ -5783,7 +5783,7 @@
     "visitor_id": "VI142",
     "name_en": "Ryuji Sugiyama",
     "name_jp": "杉山龍二",
-    "romaji": "Ryuji Sugiyama",
+    "romaji": "Sugiyama Ryuji",
     "title": "Cram School Tutor",
     "stages": [
       "ST269",
@@ -5815,7 +5815,7 @@
     "visitor_id": "VI143",
     "name_en": "Mika Kobayashi",
     "name_jp": "小林美香",
-    "romaji": "Mika Kobayashi",
+    "romaji": "Kobayashi Mika",
     "title": "School Nurse",
     "stages": [
       "ST269",
@@ -5847,7 +5847,7 @@
     "visitor_id": "VI144",
     "name_en": "Taiga Ogawa",
     "name_jp": "小川大雅",
-    "romaji": "Taiga Ogawa",
+    "romaji": "Ogawa Taiga",
     "title": "High School Student Council President",
     "stages": [
       "ST269",
@@ -5879,7 +5879,7 @@
     "visitor_id": "VI145",
     "name_en": "Hanae Hirata",
     "name_jp": "平田花恵",
-    "romaji": "Hanae Hirata",
+    "romaji": "Hirata Hanae",
     "title": "PTA Chair",
     "stages": [
       "ST269",
@@ -5911,7 +5911,7 @@
     "visitor_id": "VI146",
     "name_en": "Kazuo Hayakawa",
     "name_jp": "早川和夫",
-    "romaji": "Kazuo Hayakawa",
+    "romaji": "Hayakawa Kazuo",
     "title": "Retired Principal",
     "stages": [
       "ST269",
@@ -5943,7 +5943,7 @@
     "visitor_id": "VI147",
     "name_en": "Sayaka Matsumoto",
     "name_jp": "松本さやか",
-    "romaji": "Sayaka Matsumoto",
+    "romaji": "Matsumoto Sayaka",
     "title": "Young Teacher on Contract",
     "stages": [
       "ST269",
@@ -5975,7 +5975,7 @@
     "visitor_id": "VI148",
     "name_en": "Eiji Nakamura",
     "name_jp": "中村英二",
-    "romaji": "Eiji Nakamura",
+    "romaji": "Nakamura Eiji",
     "title": "School Bus Driver",
     "stages": [
       "ST269",
@@ -6007,7 +6007,7 @@
     "visitor_id": "VI149",
     "name_en": "Yoko Takeuchi",
     "name_jp": "竹内洋子",
-    "romaji": "Yoko Takeuchi",
+    "romaji": "Takeuchi Yoko",
     "title": "Librarian",
     "stages": [
       "ST269",
@@ -6039,7 +6039,7 @@
     "visitor_id": "VI150",
     "name_en": "Satoshi Yamamoto",
     "name_jp": "山本聡",
-    "romaji": "Satoshi Yamamoto",
+    "romaji": "Yamamoto Satoshi",
     "title": "Special Needs Teacher",
     "stages": [
       "ST269",
@@ -6071,7 +6071,7 @@
     "visitor_id": "VI151",
     "name_en": "Rina Fukuda",
     "name_jp": "福田莉奈",
-    "romaji": "Rina Fukuda",
+    "romaji": "Fukuda Rina",
     "title": "Board-of-Education Member",
     "stages": [
       "ST269",
@@ -6103,7 +6103,7 @@
     "visitor_id": "VI152",
     "name_en": "Misaki Hori",
     "name_jp": "堀美咲",
-    "romaji": "Misaki Hori",
+    "romaji": "Hori Misaki",
     "title": "Kindergarten Teacher",
     "stages": [
       "ST269",
@@ -6135,7 +6135,7 @@
     "visitor_id": "VI153",
     "name_en": "Shigeru Ito",
     "name_jp": "伊藤茂",
-    "romaji": "Shigeru Ito",
+    "romaji": "Ito Shigeru",
     "title": "Potato Grower",
     "stages": [
       "ST270",
@@ -6167,7 +6167,7 @@
     "visitor_id": "VI154",
     "name_en": "Kimiko Hasegawa",
     "name_jp": "長谷川君子",
-    "romaji": "Kimiko Hasegawa",
+    "romaji": "Hasegawa Kimiko",
     "title": "Dairy Farmer",
     "stages": [
       "ST270",
@@ -6199,7 +6199,7 @@
     "visitor_id": "VI155",
     "name_en": "Tadashi Kato",
     "name_jp": "加藤正",
-    "romaji": "Tadashi Kato",
+    "romaji": "Kato Tadashi",
     "title": "Scallop Fisher",
     "stages": [
       "ST270",
@@ -6231,7 +6231,7 @@
     "visitor_id": "VI156",
     "name_en": "Hiromi Sakurai",
     "name_jp": "桜井裕美",
-    "romaji": "Hiromi Sakurai",
+    "romaji": "Sakurai Hiromi",
     "title": "Market Stall Vendor (Pickles)",
     "stages": [
       "ST270",
@@ -6263,7 +6263,7 @@
     "visitor_id": "VI157",
     "name_en": "Mamoru Tsuchiya",
     "name_jp": "土屋守",
-    "romaji": "Mamoru Tsuchiya",
+    "romaji": "Tsuchiya Mamoru",
     "title": "Apple Orchardist",
     "stages": [
       "ST270",
@@ -6295,7 +6295,7 @@
     "visitor_id": "VI158",
     "name_en": "Etsuko Oshima",
     "name_jp": "大島悦子",
-    "romaji": "Etsuko Oshima",
+    "romaji": "Oshima Etsuko",
     "title": "Co-op Clerk",
     "stages": [
       "ST270",
@@ -6327,7 +6327,7 @@
     "visitor_id": "VI159",
     "name_en": "Kenzo Ikeda",
     "name_jp": "池田健三",
-    "romaji": "Kenzo Ikeda",
+    "romaji": "Ikeda Kenzo",
     "title": "Rice Farmer",
     "stages": [
       "ST270",
@@ -6359,7 +6359,7 @@
     "visitor_id": "VI160",
     "name_en": "Yumiko Hoshino",
     "name_jp": "星野由美子",
-    "romaji": "Yumiko Hoshino",
+    "romaji": "Hoshino Yumiko",
     "title": "Seaweed Producer",
     "stages": [
       "ST270",
@@ -6391,7 +6391,7 @@
     "visitor_id": "VI161",
     "name_en": "Goro Hamamoto",
     "name_jp": "浜本吾郎",
-    "romaji": "Goro Hamamoto",
+    "romaji": "Hamamoto Goro",
     "title": "Sheep Farmer",
     "stages": [
       "ST270",
@@ -6423,7 +6423,7 @@
     "visitor_id": "VI162",
     "name_en": "Chieko Wakabayashi",
     "name_jp": "若林千恵子",
-    "romaji": "Chieko Wakabayashi",
+    "romaji": "Wakabayashi Chieko",
     "title": "Direct-Sales Roadside Stand",
     "stages": [
       "ST270",
@@ -6455,7 +6455,7 @@
     "visitor_id": "VI163",
     "name_en": "Haruki Nagano",
     "name_jp": "長野春樹",
-    "romaji": "Haruki Nagano",
+    "romaji": "Nagano Haruki",
     "title": "Young Farmer, New Arrival",
     "stages": [
       "ST270",
@@ -6487,7 +6487,7 @@
     "visitor_id": "VI164",
     "name_en": "Setsuko Omura",
     "name_jp": "大村節子",
-    "romaji": "Setsuko Omura",
+    "romaji": "Omura Setsuko",
     "title": "Cheese Maker",
     "stages": [
       "ST270",
@@ -6519,7 +6519,7 @@
     "visitor_id": "VI165",
     "name_en": "Toshio Kuroda",
     "name_jp": "黒田敏夫",
-    "romaji": "Toshio Kuroda",
+    "romaji": "Kuroda Toshio",
     "title": "Wholesale Market Buyer",
     "stages": [
       "ST270",
@@ -6551,7 +6551,7 @@
     "visitor_id": "VI166",
     "name_en": "Yasuo Noda",
     "name_jp": "野田安雄",
-    "romaji": "Yasuo Noda",
+    "romaji": "Noda Yasuo",
     "title": "Sake Brewer",
     "stages": [
       "ST270",
@@ -6583,7 +6583,7 @@
     "visitor_id": "VI167",
     "name_en": "Masashi Mumotsu",
     "name_jp": "無物雅史",
-    "romaji": "Masashi Mumotsu",
+    "romaji": "Mumotsu Masashi",
     "title": "Volcanologist",
     "stages": [
       "ST07",
@@ -6670,7 +6670,7 @@
     "visitor_id": "VI169",
     "name_en": "Kakata Jishinka",
     "name_jp": "侍臣家 過形",
-    "romaji": "Kakata Jishinka",
+    "romaji": "Jishinka Kakata",
     "title": "Retired",
     "stages": [
       "ST07",
@@ -6712,7 +6712,7 @@
     "visitor_id": "VI170",
     "name_en": "Chizuru Nagai",
     "name_jp": "長井千鶴",
-    "romaji": "Chizuru Nagai",
+    "romaji": "Nagai Chizuru",
     "title": "Home Care Agency Coordinator",
     "stages": [
       "ST268",
@@ -6744,7 +6744,7 @@
     "visitor_id": "VI171",
     "name_en": "Mio Sugita",
     "name_jp": "杉田美緒",
-    "romaji": "Mio Sugita",
+    "romaji": "Sugita Mio",
     "title": "Senior Meal Delivery Worker",
     "stages": [
       "ST268",
@@ -6776,7 +6776,7 @@
     "visitor_id": "VI172",
     "name_en": "Nanami Arai",
     "name_jp": "新井七海",
-    "romaji": "Nanami Arai",
+    "romaji": "Arai Nanami",
     "title": "Visiting Nurse",
     "stages": [
       "ST268",
@@ -6808,7 +6808,7 @@
     "visitor_id": "VI173",
     "name_en": "Reina Mochizuki",
     "name_jp": "望月玲奈",
-    "romaji": "Reina Mochizuki",
+    "romaji": "Mochizuki Reina",
     "title": "Courier Rider",
     "stages": [
       "ST268",
@@ -6840,7 +6840,7 @@
     "visitor_id": "VI174",
     "name_en": "Harue Kobayashi",
     "name_jp": "小林春江",
-    "romaji": "Harue Kobayashi",
+    "romaji": "Kobayashi Harue",
     "title": "Farm Creamery Owner",
     "stages": [
       "ST270",
@@ -6872,7 +6872,7 @@
     "visitor_id": "VI175",
     "name_en": "Isamu Takaoka",
     "name_jp": "高岡勇",
-    "romaji": "Isamu Takaoka",
+    "romaji": "Takaoka Isamu",
     "title": "Deputy Party Whip",
     "stages": [
       "ST22"
@@ -6906,7 +6906,7 @@
     "visitor_id": "VI176",
     "name_en": "Nobuko Ezaki",
     "name_jp": "江崎信子",
-    "romaji": "Nobuko Ezaki",
+    "romaji": "Ezaki Nobuko",
     "title": "Chief Party Whip",
     "stages": [
       "ST22"
@@ -6935,5 +6935,203 @@
       }
     ],
     "location": "Capitol"
+  },
+  {
+    "visitor_id": "VI177",
+    "name_en": "Yui Sato",
+    "name_jp": "佐藤結衣",
+    "romaji": "Satō Yui",
+    "title": "Deputy Director, Nishiya Shōtengai Improvement Club",
+    "stages": null,
+    "reward": null,
+    "penalty": null,
+    "location": "Capitol"
+  },
+  {
+    "visitor_id": "VI178",
+    "name_en": "Larry Gyokuō",
+    "name_jp": "玉王ラリー",
+    "romaji": "Gyokuō Rarī",
+    "title": "Deputy Director, Kitasanken Basketball League",
+    "stages": null,
+    "reward": null,
+    "penalty": null,
+    "location": "Capitol"
+  },
+  {
+    "visitor_id": "VI179",
+    "name_en": "Masaru Ogata",
+    "name_jp": "緒方勝",
+    "romaji": "Ogata Masaru",
+    "title": "Executive, Shiribeshi Trucking K.K.",
+    "stages": null,
+    "reward": null,
+    "penalty": null,
+    "location": "Capitol"
+  },
+  {
+    "visitor_id": "VI180",
+    "name_en": "Takahashi Hana",
+    "name_jp": "高橋花",
+    "romaji": "Takahashi Hana",
+    "title": "Retiree",
+    "stages": null,
+    "reward": null,
+    "penalty": null,
+    "location": "Capitol"
+  },
+  {
+    "visitor_id": "VI181",
+    "name_en": "Aoife Ó Maoilriain",
+    "name_jp": "イーファ・オ・マイルリアン",
+    "romaji": "Īfa O Mairuriyan",
+    "title": "Tourist",
+    "stages": null,
+    "reward": null,
+    "penalty": null,
+    "location": "Capitol"
+  },
+  {
+    "visitor_id": "VI182",
+    "name_en": "Rera Yamamaru",
+    "name_jp": "山丸レラ",
+    "romaji": "Yamamaru Rera",
+    "title": "Associate, Salmon and Scallops G.K.",
+    "stages": null,
+    "reward": null,
+    "penalty": null,
+    "location": "Capitol"
+  },
+  {
+    "visitor_id": "VI183",
+    "name_en": "Nanami Hirata",
+    "name_jp": "平田七海",
+    "romaji": "Hirata Nanami",
+    "title": "Guide, Sapporo Steps and Tours K.K.",
+    "stages": null,
+    "reward": null,
+    "penalty": null,
+    "location": "Capitol"
+  },
+  {
+    "visitor_id": "VI184",
+    "name_en": "Chihiro Sugiura",
+    "name_jp": "杉浦千尋",
+    "romaji": "Sugiura Chihiro",
+    "title": "Executive, Yezo-Songhai Investment Exchange G.K.",
+    "stages": null,
+    "reward": null,
+    "penalty": null,
+    "location": "Capitol"
+  },
+  {
+    "visitor_id": "VI185",
+    "name_en": "Tatsuya Morioka",
+    "name_jp": "森岡達也",
+    "romaji": "Morioka Tatsuya",
+    "title": "Manager, Frozen Winds Digital Records K.K.",
+    "stages": null,
+    "reward": null,
+    "penalty": null,
+    "location": "Capitol"
+  },
+  {
+    "visitor_id": "VI186",
+    "name_en": "Mukkuri Hidaka",
+    "name_jp": "日高ムックリ",
+    "romaji": "Hidaka Mukkuri",
+    "title": "Distributor, Akan Harp Trade Shop G.K.",
+    "stages": null,
+    "reward": null,
+    "penalty": null,
+    "location": "Capitol"
+  },
+  {
+    "visitor_id": "VI187",
+    "name_en": "Akira Sugimoto",
+    "name_jp": "杉本明",
+    "romaji": "Sugimoto Akira",
+    "title": "Japan Cultural Heritage Conservancy Lobbyist",
+    "stages": null,
+    "reward": null,
+    "penalty": null,
+    "location": "Capitol"
+  },
+  {
+    "visitor_id": "VI188",
+    "name_en": "Ryota Kamiya",
+    "name_jp": "神谷涼太",
+    "romaji": "Kamiya Ryota",
+    "title": "Nippon-Nanbei Maritime Association Lobbyist",
+    "stages": null,
+    "reward": null,
+    "penalty": null,
+    "location": "Capitol"
+  },
+  {
+    "visitor_id": "VI189",
+    "name_en": "Sayaka Ono",
+    "name_jp": "小野さやか",
+    "romaji": "Ono Sayaka",
+    "title": "Japan-Yezo Digital Media Collaborative Lobbyist",
+    "stages": null,
+    "reward": null,
+    "penalty": null,
+    "location": "Capitol"
+  },
+  {
+    "visitor_id": "VI190",
+    "name_en": "Meridith Tanner",
+    "name_jp": "メリディス・タナー",
+    "romaji": "Meridisu Tanā",
+    "title": "Owner, Inutachi Care and Boarding K.K.",
+    "stages": null,
+    "reward": null,
+    "penalty": null,
+    "location": "District"
+  },
+  {
+    "visitor_id": "VI191",
+    "name_en": "Konrusan Mizushima",
+    "name_jp": "水島コンルサン",
+    "romaji": "Mizushima Konrusan",
+    "title": "Researcher, Tōhoku Kelp and Aquaculture K.K.",
+    "stages": null,
+    "reward": null,
+    "penalty": null,
+    "location": "District"
+  },
+  {
+    "visitor_id": "VI192",
+    "name_en": "Nupuri Kikuchi",
+    "name_jp": "菊地ヌプリ",
+    "romaji": "Kikuchi Nupuri",
+    "title": "Youth Sports Organizer, City Department of Recreation",
+    "stages": null,
+    "reward": null,
+    "penalty": null,
+    "location": "District"
+  },
+  {
+    "visitor_id": "VI193",
+    "name_en": "Tomoya Shibata",
+    "name_jp": "柴田智也",
+    "romaji": "Shibata Tomoya",
+    "title": "Shop Flyer Distributor",
+    "stages": null,
+    "reward": null,
+    "penalty": null,
+    "location": "District"
+  },
+  {
+    "visitor_id": "VI194",
+    "name_en": "Ekashiba Ogasawara",
+    "name_jp": "小笠原エカシバ",
+    "romaji": "Ogasawara Ekashiba",
+    "title": "Agent, Morning Dew Real Estate K.K.",
+    "stages": null,
+    "reward": null,
+    "penalty": null,
+    "location": "District"
   }
 ]

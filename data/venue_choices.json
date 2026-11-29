@@ -14,7 +14,7 @@
     "extra_rewards": null,
     "extra_party_opinion": null,
     "extra_tip": "opponent",
-    "note": "Claude's draft for Cameron to reword (2026-11-25, playtest idea)."
+    "note": null
   },
   {
     "choice_id": "VC02",
@@ -31,7 +31,7 @@
     "extra_rewards": null,
     "extra_party_opinion": null,
     "extra_tip": "opponent",
-    "note": "Claude's draft for Cameron to reword (2026-11-25, playtest idea)."
+    "note": null
   },
   {
     "choice_id": "VC03",
@@ -48,7 +48,7 @@
     "extra_rewards": null,
     "extra_party_opinion": null,
     "extra_tip": "opponent",
-    "note": "Claude's draft for Cameron to reword (2026-11-25, playtest idea)."
+    "note": null
   },
   {
     "choice_id": "VC04",
@@ -65,7 +65,7 @@
     "extra_rewards": null,
     "extra_party_opinion": null,
     "extra_tip": "opponent",
-    "note": "Claude's draft for Cameron to reword (2026-11-25, playtest idea)."
+    "note": null
   },
   {
     "choice_id": "VC05",
@@ -82,7 +82,7 @@
     "extra_rewards": null,
     "extra_party_opinion": null,
     "extra_tip": "opponent",
-    "note": "Claude's draft for Cameron to reword (2026-11-25, playtest idea)."
+    "note": null
   },
   {
     "choice_id": "VC06",
@@ -99,14 +99,14 @@
     "extra_rewards": null,
     "extra_party_opinion": null,
     "extra_tip": "opponent",
-    "note": "Claude's draft for Cameron to reword (2026-11-25, playtest idea)."
+    "note": null
   },
   {
     "choice_id": "VC07",
     "venue_id": "VN01",
     "step": "seat",
     "name": "The mixed-party table",
-    "blurb": "Members of several parties argue amicably over one tray of tea.",
+    "blurb": "Members of several parties argue amicably over a tray of tea.",
     "party": null,
     "weight": 1,
     "rewards": [
@@ -121,14 +121,14 @@
     "extra_rewards": null,
     "extra_party_opinion": 1,
     "extra_tip": null,
-    "note": "Claude's draft for Cameron to reword (2026-11-25, playtest idea)."
+    "note": null
   },
   {
     "choice_id": "VC08",
     "venue_id": "VN01",
     "step": "seat",
     "name": "The young staffers' table",
-    "blurb": "Interns and junior aides compare which committee is the worst.",
+    "blurb": "Interns and junior aides compare which committee expectations are unrealistic.",
     "party": null,
     "weight": 1,
     "rewards": null,
@@ -138,14 +138,14 @@
     "extra_rewards": null,
     "extra_party_opinion": null,
     "extra_tip": "stage",
-    "note": "Claude's draft for Cameron to reword (2026-11-25, playtest idea)."
+    "note": null
   },
   {
     "choice_id": "VC09",
     "venue_id": "VN01",
     "step": "seat",
     "name": "A member and a staffer",
-    "blurb": "A member and an aide are going over tomorrow's schedule between bites.",
+    "blurb": "An Assembly Member and an aide are going over tomorrow's schedule between bites.",
     "party": null,
     "weight": 1,
     "rewards": [
@@ -160,14 +160,14 @@
     "extra_rewards": null,
     "extra_party_opinion": null,
     "extra_tip": "stage",
-    "note": "Claude's draft for Cameron to reword (2026-11-25, playtest idea)."
+    "note": null
   },
   {
     "choice_id": "VC10",
     "venue_id": "VN01",
     "step": "seat",
     "name": "The older staffers' table",
-    "blurb": "Long-serving staff, who have seen every kind of sitting.",
+    "blurb": "Long-serving staff examining the new staff and Assembly Members.",
     "party": null,
     "weight": 1,
     "rewards": null,
@@ -177,7 +177,7 @@
     "extra_rewards": null,
     "extra_party_opinion": null,
     "extra_tip": "stage",
-    "note": "Claude's draft for Cameron to reword (2026-11-25, playtest idea)."
+    "note": null
   },
   {
     "choice_id": "VC11",
@@ -194,14 +194,14 @@
     "extra_rewards": null,
     "extra_party_opinion": null,
     "extra_tip": null,
-    "note": "Claude's draft for Cameron to reword (2026-11-25, playtest idea)."
+    "note": null
   },
   {
     "choice_id": "VC20",
     "venue_id": "VN01",
     "step": "meal",
     "name": "Persimmon and fruit medley",
-    "blurb": "Sweet, cold and cut by someone who cares.",
+    "blurb": "Sweet, cold and cut into tender slices with care.",
     "party": null,
     "weight": 1,
     "rewards": null,
@@ -216,14 +216,14 @@
     ],
     "extra_party_opinion": null,
     "extra_tip": null,
-    "note": "Claude's draft for Cameron to reword (2026-11-25, playtest idea)."
+    "note": null
   },
   {
     "choice_id": "VC21",
     "venue_id": "VN01",
     "step": "meal",
-    "name": "Grilled salmon set",
-    "blurb": "Salmon, rice and pickles, the way the coast does it.",
+    "name": "Sampei-jiru",
+    "blurb": "A salty soup made by boiling seasonal vegetables and today's selection of herring or Atka mackerel.",
     "party": null,
     "weight": 1,
     "rewards": null,
@@ -232,13 +232,16 @@
     "chance": 10,
     "extra_rewards": [
       {
-        "target": "BO07",
+        "target_pool": [
+          "BO07",
+          "BO30"
+        ],
         "delta": 1
       }
     ],
     "extra_party_opinion": null,
     "extra_tip": null,
-    "note": "Claude's draft for Cameron to reword (2026-11-25, playtest idea)."
+    "note": null
   },
   {
     "choice_id": "VC22",
@@ -263,14 +266,14 @@
     ],
     "extra_party_opinion": null,
     "extra_tip": null,
-    "note": "Claude's draft for Cameron to reword (2026-11-25, playtest idea)."
+    "note": null
   },
   {
     "choice_id": "VC23",
     "venue_id": "VN01",
     "step": "meal",
     "name": "Genghis Khan grilled lamb set",
-    "blurb": "Sizzling lamb and onions, a Hokkaido classic.",
+    "blurb": "Sizzling lamb and onions, a Hokkaidō classic.",
     "party": null,
     "weight": 1,
     "rewards": null,
@@ -285,36 +288,31 @@
     ],
     "extra_party_opinion": null,
     "extra_tip": null,
-    "note": "Claude's draft for Cameron to reword (2026-11-25, playtest idea)."
+    "note": null
   },
   {
     "choice_id": "VC24",
     "venue_id": "VN01",
     "step": "meal",
-    "name": "Miso ramen",
-    "blurb": "A big bowl, a little salty, very hot.",
+    "name": "Sapporo soft serve",
+    "blurb": "A large cone of ice cream made with Hokkaidō milk",
     "party": null,
     "weight": 1,
     "rewards": null,
     "party_opinion": null,
     "xp": null,
-    "chance": 10,
-    "extra_rewards": [
-      {
-        "target": "BO27",
-        "delta": 1
-      }
-    ],
+    "chance": null,
+    "extra_rewards": null,
     "extra_party_opinion": null,
     "extra_tip": null,
-    "note": "Claude's draft for Cameron to reword (2026-11-25, playtest idea)."
+    "note": null
   },
   {
     "choice_id": "VC25",
     "venue_id": "VN01",
     "step": "meal",
-    "name": "Tofu and vegetable plate",
-    "blurb": "Light, plain and gentle on the stomach.",
+    "name": "Hiyayakko",
+    "blurb": "A vegetarian dish made with chilled tofu and toppings.",
     "party": null,
     "weight": 1,
     "rewards": null,
@@ -323,20 +321,40 @@
     "chance": 10,
     "extra_rewards": [
       {
-        "target": "BO21",
+        "target_pool": [
+          "BO19",
+          "BO20"
+        ],
         "delta": 1
       }
     ],
     "extra_party_opinion": null,
     "extra_tip": null,
-    "note": "Claude's draft for Cameron to reword (2026-11-25, playtest idea)."
+    "note": null
   },
   {
     "choice_id": "VC26",
     "venue_id": "VN01",
     "step": "meal",
-    "name": "Soup curry",
-    "blurb": "Chicken, vegetables and spice in a thin golden soup.",
+    "name": "Miso curry milk ramen",
+    "blurb": "An Aomori dish that blends miso and creamy milk with a curry flavor and toppings.",
+    "party": null,
+    "weight": 1,
+    "rewards": null,
+    "party_opinion": null,
+    "xp": null,
+    "chance": null,
+    "extra_rewards": null,
+    "extra_party_opinion": null,
+    "extra_tip": null,
+    "note": null
+  },
+  {
+    "choice_id": "VC27",
+    "venue_id": "VN01",
+    "step": "meal",
+    "name": "Daily lunch set",
+    "blurb": "Today's fixed lunch sourced from local restaurants such as fried fish, soba, miso soup and tsukemono.",
     "party": null,
     "weight": 1,
     "rewards": null,
@@ -351,31 +369,14 @@
     ],
     "extra_party_opinion": null,
     "extra_tip": null,
-    "note": "Claude's draft for Cameron to reword (2026-11-25, playtest idea)."
-  },
-  {
-    "choice_id": "VC27",
-    "venue_id": "VN01",
-    "step": "meal",
-    "name": "Set lunch",
-    "blurb": "Today's fixed lunch: fish, rice, soup and pickles.",
-    "party": null,
-    "weight": 1,
-    "rewards": null,
-    "party_opinion": null,
-    "xp": null,
-    "chance": null,
-    "extra_rewards": null,
-    "extra_party_opinion": null,
-    "extra_tip": null,
-    "note": "Claude's draft for Cameron to reword (2026-11-25, playtest idea)."
+    "note": null
   },
   {
     "choice_id": "VC28",
     "venue_id": "VN01",
     "step": "meal",
-    "name": "Rice ball and miso soup",
-    "blurb": "Quick, warm and eaten standing up.",
+    "name": "Salmon onigiri and miso soup",
+    "blurb": "A warm salmon packed onigiri and fresh bowl of miso soup.",
     "party": null,
     "weight": 1,
     "rewards": null,
@@ -385,14 +386,14 @@
     "extra_rewards": null,
     "extra_party_opinion": null,
     "extra_tip": null,
-    "note": "Claude's draft for Cameron to reword (2026-11-25, playtest idea)."
+    "note": null
   },
   {
     "choice_id": "VC29",
     "venue_id": "VN01",
     "step": "meal",
     "name": "Coffee and a sandwich",
-    "blurb": "The cafeteria's strong coffee and an egg sandwich.",
+    "blurb": "The cafeteria's Jōshi brand coffee and shrimp mayo sandwich.",
     "party": null,
     "weight": 1,
     "rewards": null,
@@ -402,6 +403,6 @@
     "extra_rewards": null,
     "extra_party_opinion": null,
     "extra_tip": null,
-    "note": "Claude's draft for Cameron to reword (2026-11-25, playtest idea)."
+    "note": null
   }
 ]

@@ -1564,7 +1564,7 @@
   {
     "event_id": "EV75",
     "title": "The Passport Arrives in Time",
-    "flavor": "Chihiro Endo's passport arrived two days before the flight. A reporter from the Hokkaido evening paper has heard about it and wants the story.",
+    "flavor": "Chihiro Endo's passport arrived two days before the flight. A reporter from the Hokkaidō evening paper has heard about it and wants the story.",
     "trigger": "Followup",
     "available": "Both",
     "hours": 1,

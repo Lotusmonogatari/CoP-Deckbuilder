@@ -152,9 +152,9 @@
       "VI01",
       "VI07"
     ],
-    "question_text": "Can we get a crosswalk and a crossing guard near the elementary school in Kotoni?",
+    "question_text": "Can we get another crosswalk and a crossing guard near the elementary school in Kotoni?",
     "choice_a": "Traffic studies take time.",
-    "choice_b": "Parents should walk the kids themselves.",
+    "choice_b": "Parents should take responsibility and walk their children.",
     "choice_c": "I'll push for both, starting this month.",
     "choice_d": "Kids are quick, they'll manage.",
     "correct_choice": "C",
@@ -3124,7 +3124,7 @@
     "visitor_ids": [
       "VI16"
     ],
-    "question_text": "Will you appear on my show?",
+    "question_text": "Will you appear on my upcoming livestream?",
     "choice_a": "I'm not very photogenic.",
     "choice_b": "Of course. What should I wear?",
     "choice_c": "Only if I get the questions.",
@@ -18679,7 +18679,7 @@
     "visitor_ids": [
       "VI85"
     ],
-    "question_text": "A black bear came through my orchard in Itayanagi twice this month and ate a week of harvest. What now?",
+    "question_text": "A black bear came through my orchard twice this month and ate a week of harvest. What now?",
     "choice_a": "Fund fencing, a response team, and fair compensation.",
     "choice_b": "Allow licensed hunters to cull problem bears.",
     "choice_c": "Help farmers harvest earlier in bear season.",
@@ -23838,8 +23838,8 @@
     "visitor_ids": [
       "VI118"
     ],
-    "question_text": "The Hachinohe shotengai lights are half dead and the street looks abandoned at dusk. Can it be fixed?",
-    "choice_a": "Ask for new lights and a shotengai committee seat.",
+    "question_text": "The Hachinohe shōtengai lights are half dead and the street looks abandoned at dusk. Can it be fixed?",
+    "choice_a": "Ask for new lights and a shōtengai committee seat.",
     "choice_b": "The street committee should fund its own lights.",
     "choice_c": "Focus on the shops still open first.",
     "choice_d": "Solar lights could cut the running costs.",
@@ -24798,7 +24798,7 @@
       "VI124"
     ],
     "question_text": "Tourists come for the view of the Tanesashi coast and never buy a coffee. How do we turn visits into sales?",
-    "choice_a": "A shotengai stamp card and map to send them in.",
+    "choice_a": "A shōtengai stamp card and map to send them in.",
     "choice_b": "Tourists choose how they spend their money.",
     "choice_c": "Focus on locals, not passing tourists.",
     "choice_d": "Sell coffee at the viewpoint with a cart.",
@@ -29979,7 +29979,7 @@
     "visitor_ids": [
       "VI157"
     ],
-    "question_text": "The frost came late in Hirosaki and half the apple blossom died. Is there insurance for that?",
+    "question_text": "The frost came and half of the apple blossoms died. Is there insurance for that?",
     "choice_a": "Ask for a crop-loss scheme that pays small growers quickly.",
     "choice_b": "Insurance exists; it needs better advice.",
     "choice_c": "Frost is part of farming; spread the risk.",
@@ -32007,7 +32007,7 @@
     "reaction_b": "Shrugs.",
     "reaction_c": "Nods once.",
     "reaction_d": "Laughs without humor.",
-    "promise_kept_text_a": "You press the Hakodate ward office until the market-road pothole is on this month's repair list.",
+    "promise_kept_text_a": "You press the Hakodate ward office to add the market-road pothole to an upcoming repair list.",
     "promise_kept_text_b": null,
     "promise_kept_text_c": null,
     "promise_kept_text_d": null,
@@ -32538,7 +32538,7 @@
     "visitor_ids": [
       "VI114"
     ],
-    "question_text": "My mother turns one hundred next week, here in Hirosaki. Would you send her a few words?",
+    "question_text": "One of my sisters turns one hundred soon. Would you send her a few words even if she lives in Hirosaki?",
     "choice_a": "I'll bring her a letter myself on the day.",
     "choice_b": "I'll ask the mayor to send the town's card.",
     "choice_c": "I'll mail her a signed card this week.",

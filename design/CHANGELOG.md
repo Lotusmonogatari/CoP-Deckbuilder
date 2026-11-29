@@ -2432,3 +2432,12 @@ The steady player falls short of the 40 line, which is the point of the bot chec
 | Economy map | FL593 to FL596. |
 
 **Not done:** the one-year scripted run the prompt asks for after phase E (weeks to Party support 75, awareness at the year's end, Political Capital earned against spent, Blunders!, credibility). The P21 phase A measurement note (`design/proposals/P21A_MEASUREMENT_2026-11-26.md`) is the analytic version; the bot does not play the new systems yet.
+
+## Romaji follows the Japanese name order; CA46 gets a family name (2026-11-29, Cameron; branch `claude/focused-rubin-dz896z`)
+
+| Piece | What was done |
+|---|---|
+| Romaji order | In **Visitors** and **Area Characters**, the Romaji of every person whose Japanese name is family-first now reads family-first (`Okuda Hanako`, `Kayano Rera`, `Wari Hime`). 287 cells. Names written given-first in Japanese (foreign names with a middle dot such as キャロライン・ホイットフィールド, and the nicknames Brad Chunchun, Granny Chiyo, Dog Man) keep their order. Compound names mirror the Japanese sequence (`Arai Kenji Mitchell`, `Gordon Takeda-Hale`). The English Name column is unchanged (given-first). Romaji is never shown on screen. |
+| Left as they were | VI177, VI178, CA01, CA02, CA08, VI180 and VEN01 (already family-first). Campaign Staff has no Romaji values yet. |
+| CA46 | The single name Sap became **Sap Tomita** (富田サプ, `Tomita Sap`), the same rule as the other Ainu first names. DRAFT: the family name is Claude's choice. |
+| Data | `tools/export_data.py` regenerated `data/*.json` from the revised workbook. **Open export error, not from this change:** SH27's icon is spelled `DRIED_Hokkaidō_SCALLOPS` in the workbook but the file is `DRIED_HOKKAIDO_SCALLOPS.png`. |
