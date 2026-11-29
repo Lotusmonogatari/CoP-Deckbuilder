@@ -2495,3 +2495,12 @@ At each week's start the whip of your own party brings one **Directive**: an org
 | CS01 to CS06 | Moved from `assets/characters/area/` to **`assets/characters/campaign_staff/`**, registered in `data/art.json` (`folders.campaign_staff`, and the prefix `CS`), so the Area Characters picture test no longer expects a row for them and the staff pictures are found by ID. |
 | Campaign icons | `ACT_CAMPAIGN_FUNDRAISE-Photoroom.png` and the LETTERS, MAILINGS and VAN files are now `ACT_CAMPAIGN_FUNDRAISE.png` and so on. The Venue Activities tab already named them without "-Photoroom", so these four icons were not being found before. |
 | Still failing (not from these changes) | `test_campaign_staff` (CS04 is "Lumina Kota" in the workbook, the test says "Umina Kota"), `test_canon_names` (DI37's "Ministry of International Relations National High School"), `test_sapporo_stage` and `test_venue_activity_state` (see the next section when investigated). |
+
+## Cameron's 2026-11-29 workbook: Venue Milestones and the Stage's performers (2026-11-29, Cameron; branch `claude/focused-rubin-dz896z`)
+
+| Piece | What was done |
+|---|---|
+| Venue Milestones | The tab now starts with a **Venue ID** column (VN08, VN09, VN05, VN02, VN03; 52 rows). The exporter keyed on the first column, so it silently skipped every row and the shrine's gifts vanished. It now reads Venue ID as the first column (`id_pattern` `^VN\d+$`) and exports `venue_id`. |
+| Shrine tests | `test_venue_activity_state` follows the new VA11 numbers (5th: 1,000円; 66th: the coupon; 78th: standing, awareness and 100,000円; 134th: the small matsuri). |
+| Stage performers | `StageEvents.performers` counted anyone with Days or Months as a performer, but 83 area people now keep schedules for their own sake. A scheduled person is a performer only when the Stage is named in their **Site**. |
+| **Open: 24 export errors** | 24 milestones (VM25 onward) are on VA05 Sit and Listen, VA02 Browse the Shelves and VA03 People Watching. The exporter allows milestones only on Kind `act` activities, so these rows are not used yet. Awaiting Cameron: allow milestones on every kind (a small code change), or move them. |

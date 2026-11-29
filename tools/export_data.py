@@ -1634,10 +1634,12 @@ SHEETS = {
     "Venue Milestones": {
         "out": "venue_milestones.json",
         "key": "milestone_id",
-        "id_pattern": r"^VM\d+$",
+        "id_pattern": r"^VN\d+$",   # the first column is the venue (the row's own ID is the second, VMnn)
         "optional_sheet": True,
         "optional": ["Rewards", "District Awareness Δ", "Funds Δ"],
         "columns": [
+            # The venue (VN08, VN09, VN05, ...) is the tab's first column since Cameron's 2026-11-29 workbook; the rows still key on the Milestone ID.
+            ("Venue ID", "venue_id", "id"),
             ("Milestone ID", "milestone_id", "id"),
             ("Activity ID", "activity_id", "str"),
             ("Count", "count", "int"),

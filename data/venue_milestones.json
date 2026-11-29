@@ -1,1 +1,864 @@
-[]
+[
+  {
+    "venue_id": "VN08",
+    "milestone_id": "VM01",
+    "activity_id": "VA11",
+    "count": 5,
+    "result_text": "You found a loose 1,000円 note.",
+    "rewards": null,
+    "district_delta": null,
+    "funds_delta": 1000
+  },
+  {
+    "venue_id": "VN08",
+    "milestone_id": "VM02",
+    "activity_id": "VA11",
+    "count": 17,
+    "result_text": "You found a loose 5,000円 note.",
+    "rewards": null,
+    "district_delta": null,
+    "funds_delta": 5000
+  },
+  {
+    "venue_id": "VN08",
+    "milestone_id": "VM03",
+    "activity_id": "VA11",
+    "count": 43,
+    "result_text": "You found a loose 10,000円 note.",
+    "rewards": null,
+    "district_delta": null,
+    "funds_delta": 10000
+  },
+  {
+    "venue_id": "VN08",
+    "milestone_id": "VM04",
+    "activity_id": "VA11",
+    "count": 66,
+    "result_text": "You found one coupon for a free rhetoric training session.",
+    "rewards": [
+      {
+        "target": "SH21",
+        "delta": null
+      }
+    ],
+    "district_delta": null,
+    "funds_delta": null
+  },
+  {
+    "venue_id": "VN08",
+    "milestone_id": "VM05",
+    "activity_id": "VA11",
+    "count": 47,
+    "result_text": "As nature reclaims this shrine the few who visit notice your diligence to respect the kami enshrined within. Those visitors also tell their friends.",
+    "rewards": [
+      {
+        "target": "BO20",
+        "delta": 15
+      },
+      {
+        "target": "BO19",
+        "delta": 10
+      },
+      {
+        "target": "BO15",
+        "delta": 10
+      }
+    ],
+    "district_delta": 10,
+    "funds_delta": null
+  },
+  {
+    "venue_id": "VN08",
+    "milestone_id": "VM06",
+    "activity_id": "VA11",
+    "count": 78,
+    "result_text": "The locals arranged a moment of respect for your continued presence and devotion to this old shrine. They provide you a token of their appreciation.",
+    "rewards": [
+      {
+        "target": "BO20",
+        "delta": 25
+      },
+      {
+        "target": "BO19",
+        "delta": 15
+      },
+      {
+        "target": "BO15",
+        "delta": 15
+      }
+    ],
+    "district_delta": 25,
+    "funds_delta": 100000
+  },
+  {
+    "venue_id": "VN08",
+    "milestone_id": "VM07",
+    "activity_id": "VA11",
+    "count": 134,
+    "result_text": "The local heritage society arranged a small matsuri today with dances, discussions of ritual practice, and a mochi-pounding relay contest.",
+    "rewards": [
+      {
+        "target": "BO20",
+        "delta": 15
+      },
+      {
+        "target": "BO19",
+        "delta": 5
+      },
+      {
+        "target": "BO15",
+        "delta": 5
+      }
+    ],
+    "district_delta": 15,
+    "funds_delta": null
+  },
+  {
+    "venue_id": "VN08",
+    "milestone_id": "VM08",
+    "activity_id": "VA11",
+    "count": 4,
+    "result_text": "A chilly wind brushes your shoulders.",
+    "rewards": null,
+    "district_delta": null,
+    "funds_delta": null
+  },
+  {
+    "venue_id": "VN08",
+    "milestone_id": "VM09",
+    "activity_id": "VA11",
+    "count": 14,
+    "result_text": "A pocket of frigid air lingers over you with each step across the grounds.",
+    "rewards": null,
+    "district_delta": null,
+    "funds_delta": null
+  },
+  {
+    "venue_id": "VN08",
+    "milestone_id": "VM10",
+    "activity_id": "VA11",
+    "count": 24,
+    "result_text": "A dark black raven observes you from atop the torii gate.",
+    "rewards": null,
+    "district_delta": null,
+    "funds_delta": null
+  },
+  {
+    "venue_id": "VN08",
+    "milestone_id": "VM11",
+    "activity_id": "VA11",
+    "count": 44,
+    "result_text": "The soil in the middle of the sandō lays more sunken and moist than usual for this time of day.",
+    "rewards": null,
+    "district_delta": null,
+    "funds_delta": null
+  },
+  {
+    "venue_id": "VN09",
+    "milestone_id": "VM12",
+    "activity_id": "VA12",
+    "count": 1,
+    "result_text": "An elderly man rolls his eyes at you.",
+    "rewards": null,
+    "district_delta": null,
+    "funds_delta": null
+  },
+  {
+    "venue_id": "VN09",
+    "milestone_id": "VM13",
+    "activity_id": "VA12",
+    "count": 13,
+    "result_text": "A crowd of teenagers laugh after a yankii throws and lands a rock in your megaphone.",
+    "rewards": [
+      {
+        "target": "BO31",
+        "delta": 3
+      }
+    ],
+    "district_delta": null,
+    "funds_delta": null
+  },
+  {
+    "venue_id": "VN09",
+    "milestone_id": "VM14",
+    "activity_id": "VA12",
+    "count": 27,
+    "result_text": "A group of elderly women shopping together stop to listen.",
+    "rewards": [
+      {
+        "target": "BO32",
+        "delta": 3
+      },
+      {
+        "target": "BO31",
+        "delta": 2
+      },
+      {
+        "target": "BO27",
+        "delta": 1
+      },
+      {
+        "target": "BO18",
+        "delta": 1
+      }
+    ],
+    "district_delta": 5,
+    "funds_delta": null
+  },
+  {
+    "venue_id": "VN09",
+    "milestone_id": "VM15",
+    "activity_id": "VA12",
+    "count": 50,
+    "result_text": "A salaryman, slumped over on the street corner, gives you a 50,000円 note to shut up.",
+    "rewards": null,
+    "district_delta": null,
+    "funds_delta": 50000
+  },
+  {
+    "venue_id": "VN09",
+    "milestone_id": "VM16",
+    "activity_id": "VA12",
+    "count": 65,
+    "result_text": "A stamp rally event brought out a larger crowd of shoppers than usual.",
+    "rewards": [
+      {
+        "target": "BO32",
+        "delta": 3
+      },
+      {
+        "target": "BO31",
+        "delta": 2
+      },
+      {
+        "target": "BO18",
+        "delta": 1
+      }
+    ],
+    "district_delta": 5,
+    "funds_delta": null
+  },
+  {
+    "venue_id": "VN09",
+    "milestone_id": "VM17",
+    "activity_id": "VA12",
+    "count": 95,
+    "result_text": "A local newspaper comes out to report on what you have been saying.",
+    "rewards": [
+      {
+        "target": "BO01",
+        "delta": 5
+      },
+      {
+        "target": "BO02",
+        "delta": 3
+      },
+      {
+        "target": "BO06",
+        "delta": 1
+      },
+      {
+        "target": "BO18",
+        "delta": 1
+      }
+    ],
+    "district_delta": 5,
+    "funds_delta": null
+  },
+  {
+    "venue_id": "VN09",
+    "milestone_id": "VM18",
+    "activity_id": "VA12",
+    "count": 111,
+    "result_text": "A cultural festival rallies the neighbors to come out. Some actually stop to listen.",
+    "rewards": [
+      {
+        "target": "BO01",
+        "delta": 10
+      }
+    ],
+    "district_delta": 5,
+    "funds_delta": null
+  },
+  {
+    "venue_id": "VN09",
+    "milestone_id": "VM19",
+    "activity_id": "VA12",
+    "count": 133,
+    "result_text": "A set of street performances dilute the crowd's attention today.",
+    "rewards": null,
+    "district_delta": -5,
+    "funds_delta": null
+  },
+  {
+    "venue_id": "VN09",
+    "milestone_id": "VM20",
+    "activity_id": "VA13",
+    "count": 2,
+    "result_text": "The attendees from local shops, your district supporters, and company lobbyists all speak well to each other.",
+    "rewards": [
+      {
+        "target": "BO03",
+        "delta": 1
+      },
+      {
+        "target": "BO05",
+        "delta": 1
+      },
+      {
+        "target": "BO25",
+        "delta": 1
+      }
+    ],
+    "district_delta": null,
+    "funds_delta": null
+  },
+  {
+    "venue_id": "VN09",
+    "milestone_id": "VM21",
+    "activity_id": "VA13",
+    "count": 15,
+    "result_text": "The kōenkai brought out a large number of local shop owners and corporate branch office managers to enjoy your hospitality.",
+    "rewards": [
+      {
+        "target": "BO03",
+        "delta": 1
+      },
+      {
+        "target": "BO05",
+        "delta": 3
+      },
+      {
+        "target": "BO25",
+        "delta": 3
+      }
+    ],
+    "district_delta": null,
+    "funds_delta": null
+  },
+  {
+    "venue_id": "VN09",
+    "milestone_id": "VM22",
+    "activity_id": "VA13",
+    "count": 22,
+    "result_text": "The chamber of commerce attendees message their friends about the meal you shared and their impressions of your political style.",
+    "rewards": [
+      {
+        "target": "BO03",
+        "delta": 1
+      },
+      {
+        "target": "BO05",
+        "delta": 10
+      },
+      {
+        "target": "BO25",
+        "delta": 5
+      }
+    ],
+    "district_delta": null,
+    "funds_delta": null
+  },
+  {
+    "venue_id": "VN09",
+    "milestone_id": "VM23",
+    "activity_id": "VA13",
+    "count": 55,
+    "result_text": "The local kōenkai organizers received rave reviews from their attendees and appreciate your continued availability.",
+    "rewards": [
+      {
+        "target": "BO03",
+        "delta": 10
+      },
+      {
+        "target": "BO05",
+        "delta": 5
+      },
+      {
+        "target": "BO25",
+        "delta": 1
+      }
+    ],
+    "district_delta": null,
+    "funds_delta": null
+  },
+  {
+    "venue_id": "VN09",
+    "milestone_id": "VM24",
+    "activity_id": "VA13",
+    "count": 88,
+    "result_text": "All of the attendees personally bow to you after the meal and leave with large smiles.",
+    "rewards": [
+      {
+        "target": "BO03",
+        "delta": 10
+      },
+      {
+        "target": "BO05",
+        "delta": 10
+      },
+      {
+        "target": "BO25",
+        "delta": 10
+      }
+    ],
+    "district_delta": null,
+    "funds_delta": null
+  },
+  {
+    "venue_id": "VN05",
+    "milestone_id": "VM25",
+    "activity_id": "VA05",
+    "count": 1,
+    "result_text": "A monk joins you for a while as the breeze graces the park.",
+    "rewards": [
+      {
+        "target": "BO19",
+        "delta": 1
+      }
+    ],
+    "district_delta": null,
+    "funds_delta": null
+  },
+  {
+    "venue_id": "VN05",
+    "milestone_id": "VM26",
+    "activity_id": "VA05",
+    "count": 17,
+    "result_text": "Yoga club members offer you a mat to join them.",
+    "rewards": [
+      {
+        "target": "BO06",
+        "delta": 2
+      }
+    ],
+    "district_delta": null,
+    "funds_delta": null
+  },
+  {
+    "venue_id": "VN05",
+    "milestone_id": "VM27",
+    "activity_id": "VA05",
+    "count": 28,
+    "result_text": "A finance associate, clearly displeased with life choices, takes out steam on you sitting at the park.",
+    "rewards": [
+      {
+        "target": "BO24",
+        "delta": -1
+      }
+    ],
+    "district_delta": null,
+    "funds_delta": null
+  },
+  {
+    "venue_id": "VN05",
+    "milestone_id": "VM28",
+    "activity_id": "VA05",
+    "count": 39,
+    "result_text": "Students collaborating on a report about the parliament ask you a few questions.",
+    "rewards": [
+      {
+        "target": "BO11",
+        "delta": 2
+      },
+      {
+        "target": "BO17",
+        "delta": 1
+      }
+    ],
+    "district_delta": null,
+    "funds_delta": null
+  },
+  {
+    "venue_id": "VN05",
+    "milestone_id": "VM29",
+    "activity_id": "VA05",
+    "count": 72,
+    "result_text": "Elderly veterans commemorating past service march through the park in silence.",
+    "rewards": [
+      {
+        "target": "BO23",
+        "delta": 3
+      }
+    ],
+    "district_delta": null,
+    "funds_delta": null
+  },
+  {
+    "venue_id": "VN05",
+    "milestone_id": "VM30",
+    "activity_id": "VA20",
+    "count": 1,
+    "result_text": "A group of families attending the performance took pictures of you dancing.",
+    "rewards": [
+      {
+        "target": "BO12",
+        "delta": 5
+      }
+    ],
+    "district_delta": null,
+    "funds_delta": null
+  },
+  {
+    "venue_id": "VN05",
+    "milestone_id": "VM31",
+    "activity_id": "VA20",
+    "count": 16,
+    "result_text": "An Otaru Radio 今日 reporter noticed you attending amongst the regular crowd and not a VIP box.",
+    "rewards": [
+      {
+        "target": "BO08",
+        "delta": 2
+      },
+      {
+        "target": "BO27",
+        "delta": 2
+      },
+      {
+        "target": "BO15",
+        "delta": 1
+      }
+    ],
+    "district_delta": 5,
+    "funds_delta": null
+  },
+  {
+    "venue_id": "VN05",
+    "milestone_id": "VM32",
+    "activity_id": "VA20",
+    "count": 29,
+    "result_text": "A group of students from your district took selfies with you.",
+    "rewards": [
+      {
+        "target": "BO11",
+        "delta": 5
+      }
+    ],
+    "district_delta": null,
+    "funds_delta": null
+  },
+  {
+    "venue_id": "VN05",
+    "milestone_id": "VM33",
+    "activity_id": "VA20",
+    "count": 42,
+    "result_text": "Finance influencers clipped a video of you dancing as a critique on MPs wasting time.",
+    "rewards": [
+      {
+        "target": "BO24",
+        "delta": -5
+      }
+    ],
+    "district_delta": null,
+    "funds_delta": null
+  },
+  {
+    "venue_id": "VN05",
+    "milestone_id": "VM34",
+    "activity_id": "VA20",
+    "count": 65,
+    "result_text": "Several party loyalists joined you and shared their bentō boxes.",
+    "rewards": [
+      {
+        "target": "BO31",
+        "delta": 5
+      }
+    ],
+    "district_delta": null,
+    "funds_delta": null
+  },
+  {
+    "venue_id": "VN05",
+    "milestone_id": "VM35",
+    "activity_id": "VA20",
+    "count": 79,
+    "result_text": "青森の青空109.9! Announced, on air, your presence at this performance.",
+    "rewards": [
+      {
+        "target": "BO08",
+        "delta": 5
+      },
+      {
+        "target": "BO27",
+        "delta": 5
+      },
+      {
+        "target": "BO15",
+        "delta": 3
+      }
+    ],
+    "district_delta": 5,
+    "funds_delta": null
+  },
+  {
+    "venue_id": "VN02",
+    "milestone_id": "VM36",
+    "activity_id": "VA02",
+    "count": 3,
+    "result_text": "Party members, who consider you part of their faction, brought over a set of books they like.",
+    "rewards": [
+      {
+        "target": "BO02",
+        "delta": 3
+      }
+    ],
+    "district_delta": null,
+    "funds_delta": null
+  },
+  {
+    "venue_id": "VN02",
+    "milestone_id": "VM37",
+    "activity_id": "VA02",
+    "count": 20,
+    "result_text": "A party selection committee member peeks over at what you are reading.",
+    "rewards": [
+      {
+        "target": "BO32",
+        "delta": 1
+      }
+    ],
+    "district_delta": null,
+    "funds_delta": null
+  },
+  {
+    "venue_id": "VN02",
+    "milestone_id": "VM38",
+    "activity_id": "VA02",
+    "count": 51,
+    "result_text": "Another new member of parliament asks your opinion about committee procedures.",
+    "rewards": [
+      {
+        "target": "BO17",
+        "delta": 3
+      }
+    ],
+    "district_delta": null,
+    "funds_delta": null
+  },
+  {
+    "venue_id": "VN02",
+    "milestone_id": "VM39",
+    "activity_id": "VA02",
+    "count": 82,
+    "result_text": "Reports of you reading rather than ranting online rally party activists against you.",
+    "rewards": [
+      {
+        "target": "BO31",
+        "delta": -5
+      }
+    ],
+    "district_delta": null,
+    "funds_delta": null
+  },
+  {
+    "venue_id": "VN02",
+    "milestone_id": "VM40",
+    "activity_id": "VA02",
+    "count": 100,
+    "result_text": "Party leaders send a note to your office commending your diligent study.",
+    "rewards": [
+      {
+        "target": "BO32",
+        "delta": 5
+      },
+      {
+        "target": "BO17",
+        "delta": 5
+      },
+      {
+        "target": "BO01",
+        "delta": 5
+      }
+    ],
+    "district_delta": null,
+    "funds_delta": null
+  },
+  {
+    "venue_id": "VN02",
+    "milestone_id": "VM41",
+    "activity_id": "VA14",
+    "count": 10,
+    "result_text": "A clip of you sleeping on the job circulated among the taxpayer advocate community.",
+    "rewards": [
+      {
+        "target": "BO22",
+        "delta": -5
+      }
+    ],
+    "district_delta": null,
+    "funds_delta": null
+  },
+  {
+    "venue_id": "VN02",
+    "milestone_id": "VM42",
+    "activity_id": "VA14",
+    "count": 15,
+    "result_text": "Union members touring the capitol see you sleeping and grow furious.",
+    "rewards": [
+      {
+        "target": "BO09",
+        "delta": -10
+      }
+    ],
+    "district_delta": null,
+    "funds_delta": null
+  },
+  {
+    "venue_id": "VN02",
+    "milestone_id": "VM43",
+    "activity_id": "VA14",
+    "count": 20,
+    "result_text": "Conservative social advocates scoff at a napping member of parliament.",
+    "rewards": [
+      {
+        "target": "BO15",
+        "delta": -5
+      }
+    ],
+    "district_delta": null,
+    "funds_delta": null
+  },
+  {
+    "venue_id": "VN02",
+    "milestone_id": "VM44",
+    "activity_id": "VA14",
+    "count": 50,
+    "result_text": "Another set of union members visiting the building take videos of you napping.",
+    "rewards": [
+      {
+        "target": "BO09",
+        "delta": -10
+      }
+    ],
+    "district_delta": null,
+    "funds_delta": null
+  },
+  {
+    "venue_id": "VN03",
+    "milestone_id": "VM45",
+    "activity_id": "VA03",
+    "count": 1,
+    "result_text": "Legal system reform advocates introduce themselves and plead for rehabilitation systems inside prison.",
+    "rewards": [
+      {
+        "target": "BO16",
+        "delta": 1
+      },
+      {
+        "target": "BO21",
+        "delta": 1
+      },
+      {
+        "target": "BO19",
+        "delta": 1
+      }
+    ],
+    "district_delta": null,
+    "funds_delta": null
+  },
+  {
+    "venue_id": "VN03",
+    "milestone_id": "VM46",
+    "activity_id": "VA03",
+    "count": 15,
+    "result_text": "You offer the bench to a set of caregiver advocates who need some rest.",
+    "rewards": [
+      {
+        "target": "BO21",
+        "delta": 4
+      }
+    ],
+    "district_delta": null,
+    "funds_delta": null
+  },
+  {
+    "venue_id": "VN03",
+    "milestone_id": "VM47",
+    "activity_id": "VA03",
+    "count": 21,
+    "result_text": "A mayoral delegation from another district strike up a coversation with you about the differences between city and national policy making.",
+    "rewards": [
+      {
+        "target": "BO04",
+        "delta": 4
+      }
+    ],
+    "district_delta": null,
+    "funds_delta": null
+  },
+  {
+    "venue_id": "VN03",
+    "milestone_id": "VM48",
+    "activity_id": "VA03",
+    "count": 28,
+    "result_text": "An Ainu delegation passing through offers you fact sheets on their bills of interest.",
+    "rewards": [
+      {
+        "target": "BO28",
+        "delta": 4
+      }
+    ],
+    "district_delta": null,
+    "funds_delta": null
+  },
+  {
+    "venue_id": "VN03",
+    "milestone_id": "VM49",
+    "activity_id": "VA03",
+    "count": 40,
+    "result_text": "You join a veteran delegation in a moment of silence.",
+    "rewards": [
+      {
+        "target": "BO22",
+        "delta": 7
+      }
+    ],
+    "district_delta": null,
+    "funds_delta": null
+  },
+  {
+    "venue_id": "VN03",
+    "milestone_id": "VM50",
+    "activity_id": "VA03",
+    "count": 66,
+    "result_text": "An advocacy delegation flips through capitol building maps and bus schedules. You point them in the right direction.",
+    "rewards": [
+      {
+        "target": "BO14",
+        "delta": 7
+      }
+    ],
+    "district_delta": null,
+    "funds_delta": null
+  },
+  {
+    "venue_id": "VN03",
+    "milestone_id": "VM51",
+    "activity_id": "VA03",
+    "count": 88,
+    "result_text": "An set of restaurant owners ask you about cuisine and seasonal produce in your district.",
+    "rewards": [
+      {
+        "target": "BO25",
+        "delta": 7
+      }
+    ],
+    "district_delta": null,
+    "funds_delta": null
+  },
+  {
+    "venue_id": "VN03",
+    "milestone_id": "VM52",
+    "activity_id": "VA03",
+    "count": 100,
+    "result_text": "A finance associate asks for your thoughts on Sankenginkou's revised revenue statement.",
+    "rewards": [
+      {
+        "target": "BO24",
+        "delta": 10
+      }
+    ],
+    "district_delta": null,
+    "funds_delta": null
+  }
+]

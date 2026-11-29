@@ -58,30 +58,31 @@ func test_paying_respects_counts_and_gives_each_gift_once_at_its_count() -> void
 	GameState.venue_activity_totals["VA11"] = 4
 	var fifth := GameState.do_activity("VA11")
 	assert_eq((fifth["gifts"] as Array).size(), 1, "the 5th respect finds money")
-	assert_eq(int(GameState.meta["Funds"]), 5000)
-	assert_eq(str(fifth["gifts"][0]["text"]), "You found 5,000円.")
+	assert_eq(int(GameState.meta["Funds"]), 1000)
+	assert_eq(str(fifth["gifts"][0]["text"]), "You found a loose 1,000円 note.")
 	_next_day()
 	assert_eq((GameState.do_activity("VA11")["gifts"] as Array).size(), 0, "the 6th respect gives nothing more")
 	assert_eq(GameState.activity_times_done("VA11"), 6)
 
 
-func test_the_30th_respect_gives_a_training_coupon() -> void:
-	GameState.venue_activity_totals["VA11"] = 29
+func test_the_66th_respect_gives_a_training_coupon() -> void:
+	GameState.venue_activity_totals["VA11"] = 65
 	var coupons := GameState.item_count(str(DataDB.get_rule("training_coupon_item", "SH21")))
 	var done := GameState.do_activity("VA11")
-	assert_eq(str(done["gifts"][0]["text"]), "You found a free rhetoric training session coupon.")
+	assert_eq(str(done["gifts"][0]["text"]), "You found one coupon for a free rhetoric training session.")
 	assert_eq(GameState.item_count(str(DataDB.get_rule("training_coupon_item", "SH21"))), coupons + 1)
 
 
-func test_the_75th_and_150th_respects_give_standing_and_district_awareness() -> void:
-	GameState.venue_activity_totals["VA11"] = 74
+func test_the_78th_and_134th_respects_give_standing_and_district_awareness() -> void:
+	# Cameron's 2026-11-29 shrine milestones: the 78th (standing, awareness and a token of 100,000円) and the 134th (the small matsuri).
+	GameState.venue_activity_totals["VA11"] = 133
 	var aware := int(GameState.awareness["district"])
 	var standing := _standing("BO20")
 	GameState.do_activity("VA11")
-	assert_eq(_standing("BO20"), standing + 10)
-	assert_eq(int(GameState.awareness["district"]), aware + 10)
+	assert_eq(_standing("BO20"), standing + 15)
+	assert_eq(int(GameState.awareness["district"]), aware + 15)
 	_next_day()
-	GameState.venue_activity_totals["VA11"] = 149
+	GameState.venue_activity_totals["VA11"] = 77
 	GameState.meta["Funds"] = 0
 	aware = int(GameState.awareness["district"])
 	standing = _standing("BO20")
