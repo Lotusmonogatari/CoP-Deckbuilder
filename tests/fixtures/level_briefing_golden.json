@@ -8625,7 +8625,7 @@
 				"hours": 2,
 				"loss_continues": false,
 				"mode": "Combat",
-				"name": "Town Hall on Hokkaido Shinkansen Acceleration",
+				"name": "Town Hall on Hokkaidō Shinkansen Acceleration",
 				"rewards": {
 					"Constituency support": 5,
 					"Funds": 16000,
@@ -8638,7 +8638,7 @@
 				"hours": 4,
 				"loss_continues": false,
 				"mode": "Combat",
-				"name": "Committee on Finance: Hokkaido Shinkansen Acceleration",
+				"name": "Committee on Finance: Hokkaidō Shinkansen Acceleration",
 				"rewards": {
 					"Constituency support": 1,
 					"Funds": 32000,
@@ -8652,7 +8652,7 @@
 				"hours": 2,
 				"loss_continues": false,
 				"mode": "Combat",
-				"name": "Lobbyist Meeting on Hokkaido Shinkansen Acceleration",
+				"name": "Lobbyist Meeting on Hokkaidō Shinkansen Acceleration",
 				"rewards": {
 					"Funds": 13000,
 					"XP": 32
@@ -8663,7 +8663,7 @@
 				"hours": 4,
 				"loss_continues": false,
 				"mode": "Combat",
-				"name": "Committee on Construction and Development: Hokkaido Shinkansen Acceleration",
+				"name": "Committee on Construction and Development: Hokkaidō Shinkansen Acceleration",
 				"rewards": {
 					"Constituency support": 3,
 					"Funds": 32000,
@@ -8677,7 +8677,7 @@
 				"hours": 4,
 				"loss_continues": false,
 				"mode": "Combat",
-				"name": "Committee on Foreign Affairs: Hokkaido Shinkansen Acceleration",
+				"name": "Committee on Foreign Affairs: Hokkaidō Shinkansen Acceleration",
 				"rewards": {
 					"Funds": 32000,
 					"Party support": 2,
@@ -8690,7 +8690,7 @@
 				"hours": 4,
 				"loss_continues": false,
 				"mode": "Combat",
-				"name": "Party Caucus on Hokkaido Shinkansen Acceleration",
+				"name": "Party Caucus on Hokkaidō Shinkansen Acceleration",
 				"rewards": {
 					"Funds": 40000,
 					"Party support": 2,

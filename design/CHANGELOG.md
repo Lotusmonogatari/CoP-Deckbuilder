@@ -2479,3 +2479,11 @@ At each week's start the whip of your own party brings one **Directive**: an org
 | Tests | `tests/test_party_weekly_target.gd`, 12 tests: the rules, the data, a met and a missed week, going home, saving. |
 | Decisions (Cameron, 2026-11-29) | The whip always delivers it (never the researcher); the reward and penalty are standing with Party Headquarters as written; a week with no matching row has no Directive. |
 | Open | The cues spell "disucssion" in the "{Party Leader} is meeting..." lines (left as written). The Booster Name column is only checked against the Boosters tab; the game shows the Boosters tab's name. |
+
+## Whip cue lines, a re-cut Japanese font and the accented golden file (2026-11-29, Cameron; branch `claude/focused-rubin-dz896z`)
+
+| Piece | What was done |
+|---|---|
+| Whip cues | OP133 Isamu Takaoka (Deputy Party Whip) and OP134 Nobuko Ezaki (Chief Party Whip) each get 9 general Opponent Cues rows (Divisive, Emotional, Earnest; attack, gain, block; 5 lines each), OC3874 to OC3891, scoped to ST290. They already had 6 bill-specific CPTPP rows each; I wrongly said they had none. **Drafts for Cameron to rewrite.** |
+| Japanese font | `tools/subset_font.py` re-run (it needs the `fonttools` Python package, installed for the session only) so the shrunk fallback font has 澪, 翔 and 颯 from the new names. |
+| Golden file | `tests/fixtures/level_briefing_golden.json` now records "Hokkaidō Shinkansen Acceleration", the accented display name the workbook uses. |

@@ -81431,5 +81431,419 @@
     "cue_3_side": null,
     "cue_4_side": null,
     "cue_5_side": null
+  },
+  {
+    "cue_id": "OC3874",
+    "suit": "Divisive",
+    "verb": "attack",
+    "opponent_ids": [
+      "OP133"
+    ],
+    "cue_1": "I count heads. Yours is not in my column yet.",
+    "cue_2": "The chief asked me to ask. I would rather you answered.",
+    "cue_3": "Members who go their own way go it alone.",
+    "cue_4": "I would hate to report a defection.",
+    "cue_5": "You cannot sit on both sides of the aisle.",
+    "stage_ids": [
+      "ST290"
+    ],
+    "bill_ids": null,
+    "component_ids": null,
+    "cue_1_side": null,
+    "cue_2_side": null,
+    "cue_3_side": null,
+    "cue_4_side": null,
+    "cue_5_side": null
+  },
+  {
+    "cue_id": "OC3875",
+    "suit": "Divisive",
+    "verb": "gain",
+    "opponent_ids": [
+      "OP133"
+    ],
+    "cue_1": "The chief and I are counting the same numbers.",
+    "cue_2": "We know where every vote sits.",
+    "cue_3": "The caucus is tight. That is no accident.",
+    "cue_4": "Our side shows up. That is how this works.",
+    "cue_5": "I have the list. It is a good list.",
+    "stage_ids": [
+      "ST290"
+    ],
+    "bill_ids": null,
+    "component_ids": null,
+    "cue_1_side": null,
+    "cue_2_side": null,
+    "cue_3_side": null,
+    "cue_4_side": null,
+    "cue_5_side": null
+  },
+  {
+    "cue_id": "OC3876",
+    "suit": "Divisive",
+    "verb": "block",
+    "opponent_ids": [
+      "OP133"
+    ],
+    "cue_1": "That is above my desk. Ask the chief.",
+    "cue_2": "I only carry the count, not the reasons.",
+    "cue_3": "No comment on who is wavering.",
+    "cue_4": "I cannot say. I will not say.",
+    "cue_5": "Take it to the chief, not to me.",
+    "stage_ids": [
+      "ST290"
+    ],
+    "bill_ids": null,
+    "component_ids": null,
+    "cue_1_side": null,
+    "cue_2_side": null,
+    "cue_3_side": null,
+    "cue_4_side": null,
+    "cue_5_side": null
+  },
+  {
+    "cue_id": "OC3877",
+    "suit": "Emotional",
+    "verb": "attack",
+    "opponent_ids": [
+      "OP133"
+    ],
+    "cue_1": "Nobody enjoys this conversation. Least of all me.",
+    "cue_2": "You are making this harder on your friends.",
+    "cue_3": "People in this party have your back. Do you have theirs?",
+    "cue_4": "I am only here because I care how this ends.",
+    "cue_5": "Do not make me tell the chief you were not listening.",
+    "stage_ids": [
+      "ST290"
+    ],
+    "bill_ids": null,
+    "component_ids": null,
+    "cue_1_side": null,
+    "cue_2_side": null,
+    "cue_3_side": null,
+    "cue_4_side": null,
+    "cue_5_side": null
+  },
+  {
+    "cue_id": "OC3878",
+    "suit": "Emotional",
+    "verb": "gain",
+    "opponent_ids": [
+      "OP133"
+    ],
+    "cue_1": "I came up through the district offices. I remember.",
+    "cue_2": "These members are my friends before they are my votes.",
+    "cue_3": "I want everyone to leave this room still on speaking terms.",
+    "cue_4": "Believe me, I would rather be thanking you.",
+    "cue_5": "We look after each other. It is the whole point.",
+    "stage_ids": [
+      "ST290"
+    ],
+    "bill_ids": null,
+    "component_ids": null,
+    "cue_1_side": null,
+    "cue_2_side": null,
+    "cue_3_side": null,
+    "cue_4_side": null,
+    "cue_5_side": null
+  },
+  {
+    "cue_id": "OC3879",
+    "suit": "Emotional",
+    "verb": "block",
+    "opponent_ids": [
+      "OP133"
+    ],
+    "cue_1": "I know. I hear you. The answer is still the same.",
+    "cue_2": "Please do not take it personally.",
+    "cue_3": "I understand, truly. It changes nothing.",
+    "cue_4": "I wish I could say otherwise.",
+    "cue_5": "That is not mine to give away.",
+    "stage_ids": [
+      "ST290"
+    ],
+    "bill_ids": null,
+    "component_ids": null,
+    "cue_1_side": null,
+    "cue_2_side": null,
+    "cue_3_side": null,
+    "cue_4_side": null,
+    "cue_5_side": null
+  },
+  {
+    "cue_id": "OC3880",
+    "suit": "Earnest",
+    "verb": "attack",
+    "opponent_ids": [
+      "OP133"
+    ],
+    "cue_1": "Just tell me yes or no. I will take either.",
+    "cue_2": "Where does your vote land? I need to know.",
+    "cue_3": "A clear answer saves us both a lot of trouble.",
+    "cue_4": "I am asking nicely. The chief will not.",
+    "cue_5": "Say it plainly. I will write it down.",
+    "stage_ids": [
+      "ST290"
+    ],
+    "bill_ids": null,
+    "component_ids": null,
+    "cue_1_side": null,
+    "cue_2_side": null,
+    "cue_3_side": null,
+    "cue_4_side": null,
+    "cue_5_side": null
+  },
+  {
+    "cue_id": "OC3881",
+    "suit": "Earnest",
+    "verb": "gain",
+    "opponent_ids": [
+      "OP133"
+    ],
+    "cue_1": "I keep my word and my notes.",
+    "cue_2": "I would rather be clear than clever.",
+    "cue_3": "The count is honest because I count it myself.",
+    "cue_4": "Ask me anything about the schedule. I know it.",
+    "cue_5": "I have done this long enough to be fair about it.",
+    "stage_ids": [
+      "ST290"
+    ],
+    "bill_ids": null,
+    "component_ids": null,
+    "cue_1_side": null,
+    "cue_2_side": null,
+    "cue_3_side": null,
+    "cue_4_side": null,
+    "cue_5_side": null
+  },
+  {
+    "cue_id": "OC3882",
+    "suit": "Earnest",
+    "verb": "block",
+    "opponent_ids": [
+      "OP133"
+    ],
+    "cue_1": "I told you what I know.",
+    "cue_2": "That is as plain as I can make it.",
+    "cue_3": "It does not get simpler by asking twice.",
+    "cue_4": "I stand by the count.",
+    "cue_5": "That is all I have. Truly.",
+    "stage_ids": [
+      "ST290"
+    ],
+    "bill_ids": null,
+    "component_ids": null,
+    "cue_1_side": null,
+    "cue_2_side": null,
+    "cue_3_side": null,
+    "cue_4_side": null,
+    "cue_5_side": null
+  },
+  {
+    "cue_id": "OC3883",
+    "suit": "Divisive",
+    "verb": "attack",
+    "opponent_ids": [
+      "OP134"
+    ],
+    "cue_1": "The party counts its friends in the lobby, not the lounge.",
+    "cue_2": "You are with the caucus or you are with the critics.",
+    "cue_3": "I keep a list. Your name moves up it, or down.",
+    "cue_4": "Loyalty is not a mood. It is a vote.",
+    "cue_5": "Choose a side before the side chooses you.",
+    "stage_ids": [
+      "ST290"
+    ],
+    "bill_ids": null,
+    "component_ids": null,
+    "cue_1_side": null,
+    "cue_2_side": null,
+    "cue_3_side": null,
+    "cue_4_side": null,
+    "cue_5_side": null
+  },
+  {
+    "cue_id": "OC3884",
+    "suit": "Divisive",
+    "verb": "gain",
+    "opponent_ids": [
+      "OP134"
+    ],
+    "cue_1": "The caucus is behind me. All of it.",
+    "cue_2": "A united party does not need to shout.",
+    "cue_3": "Every member I count is a door you cannot use.",
+    "cue_4": "Order is not the enemy of principle.",
+    "cue_5": "I speak for a party that votes together.",
+    "stage_ids": [
+      "ST290"
+    ],
+    "bill_ids": null,
+    "component_ids": null,
+    "cue_1_side": null,
+    "cue_2_side": null,
+    "cue_3_side": null,
+    "cue_4_side": null,
+    "cue_5_side": null
+  },
+  {
+    "cue_id": "OC3885",
+    "suit": "Divisive",
+    "verb": "block",
+    "opponent_ids": [
+      "OP134"
+    ],
+    "cue_1": "That is a matter for the caucus room, not this one.",
+    "cue_2": "I do not discuss who votes how.",
+    "cue_3": "Your question assumes I have a doubt. I do not.",
+    "cue_4": "The party's position is the party's position.",
+    "cue_5": "Take it up in caucus, where it belongs.",
+    "stage_ids": [
+      "ST290"
+    ],
+    "bill_ids": null,
+    "component_ids": null,
+    "cue_1_side": null,
+    "cue_2_side": null,
+    "cue_3_side": null,
+    "cue_4_side": null,
+    "cue_5_side": null
+  },
+  {
+    "cue_id": "OC3886",
+    "suit": "Emotional",
+    "verb": "attack",
+    "opponent_ids": [
+      "OP134"
+    ],
+    "cue_1": "Do you know how many members you have let down?",
+    "cue_2": "They trusted you with their seat on the committee.",
+    "cue_3": "A promise to the party is a promise to its people.",
+    "cue_4": "Think of who stands behind you when you walk out.",
+    "cue_5": "It hurts the whole bench when one of us wavers.",
+    "stage_ids": [
+      "ST290"
+    ],
+    "bill_ids": null,
+    "component_ids": null,
+    "cue_1_side": null,
+    "cue_2_side": null,
+    "cue_3_side": null,
+    "cue_4_side": null,
+    "cue_5_side": null
+  },
+  {
+    "cue_id": "OC3887",
+    "suit": "Emotional",
+    "verb": "gain",
+    "opponent_ids": [
+      "OP134"
+    ],
+    "cue_1": "I have sat with these members through their hardest weeks.",
+    "cue_2": "They come to me because I listen.",
+    "cue_3": "A party is people who show up for each other.",
+    "cue_4": "I have never asked for more than they could give.",
+    "cue_5": "Their trust is the only authority I have.",
+    "stage_ids": [
+      "ST290"
+    ],
+    "bill_ids": null,
+    "component_ids": null,
+    "cue_1_side": null,
+    "cue_2_side": null,
+    "cue_3_side": null,
+    "cue_4_side": null,
+    "cue_5_side": null
+  },
+  {
+    "cue_id": "OC3888",
+    "suit": "Emotional",
+    "verb": "block",
+    "opponent_ids": [
+      "OP134"
+    ],
+    "cue_1": "I will not hear that from someone who skipped the meeting.",
+    "cue_2": "That is unfair, and you know it.",
+    "cue_3": "Do not put words in the caucus's mouth.",
+    "cue_4": "We take care of our own. That is all.",
+    "cue_5": "Leave the members out of this.",
+    "stage_ids": [
+      "ST290"
+    ],
+    "bill_ids": null,
+    "component_ids": null,
+    "cue_1_side": null,
+    "cue_2_side": null,
+    "cue_3_side": null,
+    "cue_4_side": null,
+    "cue_5_side": null
+  },
+  {
+    "cue_id": "OC3889",
+    "suit": "Earnest",
+    "verb": "attack",
+    "opponent_ids": [
+      "OP134"
+    ],
+    "cue_1": "Tell me plainly where you stand.",
+    "cue_2": "I need a straight answer for the record.",
+    "cue_3": "If you doubt the party's line, say why.",
+    "cue_4": "A vote is a promise. Will you keep yours?",
+    "cue_5": "I would rather hear no than be surprised.",
+    "stage_ids": [
+      "ST290"
+    ],
+    "bill_ids": null,
+    "component_ids": null,
+    "cue_1_side": null,
+    "cue_2_side": null,
+    "cue_3_side": null,
+    "cue_4_side": null,
+    "cue_5_side": null
+  },
+  {
+    "cue_id": "OC3890",
+    "suit": "Earnest",
+    "verb": "gain",
+    "opponent_ids": [
+      "OP134"
+    ],
+    "cue_1": "I mean what I say, and I say it early.",
+    "cue_2": "My door is open to members who disagree, in private.",
+    "cue_3": "Honest counting beats comfortable guessing.",
+    "cue_4": "I ask only what the party asked of me.",
+    "cue_5": "The party's trust is earned the slow way.",
+    "stage_ids": [
+      "ST290"
+    ],
+    "bill_ids": null,
+    "component_ids": null,
+    "cue_1_side": null,
+    "cue_2_side": null,
+    "cue_3_side": null,
+    "cue_4_side": null,
+    "cue_5_side": null
+  },
+  {
+    "cue_id": "OC3891",
+    "suit": "Earnest",
+    "verb": "block",
+    "opponent_ids": [
+      "OP134"
+    ],
+    "cue_1": "I have answered that. Plainly.",
+    "cue_2": "The answer has not changed because the question did.",
+    "cue_3": "I will not pretend the numbers say otherwise.",
+    "cue_4": "Ask me again in caucus. The answer will match.",
+    "cue_5": "Fair question. Wrong room.",
+    "stage_ids": [
+      "ST290"
+    ],
+    "bill_ids": null,
+    "component_ids": null,
+    "cue_1_side": null,
+    "cue_2_side": null,
+    "cue_3_side": null,
+    "cue_4_side": null,
+    "cue_5_side": null
   }
 ]
