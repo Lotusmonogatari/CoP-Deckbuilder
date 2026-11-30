@@ -401,3 +401,4 @@ The September and October 2026 work is summarized at the top of `design/CHANGELO
 - Guidance documents brought up to date for content, style, standards and phrasing (2026-11-30, Cameron; branch `claude/focused-rubin-dz896z`)
 - Stale Election Strength notes corrected (2026-11-30, Cameron; branch `claude/focused-rubin-dz896z`)
 - Two tester reports: extra turns deal their questions, and the room rules say the bar resets between opponents (2026-11-30, Cameron; branch `claude/focused-rubin-dz896z`)
+- The whip's card no longer appears over "Choose your champion" (2026-11-30, Cameron; branch `claude/focused-rubin-dz896z`)

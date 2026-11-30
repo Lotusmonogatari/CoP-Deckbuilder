@@ -56,6 +56,14 @@ func _run() -> void:
 	var report := _texts(office.get_node("NewWeekPanel"))
 	_expect(report.contains("Directive was met"), "going home says the target was met")
 	_expect(GameState.weekly_directive_active() and GameState.weekly_directive_cue_unseen(), "and the new week has a Directive waiting, from its cue")
+	# Tester report 2026-11-30: the whip's card came up over "Choose your champion". With the New Game screen owed, no card is shown.
+	GameState.weekly_directive = {"week": 9, "booster_id": "BO10", "target": 10, "moved": 0, "reward": [], "penalty": [], "none": false}
+	GameState.awaiting_new_game = true
+	await _open_office()
+	var champion_office := get_tree().current_scene
+	_expect(not (champion_office.get_node("DirectivePanel") as Overlay).visible, "no Directive card over the New Game screen")
+	_expect((champion_office.get_node("NewGamePanel") as Overlay).visible, "the New Game screen is the one that is up")
+	GameState.awaiting_new_game = false
 	OS.set_environment("COP_NO_RANDOM_EVENTS", "1")
 	OS.set_environment("COP_NO_DIRECTIVE_CARD", "1")
 	_finish()

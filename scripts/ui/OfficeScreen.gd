@@ -561,18 +561,22 @@ func _build() -> void:
 	_refresh_resources()
 	_refresh_calendar()
 	# The campaign's own cards come before anything else that day (P20 phase D); each closes into a fresh build, which checks for the next.
-	if not _week_report_open and (_show_campaign_card_if_due() or _show_blunder_if_any() or _show_accusation_if_any() or _show_directive_if_unseen()):
+	# Nothing owed to the run comes up while the New Game screen is about to open (a first launch, or the restyle that reloads the Office
+	# when a theme is tried there): the whip's Directive appeared over "Choose your champion" before this check (tester report, 2026-11-30).
+	var choosing_champion := GameState.awaiting_new_game or not _resume_new_game.is_empty()
+	if not _week_report_open and not choosing_champion and (_show_campaign_card_if_due() or _show_blunder_if_any() or _show_accusation_if_any() or _show_directive_if_unseen()):
 		_building = false
 		return
-	_show_trigger_alerts_if_any()
-	_show_broken_promises_if_any()
-	_show_resume_choice_if_in_level()
-	if not _show_lapses_if_any() and not _show_followup_if_due() and not _show_dated_event_if_due() and not _show_activation_if_pending():
-		_show_random_event_if_due()
-	_show_week_over_if_due()
-	_show_forced_special_if_due()
-	if not _week_report_open and _venues != null:
-		_venues.show_campaign_banner_if_due()
+	if not choosing_champion:
+		_show_trigger_alerts_if_any()
+		_show_broken_promises_if_any()
+		_show_resume_choice_if_in_level()
+		if not _show_lapses_if_any() and not _show_followup_if_due() and not _show_dated_event_if_due() and not _show_activation_if_pending():
+			_show_random_event_if_due()
+		_show_week_over_if_due()
+		_show_forced_special_if_due()
+		if not _week_report_open and _venues != null:
+			_venues.show_campaign_banner_if_due()
 	_install_room_objects()
 	_building = false
 	_maybe_show_staff_report.call_deferred()
