@@ -10,8 +10,9 @@ extends RefCounted
 
 const SIZE := Vector2(330, 170)
 const EDGE_WIDTH := 4
-## The compact square (a short screen or a big text size): 100 px tall, no weekday row.
-const COMPACT_HEIGHT := 100.0
+## The compact square (a short screen or a big text size): the same three rows, tighter. The weekday row is never dropped (Cameron, 2026-11-30:
+## the District office's calendar lost its day).
+const COMPACT_HEIGHT := 126.0
 
 
 ## The square, empty; refresh() fills it from the run.
@@ -138,7 +139,7 @@ static func refresh(square: PanelContainer) -> void:
 	(square.find_child("CalendarHours", true, false) as Label).text = GameState.calendar_hours_text()
 	var weekday := square.find_child("CalendarWeekday", true, false) as Label
 	weekday.text = GameState.calendar_weekday_text()
-	weekday.visible = not weekday.text.is_empty() and not bool(square.get_meta("compact", false))   # the Ainu calendar has two levels only
+	weekday.visible = not weekday.text.is_empty()   # the Ainu calendar has two levels only
 
 
 ## Compact or full height (the Office turns it on when the front page does not fit).

@@ -15,6 +15,27 @@ extends RefCounted
 const TILE_HEIGHT := 122.0
 const GRID_NAME := "StyleTiles"
 
+## How the buttons under the tiles behave when some of them are not available (Cameron, 2026-11-30: the gaps looked bad). TEMPORARY: the four are
+## built so Cameron can see them and choose; the environment variable COP_OFFICE_BUTTONS picks one until then.
+##   gap   the hidden button takes no room; the stack sits flush under the tiles
+##   pin   the action buttons sit in a block at the bottom edge; spare room is between the tiles and the block
+##   grid  End the Work Week, Step out and Paperwork are tiles in the same grid as the others
+##   all   the grid, with every unlocked button shown and greyed with its reason (Promises too)
+const LAYOUT_GAP := "gap"
+const LAYOUT_PIN := "pin"
+const LAYOUT_GRID := "grid"
+const LAYOUT_ALL := "all"
+
+
+static func layout() -> String:
+	var wanted := OS.get_environment("COP_OFFICE_BUTTONS")
+	return wanted if wanted in [LAYOUT_PIN, LAYOUT_GRID, LAYOUT_ALL] else LAYOUT_GAP
+
+
+## True when the layout shows every unlocked button, greyed with a reason when it cannot be used.
+static func shows_all() -> bool:
+	return layout() == LAYOUT_ALL
+
 
 ## `buttons`: events, promises, staff, marketplace, results, admin, start.
 static func install(office: Control, buttons: Dictionary) -> void:
@@ -35,10 +56,16 @@ static func install(office: Control, buttons: Dictionary) -> void:
 	column.move_child(grid, start.get_index() + 1)
 	var order: Array = ["events", "promises", "staff", "marketplace"] if style == UiStyles.BROADCAST \
 		else ["events", "promises", "staff", "marketplace", "results", "admin"]
+	var joins_grid := layout() in [LAYOUT_GRID, LAYOUT_ALL]
+	if joins_grid:
+		order.append_array(["step", "paperwork", "week"])
 	for key: String in order:
 		var button: Button = buttons.get(key)
 		if button != null:
 			_into(button, grid, style)
+	var step_row := office.find_child("StepOutRow", true, false) as Control
+	if joins_grid and step_row != null:
+		step_row.visible = false   # its two buttons are tiles now
 	if style == UiStyles.BROADCAST:
 		# Reputation and Results is a wide bar with Administration beside it.
 		var bar := HBoxContainer.new()
@@ -56,6 +83,26 @@ static func install(office: Control, buttons: Dictionary) -> void:
 			admin.size_flags_horizontal = 0
 			admin.custom_minimum_size.x = 300.0
 	_style_start(start, style)
+	if layout() == LAYOUT_PIN:
+		_pin_actions(office, column)
+
+
+## The block of action buttons at the bottom edge: End the Work Week and the Step out row, with the spare room above them.
+static func _pin_actions(office: Node, column: Control) -> void:
+	var spacer := Control.new()
+	spacer.name = "PinSpacer"
+	spacer.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	spacer.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var block := VBoxContainer.new()
+	block.name = "ActionBlock"
+	block.add_theme_constant_override("separation", 14)
+	column.add_child(spacer)
+	column.add_child(block)
+	for node_name: String in ["WeekButton", "StepOutRow"]:
+		var node := office.find_child(node_name, true, false)
+		if node != null and node.get_parent() != null:
+			node.get_parent().remove_child(node)
+			block.add_child(node)
 
 
 ## The font size at which the longest word of a tile's label fits the tile: the base size when it already fits, otherwise scaled down in

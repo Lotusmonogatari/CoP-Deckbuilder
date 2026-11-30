@@ -1117,6 +1117,7 @@
   "office.places_per_role": "Places per role",
   "office.pressure_raised": "Political Pressure raised to {name}.",
   "office.promises": "Promises ({count})",
+  "office.promises_none": "Promises · none owed",
   "office.record_bills_empty": "None yet — a strong enough influence swing can flip a close vote.",
   "office.record_bills_heading": "Bills you've flipped",
   "office.record_law_absent_failed": "{name}: failed in your absence.",

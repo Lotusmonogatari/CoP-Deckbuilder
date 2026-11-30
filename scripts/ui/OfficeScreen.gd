@@ -425,7 +425,8 @@ func _install_room_objects() -> void:
 		# Broadcast and Woodblock arrange the same buttons as tiles (OfficeLayouts).
 		OfficeLayouts.install(self, {"start": _start_button, "events": _events_button, "promises": _promises_button,
 			"staff": _management_button, "marketplace": find_child("InventoryButton", true, false) as Button,
-			"results": _reputation_button, "admin": find_child("AdministrationButton", true, false) as Button})
+			"results": _reputation_button, "admin": find_child("AdministrationButton", true, false) as Button,
+			"week": _week_button, "step": find_child("StepOutButton", true, false) as Button, "paperwork": find_child("PaperworkButton", true, false) as Button})
 		OfficeLayouts.dress_lower_buttons(self)
 		_dress_docket()
 		return
@@ -716,8 +717,11 @@ func _refresh_calendar() -> void:
 		_dress_docket()   # the docket's "hours left" line follows the calendar
 	DuesBox.refresh(_dues_box)
 	if _promises_button != null:
-		_promises_button.visible = not GameState.promises.is_empty()
-		_promises_button.text = Text.say("office.promises", {"count": GameState.promises.size()})
+		var none_owed := GameState.promises.is_empty()
+		# In the "show all" layout the Promises button stays and is greyed with its reason (Cameron, 2026-11-30).
+		_promises_button.visible = not none_owed or OfficeLayouts.shows_all()
+		_promises_button.disabled = none_owed
+		_promises_button.text = Text.say("office.promises_none" if none_owed else "office.promises", {"count": GameState.promises.size()})
 	if _week_button == null:
 		return
 	var mid_level := GameState.is_in_level()
