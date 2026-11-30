@@ -126,6 +126,20 @@ static func stage_is_percent(stage: Dictionary) -> bool:
 	return bool(stage.get("bar_as_percent", false)) or str(stage.get("bar_value_kind", "")) == "Percentage"
 
 
+## A bar value read as a share of its room (2026-11-30, Cameron: "the unit symbol needs to match the measurement"). The engine counts
+## in the room's own points, and a room need not be 100 points (a 50-point Consensus room: 43 points is 86%). A "%" is only shown with
+## this share, so 43 of 50 reads 86% and a 100-point room reads the same as its points. `maximum` <= 0 leaves the value as it is.
+static func share_of_room(value: int, maximum: int) -> int:
+	if maximum <= 0:
+		return value
+	return roundi(float(value) * 100.0 / float(maximum))
+
+
+## The same for a stage row: its own room size (Bar max), 100 where the row gives none.
+static func stage_share(stage: Dictionary, value: int) -> int:
+	return share_of_room(value, SafeNum.to_int(stage.get("bar_max"), 100))
+
+
 ## True where the Living Office bar draws one seat per head: a room of people counted as people (a shared
 ## pool measured in seats or members). A share of an audience, a tone, an interest level and a single score
 ## are not heads, so they are drawn as a continuous arc that fills like the plain bar (Cameron, 2026-11-18).

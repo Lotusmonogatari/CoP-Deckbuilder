@@ -117,23 +117,27 @@ static func _winning(stage: Dictionary) -> String:
 	var unit := str(stage.get("bar_unit", "support")).to_lower()
 	if threshold <= 0:
 		return Text.say("brief.winning.hold")
+	# A room read as a share names the line as a share ("reach 70% consensus"), whatever its size in points.
+	var line: Variant = threshold
+	if BarModel.stage_is_percent(stage):
+		line = "%d%%" % BarModel.stage_share(stage, threshold)
 
 	# A TV debate whose line rises each turn says by how much.
 	if (str(stage.get("bar_model", "")) == "Survival"
 			and stage.get("threshold_rise_min") != null
 			and stage.get("threshold_rise_max") != null
 			and int(stage.get("threshold_rise_max")) > 0):
-		return Text.say("brief.winning.survival_rising", {"count": threshold, "unit": unit,
+		return Text.say("brief.winning.survival_rising", {"count": line, "unit": unit,
 			"min": int(stage.get("threshold_rise_min")), "max": int(stage.get("threshold_rise_max"))})
 
 	match str(stage.get("sequence_mode", "single")):
 		"reset":
-			return Text.say("brief.winning.reset", {"count": threshold, "unit": unit})
+			return Text.say("brief.winning.reset", {"count": line, "unit": unit})
 		"continuous":
 			return Text.say("brief.winning.continuous",
-				{"count": threshold, "unit": unit})
+				{"count": line, "unit": unit})
 		"stream":
-			return Text.say("brief.winning.stream", {"count": threshold, "unit": unit})
+			return Text.say("brief.winning.stream", {"count": line, "unit": unit})
 		_:
 			return Text.say("brief.winning.single",
-				{"count": threshold, "unit": unit})
+				{"count": line, "unit": unit})

@@ -1054,7 +1054,7 @@ func _check_turn_limit() -> void:
 		# the room should not close on a headcount, and a TV debate should
 		# close on press tone rather than on "support".
 		var closing := (_words.say("outcome.reason.percent_of_room",
-				{"count": state.player_score()})
+				{"count": BarModel.stage_share(_stage, state.player_score())})
 			if BarModel.stage_is_percent(_stage)
 			else _words.say("outcome.reason.amount_of_unit", {
 				"count": state.player_score(),

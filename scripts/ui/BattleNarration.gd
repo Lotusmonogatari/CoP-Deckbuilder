@@ -35,7 +35,8 @@ static func is_a_room(state: BattleState) -> bool:
 ## Cameron's reason: a caucus is 20 people in one party and 10 in another,
 ## and he does not want to restate the arithmetic every time the party's
 ## size changes. The bar is already 0-100, so the percentage is the number
-## that is already there — this is a label, not a conversion.
+## that is already there. Where a room is not 100 points (a 50-point Consensus room) the number is converted to a share before the "%" goes
+## on it (BarModel.share_of_room, 2026-11-30): 43 of 50 reads 86%, not "43%".
 static func is_percent(stage: Dictionary) -> bool:
 	return BarModel.stage_is_percent(stage)
 
@@ -53,7 +54,7 @@ static func unit_noun(stage: Dictionary, count: int) -> String:
 ## "3 seats", "1 seat", "3%" — a quantity with its unit attached.
 static func quantity(stage: Dictionary, count: int) -> String:
 	if is_percent(stage):
-		return "%d%%" % count
+		return "%d%%" % BarModel.stage_share(stage, count)
 	return "%d %s" % [count, unit_noun(stage, count)]
 
 
@@ -199,6 +200,10 @@ static func _split_detail(stage: Dictionary, split: Dictionary, from_whom: Strin
 
 	var undecided := int(split.get("from_undecided", 0))
 	var other := int(split.get("from_other_side", 0))
+	# In a room read as a share the pieces are shares too, so they add up to the "%" in the sentence before them.
+	if is_percent(stage):
+		undecided = BarModel.stage_share(stage, undecided)
+		other = BarModel.stage_share(stage, other)
 
 	# Both halves only matter when there are two of them. "3 from the
 	# undecided" when that is all there was adds a clause and no information.

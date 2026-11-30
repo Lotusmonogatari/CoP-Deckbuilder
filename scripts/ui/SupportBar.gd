@@ -259,7 +259,7 @@ static func caption_text(figure: String, metric: String, to_line: String, scored
 ## different sizes of thing.
 func _amount(value: int) -> String:
 	if as_percent:
-		return "%d%%" % value
+		return "%d%%" % BarModel.share_of_room(value, maximum)
 	return str(value)
 
 
