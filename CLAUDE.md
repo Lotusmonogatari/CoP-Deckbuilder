@@ -61,7 +61,7 @@ You are the sole programmer on a solo-developer mobile game. The designer (Camer
 
 ## 6. Data contract
 
-`design/Game_Workbook.xlsx` is exported by `tools/export_data.py` into `data/*.json`; the exporter maps each tab (some outputs are objects or nested structures) and validates cross-references, wording and ID ranges. `DataDB` loads every file, validates it again, and prints a readable error report. The current snapshot (2026-11-29): 122 levels, 290 stages, 32 organizations, 53 backings, 70 cards, 134 opponents, 6 parties, 52 floor-vote bills, 194 visitors (581 visitor questions), 127 events, 44 shop items, 21 staff, 64 staff tasks, 180 bill components, 9 cosmetic packages, 25 Decision! scenes, 127 Area Characters, 6 Campaign Staff, 107 Party Weekly Targets, about 1,950 Text rows (`design/NEW_CHAT_STARTUP.md` keeps the current counts).
+`design/Game_Workbook.xlsx` is exported by `tools/export_data.py` into `data/*.json`; the exporter maps each tab (some outputs are objects or nested structures) and validates cross-references, wording and ID ranges. `DataDB` loads every file, validates it again, and prints a readable error report. The current snapshot (2026-11-30): 122 levels, 290 stages, 32 organizations, 53 backings, 70 cards, 134 opponents, 6 parties, 52 floor-vote bills, 194 visitors (581 visitor questions), 127 events, 44 shop items, 21 staff, 64 staff tasks, 180 bill components, 9 cosmetic packages, 25 Decision! scenes, 127 Area Characters, 92 venue milestones, 6 Campaign Staff, 107 Party Weekly Targets, a drafted Rumor!/Scandal! pool (64 accusers, 65 claims, 7 outlets), about 1,960 Text rows (`design/NEW_CHAT_STARTUP.md` keeps the current counts).
 
 | Group | Files (`data/`) |
 |---|---|
@@ -397,3 +397,5 @@ The September and October 2026 work is summarized at the top of `design/CHANGELO
 - Cleanup pass, start-up guide refresh and a content review (2026-11-29, Cameron; branch `claude/focused-rubin-dz896z`)
 - Drafted: the Rumor! and Scandal! pool and 40 venue milestones (2026-11-29, Cameron; branch `claude/focused-rubin-dz896z`)
 - P21 phase D: Rumor! and Scandal! cards, answers, growth and colleagues (2026-11-29, Cameron; branch `claude/focused-rubin-dz896z`)
+- The drafted pool approved, PR07 named, temporary Reputation triggers for H01 and H06 (2026-11-29, Cameron; branch `claude/focused-rubin-dz896z`)
+- Guidance documents brought up to date for content, style, standards and phrasing (2026-11-30, Cameron; branch `claude/focused-rubin-dz896z`)

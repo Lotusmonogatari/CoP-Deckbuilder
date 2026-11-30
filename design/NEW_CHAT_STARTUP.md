@@ -1,4 +1,4 @@
-# Coliseum of Parliament: new session start-up (2026-11-29, refreshed after the in-place and cleanup passes)
+# Coliseum of Parliament: new session start-up (2026-11-30, refreshed after the Rumor! and Scandal! build and the guidance-document review)
 
 Point the assistant at this file at the start of a new session. The brief and the working rules are in `CLAUDE.md`; `README.md` is the short snapshot. This guide replaces the 2026-11-22 version.
 
@@ -7,10 +7,10 @@ Point the assistant at this file at the start of a new session. The brief and th
 | Item | State |
 |---|---|
 | Game | Godot 4.5, GDScript, portrait mobile card battler. Fictional nation Yezo (101 seats, floor majority 51, no early elections). |
-| Repo and branches | `lotusmonogatari/cop-deckbuilder`. Work on the designated session branch; merge to `main` only after `tools/verify.sh` says "All checks passed". `main` holds everything up to the in-place update work (41cc8f8, 2026-11-29); the 2026-11-29 cleanup pass is on `claude/focused-rubin-dz896z` and merges on Cameron's "merge". |
+| Repo and branches | `lotusmonogatari/cop-deckbuilder`. Work on the designated session branch; merge to `main` only after `tools/verify.sh` says "All checks passed" and Cameron says merge. `main` and `claude/focused-rubin-dz896z` were identical at 41dc2aa (2026-11-30); the guidance-document update after it is on the branch only. |
 | Workbook | `design/Game_Workbook.xlsx` |
-| Content (`data/`) | 290 stage rows, 122 levels, 70 cards, 32 organizations, 134 opponents (OP133 and OP134 are the whips), 52 floor-vote bills, 194 visitors (VI175 and VI176 the whips, VI177 to VI194 the area characters promoted) and 581 visitor questions, 127 events, 44 shop items, 21 staff, 64 staff tasks in 8 families, 180 bill components, 9 cosmetic packages, 118 Places, 25 Decision! scenes, 127 Area Characters, 6 Campaign Staff, 107 Party Weekly Targets, 52 Venue Milestones, about 3,900 Opponent Cues rows and about 1,950 Text rows. `design/CHANGELOG.md` has the detail. |
-| Tests | About 2,950 GUT tests (about 283 scripts) and 65 real-click interaction tests. `tools/verify.sh` (export, compile of every script, unit tests, click tests, and the text sweep in three styles at three text sizes) takes about 15 to 18 minutes; `hand_input_test` is a known font-load flake (rerun the gate); `aspect_matrix_test` was a real Large-text layout bug, fixed on 2026-11-29 (see open item 25). |
+| Content (`data/`) | 290 stage rows, 122 levels, 70 cards, 32 organizations, 134 opponents (OP133 and OP134 are the whips), 52 floor-vote bills, 194 visitors (VI175 and VI176 the whips, VI177 to VI194 the area characters promoted) and 581 visitor questions, 127 events, 44 shop items, 21 staff, 64 staff tasks in 8 families, 180 bill components, 9 cosmetic packages, 118 Places, 25 Decision! scenes, 127 Area Characters, 6 Campaign Staff, 107 Party Weekly Targets, 92 Venue Milestones, 64 Accusers, 65 Claims, 7 Outlets, about 3,900 Opponent Cues rows and 1,956 Text rows. `design/CHANGELOG.md` has the detail. |
+| Tests | About 2,990 GUT tests (about 285 scripts) and 66 real-click interaction tests. `tools/verify.sh` (export, compile of every script, unit tests, click tests, and the text sweep in three styles at three text sizes) takes about 15 to 18 minutes; `hand_input_test` is a known font-load flake (rerun the gate); `aspect_matrix_test` was a real Large-text layout bug, fixed on 2026-11-29 (see open item 25). |
 | Missing | All audio files, most character art (opponents, students, PC02/PC03; every visitor now has a picture), 8 goods icons, `OUT_NEIGHBORHOOD`, and the two-offices art (four District office pictures, `TRAIN_INTERIOR`, `TICKET_*` icons, the three District rooms; a labelled placeholder shows until each exists). No real-phone build yet (milestone M6). |
 
 ## 2. The document map

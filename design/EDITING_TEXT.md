@@ -39,6 +39,14 @@ It rewrites `data/*.json` and prints a report. Read the last line:
 | Which organization a question's theme belongs to | **Question Themes** | Organization |
 | How well each suit answers a question | the five question tabs | Earnest … Duplicitous |
 | Anything else on any screen | **Text** | English |
+| What the party whip says when a week begins (the Directive) | **Party Weekly Targets** | Directive Cue |
+| What happens (a sentence) when a venue activity reaches a count | **Venue Milestones** | Result Text |
+| What a venue activity says when it is done | **Venue Activities** | Result Text |
+| A line heard at a venue (chatter, a tip, an overheard line) | **Venue Lines** | Text |
+| A person met in passing (name, title) | **Area Characters** | Name, Name JP, Romaji, Title |
+| A scene's title and what it says | **Events** and **Event Choices** (a Decision! scene's own row is in **Decision Scenes**) | Title, Flavor, Choice Text, Result Text |
+| What a Rumor! or Scandal! says, who says it and which paper prints it | **Claims**, **Accusers**, **Outlets** | Claim (EN); Accuser (EN), Title, Group (EN); Outlet (EN) |
+| A visitor's questions and answers | **Visitor Questions** | Question, Choice texts, Response |
 | A level's description | **Levels** worksheet | Level Description |
 | The four standing names | **Sanban** | ask first — see the warning below |
 
@@ -240,6 +248,21 @@ is voted on.
 
 ---
 
+## 6b · Words that are not in the Text tab (2026-11-30)
+
+A sentence the game says is in the Text tab **unless it belongs to one row of a content tab**: an event's flavor and choices (Events, Event Choices), a visitor's questions, a card's cue, a claim's sentence (Claims), a milestone's gift (Venue Milestones), a venue line (Venue Lines), a Directive's cue (Party Weekly Targets). Those are edited in their own tab and are checked by that tab's rules (word limits, slots, no gendered word about an unnamed person; `design/CONTENT_GUIDE.md` has each). A claim's `{slot}` is filled by the game: `{player}`, `{accuser_full}`, `{outlet}`, `{colleague}`; do not invent others.
+
+Four rules hold everywhere:
+
+- **Say "None", not "0",** for a part that costs or gives nothing, and write an amount as "12,000円" (thousands commas, 円). A Text row may say just "None" (the export treats the Text tab's English column as a sentence column; in other tabs "None", "N/A" and "TBD" mean an empty cell).
+- **American spelling.** Dates YY.MM.DD. No exclamation mark except in the system names Blunder!, Rumor!, Scandal!, Decision! and Campaign Moment!.
+- **A person who is not named gets no he or she, no man or woman.** (`tests/test_events_genderless.gd` catches it.)
+- **Mark Claude's drafts.** A batch written by Claude carries "Claude's draft YYYY-MM-DD" in the row's Note, so Cameron can find his rewrites.
+
+**Removing a Text row nothing asks for** is a code-side job (`WB.delete_row` in `tools/workbook/wbx.py`, with a script saved under `tools/workbook/archive/`), done only on Cameron's say-so; the export lists the rows nothing asks for. A row the exporter lists may still be used by a key the code builds (`office.trigger.*`, `hint.*`): check before deleting.
+
+---
+
 ## 7 · The four names that are **not** just wording
 
 **Constituency support**, **Reputation**, **Funds** and **Party support**
@@ -271,7 +294,7 @@ Run that, and the change is recorded. The repository then shows exactly
 which lines you changed and to what.
 
 If you skip it, nothing breaks in the game — only the test suite complains,
-naming the line.
+naming the line. (Tests read the workbook's own wording rather than a typed copy, so rewording a button or a heading does not break one; only this snapshot notices.)
 
 ---
 

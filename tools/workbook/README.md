@@ -29,14 +29,14 @@ w.save()
 
 ## After every edit
 
-1. `python3 tools/export_data.py` must end with "No errors".
+1. `python3 tools/export_data.py` must end with "No errors". **Read the last lines of its own output, not a filtered view**: if the exporter itself crashes (a Python traceback), a `grep` for "No errors" prints nothing and looks like silence, not failure (this hid a crash on 2026-11-29). Check the exit code too (`echo $?` is 0).
 2. Confirm only the sheets you meant changed (compare the zip members byte for byte; `selftest.py` shows the idea).
 3. `tools/verify.sh`, then commit the workbook **and** the regenerated `data/*.json` together.
 4. Keep a copy before a big edit (`cp ... /tmp/...`), because the workbook is binary and a bad edit is hard to diff.
 
 `python3 tools/workbook/selftest.py` checks the helper against a throwaway copy.
 
-Adding a whole new sheet, header comments (notes) and the other bigger operations were done with hand-built XML parts; the batch scripts in `archive/` show how.
+Adding a whole new sheet: `wbx.add_sheet(path, name, headers, rows, widths)` (a function of the module, not of `WB`; plain inline strings, numbers stay numbers) appends it at the end; then give the tab a spec in `tools/export_data.py` (`SHEETS`, with `"optional_sheet": True` so older copies still export) and its checks. `archive/pool_draft_2026-11-29.py` is a worked example (the Accusers, Claims and Outlets tabs). `WB.set_cell` writes one cell, `WB.append_row` adds a row, `WB.delete_row` removes one; always `w.save()` last. Header comments (notes) and the other bigger operations were done with hand-built XML parts; the batch scripts in `archive/` show how. A batch script should be safe to run twice (skip what already exists) and say what it did.
 
 ## `archive/`: the scripts that built the content batches
 
