@@ -2656,3 +2656,10 @@ A tester saw the Market jolt after buying, "as if wanting to scroll back to the 
 | `design/GAME_DESIGN.md` | The week section describes the whip's Directive and the Blunder!, Rumor! and Scandal! loop; the draft content note includes the pool and the milestones. |
 | `tools/workbook/README.md` | Read the whole export output (a filtered view hid a crash); how to add a whole tab with `add_sheet`; the helpers a batch script uses. |
 | `design/NEW_CHAT_STARTUP.md`, `CLAUDE.md` | Counts, the branch and merge state. |
+
+## Two fixes from the PC04 screenshots (2026-11-30, Cameron: "Show screenshots of pc04 scandal"; branch `claude/focused-rubin-dz896z`)
+
+| Piece | What was done |
+|---|---|
+| Greyed answers keep their name | On the Rumor!/Scandal! card a button that cannot be pressed said only the reason, so two different answers both read "Not enough credibility." Each greyed answer now reads its own name and price, with the reason beneath it ("Answer it with credibility (40) / Not enough credibility."). The shop's one-button rows still say only the reason; the card has several answers side by side, so it needs both. |
+| H06 reworded | The first draft named the player three times ("...Jyurou Nishihara's name appears on a letter that Jyurou Nishihara says Jyurou Nishihara never signed"). It now reads "...a letter carrying {player}'s signature is circulating in the district, and that the office has not answered it." A draft for Cameron, like every claim. |

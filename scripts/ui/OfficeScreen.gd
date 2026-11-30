@@ -1054,7 +1054,10 @@ func _show_accusation_if_any() -> bool:
 		body.append(UiKit.line(Text.say("rumor.open", {"days": int(view["days_left"])}), "SmallLabel"))
 	var buttons: Array[Control] = []
 	for option: Dictionary in view["options"]:
-		var button := UiKit.action_button(_accusation_option_text(option), str(option.get("refusal", "")), _on_accusation_choice.bind(str(option["id"])), 100.0)
+		var button := UiKit.action_button(_accusation_option_text(option), str(option.get("refusal", "")), _on_accusation_choice.bind(str(option["id"])), 190.0 if not str(option.get("refusal", "")).is_empty() else 100.0)
+		# Several answers sit together on this card, so a grey one keeps its own name and price and gives the reason beneath it (the shop's one-button rows say only the reason).
+		if not str(option.get("refusal", "")).is_empty():
+			button.text = "%s\n%s" % [_accusation_option_text(option), str(option["refusal"])]
 		button.name = "Accusation_" + str(option["id"])
 		buttons.append(button)
 	_accusation_panel.open_card({"tag": str(view["tag"]).to_upper(), "tag_kind": PopupCardStyles.ALARM, "title": str(view["tag"]), "body": body, "buttons": buttons})
