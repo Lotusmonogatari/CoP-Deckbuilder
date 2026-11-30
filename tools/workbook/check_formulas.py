@@ -65,6 +65,14 @@ def problems(path):
         for m in re.finditer(r'<c r="([A-Z]+\d+)"[^>]*><f[^>]*t="shared"[^>]*si="(\d+)"[^>]*/>', xml):
             if m.group(2) in masters and not inside(masters[m.group(2)][1], m.group(1)):
                 found.append(f"{name}: {m.group(1)} is outside its shared range {masters[m.group(2)][1]}")
+        # A cell that says "shared formula number N" needs the cell that carries N's text and range. Overwriting that master with a plain
+        # value (a Win % edit on 2026-11-30 did) leaves its children with nothing to follow: Excel's "Removed Records: Shared formula".
+        children = {}
+        for m in re.finditer(r'<c r="([A-Z]+\d+)"[^>]*><f[^>]*t="shared"[^>]*si="(\d+)"[^>]*/>', xml):
+            children.setdefault(m.group(2), m.group(1))
+        for si, first_child in children.items():
+            if si not in masters:
+                found.append(f"{name}: shared formula {si} (first used at {first_child}) has no master cell, so Excel removes it")
         formula_cells[index] = (name, cells)
     if "xl/calcChain.xml" in z.namelist():
         current = None

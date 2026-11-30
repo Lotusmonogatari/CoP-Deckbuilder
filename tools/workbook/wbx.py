@@ -98,6 +98,9 @@ class WB:
                 m=re.search(r'<c r="%s%d"([^>]*?)(?:/>|>)'%(col,style_from),x); 
                 s2=re.search(r' s="\d+"',m.group(1)) if m else None; style=s2.group(0) if s2 else ''
             else: style=''
+        if col in cells and 't="shared"' in cells[col] and 'ref="' in cells[col] and formula is None:
+            raise ValueError(f"{name}!{col}{rownum} is the master of a shared formula: writing a value over it breaks every cell that follows it "
+                             "(Excel: Removed Records, Shared formula). Change its input cells instead, or use set_cached_value to refresh its number.")
         cells[col]=self.cellxml(f'{col}{rownum}',value,style,formula)
         newrow=f'<row r="{rownum}"{attrs}>'+''.join(cells[k] for k in sorted(cells,key=col2n))+'</row>'
         if rm: x=x[:rm.start()]+newrow+x[rm.end():]
@@ -113,6 +116,13 @@ class WB:
         if dm:
             mc=max(col2n(dm.group(1)),col2n(col)); mr=max(int(dm.group(2)),rownum)
             x=x.replace(dm.group(0),f'<dimension ref="A1:{n2col(mc)}{mr}"/>')
+        self.files[p]=x.encode()
+    def set_cached_value(self,name,rownum,col,value):
+        """Replaces only the stored number of a formula cell, leaving the formula (and any shared-formula role) alone."""
+        p=self.sheet[name]; x=self.files[p].decode()
+        m=re.search(r'(<c r="%s%d"[^>]*>(?:(?!</c>).)*?<f[^>]*?(?:/>|>.*?</f>))<v>[^<]*</v>'%(col,rownum),x,re.S)
+        if not m: raise ValueError(f"{name}!{col}{rownum} holds no formula with a stored value")
+        x=x[:m.start()]+m.group(1)+f'<v>{value}</v>'+x[m.end():]
         self.files[p]=x.encode()
     def typed_row(self,name,rownum):
         """{col: value} for one row with real types: numbers come back as int or

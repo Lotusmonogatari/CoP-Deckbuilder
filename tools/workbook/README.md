@@ -57,4 +57,6 @@ Guides for writing the content itself: `design/CONTENT_GUIDE.md`, `design/EDITIN
 
 ## Excel's "repair" message
 
+**Never write a value over a formula cell** (the Stages tab's Win % and Segment check are shared formulas): `set_cell` now refuses to overwrite a shared formula's master, and `w.set_cached_value("Stages", row, "J", 0.35)` refreshes just the stored number. On 2026-11-30 a Win % edit overwrote J89, the master of a shared formula, and Excel said "Removed Records: Shared formula from /xl/worksheets/sheet6.xml part"; `check_formulas.py` now also reports a shared formula whose master is missing.
+
 `python3 tools/workbook/check_formulas.py` finds what makes Excel say "Removed Records: Shared formula ..." or "Formula from /xl/calcChain.xml": a shared formula whose range does not contain its own cells, or a calcChain entry for a cell that no longer holds a formula. `WB.save()` now drops `calcChain.xml` on every save (Excel rebuilds it silently); `tools/verify.sh` runs the check.

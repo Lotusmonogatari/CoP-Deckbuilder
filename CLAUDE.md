@@ -403,3 +403,5 @@ The September and October 2026 work is summarized at the top of `design/CHANGELO
 - Two tester reports: extra turns deal their questions, and the room rules say the bar resets between opponents (2026-11-30, Cameron; branch `claude/focused-rubin-dz896z`)
 - The whip's card no longer appears over "Choose your champion" (2026-11-30, Cameron; branch `claude/focused-rubin-dz896z`)
 - Percentage rooms are 100 points, so a "%" is a true percent and cards move it one for one (2026-11-30, Cameron; branch `claude/focused-rubin-dz896z`)
+- The Office no longer runs off the screen on Wednesdays and after: the headline wraps (a tester's report, 2026-11-30; branch `claude/focused-rubin-dz896z`)
+- Workbook repair message fixed: the Win % formulas are back, and the checks catch it (2026-11-30, Cameron; branch `claude/focused-rubin-dz896z`)
