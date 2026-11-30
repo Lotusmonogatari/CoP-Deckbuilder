@@ -29,9 +29,42 @@ static func settings(balance: Dictionary) -> Dictionary:
 		"divisor": maxi(1, int(balance.get("hosted_awareness_divisor", 2))),
 		"awareness_max": int(balance.get("hosted_awareness_max", 6)),
 		"awareness_min": int(balance.get("hosted_awareness_min", -3)),
+		"promises_shown": maxi(1, int(balance.get("hosted_promises_shown", 8))),
 		"good_net": int(balance.get("hosted_good_evening_net", 6)),
 		"bad_net": int(balance.get("hosted_bad_evening_net", -4)),
 	}
+
+
+## The options to offer on one screen: every option that is not a promise (a pick, or promising only to keep listening), and when more than
+## `limit` options make a promise, `limit` of them drawn with `rng`. Workbook order is kept. (2026-11-30: the walking tour has more promises than it shows.)
+static func shown(options: Array, limit: int, rng: RandomNumberGenerator) -> Array:
+	var promise_places: Array[int] = []
+	for index in options.size():
+		if _makes_promise(options[index] as Dictionary):
+			promise_places.append(index)
+	if promise_places.size() <= limit:
+		return options.duplicate()
+	var kept := {}
+	var pool := promise_places.duplicate()
+	for _i in limit:
+		var pick := rng.randi_range(0, pool.size() - 1)
+		kept[pool[pick]] = true
+		pool.remove_at(pick)
+	var out: Array = []
+	for index in options.size():
+		if not promise_places.has(index) or kept.has(index):
+			out.append(options[index])
+	return out
+
+
+static func _makes_promise(option: Dictionary) -> bool:
+	var raw: Variant = option.get("commitment")
+	if not (raw is Array):
+		return false
+	for entry: Variant in raw as Array:
+		if entry is Dictionary and str((entry as Dictionary).get("kind", "")) == "promise_hours":
+			return true
+	return false
 
 
 ## The options of one step of one event, in workbook order.

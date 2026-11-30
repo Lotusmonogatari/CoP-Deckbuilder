@@ -53,7 +53,7 @@ func setup(office: Control, after_button: Button, open_coach_page: Callable, on_
 	_line_panel = _panel("VenueLinePanel")
 	_line_panel.dismissable = true
 	_line_panel.confirmed.connect(_on_keep_listening)
-	_line_panel.closed.connect(_clear_scene)
+	_line_panel.closed.connect(_on_line_closed)
 	_tips_panel = _panel("TipsPanel")
 	_tracks_panel = _panel("StationTracksPanel")
 	_paperwork_panel = _panel("PaperworkPanel")
@@ -212,6 +212,9 @@ func _paperwork_confirmed() -> void:
 	var body: Array[Control] = [UiKit.line(str(done["text"]))]
 	for line: String in done["effects"]:
 		body.append(UiKit.line(line, "SmallLabel"))
+	# A milestone this use reached used to be given silently here: it is told on its own card after this one.
+	if not (done["gifts"] as Array).is_empty():
+		_after_result = _show_milestones.bind((done["gifts"] as Array).duplicate(), Callable())
 	_result_panel.open_card({"tag": Text.say("paperwork.tag"), "meta": str(activity.get("name", "")), "body": body}, "", Text.say("paperwork.back"))
 
 
@@ -453,6 +456,7 @@ func _stage_rows(venue_id: String) -> Array[Control]:
 
 
 func _on_do_activity(activity_id: String) -> void:
+	_pending_gifts = []
 	var activity := GameState.venue_activity(activity_id)
 	var venue_id := str(activity.get("venue_id", ""))
 	var done := GameState.do_activity(activity_id)
@@ -471,10 +475,9 @@ func _on_do_activity(activity_id: String) -> void:
 			var person := DataDB.get_area_character(str(heard.get("speaker", "")))
 			extra.append(Text.say("stage.watched", {"name": str(person.get("name", ""))}))
 			extra.append_array(done["effects"])
-		# A milestone this use reached (Cameron, 2026-11-29: milestones work on every kind of activity) is told here too.
-		for gift: Dictionary in done["gifts"]:
-			extra.append(str(gift["text"]))
-			extra.append_array(gift["effects"])
+		# A milestone this use reached (Cameron, 2026-11-29: milestones work on every kind of activity) is told on a card of its own once the
+		# person's card is gone (a tester's note, 2026-11-30), not in the person's card.
+		_pending_gifts = (done["gifts"] as Array).duplicate()
 		_show_heard(venue_id, {"ok": true, "kind": "overheard", "speaker": str(heard.get("speaker", "")), "text": str(heard.get("text", "")), "hint": {},
 			"unlocked": "", "last": true, "where": ""}, true, Text.say("stage.back"), extra)
 		return
@@ -482,12 +485,39 @@ func _on_do_activity(activity_id: String) -> void:
 	var body: Array[Control] = [UiKit.line(str(done["text"]))]
 	for line: String in done["effects"]:
 		body.append(UiKit.line(line, "SmallLabel"))
-	for gift: Dictionary in done["gifts"]:
+	# A milestone comes on its own card after this one, then the venue's screen.
+	if not (done["gifts"] as Array).is_empty():
+		_after_result = _show_milestones.bind((done["gifts"] as Array).duplicate(), show_venue.bind(venue_id))
+	_result_panel.open_card({"tag": Text.say("venue.tag_done"), "meta": str(activity.get("name", "")), "body": body}, "",
+		Text.say("venue.back_to", {"venue": str(GameState.venue_row(venue_id).get("name", ""))}))
+
+
+## Milestones reached by the last activity and not yet told (the Stage's listen and perform kinds, whose person's card comes first).
+var _pending_gifts: Array = []
+
+
+## A milestone's own card: its words and what it gave, one card for all the milestones a use reached. `then` runs when it is closed.
+func _show_milestones(gifts: Array, then: Callable) -> void:
+	_pending_gifts = []
+	_result_venue = ""
+	_after_result = then
+	var body: Array[Control] = []
+	for gift: Dictionary in gifts:
 		body.append(UiKit.line(str(gift["text"])))
 		for line: String in gift["effects"]:
 			body.append(UiKit.line(line, "SmallLabel"))
-	_result_panel.open_card({"tag": Text.say("venue.tag_done"), "meta": str(activity.get("name", "")), "body": body}, "",
-		Text.say("venue.back_to", {"venue": str(GameState.venue_row(venue_id).get("name", ""))}))
+	_result_panel.open_card({"tag": Text.say("venue.tag_milestone"), "body": body}, "", Text.say("event.continue"))
+
+
+## The person's card is closed: any milestone is told after it. Deferred, so a confirm (which closes first and then confirms) has had its say.
+func _on_line_closed() -> void:
+	_clear_scene()
+	_flush_milestones.call_deferred()
+
+
+func _flush_milestones() -> void:
+	if not _pending_gifts.is_empty():
+		_show_milestones(_pending_gifts, Callable())
 
 
 ## Closing the result card draws the venue's screen again, so the counts and limits are today's.
@@ -698,6 +728,9 @@ func _clear_scene() -> void:
 
 
 func _on_keep_listening() -> void:
+	if not _pending_gifts.is_empty():
+		_show_milestones(_pending_gifts, _on_keep_listening)
+		return
 	if not _continue_to.is_empty():
 		_enter_place(str(_continue_to["venue"]), str(_continue_to["screen"]))
 		return
