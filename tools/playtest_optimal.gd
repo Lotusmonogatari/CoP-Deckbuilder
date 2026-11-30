@@ -143,6 +143,8 @@ func _run() -> void:
 ## tools/balance_audit.py (2026-10-18).
 func _run_trial_sweep(trials: int) -> void:
 	var starter := OS.get_environment("PLAYTEST_TRIAL_KIT") == "starter"
+	var only_stages: PackedStringArray = PackedStringArray() if OS.get_environment("PLAYTEST_TRIAL_STAGES").is_empty() \
+		else OS.get_environment("PLAYTEST_TRIAL_STAGES").split(";")
 	if not starter:
 		for card: Dictionary in DataDB.cards:
 			var id := str(card.get("card_id", ""))
@@ -158,6 +160,9 @@ func _run_trial_sweep(trials: int) -> void:
 		if str(row.get("mode", "")) != "Combat":
 			continue
 		var stage_id := str(row.get("stage_id", ""))
+		# PLAYTEST_TRIAL_STAGES="ST21;ST25" limits the sweep to those rooms (2026-11-30, for comparing a change to a few rooms).
+		if not only_stages.is_empty() and not only_stages.has(stage_id):
+			continue
 		var won := 0
 		var cards_before := _cards_played
 		var turns_before := _turns_ended
