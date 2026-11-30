@@ -141,9 +141,8 @@ static func directive_card(look: Dictionary, view: Dictionary) -> Control:
 	var moved := int(view["moved"])
 	var change_text := Text.say("directive.current_change", {"change": "%+d" % moved})
 	# Good ink when the standing is moving the way the Directive asks (a fall for a negative target), the other ink when it moves against it.
-	var change: Control = (OfficeFrameStyles.signed_button(look, "DirectiveChange", change_text, moved if target > 0 else -moved)
-		if moved != 0 else OfficeFrameStyles.chip(look, change_text))
-	change.name = "DirectiveChange"
+	# (Nothing moved yet: a button in the muted ink. A chip here wrapped its words letter by letter in the narrow row: the text sweep caught it.)
+	var change := OfficeFrameStyles.signed_button(look, "DirectiveChange", change_text, moved if target > 0 else -moved, moved == 0)
 	change.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	goal_row.add_child(change)
 	return card

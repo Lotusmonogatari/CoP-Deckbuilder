@@ -142,6 +142,47 @@ func _fit() -> void:
 		var chrome := get_combined_minimum_size().y
 		var room := get_viewport_rect().size.y - 2.0 * CARD_MARGIN - chrome
 		_scroll.custom_minimum_size.y = minf(_body.get_combined_minimum_size().y, maxf(room, MIN_BODY))
+	_comfort_fit()
+
+
+## A card that uses well under the room it has raises its body text in steps and keeps the largest that fits without scrolling (ComfortFit).
+## The card's own chrome (tag, title, buttons, padding) is its minimum height less what the scroll area asks for.
+func _comfort_room() -> float:
+	var chrome := get_combined_minimum_size().y - _scroll.custom_minimum_size.y
+	return get_viewport_rect().size.y - 2.0 * CARD_MARGIN - chrome
+
+
+func _comfort_fit() -> void:
+	if not is_inside_tree() or _scroll == null:
+		return
+	var room := _comfort_room()
+	if room <= 0.0 or _body.get_combined_minimum_size().y > room * ComfortFit.SPARE_LIMIT:
+		return
+	_comfort_try(0)
+
+
+func _comfort_try(index: int) -> void:
+	if not is_inside_tree() or _scroll == null:
+		return
+	if index >= ComfortFit.FACTORS.size():
+		ComfortFit.reset(_body)
+		ComfortFit.after_frames(self, 2, _comfort_settle)
+		return
+	ComfortFit.boost(_body, ComfortFit.FACTORS[index])
+	ComfortFit.after_frames(self, 2, _comfort_check.bind(index))
+
+
+func _comfort_check(index: int) -> void:
+	if _body.get_combined_minimum_size().y <= _comfort_room():
+		_comfort_settle()
+	else:
+		_comfort_try(index + 1)
+
+
+## The body takes the height its content needs, up to the room (the same rule as _fit).
+func _comfort_settle() -> void:
+	if _scroll != null:
+		_scroll.custom_minimum_size.y = minf(_body.get_combined_minimum_size().y, maxf(_comfort_room(), MIN_BODY))
 
 
 ## The card's body, for a screen that adds to it after setup.

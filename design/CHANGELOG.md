@@ -2712,3 +2712,9 @@ Excel said "Removed Records: Shared formula from /xl/worksheets/sheet6.xml part"
 | Events: the whip's weekly direction | A "The Whip's Directive" card at the top of Arrange here: the whip's picture, name and title, the direction's flavor text, the goal, and beside the goal "Current change: +4" (the live movement of that organization's standing, coloured by whether it moves the way the Directive asks; a plain chip at 0). New Text row `directive.current_change`; `EventsView.directive_card`. |
 
 `tests/test_office_polish_1130.gd` (6). Not done yet: the review of screens with spare room for larger or stacked text (planned, waiting for Cameron's go).
+
+## Spare room goes to bigger text (2026-11-30, Cameron; branch `claude/focused-rubin-dz896z`)
+
+Cameron's note: many screens and pop-ups leave unused room at the top and bottom; use it for larger or stacked text. Done as one rule, `ComfortFit`, used by the Office screens' shared frame (`OfficeScreenFrame`) and by every pop-up card (`PopupCard`): after a screen is laid out, if its content takes less than 75% of the room it has, its body text is raised in steps (1.3, 1.2, then 1.1 times) and the largest step that still fits without scrolling is kept; if none fits it stays at the standard size. Only labels are scaled (never buttons, chips or one-line badges). It runs again whenever a screen's rows change in place. Screens that are already full (Reputation, Backing, Market, Levels) do not change. Seen on Staff Assignments, Office Management's staff list, Election Strength, Travel, the Promises pop-up and other short screens.
+
+The text sweep also caught a bug in the Events screen's new Directive card: before anything has moved, its "Current change: +0" chip wrapped letter by letter. It is now a button in the muted ink like the others. `tests/test_comfort_fit.gd` (4). The text sweep passes in all three styles at the three text sizes.

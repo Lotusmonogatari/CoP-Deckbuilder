@@ -111,13 +111,13 @@ static func danger_card(look: Dictionary, title: String) -> PanelContainer:
 
 ## A signed change as a button that shows only the number: outlined in the style's rise or fall colour, as tall as a
 ## touch target. `change` decides the colour. Pressing it opens the reasons behind the number.
-static func signed_button(look: Dictionary, node: String, text: String, change: int) -> Button:
+static func signed_button(look: Dictionary, node: String, text: String, change: int, neutral: bool = false) -> Button:
 	var button := Button.new()
 	button.name = node
 	button.text = text
 	button.autowrap_mode = TextServer.AUTOWRAP_OFF
 	button.set_meta(UiKit.ONE_LINE_META, true)
-	var ink: Color = look["up"] if change > 0 else look["down"]
+	var ink: Color = look["muted"] if neutral else (look["up"] if change > 0 else look["down"])
 	for state: String in _BACK_COLOURS:
 		button.add_theme_color_override(state, ink)
 	button.add_theme_font_size_override("font_size", px(LevelBriefingStyles.SIZE_BODY + 1.0))

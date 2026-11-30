@@ -81,6 +81,7 @@ func setup(config: Dictionary) -> void:
 	for row: Control in config.get("rows", []):
 		_add_row(row)
 	_scroll.get_v_scroll_bar().value_changed.connect(_on_scroll_value_changed)
+	_comfort_fit.call_deferred()
 
 	_footer_slot = VBoxContainer.new()
 	_footer_slot.name = "FrameFooter"
@@ -193,7 +194,48 @@ func sync_rows(new_rows: Array[Control]) -> int:
 	for index in range(new_rows.size(), old.size()):
 		remove_row(old[index])
 		changed += 1
+	if changed > 0:
+		_comfort_fit.call_deferred()
 	return changed
+
+
+## The column takes the spare room as bigger text (ComfortFit): when its cards use well under the height they have, the body text is raised
+## in steps and the largest step that still fits without scrolling is kept. Run again whenever rows change. A later call supersedes an earlier one.
+var _comfort_pass := 0
+
+
+func _comfort_fit() -> void:
+	_comfort_pass += 1
+	if _scroll == null or not is_inside_tree():
+		return
+	ComfortFit.reset(_body)
+	ComfortFit.after_frames(self, 2, _comfort_start.bind(_comfort_pass))
+
+
+func _comfort_start(pass_id: int) -> void:
+	if pass_id != _comfort_pass or _scroll == null:
+		return
+	var room := _scroll.size.y
+	if room <= 0.0 or _body.get_combined_minimum_size().y > room * ComfortFit.SPARE_LIMIT:
+		return
+	_comfort_try(0, pass_id)
+
+
+func _comfort_try(index: int, pass_id: int) -> void:
+	if pass_id != _comfort_pass:
+		return
+	if index >= ComfortFit.FACTORS.size():
+		ComfortFit.reset(_body)
+		return
+	ComfortFit.boost(_body, ComfortFit.FACTORS[index])
+	ComfortFit.after_frames(self, 2, _comfort_check.bind(index, pass_id))
+
+
+func _comfort_check(index: int, pass_id: int) -> void:
+	if pass_id != _comfort_pass:
+		return
+	if _body.get_combined_minimum_size().y > _scroll.size.y:
+		_comfort_try(index + 1, pass_id)
 
 
 ## The foot button the same way: the new one is used only when it reads or acts differently (text, greyed, the reason).

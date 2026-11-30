@@ -406,3 +406,4 @@ The September and October 2026 work is summarized at the top of `design/CHANGELO
 - The Office no longer runs off the screen on Wednesdays and after: the headline wraps (a tester's report, 2026-11-30; branch `claude/focused-rubin-dz896z`)
 - Workbook repair message fixed: the Win % formulas are back, and the checks catch it (2026-11-30, Cameron; branch `claude/focused-rubin-dz896z`)
 - Cameron's Office notes: stacked payments, the Directive on Events, plaques, the ticker tail (2026-11-30, Cameron; branch `claude/focused-rubin-dz896z`)
+- Spare room goes to bigger text: one rule for screens and pop-ups (2026-11-30, Cameron; branch `claude/focused-rubin-dz896z`)
