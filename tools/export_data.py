@@ -4663,7 +4663,8 @@ def check_accusation_pool(data, report):
     # Rules accusation_triggers (temporary, 2026-11-29): "H01:Reputation<5; H06:Reputation<5", each a Hand-made claim and one of the four meters.
     hand = {str(c.get("claim_id")) for c in data.get("claims", []) if c.get("source") == "Hand-made"}
     metas = {str(r.get("name_en")) for r in data.get("sanban", [])} if isinstance(data.get("sanban"), list) else set()
-    trigger_cell = str((data.get("rules", {}).get("accusation_triggers") or {}).get("value") or "")
+    trigger_row = (data.get("rules") or {}).get("accusation_triggers")
+    trigger_cell = str((trigger_row.get("value") if isinstance(trigger_row, dict) else trigger_row) or "")
     for piece in [p_.strip() for p_ in trigger_cell.split(";") if p_.strip()]:
         m = re.fullmatch(r"([A-Z]\d+):([A-Za-z ]+)<(\d+)", piece)
         if not m:
