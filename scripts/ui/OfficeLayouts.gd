@@ -117,6 +117,11 @@ static func _into(button: Button, parent: Control, style: String) -> void:
 	button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	button.custom_minimum_size = Vector2(0, TILE_HEIGHT)
 	button.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	_dress_as_tile(button, style)
+
+
+## The style's own button plate: a gold-edged navy plate in Broadcast, an indigo-topped paper plaque in Woodblock.
+static func _dress_as_tile(button: Button, style: String) -> void:
 	var plate := UiStyle.plate_colour()
 	var box := StyleBoxFlat.new()
 	if style == UiStyles.BROADCAST:
@@ -133,6 +138,23 @@ static func _into(button: Button, parent: Control, style: String) -> void:
 	box.set_content_margin_all(14)
 	for state: String in ["normal", "hover", "pressed", "focus"]:
 		button.add_theme_stylebox_override(state, box)
+	# A button that cannot be pressed is the same plate, dimmed.
+	var dim := box.duplicate() as StyleBoxFlat
+	dim.bg_color = Color(box.bg_color.r, box.bg_color.g, box.bg_color.b, 0.6)
+	dim.border_color = Color(box.border_color.r, box.border_color.g, box.border_color.b, 0.5)
+	button.add_theme_stylebox_override("disabled", dim)
+
+
+## The buttons under the tiles (Step out, Catch Up on Paperwork, Donate, End the Work Week) are drawn with the style's plate too. They kept the
+## player's party-colour outline, which is the old button look (Cameron, 2026-11-30). Living Office keeps its own arrangement.
+static func dress_lower_buttons(office: Node) -> void:
+	var style := UiStyle.current()
+	if style == UiStyles.LIVING_OFFICE:
+		return
+	for button_name: String in ["StepOutButton", "PaperworkButton", "DonateButton", "WeekButton"]:
+		var button := office.find_child(button_name, true, false) as Button
+		if button != null:
+			_dress_as_tile(button, style)
 
 
 static func _style_start(start: Button, style: String) -> void:

@@ -94,7 +94,7 @@ static func refresh(square: PanelContainer) -> void:
 	(square.find_child("PartsLine", true, false) as Label).text = parts
 	(square.find_child("FundsLine", true, false) as Label).text = Text.say("dues.box_funds",
 		{"funds": Phrase.with_separators(int(preview["funds"]["now"]))})
-	var short := WeekPaymentsView.short_line(pay)
+	var short := WeekPaymentsView.short_line(pay, false)
 	var short_label := square.find_child("ShortLine", true, false) as Label
 	short_label.text = short
 	short_label.visible = not short.is_empty()

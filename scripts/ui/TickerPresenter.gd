@@ -82,5 +82,8 @@ func _pull_next() -> void:
 	_label.text = line
 	_label.visible = true
 	_text_width = _label.get_minimum_size().x
+	# The label is 2,000 px wide in the scene; in styles that draw a plate behind a label the plate was 2,000 px too, and its empty tail trailed
+	# the text across the strip (Cameron, 2026-11-30). The label is exactly as wide as its line.
+	_label.size = Vector2(_text_width, _label.size.y)
 	_label.position.x = _strip.size.x
 	_showing = true

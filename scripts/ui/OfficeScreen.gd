@@ -426,6 +426,7 @@ func _install_room_objects() -> void:
 		OfficeLayouts.install(self, {"start": _start_button, "events": _events_button, "promises": _promises_button,
 			"staff": _management_button, "marketplace": find_child("InventoryButton", true, false) as Button,
 			"results": _reputation_button, "admin": find_child("AdministrationButton", true, false) as Button})
+		OfficeLayouts.dress_lower_buttons(self)
 		_dress_docket()
 		return
 	RoomObjects.install(self, {
@@ -1185,6 +1186,10 @@ func _show_events(tab: String) -> void:
 			rows.append(EventsView.decision_banner(look, event))
 	else:
 		rows.append(_ground_line(Text.say("event.list_hint"), look))
+		# The whip's weekly Directive, with how far the standing has moved so far (Cameron, 2026-11-30).
+		var directive := GameState.weekly_directive_view()
+		if not directive.is_empty():
+			rows.append(EventsView.directive_card(look, directive))
 		if not coming.is_empty():
 			rows.append(EventsView.decision_banner(look, coming[0]))
 		# Optional Decision! scenes open now: opened from here, at their own office (phase 4).

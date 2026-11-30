@@ -2700,3 +2700,15 @@ A tester on a phone whose window was 1080 x 2098 saw the right side of the Offic
 ## Workbook repair message fixed: the Win % formulas are back (2026-11-30, Cameron's report; branch `claude/focused-rubin-dz896z`)
 
 Excel said "Removed Records: Shared formula from /xl/worksheets/sheet6.xml part" on opening the workbook. Cause: when the 33 percentage rooms were set to 100 points (commit `9345c72`), the script also wrote the Win % cell over their formulas on the Stages tab; one of them (J89) was the master of a shared formula, so the cells that followed it had nothing to follow. Fix: every overwritten Win % cell is its formula again (the stored numbers are the new line over 100); `data/` is unchanged by the repair. Guards: `check_formulas.py` (part of `tools/verify.sh`) now reports a shared formula with no master (it caught the broken file, and it passed the repaired one); `wbx.set_cell` refuses to overwrite a shared formula's master; the new `set_cached_value` refreshes just a formula cell's number. Documented in `tools/workbook/README.md`.
+
+## Cameron's Office notes: stacked payments, the Directive on Events, plaques, the ticker tail (2026-11-30, Cameron; branch `claude/focused-rubin-dz896z`)
+
+| Note | Change |
+|---|---|
+| Dues and staff wages on one line | The End of Week Payments box stacks them: "Dues None" over "Staff wages 18,000円" (Text row `office.week_payments_parts` now has a line break). |
+| Remove who goes unpaid | The box says only "Funds are short by 18,000円." (new Text row `office.week_payments_short_box`). The week's-end breakdown still lists who goes unpaid. |
+| Step out and Paperwork wore the old party-colour outline | In Broadcast and Woodblock, Step out, Catch Up on Paperwork, Donate and End the Work Week are drawn with the style's own plate (`OfficeLayouts.dress_lower_buttons`), greyed as a dimmed plate. End the Work Week and Donate were the same old look, so they changed too. Living Office keeps its own arrangement. |
+| Ticker's white tail | The ticker's label was 2,000 px wide, so in styles that draw a plate behind a label the plate trailed the text. The label is now exactly as wide as its line (`TickerPresenter._pull_next`). |
+| Events: the whip's weekly direction | A "The Whip's Directive" card at the top of Arrange here: the whip's picture, name and title, the direction's flavor text, the goal, and beside the goal "Current change: +4" (the live movement of that organization's standing, coloured by whether it moves the way the Directive asks; a plain chip at 0). New Text row `directive.current_change`; `EventsView.directive_card`. |
+
+`tests/test_office_polish_1130.gd` (6). Not done yet: the review of screens with spare room for larger or stacked text (planned, waiting for Cameron's go).

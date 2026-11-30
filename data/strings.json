@@ -7982,13 +7982,13 @@
   {
     "key": "office.week_payments_parts",
     "where": "Office, End of Week Payments box, the two parts (each reads None or ##円)",
-    "english": "Dues {dues} · Staff wages {wages}",
+    "english": "Dues {dues}\nStaff wages {wages}",
     "placeholders": "dues, wages",
-    "notes": "2026-11-29 End of Week Payments read the same way (Claude's draft)"
+    "notes": "2026-11-30 the two parts stack, one above the other (Cameron; Claude's draft)"
   },
   {
     "key": "office.week_payments_short",
-    "where": "Office, End of Week Payments box and breakdown, Funds short",
+    "where": "Office, End of Week Payments breakdown, Funds short and who goes unpaid",
     "english": "Funds are short by {amount}. Unpaid: {who}.",
     "placeholders": "amount, who",
     "notes": "2026-11-17 panel P9 (Claude's draft)"
@@ -13697,5 +13697,19 @@
     "english": "Each opponent is a fresh room. When you win one over, or argue one down to nothing, the next steps up and the bar starts again from the opening split: nothing on it carries over.",
     "placeholders": null,
     "notes": "2026-11-30 (Claude's draft; Cameron: nothing carries over between opponents)"
+  },
+  {
+    "key": "office.week_payments_short_box",
+    "where": "Office, End of Week Payments box, Funds short (no names)",
+    "english": "Funds are short by {amount}.",
+    "placeholders": "amount",
+    "notes": "2026-11-30 the box no longer lists who goes unpaid; the breakdown still does (Cameron; Claude's draft)"
+  },
+  {
+    "key": "directive.current_change",
+    "where": "Events, the whip's Directive card, beside the goal",
+    "english": "Current change: {change}",
+    "placeholders": "change",
+    "notes": "2026-11-30 Events screen Directive block (Cameron; Claude's draft)"
   }
 ]

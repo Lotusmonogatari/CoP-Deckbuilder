@@ -73,10 +73,13 @@ static func rows(preview: Dictionary, with_heading: bool = true) -> Array[Contro
 	return out
 
 
-## "Funds are short by X. Unpaid: A, B." or "" when everything can be paid.
-static func short_line(pay: Dictionary) -> String:
+## "Funds are short by X. Unpaid: A, B." or "" when everything can be paid. `with_names` false gives the Office box's short form, "Funds are
+## short by X." (Cameron, 2026-11-30: the box no longer lists who goes unpaid; the breakdown still does).
+static func short_line(pay: Dictionary, with_names: bool = true) -> String:
 	if int(pay["short_by"]) <= 0:
 		return ""
+	if not with_names:
+		return Text.say("office.week_payments_short_box", {"amount": yen(int(pay["short_by"]))})
 	var who: Array[String] = []
 	if bool(pay["unpaid_dues"]):
 		who.append(Text.say("office.week_payments_unpaid_dues"))
