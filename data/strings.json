@@ -5931,7 +5931,7 @@
   {
     "key": "battle.next_up.detail",
     "where": "Battle — phase popup",
-    "english": "{who} is finished.",
+    "english": "{who} is finished. The bar starts again.",
     "placeholders": "who",
     "notes": "Line under the next-opponent popup; {who} is the opponent just beaten. Draft."
   },
@@ -13690,5 +13690,12 @@
     "english": "You say nothing, and the story runs.",
     "placeholders": null,
     "notes": "P21 phase D (2026-11-29); a draft for Cameron to edit."
+  },
+  {
+    "key": "brief.opponents_reset",
+    "where": "Room rules, a room with more than one opponent",
+    "english": "Each opponent is a fresh room. When you win one over, or argue one down to nothing, the next steps up and the bar starts again from the opening split: nothing on it carries over.",
+    "placeholders": null,
+    "notes": "2026-11-30 (Claude's draft; Cameron: nothing carries over between opponents)"
   }
 ]

@@ -400,3 +400,4 @@ The September and October 2026 work is summarized at the top of `design/CHANGELO
 - The drafted pool approved, PR07 named, temporary Reputation triggers for H01 and H06 (2026-11-29, Cameron; branch `claude/focused-rubin-dz896z`)
 - Guidance documents brought up to date for content, style, standards and phrasing (2026-11-30, Cameron; branch `claude/focused-rubin-dz896z`)
 - Stale Election Strength notes corrected (2026-11-30, Cameron; branch `claude/focused-rubin-dz896z`)
+- Two tester reports: extra turns deal their questions, and the room rules say the bar resets between opponents (2026-11-30, Cameron; branch `claude/focused-rubin-dz896z`)

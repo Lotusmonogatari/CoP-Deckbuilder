@@ -32,11 +32,15 @@ static func headline(stage: Dictionary, state: BattleState = null) -> Array[Stri
 
 ## The rest of the room's rules, shown behind the Room rules toggle: how many
 ## questions it asks and what skipping one costs, and any cooling of interest.
-static func details(stage: Dictionary, _state: BattleState = null) -> Array[String]:
+static func details(stage: Dictionary, state: BattleState = null) -> Array[String]:
 	var lines: Array[String] = []
 	var questions: Array = stage.get("questions", [])
 	if not questions.is_empty():
 		lines.append(_questions(stage, questions.size()))
+	# Nothing on the bar carries over from one opponent to the next (Cameron, 2026-11-30): a tester read the reset after arguing an opponent down as
+	# a backfire, so a room with more than one opponent says so.
+	if has_several_opponents(stage, state):
+		lines.append(Text.say("brief.opponents_reset"))
 	var decay := int(stage.get("affinity_decay", 0))
 	if decay > 0:
 		lines.append(Text.say("brief.decay", {"count": decay}))
@@ -46,6 +50,16 @@ static func details(stage: Dictionary, _state: BattleState = null) -> Array[Stri
 	if str(stage.get("mode", "")) == "Combat" and not LevelRunner.loss_ends_level(stage):
 		lines.append(Text.say("briefing.loss_continues"))
 	return lines
+
+
+## True for a room that sets more than one opponent against the player, in play (the opponents it dealt) or before it (the most its row allows).
+static func has_several_opponents(stage: Dictionary, state: BattleState = null) -> bool:
+	if state != null:
+		return state.opponent_count > 1
+	var count: Variant = stage.get("opponent_count", 1)
+	if count is Dictionary:
+		return int((count as Dictionary).get("max", 1)) > 1
+	return int(count) > 1
 
 
 ## "Turns 7 · Gaffes 5 = loss", plus Energy and Hand only where this room

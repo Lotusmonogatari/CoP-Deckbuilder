@@ -82,6 +82,10 @@ var _item_guard_bonus := 0
 
 ## The reporters' questions, in a press conference. Empty everywhere else.
 var _questions: Array = []
+## Every question this room could ask (its pool, its own and its bill's), and how many were dealt at setup: a turn an item adds is given the
+## questions it needs from here (2026-11-30, Cameron), unasked ones first, then asked ones again.
+var _question_source: Array = []
+var _questions_base_count := 0
 
 ## How a question's own S/M/W grade of a card's suit scales that card's
 ## self_plus/opp_minus this round (2026-09-28, Cameron): a Strong answer is
@@ -173,7 +177,9 @@ func setup(config: Dictionary) -> bool:
 			int(config.get("bill_question_share_percent", 50)),
 			int(config.get("own_question_share_percent", 100)))
 	_room_organization = _lobbyist_organization(config)
-	_questions = _naming_the_room_organization(_questions)
+	_question_source = _questions.duplicate() if _stage.get("questions", []).size() > 0 else _question_candidates(config)
+	_questions = _naming_the_room_organization(_questions).duplicate()   # its own list: an item's extra questions never reach the stage's data
+	_questions_base_count = _questions.size()
 	_question_strong_multiplier = float(config.get("question_strong_multiplier", 1.0))
 	_question_weak_multiplier = float(config.get("question_weak_multiplier", 1.0))
 
@@ -1489,6 +1495,8 @@ func restore_checkpoint(saved: Dictionary) -> void:
 			state.set(field, (value as Dictionary).duplicate(true))
 		else:
 			state.set(field, value)
+	# An item's extra turns were part of what was saved: the questions those turns need are dealt again.
+	_sync_questions_to_clock()
 
 
 ## The rooms that ask from this question pool put a lobbyist across the
@@ -1525,6 +1533,68 @@ func _naming_the_room_organization(questions: Array) -> Array:
 			copy["pleases_boosters"] = pleases
 		named.append(copy)
 	return named
+
+
+## Every question the room's pools could ask, once each (a question in two lists counts once).
+func _question_candidates(config: Dictionary) -> Array:
+	var seen := {}
+	var all: Array = []
+	for list_name: String in ["question_pool_first", "question_pool_bill", "question_pool"]:
+		for question: Variant in config.get(list_name, []):
+			var key := _question_key(question as Dictionary)
+			if not seen.has(key):
+				seen[key] = true
+				all.append(question)
+	return all
+
+
+func _question_key(question: Dictionary) -> String:
+	return str(question.get("id", question.get("text", var_to_str(question))))
+
+
+## A turn an item adds (TURNS, used in the Office or mid-stage) is a turn with a question in a room that asks one a turn (a press conference, a policy
+## study, a lobbyist meeting): without one the room ran out of questions and closed on its old turn (a tester's report, 2026-11-29: a Wristwatch
+## on the last turn of a press conference did nothing). The room is given the questions those turns need: ones not yet asked first, then ones already
+## asked again, never the same twice running while another is left (Cameron, 2026-11-30: the pool reuses questions). The draw has its own generator,
+## so it never moves the battle's own random stream, and the same item on the same seed asks the same questions. Idempotent: it only adds
+## what is missing, so it is safe to call after a restore. A room with no clock gains nothing: an item cannot put a clock on it.
+func _sync_questions_to_clock() -> void:
+	if _questions.is_empty() or turn_limit() <= 0 or state.turn_limit_bonus <= 0:
+		return
+	var target := _questions_base_count + state.turn_limit_bonus * _questions_per_turn()
+	if _questions.size() >= target:
+		return
+	var source := _question_source if not _question_source.is_empty() else _questions
+	var rng := RandomNumberGenerator.new()
+	rng.seed = absi(("%d|more_questions" % int(_rng.seed)).hash())
+	var asked := {}
+	for question: Variant in _questions:
+		asked[_question_key(question as Dictionary)] = true
+	var fresh: Array = source.filter(func(question: Variant) -> bool: return not asked.has(_question_key(question as Dictionary)))
+	var added: Array = []
+	while _questions.size() + added.size() < target:
+		var queue := _shuffled_by(rng, fresh if not fresh.is_empty() else source)
+		if fresh.is_empty() and queue.size() > 1:
+			# Asked again: not the one just asked, while another is left.
+			var last := _question_key((added[-1] if not added.is_empty() else _questions[-1]) as Dictionary)
+			var first_key := _question_key(queue[0] as Dictionary)
+			if first_key == last:
+				queue.push_back(queue.pop_front())
+		var picked: Dictionary = (queue[0] as Dictionary).duplicate(true)
+		if not fresh.is_empty():
+			fresh = fresh.filter(func(question: Variant) -> bool: return _question_key(question as Dictionary) != _question_key(picked))
+		added.append(picked)
+	_questions.append_array(_naming_the_room_organization(added))
+
+
+func _shuffled_by(rng: RandomNumberGenerator, items: Array) -> Array:
+	var bag := items.duplicate()
+	for index in range(bag.size() - 1, 0, -1):
+		var swap := rng.randi_range(0, index)
+		var held: Variant = bag[index]
+		bag[index] = bag[swap]
+		bag[swap] = held
+	return bag
 
 
 ## The lobbyist's organization in a Lobbyist Meeting, else blank: the one the
@@ -1778,6 +1848,7 @@ func _apply_item_bonus(token: String, amount: int, now: bool) -> void:
 				_draw(amount)
 		"TURNS":
 			state.turn_limit_bonus += amount
+			_sync_questions_to_clock()
 		"GAFFE_CAP":
 			state.gaffe_limit = maxi(state.gaffe_limit + amount, 1)
 

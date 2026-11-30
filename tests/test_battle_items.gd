@@ -127,3 +127,87 @@ func test_an_item_cannot_be_used_once_the_stage_is_over() -> void:
 	var result := engine.use_item("SH08", [{"token": "GUARD", "amount": 1}], 1)
 	assert_false(result["ok"])
 	assert_eq(result["reason"], Text.say("item.refused.battle_over"))
+
+
+# ---------------------------------------------------------------------------
+# A turn an item adds is a turn with a question (a tester's report, 2026-11-29; Cameron, 2026-11-30: the pool reuses questions)
+# ---------------------------------------------------------------------------
+
+func _press_with(turn_limit: int, bonuses: Dictionary = {}, question_count: int = 3) -> BattleEngine:
+	var questions: Array = []
+	for index in question_count:
+		questions.append({"id": "Q%d" % (index + 1), "text": "Question %d." % (index + 1), "prefers_suit": "Earnest"})
+	var stage := TestFixtures.stage({"stage_id": "PT_S2", "draw_mode": "none", "opening_hand": 6, "bar_max": 100, "win_threshold": 55,
+		"player_start": 45, "opp_start": 45, "gaffe_limit": 4, "turn_limit": turn_limit, "questions": questions})
+	var config := TestFixtures.battle_config({"stage": stage, "opponent": TestFixtures.opponent([["block", 1]]),
+		"deck": ["GAIN3", "GAIN3", "GAIN3", "GAIN3", "GAIN3", "GAIN3", "GAIN3", "GAIN3"]})
+	config["item_bonuses"] = bonuses
+	config["seed"] = 11
+	var engine := BattleEngine.new()
+	assert_true(engine.setup(config), "%s" % [engine.setup_problems])
+	return engine
+
+
+func test_a_turns_item_used_mid_stage_deals_the_extra_turn_its_question() -> void:
+	var engine := _press_with(3)
+	assert_eq(engine.questions_remaining(), 3)
+	assert_true(bool(engine.use_item("SH07", [{"token": "TURNS", "amount": 1}], 1)["ok"]))
+	assert_eq(engine.turn_limit(), 4)
+	assert_eq(engine.questions_remaining(), 4, "one more turn, one more question")
+	assert_eq(engine._questions.size(), 4, "the header's total counts it")
+
+
+func test_the_conference_goes_on_to_the_extra_turn_instead_of_closing_on_the_old_last_one() -> void:
+	var engine := _press_with(3)
+	for turn in 2:
+		engine.state.hand.assign(["GAIN3", "GAIN3", "GAIN3"])
+		engine.play_card("GAIN3")
+		engine.end_turn()
+	assert_eq(engine.state.turn, 3)
+	assert_true(bool(engine.use_item("SH07", [{"token": "TURNS", "amount": 1}], 1)["ok"]))
+	engine.state.hand.assign(["GAIN3", "GAIN3", "GAIN3"])
+	engine.play_card("GAIN3")
+	engine.end_turn()
+	assert_false(engine.state.is_over(), "the old last turn did not close the room")
+	assert_eq(engine.state.turn, 4)
+	assert_false(engine.turn_question().is_empty(), "the extra turn has a question")
+
+
+func test_a_turns_item_at_setup_deals_the_questions_too() -> void:
+	var plain := _press_with(3)
+	var boosted := _press_with(3, {"TURNS": 2})
+	assert_eq(boosted.questions_remaining(), plain.questions_remaining() + 2)
+
+
+func test_a_small_pool_reuses_its_questions_and_not_the_same_one_twice_running() -> void:
+	var engine := _press_with(3, {"TURNS": 4}, 2)
+	var seen: Array[String] = []
+	for index in 6:
+		engine.state.question_index = index
+		seen.append(str(engine.current_question().get("id", "")))
+	assert_eq(seen.size(), 6)
+	for index in range(1, seen.size()):
+		assert_ne(seen[index], seen[index - 1], "no question twice running while another is left: %s" % [seen])
+	assert_eq(engine._questions.size(), 6, "the two questions of a pool of two fill six turns")
+
+
+func test_the_stages_own_data_is_never_changed_by_extra_questions() -> void:
+	var engine := _press_with(3)
+	var stage_questions_before: int = engine._stage.get("questions", []).size()
+	engine.use_item("SH07", [{"token": "TURNS", "amount": 2}], 2)
+	assert_eq(engine._stage.get("questions", []).size(), stage_questions_before)
+
+
+func test_the_same_item_on_the_same_seed_asks_the_same_extra_questions() -> void:
+	var first := _press_with(3, {}, 5)
+	var second := _press_with(3, {}, 5)
+	first.use_item("SH07", [{"token": "TURNS", "amount": 1}], 1)
+	second.use_item("SH07", [{"token": "TURNS", "amount": 1}], 1)
+	assert_eq(first._questions.map(func(q: Dictionary) -> String: return str(q["id"])), second._questions.map(func(q: Dictionary) -> String: return str(q["id"])))
+
+
+func test_a_room_with_no_clock_gets_no_extra_questions() -> void:
+	var engine := _press_with(0)
+	var before := engine.questions_remaining()
+	engine.use_item("SH07", [{"token": "TURNS", "amount": 1}], 1)
+	assert_eq(engine.questions_remaining(), before)
