@@ -2728,3 +2728,17 @@ The text sweep also caught a bug in the Events screen's new Directive card: befo
 | Both reports' error log | A real, small bug: the visitor screen connected `process_frame` twice. | Guarded. |
 
 The "overlaps" in the reports' layout notes (Office buttons "overlapping" pop-up buttons) are controls under an open pop-up, not a screen problem. `tests/test_hosted_event.gd` (+6), `venue_gift_test` updated.
+
+## Office buttons: one grid, every unlocked button shown, Donate in the Campaign Office, the day stays (2026-11-30, Cameron; branch `claude/focused-rubin-dz896z`)
+
+Cameron's notes on two screenshots: the gaps where buttons are not active looked bad; the campaign donation should only be in the Campaign Office; the District office's calendar dropped its day; no hanging letters. Four layouts were built and shown (close the gap, pin to the bottom, tile grid, tile grid with every button shown); Cameron chose the last.
+
+| Change | Detail |
+|---|---|
+| Layout (Woodblock and Broadcast) | End the Work Week, Step out and Catch Up on Paperwork are tiles in the same grid as Events, Market and the rest (3 across in Woodblock, 2 in Broadcast), so a missing tile only shortens the last row. Living Office keeps its own arrangement. |
+| Every unlocked button shown | The Promises button stays on the screen and is greyed, "Promises · none owed" (Text row `office.promises_none`), when nothing is owed. Step out and Paperwork already greyed with their reasons. End the Work Week still hides until it can be used. |
+| Donate | Removed from the Office home screen. It is the last card of the Campaign Office's Actions tab ("Donate to your campaign", greyed with the reason when not at the District office, before the Office opens, or when not running: Text row `campaign.reason.not_running`). `GameState.campaign_donate_refusal`, `CampaignViews.donate_card`. |
+| The calendar's day | The compact calendar square keeps its weekday row (it is 26 px taller than it was) instead of dropping it when the front page is crowded. |
+| No hanging letters | The hour mark of "Catch Up on Paperwork · 1 h" and "{action} · {hours} h" is joined to its number with non-breaking spaces, so the "h" can never wrap onto a line of its own. |
+
+`campaign_test` updated (Donate on the Campaign Office tab and not on the Office); the text sweep passes in all three styles.

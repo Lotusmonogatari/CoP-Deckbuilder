@@ -2898,6 +2898,17 @@ func campaign_donate_visible() -> bool:
 	return office_location == Offices.DISTRICT and campaign_office_open() and campaign_locked().is_empty()
 
 
+## Why Donate cannot be used from the Campaign Office now, or "" (Cameron, 2026-11-30: Donate lives in the Campaign Office, not on the Office home screen).
+func campaign_donate_refusal() -> String:
+	if office_location != Offices.DISTRICT:
+		return Text.say("campaign.reason.not_district")
+	if not campaign_office_open():
+		return Text.say("campaign.reason.office_closed")
+	if not campaign_locked().is_empty():
+		return Text.say("campaign.reason.not_running")
+	return ""
+
+
 ## Moves `amount` of the player's Funds into the campaign fund, one way: "" when done, else why not.
 func campaign_donate(amount: int) -> String:
 	if not campaign_donate_visible():

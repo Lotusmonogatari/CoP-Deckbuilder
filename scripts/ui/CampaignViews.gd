@@ -211,6 +211,20 @@ static func action_card(look: Dictionary, kind: String, why: String, on_press: C
 	return card
 
 
+## Donate to your campaign, as the last card of the Campaign Office's Actions tab: what it does and one button (greyed with the reason when it
+## cannot be used). `on_open` opens the amounts card.
+static func donate_card(look: Dictionary, why: String, on_open: Callable) -> PanelContainer:
+	var card := OfficeFrameStyles.card(look, Text.say("campaign.donate.title"))
+	card.name = "CampaignDonate"
+	var column := card.get_node("Column") as VBoxContainer
+	column.add_child(_small("DonateBlurb", Text.say("campaign.donate.body")))
+	var button := _button("DonateButton", Text.say("campaign.action.donate") if why.is_empty() else why, why.is_empty(), look)
+	if why.is_empty():
+		button.pressed.connect(on_open)
+	column.add_child(button)
+	return card
+
+
 static func _blurb(kind: String) -> String:
 	match kind:
 		CampaignOffice.FUNDRAISE: return Text.say("campaign.action.blurb_fundraise")

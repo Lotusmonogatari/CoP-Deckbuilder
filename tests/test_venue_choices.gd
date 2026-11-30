@@ -259,7 +259,8 @@ func test_the_paperwork_button_shares_a_row_with_step_out_and_asks_before_it_doe
 	var button := office.find_child("PaperworkButton", true, false) as Button
 	assert_not_null(button)
 	assert_eq(button.get_parent(), (office.find_child("StepOutButton", true, false) as Button).get_parent(), "beside Step out")
-	assert_eq(button.text, "Catch Up on Paperwork · 1 h")
+	assert_eq(button.text, Text.say("paperwork.button", {"hours": 1}), "the words come from the workbook")
+	assert_true(button.text.contains("\u00a0h"), "the hour mark is glued to its number, so the h never hangs alone on a line")
 	button.pressed.emit()
 	await get_tree().process_frame
 	var card := office.get_node("PaperworkPanel") as Overlay

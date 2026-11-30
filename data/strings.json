@@ -11146,9 +11146,9 @@
   {
     "key": "paperwork.button",
     "where": "The Catch Up on Paperwork button",
-    "english": "Catch Up on Paperwork · {hours} h",
+    "english": "Catch Up on Paperwork · {hours} h",
     "placeholders": "hours",
-    "notes": "2026-11-25 (seats, meals and paperwork): Claude's draft for Cameron to reword."
+    "notes": "2026-11-25 (seats, meals and paperwork): Claude's draft for Cameron to reword. 2026-11-30 the hour mark never breaks away from its number or wraps onto a line of its own (Cameron: no hanging letters)."
   },
   {
     "key": "paperwork.tag",
@@ -12189,9 +12189,9 @@
   {
     "key": "campaign.action.button",
     "where": "P20 campaign: campaign.action",
-    "english": "{name} · {hours} h",
+    "english": "{name} · {hours} h",
     "placeholders": "hours, name",
-    "notes": "P20 phase B (2026-11-26); a draft for Cameron to edit."
+    "notes": "P20 phase B (2026-11-26); a draft for Cameron to edit. 2026-11-30 the hour mark never breaks away from its number or wraps onto a line of its own (Cameron: no hanging letters)."
   },
   {
     "key": "campaign.action.blurb_fundraise",
@@ -13732,5 +13732,12 @@
     "english": "Promises · none owed",
     "placeholders": null,
     "notes": "2026-11-30 the show-all button layout (Cameron; Claude's draft)"
+  },
+  {
+    "key": "campaign.reason.not_running",
+    "where": "Campaign Office, Donate greyed when the player is not running",
+    "english": "You are not running in this election.",
+    "placeholders": null,
+    "notes": "2026-11-30 Donate moves into the Campaign Office (Cameron; Claude's draft)"
   }
 ]

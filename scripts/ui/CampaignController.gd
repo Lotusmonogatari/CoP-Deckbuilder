@@ -125,6 +125,7 @@ func _action_rows(look: Dictionary) -> Array[Control]:
 	var rows: Array[Control] = [CampaignViews.status_card(look)]
 	for kind: String in CampaignOffice.KINDS:
 		rows.append(CampaignViews.action_card(look, kind, GameState.campaign_refusal(kind), _on_action))
+	rows.append(CampaignViews.donate_card(look, GameState.campaign_donate_refusal(), open_donate.bind("")))
 	return rows
 
 

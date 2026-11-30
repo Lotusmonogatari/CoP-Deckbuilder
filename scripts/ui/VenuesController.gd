@@ -28,8 +28,6 @@ var _result_venue := ""
 var _library: LibraryController
 ## The Campaign Office (P20): its screens, the Donate card and the phase banners.
 var _campaign: CampaignController
-## Donate to your campaign, under the Step out row at the District office once the Campaign Office is open.
-var _donate_button: Button
 ## The scene behind an overheard line spoken by an area character (VenueSceneViews), or null.
 var _scene: Control
 ## Where Continue leads after an overheard line ({"venue", "screen"}), or {} when the pop-up is an ordinary line.
@@ -89,17 +87,6 @@ func setup(office: Control, after_button: Button, open_coach_page: Callable, on_
 		button.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		button.custom_minimum_size.x = 0.0
 		row.add_child(button)
-	_donate_button = Button.new()
-	_donate_button.name = "DonateButton"
-	_donate_button.set_meta("party_outline", true)
-	_donate_button.text = Text.say("campaign.action.donate")
-	_donate_button.custom_minimum_size = after_button.custom_minimum_size
-	_donate_button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	_donate_button.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	_donate_button.custom_minimum_size.x = 0.0
-	_donate_button.pressed.connect(func() -> void: _campaign.open_donate())
-	row.get_parent().add_child(_donate_button)
-	row.get_parent().move_child(_donate_button, row.get_index() + 1)
 	refresh_button()
 
 
@@ -118,8 +105,6 @@ func refresh_button() -> void:
 	_step_button.disabled = not why.is_empty()
 	_step_button.text = Text.say("venue.step_out") if why.is_empty() else "%s · %s" % [Text.say("venue.step_out"), why]
 	_refresh_paperwork()
-	if _donate_button != null:
-		_donate_button.visible = GameState.campaign_donate_visible()
 
 
 func _refresh_paperwork() -> void:

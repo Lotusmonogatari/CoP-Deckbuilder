@@ -38,8 +38,7 @@ func _run() -> void:
 	OS.set_environment("COP_NO_RANDOM_EVENTS", "1")
 	await _open_office()
 	var office := get_tree().current_scene
-	var donate := office.find_child("DonateButton", true, false) as Button
-	_expect(donate != null and donate.visible, "Donate to your campaign shows at the District office once the Campaign Office is open")
+	_expect(office.find_child("DonateButton", true, false) == null, "Donate to your campaign is not on the Office home screen (Cameron, 2026-11-30)")
 	await _click(office.find_child("StepOutButton", true, false))
 	var map := office.get_node("VenueMapPanel") as Overlay
 	var go := map.find_child("Venue_VN10", true, false) as Button
@@ -74,14 +73,17 @@ func _run() -> void:
 	_expect(hire != null and not hire.disabled, "Hire is available")
 	await _press(hire)
 	_expect(not GameState.campaign_member("CS01").is_empty() and GameState.campaign_capital == 410, "the organizer is hired for 150 capital (400 + 100 + 60 - 150)")
-	await _click(venue.find_child("Back", true, false))
-	await _click(map.find_child("Back", true, false))
+	await _click(venue.find_child("ActionsTab", true, false))
 	var funds := int(GameState.meta["Funds"])
-	await _click(office.find_child("DonateButton", true, false))
+	var donate := venue.find_child("DonateButton", true, false) as Button
+	_expect(donate != null and not donate.disabled, "Donate to your campaign is on the Campaign Office's Actions tab")
+	await _press(donate)   # the last card of the tab can be below the fold, so it is pressed, not tapped
 	var card := office.get_node("CampaignDonatePanel") as Overlay
 	await _click(card.find_child("Donate_10000", true, false))
 	_expect(int(GameState.meta["Funds"]) == funds - 10000, "Funds left by the donated amount")
 	await _click(card.find_child("Back", true, false))
+	await _click(venue.find_child("Back", true, false))
+	await _click(map.find_child("Back", true, false))
 	# A banner week: the announcement's two pages, shown once.
 	_go_to("announcement")
 	GameState.campaign_banners_shown = []

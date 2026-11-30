@@ -408,3 +408,4 @@ The September and October 2026 work is summarized at the top of `design/CHANGELO
 - Cameron's Office notes: stacked payments, the Directive on Events, plaques, the ticker tail (2026-11-30, Cameron; branch `claude/focused-rubin-dz896z`)
 - Spare room goes to bigger text: one rule for screens and pop-ups (2026-11-30, Cameron; branch `claude/focused-rubin-dz896z`)
 - Two tester reports: one promise note, more tour promises, milestones on their own card (2026-11-30; branch `claude/focused-rubin-dz896z`)
+- Office buttons: one grid, every unlocked button shown, Donate in the Campaign Office, the day stays (2026-11-30, Cameron; branch `claude/focused-rubin-dz896z`)
