@@ -168,7 +168,7 @@ Every picture is found by ID with a fallback, so nothing blocks the game: a card
 
 ## What is designed but not yet doing anything
 
-- **Election strength** is built, shown and moves, but nothing fires from it.
+- **Election Day results:** Election Strength drives the Candidate Selection card, the polls and the Campaign Office, and a player who is Not Selected, or reaches the cycle they step aside from, ends the run. For a selected player Election Day is still a stub that seats them; losing a district seat on low strength, the list-seat safety net and results feeding party and personal success through thresholds are decided in direction but have no numbers yet.
 - **Audio:** the sounds and settings plan exists (`design/proposals/AUDIO_PLAN_2026-10-26.md`); no files and no volume controls yet.
 - **A real phone build** (iOS and Android) has not been done; layout has been checked only in desktop screenshots at several shapes and text sizes.
 - **Art:** most opponent, visitor and card art, 97 topic-room backgrounds, and the outside scenes not yet drawn.

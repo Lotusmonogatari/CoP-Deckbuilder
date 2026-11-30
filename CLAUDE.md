@@ -106,7 +106,7 @@ The meta numbers, stage rewards, crisis triggers (Town Hall, Steering Committee,
 
 - **Party post titles:** which real-world post titles Yezo's parties use (`opponents.json`'s Title column overrides Role for display).
 - **The Theme → organization mapping** (Question Themes tab) is a draft Claude wrote for Cameron to correct.
-- **What Election Strength should unlock:** it is built and shown but fires nothing.
+- **What an Election Day does to a selected player:** Election Strength is wired (P20, built from Cameron's "Election and campaign: final guidance"): it feeds the Candidate Selection score (strength 50%, alignment 25%, influence 25%), the polls and the Campaign Office. `ElectionOutcome` is a stub that seats every selected player; Cameron's decided direction (a district seat can be lost on low strength, the safety net falls back to a list seat, results feed party and personal success through thresholds) has **no numbers yet**: ask before adding them.
 - **Audio:** the plan and brief exist (`design/proposals/AUDIO_PLAN_2026-10-26.md`); there are no sound files yet.
 
 ## 10. Information standards (the short version)
@@ -399,3 +399,4 @@ The September and October 2026 work is summarized at the top of `design/CHANGELO
 - P21 phase D: Rumor! and Scandal! cards, answers, growth and colleagues (2026-11-29, Cameron; branch `claude/focused-rubin-dz896z`)
 - The drafted pool approved, PR07 named, temporary Reputation triggers for H01 and H06 (2026-11-29, Cameron; branch `claude/focused-rubin-dz896z`)
 - Guidance documents brought up to date for content, style, standards and phrasing (2026-11-30, Cameron; branch `claude/focused-rubin-dz896z`)
+- Stale Election Strength notes corrected (2026-11-30, Cameron; branch `claude/focused-rubin-dz896z`)
