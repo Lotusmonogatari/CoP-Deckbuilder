@@ -13711,5 +13711,19 @@
     "english": "Current change: {change}",
     "placeholders": "change",
     "notes": "2026-11-30 Events screen Directive block (Cameron; Claude's draft)"
+  },
+  {
+    "key": "hosted.promise_note",
+    "where": "Arranged event, a promise step: said once above the options",
+    "english": "These are promises to act shortly: {time} of your time within {within}.",
+    "placeholders": "time, within",
+    "notes": "2026-11-30 a tester's note: the same promise text was on every button (Claude's draft)"
+  },
+  {
+    "key": "venue.tag_milestone",
+    "where": "Venue milestone card: the tag",
+    "english": "Milestone",
+    "placeholders": null,
+    "notes": "2026-11-30 a tester's note: a milestone has its own card after the person's card (Claude's draft)"
   }
 ]

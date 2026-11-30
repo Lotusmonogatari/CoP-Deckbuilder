@@ -977,5 +977,136 @@
     "flavor": "The tea goes around. Nobody writes anything down.",
     "commitment": null,
     "promise_kept_text": null
+  },
+  {
+    "hosted_id": "HE01",
+    "step": 3,
+    "slot": null,
+    "option_id": "TC10",
+    "choice_text": "Put a bus stop on the old shopping street",
+    "tags": [
+      "local",
+      "neighborhood",
+      "spending"
+    ],
+    "flavor": "Someone has been waiting for that bench for years.",
+    "commitment": [
+      {
+        "kind": "promise_hours",
+        "amount": 1,
+        "within": 48
+      }
+    ],
+    "promise_kept_text": "You file a request for a bus stop on the old shopping street and send your guests the plan."
+  },
+  {
+    "hosted_id": "HE01",
+    "step": 3,
+    "slot": null,
+    "option_id": "TC11",
+    "choice_text": "Reinforce the river bank before the spring melt",
+    "tags": [
+      "local",
+      "protect",
+      "spending",
+      "rural"
+    ],
+    "flavor": "A neighbor points to the water line on a fence post.",
+    "commitment": [
+      {
+        "kind": "promise_hours",
+        "amount": 1,
+        "within": 48
+      }
+    ],
+    "promise_kept_text": "You press the prefecture to reinforce the river bank before the spring melt and send your guests the survey."
+  },
+  {
+    "hosted_id": "HE01",
+    "step": 3,
+    "slot": null,
+    "option_id": "TC12",
+    "choice_text": "Put a crossing guard at the school road",
+    "tags": [
+      "family",
+      "local",
+      "neighborhood",
+      "welfare"
+    ],
+    "flavor": "A parent nods, and nobody else needs to say anything.",
+    "commitment": [
+      {
+        "kind": "promise_hours",
+        "amount": 1,
+        "within": 48
+      }
+    ],
+    "promise_kept_text": "You ask for a crossing guard on the school road and send your guests the request."
+  },
+  {
+    "hosted_id": "HE01",
+    "step": 3,
+    "slot": null,
+    "option_id": "TC13",
+    "choice_text": "Clear the snow from the back streets first",
+    "tags": [
+      "local",
+      "neighborhood",
+      "humble",
+      "welfare"
+    ],
+    "flavor": "There is a short, grateful silence about the elderly neighbors.",
+    "commitment": [
+      {
+        "kind": "promise_hours",
+        "amount": 1,
+        "within": 48
+      }
+    ],
+    "promise_kept_text": "You put forward a plan to clear the back streets of snow first and send your guests a copy."
+  },
+  {
+    "hosted_id": "HE01",
+    "step": 3,
+    "slot": null,
+    "option_id": "TC14",
+    "choice_text": "Repair the old shopping street's roofs",
+    "tags": [
+      "small_business",
+      "local",
+      "heritage",
+      "spending"
+    ],
+    "flavor": "The shop owners glance up at the same gutter.",
+    "commitment": [
+      {
+        "kind": "promise_hours",
+        "amount": 1,
+        "within": 48
+      }
+    ],
+    "promise_kept_text": "You ask for funds to repair the old shopping street's roofs and send your guests the estimate."
+  },
+  {
+    "hosted_id": "HE01",
+    "step": 3,
+    "slot": null,
+    "option_id": "TC15",
+    "choice_text": "Rebuild the fish market's loading dock",
+    "tags": [
+      "fishing",
+      "seafood",
+      "local",
+      "spending"
+    ],
+    "flavor": "Someone in rubber boots says it is about time.",
+    "commitment": [
+      {
+        "kind": "promise_hours",
+        "amount": 1,
+        "within": 48
+      }
+    ],
+    "promise_kept_text": "You press for money to rebuild the fish market's loading dock and send your guests the quote."
   }
 ]

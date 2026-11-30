@@ -50,8 +50,16 @@ func _run() -> void:
 	_expect(listen != null and not listen.disabled, "Sit and Listen can be done")
 	await _click(listen)
 	await get_tree().create_timer(0.8).timeout
-	var shown := _all_text(office)
-	_expect(shown.contains(gift_text.substr(0, 30)), "the milestone's sentence is on the screen after Sit and Listen")
+	# The person's card comes first and does not carry the milestone (a tester's note, 2026-11-30); the milestone has a card of its own after it.
+	var line_panel := office.find_child("VenueLinePanel", true, false) as Overlay
+	_expect(line_panel != null and line_panel.visible, "the person's card is up")
+	_expect(not _all_text(line_panel).contains(gift_text.substr(0, 30)), "the person's card does not carry the milestone")
+	await _click(line_panel.find_child("Confirm", true, false))
+	await get_tree().create_timer(0.8).timeout
+	var result_panel := office.find_child("VenueResultPanel", true, false) as Overlay
+	_expect(result_panel != null and result_panel.visible, "a milestone card follows")
+	_expect(_all_text(result_panel).contains(gift_text.substr(0, 30)), "the milestone's sentence is on its card")
+	_expect(_all_text(result_panel).contains(Text.say("venue.tag_milestone")), "tagged as a milestone")
 	_finish()
 
 

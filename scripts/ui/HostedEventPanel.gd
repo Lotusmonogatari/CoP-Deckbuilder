@@ -29,6 +29,7 @@ func begin() -> void:
 	if _hosted.is_empty():
 		return
 	_step = 1
+	_drawn.clear()   # each evening draws its own promises
 	_begin_step()
 
 
@@ -77,15 +78,54 @@ func _show_pick() -> void:
 	else:
 		rows.append(UiKit.heading(Text.say("hosted.pick_slot", {"slot": slot.to_lower()})))
 	var options: Array[Control] = []
-	for option: Dictionary in GameState.hosted_options(_step, slot):
+	var choices: Array = _drawn_options(slot)
+	# When every promise on the screen is the same one, it is said once above the buttons, not on each of them (a tester's note, 2026-11-30).
+	var shared := _shared_promise(choices)
+	if not shared.is_empty():
+		var note := UiKit.line(Text.say("hosted.promise_note", {"time": _hours_phrase(int(shared["amount"])), "within": _hours_phrase(int(shared["within"]))}), "SmallLabel")
+		note.name = "PromiseNote"
+		rows.append(note)
+	for option: Dictionary in choices:
 		var button := Button.new()
 		button.name = "HostedOption_" + str(option.get("option_id", ""))
 		button.custom_minimum_size = Vector2(0, 100)
-		button.text = GameState.commitment_label(str(option.get("choice_text", "")), Commitments.of(option))
+		button.text = str(option.get("choice_text", "")) if not shared.is_empty() else GameState.commitment_label(str(option.get("choice_text", "")), Commitments.of(option))
 		button.pressed.connect(_on_pick.bind(str(option.get("option_id", ""))))
 		options.append(button)
 	# The options are a two-column grid at the foot of the card (P14, 2026-11-20).
 	open_card({"tag": _step_tag(), "meta": "", "title": str(_hosted.get("title", "")), "body": rows, "buttons": options, "grid": true})
+
+
+## The step's options as offered: a step with more promises than it shows draws some of them, once, so going back and forth keeps the same set.
+var _drawn := {}
+
+
+func _drawn_options(slot: String) -> Array:
+	var key := "%d|%s" % [_step, slot]
+	if not _drawn.has(key):
+		_drawn[key] = HostedEvent.shown(GameState.hosted_options(_step, slot), int(HostedEvent.settings(DataDB.balance)["promises_shown"]), RandomNumberGenerator.new())
+	return _drawn[key]
+
+
+## The one promise ({amount, within}, hours) that every option carrying a commitment on this screen makes, or {} when they differ, carry another
+## kind of cost, or none does. An option with no commitment (promising only to keep listening) does not count against it.
+func _shared_promise(choices: Array) -> Dictionary:
+	var found := {}
+	for option: Dictionary in choices:
+		var list := Commitments.of(option)
+		if list.is_empty():
+			continue
+		if list.size() != 1 or not (list[0] is Dictionary) or str((list[0] as Dictionary).get("kind", "")) != "promise_hours":
+			return {}
+		var this := {"amount": int((list[0] as Dictionary).get("amount", 0)), "within": int((list[0] as Dictionary).get("within", 0))}
+		if not found.is_empty() and found != this:
+			return {}
+		found = this
+	return found
+
+
+func _hours_phrase(count: int) -> String:
+	return Text.say("commit.hours.one" if count == 1 else "commit.hours", {"count": count})
 
 
 func _on_pick(option_id: String) -> void:

@@ -200,3 +200,68 @@ func test_every_guest_organization_s_tastes_appear_on_some_option() -> void:
 			continue
 		for tag: Variant in (taste.get("likes", []) if taste.get("likes") != null else []):
 			assert_true(used.has(str(tag)), "%s likes '%s', which no option carries" % [taste["booster_id"], tag])
+
+
+# --- The promise is said once (a tester's note, 2026-11-30) ------------------------------------------------------------------------------
+
+func _promise(amount: int, within: int) -> Array:
+	return [{"kind": "promise_hours", "amount": amount, "within": within}]
+
+
+func test_one_shared_promise_is_said_once_and_listening_only_does_not_count_against_it() -> void:
+	var panel := HostedEventPanel.new()
+	var shared := panel._shared_promise([{"commitment": _promise(1, 48)}, {"commitment": _promise(1, 48)}, {"commitment": null}])
+	assert_eq(shared, {"amount": 1, "within": 48})
+	panel.free()
+
+
+func test_promises_that_differ_or_other_costs_keep_their_own_labels() -> void:
+	var panel := HostedEventPanel.new()
+	assert_true(panel._shared_promise([{"commitment": _promise(1, 48)}, {"commitment": _promise(2, 48)}]).is_empty(), "different promises")
+	assert_true(panel._shared_promise([{"commitment": [{"kind": "hours", "amount": 1}]}]).is_empty(), "an Act Now cost is not a promise")
+	assert_true(panel._shared_promise([{"commitment": null}]).is_empty(), "no promise at all")
+	panel.free()
+
+
+func test_the_real_walking_tour_promise_screen_shares_one_promise() -> void:
+	var panel := HostedEventPanel.new()
+	var options := HostedEvent.options_for(DataDB.event_options, "HE01", 3)
+	assert_false(panel._shared_promise(options).is_empty(), "every promise on the tour's last step is the same one")
+	panel.free()
+
+
+func test_a_step_with_more_promises_than_it_shows_draws_some_and_keeps_the_listening_only_one() -> void:
+	var options := HostedEvent.options_for(DataDB.event_options, "HE01", 3)
+	assert_gt(options.size(), 9, "the tour has more promises to draw from than before")
+	var limit := int(HostedEvent.settings(DataDB.balance)["promises_shown"])
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 7
+	var drawn := HostedEvent.shown(options, limit, rng)
+	var promises := 0
+	var listening := 0
+	for option: Dictionary in drawn:
+		if Commitments.of(option).is_empty():
+			listening += 1
+		else:
+			promises += 1
+	assert_eq(promises, limit, "as many promises as the limit")
+	assert_eq(listening, 1, "and promising only to keep listening is always there")
+
+
+func test_a_step_within_the_limit_is_offered_whole() -> void:
+	var options := HostedEvent.options_for(DataDB.event_options, "HE02", 3)
+	var rng := RandomNumberGenerator.new()
+	assert_eq(HostedEvent.shown(options, 99, rng).size(), options.size())
+
+
+func test_the_drawn_set_keeps_workbook_order() -> void:
+	var options := HostedEvent.options_for(DataDB.event_options, "HE01", 3)
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 3
+	var ids: Array = HostedEvent.shown(options, 8, rng).map(func(o: Dictionary) -> String: return str(o["option_id"]))
+	var order: Array = options.map(func(o: Dictionary) -> String: return str(o["option_id"]))
+	var last := -1
+	for id: String in ids:
+		var at := order.find(id)
+		assert_gt(at, last, "%s is after the one before it" % id)
+		last = at

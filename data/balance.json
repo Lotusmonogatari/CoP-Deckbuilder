@@ -470,5 +470,6 @@
   "scandal_penalty_standing": 10,
   "colleague_lend_reward_rumor": 2,
   "colleague_lend_reward_scandal": 4,
+  "hosted_promises_shown": 8,
   "xp_tiers": {}
 }

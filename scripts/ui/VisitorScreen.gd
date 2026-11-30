@@ -95,8 +95,10 @@ func _ready() -> void:
 
 	start_visiting()
 	_fit_layout.call_deferred()
-	get_tree().process_frame.connect(_fit_layout, CONNECT_ONE_SHOT)
-	get_tree().root.size_changed.connect(_fit_layout)
+	if not get_tree().process_frame.is_connected(_fit_layout):   # a tester's report logged this connected twice (2026-11-30)
+		get_tree().process_frame.connect(_fit_layout, CONNECT_ONE_SHOT)
+	if not get_tree().root.size_changed.is_connected(_fit_layout):
+		get_tree().root.size_changed.connect(_fit_layout)
 
 
 ## Lays the screen out (Cameron's sketches, 2026-11-07): the visitor's picture
