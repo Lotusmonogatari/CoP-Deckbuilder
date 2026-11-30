@@ -9,7 +9,7 @@
 # Prints "ok <name>" or "FAILED <name>" (with the end of its log) and exits non-zero if any failed. The full
 # tools/verify.sh is still the gate before a merge; this is for working.
 set -uo pipefail
-export COP_NO_RANDOM_EVENTS=1 COP_NO_CONTINUE_DELAY=1 COP_NO_TRAVEL_FADE=1 COP_NO_DIRECTIVE_CARD=1
+export COP_NO_RANDOM_EVENTS=1 COP_NO_CONTINUE_DELAY=1 COP_NO_TRAVEL_FADE=1 COP_NO_DIRECTIVE_CARD=1 COP_NO_ACCUSATION_CARD=1
 cd "$(dirname "${BASH_SOURCE[0]}")/.."
 GODOT="${GODOT:-.tools/godot}"
 [ -x "$GODOT" ] || GODOT="godot"

@@ -67,6 +67,14 @@ expect("an outlet may have them blank", run(outlets=[{"outlet_id": "PR02", "outl
 expect("an unknown reach is refused", run(outlets=[{"outlet_id": "PR03", "outlet": "Z", "reach": "Global"}]), "Reach")
 expect("an unknown lodges is refused", run(outlets=[{"outlet_id": "PR03", "outlet": "Z", "lodges": "Neither"}]), "Lodges")
 
+# Rules accusation_triggers (temporary, 2026-11-29)
+hand = {"claim_id": "H01", "kind": "Rumor!", "claim_en": "x", "fits": ["any"], "target": "Player", "source": "Hand-made", "status": "Approved"}
+meters = [{"name_en": "Reputation"}, {"name_en": "Funds"}]
+expect("a trigger on a hand-made claim and a real meter is fine", run(claims=[hand], rules={"accusation_triggers": {"value": "H01:Reputation<5"}}, sanban=meters))
+expect("a trigger on a claim that is not hand-made is refused", run(claims=[good_claim], rules={"accusation_triggers": {"value": "R01:Reputation<5"}}, sanban=meters), "Hand-made")
+expect("a trigger on an unknown meter is refused", run(claims=[hand], rules={"accusation_triggers": {"value": "H01:Mood<5"}}, sanban=meters), "four meters")
+expect("a trigger that does not read right is refused", run(claims=[hand], rules={"accusation_triggers": {"value": "H01 when low"}}, sanban=meters), "claim ID:meter")
+
 print("")
 print("ACCUSATION EXPORTER TEST: " + ("FAIL" if failures else "PASS"))
 sys.exit(1 if failures else 0)

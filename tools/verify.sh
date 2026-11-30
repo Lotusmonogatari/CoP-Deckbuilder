@@ -24,6 +24,7 @@ set -uo pipefail
 export COP_NO_RANDOM_EVENTS=1
 export COP_NO_CONTINUE_DELAY=1
 export COP_NO_DIRECTIVE_CARD=1   # the party whip's weekly Directive card (2026-11-29): only the directive_card click test turns it on
+export COP_NO_ACCUSATION_CARD=1   # the Rumor! and Scandal! card (2026-11-29): only the accusation_card click test turns it on
 export COP_NO_TRAVEL_FADE=1   # the trip card's fades (two offices, 2026-11-20): the trip is taken at once in click tests
 
 # The Python packages the tools use (tools/requirements.txt: openpyxl for the export, fonttools for the font): fetched when a machine lacks them,

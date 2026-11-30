@@ -323,3 +323,21 @@ func test_lending_is_refused_without_enough_credibility_and_staying_out_is_free(
 	var done := GameState.resolve_accusation("stay_out")
 	assert_eq(str(done["outcome"]), "stayed_out")
 	assert_true(GameState.campaign_favors.is_empty())
+
+
+# --- The temporary triggers ----------------------------------------------------------------------------------------------------
+
+func test_a_low_reputation_queues_the_hand_made_claims_at_the_weeks_end_once() -> void:
+	GameState.meta["Reputation"] = 3
+	GameState._fire_accusation_triggers()
+	var ids := GameState.accusations_pending.map(func(entry: Variant) -> String: return str((entry as Dictionary)["claim_id"]))
+	assert_true(ids.has("H01") and ids.has("H06") or ids.has("H01"), "the claims named by the rule are queued where the pool has them")
+	var before := GameState.accusations_pending.size()
+	GameState._fire_accusation_triggers()
+	assert_eq(GameState.accusations_pending.size(), before, "one already waiting: not queued again")
+
+
+func test_a_reputation_of_five_or_more_queues_nothing() -> void:
+	GameState.meta["Reputation"] = 5
+	GameState._fire_accusation_triggers()
+	assert_true(GameState.accusations_pending.is_empty())

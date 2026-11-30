@@ -4660,6 +4660,18 @@ def check_accusation_pool(data, report):
             report.error("Claims", f"{cid} text uses {{colleague}} but its Target is '{row.get('target')}'")
         if row.get("status") == "Approved" and not text:
             report.error("Claims", f"{cid} is Approved but has no Claim (EN)")
+    # Rules accusation_triggers (temporary, 2026-11-29): "H01:Reputation<5; H06:Reputation<5", each a Hand-made claim and one of the four meters.
+    hand = {str(c.get("claim_id")) for c in data.get("claims", []) if c.get("source") == "Hand-made"}
+    metas = {str(r.get("name_en")) for r in data.get("sanban", [])} if isinstance(data.get("sanban"), list) else set()
+    trigger_cell = str((data.get("rules", {}).get("accusation_triggers") or {}).get("value") or "")
+    for piece in [p_.strip() for p_ in trigger_cell.split(";") if p_.strip()]:
+        m = re.fullmatch(r"([A-Z]\d+):([A-Za-z ]+)<(\d+)", piece)
+        if not m:
+            report.error("Rules accusation_triggers", f"'{piece}' is not claim ID:meter<number")
+        elif m.group(1) not in hand:
+            report.error("Rules accusation_triggers", f"{m.group(1)} is not a Claims row with Source Hand-made")
+        elif metas and m.group(2).strip() not in metas:
+            report.error("Rules accusation_triggers", f"'{m.group(2).strip()}' is not one of the four meters")
     for row in data.get("outlets", []):
         oid = row.get("outlet_id")
         if row.get("reach") not in (None, "National", "District"):

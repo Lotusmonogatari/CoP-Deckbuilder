@@ -175,6 +175,41 @@ static func lend_reward(kind: String) -> int:
 	return Levers.whole("colleague_lend_reward_%s" % kind)
 
 
+# --- Hand-made claims that fire by themselves (temporary, Cameron 2026-11-29) --------------------------------------------------------
+
+## The Rules row accusation_triggers, "H01:Reputation<5; H06:Reputation<5", as [{claim_id, meter, below}]. A piece that does not read that way is skipped
+## (the exporter rejects it).
+static func parse_triggers(text: String) -> Array[Dictionary]:
+	var out: Array[Dictionary] = []
+	for piece: String in text.split(";"):
+		var clean := piece.strip_edges()
+		if not clean.contains(":") or not clean.contains("<"):
+			continue
+		var claim_id := clean.get_slice(":", 0).strip_edges()
+		var rest := clean.get_slice(":", 1)
+		var meter := rest.get_slice("<", 0).strip_edges()
+		var below := rest.get_slice("<", 1).strip_edges()
+		if not claim_id.is_empty() and not meter.is_empty() and below.is_valid_int():
+			out.append({"claim_id": claim_id, "meter": meter, "below": int(below)})
+	return out
+
+
+## The claims whose meter is under its number now, and that were not lodged in the repeat window, in the order the triggers are written.
+## `meta` is the run's meters; `history` is {claim_id: day lodged}.
+static func due_triggers(triggers: Array, meta: Dictionary, history: Dictionary, today: int) -> Array[String]:
+	var window := Levers.whole("claim_repeat_weeks") * DAYS_PER_WEEK
+	var due: Array[String] = []
+	for trigger: Variant in triggers:
+		var entry := trigger as Dictionary
+		var claim_id := str(entry.get("claim_id", ""))
+		if int(meta.get(str(entry.get("meter", "")), 0)) >= int(entry.get("below", 0)) or due.has(claim_id):
+			continue
+		if history.has(claim_id) and int(history[claim_id]) > today - window:
+			continue
+		due.append(claim_id)
+	return due
+
+
 # --- Growth -----------------------------------------------------------------------------------------------------------------------------
 
 ## The day an unanswered Rumor! lodged on `lodged` grows into a Scandal! (Balance rumor_grow_weeks).

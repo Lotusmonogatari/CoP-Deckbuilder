@@ -13,6 +13,7 @@ func _ready() -> void:
 
 
 func _run() -> void:
+	OS.unset_environment("COP_NO_ACCUSATION_CARD")
 	_saved = {"accusers": DataDB.accusers, "claims": DataDB.claims, "outlets": DataDB.outlets}
 	GameState.start_new_run("PC01")
 	GameState.awaiting_new_game = false
@@ -96,6 +97,7 @@ func _expect(ok: bool, what: String) -> void:
 
 
 func _finish() -> void:
+	OS.set_environment("COP_NO_ACCUSATION_CARD", "1")
 	DataDB.accusers = _saved["accusers"]
 	DataDB.claims = _saved["claims"]
 	DataDB.outlets = _saved["outlets"]

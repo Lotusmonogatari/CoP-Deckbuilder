@@ -2636,3 +2636,12 @@ A tester saw the Market jolt after buying, "as if wanting to scroll back to the 
 | Data | 17 Balance rows, the Rules row `colleague_lend_segment`, 29 Text rows (all drafts), `DataDB` loads `accusers`, `claims` and `outlets`; the exporter accepts `accusation:H01` in a Decision! scene's Activates and checks it names a Hand-made claim (`tools/test_campaign_exporter.py`). |
 | Economy map | FL592 is live; new flows FL597 (answering and lending), FL598 (a Rumor! that stands) and FL599 (a Scandal! that stands). |
 | Nothing happens until approval | Every Accusers and Claims row is `Draft`. Cameron marks rows Approved to switch the cards on. |
+
+## The drafted pool is approved and the hand-made claims get temporary triggers (2026-11-29, Cameron: "Utilize draft content and merge to main with it... Use a draft english name for PR07. Put temporary threshold for H01 and H06 to trigger of reputation under 5"; branch `claude/focused-rubin-dz896z`)
+
+| Piece | What was done |
+|---|---|
+| Approved as drafts | 60 accusers and all 65 claims are now Approved, so the Rumor! and Scandal! cards can be drawn and the mechanics played; Cameron will revise the content afterwards. The four accusers of the two Ainu organizations stay `Needs community review`. |
+| PR07 | The Japanese-only outlet is "Aomori Blue Sky 109.9" (a draft English name; the ticker still shows 青森の青空109.9!). |
+| Temporary triggers | The Rules row `accusation_triggers` ("H01:Reputation<5; H06:Reputation<5"): at a week's end a hand-made claim named there is queued while its meter is under the number (once per `claim_repeat_weeks`, never twice at once). `Accusations.parse_triggers` and `due_triggers`; the exporter checks each names a Hand-made claim and one of the four meters. |
+| Milestones | No counting added for Rhetoric Training, Departures or the Campaign Office actions (Cameron: not yet). |

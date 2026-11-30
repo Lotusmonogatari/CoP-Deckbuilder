@@ -538,5 +538,11 @@
     "options": "a Segment Map ID",
     "question": "Which segment (the Party Members) gains favorability when the player lends credibility to a colleague?",
     "notes": "P21 phase D (2026-11-29). Segment Map tab."
+  },
+  "accusation_triggers": {
+    "value": "H01:Reputation<5; H06:Reputation<5",
+    "options": "claim ID:meter<number, separated by semicolons",
+    "question": "Which hand-made Rumor! or Scandal! claims fire by themselves when a meter is under a number at a week's end?",
+    "notes": "TEMPORARY (Cameron, 2026-11-29): until events and Decision! scenes fire the hand-made claims. A claim fires again only after claim_repeat_weeks."
   }
 }

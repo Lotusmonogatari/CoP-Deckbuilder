@@ -143,3 +143,22 @@ func test_an_unanswered_rumor_grows_after_the_balance_weeks_and_no_other_accusat
 	assert_false(Accusations.grows({"kind": "scandal", "target": "player", "grow_at": -1, "outcome": "stood"}, grow_at + 9))
 	assert_false(Accusations.grows({"kind": "rumor", "target": "colleague", "grow_at": grow_at, "outcome": ""}, grow_at + 9))
 	assert_false(Accusations.grows({"kind": "rumor", "target": "player", "grow_at": grow_at, "outcome": "cleared"}, grow_at + 9), "an answered Rumor! does not grow")
+
+
+# --- Hand-made triggers (temporary) ---------------------------------------------------------------------------------------
+
+func test_the_trigger_rule_reads_claim_meter_and_number() -> void:
+	var triggers := Accusations.parse_triggers("H01:Reputation<5; H06:Reputation<5")
+	assert_eq(triggers.size(), 2)
+	assert_eq(triggers[0], {"claim_id": "H01", "meter": "Reputation", "below": 5})
+	assert_eq(Accusations.parse_triggers("nonsense; H02:Funds<x; :Funds<3").size(), 0, "a piece that does not read that way is skipped")
+	assert_eq(Accusations.parse_triggers("").size(), 0)
+
+
+func test_a_trigger_is_due_only_while_the_meter_is_under_its_number_and_outside_the_repeat_window() -> void:
+	var triggers := Accusations.parse_triggers("H01:Reputation<5; H06:Reputation<5")
+	assert_eq(Accusations.due_triggers(triggers, {"Reputation": 4}, {}, 100), ["H01", "H06"] as Array[String])
+	assert_eq(Accusations.due_triggers(triggers, {"Reputation": 5}, {}, 100).size(), 0, "5 is not under 5")
+	assert_eq(Accusations.due_triggers(triggers, {"Reputation": 0}, {"H01": 100 - 3}, 100), ["H06"] as Array[String], "H01 was lodged a few days ago")
+	var old := 100 - Levers.whole("claim_repeat_weeks") * 7
+	assert_eq(Accusations.due_triggers(triggers, {"Reputation": 0}, {"H01": old}, 100), ["H01", "H06"] as Array[String], "a claim older than the window may fire again")

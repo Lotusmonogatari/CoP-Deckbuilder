@@ -2716,6 +2716,18 @@ func reopen_rumor() -> bool:
 	return true
 
 
+## At a week's end: the hand-made claims whose meter is under its number (Rules accusation_triggers, temporary) are queued, unless one is already waiting
+## or open.
+func _fire_accusation_triggers() -> void:
+	var triggers := Accusations.parse_triggers(str(DataDB.get_rule("accusation_triggers", "")))
+	for claim_id: String in Accusations.due_triggers(triggers, meta, claim_history, campaign_today()):
+		var waiting := accusations_pending.any(func(entry: Variant) -> bool: return str((entry as Dictionary).get("claim_id", "")) == claim_id) \
+			or str(accusation_card.get("claim_id", "")) == claim_id \
+			or accusations_open.any(func(entry: Variant) -> bool: return str((entry as Dictionary).get("claim_id", "")) == claim_id)
+		if not waiting:
+			queue_hand_made_accusation(claim_id)
+
+
 ## At a week's end: every open Rumor! whose day has come becomes a Scandal! (same accuser and organization), waiting for its card.
 func _grow_open_rumors() -> void:
 	var today := campaign_today()
@@ -5933,6 +5945,7 @@ func go_home() -> Dictionary:
 	var decay_lines := _apply_pc_and_meter_decay()
 	_recover_credibility()
 	_grow_open_rumors()   # a Rumor! still open when its day comes becomes a Scandal! (it waits on a card)
+	_fire_accusation_triggers()
 	ensure_weekly_directive()   # the new week's Directive, from where the decay has left every organization
 	check_crisis_triggers()
 	event_roll_due = true

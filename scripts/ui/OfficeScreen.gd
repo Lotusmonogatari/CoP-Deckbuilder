@@ -1033,7 +1033,8 @@ func _on_blunder_card_done() -> void:
 ## The first waiting Rumor! or Scandal! (P21 phase D) as a card: who says it, in which paper, what it costs if it stands, and every way to answer, each
 ## with its price (a grey button says why it cannot be pressed). True when a card went up.
 func _show_accusation_if_any() -> bool:
-	if GameState.is_in_level() or _accusation_panel == null or GameState.accusation_next().is_empty():
+	# Real-click tests switch the card off with COP_NO_ACCUSATION_CARD (a low Reputation queues one at every week's end); only accusation_card_test turns it on.
+	if GameState.is_in_level() or _accusation_panel == null or OS.has_environment("COP_NO_ACCUSATION_CARD") or GameState.accusation_next().is_empty():
 		return false
 	var view := GameState.accusation_view()
 	var is_rumor := str(view["kind"]) == Accusations.RUMOR
