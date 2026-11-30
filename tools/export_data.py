@@ -3110,6 +3110,13 @@ def validate(data, report):
                         f"{sid} is a combat stage but has no {field}. Write the number in the "
                         "Stages tab (a blank here made a fight that never ends)",
                     )
+            # Cameron 2026-11-30: a card's points are the bar's points, so a room read as a percentage is 100 points and "35%" means 35 points.
+            if stage.get("bar_value_kind") == "Percentage" and stage.get("bar_max") not in (None, 100):
+                report.error(
+                    "stages",
+                    f"{sid} reads its bar as a percentage but its Bar max is {stage['bar_max']}: a percentage room is 100 points "
+                    "(a card's points move the bar one for one)",
+                )
 
     # --- modifiers ---------------------------------------------------------
     valid_effect_types = {

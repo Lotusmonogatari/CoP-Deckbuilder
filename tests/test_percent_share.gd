@@ -1,6 +1,7 @@
 extends GutTest
 ## A "%" is only shown with a share of the room (Cameron, 2026-11-30: "the unit symbol needs to match the measurement"). A 50-point
-## Consensus room shows 43 points as 86%; a 100-point room reads the same as its points. The engine still counts points.
+## Consensus room shows 43 points as 86%; a 100-point room reads the same as its points.
+## Every percentage room in the data is now 100 points, so the conversion is the identity there; it stays so a room of another size can never print a wrong percent.
 
 const ROOM_50 := {"bar_value_kind": "Percentage", "bar_max": 50, "bar_unit": "Consensus", "win_threshold": 35, "sequence_mode": "single"}
 const ROOM_100 := {"bar_value_kind": "Percentage", "bar_max": 100, "bar_unit": "Favorability", "win_threshold": 78, "sequence_mode": "single"}
@@ -43,8 +44,12 @@ func test_the_room_rules_name_the_line_as_a_share() -> void:
 	assert_true(" ".join(lines).contains("70%"), "the 35-point line of a 50-point room is 70%%: %s" % [lines])
 
 
-func test_every_percent_room_in_the_data_has_a_size() -> void:
+func test_every_percent_room_in_the_data_is_100_points() -> void:
+	# A card's points are the bar's points, so a room read as a percentage is 100 points and "35%" is 35 points (Cameron, 2026-11-30).
+	var seen := 0
 	for stage: Dictionary in DataDB.stages:
 		if BarModel.stage_is_percent(stage):
-			assert_true(int(stage.get("bar_max", 0)) > 0, "%s has a room size" % stage.get("stage_id", "?"))
-			assert_true(int(stage.get("win_threshold", 0)) <= int(stage.get("bar_max", 0)), "%s: the line fits the room" % stage.get("stage_id", "?"))
+			seen += 1
+			assert_eq(int(stage.get("bar_max", 0)), 100, "%s is a 100-point room" % stage.get("stage_id", "?"))
+			assert_true(int(stage.get("win_threshold", 0)) <= 100, "%s: the line fits the room" % stage.get("stage_id", "?"))
+	assert_true(seen > 0, "there are percentage rooms to check")

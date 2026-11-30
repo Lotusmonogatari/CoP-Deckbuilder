@@ -2681,13 +2681,14 @@ Four older lines still said Election Strength "fires nothing" and a run has no e
 
 A tester saw the party whip's Directive card on top of the New Game screen (after trying a theme there). Cause: trying a theme reloads the Office, and the Office's build checked for everything owed (campaign cards, Blunders, Rumors, the Directive, alerts, promises, events, the week-over card) even though the champion screen was about to open. Fix: while the New Game screen is owed (a first launch, or the restyle that reopens it), the build shows none of those; they come up after the player has chosen. `directive_card_test` now checks it (it fails without the fix).
 
-## A "%" on the bar is a share of the room (2026-11-30, Cameron; branch `claude/focused-rubin-dz896z`)
+## A "%" on the bar is a share of the room: the percentage rooms are 100 points (2026-11-30, Cameron; branch `claude/focused-rubin-dz896z`)
 
-Cameron's note: the unit symbol or word must match the measurement ("% consensus uses %"). Thirty-three Percentage rooms (13 Appeasement, 14 Consensus, 6 Press tone) are 50-point rooms, so a bar of 43 points said "43%" when it was 86% of the room.
+Cameron's note: the unit symbol or word must match the measurement ("% consensus uses %"), and then: the card movement must show in the bar's number, so restructure these bars on a scale of 100%. Thirty-three Percentage rooms (13 Appeasement, 14 Consensus, 6 Press tone) were 50-point rooms, so a bar of 43 points said "43%" when it was 86%.
 
 | Tried | Result |
 |---|---|
-| Make those rooms 100 points (double Bar max, opening split and win line), as Cameron first chose | Measured with the bot (20 fights a room, PC01): starter deck 488 to 163 wins of 660; full kit 656 to 239 of 660. Appeasement, Press tone and the 47-point Consensus rooms went to 0 wins. Put back; nothing in the workbook changed. |
-| **Kept:** the room stays 50 points and every "%" is converted to a share first | `BarModel.share_of_room` / `stage_share`; used by the bar's readout and caption, the move narration (and its split detail), the room rules' win line ("reach 70% Consensus") and the result text. A 100-point room prints as before; Numerical bars still print counts. Play is identical. |
+| Double the room, opening split and win line (all in points) | Measured with the bot (20 fights a room, PC01): starter deck 488 to 163 wins of 660; full kit 656 to 239. Appeasement, Press tone and the 47-point rooms went to 0 wins. Not kept. |
+| Show a share of a 50-point room (43 of 50 reads 86%) | Built (`BarModel.share_of_room`), but a "+5" card then moved the bar 10%. Kept only as a guard for a room of another size. |
+| **Kept:** Bar max 50 to 100 for the 33 rooms; the win line, opening split and cards unchanged; Win % set to the line over 100 | "35%" is 35 points and a "Gain 5" card moves the bar 5%. Measured: starter deck 488 to 624 wins of 660, full kit 656 to 659. The rooms are easier, most of all Press tone (2 to 5 wins up to 13 to 19) and the three 47-point Consensus rooms (8 to 11 up to 19 to 20), because there are twice as many undecided people to win. |
 
-Card faces still show a card's own points, so a "+4" card in a 50-point room moves the bar by 8%. `tests/test_percent_share.gd` (6). The bot's trial sweep can be limited to some rooms with `PLAYTEST_TRIAL_STAGES="ST21;ST25"`. ST131, ST187 and ST214 keep their 47-point win line and 20-point opening opponent (Cameron: intended); the bar now shows that line as 94%.
+The exporter now refuses a Percentage room whose Bar max is not 100. `tests/test_percent_share.gd` (6). The bot's trial sweep can be limited to some rooms with `PLAYTEST_TRIAL_STAGES="ST21;ST25"`. ST131, ST187 and ST214 keep their 47 line and 20 opening opponent (Cameron: intended); the bar now shows them as 47%.

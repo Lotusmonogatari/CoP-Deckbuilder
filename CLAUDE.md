@@ -402,4 +402,4 @@ The September and October 2026 work is summarized at the top of `design/CHANGELO
 - Stale Election Strength notes corrected (2026-11-30, Cameron; branch `claude/focused-rubin-dz896z`)
 - Two tester reports: extra turns deal their questions, and the room rules say the bar resets between opponents (2026-11-30, Cameron; branch `claude/focused-rubin-dz896z`)
 - The whip's card no longer appears over "Choose your champion" (2026-11-30, Cameron; branch `claude/focused-rubin-dz896z`)
-- A "%" on the bar is a share of the room (a 100-point room tried and measured, not kept; 2026-11-30, Cameron; branch `claude/focused-rubin-dz896z`)
+- Percentage rooms are 100 points, so a "%" is a true percent and cards move it one for one (2026-11-30, Cameron; branch `claude/focused-rubin-dz896z`)
