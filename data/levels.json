@@ -83,7 +83,7 @@
   {
     "level_id": "LV02",
     "description": "Meeting Lobbyists",
-    "cooldown": 18,
+    "cooldown": 40,
     "tier": 0,
     "unlock_cost_vacant": 0,
     "unlock_cost_tier_0": 0,
@@ -6935,7 +6935,7 @@
   {
     "level_id": "LV85",
     "description": "A Quiet Word with a Lobbyist",
-    "cooldown": 16,
+    "cooldown": 45,
     "tier": 0,
     "unlock_cost_vacant": 0,
     "unlock_cost_tier_0": 0,
@@ -9968,5 +9968,236 @@
     "protagonist": [
       "PC04"
     ]
+  },
+  {
+    "level_id": "LV123",
+    "description": "A Breakfast Time TV Interview",
+    "cooldown": 32,
+    "tier": 1,
+    "unlock_cost_vacant": 150,
+    "unlock_cost_tier_0": 100,
+    "unlock_cost_tier_1": 50,
+    "unlock_cost_tier_2": 10,
+    "stage_1": "ST06",
+    "stage_2": null,
+    "stage_3": null,
+    "stage_4": null,
+    "stage_5": null,
+    "stage_6": null,
+    "stage_7": null,
+    "stage_8": null,
+    "stage_9": null,
+    "stage_10": null,
+    "bonus_win_range_jiban": {
+      "min": 1,
+      "max": 3
+    },
+    "bonus_win_range_yen": {
+      "min": 50000,
+      "max": 50000
+    },
+    "bonus_win_range_reputation": {
+      "min": 1,
+      "max": 3
+    },
+    "bonus_win_range_xp": {
+      "min": 10,
+      "max": 10
+    },
+    "bonus_win_range_party_support": {
+      "min": 1,
+      "max": 4
+    },
+    "win_delta_bo01": null,
+    "win_delta_bo02": null,
+    "win_delta_bo03": null,
+    "win_delta_bo04": {
+      "min": 1,
+      "max": 4
+    },
+    "win_delta_bo05": null,
+    "win_delta_bo06": null,
+    "win_delta_bo07": {
+      "min": 1,
+      "max": 4
+    },
+    "win_delta_bo08": null,
+    "win_delta_bo09": {
+      "min": 1,
+      "max": 4
+    },
+    "win_delta_bo10": null,
+    "win_delta_bo11": null,
+    "win_delta_bo12": {
+      "min": 1,
+      "max": 4
+    },
+    "win_delta_bo13": null,
+    "win_delta_bo14": null,
+    "win_delta_bo15": null,
+    "win_delta_bo16": null,
+    "win_delta_bo17": {
+      "min": 1,
+      "max": 3
+    },
+    "win_delta_bo18": {
+      "min": 1,
+      "max": 4
+    },
+    "win_delta_bo19": null,
+    "win_delta_bo20": null,
+    "win_delta_bo21": null,
+    "win_delta_bo22": {
+      "min": 1,
+      "max": 3
+    },
+    "win_delta_bo23": null,
+    "win_delta_bo24": null,
+    "win_delta_bo25": {
+      "min": 1,
+      "max": 3
+    },
+    "win_delta_bo26": null,
+    "win_delta_bo27": {
+      "min": 1,
+      "max": 3
+    },
+    "win_delta_bo28": null,
+    "win_delta_bo29": null,
+    "win_delta_bo30": {
+      "min": 1,
+      "max": 4
+    },
+    "win_delta_bo31": null,
+    "win_delta_bo32": null,
+    "one_time": "No",
+    "weekend_ok": "Yes",
+    "needs_discovery": "No",
+    "host_org": null,
+    "special_trigger": null,
+    "seasons": null,
+    "event_only": null,
+    "purpose": "An early TV interview. Time on set is before the birds even wake up.",
+    "purpose_speaker": "Media Spokesperson",
+    "location": "Capitol",
+    "travel_trips": null,
+    "protagonist": null
+  },
+  {
+    "level_id": "LV124",
+    "description": "A Prime Time TV Interview",
+    "cooldown": 46,
+    "tier": 2,
+    "unlock_cost_vacant": 300,
+    "unlock_cost_tier_0": 250,
+    "unlock_cost_tier_1": 200,
+    "unlock_cost_tier_2": 100,
+    "stage_1": "ST06",
+    "stage_2": null,
+    "stage_3": null,
+    "stage_4": null,
+    "stage_5": null,
+    "stage_6": null,
+    "stage_7": null,
+    "stage_8": null,
+    "stage_9": null,
+    "stage_10": null,
+    "bonus_win_range_jiban": {
+      "min": 2,
+      "max": 4
+    },
+    "bonus_win_range_yen": {
+      "min": 10000,
+      "max": 10000
+    },
+    "bonus_win_range_reputation": {
+      "min": 2,
+      "max": 5
+    },
+    "bonus_win_range_xp": {
+      "min": 20,
+      "max": 20
+    },
+    "bonus_win_range_party_support": {
+      "min": 7,
+      "max": 13
+    },
+    "win_delta_bo01": null,
+    "win_delta_bo02": null,
+    "win_delta_bo03": {
+      "min": 1,
+      "max": 4
+    },
+    "win_delta_bo04": {
+      "min": 1,
+      "max": 4
+    },
+    "win_delta_bo05": null,
+    "win_delta_bo06": null,
+    "win_delta_bo07": {
+      "min": 1,
+      "max": 3
+    },
+    "win_delta_bo08": null,
+    "win_delta_bo09": {
+      "min": 1,
+      "max": 4
+    },
+    "win_delta_bo10": null,
+    "win_delta_bo11": null,
+    "win_delta_bo12": null,
+    "win_delta_bo13": {
+      "min": 1,
+      "max": 3
+    },
+    "win_delta_bo14": null,
+    "win_delta_bo15": null,
+    "win_delta_bo16": {
+      "min": 1,
+      "max": 3
+    },
+    "win_delta_bo17": null,
+    "win_delta_bo18": {
+      "min": 1,
+      "max": 3
+    },
+    "win_delta_bo19": null,
+    "win_delta_bo20": null,
+    "win_delta_bo21": {
+      "min": 1,
+      "max": 3
+    },
+    "win_delta_bo22": null,
+    "win_delta_bo23": null,
+    "win_delta_bo24": null,
+    "win_delta_bo25": {
+      "min": 1,
+      "max": 4
+    },
+    "win_delta_bo26": null,
+    "win_delta_bo27": null,
+    "win_delta_bo28": {
+      "min": 1,
+      "max": 3
+    },
+    "win_delta_bo29": null,
+    "win_delta_bo30": {
+      "min": 1,
+      "max": 4
+    },
+    "win_delta_bo31": null,
+    "win_delta_bo32": null,
+    "one_time": "No",
+    "weekend_ok": "Yes",
+    "needs_discovery": "No",
+    "host_org": null,
+    "special_trigger": null,
+    "seasons": null,
+    "event_only": null,
+    "purpose": "The time everyone is sitting down with the TV playing.",
+    "purpose_speaker": "Media Spokesperson",
+    "location": "Capitol",
+    "travel_trips": null,
+    "protagonist": null
   }
 ]

@@ -49,8 +49,15 @@ func test_a_room_pays_hours_times_the_standard_times_its_factor() -> void:
 	assert_between(float(int(committee["win_delta_xp"])) / 4.0, 16.0, 25.0, "XP per hour sits between 0.8 and 1.25 of 20")
 
 
+## Levels whose XP bonus Cameron set by hand rather than by the 10% / 25% rule: the two TV interviews (2026-11-30: 10 and 20 for one TV debate
+## room). Asked about, not changed.
+const HAND_SET_XP_BONUS := ["LV123", "LV124"]
+
+
 func test_a_tier_one_level_bonus_is_ten_percent_and_tier_two_twenty_five_of_its_rooms() -> void:
 	for level: Dictionary in DataDB.levels:
+		if HAND_SET_XP_BONUS.has(str(level.get("level_id", ""))):
+			continue
 		var tier := int(level.get("tier", 0))
 		var rooms_xp := 0
 		for slot in range(1, 11):

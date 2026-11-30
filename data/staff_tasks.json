@@ -681,7 +681,7 @@
   },
   {
     "task_id": "TK41",
-    "title": "Hold an office hour",
+    "title": "Hold office hours",
     "icon": "LL05",
     "blocks": 3,
     "kind": "plain",
@@ -691,7 +691,7 @@
     "strong_reward": "Constituency support:2; XP:1",
     "poor_penalty": "Constituency support:-1",
     "due_penalty": null,
-    "context": "Constituents have booked the office's open hours.",
+    "context": "Constituents have booked the office hour slots for today.",
     "work": "Meets each visitor in turn and records what they need.",
     "weight": 2,
     "family": "Constituents"

@@ -218,7 +218,7 @@
   {
     "item_id": "SH05",
     "name": "“ミレニ姫” Tea",
-    "description": "One-use item. +1 to the gaffe (失言) limit for your next stage, or the rest of this one if used mid-stage.",
+    "description": "One-use item. +1 to the gaffe limit for your next stage, or the rest of this one if used mid-stage.",
     "cost_xp": 0,
     "cost_yen": 10000,
     "bonus_condition_1": null,
@@ -841,7 +841,7 @@
   {
     "item_id": "SH17",
     "name": "Kaiju-Sized “ミレニ姫” Tea",
-    "description": "One-use item. Lasts for the whole of your next level: +1 to the gaffe (失言) limit. On the Staff Assignments screen, placed in the Office box, it adds 1 hour to every staff member's working day today.",
+    "description": "One-use item. Lasts for the whole of your next level: +1 to the gaffe limit. On the Staff Assignments screen, placed in the Office box, it adds 1 hour to every staff member's working day today.",
     "cost_xp": 80,
     "cost_yen": 0,
     "bonus_condition_1": "Stackable up to +5 total per level; each additional stack costs another 80 PC.",
