@@ -673,6 +673,8 @@ func _show_parties(positions: Array) -> void:
 		portrait.kind = PlaceholderArt.Kind.CHARACTER
 		portrait.art_id = leader_id if not leader_id.is_empty() else str(position.get("party_id", ""))
 		portrait.expression = _expression_for(str(position.get("disposition", "")))
+		portrait.head = true   # the leader's head shot when one is drawn (the slot is a 150 px square), else the full-body picture
+		portrait.head_ring = _party_color(position)   # the frame the game draws round a head shot
 
 		var color := _party_color(position)
 		_show_disc_if_no_portrait(card, portrait, leader_id, color, DataDB.get_party_by_id(str(position.get("party_id", ""))))

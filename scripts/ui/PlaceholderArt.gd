@@ -46,6 +46,24 @@ enum Kind { CHARACTER, CARD, BACKGROUND, ICON }
 ## Only used for characters: neutral, attacking, guarding, gaining, damaged
 ## (data/art.json), plus the optional defeated and victory. A face that is
 ## not drawn falls back, in the end to neutral.
+## Draw the character's head shot ({ID}_head_{expression}.png) when one exists, else the full-body picture. Used by the floor vote's small
+## square portraits (2026-12-01, Cameron).
+@export var head: bool = false:
+	set(value):
+		head = value
+		if is_node_ready():
+			_refresh()
+
+
+## With `head`, the colour of the round frame the game draws around a head shot (a party's colour): a soft backdrop, the picture fading out
+## into it and a ring (assets/shaders/head_disc.gdshader). Transparent draws no frame. A full-body fallback is never framed.
+var head_ring: Color = Color(0, 0, 0, 0):
+	set(value):
+		head_ring = value
+		if is_node_ready():
+			_refresh()
+
+
 @export var expression: String = "neutral":
 	set(value):
 		expression = value
@@ -153,9 +171,13 @@ func _refresh() -> void:
 		return
 
 	_is_placeholder = not ArtLoader.exists(_found_path())
+	if head and kind == Kind.CHARACTER and not ArtLoader.head_path(art_id, expression).is_empty():
+		_is_placeholder = false
 
 	match kind:
-		Kind.CHARACTER: _texture_rect.texture = ArtLoader.character(art_id, expression, stage_id)
+		Kind.CHARACTER:
+			var head_file := ArtLoader.head_path(art_id, expression) if head else ""
+			_texture_rect.texture = load(head_file) as Texture2D if not head_file.is_empty() else ArtLoader.character(art_id, expression, stage_id)
 		Kind.CARD: _texture_rect.texture = ArtLoader.card(art_id)
 		Kind.BACKGROUND: _texture_rect.texture = ArtLoader.background(art_id)
 		Kind.ICON: _texture_rect.texture = ArtLoader.icon(art_id)
@@ -176,11 +198,21 @@ func _refresh() -> void:
 		Kind.BACKGROUND: _texture_rect.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
 		_: _texture_rect.stretch_mode = TextureRect.STRETCH_SCALE
 
+	_texture_rect.material = _head_material() if kind == Kind.CHARACTER and head and head_ring.a > 0.0 \
+		and not ArtLoader.head_path(art_id, expression).is_empty() else null
 	_label.visible = _is_placeholder and show_label
 	_label.text = _label_text() if _is_placeholder else ""
 	_set_panning(kind == Kind.BACKGROUND and not _is_placeholder
 		and _texture_rect.texture != null and not Engine.is_editor_hint())
 	_update_soft_edges()
+
+
+## The round frame for a head shot, in `head_ring`'s colour.
+func _head_material() -> ShaderMaterial:
+	var material := ShaderMaterial.new()
+	material.shader = load("res://assets/shaders/head_disc.gdshader") as Shader
+	material.set_shader_parameter("ring_colour", head_ring)
+	return material
 
 
 ## The picture cropped to its visible figure (fully transparent margins removed). A picture with no
@@ -212,6 +244,8 @@ const SCREEN_EDGE_TOLERANCE := 2.0
 func _update_soft_edges() -> void:
 	if _texture_rect == null:
 		return
+	if kind == Kind.CHARACTER:
+		return   # a character is never soft-edged; a head shot's round frame (head_ring) is set in _refresh
 	var width := Levers.num("image_edge_fade")
 	if kind != Kind.BACKGROUND or _is_placeholder or _texture_rect.texture == null or width <= 0.0 \
 			or not is_inside_tree():
@@ -351,7 +385,9 @@ func _process(delta: float) -> void:
 ## The drawing actually shown, after fallbacks, or "" for none.
 func _found_path() -> String:
 	match kind:
-		Kind.CHARACTER: return ArtLoader.character_path(art_id, expression, stage_id)
+		Kind.CHARACTER:
+			var head_file := ArtLoader.head_path(art_id, expression) if head else ""
+			return head_file if not head_file.is_empty() else ArtLoader.character_path(art_id, expression, stage_id)
 		Kind.CARD: return ArtLoader.card_path(art_id)
 		Kind.BACKGROUND: return ArtLoader.background_path(art_id)
 		_: return ArtLoader.folder("icon") + art_id + ".png"

@@ -7,7 +7,7 @@ extends RefCounted
 
 ## True when this leader has a picture in the assets, so the portrait is used and no disc is drawn.
 static func has_portrait(leader_id: String) -> bool:
-	return not leader_id.is_empty() and not ArtLoader.character_path(leader_id).is_empty()
+	return not leader_id.is_empty() and (not ArtLoader.character_path(leader_id).is_empty() or not ArtLoader.head_path(leader_id).is_empty())
 
 
 ## A disc `size` pixels across for this party row (parties.json).

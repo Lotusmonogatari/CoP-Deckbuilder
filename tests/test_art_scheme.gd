@@ -237,3 +237,35 @@ func test_a_picture_named_with_a_capital_expression_is_found() -> void:
 	# The OP10 pictures themselves were then renamed to the documented lower case (2026-11-30, Cameron); both spellings still load.
 	assert_eq(ArtLoader.character_path("OP10", "neutral"), "res://assets/characters/opponents/OP10_neutral.png", "OP10's picture is found")
 	assert_eq(ArtLoader.character_path("OP10", "attacking"), "res://assets/characters/opponents/OP10_attacking.png")
+
+
+# --- Head shots for the floor vote (2026-12-01, Cameron: OP91_head_neutral.png, three faces, 1024 x 1024) -------------------------------------
+
+func test_no_head_shot_drawn_means_no_head_path() -> void:
+	assert_eq(ArtLoader.head_path("OP10", "gaining"), "", "none of the head shots are drawn yet")
+
+
+func test_a_leader_with_only_a_full_body_picture_still_shows_it_on_the_floor_vote() -> void:
+	var art := PlaceholderArt.new()
+	art.kind = PlaceholderArt.Kind.CHARACTER
+	art.art_id = "OP10"
+	art.expression = "gaining"
+	art.head = true
+	add_child_autofree(art)
+	assert_false(art.is_placeholder(), "the full-body picture is the fallback")
+	assert_eq(art._found_path(), "res://assets/characters/opponents/OP10_gaining.png")
+
+
+func test_the_party_disc_still_appears_for_a_leader_with_nothing_drawn() -> void:
+	assert_true(PartyDiscView.has_portrait("OP10"))
+	assert_false(PartyDiscView.has_portrait("OP91"), "no picture of either kind yet")
+
+
+func test_a_full_body_fallback_is_not_given_the_head_frame() -> void:
+	var art := PlaceholderArt.new()
+	art.kind = PlaceholderArt.Kind.CHARACTER
+	art.art_id = "OP10"
+	art.head = true
+	art.head_ring = Color(1, 0, 0)
+	add_child_autofree(art)
+	assert_null(art.get_node("TextureRect").material if art.has_node("TextureRect") else null, "no head shot is drawn, so no round frame")

@@ -69,6 +69,17 @@ static func character(character_id: String, expression: String = NEUTRAL,
 	return _load(character_path(character_id, expression, stage_id), character_id)
 
 
+## A head shot (the floor vote's square portrait, 1024 x 1024, 2026-12-01, Cameron): {ID}_head_{expression}.png in the character's folder, the
+## expression falling back to neutral like every other face. "" when none is drawn; the floor vote then uses the full-body picture, and then
+## the party disc. Capital expression spellings are accepted here too.
+static func head_path(character_id: String, expression: String = NEUTRAL) -> String:
+	var candidates: Array[String] = []
+	for face_name: String in expression_chain(expression):
+		for face: String in [face_name, face_name.to_upper()]:
+			candidates.append(character_folder(character_id) + "%s_head_%s.png" % [character_id, face])
+	return _first_existing(candidates)
+
+
 ## A card's picture, by card ID.
 static func card(card_id: String) -> Texture2D:
 	return _load(card_path(card_id), card_id)
