@@ -251,12 +251,12 @@ func test_head_shots_are_found_in_either_name_order() -> void:
 func test_a_leader_with_only_a_full_body_picture_still_shows_it_on_the_floor_vote() -> void:
 	var art := PlaceholderArt.new()
 	art.kind = PlaceholderArt.Kind.CHARACTER
-	art.art_id = "OP10"
+	art.art_id = "OP01"
 	art.expression = "gaining"
 	art.head = true
 	add_child_autofree(art)
 	assert_false(art.is_placeholder(), "the full-body picture is the fallback")
-	assert_eq(art._found_path(), "res://assets/characters/opponents/OP10_gaining.png")
+	assert_eq(art._found_path(), "res://assets/characters/opponents/OP01_gaining.png")
 
 
 func test_the_party_disc_still_appears_for_a_leader_with_nothing_drawn() -> void:
@@ -267,7 +267,7 @@ func test_the_party_disc_still_appears_for_a_leader_with_nothing_drawn() -> void
 func test_a_full_body_fallback_is_not_given_the_head_frame() -> void:
 	var art := PlaceholderArt.new()
 	art.kind = PlaceholderArt.Kind.CHARACTER
-	art.art_id = "OP10"
+	art.art_id = "OP01"
 	art.head = true
 	art.head_ring = Color(1, 0, 0)
 	add_child_autofree(art)
