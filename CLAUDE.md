@@ -411,3 +411,4 @@ The September and October 2026 work is summarized at the top of `design/CHANGELO
 - Office buttons: one grid, every unlocked button shown, Donate in the Campaign Office, the day stays (2026-11-30, Cameron; branch `claude/focused-rubin-dz896z`)
 - Floor vote head shots, and OP10's pictures found (2026-12-01, Cameron; branch `claude/focused-rubin-dz896z`)
 - Pilot A and Batch A2 content imported: Floor Debate and Press Conference lines, questions, transitions (2026-12-01, Cameron; branch `claude/focused-rubin-dz896z`)
+- M13 and M14: a room's own player lines play more, and Player Cues get a Theme column (2026-12-01, Cameron; branch `claude/focused-rubin-dz896z`)

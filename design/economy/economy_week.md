@@ -108,7 +108,7 @@ The dues limit (`dues_limit_cap_percent` of the Funds cap: 90,000円 at the star
 
 ## Levers not in the catalog
 
-Balance and Rules rows whose key is named in no catalog row's Amount, Caps, Inputs, Source or Difficulty (a warning, not a failure). 79 presentation levers (images, scrolling, cue timing, colours and the like) are left out of this list.
+Balance and Rules rows whose key is named in no catalog row's Amount, Caps, Inputs, Source or Difficulty (a warning, not a failure). 81 presentation levers (images, scrolling, cue timing, colours and the like) are left out of this list.
 
 305 levers in 67 groups (by the first word of the key):
 

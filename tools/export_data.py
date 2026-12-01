@@ -461,8 +461,12 @@ SHEETS = {
             # Cost, Evidence, ...), for any bill; {bill} / {Bill} stand for
             # the bill's name (CardCues.gd shortens it most of the time).
             ("Reply Kind", "reply_kinds", "id_list"),
+            # Optional (2026-12-01, M14): the question theme(s) this line answers, "Credibility; Honesty". When a card answers a question
+            # of one of these themes, a matching row's lines are used at the Balance chance (Player Cues: Theme Line Chance). Suit is
+            # required; Verb is optional (blank = attack, gain and block); Stage ID optional (blank = every room).
+            ("Theme", "theme_ids", "id_list"),
         ],
-        "optional": ["Bill ID", "Stance", "Component ID", "Reply Kind"],
+        "optional": ["Bill ID", "Stance", "Component ID", "Reply Kind", "Theme"],
     },
     # Stage Questions (2026-10-12): questions that belong to particular
     # stages (a committee asking about its own subject, say), graded like the
@@ -3391,6 +3395,12 @@ def validate(data, report):
         if cue.get("reply_kinds") and cue.get("bill_ids"):
             report.error("player_cues", f"{cue_id} has both a Reply Kind and a Bill ID; "
                          "a reply line fits every bill and uses {bill} for the name")
+        for theme in cue.get("theme_ids") or []:
+            if theme not in {row["theme"] for row in data.get("question_themes", [])}:
+                report.error("player_cues", f"{cue_id} names Theme '{theme}', which is not in the Question Themes tab")
+        if cue.get("theme_ids") and (cue.get("bill_ids") or cue.get("reply_kinds") or cue.get("stance")):
+            report.error("player_cues", f"{cue_id} has a Theme and also a Bill ID, Reply Kind or Stance; "
+                         "a theme line answers a kind of question in any room")
         if not any(cue.get(f"cue_{i}") for i in range(1, 6)):
             report.warn("player_cues", f"{cue_id} has no cue lines written")
 
