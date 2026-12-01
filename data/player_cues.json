@@ -72226,5 +72226,617 @@
     "stance": null,
     "component_ids": null,
     "reply_kinds": null
+  },
+  {
+    "cue_id": "PL3715",
+    "suit": "Earnest",
+    "verb": "attack",
+    "stage_ids": [
+      "ST02"
+    ],
+    "cue_1": "Put it on the record, and the record will judge it.",
+    "cue_2": "Members, the other side has a slogan, not a plan.",
+    "cue_3": "I ask the house one plain question: who pays?",
+    "cue_4": "Straight answers belong on this floor. The other side owes one.",
+    "cue_5": "Show the house the costing, or withdraw the claim.",
+    "bill_ids": null,
+    "stance": null,
+    "component_ids": null,
+    "reply_kinds": null
+  },
+  {
+    "cue_id": "PL3716",
+    "suit": "Earnest",
+    "verb": "gain",
+    "stage_ids": [
+      "ST02"
+    ],
+    "cue_1": "I will say it plainly to the house: vote for this.",
+    "cue_2": "Here is my position, and I will stand by it.",
+    "cue_3": "My constituents sent me here for this work.",
+    "cue_4": "Judge this on the merits. It holds up.",
+    "cue_5": "I came to this chamber to do this work.",
+    "bill_ids": null,
+    "stance": null,
+    "component_ids": null,
+    "reply_kinds": null
+  },
+  {
+    "cue_id": "PL3717",
+    "suit": "Earnest",
+    "verb": "block",
+    "stage_ids": [
+      "ST02"
+    ],
+    "cue_1": "My position is on the record, and it stays there.",
+    "cue_2": "I will answer that through the Speaker, and fully.",
+    "cue_3": "I have heard the objection. It does not change the facts.",
+    "cue_4": "I will not be rushed on this floor.",
+    "cue_5": "My vote is my word. I keep it.",
+    "bill_ids": null,
+    "stance": null,
+    "component_ids": null,
+    "reply_kinds": null
+  },
+  {
+    "cue_id": "PL3718",
+    "suit": "Emotional",
+    "verb": "attack",
+    "stage_ids": [
+      "ST02"
+    ],
+    "cue_1": "Tell the families in the gallery why they should wait!",
+    "cue_2": "Members, people are watching this vote from home!",
+    "cue_3": "This chamber should be ashamed to look away!",
+    "cue_4": "Every seat here was won by promising better than this!",
+    "cue_5": "Say that to the towns that sent us here!",
+    "bill_ids": null,
+    "stance": null,
+    "component_ids": null,
+    "reply_kinds": null
+  },
+  {
+    "cue_id": "PL3719",
+    "suit": "Emotional",
+    "verb": "gain",
+    "stage_ids": [
+      "ST02"
+    ],
+    "cue_1": "I stand here for every district that feels forgotten!",
+    "cue_2": "This house can do something good, right here!",
+    "cue_3": "Hear it from the benches: people want this!",
+    "cue_4": "I believe in this chamber, and in this vote!",
+    "cue_5": "Members, choose the people we serve!",
+    "bill_ids": null,
+    "stance": null,
+    "component_ids": null,
+    "reply_kinds": null
+  },
+  {
+    "cue_id": "PL3720",
+    "suit": "Emotional",
+    "verb": "block",
+    "stage_ids": [
+      "ST02"
+    ],
+    "cue_1": "I will not be shouted down in this house!",
+    "cue_2": "No! Not with my district watching!",
+    "cue_3": "This chamber will not bully me out of my vote!",
+    "cue_4": "I will not sit quietly while this goes through!",
+    "cue_5": "My conscience votes with me, and it says no!",
+    "bill_ids": null,
+    "stance": null,
+    "component_ids": null,
+    "reply_kinds": null
+  },
+  {
+    "cue_id": "PL3721",
+    "suit": "Appeal",
+    "verb": "attack",
+    "stage_ids": [
+      "ST02"
+    ],
+    "cue_1": "Friends on every bench know this will not hold.",
+    "cue_2": "Members, ask whether your districts would sign this.",
+    "cue_3": "The house works best together. This splits it.",
+    "cue_4": "Join us, and we will fix it together.",
+    "cue_5": "There are more of us than they think.",
+    "bill_ids": null,
+    "stance": null,
+    "component_ids": null,
+    "reply_kinds": null
+  },
+  {
+    "cue_id": "PL3722",
+    "suit": "Appeal",
+    "verb": "gain",
+    "stage_ids": [
+      "ST02"
+    ],
+    "cue_1": "Members, there is room on this side for everyone.",
+    "cue_2": "We built this majority together, one member at a time.",
+    "cue_3": "Let us give our districts something to be proud of.",
+    "cue_4": "This chamber is at its best when it agrees. Agree with me.",
+    "cue_5": "Stand with us, and the credit is shared.",
+    "bill_ids": null,
+    "stance": null,
+    "component_ids": null,
+    "reply_kinds": null
+  },
+  {
+    "cue_id": "PL3723",
+    "suit": "Appeal",
+    "verb": "block",
+    "stage_ids": [
+      "ST02"
+    ],
+    "cue_1": "Colleagues, let us not tear this house apart over it.",
+    "cue_2": "We will keep faith with each other on this vote.",
+    "cue_3": "My bench holds together. So should yours.",
+    "cue_4": "Let us find the version every member can carry home.",
+    "cue_5": "Friends, there is a deal here for all of us.",
+    "bill_ids": null,
+    "stance": null,
+    "component_ids": null,
+    "reply_kinds": null
+  },
+  {
+    "cue_id": "PL3724",
+    "suit": "Data Driven",
+    "verb": "attack",
+    "stage_ids": [
+      "ST02"
+    ],
+    "cue_1": "Count the seats. The numbers are not there for that.",
+    "cue_2": "What does it cost, and who pays? Two questions.",
+    "cue_3": "The house has heard no figure. Give one.",
+    "cue_4": "Which clause delivers that claim? Name it.",
+    "cue_5": "The costing is missing. Members should notice.",
+    "bill_ids": null,
+    "stance": null,
+    "component_ids": null,
+    "reply_kinds": null
+  },
+  {
+    "cue_id": "PL3725",
+    "suit": "Data Driven",
+    "verb": "gain",
+    "stage_ids": [
+      "ST02"
+    ],
+    "cue_1": "Fifty-one votes carry this house. We can reach them.",
+    "cue_2": "The figures are published. Every member can check them.",
+    "cue_3": "Yes or no: does it pay for itself? Yes.",
+    "cue_4": "The evidence points one way, and so does my vote.",
+    "cue_5": "Line by line, this adds up.",
+    "bill_ids": null,
+    "stance": null,
+    "component_ids": null,
+    "reply_kinds": null
+  },
+  {
+    "cue_id": "PL3726",
+    "suit": "Data Driven",
+    "verb": "block",
+    "stage_ids": [
+      "ST02"
+    ],
+    "cue_1": "No costing, no vote. That is my position.",
+    "cue_2": "Members cannot be asked to vote on a guess.",
+    "cue_3": "Show me the figure, and I will reconsider.",
+    "cue_4": "The numbers have not changed. Neither has my vote.",
+    "cue_5": "Until the audit is tabled, my answer is no.",
+    "bill_ids": null,
+    "stance": null,
+    "component_ids": null,
+    "reply_kinds": null
+  },
+  {
+    "cue_id": "PL3727",
+    "suit": "Divisive",
+    "verb": "attack",
+    "stage_ids": [
+      "ST02"
+    ],
+    "cue_1": "The other side wants the vote without the scrutiny.",
+    "cue_2": "Members can see who is stalling and who is working.",
+    "cue_3": "Pick a side: the districts or the party bosses.",
+    "cue_4": "Their benches are full of excuses.",
+    "cue_5": "Ask who benefits from this. It is not your voters.",
+    "bill_ids": null,
+    "stance": null,
+    "component_ids": null,
+    "reply_kinds": null
+  },
+  {
+    "cue_id": "PL3728",
+    "suit": "Divisive",
+    "verb": "gain",
+    "stage_ids": [
+      "ST02"
+    ],
+    "cue_1": "This side of the house has the votes and the reasons.",
+    "cue_2": "The other benches are split. Ours are not.",
+    "cue_3": "Members who want results are sitting with me.",
+    "cue_4": "They talk. We count votes.",
+    "cue_5": "The house knows which side did the work.",
+    "bill_ids": null,
+    "stance": null,
+    "component_ids": null,
+    "reply_kinds": null
+  },
+  {
+    "cue_id": "PL3729",
+    "suit": "Divisive",
+    "verb": "block",
+    "stage_ids": [
+      "ST02"
+    ],
+    "cue_1": "I will not cross the floor for a slogan.",
+    "cue_2": "My side holds. Theirs is wavering.",
+    "cue_3": "Shout all you like. The votes are ours.",
+    "cue_4": "That is their script. I am not reading it.",
+    "cue_5": "I know which side my district is on.",
+    "bill_ids": null,
+    "stance": null,
+    "component_ids": null,
+    "reply_kinds": null
+  },
+  {
+    "cue_id": "PL3730",
+    "suit": "Duplicitous",
+    "verb": "attack",
+    "stage_ids": [
+      "ST02"
+    ],
+    "cue_1": "One might ask what was promised to whom...",
+    "cue_2": "The house may wonder why the costing went missing...",
+    "cue_3": "Some members, I am told, have doubts they will not voice...",
+    "cue_4": "It would be a shame if the record were read closely...",
+    "cue_5": "Interesting, how quickly some positions moved...",
+    "bill_ids": null,
+    "stance": null,
+    "component_ids": null,
+    "reply_kinds": null
+  },
+  {
+    "cue_id": "PL3731",
+    "suit": "Duplicitous",
+    "verb": "gain",
+    "stage_ids": [
+      "ST02"
+    ],
+    "cue_1": "I could support it, in a certain form...",
+    "cue_2": "My bench will be... flexible, for the right terms.",
+    "cue_3": "Let us say I have friends on several benches.",
+    "cue_4": "The details can be settled quietly.",
+    "cue_5": "A vote here, a favor there. That is how the house works.",
+    "bill_ids": null,
+    "stance": null,
+    "component_ids": null,
+    "reply_kinds": null
+  },
+  {
+    "cue_id": "PL3732",
+    "suit": "Duplicitous",
+    "verb": "block",
+    "stage_ids": [
+      "ST02"
+    ],
+    "cue_1": "I will consider it, in due course...",
+    "cue_2": "My position is... evolving.",
+    "cue_3": "That is a matter for another debate, perhaps.",
+    "cue_4": "I could not possibly comment on what was agreed.",
+    "cue_5": "Let us not be hasty. Some members may yet move...",
+    "bill_ids": null,
+    "stance": null,
+    "component_ids": null,
+    "reply_kinds": null
+  },
+  {
+    "cue_id": "PL3733",
+    "suit": "Earnest",
+    "verb": "attack",
+    "stage_ids": [
+      "ST04"
+    ],
+    "cue_1": "Print the whole answer, and readers can judge it.",
+    "cue_2": "The record is public. Read it before the headline.",
+    "cue_3": "Ask me anything. Just quote me accurately.",
+    "cue_4": "That claim needs a source. I am happy to wait.",
+    "cue_5": "Report what I said, not what was rumored.",
+    "bill_ids": null,
+    "stance": null,
+    "component_ids": null,
+    "reply_kinds": null
+  },
+  {
+    "cue_id": "PL3734",
+    "suit": "Earnest",
+    "verb": "gain",
+    "stage_ids": [
+      "ST04"
+    ],
+    "cue_1": "Here is my answer, in one sentence.",
+    "cue_2": "I will say it plainly, for the record.",
+    "cue_3": "Write this down: I will be accountable for it.",
+    "cue_4": "My position is simple, and here it is.",
+    "cue_5": "I made the call, and I stand behind it.",
+    "bill_ids": null,
+    "stance": null,
+    "component_ids": null,
+    "reply_kinds": null
+  },
+  {
+    "cue_id": "PL3735",
+    "suit": "Earnest",
+    "verb": "block",
+    "stage_ids": [
+      "ST04"
+    ],
+    "cue_1": "I will not guess. When I know, you will know.",
+    "cue_2": "That is not my decision to announce.",
+    "cue_3": "My answer to that has not changed.",
+    "cue_4": "No comment on rumors. Ask me about the record.",
+    "cue_5": "I will not speak for my colleagues.",
+    "bill_ids": null,
+    "stance": null,
+    "component_ids": null,
+    "reply_kinds": null
+  },
+  {
+    "cue_id": "PL3736",
+    "suit": "Emotional",
+    "verb": "attack",
+    "stage_ids": [
+      "ST04"
+    ],
+    "cue_1": "Put a family on your front page, not a feud!",
+    "cue_2": "Your readers are real people. Write for them!",
+    "cue_3": "Talk to the people living with this, then write!",
+    "cue_4": "Every number in your story has a name!",
+    "cue_5": "Cover the people, not the gossip!",
+    "bill_ids": null,
+    "stance": null,
+    "component_ids": null,
+    "reply_kinds": null
+  },
+  {
+    "cue_id": "PL3737",
+    "suit": "Emotional",
+    "verb": "gain",
+    "stage_ids": [
+      "ST04"
+    ],
+    "cue_1": "I came into politics to speak for people like your readers!",
+    "cue_2": "Tell them I care, because I do!",
+    "cue_3": "This is the story I want told: people helping people!",
+    "cue_4": "My district is in my heart, and in every answer!",
+    "cue_5": "I will fight for this, and you can quote that!",
+    "bill_ids": null,
+    "stance": null,
+    "component_ids": null,
+    "reply_kinds": null
+  },
+  {
+    "cue_id": "PL3738",
+    "suit": "Emotional",
+    "verb": "block",
+    "stage_ids": [
+      "ST04"
+    ],
+    "cue_1": "I will not let a rumor become a headline!",
+    "cue_2": "That question is beneath your readers!",
+    "cue_3": "I will not drag a family into this!",
+    "cue_4": "No! My staff do not deserve that!",
+    "cue_5": "Leave the people out of your gossip!",
+    "bill_ids": null,
+    "stance": null,
+    "component_ids": null,
+    "reply_kinds": null
+  },
+  {
+    "cue_id": "PL3739",
+    "suit": "Appeal",
+    "verb": "attack",
+    "stage_ids": [
+      "ST04"
+    ],
+    "cue_1": "Come on, we both know that is not the real story.",
+    "cue_2": "Your readers deserve better than a quarrel, and so do you.",
+    "cue_3": "Let us be fair to everyone in this room.",
+    "cue_4": "I think your editor wants the honest version.",
+    "cue_5": "Help me tell the full story, not half of it.",
+    "bill_ids": null,
+    "stance": null,
+    "component_ids": null,
+    "reply_kinds": null
+  },
+  {
+    "cue_id": "PL3740",
+    "suit": "Appeal",
+    "verb": "gain",
+    "stage_ids": [
+      "ST04"
+    ],
+    "cue_1": "We all want the same thing here: the facts.",
+    "cue_2": "Your readers and my constituents are the same people.",
+    "cue_3": "Thank you all for coming. Let us get it right.",
+    "cue_4": "I am glad to answer. This matters to everyone.",
+    "cue_5": "Good question. Your readers will want this answer.",
+    "bill_ids": null,
+    "stance": null,
+    "component_ids": null,
+    "reply_kinds": null
+  },
+  {
+    "cue_id": "PL3741",
+    "suit": "Appeal",
+    "verb": "block",
+    "stage_ids": [
+      "ST04"
+    ],
+    "cue_1": "Let us keep it about the people, not the politics.",
+    "cue_2": "Fair question. Let me come back with the details.",
+    "cue_3": "I will give everyone the same answer, so it is fair.",
+    "cue_4": "Let us move on to something your readers can use.",
+    "cue_5": "We are on the same side here, believe it or not.",
+    "bill_ids": null,
+    "stance": null,
+    "component_ids": null,
+    "reply_kinds": null
+  },
+  {
+    "cue_id": "PL3742",
+    "suit": "Data Driven",
+    "verb": "attack",
+    "stage_ids": [
+      "ST04"
+    ],
+    "cue_1": "Which figure? Give me the source, and I will check it.",
+    "cue_2": "That number is from a different year. Check it.",
+    "cue_3": "Yes or no: do you have the document? Show it.",
+    "cue_4": "The published figures say otherwise. Page and line available.",
+    "cue_5": "Anecdote noted. What does the data show?",
+    "bill_ids": null,
+    "stance": null,
+    "component_ids": null,
+    "reply_kinds": null
+  },
+  {
+    "cue_id": "PL3743",
+    "suit": "Data Driven",
+    "verb": "gain",
+    "stage_ids": [
+      "ST04"
+    ],
+    "cue_1": "Three facts, all on the record. Here they are.",
+    "cue_2": "The figures are published. Anyone can check them.",
+    "cue_3": "Short answer: yes. The data support it.",
+    "cue_4": "I will give you the number, not an adjective.",
+    "cue_5": "Here is the cost, the benefit and the source.",
+    "bill_ids": null,
+    "stance": null,
+    "component_ids": null,
+    "reply_kinds": null
+  },
+  {
+    "cue_id": "PL3744",
+    "suit": "Data Driven",
+    "verb": "block",
+    "stage_ids": [
+      "ST04"
+    ],
+    "cue_1": "I will not give a number I cannot source.",
+    "cue_2": "When the figures are final, you will have them.",
+    "cue_3": "That is a projection, not a fact. I will not repeat it.",
+    "cue_4": "No data, no comment.",
+    "cue_5": "Check the published record. It answers that.",
+    "bill_ids": null,
+    "stance": null,
+    "component_ids": null,
+    "reply_kinds": null
+  },
+  {
+    "cue_id": "PL3745",
+    "suit": "Divisive",
+    "verb": "attack",
+    "stage_ids": [
+      "ST04"
+    ],
+    "cue_1": "Ask the other side why they leaked that.",
+    "cue_2": "Some outlets want a fight. I want results.",
+    "cue_3": "That question came from someone's press office, not yours.",
+    "cue_4": "Whose story is this, really?",
+    "cue_5": "Ask them why they are afraid of the vote.",
+    "bill_ids": null,
+    "stance": null,
+    "component_ids": null,
+    "reply_kinds": null
+  },
+  {
+    "cue_id": "PL3746",
+    "suit": "Divisive",
+    "verb": "gain",
+    "stage_ids": [
+      "ST04"
+    ],
+    "cue_1": "My district knows who showed up. Print that.",
+    "cue_2": "One side did the work. Write about that side.",
+    "cue_3": "The other side has talking points. I have a record.",
+    "cue_4": "Readers can tell who is serious.",
+    "cue_5": "Put us side by side, and let readers choose.",
+    "bill_ids": null,
+    "stance": null,
+    "component_ids": null,
+    "reply_kinds": null
+  },
+  {
+    "cue_id": "PL3747",
+    "suit": "Divisive",
+    "verb": "block",
+    "stage_ids": [
+      "ST04"
+    ],
+    "cue_1": "I will not answer the other side's question for them.",
+    "cue_2": "That is their spin. I am not repeating it.",
+    "cue_3": "Ask the people who started the rumor.",
+    "cue_4": "I know where that question came from.",
+    "cue_5": "I do not do the other side's work.",
+    "bill_ids": null,
+    "stance": null,
+    "component_ids": null,
+    "reply_kinds": null
+  },
+  {
+    "cue_id": "PL3748",
+    "suit": "Duplicitous",
+    "verb": "attack",
+    "stage_ids": [
+      "ST04"
+    ],
+    "cue_1": "Perhaps you should ask who briefed you, and why...",
+    "cue_2": "Interesting question. I wonder who suggested it...",
+    "cue_3": "Some of your colleagues have heard rather different things...",
+    "cue_4": "I would check that story twice, if I were you...",
+    "cue_5": "Off the record? There is more to it...",
+    "bill_ids": null,
+    "stance": null,
+    "component_ids": null,
+    "reply_kinds": null
+  },
+  {
+    "cue_id": "PL3749",
+    "suit": "Duplicitous",
+    "verb": "gain",
+    "stage_ids": [
+      "ST04"
+    ],
+    "cue_1": "Let us just say the matter is in hand...",
+    "cue_2": "I am confident things will work out, broadly.",
+    "cue_3": "Good news is coming, in a manner of speaking.",
+    "cue_4": "The details will be shared at the right moment.",
+    "cue_5": "Both stories are true, depending on the angle.",
+    "bill_ids": null,
+    "stance": null,
+    "component_ids": null,
+    "reply_kinds": null
+  },
+  {
+    "cue_id": "PL3750",
+    "suit": "Duplicitous",
+    "verb": "block",
+    "stage_ids": [
+      "ST04"
+    ],
+    "cue_1": "I could not possibly comment on that.",
+    "cue_2": "That is being looked at, as I understand it.",
+    "cue_3": "I would not want to get ahead of the process...",
+    "cue_4": "Mistakes may have been made, by someone, somewhere.",
+    "cue_5": "Let us say it is under consideration...",
+    "bill_ids": null,
+    "stance": null,
+    "component_ids": null,
+    "reply_kinds": null
   }
 ]

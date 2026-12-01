@@ -465,6 +465,343 @@
         "BO32"
       ],
       "asked_by": "OP116"
+    },
+    {
+      "id": "Q31",
+      "text": "Who writes your speeches, and do you believe them?",
+      "theme": "Credibility",
+      "grades": {
+        "Earnest": "S",
+        "Emotional": "M",
+        "Appeal": "M",
+        "Data Driven": "W",
+        "Divisive": "M",
+        "Duplicitous": "S"
+      },
+      "pleases_boosters": [
+        "BO08"
+      ],
+      "displeases_boosters": [
+        "BO17"
+      ],
+      "asked_by": "OP117"
+    },
+    {
+      "id": "Q32",
+      "text": "What would make you vote against your own party?",
+      "theme": "Independent judgment",
+      "grades": {
+        "Earnest": "S",
+        "Emotional": "S",
+        "Appeal": "W",
+        "Data Driven": "M",
+        "Divisive": "S",
+        "Duplicitous": "M"
+      },
+      "pleases_boosters": [
+        "BO17",
+        "BO01"
+      ],
+      "displeases_boosters": [
+        "BO08",
+        "BO26"
+      ],
+      "asked_by": "OP110"
+    },
+    {
+      "id": "Q33",
+      "text": "Name one thing you got wrong as a member.",
+      "theme": "Honesty",
+      "grades": {
+        "Earnest": "S",
+        "Emotional": "S",
+        "Appeal": "M",
+        "Data Driven": "M",
+        "Divisive": "W",
+        "Duplicitous": "W"
+      },
+      "pleases_boosters": [
+        "BO08",
+        "BO26"
+      ],
+      "displeases_boosters": [
+        "BO05",
+        "BO24"
+      ],
+      "asked_by": "OP111"
+    },
+    {
+      "id": "Q34",
+      "text": "Some in your district say they rarely see you. Fair?",
+      "theme": "Constituent service",
+      "grades": {
+        "Earnest": "M",
+        "Emotional": "S",
+        "Appeal": "S",
+        "Data Driven": "W",
+        "Divisive": "M",
+        "Duplicitous": "M"
+      },
+      "pleases_boosters": [
+        "BO18",
+        "BO03"
+      ],
+      "displeases_boosters": [
+        "BO17"
+      ],
+      "asked_by": "OP112"
+    },
+    {
+      "id": "Q35",
+      "text": "Who funds your campaigns, and what do they expect?",
+      "theme": "Campaign finance",
+      "grades": {
+        "Earnest": "S",
+        "Emotional": "W",
+        "Appeal": "M",
+        "Data Driven": "S",
+        "Divisive": "M",
+        "Duplicitous": "S"
+      },
+      "pleases_boosters": [
+        "BO26",
+        "BO23",
+        "BO08"
+      ],
+      "displeases_boosters": [
+        "BO24",
+        "BO21",
+        "BO31"
+      ],
+      "asked_by": "OP113"
+    },
+    {
+      "id": "Q36",
+      "text": "Do you read every bill before you vote on it?",
+      "theme": "Reading the bill",
+      "grades": {
+        "Earnest": "S",
+        "Emotional": "W",
+        "Appeal": "M",
+        "Data Driven": "S",
+        "Divisive": "M",
+        "Duplicitous": "M"
+      },
+      "pleases_boosters": [
+        "BO18",
+        "BO23"
+      ],
+      "displeases_boosters": [
+        "BO17"
+      ],
+      "asked_by": "OP114"
+    },
+    {
+      "id": "Q37",
+      "text": "What is the coalition's weakest link?",
+      "theme": "Party stability",
+      "grades": {
+        "Earnest": "W",
+        "Emotional": "M",
+        "Appeal": "M",
+        "Data Driven": "M",
+        "Divisive": "S",
+        "Duplicitous": "S"
+      },
+      "pleases_boosters": [
+        "BO17",
+        "BO31"
+      ],
+      "displeases_boosters": [
+        "BO18"
+      ],
+      "asked_by": "OP115"
+    },
+    {
+      "id": "Q38",
+      "text": "Why should a young voter care about this Assembly?",
+      "theme": "Youth participation",
+      "grades": {
+        "Earnest": "M",
+        "Emotional": "S",
+        "Appeal": "S",
+        "Data Driven": "W",
+        "Divisive": "M",
+        "Duplicitous": "W"
+      },
+      "pleases_boosters": [
+        "BO11",
+        "BO18"
+      ],
+      "displeases_boosters": [
+        "BO15",
+        "BO05"
+      ],
+      "asked_by": "OP116"
+    },
+    {
+      "id": "Q39",
+      "text": "Are you more loyal to Yezo or to your party?",
+      "theme": "Loyalty",
+      "grades": {
+        "Earnest": "S",
+        "Emotional": "S",
+        "Appeal": "M",
+        "Data Driven": "W",
+        "Divisive": "S",
+        "Duplicitous": "M"
+      },
+      "pleases_boosters": [
+        "BO01",
+        "BO22"
+      ],
+      "displeases_boosters": [
+        "BO02",
+        "BO11"
+      ],
+      "asked_by": "OP117"
+    },
+    {
+      "id": "Q40",
+      "text": "When the Assembly is deadlocked, who should give way?",
+      "theme": "Compromise",
+      "grades": {
+        "Earnest": "M",
+        "Emotional": "W",
+        "Appeal": "S",
+        "Data Driven": "M",
+        "Divisive": "S",
+        "Duplicitous": "S"
+      },
+      "pleases_boosters": [
+        "BO31"
+      ],
+      "asked_by": "OP110"
+    },
+    {
+      "id": "Q41",
+      "text": "Do party whips decide your vote for you?",
+      "theme": "Faction discipline",
+      "grades": {
+        "Earnest": "S",
+        "Emotional": "M",
+        "Appeal": "M",
+        "Data Driven": "W",
+        "Divisive": "S",
+        "Duplicitous": "S"
+      },
+      "pleases_boosters": [
+        "BO02",
+        "BO31"
+      ],
+      "displeases_boosters": [
+        "BO01"
+      ],
+      "asked_by": "OP111"
+    },
+    {
+      "id": "Q42",
+      "text": "If a reporter proves you wrong, will you say so?",
+      "theme": "Accountability",
+      "grades": {
+        "Earnest": "S",
+        "Emotional": "M",
+        "Appeal": "M",
+        "Data Driven": "S",
+        "Divisive": "W",
+        "Duplicitous": "W"
+      },
+      "pleases_boosters": [
+        "BO08",
+        "BO23"
+      ],
+      "displeases_boosters": [
+        "BO17",
+        "BO21"
+      ],
+      "asked_by": "OP112"
+    },
+    {
+      "id": "Q43",
+      "text": "Do members of the Assembly trust one another?",
+      "theme": "Unity",
+      "grades": {
+        "Earnest": "W",
+        "Emotional": "S",
+        "Appeal": "S",
+        "Data Driven": "M",
+        "Divisive": "M",
+        "Duplicitous": "S"
+      },
+      "pleases_boosters": [
+        "BO01"
+      ],
+      "displeases_boosters": [
+        "BO02",
+        "BO31"
+      ],
+      "asked_by": "OP113"
+    },
+    {
+      "id": "Q44",
+      "text": "What are you not allowed to say in public?",
+      "theme": "Secrecy",
+      "grades": {
+        "Earnest": "S",
+        "Emotional": "W",
+        "Appeal": "M",
+        "Data Driven": "M",
+        "Divisive": "M",
+        "Duplicitous": "S"
+      },
+      "pleases_boosters": [
+        "BO08"
+      ],
+      "displeases_boosters": [
+        "BO24"
+      ],
+      "asked_by": "OP114"
+    },
+    {
+      "id": "Q45",
+      "text": "Should voters judge you by your votes or your words?",
+      "theme": "Verdict",
+      "grades": {
+        "Earnest": "S",
+        "Emotional": "M",
+        "Appeal": "M",
+        "Data Driven": "S",
+        "Divisive": "M",
+        "Duplicitous": "W"
+      },
+      "pleases_boosters": [
+        "BO08",
+        "BO31"
+      ],
+      "displeases_boosters": [
+        "BO17"
+      ],
+      "asked_by": "OP115"
+    },
+    {
+      "id": "Q46",
+      "text": "Who across the aisle do you admire?",
+      "theme": "Cooperation",
+      "grades": {
+        "Earnest": "M",
+        "Emotional": "S",
+        "Appeal": "S",
+        "Data Driven": "W",
+        "Divisive": "W",
+        "Duplicitous": "M"
+      },
+      "pleases_boosters": [
+        "BO02"
+      ],
+      "displeases_boosters": [
+        "BO01"
+      ],
+      "asked_by": "OP116"
     }
   ],
   "town_hall": [
@@ -10989,7 +11326,7 @@
       "stage_ids": [
         "ST02"
       ],
-      "asked_by": "OP78"
+      "asked_by": "OP83"
     },
     {
       "id": "S224",
@@ -11013,7 +11350,7 @@
       "stage_ids": [
         "ST02"
       ],
-      "asked_by": "OP83"
+      "asked_by": "OP91"
     },
     {
       "id": "S225",
@@ -11134,7 +11471,7 @@
       "stage_ids": [
         "ST02"
       ],
-      "asked_by": "OP13"
+      "asked_by": "OP10"
     },
     {
       "id": "S230",
@@ -11158,7 +11495,7 @@
       "stage_ids": [
         "ST02"
       ],
-      "asked_by": "OP15"
+      "asked_by": "OP13"
     },
     {
       "id": "S231",
@@ -11184,7 +11521,7 @@
       "stage_ids": [
         "ST02"
       ],
-      "asked_by": "OP21"
+      "asked_by": "OP15"
     },
     {
       "id": "S232",
@@ -11209,7 +11546,7 @@
       "stage_ids": [
         "ST02"
       ],
-      "asked_by": "OP28"
+      "asked_by": "OP21"
     },
     {
       "id": "S233",
@@ -11234,7 +11571,7 @@
       "stage_ids": [
         "ST02"
       ],
-      "asked_by": "OP33"
+      "asked_by": "OP28"
     },
     {
       "id": "S234",
@@ -11256,7 +11593,7 @@
       "stage_ids": [
         "ST02"
       ],
-      "asked_by": "OP43"
+      "asked_by": "OP33"
     },
     {
       "id": "S235",
@@ -11281,7 +11618,7 @@
       "stage_ids": [
         "ST02"
       ],
-      "asked_by": "OP51"
+      "asked_by": "OP43"
     },
     {
       "id": "S236",
@@ -11307,7 +11644,7 @@
       "stage_ids": [
         "ST02"
       ],
-      "asked_by": "OP67"
+      "asked_by": "OP51"
     },
     {
       "id": "S237",
@@ -11328,7 +11665,7 @@
       "stage_ids": [
         "ST02"
       ],
-      "asked_by": "OP78"
+      "asked_by": "OP67"
     },
     {
       "id": "S238",
@@ -11353,7 +11690,7 @@
       "stage_ids": [
         "ST02"
       ],
-      "asked_by": "OP83"
+      "asked_by": "OP78"
     },
     {
       "id": "S239",
@@ -11379,7 +11716,7 @@
       "stage_ids": [
         "ST02"
       ],
-      "asked_by": "OP01"
+      "asked_by": "OP83"
     },
     {
       "id": "S240",
@@ -11405,7 +11742,7 @@
       "stage_ids": [
         "ST02"
       ],
-      "asked_by": "OP03"
+      "asked_by": "OP91"
     },
     {
       "id": "S241",
@@ -11426,7 +11763,7 @@
       "stage_ids": [
         "ST02"
       ],
-      "asked_by": "OP07"
+      "asked_by": "OP01"
     },
     {
       "id": "S242",
@@ -11450,7 +11787,7 @@
       "stage_ids": [
         "ST02"
       ],
-      "asked_by": "OP09"
+      "asked_by": "OP03"
     },
     {
       "id": "S243",
@@ -11475,7 +11812,7 @@
       "stage_ids": [
         "ST02"
       ],
-      "asked_by": "OP13"
+      "asked_by": "OP07"
     },
     {
       "id": "S244",
@@ -11499,7 +11836,7 @@
       "stage_ids": [
         "ST02"
       ],
-      "asked_by": "OP15"
+      "asked_by": "OP09"
     },
     {
       "id": "S245",
@@ -11521,7 +11858,7 @@
       "stage_ids": [
         "ST02"
       ],
-      "asked_by": "OP21"
+      "asked_by": "OP10"
     },
     {
       "id": "S246",
@@ -11546,7 +11883,7 @@
       "stage_ids": [
         "ST02"
       ],
-      "asked_by": "OP28"
+      "asked_by": "OP13"
     },
     {
       "id": "S247",
@@ -11570,7 +11907,7 @@
       "stage_ids": [
         "ST02"
       ],
-      "asked_by": "OP33"
+      "asked_by": "OP15"
     },
     {
       "id": "S248",
@@ -11595,7 +11932,7 @@
       "stage_ids": [
         "ST02"
       ],
-      "asked_by": "OP43"
+      "asked_by": "OP21"
     },
     {
       "id": "S249",
@@ -11616,7 +11953,7 @@
       "stage_ids": [
         "ST02"
       ],
-      "asked_by": "OP51"
+      "asked_by": "OP28"
     },
     {
       "id": "S250",
@@ -11637,7 +11974,7 @@
       "stage_ids": [
         "ST02"
       ],
-      "asked_by": "OP67"
+      "asked_by": "OP33"
     },
     {
       "id": "S251",
@@ -11658,7 +11995,7 @@
       "stage_ids": [
         "ST02"
       ],
-      "asked_by": "OP78"
+      "asked_by": "OP43"
     },
     {
       "id": "S252",
@@ -11683,7 +12020,7 @@
       "stage_ids": [
         "ST02"
       ],
-      "asked_by": "OP83"
+      "asked_by": "OP51"
     },
     {
       "id": "S253",
@@ -75993,6 +76330,784 @@
         "ST19"
       ],
       "asked_by": "OP116"
+    },
+    {
+      "id": "S2784",
+      "text": "Reporters hear the coalition quarrels in private. Does it?",
+      "theme": "Cabinet unity",
+      "grades": {
+        "Earnest": "W",
+        "Emotional": "M",
+        "Appeal": "S",
+        "Data Driven": "M",
+        "Divisive": "S",
+        "Duplicitous": "S"
+      },
+      "pleases_boosters": [
+        "BO01",
+        "BO08"
+      ],
+      "displeases_boosters": [
+        "BO02",
+        "BO31"
+      ],
+      "reply_kind": "Party",
+      "stage_ids": [
+        "ST04"
+      ],
+      "asked_by": "OP117"
+    },
+    {
+      "id": "S2785",
+      "text": "Will you publish the names of the lobbyists you meet?",
+      "theme": "Conflicts of interest",
+      "grades": {
+        "Earnest": "S",
+        "Emotional": "W",
+        "Appeal": "M",
+        "Data Driven": "S",
+        "Divisive": "M",
+        "Duplicitous": "W"
+      },
+      "pleases_boosters": [
+        "BO08",
+        "BO23",
+        "BO18"
+      ],
+      "displeases_boosters": [
+        "BO17"
+      ],
+      "reply_kind": "Oversight",
+      "stage_ids": [
+        "ST04"
+      ],
+      "asked_by": "OP110"
+    },
+    {
+      "id": "S2786",
+      "text": "If your vote and your leader's words disagree, which should readers believe?",
+      "theme": "Faction loyalty",
+      "grades": {
+        "Earnest": "S",
+        "Emotional": "M",
+        "Appeal": "M",
+        "Data Driven": "W",
+        "Divisive": "S",
+        "Duplicitous": "S"
+      },
+      "pleases_boosters": [
+        "BO02",
+        "BO01",
+        "BO32"
+      ],
+      "reply_kind": "Party",
+      "stage_ids": [
+        "ST04"
+      ],
+      "asked_by": "OP111"
+    },
+    {
+      "id": "S2787",
+      "text": "What does the Prime Minister's agenda mean for your district?",
+      "theme": "Constituent service",
+      "grades": {
+        "Earnest": "M",
+        "Emotional": "S",
+        "Appeal": "S",
+        "Data Driven": "M",
+        "Divisive": "S",
+        "Duplicitous": "W"
+      },
+      "pleases_boosters": [
+        "BO18",
+        "BO03"
+      ],
+      "displeases_boosters": [
+        "BO17"
+      ],
+      "reply_kind": "Voters",
+      "stage_ids": [
+        "ST04"
+      ],
+      "asked_by": "OP112"
+    },
+    {
+      "id": "S2788",
+      "text": "Are you here to answer questions or to avoid them?",
+      "theme": "Evasion",
+      "grades": {
+        "Earnest": "S",
+        "Emotional": "W",
+        "Appeal": "M",
+        "Data Driven": "M",
+        "Divisive": "S",
+        "Duplicitous": "M"
+      },
+      "pleases_boosters": [
+        "BO08"
+      ],
+      "displeases_boosters": [
+        "BO17"
+      ],
+      "reply_kind": "Criticism",
+      "stage_ids": [
+        "ST04"
+      ],
+      "asked_by": "OP113"
+    },
+    {
+      "id": "S2789",
+      "text": "Why should readers in Aomori care what is decided in Sapporo?",
+      "theme": "Governing for all",
+      "grades": {
+        "Earnest": "M",
+        "Emotional": "S",
+        "Appeal": "S",
+        "Data Driven": "M",
+        "Divisive": "W",
+        "Duplicitous": "M"
+      },
+      "pleases_boosters": [
+        "BO04",
+        "BO18",
+        "BO30"
+      ],
+      "reply_kind": "Voters",
+      "stage_ids": [
+        "ST04"
+      ],
+      "asked_by": "OP114"
+    },
+    {
+      "id": "S2790",
+      "text": "Would you open every committee hearing to the press?",
+      "theme": "Open committees",
+      "grades": {
+        "Earnest": "S",
+        "Emotional": "W",
+        "Appeal": "M",
+        "Data Driven": "S",
+        "Divisive": "M",
+        "Duplicitous": "W"
+      },
+      "pleases_boosters": [
+        "BO08",
+        "BO18",
+        "BO26"
+      ],
+      "displeases_boosters": [
+        "BO17"
+      ],
+      "reply_kind": "Oversight",
+      "stage_ids": [
+        "ST04"
+      ],
+      "asked_by": "OP115"
+    },
+    {
+      "id": "S2791",
+      "text": "Is the Assembly too slow, or are reporters too impatient?",
+      "theme": "Pace of lawmaking",
+      "grades": {
+        "Earnest": "M",
+        "Emotional": "W",
+        "Appeal": "S",
+        "Data Driven": "M",
+        "Divisive": "S",
+        "Duplicitous": "S"
+      },
+      "pleases_boosters": [
+        "BO18",
+        "BO05"
+      ],
+      "reply_kind": "Principle",
+      "stage_ids": [
+        "ST04"
+      ],
+      "asked_by": "OP116"
+    },
+    {
+      "id": "S2792",
+      "text": "Do you trust the government's published figures?",
+      "theme": "Evidence",
+      "grades": {
+        "Earnest": "M",
+        "Emotional": "W",
+        "Appeal": "M",
+        "Data Driven": "S",
+        "Divisive": "S",
+        "Duplicitous": "M"
+      },
+      "pleases_boosters": [
+        "BO09"
+      ],
+      "displeases_boosters": [
+        "BO05"
+      ],
+      "reply_kind": "Evidence",
+      "stage_ids": [
+        "ST04"
+      ],
+      "asked_by": "OP117"
+    },
+    {
+      "id": "S2793",
+      "text": "A rival says you are all promises and no results. Answer them.",
+      "theme": "Credibility",
+      "grades": {
+        "Earnest": "S",
+        "Emotional": "M",
+        "Appeal": "W",
+        "Data Driven": "S",
+        "Divisive": "S",
+        "Duplicitous": "W"
+      },
+      "pleases_boosters": [
+        "BO08"
+      ],
+      "displeases_boosters": [
+        "BO17"
+      ],
+      "reply_kind": "Criticism",
+      "stage_ids": [
+        "ST04"
+      ],
+      "asked_by": "OP110"
+    },
+    {
+      "id": "S2794",
+      "text": "Does this proposal have the cross-party support this house expects?",
+      "theme": "Parliamentary procedure",
+      "grades": {
+        "Earnest": "S",
+        "Emotional": "W",
+        "Appeal": "S",
+        "Data Driven": "S",
+        "Divisive": "W",
+        "Duplicitous": "M"
+      },
+      "pleases_boosters": [
+        "BO17",
+        "BO32"
+      ],
+      "displeases_boosters": [
+        "BO18"
+      ],
+      "reply_kind": "Principle",
+      "stage_ids": [
+        "ST02"
+      ],
+      "asked_by": "OP33"
+    },
+    {
+      "id": "S2795",
+      "text": "Will the member put the full costing before the house?",
+      "theme": "Cost",
+      "grades": {
+        "Earnest": "S",
+        "Emotional": "W",
+        "Appeal": "M",
+        "Data Driven": "S",
+        "Divisive": "M",
+        "Duplicitous": "W"
+      },
+      "pleases_boosters": [
+        "BO26",
+        "BO23"
+      ],
+      "displeases_boosters": [
+        "BO24",
+        "BO21"
+      ],
+      "reply_kind": "Cost",
+      "stage_ids": [
+        "ST02"
+      ],
+      "asked_by": "OP43"
+    },
+    {
+      "id": "S2796",
+      "text": "Is the member speaking for the district or for the whip?",
+      "theme": "Independent judgment",
+      "grades": {
+        "Earnest": "S",
+        "Emotional": "S",
+        "Appeal": "M",
+        "Data Driven": "W",
+        "Divisive": "M",
+        "Duplicitous": "W"
+      },
+      "pleases_boosters": [
+        "BO17",
+        "BO01"
+      ],
+      "displeases_boosters": [
+        "BO08",
+        "BO26"
+      ],
+      "reply_kind": "Party",
+      "stage_ids": [
+        "ST02"
+      ],
+      "asked_by": "OP51"
+    },
+    {
+      "id": "S2797",
+      "text": "Why should the opposition benches trust a coalition promise?",
+      "theme": "Cabinet unity",
+      "grades": {
+        "Earnest": "M",
+        "Emotional": "W",
+        "Appeal": "S",
+        "Data Driven": "M",
+        "Divisive": "S",
+        "Duplicitous": "S"
+      },
+      "pleases_boosters": [
+        "BO01",
+        "BO08"
+      ],
+      "displeases_boosters": [
+        "BO02",
+        "BO31"
+      ],
+      "reply_kind": "Party",
+      "stage_ids": [
+        "ST02"
+      ],
+      "asked_by_parties": [
+        "PT05"
+      ],
+      "asked_by": "OP15"
+    },
+    {
+      "id": "S2798",
+      "text": "What does this mean for business and investment in Yezo?",
+      "theme": "Business investment",
+      "grades": {
+        "Earnest": "M",
+        "Emotional": "W",
+        "Appeal": "S",
+        "Data Driven": "S",
+        "Divisive": "M",
+        "Duplicitous": "M"
+      },
+      "pleases_boosters": [
+        "BO23",
+        "BO05",
+        "BO25"
+      ],
+      "displeases_boosters": [
+        "BO21",
+        "BO09"
+      ],
+      "reply_kind": "Impact",
+      "stage_ids": [
+        "ST02"
+      ],
+      "asked_by_parties": [
+        "PT05"
+      ],
+      "asked_by": "OP28"
+    },
+    {
+      "id": "S2799",
+      "text": "Does this protect Yezo's own industries, or sell them abroad?",
+      "theme": "Economic security",
+      "grades": {
+        "Earnest": "M",
+        "Emotional": "S",
+        "Appeal": "M",
+        "Data Driven": "S",
+        "Divisive": "S",
+        "Duplicitous": "W"
+      },
+      "pleases_boosters": [
+        "BO05",
+        "BO24"
+      ],
+      "displeases_boosters": [
+        "BO09",
+        "BO26"
+      ],
+      "reply_kind": "Impact",
+      "stage_ids": [
+        "ST02"
+      ],
+      "asked_by_parties": [
+        "PT06"
+      ],
+      "asked_by": "OP43"
+    },
+    {
+      "id": "S2800",
+      "text": "Will this bring Yezo closer to Japan, or push it away?",
+      "theme": "Speaking for Yezo",
+      "grades": {
+        "Earnest": "S",
+        "Emotional": "S",
+        "Appeal": "M",
+        "Data Driven": "W",
+        "Divisive": "S",
+        "Duplicitous": "W"
+      },
+      "pleases_boosters": [
+        "BO17",
+        "BO08"
+      ],
+      "reply_kind": "Principle",
+      "stage_ids": [
+        "ST02"
+      ],
+      "asked_by_parties": [
+        "PT06"
+      ],
+      "asked_by": "OP67"
+    },
+    {
+      "id": "S2801",
+      "text": "Has the member consulted the communities this affects, Ainu communities included?",
+      "theme": "Local Consent",
+      "grades": {
+        "Earnest": "S",
+        "Emotional": "S",
+        "Appeal": "M",
+        "Data Driven": "M",
+        "Divisive": "W",
+        "Duplicitous": "W"
+      },
+      "pleases_boosters": [
+        "BO06",
+        "BO28"
+      ],
+      "displeases_boosters": [
+        "BO15"
+      ],
+      "reply_kind": "Principle",
+      "stage_ids": [
+        "ST02"
+      ],
+      "asked_by_parties": [
+        "PT02"
+      ],
+      "asked_by": "OP10"
+    },
+    {
+      "id": "S2802",
+      "text": "What does this do for the land, the coast and the villages?",
+      "theme": "Village survival",
+      "grades": {
+        "Earnest": "M",
+        "Emotional": "S",
+        "Appeal": "S",
+        "Data Driven": "M",
+        "Divisive": "W",
+        "Duplicitous": "M"
+      },
+      "pleases_boosters": [
+        "BO30",
+        "BO10",
+        "BO04"
+      ],
+      "displeases_boosters": [
+        "BO23"
+      ],
+      "reply_kind": "Impact",
+      "stage_ids": [
+        "ST02"
+      ],
+      "asked_by_parties": [
+        "PT02"
+      ],
+      "asked_by": "OP78"
+    },
+    {
+      "id": "S2803",
+      "text": "Is this the middle path, or does it favor one side?",
+      "theme": "Compromise",
+      "grades": {
+        "Earnest": "S",
+        "Emotional": "M",
+        "Appeal": "S",
+        "Data Driven": "M",
+        "Divisive": "W",
+        "Duplicitous": "S"
+      },
+      "pleases_boosters": [
+        "BO31"
+      ],
+      "reply_kind": "Principle",
+      "stage_ids": [
+        "ST02"
+      ],
+      "asked_by_parties": [
+        "PT01"
+      ],
+      "asked_by": "OP51"
+    },
+    {
+      "id": "S2804",
+      "text": "What does this cost the environment, and who repays it?",
+      "theme": "Cleanup costs",
+      "grades": {
+        "Earnest": "S",
+        "Emotional": "S",
+        "Appeal": "M",
+        "Data Driven": "S",
+        "Divisive": "W",
+        "Duplicitous": "M"
+      },
+      "pleases_boosters": [
+        "BO23",
+        "BO07"
+      ],
+      "displeases_boosters": [
+        "BO05"
+      ],
+      "reply_kind": "Cost",
+      "stage_ids": [
+        "ST02"
+      ],
+      "asked_by_parties": [
+        "PT01"
+      ],
+      "asked_by": "OP91"
+    },
+    {
+      "id": "S2805",
+      "text": "Will this reach the regions, or stop at Sapporo?",
+      "theme": "City and country fairness",
+      "grades": {
+        "Earnest": "M",
+        "Emotional": "S",
+        "Appeal": "S",
+        "Data Driven": "M",
+        "Divisive": "S",
+        "Duplicitous": "W"
+      },
+      "pleases_boosters": [
+        "BO21",
+        "BO04"
+      ],
+      "displeases_boosters": [
+        "BO27"
+      ],
+      "reply_kind": "Voters",
+      "stage_ids": [
+        "ST02"
+      ],
+      "asked_by_parties": [
+        "PT03"
+      ],
+      "asked_by": "OP21"
+    },
+    {
+      "id": "S2806",
+      "text": "Where is the infrastructure money for the north?",
+      "theme": "Infrastructure",
+      "grades": {
+        "Earnest": "M",
+        "Emotional": "M",
+        "Appeal": "M",
+        "Data Driven": "S",
+        "Divisive": "W",
+        "Duplicitous": "S"
+      },
+      "pleases_boosters": [
+        "BO04",
+        "BO14",
+        "BO30"
+      ],
+      "reply_kind": "Cost",
+      "stage_ids": [
+        "ST02"
+      ],
+      "asked_by_parties": [
+        "PT03"
+      ],
+      "asked_by": "OP07"
+    },
+    {
+      "id": "S2807",
+      "text": "Who drafted this, and who was in the room?",
+      "theme": "Transparency",
+      "grades": {
+        "Earnest": "S",
+        "Emotional": "W",
+        "Appeal": "W",
+        "Data Driven": "S",
+        "Divisive": "M",
+        "Duplicitous": "S"
+      },
+      "pleases_boosters": [
+        "BO08",
+        "BO23"
+      ],
+      "displeases_boosters": [
+        "BO05",
+        "BO21"
+      ],
+      "reply_kind": "Oversight",
+      "stage_ids": [
+        "ST02"
+      ],
+      "asked_by_parties": [
+        "PT04"
+      ],
+      "asked_by": "OP01"
+    },
+    {
+      "id": "S2808",
+      "text": "Will the member publish every meeting held on this?",
+      "theme": "Conflicts of interest",
+      "grades": {
+        "Earnest": "S",
+        "Emotional": "W",
+        "Appeal": "M",
+        "Data Driven": "S",
+        "Divisive": "S",
+        "Duplicitous": "M"
+      },
+      "pleases_boosters": [
+        "BO08",
+        "BO23",
+        "BO18"
+      ],
+      "displeases_boosters": [
+        "BO17"
+      ],
+      "reply_kind": "Oversight",
+      "stage_ids": [
+        "ST02"
+      ],
+      "asked_by_parties": [
+        "PT04"
+      ],
+      "asked_by": "OP01"
+    },
+    {
+      "id": "S2809",
+      "text": "If the house rejects this, will the member accept the result?",
+      "theme": "Resolve",
+      "grades": {
+        "Earnest": "S",
+        "Emotional": "M",
+        "Appeal": "S",
+        "Data Driven": "W",
+        "Divisive": "M",
+        "Duplicitous": "M"
+      },
+      "pleases_boosters": [
+        "BO02"
+      ],
+      "displeases_boosters": [
+        "BO01"
+      ],
+      "reply_kind": "Principle",
+      "stage_ids": [
+        "ST02"
+      ],
+      "asked_by": "OP28"
+    },
+    {
+      "id": "S2810",
+      "text": "Which amendment would earn the member's vote?",
+      "theme": "Implementation",
+      "grades": {
+        "Earnest": "M",
+        "Emotional": "W",
+        "Appeal": "S",
+        "Data Driven": "S",
+        "Divisive": "M",
+        "Duplicitous": "S"
+      },
+      "pleases_boosters": [
+        "BO04",
+        "BO25"
+      ],
+      "displeases_boosters": [
+        "BO09"
+      ],
+      "reply_kind": "Alternative",
+      "stage_ids": [
+        "ST02"
+      ],
+      "asked_by": "OP33"
+    },
+    {
+      "id": "S2811",
+      "text": "Is the member's own coalition voting together on this?",
+      "theme": "Unity",
+      "grades": {
+        "Earnest": "W",
+        "Emotional": "M",
+        "Appeal": "S",
+        "Data Driven": "M",
+        "Divisive": "S",
+        "Duplicitous": "S"
+      },
+      "pleases_boosters": [
+        "BO01"
+      ],
+      "displeases_boosters": [
+        "BO02",
+        "BO31"
+      ],
+      "reply_kind": "Party",
+      "stage_ids": [
+        "ST02"
+      ],
+      "asked_by": "OP43"
+    },
+    {
+      "id": "S2812",
+      "text": "What is the risk if this house gets it wrong?",
+      "theme": "Risk",
+      "grades": {
+        "Earnest": "S",
+        "Emotional": "S",
+        "Appeal": "M",
+        "Data Driven": "S",
+        "Divisive": "W",
+        "Duplicitous": "W"
+      },
+      "pleases_boosters": [
+        "BO09",
+        "BO24"
+      ],
+      "displeases_boosters": [
+        "BO05",
+        "BO26"
+      ],
+      "reply_kind": "Risk",
+      "stage_ids": [
+        "ST02"
+      ],
+      "asked_by": "OP51"
+    },
+    {
+      "id": "S2813",
+      "text": "Would the member say this outside the chamber, to voters?",
+      "theme": "Hypocrisy",
+      "grades": {
+        "Earnest": "S",
+        "Emotional": "M",
+        "Appeal": "M",
+        "Data Driven": "W",
+        "Divisive": "S",
+        "Duplicitous": "M"
+      },
+      "pleases_boosters": [
+        "BO08"
+      ],
+      "displeases_boosters": [
+        "BO15"
+      ],
+      "reply_kind": "Voters",
+      "stage_ids": [
+        "ST02"
+      ],
+      "asked_by": "OP67"
     }
   ]
 }

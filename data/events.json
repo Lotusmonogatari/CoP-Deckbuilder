@@ -894,7 +894,7 @@
   {
     "event_id": "EV47",
     "title": "The Prime Minister's Opening Address",
-    "flavor": "The National Assembly is full for the opening of the session. The Prime Minister rises to set out the government's agenda, and every party is watching how the others take it.",
+    "flavor": "The National Assembly is full for the opening of the session. Prime Minister Aki Rono rises and calls on the chamber to open financial imports, empower the bureaucracy and put politics aside: \"No more barriers, no more hesitation.\" Every party is watching how the others take it.",
     "trigger": "Dated",
     "available": "Weekday",
     "hours": 2,

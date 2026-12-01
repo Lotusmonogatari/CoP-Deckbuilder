@@ -2754,3 +2754,20 @@ Cameron's notes on two screenshots: the gaps where buttons are not active looked
 | Expressions elsewhere | Unchanged: a scene or event calls for a face and gets the neutral when that face is not drawn. |
 
 `tests/test_art_scheme.gd` (+6). No head shots are drawn yet; five leaders (OP91, OP27, OP80, OP83, OP67) have no picture of any kind and show the disc.
+
+## Pilot A and Batch A2 content imported (2026-12-01, Cameron; branch `claude/focused-rubin-dz896z`)
+
+Two content drafts (Claude's drafts from 2026-11-30, for Cameron to rewrite) were reviewed in a scratch copy of the workbook (exporter clean, quick check green, then the same in the real one) and imported.
+
+| Tab | Rows added |
+|---|---|
+| Opponent Cues | OC3892 to OC3993: 102 rows (510 lines): personal lines for OP10, OP83 and OP91 in the Floor Debate (ST02) and their other rooms, and 48 room lines (ST02 and ST04) with no Opponent ID |
+| Player Cues | PL3715 to PL3750: 36 rows, a second row for every ST02 and ST04 suit and move cell |
+| Press Questions | Q31 to Q46: 16 |
+| Stage Questions | S2784 to S2813: 30 (ST02 20, ST04 10) |
+| Transition Cast / Dialogue | TC244 to TC247 (4) / TD2597 to TD2616 (20) |
+| Existing rows (6 cells) | OP10 and OP91 gain ST02 in their Stage cell; VI169's Role; EV47's flavor text (names Aki Rono); BI51's description and Proponent Party (PT02 to PT06) |
+
+Decisions (Cameron): opponent-scoped and stage-scoped lines may run to **twelve words** (INFORMATION_STANDARDS and CONTENT_GUIDE 7.1 say so); CONTENT_GUIDE 7.1's party voices are replaced by the lore leanings (a member's own sheet wins); the old noun-swapped personal rows for OP10, OP83 and OP91 stay. **Press Questions:** its writing checks (strong totals and the fit key) moved from rows 25 to 30 to columns M to S, counting down to row 1000, so new questions are always added at the end of the data. One line was changed on import: OC3943 now says "Minister of Ethics and Prosecution", the canon name `test_canon_names` requires.
+
+Not built, for the programmer (from the Pilot A README): **M11** (character- and bill-specific lines are weighted over general lines, but every tier can appear) and **M12** (opponents sometimes speak a room's own lines). The room lines are already heard today when the existing general-pool chance (Balance `Opponent Cues: General Pool Chance`, 25%) comes up. A bot trial of ST02 and ST04 on the new data wins 7 of 10 and 10 of 10 with the starter kit and 9 and 10 of 10 with a full kit, with no errors.

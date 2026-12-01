@@ -410,3 +410,4 @@ The September and October 2026 work is summarized at the top of `design/CHANGELO
 - Two tester reports: one promise note, more tour promises, milestones on their own card (2026-11-30; branch `claude/focused-rubin-dz896z`)
 - Office buttons: one grid, every unlocked button shown, Donate in the Campaign Office, the day stays (2026-11-30, Cameron; branch `claude/focused-rubin-dz896z`)
 - Floor vote head shots, and OP10's pictures found (2026-12-01, Cameron; branch `claude/focused-rubin-dz896z`)
+- Pilot A and Batch A2 content imported: Floor Debate and Press Conference lines, questions, transitions (2026-12-01, Cameron; branch `claude/focused-rubin-dz896z`)

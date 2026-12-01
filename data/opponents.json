@@ -311,7 +311,8 @@
       "ST251",
       "ST205",
       "ST224",
-      "ST245"
+      "ST245",
+      "ST02"
     ],
     "suit_1": "Emotional",
     "suit_2": "Appeal",
@@ -5904,7 +5905,8 @@
     "role": "Committee of the Cabinet",
     "stages": [
       "ST18",
-      "ST08"
+      "ST08",
+      "ST02"
     ],
     "suit_1": "Earnest",
     "suit_2": "Emotional",

@@ -27038,5 +27038,205 @@
     "bill_id": null,
     "stance": null,
     "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD2597",
+    "character_id": "OP10",
+    "stage_id": "ST02",
+    "character_line_en": "Irankarapte. The house is full, and the country is listening to both of us.",
+    "player_reply_en": "Then I will give it something worth hearing.",
+    "bill_id": null,
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD2598",
+    "character_id": "OP10",
+    "stage_id": "ST02",
+    "character_line_en": "No more barriers, no more hesitation. Vote like you mean it.",
+    "player_reply_en": "I mean every vote I cast.",
+    "bill_id": null,
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD2599",
+    "character_id": "OP10",
+    "stage_id": "ST02",
+    "character_line_en": "This hall was built to impress an occupier. Make it work for Yezo.",
+    "player_reply_en": "Then let us get to work.",
+    "bill_id": null,
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD2600",
+    "character_id": "OP83",
+    "stage_id": "ST02",
+    "character_line_en": "Good luck in there. Try not to scare off the investors.",
+    "player_reply_en": "Investors like a clear answer.",
+    "bill_id": null,
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD2601",
+    "character_id": "OP83",
+    "stage_id": "ST02",
+    "character_line_en": "My bench is counting heads. Find me if you want a deal.",
+    "player_reply_en": "I will hear your terms.",
+    "bill_id": null,
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD2602",
+    "character_id": "OP83",
+    "stage_id": "ST02",
+    "character_line_en": "Open the doors, and Yezo grows. Remember that when you vote.",
+    "player_reply_en": "I will remember who asked.",
+    "bill_id": null,
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD2603",
+    "character_id": "OP91",
+    "stage_id": "ST02",
+    "character_line_en": "Breathe before you speak. The middle path is the hard one.",
+    "player_reply_en": "Then I will walk it carefully.",
+    "bill_id": null,
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD2604",
+    "character_id": "OP91",
+    "stage_id": "ST02",
+    "character_line_en": "Keep your hands clean in there. The house notices.",
+    "player_reply_en": "Clean hands, clear conscience.",
+    "bill_id": null,
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD2605",
+    "character_id": "OP91",
+    "stage_id": "ST02",
+    "character_line_en": "Whatever you decide in there, decide it with compassion.",
+    "player_reply_en": "I will try to.",
+    "bill_id": null,
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD2606",
+    "character_id": "SF15",
+    "stage_id": "ST02",
+    "character_line_en": "Your district watches the floor on the evening news. Speak to them too.",
+    "player_reply_en": "I will speak to them first.",
+    "bill_id": null,
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD2607",
+    "character_id": "SF01",
+    "stage_id": "ST02",
+    "character_line_en": "I marked the costing questions. Expect them from the opposition benches.",
+    "player_reply_en": "Let them come.",
+    "bill_id": null,
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD2608",
+    "character_id": "PLAYER",
+    "stage_id": "ST02",
+    "character_line_en": "The Speaker decides who talks. The votes decide the rest.",
+    "player_reply_en": null,
+    "bill_id": null,
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD2609",
+    "character_id": "PLAYER",
+    "stage_id": "ST02",
+    "character_line_en": "Every argument in here is a step toward a majority.",
+    "player_reply_en": null,
+    "bill_id": null,
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD2610",
+    "character_id": "OP110",
+    "stage_id": "ST04",
+    "character_line_en": "Everyone wants a headline. Give me a true one and I will run it.",
+    "player_reply_en": "A true one it is.",
+    "bill_id": null,
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD2611",
+    "character_id": "OP110",
+    "stage_id": "ST04",
+    "character_line_en": "I have more questions than you have time. Choose your words carefully.",
+    "player_reply_en": "Ask the hard one first.",
+    "bill_id": null,
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD2612",
+    "character_id": "OP110",
+    "stage_id": "ST04",
+    "character_line_en": "The cameras are live. Answer like your district is watching.",
+    "player_reply_en": "My district is the audience.",
+    "bill_id": null,
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD2613",
+    "character_id": "OP114",
+    "stage_id": "ST04",
+    "character_line_en": "My readers want plain words. No speeches, please.",
+    "player_reply_en": "Plain words, then.",
+    "bill_id": null,
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD2614",
+    "character_id": "OP116",
+    "stage_id": "ST04",
+    "character_line_en": "Bring a figure I can check, and I will be fair.",
+    "player_reply_en": "I brought several.",
+    "bill_id": null,
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD2615",
+    "character_id": "SF08",
+    "stage_id": "ST04",
+    "character_line_en": "If you do not know, say so. A guess becomes a correction.",
+    "player_reply_en": "No guessing.",
+    "bill_id": null,
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD2616",
+    "character_id": "PLAYER",
+    "stage_id": "ST04",
+    "character_line_en": "Every answer here gets read twice: by readers and by rivals.",
+    "player_reply_en": null,
+    "bill_id": null,
+    "stance": null,
+    "component_ids": null
   }
 ]

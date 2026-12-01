@@ -1213,5 +1213,25 @@
     "transition_cast_id": "TC243",
     "stage_id": "ST23",
     "character_id": "OP91"
+  },
+  {
+    "transition_cast_id": "TC244",
+    "stage_id": "ST02",
+    "character_id": "OP10"
+  },
+  {
+    "transition_cast_id": "TC245",
+    "stage_id": "ST02",
+    "character_id": "OP83"
+  },
+  {
+    "transition_cast_id": "TC246",
+    "stage_id": "ST02",
+    "character_id": "OP91"
+  },
+  {
+    "transition_cast_id": "TC247",
+    "stage_id": "ST04",
+    "character_id": "OP110"
   }
 ]
