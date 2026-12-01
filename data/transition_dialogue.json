@@ -27238,5 +27238,2285 @@
     "bill_id": null,
     "stance": null,
     "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD2617",
+    "character_id": "OP10",
+    "stage_id": "ST155",
+    "character_line_en": "Thank you for standing with the elders. The committee will test you.",
+    "player_reply_en": "Let it test me.",
+    "bill_id": "BI08",
+    "stance": "Support",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD2618",
+    "character_id": "OP10",
+    "stage_id": "ST155",
+    "character_line_en": "Vote against it if you must. Then tell me who pays for care.",
+    "player_reply_en": "I will bring an answer.",
+    "bill_id": "BI08",
+    "stance": "Oppose",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD2619",
+    "character_id": "OP91",
+    "stage_id": "ST155",
+    "character_line_en": "Compassion with a costing. Show them both in there.",
+    "player_reply_en": "Both are in my folder.",
+    "bill_id": "BI08",
+    "stance": "Support",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD2620",
+    "character_id": "OP91",
+    "stage_id": "ST155",
+    "character_line_en": "Oppose it with a conscience. Offer them another way to pay.",
+    "player_reply_en": "I have one ready.",
+    "bill_id": "BI08",
+    "stance": "Oppose",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD2621",
+    "character_id": "OP83",
+    "stage_id": "ST155",
+    "character_line_en": "Your heart is in the right place. The tax is not.",
+    "player_reply_en": "We will see in committee.",
+    "bill_id": "BI08",
+    "stance": "Support",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD2622",
+    "character_id": "OP83",
+    "stage_id": "ST155",
+    "character_line_en": "Good. Make Finance explain the checkout to all of us.",
+    "player_reply_en": "I intend to.",
+    "bill_id": "BI08",
+    "stance": "Oppose",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD2623",
+    "character_id": "SF01",
+    "stage_id": "ST155",
+    "character_line_en": "Finance will ask about food. Know the reduced-rate answer cold.",
+    "player_reply_en": "I know it cold.",
+    "bill_id": "BI08",
+    "stance": "Support",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD2624",
+    "character_id": "SF01",
+    "stage_id": "ST155",
+    "character_line_en": "Bring the household table. It is your strongest page.",
+    "player_reply_en": "Household table, first page.",
+    "bill_id": "BI08",
+    "stance": "Oppose",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD2625",
+    "character_id": "SF15",
+    "stage_id": "ST156",
+    "character_line_en": "The district's shop owners called. They want to know where you stand.",
+    "player_reply_en": "They will hear it from me.",
+    "bill_id": "BI08",
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD2626",
+    "character_id": "SF08",
+    "stage_id": "ST156",
+    "character_line_en": "Say care, not tax. Every single time.",
+    "player_reply_en": "Care, not tax.",
+    "bill_id": "BI08",
+    "stance": "Support",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD2627",
+    "character_id": "SF08",
+    "stage_id": "ST156",
+    "character_line_en": "Say fairness, not cuts. Every single time.",
+    "player_reply_en": "Fairness, not cuts.",
+    "bill_id": "BI08",
+    "stance": "Oppose",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD2628",
+    "character_id": "OP119",
+    "stage_id": "ST154",
+    "character_line_en": "The care unions will back you if the wage earmark holds.",
+    "player_reply_en": "Then help me hold it.",
+    "bill_id": "BI08",
+    "stance": "Support",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD2629",
+    "character_id": "OP120",
+    "stage_id": "ST154",
+    "character_line_en": "Farmers buy everything at retail. Remember that in there.",
+    "player_reply_en": "I will remember.",
+    "bill_id": "BI08",
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD2630",
+    "character_id": "PLAYER",
+    "stage_id": "ST155",
+    "character_line_en": "Two points at the register, a bed in a care home. That is the trade.",
+    "player_reply_en": null,
+    "bill_id": "BI08",
+    "stance": "Support",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD2631",
+    "character_id": "PLAYER",
+    "stage_id": "ST155",
+    "character_line_en": "Care matters. So does the checkout. I need another way.",
+    "player_reply_en": null,
+    "bill_id": "BI08",
+    "stance": "Oppose",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD2632",
+    "character_id": "OP107",
+    "stage_id": "ST05",
+    "character_line_en": "I brought the petition. Every name on it lives within walking distance.",
+    "player_reply_en": "Then I will read every name.",
+    "bill_id": null,
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD2633",
+    "character_id": "OP107",
+    "stage_id": "ST05",
+    "character_line_en": "Answer the quiet ones too. They rarely stand up in there.",
+    "player_reply_en": "I will look for them.",
+    "bill_id": null,
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD2634",
+    "character_id": "OP123",
+    "stage_id": "ST05",
+    "character_line_en": "The association set out the chairs. Fill the room with straight answers.",
+    "player_reply_en": "Straight answers it is.",
+    "bill_id": null,
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD2635",
+    "character_id": "OP123",
+    "stage_id": "ST05",
+    "character_line_en": "Our block has a list of questions. Mine is at the top.",
+    "player_reply_en": "Then yours comes first.",
+    "bill_id": null,
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD2636",
+    "character_id": "OP102",
+    "stage_id": "ST05",
+    "character_line_en": "The kōenkai filled the front rows. Make them proud of you.",
+    "player_reply_en": "I will do right by them.",
+    "bill_id": null,
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD2637",
+    "character_id": "OP102",
+    "stage_id": "ST05",
+    "character_line_en": "Shake hands at the door. People remember that more than speeches.",
+    "player_reply_en": "Every hand, then.",
+    "bill_id": null,
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD2638",
+    "character_id": "OP104",
+    "stage_id": "ST05",
+    "character_line_en": "Parents came with children on their laps. Keep it short and kind.",
+    "player_reply_en": "Short and kind.",
+    "bill_id": null,
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD2639",
+    "character_id": "OP104",
+    "stage_id": "ST05",
+    "character_line_en": "Ask about the daycare list. Half this hall is on it.",
+    "player_reply_en": "I will ask first thing.",
+    "bill_id": null,
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD2640",
+    "character_id": "OP120",
+    "stage_id": "ST05",
+    "character_line_en": "Farmers drove in from the plain. Talk about the harvest, not the Capitol.",
+    "player_reply_en": "Harvest first.",
+    "bill_id": null,
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD2641",
+    "character_id": "OP120",
+    "stage_id": "ST05",
+    "character_line_en": "Rice prices are on every farmer's mind in there.",
+    "player_reply_en": "I have read the co-op's figures.",
+    "bill_id": null,
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD2642",
+    "character_id": "PLAYER",
+    "stage_id": "ST05",
+    "character_line_en": "Every question in there has a neighbor behind it.",
+    "player_reply_en": null,
+    "bill_id": null,
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD2643",
+    "character_id": "PLAYER",
+    "stage_id": "ST05",
+    "character_line_en": "Questions here come with names and addresses.",
+    "player_reply_en": null,
+    "bill_id": null,
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD2644",
+    "character_id": "PLAYER",
+    "stage_id": "ST05",
+    "character_line_en": "I can promise to listen. Promises beyond that need care.",
+    "player_reply_en": null,
+    "bill_id": null,
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD2645",
+    "character_id": "OP111",
+    "stage_id": "ST19",
+    "character_line_en": "I have the spending report open. Ready when you are.",
+    "player_reply_en": "So am I.",
+    "bill_id": null,
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD2646",
+    "character_id": "OP111",
+    "stage_id": "ST19",
+    "character_line_en": "My editor wants a figure. Give me one I can check.",
+    "player_reply_en": "Every figure I give is checkable.",
+    "bill_id": null,
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD2647",
+    "character_id": "OP112",
+    "stage_id": "ST19",
+    "character_line_en": "No cameras, I promise. Well, mostly no cameras.",
+    "player_reply_en": "I have heard that before.",
+    "bill_id": null,
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD2648",
+    "character_id": "OP112",
+    "stage_id": "ST19",
+    "character_line_en": "A friendly word before the pack arrives: your colleagues are talking.",
+    "player_reply_en": "They usually are.",
+    "bill_id": null,
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD2649",
+    "character_id": "OP115",
+    "stage_id": "ST19",
+    "character_line_en": "Someone in your party called us. Care to guess who?",
+    "player_reply_en": "Not in a hallway.",
+    "bill_id": null,
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD2650",
+    "character_id": "OP115",
+    "stage_id": "ST19",
+    "character_line_en": "Walk faster. The others are right behind me.",
+    "player_reply_en": "Then I will walk slower.",
+    "bill_id": null,
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD2651",
+    "character_id": "PLAYER",
+    "stage_id": "ST19",
+    "character_line_en": "Cameras ahead. Calm voice, short answers.",
+    "player_reply_en": null,
+    "bill_id": null,
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD2652",
+    "character_id": "PLAYER",
+    "stage_id": "ST19",
+    "character_line_en": "A hallway answer becomes a headline. Choose the words with care.",
+    "player_reply_en": null,
+    "bill_id": null,
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD2653",
+    "character_id": "PLAYER",
+    "stage_id": "ST19",
+    "character_line_en": "Reporters want a reaction. I can give them a position instead.",
+    "player_reply_en": null,
+    "bill_id": null,
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD2654",
+    "character_id": "OP118",
+    "stage_id": "ST20",
+    "character_line_en": "Our brief is short. The appendix is not.",
+    "player_reply_en": "I read appendices.",
+    "bill_id": null,
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD2655",
+    "character_id": "OP118",
+    "stage_id": "ST20",
+    "character_line_en": "The Chamber has priced it out. I hope your office has too.",
+    "player_reply_en": "We will compare figures.",
+    "bill_id": null,
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD2656",
+    "character_id": "OP121",
+    "stage_id": "ST20",
+    "character_line_en": "The co-op sent me with a list. The boats sent me with worry.",
+    "player_reply_en": "I will hear both.",
+    "bill_id": null,
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD2657",
+    "character_id": "OP121",
+    "stage_id": "ST20",
+    "character_line_en": "Fish do not wait for committees. Neither can our crews.",
+    "player_reply_en": "Then let us be quick.",
+    "bill_id": null,
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD2658",
+    "character_id": "OP122",
+    "stage_id": "ST20",
+    "character_line_en": "The mayors agree on one thing: towns need flexible money.",
+    "player_reply_en": "Flexible, with accounts.",
+    "bill_id": null,
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD2659",
+    "character_id": "OP122",
+    "stage_id": "ST20",
+    "character_line_en": "Every mayor in the network will hear how this goes.",
+    "player_reply_en": "Then I hope they hear good things.",
+    "bill_id": null,
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD2660",
+    "character_id": "OP119",
+    "stage_id": "ST20",
+    "character_line_en": "The members voted to send me. Do not waste their trust.",
+    "player_reply_en": "I will not.",
+    "bill_id": null,
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD2661",
+    "character_id": "OP119",
+    "stage_id": "ST20",
+    "character_line_en": "Workers are watching this meeting. Remember who stands outside the room.",
+    "player_reply_en": "I remember.",
+    "bill_id": null,
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD2662",
+    "character_id": "OP120",
+    "stage_id": "ST20",
+    "character_line_en": "The co-op wants a fair price, not a handout.",
+    "player_reply_en": "Show me the difference.",
+    "bill_id": null,
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD2663",
+    "character_id": "OP120",
+    "stage_id": "ST20",
+    "character_line_en": "Bring your questions. Farmers answer plainly.",
+    "player_reply_en": "So will I.",
+    "bill_id": null,
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD2664",
+    "character_id": "PLAYER",
+    "stage_id": "ST20",
+    "character_line_en": "Read the brief, then read who wrote it.",
+    "player_reply_en": null,
+    "bill_id": null,
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD2665",
+    "character_id": "PLAYER",
+    "stage_id": "ST20",
+    "character_line_en": "Every group in that room speaks for someone. So do I.",
+    "player_reply_en": null,
+    "bill_id": null,
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD2666",
+    "character_id": "PLAYER",
+    "stage_id": "ST20",
+    "character_line_en": "Take notes. Commit to nothing in the room.",
+    "player_reply_en": null,
+    "bill_id": null,
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD2667",
+    "character_id": "OP87",
+    "stage_id": "ST21",
+    "character_line_en": "I marked the tables that matter. Ask me about them.",
+    "player_reply_en": "I will.",
+    "bill_id": null,
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD2668",
+    "character_id": "OP87",
+    "stage_id": "ST21",
+    "character_line_en": "Evidence first. The party line can wait outside.",
+    "player_reply_en": "Agreed.",
+    "bill_id": null,
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD2669",
+    "character_id": "OP62",
+    "stage_id": "ST21",
+    "character_line_en": "The construction figures leave out the villages. Watch for that.",
+    "player_reply_en": "I will watch.",
+    "bill_id": null,
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD2670",
+    "character_id": "OP62",
+    "stage_id": "ST21",
+    "character_line_en": "Read the field notes, not just the summary. That is where people are.",
+    "player_reply_en": "Field notes first.",
+    "bill_id": null,
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD2671",
+    "character_id": "OP81",
+    "stage_id": "ST21",
+    "character_line_en": "Check who funded the study before you praise it.",
+    "player_reply_en": "I checked the funding.",
+    "bill_id": null,
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD2672",
+    "character_id": "OP81",
+    "stage_id": "ST21",
+    "character_line_en": "A clean study is rare. Treat this one carefully.",
+    "player_reply_en": "Carefully, then.",
+    "bill_id": null,
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD2673",
+    "character_id": "OP42",
+    "stage_id": "ST21",
+    "character_line_en": "The appendix answers the obvious objection. Read it.",
+    "player_reply_en": "I have read it.",
+    "bill_id": null,
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD2674",
+    "character_id": "OP42",
+    "stage_id": "ST21",
+    "character_line_en": "Bring your doubts. Doubts make better laws.",
+    "player_reply_en": "I brought plenty.",
+    "bill_id": null,
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD2675",
+    "character_id": "OP12",
+    "stage_id": "ST21",
+    "character_line_en": "Let us learn something together in there, whatever our benches.",
+    "player_reply_en": "Gladly.",
+    "bill_id": null,
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD2676",
+    "character_id": "OP12",
+    "stage_id": "ST21",
+    "character_line_en": "The experts are nervous. Be kind with the questions.",
+    "player_reply_en": "Kind and sharp.",
+    "bill_id": null,
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD2677",
+    "character_id": "PLAYER",
+    "stage_id": "ST21",
+    "character_line_en": "Read slowly. The interesting part hides in the footnotes.",
+    "player_reply_en": null,
+    "bill_id": null,
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD2678",
+    "character_id": "PLAYER",
+    "stage_id": "ST21",
+    "character_line_en": "If the evidence surprises me, that is the point.",
+    "player_reply_en": null,
+    "bill_id": null,
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD2679",
+    "character_id": "PLAYER",
+    "stage_id": "ST21",
+    "character_line_en": "Ask what the study cannot answer.",
+    "player_reply_en": null,
+    "bill_id": null,
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD2680",
+    "character_id": "PLAYER",
+    "stage_id": "ST03",
+    "character_line_en": "My own party is the hardest room to read.",
+    "player_reply_en": null,
+    "bill_id": null,
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD2681",
+    "character_id": "PLAYER",
+    "stage_id": "ST03",
+    "character_line_en": "Colleagues forgive disagreement. They rarely forgive surprises.",
+    "player_reply_en": null,
+    "bill_id": null,
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD2682",
+    "character_id": "PLAYER",
+    "stage_id": "ST03",
+    "character_line_en": "In there, loyalty is measured in votes.",
+    "player_reply_en": null,
+    "bill_id": null,
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD2683",
+    "character_id": "OP91",
+    "stage_id": "ST06",
+    "character_line_en": "Speak from conviction. The cameras can tell the difference.",
+    "player_reply_en": "So can the viewers.",
+    "bill_id": null,
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD2684",
+    "character_id": "OP91",
+    "stage_id": "ST06",
+    "character_line_en": "Whatever happens on air, we shake hands afterward.",
+    "player_reply_en": "Gladly.",
+    "bill_id": null,
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD2685",
+    "character_id": "OP33",
+    "stage_id": "ST06",
+    "character_line_en": "I brought charts. I hope you brought answers.",
+    "player_reply_en": "Both, in fact.",
+    "bill_id": null,
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD2686",
+    "character_id": "OP33",
+    "stage_id": "ST06",
+    "character_line_en": "The studio lights are hot. Keep your answers cool.",
+    "player_reply_en": "Cool and short.",
+    "bill_id": null,
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD2687",
+    "character_id": "OP83",
+    "stage_id": "ST06",
+    "character_line_en": "The audience likes a friendly fight. Let us give them one.",
+    "player_reply_en": "Friendly, then.",
+    "bill_id": null,
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD2688",
+    "character_id": "OP83",
+    "stage_id": "ST06",
+    "character_line_en": "Every shopkeeper in Yezo watches this program. Speak to them.",
+    "player_reply_en": "I will.",
+    "bill_id": null,
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD2689",
+    "character_id": "OP47",
+    "stage_id": "ST06",
+    "character_line_en": "I have done live television since I was a teenager. Relax.",
+    "player_reply_en": "Easy to say.",
+    "bill_id": null,
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD2690",
+    "character_id": "OP47",
+    "stage_id": "ST06",
+    "character_line_en": "The cameras love a number. Bring a good one.",
+    "player_reply_en": "I have a few.",
+    "bill_id": null,
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD2691",
+    "character_id": "OP67",
+    "stage_id": "ST06",
+    "character_line_en": "I have debated in this studio for decades. Show me something new.",
+    "player_reply_en": "I will try.",
+    "bill_id": null,
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD2692",
+    "character_id": "OP67",
+    "stage_id": "ST06",
+    "character_line_en": "On air, tradition carries further than slogans.",
+    "player_reply_en": "We will see.",
+    "bill_id": null,
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD2693",
+    "character_id": "OP78",
+    "stage_id": "ST06",
+    "character_line_en": "I do not hold back on air. Neither should you.",
+    "player_reply_en": "I will not.",
+    "bill_id": null,
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD2694",
+    "character_id": "OP78",
+    "stage_id": "ST06",
+    "character_line_en": "Viewers want a clear side. Pick yours early.",
+    "player_reply_en": "Mine is picked.",
+    "bill_id": null,
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD2695",
+    "character_id": "PLAYER",
+    "stage_id": "ST06",
+    "character_line_en": "Every word in there lands in a living room.",
+    "player_reply_en": null,
+    "bill_id": null,
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD2696",
+    "character_id": "PLAYER",
+    "stage_id": "ST06",
+    "character_line_en": "Speak to the viewer, not the host.",
+    "player_reply_en": null,
+    "bill_id": null,
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD2697",
+    "character_id": "PLAYER",
+    "stage_id": "ST06",
+    "character_line_en": "A calm voice carries further than a loud one.",
+    "player_reply_en": null,
+    "bill_id": null,
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD2698",
+    "character_id": "OP01",
+    "stage_id": "ST10",
+    "character_line_en": "I am nervous too. We can both get through this.",
+    "player_reply_en": "We can.",
+    "bill_id": null,
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD2699",
+    "character_id": "OP01",
+    "stage_id": "ST10",
+    "character_line_en": "Breathe before each answer. It works in the ring.",
+    "player_reply_en": "I will try it.",
+    "bill_id": null,
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD2700",
+    "character_id": "OP42",
+    "stage_id": "ST10",
+    "character_line_en": "The river data is solid. Ask about the forests.",
+    "player_reply_en": "Forests, then.",
+    "bill_id": null,
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD2701",
+    "character_id": "OP42",
+    "stage_id": "ST10",
+    "character_line_en": "Kamikawa's farmers drink from that watershed. Remember them.",
+    "player_reply_en": "I will.",
+    "bill_id": null,
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD2702",
+    "character_id": "OP17",
+    "stage_id": "ST10",
+    "character_line_en": "Asahikawa's growers need the water as much as the fish do.",
+    "player_reply_en": "Both need it.",
+    "bill_id": null,
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD2703",
+    "character_id": "OP17",
+    "stage_id": "ST10",
+    "character_line_en": "Farmers are environmentalists too. Say so in there.",
+    "player_reply_en": "I will say so.",
+    "bill_id": null,
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD2704",
+    "character_id": "OP64",
+    "stage_id": "ST10",
+    "character_line_en": "Niseko's snow pays for half my district. Protect the mountains.",
+    "player_reply_en": "The mountains matter.",
+    "bill_id": null,
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD2705",
+    "character_id": "OP64",
+    "stage_id": "ST10",
+    "character_line_en": "Bring the emissions figures. This committee reads them closely.",
+    "player_reply_en": "They are in my folder.",
+    "bill_id": null,
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD2706",
+    "character_id": "PLAYER",
+    "stage_id": "ST10",
+    "character_line_en": "The land cannot speak in committee. Someone has to.",
+    "player_reply_en": null,
+    "bill_id": null,
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD2707",
+    "character_id": "PLAYER",
+    "stage_id": "ST10",
+    "character_line_en": "Every river in Yezo crosses somebody's district.",
+    "player_reply_en": null,
+    "bill_id": null,
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD2708",
+    "character_id": "PLAYER",
+    "stage_id": "ST10",
+    "character_line_en": "Facts about water are facts about people.",
+    "player_reply_en": null,
+    "bill_id": null,
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD2709",
+    "character_id": "OP29",
+    "stage_id": "ST13",
+    "character_line_en": "Farmers sent me letters about you. Some were kind.",
+    "player_reply_en": "And the others?",
+    "bill_id": null,
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD2710",
+    "character_id": "OP29",
+    "stage_id": "ST13",
+    "character_line_en": "The chair expects respect for the growers in that room.",
+    "player_reply_en": "They will have it.",
+    "bill_id": null,
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD2711",
+    "character_id": "OP25",
+    "stage_id": "ST13",
+    "character_line_en": "Abashiri's onion growers are watching this hearing.",
+    "player_reply_en": "Then I will speak to them.",
+    "bill_id": null,
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD2712",
+    "character_id": "OP25",
+    "stage_id": "ST13",
+    "character_line_en": "Plain words, please. Farmers hate jargon.",
+    "player_reply_en": "Plain words.",
+    "bill_id": null,
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD2713",
+    "character_id": "OP46",
+    "stage_id": "ST13",
+    "character_line_en": "The paddies in Oshima need water, not speeches.",
+    "player_reply_en": "Water first.",
+    "bill_id": null,
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD2714",
+    "character_id": "OP46",
+    "stage_id": "ST13",
+    "character_line_en": "Ask what the subsidy does for the smallest farm.",
+    "player_reply_en": "I will ask.",
+    "bill_id": null,
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD2715",
+    "character_id": "OP43",
+    "stage_id": "ST13",
+    "character_line_en": "The apple growers of Tsugaru want to hear their name.",
+    "player_reply_en": "They will hear it.",
+    "bill_id": null,
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD2716",
+    "character_id": "OP43",
+    "stage_id": "ST13",
+    "character_line_en": "Our orchards are older than this Assembly. Treat them gently.",
+    "player_reply_en": "Gently, then.",
+    "bill_id": null,
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD2717",
+    "character_id": "PLAYER",
+    "stage_id": "ST13",
+    "character_line_en": "Farm policy is weather, prices and patience.",
+    "player_reply_en": null,
+    "bill_id": null,
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD2718",
+    "character_id": "PLAYER",
+    "stage_id": "ST13",
+    "character_line_en": "Every number in there is somebody's harvest.",
+    "player_reply_en": null,
+    "bill_id": null,
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD2719",
+    "character_id": "PLAYER",
+    "stage_id": "ST13",
+    "character_line_en": "The fields do not care about party colors.",
+    "player_reply_en": null,
+    "bill_id": null,
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD2720",
+    "character_id": "OP19",
+    "stage_id": "ST15",
+    "character_line_en": "Tokachi's roads freeze before the city's do. Remember that.",
+    "player_reply_en": "I will.",
+    "bill_id": null,
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD2721",
+    "character_id": "OP19",
+    "stage_id": "ST15",
+    "character_line_en": "Bring the maintenance figures. Everyone forgets maintenance.",
+    "player_reply_en": "Not me.",
+    "bill_id": null,
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD2722",
+    "character_id": "OP36",
+    "stage_id": "ST15",
+    "character_line_en": "The ministry has plans for this committee. Do not get in the way.",
+    "player_reply_en": "I will read the plans first.",
+    "bill_id": null,
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD2723",
+    "character_id": "OP36",
+    "stage_id": "ST15",
+    "character_line_en": "Big projects need big friends. Choose yours wisely.",
+    "player_reply_en": "Carefully, at least.",
+    "bill_id": null,
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD2724",
+    "character_id": "OP62",
+    "stage_id": "ST15",
+    "character_line_en": "Hiyama's villages were left off the last map. Watch for that.",
+    "player_reply_en": "I will watch.",
+    "bill_id": null,
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD2725",
+    "character_id": "OP62",
+    "stage_id": "ST15",
+    "character_line_en": "A road through a village should stop in the village.",
+    "player_reply_en": "Agreed.",
+    "bill_id": null,
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD2726",
+    "character_id": "OP13",
+    "stage_id": "ST15",
+    "character_line_en": "Sapporo's commuters want results, not ribbon cuttings.",
+    "player_reply_en": "Results, then.",
+    "bill_id": null,
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD2727",
+    "character_id": "OP13",
+    "stage_id": "ST15",
+    "character_line_en": "Private money can build this faster. Keep an open mind.",
+    "player_reply_en": "Open, not empty.",
+    "bill_id": null,
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD2728",
+    "character_id": "PLAYER",
+    "stage_id": "ST15",
+    "character_line_en": "Concrete outlasts careers. Choose carefully.",
+    "player_reply_en": null,
+    "bill_id": null,
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD2729",
+    "character_id": "PLAYER",
+    "stage_id": "ST15",
+    "character_line_en": "Ask who maintains it, not just who builds it.",
+    "player_reply_en": null,
+    "bill_id": null,
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD2730",
+    "character_id": "PLAYER",
+    "stage_id": "ST15",
+    "character_line_en": "A bid tells you a lot about the bidder.",
+    "player_reply_en": null,
+    "bill_id": null,
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD2731",
+    "character_id": "OP52",
+    "stage_id": "ST01",
+    "character_line_en": "A special committee is like a fleet. Everyone sails in from a different port.",
+    "player_reply_en": "Then I will learn the signals.",
+    "bill_id": null,
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD2732",
+    "character_id": "OP52",
+    "stage_id": "ST01",
+    "character_line_en": "Speak to the whole room. Members came from every committee.",
+    "player_reply_en": "Every committee, then.",
+    "bill_id": null,
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD2733",
+    "character_id": "OP13",
+    "stage_id": "ST01",
+    "character_line_en": "Big committee, short attention spans. Lead with your best point.",
+    "player_reply_en": "Best point first.",
+    "bill_id": null,
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD2734",
+    "character_id": "OP13",
+    "stage_id": "ST01",
+    "character_line_en": "Most members came for one question. Find out which.",
+    "player_reply_en": "I will find it.",
+    "bill_id": null,
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD2735",
+    "character_id": "OP80",
+    "stage_id": "ST01",
+    "character_line_en": "Everyone in there wants the inquiry to say something. Few agree on what.",
+    "player_reply_en": "Then I will listen first.",
+    "bill_id": null,
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD2736",
+    "character_id": "OP80",
+    "stage_id": "ST01",
+    "character_line_en": "Be careful with drafts. They travel.",
+    "player_reply_en": "Mine stay with me.",
+    "bill_id": null,
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD2737",
+    "character_id": "OP14",
+    "stage_id": "ST01",
+    "character_line_en": "People wrote to this committee about real harm. Remember them.",
+    "player_reply_en": "I will.",
+    "bill_id": null,
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD2738",
+    "character_id": "OP14",
+    "stage_id": "ST01",
+    "character_line_en": "Ethics questions follow you out of the room. Answer them well.",
+    "player_reply_en": "Carefully.",
+    "bill_id": null,
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD2739",
+    "character_id": "PLAYER",
+    "stage_id": "ST01",
+    "character_line_en": "A special committee sees what the regular ones missed.",
+    "player_reply_en": null,
+    "bill_id": null,
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD2740",
+    "character_id": "PLAYER",
+    "stage_id": "ST01",
+    "character_line_en": "Every party is in that room, and every party has a question.",
+    "player_reply_en": null,
+    "bill_id": null,
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD2741",
+    "character_id": "PLAYER",
+    "stage_id": "ST01",
+    "character_line_en": "In there, the record matters more than the headline.",
+    "player_reply_en": null,
+    "bill_id": null,
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD2742",
+    "character_id": "OP95",
+    "stage_id": "ST14",
+    "character_line_en": "The trade figures come in two languages. Both say the same thing.",
+    "player_reply_en": "Good.",
+    "bill_id": null,
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD2743",
+    "character_id": "OP95",
+    "stage_id": "ST14",
+    "character_line_en": "Speak carefully. Embassies read our transcripts.",
+    "player_reply_en": "So I hear.",
+    "bill_id": null,
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD2744",
+    "character_id": "OP82",
+    "stage_id": "ST14",
+    "character_line_en": "The chair expects Yezo's interests first, and courtesy throughout.",
+    "player_reply_en": "Both, then.",
+    "bill_id": null,
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD2745",
+    "character_id": "OP82",
+    "stage_id": "ST14",
+    "character_line_en": "Aomori looks south to Japan every morning. Keep that in mind.",
+    "player_reply_en": "I will.",
+    "bill_id": null,
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD2746",
+    "character_id": "OP55",
+    "stage_id": "ST14",
+    "character_line_en": "My constituents live closer to the islands than to Sapporo. Remember them.",
+    "player_reply_en": "I will.",
+    "bill_id": null,
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD2747",
+    "character_id": "OP55",
+    "stage_id": "ST14",
+    "character_line_en": "Fishing crews on the strait want calm water and fair rules.",
+    "player_reply_en": "So do I.",
+    "bill_id": null,
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD2748",
+    "character_id": "OP89",
+    "stage_id": "ST14",
+    "character_line_en": "Diplomacy is patience in a good suit.",
+    "player_reply_en": "I brought both.",
+    "bill_id": null,
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD2749",
+    "character_id": "OP89",
+    "stage_id": "ST14",
+    "character_line_en": "Visitors to Tōya come from everywhere. Treat foreign questions kindly.",
+    "player_reply_en": "Kindly and firmly.",
+    "bill_id": null,
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD2750",
+    "character_id": "PLAYER",
+    "stage_id": "ST14",
+    "character_line_en": "Every word in there travels to another capital.",
+    "player_reply_en": null,
+    "bill_id": null,
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD2751",
+    "character_id": "PLAYER",
+    "stage_id": "ST14",
+    "character_line_en": "Yezo is small. Its choices are not.",
+    "player_reply_en": null,
+    "bill_id": null,
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD2752",
+    "character_id": "PLAYER",
+    "stage_id": "ST14",
+    "character_line_en": "Friends abroad and rivals abroad sit at the same table.",
+    "player_reply_en": null,
+    "bill_id": null,
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD2753",
+    "character_id": "OP87",
+    "stage_id": "ST17",
+    "character_line_en": "Bring the caseload numbers. This committee lives on them.",
+    "player_reply_en": "They are here.",
+    "bill_id": null,
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD2754",
+    "character_id": "OP87",
+    "stage_id": "ST17",
+    "character_line_en": "Rumoi's town office is short of clerks. Ask about staffing.",
+    "player_reply_en": "I will ask.",
+    "bill_id": null,
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD2755",
+    "character_id": "OP80",
+    "stage_id": "ST17",
+    "character_line_en": "Reform sounds tidy until someone loses an office. Tread lightly.",
+    "player_reply_en": "Lightly, then.",
+    "bill_id": null,
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD2756",
+    "character_id": "OP80",
+    "stage_id": "ST17",
+    "character_line_en": "Furano's farmers file their forms by hand. Keep that option.",
+    "player_reply_en": "Noted.",
+    "bill_id": null,
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD2757",
+    "character_id": "OP96",
+    "stage_id": "ST17",
+    "character_line_en": "Ask whether the counter can serve someone in Ainu. Watch their faces.",
+    "player_reply_en": "I will ask.",
+    "bill_id": null,
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD2758",
+    "character_id": "OP96",
+    "stage_id": "ST17",
+    "character_line_en": "Our elders were taught to hide their language at offices like these. Remember that.",
+    "player_reply_en": "I remember.",
+    "bill_id": null,
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD2759",
+    "character_id": "OP53",
+    "stage_id": "ST17",
+    "character_line_en": "Digital filing works when the network does. Up north, it often does not.",
+    "player_reply_en": "Then we plan for that.",
+    "bill_id": null,
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD2760",
+    "character_id": "OP53",
+    "stage_id": "ST17",
+    "character_line_en": "Show me a process map and I will show you the waste.",
+    "player_reply_en": "I brought one.",
+    "bill_id": null,
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD2761",
+    "character_id": "PLAYER",
+    "stage_id": "ST17",
+    "character_line_en": "Government is a counter, a form and a person waiting.",
+    "player_reply_en": null,
+    "bill_id": null,
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD2762",
+    "character_id": "PLAYER",
+    "stage_id": "ST17",
+    "character_line_en": "Every reform lands on a clerk's desk first.",
+    "player_reply_en": null,
+    "bill_id": null,
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD2763",
+    "character_id": "PLAYER",
+    "stage_id": "ST17",
+    "character_line_en": "Power moved to the capital rarely comes back.",
+    "player_reply_en": null,
+    "bill_id": null,
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD2764",
+    "character_id": "OP04",
+    "stage_id": "ST12",
+    "character_line_en": "Hakodate voters ask me whether the Assembly works. Help me say yes.",
+    "player_reply_en": "I will try.",
+    "bill_id": null,
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD2765",
+    "character_id": "OP04",
+    "stage_id": "ST12",
+    "character_line_en": "Rules are dull until someone uses them against you.",
+    "player_reply_en": "Noted.",
+    "bill_id": null,
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD2766",
+    "character_id": "OP48",
+    "stage_id": "ST12",
+    "character_line_en": "The public gallery should be full. Give them a reason to come.",
+    "player_reply_en": "I will.",
+    "bill_id": null,
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD2767",
+    "character_id": "OP48",
+    "stage_id": "ST12",
+    "character_line_en": "Fair rules protect the people I represent.",
+    "player_reply_en": "Mine too.",
+    "bill_id": null,
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD2768",
+    "character_id": "OP11",
+    "stage_id": "ST12",
+    "character_line_en": "I mapped every standing order this touches. Ask me for the map.",
+    "player_reply_en": "I will ask.",
+    "bill_id": null,
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD2769",
+    "character_id": "OP11",
+    "stage_id": "ST12",
+    "character_line_en": "Procedure is a process, and processes can be improved.",
+    "player_reply_en": "Carefully.",
+    "bill_id": null,
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD2770",
+    "character_id": "OP88",
+    "stage_id": "ST12",
+    "character_line_en": "The quota seats rest on these rules. Read them closely.",
+    "player_reply_en": "Closely, then.",
+    "bill_id": null,
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD2771",
+    "character_id": "OP88",
+    "stage_id": "ST12",
+    "character_line_en": "Small parties and quota members watch this committee.",
+    "player_reply_en": "I know.",
+    "bill_id": null,
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD2772",
+    "character_id": "PLAYER",
+    "stage_id": "ST12",
+    "character_line_en": "The rules of the chamber shape every vote.",
+    "player_reply_en": null,
+    "bill_id": null,
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD2773",
+    "character_id": "PLAYER",
+    "stage_id": "ST12",
+    "character_line_en": "Procedure is power, quietly spent.",
+    "player_reply_en": null,
+    "bill_id": null,
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD2774",
+    "character_id": "PLAYER",
+    "stage_id": "ST12",
+    "character_line_en": "Whoever writes the rules writes the outcome.",
+    "player_reply_en": null,
+    "bill_id": null,
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD2775",
+    "character_id": "OP07",
+    "stage_id": "ST16",
+    "character_line_en": "This committee loves a balanced table. Bring one.",
+    "player_reply_en": "I brought two.",
+    "bill_id": null,
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD2776",
+    "character_id": "OP07",
+    "stage_id": "ST16",
+    "character_line_en": "Markets read our budget before voters do.",
+    "player_reply_en": "Then I write for both.",
+    "bill_id": null,
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD2777",
+    "character_id": "OP05",
+    "stage_id": "ST16",
+    "character_line_en": "Ainu businesses pay taxes too. Remember them in there.",
+    "player_reply_en": "I will.",
+    "bill_id": null,
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD2778",
+    "character_id": "OP05",
+    "stage_id": "ST16",
+    "character_line_en": "Show the numbers and the people behind them.",
+    "player_reply_en": "Both, then.",
+    "bill_id": null,
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD2779",
+    "character_id": "OP32",
+    "stage_id": "ST16",
+    "character_line_en": "Kushiro's port pays more than its share. Ask about it.",
+    "player_reply_en": "I will.",
+    "bill_id": null,
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD2780",
+    "character_id": "OP32",
+    "stage_id": "ST16",
+    "character_line_en": "Speak plainly about money. People respect that.",
+    "player_reply_en": "Plainly.",
+    "bill_id": null,
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD2781",
+    "character_id": "OP41",
+    "stage_id": "ST16",
+    "character_line_en": "Nemuro's crews want lower fuel taxes. Sapporo's voters want something else.",
+    "player_reply_en": "Both matter.",
+    "bill_id": null,
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD2782",
+    "character_id": "OP41",
+    "stage_id": "ST16",
+    "character_line_en": "My party has a script on this. I prefer the numbers.",
+    "player_reply_en": "So do I.",
+    "bill_id": null,
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD2783",
+    "character_id": "PLAYER",
+    "stage_id": "ST16",
+    "character_line_en": "Every yen in that room belongs to somebody.",
+    "player_reply_en": null,
+    "bill_id": null,
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD2784",
+    "character_id": "PLAYER",
+    "stage_id": "ST16",
+    "character_line_en": "A budget is a set of values with decimal points.",
+    "player_reply_en": null,
+    "bill_id": null,
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD2785",
+    "character_id": "PLAYER",
+    "stage_id": "ST16",
+    "character_line_en": "Ask who pays before asking who gains.",
+    "player_reply_en": null,
+    "bill_id": null,
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD2786",
+    "character_id": "OP91",
+    "stage_id": "ST18",
+    "character_line_en": "Ministers serve the public first. Remind them of that.",
+    "player_reply_en": "Gently.",
+    "bill_id": null,
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD2787",
+    "character_id": "OP91",
+    "stage_id": "ST18",
+    "character_line_en": "A cabinet without a conscience is only a committee.",
+    "player_reply_en": "I agree.",
+    "bill_id": null,
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD2788",
+    "character_id": "OP82",
+    "stage_id": "ST18",
+    "character_line_en": "Cabinet decisions travel abroad. Mind every word.",
+    "player_reply_en": "Every word.",
+    "bill_id": null,
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD2789",
+    "character_id": "OP82",
+    "stage_id": "ST18",
+    "character_line_en": "I have sat at this table through hard years. Do not waste its time.",
+    "player_reply_en": "I will not.",
+    "bill_id": null,
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD2790",
+    "character_id": "OP57",
+    "stage_id": "ST18",
+    "character_line_en": "Chishima sees the patrol boats every week. Security is not abstract up there.",
+    "player_reply_en": "I understand.",
+    "bill_id": null,
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD2791",
+    "character_id": "OP57",
+    "stage_id": "ST18",
+    "character_line_en": "Speak to the cabinet as you would to a crew: clearly.",
+    "player_reply_en": "Clearly.",
+    "bill_id": null,
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD2792",
+    "character_id": "OP36",
+    "stage_id": "ST18",
+    "character_line_en": "The cabinet runs on favors. Know whose you owe.",
+    "player_reply_en": "Nobody's, so far.",
+    "bill_id": null,
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD2793",
+    "character_id": "OP36",
+    "stage_id": "ST18",
+    "character_line_en": "Every ministry wants your bill. Make them pay for it.",
+    "player_reply_en": "Fairly.",
+    "bill_id": null,
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD2794",
+    "character_id": "OP29",
+    "stage_id": "ST18",
+    "character_line_en": "Farmers expect the cabinet to remember them. I will be listening.",
+    "player_reply_en": "So will I.",
+    "bill_id": null,
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD2795",
+    "character_id": "OP29",
+    "stage_id": "ST18",
+    "character_line_en": "Bring the farm towns into this room with you.",
+    "player_reply_en": "I will.",
+    "bill_id": null,
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD2796",
+    "character_id": "PLAYER",
+    "stage_id": "ST18",
+    "character_line_en": "The cabinet is where promises meet budgets.",
+    "player_reply_en": null,
+    "bill_id": null,
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD2797",
+    "character_id": "PLAYER",
+    "stage_id": "ST18",
+    "character_line_en": "Every minister in there has a ministry to protect.",
+    "player_reply_en": null,
+    "bill_id": null,
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD2798",
+    "character_id": "PLAYER",
+    "stage_id": "ST18",
+    "character_line_en": "Coalitions hold when everyone gets something.",
+    "player_reply_en": null,
+    "bill_id": null,
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD2799",
+    "character_id": "PLAYER",
+    "stage_id": "ST08",
+    "character_line_en": "The leadership remembers who delivers.",
+    "player_reply_en": null,
+    "bill_id": null,
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD2800",
+    "character_id": "PLAYER",
+    "stage_id": "ST08",
+    "character_line_en": "Loyalty and honesty are not opposites in there.",
+    "player_reply_en": null,
+    "bill_id": null,
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD2801",
+    "character_id": "PLAYER",
+    "stage_id": "ST08",
+    "character_line_en": "Ask what the party needs before saying what I want.",
+    "player_reply_en": null,
+    "bill_id": null,
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD2802",
+    "character_id": "OP67",
+    "stage_id": "ST11",
+    "character_line_en": "I have sat on this committee for many terms. Impress me.",
+    "player_reply_en": "I will try.",
+    "bill_id": null,
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD2803",
+    "character_id": "OP67",
+    "stage_id": "ST11",
+    "character_line_en": "Tradition matters in this room. So do the crews.",
+    "player_reply_en": "Both, then.",
+    "bill_id": null,
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD2804",
+    "character_id": "OP57",
+    "stage_id": "ST11",
+    "character_line_en": "Chishima's crews will hear about this hearing. Speak to them.",
+    "player_reply_en": "I will.",
+    "bill_id": null,
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD2805",
+    "character_id": "OP57",
+    "stage_id": "ST11",
+    "character_line_en": "Security is a promise to the islands. Keep it.",
+    "player_reply_en": "I intend to.",
+    "bill_id": null,
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD2806",
+    "character_id": "OP52",
+    "stage_id": "ST11",
+    "character_line_en": "I commanded ships before I commanded votes. Crews notice who listens.",
+    "player_reply_en": "I am listening.",
+    "bill_id": null,
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD2807",
+    "character_id": "OP52",
+    "stage_id": "ST11",
+    "character_line_en": "A navy is people first, hulls second.",
+    "player_reply_en": "Agreed.",
+    "bill_id": null,
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD2808",
+    "character_id": "OP63",
+    "stage_id": "ST11",
+    "character_line_en": "The threat assessment has gaps. Ask me where.",
+    "player_reply_en": "I will ask.",
+    "bill_id": null,
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD2809",
+    "character_id": "OP63",
+    "stage_id": "ST11",
+    "character_line_en": "My party has a line. The data has another.",
+    "player_reply_en": "I follow the data.",
+    "bill_id": null,
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD2810",
+    "character_id": "OP21",
+    "stage_id": "ST11",
+    "character_line_en": "Otaru's harbor sees the patrol boats come home. Some come home damaged.",
+    "player_reply_en": "I know.",
+    "bill_id": null,
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD2811",
+    "character_id": "OP21",
+    "stage_id": "ST11",
+    "character_line_en": "Everyone in there is selling something. Find out what.",
+    "player_reply_en": "Carefully.",
+    "bill_id": null,
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD2812",
+    "character_id": "PLAYER",
+    "stage_id": "ST11",
+    "character_line_en": "Defense debates are about people, not hardware.",
+    "player_reply_en": null,
+    "bill_id": null,
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD2813",
+    "character_id": "PLAYER",
+    "stage_id": "ST11",
+    "character_line_en": "Every yen in there is a promise to someone at sea.",
+    "player_reply_en": null,
+    "bill_id": null,
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD2814",
+    "character_id": "PLAYER",
+    "stage_id": "ST11",
+    "character_line_en": "Steady words keep a coast calm.",
+    "player_reply_en": null,
+    "bill_id": null,
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD2815",
+    "character_id": "OP118",
+    "stage_id": "ST271",
+    "character_line_en": "Radio rewards a tidy argument. Mine is tidy.",
+    "player_reply_en": "So is mine.",
+    "bill_id": null,
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD2816",
+    "character_id": "OP118",
+    "stage_id": "ST271",
+    "character_line_en": "Our members listen to this program in their shops.",
+    "player_reply_en": "Then I speak to them too.",
+    "bill_id": null,
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD2817",
+    "character_id": "OP119",
+    "stage_id": "ST271",
+    "character_line_en": "The early shift listens to this. Say something real.",
+    "player_reply_en": "I will.",
+    "bill_id": null,
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD2818",
+    "character_id": "OP119",
+    "stage_id": "ST271",
+    "character_line_en": "I will not be polite on air. Neither should you.",
+    "player_reply_en": "Polite and firm, then.",
+    "bill_id": null,
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD2819",
+    "character_id": "OP125",
+    "stage_id": "ST271",
+    "character_line_en": "Our society has listened to this program for decades. Respect the old ways in there.",
+    "player_reply_en": "I will.",
+    "bill_id": null,
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD2820",
+    "character_id": "OP125",
+    "stage_id": "ST271",
+    "character_line_en": "Tradition is not a slogan. Speak of it carefully.",
+    "player_reply_en": "Carefully.",
+    "bill_id": null,
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD2821",
+    "character_id": "PLAYER",
+    "stage_id": "ST271",
+    "character_line_en": "On radio, a pause sounds like doubt.",
+    "player_reply_en": null,
+    "bill_id": null,
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD2822",
+    "character_id": "PLAYER",
+    "stage_id": "ST271",
+    "character_line_en": "Every listener is driving, cooking or working. Keep it clear.",
+    "player_reply_en": null,
+    "bill_id": null,
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD2823",
+    "character_id": "PLAYER",
+    "stage_id": "ST271",
+    "character_line_en": "Without a picture, the words do all the work.",
+    "player_reply_en": null,
+    "bill_id": null,
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD2824",
+    "character_id": "OP116",
+    "stage_id": "ST272",
+    "character_line_en": "The phones lit up the moment we announced you.",
+    "player_reply_en": "Good.",
+    "bill_id": null,
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD2825",
+    "character_id": "OP116",
+    "stage_id": "ST272",
+    "character_line_en": "Callers ask about prices first. Have figures ready.",
+    "player_reply_en": "Ready.",
+    "bill_id": null,
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD2826",
+    "character_id": "OP113",
+    "stage_id": "ST272",
+    "character_line_en": "Some callers are angry. Let them finish.",
+    "player_reply_en": "I will.",
+    "bill_id": null,
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD2827",
+    "character_id": "OP113",
+    "stage_id": "ST272",
+    "character_line_en": "One caller has been waiting since the show began.",
+    "player_reply_en": "Then I take that call first.",
+    "bill_id": null,
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD2828",
+    "character_id": "OP110",
+    "stage_id": "ST272",
+    "character_line_en": "We screen calls, mostly. Some get through anyway.",
+    "player_reply_en": "I expect so.",
+    "bill_id": null,
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD2829",
+    "character_id": "OP110",
+    "stage_id": "ST272",
+    "character_line_en": "Your rivals have the number too, you know.",
+    "player_reply_en": "Let them call.",
+    "bill_id": null,
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD2830",
+    "character_id": "PLAYER",
+    "stage_id": "ST272",
+    "character_line_en": "Anyone can call. That is the point.",
+    "player_reply_en": null,
+    "bill_id": null,
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD2831",
+    "character_id": "PLAYER",
+    "stage_id": "ST272",
+    "character_line_en": "Callers ask what the press forgets to.",
+    "player_reply_en": null,
+    "bill_id": null,
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD2832",
+    "character_id": "PLAYER",
+    "stage_id": "ST272",
+    "character_line_en": "Answer the person, not the question sheet.",
+    "player_reply_en": null,
+    "bill_id": null,
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD2833",
+    "character_id": "OP105",
+    "stage_id": "ST273",
+    "character_line_en": "The front row is the student union. They booed the last speaker.",
+    "player_reply_en": "Noted.",
+    "bill_id": null,
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD2834",
+    "character_id": "OP105",
+    "stage_id": "ST273",
+    "character_line_en": "Do not talk down to us. We notice.",
+    "player_reply_en": "I will not.",
+    "bill_id": null,
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD2835",
+    "character_id": "OP128",
+    "stage_id": "ST273",
+    "character_line_en": "I brought the tuition numbers. Let us see if yours match.",
+    "player_reply_en": "They should.",
+    "bill_id": null,
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD2836",
+    "character_id": "OP128",
+    "stage_id": "ST273",
+    "character_line_en": "Our survey had a good response. Read it.",
+    "player_reply_en": "I read it.",
+    "bill_id": null,
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD2837",
+    "character_id": "OP130",
+    "stage_id": "ST273",
+    "character_line_en": "Most of us have not met a member before. Make it count.",
+    "player_reply_en": "I will.",
+    "bill_id": null,
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD2838",
+    "character_id": "OP130",
+    "stage_id": "ST273",
+    "character_line_en": "Some of my friends almost stayed home. Give them a reason to stay.",
+    "player_reply_en": "I will try.",
+    "bill_id": null,
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD2839",
+    "character_id": "PLAYER",
+    "stage_id": "ST273",
+    "character_line_en": "Students remember who treated them as adults.",
+    "player_reply_en": null,
+    "bill_id": null,
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD2840",
+    "character_id": "PLAYER",
+    "stage_id": "ST273",
+    "character_line_en": "A campus can tell a rehearsed answer.",
+    "player_reply_en": null,
+    "bill_id": null,
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD2841",
+    "character_id": "PLAYER",
+    "stage_id": "ST273",
+    "character_line_en": "These voters will be voting for decades.",
+    "player_reply_en": null,
+    "bill_id": null,
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD2842",
+    "character_id": "PLAYER",
+    "stage_id": "ST289",
+    "character_line_en": "The party chooses its candidates in quiet rooms.",
+    "player_reply_en": null,
+    "bill_id": null,
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD2843",
+    "character_id": "PLAYER",
+    "stage_id": "ST289",
+    "character_line_en": "My district is my best argument.",
+    "player_reply_en": null,
+    "bill_id": null,
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD2844",
+    "character_id": "PLAYER",
+    "stage_id": "ST289",
+    "character_line_en": "A nomination is a promise to the members first.",
+    "player_reply_en": null,
+    "bill_id": null,
+    "stance": null,
+    "component_ids": null
   }
 ]

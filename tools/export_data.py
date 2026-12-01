@@ -108,6 +108,9 @@ def slugify(text):
 # "optional" names columns that may not exist yet; they export as null and
 #     raise a warning rather than an error.
 
+# Names in the Question Themes tab, filled while the questions are built.
+KNOWN_THEME_NAMES = set()
+
 SHEETS = {
     "Suits": {
         "out": "suits.json",
@@ -3396,7 +3399,7 @@ def validate(data, report):
             report.error("player_cues", f"{cue_id} has both a Reply Kind and a Bill ID; "
                          "a reply line fits every bill and uses {bill} for the name")
         for theme in cue.get("theme_ids") or []:
-            if theme not in {row["theme"] for row in data.get("question_themes", [])}:
+            if theme not in KNOWN_THEME_NAMES:
                 report.error("player_cues", f"{cue_id} names Theme '{theme}', which is not in the Question Themes tab")
         if cue.get("theme_ids") and (cue.get("bill_ids") or cue.get("reply_kinds") or cue.get("stance")):
             report.error("player_cues", f"{cue_id} has a Theme and also a Bill ID, Reply Kind or Stance; "
@@ -5809,6 +5812,10 @@ def fold_questions(data, report):
         report.note(f"{stage_type}: {len(pool)} questions in the pool")
 
     data["questions"] = pools
+    # Player Cues check their Theme column against these names, and that check
+    # runs after this point; keep the names before the mapping is dropped
+    # (2026-12-01: every real theme row was reported unknown without this).
+    KNOWN_THEME_NAMES.update(row["theme"] for row in data.get("question_themes", []))
     # The mapping has been folded in; it is not a file of its own.
     data.pop("question_themes", None)
 

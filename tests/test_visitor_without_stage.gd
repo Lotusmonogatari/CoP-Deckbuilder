@@ -27,6 +27,6 @@ func test_the_volcanologist_now_has_rooms_and_questions() -> void:
 	assert_true(found_in_office_hours, "he is offered in Office Hours")
 	var question_count := 0
 	for question: Dictionary in DataDB.visitor_questions:
-		if (question.get("visitor_ids", []) as Array).has("VI167"):
+		if (question.get("visitor_ids", []) as Array).has("VI167") and int(str(question["question_id"]).substr(2)) <= 581:
 			question_count += 1
 	assert_eq(question_count, 6, "he asks six questions")

@@ -249,7 +249,12 @@ func test_every_real_dilemma_stays_inside_the_content_budget() -> void:
 			var effects: Array = question.get("effects_%s" % letter, [])
 			var total := 0.0
 			var net := OfficeHoursEngine.net_delta(effects)
-			var has_cost := false
+			# A choice that spends hours, Funds or an item, or owes a promise, pays
+			# for what it gains (2026-12-01: the batches' third and later questions
+			# use a promise or a visit as the cost of their best choice).
+			var commitment: Variant = question.get("commitment_%s" % letter)
+			var has_cost := commitment != null and not str(commitment).strip_edges().is_empty() \
+				and not (commitment is Array and (commitment as Array).is_empty())
 			for entry: Dictionary in effects:
 				var delta: Variant = entry.get("delta")
 				var amount := absf(float(delta)) if not (delta is Dictionary) else absf(float(delta.get("max", 0)))

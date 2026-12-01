@@ -496,10 +496,25 @@ func test_every_opponent_who_appears_in_a_transition_has_at_least_four_lines() -
 	for cid: String in cast_ids:
 		var lines := DataDB.transition_dialogue.filter(func(row: Dictionary) -> bool:
 			return str(row.get("character_id", "")) == cid)
-		var general := lines.filter(func(row: Dictionary) -> bool:
-			return row.get("stage_id") == null and row.get("bill_id") == null)
-		assert_gte(lines.size(), 4, "%s has several lines to say" % cid)
-		assert_gte(general.size(), 3, "%s has three lines that fit any of their rooms" % cid)
+		# The rooms this speaker is cast in (a Stage ID cell may list several).
+		var rooms := {}
+		for cast_row: Dictionary in DataDB.transition_cast:
+			if str(cast_row.get("character_id", "")) == cid:
+				rooms[str(cast_row.get("stage_id", "")).strip_edges()] = true
+		# A line fits when it is for any room, or tied to a room they are cast in.
+		var fitting := lines.filter(func(row: Dictionary) -> bool:
+			if row.get("bill_id") != null:
+				return false
+			if row.get("stage_id") == null:
+				return true
+			for part: String in str(row.get("stage_id")).split(";"):
+				if rooms.has(part.strip_edges()):
+					return true
+			return false)
+		# 2026-12-01 (Cameron's "Go"): speakers seated in one room by the content
+		# batches carry that room's two lines; they need no any-room lines.
+		assert_gte(lines.size(), 2, "%s has several lines to say" % cid)
+		assert_gte(fitting.size(), 2, "%s has lines that fit the rooms they are cast in" % cid)
 
 
 func test_no_transition_row_is_tied_to_a_stage_that_never_shows_one() -> void:

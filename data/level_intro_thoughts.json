@@ -998,5 +998,529 @@
   {
     "level_id": "LV101",
     "thought_text": "A room full of people who will still be voting in fifty years."
+  },
+  {
+    "level_id": "LV38",
+    "thought_text": "A bed in a care home, or bread at the checkout. Both are real."
+  },
+  {
+    "level_id": "LV01",
+    "thought_text": "Nobody in the district owes me their time. I owe them mine."
+  },
+  {
+    "level_id": "LV01",
+    "thought_text": "Small problems at the door become big ones in the law."
+  },
+  {
+    "level_id": "LV02",
+    "thought_text": "A lobbyist's brief is a map drawn by someone who wants something."
+  },
+  {
+    "level_id": "LV02",
+    "thought_text": "Reporters wait where the lobbyists leave."
+  },
+  {
+    "level_id": "LV03",
+    "thought_text": "Neighbors, experts and interests each see a different street."
+  },
+  {
+    "level_id": "LV03",
+    "thought_text": "Before I argue anything, I should understand what I can."
+  },
+  {
+    "level_id": "LV04",
+    "thought_text": "The land outlasts every committee that argues over it."
+  },
+  {
+    "level_id": "LV04",
+    "thought_text": "My party first, then the cameras, then the committee. In that order."
+  },
+  {
+    "level_id": "LV05",
+    "thought_text": "Cameras remember what I forget."
+  },
+  {
+    "level_id": "LV05",
+    "thought_text": "A steady voice is worth more than a clever line."
+  },
+  {
+    "level_id": "LV06",
+    "thought_text": "Farm bills are written in rain and prices."
+  },
+  {
+    "level_id": "LV06",
+    "thought_text": "Helping the party can mean telling it hard truths."
+  },
+  {
+    "level_id": "LV07",
+    "thought_text": "Every road promises someone a shorter trip home."
+  },
+  {
+    "level_id": "LV07",
+    "thought_text": "The party wants a champion. I want a plan worth championing."
+  },
+  {
+    "level_id": "LV08",
+    "thought_text": "The floor is where the party counts on me in public."
+  },
+  {
+    "level_id": "LV08",
+    "thought_text": "Holding the line is easier with a reason I believe."
+  },
+  {
+    "level_id": "LV09",
+    "thought_text": "Every committee speaks its own dialect of the same Assembly."
+  },
+  {
+    "level_id": "LV09",
+    "thought_text": "Filling a seat well is how colleagues learn my name."
+  },
+  {
+    "level_id": "LV10",
+    "thought_text": "A market is a town's living room."
+  },
+  {
+    "level_id": "LV10",
+    "thought_text": "Every shuttered storefront is a story the town stops telling."
+  },
+  {
+    "level_id": "LV11",
+    "thought_text": "Students ask the questions adults stopped asking."
+  },
+  {
+    "level_id": "LV11",
+    "thought_text": "A campus remembers who listened."
+  },
+  {
+    "level_id": "LV12",
+    "thought_text": "Every family policy is tested at a kitchen table."
+  },
+  {
+    "level_id": "LV12",
+    "thought_text": "Parents have no spare hours, so I should not waste theirs."
+  },
+  {
+    "level_id": "LV13",
+    "thought_text": "A craft is a skill someone chose to keep."
+  },
+  {
+    "level_id": "LV13",
+    "thought_text": "Artisans measure time in apprentices."
+  },
+  {
+    "level_id": "LV14",
+    "thought_text": "Commuters judge government twice a day."
+  },
+  {
+    "level_id": "LV14",
+    "thought_text": "Every delay is a small broken promise."
+  },
+  {
+    "level_id": "LV15",
+    "thought_text": "Tradition asks for respect before it offers trust."
+  },
+  {
+    "level_id": "LV15",
+    "thought_text": "The old guard has long memories and longer patience."
+  },
+  {
+    "level_id": "LV16",
+    "thought_text": "Reform is easy to promise and hard to staff."
+  },
+  {
+    "level_id": "LV16",
+    "thought_text": "The reformers want speed. The Assembly wants proof."
+  },
+  {
+    "level_id": "LV17",
+    "thought_text": "A coalition of the young must outlast its first argument."
+  },
+  {
+    "level_id": "LV17",
+    "thought_text": "New voters want proof, not promises."
+  },
+  {
+    "level_id": "LV18",
+    "thought_text": "Shopkeepers and riders want the same street, used differently."
+  },
+  {
+    "level_id": "LV18",
+    "thought_text": "A station can save a main street or empty it."
+  },
+  {
+    "level_id": "LV19",
+    "thought_text": "The old guard remembers. The new wave imagines. I need both."
+  },
+  {
+    "level_id": "LV19",
+    "thought_text": "Bridges are built from both banks."
+  },
+  {
+    "level_id": "LV20",
+    "thought_text": "Young workers and old unions share more than either admits."
+  },
+  {
+    "level_id": "LV20",
+    "thought_text": "A rally is easy. Keeping the crowd is not."
+  },
+  {
+    "level_id": "LV21",
+    "thought_text": "A compact is a promise neighbors make together."
+  },
+  {
+    "level_id": "LV21",
+    "thought_text": "Family policy works best when the street believes in it."
+  },
+  {
+    "level_id": "LV22",
+    "thought_text": "Small businesses rarely agree, except about paperwork."
+  },
+  {
+    "level_id": "LV22",
+    "thought_text": "A coalition of shops is a coalition of rivals."
+  },
+  {
+    "level_id": "LV23",
+    "thought_text": "Infrastructure is the slowest way to change a city, and the surest."
+  },
+  {
+    "level_id": "LV23",
+    "thought_text": "Every metro line redraws someone's commute."
+  },
+  {
+    "level_id": "LV24",
+    "thought_text": "Defending the old order means knowing why it lasted."
+  },
+  {
+    "level_id": "LV24",
+    "thought_text": "Stability has defenders who rarely make headlines."
+  },
+  {
+    "level_id": "LV25",
+    "thought_text": "A wave lifts everyone until it breaks."
+  },
+  {
+    "level_id": "LV25",
+    "thought_text": "Reform needs a plan for the day after the vote."
+  },
+  {
+    "level_id": "LV83",
+    "thought_text": "The hall was their idea. I am the guest."
+  },
+  {
+    "level_id": "LV83",
+    "thought_text": "A town hall is a promise to keep listening."
+  },
+  {
+    "level_id": "LV84",
+    "thought_text": "The leadership rarely asks how I am for no reason."
+  },
+  {
+    "level_id": "LV84",
+    "thought_text": "My record will arrive in the room before I do."
+  },
+  {
+    "level_id": "LV85",
+    "thought_text": "A quiet word is louder than it sounds."
+  },
+  {
+    "level_id": "LV85",
+    "thought_text": "Every offer has a price tag somewhere."
+  },
+  {
+    "level_id": "LV86",
+    "thought_text": "An open door is a policy too."
+  },
+  {
+    "level_id": "LV86",
+    "thought_text": "The line outside is the district talking."
+  },
+  {
+    "level_id": "LV87",
+    "thought_text": "Festivals are where people decide if they like me."
+  },
+  {
+    "level_id": "LV87",
+    "thought_text": "Eat the food, learn the song, remember the names."
+  },
+  {
+    "level_id": "LV88",
+    "thought_text": "A gaggle is a press conference without the podium."
+  },
+  {
+    "level_id": "LV88",
+    "thought_text": "Short answers travel. Long ones get cut."
+  },
+  {
+    "level_id": "LV89",
+    "thought_text": "Roads, clinics and prices: the real agenda."
+  },
+  {
+    "level_id": "LV89",
+    "thought_text": "Local issues are only small from far away."
+  },
+  {
+    "level_id": "LV90",
+    "thought_text": "An evening with the details is an evening well spent."
+  },
+  {
+    "level_id": "LV90",
+    "thought_text": "The fine print is where bills succeed or fail."
+  },
+  {
+    "level_id": "LV91",
+    "thought_text": "Late interviews catch tired politicians."
+  },
+  {
+    "level_id": "LV91",
+    "thought_text": "Composure is a skill, and this is practice."
+  },
+  {
+    "level_id": "LV92",
+    "thought_text": "Harvest is when farm towns count what the year gave."
+  },
+  {
+    "level_id": "LV92",
+    "thought_text": "Show up, help carry something, stay for the toast."
+  },
+  {
+    "level_id": "LV93",
+    "thought_text": "Snow sculptures and cold hands make the best handshakes."
+  },
+  {
+    "level_id": "LV93",
+    "thought_text": "In the cold, people remember who stood outside with them."
+  },
+  {
+    "level_id": "LV94",
+    "thought_text": "A walkabout has no script, only sidewalks."
+  },
+  {
+    "level_id": "LV94",
+    "thought_text": "Whoever stops me has something to say."
+  },
+  {
+    "level_id": "LV95",
+    "thought_text": "A clinic waiting room tells the truth about health policy."
+  },
+  {
+    "level_id": "LV95",
+    "thought_text": "Listen to the nurses. They see everything."
+  },
+  {
+    "level_id": "LV96",
+    "thought_text": "Children ask the questions adults are afraid to."
+  },
+  {
+    "level_id": "LV96",
+    "thought_text": "A school visit is an exam I cannot study for."
+  },
+  {
+    "level_id": "LV97",
+    "thought_text": "Prices at a market are policy in plain sight."
+  },
+  {
+    "level_id": "LV97",
+    "thought_text": "Growers and shoppers argue about prices and agree about most else."
+  },
+  {
+    "level_id": "LV98",
+    "thought_text": "On radio, tone carries the argument."
+  },
+  {
+    "level_id": "LV99",
+    "thought_text": "Every caller is a voter who took the trouble."
+  },
+  {
+    "level_id": "LV100",
+    "thought_text": "The harbor runs on trust, weather and fuel prices."
+  },
+  {
+    "level_id": "LV101",
+    "thought_text": "Students can tell a rehearsed answer from an honest one."
+  },
+  {
+    "level_id": "LV102",
+    "thought_text": "Each ward has its own worries."
+  },
+  {
+    "level_id": "LV102",
+    "thought_text": "Local leaders know where every problem lives."
+  },
+  {
+    "level_id": "LV103",
+    "thought_text": "Seeing the whole district at once changes how I see it."
+  },
+  {
+    "level_id": "LV103",
+    "thought_text": "Everyone I pass is deciding whether to trust me."
+  },
+  {
+    "level_id": "LV104",
+    "thought_text": "Several towns, one festival, many rivalries."
+  },
+  {
+    "level_id": "LV104",
+    "thought_text": "Stay for the speeches. Leaving early is noticed."
+  },
+  {
+    "level_id": "LV105",
+    "thought_text": "The biggest day of the year for the towns, and for me."
+  },
+  {
+    "level_id": "LV105",
+    "thought_text": "The shrine, the towns and the press, all at once."
+  },
+  {
+    "level_id": "LV106",
+    "thought_text": "A long line is a long list of trust."
+  },
+  {
+    "level_id": "LV106",
+    "thought_text": "The last visitor deserves the same patience as the first."
+  },
+  {
+    "level_id": "LV107",
+    "thought_text": "Open doors mean open questions."
+  },
+  {
+    "level_id": "LV107",
+    "thought_text": "The town leaders are watching how I treat everyone else."
+  },
+  {
+    "level_id": "LV108",
+    "thought_text": "Health is where policy meets the body."
+  },
+  {
+    "level_id": "LV108",
+    "thought_text": "Care workers carry more than anyone thanks them for."
+  },
+  {
+    "level_id": "LV109",
+    "thought_text": "Patients, staff and carers rarely sit together."
+  },
+  {
+    "level_id": "LV109",
+    "thought_text": "Everyone here sees the same system from a different chair."
+  },
+  {
+    "level_id": "LV110",
+    "thought_text": "Teachers, parents and students each hold a piece of the truth."
+  },
+  {
+    "level_id": "LV110",
+    "thought_text": "Education debates are really about the future."
+  },
+  {
+    "level_id": "LV111",
+    "thought_text": "Families will remember this speech longer than I will."
+  },
+  {
+    "level_id": "LV111",
+    "thought_text": "A graduation speech should be short, warm and true."
+  },
+  {
+    "level_id": "LV112",
+    "thought_text": "Makers and buyers meet here. Listen for what they cannot get done."
+  },
+  {
+    "level_id": "LV112",
+    "thought_text": "Every stall is a small business plan."
+  },
+  {
+    "level_id": "LV113",
+    "thought_text": "Buyers from far away are judging the region, not just the products."
+  },
+  {
+    "level_id": "LV113",
+    "thought_text": "Exports start with one good conversation."
+  },
+  {
+    "level_id": "LV114",
+    "thought_text": "The party chooses before the voters do."
+  },
+  {
+    "level_id": "LV114",
+    "thought_text": "Every old interview is part of my application."
+  },
+  {
+    "level_id": "LV115",
+    "thought_text": "Count who rides. Numbers will decide the line's future."
+  },
+  {
+    "level_id": "LV115",
+    "thought_text": "Wakkanai is a long way from the Capitol, by rail and by attention."
+  },
+  {
+    "level_id": "LV116",
+    "thought_text": "On a clear day, the ferry's absence is visible."
+  },
+  {
+    "level_id": "LV116",
+    "thought_text": "A ferry route is diplomacy on water."
+  },
+  {
+    "level_id": "LV117",
+    "thought_text": "The port wants jobs. The clam boats want guarantees."
+  },
+  {
+    "level_id": "LV117",
+    "thought_text": "Burying carbon means asking a town to trust the ground."
+  },
+  {
+    "level_id": "LV118",
+    "thought_text": "Tomakomai wants the resort. Lake Utonai wants to stay a lake."
+  },
+  {
+    "level_id": "LV118",
+    "thought_text": "A resort promises jobs and risks everything around it."
+  },
+  {
+    "level_id": "LV119",
+    "thought_text": "The wind is free. The coast is not."
+  },
+  {
+    "level_id": "LV119",
+    "thought_text": "Salmon netters were at the river mouth long before the turbines."
+  },
+  {
+    "level_id": "LV120",
+    "thought_text": "The train is years late, and Teine hears every one of them."
+  },
+  {
+    "level_id": "LV120",
+    "thought_text": "A tunnel helps travelers. The town above needs something too."
+  },
+  {
+    "level_id": "LV121",
+    "thought_text": "Rokkasho has waited a long time for the plant to work."
+  },
+  {
+    "level_id": "LV121",
+    "thought_text": "The village wants its grants. The fishers want proof about the sea."
+  },
+  {
+    "level_id": "LV122",
+    "thought_text": "Pole-and-line boats catch one fish at a time. The big nets do not."
+  },
+  {
+    "level_id": "LV122",
+    "thought_text": "A quota decides which way of fishing survives."
+  },
+  {
+    "level_id": "LV123",
+    "thought_text": "Early television catches people before their coffee, and me before mine."
+  },
+  {
+    "level_id": "LV123",
+    "thought_text": "Morning viewers want warmth and brevity."
+  },
+  {
+    "level_id": "LV124",
+    "thought_text": "Prime time means the whole country is listening."
+  },
+  {
+    "level_id": "LV124",
+    "thought_text": "One clear message is worth more than three clever ones."
   }
 ]

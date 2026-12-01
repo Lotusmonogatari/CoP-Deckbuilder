@@ -1121,7 +1121,7 @@
     "reputation_affects_start": "No",
     "reveal_in_briefing": "No",
     "loss_ends_level": "No",
-    "show_transition": "No",
+    "show_transition": "Yes",
     "transition_speaker_count": null,
     "own_party_only": null,
     "threshold_rise_min": null,
