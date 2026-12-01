@@ -234,5 +234,6 @@ func test_a_picture_named_with_a_capital_expression_is_found() -> void:
 	var candidates := ArtLoader.character_path_candidates("OP10", "neutral")
 	assert_true(candidates.has("res://assets/characters/opponents/OP10_NEUTRAL.png"), "the capital spelling is tried")
 	assert_lt(candidates.find("res://assets/characters/opponents/OP10_neutral.png"), candidates.find("res://assets/characters/opponents/OP10_NEUTRAL.png"), "lower case first")
-	assert_eq(ArtLoader.character_path("OP10", "neutral"), "res://assets/characters/opponents/OP10_NEUTRAL.png", "the uploaded picture is the one shown")
-	assert_eq(ArtLoader.character_path("OP10", "attacking"), "res://assets/characters/opponents/OP10_ATTACKING.png")
+	# The OP10 pictures themselves were then renamed to the documented lower case (2026-11-30, Cameron); both spellings still load.
+	assert_eq(ArtLoader.character_path("OP10", "neutral"), "res://assets/characters/opponents/OP10_neutral.png", "OP10's picture is found")
+	assert_eq(ArtLoader.character_path("OP10", "attacking"), "res://assets/characters/opponents/OP10_attacking.png")

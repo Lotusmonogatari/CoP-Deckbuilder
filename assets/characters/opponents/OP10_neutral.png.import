@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dsvra1tw6xsmb"
-path="res://.godot/imported/OP10_DEFEATED.png-f54f60cf6938ed4ed7a56f8a61bc20c6.ctex"
+uid="uid://bvennfenhmoro"
+path="res://.godot/imported/OP10_neutral.png-77018abb61a128245ad1fc4a6d361203.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/characters/opponents/OP10_DEFEATED.png"
-dest_files=["res://.godot/imported/OP10_DEFEATED.png-f54f60cf6938ed4ed7a56f8a61bc20c6.ctex"]
+source_file="res://assets/characters/opponents/OP10_neutral.png"
+dest_files=["res://.godot/imported/OP10_neutral.png-77018abb61a128245ad1fc4a6d361203.ctex"]
 
 [params]
 

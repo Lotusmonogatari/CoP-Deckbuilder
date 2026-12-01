@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://mb24ll6ndo6d"
-path="res://.godot/imported/OP10_NEUTRAL.png-6e2ca852357c629a696dedd75f512181.ctex"
+uid="uid://h33yru2bvblv"
+path="res://.godot/imported/OP10_guarding.png-bc5add1fd5bfb82c8316861c8605f0ca.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/characters/opponents/OP10_NEUTRAL.png"
-dest_files=["res://.godot/imported/OP10_NEUTRAL.png-6e2ca852357c629a696dedd75f512181.ctex"]
+source_file="res://assets/characters/opponents/OP10_guarding.png"
+dest_files=["res://.godot/imported/OP10_guarding.png-bc5add1fd5bfb82c8316861c8605f0ca.ctex"]
 
 [params]
 

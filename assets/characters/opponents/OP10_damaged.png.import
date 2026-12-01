@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dn8ob6hcpqsil"
-path="res://.godot/imported/OP10_DAMAGED.png-8fb0b94590233b4c4d6c8c002311b6ab.ctex"
+uid="uid://dgnob8yos3hy5"
+path="res://.godot/imported/OP10_damaged.png-fc8138eb7be0b4ca229f9b77e9fc6e5b.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/characters/opponents/OP10_DAMAGED.png"
-dest_files=["res://.godot/imported/OP10_DAMAGED.png-8fb0b94590233b4c4d6c8c002311b6ab.ctex"]
+source_file="res://assets/characters/opponents/OP10_damaged.png"
+dest_files=["res://.godot/imported/OP10_damaged.png-fc8138eb7be0b4ca229f9b77e9fc6e5b.ctex"]
 
 [params]
 

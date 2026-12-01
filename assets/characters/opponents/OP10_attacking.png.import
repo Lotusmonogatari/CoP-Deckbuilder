@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bdmx0r3xqn5uw"
-path="res://.godot/imported/OP10_ATTACKING.png-bd5cefa89b45bcbdc628ea91a1e15ee3.ctex"
+uid="uid://bilbjsgwamtc"
+path="res://.godot/imported/OP10_attacking.png-0378132d50e2fc155ad8e195b94a8bc9.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/characters/opponents/OP10_ATTACKING.png"
-dest_files=["res://.godot/imported/OP10_ATTACKING.png-bd5cefa89b45bcbdc628ea91a1e15ee3.ctex"]
+source_file="res://assets/characters/opponents/OP10_attacking.png"
+dest_files=["res://.godot/imported/OP10_attacking.png-0378132d50e2fc155ad8e195b94a8bc9.ctex"]
 
 [params]
 
