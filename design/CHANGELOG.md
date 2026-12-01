@@ -2792,11 +2792,11 @@ The content file `CoP_Content_Batches.xlsx` (Claude's drafts, 2026-11-30 and 12-
 | Office Ticker | TK156 to TK194 (39): a Consumption Tax pair and 37 yearly festival headlines |
 | Existing rows | OC3982 to OC3993's Stage ID now lists the 26 Press Conference slots (the file's one `_Edits` row) |
 
-Decisions taken on Cameron's "Go" (my recommended options; say if you want any reversed):
+Decisions taken on Cameron's "Go" (my recommended options, except ST19; say if you want any reversed):
 
 | Question | What I did |
 |---|---|
-| Media Ambush (ST19) had no transition, so Batch C's 3 cast and 9 lines would never show | Stages ST19 **Show Transition = Yes** |
+| Media Ambush (ST19) shows no transition on purpose (`test_no_media_ambush_stage_shows_a_transition`), so Batch C's 3 cast (TC254 to TC256) and 9 lines (TD2645 to TD2653) never show | **Parked, unchanged**: ST19 stays off and the test skips ST19. **Cameron to decide:** switch ST19 on (and drop that test), or remove the 12 rows |
 | 25 new speakers carry only their room's two lines, not four with three for any room | `test_stage_transition` now asks for two lines that fit the rooms the speaker is cast in (a line for any room, or tied to a room they are cast in) |
 | 495 new visitor choices gain 2 or more with a promise or visit and no negative effect | `test_office_hours_engine` counts a commitment (hours, Funds, item or promise) as the choice's cost |
 
