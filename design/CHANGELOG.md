@@ -2749,6 +2749,7 @@ Cameron's notes on two screenshots: the gaps where buttons are not active looked
 |---|---|
 | OP10's pictures did not show | They were uploaded as `OP10_NEUTRAL.png` (capital expression) and the loader looked for `OP10_neutral.png`, which is a missing file on a phone or in a build. The loader now tries lower case first and capitals second, for every character; the six OP10 files were renamed to lower case. |
 | Head shots for the floor vote | The party leaders' 150 px square slots are too small for a full-body picture, so a leader may have `OP91_head_neutral.png`, `_head_gaining.png` and `_head_attacking.png` (1024 x 1024, head and shoulders, transparent). The floor vote uses the head shot of the party's stand, else the head shot's neutral, else the full-body picture, else the party's colour disc. No other screen uses head shots. `ArtLoader.head_path`, `PlaceholderArt.head`; art.json's README says so. |
+| Either name order | OP10's head shots arrived as `OP10_neutral_head.png`, `OP10_gaining_head.png` and `OP10_attacking_head.png`; the loader reads that order as well as `OP10_head_neutral.png`. |
 | The frame is drawn by the game | A head shot is drawn plain (no vignette, circle or outline in the file). The game puts a soft backdrop and a ring in the party's colour round it and fades the picture out cleanly before the edge (`assets/shaders/head_disc.gdshader`, `PlaceholderArt.head_ring`); a full-body fallback is not framed. |
 | Expressions elsewhere | Unchanged: a scene or event calls for a face and gets the neutral when that face is not drawn. |
 

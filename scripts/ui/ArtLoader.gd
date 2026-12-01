@@ -77,6 +77,8 @@ static func head_path(character_id: String, expression: String = NEUTRAL) -> Str
 	for face_name: String in expression_chain(expression):
 		for face: String in [face_name, face_name.to_upper()]:
 			candidates.append(character_folder(character_id) + "%s_head_%s.png" % [character_id, face])
+			# The other order, {ID}_{expression}_head.png, is read too (OP10's head shots were uploaded that way, 2026-12-01).
+			candidates.append(character_folder(character_id) + "%s_%s_head.png" % [character_id, face])
 	return _first_existing(candidates)
 
 

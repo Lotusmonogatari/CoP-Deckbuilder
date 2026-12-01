@@ -42,7 +42,7 @@
     "one room.",
     "",
     "HEAD SHOTS (2026-12-01, floor vote only): {ID}_head_{expression}.png in the character's folder, 1024 x 1024 square, head and shoulders,",
-    "transparent background, e.g. assets/characters/opponents/OP91_head_gaining.png. The floor vote's party leaders use them in a small square",
+    "transparent background, e.g. assets/characters/opponents/OP91_head_gaining.png (OP91_gaining_head.png is read too). The floor vote's party leaders use them in a small square",
     "slot: neutral, gaining (the party supports the bill) and attacking (it opposes). A missing face uses the head shot's neutral; with no head",
     "shot at all the full-body picture is used, and with no picture of either kind the party's colour disc. No other screen uses head shots.",
     "Draw a head shot PLAIN: no vignette, circle or outline. The game frames it (floor vote): a soft backdrop and a ring in the party's colour, the picture",

@@ -241,8 +241,11 @@ func test_a_picture_named_with_a_capital_expression_is_found() -> void:
 
 # --- Head shots for the floor vote (2026-12-01, Cameron: OP91_head_neutral.png, three faces, 1024 x 1024) -------------------------------------
 
-func test_no_head_shot_drawn_means_no_head_path() -> void:
-	assert_eq(ArtLoader.head_path("OP10", "gaining"), "", "none of the head shots are drawn yet")
+func test_head_shots_are_found_in_either_name_order() -> void:
+	# OP10's were uploaded as OP10_neutral_head.png; the documented order is OP10_head_neutral.png. Both are read.
+	assert_eq(ArtLoader.head_path("OP10", "gaining"), "res://assets/characters/opponents/OP10_gaining_head.png")
+	assert_eq(ArtLoader.head_path("OP10", "attacking"), "res://assets/characters/opponents/OP10_attacking_head.png")
+	assert_eq(ArtLoader.head_path("OP91", "neutral"), "", "no head shot of OP91 is drawn yet")
 
 
 func test_a_leader_with_only_a_full_body_picture_still_shows_it_on_the_floor_vote() -> void:
