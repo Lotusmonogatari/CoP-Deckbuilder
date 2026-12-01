@@ -77108,6 +77108,1672 @@
         "ST02"
       ],
       "asked_by": "OP67"
+    },
+    {
+      "id": "S2814",
+      "text": "Will a reduced rate protect food and daily essentials?",
+      "theme": "Food tax",
+      "grades": {
+        "Earnest": "S",
+        "Emotional": "M",
+        "Appeal": "S",
+        "Data Driven": "S",
+        "Divisive": "W",
+        "Duplicitous": "M"
+      },
+      "pleases_boosters": [
+        "BO18",
+        "BO26",
+        "BO10"
+      ],
+      "displeases_boosters": [
+        "BO17",
+        "BO24"
+      ],
+      "reply_kind": "Alternative",
+      "bill_ids": [
+        "BI08"
+      ],
+      "stage_ids": []
+    },
+    {
+      "id": "S2815",
+      "text": "How does a small shop pass two points on to its customers?",
+      "theme": "Big firms and small shops",
+      "grades": {
+        "Earnest": "S",
+        "Emotional": "S",
+        "Appeal": "M",
+        "Data Driven": "M",
+        "Divisive": "W",
+        "Duplicitous": "M"
+      },
+      "pleases_boosters": [
+        "BO25"
+      ],
+      "displeases_boosters": [
+        "BO05"
+      ],
+      "reply_kind": "Impact",
+      "bill_ids": [
+        "BI08"
+      ],
+      "stage_ids": []
+    },
+    {
+      "id": "S2816",
+      "text": "Can a later budget quietly redirect the care earmark?",
+      "theme": "Care funding",
+      "grades": {
+        "Earnest": "S",
+        "Emotional": "M",
+        "Appeal": "M",
+        "Data Driven": "S",
+        "Divisive": "W",
+        "Duplicitous": "W"
+      },
+      "pleases_boosters": [
+        "BO21",
+        "BO12"
+      ],
+      "displeases_boosters": [
+        "BO23"
+      ],
+      "reply_kind": "Risk",
+      "bill_ids": [
+        "BI08"
+      ],
+      "stage_ids": []
+    },
+    {
+      "id": "S2817",
+      "text": "Why tax spending rather than the largest incomes?",
+      "theme": "Cost of living",
+      "grades": {
+        "Earnest": "S",
+        "Emotional": "M",
+        "Appeal": "M",
+        "Data Driven": "S",
+        "Divisive": "S",
+        "Duplicitous": "W"
+      },
+      "pleases_boosters": [
+        "BO18",
+        "BO26",
+        "BO11"
+      ],
+      "displeases_boosters": [
+        "BO17",
+        "BO24"
+      ],
+      "reply_kind": "Alternative",
+      "bill_ids": [
+        "BI08"
+      ],
+      "stage_ids": []
+    },
+    {
+      "id": "S2818",
+      "text": "Who looks after the elders if this fails?",
+      "theme": "Elder Care",
+      "grades": {
+        "Earnest": "M",
+        "Emotional": "S",
+        "Appeal": "S",
+        "Data Driven": "W",
+        "Divisive": "M",
+        "Duplicitous": "M"
+      },
+      "pleases_boosters": [
+        "BO21",
+        "BO12",
+        "BO19"
+      ],
+      "displeases_boosters": [
+        "BO05"
+      ],
+      "reply_kind": "Impact",
+      "bill_ids": [
+        "BI08"
+      ],
+      "stage_ids": []
+    },
+    {
+      "id": "S2819",
+      "text": "Will rural towns feel this more than the cities?",
+      "theme": "City and country fairness",
+      "grades": {
+        "Earnest": "S",
+        "Emotional": "S",
+        "Appeal": "M",
+        "Data Driven": "M",
+        "Divisive": "W",
+        "Duplicitous": "M"
+      },
+      "pleases_boosters": [
+        "BO21",
+        "BO04"
+      ],
+      "displeases_boosters": [
+        "BO27"
+      ],
+      "reply_kind": "Impact",
+      "bill_ids": [
+        "BI08"
+      ],
+      "stage_ids": []
+    },
+    {
+      "id": "S2820",
+      "text": "Is two points the end of it, or the first of several?",
+      "theme": "Trust",
+      "grades": {
+        "Earnest": "S",
+        "Emotional": "M",
+        "Appeal": "M",
+        "Data Driven": "S",
+        "Divisive": "M",
+        "Duplicitous": "W"
+      },
+      "pleases_boosters": [
+        "BO03",
+        "BO28",
+        "BO19"
+      ],
+      "displeases_boosters": [
+        "BO15"
+      ],
+      "reply_kind": "Risk",
+      "bill_ids": [
+        "BI08"
+      ],
+      "stage_ids": []
+    },
+    {
+      "id": "S2821",
+      "text": "What do you tell a care worker who can barely afford the shopping?",
+      "theme": "Care worker pay",
+      "grades": {
+        "Earnest": "S",
+        "Emotional": "S",
+        "Appeal": "M",
+        "Data Driven": "M",
+        "Divisive": "W",
+        "Duplicitous": "W"
+      },
+      "pleases_boosters": [
+        "BO21",
+        "BO09"
+      ],
+      "displeases_boosters": [
+        "BO05",
+        "BO24"
+      ],
+      "reply_kind": "Voters",
+      "bill_ids": [
+        "BI08"
+      ],
+      "stage_ids": []
+    },
+    {
+      "id": "S2822",
+      "text": "Did you know about the contract before it was announced?",
+      "theme": "Contract oversight",
+      "grades": {
+        "Earnest": "S",
+        "Emotional": "M",
+        "Appeal": "M",
+        "Data Driven": "M",
+        "Divisive": "S",
+        "Duplicitous": "W"
+      },
+      "pleases_boosters": [
+        "BO15",
+        "BO09"
+      ],
+      "displeases_boosters": [
+        "BO11"
+      ],
+      "reply_kind": "Oversight",
+      "stage_ids": [
+        "ST19"
+      ],
+      "asked_by": "OP115"
+    },
+    {
+      "id": "S2823",
+      "text": "Your party leader said the opposite of you. Who is right?",
+      "theme": "Faction discipline",
+      "grades": {
+        "Earnest": "M",
+        "Emotional": "W",
+        "Appeal": "S",
+        "Data Driven": "W",
+        "Divisive": "S",
+        "Duplicitous": "S"
+      },
+      "pleases_boosters": [
+        "BO02",
+        "BO31"
+      ],
+      "displeases_boosters": [
+        "BO01"
+      ],
+      "reply_kind": "Party",
+      "stage_ids": [
+        "ST19"
+      ],
+      "asked_by": "OP116"
+    },
+    {
+      "id": "S2824",
+      "text": "Who paid for your trip to the trade fair?",
+      "theme": "Political funds",
+      "grades": {
+        "Earnest": "S",
+        "Emotional": "W",
+        "Appeal": "M",
+        "Data Driven": "S",
+        "Divisive": "W",
+        "Duplicitous": "S"
+      },
+      "pleases_boosters": [
+        "BO01",
+        "BO23"
+      ],
+      "displeases_boosters": [
+        "BO02",
+        "BO21"
+      ],
+      "reply_kind": "Evidence",
+      "stage_ids": [
+        "ST19"
+      ],
+      "asked_by": "OP117"
+    },
+    {
+      "id": "S2825",
+      "text": "Will you return the donation from the developer?",
+      "theme": "Campaign finance",
+      "grades": {
+        "Earnest": "S",
+        "Emotional": "M",
+        "Appeal": "W",
+        "Data Driven": "M",
+        "Divisive": "S",
+        "Duplicitous": "M"
+      },
+      "pleases_boosters": [
+        "BO26",
+        "BO23",
+        "BO08"
+      ],
+      "displeases_boosters": [
+        "BO24",
+        "BO21",
+        "BO31"
+      ],
+      "reply_kind": "Principle",
+      "stage_ids": [
+        "ST19"
+      ],
+      "asked_by": "OP110"
+    },
+    {
+      "id": "S2826",
+      "text": "Commuters waited an hour in the snow. Where were you?",
+      "theme": "Rail timetables",
+      "grades": {
+        "Earnest": "M",
+        "Emotional": "S",
+        "Appeal": "S",
+        "Data Driven": "W",
+        "Divisive": "M",
+        "Duplicitous": "W"
+      },
+      "pleases_boosters": [
+        "BO14"
+      ],
+      "displeases_boosters": [
+        "BO30"
+      ],
+      "reply_kind": "Voters",
+      "stage_ids": [
+        "ST19"
+      ],
+      "asked_by": "OP111"
+    },
+    {
+      "id": "S2827",
+      "text": "Is it true you missed the committee vote?",
+      "theme": "Member workload",
+      "grades": {
+        "Earnest": "S",
+        "Emotional": "W",
+        "Appeal": "M",
+        "Data Driven": "S",
+        "Divisive": "M",
+        "Duplicitous": "S"
+      },
+      "pleases_boosters": [
+        "BO17",
+        "BO23"
+      ],
+      "displeases_boosters": [
+        "BO08",
+        "BO26"
+      ],
+      "reply_kind": "Evidence",
+      "stage_ids": [
+        "ST19"
+      ],
+      "asked_by": "OP112"
+    },
+    {
+      "id": "S2828",
+      "text": "Fishing crews say you forgot them after the election. Fair?",
+      "theme": "Fishing livelihoods",
+      "grades": {
+        "Earnest": "M",
+        "Emotional": "S",
+        "Appeal": "S",
+        "Data Driven": "M",
+        "Divisive": "W",
+        "Duplicitous": "M"
+      },
+      "pleases_boosters": [
+        "BO07",
+        "BO30",
+        "BO12"
+      ],
+      "displeases_boosters": [
+        "BO27"
+      ],
+      "reply_kind": "Voters",
+      "stage_ids": [
+        "ST19"
+      ],
+      "asked_by": "OP113"
+    },
+    {
+      "id": "S2829",
+      "text": "A leaked memo names your office. Will you comment?",
+      "theme": "Secrecy",
+      "grades": {
+        "Earnest": "W",
+        "Emotional": "M",
+        "Appeal": "M",
+        "Data Driven": "S",
+        "Divisive": "S",
+        "Duplicitous": "S"
+      },
+      "pleases_boosters": [
+        "BO08"
+      ],
+      "displeases_boosters": [
+        "BO24"
+      ],
+      "reply_kind": "Criticism",
+      "stage_ids": [
+        "ST19"
+      ],
+      "asked_by": "OP114"
+    },
+    {
+      "id": "S2830",
+      "text": "Will you keep backing the coalition after this vote?",
+      "theme": "Loyalty",
+      "grades": {
+        "Earnest": "M",
+        "Emotional": "M",
+        "Appeal": "S",
+        "Data Driven": "M",
+        "Divisive": "S",
+        "Duplicitous": "W"
+      },
+      "pleases_boosters": [
+        "BO01",
+        "BO22"
+      ],
+      "displeases_boosters": [
+        "BO02",
+        "BO11"
+      ],
+      "reply_kind": "Party",
+      "stage_ids": [
+        "ST19"
+      ],
+      "asked_by": "OP115"
+    },
+    {
+      "id": "S2831",
+      "text": "Your rivals call your plan a giveaway to the cities. Respond.",
+      "theme": "City and country fairness",
+      "grades": {
+        "Earnest": "M",
+        "Emotional": "M",
+        "Appeal": "W",
+        "Data Driven": "S",
+        "Divisive": "S",
+        "Duplicitous": "M"
+      },
+      "pleases_boosters": [
+        "BO21",
+        "BO04"
+      ],
+      "displeases_boosters": [
+        "BO27"
+      ],
+      "reply_kind": "Criticism",
+      "stage_ids": [
+        "ST19"
+      ],
+      "asked_by": "OP116"
+    },
+    {
+      "id": "S2832",
+      "text": "Should reporters be allowed into every committee hearing?",
+      "theme": "Open committees",
+      "grades": {
+        "Earnest": "S",
+        "Emotional": "W",
+        "Appeal": "S",
+        "Data Driven": "M",
+        "Divisive": "W",
+        "Duplicitous": "M"
+      },
+      "pleases_boosters": [
+        "BO08",
+        "BO18",
+        "BO26"
+      ],
+      "displeases_boosters": [
+        "BO17"
+      ],
+      "reply_kind": "Principle",
+      "stage_ids": [
+        "ST19"
+      ],
+      "asked_by": "OP117"
+    },
+    {
+      "id": "S2833",
+      "text": "Is your office hiding the cost of the new station?",
+      "theme": "Project overruns",
+      "grades": {
+        "Earnest": "S",
+        "Emotional": "W",
+        "Appeal": "M",
+        "Data Driven": "S",
+        "Divisive": "M",
+        "Duplicitous": "S"
+      },
+      "pleases_boosters": [
+        "BO23",
+        "BO18"
+      ],
+      "displeases_boosters": [
+        "BO05"
+      ],
+      "reply_kind": "Cost",
+      "stage_ids": [
+        "ST19"
+      ],
+      "asked_by": "OP110"
+    },
+    {
+      "id": "S2834",
+      "text": "Some voters call the Ainu seats unfair. Do you agree?",
+      "theme": "Ainu reserved seats",
+      "grades": {
+        "Earnest": "S",
+        "Emotional": "M",
+        "Appeal": "S",
+        "Data Driven": "M",
+        "Divisive": "W",
+        "Duplicitous": "W"
+      },
+      "pleases_boosters": [
+        "BO28",
+        "BO29"
+      ],
+      "displeases_boosters": [
+        "BO22",
+        "BO26"
+      ],
+      "reply_kind": "Principle",
+      "stage_ids": [
+        "ST19"
+      ],
+      "asked_by": "OP111"
+    },
+    {
+      "id": "S2835",
+      "text": "The mayor says your office ignores their calls. True?",
+      "theme": "Constituent service",
+      "grades": {
+        "Earnest": "S",
+        "Emotional": "S",
+        "Appeal": "S",
+        "Data Driven": "W",
+        "Divisive": "M",
+        "Duplicitous": "W"
+      },
+      "pleases_boosters": [
+        "BO18",
+        "BO03"
+      ],
+      "displeases_boosters": [
+        "BO17"
+      ],
+      "reply_kind": "Voters",
+      "stage_ids": [
+        "ST19"
+      ],
+      "asked_by": "OP112"
+    },
+    {
+      "id": "S2836",
+      "text": "Rumor says you are switching parties. Are you?",
+      "theme": "Party stability",
+      "grades": {
+        "Earnest": "M",
+        "Emotional": "W",
+        "Appeal": "M",
+        "Data Driven": "W",
+        "Divisive": "S",
+        "Duplicitous": "S"
+      },
+      "pleases_boosters": [
+        "BO17",
+        "BO31"
+      ],
+      "displeases_boosters": [
+        "BO18"
+      ],
+      "reply_kind": "Party",
+      "stage_ids": [
+        "ST19"
+      ],
+      "asked_by": "OP113"
+    },
+    {
+      "id": "S2837",
+      "text": "Prices keep rising. Is the government out of touch?",
+      "theme": "Cost of living",
+      "grades": {
+        "Earnest": "M",
+        "Emotional": "S",
+        "Appeal": "S",
+        "Data Driven": "M",
+        "Divisive": "S",
+        "Duplicitous": "W"
+      },
+      "pleases_boosters": [
+        "BO18",
+        "BO26",
+        "BO11"
+      ],
+      "displeases_boosters": [
+        "BO17",
+        "BO24"
+      ],
+      "reply_kind": "Impact",
+      "stage_ids": [
+        "ST19"
+      ],
+      "asked_by": "OP114"
+    },
+    {
+      "id": "S2838",
+      "text": "What does the research say about free school meals and attendance?",
+      "theme": "School meals",
+      "grades": {
+        "Earnest": "S",
+        "Emotional": "M",
+        "Appeal": "M",
+        "Data Driven": "S",
+        "Divisive": "W",
+        "Duplicitous": "W"
+      },
+      "pleases_boosters": [
+        "BO12",
+        "BO21"
+      ],
+      "displeases_boosters": [
+        "BO05",
+        "BO25"
+      ],
+      "reply_kind": "Evidence",
+      "stage_ids": [
+        "ST21"
+      ],
+      "asked_by": "OP42"
+    },
+    {
+      "id": "S2839",
+      "text": "What would broadband in every village cost per household?",
+      "theme": "Rural broadband",
+      "grades": {
+        "Earnest": "S",
+        "Emotional": "M",
+        "Appeal": "M",
+        "Data Driven": "S",
+        "Divisive": "W",
+        "Duplicitous": "M"
+      },
+      "pleases_boosters": [
+        "BO30",
+        "BO16"
+      ],
+      "displeases_boosters": [
+        "BO27",
+        "BO24"
+      ],
+      "reply_kind": "Cost",
+      "stage_ids": [
+        "ST21"
+      ],
+      "asked_by": "OP46"
+    },
+    {
+      "id": "S2840",
+      "text": "Do relocation grants keep families in rural towns, or just move them?",
+      "theme": "Relocation grants",
+      "grades": {
+        "Earnest": "S",
+        "Emotional": "M",
+        "Appeal": "S",
+        "Data Driven": "S",
+        "Divisive": "W",
+        "Duplicitous": "M"
+      },
+      "pleases_boosters": [
+        "BO30",
+        "BO10"
+      ],
+      "displeases_boosters": [
+        "BO27",
+        "BO24"
+      ],
+      "reply_kind": "Evidence",
+      "stage_ids": [
+        "ST21"
+      ],
+      "asked_by": "OP59"
+    },
+    {
+      "id": "S2841",
+      "text": "Which works better for care staffing: higher pay or housing?",
+      "theme": "Care staffing",
+      "grades": {
+        "Earnest": "S",
+        "Emotional": "S",
+        "Appeal": "M",
+        "Data Driven": "S",
+        "Divisive": "W",
+        "Duplicitous": "M"
+      },
+      "pleases_boosters": [
+        "BO21",
+        "BO09"
+      ],
+      "displeases_boosters": [
+        "BO05",
+        "BO24"
+      ],
+      "reply_kind": "Alternative",
+      "stage_ids": [
+        "ST21"
+      ],
+      "asked_by": "OP62"
+    },
+    {
+      "id": "S2842",
+      "text": "What did the last fuel subsidy do for fishing crews' incomes?",
+      "theme": "Fuel subsidy",
+      "grades": {
+        "Earnest": "M",
+        "Emotional": "S",
+        "Appeal": "W",
+        "Data Driven": "S",
+        "Divisive": "S",
+        "Duplicitous": "W"
+      },
+      "pleases_boosters": [
+        "BO07",
+        "BO10"
+      ],
+      "displeases_boosters": [
+        "BO27",
+        "BO14"
+      ],
+      "reply_kind": "Impact",
+      "stage_ids": [
+        "ST21"
+      ],
+      "asked_by": "OP71"
+    },
+    {
+      "id": "S2843",
+      "text": "How reliable are catch reports from small boats?",
+      "theme": "Catch reporting",
+      "grades": {
+        "Earnest": "S",
+        "Emotional": "W",
+        "Appeal": "M",
+        "Data Driven": "S",
+        "Divisive": "M",
+        "Duplicitous": "S"
+      },
+      "pleases_boosters": [
+        "BO07",
+        "BO26"
+      ],
+      "displeases_boosters": [
+        "BO24"
+      ],
+      "reply_kind": "Evidence",
+      "stage_ids": [
+        "ST21"
+      ],
+      "asked_by": "OP81"
+    },
+    {
+      "id": "S2844",
+      "text": "What happens to rents when housing is built near stations?",
+      "theme": "Density costs",
+      "grades": {
+        "Earnest": "M",
+        "Emotional": "W",
+        "Appeal": "M",
+        "Data Driven": "S",
+        "Divisive": "S",
+        "Duplicitous": "M"
+      },
+      "pleases_boosters": [
+        "BO27",
+        "BO23"
+      ],
+      "displeases_boosters": [
+        "BO30",
+        "BO10"
+      ],
+      "reply_kind": "Impact",
+      "stage_ids": [
+        "ST21"
+      ],
+      "asked_by": "OP87"
+    },
+    {
+      "id": "S2845",
+      "text": "Does teaching Ainu in schools help the language survive, by the evidence?",
+      "theme": "Language in schools",
+      "grades": {
+        "Earnest": "S",
+        "Emotional": "S",
+        "Appeal": "M",
+        "Data Driven": "M",
+        "Divisive": "W",
+        "Duplicitous": "W"
+      },
+      "pleases_boosters": [
+        "BO29",
+        "BO28",
+        "BO11"
+      ],
+      "displeases_boosters": [
+        "BO15",
+        "BO05"
+      ],
+      "reply_kind": "Evidence",
+      "stage_ids": [
+        "ST21"
+      ],
+      "asked_by": "OP100"
+    },
+    {
+      "id": "S2846",
+      "text": "What does a tourism tax do to visitor numbers in small towns?",
+      "theme": "Tourism Tax",
+      "grades": {
+        "Earnest": "M",
+        "Emotional": "W",
+        "Appeal": "S",
+        "Data Driven": "S",
+        "Divisive": "M",
+        "Duplicitous": "M"
+      },
+      "pleases_boosters": [
+        "BO18",
+        "BO25",
+        "BO13"
+      ],
+      "displeases_boosters": [
+        "BO17",
+        "BO09"
+      ],
+      "reply_kind": "Risk",
+      "stage_ids": [
+        "ST21"
+      ],
+      "asked_by": "OP11"
+    },
+    {
+      "id": "S2847",
+      "text": "How should we measure whether a subsidy worked?",
+      "theme": "Measuring success",
+      "grades": {
+        "Earnest": "S",
+        "Emotional": "W",
+        "Appeal": "M",
+        "Data Driven": "S",
+        "Divisive": "M",
+        "Duplicitous": "W"
+      },
+      "pleases_boosters": [
+        "BO23",
+        "BO16"
+      ],
+      "reply_kind": "Oversight",
+      "stage_ids": [
+        "ST21"
+      ],
+      "asked_by": "OP12"
+    },
+    {
+      "id": "S2848",
+      "text": "Should the consumption tax pay for care of the elderly?",
+      "theme": "Care funding",
+      "grades": {
+        "Earnest": "S",
+        "Emotional": "S",
+        "Appeal": "M",
+        "Data Driven": "M",
+        "Divisive": "W",
+        "Duplicitous": "M"
+      },
+      "pleases_boosters": [
+        "BO21",
+        "BO12"
+      ],
+      "displeases_boosters": [
+        "BO23"
+      ],
+      "reply_kind": "Principle",
+      "stage_ids": [
+        "ST06"
+      ],
+      "asked_by": "OP33"
+    },
+    {
+      "id": "S2849",
+      "text": "Is the coalition delivering for rural Yezo?",
+      "theme": "Rural decline",
+      "grades": {
+        "Earnest": "M",
+        "Emotional": "S",
+        "Appeal": "M",
+        "Data Driven": "W",
+        "Divisive": "S",
+        "Duplicitous": "M"
+      },
+      "pleases_boosters": [
+        "BO30",
+        "BO04"
+      ],
+      "displeases_boosters": [
+        "BO27"
+      ],
+      "reply_kind": "Criticism",
+      "stage_ids": [
+        "ST06"
+      ],
+      "asked_by": "OP47"
+    },
+    {
+      "id": "S2850",
+      "text": "Should Yezo lean closer to Japan or to the United States?",
+      "theme": "Alliance value",
+      "grades": {
+        "Earnest": "S",
+        "Emotional": "W",
+        "Appeal": "S",
+        "Data Driven": "M",
+        "Divisive": "S",
+        "Duplicitous": "W"
+      },
+      "pleases_boosters": [
+        "BO22",
+        "BO15"
+      ],
+      "reply_kind": "Principle",
+      "stage_ids": [
+        "ST06"
+      ],
+      "asked_by": "OP67"
+    },
+    {
+      "id": "S2851",
+      "text": "Can young people afford to stay in Yezo?",
+      "theme": "Generational fairness",
+      "grades": {
+        "Earnest": "M",
+        "Emotional": "S",
+        "Appeal": "S",
+        "Data Driven": "M",
+        "Divisive": "W",
+        "Duplicitous": "M"
+      },
+      "pleases_boosters": [
+        "BO11"
+      ],
+      "displeases_boosters": [
+        "BO15",
+        "BO05"
+      ],
+      "reply_kind": "Voters",
+      "stage_ids": [
+        "ST06"
+      ],
+      "asked_by": "OP78"
+    },
+    {
+      "id": "S2852",
+      "text": "Is the Assembly too slow to pass laws?",
+      "theme": "Pace of lawmaking",
+      "grades": {
+        "Earnest": "S",
+        "Emotional": "W",
+        "Appeal": "M",
+        "Data Driven": "M",
+        "Divisive": "S",
+        "Duplicitous": "S"
+      },
+      "pleases_boosters": [
+        "BO18",
+        "BO05"
+      ],
+      "reply_kind": "Criticism",
+      "stage_ids": [
+        "ST06"
+      ],
+      "asked_by": "OP83"
+    },
+    {
+      "id": "S2853",
+      "text": "Should the Tomari plant restart to bring power prices down?",
+      "theme": "Power Prices",
+      "grades": {
+        "Earnest": "M",
+        "Emotional": "M",
+        "Appeal": "W",
+        "Data Driven": "S",
+        "Divisive": "S",
+        "Duplicitous": "W"
+      },
+      "pleases_boosters": [
+        "BO26",
+        "BO05"
+      ],
+      "displeases_boosters": [
+        "BO24",
+        "BO09"
+      ],
+      "reply_kind": "Risk",
+      "stage_ids": [
+        "ST06"
+      ],
+      "asked_by": "OP91"
+    },
+    {
+      "id": "S2854",
+      "text": "Do politicians listen to Ainu communities?",
+      "theme": "Representation",
+      "grades": {
+        "Earnest": "S",
+        "Emotional": "S",
+        "Appeal": "M",
+        "Data Driven": "W",
+        "Divisive": "M",
+        "Duplicitous": "W"
+      },
+      "pleases_boosters": [
+        "BO03",
+        "BO28",
+        "BO29"
+      ],
+      "displeases_boosters": [
+        "BO15"
+      ],
+      "reply_kind": "Voters",
+      "stage_ids": [
+        "ST06"
+      ],
+      "asked_by": "OP01"
+    },
+    {
+      "id": "S2855",
+      "text": "Who should pay for rebuilding after storms?",
+      "theme": "Reconstruction",
+      "grades": {
+        "Earnest": "S",
+        "Emotional": "M",
+        "Appeal": "S",
+        "Data Driven": "M",
+        "Divisive": "W",
+        "Duplicitous": "S"
+      },
+      "pleases_boosters": [
+        "BO04",
+        "BO30"
+      ],
+      "displeases_boosters": [
+        "BO27"
+      ],
+      "reply_kind": "Cost",
+      "stage_ids": [
+        "ST06"
+      ],
+      "asked_by": "OP27"
+    },
+    {
+      "id": "S2856",
+      "text": "Is tourism helping or hurting small towns?",
+      "theme": "Overtourism",
+      "grades": {
+        "Earnest": "M",
+        "Emotional": "W",
+        "Appeal": "S",
+        "Data Driven": "S",
+        "Divisive": "M",
+        "Duplicitous": "M"
+      },
+      "pleases_boosters": [
+        "BO27",
+        "BO18",
+        "BO20",
+        "BO13"
+      ],
+      "displeases_boosters": [
+        "BO30",
+        "BO17"
+      ],
+      "reply_kind": "Impact",
+      "stage_ids": [
+        "ST06"
+      ],
+      "asked_by": "OP29"
+    },
+    {
+      "id": "S2857",
+      "text": "Should every political donation be published online?",
+      "theme": "Campaign finance",
+      "grades": {
+        "Earnest": "S",
+        "Emotional": "W",
+        "Appeal": "M",
+        "Data Driven": "S",
+        "Divisive": "M",
+        "Duplicitous": "W"
+      },
+      "pleases_boosters": [
+        "BO26",
+        "BO23",
+        "BO08"
+      ],
+      "displeases_boosters": [
+        "BO24",
+        "BO21",
+        "BO31"
+      ],
+      "reply_kind": "Principle",
+      "stage_ids": [
+        "ST06"
+      ],
+      "asked_by": "OP33"
+    },
+    {
+      "id": "S2858",
+      "text": "Viewers say politicians promise much and deliver little. Fair?",
+      "theme": "Trust",
+      "grades": {
+        "Earnest": "S",
+        "Emotional": "M",
+        "Appeal": "S",
+        "Data Driven": "W",
+        "Divisive": "M",
+        "Duplicitous": "S"
+      },
+      "pleases_boosters": [
+        "BO03",
+        "BO28",
+        "BO19"
+      ],
+      "displeases_boosters": [
+        "BO15"
+      ],
+      "reply_kind": "Criticism",
+      "stage_ids": [
+        "ST06"
+      ],
+      "asked_by": "OP47"
+    },
+    {
+      "id": "S2859",
+      "text": "Should rents be capped in the cities?",
+      "theme": "Rent policy",
+      "grades": {
+        "Earnest": "M",
+        "Emotional": "S",
+        "Appeal": "W",
+        "Data Driven": "S",
+        "Divisive": "M",
+        "Duplicitous": "M"
+      },
+      "pleases_boosters": [
+        "BO27",
+        "BO25"
+      ],
+      "displeases_boosters": [
+        "BO30",
+        "BO10"
+      ],
+      "reply_kind": "Alternative",
+      "stage_ids": [
+        "ST06"
+      ],
+      "asked_by": "OP67"
+    },
+    {
+      "id": "S2860",
+      "text": "Should Yezo raise the minimum wage in every region?",
+      "theme": "Raise the minimum wage",
+      "grades": {
+        "Earnest": "S",
+        "Emotional": "M",
+        "Appeal": "M",
+        "Data Driven": "S",
+        "Divisive": "S",
+        "Duplicitous": "W"
+      },
+      "pleases_boosters": [
+        "BO09"
+      ],
+      "displeases_boosters": [
+        "BO05"
+      ],
+      "reply_kind": "Principle",
+      "stage_ids": [
+        "ST271"
+      ],
+      "asked_by": "OP121"
+    },
+    {
+      "id": "S2861",
+      "text": "Who should pay to keep rural bus routes running?",
+      "theme": "Keep rural bus routes running",
+      "grades": {
+        "Earnest": "S",
+        "Emotional": "M",
+        "Appeal": "S",
+        "Data Driven": "M",
+        "Divisive": "W",
+        "Duplicitous": "M"
+      },
+      "pleases_boosters": [
+        "BO30"
+      ],
+      "displeases_boosters": [
+        "BO27"
+      ],
+      "reply_kind": "Cost",
+      "stage_ids": [
+        "ST271"
+      ],
+      "asked_by": "OP122"
+    },
+    {
+      "id": "S2862",
+      "text": "Should fishing quotas be managed by local cooperatives?",
+      "theme": "Hold fishing quotas through local cooperatives",
+      "grades": {
+        "Earnest": "S",
+        "Emotional": "M",
+        "Appeal": "S",
+        "Data Driven": "S",
+        "Divisive": "W",
+        "Duplicitous": "M"
+      },
+      "pleases_boosters": [
+        "BO07"
+      ],
+      "displeases_boosters": [
+        "BO26"
+      ],
+      "reply_kind": "Alternative",
+      "stage_ids": [
+        "ST271"
+      ],
+      "asked_by": "OP123"
+    },
+    {
+      "id": "S2863",
+      "text": "Is the consumption tax fair to small towns?",
+      "theme": "Cost of living",
+      "grades": {
+        "Earnest": "M",
+        "Emotional": "S",
+        "Appeal": "M",
+        "Data Driven": "S",
+        "Divisive": "S",
+        "Duplicitous": "W"
+      },
+      "pleases_boosters": [
+        "BO18",
+        "BO26",
+        "BO11"
+      ],
+      "displeases_boosters": [
+        "BO17",
+        "BO24"
+      ],
+      "reply_kind": "Impact",
+      "stage_ids": [
+        "ST271"
+      ],
+      "asked_by": "OP124"
+    },
+    {
+      "id": "S2864",
+      "text": "Should rice farmers get a guaranteed price?",
+      "theme": "Support the rice price",
+      "grades": {
+        "Earnest": "M",
+        "Emotional": "S",
+        "Appeal": "S",
+        "Data Driven": "M",
+        "Divisive": "W",
+        "Duplicitous": "M"
+      },
+      "pleases_boosters": [
+        "BO10"
+      ],
+      "displeases_boosters": [
+        "BO26"
+      ],
+      "reply_kind": "Principle",
+      "stage_ids": [
+        "ST271"
+      ],
+      "asked_by": "OP125"
+    },
+    {
+      "id": "S2865",
+      "text": "Should towns set their own taxes?",
+      "theme": "Give towns their own tax-setting powers",
+      "grades": {
+        "Earnest": "S",
+        "Emotional": "W",
+        "Appeal": "M",
+        "Data Driven": "S",
+        "Divisive": "M",
+        "Duplicitous": "M"
+      },
+      "pleases_boosters": [
+        "BO04"
+      ],
+      "displeases_boosters": [
+        "BO30"
+      ],
+      "reply_kind": "Principle",
+      "stage_ids": [
+        "ST271"
+      ],
+      "asked_by": "OP118"
+    },
+    {
+      "id": "S2866",
+      "text": "Should business permits go through a single window?",
+      "theme": "Open a single window for business permits",
+      "grades": {
+        "Earnest": "S",
+        "Emotional": "W",
+        "Appeal": "S",
+        "Data Driven": "S",
+        "Divisive": "M",
+        "Duplicitous": "M"
+      },
+      "pleases_boosters": [
+        "BO05"
+      ],
+      "displeases_boosters": [
+        "BO09"
+      ],
+      "reply_kind": "Alternative",
+      "stage_ids": [
+        "ST271"
+      ],
+      "asked_by": "OP119"
+    },
+    {
+      "id": "S2867",
+      "text": "Should public contracts guarantee a living wage?",
+      "theme": "Guarantee a living wage on public contracts",
+      "grades": {
+        "Earnest": "S",
+        "Emotional": "M",
+        "Appeal": "M",
+        "Data Driven": "S",
+        "Divisive": "W",
+        "Duplicitous": "M"
+      },
+      "pleases_boosters": [
+        "BO09"
+      ],
+      "displeases_boosters": [
+        "BO05"
+      ],
+      "reply_kind": "Cost",
+      "stage_ids": [
+        "ST271"
+      ],
+      "asked_by": "OP120"
+    },
+    {
+      "id": "S2868",
+      "text": "Are shrine festivals worth public money?",
+      "theme": "Support shrine festivals",
+      "grades": {
+        "Earnest": "M",
+        "Emotional": "S",
+        "Appeal": "W",
+        "Data Driven": "W",
+        "Divisive": "S",
+        "Duplicitous": "M"
+      },
+      "pleases_boosters": [
+        "BO20"
+      ],
+      "displeases_boosters": [
+        "BO23"
+      ],
+      "reply_kind": "Voters",
+      "stage_ids": [
+        "ST271"
+      ],
+      "asked_by": "OP121"
+    },
+    {
+      "id": "S2869",
+      "text": "Should neighborhood watch groups get public support?",
+      "theme": "Support neighborhood watch groups",
+      "grades": {
+        "Earnest": "M",
+        "Emotional": "M",
+        "Appeal": "S",
+        "Data Driven": "W",
+        "Divisive": "S",
+        "Duplicitous": "M"
+      },
+      "pleases_boosters": [
+        "BO06"
+      ],
+      "displeases_boosters": [
+        "BO23"
+      ],
+      "reply_kind": "Risk",
+      "stage_ids": [
+        "ST271"
+      ],
+      "asked_by": "OP122"
+    },
+    {
+      "id": "S2870",
+      "text": "Should schools teach local traditions?",
+      "theme": "Teach local traditions in schools",
+      "grades": {
+        "Earnest": "S",
+        "Emotional": "S",
+        "Appeal": "M",
+        "Data Driven": "W",
+        "Divisive": "M",
+        "Duplicitous": "W"
+      },
+      "pleases_boosters": [
+        "BO15"
+      ],
+      "displeases_boosters": [
+        "BO11"
+      ],
+      "reply_kind": "Principle",
+      "stage_ids": [
+        "ST271"
+      ],
+      "asked_by": "OP123"
+    },
+    {
+      "id": "S2871",
+      "text": "Should start-ups get visas to settle in Yezo?",
+      "theme": "Offer visas to start-up founders",
+      "grades": {
+        "Earnest": "M",
+        "Emotional": "W",
+        "Appeal": "S",
+        "Data Driven": "S",
+        "Divisive": "M",
+        "Duplicitous": "S"
+      },
+      "pleases_boosters": [
+        "BO16"
+      ],
+      "reply_kind": "Impact",
+      "stage_ids": [
+        "ST271"
+      ],
+      "asked_by": "OP124"
+    },
+    {
+      "id": "S2872",
+      "text": "A caller says the night bus was cut. Who decided that?",
+      "theme": "Rural transport",
+      "grades": {
+        "Earnest": "S",
+        "Emotional": "S",
+        "Appeal": "M",
+        "Data Driven": "M",
+        "Divisive": "S",
+        "Duplicitous": "W"
+      },
+      "pleases_boosters": [
+        "BO30",
+        "BO14",
+        "BO04"
+      ],
+      "displeases_boosters": [
+        "BO27",
+        "BO24"
+      ],
+      "reply_kind": "Oversight",
+      "stage_ids": [
+        "ST272"
+      ],
+      "asked_by": "OP117"
+    },
+    {
+      "id": "S2873",
+      "text": "A listener's rent went up twice this year. What will you do?",
+      "theme": "Cost of living",
+      "grades": {
+        "Earnest": "M",
+        "Emotional": "S",
+        "Appeal": "S",
+        "Data Driven": "M",
+        "Divisive": "S",
+        "Duplicitous": "W"
+      },
+      "pleases_boosters": [
+        "BO18",
+        "BO26",
+        "BO11"
+      ],
+      "displeases_boosters": [
+        "BO17",
+        "BO24"
+      ],
+      "reply_kind": "Voters",
+      "stage_ids": [
+        "ST272"
+      ],
+      "asked_by": "OP110"
+    },
+    {
+      "id": "S2874",
+      "text": "A caller looks after a parent alone. Is there any help?",
+      "theme": "Fund respite care for family caregivers",
+      "grades": {
+        "Earnest": "S",
+        "Emotional": "S",
+        "Appeal": "S",
+        "Data Driven": "W",
+        "Divisive": "M",
+        "Duplicitous": "W"
+      },
+      "pleases_boosters": [
+        "BO21"
+      ],
+      "displeases_boosters": [
+        "BO24"
+      ],
+      "reply_kind": "Impact",
+      "stage_ids": [
+        "ST272"
+      ],
+      "asked_by": "OP111"
+    },
+    {
+      "id": "S2875",
+      "text": "A fisher calls: the harbor wall is cracking. Who fixes it?",
+      "theme": "Fund harbor repairs",
+      "grades": {
+        "Earnest": "S",
+        "Emotional": "M",
+        "Appeal": "M",
+        "Data Driven": "S",
+        "Divisive": "W",
+        "Duplicitous": "S"
+      },
+      "pleases_boosters": [
+        "BO07"
+      ],
+      "displeases_boosters": [
+        "BO23"
+      ],
+      "reply_kind": "Cost",
+      "stage_ids": [
+        "ST272"
+      ],
+      "asked_by": "OP112"
+    },
+    {
+      "id": "S2876",
+      "text": "A shop owner asks why a permit takes three months.",
+      "theme": "Open a single window for business permits",
+      "grades": {
+        "Earnest": "S",
+        "Emotional": "W",
+        "Appeal": "W",
+        "Data Driven": "S",
+        "Divisive": "M",
+        "Duplicitous": "S"
+      },
+      "pleases_boosters": [
+        "BO05"
+      ],
+      "displeases_boosters": [
+        "BO09"
+      ],
+      "reply_kind": "Criticism",
+      "stage_ids": [
+        "ST272"
+      ],
+      "asked_by": "OP113"
+    },
+    {
+      "id": "S2877",
+      "text": "A student calls: the bus to campus costs too much.",
+      "theme": "Give students discounted transit",
+      "grades": {
+        "Earnest": "M",
+        "Emotional": "S",
+        "Appeal": "M",
+        "Data Driven": "M",
+        "Divisive": "W",
+        "Duplicitous": "S"
+      },
+      "pleases_boosters": [
+        "BO11"
+      ],
+      "displeases_boosters": [
+        "BO05"
+      ],
+      "reply_kind": "Voters",
+      "stage_ids": [
+        "ST272"
+      ],
+      "asked_by": "OP114"
+    },
+    {
+      "id": "S2878",
+      "text": "A caller asks why the clinic has no evening hours.",
+      "theme": "Rural clinics",
+      "grades": {
+        "Earnest": "S",
+        "Emotional": "S",
+        "Appeal": "M",
+        "Data Driven": "M",
+        "Divisive": "W",
+        "Duplicitous": "S"
+      },
+      "pleases_boosters": [
+        "BO30",
+        "BO21"
+      ],
+      "displeases_boosters": [
+        "BO27",
+        "BO24"
+      ],
+      "reply_kind": "Oversight",
+      "stage_ids": [
+        "ST272"
+      ],
+      "asked_by": "OP115"
+    },
+    {
+      "id": "S2879",
+      "text": "A listener wants to know who funds your campaign.",
+      "theme": "Political funds",
+      "grades": {
+        "Earnest": "M",
+        "Emotional": "W",
+        "Appeal": "M",
+        "Data Driven": "S",
+        "Divisive": "S",
+        "Duplicitous": "S"
+      },
+      "pleases_boosters": [
+        "BO01",
+        "BO23"
+      ],
+      "displeases_boosters": [
+        "BO02",
+        "BO21"
+      ],
+      "reply_kind": "Evidence",
+      "stage_ids": [
+        "ST272"
+      ],
+      "asked_by": "OP116"
     }
   ]
 }

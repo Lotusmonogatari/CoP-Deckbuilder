@@ -41,7 +41,7 @@ static func speaker() -> String:
 ## when the question has no kind or no reply is written for it.
 static func for_card(card_id: String, stage_id: String, turn: int,
 		applied: Dictionary = {}, bill_id: String = "", lean: String = "",
-		reply_kind: String = "") -> Dictionary:
+		reply_kind: String = "", theme: String = "") -> Dictionary:
 	var suit := str(DataDB.get_card(card_id).get("suit", ""))
 	if not suit.is_empty() and not bill_id.is_empty() and not reply_kind.is_empty():
 		var replies: Array = DataDB.get_reply_player_cue_lines(reply_kind, suit, lean)
@@ -65,7 +65,21 @@ static func for_card(card_id: String, stage_id: String, turn: int,
 			var chosen: Dictionary = about_bill[_index_for(card_id, stage_id, turn) % about_bill.size()]
 			return {"text": str(chosen.get("text", "")), "line_id": str(chosen.get("line_id", ""))}
 	if not suit.is_empty():
-		var by_suit: Array = DataDB.get_player_cue_lines(suit, verb_for(applied), stage_id)
+		var verb := verb_for(applied)
+		var moment_now := _index_for(card_id, stage_id, turn)
+		# M14 (2026-12-01): a reply that fits the question's theme, at the theme lever's chance, comes before the room's own and shared rows.
+		var themed: Array = DataDB.get_theme_player_cue_lines(theme, suit, verb, stage_id)
+		if not themed.is_empty() and use_room_line(absi(hash("%d|theme" % moment_now)), Levers.whole("player_cues_theme_line_chance")):
+			var said: Dictionary = themed[(moment_now / 100) % themed.size()]
+			return {"text": str(said.get("text", "")), "line_id": str(said.get("line_id", ""))}
+		# M13: when the room has its own rows and shared rows for this suit and move, the own rows play at the lever's chance, the shared rest.
+		var split := DataDB.get_player_cue_split(suit, verb, stage_id)
+		if not split.is_empty():
+			var side := "own" if use_room_line(absi(hash("%d|own" % moment_now)), Levers.whole("player_cues_own_room_row_chance")) else "rest"
+			var side_lines: Array = split[side]
+			var said_here: Dictionary = side_lines[(moment_now / 100) % side_lines.size()]
+			return {"text": str(said_here.get("text", "")), "line_id": str(said_here.get("line_id", ""))}
+		var by_suit: Array = DataDB.get_player_cue_lines(suit, verb, stage_id)
 		if not by_suit.is_empty():
 			var picked: Dictionary = by_suit[_index_for(card_id, stage_id, turn) % by_suit.size()]
 			return {"text": str(picked.get("text", "")), "line_id": str(picked.get("line_id", ""))}

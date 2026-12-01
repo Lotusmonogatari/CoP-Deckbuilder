@@ -356,6 +356,9 @@ var _player_cue_lines: Dictionary = {}
 var _bill_player_cues: Dictionary = {}      ## "BI|suit|verb|stance" -> lines
 var _reply_player_cues: Dictionary = {}     ## "Reply Kind|suit|stance" -> lines
 var _room_player_cues: Dictionary = {}      ## "STxx|suit|verb|stance" -> lines (topic rooms only)
+var _theme_player_cues: Dictionary = {}     ## "theme|suit|verb" -> [{lines, stages}] (M14, 2026-12-01)
+var _player_cue_rows: Dictionary = {}       ## "STxx|suit|verb" -> [{lines, rooms}], one per Player Cues row that names the room
+var _player_cue_split: Dictionary = {}      ## "STxx|suit|verb" -> {own, rest}: M13, the rows listing the fewest rooms are the room's own
 var _bill_opponent_cues: Dictionary = {}    ## "BI|opp_id or suit|verb" -> lines
 ## The same keys -> each line's Side (For / Against / Neutral), in line order
 ## (2026-11-04, Cameron; MemberStance.gd).
@@ -1270,6 +1273,24 @@ func get_room_player_cue_lines(stage_id: String, suit: String, verb: String, lea
 	return out
 
 
+## The lines of the theme rows that answer a question of `theme` for this suit and move, in this room (a row with no Stage ID answers
+## everywhere). Empty when none is written.
+func get_theme_player_cue_lines(theme: String, suit: String, verb: String, stage_id: String) -> Array:
+	var out: Array = []
+	if theme.is_empty():
+		return out
+	for entry: Dictionary in _theme_player_cues.get("%s|%s|%s" % [theme, suit, verb], []):
+		var rooms: Array = entry["stages"]
+		if rooms.is_empty() or rooms.has(stage_id):
+			out.append_array(entry["lines"])
+	return out
+
+
+## {own, rest} for this room, suit and move (M13), or {} when the rows that name the room are not split (one row, or all the same size).
+func get_player_cue_split(suit: String, verb: String, stage_id: String) -> Dictionary:
+	return _player_cue_split.get("%s|%s|%s" % [stage_id, suit, verb], {})
+
+
 ## What the player might say in a bill room in reply to a kind of question
 ## (a Stage Questions Reply Kind), from Player Cues rows that name it
 ## (2026-11-01). The lines for the player's lean first; with no lean, or none
@@ -1429,6 +1450,9 @@ func _index_player_cues() -> void:
 	_bill_player_cues.clear()
 	_reply_player_cues.clear()
 	_room_player_cues.clear()
+	_theme_player_cues.clear()
+	_player_cue_rows.clear()
+	_player_cue_split.clear()
 	for row: Variant in player_cues:
 		if not (row is Dictionary):
 			continue
@@ -1449,6 +1473,18 @@ func _index_player_cues() -> void:
 			if not line.is_empty():
 				lines.append({"text": line, "line_id": "%s_%d" % [cue_id, index]})
 		if lines.is_empty():
+			continue
+		# A theme line (M14, 2026-12-01) answers a kind of question by its theme, in any room or in the rooms it lists; a blank Verb means
+		# attack, gain and block. Kept apart from the suit-and-verb lines, like the reply lines below.
+		var themes_raw: Variant = row.get("theme_ids")
+		if themes_raw is Array and not (themes_raw as Array).is_empty():
+			var verbs: Array = [verb] if not verb.is_empty() else ["attack", "gain", "block"]
+			for theme: Variant in themes_raw:
+				for each_verb: Variant in verbs:
+					var tkey := "%s|%s|%s" % [str(theme), suit, str(each_verb)]
+					if not _theme_player_cues.has(tkey):
+						_theme_player_cues[tkey] = []
+					(_theme_player_cues[tkey] as Array).append({"lines": lines, "stages": stages})
 			continue
 		# A reply line (2026-11-01) answers a kind of question in any bill
 		# room, so it is kept apart from the suit-and-verb lines.
@@ -1479,6 +1515,30 @@ func _index_player_cues() -> void:
 				keys.append("%s|%s|%s" % [stage_id, suit, verb])
 		for key in keys:
 			_player_cue_lines[key] = (_player_cue_lines.get(key, []) as Array) + lines
+			if not stages.is_empty():
+				if not _player_cue_rows.has(key):
+					_player_cue_rows[key] = []
+				(_player_cue_rows[key] as Array).append({"lines": lines, "rooms": stages.size()})
+	_split_player_cue_rows()
+
+
+## M13 (2026-12-01, Cameron): when more than one Player Cues row names a room for a suit and move, the rows that list the FEWEST rooms are that
+## room's own rows and the others are the shared rows; the two are kept apart so CardCues can play the own rows at a set chance. Rows that
+## all list the same number of rooms are not split (they pool, as before).
+func _split_player_cue_rows() -> void:
+	for key: Variant in _player_cue_rows.keys():
+		var rows: Array = _player_cue_rows[key]
+		if rows.size() < 2:
+			continue
+		var fewest := 1000000
+		for entry: Dictionary in rows:
+			fewest = mini(fewest, int(entry["rooms"]))
+		var own: Array = []
+		var rest: Array = []
+		for entry: Dictionary in rows:
+			(own if int(entry["rooms"]) == fewest else rest).append_array(entry["lines"])
+		if not own.is_empty() and not rest.is_empty():
+			_player_cue_split[key] = {"own": own, "rest": rest}
 
 
 func _index_stage_questions() -> void:

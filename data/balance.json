@@ -471,5 +471,7 @@
   "colleague_lend_reward_rumor": 2,
   "colleague_lend_reward_scandal": 4,
   "hosted_promises_shown": 8,
+  "player_cues_theme_line_chance": 40,
+  "player_cues_own_room_row_chance": 50,
   "xp_tiers": {}
 }

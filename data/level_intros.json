@@ -1248,5 +1248,990 @@
     "level_id": "LV101",
     "role": "Policy Research Assistant",
     "cue_text": "Students check what you say against how you voted. I printed your record."
+  },
+  {
+    "level_id": "LV01",
+    "role": "Policy Research Assistant",
+    "cue_text": "Bring a notebook. Constituents give the best research for free."
+  },
+  {
+    "level_id": "LV01",
+    "role": "Media Spokesperson",
+    "cue_text": "Smile, listen, and let neighbors finish their sentences."
+  },
+  {
+    "level_id": "LV01",
+    "role": "District Representative",
+    "cue_text": "Our district office will hear how this goes, street by street."
+  },
+  {
+    "level_id": "LV02",
+    "role": "Policy Research Assistant",
+    "cue_text": "Every brief has a funder. Read that page first."
+  },
+  {
+    "level_id": "LV02",
+    "role": "Media Spokesperson",
+    "cue_text": "Reporters will wait by the exit. Have one calm sentence ready."
+  },
+  {
+    "level_id": "LV02",
+    "role": "District Representative",
+    "cue_text": "Voters back home will ask who you met. Be able to say why."
+  },
+  {
+    "level_id": "LV03",
+    "role": "Policy Research Assistant",
+    "cue_text": "A study session runs on evidence. Bring questions, not answers."
+  },
+  {
+    "level_id": "LV03",
+    "role": "Media Spokesperson",
+    "cue_text": "Nobody films a study session. Learn freely."
+  },
+  {
+    "level_id": "LV03",
+    "role": "District Representative",
+    "cue_text": "Neighbors will want to know what you learned. Keep it plain."
+  },
+  {
+    "level_id": "LV04",
+    "role": "Policy Research Assistant",
+    "cue_text": "Read the assessment before the summary. The summary leaves things out."
+  },
+  {
+    "level_id": "LV04",
+    "role": "Media Spokesperson",
+    "cue_text": "Say one clear sentence about water. Reporters will quote it."
+  },
+  {
+    "level_id": "LV04",
+    "role": "District Representative",
+    "cue_text": "Hunters, farmers and hikers back home all care about this."
+  },
+  {
+    "level_id": "LV05",
+    "role": "Policy Research Assistant",
+    "cue_text": "Keep a card of three sourced figures in your pocket."
+  },
+  {
+    "level_id": "LV05",
+    "role": "Media Spokesperson",
+    "cue_text": "Look at the camera, not the host."
+  },
+  {
+    "level_id": "LV05",
+    "role": "District Representative",
+    "cue_text": "Back home they will judge your tone more than your words."
+  },
+  {
+    "level_id": "LV06",
+    "role": "Policy Research Assistant",
+    "cue_text": "Know the rice price and the fuel price by heart."
+  },
+  {
+    "level_id": "LV06",
+    "role": "Media Spokesperson",
+    "cue_text": "Farm reporters want specifics. Bring a harvest story."
+  },
+  {
+    "level_id": "LV06",
+    "role": "District Representative",
+    "cue_text": "Our farmers will ask what the party did for them."
+  },
+  {
+    "level_id": "LV07",
+    "role": "Policy Research Assistant",
+    "cue_text": "Ask who pays for maintenance. Nobody else will."
+  },
+  {
+    "level_id": "LV07",
+    "role": "Media Spokesperson",
+    "cue_text": "Ribbon cuttings make good pictures. Broken promises make bad headlines."
+  },
+  {
+    "level_id": "LV07",
+    "role": "District Representative",
+    "cue_text": "The district wants its potholes fixed before any new road."
+  },
+  {
+    "level_id": "LV08",
+    "role": "Policy Research Assistant",
+    "cue_text": "Know the bill's weakest clause before the other side finds it."
+  },
+  {
+    "level_id": "LV08",
+    "role": "Media Spokesperson",
+    "cue_text": "Reporters wait between debates. Keep one sentence ready."
+  },
+  {
+    "level_id": "LV08",
+    "role": "District Representative",
+    "cue_text": "Back home, they watch how you vote, not how you speak."
+  },
+  {
+    "level_id": "LV09",
+    "role": "Policy Research Assistant",
+    "cue_text": "Each committee has its own file. Read the summary on the way in."
+  },
+  {
+    "level_id": "LV09",
+    "role": "Media Spokesperson",
+    "cue_text": "Nobody films committee seats. Use that to listen."
+  },
+  {
+    "level_id": "LV09",
+    "role": "District Representative",
+    "cue_text": "Constituents rarely see committee work, but staff remember it."
+  },
+  {
+    "level_id": "LV10",
+    "role": "Policy Research Assistant",
+    "cue_text": "Know the vacancy rate on the main street."
+  },
+  {
+    "level_id": "LV10",
+    "role": "Media Spokesperson",
+    "cue_text": "A shopkeeper's story beats a statistic on camera."
+  },
+  {
+    "level_id": "LV10",
+    "role": "District Representative",
+    "cue_text": "The market association wants to see you in person."
+  },
+  {
+    "level_id": "LV11",
+    "role": "Policy Research Assistant",
+    "cue_text": "Bring the tuition figures. Students know them by heart."
+  },
+  {
+    "level_id": "LV11",
+    "role": "Media Spokesperson",
+    "cue_text": "Student reporters are sharp. Answer honestly."
+  },
+  {
+    "level_id": "LV11",
+    "role": "District Representative",
+    "cue_text": "Parents back home will hear what you told their kids."
+  },
+  {
+    "level_id": "LV12",
+    "role": "Policy Research Assistant",
+    "cue_text": "Know the childcare waiting list for each ward."
+  },
+  {
+    "level_id": "LV12",
+    "role": "Media Spokesperson",
+    "cue_text": "Families share stories faster than reporters do."
+  },
+  {
+    "level_id": "LV12",
+    "role": "District Representative",
+    "cue_text": "Bring the family association a clear promise."
+  },
+  {
+    "level_id": "LV13",
+    "role": "Policy Research Assistant",
+    "cue_text": "Know the apprenticeship numbers before you meet the guild."
+  },
+  {
+    "level_id": "LV13",
+    "role": "Media Spokesperson",
+    "cue_text": "A finished piece in your hands says more than a speech."
+  },
+  {
+    "level_id": "LV13",
+    "role": "District Representative",
+    "cue_text": "The artisans' guild wants to see a bill, not a photo."
+  },
+  {
+    "level_id": "LV14",
+    "role": "Policy Research Assistant",
+    "cue_text": "Bring the timetable and the ridership by hour."
+  },
+  {
+    "level_id": "LV14",
+    "role": "Media Spokesperson",
+    "cue_text": "Ride the train in. Reporters notice."
+  },
+  {
+    "level_id": "LV14",
+    "role": "District Representative",
+    "cue_text": "Commuters back home want one route fixed first."
+  },
+  {
+    "level_id": "LV15",
+    "role": "Policy Research Assistant",
+    "cue_text": "Learn the faction's history before quoting its founders."
+  },
+  {
+    "level_id": "LV15",
+    "role": "Media Spokesperson",
+    "cue_text": "Speak slowly and plainly. Traditionalists distrust slogans."
+  },
+  {
+    "level_id": "LV15",
+    "role": "District Representative",
+    "cue_text": "Our older supporters want the party's roots honored."
+  },
+  {
+    "level_id": "LV16",
+    "role": "Policy Research Assistant",
+    "cue_text": "Bring the reform plan's costs, not just its goals."
+  },
+  {
+    "level_id": "LV16",
+    "role": "Media Spokesperson",
+    "cue_text": "Reform makes headlines. Make sure it makes sense."
+  },
+  {
+    "level_id": "LV16",
+    "role": "District Representative",
+    "cue_text": "Younger voters back home are watching this caucus."
+  },
+  {
+    "level_id": "LV17",
+    "role": "Policy Research Assistant",
+    "cue_text": "Know what young voters rank first."
+  },
+  {
+    "level_id": "LV17",
+    "role": "Media Spokesperson",
+    "cue_text": "Speak like yourself. Young voters can tell."
+  },
+  {
+    "level_id": "LV17",
+    "role": "District Representative",
+    "cue_text": "Students and young parents back home are watching this."
+  },
+  {
+    "level_id": "LV18",
+    "role": "Policy Research Assistant",
+    "cue_text": "Map the shops within walking distance of each station."
+  },
+  {
+    "level_id": "LV18",
+    "role": "Media Spokesperson",
+    "cue_text": "One photo with a shopkeeper and a commuter tells the story."
+  },
+  {
+    "level_id": "LV18",
+    "role": "District Representative",
+    "cue_text": "The merchants and the riders' group both want a meeting."
+  },
+  {
+    "level_id": "LV19",
+    "role": "Policy Research Assistant",
+    "cue_text": "Know where the factions agree before noting where they differ."
+  },
+  {
+    "level_id": "LV19",
+    "role": "Media Spokesperson",
+    "cue_text": "Do not take sides on camera."
+  },
+  {
+    "level_id": "LV19",
+    "role": "District Representative",
+    "cue_text": "Older and younger supporters back home both expect a call."
+  },
+  {
+    "level_id": "LV20",
+    "role": "Policy Research Assistant",
+    "cue_text": "Bring youth unemployment by region."
+  },
+  {
+    "level_id": "LV20",
+    "role": "Media Spokesperson",
+    "cue_text": "Union halls and campuses need different speeches."
+  },
+  {
+    "level_id": "LV20",
+    "role": "District Representative",
+    "cue_text": "The local labor council wants you there in person."
+  },
+  {
+    "level_id": "LV21",
+    "role": "Policy Research Assistant",
+    "cue_text": "Know which services each neighborhood lacks."
+  },
+  {
+    "level_id": "LV21",
+    "role": "Media Spokesperson",
+    "cue_text": "Let families speak first. Then speak briefly."
+  },
+  {
+    "level_id": "LV21",
+    "role": "District Representative",
+    "cue_text": "The neighborhood association signs only what it understands."
+  },
+  {
+    "level_id": "LV22",
+    "role": "Policy Research Assistant",
+    "cue_text": "Know which licenses cost owners the most time."
+  },
+  {
+    "level_id": "LV22",
+    "role": "Media Spokesperson",
+    "cue_text": "Storefront interviews beat podium speeches."
+  },
+  {
+    "level_id": "LV22",
+    "role": "District Representative",
+    "cue_text": "The chamber of commerce wants a seat at every meeting."
+  },
+  {
+    "level_id": "LV23",
+    "role": "Policy Research Assistant",
+    "cue_text": "Know the construction schedule and its weakest phase."
+  },
+  {
+    "level_id": "LV23",
+    "role": "Media Spokesperson",
+    "cue_text": "Show the map. People understand maps."
+  },
+  {
+    "level_id": "LV23",
+    "role": "District Representative",
+    "cue_text": "Neighborhoods near the construction want to hear from you first."
+  },
+  {
+    "level_id": "LV24",
+    "role": "Policy Research Assistant",
+    "cue_text": "Know the precedents better than the reformers do."
+  },
+  {
+    "level_id": "LV24",
+    "role": "Media Spokesperson",
+    "cue_text": "Calm, measured answers suit this cause."
+  },
+  {
+    "level_id": "LV24",
+    "role": "District Representative",
+    "cue_text": "Our longtime supporters want reassurance."
+  },
+  {
+    "level_id": "LV25",
+    "role": "Policy Research Assistant",
+    "cue_text": "Bring the reform's costs and schedule."
+  },
+  {
+    "level_id": "LV25",
+    "role": "Media Spokesperson",
+    "cue_text": "Match the mood, but keep the message precise."
+  },
+  {
+    "level_id": "LV25",
+    "role": "District Representative",
+    "cue_text": "Reform voters back home expect results quickly."
+  },
+  {
+    "level_id": "LV83",
+    "role": "Policy Research Assistant",
+    "cue_text": "Know the three issues that filled the office inbox."
+  },
+  {
+    "level_id": "LV83",
+    "role": "Media Spokesperson",
+    "cue_text": "No cameras inside. Listen more than you speak."
+  },
+  {
+    "level_id": "LV83",
+    "role": "District Representative",
+    "cue_text": "The organizers want a follow-up date before you leave."
+  },
+  {
+    "level_id": "LV84",
+    "role": "Policy Research Assistant",
+    "cue_text": "Bring your attendance and your votes. They will."
+  },
+  {
+    "level_id": "LV84",
+    "role": "Media Spokesperson",
+    "cue_text": "Nothing said in there should reach the press."
+  },
+  {
+    "level_id": "LV84",
+    "role": "District Representative",
+    "cue_text": "Back home, they will ask what the party wanted."
+  },
+  {
+    "level_id": "LV85",
+    "role": "Policy Research Assistant",
+    "cue_text": "Find out who funds the group before you sit down."
+  },
+  {
+    "level_id": "LV85",
+    "role": "Media Spokesperson",
+    "cue_text": "Assume anything said can become a headline."
+  },
+  {
+    "level_id": "LV85",
+    "role": "District Representative",
+    "cue_text": "Our district would want to know about this meeting."
+  },
+  {
+    "level_id": "LV86",
+    "role": "Policy Research Assistant",
+    "cue_text": "Keep a list of every promise made at the desk."
+  },
+  {
+    "level_id": "LV86",
+    "role": "Media Spokesperson",
+    "cue_text": "Office hours make quiet good news. Note the stories."
+  },
+  {
+    "level_id": "LV86",
+    "role": "District Representative",
+    "cue_text": "Some visitors waited weeks for this slot."
+  },
+  {
+    "level_id": "LV87",
+    "role": "Policy Research Assistant",
+    "cue_text": "Know who organized it and how long it has run."
+  },
+  {
+    "level_id": "LV87",
+    "role": "Media Spokesperson",
+    "cue_text": "A photo at the stalls beats a speech."
+  },
+  {
+    "level_id": "LV87",
+    "role": "District Representative",
+    "cue_text": "The festival committee will notice who stays late."
+  },
+  {
+    "level_id": "LV88",
+    "role": "Policy Research Assistant",
+    "cue_text": "Have one fact ready, and only one."
+  },
+  {
+    "level_id": "LV88",
+    "role": "Media Spokesperson",
+    "cue_text": "Three sentences, then walk."
+  },
+  {
+    "level_id": "LV88",
+    "role": "District Representative",
+    "cue_text": "The district will see the clip, not the context."
+  },
+  {
+    "level_id": "LV89",
+    "role": "Policy Research Assistant",
+    "cue_text": "Know which road, which clinic and which price."
+  },
+  {
+    "level_id": "LV89",
+    "role": "Media Spokesperson",
+    "cue_text": "Local reporters care about names, not numbers."
+  },
+  {
+    "level_id": "LV89",
+    "role": "District Representative",
+    "cue_text": "The ward leaders want a straight answer on the roads."
+  },
+  {
+    "level_id": "LV90",
+    "role": "Policy Research Assistant",
+    "cue_text": "I flagged the pages that matter. Start there."
+  },
+  {
+    "level_id": "LV90",
+    "role": "Media Spokesperson",
+    "cue_text": "Nobody quotes a study session. Ask the basic questions."
+  },
+  {
+    "level_id": "LV90",
+    "role": "District Representative",
+    "cue_text": "Constituents will test you on this later."
+  },
+  {
+    "level_id": "LV91",
+    "role": "Policy Research Assistant",
+    "cue_text": "Keep three facts on a card. Late nights blur memory."
+  },
+  {
+    "level_id": "LV91",
+    "role": "Media Spokesperson",
+    "cue_text": "The host saves the hard question for the end."
+  },
+  {
+    "level_id": "LV91",
+    "role": "District Representative",
+    "cue_text": "Night-shift workers watch this program."
+  },
+  {
+    "level_id": "LV92",
+    "role": "Policy Research Assistant",
+    "cue_text": "Know this year's harvest numbers before you arrive."
+  },
+  {
+    "level_id": "LV92",
+    "role": "Media Spokesperson",
+    "cue_text": "A photo with the growers beats one with officials."
+  },
+  {
+    "level_id": "LV92",
+    "role": "District Representative",
+    "cue_text": "The farming towns remember who came."
+  },
+  {
+    "level_id": "LV93",
+    "role": "Policy Research Assistant",
+    "cue_text": "Know the festival's history and its sponsors."
+  },
+  {
+    "level_id": "LV93",
+    "role": "Media Spokesperson",
+    "cue_text": "Dress warmly. Shivering looks bad on camera."
+  },
+  {
+    "level_id": "LV93",
+    "role": "District Representative",
+    "cue_text": "Families come out in the cold. Greet them first."
+  },
+  {
+    "level_id": "LV94",
+    "role": "Policy Research Assistant",
+    "cue_text": "Note every complaint. They become casework."
+  },
+  {
+    "level_id": "LV94",
+    "role": "Media Spokesperson",
+    "cue_text": "No staged photos. Just walk."
+  },
+  {
+    "level_id": "LV94",
+    "role": "District Representative",
+    "cue_text": "The shopkeepers on the main street want a visit."
+  },
+  {
+    "level_id": "LV95",
+    "role": "Policy Research Assistant",
+    "cue_text": "Know the clinic's hours and its staffing."
+  },
+  {
+    "level_id": "LV95",
+    "role": "Media Spokesperson",
+    "cue_text": "Patients deserve privacy. No cameras near them."
+  },
+  {
+    "level_id": "LV95",
+    "role": "District Representative",
+    "cue_text": "The clinic staff asked for this visit."
+  },
+  {
+    "level_id": "LV96",
+    "role": "Policy Research Assistant",
+    "cue_text": "Know the school's size and its needs."
+  },
+  {
+    "level_id": "LV96",
+    "role": "Media Spokesperson",
+    "cue_text": "Speak simply. Teachers will judge every word."
+  },
+  {
+    "level_id": "LV96",
+    "role": "District Representative",
+    "cue_text": "Parents will hear about this at dinner."
+  },
+  {
+    "level_id": "LV97",
+    "role": "Policy Research Assistant",
+    "cue_text": "Know the price of rice and vegetables this week."
+  },
+  {
+    "level_id": "LV97",
+    "role": "Media Spokesperson",
+    "cue_text": "Buy something. People notice."
+  },
+  {
+    "level_id": "LV97",
+    "role": "District Representative",
+    "cue_text": "The market association set up the stall for you."
+  },
+  {
+    "level_id": "LV98",
+    "role": "Policy Research Assistant",
+    "cue_text": "Write your three points large. Radio rooms are dim."
+  },
+  {
+    "level_id": "LV98",
+    "role": "District Representative",
+    "cue_text": "Older listeners in the towns rely on this station."
+  },
+  {
+    "level_id": "LV99",
+    "role": "Policy Research Assistant",
+    "cue_text": "Keep the district's main figures in front of you."
+  },
+  {
+    "level_id": "LV99",
+    "role": "District Representative",
+    "cue_text": "Constituents may call. Recognize their names."
+  },
+  {
+    "level_id": "LV100",
+    "role": "Policy Research Assistant",
+    "cue_text": "Bring the catch figures and the fuel costs."
+  },
+  {
+    "level_id": "LV100",
+    "role": "Media Spokesperson",
+    "cue_text": "Local radio will be waiting outside the hall."
+  },
+  {
+    "level_id": "LV101",
+    "role": "Media Spokesperson",
+    "cue_text": "Student media will post every answer."
+  },
+  {
+    "level_id": "LV101",
+    "role": "District Representative",
+    "cue_text": "Graduates from the district may be in the audience."
+  },
+  {
+    "level_id": "LV102",
+    "role": "Policy Research Assistant",
+    "cue_text": "Bring a page of notes for each ward."
+  },
+  {
+    "level_id": "LV102",
+    "role": "Media Spokesperson",
+    "cue_text": "Let the ward leaders speak first."
+  },
+  {
+    "level_id": "LV102",
+    "role": "District Representative",
+    "cue_text": "Follow-up office hours are booked for afterward."
+  },
+  {
+    "level_id": "LV103",
+    "role": "Policy Research Assistant",
+    "cue_text": "Know each stop's main issue before arriving."
+  },
+  {
+    "level_id": "LV103",
+    "role": "Media Spokesperson",
+    "cue_text": "Every stop is a photo. Look glad to be there."
+  },
+  {
+    "level_id": "LV103",
+    "role": "District Representative",
+    "cue_text": "The reception at the end will be full of local leaders."
+  },
+  {
+    "level_id": "LV104",
+    "role": "Policy Research Assistant",
+    "cue_text": "Know which towns host and which ones feel left out."
+  },
+  {
+    "level_id": "LV104",
+    "role": "Media Spokesperson",
+    "cue_text": "Regional press will cover this. Keep it light."
+  },
+  {
+    "level_id": "LV104",
+    "role": "District Representative",
+    "cue_text": "Voters from neighboring districts will be watching too."
+  },
+  {
+    "level_id": "LV105",
+    "role": "Policy Research Assistant",
+    "cue_text": "Know the festival's order of events by heart."
+  },
+  {
+    "level_id": "LV105",
+    "role": "Media Spokesperson",
+    "cue_text": "Every major outlet will be there. Measure every word."
+  },
+  {
+    "level_id": "LV105",
+    "role": "District Representative",
+    "cue_text": "The festival committee seated you near the front. Be gracious."
+  },
+  {
+    "level_id": "LV106",
+    "role": "Policy Research Assistant",
+    "cue_text": "Track every case. Nothing should be lost."
+  },
+  {
+    "level_id": "LV106",
+    "role": "Media Spokesperson",
+    "cue_text": "This is a good-news day. Collect the stories."
+  },
+  {
+    "level_id": "LV106",
+    "role": "District Representative",
+    "cue_text": "Some visitors came from the far end of the district."
+  },
+  {
+    "level_id": "LV107",
+    "role": "Policy Research Assistant",
+    "cue_text": "Have the office's results ready to share."
+  },
+  {
+    "level_id": "LV107",
+    "role": "Media Spokesperson",
+    "cue_text": "Let visitors wander freely. Openness is the message."
+  },
+  {
+    "level_id": "LV107",
+    "role": "District Representative",
+    "cue_text": "The town leaders expect a word before they leave."
+  },
+  {
+    "level_id": "LV108",
+    "role": "Policy Research Assistant",
+    "cue_text": "Know the waiting times for local care."
+  },
+  {
+    "level_id": "LV108",
+    "role": "Media Spokesperson",
+    "cue_text": "Health stories are personal. Ask before photographing anyone."
+  },
+  {
+    "level_id": "LV108",
+    "role": "District Representative",
+    "cue_text": "Families who rely on the clinic will be there."
+  },
+  {
+    "level_id": "LV109",
+    "role": "Policy Research Assistant",
+    "cue_text": "Bring the regional staffing numbers."
+  },
+  {
+    "level_id": "LV109",
+    "role": "Media Spokesperson",
+    "cue_text": "Let the patients' stories lead the coverage."
+  },
+  {
+    "level_id": "LV109",
+    "role": "District Representative",
+    "cue_text": "Hospital staff want to know you heard them."
+  },
+  {
+    "level_id": "LV110",
+    "role": "Policy Research Assistant",
+    "cue_text": "Know class sizes and staffing for local schools."
+  },
+  {
+    "level_id": "LV110",
+    "role": "Media Spokesperson",
+    "cue_text": "Teachers will quote you to their colleagues."
+  },
+  {
+    "level_id": "LV110",
+    "role": "District Representative",
+    "cue_text": "Parents' associations organized this forum."
+  },
+  {
+    "level_id": "LV111",
+    "role": "Policy Research Assistant",
+    "cue_text": "Know the school's history and one graduate's story."
+  },
+  {
+    "level_id": "LV111",
+    "role": "Media Spokesperson",
+    "cue_text": "Keep it brief. Families want photos."
+  },
+  {
+    "level_id": "LV111",
+    "role": "District Representative",
+    "cue_text": "Graduates' families are local voters, every one."
+  },
+  {
+    "level_id": "LV112",
+    "role": "Policy Research Assistant",
+    "cue_text": "Know the region's main exports and bottlenecks."
+  },
+  {
+    "level_id": "LV112",
+    "role": "Media Spokesperson",
+    "cue_text": "Visit the small stalls, not just the big ones."
+  },
+  {
+    "level_id": "LV112",
+    "role": "District Representative",
+    "cue_text": "Local makers want to see their member here."
+  },
+  {
+    "level_id": "LV113",
+    "role": "Policy Research Assistant",
+    "cue_text": "Know the tariffs and the main markets."
+  },
+  {
+    "level_id": "LV113",
+    "role": "Media Spokesperson",
+    "cue_text": "Foreign press may attend. Be gracious."
+  },
+  {
+    "level_id": "LV113",
+    "role": "District Representative",
+    "cue_text": "Our growers and makers hope you will introduce them."
+  },
+  {
+    "level_id": "LV114",
+    "role": "Policy Research Assistant",
+    "cue_text": "Prepare for questions about every past statement."
+  },
+  {
+    "level_id": "LV114",
+    "role": "Media Spokesperson",
+    "cue_text": "Nothing said in there leaves the room. Speak freely, but carefully."
+  },
+  {
+    "level_id": "LV114",
+    "role": "District Representative",
+    "cue_text": "The local branch is hoping you make the list."
+  },
+  {
+    "level_id": "LV115",
+    "role": "Policy Research Assistant",
+    "cue_text": "Bring the ridership by station and the operating loss."
+  },
+  {
+    "level_id": "LV115",
+    "role": "Media Spokesperson",
+    "cue_text": "Ride the train with reporters. Let them see who depends on it."
+  },
+  {
+    "level_id": "LV115",
+    "role": "District Representative",
+    "cue_text": "The towns along the line want a deal they can afford."
+  },
+  {
+    "level_id": "LV116",
+    "role": "Policy Research Assistant",
+    "cue_text": "Know why the ferry stopped and who would fund it."
+  },
+  {
+    "level_id": "LV116",
+    "role": "Media Spokesperson",
+    "cue_text": "Foreign press will ask about Russia. Stay on the ferry."
+  },
+  {
+    "level_id": "LV116",
+    "role": "District Representative",
+    "cue_text": "The harbor town wants the route back, and the jobs with it."
+  },
+  {
+    "level_id": "LV117",
+    "role": "Policy Research Assistant",
+    "cue_text": "Know the storage depth, the monitoring plan and who pays for a leak."
+  },
+  {
+    "level_id": "LV117",
+    "role": "Media Spokesperson",
+    "cue_text": "Fishers will speak first. Let them."
+  },
+  {
+    "level_id": "LV117",
+    "role": "District Representative",
+    "cue_text": "The clam cooperative wants a written guarantee."
+  },
+  {
+    "level_id": "LV118",
+    "role": "Policy Research Assistant",
+    "cue_text": "Know the bird sanctuary boundaries and the resort plan."
+  },
+  {
+    "level_id": "LV118",
+    "role": "Media Spokesperson",
+    "cue_text": "Expect protesters and boosters at the same door."
+  },
+  {
+    "level_id": "LV118",
+    "role": "District Representative",
+    "cue_text": "Tomakomai's council wants the site. Some residents do not."
+  },
+  {
+    "level_id": "LV119",
+    "role": "Policy Research Assistant",
+    "cue_text": "Know the turbine sites and the salmon run timing."
+  },
+  {
+    "level_id": "LV119",
+    "role": "Media Spokesperson",
+    "cue_text": "The port and the netters both want airtime."
+  },
+  {
+    "level_id": "LV119",
+    "role": "District Representative",
+    "cue_text": "The netters want a meeting before any vote."
+  },
+  {
+    "level_id": "LV120",
+    "role": "Policy Research Assistant",
+    "cue_text": "Know the schedule slip and the Capitol's share of the cost."
+  },
+  {
+    "level_id": "LV120",
+    "role": "Media Spokesperson",
+    "cue_text": "Teine residents have stories about the noise. Listen."
+  },
+  {
+    "level_id": "LV120",
+    "role": "District Representative",
+    "cue_text": "Teine wants a real benefit, not just compensation."
+  },
+  {
+    "level_id": "LV121",
+    "role": "Policy Research Assistant",
+    "cue_text": "Know the plant's delays and the monitoring data."
+  },
+  {
+    "level_id": "LV121",
+    "role": "Media Spokesperson",
+    "cue_text": "Nuclear stories draw national press. Be precise."
+  },
+  {
+    "level_id": "LV121",
+    "role": "District Representative",
+    "cue_text": "The village and the fishers both expect a hearing."
+  },
+  {
+    "level_id": "LV122",
+    "role": "Policy Research Assistant",
+    "cue_text": "Know the quota split between pole-and-line and nets."
+  },
+  {
+    "level_id": "LV122",
+    "role": "Media Spokesperson",
+    "cue_text": "Ōma's tuna is famous. Use that, carefully."
+  },
+  {
+    "level_id": "LV122",
+    "role": "District Representative",
+    "cue_text": "Ōma's crews want their share written down."
+  },
+  {
+    "level_id": "LV123",
+    "role": "Policy Research Assistant",
+    "cue_text": "Keep the headline figure ready. Morning shows move fast."
+  },
+  {
+    "level_id": "LV123",
+    "role": "Media Spokesperson",
+    "cue_text": "Smile, but do not joke about serious news."
+  },
+  {
+    "level_id": "LV123",
+    "role": "District Representative",
+    "cue_text": "Commuters watch this on their phones."
+  },
+  {
+    "level_id": "LV124",
+    "role": "Policy Research Assistant",
+    "cue_text": "Prepare for the question you hope they do not ask."
+  },
+  {
+    "level_id": "LV124",
+    "role": "Media Spokesperson",
+    "cue_text": "This audience is the biggest you will have. Keep it simple."
+  },
+  {
+    "level_id": "LV124",
+    "role": "District Representative",
+    "cue_text": "Everyone back home is watching."
   }
 ]

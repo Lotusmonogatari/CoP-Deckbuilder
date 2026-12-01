@@ -2771,3 +2771,37 @@ Two content drafts (Claude's drafts from 2026-11-30, for Cameron to rewrite) wer
 Decisions (Cameron): opponent-scoped and stage-scoped lines may run to **twelve words** (INFORMATION_STANDARDS and CONTENT_GUIDE 7.1 say so); CONTENT_GUIDE 7.1's party voices are replaced by the lore leanings (a member's own sheet wins); the old noun-swapped personal rows for OP10, OP83 and OP91 stay. **Press Questions:** its writing checks (strong totals and the fit key) moved from rows 25 to 30 to columns M to S, counting down to row 1000, so new questions are always added at the end of the data. One line was changed on import: OC3943 now says "Minister of Ethics and Prosecution", the canon name `test_canon_names` requires.
 
 Not built, for the programmer (from the Pilot A README): **M11** (character- and bill-specific lines are weighted over general lines, but every tier can appear) and **M12** (opponents sometimes speak a room's own lines). The room lines are already heard today when the existing general-pool chance (Balance `Opponent Cues: General Pool Chance`, 25%) comes up. A bot trial of ST02 and ST04 on the new data wins 7 of 10 and 10 of 10 with the starter kit and 9 and 10 of 10 with a full kit, with no errors.
+
+## M13 and M14: a room's own player lines, and lines for a question's theme (2026-12-01, Cameron; branch `claude/focused-rubin-dz896z`)
+
+From the content chat's two open questions. **M13:** when more than one Player Cues row names a room for a suit and move, the rows that list the fewest rooms are the room's own and play at **Player Cues: Own Room Row Chance** (Balance, 50%); the rest play otherwise. Before, a committee's one own row pooled evenly with the three shared rows that list all 85 committee rooms, so its lines played about a quarter of the time. **M14:** Player Cues gets an optional **Theme** column (semicolon list like Stage ID; Suit required, Verb optional with blank = attack, gain and block, Stage ID optional; no Bill ID, Reply Kind or Stance). The order is: bill rows, then theme rows at **Player Cues: Theme Line Chance** (40%), then the room's own rows, then the shared rows. `DataDB.get_player_cue_split`, `get_theme_player_cue_lines`; `CardCues.for_card` takes the question's theme (the battle screen passes it); the exporter checks the themes exist. `tests/test_player_cue_own_and_theme.gd` (7). Writers may now fill the new Theme column.
+
+## Content Batches B to L imported (2026-12-01, Cameron's "incorporate the attached content batches"; branch `claude/focused-rubin-dz896z`)
+
+The content file `CoP_Content_Batches.xlsx` (Claude's drafts, 2026-11-30 and 12-01, for Cameron to rewrite) was pasted into the workbook as new rows at the end of each tab; the only edit to older rows is the one in the file's `_Edits` tab.
+
+| Tab | Rows added |
+|---|---|
+| Opponent Cues | OC3994 to OC4479 (486) |
+| Player Cues | PL3751 to PL4218 (468): room rows, plus the first **Theme** rows (M14) in batches E to G |
+| Stage Questions | S2814 to S2879 (66) |
+| Visitor Questions | VQ582 to VQ1082 (501): every visitor now has at least five questions; Correct Choice is blank on all of them (the game never used it to judge) |
+| Transition Cast / Dialogue | TC248 to TC305 (58) / TD2617 to TD2844 (228) |
+| Level Intro Thoughts / Cues | 131 / 197: every level LV01 to LV25 and LV83 to LV124 has thoughts and a cue from each staff role |
+| Venue Lines | VL649 to VL720 (72): the Consumption Tax law lines and seasonal overheard, cafeteria and garden lines |
+| Office Ticker | TK156 to TK194 (39): a Consumption Tax pair and 37 yearly festival headlines |
+| Existing rows | OC3982 to OC3993's Stage ID now lists the 26 Press Conference slots (the file's one `_Edits` row) |
+
+Decisions taken on Cameron's "Go" (my recommended options, except ST19; say if you want any reversed):
+
+| Question | What I did |
+|---|---|
+| Media Ambush (ST19) shows no transition on purpose (`test_no_media_ambush_stage_shows_a_transition`), so Batch C's 3 cast (TC254 to TC256) and 9 lines (TD2645 to TD2653) never show | **Parked, unchanged**: ST19 stays off and the test skips ST19. **Cameron to decide:** switch ST19 on (and drop that test), or remove the 12 rows |
+| 25 new speakers carry only their room's two lines, not four with three for any room | `test_stage_transition` now asks for two lines that fit the rooms the speaker is cast in (a line for any room, or tied to a room they are cast in) |
+| 495 new visitor choices gain 2 or more with a promise or visit and no negative effect | `test_office_hours_engine` counts a commitment (hours, Funds, item or promise) as the choice's cost |
+
+Fixes to the draft text, so it passes the canon-name test: "finance ministry" became "Ministry of Finance", "Foreign Ministry" became "Ministry of Foreign Affairs"; there is no canon trade, health or education ministry, so those lines say "the ministry"; one cue's "finance committee" (a company board's) became "finance panel"; one note's "Minister of Ethics" became "Ethics Minister"; TD2831's "reporters" became "the press" (a studio word in a radio room).
+
+Also: `tools/export_data.py` checked a Player Cues Theme against a list it had already emptied, so every real theme looked unknown (the M14 test used made-up themes); it now keeps the theme names. The Japanese fallback font was re-cut (籠). Tests that typed counts now read the data or look only at the questions they were written for: `test_venue_lines`, `test_overheard_lines`, `test_picante_and_jishinka`, `test_visitor_174`, `test_visitors_170_to_173`, `test_visitors_175_to_194`, `test_visitor_without_stage`.
+
+Not imported (notes, not content): the file's `_Voice Sheets`, `_Checks` and `_Where these lines play` tabs, and Batch K's remark that festival ticker windows repeat every year though several were canceled in 2020 and 2021 (the COVID-19 batch should add per-year exceptions).
