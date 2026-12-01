@@ -6,16 +6,22 @@ extends Node
 ## filename appears in any script — a sound is a row in a data file, like
 ## everything else in this project.
 ##
-## IT SHIPS SILENT. There are no sound files yet. Every entry in sounds.json
-## has an empty filename, which is a no-op, and a filename that points at
-## something missing logs one quiet line the first time and is then never
-## mentioned again. That is the same bargain ArtLoader strikes with art that
-## has not been drawn: the wiring is finished and tested now, and becomes
-## audible the moment there is something to play.
+## THE BACKGROUND MUSIC (2026-12-01, Cameron) is the "playlist" in sounds.json:
+## one track after another in the order written, and back to the first after
+## the last. It starts the first time any screen asks for music (the title
+## screen does) and plays on through every screen and battle. While the
+## playlist has tracks, the per-room names (music_office, music_battle,
+## music_title) start nothing of their own, and a battle ending does not stop
+## the music; a cosmetic music package whose own track is a real file still
+## takes over. Every other entry in sounds.json still has an empty filename,
+## which is a no-op, and a filename that points at something missing logs one
+## quiet line the first time and is then never mentioned again.
 ##
-## THREE BUSES, on purpose. Music, Effects and Speech are mixed and muted
-## separately, because spoken lines need to be turnable-off without losing
-## the score, and the score needs to duck under them when they arrive.
+## FOUR BUSES, on purpose. Music, Effects, Speech (the Cues slider) and
+## Interface are mixed and muted separately, because spoken lines need to be
+## turnable-off without losing the score, and the score needs to duck under
+## them when they arrive. Master sits over all of them. The player's five
+## sliders (Layout.volume_level, VolumeMath) set these buses.
 ##
 ## RULES CODE DOES NOT USE THIS. Same rule as EventBus: scripts/rules/ takes
 ## values in and hands results back, and is tested with none of this running.
@@ -23,6 +29,10 @@ extends Node
 const MUSIC := "Music"
 const EFFECTS := "Effects"
 const SPEECH := "Speech"
+const INTERFACE := "Interface"
+
+## Which bus each sound slider (VolumeMath.KEYS) sets. "Cues" is the speech bus: the banner sound and any voice lines.
+const BUS_FOR_SLIDER := {"master": "Master", "music": MUSIC, "cues": SPEECH, "effects": EFFECTS, "interface": INTERFACE}
 
 const AUDIO_PATH := "res://assets/audio/"
 
@@ -36,6 +46,11 @@ var _next_effect := 0
 var _music: AudioStreamPlayer = null
 var _speech: AudioStreamPlayer = null
 
+## The playlist: the place in DataDB.playlist's playable files that is playing (or last played), and whether the music
+## player is playing one of its tracks (a cosmetic package's track or a one-off music sound sets this false).
+var _playlist_index := -1
+var _music_is_playlist := false
+
 ## Filenames already reported missing, so a sound that is not there is
 ## mentioned once rather than on every card played.
 var _already_warned: Dictionary = {}
@@ -44,6 +59,7 @@ var _already_warned: Dictionary = {}
 func _ready() -> void:
 	_build_players()
 	_listen()
+	# The buses are set from the saved sliders by Layout, which loads after this and reads the settings file.
 
 
 # ---------------------------------------------------------------------------
@@ -80,6 +96,9 @@ func play(sound_name: String) -> void:
 ## here, once, so no screen needs to know cosmetics exist.
 func play_music(sound_name: String) -> void:
 	var override := _cosmetic_music_override(sound_name)
+	if has_playlist() and (override.is_empty() or _stream(str(_entry(override).get("file", ""))) == null):
+		start_playlist()
+		return
 	play(override if not override.is_empty() else sound_name)
 
 
@@ -99,8 +118,78 @@ func _cosmetic_music_override(sound_name: String) -> String:
 
 
 func stop_music() -> void:
+	_music_is_playlist = false
 	if _music != null:
 		_music.stop()
+
+
+# ---------------------------------------------------------------------------
+# The background music playlist
+# ---------------------------------------------------------------------------
+
+## True when sounds.json lists at least one track.
+func has_playlist() -> bool:
+	return not MusicPlaylist.files(DataDB.playlist).is_empty()
+
+
+## Starts the playlist if it is not already playing. Idempotent, so every screen can ask for music without restarting it.
+func start_playlist() -> void:
+	if _music_is_playlist and _music != null and _music.playing:
+		return
+	_play_playlist_from(maxi(_playlist_index, 0))
+
+
+## Moves on to the next track (wrapping after the last). The player calls this when a track ends.
+func advance_playlist() -> void:
+	var names := MusicPlaylist.files(DataDB.playlist)
+	_play_playlist_from(MusicPlaylist.next_index(_playlist_index, names.size()))
+
+
+## The file name now playing from the playlist, or "" when it is not.
+func playlist_now_playing() -> String:
+	var names := MusicPlaylist.files(DataDB.playlist)
+	if not _music_is_playlist or _playlist_index < 0 or _playlist_index >= names.size():
+		return ""
+	return names[_playlist_index]
+
+
+## Plays the first track from `start` on whose file exists; a track that is not there is skipped.
+func _play_playlist_from(start: int) -> void:
+	var names := MusicPlaylist.files(DataDB.playlist)
+	var at := MusicPlaylist.first_playable(names, start, _file_exists)
+	if at < 0:
+		_music_is_playlist = false
+		return
+	var stream := _stream(names[at])
+	if stream == null:
+		return
+	_playlist_index = at
+	_play_music_stream(stream, false)
+	_music_is_playlist = true   # after _play_music_stream, which clears it for any other music
+
+
+func _on_music_finished() -> void:
+	if _music_is_playlist:
+		advance_playlist()
+
+
+func _file_exists(file: String) -> bool:
+	return ResourceLoader.exists(AUDIO_PATH + file)
+
+
+# ---------------------------------------------------------------------------
+# Volume (the five sliders)
+# ---------------------------------------------------------------------------
+
+## Sets every bus from the player's slider levels (Layout.volume_level). A slider at 0 mutes its bus.
+func apply_volumes() -> void:
+	for key: String in VolumeMath.KEYS:
+		var bus_index := AudioServer.get_bus_index(str(BUS_FOR_SLIDER[key]))
+		if bus_index < 0:
+			continue
+		var level := Layout.volume_level(key)
+		AudioServer.set_bus_volume_db(bus_index, VolumeMath.to_db(level))
+		AudioServer.set_bus_mute(bus_index, VolumeMath.is_silent(level))
 
 
 ## Speaks one of a character's lines. Nothing is recorded yet, so this is
@@ -155,7 +244,8 @@ func _on_gaffe_changed(_value: int, delta: int, _limit: int, is_final_warning: b
 
 
 func _on_battle_ended(outcome: String, _reason: String) -> void:
-	stop_music()
+	if not has_playlist():
+		stop_music()   # the playlist plays on through a battle's end
 	play("battle_won" if outcome == "win" else "battle_lost")
 
 
@@ -173,6 +263,7 @@ func _on_xp_changed(_total: int, delta: int) -> void:
 
 func _build_players() -> void:
 	_music = _make_player(MUSIC)
+	_music.finished.connect(_on_music_finished)
 	_speech = _make_player(SPEECH)
 	for i in EFFECT_VOICES:
 		_effect_players.append(_make_player(EFFECTS))
@@ -225,6 +316,7 @@ func _play_effect(stream: AudioStream) -> void:
 ## would change it for everybody: the same file used once as a looping bed
 ## and once as a one-shot sting would take whichever setting played last.
 func _play_music_stream(stream: AudioStream, should_loop: bool) -> void:
+	_music_is_playlist = false
 	var mine := stream.duplicate() as AudioStream
 	if mine is AudioStreamOggVorbis:
 		(mine as AudioStreamOggVorbis).loop = should_loop

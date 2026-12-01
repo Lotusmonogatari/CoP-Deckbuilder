@@ -47,11 +47,11 @@ func _rows(model: Dictionary) -> Dictionary:
 	return out
 
 
-func test_there_are_four_groups_in_the_order_the_spec_gives() -> void:
+func test_the_groups_come_in_the_order_the_spec_gives_with_sound_after_display() -> void:
 	var ids: Array[String] = []
 	for group: Dictionary in AdministrationModel.build(_actions())["groups"]:
 		ids.append(str(group["id"]))
-	assert_eq(ids, ["display", "appearance", "save", "help"] as Array[String])
+	assert_eq(ids, ["display", "sound", "appearance", "save", "help"] as Array[String])
 
 
 func test_the_display_values_equal_what_the_old_buttons_said() -> void:
@@ -160,3 +160,78 @@ func test_the_pressure_box_has_one_button_and_the_tier_in_force() -> void:
 	var box := overlay.find_child("AdminPressure", true, false)
 	assert_not_null(box)
 	assert_eq(box.find_children("*", "Button", true, false).size(), 1, "one button in the Political Pressure box")
+
+
+# ---- the Sound card (2026-12-01, Cameron's audio plan) ----------------------------------------------------------------
+
+func _saved_volumes() -> Dictionary:
+	return Layout.volume_levels.duplicate()
+
+
+func _restore_volumes(saved: Dictionary) -> void:
+	Layout.volume_levels = saved
+	Layout._save_settings()
+	Audio.apply_volumes()
+
+
+func test_the_sound_card_has_one_slider_row_per_key_in_order() -> void:
+	var group: Dictionary = {}
+	for each: Dictionary in AdministrationModel.build(_actions())["groups"]:
+		if str(each["id"]) == "sound":
+			group = each
+	assert_false(group.is_empty(), "there is a Sound card")
+	var keys: Array[String] = []
+	for row: Dictionary in group["rows"]:
+		if row.has("slider"):
+			keys.append(str(row["slider"]["key"]))
+	assert_eq(keys, VolumeMath.KEYS)
+
+
+func test_a_slider_starts_at_the_balance_default_and_shows_its_level() -> void:
+	var saved := _saved_volumes()
+	Layout.volume_levels = {}
+	var rows := _rows(AdministrationModel.build(_actions()))
+	var expected := VolumeMath.clean(DataDB.balance.get("audio_default_volume"), VolumeMath.MAX_LEVEL)
+	for key in VolumeMath.KEYS:
+		assert_eq(int(rows["VolumeRow_" + key]["slider"]["level"]), expected, key)
+		assert_eq(rows["VolumeRow_" + key]["slider"]["value_text"], Text.say("admin.sound_level", {"level": expected}))
+	_restore_volumes(saved)
+
+
+func test_moving_a_slider_sets_its_bus_and_is_remembered() -> void:
+	var saved := _saved_volumes()
+	for key in VolumeMath.KEYS:
+		Layout.set_volume_level(key, 30)
+		var bus := AudioServer.get_bus_index(str(Audio.BUS_FOR_SLIDER[key]))
+		assert_gte(bus, 0, "%s has a bus" % key)
+		assert_almost_eq(AudioServer.get_bus_volume_db(bus), VolumeMath.to_db(30), 0.01, key)
+		assert_false(AudioServer.is_bus_mute(bus))
+	Layout.set_volume_level("music", 0)
+	assert_true(AudioServer.is_bus_mute(AudioServer.get_bus_index(Audio.MUSIC)), "0 mutes the bus")
+	# Saved and read back.
+	Layout.volume_levels = {}
+	Layout._load_settings()
+	assert_eq(Layout.volume_level("music"), 0)
+	assert_eq(Layout.volume_level("effects"), 30)
+	_restore_volumes(saved)
+
+
+func test_an_unknown_slider_key_changes_nothing() -> void:
+	var saved := _saved_volumes()
+	Layout.set_volume_level("bass", 10)
+	assert_false(Layout.volume_levels.has("bass"))
+	_restore_volumes(saved)
+
+
+func test_the_view_draws_a_slider_for_each_key_and_moving_it_sets_the_level() -> void:
+	var saved := _saved_volumes()
+	var cards := AdministrationView.cards(AdministrationModel.build(_actions()))
+	for card in cards:
+		add_child_autofree(card)
+	var slider := get_tree().root.find_child("VolumeSlider_effects", true, false) as HSlider
+	assert_not_null(slider, "the Effects slider is on the screen")
+	slider.value = 20
+	assert_eq(Layout.volume_level("effects"), 20)
+	for key in VolumeMath.KEYS:
+		assert_not_null(get_tree().root.find_child("VolumeSlider_" + key, true, false), key)
+	_restore_volumes(saved)

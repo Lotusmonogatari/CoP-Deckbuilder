@@ -21,7 +21,7 @@ Game_Workbook.xlsx ──export_data.py──► data/*.json ──► DataDB �
 | `Text` | Looks up every sentence from `data/strings.json` (the Text tab) and fills its placeholders |
 | `GameState` | The run: numbers, standing, holdings, calendar, promises, laws; applies stage and level rewards; the crisis triggers; the saved-fields list |
 | `SaveManager` | One slot at `user://savegame.json`, plus one manual backup; when it saves is in `GAME_SYSTEMS.md` section 2 |
-| `Audio` | Listens to `EventBus` and plays whatever `data/sounds.json` names. Three buses (Music, Effects, Speech). **No sound files exist yet**, so the game is silent; a missing file logs one quiet line |
+| `Audio` | Listens to `EventBus` and plays whatever `data/sounds.json` names. Four buses (Music, Effects, Speech, Interface) set by the five Sound sliders (`Layout.volume_level`, `VolumeMath`). It plays the background-music `playlist` of `sounds.json` (`MusicPlaylist`); no effect or voice files exist yet, so those are silent, and a missing file logs one quiet line |
 | `Layout` | Keeps every full-screen container ("Safe" for screens, "Margin" for panels) inside the device's safe area |
 | `Reporter` | Loads last. The problem report: hold three fingers or both volume buttons for two seconds; keeps the black box (recent actions and errors) and offers a report after a crash. See the addendum of 2026-11-19 |
 
@@ -33,7 +33,7 @@ Game_Workbook.xlsx ──export_data.py──► data/*.json ──► DataDB �
 | `design/` | The workbook, the guides, the change log, reviews and proposals |
 | `scripts/autoload/`, `scripts/rules/`, `scripts/ui/` | As above. A few builders that read `DataDB` sit directly in `scripts/` (`BattleSetup`, `PatronLevel`, `DraftBill`) |
 | `scenes/` | `battle/BattleScreen`, `menus/IntroScreen` and `BootCheck`, and in `office_hours/` the Office, Level Intro, Stage Transition, Visitor, Visit, Trade and Floor Vote screens |
-| `assets/` | Pictures, fonts, icons, shaders, how-to-play images, audio folder (empty). Art loads by ID with fallbacks (section 6) |
+| `assets/` | Pictures, fonts, icons, shaders, how-to-play images, `assets/audio/` (`music/` holds the playlist, `songs/` the in-story songs). Art loads by ID with fallbacks (section 6) |
 | `tests/` | About 140 GUT scripts (about 1,750 tests) for the rules and data; `tests/interaction/` holds about 30 real-click tests run under a virtual display |
 | `tools/` | The exporter, workbook tools, verification, audits, bots and playtest runners, the theme and scene builders |
 

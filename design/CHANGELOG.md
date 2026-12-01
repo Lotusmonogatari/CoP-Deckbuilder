@@ -2805,3 +2805,18 @@ Fixes to the draft text, so it passes the canon-name test: "finance ministry" be
 Also: `tools/export_data.py` checked a Player Cues Theme against a list it had already emptied, so every real theme looked unknown (the M14 test used made-up themes); it now keeps the theme names. The Japanese fallback font was re-cut (籠). Tests that typed counts now read the data or look only at the questions they were written for: `test_venue_lines`, `test_overheard_lines`, `test_picante_and_jishinka`, `test_visitor_174`, `test_visitors_170_to_173`, `test_visitors_175_to_194`, `test_visitor_without_stage`.
 
 Not imported (notes, not content): the file's `_Voice Sheets`, `_Checks` and `_Where these lines play` tabs, and Batch K's remark that festival ticker windows repeat every year though several were canceled in 2020 and 2021 (the COVID-19 batch should add per-year exceptions).
+
+## Background music playlist and the Sound sliders (2026-12-01, Cameron; branch `claude/focused-rubin-dz896z`)
+
+Cameron's request: "play audio tracks in order starting with Y1. MH and MH come after the Y series. Build the audio volume settings." Built from the approved plan of 2026-10-26 (five sliders, every one starting at 50).
+
+| Part | What changed |
+|---|---|
+| Files | The 16 uploaded tracks moved from the root `audio/` folder (`git mv`, nothing deleted) to `assets/audio/music/` (Y1 to Y12, MH1, MH2) and `assets/audio/songs/` (BO1, KH1), with plain ASCII names; MH2's Japanese title is only a note in the data. |
+| Playlist | `data/sounds.json` gains `playlist`; `MusicPlaylist` (pure) keeps the order and the wrap; `Audio` plays it on the Music bus, nonstop, starting at the title screen. |
+| Sliders | A **Sound** card in Administration: Master, Music, Cues, Effects, Interface. `VolumeMath` (pure) turns a level into decibels (0 is silent); `Layout` saves the five levels; a fourth bus, Interface, joins the layout. Default 50 is the Balance row `Audio: Default Volume`. |
+| Words | 8 new Text rows (`admin.group_sound`, `admin.sound_*`), drafts for Cameron to reword. |
+| Tests | `test_volume_math` (10), `test_audio_playlist` (6), five more in `test_administration_screen`, and the click test `sound_settings_test` (real press and drag on a slider). |
+
+Not heard here: this session cannot play sound, so the tests prove the order, the wrap, the bus levels and the saved settings, not the loudness. Check the mix on a phone. Not built yet: see the Sound section of `design/GAME_SYSTEMS.md`.
+

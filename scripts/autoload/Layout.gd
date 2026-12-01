@@ -27,6 +27,9 @@ var haptics_enabled := true
 var image_pan_enabled := true
 ## How fast lists scroll, 1 (the original speed) to 5 (2026-11-13). Saved with the other settings.
 var scroll_speed_level := ScrollSpeed.SLOWEST
+## The five sound sliders (2026-12-01), slider key -> level 0 to 100. A slider never moved is missing here and reads as
+## the Balance default; saved with the other settings. See VolumeMath for the keys and Audio for what each one sets.
+var volume_levels: Dictionary = {}
 ## The theme's own font sizes as authored, so scaling is never compounded.
 var _original_sizes := {}   # "Type/name" -> int
 var _original_default := 0
@@ -96,6 +99,7 @@ func _ready() -> void:
 	image_scroll_enabled = bool(DataDB.rules.get("image_scroll_default", true))
 	image_pan_enabled = bool(DataDB.rules.get("image_pan_default", true))
 	_load_settings()
+	Audio.apply_volumes()   # Audio started before the saved levels were read
 	apply_text_scale()
 	UiStyle.sync()
 	_build_button_outlines()
@@ -230,6 +234,25 @@ func cycle_scroll_speed() -> int:
 	return scroll_speed_level
 
 
+## Where a sound slider starts: Balance "Audio: Default Volume" (full volume if the row is somehow missing).
+func default_volume_level() -> int:
+	return VolumeMath.clean(DataDB.balance.get("audio_default_volume"), VolumeMath.MAX_LEVEL)
+
+
+## A sound slider's level, 0 to 100 (`key` is one of VolumeMath.KEYS).
+func volume_level(key: String) -> int:
+	return VolumeMath.clean(volume_levels.get(key), default_volume_level())
+
+
+## Moves a sound slider, applies it to its bus at once and remembers it.
+func set_volume_level(key: String, level: int) -> void:
+	if not VolumeMath.KEYS.has(key):
+		return
+	volume_levels[key] = VolumeMath.clean(level, default_volume_level())
+	_save_settings()
+	Audio.apply_volumes()
+
+
 ## How far lists move per unit of finger or wheel travel, for the chosen level.
 func scroll_speed_factor() -> float:
 	return ScrollSpeed.factor(scroll_speed_level, DataDB.balance)
@@ -272,6 +295,11 @@ func _load_settings() -> void:
 	if parsed.get("haptics") is bool:
 		haptics_enabled = parsed["haptics"]
 	scroll_speed_level = ScrollSpeed.clean(parsed.get("scroll_speed"))
+	var saved_volumes: Variant = parsed.get("volumes")
+	if saved_volumes is Dictionary:
+		for key: String in VolumeMath.KEYS:
+			if (saved_volumes as Dictionary).has(key):
+				volume_levels[key] = VolumeMath.clean((saved_volumes as Dictionary)[key], default_volume_level())
 
 
 func _save_settings() -> void:
@@ -279,7 +307,7 @@ func _save_settings() -> void:
 	if file != null:
 		file.store_string(JSON.stringify({"text_size": text_size_setting,
 			"image_scroll": image_scroll_enabled, "image_pan": image_pan_enabled,
-			"haptics": haptics_enabled, "scroll_speed": scroll_speed_level}))
+			"haptics": haptics_enabled, "scroll_speed": scroll_speed_level, "volumes": volume_levels}))
 
 
 ## One set of outlined style boxes for ordinary buttons (party colour) and a

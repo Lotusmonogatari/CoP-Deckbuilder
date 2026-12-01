@@ -518,3 +518,13 @@ Step out and a 1-hour venue activity use the hours of the phase the player is in
 | The Events screen | Carries the party whip's Directive for the week: the whip, the direction, the goal and "Current change: +N", the live movement of that organization's standing. |
 | Floor vote portraits | A party leader's head shot (`{ID}_head_{expression}.png`) is drawn in the game's party-colour frame; without one the full-body picture, then the party disc, is used. |
 | Text and room | A screen or pop-up that uses well under its room raises its body text in steps (1.3, 1.2, 1.1 times) and keeps the largest that fits. |
+
+## Sound (2026-12-01, Cameron)
+
+| Part | Rule |
+|---|---|
+| Background music | `data/sounds.json` `playlist`: Y1 to Y12, then MH1 and MH2 (files under `assets/audio/music/`). It plays one track after another and goes back to Y1 after MH2. It starts when the title screen asks for music and carries on through every screen and battle; a battle ending does not stop it, and the per-room names (`music_title`, `music_office`, `music_battle`) start nothing of their own while the playlist has tracks. A cosmetic music package whose own track is a real file still takes over. A listed file that is missing is skipped. |
+| Songs in the story | BO1 and KH1 (`assets/audio/songs/`) are in-universe songs, not in the playlist. |
+| Sliders | Administration has a **Sound** card with five sliders, 0 to 100: Master, Music, Cues (the Speech bus), Effects and Interface (a new bus). A slider at 0 mutes its bus. Moving a slider sets its bus at once and saves it in the settings file with the text size. |
+| Starting level | 50 for every slider (Balance `Audio: Default Volume`). |
+| Not built yet | Button sounds on the Interface bus, stage-change and cue sounds (no files yet); a sound when a slider moves; ducking the music under cues; per-room tracks. A win or loss stinger played through the music bus would replace the playlist track, so give a stinger its own player when one exists. |

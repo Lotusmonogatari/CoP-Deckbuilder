@@ -12,6 +12,13 @@ static func _row(node: String, label: String, value: String, press: Callable) ->
 	return {"node": node, "label": label, "value": value, "press": press}
 
 
+## One sound slider's row: the label, and the slider's key and level (0 to 100) for the view to draw.
+static func _slider_row(key: String, label: String) -> Dictionary:
+	return {"node": "VolumeRow_" + key, "label": label, "value": "", "press": Callable(),
+		"slider": {"key": key, "level": Layout.volume_level(key),
+			"value_text": Text.say("admin.sound_level", {"level": Layout.volume_level(key)})}}
+
+
 ## The groups and the pressure box. `actions` carries:
 ##   redraw, open_cosmetics, open_how_to_play, open_characters, open_statistics, load_main, load_second, backup_undo, new_game
 ##   (Callables), and pressure (a dictionary: title, now, blurb, button).
@@ -26,6 +33,16 @@ static func build(actions: Dictionary) -> Dictionary:
 			SettingsRows.on_off_word(Layout.image_scroll_enabled), _flip.bind(Layout.toggle_image_scroll, redraw)),
 		_row("ImagePanButton", Text.say("admin.label_image_pan"),
 			SettingsRows.on_off_word(Layout.image_pan_enabled), _flip.bind(Layout.toggle_image_pan, redraw)),
+	]
+	# The five sound sliders (2026-12-01). A row with a "slider" is drawn as a slider, not a button; moving it sets its bus at
+	# once through Layout, which saves it. Each label is its own literal Text key.
+	var sound: Array = [
+		_slider_row("master", Text.say("admin.sound_master")),
+		_slider_row("music", Text.say("admin.sound_music")),
+		_slider_row("cues", Text.say("admin.sound_cues")),
+		_slider_row("effects", Text.say("admin.sound_effects")),
+		_slider_row("interface", Text.say("admin.sound_interface")),
+		{"node": "SoundHint", "label": Text.say("admin.sound_hint"), "value": "", "press": Callable()},
 	]
 	var appearance: Array = [
 		_row("CosmeticsButton", Text.say("office.cosmetics_slot_background"),
@@ -62,6 +79,7 @@ static func build(actions: Dictionary) -> Dictionary:
 	return {
 		"groups": [
 			{"id": "display", "title": Text.say("admin.group_display"), "rows": display},
+			{"id": "sound", "title": Text.say("admin.group_sound"), "rows": sound},
 			{"id": "appearance", "title": Text.say("office.cosmetics"), "rows": appearance},
 			{"id": "save", "title": Text.say("admin.group_save"), "rows": save},
 			{"id": "help", "title": Text.say("admin.group_help"), "rows": help},

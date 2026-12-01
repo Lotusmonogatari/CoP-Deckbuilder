@@ -13739,5 +13739,61 @@
     "english": "You are not running in this election.",
     "placeholders": null,
     "notes": "2026-11-30 Donate moves into the Campaign Office (Cameron; Claude's draft)"
+  },
+  {
+    "key": "admin.group_sound",
+    "where": "Administration — group heading for the five volume sliders",
+    "english": "Sound",
+    "placeholders": null,
+    "notes": "Audio (2026-12-01): Claude's draft for Cameron to reword."
+  },
+  {
+    "key": "admin.sound_master",
+    "where": "Administration, Sound — slider label (the overall volume)",
+    "english": "Master",
+    "placeholders": null,
+    "notes": "Audio (2026-12-01): Claude's draft for Cameron to reword."
+  },
+  {
+    "key": "admin.sound_music",
+    "where": "Administration, Sound — slider label (the background music)",
+    "english": "Music",
+    "placeholders": null,
+    "notes": "Audio (2026-12-01): Claude's draft for Cameron to reword."
+  },
+  {
+    "key": "admin.sound_cues",
+    "where": "Administration, Sound — slider label (cue sounds and spoken lines)",
+    "english": "Cues",
+    "placeholders": null,
+    "notes": "Audio (2026-12-01): Claude's draft for Cameron to reword."
+  },
+  {
+    "key": "admin.sound_effects",
+    "where": "Administration, Sound — slider label (card, gaffe, turn and result sounds)",
+    "english": "Effects",
+    "placeholders": null,
+    "notes": "Audio (2026-12-01): Claude's draft for Cameron to reword."
+  },
+  {
+    "key": "admin.sound_interface",
+    "where": "Administration, Sound — slider label (button sounds)",
+    "english": "Interface",
+    "placeholders": null,
+    "notes": "Audio (2026-12-01): Claude's draft for Cameron to reword."
+  },
+  {
+    "key": "admin.sound_level",
+    "where": "Administration, Sound — the number shown beside a slider (0 to 100)",
+    "english": "{level}",
+    "placeholders": "level",
+    "notes": "Audio (2026-12-01): Claude's draft for Cameron to reword."
+  },
+  {
+    "key": "admin.sound_hint",
+    "where": "Administration, Sound — the line under the sliders",
+    "english": "Slide each one to the level you like. At 0 that sound is off.",
+    "placeholders": null,
+    "notes": "Audio (2026-12-01): Claude's draft for Cameron to reword."
   }
 ]

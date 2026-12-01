@@ -1,9 +1,9 @@
-; The three buses the game mixes on, so Music, Effects and Speech can be
-; turned down independently of one another.
+; The four buses the game mixes on, so Music, Effects, Speech (the Cues slider)
+; and Interface can be turned down independently of one another.
 ;
 ; Bus 0 is always Master and is not listed. Everything else sends to it.
-; All three start at full volume and unmuted; Audio.gd changes them at
-; runtime through set_volume() and set_muted().
+; All four start at full volume and unmuted; Audio.gd changes them at
+; runtime through apply_volumes().
 ;
 ; Text rather than binary on purpose, so a change to the mix shows up as a
 ; readable diff.
@@ -28,3 +28,9 @@ bus/3/mute = false
 bus/3/bypass_fx = false
 bus/3/volume_db = 0.0
 bus/3/send = &"Master"
+bus/4/name = &"Interface"
+bus/4/solo = false
+bus/4/mute = false
+bus/4/bypass_fx = false
+bus/4/volume_db = 0.0
+bus/4/send = &"Master"

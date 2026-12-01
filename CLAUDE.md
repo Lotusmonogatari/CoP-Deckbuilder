@@ -413,3 +413,4 @@ The September and October 2026 work is summarized at the top of `design/CHANGELO
 - Pilot A and Batch A2 content imported: Floor Debate and Press Conference lines, questions, transitions (2026-12-01, Cameron; branch `claude/focused-rubin-dz896z`)
 - M13 and M14: a room's own player lines play more, and Player Cues get a Theme column (2026-12-01, Cameron; branch `claude/focused-rubin-dz896z`)
 - Content Batches B to L imported: 2,246 cue, question, transition, intro, venue and ticker rows; Media Ambush's 12 transition rows are parked (2026-12-01, Cameron; branch `claude/focused-rubin-dz896z`)
+- Background music playlist (Y1 to Y12, MH1, MH2) and the five Sound sliders (2026-12-01, Cameron; branch `claude/focused-rubin-dz896z`)

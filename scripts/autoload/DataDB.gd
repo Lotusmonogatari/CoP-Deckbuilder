@@ -231,6 +231,8 @@ var art: Dictionary = {}
 ## Every sound is blank so far, so the game ships silent.
 var sounds: Dictionary = {}
 var speech: Dictionary = {}
+## The background music in play order (data/sounds.json "playlist"): [{"file": "music/y01_....ogg", "title": ...}].
+var playlist: Array = []
 
 ## Every line the game says to the player, by key, from the workbook's Text
 ## tab. Flattened to key -> English here so nothing downstream has to know
@@ -490,6 +492,8 @@ func load_all() -> void:
 			"sounds":
 				sounds = _map_under(content, file_name, "sounds")
 				speech = _map_under(content, file_name, "speech")
+				var listed: Variant = (content as Dictionary).get("playlist", []) if content is Dictionary else []
+				playlist = listed if listed is Array else []
 			"booster_standing": booster_standing = content
 			"party_standing": party_standing = content if content is Dictionary else {}
 			"shop": shop = content
