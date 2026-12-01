@@ -212,15 +212,18 @@ static func character_path_candidates(character_id: String, expression: String =
 	var legacy := str(_art().get("legacy_folders", {}).get("character", ""))
 	if not legacy.is_empty():
 		folders.append(legacy)
-	for face: String in expression_chain(expression):
-		for where: String in folders:
-			if not variant.is_empty():
+	for face_name: String in expression_chain(expression):
+		# The expression may be spelled in lower case (OP10_neutral.png, the documented name) or in capitals (OP10_NEUTRAL.png, as pictures
+		# were uploaded on 2026-11-30); a file name is case-sensitive on the phone and in a build, so both are tried, lower case first.
+		for face: String in [face_name, face_name.to_upper()]:
+			for where: String in folders:
+				if not variant.is_empty():
+					if not stage_id.is_empty():
+						candidates.append(where + "%s_%s_%s_%s.png" % [character_id, variant, stage_id, face])
+					candidates.append(where + "%s_%s_%s.png" % [character_id, variant, face])
 				if not stage_id.is_empty():
-					candidates.append(where + "%s_%s_%s_%s.png" % [character_id, variant, stage_id, face])
-				candidates.append(where + "%s_%s_%s.png" % [character_id, variant, face])
-			if not stage_id.is_empty():
-				candidates.append(where + "%s_%s_%s.png" % [character_id, stage_id, face])
-			candidates.append(where + "%s_%s.png" % [character_id, face])
+					candidates.append(where + "%s_%s_%s.png" % [character_id, stage_id, face])
+				candidates.append(where + "%s_%s.png" % [character_id, face])
 	# Last of all, a picture with no expression tag at all ({ID}.png, e.g. the
 	# staff portraits SF01.png ...) serves every expression (Cameron, 2026-10-28).
 	for where: String in folders:

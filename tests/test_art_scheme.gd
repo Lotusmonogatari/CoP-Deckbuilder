@@ -227,3 +227,12 @@ func test_a_screen_with_no_base_picture_keeps_its_flat_panel() -> void:
 		add_child_autofree(screen)
 		assert_null(BaseImage.install(screen, "NO_SUCH_SCREEN"))
 		assert_eq(panel.color.a, 1.0, "the panel stays opaque with no base picture")
+
+
+func test_a_picture_named_with_a_capital_expression_is_found() -> void:
+	# OP10's pictures were uploaded as OP10_NEUTRAL.png (2026-11-30); the loader must find them as well as the documented lower-case names.
+	var candidates := ArtLoader.character_path_candidates("OP10", "neutral")
+	assert_true(candidates.has("res://assets/characters/opponents/OP10_NEUTRAL.png"), "the capital spelling is tried")
+	assert_lt(candidates.find("res://assets/characters/opponents/OP10_neutral.png"), candidates.find("res://assets/characters/opponents/OP10_NEUTRAL.png"), "lower case first")
+	assert_eq(ArtLoader.character_path("OP10", "neutral"), "res://assets/characters/opponents/OP10_NEUTRAL.png", "the uploaded picture is the one shown")
+	assert_eq(ArtLoader.character_path("OP10", "attacking"), "res://assets/characters/opponents/OP10_ATTACKING.png")
