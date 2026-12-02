@@ -511,7 +511,8 @@ var promises_broken_unseen: Array = []
 ## A running number for promise IDs.
 var promise_serial := 0
 ## The clock when the level in progress began, or -1 between levels. Promise
-## deadlines are paused while it is set (Promises.resume_after_level()). Saved.
+## nothing is broken while it is set, and a promise made during the level starts its clock when the level ends
+## (Promises.start_clocks_after_level()); other promises keep counting through the level. Saved.
 var level_clock_started := -1
 ## Why the last patron or drafted level could not start on the calendar, as a
 ## sentence; "" when the reason was something else. Not saved.
@@ -5791,8 +5792,8 @@ func check_crisis_triggers() -> void:
 ## to loses standing and Reputation drops (Balance levers), and the Office says
 ## so next time it opens.
 func _break_overdue_promises() -> void:
-	# Paused while a level is played: the Office, where promises are kept,
-	# cannot be reached until it ends (Cameron, 2026-11-04).
+	# Nothing is broken while a level is played: the Office, where promises are kept, cannot be reached until it ends. The clock still
+	# runs, so a promise that fell due during the level breaks the moment it is over (Cameron, 2026-12-02).
 	if level_clock_started >= 0:
 		return
 	for promise: Dictionary in Promises.overdue(promises, time_units):
@@ -5814,12 +5815,12 @@ func _break_overdue_promises() -> void:
 		promises_broken_unseen.append(promise)
 
 
-## The level is over: promise deadlines move on by the hours it took, then any
-## that are still overdue break.
+## The level is over: a promise made during it starts its clock now (its due time moves on by the hours since it was made), then any
+## that fell due while the level was played break.
 func _resume_promise_deadlines() -> void:
 	if level_clock_started < 0:
 		return
-	Promises.resume_after_level(promises, level_clock_started, time_units)
+	Promises.start_clocks_after_level(promises, time_units)
 	level_clock_started = -1
 	_break_overdue_promises()
 
@@ -8063,6 +8064,9 @@ func pay_commitments(list: Array, source: String = "", fallback_org: String = ""
 			promise_serial += 1
 			var promise := Promises.make(entry, time_units, Levers.whole("promise_default_deadline_hours"),
 				fallback_org, source, promise_serial, promise_office)
+			# Made while a level is played: its clock starts when the level ends (Cameron, 2026-12-02).
+			if level_clock_started >= 0:
+				promise["in_level"] = true
 			# The choice's own kept/broken effects and kept line, when it has
 			# them (Event Choices, 2026-10-31); otherwise the Balance defaults.
 			for key: String in ["kept", "broken", "kept_text"]:

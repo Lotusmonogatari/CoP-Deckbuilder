@@ -2877,3 +2877,15 @@ The canon-name test also allows "Ministry of the National Assembly" in text (Cam
 
 The work branch was merged into `main` after Cameron's workbook uploads (opponent pictures, 7 visitor questions, 6 venue lines, 6 Campaign Staff rows): his workbook kept, my text and Balance rows reapplied on top.
 
+## The promise clock runs through levels (2026-12-02, Cameron; branch `claude/focused-rubin-dz896z`)
+
+Cameron, after a tester noticed that promise hours did not change after a level: "A promise clock does not start during the level during which it is promised. A promise clock starts after completion of the level during which it is promised. A promise clock continues during levels subsequent to which it was acquired." This replaces the 2026-11-04 pause.
+
+| Case | Before | Now |
+|---|---|---|
+| Made before a level | Frozen for the level, then moved on by its hours | Counts down through the level (a promise due in 10 hours, before a 4-hour level, has 6 left afterwards) |
+| Made during a level | Moved on by the hours since it was made | The same: its clock starts when the level ends; it carries `in_level` until then |
+| Falls due during a level | Waited | Still nothing breaks mid-level, but it breaks the moment the level is over |
+
+`Promises.start_clocks_after_level` replaces `resume_after_level`; `GameState` marks a promise made while a level is played. Four promise-clock tests rewritten (`test_promises`). Longer levels can now break a promise: a level's hours count against the 48-hour default.
+

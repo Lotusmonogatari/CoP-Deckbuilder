@@ -58,19 +58,19 @@ static func has_own(promise: Dictionary, key: String) -> bool:
 	return promise.get(key) is Array and not (promise[key] as Array).is_empty()
 
 
-## Promise deadlines pause while a level is played (Cameron, 2026-11-04): the
-## Office, where promises are kept, cannot be reached mid-level. When the level
-## ends, each promise's due time moves on by the hours the level took since the
-## level began, or since the promise was made if it was made during the level.
-## Changes `promises` in place.
-static func resume_after_level(promises: Array, level_started_at: int, now: int) -> void:
+## The promise clock around a level (Cameron, 2026-12-02, replacing the 2026-11-04 pause): a promise made DURING a level (it carries
+## `in_level`, set when it is made) starts its clock when that level ends, so its due time moves on by the hours between the promise
+## and the level's end. A promise made BEFORE the level keeps counting down through it (the level's hours are hours that pass), and so
+## does every promise through the levels that follow the one it was made in; nothing is broken until the level is over, because the
+## Office, where promises are kept, cannot be reached mid-level. Changes `promises` in place.
+static func start_clocks_after_level(promises: Array, now: int) -> void:
 	for promise: Variant in promises:
-		if not (promise is Dictionary):
+		if not (promise is Dictionary) or not bool((promise as Dictionary).get("in_level", false)):
 			continue
-		var made := int((promise as Dictionary).get("made_at", level_started_at))
-		var paused := now - maxi(made, level_started_at)
-		if paused > 0:
-			promise["due_at"] = int(promise.get("due_at", 0)) + paused
+		var started_late := now - int(promise.get("made_at", now))
+		if started_late > 0:
+			promise["due_at"] = int(promise.get("due_at", 0)) + started_late
+		promise.erase("in_level")
 
 
 ## Game hours left before a promise falls due (never below zero).

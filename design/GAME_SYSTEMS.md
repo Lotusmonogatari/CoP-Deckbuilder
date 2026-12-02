@@ -87,7 +87,7 @@ Two clocks run side by side. The player sees only the first.
 - At the weekend only levels marked weekend-ready, short enough for the hours left, can start.
 - On the last weekday the player may end the work week early. When the work week is full, a pop-up offers the weekend or going home; the weekly button stays available if it is missed.
 - **Going home** ("Pay Party Dues and Go Home") ends the week: dues are settled, week-end awareness effects run, election strength moves, the calendar advances to the next Monday, decay runs once (section 6), a random event may be rolled for the next Office visit.
-- **Promise deadlines pause while a level is played** (you cannot reach the Office mid-level) and resume when it ends or is abandoned, moved on by the level's hours.
+- **The promise clock (Cameron, 2026-12-02, replacing the 11-04 pause).** A promise made *during* a level starts its clock when that level ends (its due time moves on by the hours since it was made). A promise made *before* a level keeps counting down through it, and through every later level: a level's hours are hours that pass. Nothing is broken while a level is played (the Office, where promises are kept, cannot be reached); a promise that fell due during the level breaks the moment the level is over, or is abandoned.
 
 ### 3.1 Two offices (2026-11-20)
 
@@ -149,7 +149,7 @@ The Sanban tab's "low/high threshold consequence" notes (for example "LV10 canno
 | **Unlocked levels** | Spend XP; many early levels are free | Which levels can be played | Price depends on the researcher's rank |
 | **Laws** (Legislative Work) | Floor votes | Each law's effects pay once, and some pay again at the end of every later level | Permanent |
 | **Cosmetic packages** (9) | Funds or XP | An outfit, an Office background, music, a calendar style, a UI style (Yezo Office, Broadcast, Woodblock) | Decorative only; one equipped per slot. **UI styles** (P9, 2026-11-17; changed 2026-11-21): all three are packages priced in the workbook (1 XP each). The style picked on the New Game screen is owned free; the other two are bought in the Marketplace. Until a pick exists (the New Game screens, the loading screen, a run or save with no pick) the Rules tab's `default_ui_style` shows, **Woodblock**, and a run or save with no pick is given it free (`GameState.grant_default_ui_style`). Yezo Office is the old Living Office, renamed. A style changes look and arrangement only; no rule, number or Text row depends on it, and the card fronts and backs are the same in every style. The choice is saved with the run in `active_cosmetics["ui_style"]` |
-| **Promises** | Choices that promise an item or hours later | Owed from the Promises panel; kept ones earn standing | Deadline 48 hours by default (scaled by pressure); paused during levels |
+| **Promises** | Choices that promise an item or hours later | Owed from the Promises panel; kept ones earn standing | Deadline 48 hours by default (scaled by pressure); a promise made in a level starts counting when the level ends, and the clock runs through every level |
 
 ## 5. Where the player chooses
 
@@ -295,7 +295,7 @@ Everything below lives in the autoload `GameState`. **Saved** means it is in `_S
 |---|---|---|
 | `time_units` | The hidden clock | yes |
 | `calendar` | `{week, phase (work or weekend), hours}` | yes |
-| `level_clock_started` | Clock when the current level began (−1 between levels); promise deadlines pause while it is set | yes |
+| `level_clock_started` | Clock when the current level began (−1 between levels); nothing is broken while it is set (a promise made in the level starts its clock when the level ends) | yes |
 | `office_location` | Where the player stands: Capitol or District (section 3.1). Its own field, because `WeekCalendar.normalized()` would drop it from `calendar`; a save without it loads at the Capitol | yes |
 | `level_travel` | While a level with built-in trips is in progress: `{start, trips}`, so the level ends at the right office | yes |
 | `week_funds_earned`, `dues_balance` | Funds earned Monday to Friday this week; unpaid dues carried | yes |

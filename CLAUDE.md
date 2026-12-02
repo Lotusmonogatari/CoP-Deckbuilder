@@ -417,3 +417,4 @@ The September and October 2026 work is summarized at the top of `design/CHANGELO
 - Two tester reports: an answered scene returned, refused choices lost their words, the Office box holds one item (2026-12-02, Cameron; branch `claude/focused-rubin-dz896z`)
 - The Office box holds two items, drawn as two boxes (2026-12-02, Cameron; branch `claude/focused-rubin-dz896z`)
 - Two more tester reports: the Campaign Office freeze (a blank salience), the promise clock explained (2026-12-02, Cameron; branch `claude/focused-rubin-dz896z`)
+- The promise clock runs through levels; a promise made in a level starts counting when it ends (2026-12-02, Cameron; branch `claude/focused-rubin-dz896z`)
