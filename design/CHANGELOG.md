@@ -2820,3 +2820,47 @@ Cameron's request: "play audio tracks in order starting with Y1. MH and MH come 
 
 Not heard here: this session cannot play sound, so the tests prove the order, the wrap, the bus levels and the saved settings, not the loudness. Check the mix on a phone. Not built yet: see the Sound section of `design/GAME_SYSTEMS.md`.
 
+## Two tester reports: an answered scene returned, refused choices lost their words, the Office box holds one item (2026-12-02, Cameron; branch `claude/focused-rubin-dz896z`)
+
+Reports `CoP-report-20261201-092142-692` (The Farewell Party shown again after the week's start, with two identical grey buttons) and `-093422-636` (a second coffee or tea "rejected" while the Office box looked free). Both read from the report's log and save.
+
+| Report | Cause | Fix |
+|---|---|---|
+| 692: the scene came back | Two builds of the Office both found the District scene due: the first opened the MOVED FOR YOU card, the second (after the whip's card closed) opened the scene underneath it. After "Stay away" the card's own Continue opened the scene again. | The card's Continue opens nothing for a scene already answered; a due event is not opened while the card waits (`event_is_answered`). |
+| 692: both choices read "The campaign fund cannot cover it." | A refused button replaced its words with the reason. | Event choices and delegate picks keep their words and add the reason on a second line. Shop rows are unchanged. |
+| 636: "rejected" | The Office box holds one item and a second placed item replaces it; nothing on the card said so. | Wording: the box hint, a "box is full" note beside the placed item, and "Place in the Office box instead of {name}". Whether the box should hold two is a design call for Cameron; not changed. |
+
+3 new Text rows and one reworded (`assign.office_hint`); 8 tests in `tests/test_tester_reports_1201.gd`. The reports' other "layout notes" (Office buttons overlapping a pop-up) are the buttons behind a full-screen card, not a fault.
+
+
+
+## The Office box holds two items (2026-12-02, Cameron; branch `claude/focused-rubin-dz896z`)
+
+Cameron's answer to the tester report (a second coffee or tea was replaced, not added): "office box can have two items. but for the UI make the current long box divided into two. no additional words on the second box."
+
+| Part | What changed |
+|---|---|
+| Rule | `staff_office_items` replaces `staff_office_item`; places come from Balance `Staff: Office Box Slots` (2). Hours add across items; each is used up on confirming the day; a full box refuses a third ("The Office box is full."); taking out removes the named item; old saves load their one item. |
+| Screen | The long box is two equal boxes. The empty first box keeps "No Office item placed"; the second has no words. Yesterday's "box is full" note and "instead of {name}" button are gone. |
+| Words | `assign.office_hint` and `assign.office_one_rule` say the box holds {count} items; `assign.office_full` now reads "The Office box is full."; `assign.office_place_replace` removed (my own row from the day before); `assign.office_has_it` is no longer asked for (left in the workbook). |
+| Tests | Four new in `test_tester_reports_1201` (two items and their hours, taking one out, an old save, the drawing); three older staff tests follow the new rule. |
+
+### Office box places are squares that the item fills (2026-12-02, Cameron)
+
+Cameron: each place holds one item, so "the icon and description should fill the box. make each box squares and balance the image and text evenly." Each place is now a square as wide as its half of the box (`TaskBox.make_square`); a placed item fills it (`TaskChip.setup_item_fill`): the picture in the upper half, the name a size above an ordinary label and the description below it, centred. The empty first place keeps its one line, centred; the second still has no words. One test added (`test_tester_reports_1201`: squares, the item filling its box across and down, picture and words about equal in height).
+
+### Office box places 30% smaller, uses left on their own row (2026-12-02, Cameron)
+
+Cameron: "decrease size by 30%, and put the uses left on the second row so there is no hanging value." The two squares now take 70% of the row between them and sit centred (`StaffAssignmentsView.OFFICE_PLACE_SHARE`); their words use the small label size so they fit the smaller square. The description row no longer ends in "· 2 uses left": that goes on a second row as "2 uses left" or "1 use left" (two new Text rows, `assign.box_uses_left`, `assign.box_uses_left_one`; the older "· {left} uses left" rows still serve the Items row). Two tests added.
+
+### Full gate: five fixes (2026-12-02)
+
+The first full gate since the 11-30 Office buttons work failed six checks. Two were mine of the last two days, three were older, one was load.
+
+| Check | Cause | Fix |
+|---|---|---|
+| Text sweep (Woodblock and the default look) and `report_test`: PaperworkButton outside its grid | Since the Office buttons became one grid (2026-11-30) the Catch Up on Paperwork tile kept a height from an earlier layout pass (169 px in a 122 px row) until something re-sorted the grid | `OfficeLayouts.resort_later` asks the grid to lay out again two frames after it is built |
+| `ui_style_parity_test` | Broadcast and Woodblock show the greyed "Promises · none owed" tile (Cameron, 2026-11-30); Living Office hides it | The test allows that one text |
+| `how_to_play_test` | The Sound card pushed the How to Play row below the screen; the click missed it | The driver scrolls the row into view (as `office_menus_test` now does) |
+| `venue_test` | Load: the Confirm clicks did not register in time; it passes alone and passed before | None; rerun |
+

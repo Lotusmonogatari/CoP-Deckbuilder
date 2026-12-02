@@ -79,7 +79,7 @@ func test_one_item_each_a_second_replaces_the_first() -> void:
 
 func test_you_cannot_give_more_than_you_hold() -> void:
 	assert_eq(GameState.staff_assign_item("SH15", GameState.OFFICE_BOX), "")
-	assert_eq(GameState.staff_item_refusal("SH15", GameState.OFFICE_BOX), StaffTasks.REFUSE_ITEM_HAVE, "the box holds one")
+	assert_eq(GameState.staff_item_refusal("SH15", GameState.OFFICE_BOX), StaffTasks.REFUSE_ITEM_NONE, "only one of it, so it cannot fill the second place")
 	GameState.inventory["SH05"] = 1
 	assert_eq(GameState.staff_assign_item("SH05", "SF04"), "")
 	assert_eq(GameState.staff_item_refusal("SH05", "SF15"), StaffTasks.REFUSE_ITEM_NONE, "only one tea")

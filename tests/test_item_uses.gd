@@ -146,7 +146,7 @@ func test_the_printer_adds_three_tasks_past_the_maximum() -> void:
 	assert_eq(GameState.staff_item_refusal("SH36", GameState.OFFICE_BOX), "")
 	assert_eq(GameState.staff_assign_item("SH36", GameState.OFFICE_BOX), "")
 	assert_eq(GameState.staff_day_pool.size(), before + 3)
-	assert_eq(GameState.staff_office_item, "", "it acts at once, nothing sits in the box")
+	assert_true(GameState.staff_office_items.is_empty(), "it acts at once, nothing sits in the box")
 	assert_eq(GameState.item_uses_left("SH36"), 2)
 	var uids := {}
 	for entry: Dictionary in GameState.staff_day_pool:

@@ -202,7 +202,7 @@ func test_a_kaiju_item_in_the_office_box_spends_one_use_a_confirmed_day() -> voi
 	assert_eq(GameState.staff_confirm_day(), "")
 	assert_eq(GameState.item_count("SH15"), 1, "still held, one use left")
 	assert_eq(GameState.item_uses_left("SH15"), 1)
-	assert_eq(GameState.staff_office_item, "")
+	assert_true(GameState.staff_office_items.is_empty())
 
 
 func test_an_item_in_the_office_box_can_be_taken_back_for_free() -> void:
@@ -210,7 +210,7 @@ func test_an_item_in_the_office_box_can_be_taken_back_for_free() -> void:
 	GameState.staff_ensure_day()
 	GameState.staff_assign_item("SH15", GameState.OFFICE_BOX)
 	GameState.staff_unassign_item(GameState.OFFICE_BOX)
-	assert_eq(GameState.staff_office_item, "")
+	assert_true(GameState.staff_office_items.is_empty())
 	assert_eq(GameState.item_count("SH15"), 1)
 	assert_eq(GameState.item_uses_left("SH15"), 2)
 

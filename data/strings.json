@@ -7541,8 +7541,8 @@
   {
     "key": "assign.office_hint",
     "where": "Staff Assignments, note under the Office box heading",
-    "english": "An item placed here changes the tasks of the next day or days, and is used up when you confirm the day. Items that act at once, such as the Printer, Shredder and Priority Inbox, are used from the Items row above and take effect the moment you use them.",
-    "placeholders": null,
+    "english": "The box holds {count} items. An item placed here changes the tasks of the next day or days, and is used up when you confirm the day. Items that act at once, such as the Printer, Shredder and Priority Inbox, are used from the Items row above and take effect the moment you use them.",
+    "placeholders": "count",
     "notes": "2026-11-17 panel P4 (Claude's draft)"
   },
   {
@@ -7695,8 +7695,8 @@
   {
     "key": "assign.office_one_rule",
     "where": "Item popup, the Office box rule",
-    "english": "Only one item can be in the Office box. It is used up when you confirm the day.",
-    "placeholders": null,
+    "english": "The Office box holds {count} items. Each is used up when you confirm the day.",
+    "placeholders": "count",
     "notes": "2026-11-16 staff assignments (Cameron). Claude's draft."
   },
   {
@@ -13795,5 +13795,26 @@
     "english": "Slide each one to the level you like. At 0 that sound is off.",
     "placeholders": null,
     "notes": "Audio (2026-12-01): Claude's draft for Cameron to reword."
+  },
+  {
+    "key": "assign.office_full",
+    "where": "Item popup, refusal: both places in the Office box are taken",
+    "english": "The Office box is full.",
+    "placeholders": null,
+    "notes": "Tester report 2026-12-02 (placing a second coffee or tea): Claude's draft for Cameron to reword."
+  },
+  {
+    "key": "assign.box_uses_left",
+    "where": "Staff Assignments, an Office box place: second row under the item's description",
+    "english": "{left} uses left",
+    "placeholders": "left",
+    "notes": "Cameron 2026-12-02 (Office box places): Claude's draft for Cameron to reword."
+  },
+  {
+    "key": "assign.box_uses_left_one",
+    "where": "Staff Assignments, an Office box place: second row when one use is left",
+    "english": "1 use left",
+    "placeholders": null,
+    "notes": "Cameron 2026-12-02 (Office box places): Claude's draft for Cameron to reword."
   }
 ]

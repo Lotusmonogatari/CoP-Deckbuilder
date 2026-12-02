@@ -133,6 +133,81 @@ func setup_item(item_id: String, title: String, icon_name: String, caption: Stri
 	column.add_child(note)
 
 
+## An item that fills the square it sits in (an Office box place, 2026-12-02): the picture takes the upper half and the name and
+## the description share the lower half, centred, so the two are balanced. Tapped, it opens its popup like any item card.
+func setup_item_fill(item_id: String, title: String, icon_name: String, caption: String, frame: Color, second_row: String = "") -> void:
+	uid = ITEM_PREFIX + item_id
+	giveable = true
+	_item_texture = ArtLoader.item_icon(icon_name)
+	name = "Item_" + item_id
+	mouse_filter = Control.MOUSE_FILTER_STOP
+	add_to_group("drag_claimers")
+	tooltip_text = title
+	size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	size_flags_vertical = Control.SIZE_EXPAND_FILL
+	var box := StyleBoxFlat.new()
+	box.bg_color = Color(0.13, 0.15, 0.2, 0.95)
+	box.border_color = frame
+	box.set_border_width_all(4)
+	box.set_corner_radius_all(10)
+	box.set_content_margin_all(8)
+	add_theme_stylebox_override("panel", box)
+	var column := VBoxContainer.new()
+	column.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	column.add_theme_constant_override("separation", 4)
+	add_child(column)
+	var picture := TextureRect.new()
+	picture.name = "FillPicture"
+	picture.texture = _item_texture
+	picture.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	picture.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	picture.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	picture.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	picture.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	picture.size_flags_stretch_ratio = 1.0
+	picture.custom_minimum_size = Vector2(0, 40)
+	column.add_child(picture)
+	var words := VBoxContainer.new()
+	words.name = "FillWords"
+	words.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	words.alignment = BoxContainer.ALIGNMENT_CENTER
+	words.add_theme_constant_override("separation", 2)
+	words.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	words.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	words.size_flags_stretch_ratio = 1.0
+	column.add_child(words)
+	var label := Label.new()
+	label.text = title
+	label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	label.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	# The places are small (a third of the row each): all the words use the small label size so they and the picture share the square.
+	label.theme_type_variation = "SmallLabel"
+	words.add_child(label)
+	var note := Label.new()
+	note.text = caption
+	note.theme_type_variation = "SmallLabel"
+	note.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	note.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	note.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	note.modulate = Color(1, 1, 1, 0.8)
+	note.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	words.add_child(note)
+	# The uses left sit on a row of their own, so no value hangs at the end of the description's last line.
+	if not second_row.is_empty():
+		var uses := Label.new()
+		uses.name = "FillUses"
+		uses.text = second_row
+		uses.theme_type_variation = "SmallLabel"
+		uses.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		uses.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		uses.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		uses.modulate = Color(1, 1, 1, 0.8)
+		uses.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		words.add_child(uses)
+
+
 func _gui_input(event: InputEvent) -> void:
 	if event is InputEventMouseButton and (event as InputEventMouseButton).button_index == MOUSE_BUTTON_LEFT:
 		var button := event as InputEventMouseButton

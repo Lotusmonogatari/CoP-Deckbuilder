@@ -26,6 +26,9 @@ const BLOCK_USED := Color(0.18, 0.2, 0.26)
 
 ## The rows of the screen. `handlers`: popup(uid), assign(uid, staff_id) and the other
 ## popup buttons, profile(staff_id), confirm().
+## How much of the row the Office box's places take together (each place is a square; 70% of the full-width pair, Cameron 2026-12-02).
+const OFFICE_PLACE_SHARE := 0.7
+
 static func rows(handlers: Dictionary, with_confirm: bool = true) -> Array[Control]:
 	var out: Array[Control] = []
 	var look := OfficeFrameStyles.look()
@@ -81,7 +84,7 @@ static func rows(handlers: Dictionary, with_confirm: bool = true) -> Array[Contr
 	out.append(items_card)
 	var office_card := OfficeFrameStyles.card(look, Text.say("assign.office_heading"))
 	office_card.name = "OfficeBoxCard"
-	office_card.get_node("Column").add_child(UiKit.line(Text.say("assign.office_hint"), "SmallLabel"))
+	office_card.get_node("Column").add_child(UiKit.line(Text.say("assign.office_hint", {"count": GameState.staff_office_slots()}), "SmallLabel"))
 	office_card.get_node("Column").add_child(_office_box(handlers))
 	out.append(office_card)
 
@@ -144,12 +147,14 @@ static func confirm_button(handlers: Dictionary) -> Button:
 
 ## The short note under a staff item card: what it does and (for the shelf)
 ## how many are still free.
-static func item_caption(item: Dictionary, free: int = -1) -> String:
+static func item_caption(item: Dictionary, free: int = -1, with_tail: bool = true) -> String:
 	var tail := "" if free < 0 else " " + Text.say("assign.item_left", {"free": free})
 	# An item with several uses shows the uses left on its next copy instead.
 	if int(item.get("uses", 1)) > 1 and int(item.get("uses_left", 0)) > 0:
 		tail = " " + (Text.say("assign.uses_left_one") if int(item["uses_left"]) == 1
 			else Text.say("assign.uses_left", {"left": int(item["uses_left"])}))
+	if not with_tail:
+		tail = ""   # the caller puts the uses left on a row of its own
 	match str(item.get("effect", "")):
 		"HOURS":
 			return (Text.say("assign.item_in_box_one") if int(item.get("hours", 0)) == 1
@@ -218,25 +223,63 @@ static func _items_row(handlers: Dictionary) -> Control:
 	return flow
 
 
-## The Office box: where an item that changes the next day's tasks is placed.
+## The uses left of an item with several uses, for the row under its description in an Office box place ("" for any other item).
+static func _uses_row(info: Dictionary) -> String:
+	if int(info.get("uses", 1)) <= 1 or int(info.get("uses_left", 0)) <= 0:
+		return ""
+	if int(info["uses_left"]) == 1:
+		return Text.say("assign.box_uses_left_one")
+	return Text.say("assign.box_uses_left", {"left": int(info["uses_left"])})
+
+
+## The Office box: where an item that changes the next day's tasks is placed. It is one long box divided into places (Balance
+## "Staff: Office Box Slots", two), filled from the left. An empty box says so in its first place; no other place has words.
 static func _office_box(handlers: Dictionary) -> Control:
-	var box := TaskBox.new()
-	box.setup(GameState.OFFICE_BOX)
-	var inside := HFlowContainer.new()
-	box.add_child(inside)
-	var placed := GameState.staff_office_item
-	if placed.is_empty():
-		var office_note := UiKit.line(Text.say("assign.office_empty"))
-		office_note.custom_minimum_size.x = 380
-		inside.add_child(office_note)
-	else:
-		var info := _item_info(placed)
-		var chip := TaskChip.new()
-		chip.setup_item(placed, str(info["name"]), str(info["icon"]), item_caption(info), FIT_COLORS["strong"], true, false)
-		chip.theme = card_theme()
-		chip.tapped.connect(handlers["popup"])
-		inside.add_child(chip)
-	return box
+	var row := HBoxContainer.new()
+	row.name = "OfficeBoxRow"
+	row.add_theme_constant_override("separation", 12)
+	var placed := GameState.staff_office_items
+	# The places are 30% smaller than half the row each, and sit centred: a spacer takes the rest, half each side.
+	var slots := GameState.staff_office_slots()
+	var share := OFFICE_PLACE_SHARE / float(slots)
+	row.add_child(_row_spacer((1.0 - OFFICE_PLACE_SHARE) / 2.0))
+	for slot in slots:
+		var box := TaskBox.new()
+		box.setup(GameState.OFFICE_BOX)
+		if slot > 0:
+			box.name = "TaskBox_%s_%d" % [GameState.OFFICE_BOX, slot + 1]
+		box.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		box.size_flags_stretch_ratio = share
+		box.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
+		box.make_square()   # each place is a square; one item fills it
+		row.add_child(box)
+		if slot < placed.size():
+			var info := _item_info(placed[slot])
+			var chip := TaskChip.new()
+			chip.setup_item_fill(placed[slot], str(info["name"]), str(info["icon"]), item_caption(info, -1, false), FIT_COLORS["strong"],
+				_uses_row(info))
+			chip.theme = card_theme()
+			chip.tapped.connect(handlers["popup"])
+			box.add_child(chip)
+		elif slot == 0:
+			var office_note := UiKit.line(Text.say("assign.office_empty"))
+			office_note.custom_minimum_size.x = 0
+			office_note.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+			office_note.size_flags_vertical = Control.SIZE_EXPAND_FILL
+			office_note.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+			office_note.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+			box.add_child(office_note)
+	row.add_child(_row_spacer((1.0 - OFFICE_PLACE_SHARE) / 2.0))
+	return row
+
+
+## Empty room on one side of the Office box's places.
+static func _row_spacer(ratio: float) -> Control:
+	var spacer := Control.new()
+	spacer.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	spacer.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	spacer.size_flags_stretch_ratio = ratio
+	return spacer
 
 
 static func _tray(given: Dictionary, handlers: Dictionary) -> Control:
@@ -657,8 +700,10 @@ static func item_popup_rows(item_id: String, handlers: Dictionary) -> Array[Cont
 	if int(info["uses"]) > 1:
 		out.append(UiKit.line(Text.say("assign.item_uses_line", {"left": int(info["uses_left"]), "full": int(info["uses"])})))
 	var instant := GameState.staff_item_is_instant(item_id)
-	out.append(UiKit.line(Text.say("assign.use_instant_rule" if instant
-		else ("assign.office_one_rule" if str(info["slot"]) == "Office" else "assign.item_one_each"))))
+	var rule := Text.say("assign.use_instant_rule") if instant else (
+		Text.say("assign.office_one_rule", {"count": GameState.staff_office_slots()}) if str(info["slot"]) == "Office"
+		else Text.say("assign.item_one_each"))
+	out.append(UiKit.line(rule))
 
 	if instant:
 		var why := ""
@@ -678,20 +723,20 @@ static func item_popup_rows(item_id: String, handlers: Dictionary) -> Array[Cont
 		return out
 
 	if str(info["slot"]) == "Office":
-		var holder := GameState.staff_office_item == item_id
+		var holder := GameState.staff_office_items.has(item_id)
 		var refusal := ""
 		match GameState.staff_item_refusal(item_id, GameState.OFFICE_BOX):
 			StaffTasks.REFUSE_LOCKED:
 				refusal = Text.say("assign.tile_locked")
-			StaffTasks.REFUSE_ITEM_HAVE:
-				refusal = Text.say("assign.office_has_it")
+			StaffTasks.REFUSE_OFFICE_FULL:
+				refusal = Text.say("assign.office_full")
 			StaffTasks.REFUSE_ITEM_NONE:
 				refusal = Text.say("assign.tile_none_left")
 		var place := UiKit.action_button(Text.say("assign.office_place"), refusal,
 			handlers["assign_item"].bind(item_id, GameState.OFFICE_BOX), 100.0)
 		place.name = "PlaceInOfficeButton"
 		out.append(place)
-		var take := UiKit.action_button(Text.say("assign.no_assignment"), "", handlers["unassign_item"].bind(GameState.OFFICE_BOX), 100.0)
+		var take := UiKit.action_button(Text.say("assign.no_assignment"), "", handlers["unassign_item"].bind(GameState.OFFICE_BOX, item_id), 100.0)
 		take.name = "NoAssignmentButton"
 		take.disabled = not holder or GameState.staff_day_confirmed
 		out.append(take)

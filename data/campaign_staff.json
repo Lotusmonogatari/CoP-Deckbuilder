@@ -15,7 +15,7 @@
     "gift_neutral_loyalty": null,
     "gift_dislike_loyalty": null,
     "available": "office",
-    "note": "DRAFT: placeholder name, biography and role line; Cameron will rename."
+    "note": null
   },
   {
     "staff_id": "CS02",
@@ -33,7 +33,7 @@
     "gift_neutral_loyalty": null,
     "gift_dislike_loyalty": null,
     "available": "chain",
-    "note": "DRAFT: placeholder name, biography and role line; Cameron will rename."
+    "note": null
   },
   {
     "staff_id": "CS03",
@@ -51,7 +51,7 @@
     "gift_neutral_loyalty": null,
     "gift_dislike_loyalty": null,
     "available": "office",
-    "note": "DRAFT: placeholder name, biography and role line; Cameron will rename."
+    "note": null
   },
   {
     "staff_id": "CS04",
@@ -69,7 +69,7 @@
     "gift_neutral_loyalty": null,
     "gift_dislike_loyalty": null,
     "available": "chain",
-    "note": "DRAFT: placeholder name, biography and role line; Cameron will rename."
+    "note": null
   },
   {
     "staff_id": "CS05",
@@ -87,7 +87,7 @@
     "gift_neutral_loyalty": null,
     "gift_dislike_loyalty": null,
     "available": "office",
-    "note": "DRAFT: placeholder name, biography and role line; Cameron will rename."
+    "note": null
   },
   {
     "staff_id": "CS06",
@@ -105,6 +105,6 @@
     "gift_neutral_loyalty": null,
     "gift_dislike_loyalty": null,
     "available": "chain",
-    "note": "DRAFT: placeholder name, biography and role line; Cameron will rename."
+    "note": null
   }
 ]

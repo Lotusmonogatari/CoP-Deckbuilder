@@ -28,6 +28,7 @@ const REFUSE_UNKNOWN := "unknown"
 const REFUSE_ITEM_HAVE := "item_have"    # they already have this item
 const REFUSE_ITEM_NONE := "item_none"    # none left to give
 const REFUSE_NOTHING := "nothing"        # an Office item with nothing to act on
+const REFUSE_OFFICE_FULL := "office_full"  # every place in the Office box is taken
 const REFUSE_ITEM_SLOT := "item_slot"    # a person item for the Office box, or the reverse
 
 ## Effect names the Staff Assignments tab may use.

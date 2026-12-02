@@ -43,6 +43,10 @@ func _run() -> void:
 
 func _report(screen_name: String, style: String, reference: Array, texts: Array) -> void:
 	for text: String in texts:
+		# Broadcast and Woodblock keep every unlocked button on the screen, greyed with its reason (Cameron, 2026-11-30), so the
+		# Promises tile reads "Promises · none owed" there while Living Office hides it: the one difference the arrangement makes.
+		if text == Text.say("office.promises_none"):
+			continue
 		if not reference.has(text):
 			_failures.append("%s: %s shows '%s', which %s does not" % [screen_name, style, text, UiStyles.ALL[0]])
 	for text: String in reference:
