@@ -405,6 +405,12 @@ var transition_memory: Dictionary = {}
 ## saved; cleared when a level begins.
 var opponent_lines_said: Dictionary = {}
 
+## The same for what the player has said ({line text: order said}), so CardCues
+## picks a line not yet said this level first (2026-12-02, Cameron's content-
+## balance review: player lines repeated about one time in five). Not saved;
+## cleared when a level begins.
+var player_lines_said: Dictionary = {}
+
 ## Same shape, for the Party Steering Committee check-in (ST22).
 var steering_committee_active := false
 
@@ -6449,6 +6455,7 @@ func begin_level(runner: LevelRunner) -> void:
 	level_runner = runner
 	transition_memory = {}
 	opponent_lines_said = {}
+	player_lines_said = {}
 	bill_stance = {}
 	bill_assist = BillAssist.empty()
 	mid_stage = false

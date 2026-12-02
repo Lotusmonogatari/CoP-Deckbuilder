@@ -66,10 +66,21 @@ static func for_move(opponent: Dictionary, verb: String, stage_id: String, turn:
 			BillStance.sides(bill, DataDB.law_effects, GameState._party_tier_booster_ids()),
 			Levers.whole("member_stance_split_party_abstain_percent"),
 			_player_side(bill_id))
-		var about_bill: Array[String] = DataDB.get_bill_opponent_cue_lines(bill_id, opp_id, bill_suit, verb, allowed)
+		# The shared demanding-ally lines fit any bill, so they are kept to a share of an
+		# ally's lines (Balance "Opponent Cues: Ally Line Chance", 2026-12-02: they were
+		# 64% of what an allied opponent said); with no line of the bill's own for the
+		# move they are all there is, as before.
+		var about_bill: Array[String] = DataDB.get_bill_opponent_cue_lines(bill_id, opp_id, bill_suit, verb, allowed, false)
+		var no_own_lines := about_bill.is_empty()
 		var leader_line := MemberStance.leader_line(opponent, bill, DataDB.parties)
 		if not leader_line.is_empty():
 			about_bill.append(leader_line)
+		if allowed.has(MemberStance.ALLY):
+			var ally: Array[String] = DataDB.get_ally_opponent_cue_lines(bill_suit, verb)
+			var with_ally := no_own_lines \
+				or (absi(hash("%s|%s|%s|%d|ally" % [opp_id, verb, stage_id, turn])) % 100) < Levers.whole("opponent_cues_ally_line_chance")
+			if with_ally:
+				about_bill.append_array(ally)
 		if not about_bill.is_empty():
 			var picked := pick_unused(about_bill, GameState.opponent_lines_said,
 				_index_for(opp_id, verb, stage_id, turn))

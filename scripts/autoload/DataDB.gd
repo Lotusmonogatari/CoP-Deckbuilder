@@ -1315,7 +1315,7 @@ func get_reply_player_cue_lines(reply_kind: String, suit: String, stance: String
 ## empty keeps every line. Within each scope, the opponent's own lines come
 ## first, then the style's, whichever has a line on an allowed side.
 func get_bill_opponent_cue_lines(bill_id: String, opp_id: String, suit: String, verb: String,
-		allowed_sides: Array = []) -> Array[String]:
+		allowed_sides: Array = [], include_ally: bool = true) -> Array[String]:
 	var lines: Array[String] = []
 	for scope: String in content_keys(bill_id):
 		for who in [opp_id, suit]:
@@ -1334,9 +1334,17 @@ func get_bill_opponent_cue_lines(bill_id: String, opp_id: String, suit: String, 
 				break
 	# A same-side speaker also has the shared demanding-ally lines, which fit
 	# any bill.
-	if allowed_sides.has(MemberStance.ALLY):
-		for line: Variant in _ally_opponent_cues.get("%s|%s" % [suit, verb], []):
-			lines.append(str(line))
+	if include_ally and allowed_sides.has(MemberStance.ALLY):
+		lines.append_array(get_ally_opponent_cue_lines(suit, verb))
+	return lines
+
+
+## The shared demanding-ally lines for a suit and verb: they fit any bill, and
+## only a same-side speaker says them (Opponent Cues rows with an Ally side).
+func get_ally_opponent_cue_lines(suit: String, verb: String) -> Array[String]:
+	var lines: Array[String] = []
+	for line: Variant in _ally_opponent_cues.get("%s|%s" % [suit, verb], []):
+		lines.append(str(line))
 	return lines
 
 

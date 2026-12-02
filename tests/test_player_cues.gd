@@ -5,6 +5,7 @@ extends GutTest
 
 var _cues_before: Array = []
 var _card_cues_before: Dictionary = {}
+var _balance_before: Dictionary = {}
 
 const CARD := "C01"
 
@@ -12,9 +13,13 @@ const CARD := "C01"
 func before_each() -> void:
 	_cues_before = DataDB.player_cues.duplicate(true)
 	_card_cues_before = DataDB.card_cues.duplicate(true)
+	_balance_before = Levers.balance.duplicate(true)
 
 
 func after_each() -> void:
+	# Restored in place: Levers.balance and DataDB.balance are the same dictionary.
+	Levers.balance.clear()
+	Levers.balance.merge(_balance_before)
 	DataDB.player_cues = _cues_before.duplicate(true)
 	DataDB.card_cues = _card_cues_before.duplicate(true)
 	DataDB._build_lookups()
@@ -94,6 +99,8 @@ func test_a_reply_for_the_question_kind_comes_before_the_bills_own_lines() -> vo
 		"bill_ids": ["BI01"], "stance": null, "cue_1": "Bill slogan."}
 	DataDB.player_cues = [_reply("PL01", "Cost", "Support", "It is worth the price."), bill_line]
 	DataDB._build_lookups()
+	# The bill's own lines only take the turn first at a chance (2026-12-02); at 0 the reply always does.
+	Levers.balance["player_cues_bill_before_reply_chance"] = 0
 	assert_eq(CardCues.for_card(CARD, "ST02", 1, {"gained": 2}, "BI01", "Support", "Cost")["text"],
 		"It is worth the price.")
 	# Another kind of question, or no kind, falls back to the bill's lines.

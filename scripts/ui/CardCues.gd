@@ -41,59 +41,79 @@ static func speaker() -> String:
 ## when the question has no kind or no reply is written for it.
 static func for_card(card_id: String, stage_id: String, turn: int,
 		applied: Dictionary = {}, bill_id: String = "", lean: String = "",
-		reply_kind: String = "", theme: String = "") -> Dictionary:
+		reply_kind: String = "", theme: String = "", said: Dictionary = {}) -> Dictionary:
 	var suit := str(DataDB.get_card(card_id).get("suit", ""))
-	if not suit.is_empty() and not bill_id.is_empty() and not reply_kind.is_empty():
+	var moment_now := _index_for(card_id, stage_id, turn)
+	# A level about a bill: the lines written for that bill (for the lean the
+	# player took) and the room's own topic lines. They are looked up first so
+	# the choice between them and the shared reply template can be made.
+	var about_bill: Array = []
+	var room_lines: Array = []
+	if not suit.is_empty() and not bill_id.is_empty():
+		about_bill = DataDB.get_bill_player_cue_lines(bill_id, suit, verb_for(applied), lean)
+		room_lines = DataDB.get_room_player_cue_lines(stage_id, suit, verb_for(applied), lean)
+	# 2026-12-02 (Cameron's content-balance review): the reply template used to
+	# come first on almost every turn, so 92% of what the player said in a bill
+	# level was the same shared lines. Now the bill's and the room's own lines
+	# are tried first at Balance "Player Cues: Bill Before Reply Chance".
+	var bill_first := (not about_bill.is_empty() or not room_lines.is_empty()) \
+		and use_room_line(absi(hash("%d|billfirst" % moment_now)), Levers.whole("player_cues_bill_before_reply_chance"))
+	if not suit.is_empty() and not bill_id.is_empty() and not reply_kind.is_empty() and not bill_first:
 		var replies: Array = DataDB.get_reply_player_cue_lines(reply_kind, suit, lean)
 		if not replies.is_empty():
 			var index := _index_for(card_id, stage_id, turn)
-			var reply: Dictionary = replies[index % replies.size()]
+			var reply: Dictionary = _pick_said(replies, index, said)
 			return {"text": fill_bill(str(reply.get("text", "")), bill_id, index),
 					"line_id": str(reply.get("line_id", ""))}
 	if not suit.is_empty() and not bill_id.is_empty():
-		# A level about a bill (2026-10-18): lines written for that bill, and
-		# for the lean the player took, come before every other tier.
-		var about_bill: Array = DataDB.get_bill_player_cue_lines(bill_id, suit, verb_for(applied), lean)
 		# Now and then the room's own topic line on the player's side instead
 		# (Balance "Player Cues: Room Line Chance"; Cameron, 2026-11-09).
-		var room_lines: Array = DataDB.get_room_player_cue_lines(stage_id, suit, verb_for(applied), lean)
-		var moment := _index_for(card_id, stage_id, turn)
-		if not room_lines.is_empty() and use_room_line(moment, Levers.whole("player_cues_room_line_chance")):
-			var room: Dictionary = room_lines[(moment / 100) % room_lines.size()]
+		if not room_lines.is_empty() and use_room_line(moment_now, Levers.whole("player_cues_room_line_chance")):
+			var room: Dictionary = _pick_said(room_lines, moment_now / 100, said)
 			return {"text": str(room.get("text", "")), "line_id": str(room.get("line_id", ""))}
 		if not about_bill.is_empty():
-			var chosen: Dictionary = about_bill[_index_for(card_id, stage_id, turn) % about_bill.size()]
+			var chosen: Dictionary = _pick_said(about_bill, moment_now, said)
 			return {"text": str(chosen.get("text", "")), "line_id": str(chosen.get("line_id", ""))}
 	if not suit.is_empty():
 		var verb := verb_for(applied)
-		var moment_now := _index_for(card_id, stage_id, turn)
 		# M14 (2026-12-01): a reply that fits the question's theme, at the theme lever's chance, comes before the room's own and shared rows.
 		var themed: Array = DataDB.get_theme_player_cue_lines(theme, suit, verb, stage_id)
 		if not themed.is_empty() and use_room_line(absi(hash("%d|theme" % moment_now)), Levers.whole("player_cues_theme_line_chance")):
-			var said: Dictionary = themed[(moment_now / 100) % themed.size()]
-			return {"text": str(said.get("text", "")), "line_id": str(said.get("line_id", ""))}
+			var said_theme: Dictionary = _pick_said(themed, moment_now / 100, said)
+			return {"text": str(said_theme.get("text", "")), "line_id": str(said_theme.get("line_id", ""))}
 		# M13: when the room has its own rows and shared rows for this suit and move, the own rows play at the lever's chance, the shared rest.
 		var split := DataDB.get_player_cue_split(suit, verb, stage_id)
 		if not split.is_empty():
 			var side := "own" if use_room_line(absi(hash("%d|own" % moment_now)), Levers.whole("player_cues_own_room_row_chance")) else "rest"
-			var side_lines: Array = split[side]
-			var said_here: Dictionary = side_lines[(moment_now / 100) % side_lines.size()]
+			var said_here: Dictionary = _pick_said(split[side], moment_now / 100, said)
 			return {"text": str(said_here.get("text", "")), "line_id": str(said_here.get("line_id", ""))}
 		var by_suit: Array = DataDB.get_player_cue_lines(suit, verb, stage_id)
 		if not by_suit.is_empty():
-			var picked: Dictionary = by_suit[_index_for(card_id, stage_id, turn) % by_suit.size()]
+			var picked: Dictionary = _pick_said(by_suit, moment_now, said)
 			return {"text": str(picked.get("text", "")), "line_id": str(picked.get("line_id", ""))}
 
 	var lines: Array = DataDB.card_cues.get(card_id, [])
 	if lines.is_empty():
 		return {"text": "", "line_id": ""}
 
-	var which := _index_for(card_id, stage_id, turn) % lines.size()
+	var which := moment_now % lines.size()
 	return {
 		"text": str(lines[which]),
 		# The same numbering the workbook uses: Cue 1 is _1, not _0.
 		"line_id": "%s_%d" % [card_id, which + 1],
 	}
+
+
+## One entry of `pool` ({"text", "line_id"}): a line not yet said this level
+## when there is one, chosen by `index`; once all have been said, the one said
+## longest ago (OpponentCues.pick_unused). `said` records it ({text: order}).
+## With no memory handed in (`said` empty and thrown away) this is the old
+## stable pick: the same moment always reads the same.
+static func _pick_said(pool: Array, index: int, said: Dictionary) -> Dictionary:
+	var texts: Array = []
+	for entry: Variant in pool:
+		texts.append(str((entry as Dictionary).get("text", "")))
+	return pool[OpponentCues.pick_unused(texts, said, index)]
 
 
 ## True on roughly `chance` percent of moments: whether a room line is used.

@@ -475,5 +475,7 @@
   "player_cues_own_room_row_chance": 50,
   "audio_default_volume": 50,
   "staff_office_box_slots": 2,
+  "player_cues_bill_before_reply_chance": 70,
+  "opponent_cues_ally_line_chance": 25,
   "xp_tiers": {}
 }
