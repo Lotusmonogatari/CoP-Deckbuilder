@@ -9,6 +9,9 @@ extends GutTest
 ## Ministries, in the words that follow "Ministry of" / "Minister of".
 const MINISTRIES := ["Agriculture", "Construction and Development", "Ethics and Prosecution",
 	"Finance", "Foreign Affairs", "Government Administration", "War", "the Environment"]
+## Also named in the text (Cameron, 2026-12-02): his visitor questions say "Ministry of the National Assembly", and the Lore Databook's cabinet
+## lists a Minister of the National Assembly. Opponents has no such minister, so the list the data is compared with stays MINISTRIES.
+const TEXT_ONLY_MINISTRIES := ["the National Assembly"]
 ## Committees, in the words that follow "Committee on".
 const COMMITTEES := ["Agriculture", "Construction and Development", "Ethics and Prosecution",
 	"Finance", "Foreign Affairs", "Government Administration", "War", "the Environment",
@@ -51,7 +54,7 @@ func test_a_named_ministry_or_minister_is_a_canon_one() -> void:
 	for pair: Array in _strings():
 		for hit in named.search_all(str(pair[1])):
 			var topic := hit.get_string(1)
-			assert_true(_starts_with_one_of(topic, MINISTRIES),
+			assert_true(_starts_with_one_of(topic, MINISTRIES + TEXT_ONLY_MINISTRIES),
 				"%s names '%s', which is not a canon ministry: %s" % [pair[0], topic, str(pair[1]).left(100)])
 
 

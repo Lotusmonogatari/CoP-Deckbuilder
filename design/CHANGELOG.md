@@ -2864,3 +2864,16 @@ The first full gate since the 11-30 Office buttons work failed six checks. Two w
 | `how_to_play_test` | The Sound card pushed the How to Play row below the screen; the click missed it | The driver scrolls the row into view (as `office_menus_test` now does) |
 | `venue_test` | Load: the Confirm clicks did not register in time; it passes alone and passed before | None; rerun |
 
+## Two more tester reports: the Campaign Office freeze, and the promise clock (2026-12-02, Cameron; branch `claude/focused-rubin-dz896z`)
+
+Reports `CoP-report-20261202-002738-560` (a crash: the game froze after the Campaign Office's how-to pages, and again on every re-entry) and `-001901-382` (promise hours "due in" did not change after a level).
+
+| Report | Cause | Fix |
+|---|---|---|
+| 560 | The Campaign Office's status card works out party alignment from the votes. The CPTPP bills BI51 and BI52 have a blank Salience on their party positions, and `float(null)` stopped the sum, leaving the screen half drawn behind a modal. | `PartyAlignment.score` counts a blank salience as a typical bill (Balance `party_salience_reference`, 50). Two tests. The blank cells are the workbook's to fill if the weights matter. |
+| 382 | By design (2026-11-04): promise deadlines pause during a level and move on by the level's hours, so they read the same afterward. Doing a promise spends hours, so those change. | Nothing changed. Cameron to say if the clock should run through a level. |
+
+The canon-name test also allows "Ministry of the National Assembly" in text (Cameron's new visitor questions say it; the Lore Databook's cabinet lists a Minister of the National Assembly). The list the data is compared with is unchanged.
+
+The work branch was merged into `main` after Cameron's workbook uploads (opponent pictures, 7 visitor questions, 6 venue lines, 6 Campaign Staff rows): his workbook kept, my text and Balance rows reapplied on top.
+

@@ -59,3 +59,18 @@ func test_the_real_floor_votes_carry_positions_to_read() -> void:
 	var bill: Dictionary = DataDB.floor_votes["BI01"]
 	assert_gt((bill["positions"] as Array).size(), 0)
 	assert_true((bill["positions"][0] as Dictionary).has("disposition"))
+
+
+func test_a_position_with_a_blank_salience_counts_as_a_typical_bill_and_does_not_stop_the_sum() -> void:
+	# The CPTPP bills (BI51, BI52) had a blank Salience; the Campaign Office froze for a player who had voted on them (2026-12-02).
+	var blank := {"positions": [{"party_id": PARTY, "disposition": "Supportive", "salience": null}]}
+	var bills := {"B1": blank, "B2": _bill("Supportive", 50)}
+	assert_eq(PartyAlignment.score([_vote("B1", "Yes"), _vote("B2", "No")], bills, PARTY, 50.0), 50, "agreed 50, disagreed 50")
+	assert_eq(PartyAlignment.score([_vote("B1", "Yes")], {"B1": blank}, PARTY, 50.0), 100)
+
+
+func test_the_real_cptpp_bills_can_be_voted_on_without_an_error() -> void:
+	var book := [_vote("BI51", "Yes"), _vote("BI52", "No")]
+	var bills := {"BI51": DataDB.floor_votes.get("BI51", {}), "BI52": DataDB.floor_votes.get("BI52", {})}
+	var result := PartyAlignment.score(book, bills, "PT01", Levers.num("party_salience_reference"))
+	assert_between(result, 0, 100)

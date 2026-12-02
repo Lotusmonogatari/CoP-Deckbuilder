@@ -3063,7 +3063,7 @@ func party_alignment() -> int:
 				if str(composed.get("bill_id", "")) == bill_id:
 					bill = composed
 		bills[bill_id] = bill
-	return PartyAlignment.score(statute_book, bills, own_party_id())
+	return PartyAlignment.score(statute_book, bills, own_party_id(), Levers.num("party_salience_reference"))
 
 
 ## The campaign's part of a week's end, after the dues and the staff wages and before the strength step: campaign staff wages from the fund,

@@ -19,7 +19,9 @@ const OPPOSED := "Opposed"
 
 
 ## `book` is the statute book, `bills` {bill_id: the bill's Dictionary with its `positions`}, `own_party` the player's party ID.
-static func score(book: Array, bills: Dictionary, own_party: String) -> int:
+## `blank_weight` is the weight of a bill whose position has no salience (a blank workbook cell, as the CPTPP bills BI51 and BI52 had): it counts
+## as a typical bill rather than stopping the sum (tester report, 2026-12-02: the Campaign Office froze for a player who had voted on them).
+static func score(book: Array, bills: Dictionary, own_party: String, blank_weight: float = 1.0) -> int:
 	var agreed := 0.0
 	var disagreed := 0.0
 	for law: Variant in book:
@@ -31,7 +33,8 @@ static func score(book: Array, bills: Dictionary, own_party: String) -> int:
 		var disposition := str(position.get("disposition", NEUTRAL))
 		if position.is_empty() or disposition == NEUTRAL:
 			continue
-		var weight := absf(float(position.get("salience", 0)))
+		var salience: Variant = position.get("salience")
+		var weight := blank_weight if salience == null else absf(float(salience))
 		var vote := str(entry.get("player_vote", ""))
 		var with_party := (disposition == SUPPORTIVE and vote == "Yes") or (disposition == OPPOSED and vote == "No")
 		if with_party:
