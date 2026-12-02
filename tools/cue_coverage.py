@@ -60,6 +60,7 @@ class World:
         self.components = {c["component_id"]: c for c in load("bill_components.json")}
         self.templates = load("bill_level_templates.json")
         self.balance = load("balance.json")
+        self.ally_chance = int(self.balance.get("opponent_cues_ally_line_chance", 100)) if isinstance(self.balance, dict) else 100
         self.split = int(self.balance.get("member_stance_split_party_abstain_percent", SPLIT_PERCENT)
                          if isinstance(self.balance, dict) else SPLIT_PERCENT)
         # Current lines per (scope, suit, verb) by side.
@@ -265,7 +266,11 @@ def needs(world, samples, pct):
     for key, lists in per.items():
         have = world.have[key]
         N, F, A = have[NEUTRAL], have[FOR], have[AGAINST]
-        L = have[ALLY] + world.shared_ally[(key[1], key[2])]
+        # The shared Ally lines join an ally's pool on only a share of the draws (Balance "Opponent Cues: Ally Line Chance",
+        # 2026-12-02), so they cover that share of the draws and no more.
+        share = world.ally_chance / 100.0
+        ally_draws = max(percentile(lists[f"na|{FOR}"], pct), percentile(lists[f"na|{AGAINST}"], pct))
+        L = have[ALLY] + min(world.shared_ally[(key[1], key[2])], -(-int(round(ally_draws * share * 100)) // 100))
         add = collections.Counter()
         add[NEUTRAL] = max(0, percentile(lists["n"], pct) - N)
         N2 = N + add[NEUTRAL]
@@ -277,6 +282,10 @@ def needs(world, samples, pct):
         for p_side, o_side in ((FOR, AGAINST), (AGAINST, FOR)):
             have_all = N2 + have[o_side] + add[o_side] + L + add[ALLY]
             add[ALLY] += max(0, percentile(lists[f"all|{p_side}"], pct) - have_all)
+        # An ally's pool is the bill's Neutral lines plus its Ally lines; the shared Ally lines are already counted above at their
+        # share, so what is still missing is per bill, and a Neutral line serves an ally too (2026-12-02).
+        add[NEUTRAL] += add[ALLY]
+        add[ALLY] = 0
         if sum(add.values()):
             out[key] = add
     return out

@@ -2902,3 +2902,32 @@ The report (kind "Unclear wording", Android, Woodblock, week 7, 18.11.21): a pop
 | Game-found layout notes were noise | "Back overlaps Back", "StaffAssignmentsButton overlaps ConfirmDayButton" and the like were the Office's buttons sitting under the open panel. `ControlProbe` now flags anything drawn before an open `Overlay` as covered, and `test_report_pieces` has a test that fails without it |
 
 Not changed, for Cameron: a day that ends while the player is inside a level settles at once, confirmed or not, so a player who had not confirmed gets the penalties without a chance to act (2026-11-16 rule). Options: keep; or show the report before Staff Assignments can open; or let an unconfirmed day carry its plan over. The tester's exact history before the report was not in the log, so the late-report cause is inferred, not reproduced.
+
+## Bill levels hear the bill, not shared lines (2026-12-02, Cameron; branch `ccr-f53f8c6a-hvcfh4`)
+
+Cameron: playthroughs of bill levels felt dominated by general content, which should not happen. A count over 2,000 simulated 30-turn stretches (every bill level, the real data and rules) showed why, and the same simulation after the fixes is below. All four fixes Cameron picked were built; the numbers 70 and 25 are drafts for him to change in the Balance tab.
+
+| What was measured (30 turns) | Before | After |
+|---|---|---|
+| Player lines from shared reply templates | 92% | 27% (mean; 31% of single stretches pass 30%) |
+| Player lines that are the bill's own or the room's | 8% | 73% |
+| Player lines repeated in a stretch (14 before; with no memory) | 14 | under 1 |
+| Opponent lines from the shared general pool | under 1% | under 1% |
+| An allied opponent's lines that are the shared demanding-ally lines | 64% | about 7% overall (25% of an ally's draws) |
+| Opponent lines repeated in a stretch | not measured | 2.7 of about 29 before the new lines (re-measured below) |
+
+| Change | Where |
+|---|---|
+| A. The bill's and the room's own player lines come before the shared reply template at 70% | `CardCues.for_card`; Balance `Player Cues: Bill Before Reply Chance` |
+| B. The shared demanding-ally opponent lines join an ally's lines only on 25% of draws (all of them when the bill wrote nothing for that move) | `OpponentCues.for_move`, `DataDB.get_ally_opponent_cue_lines`; Balance `Opponent Cues: Ally Line Chance` |
+| Player no-repeat memory, like the opponents have | `GameState.player_lines_said`, passed to `CardCues.for_card` |
+| C. A Transition Dialogue row with Character ID `OPPONENT` plays for whichever opponent speaks in a level about its bill; 250 drafted rows (five per bill: three neutral, one Support, one Oppose) | `StageTransition`, the exporter's check (an OPPONENT row needs a Bill ID) |
+| D. Opponent bill lines for every pool `tools/cue_coverage.py` listed as short: 427 new lines in 306 Opponent Cues rows | Opponent Cues tab; the tool now counts the shared ally lines at their 25% share |
+
+Findings along the way, for Cameron:
+
+- **BI51 and BI52 need no level lines.** They are story votes (Decision! scenes DS08 and DS09), so the "no lines" cells I first listed were not a gap.
+- **Four older tests had been checking nothing.** A blank Decision Scene cell reads as the text `<null>`, so every bill was skipped as a "story vote". They now check the real bills. One expectation was stale ("exactly fifteen" player lines; BI08 has twenty) and is now "at least fifteen".
+- **The gate's coverage warning for drafted and sponsored bills is still on.** Bill parts (components) need about 370 more neutral lines to cover 30 turns without a repeat; I did not write them (they belong to bills the player drafts or is sponsored). Run `tools/cue_coverage.py` to see the list.
+- Theme-row (M14) lines were not added in this round.
+- All new lines are Claude drafts for Cameron to rewrite; the 250 transition lines are templated from each bill's own fields (who gains, who pays, the risk, the middle ground, the case for and against).
