@@ -2945,8 +2945,6 @@ Cameron's content writer answered the gap list (`design/review/CUE_GAPS_2026-12-
 | Written-bill Neutral Emotional attack lines retagged For or Against (text unchanged) | 18 |
 | New side-neutral Emotional attack lines for those 18 bills, so allies and critics keep a Neutral pool | 18 |
 
-Left as the writer wrote them, on Cameron's word: the Singapore line (CB162), and the "ever" in CB145's "Has your camp ever bought a commuter pass?". Only new content was touched.
-
-Known failing check, for Cameron: `tests/test_component_content.gd` (`test_component_lines_are_short_and_use_no_clock_words`) rejects "ever" in that line, so the full gate stays red until the line drops the word or the test allows it. Nothing was skipped.
+Left as the writer wrote them, on Cameron's word: the Singapore line (CB162). The one clock word, "ever" in CB145's commuter-pass line, was dropped at Cameron's word ("Has your camp bought a commuter pass?"), so `tests/test_component_content.gd` passes. Only new content was touched.
 
 All new lines are Claude or writer drafts for Cameron to rewrite; the part frames are deliberately plain and are good first targets for his own wording.
