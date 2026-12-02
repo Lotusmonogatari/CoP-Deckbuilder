@@ -7282,9 +7282,9 @@
   {
     "key": "assign.report_date",
     "where": "Day report, date",
-    "english": "{date}",
+    "english": "Settled for {date}, the day that just ended. Today's tasks are separate and keep their own plan.",
     "placeholders": "date",
-    "notes": "2026-11-16 staff assignments (Cameron). Claude's draft."
+    "notes": "2026-11-16 staff assignments (Cameron). Claude's draft. Reworded 2026-12-02 (a tester's report): the heading was a bare date, so a late report read as being about today's locked plan."
   },
   {
     "key": "assign.report_line",

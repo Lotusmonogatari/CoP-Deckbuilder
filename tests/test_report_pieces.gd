@@ -219,3 +219,34 @@ func test_actions_given_as_a_packed_array_still_appear() -> void:
 	log.add(1.0, "press", "Marketplace")
 	var text := ReportCard.to_text({"actions": log.lines(2.0)})
 	assert_string_contains(text, "Marketplace")
+
+
+func test_buttons_under_an_open_panel_are_not_reported_against_its_buttons() -> void:
+	# A tester's report (2026-12-02): with Staff Assignments open the game said the Office's Staff Assignments button
+	# "overlapped" its Confirm button and Back "overlapped" Back. The Office's buttons sit under the panel and cannot be pressed.
+	var root := Control.new()
+	root.size = Vector2(1080, 2340)
+	add_child_autofree(root)
+	var office_button := Button.new()
+	office_button.name = "OfficeButton"
+	office_button.position = Vector2(40, 2178)
+	office_button.size = Vector2(300, 120)
+	root.add_child(office_button)
+	var panel := Overlay.new()
+	panel.size = Vector2(1080, 2340)
+	root.add_child(panel)
+	var panel_button := Button.new()
+	panel_button.name = "ConfirmButton"
+	panel_button.position = Vector2(40, 2178)
+	panel_button.size = Vector2(300, 120)
+	panel.add_child(panel_button)
+	panel.show()
+	var boxes := ControlProbe.collect(root)
+	var found := LayoutWatch.problems(boxes, Rect2(0, 0, 1080, 2340))
+	for fault: Dictionary in found:
+		assert_ne(str(fault["what"]), "overlapping", "the covered Office button is not compared: %s" % fault["detail"])
+	var covered := false
+	for box: Dictionary in boxes:
+		if str(box["path"]) == "OfficeButton":
+			covered = bool(box["skip"])
+	assert_true(covered, "the button under the panel is flagged as covered")

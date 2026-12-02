@@ -2889,3 +2889,16 @@ Cameron, after a tester noticed that promise hours did not change after a level:
 
 `Promises.start_clocks_after_level` replaces `resume_after_level`; `GameState` marks a promise made while a level is played. Four promise-clock tests rewritten (`test_promises`). Longer levels can now break a promise: a level's hours count against the 48-hour default.
 
+
+## A tester's staff report: a late day report read as being about today (2026-12-02, a tester's report; branch `ccr-f53f8c6a-hvcfh4`)
+
+The report (kind "Unclear wording", Android, Woodblock, week 7, 18.11.21): a pop-up said staff tasks were left incomplete and penalties were charged, yet Staff Assignments was still locked with the player's selections.
+
+| Finding | Detail |
+|---|---|
+| The saved run is consistent | Staff day 18.11.21 is today, confirmed, all 8 tasks given out, every person within their hours, no report waiting. Moving the calendar on a day settles it normally (8 results, nothing undone), so no rule was wrong in this save |
+| Why it reads as a bug | A day's report settles the day that just ended and can wait behind events or other pop-ups. Its heading was a bare date, so a late report looked like it was about today's already locked plan |
+| Wording fixed | `assign.report_date` now reads "Settled for {date}, the day that just ended. Today's tasks are separate and keep their own plan." (a Claude draft for Cameron) |
+| Game-found layout notes were noise | "Back overlaps Back", "StaffAssignmentsButton overlaps ConfirmDayButton" and the like were the Office's buttons sitting under the open panel. `ControlProbe` now flags anything drawn before an open `Overlay` as covered, and `test_report_pieces` has a test that fails without it |
+
+Not changed, for Cameron: a day that ends while the player is inside a level settles at once, confirmed or not, so a player who had not confirmed gets the penalties without a chance to act (2026-11-16 rule). Options: keep; or show the report before Staff Assignments can open; or let an unconfirmed day carry its plan over. The tester's exact history before the report was not in the log, so the late-report cause is inferred, not reproduced.

@@ -29,6 +29,12 @@ static func _walk(node: Node, root: Node, scrolled: bool, in_card: bool, boxes: 
 		var control := child as Control
 		if not control.visible or control.modulate.a < 0.05:
 			continue
+		# A panel that covers the screen (an Overlay) sits over everything drawn before it: those buttons cannot be pressed
+		# while it is open, so they are kept as boxes but flagged "skip" and never reported as overlapping the panel's own
+		# buttons (a tester's report, 2026-12-02: the Office's buttons "overlapped" Staff Assignments' Confirm).
+		if control is Overlay:
+			for earlier: Dictionary in boxes:
+				earlier["skip"] = true
 		var card := in_card or _is_card(control)
 		var rect := control.get_global_rect()
 		if rect.size.x > 0.0 and rect.size.y > 0.0:

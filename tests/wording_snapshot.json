@@ -139,7 +139,7 @@
   "assign.proj_undone": "Left undone: {title} ({penalty})",
   "assign.projection_heading": "If you confirm",
   "assign.projection_none": "Nothing changes yet.",
-  "assign.report_date": "{date}",
+  "assign.report_date": "Settled for {date}, the day that just ended. Today's tasks are separate and keep their own plan.",
   "assign.report_line": "{name}: {title} ({fit}): {result}",
   "assign.report_line_plain": "{name}: {title}: {result}",
   "assign.report_title": "Your staff's day",
