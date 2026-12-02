@@ -420,3 +420,4 @@ The September and October 2026 work is summarized at the top of `design/CHANGELO
 - The promise clock runs through levels; a promise made in a level starts counting when it ends (2026-12-02, Cameron; branch `claude/focused-rubin-dz896z`)
 - A tester's staff report: the day report names the day it settles; game-found layout notes ignore buttons under an open panel (2026-12-02, a tester's report; branch `ccr-f53f8c6a-hvcfh4`)
 - Bill levels hear the bill, not shared lines: bill lines before replies, ally lines a share, player no-repeat memory, `OPPONENT` transition lines, 427 opponent lines (2026-12-02, Cameron; branch `ccr-f53f8c6a-hvcfh4`)
+- Batch N imported: 1,147 opponent lines for bills and parts, part lines made side-neutral, first-person claims generalized, 18 bill lines retagged (2026-12-02, Cameron; branch `ccr-f53f8c6a-hvcfh4`)

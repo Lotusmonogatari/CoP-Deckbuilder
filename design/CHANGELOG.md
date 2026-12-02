@@ -2931,3 +2931,22 @@ Findings along the way, for Cameron:
 - **The gate's coverage warning for drafted and sponsored bills is still on.** Bill parts (components) need about 370 more neutral lines to cover 30 turns without a repeat; I did not write them (they belong to bills the player drafts or is sponsored). Run `tools/cue_coverage.py` to see the list.
 - Theme-row (M14) lines were not added in this round.
 - All new lines are Claude drafts for Cameron to rewrite; the 250 transition lines are templated from each bill's own fields (who gains, who pays, the risk, the middle ground, the case for and against).
+
+## Batch N imported: 1,147 opponent lines for bills and bill parts (2026-12-02, Cameron; branch `ccr-f53f8c6a-hvcfh4`)
+
+Cameron's content writer answered the gap list (`design/review/CUE_GAPS_2026-12-02.csv`) with 1,147 Opponent Cues lines. I reviewed them and imported them with the changes below; the gaps are closed (`tools/cue_coverage.py --pct 95 --parts-pct 90`: 0 short pools, 0 shared ally lines).
+
+| What | Count |
+|---|---|
+| Lines imported (written bills and bill parts) | 1,147 + 18 new |
+| Opponent Cues rows added | 732 (OC4786 to OC5517) |
+| Neutral part lines that leaned toward the part, rewritten as side-neutral frames built from the part's own phrase | 259 (179 Emotional, 80 Appeal) |
+| First-person claims stripped of place and time (for example "I spent planting season on Tokachi dairy farms" is now "I have spent time on family farms myself") | 13 |
+| Written-bill Neutral Emotional attack lines retagged For or Against (text unchanged) | 18 |
+| New side-neutral Emotional attack lines for those 18 bills, so allies and critics keep a Neutral pool | 18 |
+
+Left as the writer wrote them, on Cameron's word: the Singapore line (CB162), and the "ever" in CB145's "Has your camp ever bought a commuter pass?". Only new content was touched.
+
+Known failing check, for Cameron: `tests/test_component_content.gd` (`test_component_lines_are_short_and_use_no_clock_words`) rejects "ever" in that line, so the full gate stays red until the line drops the word or the test allows it. Nothing was skipped.
+
+All new lines are Claude or writer drafts for Cameron to rewrite; the part frames are deliberately plain and are good first targets for his own wording.
