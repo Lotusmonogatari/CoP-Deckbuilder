@@ -255,12 +255,13 @@ var staff_report_pending: Dictionary = {}
 var staff_day_items: Dictionary = {}
 ## Changes to the next task pools left by items and events (Cameron,
 ## 2026-11-16): { family (or "MAX"), amount, draws_left, label }, each applied to
-## the next `draws_left` pools drawn. `staff_office_item` is the item in the
-## Office box, used up (and turned into one of these) when the day is confirmed.
+## the next `draws_left` pools drawn. `staff_office_items` are the items in the
+## Office box (up to Balance "Staff: Office Box Slots", two), each used up (and
+## turned into one of these) when the day is confirmed.
 ## `staff_day_reasons` and `staff_day_max` say why today's pool looks as it does.
 ## `staff_taste_known` marks people whose gift taste has been found out.
 var staff_pool_mods: Array = []
-var staff_office_item := ""
+var staff_office_items: Array[String] = []
 var staff_day_reasons: Array = []
 var staff_day_max := 0
 ## The task-count changes today's pool was drawn with, kept so a reshuffle (the
@@ -712,7 +713,7 @@ const _SAVED_FIELDS := [
 	"owned_cosmetic_packages", "active_cosmetics",
 	"inventory", "item_uses", "shop_bought_this_level", "card_draw",
 	"pending_stage_bonuses", "pending_level_bonuses", "level_bonuses",
-	"booster_standing", "segment_favorability", "party_standing", "staff_hired", "staff_extra", "staff_slot_buys", "staff_fired", "staff_loyalty", "staff_invested", "staff_weeks", "staff_quit", "staff_raise_pay", "staff_thanked", "staff_week_tasks", "staff_last_week", "staff_day_key", "staff_day_blocks_total", "staff_day_pool", "staff_day_plan", "staff_day_confirmed", "staff_day_delegated", "staff_full_days", "staff_report_pending", "staff_day_items", "staff_pool_mods", "staff_office_item", "staff_day_reasons", "staff_day_max", "staff_day_adds", "staff_day_shuffles", "staff_taste_known", "vote_unknown_percent", "vote_briefed",
+	"booster_standing", "segment_favorability", "party_standing", "staff_hired", "staff_extra", "staff_slot_buys", "staff_fired", "staff_loyalty", "staff_invested", "staff_weeks", "staff_quit", "staff_raise_pay", "staff_thanked", "staff_week_tasks", "staff_last_week", "staff_day_key", "staff_day_blocks_total", "staff_day_pool", "staff_day_plan", "staff_day_confirmed", "staff_day_delegated", "staff_full_days", "staff_report_pending", "staff_day_items", "staff_pool_mods", "staff_office_items", "staff_day_reasons", "staff_day_max", "staff_day_adds", "staff_day_shuffles", "staff_taste_known", "vote_unknown_percent", "vote_briefed",
 	"levels_unlocked", "levels_completed_count", "level_last_completed_at", "levels_cleared", "level_cleared_units", "timed_bonuses", "modifier_expires", "last_decay_at", "booster_moved_in_period",
 	"staff_recruitment_tier", "funds_cap_bonus", "deck_size_bonus", "deck_expansions",
 	"town_hall_active", "steering_committee_active", "funding_frozen_active", "time_units", "calendar", "week_funds_earned", "dues_balance", "awareness", "awareness_streaks", "election_strength", "xp_earned_total", "campaign_fund", "campaign_capital", "venues_opened", "campaign_staff_hired", "campaign_staff_unlocked", "campaign_van_tier", "campaign_actions_week", "campaign_staff_weeks", "campaign_howto_seen", "campaign_banners_shown", "campaign_moments_week", "campaign_moment_open", "campaign_draw_day", "scene_cooldowns", "scene_colleagues", "campaign_challenges", "campaign_favors", "van_speech_done", "trims_done", "staff_mentored", "staff_pepped", "rush_day", "suit_plays", "segment_debits", "decay_holds", "hold_streaks", "cap_calls_done", "awareness_paid_months", "funds_cap_petitions", "selection_results", "campaign_polls", "campaign_last_poll", "campaign_poll_parts", "campaign_poll_late", "campaign_office_opened_on", "election_results", "event_last_at", "discovered_levels", "dated_events_done", "decision_log", "pending_activations", "scene_runtime", "whip_picks", "whip_locks", "run_seed", "venue_days", "venue_heard_once", "venue_activity_log", "venue_activity_totals", "staff_activity_hours", "overheard_moves", "overheard_fired", "overheard_recent", "venue_choice_rolls", "codex_found", "room_files", "held_tips", "special_levels", "special_forced",
@@ -771,6 +772,9 @@ func load_save(saved: Dictionary) -> void:
 	run_stats = RunStats.normalized(run_stats)
 	if not Difficulty.is_tier(difficulty):
 		difficulty = Difficulty.STANDARD
+	# A save from before the Office box had two places holds its one item under the old name.
+	if not saved.has("staff_office_items") and not str(saved.get("staff_office_item", "")).is_empty():
+		staff_office_items = [str(saved["staff_office_item"])]
 	# A save from before the petition's price stepped up: the petitions already bought are what the cap bonus was made of.
 	if not saved.has("funds_cap_petitions"):
 		funds_cap_petitions = funds_cap_bonus / 100000
@@ -1069,7 +1073,7 @@ func reset_staff() -> void:
 	staff_last_week = {}
 	_staff_clear_day()
 	staff_pool_mods = []
-	staff_office_item = ""
+	staff_office_items = []
 	staff_taste_known = {}
 	staff_full_days = {}
 	staff_report_pending = {}
@@ -1761,9 +1765,17 @@ func staff_day_hours(staff_id: String) -> int:
 ## Hours an item in the Office box adds to EVERY staff member's day today
 ## (the Kaiju-sized coffee and tea), 0 when the box holds something else.
 func staff_office_hours() -> int:
-	var info := staff_item_info(staff_office_item)
-	var from_item := maxi(0, int(info.get("value", 0))) if str(info["effect"]) == "HOURS_ALL" else 0
-	return from_item + staff_activity_hours_today()
+	var from_items := 0
+	for item_id: String in staff_office_items:
+		var info := staff_item_info(item_id)
+		if str(info["effect"]) == "HOURS_ALL":
+			from_items += maxi(0, int(info.get("value", 0)))
+	return from_items + staff_activity_hours_today()
+
+
+## How many items the Office box holds at once (Balance "Staff: Office Box Slots").
+func staff_office_slots() -> int:
+	return maxi(1, Levers.whole("staff_office_box_slots"))
 
 
 ## The hours the Library's Read about management practices gave every staff member today (0 on another day).
@@ -1825,8 +1837,7 @@ func staff_usable_items() -> Array[Dictionary]:
 		for value: Variant in staff_day_items.values():
 			if str(value) == id:
 				planned += 1
-		if staff_office_item == id:
-			planned += 1
+		planned += staff_office_items.count(id)
 		out.append({"item_id": id, "name": str(item.get("name", id)), "effect": str(info["effect"]),
 			"slot": str(info["slot"]), "value": int(info["value"]), "target": str(info["target"]),
 			"hours": staff_item_hours(id), "held": held, "free": maxi(0, held - planned),
@@ -1866,7 +1877,9 @@ func staff_item_refusal(item_id: String, target: String) -> String:
 			return StaffTasks.REFUSE_UNKNOWN
 		if str(info["effect"]) == "CLEAR_TASKS" and StaffTasks.clearable(staff_day_pool, DataDB.staff_tasks, staff_day_plan).is_empty():
 			return StaffTasks.REFUSE_NOTHING
-	elif (to_office and staff_office_item == item_id) or (not to_office and str(staff_day_items.get(target, "")) == item_id):
+	elif to_office and staff_office_items.size() >= staff_office_slots():
+		return StaffTasks.REFUSE_OFFICE_FULL
+	elif not to_office and str(staff_day_items.get(target, "")) == item_id:
 		return StaffTasks.REFUSE_ITEM_HAVE
 	for entry: Dictionary in staff_usable_items():
 		if str(entry["item_id"]) == item_id and int(entry["free"]) > 0:
@@ -1883,7 +1896,7 @@ func staff_assign_item(item_id: String, target: String) -> String:
 	if staff_item_is_instant(item_id):
 		_staff_use_instant(item_id)
 	elif target == OFFICE_BOX:
-		staff_office_item = item_id
+		staff_office_items.append(item_id)
 	else:
 		staff_day_items[target] = item_id
 	return ""
@@ -1921,12 +1934,15 @@ func _staff_use_instant(item_id: String) -> void:
 	_spend_use(item_id)
 
 
-## Takes a person's item back, or empties the Office box (nothing once the day is confirmed).
-func staff_unassign_item(target: String) -> void:
+## Takes a person's item back, or one `item_id` out of the Office box (the last one placed when none is named); nothing
+## once the day is confirmed.
+func staff_unassign_item(target: String, item_id: String = "") -> void:
 	if staff_day_confirmed:
 		return
 	if target == OFFICE_BOX:
-		staff_office_item = ""
+		var at := staff_office_items.rfind(item_id) if not item_id.is_empty() else staff_office_items.size() - 1
+		if at >= 0:
+			staff_office_items.remove_at(at)
 	else:
 		staff_day_items.erase(target)
 
@@ -2050,16 +2066,16 @@ func staff_confirm_day() -> String:
 			_take_item(item_id)   # a gift is handed over whole
 		else:
 			_spend_use(item_id)
-	if not staff_office_item.is_empty():
-		var office := staff_item_info(staff_office_item)
-		var label := str(DataDB.get_shop_item(staff_office_item).get("name", staff_office_item))
+	for placed: String in staff_office_items:
+		var office := staff_item_info(placed)
+		var label := str(DataDB.get_shop_item(placed).get("name", placed))
 		match str(office["effect"]):
 			"POOL_FAMILY":
 				staff_add_pool_change(str(office["target"]), int(office["value"]), int(office["days"]), label)
 			"POOL_MAX":
 				staff_add_pool_change(StaffPoolModifiers.MAX, int(office["value"]), int(office["days"]), label)
-		_spend_use(staff_office_item)
-		staff_office_item = ""
+		_spend_use(placed)
+	staff_office_items = []
 	for note: Variant in staff_use_notes:
 		staff_gift_notes.append(note)
 	staff_use_notes = []

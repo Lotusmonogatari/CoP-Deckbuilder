@@ -94,23 +94,74 @@ func _ignore(_arg: Variant = null) -> void:
 	pass
 
 
-# ---- the Office box says it holds one item --------------------------------------------------------------------------------
+# ---- the Office box holds two items, in one box divided in two ------------------------------------------------------------
 
-func test_the_office_box_hint_says_it_holds_one_item_and_a_full_box_says_so() -> void:
-	assert_string_contains(Text.say("assign.office_hint").to_lower(), "one item")
-	var item_id := ""
+func _office_item_ids() -> Array[String]:
+	var ids: Array[String] = []
 	for item: Dictionary in DataDB.shop:
 		var id := str(item.get("item_id", ""))
 		if str(GameState.staff_item_info(id).get("slot", "")) == "Office" and not GameState.staff_item_is_instant(id):
-			item_id = id
-			break
-	assert_false(item_id.is_empty(), "the data has an Office box item")
-	GameState.staff_office_item = item_id
-	var box := StaffAssignmentsView._office_box({"popup": _ignore})
-	autofree(box)
-	var found := false
-	for label in box.find_children("*", "Label", true, false):
-		if (label as Label).text == Text.say("assign.office_full"):
-			found = true
-	assert_true(found, "a placed item shows the box is full")
-	GameState.staff_office_item = ""
+			ids.append(id)
+	return ids
+
+
+func test_the_box_holds_as_many_items_as_the_balance_row_says_and_hours_add_up() -> void:
+	var slots := GameState.staff_office_slots()
+	assert_gt(slots, 1, "more than one place")
+	var hours_items: Array[String] = []
+	for id in _office_item_ids():
+		if str(GameState.staff_item_info(id)["effect"]) == "HOURS_ALL":
+			hours_items.append(id)
+	assert_gt(hours_items.size(), 1, "the data has two hour items for the whole office")
+	for id in hours_items:
+		GameState.inventory[id] = 1
+	GameState.staff_ensure_day()
+	var before := GameState.staff_office_hours()
+	for id in hours_items.slice(0, slots):
+		assert_eq(GameState.staff_assign_item(id, GameState.OFFICE_BOX), "", id)
+	var added := 0
+	for id in hours_items.slice(0, slots):
+		added += int(GameState.staff_item_info(id)["value"])
+	assert_eq(GameState.staff_office_hours(), before + added, "every placed item adds its hours")
+	GameState.inventory[hours_items[0]] = 5
+	assert_eq(GameState.staff_item_refusal(hours_items[0], GameState.OFFICE_BOX), StaffTasks.REFUSE_OFFICE_FULL, "the next one is refused as full")
+
+
+func test_taking_out_one_item_leaves_the_other() -> void:
+	var ids := _office_item_ids()
+	assert_gte(ids.size(), 2)
+	GameState.inventory[ids[0]] = 1
+	GameState.inventory[ids[1]] = 1
+	GameState.staff_ensure_day()
+	GameState.staff_assign_item(ids[0], GameState.OFFICE_BOX)
+	GameState.staff_assign_item(ids[1], GameState.OFFICE_BOX)
+	GameState.staff_unassign_item(GameState.OFFICE_BOX, ids[0])
+	assert_eq(GameState.staff_office_items, [ids[1]] as Array[String])
+
+
+func test_an_old_save_with_one_office_item_loads_into_the_first_place() -> void:
+	var ids := _office_item_ids()
+	var saved := GameState.to_save()
+	saved.erase("staff_office_items")
+	saved["staff_office_item"] = ids[0]
+	GameState.load_save(saved)
+	assert_eq(GameState.staff_office_items, [ids[0]] as Array[String])
+
+
+func test_the_box_is_drawn_divided_in_two_and_only_the_first_place_has_words() -> void:
+	var ids := _office_item_ids()
+	GameState.staff_office_items = []
+	var empty_row := StaffAssignmentsView._office_box({"popup": _ignore})
+	autofree(empty_row)
+	var boxes := empty_row.find_children("*", "TaskBox", true, false)
+	assert_eq(boxes.size(), GameState.staff_office_slots(), "one box per place")
+	var words := 0
+	for box in boxes:
+		for label in box.find_children("*", "Label", true, false):
+			words += 1
+	assert_eq(words, 1, "only the empty box's first place says anything")
+	GameState.staff_office_items = [ids[0], ids[1]] as Array[String]
+	var full_row := StaffAssignmentsView._office_box({"popup": _ignore})
+	autofree(full_row)
+	assert_eq(full_row.find_children("*", "TaskChip", true, false).size(), 2, "both items are shown")
+	GameState.staff_office_items = []

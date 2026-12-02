@@ -535,4 +535,14 @@ Step out and a 1-hour venue activity use the hours of the phase the player is in
 |---|---|
 | An answered Decision! scene came back | A scene or Dated event the player has already answered is never shown again (`GameState.event_is_answered`). A MOVED FOR YOU card left open under another showing of the event no longer re-opens it, and a second build of the Office does not open a due event while that card waits. |
 | Two refused choices read the same | A refused event choice, and a person who cannot take a delegated job, keep their own words and add the reason on a second line (`UiKit.action_button` with `keep_words`). Shop rows are unchanged: they show only the reason. |
-| Second coffee or tea "rejected" | The Office box holds **one** item at a time (unchanged); a second placed item puts the first back. The box's hint says so, a full box says it is full, and the Place button reads "Place in the Office box instead of {name}" when the box already holds a different item. Letting the box take two hour items would be a design change; not made. |
+| Second coffee or tea "rejected" | The box held one item and replaced it silently. **Changed the same day (Cameron): the Office box holds two items** (next section). |
+
+## The Office box holds two items (2026-12-02, Cameron)
+
+| Part | Rule |
+|---|---|
+| Places | Balance `Staff: Office Box Slots` = 2. Each placed item is used up (a use spent) when the day is confirmed; the hours of every placed Kaiju-sized coffee or tea add to everyone's day; pool-change items each add their own change. |
+| Same item twice | Allowed only if you hold two of it (an item with uses, such as the Kaiju-sized coffee, is one item). |
+| Full box | A third item is refused with "The Office box is full." (it no longer replaces the first); take one out with its popup's No Assignment button, which removes only that item. |
+| Screen | The long box is drawn as two equal boxes side by side, filled from the left. An empty box says "No Office item placed" in its first place; no other place carries words. |
+| Old saves | A save that holds one item under the old name loads it into the first place. |

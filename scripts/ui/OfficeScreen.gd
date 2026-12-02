@@ -4587,9 +4587,9 @@ func _on_item_given_from_popup(item_id: String, staff_id: String) -> void:
 	_on_item_given(item_id, staff_id)
 
 
-func _on_item_taken_back(staff_id: String) -> void:
+func _on_item_taken_back(staff_id: String, item_id: String = "") -> void:
 	_task_popup_panel.close()
-	GameState.staff_unassign_item(staff_id)
+	GameState.staff_unassign_item(staff_id, item_id)
 	SaveManager.autosave()
 	_show_staff_assignments()
 

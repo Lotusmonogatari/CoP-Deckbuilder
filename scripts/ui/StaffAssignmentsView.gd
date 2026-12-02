@@ -81,7 +81,7 @@ static func rows(handlers: Dictionary, with_confirm: bool = true) -> Array[Contr
 	out.append(items_card)
 	var office_card := OfficeFrameStyles.card(look, Text.say("assign.office_heading"))
 	office_card.name = "OfficeBoxCard"
-	office_card.get_node("Column").add_child(UiKit.line(Text.say("assign.office_hint"), "SmallLabel"))
+	office_card.get_node("Column").add_child(UiKit.line(Text.say("assign.office_hint", {"count": GameState.staff_office_slots()}), "SmallLabel"))
 	office_card.get_node("Column").add_child(_office_box(handlers))
 	out.append(office_card)
 
@@ -218,29 +218,34 @@ static func _items_row(handlers: Dictionary) -> Control:
 	return flow
 
 
-## The Office box: where an item that changes the next day's tasks is placed.
+## The Office box: where an item that changes the next day's tasks is placed. It is one long box divided into places (Balance
+## "Staff: Office Box Slots", two), filled from the left. An empty box says so in its first place; no other place has words.
 static func _office_box(handlers: Dictionary) -> Control:
-	var box := TaskBox.new()
-	box.setup(GameState.OFFICE_BOX)
-	var inside := HFlowContainer.new()
-	box.add_child(inside)
-	var placed := GameState.staff_office_item
-	if placed.is_empty():
-		var office_note := UiKit.line(Text.say("assign.office_empty"))
-		office_note.custom_minimum_size.x = 380
-		inside.add_child(office_note)
-	else:
-		var info := _item_info(placed)
-		var chip := TaskChip.new()
-		chip.setup_item(placed, str(info["name"]), str(info["icon"]), item_caption(info), FIT_COLORS["strong"], true, false)
-		chip.theme = card_theme()
-		chip.tapped.connect(handlers["popup"])
-		inside.add_child(chip)
-		# The box holds one item: say so where the empty room is, or it looks as if it can take more (tester report, 2026-12-02).
-		var full_note := UiKit.line(Text.say("assign.office_full"), "SmallLabel")
-		full_note.custom_minimum_size.x = 380
-		inside.add_child(full_note)
-	return box
+	var row := HBoxContainer.new()
+	row.name = "OfficeBoxRow"
+	row.add_theme_constant_override("separation", 12)
+	var placed := GameState.staff_office_items
+	for slot in GameState.staff_office_slots():
+		var box := TaskBox.new()
+		box.setup(GameState.OFFICE_BOX)
+		if slot > 0:
+			box.name = "TaskBox_%s_%d" % [GameState.OFFICE_BOX, slot + 1]
+		box.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		row.add_child(box)
+		var inside := HFlowContainer.new()
+		box.add_child(inside)
+		if slot < placed.size():
+			var info := _item_info(placed[slot])
+			var chip := TaskChip.new()
+			chip.setup_item(placed[slot], str(info["name"]), str(info["icon"]), item_caption(info), FIT_COLORS["strong"], true, false)
+			chip.theme = card_theme()
+			chip.tapped.connect(handlers["popup"])
+			inside.add_child(chip)
+		elif slot == 0:
+			var office_note := UiKit.line(Text.say("assign.office_empty"))
+			office_note.custom_minimum_size.x = 0
+			inside.add_child(office_note)
+	return row
 
 
 static func _tray(given: Dictionary, handlers: Dictionary) -> Control:
@@ -661,8 +666,10 @@ static func item_popup_rows(item_id: String, handlers: Dictionary) -> Array[Cont
 	if int(info["uses"]) > 1:
 		out.append(UiKit.line(Text.say("assign.item_uses_line", {"left": int(info["uses_left"]), "full": int(info["uses"])})))
 	var instant := GameState.staff_item_is_instant(item_id)
-	out.append(UiKit.line(Text.say("assign.use_instant_rule" if instant
-		else ("assign.office_one_rule" if str(info["slot"]) == "Office" else "assign.item_one_each"))))
+	var rule := Text.say("assign.use_instant_rule") if instant else (
+		Text.say("assign.office_one_rule", {"count": GameState.staff_office_slots()}) if str(info["slot"]) == "Office"
+		else Text.say("assign.item_one_each"))
+	out.append(UiKit.line(rule))
 
 	if instant:
 		var why := ""
@@ -682,25 +689,20 @@ static func item_popup_rows(item_id: String, handlers: Dictionary) -> Array[Cont
 		return out
 
 	if str(info["slot"]) == "Office":
-		var holder := GameState.staff_office_item == item_id
+		var holder := GameState.staff_office_items.has(item_id)
 		var refusal := ""
 		match GameState.staff_item_refusal(item_id, GameState.OFFICE_BOX):
 			StaffTasks.REFUSE_LOCKED:
 				refusal = Text.say("assign.tile_locked")
-			StaffTasks.REFUSE_ITEM_HAVE:
-				refusal = Text.say("assign.office_has_it")
+			StaffTasks.REFUSE_OFFICE_FULL:
+				refusal = Text.say("assign.office_full")
 			StaffTasks.REFUSE_ITEM_NONE:
 				refusal = Text.say("assign.tile_none_left")
-		# A different item already in the box goes back when this one is placed: say so on the button.
-		var place_label := Text.say("assign.office_place")
-		var in_box := GameState.staff_office_item
-		if not in_box.is_empty() and in_box != item_id:
-			place_label = Text.say("assign.office_place_replace", {"name": str(_item_info(in_box)["name"])})
-		var place := UiKit.action_button(place_label, refusal,
+		var place := UiKit.action_button(Text.say("assign.office_place"), refusal,
 			handlers["assign_item"].bind(item_id, GameState.OFFICE_BOX), 100.0)
 		place.name = "PlaceInOfficeButton"
 		out.append(place)
-		var take := UiKit.action_button(Text.say("assign.no_assignment"), "", handlers["unassign_item"].bind(GameState.OFFICE_BOX), 100.0)
+		var take := UiKit.action_button(Text.say("assign.no_assignment"), "", handlers["unassign_item"].bind(GameState.OFFICE_BOX, item_id), 100.0)
 		take.name = "NoAssignmentButton"
 		take.disabled = not holder or GameState.staff_day_confirmed
 		out.append(take)

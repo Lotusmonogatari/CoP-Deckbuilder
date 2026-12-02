@@ -415,3 +415,4 @@ The September and October 2026 work is summarized at the top of `design/CHANGELO
 - Content Batches B to L imported: 2,246 cue, question, transition, intro, venue and ticker rows; Media Ambush's 12 transition rows are parked (2026-12-01, Cameron; branch `claude/focused-rubin-dz896z`)
 - Background music playlist (Y1 to Y12, MH1, MH2) and the five Sound sliders (2026-12-01, Cameron; branch `claude/focused-rubin-dz896z`)
 - Two tester reports: an answered scene returned, refused choices lost their words, the Office box holds one item (2026-12-02, Cameron; branch `claude/focused-rubin-dz896z`)
+- The Office box holds two items, drawn as two boxes (2026-12-02, Cameron; branch `claude/focused-rubin-dz896z`)

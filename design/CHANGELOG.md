@@ -2832,3 +2832,16 @@ Reports `CoP-report-20261201-092142-692` (The Farewell Party shown again after t
 
 3 new Text rows and one reworded (`assign.office_hint`); 8 tests in `tests/test_tester_reports_1201.gd`. The reports' other "layout notes" (Office buttons overlapping a pop-up) are the buttons behind a full-screen card, not a fault.
 
+
+
+## The Office box holds two items (2026-12-02, Cameron; branch `claude/focused-rubin-dz896z`)
+
+Cameron's answer to the tester report (a second coffee or tea was replaced, not added): "office box can have two items. but for the UI make the current long box divided into two. no additional words on the second box."
+
+| Part | What changed |
+|---|---|
+| Rule | `staff_office_items` replaces `staff_office_item`; places come from Balance `Staff: Office Box Slots` (2). Hours add across items; each is used up on confirming the day; a full box refuses a third ("The Office box is full."); taking out removes the named item; old saves load their one item. |
+| Screen | The long box is two equal boxes. The empty first box keeps "No Office item placed"; the second has no words. Yesterday's "box is full" note and "instead of {name}" button are gone. |
+| Words | `assign.office_hint` and `assign.office_one_rule` say the box holds {count} items; `assign.office_full` now reads "The Office box is full."; `assign.office_place_replace` removed (my own row from the day before); `assign.office_has_it` is no longer asked for (left in the workbook). |
+| Tests | Four new in `test_tester_reports_1201` (two items and their hours, taking one out, an old save, the drawing); three older staff tests follow the new rule. |
+
