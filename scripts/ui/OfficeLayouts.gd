@@ -66,6 +66,21 @@ static func install(office: Control, buttons: Dictionary) -> void:
 			admin.size_flags_horizontal = 0
 			admin.custom_minimum_size.x = 300.0
 	_style_start(start, style)
+	resort_later(grid)
+
+
+## The tiles' words wrap, so how tall a tile wants to be is only known once the grid has its width: a tile (Catch Up on Paperwork) could keep
+## the height from an earlier pass, taller than its row and outside the grid (the sweep and the report test, 2026-12-02). The grid is asked to lay
+## its tiles out again a couple of frames later, when everything has settled.
+static func resort_later(grid: Container) -> void:
+	if grid == null or not grid.is_inside_tree():
+		return
+	var tree := grid.get_tree()
+	for _frame in 2:
+		await tree.process_frame
+		if not is_instance_valid(grid):
+			return
+	grid.queue_sort()
 
 
 ## The font size at which the longest word of a tile's label fits the tile: the base size when it already fits, otherwise scaled down in

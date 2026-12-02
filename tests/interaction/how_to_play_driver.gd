@@ -104,6 +104,12 @@ func _from_the_office() -> void:
 		_failures.append("the Office's button reads '%s'" % (row_label.text if row_label != null else ""))
 	print("  the Office has a How to Play button")
 
+	# The Administration menu is long (the Sound card, 2026-12-02): scroll the row into view the way a player would.
+	for scroll in office.find_children("*", "ScrollContainer", true, false):
+		if scroll.is_ancestor_of(button):
+			(scroll as ScrollContainer).ensure_control_visible(button)
+	await get_tree().process_frame
+	await get_tree().process_frame
 	await _click(button)
 	await get_tree().create_timer(0.3).timeout
 	var panel := office.get_node("HowToPlayPanel") as Overlay

@@ -2853,3 +2853,14 @@ Cameron: each place holds one item, so "the icon and description should fill the
 
 Cameron: "decrease size by 30%, and put the uses left on the second row so there is no hanging value." The two squares now take 70% of the row between them and sit centred (`StaffAssignmentsView.OFFICE_PLACE_SHARE`); their words use the small label size so they fit the smaller square. The description row no longer ends in "· 2 uses left": that goes on a second row as "2 uses left" or "1 use left" (two new Text rows, `assign.box_uses_left`, `assign.box_uses_left_one`; the older "· {left} uses left" rows still serve the Items row). Two tests added.
 
+### Full gate: five fixes (2026-12-02)
+
+The first full gate since the 11-30 Office buttons work failed six checks. Two were mine of the last two days, three were older, one was load.
+
+| Check | Cause | Fix |
+|---|---|---|
+| Text sweep (Woodblock and the default look) and `report_test`: PaperworkButton outside its grid | Since the Office buttons became one grid (2026-11-30) the Catch Up on Paperwork tile kept a height from an earlier layout pass (169 px in a 122 px row) until something re-sorted the grid | `OfficeLayouts.resort_later` asks the grid to lay out again two frames after it is built |
+| `ui_style_parity_test` | Broadcast and Woodblock show the greyed "Promises · none owed" tile (Cameron, 2026-11-30); Living Office hides it | The test allows that one text |
+| `how_to_play_test` | The Sound card pushed the How to Play row below the screen; the click missed it | The driver scrolls the row into view (as `office_menus_test` now does) |
+| `venue_test` | Load: the Confirm clicks did not register in time; it passes alone and passed before | None; rerun |
+
