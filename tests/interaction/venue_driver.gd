@@ -74,7 +74,7 @@ func _run() -> void:
 	var line := office.get_node("VenueLinePanel") as Overlay
 	_expect(line.visible and _texts(line).contains("Line 1 of 8 today"), "the first line is up")
 	for number in range(2, 9):
-		await _click(line.find_child("Confirm", true, false))
+		await _next_line(line, "Line %d of 8 today" % number)
 		_expect(_texts(line).contains("Line %d of 8 today" % number), "Keep listening shows line %d" % number)
 		if number == 3:
 			_expect(line.find_child("TipBox", true, false) != null, "the third line is the tip, in its tip box")
@@ -189,6 +189,18 @@ func _activities(office: Node) -> void:
 	await get_tree().create_timer(0.4).timeout
 	_expect(int(GameState.meta["Funds"]) == 4000, "the saisenbako took 1,000円")
 	_expect(GameState.activity_left_today("VA10") == 0, "and it is once a day")
+
+
+## Presses Keep listening and waits for the next line to show. On a busy machine (the full gate runs the click tests beside the unit tests and
+## the sweeps) a press or its redraw can take longer than a fixed pause, so the text is waited for, and the press made once more if it never came
+## (2026-12-02: this test failed twice in a row in the gate and passed every time on its own).
+func _next_line(line: Overlay, expected: String) -> void:
+	for attempt in 2:
+		await _click(line.find_child("Confirm", true, false))
+		for _poll in 20:
+			if _texts(line).contains(expected):
+				return
+			await get_tree().create_timer(0.1).timeout
 
 
 func _texts(node: Node) -> String:
