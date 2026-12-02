@@ -208,3 +208,61 @@ func test_with_no_bill_line_of_their_own_the_ally_lines_are_all_there_is() -> vo
 		pending("no allied opponent in the data")
 		return
 	assert_eq(_ally_share(pair, 0, false), 100.0, "the old behavior when the bill wrote nothing for the move")
+
+
+# --- C: a transition line any opponent may say ----------------------------------------------
+
+func _wildcard_rows() -> Array:
+	return [
+		{"character_id": "OPPONENT", "stage_id": null, "character_line_en": "About the bill.", "player_reply_en": "Reply.",
+			"bill_id": BILL, "stance": null},
+		{"character_id": "OP01", "stage_id": null, "character_line_en": "General.", "player_reply_en": "Reply.",
+			"bill_id": null, "stance": null},
+	]
+
+
+func test_a_line_any_opponent_may_say_plays_for_whichever_opponent_speaks() -> void:
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 1
+	for opponent_id: String in ["OP01", "OP02"]:
+		var cast := [{"character_id": opponent_id, "stage_id": null}]
+		var picked := StageTransition.pick_speakers(cast, _wildcard_rows(), "ST05", 1, rng, null, BILL, "")
+		assert_eq(picked.size(), 1, opponent_id)
+		assert_eq(picked[0]["character_id"], opponent_id, "the speaker is the real opponent, never the wildcard")
+		assert_eq(picked[0]["character_line"], "About the bill.", "a bill line is preferred to a general one")
+		assert_eq(picked[0]["line_key"], "OPPONENT|About the bill.", "remembered under the wildcard")
+
+
+func test_a_wildcard_line_one_opponent_said_is_not_said_by_the_next() -> void:
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 2
+	var cast := [{"character_id": "OP02", "stage_id": null}]
+	var heard := {"OPPONENT|About the bill.": true}
+	var picked := StageTransition.pick_speakers(cast, _wildcard_rows(), "ST05", 1, rng, null, BILL, "", [], -1,
+		{"lines": heard, "speaker": ""})
+	# OP02 has no row of their own, and the only wildcard line is heard: a repeat is allowed rather than silence.
+	assert_eq(picked.size(), 1)
+	assert_eq(picked[0]["character_line"], "About the bill.")
+
+
+func test_a_wildcard_line_is_only_heard_in_a_level_about_its_bill() -> void:
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 3
+	var cast := [{"character_id": "OP01", "stage_id": null}]
+	var other := StageTransition.pick_speakers(cast, _wildcard_rows(), "ST05", 1, rng, null, "BI02", "")
+	assert_eq(other[0]["character_line"], "General.", "another bill's level never hears it")
+	var none := StageTransition.pick_speakers(cast, _wildcard_rows(), "ST05", 1, rng, null, "", "")
+	assert_eq(none[0]["character_line"], "General.", "nor a level with no bill")
+
+
+func test_the_wildcard_is_not_a_kind_of_character() -> void:
+	assert_eq(StageTransition.character_kind("OPPONENT"), "")
+	assert_eq(StageTransition.character_kind("OP12"), "opponent")
+
+
+func test_staff_never_say_a_wildcard_line() -> void:
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 4
+	var cast := [{"character_id": "SF01", "stage_id": null}]
+	var picked := StageTransition.pick_speakers(cast, _wildcard_rows(), "ST05", 1, rng, null, BILL, "")
+	assert_true(picked.is_empty(), "SF01 has no rows of their own, and the wildcard is for opponents only")

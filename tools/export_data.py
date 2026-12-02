@@ -3633,6 +3633,11 @@ def validate(data, report):
             if stage_id not in stage_ids:
                 report.error("Transition Dialogue", f"{tdid} names stage '{stage_id}', which is not in the Stages tab")
         character_id = row.get("character_id") or ""
+        if character_id == "OPPONENT":
+            # A line any opponent may say (2026-12-02): it must be about a bill, or every opponent in every room would say it.
+            if not row.get("bill_id"):
+                report.error("Transition Dialogue", f"{tdid} has Character ID OPPONENT but no Bill ID")
+            continue
         kind = _character_kind(character_id)
         if kind == "opponent" and character_id not in opp_ids:
             report.error("Transition Dialogue", f"{tdid} names opponent '{character_id}', which is not in the Opponents tab")

@@ -32,10 +32,18 @@ static func speaker_count(stage: Dictionary) -> int:
 	return maxi(1, int(declared))
 
 
+## The Character ID of a Transition Dialogue row that any opponent may say (2026-12-02, Cameron's content-balance review): a row about a
+## bill with this ID plays for whichever opponent speaks, so a bill level hears the bill from every opponent, not only from the few
+## who have rows of their own. It is never a cast member.
+const ANY_OPPONENT := "OPPONENT"
+
+
 ## "opponent" for an OPxx Character ID, "staff" for an SFxx one, "" for
 ## anything else — the same prefix-tells-you-the-kind trick
 ## BattleSetup._is_bill_id() already uses for a BIxx vs. an STxx.
 static func character_kind(character_id: String) -> String:
+	if character_id == ANY_OPPONENT:
+		return ""
 	if character_id.begins_with("OP"):
 		return "opponent"
 	if character_id.begins_with("SF"):
@@ -137,7 +145,7 @@ static func pick_speakers(cast_rows: Array, dialogue_rows: Array, stage_id: Stri
 			"character_id": character_id,
 			"character_line": str(exchange.get("character_line_en", "")),
 			"player_reply": str(exchange.get("player_reply_en", "")),
-			"line_key": line_key(character_id, str(exchange.get("character_line_en", ""))),
+			"line_key": line_key(_heard_id(exchange, character_id), str(exchange.get("character_line_en", ""))),
 		})
 
 	return speakers
@@ -197,13 +205,25 @@ static func _kind_pool(candidates: Array, staff_chance: int, rng: RandomNumberGe
 	return staff if rng.randi_range(1, 100) <= staff_chance else others
 
 
+## The name a heard line is remembered under: the speaker's own, or "OPPONENT" for a line any opponent may say, so a line that one
+## opponent has said is not said again by another.
+static func _heard_id(row: Dictionary, character_id: String) -> String:
+	return ANY_OPPONENT if str(row.get("character_id", "")) == ANY_OPPONENT else character_id
+
+
 ## One of `character_id`'s exchanges in `rows` that has not been heard yet; with
-## `allow_repeat`, any of them when every one has. {} when there is none.
+## `allow_repeat`, any of them when every one has. {} when there is none. An
+## opponent also has the rows any opponent may say (ANY_OPPONENT).
 static func _fresh_exchange(rows: Array, character_id: String, heard: Dictionary,
 		rng: RandomNumberGenerator, allow_repeat: bool) -> Dictionary:
 	var own := PoolPicker.eligible(rows, "character_id", character_id)
+	if character_kind(character_id) == "opponent":
+		# `rows` is already narrowed to this stage and bill.
+		for row: Dictionary in rows:
+			if str(row.get("character_id", "")) == ANY_OPPONENT:
+				own.append(row)
 	var choices: Array = own.filter(func(row: Dictionary) -> bool:
-		return not heard.has(line_key(character_id, str(row.get("character_line_en", "")))))
+		return not heard.has(line_key(_heard_id(row, character_id), str(row.get("character_line_en", "")))))
 	if choices.is_empty() and allow_repeat:
 		choices = own
 	if choices.is_empty():
