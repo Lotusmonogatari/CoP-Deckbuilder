@@ -29518,5 +29518,2505 @@
     "bill_id": null,
     "stance": null,
     "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD2845",
+    "character_id": "OPPONENT",
+    "stage_id": null,
+    "character_line_en": "Every vote on the Ainu Heritage and Language Act sorts people into two camps. Ainu families and language teachers gain. Town officials and landowners pay.",
+    "player_reply_en": "I know both camps.",
+    "bill_id": "BI01",
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD2846",
+    "character_id": "OPPONENT",
+    "stage_id": null,
+    "character_line_en": "Whatever side you take on the Ainu Heritage and Language Act, remember the risk: disputes over ancestral land claims.",
+    "player_reply_en": "I will not forget it.",
+    "bill_id": "BI01",
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD2847",
+    "character_id": "OPPONENT",
+    "stage_id": null,
+    "character_line_en": "Some will say there is a better way on the Ainu Heritage and Language Act: a language-school fund with no land process. Think about it.",
+    "player_reply_en": "I have thought about it.",
+    "bill_id": "BI01",
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD2848",
+    "character_id": "OPPONENT",
+    "stage_id": null,
+    "character_line_en": "You are for the Ainu Heritage and Language Act. Here is what they will say against it: \"It divides towns along ethnic lines.\"",
+    "player_reply_en": "Then I will answer that first.",
+    "bill_id": "BI01",
+    "stance": "Support",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD2849",
+    "character_id": "OPPONENT",
+    "stage_id": null,
+    "character_line_en": "You are against the Ainu Heritage and Language Act. Here is what they will say for it: \"It keeps a living language in daily use while there are still fluent speakers to teach it.\"",
+    "player_reply_en": "Then I will answer that first.",
+    "bill_id": "BI01",
+    "stance": "Oppose",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD2850",
+    "character_id": "OPPONENT",
+    "stage_id": null,
+    "character_line_en": "Know who gains and who pays on the Agricultural Price Stabilization Act. Rice and dairy farmers gain. Taxpayers and grocery shoppers pay.",
+    "player_reply_en": "I will name them both.",
+    "bill_id": "BI02",
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD2851",
+    "character_id": "OPPONENT",
+    "stage_id": null,
+    "character_line_en": "Someone will raise the risk in the Agricultural Price Stabilization Act before long: overproduction paid for by the treasury.",
+    "player_reply_en": "Then I will be ready.",
+    "bill_id": "BI02",
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD2852",
+    "character_id": "OPPONENT",
+    "stage_id": null,
+    "character_line_en": "A compromise on the Agricultural Price Stabilization Act is already going around: a temporary support fund for bad years.",
+    "player_reply_en": "I have heard it too.",
+    "bill_id": "BI02",
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD2853",
+    "character_id": "OPPONENT",
+    "stage_id": null,
+    "character_line_en": "You stand for the Agricultural Price Stabilization Act. Hear the case against it first: \"It rewards big farms and raises prices.\"",
+    "player_reply_en": "I have heard it before.",
+    "bill_id": "BI02",
+    "stance": "Support",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD2854",
+    "character_id": "OPPONENT",
+    "stage_id": null,
+    "character_line_en": "You stand against the Agricultural Price Stabilization Act. Hear the case for it first: \"It keeps family farms afloat through bad years so the island does not depend on imported food.\"",
+    "player_reply_en": "I have heard it before.",
+    "bill_id": "BI02",
+    "stance": "Oppose",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD2855",
+    "character_id": "OPPONENT",
+    "stage_id": null,
+    "character_line_en": "Ask who gains from the Special Economic Zones Act, and who pays for it. New employers and the workers they hire on one side. Workers under looser labor rules on the other.",
+    "player_reply_en": "I will keep both in view.",
+    "bill_id": "BI03",
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD2856",
+    "character_id": "OPPONENT",
+    "stage_id": null,
+    "character_line_en": "The Special Economic Zones Act carries a real risk: a race to the bottom on labor protections. Do not pretend it is not there.",
+    "player_reply_en": "I will not pretend.",
+    "bill_id": "BI03",
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD2857",
+    "character_id": "OPPONENT",
+    "stage_id": null,
+    "character_line_en": "There is a middle road on the Special Economic Zones Act: a single pilot zone with a review. Someone will bring it up.",
+    "player_reply_en": "Then I need an answer to it.",
+    "bill_id": "BI03",
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD2858",
+    "character_id": "OPPONENT",
+    "stage_id": null,
+    "character_line_en": "You are for the Special Economic Zones Act. Expect to hear this: \"It carves out a second set of rules for the rich.\"",
+    "player_reply_en": "I will answer it.",
+    "bill_id": "BI03",
+    "stance": "Support",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD2859",
+    "character_id": "OPPONENT",
+    "stage_id": null,
+    "character_line_en": "You are against the Special Economic Zones Act. Expect to hear this: \"It brings employers and jobs to towns that have been losing both, under rules that are clear from day one.\"",
+    "player_reply_en": "I will answer it.",
+    "bill_id": "BI03",
+    "stance": "Oppose",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD2860",
+    "character_id": "OPPONENT",
+    "stage_id": null,
+    "character_line_en": "Every vote on the Hokkaidō Shinkansen Acceleration Act sorts people into two camps. Commuters, freight shippers, and tourist towns gain. Taxpayers pay.",
+    "player_reply_en": "I know both camps.",
+    "bill_id": "BI04",
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD2861",
+    "character_id": "OPPONENT",
+    "stage_id": null,
+    "character_line_en": "Whatever side you take on the Hokkaidō Shinkansen Acceleration Act, remember the risk: cost overruns on tunnels and track.",
+    "player_reply_en": "I will not forget it.",
+    "bill_id": "BI04",
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD2862",
+    "character_id": "OPPONENT",
+    "stage_id": null,
+    "character_line_en": "Some will say there is a better way on the Hokkaidō Shinkansen Acceleration Act: freight upgrades first, with passengers in a second step. Think about it.",
+    "player_reply_en": "I have thought about it.",
+    "bill_id": "BI04",
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD2863",
+    "character_id": "OPPONENT",
+    "stage_id": null,
+    "character_line_en": "You are for the Hokkaidō Shinkansen Acceleration Act. Here is what they will say against it: \"It spends billions to save minutes.\"",
+    "player_reply_en": "Then I will answer that first.",
+    "bill_id": "BI04",
+    "stance": "Support",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD2864",
+    "character_id": "OPPONENT",
+    "stage_id": null,
+    "character_line_en": "You are against the Hokkaidō Shinkansen Acceleration Act. Here is what they will say for it: \"It ties the north to the rest of the country faster and gives freight a reliable route.\"",
+    "player_reply_en": "Then I will answer that first.",
+    "bill_id": "BI04",
+    "stance": "Oppose",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD2865",
+    "character_id": "OPPONENT",
+    "stage_id": null,
+    "character_line_en": "Know who gains and who pays on the Chishima Coastal Defense Modernization Act. Island residents and coast guard crews gain. Taxpayers pay.",
+    "player_reply_en": "I will name them both.",
+    "bill_id": "BI05",
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD2866",
+    "character_id": "OPPONENT",
+    "stage_id": null,
+    "character_line_en": "Someone will raise the risk in the Chishima Coastal Defense Modernization Act before long: escalating tension with Russia.",
+    "player_reply_en": "Then I will be ready.",
+    "bill_id": "BI05",
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD2867",
+    "character_id": "OPPONENT",
+    "stage_id": null,
+    "character_line_en": "A compromise on the Chishima Coastal Defense Modernization Act is already going around: shared patrols with allies.",
+    "player_reply_en": "I have heard it too.",
+    "bill_id": "BI05",
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD2868",
+    "character_id": "OPPONENT",
+    "stage_id": null,
+    "character_line_en": "You stand for the Chishima Coastal Defense Modernization Act. Hear the case against it first: \"It provokes a neighbor we need.\"",
+    "player_reply_en": "I have heard it before.",
+    "bill_id": "BI05",
+    "stance": "Support",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD2869",
+    "character_id": "OPPONENT",
+    "stage_id": null,
+    "character_line_en": "You stand against the Chishima Coastal Defense Modernization Act. Hear the case for it first: \"It protects island residents and fishing crews in waters where a neighbor tests our resolve.\"",
+    "player_reply_en": "I have heard it before.",
+    "bill_id": "BI05",
+    "stance": "Oppose",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD2870",
+    "character_id": "OPPONENT",
+    "stage_id": null,
+    "character_line_en": "Ask who gains from the Specified Skilled Worker Visa Act, and who pays for it. Employers short of workers on one side. Local workers whose wages could slip on the other.",
+    "player_reply_en": "I will keep both in view.",
+    "bill_id": "BI06",
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD2871",
+    "character_id": "OPPONENT",
+    "stage_id": null,
+    "character_line_en": "The Specified Skilled Worker Visa Act carries a real risk: exploitation of workers and strained housing. Do not pretend it is not there.",
+    "player_reply_en": "I will not pretend.",
+    "bill_id": "BI06",
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD2872",
+    "character_id": "OPPONENT",
+    "stage_id": null,
+    "character_line_en": "There is a middle road on the Specified Skilled Worker Visa Act: a smaller visa quota for seasonal work only. Someone will bring it up.",
+    "player_reply_en": "Then I need an answer to it.",
+    "bill_id": "BI06",
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD2873",
+    "character_id": "OPPONENT",
+    "stage_id": null,
+    "character_line_en": "You are for the Specified Skilled Worker Visa Act. Expect to hear this: \"It undercuts local wages.\"",
+    "player_reply_en": "I will answer it.",
+    "bill_id": "BI06",
+    "stance": "Support",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD2874",
+    "character_id": "OPPONENT",
+    "stage_id": null,
+    "character_line_en": "You are against the Specified Skilled Worker Visa Act. Expect to hear this: \"It fills jobs that are going empty on farms, in harbors and on construction sites.\"",
+    "player_reply_en": "I will answer it.",
+    "bill_id": "BI06",
+    "stance": "Oppose",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD2875",
+    "character_id": "OPPONENT",
+    "stage_id": null,
+    "character_line_en": "Every vote on the Grid Resilience and Renewable Energy Act sorts people into two camps. Rural towns and households that lost power gain. Utility customers pay.",
+    "player_reply_en": "I know both camps.",
+    "bill_id": "BI07",
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD2876",
+    "character_id": "OPPONENT",
+    "stage_id": null,
+    "character_line_en": "Whatever side you take on the Grid Resilience and Renewable Energy Act, remember the risk: projects delayed by local objections.",
+    "player_reply_en": "I will not forget it.",
+    "bill_id": "BI07",
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD2877",
+    "character_id": "OPPONENT",
+    "stage_id": null,
+    "character_line_en": "Some will say there is a better way on the Grid Resilience and Renewable Energy Act: backup generators for hospitals first. Think about it.",
+    "player_reply_en": "I have thought about it.",
+    "bill_id": "BI07",
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD2878",
+    "character_id": "OPPONENT",
+    "stage_id": null,
+    "character_line_en": "You are for the Grid Resilience and Renewable Energy Act. Here is what they will say against it: \"It buys power that costs more.\"",
+    "player_reply_en": "Then I will answer that first.",
+    "bill_id": "BI07",
+    "stance": "Support",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD2879",
+    "character_id": "OPPONENT",
+    "stage_id": null,
+    "character_line_en": "You are against the Grid Resilience and Renewable Energy Act. Here is what they will say for it: \"It keeps the lights on after the next quake and builds power that does not depend on imports.\"",
+    "player_reply_en": "Then I will answer that first.",
+    "bill_id": "BI07",
+    "stance": "Oppose",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD2880",
+    "character_id": "OPPONENT",
+    "stage_id": null,
+    "character_line_en": "Know who gains and who pays on the Consumption Tax Rate Act. Pensioners and care workers gain. Shoppers and small shops pay.",
+    "player_reply_en": "I will name them both.",
+    "bill_id": "BI08",
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD2881",
+    "character_id": "OPPONENT",
+    "stage_id": null,
+    "character_line_en": "Someone will raise the risk in the Consumption Tax Rate Act before long: weaker spending in poorer households.",
+    "player_reply_en": "Then I will be ready.",
+    "bill_id": "BI08",
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD2882",
+    "character_id": "OPPONENT",
+    "stage_id": null,
+    "character_line_en": "A compromise on the Consumption Tax Rate Act is already going around: a tax on the largest incomes.",
+    "player_reply_en": "I have heard it too.",
+    "bill_id": "BI08",
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD2883",
+    "character_id": "OPPONENT",
+    "stage_id": null,
+    "character_line_en": "You stand for the Consumption Tax Rate Act. Hear the case against it first: \"It taxes the poor to pay for the old.\"",
+    "player_reply_en": "I have heard it before.",
+    "bill_id": "BI08",
+    "stance": "Support",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD2884",
+    "character_id": "OPPONENT",
+    "stage_id": null,
+    "character_line_en": "You stand against the Consumption Tax Rate Act. Hear the case for it first: \"It pays for pensions and care as the population ages, instead of passing the bill to the next generation.\"",
+    "player_reply_en": "I have heard it before.",
+    "bill_id": "BI08",
+    "stance": "Oppose",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD2885",
+    "character_id": "OPPONENT",
+    "stage_id": null,
+    "character_line_en": "Ask who gains from the Prefectural Fiscal Devolution Act, and who pays for it. Prefectural governments and local officials on one side. People in poorer prefectures on the other.",
+    "player_reply_en": "I will keep both in view.",
+    "bill_id": "BI09",
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD2886",
+    "character_id": "OPPONENT",
+    "stage_id": null,
+    "character_line_en": "The Prefectural Fiscal Devolution Act carries a real risk: gaps between rich and poor prefectures. Do not pretend it is not there.",
+    "player_reply_en": "I will not pretend.",
+    "bill_id": "BI09",
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD2887",
+    "character_id": "OPPONENT",
+    "stage_id": null,
+    "character_line_en": "There is a middle road on the Prefectural Fiscal Devolution Act: devolving one budget line as a trial. Someone will bring it up.",
+    "player_reply_en": "Then I need an answer to it.",
+    "bill_id": "BI09",
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD2888",
+    "character_id": "OPPONENT",
+    "stage_id": null,
+    "character_line_en": "You are for the Prefectural Fiscal Devolution Act. Expect to hear this: \"It lets wealthy areas keep their wealth.\"",
+    "player_reply_en": "I will answer it.",
+    "bill_id": "BI09",
+    "stance": "Support",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD2889",
+    "character_id": "OPPONENT",
+    "stage_id": null,
+    "character_line_en": "You are against the Prefectural Fiscal Devolution Act. Expect to hear this: \"It lets regions set budgets for their own needs instead of waiting on the capital.\"",
+    "player_reply_en": "I will answer it.",
+    "bill_id": "BI09",
+    "stance": "Oppose",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD2890",
+    "character_id": "OPPONENT",
+    "stage_id": null,
+    "character_line_en": "Every vote on the Candidate Gender Parity Act sorts people into two camps. Women candidates and their voters gain. Candidates who might be passed over pay.",
+    "player_reply_en": "I know both camps.",
+    "bill_id": "BI10",
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD2891",
+    "character_id": "OPPONENT",
+    "stage_id": null,
+    "character_line_en": "Whatever side you take on the Candidate Gender Parity Act, remember the risk: qualified candidates passed over.",
+    "player_reply_en": "I will not forget it.",
+    "bill_id": "BI10",
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD2892",
+    "character_id": "OPPONENT",
+    "stage_id": null,
+    "character_line_en": "Some will say there is a better way on the Candidate Gender Parity Act: voluntary party targets with public reports. Think about it.",
+    "player_reply_en": "I have thought about it.",
+    "bill_id": "BI10",
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD2893",
+    "character_id": "OPPONENT",
+    "stage_id": null,
+    "character_line_en": "You are for the Candidate Gender Parity Act. Here is what they will say against it: \"It treats candidates as numbers.\"",
+    "player_reply_en": "Then I will answer that first.",
+    "bill_id": "BI10",
+    "stance": "Support",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD2894",
+    "character_id": "OPPONENT",
+    "stage_id": null,
+    "character_line_en": "You are against the Candidate Gender Parity Act. Here is what they will say for it: \"It gives voters a fairer choice of candidates and opens politics to people long kept out.\"",
+    "player_reply_en": "Then I will answer that first.",
+    "bill_id": "BI10",
+    "stance": "Oppose",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD2895",
+    "character_id": "OPPONENT",
+    "stage_id": null,
+    "character_line_en": "Know who gains and who pays on the Tsugaru Strait Joint Commission Act. Ferry operators, fishers, and border towns gain. Taxpayers pay.",
+    "player_reply_en": "I will name them both.",
+    "bill_id": "BI11",
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD2896",
+    "character_id": "OPPONENT",
+    "stage_id": null,
+    "character_line_en": "Someone will raise the risk in the Tsugaru Strait Joint Commission Act before long: a commission with no power to settle anything.",
+    "player_reply_en": "Then I will be ready.",
+    "bill_id": "BI11",
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD2897",
+    "character_id": "OPPONENT",
+    "stage_id": null,
+    "character_line_en": "A compromise on the Tsugaru Strait Joint Commission Act is already going around: a yearly meeting with no standing body.",
+    "player_reply_en": "I have heard it too.",
+    "bill_id": "BI11",
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD2898",
+    "character_id": "OPPONENT",
+    "stage_id": null,
+    "character_line_en": "You stand for the Tsugaru Strait Joint Commission Act. Hear the case against it first: \"It hands control of our waters to talks.\"",
+    "player_reply_en": "I have heard it before.",
+    "bill_id": "BI11",
+    "stance": "Support",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD2899",
+    "character_id": "OPPONENT",
+    "stage_id": null,
+    "character_line_en": "You stand against the Tsugaru Strait Joint Commission Act. Hear the case for it first: \"It gives both sides of the strait one place to settle shipping, fishing and customs problems before they grow.\"",
+    "player_reply_en": "I have heard it before.",
+    "bill_id": "BI11",
+    "stance": "Oppose",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD2900",
+    "character_id": "OPPONENT",
+    "stage_id": null,
+    "character_line_en": "Ask who gains from the Judicial Appointments Commission Act, and who pays for it. Courts that want distance from politics on one side. Citizens who want judges answerable on the other.",
+    "player_reply_en": "I will keep both in view.",
+    "bill_id": "BI12",
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD2901",
+    "character_id": "OPPONENT",
+    "stage_id": null,
+    "character_line_en": "The Judicial Appointments Commission Act carries a real risk: an unelected body choosing judges. Do not pretend it is not there.",
+    "player_reply_en": "I will not pretend.",
+    "bill_id": "BI12",
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD2902",
+    "character_id": "OPPONENT",
+    "stage_id": null,
+    "character_line_en": "There is a middle road on the Judicial Appointments Commission Act: public hearings on Cabinet nominees. Someone will bring it up.",
+    "player_reply_en": "Then I need an answer to it.",
+    "bill_id": "BI12",
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD2903",
+    "character_id": "OPPONENT",
+    "stage_id": null,
+    "character_line_en": "You are for the Judicial Appointments Commission Act. Expect to hear this: \"It takes power from elected leaders.\"",
+    "player_reply_en": "I will answer it.",
+    "bill_id": "BI12",
+    "stance": "Support",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD2904",
+    "character_id": "OPPONENT",
+    "stage_id": null,
+    "character_line_en": "You are against the Judicial Appointments Commission Act. Expect to hear this: \"It keeps the highest court independent of whichever government happens to be in power.\"",
+    "player_reply_en": "I will answer it.",
+    "bill_id": "BI12",
+    "stance": "Oppose",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD2905",
+    "character_id": "OPPONENT",
+    "stage_id": null,
+    "character_line_en": "Every vote on the Temple and Shrine Heritage Act sorts people into two camps. Temples, shrines, and festival towns gain. Taxpayers who prefer secular spending pay.",
+    "player_reply_en": "I know both camps.",
+    "bill_id": "BI13",
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD2906",
+    "character_id": "OPPONENT",
+    "stage_id": null,
+    "character_line_en": "Whatever side you take on the Temple and Shrine Heritage Act, remember the risk: favoring some faiths over others.",
+    "player_reply_en": "I will not forget it.",
+    "bill_id": "BI13",
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD2907",
+    "character_id": "OPPONENT",
+    "stage_id": null,
+    "character_line_en": "Some will say there is a better way on the Temple and Shrine Heritage Act: grants for building safety only. Think about it.",
+    "player_reply_en": "I have thought about it.",
+    "bill_id": "BI13",
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD2908",
+    "character_id": "OPPONENT",
+    "stage_id": null,
+    "character_line_en": "You are for the Temple and Shrine Heritage Act. Here is what they will say against it: \"It spends public money on religion.\"",
+    "player_reply_en": "Then I will answer that first.",
+    "bill_id": "BI13",
+    "stance": "Support",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD2909",
+    "character_id": "OPPONENT",
+    "stage_id": null,
+    "character_line_en": "You are against the Temple and Shrine Heritage Act. Here is what they will say for it: \"It saves irreplaceable buildings and the festivals and visitors that depend on them.\"",
+    "player_reply_en": "Then I will answer that first.",
+    "bill_id": "BI13",
+    "stance": "Oppose",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD2910",
+    "character_id": "OPPONENT",
+    "stage_id": null,
+    "character_line_en": "Know who gains and who pays on the Constituency Development Grants Act. Districts with a member who can deliver gain. Taxpayers pay.",
+    "player_reply_en": "I will name them both.",
+    "bill_id": "BI14",
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD2911",
+    "character_id": "OPPONENT",
+    "stage_id": null,
+    "character_line_en": "Someone will raise the risk in the Constituency Development Grants Act before long: pork spending that buys votes.",
+    "player_reply_en": "Then I will be ready.",
+    "bill_id": "BI14",
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD2912",
+    "character_id": "OPPONENT",
+    "stage_id": null,
+    "character_line_en": "A compromise on the Constituency Development Grants Act is already going around: grants allocated by an independent panel.",
+    "player_reply_en": "I have heard it too.",
+    "bill_id": "BI14",
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD2913",
+    "character_id": "OPPONENT",
+    "stage_id": null,
+    "character_line_en": "You stand for the Constituency Development Grants Act. Hear the case against it first: \"It lets members spend money to win elections.\"",
+    "player_reply_en": "I have heard it before.",
+    "bill_id": "BI14",
+    "stance": "Support",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD2914",
+    "character_id": "OPPONENT",
+    "stage_id": null,
+    "character_line_en": "You stand against the Constituency Development Grants Act. Hear the case for it first: \"It lets each member fix small local problems that national budgets overlook.\"",
+    "player_reply_en": "I have heard it before.",
+    "bill_id": "BI14",
+    "stance": "Oppose",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD2915",
+    "character_id": "OPPONENT",
+    "stage_id": null,
+    "character_line_en": "Ask who gains from the Digital Economy Promotion Act, and who pays for it. Tech firms and graduates on one side. Taxpayers and local power users on the other.",
+    "player_reply_en": "I will keep both in view.",
+    "bill_id": "BI15",
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD2916",
+    "character_id": "OPPONENT",
+    "stage_id": null,
+    "character_line_en": "The Digital Economy Promotion Act carries a real risk: subsidies for firms that would come anyway. Do not pretend it is not there.",
+    "player_reply_en": "I will not pretend.",
+    "bill_id": "BI15",
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD2917",
+    "character_id": "OPPONENT",
+    "stage_id": null,
+    "character_line_en": "There is a middle road on the Digital Economy Promotion Act: grants for small tech firms only. Someone will bring it up.",
+    "player_reply_en": "Then I need an answer to it.",
+    "bill_id": "BI15",
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD2918",
+    "character_id": "OPPONENT",
+    "stage_id": null,
+    "character_line_en": "You are for the Digital Economy Promotion Act. Expect to hear this: \"It hands tax breaks to giants.\"",
+    "player_reply_en": "I will answer it.",
+    "bill_id": "BI15",
+    "stance": "Support",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD2919",
+    "character_id": "OPPONENT",
+    "stage_id": null,
+    "character_line_en": "You are against the Digital Economy Promotion Act. Expect to hear this: \"It turns the cold climate into an advantage and brings well-paid tech jobs north.\"",
+    "player_reply_en": "I will answer it.",
+    "bill_id": "BI15",
+    "stance": "Oppose",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD2920",
+    "character_id": "OPPONENT",
+    "stage_id": null,
+    "character_line_en": "Every vote on the Organized Crime Conspiracy Act sorts people into two camps. Police and crime victims gain. Citizens whose phones could be tapped pay.",
+    "player_reply_en": "I know both camps.",
+    "bill_id": "BI16",
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD2921",
+    "character_id": "OPPONENT",
+    "stage_id": null,
+    "character_line_en": "Whatever side you take on the Organized Crime Conspiracy Act, remember the risk: wiretaps used against ordinary protest.",
+    "player_reply_en": "I will not forget it.",
+    "bill_id": "BI16",
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD2922",
+    "character_id": "OPPONENT",
+    "stage_id": null,
+    "character_line_en": "Some will say there is a better way on the Organized Crime Conspiracy Act: wiretaps only with a court order each time. Think about it.",
+    "player_reply_en": "I have thought about it.",
+    "bill_id": "BI16",
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD2923",
+    "character_id": "OPPONENT",
+    "stage_id": null,
+    "character_line_en": "You are for the Organized Crime Conspiracy Act. Here is what they will say against it: \"It criminalizes thoughts.\"",
+    "player_reply_en": "Then I will answer that first.",
+    "bill_id": "BI16",
+    "stance": "Support",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD2924",
+    "character_id": "OPPONENT",
+    "stage_id": null,
+    "character_line_en": "You are against the Organized Crime Conspiracy Act. Here is what they will say for it: \"It lets police stop serious organized crime before the harm is done, not after.\"",
+    "player_reply_en": "Then I will answer that first.",
+    "bill_id": "BI16",
+    "stance": "Oppose",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD2925",
+    "character_id": "OPPONENT",
+    "stage_id": null,
+    "character_line_en": "Know who gains and who pays on the Partnership Registration Act. Same-sex couples and their families gain. People who hold traditional views of the family pay.",
+    "player_reply_en": "I will name them both.",
+    "bill_id": "BI17",
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD2926",
+    "character_id": "OPPONENT",
+    "stage_id": null,
+    "character_line_en": "Someone will raise the risk in the Partnership Registration Act before long: a split in public opinion.",
+    "player_reply_en": "Then I will be ready.",
+    "bill_id": "BI17",
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD2927",
+    "character_id": "OPPONENT",
+    "stage_id": null,
+    "character_line_en": "A compromise on the Partnership Registration Act is already going around: letting each town decide for itself.",
+    "player_reply_en": "I have heard it too.",
+    "bill_id": "BI17",
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD2928",
+    "character_id": "OPPONENT",
+    "stage_id": null,
+    "character_line_en": "You stand for the Partnership Registration Act. Hear the case against it first: \"It redefines the family.\"",
+    "player_reply_en": "I have heard it before.",
+    "bill_id": "BI17",
+    "stance": "Support",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD2929",
+    "character_id": "OPPONENT",
+    "stage_id": null,
+    "character_line_en": "You stand against the Partnership Registration Act. Hear the case for it first: \"It gives committed couples the same legal security in every town, not just in Sapporo.\"",
+    "player_reply_en": "I have heard it before.",
+    "bill_id": "BI17",
+    "stance": "Oppose",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD2930",
+    "character_id": "OPPONENT",
+    "stage_id": null,
+    "character_line_en": "Ask who gains from the National Emergency Powers Act, and who pays for it. Emergency responders after a disaster on one side. Citizens who value checks on power on the other.",
+    "player_reply_en": "I will keep both in view.",
+    "bill_id": "BI18",
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD2931",
+    "character_id": "OPPONENT",
+    "stage_id": null,
+    "character_line_en": "The National Emergency Powers Act carries a real risk: power held past the end of the crisis. Do not pretend it is not there.",
+    "player_reply_en": "I will not pretend.",
+    "bill_id": "BI18",
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD2932",
+    "character_id": "OPPONENT",
+    "stage_id": null,
+    "character_line_en": "There is a middle road on the National Emergency Powers Act: emergency powers needing an Assembly vote. Someone will bring it up.",
+    "player_reply_en": "Then I need an answer to it.",
+    "bill_id": "BI18",
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD2933",
+    "character_id": "OPPONENT",
+    "stage_id": null,
+    "character_line_en": "You are for the National Emergency Powers Act. Expect to hear this: \"It hands one person too much power.\"",
+    "player_reply_en": "I will answer it.",
+    "bill_id": "BI18",
+    "stance": "Support",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD2934",
+    "character_id": "OPPONENT",
+    "stage_id": null,
+    "character_line_en": "You are against the National Emergency Powers Act. Expect to hear this: \"It lets the country act in hours, not weeks, when a disaster strikes.\"",
+    "player_reply_en": "I will answer it.",
+    "bill_id": "BI18",
+    "stance": "Oppose",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD2935",
+    "character_id": "OPPONENT",
+    "stage_id": null,
+    "character_line_en": "Every vote on the Yezo–US Security Consultation Agreement sorts people into two camps. Defense planners and allies gain. People who prefer a neutral Yezo pay.",
+    "player_reply_en": "I know both camps.",
+    "bill_id": "BI19",
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD2936",
+    "character_id": "OPPONENT",
+    "stage_id": null,
+    "character_line_en": "Whatever side you take on the Yezo–US Security Consultation Agreement, remember the risk: being drawn into a foreign conflict.",
+    "player_reply_en": "I will not forget it.",
+    "bill_id": "BI19",
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD2937",
+    "character_id": "OPPONENT",
+    "stage_id": null,
+    "character_line_en": "Some will say there is a better way on the Yezo–US Security Consultation Agreement: observer status at exercises. Think about it.",
+    "player_reply_en": "I have thought about it.",
+    "bill_id": "BI19",
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD2938",
+    "character_id": "OPPONENT",
+    "stage_id": null,
+    "character_line_en": "You are for the Yezo–US Security Consultation Agreement. Here is what they will say against it: \"It ties us to another country's wars.\"",
+    "player_reply_en": "Then I will answer that first.",
+    "bill_id": "BI19",
+    "stance": "Support",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD2939",
+    "character_id": "OPPONENT",
+    "stage_id": null,
+    "character_line_en": "You are against the Yezo–US Security Consultation Agreement. Here is what they will say for it: \"It strengthens deterrence through regular planning with an ally, without hosting permanent bases.\"",
+    "player_reply_en": "Then I will answer that first.",
+    "bill_id": "BI19",
+    "stance": "Oppose",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD2940",
+    "character_id": "OPPONENT",
+    "stage_id": null,
+    "character_line_en": "Know who gains and who pays on the Yezo–EU Economic Partnership Agreement. Exporters and shoppers gain. Dairy and rural producers pay.",
+    "player_reply_en": "I will name them both.",
+    "bill_id": "BI20",
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD2941",
+    "character_id": "OPPONENT",
+    "stage_id": null,
+    "character_line_en": "Someone will raise the risk in the Yezo–EU Economic Partnership Agreement before long: foreign dairy undercutting local farms.",
+    "player_reply_en": "Then I will be ready.",
+    "bill_id": "BI20",
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD2942",
+    "character_id": "OPPONENT",
+    "stage_id": null,
+    "character_line_en": "A compromise on the Yezo–EU Economic Partnership Agreement is already going around: phasing tariffs down over a long period.",
+    "player_reply_en": "I have heard it too.",
+    "bill_id": "BI20",
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD2943",
+    "character_id": "OPPONENT",
+    "stage_id": null,
+    "character_line_en": "You stand for the Yezo–EU Economic Partnership Agreement. Hear the case against it first: \"It sells out our farmers.\"",
+    "player_reply_en": "I have heard it before.",
+    "bill_id": "BI20",
+    "stance": "Support",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD2944",
+    "character_id": "OPPONENT",
+    "stage_id": null,
+    "character_line_en": "You stand against the Yezo–EU Economic Partnership Agreement. Hear the case for it first: \"It opens a large market to our exporters and lowers prices for shoppers.\"",
+    "player_reply_en": "I have heard it before.",
+    "bill_id": "BI20",
+    "stance": "Oppose",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD2945",
+    "character_id": "OPPONENT",
+    "stage_id": null,
+    "character_line_en": "Know who gains and who pays on the Strategic Land and Port Screening Act. Coastal communities and security officials gain. Foreign investors and landowners who want to sell pay.",
+    "player_reply_en": "I will keep both in view.",
+    "bill_id": "BI21",
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD2946",
+    "character_id": "OPPONENT",
+    "stage_id": null,
+    "character_line_en": "The Strategic Land and Port Screening Act carries a real risk: scaring off honest investment. Do not pretend it is not there.",
+    "player_reply_en": "I will not pretend.",
+    "bill_id": "BI21",
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD2947",
+    "character_id": "OPPONENT",
+    "stage_id": null,
+    "character_line_en": "There is a middle road on the Strategic Land and Port Screening Act: a registry of foreign owners without review. Someone will bring it up.",
+    "player_reply_en": "Then I need an answer to it.",
+    "bill_id": "BI21",
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD2948",
+    "character_id": "OPPONENT",
+    "stage_id": null,
+    "character_line_en": "You are for the Strategic Land and Port Screening Act. Expect to hear this: \"It treats every buyer as a spy.\"",
+    "player_reply_en": "I will answer it.",
+    "bill_id": "BI21",
+    "stance": "Support",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD2949",
+    "character_id": "OPPONENT",
+    "stage_id": null,
+    "character_line_en": "You are against the Strategic Land and Port Screening Act. Expect to hear this: \"It keeps land near ports, water and defense sites from passing quietly into the wrong hands.\"",
+    "player_reply_en": "I will answer it.",
+    "bill_id": "BI21",
+    "stance": "Oppose",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD2950",
+    "character_id": "OPPONENT",
+    "stage_id": null,
+    "character_line_en": "Every vote on the Inbound Tourism Visa Waiver Act sorts people into two camps. Hotels, shops, and artisans gain. Residents of crowded resort towns pay.",
+    "player_reply_en": "I know both camps.",
+    "bill_id": "BI22",
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD2951",
+    "character_id": "OPPONENT",
+    "stage_id": null,
+    "character_line_en": "Whatever side you take on the Inbound Tourism Visa Waiver Act, remember the risk: overcrowded resorts and strained services.",
+    "player_reply_en": "I will not forget it.",
+    "bill_id": "BI22",
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD2952",
+    "character_id": "OPPONENT",
+    "stage_id": null,
+    "character_line_en": "Some will say there is a better way on the Inbound Tourism Visa Waiver Act: visa waivers for group tours only. Think about it.",
+    "player_reply_en": "I have thought about it.",
+    "bill_id": "BI22",
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD2953",
+    "character_id": "OPPONENT",
+    "stage_id": null,
+    "character_line_en": "You are for the Inbound Tourism Visa Waiver Act. Here is what they will say against it: \"It opens the door too wide.\"",
+    "player_reply_en": "Then I will answer that first.",
+    "bill_id": "BI22",
+    "stance": "Support",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD2954",
+    "character_id": "OPPONENT",
+    "stage_id": null,
+    "character_line_en": "You are against the Inbound Tourism Visa Waiver Act. Here is what they will say for it: \"It brings visitors and their spending to hotels, shops, and artisans across the country.\"",
+    "player_reply_en": "Then I will answer that first.",
+    "bill_id": "BI22",
+    "stance": "Oppose",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD2955",
+    "character_id": "OPPONENT",
+    "stage_id": null,
+    "character_line_en": "Know who gains and who pays on the Chishima Joint Economic Activity Act. Fishers and island tour operators gain. Islanders who hold our claim dear pay.",
+    "player_reply_en": "I will name them both.",
+    "bill_id": "BI23",
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD2956",
+    "character_id": "OPPONENT",
+    "stage_id": null,
+    "character_line_en": "Someone will raise the risk in the Chishima Joint Economic Activity Act before long: weakening our claim to the islands.",
+    "player_reply_en": "Then I will be ready.",
+    "bill_id": "BI23",
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD2957",
+    "character_id": "OPPONENT",
+    "stage_id": null,
+    "character_line_en": "A compromise on the Chishima Joint Economic Activity Act is already going around: a fishing agreement without tourism.",
+    "player_reply_en": "I have heard it too.",
+    "bill_id": "BI23",
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD2958",
+    "character_id": "OPPONENT",
+    "stage_id": null,
+    "character_line_en": "You stand for the Chishima Joint Economic Activity Act. Hear the case against it first: \"It concedes what we hold as ours.\"",
+    "player_reply_en": "I have heard it before.",
+    "bill_id": "BI23",
+    "stance": "Support",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD2959",
+    "character_id": "OPPONENT",
+    "stage_id": null,
+    "character_line_en": "You stand against the Chishima Joint Economic Activity Act. Hear the case for it first: \"It lets fishers and islanders work the disputed waters peacefully while the claim is settled.\"",
+    "player_reply_en": "I have heard it before.",
+    "bill_id": "BI23",
+    "stance": "Oppose",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD2960",
+    "character_id": "OPPONENT",
+    "stage_id": null,
+    "character_line_en": "Ask who gains from the Tomari Nuclear Restart Act, and who pays for it. Power users and industrial employers on one side. Fishers and families near the plant on the other.",
+    "player_reply_en": "I will keep both in view.",
+    "bill_id": "BI24",
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD2961",
+    "character_id": "OPPONENT",
+    "stage_id": null,
+    "character_line_en": "The Tomari Nuclear Restart Act carries a real risk: an accident after a quake. Do not pretend it is not there.",
+    "player_reply_en": "I will not pretend.",
+    "bill_id": "BI24",
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD2962",
+    "character_id": "OPPONENT",
+    "stage_id": null,
+    "character_line_en": "There is a middle road on the Tomari Nuclear Restart Act: a restart only after an outside safety review. Someone will bring it up.",
+    "player_reply_en": "Then I need an answer to it.",
+    "bill_id": "BI24",
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD2963",
+    "character_id": "OPPONENT",
+    "stage_id": null,
+    "character_line_en": "You are for the Tomari Nuclear Restart Act. Expect to hear this: \"It repeats the risks we promised to leave.\"",
+    "player_reply_en": "I will answer it.",
+    "bill_id": "BI24",
+    "stance": "Support",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD2964",
+    "character_id": "OPPONENT",
+    "stage_id": null,
+    "character_line_en": "You are against the Tomari Nuclear Restart Act. Expect to hear this: \"It restores steady, affordable power and avoids another winter of blackouts.\"",
+    "player_reply_en": "I will answer it.",
+    "bill_id": "BI24",
+    "stance": "Oppose",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD2965",
+    "character_id": "OPPONENT",
+    "stage_id": null,
+    "character_line_en": "Every vote on the Integrated Resort Act sorts people into two camps. Construction workers, hotels, and the host town gain. Neighbors and gambling-prone households pay.",
+    "player_reply_en": "I know both camps.",
+    "bill_id": "BI25",
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD2966",
+    "character_id": "OPPONENT",
+    "stage_id": null,
+    "character_line_en": "Whatever side you take on the Integrated Resort Act, remember the risk: gambling addiction and organized crime.",
+    "player_reply_en": "I will not forget it.",
+    "bill_id": "BI25",
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD2967",
+    "character_id": "OPPONENT",
+    "stage_id": null,
+    "character_line_en": "Some will say there is a better way on the Integrated Resort Act: a resort with no casino floor. Think about it.",
+    "player_reply_en": "I have thought about it.",
+    "bill_id": "BI25",
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD2968",
+    "character_id": "OPPONENT",
+    "stage_id": null,
+    "character_line_en": "You are for the Integrated Resort Act. Here is what they will say against it: \"It makes the town depend on losing gamblers.\"",
+    "player_reply_en": "Then I will answer that first.",
+    "bill_id": "BI25",
+    "stance": "Support",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD2969",
+    "character_id": "OPPONENT",
+    "stage_id": null,
+    "character_line_en": "You are against the Integrated Resort Act. Here is what they will say for it: \"It brings construction work, hotel jobs and tourist money to a town that needs them.\"",
+    "player_reply_en": "Then I will answer that first.",
+    "bill_id": "BI25",
+    "stance": "Oppose",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD2970",
+    "character_id": "OPPONENT",
+    "stage_id": null,
+    "character_line_en": "Know who gains and who pays on the Civil Service Merit Act. Unconnected applicants and voters tired of patronage gain. Local hires who know the town pay.",
+    "player_reply_en": "I will name them both.",
+    "bill_id": "BI26",
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD2971",
+    "character_id": "OPPONENT",
+    "stage_id": null,
+    "character_line_en": "Someone will raise the risk in the Civil Service Merit Act before long: exams that miss real-world skill.",
+    "player_reply_en": "Then I will be ready.",
+    "bill_id": "BI26",
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD2972",
+    "character_id": "OPPONENT",
+    "stage_id": null,
+    "character_line_en": "A compromise on the Civil Service Merit Act is already going around: exams for senior posts only.",
+    "player_reply_en": "I have heard it too.",
+    "bill_id": "BI26",
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD2973",
+    "character_id": "OPPONENT",
+    "stage_id": null,
+    "character_line_en": "You stand for the Civil Service Merit Act. Hear the case against it first: \"It makes public service a quiz.\"",
+    "player_reply_en": "I have heard it before.",
+    "bill_id": "BI26",
+    "stance": "Support",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD2974",
+    "character_id": "OPPONENT",
+    "stage_id": null,
+    "character_line_en": "You stand against the Civil Service Merit Act. Hear the case for it first: \"It ends patronage in public hiring, so jobs go to the most able, not the best connected.\"",
+    "player_reply_en": "I have heard it before.",
+    "bill_id": "BI26",
+    "stance": "Oppose",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD2975",
+    "character_id": "OPPONENT",
+    "stage_id": null,
+    "character_line_en": "Ask who gains from the Regional Minimum Wage Act, and who pays for it. Low-wage workers and students on one side. Small shops and farms on the other.",
+    "player_reply_en": "I will keep both in view.",
+    "bill_id": "BI27",
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD2976",
+    "character_id": "OPPONENT",
+    "stage_id": null,
+    "character_line_en": "The Regional Minimum Wage Act carries a real risk: closed shops and fewer jobs in poor towns. Do not pretend it is not there.",
+    "player_reply_en": "I will not pretend.",
+    "bill_id": "BI27",
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD2977",
+    "character_id": "OPPONENT",
+    "stage_id": null,
+    "character_line_en": "There is a middle road on the Regional Minimum Wage Act: a lower rate in the poorest towns for a few years. Someone will bring it up.",
+    "player_reply_en": "Then I need an answer to it.",
+    "bill_id": "BI27",
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD2978",
+    "character_id": "OPPONENT",
+    "stage_id": null,
+    "character_line_en": "You are for the Regional Minimum Wage Act. Expect to hear this: \"It ignores how much costs differ by town.\"",
+    "player_reply_en": "I will answer it.",
+    "bill_id": "BI27",
+    "stance": "Support",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD2979",
+    "character_id": "OPPONENT",
+    "stage_id": null,
+    "character_line_en": "You are against the Regional Minimum Wage Act. Expect to hear this: \"It gives low-paid workers a raise and one fair wage floor wherever they live.\"",
+    "player_reply_en": "I will answer it.",
+    "bill_id": "BI27",
+    "stance": "Oppose",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD2980",
+    "character_id": "OPPONENT",
+    "stage_id": null,
+    "character_line_en": "Every vote on the Independent Election Commission Act sorts people into two camps. Voters in unfairly drawn districts gain. Voters who want elected mapmakers pay.",
+    "player_reply_en": "I know both camps.",
+    "bill_id": "BI28",
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD2981",
+    "character_id": "OPPONENT",
+    "stage_id": null,
+    "character_line_en": "Whatever side you take on the Independent Election Commission Act, remember the risk: an unelected commission with too much say.",
+    "player_reply_en": "I will not forget it.",
+    "bill_id": "BI28",
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD2982",
+    "character_id": "OPPONENT",
+    "stage_id": null,
+    "character_line_en": "Some will say there is a better way on the Independent Election Commission Act: public hearings on redistricting. Think about it.",
+    "player_reply_en": "I have thought about it.",
+    "bill_id": "BI28",
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD2983",
+    "character_id": "OPPONENT",
+    "stage_id": null,
+    "character_line_en": "You are for the Independent Election Commission Act. Here is what they will say against it: \"It takes elections away from the elected.\"",
+    "player_reply_en": "Then I will answer that first.",
+    "bill_id": "BI28",
+    "stance": "Support",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD2984",
+    "character_id": "OPPONENT",
+    "stage_id": null,
+    "character_line_en": "You are against the Independent Election Commission Act. Here is what they will say for it: \"It stops politicians from drawing their own district lines.\"",
+    "player_reply_en": "Then I will answer that first.",
+    "bill_id": "BI28",
+    "stance": "Oppose",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD2985",
+    "character_id": "OPPONENT",
+    "stage_id": null,
+    "character_line_en": "Know who gains and who pays on the Moral Education Curriculum Act. Schools and families who want a shared moral base gain. Students and teachers with other views pay.",
+    "player_reply_en": "I will name them both.",
+    "bill_id": "BI29",
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD2986",
+    "character_id": "OPPONENT",
+    "stage_id": null,
+    "character_line_en": "Someone will raise the risk in the Moral Education Curriculum Act before long: the state teaching one view of virtue.",
+    "player_reply_en": "Then I will be ready.",
+    "bill_id": "BI29",
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD2987",
+    "character_id": "OPPONENT",
+    "stage_id": null,
+    "character_line_en": "A compromise on the Moral Education Curriculum Act is already going around: an optional ethics elective.",
+    "player_reply_en": "I have heard it too.",
+    "bill_id": "BI29",
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD2988",
+    "character_id": "OPPONENT",
+    "stage_id": null,
+    "character_line_en": "You stand for the Moral Education Curriculum Act. Hear the case against it first: \"It teaches obedience instead of thought.\"",
+    "player_reply_en": "I have heard it before.",
+    "bill_id": "BI29",
+    "stance": "Support",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD2989",
+    "character_id": "OPPONENT",
+    "stage_id": null,
+    "character_line_en": "You stand against the Moral Education Curriculum Act. Hear the case for it first: \"It gives every child a shared grounding in civic duty and the country's heritage.\"",
+    "player_reply_en": "I have heard it before.",
+    "bill_id": "BI29",
+    "stance": "Oppose",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD2990",
+    "character_id": "OPPONENT",
+    "stage_id": null,
+    "character_line_en": "Ask who gains from the Foreign Resident Local Suffrage Act, and who pays for it. Foreign residents and their neighbors on one side. Citizens who fear a diluted vote on the other.",
+    "player_reply_en": "I will keep both in view.",
+    "bill_id": "BI30",
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD2991",
+    "character_id": "OPPONENT",
+    "stage_id": null,
+    "character_line_en": "The Foreign Resident Local Suffrage Act carries a real risk: a backlash that harms community ties. Do not pretend it is not there.",
+    "player_reply_en": "I will not pretend.",
+    "bill_id": "BI30",
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD2992",
+    "character_id": "OPPONENT",
+    "stage_id": null,
+    "character_line_en": "There is a middle road on the Foreign Resident Local Suffrage Act: advisory seats on town councils. Someone will bring it up.",
+    "player_reply_en": "Then I need an answer to it.",
+    "bill_id": "BI30",
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD2993",
+    "character_id": "OPPONENT",
+    "stage_id": null,
+    "character_line_en": "You are for the Foreign Resident Local Suffrage Act. Expect to hear this: \"It dilutes citizens' voting power.\"",
+    "player_reply_en": "I will answer it.",
+    "bill_id": "BI30",
+    "stance": "Support",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD2994",
+    "character_id": "OPPONENT",
+    "stage_id": null,
+    "character_line_en": "You are against the Foreign Resident Local Suffrage Act. Expect to hear this: \"It gives long-term residents who pay local taxes a say in how their town is run.\"",
+    "player_reply_en": "I will answer it.",
+    "bill_id": "BI30",
+    "stance": "Oppose",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD2995",
+    "character_id": "OPPONENT",
+    "stage_id": null,
+    "character_line_en": "Every vote on the Wilderness and Wildlife Protection Act sorts people into two camps. Ainu land users and tour operators gain. Loggers and developers pay.",
+    "player_reply_en": "I know both camps.",
+    "bill_id": "BI31",
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD2996",
+    "character_id": "OPPONENT",
+    "stage_id": null,
+    "character_line_en": "Whatever side you take on the Wilderness and Wildlife Protection Act, remember the risk: lost jobs in forest towns.",
+    "player_reply_en": "I will not forget it.",
+    "bill_id": "BI31",
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD2997",
+    "character_id": "OPPONENT",
+    "stage_id": null,
+    "character_line_en": "Some will say there is a better way on the Wilderness and Wildlife Protection Act: a few core reserves with managed use around them. Think about it.",
+    "player_reply_en": "I have thought about it.",
+    "bill_id": "BI31",
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD2998",
+    "character_id": "OPPONENT",
+    "stage_id": null,
+    "character_line_en": "You are for the Wilderness and Wildlife Protection Act. Here is what they will say against it: \"It locks away land that people use.\"",
+    "player_reply_en": "Then I will answer that first.",
+    "bill_id": "BI31",
+    "stance": "Support",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD2999",
+    "character_id": "OPPONENT",
+    "stage_id": null,
+    "character_line_en": "You are against the Wilderness and Wildlife Protection Act. Here is what they will say for it: \"It protects wild land for good, for the people who use it and the tourism it supports.\"",
+    "player_reply_en": "Then I will answer that first.",
+    "bill_id": "BI31",
+    "stance": "Oppose",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3000",
+    "character_id": "OPPONENT",
+    "stage_id": null,
+    "character_line_en": "Know who gains and who pays on the Rural Hospital Network Act. Rural patients gain. Taxpayers pay.",
+    "player_reply_en": "I will name them both.",
+    "bill_id": "BI32",
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3001",
+    "character_id": "OPPONENT",
+    "stage_id": null,
+    "character_line_en": "Someone will raise the risk in the Rural Hospital Network Act before long: small hospitals with too few doctors.",
+    "player_reply_en": "Then I will be ready.",
+    "bill_id": "BI32",
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3002",
+    "character_id": "OPPONENT",
+    "stage_id": null,
+    "character_line_en": "A compromise on the Rural Hospital Network Act is already going around: mobile clinics only.",
+    "player_reply_en": "I have heard it too.",
+    "bill_id": "BI32",
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3003",
+    "character_id": "OPPONENT",
+    "stage_id": null,
+    "character_line_en": "You stand for the Rural Hospital Network Act. Hear the case against it first: \"It spreads thin what should be concentrated.\"",
+    "player_reply_en": "I have heard it before.",
+    "bill_id": "BI32",
+    "stance": "Support",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3004",
+    "character_id": "OPPONENT",
+    "stage_id": null,
+    "character_line_en": "You stand against the Rural Hospital Network Act. Hear the case for it first: \"It puts emergency care within reach of rural patients who now drive for hours.\"",
+    "player_reply_en": "I have heard it before.",
+    "bill_id": "BI32",
+    "stance": "Oppose",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3005",
+    "character_id": "OPPONENT",
+    "stage_id": null,
+    "character_line_en": "Ask who gains from the Digital Identity Card Act, and who pays for it. Residents who tire of paperwork on one side. People who guard their privacy on the other.",
+    "player_reply_en": "I will keep both in view.",
+    "bill_id": "BI33",
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3006",
+    "character_id": "OPPONENT",
+    "stage_id": null,
+    "character_line_en": "The Digital Identity Card Act carries a real risk: a data breach exposing everyone's records. Do not pretend it is not there.",
+    "player_reply_en": "I will not pretend.",
+    "bill_id": "BI33",
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3007",
+    "character_id": "OPPONENT",
+    "stage_id": null,
+    "character_line_en": "There is a middle road on the Digital Identity Card Act: separate cards with a single sign-in. Someone will bring it up.",
+    "player_reply_en": "Then I need an answer to it.",
+    "bill_id": "BI33",
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3008",
+    "character_id": "OPPONENT",
+    "stage_id": null,
+    "character_line_en": "You are for the Digital Identity Card Act. Expect to hear this: \"It puts our whole lives in one database.\"",
+    "player_reply_en": "I will answer it.",
+    "bill_id": "BI33",
+    "stance": "Support",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3009",
+    "character_id": "OPPONENT",
+    "stage_id": null,
+    "character_line_en": "You are against the Digital Identity Card Act. Expect to hear this: \"It ends repeated paperwork and makes public services faster to reach.\"",
+    "player_reply_en": "I will answer it.",
+    "bill_id": "BI33",
+    "stance": "Oppose",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3010",
+    "character_id": "OPPONENT",
+    "stage_id": null,
+    "character_line_en": "Every vote on the Public Broadcasting Independence Act sorts people into two camps. Viewers who want independent news gain. Taxpayers who fund the broadcaster pay.",
+    "player_reply_en": "I know both camps.",
+    "bill_id": "BI34",
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3011",
+    "character_id": "OPPONENT",
+    "stage_id": null,
+    "character_line_en": "Whatever side you take on the Public Broadcasting Independence Act, remember the risk: a broadcaster answerable to no one.",
+    "player_reply_en": "I will not forget it.",
+    "bill_id": "BI34",
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3012",
+    "character_id": "OPPONENT",
+    "stage_id": null,
+    "character_line_en": "Some will say there is a better way on the Public Broadcasting Independence Act: a fixed budget but a ministerial appointee. Think about it.",
+    "player_reply_en": "I have thought about it.",
+    "bill_id": "BI34",
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3013",
+    "character_id": "OPPONENT",
+    "stage_id": null,
+    "character_line_en": "You are for the Public Broadcasting Independence Act. Here is what they will say against it: \"It gives an unelected board a megaphone.\"",
+    "player_reply_en": "Then I will answer that first.",
+    "bill_id": "BI34",
+    "stance": "Support",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3014",
+    "character_id": "OPPONENT",
+    "stage_id": null,
+    "character_line_en": "You are against the Public Broadcasting Independence Act. Here is what they will say for it: \"It keeps the news free from pressure by whichever ministers are in office.\"",
+    "player_reply_en": "Then I will answer that first.",
+    "bill_id": "BI34",
+    "stance": "Oppose",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3015",
+    "character_id": "OPPONENT",
+    "stage_id": null,
+    "character_line_en": "Know who gains and who pays on the Political Donation Transparency Act. Voters who want clean politics gain. Small donors who fear being named in public pay.",
+    "player_reply_en": "I will name them both.",
+    "bill_id": "BI35",
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3016",
+    "character_id": "OPPONENT",
+    "stage_id": null,
+    "character_line_en": "Someone will raise the risk in the Political Donation Transparency Act before long: money moving to groups outside the rules.",
+    "player_reply_en": "Then I will be ready.",
+    "bill_id": "BI35",
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3017",
+    "character_id": "OPPONENT",
+    "stage_id": null,
+    "character_line_en": "A compromise on the Political Donation Transparency Act is already going around: publication without caps.",
+    "player_reply_en": "I have heard it too.",
+    "bill_id": "BI35",
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3018",
+    "character_id": "OPPONENT",
+    "stage_id": null,
+    "character_line_en": "You stand for the Political Donation Transparency Act. Hear the case against it first: \"It silences honest supporters.\"",
+    "player_reply_en": "I have heard it before.",
+    "bill_id": "BI35",
+    "stance": "Support",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3019",
+    "character_id": "OPPONENT",
+    "stage_id": null,
+    "character_line_en": "You stand against the Political Donation Transparency Act. Hear the case for it first: \"It shows voters who funds their politicians and limits what large donors can buy.\"",
+    "player_reply_en": "I have heard it before.",
+    "bill_id": "BI35",
+    "stance": "Oppose",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3020",
+    "character_id": "OPPONENT",
+    "stage_id": null,
+    "character_line_en": "Ask who gains from the Corporate Tax Reduction Act, and who pays for it. Firms and the workers they hire on one side. People who depend on public services on the other.",
+    "player_reply_en": "I will keep both in view.",
+    "bill_id": "BI36",
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3021",
+    "character_id": "OPPONENT",
+    "stage_id": null,
+    "character_line_en": "The Corporate Tax Reduction Act carries a real risk: cuts to services to pay for the tax cut. Do not pretend it is not there.",
+    "player_reply_en": "I will not pretend.",
+    "bill_id": "BI36",
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3022",
+    "character_id": "OPPONENT",
+    "stage_id": null,
+    "character_line_en": "There is a middle road on the Corporate Tax Reduction Act: a cut for small firms only. Someone will bring it up.",
+    "player_reply_en": "Then I need an answer to it.",
+    "bill_id": "BI36",
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3023",
+    "character_id": "OPPONENT",
+    "stage_id": null,
+    "character_line_en": "You are for the Corporate Tax Reduction Act. Expect to hear this: \"It cuts taxes for the strongest first.\"",
+    "player_reply_en": "I will answer it.",
+    "bill_id": "BI36",
+    "stance": "Support",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3024",
+    "character_id": "OPPONENT",
+    "stage_id": null,
+    "character_line_en": "You are against the Corporate Tax Reduction Act. Expect to hear this: \"It keeps firms investing and hiring here instead of moving abroad.\"",
+    "player_reply_en": "I will answer it.",
+    "bill_id": "BI36",
+    "stance": "Oppose",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3025",
+    "character_id": "OPPONENT",
+    "stage_id": null,
+    "character_line_en": "Every vote on the Carbon Levy Act sorts people into two camps. Clean-energy firms and households that get dividends gain. Fuel users, farmers, and fishers pay.",
+    "player_reply_en": "I know both camps.",
+    "bill_id": "BI37",
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3026",
+    "character_id": "OPPONENT",
+    "stage_id": null,
+    "character_line_en": "Whatever side you take on the Carbon Levy Act, remember the risk: higher costs in cold, spread-out towns.",
+    "player_reply_en": "I will not forget it.",
+    "bill_id": "BI37",
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3027",
+    "character_id": "OPPONENT",
+    "stage_id": null,
+    "character_line_en": "Some will say there is a better way on the Carbon Levy Act: a carbon price with exemptions for fuel in cold regions. Think about it.",
+    "player_reply_en": "I have thought about it.",
+    "bill_id": "BI37",
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3028",
+    "character_id": "OPPONENT",
+    "stage_id": null,
+    "character_line_en": "You are for the Carbon Levy Act. Here is what they will say against it: \"It makes winter more expensive for the north.\"",
+    "player_reply_en": "Then I will answer that first.",
+    "bill_id": "BI37",
+    "stance": "Support",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3029",
+    "character_id": "OPPONENT",
+    "stage_id": null,
+    "character_line_en": "You are against the Carbon Levy Act. Here is what they will say for it: \"It cuts emissions and returns part of the money to households as a dividend.\"",
+    "player_reply_en": "Then I will answer that first.",
+    "bill_id": "BI37",
+    "stance": "Oppose",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3030",
+    "character_id": "OPPONENT",
+    "stage_id": null,
+    "character_line_en": "Know who gains and who pays on the Fisheries Quota Modernization Act. Fishers and consumers who want healthy stocks gain. Small boats that sell their quotas pay.",
+    "player_reply_en": "I will name them both.",
+    "bill_id": "BI38",
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3031",
+    "character_id": "OPPONENT",
+    "stage_id": null,
+    "character_line_en": "Someone will raise the risk in the Fisheries Quota Modernization Act before long: quotas concentrated in a few large boats.",
+    "player_reply_en": "Then I will be ready.",
+    "bill_id": "BI38",
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3032",
+    "character_id": "OPPONENT",
+    "stage_id": null,
+    "character_line_en": "A compromise on the Fisheries Quota Modernization Act is already going around: quotas that cannot be traded.",
+    "player_reply_en": "I have heard it too.",
+    "bill_id": "BI38",
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3033",
+    "character_id": "OPPONENT",
+    "stage_id": null,
+    "character_line_en": "You stand for the Fisheries Quota Modernization Act. Hear the case against it first: \"It turns the sea into a commodity.\"",
+    "player_reply_en": "I have heard it before.",
+    "bill_id": "BI38",
+    "stance": "Support",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3034",
+    "character_id": "OPPONENT",
+    "stage_id": null,
+    "character_line_en": "You stand against the Fisheries Quota Modernization Act. Hear the case for it first: \"It protects fish stocks so the fleet still has a catch in twenty years.\"",
+    "player_reply_en": "I have heard it before.",
+    "bill_id": "BI38",
+    "stance": "Oppose",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3035",
+    "character_id": "OPPONENT",
+    "stage_id": null,
+    "character_line_en": "Ask who gains from the Shipbuilding and Defense Industry Act, and who pays for it. Shipyard workers and defense suppliers on one side. Taxpayers on the other.",
+    "player_reply_en": "I will keep both in view.",
+    "bill_id": "BI39",
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3036",
+    "character_id": "OPPONENT",
+    "stage_id": null,
+    "character_line_en": "The Shipbuilding and Defense Industry Act carries a real risk: waste on a closed circle of contractors. Do not pretend it is not there.",
+    "player_reply_en": "I will not pretend.",
+    "bill_id": "BI39",
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3037",
+    "character_id": "OPPONENT",
+    "stage_id": null,
+    "character_line_en": "There is a middle road on the Shipbuilding and Defense Industry Act: short contracts with open bidding. Someone will bring it up.",
+    "player_reply_en": "Then I need an answer to it.",
+    "bill_id": "BI39",
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3038",
+    "character_id": "OPPONENT",
+    "stage_id": null,
+    "character_line_en": "You are for the Shipbuilding and Defense Industry Act. Expect to hear this: \"It feeds a defense lobby.\"",
+    "player_reply_en": "I will answer it.",
+    "bill_id": "BI39",
+    "stance": "Support",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3039",
+    "character_id": "OPPONENT",
+    "stage_id": null,
+    "character_line_en": "You are against the Shipbuilding and Defense Industry Act. Expect to hear this: \"It keeps shipbuilding skills and defense supplies at home.\"",
+    "player_reply_en": "I will answer it.",
+    "bill_id": "BI39",
+    "stance": "Oppose",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3040",
+    "character_id": "OPPONENT",
+    "stage_id": null,
+    "character_line_en": "Every vote on the Constitutional Review Commission Act sorts people into two camps. Members who want change studied gain. Voters wary of amendments pay.",
+    "player_reply_en": "I know both camps.",
+    "bill_id": "BI40",
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3041",
+    "character_id": "OPPONENT",
+    "stage_id": null,
+    "character_line_en": "Whatever side you take on the Constitutional Review Commission Act, remember the risk: a commission that pushes a hidden agenda.",
+    "player_reply_en": "I will not forget it.",
+    "bill_id": "BI40",
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3042",
+    "character_id": "OPPONENT",
+    "stage_id": null,
+    "character_line_en": "Some will say there is a better way on the Constitutional Review Commission Act: a temporary commission with one report. Think about it.",
+    "player_reply_en": "I have thought about it.",
+    "bill_id": "BI40",
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3043",
+    "character_id": "OPPONENT",
+    "stage_id": null,
+    "character_line_en": "You are for the Constitutional Review Commission Act. Here is what they will say against it: \"It starts a slide toward rewriting the constitution.\"",
+    "player_reply_en": "Then I will answer that first.",
+    "bill_id": "BI40",
+    "stance": "Support",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3044",
+    "character_id": "OPPONENT",
+    "stage_id": null,
+    "character_line_en": "You are against the Constitutional Review Commission Act. Here is what they will say for it: \"It lets the Assembly study constitutional questions calmly, before any crisis forces them.\"",
+    "player_reply_en": "Then I will answer that first.",
+    "bill_id": "BI40",
+    "stance": "Oppose",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3045",
+    "character_id": "OPPONENT",
+    "stage_id": null,
+    "character_line_en": "Know who gains and who pays on the Japan Customs and Border Cooperation Act. Traders and travelers gain. People who fear for privacy at the border pay.",
+    "player_reply_en": "I will name them both.",
+    "bill_id": "BI41",
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3046",
+    "character_id": "OPPONENT",
+    "stage_id": null,
+    "character_line_en": "Someone will raise the risk in the Japan Customs and Border Cooperation Act before long: data shared without limits.",
+    "player_reply_en": "Then I will be ready.",
+    "bill_id": "BI41",
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3047",
+    "character_id": "OPPONENT",
+    "stage_id": null,
+    "character_line_en": "A compromise on the Japan Customs and Border Cooperation Act is already going around: a trial at one port.",
+    "player_reply_en": "I have heard it too.",
+    "bill_id": "BI41",
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3048",
+    "character_id": "OPPONENT",
+    "stage_id": null,
+    "character_line_en": "You stand for the Japan Customs and Border Cooperation Act. Hear the case against it first: \"It gives away control of our border.\"",
+    "player_reply_en": "I have heard it before.",
+    "bill_id": "BI41",
+    "stance": "Support",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3049",
+    "character_id": "OPPONENT",
+    "stage_id": null,
+    "character_line_en": "You stand against the Japan Customs and Border Cooperation Act. Hear the case for it first: \"It shortens lines at the border and makes smuggling harder for both countries.\"",
+    "player_reply_en": "I have heard it before.",
+    "bill_id": "BI41",
+    "stance": "Oppose",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3050",
+    "character_id": "OPPONENT",
+    "stage_id": null,
+    "character_line_en": "Ask who gains from the Chishima Resource Development Agreement Act, and who pays for it. Investors and islanders looking for work on one side. Fishers and island communities on the other.",
+    "player_reply_en": "I will keep both in view.",
+    "bill_id": "BI42",
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3051",
+    "character_id": "OPPONENT",
+    "stage_id": null,
+    "character_line_en": "The Chishima Resource Development Agreement Act carries a real risk: damage to fisheries and sacred sites. Do not pretend it is not there.",
+    "player_reply_en": "I will not pretend.",
+    "bill_id": "BI42",
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3052",
+    "character_id": "OPPONENT",
+    "stage_id": null,
+    "character_line_en": "There is a middle road on the Chishima Resource Development Agreement Act: fishing only, no mining. Someone will bring it up.",
+    "player_reply_en": "Then I need an answer to it.",
+    "bill_id": "BI42",
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3053",
+    "character_id": "OPPONENT",
+    "stage_id": null,
+    "character_line_en": "You are for the Chishima Resource Development Agreement Act. Expect to hear this: \"It sells off the islands' wealth.\"",
+    "player_reply_en": "I will answer it.",
+    "bill_id": "BI42",
+    "stance": "Support",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3054",
+    "character_id": "OPPONENT",
+    "stage_id": null,
+    "character_line_en": "You are against the Chishima Resource Development Agreement Act. Expect to hear this: \"It brings investment and jobs to islands that have few of either.\"",
+    "player_reply_en": "I will answer it.",
+    "bill_id": "BI42",
+    "stance": "Oppose",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3055",
+    "character_id": "OPPONENT",
+    "stage_id": null,
+    "character_line_en": "Every vote on the Yezo–China Trade Normalization Act sorts people into two camps. Exporters and shoppers gain. Workers and producers who compete with imports pay.",
+    "player_reply_en": "I know both camps.",
+    "bill_id": "BI43",
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3056",
+    "character_id": "OPPONENT",
+    "stage_id": null,
+    "character_line_en": "Whatever side you take on the Yezo–China Trade Normalization Act, remember the risk: dependence on one big trading partner.",
+    "player_reply_en": "I will not forget it.",
+    "bill_id": "BI43",
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3057",
+    "character_id": "OPPONENT",
+    "stage_id": null,
+    "character_line_en": "Some will say there is a better way on the Yezo–China Trade Normalization Act: phased tariff cuts on non-sensitive goods. Think about it.",
+    "player_reply_en": "I have thought about it.",
+    "bill_id": "BI43",
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3058",
+    "character_id": "OPPONENT",
+    "stage_id": null,
+    "character_line_en": "You are for the Yezo–China Trade Normalization Act. Here is what they will say against it: \"It makes us rely on a rival.\"",
+    "player_reply_en": "Then I will answer that first.",
+    "bill_id": "BI43",
+    "stance": "Support",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3059",
+    "character_id": "OPPONENT",
+    "stage_id": null,
+    "character_line_en": "You are against the Yezo–China Trade Normalization Act. Here is what they will say for it: \"It opens our largest neighboring market to our exporters and lowers prices at home.\"",
+    "player_reply_en": "Then I will answer that first.",
+    "bill_id": "BI43",
+    "stance": "Oppose",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3060",
+    "character_id": "OPPONENT",
+    "stage_id": null,
+    "character_line_en": "Know who gains and who pays on the Farm Succession Support Act. Young farmers and farm towns gain. Taxpayers pay.",
+    "player_reply_en": "I will name them both.",
+    "bill_id": "BI44",
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3061",
+    "character_id": "OPPONENT",
+    "stage_id": null,
+    "character_line_en": "Someone will raise the risk in the Farm Succession Support Act before long: grants for farms that cannot survive.",
+    "player_reply_en": "Then I will be ready.",
+    "bill_id": "BI44",
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3062",
+    "character_id": "OPPONENT",
+    "stage_id": null,
+    "character_line_en": "A compromise on the Farm Succession Support Act is already going around: mentoring programs with no grants.",
+    "player_reply_en": "I have heard it too.",
+    "bill_id": "BI44",
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3063",
+    "character_id": "OPPONENT",
+    "stage_id": null,
+    "character_line_en": "You stand for the Farm Succession Support Act. Hear the case against it first: \"It pays people to farm who will not stay.\"",
+    "player_reply_en": "I have heard it before.",
+    "bill_id": "BI44",
+    "stance": "Support",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3064",
+    "character_id": "OPPONENT",
+    "stage_id": null,
+    "character_line_en": "You stand against the Farm Succession Support Act. Hear the case for it first: \"It keeps family farms working by helping the next generation take them over.\"",
+    "player_reply_en": "I have heard it before.",
+    "bill_id": "BI44",
+    "stance": "Oppose",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3065",
+    "character_id": "OPPONENT",
+    "stage_id": null,
+    "character_line_en": "Ask who gains from the University Autonomy and Research Funding Act, and who pays for it. Researchers and students on one side. Taxpayers on the other.",
+    "player_reply_en": "I will keep both in view.",
+    "bill_id": "BI45",
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3066",
+    "character_id": "OPPONENT",
+    "stage_id": null,
+    "character_line_en": "The University Autonomy and Research Funding Act carries a real risk: funds spent on the wrong things. Do not pretend it is not there.",
+    "player_reply_en": "I will not pretend.",
+    "bill_id": "BI45",
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3067",
+    "character_id": "OPPONENT",
+    "stage_id": null,
+    "character_line_en": "There is a middle road on the University Autonomy and Research Funding Act: matching grants tied to results. Someone will bring it up.",
+    "player_reply_en": "Then I need an answer to it.",
+    "bill_id": "BI45",
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3068",
+    "character_id": "OPPONENT",
+    "stage_id": null,
+    "character_line_en": "You are for the University Autonomy and Research Funding Act. Expect to hear this: \"It frees universities from public accountability.\"",
+    "player_reply_en": "I will answer it.",
+    "bill_id": "BI45",
+    "stance": "Support",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3069",
+    "character_id": "OPPONENT",
+    "stage_id": null,
+    "character_line_en": "You are against the University Autonomy and Research Funding Act. Expect to hear this: \"It keeps researchers here and lets universities plan for the long term.\"",
+    "player_reply_en": "I will answer it.",
+    "bill_id": "BI45",
+    "stance": "Oppose",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3070",
+    "character_id": "OPPONENT",
+    "stage_id": null,
+    "character_line_en": "Every vote on the Workplace Equality Act sorts people into two camps. Women, minorities, and disabled workers gain. Employers who must change hiring pay.",
+    "player_reply_en": "I know both camps.",
+    "bill_id": "BI46",
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3071",
+    "character_id": "OPPONENT",
+    "stage_id": null,
+    "character_line_en": "Whatever side you take on the Workplace Equality Act, remember the risk: red tape and disputes at small firms.",
+    "player_reply_en": "I will not forget it.",
+    "bill_id": "BI46",
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3072",
+    "character_id": "OPPONENT",
+    "stage_id": null,
+    "character_line_en": "Some will say there is a better way on the Workplace Equality Act: guidance and mediation ahead of penalties. Think about it.",
+    "player_reply_en": "I have thought about it.",
+    "bill_id": "BI46",
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3073",
+    "character_id": "OPPONENT",
+    "stage_id": null,
+    "character_line_en": "You are for the Workplace Equality Act. Here is what they will say against it: \"It burdens small firms with lawsuits.\"",
+    "player_reply_en": "Then I will answer that first.",
+    "bill_id": "BI46",
+    "stance": "Support",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3074",
+    "character_id": "OPPONENT",
+    "stage_id": null,
+    "character_line_en": "You are against the Workplace Equality Act. Here is what they will say for it: \"It gives every worker a fair chance at being hired and promoted.\"",
+    "player_reply_en": "Then I will answer that first.",
+    "bill_id": "BI46",
+    "stance": "Oppose",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3075",
+    "character_id": "OPPONENT",
+    "stage_id": null,
+    "character_line_en": "Know who gains and who pays on the Parental Leave and Childcare Act. Working parents and children gain. Small employers pay.",
+    "player_reply_en": "I will name them both.",
+    "bill_id": "BI47",
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3076",
+    "character_id": "OPPONENT",
+    "stage_id": null,
+    "character_line_en": "Someone will raise the risk in the Parental Leave and Childcare Act before long: staff shortages at small firms.",
+    "player_reply_en": "Then I will be ready.",
+    "bill_id": "BI47",
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3077",
+    "character_id": "OPPONENT",
+    "stage_id": null,
+    "character_line_en": "A compromise on the Parental Leave and Childcare Act is already going around: leave for parents, with childcare as a second step.",
+    "player_reply_en": "I have heard it too.",
+    "bill_id": "BI47",
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3078",
+    "character_id": "OPPONENT",
+    "stage_id": null,
+    "character_line_en": "You stand for the Parental Leave and Childcare Act. Hear the case against it first: \"It asks small firms to carry too much.\"",
+    "player_reply_en": "I have heard it before.",
+    "bill_id": "BI47",
+    "stance": "Support",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3079",
+    "character_id": "OPPONENT",
+    "stage_id": null,
+    "character_line_en": "You stand against the Parental Leave and Childcare Act. Hear the case for it first: \"It lets parents work and raise children without having to choose between them.\"",
+    "player_reply_en": "I have heard it before.",
+    "bill_id": "BI47",
+    "stance": "Oppose",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3080",
+    "character_id": "OPPONENT",
+    "stage_id": null,
+    "character_line_en": "Ask who gains from the Public Safety Surveillance Act, and who pays for it. Police and commuters on one side. People who value their privacy on the other.",
+    "player_reply_en": "I will keep both in view.",
+    "bill_id": "BI48",
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3081",
+    "character_id": "OPPONENT",
+    "stage_id": null,
+    "character_line_en": "The Public Safety Surveillance Act carries a real risk: tracking innocent people. Do not pretend it is not there.",
+    "player_reply_en": "I will not pretend.",
+    "bill_id": "BI48",
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3082",
+    "character_id": "OPPONENT",
+    "stage_id": null,
+    "character_line_en": "There is a middle road on the Public Safety Surveillance Act: cameras without facial recognition. Someone will bring it up.",
+    "player_reply_en": "Then I need an answer to it.",
+    "bill_id": "BI48",
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3083",
+    "character_id": "OPPONENT",
+    "stage_id": null,
+    "character_line_en": "You are for the Public Safety Surveillance Act. Expect to hear this: \"It makes every citizen a suspect.\"",
+    "player_reply_en": "I will answer it.",
+    "bill_id": "BI48",
+    "stance": "Support",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3084",
+    "character_id": "OPPONENT",
+    "stage_id": null,
+    "character_line_en": "You are against the Public Safety Surveillance Act. Expect to hear this: \"It helps police solve crimes and keeps stations and main streets safer.\"",
+    "player_reply_en": "I will answer it.",
+    "bill_id": "BI48",
+    "stance": "Oppose",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3085",
+    "character_id": "OPPONENT",
+    "stage_id": null,
+    "character_line_en": "Every vote on the Local Government Mergers Act sorts people into two camps. Taxpayers and bigger towns gain. Residents of small towns pay.",
+    "player_reply_en": "I know both camps.",
+    "bill_id": "BI49",
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3086",
+    "character_id": "OPPONENT",
+    "stage_id": null,
+    "character_line_en": "Whatever side you take on the Local Government Mergers Act, remember the risk: far-away offices and lost local voices.",
+    "player_reply_en": "I will not forget it.",
+    "bill_id": "BI49",
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3087",
+    "character_id": "OPPONENT",
+    "stage_id": null,
+    "character_line_en": "Some will say there is a better way on the Local Government Mergers Act: voluntary sharing of services between towns. Think about it.",
+    "player_reply_en": "I have thought about it.",
+    "bill_id": "BI49",
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3088",
+    "character_id": "OPPONENT",
+    "stage_id": null,
+    "character_line_en": "You are for the Local Government Mergers Act. Here is what they will say against it: \"It erases small towns.\"",
+    "player_reply_en": "Then I will answer that first.",
+    "bill_id": "BI49",
+    "stance": "Support",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3089",
+    "character_id": "OPPONENT",
+    "stage_id": null,
+    "character_line_en": "You are against the Local Government Mergers Act. Here is what they will say for it: \"It keeps services running in towns too small to staff them alone.\"",
+    "player_reply_en": "Then I will answer that first.",
+    "bill_id": "BI49",
+    "stance": "Oppose",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3090",
+    "character_id": "OPPONENT",
+    "stage_id": null,
+    "character_line_en": "Know who gains and who pays on the Party Leadership Selection Act. Rank-and-file members gain. Party elders and officials pay.",
+    "player_reply_en": "I will name them both.",
+    "bill_id": "BI50",
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3091",
+    "character_id": "OPPONENT",
+    "stage_id": null,
+    "character_line_en": "Someone will raise the risk in the Party Leadership Selection Act before long: leaders chosen by loud, small factions.",
+    "player_reply_en": "Then I will be ready.",
+    "bill_id": "BI50",
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3092",
+    "character_id": "OPPONENT",
+    "stage_id": null,
+    "character_line_en": "A compromise on the Party Leadership Selection Act is already going around: a ballot of party delegates.",
+    "player_reply_en": "I have heard it too.",
+    "bill_id": "BI50",
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3093",
+    "character_id": "OPPONENT",
+    "stage_id": null,
+    "character_line_en": "You stand for the Party Leadership Selection Act. Hear the case against it first: \"It hands parties to their most extreme members.\"",
+    "player_reply_en": "I have heard it before.",
+    "bill_id": "BI50",
+    "stance": "Support",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3094",
+    "character_id": "OPPONENT",
+    "stage_id": null,
+    "character_line_en": "You stand against the Party Leadership Selection Act. Hear the case for it first: \"It gives every party member a real say in who leads the party.\"",
+    "player_reply_en": "I have heard it before.",
+    "bill_id": "BI50",
+    "stance": "Oppose",
+    "component_ids": null
   }
 ]
