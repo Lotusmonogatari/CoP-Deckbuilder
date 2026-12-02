@@ -231,20 +231,24 @@ static func _office_box(handlers: Dictionary) -> Control:
 		if slot > 0:
 			box.name = "TaskBox_%s_%d" % [GameState.OFFICE_BOX, slot + 1]
 		box.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		box.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
+		box.make_square()   # each place is a square; one item fills it
 		row.add_child(box)
-		var inside := HFlowContainer.new()
-		box.add_child(inside)
 		if slot < placed.size():
 			var info := _item_info(placed[slot])
 			var chip := TaskChip.new()
-			chip.setup_item(placed[slot], str(info["name"]), str(info["icon"]), item_caption(info), FIT_COLORS["strong"], true, false)
+			chip.setup_item_fill(placed[slot], str(info["name"]), str(info["icon"]), item_caption(info), FIT_COLORS["strong"])
 			chip.theme = card_theme()
 			chip.tapped.connect(handlers["popup"])
-			inside.add_child(chip)
+			box.add_child(chip)
 		elif slot == 0:
 			var office_note := UiKit.line(Text.say("assign.office_empty"))
 			office_note.custom_minimum_size.x = 0
-			inside.add_child(office_note)
+			office_note.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+			office_note.size_flags_vertical = Control.SIZE_EXPAND_FILL
+			office_note.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+			office_note.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+			box.add_child(office_note)
 	return row
 
 

@@ -18,3 +18,16 @@ func setup(id: String) -> void:
 	box.set_content_margin_all(8)
 	add_theme_stylebox_override("panel", box)
 	custom_minimum_size = Vector2(0, 100)
+
+
+## When square, the box is as tall as it is wide, whatever width its row gives it (the Office box's two places, 2026-12-02).
+var _square := false
+
+
+func make_square() -> void:
+	_square = true
+
+
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_RESIZED and _square and size.x > 0.0 and not is_equal_approx(custom_minimum_size.y, size.x):
+		custom_minimum_size.y = size.x

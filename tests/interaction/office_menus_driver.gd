@@ -117,6 +117,12 @@ func _menu(office: Node, menu_button: String, menu_name: String, entries: Array)
 		if button == null:
 			_failures.append("%s has no %s" % [menu_name, entry[0]])
 			continue
+		# A long menu keeps a row below the fold (the Sound card, 2026-12-02): scroll it into view the way a player would.
+		for scroll in menu.find_children("*", "ScrollContainer", true, false):
+			if scroll.is_ancestor_of(button):
+				(scroll as ScrollContainer).ensure_control_visible(button)
+		await get_tree().process_frame
+		await get_tree().process_frame
 		await _click(button)
 		await get_tree().create_timer(0.3).timeout
 		var panel := office.get_node(entry[1]) as Overlay

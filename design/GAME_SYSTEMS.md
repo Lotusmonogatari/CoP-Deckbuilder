@@ -544,5 +544,5 @@ Step out and a 1-hour venue activity use the hours of the phase the player is in
 | Places | Balance `Staff: Office Box Slots` = 2. Each placed item is used up (a use spent) when the day is confirmed; the hours of every placed Kaiju-sized coffee or tea add to everyone's day; pool-change items each add their own change. |
 | Same item twice | Allowed only if you hold two of it (an item with uses, such as the Kaiju-sized coffee, is one item). |
 | Full box | A third item is refused with "The Office box is full." (it no longer replaces the first); take one out with its popup's No Assignment button, which removes only that item. |
-| Screen | The long box is drawn as two equal boxes side by side, filled from the left. An empty box says "No Office item placed" in its first place; no other place carries words. |
+| Screen | The long box is drawn as two equal **square** boxes side by side, filled from the left. A placed item fills its square: the picture in the upper half, its name and description in the lower half, centred (tap it for its popup). An empty box says "No Office item placed" in its first place; no other place carries words. |
 | Old saves | A save that holds one item under the old name loads it into the first place. |

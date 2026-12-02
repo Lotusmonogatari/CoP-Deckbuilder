@@ -1329,15 +1329,15 @@ func _show_activation_if_pending() -> bool:
 
 
 func _show_dated_event_if_due() -> bool:
+	# A MOVED FOR YOU card is already waiting to open its event: a second build of the Office (the whip's card closing,
+	# say) must not open it again underneath (tester report, 2026-12-02).
+	if _moved_panel != null and _moved_panel.visible:
+		return true
 	if GameState.is_in_level() or OS.has_environment("COP_NO_RANDOM_EVENTS"):
 		return false
 	var event_id := GameState.due_dated_event()
 	if event_id.is_empty():
 		return false
-	# A MOVED FOR YOU card is already waiting to open this event: a second build of the Office (the whip's card closing,
-	# say) must not open it again underneath (tester report, 2026-12-02).
-	if _moved_panel != null and _moved_panel.visible:
-		return true
 	# A Dated event that belongs to one office opens the week there (two offices, 2026-11-20).
 	if GameState.arrive_for_event(GameState.get_event(event_id)):
 		_apply_office_look()

@@ -165,3 +165,31 @@ func test_the_box_is_drawn_divided_in_two_and_only_the_first_place_has_words() -
 	autofree(full_row)
 	assert_eq(full_row.find_children("*", "TaskChip", true, false).size(), 2, "both items are shown")
 	GameState.staff_office_items = []
+
+
+func test_each_office_box_place_is_a_square_and_the_item_fills_it() -> void:
+	var ids := _office_item_ids()
+	GameState.staff_office_items = [ids[0], ids[1]] as Array[String]
+	var holder := Control.new()
+	holder.custom_minimum_size = Vector2(900, 0)
+	holder.size = Vector2(900, 10)
+	add_child_autofree(holder)
+	var row := StaffAssignmentsView._office_box({"popup": _ignore})
+	holder.add_child(row)
+	row.size = Vector2(900, 10)
+	await get_tree().process_frame
+	await get_tree().process_frame
+	await get_tree().process_frame
+	var boxes := row.find_children("*", "TaskBox", true, false)
+	assert_eq(boxes.size(), GameState.staff_office_slots())
+	for box in boxes:
+		assert_gt((box as Control).size.x, 100.0)
+		assert_almost_eq((box as Control).size.y, (box as Control).size.x, 2.0, "square")
+	for chip in row.find_children("*", "TaskChip", true, false):
+		var inside := chip.get_parent() as Control
+		assert_gt((chip as Control).size.x, inside.size.x * 0.8, "the item fills its box across")
+		assert_gt((chip as Control).size.y, inside.size.y * 0.8, "and down")
+		var picture := chip.find_child("FillPicture", true, false) as Control
+		var words := chip.find_child("FillWords", true, false) as Control
+		assert_almost_eq(picture.size.y, words.size.y, maxf(picture.size.y, words.size.y) * 0.35, "the picture and the words get about the same room")
+	GameState.staff_office_items = []

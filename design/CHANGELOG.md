@@ -2845,3 +2845,7 @@ Cameron's answer to the tester report (a second coffee or tea was replaced, not 
 | Words | `assign.office_hint` and `assign.office_one_rule` say the box holds {count} items; `assign.office_full` now reads "The Office box is full."; `assign.office_place_replace` removed (my own row from the day before); `assign.office_has_it` is no longer asked for (left in the workbook). |
 | Tests | Four new in `test_tester_reports_1201` (two items and their hours, taking one out, an old save, the drawing); three older staff tests follow the new rule. |
 
+### Office box places are squares that the item fills (2026-12-02, Cameron)
+
+Cameron: each place holds one item, so "the icon and description should fill the box. make each box squares and balance the image and text evenly." Each place is now a square as wide as its half of the box (`TaskBox.make_square`); a placed item fills it (`TaskChip.setup_item_fill`): the picture in the upper half, the name a size above an ordinary label and the description below it, centred. The empty first place keeps its one line, centred; the second still has no words. One test added (`test_tester_reports_1201`: squares, the item filling its box across and down, picture and words about equal in height).
+
