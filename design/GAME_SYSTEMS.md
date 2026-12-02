@@ -528,3 +528,11 @@ Step out and a 1-hour venue activity use the hours of the phase the player is in
 | Sliders | Administration has a **Sound** card with five sliders, 0 to 100: Master, Music, Cues (the Speech bus), Effects and Interface (a new bus). A slider at 0 mutes its bus. Moving a slider sets its bus at once and saves it in the settings file with the text size. |
 | Starting level | 50 for every slider (Balance `Audio: Default Volume`). |
 | Not built yet | Button sounds on the Interface bus, stage-change and cue sounds (no files yet); a sound when a slider moves; ducking the music under cues; per-room tracks. A win or loss stinger played through the music bus would replace the playlist track, so give a stinger its own player when one exists. |
+
+## Tester reports of 2026-12-01 (fixed 2026-12-02)
+
+| Report | Rule now |
+|---|---|
+| An answered Decision! scene came back | A scene or Dated event the player has already answered is never shown again (`GameState.event_is_answered`). A MOVED FOR YOU card left open under another showing of the event no longer re-opens it, and a second build of the Office does not open a due event while that card waits. |
+| Two refused choices read the same | A refused event choice, and a person who cannot take a delegated job, keep their own words and add the reason on a second line (`UiKit.action_button` with `keep_words`). Shop rows are unchanged: they show only the reason. |
+| Second coffee or tea "rejected" | The Office box holds **one** item at a time (unchanged); a second placed item puts the first back. The box's hint says so, a full box says it is full, and the Place button reads "Place in the Office box instead of {name}" when the box already holds a different item. Letting the box take two hour items would be a design change; not made. |

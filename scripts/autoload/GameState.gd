@@ -4085,6 +4085,16 @@ func decision_scene_of(event_id: String) -> Dictionary:
 	return DecisionScenes.of_event(DataDB.decision_scenes, event_id)
 
 
+## True once an event has been answered for good: a Decision! scene that is in the decision log, or a Dated event that is done.
+## The Office asks before it shows an event a second time (a tester's report, 2026-12-02: a stale MOVED FOR YOU card re-opened
+## an answered scene).
+func event_is_answered(event_id: String) -> bool:
+	var scene := decision_scene_of(event_id)
+	if not scene.is_empty():
+		return decision_log.has(str(scene.get("scene_id", "")))
+	return str(get_event(event_id).get("trigger", "")) == "Dated" and dated_events_done.has(event_id)
+
+
 ## The people on a Decision! card, first speaker then second: {id, name, title, face}. Each id may be an opponent, a staff
 ## member or a visitor (the Decision Scenes tab's Speaker columns). With no scene, the event's own speaker (a title lookup), if any.
 func event_speakers(event_id: String) -> Array:

@@ -236,6 +236,10 @@ static func _office_box(handlers: Dictionary) -> Control:
 		chip.theme = card_theme()
 		chip.tapped.connect(handlers["popup"])
 		inside.add_child(chip)
+		# The box holds one item: say so where the empty room is, or it looks as if it can take more (tester report, 2026-12-02).
+		var full_note := UiKit.line(Text.say("assign.office_full"), "SmallLabel")
+		full_note.custom_minimum_size.x = 380
+		inside.add_child(full_note)
 	return box
 
 
@@ -687,7 +691,12 @@ static func item_popup_rows(item_id: String, handlers: Dictionary) -> Array[Cont
 				refusal = Text.say("assign.office_has_it")
 			StaffTasks.REFUSE_ITEM_NONE:
 				refusal = Text.say("assign.tile_none_left")
-		var place := UiKit.action_button(Text.say("assign.office_place"), refusal,
+		# A different item already in the box goes back when this one is placed: say so on the button.
+		var place_label := Text.say("assign.office_place")
+		var in_box := GameState.staff_office_item
+		if not in_box.is_empty() and in_box != item_id:
+			place_label = Text.say("assign.office_place_replace", {"name": str(_item_info(in_box)["name"])})
+		var place := UiKit.action_button(place_label, refusal,
 			handlers["assign_item"].bind(item_id, GameState.OFFICE_BOX), 100.0)
 		place.name = "PlaceInOfficeButton"
 		out.append(place)

@@ -7541,7 +7541,7 @@
   {
     "key": "assign.office_hint",
     "where": "Staff Assignments, note under the Office box heading",
-    "english": "An item placed here changes the tasks of the next day or days, and is used up when you confirm the day. Items that act at once, such as the Printer, Shredder and Priority Inbox, are used from the Items row above and take effect the moment you use them.",
+    "english": "The box holds one item at a time; placing another puts the first back. An item placed here changes the tasks of the next day or days, and is used up when you confirm the day. Items that act at once, such as the Printer, Shredder and Priority Inbox, are used from the Items row above and take effect the moment you use them.",
     "placeholders": null,
     "notes": "2026-11-17 panel P4 (Claude's draft)"
   },
@@ -13795,5 +13795,19 @@
     "english": "Slide each one to the level you like. At 0 that sound is off.",
     "placeholders": null,
     "notes": "Audio (2026-12-01): Claude's draft for Cameron to reword."
+  },
+  {
+    "key": "assign.office_full",
+    "where": "Staff Assignments, inside the Office box when it already holds an item",
+    "english": "The box is full. Placing another item puts this one back.",
+    "placeholders": null,
+    "notes": "Tester report 2026-12-02 (placing a second coffee or tea): Claude's draft for Cameron to reword."
+  },
+  {
+    "key": "assign.office_place_replace",
+    "where": "Item popup, button to put an item in the Office box when it already holds a different item",
+    "english": "Place in the Office box instead of {name}",
+    "placeholders": "name",
+    "notes": "Tester report 2026-12-02 (placing a second coffee or tea): Claude's draft for Cameron to reword."
   }
 ]

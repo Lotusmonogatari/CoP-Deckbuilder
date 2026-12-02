@@ -79,11 +79,14 @@ static func _inside_card(node: Node, root: Node) -> bool:
 ## A button that says `ok_text` and calls `on_press` — or, when `refusal` is
 ## not empty, shows that reason greyed out and does nothing. Every shop row
 ## has this shape, and the refusal is always the rules' own words.
+## With `keep_words`, a refused button still says what it was, with the reason on a second line (an event choice or a
+## person to hand a job to has nothing else on screen to say which it is: two refused choices both read "The campaign fund
+## cannot cover it." in a tester's report, 2026-12-02).
 static func action_button(ok_text: String, refusal: String, on_press: Callable,
-		height: float = 90.0) -> Button:
+		height: float = 90.0, keep_words: bool = false) -> Button:
 	var button := Button.new()
 	button.custom_minimum_size = Vector2(0, height)
-	button.text = ok_text if refusal.is_empty() else refusal
+	button.text = ok_text if refusal.is_empty() else (ok_text + "\n" + refusal if keep_words else refusal)
 	button.disabled = not refusal.is_empty()
 	if refusal.is_empty():
 		button.pressed.connect(Haptics.confirm)

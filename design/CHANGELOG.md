@@ -2820,3 +2820,15 @@ Cameron's request: "play audio tracks in order starting with Y1. MH and MH come 
 
 Not heard here: this session cannot play sound, so the tests prove the order, the wrap, the bus levels and the saved settings, not the loudness. Check the mix on a phone. Not built yet: see the Sound section of `design/GAME_SYSTEMS.md`.
 
+## Two tester reports: an answered scene returned, refused choices lost their words, the Office box holds one item (2026-12-02, Cameron; branch `claude/focused-rubin-dz896z`)
+
+Reports `CoP-report-20261201-092142-692` (The Farewell Party shown again after the week's start, with two identical grey buttons) and `-093422-636` (a second coffee or tea "rejected" while the Office box looked free). Both read from the report's log and save.
+
+| Report | Cause | Fix |
+|---|---|---|
+| 692: the scene came back | Two builds of the Office both found the District scene due: the first opened the MOVED FOR YOU card, the second (after the whip's card closed) opened the scene underneath it. After "Stay away" the card's own Continue opened the scene again. | The card's Continue opens nothing for a scene already answered; a due event is not opened while the card waits (`event_is_answered`). |
+| 692: both choices read "The campaign fund cannot cover it." | A refused button replaced its words with the reason. | Event choices and delegate picks keep their words and add the reason on a second line. Shop rows are unchanged. |
+| 636: "rejected" | The Office box holds one item and a second placed item replaces it; nothing on the card said so. | Wording: the box hint, a "box is full" note beside the placed item, and "Place in the Office box instead of {name}". Whether the box should hold two is a design call for Cameron; not changed. |
+
+3 new Text rows and one reworded (`assign.office_hint`); 8 tests in `tests/test_tester_reports_1201.gd`. The reports' other "layout notes" (Office buttons overlapping a pop-up) are the buttons behind a full-screen card, not a fault.
+

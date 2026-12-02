@@ -1334,6 +1334,10 @@ func _show_dated_event_if_due() -> bool:
 	var event_id := GameState.due_dated_event()
 	if event_id.is_empty():
 		return false
+	# A MOVED FOR YOU card is already waiting to open this event: a second build of the Office (the whip's card closing,
+	# say) must not open it again underneath (tester report, 2026-12-02).
+	if _moved_panel != null and _moved_panel.visible:
+		return true
 	# A Dated event that belongs to one office opens the week there (two offices, 2026-11-20).
 	if GameState.arrive_for_event(GameState.get_event(event_id)):
 		_apply_office_look()
@@ -1444,6 +1448,10 @@ func _on_clash_back() -> void:
 
 func _on_moved_continue(event_id: String) -> void:
 	_moved_panel.close()
+	# An event the player has already answered is not shown again: a MOVED FOR YOU card left open underneath another
+	# showing of the same event used to bring it back after the answer (tester report, 2026-12-02).
+	if GameState.event_is_answered(event_id):
+		return
 	_present_event(event_id, false)
 
 
@@ -1598,7 +1606,7 @@ func _present_event(event_id: String, arrived: bool, keep_picture: bool = false)
 		if delegating:
 			pressed = _on_event_delegate.bind(event_id, letter)
 			label = Text.say("event.delegate_label", {"text": label})
-		var button := UiKit.action_button(label, refusal, pressed, 100.0)
+		var button := UiKit.action_button(label, refusal, pressed, 100.0, true)
 		button.name = "EventChoice_" + letter
 		choices.append(button)
 	# A calendar event is not for sale: nothing on a Decision! card is priced or bought, and it says so.
@@ -1659,7 +1667,7 @@ func _on_event_delegate(event_id: String, letter: String) -> void:
 	for candidate: Dictionary in candidates:
 		var button := UiKit.action_button(Text.say("event.delegate_pick", {"name": str(candidate["name"]),
 			"fit": StaffAssignmentsView.fit_label(str(candidate["fit"])), "left": int(candidate["left"])}),
-			str(candidate["refusal"]), _on_delegate_picked.bind(event_id, letter, str(candidate["staff_id"])), 100.0)
+			str(candidate["refusal"]), _on_delegate_picked.bind(event_id, letter, str(candidate["staff_id"])), 100.0, true)
 		button.name = "Delegate_" + str(candidate["staff_id"])
 		rows.append(button)
 	_delegate_panel.top_aligned = true
