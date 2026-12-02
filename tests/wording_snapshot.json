@@ -52,6 +52,8 @@
   "assign.blocks_one": "1 hour",
   "assign.blocks_short": "{count} hours",
   "assign.box_empty": "No task given yet",
+  "assign.box_uses_left": "{left} uses left",
+  "assign.box_uses_left_one": "1 use left",
   "assign.close": "Close",
   "assign.confirm": "Confirm today's work",
   "assign.confirmed_already": "Today's work is already locked in",

@@ -135,7 +135,7 @@ func setup_item(item_id: String, title: String, icon_name: String, caption: Stri
 
 ## An item that fills the square it sits in (an Office box place, 2026-12-02): the picture takes the upper half and the name and
 ## the description share the lower half, centred, so the two are balanced. Tapped, it opens its popup like any item card.
-func setup_item_fill(item_id: String, title: String, icon_name: String, caption: String, frame: Color) -> void:
+func setup_item_fill(item_id: String, title: String, icon_name: String, caption: String, frame: Color, second_row: String = "") -> void:
 	uid = ITEM_PREFIX + item_id
 	giveable = true
 	_item_texture = ArtLoader.item_icon(icon_name)
@@ -182,17 +182,30 @@ func setup_item_fill(item_id: String, title: String, icon_name: String, caption:
 	label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	label.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	# The words are as large as the picture is: the name a size above an ordinary label, the description an ordinary one.
-	label.add_theme_font_size_override("font_size", int(round(label.get_theme_font_size("font_size") * 1.3)))
+	# The places are small (a third of the row each): all the words use the small label size so they and the picture share the square.
+	label.theme_type_variation = "SmallLabel"
 	words.add_child(label)
 	var note := Label.new()
 	note.text = caption
+	note.theme_type_variation = "SmallLabel"
 	note.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	note.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	note.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	note.modulate = Color(1, 1, 1, 0.8)
 	note.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	words.add_child(note)
+	# The uses left sit on a row of their own, so no value hangs at the end of the description's last line.
+	if not second_row.is_empty():
+		var uses := Label.new()
+		uses.name = "FillUses"
+		uses.text = second_row
+		uses.theme_type_variation = "SmallLabel"
+		uses.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		uses.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		uses.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		uses.modulate = Color(1, 1, 1, 0.8)
+		uses.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		words.add_child(uses)
 
 
 func _gui_input(event: InputEvent) -> void:

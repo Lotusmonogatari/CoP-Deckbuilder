@@ -26,6 +26,9 @@ const BLOCK_USED := Color(0.18, 0.2, 0.26)
 
 ## The rows of the screen. `handlers`: popup(uid), assign(uid, staff_id) and the other
 ## popup buttons, profile(staff_id), confirm().
+## How much of the row the Office box's places take together (each place is a square; 70% of the full-width pair, Cameron 2026-12-02).
+const OFFICE_PLACE_SHARE := 0.7
+
 static func rows(handlers: Dictionary, with_confirm: bool = true) -> Array[Control]:
 	var out: Array[Control] = []
 	var look := OfficeFrameStyles.look()
@@ -144,12 +147,14 @@ static func confirm_button(handlers: Dictionary) -> Button:
 
 ## The short note under a staff item card: what it does and (for the shelf)
 ## how many are still free.
-static func item_caption(item: Dictionary, free: int = -1) -> String:
+static func item_caption(item: Dictionary, free: int = -1, with_tail: bool = true) -> String:
 	var tail := "" if free < 0 else " " + Text.say("assign.item_left", {"free": free})
 	# An item with several uses shows the uses left on its next copy instead.
 	if int(item.get("uses", 1)) > 1 and int(item.get("uses_left", 0)) > 0:
 		tail = " " + (Text.say("assign.uses_left_one") if int(item["uses_left"]) == 1
 			else Text.say("assign.uses_left", {"left": int(item["uses_left"])}))
+	if not with_tail:
+		tail = ""   # the caller puts the uses left on a row of its own
 	match str(item.get("effect", "")):
 		"HOURS":
 			return (Text.say("assign.item_in_box_one") if int(item.get("hours", 0)) == 1
@@ -218,6 +223,15 @@ static func _items_row(handlers: Dictionary) -> Control:
 	return flow
 
 
+## The uses left of an item with several uses, for the row under its description in an Office box place ("" for any other item).
+static func _uses_row(info: Dictionary) -> String:
+	if int(info.get("uses", 1)) <= 1 or int(info.get("uses_left", 0)) <= 0:
+		return ""
+	if int(info["uses_left"]) == 1:
+		return Text.say("assign.box_uses_left_one")
+	return Text.say("assign.box_uses_left", {"left": int(info["uses_left"])})
+
+
 ## The Office box: where an item that changes the next day's tasks is placed. It is one long box divided into places (Balance
 ## "Staff: Office Box Slots", two), filled from the left. An empty box says so in its first place; no other place has words.
 static func _office_box(handlers: Dictionary) -> Control:
@@ -225,19 +239,25 @@ static func _office_box(handlers: Dictionary) -> Control:
 	row.name = "OfficeBoxRow"
 	row.add_theme_constant_override("separation", 12)
 	var placed := GameState.staff_office_items
-	for slot in GameState.staff_office_slots():
+	# The places are 30% smaller than half the row each, and sit centred: a spacer takes the rest, half each side.
+	var slots := GameState.staff_office_slots()
+	var share := OFFICE_PLACE_SHARE / float(slots)
+	row.add_child(_row_spacer((1.0 - OFFICE_PLACE_SHARE) / 2.0))
+	for slot in slots:
 		var box := TaskBox.new()
 		box.setup(GameState.OFFICE_BOX)
 		if slot > 0:
 			box.name = "TaskBox_%s_%d" % [GameState.OFFICE_BOX, slot + 1]
 		box.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		box.size_flags_stretch_ratio = share
 		box.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
 		box.make_square()   # each place is a square; one item fills it
 		row.add_child(box)
 		if slot < placed.size():
 			var info := _item_info(placed[slot])
 			var chip := TaskChip.new()
-			chip.setup_item_fill(placed[slot], str(info["name"]), str(info["icon"]), item_caption(info), FIT_COLORS["strong"])
+			chip.setup_item_fill(placed[slot], str(info["name"]), str(info["icon"]), item_caption(info, -1, false), FIT_COLORS["strong"],
+				_uses_row(info))
 			chip.theme = card_theme()
 			chip.tapped.connect(handlers["popup"])
 			box.add_child(chip)
@@ -249,7 +269,17 @@ static func _office_box(handlers: Dictionary) -> Control:
 			office_note.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 			office_note.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 			box.add_child(office_note)
+	row.add_child(_row_spacer((1.0 - OFFICE_PLACE_SHARE) / 2.0))
 	return row
+
+
+## Empty room on one side of the Office box's places.
+static func _row_spacer(ratio: float) -> Control:
+	var spacer := Control.new()
+	spacer.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	spacer.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	spacer.size_flags_stretch_ratio = ratio
+	return spacer
 
 
 static func _tray(given: Dictionary, handlers: Dictionary) -> Control:

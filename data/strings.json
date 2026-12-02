@@ -13802,5 +13802,19 @@
     "english": "The Office box is full.",
     "placeholders": null,
     "notes": "Tester report 2026-12-02 (placing a second coffee or tea): Claude's draft for Cameron to reword."
+  },
+  {
+    "key": "assign.box_uses_left",
+    "where": "Staff Assignments, an Office box place: second row under the item's description",
+    "english": "{left} uses left",
+    "placeholders": "left",
+    "notes": "Cameron 2026-12-02 (Office box places): Claude's draft for Cameron to reword."
+  },
+  {
+    "key": "assign.box_uses_left_one",
+    "where": "Staff Assignments, an Office box place: second row when one use is left",
+    "english": "1 use left",
+    "placeholders": null,
+    "notes": "Cameron 2026-12-02 (Office box places): Claude's draft for Cameron to reword."
   }
 ]

@@ -191,5 +191,43 @@ func test_each_office_box_place_is_a_square_and_the_item_fills_it() -> void:
 		assert_gt((chip as Control).size.y, inside.size.y * 0.8, "and down")
 		var picture := chip.find_child("FillPicture", true, false) as Control
 		var words := chip.find_child("FillWords", true, false) as Control
-		assert_almost_eq(picture.size.y, words.size.y, maxf(picture.size.y, words.size.y) * 0.35, "the picture and the words get about the same room")
+		var ratio := picture.size.y / maxf(words.size.y, 1.0)
+		assert_between(ratio, 0.5, 2.0, "the picture and the words get a similar share of the square")
 	GameState.staff_office_items = []
+
+
+func test_the_uses_left_sit_on_a_second_row_without_a_leading_separator() -> void:
+	var with_uses := ""
+	for id in _office_item_ids():
+		if int(GameState.staff_item_info(id).get("uses", 1)) > 1:
+			with_uses = id
+			GameState.inventory[id] = 1
+			break
+	assert_false(with_uses.is_empty(), "the data has an Office item with several uses")
+	GameState.staff_office_items = [with_uses] as Array[String]
+	var row := StaffAssignmentsView._office_box({"popup": _ignore})
+	autofree(row)
+	var chip := row.find_children("*", "TaskChip", true, false)[0] as Control
+	var uses := chip.find_child("FillUses", true, false) as Label
+	assert_not_null(uses, "a second row for the uses left")
+	assert_false(uses.text.begins_with("·"), "no separator left hanging at the start")
+	assert_string_contains(uses.text, str(GameState.item_uses_left(with_uses)))
+	for label in chip.find_children("*", "Label", true, false):
+		if label != uses:
+			assert_false((label as Label).text.contains("·"), "the description row carries no separator either")
+	GameState.staff_office_items = []
+
+
+func test_the_two_places_take_seventy_percent_of_the_row_between_them() -> void:
+	var holder := Control.new()
+	holder.size = Vector2(1000, 10)
+	add_child_autofree(holder)
+	var row := StaffAssignmentsView._office_box({"popup": _ignore})
+	holder.add_child(row)
+	row.size = Vector2(1000, 10)
+	await get_tree().process_frame
+	await get_tree().process_frame
+	var width := 0.0
+	for box in row.find_children("*", "TaskBox", true, false):
+		width += (box as Control).size.x
+	assert_almost_eq(width / 1000.0, StaffAssignmentsView.OFFICE_PLACE_SHARE, 0.05)

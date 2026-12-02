@@ -2849,3 +2849,7 @@ Cameron's answer to the tester report (a second coffee or tea was replaced, not 
 
 Cameron: each place holds one item, so "the icon and description should fill the box. make each box squares and balance the image and text evenly." Each place is now a square as wide as its half of the box (`TaskBox.make_square`); a placed item fills it (`TaskChip.setup_item_fill`): the picture in the upper half, the name a size above an ordinary label and the description below it, centred. The empty first place keeps its one line, centred; the second still has no words. One test added (`test_tester_reports_1201`: squares, the item filling its box across and down, picture and words about equal in height).
 
+### Office box places 30% smaller, uses left on their own row (2026-12-02, Cameron)
+
+Cameron: "decrease size by 30%, and put the uses left on the second row so there is no hanging value." The two squares now take 70% of the row between them and sit centred (`StaffAssignmentsView.OFFICE_PLACE_SHARE`); their words use the small label size so they fit the smaller square. The description row no longer ends in "· 2 uses left": that goes on a second row as "2 uses left" or "1 use left" (two new Text rows, `assign.box_uses_left`, `assign.box_uses_left_one`; the older "· {left} uses left" rows still serve the Items row). Two tests added.
+
