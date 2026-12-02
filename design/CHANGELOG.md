@@ -2911,10 +2911,10 @@ Cameron: playthroughs of bill levels felt dominated by general content, which sh
 |---|---|---|
 | Player lines from shared reply templates | 92% | 27% (mean; 31% of single stretches pass 30%) |
 | Player lines that are the bill's own or the room's | 8% | 73% |
-| Player lines repeated in a stretch (14 before; with no memory) | 14 | under 1 |
-| Opponent lines from the shared general pool | under 1% | under 1% |
+| Player lines repeated in a stretch | 14 | 0.8 (of about 72) |
+| Opponent lines from the shared general pool | under 1% | 0.1% |
 | An allied opponent's lines that are the shared demanding-ally lines | 64% | about 7% overall (25% of an ally's draws) |
-| Opponent lines repeated in a stretch | not measured | 2.7 of about 29 before the new lines (re-measured below) |
+| Opponent lines repeated in a stretch | 2.7 of about 29 (after A and B) | 1.75 of about 29 (after the new lines) |
 
 | Change | Where |
 |---|---|
