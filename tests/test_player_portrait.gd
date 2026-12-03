@@ -10,7 +10,51 @@ func test_arguing_the_room_away_wins_over_everything_else() -> void:
 		{"opponent_lost": 3, "gained": 2, "guard": 1}), PlayerPortraitPresenter.ATTACKING)
 
 
-func test_winning_support_beats_merely_banking_guard() -> void:
+func test_a_card_that_does_several_things_shows_each_in_order() -> void:
+	assert_eq(PlayerPortraitPresenter.faces_for_card(
+		{"opponent_lost": 3, "gained": 2, "guard": 1}),
+		[PlayerPortraitPresenter.ATTACKING, PlayerPortraitPresenter.GAINING,
+		PlayerPortraitPresenter.GUARDING])
+	assert_eq(PlayerPortraitPresenter.faces_for_card({"opponent_lost": 3, "gained": 2}),
+		[PlayerPortraitPresenter.ATTACKING, PlayerPortraitPresenter.GAINING])
+	assert_eq(PlayerPortraitPresenter.faces_for_card({"gained": 2, "guard": 1}),
+		[PlayerPortraitPresenter.GAINING, PlayerPortraitPresenter.GUARDING])
+
+
+func test_a_card_that_does_one_thing_shows_one_face() -> void:
+	assert_eq(PlayerPortraitPresenter.faces_for_card({"guard": 3}),
+		[PlayerPortraitPresenter.GUARDING])
+	assert_eq(PlayerPortraitPresenter.faces_for_card({"gaffe": 1}), [])
+
+
+func test_each_face_of_a_combo_shows_for_its_own_1_4_seconds() -> void:
+	assert_eq(PlayerPortraitPresenter.COMBO_SECONDS, 1.4)
+	var art := PlaceholderArt.new()
+	add_child_autofree(art)
+	var presenter := PlayerPortraitPresenter.new(art)
+	presenter.show_state("ST02")
+	presenter.react_to_card({"opponent_lost": 3, "gained": 2, "guard": 1})
+	assert_eq(art.expression, PlayerPortraitPresenter.ATTACKING)
+	await wait_seconds(PlayerPortraitPresenter.COMBO_SECONDS + 0.3)
+	assert_eq(art.expression, PlayerPortraitPresenter.GAINING)
+	await wait_seconds(PlayerPortraitPresenter.COMBO_SECONDS)
+	assert_eq(art.expression, PlayerPortraitPresenter.GUARDING)
+	await wait_seconds(PlayerPortraitPresenter.COMBO_SECONDS)
+	assert_eq(art.expression, PlayerPortraitPresenter.NEUTRAL, "then back to rest")
+
+
+func test_a_new_stage_cuts_a_combo_short() -> void:
+	var art := PlaceholderArt.new()
+	add_child_autofree(art)
+	var presenter := PlayerPortraitPresenter.new(art)
+	presenter.show_state("ST02")
+	presenter.react_to_card({"opponent_lost": 3, "gained": 2})
+	presenter.show_state("ST03")
+	await wait_seconds(PlayerPortraitPresenter.COMBO_SECONDS + 0.3)
+	assert_eq(art.expression, PlayerPortraitPresenter.NEUTRAL, "the old combo does not carry on")
+
+
+func test_support_is_the_first_face_when_there_is_no_attack() -> void:
 	assert_eq(PlayerPortraitPresenter.face_for_card(
 		{"gained": 2, "guard": 1}), PlayerPortraitPresenter.GAINING)
 

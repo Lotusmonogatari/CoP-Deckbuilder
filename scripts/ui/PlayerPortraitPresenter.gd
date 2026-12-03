@@ -23,6 +23,9 @@ const DEFEATED := ArtLoader.DEFEATED
 ## How long a reaction shows before settling back to neutral. Doubled
 ## 2026-09-28 (Cameron, mobile playtest: too quick to register on a phone).
 const FLINCH_SECONDS := 1.8
+## How long EACH face shows when one card earns more than one (attacking, then
+## gaining, then guarding). A draft number for Cameron (2026-12-03).
+const COMBO_SECONDS := 1.4
 
 var _portrait: Control
 var _move_flash: MoveFlashLayer
@@ -31,6 +34,9 @@ var _stage_id := ""
 ## the winning card's own reaction (which arrives just after) cannot replace
 ## it and fade back to neutral (Cameron's playtest, 2026-10-31).
 var settled := false
+## Counts reactions: a new reaction (or a new stage) bumps it, so an older
+## sequence still waiting on its timer sees it is no longer current and stops.
+var _reaction_id := 0
 
 
 func _init(portrait: Control) -> void:
@@ -42,22 +48,25 @@ func _init(portrait: Control) -> void:
 func show_state(stage_id: String = "") -> void:
 	_stage_id = stage_id
 	settled = false
+	_reaction_id += 1
 	_wear(NEUTRAL)
 
 
-## The card just resolved. See face_for_card() for which face wins when a
-## card does more than one of these at once.
+## The card just resolved. A card that does one thing shows that face for
+## FLINCH_SECONDS; a card that does several shows each in turn (see
+## faces_for_card() for the order), COMBO_SECONDS apiece.
 func react_to_card(applied: Dictionary) -> void:
-	var face := face_for_card(applied)
-	if face != NEUTRAL:
-		_flash(face)
+	var faces := faces_for_card(applied)
+	if faces.is_empty():
+		return
+	_play(faces, FLINCH_SECONDS if faces.size() == 1 else COMBO_SECONDS)
 
 
 ## The opponent's turn just resolved.
 func react_to_opponent(opponent_result: Dictionary) -> void:
 	var face := face_for_opponent_move(opponent_result)
 	if face != NEUTRAL:
-		_flash(face)
+		_play([face], FLINCH_SECONDS)
 
 
 ## The stage just ended in a win: settle on VICTORY rather than fading back
@@ -77,20 +86,25 @@ func show_defeat() -> void:
 	_flash_move(DEFEATED)
 
 
-## Pure: which face a just-played card earns, from BattleEngine.play_card()'s
-## own "applied" dictionary. Read in order of how much it matters: arguing
-## the room away from the opponent beats winning it over beats merely
-## banking guard — the same "what actually happened here" ordering
-## OpponentPresenter used before 2026-12-03 for the room falling out from under
-## the opponent.
-static func face_for_card(applied: Dictionary) -> String:
+## Pure: every face a just-played card earns, in the order they show, from
+## BattleEngine.play_card()'s own "applied" dictionary: arguing the room away
+## from the opponent, then winning it over, then banking guard. A card that
+## does none of these returns an empty list (the face stays at rest).
+static func faces_for_card(applied: Dictionary) -> Array:
+	var faces: Array = []
 	if int(applied.get("opponent_lost", 0)) > 0:
-		return ATTACKING
+		faces.append(ATTACKING)
 	if int(applied.get("gained", 0)) > 0:
-		return GAINING
+		faces.append(GAINING)
 	if int(applied.get("guard", 0)) > 0:
-		return GUARDING
-	return NEUTRAL
+		faces.append(GUARDING)
+	return faces
+
+
+## Pure: the first face of faces_for_card(), or NEUTRAL for a card with none.
+static func face_for_card(applied: Dictionary) -> String:
+	var faces := faces_for_card(applied)
+	return NEUTRAL if faces.is_empty() else str(faces[0])
 
 
 ## Pure: which face the opponent's own resolved move earns the PLAYER. Only
@@ -104,22 +118,26 @@ static func face_for_opponent_move(opponent_result: Dictionary) -> String:
 	return NEUTRAL
 
 
-func _flash(expression: String) -> void:
+## Shows each face in turn for `seconds` apiece, then settles back to neutral.
+## Stops quietly if a newer reaction, a new stage or the stage-end pose has
+## taken over meanwhile.
+func _play(faces: Array, seconds: float) -> void:
 	if settled:
 		return
-	_wear(expression)
-	_flash_move(expression)
-	if not (_portrait is PlaceholderArt) or not _portrait.is_inside_tree():
-		return
-	var mine := expression
-	await _portrait.get_tree().create_timer(FLINCH_SECONDS).timeout
-	# Unless something else (another reaction, a new stage) changed the face
-	# meanwhile.
-	if is_instance_valid(_portrait) and (_portrait as PlaceholderArt).expression == mine:
-		_wear(NEUTRAL)
+	_reaction_id += 1
+	var mine := _reaction_id
+	for face in faces:
+		_wear(str(face))
+		_flash_move(str(face))
+		if not (_portrait is PlaceholderArt) or not _portrait.is_inside_tree():
+			return
+		await _portrait.get_tree().create_timer(seconds).timeout
+		if not is_instance_valid(_portrait) or settled or mine != _reaction_id:
+			return
+	_wear(NEUTRAL)
 
 
-## The move flash behind the player's picture, in the player's party colour
+## The move flash behind the player's picture## The move flash behind the player's picture, in the player's party colour
 ## (2026-11-13). Whatever the Move Flashes tab says for this face.
 func _flash_move(expression: String) -> void:
 	if not (_portrait is PlaceholderArt) or not _portrait.is_inside_tree():

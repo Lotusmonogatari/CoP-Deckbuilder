@@ -2979,3 +2979,15 @@ Not changed, for Cameron:
 - **Four opponents have a `_victory` picture but no `_defeated` one** (OP06, OP22, OP35, OP40): the game never shows an opponent's victory, so they show damaged when beaten. Rename the picture or draw a defeated one if they should differ; OP102 and OP104 have only neutral (undrawn). No protagonist has a defeated picture (it shows damaged).
 - **The player's own face** is unchanged: attacking when a card takes seats, gaining when it adds support, guarding when it banks Guard, damaged when an attack gets through, victory on a win; a card that only draws or buffs shows no reaction.
 - `design/ART_PROMPT_TEMPLATE.md` still describes attacking as "about to press the point", written when the face was a warning; it now shows as they press it.
+
+## A card that does several things shows each face in turn (2026-12-03, Cameron; branch `ccr-f53f8c6a-hvcfh4`)
+
+Before, a card that took seats, won support and banked Guard showed only the first of those faces (attacking). Now the player's portrait plays every face the card earns, in order, and then rests on neutral.
+
+| Card does | Faces shown |
+|---|---|
+| One thing | That face for 1.8 seconds (unchanged) |
+| Two or three things | Attacking (took seats), then gaining (won support), then guarding (banked Guard), **1.4 seconds each** (`PlayerPortraitPresenter.COMBO_SECONDS`, a draft number) |
+| None of the three | No face change |
+
+A newer reaction, a new stage or the win/loss pose cuts a running sequence short. `face_for_card` stays for the cue text, which still reads the first face.
