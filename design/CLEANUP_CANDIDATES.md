@@ -306,3 +306,7 @@ Cameron chose: the safe candidates, plus the finished working papers and the unu
 ## Text rows nothing shows any more (2026-12-03)
 
 Struck from the Week's End and new-week screens at Cameron's word; the rows are kept until he says to delete them: `office.week_over_title`, `office.week_over_body`, `office.week_cost_heading`, `office.week_cost_relief`, `office.week_cost_settle`, `pc.fade_note`, `staff.week_paid`. `pc.fade_report` and `decay.week_meter` are still asked for by `GameState`, which builds the (hidden) fade lines.
+
+## Text rows nothing shows any more, part 2 (2026-12-03)
+
+Dropped from the venue line pop-up at Cameron's word; the rows are kept until he says to delete them: `venue.line_counter` ("Line {count} of {limit} today") and `venue.gossip_only` ("Gossip only. Nothing changes."). The 8-lines-a-day limit itself is unchanged; only the count is no longer shown.

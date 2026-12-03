@@ -72,10 +72,11 @@ func _run() -> void:
 	_expect(lunch.visible and _texts(lunch).contains("Seat: "), "the lunch result says where you sat")
 	await _click(lunch.find_child("Back", true, false))
 	var line := office.get_node("VenueLinePanel") as Overlay
-	_expect(line.visible and _texts(line).contains("Line 1 of 8 today"), "the first line is up")
+	# The pop-up no longer prints "Line N of 8 today" (Cameron, 2026-12-03); the day's own count says which line is up.
+	_expect(line.visible and _heard_today("VN01") == 1, "the first line is up")
 	for number in range(2, 9):
-		await _next_line(line, "Line %d of 8 today" % number)
-		_expect(_texts(line).contains("Line %d of 8 today" % number), "Keep listening shows line %d" % number)
+		await _next_line(line, number)
+		_expect(_heard_today("VN01") == number, "Keep listening shows line %d" % number)
 		if number == 3:
 			_expect(line.find_child("TipBox", true, false) != null, "the third line is the tip, in its tip box")
 	_expect(GameState.work_hours_left() == hours - 1, "Keep listening cost nothing")
@@ -194,13 +195,18 @@ func _activities(office: Node) -> void:
 ## Presses Keep listening and waits for the next line to show. On a busy machine (the full gate runs the click tests beside the unit tests and
 ## the sweeps) a press or its redraw can take longer than a fixed pause, so the text is waited for, and the press made once more if it never came
 ## (2026-12-02: this test failed twice in a row in the gate and passed every time on its own).
-func _next_line(line: Overlay, expected: String) -> void:
+func _next_line(line: Overlay, expected_number: int) -> void:
 	for attempt in 2:
 		await _click(line.find_child("Confirm", true, false))
 		for _poll in 20:
-			if _texts(line).contains(expected):
+			if _heard_today("VN01") == expected_number:
 				return
 			await get_tree().create_timer(0.1).timeout
+
+
+## How many lines the venue has dealt today.
+func _heard_today(venue_id: String) -> int:
+	return int((GameState.venue_days.get(venue_id, {}) as Dictionary).get("heard", 0))
 
 
 func _texts(node: Node) -> String:

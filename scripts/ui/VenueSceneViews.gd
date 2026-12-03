@@ -1,12 +1,13 @@
 class_name VenueSceneViews
 extends RefCounted
-## The scene behind an overheard line (2026-11-25, Cameron): when an Area Characters person speaks, the venue's own background fills the top
-## of the screen and the speaker stands over it, full height, with the line's card at the foot. A line spoken by anyone else, or by no one,
-## keeps the plain card. Draws what it is given; nothing here decides a rule.
+## The scene behind an overheard line (2026-11-25, Cameron): when a person with a picture speaks (an Area Characters person, an opponent, a
+## staff member or a visitor), the venue's own background fills the top of the screen and the speaker stands over it, full height, with the
+## name and title on a plate beside them and the line's card at the foot (2026-12-03, Cameron: option B, in all three styles). A line spoken by
+## no one, or by someone with no picture, keeps the plain card. Draws what it is given; nothing here decides a rule.
 
 
 ## The scene as a full-screen Control to sit behind a pop-up card: the picture, a fade into the style's ground, and the person.
-static func build(background_id: String, speaker_id: String) -> Control:
+static func build(background_id: String, speaker_id: String, facts: Dictionary = {}) -> Control:
 	var look := OfficeFrameStyles.look()
 	var root := Control.new()
 	root.name = "VenueScene"
@@ -49,4 +50,42 @@ static func build(background_id: String, speaker_id: String) -> Control:
 	person.anchor_bottom = 0.76
 	person.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	root.add_child(person)
+	if not facts.is_empty():
+		root.add_child(_name_plate(facts))
 	return root
+
+
+## The speaker's name and title on a plate in the style's own card colours, to the right of the figure. It hangs down from a fixed height
+## so a taller card at the foot (larger text) never has to move it.
+static func _name_plate(facts: Dictionary) -> Control:
+	var look := OfficeFrameStyles.look()
+	var plate := OfficeFrameStyles.card(look)
+	plate.name = "NamePlate"
+	plate.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	plate.anchor_left = 0.50
+	plate.anchor_right = 0.96
+	plate.anchor_top = 0.55
+	plate.anchor_bottom = 0.55
+	plate.grow_vertical = Control.GROW_DIRECTION_END
+	var column := plate.get_node("Column") as VBoxContainer
+	var name_row := HBoxContainer.new()
+	name_row.add_theme_constant_override("separation", 10)
+	if facts.get("color") != null:
+		var swatch := ColorRect.new()
+		swatch.name = "PartySwatch"
+		swatch.color = facts["color"]
+		swatch.custom_minimum_size = Vector2(22, 22)
+		swatch.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		name_row.add_child(swatch)
+	var name_label := UiKit.line(str(facts.get("name", "")), "HeaderLabel")
+	name_label.name = "SpeakerName"
+	name_label.custom_minimum_size.x = 0.0
+	name_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	name_row.add_child(name_label)
+	column.add_child(name_row)
+	if not str(facts.get("detail", "")).is_empty():
+		var detail := UiKit.line(str(facts["detail"]), "SmallLabel")
+		detail.name = "SpeakerDetail"
+		detail.custom_minimum_size.x = 0.0
+		column.add_child(detail)
+	return plate

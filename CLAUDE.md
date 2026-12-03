@@ -425,3 +425,4 @@ The September and October 2026 work is summarized at the top of `design/CHANGELO
 - The opponent's face shows the move they make and no longer sticks; OP110's misspelled guarding picture renamed (a tester's report and Cameron, 2026-12-03; branch `ccr-f53f8c6a-hvcfh4`)
 - A card that does several things shows each face in turn, 1.4 seconds apiece (2026-12-03, Cameron; branch `ccr-f53f8c6a-hvcfh4`)
 - Staff pictures show their name and role in Woodblock (2026-12-03, Cameron; branch `ccr-f53f8c6a-hvcfh4`)
+- Overheard lines: the speaker stands in the room with a name plate, in all three styles; the line counter and gossip note are gone (2026-12-03, Cameron; branch `ccr-f53f8c6a-hvcfh4`)

@@ -148,19 +148,40 @@ func test_each_sample_line_stands_the_speaker_over_the_venue_background() -> voi
 	DataDB.area_characters = real_people
 
 
-func test_a_line_with_no_character_or_another_kind_of_speaker_keeps_the_plain_card() -> void:
+func test_a_line_with_no_character_or_no_picture_keeps_the_plain_card() -> void:
 	var office := await _office_with_people()
 	office._venues._show_heard("VN01", _heard("", "A narrated line."))
 	var panel := office.get_node("VenueLinePanel") as Overlay
 	assert_null(panel.find_child("VenueScene", true, false), "narration has no scene")
-	office._venues._show_heard("VN01", _heard("OP47", "An opponent speaks."))
-	assert_null(panel.find_child("VenueScene", true, false), "an opponent's line keeps the plain card")
+	# A speaker with no picture on disk keeps the plain card with its small portrait placeholder beside the quote.
+	office._venues._show_heard("VN01", _heard("OP999", "Nobody has drawn this speaker."))
+	assert_null(panel.find_child("VenueScene", true, false), "no picture, no scene")
 	assert_not_null(panel.find_child("SpeakerPortrait", true, false), "with its small portrait beside the quote")
 	office._venues._show_heard("VN01", _heard("CB01", "A passerby speaks."))
 	assert_not_null(panel.find_child("VenueScene", true, false))
 	office._venues._show_heard("VN01", _heard("", "Narration again."))
 	await get_tree().process_frame
 	assert_null(panel.find_child("VenueScene", true, false), "the scene is taken down when the next line has no character")
+
+
+func test_an_opponent_with_a_picture_stands_in_the_scene_with_a_name_plate() -> void:
+	var office := await _office_with_people()
+	var drawn := ""
+	for opponent: Dictionary in DataDB.opponents:
+		if not ArtLoader.character_path(str(opponent.get("opp_id", ""))).is_empty():
+			drawn = str(opponent["opp_id"])
+			break
+	assert_false(drawn.is_empty(), "some opponent has a picture")
+	office._venues._show_heard("VN01", _heard(drawn, "An opponent speaks."))
+	var panel := office.get_node("VenueLinePanel") as Overlay
+	var scene := panel.find_child("VenueScene", true, false)
+	assert_not_null(scene, "an opponent with a picture stands over the venue")
+	assert_eq((scene.find_child("ScenePerson", true, false) as PlaceholderArt).art_id, drawn)
+	var plate := scene.find_child("NamePlate", true, false)
+	assert_not_null(plate, "the name is on a plate beside the figure")
+	assert_eq((plate.find_child("SpeakerName", true, false) as Label).text, str(DataDB.get_opponent(drawn).get("name", "")))
+	assert_null(panel.find_child("SpeakerPortrait", true, false), "no thumbnail in the card")
+	assert_null(panel.find_child("GossipOnly", true, false), "no gossip note")
 
 
 func test_every_area_character_has_a_picture_and_every_picture_has_a_row() -> void:

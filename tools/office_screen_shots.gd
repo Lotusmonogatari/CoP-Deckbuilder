@@ -435,6 +435,13 @@ func _popup(office: Node, kind: String) -> Overlay:
 			GameState.calendar["week"] = 9
 			office._show_staff_assignments()
 			return office._assignments_panel
+		"overheard":
+			# popup:overheard: an opponent's line in the Cafeteria, the speaker standing over the venue with a name plate (2026-12-03)
+			GameState.office_location = Offices.CAPITOL
+			office._venues._show_heard("VN01", {"ok": true, "number": 4, "limit": 8, "kind": "gossip", "speaker": "OP67",
+				"text": "My district grows the rice in this bowl. Nobody in this room has thanked a farmer today.",
+				"hint": {}, "unlocked": "", "last": false, "where": "cafeteria"})
+			return office.get_node("VenueLinePanel")
 		"assigntask":
 			# popup:assigntask: a task icon's popup with the row of staff pictures to give it to (2026-12-03)
 			GameState.staff_recruitment_tier = 2

@@ -28,7 +28,7 @@ var _result_venue := ""
 var _library: LibraryController
 ## The Campaign Office (P20): its screens, the Donate card and the phase banners.
 var _campaign: CampaignController
-## The scene behind an overheard line spoken by an area character (VenueSceneViews), or null.
+## The scene behind an overheard line spoken by a person with a picture (VenueSceneViews), or null.
 var _scene: Control
 ## Where Continue leads after an overheard line ({"venue", "screen"}), or {} when the pop-up is an ordinary line.
 var _continue_to: Dictionary = {}
@@ -658,18 +658,14 @@ func _show_heard(venue_id: String, heard: Dictionary, overheard: bool = false, c
 	var venue := GameState.venue_row(venue_id)
 	var pool := str(heard.get("where", ""))
 	var speaker := str(heard.get("speaker", ""))
-	var on_scene := AreaCharacters.is_area_id(speaker)
+	# Anyone with a picture stands over the venue's background with a name plate (Cameron, 2026-12-03); no picture, or a colleague, keeps the plain card.
+	var on_scene := not speaker.is_empty() and speaker != CampaignMoments.COLLEAGUE and not ArtLoader.character_path(speaker).is_empty()
 	var body: Array[Control] = []
 	# No automatic "You overhear ..." lead (Cameron, 2026-11-23): a line that wants it says so in its own words.
-	body.append(VenueViews.speaker_row(str(heard["text"]), speaker, "", not on_scene))
+	body.append(VenueViews.speaker_row(str(heard["text"]), speaker, "", not on_scene, not on_scene))
 	var hint: Dictionary = heard.get("hint", {})
 	if not hint.is_empty():
 		body.append(VenueViews.tip_box(hint, pool))
-	elif str(heard["kind"]) not in ["dry", "overheard"]:
-		var note := UiKit.line(Text.say("venue.gossip_only"), "SmallLabel")
-		note.name = "GossipOnly"
-		note.custom_minimum_size.x = 0.0
-		body.append(note)
 	for extra: Variant in extra_lines:
 		var extra_label := UiKit.line(str(extra), "SmallLabel")
 		extra_label.custom_minimum_size.x = 0.0
@@ -685,19 +681,18 @@ func _show_heard(venue_id: String, heard: Dictionary, overheard: bool = false, c
 		added_title.name = "CodexAddedTitle"
 		added_title.custom_minimum_size.x = 0.0
 		body.append(added_title)
-	var meta := Text.say("venue.line_counter", {"count": int(heard["number"]), "limit": int(heard["limit"])}) if str(heard["kind"]) not in ["dry", "overheard"] else ""
 	var done := bool(heard.get("last", false))
 	# The Cafeteria and the Gardens have their own tags; any other place (a line an area person speaks there) is tagged with its name.
 	var tag := str(venue.get("name", "")) if pool not in ["gardens", "cafeteria"] else Text.say("venue.tag_gardens" if pool == "gardens" else "venue.tag_cafeteria")
 	# An overheard line has one way on, Continue into the place: no Back, and a tap outside does not close it.
 	_line_panel.show_back = not overheard
 	_line_panel.dismissable = not overheard
-	_line_panel.open_card({"tag": tag, "meta": meta, "bottom": on_scene, "body": body},
+	_line_panel.open_card({"tag": tag, "bottom": on_scene, "body": body},
 		confirm_text if not confirm_text.is_empty() else (Text.say("venue.overheard_continue") if overheard else (Text.say("venue.come_back") if done else Text.say("venue.keep_listening"))),
 		Text.say("venue.back_to", {"venue": str(venue.get("name", ""))}), overheard or not done)
 	if on_scene:
 		# The scene sits behind the card, over an opaque ground (the pop-up's usual scrim would show the Office through the picture).
-		_scene = VenueSceneViews.build(_venue_picture_id(venue), speaker)
+		_scene = VenueSceneViews.build(_venue_picture_id(venue), speaker, VenueViews.speaker_facts(speaker))
 		_line_panel.add_child(_scene)
 		_line_panel.move_child(_scene, _line_panel.get_node("CardHost").get_index())
 		_line_panel.set_ground(OfficeFrameStyles.look()["ground"])

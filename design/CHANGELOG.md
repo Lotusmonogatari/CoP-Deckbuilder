@@ -2995,3 +2995,15 @@ A newer reaction, a new stage or the win/loss pose cuts a running sequence short
 ## Staff pictures show their name and role in Woodblock (2026-12-03, Cameron; branch `ccr-f53f8c6a-hvcfh4`)
 
 In the task window's "Choose a person" row (and the item window's), Woodblock draws each person's tile as pale paper, but the name and role were set in light ink meant for the dark tiles of Living Office and Broadcast, so they were invisible. Woodblock's tiles now use the style's own dark ink and muted ink; Living Office and Broadcast are unchanged. The task and item chips on the Staff Assignments screen stay light on their dark tiles in all three styles. New test: `test_staff_tile_ink.gd`. `tools/office_screen_shots.gd` gets a `popup:assigntask` screen for checking this window in each style.
+
+## Overheard lines: the speaker stands in the room, in all three styles (2026-12-03, Cameron; branch `ccr-f53f8c6a-hvcfh4`)
+
+Cameron's note on the Cafeteria line card: the speaker's picture was too small. He picked mock-up B.
+
+| Change | Detail |
+|---|---|
+| The scene for everyone with a picture | The venue's background fills the top of the screen and the speaker stands over it full height, as the Area Characters already did. Now an opponent, staff member or visitor does the same (`VenuesController._show_heard`). No picture, a colleague or no speaker keeps the plain card |
+| A name plate | The name, a party swatch (opponents) and the title sit on a plate beside the figure, in each style's own card colours (Woodblock paper, Living Office cream, Broadcast navy). The card at the foot holds the words and the two buttons |
+| Removed | The "Line 4 of 8 today" counter and the "Gossip only. Nothing changes." note. The daily limit still applies; its two Text rows are listed in `CLEANUP_CANDIDATES.md` |
+
+Tests: `test_area_characters.gd` (an opponent with a picture stands in the scene with a plate; a speaker with no picture keeps the plain card). `tools/office_screen_shots.gd` gets a `popup:overheard` screen.

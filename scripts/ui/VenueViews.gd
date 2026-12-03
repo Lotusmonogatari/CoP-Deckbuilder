@@ -98,7 +98,7 @@ static func tip_box(hint: Dictionary, where: String) -> Control:
 
 
 ## The speaker of a line: a portrait beside the quote and "— Name" with the party's colour, or just the words for narration.
-static func speaker_row(text: String, speaker_id: String, narration_lead: String = "", show_portrait: bool = true) -> Control:
+static func speaker_row(text: String, speaker_id: String, narration_lead: String = "", show_portrait: bool = true, show_name: bool = true) -> Control:
 	var column := VBoxContainer.new()
 	column.name = "LineBody"
 	column.add_theme_constant_override("separation", 10)
@@ -110,6 +110,10 @@ static func speaker_row(text: String, speaker_id: String, narration_lead: String
 	quote.name = "LineText"
 	quote.custom_minimum_size.x = 0.0
 	if speaker_id.is_empty():
+		column.add_child(quote)
+		return column
+	if not show_name:
+		# The speaker stands in a scene with their name on a plate (VenueSceneViews): the card holds only the words.
 		column.add_child(quote)
 		return column
 	var row := HBoxContainer.new()
@@ -147,6 +151,11 @@ static func speaker_row(text: String, speaker_id: String, narration_lead: String
 	row.add_child(words)
 	column.add_child(row)
 	return column
+
+
+## {name, detail, color, colleague} for a speaker ID (public for the scene's name plate).
+static func speaker_facts(speaker_id: String) -> Dictionary:
+	return _speaker_facts(speaker_id)
 
 
 ## {name, detail, color, colleague} for a speaker ID: an opponent, a staff member, a visitor, or "colleague".
