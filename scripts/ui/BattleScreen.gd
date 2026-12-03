@@ -1476,6 +1476,8 @@ func _on_end_turn() -> void:
 
 	var opponent_result: Dictionary = result.get("opponent", {})
 	_player_portrait.react_to_opponent(opponent_result)
+	# The opponent's own picture takes the face of the move they just made (not the one they will make next).
+	_speaker.act(engine, str(acting_opponent.get("opp_id", "")), opponent_result)
 
 	# What they SAY, from the workbook's Opponent Cues tab.
 	var move_cue := OpponentCues.for_move(

@@ -422,3 +422,4 @@ The September and October 2026 work is summarized at the top of `design/CHANGELO
 - Bill levels hear the bill, not shared lines: bill lines before replies, ally lines a share, player no-repeat memory, `OPPONENT` transition lines, 427 opponent lines (2026-12-02, Cameron; branch `ccr-f53f8c6a-hvcfh4`)
 - Batch N imported: 1,147 opponent lines for bills and parts, part lines made side-neutral, first-person claims generalized, 18 bill lines retagged (2026-12-02, Cameron; branch `ccr-f53f8c6a-hvcfh4`)
 - Week's End and new-week screens trimmed; the payments box keeps its height when Funds are short (2026-12-03, Cameron; branch `ccr-f53f8c6a-hvcfh4`)
+- The opponent's face shows the move they make and no longer sticks; OP110's misspelled guarding picture renamed (a tester's report and Cameron, 2026-12-03; branch `ccr-f53f8c6a-hvcfh4`)

@@ -81,7 +81,7 @@ func show_defeat() -> void:
 ## own "applied" dictionary. Read in order of how much it matters: arguing
 ## the room away from the opponent beats winning it over beats merely
 ## banking guard — the same "what actually happened here" ordering
-## OpponentPresenter._face_for() uses for the room falling out from under
+## OpponentPresenter used before 2026-12-03 for the room falling out from under
 ## the opponent.
 static func face_for_card(applied: Dictionary) -> String:
 	if int(applied.get("opponent_lost", 0)) > 0:

@@ -7,9 +7,9 @@ extends RefCounted
 ## decisions — every number here has already been decided by BattleEngine.
 ##
 ## WHY IT IS ITS OWN FILE
-## Because this is where a face reacts. An opponent about to attack should
-## look like it, and one who has just lost half the room should look like
-## that too. Deciding which face to wear is a job with its own rules, and it
+## Because this is where a face reacts. An opponent who has just attacked,
+## guarded or gained should look like it, and one who has just taken a hit
+## flinches. Deciding which face to wear is a job with its own rules, and it
 ## does not belong tangled in a screen that is also dealing cards.
 ##
 ## THE ART DOES NOT HAVE TO EXIST. ArtLoader falls back to a labelled
@@ -33,9 +33,10 @@ const DEFEATED := ArtLoader.DEFEATED
 ## phone).
 const FLINCH_SECONDS := 1.8
 
-## How far an opponent's support has to fall, as a share of where they
-## started, before they look hurt rather than composed.
-const DAMAGED_BELOW := 0.75
+## How long the face of the move they just made stays on (attacking, guarding,
+## gaining) before they settle back to neutral. Same length as the flinch and
+## as the player's own reactions (PlayerPortraitPresenter).
+const MOVE_SECONDS := 1.8
 
 var _portrait: Control
 var _flash: MoveFlashLayer
@@ -45,17 +46,10 @@ var _guard_label: Label
 var _opponent_guard_label: Label
 var _upcoming_intent_label: Label
 
-## Where the opponent stood when this bout began, so "losing badly" can mean
-## something. Reset whenever the opponent changes.
-##
-## `_watched_anyone` rather than comparing `_watching` against "": an opponent
-## whose ID happened to be blank would match the starting value, the opening
-## support would never be recorded, and they could never look rattled. Every
-## opponent in the data has an ID today, so this cannot happen — but it would
-## fail silently if one ever lost it.
-var _opened_on := 0
-var _watching := ""
-var _watched_anyone := false
+## The face of the move the opponent has just made, while it is still showing
+## ("" otherwise). show_state() leaves it on rather than redrawing neutral over
+## it (a card played inside the window would otherwise cut it short).
+var _posing := ""
 
 ## The stage in play, for a stage-specific outfit (ArtLoader, entirely
 ## optional). Set each show_state() from whoever calls this.
@@ -166,7 +160,11 @@ func _show_opponent(engine: BattleEngine) -> void:
 	# A long name and title may take two lines, never three (Large text pushed End Turn off a 1920-tall screen): the font gives way.
 	LineFit.fit.call_deferred(_name_label, 2)
 
-	_wear(str(opponent.get("opp_id", "")), _face_for(engine))
+	var face := resting_face(engine)
+	# The move they just made stays on for its moment, unless the bout is over.
+	if not _posing.is_empty() and face != DEFEATED:
+		face = _posing
+	_wear(str(opponent.get("opp_id", "")), face)
 
 
 ## Puts the opponent who asked this question in the opponent's place.
@@ -213,36 +211,52 @@ static func _named_with_title(opponent: Dictionary) -> String:
 		{"name": name, "title": title})
 
 
-## Which face this opponent is wearing, from what is happening to them.
-##
-## Read in order of how much it matters: being finished beats being rattled,
-## and being rattled beats whatever they intend to do next.
-func _face_for(engine: BattleEngine) -> String:
-	var state := engine.state
-	var opponent := engine.current_opponent()
-
-	# A new opponent: remember where they started, so a fall can be measured.
-	var opp_id := str(opponent.get("opp_id", ""))
-	if not _watched_anyone or opp_id != _watching:
-		_watched_anyone = true
-		_watching = opp_id
-		_opened_on = state.bar.opponent if state.bar != null else 0
-
-	if state.outcome == "win":
+## The face an opponent wears while nothing is happening to them: neutral, and
+## defeated once the stage is won. Their move's face is NOT worn ahead of time
+## (Cameron, 2026-12-03): it shows when they make the move (act() below). It
+## used to read the move they were about to make, and a "rattled" face, worn once
+## they had lost a quarter of their opening seats, beat it for the rest of the
+## bout; in a TV Debate (opening seats 25) that was one or two cards, so the
+## picture stuck on one face until the defeated one (a tester's report, 2026-12-03).
+static func resting_face(engine: BattleEngine) -> String:
+	if engine.state.outcome == "win":
 		return DEFEATED
+	return NEUTRAL
 
-	if state.bar != null and _opened_on > 0:
-		var share := float(state.bar.opponent) / float(_opened_on)
-		if share <= DAMAGED_BELOW:
-			return DAMAGED
 
-	# Otherwise, what they are about to do. An intent is known a turn ahead,
-	# so this is the face of somebody winding up rather than reacting.
-	match str(engine.current_intent().get("verb", "none")):
+## Pure: the face of a move the opponent has just made, from the engine's own
+## result for the turn ({"verb": "attack" | "block" | "gain" | "none"}).
+static func face_for_move(opponent_result: Dictionary) -> String:
+	match str(opponent_result.get("verb", "none")):
 		"attack": return ATTACKING
 		"block": return GUARDING
 		"gain": return GAINING
 		_: return NEUTRAL
+
+
+## The opponent has just made their move: show its face for MOVE_SECONDS, then
+## settle back to neutral. Does nothing in a press conference (a reporter asks,
+## they do not emote), once the stage is over, or when the one who acted has
+## already been replaced by the next debater.
+func act(engine: BattleEngine, acting_id: String, opponent_result: Dictionary) -> void:
+	if engine.is_press_conference() or engine.state.is_over():
+		return
+	if str(engine.current_opponent().get("opp_id", "")) != acting_id:
+		return
+	var face := face_for_move(opponent_result)
+	if face == NEUTRAL or not (_portrait is PlaceholderArt):
+		return
+	_posing = face
+	_wear(acting_id, face)
+	if not _portrait.is_inside_tree():
+		return
+	await _portrait.get_tree().create_timer(MOVE_SECONDS).timeout
+	if _posing != face:
+		return   # another move has taken over
+	_posing = ""
+	var art := _portrait as PlaceholderArt
+	if is_instance_valid(art) and art.expression == face:
+		art.expression = NEUTRAL
 
 
 ## A card just landed on them: the damaged face for a moment, then back to
@@ -252,15 +266,14 @@ func flinch() -> void:
 	if not (_portrait is PlaceholderArt) or not _portrait.is_inside_tree():
 		return
 	var art := _portrait as PlaceholderArt
-	var settled := art.expression
-	if settled == DEFEATED:
+	if art.expression == DEFEATED:
 		return
 	art.expression = DAMAGED
 	_flash_move(art.art_id, DAMAGED)
 	await _portrait.get_tree().create_timer(FLINCH_SECONDS).timeout
-	# Unless something else changed the face meanwhile.
+	# Back to the move they are still showing, or to neutral; unless something else changed the face meanwhile.
 	if is_instance_valid(art) and art.expression == DAMAGED:
-		art.expression = settled
+		art.expression = _posing if not _posing.is_empty() else NEUTRAL
 
 
 func _wear(art_id: String, expression: String) -> void:

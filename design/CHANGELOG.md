@@ -2962,3 +2962,20 @@ Cameron marked up three screenshots: teal rows to strike, a red circle for a lay
 The fading itself is unchanged (`go_home` still returns the fade lines; nothing shows them). **Layout fault:** in Living Office the red "Funds are short by" line made the payments box about 65 px taller, so it grew up over the Market pin on a shorter phone. The line now sits under the Funds on hand in the box's left column, so the box keeps its 200 px (`DuesBox.make`). Checked at 1024 x 2000 with the new `office:short` option of `tools/office_screen_shots.gd`.
 
 Nine Text rows are now unused (`office.week_over_title`, `office.week_over_body`, `office.week_cost_heading`, `office.week_cost_relief`, `office.week_cost_settle`, `pc.fade_note`, `staff.week_paid`; `pc.fade_report` and `decay.week_meter` are still asked for by the code). They are listed in `design/CLEANUP_CANDIDATES.md`, not deleted.
+
+## The opponent's face shows the move they make, and no longer sticks (2026-12-03, a tester's report and Cameron; branch `ccr-f53f8c6a-hvcfh4`)
+
+A tester's report (Android, a TV Debate): the opponent's picture stayed on one reaction and only changed to the defeated picture at the end. **Cause:** the code gave a "rattled" damaged face to an opponent who had lost a quarter of the seats they opened on, and that beat their attacking, guarding and gaining faces for the rest of the bout. A TV or Radio Debate opponent opens at 25 seats (some rooms at 10 to 20), so one or two cards caused it. The face also read the move they were *about to* make, not the one they had made.
+
+| Decision (Cameron) | Built |
+|---|---|
+| The face follows the move, but on their turn, not before; a turn that attacks shows the attacking picture, not the next turn's | The opponent rests on neutral. When they make their move the picture takes its face (attacking, guarding, gaining) for 1.8 seconds (`OpponentPresenter.act`, `MOVE_SECONDS`), then neutral. The next move is still told by the intent seal and pill |
+| The rattled rule goes | The damaged face stays only as the 1.8-second flinch when a card lands |
+| A TV or Radio Debate win keeps the defeated picture | Unchanged |
+| Check that the picture names and the code agree | Both read neutral, attacking, guarding, gaining, damaged, defeated (and victory for the player). One misspelled file was found and renamed: `OP110_guading.png` is now `OP110_guarding.png` (that opponent had no guarding face and fell back to neutral). A new test (`test_character_face_names.gd`) fails on any opponent or protagonist picture whose face word is not one of the seven |
+
+Not changed, for Cameron:
+- **No "defending" or "gaining" mix-up exists:** nothing in the code, data or files is called "defending"; the words are the seven above.
+- **Four opponents have a `_victory` picture but no `_defeated` one** (OP06, OP22, OP35, OP40): the game never shows an opponent's victory, so they show damaged when beaten. Rename the picture or draw a defeated one if they should differ; OP102 and OP104 have only neutral (undrawn). No protagonist has a defeated picture (it shows damaged).
+- **The player's own face** is unchanged: attacking when a card takes seats, gaining when it adds support, guarding when it banks Guard, damaged when an attack gets through, victory on a win; a card that only draws or buffs shows no reaction.
+- `design/ART_PROMPT_TEMPLATE.md` still describes attacking as "about to press the point", written when the face was a warning; it now shows as they press it.
