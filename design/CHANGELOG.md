@@ -2991,3 +2991,7 @@ Before, a card that took seats, won support and banked Guard showed only the fir
 | None of the three | No face change |
 
 A newer reaction, a new stage or the win/loss pose cuts a running sequence short. `face_for_card` stays for the cue text, which still reads the first face.
+
+## Staff pictures show their name and role in Woodblock (2026-12-03, Cameron; branch `ccr-f53f8c6a-hvcfh4`)
+
+In the task window's "Choose a person" row (and the item window's), Woodblock draws each person's tile as pale paper, but the name and role were set in light ink meant for the dark tiles of Living Office and Broadcast, so they were invisible. Woodblock's tiles now use the style's own dark ink and muted ink; Living Office and Broadcast are unchanged. The task and item chips on the Staff Assignments screen stay light on their dark tiles in all three styles. New test: `test_staff_tile_ink.gd`. `tools/office_screen_shots.gd` gets a `popup:assigntask` screen for checking this window in each style.

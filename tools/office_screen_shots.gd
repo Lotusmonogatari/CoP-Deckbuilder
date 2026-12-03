@@ -435,6 +435,15 @@ func _popup(office: Node, kind: String) -> Overlay:
 			GameState.calendar["week"] = 9
 			office._show_staff_assignments()
 			return office._assignments_panel
+		"assigntask":
+			# popup:assigntask: a task icon's popup with the row of staff pictures to give it to (2026-12-03)
+			GameState.staff_recruitment_tier = 2
+			for staff_id: String in ["SF04", "SF08", "SF01"]:
+				GameState.hire_staff(staff_id)
+			GameState.calendar["week"] = 9
+			office._show_staff_assignments()
+			office._on_task_tapped(str(GameState.staff_day_pool[0]["uid"]))
+			return office._task_popup_panel
 		"week":
 			GameState.calendar = {"week": 3, "phase": "work", "hours": 40}
 			office._show_week_over_if_due()

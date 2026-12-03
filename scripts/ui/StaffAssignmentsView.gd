@@ -415,6 +415,18 @@ static func card_theme() -> Theme:
 	return theme
 
 
+## The theme for a staff PICTURE tile (the person you give a task to). Unlike the chips, Woodblock draws these tiles as
+## pale paper, so there the name and role take the style's own dark ink; in the other two styles they are dark tiles and
+## the words stay light (a tester's report, 2026-12-03: the name and role could not be read in Woodblock).
+static func staff_tile_theme() -> Theme:
+	var theme := card_theme()
+	var look := LevelBriefingStyles.look()
+	if look["wood"]:
+		theme.set_color("font_color", "Label", look["ink"])
+		theme.set_color("font_color", "SmallLabel", look["muted"])
+	return theme
+
+
 ## The drawing fitted into PORTRAIT_MAX with no empty margin, as on the staff
 ## profile (the same rule as OfficeScreen); a missing picture gets the full box.
 static func portrait_size(staff_id: String) -> Vector2:
@@ -657,7 +669,7 @@ static func _staff_tile(staff_id: String, role: String, note: String, on_press: 
 	caption.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	column.add_child(caption)
 	button.add_child(column)
-	button.theme = card_theme()
+	button.theme = staff_tile_theme()
 	return button
 
 
