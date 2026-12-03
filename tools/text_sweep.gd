@@ -325,6 +325,11 @@ func _sweep_shape(size: Vector2i) -> void:
 			GameState.office_location = Offices.CAPITOL
 			office._venues._show_heard("VN01", {"ok": true, "number": 1, "limit": 8, "kind": "gossip", "speaker": "CB01",
 				"text": "The new interns and their \"ideas.\" Ugh.", "hint": {}, "unlocked": "", "last": false, "where": "cafeteria"})],
+		["B27g3_opponent_line_scene", func() -> void:
+			# An opponent with a picture stands in the scene with a name plate (2026-12-03).
+			GameState.office_location = Offices.CAPITOL
+			office._venues._show_heard("VN01", {"ok": true, "number": 1, "limit": 8, "kind": "gossip", "speaker": "OP67",
+				"text": "My district grows the rice in this bowl. Nobody in this room has thanked a farmer today.", "hint": {}, "unlocked": "", "last": false, "where": "cafeteria"})],
 		["B27h_statistics", func() -> void:
 			RunStats.bump(GameState.run_stats, "suits", "Earnest", 14)
 			RunStats.bump(GameState.run_stats, "items", "SH20", 2)
