@@ -2948,3 +2948,17 @@ Cameron's content writer answered the gap list (`design/review/CUE_GAPS_2026-12-
 Left as the writer wrote them, on Cameron's word: the Singapore line (CB162). The one clock word, "ever" in CB145's commuter-pass line, was dropped at Cameron's word ("Has your camp bought a commuter pass?"), so `tests/test_component_content.gd` passes. Only new content was touched.
 
 All new lines are Claude or writer drafts for Cameron to rewrite; the part frames are deliberately plain and are good first targets for his own wording.
+
+## Week's End and new-week screens trimmed; the payments box keeps its height (2026-12-03, Cameron; branch `ccr-f53f8c6a-hvcfh4`)
+
+Cameron marked up three screenshots: teal rows to strike, a red circle for a layout fault.
+
+| Screen | Struck | Where |
+|---|---|---|
+| Week's End pop-up | The title "The work week is over"; the line "The work week is over. Work the weekend, or go home?"; the heading "If you pay dues and go home"; "National awareness has already taken 50,000円 off."; "Over the week, standing with organizations you did not move settles back toward where it started." | `OfficeScreen._show_week_over_if_due`, `_week_cost_rows` |
+| New-week report | "The week is over." (the line now reads "A new week begins on 18.12.10."); "Staff wages paid"; "37 Political Capital faded."; "Party support faded by 8."; "District Awareness faded by 1."; "National Awareness faded by 1." | Text row `office.new_week_body`; `StaffLoyaltyView.week_rows`; `OfficeScreen._go_home` |
+| Office headline | "15 Political Capital will fade at week's end." | `OfficeScreen._refresh_resources` |
+
+The fading itself is unchanged (`go_home` still returns the fade lines; nothing shows them). **Layout fault:** in Living Office the red "Funds are short by" line made the payments box about 65 px taller, so it grew up over the Market pin on a shorter phone. The line now sits under the Funds on hand in the box's left column, so the box keeps its 200 px (`DuesBox.make`). Checked at 1024 x 2000 with the new `office:short` option of `tools/office_screen_shots.gd`.
+
+Nine Text rows are now unused (`office.week_over_title`, `office.week_over_body`, `office.week_cost_heading`, `office.week_cost_relief`, `office.week_cost_settle`, `pc.fade_note`, `staff.week_paid`; `pc.fade_report` and `decay.week_meter` are still asked for by the code). They are listed in `design/CLEANUP_CANDIDATES.md`, not deleted.

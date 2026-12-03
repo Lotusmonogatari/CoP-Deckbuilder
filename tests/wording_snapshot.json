@@ -1118,7 +1118,7 @@
   "office.new_game_confirm": "Start over",
   "office.new_game_started": "A new run begins. Welcome to the Office, {name}.",
   "office.new_game_warning": "Starting a new game ends this run. Your standing, cards, staff, and items all go back to the start.",
-  "office.new_week_body": "The week is over. A new week begins on {date}.",
+  "office.new_week_body": "A new week begins on {date}.",
   "office.new_week_go": "Start the Week",
   "office.new_week_title": "A new week",
   "office.not_active_yet": "Not available yet.",

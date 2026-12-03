@@ -71,7 +71,9 @@ static func make(on_tap: Callable = Callable()) -> PanelContainer:
 		label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		label.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		(funds_holder if (tray and spec[0] == "FundsLine") else rows).add_child(label)
+		# In the tray the red "Funds are short by" line sits under the Funds on hand, so the payments column keeps its height and the
+		# box does not grow up over the pins above it (Cameron's screenshot, 2026-12-03).
+		(funds_holder if (tray and (spec[0] == "FundsLine" or spec[0] == "ShortLine")) else rows).add_child(label)
 	# Bottom right of whatever holds it, growing up and to the left.
 	square.set_anchors_preset(Control.PRESET_BOTTOM_RIGHT)
 	square.grow_vertical = Control.GROW_DIRECTION_BEGIN

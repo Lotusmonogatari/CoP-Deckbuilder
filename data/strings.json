@@ -4510,7 +4510,7 @@
   {
     "key": "office.new_week_body",
     "where": "Office, popup text when a new week starts",
-    "english": "The week is over. A new week begins on {date}.",
+    "english": "A new week begins on {date}.",
     "placeholders": "date",
     "notes": "2026-10-23 calendar."
   },

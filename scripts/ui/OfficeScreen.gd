@@ -839,7 +839,9 @@ func _apply_ui_style_veils() -> void:
 func _show_week_over_if_due() -> void:
 	if GameState.is_in_level() or not GameState.work_week_is_full():
 		return
-	var rows: Array[Control] = [UiKit.line(Text.say("office.week_over_body"))]
+	# Cameron (2026-12-03): the pop-up opens straight on the End of Week Payments; the title, the "work week is over" line and the
+	# "if you pay dues and go home" heading are gone (the tag says "Week's end" and the two buttons are the choice).
+	var rows: Array[Control] = []
 	rows.append_array(_week_cost_rows())
 	var weekend := Button.new()
 	weekend.name = "WorkWeekendButton"
@@ -853,7 +855,7 @@ func _show_week_over_if_due() -> void:
 	home.pressed.connect(_go_home)
 	# The pop-up card (P14, 2026-11-20): the payments scroll, the two ways on stay at the foot; going home is the filled one.
 	var foot: Array[Control] = [weekend, home]
-	_week_over_panel.open_card({"tag": Text.say("popup.tag_week_end"), "title": Text.say("office.week_over_title"), "body": rows,
+	_week_over_panel.open_card({"tag": Text.say("popup.tag_week_end"), "body": rows,
 		"buttons": foot, "primary": 1})
 
 
@@ -866,7 +868,6 @@ func _week_cost_rows() -> Array[Control]:
 	var dues: Dictionary = preview["dues"]
 	var staff: Dictionary = preview["staff"]
 	var funds: Dictionary = preview["funds"]
-	out.append(UiKit.heading(Text.say("office.week_cost_heading")))
 	# The money lines are the End of Week Payments breakdown (WeekPaymentsView); what follows
 	# explains the dues' parts and what unpaid dues cost.
 	out.append_array(WeekPaymentsView.rows(preview))
@@ -875,8 +876,6 @@ func _week_cost_rows() -> Array[Control]:
 			"share": Phrase.with_separators(int(dues["share"])), "earned": Phrase.with_separators(int(dues["earned"]))}), "SmallLabel"))
 	if int(dues["limit"]) > 0:
 		out.append(UiKit.line(Text.say("office.week_cost_limit", {"yen": Phrase.with_separators(int(dues["limit"]))}), "SmallLabel"))
-	if int(dues["relief"]) > 0:
-		out.append(UiKit.line(Text.say("office.week_cost_relief", {"yen": Phrase.with_separators(int(dues["relief"]))}), "SmallLabel"))
 	if int(preview["short"]) > 0:
 		var penalties: Dictionary = preview["penalties"]
 		var hq := str(DataDB.get_booster(str(DataDB.get_rule("party_dues_hq_organization", ""))).get("name_en", ""))
@@ -893,7 +892,6 @@ func _week_cost_rows() -> Array[Control]:
 		var directive := GameState.weekly_directive_view()
 		out.append(UiKit.line(Text.say("directive.progress_on_track" if bool(directive["on_track"]) else "directive.progress",
 			{"booster": str(directive["booster"]), "moved": "%+d" % int(directive["moved"]), "target": "%+d" % int(directive["target"])}), "SmallLabel"))
-	out.append(UiKit.line(Text.say("office.week_cost_settle"), "SmallLabel"))
 	return out
 
 
@@ -1157,8 +1155,8 @@ func _go_home() -> void:
 		rows.append(UiKit.line(awareness_line, "SmallLabel"))
 	for campaign_line: String in result.get("campaign", []):
 		rows.append(UiKit.line(campaign_line, "SmallLabel"))
-	for decay_line: String in result.get("decay", []):
-		rows.append(UiKit.line(decay_line, "SmallLabel"))
+	# The fade lines (Political Capital, Party support, the awareness meters) are not shown in the report (Cameron, 2026-12-03);
+	# result["decay"] still carries them.
 	_new_week_panel.open(Text.say("office.new_week_title"), rows, Text.say("office.new_week_go"))
 
 
@@ -1946,9 +1944,7 @@ func _refresh_resources() -> void:
 		_resources.text = Text.say("office.in_order")
 	else:
 		_resources.text = Text.say("office.deck_warning", {"reason": refusal})
-	# From Wednesday the Office says how much Political Capital will fade at the week's end (P21 phase A).
-	if GameState.pc_fade_visible() and GameState.pc_fade_preview() > 0:
-		_resources.text += "\n" + Text.say("pc.fade_note", {"count": GameState.pc_fade_preview()})
+	# The Wednesday-on "Political Capital will fade at week's end" note was taken off the headline (Cameron, 2026-12-03).
 	_refresh_notices()
 
 

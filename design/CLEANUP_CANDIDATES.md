@@ -302,3 +302,7 @@ Cameron chose: the safe candidates, plus the finished working papers and the unu
 | `VenueViews.speaker_row`'s `narration_lead` argument | Harmless; a line that wants a lead can still pass one. |
 
 **Still listed, not removed (they change the workbook's schema or old saves; each needs its own go):** the unread workbook columns (`stages.win_pct`, `bar_value_kind`, `segment_check`; `shop.bonus_condition_1` and `_2`; `sanban` consequence cells; `cards`, `suits` and `opponents` reference columns; empty `bill_components` columns; Patron Bills request, accept and decline lines; the Venues Icon column), the Shop effect code and columns no item uses, `segment_favorability` and its saved field, `GameState.xp_earned_total`, and `SaveManager.LEGACY_MANUAL_PATH`.
+
+## Text rows nothing shows any more (2026-12-03)
+
+Struck from the Week's End and new-week screens at Cameron's word; the rows are kept until he says to delete them: `office.week_over_title`, `office.week_over_body`, `office.week_cost_heading`, `office.week_cost_relief`, `office.week_cost_settle`, `pc.fade_note`, `staff.week_paid`. `pc.fade_report` and `decay.week_meter` are still asked for by `GameState`, which builds the (hidden) fade lines.

@@ -306,6 +306,11 @@ func _run() -> void:
 			menu = null
 		"office":
 			GameState.add_item("SH42", 2)
+			if "short" in parts:
+				# ":short" hires a few people and empties Funds so the End of Week Payments box carries its red warning.
+				_seed_staff()
+				GameState.meta["Funds"] = 5000
+				office._refresh_resources()
 			menu = null
 		"events":
 			if "funds" in parts:

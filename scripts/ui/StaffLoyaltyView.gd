@@ -104,8 +104,7 @@ static func week_rows(report: Dictionary) -> Array[Control]:
 	var rows: Array[Control] = []
 	if report.is_empty():
 		return rows
-	if int(report.get("paid_total", 0)) > 0:
-		rows.append(UiKit.line(Text.say("staff.week_paid", {"yen": int(report["paid_total"])})))
+	# The "Staff wages paid" line is not shown any more (Cameron, 2026-12-03): the wages are in End of Week Payments before the week ends.
 	var missed: Array = report.get("missed", [])
 	if not missed.is_empty():
 		rows.append(UiKit.line(Text.say("staff.week_missed", {"names": ", ".join(PackedStringArray(missed))})))
