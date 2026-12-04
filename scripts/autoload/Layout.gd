@@ -103,6 +103,7 @@ func _ready() -> void:
 	apply_text_scale()
 	UiStyle.sync()
 	_build_button_outlines()
+	add_child(LookHoldWatcher.new())   # two fingers held for two seconds change the look (2026-12-04)
 	refresh()
 	set_process(false)   # nothing here needs a frame: the outline colour follows use_protagonist()
 	refresh_outline_colour()

@@ -3024,3 +3024,16 @@ A tester's phone showed Sapporo Super Station with its "To the tracks" button pu
 The screen scrolls when it is long, so more areas can be added later. The old tracks screen is no longer reached; it is listed in `CLEANUP_CANDIDATES.md` with the 50 overheard lines written for it, which can no longer be heard (a decision for Cameron).
 
 Code: `TravelStrip.vehicle` (train, car or plane, drawn in code in the style's accent colour), `StationViews` (`departures_card`, `areas_card`, `mode_button`, `train_strip(hooks, mode)`), `VenuesController._open_station_mode`. New Text rows `station.choose` and `station.where_title`; the How to Play "Taking the train" entry is reworded. Tests: `tests/test_station_two_phases.gd`, `travel_test` (reworked), the text sweep case `B27f3_station_areas_open`; `tools/office_screen_shots.gd` gets `popup:station` (set `STATION_OPEN=train|car|plane`).
+
+## Two fingers held for two seconds change the look (2026-12-04, Cameron; branch `ccr-f53f8c6a-hvcfh4`)
+
+Holding two fingers on the screen in the Office for two seconds now changes to the next look the player owns: Living Office, then Broadcast, then Woodblock, then round again, skipping any not yet bought. A ring fills while the fingers are down. With only one look owned it says so; in a battle or on the New Game screen it says to change the look from the Office. Three fingers are still the problem report's, and two fingers do not open it.
+
+| Part | What |
+|---|---|
+| Rule | `UiStyles.next_style` (pure); `HoldGesture` gains an `exact` count so two fingers are not also met by three |
+| Screen | `LookHoldWatcher` (touch input and the ring; a child of Layout), `OfficeScreen.cycle_look` (the Market's Use button's change) |
+| Numbers and words | Balance `Look: Hold Fingers` and `Look: Hold Seconds` (both 2); Text `look.holding`, `look.changed`, `look.only_one`, `look.office_only`; How to Play HT44 |
+| Tests | `test_look_hold.gd`; the click test `look_hold_test` presses and holds real touches through all three looks |
+
+Also: `requests_test` is added to the known-flake list in `CLAUDE.md` (it failed about one run in three on `main` too).

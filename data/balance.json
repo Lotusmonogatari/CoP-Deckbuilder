@@ -477,5 +477,7 @@
   "staff_office_box_slots": 2,
   "player_cues_bill_before_reply_chance": 70,
   "opponent_cues_ally_line_chance": 25,
+  "look_hold_seconds": 2,
+  "look_hold_fingers": 2,
   "xp_tiers": {}
 }

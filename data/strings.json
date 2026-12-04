@@ -13830,5 +13830,33 @@
     "english": "Where to · {mode}",
     "placeholders": "mode",
     "notes": "Station two phases (2026-12-04): Claude's draft for Cameron to reword."
+  },
+  {
+    "key": "look.holding",
+    "where": "Look-changing hold: the words by the ring while two fingers are held",
+    "english": "Keep holding to change the look",
+    "placeholders": null,
+    "notes": "Look-changing hold (2026-12-04): Claude's draft for Cameron to reword."
+  },
+  {
+    "key": "look.changed",
+    "where": "Look-changing hold: what shows after the look changed",
+    "english": "Look: {name}",
+    "placeholders": "name",
+    "notes": "Look-changing hold (2026-12-04): Claude's draft for Cameron to reword."
+  },
+  {
+    "key": "look.only_one",
+    "where": "Look-changing hold: the player owns only one look",
+    "english": "You own only one look. More are in the Market.",
+    "placeholders": null,
+    "notes": "Look-changing hold (2026-12-04): Claude's draft for Cameron to reword."
+  },
+  {
+    "key": "look.office_only",
+    "where": "Look-changing hold: held anywhere but the Office",
+    "english": "Change the look from the Office.",
+    "placeholders": null,
+    "notes": "Look-changing hold (2026-12-04): Claude's draft for Cameron to reword."
   }
 ]

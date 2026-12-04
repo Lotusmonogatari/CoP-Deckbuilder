@@ -3821,6 +3821,20 @@ func _on_use_style(package_id: String) -> void:
 	get_tree().reload_current_scene.call_deferred()
 
 
+## Two fingers held for two seconds (LookHoldWatcher): the next look the player owns, in the order Living Office, Broadcast, Woodblock and
+## round again. The Office is rebuilt in it the way the Marketplace's Use button does. Returns the words to flash.
+func cycle_look() -> String:
+	if GameState.awaiting_new_game or not UiStyle.trying.is_empty():
+		return Text.say("look.office_only")
+	var owned := UiStyles.owned_styles(GameState.owned_cosmetic_packages, DataDB.get_cosmetic_package)
+	var next := UiStyles.next_style(UiStyle.current(), owned)
+	if next.is_empty():
+		return Text.say("look.only_one")
+	var package := _style_package(next)
+	_on_use_style(str(package.get("package_id", "")))
+	return Text.say("look.changed", {"name": str(package.get("name", ""))})
+
+
 ## A Marketplace tab button: rebuild the page for that tab.
 func _on_market_tab(tab: String) -> void:
 	_market_tab = tab

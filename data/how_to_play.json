@@ -471,5 +471,16 @@
     "screenshot": null,
     "caption": null,
     "video": null
+  },
+  {
+    "entry_id": "HT44",
+    "order": 185.0,
+    "group": "Saving",
+    "heading_en": "Changing the look",
+    "heading_jp": null,
+    "body_en": "Hold two fingers on the screen for two seconds in the Office to change to the next look you own: Yezo Office, then Broadcast, then Woodblock, then round again. Looks you have not bought are skipped. You can still pick one in the Market.",
+    "screenshot": null,
+    "caption": null,
+    "video": null
   }
 ]

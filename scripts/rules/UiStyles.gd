@@ -45,6 +45,19 @@ static func owned_styles(owned_package_ids: Array, packages_by_id: Callable) -> 
 	return out
 
 
+## The look the two-finger hold changes to (2026-12-04, Cameron): the next one the player owns, in the order Living Office, Broadcast, Woodblock
+## and back round to Living Office. The one in use always counts as owned. "" when there is no other look to change to.
+static func next_style(current: String, owned: Array) -> String:
+	var start := ALL.find(current)
+	for step in range(1, ALL.size() + 1):
+		var style: String = ALL[(start + step) % ALL.size()]
+		if style == current:
+			return ""
+		if owned.has(style):
+			return style
+	return ""
+
+
 ## The package that carries a style, or {}.
 static func package_for(style: String, packages: Array) -> Dictionary:
 	for package: Dictionary in packages:
