@@ -3007,3 +3007,7 @@ Cameron's note on the Cafeteria line card: the speaker's picture was too small. 
 | Removed | The "Line 4 of 8 today" counter and the "Gossip only. Nothing changes." note. The daily limit still applies; its two Text rows are listed in `CLEANUP_CANDIDATES.md` |
 
 Tests: `test_area_characters.gd` (an opponent with a picture stands in the scene with a plate; a speaker with no picture keeps the plain card). `tools/office_screen_shots.gd` gets a `popup:overheard` screen.
+
+## Step out and Catch Up on Paperwork are only greyed when they cannot be used (2026-12-04, Cameron; branch `ccr-f53f8c6a-hvcfh4`)
+
+A reason such as "No weekend hours left." written on the two buttons made them several lines tall and pushed the lower block of the Office into the Market button. Now each keeps its plain label ("Step out", "Catch Up on Paperwork · 1 h") and is greyed. The reason is kept as the button's tooltip, which a phone does not show, so this is a small step back from "a button the player cannot press shows why" (INFORMATION_STANDARDS 2), made on Cameron's word; the Office screen's own lines (0 hours left, the week is over) still say the week is full. `venue.no_hours_weekend` and the other refusal rows are still used for the tooltip. New test in `test_venue_choices.gd`; `tools/office_screen_shots.gd` gets `office:nohours`.

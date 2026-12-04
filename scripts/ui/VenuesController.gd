@@ -97,13 +97,15 @@ func _panel(panel_name: String) -> Overlay:
 	return panel
 
 
-## Step out shows at both offices; when it cannot be used (a level, a full week) it is greyed and says why.
+## Step out shows at both offices; when it cannot be used (a level, a full week) it is only greyed (Cameron, 2026-12-04: a reason written on
+## the button made it two lines taller and pushed the lower block into the Market button). The reason stays as the button's tooltip.
 func refresh_button() -> void:
 	if _step_button == null:
 		return
 	var why := GameState.step_out_refusal()
 	_step_button.disabled = not why.is_empty()
-	_step_button.text = Text.say("venue.step_out") if why.is_empty() else "%s · %s" % [Text.say("venue.step_out"), why]
+	_step_button.text = Text.say("venue.step_out")
+	_step_button.tooltip_text = why
 	_refresh_paperwork()
 
 
@@ -115,9 +117,9 @@ func _refresh_paperwork() -> void:
 	if activity.is_empty():
 		return
 	var why := GameState.activity_refusal(str(activity["activity_id"]))
-	var label := Text.say("paperwork.button", {"hours": int(VenueRules.visit_cost(activity)["hours"])})
 	_paperwork_button.disabled = not why.is_empty()
-	_paperwork_button.text = label if why.is_empty() else "%s · %s" % [label, why]
+	_paperwork_button.text = Text.say("paperwork.button", {"hours": int(VenueRules.visit_cost(activity)["hours"])})
+	_paperwork_button.tooltip_text = why
 
 
 # --- Seats and meals (2026-11-25) -----------------------------------------------------------------------------------------------------

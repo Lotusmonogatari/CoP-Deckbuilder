@@ -306,6 +306,10 @@ func _run() -> void:
 			menu = null
 		"office":
 			GameState.add_item("SH42", 2)
+			if "nohours" in parts:
+				# ":nohours" fills the week so Step out and Catch Up on Paperwork are greyed (2026-12-04).
+				GameState.calendar = {"week": 3, "phase": "work", "hours": 40}
+				office._venues.refresh_button()
 			if "short" in parts:
 				# ":short" hires a few people and empties Funds so the End of Week Payments box carries its red warning.
 				_seed_staff()

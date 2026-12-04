@@ -251,6 +251,24 @@ func test_eat_with_colleagues_asks_for_a_seat_then_a_meal_then_listens_in() -> v
 	assert_true((office.get_node("VenueLinePanel") as Overlay).visible, "Listen in opens the conversation")
 
 
+func test_with_no_hours_left_step_out_and_paperwork_are_greyed_and_keep_their_plain_words() -> void:
+	# Cameron, 2026-12-04: a reason written on the button made it taller and pushed the lower block into the Market button.
+	_fresh_run()
+	var office: Control = (load("res://scenes/office_hours/OfficeScreen.tscn") as PackedScene).instantiate()
+	add_child_autofree(office)
+	await get_tree().process_frame
+	GameState.calendar = {"week": 3, "phase": "work", "hours": 40}
+	office._venues.refresh_button()
+	assert_eq(GameState.work_hours_left(), 0, "the week is full")
+	var step := office.find_child("StepOutButton", true, false) as Button
+	var paperwork := office.find_child("PaperworkButton", true, false) as Button
+	for button: Button in [step, paperwork]:
+		assert_true(button.disabled, "%s is greyed" % button.name)
+	assert_eq(step.text, Text.say("venue.step_out"), "Step out keeps its plain label")
+	assert_eq(paperwork.text, Text.say("paperwork.button", {"hours": 1}), "Paperwork keeps its plain label")
+	assert_false(step.tooltip_text.is_empty(), "the reason is still there as a tooltip")
+
+
 func test_the_paperwork_button_shares_a_row_with_step_out_and_asks_before_it_does() -> void:
 	_fresh_run()
 	var office: Control = (load("res://scenes/office_hours/OfficeScreen.tscn") as PackedScene).instantiate()
