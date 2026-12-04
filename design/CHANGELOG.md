@@ -3011,3 +3011,16 @@ Tests: `test_area_characters.gd` (an opponent with a picture stands in the scene
 ## Step out and Catch Up on Paperwork are only greyed when they cannot be used (2026-12-04, Cameron; branch `ccr-f53f8c6a-hvcfh4`)
 
 A reason such as "No weekend hours left." written on the two buttons made them several lines tall and pushed the lower block of the Office into the Market button. Now each keeps its plain label ("Step out", "Catch Up on Paperwork · 1 h") and is greyed. The reason is kept as the button's tooltip, which a phone does not show, so this is a small step back from "a button the player cannot press shows why" (INFORMATION_STANDARDS 2), made on Cameron's word; the Office screen's own lines (0 hours left, the week is over) still say the week is full. `venue.no_hours_weekend` and the other refusal rows are still used for the tooltip. New test in `test_venue_choices.gd`; `tools/office_screen_shots.gd` gets `office:nohours`.
+
+## The station in two phases: ways to go, then where (2026-12-04, Cameron; branch `ccr-f53f8c6a-hvcfh4`)
+
+A tester's phone showed Sapporo Super Station with its "To the tracks" button pushed off the screen under the tall picture. The station is now one screen with two phases, the same at the Capitol and at the District office.
+
+| Phase | What the player sees |
+|---|---|
+| 1. Ways to go | The Departures card lists Rail pass, Paid train ticket and the protagonist's own Private car or Plane ticket, each with its hours and tickets left; a way with none left is greyed. Under the card's title, "Choose how to go, then where." |
+| 2. Where | Pressing a way opens a **Where to · {way}** card right under it (the pressed button is drawn filled). It lists the areas one can go to: for now the other office's town. Each area has the slider that takes the trip: the train for the rail pass and the paid ticket (as before), a **car** for the private car, a **plane** for the plane ticket. Drag it past the commit point, or tap it for the confirm sheet. The hours left after the trip are shown under it, and a refused trip greys the slider with the reason on it. Pressing the open way again closes it. |
+
+The screen scrolls when it is long, so more areas can be added later. The old tracks screen is no longer reached; it is listed in `CLEANUP_CANDIDATES.md` with the 50 overheard lines written for it, which can no longer be heard (a decision for Cameron).
+
+Code: `TravelStrip.vehicle` (train, car or plane, drawn in code in the style's accent colour), `StationViews` (`departures_card`, `areas_card`, `mode_button`, `train_strip(hooks, mode)`), `VenuesController._open_station_mode`. New Text rows `station.choose` and `station.where_title`; the How to Play "Taking the train" entry is reworded. Tests: `tests/test_station_two_phases.gd`, `travel_test` (reworked), the text sweep case `B27f3_station_areas_open`; `tools/office_screen_shots.gd` gets `popup:station` (set `STATION_OPEN=train|car|plane`).

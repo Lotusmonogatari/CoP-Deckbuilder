@@ -529,7 +529,21 @@ func _on_result_closed() -> void:
 func _hooks() -> Dictionary:
 	var hooks := _trip_hooks.duplicate()
 	hooks["refresh"] = _redraw_station
+	hooks["open"] = _open_station_mode
 	return hooks
+
+
+## The way of going whose areas are open on the station screen ("" for none).
+var _station_mode := ""
+
+
+## Pressing a way of going opens its areas under it; pressing it again closes them. The rail pass and a paid ticket also become the way the
+## Office pulls the train with.
+func _open_station_mode(mode: String) -> void:
+	_station_mode = "" if _station_mode == mode else mode
+	if _station_mode == Travel.PASS or _station_mode == Travel.TICKET:
+		(_trip_hooks["set_mode"] as Callable).call(_station_mode)
+	_redraw_station()
 
 
 ## The station screen drawn last, so a pick of the rail pass or a paid ticket draws it again.
@@ -560,6 +574,7 @@ func _go_to(venue_id: String, screen: String) -> void:
 
 func _enter_place(venue_id: String, screen: String) -> void:
 	_continue_to = {}
+	_station_mode = ""   # a station is entered with its ways of going closed
 	if screen == "tracks":
 		_show_tracks(venue_id)
 	else:
@@ -582,30 +597,9 @@ func _show_station(venue: Dictionary, activity: Dictionary) -> void:
 	_station_on_tracks = false
 	var look := OfficeFrameStyles.look()
 	var hooks := _hooks()
-	var at_district := str(venue.get("zone", "")) == VenueRules.ZONE_DISTRICT
-	var rows: Array[Control] = [_picture(str(venue.get("background", "")), 460), UiKit.line(str(venue.get("blurb", "")))]
-	var card := StationViews.departures_card(look, str(activity.get("name", "")), hooks)
-	if at_district:
-		# A District station is one screen: the strip sits in the card under the ways of going.
-		(card.get_node("Column") as VBoxContainer).add_child(StationViews.train_strip(hooks))
-		rows.append(card)
-	else:
-		rows.append(card)
-		var by: String = (hooks["mode"] as Callable).call()
-		var why := GameState.travel_refusal(by)
-		var tracks := Button.new()
-		tracks.name = "ToTracksButton"
-		tracks.custom_minimum_size = Vector2(0, OfficeFrameStyles.touch_height())
-		tracks.text = why if not why.is_empty() else Text.say("station.to_tracks")
-		tracks.disabled = not why.is_empty()
-		OfficeFrameStyles.dress_card_button(tracks, look, why.is_empty())
-		if why.is_empty():
-			tracks.pressed.connect(_go_to.bind(venue_id, "tracks"))
-		rows.append(tracks)
-		var hint := UiKit.line(Text.say("station.concourse_hint"), "SmallLabel")
-		hint.name = "ConcourseHint"
-		hint.custom_minimum_size.x = 0.0
-		rows.append(hint)
+	# Two phases on one screen (2026-12-04, Cameron): the ways to go, and under the one pressed its areas with the slider that takes the trip.
+	var rows: Array[Control] = [_picture(str(venue.get("background", "")), 460), UiKit.line(str(venue.get("blurb", ""))),
+		StationViews.departures_card(look, str(activity.get("name", "")), hooks, _station_mode)]
 	var frame := OfficeScreenFrame.new()
 	frame.setup({"title": str(venue.get("name", venue_id)), "subtitle": str(venue.get("name_jp", "")), "chips": _chips(), "rows": rows})
 	_venue_panel.open_frame(frame, Text.say("venue.screen_back"))

@@ -446,6 +446,16 @@ func _popup(office: Node, kind: String) -> Overlay:
 				"text": "My district grows the rice in this bowl. Nobody in this room has thanked a farmer today.",
 				"hint": {}, "unlocked": "", "last": false, "where": "cafeteria"})
 			return office.get_node("VenueLinePanel")
+		"station":
+			# popup:station: the Capitol's Sapporo Super Station concourse (2026-12-04)
+			GameState.office_location = Offices.CAPITOL
+			office._venues.show_venue("VN06")
+			if OS.get_environment("STATION_OPEN") != "":
+				var ticket := GameState.travel_item_id(OS.get_environment("STATION_OPEN"))
+				if not ticket.is_empty():
+					GameState.inventory[ticket] = 2
+				office._venues._open_station_mode(OS.get_environment("STATION_OPEN"))
+			return office._venues._venue_panel
 		"assigntask":
 			# popup:assigntask: a task icon's popup with the row of staff pictures to give it to (2026-12-03)
 			GameState.staff_recruitment_tier = 2

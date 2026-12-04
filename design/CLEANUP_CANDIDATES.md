@@ -310,3 +310,7 @@ Struck from the Week's End and new-week screens at Cameron's word; the rows are 
 ## Text rows nothing shows any more, part 2 (2026-12-03)
 
 Dropped from the venue line pop-up at Cameron's word; the rows are kept until he says to delete them: `venue.line_counter` ("Line {count} of {limit} today") and `venue.gossip_only` ("Gossip only. Nothing changes."). The 8-lines-a-day limit itself is unchanged; only the count is no longer shown.
+
+## The station's tracks screen (2026-12-04)
+
+The Sapporo Super Station is now one two-phase screen, so nothing opens the tracks screen any more. Kept until Cameron says to delete them: `VenuesController._show_tracks` (and `_tracks_panel`, `_station_on_tracks`), `VenueRules.tracks_background` (with its test), the picture `AREA_SUPER_STATION_TRACKS` if one exists, the Text rows `station.to_tracks`, `station.tracks_title`, `station.tracks_title_jp`, `station.tracks_blurb`, `station.back_concourse`, `station.concourse_hint`, and **the 50 overheard lines written for the tracks** (venue `VN06/tracks`), which can no longer be heard because nothing is gone to with the `tracks` screen. Cameron may want those lines moved to the concourse or heard when a train is chosen.

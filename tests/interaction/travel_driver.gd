@@ -77,23 +77,24 @@ func _left() -> int:
 	return WeekCalendar.hours_left(GameState.calendar, GameState.calendar_config())
 
 
-## The train strip where the player stands: the Capitol's is on the tracks (reached from the concourse), the District office's is on
-## its station screen. Null when the concourse's To the tracks button is greyed (the trip is refused).
-func _strip_here() -> TravelStrip:
+## The slider for `mode` where the player stands (2026-12-04: the station is one screen with two phases): the Capitol's Sapporo Super Station
+## or the District office's own station is opened, the way of going is pressed so its areas open, and its slider is returned. A slider
+## that is greyed (the trip is refused) is still returned, with the reason on it.
+func _strip_here(mode: String = Travel.PASS) -> TravelStrip:
 	var office := _screen()
 	office.get("_venues").call("close_all")
-	if GameState.office_location == Offices.CAPITOL:
-		office.get("_venues").call("show_venue", "VN06")
-		await get_tree().create_timer(0.4).timeout
-		var tracks := office.get_node("VenuePanel").find_child("ToTracksButton", true, false) as Button
-		if tracks == null or tracks.disabled:
-			return null
-		tracks.pressed.emit()
-		await get_tree().create_timer(0.4).timeout
-		return office.get_node("StationTracksPanel").find_child("TravelButton", true, false) as TravelStrip
-	office.get("_venues").call("show_venue", "VN07")
+	office.get("_venues").call("show_venue", "VN06" if GameState.office_location == Offices.CAPITOL else "VN07")
 	await get_tree().create_timer(0.4).timeout
-	return office.get_node("VenuePanel").find_child("TravelButton", true, false) as TravelStrip
+	var panel := office.get_node("VenuePanel")
+	var strip := panel.find_child("TravelButton", true, false) as TravelStrip
+	if strip == null or strip.vehicle != mode:
+		var choice := panel.find_child("TravelMode_" + mode, true, false) as Button
+		if choice == null or choice.disabled:
+			return null
+		choice.pressed.emit()
+		await get_tree().create_timer(0.4).timeout
+		strip = panel.find_child("TravelButton", true, false) as TravelStrip
+	return strip
 
 
 func _trip(style: String) -> void:
@@ -103,7 +104,7 @@ func _trip(style: String) -> void:
 	_expect(office.find_child("TravelButton", true, false) == null, where + "the Office has no train strip")
 	_expect(office.find_child("TravelModes", true, false) == null, where + "and no row of travel modes")
 	var button := await _strip_here()
-	_expect(button != null, where + "the tracks have the train strip")
+	_expect(button != null, where + "the rail pass's areas have the train slider")
 	if button == null:
 		return
 	_expect(button.text == "To Noheji · 7 h · Rail pass" and not button.disabled, where + "the strip says where, how long and how (%s)" % button.text)
@@ -173,8 +174,7 @@ func _trip(style: String) -> void:
 	levels.close()
 	await get_tree().process_frame
 
-	# A trip that cannot be taken says why (Information Standard 2): the District station's strip is greyed with the reason, and so is
-	# the Capitol concourse's To the tracks button.
+	# A trip that cannot be taken says why (Information Standard 2): the slider is greyed with the reason, at either station.
 	GameState.calendar = {"week": 0, "phase": WeekCalendar.WORK, "hours": 36}
 	button = await _strip_here()
 	_expect(button != null and button.disabled and button.text == "The trip takes 7 h and the week has less left.", where + "too few hours: greyed, with the reason (%s)" % [button.text if button != null else "none"])
@@ -183,9 +183,8 @@ func _trip(style: String) -> void:
 	_expect(button != null and button.disabled and button.text == Text.say("travel.refuse_weekend"), where + "at the weekend: greyed, with the reason (%s)" % [button.text if button != null else "none"])
 	GameState.office_location = Offices.CAPITOL
 	GameState.calendar = {"week": 0, "phase": WeekCalendar.WORK, "hours": 36}
-	_expect(await _strip_here() == null, where + "at the Capitol the concourse's To the tracks button is greyed when the trip is refused")
-	var why := office.get_node("VenuePanel").find_child("ToTracksButton", true, false) as Button
-	_expect(why != null and why.disabled and why.text == "The trip takes 7 h and the week has less left.", where + "and says why (%s)" % [why.text if why != null else "none"])
+	var why := await _strip_here()
+	_expect(why != null and why.disabled and why.text == "The trip takes 7 h and the week has less left.", where + "at the Capitol the slider is greyed too, and says why (%s)" % [why.text if why != null else "none"])
 	GameState.calendar = WeekCalendar.fresh()
 
 	# The drag takes the trip (the far side of the track), and back again.
@@ -267,7 +266,7 @@ func _tickets(style: String) -> void:
 	var standing := int(GameState.booster_standing.get("BO14", 0))
 	(office.get_node("VenuePanel").find_child("TravelMode_ticket", true, false) as Button).pressed.emit()
 	await get_tree().create_timer(0.4).timeout
-	var strip := await _strip_here()
+	var strip := await _strip_here(Travel.TICKET)
 	_expect(strip != null and strip.text == "To Noheji · 7 h · Paid train ticket", where + "the strip is set to the ticket (%s)" % [strip.text if strip != null else "none"])
 	await _drag(strip, 0.9)
 	_expect(GameState.office_location == Offices.DISTRICT and GameState.item_count("SH42") == 0, where + "the ticket was handed over")
@@ -278,7 +277,10 @@ func _tickets(style: String) -> void:
 	await get_tree().create_timer(0.4).timeout
 	var plane := office.get_node("VenuePanel").find_child("TravelMode_plane", true, false) as Button
 	_expect(plane != null and plane.text == "Plane ticket · 2 h · 2 left", where + "the plane button says its hours and tickets (%s)" % [plane.text if plane != null else "none"])
-	plane.pressed.emit()
+	# The plane's areas open under its button, with the slider drawn as a plane; a tap on it opens the confirm.
+	var plane_strip := await _strip_here(Travel.PLANE)
+	_expect(plane_strip != null and plane_strip.vehicle == Travel.PLANE, where + "the plane's slider carries a plane")
+	plane_strip.tapped.emit()
 	await get_tree().create_timer(0.3).timeout
 	var panel := office.get_node("TravelPanel") as Overlay
 	_expect(_texts(panel).has("Go to the Capitol: 2 h by plane ticket. Uses one plane ticket."), where + "the plane's confirm (%s)" % [_texts(panel)])

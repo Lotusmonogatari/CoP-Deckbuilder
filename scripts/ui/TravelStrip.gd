@@ -7,6 +7,7 @@ extends Control
 ##
 ## The train is drawn here, in code, and is the main icon for now (Cameron, 2026-11-20: he likes it, so no TRAIN_STRIP
 ## picture is needed). `text` and `disabled` behave like a Button's, so a greyed strip says why it cannot be used.
+## The station's private car and plane use the same slider with their own vehicle (2026-12-04, Cameron): set `vehicle`.
 
 signal tapped
 signal committed
@@ -15,6 +16,9 @@ const HEIGHT := 120.0
 const TRAIN_W := 220.0
 const TRAIN_H := 84.0
 const NOSE := 28.0
+const CAR_W := 170.0
+const PLANE_W := 190.0
+const PLANE_NOSE := 34.0
 const MARGIN := 18.0
 const TAP_SLOP := 14.0
 const SPRING_TIME := 0.25
@@ -29,6 +33,12 @@ var disabled: bool = false:
 	set(value):
 		disabled = value
 		modulate.a = 0.6 if value else 1.0
+## What is pulled along the track: Travel.PASS or Travel.TICKET draw the train, Travel.CAR a car, Travel.PLANE a plane.
+var vehicle: String = Travel.PASS:
+	set(value):
+		vehicle = value
+		_layout_label()
+		queue_redraw()
 ## +1: the train sits at the left and is pulled to the right (Capitol to District); -1 the reverse.
 var direction: int = 1:
 	set(value):
@@ -66,7 +76,7 @@ func _layout_label() -> void:
 	if _label == null:
 		return
 	_label.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	var train_side := TRAIN_W + NOSE + MARGIN
+	var train_side := _body_width() + _nose() + MARGIN
 	if direction > 0:
 		_label.offset_left = train_side
 		_label.offset_right = -MARGIN
@@ -77,7 +87,27 @@ func _layout_label() -> void:
 
 ## The length the train can travel.
 func track_length() -> float:
-	return maxf(0.0, size.x - 2.0 * MARGIN - TRAIN_W - NOSE)
+	return maxf(0.0, size.x - 2.0 * MARGIN - _body_width() - _nose())
+
+
+## The width of the thing pulled along the track, not counting its pointed nose.
+func _body_width() -> float:
+	match vehicle:
+		Travel.CAR:
+			return CAR_W
+		Travel.PLANE:
+			return PLANE_W
+	return TRAIN_W
+
+
+## How far a pointed nose reaches beyond the body (the car has none).
+func _nose() -> float:
+	match vehicle:
+		Travel.CAR:
+			return 0.0
+		Travel.PLANE:
+			return PLANE_NOSE
+	return NOSE
 
 
 ## How far along the track the train is now (0 to 1).
@@ -96,10 +126,16 @@ func _draw() -> void:
 	track.border_color = ink
 	track.set_corner_radius_all(14)
 	draw_style_box(track, Rect2(Vector2.ZERO, size))
-	# The train: a body, three windows and a nose that points the way it travels.
 	var along := _progress * track_length()
-	var x := MARGIN + along if direction > 0 else size.x - MARGIN - TRAIN_W - along
+	var x := MARGIN + along if direction > 0 else size.x - MARGIN - _body_width() - along
 	var y := (size.y - TRAIN_H) * 0.5
+	if vehicle == Travel.CAR:
+		_draw_car(x, y, accent, on_accent)
+		return
+	if vehicle == Travel.PLANE:
+		_draw_plane(x, y, accent, on_accent)
+		return
+	# The train: a body, three windows and a nose that points the way it travels.
 	var body := StyleBoxFlat.new()
 	body.bg_color = accent
 	body.set_corner_radius_all(10)
@@ -114,6 +150,39 @@ func _draw() -> void:
 	else:
 		nose = PackedVector2Array([Vector2(x, y + 10.0), Vector2(x - NOSE, y + TRAIN_H * 0.5), Vector2(x, y + TRAIN_H - 10.0)])
 	draw_colored_polygon(nose, accent)
+
+
+## A point `along` the vehicle (0 at its tail, `_body_width()` at its front) and `up` from the top of its box, mirrored when it travels left.
+func _at(x: float, y: float, along: float, up: float) -> Vector2:
+	return Vector2(x + along if direction > 0 else x + _body_width() - along, y + up)
+
+
+## A private car: a low body, a cabin with two windows and two wheels, the front toward the way it travels.
+func _draw_car(x: float, y: float, accent: Color, on_accent: Color) -> void:
+	var ink := UiStyle.colour("brief_ink", Color(0.1, 0.1, 0.1))
+	var body := PackedVector2Array([_at(x, y, 0.0, 40.0), _at(x, y, CAR_W, 40.0), _at(x, y, CAR_W, 66.0), _at(x, y, 0.0, 66.0)])
+	draw_colored_polygon(body, accent)
+	var cabin := PackedVector2Array([_at(x, y, 34.0, 40.0), _at(x, y, 56.0, 14.0), _at(x, y, CAR_W - 62.0, 14.0), _at(x, y, CAR_W - 28.0, 40.0)])
+	draw_colored_polygon(cabin, accent)
+	var shade := Color(on_accent.r, on_accent.g, on_accent.b, 0.32)
+	draw_colored_polygon(PackedVector2Array([_at(x, y, 44.0, 38.0), _at(x, y, 60.0, 20.0), _at(x, y, 84.0, 20.0), _at(x, y, 84.0, 38.0)]), shade)
+	draw_colored_polygon(PackedVector2Array([_at(x, y, 92.0, 38.0), _at(x, y, 92.0, 20.0), _at(x, y, CAR_W - 66.0, 20.0), _at(x, y, CAR_W - 46.0, 38.0)]), shade)
+	for wheel: float in [38.0, CAR_W - 38.0]:
+		draw_circle(_at(x, y, wheel, 68.0), 14.0, ink)
+		draw_circle(_at(x, y, wheel, 68.0), 6.0, accent)
+
+
+## A plane seen from the side: a long body with a pointed nose, a wing under the middle and a tail fin.
+func _draw_plane(x: float, y: float, accent: Color, on_accent: Color) -> void:
+	var body := PackedVector2Array([_at(x, y, 0.0, 30.0), _at(x, y, PLANE_W - 40.0, 26.0), _at(x, y, PLANE_W + PLANE_NOSE, 42.0),
+		_at(x, y, PLANE_W - 40.0, 58.0), _at(x, y, 0.0, 54.0)])
+	draw_colored_polygon(body, accent)
+	draw_colored_polygon(PackedVector2Array([_at(x, y, 0.0, 30.0), _at(x, y, 14.0, 4.0), _at(x, y, 40.0, 4.0), _at(x, y, 40.0, 30.0)]), accent)
+	draw_colored_polygon(PackedVector2Array([_at(x, y, 66.0, 50.0), _at(x, y, 112.0, 50.0), _at(x, y, 82.0, 82.0), _at(x, y, 54.0, 82.0)]), accent)
+	var shade := Color(on_accent.r, on_accent.g, on_accent.b, 0.32)
+	for i in 5:
+		draw_circle(_at(x, y, 62.0 + float(i) * 22.0, 38.0), 6.0, shade)
+	draw_line(_at(x, y, 0.0, 54.0), _at(x, y, PLANE_W - 40.0, 58.0), Color(on_accent.r, on_accent.g, on_accent.b, 0.5), 4.0)
 
 
 func _gui_input(event: InputEvent) -> void:

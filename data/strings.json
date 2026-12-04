@@ -13816,5 +13816,19 @@
     "english": "1 use left",
     "placeholders": null,
     "notes": "Cameron 2026-12-02 (Office box places): Claude's draft for Cameron to reword."
+  },
+  {
+    "key": "station.choose",
+    "where": "Station concourse: the line over the ways to go",
+    "english": "Choose how to go, then where.",
+    "placeholders": null,
+    "notes": "Station two phases (2026-12-04): Claude's draft for Cameron to reword."
+  },
+  {
+    "key": "station.where_title",
+    "where": "Station concourse: the title over the areas one can go to by the chosen way",
+    "english": "Where to · {mode}",
+    "placeholders": "mode",
+    "notes": "Station two phases (2026-12-04): Claude's draft for Cameron to reword."
   }
 ]

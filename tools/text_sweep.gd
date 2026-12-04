@@ -281,9 +281,10 @@ func _sweep_shape(size: Vector2i) -> void:
 		["B27e_venue_map", func() -> void: office._venues.show_map()],
 		["B27f_venue_screen", func() -> void: office._venues.show_venue("VN01")],
 		["B27f2_station_concourse", func() -> void: office._venues.show_venue("VN06")],
-		["B27f3_station_tracks", func() -> void:
+		["B27f3_station_areas_open", func() -> void:
+			# The station with a way of going opened: its areas and the slider show under it (2026-12-04)
 			office._venues.show_venue("VN06")
-			office._venues._show_tracks("VN06")],
+			office._venues._open_station_mode(Travel.PASS)],
 		["B27f4_shrine", func() -> void:
 			GameState.office_location = Offices.DISTRICT
 			office._venues.show_venue("VN08")],

@@ -427,3 +427,4 @@ The September and October 2026 work is summarized at the top of `design/CHANGELO
 - Staff pictures show their name and role in Woodblock (2026-12-03, Cameron; branch `ccr-f53f8c6a-hvcfh4`)
 - Overheard lines: the speaker stands in the room with a name plate, in all three styles; the line counter and gossip note are gone (2026-12-03, Cameron; branch `ccr-f53f8c6a-hvcfh4`)
 - Step out and Catch Up on Paperwork are only greyed when they cannot be used, with no reason written on them (2026-12-04, Cameron; branch `ccr-f53f8c6a-hvcfh4`)
+- The station in two phases: ways to go, then where, with a train, car or plane slider (2026-12-04, Cameron; branch `ccr-f53f8c6a-hvcfh4`)
