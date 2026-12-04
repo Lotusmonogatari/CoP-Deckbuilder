@@ -3037,3 +3037,16 @@ Holding two fingers on the screen in the Office for two seconds now changes to t
 | Tests | `test_look_hold.gd`; the click test `look_hold_test` presses and holds real touches through all three looks |
 
 Also: `requests_test` is added to the known-flake list in `CLAUDE.md` (it failed about one run in three on `main` too).
+
+## Flaky click tests fixed (2026-12-04, Cameron: "work on flakes"; branch `ccr-f53f8c6a-hvcfh4`)
+
+The click tests that failed now and then in the full gate were the tests' own timing, not the game: a pop-up fits its contents over a few frames after it opens or redraws, and the test pressed a button before it stopped moving. Under load the click landed on the neighbour (in `requests_test` the Decline click pressed Accept and started the wrong level). No game code changed.
+
+| Test | What was wrong | Fix |
+|---|---|---|
+| `requests_test` | Decline pressed Accept after Amend redrew the panel (failed about half the runs) | Wait for each pop-up to settle before pressing |
+| `scene_activation_test` | Continue was pressed while the result card was still fitting (failed 4 of 8 runs at once) | Settle waits after each pop-up |
+| `venue_test` | The ninth Keep listening press and the tipped level's button were pressed too early | The ninth press is polled and retried; settle waits |
+| `hand_input_test` | A card still settling in the hand was aimed at; the play was awaited a fixed 0.4 s | Wait for the hand to settle; poll up to 2 s for the play |
+
+Each was run 16 to 24 times, eight at once, with no failure. `aspect_matrix_test` is a different case (a real Large-text layout bug) and is still listed as a flake.

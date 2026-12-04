@@ -28,13 +28,16 @@ func _run() -> void:
 	var office := get_tree().current_scene
 	var panel := office.get_node("EventPanel") as Overlay
 	_expect(panel.visible, "the address opens by itself")
+	await get_tree().create_timer(0.5).timeout   # the pop-up fits its contents over a few frames; a click aimed too early lands on a moving button
 	await _click(panel.find_child("EventChoice_A", true, false))
+	await get_tree().create_timer(0.5).timeout
 	_expect(_texts(panel).contains("Next:"), "the result says a vote is ready")
 	_expect(GameState.pending_activations.size() == 1, "the vote waits")
 	await _click(panel.find_child("EventContinueButton", true, false))
 	await get_tree().create_timer(0.4).timeout
 	var briefing := office.get_node("%BriefingPanel") as Overlay
 	_expect(briefing.visible, "Continue opens the vote's briefing")
+	await get_tree().create_timer(0.5).timeout
 	await _click(briefing.find_child("Back", true, false))
 	await get_tree().create_timer(0.3).timeout
 	_expect(GameState.pending_activations.size() == 1, "Back leaves it waiting")
@@ -44,6 +47,7 @@ func _run() -> void:
 	office = get_tree().current_scene
 	briefing = office.get_node("%BriefingPanel") as Overlay
 	_expect(briefing.visible, "the next Office open offers it again")
+	await get_tree().create_timer(0.5).timeout
 	await _click(briefing.find_child("Confirm", true, false))
 	await get_tree().create_timer(0.8).timeout
 	_expect(GameState.is_in_level(), "Go in begins it")

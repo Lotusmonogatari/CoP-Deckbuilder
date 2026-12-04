@@ -43,6 +43,7 @@ func _run() -> void:
 
 	# 3. The panel shows the bill and the three answers.
 	await _click(button)
+	await _settle()
 	var request := get_tree().current_scene.find_child("RequestPanel", true, false) as Overlay
 	if request == null or not request.visible:
 		_failures.append("the Request panel did not open")
@@ -61,6 +62,7 @@ func _run() -> void:
 
 	# 4. Amend previews a swap with a way back.
 	await _click(amend)
+	await _settle()
 	if get_tree().current_scene.find_child("RequestAmendUndoButton", true, false) == null:
 		_failures.append("amending did not offer a way back")
 	else:
@@ -86,6 +88,7 @@ func _run() -> void:
 	await _open_levels()
 	var second := get_tree().current_scene.find_child("Request_PB071", true, false) as Button
 	await _click(second)
+	await _settle()
 	accept = get_tree().current_scene.find_child("RequestAcceptButton", true, false) as Button
 	await _click(accept)
 	await get_tree().create_timer(0.6).timeout
@@ -117,6 +120,12 @@ func _open_office() -> void:
 	get_tree().change_scene_to_file(OFFICE_SCENE)
 	await get_tree().process_frame
 	await get_tree().create_timer(0.6).timeout
+
+
+## A pop-up fits its contents over a few frames after it opens or redraws, so its buttons can still move; a click aimed too early lands on the
+## neighbour (Decline on Accept: the flake of 2026-12-04). Wait for it to stop, then look the buttons up again.
+func _settle() -> void:
+	await get_tree().create_timer(0.5).timeout
 
 
 func _open_levels() -> void:
