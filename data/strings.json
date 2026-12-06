@@ -13753,5 +13753,12 @@
     "english": "Change the look from the Office.",
     "placeholders": null,
     "notes": "Look-changing hold (2026-12-04): Claude's draft for Cameron to reword."
+  },
+  {
+    "key": "codex.category_minister_profile",
+    "where": "Codex: the Minister profiles heading",
+    "english": "Minister profiles",
+    "placeholders": null,
+    "notes": "Minister profiles (2026-12-06): Claude's draft for Cameron to reword."
   }
 ]

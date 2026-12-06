@@ -5,6 +5,9 @@ extends GutTest
 ## NAMED below; anything else that needs a pronoun should say "they" or the person's role.
 
 const NAMED := ["EV74", "EV81", "EV114", "EV115"]
+## Venue lines Cameron wrote with a gendered word on purpose (2026-12-06: "Anything I edit can be allowed; the gates are for Claude's edits"). Add a
+## line here when Cameron's own wording trips this check; Claude's own lines still follow the rule.
+const CAMERON_ALLOWED_LINES := ["VL044"]
 const FORBIDDEN := "\\b(he|she|his|him|himself|herself|her|hers|man|men|woman|women|boy|girl|gentleman|lady|madam|wife|husband|grandson|granddaughter|grandmother|grandfather)\\b"
 
 
@@ -29,6 +32,8 @@ func test_event_text_about_unnamed_people_has_no_gendered_words() -> void:
 		if not speaker.is_empty() and speaker != "area":
 			continue   # a line spoken by a named person is tied to that character
 		var line_text := str(row.get("text", ""))
+		if CAMERON_ALLOWED_LINES.has(str(row.get("line_id", ""))):
+			continue
 		if line_text.contains("women-only"):
 			continue   # a train car's rule (the women-only car), not a person
 		if rx.search(line_text) != null:

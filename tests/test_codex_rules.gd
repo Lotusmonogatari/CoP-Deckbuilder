@@ -18,6 +18,13 @@ func test_a_placeholder_row_is_hidden_from_players() -> void:
 	assert_eq(Codex.in_category(_docs, "history").size(), 1, "the draft is not in its category")
 
 
+func test_a_row_with_no_body_and_no_unlock_is_an_unfinished_profile_and_hidden() -> void:
+	var profile := {"doc_id": "LD06", "category": "minister_profile", "order": 1, "title": "A Minister", "body": null, "unlock": null, "note": null}
+	assert_true(Codex.is_draft(profile))
+	assert_false(Codex.is_draft({"doc_id": "LD07", "category": "minister_profile", "order": 1, "title": "B", "body": "Text.", "unlock": "start", "note": null}))
+	assert_eq(Codex.visible(_docs + [profile]).size(), 4, "it is not shown")
+
+
 func test_categories_come_in_order_and_an_empty_one_is_left_out() -> void:
 	assert_eq(Codex.categories(_docs, true), ["room_file", "party_platform", "ne3", "history"] as Array[String])
 	assert_eq(Codex.categories(_docs, false), ["party_platform", "ne3", "history"] as Array[String], "no Room files: no Room files heading")

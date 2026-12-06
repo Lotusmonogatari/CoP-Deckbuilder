@@ -3082,3 +3082,11 @@ Going to the tracks counts as a move there, so the 50 tracks overheard lines can
 | Audio notes | The brief said there were no sound files; the background music has been in since 12-01. The brief now says only effects, button sounds and voices are still silent. |
 
 **Later the same day (Cameron):** the van picture shows on the Campaign Van card in every look, not only the Samurai and Gladiator skins; the drawn SVG vans were deleted.
+
+## Cameron's new workbook and opponent pictures; Minister profiles in the Library (2026-12-06, Cameron; branch `ccr-f53f8c6a-hvcfh4`)
+
+| What | Detail |
+|---|---|
+| New workbook | Your upload was built on the merged one, so the cleanup edits survived. 42 venue lines were reworded; the data was re-exported. |
+| Opponent pictures | OP60 (Migimura Okamuradonzai), OP65 (Nonaka Tomiko) and OP111 (Reiko Habutae, neutral only) are in `assets/characters/opponents/`; pictures are found by ID, so nothing needed wiring. |
+| Minister profiles | Ten new Library Documents rows (LD04 to LD13) use a new category, `minister_profile`. The Library has a heading for it (Text row `codex.category_minister_profile`, a draft). A row with neither a Body nor an Unlock stays hidden (the export warns instead of failing) until you fill both in. No change to how documents are unlocked. |
