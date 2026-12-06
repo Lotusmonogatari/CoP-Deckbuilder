@@ -3050,3 +3050,13 @@ The click tests that failed now and then in the full gate were the tests' own ti
 | `hand_input_test` | A card still settling in the hand was aimed at; the play was awaited a fixed 0.4 s | Wait for the hand to settle; poll up to 2 s for the play |
 
 Each was run 16 to 24 times, eight at once, with no failure. `aspect_matrix_test` is a different case (a real Large-text layout bug) and is still listed as a flake.
+
+## Cleanup pass: the old tracks screen and 20 dropped Text rows (2026-12-06, Cameron; branch `ccr-f53f8c6a-hvcfh4`)
+
+At Cameron's word ("Work on clean up candidates"), three groups were removed. Nothing the player sees changes.
+
+| What | Detail |
+|---|---|
+| Text rows | 20 rows nothing asks for were deleted from the Text tab (the Week's End and new-week lines struck on 12-03, the venue line counter and gossip note, three Campaign Office rows, the station's tracks and concourse lines, and a few others). The list is in `design/CLEANUP_CANDIDATES.md`. |
+| Tracks screen | The station has been one two-phase screen since 12-04, so the code for the second "tracks" screen, its pop-up, its picture lookup and that lookup's test were removed. |
+| Left alone | Rows and code still in use (a test or a screen asks for them), the old-save migration (`LEGACY_MANUAL_PATH`) and the 50 overheard tracks lines: each is listed in `CLEANUP_CANDIDATES.md` with the reason. |

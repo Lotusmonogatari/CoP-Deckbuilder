@@ -137,11 +137,5 @@ static func fill_protagonist(text: String, protagonist_id: String) -> String:
 	return text if protagonist_id.strip_edges().is_empty() else text.replace("{PC_ID}", protagonist_id.strip_edges())
 
 
-## The second screen inside a station (the tracks): the venue's picture with `_TRACKS` on the end, when that picture exists.
-static func tracks_background(base_id: String, exists: Callable) -> String:
-	var tracks := "%s_TRACKS" % base_id
-	return tracks if not base_id.is_empty() and bool(exists.call(tracks)) else ""
-
-
 static func _whole(raw: Variant) -> int:
 	return 0 if raw == null else int(raw)

@@ -83,8 +83,8 @@ func _venue(office: Node, which: String) -> Overlay:
 				return office.get_node("VenueResultPanel")
 			office._venues.show_venue({"shrine": "VN08", "shotengai": "VN09", "library": "VN02", "coachvenue": "VN04"}[which])
 			return office.get_node("VenuePanel")
-		"station", "tracks", "districtmap", "districtstation":
-			# Travel at the stations (2026-11-24): the Capitol's concourse and tracks, the District office's map and station.
+		"station", "districtmap", "districtstation":
+			# Travel at the stations (2026-11-24): the Capitol's station, the District office's map and station.
 			GameState.add_item("SH42", 2)
 			GameState.add_item("SH44", 2)
 			if which.begins_with("district"):
@@ -93,10 +93,6 @@ func _venue(office: Node, which: String) -> Overlay:
 			if which == "districtmap":
 				office._venues.show_map()
 				return office.get_node("VenueMapPanel")
-			if which == "tracks":
-				office._venues.show_venue("VN06")
-				office._venues._show_tracks("VN06")
-				return office.get_node("StationTracksPanel")
 			office._venues.show_venue("VN07" if which == "districtstation" else "VN06")
 			return office.get_node("VenuePanel")
 		"scene_cb", "scene_ca", "scene_di", "scene_coach", "scene_opponent":
@@ -346,7 +342,7 @@ func _run() -> void:
 				office._show_standing_factors(first["booster"])
 				menu = office.get_node("StandingFactorsPanel")
 		"venue":
-			# venue:map | cafeteria | gardens | station | tracks | districtmap | districtstation | gossip | tip | overheard | dry | tips | levels | briefing | coach (P16, 2026-11-23)
+			# venue:map | cafeteria | gardens | station | districtmap | districtstation | gossip | tip | overheard | dry | tips | levels | briefing | coach (P16, 2026-11-23)
 			menu = await _venue(office, parts[1] if parts.size() > 1 else "map")
 		"popup":
 			# The group-1 pop-ups (P14): popup:decision | scenario | moved | week | promises | broken | alert | resume | forced | hosted | result

@@ -1,7 +1,7 @@
 class_name TravelDriver
 extends Node
 ## Two offices, slice 1 (2026-11-20), moved to the stations on 2026-11-24: the Office as a player uses it. The train strip is on the
-## station screens now (the Capitol's Sapporo Super Station: concourse, then tracks; the District office's own station). The strip
+## station screens now (the Capitol's Sapporo Super Station and the District office's own station: a way to go, then where). The strip
 ## states where it goes, how long and by what before it is pressed; the popup states the cost again; a trip spends the hours,
 ## changes the office picture and the level list (a level is listed only at its own office); a trip that cannot be taken says why.
 
@@ -155,7 +155,7 @@ func _trip(style: String) -> void:
 	go.pressed.emit()
 	await get_tree().create_timer(0.5).timeout
 	_expect(GameState.office_location == Offices.DISTRICT, where + "the player is at the District office")
-	_expect(not office.get_node("VenuePanel").visible and not office.get_node("StationTracksPanel").visible, where + "the station screens closed behind the trip")
+	_expect(not office.get_node("VenuePanel").visible, where + "the station screen closed behind the trip")
 	_expect(_left() == 33, where + "seven hours were spent (%d left)" % _left())
 	button = await _strip_here()
 	_expect(button != null and button.text == "To the Capitol · 7 h · Rail pass", where + "the District station's strip now goes back (%s)" % [button.text if button != null else "none"])
