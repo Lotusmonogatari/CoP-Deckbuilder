@@ -14,9 +14,14 @@ const PASSED := "passed"
 const FAILED := "failed"
 
 
+## A row whose Note begins "DRAFT" is a placeholder; so is one with neither a Body nor an Unlock yet (an unfinished profile, 2026-12-06): it
+## stays hidden until both are filled in.
 static func is_draft(doc: Dictionary) -> bool:
 	var note: Variant = doc.get("note")
-	return note != null and str(note).strip_edges().to_upper().begins_with("DRAFT")
+	if note != null and str(note).strip_edges().to_upper().begins_with("DRAFT"):
+		return true
+	return str(doc.get("body", "") if doc.get("body") != null else "").strip_edges().is_empty() \
+			and str(doc.get("unlock", "") if doc.get("unlock") != null else "").strip_edges().is_empty()
 
 
 ## The documents players can see: every row that is not a placeholder, in the tab's order.

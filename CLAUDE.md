@@ -432,3 +432,4 @@ The September and October 2026 work is summarized at the top of `design/CHANGELO
 - Cleanup pass: the old tracks screen and 20 dropped Text rows (2026-12-06, Cameron; branch `ccr-f53f8c6a-hvcfh4`)
 - The tracks come back for trains; car and plane stay on the concourse (2026-12-06, Cameron; branch `ccr-f53f8c6a-hvcfh4`)
 - Campaign van art, background-music note, merge to main (2026-12-06, Cameron; branch `ccr-f53f8c6a-hvcfh4`)
+- Cameron's new workbook and opponent pictures; Minister profiles in the Library (2026-12-06, Cameron; branch `ccr-f53f8c6a-hvcfh4`)

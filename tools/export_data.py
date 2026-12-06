@@ -4529,7 +4529,7 @@ VENUE_CONDITIONS = ("meta", "law", "staff_role", "party", "seen", "always")
 PROTAGONIST_OPPONENTS = ("OP06", "OP22", "OP35", "OP40")
 
 
-LIBRARY_CATEGORIES = ("party_platform", "ne3", "history")
+LIBRARY_CATEGORIES = ("party_platform", "ne3", "history", "minister_profile")
 LIBRARY_UNLOCKS = ("start", "own_party", "line", "law")
 
 
@@ -4551,7 +4551,10 @@ def check_library_documents(data, report):
         where = f"Library Documents {doc.get('doc_id')}"
         if doc.get("category") not in LIBRARY_CATEGORIES:
             report.error(where, f"Category {doc.get('category')!r} must be one of {', '.join(LIBRARY_CATEGORIES)}")
-        if doc.get("unlock") not in LIBRARY_UNLOCKS:
+        unfinished = not str(doc.get("body") or "").strip() and not doc.get("unlock")
+        if unfinished:
+            report.warn(where, "No Body and no Unlock yet: hidden from players until both are filled in")
+        elif doc.get("unlock") not in LIBRARY_UNLOCKS:
             report.error(where, f"Unlock {doc.get('unlock')!r} must be one of {', '.join(LIBRARY_UNLOCKS)}")
         if not doc.get("title"):
             report.error(where, "Title is blank")
