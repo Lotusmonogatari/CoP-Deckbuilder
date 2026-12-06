@@ -314,3 +314,25 @@ Dropped from the venue line pop-up at Cameron's word; the rows are kept until he
 ## The station's tracks screen (2026-12-04)
 
 The Sapporo Super Station is now one two-phase screen, so nothing opens the tracks screen any more. Kept until Cameron says to delete them: `VenuesController._show_tracks` (and `_tracks_panel`, `_station_on_tracks`), `VenueRules.tracks_background` (with its test), the picture `AREA_SUPER_STATION_TRACKS` if one exists, the Text rows `station.to_tracks`, `station.tracks_title`, `station.tracks_title_jp`, `station.tracks_blurb`, `station.back_concourse`, `station.concourse_hint`, and **the 50 overheard lines written for the tracks** (venue `VN06/tracks`), which can no longer be heard because nothing is gone to with the `tracks` screen. Cameron may want those lines moved to the concourse or heard when a train is chosen.
+
+## Cleanup pass (2026-12-06, Cameron: "Work on clean up candidates": unused code and constants, the old tracks screen, dropped Text rows)
+
+**Removed**
+
+| What | Detail |
+|---|---|
+| 20 Text rows nothing asks for | `office.week_over_title`, `office.week_over_body`, `office.week_cost_heading`, `office.week_cost_settle`, `pc.fade_note`, `venue.line_counter`, `venue.gossip_only`, `campaign.staff.title`, `campaign.staff.chain`, `campaign.van.price`, `office.cosmetics_owned_heading`, `office.deck_ready`, `office.funds_buys`, `venue.responds_to`, `station.to_tracks`, `station.concourse_hint`, `station.tracks_title`, `station.tracks_title_jp`, `station.tracks_blurb`, `station.back_concourse` |
+| The old tracks screen | `VenuesController._show_tracks`, `_tracks_panel` (the "StationTracksPanel"), `_station_on_tracks` and the "tracks" branch of `_enter_place`; `VenueRules.tracks_background` with its test; the "tracks" case of the screenshot tool |
+
+**Kept on purpose (still used)**
+
+| What | Why |
+|---|---|
+| `office.week_cost_relief`, `staff.week_paid` | A test asks for each (`test_followups_wage_and_resign`); removing them means removing that test too. Say the word. |
+| `directive.from` | The Events screen shows it. |
+| `pc.fade_report`, `decay.week_meter` | `GameState` still asks for them. |
+| `SaveManager.LEGACY_MANUAL_PATH` | Not unused: it migrates an old manual save (`SaveManager.gd`, `tests/test_save_load.gd`). Dropping it means dropping that migration. |
+| `GameState.xp_earned_total` | Saved and read in 11 places. |
+| The 50 overheard lines for `VN06/tracks`, `OverheardLines`' tracks matching and the picture `AREA_SUPER_STATION_TRACKS` | Content for Cameron to decide: the lines can no longer be heard, because no screen is "tracks". |
+
+**Reversed the same day (2026-12-06, Cameron):** the tracks screen is needed after all (trains on the tracks, car and plane on the concourse). Its code (`_show_tracks`, `_tracks_panel`, `tracks_background` and its test) and five Text rows (`station.to_tracks`, `station.tracks_title`, `station.tracks_title_jp`, `station.tracks_blurb`, `station.back_concourse`) are back, and the 50 tracks overheard lines can be heard again. Ignore those items in the lists above.

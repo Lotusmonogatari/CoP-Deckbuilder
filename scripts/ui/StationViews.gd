@@ -53,8 +53,9 @@ static func mode_button(look: Dictionary, mode: String, hooks: Dictionary, open_
 	return button
 
 
-## The Departures card: one button for each way of going, and under the open one its list of areas.
-static func departures_card(look: Dictionary, title: String, hooks: Dictionary, open_mode: String) -> PanelContainer:
+## The Departures card: one button for each way of going, and under the open one its list of areas. The Capitol's concourse leaves the
+## trains to the tracks screen (`with_trains` false): there only the car or the plane is listed.
+static func departures_card(look: Dictionary, title: String, hooks: Dictionary, open_mode: String, with_trains := true) -> PanelContainer:
 	var card := OfficeFrameStyles.card(look, title)
 	card.name = "DeparturesCard"
 	var column := card.get_node("Column") as VBoxContainer
@@ -66,11 +67,57 @@ static func departures_card(look: Dictionary, title: String, hooks: Dictionary, 
 		column.add_child(hint)
 	for mode: String in MODE_ORDER:
 		# A plane for a protagonist who has none (or a car for one who has the plane) is never listed: only their own ways of going.
-		if not is_yours(mode):
+		if not is_yours(mode) or (not with_trains and (mode == Travel.PASS or mode == Travel.TICKET)):
 			continue
 		column.add_child(mode_button(look, mode, hooks, open_mode))
 		if open_usable and mode == open_mode:
 			column.add_child(areas_card(look, mode, hooks))
+	return card
+
+
+## The tracks screen's switch between the two ways a train is boarded: the rail pass and a paid ticket (greyed when none is left).
+## Pressing one makes it the way the slider below is pulled with.
+static func train_switch(look: Dictionary, hooks: Dictionary) -> HBoxContainer:
+	var row := HBoxContainer.new()
+	row.name = "TrainSwitch"
+	row.add_theme_constant_override("separation", 12)
+	var by: String = (hooks["mode"] as Callable).call()
+	for mode: String in [Travel.PASS, Travel.TICKET]:
+		if not is_yours(mode):
+			continue
+		var button := Button.new()
+		button.name = "TrainMode_" + mode
+		button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		button.custom_minimum_size = Vector2(0, OfficeFrameStyles.touch_height())
+		button.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		button.clip_text = false
+		var usable := true
+		if mode == Travel.PASS:
+			button.text = Text.say("travel.mode_button", {"mode": TravelText.mode_name(mode), "count": GameState.trip_hours(mode)})
+		else:
+			var held := GameState.travel_tickets(mode)
+			button.text = Text.say("travel.mode_button_owned", {"mode": TravelText.mode_name(mode), "count": GameState.trip_hours(mode), "owned": held})
+			usable = held > 0
+		button.disabled = not usable
+		if mode == by and usable:
+			OfficeFrameStyles.dress_tab(button, look, true)
+		else:
+			OfficeFrameStyles.dress_card_button(button, look, usable)
+		if usable and mode != by:
+			button.pressed.connect(func() -> void:
+				(hooks["set_mode"] as Callable).call(mode)
+				(hooks["refresh"] as Callable).call())
+		row.add_child(button)
+	return row
+
+
+## The tracks card: the switch between the rail pass and a paid ticket, and under it the areas a train goes to with its slider.
+static func tracks_card(look: Dictionary, hooks: Dictionary) -> PanelContainer:
+	var card := OfficeFrameStyles.card(look)
+	card.name = "TracksCard"
+	var column := card.get_node("Column") as VBoxContainer
+	column.add_child(train_switch(look, hooks))
+	column.add_child(areas_card(look, (hooks["mode"] as Callable).call() as String, hooks))
 	return card
 
 

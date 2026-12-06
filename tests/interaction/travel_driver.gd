@@ -1,7 +1,7 @@
 class_name TravelDriver
 extends Node
 ## Two offices, slice 1 (2026-11-20), moved to the stations on 2026-11-24: the Office as a player uses it. The train strip is on the
-## station screens now (the Capitol's Sapporo Super Station: concourse, then tracks; the District office's own station). The strip
+## station screens now (the Capitol's Sapporo Super Station: a concourse, then the tracks; the District office's own station). The strip
 ## states where it goes, how long and by what before it is pressed; the popup states the cost again; a trip spends the hours,
 ## changes the office picture and the level list (a level is listed only at its own office); a trip that cannot be taken says why.
 
@@ -75,24 +75,39 @@ func _levels_panel() -> Overlay:
 
 func _left() -> int:
 	return WeekCalendar.hours_left(GameState.calendar, GameState.calendar_config())
-
-
-## The slider for `mode` where the player stands (2026-12-04: the station is one screen with two phases): the Capitol's Sapporo Super Station
-## or the District office's own station is opened, the way of going is pressed so its areas open, and its slider is returned. A slider
-## that is greyed (the trip is refused) is still returned, with the reason on it.
+## The slider for a way of going where the player stands. At the Capitol a train (the rail pass or a paid ticket) is on the tracks, reached
+## from the concourse's To the tracks button and chosen on its switch; a plane or a car opens under its button on the concourse. At the
+## District office's station all four ways are on its one screen. Null when the way is not there or cannot be opened.
 func _strip_here(mode: String = Travel.PASS) -> TravelStrip:
 	var office := _screen()
 	office.get("_venues").call("close_all")
-	office.get("_venues").call("show_venue", "VN06" if GameState.office_location == Offices.CAPITOL else "VN07")
-	await get_tree().create_timer(0.4).timeout
-	var panel := office.get_node("VenuePanel")
+	var at_capitol := GameState.office_location == Offices.CAPITOL
+	office.get("_venues").call("show_venue", "VN06" if at_capitol else "VN07")
+	await get_tree().create_timer(0.5).timeout
+	var panel: Node = office.get_node("VenuePanel")
+	var is_train := mode == Travel.PASS or mode == Travel.TICKET
+	if at_capitol and is_train:
+		var tracks := panel.find_child("ToTracksButton", true, false) as Button
+		if tracks == null:
+			return null
+		tracks.pressed.emit()
+		await get_tree().create_timer(0.5).timeout
+		panel = office.get_node("StationTracksPanel")
+		var on_tracks := panel.find_child("TravelButton", true, false) as TravelStrip
+		if on_tracks == null or on_tracks.vehicle != mode:
+			var switch_button := panel.find_child("TrainMode_" + mode, true, false) as Button
+			if switch_button == null or switch_button.disabled:
+				return null
+			switch_button.pressed.emit()
+			await get_tree().create_timer(0.5).timeout
+		return panel.find_child("TravelButton", true, false) as TravelStrip
 	var strip := panel.find_child("TravelButton", true, false) as TravelStrip
 	if strip == null or strip.vehicle != mode:
 		var choice := panel.find_child("TravelMode_" + mode, true, false) as Button
 		if choice == null or choice.disabled:
 			return null
 		choice.pressed.emit()
-		await get_tree().create_timer(0.4).timeout
+		await get_tree().create_timer(0.5).timeout
 		strip = panel.find_child("TravelButton", true, false) as TravelStrip
 	return strip
 
@@ -252,20 +267,19 @@ func _tickets(style: String) -> void:
 	office.get("_venues").call("show_venue", "VN06")
 	await get_tree().create_timer(0.4).timeout
 	var concourse := office.get_node("VenuePanel")
-	var none_ticket := concourse.find_child("TravelMode_ticket", true, false) as Button
 	var none_plane := concourse.find_child("TravelMode_plane", true, false) as Button
 	var not_car := concourse.find_child("TravelMode_car", true, false) as Button   # null: PC04's fast mode is the plane
+	_expect(concourse.find_child("TravelMode_" + Travel.PASS, true, false) == null and concourse.find_child("TravelMode_" + Travel.TICKET, true, false) == null, where + "the concourse leaves the trains to the tracks")
+	(concourse.find_child("ToTracksButton", true, false) as Button).pressed.emit()
+	await get_tree().create_timer(0.5).timeout
+	var none_ticket := office.get_node("StationTracksPanel").find_child("TrainMode_ticket", true, false) as Button
 	_expect(none_ticket != null and none_ticket.disabled and none_ticket.text == "Paid train ticket · 7 h · 0 left", where + "with no ticket the paid ticket is greyed (%s)" % [none_ticket.text if none_ticket != null else "none"])
 	_expect(none_plane != null and none_plane.disabled and none_plane.text == "Plane ticket · 2 h · 0 left", where + "and so is the plane (%s)" % [none_plane.text if none_plane != null else "none"])
 	_expect(not_car == null, where + "the car is not PC04's, so it is not listed at all")
 	GameState.add_item("SH42")
 	GameState.add_item("SH44")
 	GameState.add_item("SH44")
-	office.get("_venues").call("show_venue", "VN06")
-	await get_tree().create_timer(0.4).timeout
 	var standing := int(GameState.booster_standing.get("BO14", 0))
-	(office.get_node("VenuePanel").find_child("TravelMode_ticket", true, false) as Button).pressed.emit()
-	await get_tree().create_timer(0.4).timeout
 	var strip := await _strip_here(Travel.TICKET)
 	_expect(strip != null and strip.text == "To Noheji · 7 h · Paid train ticket", where + "the strip is set to the ticket (%s)" % [strip.text if strip != null else "none"])
 	await _drag(strip, 0.9)

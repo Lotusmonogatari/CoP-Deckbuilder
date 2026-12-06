@@ -450,6 +450,11 @@ func _popup(office: Node, kind: String) -> Overlay:
 			# popup:station: the Capitol's Sapporo Super Station concourse (2026-12-04)
 			GameState.office_location = Offices.CAPITOL
 			office._venues.show_venue("VN06")
+			if OS.get_environment("STATION_OPEN") == "tracks":
+				# STATION_OPEN=tracks shows the tracks screen (the rail pass and paid ticket switch)
+				GameState.inventory[GameState.travel_item_id(Travel.TICKET)] = 2
+				office._venues._show_tracks("VN06")
+				return office._venues._tracks_panel
 			if OS.get_environment("STATION_OPEN") != "":
 				var ticket := GameState.travel_item_id(OS.get_environment("STATION_OPEN"))
 				if not ticket.is_empty():

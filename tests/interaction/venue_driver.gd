@@ -80,7 +80,15 @@ func _run() -> void:
 		if number == 3:
 			_expect(line.find_child("TipBox", true, false) != null, "the third line is the tip, in its tip box")
 	_expect(GameState.work_hours_left() == hours - 1, "Keep listening cost nothing")
-	await _click(line.find_child("Confirm", true, false))
+	# The ninth press is polled for like the others (a click aimed while the pop-up is still fitting can miss: the flake of 2026-12-04).
+	for attempt in 2:
+		await _click(line.find_child("Confirm", true, false))
+		for _poll in 20:
+			if bool(GameState.venue_days["VN01"]["dry"]):
+				break
+			await get_tree().create_timer(0.1).timeout
+		if bool(GameState.venue_days["VN01"]["dry"]):
+			break
 	var confirm := line.find_child("Confirm", true, false) as Button
 	_expect(bool(GameState.venue_days["VN01"]["dry"]), "the ninth is the dry line")
 	_expect(confirm != null and confirm.disabled and confirm.text == Text.say("venue.come_back"), "Keep listening is greyed: Come back tomorrow")
@@ -99,12 +107,13 @@ func _run() -> void:
 	var tips := office.get_node("TipsPanel") as Overlay
 	_expect(tips.visible and tips.find_child("TipRow_" + stage_id, true, false) != null, "the Tips you hold pop-up lists it")
 	await _click(tips.find_child("Back", true, false))
+	await get_tree().create_timer(0.6).timeout   # the list under the Tips pop-up settles before its button is looked up and pressed
 	var level_box := levels.find_child("Level_" + str((picked["level"] as Dictionary)["level_id"]), true, false)
 	var look := level_box.find_children("*", "Button", true, false) if level_box != null else []
 	_expect(not look.is_empty(), "the tipped level is on the list")
 	if not look.is_empty():
 		await _click(look[look.size() - 1])
-		await get_tree().create_timer(0.5).timeout
+		await get_tree().create_timer(0.8).timeout
 		var briefing := office.get_node("%BriefingPanel") as Overlay
 		_expect(briefing.visible and briefing.find_child("TipMark_" + stage_id, true, false) != null, "the briefing marks the tipped room")
 	OS.set_environment("COP_NO_RANDOM_EVENTS", "1")

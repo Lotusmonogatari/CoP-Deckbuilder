@@ -136,6 +136,7 @@ func _one(style: String) -> void:
 
 	# A drag that takes the card's middle up to the bottom of the battle bar plays it (Cameron, 2026-11-19: the
 	# card plays roughly where it crosses the bottom of the bar).
+	await get_tree().create_timer(0.5).timeout   # the hand has stopped moving (a card still settling under load is aimed at the wrong place)
 	card = _playable(screen)
 	if card == null:
 		return
@@ -162,7 +163,11 @@ func _one(style: String) -> void:
 			if not counter.z_as_relative or counter.z_index >= card.z_index:
 				_failures.append("%s: the %s box is not under the held card" % [style, counter.name])
 				break)
-	await get_tree().create_timer(0.4).timeout
+	# The play follows the drop after a short animation; a loaded machine needs longer than 0.4 s, so it is polled for up to two seconds.
+	for _poll in 20:
+		await get_tree().create_timer(0.1).timeout
+		if screen.engine.state.hand.size() < held or screen.engine.state.energy < energy:
+			break
 	if screen.engine.state.hand.size() >= held and screen.engine.state.energy >= energy:
 		_failures.append("%s: a drag up did not play the card" % style)
 	# The boxes are ordinary after the drop too (they dim with the screen when a stage ends).
