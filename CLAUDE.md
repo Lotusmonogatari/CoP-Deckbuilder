@@ -435,3 +435,4 @@ The September and October 2026 work is summarized at the top of `design/CHANGELO
 - Cameron's new workbook and opponent pictures; Minister profiles in the Library (2026-12-06, Cameron; branch `ccr-f53f8c6a-hvcfh4`)
 - Gate and performance: gate helpers (rerun, history, longest-first, `affected.py`), `UiWait`, a texture report and a benchmark run (2026-12-06, Cameron; branch `ccr-f53f8c6a-hvcfh4`)
 - A tester's idea: No Assignment always leaves the task pop-up (2026-12-06, a tester's report; branch `ccr-f53f8c6a-hvcfh4`)
+- Gold press confirmation: every pressed button lights gold and fades over one second (2026-12-06, Cameron; branch `ccr-f53f8c6a-hvcfh4`)

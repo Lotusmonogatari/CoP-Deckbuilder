@@ -3111,3 +3111,15 @@ Cameron asked for the gate to be more accurate and faster and for game performan
 | The report | On a task nobody had been given, the No Assignment button was greyed, so the only way out of the pop-up was Close. The tester expected it to leave the screen. |
 | The fix | No Assignment is now pressable on any task or item pop-up. With nobody on it, pressing it simply closes the pop-up and changes nothing; with someone on it, it takes the task back as before. It is greyed only when the day is locked (nothing can be taken back then). |
 | Checks | `test_staff_assignments_view` covers the three cases (nobody on the task, someone on it, day locked); `assign_in_place_test` now presses it with a real click on a free task and sees the pop-up close with the plan unchanged. |
+
+## Gold press confirmation on every button (2026-12-06, Cameron; branch `ccr-f53f8c6a-hvcfh4`)
+
+Cameron: on screens that change little (the Market, a visitor's answers) the only feedback to a press was the buzz or a big change, so a pressed button should confirm for one second, in the gold used elsewhere.
+
+| What | Detail |
+|---|---|
+| The effect | A pressed button is lit by a translucent gold plate with a solid gold edge (the cue banner's gold) that fades out over one second. Pressing again restarts the fade. Seen in all three looks; the plate follows the button's rounded corners. |
+| Why a plate, not a tint | The sample code tints the button (`self_modulate`). A tint multiplies, so gold over the dark Woodblock and Broadcast buttons would hardly show; the plate shows on light and dark buttons alike, costs nothing until a press, and is removed after the fade. The sample also tweened gold to gold (it never faded back); this one fades out. |
+| Where it applies | Every button, set up once by `Layout` as each node enters the tree (`scripts/ui/PressFlash.gd`), so no screen needed an edit. Hand cards keep their own raise-and-zoom and never flash; any other control can opt out with `set_meta("no_press_flash", true)`. |
+| Your numbers | Balance rows **Press Flash: Seconds** (1; 0 turns it off) and **Press Flash: Strength** (0.6; how solid the gold fill is at its brightest). |
+| Checks | `tests/test_press_flash.gd` (6 tests). `FLASH_BUTTON=first` on `tools/office_screen_shots.tscn` draws a button mid-flash. The economy map was regenerated for the two new Balance rows. |

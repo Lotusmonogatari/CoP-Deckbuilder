@@ -360,6 +360,18 @@ func _run() -> void:
 		var scroll := menu.find_child("FrameScroll", true, false) as ScrollContainer
 		scroll.scroll_vertical = 100000
 		await get_tree().create_timer(0.3).timeout
+	# FLASH_BUTTON=<node name> (or "first"): light that button with the gold press confirmation and capture it 0.2 s into the fade.
+	var flash_name := OS.get_environment("FLASH_BUTTON")
+	if not flash_name.is_empty() and menu != null:
+		var target: BaseButton = null
+		for found: Node in menu.find_children("*", "BaseButton", true, false):
+			if (flash_name == "first" and not (found as BaseButton).disabled and (found as BaseButton).is_visible_in_tree() and found is Button and not (found as Button).text.is_empty()) \
+					or str(found.name) == flash_name:
+				target = found as BaseButton
+				break
+		if target != null:
+			PressFlash.flash(target)
+			await get_tree().create_timer(0.2).timeout
 	get_viewport().get_texture().get_image().save_png(out)
 	get_tree().quit()
 
