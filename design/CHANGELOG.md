@@ -3123,3 +3123,7 @@ Cameron: on screens that change little (the Market, a visitor's answers) the onl
 | Where it applies | Every button, set up once by `Layout` as each node enters the tree (`scripts/ui/PressFlash.gd`), so no screen needed an edit. Hand cards keep their own raise-and-zoom and never flash; any other control can opt out with `set_meta("no_press_flash", true)`. |
 | Your numbers | Balance rows **Press Flash: Seconds** (1; 0 turns it off) and **Press Flash: Strength** (0.6; how solid the gold fill is at its brightest). |
 | Checks | `tests/test_press_flash.gd` (6 tests). `FLASH_BUTTON=first` on `tools/office_screen_shots.tscn` draws a button mid-flash. The economy map was regenerated for the two new Balance rows. |
+
+## Battle halo doubled: twice as wide, twice as long (2026-12-06, Cameron; branch `ccr-f53f8c6a-hvcfh4`)
+
+Cameron asked for the colour halo behind the player and the opponent to reach twice as far from the picture and stay on screen twice as long. This is data only: the Move Flashes tab's 12 rows (every move, both sides) went from Width 5 px to 10 px, Hold 0.15 s to 0.3 s and Fade 0.65 s to 1.3 s, so a flash now lasts 1.6 seconds instead of 0.8. Strength (0.8) and colours are unchanged. No code changed; a different width or length per move is still just a different row. I did not capture a battle screenshot of the wider halo: the shader and layer size themselves from the row's width, and `test_move_flash` passes.
