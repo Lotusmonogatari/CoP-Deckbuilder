@@ -128,15 +128,21 @@ func test_result_blocks_name_no_staff_role() -> void:
 	_free(rows)
 
 
-func test_no_assignment_is_greyed_until_the_task_is_given() -> void:
+func test_no_assignment_can_be_pressed_with_nobody_on_the_task_and_is_greyed_only_on_a_locked_day() -> void:
+	# A tester's idea (2026-12-04): with nobody on the task, No Assignment still closes the pop-up, so it is not greyed.
 	var uid := str(GameState.staff_day_pool[1]["uid"])
 	var rows := StaffAssignmentsView.popup_rows(uid, _handlers())
-	assert_true((_find(rows, "NoAssignmentButton")[0] as Button).disabled)
+	assert_false((_find(rows, "NoAssignmentButton")[0] as Button).disabled, "pressable with nobody on the task")
 	_free(rows)
 	GameState.staff_assign(uid, "SF04")
 	rows = StaffAssignmentsView.popup_rows(uid, _handlers())
 	assert_false((_find(rows, "NoAssignmentButton")[0] as Button).disabled)
 	_free(rows)
+	GameState.staff_day_confirmed = true
+	rows = StaffAssignmentsView.popup_rows(uid, _handlers())
+	assert_true((_find(rows, "NoAssignmentButton")[0] as Button).disabled, "greyed once the day is locked")
+	_free(rows)
+	GameState.staff_day_confirmed = false
 
 
 func test_a_person_with_a_full_day_is_dimmed() -> void:

@@ -615,10 +615,11 @@ static func popup_rows(uid: String, handlers: Dictionary) -> Array[Control]:
 	frame.add_child(scroll)
 	out.append(frame)
 
-	# No Assignment: takes the task back (greyed when nobody has it, or the day is locked).
+	# No Assignment: takes the task back and closes the pop-up. With nobody on the task it simply closes (a tester's idea, 2026-12-04);
+	# it is greyed only when the day is locked, since then nothing can be taken back.
 	var none := UiKit.action_button(Text.say("assign.no_assignment"), "", handlers["unassign"].bind(uid), 100.0)
 	none.name = "NoAssignmentButton"
-	none.disabled = holder.is_empty() or GameState.staff_day_confirmed
+	none.disabled = GameState.staff_day_confirmed
 	out.append(none)
 	return out
 
@@ -750,7 +751,7 @@ static func item_popup_rows(item_id: String, handlers: Dictionary) -> Array[Cont
 		out.append(place)
 		var take := UiKit.action_button(Text.say("assign.no_assignment"), "", handlers["unassign_item"].bind(GameState.OFFICE_BOX, item_id), 100.0)
 		take.name = "NoAssignmentButton"
-		take.disabled = not holder or GameState.staff_day_confirmed
+		take.disabled = GameState.staff_day_confirmed
 		out.append(take)
 		return out
 
@@ -776,7 +777,7 @@ static func item_popup_rows(item_id: String, handlers: Dictionary) -> Array[Cont
 	out.append(_strip_frame(strip))
 	var none := UiKit.action_button(Text.say("assign.no_assignment"), "", handlers["unassign_item"].bind(holder_id), 100.0)
 	none.name = "NoAssignmentButton"
-	none.disabled = holder_id.is_empty() or GameState.staff_day_confirmed
+	none.disabled = GameState.staff_day_confirmed
 	out.append(none)
 	return out
 

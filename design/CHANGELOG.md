@@ -3103,3 +3103,11 @@ Cameron asked for the gate to be more accurate and faster and for game performan
 | **`tools/affected.py`** | Lists the unit tests, click tests and sweep a change needs, from the files changed since `main`; `--run` runs them. A change to a shared class (GameState, Text, the autoloads, `data/`) says to run `tools/verify.sh --quick`. A guide for working; the full gate stays the merge gate. |
 | **Performance baseline** | `tools/bench.sh` run today (`design/bench/now_2026-12-06.json`, against `baseline.json` of 2026-10-11). Data loading takes about 1.0 to 1.2 s now (was about 0.1 s; read and parse of the 15 MB of JSON is about 0.37 s, the rest is checking and building lookups) and the game holds about 190 MB at start (was 53 MB). Screen and panel times are noisy on a shared machine and are not a reliable comparison. |
 | **Textures** | `tools/texture_report.py` lists video memory per folder: about 3 GB if every picture were loaded at once, but a screen holds a background and a few portraits (the benchmark saw 48 to 207 MB resident). VRAM compression was tried on three portraits and reverted: it saves about 75% per picture and imports in about 0.02 s each, but it visibly softens the line art (see `design/bench/texture_trial_VI71_2026-12-06.png`). No art was changed; this is Cameron's call. |
+
+## A tester's idea: No Assignment always leaves the task pop-up (2026-12-06, a tester's report of 2026-12-04; branch `ccr-f53f8c6a-hvcfh4`)
+
+| What | Detail |
+|---|---|
+| The report | On a task nobody had been given, the No Assignment button was greyed, so the only way out of the pop-up was Close. The tester expected it to leave the screen. |
+| The fix | No Assignment is now pressable on any task or item pop-up. With nobody on it, pressing it simply closes the pop-up and changes nothing; with someone on it, it takes the task back as before. It is greyed only when the day is locked (nothing can be taken back then). |
+| Checks | `test_staff_assignments_view` covers the three cases (nobody on the task, someone on it, day locked); `assign_in_place_test` now presses it with a real click on a free task and sees the pop-up close with the plan unchanged. |
