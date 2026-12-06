@@ -3072,3 +3072,13 @@ Cameron's direction, confirmed with mock-ups: "The player can visit the tracks f
 | District office's station | Unchanged: one screen with all four ways. |
 
 Going to the tracks counts as a move there, so the 50 tracks overheard lines can be heard again. The five Text rows removed in the cleanup earlier today (`station.to_tracks`, `station.tracks_title`, `station.tracks_title_jp`, `station.tracks_blurb`, `station.back_concourse`) are back, and so are `VenuesController._show_tracks` and `VenueRules.tracks_background`. Tests, the screenshot tool (`STATION_OPEN=tracks`) and the audits follow the new layout. Wording is a draft for Cameron.
+
+## Campaign van art, background-music note, merge to main (2026-12-06, Cameron; branch `ccr-f53f8c6a-hvcfh4`)
+
+| What | Detail |
+|---|---|
+| Merge | The branch was merged into `main` with no checks, at Cameron's word ("Merge quick with no checks"). Cameron's uploaded workbook was kept; the cleanup's Text row removals and the trips guide wording were applied to it again and the data re-exported (his new venue lines came with it). |
+| Campaign van | The van card shows the protagonist's own picture for the tier owned: `PCxx_VAN_1` for tier 0 (the van), `_2` for tier 1 (the truck), `_3` for tier 2 (the van with the name banner). With no van yet, the first picture is faded. The drawn SVG vans were deleted at Cameron's word (a missing picture now leaves a blank space). |
+| Audio notes | The brief said there were no sound files; the background music has been in since 12-01. The brief now says only effects, button sounds and voices are still silent. |
+
+**Later the same day (Cameron):** the van picture shows on the Campaign Van card in every look, not only the Samurai and Gladiator skins; the drawn SVG vans were deleted.

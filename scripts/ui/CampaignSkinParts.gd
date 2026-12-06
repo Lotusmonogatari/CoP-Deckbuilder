@@ -163,33 +163,24 @@ static func badge(look: Dictionary, tier: int, filled: bool) -> Control:
 
 # --- The van ------------------------------------------------------------------------------------------------------------------------------
 
-## The van art with the player's name written on its side panel (the red strip), in the accent's ink.
-static func van_picture(look: Dictionary, player_name: String) -> Control:
-	var width := OfficeFrameStyles.len_px(230.0)
-	var accent_hex := "#" + (look["accent"] as Color).to_html(false)
-	var own_accent := UiStyles.token(UiStyle.idx(), str(look["skin"]), "colour", "accent").to_upper()
-	var texture := CampaignLook.texture("van_%s.svg" % str(look["skin"]).trim_prefix("campaign_"), width / 230.0,
-		func(svg: String) -> String: return svg.replace('fill="%s"' % own_accent, 'fill="%s"' % accent_hex))
+## The player's own van picture for the van tier they have (2026-12-06, Cameron's art: `assets/campaign/PCxx_VAN_1` to `_3` for tiers 0 to 2; their
+## signs already carry the party or the name). With no van yet it shows the first one faded. A picture that is not there leaves a blank space.
+static func van_picture() -> Control:
+	var tier := clampi(GameState.campaign_van_tier, 0, 2)
+	var path := "res://assets/campaign/%s_VAN_%d.png" % [GameState.protagonist_id, tier + 1]
 	var holder := Control.new()
 	holder.name = "VanPicture"
-	holder.custom_minimum_size = Vector2(width, OfficeFrameStyles.len_px(110.0))
-	if texture == null:
+	holder.custom_minimum_size = Vector2(OfficeFrameStyles.len_px(230.0), OfficeFrameStyles.len_px(184.0))
+	if not ResourceLoader.exists(path):
 		return holder
 	var art := TextureRect.new()
-	art.texture = texture
+	art.name = "VanArt"
+	art.texture = load(path) as Texture2D
 	art.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	art.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 	art.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	art.modulate.a = 1.0 if GameState.campaign_van_tier >= 0 else 0.45
 	holder.add_child(art)
-	var name_label := _label(player_name, 9.0, look["on_accent"], null, "VanName")
-	name_label.autowrap_mode = TextServer.AUTOWRAP_OFF
-	name_label.clip_text = true
-	name_label.anchor_left = 26.0 / 230.0
-	name_label.anchor_right = 160.0 / 230.0
-	name_label.anchor_top = 46.0 / 110.0
-	name_label.anchor_bottom = 66.0 / 110.0
-	name_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	name_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	holder.add_child(name_label)
 	return holder
 
 

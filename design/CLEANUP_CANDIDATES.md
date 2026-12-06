@@ -336,3 +336,7 @@ The Sapporo Super Station is now one two-phase screen, so nothing opens the trac
 | The 50 overheard lines for `VN06/tracks`, `OverheardLines`' tracks matching and the picture `AREA_SUPER_STATION_TRACKS` | Content for Cameron to decide: the lines can no longer be heard, because no screen is "tracks". |
 
 **Reversed the same day (2026-12-06, Cameron):** the tracks screen is needed after all (trains on the tracks, car and plane on the concourse). Its code (`_show_tracks`, `_tracks_panel`, `tracks_background` and its test) and five Text rows (`station.to_tracks`, `station.tracks_title`, `station.tracks_title_jp`, `station.tracks_blurb`, `station.back_concourse`) are back, and the 50 tracks overheard lines can be heard again. Ignore those items in the lists above.
+
+## The drawn campaign van (2026-12-06)
+
+Cameron's van pictures (`assets/campaign/PCxx_VAN_1` to `_3`) replace it, so `van_samurai.svg` and `van_gladiator.svg` (and the SVG fallback in `CampaignSkinParts.van_picture`, with its name overlay) are only a fallback now. **Deleted 2026-12-06 (Cameron: "Delete the SVGs")**: the two SVG files and the fallback code. The skins' `art / van` tokens (US253, US298 in the UI Styles tab) are kept because the exporter requires the token; they no longer point at a file anything reads.
