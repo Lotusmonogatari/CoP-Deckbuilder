@@ -1,0 +1,152 @@
+{
+  "display": {
+    "battle": {
+      "battles": 11,
+      "cards_played": 112,
+      "engine_end_turn_ms": 0.13,
+      "engine_play_card_ms": 0.22,
+      "nodes_in_battle_screen": 185,
+      "refresh_after_card_max_ms": 77.3,
+      "refresh_after_card_ms": 49.94,
+      "refresh_after_turn_ms": 125.02,
+      "stage": "LV08/ST02",
+      "turns": 40
+    },
+    "data_load_ms": 1039.61,
+    "memory_after_scenes_mb": {
+      "nodes": 24,
+      "objects": 1970,
+      "static_mb": 229.4,
+      "texture_mb": 43.9
+    },
+    "memory_end_mb": {
+      "nodes": 24,
+      "objects": 2108,
+      "static_mb": 240.2,
+      "texture_mb": 47.9
+    },
+    "memory_start_mb": {
+      "nodes": 24,
+      "objects": 1624,
+      "static_mb": 194.9,
+      "texture_mb": 7.2
+    },
+    "meta": {
+      "date": "2026-12-06T09:57:25",
+      "headless": false,
+      "renderer": "llvmpipe (LLVM 20.1.2, 256 bits)",
+      "runs": 5
+    },
+    "office_panels_ms": {
+      "administration_menu": 67.66,
+      "backing": 159.22,
+      "cosmetics": 51.52,
+      "deck": 68.82,
+      "levels": 252.12,
+      "management": 57.31,
+      "marketplace": 111.72,
+      "organisations": 66.16,
+      "parties": 51.26,
+      "record": 65.86,
+      "reputation_menu": 45.17,
+      "staff": 52.14
+    },
+    "scenes": {
+      "BattleScreen": {
+        "cold_ms": 762.31,
+        "warm_ms": 249.84
+      },
+      "FloorVoteScreen": {
+        "cold_ms": 314.98,
+        "warm_ms": 75.78
+      },
+      "LevelIntroScreen": {
+        "cold_ms": 279.87,
+        "warm_ms": 46.26
+      },
+      "OfficeScreen": {
+        "cold_ms": 1234.36,
+        "warm_ms": 165.52
+      },
+      "VisitorScreen": {
+        "cold_ms": 299.7,
+        "warm_ms": 75.3
+      }
+    }
+  },
+  "headless": {
+    "battle": {
+      "battles": 7,
+      "cards_played": 87,
+      "engine_end_turn_ms": 0.09,
+      "engine_play_card_ms": 0.16,
+      "nodes_in_battle_screen": 185,
+      "refresh_after_card_max_ms": 48.82,
+      "refresh_after_card_ms": 14.62,
+      "refresh_after_turn_ms": 87.05,
+      "stage": "LV08/ST02",
+      "turns": 40
+    },
+    "data_load_ms": 1193.17,
+    "memory_after_scenes_mb": {
+      "nodes": 24,
+      "objects": 1999,
+      "static_mb": 254.5,
+      "texture_mb": 0.0
+    },
+    "memory_end_mb": {
+      "nodes": 24,
+      "objects": 2149,
+      "static_mb": 267.3,
+      "texture_mb": 0.0
+    },
+    "memory_start_mb": {
+      "nodes": 24,
+      "objects": 1624,
+      "static_mb": 192.3,
+      "texture_mb": 0.0
+    },
+    "meta": {
+      "date": "2026-12-06T09:57:02",
+      "headless": true,
+      "renderer": "",
+      "runs": 5
+    },
+    "office_panels_ms": {
+      "administration_menu": 26.28,
+      "backing": 133.09,
+      "cosmetics": 18.74,
+      "deck": 29.44,
+      "levels": 110.46,
+      "management": 12.18,
+      "marketplace": 83.05,
+      "organisations": 33.78,
+      "parties": 16.11,
+      "record": 17.25,
+      "reputation_menu": 24.19,
+      "staff": 13.12
+    },
+    "scenes": {
+      "BattleScreen": {
+        "cold_ms": 658.67,
+        "warm_ms": 151.26
+      },
+      "FloorVoteScreen": {
+        "cold_ms": 313.49,
+        "warm_ms": 48.26
+      },
+      "LevelIntroScreen": {
+        "cold_ms": 275.02,
+        "warm_ms": 20.26
+      },
+      "OfficeScreen": {
+        "cold_ms": 1331.12,
+        "warm_ms": 120.91
+      },
+      "VisitorScreen": {
+        "cold_ms": 220.44,
+        "warm_ms": 32.72
+      }
+    }
+  }
+}

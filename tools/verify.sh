@@ -4,7 +4,10 @@
 #   tools/verify.sh           everything: the gate before a merge (about 15 to 18 minutes on a 4-core machine, 2026-11-23)
 #   tools/verify.sh --quick   data, boot and unit tests only (about 3 to 4 minutes)
 #   tools/click_test.sh NAME  just the real-click tests you name (12 to 36 seconds each), for working on one area
-#   JOBS=2 tools/verify.sh    how many real-click tests run at once (default 4)
+#   JOBS=2 tools/verify.sh    how many real-click tests run at once (default: the number of cores, at most 4)
+#   tools/verify.sh --rerun-failed   a click test that fails is run once more on its own, with nothing else running; if it
+#                             passes alone it is reported as "failed under load" (a warning, and recorded), not as a failure
+#   tools/gate_history.sh     which click tests have failed, and how often (reads .tools/gate_history.tsv)
 #
 # It does four things:
 #   1. Re-exports the workbook and validates every cross-reference in it.
@@ -37,8 +40,22 @@ if ! python3 -c "import openpyxl, fontTools" >/dev/null 2>&1; then
 fi
 
 QUICK=0
-[ "${1:-}" = "--quick" ] && QUICK=1
-JOBS="${JOBS:-4}"
+RERUN=0
+for arg in "$@"; do
+  case "$arg" in
+    --quick) QUICK=1 ;;
+    --rerun-failed) RERUN=1 ;;
+  esac
+done
+# One click test per core (each is an invisible screen plus a running game), but never more than four: the unit tests run beside them.
+cores="$(nproc 2>/dev/null || echo 4)"
+[ "$cores" -gt 4 ] && cores=4
+[ "$cores" -lt 2 ] && cores=2
+JOBS="${JOBS:-$cores}"
+# What every click test did on every run: when, its name, ok or FAILED, and seconds (2026-12-06). The slowest start first next time, so the
+# last test to start is not also the longest; tools/gate_history.sh counts the failures. Kept in .tools/ and never committed.
+HISTORY=".tools/gate_history.tsv"
+mkdir -p .tools
 
 REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "$REPO_ROOT"
@@ -78,6 +95,7 @@ python3 tools/test_venue_exporter.py > /dev/null || fail "the venue exporter che
 # staff or stage pay cannot leave the map stale. Fix: python3 tools/economy_map.py, then commit the result.
 python3 tools/test_campaign_exporter.py > /dev/null || fail "the campaign exporter checks (tools/test_campaign_exporter.py) did not pass."
 python3 tools/test_accusation_exporter.py > /dev/null || fail "the accusation exporter checks (tools/test_accusation_exporter.py) did not pass."
+python3 tools/test_gate_tools.py > /dev/null || fail "the gate-helper checks (tools/test_gate_tools.py) did not pass."
 python3 tools/test_economy_map.py > /dev/null || fail "the economy map checks (tools/test_economy_map.py) did not pass."
 python3 tools/economy_map.py --check || fail "design/economy/ is out of date: run python3 tools/economy_map.py and commit the result."
 # Excel's "repair" prompt on opening the workbook comes from broken formula records.
@@ -109,15 +127,19 @@ if [ "$QUICK" -eq 0 ]; then
     (
       # One line per test: its name, and ok or FAILED. Each gets its own user
       # data folder (XDG_DATA_HOME), so parallel saves cannot collide.
-      ls tests/interaction/*_test.tscn | xargs -P "$JOBS" -I{} bash -c '
+      # Longest first: a test with no recorded time counts as long, so a new one never starts last.
+      python3 tools/gate_order.py "$HISTORY" tests/interaction/*_test.tscn | xargs -P "$JOBS" -I{} bash -c '
         name=$(basename "$1" .tscn)
         dir="$2/$name"; mkdir -p "$dir"
+        started=$(date +%s)
         if XDG_DATA_HOME="$dir" xvfb-run -a --server-args="-screen 0 1080x2340x24" \
               "$3" --path . "$1" > "$dir/log.txt" 2>&1; then
-          echo "ok $name" >> "$2/results.txt"
+          status=ok
         else
-          echo "FAILED $name" >> "$2/results.txt"
-        fi' _ {} "$WORK" "$GODOT"
+          status=FAILED
+        fi
+        echo "$status $name" >> "$2/results.txt"
+        echo "$name $status $(( $(date +%s) - started ))" >> "$2/times.txt"' _ {} "$WORK" "$GODOT"
     ) &
     click_pid=$!
   else
@@ -133,13 +155,37 @@ step "3/4  Running the unit tests"
 if [ -n "$click_pid" ]; then
   step "4/4  Clicking every button that has to be clickable"
   wait "$click_pid"
+  # With --rerun-failed, a failed test gets one more run on its own now that nothing else is running. Passing alone is reported as
+  # "failed under load" (it still counts in the history, and the gate prints a warning), failing alone is a real failure.
+  if [ "$RERUN" -eq 1 ]; then
+    for name in $(grep '^FAILED ' "$WORK/results.txt" 2>/dev/null | cut -d' ' -f2); do
+      echo "  rerunning $name alone ..."
+      dir="$WORK/${name}_alone"; mkdir -p "$dir"
+      if XDG_DATA_HOME="$dir" xvfb-run -a --server-args="-screen 0 1080x2340x24" "$GODOT" --path . "tests/interaction/$name.tscn" > "$dir/log.txt" 2>&1; then
+        sed -i "s/^FAILED $name\$/LOADFAIL $name/" "$WORK/results.txt"
+      fi
+    done
+  fi
   while read -r status name; do
-    echo "  $status  $name"
+    case "$status" in
+      LOADFAIL) echo "  ok (failed under load, passed alone)  $name" ;;
+      *) echo "  $status  $name" ;;
+    esac
     if [ "$status" = "FAILED" ]; then
       fail "$name did not work with real clicks. Its log:"
       tail -40 "$WORK/$name/log.txt"
     fi
   done < <(sort -k2 "$WORK/results.txt" 2>/dev/null)
+  if grep -q '^LOADFAIL ' "$WORK/results.txt" 2>/dev/null; then
+    echo ">> WARNING: $(grep -c '^LOADFAIL ' "$WORK/results.txt") click test(s) failed under load and passed alone. Each is a flake to fix: tools/gate_history.sh counts them."
+  fi
+  # Record this run: one line per click test (date, name, ok / FAILED / LOADFAIL, seconds).
+  now="$(date +%Y-%m-%dT%H:%M:%S)"
+  while read -r name status secs; do
+    final="$(grep -E " $name\$" "$WORK/results.txt" | head -1 | cut -d' ' -f1)"
+    [ "$final" = "LOADFAIL" ] && status="LOADFAIL"
+    printf '%s\t%s\t%s\t%s\n' "$now" "$name" "$status" "$secs" >> "$HISTORY"
+  done < "$WORK/times.txt"
 fi
 
 # Every screen at both phone shapes and every text size: no word stacked a letter to a

@@ -75,6 +75,7 @@ func _click(control: Variant) -> void:
 		_failures.append("a control this test needed does not exist")
 		return
 	await get_tree().process_frame
+	await UiWait.settled(get_tree(), control)   # let the target come to rest before pressing it (UiWait, 2026-12-06)
 	var where: Vector2 = get_viewport().get_screen_transform() * (control as Control).get_global_rect().get_center()
 	for pressed in [true, false]:
 		var event := InputEventMouseButton.new()

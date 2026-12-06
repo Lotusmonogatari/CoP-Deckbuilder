@@ -81,6 +81,7 @@ func _click(control: Control) -> void:
 	if scroll != null:
 		(scroll as ScrollContainer).ensure_control_visible(control)
 		await get_tree().process_frame
+	await UiWait.settled(get_tree(), control)   # let the target come to rest before pressing it (UiWait, 2026-12-06)
 	await get_tree().process_frame
 	var in_window: Vector2 = get_viewport().get_screen_transform() * control.get_global_rect().get_center()
 	for pressed in [true, false]:
