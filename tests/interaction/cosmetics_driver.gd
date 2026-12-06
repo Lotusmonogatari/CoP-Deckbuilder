@@ -236,6 +236,7 @@ func _click(control: Control) -> void:
 		_failures.append("a button this test needed does not exist")
 		return
 	await get_tree().process_frame
+	await UiWait.settled(get_tree(), control)   # let the target come to rest before pressing it (UiWait, 2026-12-06)
 	# Overlay content scrolls; bring the target into view the way a player
 	# would by scrolling, or a click aimed at it lands somewhere else.
 	var parent := control.get_parent()

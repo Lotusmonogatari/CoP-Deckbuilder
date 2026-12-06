@@ -249,6 +249,7 @@ func _go_in_on(office: Node, level_id: String) -> bool:
 
 func _click(control: Control) -> bool:
 	await get_tree().process_frame
+	await UiWait.settled(get_tree(), control)   # let the target come to rest before pressing it (UiWait, 2026-12-06)
 	var rect := control.get_global_rect()
 	if rect.size.x <= 0.0 or rect.size.y <= 0.0:
 		_failures.append("%s has no size, so nothing could click it" % control.name)

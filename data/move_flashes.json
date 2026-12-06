@@ -4,10 +4,10 @@
     "side": "player",
     "move": "attack",
     "colour": null,
-    "width_px": 5.0,
+    "width_px": 10.0,
     "strength": 0.8,
-    "hold_seconds": 0.15,
-    "fade_seconds": 0.65,
+    "hold_seconds": 0.3,
+    "fade_seconds": 1.3,
     "notes": "Draft 2026-11-13. Colour blank = the character's Characters-list colour (party colour for parliament opponents; the player's own party). Or \"R, G, B\"."
   },
   {
@@ -15,10 +15,10 @@
     "side": "player",
     "move": "gain",
     "colour": null,
-    "width_px": 5.0,
+    "width_px": 10.0,
     "strength": 0.8,
-    "hold_seconds": 0.15,
-    "fade_seconds": 0.65,
+    "hold_seconds": 0.3,
+    "fade_seconds": 1.3,
     "notes": null
   },
   {
@@ -26,10 +26,10 @@
     "side": "player",
     "move": "guard",
     "colour": null,
-    "width_px": 5.0,
+    "width_px": 10.0,
     "strength": 0.8,
-    "hold_seconds": 0.15,
-    "fade_seconds": 0.65,
+    "hold_seconds": 0.3,
+    "fade_seconds": 1.3,
     "notes": null
   },
   {
@@ -37,10 +37,10 @@
     "side": "player",
     "move": "hit",
     "colour": null,
-    "width_px": 5.0,
+    "width_px": 10.0,
     "strength": 0.8,
-    "hold_seconds": 0.15,
-    "fade_seconds": 0.65,
+    "hold_seconds": 0.3,
+    "fade_seconds": 1.3,
     "notes": null
   },
   {
@@ -48,10 +48,10 @@
     "side": "player",
     "move": "defeat",
     "colour": null,
-    "width_px": 5.0,
+    "width_px": 10.0,
     "strength": 0.8,
-    "hold_seconds": 0.15,
-    "fade_seconds": 0.65,
+    "hold_seconds": 0.3,
+    "fade_seconds": 1.3,
     "notes": null
   },
   {
@@ -59,10 +59,10 @@
     "side": "player",
     "move": "victory",
     "colour": null,
-    "width_px": 5.0,
+    "width_px": 10.0,
     "strength": 0.8,
-    "hold_seconds": 0.15,
-    "fade_seconds": 0.65,
+    "hold_seconds": 0.3,
+    "fade_seconds": 1.3,
     "notes": null
   },
   {
@@ -70,10 +70,10 @@
     "side": "opponent",
     "move": "attack",
     "colour": null,
-    "width_px": 5.0,
+    "width_px": 10.0,
     "strength": 0.8,
-    "hold_seconds": 0.15,
-    "fade_seconds": 0.65,
+    "hold_seconds": 0.3,
+    "fade_seconds": 1.3,
     "notes": null
   },
   {
@@ -81,10 +81,10 @@
     "side": "opponent",
     "move": "gain",
     "colour": null,
-    "width_px": 5.0,
+    "width_px": 10.0,
     "strength": 0.8,
-    "hold_seconds": 0.15,
-    "fade_seconds": 0.65,
+    "hold_seconds": 0.3,
+    "fade_seconds": 1.3,
     "notes": null
   },
   {
@@ -92,10 +92,10 @@
     "side": "opponent",
     "move": "guard",
     "colour": null,
-    "width_px": 5.0,
+    "width_px": 10.0,
     "strength": 0.8,
-    "hold_seconds": 0.15,
-    "fade_seconds": 0.65,
+    "hold_seconds": 0.3,
+    "fade_seconds": 1.3,
     "notes": null
   },
   {
@@ -103,10 +103,10 @@
     "side": "opponent",
     "move": "hit",
     "colour": null,
-    "width_px": 5.0,
+    "width_px": 10.0,
     "strength": 0.8,
-    "hold_seconds": 0.15,
-    "fade_seconds": 0.65,
+    "hold_seconds": 0.3,
+    "fade_seconds": 1.3,
     "notes": null
   },
   {
@@ -114,10 +114,10 @@
     "side": "opponent",
     "move": "defeat",
     "colour": null,
-    "width_px": 5.0,
+    "width_px": 10.0,
     "strength": 0.8,
-    "hold_seconds": 0.15,
-    "fade_seconds": 0.65,
+    "hold_seconds": 0.3,
+    "fade_seconds": 1.3,
     "notes": null
   },
   {
@@ -125,10 +125,10 @@
     "side": "opponent",
     "move": "victory",
     "colour": null,
-    "width_px": 5.0,
+    "width_px": 10.0,
     "strength": 0.8,
-    "hold_seconds": 0.15,
-    "fade_seconds": 0.65,
+    "hold_seconds": 0.3,
+    "fade_seconds": 1.3,
     "notes": null
   }
 ]

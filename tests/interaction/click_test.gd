@@ -250,6 +250,7 @@ func _drag(from: Vector2, to: Vector2, steps: int = 12) -> void:
 ## A real press and release at the control's own screen position.
 func _click(control: Control) -> void:
 	await get_tree().process_frame
+	await UiWait.settled(get_tree(), control)   # let the target come to rest before pressing it (UiWait, 2026-12-06)
 	var rect := control.get_global_rect()
 	if rect.size.x <= 0.0 or rect.size.y <= 0.0:
 		_failures.append("%s has no size, so nothing could click it" % control.name)

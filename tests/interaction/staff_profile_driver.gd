@@ -159,6 +159,7 @@ func _click(control: Control) -> void:
 		_failures.append("a button this test needed does not exist")
 		return
 	await get_tree().process_frame
+	await UiWait.settled(get_tree(), control)   # let the target come to rest before pressing it (UiWait, 2026-12-06)
 	# The profile is longer than the screen (it shows Loyalty and pay too): a
 	# player scrolls to a button before pressing it, so this does as well.
 	var node: Node = control

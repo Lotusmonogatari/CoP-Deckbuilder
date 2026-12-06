@@ -76,6 +76,25 @@ func _run() -> void:
 	_expect(not moved, "the scroll place never moved after the assignment")
 	_expect(worst_alpha > 0.99, "the screen was never hidden")
 	_expect(panel.current_frame() != null and panel.current_frame().row_named("ItemsCard") == items_card, "a card the assignment did not touch is the very same node")
+
+	# A tester's idea (2026-12-04): No Assignment on a task nobody has still leaves the pop-up.
+	var free_uid := ""
+	for entry: Dictionary in GameState.staff_day_pool:
+		if not (GameState.staff_day_plan.values() as Array).any(func(list: Variant) -> bool: return (list as Array).has(str(entry["uid"]))):
+			free_uid = str(entry["uid"])
+			break
+	if free_uid != "":
+		var popup := office.get("_task_popup_panel") as Overlay
+		office.call("_on_task_tapped", free_uid)
+		await get_tree().create_timer(0.5).timeout
+		var plan_now := var_to_str(GameState.staff_day_plan)
+		var none := popup.find_child("NoAssignmentButton", true, false) as Button
+		_expect(none != null and not none.disabled, "No Assignment can be pressed on a task nobody has")
+		if none != null:
+			await _click(none)
+			await get_tree().create_timer(0.3).timeout
+			_expect(not popup.visible, "pressing No Assignment on a task nobody has closes the pop-up")
+			_expect(var_to_str(GameState.staff_day_plan) == plan_now, "and changes nothing")
 	_finish()
 
 
@@ -84,6 +103,7 @@ func _click(control: Variant) -> void:
 		_failures.append("a control this test needed does not exist")
 		return
 	await get_tree().process_frame
+	await UiWait.settled(get_tree(), control)   # let the target come to rest before pressing it (UiWait, 2026-12-06)
 	var where: Vector2 = get_viewport().get_screen_transform() * (control as Control).get_global_rect().get_center()
 	for pressed in [true, false]:
 		var event := InputEventMouseButton.new()

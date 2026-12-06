@@ -168,6 +168,8 @@ func _on_node_added(node: Node) -> void:
 	if node.get_parent() == get_tree().root and node is Control and UiStyle.sync():
 		_build_button_outlines()
 		_recolour_outlines()
+	if node is BaseButton:
+		PressFlash.attach(node as BaseButton)   # a gold confirmation for every press (2026-12-06)
 	if node is Button and node.get_class() == "Button":
 		_mark_cancel(node as Button)
 	if node is MarginContainer and node.name in NAMES:

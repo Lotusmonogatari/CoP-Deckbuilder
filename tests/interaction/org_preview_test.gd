@@ -104,6 +104,7 @@ func _check() -> void:
 
 func _click(control: Control) -> void:
 	await get_tree().process_frame
+	await UiWait.settled(get_tree(), control)   # let the target come to rest before pressing it (UiWait, 2026-12-06)
 	var where := HandPoint.center(control)
 	var in_window: Vector2 = get_viewport().get_screen_transform() * where
 	for pressed in [true, false]:

@@ -286,6 +286,7 @@ func _play_affordable_cards(screen: Node) -> void:
 
 func _click(control: Control) -> void:
 	await get_tree().process_frame
+	await UiWait.settled(get_tree(), control)   # let the target come to rest before pressing it (UiWait, 2026-12-06)
 	# The question is also said aloud as a cue, which blocks the choices until it is tapped away: clear it
 	# before clicking an answer or Continue, as the next real tap would.
 	if str(control.name).begins_with("Choice") or str(control.name) == "ContinueButton":

@@ -3090,3 +3090,40 @@ Going to the tracks counts as a move there, so the 50 tracks overheard lines can
 | New workbook | Your upload was built on the merged one, so the cleanup edits survived. 42 venue lines were reworded; the data was re-exported. |
 | Opponent pictures | OP60 (Migimura Okamuradonzai), OP65 (Nonaka Tomiko) and OP111 (Reiko Habutae, neutral only) are in `assets/characters/opponents/`; pictures are found by ID, so nothing needed wiring. |
 | Minister profiles | Ten new Library Documents rows (LD04 to LD13) use a new category, `minister_profile`. The Library has a heading for it (Text row `codex.category_minister_profile`, a draft). A row with neither a Body nor an Unlock stays hidden (the export warns instead of failing) until you fill both in. No change to how documents are unlocked. |
+
+## Gate and performance: faster, steadier checks and a measured baseline (2026-12-06, Cameron; branch `ccr-f53f8c6a-hvcfh4`)
+
+Cameron asked for the gate to be more accurate and faster and for game performance to be assessed, then said "Go with 1-6". Nothing in the game's rules, data or art changed.
+
+| What | Detail |
+|---|---|
+| **Steadier click tests** | New `UiWait` (`tests/interaction/ui_wait.gd`): `until` waits for a fact, `settled` waits for a control to stop moving. The `_click` of 39 drivers now lets its target settle before pressing it, the cause of most past flakes (a click landing on a pop-up that was still fitting). 7 unit tests in `tests/test_ui_wait.gd`. Five flake-prone tests (`aspect_matrix`, `hand_input`, `requests`, `scene_activation`, `venue`) passed 20 of 20 runs eight at a time on four cores. |
+| **`aspect_matrix_test`** | Already fixed on 2026-11-29 (`LineFit`); the brief still called it open and now says so correctly. |
+| **Gate helpers** | `tools/verify.sh --rerun-failed` (a failed click test is run once more alone; passing alone is a loud warning, never a silent pass), a per-run history in `.tools/gate_history.tsv` read by `tools/gate_history.sh`, slowest-first ordering of the click tests (`tools/gate_order.py`), JOBS from the core count (at most 4). `tools/test_gate_tools.py` is part of the data stage. Importing is only about 6 seconds once cached, so there was nothing to gain there. |
+| **`tools/affected.py`** | Lists the unit tests, click tests and sweep a change needs, from the files changed since `main`; `--run` runs them. A change to a shared class (GameState, Text, the autoloads, `data/`) says to run `tools/verify.sh --quick`. A guide for working; the full gate stays the merge gate. |
+| **Performance baseline** | `tools/bench.sh` run today (`design/bench/now_2026-12-06.json`, against `baseline.json` of 2026-10-11). Data loading takes about 1.0 to 1.2 s now (was about 0.1 s; read and parse of the 15 MB of JSON is about 0.37 s, the rest is checking and building lookups) and the game holds about 190 MB at start (was 53 MB). Screen and panel times are noisy on a shared machine and are not a reliable comparison. |
+| **Textures** | `tools/texture_report.py` lists video memory per folder: about 3 GB if every picture were loaded at once, but a screen holds a background and a few portraits (the benchmark saw 48 to 207 MB resident). VRAM compression was tried on three portraits and reverted: it saves about 75% per picture and imports in about 0.02 s each, but it visibly softens the line art (see `design/bench/texture_trial_VI71_2026-12-06.png`). No art was changed; this is Cameron's call. |
+
+## A tester's idea: No Assignment always leaves the task pop-up (2026-12-06, a tester's report of 2026-12-04; branch `ccr-f53f8c6a-hvcfh4`)
+
+| What | Detail |
+|---|---|
+| The report | On a task nobody had been given, the No Assignment button was greyed, so the only way out of the pop-up was Close. The tester expected it to leave the screen. |
+| The fix | No Assignment is now pressable on any task or item pop-up. With nobody on it, pressing it simply closes the pop-up and changes nothing; with someone on it, it takes the task back as before. It is greyed only when the day is locked (nothing can be taken back then). |
+| Checks | `test_staff_assignments_view` covers the three cases (nobody on the task, someone on it, day locked); `assign_in_place_test` now presses it with a real click on a free task and sees the pop-up close with the plan unchanged. |
+
+## Gold press confirmation on every button (2026-12-06, Cameron; branch `ccr-f53f8c6a-hvcfh4`)
+
+Cameron: on screens that change little (the Market, a visitor's answers) the only feedback to a press was the buzz or a big change, so a pressed button should confirm for one second, in the gold used elsewhere.
+
+| What | Detail |
+|---|---|
+| The effect | A pressed button is lit by a translucent gold plate with a solid gold edge (the cue banner's gold) that fades out over one second. Pressing again restarts the fade. Seen in all three looks; the plate follows the button's rounded corners. |
+| Why a plate, not a tint | The sample code tints the button (`self_modulate`). A tint multiplies, so gold over the dark Woodblock and Broadcast buttons would hardly show; the plate shows on light and dark buttons alike, costs nothing until a press, and is removed after the fade. The sample also tweened gold to gold (it never faded back); this one fades out. |
+| Where it applies | Every button, set up once by `Layout` as each node enters the tree (`scripts/ui/PressFlash.gd`), so no screen needed an edit. Hand cards keep their own raise-and-zoom and never flash; any other control can opt out with `set_meta("no_press_flash", true)`. |
+| Your numbers | Balance rows **Press Flash: Seconds** (1; 0 turns it off) and **Press Flash: Strength** (0.6; how solid the gold fill is at its brightest). |
+| Checks | `tests/test_press_flash.gd` (6 tests). `FLASH_BUTTON=first` on `tools/office_screen_shots.tscn` draws a button mid-flash. The economy map was regenerated for the two new Balance rows. |
+
+## Battle halo doubled: twice as wide, twice as long (2026-12-06, Cameron; branch `ccr-f53f8c6a-hvcfh4`)
+
+Cameron asked for the colour halo behind the player and the opponent to reach twice as far from the picture and stay on screen twice as long. This is data only: the Move Flashes tab's 12 rows (every move, both sides) went from Width 5 px to 10 px, Hold 0.15 s to 0.3 s and Fade 0.65 s to 1.3 s, so a flash now lasts 1.6 seconds instead of 0.8. Strength (0.8) and colours are unchanged. No code changed; a different width or length per move is still just a different row. I did not capture a battle screenshot of the wider halo: the shader and layer size themselves from the row's width, and `test_move_flash` passes.

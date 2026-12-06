@@ -110,7 +110,7 @@ The dues limit (`dues_limit_cap_percent` of the Funds cap: 90,000円 at the star
 
 Balance and Rules rows whose key is named in no catalog row's Amount, Caps, Inputs, Source or Difficulty (a warning, not a failure). 83 presentation levers (images, scrolling, cue timing, colours and the like) are left out of this list.
 
-309 levers in 69 groups (by the first word of the key):
+311 levers in 69 groups (by the first word of the key):
 
 - **accusation** (1): `accusation_triggers`
 - **audience** (1): `audience_scale_largest_bonus`
@@ -149,7 +149,7 @@ Balance and Rules rows whose key is named in no catalog row's Amount, Caps, Inpu
 - **pass** (1): `pass_energy_penalty`
 - **patron** (32): `patron_ally_fail_standing`, `patron_ally_pass_standing`, `patron_amend_reward_percent`, `patron_default_margin`, `patron_default_yes_floor`, `patron_fail_standing`, `patron_favor_decline_cost`, `patron_favor_pass_standing`, `patron_favor_rival_penalty`, `patron_favor_threshold`, `patron_flagship_decline_cost`, `patron_flagship_default_yes_floor`, `patron_flagship_discount_after_failed_favor`, `patron_flagship_pass_standing`, `patron_flagship_rival_penalty`, `patron_flagship_threshold`, `patron_free_backing_units`, `patron_request_tries`, `patron_requests_waiting_at_once`, `patron_rival_fail_standing`, `patron_visit_friend_a`, `patron_visit_friend_b`, `patron_visit_friend_c`, `patron_visit_friend_d`, `patron_visit_patron_a`, `patron_visit_patron_b`, `patron_visit_patron_c`, `patron_visit_patron_d`, `patron_visit_rival_a`, `patron_visit_rival_b`, `patron_visit_rival_c`, `patron_visit_rival_d`
 - **poll** (6): `poll_every_weeks_building`, `poll_every_weeks_late`, `poll_margin_building`, `poll_margin_campaign`, `poll_margin_final`, `poll_margin_mustering`
-- **press** (1): `press_answer_timer`
+- **press** (3): `press_flash_seconds`, `press_flash_strength`, `press_answer_timer`
 - **promise** (1): `promise_default_deadline_hours`
 - **questions** (1): `questions_own_share_percent`
 - **report** (7): `report_action_log_length`, `report_enabled`, `report_hold_fingers`, `report_hold_seconds`, `report_layout_watch`, `report_max_paste_characters`, `report_max_saved`

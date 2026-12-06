@@ -151,6 +151,7 @@ func _click(control: Control) -> void:
 		_failures.append("a button this test needed does not exist")
 		return
 	await get_tree().process_frame
+	await UiWait.settled(get_tree(), control)   # let the target come to rest before pressing it (UiWait, 2026-12-06)
 	var parent := control.get_parent()
 	while parent != null and not (parent is ScrollContainer):
 		parent = parent.get_parent()

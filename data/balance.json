@@ -479,5 +479,7 @@
   "opponent_cues_ally_line_chance": 25,
   "look_hold_seconds": 2,
   "look_hold_fingers": 2,
+  "press_flash_seconds": 1,
+  "press_flash_strength": 0.6,
   "xp_tiers": {}
 }
