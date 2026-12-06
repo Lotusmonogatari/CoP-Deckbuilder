@@ -285,8 +285,7 @@ static func van_card(look: Dictionary, on_buy: Callable) -> PanelContainer:
 	card.name = "CampaignVanCard"
 	var column := card.get_node("Column") as VBoxContainer
 	column.add_child(_small("VanIntro", Text.say("campaign.van.intro")))
-	if skinned(look):
-		column.add_child(CampaignSkinParts.van_picture())
+	column.add_child(CampaignSkinParts.van_picture())   # in every look (2026-12-06, Cameron)
 	var tier := GameState.campaign_van_tier
 	column.add_child(_small("VanOwned", Text.say("campaign.van.none") if tier < 0 else Text.say("campaign.van.owned", {"tier": tier})))
 	for step in range(0, 3):
