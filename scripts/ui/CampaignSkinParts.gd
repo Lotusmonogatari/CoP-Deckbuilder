@@ -163,8 +163,25 @@ static func badge(look: Dictionary, tier: int, filled: bool) -> Control:
 
 # --- The van ------------------------------------------------------------------------------------------------------------------------------
 
-## The van art with the player's name written on its side panel (the red strip), in the accent's ink.
+## The player's own van picture for the van tier they have (2026-12-06, Cameron's art: `assets/campaign/PCxx_VAN_1` to `_3` for tiers 0 to 2; their
+## signs already carry the party or the name). With no van yet it shows the first one faded. When the picture is not there, the older drawn van
+## stands in (the skin's SVG with the player's name on its side).
 static func van_picture(look: Dictionary, player_name: String) -> Control:
+	var tier := clampi(GameState.campaign_van_tier, 0, 2)
+	var path := "res://assets/campaign/%s_VAN_%d.png" % [GameState.protagonist_id, tier + 1]
+	if ResourceLoader.exists(path):
+		var holder := Control.new()
+		holder.name = "VanPicture"
+		holder.custom_minimum_size = Vector2(OfficeFrameStyles.len_px(230.0), OfficeFrameStyles.len_px(184.0))
+		var art := TextureRect.new()
+		art.name = "VanArt"
+		art.texture = load(path) as Texture2D
+		art.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		art.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		art.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+		art.modulate.a = 1.0 if GameState.campaign_van_tier >= 0 else 0.45
+		holder.add_child(art)
+		return holder
 	var width := OfficeFrameStyles.len_px(230.0)
 	var accent_hex := "#" + (look["accent"] as Color).to_html(false)
 	var own_accent := UiStyles.token(UiStyle.idx(), str(look["skin"]), "colour", "accent").to_upper()
