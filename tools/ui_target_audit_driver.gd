@@ -48,9 +48,12 @@ func _run() -> void:
 	venues_office._venues.show_venue("VN06")
 	await get_tree().create_timer(0.5).timeout
 	_measure("Office > station concourse")
-	venues_office._venues._open_station_mode(Travel.PASS)
+	venues_office._venues._open_station_mode(Travel.fast_mode(DataDB.balance, GameState.protagonist_id))
 	await get_tree().create_timer(0.5).timeout
 	_measure("Office > station areas open")
+	venues_office._venues._show_tracks("VN06")
+	await get_tree().create_timer(0.5).timeout
+	_measure("Office > station tracks")
 	venues_office._venues.show_venue("VN02")
 	await get_tree().create_timer(0.5).timeout
 	_measure("Office > Library activities")

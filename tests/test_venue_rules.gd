@@ -85,6 +85,12 @@ func test_a_district_places_name_and_picture_follow_the_office() -> void:
 	assert_eq(VenueRules.fill_office("{office} Station", ""), "{office} Station", "no office known: left as written")
 
 
+func test_a_station_has_a_tracks_picture_only_when_one_exists() -> void:
+	var have := ["AREA_SUPER_STATION", "AREA_SUPER_STATION_TRACKS"]
+	var exists := func(id: String) -> bool: return have.has(id)
+	assert_eq(VenueRules.tracks_background("AREA_SUPER_STATION", exists), "AREA_SUPER_STATION_TRACKS")
+	assert_eq(VenueRules.tracks_background("AREA_DAIKOKU_STATION", exists), "", "a District station is one screen")
+	assert_eq(VenueRules.tracks_background("", exists), "")
 
 
 func test_the_travel_kind_is_built() -> void:

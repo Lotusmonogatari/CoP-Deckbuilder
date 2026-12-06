@@ -19,6 +19,8 @@ var _map_panel: Overlay
 var _venue_panel: Overlay
 var _line_panel: Overlay
 var _tips_panel: Overlay
+## The tracks screen of the Capitol's station, over the concourse (so its Back control returns to the concourse).
+var _tracks_panel: Overlay
 ## What was just done at a venue (a costed activity's result card), over the venue's screen.
 var _result_panel: Overlay
 var _result_venue := ""
@@ -51,6 +53,7 @@ func setup(office: Control, after_button: Button, open_coach_page: Callable, on_
 	_line_panel.confirmed.connect(_on_keep_listening)
 	_line_panel.closed.connect(_on_line_closed)
 	_tips_panel = _panel("TipsPanel")
+	_tracks_panel = _panel("StationTracksPanel")
 	_paperwork_panel = _panel("PaperworkPanel")
 	_paperwork_panel.confirmed.connect(_paperwork_confirmed)
 	_result_panel = _panel("VenueResultPanel")
@@ -518,8 +521,10 @@ func _on_result_closed() -> void:
 
 
 # --- Stations (travel at the stations, 2026-11-24) ----------------------------------------------------------------------------------
-# Trips leave from the stations. Every station is one screen with two phases: the ways to go, and under the one pressed its areas
-# with the slider that takes the trip (a train, a car or a plane). The trip itself (the confirm sheet, the fade card, the
+# Trips leave from the stations. In each, the ways to go are listed and under the one pressed its areas, with the slider that takes the
+# trip (a train, a car or a plane). The Capitol's station (Sapporo Super Station) has two screens: the concourse, with the car or plane
+# and a button to the tracks, and the tracks, with the rail pass or a paid ticket and the train slider (2026-12-06, Cameron). The
+# District office's station is one screen with all four ways. The trip itself (the confirm sheet, the fade card, the
 # arrival) is the Office's; this draws the screens and calls it through `_trip_hooks`.
 
 func _hooks() -> Dictionary:
@@ -544,13 +549,17 @@ func _open_station_mode(mode: String) -> void:
 
 ## The station screen drawn last, so a pick of the rail pass or a paid ticket draws it again.
 var _station_venue := ""
+var _station_on_tracks := false
 
 
 func _redraw_station() -> void:
-	show_venue(_station_venue)
+	if _station_on_tracks:
+		_show_tracks(_station_venue)
+	else:
+		show_venue(_station_venue)
 
 
-## Going to a place (the Go button): counts a move, and on the N-th a line is overheard first (OverheardLines); Continue then
+## Going to a place (the Go button, or To the tracks): counts a move, and on the N-th a line is overheard first (OverheardLines); Continue then
 ## opens the place. The place's screen is drawn only after the line, so the move is not lost if the player leaves.
 func _go_to(venue_id: String, screen: String) -> void:
 	GameState.record_venue_visit(venue_id)
@@ -567,7 +576,10 @@ func _go_to(venue_id: String, screen: String) -> void:
 func _enter_place(venue_id: String, screen: String) -> void:
 	_continue_to = {}
 	_station_mode = ""   # a station is entered with its ways of going closed
-	show_venue(venue_id)
+	if screen == "tracks":
+		_show_tracks(venue_id)
+	else:
+		show_venue(venue_id)
 
 
 func _picture(art_id: String, height: float) -> PlaceholderArt:
@@ -583,14 +595,42 @@ func _picture(art_id: String, height: float) -> PlaceholderArt:
 func _show_station(venue: Dictionary, activity: Dictionary) -> void:
 	var venue_id := str(venue.get("venue_id", ""))
 	_station_venue = venue_id
+	_station_on_tracks = false
 	var look := OfficeFrameStyles.look()
 	var hooks := _hooks()
-	# Two phases on one screen (2026-12-04, Cameron): the ways to go, and under the one pressed its areas with the slider that takes the trip.
-	var rows: Array[Control] = [_picture(str(venue.get("background", "")), 460), UiKit.line(str(venue.get("blurb", ""))),
-		StationViews.departures_card(look, str(activity.get("name", "")), hooks, _station_mode)]
+	# Two phases (2026-12-04, Cameron): the ways to go, and under the one pressed its areas with the slider that takes the trip. The Capitol's
+	# concourse leaves the trains to the tracks screen; a District station lists all four ways on its one screen.
+	var at_district := str(venue.get("zone", "")) == VenueRules.ZONE_DISTRICT
+	var rows: Array[Control] = [_picture(str(venue.get("background", "")), 460), UiKit.line(str(venue.get("blurb", "")))]
+	if not at_district:
+		var tracks := Button.new()
+		tracks.name = "ToTracksButton"
+		tracks.custom_minimum_size = Vector2(0, OfficeFrameStyles.touch_height())
+		tracks.text = Text.say("station.to_tracks")
+		OfficeFrameStyles.dress_card_button(tracks, look, true)
+		TravelText.dress_mode_icon(tracks, Travel.PASS, 90.0)
+		tracks.pressed.connect(_go_to.bind(venue_id, "tracks"))
+		rows.append(tracks)
+	rows.append(StationViews.departures_card(look, str(activity.get("name", "")), hooks, _station_mode, at_district))
 	var frame := OfficeScreenFrame.new()
 	frame.setup({"title": str(venue.get("name", venue_id)), "subtitle": str(venue.get("name_jp", "")), "chips": _chips(), "rows": rows})
 	_venue_panel.open_frame(frame, Text.say("venue.screen_back"))
+
+
+## The tracks: the station's second picture, the rail pass or paid ticket switch and the train slider.
+func _show_tracks(venue_id: String) -> void:
+	var venue := GameState.venue_row(venue_id)
+	_station_venue = venue_id
+	_station_on_tracks = true
+	var look := OfficeFrameStyles.look()
+	var hooks := _hooks()
+	var picture_id := VenueRules.tracks_background(str(venue.get("background", "")),
+		func(id: String) -> bool: return ArtLoader.exists(ArtLoader.folder("background") + id + ".png"))
+	var rows: Array[Control] = [_picture(picture_id if not picture_id.is_empty() else str(venue.get("background", "")), 460),
+		UiKit.line(Text.say("station.tracks_blurb")), StationViews.tracks_card(look, hooks)]
+	var frame := OfficeScreenFrame.new()
+	frame.setup({"title": Text.say("station.tracks_title"), "subtitle": Text.say("station.tracks_title_jp"), "chips": _chips(), "rows": rows})
+	_tracks_panel.open_frame(frame, Text.say("station.back_concourse"))
 
 
 ## Every venue screen closed: the Office calls this when a trip begins, so the other office is what shows when the card fades.
@@ -598,7 +638,7 @@ func close_all() -> void:
 	_after_result = Callable()
 	_result_venue = ""   # a trip leaves; the venue screen is not drawn again behind it
 	_library.close_all()
-	for panel: Overlay in [_result_panel, _line_panel, _venue_panel, _map_panel, _tips_panel]:
+	for panel: Overlay in [_result_panel, _tracks_panel, _line_panel, _venue_panel, _map_panel, _tips_panel]:
 		if panel != null and panel.visible:
 			panel.close()
 

@@ -430,3 +430,4 @@ The September and October 2026 work is summarized at the top of `design/CHANGELO
 - The station in two phases: ways to go, then where, with a train, car or plane slider (2026-12-04, Cameron; branch `ccr-f53f8c6a-hvcfh4`)
 - Two fingers held for two seconds change the look; `requests_test` joins the flake list (2026-12-04, Cameron; branch `ccr-f53f8c6a-hvcfh4`)
 - Cleanup pass: the old tracks screen and 20 dropped Text rows (2026-12-06, Cameron; branch `ccr-f53f8c6a-hvcfh4`)
+- The tracks come back for trains; car and plane stay on the concourse (2026-12-06, Cameron; branch `ccr-f53f8c6a-hvcfh4`)

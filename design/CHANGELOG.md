@@ -3060,3 +3060,15 @@ At Cameron's word ("Work on clean up candidates"), three groups were removed. No
 | Text rows | 20 rows nothing asks for were deleted from the Text tab (the Week's End and new-week lines struck on 12-03, the venue line counter and gossip note, three Campaign Office rows, the station's tracks and concourse lines, and a few others). The list is in `design/CLEANUP_CANDIDATES.md`. |
 | Tracks screen | The station has been one two-phase screen since 12-04, so the code for the second "tracks" screen, its pop-up, its picture lookup and that lookup's test were removed. |
 | Left alone | Rows and code still in use (a test or a screen asks for them), the old-save migration (`LEGACY_MANUAL_PATH`) and the 50 overheard tracks lines: each is listed in `CLEANUP_CANDIDATES.md` with the reason. |
+
+## The tracks come back for trains; car and plane stay on the concourse (2026-12-06, Cameron; branch `ccr-f53f8c6a-hvcfh4`)
+
+Cameron's direction, confirmed with mock-ups: "The player can visit the tracks for the train travel options. The car and plane travel and destination selection are on the super station screen."
+
+| Where | What the player sees |
+|---|---|
+| Sapporo Super Station (concourse) | A **To the tracks** button with the train icon, and the Departures card with the protagonist's own plane or car. Pressing it opens its Where to list and the car or plane slider, as on 12-04. |
+| The tracks (second screen, Back returns to the concourse) | The tracks picture, a **switch** between Rail pass and Paid train ticket (greyed with none left), and one Where to card with the train slider. |
+| District office's station | Unchanged: one screen with all four ways. |
+
+Going to the tracks counts as a move there, so the 50 tracks overheard lines can be heard again. The five Text rows removed in the cleanup earlier today (`station.to_tracks`, `station.tracks_title`, `station.tracks_title_jp`, `station.tracks_blurb`, `station.back_concourse`) are back, and so are `VenuesController._show_tracks` and `VenueRules.tracks_background`. Tests, the screenshot tool (`STATION_OPEN=tracks`) and the audits follow the new layout. Wording is a draft for Cameron.
