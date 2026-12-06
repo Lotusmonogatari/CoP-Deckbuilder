@@ -113,8 +113,12 @@ func _run() -> void:
 	_expect(not look.is_empty(), "the tipped level is on the list")
 	if not look.is_empty():
 		await _click(look[look.size() - 1])
-		await get_tree().create_timer(0.8).timeout
 		var briefing := office.get_node("%BriefingPanel") as Overlay
+		# The briefing draws a moment after the click; on a loaded machine it is polled for up to five seconds.
+		for _poll in 50:
+			await get_tree().create_timer(0.1).timeout
+			if briefing.visible and briefing.find_child("TipMark_" + stage_id, true, false) != null:
+				break
 		_expect(briefing.visible and briefing.find_child("TipMark_" + stage_id, true, false) != null, "the briefing marks the tipped room")
 	OS.set_environment("COP_NO_RANDOM_EVENTS", "1")
 	await _activities(office)

@@ -163,8 +163,8 @@ func _one(style: String) -> void:
 			if not counter.z_as_relative or counter.z_index >= card.z_index:
 				_failures.append("%s: the %s box is not under the held card" % [style, counter.name])
 				break)
-	# The play follows the drop after a short animation; a loaded machine needs longer than 0.4 s, so it is polled for up to two seconds.
-	for _poll in 20:
+	# The play follows the drop after a short animation; a loaded machine needs longer than 0.4 s, so it is polled for up to six seconds.
+	for _poll in 60:
 		await get_tree().create_timer(0.1).timeout
 		if screen.engine.state.hand.size() < held or screen.engine.state.energy < energy:
 			break
