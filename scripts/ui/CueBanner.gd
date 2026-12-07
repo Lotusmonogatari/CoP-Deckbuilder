@@ -124,12 +124,14 @@ func _process(delta: float) -> void:
 ## smaller line underneath — what the move did. An empty line says nothing.
 ## `edge` replaces the gold top and bottom lines for this one cue (Cameron,
 ## 2026-11-12: a lost Act shows the party colour or crimson); the default,
-## fully transparent, means gold.
+## fully transparent, means gold. `tag_right` puts the speaker's name block on the right-hand end of the cue
+## while the cue keeps its side's colour, slide and slant (Cameron, 2026-12-07: a staff member speaking in a
+## stage transition is blue like the player but names themselves on the right; the player's name stays left).
 func say(side: int, speaker: String, line: String, detail: String = "",
-		edge: Color = Color(0.0, 0.0, 0.0, 0.0)) -> void:
+		edge: Color = Color(0.0, 0.0, 0.0, 0.0), tag_right: bool = false) -> void:
 	if line.strip_edges().is_empty():
 		return
-	_queue.append({"side": side, "speaker": speaker, "line": line, "detail": detail, "edge": edge})
+	_queue.append({"side": side, "speaker": speaker, "line": line, "detail": detail, "edge": edge, "tag_right": tag_right})
 	if not _busy and not _suppressed:
 		_show_next()
 
@@ -351,7 +353,7 @@ func _present(entry: Dictionary) -> void:
 	_limit_tag_width()
 	_tag.visible = not _speaker.text.is_empty()
 	_tag.size_flags_horizontal = (Control.SIZE_SHRINK_CENTER if entry["side"] == PHASE
-		else (Control.SIZE_SHRINK_BEGIN if entry["side"] == PLAYER else Control.SIZE_SHRINK_END))
+		else (Control.SIZE_SHRINK_END if entry["side"] == OPPONENT or bool(entry.get("tag_right", false)) else Control.SIZE_SHRINK_BEGIN))
 	_line.text = str(entry["line"])
 	_detail.text = str(entry["detail"])
 	_detail.visible = not _detail.text.is_empty()

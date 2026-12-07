@@ -112,7 +112,7 @@
   "assign.items_none": "You hold no coffee or tea. They are sold in the Market.",
   "assign.locked_note": "Locked in. The results are shown at the end of the week.",
   "assign.loyalty_line": "Loyalty: {word} · today {count}",
-  "assign.name_xp": "Political Capital",
+  "assign.name_xp": "PC",
   "assign.no_assignment": "No Assignment",
   "assign.no_staff": "Hire staff to do the day's tasks for you.",
   "assign.no_staff_due": "You have no staff, so nobody can do these. Any marked Due that is left undone costs you when the day ends. Hire staff to take them on.",

@@ -478,6 +478,9 @@ static func effects_text(effects: Array, target_name: String = "") -> String:
 				parts.append(Text.say("assign.effect_loyalty", {"amount": amount}))
 			"Loyalty all":
 				parts.append(Text.say("assign.effect_loyalty_all", {"amount": amount}))
+			"XP":
+				# The code's name for Political Capital: on screen it is always PC (Cameron, 2026-12-07: a task's reward read "XP +3").
+				parts.append(Text.say("assign.effect_generic", {"name": Text.say("assign.name_xp"), "amount": amount}))
 			_:
 				parts.append(Text.say("assign.effect_generic", {"name": name, "amount": amount}))
 	return ", ".join(PackedStringArray(parts))

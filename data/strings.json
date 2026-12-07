@@ -7359,7 +7359,7 @@
   {
     "key": "assign.name_xp",
     "where": "Staff Assignments, the name of XP in a change",
-    "english": "Political Capital",
+    "english": "PC",
     "placeholders": null,
     "notes": "2026-11-16 staff assignments (Cameron). Claude's draft."
   },

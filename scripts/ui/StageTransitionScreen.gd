@@ -112,7 +112,10 @@ func _ready() -> void:
 	for speaker: Dictionary in _speakers:
 		var name := _display_name(str(speaker["character_id"]))
 		var side := _banner_side(str(speaker["character_id"]))
-		_banner.say(side, name, str(speaker["character_line"]))
+		# Hired staff keep the player's blue but name themselves on the right of the cue; the player's own name stays on the left
+		# (Cameron, 2026-12-07).
+		var staff_speaks := StageTransition.character_kind(str(speaker["character_id"])) != "opponent"
+		_banner.say(side, name, str(speaker["character_line"]), "", Color(0.0, 0.0, 0.0, 0.0), staff_speaks)
 		_banner.say(CueBanner.PLAYER, str(DataDB.player.get("name_en", "")), str(speaker["player_reply"]))
 
 

@@ -623,7 +623,12 @@ func _show_station(venue: Dictionary, activity: Dictionary) -> void:
 		OfficeFrameStyles.dress_card_button(tracks, look, true)
 		TravelText.dress_mode_icon(tracks, Travel.PASS, 90.0)
 		tracks.pressed.connect(_go_to.bind(venue_id, "tracks"))
-		rows.append(tracks)
+		# The button's dark ink is made for a light card: loose on the dark ground its words could not be seen (a tester's report,
+		# 2026-12-07), so it sits in a card like the Departures list.
+		var tracks_card := OfficeFrameStyles.card(look)
+		tracks_card.name = "ToTracksCard"
+		(tracks_card.get_node("Column") as VBoxContainer).add_child(tracks)
+		rows.append(tracks_card)
 	rows.append(StationViews.departures_card(look, str(activity.get("name", "")), hooks, _station_mode, at_district))
 	var frame := OfficeScreenFrame.new()
 	frame.setup({"title": str(venue.get("name", venue_id)), "subtitle": str(venue.get("name_jp", "")), "chips": _chips(), "rows": rows})
