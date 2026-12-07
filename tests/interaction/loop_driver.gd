@@ -121,13 +121,20 @@ func _walk_the_loop() -> void:
 		elif scene_name == "VisitorScreen":
 			if not await _play_visitor_stage():
 				return
+		elif scene_name == "StageTransitionScreen":
+			# A stage whose Show Transition is Yes opens with a spoken beat: the player taps Continue and lands on the next stage
+			# (the loop test took this screen for "the level is over" and failed whenever one came up, 2026-12-07).
+			await get_tree().create_timer(0.7).timeout
+			(get_tree().current_scene.get_node("%ContinueButton") as Button).pressed.emit()
+			await get_tree().create_timer(0.6).timeout
+			continue
 		else:
 			break
 		played += 1
 		await get_tree().create_timer(0.5).timeout
 
 	if get_tree().current_scene.name != "OfficeScreen":
-		_failures.append("the loop did not return to the Office after %d stage(s)" % played)
+		_failures.append("the loop did not return to the Office after %d stage(s) (the screen showing is %s)" % [played, str(get_tree().current_scene.name)])
 		return
 
 	if played < 1:
