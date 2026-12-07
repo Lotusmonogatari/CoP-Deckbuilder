@@ -916,7 +916,7 @@ SHEETS = {
             "Bar Model", "Energy Mode", "Energy Pool", "Sequence Mode",
             "Opponent Count", "Question Pool", "Reputation Affects Start",
             "Reveal In Briefing", "Loss Ends Level",
-            "Show Transition", "Transition Speaker Count", "Own Party Only",
+            "Show Transition", "Transition Speaker Count", "Own Party Only", "Stage Type",
         ],
         "columns": [
             ("Stage ID", "stage_id", "id"),
@@ -1004,6 +1004,9 @@ SHEETS = {
             # when it has none of its own (a Town Hall about one bill uses
             # ST05's). Blank = its own ID only.
             ("Background ID", "background_id", "str"),
+            # 2026-12-07 (Cameron): which kind of room this is for the vote reading a bill level builds up
+            # (Committee, Caucus or Floor Debate; blank = none). A win in one of these adds to the Read.
+            ("Stage Type", "stage_type", "str"),
         ],
     },
     "Cards": {
@@ -3996,6 +3999,9 @@ def check_rooms(data, report):
                 report.error("Stages", f"{sid} is a Non-combat room but no visitor lists it in the Visitors tab Stage cell")
             elif seated[sid] < seats:
                 report.warn("Stages", f"{sid} seats {seats} visitors but only {seated[sid]} list it")
+        kind = str(stage.get("stage_type") or "").strip()
+        if kind and kind not in ("Committee", "Caucus", "Floor Debate"):
+            report.error("Stages", f"{sid} Stage Type '{kind}' must be Committee, Caucus, Floor Debate or blank")
         raw = str(stage.get("background_id") or "").replace("|", ";")
         for pic in [x.strip() for x in raw.split(";") if x.strip()]:
             if pic in stage_ids or (prefix and pic.startswith(prefix)) or (bg_dir / f"{pic}.png").exists():
@@ -5534,7 +5540,7 @@ def fold_questions(data, report):
             if not (bg_dir / f"{pic}.png").exists() and not pic.startswith("OUT_"):
                 report.warn("Events", f"{ev.get('event_id')}: Image '{pic}' has no file in assets/backgrounds")
     template_rows = {t["template_id"]: t for t in data.get("bill_level_templates", [])}
-    template_tokens = {"PATRON_MEETING", "PATRON_VISIT", "HEARING", "PUBLIC", "CAUCUS", "VOTE", "MP_VISIT", "LOBBYIST_TRADE"}
+    template_tokens = {"PATRON_MEETING", "PATRON_VISIT", "HEARING", "PUBLIC", "CAUCUS", "FLOOR_DEBATE", "VOTE", "MP_VISIT", "LOBBYIST_TRADE"}
     for tid, t in template_rows.items():
         if t.get("kind") not in ("Favor", "Flagship"):
             report.error("Bill Level Templates", f"{tid}: Kind '{t.get('kind')}' must be Favor or Flagship")
