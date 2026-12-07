@@ -144,7 +144,8 @@ func _ready() -> void:
 		_name_label.visible = false
 
 	for cue: Dictionary in _cues:
-		_banner.say(CueBanner.PLAYER, str(cue["staff_name"]), str(cue["text"]))
+		# Staff keep the player's blue but name themselves on the right of the cue; the player's own name stays left (Cameron, 2026-12-07).
+		_banner.say(CueBanner.PLAYER, str(cue["staff_name"]), str(cue["text"]), "", Color(0.0, 0.0, 0.0, 0.0), true)
 	if not _thought_text.is_empty():
 		_banner.say(CueBanner.PLAYER, str(DataDB.player.get("name_en", "")), _thought_text)
 
