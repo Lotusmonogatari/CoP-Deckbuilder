@@ -88,7 +88,7 @@ A level is a row of up to ten stage slots plus rewards, cost and availability.
 
 ## 4. Stages (Stages tab)
 
-A stage is one room. **Mode**: `Combat` (card battle), `Non-combat` (Office Hours-style visitor room), `Vote` (ST23 only), `Visit` and `Trade` (the patron member visit and lobbyist trade, run by the patron machinery). Next free ID: **ST274**. Other next-free IDs today: stage questions **S2540**, player cues **PL3517**, opponent cues **OC3109**, transition dialogue **TD2084**, transition cast **TC223**, transition backgrounds **TB79**, ticker **TK156**.
+A stage is one room. **Mode**: `Combat` (card battle), `Non-combat` (Office Hours-style visitor room), `Vote` (ST23 only), `Visit` and `Trade` (the patron member visit and lobbyist trade, run by the patron machinery). Next free ID: **ST274**. Other next-free IDs today: stage questions **S2930**, player cues **PL3517**, opponent cues **OC3109**, transition dialogue **TD3245**, transition cast **TC223**, transition backgrounds **TB79**, ticker **TK156**.
 
 ### 4.1 The columns that matter
 
@@ -101,6 +101,7 @@ A stage is one room. **Mode**: `Combat` (card battle), `Non-combat` (Office Hour
 | **Sequence Mode** | `single`, `reset` (committees: everything restarts per opponent), `stream` (town hall: clock and gaffes carry), `continuous` (floor debate, caucus). |
 | **Opponent Count** | A number or range. On a Non-combat room it counts **visitors**. More than one opponent in a Combat room needs a non-`single` sequence mode. |
 | **Question Pool** | `press_conference`, `town_hall`, `media_ambush`, `lobbyist_meeting`, `policy_study`, or blank. **Blank means no pool**: only Stage Questions are asked (the old built-in defaults were removed on 2026-10-27, so a copy of a pooled room such as ST05 must set the cell, e.g. `town_hall`). |
+| **Stage Type** | `Committee`, `Caucus`, `Floor Debate` or blank (2026-12-07, Cameron): which room this is for the vote reading a bill level builds up. A new bill room fills it like its family row. Hearings count as Committee. |
 | **Own Party Only** | Yes: seats only the player's own party (the caucus family). |
 | **Reveal In Briefing / Loss Ends Level** | `No` hides a surprise room; Loss Ends Level blank = Yes (press conference and ambush are No). |
 | **Show Transition / Transition Speaker Count** | A beat before the room when it is not a level's first slot. Yes on 233 stages today; blank is No. Every Media Ambush room shows one (Cameron, 2026-12-07): ST19 and the five bill-specific ambush rooms share the same three reporters and nine lines. |
@@ -114,7 +115,7 @@ A stage is one room. **Mode**: `Combat` (card battle), `Non-combat` (Office Hour
 | Family | Rooms | Questions come from |
 |---|---|---|
 | Committees / hearings | ST01, ST09-ST18 | Stage Questions only |
-| Floor debate, caucus, steering | ST02, ST03, ST08 | Stage Questions (usually few) |
+| Floor debate, caucus, steering | ST02, ST03, ST08 | Stage Questions (usually few). **Every Act ends with its own "Floor Debate on {Topic}" (ST292 to ST341, copies of ST02) just before the vote; patron and drafted bills use the generic two-hour ST291.** |
 | Press | ST04 conference, ST19 ambush | `press_conference` / `media_ambush` pool (+ Stage Questions) |
 | Public | ST05 Town Hall, ST06 TV debate | `town_hall` pool / Stage Questions |
 | Interest groups | ST20 Lobbyist, ST21 Policy Study | `lobbyist_meeting` / `policy_study` pool |

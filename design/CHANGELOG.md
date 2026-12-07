@@ -3240,3 +3240,15 @@ The first quick gate after the import found five failures, all fixed: Claude's L
 | Press Conference attacks | The press room has no bar to lose, so every attack card the player plays there shows the damaged face. |
 | Bills that come back | The bill's own result decides, not the player's vote. Passed, or failed with 51 or more Nay votes: never comes back. Failed with 50 or fewer Nays: returns after 1,248 hours (six months), whatever the player voted or if they were absent. The 50 Act levels' Cooldown goes from 7,488 to 1,248 in the Levels tab. A passed bill stays gone (my reading, since the examples were all failures; say if a law should be votable again). |
 | Tests | `test_opponent_faces.gd` (hit rules); `test_lost_act.gd` rewritten for the new rule and the 1,248-hour timer. |
+
+## Floor Debate in every bill level, a Stage Type column, and the first half of its writing (2026-12-07, Cameron)
+
+| Item | What changed |
+|---|---|
+| Stage Type | New Stages-tab column (Committee, Caucus, Floor Debate or blank), filled for 84 committee and hearing rooms, 51 caucus rooms and 52 floor debates. The exporter refuses any other word. A later vote reading will use it. |
+| A Floor Debate per bill | The 50 Acts each end with "Floor Debate on {Topic}" (ST292 to ST341) just before the vote: two hours, a loss lets the level go on, 16,000円 and 40 XP (half of ST02's pay). Acts now take 12 to 24 hours. The new rooms are listed wherever ST02 was (Opponents, cues, questions, the backing that boosts Floor Debates). |
+| Patron and drafted bills | A `FLOOR_DEBATE` step before `VOTE` in all four Bill Level Templates, resolved to the generic two-hour ST291. |
+| First half of the writing | BI01 to BI25 (LV31 to LV55): two questions each for that bill's debate alone (50) and six transition lines each (150): a research assistant, a media spokesperson and the player's own thought, Support and Oppose. All of it is Claude's draft for Cameron to rewrite. BI26 to BI50 come next. |
+| Not changed | The Acts' completion bonuses (10% and 25% of the rooms' total) are not recomputed: `tools/economy_apply.py` also wants to rewrite 148 older stages, so it was left alone. Ask for it when you want the economy re-run. |
+| Tests | New `test_floor_debate_stages.gd`: every bill level has the debate before the vote, a Stage Type is a known kind, the debate is shorter than ST02's and a loss does not end the level, every template ends in a debate then the vote, and any debate with its own writing has two questions and six lines. The economy map was regenerated. |
+| Scripts | `tools/workbook/archive/floor_debate/` holds the builders and the question list. |

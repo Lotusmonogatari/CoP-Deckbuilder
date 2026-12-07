@@ -449,3 +449,4 @@ The September and October 2026 work is summarized at the top of `design/CHANGELO
 - The speaker's name plate rests on the cue card and rises when the card grows (2026-12-07, Cameron; branch `ccr-f53f8c6a-hvcfh4`)
 - A tester's report and Cameron's notes: concourse tracks button visible, staff names on the right of transition cues, PC for XP in Staff Assignments, the payments box no longer grows tall (2026-12-07, Cameron; branch `ccr-f53f8c6a-hvcfh4`)
 - Opponent damaged face on gain moves and every press attack; bills return by their result: 51+ Nays never, fewer after 1,248 hours (2026-12-07, Cameron; branch `ccr-f53f8c6a-hvcfh4`)
+- Floor Debate in every bill level, a Stage Type column and the first half of its writing (2026-12-07, Cameron; branch `ccr-f53f8c6a-hvcfh4`)
