@@ -438,4 +438,4 @@ The September and October 2026 work is summarized at the top of `design/CHANGELO
 - Gold press confirmation: every pressed button lights gold and fades over one second (2026-12-06, Cameron; branch `ccr-f53f8c6a-hvcfh4`)
 - Battle halo doubled: twice as wide, twice as long (2026-12-06, Cameron; branch `ccr-f53f8c6a-hvcfh4`)
 - Content batches M, O and P imported: Library Codex, venue dates, visitor and event rewrites (2026-12-07, Cameron; branch `ccr-f53f8c6a-hvcfh4`)
-- Media Ambush shows its transition: the parked rows are switched on (2026-12-07, Cameron; branch `ccr-f53f8c6a-hvcfh4`)
+- Media Ambush shows its transition in all six rooms: the parked rows are switched on (2026-12-07, Cameron; branch `ccr-f53f8c6a-hvcfh4`)

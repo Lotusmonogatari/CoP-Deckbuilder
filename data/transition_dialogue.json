@@ -27522,7 +27522,7 @@
   {
     "transition_dialogue_id": "TD2645",
     "character_id": "OP111",
-    "stage_id": "ST19",
+    "stage_id": "ST19; ST30; ST188; ST194; ST203; ST234",
     "character_line_en": "I have the spending report open. Ready when you are.",
     "player_reply_en": "So am I.",
     "bill_id": null,
@@ -27532,7 +27532,7 @@
   {
     "transition_dialogue_id": "TD2646",
     "character_id": "OP111",
-    "stage_id": "ST19",
+    "stage_id": "ST19; ST30; ST188; ST194; ST203; ST234",
     "character_line_en": "My editor wants a figure. Give me one I can check.",
     "player_reply_en": "Every figure I give is checkable.",
     "bill_id": null,
@@ -27542,7 +27542,7 @@
   {
     "transition_dialogue_id": "TD2647",
     "character_id": "OP112",
-    "stage_id": "ST19",
+    "stage_id": "ST19; ST30; ST188; ST194; ST203; ST234",
     "character_line_en": "No cameras, I promise. Well, mostly no cameras.",
     "player_reply_en": "I have heard that before.",
     "bill_id": null,
@@ -27552,7 +27552,7 @@
   {
     "transition_dialogue_id": "TD2648",
     "character_id": "OP112",
-    "stage_id": "ST19",
+    "stage_id": "ST19; ST30; ST188; ST194; ST203; ST234",
     "character_line_en": "A friendly word before the pack arrives: your colleagues are talking.",
     "player_reply_en": "They usually are.",
     "bill_id": null,
@@ -27562,7 +27562,7 @@
   {
     "transition_dialogue_id": "TD2649",
     "character_id": "OP115",
-    "stage_id": "ST19",
+    "stage_id": "ST19; ST30; ST188; ST194; ST203; ST234",
     "character_line_en": "Someone in your party called us. Care to guess who?",
     "player_reply_en": "Not in a hallway.",
     "bill_id": null,
@@ -27572,7 +27572,7 @@
   {
     "transition_dialogue_id": "TD2650",
     "character_id": "OP115",
-    "stage_id": "ST19",
+    "stage_id": "ST19; ST30; ST188; ST194; ST203; ST234",
     "character_line_en": "Walk faster. The others are right behind me.",
     "player_reply_en": "Then I will walk slower.",
     "bill_id": null,
@@ -27582,7 +27582,7 @@
   {
     "transition_dialogue_id": "TD2651",
     "character_id": "PLAYER",
-    "stage_id": "ST19",
+    "stage_id": "ST19; ST30; ST188; ST194; ST203; ST234",
     "character_line_en": "Cameras ahead. Calm voice, short answers.",
     "player_reply_en": null,
     "bill_id": null,
@@ -27592,7 +27592,7 @@
   {
     "transition_dialogue_id": "TD2652",
     "character_id": "PLAYER",
-    "stage_id": "ST19",
+    "stage_id": "ST19; ST30; ST188; ST194; ST203; ST234",
     "character_line_en": "A hallway answer becomes a headline. Choose the words with care.",
     "player_reply_en": null,
     "bill_id": null,
@@ -27602,7 +27602,7 @@
   {
     "transition_dialogue_id": "TD2653",
     "character_id": "PLAYER",
-    "stage_id": "ST19",
+    "stage_id": "ST19; ST30; ST188; ST194; ST203; ST234",
     "character_line_en": "Reporters want a reaction. I can give them a position instead.",
     "player_reply_en": null,
     "bill_id": null,

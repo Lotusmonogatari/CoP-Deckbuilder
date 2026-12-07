@@ -3148,7 +3148,7 @@ Cameron's decision on the rows parked since 2026-12-01: "Revive Media ambush tra
 | What | Detail |
 |---|---|
 | The change | Stages tab, ST19 Media Ambush: **Show Transition** No to Yes. Batch C's three reporters (TC254 to TC256: OP111, OP112, OP115) and nine lines (TD2645 to TD2653: six reporter exchanges and three player thoughts) now play before the room. |
-| Not changed | The five bill-specific ambush rooms (ST30, ST188, ST194, ST203, ST234) still show no transition: they have no cast of their own. Adding them is a content step (list them in the Stage ID cell of the same rows, or write their own). |
+| The bill ambush rooms too (Cameron, "Yes") | ST30, ST188, ST194, ST203 and ST234 also switch Show Transition to Yes. The nine lines list all six rooms in their Stage ID cell; the Transition Cast takes one room per row, so TC257 to TC271 repeat the three reporters once for each of the five rooms. |
 | Tests | `test_no_media_ambush_stage_shows_a_transition` is replaced by a test that ST19 shows one with its own cast; the "ST19 is parked" skip in `test_no_transition_row_is_tied_to_a_stage_that_never_shows_one` is gone. `stage_transition_test` (real clicks) passes. |
 
 ## Content batches, follow-up fixes (2026-12-07)

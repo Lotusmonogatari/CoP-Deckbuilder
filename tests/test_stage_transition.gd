@@ -166,19 +166,25 @@ func test_no_thought_rows_means_no_transition() -> void:
 	assert_true(StageTransition.resolve(stage, [], [], [], _rng(1), []).is_empty())
 
 
-func test_the_media_ambush_room_shows_its_transition_with_the_reporters_cast_for_it() -> void:
-	# Cameron switched it on (2026-12-07): Batch C's three reporters and three player thoughts for ST19 play before the room.
-	var stage: Dictionary = DataDB.get_stage("ST19")
-	assert_true(StageTransition.should_show(stage), "Media Ambush shows a transition")
-	var cast_ids: Array = []
-	for row: Dictionary in DataDB.transition_cast:
-		if str(row.get("stage_id", "")) == "ST19":
-			cast_ids.append(str(row.get("character_id", "")))
-	assert_gte(cast_ids.size(), 3, "Media Ambush has its own cast")
-	var result := StageTransition.resolve(stage, DataDB.transition_cast, DataDB.transition_backgrounds, DataDB.transition_dialogue, _rng(3), [])
-	assert_false(result.is_empty(), "the room plays an exchange or a thought")
-	for speaker: Dictionary in result["speakers"]:
-		assert_true(str(speaker["character_id"]) in cast_ids, "%s is cast in Media Ambush" % speaker["character_id"])
+func test_every_media_ambush_room_shows_its_transition_with_the_reporters_cast_for_it() -> void:
+	# Cameron switched them on (2026-12-07): the three reporters and three player thoughts play before ST19 and the five bill ambush rooms.
+	var found := 0
+	for stage: Dictionary in DataDB.stages:
+		if not str(stage.get("name_en", "")).begins_with("Media Ambush"):
+			continue
+		found += 1
+		var stage_id := str(stage.get("stage_id", ""))
+		assert_true(StageTransition.should_show(stage), "%s shows a transition" % stage_id)
+		var cast_ids: Array = []
+		for row: Dictionary in DataDB.transition_cast:
+			if stage_id in str(row.get("stage_id", "")).split("; "):
+				cast_ids.append(str(row.get("character_id", "")))
+		assert_gte(cast_ids.size(), 3, "%s has its cast" % stage_id)
+		var result := StageTransition.resolve(stage, DataDB.transition_cast, DataDB.transition_backgrounds, DataDB.transition_dialogue, _rng(3), [])
+		assert_false(result.is_empty(), "%s plays an exchange or a thought" % stage_id)
+		for speaker: Dictionary in result["speakers"]:
+			assert_true(str(speaker["character_id"]) in cast_ids, "%s is cast in %s" % [speaker["character_id"], stage_id])
+	assert_gte(found, 6, "ST19 and the five bill ambush rooms")
 
 
 ## Audit: a line anyone can pull (blank Stage ID) must not talk about a
