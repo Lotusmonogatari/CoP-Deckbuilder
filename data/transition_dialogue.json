@@ -33518,5 +33518,1505 @@
     "bill_id": "BI25",
     "stance": "Oppose",
     "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3245",
+    "character_id": "SF01",
+    "stage_id": "ST317",
+    "character_line_en": "The Civil Service Merit Act goes to the whole house today. Open with the point you are surest of.",
+    "player_reply_en": "Then I will open with that.",
+    "bill_id": "BI26",
+    "stance": "Support",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3246",
+    "character_id": "SF01",
+    "stage_id": "ST317",
+    "character_line_en": "The Civil Service Merit Act goes to the whole house today. Say plainly what is wrong with it, and what you would do instead.",
+    "player_reply_en": "Plainly, with an alternative.",
+    "bill_id": "BI26",
+    "stance": "Oppose",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3247",
+    "character_id": "SF08",
+    "stage_id": "ST317",
+    "character_line_en": "The cameras will be on the floor for the Civil Service Merit Act. Give them one sentence they can repeat.",
+    "player_reply_en": "One sentence, then.",
+    "bill_id": "BI26",
+    "stance": "Support",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3248",
+    "character_id": "SF08",
+    "stage_id": "ST317",
+    "character_line_en": "The cameras will be on the floor for the Civil Service Merit Act. Give them one reason you are against it, and keep it short.",
+    "player_reply_en": "One reason, kept short.",
+    "bill_id": "BI26",
+    "stance": "Oppose",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3249",
+    "character_id": "PLAYER",
+    "stage_id": "ST317",
+    "character_line_en": "The Civil Service Merit Act reaches the floor now. I have to win the whole house, not only my own side.",
+    "player_reply_en": null,
+    "bill_id": "BI26",
+    "stance": "Support",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3250",
+    "character_id": "PLAYER",
+    "stage_id": "ST317",
+    "character_line_en": "The Civil Service Merit Act reaches the floor now. I have to show the whole house what it would cost.",
+    "player_reply_en": null,
+    "bill_id": "BI26",
+    "stance": "Oppose",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3251",
+    "character_id": "SF01",
+    "stage_id": "ST318",
+    "character_line_en": "The Regional Minimum Wage Act goes to the whole house today. Open with the point you are surest of.",
+    "player_reply_en": "Then I will open with that.",
+    "bill_id": "BI27",
+    "stance": "Support",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3252",
+    "character_id": "SF01",
+    "stage_id": "ST318",
+    "character_line_en": "The Regional Minimum Wage Act goes to the whole house today. Say plainly what is wrong with it, and what you would do instead.",
+    "player_reply_en": "Plainly, with an alternative.",
+    "bill_id": "BI27",
+    "stance": "Oppose",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3253",
+    "character_id": "SF08",
+    "stage_id": "ST318",
+    "character_line_en": "The cameras will be on the floor for the Regional Minimum Wage Act. Give them one sentence they can repeat.",
+    "player_reply_en": "One sentence, then.",
+    "bill_id": "BI27",
+    "stance": "Support",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3254",
+    "character_id": "SF08",
+    "stage_id": "ST318",
+    "character_line_en": "The cameras will be on the floor for the Regional Minimum Wage Act. Give them one reason you are against it, and keep it short.",
+    "player_reply_en": "One reason, kept short.",
+    "bill_id": "BI27",
+    "stance": "Oppose",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3255",
+    "character_id": "PLAYER",
+    "stage_id": "ST318",
+    "character_line_en": "The Regional Minimum Wage Act reaches the floor now. I have to win the whole house, not only my own side.",
+    "player_reply_en": null,
+    "bill_id": "BI27",
+    "stance": "Support",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3256",
+    "character_id": "PLAYER",
+    "stage_id": "ST318",
+    "character_line_en": "The Regional Minimum Wage Act reaches the floor now. I have to show the whole house what it would cost.",
+    "player_reply_en": null,
+    "bill_id": "BI27",
+    "stance": "Oppose",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3257",
+    "character_id": "SF01",
+    "stage_id": "ST319",
+    "character_line_en": "The Independent Election Commission Act goes to the whole house today. Open with the point you are surest of.",
+    "player_reply_en": "Then I will open with that.",
+    "bill_id": "BI28",
+    "stance": "Support",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3258",
+    "character_id": "SF01",
+    "stage_id": "ST319",
+    "character_line_en": "The Independent Election Commission Act goes to the whole house today. Say plainly what is wrong with it, and what you would do instead.",
+    "player_reply_en": "Plainly, with an alternative.",
+    "bill_id": "BI28",
+    "stance": "Oppose",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3259",
+    "character_id": "SF08",
+    "stage_id": "ST319",
+    "character_line_en": "The cameras will be on the floor for the Independent Election Commission Act. Give them one sentence they can repeat.",
+    "player_reply_en": "One sentence, then.",
+    "bill_id": "BI28",
+    "stance": "Support",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3260",
+    "character_id": "SF08",
+    "stage_id": "ST319",
+    "character_line_en": "The cameras will be on the floor for the Independent Election Commission Act. Give them one reason you are against it, and keep it short.",
+    "player_reply_en": "One reason, kept short.",
+    "bill_id": "BI28",
+    "stance": "Oppose",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3261",
+    "character_id": "PLAYER",
+    "stage_id": "ST319",
+    "character_line_en": "The Independent Election Commission Act reaches the floor now. I have to win the whole house, not only my own side.",
+    "player_reply_en": null,
+    "bill_id": "BI28",
+    "stance": "Support",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3262",
+    "character_id": "PLAYER",
+    "stage_id": "ST319",
+    "character_line_en": "The Independent Election Commission Act reaches the floor now. I have to show the whole house what it would cost.",
+    "player_reply_en": null,
+    "bill_id": "BI28",
+    "stance": "Oppose",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3263",
+    "character_id": "SF01",
+    "stage_id": "ST320",
+    "character_line_en": "The Moral Education Curriculum Act goes to the whole house today. Open with the point you are surest of.",
+    "player_reply_en": "Then I will open with that.",
+    "bill_id": "BI29",
+    "stance": "Support",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3264",
+    "character_id": "SF01",
+    "stage_id": "ST320",
+    "character_line_en": "The Moral Education Curriculum Act goes to the whole house today. Say plainly what is wrong with it, and what you would do instead.",
+    "player_reply_en": "Plainly, with an alternative.",
+    "bill_id": "BI29",
+    "stance": "Oppose",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3265",
+    "character_id": "SF08",
+    "stage_id": "ST320",
+    "character_line_en": "The cameras will be on the floor for the Moral Education Curriculum Act. Give them one sentence they can repeat.",
+    "player_reply_en": "One sentence, then.",
+    "bill_id": "BI29",
+    "stance": "Support",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3266",
+    "character_id": "SF08",
+    "stage_id": "ST320",
+    "character_line_en": "The cameras will be on the floor for the Moral Education Curriculum Act. Give them one reason you are against it, and keep it short.",
+    "player_reply_en": "One reason, kept short.",
+    "bill_id": "BI29",
+    "stance": "Oppose",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3267",
+    "character_id": "PLAYER",
+    "stage_id": "ST320",
+    "character_line_en": "The Moral Education Curriculum Act reaches the floor now. I have to win the whole house, not only my own side.",
+    "player_reply_en": null,
+    "bill_id": "BI29",
+    "stance": "Support",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3268",
+    "character_id": "PLAYER",
+    "stage_id": "ST320",
+    "character_line_en": "The Moral Education Curriculum Act reaches the floor now. I have to show the whole house what it would cost.",
+    "player_reply_en": null,
+    "bill_id": "BI29",
+    "stance": "Oppose",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3269",
+    "character_id": "SF01",
+    "stage_id": "ST321",
+    "character_line_en": "The Foreign Resident Local Suffrage Act goes to the whole house today. Open with the point you are surest of.",
+    "player_reply_en": "Then I will open with that.",
+    "bill_id": "BI30",
+    "stance": "Support",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3270",
+    "character_id": "SF01",
+    "stage_id": "ST321",
+    "character_line_en": "The Foreign Resident Local Suffrage Act goes to the whole house today. Say plainly what is wrong with it, and what you would do instead.",
+    "player_reply_en": "Plainly, with an alternative.",
+    "bill_id": "BI30",
+    "stance": "Oppose",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3271",
+    "character_id": "SF08",
+    "stage_id": "ST321",
+    "character_line_en": "The cameras will be on the floor for the Foreign Resident Local Suffrage Act. Give them one sentence they can repeat.",
+    "player_reply_en": "One sentence, then.",
+    "bill_id": "BI30",
+    "stance": "Support",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3272",
+    "character_id": "SF08",
+    "stage_id": "ST321",
+    "character_line_en": "The cameras will be on the floor for the Foreign Resident Local Suffrage Act. Give them one reason you are against it, and keep it short.",
+    "player_reply_en": "One reason, kept short.",
+    "bill_id": "BI30",
+    "stance": "Oppose",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3273",
+    "character_id": "PLAYER",
+    "stage_id": "ST321",
+    "character_line_en": "The Foreign Resident Local Suffrage Act reaches the floor now. I have to win the whole house, not only my own side.",
+    "player_reply_en": null,
+    "bill_id": "BI30",
+    "stance": "Support",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3274",
+    "character_id": "PLAYER",
+    "stage_id": "ST321",
+    "character_line_en": "The Foreign Resident Local Suffrage Act reaches the floor now. I have to show the whole house what it would cost.",
+    "player_reply_en": null,
+    "bill_id": "BI30",
+    "stance": "Oppose",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3275",
+    "character_id": "SF01",
+    "stage_id": "ST322",
+    "character_line_en": "The Wilderness and Wildlife Protection Act goes to the whole house today. Open with the point you are surest of.",
+    "player_reply_en": "Then I will open with that.",
+    "bill_id": "BI31",
+    "stance": "Support",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3276",
+    "character_id": "SF01",
+    "stage_id": "ST322",
+    "character_line_en": "The Wilderness and Wildlife Protection Act goes to the whole house today. Say plainly what is wrong with it, and what you would do instead.",
+    "player_reply_en": "Plainly, with an alternative.",
+    "bill_id": "BI31",
+    "stance": "Oppose",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3277",
+    "character_id": "SF08",
+    "stage_id": "ST322",
+    "character_line_en": "The cameras will be on the floor for the Wilderness and Wildlife Protection Act. Give them one sentence they can repeat.",
+    "player_reply_en": "One sentence, then.",
+    "bill_id": "BI31",
+    "stance": "Support",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3278",
+    "character_id": "SF08",
+    "stage_id": "ST322",
+    "character_line_en": "The cameras will be on the floor for the Wilderness and Wildlife Protection Act. Give them one reason you are against it, and keep it short.",
+    "player_reply_en": "One reason, kept short.",
+    "bill_id": "BI31",
+    "stance": "Oppose",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3279",
+    "character_id": "PLAYER",
+    "stage_id": "ST322",
+    "character_line_en": "The Wilderness and Wildlife Protection Act reaches the floor now. I have to win the whole house, not only my own side.",
+    "player_reply_en": null,
+    "bill_id": "BI31",
+    "stance": "Support",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3280",
+    "character_id": "PLAYER",
+    "stage_id": "ST322",
+    "character_line_en": "The Wilderness and Wildlife Protection Act reaches the floor now. I have to show the whole house what it would cost.",
+    "player_reply_en": null,
+    "bill_id": "BI31",
+    "stance": "Oppose",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3281",
+    "character_id": "SF01",
+    "stage_id": "ST323",
+    "character_line_en": "The Rural Hospital Network Act goes to the whole house today. Open with the point you are surest of.",
+    "player_reply_en": "Then I will open with that.",
+    "bill_id": "BI32",
+    "stance": "Support",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3282",
+    "character_id": "SF01",
+    "stage_id": "ST323",
+    "character_line_en": "The Rural Hospital Network Act goes to the whole house today. Say plainly what is wrong with it, and what you would do instead.",
+    "player_reply_en": "Plainly, with an alternative.",
+    "bill_id": "BI32",
+    "stance": "Oppose",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3283",
+    "character_id": "SF08",
+    "stage_id": "ST323",
+    "character_line_en": "The cameras will be on the floor for the Rural Hospital Network Act. Give them one sentence they can repeat.",
+    "player_reply_en": "One sentence, then.",
+    "bill_id": "BI32",
+    "stance": "Support",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3284",
+    "character_id": "SF08",
+    "stage_id": "ST323",
+    "character_line_en": "The cameras will be on the floor for the Rural Hospital Network Act. Give them one reason you are against it, and keep it short.",
+    "player_reply_en": "One reason, kept short.",
+    "bill_id": "BI32",
+    "stance": "Oppose",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3285",
+    "character_id": "PLAYER",
+    "stage_id": "ST323",
+    "character_line_en": "The Rural Hospital Network Act reaches the floor now. I have to win the whole house, not only my own side.",
+    "player_reply_en": null,
+    "bill_id": "BI32",
+    "stance": "Support",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3286",
+    "character_id": "PLAYER",
+    "stage_id": "ST323",
+    "character_line_en": "The Rural Hospital Network Act reaches the floor now. I have to show the whole house what it would cost.",
+    "player_reply_en": null,
+    "bill_id": "BI32",
+    "stance": "Oppose",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3287",
+    "character_id": "SF01",
+    "stage_id": "ST324",
+    "character_line_en": "The Digital Identity Card Act goes to the whole house today. Open with the point you are surest of.",
+    "player_reply_en": "Then I will open with that.",
+    "bill_id": "BI33",
+    "stance": "Support",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3288",
+    "character_id": "SF01",
+    "stage_id": "ST324",
+    "character_line_en": "The Digital Identity Card Act goes to the whole house today. Say plainly what is wrong with it, and what you would do instead.",
+    "player_reply_en": "Plainly, with an alternative.",
+    "bill_id": "BI33",
+    "stance": "Oppose",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3289",
+    "character_id": "SF08",
+    "stage_id": "ST324",
+    "character_line_en": "The cameras will be on the floor for the Digital Identity Card Act. Give them one sentence they can repeat.",
+    "player_reply_en": "One sentence, then.",
+    "bill_id": "BI33",
+    "stance": "Support",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3290",
+    "character_id": "SF08",
+    "stage_id": "ST324",
+    "character_line_en": "The cameras will be on the floor for the Digital Identity Card Act. Give them one reason you are against it, and keep it short.",
+    "player_reply_en": "One reason, kept short.",
+    "bill_id": "BI33",
+    "stance": "Oppose",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3291",
+    "character_id": "PLAYER",
+    "stage_id": "ST324",
+    "character_line_en": "The Digital Identity Card Act reaches the floor now. I have to win the whole house, not only my own side.",
+    "player_reply_en": null,
+    "bill_id": "BI33",
+    "stance": "Support",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3292",
+    "character_id": "PLAYER",
+    "stage_id": "ST324",
+    "character_line_en": "The Digital Identity Card Act reaches the floor now. I have to show the whole house what it would cost.",
+    "player_reply_en": null,
+    "bill_id": "BI33",
+    "stance": "Oppose",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3293",
+    "character_id": "SF01",
+    "stage_id": "ST325",
+    "character_line_en": "The Public Broadcasting Independence Act goes to the whole house today. Open with the point you are surest of.",
+    "player_reply_en": "Then I will open with that.",
+    "bill_id": "BI34",
+    "stance": "Support",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3294",
+    "character_id": "SF01",
+    "stage_id": "ST325",
+    "character_line_en": "The Public Broadcasting Independence Act goes to the whole house today. Say plainly what is wrong with it, and what you would do instead.",
+    "player_reply_en": "Plainly, with an alternative.",
+    "bill_id": "BI34",
+    "stance": "Oppose",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3295",
+    "character_id": "SF08",
+    "stage_id": "ST325",
+    "character_line_en": "The cameras will be on the floor for the Public Broadcasting Independence Act. Give them one sentence they can repeat.",
+    "player_reply_en": "One sentence, then.",
+    "bill_id": "BI34",
+    "stance": "Support",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3296",
+    "character_id": "SF08",
+    "stage_id": "ST325",
+    "character_line_en": "The cameras will be on the floor for the Public Broadcasting Independence Act. Give them one reason you are against it, and keep it short.",
+    "player_reply_en": "One reason, kept short.",
+    "bill_id": "BI34",
+    "stance": "Oppose",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3297",
+    "character_id": "PLAYER",
+    "stage_id": "ST325",
+    "character_line_en": "The Public Broadcasting Independence Act reaches the floor now. I have to win the whole house, not only my own side.",
+    "player_reply_en": null,
+    "bill_id": "BI34",
+    "stance": "Support",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3298",
+    "character_id": "PLAYER",
+    "stage_id": "ST325",
+    "character_line_en": "The Public Broadcasting Independence Act reaches the floor now. I have to show the whole house what it would cost.",
+    "player_reply_en": null,
+    "bill_id": "BI34",
+    "stance": "Oppose",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3299",
+    "character_id": "SF01",
+    "stage_id": "ST326",
+    "character_line_en": "The Political Donation Transparency Act goes to the whole house today. Open with the point you are surest of.",
+    "player_reply_en": "Then I will open with that.",
+    "bill_id": "BI35",
+    "stance": "Support",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3300",
+    "character_id": "SF01",
+    "stage_id": "ST326",
+    "character_line_en": "The Political Donation Transparency Act goes to the whole house today. Say plainly what is wrong with it, and what you would do instead.",
+    "player_reply_en": "Plainly, with an alternative.",
+    "bill_id": "BI35",
+    "stance": "Oppose",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3301",
+    "character_id": "SF08",
+    "stage_id": "ST326",
+    "character_line_en": "The cameras will be on the floor for the Political Donation Transparency Act. Give them one sentence they can repeat.",
+    "player_reply_en": "One sentence, then.",
+    "bill_id": "BI35",
+    "stance": "Support",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3302",
+    "character_id": "SF08",
+    "stage_id": "ST326",
+    "character_line_en": "The cameras will be on the floor for the Political Donation Transparency Act. Give them one reason you are against it, and keep it short.",
+    "player_reply_en": "One reason, kept short.",
+    "bill_id": "BI35",
+    "stance": "Oppose",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3303",
+    "character_id": "PLAYER",
+    "stage_id": "ST326",
+    "character_line_en": "The Political Donation Transparency Act reaches the floor now. I have to win the whole house, not only my own side.",
+    "player_reply_en": null,
+    "bill_id": "BI35",
+    "stance": "Support",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3304",
+    "character_id": "PLAYER",
+    "stage_id": "ST326",
+    "character_line_en": "The Political Donation Transparency Act reaches the floor now. I have to show the whole house what it would cost.",
+    "player_reply_en": null,
+    "bill_id": "BI35",
+    "stance": "Oppose",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3305",
+    "character_id": "SF01",
+    "stage_id": "ST327",
+    "character_line_en": "The Corporate Tax Reduction Act goes to the whole house today. Open with the point you are surest of.",
+    "player_reply_en": "Then I will open with that.",
+    "bill_id": "BI36",
+    "stance": "Support",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3306",
+    "character_id": "SF01",
+    "stage_id": "ST327",
+    "character_line_en": "The Corporate Tax Reduction Act goes to the whole house today. Say plainly what is wrong with it, and what you would do instead.",
+    "player_reply_en": "Plainly, with an alternative.",
+    "bill_id": "BI36",
+    "stance": "Oppose",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3307",
+    "character_id": "SF08",
+    "stage_id": "ST327",
+    "character_line_en": "The cameras will be on the floor for the Corporate Tax Reduction Act. Give them one sentence they can repeat.",
+    "player_reply_en": "One sentence, then.",
+    "bill_id": "BI36",
+    "stance": "Support",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3308",
+    "character_id": "SF08",
+    "stage_id": "ST327",
+    "character_line_en": "The cameras will be on the floor for the Corporate Tax Reduction Act. Give them one reason you are against it, and keep it short.",
+    "player_reply_en": "One reason, kept short.",
+    "bill_id": "BI36",
+    "stance": "Oppose",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3309",
+    "character_id": "PLAYER",
+    "stage_id": "ST327",
+    "character_line_en": "The Corporate Tax Reduction Act reaches the floor now. I have to win the whole house, not only my own side.",
+    "player_reply_en": null,
+    "bill_id": "BI36",
+    "stance": "Support",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3310",
+    "character_id": "PLAYER",
+    "stage_id": "ST327",
+    "character_line_en": "The Corporate Tax Reduction Act reaches the floor now. I have to show the whole house what it would cost.",
+    "player_reply_en": null,
+    "bill_id": "BI36",
+    "stance": "Oppose",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3311",
+    "character_id": "SF01",
+    "stage_id": "ST328",
+    "character_line_en": "The Carbon Levy Act goes to the whole house today. Open with the point you are surest of.",
+    "player_reply_en": "Then I will open with that.",
+    "bill_id": "BI37",
+    "stance": "Support",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3312",
+    "character_id": "SF01",
+    "stage_id": "ST328",
+    "character_line_en": "The Carbon Levy Act goes to the whole house today. Say plainly what is wrong with it, and what you would do instead.",
+    "player_reply_en": "Plainly, with an alternative.",
+    "bill_id": "BI37",
+    "stance": "Oppose",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3313",
+    "character_id": "SF08",
+    "stage_id": "ST328",
+    "character_line_en": "The cameras will be on the floor for the Carbon Levy Act. Give them one sentence they can repeat.",
+    "player_reply_en": "One sentence, then.",
+    "bill_id": "BI37",
+    "stance": "Support",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3314",
+    "character_id": "SF08",
+    "stage_id": "ST328",
+    "character_line_en": "The cameras will be on the floor for the Carbon Levy Act. Give them one reason you are against it, and keep it short.",
+    "player_reply_en": "One reason, kept short.",
+    "bill_id": "BI37",
+    "stance": "Oppose",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3315",
+    "character_id": "PLAYER",
+    "stage_id": "ST328",
+    "character_line_en": "The Carbon Levy Act reaches the floor now. I have to win the whole house, not only my own side.",
+    "player_reply_en": null,
+    "bill_id": "BI37",
+    "stance": "Support",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3316",
+    "character_id": "PLAYER",
+    "stage_id": "ST328",
+    "character_line_en": "The Carbon Levy Act reaches the floor now. I have to show the whole house what it would cost.",
+    "player_reply_en": null,
+    "bill_id": "BI37",
+    "stance": "Oppose",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3317",
+    "character_id": "SF01",
+    "stage_id": "ST329",
+    "character_line_en": "The Fisheries Quota Modernization Act goes to the whole house today. Open with the point you are surest of.",
+    "player_reply_en": "Then I will open with that.",
+    "bill_id": "BI38",
+    "stance": "Support",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3318",
+    "character_id": "SF01",
+    "stage_id": "ST329",
+    "character_line_en": "The Fisheries Quota Modernization Act goes to the whole house today. Say plainly what is wrong with it, and what you would do instead.",
+    "player_reply_en": "Plainly, with an alternative.",
+    "bill_id": "BI38",
+    "stance": "Oppose",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3319",
+    "character_id": "SF08",
+    "stage_id": "ST329",
+    "character_line_en": "The cameras will be on the floor for the Fisheries Quota Modernization Act. Give them one sentence they can repeat.",
+    "player_reply_en": "One sentence, then.",
+    "bill_id": "BI38",
+    "stance": "Support",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3320",
+    "character_id": "SF08",
+    "stage_id": "ST329",
+    "character_line_en": "The cameras will be on the floor for the Fisheries Quota Modernization Act. Give them one reason you are against it, and keep it short.",
+    "player_reply_en": "One reason, kept short.",
+    "bill_id": "BI38",
+    "stance": "Oppose",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3321",
+    "character_id": "PLAYER",
+    "stage_id": "ST329",
+    "character_line_en": "The Fisheries Quota Modernization Act reaches the floor now. I have to win the whole house, not only my own side.",
+    "player_reply_en": null,
+    "bill_id": "BI38",
+    "stance": "Support",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3322",
+    "character_id": "PLAYER",
+    "stage_id": "ST329",
+    "character_line_en": "The Fisheries Quota Modernization Act reaches the floor now. I have to show the whole house what it would cost.",
+    "player_reply_en": null,
+    "bill_id": "BI38",
+    "stance": "Oppose",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3323",
+    "character_id": "SF01",
+    "stage_id": "ST330",
+    "character_line_en": "The Shipbuilding and Defense Industry Act goes to the whole house today. Open with the point you are surest of.",
+    "player_reply_en": "Then I will open with that.",
+    "bill_id": "BI39",
+    "stance": "Support",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3324",
+    "character_id": "SF01",
+    "stage_id": "ST330",
+    "character_line_en": "The Shipbuilding and Defense Industry Act goes to the whole house today. Say plainly what is wrong with it, and what you would do instead.",
+    "player_reply_en": "Plainly, with an alternative.",
+    "bill_id": "BI39",
+    "stance": "Oppose",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3325",
+    "character_id": "SF08",
+    "stage_id": "ST330",
+    "character_line_en": "The cameras will be on the floor for the Shipbuilding and Defense Industry Act. Give them one sentence they can repeat.",
+    "player_reply_en": "One sentence, then.",
+    "bill_id": "BI39",
+    "stance": "Support",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3326",
+    "character_id": "SF08",
+    "stage_id": "ST330",
+    "character_line_en": "The cameras will be on the floor for the Shipbuilding and Defense Industry Act. Give them one reason you are against it, and keep it short.",
+    "player_reply_en": "One reason, kept short.",
+    "bill_id": "BI39",
+    "stance": "Oppose",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3327",
+    "character_id": "PLAYER",
+    "stage_id": "ST330",
+    "character_line_en": "The Shipbuilding and Defense Industry Act reaches the floor now. I have to win the whole house, not only my own side.",
+    "player_reply_en": null,
+    "bill_id": "BI39",
+    "stance": "Support",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3328",
+    "character_id": "PLAYER",
+    "stage_id": "ST330",
+    "character_line_en": "The Shipbuilding and Defense Industry Act reaches the floor now. I have to show the whole house what it would cost.",
+    "player_reply_en": null,
+    "bill_id": "BI39",
+    "stance": "Oppose",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3329",
+    "character_id": "SF01",
+    "stage_id": "ST331",
+    "character_line_en": "The Constitutional Review Commission Act goes to the whole house today. Open with the point you are surest of.",
+    "player_reply_en": "Then I will open with that.",
+    "bill_id": "BI40",
+    "stance": "Support",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3330",
+    "character_id": "SF01",
+    "stage_id": "ST331",
+    "character_line_en": "The Constitutional Review Commission Act goes to the whole house today. Say plainly what is wrong with it, and what you would do instead.",
+    "player_reply_en": "Plainly, with an alternative.",
+    "bill_id": "BI40",
+    "stance": "Oppose",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3331",
+    "character_id": "SF08",
+    "stage_id": "ST331",
+    "character_line_en": "The cameras will be on the floor for the Constitutional Review Commission Act. Give them one sentence they can repeat.",
+    "player_reply_en": "One sentence, then.",
+    "bill_id": "BI40",
+    "stance": "Support",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3332",
+    "character_id": "SF08",
+    "stage_id": "ST331",
+    "character_line_en": "The cameras will be on the floor for the Constitutional Review Commission Act. Give them one reason you are against it, and keep it short.",
+    "player_reply_en": "One reason, kept short.",
+    "bill_id": "BI40",
+    "stance": "Oppose",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3333",
+    "character_id": "PLAYER",
+    "stage_id": "ST331",
+    "character_line_en": "The Constitutional Review Commission Act reaches the floor now. I have to win the whole house, not only my own side.",
+    "player_reply_en": null,
+    "bill_id": "BI40",
+    "stance": "Support",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3334",
+    "character_id": "PLAYER",
+    "stage_id": "ST331",
+    "character_line_en": "The Constitutional Review Commission Act reaches the floor now. I have to show the whole house what it would cost.",
+    "player_reply_en": null,
+    "bill_id": "BI40",
+    "stance": "Oppose",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3335",
+    "character_id": "SF01",
+    "stage_id": "ST332",
+    "character_line_en": "The Japan Customs and Border Cooperation Act goes to the whole house today. Open with the point you are surest of.",
+    "player_reply_en": "Then I will open with that.",
+    "bill_id": "BI41",
+    "stance": "Support",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3336",
+    "character_id": "SF01",
+    "stage_id": "ST332",
+    "character_line_en": "The Japan Customs and Border Cooperation Act goes to the whole house today. Say plainly what is wrong with it, and what you would do instead.",
+    "player_reply_en": "Plainly, with an alternative.",
+    "bill_id": "BI41",
+    "stance": "Oppose",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3337",
+    "character_id": "SF08",
+    "stage_id": "ST332",
+    "character_line_en": "The cameras will be on the floor for the Japan Customs and Border Cooperation Act. Give them one sentence they can repeat.",
+    "player_reply_en": "One sentence, then.",
+    "bill_id": "BI41",
+    "stance": "Support",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3338",
+    "character_id": "SF08",
+    "stage_id": "ST332",
+    "character_line_en": "The cameras will be on the floor for the Japan Customs and Border Cooperation Act. Give them one reason you are against it, and keep it short.",
+    "player_reply_en": "One reason, kept short.",
+    "bill_id": "BI41",
+    "stance": "Oppose",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3339",
+    "character_id": "PLAYER",
+    "stage_id": "ST332",
+    "character_line_en": "The Japan Customs and Border Cooperation Act reaches the floor now. I have to win the whole house, not only my own side.",
+    "player_reply_en": null,
+    "bill_id": "BI41",
+    "stance": "Support",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3340",
+    "character_id": "PLAYER",
+    "stage_id": "ST332",
+    "character_line_en": "The Japan Customs and Border Cooperation Act reaches the floor now. I have to show the whole house what it would cost.",
+    "player_reply_en": null,
+    "bill_id": "BI41",
+    "stance": "Oppose",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3341",
+    "character_id": "SF01",
+    "stage_id": "ST333",
+    "character_line_en": "The Chishima Resource Development Agreement Act goes to the whole house today. Open with the point you are surest of.",
+    "player_reply_en": "Then I will open with that.",
+    "bill_id": "BI42",
+    "stance": "Support",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3342",
+    "character_id": "SF01",
+    "stage_id": "ST333",
+    "character_line_en": "The Chishima Resource Development Agreement Act goes to the whole house today. Say plainly what is wrong with it, and what you would do instead.",
+    "player_reply_en": "Plainly, with an alternative.",
+    "bill_id": "BI42",
+    "stance": "Oppose",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3343",
+    "character_id": "SF08",
+    "stage_id": "ST333",
+    "character_line_en": "The cameras will be on the floor for the Chishima Resource Development Agreement Act. Give them one sentence they can repeat.",
+    "player_reply_en": "One sentence, then.",
+    "bill_id": "BI42",
+    "stance": "Support",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3344",
+    "character_id": "SF08",
+    "stage_id": "ST333",
+    "character_line_en": "The cameras will be on the floor for the Chishima Resource Development Agreement Act. Give them one reason you are against it, and keep it short.",
+    "player_reply_en": "One reason, kept short.",
+    "bill_id": "BI42",
+    "stance": "Oppose",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3345",
+    "character_id": "PLAYER",
+    "stage_id": "ST333",
+    "character_line_en": "The Chishima Resource Development Agreement Act reaches the floor now. I have to win the whole house, not only my own side.",
+    "player_reply_en": null,
+    "bill_id": "BI42",
+    "stance": "Support",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3346",
+    "character_id": "PLAYER",
+    "stage_id": "ST333",
+    "character_line_en": "The Chishima Resource Development Agreement Act reaches the floor now. I have to show the whole house what it would cost.",
+    "player_reply_en": null,
+    "bill_id": "BI42",
+    "stance": "Oppose",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3347",
+    "character_id": "SF01",
+    "stage_id": "ST334",
+    "character_line_en": "The Yezo–China Trade Normalization Act goes to the whole house today. Open with the point you are surest of.",
+    "player_reply_en": "Then I will open with that.",
+    "bill_id": "BI43",
+    "stance": "Support",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3348",
+    "character_id": "SF01",
+    "stage_id": "ST334",
+    "character_line_en": "The Yezo–China Trade Normalization Act goes to the whole house today. Say plainly what is wrong with it, and what you would do instead.",
+    "player_reply_en": "Plainly, with an alternative.",
+    "bill_id": "BI43",
+    "stance": "Oppose",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3349",
+    "character_id": "SF08",
+    "stage_id": "ST334",
+    "character_line_en": "The cameras will be on the floor for the Yezo–China Trade Normalization Act. Give them one sentence they can repeat.",
+    "player_reply_en": "One sentence, then.",
+    "bill_id": "BI43",
+    "stance": "Support",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3350",
+    "character_id": "SF08",
+    "stage_id": "ST334",
+    "character_line_en": "The cameras will be on the floor for the Yezo–China Trade Normalization Act. Give them one reason you are against it, and keep it short.",
+    "player_reply_en": "One reason, kept short.",
+    "bill_id": "BI43",
+    "stance": "Oppose",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3351",
+    "character_id": "PLAYER",
+    "stage_id": "ST334",
+    "character_line_en": "The Yezo–China Trade Normalization Act reaches the floor now. I have to win the whole house, not only my own side.",
+    "player_reply_en": null,
+    "bill_id": "BI43",
+    "stance": "Support",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3352",
+    "character_id": "PLAYER",
+    "stage_id": "ST334",
+    "character_line_en": "The Yezo–China Trade Normalization Act reaches the floor now. I have to show the whole house what it would cost.",
+    "player_reply_en": null,
+    "bill_id": "BI43",
+    "stance": "Oppose",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3353",
+    "character_id": "SF01",
+    "stage_id": "ST335",
+    "character_line_en": "The Farm Succession Support Act goes to the whole house today. Open with the point you are surest of.",
+    "player_reply_en": "Then I will open with that.",
+    "bill_id": "BI44",
+    "stance": "Support",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3354",
+    "character_id": "SF01",
+    "stage_id": "ST335",
+    "character_line_en": "The Farm Succession Support Act goes to the whole house today. Say plainly what is wrong with it, and what you would do instead.",
+    "player_reply_en": "Plainly, with an alternative.",
+    "bill_id": "BI44",
+    "stance": "Oppose",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3355",
+    "character_id": "SF08",
+    "stage_id": "ST335",
+    "character_line_en": "The cameras will be on the floor for the Farm Succession Support Act. Give them one sentence they can repeat.",
+    "player_reply_en": "One sentence, then.",
+    "bill_id": "BI44",
+    "stance": "Support",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3356",
+    "character_id": "SF08",
+    "stage_id": "ST335",
+    "character_line_en": "The cameras will be on the floor for the Farm Succession Support Act. Give them one reason you are against it, and keep it short.",
+    "player_reply_en": "One reason, kept short.",
+    "bill_id": "BI44",
+    "stance": "Oppose",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3357",
+    "character_id": "PLAYER",
+    "stage_id": "ST335",
+    "character_line_en": "The Farm Succession Support Act reaches the floor now. I have to win the whole house, not only my own side.",
+    "player_reply_en": null,
+    "bill_id": "BI44",
+    "stance": "Support",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3358",
+    "character_id": "PLAYER",
+    "stage_id": "ST335",
+    "character_line_en": "The Farm Succession Support Act reaches the floor now. I have to show the whole house what it would cost.",
+    "player_reply_en": null,
+    "bill_id": "BI44",
+    "stance": "Oppose",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3359",
+    "character_id": "SF01",
+    "stage_id": "ST336",
+    "character_line_en": "The University Autonomy and Research Funding Act goes to the whole house today. Open with the point you are surest of.",
+    "player_reply_en": "Then I will open with that.",
+    "bill_id": "BI45",
+    "stance": "Support",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3360",
+    "character_id": "SF01",
+    "stage_id": "ST336",
+    "character_line_en": "The University Autonomy and Research Funding Act goes to the whole house today. Say plainly what is wrong with it, and what you would do instead.",
+    "player_reply_en": "Plainly, with an alternative.",
+    "bill_id": "BI45",
+    "stance": "Oppose",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3361",
+    "character_id": "SF08",
+    "stage_id": "ST336",
+    "character_line_en": "The cameras will be on the floor for the University Autonomy and Research Funding Act. Give them one sentence they can repeat.",
+    "player_reply_en": "One sentence, then.",
+    "bill_id": "BI45",
+    "stance": "Support",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3362",
+    "character_id": "SF08",
+    "stage_id": "ST336",
+    "character_line_en": "The cameras will be on the floor for the University Autonomy and Research Funding Act. Give them one reason you are against it, and keep it short.",
+    "player_reply_en": "One reason, kept short.",
+    "bill_id": "BI45",
+    "stance": "Oppose",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3363",
+    "character_id": "PLAYER",
+    "stage_id": "ST336",
+    "character_line_en": "The University Autonomy and Research Funding Act reaches the floor now. I have to win the whole house, not only my own side.",
+    "player_reply_en": null,
+    "bill_id": "BI45",
+    "stance": "Support",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3364",
+    "character_id": "PLAYER",
+    "stage_id": "ST336",
+    "character_line_en": "The University Autonomy and Research Funding Act reaches the floor now. I have to show the whole house what it would cost.",
+    "player_reply_en": null,
+    "bill_id": "BI45",
+    "stance": "Oppose",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3365",
+    "character_id": "SF01",
+    "stage_id": "ST337",
+    "character_line_en": "The Workplace Equality Act goes to the whole house today. Open with the point you are surest of.",
+    "player_reply_en": "Then I will open with that.",
+    "bill_id": "BI46",
+    "stance": "Support",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3366",
+    "character_id": "SF01",
+    "stage_id": "ST337",
+    "character_line_en": "The Workplace Equality Act goes to the whole house today. Say plainly what is wrong with it, and what you would do instead.",
+    "player_reply_en": "Plainly, with an alternative.",
+    "bill_id": "BI46",
+    "stance": "Oppose",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3367",
+    "character_id": "SF08",
+    "stage_id": "ST337",
+    "character_line_en": "The cameras will be on the floor for the Workplace Equality Act. Give them one sentence they can repeat.",
+    "player_reply_en": "One sentence, then.",
+    "bill_id": "BI46",
+    "stance": "Support",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3368",
+    "character_id": "SF08",
+    "stage_id": "ST337",
+    "character_line_en": "The cameras will be on the floor for the Workplace Equality Act. Give them one reason you are against it, and keep it short.",
+    "player_reply_en": "One reason, kept short.",
+    "bill_id": "BI46",
+    "stance": "Oppose",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3369",
+    "character_id": "PLAYER",
+    "stage_id": "ST337",
+    "character_line_en": "The Workplace Equality Act reaches the floor now. I have to win the whole house, not only my own side.",
+    "player_reply_en": null,
+    "bill_id": "BI46",
+    "stance": "Support",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3370",
+    "character_id": "PLAYER",
+    "stage_id": "ST337",
+    "character_line_en": "The Workplace Equality Act reaches the floor now. I have to show the whole house what it would cost.",
+    "player_reply_en": null,
+    "bill_id": "BI46",
+    "stance": "Oppose",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3371",
+    "character_id": "SF01",
+    "stage_id": "ST338",
+    "character_line_en": "The Parental Leave and Childcare Act goes to the whole house today. Open with the point you are surest of.",
+    "player_reply_en": "Then I will open with that.",
+    "bill_id": "BI47",
+    "stance": "Support",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3372",
+    "character_id": "SF01",
+    "stage_id": "ST338",
+    "character_line_en": "The Parental Leave and Childcare Act goes to the whole house today. Say plainly what is wrong with it, and what you would do instead.",
+    "player_reply_en": "Plainly, with an alternative.",
+    "bill_id": "BI47",
+    "stance": "Oppose",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3373",
+    "character_id": "SF08",
+    "stage_id": "ST338",
+    "character_line_en": "The cameras will be on the floor for the Parental Leave and Childcare Act. Give them one sentence they can repeat.",
+    "player_reply_en": "One sentence, then.",
+    "bill_id": "BI47",
+    "stance": "Support",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3374",
+    "character_id": "SF08",
+    "stage_id": "ST338",
+    "character_line_en": "The cameras will be on the floor for the Parental Leave and Childcare Act. Give them one reason you are against it, and keep it short.",
+    "player_reply_en": "One reason, kept short.",
+    "bill_id": "BI47",
+    "stance": "Oppose",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3375",
+    "character_id": "PLAYER",
+    "stage_id": "ST338",
+    "character_line_en": "The Parental Leave and Childcare Act reaches the floor now. I have to win the whole house, not only my own side.",
+    "player_reply_en": null,
+    "bill_id": "BI47",
+    "stance": "Support",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3376",
+    "character_id": "PLAYER",
+    "stage_id": "ST338",
+    "character_line_en": "The Parental Leave and Childcare Act reaches the floor now. I have to show the whole house what it would cost.",
+    "player_reply_en": null,
+    "bill_id": "BI47",
+    "stance": "Oppose",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3377",
+    "character_id": "SF01",
+    "stage_id": "ST339",
+    "character_line_en": "The Public Safety Surveillance Act goes to the whole house today. Open with the point you are surest of.",
+    "player_reply_en": "Then I will open with that.",
+    "bill_id": "BI48",
+    "stance": "Support",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3378",
+    "character_id": "SF01",
+    "stage_id": "ST339",
+    "character_line_en": "The Public Safety Surveillance Act goes to the whole house today. Say plainly what is wrong with it, and what you would do instead.",
+    "player_reply_en": "Plainly, with an alternative.",
+    "bill_id": "BI48",
+    "stance": "Oppose",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3379",
+    "character_id": "SF08",
+    "stage_id": "ST339",
+    "character_line_en": "The cameras will be on the floor for the Public Safety Surveillance Act. Give them one sentence they can repeat.",
+    "player_reply_en": "One sentence, then.",
+    "bill_id": "BI48",
+    "stance": "Support",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3380",
+    "character_id": "SF08",
+    "stage_id": "ST339",
+    "character_line_en": "The cameras will be on the floor for the Public Safety Surveillance Act. Give them one reason you are against it, and keep it short.",
+    "player_reply_en": "One reason, kept short.",
+    "bill_id": "BI48",
+    "stance": "Oppose",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3381",
+    "character_id": "PLAYER",
+    "stage_id": "ST339",
+    "character_line_en": "The Public Safety Surveillance Act reaches the floor now. I have to win the whole house, not only my own side.",
+    "player_reply_en": null,
+    "bill_id": "BI48",
+    "stance": "Support",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3382",
+    "character_id": "PLAYER",
+    "stage_id": "ST339",
+    "character_line_en": "The Public Safety Surveillance Act reaches the floor now. I have to show the whole house what it would cost.",
+    "player_reply_en": null,
+    "bill_id": "BI48",
+    "stance": "Oppose",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3383",
+    "character_id": "SF01",
+    "stage_id": "ST340",
+    "character_line_en": "The Local Government Mergers Act goes to the whole house today. Open with the point you are surest of.",
+    "player_reply_en": "Then I will open with that.",
+    "bill_id": "BI49",
+    "stance": "Support",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3384",
+    "character_id": "SF01",
+    "stage_id": "ST340",
+    "character_line_en": "The Local Government Mergers Act goes to the whole house today. Say plainly what is wrong with it, and what you would do instead.",
+    "player_reply_en": "Plainly, with an alternative.",
+    "bill_id": "BI49",
+    "stance": "Oppose",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3385",
+    "character_id": "SF08",
+    "stage_id": "ST340",
+    "character_line_en": "The cameras will be on the floor for the Local Government Mergers Act. Give them one sentence they can repeat.",
+    "player_reply_en": "One sentence, then.",
+    "bill_id": "BI49",
+    "stance": "Support",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3386",
+    "character_id": "SF08",
+    "stage_id": "ST340",
+    "character_line_en": "The cameras will be on the floor for the Local Government Mergers Act. Give them one reason you are against it, and keep it short.",
+    "player_reply_en": "One reason, kept short.",
+    "bill_id": "BI49",
+    "stance": "Oppose",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3387",
+    "character_id": "PLAYER",
+    "stage_id": "ST340",
+    "character_line_en": "The Local Government Mergers Act reaches the floor now. I have to win the whole house, not only my own side.",
+    "player_reply_en": null,
+    "bill_id": "BI49",
+    "stance": "Support",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3388",
+    "character_id": "PLAYER",
+    "stage_id": "ST340",
+    "character_line_en": "The Local Government Mergers Act reaches the floor now. I have to show the whole house what it would cost.",
+    "player_reply_en": null,
+    "bill_id": "BI49",
+    "stance": "Oppose",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3389",
+    "character_id": "SF01",
+    "stage_id": "ST341",
+    "character_line_en": "The Party Leadership Selection Act goes to the whole house today. Open with the point you are surest of.",
+    "player_reply_en": "Then I will open with that.",
+    "bill_id": "BI50",
+    "stance": "Support",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3390",
+    "character_id": "SF01",
+    "stage_id": "ST341",
+    "character_line_en": "The Party Leadership Selection Act goes to the whole house today. Say plainly what is wrong with it, and what you would do instead.",
+    "player_reply_en": "Plainly, with an alternative.",
+    "bill_id": "BI50",
+    "stance": "Oppose",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3391",
+    "character_id": "SF08",
+    "stage_id": "ST341",
+    "character_line_en": "The cameras will be on the floor for the Party Leadership Selection Act. Give them one sentence they can repeat.",
+    "player_reply_en": "One sentence, then.",
+    "bill_id": "BI50",
+    "stance": "Support",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3392",
+    "character_id": "SF08",
+    "stage_id": "ST341",
+    "character_line_en": "The cameras will be on the floor for the Party Leadership Selection Act. Give them one reason you are against it, and keep it short.",
+    "player_reply_en": "One reason, kept short.",
+    "bill_id": "BI50",
+    "stance": "Oppose",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3393",
+    "character_id": "PLAYER",
+    "stage_id": "ST341",
+    "character_line_en": "The Party Leadership Selection Act reaches the floor now. I have to win the whole house, not only my own side.",
+    "player_reply_en": null,
+    "bill_id": "BI50",
+    "stance": "Support",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3394",
+    "character_id": "PLAYER",
+    "stage_id": "ST341",
+    "character_line_en": "The Party Leadership Selection Act reaches the floor now. I have to show the whole house what it would cost.",
+    "player_reply_en": null,
+    "bill_id": "BI50",
+    "stance": "Oppose",
+    "component_ids": null
   }
 ]

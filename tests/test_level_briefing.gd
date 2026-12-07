@@ -3,6 +3,8 @@ extends GutTest
 ## briefing showed before the redesign (tests/fixtures/level_briefing_golden.json, recorded from the old code
 ## on all 114 levels), keep hidden rooms hidden, label the rooms, and do the week's sums.
 
+## ST292 to ST341: the Floor Debate rooms of the 50 Acts.
+var ACT_FLOOR_DEBATES: Array = range(292, 342).map(func(n: int) -> String: return "ST%d" % n)
 const GOLDEN_PATH := "res://tests/fixtures/level_briefing_golden.json"
 
 var _golden: Dictionary = {}
@@ -27,6 +29,16 @@ func _view(level: Dictionary, tier: String = Difficulty.STANDARD) -> Dictionary:
 
 # --- equivalence with the briefing as it was -------------------------------------------
 
+## The 50 Act levels were given their own Floor Debate room on 2026-12-07 (ST292 to ST341), so the old record no longer
+## describes them: the rooms, hours, totals and bonus are different on purpose.
+func _gained_a_floor_debate(level: Dictionary) -> bool:
+	for slot in range(1, 11):
+		var raw: Variant = level.get("stage_%d" % slot)
+		if raw != null and str(raw) in ACT_FLOOR_DEBATES:
+			return true
+	return false
+
+
 func test_the_record_covers_every_level() -> void:
 	# The record was taken from the 114 levels there were on 2026-11-19; the eight protagonist levels (LV115 to LV122,
 	# 2026-11-20) are newer and have no old briefing to match.
@@ -40,7 +52,7 @@ func test_the_record_covers_every_level() -> void:
 func test_every_level_shows_what_it_showed_before() -> void:
 	for level: Dictionary in DataDB.levels:
 		var lid := str(level["level_id"])
-		if not _golden.has(lid):
+		if not _golden.has(lid) or _gained_a_floor_debate(level):
 			continue
 		var was: Dictionary = _golden[lid]
 		var expanded := BattleSetup.expand_level(level)
@@ -71,7 +83,7 @@ func test_every_level_shows_what_it_showed_before() -> void:
 func test_the_level_bonus_is_what_it_was_on_every_campaign_pressure() -> void:
 	for level: Dictionary in DataDB.levels:
 		var lid := str(level["level_id"])
-		if not _golden.has(lid):
+		if not _golden.has(lid) or _gained_a_floor_debate(level):
 			continue
 		for tier: String in Difficulty.TIERS:
 			var view := _view(level, tier)

@@ -3104,13 +3104,13 @@
     "stage_10": null,
     "bonus_win_range_jiban": null,
     "bonus_win_range_yen": {
-      "min": 8000,
-      "max": 8000
+      "min": 10000,
+      "max": 10000
     },
     "bonus_win_range_reputation": null,
     "bonus_win_range_xp": {
-      "min": 21,
-      "max": 21
+      "min": 25,
+      "max": 25
     },
     "bonus_win_range_party_support": null,
     "win_delta_bo01": null,
@@ -3182,13 +3182,13 @@
     "stage_10": null,
     "bonus_win_range_jiban": null,
     "bonus_win_range_yen": {
-      "min": 12000,
-      "max": 12000
+      "min": 13000,
+      "max": 13000
     },
     "bonus_win_range_reputation": null,
     "bonus_win_range_xp": {
-      "min": 29,
-      "max": 29
+      "min": 33,
+      "max": 33
     },
     "bonus_win_range_party_support": null,
     "win_delta_bo01": null,
@@ -3257,13 +3257,13 @@
     "stage_10": null,
     "bonus_win_range_jiban": null,
     "bonus_win_range_yen": {
-      "min": 12000,
-      "max": 12000
+      "min": 14000,
+      "max": 14000
     },
     "bonus_win_range_reputation": null,
     "bonus_win_range_xp": {
-      "min": 30,
-      "max": 30
+      "min": 34,
+      "max": 34
     },
     "bonus_win_range_party_support": null,
     "win_delta_bo01": null,
@@ -3332,13 +3332,13 @@
     "stage_10": null,
     "bonus_win_range_jiban": null,
     "bonus_win_range_yen": {
-      "min": 10000,
-      "max": 10000
+      "min": 11000,
+      "max": 11000
     },
     "bonus_win_range_reputation": null,
     "bonus_win_range_xp": {
-      "min": 24,
-      "max": 24
+      "min": 28,
+      "max": 28
     },
     "bonus_win_range_party_support": null,
     "win_delta_bo01": null,
@@ -3410,13 +3410,13 @@
     "stage_10": null,
     "bonus_win_range_jiban": null,
     "bonus_win_range_yen": {
-      "min": 12000,
-      "max": 12000
+      "min": 13000,
+      "max": 13000
     },
     "bonus_win_range_reputation": null,
     "bonus_win_range_xp": {
-      "min": 29,
-      "max": 29
+      "min": 33,
+      "max": 33
     },
     "bonus_win_range_party_support": null,
     "win_delta_bo01": null,
@@ -3485,13 +3485,13 @@
     "stage_10": null,
     "bonus_win_range_jiban": null,
     "bonus_win_range_yen": {
-      "min": 12000,
-      "max": 12000
+      "min": 13000,
+      "max": 13000
     },
     "bonus_win_range_reputation": null,
     "bonus_win_range_xp": {
-      "min": 29,
-      "max": 29
+      "min": 33,
+      "max": 33
     },
     "bonus_win_range_party_support": null,
     "win_delta_bo01": null,
@@ -3560,13 +3560,13 @@
     "stage_10": null,
     "bonus_win_range_jiban": null,
     "bonus_win_range_yen": {
-      "min": 13000,
-      "max": 13000
+      "min": 15000,
+      "max": 15000
     },
     "bonus_win_range_reputation": null,
     "bonus_win_range_xp": {
-      "min": 32,
-      "max": 32
+      "min": 36,
+      "max": 36
     },
     "bonus_win_range_party_support": null,
     "win_delta_bo01": null,
@@ -3635,13 +3635,13 @@
     "stage_10": null,
     "bonus_win_range_jiban": null,
     "bonus_win_range_yen": {
-      "min": 10000,
-      "max": 10000
+      "min": 11000,
+      "max": 11000
     },
     "bonus_win_range_reputation": null,
     "bonus_win_range_xp": {
-      "min": 24,
-      "max": 24
+      "min": 28,
+      "max": 28
     },
     "bonus_win_range_party_support": null,
     "win_delta_bo01": null,
@@ -3710,13 +3710,13 @@
     "stage_10": null,
     "bonus_win_range_jiban": null,
     "bonus_win_range_yen": {
-      "min": 15000,
-      "max": 15000
+      "min": 16000,
+      "max": 16000
     },
     "bonus_win_range_reputation": null,
     "bonus_win_range_xp": {
-      "min": 36,
-      "max": 36
+      "min": 40,
+      "max": 40
     },
     "bonus_win_range_party_support": null,
     "win_delta_bo01": null,
@@ -3791,13 +3791,13 @@
     "stage_10": null,
     "bonus_win_range_jiban": null,
     "bonus_win_range_yen": {
-      "min": 15000,
-      "max": 15000
+      "min": 16000,
+      "max": 16000
     },
     "bonus_win_range_reputation": null,
     "bonus_win_range_xp": {
-      "min": 36,
-      "max": 36
+      "min": 40,
+      "max": 40
     },
     "bonus_win_range_party_support": null,
     "win_delta_bo01": null,
@@ -3872,13 +3872,13 @@
     "stage_10": null,
     "bonus_win_range_jiban": null,
     "bonus_win_range_yen": {
-      "min": 15000,
-      "max": 15000
+      "min": 16000,
+      "max": 16000
     },
     "bonus_win_range_reputation": null,
     "bonus_win_range_xp": {
-      "min": 37,
-      "max": 37
+      "min": 41,
+      "max": 41
     },
     "bonus_win_range_party_support": null,
     "win_delta_bo01": null,
@@ -3947,13 +3947,13 @@
     "stage_10": null,
     "bonus_win_range_jiban": null,
     "bonus_win_range_yen": {
-      "min": 10000,
-      "max": 10000
+      "min": 12000,
+      "max": 12000
     },
     "bonus_win_range_reputation": null,
     "bonus_win_range_xp": {
-      "min": 26,
-      "max": 26
+      "min": 30,
+      "max": 30
     },
     "bonus_win_range_party_support": null,
     "win_delta_bo01": null,
@@ -4025,13 +4025,13 @@
     "stage_10": null,
     "bonus_win_range_jiban": null,
     "bonus_win_range_yen": {
-      "min": 9000,
-      "max": 9000
+      "min": 10000,
+      "max": 10000
     },
     "bonus_win_range_reputation": null,
     "bonus_win_range_xp": {
-      "min": 22,
-      "max": 22
+      "min": 26,
+      "max": 26
     },
     "bonus_win_range_party_support": null,
     "win_delta_bo01": null,
@@ -4100,13 +4100,13 @@
     "stage_10": null,
     "bonus_win_range_jiban": null,
     "bonus_win_range_yen": {
-      "min": 17000,
-      "max": 17000
+      "min": 19000,
+      "max": 19000
     },
     "bonus_win_range_reputation": null,
     "bonus_win_range_xp": {
-      "min": 44,
-      "max": 44
+      "min": 48,
+      "max": 48
     },
     "bonus_win_range_party_support": null,
     "win_delta_bo01": null,
@@ -4181,13 +4181,13 @@
     "stage_10": null,
     "bonus_win_range_jiban": null,
     "bonus_win_range_yen": {
-      "min": 32000,
-      "max": 32000
+      "min": 36000,
+      "max": 36000
     },
     "bonus_win_range_reputation": null,
     "bonus_win_range_xp": {
-      "min": 81,
-      "max": 81
+      "min": 91,
+      "max": 91
     },
     "bonus_win_range_party_support": null,
     "win_delta_bo01": null,
@@ -4259,13 +4259,13 @@
     "stage_10": null,
     "bonus_win_range_jiban": null,
     "bonus_win_range_yen": {
-      "min": 32000,
-      "max": 32000
+      "min": 36000,
+      "max": 36000
     },
     "bonus_win_range_reputation": null,
     "bonus_win_range_xp": {
-      "min": 81,
-      "max": 81
+      "min": 91,
+      "max": 91
     },
     "bonus_win_range_party_support": null,
     "win_delta_bo01": null,
@@ -4334,13 +4334,13 @@
     "stage_10": null,
     "bonus_win_range_jiban": null,
     "bonus_win_range_yen": {
-      "min": 36000,
-      "max": 36000
+      "min": 40000,
+      "max": 40000
     },
     "bonus_win_range_reputation": null,
     "bonus_win_range_xp": {
-      "min": 89,
-      "max": 89
+      "min": 99,
+      "max": 99
     },
     "bonus_win_range_party_support": null,
     "win_delta_bo01": null,
@@ -4412,13 +4412,13 @@
     "stage_10": null,
     "bonus_win_range_jiban": null,
     "bonus_win_range_yen": {
-      "min": 31000,
-      "max": 31000
+      "min": 35000,
+      "max": 35000
     },
     "bonus_win_range_reputation": null,
     "bonus_win_range_xp": {
-      "min": 77,
-      "max": 77
+      "min": 87,
+      "max": 87
     },
     "bonus_win_range_party_support": null,
     "win_delta_bo01": null,
@@ -4490,13 +4490,13 @@
     "stage_10": null,
     "bonus_win_range_jiban": null,
     "bonus_win_range_yen": {
-      "min": 8000,
-      "max": 8000
+      "min": 10000,
+      "max": 10000
     },
     "bonus_win_range_reputation": null,
     "bonus_win_range_xp": {
-      "min": 21,
-      "max": 21
+      "min": 25,
+      "max": 25
     },
     "bonus_win_range_party_support": null,
     "win_delta_bo01": null,
@@ -4565,13 +4565,13 @@
     "stage_10": null,
     "bonus_win_range_jiban": null,
     "bonus_win_range_yen": {
-      "min": 26000,
-      "max": 26000
+      "min": 30000,
+      "max": 30000
     },
     "bonus_win_range_reputation": null,
     "bonus_win_range_xp": {
-      "min": 65,
-      "max": 65
+      "min": 75,
+      "max": 75
     },
     "bonus_win_range_party_support": null,
     "win_delta_bo01": null,
@@ -4640,13 +4640,13 @@
     "stage_10": null,
     "bonus_win_range_jiban": null,
     "bonus_win_range_yen": {
-      "min": 37000,
-      "max": 37000
+      "min": 41000,
+      "max": 41000
     },
     "bonus_win_range_reputation": null,
     "bonus_win_range_xp": {
-      "min": 93,
-      "max": 93
+      "min": 103,
+      "max": 103
     },
     "bonus_win_range_party_support": null,
     "win_delta_bo01": null,
@@ -4715,13 +4715,13 @@
     "stage_10": null,
     "bonus_win_range_jiban": null,
     "bonus_win_range_yen": {
-      "min": 29000,
-      "max": 29000
+      "min": 33000,
+      "max": 33000
     },
     "bonus_win_range_reputation": null,
     "bonus_win_range_xp": {
-      "min": 73,
-      "max": 73
+      "min": 83,
+      "max": 83
     },
     "bonus_win_range_party_support": null,
     "win_delta_bo01": null,
@@ -4796,13 +4796,13 @@
     "stage_10": null,
     "bonus_win_range_jiban": null,
     "bonus_win_range_yen": {
-      "min": 40000,
-      "max": 40000
+      "min": 44000,
+      "max": 44000
     },
     "bonus_win_range_reputation": null,
     "bonus_win_range_xp": {
-      "min": 101,
-      "max": 101
+      "min": 111,
+      "max": 111
     },
     "bonus_win_range_party_support": null,
     "win_delta_bo01": null,
@@ -4871,13 +4871,13 @@
     "stage_10": null,
     "bonus_win_range_jiban": null,
     "bonus_win_range_yen": {
-      "min": 29000,
-      "max": 29000
+      "min": 33000,
+      "max": 33000
     },
     "bonus_win_range_reputation": null,
     "bonus_win_range_xp": {
-      "min": 73,
-      "max": 73
+      "min": 83,
+      "max": 83
     },
     "bonus_win_range_party_support": null,
     "win_delta_bo01": null,
@@ -4949,13 +4949,13 @@
     "stage_10": null,
     "bonus_win_range_jiban": null,
     "bonus_win_range_yen": {
-      "min": 28000,
-      "max": 28000
+      "min": 32000,
+      "max": 32000
     },
     "bonus_win_range_reputation": null,
     "bonus_win_range_xp": {
-      "min": 69,
-      "max": 69
+      "min": 79,
+      "max": 79
     },
     "bonus_win_range_party_support": null,
     "win_delta_bo01": null,
@@ -5024,13 +5024,13 @@
     "stage_10": null,
     "bonus_win_range_jiban": null,
     "bonus_win_range_yen": {
-      "min": 21000,
-      "max": 21000
+      "min": 25000,
+      "max": 25000
     },
     "bonus_win_range_reputation": null,
     "bonus_win_range_xp": {
-      "min": 53,
-      "max": 53
+      "min": 63,
+      "max": 63
     },
     "bonus_win_range_party_support": null,
     "win_delta_bo01": null,
@@ -5279,13 +5279,13 @@
     "stage_10": null,
     "bonus_win_range_jiban": null,
     "bonus_win_range_yen": {
-      "min": 11000,
-      "max": 11000
+      "min": 12000,
+      "max": 12000
     },
     "bonus_win_range_reputation": null,
     "bonus_win_range_xp": {
-      "min": 27,
-      "max": 27
+      "min": 31,
+      "max": 31
     },
     "bonus_win_range_party_support": null,
     "win_delta_bo01": null,
@@ -5360,13 +5360,13 @@
     "stage_10": null,
     "bonus_win_range_jiban": null,
     "bonus_win_range_yen": {
-      "min": 27000,
-      "max": 27000
+      "min": 31000,
+      "max": 31000
     },
     "bonus_win_range_reputation": null,
     "bonus_win_range_xp": {
-      "min": 67,
-      "max": 67
+      "min": 77,
+      "max": 77
     },
     "bonus_win_range_party_support": null,
     "win_delta_bo01": null,
@@ -5441,13 +5441,13 @@
     "stage_10": null,
     "bonus_win_range_jiban": null,
     "bonus_win_range_yen": {
-      "min": 8000,
-      "max": 8000
+      "min": 10000,
+      "max": 10000
     },
     "bonus_win_range_reputation": null,
     "bonus_win_range_xp": {
-      "min": 21,
-      "max": 21
+      "min": 25,
+      "max": 25
     },
     "bonus_win_range_party_support": null,
     "win_delta_bo01": null,
@@ -5516,13 +5516,13 @@
     "stage_10": null,
     "bonus_win_range_jiban": null,
     "bonus_win_range_yen": {
-      "min": 8000,
-      "max": 8000
+      "min": 10000,
+      "max": 10000
     },
     "bonus_win_range_reputation": null,
     "bonus_win_range_xp": {
-      "min": 21,
-      "max": 21
+      "min": 25,
+      "max": 25
     },
     "bonus_win_range_party_support": null,
     "win_delta_bo01": null,
@@ -5591,13 +5591,13 @@
     "stage_10": null,
     "bonus_win_range_jiban": null,
     "bonus_win_range_yen": {
-      "min": 26000,
-      "max": 26000
+      "min": 30000,
+      "max": 30000
     },
     "bonus_win_range_reputation": null,
     "bonus_win_range_xp": {
-      "min": 65,
-      "max": 65
+      "min": 75,
+      "max": 75
     },
     "bonus_win_range_party_support": null,
     "win_delta_bo01": null,
@@ -5672,13 +5672,13 @@
     "stage_10": null,
     "bonus_win_range_jiban": null,
     "bonus_win_range_yen": {
-      "min": 23000,
-      "max": 23000
+      "min": 27000,
+      "max": 27000
     },
     "bonus_win_range_reputation": null,
     "bonus_win_range_xp": {
-      "min": 57,
-      "max": 57
+      "min": 67,
+      "max": 67
     },
     "bonus_win_range_party_support": null,
     "win_delta_bo01": null,
@@ -5753,13 +5753,13 @@
     "stage_10": null,
     "bonus_win_range_jiban": null,
     "bonus_win_range_yen": {
-      "min": 27000,
-      "max": 27000
+      "min": 31000,
+      "max": 31000
     },
     "bonus_win_range_reputation": null,
     "bonus_win_range_xp": {
-      "min": 67,
-      "max": 67
+      "min": 77,
+      "max": 77
     },
     "bonus_win_range_party_support": null,
     "win_delta_bo01": null,
@@ -5828,13 +5828,13 @@
     "stage_10": null,
     "bonus_win_range_jiban": null,
     "bonus_win_range_yen": {
-      "min": 10000,
-      "max": 10000
+      "min": 11000,
+      "max": 11000
     },
     "bonus_win_range_reputation": null,
     "bonus_win_range_xp": {
-      "min": 24,
-      "max": 24
+      "min": 28,
+      "max": 28
     },
     "bonus_win_range_party_support": null,
     "win_delta_bo01": null,
@@ -5903,13 +5903,13 @@
     "stage_10": null,
     "bonus_win_range_jiban": null,
     "bonus_win_range_yen": {
-      "min": 24000,
-      "max": 24000
+      "min": 28000,
+      "max": 28000
     },
     "bonus_win_range_reputation": null,
     "bonus_win_range_xp": {
-      "min": 59,
-      "max": 59
+      "min": 69,
+      "max": 69
     },
     "bonus_win_range_party_support": null,
     "win_delta_bo01": null,
@@ -5981,13 +5981,13 @@
     "stage_10": null,
     "bonus_win_range_jiban": null,
     "bonus_win_range_yen": {
-      "min": 9000,
-      "max": 9000
+      "min": 11000,
+      "max": 11000
     },
     "bonus_win_range_reputation": null,
     "bonus_win_range_xp": {
-      "min": 23,
-      "max": 23
+      "min": 27,
+      "max": 27
     },
     "bonus_win_range_party_support": null,
     "win_delta_bo01": null,
@@ -6059,13 +6059,13 @@
     "stage_10": null,
     "bonus_win_range_jiban": null,
     "bonus_win_range_yen": {
-      "min": 9000,
-      "max": 9000
+      "min": 11000,
+      "max": 11000
     },
     "bonus_win_range_reputation": null,
     "bonus_win_range_xp": {
-      "min": 23,
-      "max": 23
+      "min": 27,
+      "max": 27
     },
     "bonus_win_range_party_support": null,
     "win_delta_bo01": null,
@@ -6137,13 +6137,13 @@
     "stage_10": null,
     "bonus_win_range_jiban": null,
     "bonus_win_range_yen": {
-      "min": 10000,
-      "max": 10000
+      "min": 12000,
+      "max": 12000
     },
     "bonus_win_range_reputation": null,
     "bonus_win_range_xp": {
-      "min": 26,
-      "max": 26
+      "min": 30,
+      "max": 30
     },
     "bonus_win_range_party_support": null,
     "win_delta_bo01": null,
@@ -6212,13 +6212,13 @@
     "stage_10": null,
     "bonus_win_range_jiban": null,
     "bonus_win_range_yen": {
-      "min": 24000,
-      "max": 24000
+      "min": 28000,
+      "max": 28000
     },
     "bonus_win_range_reputation": null,
     "bonus_win_range_xp": {
-      "min": 61,
-      "max": 61
+      "min": 71,
+      "max": 71
     },
     "bonus_win_range_party_support": null,
     "win_delta_bo01": null,
@@ -6287,13 +6287,13 @@
     "stage_10": null,
     "bonus_win_range_jiban": null,
     "bonus_win_range_yen": {
-      "min": 10000,
-      "max": 10000
+      "min": 11000,
+      "max": 11000
     },
     "bonus_win_range_reputation": null,
     "bonus_win_range_xp": {
-      "min": 24,
-      "max": 24
+      "min": 28,
+      "max": 28
     },
     "bonus_win_range_party_support": null,
     "win_delta_bo01": null,
@@ -6362,13 +6362,13 @@
     "stage_10": null,
     "bonus_win_range_jiban": null,
     "bonus_win_range_yen": {
-      "min": 9000,
-      "max": 9000
+      "min": 11000,
+      "max": 11000
     },
     "bonus_win_range_reputation": null,
     "bonus_win_range_xp": {
-      "min": 23,
-      "max": 23
+      "min": 27,
+      "max": 27
     },
     "bonus_win_range_party_support": null,
     "win_delta_bo01": null,
@@ -6437,13 +6437,13 @@
     "stage_10": null,
     "bonus_win_range_jiban": null,
     "bonus_win_range_yen": {
-      "min": 25000,
-      "max": 25000
+      "min": 29000,
+      "max": 29000
     },
     "bonus_win_range_reputation": null,
     "bonus_win_range_xp": {
-      "min": 63,
-      "max": 63
+      "min": 73,
+      "max": 73
     },
     "bonus_win_range_party_support": null,
     "win_delta_bo01": null,
@@ -6512,13 +6512,13 @@
     "stage_10": null,
     "bonus_win_range_jiban": null,
     "bonus_win_range_yen": {
-      "min": 10000,
-      "max": 10000
+      "min": 11000,
+      "max": 11000
     },
     "bonus_win_range_reputation": null,
     "bonus_win_range_xp": {
-      "min": 24,
-      "max": 24
+      "min": 28,
+      "max": 28
     },
     "bonus_win_range_party_support": null,
     "win_delta_bo01": null,
@@ -6587,13 +6587,13 @@
     "stage_10": null,
     "bonus_win_range_jiban": null,
     "bonus_win_range_yen": {
-      "min": 28000,
-      "max": 28000
+      "min": 32000,
+      "max": 32000
     },
     "bonus_win_range_reputation": null,
     "bonus_win_range_xp": {
-      "min": 69,
-      "max": 69
+      "min": 79,
+      "max": 79
     },
     "bonus_win_range_party_support": null,
     "win_delta_bo01": null,
@@ -6668,13 +6668,13 @@
     "stage_10": null,
     "bonus_win_range_jiban": null,
     "bonus_win_range_yen": {
-      "min": 11000,
-      "max": 11000
+      "min": 12000,
+      "max": 12000
     },
     "bonus_win_range_reputation": null,
     "bonus_win_range_xp": {
-      "min": 27,
-      "max": 27
+      "min": 31,
+      "max": 31
     },
     "bonus_win_range_party_support": null,
     "win_delta_bo01": null,

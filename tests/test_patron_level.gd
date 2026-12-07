@@ -46,7 +46,7 @@ func test_accepting_builds_a_short_level_that_is_not_in_the_levels_list() -> voi
 	assert_true(GameState.start_patron_level("PB051"))
 	assert_true(GameState.is_in_level())
 	var stages := GameState.level_runner.stages
-	assert_true(stages.size() in [3, 4, 5, 6], "a Favor: meeting, hearing, an optional member visit (two stages), an optional lobbyist trade, the vote")
+	assert_true(stages.size() in [4, 5, 6, 7], "a Favor: meeting, hearing, an optional member visit (two stages), an optional lobbyist trade, the floor debate, the vote")
 	assert_eq(str(stages[0]["stage_id"]), "ST263")
 	assert_eq(str(stages[1]["stage_id"]), "ST16")
 	var last: Dictionary = stages[stages.size() - 1]
@@ -183,7 +183,7 @@ func test_a_flagship_follows_a_resolved_favor_and_pays_its_ally() -> void:
 	assert_true(GameState.patron_bills_due().has("PB052"))
 	var ally_before := int(GameState.booster_standing["BO24"])
 	GameState.start_patron_level("PB052")
-	assert_true(GameState.level_runner.stages.size() in [5, 6, 7, 8])
+	assert_true(GameState.level_runner.stages.size() in [6, 7, 8, 9])
 	_play_to_the_vote()
 	assert_true(_vote("Yes")["passed"])
 	GameState.finish_stage(LevelRunner.WON)
@@ -290,12 +290,12 @@ func test_every_patron_bill_builds_a_playable_level() -> void:
 		var runner := LevelRunner.new(expanded)
 		assert_eq(runner.problems().size(), 0, "%s: %s" % [id, str(runner.problems())])
 		if row["kind"] == "Favor":
-			# Three or four rooms, plus the member visit's two stages when it is offered (half of Favors).
-			assert_true(runner.stages.size() in [3, 4, 5, 6], id)
+			# Four or five rooms (the floor debate included), plus the member visit's two stages when it is offered (half of Favors).
+			assert_true(runner.stages.size() in [4, 5, 6, 7], id)
 		else:
 			# A Flagship gains the optional member visit (two stages) when a
 			# listed party still has seats outside the player's side.
-			assert_true(runner.stages.size() in [5, 6, 7, 8], id)
+			assert_true(runner.stages.size() in [6, 7, 8, 9], id)
 		for stage: Dictionary in runner.stages:
 			if str(stage.get("mode", "")) == "Combat":
 				assert_gt((stage["opponents"] as Array).size(), 0, "%s %s has opponents" % [id, stage["stage_id"]])

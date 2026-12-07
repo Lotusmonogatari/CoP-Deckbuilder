@@ -120,9 +120,9 @@ func test_the_template_adds_the_visit_only_when_one_is_offered() -> void:
 		if template["template_id"] == "BT02":
 			flagship = template
 	assert_eq(LevelTemplate.stages(flagship, "ST16", "National", true),
-			["ST263", "ST16", "ST260", "ST261", "ST04", "ST03", "ST23"])
+			["ST263", "ST16", "ST260", "ST261", "ST04", "ST03", "ST291", "ST23"])
 	assert_eq(LevelTemplate.stages(flagship, "ST16", "National", false),
-			["ST263", "ST16", "ST04", "ST03", "ST23"])
+			["ST263", "ST16", "ST04", "ST03", "ST291", "ST23"])
 
 
 func test_a_favor_level_carries_a_visit_only_some_of_the_time() -> void:
@@ -158,7 +158,7 @@ func test_a_flagship_level_always_carries_a_visit() -> void:
 	assert_eq((visit["questions"] as Array).size(), 3)
 	var runner := LevelRunner.new(BattleSetup.expand_level(level))
 	assert_eq(runner.problems().size(), 0, str(runner.problems()))
-	assert_true(runner.stages.size() in [7, 8], "with the visit, and a lobbyist trade when one is offered")
+	assert_true(runner.stages.size() in [8, 9], "with the visit, and a lobbyist trade when one is offered")
 	var visit_stage: Dictionary = runner.stages[2]
 	var fight_stage: Dictionary = runner.stages[3]
 	assert_eq(str(visit_stage["stage_id"]), MpVisit.VISIT_STAGE)

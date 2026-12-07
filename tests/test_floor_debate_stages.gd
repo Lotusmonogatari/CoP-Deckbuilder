@@ -52,7 +52,7 @@ func test_every_bill_floor_debate_has_the_generic_debates_members_and_questions(
 		assert_gte(DataDB.get_stage_questions(stage_id).size(), sample.size(), "%s asks the shared questions" % stage_id)
 
 
-func test_a_bill_floor_debate_that_has_its_own_writing_has_two_questions_and_six_lines() -> void:
+func test_every_bill_floor_debate_has_its_own_two_questions_and_six_lines() -> void:
 	for level_id: String in _debate_before_the_vote():
 		var stage_id := str(_debate_before_the_vote()[level_id])
 		var own := 0
@@ -63,9 +63,8 @@ func test_a_bill_floor_debate_that_has_its_own_writing_has_two_questions_and_six
 		for row: Dictionary in DataDB.transition_dialogue:
 			if str(row.get("stage_id")) == stage_id:
 				lines += 1
-		if own > 0 or lines > 0:
-			assert_eq(own, 2, "%s: questions written for it alone" % stage_id)
-			assert_eq(lines, 6, "%s: transition lines written for it" % stage_id)
+		assert_eq(own, 2, "%s: questions written for it alone" % stage_id)
+		assert_eq(lines, 6, "%s: transition lines written for it" % stage_id)
 
 
 func test_every_bill_template_ends_in_a_floor_debate_then_the_vote() -> void:
