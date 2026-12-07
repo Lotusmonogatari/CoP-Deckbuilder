@@ -13760,5 +13760,12 @@
     "english": "Minister profiles",
     "placeholders": null,
     "notes": "Minister profiles (2026-12-06): Claude's draft for Cameron to reword."
+  },
+  {
+    "key": "battle.stage_full_name",
+    "where": "Battle Details, the full stage name (the title above the battle is cut to one line)",
+    "english": "Stage: {name}",
+    "placeholders": "name",
+    "notes": "2026-12-07 a tester's report."
   }
 ]

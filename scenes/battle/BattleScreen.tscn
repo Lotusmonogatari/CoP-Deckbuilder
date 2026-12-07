@@ -57,34 +57,35 @@ theme_override_constants/margin_bottom = 90
 layout_mode = 2
 theme_override_constants/separation = 24
 
-[node name="Header" type="HBoxContainer" parent="Safe/Column"]
+[node name="Header" type="VBoxContainer" parent="Safe/Column"]
 layout_mode = 2
+theme_override_constants/separation = 8
 
-[node name="Title" type="HBoxContainer" parent="Safe/Column/Header"]
-layout_mode = 2
-size_flags_horizontal = 3
-theme_override_constants/separation = 12
-
-[node name="StageName" type="Label" parent="Safe/Column/Header/Title"]
+[node name="StageName" type="Label" parent="Safe/Column/Header"]
 unique_name_in_owner = true
 layout_mode = 2
-size_flags_horizontal = 3
 theme_type_variation = &"HeaderLabel"
 text = "Floor Debate"
-autowrap_mode = 3
+clip_text = true
+text_overrun_behavior = 3
 
-[node name="StageNameJP" type="Label" parent="Safe/Column/Header/Title"]
+[node name="InfoRow" type="HBoxContainer" parent="Safe/Column/Header"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="StageNameJP" type="Label" parent="Safe/Column/Header/InfoRow"]
 unique_name_in_owner = true
 layout_mode = 2
 theme_type_variation = &"JapaneseAccent"
 text = "本会議"
 vertical_alignment = 2
 
-[node name="Spacer" type="Control" parent="Safe/Column/Header"]
+[node name="Spacer" type="Control" parent="Safe/Column/Header/InfoRow"]
 layout_mode = 2
+size_flags_horizontal = 3
 mouse_filter = 2
 
-[node name="TurnLabel" type="Label" parent="Safe/Column/Header"]
+[node name="TurnLabel" type="Label" parent="Safe/Column/Header/InfoRow"]
 unique_name_in_owner = true
 layout_mode = 2
 text = "Turn 1 of 8"

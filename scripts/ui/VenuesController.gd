@@ -48,6 +48,7 @@ func setup(office: Control, after_button: Button, open_coach_page: Callable, on_
 	office.add_child(self)
 	_map_panel = _panel("VenueMapPanel")
 	_venue_panel = _panel("VenuePanel")
+	_venue_panel.closed.connect(_refresh_map_chips)
 	_line_panel = _panel("VenueLinePanel")
 	_line_panel.dismissable = true
 	_line_panel.confirmed.connect(_on_keep_listening)
@@ -107,6 +108,18 @@ func refresh_button() -> void:
 	_step_button.text = Text.say("venue.step_out")
 	_step_button.tooltip_text = why
 	_refresh_paperwork()
+	_refresh_map_chips()
+
+
+## The Step out map stays drawn under every venue screen, so its chips (hours left, place) went stale once a venue spent hours (a
+## tester's report, 2026-12-06: the map said 4 hours left while the concourse said 0). Every spend ends in refresh_button, and a
+## venue panel closing lands here too, so the map's chips are always read fresh.
+func _refresh_map_chips() -> void:
+	if _map_panel == null:
+		return
+	var frame := _map_panel.current_frame()
+	if frame != null:
+		frame.set_chips(_chips())
 
 
 func _refresh_paperwork() -> void:
@@ -662,11 +675,13 @@ func _show_heard(venue_id: String, heard: Dictionary, overheard: bool = false, c
 	var venue := GameState.venue_row(venue_id)
 	var pool := str(heard.get("where", ""))
 	var speaker := str(heard.get("speaker", ""))
-	# Anyone with a picture stands over the venue's background with a name plate (Cameron, 2026-12-03); no picture, or a colleague, keeps the plain card.
-	var on_scene := not speaker.is_empty() and speaker != CampaignMoments.COLLEAGUE and not ArtLoader.character_path(speaker).is_empty()
+	# Anyone with a picture stands over the venue's background with a name plate (Cameron, 2026-12-03). A line with no one to show (narration,
+	# a colleague, a speaker with no picture) keeps the venue's background too, with no figure and the speaker named inside the card: a tester
+	# found the plain card over the Step out map "reverts to the menu screen" and should stay in the venue (2026-12-06).
+	var has_figure := not speaker.is_empty() and speaker != CampaignMoments.COLLEAGUE and not ArtLoader.character_path(speaker).is_empty()
 	var body: Array[Control] = []
 	# No automatic "You overhear ..." lead (Cameron, 2026-11-23): a line that wants it says so in its own words.
-	body.append(VenueViews.speaker_row(str(heard["text"]), speaker, "", not on_scene, not on_scene))
+	body.append(VenueViews.speaker_row(str(heard["text"]), speaker, "", not has_figure, not has_figure))
 	var hint: Dictionary = heard.get("hint", {})
 	if not hint.is_empty():
 		body.append(VenueViews.tip_box(hint, pool))
@@ -691,15 +706,14 @@ func _show_heard(venue_id: String, heard: Dictionary, overheard: bool = false, c
 	# An overheard line has one way on, Continue into the place: no Back, and a tap outside does not close it.
 	_line_panel.show_back = not overheard
 	_line_panel.dismissable = not overheard
-	_line_panel.open_card({"tag": tag, "bottom": on_scene, "body": body},
+	_line_panel.open_card({"tag": tag, "bottom": true, "body": body},
 		confirm_text if not confirm_text.is_empty() else (Text.say("venue.overheard_continue") if overheard else (Text.say("venue.come_back") if done else Text.say("venue.keep_listening"))),
 		Text.say("venue.back_to", {"venue": str(venue.get("name", ""))}), overheard or not done)
-	if on_scene:
-		# The scene sits behind the card, over an opaque ground (the pop-up's usual scrim would show the Office through the picture).
-		_scene = VenueSceneViews.build(_venue_picture_id(venue), speaker, VenueViews.speaker_facts(speaker))
-		_line_panel.add_child(_scene)
-		_line_panel.move_child(_scene, _line_panel.get_node("CardHost").get_index())
-		_line_panel.set_ground(OfficeFrameStyles.look()["ground"])
+	# The scene sits behind the card, over an opaque ground (the pop-up's usual scrim would show the Office through the picture).
+	_scene = VenueSceneViews.build(_venue_picture_id(venue), speaker if has_figure else "", VenueViews.speaker_facts(speaker) if has_figure else {})
+	_line_panel.add_child(_scene)
+	_line_panel.move_child(_scene, _line_panel.get_node("CardHost").get_index())
+	_line_panel.set_ground(OfficeFrameStyles.look()["ground"])
 
 
 ## The scene of the last overheard line is taken down before another line or the pop-up closing.

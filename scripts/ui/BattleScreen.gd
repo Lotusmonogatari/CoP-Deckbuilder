@@ -247,8 +247,9 @@ func _ready() -> void:
 		var scroll := panel.get_node_or_null("Margin/Scroll") as ScrollContainer
 		if scroll != null:
 			DragScroll.attach(scroll)
-	# The dark end-of-stage box melts into the room picture above it (2026-11-02).
-	SoftEdge.apply(%OutcomePanel, SoftEdge.TOP_ONLY)
+	# The end-of-stage panel is a full-screen scrim behind one card (P14, 2026-11-20). It once faded out along its top edge
+	# (2026-11-02, when it was a dark box); as a scrim that left the stage name, the turn counter and the opponent's lines at full
+	# brightness above the card (a tester's screenshot, 2026-12-07). It now dims the whole screen evenly, so it takes no soft edge.
 	%OutcomePanel.hide()
 
 	_build_inventory()
@@ -618,23 +619,15 @@ func _show_room_notice(text: String) -> void:
 
 ## Energy as pips rather than a number: three small marks are quicker to
 ## count than "3 / 3" is to read.
-## A stage name that fits on one line stays on one line, with its Japanese
-## accent right beside it. Only a name too long for the header (a committee:
-## "Committee on Construction and Development") wraps — and wrapping means
-## taking the header's whole free width, which would push the accent away
-## to the far side, so it is switched on only when it is needed. Without
-## any wrapping a long name used to widen the whole screen past the phone,
-## taking the turn count and the opponent's portrait off the right edge.
+## The stage title is one line across the whole width of the screen, a step smaller than a heading, with "..." where a long name is
+## cut (Cameron, 2026-12-07, a tester's report: "Committee on Government Administration: Specified Skilled Worker Visa" took five
+## lines beside the Japanese name and the turn counter and crowded the battle). The Japanese accent and the turn counter share the
+## thin row under it; the full name is the first line of the Details panel. The size is taken from the theme each time, so the
+## player's text-size setting still applies.
 func _fit_stage_name() -> void:
-	var header := _stage_name.get_parent().get_parent() as Control
-	var font := _stage_name.get_theme_font("font")
-	var font_size := _stage_name.get_theme_font_size("font_size")
-	var needed := font.get_string_size(_stage_name.text, HORIZONTAL_ALIGNMENT_LEFT, -1, font_size).x
-	var room := header.size.x - _turn_label.get_combined_minimum_size().x \
-		- _stage_name_jp.get_combined_minimum_size().x - 48.0
-	var wrap := needed > room
-	_stage_name.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART if wrap else TextServer.AUTOWRAP_OFF
-	_stage_name.size_flags_horizontal = Control.SIZE_EXPAND_FILL if wrap else Control.SIZE_FILL
+	_stage_name.remove_theme_font_size_override("font_size")
+	var base := _stage_name.get_theme_font_size("font_size")
+	_stage_name.add_theme_font_size_override("font_size", maxi(1, roundi(float(base) * float(DataDB.balance.get("stage_title_scale", 1.0)))))
 
 
 func _refresh_energy(state: BattleState) -> void:
@@ -709,6 +702,8 @@ func _refresh_details(state: BattleState) -> void:
 	# The turns and how to win now open the Room rules section instead
 	# (Cameron's playtest, 2026-10-31); the top keeps only the bill stance.
 	var lines: Array[String] = []
+	# The title above the battle is cut to one line, so the whole name is the first thing the Details panel says.
+	lines.append(Text.say("battle.stage_full_name", {"name": _stage_name.text}))
 	if not _lean().is_empty():
 		lines.append(Text.say("battle.stance_head", {
 			"bill": str(DataDB.get_bill(_bill_id()).get("bill_name", "")),

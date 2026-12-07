@@ -458,6 +458,15 @@ func _popup(office: Node, kind: String) -> Overlay:
 				"text": "My district grows the rice in this bowl. Nobody in this room has thanked a farmer today.",
 				"hint": {}, "unlocked": "", "last": false, "where": "cafeteria"})
 			return office.get_node("VenueLinePanel")
+		"overheard_codex", "overheard_nopicture":
+			# popup:overheard_codex: the line that adds a Codex document (the card grows upward: the name plate must stay clear of it);
+			# popup:overheard_nopicture: a speaker with no picture, which keeps the venue's background (2026-12-07)
+			GameState.office_location = Offices.CAPITOL
+			var with_document: bool = (kind == "overheard_codex")
+			office._venues._show_heard("VN01", {"ok": true, "number": 4, "limit": 8, "kind": "gossip", "speaker": "OP83" if with_document else "OP999",
+				"text": "Ask anyone who ran a shop in the eighties. Open markets paid for this building.",
+				"hint": {}, "unlocked": "The Free-Market Years, 1973–1991" if with_document else "", "last": false, "where": "cafeteria"})
+			return office.get_node("VenueLinePanel")
 		"station":
 			# popup:station: the Capitol's Sapporo Super Station concourse (2026-12-04)
 			GameState.office_location = Offices.CAPITOL

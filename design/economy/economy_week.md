@@ -110,7 +110,7 @@ The dues limit (`dues_limit_cap_percent` of the Funds cap: 90,000円 at the star
 
 Balance and Rules rows whose key is named in no catalog row's Amount, Caps, Inputs, Source or Difficulty (a warning, not a failure). 83 presentation levers (images, scrolling, cue timing, colours and the like) are left out of this list.
 
-311 levers in 69 groups (by the first word of the key):
+312 levers in 70 groups (by the first word of the key):
 
 - **accusation** (1): `accusation_triggers`
 - **audience** (1): `audience_scale_largest_bonus`
@@ -164,6 +164,7 @@ Balance and Rules rows whose key is named in no catalog row's Amount, Caps, Inpu
 - **selection** (6): `selection_threshold_list`, `selection_threshold_safety_net`, `selection_threshold_smd`, `selection_weight_alignment`, `selection_weight_influence`, `selection_weight_strength`
 - **special** (3): `special_effects_audience_majority_share`, `special_effects_audience_step_share`, `special_level_delay`
 - **staff** (49): `staff_delegate_fair_gain_percent`, `staff_delegate_hours_percent`, `staff_delegate_loyalty`, `staff_fire_ally_standing`, `staff_gift_dislike_loyalty`, `staff_gift_like_loyalty`, `staff_gift_neutral_loyalty`, `staff_loyalty_affinity_pivot`, `staff_loyalty_affinity_points_step`, `staff_loyalty_affinity_step`, `staff_loyalty_after_rank_loss`, `staff_loyalty_devoted_from`, `staff_loyalty_quit_at`, `staff_loyalty_rank_loss_below`, `staff_loyalty_rank_pride`, `staff_loyalty_restless_below`, `staff_loyalty_restless_boost_percent`, `staff_loyalty_tenure_cap`, `staff_loyalty_tenure_weeks_per_point`, `staff_loyalty_weekly_gain_cap`, `staff_loyalty_weekly_loss_cap`, `staff_office_box_slots`, `staff_quit_ally_standing`, `staff_quit_reputation`, `staff_raise_pay_loyalty`, `staff_severance_share`, `staff_slots_item_number`, `staff_tasks_cap_awareness`, `staff_tasks_cap_funds`, `staff_tasks_cap_meta`, `staff_tasks_cap_standing`, `staff_tasks_cap_xp`, `staff_tasks_fit_loyalty`, `staff_tasks_full_streak_days`, `staff_tasks_full_streak_loyalty`, `staff_tasks_healthy_loyalty`, `staff_tasks_healthy_minimum_percent`, `staff_tasks_hours_per_tier`, `staff_tasks_idle_loyalty`, `staff_tasks_rank_bonus_percent`, `staff_tasks_time_off_loyalty`, `staff_tasks_time_off_unused_loyalty`, `staff_tasks_week_loyalty_cap`, `staff_thank_in_public_hours`, `staff_thank_in_public_loyalty`, `staff_thank_in_public_minimum_reputation`, `staff_delegation_phrases`, `staff_task_committee_marker`, `staff_task_official_prefixes`
+- **stage** (1): `stage_title_scale`
 - **stance** (6): `stance_flip_abandoned_penalty`, `stance_flip_party_support_away`, `stance_flip_party_support_toward`, `stance_flip_recovery_percent`, `stance_other_side_please_percent`, `stance_win_drift`
 - **start** (1): `start_office`
 - **supermajority** (1): `supermajority_percent_of_house`

@@ -481,5 +481,6 @@
   "look_hold_fingers": 2,
   "press_flash_seconds": 1,
   "press_flash_strength": 0.6,
+  "stage_title_scale": 0.8,
   "xp_tiers": {}
 }

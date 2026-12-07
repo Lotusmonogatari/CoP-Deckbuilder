@@ -148,20 +148,25 @@ func test_each_sample_line_stands_the_speaker_over_the_venue_background() -> voi
 	DataDB.area_characters = real_people
 
 
-func test_a_line_with_no_character_or_no_picture_keeps_the_plain_card() -> void:
+func test_a_line_with_no_character_or_no_picture_stays_in_the_venue_with_no_figure() -> void:
+	# A tester (2026-12-06): without a character picture the card fell back over the Step out menu. It now keeps the venue's background.
 	var office := await _office_with_people()
 	office._venues._show_heard("VN01", _heard("", "A narrated line."))
 	var panel := office.get_node("VenueLinePanel") as Overlay
-	assert_null(panel.find_child("VenueScene", true, false), "narration has no scene")
-	# A speaker with no picture on disk keeps the plain card with its small portrait placeholder beside the quote.
+	assert_not_null(panel.find_child("VenueScene", true, false), "narration keeps the venue behind the card")
+	assert_null(panel.find_child("ScenePerson", true, false), "with no figure")
+	assert_null(panel.find_child("NamePlate", true, false), "and no plate")
+	# A speaker with no picture on disk keeps the venue, with the speaker named inside the card beside a small portrait placeholder.
 	office._venues._show_heard("VN01", _heard("OP999", "Nobody has drawn this speaker."))
-	assert_null(panel.find_child("VenueScene", true, false), "no picture, no scene")
+	assert_not_null(panel.find_child("VenueScene", true, false), "no picture, still the venue")
+	assert_null(panel.find_child("ScenePerson", true, false), "no figure to stand there")
 	assert_not_null(panel.find_child("SpeakerPortrait", true, false), "with its small portrait beside the quote")
 	office._venues._show_heard("VN01", _heard("CB01", "A passerby speaks."))
-	assert_not_null(panel.find_child("VenueScene", true, false))
+	assert_not_null(panel.find_child("ScenePerson", true, false), "a person with a picture stands in the scene")
 	office._venues._show_heard("VN01", _heard("", "Narration again."))
 	await get_tree().process_frame
-	assert_null(panel.find_child("VenueScene", true, false), "the scene is taken down when the next line has no character")
+	assert_null(panel.find_child("ScenePerson", true, false), "the figure is taken down when the next line has no character")
+	assert_eq(panel.find_children("VenueScene", "", true, false).size(), 1, "only one scene is ever up")
 
 
 func test_an_opponent_with_a_picture_stands_in_the_scene_with_a_name_plate() -> void:
@@ -194,3 +199,21 @@ func test_every_area_character_has_a_picture_and_every_picture_has_a_row() -> vo
 		if file.ends_with(".png"):
 			assert_true(ids.has(file.trim_suffix(".png")), "%s has a row in the Area Characters tab" % file)
 
+
+
+func test_the_step_out_map_chips_follow_the_hours_a_venue_spends() -> void:
+	# A tester (2026-12-06): the map under a venue said "4 hours left" while the venue said 0. The map's chips are read fresh after every spend.
+	var office := await _office_with_people()
+	office._venues.show_map()
+	await get_tree().process_frame
+	var map_panel := office.get_node("VenueMapPanel") as Overlay
+	var before := GameState.hours_left_line()
+	GameState.spend_hours(1)
+	assert_ne(GameState.hours_left_line(), before, "the line changed once an hour was spent")
+	office._venues.hours_spent()
+	await get_tree().process_frame
+	var texts: Array = []
+	for chip: Node in map_panel.current_frame().find_children("ChipText", "Label", true, false):
+		texts.append((chip as Label).text)
+	assert_has(texts, GameState.hours_left_line(), "the map's hours chip shows the hours left now")
+	assert_does_not_have(texts, before, "and not the old line")

@@ -188,3 +188,37 @@ func test_organization_icons_run_from_biggest_gain_to_biggest_loss() -> void:
 	for entry: Dictionary in sorted:
 		order.append(entry["booster_id"])
 	assert_eq(order, ["BO02", "BO04", "BO03", "BO01", "BO05"], "gains first, ties keep their order, losses last")
+
+
+## A tester's screenshot (2026-12-07): the stage name, turn counter and the opponent's lines stayed at full brightness above the
+## Stage Won card, because the scrim behind it still faded out along its top edge (SoftEdge). The scrim dims the whole screen evenly.
+func test_the_stage_end_scrim_dims_the_whole_screen_with_no_faded_edge() -> void:
+	var screen: Control = preload("res://scenes/battle/BattleScreen.tscn").instantiate()
+	add_child_autofree(screen)
+	await wait_frames(2)
+	var panel := screen.get_node("%OutcomePanel") as Control
+	assert_null(panel.material, "no soft-edge shader on the outcome scrim")
+
+
+## A tester's report (2026-12-06): a long stage title ("Committee on Government Administration: Specified Skilled Worker Visa") took five
+## lines beside the Japanese name and the turn counter. It is now one line across the screen a step smaller, with the Japanese accent and
+## the turn counter on the row under it, and the whole name is the first line of the Details panel.
+func test_a_long_stage_title_is_one_smaller_line_and_details_holds_the_full_name() -> void:
+	var screen: Control = preload("res://scenes/battle/BattleScreen.tscn").instantiate()
+	add_child_autofree(screen)
+	await wait_frames(2)
+	var title := screen.get_node("%StageName") as Label
+	var long_name := "Committee on Government Administration: Specified Skilled Worker Visa"
+	title.text = long_name
+	screen._fit_stage_name()
+	await wait_frames(2)
+	assert_eq(title.text_overrun_behavior, TextServer.OVERRUN_TRIM_ELLIPSIS, "a long name is cut with an ellipsis")
+	assert_true(title.clip_text)
+	assert_eq(title.autowrap_mode, TextServer.AUTOWRAP_OFF, "never wraps")
+	title.remove_theme_font_size_override("font_size")
+	var heading_size := title.get_theme_font_size("font_size")
+	screen._fit_stage_name()
+	assert_lt(title.get_theme_font_size("font_size"), heading_size, "a step smaller than a heading")
+	assert_lt(title.get_combined_minimum_size().y, 1.6 * title.get_theme_font_size("font_size") * 1.6, "one line tall")
+	assert_eq(title.get_parent(), screen.get_node("%StageNameJP").get_parent().get_parent(), "the title sits above the row of Japanese name and turn counter")
+	assert_eq(screen.get_node("%TurnLabel").get_parent(), screen.get_node("%StageNameJP").get_parent(), "turn counter shares the row under it")

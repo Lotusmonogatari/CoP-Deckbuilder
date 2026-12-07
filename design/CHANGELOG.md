@@ -3164,3 +3164,15 @@ The first quick gate after the import found five failures, all fixed: Claude's L
 | How each one is found | Start of the run: LD21, LD22, LD24, LD26, LD27. Your own party: the six party platforms LD14 to LD19. A law: LD28 (BI52 passes) or LD29 (BI52 fails). A venue line: the 24 minister profiles and the other histories (LD20, LD23, LD25, LD30 to LD32), when the player hears the overheard line that names them. |
 | Test | `venue_test` assumed the Room file was the only document with a NEW mark; it now counts the marks before and after reading it. The Codex, canon-name and venue unit tests pass. |
 | Still a draft | Everything in these documents was written by Claude from the Databook and Master Doc and is for Cameron to rewrite; the Notes say so. |
+
+## Three tester reports: the stage-end scrim, the venue line cards, the hours chip and the battle title (2026-12-07, Cameron's screenshots and three problem reports)
+
+| What | Detail |
+|---|---|
+| Battle: the stage-end pop-up dims everything | The scrim behind the Stage Won / Stage Lost card used to fade out along its top edge (`SoftEdge`), so the stage name, turn counter and the opponent's lines stayed at full brightness above it. The fade is removed: the whole screen dims evenly. Test in `test_outcome_presenter.gd`. |
+| Overheard lines stay in the venue | A line with no character picture (narration, a colleague, a speaker with no art) used to fall back to a plain card over the Step out map. It now keeps the venue's background with no figure, and the speaker is named inside the card beside a small portrait placeholder. One scene is ever up. |
+| Name plate and card spacing | The speaker's name plate sat at 55% of the height and the tall card (a line that adds a Codex document) grew up over it. The plate now sits at 32%, clear of the card. |
+| Step out map hours chip | The map stays drawn under every venue screen and its "hours left" chip went stale after a venue spent hours (the report: 4 hours on the map, 0 at the station). The map's chips are now read fresh after every spend and when a venue screen closes. Test in `test_area_characters.gd`. |
+| Battle stage title | One line across the screen, 0.8 of a heading's size (new Balance row "Stage title scale"), cut with "..." when long; the Japanese name and the turn counter share the thin row under it. The full name is the first line of the Details panel ("Stage: ..."; new Text row `battle.stage_full_name`). The battle scene's header is now a column (title, then a row), so the node paths under `Header` changed (all the code uses the unique names). Test in `test_outcome_presenter.gd`. |
+| Screenshot tool | `tools/office_screen_shots.gd` gets `popup:overheard_codex` and `popup:overheard_nopicture`. |
+| Draft | Cameron chose "both" for the title (smaller and trimmed). The bill part of a long name is cut first; the Details line keeps it. |
