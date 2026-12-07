@@ -92,7 +92,7 @@
   {
     "bill_id": "BI19",
     "outcome_direction": "Flipped to Pass",
-    "cue_text": "You convinced members that consulting Washington is not the same as hosting bases. The agreement moved forward."
+    "cue_text": "You convinced members that consulting Washington is not the same as hosting more bases. The agreement moved forward."
   },
   {
     "bill_id": "BI20",
@@ -112,7 +112,7 @@
   {
     "bill_id": "BI23",
     "outcome_direction": "Flipped to Pass",
-    "cue_text": "Your argument that shared fish and visitors could thaw the dispute won over wary members."
+    "cue_text": "Your argument that shared fish and visitors could cool the dispute brought wary members around."
   },
   {
     "bill_id": "BI24",

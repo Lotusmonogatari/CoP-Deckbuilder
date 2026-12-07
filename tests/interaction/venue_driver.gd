@@ -147,7 +147,7 @@ func _activities(office: Node) -> void:
 	_expect(venue.visible and venue.find_child("ActivityCard_VA14", true, false) != null, "the Library lists its activities")
 	var shelves := venue.find_child("Activity_VA02", true, false) as Button
 	_expect(shelves != null and not shelves.disabled, "Browse the Shelves is built now: it opens the Codex")
-	_expect(venue.find_child("DeskTab", true, false) != null and venue.find_child("CodexTab", true, false) != null, "the Library has a Reference desk tab and a Codex tab")
+	_expect(venue.find_child("DeskTab", true, false) == null and venue.find_child("CodexTab", true, false) == null, "the Library has no separate Codex tab: Browse the Shelves is the way in")
 	var card_text := _texts(venue.find_child("ActivityCard_VA14", true, false))
 	_expect(card_text.contains("Costs 2 h") and card_text.contains("Energy in your next stage +1") and card_text.contains("1 of 1 left today"),
 		"the Nap says its cost, its gift and its limit before it is done (%s)" % card_text.replace("\n", " | "))
@@ -176,9 +176,17 @@ func _activities(office: Node) -> void:
 	_expect(library.find_child("DeskResult", true, false) != null and library.find_child("DeskTipBox", true, false) != null, "the reading and the tip box show")
 	_expect(library.find_children("Reading_*", "", true, false).size() == 6, "all six styles are read")
 	_expect(GameState.work_hours_left() == hours_before_desk - 2, "the desk took two hours")
-	await _click(library.find_child("CodexTab", true, false))
+	await _click(library.find_child("DeskBack", true, false))   # the reading's way back to the desk
+	await get_tree().create_timer(0.3).timeout
+	await _click(library.find_child("Activity_VA02", true, false))   # Browse the Shelves opens the Codex
 	await get_tree().create_timer(0.3).timeout
 	var file_button := library.find_child("RoomFile_" + room_id, true, false) as Button
+	var listed_docs := library.find_children("Doc_*", "Button", true, false).size()
+	var expected_docs := 0
+	for doc: Variant in Codex.visible(DataDB.library_documents):
+		if GameState.codex_state(str((doc as Dictionary).get("doc_id", ""))) != "sealed":
+			expected_docs += 1
+	_expect(listed_docs == expected_docs, "the Codex lists only found documents (%d listed, %d found)" % [listed_docs, expected_docs])
 	# The Library's own documents (shown from 2026-12-07) carry NEW marks too, so count them: reading the Room file removes exactly one.
 	var new_marks_before := library.find_children(CodexViews.NEW_NODE + "*", "", true, false).size()
 	_expect(file_button != null and new_marks_before > 0, "the Room file is in the Codex, marked NEW")
@@ -186,8 +194,14 @@ func _activities(office: Node) -> void:
 	await get_tree().create_timer(0.3).timeout
 	var reader := office.get_node("CodexReaderPanel") as Overlay
 	_expect(reader.visible and reader.find_child("ScrollSeal", true, false) != null, "the scroll unrolls with its seal")
-	_expect((reader.find_child("ReaderPrevious", true, false) as Button).disabled and (reader.find_child("ReaderNext", true, false) as Button).disabled,
-		"with one file, Previous and Next are greyed")
+	# The arrows walk the whole Codex's found entries (Room files first), so a lone Room file has nothing before it; Next is live when
+	# the player has found any document, and never leads to one that is still sealed.
+	var found_docs := 0
+	for doc: Variant in DataDB.library_documents:
+		if not Codex.is_draft(doc as Dictionary) and GameState.codex_state(str((doc as Dictionary).get("doc_id", ""))) != "sealed":
+			found_docs += 1
+	_expect((reader.find_child("ReaderPrevious", true, false) as Button).disabled, "a Room file is first in the Codex, so Previous is greyed")
+	_expect((reader.find_child("ReaderNext", true, false) as Button).disabled == (found_docs == 0), "Next leads to the next found entry, and is greyed only when there is none")
 	await _click(reader.find_child("ReaderRollUp", true, false))
 	await get_tree().create_timer(0.3).timeout
 	_expect(not reader.visible and library.find_children(CodexViews.NEW_NODE + "*", "", true, false).size() == new_marks_before - 1, "Roll up closes it and the Room file's NEW mark is gone")

@@ -3176,3 +3176,27 @@ The first quick gate after the import found five failures, all fixed: Claude's L
 | Battle stage title | One line across the screen, 0.8 of a heading's size (new Balance row "Stage title scale"), cut with "..." when long; the Japanese name and the turn counter share the thin row under it. The full name is the first line of the Details panel ("Stage: ..."; new Text row `battle.stage_full_name`). The battle scene's header is now a column (title, then a row), so the node paths under `Header` changed (all the code uses the unique names). Test in `test_outcome_presenter.gd`. |
 | Screenshot tool | `tools/office_screen_shots.gd` gets `popup:overheard_codex` and `popup:overheard_nopicture`. |
 | Draft | Cameron chose "both" for the title (smaller and trimmed). The bill part of a long name is cut first; the Details line keeps it. |
+
+## Content Batch Q and the canon rulings (2026-12-07, Cameron)
+
+| What | Detail |
+|---|---|
+| Canon rulings logged | New `design/CANON_RULINGS.md`: Cameron's rulings of 2026-12-06 and 2026-12-07 (sources, the State, territory and defense, economy, the Codex, government structure and names to use, the 25 organization profiles, open items). `CLAUDE.md` sections 4 and 5 point to it. |
+| Library documents | 98 new rows, LD47 to LD144: 50 laws (one per bill BI01 to BI50, found when the bill passes), 22 records (ministers of each office, Speakers and Presidents, general elections, the 2018 Assembly, eleven parties no longer seated), "Yezo at a Glance" (found at New Game) and the 25 organization profiles. Every Note begins DRAFT, so the Codex hides them until Cameron approves, as for LD04 to LD46. |
+| New Codex categories | Law, Record and Organization (three Text rows, the exporter's allowed list and `LibraryController._category_name`). Places is named in the rulings and not built yet. |
+| Venue lines | 47 new lines, VL898 to VL944, each opening one record or organization document. |
+| Bills BI19 and BI23 | Cameron's canon wording: BI19 says "no new permanent bases" and "without adding permanent bases" (US forces are stationed in Yezo); BI23 says Yezo holds the southern Chishima islands and Russia claims them. Their two "Flipped to Pass" cues follow ("hosting more bases"; "won" dropped). The two Transition Dialogue lines that were to quote the new Case For no longer quote it in the live workbook, so they stay as they are. |
+| LD21 | The Constitution document now names Reiwa from May 2019. |
+| Left alone on purpose | The file's older copies of rows already merged (Batches B to P) and its edits already applied. Eleven Batch P edits (the DRAFT Notes of LD04 to LD13 and LD07's "War ministry") would undo today's go-ahead and the Ministry of War canon wording, so they were skipped. |
+| Test | `test_canon_names.gd` fails the build if "Ministry of Government Affairs", "Health Bureau", "Ministry of Parliament" or "Tama Tsujikono" (without the "u") appears in any data. |
+| Draft | All 98 documents and 47 lines are Claude's draft for Cameron to rewrite. |
+
+## The Codex lists only what is found, and Browse the Shelves is the one way in (2026-12-07, Cameron)
+
+| Change | Detail |
+|---|---|
+| Undiscovered entries | The Codex no longer lists a document that is not found: no sealed card, no hint. A category with nothing found is left out, and a heading counts what is found ("3 found"). |
+| Arrows | Previous and Next in the reader step through the whole Codex's found entries (Room files first, then each category in order), so they cross from one category into the next and skip anything not found. The reader's number still counts within the entry's own category. Pure rule: `Codex.reading_order`, with a test. |
+| One button | The Codex tab and the Reference desk tab are gone; Browse the Shelves opens the Codex, and it carries the "N new" line the tab used to show. The Codex page ends in "Back to the Reference desk" (Text `codex.back_to_desk`) and the desk's reading page gets a Back button where it had a greyed "Done for today". |
+| Tests | `test_codex_rules.gd` (reading order), `venue_test` (no tabs, only found documents listed, Previous and Next). |
+| Candidates | `codex.tab_desk`, `codex.tab_codex` and the sealed-card branch (`codex.not_found`) are logged in `CLEANUP_CANDIDATES.md`. |
