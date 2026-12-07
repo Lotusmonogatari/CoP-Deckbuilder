@@ -43,7 +43,7 @@ stands in for every expression.
 | OP36 | Kakuei Sato | ☐ | ☐ | ☐ | ☐ | ☐ |
 | OP91 | Utemaru Naizen | ☐ | ☐ | ☐ | ☐ | ☐ |
 | OP47 | Kitahime Haibi | ☐ | ☐ | ☐ | ☐ | ☐ |
-| OP82 | Tama Tsujikonou | ☐ | ☐ | ☐ | ☐ | ☐ |
+| OP82 | Tama Tsujikonō | ☐ | ☐ | ☐ | ☐ | ☐ |
 | OP78 | Siatuy Sanota | ☐ | ☐ | ☐ | ☐ | ☐ |
 | OP33 | Juba Kasumu | ☐ | ☐ | ☐ | ☐ | ☐ |
 | OP57 | Masanori Shizugata | ☐ | ☐ | ☐ | ☐ | ☐ |

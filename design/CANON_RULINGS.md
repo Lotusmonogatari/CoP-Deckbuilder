@@ -65,9 +65,9 @@
 | Department of Health | Health Bureau | Under Government Administration |
 | Ministry of the National Assembly (国会管理省) | Ministry of Parliament | Run by the President of the National Assembly; "Ministry of Parliament" is outdated or colloquial |
 | Cabinet Legislation Bureau | | On paper under the Ministry of the National Assembly; works under the Cabinet Office in 2018 |
-| Tama Tsujikonou | Tsujikono | Opponents spelling |
+| Tsujikonō (Tama Tsujikonō, Yunan Tsujikonō) | Tsujikono, Tsujikonou | Cameron, 2026-12-07: the family name takes a macron, for both people |
 
-`tests/test_canon_names.gd` fails the build if one of the "Not" names appears anywhere in the game data (for Tsujikonou, only Tama is ruled on; the databook's Yunan Tsujikono, in LD98 and LD99, keeps its spelling until Cameron says otherwise).
+`tests/test_canon_names.gd` fails the build if one of the "Not" names appears anywhere in the game data (Cameron ruled on the spelling Tsujikonō on 2026-12-07; the plain forms are retired for both Tama and Yunan).
 
 ### Ministries and bodies
 
@@ -75,7 +75,7 @@
 |---|---|---|
 | Prime Minister and Cabinet Office | Aki Rono (YHP) | Chairs the Committee on the Cabinet |
 | Finance | Kitahime Haibi (FPI) | Budget Bureau; Banking Supervision Bureau |
-| Foreign Affairs (leads on trade ports) | Tama Tsujikonou (FP) | Trade Ports and Customs Bureau; Visa and Immigration Bureau; Cultural Exchange Office |
+| Foreign Affairs (leads on trade ports) | Tama Tsujikonō (FP) | Trade Ports and Customs Bureau; Visa and Immigration Bureau; Cultural Exchange Office |
 | War | Masanori Shizugata (BU) | Veterans' Affairs Bureau; Coast Guard; Army, Navy and Air Force |
 | Agriculture (leads on fisheries harbors) | Imekanu Resu (FP) | Fisheries Harbors Bureau; Fisheries Agency; Farm Prices Office |
 | The Environment | Juba Kasumu (BU) | Wildlife Office; Parks Office |

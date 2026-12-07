@@ -3200,3 +3200,11 @@ The first quick gate after the import found five failures, all fixed: Claude's L
 | One button | The Codex tab and the Reference desk tab are gone; Browse the Shelves opens the Codex, and it carries the "N new" line the tab used to show. The Codex page ends in "Back to the Reference desk" (Text `codex.back_to_desk`) and the desk's reading page gets a Back button where it had a greyed "Done for today". |
 | Tests | `test_codex_rules.gd` (reading order), `venue_test` (no tabs, only found documents listed, Previous and Next). |
 | Candidates | `codex.tab_desk`, `codex.tab_codex` and the sealed-card branch (`codex.not_found`) are logged in `CLEANUP_CANDIDATES.md`. |
+
+## The 98 Batch Q documents are shown, and the family name is Tsujikonō (2026-12-07, Cameron)
+
+| Change | Detail |
+|---|---|
+| Documents shown | The DRAFT note is removed from LD47 to LD144; their Notes now read "Claude's draft, 2026-12-07; shown to players on Cameron's 2026-12-07 go-ahead", as LD04 to LD46 do. Only the placeholders LD01 to LD03 stay hidden. |
+| Spelling | Cameron's ruling: Tsujikonō, with the macron, for Tama and for Yunan. It replaces Tsujikono and Tsujikonou in the Opponents tab (OP82) and in seven documents. |
+| Test | `test_canon_names.gd` now fails the build on "Tsujikono" without the macron or on "Tsujikonou". |
