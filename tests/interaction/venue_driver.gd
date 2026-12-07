@@ -179,7 +179,9 @@ func _activities(office: Node) -> void:
 	await _click(library.find_child("CodexTab", true, false))
 	await get_tree().create_timer(0.3).timeout
 	var file_button := library.find_child("RoomFile_" + room_id, true, false) as Button
-	_expect(file_button != null and library.find_child(CodexViews.NEW_NODE, true, false) != null, "the Room file is in the Codex, marked NEW")
+	# The Library's own documents (shown from 2026-12-07) carry NEW marks too, so count them: reading the Room file removes exactly one.
+	var new_marks_before := library.find_children(CodexViews.NEW_NODE + "*", "", true, false).size()
+	_expect(file_button != null and new_marks_before > 0, "the Room file is in the Codex, marked NEW")
 	await _click(file_button)
 	await get_tree().create_timer(0.3).timeout
 	var reader := office.get_node("CodexReaderPanel") as Overlay
@@ -188,7 +190,7 @@ func _activities(office: Node) -> void:
 		"with one file, Previous and Next are greyed")
 	await _click(reader.find_child("ReaderRollUp", true, false))
 	await get_tree().create_timer(0.3).timeout
-	_expect(not reader.visible and library.find_child(CodexViews.NEW_NODE, true, false) == null, "Roll up closes it and the NEW mark is gone")
+	_expect(not reader.visible and library.find_children(CodexViews.NEW_NODE + "*", "", true, false).size() == new_marks_before - 1, "Roll up closes it and the Room file's NEW mark is gone")
 	# The District office's shrine.
 	office.get("_venues").call("close_all")
 	GameState.office_location = Offices.DISTRICT

@@ -439,3 +439,4 @@ The September and October 2026 work is summarized at the top of `design/CHANGELO
 - Battle halo doubled: twice as wide, twice as long (2026-12-06, Cameron; branch `ccr-f53f8c6a-hvcfh4`)
 - Content batches M, O and P imported: Library Codex, venue dates, visitor and event rewrites (2026-12-07, Cameron; branch `ccr-f53f8c6a-hvcfh4`)
 - Media Ambush shows its transition in all six rooms: the parked rows are switched on (2026-12-07, Cameron; branch `ccr-f53f8c6a-hvcfh4`)
+- The Library documents are shown to players: DRAFT removed from LD04 to LD46 (2026-12-07, Cameron; branch `ccr-f53f8c6a-hvcfh4`)

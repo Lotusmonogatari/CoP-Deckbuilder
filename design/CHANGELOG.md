@@ -3154,3 +3154,13 @@ Cameron's decision on the rows parked since 2026-12-01: "Revive Media ambush tra
 ## Content batches, follow-up fixes (2026-12-07)
 
 The first quick gate after the import found five failures, all fixed: Claude's Library notes and one body line (LD07, LD11, LD12, LD13, LD22) now use the canon ministry names; `test_canon_names.gd` allows "Committee on the Cabinet" (the Prime Minister's committee, in LD22, LD31 and the Cabinet room ST18); `test_overheard_lines.gd` now asks for at least 50 track lines (Batch O and P added 7); the Japanese font was re-cut for 渕 (a new accuser name). The quick gate then ended with 3,138 of 3,138 unit tests passing.
+
+## The Library documents are shown to players (2026-12-07, Cameron: "Make them accessible now")
+
+| What | Detail |
+|---|---|
+| The change | The DRAFT mark is removed from the Note of 43 Library documents (LD04 to LD46), so the Codex shows them. Each Note now reads "Claude's draft, <date>; shown to players on Cameron's 2026-12-07 go-ahead", with its sources kept. |
+| Still hidden | LD01 to LD03, the three placeholders, still say DRAFT and stay out of the Codex. |
+| How each one is found | Start of the run: LD21, LD22, LD24, LD26, LD27. Your own party: the six party platforms LD14 to LD19. A law: LD28 (BI52 passes) or LD29 (BI52 fails). A venue line: the 24 minister profiles and the other histories (LD20, LD23, LD25, LD30 to LD32), when the player hears the overheard line that names them. |
+| Test | `venue_test` assumed the Room file was the only document with a NEW mark; it now counts the marks before and after reading it. The Codex, canon-name and venue unit tests pass. |
+| Still a draft | Everything in these documents was written by Claude from the Databook and Master Doc and is for Cameron to rewrite; the Notes say so. |
