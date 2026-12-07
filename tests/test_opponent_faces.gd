@@ -36,3 +36,22 @@ func test_a_won_stage_shows_the_defeated_face() -> void:
 	var engine := _engine()
 	engine.state.outcome = "win"
 	assert_eq(OpponentPresenter.resting_face(engine), ArtLoader.DEFEATED)
+
+
+func test_a_gain_that_wins_people_off_their_side_is_a_hit() -> void:
+	# Cameron, 2026-12-07: a gain move that eats into the opponent's bar shows their damaged face too.
+	var from_them := {"applied": {"opponent_lost": 0, "gain_split": {"from_undecided": 1, "from_other_side": 2}}, "effect": {"opp_minus": 0}}
+	var from_undecided := {"applied": {"opponent_lost": 0, "gain_split": {"from_undecided": 3, "from_other_side": 0}}, "effect": {"opp_minus": 0}}
+	assert_true(OpponentPresenter.is_hit(from_them, false), "people taken off their side hurt")
+	assert_false(OpponentPresenter.is_hit(from_undecided, false), "people won from the undecided do not")
+
+
+func test_an_attack_in_a_press_conference_is_always_a_hit() -> void:
+	# Cameron, 2026-12-07: a press conference has no bar to lower, but every attack still makes the reporter flinch.
+	var attack := {"applied": {"opponent_lost": 0, "gain_split": {}}, "effect": {"opp_minus": 3}}
+	var no_attack := {"applied": {"opponent_lost": 0, "gain_split": {}}, "effect": {"opp_minus": 0}}
+	assert_true(OpponentPresenter.is_hit(attack, true), "an attack hurts in a press conference")
+	assert_false(OpponentPresenter.is_hit(attack, false), "an attack that moved nothing is not a hit elsewhere")
+	assert_false(OpponentPresenter.is_hit(no_attack, true), "a card that does not attack is not a hit")
+	var lowered := {"applied": {"opponent_lost": 2}, "effect": {"opp_minus": 2}}
+	assert_true(OpponentPresenter.is_hit(lowered, false), "arguing them down hurts, as before")

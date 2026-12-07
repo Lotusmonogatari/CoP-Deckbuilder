@@ -5703,8 +5703,8 @@ func levels_on_offer() -> Array:
 		# A One-Time level already completed, win or loss, disappears outright.
 		if Ledger.level_is_hidden(level, level_last_completed_at):
 			continue
-		# An Act the player voted Aye or Nay on never comes back (2026-11-13); one they were absent for or abstained on returns
-		# once its replay timer is over, like any cooling-down level.
+		# An Act that passed, or drew 51 or more Nays, never comes back (2026-12-07); one that failed with fewer returns once its
+		# replay timer is over, like any cooling-down level.
 		if act_is_settled(level):
 			continue
 		# A level still cooling down is off the list until its cooldown is over (Cameron, 2026-11-06).
@@ -8365,12 +8365,13 @@ func record_bill_flip(bill_id: String) -> void:
 	apply_awareness_delta("national", Levers.whole("awareness_flipped_bill_national"))
 
 
-## An Act whose bill the player voted Aye or Nay on never comes back; one they
-## were absent for or abstained on returns after its replay timer (Cameron,
-## 2026-11-13). The level list and level purchases leave a settled Act out.
+## An Act whose bill passed, or was rejected by 51 or more Nay votes, never comes
+## back; a bill that failed with fewer Nays returns after its replay timer, 1,248
+## hours, six months (Cameron, 2026-12-07; before that the player's own vote
+## decided). The level list and level purchases leave a settled Act out.
 func act_is_settled(level: Dictionary) -> bool:
 	var bill := DataDB.get_floor_vote(str(level.get("level_id", "")))
-	return not bill.is_empty() and StatuteBook.player_took_a_side(statute_book, str(bill.get("bill_id", "")))
+	return not bill.is_empty() and StatuteBook.is_closed(statute_book, str(bill.get("bill_id", "")))
 
 
 ## A bill level (an Act) that the player lost or abandoned still comes to a vote,
@@ -8415,9 +8416,9 @@ func record_floor_vote(bill: Dictionary, result: Dictionary, choice: String, abs
 	if bill_id.is_empty():
 		return
 	if StatuteBook.has_bill(statute_book, bill_id):
-		# Only an entry where the player was absent or abstained can be
-		# replaced, and only by a later real vote on the bill (it came back after
-		# its replay timer, 2026-11-13). Aye or Nay is final.
+		# Only a failed bill with fewer than 51 Nays can be voted on again
+		# (it came back after its replay timer, 2026-12-07); a law, or a bill the
+		# house rejected outright, is final.
 		if absent or not StatuteBook.is_replaceable(statute_book, bill_id):
 			return
 		StatuteBook.remove_bill(statute_book, bill_id)

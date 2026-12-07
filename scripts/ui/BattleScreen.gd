@@ -1376,7 +1376,7 @@ func _play_card_now(card_id: String, discards: Array) -> void:
 	_refresh()
 	_listening.flash(org_changes)
 	var applied: Dictionary = result.get("applied", {})
-	if int(applied.get("opponent_lost", 0)) > 0:
+	if OpponentPresenter.is_hit(result, engine.is_press_conference()):
 		_speaker.flinch()
 	_player_portrait.react_to_card(applied)
 

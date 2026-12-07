@@ -68,9 +68,9 @@ static func is_absent(book: Array, bill_id: String) -> bool:
 	return false
 
 
-## True when the player voted Aye or Nay on the bill (Cameron, 2026-11-13): such
-## a bill never comes back. An absent entry, or one where the player abstained,
-## does not count: that bill returns once its replay timer has run.
+## True when the player voted Aye or Nay on the bill (an absent entry, or an
+## abstention, does not count). Party alignment reads this; whether a bill comes
+## back no longer does (see is_closed, 2026-12-07).
 static func player_took_a_side(book: Array, bill_id: String) -> bool:
 	for law: Dictionary in book:
 		if str(law.get("bill_id", "")) == bill_id:
@@ -78,13 +78,28 @@ static func player_took_a_side(book: Array, bill_id: String) -> bool:
 	return false
 
 
-## True when the book's entry for a bill may be replaced by a later vote: the
-## player was absent or abstained, so the bill came back after its timer.
-static func is_replaceable(book: Array, bill_id: String) -> bool:
+## True when a bill's vote closed the matter for good (Cameron, 2026-12-07): it
+## passed and is law, or 51 or more members (a majority of the whole house)
+## voted Nay, so the house has rejected it outright. How the player voted does
+## not matter. A bill that failed with fewer Nays is not closed: it comes back
+## once its replay timer (the level's Cooldown, 1,248 hours) has run.
+static func is_closed(book: Array, bill_id: String) -> bool:
 	for law: Dictionary in book:
 		if str(law.get("bill_id", "")) == bill_id:
-			return bool(law.get("absent", false)) or str(law.get("player_vote", "")) == "Abstain"
+			return bool(law.get("passed", false)) or _rejected_outright(law)
 	return false
+
+
+## True when the Nay votes alone reach a majority of the whole house (51 of 101).
+static func _rejected_outright(law: Dictionary) -> bool:
+	var house := int(law.get("yes", 0)) + int(law.get("no", 0)) + int(law.get("abstain", 0))
+	return house > 0 and int(law.get("no", 0)) >= house / 2 + 1
+
+
+## True when the book's entry for a bill may be replaced by a later vote: the
+## bill failed without 51 Nays, so it came back after its timer.
+static func is_replaceable(book: Array, bill_id: String) -> bool:
+	return has_bill(book, bill_id) and not is_closed(book, bill_id)
 
 
 ## Takes a bill's entry out of the book (an absent entry about to be replaced).
