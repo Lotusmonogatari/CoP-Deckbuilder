@@ -55,6 +55,24 @@ static func categories(docs: Array, has_room_files: bool) -> Array[String]:
 	return out
 
 
+## Everything the player can open, in the order the Codex lists it: the Room files first, then each category's found documents by Order,
+## as {"id", "category"}. An entry not found yet is left out (Cameron, 2026-12-07: the Codex shows only what you have found), and the
+## reader's Previous and Next step through this one list, so the arrows cross from one category into the next.
+## `is_found` is a Callable taking a document ID.
+static func reading_order(docs: Array, room_ids: Array, is_found: Callable) -> Array[Dictionary]:
+	var out: Array[Dictionary] = []
+	for category: String in categories(docs, not room_ids.is_empty()):
+		if category == ROOM_FILES:
+			for room_id: Variant in room_ids:
+				out.append({"id": str(room_id), "category": category})
+			continue
+		for doc: Variant in in_category(docs, category):
+			var id := str((doc as Dictionary).get("doc_id", ""))
+			if is_found.call(id):
+				out.append({"id": id, "category": category})
+	return out
+
+
 ## The visible documents of a category, by Order (ties keep the tab's order).
 static func in_category(docs: Array, category: String) -> Array:
 	var rows: Array = []

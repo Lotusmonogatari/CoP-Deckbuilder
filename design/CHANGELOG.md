@@ -3190,3 +3190,13 @@ The first quick gate after the import found five failures, all fixed: Claude's L
 | Left alone on purpose | The file's older copies of rows already merged (Batches B to P) and its edits already applied. Eleven Batch P edits (the DRAFT Notes of LD04 to LD13 and LD07's "War ministry") would undo today's go-ahead and the Ministry of War canon wording, so they were skipped. |
 | Test | `test_canon_names.gd` fails the build if "Ministry of Government Affairs", "Health Bureau", "Ministry of Parliament" or "Tama Tsujikono" (without the "u") appears in any data. |
 | Draft | All 98 documents and 47 lines are Claude's draft for Cameron to rewrite. |
+
+## The Codex lists only what is found, and Browse the Shelves is the one way in (2026-12-07, Cameron)
+
+| Change | Detail |
+|---|---|
+| Undiscovered entries | The Codex no longer lists a document that is not found: no sealed card, no hint. A category with nothing found is left out, and a heading counts what is found ("3 found"). |
+| Arrows | Previous and Next in the reader step through the whole Codex's found entries (Room files first, then each category in order), so they cross from one category into the next and skip anything not found. The reader's number still counts within the entry's own category. Pure rule: `Codex.reading_order`, with a test. |
+| One button | The Codex tab and the Reference desk tab are gone; Browse the Shelves opens the Codex, and it carries the "N new" line the tab used to show. The Codex page ends in "Back to the Reference desk" (Text `codex.back_to_desk`) and the desk's reading page gets a Back button where it had a greyed "Done for today". |
+| Tests | `test_codex_rules.gd` (reading order), `venue_test` (no tabs, only found documents listed, Previous and Next). |
+| Candidates | `codex.tab_desk`, `codex.tab_codex` and the sealed-card branch (`codex.not_found`) are logged in `CLEANUP_CANDIDATES.md`. |

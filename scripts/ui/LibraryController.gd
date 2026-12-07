@@ -1,7 +1,7 @@
 class_name LibraryController
 extends Node
-## The National Assembly Library's screen (P18, 2026-11-24): two tabs, the Reference desk and the Codex, and the reader that unrolls
-## a document. VenuesController hands the Library (a venue with a research or read activity) to this; the rules are Codex and
+## The National Assembly Library's screen (P18, 2026-11-24): the Reference desk page, with Browse the Shelves opening the Codex (there is
+## no separate Codex button or tab since 2026-12-07; the Codex has a way back to the desk), and the reader that unrolls a document. VenuesController hands the Library (a venue with a research or read activity) to this; the rules are Codex and
 ## GameState, the drawing is CodexViews. Every sentence is a Text row or a document's own text.
 
 const TAB_DESK := "desk"
@@ -19,9 +19,8 @@ var _venue_id := ""
 var _tab := TAB_DESK
 var _mode := MODE_DESK
 var _result: Dictionary = {}
-## The reader's document: the category it moves within and the ids it can reach.
-var _reader_category := ""
-var _reader_ids: Array = []
+## The reader's list: every entry the Codex shows, in its order, as {"id", "category"} (Codex.reading_order); Previous and Next move along it.
+var _reader_entries: Array[Dictionary] = []
 ## Whether the next reading is a rush request (P21 phase E).
 var _rush := false
 
@@ -65,11 +64,14 @@ func open(venue_id: String, tab: String = TAB_DESK) -> void:
 func _draw() -> void:
 	var venue := GameState.venue_row(_venue_id)
 	var look := OfficeFrameStyles.look()
-	var unread := GameState.codex_unread_count()
 	var rows: Array[Control] = []
 	var footer: Button = null
 	if _tab == TAB_CODEX:
 		rows = _codex_rows(look)
+		footer = Button.new()
+		footer.name = "CodexBack"
+		footer.text = Text.say("codex.back_to_desk")
+		footer.pressed.connect(_on_tab.bind(TAB_DESK))
 	else:
 		match _mode:
 			MODE_PICK:
@@ -77,19 +79,16 @@ func _draw() -> void:
 			MODE_RESULT:
 				rows = _result_rows(look)
 				footer = Button.new()
-				footer.name = "DeskDone"
-				footer.text = Text.say("desk.done_today")
-				footer.disabled = true
+				footer.name = "DeskBack"   # with the tabs gone, the reading's way back to the desk (2026-12-07)
+				footer.text = Text.say("desk.back")
+				footer.pressed.connect(_on_pick_back)
 			_:
 				rows = _desk_rows(look)
 	var frame := OfficeScreenFrame.new()
 	frame.setup({
 		"title": str(venue.get("name", _venue_id)), "subtitle": str(venue.get("name_jp", "")), "chips": _chips.call(),
-		"tabs": [{"id": TAB_DESK, "node": "DeskTab", "text": Text.say("codex.tab_desk")},
-			{"id": TAB_CODEX, "node": "CodexTab", "text": Text.say("codex.tab_codex_new", {"count": unread}) if unread > 0 else Text.say("codex.tab_codex")}],
 		"active_tab": _tab, "rows": rows, "footer": footer,
 	})
-	frame.tab_chosen.connect(_on_tab)
 	_venue_panel.open_frame(frame, Text.say("venue.screen_back"))
 
 
@@ -114,8 +113,18 @@ func _desk_rows(look: Dictionary) -> Array[Control]:
 	for activity: Dictionary in activities:
 		if not ordered.has(activity):
 			ordered.append(activity)
+	var unread := GameState.codex_unread_count()
 	for activity: Dictionary in ordered:
-		rows.append(VenueActivityViews.card(look, activity, _on_card_do))
+		var card := VenueActivityViews.card(look, activity, _on_card_do)
+		# Browse the Shelves is the way into the Codex, so it carries the count of documents not opened yet (the Codex tab used to).
+		if str(activity.get("kind", "")) == "read" and unread > 0:
+			var fresh := UiKit.line(Text.say("codex.tab_codex_new", {"count": unread}), "SmallLabel")
+			fresh.name = "ShelvesNew"
+			fresh.custom_minimum_size.x = 0.0
+			var column := card.get_node("Column") as VBoxContainer
+			column.add_child(fresh)
+			column.move_child(fresh, column.get_child_count() - 2)   # above the button
+		rows.append(card)
 	return rows
 
 
@@ -245,15 +254,21 @@ func _codex_rows(look: Dictionary) -> Array[Control]:
 			for stage_id: String in room_ids:
 				rows.append(CodexViews.closed_scroll(_room_file_row(stage_id), _on_open_room_file))
 			continue
-		var docs := Codex.in_category(DataDB.library_documents, category)
-		var found := 0
-		for doc: Dictionary in docs:
-			if GameState.codex_state(str(doc["doc_id"])) != "sealed":
-				found += 1
-		rows.append(CodexViews.category_heading(_category_name(category), Text.say("codex.count_found", {"found": found, "total": docs.size()})))
-		for doc: Dictionary in docs:
+		# Only what has been found is listed (Cameron, 2026-12-07); a category with nothing found yet is left out, and its heading counts
+		# what is there, never how many are missing.
+		var found_docs: Array = Codex.in_category(DataDB.library_documents, category).filter(_is_found)
+		if found_docs.is_empty():
+			continue
+		rows.append(CodexViews.category_heading(_category_name(category), Text.say("codex.count_found", {"found": found_docs.size()})))
+		for doc: Dictionary in found_docs:
 			rows.append(CodexViews.closed_scroll(_doc_row(doc), _on_open_doc))
+	if rows.size() == 1:
+		rows.append(UiKit.line(Text.say("codex.empty")))
 	return rows
+
+
+func _is_found(doc: Variant) -> bool:
+	return GameState.codex_state(str(doc["doc_id"] if doc is Dictionary else doc)) != "sealed"
 
 
 func _category_name(category: String) -> String:
@@ -294,23 +309,20 @@ func _doc_row(doc: Dictionary) -> Dictionary:
 # --- The reader ----------------------------------------------------------------------------------------------------------------------
 
 func _on_open_doc(doc_id: String) -> void:
-	var doc := GameState.codex_find_row(doc_id)
-	_reader_category = str(doc.get("category", ""))
-	_reader_ids = Codex.in_category(DataDB.library_documents, _reader_category).filter(
-		func(row: Dictionary) -> bool: return GameState.codex_state(str(row["doc_id"])) != "sealed").map(
-		func(row: Dictionary) -> String: return str(row["doc_id"]))
+	_reader_entries = Codex.reading_order(DataDB.library_documents, GameState.room_file_ids(), _is_found)
 	_show_reader(doc_id)
 
 
 func _on_open_room_file(stage_id: String) -> void:
-	_reader_category = Codex.ROOM_FILES
-	_reader_ids = GameState.room_file_ids()
-	_show_reader(stage_id)
+	_on_open_doc(stage_id)
 
 
 ## Unrolls one document (reading it the first time pays the XP once) with Previous, Roll up and Next.
 func _show_reader(id: String) -> void:
-	var is_room := _reader_category == Codex.ROOM_FILES
+	var ids: Array = _reader_entries.map(func(entry: Dictionary) -> String: return str(entry["id"]))
+	var at := ids.find(id)
+	var category := str(_reader_entries[at]["category"]) if at >= 0 else ""
+	var is_room := category == Codex.ROOM_FILES
 	if is_room:
 		GameState.room_file_read(id)
 	elif GameState.codex_read(id) > 0:
@@ -320,11 +332,13 @@ func _show_reader(id: String) -> void:
 	var ground: Color = (look["ground"] as Color).lerp(Color.BLACK, 0.5)
 	var on_ground := Color(0.94, 0.94, 0.92, 0.85) if ground.get_luminance() < 0.5 else Color(0.1, 0.1, 0.1, 0.85)
 	var doc := _room_file_doc(id, look) if is_room else _document_doc(id)
-	var at := _reader_ids.find(id)
-	var neighbours := Codex.neighbours(_reader_ids, id)
+	var neighbours := Codex.neighbours(ids, id)
+	# The top line says where the entry sits in its own category (3 of 22 found there), though the arrows go on into the next one.
+	var in_category := _reader_entries.filter(func(entry: Dictionary) -> bool: return str(entry["category"]) == category)
+	var number := in_category.map(func(entry: Dictionary) -> String: return str(entry["id"])).find(id) + 1
 	var rows: Array[Control] = []
-	var header := CodexViews.ink_label(Text.say("codex.reader_header", {"category": _category_name(_reader_category).to_upper(), "number": at + 1,
-		"total": _reader_ids.size()}), 12.0, on_ground, false, "ReaderHeader")
+	var header := CodexViews.ink_label(Text.say("codex.reader_header", {"category": _category_name(category).to_upper(), "number": number,
+		"total": in_category.size()}), 12.0, on_ground, false, "ReaderHeader")
 	header.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	rows.append(header)
 	rows.append(CodexViews.reader(doc))

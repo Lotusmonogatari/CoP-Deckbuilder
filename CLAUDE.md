@@ -444,3 +444,4 @@ The September and October 2026 work is summarized at the top of `design/CHANGELO
 - The Library documents are shown to players: DRAFT removed from LD04 to LD46 (2026-12-07, Cameron; branch `ccr-f53f8c6a-hvcfh4`)
 - Three tester reports: the stage-end scrim dims evenly, venue lines stay in the venue, the map's hours chip stays fresh, the battle title is one smaller line (2026-12-07, Cameron; branch `ccr-f53f8c6a-hvcfh4`)
 - Content Batch Q and the canon rulings: 98 Library documents (laws, records, organizations), 47 venue lines, BI19 and BI23 wording, `CANON_RULINGS.md` (2026-12-07, Cameron; branch `ccr-f53f8c6a-hvcfh4`)
+- The Codex lists only found entries, arrows cross categories, and Browse the Shelves is the one way in (2026-12-07, Cameron; branch `ccr-f53f8c6a-hvcfh4`)

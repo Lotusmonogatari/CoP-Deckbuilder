@@ -72,6 +72,18 @@ func test_the_reader_moves_within_a_category_and_stops_at_each_end() -> void:
 	assert_eq(Codex.neighbours(["X"], "X"), {"previous": "", "next": ""})
 
 
+func test_the_reading_order_lists_only_found_entries_and_crosses_categories() -> void:
+	# Cameron, 2026-12-07: the Codex shows only what is found, and Previous / Next lead to the next found entry, across categories.
+	var found := {"LD02": {}, "LD04": {}}   # LD01 and LD03 are still sealed
+	var order := Codex.reading_order(_docs, ["ST09"], func(id: String) -> bool: return found.has(id))
+	var ids := order.map(func(e: Dictionary) -> String: return str(e["id"]))
+	assert_eq(ids, ["ST09", "LD02", "LD04"], "Room files first, then found documents; sealed ones are skipped")
+	assert_eq(order[2]["category"], "history", "each entry knows its own category")
+	var steps := Codex.neighbours(ids, "LD02")
+	assert_eq(steps, {"previous": "ST09", "next": "LD04"}, "Next jumps from Party platforms past the sealed Ne3 entry into History")
+	assert_eq(Codex.reading_order(_docs, [], func(_id: String) -> bool: return false).size(), 0, "nothing found: nothing to read")
+
+
 func test_the_band_words_for_every_multiplier_in_the_data() -> void:
 	assert_eq(Codex.band_for(0.5), {"id": "weakest", "meter": 1})
 	assert_eq(Codex.band_for(0.7), {"id": "weak", "meter": 2})

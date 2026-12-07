@@ -10642,8 +10642,8 @@
   {
     "key": "codex.count_found",
     "where": "Codex: a category's count",
-    "english": "{found} of {total}",
-    "placeholders": "found, total",
+    "english": "{found} found",
+    "placeholders": "found",
     "notes": "P18 (2026-11-24): Claude's draft for Cameron to reword."
   },
   {
@@ -13788,5 +13788,12 @@
     "english": "Organizations",
     "placeholders": null,
     "notes": "Claude's draft 2026-12-07 (Batch Q)"
+  },
+  {
+    "key": "codex.back_to_desk",
+    "where": "Library: the Codex's way back to the Reference desk",
+    "english": "Back to the Reference desk",
+    "placeholders": null,
+    "notes": "2026-12-07 Cameron: no separate Codex button; Browse the Shelves opens it"
   }
 ]
