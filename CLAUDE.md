@@ -123,6 +123,7 @@ Full text and enforcement in `design/INFORMATION_STANDARDS.md`.
 6. English first, Japanese only as a muted accent beside it; American spelling; dates YY.MM.DD; thousands commas.
 7. The hidden clock stays hidden. Portrait, safe areas, wrapping, a text-size setting, touch-sized controls.
 8. All of Claude's writing is a **draft** for Cameron.
+9. **The character art is the hero of the scene** (Cameron, 2026-12-07): keep people unobstructed; put cards, bars and cues in the lower third, where they may cover the art only while a cue speaks. Models: Office Hours and the venue visitor screens.
 
 ## 11. Status
 

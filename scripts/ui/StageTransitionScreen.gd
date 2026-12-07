@@ -18,6 +18,10 @@ extends Control
 ## speaker, one after another" shape LevelIntroScreen.gd already uses for
 ## multiple staff cues, extended with a slide.
 
+## How far above the screen's foot the briefing card ends: the Continue button's height, its margin and a gap.
+const BRIEFING_CARD_ABOVE_BOTTOM := 190.0
+## Where the cue band sits during the briefing, as a share of the screen's height: in the lower third, clear of the characters.
+const BRIEFING_BAND_CENTRE := 0.82
 const SLIDE_OFFSET := 500.0
 const SLIDE_SECONDS := 0.35
 const SLIDE_OUT_SECONDS := 0.2
@@ -144,6 +148,7 @@ func _start_briefing(given: Dictionary, exchange: Dictionary, rng: RandomNumberG
 	_banner = CueBanner.new()
 	_banner.name = "CueBanner"
 	add_child(_banner)
+	_banner.set_centre(BRIEFING_BAND_CENTRE)
 	_add_briefing_card(given["bill"] as Dictionary)
 	await get_tree().process_frame
 	_speaker_rest_x = _speaker_portrait.position.x
@@ -168,10 +173,13 @@ func _add_briefing_card(bill: Dictionary) -> void:
 	var column := card.get_node("Column") as VBoxContainer
 	for row: Control in rows:
 		column.add_child(row)
-	card.set_anchors_preset(Control.PRESET_TOP_WIDE)
+	# The characters are the hero of the scene (Cameron, 2026-12-07): the card rests in the lower third, just above Continue, and grows
+	# upward only as far as its words need. The cue band drops to the lower third too (below) and may cover the card for as long as it speaks.
+	card.set_anchors_preset(Control.PRESET_BOTTOM_WIDE)
+	card.grow_vertical = Control.GROW_DIRECTION_BEGIN
 	card.offset_left = 40.0
 	card.offset_right = -40.0
-	card.offset_top = 150.0
+	card.offset_bottom = -BRIEFING_CARD_ABOVE_BOTTOM
 	card.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(card)
 
