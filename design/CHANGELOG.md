@@ -3127,3 +3127,30 @@ Cameron: on screens that change little (the Market, a visitor's answers) the onl
 ## Battle halo doubled: twice as wide, twice as long (2026-12-06, Cameron; branch `ccr-f53f8c6a-hvcfh4`)
 
 Cameron asked for the colour halo behind the player and the opponent to reach twice as far from the picture and stay on screen twice as long. This is data only: the Move Flashes tab's 12 rows (every move, both sides) went from Width 5 px to 10 px, Hold 0.15 s to 0.3 s and Fade 0.65 s to 1.3 s, so a flash now lasts 1.6 seconds instead of 0.8. Strength (0.8) and colours are unchanged. No code changed; a different width or length per move is still just a different row. I did not capture a battle screenshot of the wider halo: the shader and layer size themselves from the row's width, and `test_move_flash` passes.
+
+## Content batches M, O and P imported: Library Codex, venue dates, visitor and event rewrites (2026-12-07, Cameron; branch `ccr-f53f8c6a-hvcfh4`)
+
+Cameron's `CoP_Content_Batches.xlsx` was checked against the workbook first: every one of its 4,643 edits had an "Old value" that still matched the workbook cell, so none of Cameron's own changes was overwritten. The tabs B to L and N of that file were already in the workbook from earlier imports.
+
+| What | Detail |
+|---|---|
+| New rows | 36 Player Cues (PL4219 to PL4254, bills BI28, BI42, BI48), 174 Venue Lines (VL724 to VL897: seasonal copies, dated yearly copies, and the Library unlock lines), 33 Library Documents (LD14 to LD46), 135 Assets (VI60 to VI194, neutral only). |
+| Edits | Visitor Questions 2,944 cells (reactions, replies, genderless relatives, game and British words), Transition Dialogue 500, Opponent Cues 427, Event Choices 293, Venue Lines 239 (text, `Date From` / `Date To` windows, seasons), Assets 236, Accusers 196 (64 named, AC55 to AC58 approved), Claims 65, Event Options 65, Events 32, Library Documents 60 (fills the minister profiles LD04 to LD13), and 10 Text rows. |
+| Deleted | The 118 visitor "gaining" and "damaged" rows on the Assets tab (Cameron, 2026-12-06: visitors are neutral only). That tab is an art tracker, not game data. |
+| Not applied | The upload's request to delete the placeholders LD01 and LD03: they stay (hidden while their Note says DRAFT) and are listed in `design/CLEANUP_CANDIDATES.md`. Pre-canon wording in the upload's older copies of existing rows (for example "Secretariat", "finance ministry") was not pasted over the workbook's canon names. |
+| Still hidden | Every Library Document (LD01 to LD46) still has DRAFT in its Note, so players see none until Cameron removes it. |
+| Checks | `python3 tools/export_data.py` ends "No errors" (wording snapshot refreshed for the 10 Text rows); `tools/cue_coverage.py` reports 0 gaps. |
+
+## Media Ambush shows its transition (2026-12-07, Cameron; branch `ccr-f53f8c6a-hvcfh4`)
+
+Cameron's decision on the rows parked since 2026-12-01: "Revive Media ambush transitions."
+
+| What | Detail |
+|---|---|
+| The change | Stages tab, ST19 Media Ambush: **Show Transition** No to Yes. Batch C's three reporters (TC254 to TC256: OP111, OP112, OP115) and nine lines (TD2645 to TD2653: six reporter exchanges and three player thoughts) now play before the room. |
+| Not changed | The five bill-specific ambush rooms (ST30, ST188, ST194, ST203, ST234) still show no transition: they have no cast of their own. Adding them is a content step (list them in the Stage ID cell of the same rows, or write their own). |
+| Tests | `test_no_media_ambush_stage_shows_a_transition` is replaced by a test that ST19 shows one with its own cast; the "ST19 is parked" skip in `test_no_transition_row_is_tied_to_a_stage_that_never_shows_one` is gone. `stage_transition_test` (real clicks) passes. |
+
+## Content batches, follow-up fixes (2026-12-07)
+
+The first quick gate after the import found five failures, all fixed: Claude's Library notes and one body line (LD07, LD11, LD12, LD13, LD22) now use the canon ministry names; `test_canon_names.gd` allows "Committee on the Cabinet" (the Prime Minister's committee, in LD22, LD31 and the Cabinet room ST18); `test_overheard_lines.gd` now asks for at least 50 track lines (Batch O and P added 7); the Japanese font was re-cut for 渕 (a new accuser name). The quick gate then ended with 3,138 of 3,138 unit tests passing.

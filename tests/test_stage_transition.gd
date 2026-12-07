@@ -166,10 +166,19 @@ func test_no_thought_rows_means_no_transition() -> void:
 	assert_true(StageTransition.resolve(stage, [], [], [], _rng(1), []).is_empty())
 
 
-func test_no_media_ambush_stage_shows_a_transition() -> void:
-	for stage: Dictionary in DataDB.stages:
-		if "Media Ambush" in str(stage.get("name_en", "")):
-			assert_false(StageTransition.should_show(stage), str(stage.get("stage_id")))
+func test_the_media_ambush_room_shows_its_transition_with_the_reporters_cast_for_it() -> void:
+	# Cameron switched it on (2026-12-07): Batch C's three reporters and three player thoughts for ST19 play before the room.
+	var stage: Dictionary = DataDB.get_stage("ST19")
+	assert_true(StageTransition.should_show(stage), "Media Ambush shows a transition")
+	var cast_ids: Array = []
+	for row: Dictionary in DataDB.transition_cast:
+		if str(row.get("stage_id", "")) == "ST19":
+			cast_ids.append(str(row.get("character_id", "")))
+	assert_gte(cast_ids.size(), 3, "Media Ambush has its own cast")
+	var result := StageTransition.resolve(stage, DataDB.transition_cast, DataDB.transition_backgrounds, DataDB.transition_dialogue, _rng(3), [])
+	assert_false(result.is_empty(), "the room plays an exchange or a thought")
+	for speaker: Dictionary in result["speakers"]:
+		assert_true(str(speaker["character_id"]) in cast_ids, "%s is cast in Media Ambush" % speaker["character_id"])
 
 
 ## Audit: a line anyone can pull (blank Stage ID) must not talk about a
@@ -530,10 +539,5 @@ func test_no_transition_row_is_tied_to_a_stage_that_never_shows_one() -> void:
 			if raw == null or str(raw).strip_edges().is_empty():
 				continue
 			for part: String in str(raw).split(";"):
-				# ST19 (Media Ambush) shows no transition on purpose; Batch C's
-				# 3 cast and 9 lines for it are parked until Cameron says
-				# whether to switch it on or remove them (2026-12-01).
-				if part.strip_edges() == "ST19":
-					continue
 				assert_true(shown.has(part.strip_edges()),
 					"a %s row is tied to %s, which shows no transition" % [table_name, part.strip_edges()])

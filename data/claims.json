@@ -2,7 +2,7 @@
   {
     "claim_id": "R01",
     "kind": "Rumor!",
-    "claim_en": "{accuser_full} says {player} has left more than one meeting early this month.",
+    "claim_en": "{accuser_full} shows a reporter the committee sign-in sheets: {player}'s line has an arrival time and no departure, twice this month.",
     "fits": [
       "any"
     ],
@@ -14,7 +14,7 @@
   {
     "claim_id": "R02",
     "kind": "Rumor!",
-    "claim_en": "{accuser_full} has heard that {player} stopped returning calls from groups that disagree with {player}.",
+    "claim_en": "{accuser_full} says three groups that oppose {player} have left messages with the office over three weeks and heard nothing back.",
     "fits": [
       "any"
     ],
@@ -26,7 +26,7 @@
   {
     "claim_id": "R03",
     "kind": "Rumor!",
-    "claim_en": "People around {accuser_full} are saying {player} reads the briefing notes only on the train.",
+    "claim_en": "{accuser_full} says commuters on the morning train have watched {player} reading the briefing binder for the first time, two stops from the Capitol.",
     "fits": [
       "any"
     ],
@@ -38,7 +38,7 @@
   {
     "claim_id": "R04",
     "kind": "Rumor!",
-    "claim_en": "{accuser_full} says the talk at the club is that {player} has been asking about easy terms on a friend's loan.",
+    "claim_en": "{accuser_full} says the bar at the members' club has heard {player} asking a bank officer about easy terms on a friend's loan.",
     "fits": [
       "finance"
     ],
@@ -50,7 +50,7 @@
   {
     "claim_id": "R05",
     "kind": "Rumor!",
-    "claim_en": "{accuser_full} has heard that {player} plans to raise a spending line after promising to hold it.",
+    "claim_en": "{accuser_full} has a draft budget page with {player}'s initials beside a spending line {player} promised in public to hold flat.",
     "fits": [
       "spending",
       "tax_cut"
@@ -63,7 +63,7 @@
   {
     "claim_id": "R06",
     "kind": "Rumor!",
-    "claim_en": "{accuser_full} says the boats are repeating that {player} wants cheaper imported catch at the dock.",
+    "claim_en": "{accuser_full} says the harbor crews are passing around a story that {player} asked a buyer about cheaper imported catch at the dock.",
     "fits": [
       "fishing",
       "seafood"
@@ -76,7 +76,7 @@
   {
     "claim_id": "R07",
     "kind": "Rumor!",
-    "claim_en": "{accuser_full} has been told {player} skipped the harvest gathering for a better invitation in the city.",
+    "claim_en": "{accuser_full} says {player}'s chair at the harvest gathering stayed empty, and a photo from a city reception that night is going around.",
     "fits": [
       "farm",
       "rural"
@@ -89,7 +89,7 @@
   {
     "claim_id": "R08",
     "kind": "Rumor!",
-    "claim_en": "{accuser_full} says the floor workers hear that {player} sided with the plant owners behind closed doors.",
+    "claim_en": "{accuser_full} says the night shift saw {player}'s car in the plant owners' parking spaces after a closed-door meeting.",
     "fits": [
       "labor",
       "factory"
@@ -102,7 +102,7 @@
   {
     "claim_id": "R09",
     "kind": "Rumor!",
-    "claim_en": "{accuser_full} says students are passing around a story that {player} laughed at their petition.",
+    "claim_en": "{accuser_full} says students are sharing a story that {player} laughed while flipping through their petition.",
     "fits": [
       "youth"
     ],
@@ -114,7 +114,7 @@
   {
     "claim_id": "R10",
     "kind": "Rumor!",
-    "claim_en": "{accuser_full} heard that {player} brushed off a family who came to the office for help.",
+    "claim_en": "{accuser_full} says a family waited two hours in {player}'s district office and left with a leaflet.",
     "fits": [
       "family",
       "welfare"
@@ -127,7 +127,7 @@
   {
     "claim_id": "R11",
     "kind": "Rumor!",
-    "claim_en": "{accuser_full} says veterans are repeating that {player} left a memorial early.",
+    "claim_en": "{accuser_full} says the veterans at the memorial counted {player}'s car leaving before the last name was read.",
     "fits": [
       "veterans",
       "security"
@@ -140,7 +140,7 @@
   {
     "claim_id": "R12",
     "kind": "Rumor!",
-    "claim_en": "{accuser_full} has heard that {player} sent an aide to a festival instead of going.",
+    "claim_en": "{accuser_full} says the festival committee set a place for {player} and an aide sat in it.",
     "fits": [
       "traditional",
       "shrine",
@@ -154,7 +154,7 @@
   {
     "claim_id": "R13",
     "kind": "Rumor!",
-    "claim_en": "{accuser_full} says reporters are comparing notes: {player} gave two papers different answers on the same day.",
+    "claim_en": "{accuser_full} says two reporters laid their notes side by side: {player} gave each paper a different answer the same afternoon.",
     "fits": [
       "media"
     ],
@@ -166,7 +166,7 @@
   {
     "claim_id": "R14",
     "kind": "Rumor!",
-    "claim_en": "{accuser_full} heard that {player} is slow-walking a reform to keep an old ally content.",
+    "claim_en": "{accuser_full} says the reform has sat on {player}'s desk for weeks, under a letter from an old ally.",
     "fits": [
       "reform",
       "modern",
@@ -180,7 +180,7 @@
   {
     "claim_id": "R15",
     "kind": "Rumor!",
-    "claim_en": "{accuser_full} says a waiter at an expensive restaurant remembers {player}'s table.",
+    "claim_en": "{accuser_full} says a waiter at a steakhouse near Ōdōri keeps a corner table reserved under {player}'s name.",
     "fits": [
       "luxury"
     ],
@@ -192,7 +192,7 @@
   {
     "claim_id": "R16",
     "kind": "Rumor!",
-    "claim_en": "{accuser_full} says shop owners hear that {player} wants chain stores in the old arcade.",
+    "claim_en": "{accuser_full} says the arcade shop owners have heard {player} met a chain store's site manager over lunch.",
     "fits": [
       "local",
       "shōtengai",
@@ -206,7 +206,7 @@
   {
     "claim_id": "R17",
     "kind": "Rumor!",
-    "claim_en": "{accuser_full} says the word is that {player} quietly favors opening the market wider.",
+    "claim_en": "{accuser_full} says {player} was overheard telling a trade group the market should open wider, in a room the farmers were not in.",
     "fits": [
       "trade_open",
       "foreign",
@@ -220,7 +220,7 @@
   {
     "claim_id": "R18",
     "kind": "Rumor!",
-    "claim_en": "{accuser_full} says there are whispers that {player} took a gamble with district funds.",
+    "claim_en": "{accuser_full} says the district treasurer's office is asking why a fund {player} controls shows a loss on a risky bond.",
     "fits": [
       "risky",
       "protect"
@@ -233,7 +233,7 @@
   {
     "claim_id": "R19",
     "kind": "Rumor!",
-    "claim_en": "{accuser_full} says people have noticed {player} no longer rides the local train.",
+    "claim_en": "{accuser_full} says the station staff on the local line have not punched {player}'s commuter pass since the session opened.",
     "fits": [
       "humble"
     ],
@@ -245,7 +245,7 @@
   {
     "claim_id": "R20",
     "kind": "Rumor!",
-    "claim_en": "{accuser_full} heard that {player} wants the hot springs district turned into a strip of hotels.",
+    "claim_en": "{accuser_full} says a hotel developer's site plan for the hot springs district has {player}'s name on the cover letter.",
     "fits": [
       "tourism"
     ],
@@ -257,7 +257,7 @@
   {
     "claim_id": "R21",
     "kind": "Rumor!",
-    "claim_en": "{accuser_full} says a brewery owner insists {player} promised something and forgot it.",
+    "claim_en": "{accuser_full} says a brewery owner is showing customers a business card where {player} wrote a promise on the back.",
     "fits": [
       "sake",
       "wine",
@@ -272,7 +272,7 @@
   {
     "claim_id": "R22",
     "kind": "Rumor!",
-    "claim_en": "{accuser_full} says old party hands are whispering that {player} has been courting the other side.",
+    "claim_en": "{accuser_full} says old party hands saw {player} sharing a table with the other side at a faction dinner.",
     "fits": [
       "tradition_party"
     ],
@@ -284,7 +284,7 @@
   {
     "claim_id": "R23",
     "kind": "Rumor!",
-    "claim_en": "{accuser_full} says someone in {player}'s own office has been talking to the press.",
+    "claim_en": "{accuser_full} says a reporter quoted a line from {player}'s staff meeting that only staff could have heard.",
     "fits": [
       "any"
     ],
@@ -296,7 +296,7 @@
   {
     "claim_id": "R24",
     "kind": "Rumor!",
-    "claim_en": "{accuser_full} heard that {player}'s calendar clashes with a promise made in public last month.",
+    "claim_en": "{accuser_full} has {player}'s public schedule and a printed promise from last month, and the two dates clash.",
     "fits": [
       "any"
     ],
@@ -308,7 +308,7 @@
   {
     "claim_id": "R25",
     "kind": "Rumor!",
-    "claim_en": "{accuser_full} says the block association hears {player} wants the community hall sold.",
+    "claim_en": "{accuser_full} says a real estate agent walked through the community hall with a tape measure and {player}'s aide.",
     "fits": [
       "neighborhood"
     ],
@@ -320,7 +320,7 @@
   {
     "claim_id": "R26",
     "kind": "Rumor!",
-    "claim_en": "{accuser_full} says plant managers are telling each other that {player} has a favorite among them.",
+    "claim_en": "{accuser_full} says plant managers notice that one rival's name keeps appearing on {player}'s visit list.",
     "fits": [
       "industry"
     ],
@@ -332,7 +332,7 @@
   {
     "claim_id": "S01",
     "kind": "Scandal!",
-    "claim_en": "{accuser_full} says {player}'s office billed travel for a trip that, according to the records, never took place.",
+    "claim_en": "{accuser_full} hands reporters {player}'s office travel claim for a trip that the airline has no record of.",
     "fits": [
       "any"
     ],
@@ -344,7 +344,7 @@
   {
     "claim_id": "S02",
     "kind": "Scandal!",
-    "claim_en": "{accuser_full} has records showing {player} voted on a measure that helps a firm where a relative holds shares.",
+    "claim_en": "{accuser_full} has the shareholder register: a relative of {player} holds shares in a firm that {player} voted to help.",
     "fits": [
       "finance"
     ],
@@ -356,7 +356,7 @@
   {
     "claim_id": "S03",
     "kind": "Scandal!",
-    "claim_en": "{accuser_full} says {player}'s office spent donor money on renovations that were never disclosed.",
+    "claim_en": "{accuser_full} hands reporters a contractor's invoice for {player}'s office renovation, paid from the donor account and missing from the disclosure filing.",
     "fits": [
       "spending",
       "tax_cut"
@@ -369,7 +369,7 @@
   {
     "claim_id": "S04",
     "kind": "Scandal!",
-    "claim_en": "{accuser_full} alleges that {player} promised a union to oppose a plant closure while the party quietly prepared it.",
+    "claim_en": "{accuser_full} has the union letter {player} signed against the plant closure, and the party memo planning that closure, dated the same week.",
     "fits": [
       "labor"
     ],
@@ -381,7 +381,7 @@
   {
     "claim_id": "S05",
     "kind": "Scandal!",
-    "claim_en": "{accuser_full} says {player}'s staff steered a harbor contract to a supplier with no catch of its own.",
+    "claim_en": "{accuser_full} posts the harbor contract online: the supplier {player}'s staff picked owns no boats.",
     "fits": [
       "fishing",
       "seafood"
@@ -394,7 +394,7 @@
   {
     "claim_id": "S06",
     "kind": "Scandal!",
-    "claim_en": "{accuser_full} says {player} took a hospitality package from a buyer who later won the cooperative's contract.",
+    "claim_en": "{accuser_full} has a photo of {player} at a buyer's hot spring retreat, a month before that buyer won the cooperative's contract.",
     "fits": [
       "farm",
       "rural"
@@ -407,7 +407,7 @@
   {
     "claim_id": "S07",
     "kind": "Scandal!",
-    "claim_en": "{accuser_full} alleges that {player} asked a paper to hold a story in exchange for early access.",
+    "claim_en": "{accuser_full} has an email from {player}'s office offering a paper early access if it holds a story for a week.",
     "fits": [
       "media"
     ],
@@ -419,7 +419,7 @@
   {
     "claim_id": "S08",
     "kind": "Scandal!",
-    "claim_en": "{accuser_full} says {player}'s office edited a scholarship statement after a student complained.",
+    "claim_en": "{accuser_full} has two versions of {player}'s scholarship statement: the second was edited the day after a student complained.",
     "fits": [
       "youth"
     ],
@@ -431,7 +431,7 @@
   {
     "claim_id": "S09",
     "kind": "Scandal!",
-    "claim_en": "{accuser_full} alleges that {player} pushed a care contract toward a friend's company.",
+    "claim_en": "{accuser_full} has the care contract, the bid scores, and a wedding photo with {player} and the owner of the company that got it.",
     "fits": [
       "family",
       "welfare"
@@ -444,7 +444,7 @@
   {
     "claim_id": "S10",
     "kind": "Scandal!",
-    "claim_en": "{accuser_full} says {player} used a memorial for a fundraising photo without telling the families.",
+    "claim_en": "{accuser_full} has the fundraising flyer with {player} at the memorial, printed before any of the families were asked.",
     "fits": [
       "veterans",
       "security"
@@ -457,7 +457,7 @@
   {
     "claim_id": "S11",
     "kind": "Scandal!",
-    "claim_en": "{accuser_full} alleges that a heritage grant was redirected after a call from {player}'s office.",
+    "claim_en": "{accuser_full} has the call log from the heritage office: a call from {player}'s office came an hour before the grant moved.",
     "fits": [
       "traditional",
       "shrine",
@@ -471,7 +471,7 @@
   {
     "claim_id": "S12",
     "kind": "Scandal!",
-    "claim_en": "{accuser_full} says {player} took speaking fees from a firm that benefits from the reform {player} is pushing.",
+    "claim_en": "{accuser_full} has the speaking-fee receipts: a firm that profits from {player}'s reform paid {player} three times.",
     "fits": [
       "reform",
       "modern",
@@ -485,7 +485,7 @@
   {
     "claim_id": "S13",
     "kind": "Scandal!",
-    "claim_en": "{accuser_full} says a private message shows {player} describing a coalition partner in unkind terms.",
+    "claim_en": "{accuser_full} posts a screenshot of a private message in which {player} calls a coalition partner a liability.",
     "fits": [
       "any"
     ],
@@ -497,7 +497,7 @@
   {
     "claim_id": "S14",
     "kind": "Scandal!",
-    "claim_en": "{accuser_full} claims {player} backdated a form to meet a filing deadline.",
+    "claim_en": "{accuser_full} has the filing log: {player}'s form carries an earlier date than the day it arrived.",
     "fits": [
       "any"
     ],
@@ -509,7 +509,7 @@
   {
     "claim_id": "S15",
     "kind": "Scandal!",
-    "claim_en": "{accuser_full} alleges that {player} lobbied for a hotel zone after a developer paid for a campaign event.",
+    "claim_en": "{accuser_full} has the campaign event invoice, paid by a developer, and {player}'s letter backing that developer's hotel zone.",
     "fits": [
       "tourism"
     ],
@@ -521,7 +521,7 @@
   {
     "claim_id": "S16",
     "kind": "Scandal!",
-    "claim_en": "{accuser_full} says {player}'s office favored one shop owner when festival booths were handed out.",
+    "claim_en": "{accuser_full} has the festival booth map: one shop owner close to {player}'s office got the corner spot the first year {player}'s office had a say.",
     "fits": [
       "local",
       "small_business",
@@ -535,7 +535,7 @@
   {
     "claim_id": "S17",
     "kind": "Scandal!",
-    "claim_en": "{accuser_full} alleges that {player} told exporters one thing and farmers the opposite.",
+    "claim_en": "{accuser_full} has two speeches by {player} on the same trade deal, one to exporters and one to farmers, that cannot both be true.",
     "fits": [
       "trade_open",
       "foreign",
@@ -549,7 +549,7 @@
   {
     "claim_id": "S18",
     "kind": "Scandal!",
-    "claim_en": "{accuser_full} says {player} moved district money between funds without telling the auditors.",
+    "claim_en": "{accuser_full} has the district ledgers: money moved between two funds {player} controls, with no note to the auditors.",
     "fits": [
       "risky",
       "protect"
@@ -562,7 +562,7 @@
   {
     "claim_id": "S19",
     "kind": "Scandal!",
-    "claim_en": "{accuser_full} alleges that a brewer received a permit faster after donating to {player}'s group.",
+    "claim_en": "{accuser_full} has the permit file: a brewer's permit cleared in a week, the same week the brewer donated to {player}'s group.",
     "fits": [
       "sake",
       "wine",
@@ -577,7 +577,7 @@
   {
     "claim_id": "S20",
     "kind": "Scandal!",
-    "claim_en": "{accuser_full} says {player}'s office booked a premium hotel on public funds.",
+    "claim_en": "{accuser_full} has the hotel receipt: a premium suite for {player}'s office, charged to public funds.",
     "fits": [
       "luxury"
     ],
@@ -589,7 +589,7 @@
   {
     "claim_id": "S21",
     "kind": "Scandal!",
-    "claim_en": "{accuser_full} alleges that {player} told a volunteer to keep an expense quiet.",
+    "claim_en": "{accuser_full} has a text from {player} asking a volunteer to leave an expense off the report.",
     "fits": [
       "humble"
     ],
@@ -601,7 +601,7 @@
   {
     "claim_id": "S22",
     "kind": "Scandal!",
-    "claim_en": "{accuser_full} says {player} signed off on a road closure that benefits a donor's building.",
+    "claim_en": "{accuser_full} has the road closure order with {player}'s signature, and the donor's building at the end of that road.",
     "fits": [
       "neighborhood"
     ],
@@ -613,7 +613,7 @@
   {
     "claim_id": "S23",
     "kind": "Scandal!",
-    "claim_en": "{accuser_full} alleges that {player} shared an internal party memo with a rival.",
+    "claim_en": "{accuser_full} has a rival party's copy of an internal memo, with {player}'s office stamp on the corner.",
     "fits": [
       "tradition_party"
     ],
@@ -625,7 +625,7 @@
   {
     "claim_id": "S24",
     "kind": "Scandal!",
-    "claim_en": "{accuser_full} says {player}'s aide misled a reporter and that {player} knew.",
+    "claim_en": "{accuser_full} has the recording: {player}'s aide misled a reporter, and {player} is heard in the background.",
     "fits": [
       "any"
     ],
@@ -637,7 +637,7 @@
   {
     "claim_id": "S25",
     "kind": "Scandal!",
-    "claim_en": "{accuser_full} alleges that {player}'s office took a donation from a plant under inspection.",
+    "claim_en": "{accuser_full} has the donation record: a plant under inspection gave to {player}'s office during the inspection.",
     "fits": [
       "industry",
       "factory"
@@ -650,7 +650,7 @@
   {
     "claim_id": "R27",
     "kind": "Rumor!",
-    "claim_en": "{accuser_full} says {colleague} has missed three committee sessions in a row.",
+    "claim_en": "{accuser_full} has the committee attendance sheet: {colleague}'s line is blank three sessions in a row.",
     "fits": [
       "any"
     ],
@@ -662,7 +662,7 @@
   {
     "claim_id": "R28",
     "kind": "Rumor!",
-    "claim_en": "{accuser_full} heard that {colleague} has stopped speaking to the faction.",
+    "claim_en": "{accuser_full} says {colleague} walked out before the faction's tea and has not been back.",
     "fits": [
       "any"
     ],
@@ -674,7 +674,7 @@
   {
     "claim_id": "R29",
     "kind": "Rumor!",
-    "claim_en": "{accuser_full} says {colleague} was seen at a dinner nobody will name.",
+    "claim_en": "{accuser_full} says {colleague} was seen leaving a private room at a restaurant near Ōdōri with someone who left by the back door.",
     "fits": [
       "any"
     ],
@@ -686,7 +686,7 @@
   {
     "claim_id": "R30",
     "kind": "Rumor!",
-    "claim_en": "{accuser_full} has been told that {colleague} is looking for another party.",
+    "claim_en": "{accuser_full} says {colleague} was seen in the corridor outside another party's office, twice.",
     "fits": [
       "any"
     ],
@@ -698,7 +698,7 @@
   {
     "claim_id": "S26",
     "kind": "Scandal!",
-    "claim_en": "{accuser_full} alleges that {colleague} accepted a gift that was never reported.",
+    "claim_en": "{accuser_full} has a photo of a gift box addressed to {colleague}, and the gift register with no entry for it.",
     "fits": [
       "any"
     ],
@@ -710,7 +710,7 @@
   {
     "claim_id": "S27",
     "kind": "Scandal!",
-    "claim_en": "{accuser_full} says {colleague}'s office billed for an event that did not happen.",
+    "claim_en": "{accuser_full} has {colleague}'s office claim for an event, and the venue's booking book, empty that night.",
     "fits": [
       "any"
     ],
@@ -722,7 +722,7 @@
   {
     "claim_id": "S28",
     "kind": "Scandal!",
-    "claim_en": "{accuser_full} claims {colleague} gave a donor early word of a vote.",
+    "claim_en": "{accuser_full} has a donor's message thanking {colleague} for the vote count, sent the day before the vote.",
     "fits": [
       "any"
     ],
@@ -734,7 +734,7 @@
   {
     "claim_id": "S29",
     "kind": "Scandal!",
-    "claim_en": "{accuser_full} alleges that {colleague} hired a relative through a friend's office.",
+    "claim_en": "{accuser_full} has the hiring file: a relative of {colleague} was hired by a friend's office with no interview on record.",
     "fits": [
       "any"
     ],
@@ -746,7 +746,7 @@
   {
     "claim_id": "H01",
     "kind": "Rumor!",
-    "claim_en": "{accuser_full} says someone on {player}'s staff has been sharing the party's vote count with the other side.",
+    "claim_en": "{accuser_full} says the other side quoted the party's vote count to the decimal, and only {player}'s staff had that sheet.",
     "fits": [
       "any"
     ],
@@ -758,7 +758,7 @@
   {
     "claim_id": "H02",
     "kind": "Scandal!",
-    "claim_en": "{accuser_full} alleges that {player} knew about the leak and let it run.",
+    "claim_en": "{accuser_full} has a message showing {player} was told about the leak a week before it stopped.",
     "fits": [
       "any"
     ],
@@ -770,7 +770,7 @@
   {
     "claim_id": "H03",
     "kind": "Rumor!",
-    "claim_en": "{accuser_full} says {colleague} has been telling people that the party's line is only for show.",
+    "claim_en": "{accuser_full} says {colleague} rolls their eyes at the party line in the members' lounge, loud enough for staff to hear.",
     "fits": [
       "any"
     ],
@@ -782,7 +782,7 @@
   {
     "claim_id": "H04",
     "kind": "Scandal!",
-    "claim_en": "{accuser_full} alleges that {colleague} used a party event for a private fundraiser.",
+    "claim_en": "{accuser_full} has photos from a party dinner: a donation box for {colleague}'s own campaign, set beside the party's registration table.",
     "fits": [
       "any"
     ],
@@ -794,7 +794,7 @@
   {
     "claim_id": "H05",
     "kind": "Rumor!",
-    "claim_en": "{accuser_full} heard that {player} has not set foot in the district office in weeks.",
+    "claim_en": "{accuser_full} says the district office's sign-in book shows no visit from {player} in weeks.",
     "fits": [
       "local",
       "neighborhood"
@@ -807,7 +807,7 @@
   {
     "claim_id": "H06",
     "kind": "Scandal!",
-    "claim_en": "{accuser_full} says a letter carrying {player}'s signature is circulating in the district, and that the office has not answered it.",
+    "claim_en": "{accuser_full} says a letter with {player}'s signature is posted in the district, and the office has not answered the reporters who asked about it.",
     "fits": [
       "any"
     ],

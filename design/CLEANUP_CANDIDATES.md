@@ -340,3 +340,5 @@ The Sapporo Super Station is now one two-phase screen, so nothing opens the trac
 ## The drawn campaign van (2026-12-06)
 
 Cameron's van pictures (`assets/campaign/PCxx_VAN_1` to `_3`) replace it, so `van_samurai.svg` and `van_gladiator.svg` (and the SVG fallback in `CampaignSkinParts.van_picture`, with its name overlay) are only a fallback now. **Deleted 2026-12-06 (Cameron: "Delete the SVGs")**: the two SVG files and the fallback code. The skins' `art / van` tokens (US253, US298 in the UI Styles tab) are kept because the exporter requires the token; they no longer point at a file anything reads.
+
+| Library Documents `LD01` and `LD03` (placeholders) | Batch M's upload asks to delete them now that LD14 to LD29 hold the real party platforms and histories (2026-12-07). They are hidden while their Note says DRAFT. Waiting for Cameron's say-so. |

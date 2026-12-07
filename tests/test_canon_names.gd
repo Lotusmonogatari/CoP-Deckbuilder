@@ -12,10 +12,10 @@ const MINISTRIES := ["Agriculture", "Construction and Development", "Ethics and 
 ## Also named in the text (Cameron, 2026-12-02): his visitor questions say "Ministry of the National Assembly", and the Lore Databook's cabinet
 ## lists a Minister of the National Assembly. Opponents has no such minister, so the list the data is compared with stays MINISTRIES.
 const TEXT_ONLY_MINISTRIES := ["the National Assembly"]
-## Committees, in the words that follow "Committee on".
+## Committees, in the words that follow "Committee on". "the Cabinet" is the Prime Minister's committee (the Cabinet room, ST18; Library documents LD22 and LD31, Batch P 2026-12-07).
 const COMMITTEES := ["Agriculture", "Construction and Development", "Ethics and Prosecution",
 	"Finance", "Foreign Affairs", "Government Administration", "War", "the Environment",
-	"the National Assembly"]
+	"the National Assembly", "the Cabinet"]
 ## A topic written as an adjective in front of "ministry" / "committee" is an
 ## invented body; the canon form is "Ministry of X" / "Committee on X".
 const TOPICS := "finance|trade|defen[sc]e|health|education|transport|interior|justice|economy|fisher(?:y|ies)|welfare|labou?r|treasury|energy|industry|tourism|culture|customs|agriculture|foreign|war|environment|budget|ethics"

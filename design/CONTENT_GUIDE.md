@@ -103,7 +103,7 @@ A stage is one room. **Mode**: `Combat` (card battle), `Non-combat` (Office Hour
 | **Question Pool** | `press_conference`, `town_hall`, `media_ambush`, `lobbyist_meeting`, `policy_study`, or blank. **Blank means no pool**: only Stage Questions are asked (the old built-in defaults were removed on 2026-10-27, so a copy of a pooled room such as ST05 must set the cell, e.g. `town_hall`). |
 | **Own Party Only** | Yes: seats only the player's own party (the caucus family). |
 | **Reveal In Briefing / Loss Ends Level** | `No` hides a surprise room; Loss Ends Level blank = Yes (press conference and ambush are No). |
-| **Show Transition / Transition Speaker Count** | A beat before the room when it is not a level's first slot. Yes on 219 stages today; blank is No. Media Ambush rooms show none. |
+| **Show Transition / Transition Speaker Count** | A beat before the room when it is not a level's first slot. Yes on 220 stages today; blank is No. The Media Ambush room (ST19) shows one (Cameron, 2026-12-07); the five bill-specific ambush rooms (ST30, ST188, ST194, ST203, ST234) show none. |
 | **Time Units** | **Hours** the room takes on the calendar (2 for most single rooms, 4 for committees, caucus, steering and floor debate, 3 for a TV debate, 1 for a floor vote or ambush). |
 | **Win Δ District / National Awareness** | Awareness gained on a win; draft values by room type. |
 | **Background ID** | Picture to borrow (4.3). |

@@ -12994,14 +12994,14 @@
   {
     "key": "blunder.body",
     "where": "P21 economy: blunder.body",
-    "english": "Too many slips have piled up, and the papers noticed. District and National awareness fall by {amount}.",
+    "english": "The slips have piled up, and a reporter has started a file on you. District and National awareness fall by {amount}.",
     "placeholders": "amount",
     "notes": "P21 phase B (2026-11-26); a draft for Cameron to edit."
   },
   {
     "key": "blunder.floor",
     "where": "P21 economy: blunder.floor",
-    "english": "Your name was already quiet. Nothing more is lost.",
+    "english": "Few people know your name yet. The reporter's file stays thin.",
     "placeholders": null,
     "notes": "P21 phase B (2026-11-26); a draft for Cameron to edit."
   },
@@ -13477,28 +13477,28 @@
   {
     "key": "accusation.cleared",
     "where": "Rumor! and Scandal!: Result.",
-    "english": "The story runs once and goes no further.",
+    "english": "Your answer runs beside the story. By the next edition, neither is mentioned.",
     "placeholders": null,
     "notes": "P21 phase D (2026-11-29); a draft for Cameron to edit."
   },
   {
     "key": "accusation.half",
     "where": "Rumor! and Scandal!: Result.",
-    "english": "The story runs, but it loses its edge.",
+    "english": "The story runs, with your answer in the last paragraph.",
     "placeholders": null,
     "notes": "P21 phase D (2026-11-29); a draft for Cameron to edit."
   },
   {
     "key": "accusation.stood",
     "where": "Rumor! and Scandal!: Result.",
-    "english": "The story runs, and people repeat it.",
+    "english": "The story runs, and by evening it is being repeated in the ward office break room.",
     "placeholders": null,
     "notes": "P21 phase D (2026-11-29); a draft for Cameron to edit."
   },
   {
     "key": "accusation.favor_used",
     "where": "Rumor! and Scandal!: Result of a favor.",
-    "english": "{colleague} puts in a word for you.",
+    "english": "{colleague} tells a reporter, on the record, that you are straight.",
     "placeholders": "colleague",
     "notes": "P21 phase D (2026-11-29); a draft for Cameron to edit."
   },
@@ -13547,14 +13547,14 @@
   {
     "key": "rumor.grew",
     "where": "Rumor! and Scandal!: Top of the Scandal! that a Rumor! became.",
-    "english": "The rumor has grown.",
+    "english": "The rumor has found a second source.",
     "placeholders": null,
     "notes": "P21 phase D (2026-11-29); a draft for Cameron to edit."
   },
   {
     "key": "colleague.accused",
     "where": "Rumor! and Scandal!: Top of a colleague's accusation card.",
-    "english": "{colleague} is in the papers.",
+    "english": "{colleague}'s name is in the morning papers.",
     "placeholders": "colleague",
     "notes": "P21 phase D (2026-11-29); a draft for Cameron to edit."
   },
@@ -13575,14 +13575,14 @@
   {
     "key": "accusation.lent",
     "where": "Rumor! and Scandal!: Result of lending.",
-    "english": "You stand beside {colleague} in public. {colleague} will remember it.",
+    "english": "You stand beside {colleague} at the press desk. {colleague} will remember it.",
     "placeholders": "colleague",
     "notes": "P21 phase D (2026-11-29); a draft for Cameron to edit."
   },
   {
     "key": "accusation.stayed_out",
     "where": "Rumor! and Scandal!: Result of staying out.",
-    "english": "You say nothing, and the story runs.",
+    "english": "You let the phone ring. The story runs without you.",
     "placeholders": null,
     "notes": "P21 phase D (2026-11-29); a draft for Cameron to edit."
   },

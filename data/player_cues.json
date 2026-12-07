@@ -87586,5 +87586,653 @@
     "component_ids": null,
     "reply_kinds": null,
     "theme_ids": null
+  },
+  {
+    "cue_id": "PL4219",
+    "suit": "Earnest",
+    "verb": null,
+    "stage_ids": null,
+    "cue_1": "Young islanders leave on the ferry for work. I want them taking the ferry home instead.",
+    "cue_2": "I support the venture, and I want the fishing grounds monitored from the first day of digging.",
+    "cue_3": "The islands asked for investment for years. This is the first serious offer on the table.",
+    "cue_4": "The sacred sites must be mapped and left alone. I will vote for that too.",
+    "cue_5": "Jobs on the islands, with the fishery watched closely. That is what I am voting for.",
+    "bill_ids": [
+      "BI42"
+    ],
+    "stance": "Support",
+    "component_ids": null,
+    "reply_kinds": null,
+    "theme_ids": null
+  },
+  {
+    "cue_id": "PL4220",
+    "suit": "Emotional",
+    "verb": null,
+    "stage_ids": null,
+    "cue_1": "The islands are emptying out! I will not watch the last school close!",
+    "cue_2": "Ask an island parent why the children leave! Then tell me jobs do not matter!",
+    "cue_3": "Give the islanders work at home, not a ferry ticket south!",
+    "cue_4": "I am tired of the islands being a speech and not a plan!",
+    "cue_5": "This is the first real chance the islands have had in years! Take it!",
+    "bill_ids": [
+      "BI42"
+    ],
+    "stance": "Support",
+    "component_ids": null,
+    "reply_kinds": null,
+    "theme_ids": null
+  },
+  {
+    "cue_id": "PL4221",
+    "suit": "Appeal",
+    "verb": null,
+    "stage_ids": null,
+    "cue_1": "Friends, the islanders and the fishers both want the islands alive. This venture is one way to do it.",
+    "cue_2": "Friends, let us write the protections for the sacred sites together, and pass this.",
+    "cue_3": "Friends, a partner willing to invest in Chishima is rare. Let us not send it away.",
+    "cue_4": "Friends, jobs and fishing grounds can share an island if we watch both.",
+    "cue_5": "Friends, the island co-ops deserve a seat on the venture's board. I will propose it.",
+    "bill_ids": [
+      "BI42"
+    ],
+    "stance": "Support",
+    "component_ids": null,
+    "reply_kinds": null,
+    "theme_ids": null
+  },
+  {
+    "cue_id": "PL4222",
+    "suit": "Data Driven",
+    "verb": null,
+    "stage_ids": null,
+    "cue_1": "How many working-age islanders have left in the last decade? The census answers that. Jobs answer it too.",
+    "cue_2": "Ask the partner for its record at other sites. I have, and I will share it.",
+    "cue_3": "Put water sampling near the fishing grounds in the agreement, and let the numbers speak.",
+    "cue_4": "Compare the island payroll today with the venture's hiring estimate. That is the whole case.",
+    "cue_5": "Fishing revenue and mining revenue can both be measured. I want both published every year.",
+    "bill_ids": [
+      "BI42"
+    ],
+    "stance": "Support",
+    "component_ids": null,
+    "reply_kinds": null,
+    "theme_ids": null
+  },
+  {
+    "cue_id": "PL4223",
+    "suit": "Divisive",
+    "verb": null,
+    "stage_ids": null,
+    "cue_1": "There are those who want the islands poor and pretty, and those who want them to live.",
+    "cue_2": "The critics have homes on the mainland. The islanders do not.",
+    "cue_3": "One side offers the islands sympathy. This side offers paychecks.",
+    "cue_4": "You can stand with the islanders or with the people who visit them in summer.",
+    "cue_5": "The fishing lobby wants the islands to itself. I want them shared with the people who live there.",
+    "bill_ids": [
+      "BI42"
+    ],
+    "stance": "Support",
+    "component_ids": null,
+    "reply_kinds": null,
+    "theme_ids": null
+  },
+  {
+    "cue_id": "PL4224",
+    "suit": "Duplicitous",
+    "verb": null,
+    "stage_ids": null,
+    "cue_1": "I am sure the critics have their own plan for island jobs. Somewhere...",
+    "cue_2": "How curious that those so worried about the islands visit them so rarely...",
+    "cue_3": "The fishing grounds will be watched. Very closely, I promise...",
+    "cue_4": "Some of the loudest objections come from people with rival investors in mind...",
+    "cue_5": "I would not say the opponents are protecting a competitor. I would not say it at all...",
+    "bill_ids": [
+      "BI42"
+    ],
+    "stance": "Support",
+    "component_ids": null,
+    "reply_kinds": null,
+    "theme_ids": null
+  },
+  {
+    "cue_id": "PL4225",
+    "suit": "Earnest",
+    "verb": null,
+    "stage_ids": null,
+    "cue_1": "The fishing grounds feed the islands now. I will not trade them for a mine that may not last.",
+    "cue_2": "I have seen the survey map. The digging sits too close to the sacred sites.",
+    "cue_3": "Fishing only, no mining. I can vote for that version tomorrow.",
+    "cue_4": "The islanders need work, and I will not pretend otherwise. This is the wrong work.",
+    "cue_5": "Once a fishing ground is damaged, no agreement brings it back. That is my reason.",
+    "bill_ids": [
+      "BI42"
+    ],
+    "stance": "Oppose",
+    "component_ids": null,
+    "reply_kinds": null,
+    "theme_ids": null
+  },
+  {
+    "cue_id": "PL4226",
+    "suit": "Emotional",
+    "verb": null,
+    "stage_ids": null,
+    "cue_1": "These are sacred places! They are not a line in a mining contract!",
+    "cue_2": "Tell the fishers their nets come second to a mine shaft!",
+    "cue_3": "The islands are not for sale, at any price!",
+    "cue_4": "I will not hand the sea that fed our families to a quarry!",
+    "cue_5": "Ask the elders what those sites mean before you dig beside them!",
+    "bill_ids": [
+      "BI42"
+    ],
+    "stance": "Oppose",
+    "component_ids": null,
+    "reply_kinds": null,
+    "theme_ids": null
+  },
+  {
+    "cue_id": "PL4227",
+    "suit": "Appeal",
+    "verb": null,
+    "stage_ids": null,
+    "cue_1": "Friends, the islands need jobs that do not cost them the sea. Let us find those.",
+    "cue_2": "Friends, a fishing venture without mining could pass this room with ease.",
+    "cue_3": "Friends, let us ask the island elders before we sign anything on their behalf.",
+    "cue_4": "Friends, the fishers and the islanders are the same families. Listen to them.",
+    "cue_5": "Friends, there is a better agreement here, and we can write it together.",
+    "bill_ids": [
+      "BI42"
+    ],
+    "stance": "Oppose",
+    "component_ids": null,
+    "reply_kinds": null,
+    "theme_ids": null
+  },
+  {
+    "cue_id": "PL4228",
+    "suit": "Data Driven",
+    "verb": null,
+    "stage_ids": null,
+    "cue_1": "What happens to the catch near the dig sites? Show me a single study.",
+    "cue_2": "How long would the mine operate, and what is left when it closes? Those numbers decide my vote.",
+    "cue_3": "How many island jobs, for how many years? The agreement does not say.",
+    "cue_4": "Who pays for the cleanup if the partner leaves early? Point me to the clause.",
+    "cue_5": "Fishing revenue on the islands is measured every year. Mining revenue is a promise.",
+    "bill_ids": [
+      "BI42"
+    ],
+    "stance": "Oppose",
+    "component_ids": null,
+    "reply_kinds": null,
+    "theme_ids": null
+  },
+  {
+    "cue_id": "PL4229",
+    "suit": "Divisive",
+    "verb": null,
+    "stage_ids": null,
+    "cue_1": "There are islanders, and there are investors. This agreement was written by the second.",
+    "cue_2": "One side speaks for the fishers. The other speaks for the shareholders.",
+    "cue_3": "You can stand with the people who fish these waters or with the people who will dig them.",
+    "cue_4": "The supporters see ore. The islanders see home.",
+    "cue_5": "Every mining town ends up with two camps: those who left rich and those who stayed.",
+    "bill_ids": [
+      "BI42"
+    ],
+    "stance": "Oppose",
+    "component_ids": null,
+    "reply_kinds": null,
+    "theme_ids": null
+  },
+  {
+    "cue_id": "PL4230",
+    "suit": "Duplicitous",
+    "verb": null,
+    "stage_ids": null,
+    "cue_1": "I am sure the partner has the islands' best interests at heart. Entirely sure...",
+    "cue_2": "A joint venture. Joint, as in the profits go one way and the damage the other...",
+    "cue_3": "Of course, I could be persuaded. A fishing-only version would persuade me easily...",
+    "cue_4": "Some supporters seem to know the partner rather well. Purely professionally, I assume...",
+    "cue_5": "The sacred sites will be respected, they say. Right after the survey...",
+    "bill_ids": [
+      "BI42"
+    ],
+    "stance": "Oppose",
+    "component_ids": null,
+    "reply_kinds": null,
+    "theme_ids": null
+  },
+  {
+    "cue_id": "PL4231",
+    "suit": "Earnest",
+    "verb": null,
+    "stage_ids": null,
+    "cue_1": "I want a commuter walking home from the station at night to feel safe. That is my reason.",
+    "cue_2": "The cameras go in stations and main streets, not homes. I support that line.",
+    "cue_3": "When a child goes missing at a station, every minute counts. Cameras save minutes.",
+    "cue_4": "I support the cameras, and I want every police search of the footage logged.",
+    "cue_5": "Crimes in busy places are hard to solve. This makes them easier, and I will say so.",
+    "bill_ids": [
+      "BI48"
+    ],
+    "stance": "Support",
+    "component_ids": null,
+    "reply_kinds": null,
+    "theme_ids": null
+  },
+  {
+    "cue_id": "PL4232",
+    "suit": "Emotional",
+    "verb": null,
+    "stage_ids": null,
+    "cue_1": "A pickpocket works the crowd at Sapporo Station! I want the thief found!",
+    "cue_2": "Families deserve to feel safe on the platform at midnight!",
+    "cue_3": "I will not apologize for wanting the police to catch people who hurt others!",
+    "cue_4": "Ask a crime victim whether they would rather have footage or nothing!",
+    "cue_5": "Safety is not a luxury for people who ride the late trains!",
+    "bill_ids": [
+      "BI48"
+    ],
+    "stance": "Support",
+    "component_ids": null,
+    "reply_kinds": null,
+    "theme_ids": null
+  },
+  {
+    "cue_id": "PL4233",
+    "suit": "Appeal",
+    "verb": null,
+    "stage_ids": null,
+    "cue_1": "Friends, let us agree on who sees the footage, and then put the cameras up.",
+    "cue_2": "Friends, commuters asked for safer stations. This answers them.",
+    "cue_3": "Friends, privacy and safety can share a platform if we write the rules well.",
+    "cue_4": "Friends, an audit log on every search would reassure everyone in this room.",
+    "cue_5": "Friends, the station staff see trouble every night. Let us give them help.",
+    "bill_ids": [
+      "BI48"
+    ],
+    "stance": "Support",
+    "component_ids": null,
+    "reply_kinds": null,
+    "theme_ids": null
+  },
+  {
+    "cue_id": "PL4234",
+    "suit": "Data Driven",
+    "verb": null,
+    "stage_ids": null,
+    "cue_1": "How many crimes at transport hubs go unsolved each year? The police report has the figure.",
+    "cue_2": "Cities with station cameras report faster arrests. Ask for the comparison.",
+    "cue_3": "Footage should be kept for a set period, then erased. That period should be short and public.",
+    "cue_4": "Count the assaults reported at Sapporo Station last year, then argue against a camera.",
+    "cue_5": "Every search logged, every log audited. That is measurable, and I support it.",
+    "bill_ids": [
+      "BI48"
+    ],
+    "stance": "Support",
+    "component_ids": null,
+    "reply_kinds": null,
+    "theme_ids": null
+  },
+  {
+    "cue_id": "PL4235",
+    "suit": "Divisive",
+    "verb": null,
+    "stage_ids": null,
+    "cue_1": "There are those who ride the late trains and those who lecture about them from home.",
+    "cue_2": "The critics will be safe in their cars. Commuters will not.",
+    "cue_3": "One side worries about cameras. The other worries about getting home.",
+    "cue_4": "You can stand with the victims or with the people who drive everywhere.",
+    "cue_5": "Privacy campaigners and crime victims are rarely the same people. I know whose side I am on.",
+    "bill_ids": [
+      "BI48"
+    ],
+    "stance": "Support",
+    "component_ids": null,
+    "reply_kinds": null,
+    "theme_ids": null
+  },
+  {
+    "cue_id": "PL4236",
+    "suit": "Duplicitous",
+    "verb": null,
+    "stage_ids": null,
+    "cue_1": "Only someone with something to hide would mind a camera, surely... I jest, of course...",
+    "cue_2": "I am sure the critics walk through the stations at night all the time...",
+    "cue_3": "The footage will only be used properly. I have been assured, repeatedly...",
+    "cue_4": "Interesting how many objections come from people who prefer not to be seen...",
+    "cue_5": "No one is asking anyone to smile for the camera. Merely to walk past it...",
+    "bill_ids": [
+      "BI48"
+    ],
+    "stance": "Support",
+    "component_ids": null,
+    "reply_kinds": null,
+    "theme_ids": null
+  },
+  {
+    "cue_id": "PL4237",
+    "suit": "Earnest",
+    "verb": null,
+    "stage_ids": null,
+    "cue_1": "A camera that knows every face makes every commuter a suspect. I cannot support that.",
+    "cue_2": "Cameras without face matching I could vote for. This version goes too far.",
+    "cue_3": "Once police can search every face, the question is whose face they choose to search.",
+    "cue_4": "I want safe stations and private lives. This bill gives up the second for the first.",
+    "cue_5": "I would rather fund more officers on the platforms. People, not software.",
+    "bill_ids": [
+      "BI48"
+    ],
+    "stance": "Oppose",
+    "component_ids": null,
+    "reply_kinds": null,
+    "theme_ids": null
+  },
+  {
+    "cue_id": "PL4238",
+    "suit": "Emotional",
+    "verb": null,
+    "stage_ids": null,
+    "cue_1": "My face is not a police file!",
+    "cue_2": "I will not have my children tracked every time they take the train!",
+    "cue_3": "Protesters, union members, reporters, all logged at the station! Does that not frighten you!",
+    "cue_4": "Safety bought with everyone's privacy is a bad bargain!",
+    "cue_5": "Ask the people who were wrongly matched elsewhere how it felt!",
+    "bill_ids": [
+      "BI48"
+    ],
+    "stance": "Oppose",
+    "component_ids": null,
+    "reply_kinds": null,
+    "theme_ids": null
+  },
+  {
+    "cue_id": "PL4239",
+    "suit": "Appeal",
+    "verb": null,
+    "stage_ids": null,
+    "cue_1": "Friends, we can have safer stations without a camera that names every face.",
+    "cue_2": "Friends, let us fund more station staff and better lighting first, and see what that does.",
+    "cue_3": "Friends, take the face matching out and this bill could pass easily.",
+    "cue_4": "Friends, ask who else might want that footage someday. Then decide.",
+    "cue_5": "Friends, privacy is not a luxury. Let us protect it together.",
+    "bill_ids": [
+      "BI48"
+    ],
+    "stance": "Oppose",
+    "component_ids": null,
+    "reply_kinds": null,
+    "theme_ids": null
+  },
+  {
+    "cue_id": "PL4240",
+    "suit": "Data Driven",
+    "verb": null,
+    "stage_ids": null,
+    "cue_1": "How often does facial recognition get people wrong? Ask for the error rate before you vote.",
+    "cue_2": "Who stores the footage, for how long, and who audits it? The bill is vague on all three.",
+    "cue_3": "How many crimes would the cameras actually solve? Show me a projection, not a hope.",
+    "cue_4": "What does the system cost per station each year? Compare it with the cost of more officers.",
+    "cue_5": "How many requests for footage would come from outside the police? The bill sets no limit.",
+    "bill_ids": [
+      "BI48"
+    ],
+    "stance": "Oppose",
+    "component_ids": null,
+    "reply_kinds": null,
+    "theme_ids": null
+  },
+  {
+    "cue_id": "PL4241",
+    "suit": "Divisive",
+    "verb": null,
+    "stage_ids": null,
+    "cue_1": "There are those who want to watch and those who will be watched. Choose.",
+    "cue_2": "The supporters will not be the ones flagged by mistake.",
+    "cue_3": "One side trusts the police with every face. The other remembers why that is dangerous.",
+    "cue_4": "You can stand with the commuters or with the camera vendors.",
+    "cue_5": "This splits the country into the watched and the watchers.",
+    "bill_ids": [
+      "BI48"
+    ],
+    "stance": "Oppose",
+    "component_ids": null,
+    "reply_kinds": null,
+    "theme_ids": null
+  },
+  {
+    "cue_id": "PL4242",
+    "suit": "Duplicitous",
+    "verb": null,
+    "stage_ids": null,
+    "cue_1": "I am sure the cameras will only ever recognize criminals. Such clever cameras...",
+    "cue_2": "The vendor's lobbyists have been very attentive lately. Purely a coincidence...",
+    "cue_3": "Of course, the footage will be deleted. Eventually. Probably...",
+    "cue_4": "I would support it gladly, once someone explains who watches the watchers...",
+    "cue_5": "Some supporters seem very relaxed about being filmed. Perhaps they know where the cameras are...",
+    "bill_ids": [
+      "BI48"
+    ],
+    "stance": "Oppose",
+    "component_ids": null,
+    "reply_kinds": null,
+    "theme_ids": null
+  },
+  {
+    "cue_id": "PL4243",
+    "suit": "Earnest",
+    "verb": null,
+    "stage_ids": null,
+    "cue_1": "Members should not draw the lines of the districts they run in. That is my whole case.",
+    "cue_2": "I support a commission that draws districts and checks campaign money. Both need an outside hand.",
+    "cue_3": "I would vote for this even if it changed the shape of my own district.",
+    "cue_4": "The commission's members should be named in public and questioned. I will insist on that.",
+    "cue_5": "Fair districts are not a party issue. They are a voting issue.",
+    "bill_ids": [
+      "BI28"
+    ],
+    "stance": "Support",
+    "component_ids": null,
+    "reply_kinds": null,
+    "theme_ids": null
+  },
+  {
+    "cue_id": "PL4244",
+    "suit": "Emotional",
+    "verb": null,
+    "stage_ids": null,
+    "cue_1": "Districts shaped like a crab so one member can keep a seat! Enough!",
+    "cue_2": "Voters should choose their members, not the other way around!",
+    "cue_3": "I am tired of maps drawn over dinner!",
+    "cue_4": "Every voter deserves a district that makes sense on a map!",
+    "cue_5": "Take the pencil out of our hands! We cannot be trusted with it!",
+    "bill_ids": [
+      "BI28"
+    ],
+    "stance": "Support",
+    "component_ids": null,
+    "reply_kinds": null,
+    "theme_ids": null
+  },
+  {
+    "cue_id": "PL4245",
+    "suit": "Appeal",
+    "verb": null,
+    "stage_ids": null,
+    "cue_1": "Friends, none of us should be drawing our own district lines. Let us admit it.",
+    "cue_2": "Friends, a commission with public hearings would earn everyone's trust.",
+    "cue_3": "Friends, fair maps protect whichever party is out of power next.",
+    "cue_4": "Friends, let us hand the maps to people with no seat to keep.",
+    "cue_5": "Friends, the voters will thank us for giving this up.",
+    "bill_ids": [
+      "BI28"
+    ],
+    "stance": "Support",
+    "component_ids": null,
+    "reply_kinds": null,
+    "theme_ids": null
+  },
+  {
+    "cue_id": "PL4246",
+    "suit": "Data Driven",
+    "verb": null,
+    "stage_ids": null,
+    "cue_1": "Compare district sizes across the country. The gaps speak for themselves.",
+    "cue_2": "How many districts changed shape after the last map, and who gained? Count it.",
+    "cue_3": "Campaign finance complaints sit unresolved for months. A commission can clear them.",
+    "cue_4": "Put the vote share and the seat share side by side. Then defend the current maps.",
+    "cue_5": "Show me a district drawn by this Assembly that a stranger could explain. I will wait.",
+    "bill_ids": [
+      "BI28"
+    ],
+    "stance": "Support",
+    "component_ids": null,
+    "reply_kinds": null,
+    "theme_ids": null
+  },
+  {
+    "cue_id": "PL4247",
+    "suit": "Divisive",
+    "verb": null,
+    "stage_ids": null,
+    "cue_1": "There are members who like their maps, and voters who are stuck with them.",
+    "cue_2": "The opponents of this bill drew their own districts. Ask them why they object.",
+    "cue_3": "One side wants fair maps. The other wants safe seats.",
+    "cue_4": "You can stand with the voters or with the mapmakers.",
+    "cue_5": "Incumbents on one side, everyone else on the other. That is this vote.",
+    "bill_ids": [
+      "BI28"
+    ],
+    "stance": "Support",
+    "component_ids": null,
+    "reply_kinds": null,
+    "theme_ids": null
+  },
+  {
+    "cue_id": "PL4248",
+    "suit": "Duplicitous",
+    "verb": null,
+    "stage_ids": null,
+    "cue_1": "I am sure every member here drew their district purely for the scenery...",
+    "cue_2": "Curious how the strangest-shaped districts produce the loudest critics...",
+    "cue_3": "Nobody here would draw a line around a friend's neighborhood. Surely not...",
+    "cue_4": "The critics say they trust the voters. Just not with a fair map...",
+    "cue_5": "I could name the districts that worry about this bill. I will not, of course...",
+    "bill_ids": [
+      "BI28"
+    ],
+    "stance": "Support",
+    "component_ids": null,
+    "reply_kinds": null,
+    "theme_ids": null
+  },
+  {
+    "cue_id": "PL4249",
+    "suit": "Earnest",
+    "verb": null,
+    "stage_ids": null,
+    "cue_1": "Elected members answer to voters for the maps they draw. A commission answers to no one.",
+    "cue_2": "I support public hearings on the maps. I do not support handing them away.",
+    "cue_3": "Who appoints the commission? Until that is clear, I cannot vote yes.",
+    "cue_4": "Campaign finance enforcement, yes. Map drawing by appointees, no.",
+    "cue_5": "The voters can remove me. They cannot remove a commissioner.",
+    "bill_ids": [
+      "BI28"
+    ],
+    "stance": "Oppose",
+    "component_ids": null,
+    "reply_kinds": null,
+    "theme_ids": null
+  },
+  {
+    "cue_id": "PL4250",
+    "suit": "Emotional",
+    "verb": null,
+    "stage_ids": null,
+    "cue_1": "Do not take the elections away from the people who stand in them!",
+    "cue_2": "Who elected the commission? Nobody!",
+    "cue_3": "Every district has a story, and an outside panel will not know it!",
+    "cue_4": "I will not hand our towns to people who have not visited them!",
+    "cue_5": "The voters chose us to make these decisions! Let us make them!",
+    "bill_ids": [
+      "BI28"
+    ],
+    "stance": "Oppose",
+    "component_ids": null,
+    "reply_kinds": null,
+    "theme_ids": null
+  },
+  {
+    "cue_id": "PL4251",
+    "suit": "Appeal",
+    "verb": null,
+    "stage_ids": null,
+    "cue_1": "Friends, public hearings on the maps would fix most of this without a new body.",
+    "cue_2": "Friends, let us keep the maps answerable to the voters, through us.",
+    "cue_3": "Friends, a commission sounds neutral until you ask who picks it.",
+    "cue_4": "Friends, let us fix the worst districts together instead of giving the pencil away.",
+    "cue_5": "Friends, we can enforce campaign finance rules without redrawing every map.",
+    "bill_ids": [
+      "BI28"
+    ],
+    "stance": "Oppose",
+    "component_ids": null,
+    "reply_kinds": null,
+    "theme_ids": null
+  },
+  {
+    "cue_id": "PL4252",
+    "suit": "Data Driven",
+    "verb": null,
+    "stage_ids": null,
+    "cue_1": "How would the commission be appointed, and how removed? The bill leaves both vague.",
+    "cue_2": "Which countries use commissions, and did their maps actually get fairer? Show me the study.",
+    "cue_3": "How much would the commission cost a year? Compare it with public hearings.",
+    "cue_4": "Count the districts that are genuinely unfair. It is a few, not all.",
+    "cue_5": "What appeal would a town have against the commission's map? I see none in the text.",
+    "bill_ids": [
+      "BI28"
+    ],
+    "stance": "Oppose",
+    "component_ids": null,
+    "reply_kinds": null,
+    "theme_ids": null
+  },
+  {
+    "cue_id": "PL4253",
+    "suit": "Divisive",
+    "verb": null,
+    "stage_ids": null,
+    "cue_1": "There are those who answer to voters and those who would answer to no one.",
+    "cue_2": "The supporters want to hand power to people like themselves.",
+    "cue_3": "One side trusts elected members. The other trusts appointed experts.",
+    "cue_4": "You can stand with the voters' choices or with a panel's.",
+    "cue_5": "This is the capital deciding the towns' maps for them.",
+    "bill_ids": [
+      "BI28"
+    ],
+    "stance": "Oppose",
+    "component_ids": null,
+    "reply_kinds": null,
+    "theme_ids": null
+  },
+  {
+    "cue_id": "PL4254",
+    "suit": "Duplicitous",
+    "verb": null,
+    "stage_ids": null,
+    "cue_1": "An independent commission. Independent of the voters, at least...",
+    "cue_2": "I am sure the commissioners will have no party friends at all...",
+    "cue_3": "The supporters' own districts would come out of this rather well, I suspect...",
+    "cue_4": "Of course, I trust experts. I just like to know who chose them...",
+    "cue_5": "Fair maps, they say. Fair to whom is the interesting part...",
+    "bill_ids": [
+      "BI28"
+    ],
+    "stance": "Oppose",
+    "component_ids": null,
+    "reply_kinds": null,
+    "theme_ids": null
   }
 ]

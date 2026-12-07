@@ -222,7 +222,7 @@ func test_cameron_s_six_sample_lines_and_550_draft_lines_are_in_the_data_and_eve
 		if str(venue["venue_id"]) == "VN06":
 			station = venue
 	var tracks := DataDB.venue_lines.filter(func(row: Dictionary) -> bool: return str(row.get("pool", "")) == "overheard" and OverheardLines.fit(row, station, "tracks") == OverheardLines.SPECIFIC)
-	assert_eq(tracks.size(), 50, "the tracks have their own 50 lines")
+	assert_gte(tracks.size(), 50, "the tracks have their own lines (the 50 of Cameron's draft, and any added since)")
 
 
 # --- The pop-up ---------------------------------------------------------------------------------------------------------------------

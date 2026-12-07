@@ -2,7 +2,7 @@
   {
     "event_id": "EV01",
     "title": "Sapporo Grand Sumo Wants an Answer",
-    "flavor": "The sumo association's organizing committee sends a lobbyist to your office. The Sapporo Grand Sumo tournament, the lobbyist says, can return every year if legislators back it. Sumo is rooted deep in Japanese culture, and a yearly tournament keeps Yezo aligned with Japan, brings visitors into local shops while it is in town, and gives students an easy way into a sport.",
+    "flavor": "A lobbyist from the sumo association's organizing committee sets a printed schedule on your desk. The Sapporo Grand Sumo can come back every year, the lobbyist says, if legislators back it: visitors for the shops while it is in town, cheap seats for students, one more thread tying Yezo to Japan.",
     "trigger": "Random",
     "available": "Both",
     "hours": 1,
@@ -26,7 +26,7 @@
   {
     "event_id": "EV02",
     "title": "The Temple Bell Needs a Ringer",
-    "flavor": "The Buddhist Temples Association is ringing the great bell at {place:shrine_temple} and asks you to take a turn. A neighbor mentions, quietly, that the bell tower roof leaks.",
+    "flavor": "The Buddhist Temples Association is ringing the great bell at {place:shrine_temple} and hands you the rope for one strike. A neighbor mentions, quietly, that the bell tower roof leaks.",
     "trigger": "Random",
     "available": "Both",
     "hours": 1,
@@ -54,7 +54,7 @@
   {
     "event_id": "EV03",
     "title": "Local Newspaper Advertisement",
-    "flavor": "The regional paper offers a half page. The sales representative is very persuasive.",
+    "flavor": "The regional paper's sales representative brings a mock-up of the half page with your face already on it.",
     "trigger": "Buyable",
     "available": "Weekday",
     "hours": 2,
@@ -98,7 +98,7 @@
   {
     "event_id": "EV05",
     "title": "Community Grant",
-    "flavor": "The local associations all have a project. You can fund one.",
+    "flavor": "Three association chairs have left proposals on your desk, each with a photograph clipped to the front. You can fund one.",
     "trigger": "Buyable",
     "available": "Both",
     "hours": 2,
@@ -120,7 +120,7 @@
   {
     "event_id": "EV06",
     "title": "Weekend Rally",
-    "flavor": "The hall is booked and a few hundred chairs are set out. The question is how you want to be remembered.",
+    "flavor": "The hall is booked, a few hundred folding chairs are out, and the kōenkai has printed your name on the banner twice.",
     "trigger": "Buyable",
     "available": "Weekend",
     "hours": 4,
@@ -506,7 +506,7 @@
   {
     "event_id": "EV27",
     "title": "A Harbor Customs Officer Writes",
-    "flavor": "A letter in careful handwriting from {place:harbor}: the harbor is short of staff, the paperwork has doubled, and no one in the capital seems to know.",
+    "flavor": "A customs officer at {place:harbor} writes in careful handwriting: the trade wharf answers to Foreign Affairs, the fishing wharf to Agriculture, and the paperwork has doubled on both.",
     "trigger": "Random",
     "available": "Weekday",
     "hours": 1,
@@ -734,7 +734,7 @@
   {
     "event_id": "EV40",
     "title": "A Local Official Retires",
-    "flavor": "A town official you have worked with for years retires. The farewell is small, and held in a meeting room.",
+    "flavor": "The town official who walked your office through its first permits retires. The farewell is small, and held in a meeting room.",
     "trigger": "Random",
     "available": "Both",
     "hours": 1,
@@ -794,7 +794,11 @@
     "needs_dues_owed": null,
     "on_date": null,
     "speaker_title": null,
-    "seasons": null,
+    "seasons": [
+      "Spring",
+      "Summer",
+      "Autumn"
+    ],
     "location": "District",
     "needs_place": [
       "school"
@@ -1239,7 +1243,7 @@
   {
     "event_id": "EV61",
     "title": "A Consumer Group Brings a Complaint File",
-    "flavor": "The Consumer Advocacy Network arrives with a box of complaints about hidden fees and asks you to take it to the ministry.",
+    "flavor": "The Consumer Advocacy Network arrives with a box of complaints about hidden fees and asks you to take it to the Consumer Affairs Bureau.",
     "trigger": "Random",
     "available": "Weekday",
     "hours": 1,
@@ -1284,8 +1288,8 @@
   },
   {
     "event_id": "EV63",
-    "title": "The Ministry Replies About the Harbor",
-    "flavor": "The ministry has answered the letter you forwarded from {place:harbor}: the harbor office will be reviewed, at some point, by someone.",
+    "title": "Agriculture Replies About the Harbor",
+    "flavor": "The Ministry of Agriculture has answered your letter: the trade wharf at {place:harbor} is a matter for Foreign Affairs, which has not answered yet.",
     "trigger": "Followup",
     "available": "Both",
     "hours": 1,
@@ -1630,7 +1634,7 @@
   {
     "event_id": "EV78",
     "title": "The Veteran's Claim Comes Back",
-    "flavor": "The ministry has approved the Nemuro coast guard veteran's claim. The Veterans' Association invites you to a small celebration at its hall.",
+    "flavor": "The Veterans' Affairs Bureau at the Ministry of War has approved the Nemuro coast guard veteran's claim. The Veterans' Association invites you to a small celebration at its hall.",
     "trigger": "Followup",
     "available": "Both",
     "hours": 1,
@@ -1676,7 +1680,7 @@
   {
     "event_id": "EV80",
     "title": "The Phone Company Writes Back",
-    "flavor": "A carrier will survey the Yūbari valley road for a tower, if the town provides the land at no charge.",
+    "flavor": "A carrier will survey the Yūbari valley road for a tower, if the town provides the land at no charge. The Telecommunications Oversight Bureau wants the town's answer by the month's end.",
     "trigger": "Followup",
     "available": "Both",
     "hours": 1,
@@ -1698,7 +1702,7 @@
   {
     "event_id": "EV81",
     "title": "The Scam Calls Come Again",
-    "flavor": "Ayako Kudo calls from Obihiro: since your session, two of her clients hung up on scammers. A third was not there, and lost her savings.",
+    "flavor": "Ayako Kudo calls from Obihiro: since your session, two of her clients hung up on scammers. A third was not there, and lost their savings.",
     "trigger": "Followup",
     "available": "Both",
     "hours": 1,
@@ -1967,7 +1971,7 @@
   {
     "event_id": "EV92",
     "title": "The Data Center Wants the Old Mill",
-    "flavor": "A firm wants to turn a closed mill into a data center. The Innovation Society and the Chamber of Commerce back it. Some nearby residents fear losing the old building.",
+    "flavor": "A firm wants to put a data center in a closed mill. The Innovation Society and the Chamber of Commerce back it. Some nearby residents fear losing the old building.",
     "trigger": "Random",
     "available": "Weekday",
     "hours": 1,
@@ -2062,7 +2066,7 @@
   {
     "event_id": "EV96",
     "title": "A Member From Another Party Asks You to Co-Sign",
-    "flavor": "A member from across the aisle asks you to co-sign a small amendment to the order of debate. It changes little, they say, but a second party's name would help.",
+    "flavor": "A Butsutou member asks you to co-sign a small amendment to the order of debate. It changes little, the member says, but a second party's name would help.",
     "trigger": "Random",
     "available": "Weekday",
     "hours": 1,
@@ -2106,7 +2110,7 @@
   {
     "event_id": "EV98",
     "title": "A Lobbyist Leaves a Gift Basket",
-    "flavor": "A gift basket arrives at your office from a business group, with a card that hopes you are keeping well. The fruit is excellent. The card is very friendly.",
+    "flavor": "A gift basket arrives at your office from the Kita Corporate Group, with a card that hopes you are keeping well. The fruit is excellent. The card is very friendly.",
     "trigger": "Random",
     "available": "Weekday",
     "hours": 1,
@@ -2218,7 +2222,7 @@
   {
     "event_id": "EV103",
     "title": "A Rival's Aide Offers to Compare Notes",
-    "flavor": "An aide to a member of a rival party stops you after the hearing and offers to compare notes on who is saying what in the corridors. They would like the same from you.",
+    "flavor": "An aide to a Yezo Heritage Party member stops you after the hearing and offers to compare notes on who is saying what in the corridors. The aide would like the same from you.",
     "trigger": "Random",
     "available": "Weekday",
     "hours": 1,
@@ -2285,7 +2289,7 @@
   },
   {
     "event_id": "EV106",
-    "title": "A Fisherman Heading Home",
+    "title": "A Fisher Heading Home",
     "flavor": "A passenger in rubber boots sits down heavily beside you, smelling faintly of the harbor. The catch was poor this week, they say, and the ice plant wants more for the same ice.",
     "trigger": "Train",
     "available": "Both",
@@ -2396,7 +2400,7 @@
   {
     "event_id": "EV111",
     "title": "The Government Tables the CPTPP Motion",
-    "flavor": "The Prime Minister tables a motion to join the CPTPP, and the chamber stirs. Every party is already counting who will break ranks.",
+    "flavor": "Prime Minister Aki Rono tables the motion to join the CPTPP, and the chamber stirs. The hearings were held before your term; every party is already counting who will break ranks.",
     "trigger": "Dated",
     "available": "Weekday",
     "hours": 2,
@@ -2418,7 +2422,7 @@
   {
     "event_id": "EV112",
     "title": "The Home Front Wants Answers",
-    "flavor": "A rice farmer waits outside your District office with a folded newspaper. The farmer wants to know what the CPTPP means for the harvest.",
+    "flavor": "Masaru Takeda waits outside your District office in rubber boots, a sack of rice on one shoulder. The farmer wants to know what the CPTPP means for the harvest.",
     "trigger": "Followup",
     "available": "Both",
     "hours": 2,
@@ -2440,7 +2444,7 @@
   {
     "event_id": "EV113",
     "title": "The Business Lobby Comes Calling",
-    "flavor": "A company boss asks for twenty minutes before the sitting. The boss has a briefing on what the CPTPP will do for exporters.",
+    "flavor": "Aso Takeda, in a tan suit and sunglasses, asks for twenty minutes before the sitting. The company boss has a briefing on what the CPTPP will do for exporters.",
     "trigger": "Followup",
     "available": "Both",
     "hours": 2,
@@ -2572,7 +2576,7 @@
   {
     "event_id": "EV119",
     "title": "After the Vote, Back Home",
-    "flavor": "The vote is done and the district is talking. A salmon fisher stops you outside the harbor office to say what the town thinks.",
+    "flavor": "The vote is done and the district is talking. Shinobu Kikuchi stops you outside the harbor office, a salmon under one arm, to say what the town thinks.",
     "trigger": "Followup",
     "available": "Both",
     "hours": 2,
@@ -2616,7 +2620,7 @@
   {
     "event_id": "EV121",
     "title": "Boxes in the Doorway",
-    "flavor": "A person in a rain jacket is carrying boxes out of the storefront next door. Their candidate has quit the race, they say, and there is a van full of posters and nowhere to take them.",
+    "flavor": "A person in a cowboy hat and a brown leather jacket is carrying boxes out of the storefront next door. Their candidate has quit the race, they say, and there is a van full of posters and nowhere to take them.",
     "trigger": "Campaign",
     "available": "Both",
     "hours": 1,
@@ -2638,7 +2642,7 @@
   {
     "event_id": "EV122",
     "title": "The Farewell Party",
-    "flavor": "Dan is throwing a farewell party for the volunteers of an old campaign. Nobody from your party is coming, Dan says, and someone should say a few words.",
+    "flavor": "Dan is throwing a farewell party for the volunteers of an old campaign. Nobody from your political party is coming, Dan says, and a member of the Assembly should say a few words.",
     "trigger": "Followup",
     "available": "Both",
     "hours": 2,
@@ -2682,7 +2686,7 @@
   {
     "event_id": "EV124",
     "title": "A Small-Donor Dinner",
-    "flavor": "Umina Kota stops you on the Capitol steps with a leather folio under one arm. Umina raises money for candidates who are bad at asking for it, and is hosting a dinner in Susukino on Friday.",
+    "flavor": "Lumina Kota stops you on the Capitol steps, a phone still at one ear. Lumina raises money for candidates who are bad at asking for it, and is hosting a dinner in Susukino on Friday.",
     "trigger": "Campaign",
     "available": "Both",
     "hours": 1,
@@ -2703,8 +2707,8 @@
   },
   {
     "event_id": "EV125",
-    "title": "A Test From Umina",
-    "flavor": "Umina telephones with an offer: make three fundraising calls in the next two weeks, and Umina will decide whether you are worth the time.",
+    "title": "A Test From Lumina",
+    "flavor": "Lumina telephones with an offer: make three fundraising calls in the next two weeks, and Lumina will decide whether you are worth the time.",
     "trigger": "Followup",
     "available": "Both",
     "hours": 1,
@@ -2726,7 +2730,7 @@
   {
     "event_id": "EV126",
     "title": "Worth the Time",
-    "flavor": "Umina reads your call sheet line by line, circles two names and says you should call them again.",
+    "flavor": "Lumina reads your call sheet line by line, circles two names and says you should call them again.",
     "trigger": "Followup",
     "available": "Both",
     "hours": 1,
@@ -2748,7 +2752,7 @@
   {
     "event_id": "EV127",
     "title": "A Short Note",
-    "flavor": "A note arrives from Umina in neat handwriting. Three calls was not much to ask, it says.",
+    "flavor": "A note arrives from Lumina in neat handwriting. Three calls was not much to ask, it says.",
     "trigger": "Followup",
     "available": "Both",
     "hours": 0,
@@ -2792,7 +2796,7 @@
   {
     "event_id": "EV129",
     "title": "On the Air",
-    "flavor": "Yuina Chanami invites you on a program for half an hour. The phone lines will be open, Yuina warns.",
+    "flavor": "Shiri Mukashika invites you on a program for half an hour. The phone lines will be open, Shiri warns.",
     "trigger": "Followup",
     "available": "Both",
     "hours": 4,
@@ -2814,7 +2818,7 @@
   {
     "event_id": "EV130",
     "title": "Ride Along",
-    "flavor": "Yuina turns up at the Campaign Office with a thermos and a microphone. Yuina has heard the van, and can fix it.",
+    "flavor": "Shiri arrives at the Campaign Office with a thermos and a microphone. Shiri has heard the van, and can fix it.",
     "trigger": "Followup",
     "available": "Both",
     "hours": 1,
