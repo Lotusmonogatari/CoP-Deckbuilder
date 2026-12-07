@@ -3215,3 +3215,10 @@ The first quick gate after the import found five failures, all fixed: Claude's L
 |---|---|
 | Spelling | Cameron checked the source data: Tama Tsujikono and Yunan Tsujikono, with no ō and no "ou". My earlier note that the Opponents spelling was Tsujikonou was wrong, and so was the Tsujikonō entry above. OP82 and seven documents are back to Tsujikono. |
 | Test | `test_canon_names.gd` now fails the build on "Tsujikonō" or "Tsujikonou". |
+
+## The name plate rests on the cue card (2026-12-07, Cameron)
+
+| Change | Detail |
+|---|---|
+| Plate follows the card | On an overheard line the speaker's name plate was hung at a fixed height, so a card that grew (a Codex line, a tip, larger text) could cover it, and a short card left it floating. It now rests just above the card's top edge, on the right, and moves up when the card grows (`VenueSceneViews.follow_card`). |
+| Test | `test_area_characters.gd`: the plate is above the card and resting on it, with a short line and again with a taller card. |

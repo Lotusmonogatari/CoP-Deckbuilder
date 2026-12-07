@@ -57,6 +57,27 @@ static func build(background_id: String, speaker_id: String, facts: Dictionary =
 	return root
 
 
+## Ties the name plate to the line's card (Cameron, 2026-12-07): the plate rests just above the card's top edge, on the right, and moves up
+## when the card grows (a codex line, a tip, larger text) instead of being covered. `scene` is what `build` returned; `card` is the card
+## that sits over it. Nothing happens when the scene has no plate.
+static func follow_card(scene: Control, card: Control) -> void:
+	var plate := scene.get_node_or_null("NamePlate") as Control
+	if plate == null or card == null:
+		return
+	var place := func() -> void:
+		if not is_instance_valid(plate) or not is_instance_valid(card) or not is_instance_valid(scene) or not scene.is_inside_tree():
+			return
+		var card_top := card.get_global_rect().position.y - scene.get_global_rect().position.y
+		# The plate's own top edge, never above the top of the screen.
+		# A plate measured while its text had no width yet is far taller than it needs: let it shrink back to its own contents.
+		if plate.size.y > plate.get_combined_minimum_size().y + 0.5:
+			plate.size.y = 0.0
+		plate.position.y = maxf(0.0, card_top - plate.size.y - ScrollStyle.len_px(10.0))
+	card.item_rect_changed.connect(place)
+	plate.resized.connect(place)
+	place.call_deferred()
+
+
 ## The speaker's name and title on a plate in the style's own card colours, to the right of the figure. It hangs down from a fixed height
 ## so a taller card at the foot (larger text) never has to move it.
 static func _name_plate(facts: Dictionary) -> Control:
@@ -66,10 +87,10 @@ static func _name_plate(facts: Dictionary) -> Control:
 	plate.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	plate.anchor_left = 0.50
 	plate.anchor_right = 0.96
-	# Beside the figure's chest, well above where the card begins: with a codex line and a title the card grows upward and covered a plate
-	# hung at 0.55 (a tester's screenshot, 2026-12-07).
-	plate.anchor_top = 0.32
-	plate.anchor_bottom = 0.32
+	# Vertical place: set by `follow_card` so the plate always rests on the card's top edge (Cameron, 2026-12-07: it was hung at a fixed
+	# height and a taller card covered it). Its top edge is placed in pixels, so the anchors are left at the top and it keeps its own height.
+	plate.anchor_top = 0.0
+	plate.anchor_bottom = 0.0
 	plate.grow_vertical = Control.GROW_DIRECTION_END
 	var column := plate.get_node("Column") as VBoxContainer
 	var name_row := HBoxContainer.new()

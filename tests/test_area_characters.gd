@@ -189,6 +189,32 @@ func test_an_opponent_with_a_picture_stands_in_the_scene_with_a_name_plate() -> 
 	assert_null(panel.find_child("GossipOnly", true, false), "no gossip note")
 
 
+func test_the_name_plate_rests_on_the_card_and_rises_with_it() -> void:
+	# Cameron, 2026-12-07: the plate is tied to the cue card's top edge, so a card that grows (more lines) pushes it up instead of covering it.
+	var office := await _office_with_people()
+	var drawn := ""
+	for opponent: Dictionary in DataDB.opponents:
+		if not ArtLoader.character_path(str(opponent.get("opp_id", ""))).is_empty():
+			drawn = str(opponent["opp_id"])
+			break
+	var panel := office.get_node("VenueLinePanel") as Overlay
+	var rests := func() -> Dictionary:
+		var plate := panel.find_child("NamePlate", true, false) as Control
+		var card := (panel.get_node("CardHost") as Control).get_child(0) as Control
+		return {"plate_bottom": plate.get_global_rect().end.y, "card_top": card.get_global_rect().position.y}
+	office._venues._show_heard("VN01", _heard(drawn, "A short line."))
+	await get_tree().create_timer(0.6).timeout
+	var short: Dictionary = rests.call()
+	assert_lte(float(short["plate_bottom"]), float(short["card_top"]) + 1.0, "the plate sits above the card")
+	assert_lt(float(short["card_top"]) - float(short["plate_bottom"]), 60.0, "and rests on it, not floating")
+	office._venues._show_heard("VN01", _heard(drawn, "A short line."), false, "", ["One extra line of explanation that wraps onto more than one row for sure, since it is long enough.", "Another extra line.", "A third extra line."])
+	await get_tree().create_timer(0.6).timeout
+	var tall: Dictionary = rests.call()
+	assert_lt(float(tall["card_top"]), float(short["card_top"]), "the card grew upward")
+	assert_lte(float(tall["plate_bottom"]), float(tall["card_top"]) + 1.0, "the plate rose with it and is not covered")
+	assert_lt(float(tall["card_top"]) - float(tall["plate_bottom"]), 60.0, "still resting on it")
+
+
 func test_every_area_character_has_a_picture_and_every_picture_has_a_row() -> void:
 	var ids := {}
 	for row: Dictionary in DataDB.area_characters:
