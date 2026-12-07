@@ -6414,14 +6414,14 @@
   {
     "key": "floor_vote.research_cost",
     "where": "Floor Vote",
-    "english": "Costs {hours} hours and {xp} PC. Clears {points}% of the house from the unknown vote.",
+    "english": "Costs {hours} hours and {xp} PC. Adds {points} to your read of the vote.",
     "placeholders": "hours, xp, points",
     "notes": "2026-11-08 research assistant draft. Claude's draft for Cameron."
   },
   {
     "key": "floor_vote.research_done",
     "where": "Floor Vote",
-    "english": "Your research assistant has briefed you. The unknown vote is smaller.",
+    "english": "The research is done, and the vote is clearer.",
     "placeholders": null,
     "notes": "2026-11-08 research assistant draft. Claude's draft for Cameron."
   },
@@ -6442,7 +6442,7 @@
   {
     "key": "floor_vote.research_nothing_left",
     "where": "Floor Vote",
-    "english": "There is no unknown vote left to clear.",
+    "english": "Research cannot make your read of the vote any better.",
     "placeholders": null,
     "notes": "2026-11-08 research assistant draft. Claude's draft for Cameron."
   },
@@ -13795,5 +13795,103 @@
     "english": "Back to the Reference desk",
     "placeholders": null,
     "notes": "2026-12-07 Cameron: no separate Codex button; Browse the Shelves opens it"
+  },
+  {
+    "key": "floor_vote.read_line",
+    "where": "Floor Vote: your read of the vote",
+    "english": "Your read of the vote: {word}.",
+    "placeholders": "word",
+    "notes": "2026-12-07 vote reading, Cameron's plan. Claude's draft for Cameron."
+  },
+  {
+    "key": "floor_vote.read_weak",
+    "where": "Floor Vote: the word for a weak read",
+    "english": "Weak",
+    "placeholders": null,
+    "notes": "2026-12-07 vote reading, Cameron's plan. Claude's draft for Cameron."
+  },
+  {
+    "key": "floor_vote.read_fair",
+    "where": "Floor Vote: the word for a fair read",
+    "english": "Fair",
+    "placeholders": null,
+    "notes": "2026-12-07 vote reading, Cameron's plan. Claude's draft for Cameron."
+  },
+  {
+    "key": "floor_vote.read_good",
+    "where": "Floor Vote: the word for a good read",
+    "english": "Good",
+    "placeholders": null,
+    "notes": "2026-12-07 vote reading, Cameron's plan. Claude's draft for Cameron."
+  },
+  {
+    "key": "floor_vote.read_confirmed",
+    "where": "Floor Vote: the word for a confirmed vote",
+    "english": "Confirmed",
+    "placeholders": null,
+    "notes": "2026-12-07 vote reading, Cameron's plan. Claude's draft for Cameron."
+  },
+  {
+    "key": "floor_vote.projection_close",
+    "where": "Floor Vote: the word beside a projection too close to call",
+    "english": "Too close to call",
+    "placeholders": null,
+    "notes": "2026-12-07 vote reading, Cameron's plan. Claude's draft for Cameron."
+  },
+  {
+    "key": "floor_vote.projection_settled_passes",
+    "where": "Floor Vote: a confirmed projection that passes",
+    "english": "Settled: Passes",
+    "placeholders": null,
+    "notes": "2026-12-07 vote reading, Cameron's plan. Claude's draft for Cameron."
+  },
+  {
+    "key": "floor_vote.projection_settled_fails",
+    "where": "Floor Vote: a confirmed projection that fails",
+    "english": "Settled: Fails",
+    "placeholders": null,
+    "notes": "2026-12-07 vote reading, Cameron's plan. Claude's draft for Cameron."
+  },
+  {
+    "key": "floor_vote.projection_marker",
+    "where": "Floor Vote: what the white line on a projection bar marks",
+    "english": "The white line marks the {needed} Aye votes needed.",
+    "placeholders": "needed",
+    "notes": "2026-12-07 vote reading, Cameron's plan. Claude's draft for Cameron."
+  },
+  {
+    "key": "floor_vote.projection_black",
+    "where": "Floor Vote: what the black part of a projection bar means",
+    "english": "Black shows the seats still in doubt.",
+    "placeholders": null,
+    "notes": "2026-12-07 vote reading, Cameron's plan. Claude's draft for Cameron."
+  },
+  {
+    "key": "floor_vote.projection_whipped",
+    "where": "Floor Vote: what the lighter block on a projection bar means",
+    "english": "The lighter block is the votes you have whipped. They are certain.",
+    "placeholders": null,
+    "notes": "2026-12-07 vote reading, Cameron's plan. Claude's draft for Cameron."
+  },
+  {
+    "key": "dossier.vote_heading",
+    "where": "Level Intro (Read the bill page): heading over the vote projection",
+    "english": "Where the vote stands",
+    "placeholders": null,
+    "notes": "2026-12-07 vote reading, Cameron's plan. Claude's draft for Cameron."
+  },
+  {
+    "key": "dossier.vote_house",
+    "where": "Level Intro (Read the bill page): caption of the projection bar",
+    "english": "The house as it stands today, before anyone is persuaded.",
+    "placeholders": null,
+    "notes": "2026-12-07 vote reading, Cameron's plan. Claude's draft for Cameron."
+  },
+  {
+    "key": "dossier.vote_note",
+    "where": "Level Intro (Read the bill page): why the projection is wide",
+    "english": "Right now the vote is hard to read. Win the Committee, Caucus and Floor Debate rooms, and commission research, to see it more clearly.",
+    "placeholders": null,
+    "notes": "2026-12-07 vote reading, Cameron's plan. Claude's draft for Cameron."
   }
 ]

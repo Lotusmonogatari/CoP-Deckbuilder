@@ -38,11 +38,7 @@ var _influence_panel: Overlay = null
 var _whip_panel: Overlay = null
 var _whip_details: Array = []
 
-## Projection bar colours; Unknown is black, beside the Abstain part.
-const PROJECTION_AYE := Color(0.30, 0.62, 0.40)
-const PROJECTION_NAY := Color(0.75, 0.28, 0.28)
-const PROJECTION_ABSTAIN := Color(0.55, 0.55, 0.60)
-const PROJECTION_UNKNOWN := Color(0.0, 0.0, 0.0)
+## (The projection bars' colours and words are VoteProjectionBars, shared with the Read the Bill page.)
 @onready var _vote_yes: Button = %VoteYes
 @onready var _vote_no: Button = %VoteNo
 @onready var _vote_abstain: Button = %VoteAbstain
@@ -309,22 +305,31 @@ func _show_influence_and_preview() -> void:
 	for button: Node in actions.get_children():
 		_dress_action(button as Button, look)
 
-	# --- Vote Projections: one bar per choice with a label above it. Part of the house is shown as Unknown (black) so the
-	# exact tally waits for the final outcome screen (draft 2026-11-08).
+	# --- Vote Projections: one bar per choice. Each is a best guess with a black band of seats still in doubt around it (VoteRead,
+	# 2026-12-07): the band narrows with the player's read of the vote (rooms won, the research) and closes only when the vote is
+	# confirmed. Whipped votes are certain, so they are a lighter block outside the band. A white line marks the Aye votes needed.
 	var preview := _section(column, look, Text.say("floor_vote.preview_heading"))
 	preview.name = "VotePreview"
 	var labels := _vote_words.duplicate()
-	if GameState.vote_unknown_percent <= 0:
-		GameState.lock_vote_unknown_percent()
-	var unknown_percent := float(GameState.vote_unknown_percent)
+	var read_points := GameState.vote_read_points()
+	var confirmed := GameState.vote_confirmed(_whips)
+	var half := VoteRead.half_width(read_points, confirmed, VoteRead.config())
+	var read_label := Label.new()
+	read_label.name = "ReadLine"
+	read_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	read_label.text = VoteProjectionBars.read_line(read_points, confirmed)
+	preview.add_child(read_label)
 	engine.set_whips(_whips)
 	for choice: String in labels:
 		var trial := engine.preview(choice)
 		if trial.is_empty():
 			continue
-		var passed := bool(trial.get("passed", false))
-		# The choice at the left; the likely outcome at the right, green when the bill passes and red when it fails
-		# (Cameron, 2026-11-20). The words say it too, so colour is never the only signal.
+		var needed := int(trial.get("yes_needed", 0))
+		var shown := VoteRead.display(trial.get("totals", {}), choice, int(trial.get("whips_applied", 0)), half,
+			GameState.vote_read_draw())
+		var kind := VoteProjectionBars.verdict_kind(shown, half, needed)
+		# The choice at the left; the best guess at the right, green when the bill looks to pass and red when it looks to fail
+		# (Cameron, 2026-11-20), neither when it is too close to call. The words say it too, so colour is never the only signal.
 		var head := HBoxContainer.new()
 		head.name = "ProjectionHead"
 		var caption := Label.new()
@@ -337,23 +342,22 @@ func _show_influence_and_preview() -> void:
 		head.add_child(caption)
 		var outcome := Label.new()
 		outcome.name = "ProjectionOutcome"
-		outcome.text = Text.say("floor_vote.projection_result", {"result": Text.say(
-			"floor_vote.projection_passes" if passed else "floor_vote.projection_fails")})
+		outcome.text = VoteProjectionBars.verdict_text(shown, half, needed)
 		outcome.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 		outcome.set_meta(UiKit.ONE_LINE_META, true)
-		outcome.add_theme_color_override("font_color", look["up"] if passed else look["down"])
+		if kind != VoteRead.CLOSE:
+			outcome.add_theme_color_override("font_color", look["up"] if kind == VoteRead.PASSES else look["down"])
 		head.add_child(outcome)
 		preview.add_child(head)
-		var shown := VoteProjection.split(trial.get("totals", {}), unknown_percent)
-		var bar := PartyVoteBar.new()
-		bar.name = "ProjectionBar"
-		bar.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		var parts: Array[Dictionary] = []
-		for bucket: Array in [["Yes", PROJECTION_AYE], ["No", PROJECTION_NAY],
-				["Abstain", PROJECTION_ABSTAIN], ["Unknown", PROJECTION_UNKNOWN]]:
-			parts.append({"color": bucket[1], "votes": int(shown[bucket[0]]), "label": ""})
-		bar.show_segments(parts)
-		preview.add_child(bar)
+		preview.add_child(VoteProjectionBars.bar(shown, needed))
+	# What the bars mean, once, under them.
+	var key := UiKit.line(Text.say("floor_vote.projection_marker", {"needed": engine.yes_needed_now()}), "SmallLabel")
+	key.name = "ProjectionKey"
+	preview.add_child(key)
+	if half > 0:
+		preview.add_child(UiKit.line(Text.say("floor_vote.projection_black"), "SmallLabel"))
+	if _whips > 0:
+		preview.add_child(UiKit.line(Text.say("floor_vote.projection_whipped"), "SmallLabel"))
 
 	# --- what each vote does to the bill's supporters and opponents, when you lean
 	if not GameState.stance_lean().is_empty():
@@ -402,13 +406,6 @@ func _dress_action(button: Button, look: Dictionary) -> void:
 func _add_research_block(block: VBoxContainer, actions: Container) -> void:
 	if _voted:
 		return
-	if GameState.research_passive_points() > 0:
-		var passive := Label.new()
-		passive.name = "ResearchPassive"
-		passive.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-		passive.theme_type_variation = &"SmallLabel"
-		passive.text = Text.say("floor_vote.research_passive")
-		block.add_child(passive)
 	var refusal := GameState.research_briefing_refusal()
 	if refusal.is_empty():
 		var cost := Label.new()

@@ -38,6 +38,12 @@ var vote_unknown_percent := 0
 ## per vote); reset whenever the share is drawn.
 var vote_briefed := false
 
+## How well the player can read the Floor Vote of the level they are in (VoteRead, 2026-12-07): { "stages": { stage id: Read points earned by
+## winning it }, "research": Read points from the Vote Intention Research (0 = not commissioned), "draw": the hidden -100 to 100 draw that decides
+## how far off the best guess is }. Starts fresh with each level; "draw" is made the first time it is asked for and then saved, so it cannot be
+## rerolled by reopening the screen or loading the game.
+var vote_read: Dictionary = {}
+
 ## A save point inside a stage with several opponents, taken when one is
 ## defeated: { "key": which stage, "item_bonuses": what the stage began with,
 ## "engine": BattleEngine.checkpoint() }. {} otherwise. Saved; cleared when
@@ -720,7 +726,7 @@ const _SAVED_FIELDS := [
 	"owned_cosmetic_packages", "active_cosmetics",
 	"inventory", "item_uses", "shop_bought_this_level", "card_draw",
 	"pending_stage_bonuses", "pending_level_bonuses", "level_bonuses",
-	"booster_standing", "segment_favorability", "party_standing", "staff_hired", "staff_extra", "staff_slot_buys", "staff_fired", "staff_loyalty", "staff_invested", "staff_weeks", "staff_quit", "staff_raise_pay", "staff_thanked", "staff_week_tasks", "staff_last_week", "staff_day_key", "staff_day_blocks_total", "staff_day_pool", "staff_day_plan", "staff_day_confirmed", "staff_day_delegated", "staff_full_days", "staff_report_pending", "staff_day_items", "staff_pool_mods", "staff_office_items", "staff_day_reasons", "staff_day_max", "staff_day_adds", "staff_day_shuffles", "staff_taste_known", "vote_unknown_percent", "vote_briefed",
+	"booster_standing", "segment_favorability", "party_standing", "staff_hired", "staff_extra", "staff_slot_buys", "staff_fired", "staff_loyalty", "staff_invested", "staff_weeks", "staff_quit", "staff_raise_pay", "staff_thanked", "staff_week_tasks", "staff_last_week", "staff_day_key", "staff_day_blocks_total", "staff_day_pool", "staff_day_plan", "staff_day_confirmed", "staff_day_delegated", "staff_full_days", "staff_report_pending", "staff_day_items", "staff_pool_mods", "staff_office_items", "staff_day_reasons", "staff_day_max", "staff_day_adds", "staff_day_shuffles", "staff_taste_known", "vote_unknown_percent", "vote_briefed", "vote_read",
 	"levels_unlocked", "levels_completed_count", "level_last_completed_at", "levels_cleared", "level_cleared_units", "timed_bonuses", "modifier_expires", "last_decay_at", "booster_moved_in_period",
 	"staff_recruitment_tier", "funds_cap_bonus", "deck_size_bonus", "deck_expansions",
 	"town_hall_active", "steering_committee_active", "funding_frozen_active", "time_units", "calendar", "week_funds_earned", "dues_balance", "awareness", "awareness_streaks", "election_strength", "xp_earned_total", "campaign_fund", "campaign_capital", "venues_opened", "campaign_staff_hired", "campaign_staff_unlocked", "campaign_van_tier", "campaign_actions_week", "campaign_staff_weeks", "campaign_howto_seen", "campaign_banners_shown", "campaign_moments_week", "campaign_moment_open", "campaign_draw_day", "scene_cooldowns", "scene_colleagues", "campaign_challenges", "campaign_favors", "van_speech_done", "trims_done", "staff_mentored", "staff_pepped", "rush_day", "suit_plays", "segment_debits", "decay_holds", "hold_streaks", "cap_calls_done", "awareness_paid_months", "funds_cap_petitions", "selection_results", "campaign_polls", "campaign_last_poll", "campaign_poll_parts", "campaign_poll_late", "campaign_office_opened_on", "election_results", "event_last_at", "discovered_levels", "dated_events_done", "decision_log", "pending_activations", "scene_runtime", "whip_picks", "whip_locks", "run_seed", "venue_days", "venue_heard_once", "venue_activity_log", "venue_activity_totals", "staff_activity_hours", "overheard_moves", "overheard_fired", "overheard_recent", "venue_choice_rolls", "codex_found", "room_files", "held_tips", "special_levels", "special_forced",
@@ -6410,21 +6416,58 @@ func research_passive_points() -> int:
 		Levers.whole("research_assistant_passive_points_tier_2")], research_tier())
 
 
-## Percent of the house a Research Briefing clears at the assistant's tier.
+## Read the Vote Intention Research adds at the assistant's tier (VoteRead: 20, 25 or 30).
 func research_briefing_points() -> int:
-	return VoteProjection.by_tier([
-		Levers.whole("research_assistant_briefing_clears_tier_0"),
-		Levers.whole("research_assistant_briefing_clears_tier_1"),
-		Levers.whole("research_assistant_briefing_clears_tier_2")], research_tier())
+	return VoteRead.research_points(research_tier(), VoteRead.config())
+
+
+## A fresh reading for a new level: nothing won, nothing researched, and a new hidden draw.
+func reset_vote_read() -> void:
+	vote_read = {"stages": {}, "research": 0, "draw": randi_range(-100, 100)}
+
+
+## The hidden draw behind the best guess (-100 to 100). An old save, or a screen opened before any level began, makes it now, once.
+func vote_read_draw() -> int:
+	if not vote_read.has("draw"):
+		vote_read["draw"] = randi_range(-100, 100)
+	return int(vote_read["draw"])
+
+
+## What winning `stage_id` adds to the Read (a Committee, Caucus or Floor Debate; the stage's own Stage Type), from the margins recorded in the
+## battle. A stage played again keeps the better of its two results.
+func _note_vote_read(stage_id: String, win_margins: Array) -> void:
+	var kind := str(DataDB.get_stage(stage_id).get("stage_type", ""))
+	var points := VoteRead.stage_points(kind, win_margins, VoteRead.config())
+	if points <= 0:
+		return
+	if not vote_read.has("stages"):
+		vote_read["stages"] = {}
+	var stages: Dictionary = vote_read["stages"]
+	stages[stage_id] = maxi(int(stages.get(stage_id, 0)), points)
+
+
+## The Read (0 to 100) the player has of this level's Floor Vote.
+func vote_read_points() -> int:
+	return VoteRead.read(vote_read.get("stages", {}) as Dictionary, int(vote_read.get("research", 0)))
+
+
+## True once the Vote Intention Research has been commissioned for this level.
+func vote_research_done() -> bool:
+	return int(vote_read.get("research", 0)) > 0
+
+
+## True when nothing is left in doubt: research done, the top staff tier, and `whips` whipped votes (the Floor Vote screen's own count).
+func vote_confirmed(whips: int) -> bool:
+	return VoteRead.is_confirmed(vote_research_done(), research_tier(), whips, VoteRead.config())
 
 
 ## Why a Research Briefing cannot be bought now, as a sentence; "" when it can.
 func research_briefing_refusal() -> String:
 	if research_tier() < 0:
 		return Text.say("floor_vote.research_no_assistant")
-	if vote_briefed:
+	if vote_research_done():
 		return Text.say("floor_vote.research_done")
-	if vote_unknown_percent <= 0:
+	if vote_read_points() >= 100:
 		return Text.say("floor_vote.research_nothing_left")
 	var hours_refusal := _hours_refusal(Levers.whole("research_assistant_briefing_hours"))
 	if not hours_refusal.is_empty():
@@ -6442,14 +6485,13 @@ func buy_research_briefing() -> bool:
 		return false
 	spend_hours(Levers.whole("research_assistant_briefing_hours"))
 	_move_xp(-Levers.whole("research_assistant_briefing_xp"))
-	vote_unknown_percent = maxi(vote_unknown_percent - research_briefing_points(), 0)
-	vote_briefed = true
+	vote_read["research"] = maxi(research_briefing_points(), 1)
 	return true
 
 
 ## Called by the Office when the player starts a level.
 func begin_level(runner: LevelRunner) -> void:
-	lock_vote_unknown_percent()
+	reset_vote_read()
 	_resume_promise_deadlines()
 	level_clock_started = time_units
 	level_runner = runner
@@ -6576,8 +6618,8 @@ func is_in_level() -> bool:
 func finish_stage(outcome: String, score: int = 0, boosters: Array = [],
 		gaffe_caused_loss: bool = false, gaffes: int = 0,
 		displeased_boosters: Array = [], crushed_boosters: Array = [],
-		opposed_boosters: Array = [], booster_tally: Dictionary = {}, win_kind: String = "") -> bool:
-	lock_vote_unknown_percent()
+		opposed_boosters: Array = [], booster_tally: Dictionary = {}, win_kind: String = "",
+		win_margins: Array = []) -> bool:
 	mid_stage = false
 	stage_checkpoint = {}
 	pending_stage_result = {}
@@ -6593,6 +6635,7 @@ func finish_stage(outcome: String, score: int = 0, boosters: Array = [],
 	_advance_clock(stage_hours)
 	_record_stage_type_result(str(stage.get("stage_id", "")), outcome)
 	if outcome == LevelRunner.WON:
+		_note_vote_read(str(stage.get("stage_id", "")), win_margins)
 		RunStats.note_win(run_stats, win_kind)
 	_record_lifetime_gaffes(gaffes, outcome, gaffe_caused_loss)
 	last_awareness_change = {}

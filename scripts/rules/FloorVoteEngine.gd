@@ -285,6 +285,7 @@ func preview(choice: String) -> Dictionary:
 		"passed": result.get("passed", false),
 		"yes_needed": result.get("yes_needed", 0),
 		"flipped_by_influence": result.get("outcome_flipped_by_influence", false),
+		"whips_applied": result.get("whips_applied", 0),
 	}
 
 

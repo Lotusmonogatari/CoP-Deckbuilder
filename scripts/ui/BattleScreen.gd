@@ -1703,6 +1703,7 @@ func _stage_result_args() -> Dictionary:
 		"gaffes": state.gaffe, "displeased": engine.displeased_boosters(),
 		"crushed": engine.crushed_opponent_boosters(), "opposed": engine.opposed_boosters(),
 		"tally": engine.booster_tally(), "win_kind": state.win_kind,
+		"win_margins": state.win_margins.duplicate(),
 	}
 
 
@@ -1721,7 +1722,8 @@ func _conclude_stage(args: Dictionary) -> void:
 	var level_over := GameState.finish_stage(
 		str(args["outcome"]), int(args["score"]), args["boosters"] as Array,
 		bool(args["gaffe_loss"]), int(args["gaffes"]), args["displeased"] as Array,
-		args["crushed"] as Array, args["opposed"] as Array, args["tally"] as Dictionary, str(args.get("win_kind", "")))
+		args["crushed"] as Array, args["opposed"] as Array, args["tally"] as Dictionary, str(args.get("win_kind", "")),
+		args.get("win_margins", []) as Array)
 
 	if level_over:
 		GameState.end_level()

@@ -13,6 +13,7 @@ extends Control
 const HEIGHT := 40.0
 
 var _segments: Array[Dictionary] = []   ## { "color": Color, "votes": int, "label": String }
+var _marker := -1.0                      ## where a white line crosses the bar, 0 to 1 of its width; below 0 = no line
 
 
 func _ready() -> void:
@@ -22,8 +23,10 @@ func _ready() -> void:
 ## `segments` = [{ "color": Color, "votes": int, "label": String }, ...],
 ## one per party that holds any votes in this bucket. A party with zero
 ## votes here is simply left out — nothing to draw and nothing to hover.
-func show_segments(segments: Array[Dictionary]) -> void:
+## `marker` (2026-12-07) draws a white line across the bar at that share of its width: the Aye votes a bill needs, on a vote projection.
+func show_segments(segments: Array[Dictionary], marker: float = -1.0) -> void:
 	_segments = segments
+	_marker = marker
 	queue_redraw()
 
 
@@ -42,3 +45,7 @@ func _draw() -> void:
 	if parts.is_empty():
 		parts = [[1, Color(0.28, 0.30, 0.36)]]
 	SlantBar.draw_parts(self, bar, parts, 3.0)
+	if _marker >= 0.0 and _marker <= 1.0:
+		var x := clampf(width * _marker, 2.0, width - 2.0)
+		draw_line(Vector2(x, -3.0), Vector2(x, HEIGHT + 3.0), Color(0.0, 0.0, 0.0, 0.85), 6.0)
+		draw_line(Vector2(x, -3.0), Vector2(x, HEIGHT + 3.0), Color(1.0, 1.0, 1.0, 0.95), 3.0)

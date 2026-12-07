@@ -1458,7 +1458,7 @@ const CHECKPOINT_FIELDS := [
 	"items_used_this_turn", "turn_limit_bonus", "gaffe", "opponent_gaffe",
 	"next_intent_revealed", "question_index", "declined_questions",
 	"weak_answers", "pleased_boosters", "displeased_boosters",
-	"opposed_boosters", "booster_tally", "crushed_opponent_boosters",
+	"opposed_boosters", "booster_tally", "crushed_opponent_boosters", "win_margins",
 ]
 
 
@@ -1646,6 +1646,7 @@ func opponent_caption() -> String:
 ## you in. Beating five debaters means winning five divisions on one set of
 ## nerves and one afternoon.
 func _advance_to_next_opponent() -> void:
+	_note_bout_won()
 	state.opponent_index += 1
 	_opponent = _opponents[state.opponent_index]
 	_arm_intents()
@@ -1668,6 +1669,12 @@ func _advance_to_next_opponent() -> void:
 		state.bar = _build_bar(
 			SafeNum.to_int(_stage.get("player_start"), 0),
 			SafeNum.to_int(_stage.get("opp_start"), 0))
+
+
+## Writes down how many turns were left when the opponent in front of the player was beaten, as a share of the stage's own turn limit (never the
+## turns an item added): what the vote reading counts (VoteRead, 2026-12-07). Called just before the next opponent steps up and when the stage is won.
+func _note_bout_won() -> void:
+	state.win_margins.append(VoteRead.margin(state.turn, SafeNum.to_int(_stage.get("turn_limit"), 0)))
 
 
 ## Everything a new bout starts fresh with.
@@ -1724,6 +1731,8 @@ func forfeit() -> void:
 
 
 func _finish(outcome: String, reason: String) -> void:
+	if outcome == "win":
+		_note_bout_won()
 	state.outcome = outcome
 	state.outcome_reason = reason
 	state.win_kind = RunStats.KIND_OTHER if outcome == "win" else ""   # the two paths that know better set it right after

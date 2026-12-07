@@ -157,6 +157,8 @@ var outcome_reason := ""
 ## How a win came about (RunStats.KIND_*): the threshold was reached, the opponent was argued down to nothing, or neither (a survival, a
 ## vote, a scored room). Blank until the battle is won.
 var win_kind := ""
+## One number from 0 to 1 for each opponent beaten so far: the turns left when they fell over the stage's own turn limit (VoteRead, 2026-12-07).
+var win_margins: Array = []
 
 
 func is_over() -> bool:
@@ -184,4 +186,5 @@ func to_dictionary() -> Dictionary:
 		"outcome": outcome,
 		"outcome_reason": outcome_reason,
 		"win_kind": win_kind,
+		"win_margins": win_margins.duplicate(),
 	}

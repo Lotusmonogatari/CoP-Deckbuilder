@@ -482,5 +482,18 @@
   "press_flash_seconds": 1,
   "press_flash_strength": 0.6,
   "stage_title_scale": 0.8,
+  "vote_read_band_half_width_unread": 16,
+  "vote_read_band_half_width_read": 3,
+  "vote_read_committee_max": 10,
+  "vote_read_caucus_max": 15,
+  "vote_read_floor_debate_max": 20,
+  "vote_read_bare_win_percent": 25,
+  "vote_read_research_tier_0": 20,
+  "vote_read_research_tier_1": 25,
+  "vote_read_research_tier_2": 30,
+  "vote_read_fair_from": 25,
+  "vote_read_good_from": 50,
+  "vote_read_confirm_staff_tier": 2,
+  "vote_read_confirm_whips": 1,
   "xp_tiers": {}
 }
