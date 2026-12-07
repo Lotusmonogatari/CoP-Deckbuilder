@@ -3208,3 +3208,10 @@ The first quick gate after the import found five failures, all fixed: Claude's L
 | Documents shown | The DRAFT note is removed from LD47 to LD144; their Notes now read "Claude's draft, 2026-12-07; shown to players on Cameron's 2026-12-07 go-ahead", as LD04 to LD46 do. Only the placeholders LD01 to LD03 stay hidden. |
 | Spelling | Cameron's ruling: Tsujikonō, with the macron, for Tama and for Yunan. It replaces Tsujikono and Tsujikonou in the Opponents tab (OP82) and in seven documents. |
 | Test | `test_canon_names.gd` now fails the build on "Tsujikono" without the macron or on "Tsujikonou". |
+
+## Tsujikono corrected again: no macron, no "ou" (2026-12-07, Cameron)
+
+| Change | Detail |
+|---|---|
+| Spelling | Cameron checked the source data: Tama Tsujikono and Yunan Tsujikono, with no ō and no "ou". My earlier note that the Opponents spelling was Tsujikonou was wrong, and so was the Tsujikonō entry above. OP82 and seven documents are back to Tsujikono. |
+| Test | `test_canon_names.gd` now fails the build on "Tsujikonō" or "Tsujikonou". |
