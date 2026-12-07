@@ -30,6 +30,7 @@ You are the sole programmer on a solo-developer mobile game. The designer (Camer
 - The parliament is **unicameral with 101 seats**; a floor majority is **51**.
 - Yezo has **no early elections**: no recall or snap-election mechanics.
 - Character names, parties, committees, places, political positioning and rhetorical elements come **only** from the data files. Never invent canon. Use neutral placeholders (such as "Visitor A") when data is missing.
+- **Cameron's canon rulings are in `design/CANON_RULINGS.md`** (the State, territory and defense, government names, the organization profiles, open items): read it before writing lore, and add each new ruling there.
 - If any design choice seems to touch canon, **stop and ask**.
 
 ## 5. Where things are
@@ -53,6 +54,7 @@ You are the sole programmer on a solo-developer mobile game. The designer (Camer
 | `design/INFORMATION_STANDARDS.md` | **How the player must be told things** |
 | `design/ARCHITECTURE.md` | How the code is organised; pitfalls |
 | `design/GAME_DESIGN.md` | The game as a story |
+| `design/CANON_RULINGS.md` | **Cameron's lore rulings** and the open canon questions |
 | `design/CONTENT_GUIDE.md`, `design/EDITING_TEXT.md` | Writing content and reworded text |
 | `design/NEW_CHAT_STARTUP.md` | State of the project and working rules for a new session |
 | `design/CHANGELOG.md` | Summary of Sept–Oct 2026, then every dated change |
@@ -441,3 +443,4 @@ The September and October 2026 work is summarized at the top of `design/CHANGELO
 - Media Ambush shows its transition in all six rooms: the parked rows are switched on (2026-12-07, Cameron; branch `ccr-f53f8c6a-hvcfh4`)
 - The Library documents are shown to players: DRAFT removed from LD04 to LD46 (2026-12-07, Cameron; branch `ccr-f53f8c6a-hvcfh4`)
 - Three tester reports: the stage-end scrim dims evenly, venue lines stay in the venue, the map's hours chip stays fresh, the battle title is one smaller line (2026-12-07, Cameron; branch `ccr-f53f8c6a-hvcfh4`)
+- Content Batch Q and the canon rulings: 98 Library documents (laws, records, organizations), 47 venue lines, BI19 and BI23 wording, `CANON_RULINGS.md` (2026-12-07, Cameron; branch `ccr-f53f8c6a-hvcfh4`)

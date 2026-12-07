@@ -13767,5 +13767,26 @@
     "english": "Stage: {name}",
     "placeholders": "name",
     "notes": "2026-12-07 a tester's report."
+  },
+  {
+    "key": "codex.category_law",
+    "where": "Codex: the Laws heading",
+    "english": "Laws",
+    "placeholders": null,
+    "notes": "Claude's draft 2026-12-07 (Batch Q)"
+  },
+  {
+    "key": "codex.category_record",
+    "where": "Codex: the Records heading",
+    "english": "Records",
+    "placeholders": null,
+    "notes": "Claude's draft 2026-12-07 (Batch Q)"
+  },
+  {
+    "key": "codex.category_organization",
+    "where": "Codex: the Organizations heading",
+    "english": "Organizations",
+    "placeholders": null,
+    "notes": "Claude's draft 2026-12-07 (Batch Q)"
   }
 ]

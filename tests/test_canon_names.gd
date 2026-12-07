@@ -96,3 +96,13 @@ func test_the_canon_lists_match_the_ministers_in_the_workbook() -> void:
 	expected.assign(MINISTRIES)
 	expected.sort()
 	assert_eq(from_data, expected, "the ministers in Opponents are the ministries this test allows")
+
+
+## Names Cameron ruled out (canon rulings, 2026-12-07; design/CANON_RULINGS.md section 6): the home ministry is the Ministry of Government
+## Administration, health is a Department under it, the Assembly's ministry is the Ministry of the National Assembly, and the Foreign
+## Minister's name ends "Tsujikonou" (only Tama Tsujikonou is ruled on; Yunan Tsujikono of the databook is a different person).
+func test_no_text_uses_a_name_the_canon_rulings_retired() -> void:
+	var retired := RegEx.create_from_string("Ministry of Government Affairs|Health Bureau|Ministry of Parliament|Tama Tsujikono(?!u)")
+	for pair: Array in _strings():
+		var hit := retired.search(str(pair[1]))
+		assert_null(hit, "%s uses '%s', a name the canon rulings retired: %s" % [pair[0], hit.get_string() if hit != null else "", str(pair[1]).left(100)])
