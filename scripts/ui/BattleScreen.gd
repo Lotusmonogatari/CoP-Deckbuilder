@@ -627,7 +627,7 @@ func _show_room_notice(text: String) -> void:
 func _fit_stage_name() -> void:
 	_stage_name.remove_theme_font_size_override("font_size")
 	var base := _stage_name.get_theme_font_size("font_size")
-	_stage_name.add_theme_font_size_override("font_size", maxi(1, roundi(float(base) * float(DataDB.balance.get("stage_title_scale", 1.0)))))
+	_stage_name.add_theme_font_size_override("font_size", maxi(1, roundi(float(base) * Levers.num("stage_title_scale"))))
 
 
 func _refresh_energy(state: BattleState) -> void:

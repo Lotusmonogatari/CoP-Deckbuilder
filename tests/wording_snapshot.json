@@ -205,6 +205,7 @@
   "battle.room_mix_other": "Other",
   "battle.scrutiny_heading": "Applying Scrutiny This Turn:",
   "battle.speaker_and_org": "{who} — {org}",
+  "battle.stage_full_name": "Stage: {name}",
   "battle.stance_head": "Stance on {bill}: {lean}.",
   "battle.taste_dislikes": "Dislikes {styles} rhetoric.",
   "battle.taste_likes": "Likes {styles} rhetoric.",
