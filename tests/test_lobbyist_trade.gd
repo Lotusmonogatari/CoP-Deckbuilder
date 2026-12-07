@@ -109,8 +109,8 @@ func test_the_template_adds_the_trade_stage_only_when_offered() -> void:
 	for template: Dictionary in DataDB.bill_level_templates:
 		if template["template_id"] == "BT01":
 			favor = template
-	assert_eq(LevelTemplate.stages(favor, "ST16", "National", false, true), ["ST263", "ST16", "ST262", "ST23"])
-	assert_eq(LevelTemplate.stages(favor, "ST16", "National", false, false), ["ST263", "ST16", "ST23"])
+	assert_eq(LevelTemplate.stages(favor, "ST16", "National", false, true), ["ST263", "ST16", "ST262", "ST291", "ST23"])
+	assert_eq(LevelTemplate.stages(favor, "ST16", "National", false, false), ["ST263", "ST16", "ST291", "ST23"])
 
 
 func _level_with_trade() -> String:
@@ -141,7 +141,7 @@ func test_some_patron_bills_carry_a_trade_and_it_is_well_formed() -> void:
 			for stage: Dictionary in runner.stages:
 				ids.append(stage["stage_id"])
 			assert_true(ids.has("ST262"))
-			assert_eq(ids.find("ST262"), ids.size() - 2, "just before the vote")
+			assert_eq(ids.find("ST262"), ids.size() - 3, "just before the floor debate and the vote")
 		DataDB.clear_runtime()
 	assert_gt(with_trade, 10, "a good share of the patron bills have a lobbyist")
 

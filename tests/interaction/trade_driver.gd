@@ -155,16 +155,25 @@ func _run() -> void:
 		return
 	await get_tree().create_timer(0.5).timeout
 	var next := get_tree().current_scene
-	# The Floor Vote gets a transition first (ST23's Show Transition, 2026-11-02):
-	# press its Continue, as a player would.
-	if next != null and next.name == "StageTransitionScreen":
-		print("  a transition came before the vote; continuing")
-		await get_tree().create_timer(2.4).timeout   # its Continue is held for two seconds (2026-11-06)
-		if not await _click(next.get_node("%ContinueButton")):
-			_finish()
-			return
-		await get_tree().create_timer(0.5).timeout
-		next = get_tree().current_scene
+	for _step in range(3):
+		if next != null and next.name == "StageTransitionScreen":
+			print("  a transition came; continuing")
+			await get_tree().create_timer(2.4).timeout   # its Continue is held for two seconds (2026-11-06)
+			if not await _click(next.get_node("%ContinueButton")):
+				_finish()
+				return
+			await get_tree().create_timer(0.5).timeout
+			next = get_tree().current_scene
+		elif next != null and next.name == "BattleScreen":
+			# Every bill level now holds a Floor Debate just before its vote (2026-12-07): count it as won, as a player who won it would.
+			var room := GameState.level_runner.current_stage()
+			if str(room.get("stage_type")) != "Floor Debate":
+				_fail("after the deal a %s room came, not the Floor Debate" % room.get("stage_id"))
+			print("  the Floor Debate came before the vote; counting it as won")
+			GameState.finish_stage(LevelRunner.WON)
+			StageRouting.go_to_next_stage(get_tree(), "res://nothing.tscn")
+			await get_tree().create_timer(0.5).timeout
+			next = get_tree().current_scene
 	if next == null or next.name != "FloorVoteScreen":
 		_fail("after the deal the Floor Vote did not open (opened %s)" % (next.name if next else "nothing"))
 	else:

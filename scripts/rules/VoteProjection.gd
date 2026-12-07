@@ -14,11 +14,17 @@ extends RefCounted
 ## whole seats that add up to the same house size. The hidden seats are
 ## shared out by largest remainder, so no bucket is asked for more than it has.
 static func split(totals: Dictionary, unknown_percent: float) -> Dictionary:
+	var house := maxi(int(totals.get("Yes", 0)), 0) + maxi(int(totals.get("No", 0)), 0) + maxi(int(totals.get("Abstain", 0)), 0)
+	return split_seats(totals, roundi(house * unknown_percent / 100.0))
+
+
+## The same, asked for a number of seats instead of a percent (the vote reading's band is a seat count, 2026-12-07).
+static func split_seats(totals: Dictionary, hidden_seats: int) -> Dictionary:
 	var yes := maxi(int(totals.get("Yes", 0)), 0)
 	var no := maxi(int(totals.get("No", 0)), 0)
 	var abstain := maxi(int(totals.get("Abstain", 0)), 0)
 	var house := yes + no + abstain
-	var hidden := clampi(roundi(house * unknown_percent / 100.0), 0, house)
+	var hidden := clampi(hidden_seats, 0, house)
 	var out := {"Yes": yes, "No": no, "Abstain": abstain, "Unknown": hidden}
 	if hidden <= 0 or house <= 0:
 		out["Unknown"] = 0

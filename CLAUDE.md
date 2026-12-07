@@ -123,6 +123,7 @@ Full text and enforcement in `design/INFORMATION_STANDARDS.md`.
 6. English first, Japanese only as a muted accent beside it; American spelling; dates YY.MM.DD; thousands commas.
 7. The hidden clock stays hidden. Portrait, safe areas, wrapping, a text-size setting, touch-sized controls.
 8. All of Claude's writing is a **draft** for Cameron.
+9. **The character art is the hero of the scene** (Cameron, 2026-12-07): keep people unobstructed; put cards, bars and cues in the lower third, where they may cover the art only while a cue speaks. Models: Office Hours and the venue visitor screens.
 
 ## 11. Status
 
@@ -449,3 +450,5 @@ The September and October 2026 work is summarized at the top of `design/CHANGELO
 - The speaker's name plate rests on the cue card and rises when the card grows (2026-12-07, Cameron; branch `ccr-f53f8c6a-hvcfh4`)
 - A tester's report and Cameron's notes: concourse tracks button visible, staff names on the right of transition cues, PC for XP in Staff Assignments, the payments box no longer grows tall (2026-12-07, Cameron; branch `ccr-f53f8c6a-hvcfh4`)
 - Opponent damaged face on gain moves and every press attack; bills return by their result: 51+ Nays never, fewer after 1,248 hours (2026-12-07, Cameron; branch `ccr-f53f8c6a-hvcfh4`)
+- Floor Debate in every bill level, a Stage Type column and its writing (2026-12-07, Cameron; branch `ccr-f53f8c6a-hvcfh4`)
+- The vote reading: bars with a band of doubt that narrows with rooms won and research, a briefing after each Committee and Caucus, bars on the Read the Bill page (2026-12-07, Cameron; branch `ccr-f53f8c6a-hvcfh4`)

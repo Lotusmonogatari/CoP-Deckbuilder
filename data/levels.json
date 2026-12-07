@@ -2814,8 +2814,8 @@
     "stage_2": "ST122",
     "stage_3": "ST123",
     "stage_4": "ST124",
-    "stage_5": "BI01",
-    "stage_6": null,
+    "stage_5": "ST292",
+    "stage_6": "BI01",
     "stage_7": null,
     "stage_8": null,
     "stage_9": null,
@@ -2889,8 +2889,8 @@
     "stage_2": "ST126",
     "stage_3": "ST127",
     "stage_4": "ST128",
-    "stage_5": "BI02",
-    "stage_6": null,
+    "stage_5": "ST293",
+    "stage_6": "BI02",
     "stage_7": null,
     "stage_8": null,
     "stage_9": null,
@@ -2961,8 +2961,8 @@
     "stage_5": "ST133",
     "stage_6": "ST134",
     "stage_7": "ST135",
-    "stage_8": "BI03",
-    "stage_9": null,
+    "stage_8": "ST294",
+    "stage_9": "BI03",
     "stage_10": null,
     "bonus_win_range_jiban": null,
     "bonus_win_range_yen": null,
@@ -3029,8 +3029,8 @@
     "stage_4": "ST139",
     "stage_5": "ST140",
     "stage_6": "ST141",
-    "stage_7": "BI04",
-    "stage_8": null,
+    "stage_7": "ST295",
+    "stage_8": "BI04",
     "stage_9": null,
     "stage_10": null,
     "bonus_win_range_jiban": null,
@@ -3095,8 +3095,8 @@
     "stage_1": "ST142",
     "stage_2": "ST143",
     "stage_3": "ST144",
-    "stage_4": "BI05",
-    "stage_5": null,
+    "stage_4": "ST296",
+    "stage_5": "BI05",
     "stage_6": null,
     "stage_7": null,
     "stage_8": null,
@@ -3104,13 +3104,13 @@
     "stage_10": null,
     "bonus_win_range_jiban": null,
     "bonus_win_range_yen": {
-      "min": 8000,
-      "max": 8000
+      "min": 10000,
+      "max": 10000
     },
     "bonus_win_range_reputation": null,
     "bonus_win_range_xp": {
-      "min": 21,
-      "max": 21
+      "min": 25,
+      "max": 25
     },
     "bonus_win_range_party_support": null,
     "win_delta_bo01": null,
@@ -3174,21 +3174,21 @@
     "stage_2": "ST146",
     "stage_3": "ST147",
     "stage_4": "ST148",
-    "stage_5": "BI06",
-    "stage_6": null,
+    "stage_5": "ST297",
+    "stage_6": "BI06",
     "stage_7": null,
     "stage_8": null,
     "stage_9": null,
     "stage_10": null,
     "bonus_win_range_jiban": null,
     "bonus_win_range_yen": {
-      "min": 12000,
-      "max": 12000
+      "min": 13000,
+      "max": 13000
     },
     "bonus_win_range_reputation": null,
     "bonus_win_range_xp": {
-      "min": 29,
-      "max": 29
+      "min": 33,
+      "max": 33
     },
     "bonus_win_range_party_support": null,
     "win_delta_bo01": null,
@@ -3249,21 +3249,21 @@
     "stage_2": "ST150",
     "stage_3": "ST151",
     "stage_4": "ST152",
-    "stage_5": "BI07",
-    "stage_6": null,
+    "stage_5": "ST298",
+    "stage_6": "BI07",
     "stage_7": null,
     "stage_8": null,
     "stage_9": null,
     "stage_10": null,
     "bonus_win_range_jiban": null,
     "bonus_win_range_yen": {
-      "min": 12000,
-      "max": 12000
+      "min": 14000,
+      "max": 14000
     },
     "bonus_win_range_reputation": null,
     "bonus_win_range_xp": {
-      "min": 30,
-      "max": 30
+      "min": 34,
+      "max": 34
     },
     "bonus_win_range_party_support": null,
     "win_delta_bo01": null,
@@ -3324,21 +3324,21 @@
     "stage_2": "ST154",
     "stage_3": "ST155",
     "stage_4": "ST156",
-    "stage_5": "BI08",
-    "stage_6": null,
+    "stage_5": "ST299",
+    "stage_6": "BI08",
     "stage_7": null,
     "stage_8": null,
     "stage_9": null,
     "stage_10": null,
     "bonus_win_range_jiban": null,
     "bonus_win_range_yen": {
-      "min": 10000,
-      "max": 10000
+      "min": 11000,
+      "max": 11000
     },
     "bonus_win_range_reputation": null,
     "bonus_win_range_xp": {
-      "min": 24,
-      "max": 24
+      "min": 28,
+      "max": 28
     },
     "bonus_win_range_party_support": null,
     "win_delta_bo01": null,
@@ -3402,21 +3402,21 @@
     "stage_2": "ST158",
     "stage_3": "ST159",
     "stage_4": "ST160",
-    "stage_5": "BI09",
-    "stage_6": null,
+    "stage_5": "ST300",
+    "stage_6": "BI09",
     "stage_7": null,
     "stage_8": null,
     "stage_9": null,
     "stage_10": null,
     "bonus_win_range_jiban": null,
     "bonus_win_range_yen": {
-      "min": 12000,
-      "max": 12000
+      "min": 13000,
+      "max": 13000
     },
     "bonus_win_range_reputation": null,
     "bonus_win_range_xp": {
-      "min": 29,
-      "max": 29
+      "min": 33,
+      "max": 33
     },
     "bonus_win_range_party_support": null,
     "win_delta_bo01": null,
@@ -3477,21 +3477,21 @@
     "stage_2": "ST162",
     "stage_3": "ST163",
     "stage_4": "ST164",
-    "stage_5": "BI10",
-    "stage_6": null,
+    "stage_5": "ST301",
+    "stage_6": "BI10",
     "stage_7": null,
     "stage_8": null,
     "stage_9": null,
     "stage_10": null,
     "bonus_win_range_jiban": null,
     "bonus_win_range_yen": {
-      "min": 12000,
-      "max": 12000
+      "min": 13000,
+      "max": 13000
     },
     "bonus_win_range_reputation": null,
     "bonus_win_range_xp": {
-      "min": 29,
-      "max": 29
+      "min": 33,
+      "max": 33
     },
     "bonus_win_range_party_support": null,
     "win_delta_bo01": null,
@@ -3553,20 +3553,20 @@
     "stage_3": "ST167",
     "stage_4": "ST168",
     "stage_5": "ST169",
-    "stage_6": "BI11",
-    "stage_7": null,
+    "stage_6": "ST302",
+    "stage_7": "BI11",
     "stage_8": null,
     "stage_9": null,
     "stage_10": null,
     "bonus_win_range_jiban": null,
     "bonus_win_range_yen": {
-      "min": 13000,
-      "max": 13000
+      "min": 15000,
+      "max": 15000
     },
     "bonus_win_range_reputation": null,
     "bonus_win_range_xp": {
-      "min": 32,
-      "max": 32
+      "min": 36,
+      "max": 36
     },
     "bonus_win_range_party_support": null,
     "win_delta_bo01": null,
@@ -3627,21 +3627,21 @@
     "stage_2": "ST171",
     "stage_3": "ST172",
     "stage_4": "ST173",
-    "stage_5": "BI12",
-    "stage_6": null,
+    "stage_5": "ST303",
+    "stage_6": "BI12",
     "stage_7": null,
     "stage_8": null,
     "stage_9": null,
     "stage_10": null,
     "bonus_win_range_jiban": null,
     "bonus_win_range_yen": {
-      "min": 10000,
-      "max": 10000
+      "min": 11000,
+      "max": 11000
     },
     "bonus_win_range_reputation": null,
     "bonus_win_range_xp": {
-      "min": 24,
-      "max": 24
+      "min": 28,
+      "max": 28
     },
     "bonus_win_range_party_support": null,
     "win_delta_bo01": null,
@@ -3704,19 +3704,19 @@
     "stage_4": "ST177",
     "stage_5": "ST178",
     "stage_6": "ST179",
-    "stage_7": "BI13",
-    "stage_8": null,
+    "stage_7": "ST304",
+    "stage_8": "BI13",
     "stage_9": null,
     "stage_10": null,
     "bonus_win_range_jiban": null,
     "bonus_win_range_yen": {
-      "min": 15000,
-      "max": 15000
+      "min": 16000,
+      "max": 16000
     },
     "bonus_win_range_reputation": null,
     "bonus_win_range_xp": {
-      "min": 36,
-      "max": 36
+      "min": 40,
+      "max": 40
     },
     "bonus_win_range_party_support": null,
     "win_delta_bo01": null,
@@ -3785,19 +3785,19 @@
     "stage_4": "ST183",
     "stage_5": "ST184",
     "stage_6": "ST185",
-    "stage_7": "BI14",
-    "stage_8": null,
+    "stage_7": "ST305",
+    "stage_8": "BI14",
     "stage_9": null,
     "stage_10": null,
     "bonus_win_range_jiban": null,
     "bonus_win_range_yen": {
-      "min": 15000,
-      "max": 15000
+      "min": 16000,
+      "max": 16000
     },
     "bonus_win_range_reputation": null,
     "bonus_win_range_xp": {
-      "min": 36,
-      "max": 36
+      "min": 40,
+      "max": 40
     },
     "bonus_win_range_party_support": null,
     "win_delta_bo01": null,
@@ -3867,18 +3867,18 @@
     "stage_5": "ST190",
     "stage_6": "ST191",
     "stage_7": "ST192",
-    "stage_8": "BI15",
-    "stage_9": null,
+    "stage_8": "ST306",
+    "stage_9": "BI15",
     "stage_10": null,
     "bonus_win_range_jiban": null,
     "bonus_win_range_yen": {
-      "min": 15000,
-      "max": 15000
+      "min": 16000,
+      "max": 16000
     },
     "bonus_win_range_reputation": null,
     "bonus_win_range_xp": {
-      "min": 37,
-      "max": 37
+      "min": 41,
+      "max": 41
     },
     "bonus_win_range_party_support": null,
     "win_delta_bo01": null,
@@ -3940,20 +3940,20 @@
     "stage_3": "ST195",
     "stage_4": "ST196",
     "stage_5": "ST197",
-    "stage_6": "BI16",
-    "stage_7": null,
+    "stage_6": "ST307",
+    "stage_7": "BI16",
     "stage_8": null,
     "stage_9": null,
     "stage_10": null,
     "bonus_win_range_jiban": null,
     "bonus_win_range_yen": {
-      "min": 10000,
-      "max": 10000
+      "min": 12000,
+      "max": 12000
     },
     "bonus_win_range_reputation": null,
     "bonus_win_range_xp": {
-      "min": 26,
-      "max": 26
+      "min": 30,
+      "max": 30
     },
     "bonus_win_range_party_support": null,
     "win_delta_bo01": null,
@@ -4016,8 +4016,8 @@
     "stage_1": "ST198",
     "stage_2": "ST199",
     "stage_3": "ST200",
-    "stage_4": "BI17",
-    "stage_5": null,
+    "stage_4": "ST308",
+    "stage_5": "BI17",
     "stage_6": null,
     "stage_7": null,
     "stage_8": null,
@@ -4025,13 +4025,13 @@
     "stage_10": null,
     "bonus_win_range_jiban": null,
     "bonus_win_range_yen": {
-      "min": 9000,
-      "max": 9000
+      "min": 10000,
+      "max": 10000
     },
     "bonus_win_range_reputation": null,
     "bonus_win_range_xp": {
-      "min": 22,
-      "max": 22
+      "min": 26,
+      "max": 26
     },
     "bonus_win_range_party_support": null,
     "win_delta_bo01": null,
@@ -4095,18 +4095,18 @@
     "stage_5": "ST205",
     "stage_6": "ST206",
     "stage_7": "ST207",
-    "stage_8": "BI18",
-    "stage_9": null,
+    "stage_8": "ST309",
+    "stage_9": "BI18",
     "stage_10": null,
     "bonus_win_range_jiban": null,
     "bonus_win_range_yen": {
-      "min": 17000,
-      "max": 17000
+      "min": 19000,
+      "max": 19000
     },
     "bonus_win_range_reputation": null,
     "bonus_win_range_xp": {
-      "min": 44,
-      "max": 44
+      "min": 48,
+      "max": 48
     },
     "bonus_win_range_party_support": null,
     "win_delta_bo01": null,
@@ -4174,20 +4174,20 @@
     "stage_3": "ST210",
     "stage_4": "ST211",
     "stage_5": "ST212",
-    "stage_6": "BI19",
-    "stage_7": null,
+    "stage_6": "ST310",
+    "stage_7": "BI19",
     "stage_8": null,
     "stage_9": null,
     "stage_10": null,
     "bonus_win_range_jiban": null,
     "bonus_win_range_yen": {
-      "min": 32000,
-      "max": 32000
+      "min": 36000,
+      "max": 36000
     },
     "bonus_win_range_reputation": null,
     "bonus_win_range_xp": {
-      "min": 81,
-      "max": 81
+      "min": 91,
+      "max": 91
     },
     "bonus_win_range_party_support": null,
     "win_delta_bo01": null,
@@ -4252,20 +4252,20 @@
     "stage_3": "ST215",
     "stage_4": "ST216",
     "stage_5": "ST217",
-    "stage_6": "BI20",
-    "stage_7": null,
+    "stage_6": "ST311",
+    "stage_7": "BI20",
     "stage_8": null,
     "stage_9": null,
     "stage_10": null,
     "bonus_win_range_jiban": null,
     "bonus_win_range_yen": {
-      "min": 32000,
-      "max": 32000
+      "min": 36000,
+      "max": 36000
     },
     "bonus_win_range_reputation": null,
     "bonus_win_range_xp": {
-      "min": 81,
-      "max": 81
+      "min": 91,
+      "max": 91
     },
     "bonus_win_range_party_support": null,
     "win_delta_bo01": null,
@@ -4327,20 +4327,20 @@
     "stage_3": "ST220",
     "stage_4": "ST221",
     "stage_5": "ST222",
-    "stage_6": "BI21",
-    "stage_7": null,
+    "stage_6": "ST312",
+    "stage_7": "BI21",
     "stage_8": null,
     "stage_9": null,
     "stage_10": null,
     "bonus_win_range_jiban": null,
     "bonus_win_range_yen": {
-      "min": 36000,
-      "max": 36000
+      "min": 40000,
+      "max": 40000
     },
     "bonus_win_range_reputation": null,
     "bonus_win_range_xp": {
-      "min": 89,
-      "max": 89
+      "min": 99,
+      "max": 99
     },
     "bonus_win_range_party_support": null,
     "win_delta_bo01": null,
@@ -4404,21 +4404,21 @@
     "stage_2": "ST224",
     "stage_3": "ST225",
     "stage_4": "ST226",
-    "stage_5": "BI22",
-    "stage_6": null,
+    "stage_5": "ST313",
+    "stage_6": "BI22",
     "stage_7": null,
     "stage_8": null,
     "stage_9": null,
     "stage_10": null,
     "bonus_win_range_jiban": null,
     "bonus_win_range_yen": {
-      "min": 31000,
-      "max": 31000
+      "min": 35000,
+      "max": 35000
     },
     "bonus_win_range_reputation": null,
     "bonus_win_range_xp": {
-      "min": 77,
-      "max": 77
+      "min": 87,
+      "max": 87
     },
     "bonus_win_range_party_support": null,
     "win_delta_bo01": null,
@@ -4481,8 +4481,8 @@
     "stage_1": "ST227",
     "stage_2": "ST228",
     "stage_3": "ST229",
-    "stage_4": "BI23",
-    "stage_5": null,
+    "stage_4": "ST314",
+    "stage_5": "BI23",
     "stage_6": null,
     "stage_7": null,
     "stage_8": null,
@@ -4490,13 +4490,13 @@
     "stage_10": null,
     "bonus_win_range_jiban": null,
     "bonus_win_range_yen": {
-      "min": 8000,
-      "max": 8000
+      "min": 10000,
+      "max": 10000
     },
     "bonus_win_range_reputation": null,
     "bonus_win_range_xp": {
-      "min": 21,
-      "max": 21
+      "min": 25,
+      "max": 25
     },
     "bonus_win_range_party_support": null,
     "win_delta_bo01": null,
@@ -4556,8 +4556,8 @@
     "stage_1": "ST230",
     "stage_2": "ST231",
     "stage_3": "ST232",
-    "stage_4": "BI24",
-    "stage_5": null,
+    "stage_4": "ST315",
+    "stage_5": "BI24",
     "stage_6": null,
     "stage_7": null,
     "stage_8": null,
@@ -4565,13 +4565,13 @@
     "stage_10": null,
     "bonus_win_range_jiban": null,
     "bonus_win_range_yen": {
-      "min": 26000,
-      "max": 26000
+      "min": 30000,
+      "max": 30000
     },
     "bonus_win_range_reputation": null,
     "bonus_win_range_xp": {
-      "min": 65,
-      "max": 65
+      "min": 75,
+      "max": 75
     },
     "bonus_win_range_party_support": null,
     "win_delta_bo01": null,
@@ -4635,18 +4635,18 @@
     "stage_5": "ST233",
     "stage_6": "ST237",
     "stage_7": "ST238",
-    "stage_8": "BI25",
-    "stage_9": null,
+    "stage_8": "ST316",
+    "stage_9": "BI25",
     "stage_10": null,
     "bonus_win_range_jiban": null,
     "bonus_win_range_yen": {
-      "min": 37000,
-      "max": 37000
+      "min": 41000,
+      "max": 41000
     },
     "bonus_win_range_reputation": null,
     "bonus_win_range_xp": {
-      "min": 93,
-      "max": 93
+      "min": 103,
+      "max": 103
     },
     "bonus_win_range_party_support": null,
     "win_delta_bo01": null,
@@ -4707,21 +4707,21 @@
     "stage_2": "ST240",
     "stage_3": "ST241",
     "stage_4": "ST242",
-    "stage_5": "BI26",
-    "stage_6": null,
+    "stage_5": "ST317",
+    "stage_6": "BI26",
     "stage_7": null,
     "stage_8": null,
     "stage_9": null,
     "stage_10": null,
     "bonus_win_range_jiban": null,
     "bonus_win_range_yen": {
-      "min": 29000,
-      "max": 29000
+      "min": 33000,
+      "max": 33000
     },
     "bonus_win_range_reputation": null,
     "bonus_win_range_xp": {
-      "min": 73,
-      "max": 73
+      "min": 83,
+      "max": 83
     },
     "bonus_win_range_party_support": null,
     "win_delta_bo01": null,
@@ -4790,19 +4790,19 @@
     "stage_4": "ST246",
     "stage_5": "ST247",
     "stage_6": "ST248",
-    "stage_7": "BI27",
-    "stage_8": null,
+    "stage_7": "ST318",
+    "stage_8": "BI27",
     "stage_9": null,
     "stage_10": null,
     "bonus_win_range_jiban": null,
     "bonus_win_range_yen": {
-      "min": 40000,
-      "max": 40000
+      "min": 44000,
+      "max": 44000
     },
     "bonus_win_range_reputation": null,
     "bonus_win_range_xp": {
-      "min": 101,
-      "max": 101
+      "min": 111,
+      "max": 111
     },
     "bonus_win_range_party_support": null,
     "win_delta_bo01": null,
@@ -4863,21 +4863,21 @@
     "stage_2": "ST250",
     "stage_3": "ST251",
     "stage_4": "ST252",
-    "stage_5": "BI28",
-    "stage_6": null,
+    "stage_5": "ST319",
+    "stage_6": "BI28",
     "stage_7": null,
     "stage_8": null,
     "stage_9": null,
     "stage_10": null,
     "bonus_win_range_jiban": null,
     "bonus_win_range_yen": {
-      "min": 29000,
-      "max": 29000
+      "min": 33000,
+      "max": 33000
     },
     "bonus_win_range_reputation": null,
     "bonus_win_range_xp": {
-      "min": 73,
-      "max": 73
+      "min": 83,
+      "max": 83
     },
     "bonus_win_range_party_support": null,
     "win_delta_bo01": null,
@@ -4941,21 +4941,21 @@
     "stage_2": "ST254",
     "stage_3": "ST255",
     "stage_4": "ST256",
-    "stage_5": "BI29",
-    "stage_6": null,
+    "stage_5": "ST320",
+    "stage_6": "BI29",
     "stage_7": null,
     "stage_8": null,
     "stage_9": null,
     "stage_10": null,
     "bonus_win_range_jiban": null,
     "bonus_win_range_yen": {
-      "min": 28000,
-      "max": 28000
+      "min": 32000,
+      "max": 32000
     },
     "bonus_win_range_reputation": null,
     "bonus_win_range_xp": {
-      "min": 69,
-      "max": 69
+      "min": 79,
+      "max": 79
     },
     "bonus_win_range_party_support": null,
     "win_delta_bo01": null,
@@ -5015,8 +5015,8 @@
     "stage_1": "ST257",
     "stage_2": "ST258",
     "stage_3": "ST259",
-    "stage_4": "BI30",
-    "stage_5": null,
+    "stage_4": "ST321",
+    "stage_5": "BI30",
     "stage_6": null,
     "stage_7": null,
     "stage_8": null,
@@ -5024,13 +5024,13 @@
     "stage_10": null,
     "bonus_win_range_jiban": null,
     "bonus_win_range_yen": {
-      "min": 21000,
-      "max": 21000
+      "min": 25000,
+      "max": 25000
     },
     "bonus_win_range_reputation": null,
     "bonus_win_range_xp": {
-      "min": 53,
-      "max": 53
+      "min": 63,
+      "max": 63
     },
     "bonus_win_range_party_support": null,
     "win_delta_bo01": null,
@@ -5272,20 +5272,20 @@
     "stage_3": "ST33",
     "stage_4": "ST34",
     "stage_5": "ST35",
-    "stage_6": "BI31",
-    "stage_7": null,
+    "stage_6": "ST322",
+    "stage_7": "BI31",
     "stage_8": null,
     "stage_9": null,
     "stage_10": null,
     "bonus_win_range_jiban": null,
     "bonus_win_range_yen": {
-      "min": 11000,
-      "max": 11000
+      "min": 12000,
+      "max": 12000
     },
     "bonus_win_range_reputation": null,
     "bonus_win_range_xp": {
-      "min": 27,
-      "max": 27
+      "min": 31,
+      "max": 31
     },
     "bonus_win_range_party_support": null,
     "win_delta_bo01": null,
@@ -5353,20 +5353,20 @@
     "stage_3": "ST37",
     "stage_4": "ST38",
     "stage_5": "ST39",
-    "stage_6": "BI32",
-    "stage_7": null,
+    "stage_6": "ST323",
+    "stage_7": "BI32",
     "stage_8": null,
     "stage_9": null,
     "stage_10": null,
     "bonus_win_range_jiban": null,
     "bonus_win_range_yen": {
-      "min": 27000,
-      "max": 27000
+      "min": 31000,
+      "max": 31000
     },
     "bonus_win_range_reputation": null,
     "bonus_win_range_xp": {
-      "min": 67,
-      "max": 67
+      "min": 77,
+      "max": 77
     },
     "bonus_win_range_party_support": null,
     "win_delta_bo01": null,
@@ -5433,21 +5433,21 @@
     "stage_2": "ST40",
     "stage_3": "ST41",
     "stage_4": "ST42",
-    "stage_5": "BI33",
-    "stage_6": null,
+    "stage_5": "ST324",
+    "stage_6": "BI33",
     "stage_7": null,
     "stage_8": null,
     "stage_9": null,
     "stage_10": null,
     "bonus_win_range_jiban": null,
     "bonus_win_range_yen": {
-      "min": 8000,
-      "max": 8000
+      "min": 10000,
+      "max": 10000
     },
     "bonus_win_range_reputation": null,
     "bonus_win_range_xp": {
-      "min": 21,
-      "max": 21
+      "min": 25,
+      "max": 25
     },
     "bonus_win_range_party_support": null,
     "win_delta_bo01": null,
@@ -5508,21 +5508,21 @@
     "stage_2": "ST43",
     "stage_3": "ST44",
     "stage_4": "ST45",
-    "stage_5": "BI34",
-    "stage_6": null,
+    "stage_5": "ST325",
+    "stage_6": "BI34",
     "stage_7": null,
     "stage_8": null,
     "stage_9": null,
     "stage_10": null,
     "bonus_win_range_jiban": null,
     "bonus_win_range_yen": {
-      "min": 8000,
-      "max": 8000
+      "min": 10000,
+      "max": 10000
     },
     "bonus_win_range_reputation": null,
     "bonus_win_range_xp": {
-      "min": 21,
-      "max": 21
+      "min": 25,
+      "max": 25
     },
     "bonus_win_range_party_support": null,
     "win_delta_bo01": null,
@@ -5584,20 +5584,20 @@
     "stage_3": "ST47",
     "stage_4": "ST48",
     "stage_5": "ST49",
-    "stage_6": "BI35",
-    "stage_7": null,
+    "stage_6": "ST326",
+    "stage_7": "BI35",
     "stage_8": null,
     "stage_9": null,
     "stage_10": null,
     "bonus_win_range_jiban": null,
     "bonus_win_range_yen": {
-      "min": 26000,
-      "max": 26000
+      "min": 30000,
+      "max": 30000
     },
     "bonus_win_range_reputation": null,
     "bonus_win_range_xp": {
-      "min": 65,
-      "max": 65
+      "min": 75,
+      "max": 75
     },
     "bonus_win_range_party_support": null,
     "win_delta_bo01": null,
@@ -5664,21 +5664,21 @@
     "stage_2": "ST50",
     "stage_3": "ST51",
     "stage_4": "ST52",
-    "stage_5": "BI36",
-    "stage_6": null,
+    "stage_5": "ST327",
+    "stage_6": "BI36",
     "stage_7": null,
     "stage_8": null,
     "stage_9": null,
     "stage_10": null,
     "bonus_win_range_jiban": null,
     "bonus_win_range_yen": {
-      "min": 23000,
-      "max": 23000
+      "min": 27000,
+      "max": 27000
     },
     "bonus_win_range_reputation": null,
     "bonus_win_range_xp": {
-      "min": 57,
-      "max": 57
+      "min": 67,
+      "max": 67
     },
     "bonus_win_range_party_support": null,
     "win_delta_bo01": null,
@@ -5746,20 +5746,20 @@
     "stage_3": "ST54",
     "stage_4": "ST55",
     "stage_5": "ST56",
-    "stage_6": "BI37",
-    "stage_7": null,
+    "stage_6": "ST328",
+    "stage_7": "BI37",
     "stage_8": null,
     "stage_9": null,
     "stage_10": null,
     "bonus_win_range_jiban": null,
     "bonus_win_range_yen": {
-      "min": 27000,
-      "max": 27000
+      "min": 31000,
+      "max": 31000
     },
     "bonus_win_range_reputation": null,
     "bonus_win_range_xp": {
-      "min": 67,
-      "max": 67
+      "min": 77,
+      "max": 77
     },
     "bonus_win_range_party_support": null,
     "win_delta_bo01": null,
@@ -5820,21 +5820,21 @@
     "stage_2": "ST57",
     "stage_3": "ST58",
     "stage_4": "ST59",
-    "stage_5": "BI38",
-    "stage_6": null,
+    "stage_5": "ST329",
+    "stage_6": "BI38",
     "stage_7": null,
     "stage_8": null,
     "stage_9": null,
     "stage_10": null,
     "bonus_win_range_jiban": null,
     "bonus_win_range_yen": {
-      "min": 10000,
-      "max": 10000
+      "min": 11000,
+      "max": 11000
     },
     "bonus_win_range_reputation": null,
     "bonus_win_range_xp": {
-      "min": 24,
-      "max": 24
+      "min": 28,
+      "max": 28
     },
     "bonus_win_range_party_support": null,
     "win_delta_bo01": null,
@@ -5895,21 +5895,21 @@
     "stage_2": "ST60",
     "stage_3": "ST61",
     "stage_4": "ST62",
-    "stage_5": "BI39",
-    "stage_6": null,
+    "stage_5": "ST330",
+    "stage_6": "BI39",
     "stage_7": null,
     "stage_8": null,
     "stage_9": null,
     "stage_10": null,
     "bonus_win_range_jiban": null,
     "bonus_win_range_yen": {
-      "min": 24000,
-      "max": 24000
+      "min": 28000,
+      "max": 28000
     },
     "bonus_win_range_reputation": null,
     "bonus_win_range_xp": {
-      "min": 59,
-      "max": 59
+      "min": 69,
+      "max": 69
     },
     "bonus_win_range_party_support": null,
     "win_delta_bo01": null,
@@ -5973,21 +5973,21 @@
     "stage_2": "ST63",
     "stage_3": "ST64",
     "stage_4": "ST65",
-    "stage_5": "BI40",
-    "stage_6": null,
+    "stage_5": "ST331",
+    "stage_6": "BI40",
     "stage_7": null,
     "stage_8": null,
     "stage_9": null,
     "stage_10": null,
     "bonus_win_range_jiban": null,
     "bonus_win_range_yen": {
-      "min": 9000,
-      "max": 9000
+      "min": 11000,
+      "max": 11000
     },
     "bonus_win_range_reputation": null,
     "bonus_win_range_xp": {
-      "min": 23,
-      "max": 23
+      "min": 27,
+      "max": 27
     },
     "bonus_win_range_party_support": null,
     "win_delta_bo01": null,
@@ -6051,21 +6051,21 @@
     "stage_2": "ST66",
     "stage_3": "ST67",
     "stage_4": "ST68",
-    "stage_5": "BI41",
-    "stage_6": null,
+    "stage_5": "ST332",
+    "stage_6": "BI41",
     "stage_7": null,
     "stage_8": null,
     "stage_9": null,
     "stage_10": null,
     "bonus_win_range_jiban": null,
     "bonus_win_range_yen": {
-      "min": 9000,
-      "max": 9000
+      "min": 11000,
+      "max": 11000
     },
     "bonus_win_range_reputation": null,
     "bonus_win_range_xp": {
-      "min": 23,
-      "max": 23
+      "min": 27,
+      "max": 27
     },
     "bonus_win_range_party_support": null,
     "win_delta_bo01": null,
@@ -6130,20 +6130,20 @@
     "stage_3": "ST70",
     "stage_4": "ST71",
     "stage_5": "ST72",
-    "stage_6": "BI42",
-    "stage_7": null,
+    "stage_6": "ST333",
+    "stage_7": "BI42",
     "stage_8": null,
     "stage_9": null,
     "stage_10": null,
     "bonus_win_range_jiban": null,
     "bonus_win_range_yen": {
-      "min": 10000,
-      "max": 10000
+      "min": 12000,
+      "max": 12000
     },
     "bonus_win_range_reputation": null,
     "bonus_win_range_xp": {
-      "min": 26,
-      "max": 26
+      "min": 30,
+      "max": 30
     },
     "bonus_win_range_party_support": null,
     "win_delta_bo01": null,
@@ -6204,21 +6204,21 @@
     "stage_2": "ST73",
     "stage_3": "ST74",
     "stage_4": "ST75",
-    "stage_5": "BI43",
-    "stage_6": null,
+    "stage_5": "ST334",
+    "stage_6": "BI43",
     "stage_7": null,
     "stage_8": null,
     "stage_9": null,
     "stage_10": null,
     "bonus_win_range_jiban": null,
     "bonus_win_range_yen": {
-      "min": 24000,
-      "max": 24000
+      "min": 28000,
+      "max": 28000
     },
     "bonus_win_range_reputation": null,
     "bonus_win_range_xp": {
-      "min": 61,
-      "max": 61
+      "min": 71,
+      "max": 71
     },
     "bonus_win_range_party_support": null,
     "win_delta_bo01": null,
@@ -6279,21 +6279,21 @@
     "stage_2": "ST76",
     "stage_3": "ST77",
     "stage_4": "ST78",
-    "stage_5": "BI44",
-    "stage_6": null,
+    "stage_5": "ST335",
+    "stage_6": "BI44",
     "stage_7": null,
     "stage_8": null,
     "stage_9": null,
     "stage_10": null,
     "bonus_win_range_jiban": null,
     "bonus_win_range_yen": {
-      "min": 10000,
-      "max": 10000
+      "min": 11000,
+      "max": 11000
     },
     "bonus_win_range_reputation": null,
     "bonus_win_range_xp": {
-      "min": 24,
-      "max": 24
+      "min": 28,
+      "max": 28
     },
     "bonus_win_range_party_support": null,
     "win_delta_bo01": null,
@@ -6354,21 +6354,21 @@
     "stage_2": "ST79",
     "stage_3": "ST80",
     "stage_4": "ST81",
-    "stage_5": "BI45",
-    "stage_6": null,
+    "stage_5": "ST336",
+    "stage_6": "BI45",
     "stage_7": null,
     "stage_8": null,
     "stage_9": null,
     "stage_10": null,
     "bonus_win_range_jiban": null,
     "bonus_win_range_yen": {
-      "min": 9000,
-      "max": 9000
+      "min": 11000,
+      "max": 11000
     },
     "bonus_win_range_reputation": null,
     "bonus_win_range_xp": {
-      "min": 23,
-      "max": 23
+      "min": 27,
+      "max": 27
     },
     "bonus_win_range_party_support": null,
     "win_delta_bo01": null,
@@ -6430,20 +6430,20 @@
     "stage_3": "ST83",
     "stage_4": "ST84",
     "stage_5": "ST85",
-    "stage_6": "BI46",
-    "stage_7": null,
+    "stage_6": "ST337",
+    "stage_7": "BI46",
     "stage_8": null,
     "stage_9": null,
     "stage_10": null,
     "bonus_win_range_jiban": null,
     "bonus_win_range_yen": {
-      "min": 25000,
-      "max": 25000
+      "min": 29000,
+      "max": 29000
     },
     "bonus_win_range_reputation": null,
     "bonus_win_range_xp": {
-      "min": 63,
-      "max": 63
+      "min": 73,
+      "max": 73
     },
     "bonus_win_range_party_support": null,
     "win_delta_bo01": null,
@@ -6505,20 +6505,20 @@
     "stage_3": "ST87",
     "stage_4": "ST88",
     "stage_5": "ST89",
-    "stage_6": "BI47",
-    "stage_7": null,
+    "stage_6": "ST338",
+    "stage_7": "BI47",
     "stage_8": null,
     "stage_9": null,
     "stage_10": null,
     "bonus_win_range_jiban": null,
     "bonus_win_range_yen": {
-      "min": 10000,
-      "max": 10000
+      "min": 11000,
+      "max": 11000
     },
     "bonus_win_range_reputation": null,
     "bonus_win_range_xp": {
-      "min": 24,
-      "max": 24
+      "min": 28,
+      "max": 28
     },
     "bonus_win_range_party_support": null,
     "win_delta_bo01": null,
@@ -6580,20 +6580,20 @@
     "stage_3": "ST91",
     "stage_4": "ST92",
     "stage_5": "ST93",
-    "stage_6": "BI48",
-    "stage_7": null,
+    "stage_6": "ST339",
+    "stage_7": "BI48",
     "stage_8": null,
     "stage_9": null,
     "stage_10": null,
     "bonus_win_range_jiban": null,
     "bonus_win_range_yen": {
-      "min": 28000,
-      "max": 28000
+      "min": 32000,
+      "max": 32000
     },
     "bonus_win_range_reputation": null,
     "bonus_win_range_xp": {
-      "min": 69,
-      "max": 69
+      "min": 79,
+      "max": 79
     },
     "bonus_win_range_party_support": null,
     "win_delta_bo01": null,
@@ -6661,20 +6661,20 @@
     "stage_3": "ST95",
     "stage_4": "ST96",
     "stage_5": "ST97",
-    "stage_6": "BI49",
-    "stage_7": null,
+    "stage_6": "ST340",
+    "stage_7": "BI49",
     "stage_8": null,
     "stage_9": null,
     "stage_10": null,
     "bonus_win_range_jiban": null,
     "bonus_win_range_yen": {
-      "min": 11000,
-      "max": 11000
+      "min": 12000,
+      "max": 12000
     },
     "bonus_win_range_reputation": null,
     "bonus_win_range_xp": {
-      "min": 27,
-      "max": 27
+      "min": 31,
+      "max": 31
     },
     "bonus_win_range_party_support": null,
     "win_delta_bo01": null,
@@ -6738,8 +6738,8 @@
     "stage_2": "ST98",
     "stage_3": "ST99",
     "stage_4": "ST100",
-    "stage_5": "BI50",
-    "stage_6": null,
+    "stage_5": "ST341",
+    "stage_6": "BI50",
     "stage_7": null,
     "stage_8": null,
     "stage_9": null,

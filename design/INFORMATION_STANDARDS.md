@@ -19,6 +19,7 @@
 | 11 | **A part that costs or gives nothing says "None"; an amount says "##円".** Never "0", "0円" or a dash beside a "None" (Cameron, 2026-11-29). |
 | 12 | **A screen that changes after a tap changes where it stands.** The scroll place, the tab and every unchanged card stay as they were; nothing flashes or jumps back to the top. |
 | 13 | **Text about someone the player has not been told about uses no gendered word.** A line tied to a named character may use that character's own pronouns. |
+| 14 | **The character art is the hero of the scene.** Keep the people unobstructed as much as possible; cards, bars, cues and buttons go in the lower third, where they may cover the art for as long as a cue is speaking. Look at the venue visitors and Office Hours layouts (Cameron, 2026-12-07). |
 
 ## 1. What the player is told, and when
 
@@ -121,6 +122,7 @@
 | **Text size is the player's** (Small 90%, Normal, Large 120% of every font size), in Administration | `TextScale.gd`, Balance `text_scale_*` |
 | **Touch first.** Buttons 90 px or taller (`UiKit.action_button` defaults to 90); scroll bars 36 px wide; every list drags with a finger and a drag that starts on a button scrolls instead of pressing it; a card dragged up out of the hand plays it, a short pull drops it back | `DragScroll.gd` |
 | **Gold is the game's accent**: the cue band's edge, the title screen's button outlines, the Broadcast briefing's rules, the hand's scroll bar. One constant: `CueBanner.EDGE_COLOUR`. The score bars (support, vote result, party votes) lean at the cue band's angle (`SlantBar.SLANT`, 0.18) with thin gold top and bottom edges | |
+| **The characters are the hero** (Cameron, 2026-12-07): a new screen or card never sits over a face or a body. Information goes in the lower third (the Office Hours and venue visitor screens are the models), a cue band may rest there too, and a cue may cover the art only while it is speaking. The vote briefing's card rests above Continue and its cue band drops to the lower third (`StageTransitionScreen.BRIEFING_BAND_CENTRE`). The ordinary stage transitions still put their cue band across the middle of the screen; moving it is a separate decision. | `CueBanner.set_centre` |
 | **Characters are large**: full-height cutouts fill their half of a battle's art box; a visitor, member or lobbyist portrait is 420 × 760. A reply band is cleared when Continue is pressed so it never covers the next choices | |
 | **Fonts**: cards use Antaka Brush Display; everything else Antaka Brush Text with Noto Sans JP as its fallback for Japanese and the symbols Antaka lacks (ō, −, ×, •, →). Antaka has one weight and small caps: size alone carries hierarchy | `tools/build_theme.gd` |
 | **Japanese** appears only as a small muted accent beside English (stage headers, card names), never alone | |

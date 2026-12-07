@@ -15,12 +15,16 @@ func test_only_a_counted_room_draws_seats() -> void:
 	assert_false(BarModel.draws_as_seats(BarModel.Model.SINGLE, false), "a single score is an arc")
 
 
-## In the data, exactly the five battles measured in people (Floor Debate, four special committees) get seats.
+## In the data, exactly the battles measured in people get seats: every Floor Debate (ST02 and each Act's own, 2026-12-07) and four special committees.
 func test_the_seat_battles_are_the_people_battles() -> void:
 	var seat_units := {}
+	var floor_debates := 0
 	for stage: Dictionary in DataDB.stages:
 		if str(stage.get("mode", "")) != "Combat":
 			continue
 		if BarModel.draws_as_seats(BarModel.for_stage(stage), BarModel.stage_is_percent(stage)):
 			seat_units[str(stage.get("bar_unit", ""))] = int(seat_units.get(str(stage.get("bar_unit", "")), 0)) + 1
-	assert_eq(seat_units, {"Seats": 1, "Members": 4})
+		if str(stage.get("stage_type", "")) == "Floor Debate":
+			floor_debates += 1
+	assert_gt(floor_debates, 1)
+	assert_eq(seat_units, {"Seats": floor_debates, "Members": 4})

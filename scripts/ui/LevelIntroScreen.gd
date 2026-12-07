@@ -391,7 +391,20 @@ func _open_dossier() -> void:
 		rows.append(UiKit.heading(Text.say("dossier.parties")))
 		for line: String in lean_lines:
 			rows.append(UiKit.line(line))
+	rows.append_array(_vote_projection_rows())
 	_dossier.open(str(_bill.get("bill_name", "")), rows)
+
+
+## The vote as the player can read it right now (VoteRead, 2026-12-07): the house as the parties stand, a best guess with the black band of
+## doubt, no verdict. At the start of a level the read is empty, so the band is at its widest; the player sees it narrow as rooms are won.
+func _vote_projection_rows() -> Array[Control]:
+	var out: Array[Control] = []
+	var rows := VoteProjectionBars.house_rows(_bill, true)
+	if rows.is_empty():
+		return out
+	out.append(UiKit.heading(Text.say("dossier.vote_heading")))
+	out.append_array(rows)
+	return out
 
 
 ## Each section's heading, key by key so the exporter can see every one.

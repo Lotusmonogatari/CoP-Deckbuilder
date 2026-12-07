@@ -15,6 +15,7 @@ const FIXED := {
 	"PATRON_MEETING": "ST20",
 	"PATRON_VISIT": "ST263",
 	"CAUCUS": "ST03",
+	"FLOOR_DEBATE": "ST291",
 	"STEERING": "ST08",
 	"VOTE": "ST23",
 }

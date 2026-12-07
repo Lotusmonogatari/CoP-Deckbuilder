@@ -348,3 +348,9 @@ Cameron's van pictures (`assets/campaign/PCxx_VAN_1` to `_3`) replace it, so `va
 | Candidate | Why |
 |---|---|
 | Text rows `codex.tab_desk`, `codex.tab_codex`, `codex.not_found`, `desk.done_today`, and `LibraryController._doc_row`'s sealed branch, the `TAB_CODEX` tab id kept for the Codex view | The Codex lists only found entries and has no tabs, so these may no longer be asked for. Not deleted; for Cameron's say-so. |
+
+## The old vote-projection numbers (2026-12-07)
+
+| Candidate | Why |
+|---|---|
+| Balance rows `Vote Projection: Unknown Minimum Percent` / `Maximum Percent`, `Research Assistant: Passive Points Tier 0/1/2`, `Research Assistant: Briefing Clears Tier 0/1/2`; `GameState.vote_unknown_percent`, `vote_briefed`, `lock_vote_unknown_percent`, `research_passive_points`; `VoteProjection.split`, `narrowed_range`, `by_tier`; Text row `floor_vote.research_passive` | The vote reading (`VoteRead`) replaced the random Unknown share and the assistant's passive narrowing. Nothing reads them now except their own old tests, kept so the numbers can be reused. |
