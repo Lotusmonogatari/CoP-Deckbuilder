@@ -713,6 +713,10 @@ func _show_heard(venue_id: String, heard: Dictionary, overheard: bool = false, c
 	_scene = VenueSceneViews.build(_venue_picture_id(venue), speaker if has_figure else "", VenueViews.speaker_facts(speaker) if has_figure else {})
 	_line_panel.add_child(_scene)
 	_line_panel.move_child(_scene, _line_panel.get_node("CardHost").get_index())
+	# The name plate rests on the card's top edge and rises with it.
+	var card_host := _line_panel.get_node("CardHost") as Control
+	if has_figure and card_host.get_child_count() > 0:
+		VenueSceneViews.follow_card(_scene, card_host.get_child(0) as Control)
 	_line_panel.set_ground(OfficeFrameStyles.look()["ground"])
 
 

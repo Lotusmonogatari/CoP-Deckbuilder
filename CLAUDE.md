@@ -446,3 +446,4 @@ The September and October 2026 work is summarized at the top of `design/CHANGELO
 - Content Batch Q and the canon rulings: 98 Library documents (laws, records, organizations), 47 venue lines, BI19 and BI23 wording, `CANON_RULINGS.md` (2026-12-07, Cameron; branch `ccr-f53f8c6a-hvcfh4`)
 - The Codex lists only found entries, arrows cross categories, and Browse the Shelves is the one way in (2026-12-07, Cameron; branch `ccr-f53f8c6a-hvcfh4`)
 - The 98 Batch Q documents shown; the family name is Tsujikono, no macron and no "ou" (2026-12-07, Cameron; branch `ccr-f53f8c6a-hvcfh4`)
+- The speaker's name plate rests on the cue card and rises when the card grows (2026-12-07, Cameron; branch `ccr-f53f8c6a-hvcfh4`)
