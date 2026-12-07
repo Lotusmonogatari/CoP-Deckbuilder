@@ -110,7 +110,7 @@ The dues limit (`dues_limit_cap_percent` of the Funds cap: 90,000円 at the star
 
 Balance and Rules rows whose key is named in no catalog row's Amount, Caps, Inputs, Source or Difficulty (a warning, not a failure). 83 presentation levers (images, scrolling, cue timing, colours and the like) are left out of this list.
 
-312 levers in 70 groups (by the first word of the key):
+325 levers in 70 groups (by the first word of the key):
 
 - **accusation** (1): `accusation_triggers`
 - **audience** (1): `audience_scale_largest_bonus`
@@ -175,7 +175,7 @@ Balance and Rules rows whose key is named in no catalog row's Amount, Caps, Inpu
 - **turn** (1): `turn_limit_outcome`
 - **ui** (2): `ui_style_seat_count`, `ui_style_seat_outer_row_percent`
 - **venue** (4): `venue_daily_heard`, `venue_daily_set`, `venue_walk_hours_area`, `venue_walk_hours_building`
-- **vote** (2): `vote_influence_default_threshold`, `vote_swing_resistance_default`
+- **vote** (15): `vote_influence_default_threshold`, `vote_read_band_half_width_read`, `vote_read_band_half_width_unread`, `vote_read_bare_win_percent`, `vote_read_caucus_max`, `vote_read_committee_max`, `vote_read_confirm_staff_tier`, `vote_read_confirm_whips`, `vote_read_fair_from`, `vote_read_floor_debate_max`, `vote_read_good_from`, `vote_read_research_tier_0`, `vote_read_research_tier_1`, `vote_read_research_tier_2`, `vote_swing_resistance_default`
 - **weekend** (2): `weekend_day_hours`, `weekend_days`
 - **whip** (4): `whip_discount_amount`, `whip_discount_floor`, `whip_discount_standing`, `whip_stage`
 - **win** (4): `win_over_opposed_1_point_chance`, `win_over_opposed_2_points_chance`, `win_over_opposed_3_points_chance`, `win_over_undecided_cost`

@@ -56,6 +56,15 @@ func _ready() -> void:
 	_speaker_name.visible = false
 
 	var rng := RandomNumberGenerator.new()
+	# After a won Committee or Caucus in a bill level, the hired Policy Research Assistant (or a party whip) first shows where the vote stands.
+	if GameState.vote_briefing_due():
+		var given := GameState.take_vote_briefing()
+		var exchange := {} if given.is_empty() else StageTransition.briefing_exchange(DataDB.transition_dialogue,
+			str(given["kind"]), str((given["bill"] as Dictionary).get("bill_id", "")), _lean(), rng,
+			GameState.transition_memory.get("lines", {}))
+		if not exchange.is_empty():
+			_start_briefing(given, exchange, rng)
+			return
 	var hired_ids: Array = []
 	# Primaries and extras alike may speak (Cameron, 2026-11-08).
 	for staff_id: String in GameState.all_hired_staff_ids():
@@ -119,6 +128,54 @@ func _ready() -> void:
 		_banner.say(CueBanner.PLAYER, str(DataDB.player.get("name_en", "")), str(speaker["player_reply"]))
 
 
+## The briefing on where the vote stands (2026-12-07, Cameron): the presenter says their line in front of the room, the player replies, and a card shows
+## the vote as it can be read now (the black band of doubt is what the player's rooms and research have not yet cleared).
+func _start_briefing(given: Dictionary, exchange: Dictionary, rng: RandomNumberGenerator) -> void:
+	_briefing = true
+	var background := PoolPicker.pick(DataDB.transition_backgrounds, "stage_id", str(_stage.get("stage_id", "")), rng)
+	_background.kind = PlaceholderArt.Kind.BACKGROUND
+	_background.art_id = str(background.get("background_id", "")) if not str(background.get("background_id", "")).is_empty() \
+		else str(_stage.get("stage_id", ""))
+	_background.show_label = false
+	var speaker := {"character_id": str(given["presenter"]), "character_line": str(exchange["character_line"]),
+		"player_reply": str(exchange["player_reply"]), "line_key": str(exchange["line_key"])}
+	_speakers = [speaker]
+	_remember({"speakers": _speakers})
+	_banner = CueBanner.new()
+	_banner.name = "CueBanner"
+	add_child(_banner)
+	_add_briefing_card(given["bill"] as Dictionary)
+	await get_tree().process_frame
+	_speaker_rest_x = _speaker_portrait.position.x
+	_speaker_name.custom_minimum_size.x = _speaker_portrait.size.x
+	_speaker_name.size_flags_horizontal = Control.SIZE_SHRINK_END
+	_show_speaker(0)
+	_lead_lines = 0
+	# The presenter is on the player's side (staff, or the party's own whip): blue, named on the right.
+	_banner.say(CueBanner.PLAYER, _display_name(str(speaker["character_id"])), str(speaker["character_line"]), "",
+		Color(0.0, 0.0, 0.0, 0.0), true)
+	if not str(speaker["player_reply"]).is_empty():
+		_banner.say(CueBanner.PLAYER, str(DataDB.player.get("name_en", "")), str(speaker["player_reply"]))
+
+
+## The card at the top: the house as the parties stand, a best guess, and the black band of doubt.
+func _add_briefing_card(bill: Dictionary) -> void:
+	var rows := VoteProjectionBars.house_rows(bill, false)
+	if rows.is_empty():
+		return
+	var card := OfficeFrameStyles.card(OfficeFrameStyles.look(), Text.say("dossier.vote_heading"))
+	card.name = "BriefingCard"
+	var column := card.get_node("Column") as VBoxContainer
+	for row: Control in rows:
+		column.add_child(row)
+	card.set_anchors_preset(Control.PRESET_TOP_WIDE)
+	card.offset_left = 40.0
+	card.offset_right = -40.0
+	card.offset_top = 150.0
+	card.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(card)
+
+
 ## What ties an opponent who speaks to the stage that follows: who is already
 ## seated in it, who may be, and how many seats it has. Empty outside a level
 ## and for a stage with nobody seated (an opponent then cannot speak).
@@ -142,6 +199,8 @@ func _opponent_lock() -> Dictionary:
 ## An opponent who spoke is the opponent in the stage that follows: seat the
 ## speakers first, in the order they spoke (StageTransition.lock_opponents()).
 func _lock_opponents(result: Dictionary) -> void:
+	if _briefing:
+		return
 	var spoke := StageTransition.opponent_speakers(result.get("speakers", []))
 	if spoke.is_empty() or not GameState.is_in_level():
 		return
@@ -186,6 +245,8 @@ func _process(_delta: float) -> void:
 
 var _slide_tween: Tween
 var _lead_lines := 0
+## True while this screen is giving the briefing on where the vote stands (2026-12-07) instead of an ordinary transition.
+var _briefing := false
 
 
 func _show_speaker(index: int) -> void:
@@ -230,6 +291,9 @@ func _label_for(character_id: String) -> String:
 	var name := _display_name(character_id)
 	if StageTransition.character_kind(character_id) != "opponent":
 		return name
+	if _briefing:   # a party whip carries their own post
+		var post := str(DataDB.get_opponent(character_id).get("title", ""))
+		return name if post.is_empty() else Text.say("battle.name_and_title", {"name": name, "title": post})
 	var leader_title := OpponentDisplay.party_leader_title(DataDB.get_opponent(character_id))
 	return name if leader_title.is_empty() else Text.say("battle.name_and_title", {"name": name, "title": leader_title})
 
@@ -263,6 +327,10 @@ func _on_continue() -> void:
 	Haptics.confirm()
 	if not GameState.is_in_level():
 		get_tree().quit()
+		return
+	# After the briefing, the stage's own transition still plays, if it has one.
+	if _briefing and StageTransition.should_show(GameState.level_runner.current_stage()):
+		SceneChange.to(get_tree(), StageRouting.TRANSITION_SCENE)
 		return
 	SceneChange.to(get_tree(), StageRouting.scene_for(GameState.level_runner.current_stage()))
 

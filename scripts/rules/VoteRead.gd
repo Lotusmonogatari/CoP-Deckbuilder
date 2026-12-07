@@ -41,6 +41,11 @@ static func config() -> Dictionary:
 	}
 
 
+## A won Committee or Caucus is followed by a briefing on where the vote stands (a Floor Debate is followed by the vote itself).
+static func earns_a_briefing(kind: String) -> bool:
+	return kind == COMMITTEE or kind == CAUCUS
+
+
 ## The most a stage of this kind can add; 0 for a stage with no kind (a visit, a trade, the vote itself).
 static func stage_max(kind: String, cfg: Dictionary) -> int:
 	match kind:

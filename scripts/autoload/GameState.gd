@@ -6444,6 +6444,48 @@ func _note_vote_read(stage_id: String, win_margins: Array) -> void:
 		vote_read["stages"] = {}
 	var stages: Dictionary = vote_read["stages"]
 	stages[stage_id] = maxi(int(stages.get(stage_id, 0)), points)
+	# A won Committee or Caucus in a level that ends in a vote is followed by a briefing on where the vote stands.
+	if VoteRead.earns_a_briefing(kind) and _level_has_a_vote():
+		vote_read["briefing"] = true
+
+
+## True when the level in progress has a Floor Vote stage.
+func _level_has_a_vote() -> bool:
+	return not _vote_bill().is_empty()
+
+
+## The bill of the level's Floor Vote stage ({} when the level has none): the stage's own floor_vote dictionary, with its party positions.
+func _vote_bill() -> Dictionary:
+	if level_runner == null:
+		return {}
+	for stage: Dictionary in level_runner.stages:
+		if str(stage.get("mode", "")) == "Vote" and stage.get("floor_vote") is Dictionary:
+			return stage["floor_vote"] as Dictionary
+	return {}
+
+
+## True when a briefing on the vote is waiting to be given (the next screen between two stages gives it).
+func vote_briefing_due() -> bool:
+	return is_in_level() and bool(vote_read.get("briefing", false)) and not _vote_bill().is_empty()
+
+
+## Takes the waiting briefing: { "presenter": id, "kind": BRIEFING_STAFF or BRIEFING_WHIP, "bill": the bill } and clears it. The hired Policy
+## Research Assistant gives it; with none hired, one of the party whips does.
+func take_vote_briefing() -> Dictionary:
+	vote_read["briefing"] = false
+	var bill := _vote_bill()
+	if bill.is_empty():
+		return {}
+	var assistants := staff_in_role("Policy Research Assistant")
+	if not assistants.is_empty():
+		return {"presenter": str(assistants[0].get("staff_id", "")), "kind": StageTransition.BRIEFING_STAFF, "bill": bill}
+	var whips: Array[String] = []
+	for person: Dictionary in DataDB.opponents:
+		if str(person.get("role", "")) == "Party Whip's Office":
+			whips.append(str(person.get("opp_id", "")))
+	if whips.is_empty():
+		return {}
+	return {"presenter": whips[randi_range(0, whips.size() - 1)], "kind": StageTransition.BRIEFING_WHIP, "bill": bill}
 
 
 ## The Read (0 to 100) the player has of this level's Floor Vote.

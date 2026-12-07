@@ -35018,5 +35018,55 @@
     "bill_id": "BI50",
     "stance": "Oppose",
     "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3395",
+    "character_id": "BRIEFING_STAFF",
+    "stage_id": null,
+    "character_line_en": "Here is where the vote stands.",
+    "player_reply_en": "Show me.",
+    "bill_id": null,
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3396",
+    "character_id": "BRIEFING_WHIP",
+    "stage_id": null,
+    "character_line_en": "Think carefully about this bill. Your colleagues are counting on you.",
+    "player_reply_en": "I know they are.",
+    "bill_id": null,
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3397",
+    "character_id": "BRIEFING_WHIP",
+    "stage_id": null,
+    "character_line_en": "The party is watching this one closely. Choose with your eyes open.",
+    "player_reply_en": "I will.",
+    "bill_id": null,
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3398",
+    "character_id": "BRIEFING_WHIP",
+    "stage_id": null,
+    "character_line_en": "Whatever you decide, decide it knowing who you answer to.",
+    "player_reply_en": "I always do.",
+    "bill_id": null,
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3399",
+    "character_id": "BRIEFING_WHIP",
+    "stage_id": null,
+    "character_line_en": "Count the room before you count on it. Nothing is settled yet.",
+    "player_reply_en": "Understood.",
+    "bill_id": null,
+    "stance": null,
+    "component_ids": null
   }
 ]

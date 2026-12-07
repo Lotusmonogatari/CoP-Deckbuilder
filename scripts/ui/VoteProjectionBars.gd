@@ -51,6 +51,34 @@ static func verdict_kind(shown: Dictionary, half: int, needed: int) -> String:
 	return VoteRead.verdict(int((shown["estimate"] as Dictionary).get("Yes", 0)), half, needed)
 
 
+## The vote as the player can read it right now, as rows for a card (VoteRead, 2026-12-07): the house as the parties stand, a best guess with the
+## black band of doubt, no verdict (the player has not chosen yet). `with_note` adds the line that says why the band is wide while nothing is read.
+static func house_rows(bill: Dictionary, with_note: bool) -> Array[Control]:
+	var out: Array[Control] = []
+	var totals := {"Yes": 0, "No": 0, "Abstain": 0}
+	for position: Dictionary in bill.get("positions", []):
+		totals["Yes"] += int(position.get("votes_yes", 0))
+		totals["No"] += int(position.get("votes_no", 0))
+		totals["Abstain"] += int(position.get("votes_abstain", 0))
+	if int(totals["Yes"]) + int(totals["No"]) + int(totals["Abstain"]) <= 0:
+		return out
+	var read_points := GameState.vote_read_points()
+	var half := VoteRead.half_width(read_points, false, VoteRead.config())
+	var needed := FloorVoteEngine.yes_needed(totals, FloorVoteEngine.requirement_of(bill),
+		Levers.whole("supermajority_percent_of_house"))
+	var shown := VoteRead.display(totals, "", 0, half, GameState.vote_read_draw())
+	out.append(UiKit.line(read_line(read_points, false)))
+	out.append(UiKit.line(Text.say("dossier.vote_house"), "SmallLabel"))
+	var bar_node := bar(shown, needed)
+	bar_node.name = "HouseProjectionBar"
+	out.append(bar_node)
+	out.append(UiKit.line(Text.say("floor_vote.projection_marker", {"needed": needed}), "SmallLabel"))
+	out.append(UiKit.line(Text.say("floor_vote.projection_black"), "SmallLabel"))
+	if with_note and read_points <= 0:
+		out.append(UiKit.line(Text.say("dossier.vote_note"), "SmallLabel"))
+	return out
+
+
 ## "Your read of the vote: Fair."
 static func read_line(read_points: int, confirmed: bool) -> String:
 	var word := ""

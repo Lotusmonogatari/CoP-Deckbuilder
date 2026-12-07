@@ -55,7 +55,8 @@ static func scene_for(stage: Dictionary) -> String:
 ## that comparison at every call site.
 static func go_to_next_stage(tree: SceneTree, from_scene_const: String) -> void:
 	var stage := GameState.level_runner.current_stage()
-	if StageTransition.should_show(stage):
+	# A briefing on where the vote stands (after a won Committee or Caucus) plays on the same screen, before any ordinary transition.
+	if StageTransition.should_show(stage) or GameState.vote_briefing_due():
 		SceneChange.to(tree, TRANSITION_SCENE)
 		return
 

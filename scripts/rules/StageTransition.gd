@@ -38,6 +38,28 @@ static func speaker_count(stage: Dictionary) -> int:
 const ANY_OPPONENT := "OPPONENT"
 
 
+## The Character IDs of the two kinds of line the vote projection briefing uses (2026-12-07): what the hired Policy Research Assistant says, and what a
+## party whip says. They are never cast members, so the ordinary transitions never draw them.
+const BRIEFING_STAFF := "BRIEFING_STAFF"
+const BRIEFING_WHIP := "BRIEFING_WHIP"
+
+
+## One exchange for the briefing: a row of `kind` (BRIEFING_STAFF or BRIEFING_WHIP) that suits the level's bill and the player's lean, drawn at
+## random. {} when none is written. `heard` = lines already said this level (keyed by line_key), preferred against but never required.
+static func briefing_exchange(rows: Array, kind: String, bill_id: String, lean: String, rng: RandomNumberGenerator,
+		heard: Dictionary = {}) -> Dictionary:
+	var mine := scope_dialogue(rows, bill_id, lean).filter(func(row: Dictionary) -> bool:
+		return str(row.get("character_id", "")) == kind)
+	if mine.is_empty():
+		return {}
+	var fresh := mine.filter(func(row: Dictionary) -> bool:
+		return not heard.has(line_key(kind, str(row.get("character_line_en", "")))))
+	var choices: Array = fresh if not fresh.is_empty() else mine
+	var row: Dictionary = choices[rng.randi_range(0, choices.size() - 1)]
+	return {"character_line": str(row.get("character_line_en", "")), "player_reply": str(row.get("player_reply_en", "")),
+		"line_key": line_key(kind, str(row.get("character_line_en", "")))}
+
+
 ## "opponent" for an OPxx Character ID, "staff" for an SFxx one, "" for
 ## anything else — the same prefix-tells-you-the-kind trick
 ## BattleSetup._is_bill_id() already uses for a BIxx vs. an STxx.

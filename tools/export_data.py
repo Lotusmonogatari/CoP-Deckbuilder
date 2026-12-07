@@ -3646,12 +3646,14 @@ def validate(data, report):
             report.error("Transition Dialogue", f"{tdid} names opponent '{character_id}', which is not in the Opponents tab")
         elif kind == "staff" and character_id not in staff_ids:
             report.error("Transition Dialogue", f"{tdid} names staff '{character_id}', which is not in the Staff tab")
-        elif kind is None and character_id != "PLAYER":
+        elif kind is None and character_id not in ("PLAYER", "BRIEFING_STAFF", "BRIEFING_WHIP"):
             # PLAYER = the protagonist's own internal thought, shown when no
             # staff or opponent is available to speak (2026-10-14).
+            # BRIEFING_STAFF / BRIEFING_WHIP = what the hired Policy Research Assistant, or a party whip, says when the vote projection is
+            # shown in the middle of a bill level (2026-12-07).
             report.error(
                 "Transition Dialogue",
-                f"{tdid} has Character ID '{character_id}' — expected an OPxx opponent, an SFxx staff ID or PLAYER",
+                f"{tdid} has Character ID '{character_id}' — expected an OPxx opponent, an SFxx staff ID, PLAYER, BRIEFING_STAFF or BRIEFING_WHIP",
             )
 
     # --- vote_influence_triggers -------------------------------------------
