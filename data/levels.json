@@ -2804,7 +2804,7 @@
   {
     "level_id": "LV31",
     "description": "Ainu Heritage and Language Act",
-    "cooldown": 7488,
+    "cooldown": 1248,
     "tier": 0,
     "unlock_cost_vacant": 50,
     "unlock_cost_tier_0": 40,
@@ -2879,7 +2879,7 @@
   {
     "level_id": "LV32",
     "description": "Agricultural Price Stabilization Act",
-    "cooldown": 7488,
+    "cooldown": 1248,
     "tier": 0,
     "unlock_cost_vacant": 50,
     "unlock_cost_tier_0": 40,
@@ -2948,7 +2948,7 @@
   {
     "level_id": "LV33",
     "description": "Special Economic Zones Act",
-    "cooldown": 7488,
+    "cooldown": 1248,
     "tier": 0,
     "unlock_cost_vacant": 50,
     "unlock_cost_tier_0": 40,
@@ -3017,7 +3017,7 @@
   {
     "level_id": "LV34",
     "description": "Hokkaidō Shinkansen Acceleration Act",
-    "cooldown": 7488,
+    "cooldown": 1248,
     "tier": 0,
     "unlock_cost_vacant": 50,
     "unlock_cost_tier_0": 40,
@@ -3086,7 +3086,7 @@
   {
     "level_id": "LV35",
     "description": "Chishima Coastal Defense Modernization Act",
-    "cooldown": 7488,
+    "cooldown": 1248,
     "tier": 1,
     "unlock_cost_vacant": 100,
     "unlock_cost_tier_0": 80,
@@ -3164,7 +3164,7 @@
   {
     "level_id": "LV36",
     "description": "Specified Skilled Worker Visa Act",
-    "cooldown": 7488,
+    "cooldown": 1248,
     "tier": 1,
     "unlock_cost_vacant": 100,
     "unlock_cost_tier_0": 80,
@@ -3239,7 +3239,7 @@
   {
     "level_id": "LV37",
     "description": "Grid Resilience and Renewable Energy Act",
-    "cooldown": 7488,
+    "cooldown": 1248,
     "tier": 1,
     "unlock_cost_vacant": 100,
     "unlock_cost_tier_0": 80,
@@ -3314,7 +3314,7 @@
   {
     "level_id": "LV38",
     "description": "Consumption Tax Rate Act",
-    "cooldown": 7488,
+    "cooldown": 1248,
     "tier": 1,
     "unlock_cost_vacant": 100,
     "unlock_cost_tier_0": 80,
@@ -3392,7 +3392,7 @@
   {
     "level_id": "LV39",
     "description": "Prefectural Fiscal Devolution Act",
-    "cooldown": 7488,
+    "cooldown": 1248,
     "tier": 1,
     "unlock_cost_vacant": 100,
     "unlock_cost_tier_0": 80,
@@ -3467,7 +3467,7 @@
   {
     "level_id": "LV40",
     "description": "Candidate Gender Parity Act",
-    "cooldown": 7488,
+    "cooldown": 1248,
     "tier": 1,
     "unlock_cost_vacant": 100,
     "unlock_cost_tier_0": 80,
@@ -3542,7 +3542,7 @@
   {
     "level_id": "LV41",
     "description": "Tsugaru Strait Joint Commission Act",
-    "cooldown": 7488,
+    "cooldown": 1248,
     "tier": 1,
     "unlock_cost_vacant": 100,
     "unlock_cost_tier_0": 80,
@@ -3617,7 +3617,7 @@
   {
     "level_id": "LV42",
     "description": "Judicial Appointments Commission Act",
-    "cooldown": 7488,
+    "cooldown": 1248,
     "tier": 1,
     "unlock_cost_vacant": 100,
     "unlock_cost_tier_0": 80,
@@ -3692,7 +3692,7 @@
   {
     "level_id": "LV43",
     "description": "Temple and Shrine Heritage Act",
-    "cooldown": 7488,
+    "cooldown": 1248,
     "tier": 1,
     "unlock_cost_vacant": 100,
     "unlock_cost_tier_0": 80,
@@ -3773,7 +3773,7 @@
   {
     "level_id": "LV44",
     "description": "Constituency Development Grants Act",
-    "cooldown": 7488,
+    "cooldown": 1248,
     "tier": 1,
     "unlock_cost_vacant": 100,
     "unlock_cost_tier_0": 80,
@@ -3854,7 +3854,7 @@
   {
     "level_id": "LV45",
     "description": "Digital Economy Promotion Act",
-    "cooldown": 7488,
+    "cooldown": 1248,
     "tier": 1,
     "unlock_cost_vacant": 100,
     "unlock_cost_tier_0": 80,
@@ -3929,7 +3929,7 @@
   {
     "level_id": "LV46",
     "description": "Organized Crime Conspiracy Act",
-    "cooldown": 7488,
+    "cooldown": 1248,
     "tier": 1,
     "unlock_cost_vacant": 100,
     "unlock_cost_tier_0": 80,
@@ -4007,7 +4007,7 @@
   {
     "level_id": "LV47",
     "description": "Partnership Registration Act",
-    "cooldown": 7488,
+    "cooldown": 1248,
     "tier": 1,
     "unlock_cost_vacant": 100,
     "unlock_cost_tier_0": 80,
@@ -4082,7 +4082,7 @@
   {
     "level_id": "LV48",
     "description": "National Emergency Powers Act",
-    "cooldown": 7488,
+    "cooldown": 1248,
     "tier": 1,
     "unlock_cost_vacant": 100,
     "unlock_cost_tier_0": 80,
@@ -4163,7 +4163,7 @@
   {
     "level_id": "LV49",
     "description": "Yezo–US Security Consultation Agreement",
-    "cooldown": 7488,
+    "cooldown": 1248,
     "tier": 2,
     "unlock_cost_vacant": 200,
     "unlock_cost_tier_0": 150,
@@ -4241,7 +4241,7 @@
   {
     "level_id": "LV50",
     "description": "Yezo–EU Economic Partnership Agreement",
-    "cooldown": 7488,
+    "cooldown": 1248,
     "tier": 2,
     "unlock_cost_vacant": 200,
     "unlock_cost_tier_0": 150,
@@ -4316,7 +4316,7 @@
   {
     "level_id": "LV51",
     "description": "Strategic Land and Port Screening Act",
-    "cooldown": 7488,
+    "cooldown": 1248,
     "tier": 2,
     "unlock_cost_vacant": 200,
     "unlock_cost_tier_0": 150,
@@ -4394,7 +4394,7 @@
   {
     "level_id": "LV52",
     "description": "Inbound Tourism Visa Waiver Act",
-    "cooldown": 7488,
+    "cooldown": 1248,
     "tier": 2,
     "unlock_cost_vacant": 200,
     "unlock_cost_tier_0": 150,
@@ -4472,7 +4472,7 @@
   {
     "level_id": "LV53",
     "description": "Chishima Joint Economic Activity Act",
-    "cooldown": 7488,
+    "cooldown": 1248,
     "tier": 1,
     "unlock_cost_vacant": 100,
     "unlock_cost_tier_0": 80,
@@ -4547,7 +4547,7 @@
   {
     "level_id": "LV54",
     "description": "Tomari Nuclear Restart Act",
-    "cooldown": 7488,
+    "cooldown": 1248,
     "tier": 2,
     "unlock_cost_vacant": 200,
     "unlock_cost_tier_0": 150,
@@ -4622,7 +4622,7 @@
   {
     "level_id": "LV55",
     "description": "Integrated Resort Act",
-    "cooldown": 7488,
+    "cooldown": 1248,
     "tier": 2,
     "unlock_cost_vacant": 200,
     "unlock_cost_tier_0": 150,
@@ -4697,7 +4697,7 @@
   {
     "level_id": "LV56",
     "description": "Civil Service Merit Act",
-    "cooldown": 7488,
+    "cooldown": 1248,
     "tier": 2,
     "unlock_cost_vacant": 200,
     "unlock_cost_tier_0": 150,
@@ -4778,7 +4778,7 @@
   {
     "level_id": "LV57",
     "description": "Regional Minimum Wage Act",
-    "cooldown": 7488,
+    "cooldown": 1248,
     "tier": 2,
     "unlock_cost_vacant": 200,
     "unlock_cost_tier_0": 150,
@@ -4853,7 +4853,7 @@
   {
     "level_id": "LV58",
     "description": "Independent Election Commission Act",
-    "cooldown": 7488,
+    "cooldown": 1248,
     "tier": 2,
     "unlock_cost_vacant": 200,
     "unlock_cost_tier_0": 150,
@@ -4931,7 +4931,7 @@
   {
     "level_id": "LV59",
     "description": "Moral Education Curriculum Act",
-    "cooldown": 7488,
+    "cooldown": 1248,
     "tier": 2,
     "unlock_cost_vacant": 200,
     "unlock_cost_tier_0": 150,
@@ -5006,7 +5006,7 @@
   {
     "level_id": "LV60",
     "description": "Foreign Resident Local Suffrage Act",
-    "cooldown": 7488,
+    "cooldown": 1248,
     "tier": 2,
     "unlock_cost_vacant": 200,
     "unlock_cost_tier_0": 150,
@@ -5261,7 +5261,7 @@
   {
     "level_id": "LV63",
     "description": "Wilderness and Wildlife Protection Act",
-    "cooldown": 7488,
+    "cooldown": 1248,
     "tier": 1,
     "unlock_cost_vacant": 100,
     "unlock_cost_tier_0": 80,
@@ -5342,7 +5342,7 @@
   {
     "level_id": "LV64",
     "description": "Rural Hospital Network Act",
-    "cooldown": 7488,
+    "cooldown": 1248,
     "tier": 2,
     "unlock_cost_vacant": 200,
     "unlock_cost_tier_0": 150,
@@ -5423,7 +5423,7 @@
   {
     "level_id": "LV65",
     "description": "Digital Identity Card Act",
-    "cooldown": 7488,
+    "cooldown": 1248,
     "tier": 1,
     "unlock_cost_vacant": 100,
     "unlock_cost_tier_0": 80,
@@ -5498,7 +5498,7 @@
   {
     "level_id": "LV66",
     "description": "Public Broadcasting Independence Act",
-    "cooldown": 7488,
+    "cooldown": 1248,
     "tier": 1,
     "unlock_cost_vacant": 100,
     "unlock_cost_tier_0": 80,
@@ -5573,7 +5573,7 @@
   {
     "level_id": "LV67",
     "description": "Political Donation Transparency Act",
-    "cooldown": 7488,
+    "cooldown": 1248,
     "tier": 2,
     "unlock_cost_vacant": 200,
     "unlock_cost_tier_0": 150,
@@ -5654,7 +5654,7 @@
   {
     "level_id": "LV68",
     "description": "Corporate Tax Reduction Act",
-    "cooldown": 7488,
+    "cooldown": 1248,
     "tier": 2,
     "unlock_cost_vacant": 200,
     "unlock_cost_tier_0": 150,
@@ -5735,7 +5735,7 @@
   {
     "level_id": "LV69",
     "description": "Carbon Levy Act",
-    "cooldown": 7488,
+    "cooldown": 1248,
     "tier": 2,
     "unlock_cost_vacant": 200,
     "unlock_cost_tier_0": 150,
@@ -5810,7 +5810,7 @@
   {
     "level_id": "LV70",
     "description": "Fisheries Quota Modernization Act",
-    "cooldown": 7488,
+    "cooldown": 1248,
     "tier": 1,
     "unlock_cost_vacant": 100,
     "unlock_cost_tier_0": 80,
@@ -5885,7 +5885,7 @@
   {
     "level_id": "LV71",
     "description": "Shipbuilding and Defense Industry Act",
-    "cooldown": 7488,
+    "cooldown": 1248,
     "tier": 2,
     "unlock_cost_vacant": 200,
     "unlock_cost_tier_0": 150,
@@ -5963,7 +5963,7 @@
   {
     "level_id": "LV72",
     "description": "Constitutional Review Commission Act",
-    "cooldown": 7488,
+    "cooldown": 1248,
     "tier": 1,
     "unlock_cost_vacant": 100,
     "unlock_cost_tier_0": 80,
@@ -6041,7 +6041,7 @@
   {
     "level_id": "LV73",
     "description": "Japan Customs and Border Cooperation Act",
-    "cooldown": 7488,
+    "cooldown": 1248,
     "tier": 1,
     "unlock_cost_vacant": 100,
     "unlock_cost_tier_0": 80,
@@ -6119,7 +6119,7 @@
   {
     "level_id": "LV74",
     "description": "Chishima Resource Development Agreement Act",
-    "cooldown": 7488,
+    "cooldown": 1248,
     "tier": 1,
     "unlock_cost_vacant": 100,
     "unlock_cost_tier_0": 80,
@@ -6194,7 +6194,7 @@
   {
     "level_id": "LV75",
     "description": "Yezo–China Trade Normalization Act",
-    "cooldown": 7488,
+    "cooldown": 1248,
     "tier": 2,
     "unlock_cost_vacant": 200,
     "unlock_cost_tier_0": 150,
@@ -6269,7 +6269,7 @@
   {
     "level_id": "LV76",
     "description": "Farm Succession Support Act",
-    "cooldown": 7488,
+    "cooldown": 1248,
     "tier": 1,
     "unlock_cost_vacant": 100,
     "unlock_cost_tier_0": 80,
@@ -6344,7 +6344,7 @@
   {
     "level_id": "LV77",
     "description": "University Autonomy and Research Funding Act",
-    "cooldown": 7488,
+    "cooldown": 1248,
     "tier": 1,
     "unlock_cost_vacant": 100,
     "unlock_cost_tier_0": 80,
@@ -6419,7 +6419,7 @@
   {
     "level_id": "LV78",
     "description": "Workplace Equality Act",
-    "cooldown": 7488,
+    "cooldown": 1248,
     "tier": 2,
     "unlock_cost_vacant": 200,
     "unlock_cost_tier_0": 150,
@@ -6494,7 +6494,7 @@
   {
     "level_id": "LV79",
     "description": "Parental Leave and Childcare Act",
-    "cooldown": 7488,
+    "cooldown": 1248,
     "tier": 1,
     "unlock_cost_vacant": 100,
     "unlock_cost_tier_0": 80,
@@ -6569,7 +6569,7 @@
   {
     "level_id": "LV80",
     "description": "Public Safety Surveillance Act",
-    "cooldown": 7488,
+    "cooldown": 1248,
     "tier": 2,
     "unlock_cost_vacant": 200,
     "unlock_cost_tier_0": 150,
@@ -6650,7 +6650,7 @@
   {
     "level_id": "LV81",
     "description": "Local Government Mergers Act",
-    "cooldown": 7488,
+    "cooldown": 1248,
     "tier": 1,
     "unlock_cost_vacant": 100,
     "unlock_cost_tier_0": 80,
@@ -6728,7 +6728,7 @@
   {
     "level_id": "LV82",
     "description": "Party Leadership Selection Act",
-    "cooldown": 7488,
+    "cooldown": 1248,
     "tier": 0,
     "unlock_cost_vacant": 50,
     "unlock_cost_tier_0": 40,

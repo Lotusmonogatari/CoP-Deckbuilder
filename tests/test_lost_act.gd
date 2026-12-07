@@ -80,6 +80,12 @@ func test_a_real_vote_replaces_an_absent_entry_but_not_a_real_one() -> void:
 	var bill_id := str(source.get("bill_id", ""))
 	_lose_until_the_level_ends()
 	assert_true(StatuteBook.is_absent(GameState.statute_book, bill_id))
+	# The absent entry's own result is chance; make it a narrow failure, the kind that comes back.
+	var absent_law: Dictionary = GameState.statute_book[GameState.statute_book.size() - 1]
+	absent_law["passed"] = false
+	absent_law["yes"] = 40
+	absent_law["no"] = 30
+	absent_law["abstain"] = 31
 	var bill := BattleSetup.enriched_floor_vote(source)
 	var result := {"totals": {"Yes": 60, "No": 30, "Abstain": 11}, "passed": true}
 	GameState.record_floor_vote(bill, result, "Yes")
@@ -97,55 +103,74 @@ func test_the_record_row_wording_for_an_absent_entry() -> void:
 	office.free()
 
 
-func test_the_levels_replay_timer_is_7488_hours() -> void:
+func test_the_levels_replay_timer_is_1248_hours() -> void:
 	for level: Dictionary in DataDB.levels:
 		for slot in range(1, 11):
 			var raw: Variant = level.get("stage_%d" % slot)
 			if raw != null and str(raw).begins_with("BI"):
-				assert_eq(int(level["cooldown"]), 7488, str(level["level_id"]))
+				assert_eq(int(level["cooldown"]), 1248, str(level["level_id"]))
 				assert_eq(str(level["one_time"]), "No", str(level["level_id"]))
 				break
 
 
-# --- who comes back (Cameron, 2026-11-13) -----------------------------------
+# --- who comes back (Cameron, 2026-12-07: the bill's own result decides) ---------
 
-func _vote_on_the_act(level_id: String, choice: String) -> Dictionary:
+const PASSES := {"totals": {"Yes": 55, "No": 36, "Abstain": 10}, "passed": true}
+const FAILS_NARROWLY := {"totals": {"Yes": 40, "No": 50, "Abstain": 11}, "passed": false}
+const FAILS_REJECTED := {"totals": {"Yes": 40, "No": 52, "Abstain": 9}, "passed": false}
+
+
+func _vote_on_the_act(level_id: String, choice: String, result: Dictionary) -> Dictionary:
 	_begin_act(level_id)
 	var level := DataDB.get_level(level_id)
-	var source := GameState.level_bill()
-	var bill := BattleSetup.enriched_floor_vote(source)
-	var result := {"totals": {"Yes": 55, "No": 36, "Abstain": 10}, "passed": true}
+	var bill := BattleSetup.enriched_floor_vote(GameState.level_bill())
 	GameState.record_floor_vote(bill, result, choice)
 	return level
 
 
-func test_an_act_the_player_voted_aye_or_nay_on_never_comes_back() -> void:
-	for choice in ["Yes", "No"]:
+func test_an_act_that_passed_never_comes_back_whatever_the_player_voted() -> void:
+	for choice in ["Yes", "No", "Abstain"]:
 		GameState.statute_book = []
-		var level := _vote_on_the_act("LV35", choice)
+		var level := _vote_on_the_act("LV35", choice, PASSES)
 		assert_true(GameState.act_is_settled(level), choice)
 
 
-func test_an_act_the_player_abstained_on_comes_back() -> void:
-	var level := _vote_on_the_act("LV35", "Abstain")
-	assert_false(GameState.act_is_settled(level))
-	assert_true(StatuteBook.is_replaceable(GameState.statute_book, str(GameState.level_bill()["bill_id"])))
+func test_an_act_rejected_by_51_or_more_nays_never_comes_back_whatever_the_player_voted() -> void:
+	for choice in ["Yes", "No", "Abstain"]:
+		GameState.statute_book = []
+		var level := _vote_on_the_act("LV35", choice, FAILS_REJECTED)
+		assert_true(GameState.act_is_settled(level), choice)
 
 
-func test_an_act_the_player_was_absent_for_comes_back() -> void:
+func test_an_act_that_failed_with_under_51_nays_comes_back_whatever_the_player_voted() -> void:
+	for choice in ["Yes", "No", "Abstain"]:
+		GameState.statute_book = []
+		var level := _vote_on_the_act("LV35", choice, FAILS_NARROWLY)
+		assert_false(GameState.act_is_settled(level), choice)
+		assert_true(StatuteBook.is_replaceable(GameState.statute_book, str(GameState.level_bill()["bill_id"])), choice)
+
+
+func test_an_act_the_player_was_absent_for_follows_the_same_rule() -> void:
 	_begin_act("LV36")
 	var level := DataDB.get_level("LV36")
 	_lose_until_the_level_ends()
-	assert_false(GameState.act_is_settled(level))
+	var law: Dictionary = GameState.statute_book[GameState.statute_book.size() - 1]
+	law["passed"] = false
+	law["yes"] = 40
+	law["no"] = 30
+	law["abstain"] = 31
+	assert_false(GameState.act_is_settled(level), "failed with 30 Nays")
+	law["no"] = 52
+	law["abstain"] = 9
+	assert_true(GameState.act_is_settled(level), "failed with 52 Nays")
 
 
-func test_a_later_real_vote_replaces_an_abstained_entry_but_an_aye_is_final() -> void:
-	var level := _vote_on_the_act("LV37", "Abstain")
+func test_a_later_vote_replaces_a_narrow_failure_but_a_law_is_final() -> void:
+	var level := _vote_on_the_act("LV37", "Abstain", FAILS_NARROWLY)
 	var bill_id := str(GameState.level_bill()["bill_id"])
 	var bill := BattleSetup.enriched_floor_vote(GameState.level_bill())
-	var result := {"totals": {"Yes": 60, "No": 30, "Abstain": 11}, "passed": true}
-	GameState.record_floor_vote(bill, result, "Yes")
+	GameState.record_floor_vote(bill, PASSES, "Yes")
 	assert_true(StatuteBook.player_took_a_side(GameState.statute_book, bill_id), "the Aye replaced the abstention")
-	GameState.record_floor_vote(bill, result, "No")
+	GameState.record_floor_vote(bill, FAILS_REJECTED, "No")
 	assert_eq(str(GameState.statute_book[GameState.statute_book.size() - 1]["player_vote"]), "Yes", "and stays")
 	assert_true(GameState.act_is_settled(level))

@@ -259,6 +259,17 @@ func act(engine: BattleEngine, acting_id: String, opponent_result: Dictionary) -
 		art.expression = NEUTRAL
 
 
+## Whether a played card hurts them, from the engine's result (Cameron, 2026-12-07): arguing them down, a gain that wins people off their
+## side of the bar, and, in a press conference where an attack changes no bar, any attack at all. Pure.
+static func is_hit(result: Dictionary, press_conference: bool) -> bool:
+	var applied: Dictionary = result.get("applied", {})
+	if int(applied.get("opponent_lost", 0)) > 0:
+		return true
+	if int((applied.get("gain_split", {}) as Dictionary).get("from_other_side", 0)) > 0:
+		return true
+	return press_conference and int((result.get("effect", {}) as Dictionary).get("opp_minus", 0)) > 0
+
+
 ## A card just landed on them: the damaged face for a moment, then back to
 ## whatever show_state() last decided. Shown only when the card actually
 ## cost them something.

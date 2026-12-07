@@ -3231,3 +3231,12 @@ The first quick gate after the import found five failures, all fixed: Claude's L
 | Stage transition cues | A staff member speaking keeps the blue and the slide from the left, but their name block now sits on the right of the cue; the player's name stays on the left (`CueBanner.say(..., tag_right)`, test in `test_cue_banner.gd`). The Level Intro's staff cues follow the same rule (Cameron, same day). |
 | XP becomes PC | The one place the code's "XP" reached the screen was a Staff Assignments task's reward or penalty ("XP +3"); it now reads **PC +3** (Text `assign.name_xp` is "PC", used by both the plan's totals and a task's own lines). A new test (`test_no_xp_on_screen.gd`) fails the build if any Text sentence says "XP", and `test_staff_assignments_view.gd` checks every task's reward, penalty and due penalty. The workbook's structured columns (a task's `XP:2`, a backing's `effect_target`) keep the code's name, as they are never shown. |
 | Bug report: Office broke after a new week (Yezo Office, Android) | The End of Week Payments box stood about a thousand pixels tall over the room. Its red "Funds are short by" line, shown for the first time that week, had never been laid out, so it was measured at no width (one letter per row) and pushed everything around. Every line in the box now has a floor to wrap at (`DuesBox.LINE_FLOOR`); `test_dues_box_height.gd` reproduces it (4,816 px before, a few hundred after). |
+
+## Opponent damaged face on gains and press attacks; bills return by their result (2026-12-07, Cameron)
+
+| Item | What changed |
+|---|---|
+| Gain moves that cost the opponent | A card that gains support and takes people off the opponent's side now also shows the opponent's damaged face (`OpponentPresenter.is_hit`). A gain that only takes undecided people does not. |
+| Press Conference attacks | The press room has no bar to lose, so every attack card the player plays there shows the damaged face. |
+| Bills that come back | The bill's own result decides, not the player's vote. Passed, or failed with 51 or more Nay votes: never comes back. Failed with 50 or fewer Nays: returns after 1,248 hours (six months), whatever the player voted or if they were absent. The 50 Act levels' Cooldown goes from 7,488 to 1,248 in the Levels tab. A passed bill stays gone (my reading, since the examples were all failures; say if a law should be votable again). |
+| Tests | `test_opponent_faces.gd` (hit rules); `test_lost_act.gd` rewritten for the new rule and the 1,248-hour timer. |
