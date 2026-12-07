@@ -193,3 +193,13 @@ func _fix_pool() -> void:
 	for i in ids.size():
 		pool.append(StaffTasks._entry(StaffTasks.task_for(DataDB.staff_tasks, ids[i]), i, {}))
 	GameState.staff_day_pool = pool
+
+
+func test_no_task_reward_or_penalty_reads_xp() -> void:
+	# Cameron, 2026-12-07: the currency is Political Capital, PC on screen; a task's change must never read "XP".
+	for task: Dictionary in DataDB.staff_tasks:
+		for column: String in ["strong_reward", "poor_penalty", "due_penalty"]:
+			var words := StaffAssignmentsView.effects_text(StaffTasks.parse_effects(task.get(column)))
+			assert_false(words.contains("XP"), "%s %s reads '%s'" % [task.get("task_id", "?"), column, words])
+	var shown := StaffAssignmentsView.effects_text([{"name": "XP", "amount": 3}])
+	assert_eq(shown, "%s +3" % Text.say("assign.name_xp"))

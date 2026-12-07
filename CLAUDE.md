@@ -447,3 +447,4 @@ The September and October 2026 work is summarized at the top of `design/CHANGELO
 - The Codex lists only found entries, arrows cross categories, and Browse the Shelves is the one way in (2026-12-07, Cameron; branch `ccr-f53f8c6a-hvcfh4`)
 - The 98 Batch Q documents shown; the family name is Tsujikono, no macron and no "ou" (2026-12-07, Cameron; branch `ccr-f53f8c6a-hvcfh4`)
 - The speaker's name plate rests on the cue card and rises when the card grows (2026-12-07, Cameron; branch `ccr-f53f8c6a-hvcfh4`)
+- A tester's report and Cameron's notes: concourse tracks button visible, staff names on the right of transition cues, PC for XP in Staff Assignments, the payments box no longer grows tall (2026-12-07, Cameron; branch `ccr-f53f8c6a-hvcfh4`)

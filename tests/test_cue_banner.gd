@@ -50,3 +50,16 @@ func test_a_phase_line_is_shown_unslanted_in_gold() -> void:
 	_banner.say(CueBanner.PHASE, "New phase", "Open Debate!", "No more questions.")
 	assert_true(_banner.is_showing())
 	assert_eq(_banner.current_line(), "Open Debate!")
+
+
+func test_a_name_block_sits_left_for_the_player_and_right_when_asked() -> void:
+	# Cameron, 2026-12-07: staff in a stage transition are blue like the player but name themselves on the right.
+	_banner.say(CueBanner.PLAYER, "Kenshin Sako", "A thought.")
+	assert_eq(_banner._tag.size_flags_horizontal, Control.SIZE_SHRINK_BEGIN, "the player's name stays on the left")
+	_banner.skip()
+	_banner.say(CueBanner.PLAYER, "Sheen Donald", "A staff line.", "", Color(0, 0, 0, 0), true)
+	assert_eq(_banner._tag.size_flags_horizontal, Control.SIZE_SHRINK_END, "a staff name sits on the right")
+	assert_eq(_banner._tag_box.bg_color, CueBanner.PLAYER_COLOUR, "and stays blue")
+	_banner.skip()
+	_banner.say(CueBanner.OPPONENT, "Someone", "An opponent line.")
+	assert_eq(_banner._tag.size_flags_horizontal, Control.SIZE_SHRINK_END, "an opponent's stays on the right")
