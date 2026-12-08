@@ -92979,7 +92979,7 @@
       "ST294"
     ],
     "cue_1": "A cousin of mine moved to Tokyo after graduating in Hakodate because there was nothing here. I'd like the next graduate to have a choice.",
-    "cue_2": "I went through the trade ministry's permit data line by line, and three years is simply too long.",
+    "cue_2": "I went through the ministry's permit data line by line, and three years is simply too long.",
     "cue_3": "My district lost a paper mill and a parts plant in the same decade. I'd like to give it a chance at the next employer.",
     "cue_4": "I'll vote yes, and I'll explain it at the chamber of commerce and the union hall in my district, both.",
     "cue_5": "The minimum wage stays in force in every zone. That was my condition, and the bill meets it.",
@@ -92998,7 +92998,7 @@
     "stage_ids": [
       "ST294"
     ],
-    "cue_1": "I asked the labor ministry about overtime myself, and their written answer is in the committee file.",
+    "cue_1": "I asked the ministry about overtime myself, and their written answer is in the committee file.",
     "cue_2": "I hear the member's concern about inspections, but the ministry put its commitment in writing.",
     "cue_3": "I won't pretend the annex is perfect. I'd just ask the member what doing nothing has done for Tomakomai.",
     "cue_4": "I listened carefully today, and I'm still where I was in committee.",
@@ -93138,9 +93138,9 @@
     "stage_ids": [
       "ST294"
     ],
-    "cue_1": "The trade ministry's survey shows investors choosing Kyushu and Busan because of our permit times. Has the member read it?",
+    "cue_1": "The ministry's survey shows investors choosing Kyushu and Busan because of our permit times. Has the member read it?",
     "cue_2": "What happens to employment in Tomakomai if nothing changes? Does the member have a forecast at all?",
-    "cue_3": "The labor ministry's series shows manufacturing jobs falling every year in all three cities.",
+    "cue_3": "The ministry's series shows manufacturing jobs falling every year in all three cities.",
     "cue_4": "How much does one new plant add to a port town's tax base? The number's in the policy report, and it's large.",
     "cue_5": "If this fails, the next plant goes to Busan. I think that's a bigger risk than the annex.",
     "bill_ids": [
@@ -93159,7 +93159,7 @@
       "ST294"
     ],
     "cue_1": "New employers bring new payroll tax, and the three cities' budgets have been shrinking for a decade.",
-    "cue_2": "The trade ministry estimates faster permits cut the cost of starting a plant by about a fifth.",
+    "cue_2": "The ministry estimates faster permits cut the cost of starting a plant by about a fifth.",
     "cue_3": "The model shows the zones paying back their tax breaks within eight years. I'd encourage every member to read it.",
     "cue_4": "We already spend on the port and the rail line. The zones finally make that spending pay off.",
     "cue_5": "Every investor who picks Tomakomai over Busan keeps a plant's worth of jobs on this island.",
@@ -93180,7 +93180,7 @@
     ],
     "cue_1": "The member's wage data comes from zones where there's no wage floor at all. Ours keeps the minimum wage. Doesn't that matter?",
     "cue_2": "The cost of waiting is right there in the survey: projects lost to Busan and Taiwan.",
-    "cue_3": "The labor ministry's letter says inspections continue at the same rate. Doesn't that answer the question?",
+    "cue_3": "The ministry's letter says inspections continue at the same rate. Doesn't that answer the question?",
     "cue_4": "The member uses the worst zone on record every time. Why not the median?",
     "cue_5": "The section on payroll tax is in the same report. Would the member quote that too?",
     "bill_ids": [
@@ -93300,7 +93300,7 @@
     ],
     "cue_1": "I never said there was no risk. I said it was manageable, which is easier to defend.",
     "cue_2": "The member's question about inspections will get a full answer once the zones are operating.",
-    "cue_3": "Exploitation in the zones? The labor ministry tells me it's on their list somewhere.",
+    "cue_3": "Exploitation in the zones? The ministry tells me it's on their list somewhere.",
     "cue_4": "Amendments are welcome, and the drafting office will get to them after the vote.",
     "cue_5": "I think the port authority understands my position perfectly, and they're the ones who asked.",
     "bill_ids": [
@@ -93518,7 +93518,7 @@
     "stage_ids": [
       "ST294"
     ],
-    "cue_1": "I read the labor ministry's comparison of overseas zones, and median wages fell in most of them. Has the sponsor read it?",
+    "cue_1": "I read the ministry's comparison of overseas zones, and median wages fell in most of them. Has the sponsor read it?",
     "cue_2": "Tax holidays end, and employers often move to the next one. How many stayed in the zones abroad?",
     "cue_3": "I asked a staffing agency in my district what looser contracts would mean. They said more short placements and less training.",
     "cue_4": "The investors would set the final cost of three zones. A single pilot zone at least comes with a budget we can see.",
@@ -93700,7 +93700,7 @@
     ],
     "cue_1": "I support this because my constituents miss hospital appointments in Sapporo when the trains are late.",
     "cue_2": "I rode the Aomori freight run with the shippers' association, and they convinced me the tunnel bottleneck is real.",
-    "cue_3": "The tourism ministry's arrivals data for Niseko made the case for me. Shorter trips mean longer seasons.",
+    "cue_3": "The ministry's arrivals data for Niseko made the case for me. Shorter trips mean longer seasons.",
     "cue_4": "I'll vote yes, and I'll explain it on the platform at Oshamambe the weekend after.",
     "cue_5": "The contractors bill us for every idle month. Finishing sooner is the cheaper path, and I've checked the table.",
     "bill_ids": [
@@ -93860,7 +93860,7 @@
     ],
     "cue_1": "The railway's own data shows freight through the Seikan Tunnel running slower than it did twenty years ago. Has the member read it?",
     "cue_2": "What does the member think happens to freight costs if the rail route stays shared? Is there a forecast?",
-    "cue_3": "The tourism ministry's series shows Niseko arrivals falling every year the trip stayed over eight hours.",
+    "cue_3": "The ministry's series shows Niseko arrivals falling every year the trip stayed over eight hours.",
     "cue_4": "How much does a month of tunnel crews on standby cost? It's on page twelve, and it's not small.",
     "cue_5": "If this fails, freight goes back to the ferries and the trucks. I think that's a bigger risk than the overruns.",
     "bill_ids": [
@@ -94422,7 +94422,7 @@
     "cue_2": "I read the coast guard's rescue modeling twice, and halving the response time is reason enough for me.",
     "cue_3": "My district builds ships in Hakodate. I'd rather they build cutters for our own waters than repair foreign freighters.",
     "cue_4": "I'll vote yes, and I'll explain it at the fishermen's memorial in Nemuro the same week.",
-    "cue_5": "These vessels sail inside our own waters. I've checked the foreign ministry's opinion, and it agrees.",
+    "cue_5": "These vessels sail inside our own waters. I've checked the Ministry of Foreign Affairs's opinion, and it agrees.",
     "bill_ids": [
       "BI05"
     ],
@@ -94438,7 +94438,7 @@
     "stage_ids": [
       "ST296"
     ],
-    "cue_1": "I called the foreign ministry's Russia desk after the committee hearing. They told me patrols in our own waters aren't the problem; secrecy is.",
+    "cue_1": "I called the Ministry of Foreign Affairs's Russia desk after the committee hearing. They told me patrols in our own waters aren't the problem; secrecy is.",
     "cue_2": "I hear the concern about staffing Etorofu, but the crews rotate every three months under the annex.",
     "cue_3": "I won't pretend Moscow will be pleased. I'd just ask the member what pleasing Moscow has done for the islanders lately.",
     "cue_4": "I took the member's concerns to the coast guard after committee. Their answers satisfied me, and the letter is public.",
@@ -94578,7 +94578,7 @@
     "stage_ids": [
       "ST296"
     ],
-    "cue_1": "The defense ministry's map shows a radar gap north of Etorofu wider than a prefecture. Has the member looked at it?",
+    "cue_1": "The Ministry of War's map shows a radar gap north of Etorofu wider than a prefecture. Has the member looked at it?",
     "cue_2": "What are the current rescue response times in the northern islands? I'd like to know if the member has the figure.",
     "cue_3": "The coast guard logged more Russian exercises near the islands every year for five years. That's their data, not mine.",
     "cue_4": "How much did we spend repairing the Shikotan cutter last year? It's in the annex, and it's climbing.",
@@ -94621,7 +94621,7 @@
     "cue_1": "The member's escalation data comes from radar on contested ground elsewhere. Our islands aren't contested in our law, are they?",
     "cue_2": "The cutter's maintenance logs show the cost of waiting, year after year.",
     "cue_3": "Crews rotate every three months under the staffing annex. Has the member read that section?",
-    "cue_4": "The member assumes Moscow cancels every fishing license. The foreign ministry rates that unlikely. Why assume the worst?",
+    "cue_4": "The member assumes Moscow cancels every fishing license. The Ministry of Foreign Affairs rates that unlikely. Why assume the worst?",
     "cue_5": "The rescue section is in the same defense assessment. Would the member read that too?",
     "bill_ids": [
       "BI05"
@@ -94681,7 +94681,7 @@
     "cue_1": "Threaten me over Moscow all you like. The names on the Nemuro memorial already decided my vote.",
     "cue_2": "Don't lecture me about peace from the side with no plan for the next rescue.",
     "cue_3": "The member calls it provocation. The islanders call it being noticed.",
-    "cue_4": "The foreign ministry's warnings are a fine place to hide if you never want to fund a rescue boat.",
+    "cue_4": "The Ministry of Foreign Affairs's warnings are a fine place to hide if you never want to fund a rescue boat.",
     "cue_5": "Lean on me all you like. The fishers of Nemuro have been leaning on me for years.",
     "bill_ids": [
       "BI05"
@@ -94699,7 +94699,7 @@
       "ST296"
     ],
     "cue_1": "I hear the member's newfound affection for Moscow arrived with a timber import contract. Strange, isn't it?",
-    "cue_2": "I hear the member asked the defense ministry for a coast guard station in their own district last year.",
+    "cue_2": "I hear the member asked the Ministry of War for a coast guard station in their own district last year.",
     "cue_3": "I hear a trading firm with offices in Vladivostok helped fund the member's last campaign. Is that right?",
     "cue_4": "The member's peace group has some interesting donors. I'm told several of them import Russian crab.",
     "cue_5": "I hear the member never misses the Russian trade delegation's reception. Must be the canapés.",
@@ -94738,7 +94738,7 @@
     "stage_ids": [
       "ST296"
     ],
-    "cue_1": "Escalation risk? The defense ministry calls it acceptable, and I find their judgment very convenient.",
+    "cue_1": "Escalation risk? The Ministry of War calls it acceptable, and I find their judgment very convenient.",
     "cue_2": "The member's question about the allies will be answered once the allies are informed.",
     "cue_3": "Staffing on Etorofu? I hear the coast guard is very optimistic.",
     "cue_4": "Amendments about rescue duties would be welcome in next year's defense bill.",
@@ -94760,7 +94760,7 @@
     ],
     "cue_1": "I've asked the coast guard who would staff a radar post on Etorofu in February. Their answer was a recruitment plan, not a crew. Is that enough?",
     "cue_2": "I asked the cooperative in Nemuro how many fishing crews were harmed by Russian patrols last year. They couldn't name one. Can the sponsors?",
-    "cue_3": "I read the foreign ministry's six-page assessment of how Moscow would read this radar. Did the sponsors read past page one?",
+    "cue_3": "I read the Ministry of Foreign Affairs's six-page assessment of how Moscow would read this radar. Did the sponsors read past page one?",
     "cue_4": "The bill funds new vessels but never says where they'll be built or when the first sails. Why not?",
     "cue_5": "The sponsors want to show resolve. I'd like to know what we do the first time a Russian frigate shadows our new cutter.",
     "bill_ids": [
@@ -94798,11 +94798,11 @@
     "stage_ids": [
       "ST296"
     ],
-    "cue_1": "I hear the sponsors say patrols break no agreement, but the foreign ministry still warned us, didn't it?",
+    "cue_1": "I hear the sponsors say patrols break no agreement, but the Ministry of Foreign Affairs still warned us, didn't it?",
     "cue_2": "Talking about resolve doesn't answer what Moscow does next.",
     "cue_3": "I said in committee I'd back rescue vessels and shared patrols first. That's still my answer.",
     "cue_4": "A recruitment plan isn't a crew, and the sponsors know it.",
-    "cue_5": "I'll keep raising the foreign ministry's assessment until the sponsors answer it.",
+    "cue_5": "I'll keep raising the Ministry of Foreign Affairs's assessment until the sponsors answer it.",
     "bill_ids": [
       "BI05"
     ],
@@ -94881,7 +94881,7 @@
     "cue_1": "Friends, how many of the sponsors have spent a winter on Shikotan? Could we ask the islanders first?",
     "cue_2": "Friends, has any radar station anywhere calmed a neighbor's navy? I'd like one example.",
     "cue_3": "Friends, I asked the Nemuro crab captains whether radar would make them feel safer. Not one said yes. Have the sponsors asked them?",
-    "cue_4": "Friends, the foreign ministry's warning is missing from the sponsors' summary. Why?",
+    "cue_4": "Friends, the Ministry of Foreign Affairs's warning is missing from the sponsors' summary. Why?",
     "cue_5": "Friends, the sponsors count warships and forget the fishers who share the water. Can we count both?",
     "bill_ids": [
       "BI05"
@@ -94938,9 +94938,9 @@
     "stage_ids": [
       "ST296"
     ],
-    "cue_1": "The foreign ministry rates the radar sites as likely to prompt a Russian response within a year. Why is that buried on page six?",
+    "cue_1": "The Ministry of Foreign Affairs rates the radar sites as likely to prompt a Russian response within a year. Why is that buried on page six?",
     "cue_2": "The sponsors priced the vessels. Have they priced crews, Etorofu housing and twenty years of maintenance?",
-    "cue_3": "Which allies were consulted? The defense ministry hasn't said.",
+    "cue_3": "Which allies were consulted? The Ministry of War hasn't said.",
     "cue_4": "Fuel, housing and heated radar posts all cost money, and I can't find any of it in the figures.",
     "cue_5": "Where are the figures on Russian responses to radar elsewhere? I'd like to see them.",
     "bill_ids": [
@@ -94958,8 +94958,8 @@
     "stage_ids": [
       "ST296"
     ],
-    "cue_1": "The foreign ministry calls escalation the main risk, and by its own assessment the radar raises it.",
-    "cue_2": "The defense ministry's alternatives table shows shared patrols at a fraction of the cost.",
+    "cue_1": "The Ministry of Foreign Affairs calls escalation the main risk, and by its own assessment the radar raises it.",
+    "cue_2": "The Ministry of War's alternatives table shows shared patrols at a fraction of the cost.",
     "cue_3": "I asked the coast guard what the old Nemuro radar post costs to run each year. It's more than it cost to build.",
     "cue_4": "I asked the Nemuro cooperative what they earn from the Russian-access fishing grounds each year. The figure made me reconsider this whole bill.",
     "cue_5": "The Hakodate yard's last three contracts ran late. Why would this one be different?",
@@ -95018,7 +95018,7 @@
     "stage_ids": [
       "ST296"
     ],
-    "cue_1": "I'd suggest the yes votes read the foreign ministry's assessment before the defense brochure.",
+    "cue_1": "I'd suggest the yes votes read the Ministry of Foreign Affairs's assessment before the defense brochure.",
     "cue_2": "The fishing families from Nemuro drove six hours to sit in that gallery. They deserve a vote they can live with.",
     "cue_3": "Members who side with the contractors today will find the islanders remember it.",
     "cue_4": "I'd guess most of the yes votes come from members who've never seen a Russian warship from a crab boat.",
@@ -95099,7 +95099,7 @@
       "ST296"
     ],
     "cue_1": "I've never opposed protecting the islanders. I've opposed every version of this bill with radar in it.",
-    "cue_2": "My thinking on the fleet keeps evolving, mostly in the direction of the foreign ministry.",
+    "cue_2": "My thinking on the fleet keeps evolving, mostly in the direction of the Ministry of Foreign Affairs.",
     "cue_3": "I've noted the rescue argument carefully, right next to the detained fishers' names.",
     "cue_4": "I'm not against the coast guard, only this bill, with these radar sites.",
     "cue_5": "I hear the defense industry association produced the member's threat numbers. Fascinating work.",
@@ -95139,7 +95139,7 @@
       "ST297"
     ],
     "cue_1": "I support this because the family I just mentioned left a third of their onions in the ground.",
-    "cue_2": "I read the fisheries ministry's vacancy survey twice, and twenty-five percent is a crisis, not a trend.",
+    "cue_2": "I read the ministry's vacancy survey twice, and twenty-five percent is a crisis, not a trend.",
     "cue_3": "Five years is long enough for a worker to learn the job and the language and become part of a town. I like that.",
     "cue_4": "I'll vote yes, and I've already promised the Kitami growers I'll be at their autumn meeting to report back.",
     "cue_5": "Section six requires equal pay with local workers. That was my condition, and the bill meets it.",
@@ -95158,10 +95158,10 @@
     "stage_ids": [
       "ST297"
     ],
-    "cue_1": "I asked the labor ministry about broker fees myself, and section eleven bans them outright. The letter is in the file.",
+    "cue_1": "I asked the ministry about broker fees myself, and section eleven bans them outright. The letter is in the file.",
     "cue_2": "I hear the concern about housing, but the construction ministry's guidance is in the annex.",
     "cue_3": "I won't pretend the old trainee program wasn't a disgrace. I'd just ask the member to read how this bill differs.",
-    "cue_4": "I took the member's concerns to the labor ministry after committee, and their answers satisfied me.",
+    "cue_4": "I took the member's concerns to the ministry after committee, and their answers satisfied me.",
     "cue_5": "The equal-pay clause is in section six. I'd invite the member to read it again.",
     "bill_ids": [
       "BI06"
@@ -95298,7 +95298,7 @@
     "stage_ids": [
       "ST297"
     ],
-    "cue_1": "The fisheries ministry's survey shows processing vacancies above twenty-five percent. Has the member read it?",
+    "cue_1": "The ministry's survey shows processing vacancies above twenty-five percent. Has the member read it?",
     "cue_2": "How many tons of crops went unharvested last fall? I'd like to know if the member has the figure.",
     "cue_3": "The census shows our farm towns losing working-age residents every single year.",
     "cue_4": "I asked the Noboribetsu hot spring association how many guests they turned away last season. Has the member asked them?",
@@ -95318,8 +95318,8 @@
     "stage_ids": [
       "ST297"
     ],
-    "cue_1": "The fisheries ministry estimates filling the vacancies restores about a fifth of the Okhotsk coast's scallop output.",
-    "cue_2": "I asked the finance ministry what one year of visa workers would add to rural tax receipts. The answer would fund a clinic in every farm town.",
+    "cue_1": "The ministry estimates filling the vacancies restores about a fifth of the Okhotsk coast's scallop output.",
+    "cue_2": "I asked the Ministry of Finance what one year of visa workers would add to rural tax receipts. The answer would fund a clinic in every farm town.",
     "cue_3": "Five-year visas cut the training costs employers pay every single season.",
     "cue_4": "The cooperative's bankruptcy figures rise every year the labor shortage does.",
     "cue_5": "Tourist towns that staffed up under earlier programs saw occupancy rise three years running.",
@@ -95419,7 +95419,7 @@
       "ST297"
     ],
     "cue_1": "I'm told the temp agencies that profit from the shortage have been very generous to the opposition lately. Funny, that.",
-    "cue_2": "I hear the member asked the justice ministry to fast-track permits for a resort in their own district.",
+    "cue_2": "I hear the member asked the ministry to fast-track permits for a resort in their own district.",
     "cue_3": "I'm told the member's biggest donor runs a temp agency. That might explain the speech.",
     "cue_4": "I hear the member's family farm hires seasonal workers every summer. From where, I wonder?",
     "cue_5": "I hear the member's campaign office got a call from the union the morning this bill was tabled. What did they ask for, I wonder?",
@@ -95480,7 +95480,7 @@
     ],
     "cue_1": "Who checks that broker fees aren't taken out of a worker's first year of pay? The bill bans them, but I can't find an inspector.",
     "cue_2": "Where will these workers live? I've seen rents in Niseko double in a decade, and the bill doesn't build a single bed.",
-    "cue_3": "I read the labor ministry's report on the trainee program. Did the sponsors read chapter three?",
+    "cue_3": "I read the ministry's report on the trainee program. Did the sponsors read chapter three?",
     "cue_4": "At what wage are employers short of workers? I'd like the sponsors to tell us whether anyone tried paying more.",
     "cue_5": "Which agency inspects a dormitory in Saroma at midnight? I'd like a name.",
     "bill_ids": [
@@ -95660,7 +95660,7 @@
     ],
     "cue_1": "The trainee program study found unpaid wages at a third of inspected employers. Why is that buried?",
     "cue_2": "I asked the Monbetsu clinic how many interpreters it has. The answer was none. Who pays for them?",
-    "cue_3": "Has the labor ministry modeled what a wage increase would do to vacancies? I'd like to see it.",
+    "cue_3": "Has the ministry modeled what a wage increase would do to vacancies? I'd like to see it.",
     "cue_4": "Schooling, clinics and inspections all cost money, and I can't find any of it in the figures.",
     "cue_5": "The vacancy figures come from employer surveys. What were those employers offering to pay?",
     "bill_ids": [
@@ -95678,10 +95678,10 @@
     "stage_ids": [
       "ST297"
     ],
-    "cue_1": "The labor ministry names exploitation and housing as the main risks, and the bill funds neither.",
-    "cue_2": "I found the labor ministry's regional wage comparison in an appendix. In every comparable region, wages stalled. Did the sponsors find it?",
+    "cue_1": "The ministry names exploitation and housing as the main risks, and the bill funds neither.",
+    "cue_2": "I found the ministry's regional wage comparison in an appendix. In every comparable region, wages stalled. Did the sponsors find it?",
     "cue_3": "Housing one worker in a resort town costs more than the program's entire per-worker budget.",
-    "cue_4": "I asked the labor ministry to cost five-year visas across four industries. They told me they hadn't tried.",
+    "cue_4": "I asked the ministry to cost five-year visas across four industries. They told me they hadn't tried.",
     "cue_5": "Broker fees in the old program averaged months of wages. Who's funded to check this time?",
     "bill_ids": [
       "BI06"
