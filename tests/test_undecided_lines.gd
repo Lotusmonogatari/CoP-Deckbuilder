@@ -22,9 +22,20 @@ func _row(id: String, extra: Dictionary) -> Dictionary:
 	return row
 
 
+var _saved := {}
+
+
+func before_each() -> void:
+	_saved = {"opponent_cues": DataDB.opponent_cues, "player_cues": DataDB.player_cues, "parties": DataDB.parties,
+		"floor_votes": DataDB.floor_votes}
+
+
+## Puts back everything a test here replaced, so the tests that run after it see the real data.
 func after_each() -> void:
-	DataDB.opponent_cues = []
-	DataDB.player_cues = []
+	DataDB.opponent_cues = _saved["opponent_cues"]
+	DataDB.player_cues = _saved["player_cues"]
+	DataDB.parties = _saved["parties"]
+	DataDB.floor_votes = _saved["floor_votes"]
 	DataDB._index_opponent_cues()
 	DataDB._index_player_cues()
 
