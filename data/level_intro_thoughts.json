@@ -1033,7 +1033,7 @@
   },
   {
     "level_id": "LV04",
-    "thought_text": "My party first, then the cameras, then the committee. In that order."
+    "thought_text": "My party first, then the cameras, then the committee. And the gallery of guests."
   },
   {
     "level_id": "LV05",
@@ -1045,11 +1045,11 @@
   },
   {
     "level_id": "LV06",
-    "thought_text": "Farm bills are written in rain and prices."
+    "thought_text": "Farm bills are written in rain, soil, and prices."
   },
   {
     "level_id": "LV06",
-    "thought_text": "Helping the party can mean telling it hard truths."
+    "thought_text": "Helping the party can mean telling it hard truths. Otherwise, how am I different than any other face?"
   },
   {
     "level_id": "LV07",
@@ -1057,11 +1057,11 @@
   },
   {
     "level_id": "LV07",
-    "thought_text": "The party wants a champion. I want a plan worth championing."
+    "thought_text": "The party wants a gladiator. I want a party worth going into battle for."
   },
   {
     "level_id": "LV08",
-    "thought_text": "The floor is where the party counts on me in public."
+    "thought_text": "On the floor I can make the most waves with the party … and those packing the gallery."
   },
   {
     "level_id": "LV08",
@@ -1077,11 +1077,11 @@
   },
   {
     "level_id": "LV10",
-    "thought_text": "A market is a town's living room."
+    "thought_text": "A shōtengai is a town's face and heart."
   },
   {
     "level_id": "LV10",
-    "thought_text": "Every shuttered storefront is a story the town stops telling."
+    "thought_text": "Every shuttered storefront in the shōtengai is a family and lost memories."
   },
   {
     "level_id": "LV11",
@@ -1101,23 +1101,23 @@
   },
   {
     "level_id": "LV13",
-    "thought_text": "A craft is a skill someone chose to keep."
+    "thought_text": "A craft is a skill kept alive by choice. A shared memory."
   },
   {
     "level_id": "LV13",
-    "thought_text": "Artisans measure time in apprentices."
+    "thought_text": "Artisans measure time in apprentices. Yet, time does not."
   },
   {
     "level_id": "LV14",
-    "thought_text": "Commuters judge government twice a day."
+    "thought_text": "Commuters judge government twice a day at best and more when we get it wrong."
   },
   {
     "level_id": "LV14",
-    "thought_text": "Every delay is a small broken promise."
+    "thought_text": "Every delay is a small broken promise. A life put on delay. But, is this the right way?"
   },
   {
     "level_id": "LV15",
-    "thought_text": "Tradition asks for respect before it offers trust."
+    "thought_text": "Tradition asks for respect before it offers trust. But, we have to think about new traditions and lives."
   },
   {
     "level_id": "LV15",
@@ -1125,7 +1125,7 @@
   },
   {
     "level_id": "LV16",
-    "thought_text": "Reform is easy to promise and hard to staff."
+    "thought_text": "Reform is easy to promise and hard to fund."
   },
   {
     "level_id": "LV16",
@@ -1133,7 +1133,7 @@
   },
   {
     "level_id": "LV17",
-    "thought_text": "A coalition of the young must outlast its first argument."
+    "thought_text": "A coalition of the young must outlast its first argument among its own members."
   },
   {
     "level_id": "LV17",
@@ -1141,7 +1141,7 @@
   },
   {
     "level_id": "LV18",
-    "thought_text": "Shopkeepers and riders want the same street, used differently."
+    "thought_text": "Shopkeepers and riders want the same street. Do the intentions collide?"
   },
   {
     "level_id": "LV18",
@@ -1225,11 +1225,11 @@
   },
   {
     "level_id": "LV85",
-    "thought_text": "Every offer has a price tag somewhere."
+    "thought_text": "Every offer has a price tag. And a wallet only has so much money."
   },
   {
     "level_id": "LV86",
-    "thought_text": "An open door is a policy too."
+    "thought_text": "An open door is a policy and statement of values."
   },
   {
     "level_id": "LV86",
@@ -1253,7 +1253,7 @@
   },
   {
     "level_id": "LV89",
-    "thought_text": "Roads, clinics and prices: the real agenda."
+    "thought_text": "Roads, clinics, and prices. Not the most savory day for those dealing with all three."
   },
   {
     "level_id": "LV89",
@@ -1277,7 +1277,7 @@
   },
   {
     "level_id": "LV92",
-    "thought_text": "Harvest is when farm towns count what the year gave."
+    "thought_text": "Harvest is when farm towns count what the year gave. And if they will thrive or survive."
   },
   {
     "level_id": "LV92",
@@ -1297,7 +1297,7 @@
   },
   {
     "level_id": "LV94",
-    "thought_text": "Whoever stops me has something to say."
+    "thought_text": "Whoever stops me has something to say. Not all words hold the same degree of thoughtfulness."
   },
   {
     "level_id": "LV95",
@@ -1341,7 +1341,7 @@
   },
   {
     "level_id": "LV102",
-    "thought_text": "Each ward has its own worries."
+    "thought_text": "Each ward has its own worries. I need to prioritize them."
   },
   {
     "level_id": "LV102",
@@ -1397,11 +1397,11 @@
   },
   {
     "level_id": "LV109",
-    "thought_text": "Patients, staff and carers rarely sit together."
+    "thought_text": "Patients, staff, and carers sit together to discuss the hard choices in full detail. Details we might not see in here."
   },
   {
     "level_id": "LV109",
-    "thought_text": "Everyone here sees the same system from a different chair."
+    "thought_text": "Everyone here sees the same system from a different chair. Some chairs are too comfortable and folks fall asleep."
   },
   {
     "level_id": "LV110",
@@ -1409,7 +1409,7 @@
   },
   {
     "level_id": "LV110",
-    "thought_text": "Education debates are really about the future."
+    "thought_text": "Education debates are really about the future. And significant funding without clear outcomes for a generation."
   },
   {
     "level_id": "LV111",
@@ -1417,7 +1417,7 @@
   },
   {
     "level_id": "LV111",
-    "thought_text": "A graduation speech should be short, warm and true."
+    "thought_text": "A graduation speech should be short, warm, and not about the speaker."
   },
   {
     "level_id": "LV112",
@@ -1425,7 +1425,7 @@
   },
   {
     "level_id": "LV112",
-    "thought_text": "Every stall is a small business plan."
+    "thought_text": "Every stall is the small business plan."
   },
   {
     "level_id": "LV113",
@@ -1433,11 +1433,11 @@
   },
   {
     "level_id": "LV113",
-    "thought_text": "Exports start with one good conversation."
+    "thought_text": "Exports start with one good conversation and appreciation for something new."
   },
   {
     "level_id": "LV114",
-    "thought_text": "The party chooses before the voters do."
+    "thought_text": "The party chooses before the voters do. Quality choices or unlimited choices?"
   },
   {
     "level_id": "LV114",
@@ -1449,7 +1449,7 @@
   },
   {
     "level_id": "LV115",
-    "thought_text": "Wakkanai is a long way from the Capitol, by rail and by attention."
+    "thought_text": "Wakkanai is a long way from the Capitol by rail. And what is not visited is forgotten."
   },
   {
     "level_id": "LV116",
@@ -1457,11 +1457,11 @@
   },
   {
     "level_id": "LV116",
-    "thought_text": "A ferry route is diplomacy on water."
+    "thought_text": "A ferry route can adapt to changing tides. Unlike rail and tunnels."
   },
   {
     "level_id": "LV117",
-    "thought_text": "The port wants jobs. The clam boats want guarantees."
+    "thought_text": "The port directors want growth and jobs. The clam boats want to protect their livelihood."
   },
   {
     "level_id": "LV117",
@@ -1473,7 +1473,7 @@
   },
   {
     "level_id": "LV118",
-    "thought_text": "A resort promises jobs and risks everything around it."
+    "thought_text": "A resort promises jobs and risks the future of the very land it sits on."
   },
   {
     "level_id": "LV119",
@@ -1489,7 +1489,7 @@
   },
   {
     "level_id": "LV120",
-    "thought_text": "A tunnel helps travelers. The town above needs something too."
+    "thought_text": "A tunnel helps travelers. The town above needs something to live with."
   },
   {
     "level_id": "LV121",

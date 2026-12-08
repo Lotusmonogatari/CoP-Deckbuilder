@@ -87986,7 +87986,7 @@
       "OP83"
     ],
     "cue_1": "Friend, ten percent at the register is a tax on every customer.",
-    "cue_2": "Ask your district's shopping streets about two more points.",
+    "cue_2": "Ask your district's shopping streets about the cost of each point in tax.",
     "cue_3": "We all love pensioners. Not one of us loves a regressive tax.",
     "cue_4": "Good. Make the case against the tax without slogans.",
     "cue_5": "Stand with us on this, and the shops will remember you.",
@@ -88124,7 +88124,7 @@
       "OP41"
     ],
     "cue_1": "Nemuro's fish shops cannot pass two points on to anyone.",
-    "cue_2": "Come on. Nobody in a fishing town can afford ten percent.",
+    "cue_2": "Come on. Nobody in a fishing town can afford up to ten percent in tax.",
     "cue_3": "I speak for the Kurils here, not for a slogan.",
     "cue_4": "Good. My district will thank you for that vote.",
     "cue_5": "Keep going. Some of your own bench agrees with us.",
@@ -90440,10 +90440,10 @@
     "verb": "attack",
     "opponent_ids": null,
     "cue_1": "Off the record, just between us...",
-    "cue_2": "We hear there is a second document...",
-    "cue_3": "Sources say you knew earlier. Did you...",
+    "cue_2": "We hear there is a second document. One which contradicts you.",
+    "cue_3": "Sources say you knew the real facts earlier. Did you...",
     "cue_4": "Interesting company you were keeping at lunch...",
-    "cue_5": "Someone close to you is talking. Care to comment...",
+    "cue_5": "A member of your own staff is talking, and poking holes in your rhetoric. Care to comment...",
     "stage_ids": [
       "ST19",
       "ST30",
@@ -91155,7 +91155,7 @@
     "cue_2": "The figures support our proposal, line by line.",
     "cue_3": "Every number in our brief is sourced.",
     "cue_4": "Independent analysis backs our members' case.",
-    "cue_5": "The cost is small. The benefit is measured.",
+    "cue_5": "The cost is small. The benefit is measured. Why delay this further?",
     "stage_ids": [
       "ST20",
       "ST28",
@@ -92157,7 +92157,7 @@
     "opponent_ids": null,
     "cue_1": "Colleagues from every bench agree on this finding.",
     "cue_2": "The study unites us more than it divides us.",
-    "cue_3": "We can build on this report together.",
+    "cue_3": "Can we build on this report together?",
     "cue_4": "My colleagues and I read it the same way.",
     "cue_5": "This finding belongs to the whole Assembly.",
     "stage_ids": [
@@ -92224,7 +92224,7 @@
     "verb": "block",
     "opponent_ids": null,
     "cue_1": "Let us not split over one chart.",
-    "cue_2": "We can agree to wait for the full report.",
+    "cue_2": "Can we agree to wait for the full report?",
     "cue_3": "Colleagues, there is no need to rush this.",
     "cue_4": "Let the experts finish before we take sides.",
     "cue_5": "We will review it together, carefully.",
@@ -92295,7 +92295,7 @@
     "cue_2": "The margin of error swallows that difference.",
     "cue_3": "Which year's data is this?",
     "cue_4": "Correlation, not cause. Show me the mechanism.",
-    "cue_5": "The control group is missing.",
+    "cue_5": "The control group is missing in the supposed factual data.",
     "stage_ids": [
       "ST21",
       "ST25",
@@ -92325,10 +92325,10 @@
     "suit": "Data Driven",
     "verb": "attack",
     "opponent_ids": null,
-    "cue_1": "That chart starts its axis at the wrong place.",
+    "cue_1": "That chart starts its axis at the wrong place. What other details are you hiding?",
     "cue_2": "Who peer-reviewed this finding?",
     "cue_3": "How many respondents answered that question?",
-    "cue_4": "The effect size is small. Say so.",
+    "cue_4": "The effect size is small. Why are you not transparent about this?",
     "cue_5": "Has anyone replicated this?",
     "stage_ids": [
       "ST21",
@@ -92359,9 +92359,9 @@
     "suit": "Data Driven",
     "verb": "gain",
     "opponent_ids": null,
-    "cue_1": "The confidence interval excludes zero. It holds.",
-    "cue_2": "Three independent studies agree.",
-    "cue_3": "The method is published, and it is sound.",
+    "cue_1": "The confidence interval excludes zero. Zeroes matter in policy implementation.",
+    "cue_2": "Three independent studies, with no stake in the outcome, agree.",
+    "cue_3": "The method is published, and academics raise it up as a gold standard of methodology.",
     "cue_4": "Replicated twice, with the same result.",
     "cue_5": "The effect is large and the sample is large.",
     "stage_ids": [
@@ -92430,7 +92430,7 @@
     "cue_1": "The sample is too small to conclude that.",
     "cue_2": "That finding did not survive the second test.",
     "cue_3": "The data does not reach significance.",
-    "cue_4": "Show me the raw tables first.",
+    "cue_4": "Show me the raw data first.",
     "cue_5": "Your source is a summary, not the study.",
     "stage_ids": [
       "ST21",
@@ -92635,7 +92635,7 @@
     "cue_2": "That is their think tank talking.",
     "cue_3": "No deal on their cherry-picked numbers.",
     "cue_4": "We know who benefits from that reading.",
-    "cue_5": "Their experts were chosen for the answer.",
+    "cue_5": "Their experts were chosen for the answer. Mine followed the facts.",
     "stage_ids": [
       "ST21",
       "ST25",
@@ -92770,8 +92770,8 @@
     "cue_1": "The report can be read many ways, helpfully...",
     "cue_2": "Let us say the study supports my view, broadly...",
     "cue_3": "I may have seen an early draft. Promising...",
-    "cue_4": "The experts lean my way, informally...",
-    "cue_5": "Some findings are more useful than others...",
+    "cue_4": "The experts lean my way, when asked off the record...",
+    "cue_5": "Some findings are more reliable than others...",
     "stage_ids": [
       "ST21",
       "ST25",
@@ -124721,5 +124721,4081 @@
     "cue_3_side": null,
     "cue_4_side": null,
     "cue_5_side": null
+  },
+  {
+    "cue_id": "OC5518",
+    "suit": "Earnest",
+    "verb": "attack",
+    "opponent_ids": null,
+    "cue_1": "The member opposite has no plan for the next blackout. I have asked twice. Where is it?",
+    "cue_2": "Tell the Assembly how you keep the heat on, consistently, without Tomari. Plainly, for the record.",
+    "cue_3": "You cannot stand against Tomari and against blackouts. Choose one, on the record.",
+    "cue_4": "The member has spoken for ten minutes and named no other source of reliable power.",
+    "cue_5": "Say on the record which winter the member is willing to risk us going without heat.",
+    "stage_ids": [
+      "ST315"
+    ],
+    "bill_ids": [
+      "BI24"
+    ],
+    "component_ids": null,
+    "cue_1_side": "For",
+    "cue_2_side": "For",
+    "cue_3_side": "For",
+    "cue_4_side": "For",
+    "cue_5_side": "For"
+  },
+  {
+    "cue_id": "OC5519",
+    "suit": "Earnest",
+    "verb": "attack",
+    "opponent_ids": null,
+    "cue_1": "The sponsors have not said what Tomari does when the ground moves and waves rise up. I will wait for the answer.",
+    "cue_2": "Name the outside review that cleared this plant. The record shows none. Why avoid one?",
+    "cue_3": "Has the member read the coastal quake study? Say so, for the record.",
+    "cue_4": "Who answers to the fishers and those with drying racks on the shore if the restart goes wrong? Name the office.",
+    "cue_5": "The member calls it steady power. Steady until the ground moves.",
+    "stage_ids": [
+      "ST315"
+    ],
+    "bill_ids": [
+      "BI24"
+    ],
+    "component_ids": null,
+    "cue_1_side": "Against",
+    "cue_2_side": "Against",
+    "cue_3_side": "Against",
+    "cue_4_side": "Against",
+    "cue_5_side": "Against"
+  },
+  {
+    "cue_id": "OC5520",
+    "suit": "Earnest",
+    "verb": "attack",
+    "opponent_ids": null,
+    "cue_1": "I have not decided. Tell me plainly what happens to the harbors if the plant fails.",
+    "cue_2": "Both sides owe me one answer: who pays if it goes wrong?",
+    "cue_3": "I came to listen. So far I have heard slogans and rhetoric. Where are the details?",
+    "cue_4": "Tell me what an outside review would find. Then I will tell you my vote.",
+    "cue_5": "My district is split on Tomari. Give me something true to take home.",
+    "stage_ids": [
+      "ST315"
+    ],
+    "bill_ids": [
+      "BI24"
+    ],
+    "component_ids": null,
+    "cue_1_side": "Undecided",
+    "cue_2_side": "Undecided",
+    "cue_3_side": "Undecided",
+    "cue_4_side": "Undecided",
+    "cue_5_side": "Undecided"
+  },
+  {
+    "cue_id": "OC5521",
+    "suit": "Earnest",
+    "verb": "gain",
+    "opponent_ids": null,
+    "cue_1": "My case is simple: steady power, fair bills, and no more winters in the dark.",
+    "cue_2": "Tomari has stood idle since 2011. I ask this Assembly to put it back to work.",
+    "cue_3": "I asked the factories in my district. They asked for this vote.",
+    "cue_4": "I will put my name to steady power supply and defend it at home.",
+    "cue_5": "I support the restart, and the record will show why.",
+    "stage_ids": [
+      "ST315"
+    ],
+    "bill_ids": [
+      "BI24"
+    ],
+    "component_ids": null,
+    "cue_1_side": "For",
+    "cue_2_side": "For",
+    "cue_3_side": "For",
+    "cue_4_side": "For",
+    "cue_5_side": "For"
+  },
+  {
+    "cue_id": "OC5522",
+    "suit": "Earnest",
+    "verb": "gain",
+    "opponent_ids": null,
+    "cue_1": "I have stood on the harbor wall at Iwanai. I vote as the people there asked me to.",
+    "cue_2": "My position has not moved since the Iburi earthquake, and it will not move today.",
+    "cue_3": "I came to this floor to keep a promise made after the shaking stopped.",
+    "cue_4": "I will vote no, and the Fisheries Cooperative will hear it from me first.",
+    "cue_5": "I gave my word to the coast. My word holds on this floor.",
+    "stage_ids": [
+      "ST315"
+    ],
+    "bill_ids": [
+      "BI24"
+    ],
+    "component_ids": null,
+    "cue_1_side": "Against",
+    "cue_2_side": "Against",
+    "cue_3_side": "Against",
+    "cue_4_side": "Against",
+    "cue_5_side": "Against"
+  },
+  {
+    "cue_id": "OC5523",
+    "suit": "Earnest",
+    "verb": "gain",
+    "opponent_ids": null,
+    "cue_1": "My vote is still open, and I will say so honestly.",
+    "cue_2": "Reliable power matters to me. So do the fields and the harbors.",
+    "cue_3": "I am weighing both cases, and I will not be rushed.",
+    "cue_4": "I want an outside review before I commit. That is my honest position.",
+    "cue_5": "My towns are divided on Tomari. I will vote the way I can explain to both halves.",
+    "stage_ids": [
+      "ST315"
+    ],
+    "bill_ids": [
+      "BI24"
+    ],
+    "component_ids": null,
+    "cue_1_side": "Undecided",
+    "cue_2_side": "Undecided",
+    "cue_3_side": "Undecided",
+    "cue_4_side": "Undecided",
+    "cue_5_side": "Undecided"
+  },
+  {
+    "cue_id": "OC5524",
+    "suit": "Earnest",
+    "verb": "block",
+    "opponent_ids": null,
+    "cue_1": "The safety question was heard in committee. The answer is in the minutes.",
+    "cue_2": "I take the member's point, and I answer it through the Speaker: the need for power is real.",
+    "cue_3": "The Assembly has the facts. Saying them louder will not change them.",
+    "cue_4": "My answer has not changed since committee, and it will not change now.",
+    "cue_5": "The member's question was answered. Asking it again is not new evidence.",
+    "stage_ids": [
+      "ST315"
+    ],
+    "bill_ids": [
+      "BI24"
+    ],
+    "component_ids": null,
+    "cue_1_side": "For",
+    "cue_2_side": "For",
+    "cue_3_side": "For",
+    "cue_4_side": "For",
+    "cue_5_side": "For"
+  },
+  {
+    "cue_id": "OC5525",
+    "suit": "Earnest",
+    "verb": "block",
+    "opponent_ids": null,
+    "cue_1": "Repeating the word blackout does not answer a question about quakes and fallout.",
+    "cue_2": "My answer to the sponsors is the one I gave in committee: not without a review.",
+    "cue_3": "I heard the sponsors' answer. It did not mention quakes.",
+    "cue_4": "My position is on the record, and it stays there.",
+    "cue_5": "The importance of safety is just an inconvenience the sponsors grow tired of.",
+    "stage_ids": [
+      "ST315"
+    ],
+    "bill_ids": [
+      "BI24"
+    ],
+    "component_ids": null,
+    "cue_1_side": "Against",
+    "cue_2_side": "Against",
+    "cue_3_side": "Against",
+    "cue_4_side": "Against",
+    "cue_5_side": "Against"
+  },
+  {
+    "cue_id": "OC5526",
+    "suit": "Earnest",
+    "verb": "block",
+    "opponent_ids": null,
+    "cue_1": "I will not be hurried. Undecided is an honest place to stand.",
+    "cue_2": "Press me all you like. I answer when I have the facts.",
+    "cue_3": "My vote is not a favor to either side.",
+    "cue_4": "I have heard both cases. Neither has settled the safety question.",
+    "cue_5": "Ask me again after a review. Today my answer is no answer.",
+    "stage_ids": [
+      "ST315"
+    ],
+    "bill_ids": [
+      "BI24"
+    ],
+    "component_ids": null,
+    "cue_1_side": "Undecided",
+    "cue_2_side": "Undecided",
+    "cue_3_side": "Undecided",
+    "cue_4_side": "Undecided",
+    "cue_5_side": "Undecided"
+  },
+  {
+    "cue_id": "OC5527",
+    "suit": "Emotional",
+    "verb": "attack",
+    "opponent_ids": null,
+    "cue_1": "Ask the nurses who worked by flashlight in the blackout what your principle bought them!",
+    "cue_2": "Tell the families who froze in the dark that this is about caution!",
+    "cue_3": "Tell the steelworkers in the gallery to go home and wait in the dark!",
+    "cue_4": "Shame on any member who would send Yezo back into the blackout!",
+    "cue_5": "Look at the families who lost a week's pay! Tell them caution is free!",
+    "stage_ids": [
+      "ST315"
+    ],
+    "bill_ids": [
+      "BI24"
+    ],
+    "component_ids": null,
+    "cue_1_side": "For",
+    "cue_2_side": "For",
+    "cue_3_side": "For",
+    "cue_4_side": "For",
+    "cue_5_side": "For"
+  },
+  {
+    "cue_id": "OC5528",
+    "suit": "Emotional",
+    "verb": "attack",
+    "opponent_ids": null,
+    "cue_1": "Fishers from Iwanai are in the gallery! Look up and tell them the sea is safe!",
+    "cue_2": "Families near Tomari packed their bags in 2011! Will you ask them to do it again?",
+    "cue_3": "Tomari sits on the same coast as our harbors! Has the member ever seen it?",
+    "cue_4": "Tell the children of Iwanai the sea is safe for a swim if this thing blows.",
+    "cue_5": "You would gamble the whole coast for a cheaper winter!",
+    "stage_ids": [
+      "ST315"
+    ],
+    "bill_ids": [
+      "BI24"
+    ],
+    "component_ids": null,
+    "cue_1_side": "Against",
+    "cue_2_side": "Against",
+    "cue_3_side": "Against",
+    "cue_4_side": "Against",
+    "cue_5_side": "Against"
+  },
+  {
+    "cue_id": "OC5529",
+    "suit": "Emotional",
+    "verb": "attack",
+    "opponent_ids": null,
+    "cue_1": "I came to decide, and all I hear is shouting!",
+    "cue_2": "My district cannot afford a blackout or a meltdown! Give me something better!",
+    "cue_3": "Both sides are using fear! Who is using facts?",
+    "cue_4": "I have fishers and factory workers in the same town! Do not make me choose blind!",
+    "cue_5": "Stop shouting and tell me how the harbors are protected!",
+    "stage_ids": [
+      "ST315"
+    ],
+    "bill_ids": [
+      "BI24"
+    ],
+    "component_ids": null,
+    "cue_1_side": "Undecided",
+    "cue_2_side": "Undecided",
+    "cue_3_side": "Undecided",
+    "cue_4_side": "Undecided",
+    "cue_5_side": "Undecided"
+  },
+  {
+    "cue_id": "OC5530",
+    "suit": "Emotional",
+    "verb": "gain",
+    "opponent_ids": null,
+    "cue_1": "Power the factories, power the nation! The gallery knows what a dark winter costs!",
+    "cue_2": "Every family in Hokkaidō remembers the night the lights went out!",
+    "cue_3": "This Assembly can keep the heat on for every home! Let us do it!",
+    "cue_4": "Give this country a power supply it can count on, every winter!",
+    "cue_5": "I will vote for the families who sat in the dark!",
+    "stage_ids": [
+      "ST315"
+    ],
+    "bill_ids": [
+      "BI24"
+    ],
+    "component_ids": null,
+    "cue_1_side": "For",
+    "cue_2_side": "For",
+    "cue_3_side": "For",
+    "cue_4_side": "For",
+    "cue_5_side": "For"
+  },
+  {
+    "cue_id": "OC5531",
+    "suit": "Emotional",
+    "verb": "gain",
+    "opponent_ids": null,
+    "cue_1": "The earth shook once already! I will not tempt it again!",
+    "cue_2": "Our fishing grounds fed this country long before any reactor did!",
+    "cue_3": "I will vote for the coast, and I will do it proudly!",
+    "cue_4": "My heart is with every family near that plant!",
+    "cue_5": "No cheaper power bill is worth a poisoned sea and a shore of empty drying racks!",
+    "stage_ids": [
+      "ST315"
+    ],
+    "bill_ids": [
+      "BI24"
+    ],
+    "component_ids": null,
+    "cue_1_side": "Against",
+    "cue_2_side": "Against",
+    "cue_3_side": "Against",
+    "cue_4_side": "Against",
+    "cue_5_side": "Against"
+  },
+  {
+    "cue_id": "OC5532",
+    "suit": "Emotional",
+    "verb": "gain",
+    "opponent_ids": null,
+    "cue_1": "My heart is torn between the harbors and the factories!",
+    "cue_2": "I want warm homes and a safe sea! Is that too much to ask?",
+    "cue_3": "I will not vote until I can face both halves of my district!",
+    "cue_4": "Every member here loves this country! Let us find a way through!",
+    "cue_5": "I am still listening! Give me a reason to stand up!",
+    "stage_ids": [
+      "ST315"
+    ],
+    "bill_ids": [
+      "BI24"
+    ],
+    "component_ids": null,
+    "cue_1_side": "Undecided",
+    "cue_2_side": "Undecided",
+    "cue_3_side": "Undecided",
+    "cue_4_side": "Undecided",
+    "cue_5_side": "Undecided"
+  },
+  {
+    "cue_id": "OC5533",
+    "suit": "Emotional",
+    "verb": "block",
+    "opponent_ids": null,
+    "cue_1": "No one in this hall wants a meltdown! Stop pretending we do!",
+    "cue_2": "I will not let fear decide for the whole country!",
+    "cue_3": "Do not call me reckless! I am the one who remembers the cold!",
+    "cue_4": "Accuse me of anything, but not of forgetting the blackout!",
+    "cue_5": "Your outrage does not heat a single home!",
+    "stage_ids": [
+      "ST315"
+    ],
+    "bill_ids": [
+      "BI24"
+    ],
+    "component_ids": null,
+    "cue_1_side": "For",
+    "cue_2_side": "For",
+    "cue_3_side": "For",
+    "cue_4_side": "For",
+    "cue_5_side": "For"
+  },
+  {
+    "cue_id": "OC5534",
+    "suit": "Emotional",
+    "verb": "block",
+    "opponent_ids": null,
+    "cue_1": "Do not wave the blackout at me! I sat in the dark too!",
+    "cue_2": "You will not shame me into gambling with the coast!",
+    "cue_3": "Shout all you like! The quakes are louder!",
+    "cue_4": "My caution is not cowardice! It is a promise to the coast!",
+    "cue_5": "You will not frighten me with the dark! The glow of irradiated fish is fearsome, too.",
+    "stage_ids": [
+      "ST315"
+    ],
+    "bill_ids": [
+      "BI24"
+    ],
+    "component_ids": null,
+    "cue_1_side": "Against",
+    "cue_2_side": "Against",
+    "cue_3_side": "Against",
+    "cue_4_side": "Against",
+    "cue_5_side": "Against"
+  },
+  {
+    "cue_id": "OC5535",
+    "suit": "Emotional",
+    "verb": "block",
+    "opponent_ids": null,
+    "cue_1": "Do not drag me onto your side by shouting!",
+    "cue_2": "I will decide when I am ready, not when you are loud!",
+    "cue_3": "Neither side will bully my vote!",
+    "cue_4": "Shout at your own reflection if you must! Not at the members still listening!",
+    "cue_5": "I am undecided, not unmoved!",
+    "stage_ids": [
+      "ST315"
+    ],
+    "bill_ids": [
+      "BI24"
+    ],
+    "component_ids": null,
+    "cue_1_side": "Undecided",
+    "cue_2_side": "Undecided",
+    "cue_3_side": "Undecided",
+    "cue_4_side": "Undecided",
+    "cue_5_side": "Undecided"
+  },
+  {
+    "cue_id": "OC5536",
+    "suit": "Appeal",
+    "verb": "attack",
+    "opponent_ids": null,
+    "cue_1": "Friends, the member opposite wants cheap power and no plant. Ask where the power comes from.",
+    "cue_2": "Friends, even the Labor Federation wants this plant running. Who is the member speaking for?",
+    "cue_3": "Friends, the member cannot vote no and still ask Muroran to keep its furnaces lit.",
+    "cue_4": "Friends, the member opposes Tomari and offers no other plant. That is a hope, not a plan.",
+    "cue_5": "Friends, ask the member which factory should close first.",
+    "stage_ids": [
+      "ST315"
+    ],
+    "bill_ids": [
+      "BI24"
+    ],
+    "component_ids": null,
+    "cue_1_side": "For",
+    "cue_2_side": "For",
+    "cue_3_side": "For",
+    "cue_4_side": "For",
+    "cue_5_side": "For"
+  },
+  {
+    "cue_id": "OC5537",
+    "suit": "Appeal",
+    "verb": "attack",
+    "opponent_ids": null,
+    "cue_1": "Friends, few of the sponsors have ever fished off Tomari. Ask them who does.",
+    "cue_2": "Friends, the sponsors promise safety. So did plant operators before 2011.",
+    "cue_3": "Friends, ask the sponsors whether they would raise their own children beside that plant.",
+    "cue_4": "Friends, the sponsors skip the review because they fear what it would find.",
+    "cue_5": "Friends, the member counts factory jobs and forgets fishing jobs.",
+    "stage_ids": [
+      "ST315"
+    ],
+    "bill_ids": [
+      "BI24"
+    ],
+    "component_ids": null,
+    "cue_1_side": "Against",
+    "cue_2_side": "Against",
+    "cue_3_side": "Against",
+    "cue_4_side": "Against",
+    "cue_5_side": "Against"
+  },
+  {
+    "cue_id": "OC5538",
+    "suit": "Appeal",
+    "verb": "attack",
+    "opponent_ids": null,
+    "cue_1": "Friends, neither side has shown me a review. Why not?",
+    "cue_2": "Friends, one side promises safety and the other promises power. I want both promises in writing.",
+    "cue_3": "Friends, if this bill is so sound, why is half the Assembly still unsure?",
+    "cue_4": "Friends, ask both sides who wrote their figures.",
+    "cue_5": "Friends, I hear a great deal about winters and very little about quakes.",
+    "stage_ids": [
+      "ST315"
+    ],
+    "bill_ids": [
+      "BI24"
+    ],
+    "component_ids": null,
+    "cue_1_side": "Undecided",
+    "cue_2_side": "Undecided",
+    "cue_3_side": "Undecided",
+    "cue_4_side": "Undecided",
+    "cue_5_side": "Undecided"
+  },
+  {
+    "cue_id": "OC5539",
+    "suit": "Appeal",
+    "verb": "gain",
+    "opponent_ids": null,
+    "cue_1": "Friends, members on all benches have factories at home. Vote with them.",
+    "cue_2": "Friends, the Chamber of Commerce and the Labor Federation agree on this. When does that happen?",
+    "cue_3": "Friends, members on both sides know the furnaces in their districts. Let us keep them lit.",
+    "cue_4": "Friends, vote for the plant and take the credit home for warm winters.",
+    "cue_5": "Friends, this is the rare bill business and labor both want. Do not waste it.",
+    "stage_ids": [
+      "ST315"
+    ],
+    "bill_ids": [
+      "BI24"
+    ],
+    "component_ids": null,
+    "cue_1_side": "For",
+    "cue_2_side": "For",
+    "cue_3_side": "For",
+    "cue_4_side": "For",
+    "cue_5_side": "For"
+  },
+  {
+    "cue_id": "OC5540",
+    "suit": "Appeal",
+    "verb": "gain",
+    "opponent_ids": null,
+    "cue_1": "Friends, members from coastal districts on both sides know what Tomari risks. Vote with your harbors.",
+    "cue_2": "Friends, a safety review costs a year. A meltdown costs the coast. That trade is easy.",
+    "cue_3": "Friends, the Fisheries Cooperative asks for one thing: an outside review first.",
+    "cue_4": "Friends, vote with the coast and nobody at home will ever regret it.",
+    "cue_5": "Friends, the cautious vote is the one your district can live with.",
+    "stage_ids": [
+      "ST315"
+    ],
+    "bill_ids": [
+      "BI24"
+    ],
+    "component_ids": null,
+    "cue_1_side": "Against",
+    "cue_2_side": "Against",
+    "cue_3_side": "Against",
+    "cue_4_side": "Against",
+    "cue_5_side": "Against"
+  },
+  {
+    "cue_id": "OC5541",
+    "suit": "Appeal",
+    "verb": "gain",
+    "opponent_ids": null,
+    "cue_1": "Friends, add an outside review and I believe this Assembly would agree.",
+    "cue_2": "Friends, a restart after a review is a bargain both sides could accept.",
+    "cue_3": "Friends, I will vote with whichever side offers the harbors a guarantee.",
+    "cue_4": "Friends, let us find the middle before the bell.",
+    "cue_5": "Friends, my vote goes to the side that answers the coast.",
+    "stage_ids": [
+      "ST315"
+    ],
+    "bill_ids": [
+      "BI24"
+    ],
+    "component_ids": null,
+    "cue_1_side": "Undecided",
+    "cue_2_side": "Undecided",
+    "cue_3_side": "Undecided",
+    "cue_4_side": "Undecided",
+    "cue_5_side": "Undecided"
+  },
+  {
+    "cue_id": "OC5542",
+    "suit": "Appeal",
+    "verb": "block",
+    "opponent_ids": null,
+    "cue_1": "Friends, nobody asks you to love nuclear power. Only to keep the heat on.",
+    "cue_2": "Friends, Tomari has been idle since 2011. Waiting longer is a choice too, and it costs.",
+    "cue_3": "Friends, nobody here wants a meltdown. Let us argue about the risk honestly.",
+    "cue_4": "Friends, let us keep the argument on power and off insults.",
+    "cue_5": "Friends, I hear the coastal members. Hear the factory members too.",
+    "stage_ids": [
+      "ST315"
+    ],
+    "bill_ids": [
+      "BI24"
+    ],
+    "component_ids": null,
+    "cue_1_side": "For",
+    "cue_2_side": "For",
+    "cue_3_side": "For",
+    "cue_4_side": "For",
+    "cue_5_side": "For"
+  },
+  {
+    "cue_id": "OC5543",
+    "suit": "Appeal",
+    "verb": "block",
+    "opponent_ids": null,
+    "cue_1": "Friends, let the Assembly breathe. A rushed restart helps no one.",
+    "cue_2": "Friends, I understand the cold. I also understand what a quake does to a reactor.",
+    "cue_3": "Friends, a review delays nothing that cannot wait a year.",
+    "cue_4": "Friends, nobody here wants the dark. We want the sea safe too.",
+    "cue_5": "Friends, let us not mistake caution for obstruction.",
+    "stage_ids": [
+      "ST315"
+    ],
+    "bill_ids": [
+      "BI24"
+    ],
+    "component_ids": null,
+    "cue_1_side": "Against",
+    "cue_2_side": "Against",
+    "cue_3_side": "Against",
+    "cue_4_side": "Against",
+    "cue_5_side": "Against"
+  },
+  {
+    "cue_id": "OC5544",
+    "suit": "Appeal",
+    "verb": "block",
+    "opponent_ids": null,
+    "cue_1": "Friends, I will not be hurried by either side.",
+    "cue_2": "Friends, calm the debate and I may yet find a side.",
+    "cue_3": "Friends, give me the review and keep the speeches.",
+    "cue_4": "Friends, both sides have a point. Neither has the whole of it.",
+    "cue_5": "Friends, my district asks me to be careful, not quick.",
+    "stage_ids": [
+      "ST315"
+    ],
+    "bill_ids": [
+      "BI24"
+    ],
+    "component_ids": null,
+    "cue_1_side": "Undecided",
+    "cue_2_side": "Undecided",
+    "cue_3_side": "Undecided",
+    "cue_4_side": "Undecided",
+    "cue_5_side": "Undecided"
+  },
+  {
+    "cue_id": "OC5545",
+    "suit": "Data Driven",
+    "verb": "attack",
+    "opponent_ids": null,
+    "cue_1": "Without Tomari, fuel imports stay high, the steelworks cut shifts, and Muroran's shops follow.",
+    "cue_2": "Show the Assembly your figures for another winter of imported fuel. You have none.",
+    "cue_3": "Power prices rose after the blackout. Every factory district paid, and so did every household.",
+    "cue_4": "The member's no vote has a price: imported fuel, higher bills and fewer shifts.",
+    "cue_5": "Ask the member for the cost of one week without power. The member has never added it up.",
+    "stage_ids": [
+      "ST315"
+    ],
+    "bill_ids": [
+      "BI24"
+    ],
+    "component_ids": null,
+    "cue_1_side": "For",
+    "cue_2_side": "For",
+    "cue_3_side": "For",
+    "cue_4_side": "For",
+    "cue_5_side": "For"
+  },
+  {
+    "cue_id": "OC5546",
+    "suit": "Data Driven",
+    "verb": "attack",
+    "opponent_ids": null,
+    "cue_1": "One quake and one wave at Tomari close the fishing grounds, then the processors, then the harbor towns.",
+    "cue_2": "The sponsors priced the restart. Have they priced an evacuation of Iwanai and Kamoenai?",
+    "cue_3": "The sponsors have not published the plant's quake assessment. Why not?",
+    "cue_4": "Evacuation, cleanup, compensation for the fishing towns: none of it is in the sponsors' figures. Why not?",
+    "cue_5": "The member's savings disappear after the first emergency shutdown.",
+    "stage_ids": [
+      "ST315"
+    ],
+    "bill_ids": [
+      "BI24"
+    ],
+    "component_ids": null,
+    "cue_1_side": "Against",
+    "cue_2_side": "Against",
+    "cue_3_side": "Against",
+    "cue_4_side": "Against",
+    "cue_5_side": "Against"
+  },
+  {
+    "cue_id": "OC5547",
+    "suit": "Data Driven",
+    "verb": "attack",
+    "opponent_ids": null,
+    "cue_1": "Neither side has shown me a cost for the review. I want that number.",
+    "cue_2": "Give me the quake risk and the blackout risk on the same page.",
+    "cue_3": "The sponsors give savings. The opposition gives risks. Nobody gives both.",
+    "cue_4": "What does a restart do to fish prices? Nobody has said.",
+    "cue_5": "I need the ministry's figures, not the parties' figures.",
+    "stage_ids": [
+      "ST315"
+    ],
+    "bill_ids": [
+      "BI24"
+    ],
+    "component_ids": null,
+    "cue_1_side": "Undecided",
+    "cue_2_side": "Undecided",
+    "cue_3_side": "Undecided",
+    "cue_4_side": "Undecided",
+    "cue_5_side": "Undecided"
+  },
+  {
+    "cue_id": "OC5548",
+    "suit": "Data Driven",
+    "verb": "gain",
+    "opponent_ids": null,
+    "cue_1": "A steady power supply means steady shifts. Steady shifts mean steady tax receipts for every town.",
+    "cue_2": "Industrial users pay first for a blackout. Then they pass the cost to their workers.",
+    "cue_3": "Every month Tomari runs is a month of fuel Yezo does not import.",
+    "cue_4": "Steady supply steadies prices, and steady prices keep firms hiring.",
+    "cue_5": "A blackout costs industry every hour it lasts. The plant prevents that.",
+    "stage_ids": [
+      "ST315"
+    ],
+    "bill_ids": [
+      "BI24"
+    ],
+    "component_ids": null,
+    "cue_1_side": "For",
+    "cue_2_side": "For",
+    "cue_3_side": "For",
+    "cue_4_side": "For",
+    "cue_5_side": "For"
+  },
+  {
+    "cue_id": "OC5549",
+    "suit": "Data Driven",
+    "verb": "gain",
+    "opponent_ids": null,
+    "cue_1": "The quake record for this coast is public. Read it before you vote.",
+    "cue_2": "Fish prices fall the day a reactor leaks, whether or not a single fish is harmed.",
+    "cue_3": "A safety review takes a year. Cleaning a coastline takes decades.",
+    "cue_4": "Insurers price coastal plants high for a reason.",
+    "cue_5": "The catch feeds whole towns. Count what one accident would take.",
+    "stage_ids": [
+      "ST315"
+    ],
+    "bill_ids": [
+      "BI24"
+    ],
+    "component_ids": null,
+    "cue_1_side": "Against",
+    "cue_2_side": "Against",
+    "cue_3_side": "Against",
+    "cue_4_side": "Against",
+    "cue_5_side": "Against"
+  },
+  {
+    "cue_id": "OC5550",
+    "suit": "Data Driven",
+    "verb": "gain",
+    "opponent_ids": null,
+    "cue_1": "I will vote for the side with the better numbers. So far, nobody has finished the arithmetic.",
+    "cue_2": "Show me the cost of a review against the cost of a winter. Then I decide.",
+    "cue_3": "My district's power bill and its fishing income are both on my desk.",
+    "cue_4": "I want the regulator's figures before either side's.",
+    "cue_5": "Risks and savings are both forecasts. I want to know whose forecasts were right before.",
+    "stage_ids": [
+      "ST315"
+    ],
+    "bill_ids": [
+      "BI24"
+    ],
+    "component_ids": null,
+    "cue_1_side": "Undecided",
+    "cue_2_side": "Undecided",
+    "cue_3_side": "Undecided",
+    "cue_4_side": "Undecided",
+    "cue_5_side": "Undecided"
+  },
+  {
+    "cue_id": "OC5551",
+    "suit": "Data Driven",
+    "verb": "block",
+    "opponent_ids": null,
+    "cue_1": "Those quake figures cover the whole region, not the Tomari site. Read the site study.",
+    "cue_2": "The cost of waiting is in the ministry's own tables. I have them here.",
+    "cue_3": "Check the catch figures again. The fishing grounds held steady while the plant ran.",
+    "cue_4": "The member's risk figure is the worst case, every time. Use the likely case.",
+    "cue_5": "Quote the whole study, not the page that frightens.",
+    "stage_ids": [
+      "ST315"
+    ],
+    "bill_ids": [
+      "BI24"
+    ],
+    "component_ids": null,
+    "cue_1_side": "For",
+    "cue_2_side": "For",
+    "cue_3_side": "For",
+    "cue_4_side": "For",
+    "cue_5_side": "For"
+  },
+  {
+    "cue_id": "OC5552",
+    "suit": "Data Driven",
+    "verb": "block",
+    "opponent_ids": null,
+    "cue_1": "Your blackout figure counts one night. Mine counts every family near the plant.",
+    "cue_2": "Cheaper power is a forecast. The fault line is a fact.",
+    "cue_3": "The member's savings figure assumes the price of fuel never falls.",
+    "cue_4": "The sponsors' blackout cost counts one night. A spill counts every year after.",
+    "cue_5": "Show me a forecast that includes the fault line.",
+    "stage_ids": [
+      "ST315"
+    ],
+    "bill_ids": [
+      "BI24"
+    ],
+    "component_ids": null,
+    "cue_1_side": "Against",
+    "cue_2_side": "Against",
+    "cue_3_side": "Against",
+    "cue_4_side": "Against",
+    "cue_5_side": "Against"
+  },
+  {
+    "cue_id": "OC5553",
+    "suit": "Data Driven",
+    "verb": "block",
+    "opponent_ids": null,
+    "cue_1": "Both sides are quoting half a study. I want the whole thing.",
+    "cue_2": "Your figures are better than theirs. Neither is good enough yet.",
+    "cue_3": "I will not vote on a forecast nobody has checked.",
+    "cue_4": "Bring me the regulator's numbers and I will stop asking.",
+    "cue_5": "Numbers from the sponsors and numbers from the opposition never agree. That tells me something.",
+    "stage_ids": [
+      "ST315"
+    ],
+    "bill_ids": [
+      "BI24"
+    ],
+    "component_ids": null,
+    "cue_1_side": "Undecided",
+    "cue_2_side": "Undecided",
+    "cue_3_side": "Undecided",
+    "cue_4_side": "Undecided",
+    "cue_5_side": "Undecided"
+  },
+  {
+    "cue_id": "OC5554",
+    "suit": "Divisive",
+    "verb": "attack",
+    "opponent_ids": null,
+    "cue_1": "The Clerk records every name. Factory districts will read this list before the next election.",
+    "cue_2": "Members who block this own the next blackout. The gallery will remember who they were.",
+    "cue_3": "Vote no if you like. Then go home and tell the steelworkers why.",
+    "cue_4": "Members who vote no should not ask for a factory in their district again.",
+    "cue_5": "The steelworks will know who blocked them. I will make sure of it.",
+    "stage_ids": [
+      "ST315"
+    ],
+    "bill_ids": [
+      "BI24"
+    ],
+    "component_ids": null,
+    "cue_1_side": "For",
+    "cue_2_side": "For",
+    "cue_3_side": "For",
+    "cue_4_side": "For",
+    "cue_5_side": "For"
+  },
+  {
+    "cue_id": "OC5555",
+    "suit": "Divisive",
+    "verb": "attack",
+    "opponent_ids": null,
+    "cue_1": "Every member who votes yes will explain it to the Fisheries Cooperative by name.",
+    "cue_2": "The harbor towns will know who sold them out. I will read the list aloud.",
+    "cue_3": "Vote yes, then go explain it at the next harbor festival.",
+    "cue_4": "Every member who backs this restart should live next to it.",
+    "cue_5": "The sponsors want our votes without our questions. That is not how this floor works.",
+    "stage_ids": [
+      "ST315"
+    ],
+    "bill_ids": [
+      "BI24"
+    ],
+    "component_ids": null,
+    "cue_1_side": "Against",
+    "cue_2_side": "Against",
+    "cue_3_side": "Against",
+    "cue_4_side": "Against",
+    "cue_5_side": "Against"
+  },
+  {
+    "cue_id": "OC5556",
+    "suit": "Divisive",
+    "verb": "attack",
+    "opponent_ids": null,
+    "cue_1": "Neither side owns my vote, and both sides are starting to forget it.",
+    "cue_2": "Lean on me and I abstain. Then count your majority.",
+    "cue_3": "Members who threaten the undecided lose them. Remember that.",
+    "cue_4": "The sponsors and the opposition both need me. Neither is acting like it.",
+    "cue_5": "I will remember who answered my questions and who only counted me.",
+    "stage_ids": [
+      "ST315"
+    ],
+    "bill_ids": [
+      "BI24"
+    ],
+    "component_ids": null,
+    "cue_1_side": "Undecided",
+    "cue_2_side": "Undecided",
+    "cue_3_side": "Undecided",
+    "cue_4_side": "Undecided",
+    "cue_5_side": "Undecided"
+  },
+  {
+    "cue_id": "OC5557",
+    "suit": "Divisive",
+    "verb": "gain",
+    "opponent_ids": null,
+    "cue_1": "Two kinds of members sit here today: those who keep the heat on, and the rest.",
+    "cue_2": "Those against this bill have never had to keep a furnace lit through a blackout.",
+    "cue_3": "This side builds. The other side objects.",
+    "cue_4": "Members who want Yezo running know where to stand when the bell rings.",
+    "cue_5": "The country can see who plans for winter and who plans for headlines.",
+    "stage_ids": [
+      "ST315"
+    ],
+    "bill_ids": [
+      "BI24"
+    ],
+    "component_ids": null,
+    "cue_1_side": "For",
+    "cue_2_side": "For",
+    "cue_3_side": "For",
+    "cue_4_side": "For",
+    "cue_5_side": "For"
+  },
+  {
+    "cue_id": "OC5558",
+    "suit": "Divisive",
+    "verb": "gain",
+    "opponent_ids": null,
+    "cue_1": "This side stands with the coast. The other side stands with the operators.",
+    "cue_2": "Whoever votes for this restart votes against every harbor from Iwanai to Kamoenai.",
+    "cue_3": "Count the yes votes and you will find the members who never lived near a fault line.",
+    "cue_4": "This side remembers 2011. The other side wants us to forget.",
+    "cue_5": "The vote will show who lives with the risk and who only votes on it.",
+    "stage_ids": [
+      "ST315"
+    ],
+    "bill_ids": [
+      "BI24"
+    ],
+    "component_ids": null,
+    "cue_1_side": "Against",
+    "cue_2_side": "Against",
+    "cue_3_side": "Against",
+    "cue_4_side": "Against",
+    "cue_5_side": "Against"
+  },
+  {
+    "cue_id": "OC5559",
+    "suit": "Divisive",
+    "verb": "gain",
+    "opponent_ids": null,
+    "cue_1": "Both sides want my vote. Both will have to earn it.",
+    "cue_2": "I am the margin on this bill, and I know it.",
+    "cue_3": "The undecided decide this. Both sides should be very polite.",
+    "cue_4": "Every eye in the hall is on the members still sitting on their hands.",
+    "cue_5": "Both sides keep counting my vote, and neither has it.",
+    "stage_ids": [
+      "ST315"
+    ],
+    "bill_ids": [
+      "BI24"
+    ],
+    "component_ids": null,
+    "cue_1_side": "Undecided",
+    "cue_2_side": "Undecided",
+    "cue_3_side": "Undecided",
+    "cue_4_side": "Undecided",
+    "cue_5_side": "Undecided"
+  },
+  {
+    "cue_id": "OC5560",
+    "suit": "Divisive",
+    "verb": "block",
+    "opponent_ids": null,
+    "cue_1": "That is the speech of a member who has never paid an industrial power bill.",
+    "cue_2": "Do not lecture this side about fear. You are the one using it.",
+    "cue_3": "Call it a gamble. I call it the price of keeping Yezo running.",
+    "cue_4": "Hiding behind the coast does not keep anyone warm.",
+    "cue_5": "Spare me the outrage. Your district's lights came back on too.",
+    "stage_ids": [
+      "ST315"
+    ],
+    "bill_ids": [
+      "BI24"
+    ],
+    "component_ids": null,
+    "cue_1_side": "For",
+    "cue_2_side": "For",
+    "cue_3_side": "For",
+    "cue_4_side": "For",
+    "cue_5_side": "For"
+  },
+  {
+    "cue_id": "OC5561",
+    "suit": "Divisive",
+    "verb": "block",
+    "opponent_ids": null,
+    "cue_1": "Threaten all you like. My district is the one the plant would poison.",
+    "cue_2": "Your threats are noted. So is your district's distance from the plant.",
+    "cue_3": "Push all you like. The coast pushes back.",
+    "cue_4": "I answer to the harbor towns, not to the sponsors.",
+    "cue_5": "Call me obstructive. The harbors will call me something else.",
+    "stage_ids": [
+      "ST315"
+    ],
+    "bill_ids": [
+      "BI24"
+    ],
+    "component_ids": null,
+    "cue_1_side": "Against",
+    "cue_2_side": "Against",
+    "cue_3_side": "Against",
+    "cue_4_side": "Against",
+    "cue_5_side": "Against"
+  },
+  {
+    "cue_id": "OC5562",
+    "suit": "Divisive",
+    "verb": "block",
+    "opponent_ids": null,
+    "cue_1": "Threaten me and you lose me. That is the whole calculation.",
+    "cue_2": "I do not respond to pressure from either side.",
+    "cue_3": "Both sides have tried to scare me. Neither has convinced me.",
+    "cue_4": "My vote is mine. Ask for it, do not demand it.",
+    "cue_5": "The more you push, the longer I take.",
+    "stage_ids": [
+      "ST315"
+    ],
+    "bill_ids": [
+      "BI24"
+    ],
+    "component_ids": null,
+    "cue_1_side": "Undecided",
+    "cue_2_side": "Undecided",
+    "cue_3_side": "Undecided",
+    "cue_4_side": "Undecided",
+    "cue_5_side": "Undecided"
+  },
+  {
+    "cue_id": "OC5563",
+    "suit": "Duplicitous",
+    "verb": "attack",
+    "opponent_ids": null,
+    "cue_1": "The member says no. I hear the member's friends in industry were told to wait for the next bill.",
+    "cue_2": "Some members oppose Tomari in public... and buy their own generators in private.",
+    "cue_3": "The member worries about the coast... curious, since the member's district is nowhere near it.",
+    "cue_4": "The member's concern for the coast is touching... and arrived just in time for the vote.",
+    "cue_5": "I am told the member's donors import fuel. That would explain the speech.",
+    "stage_ids": [
+      "ST315"
+    ],
+    "bill_ids": [
+      "BI24"
+    ],
+    "component_ids": null,
+    "cue_1_side": "For",
+    "cue_2_side": "For",
+    "cue_3_side": "For",
+    "cue_4_side": "For",
+    "cue_5_side": "For"
+  },
+  {
+    "cue_id": "OC5564",
+    "suit": "Duplicitous",
+    "verb": "attack",
+    "opponent_ids": null,
+    "cue_1": "The sponsors speak of safety on the floor. In the corridors, I hear, they speak of contracts.",
+    "cue_2": "I hear the operator has been very generous to certain districts. The member's, perhaps?",
+    "cue_3": "The sponsors say the plant is safe... operators said that before 2011 too, I believe.",
+    "cue_4": "I hear the operator has already ordered new uniforms... before the vote. How confident.",
+    "cue_5": "The member is so sure of the restart. I hear the operator is just as sure of the member.",
+    "stage_ids": [
+      "ST315"
+    ],
+    "bill_ids": [
+      "BI24"
+    ],
+    "component_ids": null,
+    "cue_1_side": "Against",
+    "cue_2_side": "Against",
+    "cue_3_side": "Against",
+    "cue_4_side": "Against",
+    "cue_5_side": "Against"
+  },
+  {
+    "cue_id": "OC5565",
+    "suit": "Duplicitous",
+    "verb": "attack",
+    "opponent_ids": null,
+    "cue_1": "I could be persuaded by either side... depending on what each offers my district.",
+    "cue_2": "The sponsors call me reasonable... the opposition calls me reasonable... how flattering.",
+    "cue_3": "I have heard several offers today... none yet in writing.",
+    "cue_4": "Both sides are very kind to me today. I hear the harbor wall fund is still not spoken for.",
+    "cue_5": "I am undecided... and finding it quite rewarding.",
+    "stage_ids": [
+      "ST315"
+    ],
+    "bill_ids": [
+      "BI24"
+    ],
+    "component_ids": null,
+    "cue_1_side": "Undecided",
+    "cue_2_side": "Undecided",
+    "cue_3_side": "Undecided",
+    "cue_4_side": "Undecided",
+    "cue_5_side": "Undecided"
+  },
+  {
+    "cue_id": "OC5566",
+    "suit": "Duplicitous",
+    "verb": "gain",
+    "opponent_ids": null,
+    "cue_1": "The ministry could find money for the fishing grounds... once the plant is running, of course.",
+    "cue_2": "A compensation fund for the harbors? Perhaps... We will see what the budget allows.",
+    "cue_3": "My support is firm... and the new substation in my district is a coincidence.",
+    "cue_4": "I back the restart... and I expect the grateful furnaces to remember.",
+    "cue_5": "Of course I want a review... eventually.",
+    "stage_ids": [
+      "ST315"
+    ],
+    "bill_ids": [
+      "BI24"
+    ],
+    "component_ids": null,
+    "cue_1_side": "For",
+    "cue_2_side": "For",
+    "cue_3_side": "For",
+    "cue_4_side": "For",
+    "cue_5_side": "For"
+  },
+  {
+    "cue_id": "OC5567",
+    "suit": "Duplicitous",
+    "verb": "gain",
+    "opponent_ids": null,
+    "cue_1": "I may yet support a restart... after a review, after an election, after a great many things.",
+    "cue_2": "Let us say I have reservations... and leave it there, for the cameras.",
+    "cue_3": "I support reliable power... in principle, and somewhere else.",
+    "cue_4": "I oppose the restart... unless the review says otherwise, which it will not.",
+    "cue_5": "My no is firm... for this session.",
+    "stage_ids": [
+      "ST315"
+    ],
+    "bill_ids": [
+      "BI24"
+    ],
+    "component_ids": null,
+    "cue_1_side": "Against",
+    "cue_2_side": "Against",
+    "cue_3_side": "Against",
+    "cue_4_side": "Against",
+    "cue_5_side": "Against"
+  },
+  {
+    "cue_id": "OC5568",
+    "suit": "Duplicitous",
+    "verb": "gain",
+    "opponent_ids": null,
+    "cue_1": "My vote is available... to the side with the better amendment.",
+    "cue_2": "I might vote yes... I might vote no... I might be unwell that day.",
+    "cue_3": "I am open to persuasion... in a quiet corridor, later.",
+    "cue_4": "Let us say I am weighing my options... all of them.",
+    "cue_5": "I have no position yet... but I do have a list of requests.",
+    "stage_ids": [
+      "ST315"
+    ],
+    "bill_ids": [
+      "BI24"
+    ],
+    "component_ids": null,
+    "cue_1_side": "Undecided",
+    "cue_2_side": "Undecided",
+    "cue_3_side": "Undecided",
+    "cue_4_side": "Undecided",
+    "cue_5_side": "Undecided"
+  },
+  {
+    "cue_id": "OC5569",
+    "suit": "Duplicitous",
+    "verb": "block",
+    "opponent_ids": null,
+    "cue_1": "An outside review? Of course... we can discuss it after the vote.",
+    "cue_2": "Concerns noted... and filed, with the others.",
+    "cue_3": "The member's figures are interesting... and, I am told, borrowed.",
+    "cue_4": "Risk? Naturally... the regulator will handle all that.",
+    "cue_5": "The member's questions are excellent... and will be answered in good time.",
+    "stage_ids": [
+      "ST315"
+    ],
+    "bill_ids": [
+      "BI24"
+    ],
+    "component_ids": null,
+    "cue_1_side": "For",
+    "cue_2_side": "For",
+    "cue_3_side": "For",
+    "cue_4_side": "For",
+    "cue_5_side": "For"
+  },
+  {
+    "cue_id": "OC5570",
+    "suit": "Duplicitous",
+    "verb": "block",
+    "opponent_ids": null,
+    "cue_1": "I never said I would block it forever... only today.",
+    "cue_2": "My position is evolving... slowly, and in no particular direction.",
+    "cue_3": "I may have said yes once... I say many things.",
+    "cue_4": "My objection is technical... and very, very long.",
+    "cue_5": "Opposed? I prefer to say... unconvinced, indefinitely.",
+    "stage_ids": [
+      "ST315"
+    ],
+    "bill_ids": [
+      "BI24"
+    ],
+    "component_ids": null,
+    "cue_1_side": "Against",
+    "cue_2_side": "Against",
+    "cue_3_side": "Against",
+    "cue_4_side": "Against",
+    "cue_5_side": "Against"
+  },
+  {
+    "cue_id": "OC5571",
+    "suit": "Duplicitous",
+    "verb": "block",
+    "opponent_ids": null,
+    "cue_1": "I have not decided... and the longer I wait, the more both sides offer.",
+    "cue_2": "My position? Somewhere between yes and no... closer to whichever side pays for a harbor wall.",
+    "cue_3": "I will abstain... unless I do not.",
+    "cue_4": "Pressure? I barely notice it... though I do keep a list.",
+    "cue_5": "Undecided is a comfortable seat... I may stay here a while.",
+    "stage_ids": [
+      "ST315"
+    ],
+    "bill_ids": [
+      "BI24"
+    ],
+    "component_ids": null,
+    "cue_1_side": "Undecided",
+    "cue_2_side": "Undecided",
+    "cue_3_side": "Undecided",
+    "cue_4_side": "Undecided",
+    "cue_5_side": "Undecided"
+  },
+  {
+    "cue_id": "OC5572",
+    "suit": "Divisive",
+    "verb": "attack",
+    "opponent_ids": [
+      "OP10"
+    ],
+    "cue_1": "My party votes as one on Tomari. Members who cross the coast will hear from me.",
+    "cue_2": "The whip's office and I are both watching who sides with the sponsors today.",
+    "cue_3": "Every member of my party knows where Iwanai is. Do you?",
+    "cue_4": "I lead a party of harbor towns. Do not test it today.",
+    "cue_5": "My party counted its votes before the sitting. The coast has every one.",
+    "stage_ids": [
+      "ST315"
+    ],
+    "bill_ids": [
+      "BI24"
+    ],
+    "component_ids": null,
+    "cue_1_side": "Against",
+    "cue_2_side": "Against",
+    "cue_3_side": "Against",
+    "cue_4_side": "Against",
+    "cue_5_side": "Against"
+  },
+  {
+    "cue_id": "OC5573",
+    "suit": "Earnest",
+    "verb": "attack",
+    "opponent_ids": [
+      "OP91"
+    ],
+    "cue_1": "The Butsutou votes against this restart, every member, and I will say why.",
+    "cue_2": "My party asked its members to vote with the coast. They will.",
+    "cue_3": "The temples near Tomari asked me one question. I ask it of you: what happens after a quake?",
+    "cue_4": "I lead the Butsutou, and I will not let my members gamble with the earth.",
+    "cue_5": "My members have counted the harbors in their districts. So should yours.",
+    "stage_ids": [
+      "ST315"
+    ],
+    "bill_ids": [
+      "BI24"
+    ],
+    "component_ids": null,
+    "cue_1_side": "Against",
+    "cue_2_side": "Against",
+    "cue_3_side": "Against",
+    "cue_4_side": "Against",
+    "cue_5_side": "Against"
+  },
+  {
+    "cue_id": "OC5574",
+    "suit": "Appeal",
+    "verb": "attack",
+    "opponent_ids": [
+      "OP83"
+    ],
+    "cue_1": "Friends, my party will vote yes as one. Join us and share the credit.",
+    "cue_2": "Friends, my party counted the furnaces in this country. Every one wants this plant.",
+    "cue_3": "Friends, I lead the largest opposition party. On this bill, we stand with the sponsors.",
+    "cue_4": "Friends, I have asked my members for steady power. I am asking the rest of you too.",
+    "cue_5": "Friends, members who join us today will find my fellow members grateful later.",
+    "stage_ids": [
+      "ST315"
+    ],
+    "bill_ids": [
+      "BI24"
+    ],
+    "component_ids": null,
+    "cue_1_side": "For",
+    "cue_2_side": "For",
+    "cue_3_side": "For",
+    "cue_4_side": "For",
+    "cue_5_side": "For"
+  },
+  {
+    "cue_id": "OC5575",
+    "suit": "Earnest",
+    "verb": "attack",
+    "opponent_ids": [
+      "OP67"
+    ],
+    "cue_1": "My party brought this bill, and every one of my members will vote for it.",
+    "cue_2": "I will say it plainly: members who block Tomari will answer to industry.",
+    "cue_3": "My members have stood with the steelworks for years. They stand with them today.",
+    "cue_4": "I asked my party to put its name to this bill. It did, gladly.",
+    "cue_5": "Power the factories, power the nation. My members will say yes as one.",
+    "stage_ids": [
+      "ST315"
+    ],
+    "bill_ids": [
+      "BI24"
+    ],
+    "component_ids": null,
+    "cue_1_side": "For",
+    "cue_2_side": "For",
+    "cue_3_side": "For",
+    "cue_4_side": "For",
+    "cue_5_side": "For"
+  },
+  {
+    "cue_id": "OC5576",
+    "suit": "Earnest",
+    "verb": "attack",
+    "opponent_ids": null,
+    "cue_1": "The member calls this divisive. Then name a better way to keep the language alive.",
+    "cue_2": "Fluent speakers grow fewer every year. What is the member's plan, and when?",
+    "cue_3": "The member supports Ainu heritage in speeches. This is the vote that counts.",
+    "cue_4": "The member says the language can wait. Name the year it stops waiting.",
+    "cue_5": "Put on the record what the member would do for the last fluent speakers.",
+    "stage_ids": [
+      "ST292"
+    ],
+    "bill_ids": [
+      "BI01"
+    ],
+    "component_ids": null,
+    "cue_1_side": "For",
+    "cue_2_side": "For",
+    "cue_3_side": "For",
+    "cue_4_side": "For",
+    "cue_5_side": "For"
+  },
+  {
+    "cue_id": "OC5577",
+    "suit": "Earnest",
+    "verb": "attack",
+    "opponent_ids": null,
+    "cue_1": "The bill opens a land claims process and sets no deadline for it. Tell the Assembly why.",
+    "cue_2": "Which towns asked for co-official status? Name one from the member's own district, if there is one.",
+    "cue_3": "Name the body that hears these claims, and its budget. The bill names neither.",
+    "cue_4": "Tell the Assembly what a town clerk does on the first day a claim is filed.",
+    "cue_5": "Who decides that a town is willing: the council, the mayor or the sponsors? Say it plainly.",
+    "stage_ids": [
+      "ST292"
+    ],
+    "bill_ids": [
+      "BI01"
+    ],
+    "component_ids": null,
+    "cue_1_side": "Against",
+    "cue_2_side": "Against",
+    "cue_3_side": "Against",
+    "cue_4_side": "Against",
+    "cue_5_side": "Against"
+  },
+  {
+    "cue_id": "OC5578",
+    "suit": "Earnest",
+    "verb": "attack",
+    "opponent_ids": null,
+    "cue_1": "I support the schools. Tell me plainly what the land process costs, and I will decide.",
+    "cue_2": "Heritage matters, but this needs more thought. Help me think it through.",
+    "cue_3": "Both sides talk past the land clause. I want it explained, line by line.",
+    "cue_4": "What happens to a landowner the day a claim is filed? I need that answer.",
+    "cue_5": "I have Ainu families and landowners in the same town. Give me a fair answer for both.",
+    "stage_ids": [
+      "ST292"
+    ],
+    "bill_ids": [
+      "BI01"
+    ],
+    "component_ids": null,
+    "cue_1_side": "Undecided",
+    "cue_2_side": "Undecided",
+    "cue_3_side": "Undecided",
+    "cue_4_side": "Undecided",
+    "cue_5_side": "Undecided"
+  },
+  {
+    "cue_id": "OC5579",
+    "suit": "Earnest",
+    "verb": "gain",
+    "opponent_ids": null,
+    "cue_1": "This bill keeps a living language in daily use. That is the whole of my case.",
+    "cue_2": "Willing towns only. No town is made to do anything. That is fair.",
+    "cue_3": "I will vote yes and explain to my own district why the language matters.",
+    "cue_4": "My case is the elders and the children. That is enough for me.",
+    "cue_5": "I support this bill on the record, every clause of it.",
+    "stage_ids": [
+      "ST292"
+    ],
+    "bill_ids": [
+      "BI01"
+    ],
+    "component_ids": null,
+    "cue_1_side": "For",
+    "cue_2_side": "For",
+    "cue_3_side": "For",
+    "cue_4_side": "For",
+    "cue_5_side": "For"
+  },
+  {
+    "cue_id": "OC5580",
+    "suit": "Earnest",
+    "verb": "gain",
+    "opponent_ids": null,
+    "cue_1": "I respect the language. I cannot vote for a land process with no end.",
+    "cue_2": "My towns asked me for roads and clinics. Not one asked for this mandate.",
+    "cue_3": "I would vote for a school fund alone today. The land clause stops me.",
+    "cue_4": "I am voting no to the land clause, not to the language.",
+    "cue_5": "My district asked me to fund schools and spare the deeds. That is my vote.",
+    "stage_ids": [
+      "ST292"
+    ],
+    "bill_ids": [
+      "BI01"
+    ],
+    "component_ids": null,
+    "cue_1_side": "Against",
+    "cue_2_side": "Against",
+    "cue_3_side": "Against",
+    "cue_4_side": "Against",
+    "cue_5_side": "Against"
+  },
+  {
+    "cue_id": "OC5581",
+    "suit": "Earnest",
+    "verb": "gain",
+    "opponent_ids": null,
+    "cue_1": "My vote is open. The school fund has my sympathy; the land clause has my doubts.",
+    "cue_2": "I will decide by the answers on the land process, nothing else.",
+    "cue_3": "I want the language taught. I want the towns treated fairly. I need both.",
+    "cue_4": "I am honestly undecided, and I will say so to anyone at home.",
+    "cue_5": "Give me a land process with an end date and I can vote yes.",
+    "stage_ids": [
+      "ST292"
+    ],
+    "bill_ids": [
+      "BI01"
+    ],
+    "component_ids": null,
+    "cue_1_side": "Undecided",
+    "cue_2_side": "Undecided",
+    "cue_3_side": "Undecided",
+    "cue_4_side": "Undecided",
+    "cue_5_side": "Undecided"
+  },
+  {
+    "cue_id": "OC5582",
+    "suit": "Earnest",
+    "verb": "block",
+    "opponent_ids": null,
+    "cue_1": "The land process was heard in committee, line by line. It is in the minutes.",
+    "cue_2": "I take the member's point. The bill asks nothing of an unwilling town.",
+    "cue_3": "The Assembly has the committee's cost table. Reading it aloud again does not change a line.",
+    "cue_4": "My position has not moved since committee.",
+    "cue_5": "The member's question was answered: unwilling towns do nothing.",
+    "stage_ids": [
+      "ST292"
+    ],
+    "bill_ids": [
+      "BI01"
+    ],
+    "component_ids": null,
+    "cue_1_side": "For",
+    "cue_2_side": "For",
+    "cue_3_side": "For",
+    "cue_4_side": "For",
+    "cue_5_side": "For"
+  },
+  {
+    "cue_id": "OC5583",
+    "suit": "Earnest",
+    "verb": "block",
+    "opponent_ids": null,
+    "cue_1": "Saying heritage again does not answer who pays the town clerks.",
+    "cue_2": "My answer is the one I gave in committee: fund the schools, drop the land clause.",
+    "cue_3": "Heritage is not an answer to a question about deeds.",
+    "cue_4": "I stand where I stood in committee.",
+    "cue_5": "Repeating 'willing towns' does not answer the land clause.",
+    "stage_ids": [
+      "ST292"
+    ],
+    "bill_ids": [
+      "BI01"
+    ],
+    "component_ids": null,
+    "cue_1_side": "Against",
+    "cue_2_side": "Against",
+    "cue_3_side": "Against",
+    "cue_4_side": "Against",
+    "cue_5_side": "Against"
+  },
+  {
+    "cue_id": "OC5584",
+    "suit": "Earnest",
+    "verb": "block",
+    "opponent_ids": null,
+    "cue_1": "I will not be rushed into a vote on land.",
+    "cue_2": "Press me all you like. I need the land answer first.",
+    "cue_3": "Undecided is an honest place to stand on this bill.",
+    "cue_4": "My answer will come when the land clause is explained.",
+    "cue_5": "Neither side has answered me yet. I can wait.",
+    "stage_ids": [
+      "ST292"
+    ],
+    "bill_ids": [
+      "BI01"
+    ],
+    "component_ids": null,
+    "cue_1_side": "Undecided",
+    "cue_2_side": "Undecided",
+    "cue_3_side": "Undecided",
+    "cue_4_side": "Undecided",
+    "cue_5_side": "Undecided"
+  },
+  {
+    "cue_id": "OC5585",
+    "suit": "Emotional",
+    "verb": "attack",
+    "opponent_ids": null,
+    "cue_1": "The elders of Nibutani are in the gallery! Tell them their language can wait!",
+    "cue_2": "Ainu children were once told to stop speaking it! This Assembly can undo that!",
+    "cue_3": "Tell the children of Nibutani their grandparents' words do not count!",
+    "cue_4": "Shame on any member who praises the elders and votes them down!",
+    "cue_5": "Look at the gallery and tell them their language is a cost line!",
+    "stage_ids": [
+      "ST292"
+    ],
+    "bill_ids": [
+      "BI01"
+    ],
+    "component_ids": null,
+    "cue_1_side": "For",
+    "cue_2_side": "For",
+    "cue_3_side": "For",
+    "cue_4_side": "For",
+    "cue_5_side": "For"
+  },
+  {
+    "cue_id": "OC5586",
+    "suit": "Emotional",
+    "verb": "attack",
+    "opponent_ids": null,
+    "cue_1": "Landowners are in the gallery today! They came to ask who keeps their deeds!",
+    "cue_2": "You would set neighbor against neighbor over a map!",
+    "cue_3": "Town halls are stretched already! Now you hand them a land court!",
+    "cue_4": "Tell the farmers in the gallery their fields might be claimed next!",
+    "cue_5": "You would hand every town a fight it never asked for!",
+    "stage_ids": [
+      "ST292"
+    ],
+    "bill_ids": [
+      "BI01"
+    ],
+    "component_ids": null,
+    "cue_1_side": "Against",
+    "cue_2_side": "Against",
+    "cue_3_side": "Against",
+    "cue_4_side": "Against",
+    "cue_5_side": "Against"
+  },
+  {
+    "cue_id": "OC5587",
+    "suit": "Emotional",
+    "verb": "attack",
+    "opponent_ids": null,
+    "cue_1": "I came to decide, and all I hear is heritage against deeds!",
+    "cue_2": "My town has Ainu families and landowners on the same street! Do not make me choose blind!",
+    "cue_3": "Both sides are shouting past the people in the middle!",
+    "cue_4": "Stop shouting and tell me how the land process ends!",
+    "cue_5": "I want the language saved and the towns kept whole! Is that so hard?",
+    "stage_ids": [
+      "ST292"
+    ],
+    "bill_ids": [
+      "BI01"
+    ],
+    "component_ids": null,
+    "cue_1_side": "Undecided",
+    "cue_2_side": "Undecided",
+    "cue_3_side": "Undecided",
+    "cue_4_side": "Undecided",
+    "cue_5_side": "Undecided"
+  },
+  {
+    "cue_id": "OC5588",
+    "suit": "Emotional",
+    "verb": "gain",
+    "opponent_ids": null,
+    "cue_1": "Our ancestors' tongue returns to its own land!",
+    "cue_2": "I hear Ainu spoken in the gallery today! Let us hear it in the schools!",
+    "cue_3": "There are still fluent speakers in Nibutani to teach it! Not for long!",
+    "cue_4": "I will vote for the elders who kept this language alive!",
+    "cue_5": "Let the children hear their grandparents' words in school!",
+    "stage_ids": [
+      "ST292"
+    ],
+    "bill_ids": [
+      "BI01"
+    ],
+    "component_ids": null,
+    "cue_1_side": "For",
+    "cue_2_side": "For",
+    "cue_3_side": "For",
+    "cue_4_side": "For",
+    "cue_5_side": "For"
+  },
+  {
+    "cue_id": "OC5589",
+    "suit": "Emotional",
+    "verb": "gain",
+    "opponent_ids": null,
+    "cue_1": "One law for every citizen of Yezo! That is what I stand for!",
+    "cue_2": "The towns I represent deserve a voice in this too!",
+    "cue_3": "I will vote for neighbors who have shared these towns for generations!",
+    "cue_4": "My heart is with the families who fear for their land!",
+    "cue_5": "I stand for one law and every family under it!",
+    "stage_ids": [
+      "ST292"
+    ],
+    "bill_ids": [
+      "BI01"
+    ],
+    "component_ids": null,
+    "cue_1_side": "Against",
+    "cue_2_side": "Against",
+    "cue_3_side": "Against",
+    "cue_4_side": "Against",
+    "cue_5_side": "Against"
+  },
+  {
+    "cue_id": "OC5590",
+    "suit": "Emotional",
+    "verb": "gain",
+    "opponent_ids": null,
+    "cue_1": "My heart is with the elders in Nibutani and the farm families on the plain!",
+    "cue_2": "I want the language taught and the towns at peace!",
+    "cue_3": "I will not vote until I can look the elders and the farmers in the eye!",
+    "cue_4": "Every member here cares about this country! Find me the middle!",
+    "cue_5": "Tell me what this land clause means for my towns, and I will stand!",
+    "stage_ids": [
+      "ST292"
+    ],
+    "bill_ids": [
+      "BI01"
+    ],
+    "component_ids": null,
+    "cue_1_side": "Undecided",
+    "cue_2_side": "Undecided",
+    "cue_3_side": "Undecided",
+    "cue_4_side": "Undecided",
+    "cue_5_side": "Undecided"
+  },
+  {
+    "cue_id": "OC5591",
+    "suit": "Emotional",
+    "verb": "block",
+    "opponent_ids": null,
+    "cue_1": "You will not shame me out of standing with the Ainu Community Council!",
+    "cue_2": "Shout about land all you like! This bill is about children learning a language!",
+    "cue_3": "Do not call me divisive! I am standing with the elders!",
+    "cue_4": "Your outrage does not teach a single child the words for home!",
+    "cue_5": "Accuse me of anything, but not of abandoning a language!",
+    "stage_ids": [
+      "ST292"
+    ],
+    "bill_ids": [
+      "BI01"
+    ],
+    "component_ids": null,
+    "cue_1_side": "For",
+    "cue_2_side": "For",
+    "cue_3_side": "For",
+    "cue_4_side": "For",
+    "cue_5_side": "For"
+  },
+  {
+    "cue_id": "OC5592",
+    "suit": "Emotional",
+    "verb": "block",
+    "opponent_ids": null,
+    "cue_1": "Do not call me hostile to Ainu families! I am asking about the towns!",
+    "cue_2": "I will not be called heartless for counting the cost!",
+    "cue_3": "My concern is the land clause! Do not pretend it is anything else!",
+    "cue_4": "My concern is not hostility! It is a promise to my towns!",
+    "cue_5": "You will not guilt me into a land clause!",
+    "stage_ids": [
+      "ST292"
+    ],
+    "bill_ids": [
+      "BI01"
+    ],
+    "component_ids": null,
+    "cue_1_side": "Against",
+    "cue_2_side": "Against",
+    "cue_3_side": "Against",
+    "cue_4_side": "Against",
+    "cue_5_side": "Against"
+  },
+  {
+    "cue_id": "OC5593",
+    "suit": "Emotional",
+    "verb": "block",
+    "opponent_ids": null,
+    "cue_1": "Do not pull me onto your side by raising your voice!",
+    "cue_2": "I decide when the land clause is explained, not when you are loud!",
+    "cue_3": "Neither side will shame my vote out of me!",
+    "cue_4": "Lower your voices! Those of us still deciding cannot hear the bill!",
+    "cue_5": "I am undecided, not indifferent!",
+    "stage_ids": [
+      "ST292"
+    ],
+    "bill_ids": [
+      "BI01"
+    ],
+    "component_ids": null,
+    "cue_1_side": "Undecided",
+    "cue_2_side": "Undecided",
+    "cue_3_side": "Undecided",
+    "cue_4_side": "Undecided",
+    "cue_5_side": "Undecided"
+  },
+  {
+    "cue_id": "OC5594",
+    "suit": "Appeal",
+    "verb": "attack",
+    "opponent_ids": null,
+    "cue_1": "Friends, the member opposite praises the language and votes against its schools. Ask why.",
+    "cue_2": "Friends, every party in this hall has Ainu members. Ask the member if any were consulted.",
+    "cue_3": "Friends, the member says not now. Ask the elders how many years they have to wait.",
+    "cue_4": "Friends, the member says the towns cannot afford it. Ask what a lost language costs.",
+    "cue_5": "Friends, ask the member when the right time would be. The answer is never.",
+    "stage_ids": [
+      "ST292"
+    ],
+    "bill_ids": [
+      "BI01"
+    ],
+    "component_ids": null,
+    "cue_1_side": "For",
+    "cue_2_side": "For",
+    "cue_3_side": "For",
+    "cue_4_side": "For",
+    "cue_5_side": "For"
+  },
+  {
+    "cue_id": "OC5595",
+    "suit": "Appeal",
+    "verb": "attack",
+    "opponent_ids": null,
+    "cue_1": "Friends, ask the sponsors which towns will pay for the new signs and clerks.",
+    "cue_2": "Friends, the sponsors want a land process with no end date. Would you sign that contract?",
+    "cue_3": "Friends, ask the sponsors how long a land claim takes to settle. They do not know.",
+    "cue_4": "Friends, the sponsors tied the land clause to the schools so you cannot vote for one alone.",
+    "cue_5": "Friends, ask the sponsors which towns they consulted. The list is short.",
+    "stage_ids": [
+      "ST292"
+    ],
+    "bill_ids": [
+      "BI01"
+    ],
+    "component_ids": null,
+    "cue_1_side": "Against",
+    "cue_2_side": "Against",
+    "cue_3_side": "Against",
+    "cue_4_side": "Against",
+    "cue_5_side": "Against"
+  },
+  {
+    "cue_id": "OC5596",
+    "suit": "Appeal",
+    "verb": "attack",
+    "opponent_ids": null,
+    "cue_1": "Friends, neither side has told me how a land claim ends. Why not?",
+    "cue_2": "Friends, I want the schools in writing and the land process in plain words.",
+    "cue_3": "Friends, if this bill is so fair, why are the town halls so worried?",
+    "cue_4": "Friends, ask both sides who drafted the land clause and what they meant by it.",
+    "cue_5": "Friends, I hear much about heritage and very little about deeds.",
+    "stage_ids": [
+      "ST292"
+    ],
+    "bill_ids": [
+      "BI01"
+    ],
+    "component_ids": null,
+    "cue_1_side": "Undecided",
+    "cue_2_side": "Undecided",
+    "cue_3_side": "Undecided",
+    "cue_4_side": "Undecided",
+    "cue_5_side": "Undecided"
+  },
+  {
+    "cue_id": "OC5597",
+    "suit": "Appeal",
+    "verb": "gain",
+    "opponent_ids": null,
+    "cue_1": "Friends, members on both sides have Ainu families at home. Vote with them.",
+    "cue_2": "Friends, willing towns only. Nobody's town is forced. That is a fair bargain.",
+    "cue_3": "Friends, vote for the schools and take home the credit for saving a language.",
+    "cue_4": "Friends, members on both sides have heard Ainu spoken at home. Vote for it.",
+    "cue_5": "Friends, this is a bill your grandchildren will thank you for.",
+    "stage_ids": [
+      "ST292"
+    ],
+    "bill_ids": [
+      "BI01"
+    ],
+    "component_ids": null,
+    "cue_1_side": "For",
+    "cue_2_side": "For",
+    "cue_3_side": "For",
+    "cue_4_side": "For",
+    "cue_5_side": "For"
+  },
+  {
+    "cue_id": "OC5598",
+    "suit": "Appeal",
+    "verb": "gain",
+    "opponent_ids": null,
+    "cue_1": "Friends, a school fund with no land clause would carry this Assembly today.",
+    "cue_2": "Friends, the Mayors' Network asks for one thing: no new mandate without the money for it.",
+    "cue_3": "Friends, let us fund the teachers first and argue about land another day.",
+    "cue_4": "Friends, fund the schools and drop the land clause. Can we agree on that much?",
+    "cue_5": "Friends, ask your town clerks which version they can carry out. Then vote for it.",
+    "stage_ids": [
+      "ST292"
+    ],
+    "bill_ids": [
+      "BI01"
+    ],
+    "component_ids": null,
+    "cue_1_side": "Against",
+    "cue_2_side": "Against",
+    "cue_3_side": "Against",
+    "cue_4_side": "Against",
+    "cue_5_side": "Against"
+  },
+  {
+    "cue_id": "OC5599",
+    "suit": "Appeal",
+    "verb": "gain",
+    "opponent_ids": null,
+    "cue_1": "Friends, split the school fund from the land clause and I think this Assembly agrees.",
+    "cue_2": "Friends, a school fund with no land process is a bargain both sides could take.",
+    "cue_3": "Friends, I will vote with whichever side gives the towns an end date.",
+    "cue_4": "Friends, pass the schools now and send the land clause back for drafting. Who objects?",
+    "cue_5": "Friends, my vote goes to the side that answers both the elders and the clerks.",
+    "stage_ids": [
+      "ST292"
+    ],
+    "bill_ids": [
+      "BI01"
+    ],
+    "component_ids": null,
+    "cue_1_side": "Undecided",
+    "cue_2_side": "Undecided",
+    "cue_3_side": "Undecided",
+    "cue_4_side": "Undecided",
+    "cue_5_side": "Undecided"
+  },
+  {
+    "cue_id": "OC5600",
+    "suit": "Appeal",
+    "verb": "block",
+    "opponent_ids": null,
+    "cue_1": "Friends, no town has to opt in. Let us not pretend otherwise.",
+    "cue_2": "Friends, lower your voices and read the bill. It asks little of anyone unwilling.",
+    "cue_3": "Friends, the land process is a hearing, not a seizure.",
+    "cue_4": "Friends, the elders in the gallery came to hear the language argued, not insulted.",
+    "cue_5": "Friends, the rural members have spoken for the deeds. Let the teachers speak too.",
+    "stage_ids": [
+      "ST292"
+    ],
+    "bill_ids": [
+      "BI01"
+    ],
+    "component_ids": null,
+    "cue_1_side": "For",
+    "cue_2_side": "For",
+    "cue_3_side": "For",
+    "cue_4_side": "For",
+    "cue_5_side": "For"
+  },
+  {
+    "cue_id": "OC5601",
+    "suit": "Appeal",
+    "verb": "block",
+    "opponent_ids": null,
+    "cue_1": "Friends, I honor the language. I am asking about the deeds.",
+    "cue_2": "Friends, let us not trade insults over heritage. Let us mend the land clause.",
+    "cue_3": "Friends, a school fund passes this year. A land process can wait for its own bill.",
+    "cue_4": "Friends, nobody here wants the language lost. We want the towns whole too.",
+    "cue_5": "Friends, let us not mistake caution about land for hostility to anyone.",
+    "stage_ids": [
+      "ST292"
+    ],
+    "bill_ids": [
+      "BI01"
+    ],
+    "component_ids": null,
+    "cue_1_side": "Against",
+    "cue_2_side": "Against",
+    "cue_3_side": "Against",
+    "cue_4_side": "Against",
+    "cue_5_side": "Against"
+  },
+  {
+    "cue_id": "OC5602",
+    "suit": "Appeal",
+    "verb": "block",
+    "opponent_ids": null,
+    "cue_1": "Friends, neither side will hurry me on this.",
+    "cue_2": "Friends, lower the heat and I might find my side.",
+    "cue_3": "Friends, tell me who surveys a disputed parcel. That answer matters more than any speech.",
+    "cue_4": "Friends, both sides are partly right. Neither is right about everything.",
+    "cue_5": "Friends, my towns ask me to be fair, not fast.",
+    "stage_ids": [
+      "ST292"
+    ],
+    "bill_ids": [
+      "BI01"
+    ],
+    "component_ids": null,
+    "cue_1_side": "Undecided",
+    "cue_2_side": "Undecided",
+    "cue_3_side": "Undecided",
+    "cue_4_side": "Undecided",
+    "cue_5_side": "Undecided"
+  },
+  {
+    "cue_id": "OC5603",
+    "suit": "Data Driven",
+    "verb": "attack",
+    "opponent_ids": null,
+    "cue_1": "Every year without schools, fewer fluent speakers remain. Then fewer teachers. Then none.",
+    "cue_2": "Show the Assembly the member's figures for keeping the language alive. There are none.",
+    "cue_3": "The school fund is a small line in the budget. Losing the language costs far more. Why wait?",
+    "cue_4": "The member's no vote has a price: fewer speakers each year until there are none.",
+    "cue_5": "Ask the member what it costs to revive a dead language. It is more than keeping a live one.",
+    "stage_ids": [
+      "ST292"
+    ],
+    "bill_ids": [
+      "BI01"
+    ],
+    "component_ids": null,
+    "cue_1_side": "For",
+    "cue_2_side": "For",
+    "cue_3_side": "For",
+    "cue_4_side": "For",
+    "cue_5_side": "For"
+  },
+  {
+    "cue_id": "OC5604",
+    "suit": "Data Driven",
+    "verb": "attack",
+    "opponent_ids": null,
+    "cue_1": "A claims process means surveys, lawyers and court time. The bill funds none of it. Who pays?",
+    "cue_2": "Every disputed claim freezes a parcel. A frozen parcel means no sale, no loan, no building.",
+    "cue_3": "How many claims do the sponsors expect? They have no number.",
+    "cue_4": "The sponsors costed the schools and nothing else.",
+    "cue_5": "Surveys, title searches and hearings: none of it is in the budget.",
+    "stage_ids": [
+      "ST292"
+    ],
+    "bill_ids": [
+      "BI01"
+    ],
+    "component_ids": null,
+    "cue_1_side": "Against",
+    "cue_2_side": "Against",
+    "cue_3_side": "Against",
+    "cue_4_side": "Against",
+    "cue_5_side": "Against"
+  },
+  {
+    "cue_id": "OC5605",
+    "suit": "Data Driven",
+    "verb": "attack",
+    "opponent_ids": null,
+    "cue_1": "Neither side has costed the land process. I want that number.",
+    "cue_2": "Give me the school cost and the claims cost on the same page.",
+    "cue_3": "The sponsors count teachers. The opposition counts lawsuits. Nobody counts both.",
+    "cue_4": "How many towns are expected to opt in? Nobody has said.",
+    "cue_5": "How many claims does the ministry expect in the first year? I want its count, not the parties'.",
+    "stage_ids": [
+      "ST292"
+    ],
+    "bill_ids": [
+      "BI01"
+    ],
+    "component_ids": null,
+    "cue_1_side": "Undecided",
+    "cue_2_side": "Undecided",
+    "cue_3_side": "Undecided",
+    "cue_4_side": "Undecided",
+    "cue_5_side": "Undecided"
+  },
+  {
+    "cue_id": "OC5606",
+    "suit": "Data Driven",
+    "verb": "gain",
+    "opponent_ids": null,
+    "cue_1": "Schools train teachers, teachers keep the language, and the language keeps visitors coming to Shiraoi.",
+    "cue_2": "Signs and forms are a one-time cost. A lost language is permanent.",
+    "cue_3": "Every school opened adds speakers for a generation.",
+    "cue_4": "Visitors come to towns where the culture is alive, and they spend money there.",
+    "cue_5": "A teacher trained today teaches for thirty years.",
+    "stage_ids": [
+      "ST292"
+    ],
+    "bill_ids": [
+      "BI01"
+    ],
+    "component_ids": null,
+    "cue_1_side": "For",
+    "cue_2_side": "For",
+    "cue_3_side": "For",
+    "cue_4_side": "For",
+    "cue_5_side": "For"
+  },
+  {
+    "cue_id": "OC5607",
+    "suit": "Data Driven",
+    "verb": "gain",
+    "opponent_ids": null,
+    "cue_1": "Co-official status means two of every form, sign and notice. Towns pay for each one.",
+    "cue_2": "Land disputes slow every sale and loan in a town until they are settled.",
+    "cue_3": "Rural towns already spend more than they collect. This widens the gap.",
+    "cue_4": "One disputed parcel can stall a town's whole development plan.",
+    "cue_5": "Town clerks in small villages already do two jobs. This adds a third.",
+    "stage_ids": [
+      "ST292"
+    ],
+    "bill_ids": [
+      "BI01"
+    ],
+    "component_ids": null,
+    "cue_1_side": "Against",
+    "cue_2_side": "Against",
+    "cue_3_side": "Against",
+    "cue_4_side": "Against",
+    "cue_5_side": "Against"
+  },
+  {
+    "cue_id": "OC5608",
+    "suit": "Data Driven",
+    "verb": "gain",
+    "opponent_ids": null,
+    "cue_1": "I will vote with the better numbers, and nobody has finished the sums.",
+    "cue_2": "Show me the school cost against the claims cost. Then I decide.",
+    "cue_3": "My district's budget and its Ainu families are both on my desk.",
+    "cue_4": "I want the Cabinet Legislation Bureau's reading of the land clause first.",
+    "cue_5": "Both sides' costs are forecasts. I want to know whose came true before.",
+    "stage_ids": [
+      "ST292"
+    ],
+    "bill_ids": [
+      "BI01"
+    ],
+    "component_ids": null,
+    "cue_1_side": "Undecided",
+    "cue_2_side": "Undecided",
+    "cue_3_side": "Undecided",
+    "cue_4_side": "Undecided",
+    "cue_5_side": "Undecided"
+  },
+  {
+    "cue_id": "OC5609",
+    "suit": "Data Driven",
+    "verb": "block",
+    "opponent_ids": null,
+    "cue_1": "The member's cost figure counts signs. It does not count what the language is worth.",
+    "cue_2": "Willing towns can budget for it. Unwilling towns spend nothing.",
+    "cue_3": "The member counts every possible claim as a lawsuit. Count again.",
+    "cue_4": "The member's dispute figure assumes every town opts in. The bill covers willing towns only.",
+    "cue_5": "Quote the whole report on the schools, not the line about signs.",
+    "stage_ids": [
+      "ST292"
+    ],
+    "bill_ids": [
+      "BI01"
+    ],
+    "component_ids": null,
+    "cue_1_side": "For",
+    "cue_2_side": "For",
+    "cue_3_side": "For",
+    "cue_4_side": "For",
+    "cue_5_side": "For"
+  },
+  {
+    "cue_id": "OC5610",
+    "suit": "Data Driven",
+    "verb": "block",
+    "opponent_ids": null,
+    "cue_1": "Your enrollment figures come from towns already doing this. They chose to.",
+    "cue_2": "A cost one town can carry breaks a village of four hundred.",
+    "cue_3": "The member's enrollment figure assumes every child signs up.",
+    "cue_4": "The sponsors' cost stops at the classroom door.",
+    "cue_5": "Show me a budget that includes the surveyors.",
+    "stage_ids": [
+      "ST292"
+    ],
+    "bill_ids": [
+      "BI01"
+    ],
+    "component_ids": null,
+    "cue_1_side": "Against",
+    "cue_2_side": "Against",
+    "cue_3_side": "Against",
+    "cue_4_side": "Against",
+    "cue_5_side": "Against"
+  },
+  {
+    "cue_id": "OC5611",
+    "suit": "Data Driven",
+    "verb": "block",
+    "opponent_ids": null,
+    "cue_1": "Both sides are quoting half a report. I want all of it.",
+    "cue_2": "The sponsors' figures beat the opposition's. Neither convinces me yet.",
+    "cue_3": "I will not vote on a land estimate no one has checked.",
+    "cue_4": "Tell me how many teachers the school fund pays for, and I will stop asking.",
+    "cue_5": "The sponsors' numbers and the opposition's never agree. That tells me plenty.",
+    "stage_ids": [
+      "ST292"
+    ],
+    "bill_ids": [
+      "BI01"
+    ],
+    "component_ids": null,
+    "cue_1_side": "Undecided",
+    "cue_2_side": "Undecided",
+    "cue_3_side": "Undecided",
+    "cue_4_side": "Undecided",
+    "cue_5_side": "Undecided"
+  },
+  {
+    "cue_id": "OC5612",
+    "suit": "Divisive",
+    "verb": "attack",
+    "opponent_ids": null,
+    "cue_1": "Members who vote no will explain it to the Ainu Community Council by name.",
+    "cue_2": "Vote against this, then tell the elders of Biratori why their language could not wait.",
+    "cue_3": "Members who vote no should not expect a warm welcome at the next Ainu festival.",
+    "cue_4": "The Ainu Community Council will know who stood against the schools. I will see to it.",
+    "cue_5": "Vote no and explain it to the Ainu members of your own party.",
+    "stage_ids": [
+      "ST292"
+    ],
+    "bill_ids": [
+      "BI01"
+    ],
+    "component_ids": null,
+    "cue_1_side": "For",
+    "cue_2_side": "For",
+    "cue_3_side": "For",
+    "cue_4_side": "For",
+    "cue_5_side": "For"
+  },
+  {
+    "cue_id": "OC5613",
+    "suit": "Divisive",
+    "verb": "attack",
+    "opponent_ids": null,
+    "cue_1": "The sponsors would split every town into two registers. The Clerk records who voted for that.",
+    "cue_2": "Members who vote yes can explain the land clause to every farmer in their district.",
+    "cue_3": "The landowners will know who voted for the land clause. I will read the list aloud.",
+    "cue_4": "Vote yes, then explain the land clause to the farmers at your next town meeting.",
+    "cue_5": "Every member who backs this should hold the first land hearing in their own district.",
+    "stage_ids": [
+      "ST292"
+    ],
+    "bill_ids": [
+      "BI01"
+    ],
+    "component_ids": null,
+    "cue_1_side": "Against",
+    "cue_2_side": "Against",
+    "cue_3_side": "Against",
+    "cue_4_side": "Against",
+    "cue_5_side": "Against"
+  },
+  {
+    "cue_id": "OC5614",
+    "suit": "Divisive",
+    "verb": "attack",
+    "opponent_ids": null,
+    "cue_1": "My vote belongs to my towns, not to either side.",
+    "cue_2": "Threaten me and I sit this one out. Count without me.",
+    "cue_3": "Members who bully the undecided lose them.",
+    "cue_4": "Both sides need my vote. Both are treating it as theirs already.",
+    "cue_5": "I will remember who explained the land clause and who only counted me.",
+    "stage_ids": [
+      "ST292"
+    ],
+    "bill_ids": [
+      "BI01"
+    ],
+    "component_ids": null,
+    "cue_1_side": "Undecided",
+    "cue_2_side": "Undecided",
+    "cue_3_side": "Undecided",
+    "cue_4_side": "Undecided",
+    "cue_5_side": "Undecided"
+  },
+  {
+    "cue_id": "OC5615",
+    "suit": "Divisive",
+    "verb": "gain",
+    "opponent_ids": null,
+    "cue_1": "This side keeps a language alive. The other side keeps a budget line.",
+    "cue_2": "The record will show which members visited the language schools and which only praised them.",
+    "cue_3": "This side keeps a promise to the elders. The other side keeps excuses.",
+    "cue_4": "Members who want the language alive know how to vote when the bell rings.",
+    "cue_5": "The country can see who honors its first people and who does not.",
+    "stage_ids": [
+      "ST292"
+    ],
+    "bill_ids": [
+      "BI01"
+    ],
+    "component_ids": null,
+    "cue_1_side": "For",
+    "cue_2_side": "For",
+    "cue_3_side": "For",
+    "cue_4_side": "For",
+    "cue_5_side": "For"
+  },
+  {
+    "cue_id": "OC5616",
+    "suit": "Divisive",
+    "verb": "gain",
+    "opponent_ids": null,
+    "cue_1": "One Yezo, one people, one law. The other side of this hall forgets that.",
+    "cue_2": "The sponsors speak for one community. I speak for every town.",
+    "cue_3": "Count the yes votes and you will find members who will never sit across from a surveyor.",
+    "cue_4": "This side stands for every town. The other side stands for a clause.",
+    "cue_5": "The vote will show who read the land clause and who only praised it.",
+    "stage_ids": [
+      "ST292"
+    ],
+    "bill_ids": [
+      "BI01"
+    ],
+    "component_ids": null,
+    "cue_1_side": "Against",
+    "cue_2_side": "Against",
+    "cue_3_side": "Against",
+    "cue_4_side": "Against",
+    "cue_5_side": "Against"
+  },
+  {
+    "cue_id": "OC5617",
+    "suit": "Divisive",
+    "verb": "gain",
+    "opponent_ids": null,
+    "cue_1": "Each side wants me. Each will have to persuade me.",
+    "cue_2": "My vote may decide this bill. I intend to use it carefully.",
+    "cue_3": "The members still deciding hold this bill. Both sides should mind their manners.",
+    "cue_4": "The elders in the gallery are watching the undecided. So are the landowners.",
+    "cue_5": "My vote is the one both sides are counting twice.",
+    "stage_ids": [
+      "ST292"
+    ],
+    "bill_ids": [
+      "BI01"
+    ],
+    "component_ids": null,
+    "cue_1_side": "Undecided",
+    "cue_2_side": "Undecided",
+    "cue_3_side": "Undecided",
+    "cue_4_side": "Undecided",
+    "cue_5_side": "Undecided"
+  },
+  {
+    "cue_id": "OC5618",
+    "suit": "Divisive",
+    "verb": "block",
+    "opponent_ids": null,
+    "cue_1": "Threaten all you like. The quota seats are not going anywhere.",
+    "cue_2": "Do not lecture this side about unity. You are the one dividing the Assembly.",
+    "cue_3": "I know who this bill is for, and they are in the gallery.",
+    "cue_4": "Hiding behind the deeds does not teach a single child.",
+    "cue_5": "Spare me the outrage. The land clause opens a hearing, nothing more.",
+    "stage_ids": [
+      "ST292"
+    ],
+    "bill_ids": [
+      "BI01"
+    ],
+    "component_ids": null,
+    "cue_1_side": "For",
+    "cue_2_side": "For",
+    "cue_3_side": "For",
+    "cue_4_side": "For",
+    "cue_5_side": "For"
+  },
+  {
+    "cue_id": "OC5619",
+    "suit": "Divisive",
+    "verb": "block",
+    "opponent_ids": null,
+    "cue_1": "Call it division. I call it equal treatment under one law.",
+    "cue_2": "Your threats are noted, and so is how far your district is from any claim.",
+    "cue_3": "Lean on me if you like. The towns lean back.",
+    "cue_4": "My answer goes to my towns, not to the sponsors.",
+    "cue_5": "Call me a roadblock. The landowners will call me their member.",
+    "stage_ids": [
+      "ST292"
+    ],
+    "bill_ids": [
+      "BI01"
+    ],
+    "component_ids": null,
+    "cue_1_side": "Against",
+    "cue_2_side": "Against",
+    "cue_3_side": "Against",
+    "cue_4_side": "Against",
+    "cue_5_side": "Against"
+  },
+  {
+    "cue_id": "OC5620",
+    "suit": "Divisive",
+    "verb": "block",
+    "opponent_ids": null,
+    "cue_1": "Pressure does not move me. Answers might.",
+    "cue_2": "Neither side can push me into this.",
+    "cue_3": "Both sides have tried guilt. Neither has tried explaining the land clause.",
+    "cue_4": "Ask for my vote. Do not assume it.",
+    "cue_5": "Every push adds a day to my deciding.",
+    "stage_ids": [
+      "ST292"
+    ],
+    "bill_ids": [
+      "BI01"
+    ],
+    "component_ids": null,
+    "cue_1_side": "Undecided",
+    "cue_2_side": "Undecided",
+    "cue_3_side": "Undecided",
+    "cue_4_side": "Undecided",
+    "cue_5_side": "Undecided"
+  },
+  {
+    "cue_id": "OC5621",
+    "suit": "Duplicitous",
+    "verb": "attack",
+    "opponent_ids": null,
+    "cue_1": "The member loves Ainu heritage at festivals. I hear the budget meetings are another story.",
+    "cue_2": "Some members opposed this in committee... and then posed with the elders at the festival.",
+    "cue_3": "The member fears for town budgets. I hear the member voted for every other bill that cost them more.",
+    "cue_4": "The member worries about deeds... and owns a good deal of land, I hear.",
+    "cue_5": "The member opposes the land clause... and the member's donors build housing estates, I believe.",
+    "stage_ids": [
+      "ST292"
+    ],
+    "bill_ids": [
+      "BI01"
+    ],
+    "component_ids": null,
+    "cue_1_side": "For",
+    "cue_2_side": "For",
+    "cue_3_side": "For",
+    "cue_4_side": "For",
+    "cue_5_side": "For"
+  },
+  {
+    "cue_id": "OC5622",
+    "suit": "Duplicitous",
+    "verb": "attack",
+    "opponent_ids": null,
+    "cue_1": "The sponsors say it is only about schools... then why is the land clause there?",
+    "cue_2": "I hear the land clause was drafted with certain parcels already in mind. The sponsors know which.",
+    "cue_3": "Only willing towns, the sponsors say... and then they will ask which towns are unwilling, and why.",
+    "cue_4": "I hear certain parcels were mapped before the bill was drafted... imagine that.",
+    "cue_5": "The member is so sure the claims will be few. Did the ministry share a map with the member?",
+    "stage_ids": [
+      "ST292"
+    ],
+    "bill_ids": [
+      "BI01"
+    ],
+    "component_ids": null,
+    "cue_1_side": "Against",
+    "cue_2_side": "Against",
+    "cue_3_side": "Against",
+    "cue_4_side": "Against",
+    "cue_5_side": "Against"
+  },
+  {
+    "cue_id": "OC5623",
+    "suit": "Duplicitous",
+    "verb": "attack",
+    "opponent_ids": null,
+    "cue_1": "Either side could persuade me... with the right gift to my towns.",
+    "cue_2": "Both sides call me reasonable today... how flattering.",
+    "cue_3": "Offers have come from both sides... unsigned, every one.",
+    "cue_4": "Both sides are so attentive today. I hear a language school is looking for a district.",
+    "cue_5": "I am undecided... and enjoying the attention.",
+    "stage_ids": [
+      "ST292"
+    ],
+    "bill_ids": [
+      "BI01"
+    ],
+    "component_ids": null,
+    "cue_1_side": "Undecided",
+    "cue_2_side": "Undecided",
+    "cue_3_side": "Undecided",
+    "cue_4_side": "Undecided",
+    "cue_5_side": "Undecided"
+  },
+  {
+    "cue_id": "OC5624",
+    "suit": "Duplicitous",
+    "verb": "gain",
+    "opponent_ids": null,
+    "cue_1": "The land process could be... narrowed, after the vote, if members are reasonable.",
+    "cue_2": "A school fund alone? Perhaps... as a first step, with more to follow.",
+    "cue_3": "My support is firm. The cultural center planned for my district is, I am told, unrelated.",
+    "cue_4": "I back the schools... and the elders will remember who did.",
+    "cue_5": "Of course the land process can be trimmed... after the vote.",
+    "stage_ids": [
+      "ST292"
+    ],
+    "bill_ids": [
+      "BI01"
+    ],
+    "component_ids": null,
+    "cue_1_side": "For",
+    "cue_2_side": "For",
+    "cue_3_side": "For",
+    "cue_4_side": "For",
+    "cue_5_side": "For"
+  },
+  {
+    "cue_id": "OC5625",
+    "suit": "Duplicitous",
+    "verb": "gain",
+    "opponent_ids": null,
+    "cue_1": "I support the language... and I will say so at the next festival.",
+    "cue_2": "Let us say my towns are... considering their position.",
+    "cue_3": "I am not against co-official status... in principle, somewhere else.",
+    "cue_4": "I oppose the land clause... unless my towns are exempt, of course.",
+    "cue_5": "My no is final... until next session.",
+    "stage_ids": [
+      "ST292"
+    ],
+    "bill_ids": [
+      "BI01"
+    ],
+    "component_ids": null,
+    "cue_1_side": "Against",
+    "cue_2_side": "Against",
+    "cue_3_side": "Against",
+    "cue_4_side": "Against",
+    "cue_5_side": "Against"
+  },
+  {
+    "cue_id": "OC5626",
+    "suit": "Duplicitous",
+    "verb": "gain",
+    "opponent_ids": null,
+    "cue_1": "My vote may move... toward whoever amends the land clause first.",
+    "cue_2": "I might vote yes... or no... or be called away that day.",
+    "cue_3": "I am open to persuasion... somewhere quieter.",
+    "cue_4": "Let us say I am weighing things... many things.",
+    "cue_5": "No position yet. I have sent both sides a list of the schools my towns would like.",
+    "stage_ids": [
+      "ST292"
+    ],
+    "bill_ids": [
+      "BI01"
+    ],
+    "component_ids": null,
+    "cue_1_side": "Undecided",
+    "cue_2_side": "Undecided",
+    "cue_3_side": "Undecided",
+    "cue_4_side": "Undecided",
+    "cue_5_side": "Undecided"
+  },
+  {
+    "cue_id": "OC5627",
+    "suit": "Duplicitous",
+    "verb": "block",
+    "opponent_ids": null,
+    "cue_1": "Land disputes? Possible... in theory.",
+    "cue_2": "The member's concerns are noted... in the minutes, where they will stay.",
+    "cue_3": "The member's figures are creative... I will leave it there.",
+    "cue_4": "Disputes? Naturally... the courts will sort them out.",
+    "cue_5": "The member asks who pays the surveyors. A fine question for the next session.",
+    "stage_ids": [
+      "ST292"
+    ],
+    "bill_ids": [
+      "BI01"
+    ],
+    "component_ids": null,
+    "cue_1_side": "For",
+    "cue_2_side": "For",
+    "cue_3_side": "For",
+    "cue_4_side": "For",
+    "cue_5_side": "For"
+  },
+  {
+    "cue_id": "OC5628",
+    "suit": "Duplicitous",
+    "verb": "block",
+    "opponent_ids": null,
+    "cue_1": "I never said no to the schools... only to this bill.",
+    "cue_2": "My position is flexible... within limits I prefer not to describe.",
+    "cue_3": "I may have praised the language once... I praise many things.",
+    "cue_4": "My objection is to one page of the land clause... and the forty pages after it.",
+    "cue_5": "Opposed? I prefer... unconvinced, for now and later.",
+    "stage_ids": [
+      "ST292"
+    ],
+    "bill_ids": [
+      "BI01"
+    ],
+    "component_ids": null,
+    "cue_1_side": "Against",
+    "cue_2_side": "Against",
+    "cue_3_side": "Against",
+    "cue_4_side": "Against",
+    "cue_5_side": "Against"
+  },
+  {
+    "cue_id": "OC5629",
+    "suit": "Duplicitous",
+    "verb": "block",
+    "opponent_ids": null,
+    "cue_1": "I have not decided... and every hour, both sides offer a little more.",
+    "cue_2": "My position sits between yes and no... nearer whoever funds my school.",
+    "cue_3": "Abstain? Perhaps... perhaps not.",
+    "cue_4": "Pressure? I hardly notice... though I am keeping notes.",
+    "cue_5": "Undecided is a pleasant place... I may stay a while.",
+    "stage_ids": [
+      "ST292"
+    ],
+    "bill_ids": [
+      "BI01"
+    ],
+    "component_ids": null,
+    "cue_1_side": "Undecided",
+    "cue_2_side": "Undecided",
+    "cue_3_side": "Undecided",
+    "cue_4_side": "Undecided",
+    "cue_5_side": "Undecided"
+  },
+  {
+    "cue_id": "OC5630",
+    "suit": "Divisive",
+    "verb": "attack",
+    "opponent_ids": [
+      "OP10"
+    ],
+    "cue_1": "My party votes yes together. Members who praise the elders and vote no will hear from me.",
+    "cue_2": "The quota seats are watching this vote, and so am I.",
+    "cue_3": "Every member of my party has elders who were punished for speaking Ainu. They vote yes.",
+    "cue_4": "I lead the party that carried this language into the Assembly. Do not test it today.",
+    "cue_5": "Members of every party have Ainu voters. I will remind each of them by name.",
+    "stage_ids": [
+      "ST292"
+    ],
+    "bill_ids": [
+      "BI01"
+    ],
+    "component_ids": null,
+    "cue_1_side": "For",
+    "cue_2_side": "For",
+    "cue_3_side": "For",
+    "cue_4_side": "For",
+    "cue_5_side": "For"
+  },
+  {
+    "cue_id": "OC5631",
+    "suit": "Appeal",
+    "verb": "attack",
+    "opponent_ids": [
+      "OP27"
+    ],
+    "cue_1": "Friends, my party will vote no as one. Rural towns cannot fund another mandate.",
+    "cue_2": "Friends, my party counted its rural districts. Not one asked for the land clause.",
+    "cue_3": "Friends, I have asked my members to vote with the town halls. Join them.",
+    "cue_4": "Friends, the town halls asked my party for one thing: no land clause. Will you stand with them?",
+    "cue_5": "Friends, my members love this language too. They love their towns' budgets as well.",
+    "stage_ids": [
+      "ST292"
+    ],
+    "bill_ids": [
+      "BI01"
+    ],
+    "component_ids": null,
+    "cue_1_side": "Against",
+    "cue_2_side": "Against",
+    "cue_3_side": "Against",
+    "cue_4_side": "Against",
+    "cue_5_side": "Against"
+  },
+  {
+    "cue_id": "OC5632",
+    "suit": "Earnest",
+    "verb": "attack",
+    "opponent_ids": [
+      "OP80"
+    ],
+    "cue_1": "The Five Point Independents vote no. Our districts never asked for this.",
+    "cue_2": "My members are independent, but on this they agree: not with a land clause.",
+    "cue_3": "I asked every member of my party. None will vote for an open land process.",
+    "cue_4": "The Independents hold the balance here, and the balance says no.",
+    "cue_5": "My party will take the school fund alone, any day you bring it.",
+    "stage_ids": [
+      "ST292"
+    ],
+    "bill_ids": [
+      "BI01"
+    ],
+    "component_ids": null,
+    "cue_1_side": "Against",
+    "cue_2_side": "Against",
+    "cue_3_side": "Against",
+    "cue_4_side": "Against",
+    "cue_5_side": "Against"
+  },
+  {
+    "cue_id": "OC5633",
+    "suit": "Appeal",
+    "verb": "attack",
+    "opponent_ids": [
+      "OP83"
+    ],
+    "cue_1": "Friends, my party votes no as one: good intentions, poorly drafted law.",
+    "cue_2": "Friends, my party will help pass a well-drafted bill. This is not one.",
+    "cue_3": "Friends, I asked my members to vote against the land clause. They agreed in minutes.",
+    "cue_4": "Friends, join my fellow members and we send this back for proper drafting.",
+    "cue_5": "Friends, members who vote with us today will find us useful partners on the next bill.",
+    "stage_ids": [
+      "ST292"
+    ],
+    "bill_ids": [
+      "BI01"
+    ],
+    "component_ids": null,
+    "cue_1_side": "Against",
+    "cue_2_side": "Against",
+    "cue_3_side": "Against",
+    "cue_4_side": "Against",
+    "cue_5_side": "Against"
+  },
+  {
+    "cue_id": "OC5634",
+    "suit": "Earnest",
+    "verb": "attack",
+    "opponent_ids": [
+      "OP67"
+    ],
+    "cue_1": "My party votes no, every member: one Yezo, one people, one law.",
+    "cue_2": "I will say it plainly: members who back the land clause will answer to their towns.",
+    "cue_3": "My members have stood for equal treatment for years. They stand for it today.",
+    "cue_4": "I asked my party to vote as one. It will.",
+    "cue_5": "One law for every citizen. My members will say no together.",
+    "stage_ids": [
+      "ST292"
+    ],
+    "bill_ids": [
+      "BI01"
+    ],
+    "component_ids": null,
+    "cue_1_side": "Against",
+    "cue_2_side": "Against",
+    "cue_3_side": "Against",
+    "cue_4_side": "Against",
+    "cue_5_side": "Against"
+  },
+  {
+    "cue_id": "OC5635",
+    "suit": "Earnest",
+    "verb": "attack",
+    "opponent_ids": null,
+    "cue_1": "The member opposes the tax. Tell the Assembly who pays for pensions instead.",
+    "cue_2": "The member wants care for the elderly and no way to pay for it. Choose one.",
+    "cue_3": "The member has no plan for the care home waiting lists. Name one, or vote for this one.",
+    "cue_4": "Put on the record how the member would pay for care. One sentence will do.",
+    "cue_5": "The member's alternative is borrowing. Say so plainly.",
+    "stage_ids": [
+      "ST299"
+    ],
+    "bill_ids": [
+      "BI08"
+    ],
+    "component_ids": null,
+    "cue_1_side": "For",
+    "cue_2_side": "For",
+    "cue_3_side": "For",
+    "cue_4_side": "For",
+    "cue_5_side": "For"
+  },
+  {
+    "cue_id": "OC5636",
+    "suit": "Earnest",
+    "verb": "attack",
+    "opponent_ids": null,
+    "cue_1": "The sponsors say every yen goes to care. Show the Assembly where it is written to stay there.",
+    "cue_2": "Tell the shop owners in the gallery what two more points of tax do to their margins.",
+    "cue_3": "Which line of the act stops the next budget taking the earmark? Read it to the Assembly.",
+    "cue_4": "Tell the Assembly what this tax costs a pensioner on a small income.",
+    "cue_5": "The sponsors never tested a tax on the largest incomes. Say why.",
+    "stage_ids": [
+      "ST299"
+    ],
+    "bill_ids": [
+      "BI08"
+    ],
+    "component_ids": null,
+    "cue_1_side": "Against",
+    "cue_2_side": "Against",
+    "cue_3_side": "Against",
+    "cue_4_side": "Against",
+    "cue_5_side": "Against"
+  },
+  {
+    "cue_id": "OC5637",
+    "suit": "Earnest",
+    "verb": "attack",
+    "opponent_ids": null,
+    "cue_1": "I support care. Tell me plainly what this does to poorer households, and I will decide.",
+    "cue_2": "Too many uneven results. Show me who is hit hardest.",
+    "cue_3": "Both sides skip the families at the bottom. I want them answered.",
+    "cue_4": "What relief do small shops get? I need that before I vote.",
+    "cue_5": "My district has care homes and arcades on the same street. Give me an answer for both.",
+    "stage_ids": [
+      "ST299"
+    ],
+    "bill_ids": [
+      "BI08"
+    ],
+    "component_ids": null,
+    "cue_1_side": "Undecided",
+    "cue_2_side": "Undecided",
+    "cue_3_side": "Undecided",
+    "cue_4_side": "Undecided",
+    "cue_5_side": "Undecided"
+  },
+  {
+    "cue_id": "OC5638",
+    "suit": "Earnest",
+    "verb": "gain",
+    "opponent_ids": null,
+    "cue_1": "My case is plain: our elders need care, and care must be paid for.",
+    "cue_2": "Every new yen goes to pensions and elder care. I can defend that anywhere.",
+    "cue_3": "I will vote yes, and I will tell my district exactly where the money goes.",
+    "cue_4": "My case is the care homes in my district. They need staff.",
+    "cue_5": "I support this tax on the record, and I can defend every yen.",
+    "stage_ids": [
+      "ST299"
+    ],
+    "bill_ids": [
+      "BI08"
+    ],
+    "component_ids": null,
+    "cue_1_side": "For",
+    "cue_2_side": "For",
+    "cue_3_side": "For",
+    "cue_4_side": "For",
+    "cue_5_side": "For"
+  },
+  {
+    "cue_id": "OC5639",
+    "suit": "Earnest",
+    "verb": "gain",
+    "opponent_ids": null,
+    "cue_1": "I support care for the elderly. I will not fund it from every shopping basket.",
+    "cue_2": "I promised my district no new tax at the register. I keep that promise today.",
+    "cue_3": "My position is the one I took in committee: tax the largest incomes, not the shopper.",
+    "cue_4": "I vote no to the rate, not to the care.",
+    "cue_5": "My district asked me to fund care fairly. This is not fair.",
+    "stage_ids": [
+      "ST299"
+    ],
+    "bill_ids": [
+      "BI08"
+    ],
+    "component_ids": null,
+    "cue_1_side": "Against",
+    "cue_2_side": "Against",
+    "cue_3_side": "Against",
+    "cue_4_side": "Against",
+    "cue_5_side": "Against"
+  },
+  {
+    "cue_id": "OC5640",
+    "suit": "Earnest",
+    "verb": "gain",
+    "opponent_ids": null,
+    "cue_1": "My vote is open. The care has my support; the burden has my doubts.",
+    "cue_2": "I will decide on the question of poorer households, nothing else.",
+    "cue_3": "I want care funded. I want shops to survive. I need both.",
+    "cue_4": "I am undecided, and I will tell the pensioners and the shopkeepers the same thing.",
+    "cue_5": "Show me relief for the poorest and I can vote yes.",
+    "stage_ids": [
+      "ST299"
+    ],
+    "bill_ids": [
+      "BI08"
+    ],
+    "component_ids": null,
+    "cue_1_side": "Undecided",
+    "cue_2_side": "Undecided",
+    "cue_3_side": "Undecided",
+    "cue_4_side": "Undecided",
+    "cue_5_side": "Undecided"
+  },
+  {
+    "cue_id": "OC5641",
+    "suit": "Earnest",
+    "verb": "block",
+    "opponent_ids": null,
+    "cue_1": "The committee heard what two more points of tax cost a household. The answer is in the minutes.",
+    "cue_2": "I hear the member. The tax goes from eight to ten percent, and every yen of it is earmarked.",
+    "cue_3": "Saying it louder will not change the age of this country.",
+    "cue_4": "Since committee, my position has not moved an inch.",
+    "cue_5": "The member's question was answered: every new yen is earmarked.",
+    "stage_ids": [
+      "ST299"
+    ],
+    "bill_ids": [
+      "BI08"
+    ],
+    "component_ids": null,
+    "cue_1_side": "For",
+    "cue_2_side": "For",
+    "cue_3_side": "For",
+    "cue_4_side": "For",
+    "cue_5_side": "For"
+  },
+  {
+    "cue_id": "OC5642",
+    "suit": "Earnest",
+    "verb": "block",
+    "opponent_ids": null,
+    "cue_1": "Repeating the word pension does not answer who pays at the register.",
+    "cue_2": "My answer is the same: not on the backs of poorer households.",
+    "cue_3": "Pensions are not an answer to a question about the register.",
+    "cue_4": "My stand in committee is my stand on the floor.",
+    "cue_5": "Repeating the word care does not answer who pays.",
+    "stage_ids": [
+      "ST299"
+    ],
+    "bill_ids": [
+      "BI08"
+    ],
+    "component_ids": null,
+    "cue_1_side": "Against",
+    "cue_2_side": "Against",
+    "cue_3_side": "Against",
+    "cue_4_side": "Against",
+    "cue_5_side": "Against"
+  },
+  {
+    "cue_id": "OC5643",
+    "suit": "Earnest",
+    "verb": "block",
+    "opponent_ids": null,
+    "cue_1": "I will not be rushed on a tax that every household pays.",
+    "cue_2": "Press me all you like. I need the household figures first.",
+    "cue_3": "Undecided is an honest place to stand when the poorest pay the largest share.",
+    "cue_4": "My answer comes when the sponsors show what a pensioner pays at the register.",
+    "cue_5": "No one has answered me yet. I am patient.",
+    "stage_ids": [
+      "ST299"
+    ],
+    "bill_ids": [
+      "BI08"
+    ],
+    "component_ids": null,
+    "cue_1_side": "Undecided",
+    "cue_2_side": "Undecided",
+    "cue_3_side": "Undecided",
+    "cue_4_side": "Undecided",
+    "cue_5_side": "Undecided"
+  },
+  {
+    "cue_id": "OC5644",
+    "suit": "Emotional",
+    "verb": "attack",
+    "opponent_ids": null,
+    "cue_1": "Care workers are in the gallery! Tell them their wages can wait!",
+    "cue_2": "Elders in our villages are waiting for care that does not come! Look at them!",
+    "cue_3": "Tell the elders in the gallery they can wait another decade!",
+    "cue_4": "How dare the member honor the elderly in speeches and starve them of care!",
+    "cue_5": "Look at the care workers and tell them their pay is a luxury!",
+    "stage_ids": [
+      "ST299"
+    ],
+    "bill_ids": [
+      "BI08"
+    ],
+    "component_ids": null,
+    "cue_1_side": "For",
+    "cue_2_side": "For",
+    "cue_3_side": "For",
+    "cue_4_side": "For",
+    "cue_5_side": "For"
+  },
+  {
+    "cue_id": "OC5645",
+    "suit": "Emotional",
+    "verb": "attack",
+    "opponent_ids": null,
+    "cue_1": "Shop owners from every arcade in Sapporo are in the gallery! Tell them this helps!",
+    "cue_2": "You would tax a family's rice to keep a ministry promise!",
+    "cue_3": "Hands off our shopping streets and farmers!",
+    "cue_4": "Tell the young parents in the gallery their shopping costs more for your promise!",
+    "cue_5": "You would make the poorest pay the most and call it fairness!",
+    "stage_ids": [
+      "ST299"
+    ],
+    "bill_ids": [
+      "BI08"
+    ],
+    "component_ids": null,
+    "cue_1_side": "Against",
+    "cue_2_side": "Against",
+    "cue_3_side": "Against",
+    "cue_4_side": "Against",
+    "cue_5_side": "Against"
+  },
+  {
+    "cue_id": "OC5646",
+    "suit": "Emotional",
+    "verb": "attack",
+    "opponent_ids": null,
+    "cue_1": "I came to decide, and all I hear is care homes shouting at shopkeepers!",
+    "cue_2": "My street has a care home and an arcade! Do not make me choose blind!",
+    "cue_3": "Both sides are shouting past the families at the bottom!",
+    "cue_4": "Stop shouting and tell me who pays most!",
+    "cue_5": "I want the elders cared for and the shops kept open! Is that so hard?",
+    "stage_ids": [
+      "ST299"
+    ],
+    "bill_ids": [
+      "BI08"
+    ],
+    "component_ids": null,
+    "cue_1_side": "Undecided",
+    "cue_2_side": "Undecided",
+    "cue_3_side": "Undecided",
+    "cue_4_side": "Undecided",
+    "cue_5_side": "Undecided"
+  },
+  {
+    "cue_id": "OC5647",
+    "suit": "Emotional",
+    "verb": "gain",
+    "opponent_ids": null,
+    "cue_1": "Our elders built this country! We owe them care in their last years!",
+    "cue_2": "Our aging villages need help and care, and they need it now!",
+    "cue_3": "No one in Yezo should grow old alone and uncared for!",
+    "cue_4": "I will vote for every elder waiting for care!",
+    "cue_5": "Let every care worker in Yezo be paid what the work is worth!",
+    "stage_ids": [
+      "ST299"
+    ],
+    "bill_ids": [
+      "BI08"
+    ],
+    "component_ids": null,
+    "cue_1_side": "For",
+    "cue_2_side": "For",
+    "cue_3_side": "For",
+    "cue_4_side": "For",
+    "cue_5_side": "For"
+  },
+  {
+    "cue_id": "OC5648",
+    "suit": "Emotional",
+    "verb": "gain",
+    "opponent_ids": null,
+    "cue_1": "I will stand with every shop on every shopping street!",
+    "cue_2": "Families are already counting every yen! I will not take more!",
+    "cue_3": "I will vote for every family counting coins at the register!",
+    "cue_4": "My heart is with the shops that stayed open through hard years!",
+    "cue_5": "I stand for the poorest households, and I will not tax them!",
+    "stage_ids": [
+      "ST299"
+    ],
+    "bill_ids": [
+      "BI08"
+    ],
+    "component_ids": null,
+    "cue_1_side": "Against",
+    "cue_2_side": "Against",
+    "cue_3_side": "Against",
+    "cue_4_side": "Against",
+    "cue_5_side": "Against"
+  },
+  {
+    "cue_id": "OC5649",
+    "suit": "Emotional",
+    "verb": "gain",
+    "opponent_ids": null,
+    "cue_1": "My parents need care and my neighbors run a shop! Which of them do I fail?",
+    "cue_2": "I want care funded and families spared!",
+    "cue_3": "I will not vote until I can walk my own shopping street without shame!",
+    "cue_4": "Every member here loves our elders! Find a fairer way!",
+    "cue_5": "I am still listening! Show me relief for the poorest and I am yours!",
+    "stage_ids": [
+      "ST299"
+    ],
+    "bill_ids": [
+      "BI08"
+    ],
+    "component_ids": null,
+    "cue_1_side": "Undecided",
+    "cue_2_side": "Undecided",
+    "cue_3_side": "Undecided",
+    "cue_4_side": "Undecided",
+    "cue_5_side": "Undecided"
+  },
+  {
+    "cue_id": "OC5650",
+    "suit": "Emotional",
+    "verb": "block",
+    "opponent_ids": null,
+    "cue_1": "No one here wants to tax the poor! Stop pretending we do!",
+    "cue_2": "I will not let fear of a price tag decide for the elderly!",
+    "cue_3": "Do not call me cruel! Cruel is a waiting list for a bed in a care home!",
+    "cue_4": "Your outrage does not lift a single pensioner out of bed!",
+    "cue_5": "Call me the member who raised a tax! The care workers will call me something better!",
+    "stage_ids": [
+      "ST299"
+    ],
+    "bill_ids": [
+      "BI08"
+    ],
+    "component_ids": null,
+    "cue_1_side": "For",
+    "cue_2_side": "For",
+    "cue_3_side": "For",
+    "cue_4_side": "For",
+    "cue_5_side": "For"
+  },
+  {
+    "cue_id": "OC5651",
+    "suit": "Emotional",
+    "verb": "block",
+    "opponent_ids": null,
+    "cue_1": "Do not tell me I do not care about pensioners! I care about their grandchildren too!",
+    "cue_2": "You will not shame me into taxing rice and soap!",
+    "cue_3": "Shout all you like! The register still rings up two more points of tax!",
+    "cue_4": "This is not coldness! It is a family counting coins at the register!",
+    "cue_5": "You will not guilt me into taxing groceries!",
+    "stage_ids": [
+      "ST299"
+    ],
+    "bill_ids": [
+      "BI08"
+    ],
+    "component_ids": null,
+    "cue_1_side": "Against",
+    "cue_2_side": "Against",
+    "cue_3_side": "Against",
+    "cue_4_side": "Against",
+    "cue_5_side": "Against"
+  },
+  {
+    "cue_id": "OC5652",
+    "suit": "Emotional",
+    "verb": "block",
+    "opponent_ids": null,
+    "cue_1": "Stop shouting at me about pensions and prices both!",
+    "cue_2": "I decide when I see the receipt, not when you raise your voice!",
+    "cue_3": "Neither side will frighten my vote out of me with elders or grocery bills!",
+    "cue_4": "Quiet, please! Some of us are still reading the bill!",
+    "cue_5": "I am undecided, and so is every arcade owner in my district!",
+    "stage_ids": [
+      "ST299"
+    ],
+    "bill_ids": [
+      "BI08"
+    ],
+    "component_ids": null,
+    "cue_1_side": "Undecided",
+    "cue_2_side": "Undecided",
+    "cue_3_side": "Undecided",
+    "cue_4_side": "Undecided",
+    "cue_5_side": "Undecided"
+  },
+  {
+    "cue_id": "OC5653",
+    "suit": "Appeal",
+    "verb": "attack",
+    "opponent_ids": null,
+    "cue_1": "Friends, the member wants care for the elderly and a lower tax. Ask the member how.",
+    "cue_2": "Friends, the Care and Welfare Council calls this the fairest way. Who is the member speaking for?",
+    "cue_3": "Friends, the member says wait. Ask the families on a care home waiting list how long.",
+    "cue_4": "Friends, the member says the tax is unfair. Ask what is fair about care homes without staff.",
+    "cue_5": "Friends, ask the member when the right time to fund care would be.",
+    "stage_ids": [
+      "ST299"
+    ],
+    "bill_ids": [
+      "BI08"
+    ],
+    "component_ids": null,
+    "cue_1_side": "For",
+    "cue_2_side": "For",
+    "cue_3_side": "For",
+    "cue_4_side": "For",
+    "cue_5_side": "For"
+  },
+  {
+    "cue_id": "OC5654",
+    "suit": "Appeal",
+    "verb": "attack",
+    "opponent_ids": null,
+    "cue_1": "Friends, the sponsors promise every yen goes to care. Ask how long that promise lasts.",
+    "cue_2": "Friends, ask the sponsors why a tax on the largest incomes was never on the table.",
+    "cue_3": "Friends, ask the sponsors how much a pensioner pays at the register under this bill.",
+    "cue_4": "Friends, the sponsors tied care to the rate so you cannot vote for one without the other.",
+    "cue_5": "Friends, ask the sponsors which shopping streets they consulted.",
+    "stage_ids": [
+      "ST299"
+    ],
+    "bill_ids": [
+      "BI08"
+    ],
+    "component_ids": null,
+    "cue_1_side": "Against",
+    "cue_2_side": "Against",
+    "cue_3_side": "Against",
+    "cue_4_side": "Against",
+    "cue_5_side": "Against"
+  },
+  {
+    "cue_id": "OC5655",
+    "suit": "Appeal",
+    "verb": "attack",
+    "opponent_ids": null,
+    "cue_1": "Friends, neither side has told me what a poor household pays. Why not?",
+    "cue_2": "Friends, will the sponsors write the earmark into law and the relief beside it?",
+    "cue_3": "Friends, if this tax is so fair, why are the shopping street associations in the gallery?",
+    "cue_4": "Friends, ask both sides who modeled the burden.",
+    "cue_5": "Friends, I hear much about pensions and little about shoppers.",
+    "stage_ids": [
+      "ST299"
+    ],
+    "bill_ids": [
+      "BI08"
+    ],
+    "component_ids": null,
+    "cue_1_side": "Undecided",
+    "cue_2_side": "Undecided",
+    "cue_3_side": "Undecided",
+    "cue_4_side": "Undecided",
+    "cue_5_side": "Undecided"
+  },
+  {
+    "cue_id": "OC5656",
+    "suit": "Appeal",
+    "verb": "gain",
+    "opponent_ids": null,
+    "cue_1": "Friends, members on both sides have parents who need care. Vote with them.",
+    "cue_2": "Friends, it is painful, but our pensioners come first. Most of this Assembly agrees.",
+    "cue_3": "Friends, vote for care and take the credit home to every family with a parent.",
+    "cue_4": "Friends, members on both sides will grow old in this country. Fund the care now.",
+    "cue_5": "Friends, this is the vote your parents would ask you to cast.",
+    "stage_ids": [
+      "ST299"
+    ],
+    "bill_ids": [
+      "BI08"
+    ],
+    "component_ids": null,
+    "cue_1_side": "For",
+    "cue_2_side": "For",
+    "cue_3_side": "For",
+    "cue_4_side": "For",
+    "cue_5_side": "For"
+  },
+  {
+    "cue_id": "OC5657",
+    "suit": "Appeal",
+    "verb": "gain",
+    "opponent_ids": null,
+    "cue_1": "Friends, a tax on the largest incomes would carry this Assembly. Let us write it.",
+    "cue_2": "Friends, the Small Business Owners' Association asks for one thing: leave the registers alone.",
+    "cue_3": "Friends, we can fund care without taxing every basket of groceries.",
+    "cue_4": "Friends, vote no to the rate and nobody at the register will ever blame you.",
+    "cue_5": "Friends, a tax on the largest incomes pays for care without taxing rice. Can we try that?",
+    "stage_ids": [
+      "ST299"
+    ],
+    "bill_ids": [
+      "BI08"
+    ],
+    "component_ids": null,
+    "cue_1_side": "Against",
+    "cue_2_side": "Against",
+    "cue_3_side": "Against",
+    "cue_4_side": "Against",
+    "cue_5_side": "Against"
+  },
+  {
+    "cue_id": "OC5658",
+    "suit": "Appeal",
+    "verb": "gain",
+    "opponent_ids": null,
+    "cue_1": "Friends, add relief for poorer households and I think this Assembly agrees.",
+    "cue_2": "Friends, a tax on the largest incomes is a bargain both sides could take.",
+    "cue_3": "Friends, I will vote with whichever side protects the poorest.",
+    "cue_4": "Friends, pair the care fund with relief for the poorest and I believe this Assembly would agree.",
+    "cue_5": "Friends, my vote goes to whoever protects the care home and the corner shop in one bill.",
+    "stage_ids": [
+      "ST299"
+    ],
+    "bill_ids": [
+      "BI08"
+    ],
+    "component_ids": null,
+    "cue_1_side": "Undecided",
+    "cue_2_side": "Undecided",
+    "cue_3_side": "Undecided",
+    "cue_4_side": "Undecided",
+    "cue_5_side": "Undecided"
+  },
+  {
+    "cue_id": "OC5659",
+    "suit": "Appeal",
+    "verb": "block",
+    "opponent_ids": null,
+    "cue_1": "Friends, nobody enjoys raising a tax. We are choosing care over debt.",
+    "cue_2": "Friends, the money is earmarked by law. Read the clause with me.",
+    "cue_3": "Friends, the elders waiting for care do not need slogans. Can we talk about them?",
+    "cue_4": "Friends, the pensioners in the gallery came for an argument about care, not insults.",
+    "cue_5": "Friends, the shopkeepers have been heard. Hear the care workers too.",
+    "stage_ids": [
+      "ST299"
+    ],
+    "bill_ids": [
+      "BI08"
+    ],
+    "component_ids": null,
+    "cue_1_side": "For",
+    "cue_2_side": "For",
+    "cue_3_side": "For",
+    "cue_4_side": "For",
+    "cue_5_side": "For"
+  },
+  {
+    "cue_id": "OC5660",
+    "suit": "Appeal",
+    "verb": "block",
+    "opponent_ids": null,
+    "cue_1": "Friends, the shops need time to change their registers. Why rush this?",
+    "cue_2": "Friends, I honor our elders. I am asking about the shoppers.",
+    "cue_3": "Friends, care can pass this year on a fairer tax.",
+    "cue_4": "Friends, nobody here is against our elders. We want the poor spared too.",
+    "cue_5": "Friends, let us not mistake fairness for stinginess.",
+    "stage_ids": [
+      "ST299"
+    ],
+    "bill_ids": [
+      "BI08"
+    ],
+    "component_ids": null,
+    "cue_1_side": "Against",
+    "cue_2_side": "Against",
+    "cue_3_side": "Against",
+    "cue_4_side": "Against",
+    "cue_5_side": "Against"
+  },
+  {
+    "cue_id": "OC5661",
+    "suit": "Appeal",
+    "verb": "block",
+    "opponent_ids": null,
+    "cue_1": "Friends, a tax on every household deserves more than a hurried vote.",
+    "cue_2": "Friends, cool the floor and I may choose a side.",
+    "cue_3": "Friends, I asked for the household figures. Speeches are not figures.",
+    "cue_4": "Friends, each side is half right. I want the whole answer.",
+    "cue_5": "Friends, my district asks me to be fair to both ends of the street.",
+    "stage_ids": [
+      "ST299"
+    ],
+    "bill_ids": [
+      "BI08"
+    ],
+    "component_ids": null,
+    "cue_1_side": "Undecided",
+    "cue_2_side": "Undecided",
+    "cue_3_side": "Undecided",
+    "cue_4_side": "Undecided",
+    "cue_5_side": "Undecided"
+  },
+  {
+    "cue_id": "OC5662",
+    "suit": "Data Driven",
+    "verb": "attack",
+    "opponent_ids": null,
+    "cue_1": "The number of people over seventy-five rises every year. The member's plan never mentions it.",
+    "cue_2": "Show the Assembly the member's costed alternative. The table is blank.",
+    "cue_3": "Without this revenue, pensions run on borrowing, and the next generation pays the interest.",
+    "cue_4": "The member's no vote has a price: borrowing now, and interest for our children.",
+    "cue_5": "Ask the member what a care home that cannot hire costs. Nobody ever counts it.",
+    "stage_ids": [
+      "ST299"
+    ],
+    "bill_ids": [
+      "BI08"
+    ],
+    "component_ids": null,
+    "cue_1_side": "For",
+    "cue_2_side": "For",
+    "cue_3_side": "For",
+    "cue_4_side": "For",
+    "cue_5_side": "For"
+  },
+  {
+    "cue_id": "OC5663",
+    "suit": "Data Driven",
+    "verb": "attack",
+    "opponent_ids": null,
+    "cue_1": "Two more points of tax at the register mean fewer purchases, then fewer sales, then fewer shops.",
+    "cue_2": "Poorer households spend nearly all they earn. This tax lands on them first. Why them?",
+    "cue_3": "How much does a pensioner on a small income pay under this act? The sponsors have no figure.",
+    "cue_4": "The sponsors counted the revenue and nothing it costs the arcades.",
+    "cue_5": "Relief for poorer households: not one yen of it is in the bill.",
+    "stage_ids": [
+      "ST299"
+    ],
+    "bill_ids": [
+      "BI08"
+    ],
+    "component_ids": null,
+    "cue_1_side": "Against",
+    "cue_2_side": "Against",
+    "cue_3_side": "Against",
+    "cue_4_side": "Against",
+    "cue_5_side": "Against"
+  },
+  {
+    "cue_id": "OC5664",
+    "suit": "Data Driven",
+    "verb": "attack",
+    "opponent_ids": null,
+    "cue_1": "What does a household on a pension pay each month at ten percent in tax? Nobody has said.",
+    "cue_2": "Give me the care funding and the household cost on one page.",
+    "cue_3": "The sponsors count care beds. The opposition counts closed shops. Who counts the households in between?",
+    "cue_4": "How many shops close at ten percent in tax? Nobody has said.",
+    "cue_5": "The Budget Bureau has run the household figures. Why are they not before this Assembly?",
+    "stage_ids": [
+      "ST299"
+    ],
+    "bill_ids": [
+      "BI08"
+    ],
+    "component_ids": null,
+    "cue_1_side": "Undecided",
+    "cue_2_side": "Undecided",
+    "cue_3_side": "Undecided",
+    "cue_4_side": "Undecided",
+    "cue_5_side": "Undecided"
+  },
+  {
+    "cue_id": "OC5665",
+    "suit": "Data Driven",
+    "verb": "gain",
+    "opponent_ids": null,
+    "cue_1": "Every new yen goes to pensions and care. That is written into the act.",
+    "cue_2": "Funded care keeps family caregivers at work, and their taxes come back to the treasury.",
+    "cue_3": "Every care worker hired keeps a family caregiver at work.",
+    "cue_4": "Earmarked revenue does not depend on the next budget fight.",
+    "cue_5": "A sound pension system keeps retirees spending in their own towns.",
+    "stage_ids": [
+      "ST299"
+    ],
+    "bill_ids": [
+      "BI08"
+    ],
+    "component_ids": null,
+    "cue_1_side": "For",
+    "cue_2_side": "For",
+    "cue_3_side": "For",
+    "cue_4_side": "For",
+    "cue_5_side": "For"
+  },
+  {
+    "cue_id": "OC5666",
+    "suit": "Data Driven",
+    "verb": "gain",
+    "opponent_ids": null,
+    "cue_1": "A consumption tax falls hardest on the households with the least to spare.",
+    "cue_2": "Shops on thin margins cannot absorb two more points of tax. They pass it on or they close.",
+    "cue_3": "Weaker spending in poorer homes means weaker sales in every arcade.",
+    "cue_4": "Poorer households cut back first, and the arcades feel it first.",
+    "cue_5": "Every yen taken at the register is a yen not spent in a local shop.",
+    "stage_ids": [
+      "ST299"
+    ],
+    "bill_ids": [
+      "BI08"
+    ],
+    "component_ids": null,
+    "cue_1_side": "Against",
+    "cue_2_side": "Against",
+    "cue_3_side": "Against",
+    "cue_4_side": "Against",
+    "cue_5_side": "Against"
+  },
+  {
+    "cue_id": "OC5667",
+    "suit": "Data Driven",
+    "verb": "gain",
+    "opponent_ids": null,
+    "cue_1": "I will vote for the side that shows the poorest households' bill, line by line.",
+    "cue_2": "Show me the care gain against the household cost. Then I decide.",
+    "cue_3": "My district's care homes and its shops are both on my desk.",
+    "cue_4": "I want the Budget Bureau's reading of the earmark first.",
+    "cue_5": "Both sides forecast. Neither has shown how the arcades fared at eight percent in tax.",
+    "stage_ids": [
+      "ST299"
+    ],
+    "bill_ids": [
+      "BI08"
+    ],
+    "component_ids": null,
+    "cue_1_side": "Undecided",
+    "cue_2_side": "Undecided",
+    "cue_3_side": "Undecided",
+    "cue_4_side": "Undecided",
+    "cue_5_side": "Undecided"
+  },
+  {
+    "cue_id": "OC5668",
+    "suit": "Data Driven",
+    "verb": "block",
+    "opponent_ids": null,
+    "cue_1": "Those sales figures cover one quarter. The aging figures cover the next thirty years.",
+    "cue_2": "The ministry's tables show the cost of waiting. It is higher.",
+    "cue_3": "The member counts the cost at the register and not the cost of understaffed care homes.",
+    "cue_4": "The member's sales figure is the worst quarter. Use the whole year.",
+    "cue_5": "Quote the whole aging report, not the page about prices.",
+    "stage_ids": [
+      "ST299"
+    ],
+    "bill_ids": [
+      "BI08"
+    ],
+    "component_ids": null,
+    "cue_1_side": "For",
+    "cue_2_side": "For",
+    "cue_3_side": "For",
+    "cue_4_side": "For",
+    "cue_5_side": "For"
+  },
+  {
+    "cue_id": "OC5669",
+    "suit": "Data Driven",
+    "verb": "block",
+    "opponent_ids": null,
+    "cue_1": "Your revenue forecast assumes shoppers keep buying. Mine does not.",
+    "cue_2": "An earmark is a promise. A rate rise is a fact.",
+    "cue_3": "The member's revenue figure assumes nobody shops less.",
+    "cue_4": "The earmark figure assumes no future budget touches it.",
+    "cue_5": "Your forecast counts care beds. Mine counts the shutters coming down on the arcades.",
+    "stage_ids": [
+      "ST299"
+    ],
+    "bill_ids": [
+      "BI08"
+    ],
+    "component_ids": null,
+    "cue_1_side": "Against",
+    "cue_2_side": "Against",
+    "cue_3_side": "Against",
+    "cue_4_side": "Against",
+    "cue_5_side": "Against"
+  },
+  {
+    "cue_id": "OC5670",
+    "suit": "Data Driven",
+    "verb": "block",
+    "opponent_ids": null,
+    "cue_1": "Each side reads me one half of the report. I want both halves.",
+    "cue_2": "The sponsors' sums are stronger. Not strong enough yet.",
+    "cue_3": "I will not vote on a household estimate the Budget Bureau has not checked.",
+    "cue_4": "Show me what ten percent in tax does to a pension, and I will stop asking.",
+    "cue_5": "When the two sides' numbers never meet, I start to wonder.",
+    "stage_ids": [
+      "ST299"
+    ],
+    "bill_ids": [
+      "BI08"
+    ],
+    "component_ids": null,
+    "cue_1_side": "Undecided",
+    "cue_2_side": "Undecided",
+    "cue_3_side": "Undecided",
+    "cue_4_side": "Undecided",
+    "cue_5_side": "Undecided"
+  },
+  {
+    "cue_id": "OC5671",
+    "suit": "Divisive",
+    "verb": "attack",
+    "opponent_ids": null,
+    "cue_1": "Members who vote no will explain it to the pensioners in their district, name by name.",
+    "cue_2": "The care workers in the gallery are writing down every name. So am I.",
+    "cue_3": "Vote no if you like. Then visit a care home and explain it.",
+    "cue_4": "Members who vote no can explain the care home waiting list to their own constituents.",
+    "cue_5": "The Care and Welfare Council will know who voted against care. I will see to it.",
+    "stage_ids": [
+      "ST299"
+    ],
+    "bill_ids": [
+      "BI08"
+    ],
+    "component_ids": null,
+    "cue_1_side": "For",
+    "cue_2_side": "For",
+    "cue_3_side": "For",
+    "cue_4_side": "For",
+    "cue_5_side": "For"
+  },
+  {
+    "cue_id": "OC5672",
+    "suit": "Divisive",
+    "verb": "attack",
+    "opponent_ids": null,
+    "cue_1": "Every member who votes yes will explain it to the Small Business Owners' Association.",
+    "cue_2": "The coalition wants a tax. The shoppers will remember which members gave it to them.",
+    "cue_3": "The shopping streets will know who raised their prices. I will read the list aloud.",
+    "cue_4": "Vote yes, then go explain it at your district's arcade.",
+    "cue_5": "Every member who backs this rate should shop at the poorest arcade for a month.",
+    "stage_ids": [
+      "ST299"
+    ],
+    "bill_ids": [
+      "BI08"
+    ],
+    "component_ids": null,
+    "cue_1_side": "Against",
+    "cue_2_side": "Against",
+    "cue_3_side": "Against",
+    "cue_4_side": "Against",
+    "cue_5_side": "Against"
+  },
+  {
+    "cue_id": "OC5673",
+    "suit": "Divisive",
+    "verb": "attack",
+    "opponent_ids": null,
+    "cue_1": "My vote answers to the pensioners and shopkeepers on my street, not to either side.",
+    "cue_2": "Corner me and I abstain. Count without me.",
+    "cue_3": "Press the undecided too hard and they walk out of the hall.",
+    "cue_4": "Both sides need my vote, and both act as if they own it.",
+    "cue_5": "I will remember who showed me the household figures and who only counted my vote.",
+    "stage_ids": [
+      "ST299"
+    ],
+    "bill_ids": [
+      "BI08"
+    ],
+    "component_ids": null,
+    "cue_1_side": "Undecided",
+    "cue_2_side": "Undecided",
+    "cue_3_side": "Undecided",
+    "cue_4_side": "Undecided",
+    "cue_5_side": "Undecided"
+  },
+  {
+    "cue_id": "OC5674",
+    "suit": "Divisive",
+    "verb": "gain",
+    "opponent_ids": null,
+    "cue_1": "This side pays for care. The other side only praises it.",
+    "cue_2": "The Assembly divides today between members who will pay for care and members who only promise it.",
+    "cue_3": "This side funds our elders. The other side funds excuses.",
+    "cue_4": "Members who want our elders cared for know which button to press.",
+    "cue_5": "The country can see who pays for care and who only praises it.",
+    "stage_ids": [
+      "ST299"
+    ],
+    "bill_ids": [
+      "BI08"
+    ],
+    "component_ids": null,
+    "cue_1_side": "For",
+    "cue_2_side": "For",
+    "cue_3_side": "For",
+    "cue_4_side": "For",
+    "cue_5_side": "For"
+  },
+  {
+    "cue_id": "OC5675",
+    "suit": "Divisive",
+    "verb": "gain",
+    "opponent_ids": null,
+    "cue_1": "This side stands with the family at the register. The other side stands with the Budget Bureau.",
+    "cue_2": "Count the yes votes and you will find members who never counted change at a soba counter.",
+    "cue_3": "The gallery can see who taxed their groceries.",
+    "cue_4": "This side counts receipts. The other side counts revenue.",
+    "cue_5": "The vote will show who walked a shopping street and who only taxed it.",
+    "stage_ids": [
+      "ST299"
+    ],
+    "bill_ids": [
+      "BI08"
+    ],
+    "component_ids": null,
+    "cue_1_side": "Against",
+    "cue_2_side": "Against",
+    "cue_3_side": "Against",
+    "cue_4_side": "Against",
+    "cue_5_side": "Against"
+  },
+  {
+    "cue_id": "OC5676",
+    "suit": "Divisive",
+    "verb": "gain",
+    "opponent_ids": null,
+    "cue_1": "Both sides court me. Neither has made an offer worth taking.",
+    "cue_2": "My vote may set the price of rice in every shop in Yezo. I will not spend it cheaply.",
+    "cue_3": "The members still deciding hold this tax in their hands.",
+    "cue_4": "Every eye is on the members still in their seats.",
+    "cue_5": "My vote is the one both sides keep recounting.",
+    "stage_ids": [
+      "ST299"
+    ],
+    "bill_ids": [
+      "BI08"
+    ],
+    "component_ids": null,
+    "cue_1_side": "Undecided",
+    "cue_2_side": "Undecided",
+    "cue_3_side": "Undecided",
+    "cue_4_side": "Undecided",
+    "cue_5_side": "Undecided"
+  },
+  {
+    "cue_id": "OC5677",
+    "suit": "Divisive",
+    "verb": "block",
+    "opponent_ids": null,
+    "cue_1": "That is the speech of a member who has never paid for a parent's care.",
+    "cue_2": "Do not lecture this side about fairness. You have no plan at all.",
+    "cue_3": "Call it a tax. I call it what we owe our elders.",
+    "cue_4": "Hiding behind the register does not care for a single elder.",
+    "cue_5": "Spare me the outrage. The tax is earmarked, every yen.",
+    "stage_ids": [
+      "ST299"
+    ],
+    "bill_ids": [
+      "BI08"
+    ],
+    "component_ids": null,
+    "cue_1_side": "For",
+    "cue_2_side": "For",
+    "cue_3_side": "For",
+    "cue_4_side": "For",
+    "cue_5_side": "For"
+  },
+  {
+    "cue_id": "OC5678",
+    "suit": "Divisive",
+    "verb": "block",
+    "opponent_ids": null,
+    "cue_1": "Threaten all you like. Shoppers outnumber the ministry.",
+    "cue_2": "Your threats are noted, and so is your district's lack of arcades.",
+    "cue_3": "Push me if you like. The arcades push back.",
+    "cue_4": "I answer to the people at the register, not to the sponsors.",
+    "cue_5": "Call me stingy. My poorest voters will call me their member.",
+    "stage_ids": [
+      "ST299"
+    ],
+    "bill_ids": [
+      "BI08"
+    ],
+    "component_ids": null,
+    "cue_1_side": "Against",
+    "cue_2_side": "Against",
+    "cue_3_side": "Against",
+    "cue_4_side": "Against",
+    "cue_5_side": "Against"
+  },
+  {
+    "cue_id": "OC5679",
+    "suit": "Divisive",
+    "verb": "block",
+    "opponent_ids": null,
+    "cue_1": "Pressure is not an argument.",
+    "cue_2": "Neither side can push me into taxing my own shopping street.",
+    "cue_3": "Both sides tried guilt. Neither tried the household figures.",
+    "cue_4": "Ask for my vote. Do not take it for granted.",
+    "cue_5": "Every push makes the poorest households' case louder in my ear.",
+    "stage_ids": [
+      "ST299"
+    ],
+    "bill_ids": [
+      "BI08"
+    ],
+    "component_ids": null,
+    "cue_1_side": "Undecided",
+    "cue_2_side": "Undecided",
+    "cue_3_side": "Undecided",
+    "cue_4_side": "Undecided",
+    "cue_5_side": "Undecided"
+  },
+  {
+    "cue_id": "OC5680",
+    "suit": "Duplicitous",
+    "verb": "attack",
+    "opponent_ids": null,
+    "cue_1": "The member votes for every pension increase and against every way to pay for one. Curious, isn't it?",
+    "cue_2": "Some members fight this tax in public... and ask for care funding in private.",
+    "cue_3": "The member worries about the arcades... from an office near the department stores.",
+    "cue_4": "The member worries about shoppers... and has never set foot in an arcade, I hear.",
+    "cue_5": "The member opposes the tax... and the member's donors own department stores, I believe.",
+    "stage_ids": [
+      "ST299"
+    ],
+    "bill_ids": [
+      "BI08"
+    ],
+    "component_ids": null,
+    "cue_1_side": "For",
+    "cue_2_side": "For",
+    "cue_3_side": "For",
+    "cue_4_side": "For",
+    "cue_5_side": "For"
+  },
+  {
+    "cue_id": "OC5681",
+    "suit": "Duplicitous",
+    "verb": "attack",
+    "opponent_ids": null,
+    "cue_1": "The sponsors say every yen goes to care... this year.",
+    "cue_2": "I hear the earmark has a back door. The Budget Bureau knows where it opens.",
+    "cue_3": "The sponsors say the earmark is permanent... the way all earmarks are.",
+    "cue_4": "I hear the ministry has already spent the revenue... in its head, at least.",
+    "cue_5": "The member is so sure of the earmark. I hear the promise came from the ministry, not the bill.",
+    "stage_ids": [
+      "ST299"
+    ],
+    "bill_ids": [
+      "BI08"
+    ],
+    "component_ids": null,
+    "cue_1_side": "Against",
+    "cue_2_side": "Against",
+    "cue_3_side": "Against",
+    "cue_4_side": "Against",
+    "cue_5_side": "Against"
+  },
+  {
+    "cue_id": "OC5682",
+    "suit": "Duplicitous",
+    "verb": "attack",
+    "opponent_ids": null,
+    "cue_1": "I hear both sides have a care home in mind for my district. Which one, I wonder?",
+    "cue_2": "Both sides call me sensible today. I hear the corridors call me something else.",
+    "cue_3": "I have been offered lunch by both sides... and a little more besides.",
+    "cue_4": "Everyone is so attentive to me today... curious.",
+    "cue_5": "I am undecided... and rather enjoying it.",
+    "stage_ids": [
+      "ST299"
+    ],
+    "bill_ids": [
+      "BI08"
+    ],
+    "component_ids": null,
+    "cue_1_side": "Undecided",
+    "cue_2_side": "Undecided",
+    "cue_3_side": "Undecided",
+    "cue_4_side": "Undecided",
+    "cue_5_side": "Undecided"
+  },
+  {
+    "cue_id": "OC5683",
+    "suit": "Duplicitous",
+    "verb": "gain",
+    "opponent_ids": null,
+    "cue_1": "A relief measure for small shops? Perhaps... after the vote.",
+    "cue_2": "The earmark is firm... as firm as any budget line.",
+    "cue_3": "My support is firm. The care home breaking ground in my district is, I am told, unrelated.",
+    "cue_4": "I back the tax... and the care workers' union never forgets a friend.",
+    "cue_5": "Relief for the poorest can be added... after the vote.",
+    "stage_ids": [
+      "ST299"
+    ],
+    "bill_ids": [
+      "BI08"
+    ],
+    "component_ids": null,
+    "cue_1_side": "For",
+    "cue_2_side": "For",
+    "cue_3_side": "For",
+    "cue_4_side": "For",
+    "cue_5_side": "For"
+  },
+  {
+    "cue_id": "OC5684",
+    "suit": "Duplicitous",
+    "verb": "gain",
+    "opponent_ids": null,
+    "cue_1": "I may support a tax rise one day... on other people entirely.",
+    "cue_2": "Let us say I have reservations... and leave them unspoken.",
+    "cue_3": "I support care for the elderly... in principle, and on a different budget.",
+    "cue_4": "I oppose the rate... unless the shops in my district are spared, which I hear can be arranged.",
+    "cue_5": "My no is solid... at least until the next budget.",
+    "stage_ids": [
+      "ST299"
+    ],
+    "bill_ids": [
+      "BI08"
+    ],
+    "component_ids": null,
+    "cue_1_side": "Against",
+    "cue_2_side": "Against",
+    "cue_3_side": "Against",
+    "cue_4_side": "Against",
+    "cue_5_side": "Against"
+  },
+  {
+    "cue_id": "OC5685",
+    "suit": "Duplicitous",
+    "verb": "gain",
+    "opponent_ids": null,
+    "cue_1": "My vote may move... toward whoever writes relief for the poorest first.",
+    "cue_2": "I might say yes... or no... or have a dentist's appointment.",
+    "cue_3": "I am open to persuasion... over dinner, perhaps.",
+    "cue_4": "Let us say I am weighing the matter... and the offers.",
+    "cue_5": "No position yet... but a few small requests.",
+    "stage_ids": [
+      "ST299"
+    ],
+    "bill_ids": [
+      "BI08"
+    ],
+    "component_ids": null,
+    "cue_1_side": "Undecided",
+    "cue_2_side": "Undecided",
+    "cue_3_side": "Undecided",
+    "cue_4_side": "Undecided",
+    "cue_5_side": "Undecided"
+  },
+  {
+    "cue_id": "OC5686",
+    "suit": "Duplicitous",
+    "verb": "block",
+    "opponent_ids": null,
+    "cue_1": "Relief for poorer households? Of course... we can discuss it next session.",
+    "cue_2": "The member's concerns are noted... and filed.",
+    "cue_3": "I hear the member's figures came from the department stores' own association. Interesting.",
+    "cue_4": "Hardship? Naturally... the welfare offices will see to it.",
+    "cue_5": "The member asks who pays. The Budget Bureau will answer that... after the vote.",
+    "stage_ids": [
+      "ST299"
+    ],
+    "bill_ids": [
+      "BI08"
+    ],
+    "component_ids": null,
+    "cue_1_side": "For",
+    "cue_2_side": "For",
+    "cue_3_side": "For",
+    "cue_4_side": "For",
+    "cue_5_side": "For"
+  },
+  {
+    "cue_id": "OC5687",
+    "suit": "Duplicitous",
+    "verb": "block",
+    "opponent_ids": null,
+    "cue_1": "I never said no to care... only to paying for it this way.",
+    "cue_2": "My position is evolving... toward no.",
+    "cue_3": "Did I once support a rate rise? I may have... I support many things in principle.",
+    "cue_4": "My objection is procedural... and very thorough.",
+    "cue_5": "Against? I would say... unpersuaded, indefinitely.",
+    "stage_ids": [
+      "ST299"
+    ],
+    "bill_ids": [
+      "BI08"
+    ],
+    "component_ids": null,
+    "cue_1_side": "Against",
+    "cue_2_side": "Against",
+    "cue_3_side": "Against",
+    "cue_4_side": "Against",
+    "cue_5_side": "Against"
+  },
+  {
+    "cue_id": "OC5688",
+    "suit": "Duplicitous",
+    "verb": "block",
+    "opponent_ids": null,
+    "cue_1": "Still undecided... and both sides keep sweetening the offer.",
+    "cue_2": "I sit between yes and no. I hear a care home may be moving my way.",
+    "cue_3": "Abstain? Possibly... possibly not.",
+    "cue_4": "Pressure? I barely feel it... though I write down every name that applies it.",
+    "cue_5": "Undecided is comfortable... I may linger.",
+    "stage_ids": [
+      "ST299"
+    ],
+    "bill_ids": [
+      "BI08"
+    ],
+    "component_ids": null,
+    "cue_1_side": "Undecided",
+    "cue_2_side": "Undecided",
+    "cue_3_side": "Undecided",
+    "cue_4_side": "Undecided",
+    "cue_5_side": "Undecided"
+  },
+  {
+    "cue_id": "OC5689",
+    "suit": "Earnest",
+    "verb": "attack",
+    "opponent_ids": [
+      "OP91"
+    ],
+    "cue_1": "The Butsutou votes yes, every member: we invest our wealth in elders and care.",
+    "cue_2": "The Butsutou asked its members to stand with the care homes. Every one will.",
+    "cue_3": "I lead the Butsutou. Our temples already care for elders the state forgot. Help them.",
+    "cue_4": "My members sat with families on care home waiting lists. Has the member?",
+    "cue_5": "The temples sit with the dying when nobody else will. My party will fund the living.",
+    "stage_ids": [
+      "ST299"
+    ],
+    "bill_ids": [
+      "BI08"
+    ],
+    "component_ids": null,
+    "cue_1_side": "For",
+    "cue_2_side": "For",
+    "cue_3_side": "For",
+    "cue_4_side": "For",
+    "cue_5_side": "For"
+  },
+  {
+    "cue_id": "OC5690",
+    "suit": "Divisive",
+    "verb": "attack",
+    "opponent_ids": [
+      "OP10"
+    ],
+    "cue_1": "My party votes yes together. Any member who blocks care for our elders will explain it to me first.",
+    "cue_2": "Our aging villages are watching this vote, and so am I.",
+    "cue_3": "Every member of my party has a village care home short of staff. They vote yes.",
+    "cue_4": "I lead a party of small villages. Their elders cannot wait.",
+    "cue_5": "Members of every party have parents who will need care. I will remind each of you.",
+    "stage_ids": [
+      "ST299"
+    ],
+    "bill_ids": [
+      "BI08"
+    ],
+    "component_ids": null,
+    "cue_1_side": "For",
+    "cue_2_side": "For",
+    "cue_3_side": "For",
+    "cue_4_side": "For",
+    "cue_5_side": "For"
+  },
+  {
+    "cue_id": "OC5691",
+    "suit": "Appeal",
+    "verb": "attack",
+    "opponent_ids": [
+      "OP27"
+    ],
+    "cue_1": "Friends, my party will vote yes as one. Painful, but our pensioners come first.",
+    "cue_2": "Friends, my party counted the pensioners in its districts. They want this.",
+    "cue_3": "Friends, my members heard from the care workers in their districts. Will you hear them too?",
+    "cue_4": "Friends, members who stand with our elders today will find my fellow members grateful.",
+    "cue_5": "Friends, my members feel the burden on shoppers. They feel the burden on caregivers more.",
+    "stage_ids": [
+      "ST299"
+    ],
+    "bill_ids": [
+      "BI08"
+    ],
+    "component_ids": null,
+    "cue_1_side": "For",
+    "cue_2_side": "For",
+    "cue_3_side": "For",
+    "cue_4_side": "For",
+    "cue_5_side": "For"
+  },
+  {
+    "cue_id": "OC5692",
+    "suit": "Appeal",
+    "verb": "attack",
+    "opponent_ids": [
+      "OP83"
+    ],
+    "cue_1": "Friends, my party is unified against more spending without results.",
+    "cue_2": "Friends, my party will help fund care that works. This tax does not promise that.",
+    "cue_3": "Friends, I asked my members to vote with the shopping streets. They agreed at once.",
+    "cue_4": "Friends, join my fellow members and we send this back for a fairer design.",
+    "cue_5": "Friends, members who vote with us on this tax will find us reasonable partners on the next budget.",
+    "stage_ids": [
+      "ST299"
+    ],
+    "bill_ids": [
+      "BI08"
+    ],
+    "component_ids": null,
+    "cue_1_side": "Against",
+    "cue_2_side": "Against",
+    "cue_3_side": "Against",
+    "cue_4_side": "Against",
+    "cue_5_side": "Against"
+  },
+  {
+    "cue_id": "OC5693",
+    "suit": "Earnest",
+    "verb": "attack",
+    "opponent_ids": [
+      "OP67"
+    ],
+    "cue_1": "My party votes no, every member: hands off our shopping streets and farmers.",
+    "cue_2": "I will say it plainly: members who back ten percent in tax will answer to the arcades.",
+    "cue_3": "My members have stood with the corner shops for years. Ten percent in tax will not change that.",
+    "cue_4": "I asked my party to vote no as one on this tax. It will, and the shopkeepers will know.",
+    "cue_5": "Two more points of tax at every register. My members will say no together.",
+    "stage_ids": [
+      "ST299"
+    ],
+    "bill_ids": [
+      "BI08"
+    ],
+    "component_ids": null,
+    "cue_1_side": "Against",
+    "cue_2_side": "Against",
+    "cue_3_side": "Against",
+    "cue_4_side": "Against",
+    "cue_5_side": "Against"
   }
 ]
