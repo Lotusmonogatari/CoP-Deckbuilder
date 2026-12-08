@@ -355,8 +355,6 @@ Cameron's van pictures (`assets/campaign/PCxx_VAN_1` to `_3`) replace it, so `va
 |---|---|
 | `GameState.vote_unknown_percent` and `vote_briefed` (saved variables); `VoteProjection.split`, `narrowed_range`, `by_tier`; Text row `floor_vote.research_passive` | The vote reading (`VoteRead`) replaced the random Unknown share and the assistant's passive narrowing. Nothing reads them now except their own old tests. (The eight Balance rows `Vote Projection: Unknown ...`, `Research Assistant: Passive Points ...` and `Briefing Clears ...`, and the functions `lock_vote_unknown_percent` and `research_passive_points`, were **removed 2026-12-08 with Cameron's say-so**; they are in git history.) |
 
-## The 300 drafted Floor Debate whip lines (2026-12-08)
+## Not a candidate: the 300 staff Floor Debate lines (corrected 2026-12-08)
 
-| Candidate | Why |
-|---|---|
-| Transition Dialogue TD3095 to TD3394 (300 rows, Claude's 12-07 drafts, six per Floor Debate stage) | Cameron's 12-08 batches wrote six whip exchanges per bill of their own (TD3400 and later), so every Floor Debate now has twelve whip lines and half of what players hear is the older draft. `tools/voice_audit.py` finds 184 exact duplicates ("Then I will open with that."), 1,563 near-duplicates, and 98 game-word or chamber-word hits ("the whole house", "win") in these rows and almost none in Cameron's. Cameron's call; nothing removed. |
+TD3095 to TD3394 are Claude's 12-07 drafts of the staff briefings before each Floor Debate (speakers SF01 and SF08, replies by the player), six per stage. They are **not** whip lines; the whips (OP132 to OP134) are Cameron's rows (TD3400 and later), and the two sets are separate casts that each have a job. An earlier note here called them duplicate whip lines and suggested retiring them; Cameron corrected that (2026-12-08) and said no. They are listed only because `tools/voice_audit.py` finds exact duplicates, near-duplicates and "the whole house" or "win" wording in them: a rewrite for Cameron to decide, not a removal.
