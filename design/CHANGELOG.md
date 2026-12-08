@@ -3321,3 +3321,9 @@ The first quick gate after the import found five failures, all fixed: Claude's L
 | Workbook | 836 text edits applied from Cameron's workbook: the 300 staff briefing lines before each Floor Debate (TD3095 to TD3394) rewritten, 198 opponent and 112 player cue rows reworded (invented ministries replaced by canon ones, tighter lines), and 13 card flavor cues (C06, C12, C13, C28, C31, C37, C38, C49, C54, C60, C65, C66, C70). Applied cell by cell with the workbook tool so the formulas stay intact; every other tab was identical. |
 | Guides | `design/VOICE_AND_TONE_GUIDE.md` and `design/FLOOR_DEBATE_VOICE.md` are now version 1.1. Changes: gendered words only for a specific character; "points" and "room" judged by context; "anyone" allowed; card titles exempt; canon government names only; a table of what each staff speaker says before a Floor Debate. |
 | Audit tool | `tools/voice_audit.py` follows 1.1 (general kin words, "room at the table", "talking points" and "anyone" no longer flagged; invented ministry names and long staff replies flagged). It now finds about 840 candidates, down from about 2,800: the staff-line duplicates are gone. What is left is mostly the three pilot bills' ellipses (266), 89 Appeal lines and 84 "house" or "bench" lines in the older generic rows, and about 380 near-duplicates. |
+
+## Voice audit candidates accepted (2026-12-08, Cameron)
+
+| Item | What changed |
+|---|---|
+| Decision | Cameron accepted the candidates `tools/voice_audit.py` still lists after Guide 1.1: about 266 mid-line ellipses (BI01, BI08, BI24 pilots), 89 Appeal lines and about 84 "house" or "bench" lines in the older generic rows, and about 380 near-duplicates. Nothing is to be changed for them. Future audits report only hits beyond these. |
