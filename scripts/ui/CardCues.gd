@@ -50,7 +50,7 @@ static func for_card(card_id: String, stage_id: String, turn: int,
 	var about_bill: Array = []
 	var room_lines: Array = []
 	if not suit.is_empty() and not bill_id.is_empty():
-		about_bill = DataDB.get_bill_player_cue_lines(bill_id, suit, verb_for(applied), lean)
+		about_bill = DataDB.get_bill_player_cue_lines(bill_id, suit, verb_for(applied), lean, stage_id)
 		room_lines = DataDB.get_room_player_cue_lines(stage_id, suit, verb_for(applied), lean)
 	# 2026-12-02 (Cameron's content-balance review): the reply template used to
 	# come first on almost every turn, so 92% of what the player said in a bill

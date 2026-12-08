@@ -3265,3 +3265,21 @@ The first quick gate after the import found five failures, all fixed: Claude's L
 | Old numbers | The `Vote Projection: Unknown ...` and `Research Assistant: Passive ...` and `Briefing Clears ...` Balance rows are no longer read; they are listed in `CLEANUP_CANDIDATES.md`, not deleted. `GameState.lock_vote_unknown_percent` and the old helpers are unused too. |
 | Characters first | The briefing's card rests at the bottom of the screen, just above Continue, and its cue band drops to the lower third, so both characters stay fully visible. The rule is now Information Standard 14 and CLAUDE.md section 10, item 9: character art is the hero of the scene, information goes in the lower third and may cover the art only while a cue speaks. The ordinary transitions still centre their cue band; moving it is not done yet. |
 | Tests | New `test_vote_read.gd` (the arithmetic, the band, the engine's margins and their save), `test_vote_projection_bars.gd` and `test_vote_briefing.gd`. Click tests for the Floor Vote, whips and the level intro still pass. |
+
+## Floor Debate pilot content, Undecided lines and room-tied bill lines (2026-12-08, Cameron)
+
+| Item | What changed |
+|---|---|
+| Content in | Cameron's `CoP_Integration_2026-12-08.xlsx` pasted with `wbx.py`: 176 Opponent Cues (OC5518 to OC5693), 108 Player Cues (PL4255 to PL4362), 15 Transition Cast and 27 Transition Dialogue rows (TC321 to TC335, TD3400 to TD3426) for the pilot Floor Debates of BI24 Tomari (ST315), BI01 Ainu language (ST292) and BI08 consumption tax (ST299), plus the three whips (OP132 to OP134) in the cast of ST02 and ST291. 129 cells of older rows edited (18 Opponent Cues, 24 Player Cues, 15 Stage Questions, 38 Transition Dialogue, 33 Level Intro Thoughts, 1 Text); every "current text" matched the game before the paste. |
+| Undecided | A new Side value on Opponent Cues. A member whose party is Neutral on the bill, or whose own roll comes out Abstain, says the bill's Undecided and neutral lines (one side per person); where the bill has no Undecided line for that move, they keep the sides they had. `MemberStance.is_undecided` and `with_undecided`; the exporter accepts the value. |
+| Room-tied lines | A bill line (opponent or player) that also names a Stage ID is heard only in that room. It used to be heard in every room of the bill; the 28 older rows for ST290 (BI51 and BI52, "Whipped into Line") now play only there. |
+| Tests | New `test_undecided_lines.gd`. Three older tests follow the new content: the Floor Debate line count leaves the whips aside, a Floor Debate may have reporters in the gallery, and the briefing test reads the workbook's line (Cameron's edit). The wording snapshot was refreshed for his `dossier.vote_note` edit. |
+| Docs | `design/FLOOR_DEBATE_VOICE.md` (Cameron's rulings and voice guide); next free IDs in `CONTENT_GUIDE.md` now OC5694, PL4363, TC336, TD3427. |
+
+## Floor Debates for BI02 to BI06 (2026-12-08, Cameron)
+
+| Item | What changed |
+|---|---|
+| Content in | Cameron's `CoP_Floor_Debates_Remaining_2026-12-08.xlsx` pasted with `wbx.py`: 295 Opponent Cues (OC5694 to OC5988), 180 Player Cues (PL4363 to PL4542), 15 Transition Cast and 30 Transition Dialogue rows (TC336 to TC350, TD3427 to TD3456) for the Floor Debates of BI02 (ST293), BI03 (ST294), BI04 (ST295), BI05 (ST296) and BI06 (ST297). New rows only; 450 of the opponent lines use the Undecided side. |
+| Checks before the paste | Every Stage ID and Bill ID pair is the Floor Debate right before that bill's vote; no ID clashes; no unknown opponents; no protagonist-party names or game words; no digits in transition lines. |
+| Next free IDs | `CONTENT_GUIDE.md`: OC5989, PL4543, TC351, TD3457. |

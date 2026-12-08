@@ -70,7 +70,14 @@ static func for_move(opponent: Dictionary, verb: String, stage_id: String, turn:
 		# ally's lines (Balance "Opponent Cues: Ally Line Chance", 2026-12-02: they were
 		# 64% of what an allied opponent said); with no line of the bill's own for the
 		# move they are all there is, as before.
-		var about_bill: Array[String] = DataDB.get_bill_opponent_cue_lines(bill_id, opp_id, bill_suit, verb, allowed, false)
+		# An undecided member (a Neutral party, or their own roll is Abstain) says the bill's Undecided lines and neutral ones; where the bill has no
+		# Undecided line for this move yet, they keep the sides they had (MemberStance.with_undecided()).
+		var split_percent := Levers.whole("member_stance_split_party_abstain_percent")
+		var undecided := MemberStance.is_undecided(opponent, bill, DataDB.parties, split_percent)
+		if undecided:
+			allowed = MemberStance.with_undecided(allowed, true,
+				DataDB.has_bill_opponent_side_lines(bill_id, opp_id, bill_suit, verb, MemberStance.UNDECIDED, stage_id))
+		var about_bill: Array[String] = DataDB.get_bill_opponent_cue_lines(bill_id, opp_id, bill_suit, verb, allowed, false, stage_id)
 		var no_own_lines := about_bill.is_empty()
 		var leader_line := MemberStance.leader_line(opponent, bill, DataDB.parties)
 		if not leader_line.is_empty():

@@ -211,7 +211,8 @@ func test_generic_transition_lines_fit_every_room() -> void:
 
 
 func test_press_and_camera_lines_only_in_press_style_rooms() -> void:
-	var ok_kinds := ["Press", "TV Debate", "Media Ambush"]
+	# A Floor Debate has reporters in the gallery (Cameron's wording, 2026-12-08), so it joins the press-style rooms.
+	var ok_kinds := ["Press", "TV Debate", "Media Ambush", "Floor Debate"]
 	for row: Dictionary in DataDB.transition_dialogue:
 		var text := (str(row.get("character_line_en", "")) + " " + str(row.get("player_reply_en", ""))).to_lower()
 		var raw: Variant = row.get("stage_id")

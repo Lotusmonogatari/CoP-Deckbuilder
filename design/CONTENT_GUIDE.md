@@ -88,7 +88,7 @@ A level is a row of up to ten stage slots plus rewards, cost and availability.
 
 ## 4. Stages (Stages tab)
 
-A stage is one room. **Mode**: `Combat` (card battle), `Non-combat` (Office Hours-style visitor room), `Vote` (ST23 only), `Visit` and `Trade` (the patron member visit and lobbyist trade, run by the patron machinery). Next free ID: **ST342**. Other next-free IDs today: stage questions **S2980**, player cues **PL3517**, opponent cues **OC3109**, transition dialogue **TD3400**, transition cast **TC223**, transition backgrounds **TB79**, ticker **TK156**.
+A stage is one room. **Mode**: `Combat` (card battle), `Non-combat` (Office Hours-style visitor room), `Vote` (ST23 only), `Visit` and `Trade` (the patron member visit and lobbyist trade, run by the patron machinery). Next free ID: **ST342**. Other next-free IDs today: stage questions **S2980**, player cues **PL4543**, opponent cues **OC5989**, transition dialogue **TD3457**, transition cast **TC351**, transition backgrounds **TB79**, ticker **TK156**.
 
 ### 4.1 The columns that matter
 

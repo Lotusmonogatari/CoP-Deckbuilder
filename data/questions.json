@@ -79661,7 +79661,7 @@
     },
     {
       "id": "S2814",
-      "text": "Will a reduced rate protect food and daily essentials?",
+      "text": "Will a reduced rate mean more food and daily essentials at home?",
       "theme": "Food tax",
       "grades": {
         "Earnest": "S",
@@ -79815,7 +79815,7 @@
     },
     {
       "id": "S2820",
-      "text": "Is two points the end of it, or the first of several?",
+      "text": "Is two more points of tax the end of it, or the first of several?",
       "theme": "Trust",
       "grades": {
         "Earnest": "S",
@@ -80148,7 +80148,7 @@
     },
     {
       "id": "S2833",
-      "text": "Is your office hiding the cost of the new station?",
+      "text": "Is your office hiding the cost of the new buildings, infrastructure, and maintenance?",
       "theme": "Project overruns",
       "grades": {
         "Earnest": "S",
@@ -80173,7 +80173,7 @@
     },
     {
       "id": "S2834",
-      "text": "Some voters call the Ainu seats unfair. Do you agree?",
+      "text": "Some voters call the Ainu seats unfair and we should ignore them on this topic. Do you agree?",
       "theme": "Ainu reserved seats",
       "grades": {
         "Earnest": "S",
@@ -80199,7 +80199,7 @@
     },
     {
       "id": "S2835",
-      "text": "The mayor says your office ignores their calls. True?",
+      "text": "Your own district mayors say your office ignores calls. True or do you think your mayors are liars?",
       "theme": "Constituent service",
       "grades": {
         "Earnest": "S",
@@ -80224,7 +80224,7 @@
     },
     {
       "id": "S2836",
-      "text": "Rumor says you are switching parties. Are you?",
+      "text": "Rumor says you are switching parties because you failed to get special treatment. Are you?",
       "theme": "Party stability",
       "grades": {
         "Earnest": "M",
@@ -80328,7 +80328,7 @@
     },
     {
       "id": "S2840",
-      "text": "Do relocation grants keep families in rural towns, or just move them?",
+      "text": "Do relocation grants keep families in rural towns, or just delay their move?",
       "theme": "Relocation grants",
       "grades": {
         "Earnest": "S",
@@ -80406,7 +80406,7 @@
     },
     {
       "id": "S2843",
-      "text": "How reliable are catch reports from small boats?",
+      "text": "How reliable are catch reports from small boats with an incentive to inflate the numbers?",
       "theme": "Catch reporting",
       "grades": {
         "Earnest": "S",
@@ -80457,7 +80457,7 @@
     },
     {
       "id": "S2845",
-      "text": "Does teaching Ainu in schools help the language survive, by the evidence?",
+      "text": "Does teaching Ainu in schools help the language survive?",
       "theme": "Language in schools",
       "grades": {
         "Earnest": "S",
@@ -81327,7 +81327,7 @@
     },
     {
       "id": "S2880",
-      "text": "How do you keep disputes over ancestral land claims from swallowing a bill about language?",
+      "text": "Will the member yield? How do ancestral land disputes not swallow a bill about a language?",
       "theme": "Ainu Heritage and Language Act debate",
       "grades": {
         "Earnest": "S",
@@ -81353,7 +81353,7 @@
     },
     {
       "id": "S2881",
-      "text": "If this house passed only a language-school fund, with no land process, what would be lost?",
+      "text": "If the Assembly passed the school fund alone, with no land process, what would the member lose?",
       "theme": "Ainu Heritage and Language Act debate",
       "grades": {
         "Earnest": "M",
@@ -81697,7 +81697,7 @@
     },
     {
       "id": "S2894",
-      "text": "Is it fair to ask shoppers and small shops to pay for pensions and care?",
+      "text": "Will the member tell the Assembly why shoppers and small shops should pay for pensions and care?",
       "theme": "Consumption Tax Rate Act debate",
       "grades": {
         "Earnest": "M",
@@ -81722,7 +81722,7 @@
     },
     {
       "id": "S2895",
-      "text": "Why should a tax on the largest incomes not come before a tax on everyone's shopping?",
+      "text": "Why not tax the largest incomes before every family's shopping? Answer the Assembly.",
       "theme": "Consumption Tax Rate Act debate",
       "grades": {
         "Earnest": "M",
@@ -82519,7 +82519,7 @@
     },
     {
       "id": "S2926",
-      "text": "What happens to the fishers and families near the plant if a quake strikes after the restart?",
+      "text": "Will the member tell the fishers in the gallery what happens to them if a quake follows the restart?",
       "theme": "Tomari Nuclear Restart Act debate",
       "grades": {
         "Earnest": "S",
@@ -82547,7 +82547,7 @@
     },
     {
       "id": "S2927",
-      "text": "Would a restart only after an outside safety review satisfy this house?",
+      "text": "Would the member accept a restart only after an outside safety review? Yes or no.",
       "theme": "Tomari Nuclear Restart Act debate",
       "grades": {
         "Earnest": "M",

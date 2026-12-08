@@ -79,7 +79,11 @@ func test_the_waiting_briefing_is_saved_with_the_reading() -> void:
 func test_the_default_staff_line_is_written_and_the_whips_have_several_that_name_no_side() -> void:
 	var rng := RandomNumberGenerator.new()
 	var staff := StageTransition.briefing_exchange(DataDB.transition_dialogue, StageTransition.BRIEFING_STAFF, "BI01", "", rng)
-	assert_eq(staff["character_line"], "Here is where the vote stands.")
+	var written := ""
+	for row: Dictionary in DataDB.transition_dialogue:
+		if str(row.get("character_id")) == StageTransition.BRIEFING_STAFF:
+			written = str(row.get("character_line_en"))
+	assert_eq(staff["character_line"], written, "the research assistant says the line the workbook holds")
 	var whip_lines := {}
 	for _i in 60:
 		whip_lines[str(StageTransition.briefing_exchange(DataDB.transition_dialogue, StageTransition.BRIEFING_WHIP,

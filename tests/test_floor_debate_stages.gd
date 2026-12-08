@@ -59,12 +59,13 @@ func test_every_bill_floor_debate_has_its_own_two_questions_and_six_lines() -> v
 		for question: Dictionary in DataDB.get_stage_questions(stage_id):
 			if (question.get("stage_ids", []) as Array).size() == 1:
 				own += 1
+		# The party whips (OP132 to OP134) also speak in these rooms, with lines of their own (Cameron, 2026-12-08); count the others.
 		var lines := 0
 		for row: Dictionary in DataDB.transition_dialogue:
-			if str(row.get("stage_id")) == stage_id:
+			if str(row.get("stage_id")) == stage_id and not ["OP132", "OP133", "OP134"].has(str(row.get("character_id"))):
 				lines += 1
 		assert_eq(own, 2, "%s: questions written for it alone" % stage_id)
-		assert_eq(lines, 6, "%s: transition lines written for it" % stage_id)
+		assert_eq(lines, 6, "%s: transition lines written for it, whips aside" % stage_id)
 
 
 func test_every_bill_template_ends_in_a_floor_debate_then_the_vote() -> void:
