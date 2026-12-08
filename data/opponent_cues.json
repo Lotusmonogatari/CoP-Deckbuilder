@@ -130312,7 +130312,7 @@
     "cue_2": "I hear the member's concern, but the annex doesn't touch safety rules. Read section four.",
     "cue_3": "The Assembly has the policy report. Repeating the phrase race to the bottom won't change what's in it.",
     "cue_4": "My answer hasn't changed since committee, and the member hasn't given me a reason to change it.",
-    "cue_5": "The member's question about inspections was answered by the ministry in writing. I'd be glad to share the letter.",
+    "cue_5": "The member's question about inspections was answered by the Ministry of Government Administration in writing. I'd be glad to share the letter.",
     "stage_ids": [
       "ST294"
     ],
@@ -130793,7 +130793,7 @@
     "opponent_ids": null,
     "cue_1": "Without the zones, permit times stay at three years, and the ministry's survey shows investors choosing Kyushu and Busan instead.",
     "cue_2": "Show the Assembly your figures for employment in Tomakomai if nothing changes. You don't have any, do you?",
-    "cue_3": "Manufacturing jobs in the three cities fell every year for a decade. The ministry's own series shows it.",
+    "cue_3": "Manufacturing jobs in the three cities fell every year for a decade. The Ministry of Government Administration's own series shows it.",
     "cue_4": "The member's no vote has a price, and it's measured in plants that go to Busan instead of Tomakomai.",
     "cue_5": "Ask the member what one new plant does for a port town's tax base. The figure is in the policy report.",
     "stage_ids": [
@@ -130883,9 +130883,9 @@
     "suit": "Data Driven",
     "verb": "gain",
     "opponent_ids": null,
-    "cue_1": "Zone wages rise for a few and fall for many. The ministry's comparison of overseas zones shows exactly that.",
+    "cue_1": "Zone wages rise for a few and fall for many. The Ministry of Government Administration's comparison of overseas zones shows exactly that.",
     "cue_2": "A tax holiday ends, and employers often move to the next holiday. Ask the zones in other countries how many stayed.",
-    "cue_3": "The ministry tracked worker turnover in comparable overseas zones, and it nearly doubled. Who pays to train the replacements?",
+    "cue_3": "The Ministry of Government Administration tracked worker turnover in comparable overseas zones, and it nearly doubled. Who pays to train the replacements?",
     "cue_4": "A pilot zone costs a known amount. Three zones cost whatever the investors negotiate.",
     "cue_5": "The policy report lists a race to the bottom as the main risk, and the bill has no measure to stop it.",
     "stage_ids": [
@@ -130909,7 +130909,7 @@
     "cue_1": "I'll vote for whichever side has finished its homework. Neither side has shown me a complete model yet.",
     "cue_2": "Show me jobs gained against protections lost, in the same units, and then I'll decide.",
     "cue_3": "My district's unemployment rate and its contract-worker share are both on my desk. I need them to add up.",
-    "cue_4": "I want the ministry's projections before either side's.",
+    "cue_4": "I want the Ministry of Government Administration's projections before either side's.",
     "cue_5": "Both sides are forecasting. I'd like to know whose forecasts about the last plant closures were right.",
     "stage_ids": [
       "ST294"
@@ -130931,7 +130931,7 @@
     "opponent_ids": null,
     "cue_1": "The member's wage figures come from export zones in countries with no minimum wage. Ours keeps one.",
     "cue_2": "The cost of waiting is in the ministry's survey: projects lost to Busan, Kyushu and Taiwan.",
-    "cue_3": "Check the ministry's letter again. Safety inspections continue at the same rate inside every zone.",
+    "cue_3": "Check the Ministry of Government Administration's letter again. Safety inspections continue at the same rate inside every zone.",
     "cue_4": "The member's race-to-the-bottom figure is the worst case from the worst zone on record. Why not use the median?",
     "cue_5": "Quote the whole policy report, including the section on payroll tax, not just the page on wages.",
     "stage_ids": [
@@ -130978,7 +130978,7 @@
     "cue_1": "The sponsors cite the investor survey and the opposition cites the labor study. I'd like both read into the record in full.",
     "cue_2": "The sponsors' model is stronger than the opposition's, but it still leaves out the neighboring towns.",
     "cue_3": "Has anyone outside the ministry checked these job projections? Until an independent office does, I'm not voting on them.",
-    "cue_4": "Bring me the ministry's wage projections and I'll stop asking.",
+    "cue_4": "Bring me the Ministry of Government Administration's wage projections and I'll stop asking.",
     "cue_5": "The sponsors' numbers and the opposition's numbers never agree on wages. Who reconciles them?",
     "stage_ids": [
       "ST294"
@@ -131343,7 +131343,7 @@
     "suit": "Duplicitous",
     "verb": "block",
     "opponent_ids": null,
-    "cue_1": "Exploitation? Possible, in theory. The ministry will look into it, eventually.",
+    "cue_1": "Exploitation? Possible, in theory. The Ministry of Government Administration will look into it, eventually.",
     "cue_2": "The member's concerns are noted and will be considered when the implementation guidelines are drafted.",
     "cue_3": "The member's wage figures are interesting. I hear the union supplied them, footnotes and all.",
     "cue_4": "Inspections? Naturally. The employers will invite the inspectors whenever it's convenient.",
@@ -134296,7 +134296,7 @@
     "opponent_ids": null,
     "cue_1": "The bill gives employers five-year visas. Who checks that the broker fees aren't taken out of the workers' first year of pay?",
     "cue_2": "Where do the new workers live? Niseko's rents doubled in a decade, and the bill doesn't build a single dormitory.",
-    "cue_3": "Has the member read the ministry's report on the old trainee program? The abuses in chapter three are why I'm asking.",
+    "cue_3": "Has the member read the Ministry of Government Administration's report on the old trainee program? The abuses in chapter three are why I'm asking.",
     "cue_4": "The sponsors say employers are short of workers. At what wage? The policy report never asks whether a higher one would fill the jobs.",
     "cue_5": "Which agency inspects a fish processing dormitory in Saroma at midnight? The bill doesn't name one, and I'd like to know why.",
     "stage_ids": [
@@ -134412,8 +134412,8 @@
     "cue_1": "The wage question came up in committee, and the bill requires visa workers be paid at least what local workers earn. It's section six.",
     "cue_2": "I hear the concern about brokers, but the bill bans fees charged to workers outright. Read section eleven.",
     "cue_3": "The housing question was put to the construction ministry, and their dormitory guidance is in the annex.",
-    "cue_4": "I listened to the same objections in committee, and the ministry's answers to them haven't changed.",
-    "cue_5": "The member asked about inspections. The ministry committed to them in writing, and the letter is public.",
+    "cue_4": "I listened to the same objections in committee, and the Ministry of Government Administration's answers to them haven't changed.",
+    "cue_5": "The member asked about inspections. The Ministry of Government Administration committed to them in writing, and the letter is public.",
     "stage_ids": [
       "ST297"
     ],
@@ -134435,7 +134435,7 @@
     "cue_1": "Talking about vacancy rates doesn't answer the question about Niseko's rents.",
     "cue_2": "My district's vocational school in Kushiro has empty seats. Shouldn't we fill those before we fill visas?",
     "cue_3": "I heard the sponsors' answer on broker fees. A ban with no inspectors is a sign on a wall.",
-    "cue_4": "The committee's minutes record my objection to section six, and I stand by every word.",
+    "cue_4": "The Committee on Government Administration's minutes record my objection to section six, and I stand by every word.",
     "cue_5": "The sponsors seem tired of hearing about the old trainee program. The trainees were more tired.",
     "stage_ids": [
       "ST297"
@@ -134708,7 +134708,7 @@
     "suit": "Appeal",
     "verb": "attack",
     "opponent_ids": null,
-    "cue_1": "Friends, how many of the sponsors have read the ministry's report on the old trainee program? Could we ask before we vote?",
+    "cue_1": "Friends, how many of the sponsors have read the Ministry of Government Administration's report on the old trainee program? Could we ask before we vote?",
     "cue_2": "Friends, the sponsors promise fair treatment. So did the trainee program. Can we read chapter three together?",
     "cue_3": "Friends, where would the sponsors want their own children to sleep if they took one of these jobs? The bill builds nothing.",
     "cue_4": "Friends, the sponsors leave out the wage-increase alternative because they know employers would pay. Why else skip it?",
@@ -134915,9 +134915,9 @@
     "suit": "Data Driven",
     "verb": "attack",
     "opponent_ids": null,
-    "cue_1": "The ministry's study of the old trainee program found unpaid wages at a third of inspected employers. Why is that on page forty and not page one?",
+    "cue_1": "The Ministry of Government Administration's study of the old trainee program found unpaid wages at a third of inspected employers. Why is that on page forty and not page one?",
     "cue_2": "The sponsors priced the visas. Have they priced the housing, the interpreters, and the inspections?",
-    "cue_3": "The ministry hasn't published what a wage increase would do to vacancies. Why not test that first?",
+    "cue_3": "The Ministry of Government Administration hasn't published what a wage increase would do to vacancies. Why not test that first?",
     "cue_4": "Housing, schooling for families, clinic interpreters and inspections all cost money, and none of it is in the sponsors' figures.",
     "cue_5": "The member's vacancy figures come from employer surveys. Did anyone ask the employers what they were offering to pay?",
     "stage_ids": [
@@ -134942,7 +134942,7 @@
     "cue_2": "Give me the vacancy figures and the wage effects on the same page.",
     "cue_3": "The sponsors count empty jobs. The opposition counts stalled wages. Who counts both?",
     "cue_4": "What does this do to rents in Niseko and Furano? Nobody has said.",
-    "cue_5": "I'd like the ministry's own numbers, not each party's summary of them.",
+    "cue_5": "I'd like the Ministry of Government Administration's own numbers, not each party's summary of them.",
     "stage_ids": [
       "ST297"
     ],
@@ -134984,10 +134984,10 @@
     "suit": "Data Driven",
     "verb": "gain",
     "opponent_ids": null,
-    "cue_1": "The ministry lists exploitation and strained housing as the main risks, and the bill funds neither inspections nor housing.",
+    "cue_1": "The Ministry of Government Administration lists exploitation and strained housing as the main risks, and the bill funds neither inspections nor housing.",
     "cue_2": "In regions where similar visas expanded, local wages in those sectors flattened for years. The ministry's own comparison shows it.",
     "cue_3": "Housing a worker in a resort town costs more than the visa program's entire administrative budget per worker.",
-    "cue_4": "The ministry can cost a seasonal quota to the yen. Nobody has costed five-year visas across four industries, and that should worry us.",
+    "cue_4": "The Ministry of Government Administration can cost a seasonal quota to the yen. Nobody has costed five-year visas across four industries, and that should worry us.",
     "cue_5": "Broker fees in the old program averaged months of wages. The bill bans them, but funds no one to check.",
     "stage_ids": [
       "ST297"
@@ -135010,7 +135010,7 @@
     "cue_1": "I'll vote for the side that shows me vacancies, wages and housing in one table. Neither has.",
     "cue_2": "Show me a seasonal quota next to five-year visas, cost against benefit, and then I'll decide.",
     "cue_3": "My district's vacancy rate and its median wage are both on my desk. I need them in the same analysis.",
-    "cue_4": "Has the ministry published its own estimate of the wage effect? I'd like that before I listen to either party's.",
+    "cue_4": "Has the Ministry of Government Administration published its own estimate of the wage effect? I'd like that before I listen to either party's.",
     "cue_5": "Both sides are forecasting wages. I'd like to know whose forecasts about the trainee program were right.",
     "stage_ids": [
       "ST297"
@@ -135034,7 +135034,7 @@
     "cue_2": "The cost of waiting is in the cooperative's bankruptcy count, year after year.",
     "cue_3": "Check the annex again. The construction ministry's dormitory guidance sets minimum space and heating standards.",
     "cue_4": "The member's exploitation figure comes from the old trainee program, which this bill replaces.",
-    "cue_5": "Read the whole ministry report, including the section on tax revenue, not just the page on abuses.",
+    "cue_5": "Read the whole Ministry of Government Administration report, including the section on tax revenue, not just the page on abuses.",
     "stage_ids": [
       "ST297"
     ],
@@ -135077,10 +135077,10 @@
     "verb": "block",
     "opponent_ids": null,
     "cue_1": "The sponsors read us the vacancy chapter and the opposition read us the abuse chapter. I'd like both in full.",
-    "cue_2": "The ministry's numbers are better than either party's, but they still skip housing.",
+    "cue_2": "The Ministry of Government Administration's numbers are better than either party's, but they still skip housing.",
     "cue_3": "Has anyone checked the vacancy surveys against actual wages offered? Until then, I'm hesitant.",
     "cue_4": "Bring me the housing capacity figures for the harvest towns and I'll stop asking.",
-    "cue_5": "The ministry and the Ministry of Agriculture disagree on the shortage. Which does the cabinet believe?",
+    "cue_5": "The Ministry of Government Administration and the Ministry of Agriculture disagree on the shortage. Which does the cabinet believe?",
     "stage_ids": [
       "ST297"
     ],
@@ -135447,7 +135447,7 @@
     "cue_1": "Exploitation? Possible, in theory. The employers have promised to behave.",
     "cue_2": "The member's concerns about housing are noted and will be forwarded to the towns, who will be delighted.",
     "cue_3": "I hear the member's wage figures came from a union with a very interesting election coming up.",
-    "cue_4": "Inspections? Naturally. The ministry will get to them, between its other priorities.",
+    "cue_4": "Inspections? Naturally. The Ministry of Government Administration will get to them, between its other priorities.",
     "cue_5": "The member's questions about brokers will be answered once the brokers are licensed.",
     "stage_ids": [
       "ST297"
