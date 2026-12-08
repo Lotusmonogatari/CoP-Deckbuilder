@@ -362,6 +362,7 @@ var _theme_player_cues: Dictionary = {}     ## "theme|suit|verb" -> [{lines, sta
 var _player_cue_rows: Dictionary = {}       ## "STxx|suit|verb" -> [{lines, rooms}], one per Player Cues row that names the room
 var _player_cue_split: Dictionary = {}      ## "STxx|suit|verb" -> {own, rest}: M13, the rows listing the fewest rooms are the room's own
 var _bill_opponent_cues: Dictionary = {}    ## "BI|opp_id or suit|verb" -> lines
+var _bill_opponent_cue_stages: Dictionary = {}  ## the same keys -> one list of Stage IDs per line (empty = every room of the bill)
 ## The same keys -> each line's Side (For / Against / Neutral), in line order
 ## (2026-11-04, Cameron; MemberStance.gd).
 var _bill_opponent_cue_sides: Dictionary = {}
@@ -765,7 +766,7 @@ func _cue_line_sides(row: Dictionary) -> Array[String]:
 			continue
 		var side: Variant = row.get("cue_%d_side" % index)
 		var text := "" if side == null else str(side).strip_edges()
-		sides.append(text if text in [MemberStance.FOR, MemberStance.AGAINST, MemberStance.ALLY] else MemberStance.NEUTRAL)
+		sides.append(text if text in [MemberStance.FOR, MemberStance.AGAINST, MemberStance.ALLY, MemberStance.UNDECIDED] else MemberStance.NEUTRAL)
 	return sides
 
 
@@ -1241,7 +1242,7 @@ func get_player_cue_lines(suit: String, verb: String, stage_id: String = "") -> 
 ## rows that name the bill (2026-10-18). Most specific first: this verb and
 ## this stance, this verb any stance, any verb this stance, any verb any
 ## stance. Empty when nothing is written for the bill.
-func get_bill_player_cue_lines(bill_id: String, suit: String, verb: String, stance: String) -> Array:
+func get_bill_player_cue_lines(bill_id: String, suit: String, verb: String, stance: String, stage_id: String = "") -> Array:
 	var verbs: Array[String] = []
 	if not verb.is_empty():
 		verbs.append(verb)
@@ -1257,6 +1258,11 @@ func get_bill_player_cue_lines(bill_id: String, suit: String, verb: String, stan
 			var hit := false
 			for st in stances:
 				var found: Array = _bill_player_cues.get("%s|%s|%s|%s" % [scope, suit, v, st], [])
+				# A line tied to rooms (a Stage ID beside the Bill ID) is heard only in them (2026-12-08).
+				if not stage_id.is_empty():
+					found = found.filter(func(line: Dictionary) -> bool:
+						var rooms: Array = line.get("stages", [])
+						return rooms.is_empty() or rooms.has(stage_id))
 				if not found.is_empty():
 					out.append_array(found)
 					hit = true
@@ -1315,7 +1321,7 @@ func get_reply_player_cue_lines(reply_kind: String, suit: String, stance: String
 ## empty keeps every line. Within each scope, the opponent's own lines come
 ## first, then the style's, whichever has a line on an allowed side.
 func get_bill_opponent_cue_lines(bill_id: String, opp_id: String, suit: String, verb: String,
-		allowed_sides: Array = [], include_ally: bool = true) -> Array[String]:
+		allowed_sides: Array = [], include_ally: bool = true, stage_id: String = "") -> Array[String]:
 	var lines: Array[String] = []
 	for scope: String in content_keys(bill_id):
 		for who in [opp_id, suit]:
@@ -1324,11 +1330,16 @@ func get_bill_opponent_cue_lines(bill_id: String, opp_id: String, suit: String, 
 			var key := "%s|%s|%s" % [scope, who, verb]
 			var found: Array = _bill_opponent_cues.get(key, [])
 			var sides: Array = _bill_opponent_cue_sides.get(key, [])
+			var rooms: Array = _bill_opponent_cue_stages.get(key, [])
 			var kept: Array[String] = []
 			for i in found.size():
 				var side := str(sides[i]) if i < sides.size() else MemberStance.NEUTRAL
-				if allowed_sides.is_empty() or allowed_sides.has(side):
-					kept.append(str(found[i]))
+				if not (allowed_sides.is_empty() or allowed_sides.has(side)):
+					continue
+				# A line tied to rooms is heard only in them; with no room given (a caller that does not know it) every line counts.
+				if not stage_id.is_empty() and i < rooms.size() and not (rooms[i] as Array).is_empty() and not (rooms[i] as Array).has(stage_id):
+					continue
+				kept.append(str(found[i]))
 			if not kept.is_empty():
 				lines.append_array(kept)
 				break
@@ -1337,6 +1348,11 @@ func get_bill_opponent_cue_lines(bill_id: String, opp_id: String, suit: String, 
 	if include_ally and allowed_sides.has(MemberStance.ALLY):
 		lines.append_array(get_ally_opponent_cue_lines(suit, verb))
 	return lines
+
+
+## True when the bill has at least one line on this side for this move in this room (the same lookup as get_bill_opponent_cue_lines()).
+func has_bill_opponent_side_lines(bill_id: String, opp_id: String, suit: String, verb: String, side: String, stage_id: String = "") -> bool:
+	return not get_bill_opponent_cue_lines(bill_id, opp_id, suit, verb, [side], false, stage_id).is_empty()
 
 
 ## The shared demanding-ally lines for a suit and verb: they fit any bill, and
@@ -1379,6 +1395,7 @@ func get_stage_questions(stage_id: String) -> Array:
 
 func _index_opponent_cues() -> void:
 	_bill_opponent_cues.clear()
+	_bill_opponent_cue_stages.clear()
 	_bill_opponent_cue_sides.clear()
 	_ally_opponent_cues.clear()
 	_opponent_cues_by_suit_verb.clear()
@@ -1399,14 +1416,20 @@ func _index_opponent_cues() -> void:
 		# on the first real Opponent Cues data the game ever loaded.
 		var opp_ids_raw: Variant = row.get("opponent_ids")
 		var opp_ids: Array = opp_ids_raw if opp_ids_raw is Array else []
-		# A row about a bill is filed under that bill only (2026-10-18).
+		# A row about a bill is filed under that bill only (2026-10-18); with a Stage ID as well it is heard only in that room (2026-12-08).
 		var bills: Array = scope_ids(row)
 		if not bills.is_empty():
+			var row_stages_raw: Variant = row.get("stage_ids")
+			var row_stages: Array = row_stages_raw if row_stages_raw is Array else []
+			var stage_lists: Array = []
+			for _line in lines:
+				stage_lists.append(row_stages)
 			for bill_id: String in bills:
 				var who: Array = opp_ids if not opp_ids.is_empty() else [suit]
 				for who_key: String in who:
 					var bkey := "%s|%s|%s" % [bill_id, who_key, verb]
 					_bill_opponent_cues[bkey] = (_bill_opponent_cues.get(bkey, []) as Array) + lines
+					_bill_opponent_cue_stages[bkey] = (_bill_opponent_cue_stages.get(bkey, []) as Array) + stage_lists
 					_bill_opponent_cue_sides[bkey] = (_bill_opponent_cue_sides.get(bkey, []) as Array) + _cue_line_sides(row)
 			continue
 		# A row's Ally lines with no Bill ID are the demanding ally's, shared by
@@ -1507,9 +1530,14 @@ func _index_player_cues() -> void:
 				_reply_player_cues[rkey] = (_reply_player_cues.get(rkey, []) as Array) + lines
 			continue
 		if not bills.is_empty():
+			var scoped: Array = []
+			for line: Dictionary in lines:
+				var tied := line.duplicate()
+				tied["stages"] = stages
+				scoped.append(tied)
 			for bill_id: String in bills:
 				var bkey := "%s|%s|%s|%s" % [bill_id, suit, verb, stance]
-				_bill_player_cues[bkey] = (_bill_player_cues.get(bkey, []) as Array) + lines
+				_bill_player_cues[bkey] = (_bill_player_cues.get(bkey, []) as Array) + scoped
 			continue
 		# A topic room's own lines (stages ST24 and up, never a generic room)
 		# are also kept by stance, so a bill level can mix a few in on the

@@ -25,6 +25,9 @@ const AGAINST := "Against"
 const NEUTRAL := "Neutral"
 ## A demanding ally's line: pushes a player who is on the speaker's own side.
 const ALLY := "Ally"
+## An undecided member's line (2026-12-08, Cameron): bargaining, a divided district, demands for the missing figure. Said by members whose party
+## is Neutral on the bill and by members whose own roll comes out Abstain (is_undecided()).
+const UNDECIDED := "Undecided"
 
 
 ## The sides this opponent may argue on this bill: always NEUTRAL, plus FOR or
@@ -46,6 +49,29 @@ static func sides(opponent: Dictionary, bill: Dictionary, parties: Array,
 		return out
 	out.append(ALLY if argued == player_side else argued)
 	return out
+
+
+## True when this member is undecided on the bill (2026-12-08, Cameron): their party's position on it is Neutral (a leader included), or they are
+## a member of a party that splits and their own roll comes out Abstain. A member with no party position (a journalist, a lobbyist) is not.
+static func is_undecided(opponent: Dictionary, bill: Dictionary, parties: Array, split_percent: int) -> bool:
+	var party := _party_of(opponent, parties)
+	var position := _position_for(bill, str(party.get("party_id", "")))
+	if position.is_empty():
+		return false
+	var disposition := str(position.get("disposition", ""))
+	if disposition == "Neutral":
+		return true
+	var leader := str(party.get("leader_opp_id", "")) == str(opponent.get("opp_id", ""))
+	return not leader and _splits(position, disposition, split_percent) and _rolled_side(opponent, bill, position).is_empty()
+
+
+## The sides an undecided member may argue: neutral lines and Undecided lines, and no For, Against or Ally (a person has one side). `has_lines` says
+## whether the bill has any Undecided line for this move; when it has none the member keeps `allowed` (the sides from sides()), so a bill with no
+## Undecided rows written yet sounds as it did before.
+static func with_undecided(allowed: Array[String], undecided: bool, has_lines: bool) -> Array[String]:
+	if not undecided or not has_lines:
+		return allowed
+	return [NEUTRAL, UNDECIDED] as Array[String]
 
 
 ## The player's own side from their lean on the stance screen ("Support" /
