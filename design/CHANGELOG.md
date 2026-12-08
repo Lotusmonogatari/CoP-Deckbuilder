@@ -3275,3 +3275,11 @@ The first quick gate after the import found five failures, all fixed: Claude's L
 | Room-tied lines | A bill line (opponent or player) that also names a Stage ID is heard only in that room. It used to be heard in every room of the bill; the 28 older rows for ST290 (BI51 and BI52, "Whipped into Line") now play only there. |
 | Tests | New `test_undecided_lines.gd`. Three older tests follow the new content: the Floor Debate line count leaves the whips aside, a Floor Debate may have reporters in the gallery, and the briefing test reads the workbook's line (Cameron's edit). The wording snapshot was refreshed for his `dossier.vote_note` edit. |
 | Docs | `design/FLOOR_DEBATE_VOICE.md` (Cameron's rulings and voice guide); next free IDs in `CONTENT_GUIDE.md` now OC5694, PL4363, TC336, TD3427. |
+
+## Floor Debates for BI02 to BI06 (2026-12-08, Cameron)
+
+| Item | What changed |
+|---|---|
+| Content in | Cameron's `CoP_Floor_Debates_Remaining_2026-12-08.xlsx` pasted with `wbx.py`: 295 Opponent Cues (OC5694 to OC5988), 180 Player Cues (PL4363 to PL4542), 15 Transition Cast and 30 Transition Dialogue rows (TC336 to TC350, TD3427 to TD3456) for the Floor Debates of BI02 (ST293), BI03 (ST294), BI04 (ST295), BI05 (ST296) and BI06 (ST297). New rows only; 450 of the opponent lines use the Undecided side. |
+| Checks before the paste | Every Stage ID and Bill ID pair is the Floor Debate right before that bill's vote; no ID clashes; no unknown opponents; no protagonist-party names or game words; no digits in transition lines. |
+| Next free IDs | `CONTENT_GUIDE.md`: OC5989, PL4543, TC351, TD3457. |
