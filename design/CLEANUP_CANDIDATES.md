@@ -354,3 +354,9 @@ Cameron's van pictures (`assets/campaign/PCxx_VAN_1` to `_3`) replace it, so `va
 | Candidate | Why |
 |---|---|
 | `GameState.vote_unknown_percent` and `vote_briefed` (saved variables); `VoteProjection.split`, `narrowed_range`, `by_tier`; Text row `floor_vote.research_passive` | The vote reading (`VoteRead`) replaced the random Unknown share and the assistant's passive narrowing. Nothing reads them now except their own old tests. (The eight Balance rows `Vote Projection: Unknown ...`, `Research Assistant: Passive Points ...` and `Briefing Clears ...`, and the functions `lock_vote_unknown_percent` and `research_passive_points`, were **removed 2026-12-08 with Cameron's say-so**; they are in git history.) |
+
+## The 300 drafted Floor Debate whip lines (2026-12-08)
+
+| Candidate | Why |
+|---|---|
+| Transition Dialogue TD3095 to TD3394 (300 rows, Claude's 12-07 drafts, six per Floor Debate stage) | Cameron's 12-08 batches wrote six whip exchanges per bill of their own (TD3400 and later), so every Floor Debate now has twelve whip lines and half of what players hear is the older draft. `tools/voice_audit.py` finds 184 exact duplicates ("Then I will open with that."), 1,563 near-duplicates, and 98 game-word or chamber-word hits ("the whole house", "win") in these rows and almost none in Cameron's. Cameron's call; nothing removed. |

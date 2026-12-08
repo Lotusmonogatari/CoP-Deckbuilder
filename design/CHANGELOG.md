@@ -3304,3 +3304,12 @@ The first quick gate after the import found five failures, all fixed: Claude's L
 | Cameron's edits to older rows | The file also carried six hand edits to rows already in the game (OC5891, OC5969, PL4485, PL4529, PL4536, TD3455). The first paste skipped them; a full row-by-row comparison found them, and they are now in the workbook. Every other overlapping row matched the game once the canon names were rewritten. |
 | Not checked | At Cameron's instruction this merge skipped the full `tools/verify.sh` gate, and the unit and click tests were not run on these rows. |
 | Next free IDs | `CONTENT_GUIDE.md`: OC8438, PL6055, TC477, TD3709. |
+
+## Voice and Tone Guide adopted; a voice audit tool (2026-12-08, Cameron)
+
+| Item | What changed |
+|---|---|
+| Guide | `design/VOICE_AND_TONE_GUIDE.md`: Cameron's Master Voice and Tone Guide v1.0 (flavor cues, Floor Debate lines, party leaders, whips, generic debate). It supersedes `FLOOR_DEBATE_VOICE.md`. |
+| Tool | `tools/voice_audit.py` runs the guide's checklist over the data: game, vague, time, chamber, party-name and gendered words, "!" outside Emotional, Appeal lines that do not open "Friends,", ellipses, digits and length in whip lines, flavor-cue rules, ID gaps, exact and 85% near-duplicates across bills. Read-only; `--by-bill`, `--show CODE`, `--csv`. |
+| What it finds today | About 2,800 candidates, of which most are old: 1,560 near-duplicates and 184 exact duplicates sit in the 300 whip drafts of 2026-12-07; 266 ellipses are in the BI01, BI08 and BI24 pilots (written before the ellipsis rule); 89 Appeal lines and 80 "the house" or "bench" lines are in the older BI-less floor rows. Cameron's newest batches are mostly clean except about 400 near-duplicates (a player line close to an opponent line) and 75 uses of "room". Nothing was edited. |
+| Open | The 300 whip drafts now sit beside Cameron's own six per bill, so a Floor Debate has twelve whip lines; they are listed in `CLEANUP_CANDIDATES.md` for Cameron's call. |

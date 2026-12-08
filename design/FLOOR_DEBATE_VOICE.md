@@ -1,5 +1,7 @@
 # Floor Debate content: rulings and voice (Batch R 2026-12-07, revised Batches S and T 2026-12-08)
 
+> **Superseded 2026-12-08 by `design/VOICE_AND_TONE_GUIDE.md`** (Cameron's Master Voice and Tone Guide v1.0). Kept for its history.
+
 ## Cameron's rulings
 
 | Topic | Ruling |
