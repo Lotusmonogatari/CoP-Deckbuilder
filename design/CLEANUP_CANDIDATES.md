@@ -354,3 +354,7 @@ Cameron's van pictures (`assets/campaign/PCxx_VAN_1` to `_3`) replace it, so `va
 | Candidate | Why |
 |---|---|
 | `GameState.vote_unknown_percent` and `vote_briefed` (saved variables); `VoteProjection.split`, `narrowed_range`, `by_tier`; Text row `floor_vote.research_passive` | The vote reading (`VoteRead`) replaced the random Unknown share and the assistant's passive narrowing. Nothing reads them now except their own old tests. (The eight Balance rows `Vote Projection: Unknown ...`, `Research Assistant: Passive Points ...` and `Briefing Clears ...`, and the functions `lock_vote_unknown_percent` and `research_passive_points`, were **removed 2026-12-08 with Cameron's say-so**; they are in git history.) |
+
+## Not a candidate: the 300 staff Floor Debate lines (corrected 2026-12-08)
+
+TD3095 to TD3394 were Claude's 12-07 drafts of the staff briefings before each Floor Debate (speakers SF01 and SF08, replies by the player), six per stage. They are **not** whip lines. An earlier note here called them duplicate whip lines and suggested retiring them; Cameron corrected that (2026-12-08). Cameron then rewrote all 300 himself in his 2026-12-08 workbook, so nothing is left to decide here.

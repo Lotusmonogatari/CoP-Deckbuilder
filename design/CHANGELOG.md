@@ -3304,3 +3304,20 @@ The first quick gate after the import found five failures, all fixed: Claude's L
 | Cameron's edits to older rows | The file also carried six hand edits to rows already in the game (OC5891, OC5969, PL4485, PL4529, PL4536, TD3455). The first paste skipped them; a full row-by-row comparison found them, and they are now in the workbook. Every other overlapping row matched the game once the canon names were rewritten. |
 | Not checked | At Cameron's instruction this merge skipped the full `tools/verify.sh` gate, and the unit and click tests were not run on these rows. |
 | Next free IDs | `CONTENT_GUIDE.md`: OC8438, PL6055, TC477, TD3709. |
+
+## Voice and Tone Guide adopted; a voice audit tool (2026-12-08, Cameron)
+
+| Item | What changed |
+|---|---|
+| Guide | `design/VOICE_AND_TONE_GUIDE.md`: Cameron's Master Voice and Tone Guide v1.0 (flavor cues, Floor Debate lines, party leaders, whips, generic debate). It supersedes `FLOOR_DEBATE_VOICE.md`. |
+| Tool | `tools/voice_audit.py` runs the guide's checklist over the data: game, vague, time, chamber, party-name and gendered words, "!" outside Emotional, Appeal lines that do not open "Friends,", ellipses, digits and length in whip lines, flavor-cue rules, ID gaps, exact and 85% near-duplicates across bills. Read-only; `--by-bill`, `--show CODE`, `--csv`. |
+| What it found (before Cameron's rewrite of the staff lines, same day) | About 2,800 candidates, of which most are old: 1,560 near-duplicates and 184 exact duplicates sit in the 300 staff briefing drafts of 2026-12-07 (TD3095 to TD3394, speakers SF01 and SF08, not whips); 266 ellipses are in the BI01, BI08 and BI24 pilots (written before the ellipsis rule); 89 Appeal lines and 80 "the house" or "bench" lines are in the older BI-less floor rows. Cameron's newest batches are mostly clean except about 400 near-duplicates (a player line close to an opponent line) and 75 uses of "room". Nothing was edited. |
+| Correction | An earlier version of this section called those 300 rows whip lines and suggested retiring them. They are the staff briefings; Cameron said no (2026-12-08). Nothing is removed. |
+
+## Cameron's workbook of 2026-12-08, Voice and Tone Guide 1.1 (2026-12-08, Cameron)
+
+| Item | What changed |
+|---|---|
+| Workbook | 836 text edits applied from Cameron's workbook: the 300 staff briefing lines before each Floor Debate (TD3095 to TD3394) rewritten, 198 opponent and 112 player cue rows reworded (invented ministries replaced by canon ones, tighter lines), and 13 card flavor cues (C06, C12, C13, C28, C31, C37, C38, C49, C54, C60, C65, C66, C70). Applied cell by cell with the workbook tool so the formulas stay intact; every other tab was identical. |
+| Guides | `design/VOICE_AND_TONE_GUIDE.md` and `design/FLOOR_DEBATE_VOICE.md` are now version 1.1. Changes: gendered words only for a specific character; "points" and "room" judged by context; "anyone" allowed; card titles exempt; canon government names only; a table of what each staff speaker says before a Floor Debate. |
+| Audit tool | `tools/voice_audit.py` follows 1.1 (general kin words, "room at the table", "talking points" and "anyone" no longer flagged; invented ministry names and long staff replies flagged). It now finds about 840 candidates, down from about 2,800: the staff-line duplicates are gone. What is left is mostly the three pilot bills' ellipses (266), 89 Appeal lines and 84 "house" or "bench" lines in the older generic rows, and about 380 near-duplicates. |

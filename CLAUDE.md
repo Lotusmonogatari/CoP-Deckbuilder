@@ -155,6 +155,7 @@ How the code is organised (autoloads, the rules-versus-screens split, the battle
 - **Memory leaks.** A lambda stored in a long-lived object must capture what it needs, not `self`; a Node must not `await` a timer.
 - **Scene builders.** Only the builders listed in `design/ARCHITECTURE.md` section 8 may be re-run; the Office and battle scenes are edited by hand.
 - **Words and tests read the workbook (Cameron, 2026-11-29).** The code pulls every name, sentence and number from the workbook so it can change freely, including button names (set in `OfficeScreen._build`, not in the scene file) and the contents of tests: a test compares against `Text.say(...)` or the loaded rows, never a typed name or count. File names (icons, backgrounds, pictures) are plain ASCII; accents belong in display names.
+- **Voice and tone (Cameron, 2026-12-08).** `design/VOICE_AND_TONE_GUIDE.md` is the standard for every spoken line (Floor Debate, whips, card flavor). Before importing or reviewing such content run `python3 tools/voice_audit.py` (`--by-bill`, `--show CODE`): it lists where the data and the guide disagree. Hits are candidates for Cameron, never edits Claude makes to his text.
 - **Content is draft.** Anything written by Claude in the workbook (cues, questions, bills, components) is a draft for Cameron to rewrite; never decide canon.
 - **Documents.** When a change alters how the game works, update `design/GAME_SYSTEMS.md` (and `GAME_DESIGN.md` if the story changes), add a `##` section to the end of `design/CHANGELOG.md`, and add one line to the index below.
 
@@ -456,3 +457,5 @@ The September and October 2026 work is summarized at the top of `design/CHANGELO
 - Floor Debates for BI02 to BI06: 520 more cue rows and 45 transition rows (2026-12-08, Cameron; branch `ccr-f53f8c6a-hvcfh4`)
 - Cue band in the lower third, labor ministry lines, old vote numbers removed (2026-12-08, Cameron; branch `ccr-f53f8c6a-hvcfh4`)
 - Floor Debates for the remaining 42 bills: 4,339 rows pasted, 533 canon names rewritten, merged without the full gate (2026-12-08, Cameron; branch `ccr-f53f8c6a-hvcfh4`)
+- Voice and Tone Guide adopted; `tools/voice_audit.py` checks content against it (2026-12-08, Cameron; branch `ccr-f53f8c6a-hvcfh4`)
+- Cameron's 2026-12-08 workbook (836 text edits) and Voice and Tone Guide 1.1 (2026-12-08, Cameron; branch `ccr-f53f8c6a-hvcfh4`)
