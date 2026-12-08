@@ -35638,5 +35638,2525 @@
     "bill_id": "BI06",
     "stance": "Oppose",
     "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3457",
+    "character_id": "OP134",
+    "stage_id": "ST298",
+    "character_line_en": "Leadership asked me to confirm your Aye on the grid. They're counting on the blackout districts.",
+    "player_reply_en": "Tell them yes, because the clinic in my district ran out of diesel during the blackout and I promised never again.",
+    "bill_id": "BI07",
+    "stance": "Support",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3458",
+    "character_id": "OP134",
+    "stage_id": "ST298",
+    "character_line_en": "Your name keeps coming up as a possible Nay on the grid. Is leadership hearing that right?",
+    "player_reply_en": "I'm falling toward my pensioners, and they can't carry a twenty-year surcharge.",
+    "bill_id": "BI07",
+    "stance": "Oppose",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3459",
+    "character_id": "OP133",
+    "stage_id": "ST298",
+    "character_line_en": "The hospital association will read the list of Aye votes on the grid. They'll look for your name.",
+    "player_reply_en": "They'll find it, and I'll be at the blackout memorial in Atsuma to tell them in person.",
+    "bill_id": "BI07",
+    "stance": "Support",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3460",
+    "character_id": "OP133",
+    "stage_id": "ST298",
+    "character_line_en": "A Nay on the grid bill is hard to explain in a district that sat in the dark. Should I prepare leadership?",
+    "player_reply_en": "Prepare them to hear that I want hospital generators first, and I'll explain it to anyone who asks.",
+    "bill_id": "BI07",
+    "stance": "Oppose",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3461",
+    "character_id": "OP132",
+    "stage_id": "ST298",
+    "character_line_en": "The Clerk will call the grid vote within the hour. Do I mark you as an Aye?",
+    "player_reply_en": "Don't stop, and let leadership know the dairy families in my district are the reason.",
+    "bill_id": "BI07",
+    "stance": "Support",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3462",
+    "character_id": "OP132",
+    "stage_id": "ST298",
+    "character_line_en": "A Nay from a district that sat in the dark for three days will raise questions at leadership's table.",
+    "player_reply_en": "Tell leadership the blackout district is full of pensioners, and they asked me to protect their bills.",
+    "bill_id": "BI07",
+    "stance": "Oppose",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3463",
+    "character_id": "OP134",
+    "stage_id": "ST300",
+    "character_line_en": "The Clerk will call the devolution vote shortly. Leadership is counting on an Aye from you.",
+    "player_reply_en": "You'll have it, because my mayors have waited on this building long enough.",
+    "bill_id": "BI09",
+    "stance": "Support",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3464",
+    "character_id": "OP134",
+    "stage_id": "ST300",
+    "character_line_en": "Is it true you're considering a Nay on devolution? Leadership would rather know now.",
+    "player_reply_en": "It's true, and the island assembly heard it from me before leadership did.",
+    "bill_id": "BI09",
+    "stance": "Oppose",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3465",
+    "character_id": "OP133",
+    "stage_id": "ST300",
+    "character_line_en": "The mayors' associations will read the final tally on devolution. Your name will matter to them.",
+    "player_reply_en": "They'll find it, and I'll be at their next meeting to tell them in person.",
+    "bill_id": "BI09",
+    "stance": "Support",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3466",
+    "character_id": "OP133",
+    "stage_id": "ST300",
+    "character_line_en": "A Nay on devolution could look like distrust of your own mayors. Should I warn leadership?",
+    "player_reply_en": "Warn them, and tell them my poorer mayors asked me for a floor before they asked for freedom.",
+    "bill_id": "BI09",
+    "stance": "Oppose",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3467",
+    "character_id": "OP132",
+    "stage_id": "ST300",
+    "character_line_en": "I need a firm number on devolution before the bell. Are you an Aye?",
+    "player_reply_en": "I'm an Aye, and tell leadership the Hachinohe bridge is the reason.",
+    "bill_id": "BI09",
+    "stance": "Support",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3468",
+    "character_id": "OP132",
+    "stage_id": "ST300",
+    "character_line_en": "Leadership is puzzled that a member who talks about local voices would vote against devolution.",
+    "player_reply_en": "Tell leadership the local voices in Chishima asked me to protect them first.",
+    "bill_id": "BI09",
+    "stance": "Oppose",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3469",
+    "character_id": "OP134",
+    "stage_id": "ST301",
+    "character_line_en": "The Clerk will call the parity bill soon. Leadership is counting on your Aye.",
+    "player_reply_en": "You'll have it, because the women who ran my district's cooperative were never once asked to run.",
+    "bill_id": "BI10",
+    "stance": "Support",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3470",
+    "character_id": "OP134",
+    "stage_id": "ST301",
+    "character_line_en": "I'm hearing you might vote Nay on parity. Leadership would like to hear it from you directly.",
+    "player_reply_en": "It's true, and my district association heard it from me before leadership did.",
+    "bill_id": "BI10",
+    "stance": "Oppose",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3471",
+    "character_id": "OP133",
+    "stage_id": "ST301",
+    "character_line_en": "The women's associations will read the final tally on parity. They'll look for your name.",
+    "player_reply_en": "Good. I've promised the farm women's federation they'll find me on the right side of it.",
+    "bill_id": "BI10",
+    "stance": "Support",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3472",
+    "character_id": "OP133",
+    "stage_id": "ST301",
+    "character_line_en": "A Nay on parity could be read as a vote against women candidates. Should I prepare leadership for that?",
+    "player_reply_en": "Prepare them to hear that I've recruited more women candidates than most of the sponsors, without a law.",
+    "bill_id": "BI10",
+    "stance": "Oppose",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3473",
+    "character_id": "OP132",
+    "stage_id": "ST301",
+    "character_line_en": "I need a firm count on parity before the bell. Are you an Aye?",
+    "player_reply_en": "I'm an Aye, and tell leadership my party's youth wing is the reason.",
+    "bill_id": "BI10",
+    "stance": "Support",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3474",
+    "character_id": "OP132",
+    "stage_id": "ST301",
+    "character_line_en": "Leadership is surprised that a member who recruits women candidates would vote against parity.",
+    "player_reply_en": "Tell leadership I recruit them on their records, and I'd like to keep it that way.",
+    "bill_id": "BI10",
+    "stance": "Oppose",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3475",
+    "character_id": "OP134",
+    "stage_id": "ST302",
+    "character_line_en": "The strait commission is next on the order paper, and the tally sheet has your name in the Aye column. Correct?",
+    "player_reply_en": "Keep me there, because my district's ferry loses a day's sailing every week.",
+    "bill_id": "BI11",
+    "stance": "Support",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3476",
+    "character_id": "OP134",
+    "stage_id": "ST302",
+    "character_line_en": "I hear you might vote Nay on the strait commission. Leadership would rather hear it from you.",
+    "player_reply_en": "It's true, and the Ōma fishers heard it from me first.",
+    "bill_id": "BI11",
+    "stance": "Oppose",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3477",
+    "character_id": "OP133",
+    "stage_id": "ST302",
+    "character_line_en": "The ferry operators will read the final tally on the commission. They'll look for your name.",
+    "player_reply_en": "Good. I promised the Hakodate captains they'd find me there.",
+    "bill_id": "BI11",
+    "stance": "Support",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3478",
+    "character_id": "OP133",
+    "stage_id": "ST302",
+    "character_line_en": "A Nay on the commission could look like hostility to Japan. Should I prepare leadership?",
+    "player_reply_en": "Prepare them to hear that I want a yearly meeting, not a permanent office in our ports.",
+    "bill_id": "BI11",
+    "stance": "Oppose",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3479",
+    "character_id": "OP132",
+    "stage_id": "ST302",
+    "character_line_en": "I need a firm count on the strait commission before the bell. Are you an Aye?",
+    "player_reply_en": "I'm an Aye, and tell leadership the trawler crew in my district is the reason.",
+    "bill_id": "BI11",
+    "stance": "Support",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3480",
+    "character_id": "OP132",
+    "stage_id": "ST302",
+    "character_line_en": "Leadership is puzzled that a member from a ferry district would vote against faster customs.",
+    "player_reply_en": "Tell leadership my ferry district also fishes the strait, and the fishers asked me to keep our quotas here.",
+    "bill_id": "BI11",
+    "stance": "Oppose",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3481",
+    "character_id": "OP134",
+    "stage_id": "ST303",
+    "character_line_en": "The judicial commission comes up within the hour. Leadership is relying on your Aye.",
+    "player_reply_en": "Keep me there, because a constituent of mine lost a case before a judge the government had just appointed.",
+    "bill_id": "BI12",
+    "stance": "Support",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3482",
+    "character_id": "OP134",
+    "stage_id": "ST303",
+    "character_line_en": "Rumor in the corridor is you'll vote Nay on the judicial commission. Leadership wants to hear it from you.",
+    "player_reply_en": "It's true, and my district's civic forum heard it from me first.",
+    "bill_id": "BI12",
+    "stance": "Oppose",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3483",
+    "character_id": "OP133",
+    "stage_id": "ST303",
+    "character_line_en": "The judges' council will see the final tally on the commission. Your Aye would matter to them.",
+    "player_reply_en": "They'll find it, and I'll tell them in person at their spring meeting.",
+    "bill_id": "BI12",
+    "stance": "Support",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3484",
+    "character_id": "OP133",
+    "stage_id": "ST303",
+    "character_line_en": "A Nay on the judicial commission could look like defending the Cabinet's grip on the court. Should I prepare leadership?",
+    "player_reply_en": "Prepare them to hear that I want public hearings, so my voters can see every nominee.",
+    "bill_id": "BI12",
+    "stance": "Oppose",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3485",
+    "character_id": "OP132",
+    "stage_id": "ST303",
+    "character_line_en": "Leadership needs a firm count on the commission before the bell. Can I mark you as an Aye?",
+    "player_reply_en": "Mark me, and tell leadership the justices pushed out after the emergency decree are the reason.",
+    "bill_id": "BI12",
+    "stance": "Support",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3486",
+    "character_id": "OP132",
+    "stage_id": "ST303",
+    "character_line_en": "Leadership is puzzled that a member who talks about the rule of law would vote against the commission.",
+    "player_reply_en": "Tell leadership the rule of law includes letting voters see who picks the judges.",
+    "bill_id": "BI12",
+    "stance": "Oppose",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3487",
+    "character_id": "OP134",
+    "stage_id": "ST304",
+    "character_line_en": "The temple and shrine bill comes up within the hour. Leadership is relying on your Aye.",
+    "player_reply_en": "You'll have it, because my district's festival shrine leaks in every rain.",
+    "bill_id": "BI13",
+    "stance": "Support",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3488",
+    "character_id": "OP134",
+    "stage_id": "ST304",
+    "character_line_en": "Rumor is you'll vote Nay on the temple bill. Leadership would rather hear it from you.",
+    "player_reply_en": "It's true, and the secular parents' group in my district heard it from me first.",
+    "bill_id": "BI13",
+    "stance": "Oppose",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3489",
+    "character_id": "OP133",
+    "stage_id": "ST304",
+    "character_line_en": "The festival committees will read the final tally on the temple bill. Your name will matter.",
+    "player_reply_en": "They'll find it, and I'll tell them at the lantern lighting next month.",
+    "bill_id": "BI13",
+    "stance": "Support",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3490",
+    "character_id": "OP133",
+    "stage_id": "ST304",
+    "character_line_en": "A Nay on the temple bill could look like disrespect for tradition. Should I prepare leadership?",
+    "player_reply_en": "Prepare them to hear that I'd fund every old building equally, temple, church or sacred site.",
+    "bill_id": "BI13",
+    "stance": "Oppose",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3491",
+    "character_id": "OP132",
+    "stage_id": "ST304",
+    "character_line_en": "Leadership wants your Aye on the temple bill confirmed before the bell. Shall I confirm it?",
+    "player_reply_en": "I'm an Aye, and tell leadership the carpenters in Esashi are the reason.",
+    "bill_id": "BI13",
+    "stance": "Support",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3492",
+    "character_id": "OP132",
+    "stage_id": "ST304",
+    "character_line_en": "Leadership is puzzled that a member from a festival town would vote against the temples.",
+    "player_reply_en": "Tell leadership my festival town also has a church and an Ainu sacred site, and neither made the list.",
+    "bill_id": "BI13",
+    "stance": "Oppose",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3493",
+    "character_id": "OP134",
+    "stage_id": "ST305",
+    "character_line_en": "The Clerk is about to call the member grants vote. Leadership has you down as an Aye.",
+    "player_reply_en": "You'll have it, because the heater in my smallest village hall has been broken for three winters.",
+    "bill_id": "BI14",
+    "stance": "Support",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3494",
+    "character_id": "OP134",
+    "stage_id": "ST305",
+    "character_line_en": "Leadership has heard you might refuse the member grants. Is that so?",
+    "player_reply_en": "It's true, and I told my district's reform group before I told anyone here.",
+    "bill_id": "BI14",
+    "stance": "Oppose",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3495",
+    "character_id": "OP133",
+    "stage_id": "ST305",
+    "character_line_en": "The village heads will read the final tally on the grants. Your name will matter to them.",
+    "player_reply_en": "Good. I promised my village heads I'd be in that column.",
+    "bill_id": "BI14",
+    "stance": "Support",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3496",
+    "character_id": "OP133",
+    "stage_id": "ST305",
+    "character_line_en": "A Nay on member grants could look like turning down money for your own district. Should I prepare leadership?",
+    "player_reply_en": "Prepare them to hear that I want the money to go to my village councils, not through me.",
+    "bill_id": "BI14",
+    "stance": "Oppose",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3497",
+    "character_id": "OP132",
+    "stage_id": "ST305",
+    "character_line_en": "I'm marking you as a firm Aye on the grants unless you tell me otherwise.",
+    "player_reply_en": "Confirm it, and tell leadership the crosswalk outside the school in my district is the reason.",
+    "bill_id": "BI14",
+    "stance": "Support",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3498",
+    "character_id": "OP132",
+    "stage_id": "ST305",
+    "character_line_en": "Leadership is puzzled that a member with so many villages would vote against the grants.",
+    "player_reply_en": "Tell leadership my villages want the money without my name on it.",
+    "bill_id": "BI14",
+    "stance": "Oppose",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3499",
+    "character_id": "OP134",
+    "stage_id": "ST306",
+    "character_line_en": "The digital economy bill is next. Leadership is counting on your Aye.",
+    "player_reply_en": "Keep me there, because the engineering students in my district ask me every year where the jobs are.",
+    "bill_id": "BI15",
+    "stance": "Support",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3500",
+    "character_id": "OP134",
+    "stage_id": "ST306",
+    "character_line_en": "Leadership has heard you might vote Nay on the digital economy bill. Is that so?",
+    "player_reply_en": "It is, and the farmers near Ishikari heard it from me first.",
+    "bill_id": "BI15",
+    "stance": "Oppose",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3501",
+    "character_id": "OP133",
+    "stage_id": "ST306",
+    "character_line_en": "The engineering faculties will read the final tally on the tech bill. Your Aye would matter to them.",
+    "player_reply_en": "They'll find it, and I'll tell the students at graduation.",
+    "bill_id": "BI15",
+    "stance": "Support",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3502",
+    "character_id": "OP133",
+    "stage_id": "ST306",
+    "character_line_en": "A Nay on the tech bill could look like turning your back on young people. Should I prepare leadership?",
+    "player_reply_en": "Prepare them to hear that I want small-firm grants, not tax holidays for giants.",
+    "bill_id": "BI15",
+    "stance": "Oppose",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3503",
+    "character_id": "OP132",
+    "stage_id": "ST306",
+    "character_line_en": "I'm marking you as a firm Aye on the tech incentives unless you stop me now.",
+    "player_reply_en": "Don't stop, and tell leadership the snow hall engineers in Bibai are the reason.",
+    "bill_id": "BI15",
+    "stance": "Support",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3504",
+    "character_id": "OP132",
+    "stage_id": "ST306",
+    "character_line_en": "Leadership is puzzled that a member with a university in the district would vote against tech jobs.",
+    "player_reply_en": "Tell leadership my district also has rice paddies, and they're on the land ministry's list.",
+    "bill_id": "BI15",
+    "stance": "Oppose",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3505",
+    "character_id": "OP134",
+    "stage_id": "ST307",
+    "character_line_en": "The Clerk will call the conspiracy bill shortly. Leadership has you as an Aye.",
+    "player_reply_en": "You'll have it, because a pensioner in my district lost twenty years of savings to one phone call.",
+    "bill_id": "BI16",
+    "stance": "Support",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3506",
+    "character_id": "OP134",
+    "stage_id": "ST307",
+    "character_line_en": "The corridor gossip has you voting Nay on the conspiracy bill. Should we believe it?",
+    "player_reply_en": "It is, and my district's liberties group heard it from me first.",
+    "bill_id": "BI16",
+    "stance": "Oppose",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3507",
+    "character_id": "OP133",
+    "stage_id": "ST307",
+    "character_line_en": "The fraud victims' groups will read the final tally on the conspiracy bill. Your name will matter to them.",
+    "player_reply_en": "Good. I promised the fraud victims they'd see my name there.",
+    "bill_id": "BI16",
+    "stance": "Support",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3508",
+    "character_id": "OP133",
+    "stage_id": "ST307",
+    "character_line_en": "A Nay on the conspiracy bill could look soft on crime. Should I prepare leadership?",
+    "player_reply_en": "Prepare them to hear that I want a judge for every tap and a list the cabinet can't stretch.",
+    "bill_id": "BI16",
+    "stance": "Oppose",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3509",
+    "character_id": "OP132",
+    "stage_id": "ST307",
+    "character_line_en": "I'm marking you as a firm Aye on the conspiracy bill unless you stop me now.",
+    "player_reply_en": "Don't stop, and tell leadership the coast guard crews in Nemuro are the reason.",
+    "bill_id": "BI16",
+    "stance": "Support",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3510",
+    "character_id": "OP132",
+    "stage_id": "ST307",
+    "character_line_en": "A Nay from a district with a hundred fraud victims last year will raise eyebrows at leadership's table.",
+    "player_reply_en": "Tell leadership my fraud victims want more investigators, not more taps on their neighbors' phones.",
+    "bill_id": "BI16",
+    "stance": "Oppose",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3511",
+    "character_id": "OP134",
+    "stage_id": "ST308",
+    "character_line_en": "The Clerk will call the partnership registry soon. Leadership has you as an Aye.",
+    "player_reply_en": "Keep me there, because a constituent of mine waited in a hospital corridor while their partner died alone.",
+    "bill_id": "BI17",
+    "stance": "Support",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3512",
+    "character_id": "OP134",
+    "stage_id": "ST308",
+    "character_line_en": "Leadership has heard you might break ranks on the registry. Should they be worried?",
+    "player_reply_en": "It is, and my town council heard it from me first.",
+    "bill_id": "BI17",
+    "stance": "Oppose",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3513",
+    "character_id": "OP133",
+    "stage_id": "ST308",
+    "character_line_en": "The couples outside Sapporo will read the final tally on the registry. Your name will matter to them.",
+    "player_reply_en": "They'll find it, and I'll tell them in person.",
+    "bill_id": "BI17",
+    "stance": "Support",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3514",
+    "character_id": "OP133",
+    "stage_id": "ST308",
+    "character_line_en": "A Nay on the registry could be read as a vote against these couples. Should I prepare leadership?",
+    "player_reply_en": "Prepare them to hear that I'd guarantee hospital visitation this session, and let the towns decide the rest.",
+    "bill_id": "BI17",
+    "stance": "Oppose",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3515",
+    "character_id": "OP132",
+    "stage_id": "ST308",
+    "character_line_en": "The registry vote is next. Can I tell leadership you're a firm Aye?",
+    "player_reply_en": "Don't stop, and tell leadership the hospital in Obihiro is the reason.",
+    "bill_id": "BI17",
+    "stance": "Support",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3516",
+    "character_id": "OP132",
+    "stage_id": "ST308",
+    "character_line_en": "A Nay from your district will raise questions at leadership's table. Are you sure?",
+    "player_reply_en": "I'm sure, and tell leadership my town council asked me to keep this decision with them.",
+    "bill_id": "BI17",
+    "stance": "Oppose",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3517",
+    "character_id": "OP134",
+    "stage_id": "ST309",
+    "character_line_en": "The Clerk will call the emergency powers bill soon. Leadership has you as an Aye.",
+    "player_reply_en": "Keep me there, because my district's hospital ran its generators dry waiting for fuel after Iburi.",
+    "bill_id": "BI18",
+    "stance": "Support",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3518",
+    "character_id": "OP134",
+    "stage_id": "ST309",
+    "character_line_en": "Leadership hears you've been talking to the bar association about emergency powers. Should they be concerned?",
+    "player_reply_en": "It is, and my district heard it from me first.",
+    "bill_id": "BI18",
+    "stance": "Oppose",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3519",
+    "character_id": "OP133",
+    "stage_id": "ST309",
+    "character_line_en": "The fire chiefs will read the final tally on emergency powers. Your name will matter to them.",
+    "player_reply_en": "They'll see it, and I'll drive to the fire station myself to explain why.",
+    "bill_id": "BI18",
+    "stance": "Support",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3520",
+    "character_id": "OP133",
+    "stage_id": "ST309",
+    "character_line_en": "A Nay on emergency powers could be read as a vote against the rescuers. Should I prepare leadership?",
+    "player_reply_en": "Prepare them to hear that I'd fix the fuel contracts this session and keep this Assembly's vote on any emergency.",
+    "bill_id": "BI18",
+    "stance": "Oppose",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3521",
+    "character_id": "OP132",
+    "stage_id": "ST309",
+    "character_line_en": "I'm marking you as a firm Aye on emergency powers unless you stop me now.",
+    "player_reply_en": "Don't stop, and tell leadership the evacuation center in my district is the reason.",
+    "bill_id": "BI18",
+    "stance": "Support",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3522",
+    "character_id": "OP132",
+    "stage_id": "ST309",
+    "character_line_en": "Leadership was counting on your district for emergency powers. Do I tell them otherwise?",
+    "player_reply_en": "I'm sure, and tell leadership my constituents asked me to keep a vote on every emergency.",
+    "bill_id": "BI18",
+    "stance": "Oppose",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3523",
+    "character_id": "OP134",
+    "stage_id": "ST310",
+    "character_line_en": "The Clerk will call the security agreement soon. Leadership has you as an Aye.",
+    "player_reply_en": "Keep me there, because I've watched foreign patrol boats test our waters off Nemuro.",
+    "bill_id": "BI19",
+    "stance": "Support",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3524",
+    "character_id": "OP134",
+    "stage_id": "ST310",
+    "character_line_en": "Leadership hears you've been meeting the peace groups about the security agreement. Should they be concerned?",
+    "player_reply_en": "They can be concerned, because my district heard my no before leadership did.",
+    "bill_id": "BI19",
+    "stance": "Oppose",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3525",
+    "character_id": "OP133",
+    "stage_id": "ST310",
+    "character_line_en": "The Coast Guard crews will read the final tally on the security agreement. Your name will matter to them.",
+    "player_reply_en": "They'll see it, and I'll go down to the harbor myself to explain why.",
+    "bill_id": "BI19",
+    "stance": "Support",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3526",
+    "character_id": "OP133",
+    "stage_id": "ST310",
+    "character_line_en": "A Nay on the security agreement could be read as a vote against our sailors. Should I prepare leadership?",
+    "player_reply_en": "Prepare them to hear that I'd fund our own Navy this session and keep foreign tanks off our farm roads.",
+    "bill_id": "BI19",
+    "stance": "Oppose",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3527",
+    "character_id": "OP132",
+    "stage_id": "ST310",
+    "character_line_en": "The security agreement is next. Can I tell leadership you're a firm Aye?",
+    "player_reply_en": "Tell them yes, and tell them the incursions off Nemuro are the reason.",
+    "bill_id": "BI19",
+    "stance": "Support",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3528",
+    "character_id": "OP132",
+    "stage_id": "ST310",
+    "character_line_en": "Leadership was counting on your district for the security agreement. Do I tell them otherwise?",
+    "player_reply_en": "Tell them otherwise, and tell them my farmers beside the range asked me to keep Yezo's calendar our own.",
+    "bill_id": "BI19",
+    "stance": "Oppose",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3529",
+    "character_id": "OP134",
+    "stage_id": "ST311",
+    "character_line_en": "The European agreement comes up after the recess. Leadership is counting your district as an Aye.",
+    "player_reply_en": "Keep me there, because a machine shop in my district lost its biggest European buyer over a tariff.",
+    "bill_id": "BI20",
+    "stance": "Support",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3530",
+    "character_id": "OP134",
+    "stage_id": "ST311",
+    "character_line_en": "You were seen at the dairy cooperative's office this week. Leadership wants to know if the European agreement is safe with you.",
+    "player_reply_en": "It isn't safe, and the dairy towns already know it.",
+    "bill_id": "BI20",
+    "stance": "Oppose",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3531",
+    "character_id": "OP133",
+    "stage_id": "ST311",
+    "character_line_en": "The exporters keep a list of who backed the European agreement. Where would you like your name?",
+    "player_reply_en": "They'll see it, and I'll go to the machine shop myself to tell them.",
+    "bill_id": "BI20",
+    "stance": "Support",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3532",
+    "character_id": "OP133",
+    "stage_id": "ST311",
+    "character_line_en": "Voting against the European agreement will be read as a vote against the factory towns. Shall I warn leadership?",
+    "player_reply_en": "Prepare them to hear that I'd sign a machinery agreement this session and keep dairy out until the fund is real.",
+    "bill_id": "BI20",
+    "stance": "Oppose",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3533",
+    "character_id": "OP132",
+    "stage_id": "ST311",
+    "character_line_en": "I need a firm count on the European agreement. Where does your district stand?",
+    "player_reply_en": "Firmly with the Ayes, and the lost order at the machine shop in my district is the reason.",
+    "bill_id": "BI20",
+    "stance": "Support",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3534",
+    "character_id": "OP132",
+    "stage_id": "ST311",
+    "character_line_en": "Leadership expected your Aye on the European agreement without a phone call. Do I need to make one?",
+    "player_reply_en": "Make the call, and tell leadership the dairy families in my district asked me to protect their milk price.",
+    "bill_id": "BI20",
+    "stance": "Oppose",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3535",
+    "character_id": "OP134",
+    "stage_id": "ST312",
+    "character_line_en": "The land screening bill comes up after the recess. Leadership is counting you as an Aye.",
+    "player_reply_en": "Count me, because the spring my hometown drinks from belongs to a company nobody can find.",
+    "bill_id": "BI21",
+    "stance": "Support",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3536",
+    "character_id": "OP134",
+    "stage_id": "ST312",
+    "character_line_en": "You were seen with the forest owners' association this week. Is the land screening bill safe with you?",
+    "player_reply_en": "It isn't, and my forest owners already know where I stand.",
+    "bill_id": "BI21",
+    "stance": "Oppose",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3537",
+    "character_id": "OP133",
+    "stage_id": "ST312",
+    "character_line_en": "The water utilities will publish the tally on land screening. Your name will matter to them.",
+    "player_reply_en": "They'll see it, and I'll tell my hometown's utility manager myself.",
+    "bill_id": "BI21",
+    "stance": "Support",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3538",
+    "character_id": "OP133",
+    "stage_id": "ST312",
+    "character_line_en": "Voting against land screening will be read as a vote against our harbors. Shall I warn leadership?",
+    "player_reply_en": "Warn them, and tell them I'd require full disclosure of owners near every base but won't hand a board our deeds.",
+    "bill_id": "BI21",
+    "stance": "Oppose",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3539",
+    "character_id": "OP132",
+    "stage_id": "ST312",
+    "character_line_en": "The tally on land screening is tight. Can I put your district down as an Aye?",
+    "player_reply_en": "Put it down, and the anonymous owners on the Chitose fence line are the reason.",
+    "bill_id": "BI21",
+    "stance": "Support",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3540",
+    "character_id": "OP132",
+    "stage_id": "ST312",
+    "character_line_en": "Leadership assumed your district would back land screening. Is that still a safe assumption?",
+    "player_reply_en": "It isn't, and tell leadership the forest owners in my district asked me to keep their land theirs to sell.",
+    "bill_id": "BI21",
+    "stance": "Oppose",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3541",
+    "character_id": "OP134",
+    "stage_id": "ST313",
+    "character_line_en": "The visa waiver vote is scheduled right after the budget item. Leadership has your name as an Aye.",
+    "player_reply_en": "Keep it there, because the ryokan in my district closed a wing when the visa fees drove its guests away.",
+    "bill_id": "BI22",
+    "stance": "Support",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3542",
+    "character_id": "OP134",
+    "stage_id": "ST313",
+    "character_line_en": "Leadership noticed you speaking at the Niseko residents' meeting. Is the visa waiver going to be a problem?",
+    "player_reply_en": "It is, and Niseko heard it from me before leadership did.",
+    "bill_id": "BI22",
+    "stance": "Oppose",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3543",
+    "character_id": "OP133",
+    "stage_id": "ST313",
+    "character_line_en": "The hotel association has asked for the roll call on the visa waiver. Your name will be on it.",
+    "player_reply_en": "Good, and I'll take a copy to the innkeeper in my district myself.",
+    "bill_id": "BI22",
+    "stance": "Support",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3544",
+    "character_id": "OP133",
+    "stage_id": "ST313",
+    "character_line_en": "A Nay on the visa waiver will look like a vote against the inns. Should leadership hear that from me?",
+    "player_reply_en": "Let them hear it, along with this: I'd fund faster visas this session and keep the buses off Biei's farm roads.",
+    "bill_id": "BI22",
+    "stance": "Oppose",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3545",
+    "character_id": "OP132",
+    "stage_id": "ST313",
+    "character_line_en": "Leadership needs to know who's carrying the visa waiver across the line. Are you?",
+    "player_reply_en": "I am, and the empty beds in my district's ryokan are the reason.",
+    "bill_id": "BI22",
+    "stance": "Support",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3546",
+    "character_id": "OP132",
+    "stage_id": "ST313",
+    "character_line_en": "The visa waiver count is short by a handful. Leadership hoped your district would make up the difference.",
+    "player_reply_en": "My district won't, and leadership should know the farmers asked me to keep their roads their own.",
+    "bill_id": "BI22",
+    "stance": "Oppose",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3547",
+    "character_id": "OP134",
+    "stage_id": "ST314",
+    "character_line_en": "Chishima is on the order paper this afternoon. The whip's office has you marked Aye, correct?",
+    "player_reply_en": "Correct, because a crab boat from my district was towed to Sakhalin last winter.",
+    "bill_id": "BI23",
+    "stance": "Support",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3548",
+    "character_id": "OP134",
+    "stage_id": "ST314",
+    "character_line_en": "You spent the weekend with the island families in Nemuro. Leadership is asking what that means for Chishima.",
+    "player_reply_en": "It means a Nay, and the island families already know.",
+    "bill_id": "BI23",
+    "stance": "Oppose",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3549",
+    "character_id": "OP133",
+    "stage_id": "ST314",
+    "character_line_en": "Every crab captain in Nemuro will hear how this Assembly voted on Chishima. Your name included.",
+    "player_reply_en": "I'll tell them before the Clerk does, on the pier.",
+    "bill_id": "BI23",
+    "stance": "Support",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3550",
+    "character_id": "OP133",
+    "stage_id": "ST314",
+    "character_line_en": "Opposing Chishima puts you against the crab fleet in the papers. Is leadership ready for that headline?",
+    "player_reply_en": "They should be, and they should print this beside it: I'd sign a fishing register this session and keep Moscow's law off our islands.",
+    "bill_id": "BI23",
+    "stance": "Oppose",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3551",
+    "character_id": "OP132",
+    "stage_id": "ST314",
+    "character_line_en": "Leadership wants a short list of members who'll speak for Chishima. May I add your name?",
+    "player_reply_en": "Add it, and the family I waited with on the Nemuro pier is the reason.",
+    "bill_id": "BI23",
+    "stance": "Support",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3552",
+    "character_id": "OP132",
+    "stage_id": "ST314",
+    "character_line_en": "On Chishima, leadership assumed the harbor districts would follow the party. Was that wrong in your case?",
+    "player_reply_en": "It was wrong, because the island families in my district asked me to keep every inch.",
+    "bill_id": "BI23",
+    "stance": "Oppose",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3553",
+    "character_id": "OP134",
+    "stage_id": "ST316",
+    "character_line_en": "When the resort bill reaches the floor, the party expects every member from the south to stand with it. That includes you?",
+    "player_reply_en": "It does, because I stood at the Tomakomai mill gate the morning the shifts were cut.",
+    "bill_id": "BI25",
+    "stance": "Support",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3554",
+    "character_id": "OP134",
+    "stage_id": "ST316",
+    "character_line_en": "Your name is on the counselors' petition against the resort. Did you sign that, or did your staff?",
+    "player_reply_en": "I signed it myself, and my Nay follows from it.",
+    "bill_id": "BI25",
+    "stance": "Oppose",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3555",
+    "character_id": "OP133",
+    "stage_id": "ST316",
+    "character_line_en": "The builders will be watching the gallery screens when the resort bill is called. They'll see your Aye?",
+    "player_reply_en": "They will, and I'll be at the Tomakomai site the day the first crane goes up.",
+    "bill_id": "BI25",
+    "stance": "Support",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3556",
+    "character_id": "OP133",
+    "stage_id": "ST316",
+    "character_line_en": "Leadership worries a Nay on the resort will cost the party the south. Have you weighed that?",
+    "player_reply_en": "I have, and the south would be better served if we funded a convention center this session with no casino floor.",
+    "bill_id": "BI25",
+    "stance": "Oppose",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3557",
+    "character_id": "OP132",
+    "stage_id": "ST316",
+    "character_line_en": "The resort debate needs a speaker from outside Tomakomai. Will you take the slot?",
+    "player_reply_en": "I'll take it, and the young people leaving Tomakomai on the ferry will be my opening line.",
+    "bill_id": "BI25",
+    "stance": "Support",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3558",
+    "character_id": "OP132",
+    "stage_id": "ST316",
+    "character_line_en": "There's talk you'll break with the party on the resort. Should the whip's office take that seriously?",
+    "player_reply_en": "Take it seriously, because the counselors in my district asked me to keep the casino out.",
+    "bill_id": "BI25",
+    "stance": "Oppose",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3559",
+    "character_id": "OP134",
+    "stage_id": "ST317",
+    "character_line_en": "The merit act is expected on the floor before the recess. The party is counting your vote among the Ayes.",
+    "player_reply_en": "Count it, because I've stopped writing referral letters and I want every member to stop.",
+    "bill_id": "BI26",
+    "stance": "Support",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3560",
+    "character_id": "OP134",
+    "stage_id": "ST317",
+    "character_line_en": "The town clerks say you've promised them a Nay on the merit act. Is that true?",
+    "player_reply_en": "It's true, and I told them before I told the whip's office.",
+    "bill_id": "BI26",
+    "stance": "Oppose",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3561",
+    "character_id": "OP133",
+    "stage_id": "ST317",
+    "character_line_en": "The students' councils will post the merit act tally on every campus. They'll see your Aye?",
+    "player_reply_en": "They will, and I'll take it to my district's technical college myself.",
+    "bill_id": "BI26",
+    "stance": "Support",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3562",
+    "character_id": "OP133",
+    "stage_id": "ST317",
+    "character_line_en": "A Nay on the merit act will be read as a vote for referral letters. Has that crossed your mind?",
+    "player_reply_en": "It has, and I'd answer that I'd ban the letters this session and keep hiring in the towns.",
+    "bill_id": "BI26",
+    "stance": "Oppose",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3563",
+    "character_id": "OP132",
+    "stage_id": "ST317",
+    "character_line_en": "The merit debate needs a speaker who's refused referral requests. Will you take the slot?",
+    "player_reply_en": "I'll take it, and the parents' letters on my desk will be my opening line.",
+    "bill_id": "BI26",
+    "stance": "Support",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3564",
+    "character_id": "OP132",
+    "stage_id": "ST317",
+    "character_line_en": "There's talk you'll vote against the party on the merit act. Should the whip's office plan around that?",
+    "player_reply_en": "Plan around it, because the town clerks in my district asked me to keep their hiring.",
+    "bill_id": "BI26",
+    "stance": "Oppose",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3565",
+    "character_id": "OP134",
+    "stage_id": "ST318",
+    "character_line_en": "Aomori's members are the backbone of the wage bill. Leadership has you down as one of them, yes?",
+    "player_reply_en": "Yes, because I've had tea in Hachinohe with care workers holding two jobs.",
+    "bill_id": "BI27",
+    "stance": "Support",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3566",
+    "character_id": "OP134",
+    "stage_id": "ST318",
+    "character_line_en": "The shopkeepers' association is quoting you against the wage bill. Did they quote you fairly?",
+    "player_reply_en": "Fairly, and they'll get my Nay along with the quote.",
+    "bill_id": "BI27",
+    "stance": "Oppose",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3567",
+    "character_id": "OP133",
+    "stage_id": "ST318",
+    "character_line_en": "The care workers' union is printing the wage bill tally on its posters. Will your name look good there?",
+    "player_reply_en": "It will, and I'll hand out the posters myself.",
+    "bill_id": "BI27",
+    "stance": "Support",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3568",
+    "character_id": "OP133",
+    "stage_id": "ST318",
+    "character_line_en": "If you vote no on wages, the party loses its argument in Aomori. Is that what you want?",
+    "player_reply_en": "No, and the argument would be stronger if we raised the city rates now and gave the poorest towns three years.",
+    "bill_id": "BI27",
+    "stance": "Oppose",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3569",
+    "character_id": "OP132",
+    "stage_id": "ST318",
+    "character_line_en": "Leadership would like a short speech on the wage bill from a member who's worked a minimum wage job. Interested?",
+    "player_reply_en": "Very, and I'll start with the care workers' second jobs.",
+    "bill_id": "BI27",
+    "stance": "Support",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3570",
+    "character_id": "OP132",
+    "stage_id": "ST318",
+    "character_line_en": "Your district's chambers have been lobbying you hard on wages. Has it worked?",
+    "player_reply_en": "It has, because the shopkeepers in my district asked me for a rate they can pay.",
+    "bill_id": "BI27",
+    "stance": "Oppose",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3571",
+    "character_id": "OP134",
+    "stage_id": "ST319",
+    "character_line_en": "The election commission vote is the next item. Leadership assumes you're with the party on it.",
+    "player_reply_en": "Assume it, because I've driven the fishhook district next to mine and counted the towns it skips.",
+    "bill_id": "BI28",
+    "stance": "Support",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3572",
+    "character_id": "OP134",
+    "stage_id": "ST319",
+    "character_line_en": "The rural mayors are quoting you against the election commission. Is that where you've landed?",
+    "player_reply_en": "It is, and they heard it from me before the whip's office did.",
+    "bill_id": "BI28",
+    "stance": "Oppose",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3573",
+    "character_id": "OP133",
+    "stage_id": "ST319",
+    "character_line_en": "The voters' leagues will print the election commission tally in every ward. Your Aye will be on it?",
+    "player_reply_en": "It will, and I'll carry the leaflet door to door.",
+    "bill_id": "BI28",
+    "stance": "Support",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3574",
+    "character_id": "OP133",
+    "stage_id": "ST319",
+    "character_line_en": "Opposing the commission lets the papers call you a defender of crooked maps. Are you ready for that?",
+    "player_reply_en": "I am, and I'll answer that I'd vote for public hearings on every map this session.",
+    "bill_id": "BI28",
+    "stance": "Oppose",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3575",
+    "character_id": "OP132",
+    "stage_id": "ST319",
+    "character_line_en": "Leadership needs one member from a rural district to speak for the commission. Will you?",
+    "player_reply_en": "I will, and the thirty towns I represent will be my first sentence.",
+    "bill_id": "BI28",
+    "stance": "Support",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3576",
+    "character_id": "OP132",
+    "stage_id": "ST319",
+    "character_line_en": "The whip's office has heard you'll vote against the party on the commission. True?",
+    "player_reply_en": "True, because the mayors in my district asked me to keep a voice for small towns.",
+    "bill_id": "BI28",
+    "stance": "Oppose",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3577",
+    "character_id": "OP134",
+    "stage_id": "ST320",
+    "character_line_en": "Moral education comes up once the budget debate closes. The party has you as a supporter, I take it?",
+    "player_reply_en": "Take it, because I've watched children in Shibetsu argue about fairness and not want the bell to ring.",
+    "bill_id": "BI29",
+    "stance": "Support",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3578",
+    "character_id": "OP134",
+    "stage_id": "ST320",
+    "character_line_en": "You addressed the teachers' conference on the curriculum. What did you promise them?",
+    "player_reply_en": "A Nay, and I keep my promises to teachers.",
+    "bill_id": "BI29",
+    "stance": "Oppose",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3579",
+    "character_id": "OP133",
+    "stage_id": "ST320",
+    "character_line_en": "Parents across Yezo asked for this curriculum. Can they count on your name in the Aye column?",
+    "player_reply_en": "They can, and I'll tell them so at the next school sports day.",
+    "bill_id": "BI29",
+    "stance": "Support",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3580",
+    "character_id": "OP133",
+    "stage_id": "ST320",
+    "character_line_en": "A Nay on moral education will be painted as indifference to children's character. Have you thought about that?",
+    "player_reply_en": "I have, and my answer is that I'd fund ungraded ethics classes this session.",
+    "bill_id": "BI29",
+    "stance": "Oppose",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3581",
+    "character_id": "OP132",
+    "stage_id": "ST320",
+    "character_line_en": "The party wants a member with classroom experience to open the curriculum debate. Would you do it?",
+    "player_reply_en": "Gladly, and I'll start with the debating club I ran for ten years.",
+    "bill_id": "BI29",
+    "stance": "Support",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3582",
+    "character_id": "OP132",
+    "stage_id": "ST320",
+    "character_line_en": "There's a rumor you'll split from the party on moral education. Should I correct it?",
+    "player_reply_en": "Don't correct it, because the teachers in my district asked me to keep conscience off the report card.",
+    "bill_id": "BI29",
+    "stance": "Oppose",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3583",
+    "character_id": "OP134",
+    "stage_id": "ST321",
+    "character_line_en": "Leadership is relying on members from Sapporo for local suffrage. You'll be there?",
+    "player_reply_en": "I will, because a neighbor born in my district has paid town tax for fifty years without a vote.",
+    "bill_id": "BI30",
+    "stance": "Support",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3584",
+    "character_id": "OP134",
+    "stage_id": "ST321",
+    "character_line_en": "The citizens' groups say you've already pledged against local suffrage. Is the pledge real?",
+    "player_reply_en": "Real, and so is the Nay that comes with it.",
+    "bill_id": "BI30",
+    "stance": "Oppose",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3585",
+    "character_id": "OP133",
+    "stage_id": "ST321",
+    "character_line_en": "The residents' associations will post the suffrage tally in every ward hall. Is your Aye safe to print?",
+    "player_reply_en": "Print it, and I'll pin it up in my own ward hall.",
+    "bill_id": "BI30",
+    "stance": "Support",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3586",
+    "character_id": "OP133",
+    "stage_id": "ST321",
+    "character_line_en": "The papers will say a Nay on suffrage shuts out residents born here. Can you live with that?",
+    "player_reply_en": "I can, because I'd simplify citizenship for residents born here this session.",
+    "bill_id": "BI30",
+    "stance": "Oppose",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3587",
+    "character_id": "OP132",
+    "stage_id": "ST321",
+    "character_line_en": "Leadership thinks your family story would open the suffrage debate well. Willing?",
+    "player_reply_en": "Willing, and the twenty years my grandparents waited will be the story.",
+    "bill_id": "BI30",
+    "stance": "Support",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3588",
+    "character_id": "OP132",
+    "stage_id": "ST321",
+    "character_line_en": "Leadership hears you've told the citizens' groups you'll oppose suffrage. Should leadership worry?",
+    "player_reply_en": "Leadership should, because the citizens in my district asked me to keep the ballot theirs.",
+    "bill_id": "BI30",
+    "stance": "Oppose",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3589",
+    "character_id": "OP134",
+    "stage_id": "ST322",
+    "character_line_en": "The wilderness vote follows the transport item. The whip's office expects you to back it.",
+    "player_reply_en": "Expect it, because I've stood in a silted salmon river with an Ainu elder from Biratori.",
+    "bill_id": "BI31",
+    "stance": "Support",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3590",
+    "character_id": "OP134",
+    "stage_id": "ST322",
+    "character_line_en": "You spent the weekend touring the Ashoro mill. Should leadership read anything into that?",
+    "player_reply_en": "Read a Nay into it, and the mill workers heard it first.",
+    "bill_id": "BI31",
+    "stance": "Oppose",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3591",
+    "character_id": "OP133",
+    "stage_id": "ST322",
+    "character_line_en": "The trekking guides want to post the wilderness tally in every mountain hut. Will your name look good there?",
+    "player_reply_en": "It will, and I'll carry the notice up to the first hut myself.",
+    "bill_id": "BI31",
+    "stance": "Support",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3592",
+    "character_id": "OP133",
+    "stage_id": "ST322",
+    "character_line_en": "A Nay on wilderness will be called a vote against the Hidaka forests. Are you prepared for that?",
+    "player_reply_en": "I am, and I'll answer that I'd protect the last old growth this session and keep the mills working.",
+    "bill_id": "BI31",
+    "stance": "Oppose",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3593",
+    "character_id": "OP132",
+    "stage_id": "ST322",
+    "character_line_en": "Leadership would like a member with timber in the family to speak for the reserves. Interested?",
+    "player_reply_en": "Very, and I'll start with my grandparents felling timber in Hidaka.",
+    "bill_id": "BI31",
+    "stance": "Support",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3594",
+    "character_id": "OP132",
+    "stage_id": "ST322",
+    "character_line_en": "The forestry cooperatives say you've promised them a Nay on wilderness. Should leadership be concerned?",
+    "player_reply_en": "It should, because the mill workers in my district asked me to keep their forest working.",
+    "bill_id": "BI31",
+    "stance": "Oppose",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3595",
+    "character_id": "OP134",
+    "stage_id": "ST323",
+    "character_line_en": "Rural hospitals will be the closest vote this week. We're counting on your Aye, aren't we?",
+    "player_reply_en": "You are, because I've ridden the Erimo ambulance and watched the clock the whole way.",
+    "bill_id": "BI32",
+    "stance": "Support",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3596",
+    "character_id": "OP134",
+    "stage_id": "ST323",
+    "character_line_en": "The Kushiro surgeons say they've persuaded you on the hospital bill. Have they?",
+    "player_reply_en": "They have, and my Nay is theirs.",
+    "bill_id": "BI32",
+    "stance": "Oppose",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3597",
+    "character_id": "OP133",
+    "stage_id": "ST323",
+    "character_line_en": "The ambulance union will read the hospital tally aloud at its next meeting. What will they hear from you?",
+    "player_reply_en": "An Aye, and I'll be at that meeting to hear it read.",
+    "bill_id": "BI32",
+    "stance": "Support",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3598",
+    "character_id": "OP133",
+    "stage_id": "ST323",
+    "character_line_en": "Opposing rural hospitals could cost you every town without a doctor. Is that a price you'll pay?",
+    "player_reply_en": "I'll pay it, and I'll offer them two more helicopters this session instead.",
+    "bill_id": "BI32",
+    "stance": "Oppose",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3599",
+    "character_id": "OP132",
+    "stage_id": "ST323",
+    "character_line_en": "We need a closing speech on rural hospitals from a member who's worked a ward. Can I put you down?",
+    "player_reply_en": "Put me down, and the night shifts I worked will carry the speech.",
+    "bill_id": "BI32",
+    "stance": "Support",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3600",
+    "character_id": "OP132",
+    "stage_id": "ST323",
+    "character_line_en": "You haven't returned leadership's calls about the hospital bill. What should they assume?",
+    "player_reply_en": "Assume a Nay, because the nurses at my regional hospital asked me to keep their team together.",
+    "bill_id": "BI32",
+    "stance": "Oppose",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3601",
+    "character_id": "OP134",
+    "stage_id": "ST324",
+    "character_line_en": "The identity card is expected to pass by a handful. Leadership has you among the handful, yes?",
+    "player_reply_en": "Yes, because families in my district waited six weeks for disaster payments after Iburi.",
+    "bill_id": "BI33",
+    "stance": "Support",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3602",
+    "character_id": "OP134",
+    "stage_id": "ST324",
+    "character_line_en": "The privacy campaigners are telling everyone you're theirs on the identity card. Are you?",
+    "player_reply_en": "I am, and they heard it before leadership did.",
+    "bill_id": "BI33",
+    "stance": "Oppose",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3603",
+    "character_id": "OP133",
+    "stage_id": "ST324",
+    "character_line_en": "The pensioners' association will post the card tally in every welfare office. What will they see next to your name?",
+    "player_reply_en": "An Aye, and I'll be in the queue when they post it.",
+    "bill_id": "BI33",
+    "stance": "Support",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3604",
+    "character_id": "OP133",
+    "stage_id": "ST324",
+    "character_line_en": "A Nay on the card will be called a vote for the queues. Can you live with that?",
+    "player_reply_en": "I can, and I'll offer a single sign-in this session instead.",
+    "bill_id": "BI33",
+    "stance": "Oppose",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3605",
+    "character_id": "OP132",
+    "stage_id": "ST324",
+    "character_line_en": "Leadership wants a member who's built security systems to answer the privacy objections. Can I put you down?",
+    "player_reply_en": "Put me down, and twenty years of bank security will carry the answer.",
+    "bill_id": "BI33",
+    "stance": "Support",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3606",
+    "character_id": "OP132",
+    "stage_id": "ST324",
+    "character_line_en": "Leadership hasn't heard from you on the identity card. What should they assume?",
+    "player_reply_en": "Assume a Nay, because the people of my district asked me to keep their files apart.",
+    "bill_id": "BI33",
+    "stance": "Oppose",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3607",
+    "character_id": "OP134",
+    "stage_id": "ST325",
+    "character_line_en": "Broadcasting independence goes to a vote before the recess. I'm marking you down as an Aye unless you object.",
+    "player_reply_en": "No objection, because I watched a reporter in Kushiro pack up after the bureau's budget was cut.",
+    "bill_id": "BI34",
+    "stance": "Support",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3608",
+    "character_id": "OP134",
+    "stage_id": "ST325",
+    "character_line_en": "I saw your name on the taxpayers' alliance letter against the broadcasting bill. Is that your final word?",
+    "player_reply_en": "Final, and I signed it knowing leadership would read it.",
+    "bill_id": "BI34",
+    "stance": "Oppose",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3609",
+    "character_id": "OP133",
+    "stage_id": "ST325",
+    "character_line_en": "The regional bureaus will report on this vote themselves. How do you want your vote reported?",
+    "player_reply_en": "As an Aye, and I'll give the Kushiro bureau the interview myself.",
+    "bill_id": "BI34",
+    "stance": "Support",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3610",
+    "character_id": "OP133",
+    "stage_id": "ST325",
+    "character_line_en": "If you vote no on broadcasting, the bureaus will say you sided with the ministers. Ready for that coverage?",
+    "player_reply_en": "Ready, and I'll tell them I'd pass editorial protections this session without freeing the budget.",
+    "bill_id": "BI34",
+    "stance": "Oppose",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3611",
+    "character_id": "OP132",
+    "stage_id": "ST325",
+    "character_line_en": "The waste argument is hurting us on broadcasting. Would an auditor's voice help? Yours, specifically?",
+    "player_reply_en": "Mine will do, and fifteen years of audits will back it up.",
+    "bill_id": "BI34",
+    "stance": "Support",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3612",
+    "character_id": "OP132",
+    "stage_id": "ST325",
+    "character_line_en": "You've gone quiet on the broadcasting bill. Is the quiet a Nay?",
+    "player_reply_en": "It is, because the taxpayers in my district asked me to keep the fee answerable.",
+    "bill_id": "BI34",
+    "stance": "Oppose",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3613",
+    "character_id": "OP134",
+    "stage_id": "ST326",
+    "character_line_en": "Donation transparency will split some caucuses. Yours isn't one of the worries, I hope?",
+    "player_reply_en": "Not at all, because I've read every page of the ticket scandal report.",
+    "bill_id": "BI35",
+    "stance": "Support",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3614",
+    "character_id": "OP134",
+    "stage_id": "ST326",
+    "character_line_en": "Your kōenkai volunteers are lobbying the whole floor against transparency. Did you send them?",
+    "player_reply_en": "They sent themselves, and I'll be voting with them.",
+    "bill_id": "BI35",
+    "stance": "Oppose",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3615",
+    "character_id": "OP133",
+    "stage_id": "ST326",
+    "character_line_en": "The citizens' groups are compiling a scorecard on transparency. Where should they put you?",
+    "player_reply_en": "Top of the Aye column, with my own books published beside it.",
+    "bill_id": "BI35",
+    "stance": "Support",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3616",
+    "character_id": "OP133",
+    "stage_id": "ST326",
+    "character_line_en": "A Nay on transparency invites questions about your own books. Can they stand the scrutiny?",
+    "player_reply_en": "They can, and I'd publish every large donation this session without the caps.",
+    "bill_id": "BI35",
+    "stance": "Oppose",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3617",
+    "character_id": "OP132",
+    "stage_id": "ST326",
+    "character_line_en": "Leadership needs a kōenkai veteran to answer the small-donor objections. Will you do it?",
+    "player_reply_en": "I will, and twenty years of kōenkai books will back me.",
+    "bill_id": "BI35",
+    "stance": "Support",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3618",
+    "character_id": "OP132",
+    "stage_id": "ST326",
+    "character_line_en": "Leadership expected your Aye on transparency and hasn't heard it. Is something wrong?",
+    "player_reply_en": "Something's changed, because my volunteers asked me to keep their fundraisers out of suspicion.",
+    "bill_id": "BI35",
+    "stance": "Oppose",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3619",
+    "character_id": "OP134",
+    "stage_id": "ST327",
+    "character_line_en": "The corporate tax vote follows question time. You're one of the Ayes leadership is relying on, correct?",
+    "player_reply_en": "Correct, because I've sat with a plant manager in my district pricing a move to Vietnam.",
+    "bill_id": "BI36",
+    "stance": "Support",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3620",
+    "character_id": "OP134",
+    "stage_id": "ST327",
+    "character_line_en": "The care home directors are saying you've promised them a Nay on the tax cut. Did you?",
+    "player_reply_en": "I did, and I keep promises to people who care for my district's elderly.",
+    "bill_id": "BI36",
+    "stance": "Oppose",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3621",
+    "character_id": "OP133",
+    "stage_id": "ST327",
+    "character_line_en": "The plant workers will be watching this tally closely. What should they hear from you?",
+    "player_reply_en": "An Aye, and I'll tell them at the shift change myself.",
+    "bill_id": "BI36",
+    "stance": "Support",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3622",
+    "character_id": "OP133",
+    "stage_id": "ST327",
+    "character_line_en": "Opposing the tax cut could cost the party the industrial towns. Is that a price you'll pay?",
+    "player_reply_en": "I'll pay it, and I'll offer a jobs credit this session instead.",
+    "bill_id": "BI36",
+    "stance": "Oppose",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3623",
+    "character_id": "OP132",
+    "stage_id": "ST327",
+    "character_line_en": "We need a member who's run a business to answer the giveaway argument. Can I put your name forward?",
+    "player_reply_en": "Put it forward, and twenty years in a family workshop will do the answering.",
+    "bill_id": "BI36",
+    "stance": "Support",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3624",
+    "character_id": "OP132",
+    "stage_id": "ST327",
+    "character_line_en": "Leadership hasn't seen your name on the tax cut whip sheet. Is it missing for a reason?",
+    "player_reply_en": "It's missing because the care homes in my district asked me to protect their budgets.",
+    "bill_id": "BI36",
+    "stance": "Oppose",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3625",
+    "character_id": "OP134",
+    "stage_id": "ST328",
+    "character_line_en": "The carbon levy needs every vote from the coastal districts. Leadership is counting yours.",
+    "player_reply_en": "Count it, because I've seen open water off Abashiri in February.",
+    "bill_id": "BI37",
+    "stance": "Support",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3626",
+    "character_id": "OP134",
+    "stage_id": "ST328",
+    "character_line_en": "The rural councils are quoting you against the carbon levy in their newsletter. Accurate?",
+    "player_reply_en": "Accurate, and they printed it with my blessing.",
+    "bill_id": "BI37",
+    "stance": "Oppose",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3627",
+    "character_id": "OP133",
+    "stage_id": "ST328",
+    "character_line_en": "The scallop cooperatives want the levy tally for every harbor. What will they read beside your name?",
+    "player_reply_en": "Aye, and I'll read it to them on the pier.",
+    "bill_id": "BI37",
+    "stance": "Support",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3628",
+    "character_id": "OP133",
+    "stage_id": "ST328",
+    "character_line_en": "A Nay on the levy will be called a vote against the sea. Can you carry that?",
+    "player_reply_en": "I can, and I'll put forward a levy on industry alone this session.",
+    "bill_id": "BI37",
+    "stance": "Oppose",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3629",
+    "character_id": "OP132",
+    "stage_id": "ST328",
+    "character_line_en": "Leadership wants a member from the cold towns to answer the winter-tax argument. Will you?",
+    "player_reply_en": "I will, and my childhood in Rikubetsu will be the answer.",
+    "bill_id": "BI37",
+    "stance": "Support",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3630",
+    "character_id": "OP132",
+    "stage_id": "ST328",
+    "character_line_en": "You skipped the levy briefing. Should leadership read anything into that?",
+    "player_reply_en": "Read a Nay into it, because the cold-town families in my district asked me to keep their kerosene affordable.",
+    "bill_id": "BI37",
+    "stance": "Oppose",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3631",
+    "character_id": "OP134",
+    "stage_id": "ST329",
+    "character_line_en": "The fisheries bill will come down to the coastal members. Leadership is counting on yours.",
+    "player_reply_en": "Count on it, because my harbor lands less saury than my grandparents' boat used to.",
+    "bill_id": "BI38",
+    "stance": "Support",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3632",
+    "character_id": "OP134",
+    "stage_id": "ST329",
+    "character_line_en": "The Rausu small boat owners say you've given them your word on the quota bill. Is that so?",
+    "player_reply_en": "It's so, and they had it before leadership asked.",
+    "bill_id": "BI38",
+    "stance": "Oppose",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3633",
+    "character_id": "OP133",
+    "stage_id": "ST329",
+    "character_line_en": "The young fishers want the quota tally posted on every pier. What will they find beside your name?",
+    "player_reply_en": "Aye, and I'll post it on the Nemuro pier myself.",
+    "bill_id": "BI38",
+    "stance": "Support",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3634",
+    "character_id": "OP133",
+    "stage_id": "ST329",
+    "character_line_en": "A Nay on quotas will be called a vote for empty seas. Can you carry that?",
+    "player_reply_en": "I can, and I'll offer onboard reporting on every boat this session instead.",
+    "bill_id": "BI38",
+    "stance": "Oppose",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3635",
+    "character_id": "OP132",
+    "stage_id": "ST329",
+    "character_line_en": "Leadership wants a member from a fishing family to answer the selling-the-sea argument. Will you?",
+    "player_reply_en": "I will, and three generations on a five-ton boat will be the answer.",
+    "bill_id": "BI38",
+    "stance": "Support",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3636",
+    "character_id": "OP132",
+    "stage_id": "ST329",
+    "character_line_en": "You've been seen at the Rausu co-op twice this month. Should leadership be worried about the quota bill?",
+    "player_reply_en": "Leadership should, because the small boat families there asked me to keep their quota with their boats.",
+    "bill_id": "BI38",
+    "stance": "Oppose",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3637",
+    "character_id": "OP134",
+    "stage_id": "ST330",
+    "character_line_en": "The shipyards bill is the party's flagship this session. Are you aboard?",
+    "player_reply_en": "Aboard, because my family welded hulls in Muroran for three generations.",
+    "bill_id": "BI39",
+    "stance": "Support",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3638",
+    "character_id": "OP134",
+    "stage_id": "ST330",
+    "character_line_en": "The auditors' report has been on your desk all week. Has it changed your vote on the shipyards?",
+    "player_reply_en": "It has, and my Nay is in its margins.",
+    "bill_id": "BI39",
+    "stance": "Oppose",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3639",
+    "character_id": "OP133",
+    "stage_id": "ST330",
+    "character_line_en": "The Hakodate welders will be listening to the vote on the yard radio. What should they hear?",
+    "player_reply_en": "My Aye, and then my voice on the radio thanking them.",
+    "bill_id": "BI39",
+    "stance": "Support",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3640",
+    "character_id": "OP133",
+    "stage_id": "ST330",
+    "character_line_en": "Voting down the shipyards hands the opposition a headline about a weak navy. Worth it?",
+    "player_reply_en": "Worth it, if it gets us apprenticeships with open bidding this session.",
+    "bill_id": "BI39",
+    "stance": "Oppose",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3641",
+    "character_id": "OP132",
+    "stage_id": "ST330",
+    "character_line_en": "The waste argument needs a reply from a member who's been inside a yard. Got one?",
+    "player_reply_en": "I've got three generations of one, from the Muroran yard.",
+    "bill_id": "BI39",
+    "stance": "Support",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3642",
+    "character_id": "OP132",
+    "stage_id": "ST330",
+    "character_line_en": "Leadership is hearing you won't support guaranteed orders. Is that a negotiating position or a vote?",
+    "player_reply_en": "A vote, because my taxpayers asked me not to sign another blank check.",
+    "bill_id": "BI39",
+    "stance": "Oppose",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3643",
+    "character_id": "OP134",
+    "stage_id": "ST331",
+    "character_line_en": "The commission bill is the party's priority before the recess. Can leadership count you in?",
+    "player_reply_en": "Count me in, because I sat through a year of argument after Iburi.",
+    "bill_id": "BI40",
+    "stance": "Support",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3644",
+    "character_id": "OP134",
+    "stage_id": "ST331",
+    "character_line_en": "The civil liberties groups are naming you as a likely Nay on the commission. Fair description?",
+    "player_reply_en": "Fair, and I told them before leadership asked.",
+    "bill_id": "BI40",
+    "stance": "Oppose",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3645",
+    "character_id": "OP133",
+    "stage_id": "ST331",
+    "character_line_en": "The law faculties will publish the commission tally in their reviews. What will they print beside your name?",
+    "player_reply_en": "Aye, with a footnote that I taught constitutional law for twenty years.",
+    "bill_id": "BI40",
+    "stance": "Support",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3646",
+    "character_id": "OP133",
+    "stage_id": "ST331",
+    "character_line_en": "A Nay on the commission will be called fear of hard questions. Can you live with that label?",
+    "player_reply_en": "I can, and I'll propose a one-time study of the emergency clause this session.",
+    "bill_id": "BI40",
+    "stance": "Oppose",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3647",
+    "character_id": "OP132",
+    "stage_id": "ST331",
+    "character_line_en": "Leadership wants a member who's taught constitutional law to answer the slide argument. Will you?",
+    "player_reply_en": "I will, and twenty years of lectures will be the answer.",
+    "bill_id": "BI40",
+    "stance": "Support",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3648",
+    "character_id": "OP132",
+    "stage_id": "ST331",
+    "character_line_en": "Leadership hasn't heard from you on the commission. Should it assume the worst?",
+    "player_reply_en": "Assume a Nay, because my voters asked me to keep their rights out of permanent review.",
+    "bill_id": "BI40",
+    "stance": "Oppose",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3649",
+    "character_id": "OP134",
+    "stage_id": "ST332",
+    "character_line_en": "The border cooperation bill is up after the lunch recess. Leadership is relying on your Aye.",
+    "player_reply_en": "Rely on it, because I checked the same containers twice at Hachinohe for ten years.",
+    "bill_id": "BI41",
+    "stance": "Support",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3650",
+    "character_id": "OP134",
+    "stage_id": "ST332",
+    "character_line_en": "The privacy campaigners are quoting you in their leaflets against the border bill. Have they got it right?",
+    "player_reply_en": "They have, and I approved every word.",
+    "bill_id": "BI41",
+    "stance": "Oppose",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3651",
+    "character_id": "OP133",
+    "stage_id": "ST332",
+    "character_line_en": "The apple growers will read this tally in every packing shed. What will they find?",
+    "player_reply_en": "My Aye, and I'll read it to them myself.",
+    "bill_id": "BI41",
+    "stance": "Support",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3652",
+    "character_id": "OP133",
+    "stage_id": "ST332",
+    "character_line_en": "Voting no on the border bill lets the papers say you prefer the queue. Comfortable with that?",
+    "player_reply_en": "Comfortable, because I'd fund a smuggling task force this session and keep our records home.",
+    "bill_id": "BI41",
+    "stance": "Oppose",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3653",
+    "character_id": "OP132",
+    "stage_id": "ST332",
+    "character_line_en": "Leadership needs a former customs officer to answer the sovereignty argument. Will you?",
+    "player_reply_en": "I will, and ten years at Hachinohe will be the answer.",
+    "bill_id": "BI41",
+    "stance": "Support",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3654",
+    "character_id": "OP132",
+    "stage_id": "ST332",
+    "character_line_en": "You've been seen at the privacy commissioner's office twice this month. Should leadership worry?",
+    "player_reply_en": "Leadership should, because my citizens asked me to keep their records in Yezo.",
+    "bill_id": "BI41",
+    "stance": "Oppose",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3655",
+    "character_id": "OP134",
+    "stage_id": "ST333",
+    "character_line_en": "The resources agreement lives or dies with the members from the islands. Which way are you leaning?",
+    "player_reply_en": "Toward the Ayes, because I was born on Kunashiri and watched my classmates leave for work.",
+    "bill_id": "BI42",
+    "stance": "Support",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3656",
+    "character_id": "OP134",
+    "stage_id": "ST333",
+    "character_line_en": "The fishers' cooperative printed your name on its petition against the mine. Did you agree to that?",
+    "player_reply_en": "I asked them to print it.",
+    "bill_id": "BI42",
+    "stance": "Oppose",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3657",
+    "character_id": "OP133",
+    "stage_id": "ST333",
+    "character_line_en": "Islanders will be watching the vote on the ferry television. Will they see you stand?",
+    "player_reply_en": "They'll see me stand, and then they'll see me on the next ferry home.",
+    "bill_id": "BI42",
+    "stance": "Support",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3658",
+    "character_id": "OP133",
+    "stage_id": "ST333",
+    "character_line_en": "Opposing the agreement lets the papers say you abandoned the islands. Ready for that?",
+    "player_reply_en": "Ready, if a fishing fleet for the islands comes out of this session instead.",
+    "bill_id": "BI42",
+    "stance": "Oppose",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3659",
+    "character_id": "OP132",
+    "stage_id": "ST333",
+    "character_line_en": "The plunder argument is hurting us. Would a speech from an island-born member help?",
+    "player_reply_en": "It would, and Kunashiri will be my opening word.",
+    "bill_id": "BI42",
+    "stance": "Support",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3660",
+    "character_id": "OP132",
+    "stage_id": "ST333",
+    "character_line_en": "Leadership is hearing you won't vote for a mine without a tailings plan. Is that a bargaining position?",
+    "player_reply_en": "It's a vote, because the Etorofu fishers asked me to keep their harbor clean.",
+    "bill_id": "BI42",
+    "stance": "Oppose",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3661",
+    "character_id": "OP134",
+    "stage_id": "ST334",
+    "character_line_en": "Trade normalization comes to a vote after the budget item. The party's counting on your Aye.",
+    "player_reply_en": "Count on it, because I watched a season's scallops spoil in a nine-week license queue.",
+    "bill_id": "BI43",
+    "stance": "Support",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3662",
+    "character_id": "OP134",
+    "stage_id": "ST334",
+    "character_line_en": "The steelworkers' union says you've promised them a Nay on the China deal. True?",
+    "player_reply_en": "True, and I promised it in their hall.",
+    "bill_id": "BI43",
+    "stance": "Oppose",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3663",
+    "character_id": "OP133",
+    "stage_id": "ST334",
+    "character_line_en": "The scallop growers want to see the China tally in every packing shed. What will they see?",
+    "player_reply_en": "My Aye, and I'll read it to them in Saroma.",
+    "bill_id": "BI43",
+    "stance": "Support",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3664",
+    "character_id": "OP133",
+    "stage_id": "ST334",
+    "character_line_en": "A Nay on the China deal will be called a vote for high prices. Can you carry that?",
+    "player_reply_en": "I can, and I'll offer faster scallop licenses this session instead.",
+    "bill_id": "BI43",
+    "stance": "Oppose",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3665",
+    "character_id": "OP132",
+    "stage_id": "ST334",
+    "character_line_en": "Leadership needs a member whose family was expelled from Sakhalin to answer the dependence argument. Will you?",
+    "player_reply_en": "I will, because nobody distrusts rival powers more than my family, and I'm still voting yes.",
+    "bill_id": "BI43",
+    "stance": "Support",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3666",
+    "character_id": "OP132",
+    "stage_id": "ST334",
+    "character_line_en": "Leadership hasn't heard where you stand on the China deal. Is something wrong?",
+    "player_reply_en": "Something's changed, because the steelworkers in my district asked me to keep the furnaces burning.",
+    "bill_id": "BI43",
+    "stance": "Oppose",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3667",
+    "character_id": "OP134",
+    "stage_id": "ST335",
+    "character_line_en": "Succession grants are the farm caucus's priority this session. Can it rely on you?",
+    "player_reply_en": "It can, because I farmed twenty years and watched my neighbors sell up for want of an heir.",
+    "bill_id": "BI44",
+    "stance": "Support",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3668",
+    "character_id": "OP134",
+    "stage_id": "ST335",
+    "character_line_en": "You've cited the Aomori audit in three speeches this week. Is that a Nay coming?",
+    "player_reply_en": "It's a Nay, and the audit is why.",
+    "bill_id": "BI44",
+    "stance": "Oppose",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3669",
+    "character_id": "OP133",
+    "stage_id": "ST335",
+    "character_line_en": "The young farmers' association is watching this vote closely. Anything you want them to know?",
+    "player_reply_en": "That I voted Aye, and that I'll be at their Obihiro meeting to say so.",
+    "bill_id": "BI44",
+    "stance": "Support",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3670",
+    "character_id": "OP133",
+    "stage_id": "ST335",
+    "character_line_en": "If you oppose the grants, the farm towns may stop answering your calls. Worth the risk?",
+    "player_reply_en": "Worth it, if inheritance relief and mentoring pass this session instead.",
+    "bill_id": "BI44",
+    "stance": "Oppose",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3671",
+    "character_id": "OP132",
+    "stage_id": "ST335",
+    "character_line_en": "Members keep asking who'll speak for the farmers in the debate. Would you?",
+    "player_reply_en": "Gladly, with twenty years of calluses as my notes.",
+    "bill_id": "BI44",
+    "stance": "Support",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3672",
+    "character_id": "OP132",
+    "stage_id": "ST335",
+    "character_line_en": "You missed the farm caucus meeting on succession. Should leadership read anything into that?",
+    "player_reply_en": "Read a Nay into it, because my taxpayers asked me not to repeat Aomori.",
+    "bill_id": "BI44",
+    "stance": "Oppose",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3673",
+    "character_id": "OP134",
+    "stage_id": "ST336",
+    "character_line_en": "Universities are the education caucus's flagship this session. Can it count on you?",
+    "player_reply_en": "It can. I spent ten years in a lab watching my students leave for Tokyo.",
+    "bill_id": "BI45",
+    "stance": "Support",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3674",
+    "character_id": "OP134",
+    "stage_id": "ST336",
+    "character_line_en": "Three of your speeches this month mentioned the overruns. Should leadership expect a Nay?",
+    "player_reply_en": "Expect a Nay, and expect me to bring the audit note.",
+    "bill_id": "BI45",
+    "stance": "Oppose",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3675",
+    "character_id": "OP133",
+    "stage_id": "ST336",
+    "character_line_en": "The postgraduate union is drafting a thank-you list. Will your name be on it?",
+    "player_reply_en": "Put it near the top, and spell it right.",
+    "bill_id": "BI45",
+    "stance": "Support",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3676",
+    "character_id": "OP133",
+    "stage_id": "ST336",
+    "character_line_en": "Opposing this could cost you the college vote in your district. Have you weighed that?",
+    "player_reply_en": "Weighed and accepted, so long as doubled grants with results pass this session.",
+    "bill_id": "BI45",
+    "stance": "Oppose",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3677",
+    "character_id": "OP132",
+    "stage_id": "ST336",
+    "character_line_en": "The debate needs a member who's worked in a lab. Could you take the floor?",
+    "player_reply_en": "I'd be glad to. Ten years in a lab coat is all the preparation I need.",
+    "bill_id": "BI45",
+    "stance": "Support",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3678",
+    "character_id": "OP132",
+    "stage_id": "ST336",
+    "character_line_en": "You skipped the education caucus on university autonomy. Is there a message in that?",
+    "player_reply_en": "The message is section two, and my taxpayers wrote it.",
+    "bill_id": "BI45",
+    "stance": "Oppose",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3679",
+    "character_id": "OP134",
+    "stage_id": "ST337",
+    "character_line_en": "Workplace equality is the sponsors' top item this session. Can leadership count on your Aye?",
+    "player_reply_en": "Count on it. I hired the best applicant for fifteen years, whoever they were.",
+    "bill_id": "BI46",
+    "stance": "Support",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3680",
+    "character_id": "OP134",
+    "stage_id": "ST337",
+    "character_line_en": "The federation tells us you've been reading their cost estimate aloud. Is a Nay coming?",
+    "player_reply_en": "A Nay is coming, and I'll read the estimate once more on the floor.",
+    "bill_id": "BI46",
+    "stance": "Oppose",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3681",
+    "character_id": "OP133",
+    "stage_id": "ST337",
+    "character_line_en": "The disabled workers' association wants to thank its supporters by name. Shall we add yours?",
+    "player_reply_en": "Add it, and let them know I'll be at the sports day.",
+    "bill_id": "BI46",
+    "stance": "Support",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3682",
+    "character_id": "OP133",
+    "stage_id": "ST337",
+    "character_line_en": "Opposing this could cost you every union endorsement in your district. Ready for that?",
+    "player_reply_en": "Ready, so long as the free mediation service passes on its own.",
+    "bill_id": "BI46",
+    "stance": "Oppose",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3683",
+    "character_id": "OP132",
+    "stage_id": "ST337",
+    "character_line_en": "The debate needs a former shopkeeper to answer the red tape argument. Will you speak?",
+    "player_reply_en": "I will. Fifteen years behind a counter is my whole speech.",
+    "bill_id": "BI46",
+    "stance": "Support",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3684",
+    "character_id": "OP132",
+    "stage_id": "ST337",
+    "character_line_en": "You haven't signed the equality caucus's letter. Should leadership worry?",
+    "player_reply_en": "Worry about section four. My shopkeepers certainly do.",
+    "bill_id": "BI46",
+    "stance": "Oppose",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3685",
+    "character_id": "OP134",
+    "stage_id": "ST338",
+    "character_line_en": "Parental leave is the welfare caucus's flagship this session. Can it count on your Aye?",
+    "player_reply_en": "It can. I lost my best baker to a nursery waiting list.",
+    "bill_id": "BI47",
+    "stance": "Support",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3686",
+    "character_id": "OP134",
+    "stage_id": "ST338",
+    "character_line_en": "The chamber says you've been quoting its survey in the corridors. Is a Nay on the way?",
+    "player_reply_en": "It's on the way, and I'll quote the survey again on the floor.",
+    "bill_id": "BI47",
+    "stance": "Oppose",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3687",
+    "character_id": "OP133",
+    "stage_id": "ST338",
+    "character_line_en": "The young parents' network wants to thank its supporters at the next entrance ceremony. Shall we add your name?",
+    "player_reply_en": "Add it. I'll be there to give the welcome anyway.",
+    "bill_id": "BI47",
+    "stance": "Support",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3688",
+    "character_id": "OP133",
+    "stage_id": "ST338",
+    "character_line_en": "Opposing this could cost you every young family in your district. Can you afford that?",
+    "player_reply_en": "I can, if paid leave passes on its own this session.",
+    "bill_id": "BI47",
+    "stance": "Oppose",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3689",
+    "character_id": "OP132",
+    "stage_id": "ST338",
+    "character_line_en": "The small-firm argument needs answering by a member who's signed payslips. Would you?",
+    "player_reply_en": "I will. Twelve years running a bakery is my whole speech.",
+    "bill_id": "BI47",
+    "stance": "Support",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3690",
+    "character_id": "OP132",
+    "stage_id": "ST338",
+    "character_line_en": "You haven't signed the welfare caucus's letter on childcare. Should leadership read into that?",
+    "player_reply_en": "Read section five into it. My workshop owners certainly have.",
+    "bill_id": "BI47",
+    "stance": "Oppose",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3691",
+    "character_id": "OP134",
+    "stage_id": "ST339",
+    "character_line_en": "Station safety is the business caucus's priority this session. Can it count on your Aye?",
+    "player_reply_en": "It can. I've seen too many station crimes go unsolved.",
+    "bill_id": "BI48",
+    "stance": "Support",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3692",
+    "character_id": "OP134",
+    "stage_id": "ST339",
+    "character_line_en": "You've cited the misidentification study in three speeches this month. Should leadership expect a Nay?",
+    "player_reply_en": "It's on the way, and the study comes with me to the floor.",
+    "bill_id": "BI48",
+    "stance": "Oppose",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3693",
+    "character_id": "OP133",
+    "stage_id": "ST339",
+    "character_line_en": "The station staff union wants to thank its supporters by name. Shall we add yours?",
+    "player_reply_en": "Add it, and tell them I'll be on the late train next week.",
+    "bill_id": "BI48",
+    "stance": "Support",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3694",
+    "character_id": "OP133",
+    "stage_id": "ST339",
+    "character_line_en": "Opposing this could get you called soft on crime in your district. Can you bear that?",
+    "player_reply_en": "I can, if more station staff and better lighting pass this session.",
+    "bill_id": "BI48",
+    "stance": "Oppose",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3695",
+    "character_id": "OP132",
+    "stage_id": "ST339",
+    "character_line_en": "The debate needs a civil liberties lawyer to answer the privacy argument. Will you speak?",
+    "player_reply_en": "I will. Twenty years defending liberty is my whole speech.",
+    "bill_id": "BI48",
+    "stance": "Support",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3696",
+    "character_id": "OP132",
+    "stage_id": "ST339",
+    "character_line_en": "You haven't signed the business caucus's letter on station cameras. Should leadership worry?",
+    "player_reply_en": "Worry about section three. My commuters certainly do.",
+    "bill_id": "BI48",
+    "stance": "Oppose",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3697",
+    "character_id": "OP134",
+    "stage_id": "ST340",
+    "character_line_en": "The village service bill is up after lunch. Leadership needs every rural Aye it can find.",
+    "player_reply_en": "Find mine early. I spent eight years as a mayor begging for an engineer.",
+    "bill_id": "BI49",
+    "stance": "Support",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3698",
+    "character_id": "OP134",
+    "stage_id": "ST340",
+    "character_line_en": "Your speech on the last merger wave had the rural members nodding. Is that where your vote lands?",
+    "player_reply_en": "It lands on Nay, with the towns association's study under my arm.",
+    "bill_id": "BI49",
+    "stance": "Oppose",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3699",
+    "character_id": "OP133",
+    "stage_id": "ST340",
+    "character_line_en": "Village clerks keep phoning this office to ask how you'll vote. What should we tell them?",
+    "player_reply_en": "Tell them yes, and that I'll visit their counters before the snow.",
+    "bill_id": "BI49",
+    "stance": "Support",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3700",
+    "character_id": "OP133",
+    "stage_id": "ST340",
+    "character_line_en": "The market-town papers will call a Nay a vote for waste. Have you a reply ready?",
+    "player_reply_en": "My reply is shared engineers, and I'll vote for those this session.",
+    "bill_id": "BI49",
+    "stance": "Oppose",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3701",
+    "character_id": "OP132",
+    "stage_id": "ST340",
+    "character_line_en": "Nobody on the floor has run a village. Would you answer the erasure argument?",
+    "player_reply_en": "Happily. My answer is eight years without an engineer.",
+    "bill_id": "BI49",
+    "stance": "Support",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3702",
+    "character_id": "OP132",
+    "stage_id": "ST340",
+    "character_line_en": "The rural caucus says you're wavering on mergers. Are you?",
+    "player_reply_en": "Not wavering. Waiting for a referendum, which section two still lacks.",
+    "bill_id": "BI49",
+    "stance": "Oppose",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3703",
+    "character_id": "OP134",
+    "stage_id": "ST341",
+    "character_line_en": "Leadership ballots are the sponsors' flagship this session. Can the caucus count your Aye early?",
+    "player_reply_en": "Early and loud. I've been a branch secretary fifteen years without a vote.",
+    "bill_id": "BI50",
+    "stance": "Support",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3704",
+    "character_id": "OP134",
+    "stage_id": "ST341",
+    "character_line_en": "Your committee remarks on freedom of association drew applause from the elders' table. Where does that leave your vote?",
+    "player_reply_en": "With the elders, on Nay, and with the scholars' warning in my pocket.",
+    "bill_id": "BI50",
+    "stance": "Oppose",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3705",
+    "character_id": "OP133",
+    "stage_id": "ST341",
+    "character_line_en": "Branch secretaries across Yezo are asking which members will stand with them. Can we give them your name?",
+    "player_reply_en": "Give it gladly, and tell them I'll see them at the next branch meeting.",
+    "bill_id": "BI50",
+    "stance": "Support",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3706",
+    "character_id": "OP133",
+    "stage_id": "ST341",
+    "character_line_en": "The young members may call a Nay a vote for closed doors. How will you answer?",
+    "player_reply_en": "With a published-rules amendment, which I'll vote for this session.",
+    "bill_id": "BI50",
+    "stance": "Oppose",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3707",
+    "character_id": "OP132",
+    "stage_id": "ST341",
+    "character_line_en": "Nobody on the floor has run a branch for as long as you. Would you answer the takeover argument?",
+    "player_reply_en": "With pleasure. Fifteen years of branch minutes are my answer.",
+    "bill_id": "BI50",
+    "stance": "Support",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3708",
+    "character_id": "OP132",
+    "stage_id": "ST341",
+    "character_line_en": "The party secretariat says you've gone quiet on the leadership bill. Should it be worried?",
+    "player_reply_en": "Not quiet. Waiting for a delegate option, which section two still forbids.",
+    "bill_id": "BI50",
+    "stance": "Oppose",
+    "component_ids": null
   }
 ]
