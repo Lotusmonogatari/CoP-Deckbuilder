@@ -454,3 +454,5 @@ The September and October 2026 work is summarized at the top of `design/CHANGELO
 - The vote reading: bars with a band of doubt that narrows with rooms won and research, a briefing after each Committee and Caucus, bars on the Read the Bill page (2026-12-07, Cameron; branch `ccr-f53f8c6a-hvcfh4`)
 - Floor Debate pilot content, Undecided lines and room-tied bill lines (2026-12-08, Cameron; branch `ccr-f53f8c6a-hvcfh4`)
 - Floor Debates for BI02 to BI06: 520 more cue rows and 45 transition rows (2026-12-08, Cameron; branch `ccr-f53f8c6a-hvcfh4`)
+- Cue band in the lower third, labor ministry lines, old vote numbers removed (2026-12-08, Cameron; branch `ccr-f53f8c6a-hvcfh4`)
+- Floor Debates for the remaining 42 bills: 4,339 rows pasted, 533 canon names rewritten, merged without the full gate (2026-12-08, Cameron; branch `ccr-f53f8c6a-hvcfh4`)

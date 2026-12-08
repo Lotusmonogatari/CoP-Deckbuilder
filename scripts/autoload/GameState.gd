@@ -6392,28 +6392,11 @@ func reset_segment_favorability() -> void:
 		segment_favorability[segment_id] = int(start) if start != null else 50
 
 
-## Draws the hidden share for the next Floor Vote (see vote_unknown_percent).
-func lock_vote_unknown_percent() -> void:
-	var low := Levers.whole("vote_projection_unknown_minimum_percent")
-	var high := Levers.whole("vote_projection_unknown_maximum_percent")
-	var span := VoteProjection.narrowed_range(mini(low, high), maxi(low, high), research_passive_points())
-	vote_unknown_percent = randi_range(span[0], span[1])
-	vote_briefed = false
-
-
 ## The tier of the primary Policy Research Assistant; -1 when none is hired.
 ## (Extra staff do not count: the primary is the one every scene reads.)
 func research_tier() -> int:
 	var primary: Dictionary = staff_hired.get("Policy Research Assistant", {})
 	return int(primary.get("tier", 0)) if not primary.is_empty() else -1
-
-
-## Points the assistant takes off the Unknown range by simply being on staff.
-func research_passive_points() -> int:
-	return VoteProjection.by_tier([
-		Levers.whole("research_assistant_passive_points_tier_0"),
-		Levers.whole("research_assistant_passive_points_tier_1"),
-		Levers.whole("research_assistant_passive_points_tier_2")], research_tier())
 
 
 ## Read the Vote Intention Research adds at the assistant's tier (VoteRead: 20, 25 or 30).

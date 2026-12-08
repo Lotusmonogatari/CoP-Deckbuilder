@@ -20,7 +20,8 @@ extends Control
 
 ## How far above the screen's foot the briefing card ends: the Continue button's height, its margin and a gap.
 const BRIEFING_CARD_ABOVE_BOTTOM := 190.0
-## Where the cue band sits during the briefing, as a share of the screen's height: in the lower third, clear of the characters.
+## Where the cue band sits on this screen (the briefing and the ordinary transitions), as a share of the screen's height: in the lower third, clear
+## of the characters (Cameron, 2026-12-07: the character art is the hero; 2026-12-08: ordinary transitions follow).
 const BRIEFING_BAND_CENTRE := 0.82
 const SLIDE_OFFSET := 500.0
 const SLIDE_SECONDS := 0.35
@@ -100,6 +101,7 @@ func _ready() -> void:
 	_banner = CueBanner.new()
 	_banner.name = "CueBanner"
 	add_child(_banner)
+	_banner.set_centre(BRIEFING_BAND_CENTRE)
 
 	# No one to speak: the player's own passing thought, blue side, no speaker.
 	if _speakers.is_empty():

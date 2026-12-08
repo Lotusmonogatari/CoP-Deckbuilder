@@ -3283,3 +3283,23 @@ The first quick gate after the import found five failures, all fixed: Claude's L
 | Content in | Cameron's `CoP_Floor_Debates_Remaining_2026-12-08.xlsx` pasted with `wbx.py`: 295 Opponent Cues (OC5694 to OC5988), 180 Player Cues (PL4363 to PL4542), 15 Transition Cast and 30 Transition Dialogue rows (TC336 to TC350, TD3427 to TD3456) for the Floor Debates of BI02 (ST293), BI03 (ST294), BI04 (ST295), BI05 (ST296) and BI06 (ST297). New rows only; 450 of the opponent lines use the Undecided side. |
 | Checks before the paste | Every Stage ID and Bill ID pair is the Floor Debate right before that bill's vote; no ID clashes; no unknown opponents; no protagonist-party names or game words; no digits in transition lines. |
 | Next free IDs | `CONTENT_GUIDE.md`: OC5989, PL4543, TC351, TD3457. |
+
+## Cue band in the lower third, labor ministry lines, old vote numbers removed (2026-12-08, Cameron)
+
+| Item | What changed |
+|---|---|
+| Transitions | The ordinary stage transitions put their cue band in the lower third, like the vote briefing, so the characters stay clear (Information Standard 14). |
+| Labor lines | The 35 cue cells that said "labor ministry" or "labor committee" now name the Ministry of Government Administration or the Committee on Government Administration (Cameron's ruling: Labor Standards sits there). The other invented bodies stay as "the ministry" or "the committee". The before and after of every line is in the working notes. |
+| Old numbers removed | The eight Balance rows `Vote Projection: Unknown Minimum/Maximum Percent`, `Research Assistant: Passive Points Tier 0 to 2` and `Briefing Clears Tier 0 to 2`, and the two functions that read them. The other old items stay listed in `CLEANUP_CANDIDATES.md`. |
+| Rulings | A Hearing counts as a Committee for the vote Read (confirmed). The 28 ST290 "Whipped into Line" cue rows stay room-only; `economy_apply.py` is left alone; the Vote Read numbers wait for a playtest. |
+| Outline | `design/proposals/DRAFTED_BILL_FLOOR_DEBATES_2026-12-08.md`: what drafted and patron bills need for their Floor Debate and how the lines are sorted for the content team (a proposal, nothing built). |
+
+## Floor Debates for the remaining 42 bills (2026-12-08, Cameron)
+
+| Item | What changed |
+|---|---|
+| Content | Cameron's "Floor Debates Remaining" workbook: every authored bill level now has its own Floor Debate lines (BI01 to BI50 all covered). The file repeated the 520 BI02 to BI06 rows already in the game, so only the new rows were pasted: 2,449 opponent cue rows (OC5989 to OC8437), 1,512 player cue rows (PL4543 to PL6054), 126 transition cast rows (TC351 to TC476) and 252 transition dialogue rows (TD3457 to TD3708). |
+| Canon names | 533 invented ministry and committee names in the new cue cells were rewritten on the way in, as for the earlier batch: labor to the Ministry or Committee of Government Administration (Cameron's ruling), finance, foreign, agriculture, war and the environment to their canon bodies, and any other invented body to the bare "the ministry" or "the committee". The overlapping BI02 to BI06 rows were left as they were in the game. |
+| Checks | Stage and Bill pairs match the levels; no ID clashes, no unknown opponents, no "someone", "tomorrow" or "this morning", no game words in the cue cells; workbook formulas and the export say "No errors". |
+| Not checked | At Cameron's instruction this merge skipped the full `tools/verify.sh` gate, and the unit and click tests were not run on these rows. |
+| Next free IDs | `CONTENT_GUIDE.md`: OC8438, PL6055, TC477, TD3709. |
