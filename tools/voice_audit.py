@@ -16,7 +16,8 @@ feedback_cameron_edits_override_claude_gates).
     python3 tools/voice_audit.py --bill BI12     # only one bill's floor rows
     python3 tools/voice_audit.py --by-bill       # counts per bill and code (where a problem started)
 
-The guide bans "points" (the plural); the idiom "the member's point" is allowed.
+Rules follow design/VOICE_AND_TONE_GUIDE.md v1.1: "points" only as a game or tax word, "room" only as a place,
+gendered pronouns for unnamed people, no invented ministry or committee names, staff replies two to six words.
 """
 import csv
 import difflib
@@ -42,13 +43,20 @@ party_names = [p.get("name_en") or p.get("name") or "" for p in load("parties")]
 
 # --- the rules, as the guide writes them (section 2 and section 6) -------------------------------
 RULES = {
-    "GAMEWORD": re.compile(r"\b(win|won(?!['’]t)|turns?|levels?|stages?|rooms?|energy|threshold|points(?! of tax))\b", re.I),
+    # v1.1 (2026-12-08): "points" is banned as a game or tax reference but "talking points" is fine; "room" is
+    # banned as a place word (the room, back room) but fine as space ("room at the table").
+    "GAMEWORD": re.compile(r"\b(win|won(?!['’]t)|turns?|levels?|stages?|energy|threshold|(?<!talking )points(?! of tax)|"
+                           r"(?:the|this|that|a|back|interview|press|hearing|committee|news|conference|board|war|throne|waiting|living) rooms?)\b", re.I),
+    "GOVNAME": re.compile(r"\b(finance|trade|defen[sc]e|health|education|transport|interior|justice|economy|fisher(?:y|ies)|welfare|"
+                          r"labou?r|treasury|energy|industry|tourism|culture|customs|agriculture|foreign|war|environment|budget|ethics) "
+                          r"(ministry|committee)\b", re.I),
     "VAGUE": re.compile(r"\b(someone|somebody)\b", re.I),
     "TIME": re.compile(r"\b(tomorrow|tonight|this morning)\b", re.I),
     "CHAMBER": re.compile(r"\b(the house|benches|bench)\b", re.I),
     "PARTYNAME": re.compile(r"\b(FP|KJT|CI)\b"),
-    "GENDER": re.compile(r"\b(he|she|his|her|hers|him|himself|herself|mother|father|son|daughter|grandmother|grandfather|"
-                         r"uncle|aunt|nephew|niece|husband|wife|brother|sister|mom|dad|gentleman|gentlemen|lady|ladies)\b", re.I),
+    # v1.1: gendered words are banned only when they point to a specific character, so general kin words
+    # ("your own mother") are no longer flagged; pronouns for unnamed people still are.
+    "GENDER": re.compile(r"\b(he|she|his|her|hers|him|himself|herself)\b", re.I),
     "ELLIPSIS": re.compile(r"\.\.\.|…"),
 }
 FLAVOR_TIME = re.compile(r"\b(now|today|again|already|still|before|always|never|tomorrow|tonight|this morning)\b", re.I)
@@ -68,7 +76,7 @@ def norm(t):
 corpus = []  # (scope, id, field, text, bill) for the duplicate passes
 
 
-def check_line(scope, rid, field, text, suit, bill, trans=False):
+def check_line(scope, rid, field, text, suit, bill, trans=False, staff=False):
     if not text:
         return
     for code, pat in RULES.items():
@@ -89,6 +97,8 @@ def check_line(scope, rid, field, text, suit, bill, trans=False):
         add(scope, "LONG", rid, field, text, bill)
     if trans and words > 26:
         add(scope, "LONG", rid, field, text, bill)
+    if staff and field == "player_reply_en" and words > 6:
+        add(scope, "STAFFREPLY", rid, field, text, bill)
     corpus.append((scope, rid, field, text, bill))
 
 
@@ -116,7 +126,8 @@ for r in load("transition_dialogue"):
     if only_bill and r.get("bill_id") != only_bill:
         continue
     for f in ("character_line_en", "player_reply_en"):
-        check_line("whip", r["transition_dialogue_id"], f, r.get(f), None, r.get("bill_id") or "", trans=True)
+        check_line("whip", r["transition_dialogue_id"], f, r.get(f), None, r.get("bill_id") or "", trans=True,
+                   staff=r.get("character_id") in ("SF01", "SF08"))
 
 # --- flavor cues (card faces) -----------------------------------------------------------------------
 if not only_bill:
@@ -154,7 +165,7 @@ for i, (scope, rid, field, text, bill) in enumerate(corpus):
     if scope in ("floor", "whip"):
         seen[norm(text)].append(i)
 for n, idx in seen.items():
-    if len(idx) > 1 and len(n.split()) >= 3:
+    if len(idx) > 1 and len(n.split()) >= 2:
         for i in idx[1:]:
             s, rid, field, text, bill = corpus[i]
             first = corpus[idx[0]]

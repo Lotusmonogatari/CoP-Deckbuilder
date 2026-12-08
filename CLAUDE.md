@@ -458,3 +458,4 @@ The September and October 2026 work is summarized at the top of `design/CHANGELO
 - Cue band in the lower third, labor ministry lines, old vote numbers removed (2026-12-08, Cameron; branch `ccr-f53f8c6a-hvcfh4`)
 - Floor Debates for the remaining 42 bills: 4,339 rows pasted, 533 canon names rewritten, merged without the full gate (2026-12-08, Cameron; branch `ccr-f53f8c6a-hvcfh4`)
 - Voice and Tone Guide adopted; `tools/voice_audit.py` checks content against it (2026-12-08, Cameron; branch `ccr-f53f8c6a-hvcfh4`)
+- Cameron's 2026-12-08 workbook (836 text edits) and Voice and Tone Guide 1.1 (2026-12-08, Cameron; branch `ccr-f53f8c6a-hvcfh4`)

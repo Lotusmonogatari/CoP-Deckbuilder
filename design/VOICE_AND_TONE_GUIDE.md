@@ -1,7 +1,7 @@
-<!-- Cameron's Master Voice and Tone Guide v1.0, 2026-12-08, converted from the uploaded .docx. It supersedes FLOOR_DEBATE_VOICE.md. Checked by tools/voice_audit.py. -->
+<!-- Cameron's Master Voice and Tone Guide v1.1, 2026-12-08, converted from the uploaded .docx. It supersedes FLOOR_DEBATE_VOICE.md v1.0 notes. Checked by tools/voice_audit.py. -->
 # Coliseum of Parliament: Master Voice and Tone Guide
 
-Version 1.0 · December 8, 2026 · Supersedes floor-debate-voice.md (Batches R, S, T) and consolidates flavor-text.md and generic-floor-debate-spec.md.
+Version 1.1 · December 8, 2026 · Supersedes floor-debate-voice.md (Batches R, S, T) and consolidates flavor-text.md and generic-floor-debate-spec.md.
 
 # Executive summary
 
@@ -31,18 +31,20 @@ This version adds five rules learned while writing the 47 remaining regular bill
 
 # 2. Universal rules (all content)
 
-| **Rule**          | **Detail**                                                                                                                                                                                                 |
-|-------------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| Spelling          | American English                                                                                                                                                                                           |
-| People            | Unnamed people are genderless. No he, she, his, her, mother, father, son, daughter, grandmother, uncle, nephew and so on. Use parent, child, family, grandchild, relative, or the role (the commissioner). |
-| Game words        | Never use win, won (“won’t” is fine), turn, turns, level, stage, room (also inside “back room” and “interview room”), energy, threshold, or points (“points of tax” excepted).                             |
-| Vague people      | No someone, somebody or anyone-as-subject. Name the role: a member, a constituent, a farmer.                                                                                                               |
-| Time              | No tomorrow, tonight or this morning. “Today” is allowed on the floor only. Flavor cues use no time words at all.                                                                                          |
-| Chamber words     | The Assembly, not the house; sides, my party, my fellow members, not benches.                                                                                                                              |
-| Party names       | Never name FP, KJT or CI. Say the sponsors, the members opposite, this side, my party. Butsutou, YHP and the Five Point Independents may be named.                                                         |
-| Ellipses (NEW)    | No self-correction (“sold his... sold the herd”). Duplicitous flavor cues may end on “...”. Floor lines use a comma or full stop instead.                                                                  |
-| Exclamation marks | Emotional suit only.                                                                                                                                                                                       |
-| Dark humor        | Only on safety, disaster, security and health bills. Never in the generic set.                                                                                                                             |
+| **Rule**                   | **Detail**                                                                                                                                                                                                                                                                                                                                                                                                                                                    |
+|----------------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| Spelling                   | American English                                                                                                                                                                                                                                                                                                                                                                                                                                              |
+| People (revised 1.1)       | Gendered words are banned only when they point to a specific character or individual. General references are fine: “Think of your own mother” is allowed.                                                                                                                                                                                                                                                                                                     |
+| Game words (revised 1.1)   | Banned when they could read as game mechanics: win, won (“won’t” is fine), turn, turns, level, stage, energy, threshold. Judged by context: “points” is banned as a game reference or tax shorthand, but “talking points” is fine; “room” is banned as a place word but fine as space (“room at the table”).                                                                                                                                                  |
+| Vague people (revised 1.1) | No someone or somebody. “Anyone” is allowed. Prefer the role: a member, a constituent, a farmer.                                                                                                                                                                                                                                                                                                                                                              |
+| Time                       | No tomorrow, tonight or this morning. “Today” is allowed on the floor only. Flavor cues use no time words at all.                                                                                                                                                                                                                                                                                                                                             |
+| Chamber words              | The Assembly, not the house; sides, my party, my fellow members, not benches.                                                                                                                                                                                                                                                                                                                                                                                 |
+| Party names                | Never name FP, KJT or CI. Say the sponsors, the members opposite, this side, my party. Butsutou, YHP and the Five Point Independents may be named.                                                                                                                                                                                                                                                                                                            |
+| Ellipses (NEW)             | No self-correction (“sold his... sold the herd”). Duplicitous flavor cues may end on “...”. Floor lines use a comma or full stop instead.                                                                                                                                                                                                                                                                                                                     |
+| Exclamation marks          | Emotional suit only.                                                                                                                                                                                                                                                                                                                                                                                                                                          |
+| Dark humor                 | Only on safety, disaster, security and health bills. Never in the generic set.                                                                                                                                                                                                                                                                                                                                                                                |
+| Card titles (1.1)          | Card names are not bound by these rules (“Back-Room Bargain” stays).                                                                                                                                                                                                                                                                                                                                                                                          |
+| Government names (1.1)     | Use only canon bodies from government-structure.md: Ministry of Finance, Foreign Affairs (trade), War, Agriculture (Fisheries Agency), the Environment, Government Administration (labor, transport, welfare, police; Department of Health; Education Bureau), Construction and Development, Ethics and Prosecution. Committees are “Committee on …”. Possessive: “Ministry of Foreign Affairs’”. Never an invented ministry (trade, health, labor, justice). |
 
 # 3. Suits
 
@@ -87,6 +89,17 @@ The suit decides the tactic. Flavor-cue register and floor tactic are the same v
 | OP83       | KJT (unnamed)           | Appeal   | “Friends,”; business and investors               |
 | OP67       | CI (unnamed)            | Earnest  | Nation, order, “My party”                        |
 
+## Transition Dialogue before each Floor Debate (1.1)
+
+| **Speaker**                    | **Support**                                               | **Oppose**                                             |
+|--------------------------------|-----------------------------------------------------------|--------------------------------------------------------|
+| SF01 Policy Research Assistant | The attack to expect and the bill’s own fact to answer it | The weak point to press: a section number or figure    |
+| SF08 Media Spokesperson        | Who is in the gallery and the one line they need          | What a no will be called, and the alternative to offer |
+| PLAYER                         | Why the bill matters (no reply)                           | What it costs (no reply)                               |
+| Whips OP132–134                | Pressure line, then player reply                          | Pressure line, then player reply                       |
+
+Staff replies are two to six words and never repeat across bills. Transition lines run about 18 words with no digits.
+
 # 5. Floor Debate content rules
 
 ## Specificity
@@ -109,12 +122,12 @@ The suit decides the tactic. Flavor-cue register and floor tactic are the same v
 
 ## Row structure per bill
 
-| **Set**                                                       | **Rows** | **Lines**                   |
-|---------------------------------------------------------------|----------|-----------------------------|
-| Opponent (3 stances × 6 suits × 3 verbs: attack, gain, block) | 54       | 5 each                      |
-| Party leaders (positioned parties)                            | 0–6      | 5 each                      |
-| Player (Support and Oppose × 6 suits × 3 verbs)               | 36       | 5 each                      |
-| Whips (OP132–134 × Support and Oppose)                        | 6        | 1 exchange: line \|\| reply |
+| **Set**                                                       | **Rows** | **Lines**                |
+|---------------------------------------------------------------|----------|--------------------------|
+| Opponent (3 stances × 6 suits × 3 verbs: attack, gain, block) | 54       | 5 each                   |
+| Party leaders (positioned parties)                            | 0–6      | 5 each                   |
+| Player (Support and Oppose × 6 suits × 3 verbs)               | 36       | 5 each                   |
+| Whips (OP132–134 × Support and Oppose)                        | 6        | 1 line plus player reply |
 
 # 6. Flavor cues (cards)
 
@@ -128,7 +141,7 @@ The suit decides the tactic. Flavor-cue register and floor tactic are the same v
 
 - Not a reply: never depend on what the opponent just did.
 
-Known conflicts to fix in flavor-text.md v2 under this guide: “win” (C30), “room” (C12, C34 title, C37, C54), “turn” (C38), “mother” (C06, C28) and “someone” (C49). These cues pre-date the expanded banned list (NEW).
+Status (1.1): the Flavor Text tab was audited and corrected in the 2026-12-08 workbook (C06, C12, C13, C28, C31, C37, C38, C49, C54, C60, C65, C66, C70). Some of those edits were stricter than the 1.1 rules require; they stand.
 
 # 7. Generic debate for drafted and patron bills (paused)
 
@@ -162,18 +175,19 @@ Status: paused at Cameron’s direction. Full spec in generic-floor-debate-spec.
 
 - A row with both Stage ID and Bill ID plays only in that Floor Debate.
 
-- The Undecided side value must be read alongside For and Against.
+- The Undecided side value is live in the game (resolved 2026-12-08).
 
-- Whip rows store “line \|\| reply” and need splitting.
+- Whip and staff transition rows use the Character Line and Player Reply columns; PLAYER rows have no reply.
 
 - Generic set (when resumed): {patron} resolves by tab; {Patron} capitalizes.
 
 # 10. Change log
 
-| **Date**   | **Source**      | **Change**                                                                                                                             |
-|------------|-----------------|----------------------------------------------------------------------------------------------------------------------------------------|
-| 2026-09-21 | flavor-text v2  | Universal-setting rules for card cues                                                                                                  |
-| 2026-12-07 | Batch R         | Floor Debate rulings, suits as tactics, stances                                                                                        |
-| 2026-12-08 | Batches S and T | Chamber words, specificity, player hedges                                                                                              |
-| 2026-12-08 | Generic spec    | Token and organization grammar rules                                                                                                   |
-| 2026-12-08 | This guide      | Ellipsis ban, 85% cross-bill limit, fresh skeletons, expanded banned list, interim Appeal and Data decisions, flavor-cue conflict list |
+| **Date**   | **Source**      | **Change**                                                                                                                                                                                                     |
+|------------|-----------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| 2026-09-21 | flavor-text v2  | Universal-setting rules for card cues                                                                                                                                                                          |
+| 2026-12-07 | Batch R         | Floor Debate rulings, suits as tactics, stances                                                                                                                                                                |
+| 2026-12-08 | Batches S and T | Chamber words, specificity, player hedges                                                                                                                                                                      |
+| 2026-12-08 | Generic spec    | Token and organization grammar rules                                                                                                                                                                           |
+| 2026-12-08 | This guide      | Ellipsis ban, 85% cross-bill limit, fresh skeletons, expanded banned list, interim Appeal and Data decisions, flavor-cue conflict list                                                                         |
+| 2026-12-08 | This guide 1.1  | Cameron’s clarifications: gendered words only for specific characters; points and room by context; anyone allowed; card titles exempt. Added canon government names and the Transition Dialogue speaker table. |

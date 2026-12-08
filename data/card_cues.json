@@ -45,7 +45,7 @@
     "cue_2": "They're not statistics. They're our neighbors.",
     "cue_3": "Every family has a story like this.",
     "cue_4": "I carry their faces with me.",
-    "cue_5": "Think of your own mother, your own child."
+    "cue_5": "Think of your own family, your own child."
   },
   {
     "card_id": "C07",
@@ -93,14 +93,14 @@
     "cue_2": "Let's see where everyone stands.",
     "cue_3": "I need to know who I can count on.",
     "cue_4": "Tell me honestly: are you in?",
-    "cue_5": "Let's take the temperature of the room."
+    "cue_5": "Let's see which way everyone is leaning."
   },
   {
     "card_id": "C13",
     "cue_1": "Let's look at the actual numbers.",
     "cue_2": "The data tells a different story.",
     "cue_3": "Here's the chart. Explain this line.",
-    "cue_4": "Facts don't care about talking points.",
+    "cue_4": "Facts don't care about slogans.",
     "cue_5": "The statistics speak for themselves."
   },
   {
@@ -217,7 +217,7 @@
   },
   {
     "card_id": "C28",
-    "cue_1": "This letter comes from a mother in my district.",
+    "cue_1": "This letter comes from a parent in my district.",
     "cue_2": "Let me read you a farmer's words.",
     "cue_3": "These letters are why I'm standing here.",
     "cue_4": "One student asks a simple question. Listen.",
@@ -241,7 +241,7 @@
   },
   {
     "card_id": "C31",
-    "cue_1": "How dare anyone treat families this way!",
+    "cue_1": "How dare they treat families this way!",
     "cue_2": "This is an outrage, and you know it!",
     "cue_3": "Shame on anyone who defends this!",
     "cue_4": "I am furious, and so are they!",
@@ -293,11 +293,11 @@
     "cue_2": "Let's build something neither of us could alone.",
     "cue_3": "Join us, and we all come out ahead.",
     "cue_4": "Different paths, same destination. Walk with us.",
-    "cue_5": "There's room at this table for everyone."
+    "cue_5": "There's a seat at this table for everyone."
   },
   {
     "card_id": "C38",
-    "cue_1": "One good turn deserves another.",
+    "cue_1": "One good favor deserves another.",
     "cue_2": "Friends stand by friends. Stand by me.",
     "cue_3": "This is where loyalty counts.",
     "cue_4": "I'm asking you, as a friend.",
@@ -387,7 +387,7 @@
     "card_id": "C49",
     "cue_1": "You are unfit to hold this office.",
     "cue_2": "You don't have the nation's confidence.",
-    "cue_3": "Step aside for someone who can lead.",
+    "cue_3": "Step aside and let a real leader serve.",
     "cue_4": "You are failing the people you serve.",
     "cue_5": "Resign, and spare the country the shame."
   },
@@ -428,7 +428,7 @@
     "cue_1": "Between us, here's how it really is.",
     "cue_2": "Don't repeat this, but...",
     "cue_3": "No names, no notes. Understood?",
-    "cue_4": "This stays in the room.",
+    "cue_4": "This goes no further than us.",
     "cue_5": "You can't quote me, but here's the truth."
   },
   {
@@ -476,7 +476,7 @@
     "cue_1": "Let us rebuild from the heart.",
     "cue_2": "Start fresh with what we feel.",
     "cue_3": "New hope begins with honesty.",
-    "cue_4": "Turn a clean page for them.",
+    "cue_4": "Open a clean page for them.",
     "cue_5": "We can begin together."
   },
   {
@@ -515,7 +515,7 @@
     "card_id": "C65",
     "cue_1": "No road back after this.",
     "cue_2": "I cut every tie to this.",
-    "cue_3": "Choose now. The bridge is gone.",
+    "cue_3": "Choose. The bridge is gone.",
     "cue_4": "There is no middle path left.",
     "cue_5": "I am done with half-friends."
   },
@@ -525,7 +525,7 @@
     "cue_2": "No compromise, no apology.",
     "cue_3": "They asked for a fight.",
     "cue_4": "Spare nobody who stands in the way.",
-    "cue_5": "This ends with a clear winner."
+    "cue_5": "This ends with one side standing."
   },
   {
     "card_id": "C67",
@@ -554,7 +554,7 @@
   {
     "card_id": "C70",
     "cue_1": "The real deal is made in private.",
-    "cue_2": "Step into the back room.",
+    "cue_2": "Step into the back office.",
     "cue_3": "I will trade favors for votes.",
     "cue_4": "Every door has a quiet side.",
     "cue_5": "Let us talk where no one listens."

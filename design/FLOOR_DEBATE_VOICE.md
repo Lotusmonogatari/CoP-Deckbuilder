@@ -1,53 +1,87 @@
-# Floor Debate content: rulings and voice (Batch R 2026-12-07, revised Batches S and T 2026-12-08)
+# Floor Debate content: rulings and voice (v1.1, 2026-12-08)
 
-> **Superseded 2026-12-08 by `design/VOICE_AND_TONE_GUIDE.md`** (Cameron's Master Voice and Tone Guide v1.0). Kept for its history.
+Matches CoP_Voice_and_Tone_Guide_v1.1_2026-12-08.docx. Supersedes Batches R, S and T notes.
 
-## Cameron's rulings
+## Cameron’s rulings
 
-| Topic | Ruling |
-| --- | --- |
-| Who debates | Floor Debates seat Members of Parliament of every party (the members already on each Floor Debate's roster). Whips do not debate. |
-| Whips | OP132, OP133, OP134 belong in the Transition Cast before a Floor Debate and speak transition lines there. |
-| Moved lines | Whip-voiced battle lines move to the whips' transition lines where they fit; the rest become party leaders' pressure lines. |
-| Opponent content | For each bill's Floor Debate: lines any party's member can speak, written by stance (For, Against, Undecided), in all six suits and all three verbs. |
-| Size | Full: 54 opponent rows per bill (3 stances × 6 suits × 3 verbs), 36 player rows (Support and Oppose × 6 suits × 3 verbs), five lines each. Plus one leader row per party leader whose party takes a position. |
-| Keying | Floor-only bill cues: each row carries the bill's Floor Debate Stage ID and its Bill ID. |
-| Pilot | BI24 Tomari (ST315), BI01 Ainu language (ST292), BI08 consumption tax (ST299); then waves of 5 bills. |
-| Integration | Pilot delivered for merge as CoP_Integration_2026-12-08.xlsx (new rows in game format plus an edits tab with game row numbers). |
+| Topic            | Ruling                                                                                                                                                       |
+|------------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| Who debates      | Members of Parliament of every party on each Floor Debate’s roster. Whips do not debate.                                                                     |
+| Whips            | OP132, OP133, OP134 speak transition lines only.                                                                                                             |
+| Opponent content | Per bill: For, Against, Undecided × 6 suits × 3 verbs (attack, gain, block).                                                                                 |
+| Size             | 54 opponent rows, 36 player rows (Support/Oppose × 6 suits × 3 verbs), 5 lines each; one leader row per positioned party; 6 whip exchanges.                  |
+| Keying           | Floor rows carry the bill’s Stage ID and Bill ID and play only in that debate.                                                                               |
+| Undecided        | Live in the game (resolved 2026-12-08).                                                                                                                      |
+| Coverage         | All 50 regular bills written: BI01, BI08, BI24 in the integration workbook; the rest in CoP_Floor_Debates_Remaining; merged in CoP_Game_Workbook_2026-12-08. |
 
 ## Tactics by suit
 
-| Suit | Floor tactic | Moves |
-| --- | --- | --- |
-| Earnest | The plain case for the record, pressed with a follow-up | The minutes, through the Speaker, a conscience vote, "Where is it?", "Why delay this further?" |
-| Emotional | Last-ditch appeal; the only suit with "!" | The public gallery, the people named, the bell; vivid and darkly sharp ("The glow of irradiated fish is fearsome, too.") |
-| Appeal | Across the floor; every line opens "Friends," | Both sides, the deal, the undecided; a proposal may become a question ("Can we build on this report together?") |
-| Data Driven | Second- and third-order effects, with the concrete thing named | "Then the shifts go, then the shops close", the ministry's tables, points of tax, a policy report |
-| Divisive | Verbal pressure | The Clerk records every name, the next election, sides of the Assembly |
-| Duplicitous | Insinuation, often as hearsay; "..." allowed, not required | "I hear...", "The drafters are telling people...", "Did the ministries tell you...?", after the vote, in principle |
+| Suit        | Floor tactic                                            | Moves                                                               |
+|-------------|---------------------------------------------------------|---------------------------------------------------------------------|
+| Earnest     | The plain case for the record, pressed with a follow-up | A local fact, a section number, one or two questions                |
+| Emotional   | Last-ditch appeal; the only suit with “!”               | “Tell the \[person\] that…!”, the gallery                           |
+| Appeal      | Across the floor; every line opens “Friends,”           | The deal, the undecided, proposals as questions                     |
+| Data Driven | Second- and third-order effects, concrete thing named   | Ministry figures, the study, the missing table                      |
+| Divisive    | Verbal pressure                                         | The roll call, the next election, conscience                        |
+| Duplicitous | Insinuation as hearsay                                  | “I hear…”, “I’m told…”, the vacant building, the dinner invitations |
+
+Interim (awaiting Cameron): Appeal uses option A; Data Driven uses options A and C. Medium confidence.
+
+## Leader suits
+
+| Leader | Party                   | Suit     |
+|--------|-------------------------|----------|
+| OP91   | Butsutou                | Earnest  |
+| OP10   | YHP                     | Divisive |
+| OP27   | FP (unnamed)            | Appeal   |
+| OP80   | Five Point Independents | Earnest  |
+| OP83   | KJT (unnamed)           | Appeal   |
+| OP67   | CI (unnamed)            | Earnest  |
 
 ## Stances
 
-| Stance | Voice |
-| --- | --- |
-| For | The sponsors' case, carrying the supporting parties' concerns from Floor Vote Party Positions |
-| Against | The opponents' case, carrying the opposing parties' concerns |
-| Undecided | Bargaining for the bill's Middle Ground, a divided district, demands for the missing figure, resisting pressure, open to offers |
-| Party leader (positioned) | "My party votes as one": party discipline and pressure, in a suit the leader plays |
-| Whip (transition only) | Procedural: the Clerk will record each vote, Aye and Nay, leadership reads the list, "No surprises during the vote, understand?" |
-| Player reply to a whip | Firm and independent; answers to constituents, not the party. May run past eight words. |
+| Stance                 | Voice                                                                  |
+|------------------------|------------------------------------------------------------------------|
+| For / Against          | The supporting or opposing parties’ case and concerns                  |
+| Undecided              | Bargains for the middle ground, the missing figure, a divided district |
+| Party leader           | “My party votes as one”, in the leader’s suit                          |
+| Player reply to a whip | Firm and independent; answers to constituents                          |
 
-## Voice rules for floor lines
+## Transition Dialogue before each Floor Debate
 
-- Chamber words: the Assembly, not the house; sides, my party, my fellow members, not benches (Cameron kept "all benches" once in OC5539). Replace whole words only ("household" stays "household").
-- One debate, one set of specifics: never reuse another bill's line with one noun swapped. Tomari: Iwanai, Kamoenai, Muroran's furnaces, drying racks. Ainu bill: Nibutani, the land clause, surveyors, town clerks, language schools. Consumption tax: the register, rice and soap, care home waiting lists, ten percent in tax, the Budget Bureau.
-- Name the concrete thing: reliable power, a power supply, waves and fallout, drying racks on the shore, points of tax, ten percent in tax, rice paddies, prices from Yezo farms. BI08 raises the consumption tax from 8% to 10%.
-- Player lines may hedge an accusation ("I hear", "I think"), add a tag question ("Strange, isn't it?") and use contractions.
-- Never name a protagonist party (FP, KJT, CI); say the sponsors, the members opposite, this side, both sides, the coalition, the opposition. Butsutou, YHP and FPI may be named.
-- Setting: the floor of Yaerou Hall, the Speaker, the gallery, the Clerk's record, the bell, "the member", "Will the member yield?".
-- Standing rules: about 20 words, relaxed where the thought needs it; no game words (win, turn, level, stage, room, energy, points unless "points of tax"); American English; no "someone"; unnamed people genderless; no time-of-day words ("today" is fine on the floor; avoid "tomorrow", "this morning"); transition lines about 18 words, no digits.
+| Speaker                        | Support                                                   | Oppose                                                 |
+|--------------------------------|-----------------------------------------------------------|--------------------------------------------------------|
+| SF01 Policy Research Assistant | The attack to expect and the bill’s own fact to answer it | The weak point to press: a section or figure           |
+| SF08 Media Spokesperson        | Who is in the gallery and the one line they need          | What a no will be called, and the alternative to offer |
+| PLAYER                         | Why the bill matters (no reply)                           | What it costs (no reply)                               |
+| Whips OP132–134                | Pressure line plus player reply                           | Pressure line plus player reply                        |
 
-## Code checks
+Transition lines about 18 words, no digits; staff replies two to six words, never repeated across bills.
 
-- A cue row with both Stage ID and Bill ID plays only in that Floor Debate.
-- Side value Undecided: rows for members whose party's Disposition is Neutral. The game reads For and Against today.
+## Voice rules
+
+- Chamber words: the Assembly, not the house; sides and my party, not benches.
+- Never name FP, KJT or CI. Butsutou, YHP and the Five Point Independents may be named.
+- One debate, one set of specifics; section numbers consistent within a bill.
+- Government names: canon only (Finance; Foreign Affairs for trade; War; Agriculture and the Fisheries Agency; the Environment; Government Administration for labor, transport, welfare, police, the Department of Health and the Education Bureau; Construction and Development; Ethics and Prosecution). Committees are “Committee on …”. Possessive “Ministry of Foreign Affairs’”. No invented ministries.
+- Gendered words: banned only when they point to a specific character or individual.
+- Game words: win, won (won’t is fine), turn, level, stage, energy, threshold banned as mechanics. “Points” and “room” judged by context (“talking points”, “room at the table” are fine).
+- “Anyone” allowed; no someone or somebody.
+- Time: no tomorrow, tonight, this morning; “today” on the floor only.
+- No self-correction ellipses (“X… Y”). “!” in Emotional only. Dark humor only on safety, disaster, security and health bills.
+- Card titles are exempt from these rules.
+
+## Originality
+
+- No line 85% or more similar to any other line in the game, across bills included.
+- Fresh sentence frames per bill, especially Duplicitous, Undecided, whip and leader lines.
+- Zero exact duplicates.
+
+## Change log
+
+| Date       | Change                                                                                                                                             |
+|------------|----------------------------------------------------------------------------------------------------------------------------------------------------|
+| 2026-12-07 | Batch R rulings                                                                                                                                    |
+| 2026-12-08 | Batches S and T: chamber words, specificity                                                                                                        |
+| 2026-12-08 | v1.0 guide: ellipsis ban, 85% limit, fresh frames, expanded banned list                                                                            |
+| 2026-12-08 | v1.1: Cameron’s clarifications (gendered, points, room, anyone, card titles), canon government names, Transition Dialogue speakers, Undecided live |
