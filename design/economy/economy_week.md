@@ -108,9 +108,9 @@ The dues limit (`dues_limit_cap_percent` of the Funds cap: 90,000円 at the star
 
 ## Levers not in the catalog
 
-Balance and Rules rows whose key is named in no catalog row's Amount, Caps, Inputs, Source or Difficulty (a warning, not a failure). 83 presentation levers (images, scrolling, cue timing, colours and the like) are left out of this list.
+Balance and Rules rows whose key is named in no catalog row's Amount, Caps, Inputs, Source or Difficulty (a warning, not a failure). 81 presentation levers (images, scrolling, cue timing, colours and the like) are left out of this list.
 
-325 levers in 70 groups (by the first word of the key):
+319 levers in 70 groups (by the first word of the key):
 
 - **accusation** (1): `accusation_triggers`
 - **audience** (1): `audience_scale_largest_bonus`
@@ -153,7 +153,7 @@ Balance and Rules rows whose key is named in no catalog row's Amount, Caps, Inpu
 - **promise** (1): `promise_default_deadline_hours`
 - **questions** (1): `questions_own_share_percent`
 - **report** (7): `report_action_log_length`, `report_enabled`, `report_hold_fingers`, `report_hold_seconds`, `report_layout_watch`, `report_max_paste_characters`, `report_max_saved`
-- **research** (8): `research_assistant_briefing_clears_tier_0`, `research_assistant_briefing_clears_tier_1`, `research_assistant_briefing_clears_tier_2`, `research_assistant_briefing_hours`, `research_assistant_briefing_xp`, `research_assistant_passive_points_tier_0`, `research_assistant_passive_points_tier_1`, `research_assistant_passive_points_tier_2`
+- **research** (2): `research_assistant_briefing_hours`, `research_assistant_briefing_xp`
 - **resign** (4): `resign_confirm_hold_seconds`, `resign_constituency_support_below`, `resign_party_support_below`, `resign_reputation_below`
 - **rhetoric** (1): `rhetoric_training_hours_per_tier`
 - **rooms** (1): `rooms_without_visitors`
