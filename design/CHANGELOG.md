@@ -3346,3 +3346,7 @@ The first quick gate after the import found five failures, all fixed: Claude's L
 | Choice | One variant is picked at random, never the same twice running. A tier with no file at all falls back to the `card_played` stem (also numbered); a card the room ignores uses `card_useless` (also numbered). |
 | Tests | `tests/test_card_sound_tier.gd` (15 tests): number order, blank skipped, a stem does not borrow another stem's numbers, no immediate repeat. |
 | Checks | Merged at Cameron's instruction without the full gate; only this unit test file was run. |
+
+## The first card sound files are wired (2026-12-09, Cameron)
+
+Cameron's `Card_Sound_Low_1`, `_Mid_1` and `_High_1` (`.ogg` for the game, `.wav` as sources) sit in `assets/audio/effects/` and are now the `file` of `card_played_low_1`, `card_played_mid_1` and `card_played_high_1` in `data/sounds.json`. The tier test now starts every card sound blank, so it does not depend on which files ship.
