@@ -1643,7 +1643,7 @@ SHEETS = {
         "key": "doc_id",
         "id_pattern": r"^LD\d+$",
         "optional_sheet": True,
-        "optional": ["Title JP", "Kicker", "Party", "Unlock Value", "Hint", "Note"],
+        "optional": ["Title JP", "Kicker", "Party", "Unlock Value", "Hint", "Note", "Video"],
         "columns": [
             ("Doc ID", "doc_id", "id"),
             ("Category", "category", "str"),
@@ -1657,6 +1657,7 @@ SHEETS = {
             ("Unlock Value", "unlock_value", "str"),
             ("Hint", "hint", "str"),
             ("Note", "note", "str"),
+            ("Video", "video", "str"),
         ],
     },
     "Area Characters": {
@@ -4583,6 +4584,15 @@ def check_library_documents(data, report):
             report.error(where, f"Party {doc.get('party')!r} is not a party ID")
         if str(doc.get("note") or "").upper().startswith("DRAFT"):
             report.warn(where, "A draft row: hidden from players until its Note stops beginning with DRAFT")
+        video = str(doc.get("video") or "")
+        if video:
+            # Video (2026-12-09): a file name in assets/video/ without its extension; lowercase ASCII, an .ogv, and a .png poster beside it.
+            if not re.fullmatch(r"[a-z0-9_]+", video):
+                report.error(where, f"Video {video!r} must be lowercase ASCII letters, digits and underscores (the file name without .ogv)")
+            elif not (REPO_ROOT / "assets" / "video" / (video + ".ogv")).exists():
+                report.error(where, f"Video {video!r} has no file assets/video/{video}.ogv")
+            elif not (REPO_ROOT / "assets" / "video" / (video + ".png")).exists():
+                report.warn(where, f"Video {video!r} has no poster picture assets/video/{video}.png")
 
 
 AREA_PREFIX_ZONES = {"CA": "Capital Area", "CB": "Capitol Building", "DI": "District"}

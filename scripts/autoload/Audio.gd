@@ -125,6 +125,17 @@ func stop_music() -> void:
 		_music.stop()
 
 
+## Holds the background music where it is (a video with its own sound is playing) and lets it carry on from there.
+func pause_music() -> void:
+	if _music != null:
+		_music.stream_paused = true
+
+
+func resume_music() -> void:
+	if _music != null:
+		_music.stream_paused = false
+
+
 # ---------------------------------------------------------------------------
 # The background music playlist
 # ---------------------------------------------------------------------------

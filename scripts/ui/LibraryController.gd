@@ -14,6 +14,7 @@ const MODE_RESULT := "result"
 var _venues: Node
 var _venue_panel: Overlay
 var _reader_panel: Overlay
+var _video_panel: Overlay
 var _chips: Callable
 var _venue_id := ""
 var _tab := TAB_DESK
@@ -37,6 +38,10 @@ func setup(office: Control, venues: Node, venue_panel: Overlay, chips: Callable)
 	_reader_panel.show_back = false   # the reader has its own Roll up
 	office.add_child(_reader_panel)
 	_reader_panel.closed.connect(_on_reader_closed)
+	# The full-screen player for a document's video (CodexVideo); added after the reader so it draws over it.
+	_video_panel = Overlay.new()
+	_video_panel.name = "CodexVideoPanel"
+	office.add_child(_video_panel)
 
 
 ## True for a venue this controller draws: one with a Codex or a reference desk.
@@ -342,6 +347,10 @@ func _show_reader(id: String) -> void:
 	header.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	rows.append(header)
 	rows.append(CodexViews.reader(doc))
+	var video := "" if is_room else _video_of(id)
+	if not video.is_empty():
+		rows.append(_reader_button("ReaderWatch", Text.say("codex.watch"), true, true,
+			CodexVideo.play.bind(_video_panel, video, str(doc.get("title", "")))))
 	var buttons := HBoxContainer.new()
 	buttons.name = "ReaderButtons"
 	buttons.add_theme_constant_override("separation", int(ScrollStyle.len_px(8.0)))
@@ -375,8 +384,19 @@ func _document_doc(doc_id: String) -> Dictionary:
 	for paragraph: String in str(doc.get("body", "")).split("\n\n"):
 		if not paragraph.strip_edges().is_empty():
 			paragraphs.append(paragraph.strip_edges())
-	return {"kicker": str(doc.get("kicker", "")), "title": str(doc.get("title", "")), "title_jp": str(doc.get("title_jp", "")),
+	var result := {"kicker": str(doc.get("kicker", "")), "title": str(doc.get("title", "")), "title_jp": str(doc.get("title_jp", "")),
 		"paragraphs": paragraphs, "footer": ""}
+	var poster := CodexVideo.poster(_video_of(doc_id))
+	if poster != null:
+		result["extra"] = poster
+	return result
+
+
+## The clip a document names in its Video column, or "" (no column value, or no file yet: the reader then shows no Watch button).
+func _video_of(doc_id: String) -> String:
+	var cell: Variant = GameState.codex_find_row(doc_id).get("video")   # a blank workbook cell is null
+	var video := "" if cell == null else str(cell)
+	return video if CodexVideo.has_video(video) else ""
 
 
 func _room_file_doc(stage_id: String, look: Dictionary) -> Dictionary:

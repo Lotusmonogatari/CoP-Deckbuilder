@@ -3350,3 +3350,15 @@ The first quick gate after the import found five failures, all fixed: Claude's L
 ## The first card sound files are wired (2026-12-09, Cameron)
 
 Cameron's `Card_Sound_Low_1`, `_Mid_1` and `_High_1` (`.ogg` for the game, `.wav` as sources) sit in `assets/audio/effects/` and are now the `file` of `card_played_low_1`, `card_played_mid_1` and `card_played_high_1` in `data/sounds.json`. The tier test now starts every card sound blank, so it does not depend on which files ship.
+
+## Videos in the Codex: the first clip, ね3's concert (2026-12-09, Cameron)
+
+| Part | What changed |
+|---|---|
+| Files | `assets/video/<name>.ogv` (Ogg Theora with Vorbis sound, 540x960) and `<name>.png` (a poster frame). The first is `ne3_concert_1` (18 MB, from Cameron's 146 MB mp4). `tools/make_video.sh` makes both from an mp4; `assets/video/README.txt` says how. Names are `subject_slug_number`, lowercase ASCII. |
+| Data | A new **Video** column on Library Documents (the file name without the extension). LD02 (ね3) names `ne3_concert_1`. The exporter refuses a name that is not lowercase ASCII or has no `.ogv`, and warns when the poster is missing. |
+| Screen | A document with a video shows its poster on the scroll and a **Watch the video** button. It opens the clip full screen (9:16) with a Stop button and Close. The clip's sound is on the Music bus, and the background playlist pauses while it plays and resumes when the screen closes. The code is `scripts/ui/CodexVideo.gd`. |
+| Words | Three new Text rows: `codex.watch`, `codex.stop`, `codex.video_close` (drafts for Cameron). |
+| Tests | `tests/test_codex_video.gd`: every named video is lowercase ASCII, has a file and a poster, loads as a video stream, a missing one shows no button, and closing the screen stops the clip. |
+| Not done | How to Play still has its own video box (16:9, `assets/howto/`); it was not changed. Playback on a real phone is untested (the M6 build). Originals stay outside the repo (GitHub's 100 MB limit). |
+

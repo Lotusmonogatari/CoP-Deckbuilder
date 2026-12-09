@@ -13893,5 +13893,26 @@
     "english": "Right now the vote is hard to read. Carry the Committee, the Caucus and the Floor Debate, and commission research, to read it more clearly.",
     "placeholders": null,
     "notes": "2026-12-07 vote reading, Cameron's plan. Claude's draft for Cameron."
+  },
+  {
+    "key": "codex.watch",
+    "where": "Codex reader: start a document's video",
+    "english": "Watch the video",
+    "placeholders": null,
+    "notes": "Video integration (2026-12-09): Claude's draft for Cameron to reword."
+  },
+  {
+    "key": "codex.stop",
+    "where": "Codex video screen: stop the video",
+    "english": "Stop the video",
+    "placeholders": null,
+    "notes": "Video integration (2026-12-09): Claude's draft for Cameron to reword."
+  },
+  {
+    "key": "codex.video_close",
+    "where": "Codex video screen: the way out",
+    "english": "Close",
+    "placeholders": null,
+    "notes": "Video integration (2026-12-09): Claude's draft for Cameron to reword."
   }
 ]
