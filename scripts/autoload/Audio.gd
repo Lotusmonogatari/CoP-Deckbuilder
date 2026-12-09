@@ -272,7 +272,7 @@ func card_sound_candidates(result: Dictionary) -> Array[String]:
 			found.append("card_useless")
 		return found
 	var tier := CardSoundTier.tier(result.get("applied", {}),
-		int(DataDB.balance.get("card_sound_low_max", 0)), int(DataDB.balance.get("card_sound_mid_max", 0)))
+		Levers.whole("card_sound_low_max"), Levers.whole("card_sound_mid_max"))
 	found = sound_variants("card_played_" + tier)
 	if found.is_empty():
 		found = sound_variants("card_played")
