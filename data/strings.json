@@ -13914,5 +13914,12 @@
     "english": "Close",
     "placeholders": null,
     "notes": "Video integration (2026-12-09): Claude's draft for Cameron to reword."
+  },
+  {
+    "key": "codex.category_songs",
+    "where": "Codex: the heading over the songs",
+    "english": "Songs",
+    "placeholders": null,
+    "notes": "Songs added 2026-12-09 (Cameron's Yezo Song Lyrics Compendium): Claude's draft for Cameron to reword."
   }
 ]

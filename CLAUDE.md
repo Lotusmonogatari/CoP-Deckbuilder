@@ -462,3 +462,4 @@ The September and October 2026 work is summarized at the top of `design/CHANGELO
 - Card sounds by strength: low, mid and high tiers from the room's applied values (2026-12-09, Cameron; branch `ccr-f53f8c6a-hvcfh4`)
 - Card sounds read numbered variants: `card_played_low_1`, `_2` and so on, so new files need no code (2026-12-09, Cameron; branch `ccr-f53f8c6a-hvcfh4`)
 - Videos in the Codex: a Video column on Library Documents, `assets/video/`, `tools/make_video.sh`, a full-screen player; the first clip is ね3's concert (2026-12-09, Cameron; branch `ccr-f53f8c6a-hvcfh4`)
+- The Yezo song compendium in the Codex (17 song documents, a Songs category), and the music pauses for the video (2026-12-09, Cameron; branch `ccr-f53f8c6a-hvcfh4`)

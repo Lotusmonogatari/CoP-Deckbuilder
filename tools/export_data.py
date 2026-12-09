@@ -4539,7 +4539,7 @@ PROTAGONIST_OPPONENTS = ("OP06", "OP22", "OP35", "OP40")
 
 
 # Law, record and organization joined on 2026-12-07 under Cameron's canon rulings (a Text row codex.category_<name> gives each its heading).
-LIBRARY_CATEGORIES = ("party_platform", "ne3", "history", "minister_profile", "law", "record", "organization")
+LIBRARY_CATEGORIES = ("party_platform", "ne3", "songs", "history", "minister_profile", "law", "record", "organization")
 LIBRARY_UNLOCKS = ("start", "own_party", "line", "law")
 
 
