@@ -230,7 +230,22 @@ func _on_card_played(_card_id: String, result: Dictionary) -> void:
 	# battle screen puts this flag in, because whether a card is worth
 	# anything HERE is a presentation question the engine's play_card()
 	# result does not answer.
-	play("card_useless" if bool(result.get("does_nothing", false)) else "card_played")
+	play(card_sound_name(result))
+
+
+## Which sounds.json entry a played card makes (2026-12-09, Cameron). A card the
+## room ignores is "card_useless". Any other card is sorted by what it actually
+## did in this room (CardSoundTier: support gained plus opposition lost) into
+## "card_played_low", "card_played_mid" or "card_played_high"; a tier whose
+## entry has no file yet falls back to the plain "card_played", so a game with
+## only one card sound recorded still plays it for every card.
+func card_sound_name(result: Dictionary) -> String:
+	if bool(result.get("does_nothing", false)):
+		return "card_useless"
+	var tier := CardSoundTier.tier(result.get("applied", {}),
+		int(DataDB.balance.get("card_sound_low_max", 0)), int(DataDB.balance.get("card_sound_mid_max", 0)))
+	var tiered := "card_played_" + tier
+	return tiered if not str(_entry(tiered).get("file", "")).strip_edges().is_empty() else "card_played"
 
 
 func _on_gaffe_changed(_value: int, delta: int, _limit: int, is_final_warning: bool) -> void:

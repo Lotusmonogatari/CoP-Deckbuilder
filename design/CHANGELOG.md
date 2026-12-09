@@ -3327,3 +3327,12 @@ The first quick gate after the import found five failures, all fixed: Claude's L
 | Item | What changed |
 |---|---|
 | Decision | Cameron accepted the candidates `tools/voice_audit.py` still lists after Guide 1.1: about 266 mid-line ellipses (BI01, BI08, BI24 pilots), 89 Appeal lines and about 84 "house" or "bench" lines in the older generic rows, and about 380 near-duplicates. Nothing is to be changed for them. Future audits report only hits beyond these. |
+
+## Card sounds by strength (2026-12-09, Cameron)
+
+| Item | What changed |
+|---|---|
+| Rule | A played card is sorted into low, mid or high by what it actually did in the room: support gained plus opposition lost (after affinity and bar rules; guard, gaffe and draw do not count). Zero is low. New pure rule `CardSoundTier`; `Audio.card_sound_name()` picks the entry. |
+| Numbers | Two Balance rows (draft): `Card Sound: Low Max` 4 and `Card Sound: Mid Max` 9. Low is 0 to 4, mid 5 to 9, high 10 and up. |
+| Sounds | `sounds.json` has `card_played_low`, `card_played_mid` and `card_played_high` (blank files, so silent). A tier with no file plays the plain `card_played`; a card the room ignores still plays `card_useless`. No sound files exist yet, so nothing is heard until Cameron names one. |
+| Tests | `tests/test_card_sound_tier.gd` (9 tests). |
