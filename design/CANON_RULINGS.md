@@ -53,6 +53,8 @@
 | Law documents | One per bill, for passed bills only, found when the bill passes (`BIxx passed`). | LD47 to LD96, one per bill BI01 to BI50. |
 | Organization profiles | Built from Cameron's per-organization rulings (section 7), officers and patron bills. | LD120 to LD144, each found through a venue line. |
 | District documents | Written now and found through Capital Area lines, so every protagonist can read all four. | Not written yet. |
+| Songs | The 17 songs of Cameron's "Yezo Song Lyrics Compendium" (2026-12-08) are Library documents, found from the start for now: the seven ね3 album songs in the ね3 category, the debate-game vocal theme, the standalone single and the eight Sapporo Seasons songs in a new `songs` category (`codex.category_songs`). Each page gives the meaning, then the kanji, kana and English lyrics, in that order (Cameron, 2026-12-09). The ね3 concert video is on the Festival Sound page (祭りの音, まつり の ね). | LD145 to LD161; the ね3 category's "No member or song data yet" note is out of date. |
+| Yezo in Japanese | In Japanese lyrics Yezo is written in katakana, エゾ (the compendium's えぞ became エゾ). English text keeps "Yezo". | Two lines in LD147. |
 | Abstract groups | Kōenkai, Members of Parliament, Constituency Voters and the four party bodies get no Codex documents. | Seven abstract groups in total (section 7). |
 
 ## 6. Government structure (as of October 2018)
@@ -141,3 +143,4 @@ Cameron's answers to the per-organization questions. Officers and wants come fro
 | Date | Entry |
 |---|---|
 | 2026-12-07 | Rulings of 2026-12-06 and 2026-12-07 recorded from Cameron's "CoP Canon Rulings" document. Content Batch Q imported under them: 98 Library documents (50 laws, 22 records, 25 organizations, "Yezo at a Glance"), 47 venue lines, three Codex headings, and Cameron's BI19 and BI23 wording. |
+| 2026-12-09 | Song documents LD145 to LD161 imported from Cameron's Yezo Song Lyrics Compendium, with Yezo as エゾ in the Japanese lyrics and the ね3 concert video on LD152. |

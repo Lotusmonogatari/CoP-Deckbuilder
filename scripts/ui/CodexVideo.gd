@@ -7,7 +7,8 @@ extends RefCounted
 ## assets/video/<name>.png (a poster frame, because a stopped video draws nothing). tools/make_video.sh makes both from an mp4.
 ## <name> is lowercase ASCII (subject_slug_number, e.g. ne3_concert_1); the exporter refuses a Video column that names a missing file.
 ##
-## SOUND: the clip plays on the Music bus (so the Music slider is its volume) and the background playlist pauses while it plays.
+## SOUND: the clip plays on the Music bus (so the Music slider is its volume). The background playlist pauses in place when the clip starts
+## and carries on from the same spot when the clip finishes, is stopped, or the screen is closed.
 
 const FOLDER := "res://assets/video/"
 const VIDEO_EXTENSION := ".ogv"
@@ -56,14 +57,20 @@ static func play(panel: Overlay, video_name: String, title: String) -> void:
 	button.name = "VideoToggle"
 	button.custom_minimum_size = Vector2(0, OfficeFrameStyles.touch_height())
 	button.text = Text.say("codex.stop")
+	# The music is held in place while the clip's own sound plays, and carries on from the same spot the moment the clip
+	# ends, is stopped, or the screen is closed (Cameron, 2026-12-09).
 	button.pressed.connect(func() -> void:
 		if player.is_playing():
 			player.stop()
+			Audio.resume_music()
 			button.text = Text.say("codex.watch")
 		else:
+			Audio.pause_music()
 			player.play()
 			button.text = Text.say("codex.stop"))
-	player.finished.connect(func() -> void: button.text = Text.say("codex.watch"))
+	player.finished.connect(func() -> void:
+		Audio.resume_music()
+		button.text = Text.say("codex.watch"))
 	panel.closed.connect(func() -> void:
 		player.stop()
 		Audio.resume_music(), CONNECT_ONE_SHOT)

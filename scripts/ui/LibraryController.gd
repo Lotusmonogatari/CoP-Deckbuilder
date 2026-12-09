@@ -281,6 +281,7 @@ func _category_name(category: String) -> String:
 		"room_file": return Text.say("codex.category_room_file")
 		"party_platform": return Text.say("codex.category_party_platform")
 		"ne3": return Text.say("codex.category_ne3")
+		"songs": return Text.say("codex.category_songs")
 		"history": return Text.say("codex.category_history")
 		"minister_profile": return Text.say("codex.category_minister_profile")
 		"law": return Text.say("codex.category_law")

@@ -3362,3 +3362,14 @@ Cameron's `Card_Sound_Low_1`, `_Mid_1` and `_High_1` (`.ogg` for the game, `.wav
 | Tests | `tests/test_codex_video.gd`: every named video is lowercase ASCII, has a file and a poster, loads as a video stream, a missing one shows no button, and closing the screen stops the clip. |
 | Not done | How to Play still has its own video box (16:9, `assets/howto/`); it was not changed. Playback on a real phone is untested (the M6 build). Originals stay outside the repo (GitHub's 100 MB limit). |
 
+## The Yezo song compendium in the Codex; music pauses for the video (2026-12-09, Cameron)
+
+| Part | What changed |
+|---|---|
+| Songs | 17 Library documents, LD145 to LD161, from Cameron's "Yezo Song Lyrics Compendium", all found from the start for now (Unlock `start`). The seven ね3 album songs sit in the ね3 category after the ね3 page (Order 2 to 8); the other ten (the debate-game vocal theme, the standalone single, the eight Sapporo Seasons songs) are in a new **Songs** category. A page gives the Japanese title with its reading, a kicker with the collection and track, the meaning, then the kanji, kana and English lyrics in that order. |
+| Yezo | In the Japanese lyrics Yezo is written エゾ (two lines in LD147); English text keeps "Yezo". |
+| Video | The ね3 concert moves from the ね3 page (LD02) to the Festival Sound page, LD152 (祭りの音, まつり の ね). |
+| Music | The background music pauses in place when the video starts and carries on from the same spot when the video ends, is stopped, or the screen closes (it used to resume only on close). |
+| Code | One new category name (`songs`) in the exporter and `LibraryController`, one Text row (`codex.category_songs`), and a test for the music pause. The Japanese font was re-cut for the new kanji. |
+| Checks | Merged at Cameron's instruction without the full gate; only the unit tests for the Codex and the video were run. |
+

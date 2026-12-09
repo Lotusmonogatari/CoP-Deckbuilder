@@ -53,3 +53,28 @@ func test_the_player_stops_and_the_music_resumes_when_the_panel_closes() -> void
 	assert_eq(player.bus, Audio.MUSIC, "the clip's sound is on the Music bus")
 	panel.close()
 	assert_false(player.is_playing(), "closing the panel stops the clip")
+
+
+func test_the_music_pauses_while_the_clip_plays_and_resumes_when_it_finishes() -> void:
+	var video := ""
+	for name_in_data in _named_videos():
+		video = name_in_data
+		break
+	if video.is_empty():
+		pending("no document names a video")
+		return
+	Audio.play_music("music_office")   # a music player exists whatever the playlist holds
+	var music := Audio.get("_music") as AudioStreamPlayer
+	var panel := Overlay.new()
+	add_child_autofree(panel)
+	CodexVideo.play(panel, video, "Test")
+	assert_true(music.stream_paused, "the music is held in place while the clip plays")
+	var player := panel.find_child("VideoPlayer", true, false) as VideoStreamPlayer
+	player.stop()
+	player.finished.emit()   # the clip reaches its end (a finished player is no longer playing)
+	assert_false(music.stream_paused, "the music carries on when the clip finishes")
+	var toggle := panel.find_child("VideoToggle", true, false) as Button
+	toggle.pressed.emit()   # Watch again
+	assert_true(music.stream_paused, "playing the clip again holds the music again")
+	toggle.pressed.emit()   # Stop
+	assert_false(music.stream_paused, "stopping the clip lets the music carry on")
