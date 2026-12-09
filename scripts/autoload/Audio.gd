@@ -43,6 +43,8 @@ const EFFECT_VOICES := 6
 
 var _effect_players: Array[AudioStreamPlayer] = []
 var _next_effect := 0
+## The card sound picked last, so a card with several variants does not repeat one.
+var _last_card_sound := ""
 var _music: AudioStreamPlayer = null
 var _speech: AudioStreamPlayer = null
 
@@ -234,18 +236,64 @@ func _on_card_played(_card_id: String, result: Dictionary) -> void:
 
 
 ## Which sounds.json entry a played card makes (2026-12-09, Cameron). A card the
-## room ignores is "card_useless". Any other card is sorted by what it actually
-## did in this room (CardSoundTier: support gained plus opposition lost) into
-## "card_played_low", "card_played_mid" or "card_played_high"; a tier whose
-## entry has no file yet falls back to the plain "card_played", so a game with
-## only one card sound recorded still plays it for every card.
+## room ignores sounds from "card_useless". Any other card is sorted by what it
+## actually did in this room (CardSoundTier: support gained plus opposition
+## lost) into the stem "card_played_low", "card_played_mid" or "card_played_high".
+## Each stem can have numbered variants (card_played_low_1, _2, _3 ...): one is
+## picked at random, never the same one twice running when there is a choice. A
+## tier with no file at all falls back to the stem "card_played" (and its
+## numbered variants), so a game with one card sound recorded plays it for every card.
 func card_sound_name(result: Dictionary) -> String:
+	var candidates := card_sound_candidates(result)
+	if candidates.size() > 1:
+		candidates.erase(_last_card_sound)
+	_last_card_sound = candidates[randi() % candidates.size()]
+	return _last_card_sound
+
+
+## Every sounds.json entry that could play for this card, in numeric order. Never
+## empty: with no file anywhere it holds the plain stem, which plays nothing.
+func card_sound_candidates(result: Dictionary) -> Array[String]:
+	var found: Array[String] = []
 	if bool(result.get("does_nothing", false)):
-		return "card_useless"
+		found = sound_variants("card_useless")
+		if found.is_empty():
+			found.append("card_useless")
+		return found
 	var tier := CardSoundTier.tier(result.get("applied", {}),
 		int(DataDB.balance.get("card_sound_low_max", 0)), int(DataDB.balance.get("card_sound_mid_max", 0)))
-	var tiered := "card_played_" + tier
-	return tiered if not str(_entry(tiered).get("file", "")).strip_edges().is_empty() else "card_played"
+	found = sound_variants("card_played_" + tier)
+	if found.is_empty():
+		found = sound_variants("card_played")
+	if found.is_empty():
+		found.append("card_played")
+	return found
+
+
+## The sounds.json entries for one stem that have a file: the bare stem itself,
+## then stem_1, stem_2 ... in number order. "card_played" does not pick up
+## "card_played_low_1", because "low_1" is not a number.
+func sound_variants(stem: String) -> Array[String]:
+	var numbered: Dictionary = {}
+	var found: Array[String] = []
+	if _has_file(stem):
+		found.append(stem)
+	for key: Variant in DataDB.sounds.keys():
+		var sound_name := str(key)
+		if not sound_name.begins_with(stem + "_"):
+			continue
+		var tail := sound_name.substr(stem.length() + 1)
+		if tail.is_valid_int() and int(tail) >= 0 and _has_file(sound_name):
+			numbered[int(tail)] = sound_name
+	var numbers := numbered.keys()
+	numbers.sort()
+	for number: Variant in numbers:
+		found.append(str(numbered[number]))
+	return found
+
+
+func _has_file(sound_name: String) -> bool:
+	return not str(_entry(sound_name).get("file", "")).strip_edges().is_empty()
 
 
 func _on_gaffe_changed(_value: int, delta: int, _limit: int, is_final_warning: bool) -> void:

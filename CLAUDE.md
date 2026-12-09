@@ -460,3 +460,4 @@ The September and October 2026 work is summarized at the top of `design/CHANGELO
 - Voice and Tone Guide adopted; `tools/voice_audit.py` checks content against it (2026-12-08, Cameron; branch `ccr-f53f8c6a-hvcfh4`)
 - Cameron's 2026-12-08 workbook (836 text edits) and Voice and Tone Guide 1.1 (2026-12-08, Cameron; branch `ccr-f53f8c6a-hvcfh4`)
 - Card sounds by strength: low, mid and high tiers from the room's applied values (2026-12-09, Cameron; branch `ccr-f53f8c6a-hvcfh4`)
+- Card sounds read numbered variants: `card_played_low_1`, `_2` and so on, so new files need no code (2026-12-09, Cameron; branch `ccr-f53f8c6a-hvcfh4`)

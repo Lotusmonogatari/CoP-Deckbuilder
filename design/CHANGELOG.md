@@ -3336,3 +3336,13 @@ The first quick gate after the import found five failures, all fixed: Claude's L
 | Numbers | Two Balance rows (draft): `Card Sound: Low Max` 4 and `Card Sound: Mid Max` 9. Low is 0 to 4, mid 5 to 9, high 10 and up. |
 | Sounds | `sounds.json` has `card_played_low`, `card_played_mid` and `card_played_high` (blank files, so silent). A tier with no file plays the plain `card_played`; a card the room ignores still plays `card_useless`. No sound files exist yet, so nothing is heard until Cameron names one. |
 | Tests | `tests/test_card_sound_tier.gd` (9 tests). |
+
+## Card sounds read numbered variants (2026-12-09, Cameron)
+
+| Part | What changed |
+|---|---|
+| Names | The tier sounds are now `card_played_low_1`, `card_played_mid_1`, `card_played_high_1` (renamed from `..._low` and so on; they were blank, so nothing audible changed). The game reads each stem plus a number: `card_played_low_2`, `_3` and so on. |
+| Adding sounds | A new variant is one new row in `data/sounds.json` with its file; no code change. Numbers run in order and may skip. A blank file is ignored. |
+| Choice | One variant is picked at random, never the same twice running. A tier with no file at all falls back to the `card_played` stem (also numbered); a card the room ignores uses `card_useless` (also numbered). |
+| Tests | `tests/test_card_sound_tier.gd` (15 tests): number order, blank skipped, a stem does not borrow another stem's numbers, no immediate repeat. |
+| Checks | Merged at Cameron's instruction without the full gate; only this unit test file was run. |

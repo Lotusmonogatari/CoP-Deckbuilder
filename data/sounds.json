@@ -22,9 +22,11 @@
   "BO1 and KH1 (assets/audio/songs/) are songs inside the story, not background music.",
   "",
   "CARD SOUNDS BY STRENGTH (2026-12-09, Cameron). A played card is sorted by what it did in the room (support gained plus",
-  "opposition lost) into card_played_low, card_played_mid or card_played_high. The two limits are the Balance rows",
-  "Card Sound: Low Max and Card Sound: Mid Max. A tier with no file plays card_played instead, and a card the room",
-  "ignores plays card_useless.",
+  "opposition lost) into the stems card_played_low, card_played_mid or card_played_high. The two limits are the Balance",
+  "rows Card Sound: Low Max and Card Sound: Mid Max. Each stem is read as stem_1, stem_2, stem_3 and so on: to add a",
+  "variant, add a row named card_played_low_2 (any number) with its file, no code change; the game picks one at random,",
+  "never the same twice running. A tier with no file anywhere plays the card_played stem instead, and a card the room",
+  "ignores plays card_useless (also numbered: card_useless_1, _2 ...).",
   "",
   "THE BUSES. Four (plus Master), so they can be mixed and muted separately; the Sound",
   "card in Administration has one slider each (Cues is the speech bus):",
@@ -71,19 +73,19 @@
   "card_played": {
    "file": "",
    "bus": "effects",
-   "when": "any card leaves the hand; also what any strength tier below plays when that tier has no file yet"
+   "when": "any card leaves the hand; also what any strength tier below plays when that tier has no file yet (card_played_1, _2 ... also count)"
   },
-  "card_played_low": {
+  "card_played_low_1": {
    "file": "",
    "bus": "effects",
    "when": "a card that moved the room a little: support gained plus opposition lost is at or under Balance Card Sound: Low Max"
   },
-  "card_played_mid": {
+  "card_played_mid_1": {
    "file": "",
    "bus": "effects",
    "when": "a card of middling effect: above the low limit, up to Balance Card Sound: Mid Max"
   },
-  "card_played_high": {
+  "card_played_high_1": {
    "file": "",
    "bus": "effects",
    "when": "a card that moved the room a lot: support gained plus opposition lost is above Balance Card Sound: Mid Max"

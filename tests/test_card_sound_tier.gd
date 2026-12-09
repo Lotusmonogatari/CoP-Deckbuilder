@@ -60,21 +60,72 @@ func test_a_card_the_room_ignores_is_the_useless_sound_whatever_it_did() -> void
 
 func test_a_tier_with_no_file_falls_back_to_the_plain_card_sound() -> void:
 	for tier in ["low", "mid", "high"]:
-		DataDB.sounds["card_played_" + tier]["file"] = ""
+		DataDB.sounds["card_played_" + tier + "_1"]["file"] = ""
 	var result := {"applied": {"gained": _mid() + 1, "opponent_lost": 0}}
 	assert_eq(Audio.card_sound_name(result), "card_played")
 
 
 func test_a_tier_with_a_file_plays_its_own_sound() -> void:
-	DataDB.sounds["card_played_high"]["file"] = "effects/high.ogg"
-	DataDB.sounds["card_played_mid"]["file"] = ""
-	assert_eq(Audio.card_sound_name({"applied": {"gained": _mid() + 1, "opponent_lost": 0}}), "card_played_high")
+	DataDB.sounds["card_played_high_1"]["file"] = "effects/high.ogg"
+	DataDB.sounds["card_played_mid_1"]["file"] = ""
+	assert_eq(Audio.card_sound_name({"applied": {"gained": _mid() + 1, "opponent_lost": 0}}), "card_played_high_1")
 	assert_eq(Audio.card_sound_name({"applied": {"gained": _low() + 1, "opponent_lost": 0}}), "card_played",
 		"the mid tier has no file, so it falls back")
 
 
+func test_numbered_variants_are_listed_in_number_order_and_blank_ones_skipped() -> void:
+	DataDB.sounds["card_played_low_1"]["file"] = "effects/a.ogg"
+	DataDB.sounds["card_played_low_10"] = {"file": "effects/c.ogg", "bus": "effects"}
+	DataDB.sounds["card_played_low_2"] = {"file": "effects/b.ogg", "bus": "effects"}
+	DataDB.sounds["card_played_low_3"] = {"file": "", "bus": "effects"}
+	assert_eq(Audio.sound_variants("card_played_low"),
+		["card_played_low_1", "card_played_low_2", "card_played_low_10"] as Array[String])
+
+
+func test_a_stem_does_not_pick_up_another_stems_variants() -> void:
+	DataDB.sounds["card_played_low_1"]["file"] = "effects/a.ogg"
+	DataDB.sounds["card_played"]["file"] = "effects/plain.ogg"
+	assert_eq(Audio.sound_variants("card_played"), ["card_played"] as Array[String],
+		"card_played_low_1 belongs to the low stem, not the plain one")
+
+
+func test_the_bare_stem_counts_as_a_variant_too() -> void:
+	DataDB.sounds["card_played_low"] = {"file": "effects/bare.ogg", "bus": "effects"}
+	DataDB.sounds["card_played_low_1"]["file"] = "effects/a.ogg"
+	assert_eq(Audio.sound_variants("card_played_low"), ["card_played_low", "card_played_low_1"] as Array[String])
+
+
+func test_a_card_picks_among_its_tiers_variants_and_never_repeats_one_twice_running() -> void:
+	DataDB.sounds["card_played_low_1"]["file"] = "effects/a.ogg"
+	DataDB.sounds["card_played_low_2"] = {"file": "effects/b.ogg", "bus": "effects"}
+	DataDB.sounds["card_played_low_3"] = {"file": "effects/c.ogg", "bus": "effects"}
+	var result := {"applied": {"gained": _low(), "opponent_lost": 0}}
+	var allowed := Audio.card_sound_candidates(result)
+	assert_eq(allowed.size(), 3)
+	var previous := ""
+	for _i in 40:
+		var picked := Audio.card_sound_name(result)
+		assert_true(picked in allowed, "%s is one of the low variants" % picked)
+		assert_ne(picked, previous, "the same variant did not play twice running")
+		previous = picked
+
+
+func test_a_tier_with_variants_in_another_tier_falls_back_only_when_it_has_none() -> void:
+	DataDB.sounds["card_played_low_2"] = {"file": "effects/b.ogg", "bus": "effects"}
+	assert_eq(Audio.card_sound_candidates({"applied": {"gained": _mid() + 1, "opponent_lost": 0}}),
+		["card_played"] as Array[String], "the high tier has no file and the plain stem is blank, so the silent plain stem")
+
+
+func test_the_useless_sound_can_have_variants_too() -> void:
+	DataDB.sounds["card_useless_1"] = {"file": "effects/u1.ogg", "bus": "effects"}
+	DataDB.sounds["card_useless_2"] = {"file": "effects/u2.ogg", "bus": "effects"}
+	DataDB.sounds["card_useless"]["file"] = ""
+	assert_eq(Audio.card_sound_candidates({"does_nothing": true}),
+		["card_useless_1", "card_useless_2"] as Array[String])
+
+
 func test_all_three_tier_entries_exist_on_the_effects_bus() -> void:
 	for tier in ["low", "mid", "high"]:
-		var entry: Variant = DataDB.sounds.get("card_played_" + tier)
-		assert_true(entry is Dictionary, "sounds.json has card_played_%s" % tier)
+		var entry: Variant = DataDB.sounds.get("card_played_%s_1" % tier)
+		assert_true(entry is Dictionary, "sounds.json has card_played_%s_1" % tier)
 		assert_eq(str((entry as Dictionary).get("bus")), "effects")

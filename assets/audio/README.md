@@ -8,7 +8,7 @@
 Other sounds (effects, button sounds, voice lines) are still empty: drop an `.ogg` in here and name it in
 `data/sounds.json` against the moment it belongs to (`card_played`, `gaffe_final`, `battle_won` and the rest).
 
-**Card sounds are tiered by strength** (2026-12-09): `card_played_low`, `card_played_mid` and `card_played_high` are chosen by what the card did in the room (support gained plus opposition lost); the limits are the Balance rows `Card Sound: Low Max` (4) and `Card Sound: Mid Max` (9). A tier with no file plays the plain `card_played`, and a card the room ignores plays `card_useless`.
+**Card sounds are tiered by strength** (2026-12-09): a played card sounds from the stem `card_played_low`, `card_played_mid` or `card_played_high`, chosen by what the card did in the room (support gained plus opposition lost); the limits are the Balance rows `Card Sound: Low Max` (4) and `Card Sound: Mid Max` (9). **Each stem is read with a number on the end** (`card_played_low_1`, `card_played_low_2`, `card_played_low_3` ...): to add a sound, add a row with the next number in `data/sounds.json` and drop the file in; no code change. One is picked at random, never the same twice running. A tier with no file anywhere plays the plain `card_played` stem (also numbered), and a card the room ignores plays `card_useless` (also numbered).
 Nothing in any script needs to change. A blank filename is a no-op, and a filename pointing at a file that is not here
 logs one line and is ignored.
 
