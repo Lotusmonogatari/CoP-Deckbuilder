@@ -110,7 +110,7 @@ The dues limit (`dues_limit_cap_percent` of the Funds cap: 90,000円 at the star
 
 Balance and Rules rows whose key is named in no catalog row's Amount, Caps, Inputs, Source or Difficulty (a warning, not a failure). 81 presentation levers (images, scrolling, cue timing, colours and the like) are left out of this list.
 
-319 levers in 70 groups (by the first word of the key):
+321 levers in 71 groups (by the first word of the key):
 
 - **accusation** (1): `accusation_triggers`
 - **audience** (1): `audience_scale_largest_bonus`
@@ -122,6 +122,7 @@ Balance and Rules rows whose key is named in no catalog row's Amount, Caps, Inpu
 - **calendar** (1): `calendar_eras`
 - **campaign** (21): `campaign_announcer_district_bonus`, `campaign_announcer_voters_bonus`, `campaign_fundraise_yield`, `campaign_fundraiser_multiplier_tier_0`, `campaign_fundraiser_multiplier_tier_1`, `campaign_fundraiser_multiplier_tier_2`, `campaign_moments_per_week_late`, `campaign_organizer_letters_bonus`, `campaign_organizer_mailings_national`, `campaign_staff_hire_capital`, `campaign_staff_hire_yen`, `campaign_van_tier_0_cost`, `campaign_van_tier_1_cost`, `campaign_van_tier_2_cost`, `campaign_banner_parties`, `campaign_banner_spare_party`, `campaign_committee_org`, `campaign_office_open_date`, `campaign_skin`, `campaign_van_speech_penalty_orgs`, `campaign_van_voters_org`
 - **cap** (9): `cap_call_finance_min_standing`, `cap_call_finance_standing`, `cap_call_finance_xp`, `cap_call_finance_yen`, `cap_call_min_support`, `cap_call_party_support`, `cap_call_xp`, `cap_call_yen`, `cap_call_finance_org`
+- **card** (2): `card_sound_low_max`, `card_sound_mid_max`
 - **claim** (1): `claim_repeat_weeks`
 - **colleague** (2): `colleague_lend_reward_scandal`, `colleague_lend_segment`
 - **credibility** (1): `credibility_debit_recovery_percent`
