@@ -487,5 +487,7 @@
   "vote_read_good_from": 50,
   "vote_read_confirm_staff_tier": 2,
   "vote_read_confirm_whips": 1,
+  "card_sound_low_max": 4,
+  "card_sound_mid_max": 9,
   "xp_tiers": {}
 }

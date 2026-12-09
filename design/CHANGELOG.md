@@ -3321,3 +3321,28 @@ The first quick gate after the import found five failures, all fixed: Claude's L
 | Workbook | 836 text edits applied from Cameron's workbook: the 300 staff briefing lines before each Floor Debate (TD3095 to TD3394) rewritten, 198 opponent and 112 player cue rows reworded (invented ministries replaced by canon ones, tighter lines), and 13 card flavor cues (C06, C12, C13, C28, C31, C37, C38, C49, C54, C60, C65, C66, C70). Applied cell by cell with the workbook tool so the formulas stay intact; every other tab was identical. |
 | Guides | `design/VOICE_AND_TONE_GUIDE.md` and `design/FLOOR_DEBATE_VOICE.md` are now version 1.1. Changes: gendered words only for a specific character; "points" and "room" judged by context; "anyone" allowed; card titles exempt; canon government names only; a table of what each staff speaker says before a Floor Debate. |
 | Audit tool | `tools/voice_audit.py` follows 1.1 (general kin words, "room at the table", "talking points" and "anyone" no longer flagged; invented ministry names and long staff replies flagged). It now finds about 840 candidates, down from about 2,800: the staff-line duplicates are gone. What is left is mostly the three pilot bills' ellipses (266), 89 Appeal lines and 84 "house" or "bench" lines in the older generic rows, and about 380 near-duplicates. |
+
+## Voice audit candidates accepted (2026-12-08, Cameron)
+
+| Item | What changed |
+|---|---|
+| Decision | Cameron accepted the candidates `tools/voice_audit.py` still lists after Guide 1.1: about 266 mid-line ellipses (BI01, BI08, BI24 pilots), 89 Appeal lines and about 84 "house" or "bench" lines in the older generic rows, and about 380 near-duplicates. Nothing is to be changed for them. Future audits report only hits beyond these. |
+
+## Card sounds by strength (2026-12-09, Cameron)
+
+| Item | What changed |
+|---|---|
+| Rule | A played card is sorted into low, mid or high by what it actually did in the room: support gained plus opposition lost (after affinity and bar rules; guard, gaffe and draw do not count). Zero is low. New pure rule `CardSoundTier`; `Audio.card_sound_name()` picks the entry. |
+| Numbers | Two Balance rows (draft): `Card Sound: Low Max` 4 and `Card Sound: Mid Max` 9. Low is 0 to 4, mid 5 to 9, high 10 and up. |
+| Sounds | `sounds.json` has `card_played_low`, `card_played_mid` and `card_played_high` (blank files, so silent). A tier with no file plays the plain `card_played`; a card the room ignores still plays `card_useless`. No sound files exist yet, so nothing is heard until Cameron names one. |
+| Tests | `tests/test_card_sound_tier.gd` (9 tests). |
+
+## Card sounds read numbered variants (2026-12-09, Cameron)
+
+| Part | What changed |
+|---|---|
+| Names | The tier sounds are now `card_played_low_1`, `card_played_mid_1`, `card_played_high_1` (renamed from `..._low` and so on; they were blank, so nothing audible changed). The game reads each stem plus a number: `card_played_low_2`, `_3` and so on. |
+| Adding sounds | A new variant is one new row in `data/sounds.json` with its file; no code change. Numbers run in order and may skip. A blank file is ignored. |
+| Choice | One variant is picked at random, never the same twice running. A tier with no file at all falls back to the `card_played` stem (also numbered); a card the room ignores uses `card_useless` (also numbered). |
+| Tests | `tests/test_card_sound_tier.gd` (15 tests): number order, blank skipped, a stem does not borrow another stem's numbers, no immediate repeat. |
+| Checks | Merged at Cameron's instruction without the full gate; only this unit test file was run. |
