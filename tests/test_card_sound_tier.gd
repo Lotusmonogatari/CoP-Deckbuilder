@@ -7,6 +7,11 @@ var _saved_sounds: Dictionary = {}
 
 func before_each() -> void:
 	_saved_sounds = DataDB.sounds.duplicate(true)
+	# Start every test from "no card sound has a file", whatever files the game ships with,
+	# so each test says exactly which sounds it has.
+	for sound_name: Variant in DataDB.sounds.keys():
+		if str(sound_name).begins_with("card_"):
+			DataDB.sounds[sound_name]["file"] = ""
 
 
 func after_each() -> void:

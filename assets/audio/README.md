@@ -13,3 +13,5 @@ Nothing in any script needs to change. A blank filename is a no-op, and a filena
 logs one line and is ignored.
 
 File names are plain ASCII (the exporter refuses accents). `.ogg` is the safe choice on both phones.
+
+**Card sound files (2026-12-09):** `effects/Card_Sound_Low_1.ogg`, `Card_Sound_Mid_1.ogg` and `Card_Sound_High_1.ogg` are wired to `card_played_low_1`, `card_played_mid_1` and `card_played_high_1`. The matching `.wav` files are the sources and are not read by the game.

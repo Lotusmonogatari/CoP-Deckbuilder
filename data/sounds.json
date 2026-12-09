@@ -76,17 +76,17 @@
    "when": "any card leaves the hand; also what any strength tier below plays when that tier has no file yet (card_played_1, _2 ... also count)"
   },
   "card_played_low_1": {
-   "file": "",
+   "file": "effects/Card_Sound_Low_1.ogg",
    "bus": "effects",
    "when": "a card that moved the room a little: support gained plus opposition lost is at or under Balance Card Sound: Low Max"
   },
   "card_played_mid_1": {
-   "file": "",
+   "file": "effects/Card_Sound_Mid_1.ogg",
    "bus": "effects",
    "when": "a card of middling effect: above the low limit, up to Balance Card Sound: Mid Max"
   },
   "card_played_high_1": {
-   "file": "",
+   "file": "effects/Card_Sound_High_1.ogg",
    "bus": "effects",
    "when": "a card that moved the room a lot: support gained plus opposition lost is above Balance Card Sound: Mid Max"
   },
