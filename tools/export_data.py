@@ -1473,7 +1473,7 @@ SHEETS = {
         "key": "claim_id",
         "id_pattern": r"^[RSH]\d+$",
         "optional_sheet": True,
-        "optional": ["Claim (EN)", "Fits", "Target", "Source", "Status", "Note"],
+        "optional": ["Claim (EN)", "Fits", "Target", "Source", "Note"],
         "columns": [
             ("ID", "claim_id", "id"),
             ("Kind", "kind", "str"),
@@ -1481,7 +1481,6 @@ SHEETS = {
             ("Fits", "fits", "id_list"),
             ("Target", "target", "str"),
             ("Source", "source", "str"),
-            ("Status", "status", "str"),
             ("Note", "note", "str"),
         ],
     },
@@ -4653,7 +4652,6 @@ def check_election_cycles(data, report):
 
 
 ACCUSER_GENDERS = ("Male", "Female")   # blank reads they/their/them
-CLAIM_STATUSES = ("Draft", "To write", "Approved")
 CLAIM_KINDS = ("Rumor!", "Scandal!")
 CLAIM_TARGETS = ("Player", "Colleague", "Either")
 CLAIM_SOURCES = ("Blunder!", "Hand-made")
@@ -4695,8 +4693,6 @@ def check_accusation_pool(data, report):
             report.error("Claims", f"{cid} has Source '{row.get('source')}' — expected {' or '.join(CLAIM_SOURCES)} or blank")
         if cid and cid[0] == "H" and row.get("source") not in (None, "Hand-made"):
             report.error("Claims", f"{cid} starts with H (hand-made) but its Source is '{row.get('source')}'")
-        if row.get("status") not in (None, *CLAIM_STATUSES):
-            report.error("Claims", f"{cid} has Status '{row.get('status')}' — expected {', '.join(CLAIM_STATUSES)} or blank")
         for tag in row.get("fits") or []:
             if tag != "any" and tag not in tags:
                 report.error("Claims", f"{cid} Fits '{tag}', which no organization likes or dislikes (Organization Tastes) and is not 'any'")
@@ -4706,8 +4702,8 @@ def check_accusation_pool(data, report):
             report.error("Claims", f"{cid} text uses {{{slot}}}, which the game does not fill")
         if "colleague" in used and row.get("target") not in ("Colleague", "Either"):
             report.error("Claims", f"{cid} text uses {{colleague}} but its Target is '{row.get('target')}'")
-        if row.get("status") == "Approved" and not text:
-            report.error("Claims", f"{cid} is Approved but has no Claim (EN)")
+        if not text:
+            report.warn("Claims", f"{cid} has no Claim (EN) yet: it is not drawn until it has text")
     # Rules accusation_triggers (temporary, 2026-11-29): "H01:Reputation<5; H06:Reputation<5", each a Hand-made claim and one of the four meters.
     hand = {str(c.get("claim_id")) for c in data.get("claims", []) if c.get("source") == "Hand-made"}
     metas = {str(r.get("name_en")) for r in data.get("sanban", [])} if isinstance(data.get("sanban"), list) else set()

@@ -7,8 +7,8 @@ func _accuser(id: String, org: String, title: String = "Chair") -> Dictionary:
 	return {"accuser_id": id, "accuser": "A " + id, "title": title, "group": "G " + org, "tracked_org": org}
 
 
-func _claim(id: String, kind: String, fits: Array, target: String = "Player", source: String = "Blunder!", status: String = "Approved") -> Dictionary:
-	return {"claim_id": id, "kind": kind, "claim_en": "text " + id, "fits": fits, "target": target, "source": source, "status": status}
+func _claim(id: String, kind: String, fits: Array, target: String = "Player", source: String = "Blunder!") -> Dictionary:
+	return {"claim_id": id, "kind": kind, "claim_en": "text " + id, "fits": fits, "target": target, "source": source}
 
 
 # --- Who accuses ---------------------------------------------------------------------------------------------------
@@ -51,9 +51,9 @@ func test_an_accuser_speaks_for_the_chosen_organization_only() -> void:
 
 # --- What is claimed -----------------------------------------------------------------------------------------------
 
-func test_a_claim_is_of_the_right_kind_source_and_target_and_approved() -> void:
+func test_a_claim_is_of_the_right_kind_source_and_target_and_has_text() -> void:
 	var rows := [_claim("R01", "Rumor!", ["any"]), _claim("S01", "Scandal!", ["any"]), _claim("R02", "Rumor!", ["any"], "Colleague"),
-		_claim("R03", "Rumor!", ["any"], "Player", "Blunder!", "Draft"), _claim("H01", "Rumor!", ["any"], "Player", "Hand-made"),
+		{"claim_id": "R03", "kind": "Rumor!", "claim_en": "", "fits": ["any"], "target": "Player", "source": "Blunder!"}, _claim("H01", "Rumor!", ["any"], "Player", "Hand-made"),
 		_claim("R04", "Rumor!", ["any"], "Either")]
 	var drawn := {}
 	for roll: float in [0.0, 0.3, 0.6, 0.99]:

@@ -15,7 +15,6 @@ const TARGET_COLLEAGUE := "colleague"
 
 ## The word each kind carries in the Claims tab's Kind column and the Outlets tab's Lodges column.
 const KIND_WORD := {RUMOR: "Rumor!", SCANDAL: "Scandal!"}
-const APPROVED := "Approved"
 const SOURCE_BLUNDER := "Blunder!"
 const SOURCE_HAND := "Hand-made"
 const REACH_NATIONAL := "National"
@@ -101,7 +100,7 @@ static func target_fits(column: String, target: String) -> bool:
 	return column == ("Player" if target == TARGET_PLAYER else "Colleague")
 
 
-## The claim: an approved row of the right Kind, Source and Target, not used in the last Balance claim_repeat_weeks. Among them, the rows whose Fits share a
+## The claim: a row with text, of the right Kind, Source and Target, not used in the last Balance claim_repeat_weeks. Among them, the rows whose Fits share a
 ## tag with what the organization likes (`likes`); else the rows that fit "any"; else any of them. `history` is {claim_id: day it was lodged}. {} when none.
 static func pick_claim(claims: Array, kind: String, target: String, source: String, likes: Array, history: Dictionary, today: int, roll: float) -> Dictionary:
 	var window := Levers.whole("claim_repeat_weeks") * DAYS_PER_WEEK
@@ -109,7 +108,7 @@ static func pick_claim(claims: Array, kind: String, target: String, source: Stri
 		if not (row is Dictionary):
 			return false
 		var claim := row as Dictionary
-		if str(claim.get("status", "")) != APPROVED or str(claim.get("kind", "")) != str(KIND_WORD.get(kind, "")):
+		if str(claim.get("claim_en", "")).is_empty() or claim.get("claim_en") == null or str(claim.get("kind", "")) != str(KIND_WORD.get(kind, "")):
 			return false
 		if str(claim.get("source", "")) != source or not target_fits(str(claim.get("target", "")), target):
 			return false

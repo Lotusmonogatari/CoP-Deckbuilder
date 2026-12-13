@@ -3394,3 +3394,7 @@ Cameron's `Card_Sound_Low_1`, `_Mid_1` and `_High_1` (`.ogg` for the game, `.wav
 | Visitors tab | A row whose ID is a CA, CB, DI or VEN ID borrows its blank Visitor (EN), Visitor (JP), Romaji and Role from Area Characters; a name typed in Visitors wins. The picture already follows the ID prefix. A row still unnamed is left out of `visitors.json` until it is named (22 rows today). Such a visitor still needs rooms, questions and rewards. |
 | Genderless rule | The genderless test covers events, notices and venue lines only, so it needed no exemption; the gender comes from the Accusers tab. |
 | Checks | `tools/verify.sh --quick`, the accusation card click test, and a screenshot of the card. |
+
+## 2026-12-13: No "Approved" check on the accusation pool (Cameron; branch `ccr-f53f8c6a-hvcfh4`)
+
+The Claims tab's Status column is no longer read, so the pool runs like the other tabs: a claim is drawn when it has text (a claim row with no text is a warning, not drawn), an accuser when its row is complete. The check for "Approved" is gone from the exporter, the rules, `GameState` and the tests.

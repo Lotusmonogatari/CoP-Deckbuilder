@@ -2525,7 +2525,7 @@ func _draw_accusation(entry: Dictionary) -> Dictionary:
 		claim = Accusations.pick_claim(DataDB.claims, kind, target, Accusations.SOURCE_BLUNDER, likes, claim_history, today, Accusations.draw(run_seed, counter, "claim"))
 	else:
 		claim = _pool_row(DataDB.claims, "claim_id", str(entry["claim_id"]))
-		if str(claim.get("status", "")) != Accusations.APPROVED:
+		if claim.get("claim_en") == null or str(claim.get("claim_en", "")).is_empty():
 			claim = {}
 	var outlet := Accusations.pick_outlet(DataDB.outlets, kind, Accusations.draw(run_seed, counter, "outlet"))
 	if claim.is_empty() or outlet.is_empty():
