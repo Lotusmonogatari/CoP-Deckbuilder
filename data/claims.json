@@ -192,7 +192,7 @@
   {
     "claim_id": "R16",
     "kind": "Rumor!",
-    "claim_en": "{accuser_full} says the arcade shop owners have heard {player} met a chain store's site manager over lunch.",
+    "claim_en": "{accuser_full} says the shōtengai shop owners have heard {player} met a chain store's site manager over lunch.",
     "fits": [
       "local",
       "shōtengai",

@@ -3373,3 +3373,13 @@ Cameron's `Card_Sound_Low_1`, `_Mid_1` and `_High_1` (`.ogg` for the game, `.wav
 | Code | One new category name (`songs`) in the exporter and `LibraryController`, one Text row (`codex.category_songs`), and a test for the music pause. The Japanese font was re-cut for the new kanji. |
 | Checks | Merged at Cameron's instruction without the full gate; only the unit tests for the Codex and the video were run. |
 
+
+## 2026-12-13: Cameron's 12-12 and 12-13 uploads assessed; "arcade" becomes shōtengai; a plate behind the red gaffe counter (Cameron; branch `ccr-f53f8c6a-hvcfh4`)
+
+| Part | What changed |
+|---|---|
+| Uploads | Two workbook uploads and about 200 pictures (Capitol, Capital Area and District people, accuser pictures). Area Characters grew from 128 to 250 rows, 120 of them placeholders (a Note and a picture, no Name); Visitors gained 22 ID-only rows (DI and CA); Accusers gained a Gender column and lost Status and Note. |
+| Exporter | An Area Characters row with no Name is no longer an error: it is left out of `data/area_characters.json` until named, with a note in the report (like an unfinished Library Document). Visitors rows whose ID is not VI## were already skipped. |
+| Wording | 72 cells across Visitor Questions, Opponent Cues, Player Cues, Transition Dialogue, Event Choices, Venue Lines, Library Documents, Claims and Places say "shōtengai" ("shopping street" for "shopping arcade"; "Wakkanai Central Shōtengai"). "An arcade" became "a shōtengai"; plurals use the same word. |
+| Place tokens | A place name that opens with "The" ("The Sōya Hills") reads "the Sōya Hills" in the middle of a sentence, and keeps its capital at the start of a sentence (`PlaceTokens.fill`, with a test). |
+| Gaffe counter | When one more gaffe would end the stage (the red zone), the counter also gets a slightly transparent dark plate. |

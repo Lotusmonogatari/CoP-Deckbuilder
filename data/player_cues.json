@@ -78559,7 +78559,7 @@
     "cue_1": "Tell the family at the checkout why bread costs more!",
     "cue_2": "The shopping streets cannot take another blow!",
     "cue_3": "Care for the old should not starve the poor!",
-    "cue_4": "I will not vote to empty the arcades!",
+    "cue_4": "I will not vote to empty the shōtengai!",
     "cue_5": "Ask a single parent what two points means!",
     "bill_ids": [
       "BI08"
@@ -91719,7 +91719,7 @@
       "ST299"
     ],
     "cue_1": "By law, every new yen goes to pensions and care.",
-    "cue_2": "Funded care keeps family caregivers at work, and their wages keep the arcades open.",
+    "cue_2": "Funded care keeps family caregivers at work, and their wages keep the shōtengai open.",
     "cue_3": "Care workers who are paid properly stay, and so do the care homes.",
     "cue_4": "Two points of tax at the register fund care for elders across all three prefectures.",
     "cue_5": "Paying now costs less than borrowing later.",
@@ -91938,7 +91938,7 @@
     "stage_ids": [
       "ST299"
     ],
-    "cue_1": "The shop owners in the gallery came from every arcade! Tell them this helps!",
+    "cue_1": "The shop owners in the gallery came from every shōtengai! Tell them this helps!",
     "cue_2": "You would tax a family's rice to pay for a ministry's promise!",
     "cue_3": "Keep your hands off our shopping streets and farmers!",
     "cue_4": "Tell the young families counting every yen that this is fair!",
@@ -91961,7 +91961,7 @@
     "cue_1": "I will stand with every shop on every street!",
     "cue_2": "Families already count every yen! I will not ask them for more!",
     "cue_3": "Care for our elders, yes! On the backs of the poor, never!",
-    "cue_4": "Our arcades have fought to stay open! I will not close them!",
+    "cue_4": "Our shōtengai have fought to stay open! I will not close them!",
     "cue_5": "I stand with the people who pay at the register!",
     "bill_ids": [
       "BI08"
@@ -92080,7 +92080,7 @@
     ],
     "cue_1": "The households with the least to spare pay the largest share of a consumption tax.",
     "cue_2": "Thin margins cannot absorb two more points of tax. Shops pass it on or close.",
-    "cue_3": "When poorer homes spend less, every arcade feels it within the month.",
+    "cue_3": "When poorer homes spend less, every shōtengai feels it within the month.",
     "cue_4": "A tax on the largest incomes raises revenue without touching the register.",
     "cue_5": "When the shops close, the shopping street empties, and the town loses its center.",
     "bill_ids": [
@@ -92121,7 +92121,7 @@
     "cue_1": "Every member who votes yes can explain it at the register, receipt in hand.",
     "cue_2": "The shoppers will remember which members gave them this tax.",
     "cue_3": "The shopping streets will read the list of yes votes. I will help them find it.",
-    "cue_4": "Every yes vote today is a vote against the arcades.",
+    "cue_4": "Every yes vote today is a vote against the shōtengai.",
     "cue_5": "The member speaks for the Budget Bureau. Who speaks for the corner shop?",
     "bill_ids": [
       "BI08"
@@ -92141,7 +92141,7 @@
     "cue_1": "I stand with the shoppers. The sponsors stand with the ministry.",
     "cue_2": "The yes votes come from members who never kept a shop.",
     "cue_3": "The gallery will see who taxed its groceries.",
-    "cue_4": "The vote will show who walked the arcades and who only taxed them.",
+    "cue_4": "The vote will show who walked the shōtengai and who only taxed them.",
     "cue_5": "My district knows which side of this vote I am on.",
     "bill_ids": [
       "BI08"
@@ -92162,7 +92162,7 @@
     "cue_2": "The whips count votes. The shopping streets count prices.",
     "cue_3": "Do not lecture me about fairness while you tax the poor.",
     "cue_4": "Call it thrift. I call it protecting the poorest.",
-    "cue_5": "I know who sent me here. They shop on the arcade.",
+    "cue_5": "I know who sent me here. They shop on the shōtengai.",
     "bill_ids": [
       "BI08"
     ],

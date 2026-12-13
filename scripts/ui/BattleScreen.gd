@@ -662,6 +662,19 @@ func _refresh_gaffe(state: BattleState) -> void:
 	# SmallLabel either way — same size as Guard beside it — so turning
 	# critical only changes the colour and weight, never the size.
 	_gaffe_label.theme_type_variation = "GaffeWarning" if critical else "SmallLabel"
+	# In the red zone the counter also gets a slightly see-through dark plate, so
+	# the red text stays readable over any background and the warning stands out.
+	if critical:
+		var plate := StyleBoxFlat.new()
+		plate.bg_color = Color(0.08, 0.02, 0.02, 0.62)
+		plate.set_corner_radius_all(10)
+		plate.content_margin_left = 10
+		plate.content_margin_right = 10
+		plate.content_margin_top = 2
+		plate.content_margin_bottom = 2
+		_gaffe_label.add_theme_stylebox_override("normal", plate)
+	else:
+		_gaffe_label.remove_theme_stylebox_override("normal")
 
 	# Announced only when it MOVED. This used to fire on every refresh — every
 	# card, every turn, every stage opened — so a gaffe sound would have gone

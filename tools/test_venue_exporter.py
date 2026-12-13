@@ -92,7 +92,8 @@ def area_tests(expect):
     expect(any("VEN03" in w for w, m in run_area([person("VEN03", site="VN99")]).errors), "a Site naming no venue fails")
     expect(any("CA02" in w for w, m in run_area([person("CA02", site="VN01")]).errors), "a Capital Area person sited in the Capitol fails")
     expect(not run_area([person("CB02", site="VN01")]).errors, "a zone person narrowed to a venue of their zone passes")
-    expect(any("CA03" in w for w, m in run_area([person("CA03", name=None)]).errors), "a blank Name fails")
+    blank = run_area([person("CA03", name=None)])
+    expect(not blank.errors and any("no Name yet" in str(w) + str(m) for w, m in blank.warnings), "a blank Name is a hidden placeholder: a warning, not an error")
     people = {"VEN01": person("VEN01", site="VN04"), "CA01": person("CA01")}
     expect(export_data.area_allowed(people["VEN01"], VENUES[1]) and not export_data.area_allowed(people["VEN01"], VENUES[0]),
            "a VEN person is allowed only at their Site")

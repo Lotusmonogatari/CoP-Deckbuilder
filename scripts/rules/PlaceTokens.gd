@@ -52,11 +52,18 @@ static func fill(text: String, names: Dictionary, office_city: String, pick_key:
 		return text
 	var result := text.replace(OFFICE_CITY, office_city if not office_city.is_empty() else "your district")
 	var regex := RegEx.create_from_string(PATTERN)
-	for match: RegExMatch in regex.search_all(result):
+	var source := result
+	for match: RegExMatch in regex.search_all(source):
 		var kind := match.get_string(1)
 		var options: Array = names.get(kind, [])
 		var name := kind.replace("_", " ")
 		if not options.is_empty():
 			name = str(options[absi(hash("%s|%s" % [pick_key, kind])) % options.size()])
+		# A name that opens with "The" ("The Sōya Hills") is lower-cased in the middle of a sentence: "at the Sōya Hills".
+		if name.begins_with("The "):
+			var start := match.get_start()
+			var before := source.substr(0, start).rstrip(" \"'(")
+			if not before.is_empty() and not before.ends_with(".") and not before.ends_with("!") and not before.ends_with("?") and not before.ends_with(":"):
+				name = "the " + name.substr(4)
 		result = result.replace(match.get_string(0), name)
 	return result

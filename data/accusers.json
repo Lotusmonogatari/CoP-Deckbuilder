@@ -10,8 +10,8 @@
     "group_jp": null,
     "region": null,
     "manner": "Careful and procedural; speaks as if reading minutes",
-    "status": "Approved",
-    "note": "Claude's draft 2026-11-29. Placeholder name; Cameron names the person and gives the Japanese name."
+    "status": null,
+    "note": null
   },
   {
     "accuser_id": "AC02",
@@ -24,8 +24,8 @@
     "group_jp": null,
     "region": null,
     "manner": "Careful and procedural; speaks as if reading minutes",
-    "status": "Approved",
-    "note": "Claude's draft 2026-11-29. Placeholder name; Cameron names the person and gives the Japanese name."
+    "status": null,
+    "note": null
   },
   {
     "accuser_id": "AC03",
@@ -38,8 +38,8 @@
     "group_jp": null,
     "region": null,
     "manner": "Warm in private, flat in public; keeps a list",
-    "status": "Approved",
-    "note": "Claude's draft 2026-11-29. Placeholder name; Cameron names the person and gives the Japanese name."
+    "status": null,
+    "note": null
   },
   {
     "accuser_id": "AC04",
@@ -52,8 +52,8 @@
     "group_jp": null,
     "region": null,
     "manner": "Warm in private, flat in public; keeps a list",
-    "status": "Approved",
-    "note": "Claude's draft 2026-11-29. Placeholder name; Cameron names the person and gives the Japanese name."
+    "status": null,
+    "note": null
   },
   {
     "accuser_id": "AC05",
@@ -66,8 +66,8 @@
     "group_jp": null,
     "region": null,
     "manner": "Plain, local, unhurried; remembers every favor",
-    "status": "Approved",
-    "note": "Claude's draft 2026-11-29. Placeholder name; Cameron names the person and gives the Japanese name."
+    "status": null,
+    "note": null
   },
   {
     "accuser_id": "AC06",
@@ -80,13 +80,13 @@
     "group_jp": null,
     "region": null,
     "manner": "Plain, local, unhurried; remembers every favor",
-    "status": "Approved",
-    "note": "Claude's draft 2026-11-29. Placeholder name; Cameron names the person and gives the Japanese name."
+    "status": null,
+    "note": null
   },
   {
     "accuser_id": "AC07",
     "accuser": "Masahiro Iwama",
-    "title": "Chair",
+    "title": "Secretary",
     "group": "Mayors' Network",
     "tracked_org": "BO04",
     "name_jp": "岩間正博",
@@ -94,13 +94,13 @@
     "group_jp": null,
     "region": null,
     "manner": "Brisk and practical; speaks for forty towns at once",
-    "status": "Approved",
-    "note": "Claude's draft 2026-11-29. Placeholder name; Cameron names the person and gives the Japanese name."
+    "status": null,
+    "note": null
   },
   {
     "accuser_id": "AC08",
     "accuser": "Tomomi Kasai",
-    "title": "Secretary",
+    "title": "Chair",
     "group": "Mayors' Network",
     "tracked_org": "BO04",
     "name_jp": "葛西智美",
@@ -108,8 +108,8 @@
     "group_jp": null,
     "region": null,
     "manner": "Brisk and practical; speaks for forty towns at once",
-    "status": "Approved",
-    "note": "Claude's draft 2026-11-29. Placeholder name; Cameron names the person and gives the Japanese name."
+    "status": null,
+    "note": null
   },
   {
     "accuser_id": "AC09",
@@ -122,8 +122,8 @@
     "group_jp": null,
     "region": null,
     "manner": "Polished; numbers first, feelings second",
-    "status": "Approved",
-    "note": "Claude's draft 2026-11-29. Placeholder name; Cameron names the person and gives the Japanese name."
+    "status": null,
+    "note": null
   },
   {
     "accuser_id": "AC10",
@@ -136,8 +136,8 @@
     "group_jp": null,
     "region": null,
     "manner": "Polished; numbers first, feelings second",
-    "status": "Approved",
-    "note": "Claude's draft 2026-11-29. Placeholder name; Cameron names the person and gives the Japanese name."
+    "status": null,
+    "note": null
   },
   {
     "accuser_id": "AC11",
@@ -150,8 +150,8 @@
     "group_jp": null,
     "region": null,
     "manner": "Patient and exact about who said what at which meeting",
-    "status": "Approved",
-    "note": "Claude's draft 2026-11-29. Placeholder name; Cameron names the person and gives the Japanese name."
+    "status": null,
+    "note": null
   },
   {
     "accuser_id": "AC12",
@@ -164,8 +164,8 @@
     "group_jp": null,
     "region": null,
     "manner": "Patient and exact about who said what at which meeting",
-    "status": "Approved",
-    "note": "Claude's draft 2026-11-29. Placeholder name; Cameron names the person and gives the Japanese name."
+    "status": null,
+    "note": null
   },
   {
     "accuser_id": "AC13",
@@ -178,8 +178,8 @@
     "group_jp": null,
     "region": null,
     "manner": "Weathered and blunt; talks about the catch and the price",
-    "status": "Approved",
-    "note": "Claude's draft 2026-11-29. Placeholder name; Cameron names the person and gives the Japanese name."
+    "status": null,
+    "note": null
   },
   {
     "accuser_id": "AC14",
@@ -192,8 +192,8 @@
     "group_jp": null,
     "region": null,
     "manner": "Weathered and blunt; talks about the catch and the price",
-    "status": "Approved",
-    "note": "Claude's draft 2026-11-29. Placeholder name; Cameron names the person and gives the Japanese name."
+    "status": null,
+    "note": null
   },
   {
     "accuser_id": "AC15",
@@ -206,8 +206,8 @@
     "group_jp": null,
     "region": null,
     "manner": "Dry and quick; asks the question twice",
-    "status": "Approved",
-    "note": "Claude's draft 2026-11-29. Placeholder name; Cameron names the person and gives the Japanese name."
+    "status": null,
+    "note": null
   },
   {
     "accuser_id": "AC16",
@@ -220,8 +220,8 @@
     "group_jp": null,
     "region": null,
     "manner": "Dry and quick; asks the question twice",
-    "status": "Approved",
-    "note": "Claude's draft 2026-11-29. Placeholder name; Cameron names the person and gives the Japanese name."
+    "status": null,
+    "note": null
   },
   {
     "accuser_id": "AC17",
@@ -234,8 +234,8 @@
     "group_jp": null,
     "region": null,
     "manner": "Loud on the floor, careful on the record",
-    "status": "Approved",
-    "note": "Claude's draft 2026-11-29. Placeholder name; Cameron names the person and gives the Japanese name."
+    "status": null,
+    "note": null
   },
   {
     "accuser_id": "AC18",
@@ -248,8 +248,8 @@
     "group_jp": null,
     "region": null,
     "manner": "Loud on the floor, careful on the record",
-    "status": "Approved",
-    "note": "Claude's draft 2026-11-29. Placeholder name; Cameron names the person and gives the Japanese name."
+    "status": null,
+    "note": null
   },
   {
     "accuser_id": "AC19",
@@ -262,8 +262,8 @@
     "group_jp": null,
     "region": null,
     "manner": "Slow to speak and slower to forgive",
-    "status": "Approved",
-    "note": "Claude's draft 2026-11-29. Placeholder name; Cameron names the person and gives the Japanese name."
+    "status": null,
+    "note": null
   },
   {
     "accuser_id": "AC20",
@@ -276,27 +276,13 @@
     "group_jp": null,
     "region": null,
     "manner": "Slow to speak and slower to forgive",
-    "status": "Approved",
-    "note": "Claude's draft 2026-11-29. Placeholder name; Cameron names the person and gives the Japanese name."
+    "status": null,
+    "note": null
   },
   {
     "accuser_id": "AC21",
-    "accuser": "Riku Hosoda",
-    "title": "Chair",
-    "group": "Students United",
-    "tracked_org": "BO11",
-    "name_jp": "細田陸",
-    "romaji": "Hosoda Riku",
-    "group_jp": null,
-    "region": null,
-    "manner": "Earnest and fast; posts before thinking",
-    "status": "Approved",
-    "note": "Claude's draft 2026-11-29. Placeholder name; Cameron names the person and gives the Japanese name."
-  },
-  {
-    "accuser_id": "AC22",
     "accuser": "Mei Lin",
-    "title": "Spokesperson",
+    "title": "Chair",
     "group": "Students United",
     "tracked_org": "BO11",
     "name_jp": "林芽衣",
@@ -304,8 +290,22 @@
     "group_jp": null,
     "region": null,
     "manner": "Earnest and fast; posts before thinking",
-    "status": "Approved",
-    "note": "Claude's draft 2026-11-29. Placeholder name; Cameron names the person and gives the Japanese name."
+    "status": null,
+    "note": null
+  },
+  {
+    "accuser_id": "AC22",
+    "accuser": "Riku Hosoda",
+    "title": "Spokesperson",
+    "group": "Students United",
+    "tracked_org": "BO11",
+    "name_jp": "細田陸",
+    "romaji": "Hosoda Riku",
+    "group_jp": null,
+    "region": null,
+    "manner": "Earnest and fast; posts before thinking",
+    "status": null,
+    "note": null
   },
   {
     "accuser_id": "AC23",
@@ -318,8 +318,8 @@
     "group_jp": null,
     "region": null,
     "manner": "Gentle voice, firm limits",
-    "status": "Approved",
-    "note": "Claude's draft 2026-11-29. Placeholder name; Cameron names the person and gives the Japanese name."
+    "status": null,
+    "note": null
   },
   {
     "accuser_id": "AC24",
@@ -332,8 +332,8 @@
     "group_jp": null,
     "region": null,
     "manner": "Gentle voice, firm limits",
-    "status": "Approved",
-    "note": "Claude's draft 2026-11-29. Placeholder name; Cameron names the person and gives the Japanese name."
+    "status": null,
+    "note": null
   },
   {
     "accuser_id": "AC25",
@@ -346,8 +346,8 @@
     "group_jp": null,
     "region": null,
     "manner": "Proud of the work; hears slights to the craft",
-    "status": "Approved",
-    "note": "Claude's draft 2026-11-29. Placeholder name; Cameron names the person and gives the Japanese name."
+    "status": null,
+    "note": null
   },
   {
     "accuser_id": "AC26",
@@ -360,8 +360,8 @@
     "group_jp": null,
     "region": null,
     "manner": "Proud of the work; hears slights to the craft",
-    "status": "Approved",
-    "note": "Claude's draft 2026-11-29. Placeholder name; Cameron names the person and gives the Japanese name."
+    "status": null,
+    "note": null
   },
   {
     "accuser_id": "AC27",
@@ -374,8 +374,8 @@
     "group_jp": null,
     "region": null,
     "manner": "Tired and exact; keeps the timetable in their head",
-    "status": "Approved",
-    "note": "Claude's draft 2026-11-29. Placeholder name; Cameron names the person and gives the Japanese name."
+    "status": null,
+    "note": null
   },
   {
     "accuser_id": "AC28",
@@ -388,8 +388,8 @@
     "group_jp": null,
     "region": null,
     "manner": "Tired and exact; keeps the timetable in their head",
-    "status": "Approved",
-    "note": "Claude's draft 2026-11-29. Placeholder name; Cameron names the person and gives the Japanese name."
+    "status": null,
+    "note": null
   },
   {
     "accuser_id": "AC29",
@@ -402,8 +402,8 @@
     "group_jp": null,
     "region": null,
     "manner": "Formal and sorrowful; measures everything against the old way",
-    "status": "Approved",
-    "note": "Claude's draft 2026-11-29. Placeholder name; Cameron names the person and gives the Japanese name."
+    "status": null,
+    "note": null
   },
   {
     "accuser_id": "AC30",
@@ -416,27 +416,13 @@
     "group_jp": null,
     "region": null,
     "manner": "Formal and sorrowful; measures everything against the old way",
-    "status": "Approved",
-    "note": "Claude's draft 2026-11-29. Placeholder name; Cameron names the person and gives the Japanese name."
+    "status": null,
+    "note": null
   },
   {
     "accuser_id": "AC31",
-    "accuser": "Kevin Reyes",
-    "title": "Director",
-    "group": "Innovation Society",
-    "tracked_org": "BO16",
-    "name_jp": "レイエス・ケビン",
-    "romaji": "Reiesu Kebin",
-    "group_jp": null,
-    "region": null,
-    "manner": "Excited by ideas, impatient with delay",
-    "status": "Approved",
-    "note": "Claude's draft 2026-11-29. Placeholder name; Cameron names the person and gives the Japanese name."
-  },
-  {
-    "accuser_id": "AC32",
     "accuser": "Saki Imaizumi",
-    "title": "Spokesperson",
+    "title": "Director",
     "group": "Innovation Society",
     "tracked_org": "BO16",
     "name_jp": "今泉咲",
@@ -444,13 +430,27 @@
     "group_jp": null,
     "region": null,
     "manner": "Excited by ideas, impatient with delay",
-    "status": "Approved",
-    "note": "Claude's draft 2026-11-29. Placeholder name; Cameron names the person and gives the Japanese name."
+    "status": null,
+    "note": null
+  },
+  {
+    "accuser_id": "AC32",
+    "accuser": "Kevin Reyes",
+    "title": "Spokesperson",
+    "group": "Innovation Society",
+    "tracked_org": "BO16",
+    "name_jp": "レイエス・ケビン",
+    "romaji": "Reiesu Kebin",
+    "group_jp": null,
+    "region": null,
+    "manner": "Excited by ideas, impatient with delay",
+    "status": null,
+    "note": null
   },
   {
     "accuser_id": "AC33",
     "accuser": "Kōsuke Nagase",
-    "title": "Backbencher",
+    "title": "Former Representative",
     "group": "Members of Parliament",
     "tracked_org": "BO17",
     "name_jp": "長瀬康介",
@@ -458,13 +458,13 @@
     "group_jp": null,
     "region": null,
     "manner": "Courteous in the corridor, sharp in the chamber",
-    "status": "Approved",
-    "note": "Claude's draft 2026-11-29. Placeholder name; Cameron names the person and gives the Japanese name."
+    "status": null,
+    "note": null
   },
   {
     "accuser_id": "AC34",
     "accuser": "Michitaka Ōno",
-    "title": "Senior Member",
+    "title": "Former Representative",
     "group": "Members of Parliament",
     "tracked_org": "BO17",
     "name_jp": "大野道隆",
@@ -472,8 +472,8 @@
     "group_jp": null,
     "region": null,
     "manner": "Courteous in the corridor, sharp in the chamber",
-    "status": "Approved",
-    "note": "Claude's draft 2026-11-29. Placeholder name; Cameron names the person and gives the Japanese name."
+    "status": null,
+    "note": null
   },
   {
     "accuser_id": "AC35",
@@ -486,8 +486,8 @@
     "group_jp": null,
     "region": null,
     "manner": "Direct; says what the neighbors say",
-    "status": "Approved",
-    "note": "Claude's draft 2026-11-29. Placeholder name; Cameron names the person and gives the Japanese name."
+    "status": null,
+    "note": null
   },
   {
     "accuser_id": "AC36",
@@ -500,8 +500,8 @@
     "group_jp": null,
     "region": null,
     "manner": "Direct; says what the neighbors say",
-    "status": "Approved",
-    "note": "Claude's draft 2026-11-29. Placeholder name; Cameron names the person and gives the Japanese name."
+    "status": null,
+    "note": null
   },
   {
     "accuser_id": "AC37",
@@ -514,8 +514,8 @@
     "group_jp": null,
     "region": null,
     "manner": "Quiet and unhurried; lets the pause do the work",
-    "status": "Approved",
-    "note": "Claude's draft 2026-11-29. Placeholder name; Cameron names the person and gives the Japanese name."
+    "status": null,
+    "note": null
   },
   {
     "accuser_id": "AC38",
@@ -528,8 +528,8 @@
     "group_jp": null,
     "region": null,
     "manner": "Quiet and unhurried; lets the pause do the work",
-    "status": "Approved",
-    "note": "Claude's draft 2026-11-29. Placeholder name; Cameron names the person and gives the Japanese name."
+    "status": null,
+    "note": null
   },
   {
     "accuser_id": "AC39",
@@ -542,8 +542,8 @@
     "group_jp": null,
     "region": null,
     "manner": "Courteous and indirect; the point arrives late",
-    "status": "Approved",
-    "note": "Claude's draft 2026-11-29. Placeholder name; Cameron names the person and gives the Japanese name."
+    "status": null,
+    "note": null
   },
   {
     "accuser_id": "AC40",
@@ -556,8 +556,8 @@
     "group_jp": null,
     "region": null,
     "manner": "Courteous and indirect; the point arrives late",
-    "status": "Approved",
-    "note": "Claude's draft 2026-11-29. Placeholder name; Cameron names the person and gives the Japanese name."
+    "status": null,
+    "note": null
   },
   {
     "accuser_id": "AC41",
@@ -570,8 +570,8 @@
     "group_jp": null,
     "region": null,
     "manner": "Compassionate and tired; names the person, not the program",
-    "status": "Approved",
-    "note": "Claude's draft 2026-11-29. Placeholder name; Cameron names the person and gives the Japanese name."
+    "status": null,
+    "note": null
   },
   {
     "accuser_id": "AC42",
@@ -584,8 +584,8 @@
     "group_jp": null,
     "region": null,
     "manner": "Compassionate and tired; names the person, not the program",
-    "status": "Approved",
-    "note": "Claude's draft 2026-11-29. Placeholder name; Cameron names the person and gives the Japanese name."
+    "status": null,
+    "note": null
   },
   {
     "accuser_id": "AC43",
@@ -598,8 +598,8 @@
     "group_jp": null,
     "region": null,
     "manner": "Plain and unbending; speaks in short sentences",
-    "status": "Approved",
-    "note": "Claude's draft 2026-11-29. Placeholder name; Cameron names the person and gives the Japanese name."
+    "status": null,
+    "note": null
   },
   {
     "accuser_id": "AC44",
@@ -612,8 +612,8 @@
     "group_jp": null,
     "region": null,
     "manner": "Plain and unbending; speaks in short sentences",
-    "status": "Approved",
-    "note": "Claude's draft 2026-11-29. Placeholder name; Cameron names the person and gives the Japanese name."
+    "status": null,
+    "note": null
   },
   {
     "accuser_id": "AC45",
@@ -626,8 +626,8 @@
     "group_jp": null,
     "region": null,
     "manner": "Clipped and certain; keeps a receipt for everything",
-    "status": "Approved",
-    "note": "Claude's draft 2026-11-29. Placeholder name; Cameron names the person and gives the Japanese name."
+    "status": null,
+    "note": null
   },
   {
     "accuser_id": "AC46",
@@ -640,8 +640,8 @@
     "group_jp": null,
     "region": null,
     "manner": "Clipped and certain; keeps a receipt for everything",
-    "status": "Approved",
-    "note": "Claude's draft 2026-11-29. Placeholder name; Cameron names the person and gives the Japanese name."
+    "status": null,
+    "note": null
   },
   {
     "accuser_id": "AC47",
@@ -654,8 +654,8 @@
     "group_jp": null,
     "region": null,
     "manner": "Smooth and unbothered; never raises their voice",
-    "status": "Approved",
-    "note": "Claude's draft 2026-11-29. Placeholder name; Cameron names the person and gives the Japanese name."
+    "status": null,
+    "note": null
   },
   {
     "accuser_id": "AC48",
@@ -668,8 +668,8 @@
     "group_jp": null,
     "region": null,
     "manner": "Smooth and unbothered; never raises their voice",
-    "status": "Approved",
-    "note": "Claude's draft 2026-11-29. Placeholder name; Cameron names the person and gives the Japanese name."
+    "status": null,
+    "note": null
   },
   {
     "accuser_id": "AC49",
@@ -682,8 +682,8 @@
     "group_jp": null,
     "region": null,
     "manner": "Practical; worries about the rent and the next order",
-    "status": "Approved",
-    "note": "Claude's draft 2026-11-29. Placeholder name; Cameron names the person and gives the Japanese name."
+    "status": null,
+    "note": null
   },
   {
     "accuser_id": "AC50",
@@ -696,8 +696,8 @@
     "group_jp": null,
     "region": null,
     "manner": "Practical; worries about the rent and the next order",
-    "status": "Approved",
-    "note": "Claude's draft 2026-11-29. Placeholder name; Cameron names the person and gives the Japanese name."
+    "status": null,
+    "note": null
   },
   {
     "accuser_id": "AC51",
@@ -710,8 +710,8 @@
     "group_jp": null,
     "region": null,
     "manner": "Persistent; reads the fine print aloud",
-    "status": "Approved",
-    "note": "Claude's draft 2026-11-29. Placeholder name; Cameron names the person and gives the Japanese name."
+    "status": null,
+    "note": null
   },
   {
     "accuser_id": "AC52",
@@ -724,8 +724,8 @@
     "group_jp": null,
     "region": null,
     "manner": "Persistent; reads the fine print aloud",
-    "status": "Approved",
-    "note": "Claude's draft 2026-11-29. Placeholder name; Cameron names the person and gives the Japanese name."
+    "status": null,
+    "note": null
   },
   {
     "accuser_id": "AC53",
@@ -738,8 +738,8 @@
     "group_jp": null,
     "region": null,
     "manner": "Quick and funny; knows every block",
-    "status": "Approved",
-    "note": "Claude's draft 2026-11-29. Placeholder name; Cameron names the person and gives the Japanese name."
+    "status": null,
+    "note": null
   },
   {
     "accuser_id": "AC54",
@@ -752,8 +752,8 @@
     "group_jp": null,
     "region": null,
     "manner": "Quick and funny; knows every block",
-    "status": "Approved",
-    "note": "Claude's draft 2026-11-29. Placeholder name; Cameron names the person and gives the Japanese name."
+    "status": null,
+    "note": null
   },
   {
     "accuser_id": "AC55",
@@ -766,8 +766,8 @@
     "group_jp": null,
     "region": null,
     "manner": "Measured; speaks for those who are not in the room",
-    "status": "Approved",
-    "note": "Claude's draft 2026-11-29. Placeholder name; Cameron names the person and gives the Japanese name."
+    "status": null,
+    "note": null
   },
   {
     "accuser_id": "AC56",
@@ -780,8 +780,8 @@
     "group_jp": null,
     "region": null,
     "manner": "Measured; speaks for those who are not in the room",
-    "status": "Approved",
-    "note": "Claude's draft 2026-11-29. Placeholder name; Cameron names the person and gives the Japanese name."
+    "status": null,
+    "note": null
   },
   {
     "accuser_id": "AC57",
@@ -794,8 +794,8 @@
     "group_jp": null,
     "region": null,
     "manner": "Thoughtful; careful with words, and with whose words they are",
-    "status": "Approved",
-    "note": "Claude's draft 2026-11-29. Placeholder name; Cameron names the person and gives the Japanese name."
+    "status": null,
+    "note": null
   },
   {
     "accuser_id": "AC58",
@@ -808,8 +808,8 @@
     "group_jp": null,
     "region": null,
     "manner": "Thoughtful; careful with words, and with whose words they are",
-    "status": "Approved",
-    "note": "Claude's draft 2026-11-29. Placeholder name; Cameron names the person and gives the Japanese name."
+    "status": null,
+    "note": null
   },
   {
     "accuser_id": "AC59",
@@ -822,8 +822,8 @@
     "group_jp": null,
     "region": null,
     "manner": "Patient; thinks in decades, not terms",
-    "status": "Approved",
-    "note": "Claude's draft 2026-11-29. Placeholder name; Cameron names the person and gives the Japanese name."
+    "status": null,
+    "note": null
   },
   {
     "accuser_id": "AC60",
@@ -836,8 +836,8 @@
     "group_jp": null,
     "region": null,
     "manner": "Patient; thinks in decades, not terms",
-    "status": "Approved",
-    "note": "Claude's draft 2026-11-29. Placeholder name; Cameron names the person and gives the Japanese name."
+    "status": null,
+    "note": null
   },
   {
     "accuser_id": "AC61",
@@ -850,8 +850,8 @@
     "group_jp": null,
     "region": null,
     "manner": "Hoarse from the last campaign; takes it personally",
-    "status": "Approved",
-    "note": "Claude's draft 2026-11-29. Placeholder name; Cameron names the person and gives the Japanese name."
+    "status": null,
+    "note": null
   },
   {
     "accuser_id": "AC62",
@@ -864,8 +864,8 @@
     "group_jp": null,
     "region": null,
     "manner": "Hoarse from the last campaign; takes it personally",
-    "status": "Approved",
-    "note": "Claude's draft 2026-11-29. Placeholder name; Cameron names the person and gives the Japanese name."
+    "status": null,
+    "note": null
   },
   {
     "accuser_id": "AC63",
@@ -878,8 +878,8 @@
     "group_jp": null,
     "region": null,
     "manner": "Calm and hard to read; every sentence is on the record",
-    "status": "Approved",
-    "note": "Claude's draft 2026-11-29. Placeholder name; Cameron names the person and gives the Japanese name."
+    "status": null,
+    "note": null
   },
   {
     "accuser_id": "AC64",
@@ -892,7 +892,7 @@
     "group_jp": null,
     "region": null,
     "manner": "Calm and hard to read; every sentence is on the record",
-    "status": "Approved",
-    "note": "Claude's draft 2026-11-29. Placeholder name; Cameron names the person and gives the Japanese name."
+    "status": null,
+    "note": null
   }
 ]

@@ -4878,11 +4878,15 @@ def check_area_characters(data, report):
     real venues (semicolon-separated)."""
     rows = data.get("area_characters", [])
     venues = {str(v.get("venue_id")): v for v in data.get("venues", [])}
+    # A row with no Name yet is a placeholder (a picture and a Note waiting for the character to be written): like an unfinished Library
+    # Document it is hidden from players, not an error. The file keeps it (so its picture still has a row) and DataDB leaves it out until it is named (2026-12-13).
+    unnamed = [str(r.get("character_id")) for r in rows if not r.get("name")]
+    if unnamed:
+        report.warn("Area Characters", f"{len(unnamed)} rows have no Name yet and are hidden from players until named ({unnamed[0]} to {unnamed[-1]})")
+        rows = [r for r in rows if r.get("name")]   # the checks below look at named people only; the file keeps every row
     for row in rows:
         cid = str(row.get("character_id"))
         where = f"Area Characters {cid}"
-        if not row.get("name"):
-            report.error(where, "Name is blank")
         sites = [s.strip() for s in str(row.get("site") or "").replace(",", ";").split(";") if s.strip()]
         prefix = "VEN" if cid.startswith("VEN") else cid[:2]
         if prefix == "VEN" and not sites:

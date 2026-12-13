@@ -274,6 +274,8 @@ var venue_milestones: Array = []
 var library_documents: Array = []
 ## Area Characters (2026-11-25): the open-world people who speak in venues and stand over their backgrounds (VEN##, CA##, CB##, DI##).
 var area_characters: Array = []
+## How many Area Characters rows the file holds, named or not (placeholders are left out of `area_characters`).
+var area_character_rows_total: int = 0
 ## Venue Choices (2026-11-25): the seats and meals a venue visit starts with.
 var venue_choices: Array = []
 ## Stage Events (2026-11-25): what is on at the Sapporo Stage by date range, and who performs.
@@ -478,7 +480,13 @@ func load_all() -> void:
 			"venue_activities": venue_activities = content if content is Array else []
 			"venue_milestones": venue_milestones = content if content is Array else []
 			"library_documents": library_documents = content if content is Array else []
-			"area_characters": area_characters = content if content is Array else []
+			"area_characters":
+				# A row with no Name yet is a placeholder waiting for its character: hidden from the game until named.
+				area_characters = []
+				for person: Variant in (content if content is Array else []):
+					if person is Dictionary and person.get("name") != null and str((person as Dictionary)["name"]) != "":
+						area_characters.append(person)
+				area_character_rows_total = (content as Array).size() if content is Array else 0
 			"venue_choices": venue_choices = content if content is Array else []
 			"stage_events": stage_events = content if content is Array else []
 			"election_cycles": election_cycles = content if content is Array else []
