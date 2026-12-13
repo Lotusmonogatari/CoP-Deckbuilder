@@ -9,7 +9,9 @@
     "speaker": "OP10",
     "second_speaker": null,
     "speaker_face": "neutral",
-    "scene_picture": null,
+    "scene_picture": [
+      "ST02"
+    ],
     "follows": null,
     "delay": null,
     "follow_if": null,
@@ -39,7 +41,9 @@
     "speaker": "OP10",
     "second_speaker": null,
     "speaker_face": "neutral",
-    "scene_picture": null,
+    "scene_picture": [
+      "ST02"
+    ],
     "follows": null,
     "delay": null,
     "follow_if": null,

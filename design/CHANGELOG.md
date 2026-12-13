@@ -3411,3 +3411,18 @@ The uploaded `Game_Workbook_2026-12-13_area-cues.xlsx` (the plain `Game_Workbook
 | Venue Lines | VL945 to VL1224, 40 for each of VN01, 02, 03, 05, 06, 08 and 09 | 7 lines about unnamed people reworded to be genderless. |
 
 **Changes made to the expansion so that it passes the gates** (all Claude drafts, for Cameron to revise): 79 choices that gained 2 or more standing without a cost now cost 1 hour (Commitment "Hours 1"); 25 questions had no strongly pleasing choice, so their best choice now moves 3; VQ1233's three one-point choices now move 2; "arcade" in four new lines became "shōtengai". Seven venue lines said "he", "her", "boy", "lady" or "grandmother" about unnamed people. Tests updated: the overheard-line test accepts a named Area Characters speaker, the visitor location counts are 49, 151 and 16, and a named person with no picture is hidden until it arrives (`DataDB`).
+
+## 2026-12-13: Five tester reports (cues, sake, gaffe lessons, moved-card wording, Decision! picture)
+
+Checked at the **quick tier** (Cameron's new rule, 2026-12-13): the unit tests of the areas touched and four click tests (`venue_test`, `scene_activation_test`, `optional_scene_test`, `shop_items_test`); the full gate was not run.
+
+| What | Change |
+|---|---|
+| Cue over Details and Inventory | The cue band now steps aside while Details, Inventory or a card zoom is open (`BattleScreen`), and returns with its line. |
+| Polygon error in the battle bar | A very thin share at either end of the Broadcast arc folded the band over itself ("triangulation failed", 22 to 27 times a report); the inner points now meet, and a share that still cannot be drawn is skipped (`SeatsMeter`). |
+| Moved card wording | `travel.evening_arranged` now reads "The National Assembly staff pulled strings to get you back to {place} last evening, so you are here in time." |
+| Bottle of District Sake (SH32) | Usable in a stage, 20,000円 (double), moved to the Personal tab. Drinking it gives one extra energy for three turns (`ENERGY_TURNS`), doubles every gaffe in that stage (`GAFFE_DOUBLE`) and has a 50% chance to start a Rumor! (`RUMOR`, the chance is the Grants number). The effect lasts the stage it is drunk in, not the whole level (a level-long effect would repeat the three energy turns every stage): Cameron to say if he wants it longer. New text row `item.rumor_started`. |
+| Gaffe lessons at the Speech Coach | Two Venue Activities of the new Kind `learn` (VA21, VA22; Condition Value is the lesson). Lesson 1 (2 hours, 30,000円) lights a card red when playing it would reach the gaffe limit; lesson 2 (3 hours, 60,000円, needs lesson 1) also lights a card yellow when it would leave one gaffe before the limit. Each is learned once and kept. Costs are drafts. Rule: `BattleEngine.gaffe_warning`; tint: `CardView.set_gaffe_warning`; progress is derived from the saved activity counts. |
+| Decision! speaker and picture | DS01 and DS02 use the Floor Debate chamber (`Scene Picture` ST02), and a speaker's picture is drawn at 640 px (480 for two), set by two new Balance rows. The other Capitol scenes (DS05, DS06, DS08, DS09) were left as they were. |
+
+**Not reproduced:** the tester's note that the three choice buttons reach x 1216 on a 1197-wide screen. On a 1080-wide test screen all three sit inside the card.

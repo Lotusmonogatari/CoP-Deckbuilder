@@ -261,7 +261,10 @@ func _ready() -> void:
 	# zoom is open). It steps aside (CueBanner.set_suppressed: its hold and tweens pause)
 	# and comes back, with the line it was saying and that line's remaining hold, when
 	# the zoom closes.
-	_card_zoom.visibility_changed.connect(func() -> void: _banner.set_suppressed(_card_zoom.visible))
+	# Details and Inventory do the same (tester report 2026-12-11: the cue showed over the Details panel).
+	for covering: Control in [_card_zoom, _details_panel, _inventory]:
+		covering.visibility_changed.connect(func() -> void:
+			_banner.set_suppressed(_card_zoom.visible or _details_panel.visible or _inventory.visible))
 	start_battle()
 
 

@@ -211,3 +211,26 @@ func test_a_room_with_no_clock_gets_no_extra_questions() -> void:
 	var before := engine.questions_remaining()
 	engine.use_item("SH07", [{"token": "TURNS", "amount": 1}], 1)
 	assert_eq(engine.questions_remaining(), before)
+
+
+# ---------------------------------------------------------------------------
+# The Bottle of District Sake (2026-12-13): three turns of extra energy, doubled gaffes
+# ---------------------------------------------------------------------------
+
+func test_sake_energy_lasts_three_turns_and_gaffes_double() -> void:
+	var engine := _engine()
+	var before := engine.state.energy
+	var result := engine.use_item("SH32", [
+		{"token": "ENERGY_TURNS", "amount": 3},
+		{"token": "GAFFE_DOUBLE", "amount": 1},
+		{"token": "RUMOR", "amount": 50}], 1)
+	assert_true(result["ok"])
+	assert_eq(engine.state.energy, before + 1, "this turn gets the extra energy now")
+	assert_eq(engine.state.energy_surge_turns, 2, "two more turn starts")
+	assert_true(engine.state.item_gaffe_double)
+	engine.state.energy_surge_turns = 2
+	engine.end_turn()
+	var plain := _engine()
+	plain.end_turn()
+	assert_eq(engine.state.energy, plain.state.energy + 1, "next turn is one energy richer")
+	assert_eq(engine.state.energy_surge_turns, 1)

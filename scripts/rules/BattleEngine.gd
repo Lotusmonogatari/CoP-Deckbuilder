@@ -197,6 +197,7 @@ func setup(config: Dictionary) -> bool:
 	# A friendly reporter takes some of the heat before a word is said. Never
 	# below zero: backing cannot put the meter into credit.
 	state.gaffe = maxi(int(config.get("starting_gaffe", 0)), 0)
+	state.gaffe_sense = int(config.get("gaffe_sense", 0))
 	state.guard_cap = int(_rules.get("guard_cap", 5))
 
 	# Items used before this stage began — a Coffee from the Office, or a
@@ -652,6 +653,9 @@ func end_turn() -> Dictionary:
 		# running out means the turns you have left are empty ones.
 		if state.energy_mode != "pool":
 			var allowance := state.energy_per_turn
+			if state.energy_surge_turns > 0:
+				allowance += 1
+				state.energy_surge_turns -= 1
 			if passed:
 				allowance -= _pass_cost()
 			state.energy = maxi(allowance, 0)
@@ -779,7 +783,8 @@ func _questions_per_turn() -> int:
 
 ## What a slip costs here. Doubled in a media ambush.
 func _gaffe_multiplier() -> int:
-	return maxi(SafeNum.to_int(_stage.get("gaffe_multiplier"), 1), 1)
+	var base := maxi(SafeNum.to_int(_stage.get("gaffe_multiplier"), 1), 1)
+	return base * 2 if state.item_gaffe_double else base
 
 
 ## How much of a lobbyist's interest cools each turn, whatever you say.
@@ -1788,6 +1793,28 @@ func upcoming_intent() -> Dictionary:
 	return _intents.peek_ahead()
 
 
+## What the Speech Coach's gaffe lessons let the player see about a card: WARN_NONE; WARN_SHORT (yellow, lesson 2) when playing it would leave
+## one gaffe before the limit; WARN_LIMIT (red, lesson 1) when playing it would reach the limit and end the stage.
+const WARN_NONE := 0
+const WARN_SHORT := 1
+const WARN_LIMIT := 2
+
+
+func gaffe_warning(card: Dictionary) -> int:
+	if state.gaffe_sense <= 0 or state.is_over():
+		return WARN_NONE
+	var added := int(preview(card).get("gaffe", 0))
+	if added <= 0:
+		return WARN_NONE
+	added *= _gaffe_multiplier()
+	var after := state.gaffe + added
+	if after >= state.gaffe_limit:
+		return WARN_LIMIT
+	if state.gaffe_sense >= 2 and after == state.gaffe_limit - 1:
+		return WARN_SHORT
+	return WARN_NONE
+
+
 ## True only when one more gaffe would end the stage. The UI turns the gaffe
 ## counter red on this and nothing else.
 func gaffe_is_critical() -> bool:
@@ -1860,6 +1887,16 @@ func _apply_item_bonus(token: String, amount: int, now: bool) -> void:
 			_sync_questions_to_clock()
 		"GAFFE_CAP":
 			state.gaffe_limit = maxi(state.gaffe_limit + amount, 1)
+		"GAFFE_DOUBLE":
+			state.item_gaffe_double = true
+		"ENERGY_TURNS":
+			# `amount` turns of one extra energy, this one included: the turn in progress gets it now.
+			if now:
+				state.energy += 1
+				state.energy_max = maxi(state.energy_max, state.energy)
+				state.energy_surge_turns += amount - 1
+			else:
+				state.energy_surge_turns += amount
 
 
 ## "Turn 3 of 8" for the header.

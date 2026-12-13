@@ -4520,7 +4520,7 @@ def check_whip_and_vote_scenes(data, report, by_id, roots):
                 report.error(f"Decision Scenes {sid}", f"is a vote on {datetime.date.fromordinal(day).strftime('%y.%m.%d')}, after {root}'s Must End By {deadline}")
 
 
-VENUE_KINDS = ("chat", "read", "watch", "train", "show", "travel", "act", "research", "office", "listen", "perform",
+VENUE_KINDS = ("chat", "read", "watch", "train", "show", "travel", "act", "research", "office", "listen", "perform", "learn",
                "campaign_fundraise", "campaign_letters", "campaign_mailings", "campaign_van")
 # The pseudo-venue of an activity done at the player's own office (Catch Up on Paperwork): no Venues row.
 OFFICE_VENUE = "OFFICE"

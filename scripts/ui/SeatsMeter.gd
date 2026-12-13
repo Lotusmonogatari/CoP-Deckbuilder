@@ -157,7 +157,9 @@ static func _draw_styled_band(canvas: Control, centre: Vector2, radius: float, p
 			continue
 		var from := PI + (cursor / maximum) * PI
 		var to := PI + (minf(cursor + amount, maximum) / maximum) * PI
-		canvas.draw_colored_polygon(_band(centre, inner, radius, from, to, facets, lean), part[1])
+		var share_band := _band(centre, inner, radius, from, to, facets, lean)
+		if not Geometry2D.triangulate_polygon(share_band).is_empty():
+			canvas.draw_colored_polygon(share_band, part[1])
 		cursor += amount
 	if angular:
 		# Gold along the outer and inner rims only, none on the ends.
@@ -235,6 +237,12 @@ static func _band(centre: Vector2, inner: float, outer: float, from: float, to: 
 	# left and right feet are mirror images (the right end used to run flat against the clamp).
 	var from_in := PI + lean if from <= PI + 0.0001 and lean > 0.0 else clampf(from + lean, PI, TAU)
 	var to_in := TAU - lean if to >= TAU - 0.0001 and lean > 0.0 else clampf(to + lean, PI, TAU)
+	# A very thin share at either end can make the two inner points cross, which folds the band over itself
+	# (the engine's "triangulation failed" error, seen in tester reports 2026-12-11): meet in the middle instead.
+	if to_in < from_in:
+		var meet := (from_in + to_in) * 0.5
+		from_in = meet
+		to_in = meet
 	pts.append(_rim_point(centre, inner, to_in, facets))
 	var j := floori((to_in - PI) / step - 0.0001)
 	while PI + float(j) * step > from_in + 0.0001:

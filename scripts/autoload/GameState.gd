@@ -4582,6 +4582,17 @@ func activity_times_done(activity_id: String) -> int:
 	return int(venue_activity_totals.get(activity_id, 0))
 
 
+## The Speech Coach's gaffe lessons (Kind learn, Cameron 2026-12-13): the highest lesson learned, 0 when none. Each lesson row's Condition Value is
+## its tier: 1 lights a card red when it would reach the gaffe limit, 2 also lights one yellow when it would leave the player a point short.
+func gaffe_sense_tier() -> int:
+	var tier := 0
+	for activity: Variant in DataDB.venue_activities:
+		var row: Dictionary = activity
+		if str(row.get("kind", "")) == "learn" and activity_times_done(str(row.get("activity_id", ""))) > 0 and row.get("condition_value") != null:
+			tier = maxi(tier, int(row["condition_value"]))
+	return tier
+
+
 ## Times still allowed today; -1 when there is no daily limit.
 func activity_left_today(activity_id: String) -> int:
 	return VenueActivities.left_today(venue_activity(activity_id), venue_activity_log, venue_today())
@@ -4604,6 +4615,12 @@ func activity_refusal(activity_id: String) -> String:
 		return Text.say("stage.no_performer")
 	if activity_left_today(activity_id) == 0:
 		return Text.say("venue.refuse_limit")
+	if str(activity.get("kind", "")) == "learn":
+		var lesson := int(activity.get("condition_value", 1)) if activity.get("condition_value") != null else 1
+		if activity_times_done(activity_id) > 0:
+			return Text.say("venue.refuse_learned")
+		if lesson > gaffe_sense_tier() + 1:
+			return Text.say("venue.refuse_learn_first")
 	match VenueRules.visit_refusal(activity, work_hours_left() - venue_walk_hours(venue_id), int(meta.get("Funds", 0)), xp):
 		"hours": return Text.say("venue.refuse_hours_weekend" if in_weekend() else "venue.refuse_hours")
 		"funds": return Text.say("venue.refuse_funds")
@@ -4785,6 +4802,8 @@ func activity_reward_lines(rewards: Variant, awareness_delta: Variant) -> Array[
 ## What an activity will give if done now, as lines (its rewards, awareness and staff hours, the bonus included once earned).
 func activity_gives_lines(activity: Dictionary) -> Array[String]:
 	var lines := activity_reward_lines(activity.get("rewards"), activity.get("district_delta"))
+	if str(activity.get("kind", "")) == "learn":
+		lines.append(Text.say("venue.effect_sense_2" if int(activity.get("condition_value", 1)) >= 2 else "venue.effect_sense_1"))
 	if activity.get("or_xp") != null and not lines.is_empty():
 		# Rewards or XP, one drawn: told as one line before it is done ("Gives one of: A and B, or XP +50").
 		var first := lines[0] if lines.size() == 1 else Text.say("stage.and_two", {"a": lines[0], "b": lines[1]})
@@ -8007,6 +8026,15 @@ func use_item_in_stage(item_id: String, engine: BattleEngine, chosen_target: Str
 	_cause = Text.say("record.cause_item", {"item": str(item.get("name_en", ""))})
 	var applied := _apply_reward_entries(split["meta"], chosen_target, _staff_bonus_total(item))
 	_cause = cause_before
+	# A RUMOR effect is a chance (in percent) that using the item starts a Rumor! about the player
+	# (the Bottle of District Sake, Cameron 2026-12-13). Seeded by the run, like every other roll.
+	var rumor_started := false
+	for effect: Dictionary in effects:
+		if str(effect.get("token", "")) == "RUMOR":
+			blunder_rolls += 1
+			rumor_started = Blunders.draw(run_seed, blunder_rolls) * 100.0 < float(effect.get("amount", 0))
+			if rumor_started:
+				accusations_pending.append({"kind": Accusations.RUMOR, "target": Accusations.TARGET_PLAYER, "source": "blunder", "cancelled": false, "day": campaign_today()})
 	var stage_lasts := Items.duration_units(item)
 	if stage_lasts > 0:
 		var carried := {}
@@ -8018,10 +8046,11 @@ func use_item_in_stage(item_id: String, engine: BattleEngine, chosen_target: Str
 			_add_bonus(level_bonuses, str(effect["token"]), int(effect["amount"]))
 	var name := str(item.get("name", item_id))
 	var outcome := _describe_grant_outcomes(applied)
+	var rumor_note := (" " + Text.say("item.rumor_started")) if rumor_started else ""
 	if not outcome.is_empty():
-		return {"ok": true, "message": Text.say("item.used_with_outcome", {"name": name, "outcome": outcome}),
+		return {"ok": true, "message": Text.say("item.used_with_outcome", {"name": name, "outcome": outcome}) + rumor_note,
 			"plain": Text.say("item.used", {"name": name}), "effects": _effect_chips(applied)}
-	return {"ok": true, "message": Text.say("item.used", {"name": name})}
+	return {"ok": true, "message": Text.say("item.used", {"name": name}) + rumor_note}
 
 
 ## Everything item-driven the next stage starts with: the level's running

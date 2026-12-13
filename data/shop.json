@@ -1611,15 +1611,28 @@
   {
     "item_id": "SH32",
     "name": "Bottle of District Sake",
-    "description": "A bottle from the district's own brewery, for a reception or a dinner.",
+    "description": "A bottle from the district's own brewery, for a reception or a dinner. Drunk during a debate it gives three turns of one extra energy, but every gaffe that turn counts double, and there is an even chance word of it gets around.",
     "cost_xp": 0,
-    "cost_yen": 10000,
+    "cost_yen": 20000,
     "bonus_condition_1": null,
     "bonus_condition_2": null,
-    "grants": null,
+    "grants": [
+      {
+        "target": "ENERGY_TURNS",
+        "delta": 3
+      },
+      {
+        "target": "GAFFE_DOUBLE",
+        "delta": null
+      },
+      {
+        "target": "RUMOR",
+        "delta": 50
+      }
+    ],
     "icon": "BOTTLE_OF_DISTRICT_SAKE",
     "use_in_office": "No",
-    "use_in_stage": "No",
+    "use_in_stage": "Yes",
     "duration": null,
     "duration_units": null,
     "hours": null,
@@ -1645,7 +1658,7 @@
     "deck_size_increase": null,
     "free_card_tier": null,
     "in_marketplace": null,
-    "inventory": "Office",
+    "inventory": "Personal",
     "staff_hours": null,
     "staff_effect": "GIFT",
     "staff_value": null,

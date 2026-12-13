@@ -85,6 +85,15 @@ var items_used_this_turn: Dictionary = {}
 ## from the stage row so the stage data itself is never changed.
 var turn_limit_bonus := 0
 
+## Set by the Bottle of District Sake (GAFFE_DOUBLE): every gaffe gained in this stage counts double.
+var item_gaffe_double := false
+
+## The Speech Coach's gaffe lessons learned (0 to 2): what tint a card that would add gaffes may wear.
+var gaffe_sense := 0
+
+## Set by the same item (ENERGY_TURNS): how many more turn starts hand out one extra energy.
+var energy_surge_turns := 0
+
 # --- Standing --------------------------------------------------------------
 var gaffe := 0
 var gaffe_limit := 5

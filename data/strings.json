@@ -9690,7 +9690,7 @@
   {
     "key": "travel.evening_arranged",
     "where": "Moved card: a Mandatory Decision! brought the player back after hours",
-    "english": "Your staff arranged an after-hours trip back to {place} last evening, so you are here in time.",
+    "english": "The National Assembly staff pulled strings to get you back to {place} last evening, so you are here in time.",
     "placeholders": "place",
     "notes": "2026-11-23 P15 (Claude's draft for Cameron to reword)."
   },
@@ -13942,5 +13942,40 @@
     "english": "they|their|them|themself",
     "placeholders": null,
     "notes": "2026-12-13; the words are Cameron's to change."
+  },
+  {
+    "key": "item.rumor_started",
+    "where": "Item pop-up: the Bottle of District Sake started a Rumor!",
+    "english": "Word of it is already getting around. A Rumor! will be waiting for you at the Office.",
+    "placeholders": null,
+    "notes": "2026-12-13 (Claude's draft for Cameron to reword)."
+  },
+  {
+    "key": "venue.refuse_learned",
+    "where": "Venue: a lesson already learned",
+    "english": "You have already learned this.",
+    "placeholders": null,
+    "notes": "2026-12-13 (Claude's draft for Cameron to reword)."
+  },
+  {
+    "key": "venue.refuse_learn_first",
+    "where": "Venue: a lesson that needs the earlier one",
+    "english": "Learn the earlier lesson first.",
+    "placeholders": null,
+    "notes": "2026-12-13 (Claude's draft for Cameron to reword)."
+  },
+  {
+    "key": "venue.effect_sense_1",
+    "where": "Venue: what the first gaffe lesson gives",
+    "english": "In battle, a card that would end the stage glows red",
+    "placeholders": null,
+    "notes": "2026-12-13 (Claude's draft for Cameron to reword)."
+  },
+  {
+    "key": "venue.effect_sense_2",
+    "where": "Venue: what the second gaffe lesson gives",
+    "english": "In battle, a card that would leave you one gaffe from the limit glows yellow",
+    "placeholders": null,
+    "notes": "2026-12-13 (Claude's draft for Cameron to reword)."
   }
 ]

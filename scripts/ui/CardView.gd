@@ -189,6 +189,7 @@ var _pressing := false
 var _lifting := false
 ## The glow behind a held card, in the player's party colour. Built on the first lift.
 var _halo: Panel = null
+var _gaffe_tint: Panel = null
 ## How far this held card must travel before letting go plays it (set when the lift begins).
 var play_lift := PLAY_LIFT
 ## Returns the screen y a held card's middle must reach to be played (BattleScreen: the bottom of the battle bar).
@@ -669,6 +670,29 @@ func _hand_scroll() -> ScrollContainer:
 	while node != null and not (node is ScrollContainer):
 		node = node.get_parent()
 	return node as ScrollContainer
+
+
+## The Speech Coach's gaffe lessons: a red wash when the card would end the stage, a yellow one when it would leave one gaffe before that
+## (BattleEngine.gaffe_warning). 0 clears it. A plain overlay that lets every touch through.
+func set_gaffe_warning(level: int) -> void:
+	if level == 0:
+		if _gaffe_tint != null:
+			_gaffe_tint.hide()
+		return
+	if _gaffe_tint == null:
+		_gaffe_tint = Panel.new()
+		_gaffe_tint.name = "GaffeTint"
+		_gaffe_tint.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		_gaffe_tint.set_anchors_preset(Control.PRESET_FULL_RECT)
+		add_child(_gaffe_tint)
+	var colour := Color(0.85, 0.12, 0.1) if level == BattleEngine.WARN_LIMIT else Color(0.95, 0.8, 0.15)
+	var box := StyleBoxFlat.new()
+	box.bg_color = Color(colour.r, colour.g, colour.b, 0.3)
+	box.border_color = Color(colour.r, colour.g, colour.b, 0.95)
+	box.set_border_width_all(6)
+	box.set_corner_radius_all(10)
+	_gaffe_tint.add_theme_stylebox_override("panel", box)
+	_gaffe_tint.show()
 
 
 ## Greys the card out when there isn't enough energy left to play it.

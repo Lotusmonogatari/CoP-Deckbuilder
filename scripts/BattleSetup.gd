@@ -694,6 +694,7 @@ static func for_playtest_stage(stage: Dictionary, buffs: Dictionary = {},
 		# does an organisation whose backing you have bought (STAGE_START_BONUS).
 		"start_adjustment": start_adjustment,
 		"hand_size_bonus": int(bonus.get("hand_size_bonus", 0)),
+		"gaffe_sense": GameState.gaffe_sense_tier(),
 		"gaffe_limit_bonus": Difficulty.gaffe_limit_bonus(DataDB.balance_base, GameState.difficulty,
 			SafeNum.to_int(stage.get("gaffe_limit"), 0), int(bonus.get("gaffe_limit_bonus", 0))),
 	}

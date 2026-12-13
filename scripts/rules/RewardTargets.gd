@@ -41,7 +41,7 @@ const TIER_ALL := "All"
 ## of a stage: energy per turn, starting guard, hand size, the turn limit,
 ## the gaffe limit. A closed list for the same reason Modifiers' Effect Type
 ## is one: an unknown word is a typo to report, not something to guess at.
-const STAGE_EFFECT_TOKENS := ["ENERGY", "GUARD", "DRAW", "TURNS", "GAFFE_CAP"]
+const STAGE_EFFECT_TOKENS := ["ENERGY", "GUARD", "DRAW", "TURNS", "GAFFE_CAP", "GAFFE_DOUBLE", "ENERGY_TURNS", "RUMOR"]
 
 ## Boosters (BOxx), shop items (SHxx) and segments (SGxx) checked before
 ## modifiers (Mxx) — not because of any real ambiguity (no real ID matches

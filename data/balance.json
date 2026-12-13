@@ -489,5 +489,7 @@
   "vote_read_confirm_whips": 1,
   "card_sound_low_max": 4,
   "card_sound_mid_max": 9,
+  "decision_speaker_height_one_speaker": 640,
+  "decision_speaker_height_two_speakers": 480,
   "xp_tiers": {}
 }

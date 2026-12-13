@@ -103,7 +103,7 @@ static func costs(item: Dictionary) -> Dictionary:
 
 ## The item's Grants list, split into what moves standing right away (a
 ## booster, a segment, a modifier, another item) and what changes a stage
-## (ENERGY, GUARD, DRAW, TURNS, GAFFE_CAP).
+## (ENERGY, GUARD, DRAW, TURNS, GAFFE_CAP; and for the Bottle of District Sake GAFFE_DOUBLE, ENERGY_TURNS, RUMOR).
 static func split_grants(item: Dictionary) -> Dictionary:
 	var meta: Array = []
 	var stage: Array = []

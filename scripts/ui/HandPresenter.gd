@@ -120,6 +120,7 @@ func show_state(engine: BattleEngine) -> void:
 		view.set_affordable(cost <= state.energy and not state.is_over()
 			and str(effect.get("play_block", "")).is_empty())
 		view.set_useless_here(bool(effect.get("does_nothing", false)))
+		view.set_gaffe_warning(engine.gaffe_warning(card))
 
 	# Whatever this hand did not want.
 	for leftover: Array in spare.values():

@@ -1548,7 +1548,7 @@ func _present_event(event_id: String, arrived: bool, keep_picture: bool = false)
 				face.kind = PlaceholderArt.Kind.CHARACTER
 				face.art_id = str(speaker.get("id", ""))
 				face.expression = str(speaker.get("face", "neutral"))
-				face.custom_minimum_size = Vector2(0, 420 if speakers.size() == 1 else 340)
+				face.custom_minimum_size = Vector2(0, Levers.whole("decision_speaker_height_one_speaker") if speakers.size() == 1 else Levers.whole("decision_speaker_height_two_speakers"))
 				face.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 				faces.add_child(face)
 			rows.append(faces)
