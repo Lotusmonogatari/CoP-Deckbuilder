@@ -103,3 +103,10 @@ func test_aomori_block_3_names_misawa_tohoku_and_shichinohe() -> void:
 	assert_true((names["town_hall"] as Array).has("Misawa City Hall"))
 	assert_true((names["town_hall"] as Array).has("Shichinohe Town Hall"))
 	assert_true((names["town_hall"] as Array).has("Tohoku Town Office"))
+
+
+func test_a_name_starting_with_the_is_lower_cased_mid_sentence_only() -> void:
+	var names := {"mountain": ["The Soya Hills"]}
+	assert_eq(PlaceTokens.fill("The wind blows at {place:mountain} today.", names, "", "k"), "The wind blows at the Soya Hills today.")
+	assert_eq(PlaceTokens.fill("{place:mountain} is quiet.", names, "", "k"), "The Soya Hills is quiet.")
+	assert_eq(PlaceTokens.fill("It rained. {place:mountain} is quiet.", names, "", "k"), "It rained. The Soya Hills is quiet.")

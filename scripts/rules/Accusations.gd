@@ -15,7 +15,6 @@ const TARGET_COLLEAGUE := "colleague"
 
 ## The word each kind carries in the Claims tab's Kind column and the Outlets tab's Lodges column.
 const KIND_WORD := {RUMOR: "Rumor!", SCANDAL: "Scandal!"}
-const APPROVED := "Approved"
 const SOURCE_BLUNDER := "Blunder!"
 const SOURCE_HAND := "Hand-made"
 const REACH_NATIONAL := "National"
@@ -48,9 +47,17 @@ static func choose(items: Array, roll: float) -> Variant:
 
 # --- Who accuses ------------------------------------------------------------------------------------------------------------------------
 
-## The accusers that may be drawn: Status Approved (everything else is a draft or waits for a review).
+## The accusers that may be drawn: those with everything the card shows (a name, a title, a group and an organization). The Accusers tab's
+## Status column is gone (2026-12-12), so a complete row is a usable row.
 static func approved_accusers(accusers: Array) -> Array:
-	return accusers.filter(func(row: Variant) -> bool: return row is Dictionary and str((row as Dictionary).get("status", "")) == APPROVED)
+	return accusers.filter(func(row: Variant) -> bool:
+		if not (row is Dictionary):
+			return false
+		var accuser := row as Dictionary
+		for field: String in ["accuser", "title", "group", "tracked_org"]:
+			if accuser.get(field) == null or str(accuser.get(field)).is_empty():
+				return false
+		return true)
 
 
 ## The organizations that have at least one approved accuser, sorted.
@@ -93,7 +100,7 @@ static func target_fits(column: String, target: String) -> bool:
 	return column == ("Player" if target == TARGET_PLAYER else "Colleague")
 
 
-## The claim: an approved row of the right Kind, Source and Target, not used in the last Balance claim_repeat_weeks. Among them, the rows whose Fits share a
+## The claim: a row with text, of the right Kind, Source and Target, not used in the last Balance claim_repeat_weeks. Among them, the rows whose Fits share a
 ## tag with what the organization likes (`likes`); else the rows that fit "any"; else any of them. `history` is {claim_id: day it was lodged}. {} when none.
 static func pick_claim(claims: Array, kind: String, target: String, source: String, likes: Array, history: Dictionary, today: int, roll: float) -> Dictionary:
 	var window := Levers.whole("claim_repeat_weeks") * DAYS_PER_WEEK
@@ -101,7 +108,7 @@ static func pick_claim(claims: Array, kind: String, target: String, source: Stri
 		if not (row is Dictionary):
 			return false
 		var claim := row as Dictionary
-		if str(claim.get("status", "")) != APPROVED or str(claim.get("kind", "")) != str(KIND_WORD.get(kind, "")):
+		if str(claim.get("claim_en", "")).is_empty() or claim.get("claim_en") == null or str(claim.get("kind", "")) != str(KIND_WORD.get(kind, "")):
 			return false
 		if str(claim.get("source", "")) != source or not target_fits(str(claim.get("target", "")), target):
 			return false
@@ -130,6 +137,17 @@ static func pick_outlet(outlets: Array, kind: String, roll: float) -> Dictionary
 		return kind != SCANDAL or str(outlet.get("reach", "")) == REACH_NATIONAL)
 	var picked: Variant = choose(pool, roll)
 	return picked as Dictionary if picked is Dictionary else {}
+
+
+## The accuser's pronoun slots, from the Text row that fits the Accusers tab's Gender ("Male", "Female", else neutral): {they}, {their}, {them}, {themself}, and the
+## capitalized {They}, {Their}, {Them}. The words are Text rows ("he|his|him|himself"), so they can be changed in the workbook.
+## `forms` is the Text row for that gender: four words split by "|" (they|their|them|themself).
+static func pronoun_slots(forms: String) -> Dictionary:
+	var words := forms.split("|")
+	if words.size() < 4:
+		return {}
+	return {"they": words[0], "their": words[1], "them": words[2], "themself": words[3],
+		"They": words[0].capitalize(), "Their": words[1].capitalize(), "Them": words[2].capitalize()}
 
 
 ## A claim's sentence with the slots filled ({player}, {accuser}, {accuser_title}, {group}, {accuser_full}, {outlet}, {colleague}).

@@ -12,16 +12,16 @@ func before_each() -> void:
 	GameState.awaiting_new_game = false
 	GameState.calendar = {"week": 10, "phase": "work", "hours": 0}
 	DataDB.accusers = [
-		{"accuser_id": "AC01", "accuser": "Rep A", "title": "Chair", "group": "Fisheries Cooperative", "tracked_org": "BO07", "status": "Approved"},
-		{"accuser_id": "AC02", "accuser": "Rep B", "title": "Chair", "group": "Student Union", "tracked_org": "BO11", "status": "Approved"},
+		{"accuser_id": "AC01", "accuser": "Rep A", "title": "Chair", "group": "Fisheries Cooperative", "tracked_org": "BO07"},
+		{"accuser_id": "AC02", "accuser": "Rep B", "title": "Chair", "group": "Student Union", "tracked_org": "BO11"},
 	]
 	DataDB.claims = [
-		{"claim_id": "R01", "kind": "Rumor!", "claim_en": "{accuser_full} says {player} slipped.", "fits": ["any"], "target": "Player", "source": "Blunder!", "status": "Approved"},
-		{"claim_id": "R02", "kind": "Rumor!", "claim_en": "{accuser_full} says {colleague} slipped.", "fits": ["any"], "target": "Colleague", "source": "Blunder!", "status": "Approved"},
-		{"claim_id": "S01", "kind": "Scandal!", "claim_en": "{accuser_full} alleges {player} lied, in {outlet}.", "fits": ["any"], "target": "Player", "source": "Blunder!", "status": "Approved"},
-		{"claim_id": "S02", "kind": "Scandal!", "claim_en": "{accuser_full} alleges {colleague} lied.", "fits": ["any"], "target": "Colleague", "source": "Blunder!", "status": "Approved"},
-		{"claim_id": "H01", "kind": "Scandal!", "claim_en": "{accuser_full} has a letter.", "fits": ["any"], "target": "Player", "source": "Hand-made", "status": "Approved"},
-		{"claim_id": "H02", "kind": "Rumor!", "claim_en": "{accuser_full} heard about {colleague}.", "fits": ["any"], "target": "Colleague", "source": "Hand-made", "status": "Approved"},
+		{"claim_id": "R01", "kind": "Rumor!", "claim_en": "{accuser_full} says {player} slipped.", "fits": ["any"], "target": "Player", "source": "Blunder!"},
+		{"claim_id": "R02", "kind": "Rumor!", "claim_en": "{accuser_full} says {colleague} slipped.", "fits": ["any"], "target": "Colleague", "source": "Blunder!"},
+		{"claim_id": "S01", "kind": "Scandal!", "claim_en": "{accuser_full} alleges {player} lied, in {outlet}.", "fits": ["any"], "target": "Player", "source": "Blunder!"},
+		{"claim_id": "S02", "kind": "Scandal!", "claim_en": "{accuser_full} alleges {colleague} lied.", "fits": ["any"], "target": "Colleague", "source": "Blunder!"},
+		{"claim_id": "H01", "kind": "Scandal!", "claim_en": "{accuser_full} has a letter.", "fits": ["any"], "target": "Player", "source": "Hand-made"},
+		{"claim_id": "H02", "kind": "Rumor!", "claim_en": "{accuser_full} heard about {colleague}.", "fits": ["any"], "target": "Colleague", "source": "Hand-made"},
 	]
 	DataDB.outlets = [{"outlet_id": "PR01", "outlet": "The Daily", "reach": "National", "lodges": "Both"}]
 	for booster: Dictionary in DataDB.boosters:

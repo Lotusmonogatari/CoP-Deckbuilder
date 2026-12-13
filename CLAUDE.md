@@ -463,3 +463,5 @@ The September and October 2026 work is summarized at the top of `design/CHANGELO
 - Card sounds read numbered variants: `card_played_low_1`, `_2` and so on, so new files need no code (2026-12-09, Cameron; branch `ccr-f53f8c6a-hvcfh4`)
 - Videos in the Codex: a Video column on Library Documents, `assets/video/`, `tools/make_video.sh`, a full-screen player; the first clip is ね3's concert (2026-12-09, Cameron; branch `ccr-f53f8c6a-hvcfh4`)
 - The Yezo song compendium in the Codex (17 song documents, a Songs category), and the music pauses for the video (2026-12-09, Cameron; branch `ccr-f53f8c6a-hvcfh4`)
+- Accuser genders and faces, area people as visitors: pronoun slots in claims, the accuser's picture on the Rumor!/Scandal! card, Visitors rows that borrow from Area Characters (2026-12-13, Cameron; branch `ccr-f53f8c6a-hvcfh4`)
+- Content expansion integrated: 119 area people, 22 area visitors, 176 visitor questions, 280 venue lines; people without a picture stay hidden (2026-12-13, Cameron; branch `ccr-f53f8c6a-hvcfh4`)

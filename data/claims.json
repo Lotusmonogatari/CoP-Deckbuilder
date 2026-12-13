@@ -8,7 +8,6 @@
     ],
     "target": "Player",
     "source": "Blunder!",
-    "status": "Approved",
     "note": "Claude's draft 2026-11-29"
   },
   {
@@ -20,7 +19,6 @@
     ],
     "target": "Player",
     "source": "Blunder!",
-    "status": "Approved",
     "note": "Claude's draft 2026-11-29"
   },
   {
@@ -32,7 +30,6 @@
     ],
     "target": "Player",
     "source": "Blunder!",
-    "status": "Approved",
     "note": "Claude's draft 2026-11-29"
   },
   {
@@ -44,7 +41,6 @@
     ],
     "target": "Player",
     "source": "Blunder!",
-    "status": "Approved",
     "note": "Claude's draft 2026-11-29"
   },
   {
@@ -57,7 +53,6 @@
     ],
     "target": "Player",
     "source": "Blunder!",
-    "status": "Approved",
     "note": "Claude's draft 2026-11-29"
   },
   {
@@ -70,7 +65,6 @@
     ],
     "target": "Player",
     "source": "Blunder!",
-    "status": "Approved",
     "note": "Claude's draft 2026-11-29"
   },
   {
@@ -83,7 +77,6 @@
     ],
     "target": "Player",
     "source": "Blunder!",
-    "status": "Approved",
     "note": "Claude's draft 2026-11-29"
   },
   {
@@ -96,7 +89,6 @@
     ],
     "target": "Player",
     "source": "Blunder!",
-    "status": "Approved",
     "note": "Claude's draft 2026-11-29"
   },
   {
@@ -108,7 +100,6 @@
     ],
     "target": "Player",
     "source": "Blunder!",
-    "status": "Approved",
     "note": "Claude's draft 2026-11-29"
   },
   {
@@ -121,7 +112,6 @@
     ],
     "target": "Player",
     "source": "Blunder!",
-    "status": "Approved",
     "note": "Claude's draft 2026-11-29"
   },
   {
@@ -134,7 +124,6 @@
     ],
     "target": "Player",
     "source": "Blunder!",
-    "status": "Approved",
     "note": "Claude's draft 2026-11-29"
   },
   {
@@ -148,7 +137,6 @@
     ],
     "target": "Player",
     "source": "Blunder!",
-    "status": "Approved",
     "note": "Claude's draft 2026-11-29"
   },
   {
@@ -160,7 +148,6 @@
     ],
     "target": "Player",
     "source": "Blunder!",
-    "status": "Approved",
     "note": "Claude's draft 2026-11-29"
   },
   {
@@ -174,7 +161,6 @@
     ],
     "target": "Player",
     "source": "Blunder!",
-    "status": "Approved",
     "note": "Claude's draft 2026-11-29"
   },
   {
@@ -186,13 +172,12 @@
     ],
     "target": "Player",
     "source": "Blunder!",
-    "status": "Approved",
     "note": "Claude's draft 2026-11-29"
   },
   {
     "claim_id": "R16",
     "kind": "Rumor!",
-    "claim_en": "{accuser_full} says the arcade shop owners have heard {player} met a chain store's site manager over lunch.",
+    "claim_en": "{accuser_full} says the shōtengai shop owners have heard {player} met a chain store's site manager over lunch.",
     "fits": [
       "local",
       "shōtengai",
@@ -200,7 +185,6 @@
     ],
     "target": "Player",
     "source": "Blunder!",
-    "status": "Approved",
     "note": "Claude's draft 2026-11-29"
   },
   {
@@ -214,7 +198,6 @@
     ],
     "target": "Player",
     "source": "Blunder!",
-    "status": "Approved",
     "note": "Claude's draft 2026-11-29"
   },
   {
@@ -227,7 +210,6 @@
     ],
     "target": "Player",
     "source": "Blunder!",
-    "status": "Approved",
     "note": "Claude's draft 2026-11-29"
   },
   {
@@ -239,7 +221,6 @@
     ],
     "target": "Player",
     "source": "Blunder!",
-    "status": "Approved",
     "note": "Claude's draft 2026-11-29"
   },
   {
@@ -251,7 +232,6 @@
     ],
     "target": "Player",
     "source": "Blunder!",
-    "status": "Approved",
     "note": "Claude's draft 2026-11-29"
   },
   {
@@ -266,7 +246,6 @@
     ],
     "target": "Player",
     "source": "Blunder!",
-    "status": "Approved",
     "note": "Claude's draft 2026-11-29"
   },
   {
@@ -278,7 +257,6 @@
     ],
     "target": "Player",
     "source": "Blunder!",
-    "status": "Approved",
     "note": "Claude's draft 2026-11-29"
   },
   {
@@ -290,7 +268,6 @@
     ],
     "target": "Player",
     "source": "Blunder!",
-    "status": "Approved",
     "note": "Claude's draft 2026-11-29"
   },
   {
@@ -302,7 +279,6 @@
     ],
     "target": "Player",
     "source": "Blunder!",
-    "status": "Approved",
     "note": "Claude's draft 2026-11-29"
   },
   {
@@ -314,7 +290,6 @@
     ],
     "target": "Player",
     "source": "Blunder!",
-    "status": "Approved",
     "note": "Claude's draft 2026-11-29"
   },
   {
@@ -326,7 +301,6 @@
     ],
     "target": "Player",
     "source": "Blunder!",
-    "status": "Approved",
     "note": "Claude's draft 2026-11-29"
   },
   {
@@ -338,7 +312,6 @@
     ],
     "target": "Player",
     "source": "Blunder!",
-    "status": "Approved",
     "note": "Claude's draft 2026-11-29"
   },
   {
@@ -350,7 +323,6 @@
     ],
     "target": "Player",
     "source": "Blunder!",
-    "status": "Approved",
     "note": "Claude's draft 2026-11-29"
   },
   {
@@ -363,7 +335,6 @@
     ],
     "target": "Player",
     "source": "Blunder!",
-    "status": "Approved",
     "note": "Claude's draft 2026-11-29"
   },
   {
@@ -375,7 +346,6 @@
     ],
     "target": "Player",
     "source": "Blunder!",
-    "status": "Approved",
     "note": "Claude's draft 2026-11-29"
   },
   {
@@ -388,7 +358,6 @@
     ],
     "target": "Player",
     "source": "Blunder!",
-    "status": "Approved",
     "note": "Claude's draft 2026-11-29"
   },
   {
@@ -401,7 +370,6 @@
     ],
     "target": "Player",
     "source": "Blunder!",
-    "status": "Approved",
     "note": "Claude's draft 2026-11-29"
   },
   {
@@ -413,7 +381,6 @@
     ],
     "target": "Player",
     "source": "Blunder!",
-    "status": "Approved",
     "note": "Claude's draft 2026-11-29"
   },
   {
@@ -425,7 +392,6 @@
     ],
     "target": "Player",
     "source": "Blunder!",
-    "status": "Approved",
     "note": "Claude's draft 2026-11-29"
   },
   {
@@ -438,7 +404,6 @@
     ],
     "target": "Player",
     "source": "Blunder!",
-    "status": "Approved",
     "note": "Claude's draft 2026-11-29"
   },
   {
@@ -451,7 +416,6 @@
     ],
     "target": "Player",
     "source": "Blunder!",
-    "status": "Approved",
     "note": "Claude's draft 2026-11-29"
   },
   {
@@ -465,7 +429,6 @@
     ],
     "target": "Player",
     "source": "Blunder!",
-    "status": "Approved",
     "note": "Claude's draft 2026-11-29"
   },
   {
@@ -479,7 +442,6 @@
     ],
     "target": "Player",
     "source": "Blunder!",
-    "status": "Approved",
     "note": "Claude's draft 2026-11-29"
   },
   {
@@ -491,7 +453,6 @@
     ],
     "target": "Player",
     "source": "Blunder!",
-    "status": "Approved",
     "note": "Claude's draft 2026-11-29"
   },
   {
@@ -503,7 +464,6 @@
     ],
     "target": "Player",
     "source": "Blunder!",
-    "status": "Approved",
     "note": "Claude's draft 2026-11-29"
   },
   {
@@ -515,7 +475,6 @@
     ],
     "target": "Player",
     "source": "Blunder!",
-    "status": "Approved",
     "note": "Claude's draft 2026-11-29"
   },
   {
@@ -529,7 +488,6 @@
     ],
     "target": "Player",
     "source": "Blunder!",
-    "status": "Approved",
     "note": "Claude's draft 2026-11-29"
   },
   {
@@ -543,7 +501,6 @@
     ],
     "target": "Player",
     "source": "Blunder!",
-    "status": "Approved",
     "note": "Claude's draft 2026-11-29"
   },
   {
@@ -556,7 +513,6 @@
     ],
     "target": "Player",
     "source": "Blunder!",
-    "status": "Approved",
     "note": "Claude's draft 2026-11-29"
   },
   {
@@ -571,7 +527,6 @@
     ],
     "target": "Player",
     "source": "Blunder!",
-    "status": "Approved",
     "note": "Claude's draft 2026-11-29"
   },
   {
@@ -583,7 +538,6 @@
     ],
     "target": "Player",
     "source": "Blunder!",
-    "status": "Approved",
     "note": "Claude's draft 2026-11-29"
   },
   {
@@ -595,7 +549,6 @@
     ],
     "target": "Player",
     "source": "Blunder!",
-    "status": "Approved",
     "note": "Claude's draft 2026-11-29"
   },
   {
@@ -607,7 +560,6 @@
     ],
     "target": "Player",
     "source": "Blunder!",
-    "status": "Approved",
     "note": "Claude's draft 2026-11-29"
   },
   {
@@ -619,7 +571,6 @@
     ],
     "target": "Player",
     "source": "Blunder!",
-    "status": "Approved",
     "note": "Claude's draft 2026-11-29"
   },
   {
@@ -631,7 +582,6 @@
     ],
     "target": "Player",
     "source": "Blunder!",
-    "status": "Approved",
     "note": "Claude's draft 2026-11-29"
   },
   {
@@ -644,7 +594,6 @@
     ],
     "target": "Player",
     "source": "Blunder!",
-    "status": "Approved",
     "note": "Claude's draft 2026-11-29"
   },
   {
@@ -656,7 +605,6 @@
     ],
     "target": "Colleague",
     "source": "Blunder!",
-    "status": "Approved",
     "note": "Claude's draft 2026-11-29; about a colleague"
   },
   {
@@ -668,7 +616,6 @@
     ],
     "target": "Colleague",
     "source": "Blunder!",
-    "status": "Approved",
     "note": "Claude's draft 2026-11-29; about a colleague"
   },
   {
@@ -680,7 +627,6 @@
     ],
     "target": "Colleague",
     "source": "Blunder!",
-    "status": "Approved",
     "note": "Claude's draft 2026-11-29; about a colleague"
   },
   {
@@ -692,7 +638,6 @@
     ],
     "target": "Colleague",
     "source": "Blunder!",
-    "status": "Approved",
     "note": "Claude's draft 2026-11-29; about a colleague"
   },
   {
@@ -704,7 +649,6 @@
     ],
     "target": "Colleague",
     "source": "Blunder!",
-    "status": "Approved",
     "note": "Claude's draft 2026-11-29; about a colleague"
   },
   {
@@ -716,7 +660,6 @@
     ],
     "target": "Colleague",
     "source": "Blunder!",
-    "status": "Approved",
     "note": "Claude's draft 2026-11-29; about a colleague"
   },
   {
@@ -728,7 +671,6 @@
     ],
     "target": "Colleague",
     "source": "Blunder!",
-    "status": "Approved",
     "note": "Claude's draft 2026-11-29; about a colleague"
   },
   {
@@ -740,7 +682,6 @@
     ],
     "target": "Colleague",
     "source": "Blunder!",
-    "status": "Approved",
     "note": "Claude's draft 2026-11-29; about a colleague"
   },
   {
@@ -752,7 +693,6 @@
     ],
     "target": "Player",
     "source": "Hand-made",
-    "status": "Approved",
     "note": "Claude's draft 2026-11-29; fired by an event choice or a Decision! scene"
   },
   {
@@ -764,7 +704,6 @@
     ],
     "target": "Player",
     "source": "Hand-made",
-    "status": "Approved",
     "note": "Claude's draft 2026-11-29; fired by an event choice or a Decision! scene"
   },
   {
@@ -776,7 +715,6 @@
     ],
     "target": "Colleague",
     "source": "Hand-made",
-    "status": "Approved",
     "note": "Claude's draft 2026-11-29; fired by an event choice or a Decision! scene"
   },
   {
@@ -788,7 +726,6 @@
     ],
     "target": "Colleague",
     "source": "Hand-made",
-    "status": "Approved",
     "note": "Claude's draft 2026-11-29; fired by an event choice or a Decision! scene"
   },
   {
@@ -801,7 +738,6 @@
     ],
     "target": "Player",
     "source": "Hand-made",
-    "status": "Approved",
     "note": "Claude's draft 2026-11-29; fired by an event choice or a Decision! scene"
   },
   {
@@ -813,7 +749,6 @@
     ],
     "target": "Player",
     "source": "Hand-made",
-    "status": "Approved",
     "note": "Claude's draft 2026-11-29; reworded 2026-11-30 (the first draft named the player three times); fired by the temporary Reputation trigger; Cameron to revise"
   }
 ]

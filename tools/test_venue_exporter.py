@@ -92,7 +92,8 @@ def area_tests(expect):
     expect(any("VEN03" in w for w, m in run_area([person("VEN03", site="VN99")]).errors), "a Site naming no venue fails")
     expect(any("CA02" in w for w, m in run_area([person("CA02", site="VN01")]).errors), "a Capital Area person sited in the Capitol fails")
     expect(not run_area([person("CB02", site="VN01")]).errors, "a zone person narrowed to a venue of their zone passes")
-    expect(any("CA03" in w for w, m in run_area([person("CA03", name=None)]).errors), "a blank Name fails")
+    blank = run_area([person("CA03", name=None)])
+    expect(not blank.errors and any("no Name yet" in str(w) + str(m) for w, m in blank.warnings), "a blank Name is a hidden placeholder: a warning, not an error")
     people = {"VEN01": person("VEN01", site="VN04"), "CA01": person("CA01")}
     expect(export_data.area_allowed(people["VEN01"], VENUES[1]) and not export_data.area_allowed(people["VEN01"], VENUES[0]),
            "a VEN person is allowed only at their Site")
@@ -202,6 +203,21 @@ def stage_tests(expect):
     expect(any("VL951" in w and "Area Characters IDs" in m for w, m in report.errors), "a speaker list that names an opponent fails")
 
 
+def visitor_inherit_tests(expect):
+    """A Visitors row with an Area Characters ID borrows its blank name, Japanese name, romaji and role; one still unnamed is left out."""
+    data = {"area_characters": [{"character_id": "DI01", "name": "Hana Sato", "name_jp": "佐藤花", "romaji": "Sato Hana", "title": "Baker"}],
+            "visitors": [{"visitor_id": "VI01", "name_en": "Own Name"}, {"visitor_id": "DI01"}, {"visitor_id": "DI02"},
+                         {"visitor_id": "DI01", "name_en": "Typed Name"}]}
+    report = Report()
+    export_data.fold_area_visitors(data, report)
+    names = {i: r.get("name_en") for i, r in enumerate(data["visitors"])}
+    expect(names.get(0) == "Own Name", "a VI visitor is left alone")
+    expect(data["visitors"][1].get("name_en") == "Hana Sato" and data["visitors"][1].get("title") == "Baker" and data["visitors"][1].get("romaji") == "Sato Hana",
+           "a DI visitor borrows name, role and romaji from Area Characters")
+    expect(len(data["visitors"]) == 3 and not any(r["visitor_id"] == "DI02" for r in data["visitors"]), "an unnamed DI visitor is left out")
+    expect(data["visitors"][2]["name_en"] == "Typed Name", "a name typed in Visitors wins")
+
+
 def main():
     failures = []
 
@@ -220,6 +236,7 @@ def main():
     expect(len([e for e in both.errors if "VL005" in e[0]]) >= 2, "a row wrong in both ways is reported twice")
     library_tests(expect)
     area_tests(expect)
+    visitor_inherit_tests(expect)
     overheard_tests(expect)
     choice_tests(expect)
     stage_tests(expect)

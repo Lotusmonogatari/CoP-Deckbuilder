@@ -19,9 +19,9 @@ func _run() -> void:
 	GameState.awaiting_new_game = false
 	GameState.calendar = {"week": 2, "phase": "work", "hours": 0}
 	GameState.office_location = Offices.CAPITOL
-	DataDB.accusers = [{"accuser_id": "AC01", "accuser": "Rep A", "title": "Chair", "group": "Fisheries Cooperative", "tracked_org": "BO07", "status": "Approved"}]
+	DataDB.accusers = [{"accuser_id": "AC01", "accuser": "Rep A", "title": "Chair", "group": "Fisheries Cooperative", "tracked_org": "BO07"}]
 	DataDB.claims = [{"claim_id": "R01", "kind": "Rumor!", "claim_en": "{accuser_full} says {player} slipped.", "fits": ["any"], "target": "Player",
-		"source": "Blunder!", "status": "Approved"}]
+		"source": "Blunder!"}]
 	DataDB.outlets = [{"outlet_id": "PR01", "outlet": "The Daily", "reach": "National", "lodges": "Both"}]
 	for booster: Dictionary in DataDB.boosters:
 		GameState.booster_standing[str(booster["booster_id"])] = 60

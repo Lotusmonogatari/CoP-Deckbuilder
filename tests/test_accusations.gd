@@ -3,20 +3,32 @@ extends GutTest
 ## Every number is read from the Balance tab, never typed here.
 
 
-func _accuser(id: String, org: String, status: String = "Approved") -> Dictionary:
-	return {"accuser_id": id, "accuser": "A " + id, "title": "Chair", "group": "G " + org, "tracked_org": org, "status": status}
+func _accuser(id: String, org: String, title: String = "Chair") -> Dictionary:
+	return {"accuser_id": id, "accuser": "A " + id, "title": title, "group": "G " + org, "tracked_org": org}
 
 
-func _claim(id: String, kind: String, fits: Array, target: String = "Player", source: String = "Blunder!", status: String = "Approved") -> Dictionary:
-	return {"claim_id": id, "kind": kind, "claim_en": "text " + id, "fits": fits, "target": target, "source": source, "status": status}
+func _claim(id: String, kind: String, fits: Array, target: String = "Player", source: String = "Blunder!") -> Dictionary:
+	return {"claim_id": id, "kind": kind, "claim_en": "text " + id, "fits": fits, "target": target, "source": source}
 
 
 # --- Who accuses ---------------------------------------------------------------------------------------------------
 
-func test_only_approved_accusers_can_be_drawn() -> void:
-	var rows := [_accuser("AC01", "BO07"), _accuser("AC02", "BO08", "Draft"), _accuser("AC03", "BO09", "Needs community review")]
+func test_only_complete_accusers_can_be_drawn() -> void:
+	var rows := [_accuser("AC01", "BO07"), _accuser("AC02", "BO08", ""), {"accuser_id": "AC03", "accuser": "A", "title": "Chair", "group": "G", "tracked_org": null}]
 	assert_eq(Accusations.approved_accusers(rows).size(), 1)
 	assert_eq(Accusations.organizations_with_accusers(rows), ["BO07"] as Array[String])
+
+
+func test_the_accusers_pronouns_follow_the_gender_column() -> void:
+	var male := Accusations.pronoun_slots(Text.say("accusation.pronouns_male"))
+	var female := Accusations.pronoun_slots(Text.say("accusation.pronouns_female"))
+	var neutral := Accusations.pronoun_slots(Text.say("accusation.pronouns_neutral"))
+	assert_ne(str(male["they"]), str(female["they"]))
+	assert_ne(str(male["their"]), str(neutral["their"]))
+	assert_eq(Accusations.pronoun_slots("too|few"), {}, "a row that is not four words fills nothing")
+	var line := Accusations.fill("{They} said {their} piece to {them}.", female)
+	assert_false(line.contains("{"), "every pronoun slot is filled")
+	assert_eq(line.substr(0, 1), line.substr(0, 1).to_upper(), "the capitalized slot starts a sentence")
 
 
 func test_the_organization_is_the_one_with_the_lowest_standing_among_those_with_an_accuser() -> void:
@@ -39,9 +51,9 @@ func test_an_accuser_speaks_for_the_chosen_organization_only() -> void:
 
 # --- What is claimed -----------------------------------------------------------------------------------------------
 
-func test_a_claim_is_of_the_right_kind_source_and_target_and_approved() -> void:
+func test_a_claim_is_of_the_right_kind_source_and_target_and_has_text() -> void:
 	var rows := [_claim("R01", "Rumor!", ["any"]), _claim("S01", "Scandal!", ["any"]), _claim("R02", "Rumor!", ["any"], "Colleague"),
-		_claim("R03", "Rumor!", ["any"], "Player", "Blunder!", "Draft"), _claim("H01", "Rumor!", ["any"], "Player", "Hand-made"),
+		{"claim_id": "R03", "kind": "Rumor!", "claim_en": "", "fits": ["any"], "target": "Player", "source": "Blunder!"}, _claim("H01", "Rumor!", ["any"], "Player", "Hand-made"),
 		_claim("R04", "Rumor!", ["any"], "Either")]
 	var drawn := {}
 	for roll: float in [0.0, 0.3, 0.6, 0.99]:

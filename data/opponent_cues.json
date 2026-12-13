@@ -82883,7 +82883,7 @@
       "OP83"
     ],
     "cue_1": "Tell the young people leaving Yezo that this is the plan!",
-    "cue_2": "Every shuttered shop on the arcade is on your conscience!",
+    "cue_2": "Every shuttered shop on the shōtengai is on your conscience!",
     "cue_3": "Jobs are people. You are pricing them out!",
     "cue_4": "Ambition built this country, and you would tax it!",
     "cue_5": "Look at the empty harbors and tell me this works!",
@@ -88079,7 +88079,7 @@
     ],
     "cue_1": "I fight for every shopkeeper this tax would crush!",
     "cue_2": "Growth pays for care! Taxes choke growth!",
-    "cue_3": "The arcades are with me on this, every one of them!",
+    "cue_3": "The shōtengai are with me on this, every one of them!",
     "cue_4": "Together we can sink this tax!",
     "cue_5": "This is the fight, and you are in it with us!",
     "stage_ids": null,
@@ -88101,7 +88101,7 @@
       "OP83"
     ],
     "cue_1": "Not one more point on the shoppers!",
-    "cue_2": "I will not watch the arcades go dark!",
+    "cue_2": "I will not watch the shōtengai go dark!",
     "cue_3": "No! Care deserves better than a tax on bread!",
     "cue_4": "Stand firm! They are counting on you to fold!",
     "cue_5": "Do not let them guilt you into a yes!",
@@ -127486,7 +127486,7 @@
     "cue_2": "Too many uneven results. Show me who is hit hardest.",
     "cue_3": "Both sides skip the families at the bottom. I want them answered.",
     "cue_4": "What relief do small shops get? I need that before I vote.",
-    "cue_5": "My district has care homes and arcades on the same street. Give me an answer for both.",
+    "cue_5": "My district has care homes and shōtengai on the same street. Give me an answer for both.",
     "stage_ids": [
       "ST299"
     ],
@@ -127666,7 +127666,7 @@
     "suit": "Emotional",
     "verb": "attack",
     "opponent_ids": null,
-    "cue_1": "Shop owners from every arcade in Sapporo are in the gallery! Tell them this helps!",
+    "cue_1": "Shop owners from every shōtengai in Sapporo are in the gallery! Tell them this helps!",
     "cue_2": "You would tax a family's rice to keep a ministry promise!",
     "cue_3": "Hands off our shopping streets and farmers!",
     "cue_4": "Tell the young parents in the gallery their shopping costs more for your promise!",
@@ -127690,7 +127690,7 @@
     "verb": "attack",
     "opponent_ids": null,
     "cue_1": "I came to decide, and all I hear is care homes shouting at shopkeepers!",
-    "cue_2": "My street has a care home and an arcade! Do not make me choose blind!",
+    "cue_2": "My street has a care home and a shōtengai! Do not make me choose blind!",
     "cue_3": "Both sides are shouting past the families at the bottom!",
     "cue_4": "Stop shouting and tell me who pays most!",
     "cue_5": "I want the elders cared for and the shops kept open! Is that so hard?",
@@ -127831,7 +127831,7 @@
     "cue_2": "I decide when I see the receipt, not when you raise your voice!",
     "cue_3": "Neither side will frighten my vote out of me with elders or grocery bills!",
     "cue_4": "Quiet, please! Some of us are still reading the bill!",
-    "cue_5": "I am undecided, and so is every arcade owner in my district!",
+    "cue_5": "I am undecided, and so is every shōtengai owner in my district!",
     "stage_ids": [
       "ST299"
     ],
@@ -128083,7 +128083,7 @@
     "cue_1": "Two more points of tax at the register mean fewer purchases, then fewer sales, then fewer shops.",
     "cue_2": "Poorer households spend nearly all they earn. This tax lands on them first. Why them?",
     "cue_3": "How much does a pensioner on a small income pay under this act? The sponsors have no figure.",
-    "cue_4": "The sponsors counted the revenue and nothing it costs the arcades.",
+    "cue_4": "The sponsors counted the revenue and nothing it costs the shōtengai.",
     "cue_5": "Relief for poorer households: not one yen of it is in the bill.",
     "stage_ids": [
       "ST299"
@@ -128151,8 +128151,8 @@
     "opponent_ids": null,
     "cue_1": "A consumption tax falls hardest on the households with the least to spare.",
     "cue_2": "Shops on thin margins cannot absorb two more points of tax. They pass it on or they close.",
-    "cue_3": "Weaker spending in poorer homes means weaker sales in every arcade.",
-    "cue_4": "Poorer households cut back first, and the arcades feel it first.",
+    "cue_3": "Weaker spending in poorer homes means weaker sales in every shōtengai.",
+    "cue_4": "Poorer households cut back first, and the shōtengai feel it first.",
     "cue_5": "Every yen taken at the register is a yen not spent in a local shop.",
     "stage_ids": [
       "ST299"
@@ -128176,7 +128176,7 @@
     "cue_2": "Show me the care gain against the household cost. Then I decide.",
     "cue_3": "My district's care homes and its shops are both on my desk.",
     "cue_4": "I want the Budget Bureau's reading of the earmark first.",
-    "cue_5": "Both sides forecast. Neither has shown how the arcades fared at eight percent in tax.",
+    "cue_5": "Both sides forecast. Neither has shown how the shōtengai fared at eight percent in tax.",
     "stage_ids": [
       "ST299"
     ],
@@ -128222,7 +128222,7 @@
     "cue_2": "An earmark is a promise. A rate rise is a fact.",
     "cue_3": "The member's revenue figure assumes nobody shops less.",
     "cue_4": "The earmark figure assumes no future budget touches it.",
-    "cue_5": "Your forecast counts care beds. Mine counts the shutters coming down on the arcades.",
+    "cue_5": "Your forecast counts care beds. Mine counts the shutters coming down on the shōtengai.",
     "stage_ids": [
       "ST299"
     ],
@@ -128290,8 +128290,8 @@
     "cue_1": "Every member who votes yes will explain it to the Small Business Owners' Association.",
     "cue_2": "The coalition wants a tax. The shoppers will remember which members gave it to them.",
     "cue_3": "The shopping streets will know who raised their prices. I will read the list aloud.",
-    "cue_4": "Vote yes, then go explain it at your district's arcade.",
-    "cue_5": "Every member who backs this rate should shop at the poorest arcade for a month.",
+    "cue_4": "Vote yes, then go explain it at your district's shōtengai.",
+    "cue_5": "Every member who backs this rate should shop at the poorest shōtengai for a month.",
     "stage_ids": [
       "ST299"
     ],
@@ -128426,8 +128426,8 @@
     "verb": "block",
     "opponent_ids": null,
     "cue_1": "Threaten all you like. Shoppers outnumber the ministry.",
-    "cue_2": "Your threats are noted, and so is your district's lack of arcades.",
-    "cue_3": "Push me if you like. The arcades push back.",
+    "cue_2": "Your threats are noted, and so is your district's lack of shōtengai.",
+    "cue_3": "Push me if you like. The shōtengai push back.",
     "cue_4": "I answer to the people at the register, not to the sponsors.",
     "cue_5": "Call me stingy. My poorest voters will call me their member.",
     "stage_ids": [
@@ -128473,8 +128473,8 @@
     "opponent_ids": null,
     "cue_1": "The member votes for every pension increase and against every way to pay for one. Curious, isn't it?",
     "cue_2": "Some members fight this tax in public... and ask for care funding in private.",
-    "cue_3": "The member worries about the arcades... from an office near the department stores.",
-    "cue_4": "The member worries about shoppers... and has never set foot in an arcade, I hear.",
+    "cue_3": "The member worries about the shōtengai... from an office near the department stores.",
+    "cue_4": "The member worries about shoppers... and has never set foot in a shōtengai, I hear.",
     "cue_5": "The member opposes the tax... and the member's donors own department stores, I believe.",
     "stage_ids": [
       "ST299"
@@ -128781,7 +128781,7 @@
       "OP67"
     ],
     "cue_1": "My party votes no, every member: hands off our shopping streets and farmers.",
-    "cue_2": "I will say it plainly: members who back ten percent in tax will answer to the arcades.",
+    "cue_2": "I will say it plainly: members who back ten percent in tax will answer to the shōtengai.",
     "cue_3": "My members have stood with the corner shops for years. Ten percent in tax will not change that.",
     "cue_4": "I asked my party to vote no as one on this tax. It will, and the shopkeepers will know.",
     "cue_5": "Two more points of tax at every register. My members will say no together.",

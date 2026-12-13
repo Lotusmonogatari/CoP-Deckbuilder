@@ -39,15 +39,17 @@ def expect(label, errors, needle=None):
         failures.append(label)
 
 
-good_accuser = {"accuser_id": "AC01", "accuser": "A", "title": "Chair", "group": "Group", "tracked_org": "BO01", "status": "Approved"}
+good_accuser = {"accuser_id": "AC01", "accuser": "A", "title": "Chair", "group": "Group", "tracked_org": "BO01"}
 expect("a complete approved accuser is fine", run(accusers=[good_accuser]))
-expect("an accuser may be a draft with blanks", run(accusers=[{"accuser_id": "AC02", "status": "Draft"}]))
-expect("an unknown status is refused", run(accusers=[{**good_accuser, "status": "Maybe"}]), "Status")
+expect("an accuser with blanks is refused", run(accusers=[{"accuser_id": "AC02"}]), "no Accuser (EN)")
+expect("Male, Female and blank are the genders", run(accusers=[{**good_accuser, "gender": "Female"}, {**good_accuser, "accuser_id": "AC03", "gender": None}]))
+expect("an unknown gender is refused", run(accusers=[{**good_accuser, "gender": "Robot"}]), "Gender")
 expect("an unknown organization is refused", run(accusers=[{**good_accuser, "tracked_org": "BO99"}]), "not an organization")
-expect("an approved accuser needs a title", run(accusers=[{**good_accuser, "title": None}]), "no Title")
+expect("an accuser needs a title", run(accusers=[{**good_accuser, "title": None}]), "no Title")
 
-good_claim = {"claim_id": "R01", "kind": "Rumor!", "claim_en": "{player} is {accuser_full}.", "fits": ["humble"], "target": "Player", "source": "Blunder!", "status": "Approved"}
+good_claim = {"claim_id": "R01", "kind": "Rumor!", "claim_en": "{player} is {accuser_full}.", "fits": ["humble"], "target": "Player", "source": "Blunder!"}
 expect("a good claim is fine", run(claims=[good_claim]))
+expect("pronoun slots are known", run(claims=[{**good_claim, "claim_en": "{accuser_full} says {they} saw it; {They} told {them} {their} {themself}."}]))
 expect("an any-fit claim is fine", run(claims=[{**good_claim, "fits": ["any"]}]))
 expect("a kind that is neither is refused", run(claims=[{**good_claim, "kind": "Gossip"}]), "Kind")
 expect("an R claim must be a Rumor!", run(claims=[{**good_claim, "kind": "Scandal!"}]), "starts with R")
@@ -58,8 +60,7 @@ expect("a disliked tag is a real tag", run(claims=[{**good_claim, "fits": ["risk
 expect("an unknown slot is refused", run(claims=[{**good_claim, "claim_en": "{who} did it"}]), "does not fill")
 expect("a colleague slot needs a colleague target", run(claims=[{**good_claim, "claim_en": "{colleague} did it"}]), "Target")
 expect("a colleague slot is fine for a colleague claim", run(claims=[{**good_claim, "claim_en": "{colleague} did it", "target": "Colleague"}]))
-expect("an approved claim needs its text", run(claims=[{**good_claim, "claim_en": None}]), "no Claim")
-expect("a to-write claim may have no text", run(claims=[{"claim_id": "R02", "kind": "Rumor!", "status": "To write"}]))
+expect("a claim with no text is fine (it is not drawn yet)", run(claims=[{"claim_id": "R02", "kind": "Rumor!"}]))
 expect("an unknown target is refused", run(claims=[{**good_claim, "target": "Everyone"}]), "Target")
 
 expect("an outlet with reach and lodges is fine", run(outlets=[{"outlet_id": "PR01", "outlet": "X", "reach": "National", "lodges": "Both"}]))
@@ -68,7 +69,7 @@ expect("an unknown reach is refused", run(outlets=[{"outlet_id": "PR03", "outlet
 expect("an unknown lodges is refused", run(outlets=[{"outlet_id": "PR03", "outlet": "Z", "lodges": "Neither"}]), "Lodges")
 
 # Rules accusation_triggers (temporary, 2026-11-29)
-hand = {"claim_id": "H01", "kind": "Rumor!", "claim_en": "x", "fits": ["any"], "target": "Player", "source": "Hand-made", "status": "Approved"}
+hand = {"claim_id": "H01", "kind": "Rumor!", "claim_en": "x", "fits": ["any"], "target": "Player", "source": "Hand-made"}
 meters = [{"name_en": "Reputation"}, {"name_en": "Funds"}]
 expect("a trigger on a hand-made claim and a real meter is fine", run(claims=[hand], rules={"accusation_triggers": {"value": "H01:Reputation<5"}}, sanban=meters))
 expect("a trigger on a claim that is not hand-made is refused", run(claims=[good_claim], rules={"accusation_triggers": {"value": "R01:Reputation<5"}}, sanban=meters), "Hand-made")

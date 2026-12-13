@@ -1046,6 +1046,16 @@ func _show_accusation_if_any() -> bool:
 	var view := GameState.accusation_view()
 	var is_rumor := str(view["kind"]) == Accusations.RUMOR
 	var body: Array[Control] = []
+	# The accuser's face tops the card (2026-12-13): the person is the hero of the scene, the words sit below.
+	if not str(view.get("accuser_id", "")).is_empty():
+		var face := TextureRect.new()
+		face.name = "AccuserFace"
+		face.texture = ArtLoader.character(str(view["accuser_id"]))
+		face.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		face.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		face.custom_minimum_size = Vector2(320, 480)
+		face.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+		body.append(face)
 	if bool(view["grew"]):
 		body.append(UiKit.line(Text.say("rumor.grew"), "SmallLabel"))
 	if str(view["target"]) == Accusations.TARGET_COLLEAGUE:

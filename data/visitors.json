@@ -8123,5 +8123,1510 @@
       }
     ],
     "location": "District"
+  },
+  {
+    "visitor_id": "DI39",
+    "name_en": "Kana Higuchi",
+    "name_jp": "樋口佳奈",
+    "romaji": "Higuchi Kana",
+    "title": "Secretary, Yezo Artisans Guild",
+    "stages": [
+      "ST07",
+      "ST101",
+      "ST102",
+      "ST103",
+      "ST104",
+      "ST105",
+      "ST106",
+      "ST107",
+      "ST108",
+      "ST109",
+      "ST110",
+      "ST111",
+      "ST112",
+      "ST113",
+      "ST114",
+      "ST115",
+      "ST116",
+      "ST117",
+      "ST118",
+      "ST119",
+      "ST120",
+      "ST121",
+      "ST145",
+      "ST153",
+      "ST170",
+      "ST176",
+      "ST181",
+      "ST193",
+      "ST213",
+      "ST227",
+      "ST243",
+      "ST253",
+      "ST274",
+      "ST275",
+      "ST276",
+      "ST281",
+      "ST282",
+      "ST264",
+      "ST279",
+      "ST280"
+    ],
+    "reward": [
+      {
+        "target": "BO13",
+        "delta": {
+          "min": 1,
+          "max": 3
+        }
+      },
+      {
+        "target": "BO15",
+        "delta": 1
+      }
+    ],
+    "penalty": [
+      {
+        "target": "BO13",
+        "delta": -3
+      },
+      {
+        "target": "BO16",
+        "delta": -2
+      }
+    ],
+    "location": "District"
+  },
+  {
+    "visitor_id": "DI42",
+    "name_en": "Tadao and Fumiko Nishida",
+    "name_jp": "西田忠雄・文子",
+    "romaji": "Nishida Tadao and Fumiko",
+    "title": "Retiree",
+    "stages": [
+      "ST07",
+      "ST101",
+      "ST102",
+      "ST103",
+      "ST104",
+      "ST105",
+      "ST106",
+      "ST107",
+      "ST108",
+      "ST109",
+      "ST110",
+      "ST111",
+      "ST112",
+      "ST113",
+      "ST114",
+      "ST115",
+      "ST116",
+      "ST117",
+      "ST118",
+      "ST119",
+      "ST120",
+      "ST121",
+      "ST145",
+      "ST153",
+      "ST170",
+      "ST176",
+      "ST181",
+      "ST193",
+      "ST213",
+      "ST227",
+      "ST243",
+      "ST253",
+      "ST274",
+      "ST275",
+      "ST276",
+      "ST281",
+      "ST282",
+      "ST267",
+      "ST277",
+      "ST268",
+      "ST283",
+      "ST284"
+    ],
+    "reward": [
+      {
+        "target": "BO21",
+        "delta": {
+          "min": 1,
+          "max": 2
+        }
+      },
+      {
+        "target": "BO06",
+        "delta": 1
+      }
+    ],
+    "penalty": [
+      {
+        "target": "BO21",
+        "delta": -2
+      }
+    ],
+    "location": "District"
+  },
+  {
+    "visitor_id": "DI43",
+    "name_en": "Emily Carter",
+    "name_jp": "エミリー・カーター",
+    "romaji": "Emirī Kātā",
+    "title": "Tourist",
+    "stages": [
+      "ST07",
+      "ST101",
+      "ST102",
+      "ST103",
+      "ST104",
+      "ST105",
+      "ST106",
+      "ST107",
+      "ST108",
+      "ST109",
+      "ST110",
+      "ST111",
+      "ST112",
+      "ST113",
+      "ST114",
+      "ST115",
+      "ST116",
+      "ST117",
+      "ST118",
+      "ST119",
+      "ST120",
+      "ST121",
+      "ST145",
+      "ST153",
+      "ST170",
+      "ST176",
+      "ST181",
+      "ST193",
+      "ST213",
+      "ST227",
+      "ST243",
+      "ST253",
+      "ST274",
+      "ST275",
+      "ST276",
+      "ST281",
+      "ST282",
+      "ST264",
+      "ST279",
+      "ST267"
+    ],
+    "reward": [
+      {
+        "target": "BO05",
+        "delta": {
+          "min": 1,
+          "max": 2
+        }
+      },
+      {
+        "target": "BO26",
+        "delta": 1
+      }
+    ],
+    "penalty": [
+      {
+        "target": "BO05",
+        "delta": -2
+      }
+    ],
+    "location": "District"
+  },
+  {
+    "visitor_id": "DI45",
+    "name_en": "Rera Kawakami",
+    "name_jp": "川上レラ",
+    "romaji": "Kawakami Rera",
+    "title": "Apprentice, Ainu Wood Carving Studio",
+    "stages": [
+      "ST07",
+      "ST101",
+      "ST102",
+      "ST103",
+      "ST104",
+      "ST105",
+      "ST106",
+      "ST107",
+      "ST108",
+      "ST109",
+      "ST110",
+      "ST111",
+      "ST112",
+      "ST113",
+      "ST114",
+      "ST115",
+      "ST116",
+      "ST117",
+      "ST118",
+      "ST119",
+      "ST120",
+      "ST121",
+      "ST145",
+      "ST153",
+      "ST170",
+      "ST176",
+      "ST181",
+      "ST193",
+      "ST213",
+      "ST227",
+      "ST243",
+      "ST253",
+      "ST274",
+      "ST275",
+      "ST276",
+      "ST281",
+      "ST282",
+      "ST264",
+      "ST279",
+      "ST280"
+    ],
+    "reward": [
+      {
+        "target": "BO29",
+        "delta": {
+          "min": 1,
+          "max": 2
+        }
+      },
+      {
+        "target": "BO28",
+        "delta": 1
+      }
+    ],
+    "penalty": [
+      {
+        "target": "BO29",
+        "delta": -2
+      }
+    ],
+    "location": "District"
+  },
+  {
+    "visitor_id": "DI46",
+    "name_en": "Mizuki Noguchi",
+    "name_jp": "野口瑞希",
+    "romaji": "Noguchi Mizuki",
+    "title": "Sign Holder, Yakiniku Kitaguma",
+    "stages": [
+      "ST07",
+      "ST101",
+      "ST102",
+      "ST103",
+      "ST104",
+      "ST105",
+      "ST106",
+      "ST107",
+      "ST108",
+      "ST109",
+      "ST110",
+      "ST111",
+      "ST112",
+      "ST113",
+      "ST114",
+      "ST115",
+      "ST116",
+      "ST117",
+      "ST118",
+      "ST119",
+      "ST120",
+      "ST121",
+      "ST145",
+      "ST153",
+      "ST170",
+      "ST176",
+      "ST181",
+      "ST193",
+      "ST213",
+      "ST227",
+      "ST243",
+      "ST253",
+      "ST274",
+      "ST275",
+      "ST276",
+      "ST281",
+      "ST282",
+      "ST267",
+      "ST277"
+    ],
+    "reward": [
+      {
+        "target": "BO09",
+        "delta": {
+          "min": 1,
+          "max": 2
+        }
+      },
+      {
+        "target": "BO25",
+        "delta": 1
+      }
+    ],
+    "penalty": [
+      {
+        "target": "BO09",
+        "delta": -2
+      }
+    ],
+    "location": "District"
+  },
+  {
+    "visitor_id": "DI47",
+    "name_en": "Daigo Hasegawa",
+    "name_jp": "長谷川大吾",
+    "romaji": "Hasegawa Daigo",
+    "title": "Sign Holder, Yakiniku Kitaguma",
+    "stages": [
+      "ST07",
+      "ST101",
+      "ST102",
+      "ST103",
+      "ST104",
+      "ST105",
+      "ST106",
+      "ST107",
+      "ST108",
+      "ST109",
+      "ST110",
+      "ST111",
+      "ST112",
+      "ST113",
+      "ST114",
+      "ST115",
+      "ST116",
+      "ST117",
+      "ST118",
+      "ST119",
+      "ST120",
+      "ST121",
+      "ST145",
+      "ST153",
+      "ST170",
+      "ST176",
+      "ST181",
+      "ST193",
+      "ST213",
+      "ST227",
+      "ST243",
+      "ST253",
+      "ST274",
+      "ST275",
+      "ST276",
+      "ST281",
+      "ST282",
+      "ST267",
+      "ST277"
+    ],
+    "reward": [
+      {
+        "target": "BO25",
+        "delta": {
+          "min": 1,
+          "max": 2
+        }
+      },
+      {
+        "target": "BO09",
+        "delta": 1
+      }
+    ],
+    "penalty": [
+      {
+        "target": "BO25",
+        "delta": -2
+      }
+    ],
+    "location": "District"
+  },
+  {
+    "visitor_id": "DI49",
+    "name_en": "Tomio Ishida",
+    "name_jp": "石田富雄",
+    "romaji": "Ishida Tomio",
+    "title": "Owner, Ishida Tofu Shop",
+    "stages": [
+      "ST07",
+      "ST101",
+      "ST102",
+      "ST103",
+      "ST104",
+      "ST105",
+      "ST106",
+      "ST107",
+      "ST108",
+      "ST109",
+      "ST110",
+      "ST111",
+      "ST112",
+      "ST113",
+      "ST114",
+      "ST115",
+      "ST116",
+      "ST117",
+      "ST118",
+      "ST119",
+      "ST120",
+      "ST121",
+      "ST145",
+      "ST153",
+      "ST170",
+      "ST176",
+      "ST181",
+      "ST193",
+      "ST213",
+      "ST227",
+      "ST243",
+      "ST253",
+      "ST274",
+      "ST275",
+      "ST276",
+      "ST281",
+      "ST282",
+      "ST267",
+      "ST277",
+      "ST270"
+    ],
+    "reward": [
+      {
+        "target": "BO25",
+        "delta": {
+          "min": 1,
+          "max": 2
+        }
+      },
+      {
+        "target": "BO06",
+        "delta": 1
+      }
+    ],
+    "penalty": [
+      {
+        "target": "BO25",
+        "delta": -2
+      }
+    ],
+    "location": "District"
+  },
+  {
+    "visitor_id": "DI50",
+    "name_en": "Sachiko Wakabayashi",
+    "name_jp": "若林幸子",
+    "romaji": "Wakabayashi Sachiko",
+    "title": "Owner, Wakabayashi Dry Goods",
+    "stages": [
+      "ST07",
+      "ST101",
+      "ST102",
+      "ST103",
+      "ST104",
+      "ST105",
+      "ST106",
+      "ST107",
+      "ST108",
+      "ST109",
+      "ST110",
+      "ST111",
+      "ST112",
+      "ST113",
+      "ST114",
+      "ST115",
+      "ST116",
+      "ST117",
+      "ST118",
+      "ST119",
+      "ST120",
+      "ST121",
+      "ST145",
+      "ST153",
+      "ST170",
+      "ST176",
+      "ST181",
+      "ST193",
+      "ST213",
+      "ST227",
+      "ST243",
+      "ST253",
+      "ST274",
+      "ST275",
+      "ST276",
+      "ST281",
+      "ST282",
+      "ST267",
+      "ST277",
+      "ST270"
+    ],
+    "reward": [
+      {
+        "target": "BO06",
+        "delta": {
+          "min": 1,
+          "max": 2
+        }
+      },
+      {
+        "target": "BO25",
+        "delta": 1
+      }
+    ],
+    "penalty": [
+      {
+        "target": "BO06",
+        "delta": -2
+      }
+    ],
+    "location": "District"
+  },
+  {
+    "visitor_id": "DI66",
+    "name_en": "Hinako Kondo",
+    "name_jp": "近藤陽菜子",
+    "romaji": "Kondo Hinako",
+    "title": "Student, Teine High School",
+    "stages": [
+      "ST07",
+      "ST101",
+      "ST102",
+      "ST103",
+      "ST104",
+      "ST105",
+      "ST106",
+      "ST107",
+      "ST108",
+      "ST109",
+      "ST110",
+      "ST111",
+      "ST112",
+      "ST113",
+      "ST114",
+      "ST115",
+      "ST116",
+      "ST117",
+      "ST118",
+      "ST119",
+      "ST120",
+      "ST121",
+      "ST145",
+      "ST153",
+      "ST170",
+      "ST176",
+      "ST181",
+      "ST193",
+      "ST213",
+      "ST227",
+      "ST243",
+      "ST253",
+      "ST274",
+      "ST275",
+      "ST276",
+      "ST281",
+      "ST282",
+      "ST269",
+      "ST285",
+      "ST286"
+    ],
+    "reward": [
+      {
+        "target": "BO11",
+        "delta": {
+          "min": 1,
+          "max": 2
+        }
+      },
+      {
+        "target": "BO12",
+        "delta": 1
+      }
+    ],
+    "penalty": [
+      {
+        "target": "BO11",
+        "delta": -2
+      }
+    ],
+    "location": "District"
+  },
+  {
+    "visitor_id": "DI72",
+    "name_en": "Kaito Hirota",
+    "name_jp": "広田海斗",
+    "romaji": "Hirota Kaito",
+    "title": "Student, Teine High School",
+    "stages": [
+      "ST07",
+      "ST101",
+      "ST102",
+      "ST103",
+      "ST104",
+      "ST105",
+      "ST106",
+      "ST107",
+      "ST108",
+      "ST109",
+      "ST110",
+      "ST111",
+      "ST112",
+      "ST113",
+      "ST114",
+      "ST115",
+      "ST116",
+      "ST117",
+      "ST118",
+      "ST119",
+      "ST120",
+      "ST121",
+      "ST145",
+      "ST153",
+      "ST170",
+      "ST176",
+      "ST181",
+      "ST193",
+      "ST213",
+      "ST227",
+      "ST243",
+      "ST253",
+      "ST274",
+      "ST275",
+      "ST276",
+      "ST281",
+      "ST282",
+      "ST269",
+      "ST285",
+      "ST286"
+    ],
+    "reward": [
+      {
+        "target": "BO11",
+        "delta": {
+          "min": 1,
+          "max": 2
+        }
+      },
+      {
+        "target": "BO14",
+        "delta": 1
+      }
+    ],
+    "penalty": [
+      {
+        "target": "BO11",
+        "delta": -2
+      }
+    ],
+    "location": "District"
+  },
+  {
+    "visitor_id": "DI73",
+    "name_en": "Chinatsu Abe",
+    "name_jp": "阿部千夏",
+    "romaji": "Abe Chinatsu",
+    "title": "Reporter, Sapporo Broadcasting Center",
+    "stages": [
+      "ST07",
+      "ST101",
+      "ST102",
+      "ST103",
+      "ST104",
+      "ST105",
+      "ST106",
+      "ST107",
+      "ST108",
+      "ST109",
+      "ST110",
+      "ST111",
+      "ST112",
+      "ST113",
+      "ST114",
+      "ST115",
+      "ST116",
+      "ST117",
+      "ST118",
+      "ST119",
+      "ST120",
+      "ST121",
+      "ST145",
+      "ST153",
+      "ST170",
+      "ST176",
+      "ST181",
+      "ST193",
+      "ST213",
+      "ST227",
+      "ST243",
+      "ST253",
+      "ST274",
+      "ST275",
+      "ST276",
+      "ST281",
+      "ST282",
+      "ST264",
+      "ST267",
+      "ST279"
+    ],
+    "reward": [
+      {
+        "target": "BO08",
+        "delta": {
+          "min": 1,
+          "max": 2
+        }
+      },
+      {
+        "target": "BO18",
+        "delta": 1
+      }
+    ],
+    "penalty": [
+      {
+        "target": "BO08",
+        "delta": -2
+      }
+    ],
+    "location": "District"
+  },
+  {
+    "visitor_id": "DI74",
+    "name_en": "Toshie Baba",
+    "name_jp": "馬場トシ江",
+    "romaji": "Baba Toshie",
+    "title": "Unemployed",
+    "stages": [
+      "ST07",
+      "ST101",
+      "ST102",
+      "ST103",
+      "ST104",
+      "ST105",
+      "ST106",
+      "ST107",
+      "ST108",
+      "ST109",
+      "ST110",
+      "ST111",
+      "ST112",
+      "ST113",
+      "ST114",
+      "ST115",
+      "ST116",
+      "ST117",
+      "ST118",
+      "ST119",
+      "ST120",
+      "ST121",
+      "ST145",
+      "ST153",
+      "ST170",
+      "ST176",
+      "ST181",
+      "ST193",
+      "ST213",
+      "ST227",
+      "ST243",
+      "ST253",
+      "ST274",
+      "ST275",
+      "ST276",
+      "ST281",
+      "ST282",
+      "ST267",
+      "ST277"
+    ],
+    "reward": [
+      {
+        "target": "BO14",
+        "delta": 1
+      }
+    ],
+    "penalty": [
+      {
+        "target": "BO14",
+        "delta": -3
+      },
+      {
+        "target": "BO06",
+        "delta": -2
+      }
+    ],
+    "location": "District"
+  },
+  {
+    "visitor_id": "DI76",
+    "name_en": "Saburo Kajiwara",
+    "name_jp": "梶原三郎",
+    "romaji": "Kajiwara Saburo",
+    "title": "Unemployed",
+    "stages": [
+      "ST07",
+      "ST101",
+      "ST102",
+      "ST103",
+      "ST104",
+      "ST105",
+      "ST106",
+      "ST107",
+      "ST108",
+      "ST109",
+      "ST110",
+      "ST111",
+      "ST112",
+      "ST113",
+      "ST114",
+      "ST115",
+      "ST116",
+      "ST117",
+      "ST118",
+      "ST119",
+      "ST120",
+      "ST121",
+      "ST145",
+      "ST153",
+      "ST170",
+      "ST176",
+      "ST181",
+      "ST193",
+      "ST213",
+      "ST227",
+      "ST243",
+      "ST253",
+      "ST274",
+      "ST275",
+      "ST276",
+      "ST281",
+      "ST282",
+      "ST267",
+      "ST277"
+    ],
+    "reward": [
+      {
+        "target": "BO14",
+        "delta": 1
+      }
+    ],
+    "penalty": [
+      {
+        "target": "BO25",
+        "delta": -3
+      },
+      {
+        "target": "BO14",
+        "delta": -2
+      }
+    ],
+    "location": "District"
+  },
+  {
+    "visitor_id": "CA50",
+    "name_en": "Natsuki Kawamura",
+    "name_jp": "川村夏希",
+    "romaji": "Kawamura Natsuki",
+    "title": "Personal Trainer",
+    "stages": [
+      "ST07",
+      "ST101",
+      "ST102",
+      "ST103",
+      "ST104",
+      "ST105",
+      "ST106",
+      "ST107",
+      "ST108",
+      "ST109",
+      "ST110",
+      "ST111",
+      "ST112",
+      "ST113",
+      "ST114",
+      "ST115",
+      "ST116",
+      "ST117",
+      "ST118",
+      "ST119",
+      "ST120",
+      "ST121",
+      "ST145",
+      "ST153",
+      "ST170",
+      "ST176",
+      "ST181",
+      "ST193",
+      "ST213",
+      "ST227",
+      "ST243",
+      "ST253",
+      "ST274",
+      "ST275",
+      "ST276",
+      "ST281",
+      "ST282",
+      "ST283",
+      "ST284"
+    ],
+    "reward": [
+      {
+        "target": "BO21",
+        "delta": {
+          "min": 1,
+          "max": 2
+        }
+      },
+      {
+        "target": "BO25",
+        "delta": 1
+      }
+    ],
+    "penalty": [
+      {
+        "target": "BO21",
+        "delta": -2
+      }
+    ],
+    "location": "Capitol"
+  },
+  {
+    "visitor_id": "CA51",
+    "name_en": "Dai Kurosu",
+    "name_jp": "黒須大",
+    "romaji": "Kurosu Dai",
+    "title": "Fitness Influencer",
+    "stages": [
+      "ST07",
+      "ST101",
+      "ST102",
+      "ST103",
+      "ST104",
+      "ST105",
+      "ST106",
+      "ST107",
+      "ST108",
+      "ST109",
+      "ST110",
+      "ST111",
+      "ST112",
+      "ST113",
+      "ST114",
+      "ST115",
+      "ST116",
+      "ST117",
+      "ST118",
+      "ST119",
+      "ST120",
+      "ST121",
+      "ST145",
+      "ST153",
+      "ST170",
+      "ST176",
+      "ST181",
+      "ST193",
+      "ST213",
+      "ST227",
+      "ST243",
+      "ST253",
+      "ST274",
+      "ST275",
+      "ST276",
+      "ST281",
+      "ST282",
+      "ST283",
+      "ST284"
+    ],
+    "reward": [
+      {
+        "target": "BO26",
+        "delta": {
+          "min": 1,
+          "max": 2
+        }
+      },
+      {
+        "target": "BO16",
+        "delta": 1
+      }
+    ],
+    "penalty": [
+      {
+        "target": "BO26",
+        "delta": -2
+      }
+    ],
+    "location": "Capitol"
+  },
+  {
+    "visitor_id": "CA52",
+    "name_en": "Niamh Gallagher",
+    "name_jp": "ニーヴ・ギャラガー",
+    "romaji": "Nīvu Gyaragā",
+    "title": "Tourist",
+    "stages": [
+      "ST07",
+      "ST101",
+      "ST102",
+      "ST103",
+      "ST104",
+      "ST105",
+      "ST106",
+      "ST107",
+      "ST108",
+      "ST109",
+      "ST110",
+      "ST111",
+      "ST112",
+      "ST113",
+      "ST114",
+      "ST115",
+      "ST116",
+      "ST117",
+      "ST118",
+      "ST119",
+      "ST120",
+      "ST121",
+      "ST145",
+      "ST153",
+      "ST170",
+      "ST176",
+      "ST181",
+      "ST193",
+      "ST213",
+      "ST227",
+      "ST243",
+      "ST253",
+      "ST274",
+      "ST275",
+      "ST276",
+      "ST281",
+      "ST282",
+      "ST279"
+    ],
+    "reward": [
+      {
+        "target": "BO05",
+        "delta": {
+          "min": 1,
+          "max": 2
+        }
+      },
+      {
+        "target": "BO29",
+        "delta": 1
+      }
+    ],
+    "penalty": [
+      {
+        "target": "BO05",
+        "delta": -2
+      }
+    ],
+    "location": "Capitol"
+  },
+  {
+    "visitor_id": "CA60",
+    "name_en": "Shu Amano",
+    "name_jp": "天野周",
+    "romaji": "Amano Shu",
+    "title": "Lifestyle Blogger",
+    "stages": [
+      "ST07",
+      "ST101",
+      "ST102",
+      "ST103",
+      "ST104",
+      "ST105",
+      "ST106",
+      "ST107",
+      "ST108",
+      "ST109",
+      "ST110",
+      "ST111",
+      "ST112",
+      "ST113",
+      "ST114",
+      "ST115",
+      "ST116",
+      "ST117",
+      "ST118",
+      "ST119",
+      "ST120",
+      "ST121",
+      "ST145",
+      "ST153",
+      "ST170",
+      "ST176",
+      "ST181",
+      "ST193",
+      "ST213",
+      "ST227",
+      "ST243",
+      "ST253",
+      "ST274",
+      "ST275",
+      "ST276",
+      "ST281",
+      "ST282",
+      "ST270",
+      "ST287"
+    ],
+    "reward": [
+      {
+        "target": "BO16",
+        "delta": {
+          "min": 1,
+          "max": 2
+        }
+      },
+      {
+        "target": "BO26",
+        "delta": 1
+      }
+    ],
+    "penalty": [
+      {
+        "target": "BO16",
+        "delta": -2
+      }
+    ],
+    "location": "Capitol"
+  },
+  {
+    "visitor_id": "CA74",
+    "name_en": "Jackson Rowe",
+    "name_jp": "ジャクソン・ロウ",
+    "romaji": "Jakuson Rō",
+    "title": "Creator, Fr33dom Win$ BlockCoin$",
+    "stages": [
+      "ST07",
+      "ST101",
+      "ST102",
+      "ST103",
+      "ST104",
+      "ST105",
+      "ST106",
+      "ST107",
+      "ST108",
+      "ST109",
+      "ST110",
+      "ST111",
+      "ST112",
+      "ST113",
+      "ST114",
+      "ST115",
+      "ST116",
+      "ST117",
+      "ST118",
+      "ST119",
+      "ST120",
+      "ST121",
+      "ST145",
+      "ST153",
+      "ST170",
+      "ST176",
+      "ST181",
+      "ST193",
+      "ST213",
+      "ST227",
+      "ST243",
+      "ST253",
+      "ST274",
+      "ST275",
+      "ST276",
+      "ST281",
+      "ST282",
+      "ST287",
+      "ST288"
+    ],
+    "reward": [
+      {
+        "target": "BO26",
+        "delta": 1
+      }
+    ],
+    "penalty": [
+      {
+        "target": "BO26",
+        "delta": -3
+      },
+      {
+        "target": "BO24",
+        "delta": -2
+      }
+    ],
+    "location": "Capitol"
+  },
+  {
+    "visitor_id": "CA79",
+    "name_en": "Erina Sawada",
+    "name_jp": "澤田恵里奈",
+    "romaji": "Sawada Erina",
+    "title": "Clinical Researcher",
+    "stages": [
+      "ST07",
+      "ST101",
+      "ST102",
+      "ST103",
+      "ST104",
+      "ST105",
+      "ST106",
+      "ST107",
+      "ST108",
+      "ST109",
+      "ST110",
+      "ST111",
+      "ST112",
+      "ST113",
+      "ST114",
+      "ST115",
+      "ST116",
+      "ST117",
+      "ST118",
+      "ST119",
+      "ST120",
+      "ST121",
+      "ST145",
+      "ST153",
+      "ST170",
+      "ST176",
+      "ST181",
+      "ST193",
+      "ST213",
+      "ST227",
+      "ST243",
+      "ST253",
+      "ST274",
+      "ST275",
+      "ST276",
+      "ST281",
+      "ST282",
+      "ST268",
+      "ST283",
+      "ST284"
+    ],
+    "reward": [
+      {
+        "target": "BO21",
+        "delta": {
+          "min": 1,
+          "max": 2
+        }
+      },
+      {
+        "target": "BO16",
+        "delta": 1
+      }
+    ],
+    "penalty": [
+      {
+        "target": "BO21",
+        "delta": -2
+      }
+    ],
+    "location": "Capitol"
+  },
+  {
+    "visitor_id": "CA80",
+    "name_en": "Naoyuki Nomura",
+    "name_jp": "野村直之",
+    "romaji": "Nomura Naoyuki",
+    "title": "Clinical Researcher",
+    "stages": [
+      "ST07",
+      "ST101",
+      "ST102",
+      "ST103",
+      "ST104",
+      "ST105",
+      "ST106",
+      "ST107",
+      "ST108",
+      "ST109",
+      "ST110",
+      "ST111",
+      "ST112",
+      "ST113",
+      "ST114",
+      "ST115",
+      "ST116",
+      "ST117",
+      "ST118",
+      "ST119",
+      "ST120",
+      "ST121",
+      "ST145",
+      "ST153",
+      "ST170",
+      "ST176",
+      "ST181",
+      "ST193",
+      "ST213",
+      "ST227",
+      "ST243",
+      "ST253",
+      "ST274",
+      "ST275",
+      "ST276",
+      "ST281",
+      "ST282",
+      "ST268",
+      "ST283",
+      "ST284"
+    ],
+    "reward": [
+      {
+        "target": "BO21",
+        "delta": {
+          "min": 1,
+          "max": 2
+        }
+      },
+      {
+        "target": "BO16",
+        "delta": 1
+      }
+    ],
+    "penalty": [
+      {
+        "target": "BO21",
+        "delta": -2
+      }
+    ],
+    "location": "Capitol"
+  },
+  {
+    "visitor_id": "CA88",
+    "name_en": "Katsumi and Tatsuo Yamauchi",
+    "name_jp": "山内勝美・辰男",
+    "romaji": "Yamauchi Katsumi and Tatsuo",
+    "title": "Retiree",
+    "stages": [
+      "ST07",
+      "ST101",
+      "ST102",
+      "ST103",
+      "ST104",
+      "ST105",
+      "ST106",
+      "ST107",
+      "ST108",
+      "ST109",
+      "ST110",
+      "ST111",
+      "ST112",
+      "ST113",
+      "ST114",
+      "ST115",
+      "ST116",
+      "ST117",
+      "ST118",
+      "ST119",
+      "ST120",
+      "ST121",
+      "ST145",
+      "ST153",
+      "ST170",
+      "ST176",
+      "ST181",
+      "ST193",
+      "ST213",
+      "ST227",
+      "ST243",
+      "ST253",
+      "ST274",
+      "ST275",
+      "ST276",
+      "ST281",
+      "ST282",
+      "ST283"
+    ],
+    "reward": [
+      {
+        "target": "BO21",
+        "delta": {
+          "min": 1,
+          "max": 2
+        }
+      },
+      {
+        "target": "BO14",
+        "delta": 1
+      }
+    ],
+    "penalty": [
+      {
+        "target": "BO21",
+        "delta": -2
+      }
+    ],
+    "location": "Capitol"
+  },
+  {
+    "visitor_id": "CA91",
+    "name_en": "Genzō Kurokawa",
+    "name_jp": "黒川源三",
+    "romaji": "Kurokawa Genzō",
+    "title": "Chair, Our Traditional Society",
+    "stages": [
+      "ST07",
+      "ST101",
+      "ST102",
+      "ST103",
+      "ST104",
+      "ST105",
+      "ST106",
+      "ST107",
+      "ST108",
+      "ST109",
+      "ST110",
+      "ST111",
+      "ST112",
+      "ST113",
+      "ST114",
+      "ST115",
+      "ST116",
+      "ST117",
+      "ST118",
+      "ST119",
+      "ST120",
+      "ST121",
+      "ST145",
+      "ST153",
+      "ST170",
+      "ST176",
+      "ST181",
+      "ST193",
+      "ST213",
+      "ST227",
+      "ST243",
+      "ST253",
+      "ST274",
+      "ST275",
+      "ST276",
+      "ST281",
+      "ST282",
+      "ST279"
+    ],
+    "reward": [
+      {
+        "target": "BO15",
+        "delta": {
+          "min": 1,
+          "max": 3
+        }
+      },
+      {
+        "target": "BO06",
+        "delta": 1
+      }
+    ],
+    "penalty": [
+      {
+        "target": "BO15",
+        "delta": -3
+      },
+      {
+        "target": "BO16",
+        "delta": -2
+      }
+    ],
+    "location": "Capitol"
   }
 ]

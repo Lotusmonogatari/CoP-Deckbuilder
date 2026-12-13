@@ -3373,3 +3373,41 @@ Cameron's `Card_Sound_Low_1`, `_Mid_1` and `_High_1` (`.ogg` for the game, `.wav
 | Code | One new category name (`songs`) in the exporter and `LibraryController`, one Text row (`codex.category_songs`), and a test for the music pause. The Japanese font was re-cut for the new kanji. |
 | Checks | Merged at Cameron's instruction without the full gate; only the unit tests for the Codex and the video were run. |
 
+
+## 2026-12-13: Cameron's 12-12 and 12-13 uploads assessed; "arcade" becomes shōtengai; a plate behind the red gaffe counter (Cameron; branch `ccr-f53f8c6a-hvcfh4`)
+
+| Part | What changed |
+|---|---|
+| Uploads | Two workbook uploads and about 200 pictures (Capitol, Capital Area and District people, accuser pictures). Area Characters grew from 128 to 250 rows, 120 of them placeholders (a Note and a picture, no Name); Visitors gained 22 ID-only rows (DI and CA); Accusers gained a Gender column and lost Status and Note. |
+| Exporter | An Area Characters row with no Name is no longer an error: it is left out of `data/area_characters.json` until named, with a note in the report (like an unfinished Library Document). Visitors rows whose ID is not VI## were already skipped. |
+| Wording | 72 cells across Visitor Questions, Opponent Cues, Player Cues, Transition Dialogue, Event Choices, Venue Lines, Library Documents, Claims and Places say "shōtengai" ("shopping street" for "shopping arcade"; "Wakkanai Central Shōtengai"). "An arcade" became "a shōtengai"; plurals use the same word. |
+| Place tokens | A place name that opens with "The" ("The Sōya Hills") reads "the Sōya Hills" in the middle of a sentence, and keeps its capital at the start of a sentence (`PlaceTokens.fill`, with a test). |
+| Gaffe counter | When one more gaffe would end the stage (the red zone), the counter also gets a slightly transparent dark plate. |
+
+## 2026-12-13: Accuser genders and faces, area people as visitors (Cameron's popup answers; branch `ccr-f53f8c6a-hvcfh4`)
+
+| Part | What changed |
+|---|---|
+| Accusers tab | The exporter reads the new **Gender** column (Male, Female or blank) and no longer reads Status and Note, which Cameron removed. A row is now in the pool when it has an Accuser, Title, Group and Tracked Org ID; before this change the empty Status column would have left no accuser drawable. |
+| Pronouns | A claim may use `{they}`, `{their}`, `{them}`, `{themself}` and the capitalized `{They}`, `{Their}`, `{Them}`. They follow the accuser's Gender (he/his/him/himself, she/her/her/herself, else they/their/them/themself). The words are three Text rows, `accusation.pronouns_male`, `_female` and `_neutral`. The 65 claims need no change: none refers to the accuser by pronoun yet. |
+| Rumor!/Scandal! card | The accuser's picture (`assets/characters/accusers/AC##.png`, folder and `AC` prefix added to `data/art.json`) tops the card. |
+| Visitors tab | A row whose ID is a CA, CB, DI or VEN ID borrows its blank Visitor (EN), Visitor (JP), Romaji and Role from Area Characters; a name typed in Visitors wins. The picture already follows the ID prefix. A row still unnamed is left out of `visitors.json` until it is named (22 rows today). Such a visitor still needs rooms, questions and rewards. |
+| Genderless rule | The genderless test covers events, notices and venue lines only, so it needed no exemption; the gender comes from the Accusers tab. |
+| Checks | `tools/verify.sh --quick`, the accusation card click test, and a screenshot of the card. |
+
+## 2026-12-13: No "Approved" check on the accusation pool (Cameron; branch `ccr-f53f8c6a-hvcfh4`)
+
+The Claims tab's Status column is no longer read, so the pool runs like the other tabs: a claim is drawn when it has text (a claim row with no text is a warning, not drawn), an accuser when its row is complete. The check for "Approved" is gone from the exporter, the rules, `GameState` and the tests.
+
+## 2026-12-13: Content expansion integrated: 119 area people, 22 area visitors, 176 questions, 280 venue lines (Cameron's uploads; branch `ccr-f53f8c6a-hvcfh4`)
+
+The uploaded `Game_Workbook_2026-12-13_area-cues.xlsx` (the plain `Game_Workbook_2026-12-13.xlsx` is the same without the venue lines) was built on Cameron's 12-13 workbook. Its changes were compared cell by cell with that base and applied to the master workbook, so nothing made since (the shōtengai wording, the accuser pronoun Text rows, the CB71 placeholder row) was lost.
+
+| Tab | Added | Notes |
+|---|---|---|
+| Area Characters | 119 unnamed rows filled (names, Japanese, romaji, titles, sites, days, months), 28 couples and families with both names, CB70 | 17 named people still have no picture and stay hidden until it arrives (CA49, CA66, CA85, CA87, CB43, CB45, CB47 to CB56, CB70). CB71 stays an empty placeholder. |
+| Visitors | 22 rows (DI39 to CA91): Stage, Reward, Penalty, Location | Names come from Area Characters. 9 are Capitol and 13 District. |
+| Visitor Questions | VQ1083 to VQ1258 (8 per new visitor) | Fixed to pass the content budget (below). |
+| Venue Lines | VL945 to VL1224, 40 for each of VN01, 02, 03, 05, 06, 08 and 09 | 7 lines about unnamed people reworded to be genderless. |
+
+**Changes made to the expansion so that it passes the gates** (all Claude drafts, for Cameron to revise): 79 choices that gained 2 or more standing without a cost now cost 1 hour (Commitment "Hours 1"); 25 questions had no strongly pleasing choice, so their best choice now moves 3; VQ1233's three one-point choices now move 2; "arcade" in four new lines became "shōtengai". Seven venue lines said "he", "her", "boy", "lady" or "grandmother" about unnamed people. Tests updated: the overheard-line test accepts a named Area Characters speaker, the visitor location counts are 49, 151 and 16, and a named person with no picture is hidden until it arrives (`DataDB`).

@@ -2525,7 +2525,7 @@ func _draw_accusation(entry: Dictionary) -> Dictionary:
 		claim = Accusations.pick_claim(DataDB.claims, kind, target, Accusations.SOURCE_BLUNDER, likes, claim_history, today, Accusations.draw(run_seed, counter, "claim"))
 	else:
 		claim = _pool_row(DataDB.claims, "claim_id", str(entry["claim_id"]))
-		if str(claim.get("status", "")) != Accusations.APPROVED:
+		if claim.get("claim_en") == null or str(claim.get("claim_en", "")).is_empty():
 			claim = {}
 	var outlet := Accusations.pick_outlet(DataDB.outlets, kind, Accusations.draw(run_seed, counter, "outlet"))
 	if claim.is_empty() or outlet.is_empty():
@@ -2551,10 +2551,17 @@ func accusation_text(card: Dictionary) -> Dictionary:
 	var colleague := str(DataDB.get_opponent(str(card.get("colleague_id", ""))).get("name", Text.say("campaign.colleague_unknown")))
 	var accuser_full := Text.say("accusation.accuser_full", {"accuser": str(accuser.get("accuser", "")), "accuser_title": str(accuser.get("title", "")),
 		"group": str(accuser.get("group", ""))})
-	var text := Accusations.fill(str(claim.get("claim_en", "")), {"player": str(DataDB.player.get("name_en", "")), "accuser_full": accuser_full,
+	var slots := {"player": str(DataDB.player.get("name_en", "")), "accuser_full": accuser_full,
 		"accuser": str(accuser.get("accuser", "")), "accuser_title": str(accuser.get("title", "")), "group": str(accuser.get("group", "")),
-		"outlet": str(outlet.get("outlet", "")), "colleague": colleague})
-	return {"text": text, "outlet": str(outlet.get("outlet", "")), "colleague": colleague, "organization": str(DataDB.get_booster(str(card.get("org_id", ""))).get("name_en", ""))}
+		"outlet": str(outlet.get("outlet", "")), "colleague": colleague}
+	var forms := Text.say("accusation.pronouns_neutral")
+	if accuser.get("gender") == "Male":
+		forms = Text.say("accusation.pronouns_male")
+	elif accuser.get("gender") == "Female":
+		forms = Text.say("accusation.pronouns_female")
+	slots.merge(Accusations.pronoun_slots(forms))
+	var text := Accusations.fill(str(claim.get("claim_en", "")), slots)
+	return {"accuser_id": str(card.get("accuser_id", "")), "text": text, "outlet": str(outlet.get("outlet", "")), "colleague": colleague, "organization": str(DataDB.get_booster(str(card.get("org_id", ""))).get("name_en", ""))}
 
 
 ## The Media Spokesperson's price for an answer: {name, tier, price} with the difficulty's price change, or {} when none can be asked.
@@ -2596,7 +2603,7 @@ func accusation_view() -> Dictionary:
 			var owed_by := str(DataDB.get_opponent(str((campaign_favors[0] as Dictionary).get("colleague_id", ""))).get("name", Text.say("campaign.colleague_unknown")))
 			options.append({"id": "favor", "colleague": owed_by, "refusal": ""})
 		options.append({"id": "stand", "refusal": ""})
-	return {"kind": kind, "target": str(card["target"]), "tag": Text.say("rumor.title") if kind == Accusations.RUMOR else Text.say("scandal.title"), "text": str(words["text"]), "outlet": str(words["outlet"]),
+	return {"kind": kind, "target": str(card["target"]), "tag": Text.say("rumor.title") if kind == Accusations.RUMOR else Text.say("scandal.title"), "accuser_id": str(words["accuser_id"]), "text": str(words["text"]), "outlet": str(words["outlet"]),
 		"colleague": str(words["colleague"]), "organization": str(words["organization"]), "penalty": Accusations.penalty(kind), "options": options,
 		"reopened": bool(card.get("reopened", false)), "grew": bool(card.get("grew", false)),
 		"days_left": Accusations.days_left(card, campaign_today()) if int(card.get("grow_at", -1)) >= 0 else -1}

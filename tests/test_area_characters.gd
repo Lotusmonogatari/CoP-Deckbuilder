@@ -217,9 +217,12 @@ func test_the_name_plate_rests_on_the_card_and_rises_with_it() -> void:
 
 func test_every_area_character_has_a_picture_and_every_picture_has_a_row() -> void:
 	var ids := {}
+	# Every named person has a picture; a placeholder row (no Name yet) is in the file, hidden in the game, and may wait for its picture.
 	for row: Dictionary in DataDB.area_characters:
-		ids[str(row["character_id"])] = true
 		assert_true(ArtLoader.exists(ArtLoader.character_path(str(row["character_id"]))), "%s has a picture" % row["character_id"])
+	var all_rows: Variant = JSON.parse_string(FileAccess.get_file_as_string("res://data/area_characters.json"))
+	for row: Dictionary in (all_rows as Array):
+		ids[str(row["character_id"])] = true
 	var dir := DirAccess.open("res://assets/characters/area/")
 	for file: String in dir.get_files():
 		if file.ends_with(".png"):

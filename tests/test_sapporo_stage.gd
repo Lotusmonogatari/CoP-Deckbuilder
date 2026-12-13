@@ -122,8 +122,13 @@ func test_watch_the_performance_needs_a_performer_costs_two_hours_once_a_day() -
 	assert_true(bool(done["ok"]), str(done.get("reason", "")))
 	assert_eq(GameState.work_hours_left(), hours - 2, "two hours")
 	assert_eq(str((done["heard"] as Dictionary)["speaker"]), "VEN04", "the performer on stage")
-	assert_true(["The crisp notes complement the crisp Sapporo air.", "Even the birds are swaying along to the melody."].has(str((done["heard"] as Dictionary)["text"])),
-		"one of the two basic lines: %s" % (done["heard"] as Dictionary)["text"])
+	# The performer's two basic lines, and (since 2026-12-13) the lines written for them at the Stage: any line VEN04 speaks there.
+	var performer_lines: Array[String] = []
+	for line: Dictionary in DataDB.venue_lines:
+		if str(line.get("pool", "")) == "overheard" and str(line.get("speaker", "")).split("|").has("VEN04"):
+			performer_lines.append(str(line.get("text", "")))
+	assert_true(performer_lines.has(str((done["heard"] as Dictionary)["text"])),
+		"one of VEN04's lines: %s" % (done["heard"] as Dictionary)["text"])
 	assert_eq(GameState.activity_refusal("VA20"), Text.say("venue.refuse_limit"), "once a day")
 
 

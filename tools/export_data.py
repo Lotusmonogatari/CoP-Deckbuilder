@@ -1453,10 +1453,11 @@ SHEETS = {
         "key": "accuser_id",
         "id_pattern": r"^AC\d+$",
         "optional_sheet": True,
-        "optional": ["Title", "Group (EN)", "Tracked Org ID", "Name (JP)", "Romaji", "Group (JP)", "Region", "Manner", "Status", "Note"],
+        "optional": ["Gender", "Title", "Group (EN)", "Tracked Org ID", "Name (JP)", "Romaji", "Group (JP)", "Region", "Manner"],
         "columns": [
             ("ID", "accuser_id", "id"),
             ("Accuser (EN)", "accuser", "str"),
+            ("Gender", "gender", "str"),
             ("Title", "title", "str"),
             ("Group (EN)", "group", "str"),
             ("Tracked Org ID", "tracked_org", "str"),
@@ -1465,8 +1466,6 @@ SHEETS = {
             ("Group (JP)", "group_jp", "str"),
             ("Region", "region", "str"),
             ("Manner", "manner", "str"),
-            ("Status", "status", "str"),
-            ("Note", "note", "str"),
         ],
     },
     "Claims": {
@@ -1474,7 +1473,7 @@ SHEETS = {
         "key": "claim_id",
         "id_pattern": r"^[RSH]\d+$",
         "optional_sheet": True,
-        "optional": ["Claim (EN)", "Fits", "Target", "Source", "Status", "Note"],
+        "optional": ["Claim (EN)", "Fits", "Target", "Source", "Note"],
         "columns": [
             ("ID", "claim_id", "id"),
             ("Kind", "kind", "str"),
@@ -1482,7 +1481,6 @@ SHEETS = {
             ("Fits", "fits", "id_list"),
             ("Target", "target", "str"),
             ("Source", "source", "str"),
-            ("Status", "status", "str"),
             ("Note", "note", "str"),
         ],
     },
@@ -2307,7 +2305,7 @@ SHEETS = {
     "Visitors": {
         "out": "visitors.json",
         "key": "visitor_id",
-        "id_pattern": r"^VI\d+$",
+        "id_pattern": r"^(VI|VEN|CA|CB|DI)\d+$",   # a CA/CB/DI/VEN row borrows its blank name, Japanese name, romaji and role from Area Characters
         "optional_sheet": True,
         "columns": [
             ("Visitor ID", "visitor_id", "id"),
@@ -4653,12 +4651,13 @@ def check_election_cycles(data, report):
         report.error(f"Election Cycles {stepping_aside[0].get('cycle_id')}", "The cycle with Player Runs N must be the last one")
 
 
-ACCUSER_STATUSES = ("Draft", "Needs JP check", "Needs community review", "Approved")
-CLAIM_STATUSES = ("Draft", "To write", "Approved")
+ACCUSER_GENDERS = ("Male", "Female")   # blank reads they/their/them
 CLAIM_KINDS = ("Rumor!", "Scandal!")
 CLAIM_TARGETS = ("Player", "Colleague", "Either")
 CLAIM_SOURCES = ("Blunder!", "Hand-made")
-CLAIM_SLOTS = {"player", "accuser", "accuser_title", "group", "accuser_full", "outlet", "colleague"}
+# The accuser's pronouns (they, their, them, themself, and the capitalized They, Their, Them) follow the Gender column (2026-12-13).
+CLAIM_SLOTS = {"player", "accuser", "accuser_title", "group", "accuser_full", "outlet", "colleague",
+               "they", "their", "them", "themself", "They", "Their", "Them"}
 
 
 def check_accusation_pool(data, report):
@@ -4671,15 +4670,15 @@ def check_accusation_pool(data, report):
         tags.update(row.get("dislikes") or [])
     for row in data.get("accusers", []):
         aid = row.get("accuser_id")
-        if row.get("status") not in (None, *ACCUSER_STATUSES):
-            report.error("Accusers", f"{aid} has Status '{row.get('status')}' — expected {', '.join(ACCUSER_STATUSES)} or blank")
+        if row.get("gender") not in (None, *ACCUSER_GENDERS):
+            report.error("Accusers", f"{aid} has Gender '{row.get('gender')}' — expected {' or '.join(ACCUSER_GENDERS)} or blank")
         org = row.get("tracked_org")
         if org and org not in boosters:
             report.error("Accusers", f"{aid} tracks {org}, which is not an organization")
-        if row.get("status") == "Approved":
-            for field, label in (("accuser", "Accuser (EN)"), ("title", "Title"), ("group", "Group (EN)"), ("tracked_org", "Tracked Org ID")):
-                if not row.get(field):
-                    report.error("Accusers", f"{aid} is Approved but has no {label}")
+        # The Status column is gone (2026-12-12): every row is in the pool, so every row needs what the card shows.
+        for field, label in (("accuser", "Accuser (EN)"), ("title", "Title"), ("group", "Group (EN)"), ("tracked_org", "Tracked Org ID")):
+            if not row.get(field):
+                report.error("Accusers", f"{aid} has no {label}")
     for row in data.get("claims", []):
         cid = row.get("claim_id")
         if row.get("kind") not in CLAIM_KINDS:
@@ -4694,19 +4693,17 @@ def check_accusation_pool(data, report):
             report.error("Claims", f"{cid} has Source '{row.get('source')}' — expected {' or '.join(CLAIM_SOURCES)} or blank")
         if cid and cid[0] == "H" and row.get("source") not in (None, "Hand-made"):
             report.error("Claims", f"{cid} starts with H (hand-made) but its Source is '{row.get('source')}'")
-        if row.get("status") not in (None, *CLAIM_STATUSES):
-            report.error("Claims", f"{cid} has Status '{row.get('status')}' — expected {', '.join(CLAIM_STATUSES)} or blank")
         for tag in row.get("fits") or []:
             if tag != "any" and tag not in tags:
                 report.error("Claims", f"{cid} Fits '{tag}', which no organization likes or dislikes (Organization Tastes) and is not 'any'")
         text = str(row.get("claim_en") or "")
-        used = set(re.findall(r"\{([a-z_]+)\}", text))
+        used = set(re.findall(r"\{([A-Za-z_]+)\}", text))
         for slot in sorted(used - CLAIM_SLOTS):
             report.error("Claims", f"{cid} text uses {{{slot}}}, which the game does not fill")
         if "colleague" in used and row.get("target") not in ("Colleague", "Either"):
             report.error("Claims", f"{cid} text uses {{colleague}} but its Target is '{row.get('target')}'")
-        if row.get("status") == "Approved" and not text:
-            report.error("Claims", f"{cid} is Approved but has no Claim (EN)")
+        if not text:
+            report.warn("Claims", f"{cid} has no Claim (EN) yet: it is not drawn until it has text")
     # Rules accusation_triggers (temporary, 2026-11-29): "H01:Reputation<5; H06:Reputation<5", each a Hand-made claim and one of the four meters.
     hand = {str(c.get("claim_id")) for c in data.get("claims", []) if c.get("source") == "Hand-made"}
     metas = {str(r.get("name_en")) for r in data.get("sanban", [])} if isinstance(data.get("sanban"), list) else set()
@@ -4872,17 +4869,43 @@ def check_stage_events(data, report):
             report.warn(where, "A draft row: hidden from players until its Note stops beginning with DRAFT")
 
 
+def fold_area_visitors(data, report):
+    """A Visitors row whose ID is an Area Characters ID (CA, CB, DI or VEN) borrows its blank Visitor (EN), Visitor (JP), Romaji and Role from the Area
+    Characters row with the same ID (Cameron, 2026-12-13); the picture already follows the ID's prefix. A row still without a name after that is a
+    placeholder: it is left out of visitors.json until it is named, like an unnamed Area Characters row."""
+    area = {str(c.get("character_id")): c for c in data.get("area_characters", [])}
+    kept, hidden = [], []
+    for row in data.get("visitors", []):
+        vid = str(row.get("visitor_id"))
+        if not vid.startswith("VI"):
+            person = area.get(vid, {})
+            for mine, theirs in (("name_en", "name"), ("name_jp", "name_jp"), ("romaji", "romaji"), ("title", "title")):
+                if not row.get(mine) and person.get(theirs):
+                    row[mine] = person[theirs]
+            if not row.get("name_en"):
+                hidden.append(vid)
+                continue
+        kept.append(row)
+    if hidden:
+        report.warn("Visitors", f"{len(hidden)} rows borrow from Area Characters but have no name yet and are left out until named ({hidden[0]} to {hidden[-1]})")
+    data["visitors"] = kept
+
+
 def check_area_characters(data, report):
     """Area Characters (2026-11-25): a VEN## person names the venues they stand in (Site, required); a CA##, CB## or DI## person belongs to
     their zone (Capital Area, Capitol Building, District), and a Site, if filled, narrows them to venues of that zone. Every Site names
     real venues (semicolon-separated)."""
     rows = data.get("area_characters", [])
     venues = {str(v.get("venue_id")): v for v in data.get("venues", [])}
+    # A row with no Name yet is a placeholder (a picture and a Note waiting for the character to be written): like an unfinished Library
+    # Document it is hidden from players, not an error. The file keeps it (so its picture still has a row) and DataDB leaves it out until it is named (2026-12-13).
+    unnamed = [str(r.get("character_id")) for r in rows if not r.get("name")]
+    if unnamed:
+        report.warn("Area Characters", f"{len(unnamed)} rows have no Name yet and are hidden from players until named ({unnamed[0]} to {unnamed[-1]})")
+        rows = [r for r in rows if r.get("name")]   # the checks below look at named people only; the file keeps every row
     for row in rows:
         cid = str(row.get("character_id"))
         where = f"Area Characters {cid}"
-        if not row.get("name"):
-            report.error(where, "Name is blank")
         sites = [s.strip() for s in str(row.get("site") or "").replace(",", ";").split(";") if s.strip()]
         prefix = "VEN" if cid.startswith("VEN") else cid[:2]
         if prefix == "VEN" and not sites:
@@ -6347,6 +6370,7 @@ def main():
     add_segment_ids(data, report)
     apply_staff_names(data, report)
     fold_player(data, report)
+    fold_area_visitors(data, report)
     fold_questions(data, report)
     fold_floor_votes(data, report)
     fold_event_text(data, report)

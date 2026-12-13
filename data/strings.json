@@ -13921,5 +13921,26 @@
     "english": "Songs",
     "placeholders": null,
     "notes": "Songs added 2026-12-09 (Cameron's Yezo Song Lyrics Compendium): Claude's draft for Cameron to reword."
+  },
+  {
+    "key": "accusation.pronouns_male",
+    "where": "Rumor! and Scandal!: the accuser's pronouns for {they}, {their}, {them} and {themself} in a claim, by the Accusers tab's Gender (Male, Female, blank). Four words split by |.",
+    "english": "he|his|him|himself",
+    "placeholders": null,
+    "notes": "2026-12-13; the words are Cameron's to change."
+  },
+  {
+    "key": "accusation.pronouns_female",
+    "where": "Rumor! and Scandal!: the accuser's pronouns for {they}, {their}, {them} and {themself} in a claim, by the Accusers tab's Gender (Male, Female, blank). Four words split by |.",
+    "english": "she|her|her|herself",
+    "placeholders": null,
+    "notes": "2026-12-13; the words are Cameron's to change."
+  },
+  {
+    "key": "accusation.pronouns_neutral",
+    "where": "Rumor! and Scandal!: the accuser's pronouns for {they}, {their}, {them} and {themself} in a claim, by the Accusers tab's Gender (Male, Female, blank). Four words split by |.",
+    "english": "they|their|them|themself",
+    "placeholders": null,
+    "notes": "2026-12-13; the words are Cameron's to change."
   }
 ]
