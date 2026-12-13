@@ -3398,3 +3398,16 @@ Cameron's `Card_Sound_Low_1`, `_Mid_1` and `_High_1` (`.ogg` for the game, `.wav
 ## 2026-12-13: No "Approved" check on the accusation pool (Cameron; branch `ccr-f53f8c6a-hvcfh4`)
 
 The Claims tab's Status column is no longer read, so the pool runs like the other tabs: a claim is drawn when it has text (a claim row with no text is a warning, not drawn), an accuser when its row is complete. The check for "Approved" is gone from the exporter, the rules, `GameState` and the tests.
+
+## 2026-12-13: Content expansion integrated: 119 area people, 22 area visitors, 176 questions, 280 venue lines (Cameron's uploads; branch `ccr-f53f8c6a-hvcfh4`)
+
+The uploaded `Game_Workbook_2026-12-13_area-cues.xlsx` (the plain `Game_Workbook_2026-12-13.xlsx` is the same without the venue lines) was built on Cameron's 12-13 workbook. Its changes were compared cell by cell with that base and applied to the master workbook, so nothing made since (the shōtengai wording, the accuser pronoun Text rows, the CB71 placeholder row) was lost.
+
+| Tab | Added | Notes |
+|---|---|---|
+| Area Characters | 119 unnamed rows filled (names, Japanese, romaji, titles, sites, days, months), 28 couples and families with both names, CB70 | 17 named people still have no picture and stay hidden until it arrives (CA49, CA66, CA85, CA87, CB43, CB45, CB47 to CB56, CB70). CB71 stays an empty placeholder. |
+| Visitors | 22 rows (DI39 to CA91): Stage, Reward, Penalty, Location | Names come from Area Characters. 9 are Capitol and 13 District. |
+| Visitor Questions | VQ1083 to VQ1258 (8 per new visitor) | Fixed to pass the content budget (below). |
+| Venue Lines | VL945 to VL1224, 40 for each of VN01, 02, 03, 05, 06, 08 and 09 | 7 lines about unnamed people reworded to be genderless. |
+
+**Changes made to the expansion so that it passes the gates** (all Claude drafts, for Cameron to revise): 79 choices that gained 2 or more standing without a cost now cost 1 hour (Commitment "Hours 1"); 25 questions had no strongly pleasing choice, so their best choice now moves 3; VQ1233's three one-point choices now move 2; "arcade" in four new lines became "shōtengai". Seven venue lines said "he", "her", "boy", "lady" or "grandmother" about unnamed people. Tests updated: the overheard-line test accepts a named Area Characters speaker, the visitor location counts are 49, 151 and 16, and a named person with no picture is hidden until it arrives (`DataDB`).

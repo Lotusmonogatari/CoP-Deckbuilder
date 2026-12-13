@@ -274,7 +274,7 @@ var venue_milestones: Array = []
 var library_documents: Array = []
 ## Area Characters (2026-11-25): the open-world people who speak in venues and stand over their backgrounds (VEN##, CA##, CB##, DI##).
 var area_characters: Array = []
-## How many Area Characters rows the file holds, named or not (placeholders are left out of `area_characters`).
+## How many Area Characters rows the file holds, named or not (placeholders and people without a picture are left out of `area_characters`).
 var area_character_rows_total: int = 0
 ## Venue Choices (2026-11-25): the seats and meals a venue visit starts with.
 var venue_choices: Array = []
@@ -526,6 +526,10 @@ func load_all() -> void:
 	for opponent: Dictionary in opponents:
 		if not (opponent.get("stages") is Array):
 			opponent["stages"] = []
+
+	# An Area Characters person with no picture yet stays hidden until the picture arrives (Cameron, 2026-12-13).
+	area_characters = area_characters.filter(func(person: Variant) -> bool:
+		return ArtLoader.exists(ArtLoader.character_path(str((person as Dictionary).get("character_id", "")))))
 
 	_apply_default_consumable_cap()
 	balance_base = balance.duplicate(true)

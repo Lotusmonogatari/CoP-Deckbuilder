@@ -205,7 +205,12 @@ func test_cameron_s_six_sample_lines_and_550_draft_lines_are_in_the_data_and_eve
 		if str(row.get("pool", "")) != "overheard":
 			continue
 		overheard += 1
-		assert_true(str(row["speaker"]) == "area" or str(row["speaker"]) == "VEN04|VEN05", "%s: someone from the pool, or a performer" % row["line_id"])
+		var speaker_ok := str(row["speaker"]) == "area"
+		if not speaker_ok:
+			speaker_ok = true
+			for each: String in str(row["speaker"]).split("|"):
+				speaker_ok = speaker_ok and AreaCharacters.is_area_id(each)
+		assert_true(speaker_ok, "%s: someone from the pool, or a named Area Characters person or performer" % row["line_id"])
 		if samples.has(str(row["text"])):
 			assert_eq(str(row["where"]), samples[str(row["text"])], str(row["text"]))
 			found += 1
