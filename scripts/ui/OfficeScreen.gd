@@ -1531,12 +1531,24 @@ func _present_event(event_id: String, arrived: bool, keep_picture: bool = false)
 	var picture := str(_event_pictures.get(event_id, "")) if keep_picture else EventPicture.pick(picture_cell,
 		"%s %s" % [event.get("title", ""), event.get("flavor", "")], DataDB.art.get("image_terms", {}))
 	_event_pictures[event_id] = picture
+	var is_dated_or_scene := str(event.get("trigger", "")) == "Dated" or not scene.is_empty()
+	var speakers := GameState.event_speakers(event_id) if is_dated_or_scene else []
+	# The speakers stand ON the picture, as they do on every other screen (Cameron, 2026-12-13); with no picture they stand alone.
+	var stage_set: Control = null
 	if not picture.is_empty():
-		rows.append(_picture_row(picture))
-	if str(event.get("trigger", "")) == "Dated" or not scene.is_empty():
+		var backdrop := _picture_row(picture)
+		if speakers.is_empty():
+			rows.append(backdrop)
+		else:
+			stage_set = Control.new()
+			stage_set.name = "SpeakerStage"
+			stage_set.custom_minimum_size = backdrop.custom_minimum_size
+			backdrop.set_anchors_preset(Control.PRESET_FULL_RECT)
+			stage_set.add_child(backdrop)
+			rows.append(stage_set)
+	if is_dated_or_scene:
 		if str(event.get("trigger", "")) == "Dated":
 			rows.append(UiKit.line(Text.say("event.heading_dated", {"date": _event_date_label(str(event.get("on_date", "")))}), "SmallLabel"))
-		var speakers := GameState.event_speakers(event_id)
 		if not speakers.is_empty():
 			# One speaker stands tall; two stand side by side (the Second Speaker column).
 			var faces := HBoxContainer.new()
@@ -1551,7 +1563,12 @@ func _present_event(event_id: String, arrived: bool, keep_picture: bool = false)
 				face.custom_minimum_size = Vector2(0, Levers.whole("decision_speaker_height_one_speaker") if speakers.size() == 1 else Levers.whole("decision_speaker_height_two_speakers"))
 				face.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 				faces.add_child(face)
-			rows.append(faces)
+			if stage_set != null:
+				faces.set_anchors_preset(Control.PRESET_FULL_RECT)
+				stage_set.add_child(faces)
+				stage_set.custom_minimum_size.y = maxf(stage_set.custom_minimum_size.y, faces.get_combined_minimum_size().y)
+			else:
+				rows.append(faces)
 			for speaker: Dictionary in speakers:
 				rows.append(UiKit.line(Text.say("event.speaker_line", {
 					"name": str(speaker.get("name", "")), "title": str(speaker.get("title", ""))}), "SmallLabel"))
