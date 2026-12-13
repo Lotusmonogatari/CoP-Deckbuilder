@@ -3,8 +3,8 @@ extends GutTest
 ## Every number is read from the Balance tab, never typed here.
 
 
-func _accuser(id: String, org: String, status: String = "Approved") -> Dictionary:
-	return {"accuser_id": id, "accuser": "A " + id, "title": "Chair", "group": "G " + org, "tracked_org": org, "status": status}
+func _accuser(id: String, org: String, title: String = "Chair") -> Dictionary:
+	return {"accuser_id": id, "accuser": "A " + id, "title": title, "group": "G " + org, "tracked_org": org}
 
 
 func _claim(id: String, kind: String, fits: Array, target: String = "Player", source: String = "Blunder!", status: String = "Approved") -> Dictionary:
@@ -13,10 +13,22 @@ func _claim(id: String, kind: String, fits: Array, target: String = "Player", so
 
 # --- Who accuses ---------------------------------------------------------------------------------------------------
 
-func test_only_approved_accusers_can_be_drawn() -> void:
-	var rows := [_accuser("AC01", "BO07"), _accuser("AC02", "BO08", "Draft"), _accuser("AC03", "BO09", "Needs community review")]
+func test_only_complete_accusers_can_be_drawn() -> void:
+	var rows := [_accuser("AC01", "BO07"), _accuser("AC02", "BO08", ""), {"accuser_id": "AC03", "accuser": "A", "title": "Chair", "group": "G", "tracked_org": null}]
 	assert_eq(Accusations.approved_accusers(rows).size(), 1)
 	assert_eq(Accusations.organizations_with_accusers(rows), ["BO07"] as Array[String])
+
+
+func test_the_accusers_pronouns_follow_the_gender_column() -> void:
+	var male := Accusations.pronoun_slots(Text.say("accusation.pronouns_male"))
+	var female := Accusations.pronoun_slots(Text.say("accusation.pronouns_female"))
+	var neutral := Accusations.pronoun_slots(Text.say("accusation.pronouns_neutral"))
+	assert_ne(str(male["they"]), str(female["they"]))
+	assert_ne(str(male["their"]), str(neutral["their"]))
+	assert_eq(Accusations.pronoun_slots("too|few"), {}, "a row that is not four words fills nothing")
+	var line := Accusations.fill("{They} said {their} piece to {them}.", female)
+	assert_false(line.contains("{"), "every pronoun slot is filled")
+	assert_eq(line.substr(0, 1), line.substr(0, 1).to_upper(), "the capitalized slot starts a sentence")
 
 
 func test_the_organization_is_the_one_with_the_lowest_standing_among_those_with_an_accuser() -> void:

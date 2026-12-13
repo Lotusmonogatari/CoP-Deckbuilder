@@ -12,8 +12,8 @@ func before_each() -> void:
 	GameState.awaiting_new_game = false
 	GameState.calendar = {"week": 10, "phase": "work", "hours": 0}
 	DataDB.accusers = [
-		{"accuser_id": "AC01", "accuser": "Rep A", "title": "Chair", "group": "Fisheries Cooperative", "tracked_org": "BO07", "status": "Approved"},
-		{"accuser_id": "AC02", "accuser": "Rep B", "title": "Chair", "group": "Student Union", "tracked_org": "BO11", "status": "Approved"},
+		{"accuser_id": "AC01", "accuser": "Rep A", "title": "Chair", "group": "Fisheries Cooperative", "tracked_org": "BO07"},
+		{"accuser_id": "AC02", "accuser": "Rep B", "title": "Chair", "group": "Student Union", "tracked_org": "BO11"},
 	]
 	DataDB.claims = [
 		{"claim_id": "R01", "kind": "Rumor!", "claim_en": "{accuser_full} says {player} slipped.", "fits": ["any"], "target": "Player", "source": "Blunder!", "status": "Approved"},

@@ -93,6 +93,7 @@
     "background": "res://assets/backgrounds/",
     "icon": "res://assets/icons/",
     "area": "res://assets/characters/area/",
+    "accuser": "res://assets/characters/accusers/",
     "campaign_staff": "res://assets/characters/campaign_staff/"
   },
   "character_aliases": {
@@ -109,6 +110,7 @@
     "CA": "area",
     "CB": "area",
     "DI": "area",
+    "AC": "accuser",
     "CS": "campaign_staff"
   },
   "expressions": [

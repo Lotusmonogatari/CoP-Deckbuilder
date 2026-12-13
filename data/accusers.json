@@ -2,6 +2,7 @@
   {
     "accuser_id": "AC01",
     "accuser": "Noriaki Sumida",
+    "gender": "Male",
     "title": "Secretary",
     "group": "Party Headquarters",
     "tracked_org": "BO01",
@@ -9,13 +10,12 @@
     "romaji": "Sumida Noriaki",
     "group_jp": null,
     "region": null,
-    "manner": "Careful and procedural; speaks as if reading minutes",
-    "status": null,
-    "note": null
+    "manner": "Careful and procedural; speaks as if reading minutes"
   },
   {
     "accuser_id": "AC02",
     "accuser": "Erika Nakane",
+    "gender": "Female",
     "title": "Press Officer",
     "group": "Party Headquarters",
     "tracked_org": "BO01",
@@ -23,13 +23,12 @@
     "romaji": "Nakane Erika",
     "group_jp": null,
     "region": null,
-    "manner": "Careful and procedural; speaks as if reading minutes",
-    "status": null,
-    "note": null
+    "manner": "Careful and procedural; speaks as if reading minutes"
   },
   {
     "accuser_id": "AC03",
     "accuser": "Takeshi Oyama",
+    "gender": "Male",
     "title": "Faction Secretary",
     "group": "Party Faction",
     "tracked_org": "BO02",
@@ -37,13 +36,12 @@
     "romaji": "Oyama Takeshi",
     "group_jp": null,
     "region": null,
-    "manner": "Warm in private, flat in public; keeps a list",
-    "status": null,
-    "note": null
+    "manner": "Warm in private, flat in public; keeps a list"
   },
   {
     "accuser_id": "AC04",
     "accuser": "Junpei Kobori",
+    "gender": "Male",
     "title": "Faction Spokesperson",
     "group": "Party Faction",
     "tracked_org": "BO02",
@@ -51,13 +49,12 @@
     "romaji": "Kobori Junpei",
     "group_jp": null,
     "region": null,
-    "manner": "Warm in private, flat in public; keeps a list",
-    "status": null,
-    "note": null
+    "manner": "Warm in private, flat in public; keeps a list"
   },
   {
     "accuser_id": "AC05",
     "accuser": "Shigeo Tabuchi",
+    "gender": "Male",
     "title": "Chair",
     "group": "Local Kōenkai",
     "tracked_org": "BO03",
@@ -65,13 +62,12 @@
     "romaji": "Tabuchi Shigeo",
     "group_jp": null,
     "region": null,
-    "manner": "Plain, local, unhurried; remembers every favor",
-    "status": null,
-    "note": null
+    "manner": "Plain, local, unhurried; remembers every favor"
   },
   {
     "accuser_id": "AC06",
     "accuser": "Kazuko Shiina",
+    "gender": "Female",
     "title": "Treasurer",
     "group": "Local Kōenkai",
     "tracked_org": "BO03",
@@ -79,13 +75,12 @@
     "romaji": "Shiina Kazuko",
     "group_jp": null,
     "region": null,
-    "manner": "Plain, local, unhurried; remembers every favor",
-    "status": null,
-    "note": null
+    "manner": "Plain, local, unhurried; remembers every favor"
   },
   {
     "accuser_id": "AC07",
     "accuser": "Masahiro Iwama",
+    "gender": "Male",
     "title": "Secretary",
     "group": "Mayors' Network",
     "tracked_org": "BO04",
@@ -93,13 +88,12 @@
     "romaji": "Iwama Masahiro",
     "group_jp": null,
     "region": null,
-    "manner": "Brisk and practical; speaks for forty towns at once",
-    "status": null,
-    "note": null
+    "manner": "Brisk and practical; speaks for forty towns at once"
   },
   {
     "accuser_id": "AC08",
     "accuser": "Tomomi Kasai",
+    "gender": "Female",
     "title": "Chair",
     "group": "Mayors' Network",
     "tracked_org": "BO04",
@@ -107,13 +101,12 @@
     "romaji": "Kasai Tomomi",
     "group_jp": null,
     "region": null,
-    "manner": "Brisk and practical; speaks for forty towns at once",
-    "status": null,
-    "note": null
+    "manner": "Brisk and practical; speaks for forty towns at once"
   },
   {
     "accuser_id": "AC09",
     "accuser": "Yasunori Kitabayashi",
+    "gender": "Male",
     "title": "President",
     "group": "Chamber of Commerce",
     "tracked_org": "BO05",
@@ -121,13 +114,12 @@
     "romaji": "Kitabayashi Yasunori",
     "group_jp": null,
     "region": null,
-    "manner": "Polished; numbers first, feelings second",
-    "status": null,
-    "note": null
+    "manner": "Polished; numbers first, feelings second"
   },
   {
     "accuser_id": "AC10",
     "accuser": "Rie Dunbar",
+    "gender": "Female",
     "title": "Spokesperson",
     "group": "Chamber of Commerce",
     "tracked_org": "BO05",
@@ -135,13 +127,12 @@
     "romaji": "Danbā Rie",
     "group_jp": null,
     "region": null,
-    "manner": "Polished; numbers first, feelings second",
-    "status": null,
-    "note": null
+    "manner": "Polished; numbers first, feelings second"
   },
   {
     "accuser_id": "AC11",
     "accuser": "Fusako Hirose",
+    "gender": "Female",
     "title": "Chair",
     "group": "Neighborhood Associations",
     "tracked_org": "BO06",
@@ -149,13 +140,12 @@
     "romaji": "Hirose Fusako",
     "group_jp": null,
     "region": null,
-    "manner": "Patient and exact about who said what at which meeting",
-    "status": null,
-    "note": null
+    "manner": "Patient and exact about who said what at which meeting"
   },
   {
     "accuser_id": "AC12",
     "accuser": "Makoto Ichise",
+    "gender": "Female",
     "title": "Secretary",
     "group": "Neighborhood Associations",
     "tracked_org": "BO06",
@@ -163,13 +153,12 @@
     "romaji": "Ichise Makoto",
     "group_jp": null,
     "region": null,
-    "manner": "Patient and exact about who said what at which meeting",
-    "status": null,
-    "note": null
+    "manner": "Patient and exact about who said what at which meeting"
   },
   {
     "accuser_id": "AC13",
     "accuser": "Kanji Tomita",
+    "gender": "Male",
     "title": "Chair",
     "group": "Fisheries Cooperative",
     "tracked_org": "BO07",
@@ -177,13 +166,12 @@
     "romaji": "Tomita Kanji",
     "group_jp": null,
     "region": null,
-    "manner": "Weathered and blunt; talks about the catch and the price",
-    "status": null,
-    "note": null
+    "manner": "Weathered and blunt; talks about the catch and the price"
   },
   {
     "accuser_id": "AC14",
     "accuser": "Natsumi Sanpei",
+    "gender": "Female",
     "title": "Spokesperson",
     "group": "Fisheries Cooperative",
     "tracked_org": "BO07",
@@ -191,13 +179,12 @@
     "romaji": "Sanpei Natsumi",
     "group_jp": null,
     "region": null,
-    "manner": "Weathered and blunt; talks about the catch and the price",
-    "status": null,
-    "note": null
+    "manner": "Weathered and blunt; talks about the catch and the price"
   },
   {
     "accuser_id": "AC15",
     "accuser": "Hiroyuki Mochida",
+    "gender": "Male",
     "title": "Editor",
     "group": "National Media",
     "tracked_org": "BO08",
@@ -205,13 +192,12 @@
     "romaji": "Mochida Hiroyuki",
     "group_jp": null,
     "region": null,
-    "manner": "Dry and quick; asks the question twice",
-    "status": null,
-    "note": null
+    "manner": "Dry and quick; asks the question twice"
   },
   {
     "accuser_id": "AC16",
     "accuser": "Alina Sorokina",
+    "gender": "Female",
     "title": "Columnist",
     "group": "National Media",
     "tracked_org": "BO08",
@@ -219,13 +205,12 @@
     "romaji": "Sorokina Arīna",
     "group_jp": null,
     "region": null,
-    "manner": "Dry and quick; asks the question twice",
-    "status": null,
-    "note": null
+    "manner": "Dry and quick; asks the question twice"
   },
   {
     "accuser_id": "AC17",
     "accuser": "Tsuyoshi Akiba",
+    "gender": "Male",
     "title": "President",
     "group": "Labor Federation",
     "tracked_org": "BO09",
@@ -233,13 +218,12 @@
     "romaji": "Akiba Tsuyoshi",
     "group_jp": null,
     "region": null,
-    "manner": "Loud on the floor, careful on the record",
-    "status": null,
-    "note": null
+    "manner": "Loud on the floor, careful on the record"
   },
   {
     "accuser_id": "AC18",
     "accuser": "Michiru Hanzawa",
+    "gender": "Female",
     "title": "Secretary-General",
     "group": "Labor Federation",
     "tracked_org": "BO09",
@@ -247,13 +231,12 @@
     "romaji": "Hanzawa Michiru",
     "group_jp": null,
     "region": null,
-    "manner": "Loud on the floor, careful on the record",
-    "status": null,
-    "note": null
+    "manner": "Loud on the floor, careful on the record"
   },
   {
     "accuser_id": "AC19",
     "accuser": "Yoshiaki Sasamori",
+    "gender": "Male",
     "title": "Chair",
     "group": "Agricultural Cooperatives",
     "tracked_org": "BO10",
@@ -261,13 +244,12 @@
     "romaji": "Sasamori Yoshiaki",
     "group_jp": null,
     "region": null,
-    "manner": "Slow to speak and slower to forgive",
-    "status": null,
-    "note": null
+    "manner": "Slow to speak and slower to forgive"
   },
   {
     "accuser_id": "AC20",
     "accuser": "Chie Tokunaga",
+    "gender": "Female",
     "title": "Spokesperson",
     "group": "Agricultural Cooperatives",
     "tracked_org": "BO10",
@@ -275,13 +257,12 @@
     "romaji": "Tokunaga Chie",
     "group_jp": null,
     "region": null,
-    "manner": "Slow to speak and slower to forgive",
-    "status": null,
-    "note": null
+    "manner": "Slow to speak and slower to forgive"
   },
   {
     "accuser_id": "AC21",
     "accuser": "Mei Lin",
+    "gender": "Female",
     "title": "Chair",
     "group": "Students United",
     "tracked_org": "BO11",
@@ -289,13 +270,12 @@
     "romaji": "Rin Mei",
     "group_jp": null,
     "region": null,
-    "manner": "Earnest and fast; posts before thinking",
-    "status": null,
-    "note": null
+    "manner": "Earnest and fast; posts before thinking"
   },
   {
     "accuser_id": "AC22",
     "accuser": "Riku Hosoda",
+    "gender": "Male",
     "title": "Spokesperson",
     "group": "Students United",
     "tracked_org": "BO11",
@@ -303,13 +283,12 @@
     "romaji": "Hosoda Riku",
     "group_jp": null,
     "region": null,
-    "manner": "Earnest and fast; posts before thinking",
-    "status": null,
-    "note": null
+    "manner": "Earnest and fast; posts before thinking"
   },
   {
     "accuser_id": "AC23",
     "accuser": "Ayumi Kurata",
+    "gender": "Female",
     "title": "Chair",
     "group": "Family Network",
     "tracked_org": "BO12",
@@ -317,13 +296,12 @@
     "romaji": "Kurata Ayumi",
     "group_jp": null,
     "region": null,
-    "manner": "Gentle voice, firm limits",
-    "status": null,
-    "note": null
+    "manner": "Gentle voice, firm limits"
   },
   {
     "accuser_id": "AC24",
     "accuser": "Hiroko Sekiya",
+    "gender": "Female",
     "title": "Spokesperson",
     "group": "Family Network",
     "tracked_org": "BO12",
@@ -331,13 +309,12 @@
     "romaji": "Sekiya Hiroko",
     "group_jp": null,
     "region": null,
-    "manner": "Gentle voice, firm limits",
-    "status": null,
-    "note": null
+    "manner": "Gentle voice, firm limits"
   },
   {
     "accuser_id": "AC25",
     "accuser": "Sōjirō Urushibara",
+    "gender": "Male",
     "title": "Guildmaster",
     "group": "Yezo Artisans Guild",
     "tracked_org": "BO13",
@@ -345,13 +322,12 @@
     "romaji": "Urushibara Sōjirō",
     "group_jp": null,
     "region": null,
-    "manner": "Proud of the work; hears slights to the craft",
-    "status": null,
-    "note": null
+    "manner": "Proud of the work; hears slights to the craft"
   },
   {
     "accuser_id": "AC26",
     "accuser": "Kana Higuchi",
+    "gender": "Female",
     "title": "Secretary",
     "group": "Yezo Artisans Guild",
     "tracked_org": "BO13",
@@ -359,13 +335,12 @@
     "romaji": "Higuchi Kana",
     "group_jp": null,
     "region": null,
-    "manner": "Proud of the work; hears slights to the craft",
-    "status": null,
-    "note": null
+    "manner": "Proud of the work; hears slights to the craft"
   },
   {
     "accuser_id": "AC27",
     "accuser": "Shun Takemura",
+    "gender": "Male",
     "title": "Chair",
     "group": "Commuter Committee",
     "tracked_org": "BO14",
@@ -373,13 +348,12 @@
     "romaji": "Takemura Shun",
     "group_jp": null,
     "region": null,
-    "manner": "Tired and exact; keeps the timetable in their head",
-    "status": null,
-    "note": null
+    "manner": "Tired and exact; keeps the timetable in their head"
   },
   {
     "accuser_id": "AC28",
     "accuser": "Yuka Hattori",
+    "gender": "Female",
     "title": "Secretary",
     "group": "Commuter Committee",
     "tracked_org": "BO14",
@@ -387,13 +361,12 @@
     "romaji": "Hattori Yuka",
     "group_jp": null,
     "region": null,
-    "manner": "Tired and exact; keeps the timetable in their head",
-    "status": null,
-    "note": null
+    "manner": "Tired and exact; keeps the timetable in their head"
   },
   {
     "accuser_id": "AC29",
     "accuser": "Genzō Kurokawa",
+    "gender": "Male",
     "title": "Chair",
     "group": "Our Traditional Society",
     "tracked_org": "BO15",
@@ -401,13 +374,12 @@
     "romaji": "Kurokawa Genzō",
     "group_jp": null,
     "region": null,
-    "manner": "Formal and sorrowful; measures everything against the old way",
-    "status": null,
-    "note": null
+    "manner": "Formal and sorrowful; measures everything against the old way"
   },
   {
     "accuser_id": "AC30",
     "accuser": "Sadako Kameyama",
+    "gender": "Female",
     "title": "Secretary",
     "group": "Our Traditional Society",
     "tracked_org": "BO15",
@@ -415,13 +387,12 @@
     "romaji": "Kameyama Sadako",
     "group_jp": null,
     "region": null,
-    "manner": "Formal and sorrowful; measures everything against the old way",
-    "status": null,
-    "note": null
+    "manner": "Formal and sorrowful; measures everything against the old way"
   },
   {
     "accuser_id": "AC31",
     "accuser": "Saki Imaizumi",
+    "gender": "Female",
     "title": "Director",
     "group": "Innovation Society",
     "tracked_org": "BO16",
@@ -429,13 +400,12 @@
     "romaji": "Imaizumi Saki",
     "group_jp": null,
     "region": null,
-    "manner": "Excited by ideas, impatient with delay",
-    "status": null,
-    "note": null
+    "manner": "Excited by ideas, impatient with delay"
   },
   {
     "accuser_id": "AC32",
     "accuser": "Kevin Reyes",
+    "gender": "Male",
     "title": "Spokesperson",
     "group": "Innovation Society",
     "tracked_org": "BO16",
@@ -443,13 +413,12 @@
     "romaji": "Reiesu Kebin",
     "group_jp": null,
     "region": null,
-    "manner": "Excited by ideas, impatient with delay",
-    "status": null,
-    "note": null
+    "manner": "Excited by ideas, impatient with delay"
   },
   {
     "accuser_id": "AC33",
     "accuser": "Kōsuke Nagase",
+    "gender": "Male",
     "title": "Former Representative",
     "group": "Members of Parliament",
     "tracked_org": "BO17",
@@ -457,13 +426,12 @@
     "romaji": "Nagase Kōsuke",
     "group_jp": null,
     "region": null,
-    "manner": "Courteous in the corridor, sharp in the chamber",
-    "status": null,
-    "note": null
+    "manner": "Courteous in the corridor, sharp in the chamber"
   },
   {
     "accuser_id": "AC34",
     "accuser": "Michitaka Ōno",
+    "gender": "Male",
     "title": "Former Representative",
     "group": "Members of Parliament",
     "tracked_org": "BO17",
@@ -471,13 +439,12 @@
     "romaji": "Ōno Michitaka",
     "group_jp": null,
     "region": null,
-    "manner": "Courteous in the corridor, sharp in the chamber",
-    "status": null,
-    "note": null
+    "manner": "Courteous in the corridor, sharp in the chamber"
   },
   {
     "accuser_id": "AC35",
     "accuser": "Haruyo Sakaki",
+    "gender": "Female",
     "title": "Constituent",
     "group": "Constituency Voters",
     "tracked_org": "BO18",
@@ -485,13 +452,12 @@
     "romaji": "Sakaki Haruyo",
     "group_jp": null,
     "region": null,
-    "manner": "Direct; says what the neighbors say",
-    "status": null,
-    "note": null
+    "manner": "Direct; says what the neighbors say"
   },
   {
     "accuser_id": "AC36",
     "accuser": "Tokuji Komatsu",
+    "gender": "Male",
     "title": "Longtime Voter",
     "group": "Constituency Voters",
     "tracked_org": "BO18",
@@ -499,13 +465,12 @@
     "romaji": "Komatsu Tokuji",
     "group_jp": null,
     "region": null,
-    "manner": "Direct; says what the neighbors say",
-    "status": null,
-    "note": null
+    "manner": "Direct; says what the neighbors say"
   },
   {
     "accuser_id": "AC37",
     "accuser": "Jikai Doi",
+    "gender": "Male",
     "title": "Head Priest",
     "group": "Buddhist Temples Association",
     "tracked_org": "BO19",
@@ -513,13 +478,12 @@
     "romaji": "Doi Jikai",
     "group_jp": null,
     "region": null,
-    "manner": "Quiet and unhurried; lets the pause do the work",
-    "status": null,
-    "note": null
+    "manner": "Quiet and unhurried; lets the pause do the work"
   },
   {
     "accuser_id": "AC38",
     "accuser": "Takuma Ninomiya",
+    "gender": "Male",
     "title": "Secretary",
     "group": "Buddhist Temples Association",
     "tracked_org": "BO19",
@@ -527,13 +491,12 @@
     "romaji": "Ninomiya Takuma",
     "group_jp": null,
     "region": null,
-    "manner": "Quiet and unhurried; lets the pause do the work",
-    "status": null,
-    "note": null
+    "manner": "Quiet and unhurried; lets the pause do the work"
   },
   {
     "accuser_id": "AC39",
     "accuser": "Masumi Urabe",
+    "gender": "Female",
     "title": "Chief Priest",
     "group": "Shrine Association",
     "tracked_org": "BO20",
@@ -541,13 +504,12 @@
     "romaji": "Urabe Masumi",
     "group_jp": null,
     "region": null,
-    "manner": "Courteous and indirect; the point arrives late",
-    "status": null,
-    "note": null
+    "manner": "Courteous and indirect; the point arrives late"
   },
   {
     "accuser_id": "AC40",
     "accuser": "Akiko Kanzaki",
+    "gender": "Female",
     "title": "Secretary",
     "group": "Shrine Association",
     "tracked_org": "BO20",
@@ -555,13 +517,12 @@
     "romaji": "Kanzaki Akiko",
     "group_jp": null,
     "region": null,
-    "manner": "Courteous and indirect; the point arrives late",
-    "status": null,
-    "note": null
+    "manner": "Courteous and indirect; the point arrives late"
   },
   {
     "accuser_id": "AC41",
     "accuser": "Teruko Oishi",
+    "gender": "Female",
     "title": "Chair",
     "group": "Care and Welfare Council",
     "tracked_org": "BO21",
@@ -569,13 +530,12 @@
     "romaji": "Oishi Teruko",
     "group_jp": null,
     "region": null,
-    "manner": "Compassionate and tired; names the person, not the program",
-    "status": null,
-    "note": null
+    "manner": "Compassionate and tired; names the person, not the program"
   },
   {
     "accuser_id": "AC42",
     "accuser": "Ken Ogiwara",
+    "gender": "Male",
     "title": "Director",
     "group": "Care and Welfare Council",
     "tracked_org": "BO21",
@@ -583,13 +543,12 @@
     "romaji": "Ogiwara Ken",
     "group_jp": null,
     "region": null,
-    "manner": "Compassionate and tired; names the person, not the program",
-    "status": null,
-    "note": null
+    "manner": "Compassionate and tired; names the person, not the program"
   },
   {
     "accuser_id": "AC43",
     "accuser": "Yoshio Kamata",
+    "gender": "Male",
     "title": "Chair",
     "group": "Veterans' Association",
     "tracked_org": "BO22",
@@ -597,13 +556,12 @@
     "romaji": "Kamata Yoshio",
     "group_jp": null,
     "region": null,
-    "manner": "Plain and unbending; speaks in short sentences",
-    "status": null,
-    "note": null
+    "manner": "Plain and unbending; speaks in short sentences"
   },
   {
     "accuser_id": "AC44",
     "accuser": "Harold Price",
+    "gender": "Male",
     "title": "Secretary",
     "group": "Veterans' Association",
     "tracked_org": "BO22",
@@ -611,13 +569,12 @@
     "romaji": "Puraisu Harorudo",
     "group_jp": null,
     "region": null,
-    "manner": "Plain and unbending; speaks in short sentences",
-    "status": null,
-    "note": null
+    "manner": "Plain and unbending; speaks in short sentences"
   },
   {
     "accuser_id": "AC45",
     "accuser": "Nobuhiro Shiozawa",
+    "gender": "Male",
     "title": "Chair",
     "group": "Taxpayers' Alliance",
     "tracked_org": "BO23",
@@ -625,13 +582,12 @@
     "romaji": "Shiozawa Nobuhiro",
     "group_jp": null,
     "region": null,
-    "manner": "Clipped and certain; keeps a receipt for everything",
-    "status": null,
-    "note": null
+    "manner": "Clipped and certain; keeps a receipt for everything"
   },
   {
     "accuser_id": "AC46",
     "accuser": "Ayaka Tsuruta",
+    "gender": "Female",
     "title": "Spokesperson",
     "group": "Taxpayers' Alliance",
     "tracked_org": "BO23",
@@ -639,13 +595,12 @@
     "romaji": "Tsuruta Ayaka",
     "group_jp": null,
     "region": null,
-    "manner": "Clipped and certain; keeps a receipt for everything",
-    "status": null,
-    "note": null
+    "manner": "Clipped and certain; keeps a receipt for everything"
   },
   {
     "accuser_id": "AC47",
     "accuser": "Kiyotaka Mizushiro",
+    "gender": "Male",
     "title": "Chair",
     "group": "Financial Industry Association",
     "tracked_org": "BO24",
@@ -653,13 +608,12 @@
     "romaji": "Mizushiro Kiyotaka",
     "group_jp": null,
     "region": null,
-    "manner": "Smooth and unbothered; never raises their voice",
-    "status": null,
-    "note": null
+    "manner": "Smooth and unbothered; never raises their voice"
   },
   {
     "accuser_id": "AC48",
     "accuser": "Marcus Hsu",
+    "gender": "Male",
     "title": "Spokesperson",
     "group": "Financial Industry Association",
     "tracked_org": "BO24",
@@ -667,13 +621,12 @@
     "romaji": "Sū Mākasu",
     "group_jp": null,
     "region": null,
-    "manner": "Smooth and unbothered; never raises their voice",
-    "status": null,
-    "note": null
+    "manner": "Smooth and unbothered; never raises their voice"
   },
   {
     "accuser_id": "AC49",
     "accuser": "Kunihiko Ōzeki",
+    "gender": "Male",
     "title": "Chair",
     "group": "Small Business Owners' Association",
     "tracked_org": "BO25",
@@ -681,13 +634,12 @@
     "romaji": "Ōzeki Kunihiko",
     "group_jp": null,
     "region": null,
-    "manner": "Practical; worries about the rent and the next order",
-    "status": null,
-    "note": null
+    "manner": "Practical; worries about the rent and the next order"
   },
   {
     "accuser_id": "AC50",
     "accuser": "Masae Yoshinaga",
+    "gender": "Female",
     "title": "Treasurer",
     "group": "Small Business Owners' Association",
     "tracked_org": "BO25",
@@ -695,13 +647,12 @@
     "romaji": "Yoshinaga Masae",
     "group_jp": null,
     "region": null,
-    "manner": "Practical; worries about the rent and the next order",
-    "status": null,
-    "note": null
+    "manner": "Practical; worries about the rent and the next order"
   },
   {
     "accuser_id": "AC51",
     "accuser": "Hitomi Asaoka",
+    "gender": "Female",
     "title": "Director",
     "group": "Consumer Advocacy Network",
     "tracked_org": "BO26",
@@ -709,13 +660,12 @@
     "romaji": "Asaoka Hitomi",
     "group_jp": null,
     "region": null,
-    "manner": "Persistent; reads the fine print aloud",
-    "status": null,
-    "note": null
+    "manner": "Persistent; reads the fine print aloud"
   },
   {
     "accuser_id": "AC52",
     "accuser": "Tatsuki Hamaguchi",
+    "gender": "Female",
     "title": "Spokesperson",
     "group": "Consumer Advocacy Network",
     "tracked_org": "BO26",
@@ -723,13 +673,12 @@
     "romaji": "Hamaguchi Tatsuki",
     "group_jp": null,
     "region": null,
-    "manner": "Persistent; reads the fine print aloud",
-    "status": null,
-    "note": null
+    "manner": "Persistent; reads the fine print aloud"
   },
   {
     "accuser_id": "AC53",
     "accuser": "Yūji Hanamura",
+    "gender": "Male",
     "title": "Chair",
     "group": "Urban Neighborhood Alliance",
     "tracked_org": "BO27",
@@ -737,13 +686,12 @@
     "romaji": "Hanamura Yūji",
     "group_jp": null,
     "region": null,
-    "manner": "Quick and funny; knows every block",
-    "status": null,
-    "note": null
+    "manner": "Quick and funny; knows every block"
   },
   {
     "accuser_id": "AC54",
     "accuser": "Sasha Petrova",
+    "gender": "Female",
     "title": "Organizer",
     "group": "Urban Neighborhood Alliance",
     "tracked_org": "BO27",
@@ -751,13 +699,12 @@
     "romaji": "Petorowa Sāsha",
     "group_jp": null,
     "region": null,
-    "manner": "Quick and funny; knows every block",
-    "status": null,
-    "note": null
+    "manner": "Quick and funny; knows every block"
   },
   {
     "accuser_id": "AC55",
     "accuser": "Kanto Ishigami",
+    "gender": "Male",
     "title": "Chair",
     "group": "Ainu Community Council",
     "tracked_org": "BO28",
@@ -765,13 +712,12 @@
     "romaji": "Ishigami Kanto",
     "group_jp": null,
     "region": null,
-    "manner": "Measured; speaks for those who are not in the room",
-    "status": null,
-    "note": null
+    "manner": "Measured; speaks for those who are not in the room"
   },
   {
     "accuser_id": "AC56",
     "accuser": "Wakka Okumura",
+    "gender": "Male",
     "title": "Elder Advisor",
     "group": "Ainu Community Council",
     "tracked_org": "BO28",
@@ -779,13 +725,12 @@
     "romaji": "Okumura Wakka",
     "group_jp": null,
     "region": null,
-    "manner": "Measured; speaks for those who are not in the room",
-    "status": null,
-    "note": null
+    "manner": "Measured; speaks for those who are not in the room"
   },
   {
     "accuser_id": "AC57",
     "accuser": "Kina Ishimori",
+    "gender": "Female",
     "title": "Director",
     "group": "Ainu Language and Culture Foundation",
     "tracked_org": "BO29",
@@ -793,13 +738,12 @@
     "romaji": "Ishimori Kina",
     "group_jp": null,
     "region": null,
-    "manner": "Thoughtful; careful with words, and with whose words they are",
-    "status": null,
-    "note": null
+    "manner": "Thoughtful; careful with words, and with whose words they are"
   },
   {
     "accuser_id": "AC58",
     "accuser": "Pewre Hiraga",
+    "gender": "Male",
     "title": "Program Lead",
     "group": "Ainu Language and Culture Foundation",
     "tracked_org": "BO29",
@@ -807,13 +751,12 @@
     "romaji": "Hiraga Pewre",
     "group_jp": null,
     "region": null,
-    "manner": "Thoughtful; careful with words, and with whose words they are",
-    "status": null,
-    "note": null
+    "manner": "Thoughtful; careful with words, and with whose words they are"
   },
   {
     "accuser_id": "AC59",
     "accuser": "Fujio Nakano",
+    "gender": "Male",
     "title": "Chair",
     "group": "Rural Revitalization Council",
     "tracked_org": "BO30",
@@ -821,13 +764,12 @@
     "romaji": "Nakano Fujio",
     "group_jp": null,
     "region": null,
-    "manner": "Patient; thinks in decades, not terms",
-    "status": null,
-    "note": null
+    "manner": "Patient; thinks in decades, not terms"
   },
   {
     "accuser_id": "AC60",
     "accuser": "Momoko Togashi",
+    "gender": "Female",
     "title": "Secretary",
     "group": "Rural Revitalization Council",
     "tracked_org": "BO30",
@@ -835,13 +777,12 @@
     "romaji": "Togashi Momoko",
     "group_jp": null,
     "region": null,
-    "manner": "Patient; thinks in decades, not terms",
-    "status": null,
-    "note": null
+    "manner": "Patient; thinks in decades, not terms"
   },
   {
     "accuser_id": "AC61",
     "accuser": "Shōta Murayama",
+    "gender": "Male",
     "title": "Organizer",
     "group": "Party Activists",
     "tracked_org": "BO31",
@@ -849,13 +790,12 @@
     "romaji": "Murayama Shōta",
     "group_jp": null,
     "region": null,
-    "manner": "Hoarse from the last campaign; takes it personally",
-    "status": null,
-    "note": null
+    "manner": "Hoarse from the last campaign; takes it personally"
   },
   {
     "accuser_id": "AC62",
     "accuser": "Mariko Enomoto",
+    "gender": "Female",
     "title": "Volunteer Coordinator",
     "group": "Party Activists",
     "tracked_org": "BO31",
@@ -863,13 +803,12 @@
     "romaji": "Enomoto Mariko",
     "group_jp": null,
     "region": null,
-    "manner": "Hoarse from the last campaign; takes it personally",
-    "status": null,
-    "note": null
+    "manner": "Hoarse from the last campaign; takes it personally"
   },
   {
     "accuser_id": "AC63",
     "accuser": "Tadahiro Kuze",
+    "gender": "Male",
     "title": "Chair",
     "group": "Candidate Selection Committee",
     "tracked_org": "BO32",
@@ -877,13 +816,12 @@
     "romaji": "Kuze Tadahiro",
     "group_jp": null,
     "region": null,
-    "manner": "Calm and hard to read; every sentence is on the record",
-    "status": null,
-    "note": null
+    "manner": "Calm and hard to read; every sentence is on the record"
   },
   {
     "accuser_id": "AC64",
     "accuser": "Wakana Ōshiro",
+    "gender": "Female",
     "title": "Member",
     "group": "Candidate Selection Committee",
     "tracked_org": "BO32",
@@ -891,8 +829,6 @@
     "romaji": "Ōshiro Wakana",
     "group_jp": null,
     "region": null,
-    "manner": "Calm and hard to read; every sentence is on the record",
-    "status": null,
-    "note": null
+    "manner": "Calm and hard to read; every sentence is on the record"
   }
 ]

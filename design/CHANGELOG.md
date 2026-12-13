@@ -3383,3 +3383,14 @@ Cameron's `Card_Sound_Low_1`, `_Mid_1` and `_High_1` (`.ogg` for the game, `.wav
 | Wording | 72 cells across Visitor Questions, Opponent Cues, Player Cues, Transition Dialogue, Event Choices, Venue Lines, Library Documents, Claims and Places say "shōtengai" ("shopping street" for "shopping arcade"; "Wakkanai Central Shōtengai"). "An arcade" became "a shōtengai"; plurals use the same word. |
 | Place tokens | A place name that opens with "The" ("The Sōya Hills") reads "the Sōya Hills" in the middle of a sentence, and keeps its capital at the start of a sentence (`PlaceTokens.fill`, with a test). |
 | Gaffe counter | When one more gaffe would end the stage (the red zone), the counter also gets a slightly transparent dark plate. |
+
+## 2026-12-13: Accuser genders and faces, area people as visitors (Cameron's popup answers; branch `ccr-f53f8c6a-hvcfh4`)
+
+| Part | What changed |
+|---|---|
+| Accusers tab | The exporter reads the new **Gender** column (Male, Female or blank) and no longer reads Status and Note, which Cameron removed. A row is now in the pool when it has an Accuser, Title, Group and Tracked Org ID; before this change the empty Status column would have left no accuser drawable. |
+| Pronouns | A claim may use `{they}`, `{their}`, `{them}`, `{themself}` and the capitalized `{They}`, `{Their}`, `{Them}`. They follow the accuser's Gender (he/his/him/himself, she/her/her/herself, else they/their/them/themself). The words are three Text rows, `accusation.pronouns_male`, `_female` and `_neutral`. The 65 claims need no change: none refers to the accuser by pronoun yet. |
+| Rumor!/Scandal! card | The accuser's picture (`assets/characters/accusers/AC##.png`, folder and `AC` prefix added to `data/art.json`) tops the card. |
+| Visitors tab | A row whose ID is a CA, CB, DI or VEN ID borrows its blank Visitor (EN), Visitor (JP), Romaji and Role from Area Characters; a name typed in Visitors wins. The picture already follows the ID prefix. A row still unnamed is left out of `visitors.json` until it is named (22 rows today). Such a visitor still needs rooms, questions and rewards. |
+| Genderless rule | The genderless test covers events, notices and venue lines only, so it needed no exemption; the gender comes from the Accusers tab. |
+| Checks | `tools/verify.sh --quick`, the accusation card click test, and a screenshot of the card. |

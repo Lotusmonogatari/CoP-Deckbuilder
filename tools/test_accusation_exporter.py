@@ -41,13 +41,15 @@ def expect(label, errors, needle=None):
 
 good_accuser = {"accuser_id": "AC01", "accuser": "A", "title": "Chair", "group": "Group", "tracked_org": "BO01", "status": "Approved"}
 expect("a complete approved accuser is fine", run(accusers=[good_accuser]))
-expect("an accuser may be a draft with blanks", run(accusers=[{"accuser_id": "AC02", "status": "Draft"}]))
-expect("an unknown status is refused", run(accusers=[{**good_accuser, "status": "Maybe"}]), "Status")
+expect("an accuser with blanks is refused", run(accusers=[{"accuser_id": "AC02"}]), "no Accuser (EN)")
+expect("Male, Female and blank are the genders", run(accusers=[{**good_accuser, "gender": "Female"}, {**good_accuser, "accuser_id": "AC03", "gender": None}]))
+expect("an unknown gender is refused", run(accusers=[{**good_accuser, "gender": "Robot"}]), "Gender")
 expect("an unknown organization is refused", run(accusers=[{**good_accuser, "tracked_org": "BO99"}]), "not an organization")
-expect("an approved accuser needs a title", run(accusers=[{**good_accuser, "title": None}]), "no Title")
+expect("an accuser needs a title", run(accusers=[{**good_accuser, "title": None}]), "no Title")
 
 good_claim = {"claim_id": "R01", "kind": "Rumor!", "claim_en": "{player} is {accuser_full}.", "fits": ["humble"], "target": "Player", "source": "Blunder!", "status": "Approved"}
 expect("a good claim is fine", run(claims=[good_claim]))
+expect("pronoun slots are known", run(claims=[{**good_claim, "claim_en": "{accuser_full} says {they} saw it; {They} told {them} {their} {themself}."}]))
 expect("an any-fit claim is fine", run(claims=[{**good_claim, "fits": ["any"]}]))
 expect("a kind that is neither is refused", run(claims=[{**good_claim, "kind": "Gossip"}]), "Kind")
 expect("an R claim must be a Rumor!", run(claims=[{**good_claim, "kind": "Scandal!"}]), "starts with R")
