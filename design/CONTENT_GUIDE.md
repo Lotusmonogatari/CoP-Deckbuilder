@@ -438,3 +438,23 @@ A **Venue Milestones** row's Result Text is shown on a card of its own ("Milesto
 ## Character pictures (2026-12-01)
 
 Names are `{ID}_{expression}.png` in the character's folder, expression in lower case (capitals are read too): `neutral` first, then `attacking`, `guarding`, `gaining`, `damaged`, optionally `defeated`. A face that is not drawn falls back to the neutral, so a scene or an event that asks for an attacking face is safe. **Head shots** are for the floor vote's party leaders only: `{ID}_head_{expression}.png` (or `{ID}_{expression}_head.png`), 1024 x 1024, plain (the game draws the party-colour frame and fade). Full detail: art.json's README. Which pictures the floor vote still needs: the five leaders OP91, OP27, OP80, OP83, OP67 (neutral at least).
+
+## Checklist for a content package: a bill and its level (2026-12-14, from the BI53 import)
+
+Send this with a package so it imports without rework. Everything in a package is a draft for Cameron.
+
+| # | Rule | Why |
+|---|---|---|
+| 1 | A bill level has `Needs Discovery = No`; leave Weekend OK and Event Only as the sibling bill levels have them. | `Yes` needs an event choice or a Host Org to unlock the level; the exporter refuses a level nothing can unlock. |
+| 2 | Stage Questions for a bill carry the **Bill ID** and **no Stage ID**; write at least four per bill. | The tests count a bill's questions by Bill ID, and every room in the level can then ask them. |
+| 3 | Give every new stage an **Affinity** column, or name the room it clones so it can be copied. | The exporter errors on a stage with no Affinity column. |
+| 4 | Use the workbook's exact header text and real numbers; no formulas in the Stages tab (Win %, Segment check, Favored suit). | Hand-copied shared formulas make Excel ask to repair the file. |
+| 5 | A Visitor Question that names a bill or its subject carries a **Bill ID** (see "Seasonal visitor questions" above). | Without one, an everyday visitor asks it in every Office Hours room they attend. |
+| 6 | Attach visitors to the level's Office Hours room by their **Location**. A Capitol level draws Capitol-tagged visitors first and fills from the District only when fewer than six qualify, at random. Attach about ten themed visitors from both offices rather than all 74. | Otherwise District visitors almost never appear in a Capitol level. |
+| 7 | A level slot takes **one** visitor pin (`level_visitor_overrides.json`). | The pin file is keyed by level and slot. |
+| 8 | List any new canon in the README as a **question** for Cameron, not as a ruling. | Canon is his call (`CANON_RULINGS.md`). |
+| 9 | Run `python3 tools/voice_audit.py` or the equivalent, and list lines that are 65 to 70 percent similar to existing ones. | The Voice and Tone Guide is the standard for spoken lines. |
+| 10 | State the intended Floor Vote baseline (BI53: 50 Yes against a majority of 51). | It saves a question. |
+| 11 | Mark Japanese names that need Cameron's check. | His Japanese is the authority. |
+
+**Next free IDs (2026-12-14, after BI53; check the workbook before assigning):** BI54, ST351, LV126, LW106, LD163, OC8531, PL6127, TD3762, TC495, TB92, VQ1269, S2987.

@@ -3457,3 +3457,5 @@ Checked at **no checks** for the merge, as Cameron asked: `python3 tools/export_
 | Guide | `design/CONTENT_GUIDE.md` (the Seasons note) explains the column. |
 
 **Then, the same day (Cameron: "Yes"):** when a room has too few visitors of the player's office, the game now fills it with other-office visitors **at random** instead of lowest ID first (`BattleSetup.prefer_here`, all levels). LV125 therefore seats the four formerly dormant visitors too (VI01, VI19, VI47, VI191): ten eligible, three Capitol and seven District, six drawn into the pool and five seated each time. Quick tier: `test_offices_content`, `test_visitor_question_bills`, `test_bill_visitors` and `test_bill_stages` pass (24 tests); no click tests were run.
+
+**Guide:** `design/CONTENT_GUIDE.md` gains a checklist for content packages (the last section), written from what the BI53 import needed fixed. Documentation only.
