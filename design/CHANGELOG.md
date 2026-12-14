@@ -3512,3 +3512,12 @@ Correction (2026-12-14, Cameron): BI56's Media Ambush-first order and its 53-Yes
 | Importer | `import_bill_package.py` derives the Opponent Cues, Player Cues and Stage Questions attach rows from the QA line's cloned family rooms (`attach_tools.py`), skipping rows scoped to a bill or bill part. On the BI56 package it produced the same 632 pool attaches (213, 216, 203) and identical cells as the team's 683-row Attach List, in under two minutes instead of fifteen. `wbx.WB.set_cells` edits many cells of one sheet in one pass. |
 | Package | Sends only the visitors' attach rows; no Opponents rows (the Room Cast sets the casts). Guide rule 31 and the "Attach List" section are rewritten and template v1.2 matches. |
 | Check tier | Quick: the derivation was compared with the manual import on a scratch copy (no workbook cell outside the 25 canon-name fixes differed), and `test_attach_tools.py` passes. Not run: click tests, the full gate. |
+
+## Guidance documents refreshed: content, voice, floor debate (2026-12-14, Cameron; branch `claude/clever-goodall-aagrc8`)
+
+| Part | Change |
+|---|---|
+| `CONTENT_GUIDE.md` | Status line; three new summary rules (13 to 15: bill rooms written for the bill, canon names and spelling checked, whips in transitions only); pointers from 4.2 and 4.4 to the package checklist; import tests in 10.2; six new pitfalls in 10.3 |
+| `VOICE_AND_TONE_GUIDE.md` | Government names cite `CANON_RULINGS.md` section 6 (the old file name did not exist); checklist rows for canon names, spelling and whips; change-log row |
+| `FLOOR_DEBATE_VOICE.md` | Change-log row for the whips ruling and the checks |
+| Check tier | No checks (documents only), except the export check. |

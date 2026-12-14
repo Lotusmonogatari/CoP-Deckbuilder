@@ -1,6 +1,6 @@
 # Content generation guide: levels, stages, events and what they depend on
 
-**Status: written 2026-10-29; brought up to date 2026-11-30** (122 levels, 290 stages, 134 opponents, 194 visitors with 581 questions, 52 bills, 127 events, 25 Decision! scenes, 127 Area Characters, 648 venue lines, 92 venue milestones, 107 Party Weekly Targets, the Rumor! and Scandal! pool, 32 organizations; `design/NEW_CHAT_STARTUP.md` keeps the current counts). It replaces the 2026-10-12/13 expansion guide, the content prompts and the visitor-dilemma note (see section 11). Everything an assistant writes is **a draft for Cameron** and never a canon decision.
+**Status: written 2026-10-29; brought up to date 2026-11-30; package rules (BI53 to BI56) added 2026-12-14** (122 levels, 290 stages, 134 opponents, 194 visitors with 581 questions, 52 bills, 127 events, 25 Decision! scenes, 127 Area Characters, 648 venue lines, 92 venue milestones, 107 Party Weekly Targets, the Rumor! and Scandal! pool, 32 organizations; `design/NEW_CHAT_STARTUP.md` keeps the current counts). It replaces the 2026-10-12/13 expansion guide, the content prompts and the visitor-dilemma note (see section 11). Everything an assistant writes is **a draft for Cameron** and never a canon decision.
 
 Read with: `design/EDITING_TEXT.md` (how to reword existing text, tab by tab), the workbook's **Tone Guide** tab and the header notes on each column, `tools/workbook/README.md` (the editing tool) and `CLAUDE.md` (the brief).
 
@@ -22,6 +22,9 @@ Read with: `design/EDITING_TEXT.md` (how to reword existing text, tab by tab), t
 | 10 | **Mark what you write.** Put "Claude's draft YYYY-MM-DD" in the row's Note or Notes cell, and keep a script of the batch under `tools/workbook/archive/` that can be read later. | Cameron needs to find his rewrites, and a batch must be reproducible. |
 | 11 | **Words and numbers are read from the workbook, in tests too.** A test compares with `Text.say(...)` or the loaded rows, never a typed name, sentence or count; `tools/audit_test_content.py` lists tests that type content. | Cameron changes wording freely. |
 | 12 | **Verify before handing over.** `python3 tools/export_data.py` must say "No errors", then `tools/verify.sh` must say "All checks passed". New rooms get a bot trial. | Section 10. |
+| 13 | **A bill's rooms are built for the bill.** Only rules come from the family room (cost, turns, hand, Background ID); cast, questions, cues and transitions are written for the bill. Full list: "Checklist for a content package" (rules 1 to 32). | BI53 to BI56 showed copied rooms read as one bill pasted over another. |
+| 14 | **Names and spelling are checked, not remembered.** Government bodies use `CANON_RULINGS.md` section 6 ("Ministry of X", "Committee on X"; no "Health Ministry", "Education Board"). American spelling ("program", not "programme"). | `tests/test_canon_names.gd` fails the build on a made-up body. |
+| 15 | **Whips speak transitions only.** OP132 to OP134 never sit in a Floor Debate or any combat cast; floor debates seat members of parliament. | Cameron's ruling, 2026-12-14. |
 
 **Canon Cameron has settled** (writing review, 2026-11-09): **Sapporo is Yezo's capital** (lines that say so are correct). At the start of the parliamentary session **the opposition includes Country Initiative and Keizaijiyuutou**, so "the opposition" and "the majority" may appear in player lines. In a sentence every organization takes "the" (the Chamber of Commerce, the National Media) except **Local Kōenkai, Our Traditional Society and Students United**, and an organization takes the singular ("Students United is", "the Neighborhood Associations wants").
 
@@ -124,6 +127,8 @@ A stage is one room. **Mode**: `Combat` (card battle), `Non-combat` (Office Hour
 
 **Every bill level plays bill-specific stages, never a generic room.** Each is a **copy of its generic family room about the bill**, named "{Room} on {Topic}" ("Town Hall on Ainu Heritage and Language"), "Committee on Finance: {Topic}" or "Office Hours: {Topic}", with the family row's numbers, its own **Affinity column**, and every table that names the family room also naming the copy (Opponents, Stage Questions, Player/Opponent Cues, Visitors, Modifiers, transition rows). A new bill level repeats this for each room it chains. The seating rule follows the room kind before a colon, so "Committee on Finance: Topic" still seats only Finance members. `tests/test_bill_stages.gd` enforces: no generic room in a bill level, every combat stage seats people, every copy has questions of its own, a copy of a pooled room (town hall, policy study) has its pool cell set, and every stage resolves to a background.
 
+**Bill levels: read the package checklist first (2026-12-14).** The copy rule above gives a new room its *rules*. Its *content* is written for the bill: set the cast with a Room Cast (people chosen by topic first, then party, members of parliament only), copy the family room's Background ID, write static Affinity values (never formulas), and give the room its own questions, cues and transition lines. See "Checklist for a content package" near the end of this guide.
+
 ### 4.3 Pictures: Background ID
 
 A room's picture is `assets/backgrounds/{STAGE_ID}.png` if drawn; otherwise it **borrows** the picture named in **Background ID** (every stage from ST24 on has one: its family room, a hearing taking its committee's room). The cell may list **several pictures separated by semicolons**; one is chosen when the room's picture is set and kept while it is on screen. A picture whose name carries a **term** (`..._WINTER`, `..._SNOW`) is only eligible when the room's name contains that term or a related word (terms and related words are listed in `data/art.json` `image_terms`; Cameron edits them). Order of preference: a term picture the room invokes, else a picture with no term, else any. Names beginning `OUT_` are generic outside scenes (`data/art.json` `outdoor_scenes`; `python3 tools/outdoor_backgrounds.py` lists them and writes prompts); an undrawn `OUT_` picture shows the Town Hall (ST05) until drawn. A thematic outdoor room (a festival, school visit, harbor town hall) should list the matching `OUT_` pictures. Pictures need not be portrait; events and stages crop them to fit.
@@ -131,6 +136,8 @@ A room's picture is `assets/backgrounds/{STAGE_ID}.png` if drawn; otherwise it *
 ### 4.4 Recipe: a new room
 
 **Copying a row with `wbx` (read this first).** Use `w.copy_row("Stages", "ST05", {"A": "ST272", "Stage (EN)": "...", "Background ID": "ST05"})`: it keeps numbers as numbers (a plain `rows()` then `append_row` round trip stores them as text), turns formula cells into plain values, accepts column letters or row-1 header text in the overrides, and refuses a copy that keeps the original key. Then `w.save()` and re-run the export. It copies one row only: the Affinity column, people, questions and cues are separate steps.
+
+**For a bill's rooms use the package checklist, not this recipe alone:** it adds the Room Cast, the Background ID copy and the static-value rules.
 
 1. Choose the family and read its live row. Add a Stages row (copy it), next `STxx`, named for the topic.
 2. **Affinity tab**: add the `STxx` column (export error for Combat otherwise): two suits at 1.5 and 1.3, two at 0.5 and 0.7, two at 1.0, chosen from what the room rewards. Do **not** paste formulas into the new Stages row: its Segment check (W) and Favored suit (X) cells are formulas on older rows, but the Favored suit formula only reads Affinity columns B to V and already shows "—" for every stage from ST24 on. Write the audience shares so they add to 1 (the export errors otherwise), put `1` in Segment check and `—` in Favored suit as plain values. Shared formulas copied by hand are what made Excel ask to repair the file.
@@ -300,7 +307,7 @@ A visitor question has **no right answer**: each of the four choices carries its
 ### 10.2 Hand-over checklist
 
 1. `python3 tools/export_data.py` ends **No errors**; read the warnings (unmapped theme, seats not adding up, picture with no file). `--accept-wording` only when Text rows were reworded on purpose.
-2. `python3 tools/workbook/check_formulas.py` and `tools/verify.sh` (about 2 minutes; `--quick` for a fast check) say all clear.
+2. After a bill import also run `test_canon_names`, `test_bill_stages`, `test_bill_content`, `test_bill_visitors`, `test_visitor_question_bills` and `test_spoken_no_game_terms` (the list in "Checks every bill import must pass"). `python3 tools/workbook/check_formulas.py` and `tools/verify.sh` (about 2 minutes; `--quick` for a fast check) say all clear.
 3. `python3 tools/content_depth.py` (the **three-times rule**: every room holds at least three times the content a run meets: questions 3 x turn limit, people 3 x opponent count, each cue cell 3 x its moments, transitions at least 3 exchanges). One general question or cue row can serve many rooms by listing them in its Stage ID cell.
 4. A new or changed room: `PLAYTEST_PROTAGONIST=PC02 PLAYTEST_STAGE_TRIAL="STxx:40" .tools/godot --headless --path . tools/playtest_optimal.tscn` and report the win rate (a fair room is won roughly half to most of the time; questions make a room easier).
 5. Anything touching organizations, bills or votes: `xvfb-run .tools/godot --path . tools/rubric_playtest.tscn` still scores full marks.
@@ -326,6 +333,12 @@ A visitor question has **no right answer**: each of the four choices carries its
 | A stage's Background ID with a typo | The export now **errors** unless every entry is a stage, an outside scene (`OUT_`) or a file in `assets/backgrounds` |
 | A new outing or festival | `tests/test_district_activities.gd` is data-driven: any single-stage, Weekend OK, non-crisis Non-combat level is checked for a pool at least as big as its seats, two questions for each visitor written for that room alone, distinct visitors with questions, and a weekend-sized duration |
 | `content_depth.py` on a brand-new room | It has no measured plays for it and assumes a default; run `tools/measure_plays.sh` for a real figure |
+| A made-up government body in a cue ("Environment Ministry", "Finance Committee", "Health Ministry") | Canon forms only (`CANON_RULINGS.md` section 6); `test_canon_names` catches it, and it was missed once by running only the quick tier |
+| A cloned stage with no Background ID | `test_bill_stages` fails ("has no background to show"); copy the family room's Background ID |
+| Affinity pasted as a formula | Static numbers only |
+| A whip seated in a floor debate | Transition speaker only; Room Cast decides who sits |
+| A test that pins a count of content (events, levels, tasks) | Compare with the loaded data or use a greater-than-or-equal check |
+| Sending hundreds of mirrored attach rows | The importer derives the Opponent Cues, Player Cues and Stage Questions attaches; send only Visitors attach rows |
 
 ---
 

@@ -44,7 +44,7 @@ This version adds five rules learned while writing the 47 remaining regular bill
 | Exclamation marks          | Emotional suit only.                                                                                                                                                                                                                                                                                                                                                                                                                                          |
 | Dark humor                 | Only on safety, disaster, security and health bills. Never in the generic set.                                                                                                                                                                                                                                                                                                                                                                                |
 | Card titles (1.1)          | Card names are not bound by these rules (“Back-Room Bargain” stays).                                                                                                                                                                                                                                                                                                                                                                                          |
-| Government names (1.1)     | Use only canon bodies from government-structure.md: Ministry of Finance, Foreign Affairs (trade), War, Agriculture (Fisheries Agency), the Environment, Government Administration (labor, transport, welfare, police; Department of Health; Education Bureau), Construction and Development, Ethics and Prosecution. Committees are “Committee on …”. Possessive: “Ministry of Foreign Affairs’”. Never an invented ministry (trade, health, labor, justice). |
+| Government names (1.1)     | Use only canon bodies from `CANON_RULINGS.md` section 6 (`tests/test_canon_names.gd` fails the build on a made-up body): Ministry of Finance, Foreign Affairs (trade), War, Agriculture (Fisheries Agency), the Environment, Government Administration (labor, transport, welfare, police; Department of Health; Education Bureau), Construction and Development, Ethics and Prosecution. Committees are “Committee on …”. Possessive: “Ministry of Foreign Affairs’”. Never an invented ministry (trade, health, labor, justice). |
 
 # 3. Suits
 
@@ -170,6 +170,9 @@ Status: paused at Cameron’s direction. Full spec in generic-floor-debate-spec.
 | IDs               | Continuous with no gaps (OC, PL, TC, TD)         |
 | Keying            | Every floor row carries its Stage ID and Bill ID |
 | Party names       | No FP, KJT or CI                                 |
+| Government names  | Canon forms only (`CANON_RULINGS.md` section 6); `test_canon_names` passes |
+| Spelling          | American (program, defense, favor)               |
+| Whips             | Transition rows only, never a floor-debate cast  |
 
 # 9. Notes for the code side
 
@@ -191,3 +194,4 @@ Status: paused at Cameron’s direction. Full spec in generic-floor-debate-spec.
 | 2026-12-08 | Generic spec    | Token and organization grammar rules                                                                                                                                                                           |
 | 2026-12-08 | This guide      | Ellipsis ban, 85% cross-bill limit, fresh skeletons, expanded banned list, interim Appeal and Data decisions, flavor-cue conflict list                                                                         |
 | 2026-12-08 | This guide 1.1  | Cameron’s clarifications: gendered words only for specific characters; points and room by context; anyone allowed; card titles exempt. Added canon government names and the Transition Dialogue speaker table. |
+| 2026-12-14 | BI53 to BI56 assessment | Government names now cite `CANON_RULINGS.md` section 6 (the old `government-structure.md` does not exist). Check canon bodies and American spelling before delivery. Whips speak transitions only. |

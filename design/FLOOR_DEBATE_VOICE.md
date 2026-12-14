@@ -85,3 +85,4 @@ Transition lines about 18 words, no digits; staff replies two to six words, neve
 | 2026-12-08 | Batches S and T: chamber words, specificity                                                                                                        |
 | 2026-12-08 | v1.0 guide: ellipsis ban, 85% limit, fresh frames, expanded banned list                                                                            |
 | 2026-12-08 | v1.1: Cameron’s clarifications (gendered, points, room, anyone, card titles), canon government names, Transition Dialogue speakers, Undecided live |
+| 2026-12-14 | Whips are transition speakers only, never floor-debate opponents (Cameron's ruling); canon body names and American spelling are checked by `test_canon_names` and the content guide's package checklist |
