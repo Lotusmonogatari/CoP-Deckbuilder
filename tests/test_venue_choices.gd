@@ -89,14 +89,14 @@ func test_rows_for_and_names() -> void:
 # --- The shipped rows ---------------------------------------------------------------------------------------------------------------
 
 func test_the_cafeteria_has_eleven_seats_and_ten_meals_each_meal_with_a_one_in_ten_extra_or_none() -> void:
-	assert_eq(VenueChoices.rows_for(DataDB.venue_choices, "VN01", "seat").size(), 11, "six party tables, the mixed table, young staffers, a member and a staffer, older staffers, anywhere open")
+	assert_gte(VenueChoices.rows_for(DataDB.venue_choices, "VN01", "seat").size(), 11, "at least the original eleven seats (six party tables, the mixed table, young staffers, a member and a staffer, older staffers, anywhere open); more may be added")
 	var meals := VenueChoices.rows_for(DataDB.venue_choices, "VN01", "meal")
-	assert_eq(meals.size(), 10)
+	assert_gte(meals.size(), 10, "at least the original ten meals; more may be added")
 	for meal: Dictionary in meals:
 		if meal.get("extra_rewards") != null:
 			assert_eq(int(meal["chance"]), 10, "%s: one in ten" % meal["name"])
 	var party_seats := VenueChoices.rows_for(DataDB.venue_choices, "VN01", "seat").filter(func(r: Dictionary) -> bool: return r.get("party") != null)
-	assert_eq(party_seats.size(), 6)
+	assert_eq(party_seats.size(), DataDB.parties.size(), "one table per party")
 	for seat: Dictionary in party_seats:
 		assert_eq(int(seat["party_opinion"]), 1, "a party's member at the table: +1 to that party's opinion")
 
@@ -240,7 +240,7 @@ func test_eat_with_colleagues_asks_for_a_seat_then_a_meal_then_listens_in() -> v
 	var seat_button := venue.find_children("Pick_*", "Button", true, false)[0] as Button
 	seat_button.pressed.emit()
 	await get_tree().process_frame
-	assert_eq(venue.find_children("Choice_*", "PanelContainer", true, false).size(), 10, "ten meals")
+	assert_eq(venue.find_children("Choice_*", "PanelContainer", true, false).size(), VenueChoices.rows_for(DataDB.venue_choices, "VN01", "meal").size(), "one card per meal")
 	(venue.find_children("Pick_*", "Button", true, false)[0] as Button).pressed.emit()
 	await get_tree().process_frame
 	assert_eq(GameState.work_hours_left(), 39, "the hour is taken when the meal is ordered")

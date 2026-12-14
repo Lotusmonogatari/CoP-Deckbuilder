@@ -39,11 +39,11 @@ func _eval(pool: Array, plan: Dictionary, members: Array, full_days: Dictionary 
 # --- the data ---------------------------------------------------------------
 
 func test_sixty_four_tasks_in_eight_icon_families_of_eight() -> void:
-	assert_eq(DataDB.staff_tasks.size(), 64)
+	assert_gte(DataDB.staff_tasks.size(), 64, "at least the original 64; more tasks may be added, so the count is not pinned")
 	var icons := {}
 	for task: Dictionary in DataDB.staff_tasks:
 		icons[task["icon"]] = true
-	assert_eq(icons.size(), 8)
+	assert_gte(icons.size(), 8, "at least the eight icon families")
 
 
 func test_every_task_has_one_strong_fair_and_poor_role() -> void:
@@ -328,7 +328,7 @@ func test_the_real_data_names_ministers_and_committees() -> void:
 	var targets := GameState._staff_task_targets()
 	assert_gt((targets["official"] as Array).size(), 5, "ministers, the prime minister, the speaker")
 	assert_gt((targets["committee"] as Array).size(), 5)
-	assert_eq((targets["organization"] as Array).size(), 32)
+	assert_eq((targets["organization"] as Array).size(), DataDB.boosters.size(), "every organization is a target")
 
 
 # --- a day in a real run -----------------------------------------------------

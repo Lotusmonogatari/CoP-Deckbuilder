@@ -3485,3 +3485,13 @@ Checked at the **quick tier**: `python3 tools/export_data.py` says "No errors" a
 | Tools and guide | `import_bill_package.py` reads a Room Cast tab, `--skip-keys` and `--affinity-from`; `cast_tools.py`; the CONTENT_GUIDE checklist is rewritten (generic family rooms only, Room Cast table, MPs only in floor debates, "Either" counts as local, Decline text rows). |
 | Fixes | EV136's Speaker Title "Mayor" matched no opponent, so it is blank. Two Decline Text rows added. `test_offices_content` tally 66 to 68 District events. |
 | Not checked | Click tests, bot trial, voice audit, full gate. Quick tier only. |
+
+## 2026-12-14: Tests no longer pin content counts (Cameron; branch `claude/clever-goodall-aagrc8`)
+
+| Test | Was | Now |
+|---|---|---|
+| `test_staff_tasks` | exactly 64 tasks, 8 icon families, 32 organizations | at least 64 and 8; organizations equal the loaded count |
+| `test_venue_choices` | exactly 11 seats, 10 meals, 6 party tables | at least 11 and 10; party tables equal the party count; meal cards equal the meal count |
+| `test_protagonist_levels`, `test_offices_content` | exact level and event counts | at least / relationship checks (earlier today) |
+
+Left as they were: `test_level_briefing` (a golden record of the 114 levels of 2026-11-19, a snapshot by design), synthetic-data tests, and structural facts (four seasons, six parties). Quick tier: the two files above pass.
