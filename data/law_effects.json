@@ -3313,5 +3313,73 @@
     "party_support": null,
     "xp": null,
     "note": "Draft 2026-12-14: supporters disappointed, opponents relieved."
+  },
+  {
+    "law_id": "LW106",
+    "bill_id": "BI54",
+    "outcome": "Passed",
+    "timing": "Once",
+    "effects": [
+      {
+        "target": "BO08",
+        "delta": 3
+      },
+      {
+        "target": "BO26",
+        "delta": 2
+      },
+      {
+        "target": "BO16",
+        "delta": 2
+      },
+      {
+        "target": "BO23",
+        "delta": -2
+      },
+      {
+        "target": "BO09",
+        "delta": -2
+      }
+    ],
+    "constituency_support": null,
+    "reputation": null,
+    "funds": null,
+    "party_support": null,
+    "xp": null,
+    "note": "Draft 2026-12-14: Media, consumers and innovators gain; taxpayers and unions carry the cost."
+  },
+  {
+    "law_id": "LW107",
+    "bill_id": "BI54",
+    "outcome": "Failed",
+    "timing": "Once",
+    "effects": [
+      {
+        "target": "BO08",
+        "delta": -1
+      },
+      {
+        "target": "BO26",
+        "delta": -1
+      },
+      {
+        "target": "BO16",
+        "delta": -1
+      },
+      {
+        "target": "BO23",
+        "delta": 1
+      },
+      {
+        "target": "BO09",
+        "delta": 1
+      }
+    ],
+    "constituency_support": null,
+    "reputation": null,
+    "funds": null,
+    "party_support": null,
+    "xp": null,
+    "note": "Draft 2026-12-14: reformers disappointed, taxpayers and unions relieved."
   }
 ]

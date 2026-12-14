@@ -2428,5 +2428,20 @@
     "hint": "Opens once the act passes.",
     "note": null,
     "video": null
+  },
+  {
+    "doc_id": "LD163",
+    "category": "law",
+    "order": 54,
+    "title": "The Government Records Digitization Act",
+    "title_jp": null,
+    "kicker": "LAW",
+    "body": "The Government Records Digitization Act requires every national ministry to move personnel records, internal correspondence and decision records onto a secure digital system, led by the Government Administration Ministry.\n\nThe Butsutou proposed it. Supporters said it opens government decisions to oversight and ends failing paper archives. Opponents warned that it is costly, displaces older civil servants and exposes sensitive files to hackers and records requests.\n\nReporters, citizens who file requests and reform-minded members stand to gain the most. Taxpayers and older civil servants give up the most. The risks critics raise most often: a breach of sensitive files, officials who stop writing things down, and a rollout that outruns its budget.",
+    "party": null,
+    "unlock": "law",
+    "unlock_value": "BI54 passed",
+    "hint": "Opens once the act passes.",
+    "note": null,
+    "video": null
   }
 ]

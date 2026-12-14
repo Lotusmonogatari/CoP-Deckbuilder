@@ -146,3 +146,5 @@ Cameron's answers to the per-organization questions. Officers and wants come fro
 | 2026-12-07 | Rulings of 2026-12-06 and 2026-12-07 recorded from Cameron's "CoP Canon Rulings" document. Content Batch Q imported under them: 98 Library documents (50 laws, 22 records, 25 organizations, "Yezo at a Glance"), 47 venue lines, three Codex headings, and Cameron's BI19 and BI23 wording. |
 | 2026-12-09 | Song documents LD145 to LD161 imported from Cameron's Yezo Song Lyrics Compendium, with Yezo as エゾ in the Japanese lyrics and the ね3 concert video on LD152. |
 | 2026-12-14 | Ruling recorded: Chinese boats may be named outright and opponents may say "shadow fleet" (section 3), from the BI53 Hokkaidō Uni Promotion Act package. |
+| 2026-12-14 | Ruling recorded from the BI54 package question: the Yezo Heritage Party (the governing party, led by the Prime Minister) can still vote against bills on the floor; BI54 has it opposed. |
+

@@ -38688,5 +38688,535 @@
     "bill_id": null,
     "stance": null,
     "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3762",
+    "character_id": "SF01",
+    "stage_id": null,
+    "character_line_en": "The research folder on the Government Records Digitization Act backs your position. The cost table sits at the front.",
+    "player_reply_en": "Cost table first.",
+    "bill_id": "BI54",
+    "stance": "Support",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3763",
+    "character_id": "SF01",
+    "stage_id": null,
+    "character_line_en": "The research on the Government Records Digitization Act gives you firm ground to oppose. The breach memo sits at the front.",
+    "player_reply_en": "Then the breach memo.",
+    "bill_id": "BI54",
+    "stance": "Oppose",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3764",
+    "character_id": "SF08",
+    "stage_id": null,
+    "character_line_en": "You will have to explain why you back the records bill to the ministries. Keep it short.",
+    "player_reply_en": "Short, and kind to clerks.",
+    "bill_id": "BI54",
+    "stance": "Support",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3765",
+    "character_id": "SF08",
+    "stage_id": null,
+    "character_line_en": "You will have to explain why you oppose the records bill to the reporters. Keep it short.",
+    "player_reply_en": "Short, and fair to reporters.",
+    "bill_id": "BI54",
+    "stance": "Oppose",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3766",
+    "character_id": "SF15",
+    "stage_id": null,
+    "character_line_en": "Citizens back home are watching how you handle the Government Records Digitization Act.",
+    "player_reply_en": "Then I will mind every word.",
+    "bill_id": "BI54",
+    "stance": "Support",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3767",
+    "character_id": "SF15",
+    "stage_id": null,
+    "character_line_en": "Citizens back home are watching how you handle the Government Records Digitization Act. Some wanted a yes.",
+    "player_reply_en": "I owe them my reasons.",
+    "bill_id": "BI54",
+    "stance": "Oppose",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3768",
+    "character_id": "PLAYER",
+    "stage_id": null,
+    "character_line_en": "I chose to back the records bill. Now I have to answer for the clerks.",
+    "player_reply_en": null,
+    "bill_id": "BI54",
+    "stance": "Support",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3769",
+    "character_id": "PLAYER",
+    "stage_id": null,
+    "character_line_en": "I chose to oppose the records bill. Now I have to answer to the reporters.",
+    "player_reply_en": null,
+    "bill_id": "BI54",
+    "stance": "Oppose",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3770",
+    "character_id": "PLAYER",
+    "stage_id": null,
+    "character_line_en": "Since I back this bill, I must answer for a breach of sensitive ministry files.",
+    "player_reply_en": null,
+    "bill_id": "BI54",
+    "stance": "Support",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3771",
+    "character_id": "PLAYER",
+    "stage_id": null,
+    "character_line_en": "Reporters, citizens and reformers are counting on this. I should not take that lightly.",
+    "player_reply_en": null,
+    "bill_id": "BI54",
+    "stance": "Support",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3772",
+    "character_id": "PLAYER",
+    "stage_id": null,
+    "character_line_en": "Since I oppose this bill, I must answer to citizens who wanted to see how decisions are made.",
+    "player_reply_en": null,
+    "bill_id": "BI54",
+    "stance": "Oppose",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3773",
+    "character_id": "PLAYER",
+    "stage_id": null,
+    "character_line_en": "A member has to speak for the clerks who lose their positions. It may as well be me.",
+    "player_reply_en": null,
+    "bill_id": "BI54",
+    "stance": "Oppose",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3774",
+    "character_id": "OPPONENT",
+    "stage_id": null,
+    "character_line_en": "Reporters and citizens gain. Taxpayers and older civil servants may pay.",
+    "player_reply_en": "I will ask the clerks.",
+    "bill_id": "BI54",
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3775",
+    "character_id": "OPPONENT",
+    "stage_id": null,
+    "character_line_en": "A breach could expose years of internal talks. That is what the ministries fear.",
+    "player_reply_en": "Then security matters.",
+    "bill_id": "BI54",
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3776",
+    "character_id": "OPPONENT",
+    "stage_id": null,
+    "character_line_en": "A five-year phase-in with retraining and an outside audit is the cautious option.",
+    "player_reply_en": "That keeps both sides talking.",
+    "bill_id": "BI54",
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3777",
+    "character_id": "OPPONENT",
+    "stage_id": null,
+    "character_line_en": "You support it. Expect to hear that older clerks lose their positions while servers get contracts.",
+    "player_reply_en": "The public deserves records.",
+    "bill_id": "BI54",
+    "stance": "Support",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3778",
+    "character_id": "OPPONENT",
+    "stage_id": null,
+    "character_line_en": "You oppose it. Expect to hear that you stood against open government.",
+    "player_reply_en": "I stood for the clerks.",
+    "bill_id": "BI54",
+    "stance": "Oppose",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3779",
+    "character_id": "SF01",
+    "stage_id": "ST359",
+    "character_line_en": "They will call it a bill for servers. Answer with the reporter who waited a year for one letter.",
+    "player_reply_en": "The reporter's letter.",
+    "bill_id": "BI54",
+    "stance": "Support",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3780",
+    "character_id": "SF01",
+    "stage_id": "ST359",
+    "character_line_en": "Section two puts every personnel file online. Ask what keeps one stolen file from reaching the street.",
+    "player_reply_en": "The stolen file question.",
+    "bill_id": "BI54",
+    "stance": "Oppose",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3781",
+    "character_id": "SF08",
+    "stage_id": "ST359",
+    "character_line_en": "Records clerks from Asahikawa are in the gallery. Give them one sentence about retraining.",
+    "player_reply_en": "Retraining comes with it.",
+    "bill_id": "BI54",
+    "stance": "Support",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3782",
+    "character_id": "SF08",
+    "stage_id": "ST359",
+    "character_line_en": "A no will be called a vote against openness. Offer the audit and the five-year phase-in.",
+    "player_reply_en": "Audit and phase-in.",
+    "bill_id": "BI54",
+    "stance": "Oppose",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3783",
+    "character_id": "PLAYER",
+    "stage_id": "ST359",
+    "character_line_en": "The records bill is next. A citizen should not wait a year for a letter.",
+    "player_reply_en": null,
+    "bill_id": "BI54",
+    "stance": "Support",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3784",
+    "character_id": "PLAYER",
+    "stage_id": "ST359",
+    "character_line_en": "The records bill is next. A clerk's career should not pay for a server.",
+    "player_reply_en": null,
+    "bill_id": "BI54",
+    "stance": "Oppose",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3785",
+    "character_id": "OP134",
+    "stage_id": "ST359",
+    "character_line_en": "The records bill will come down to the reform-minded members. Leadership is counting on yours.",
+    "player_reply_en": "Count on it, because citizens in my district ask for files every month.",
+    "bill_id": "BI54",
+    "stance": "Support",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3786",
+    "character_id": "OP134",
+    "stage_id": "ST359",
+    "character_line_en": "The clerks in Asahikawa say you gave them your word on the records bill. Is that so?",
+    "player_reply_en": "It is so, and they had it before leadership asked.",
+    "bill_id": "BI54",
+    "stance": "Oppose",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3787",
+    "character_id": "OP133",
+    "stage_id": "ST359",
+    "character_line_en": "The National Media wants your name beside the records bill. What will they read?",
+    "player_reply_en": "Aye, and I will brief them myself.",
+    "bill_id": "BI54",
+    "stance": "Support",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3788",
+    "character_id": "OP133",
+    "stage_id": "ST359",
+    "character_line_en": "A Nay on the records bill will be called a vote against transparency. Can you carry that?",
+    "player_reply_en": "I can, and I will offer an audit and a phase-in instead.",
+    "bill_id": "BI54",
+    "stance": "Oppose",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3789",
+    "character_id": "OP132",
+    "stage_id": "ST359",
+    "character_line_en": "Leadership wants a member from a town office to answer the staffing argument. Will you?",
+    "player_reply_en": "I will, and my own clerks will be the answer.",
+    "bill_id": "BI54",
+    "stance": "Support",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3790",
+    "character_id": "OP132",
+    "stage_id": "ST359",
+    "character_line_en": "You were seen at the Labor Federation meeting twice this month. Should leadership worry about the records bill?",
+    "player_reply_en": "Leadership should, because the unions asked me to keep their members employed.",
+    "bill_id": "BI54",
+    "stance": "Oppose",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3791",
+    "character_id": "SF01",
+    "stage_id": "ST351",
+    "character_line_en": "Citizens, clerks and a few reporters are booked back to back. Expect talk of files and who sees them.",
+    "player_reply_en": "I will keep each visit short.",
+    "bill_id": null,
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3792",
+    "character_id": "SF01",
+    "stage_id": "ST352",
+    "character_line_en": "Finance will want a cost on paper before it hears about transparency.",
+    "player_reply_en": "Then the cost comes first.",
+    "bill_id": null,
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3793",
+    "character_id": "SF02",
+    "stage_id": "ST352",
+    "character_line_en": "The Budget Bureau sends an analyst. Keep every ministry figure within reach.",
+    "player_reply_en": "I will have them ready.",
+    "bill_id": null,
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3794",
+    "character_id": "OP07",
+    "stage_id": "ST352",
+    "character_line_en": "This committee reads a spending measure line by line. Answer the line asked.",
+    "player_reply_en": "Ask, and I will answer.",
+    "bill_id": null,
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3795",
+    "character_id": "OP47",
+    "stage_id": "ST352",
+    "character_line_en": "A system of this size sets a precedent for every ministry. How do you defend that?",
+    "player_reply_en": "By phasing it in and auditing it.",
+    "bill_id": null,
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3796",
+    "character_id": "SF01",
+    "stage_id": "ST353",
+    "character_line_en": "Government Administration cares about staff and procedure, not headlines. Speak to the ministry floor.",
+    "player_reply_en": "The ministry floor it is.",
+    "bill_id": null,
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3797",
+    "character_id": "OP78",
+    "stage_id": "ST353",
+    "character_line_en": "The ministry will want to know who secures the files once they leave the shelf.",
+    "player_reply_en": "A sealed server and an outside audit.",
+    "bill_id": null,
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3798",
+    "character_id": "OP80",
+    "stage_id": "ST353",
+    "character_line_en": "Older clerks in my district say their work is being thrown away without a word.",
+    "player_reply_en": "Then retraining must be real.",
+    "bill_id": null,
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3799",
+    "character_id": "SF01",
+    "stage_id": "ST354",
+    "character_line_en": "The room is full of reporters who have waited months for records. They will press you hard.",
+    "player_reply_en": "Let them ask.",
+    "bill_id": null,
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3800",
+    "character_id": "OP110",
+    "stage_id": "ST354",
+    "character_line_en": "I have filed requests for years and received paper in boxes. What is your answer?",
+    "player_reply_en": "Open records, with safeguards.",
+    "bill_id": null,
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3801",
+    "character_id": "OP112",
+    "stage_id": "ST354",
+    "character_line_en": "Readers ask whether a breach is the price of openness. Is it?",
+    "player_reply_en": "Not if the files are guarded.",
+    "bill_id": null,
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3802",
+    "character_id": "SF02",
+    "stage_id": "ST355",
+    "character_line_en": "Researchers prepared a backlog table for requests to every national ministry.",
+    "player_reply_en": "Let me read it first.",
+    "bill_id": null,
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3803",
+    "character_id": "OP42",
+    "stage_id": "ST355",
+    "character_line_en": "Show me the numbers behind the promise of faster answers.",
+    "player_reply_en": "Gladly, ministry by ministry.",
+    "bill_id": null,
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3804",
+    "character_id": "OP12",
+    "stage_id": "ST355",
+    "character_line_en": "I have studied the staffing note closely. Retraining is where the plan is thin.",
+    "player_reply_en": "Then we strengthen it.",
+    "bill_id": null,
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3805",
+    "character_id": "SF01",
+    "stage_id": "ST356",
+    "character_line_en": "Reporters are waiting by the doors. One question will be about breaches.",
+    "player_reply_en": "I will answer plainly.",
+    "bill_id": null,
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3806",
+    "character_id": "OP111",
+    "stage_id": "ST356",
+    "character_line_en": "Hackers and leaks will come up. Where does the bill stand on them?",
+    "player_reply_en": "Sealed servers and an audit.",
+    "bill_id": null,
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3807",
+    "character_id": "OP114",
+    "stage_id": "ST356",
+    "character_line_en": "The clerks say they pay while the servers get contracts. What is your answer?",
+    "player_reply_en": "The phase-in answers them.",
+    "bill_id": null,
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3808",
+    "character_id": "OP115",
+    "stage_id": "ST356",
+    "character_line_en": "Viewers ask why a letter should take a year when the file exists.",
+    "player_reply_en": "Because paper cannot be searched.",
+    "bill_id": null,
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3809",
+    "character_id": "SF01",
+    "stage_id": "ST357",
+    "character_line_en": "A records vendor requested time. Treat the offer as a negotiation.",
+    "player_reply_en": "I will listen first.",
+    "bill_id": null,
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3810",
+    "character_id": "OP118",
+    "stage_id": "ST357",
+    "character_line_en": "My members build systems like this. We like a rollout with clear milestones.",
+    "player_reply_en": "Then you will like the phase-in.",
+    "bill_id": null,
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3811",
+    "character_id": "OP121",
+    "stage_id": "ST357",
+    "character_line_en": "The vendors would sooner see no audit at all. That is only fair.",
+    "player_reply_en": "Fair is an audit every year.",
+    "bill_id": null,
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3812",
+    "character_id": "SF01",
+    "stage_id": "ST358",
+    "character_line_en": "Your own party will push back where the bill is soft. Expect a hard hour.",
+    "player_reply_en": "Let the questions come.",
+    "bill_id": null,
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3813",
+    "character_id": "OP83",
+    "stage_id": "ST358",
+    "character_line_en": "I told the members this bill must show its cost. Show them where.",
+    "player_reply_en": "I will show them the table.",
+    "bill_id": null,
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3814",
+    "character_id": "OP67",
+    "stage_id": "ST358",
+    "character_line_en": "Several members are uneasy about the clerks. Settle that before the floor sits.",
+    "player_reply_en": "I will bring a retraining clause.",
+    "bill_id": null,
+    "stance": null,
+    "component_ids": null
   }
 ]

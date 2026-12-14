@@ -2248,5 +2248,20 @@
     "level_id": "LV125",
     "role": "District Representative",
     "cue_text": "Remember which harbors and towns the uni tax touches back home."
+  },
+  {
+    "level_id": "LV126",
+    "role": "Policy Research Assistant",
+    "cue_text": "Know the five-year phase-in and the audit before you go in."
+  },
+  {
+    "level_id": "LV126",
+    "role": "Media Spokesperson",
+    "cue_text": "Whatever you say about government records will be quoted."
+  },
+  {
+    "level_id": "LV126",
+    "role": "District Representative",
+    "cue_text": "Remember which town offices and clerks the records bill touches back home."
   }
 ]

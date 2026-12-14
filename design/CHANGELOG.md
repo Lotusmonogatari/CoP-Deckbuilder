@@ -3459,3 +3459,17 @@ Checked at **no checks** for the merge, as Cameron asked: `python3 tools/export_
 **Then, the same day (Cameron: "Yes"):** when a room has too few visitors of the player's office, the game now fills it with other-office visitors **at random** instead of lowest ID first (`BattleSetup.prefer_here`, all levels). LV125 therefore seats the four formerly dormant visitors too (VI01, VI19, VI47, VI191): ten eligible, three Capitol and seven District, six drawn into the pool and five seated each time. Quick tier: `test_offices_content`, `test_visitor_question_bills`, `test_bill_visitors` and `test_bill_stages` pass (24 tests); no click tests were run.
 
 **Guide:** `design/CONTENT_GUIDE.md` gains a checklist for content packages (the last section), written from what the BI53 import needed fixed. Documentation only.
+
+## 2026-12-14: BI54 Government Records Digitization Act imported (Cameron's package; branch `claude/clever-goodall-aagrc8`)
+
+Checked at the **quick tier**: `python3 tools/export_data.py` says "No errors" and five test files pass (`test_bill_stages`, `test_bill_content`, `test_bill_visitors`, `test_visitor_question_bills`, `test_offices_content`: 36 tests). No click tests, bot trial or voice audit.
+
+| What | Change |
+|---|---|
+| New content | Bill BI54 with six party positions (38 Yes, 45 No, 18 Abstain: deliberately short of 51), Law Effects LW106 and LW107, Library document LD163, two Vote Influence Cues, stages ST351 to ST359, level LV126, intro cues and thoughts, 95 opponent cue rows, 72 player cue rows, 53 transition rows with cast and backgrounds, seven bill questions and ten visitor questions (all with Bill ID BI54). Affinity columns for ST351 to ST359 copy their cloned rooms. Importer: `tools/workbook/import_bill_package.py`. |
+| Visitors (Cameron) | Dropped VI20 and VI04 (the "Either" visitors), so eight are attached: VI49, VI180, VI185 and VI189 from the Capitol and VI58, VI83 and VI149 from the District, plus VI69 (Either). Five are local to a Capitol room, so the game adds a random District visitor to fill it. VQ for VI04 and VI20 stay in the workbook, scoped to BI54, and never show. |
+| Package error fixed | The Attach List appended **ST342** (BI53's room) to the visitors instead of ST351; corrected so they join this level's room only. |
+| Study session pool (Cameron) | ST355 had only two eligible people; it now lists the same 12 as the room it clones (ST187). BI53's study session (ST346) has the same two-person pool and was not changed. |
+| Japanese name (Cameron) | ST351 is 政府記録電子化法案, romaji Seifu Kiroku Denshika Hōan (the other Office Hours rooms end in 陳情). |
+| Canon | The Yezo Heritage Party can still vote against bills on the floor (`CANON_RULINGS.md` log). |
+| Guide | `CONTENT_GUIDE.md` gains an Attach List format: Clone Rules, Pool Exceptions and Visitors tables instead of one row per edit. |

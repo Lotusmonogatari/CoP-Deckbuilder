@@ -508,5 +508,15 @@
     "bill_id": "BI53",
     "outcome_direction": "Flipped to Pass",
     "cue_text": "Your influence carried the Hokkaidō Uni Promotion Act. Colleagues noted who tipped the count."
+  },
+  {
+    "bill_id": "BI54",
+    "outcome_direction": "Flipped to Fail",
+    "cue_text": "Enough members would not trust a costly overhaul that put every clerk's file online."
+  },
+  {
+    "bill_id": "BI54",
+    "outcome_direction": "Flipped to Pass",
+    "cue_text": "Your influence carried the Government Records Digitization Act. Colleagues noted who tipped the count."
   }
 ]

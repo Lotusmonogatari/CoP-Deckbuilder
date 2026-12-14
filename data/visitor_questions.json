@@ -101943,5 +101943,715 @@
     "bill_ids": [
       "BI53"
     ]
+  },
+  {
+    "question_id": "VQ1269",
+    "visitor_ids": [
+      "VI185"
+    ],
+    "question_text": "Our firm scans ministry archives. A government that digitizes everything at once will overwhelm us. What do you say?",
+    "choice_a": "A five-year phase-in would give everyone room.",
+    "choice_b": "Do it fast and sort the problems later.",
+    "choice_c": "That is your business, not the Assembly's.",
+    "choice_d": "The ministries can scan themselves.",
+    "correct_choice": "A",
+    "response_right": "Staged work is the only way scanning ever succeeds.",
+    "response_wrong": "Fast and sloppy is how files get lost.",
+    "reaction_right": "Nods, then jots a note.",
+    "reaction_wrong": "Rubs his temples.",
+    "effects_a": [
+      {
+        "target": "BO16",
+        "delta": 3
+      },
+      {
+        "target": "BO26",
+        "delta": 1
+      }
+    ],
+    "effects_b": [
+      {
+        "target": "BO16",
+        "delta": -3
+      }
+    ],
+    "effects_c": [
+      {
+        "target": "BO16",
+        "delta": -2
+      }
+    ],
+    "effects_d": [
+      {
+        "target": "BO16",
+        "delta": -2
+      }
+    ],
+    "commitment_a": [
+      {
+        "kind": "promise_hours",
+        "amount": 1,
+        "within": 48,
+        "for": "BO16"
+      }
+    ],
+    "commitment_b": null,
+    "commitment_c": null,
+    "commitment_d": null,
+    "response_a": "That is a plan a vendor can staff.",
+    "response_b": "Rush it, and files go missing.",
+    "response_c": "Our business is the Assembly's budget.",
+    "response_d": "Ministries do not scan; they lose.",
+    "reaction_a": "Smiles.",
+    "reaction_b": "Frowns.",
+    "reaction_c": "Scoffs.",
+    "reaction_d": "Shakes his head.",
+    "promise_kept_text_a": "You back a five-year phase-in and send the firm the amendment text.",
+    "promise_kept_text_b": null,
+    "promise_kept_text_c": null,
+    "promise_kept_text_d": null,
+    "seasons": null,
+    "bill_ids": [
+      "BI54"
+    ]
+  },
+  {
+    "question_id": "VQ1270",
+    "visitor_ids": [
+      "VI189"
+    ],
+    "question_text": "We cover the government for readers who cannot get a straight answer. Will this bill change that?",
+    "choice_a": "It would make records requests faster, and I will say so.",
+    "choice_b": "It will not change much.",
+    "choice_c": "Reporters always want more access.",
+    "choice_d": "Readers do not care about files.",
+    "correct_choice": "A",
+    "response_right": "Then the story writes itself.",
+    "response_wrong": "That is the answer we always get.",
+    "reaction_right": "Lifts her pen.",
+    "reaction_wrong": "Closes her notebook.",
+    "effects_a": [
+      {
+        "target": "BO08",
+        "delta": 3
+      },
+      {
+        "target": "BO26",
+        "delta": 1
+      }
+    ],
+    "effects_b": [
+      {
+        "target": "BO08",
+        "delta": -2
+      }
+    ],
+    "effects_c": [
+      {
+        "target": "BO08",
+        "delta": -2
+      }
+    ],
+    "effects_d": [
+      {
+        "target": "BO08",
+        "delta": -3
+      }
+    ],
+    "commitment_a": [
+      {
+        "kind": "promise_hours",
+        "amount": 1,
+        "within": 48,
+        "for": "BO08"
+      }
+    ],
+    "commitment_b": null,
+    "commitment_c": null,
+    "commitment_d": null,
+    "response_a": "Faster requests mean better stories.",
+    "response_b": "Not much changes for readers, then.",
+    "response_c": "Access is a public matter, not a reporter's wish.",
+    "response_d": "Readers care when it affects their taxes.",
+    "reaction_a": "Smiles.",
+    "reaction_b": "Frowns.",
+    "reaction_c": "Sighs.",
+    "reaction_d": "Stares.",
+    "promise_kept_text_a": "You commit to answering records requests faster and tell the press office.",
+    "promise_kept_text_b": null,
+    "promise_kept_text_c": null,
+    "promise_kept_text_d": null,
+    "seasons": null,
+    "bill_ids": [
+      "BI54"
+    ]
+  },
+  {
+    "question_id": "VQ1271",
+    "visitor_ids": [
+      "VI49"
+    ],
+    "question_text": "Digitizing decision records could expose the way ministers think. Is that a danger or a duty?",
+    "choice_a": "A duty, with limits on what stays closed.",
+    "choice_b": "A danger, and nothing more.",
+    "choice_c": "A duty, and no limits.",
+    "choice_d": "A matter for the courts.",
+    "correct_choice": "A",
+    "response_right": "Limits with openness is the constitutional answer.",
+    "response_wrong": "Absolutes make bad law.",
+    "reaction_right": "Nods slowly.",
+    "reaction_wrong": "Frowns at the page.",
+    "effects_a": [
+      {
+        "target": "BO17",
+        "delta": 2
+      },
+      {
+        "target": "BO03",
+        "delta": 1
+      }
+    ],
+    "effects_b": [
+      {
+        "target": "BO17",
+        "delta": -1
+      }
+    ],
+    "effects_c": [
+      {
+        "target": "BO17",
+        "delta": -2
+      }
+    ],
+    "effects_d": [
+      {
+        "target": "BO17",
+        "delta": -1
+      }
+    ],
+    "commitment_a": [
+      {
+        "kind": "promise_hours",
+        "amount": 1,
+        "within": 72,
+        "for": "BO17"
+      }
+    ],
+    "commitment_b": null,
+    "commitment_c": null,
+    "commitment_d": null,
+    "response_a": "Clear limits keep both principles alive.",
+    "response_b": "Danger is not a principle.",
+    "response_c": "No limits will end candid advice.",
+    "response_d": "The courts did not ask for this.",
+    "reaction_a": "Satisfied nod.",
+    "reaction_b": "Sighs.",
+    "reaction_c": "Shakes his head.",
+    "reaction_d": "Looks away.",
+    "promise_kept_text_a": "You commit to written limits on closed records and send the scholar the draft.",
+    "promise_kept_text_b": null,
+    "promise_kept_text_c": null,
+    "promise_kept_text_d": null,
+    "seasons": null,
+    "bill_ids": [
+      "BI54"
+    ]
+  },
+  {
+    "question_id": "VQ1272",
+    "visitor_ids": [
+      "VI180"
+    ],
+    "question_text": "My pension records are on paper somewhere in Sapporo. Will this bill make them safer?",
+    "choice_a": "Safer, if the servers are sealed and audited.",
+    "choice_b": "They are fine where they are.",
+    "choice_c": "Nobody can promise that.",
+    "choice_d": "Paper has its own risks.",
+    "correct_choice": "A",
+    "response_right": "Then I would feel better about it.",
+    "response_wrong": "That is not what I asked.",
+    "reaction_right": "Pats her bag.",
+    "reaction_wrong": "Frowns.",
+    "effects_a": [
+      {
+        "target": "BO21",
+        "delta": 2
+      },
+      {
+        "target": "BO06",
+        "delta": 1
+      }
+    ],
+    "effects_b": [
+      {
+        "target": "BO21",
+        "delta": -2
+      }
+    ],
+    "effects_c": [
+      {
+        "target": "BO21",
+        "delta": -2
+      }
+    ],
+    "effects_d": [
+      {
+        "target": "BO21",
+        "delta": -1
+      }
+    ],
+    "commitment_a": [
+      {
+        "kind": "promise_hours",
+        "amount": 1,
+        "within": 72,
+        "for": "BO21"
+      }
+    ],
+    "commitment_b": null,
+    "commitment_c": null,
+    "commitment_d": null,
+    "response_a": "Sealed and audited is a start.",
+    "response_b": "Where they are is where they can burn.",
+    "response_c": "A promise is all I wanted.",
+    "response_d": "Paper never gets hacked.",
+    "reaction_a": "Smiles.",
+    "reaction_b": "Looks worried.",
+    "reaction_c": "Sighs.",
+    "reaction_d": "Shrugs.",
+    "promise_kept_text_a": "You ask for sealed servers and an audit and send the retiree the written reply.",
+    "promise_kept_text_b": null,
+    "promise_kept_text_c": null,
+    "promise_kept_text_d": null,
+    "seasons": null,
+    "bill_ids": [
+      "BI54"
+    ]
+  },
+  {
+    "question_id": "VQ1273",
+    "visitor_ids": [
+      "VI58"
+    ],
+    "question_text": "I am a village clerk. When the files go online, do I still have a job?",
+    "choice_a": "Yes, with retraining the bill funds.",
+    "choice_b": "Maybe, if the budget allows.",
+    "choice_c": "The ministries will decide.",
+    "choice_d": "Digital clerks work cheaper.",
+    "correct_choice": "A",
+    "response_right": "That is the first answer I have trusted.",
+    "response_wrong": "Maybe is not a job.",
+    "reaction_right": "Unclenches her hands.",
+    "reaction_wrong": "Folds the paper.",
+    "effects_a": [
+      {
+        "target": "BO23",
+        "delta": 1
+      },
+      {
+        "target": "BO05",
+        "delta": 1
+      }
+    ],
+    "effects_b": [
+      {
+        "target": "BO23",
+        "delta": -2
+      }
+    ],
+    "effects_c": [
+      {
+        "target": "BO23",
+        "delta": -2
+      }
+    ],
+    "effects_d": [
+      {
+        "target": "BO23",
+        "delta": -3
+      }
+    ],
+    "commitment_a": [
+      {
+        "kind": "promise_hours",
+        "amount": 1,
+        "within": 48,
+        "for": "BO23"
+      }
+    ],
+    "commitment_b": null,
+    "commitment_c": null,
+    "commitment_d": null,
+    "response_a": "Retraining that actually happens would help.",
+    "response_b": "The budget never allows enough.",
+    "response_c": "The ministries rarely ask us.",
+    "response_d": "We work cheaper, and we know it.",
+    "reaction_a": "Relaxes.",
+    "reaction_b": "Looks away.",
+    "reaction_c": "Shakes her head.",
+    "reaction_d": "Glares.",
+    "promise_kept_text_a": "You push to fund retraining and send the clerks' office the clause.",
+    "promise_kept_text_b": null,
+    "promise_kept_text_c": null,
+    "promise_kept_text_d": null,
+    "seasons": null,
+    "bill_ids": [
+      "BI54"
+    ]
+  },
+  {
+    "question_id": "VQ1274",
+    "visitor_ids": [
+      "VI83"
+    ],
+    "question_text": "Our town office keeps ledgers going back decades. Who scans them, and who pays?",
+    "choice_a": "The ministry pays, and I will ask the Budget Bureau.",
+    "choice_b": "The town pays.",
+    "choice_c": "Nobody pays; it gets done eventually.",
+    "choice_d": "Volunteers can do it.",
+    "correct_choice": "A",
+    "response_right": "The ministry should pay, and you said it.",
+    "response_wrong": "Our budget cannot take it.",
+    "reaction_right": "Straightens the ledger.",
+    "reaction_wrong": "Taps the desk.",
+    "effects_a": [
+      {
+        "target": "BO30",
+        "delta": 2
+      },
+      {
+        "target": "BO23",
+        "delta": 1
+      }
+    ],
+    "effects_b": [
+      {
+        "target": "BO30",
+        "delta": -3
+      }
+    ],
+    "effects_c": [
+      {
+        "target": "BO30",
+        "delta": -2
+      }
+    ],
+    "effects_d": [
+      {
+        "target": "BO30",
+        "delta": -2
+      }
+    ],
+    "commitment_a": [
+      {
+        "kind": "promise_hours",
+        "amount": 1,
+        "within": 48,
+        "for": "BO30"
+      }
+    ],
+    "commitment_b": null,
+    "commitment_c": null,
+    "commitment_d": null,
+    "response_a": "Ask them in writing.",
+    "response_b": "We cannot pay for scanning.",
+    "response_c": "Eventually is never.",
+    "response_d": "Volunteers do not know the ledgers.",
+    "reaction_a": "Nods.",
+    "reaction_b": "Frowns.",
+    "reaction_c": "Sighs.",
+    "reaction_d": "Shrugs.",
+    "promise_kept_text_a": "You ask the Budget Bureau who pays for local ledgers and pass the answer to the town.",
+    "promise_kept_text_b": null,
+    "promise_kept_text_c": null,
+    "promise_kept_text_d": null,
+    "seasons": null,
+    "bill_ids": [
+      "BI54"
+    ]
+  },
+  {
+    "question_id": "VQ1275",
+    "visitor_ids": [
+      "VI149"
+    ],
+    "question_text": "Our library keeps old government records open to the public. Will the bill take that away?",
+    "choice_a": "No, it would put them online for everyone.",
+    "choice_b": "Only the ministry can see them.",
+    "choice_c": "They will be stored privately.",
+    "choice_d": "Libraries do not matter here.",
+    "correct_choice": "A",
+    "response_right": "That is how a library would prefer it.",
+    "response_wrong": "Then the public loses.",
+    "reaction_right": "Smiles.",
+    "reaction_wrong": "Looks stricken.",
+    "effects_a": [
+      {
+        "target": "BO11",
+        "delta": 2
+      },
+      {
+        "target": "BO15",
+        "delta": 1
+      }
+    ],
+    "effects_b": [
+      {
+        "target": "BO11",
+        "delta": -2
+      }
+    ],
+    "effects_c": [
+      {
+        "target": "BO11",
+        "delta": -2
+      }
+    ],
+    "effects_d": [
+      {
+        "target": "BO11",
+        "delta": -3
+      }
+    ],
+    "commitment_a": [
+      {
+        "kind": "promise_hours",
+        "amount": 1,
+        "within": 72,
+        "for": "BO11"
+      }
+    ],
+    "commitment_b": null,
+    "commitment_c": null,
+    "commitment_d": null,
+    "response_a": "Online and open is what we hoped for.",
+    "response_b": "Private storage defeats the purpose.",
+    "response_c": "Closed archives help nobody.",
+    "response_d": "Libraries are where records live.",
+    "reaction_a": "Beams.",
+    "reaction_b": "Frowns.",
+    "reaction_c": "Shakes head.",
+    "reaction_d": "Stares.",
+    "promise_kept_text_a": "You commit to public access in the bill and send the library a copy.",
+    "promise_kept_text_b": null,
+    "promise_kept_text_c": null,
+    "promise_kept_text_d": null,
+    "seasons": null,
+    "bill_ids": [
+      "BI54"
+    ]
+  },
+  {
+    "question_id": "VQ1276",
+    "visitor_ids": [
+      "VI20"
+    ],
+    "question_text": "My students study ministry decisions. Will the bill give them access or lock them out?",
+    "choice_a": "Access, through the same records request system.",
+    "choice_b": "Only to approved researchers.",
+    "choice_c": "It will not matter to them.",
+    "choice_d": "They can ask a clerk.",
+    "correct_choice": "A",
+    "response_right": "Open requests are all a researcher needs.",
+    "response_wrong": "Approval is how access dies.",
+    "reaction_right": "Pushes her glasses up.",
+    "reaction_wrong": "Closes the folder.",
+    "effects_a": [
+      {
+        "target": "BO11",
+        "delta": 2
+      },
+      {
+        "target": "BO16",
+        "delta": 1
+      }
+    ],
+    "effects_b": [
+      {
+        "target": "BO11",
+        "delta": -2
+      }
+    ],
+    "effects_c": [
+      {
+        "target": "BO11",
+        "delta": -2
+      }
+    ],
+    "effects_d": [
+      {
+        "target": "BO11",
+        "delta": -1
+      }
+    ],
+    "commitment_a": [
+      {
+        "kind": "promise_hours",
+        "amount": 1,
+        "within": 72,
+        "for": "BO11"
+      }
+    ],
+    "commitment_b": null,
+    "commitment_c": null,
+    "commitment_d": null,
+    "response_a": "Same system, more speed.",
+    "response_b": "Gatekeepers always find reasons.",
+    "response_c": "It matters to every student.",
+    "response_d": "Clerks are busy enough.",
+    "reaction_a": "Smiles.",
+    "reaction_b": "Sighs.",
+    "reaction_c": "Frowns.",
+    "reaction_d": "Shrugs.",
+    "promise_kept_text_a": "You back open researcher access and send the professor the section.",
+    "promise_kept_text_b": null,
+    "promise_kept_text_c": null,
+    "promise_kept_text_d": null,
+    "seasons": null,
+    "bill_ids": [
+      "BI54"
+    ]
+  },
+  {
+    "question_id": "VQ1277",
+    "visitor_ids": [
+      "VI04"
+    ],
+    "question_text": "Our members are older civil servants. They fear the bill ends their careers. What do I tell them?",
+    "choice_a": "Tell them retraining is funded and a phase-in protects them.",
+    "choice_b": "Tell them to learn the system.",
+    "choice_c": "Tell them nothing will change.",
+    "choice_d": "Tell them the union can handle it.",
+    "correct_choice": "A",
+    "response_right": "That I can say with a straight face.",
+    "response_wrong": "They have heard that before.",
+    "reaction_right": "Exhales.",
+    "reaction_wrong": "Looks at the floor.",
+    "effects_a": [
+      {
+        "target": "BO09",
+        "delta": 2
+      },
+      {
+        "target": "BO12",
+        "delta": 1
+      }
+    ],
+    "effects_b": [
+      {
+        "target": "BO09",
+        "delta": -3
+      }
+    ],
+    "effects_c": [
+      {
+        "target": "BO09",
+        "delta": -2
+      }
+    ],
+    "effects_d": [
+      {
+        "target": "BO09",
+        "delta": -2
+      }
+    ],
+    "commitment_a": [
+      {
+        "kind": "promise_hours",
+        "amount": 1,
+        "within": 48,
+        "for": "BO09"
+      }
+    ],
+    "commitment_b": null,
+    "commitment_c": null,
+    "commitment_d": null,
+    "response_a": "Funded, and in writing.",
+    "response_b": "Learn it themselves, with no help?",
+    "response_c": "Everything changes, and they know it.",
+    "response_d": "The union handles complaints, not careers.",
+    "reaction_a": "Relieved.",
+    "reaction_b": "Angry.",
+    "reaction_c": "Sighs.",
+    "reaction_d": "Shrugs.",
+    "promise_kept_text_a": "You back funded retraining and send the union the amendment language.",
+    "promise_kept_text_b": null,
+    "promise_kept_text_c": null,
+    "promise_kept_text_d": null,
+    "seasons": null,
+    "bill_ids": [
+      "BI54"
+    ]
+  },
+  {
+    "question_id": "VQ1278",
+    "visitor_ids": [
+      "VI69"
+    ],
+    "question_text": "The unions I represent do not oppose modernizing. We oppose being left out. Will you meet us?",
+    "choice_a": "Yes, before the amendment sheet closes.",
+    "choice_b": "The sponsors will meet you.",
+    "choice_c": "There is no time.",
+    "choice_d": "Send a letter.",
+    "correct_choice": "A",
+    "response_right": "A meeting before the vote is all we want.",
+    "response_wrong": "Letters are how we got here.",
+    "reaction_right": "Gives a short nod.",
+    "reaction_wrong": "Crosses his arms.",
+    "effects_a": [
+      {
+        "target": "BO09",
+        "delta": 2
+      },
+      {
+        "target": "BO11",
+        "delta": 1
+      }
+    ],
+    "effects_b": [
+      {
+        "target": "BO09",
+        "delta": -1
+      }
+    ],
+    "effects_c": [
+      {
+        "target": "BO09",
+        "delta": -2
+      }
+    ],
+    "effects_d": [
+      {
+        "target": "BO09",
+        "delta": -2
+      }
+    ],
+    "commitment_a": [
+      {
+        "kind": "promise_hours",
+        "amount": 1,
+        "within": 48,
+        "for": "BO09"
+      }
+    ],
+    "commitment_b": null,
+    "commitment_c": null,
+    "commitment_d": null,
+    "response_a": "We will bring our proposal.",
+    "response_b": "The sponsors never call.",
+    "response_c": "There is always time for a meeting.",
+    "response_d": "We sent the letter already.",
+    "reaction_a": "Nods.",
+    "reaction_b": "Frowns.",
+    "reaction_c": "Looks irritated.",
+    "reaction_d": "Sighs.",
+    "promise_kept_text_a": "You set a meeting with the unions before the amendment sheet closes.",
+    "promise_kept_text_b": null,
+    "promise_kept_text_c": null,
+    "promise_kept_text_d": null,
+    "seasons": null,
+    "bill_ids": [
+      "BI54"
+    ]
   }
 ]

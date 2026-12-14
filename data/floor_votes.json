@@ -4344,5 +4344,87 @@
         "salience": 100
       }
     ]
+  },
+  "BI54": {
+    "bill_id": "BI54",
+    "bill_name": "Government Records Digitization Act",
+    "bill_description": "Requires every national ministry to digitize personnel records, internal correspondence and decision records under the Government Administration Ministry.",
+    "favorability_delta_supportive": 3,
+    "favorability_delta_opposed": -2,
+    "favorability_delta_neutral": 0,
+    "influence_bonus_reputation": null,
+    "influence_bonus_party_support": null,
+    "vote_requirement": null,
+    "proponent_party": "PT01",
+    "stakeholders_override": null,
+    "who_gains": "Reporters, citizens who file records requests and reform-minded members",
+    "who_pays": "Taxpayers and older civil servants",
+    "case_for": "It opens government decisions to oversight and moves the state off failing paper.",
+    "case_against": "It costs a great deal, displaces older staff and puts sensitive files within reach of hackers.",
+    "main_risk": "A breach exposing internal talks, officials who stop writing things down, and a rollout that outruns its budget.",
+    "middle_ground": "A five-year phase-in with retraining for older staff and an annual outside audit.",
+    "decision_scene": null,
+    "positions": [
+      {
+        "bill_id": "BI54",
+        "party_id": "PT01",
+        "votes_yes": 15,
+        "votes_no": 2,
+        "votes_abstain": 2,
+        "disposition": "Supportive",
+        "cue_text": "Open files, and a government we can read.",
+        "salience": 110
+      },
+      {
+        "bill_id": "BI54",
+        "party_id": "PT02",
+        "votes_yes": 1,
+        "votes_no": 12,
+        "votes_abstain": 1,
+        "disposition": "Opposed",
+        "cue_text": "Personnel files protect people. Do not put them on a wire.",
+        "salience": 80
+      },
+      {
+        "bill_id": "BI54",
+        "party_id": "PT03",
+        "votes_yes": 9,
+        "votes_no": 9,
+        "votes_abstain": 9,
+        "disposition": "Neutral",
+        "cue_text": "Open files are good, but who pays and who guards them?",
+        "salience": 60
+      },
+      {
+        "bill_id": "BI54",
+        "party_id": "PT04",
+        "votes_yes": 4,
+        "votes_no": 0,
+        "votes_abstain": 1,
+        "disposition": "Supportive",
+        "cue_text": "Light in every ministry. Start the rollout.",
+        "salience": 100
+      },
+      {
+        "bill_id": "BI54",
+        "party_id": "PT05",
+        "votes_yes": 7,
+        "votes_no": 14,
+        "votes_abstain": 4,
+        "disposition": "Opposed",
+        "cue_text": "Modernize, yes. But show us the cost and the safeguards.",
+        "salience": 90
+      },
+      {
+        "bill_id": "BI54",
+        "party_id": "PT06",
+        "votes_yes": 2,
+        "votes_no": 8,
+        "votes_abstain": 1,
+        "disposition": "Opposed",
+        "cue_text": "Our older civil servants built this system. Protect them.",
+        "salience": 70
+      }
+    ]
   }
 }

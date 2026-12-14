@@ -3932,7 +3932,8 @@
         "ST216",
         "ST237",
         "ST247",
-        "ST343"
+        "ST343",
+        "ST352"
       ],
       "asked_by": "OP47"
     },
@@ -3972,7 +3973,8 @@
         "ST216",
         "ST237",
         "ST247",
-        "ST343"
+        "ST343",
+        "ST352"
       ],
       "asked_by": "OP83"
     },
@@ -4011,7 +4013,8 @@
         "ST216",
         "ST237",
         "ST247",
-        "ST343"
+        "ST343",
+        "ST352"
       ],
       "asked_by": "OP97"
     },
@@ -4051,7 +4054,8 @@
         "ST240",
         "ST246",
         "ST255",
-        "ST258"
+        "ST258",
+        "ST353"
       ],
       "asked_by": "OP96"
     },
@@ -4092,7 +4096,8 @@
         "ST240",
         "ST246",
         "ST255",
-        "ST258"
+        "ST258",
+        "ST353"
       ],
       "asked_by": "OP02"
     },
@@ -4134,7 +4139,8 @@
         "ST240",
         "ST246",
         "ST255",
-        "ST258"
+        "ST258",
+        "ST353"
       ],
       "asked_by": "OP08"
     },
@@ -5197,7 +5203,9 @@
         "ST244",
         "ST254",
         "ST343",
-        "ST344"
+        "ST344",
+        "ST352",
+        "ST353"
       ],
       "asked_by": "OP79"
     },
@@ -5304,7 +5312,9 @@
         "ST244",
         "ST254",
         "ST343",
-        "ST344"
+        "ST344",
+        "ST352",
+        "ST353"
       ],
       "asked_by": "OP80"
     },
@@ -5416,7 +5426,9 @@
         "ST244",
         "ST254",
         "ST343",
-        "ST344"
+        "ST344",
+        "ST352",
+        "ST353"
       ],
       "asked_by": "OP81"
     },
@@ -5527,7 +5539,9 @@
         "ST244",
         "ST254",
         "ST343",
-        "ST344"
+        "ST344",
+        "ST352",
+        "ST353"
       ],
       "asked_by": "OP83"
     },
@@ -5638,7 +5652,9 @@
         "ST244",
         "ST254",
         "ST343",
-        "ST344"
+        "ST344",
+        "ST352",
+        "ST353"
       ],
       "asked_by": "OP84"
     },
@@ -5750,7 +5766,9 @@
         "ST244",
         "ST254",
         "ST343",
-        "ST344"
+        "ST344",
+        "ST352",
+        "ST353"
       ],
       "asked_by": "OP85"
     },
@@ -5862,7 +5880,9 @@
         "ST244",
         "ST254",
         "ST343",
-        "ST344"
+        "ST344",
+        "ST352",
+        "ST353"
       ],
       "asked_by": "OP86"
     },
@@ -5969,7 +5989,9 @@
         "ST244",
         "ST254",
         "ST343",
-        "ST344"
+        "ST344",
+        "ST352",
+        "ST353"
       ],
       "asked_by": "OP87"
     },
@@ -6081,7 +6103,9 @@
         "ST244",
         "ST254",
         "ST343",
-        "ST344"
+        "ST344",
+        "ST352",
+        "ST353"
       ],
       "asked_by": "OP88"
     },
@@ -6193,7 +6217,9 @@
         "ST244",
         "ST254",
         "ST343",
-        "ST344"
+        "ST344",
+        "ST352",
+        "ST353"
       ],
       "asked_by": "OP89"
     },
@@ -6300,7 +6326,9 @@
         "ST244",
         "ST254",
         "ST343",
-        "ST344"
+        "ST344",
+        "ST352",
+        "ST353"
       ],
       "asked_by": "OP90"
     },
@@ -6412,7 +6440,9 @@
         "ST244",
         "ST254",
         "ST343",
-        "ST344"
+        "ST344",
+        "ST352",
+        "ST353"
       ],
       "asked_by": "OP92"
     },
@@ -6520,7 +6550,9 @@
         "ST244",
         "ST254",
         "ST343",
-        "ST344"
+        "ST344",
+        "ST352",
+        "ST353"
       ],
       "asked_by": "OP93"
     },
@@ -6627,7 +6659,9 @@
         "ST244",
         "ST254",
         "ST343",
-        "ST344"
+        "ST344",
+        "ST352",
+        "ST353"
       ],
       "asked_by": "OP94"
     },
@@ -6738,7 +6772,9 @@
         "ST244",
         "ST254",
         "ST343",
-        "ST344"
+        "ST344",
+        "ST352",
+        "ST353"
       ],
       "asked_by": "OP95"
     },
@@ -6845,7 +6881,9 @@
         "ST244",
         "ST254",
         "ST343",
-        "ST344"
+        "ST344",
+        "ST352",
+        "ST353"
       ],
       "asked_by": "OP96"
     },
@@ -6952,7 +6990,9 @@
         "ST244",
         "ST254",
         "ST343",
-        "ST344"
+        "ST344",
+        "ST352",
+        "ST353"
       ],
       "asked_by": "OP97"
     },
@@ -7059,7 +7099,9 @@
         "ST244",
         "ST254",
         "ST343",
-        "ST344"
+        "ST344",
+        "ST352",
+        "ST353"
       ],
       "asked_by": "OP98"
     },
@@ -7166,7 +7208,9 @@
         "ST244",
         "ST254",
         "ST343",
-        "ST344"
+        "ST344",
+        "ST352",
+        "ST353"
       ],
       "asked_by": "OP99"
     },
@@ -7276,7 +7320,9 @@
         "ST244",
         "ST254",
         "ST343",
-        "ST344"
+        "ST344",
+        "ST352",
+        "ST353"
       ],
       "asked_by": "OP01"
     },
@@ -7383,7 +7429,9 @@
         "ST244",
         "ST254",
         "ST343",
-        "ST344"
+        "ST344",
+        "ST352",
+        "ST353"
       ],
       "asked_by": "OP02"
     },
@@ -7490,7 +7538,9 @@
         "ST244",
         "ST254",
         "ST343",
-        "ST344"
+        "ST344",
+        "ST352",
+        "ST353"
       ],
       "asked_by": "OP03"
     },
@@ -7597,7 +7647,9 @@
         "ST244",
         "ST254",
         "ST343",
-        "ST344"
+        "ST344",
+        "ST352",
+        "ST353"
       ],
       "asked_by": "OP04"
     },
@@ -7708,7 +7760,9 @@
         "ST244",
         "ST254",
         "ST343",
-        "ST344"
+        "ST344",
+        "ST352",
+        "ST353"
       ],
       "asked_by": "OP05"
     },
@@ -7819,7 +7873,9 @@
         "ST244",
         "ST254",
         "ST343",
-        "ST344"
+        "ST344",
+        "ST352",
+        "ST353"
       ],
       "asked_by": "OP07"
     },
@@ -7929,7 +7985,9 @@
         "ST244",
         "ST254",
         "ST343",
-        "ST344"
+        "ST344",
+        "ST352",
+        "ST353"
       ],
       "asked_by": "OP08"
     },
@@ -8036,7 +8094,9 @@
         "ST244",
         "ST254",
         "ST343",
-        "ST344"
+        "ST344",
+        "ST352",
+        "ST353"
       ],
       "asked_by": "OP09"
     },
@@ -8143,7 +8203,9 @@
         "ST244",
         "ST254",
         "ST343",
-        "ST344"
+        "ST344",
+        "ST352",
+        "ST353"
       ],
       "asked_by": "OP100"
     },
@@ -13686,7 +13748,8 @@
         "ST252",
         "ST256",
         "ST259",
-        "ST349"
+        "ST349",
+        "ST358"
       ],
       "asked_by": "OP30"
     },
@@ -13759,7 +13822,8 @@
         "ST252",
         "ST256",
         "ST259",
-        "ST349"
+        "ST349",
+        "ST358"
       ],
       "asked_by": "OP31"
     },
@@ -13836,7 +13900,8 @@
         "ST252",
         "ST256",
         "ST259",
-        "ST349"
+        "ST349",
+        "ST358"
       ],
       "asked_by": "OP52"
     },
@@ -13910,7 +13975,8 @@
         "ST252",
         "ST256",
         "ST259",
-        "ST349"
+        "ST349",
+        "ST358"
       ],
       "asked_by": "OP58"
     },
@@ -13987,7 +14053,8 @@
         "ST252",
         "ST256",
         "ST259",
-        "ST349"
+        "ST349",
+        "ST358"
       ],
       "asked_by": "OP66"
     },
@@ -14062,7 +14129,8 @@
         "ST252",
         "ST256",
         "ST259",
-        "ST349"
+        "ST349",
+        "ST358"
       ],
       "asked_by": "OP77"
     },
@@ -14137,7 +14205,8 @@
         "ST252",
         "ST256",
         "ST259",
-        "ST349"
+        "ST349",
+        "ST358"
       ],
       "asked_by": "OP85"
     },
@@ -14213,7 +14282,8 @@
         "ST252",
         "ST256",
         "ST259",
-        "ST349"
+        "ST349",
+        "ST358"
       ],
       "asked_by": "OP90"
     },
@@ -14289,7 +14359,8 @@
         "ST252",
         "ST256",
         "ST259",
-        "ST349"
+        "ST349",
+        "ST358"
       ],
       "asked_by": "OP101"
     },
@@ -14366,7 +14437,8 @@
         "ST252",
         "ST256",
         "ST259",
-        "ST349"
+        "ST349",
+        "ST358"
       ],
       "asked_by": "OP17"
     },
@@ -14442,7 +14514,8 @@
         "ST252",
         "ST256",
         "ST259",
-        "ST349"
+        "ST349",
+        "ST358"
       ],
       "asked_by": "OP30"
     },
@@ -14517,7 +14590,8 @@
         "ST252",
         "ST256",
         "ST259",
-        "ST349"
+        "ST349",
+        "ST358"
       ],
       "asked_by": "OP31"
     },
@@ -14591,7 +14665,8 @@
         "ST252",
         "ST256",
         "ST259",
-        "ST349"
+        "ST349",
+        "ST358"
       ],
       "asked_by": "OP52"
     },
@@ -14666,7 +14741,8 @@
         "ST252",
         "ST256",
         "ST259",
-        "ST349"
+        "ST349",
+        "ST358"
       ],
       "asked_by": "OP58"
     },
@@ -14742,7 +14818,8 @@
         "ST252",
         "ST256",
         "ST259",
-        "ST349"
+        "ST349",
+        "ST358"
       ],
       "asked_by": "OP66"
     },
@@ -14818,7 +14895,8 @@
         "ST252",
         "ST256",
         "ST259",
-        "ST349"
+        "ST349",
+        "ST358"
       ],
       "asked_by": "OP77"
     },
@@ -14890,7 +14968,8 @@
         "ST252",
         "ST256",
         "ST259",
-        "ST349"
+        "ST349",
+        "ST358"
       ],
       "asked_by": "OP85"
     },
@@ -14966,7 +15045,8 @@
         "ST252",
         "ST256",
         "ST259",
-        "ST349"
+        "ST349",
+        "ST358"
       ],
       "asked_by": "OP90"
     },
@@ -15044,7 +15124,8 @@
         "ST252",
         "ST256",
         "ST259",
-        "ST349"
+        "ST349",
+        "ST358"
       ],
       "asked_by": "OP101"
     },
@@ -15116,7 +15197,8 @@
         "ST252",
         "ST256",
         "ST259",
-        "ST349"
+        "ST349",
+        "ST358"
       ],
       "asked_by": "OP17"
     },
@@ -15192,7 +15274,8 @@
         "ST252",
         "ST256",
         "ST259",
-        "ST349"
+        "ST349",
+        "ST358"
       ],
       "asked_by": "OP30"
     },
@@ -15267,7 +15350,8 @@
         "ST252",
         "ST256",
         "ST259",
-        "ST349"
+        "ST349",
+        "ST358"
       ],
       "asked_by": "OP31"
     },
@@ -15342,7 +15426,8 @@
         "ST252",
         "ST256",
         "ST259",
-        "ST349"
+        "ST349",
+        "ST358"
       ],
       "asked_by": "OP52"
     },
@@ -15418,7 +15503,8 @@
         "ST252",
         "ST256",
         "ST259",
-        "ST349"
+        "ST349",
+        "ST358"
       ],
       "asked_by": "OP58"
     },
@@ -15490,7 +15576,8 @@
         "ST252",
         "ST256",
         "ST259",
-        "ST349"
+        "ST349",
+        "ST358"
       ],
       "asked_by": "OP66"
     },
@@ -15565,7 +15652,8 @@
         "ST252",
         "ST256",
         "ST259",
-        "ST349"
+        "ST349",
+        "ST358"
       ],
       "asked_by": "OP77"
     },
@@ -15637,7 +15725,8 @@
         "ST252",
         "ST256",
         "ST259",
-        "ST349"
+        "ST349",
+        "ST358"
       ],
       "asked_by": "OP85"
     },
@@ -15714,7 +15803,8 @@
         "ST252",
         "ST256",
         "ST259",
-        "ST349"
+        "ST349",
+        "ST358"
       ],
       "asked_by": "OP90"
     },
@@ -15789,7 +15879,8 @@
         "ST252",
         "ST256",
         "ST259",
-        "ST349"
+        "ST349",
+        "ST358"
       ],
       "asked_by": "OP101"
     },
@@ -15864,7 +15955,8 @@
         "ST252",
         "ST256",
         "ST259",
-        "ST349"
+        "ST349",
+        "ST358"
       ],
       "asked_by": "OP17"
     },
@@ -23362,7 +23454,8 @@
         "ST252",
         "ST256",
         "ST259",
-        "ST349"
+        "ST349",
+        "ST358"
       ],
       "asked_by": "OP52"
     },
@@ -23434,7 +23527,8 @@
         "ST252",
         "ST256",
         "ST259",
-        "ST349"
+        "ST349",
+        "ST358"
       ],
       "asked_by": "OP58"
     },
@@ -23507,7 +23601,8 @@
         "ST252",
         "ST256",
         "ST259",
-        "ST349"
+        "ST349",
+        "ST358"
       ],
       "asked_by": "OP66"
     },
@@ -23580,7 +23675,8 @@
         "ST252",
         "ST256",
         "ST259",
-        "ST349"
+        "ST349",
+        "ST358"
       ],
       "asked_by": "OP77"
     },
@@ -23653,7 +23749,8 @@
         "ST252",
         "ST256",
         "ST259",
-        "ST349"
+        "ST349",
+        "ST358"
       ],
       "asked_by": "OP85"
     },
@@ -23726,7 +23823,8 @@
         "ST252",
         "ST256",
         "ST259",
-        "ST349"
+        "ST349",
+        "ST358"
       ],
       "asked_by": "OP90"
     },
@@ -23798,7 +23896,8 @@
         "ST252",
         "ST256",
         "ST259",
-        "ST349"
+        "ST349",
+        "ST358"
       ],
       "asked_by": "OP101"
     },
@@ -23871,7 +23970,8 @@
         "ST252",
         "ST256",
         "ST259",
-        "ST349"
+        "ST349",
+        "ST358"
       ],
       "asked_by": "OP17"
     },
@@ -31885,7 +31985,8 @@
         "ST216",
         "ST237",
         "ST247",
-        "ST343"
+        "ST343",
+        "ST352"
       ],
       "asked_by": "OP47"
     },
@@ -31924,7 +32025,8 @@
         "ST216",
         "ST237",
         "ST247",
-        "ST343"
+        "ST343",
+        "ST352"
       ],
       "asked_by": "OP83"
     },
@@ -31962,7 +32064,8 @@
         "ST216",
         "ST237",
         "ST247",
-        "ST343"
+        "ST343",
+        "ST352"
       ],
       "asked_by": "OP97"
     },
@@ -32000,7 +32103,8 @@
         "ST216",
         "ST237",
         "ST247",
-        "ST343"
+        "ST343",
+        "ST352"
       ],
       "asked_by": "OP03"
     },
@@ -32039,7 +32143,8 @@
         "ST216",
         "ST237",
         "ST247",
-        "ST343"
+        "ST343",
+        "ST352"
       ],
       "asked_by": "OP05"
     },
@@ -32081,7 +32186,8 @@
         "ST240",
         "ST246",
         "ST255",
-        "ST258"
+        "ST258",
+        "ST353"
       ],
       "asked_by": "OP53"
     },
@@ -32122,7 +32228,8 @@
         "ST240",
         "ST246",
         "ST255",
-        "ST258"
+        "ST258",
+        "ST353"
       ],
       "asked_by": "OP78"
     },
@@ -32161,7 +32268,8 @@
         "ST240",
         "ST246",
         "ST255",
-        "ST258"
+        "ST258",
+        "ST353"
       ],
       "asked_by": "OP80"
     },
@@ -32199,7 +32307,8 @@
         "ST240",
         "ST246",
         "ST255",
-        "ST258"
+        "ST258",
+        "ST353"
       ],
       "asked_by": "OP86"
     },
@@ -32241,7 +32350,8 @@
         "ST240",
         "ST246",
         "ST255",
-        "ST258"
+        "ST258",
+        "ST353"
       ],
       "asked_by": "OP87"
     },
@@ -84162,6 +84272,132 @@
       "reply_kind": "Cost",
       "bill_ids": [
         "BI53"
+      ],
+      "stage_ids": []
+    },
+    {
+      "id": "S2987",
+      "text": "Who pays for the Government Records Digitization Act, and why is that fair?",
+      "theme": "Government Records Digitization Act",
+      "grades": {
+        "Earnest": "S",
+        "Emotional": "M",
+        "Appeal": "M",
+        "Data Driven": "S",
+        "Divisive": "W",
+        "Duplicitous": "M"
+      },
+      "reply_kind": "Cost",
+      "bill_ids": [
+        "BI54"
+      ],
+      "stage_ids": []
+    },
+    {
+      "id": "S2988",
+      "text": "Is the Government Records Digitization Act fixing a real problem, or creating a new one?",
+      "theme": "Government Records Digitization Act",
+      "grades": {
+        "Earnest": "M",
+        "Emotional": "S",
+        "Appeal": "S",
+        "Data Driven": "M",
+        "Divisive": "M",
+        "Duplicitous": "W"
+      },
+      "reply_kind": "Principle",
+      "bill_ids": [
+        "BI54"
+      ],
+      "stage_ids": []
+    },
+    {
+      "id": "S2989",
+      "text": "Critics say the Government Records Digitization Act goes too far. What do you tell them?",
+      "theme": "Government Records Digitization Act",
+      "grades": {
+        "Earnest": "S",
+        "Emotional": "S",
+        "Appeal": "M",
+        "Data Driven": "M",
+        "Divisive": "M",
+        "Duplicitous": "W"
+      },
+      "reply_kind": "Criticism",
+      "bill_ids": [
+        "BI54"
+      ],
+      "stage_ids": []
+    },
+    {
+      "id": "S2990",
+      "text": "Supporters say the Government Records Digitization Act does not go far enough. Where do you stand?",
+      "theme": "Government Records Digitization Act",
+      "grades": {
+        "Earnest": "S",
+        "Emotional": "M",
+        "Appeal": "S",
+        "Data Driven": "M",
+        "Divisive": "W",
+        "Duplicitous": "M"
+      },
+      "reply_kind": "Criticism",
+      "bill_ids": [
+        "BI54"
+      ],
+      "stage_ids": []
+    },
+    {
+      "id": "S2991",
+      "text": "What keeps a breach from exposing a ministry's internal discussions?",
+      "theme": "Government Records Digitization Act",
+      "grades": {
+        "Earnest": "M",
+        "Emotional": "W",
+        "Appeal": "M",
+        "Data Driven": "S",
+        "Divisive": "S",
+        "Duplicitous": "S"
+      },
+      "reply_kind": "Oversight",
+      "bill_ids": [
+        "BI54"
+      ],
+      "stage_ids": []
+    },
+    {
+      "id": "S2992",
+      "text": "Why not digitize one ministry first instead of all of them at once?",
+      "theme": "Government Records Digitization Act",
+      "grades": {
+        "Earnest": "M",
+        "Emotional": "W",
+        "Appeal": "S",
+        "Data Driven": "S",
+        "Divisive": "M",
+        "Duplicitous": "M"
+      },
+      "reply_kind": "Alternative",
+      "bill_ids": [
+        "BI54"
+      ],
+      "stage_ids": []
+    },
+    {
+      "id": "S2993",
+      "text": "What happens to a records clerk with thirty years of service once the files go online?",
+      "theme": "Government Records Digitization Act",
+      "grades": {
+        "Earnest": "S",
+        "Emotional": "S",
+        "Appeal": "M",
+        "Data Driven": "S",
+        "Divisive": "W",
+        "Duplicitous": "M"
+      },
+      "reply_kind": "Cost",
+      "bill_ids": [
+        "BI54"
       ],
       "stage_ids": []
     }

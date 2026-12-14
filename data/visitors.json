@@ -2420,7 +2420,8 @@
     "romaji": "Sawamura Itsuki",
     "title": "Constitutional Scholar",
     "stages": [
-      "ST110"
+      "ST110",
+      "ST351"
     ],
     "reward": [
       {
@@ -2722,7 +2723,8 @@
     "romaji": "Daidoji Fumiko",
     "title": "Village Clerk",
     "stages": [
-      "ST119"
+      "ST119",
+      "ST351"
     ],
     "reward": [
       {
@@ -3092,7 +3094,8 @@
     "romaji": "Chikaraishi Tsutomu",
     "title": "Cross Strait Labor Union Lobbyist",
     "stages": [
-      "ST243"
+      "ST243",
+      "ST351"
     ],
     "reward": [
       {
@@ -3932,7 +3935,8 @@
       "ST265",
       "ST266",
       "ST279",
-      "ST280"
+      "ST280",
+      "ST351"
     ],
     "reward": [
       {
@@ -6018,7 +6022,8 @@
     "stages": [
       "ST269",
       "ST285",
-      "ST286"
+      "ST286",
+      "ST351"
     ],
     "reward": [
       {
@@ -7184,7 +7189,8 @@
       "ST275",
       "ST276",
       "ST281",
-      "ST282"
+      "ST282",
+      "ST351"
     ],
     "reward": [
       {
@@ -7515,7 +7521,8 @@
       "ST275",
       "ST276",
       "ST281",
-      "ST282"
+      "ST282",
+      "ST351"
     ],
     "reward": [
       {
@@ -7780,7 +7787,8 @@
       "ST275",
       "ST276",
       "ST281",
-      "ST282"
+      "ST282",
+      "ST351"
     ],
     "reward": [
       {
