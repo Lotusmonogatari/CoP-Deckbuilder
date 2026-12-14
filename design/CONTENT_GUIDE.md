@@ -459,13 +459,12 @@ Send this with a package so it imports without rework. Everything in a package i
 
 **Next free IDs (2026-12-14, after BI53; check the workbook before assigning):** BI54, ST351, LV126, LW106, LD163, OC8531, PL6127, TD3762, TC495, TB92, VQ1269, S2987.
 
-**Attach List format (2026-12-14, from the BI54 import).** In both packages every cue, question and opponent edit was just "this row already lists the room this stage clones, so it also lists the new stage": 24 of 29 edit groups matched the cloned room's own rows exactly, and the rest were a handful of people. A package should therefore send a **Clone Rules** table instead of one row per edit, plus short exception lists:
+**Attach List format (2026-12-14, from the BI54 import; a proposal, not yet supported by the importer).** In the BI54 package most edits were just "this row already lists the room this stage clones, so it also lists the new stage". Checked against the data: all 14 cue groups (Opponent Cues and Player Cues) matched the cloned room's own rows exactly; the Stage Questions groups missed two rows each; the Opponents groups differed in 7 of 8 rooms (a smaller or larger cast, chosen by hand). A package could therefore send rules instead of one row per edit, plus short exception lists:
 
 | Table | Columns | Meaning |
 |---|---|---|
-| Clone Rules | New Stage, Source Stage, Tabs | Every row in the named tabs (Opponent Cues, Player Cues, Stage Questions, Opponents) that lists the Source Stage also lists the New Stage. |
-| Pool Exceptions | New Stage, Tab, Row key, Add or Remove | The few rows that differ from their source (for example a smaller or larger cast). |
+| Clone Rules | New Stage, Source Stage, Tabs | Every row in the named tabs (Opponent Cues, Player Cues, Stage Questions) that lists the Source Stage also lists the New Stage. |
+| Pool Exceptions | New Stage, Tab, Row key, Add or Remove | The rows that differ from their source, including each room's cast of Opponents. |
 | Visitors | Level, Visitor ID | The themed visitors for the level's own Office Hours room, **using the new room's Stage ID** (the BI54 Attach List used ST342, BI53's room, by mistake: check the id in the new level). |
 
-`tools/workbook/import_bill_package.py` already applies the rule from the QA tab's "Cloned source rooms" line with `--mirror-opponents NEW=SOURCE`; the Clone Rules table would let it do the cues and questions the same way, in one pass, instead of 550 single-cell edits.
-
+Until the importer reads these tables, keep sending the Attach List as before. `tools/workbook/import_bill_package.py` today applies Attach List rows, takes the Affinity sources from the QA tab's "Cloned source rooms" line, and mirrors one room's cast onto another with `--mirror-opponents NEW=SOURCE`.
