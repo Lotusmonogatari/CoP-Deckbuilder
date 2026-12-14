@@ -3501,4 +3501,4 @@ Left as they were: `test_level_briefing` (a golden record of the 114 levels of 2
 | What | Detail |
 |---|---|
 | BI56 | The content team's Budō Education Act package was assessed, not imported. Its findings became rules 21 to 32 in `CONTENT_GUIDE.md` (level settings, room order, canon names, spelling, questions, baseline, background, attach list). |
-| A miss of mine | The BI54 and BI55 imports were merged without `test_canon_names.gd`, leaving 26 lines with "Environment Ministry" and "Finance Committee". Corrected to "Ministry of the Environment" and "Committee on Finance" (12 opponent cue cells, 11 player cue cells, 1 more opponent cue cell). The guide now lists the checks every import must pass. |
+| A miss of mine | The BI54 and BI55 imports were merged without `test_canon_names.gd`, leaving 26 lines with "Environment Ministry" and "Finance Committee". Corrected to "Ministry of the Environment" and "Committee on Finance" (14 opponent cue cells, 11 player cue cells). The guide now lists the checks every import must pass. |

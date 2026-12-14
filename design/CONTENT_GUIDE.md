@@ -501,7 +501,7 @@ Names are `{ID}_{expression}.png` in the character's folder, expression in lower
 | `tests/test_spoken_no_game_terms.gd` | Characters naming "level", "turn", "threshold" |
 | A search for British spellings and for names of bodies not in `CANON_RULINGS.md` section 6 | What the tests cannot see |
 
-The BI54 and BI55 imports were first merged without `test_canon_names.gd` and left 26 lines wrong ("Environment Ministry", "Finance Committee"); they were corrected on 2026-12-14 (Ministry of the Environment, Committee on Finance). Do not narrow this list.
+The BI54 and BI55 imports were first merged without `test_canon_names.gd` and left 25 cue cells wrong ("Environment Ministry", "Finance Committee"); they were corrected on 2026-12-14 (Ministry of the Environment, Committee on Finance). Do not narrow this list.
 
 ### How a package is sent
 
