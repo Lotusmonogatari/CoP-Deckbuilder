@@ -8,7 +8,9 @@ Written for BI53 and BI54 (2026-12-14); a general version of archive/bi53_uni_im
 * Every tab of the package except README, QA and Attach List is appended row by row (headers matched by text).
 * Each new stage's Affinity column is copied from the room it clones; the QA tab's row
   "Cloned source rooms ... ST351<-ST101; ST352<-ST189 ..." names them.
-* Attach List rows append a stage id to an existing row's Stage cell (a stage already listed is skipped).
+* Opponent Cues, Player Cues and Stage Questions attach rows are DERIVED (attach_tools.py) from the cloned rooms when the
+  Attach List has none for those tabs (or with --auto-attach): every generic pool row of the family room gains the new stage.
+* Attach List rows (the visitors) append a stage id to an existing row's Stage cell (a stage already listed is skipped).
   --drop-visitors leaves those visitors out; --mirror-opponents NEW=SOURCE lists NEW for every opponent that
   lists SOURCE (the way to give a room the same people as the room it clones).
 * --set "Tab:Key:Header=value" overwrites one cell after the import (for example a Japanese name).
@@ -27,6 +29,7 @@ ap.add_argument("--drop-visitors", default="")
 ap.add_argument("--mirror-opponents", action="append", default=[])
 ap.add_argument("--set", action="append", default=[])
 ap.add_argument("--skip-keys", default="", help="comma list of new-row keys left out of the import (for example TC517,TD3838)")
+ap.add_argument("--auto-attach", action="store_true", help="derive the Opponent Cues / Player Cues / Stage Questions attach rows from the cloned rooms and ignore the package's own rows for those tabs (automatic when the Attach List has none)")
 ap.add_argument("--affinity-from", default="", help="NEW=SOURCE,... overrides the QA tab's cloned-rooms line (use the generic family room)")
 args = ap.parse_args()
 
@@ -99,12 +102,27 @@ def append_stage(tab, key, column, stages):
     return 0
 
 
+POOL_TABS = ("Opponent Cues", "Player Cues", "Stage Questions")
+attach_rows = [r for r in pk["Attach List"].iter_rows(min_row=2, values_only=True) if r[0]] if "Attach List" in pk.sheetnames else []
+auto = args.auto_attach or not any(r[0] in POOL_TABS for r in attach_rows)
 done = 0
-for tab, key, column, _action, value, _why in (r for r in pk["Attach List"].iter_rows(min_row=2, values_only=True) if r[0]):
+for tab, key, column, _action, value, _why in attach_rows:
     if tab == "Visitors" and key in DROP:
         continue
+    if auto and tab in POOL_TABS:
+        continue          # derived below from the cloned rooms
     done += append_stage(tab, key, column, [s.strip() for s in value.split(";") if s.strip()])
-print("attach edits:", done)
+print("attach edits (from the Attach List):", done)
+
+# 3b. Derived attaches: every generic pool row of a cloned family room also lists the new stage.
+if auto:
+    from attach_tools import derive_stage_attaches
+    print("auto-attach from the cloned rooms:", ", ".join(f"{new}<-{fam}" for new, fam in sources.items()))
+    for tab in POOL_TABS:
+        hl = hdr_letters(tab)
+        edits, counts = derive_stage_attaches(w.rows(tab), hl["Stage ID"], hl.get("Bill ID"), hl.get("Component ID"), sources)
+        w.set_cells(tab, [(row, hl["Stage ID"], text) for row, text in edits.items()])
+        print(f"  {tab}: {len(edits)} rows;", ", ".join(f"{new} {n}" for new, n in counts.items() if n))
 
 # 4. Mirror: NEW is listed by every opponent that lists SOURCE.
 for spec in args.mirror_opponents:

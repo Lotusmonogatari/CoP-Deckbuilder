@@ -488,7 +488,7 @@ Names are `{ID}_{expression}.png` in the character's folder, expression in lower
 | 28 | **The Room Cast follows the topic first, the party second.** Pick the committee that owns the subject (for a school bill, Government Administration, whose bureaus include Education; then Environment, Finance for cost, the National Assembly for procedure), then spread across parties. A Reason must say why *this* person speaks about *this* bill, and it may not claim a position the person's party does not hold on the bill. | BI56 seated a Foreign Affairs member of the KJT to argue "not the state's job" because the party needed a voice. |
 | 29 | **The Floor Vote baseline is Cameron's design decision for each bill, stated in the brief.** Either the bill passes on its own and the player must block it (BI56: 53 Yes, Cameron, 2026-12-14), or it falls short and the player must persuade (BI53 to BI55: 50, 38 and 49 Yes; older bills range from 25 to 72). The package restates the decision in the README with the Yes, No and Abstain per party, the total and what the player must change. Never reverse the direction, and never cite a "note" that the brief does not quote. | A baseline without its stated direction cannot be checked. |
 | 30 | **Do not substitute characters.** If the bill needs a person who does not exist (a trainer, an influencer), ask Cameron to add one; do not borrow a celebrity visitor whose own questions concern something else (VI168 is Doki Doki Picante Pulse's brand ambassador). | BI56 used VI168 as the trainer stand-in. |
-| 31 | **The Attach List is mechanical.** Every pool row of a stage's generic family room gains the new stage (Opponent Cues, Player Cues, Stage Questions) and the visitors gain the level's non-combat room. Send exactly that, never a row scoped to another bill, and **omit the Opponents rows**: the Room Cast already sets every cast. (Proposed, waiting for Cameron: the importer derives the pool rows from the QA line's family rooms, so a package sends only the visitor rows.) | BI56 sent 683 mirrored rows; 41 duplicated the Room Cast. |
+| 31 | **A package sends only the visitors' attach rows.** The importer derives the rest (2026-12-14): every generic Opponent Cues, Player Cues and Stage Questions row that lists a cloned family room also lists the new stage, taken from the QA line `Cloned source rooms: NEW<-FAMILY; ...`. Rows scoped to a bill (Bill ID) or a bill part (Component ID) and rows with no Stage ID are never attached. The Opponents rows are not sent either: the Room Cast sets every cast. The only Attach List rows are `Visitors | VIxx | Stage | append | ; STxxx`. **The QA line therefore matters most: a wrong family room attaches the wrong pool**, so name each room correctly (rule 12) and check the importer's per-stage counts. | BI56 sent 683 mirrored rows; the derivation reproduced its 632 pool rows exactly and took under two minutes instead of fifteen. |
 | 32 | **Every cloned stage copies its family room's Background ID**: the Stages column `Background ID` holds the family room's stage ID (ST19, ST07, ST21, ST04, ST06, ST03, ST02, a committee room), or a list of outside scenes for a walkabout. A stage with a blank Background ID has no picture and fails `test_bill_stages`. | BI56's seven stages had no Background ID column. |
 
 ### Checks every bill import must pass (run by Claude on a scratch copy before assessing, and again after the import)
@@ -527,14 +527,22 @@ Every package brief answers these before any rows are written, so the package ne
 ### How a package is sent
 
 1. One tab per table, with the real workbook headers: Floor Vote Bills, Floor Vote Party Positions, Law Effects, Library Documents, Vote Influence Cues, Stage Questions, Stages, Levels, Level Intro Cues, Level Intro Thoughts, Opponent Cues, Player Cues, Transition Dialogue, Transition Cast, Transition Backgrounds, Visitor Questions. Optional: Events, Event Choices, Text.
-2. **Room Cast** tab (rule 13). **Attach List** tab (Tab, Row key, Column, Action, Append value, Reason) for the generic pool rows of each family room, and the visitors.
+2. **Room Cast** tab (rule 13). **Attach List** tab (Tab, Row key, Column, Action, Append value, Reason) with **only the visitors' rows** (rule 31); the pool rows are derived from the QA line.
 3. README (scope, canon questions, Japanese names, baseline, next free IDs) and QA (counts, the rule check, similar lines, cloned family rooms, a short reason for each Affinity change and each cast).
 4. Cameron assesses it first; after his answers the importer applies it and the export check runs.
 
-Importer: `python3 tools/workbook/import_bill_package.py PACKAGE.xlsx [--drop-visitors ...] [--skip-keys ...] [--affinity-from NEW=FAMILY,...] [--mirror-opponents NEW=SOURCE] [--set "Tab:Key:Header=value"]`. A Room Cast tab is applied automatically. `tools/workbook/cast_tools.py` has `set_room_cast` and `pick_members` (committee members spread across the parties) for drafting a cast.
+Importer: `python3 tools/workbook/import_bill_package.py PACKAGE.xlsx [--drop-visitors ...] [--skip-keys ...] [--affinity-from NEW=FAMILY,...] [--mirror-opponents NEW=SOURCE] [--set "Tab:Key:Header=value"]`. A Room Cast tab is applied automatically, and the pool attaches are derived from the QA line (`--auto-attach` forces it even when the package sent its own pool rows). `tools/workbook/cast_tools.py` has `set_room_cast` and `pick_members` (committee members spread across the parties) for drafting a cast.
 
-### Attach List: a proposal still waiting
+### Attach List: what is derived and what is sent (2026-12-14)
 
-Most Attach List rows are "this row lists the family room, so it also lists the new stage". A shorter format (Clone Rules: New Stage, Source Stage, Tabs) would send about nine rules instead of hundreds of rows, but the importer does not read it yet, so keep sending Attach List rows. The Clone Rules source must be a generic family room (rule 12).
+| | Before | Now |
+|---|---|---|
+| Pool rows (Opponent Cues, Player Cues, Stage Questions) | The team listed hundreds of rows ("this row lists the family room, so it also lists the new stage"). | **Derived** by `tools/workbook/attach_tools.py` from the QA line's family rooms. |
+| Opponents rows | Sent, duplicating the Room Cast. | Not sent; the Room Cast sets the cast. |
+| Visitors rows | Sent. | Still sent (the team chooses the visitors). |
+| Time to import | About fifteen minutes (one workbook edit per row). | About two minutes (one pass per tab). |
+| Main risk | A wrong or mis-scoped row. | A wrong family room in the QA line, which attaches the wrong pool. |
+
+`tools/workbook/test_attach_tools.py` checks the rule on made-up rows.
 
 **Next free IDs (2026-12-14, after BI55; check the workbook first):** BI56, ST364, LV128, LW110, LD165, OC8719, PL6271, TD3854, TC520, TB104, VQ1289, S3001, EV137.

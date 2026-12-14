@@ -82,8 +82,17 @@ class WB:
     def sty(self,name,ref):
         m=re.search(r'<c r="%s"([^>]*?)(?:/>|>)'%ref,self._x(name)); s=re.search(r' s="\d+"',m.group(1)) if m else None
         return s.group(0) if s else ''
-    def set_cell(self,name,rownum,col,value,formula=None,style=None,style_from=None):
+    def set_cells(self,name,edits):
+        """Many plain-value edits to ONE sheet in a single pass: edits = [(rownum, col, value), ...].
+        Same result as calling set_cell for each, but the sheet is read and written once (a few seconds, not minutes)."""
         p=self.sheet[name]; x=self.files[p].decode()
+        for rownum,col,value in edits:
+            x=self._set_in(x,name,rownum,col,value,None,None,None)
+        self.files[p]=x.encode()
+    def set_cell(self,name,rownum,col,value,formula=None,style=None,style_from=None):
+        p=self.sheet[name]
+        self.files[p]=self._set_in(self.files[p].decode(),name,rownum,col,value,formula,style,style_from).encode()
+    def _set_in(self,x,name,rownum,col,value,formula,style,style_from):
         rm=re.search(r'<row r="%d"([^>]*?)(/>|>(.*?)</row>)'%rownum,x,re.S)
         cells={}
         if rm:
@@ -116,7 +125,7 @@ class WB:
         if dm:
             mc=max(col2n(dm.group(1)),col2n(col)); mr=max(int(dm.group(2)),rownum)
             x=x.replace(dm.group(0),f'<dimension ref="A1:{n2col(mc)}{mr}"/>')
-        self.files[p]=x.encode()
+        return x
     def set_cached_value(self,name,rownum,col,value):
         """Replaces only the stored number of a formula cell, leaving the formula (and any shared-formula role) alone."""
         p=self.sheet[name]; x=self.files[p].decode()

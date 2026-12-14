@@ -3504,3 +3504,11 @@ Left as they were: `test_level_briefing` (a golden record of the 114 levels of 2
 | A miss of mine | The BI54 and BI55 imports were merged without `test_canon_names.gd`, leaving 25 cue cells with "Environment Ministry" and "Finance Committee". Corrected to "Ministry of the Environment" and "Committee on Finance" (14 opponent cue cells, 11 player cue cells). The guide now lists the checks every import must pass. |
 
 Correction (2026-12-14, Cameron): BI56's Media Ambush-first order and its 53-Yes baseline (the bill passes on its own and the player blocks it) were Cameron's decisions, not defects, and BI56 is Tier 0. Guide rules 21, 22 and 29 now treat tier, room order and baseline direction as decisions stated in the brief; a new "Decisions, defects and questions" section and a brief table of level design decisions were added, and the template (v1.2) carries both.
+
+## 2026-12-14: The importer derives the pool attaches (Cameron; branch `claude/clever-goodall-aagrc8`)
+
+| What | Detail |
+|---|---|
+| Importer | `import_bill_package.py` derives the Opponent Cues, Player Cues and Stage Questions attach rows from the QA line's cloned family rooms (`attach_tools.py`), skipping rows scoped to a bill or bill part. On the BI56 package it produced the same 632 pool attaches (213, 216, 203) and identical cells as the team's 683-row Attach List, in under two minutes instead of fifteen. `wbx.WB.set_cells` edits many cells of one sheet in one pass. |
+| Package | Sends only the visitors' attach rows; no Opponents rows (the Room Cast sets the casts). Guide rule 31 and the "Attach List" section are rewritten and template v1.2 matches. |
+| Check tier | Quick: the derivation was compared with the manual import on a scratch copy (no workbook cell outside the 25 canon-name fixes differed), and `test_attach_tools.py` passes. Not run: click tests, the full gate. |
