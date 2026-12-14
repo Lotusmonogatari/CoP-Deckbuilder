@@ -2385,8 +2385,10 @@ SHEETS = {
             ("Promise Kept Text D", "promise_kept_text_d", "str"),
             # 2026-11-22 (Cameron): the seasons a question can be asked in ("Winter"; blank = all year), like Events and Levels.
             ("Seasons", "seasons", "id_list"),
+            # A bill here means "asked only in that bill's level" (Cameron, 2026-12-14); blank = asked in any room.
+            ("Bill ID", "bill_ids", "id_list"),
         ],
-        "optional": ["Seasons", "Promise Kept Text A", "Promise Kept Text B", "Promise Kept Text C", "Promise Kept Text D",
+        "optional": ["Seasons", "Bill ID", "Promise Kept Text A", "Promise Kept Text B", "Promise Kept Text C", "Promise Kept Text D",
                      "Correct Choice", "Response - Right", "Response - Wrong",
                      "Reaction - Right", "Reaction - Wrong",
                      "Effects A", "Effects B", "Effects C", "Effects D",
@@ -5293,6 +5295,15 @@ def check_inventory_tabs(data, report):
                          f"'{value}' is not Personal or Office (blank = Personal)")
 
 
+def check_visitor_question_bills(data, report):
+    """A Visitor Questions Bill ID must be a bill in Floor Vote Bills (the question is then asked only in that bill's level)."""
+    bills = set((data.get("floor_votes") or {}).keys())
+    for row in data.get("visitor_questions", []):
+        for bid in row.get("bill_ids") or []:
+            if bills and bid not in bills:
+                report.error(f"visitor_questions {row.get('question_id')} Bill ID", f"{bid!r} is not in Floor Vote Bills")
+
+
 def check_seasons(data, report):
     """Every name in a Levels or Events Seasons cell must be one of rules.json's seasons."""
     try:
@@ -6377,6 +6388,7 @@ def main():
     validate(data, report)
     check_rooms(data, report)
     check_seasons(data, report)
+    check_visitor_question_bills(data, report)
     check_inventory_tabs(data, report)
     check_event_levels(data, report)
     check_commitments(data, report)

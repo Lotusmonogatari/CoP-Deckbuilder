@@ -357,6 +357,8 @@ The exporter errors on more than two, or an ID that is not an organization, and 
 
 The Visitor Questions tab has a **Seasons** column like the Events and Levels tabs: `Winter`, or `Autumn; Winter`; blank means all year. A question with a Seasons cell is only asked in those seasons' months (the table is the Rules tab's `seasons`). If none of a visitor's questions is in season, any may be asked, so a visitor is never left without one.
 
+The tab also has a **Bill ID** column (2026-12-14, Cameron). A question with a Bill ID is asked only in that bill's level, and there it comes before the visitor's general questions; a blank cell means any Office Hours the visitor attends. Use it whenever a question names a bill or its subject, so an everyday visitor can carry bill questions without asking them in unrelated rooms. The exporter checks the bill exists.
+
 ## Decision! scenes (2026-11-21)
 
 A Decision! scene is an event the calendar schedules, shown on the red DECISION! card. The **Decision Scenes** tab holds one row per scene; the title, flavor text, choices and their rewards stay in **Events** and **Event Choices**.

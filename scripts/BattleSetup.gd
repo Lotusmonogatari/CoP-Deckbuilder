@@ -182,7 +182,7 @@ static func build_stage_for_slot(level_id: String, stage_id: String, slot: int) 
 		else:
 			for visitor: Dictionary in _visitors_for(level_id, stage_id, slot, _opponent_count(stage)):
 				var with_question := visitor.duplicate(true)
-				with_question["question"] = _question_for_visitor(str(visitor.get("visitor_id", "")))
+				with_question["question"] = _question_for_visitor(str(visitor.get("visitor_id", "")), level_id)
 				drawn_visitors.append(with_question)
 		stage["visitors"] = drawn_visitors
 	else:
@@ -568,10 +568,17 @@ static func _visitors_for(level_id: String, stage_id: String, slot: int, count: 
 ## questions at all (DataDB already warns about this at load time; setup
 ## does not crash over it, the same way a committee with an empty roster
 ## does not crash — OfficeHoursEngine reports the real problem instead).
-static func _question_for_visitor(visitor_id: String) -> Dictionary:
-	var questions := DataDB.get_questions_for_visitor(visitor_id)
+static func _question_for_visitor(visitor_id: String, level_id: String = "") -> Dictionary:
+	var bill_id := str(DataDB.get_floor_vote(level_id).get("bill_id", ""))
+	var questions := DataDB.get_questions_for_visitor(visitor_id, bill_id)
 	if questions.is_empty():
 		return {}
+	# In a bill's level, a question written for that bill comes before the visitor's general ones (Cameron, 2026-12-14).
+	var about_bill: Array = questions.filter(func(question: Dictionary) -> bool:
+		var scope: Variant = question.get("bill_ids")
+		return scope is Array and (scope as Array).has(bill_id))
+	if not bill_id.is_empty() and not about_bill.is_empty():
+		questions = about_bill
 	# A question with a Seasons cell is only asked in those seasons' months (Cameron, 2026-11-22); if none is in season, any is.
 	var in_season: Array = questions.filter(func(question: Dictionary) -> bool: return GameState.in_season(question))
 	if not in_season.is_empty():

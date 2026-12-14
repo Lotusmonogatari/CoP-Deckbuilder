@@ -3443,3 +3443,17 @@ Checked at the **quick tier**: `python3 tools/export_data.py` says "No errors" a
 | Canon | Chinese boats may be named outright and opponents sometimes say "shadow fleet": recorded in `CANON_RULINGS.md` section 3. |
 
 **Not checked:** the voice audit on the new lines, the six lines the package flagged as 65 to 70 percent similar, the click tests and a bot trial of LV125.
+
+## 2026-12-14: Visitor questions can belong to a bill (Cameron; branch `claude/clever-goodall-aagrc8`)
+
+Checked at **no checks** for the merge, as Cameron asked: `python3 tools/export_data.py` says "No errors", and the new `tests/test_visitor_question_bills.gd` (4 tests) passes. The older visitor tests were not rerun.
+
+| What | Change |
+|---|---|
+| Problem | A visitor's questions were tied only to the visitor, so a question about the uni tax could be asked in any of the 37 Office Hours rooms that visitor attends. |
+| New column | Visitor Questions has an optional **Bill ID** column. A question with one is asked only in that bill's level, and there it comes before the visitor's general questions. A blank cell keeps the old behavior. The exporter checks the bill exists. |
+| Code | `DataDB.get_questions_for_visitor(visitor_id, bill_id = "")` returns general questions only unless a bill is given; `BattleSetup._question_for_visitor` passes the level's bill and prefers its own. |
+| Content | VQ1259 to VQ1268 (BI53) now carry Bill ID BI53. |
+| Guide | `design/CONTENT_GUIDE.md` (the Seasons note) explains the column. |
+
+**Not changed:** the LV125 room still seats six visitors. The game fills a Capitol room with the lowest-numbered District visitors when fewer than six Capitol visitors qualify, so a pool wider than six would leave the later ones out; VI01, VI19, VI47 and VI191 stay unattached for that reason, and their questions (now safely scoped) wait for them.

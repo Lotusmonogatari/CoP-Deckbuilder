@@ -1186,8 +1186,15 @@ static func _list_or_empty(value: Variant) -> Array:
 ## Every possible question a visitor might ask — visitor_questions.json rows
 ## sharing that visitor_id. Which ONE is actually asked in a given stage is
 ## drawn from this list elsewhere (BattleSetup), not decided here.
-func get_questions_for_visitor(visitor_id: String) -> Array:
-	return (_questions_by_visitor.get(visitor_id, []) as Array).duplicate()
+## A question with a Bill ID (Visitor Questions tab, 2026-12-14) is asked only in that bill's level, so it never
+## turns up in another room the visitor attends. With no `bill_id` (the default) only general questions come back;
+## in a bill's level the general questions and that bill's own are both returned.
+func get_questions_for_visitor(visitor_id: String, bill_id: String = "") -> Array:
+	return (_questions_by_visitor.get(visitor_id, []) as Array).filter(func(question: Dictionary) -> bool:
+		var scope: Variant = question.get("bill_ids")
+		if not (scope is Array) or (scope as Array).is_empty():
+			return true
+		return not bill_id.is_empty() and (scope as Array).has(bill_id))
 
 
 ## What a specific opponent might say on this verb, if the Opponent Cues tab
