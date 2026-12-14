@@ -3502,3 +3502,5 @@ Left as they were: `test_level_briefing` (a golden record of the 114 levels of 2
 |---|---|
 | BI56 | The content team's Budō Education Act package was assessed, not imported. Its findings became rules 21 to 32 in `CONTENT_GUIDE.md` (level settings, room order, canon names, spelling, questions, baseline, background, attach list). |
 | A miss of mine | The BI54 and BI55 imports were merged without `test_canon_names.gd`, leaving 25 cue cells with "Environment Ministry" and "Finance Committee". Corrected to "Ministry of the Environment" and "Committee on Finance" (14 opponent cue cells, 11 player cue cells). The guide now lists the checks every import must pass. |
+
+Correction (2026-12-14, Cameron): BI56's Media Ambush-first order and its 53-Yes baseline (the bill passes on its own and the player blocks it) were Cameron's decisions, not defects, and BI56 is Tier 0. Guide rules 21, 22 and 29 now treat tier, room order and baseline direction as decisions stated in the brief; a new "Decisions, defects and questions" section and a brief table of level design decisions were added, and the template (v1.2) carries both.
