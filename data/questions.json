@@ -84052,10 +84052,10 @@
         "Duplicitous": "M"
       },
       "reply_kind": "Cost",
-      "stage_ids": [
-        "ST350"
+      "bill_ids": [
+        "BI53"
       ],
-      "asked_by": "OP132"
+      "stage_ids": []
     },
     {
       "id": "S2981",
@@ -84070,10 +84070,10 @@
         "Duplicitous": "W"
       },
       "reply_kind": "Principle",
-      "stage_ids": [
-        "ST350"
+      "bill_ids": [
+        "BI53"
       ],
-      "asked_by": "OP133"
+      "stage_ids": []
     },
     {
       "id": "S2982",
@@ -84088,10 +84088,10 @@
         "Duplicitous": "W"
       },
       "reply_kind": "Criticism",
-      "stage_ids": [
-        "ST350"
+      "bill_ids": [
+        "BI53"
       ],
-      "asked_by": "OP134"
+      "stage_ids": []
     },
     {
       "id": "S2983",
@@ -84106,10 +84106,10 @@
         "Duplicitous": "M"
       },
       "reply_kind": "Criticism",
-      "stage_ids": [
-        "ST350"
+      "bill_ids": [
+        "BI53"
       ],
-      "asked_by": "OP132"
+      "stage_ids": []
     },
     {
       "id": "S2984",
@@ -84124,10 +84124,10 @@
         "Duplicitous": "S"
       },
       "reply_kind": "Oversight",
-      "stage_ids": [
-        "ST350"
+      "bill_ids": [
+        "BI53"
       ],
-      "asked_by": "OP133"
+      "stage_ids": []
     },
     {
       "id": "S2985",
@@ -84142,10 +84142,10 @@
         "Duplicitous": "M"
       },
       "reply_kind": "Alternative",
-      "stage_ids": [
-        "ST350"
+      "bill_ids": [
+        "BI53"
       ],
-      "asked_by": "OP134"
+      "stage_ids": []
     },
     {
       "id": "S2986",
@@ -84160,10 +84160,10 @@
         "Duplicitous": "M"
       },
       "reply_kind": "Cost",
-      "stage_ids": [
-        "ST350"
+      "bill_ids": [
+        "BI53"
       ],
-      "asked_by": "OP132"
+      "stage_ids": []
     }
   ]
 }

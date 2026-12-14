@@ -3429,7 +3429,7 @@ Checked at the **quick tier** (Cameron's new rule, 2026-12-13): the unit tests o
 
 ## 2026-12-14: BI53 Hokkaidō Uni Promotion Act imported (Cameron's package; branch `claude/clever-goodall-aagrc8`)
 
-Checked at the **no-checks tier** for a workbook import: `python3 tools/export_data.py` says "No errors". No unit or click tests were run. Import script: `tools/workbook/archive/bi53_uni_import_2026-12-14.py` (safe to run twice).
+Checked at the **quick tier**: `python3 tools/export_data.py` says "No errors" and five bill test files pass (`test_bill_stages`, `test_bill_visitors`, `test_bill_content`, `test_bill_player_cues`, `test_bill_level_cue_balance`: 40 tests). Import script: `tools/workbook/archive/bi53_uni_import_2026-12-14.py` (safe to run twice).
 
 | What | Change |
 |---|---|
@@ -3439,6 +3439,7 @@ Checked at the **no-checks tier** for a workbook import: `python3 tools/export_d
 | Visitors narrowed (Cameron) | Only six visitors are attached to ST342: Gen Tsukamoto (VI02), Kiyoshi Murata (VI12), Tomoko Ide (VI13) from the District and Yui Sato (VI177), Rera Yamamaru (VI182), Ryota Kamiya (VI188) from the Capitol. A Capitol level draws Capitol-tagged visitors first and only fills up from the District when fewer than six are tagged there, so a six-person pool is what lets both offices appear. VI02 is also pinned to slot 1 in `level_visitor_overrides.json` (the file allows one pin per slot). The 68 other visitor attachments were left out. |
 | Dormant questions | Visitor questions for VI01, VI19, VI47 and VI191 are in the workbook but those people are not in the room, so they never ask them. Cameron can swap them in. |
 | Fixed in the package | LV125 was marked Needs Discovery = Yes, which nothing can unlock (the exporter refused it). Set to No, as in the sibling bill levels. |
+| Fixed in the package, 2 | The seven Stage Questions (S2980 to S2986) named only ST350, so BI53 counted no bill questions and `test_bill_content` failed. They now carry Bill ID BI53 and no Stage ID, like every other bill's, so every room in LV125 can ask them. |
 | Canon | Chinese boats may be named outright and opponents sometimes say "shadow fleet": recorded in `CANON_RULINGS.md` section 3. |
 
-**Not checked:** the voice audit on the new lines, the six lines the package flagged as 65 to 70 percent similar, the GUT bill tests and a bot trial of LV125.
+**Not checked:** the voice audit on the new lines, the six lines the package flagged as 65 to 70 percent similar, the click tests and a bot trial of LV125.
