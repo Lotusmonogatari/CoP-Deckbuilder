@@ -79,6 +79,8 @@ for st, src in sources.items():
     letter = n2col(last)
     for rn in arows:
         value = st if rn == 1 else w.typed_row("Affinity", rn).get(col_of[src])
+        if isinstance(value, str) and value.startswith("="):
+            raise SystemExit(f"Affinity {st} row {rn}: copied value {value!r} is a formula; clones must hold plain values (Cameron, 2026-12-14)")
         w.set_cell("Affinity", rn, letter, value, style=w.sty("Affinity", f"{col_of[src]}{rn}"))
     col_of[st] = letter
 print("affinity columns added:", len(sources))

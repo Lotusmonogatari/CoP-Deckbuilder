@@ -22,7 +22,7 @@ func test_each_level_belongs_to_one_protagonist_and_one_office() -> void:
 		assert_eq(level.get("protagonist"), [LEVELS[id][0]], "%s is for %s" % [id, LEVELS[id][0]])
 		assert_eq(Offices.normalize(level.get("location")), LEVELS[id][1], "%s starts at the %s" % [id, LEVELS[id][1]])
 		assert_eq(Travel.level_trips(level), 0, "%s has no built-in trips" % id)
-	assert_eq(DataDB.levels.size(), 124, "122 and the two TV interview levels LV123 and LV124 (Cameron, 2026-11-30)")
+	assert_gte(DataDB.levels.size(), 124, "at least the 122 and the two TV interview levels LV123 and LV124; new bill levels add more, so the count is not pinned")
 
 
 func test_a_level_is_offered_only_to_its_protagonist() -> void:
