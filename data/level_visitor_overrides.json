@@ -33,7 +33,8 @@
     "",
     "Nothing is in here yet. Every level currently uses the dynamic pick.",
     "2026-10-14: LV63-LV82 each pin their own bill-specific visitor (VI40-VI59) to slot 1.",
-    "2026-10-18: LV31-LV60 pin their own bill-specific Office Hours visitor to the Office Hours slot where they have one."
+    "2026-10-18: LV31-LV60 pin their own bill-specific Office Hours visitor to the Office Hours slot where they have one.",
+    "2026-12-14: LV125 (Hokkaido Uni Promotion Act) pins the fisherman VI02 to its Office Hours slot; the room's pool is six people (three Capitol, three District) so the game mixes both offices."
   ],
   "overrides": [
     {
@@ -190,6 +191,11 @@
       "level_id": "LV59",
       "slot": 1,
       "visitor_id": "VI70"
+    },
+    {
+      "level_id": "LV125",
+      "slot": 1,
+      "visitor_id": "VI02"
     }
   ]
 }

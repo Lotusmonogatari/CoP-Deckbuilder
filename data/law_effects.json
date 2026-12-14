@@ -3237,5 +3237,81 @@
     "party_support": null,
     "xp": null,
     "note": "Draft 2026-10-13: supporters disappointed, opponents relieved."
+  },
+  {
+    "law_id": "LW104",
+    "bill_id": "BI53",
+    "outcome": "Passed",
+    "timing": "Once",
+    "effects": [
+      {
+        "target": "BO07",
+        "delta": 3
+      },
+      {
+        "target": "BO25",
+        "delta": 2
+      },
+      {
+        "target": "BO26",
+        "delta": 2
+      },
+      {
+        "target": "BO04",
+        "delta": -2
+      },
+      {
+        "target": "BO06",
+        "delta": -2
+      },
+      {
+        "target": "BO21",
+        "delta": -2
+      }
+    ],
+    "constituency_support": null,
+    "reputation": null,
+    "funds": null,
+    "party_support": null,
+    "xp": null,
+    "note": "Draft 2026-12-14: Harbors, shops and shoppers gain; mayors, neighborhoods and care services lose the revenue."
+  },
+  {
+    "law_id": "LW105",
+    "bill_id": "BI53",
+    "outcome": "Failed",
+    "timing": "Once",
+    "effects": [
+      {
+        "target": "BO07",
+        "delta": -1
+      },
+      {
+        "target": "BO25",
+        "delta": -1
+      },
+      {
+        "target": "BO26",
+        "delta": -1
+      },
+      {
+        "target": "BO04",
+        "delta": 1
+      },
+      {
+        "target": "BO06",
+        "delta": 1
+      },
+      {
+        "target": "BO21",
+        "delta": 1
+      }
+    ],
+    "constituency_support": null,
+    "reputation": null,
+    "funds": null,
+    "party_support": null,
+    "xp": null,
+    "note": "Draft 2026-12-14: supporters disappointed, opponents relieved."
   }
 ]

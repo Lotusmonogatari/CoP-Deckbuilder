@@ -99971,5 +99971,689 @@
     "promise_kept_text_c": null,
     "promise_kept_text_d": null,
     "seasons": null
+  },
+  {
+    "question_id": "VQ1259",
+    "visitor_ids": [
+      "VI02"
+    ],
+    "question_text": "Our Rebun season is a few weeks and the tax takes a bite from every box. Will you ease it?",
+    "choice_a": "I will back a zero rate for uni landed here.",
+    "choice_b": "The tax is the same for everyone.",
+    "choice_c": "Tell me what the co-op wants first.",
+    "choice_d": "Maybe the towns can lower it themselves.",
+    "correct_choice": "A",
+    "response_right": "That is the first honest answer I have had this season.",
+    "response_wrong": "Everyone, except those of us who dive in the cold.",
+    "reaction_right": "Nods slowly, then shakes your hand.",
+    "reaction_wrong": "Lets the net fall slack.",
+    "effects_a": [
+      {
+        "target": "BO07",
+        "delta": 3
+      },
+      {
+        "target": "BO04",
+        "delta": -1
+      }
+    ],
+    "effects_b": [
+      {
+        "target": "BO07",
+        "delta": -3
+      }
+    ],
+    "effects_c": [
+      {
+        "target": "BO07",
+        "delta": 1
+      }
+    ],
+    "effects_d": [
+      {
+        "target": "BO07",
+        "delta": -2
+      },
+      {
+        "target": "BO04",
+        "delta": 1
+      }
+    ],
+    "commitment_a": [
+      {
+        "kind": "promise_hours",
+        "amount": 1,
+        "within": 48,
+        "for": "BO07"
+      }
+    ],
+    "commitment_b": null,
+    "commitment_c": null,
+    "commitment_d": null,
+    "response_a": "Then we will tell the harbor your name.",
+    "response_b": "The same tax on a very different season.",
+    "response_c": "The co-op will write it down and send it.",
+    "response_d": "The towns will not lower anything for us.",
+    "reaction_a": "Grins.",
+    "reaction_b": "Stares at the water.",
+    "reaction_c": "Taps the table.",
+    "reaction_d": "Scoffs.",
+    "promise_kept_text_a": "You draft the zero-rate language with the co-op and send the divers a copy.",
+    "promise_kept_text_b": null,
+    "promise_kept_text_c": null,
+    "promise_kept_text_d": null,
+    "seasons": null
+  },
+  {
+    "question_id": "VQ1260",
+    "visitor_ids": [
+      "VI47"
+    ],
+    "question_text": "Boats from outside our waters land cheap uni and sell it as ours. Can the bill stop that?",
+    "choice_a": "An origin certificate at landing could.",
+    "choice_b": "The Coast Guard handles it.",
+    "choice_c": "It happens everywhere, honestly.",
+    "choice_d": "Customs would never notice.",
+    "correct_choice": "A",
+    "response_right": "A stamp on the box would tell buyers who they are paying.",
+    "response_wrong": "Easy to say, harder to catch.",
+    "reaction_right": "Straightens his cap.",
+    "reaction_wrong": "Spits over the rail.",
+    "effects_a": [
+      {
+        "target": "BO07",
+        "delta": 3
+      },
+      {
+        "target": "BO26",
+        "delta": 1
+      }
+    ],
+    "effects_b": [
+      {
+        "target": "BO07",
+        "delta": -1
+      }
+    ],
+    "effects_c": [
+      {
+        "target": "BO07",
+        "delta": -3
+      }
+    ],
+    "effects_d": [
+      {
+        "target": "BO07",
+        "delta": -3
+      }
+    ],
+    "commitment_a": [
+      {
+        "kind": "promise_hours",
+        "amount": 1,
+        "within": 48,
+        "for": "BO07"
+      }
+    ],
+    "commitment_b": null,
+    "commitment_c": null,
+    "commitment_d": null,
+    "response_a": "Write that into the bill, and the boats will notice.",
+    "response_b": "The Coast Guard cannot be in every harbor at once.",
+    "response_c": "Not everywhere has our bays.",
+    "response_d": "Customs checks paper, not the hold.",
+    "reaction_a": "Smiles under his beard.",
+    "reaction_b": "Shrugs.",
+    "reaction_c": "Frowns.",
+    "reaction_d": "Glares.",
+    "promise_kept_text_a": "You ask for an origin certificate in the bill and tell the captains it is on the amendment sheet.",
+    "promise_kept_text_b": null,
+    "promise_kept_text_c": null,
+    "promise_kept_text_d": null,
+    "seasons": null
+  },
+  {
+    "question_id": "VQ1261",
+    "visitor_ids": [
+      "VI12"
+    ],
+    "question_text": "If uni goes to a zero rate, my town budget loses money and nothing replaces it. What then?",
+    "choice_a": "A three-year review can measure that loss.",
+    "choice_b": "The harbor will bring more business.",
+    "choice_c": "We cannot afford to keep every pier.",
+    "choice_d": "The prefecture will cover it.",
+    "correct_choice": "A",
+    "response_right": "At least a review gives me something to show my council.",
+    "response_wrong": "Hope is not a budget line.",
+    "reaction_right": "Lets out a long breath.",
+    "reaction_wrong": "Folds his arms.",
+    "effects_a": [
+      {
+        "target": "BO04",
+        "delta": 2
+      },
+      {
+        "target": "BO07",
+        "delta": -1
+      }
+    ],
+    "effects_b": [
+      {
+        "target": "BO04",
+        "delta": -2
+      }
+    ],
+    "effects_c": [
+      {
+        "target": "BO04",
+        "delta": -3
+      }
+    ],
+    "effects_d": [
+      {
+        "target": "BO04",
+        "delta": -1
+      }
+    ],
+    "commitment_a": [
+      {
+        "kind": "promise_hours",
+        "amount": 1,
+        "within": 72,
+        "for": "BO04"
+      }
+    ],
+    "commitment_b": null,
+    "commitment_c": null,
+    "commitment_d": null,
+    "response_a": "Then I will wait for the first report.",
+    "response_b": "Business arrives slowly and the bills do not.",
+    "response_c": "That sounds like closing doors.",
+    "response_d": "The prefecture has never covered a gap that small.",
+    "reaction_a": "Nods once.",
+    "reaction_b": "Looks at the ceiling.",
+    "reaction_c": "Clenches his jaw.",
+    "reaction_d": "Closes the folder.",
+    "promise_kept_text_a": "You commit to a three-year review in the bill and send the mayor the clause.",
+    "promise_kept_text_b": null,
+    "promise_kept_text_c": null,
+    "promise_kept_text_d": null,
+    "seasons": null
+  },
+  {
+    "question_id": "VQ1262",
+    "visitor_ids": [
+      "VI13"
+    ],
+    "question_text": "I sell uni bowls near the Hakodate market. A lower tax would help me keep prices down. Is it coming?",
+    "choice_a": "I back the exemption and I will say so.",
+    "choice_b": "It depends on the towns.",
+    "choice_c": "It is a tax matter, not a shop matter.",
+    "choice_d": "Prices rarely follow taxes.",
+    "correct_choice": "A",
+    "response_right": "Then I will print the price list with your name on the wall.",
+    "response_wrong": "That sounds like a no.",
+    "reaction_right": "Smooths her apron.",
+    "reaction_wrong": "Wipes the counter slowly.",
+    "effects_a": [
+      {
+        "target": "BO05",
+        "delta": 2
+      },
+      {
+        "target": "BO26",
+        "delta": 1
+      }
+    ],
+    "effects_b": [
+      {
+        "target": "BO05",
+        "delta": -1
+      }
+    ],
+    "effects_c": [
+      {
+        "target": "BO05",
+        "delta": -2
+      }
+    ],
+    "effects_d": [
+      {
+        "target": "BO05",
+        "delta": -2
+      }
+    ],
+    "commitment_a": [
+      {
+        "kind": "promise_hours",
+        "amount": 1,
+        "within": 48,
+        "for": "BO05"
+      }
+    ],
+    "commitment_b": null,
+    "commitment_c": null,
+    "commitment_d": null,
+    "response_a": "Customers will notice a lower bowl price.",
+    "response_b": "Do not tell the market it depends.",
+    "response_c": "Shops pay the tax at the till, too.",
+    "response_d": "Mine did, the last time it fell.",
+    "reaction_a": "Beams.",
+    "reaction_b": "Sighs.",
+    "reaction_c": "Frowns.",
+    "reaction_d": "Lifts an eyebrow.",
+    "promise_kept_text_a": "You say on the record that you back the exemption and send the shop owners the statement.",
+    "promise_kept_text_b": null,
+    "promise_kept_text_c": null,
+    "promise_kept_text_d": null,
+    "seasons": null
+  },
+  {
+    "question_id": "VQ1263",
+    "visitor_ids": [
+      "VI19"
+    ],
+    "question_text": "The ferry carries uni crates south all summer. Will a zero rate bring more crates or fewer?",
+    "choice_a": "More, and I will ask the Fisheries Agency to show it.",
+    "choice_b": "I cannot say.",
+    "choice_c": "Fewer, because buyers will wait.",
+    "choice_d": "It will not touch the ferry.",
+    "correct_choice": "A",
+    "response_right": "Prove it, and I will hang a notice on the ramp.",
+    "response_wrong": "Nobody knows, then.",
+    "reaction_right": "Pats the railing.",
+    "reaction_wrong": "Looks out at the water.",
+    "effects_a": [
+      {
+        "target": "BO14",
+        "delta": 2
+      },
+      {
+        "target": "BO07",
+        "delta": 1
+      }
+    ],
+    "effects_b": [
+      {
+        "target": "BO14",
+        "delta": -1
+      }
+    ],
+    "effects_c": [
+      {
+        "target": "BO14",
+        "delta": -2
+      }
+    ],
+    "effects_d": [
+      {
+        "target": "BO14",
+        "delta": -1
+      }
+    ],
+    "commitment_a": [
+      {
+        "kind": "promise_hours",
+        "amount": 1,
+        "within": 48,
+        "for": "BO14"
+      }
+    ],
+    "commitment_b": null,
+    "commitment_c": null,
+    "commitment_d": null,
+    "response_a": "More crates fill more days on the ramp.",
+    "response_b": "Buyers rarely wait when the price drops.",
+    "response_c": "Ferries feel every landing.",
+    "response_d": "Every shipment crosses the strait.",
+    "reaction_a": "Nods.",
+    "reaction_b": "Squints.",
+    "reaction_c": "Frowns.",
+    "reaction_d": "Shrugs.",
+    "promise_kept_text_a": "You ask the Fisheries Agency for landing counts and pass them to the ferry crews.",
+    "promise_kept_text_b": null,
+    "promise_kept_text_c": null,
+    "promise_kept_text_d": null,
+    "seasons": null
+  },
+  {
+    "question_id": "VQ1264",
+    "visitor_ids": [
+      "VI182"
+    ],
+    "question_text": "Our firm processes uni on the coast. A zero rate would reach processed uni too, correct?",
+    "choice_a": "Yes, the bill covers fresh and processed uni.",
+    "choice_b": "Only fresh uni is covered.",
+    "choice_c": "It is unclear.",
+    "choice_d": "Processors have enough support.",
+    "correct_choice": "A",
+    "response_right": "That keeps the plant lines busy.",
+    "response_wrong": "Then we lose half of the benefit.",
+    "reaction_right": "Makes a note.",
+    "reaction_wrong": "Closes the notebook.",
+    "effects_a": [
+      {
+        "target": "BO07",
+        "delta": 2
+      },
+      {
+        "target": "BO30",
+        "delta": 1
+      }
+    ],
+    "effects_b": [
+      {
+        "target": "BO07",
+        "delta": -2
+      }
+    ],
+    "effects_c": [
+      {
+        "target": "BO07",
+        "delta": -1
+      }
+    ],
+    "effects_d": [
+      {
+        "target": "BO07",
+        "delta": -2
+      }
+    ],
+    "commitment_a": [
+      {
+        "kind": "promise_hours",
+        "amount": 1,
+        "within": 48,
+        "for": "BO07"
+      }
+    ],
+    "commitment_b": null,
+    "commitment_c": null,
+    "commitment_d": null,
+    "response_a": "Good. The plant schedule depends on it.",
+    "response_b": "A half measure changes nothing for us.",
+    "response_c": "Unclear is the worst answer.",
+    "response_d": "Processors pay tax on every jar.",
+    "reaction_a": "Smiles.",
+    "reaction_b": "Frowns.",
+    "reaction_c": "Sighs.",
+    "reaction_d": "Stiffens.",
+    "promise_kept_text_a": "You confirm in writing that processed uni is covered and send the firm the section.",
+    "promise_kept_text_b": null,
+    "promise_kept_text_c": null,
+    "promise_kept_text_d": null,
+    "seasons": null
+  },
+  {
+    "question_id": "VQ1265",
+    "visitor_ids": [
+      "VI188"
+    ],
+    "question_text": "The Maritime Association wants tight checks on foreign landings. What does the bill do?",
+    "choice_a": "It pairs the exemption with an origin certificate.",
+    "choice_b": "It leaves enforcement alone.",
+    "choice_c": "It asks Customs to work harder.",
+    "choice_d": "It does not address landings.",
+    "correct_choice": "A",
+    "response_right": "That is the check we asked for.",
+    "response_wrong": "Then the exemption invites trouble.",
+    "reaction_right": "Taps the folder.",
+    "reaction_wrong": "Shakes his head slowly.",
+    "effects_a": [
+      {
+        "target": "BO07",
+        "delta": 2
+      },
+      {
+        "target": "BO05",
+        "delta": 1
+      }
+    ],
+    "effects_b": [
+      {
+        "target": "BO07",
+        "delta": -2
+      }
+    ],
+    "effects_c": [
+      {
+        "target": "BO07",
+        "delta": -1
+      }
+    ],
+    "effects_d": [
+      {
+        "target": "BO07",
+        "delta": -2
+      }
+    ],
+    "commitment_a": [
+      {
+        "kind": "promise_hours",
+        "amount": 1,
+        "within": 48,
+        "for": "BO07"
+      }
+    ],
+    "commitment_b": null,
+    "commitment_c": null,
+    "commitment_d": null,
+    "response_a": "Certificates at landing are a start.",
+    "response_b": "Without checks, foreign hulls profit first.",
+    "response_c": "Customs already stretches thin.",
+    "response_d": "Silence on landings is an answer.",
+    "reaction_a": "Nods.",
+    "reaction_b": "Frowns.",
+    "reaction_c": "Sighs.",
+    "reaction_d": "Looks away.",
+    "promise_kept_text_a": "You push for the certificate language and send the Association the amendment text.",
+    "promise_kept_text_b": null,
+    "promise_kept_text_c": null,
+    "promise_kept_text_d": null,
+    "seasons": null
+  },
+  {
+    "question_id": "VQ1266",
+    "visitor_ids": [
+      "VI191"
+    ],
+    "question_text": "Our lab tracks wild uni stocks. Will a lower tax encourage overharvesting?",
+    "choice_a": "The three-year review can check stock levels too.",
+    "choice_b": "Stocks are a separate matter.",
+    "choice_c": "The tax will not affect catch.",
+    "choice_d": "Harvesters know their limits.",
+    "correct_choice": "A",
+    "response_right": "Add stock counts to the review, and I will help design them.",
+    "response_wrong": "That is not a research answer.",
+    "reaction_right": "Adjusts her glasses.",
+    "reaction_wrong": "Puts the pen down.",
+    "effects_a": [
+      {
+        "target": "BO07",
+        "delta": 2
+      },
+      {
+        "target": "BO16",
+        "delta": 1
+      }
+    ],
+    "effects_b": [
+      {
+        "target": "BO16",
+        "delta": -1
+      }
+    ],
+    "effects_c": [
+      {
+        "target": "BO07",
+        "delta": -2
+      }
+    ],
+    "effects_d": [
+      {
+        "target": "BO07",
+        "delta": -1
+      }
+    ],
+    "commitment_a": [
+      {
+        "kind": "promise_hours",
+        "amount": 1,
+        "within": 72,
+        "for": "BO16"
+      }
+    ],
+    "commitment_b": null,
+    "commitment_c": null,
+    "commitment_d": null,
+    "response_a": "Counts by port would show any strain.",
+    "response_b": "Stocks and taxes share the same boats.",
+    "response_c": "Prices change behavior, always.",
+    "response_d": "Limits slip when prices rise.",
+    "reaction_a": "Smiles faintly.",
+    "reaction_b": "Frowns.",
+    "reaction_c": "Shakes her head.",
+    "reaction_d": "Looks doubtful.",
+    "promise_kept_text_a": "You ask for stock counts in the three-year review and send the lab the request.",
+    "promise_kept_text_b": null,
+    "promise_kept_text_c": null,
+    "promise_kept_text_d": null,
+    "seasons": null
+  },
+  {
+    "question_id": "VQ1267",
+    "visitor_ids": [
+      "VI01"
+    ],
+    "question_text": "My neighbors say the town will cut services if the uni tax disappears. Is that true?",
+    "choice_a": "It may, which is why a review and a backfill matter.",
+    "choice_b": "No, nothing will change.",
+    "choice_c": "Neighbors always worry.",
+    "choice_d": "Services have never depended on uni.",
+    "correct_choice": "A",
+    "response_right": "Then ask for the backfill, and I will tell the neighbors.",
+    "response_wrong": "That is not what the clerk told us.",
+    "reaction_right": "Writes it in a small notebook.",
+    "reaction_wrong": "Folds her arms.",
+    "effects_a": [
+      {
+        "target": "BO06",
+        "delta": 2
+      },
+      {
+        "target": "BO04",
+        "delta": 1
+      }
+    ],
+    "effects_b": [
+      {
+        "target": "BO06",
+        "delta": -2
+      }
+    ],
+    "effects_c": [
+      {
+        "target": "BO06",
+        "delta": -2
+      }
+    ],
+    "effects_d": [
+      {
+        "target": "BO06",
+        "delta": -3
+      }
+    ],
+    "commitment_a": [
+      {
+        "kind": "promise_hours",
+        "amount": 1,
+        "within": 72,
+        "for": "BO06"
+      }
+    ],
+    "commitment_b": null,
+    "commitment_c": null,
+    "commitment_d": null,
+    "response_a": "Then the neighbors will watch the review.",
+    "response_b": "The clerk does the sums every spring.",
+    "response_c": "Worry is how we notice things.",
+    "response_d": "Every sale pays something.",
+    "reaction_a": "Nods.",
+    "reaction_b": "Frowns.",
+    "reaction_c": "Sighs.",
+    "reaction_d": "Stares.",
+    "promise_kept_text_a": "You raise the backfill with the Budget Bureau and send the chair a note.",
+    "promise_kept_text_b": null,
+    "promise_kept_text_c": null,
+    "promise_kept_text_d": null,
+    "seasons": null
+  },
+  {
+    "question_id": "VQ1268",
+    "visitor_ids": [
+      "VI177"
+    ],
+    "question_text": "Our shopping street sells uni gifts to visitors. Will lower tax mean lower prices for them?",
+    "choice_a": "It should, and I will ask restaurants to pass it on.",
+    "choice_b": "Prices are the shop's business.",
+    "choice_c": "It depends on the buyers.",
+    "choice_d": "Gifts are not part of the bill.",
+    "correct_choice": "A",
+    "response_right": "Then the street will say thank you in print.",
+    "response_wrong": "That helps nobody.",
+    "reaction_right": "Smiles at the list.",
+    "reaction_wrong": "Puts the pen away.",
+    "effects_a": [
+      {
+        "target": "BO25",
+        "delta": 2
+      },
+      {
+        "target": "BO26",
+        "delta": 1
+      }
+    ],
+    "effects_b": [
+      {
+        "target": "BO25",
+        "delta": -1
+      }
+    ],
+    "effects_c": [
+      {
+        "target": "BO25",
+        "delta": -1
+      }
+    ],
+    "effects_d": [
+      {
+        "target": "BO25",
+        "delta": -2
+      }
+    ],
+    "commitment_a": [
+      {
+        "kind": "promise_hours",
+        "amount": 1,
+        "within": 48,
+        "for": "BO25"
+      }
+    ],
+    "commitment_b": null,
+    "commitment_c": null,
+    "commitment_d": null,
+    "response_a": "Visitors notice small savings.",
+    "response_b": "Shops cannot see the tax from the till.",
+    "response_c": "Buyers follow the price tag.",
+    "response_d": "Gifts and bowls share the same shelf.",
+    "reaction_a": "Beams.",
+    "reaction_b": "Shrugs.",
+    "reaction_c": "Shrugs.",
+    "reaction_d": "Frowns.",
+    "promise_kept_text_a": "You ask the guild of restaurants to pass the saving on and send the street the reply.",
+    "promise_kept_text_b": null,
+    "promise_kept_text_c": null,
+    "promise_kept_text_d": null,
+    "seasons": null
   }
 ]

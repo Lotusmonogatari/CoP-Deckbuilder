@@ -3426,3 +3426,19 @@ Checked at the **quick tier** (Cameron's new rule, 2026-12-13): the unit tests o
 | Decision! speaker and picture | DS01 and DS02 use the Floor Debate chamber (`Scene Picture` ST02). On any Decision! card with a picture, the speaker now stands on the picture (as on other screens), at 640 px tall (480 for two), set by two new Balance rows. The other Capitol scenes (DS05, DS06, DS08, DS09) keep their pictures. |
 
 **Not reproduced:** the tester's note that the three choice buttons reach x 1216 on a 1197-wide screen. On a 1080-wide test screen all three sit inside the card.
+
+## 2026-12-14: BI53 Hokkaidō Uni Promotion Act imported (Cameron's package; branch `claude/clever-goodall-aagrc8`)
+
+Checked at the **no-checks tier** for a workbook import: `python3 tools/export_data.py` says "No errors". No unit or click tests were run. Import script: `tools/workbook/archive/bi53_uni_import_2026-12-14.py` (safe to run twice).
+
+| What | Change |
+|---|---|
+| New content | Bill BI53 with six party positions, Law Effects LW104 and LW105, Library document LD162, two Vote Influence Cues, stages ST342 to ST350 (Office Hours, two committees, Town Hall, Policy Study, Media Ambush, Lobbyist, Caucus, Floor Debate), level LV125, three intro cues and thoughts, 93 opponent cue rows, 72 player cue rows, 53 transition dialogue rows with their cast and backgrounds, seven stage questions and ten visitor questions. |
+| Affinity | The package had no Affinity columns, so ST342 to ST350 each copy the column of the room they clone (ST07, ST16, ST13, ST05, ST21, ST19, ST20, ST03, ST02). A draft for Cameron to tune. |
+| Attach List | 595 edits applied: the new stage ids were appended to existing opponent, cue and question rows. |
+| Visitors narrowed (Cameron) | Only six visitors are attached to ST342: Gen Tsukamoto (VI02), Kiyoshi Murata (VI12), Tomoko Ide (VI13) from the District and Yui Sato (VI177), Rera Yamamaru (VI182), Ryota Kamiya (VI188) from the Capitol. A Capitol level draws Capitol-tagged visitors first and only fills up from the District when fewer than six are tagged there, so a six-person pool is what lets both offices appear. VI02 is also pinned to slot 1 in `level_visitor_overrides.json` (the file allows one pin per slot). The 68 other visitor attachments were left out. |
+| Dormant questions | Visitor questions for VI01, VI19, VI47 and VI191 are in the workbook but those people are not in the room, so they never ask them. Cameron can swap them in. |
+| Fixed in the package | LV125 was marked Needs Discovery = Yes, which nothing can unlock (the exporter refused it). Set to No, as in the sibling bill levels. |
+| Canon | Chinese boats may be named outright and opponents sometimes say "shadow fleet": recorded in `CANON_RULINGS.md` section 3. |
+
+**Not checked:** the voice audit on the new lines, the six lines the package flagged as 65 to 70 percent similar, the GUT bill tests and a bot trial of LV125.

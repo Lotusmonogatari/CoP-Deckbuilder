@@ -2233,5 +2233,20 @@
     "level_id": "LV124",
     "role": "District Representative",
     "cue_text": "Everyone back home is watching."
+  },
+  {
+    "level_id": "LV125",
+    "role": "Policy Research Assistant",
+    "cue_text": "Know the zero rate on Hokkaidō uni cold before you go in."
+  },
+  {
+    "level_id": "LV125",
+    "role": "Media Spokesperson",
+    "cue_text": "Whatever you say about the uni tax will be quoted."
+  },
+  {
+    "level_id": "LV125",
+    "role": "District Representative",
+    "cue_text": "Remember which harbors and towns the uni tax touches back home."
   }
 ]

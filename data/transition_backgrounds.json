@@ -403,5 +403,50 @@
     "transition_background_id": "TB82",
     "stage_id": "ST262",
     "background_id": "ST20"
+  },
+  {
+    "transition_background_id": "TB83",
+    "stage_id": "ST342",
+    "background_id": "ST07"
+  },
+  {
+    "transition_background_id": "TB84",
+    "stage_id": "ST343",
+    "background_id": "ST16"
+  },
+  {
+    "transition_background_id": "TB85",
+    "stage_id": "ST344",
+    "background_id": "ST13"
+  },
+  {
+    "transition_background_id": "TB86",
+    "stage_id": "ST345",
+    "background_id": "ST05"
+  },
+  {
+    "transition_background_id": "TB87",
+    "stage_id": "ST346",
+    "background_id": "ST21"
+  },
+  {
+    "transition_background_id": "TB88",
+    "stage_id": "ST347",
+    "background_id": "ST19"
+  },
+  {
+    "transition_background_id": "TB89",
+    "stage_id": "ST348",
+    "background_id": "ST20"
+  },
+  {
+    "transition_background_id": "TB90",
+    "stage_id": "ST349",
+    "background_id": "ST03"
+  },
+  {
+    "transition_background_id": "TB91",
+    "stage_id": "ST350",
+    "background_id": "ST02"
   }
 ]

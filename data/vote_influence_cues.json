@@ -498,5 +498,15 @@
     "bill_id": "BI50",
     "outcome_direction": "Flipped to Fail",
     "cue_text": "Your influence sank the Party Leadership Selection Act. Colleagues noted who made the difference."
+  },
+  {
+    "bill_id": "BI53",
+    "outcome_direction": "Flipped to Fail",
+    "cue_text": "Harbor towns split, and enough members would not let one product's tax cut drain a town's budget."
+  },
+  {
+    "bill_id": "BI53",
+    "outcome_direction": "Flipped to Pass",
+    "cue_text": "Your influence carried the Hokkaidō Uni Promotion Act. Colleagues noted who tipped the count."
   }
 ]

@@ -2413,5 +2413,20 @@
     "hint": null,
     "note": "Source: Yezo Song Lyrics Compendium (2026-12-08). Eight live acoustic songs by a veteran Yezo folk singer, two per season from spring to winter. Lyrics were written in kana for Suno; the kanji column is a standard-Japanese rendering for reading.",
     "video": null
+  },
+  {
+    "doc_id": "LD162",
+    "category": "law",
+    "order": 53,
+    "title": "The Hokkaidō Uni Promotion Act",
+    "title_jp": null,
+    "kicker": "LAW",
+    "body": "The Hokkaidō Uni Promotion Act sets the consumption tax on fresh and processed uni landed in Hokkaidō ports at zero.\n\nThe Keizaijiyuutō proposed it. Supporters said it helps the harbors that live on uni and gives shoppers a small break. Opponents warned that it hands one product a tax cut while towns and prefectures lose the revenue.\n\nHarvesters, restaurants and shoppers stand to gain the most, and towns, neighborhoods and care services that lose the tax give up the most. The risk critics raise most often: foreign boats landing cheap uni and dumping it on the Hokkaidō market.",
+    "party": null,
+    "unlock": "law",
+    "unlock_value": "BI53 passed",
+    "hint": "Opens once the act passes.",
+    "note": null,
+    "video": null
   }
 ]

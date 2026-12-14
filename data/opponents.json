@@ -134,7 +134,8 @@
       "ST338",
       "ST339",
       "ST340",
-      "ST341"
+      "ST341",
+      "ST349"
     ],
     "suit_1": "Appeal",
     "suit_2": "Earnest",
@@ -288,7 +289,9 @@
       "ST338",
       "ST339",
       "ST340",
-      "ST341"
+      "ST341",
+      "ST343",
+      "ST349"
     ],
     "suit_1": "Appeal",
     "suit_2": "Emotional",
@@ -331,7 +334,9 @@
       "ST127",
       "ST205",
       "ST224",
-      "ST245"
+      "ST245",
+      "ST346",
+      "ST344"
     ],
     "suit_1": "Emotional",
     "suit_2": "Appeal",
@@ -516,7 +521,8 @@
       "ST247",
       "ST205",
       "ST224",
-      "ST245"
+      "ST245",
+      "ST343"
     ],
     "suit_1": "Data Driven",
     "suit_2": "Appeal",
@@ -838,7 +844,8 @@
       "ST149",
       "ST174",
       "ST180",
-      "ST198"
+      "ST198",
+      "ST345"
     ],
     "suit_1": "Earnest",
     "suit_2": "Divisive",
@@ -974,7 +981,8 @@
       "ST149",
       "ST174",
       "ST180",
-      "ST198"
+      "ST198",
+      "ST345"
     ],
     "suit_1": "Data Driven",
     "suit_2": "Divisive",
@@ -1019,7 +1027,8 @@
       "ST149",
       "ST174",
       "ST180",
-      "ST198"
+      "ST198",
+      "ST345"
     ],
     "suit_1": "Earnest",
     "suit_2": "Appeal",
@@ -1064,7 +1073,8 @@
       "ST149",
       "ST174",
       "ST180",
-      "ST198"
+      "ST198",
+      "ST345"
     ],
     "suit_1": "Divisive",
     "suit_2": "Emotional",
@@ -3239,7 +3249,8 @@
       "ST127",
       "ST219",
       "ST244",
-      "ST254"
+      "ST254",
+      "ST344"
     ],
     "suit_1": "Earnest",
     "suit_2": "Appeal",
@@ -3275,7 +3286,8 @@
       "ST127",
       "ST219",
       "ST244",
-      "ST254"
+      "ST254",
+      "ST344"
     ],
     "suit_1": "Emotional",
     "suit_2": "Appeal",
@@ -3311,7 +3323,8 @@
       "ST127",
       "ST219",
       "ST244",
-      "ST254"
+      "ST254",
+      "ST344"
     ],
     "suit_1": "Appeal",
     "suit_2": "Duplicitous",
@@ -3347,7 +3360,8 @@
       "ST127",
       "ST219",
       "ST244",
-      "ST254"
+      "ST254",
+      "ST344"
     ],
     "suit_1": "Emotional",
     "suit_2": "Divisive",
@@ -3383,7 +3397,8 @@
       "ST127",
       "ST219",
       "ST244",
-      "ST254"
+      "ST254",
+      "ST344"
     ],
     "suit_1": "Emotional",
     "suit_2": "Duplicitous",
@@ -3419,7 +3434,8 @@
       "ST127",
       "ST219",
       "ST244",
-      "ST254"
+      "ST254",
+      "ST344"
     ],
     "suit_1": "Appeal",
     "suit_2": "Earnest",
@@ -3455,7 +3471,8 @@
       "ST127",
       "ST219",
       "ST244",
-      "ST254"
+      "ST254",
+      "ST344"
     ],
     "suit_1": "Appeal",
     "suit_2": "Emotional",
@@ -3482,7 +3499,9 @@
     "party_acronym": "KJT",
     "affiliation": "BO17",
     "role": "Committee on Agriculture",
-    "stages": null,
+    "stages": [
+      "ST344"
+    ],
     "suit_1": "Appeal",
     "suit_2": "Emotional",
     "suit_3": "Data Driven",
@@ -3569,7 +3588,8 @@
       "ST338",
       "ST339",
       "ST340",
-      "ST341"
+      "ST341",
+      "ST344"
     ],
     "suit_1": "Appeal",
     "suit_2": "Emotional",
@@ -3618,7 +3638,8 @@
       "ST235",
       "ST219",
       "ST244",
-      "ST254"
+      "ST254",
+      "ST344"
     ],
     "suit_1": "Earnest",
     "suit_2": "Emotional",
@@ -4580,7 +4601,8 @@
       "ST247",
       "ST219",
       "ST244",
-      "ST254"
+      "ST254",
+      "ST343"
     ],
     "suit_1": "Appeal",
     "suit_2": "Data Driven",
@@ -4624,7 +4646,8 @@
       "ST247",
       "ST219",
       "ST244",
-      "ST254"
+      "ST254",
+      "ST343"
     ],
     "suit_1": "Appeal",
     "suit_2": "Earnest",
@@ -4668,7 +4691,8 @@
       "ST247",
       "ST219",
       "ST244",
-      "ST254"
+      "ST254",
+      "ST343"
     ],
     "suit_1": "Emotional",
     "suit_2": "Earnest",
@@ -4712,7 +4736,8 @@
       "ST247",
       "ST219",
       "ST244",
-      "ST254"
+      "ST254",
+      "ST343"
     ],
     "suit_1": "Appeal",
     "suit_2": "Data Driven",
@@ -4756,7 +4781,8 @@
       "ST247",
       "ST219",
       "ST244",
-      "ST254"
+      "ST254",
+      "ST343"
     ],
     "suit_1": "Earnest",
     "suit_2": "Emotional",
@@ -4852,7 +4878,8 @@
       "ST338",
       "ST339",
       "ST340",
-      "ST341"
+      "ST341",
+      "ST343"
     ],
     "suit_1": "Appeal",
     "suit_2": "Earnest",
@@ -4948,7 +4975,9 @@
       "ST338",
       "ST339",
       "ST340",
-      "ST341"
+      "ST341",
+      "ST346",
+      "ST343"
     ],
     "suit_1": "Appeal",
     "suit_2": "Data Driven",
@@ -5677,7 +5706,8 @@
       "ST194",
       "ST203",
       "ST234",
-      "ST272"
+      "ST272",
+      "ST347"
     ],
     "suit_1": "Data Driven",
     "suit_2": "Divisive",
@@ -5839,7 +5869,8 @@
       "ST194",
       "ST203",
       "ST234",
-      "ST272"
+      "ST272",
+      "ST347"
     ],
     "suit_1": "Divisive",
     "suit_2": "Data Driven",
@@ -5893,7 +5924,8 @@
       "ST194",
       "ST203",
       "ST234",
-      "ST272"
+      "ST272",
+      "ST347"
     ],
     "suit_1": "Duplicitous",
     "suit_2": "Emotional",
@@ -6036,7 +6068,8 @@
       "ST175",
       "ST186",
       "ST233",
-      "ST271"
+      "ST271",
+      "ST348"
     ],
     "suit_1": "Data Driven",
     "suit_2": "Appeal",
@@ -6178,7 +6211,9 @@
       "ST186",
       "ST233",
       "ST271",
-      "ST29"
+      "ST29",
+      "ST348",
+      "ST345"
     ],
     "suit_1": "Earnest",
     "suit_2": "Appeal",
@@ -6219,7 +6254,9 @@
       "ST175",
       "ST186",
       "ST233",
-      "ST271"
+      "ST271",
+      "ST348",
+      "ST345"
     ],
     "suit_1": "Appeal",
     "suit_2": "Data Driven",
@@ -6278,7 +6315,9 @@
       "ST186",
       "ST233",
       "ST271",
-      "ST28"
+      "ST28",
+      "ST348",
+      "ST345"
     ],
     "suit_1": "Earnest",
     "suit_2": "Emotional",
@@ -6722,7 +6761,8 @@
       "ST338",
       "ST339",
       "ST340",
-      "ST341"
+      "ST341",
+      "ST349"
     ],
     "suit_1": "Earnest",
     "suit_2": "Emotional",
@@ -6928,7 +6968,8 @@
     "affiliation": "BO01",
     "role": "Party Whip's Office",
     "stages": [
-      "ST290"
+      "ST290",
+      "ST350"
     ],
     "suit_1": "Divisive",
     "suit_2": "Emotional",
@@ -6953,7 +6994,8 @@
     "affiliation": "BO01",
     "role": "Party Whip's Office",
     "stages": [
-      "ST290"
+      "ST290",
+      "ST350"
     ],
     "suit_1": "Divisive",
     "suit_2": "Emotional",
@@ -6978,7 +7020,8 @@
     "affiliation": "BO01",
     "role": "Party Whip's Office",
     "stages": [
-      "ST290"
+      "ST290",
+      "ST350"
     ],
     "suit_1": "Divisive",
     "suit_2": "Emotional",

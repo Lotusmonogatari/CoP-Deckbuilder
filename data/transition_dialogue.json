@@ -38158,5 +38158,535 @@
     "bill_id": "BI50",
     "stance": "Oppose",
     "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3709",
+    "character_id": "SF01",
+    "stage_id": null,
+    "character_line_en": "The research folder on the Hokkaidō Uni Promotion Act backs your position. The revenue table sits at the front.",
+    "player_reply_en": "Revenue table first.",
+    "bill_id": "BI53",
+    "stance": "Support",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3710",
+    "character_id": "SF01",
+    "stage_id": null,
+    "character_line_en": "The research on the Hokkaidō Uni Promotion Act gives you firm ground to oppose. The revenue table sits at the front.",
+    "player_reply_en": "Then the revenue table.",
+    "bill_id": "BI53",
+    "stance": "Oppose",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3711",
+    "character_id": "SF08",
+    "stage_id": null,
+    "character_line_en": "You will have to explain why you back the Hokkaidō Uni Promotion Act to the towns. Keep it short.",
+    "player_reply_en": "Short, and kind to towns.",
+    "bill_id": "BI53",
+    "stance": "Support",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3712",
+    "character_id": "SF08",
+    "stage_id": null,
+    "character_line_en": "You will have to explain why you oppose the Hokkaidō Uni Promotion Act to the harbors. Keep it short.",
+    "player_reply_en": "Short, and fair to harbors.",
+    "bill_id": "BI53",
+    "stance": "Oppose",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3713",
+    "character_id": "SF15",
+    "stage_id": null,
+    "character_line_en": "Harbors back home are watching how you handle the Hokkaidō Uni Promotion Act.",
+    "player_reply_en": "Then I will mind every word.",
+    "bill_id": "BI53",
+    "stance": "Support",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3714",
+    "character_id": "SF15",
+    "stage_id": null,
+    "character_line_en": "Harbors back home are watching how you handle the Hokkaidō Uni Promotion Act. Some wanted a yes.",
+    "player_reply_en": "I owe them my reasons.",
+    "bill_id": "BI53",
+    "stance": "Oppose",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3715",
+    "character_id": "PLAYER",
+    "stage_id": null,
+    "character_line_en": "I chose to back the Hokkaidō Uni Promotion Act. Now I have to answer for the towns.",
+    "player_reply_en": null,
+    "bill_id": "BI53",
+    "stance": "Support",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3716",
+    "character_id": "PLAYER",
+    "stage_id": null,
+    "character_line_en": "I chose to oppose the Hokkaidō Uni Promotion Act. Now I have to answer to the harbors.",
+    "player_reply_en": null,
+    "bill_id": "BI53",
+    "stance": "Oppose",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3717",
+    "character_id": "PLAYER",
+    "stage_id": null,
+    "character_line_en": "Since I back this bill, I must answer for foreign boats landing cheap uni on our piers.",
+    "player_reply_en": null,
+    "bill_id": "BI53",
+    "stance": "Support",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3718",
+    "character_id": "PLAYER",
+    "stage_id": null,
+    "character_line_en": "Harvesters, restaurants and shoppers are counting on this. I should not take that lightly.",
+    "player_reply_en": null,
+    "bill_id": "BI53",
+    "stance": "Support",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3719",
+    "character_id": "PLAYER",
+    "stage_id": null,
+    "character_line_en": "Since I oppose this bill, I must answer to harvesters, restaurants and shoppers who wanted relief.",
+    "player_reply_en": null,
+    "bill_id": "BI53",
+    "stance": "Oppose",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3720",
+    "character_id": "PLAYER",
+    "stage_id": null,
+    "character_line_en": "A member has to speak for the towns that lose the tax. It may as well be me.",
+    "player_reply_en": null,
+    "bill_id": "BI53",
+    "stance": "Oppose",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3721",
+    "character_id": "OPPONENT",
+    "stage_id": null,
+    "character_line_en": "Harvesters, restaurants and shoppers gain. Towns and prefectures that lose the revenue may pay.",
+    "player_reply_en": "I will ask the towns.",
+    "bill_id": "BI53",
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3722",
+    "character_id": "OPPONENT",
+    "stage_id": null,
+    "character_line_en": "Foreign boats land cheap uni and dump it on the market. That is what the harbors fear.",
+    "player_reply_en": "Then landing checks matter.",
+    "bill_id": "BI53",
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3723",
+    "character_id": "OPPONENT",
+    "stage_id": null,
+    "character_line_en": "An origin certificate and a three-year sunset clause are the cautious option.",
+    "player_reply_en": "That keeps both sides talking.",
+    "bill_id": "BI53",
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3724",
+    "character_id": "OPPONENT",
+    "stage_id": null,
+    "character_line_en": "You support it. Expect to hear that one product got a tax cut while towns lose revenue.",
+    "player_reply_en": "The divers are worth it.",
+    "bill_id": "BI53",
+    "stance": "Support",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3725",
+    "character_id": "OPPONENT",
+    "stage_id": null,
+    "character_line_en": "You oppose it. Expect to hear that you stood against the divers of Rishiri and Rebun.",
+    "player_reply_en": "I stood for the towns.",
+    "bill_id": "BI53",
+    "stance": "Oppose",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3726",
+    "character_id": "SF01",
+    "stage_id": "ST350",
+    "character_line_en": "They will call it a gift to one product. Answer with the Rebun divers who pay tax on every box they sell.",
+    "player_reply_en": "The Rebun divers.",
+    "bill_id": "BI53",
+    "stance": "Support",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3727",
+    "character_id": "SF01",
+    "stage_id": "ST350",
+    "character_line_en": "Section three asks only where the uni was landed. Ask what stops a foreign hull from tying up at a Hokkaidō pier.",
+    "player_reply_en": "The foreign hull question.",
+    "bill_id": "BI53",
+    "stance": "Oppose",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3728",
+    "character_id": "SF08",
+    "stage_id": "ST350",
+    "character_line_en": "Fisheries Cooperative crews from Kushiro are upstairs. Give them one sentence about a short summer season.",
+    "player_reply_en": "A short season, a fair tax.",
+    "bill_id": "BI53",
+    "stance": "Support",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3729",
+    "character_id": "SF08",
+    "stage_id": "ST350",
+    "character_line_en": "A no will be called hard on the divers. Offer the origin certificate and the three-year review.",
+    "player_reply_en": "Certificate and review.",
+    "bill_id": "BI53",
+    "stance": "Oppose",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3730",
+    "character_id": "PLAYER",
+    "stage_id": "ST350",
+    "character_line_en": "The uni bill is next. A short summer season should not carry a long tax bill.",
+    "player_reply_en": null,
+    "bill_id": "BI53",
+    "stance": "Support",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3731",
+    "character_id": "PLAYER",
+    "stage_id": "ST350",
+    "character_line_en": "The uni bill is next. A town's revenue should not pay for one product's discount.",
+    "player_reply_en": null,
+    "bill_id": "BI53",
+    "stance": "Oppose",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3732",
+    "character_id": "OP134",
+    "stage_id": "ST350",
+    "character_line_en": "The uni bill will come down to the coastal members. Leadership is counting on yours.",
+    "player_reply_en": "Count on it, because the divers on Rebun sell one short season a year.",
+    "bill_id": "BI53",
+    "stance": "Support",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3733",
+    "character_id": "OP134",
+    "stage_id": "ST350",
+    "character_line_en": "The Rausu harbor families say you gave them your word on the uni tax. Is that so?",
+    "player_reply_en": "It is so, and they had it before leadership asked.",
+    "bill_id": "BI53",
+    "stance": "Oppose",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3734",
+    "character_id": "OP133",
+    "stage_id": "ST350",
+    "character_line_en": "The Hakodate restaurants want a notice of the exemption posted in every window. What will they read beside your name?",
+    "player_reply_en": "Aye, and I will sign the notice at the Hakodate market myself.",
+    "bill_id": "BI53",
+    "stance": "Support",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3735",
+    "character_id": "OP133",
+    "stage_id": "ST350",
+    "character_line_en": "A Nay on the uni tax will be called a vote against the divers. Can you carry that?",
+    "player_reply_en": "I can, and I will offer an origin certificate on every landing instead.",
+    "bill_id": "BI53",
+    "stance": "Oppose",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3736",
+    "character_id": "OP132",
+    "stage_id": "ST350",
+    "character_line_en": "Leadership wants a member from a harbor town to answer the revenue argument. Will you?",
+    "player_reply_en": "I will, and my own town's pier budget will be the answer.",
+    "bill_id": "BI53",
+    "stance": "Support",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3737",
+    "character_id": "OP132",
+    "stage_id": "ST350",
+    "character_line_en": "You have been seen at the Mayors' Network meeting twice this month. Should leadership be worried about the uni tax?",
+    "player_reply_en": "Leadership should, because the mayors asked me to keep their town revenue whole.",
+    "bill_id": "BI53",
+    "stance": "Oppose",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3738",
+    "character_id": "SF01",
+    "stage_id": "ST342",
+    "character_line_en": "The co-op and a few island families are booked back to back. Expect talk of Rebun and Rausu.",
+    "player_reply_en": "I will keep each visit short.",
+    "bill_id": null,
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3739",
+    "character_id": "SF01",
+    "stage_id": "ST343",
+    "character_line_en": "Finance will want the loss on paper before it hears about divers.",
+    "player_reply_en": "Then the paper comes first.",
+    "bill_id": null,
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3740",
+    "character_id": "SF02",
+    "stage_id": "ST343",
+    "character_line_en": "The Budget Bureau sends an analyst. Keep every revenue figure within reach.",
+    "player_reply_en": "I will have them ready.",
+    "bill_id": null,
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3741",
+    "character_id": "OP07",
+    "stage_id": "ST343",
+    "character_line_en": "This committee reads a tax measure line by line. Answer the line asked.",
+    "player_reply_en": "Ask, and I will answer.",
+    "bill_id": null,
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3742",
+    "character_id": "OP47",
+    "stage_id": "ST343",
+    "character_line_en": "A zero rate sets a precedent for other products. How do you defend that?",
+    "player_reply_en": "By keeping it narrow and keeping it short.",
+    "bill_id": null,
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3743",
+    "character_id": "SF01",
+    "stage_id": "ST344",
+    "character_line_en": "Agriculture cares about boats and landings, not ledgers. Speak to the harbor.",
+    "player_reply_en": "The harbor it is.",
+    "bill_id": null,
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3744",
+    "character_id": "OP29",
+    "stage_id": "ST344",
+    "character_line_en": "The Fisheries Agency will want to know who certifies origin at landing.",
+    "player_reply_en": "A stamp at the pier, signed by the co-op.",
+    "bill_id": null,
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3745",
+    "character_id": "OP25",
+    "stage_id": "ST344",
+    "character_line_en": "Divers on the northern coast say the season is short and the work is hard.",
+    "player_reply_en": "Short seasons need fair terms.",
+    "bill_id": null,
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3746",
+    "character_id": "SF01",
+    "stage_id": "ST345",
+    "character_line_en": "The Rausu hall is packed with fishing families and town clerks, and they sit on opposite sides.",
+    "player_reply_en": "Both sides get a fair hearing.",
+    "bill_id": null,
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3747",
+    "character_id": "OP103",
+    "stage_id": "ST345",
+    "character_line_en": "Our town budget leans on every sale made at these piers.",
+    "player_reply_en": "Then let us look at the budget together.",
+    "bill_id": null,
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3748",
+    "character_id": "OP107",
+    "stage_id": "ST345",
+    "character_line_en": "Nobody here wants uni to fail. We want the town to stay open as well.",
+    "player_reply_en": "Both goals can live in one bill.",
+    "bill_id": null,
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3749",
+    "character_id": "SF02",
+    "stage_id": "ST346",
+    "character_line_en": "Researchers have prepared landing tables for Hokkaidō's four main uni ports.",
+    "player_reply_en": "Let me read them first.",
+    "bill_id": null,
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3750",
+    "character_id": "OP29",
+    "stage_id": "ST346",
+    "character_line_en": "Origin certificates work only if buyers trust them. What would persuade the buyers?",
+    "player_reply_en": "A stamp the buyers already respect.",
+    "bill_id": null,
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3751",
+    "character_id": "OP07",
+    "stage_id": "ST346",
+    "character_line_en": "The Bureau modeled a three-year sunset. It prefers a short review window.",
+    "player_reply_en": "Three years gives data without drift.",
+    "bill_id": null,
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3752",
+    "character_id": "SF01",
+    "stage_id": "ST347",
+    "character_line_en": "Reporters are waiting by the doors. One question will be about foreign boats.",
+    "player_reply_en": "I will say it plainly.",
+    "bill_id": null,
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3753",
+    "character_id": "OP111",
+    "stage_id": "ST347",
+    "character_line_en": "Chinese hulls, or the shadow fleet, whichever phrase you use, will come up. Where does the bill stand?",
+    "player_reply_en": "The bill needs checks at every landing.",
+    "bill_id": null,
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3754",
+    "character_id": "OP114",
+    "stage_id": "ST347",
+    "character_line_en": "The towns say they pay while the divers smile. What is your answer?",
+    "player_reply_en": "The review answers both sides.",
+    "bill_id": null,
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3755",
+    "character_id": "OP115",
+    "stage_id": "ST347",
+    "character_line_en": "Viewers ask why a shopper's uni should cost less than a baker's bread.",
+    "player_reply_en": "Because a short season deserves a fair tax.",
+    "bill_id": null,
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3756",
+    "character_id": "SF01",
+    "stage_id": "ST348",
+    "character_line_en": "A buyers' guild representative requested time. Treat the offer as a negotiation.",
+    "player_reply_en": "I will listen first.",
+    "bill_id": null,
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3757",
+    "character_id": "OP118",
+    "stage_id": "ST348",
+    "character_line_en": "My members pack and ship uni across the country. We like a clean exemption.",
+    "player_reply_en": "Then you will like the stamp, too.",
+    "bill_id": null,
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3758",
+    "character_id": "OP121",
+    "stage_id": "ST348",
+    "character_line_en": "The guild would sooner see no certificate at all. That is only fair.",
+    "player_reply_en": "Fair is a certificate on every box.",
+    "bill_id": null,
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3759",
+    "character_id": "SF01",
+    "stage_id": "ST349",
+    "character_line_en": "Your own party will push back where the bill is soft. Expect a hard hour.",
+    "player_reply_en": "Let the questions come.",
+    "bill_id": null,
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3760",
+    "character_id": "OP83",
+    "stage_id": "ST349",
+    "character_line_en": "I told the members this bill belongs to the coast. Show them why.",
+    "player_reply_en": "I will show them the pier.",
+    "bill_id": null,
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3761",
+    "character_id": "OP67",
+    "stage_id": "ST349",
+    "character_line_en": "Several members are uneasy about the towns. Settle that before the floor sits.",
+    "player_reply_en": "I will bring a review clause.",
+    "bill_id": null,
+    "stance": null,
+    "component_ids": null
   }
 ]

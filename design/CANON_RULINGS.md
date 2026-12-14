@@ -34,6 +34,7 @@
 | Chishima Prefecture | The whole Kuril chain, as in the 1875 Treaty of St. Petersburg, matching the Meiji-era Chishima Province. Rishiri and Rebun belong to Hokkaidō. | |
 | Chishima and Russia | **Yezo holds all the islands.** Russia tries to assert a claim and disputes them (BI05, BI23). | BI23's description and Case For now say Yezo holds the islands and Russia claims them; its "Flipped to Pass" cue was reworded to drop "won" (Batch Q). Opponent lines that defend "our claim" still fit, since a Yezo speaker defends Yezo's side. |
 | Governors | Each prefecture has a governor. **Cameron will name them; until then, title only.** | Open item (section 8). |
+| Foreign fishing boats | **Chinese boats may be named outright**, and opponents sometimes say "shadow fleet" (Cameron, 2026-12-14). | BI53's Floor Debate and transition lines use it (the uni act's worry about foreign boats landing cheap uni). |
 | Capitol | In Sapporo; never placed more exactly. | |
 | Armed forces | A regular conventional military under the Ministry of War: Army, Navy and Air Force, plus the Coast Guard. Yezo has no American-mandated pacifism. | |
 | Foreign forces | US forces are stationed in Yezo (for example Misawa). BI19 adds consultations and exercises with **no new** permanent bases. | BI19's description, Case For and "Flipped to Pass" cue say "no new permanent bases", "without adding permanent bases" and "hosting more bases" (Batch Q). Stage Questions S11 and S2585 and the Base Burden theme already assume bases exist. |
@@ -144,3 +145,4 @@ Cameron's answers to the per-organization questions. Officers and wants come fro
 |---|---|
 | 2026-12-07 | Rulings of 2026-12-06 and 2026-12-07 recorded from Cameron's "CoP Canon Rulings" document. Content Batch Q imported under them: 98 Library documents (50 laws, 22 records, 25 organizations, "Yezo at a Glance"), 47 venue lines, three Codex headings, and Cameron's BI19 and BI23 wording. |
 | 2026-12-09 | Song documents LD145 to LD161 imported from Cameron's Yezo Song Lyrics Compendium, with Yezo as エゾ in the Japanese lyrics and the ね3 concert video on LD152. |
+| 2026-12-14 | Ruling recorded: Chinese boats may be named outright and opponents may say "shadow fleet" (section 3), from the BI53 Hokkaidō Uni Promotion Act package. |

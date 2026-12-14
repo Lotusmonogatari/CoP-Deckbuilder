@@ -4262,5 +4262,87 @@
         "salience": null
       }
     ]
+  },
+  "BI53": {
+    "bill_id": "BI53",
+    "bill_name": "Hokkaidō Uni Promotion Act",
+    "bill_description": "Sets the consumption tax on fresh and processed uni landed in Hokkaidō ports at zero.",
+    "favorability_delta_supportive": 3,
+    "favorability_delta_opposed": -2,
+    "favorability_delta_neutral": 0,
+    "influence_bonus_reputation": null,
+    "influence_bonus_party_support": null,
+    "vote_requirement": null,
+    "proponent_party": "PT05",
+    "stakeholders_override": null,
+    "who_gains": "Harvesters, restaurants and shoppers",
+    "who_pays": "Towns and prefectures that lose the revenue",
+    "case_for": "It helps the harbors that live on uni and gives shoppers a small break.",
+    "case_against": "It hands one product a tax cut while towns lose revenue.",
+    "main_risk": "Foreign boats landing cheap uni and dumping it on the Hokkaidō market.",
+    "middle_ground": "An origin certificate at landing and a three-year sunset clause.",
+    "decision_scene": null,
+    "positions": [
+      {
+        "bill_id": "BI53",
+        "party_id": "PT01",
+        "votes_yes": 6,
+        "votes_no": 6,
+        "votes_abstain": 7,
+        "disposition": "Neutral",
+        "cue_text": "Divers deserve help, and so do the beds they harvest.",
+        "salience": 30
+      },
+      {
+        "bill_id": "BI53",
+        "party_id": "PT02",
+        "votes_yes": 2,
+        "votes_no": 11,
+        "votes_abstain": 1,
+        "disposition": "Opposed",
+        "cue_text": "Towns keep the piers open. Do not empty their budgets.",
+        "salience": 70
+      },
+      {
+        "bill_id": "BI53",
+        "party_id": "PT03",
+        "votes_yes": 9,
+        "votes_no": 9,
+        "votes_abstain": 9,
+        "disposition": "Neutral",
+        "cue_text": "Harbors want help, and towns want their share.",
+        "salience": 90
+      },
+      {
+        "bill_id": "BI53",
+        "party_id": "PT04",
+        "votes_yes": 2,
+        "votes_no": 2,
+        "votes_abstain": 1,
+        "disposition": "Neutral",
+        "cue_text": "The mayors and the harbors both write to us.",
+        "salience": 60
+      },
+      {
+        "bill_id": "BI53",
+        "party_id": "PT05",
+        "votes_yes": 22,
+        "votes_no": 1,
+        "votes_abstain": 2,
+        "disposition": "Supportive",
+        "cue_text": "Less tax on honest work. Start with the divers.",
+        "salience": 110
+      },
+      {
+        "bill_id": "BI53",
+        "party_id": "PT06",
+        "votes_yes": 9,
+        "votes_no": 1,
+        "votes_abstain": 1,
+        "disposition": "Supportive",
+        "cue_text": "Cut what we can, and protect our coasts.",
+        "salience": 100
+      }
+    ]
   }
 }
