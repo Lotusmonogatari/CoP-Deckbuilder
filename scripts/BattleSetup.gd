@@ -494,7 +494,16 @@ static func prefer_here(eligible: Array, count: int) -> Array:
 		return here
 	var others: Array = eligible.filter(func(visitor: Dictionary) -> bool:
 		return not Offices.is_here(visitor.get("location"), GameState.office_location))
-	return here + others.slice(0, count - here.size())
+	# The filler is drawn at random, not lowest ID first (Cameron, 2026-12-14), so a room with few people of its own office
+	# lets every eligible visitor from the other office take a turn.
+	var rng := _rng()
+	var shuffled: Array = others.duplicate()
+	for i in range(shuffled.size() - 1, 0, -1):
+		var j := rng.randi_range(0, i)
+		var swap: Variant = shuffled[i]
+		shuffled[i] = shuffled[j]
+		shuffled[j] = swap
+	return here + shuffled.slice(0, count - here.size())
 
 
 ## The hand-written pin for one level+slot from

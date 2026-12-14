@@ -3456,4 +3456,4 @@ Checked at **no checks** for the merge, as Cameron asked: `python3 tools/export_
 | Content | VQ1259 to VQ1268 (BI53) now carry Bill ID BI53. |
 | Guide | `design/CONTENT_GUIDE.md` (the Seasons note) explains the column. |
 
-**Not changed:** the LV125 room still seats six visitors. The game fills a Capitol room with the lowest-numbered District visitors when fewer than six Capitol visitors qualify, so a pool wider than six would leave the later ones out; VI01, VI19, VI47 and VI191 stay unattached for that reason, and their questions (now safely scoped) wait for them.
+**Then, the same day (Cameron: "Yes"):** when a room has too few visitors of the player's office, the game now fills it with other-office visitors **at random** instead of lowest ID first (`BattleSetup.prefer_here`, all levels). LV125 therefore seats the four formerly dormant visitors too (VI01, VI19, VI47, VI191): ten eligible, three Capitol and seven District, six drawn into the pool and five seated each time. Quick tier: `test_offices_content`, `test_visitor_question_bills`, `test_bill_visitors` and `test_bill_stages` pass (24 tests); no click tests were run.

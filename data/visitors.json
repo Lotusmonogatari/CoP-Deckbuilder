@@ -42,7 +42,8 @@
       "ST275",
       "ST276",
       "ST281",
-      "ST282"
+      "ST282",
+      "ST342"
     ],
     "reward": [
       {
@@ -1281,7 +1282,8 @@
       "ST275",
       "ST276",
       "ST281",
-      "ST282"
+      "ST282",
+      "ST342"
     ],
     "reward": [
       {
@@ -2353,7 +2355,8 @@
     "romaji": "Nakaura Daigo",
     "title": "Boat Captain",
     "stages": [
-      "ST108"
+      "ST108",
+      "ST342"
     ],
     "reward": [
       {
@@ -7909,7 +7912,8 @@
       "ST275",
       "ST276",
       "ST281",
-      "ST282"
+      "ST282",
+      "ST342"
     ],
     "reward": [
       {
