@@ -129695,7 +129695,7 @@
     "verb": null,
     "stage_ids": null,
     "cue_1": "The Budget Bureau counts collection fees among the items that rise annually.",
-    "cue_2": "The Environment Ministry already keeps a landfill register that the plan would build on.",
+    "cue_2": "The Ministry of the Environment already keeps a landfill register that the plan would build on.",
     "cue_3": "A duplicate route in one town costs fuel every day of the year.",
     "cue_4": "A five-year review gives the Bureau enough pickups to compare.",
     "cue_5": "Gate fees by town are public, and they differ widely.",
@@ -129732,7 +129732,7 @@
     "stage_ids": null,
     "cue_1": "Joint collection, transfer and disposal covers the full route from bin to landfill.",
     "cue_2": "Ratepayers would face lower fees, and the landfill register would confirm it.",
-    "cue_3": "Landfill counts at the Environment Ministry are open to inspection.",
+    "cue_3": "Landfill counts at the Ministry of the Environment are open to inspection.",
     "cue_4": "Require a cost statement from every town each quarter, and hold me to it.",
     "cue_5": "One year of pickup records would tell us nearly everything.",
     "bill_ids": [
@@ -129823,7 +129823,7 @@
     "cue_1": "A local share would suit everyone, I'm told, yet nobody has drafted one.",
     "cue_2": "The opt-out has fans who say little, I hear.",
     "cue_3": "I'm told the haulers can be persuaded by a modest guarantee.",
-    "cue_4": "I hear the Environment Ministry has a spare budget line.",
+    "cue_4": "I hear the Ministry of the Environment has a spare budget line.",
     "cue_5": "A compromise is under discussion, I'm told. Naturally, I know nothing.",
     "bill_ids": [
       "BI55"
@@ -130018,7 +130018,7 @@
     "suit": "Data Driven",
     "verb": null,
     "stage_ids": null,
-    "cue_1": "The Environment Ministry has not published the route length for any remote town.",
+    "cue_1": "The Ministry of the Environment has not published the route length for any remote town.",
     "cue_2": "The new contract would need a local-share line the bill does not provide.",
     "cue_3": "Small haulers hold decades of route knowledge, and the bill pays for depots instead.",
     "cue_4": "An outside count would give the Bureau data it does not have today.",
@@ -130147,7 +130147,7 @@
     "cue_1": "Everybody likes the idea of an opt-out, I'm told, but not one draft has surfaced.",
     "cue_2": "A local-share clause has admirers who keep it quiet, I hear.",
     "cue_3": "The sponsors are said to bend for a small amendment, I'm told.",
-    "cue_4": "I hear an Environment Ministry drawer holds a spare fund.",
+    "cue_4": "I hear a Ministry of the Environment drawer holds a spare fund.",
     "cue_5": "Word of a compromise reached me by pigeon, I'm told.",
     "bill_ids": [
       "BI55"
@@ -130222,7 +130222,7 @@
     "stage_ids": [
       "ST363"
     ],
-    "cue_1": "A longer route is a scheduling matter for the Environment Ministry, and I support funding it. It is no reason to keep two systems.",
+    "cue_1": "A longer route is a scheduling matter for the Ministry of the Environment, and I support funding it. It is no reason to keep two systems.",
     "cue_2": "I hear the worry about big operators, and I answer it with a bidding rule.",
     "cue_3": "I do not accept that a joint service ends local hauling.",
     "cue_4": "Any mayor is welcome to go through section three with me line by line.",
@@ -130365,7 +130365,7 @@
     "cue_1": "The Budget Bureau lists collection and landfill fees among the fastest-growing costs for northern towns. Where does the member see a saving in the status quo?",
     "cue_2": "Show me one town where a missed pickup is fixed inside a day under today's system. Does the member have one?",
     "cue_3": "Overlapping routes burn fuel in every town. What does the member say a fair duplicate figure is?",
-    "cue_4": "The Environment Ministry already tracks landfill space. What does the member say the Act adds to that count?",
+    "cue_4": "The Ministry of the Environment already tracks landfill space. What does the member say the Act adds to that count?",
     "cue_5": "A joint plan finds an empty transfer station in minutes, and separate plans take years. Where is the harm in the Act?",
     "bill_ids": [
       "BI55"
@@ -130384,7 +130384,7 @@
     ],
     "cue_1": "A yearly outside report on missed pickups and spending would settle every cost line. I will back it.",
     "cue_2": "Add a figure for the local-hauler share, and the numbers will answer the objection.",
-    "cue_3": "The Environment Ministry can measure route distance on both sides of the change. Within five years the record will exist.",
+    "cue_3": "The Ministry of the Environment can measure route distance on both sides of the change. Within five years the record will exist.",
     "cue_4": "A service report attached to section two would earn my vote, with the Budget Bureau publishing it.",
     "cue_5": "Five years of pickup logs would give us a fair verdict, and a review clause is acceptable to me.",
     "bill_ids": [
@@ -130404,7 +130404,7 @@
     ],
     "cue_1": "Your figure counts the contracts. Mine counts the tonnes already sent to a full landfill.",
     "cue_2": "A missed pickup is already a breach of contract. The bill leaves the penalties where they are.",
-    "cue_3": "Your forecast has no fuel saving. Fewer routes cost less, and the Environment Ministry knows it.",
+    "cue_3": "Your forecast has no fuel saving. Fewer routes cost less, and the Ministry of the Environment knows it.",
     "cue_4": "The haulers' figures assume every contract is lost. A local share says otherwise.",
     "cue_5": "The costing is large, and the landfill clock is short. Please reconcile the two.",
     "bill_ids": [
@@ -130722,7 +130722,7 @@
     "stage_ids": [
       "ST363"
     ],
-    "cue_1": "The Environment Ministry has not published a collection cost for any single northern town. Where does the sponsor see the saving?",
+    "cue_1": "The Ministry of the Environment has not published a collection cost for any single northern town. Where does the sponsor see the saving?",
     "cue_2": "Show me one regional contract where the local share stayed above half. Does the sponsor have one?",
     "cue_3": "Distant depots add kilometres to every remote route. What does the sponsor say a fair extra distance is?",
     "cue_4": "The Budget Bureau's own note leaves out the cost of transition. What does the sponsor say the Act adds to it?",
@@ -130744,7 +130744,7 @@
     ],
     "cue_1": "A once-a-year outside report on pickups per town would end the argument over cost. I would back that.",
     "cue_2": "Set a floor under the local-hauler share, and the figures would reply to the objection.",
-    "cue_3": "Over five years the Environment Ministry can log every route's length and publish the change.",
+    "cue_3": "Over five years the Ministry of the Environment can log every route's length and publish the change.",
     "cue_4": "I could back section four if an opt-out is attached and the Budget Bureau prices it.",
     "cue_5": "By year three, we will have enough records to judge. A review clause is acceptable.",
     "bill_ids": [

@@ -489,6 +489,19 @@ Names are `{ID}_{expression}.png` in the character's folder, expression in lower
 | 29 | **State the Floor Vote baseline and why.** Yes, No and Abstain per party; the total before influence; whether the bill passes or fails on its own; and what the player must change (for example, "49 Yes, two short: persuade two members"). The guide sets no direction: recent bills sit at 38 to 50 Yes (BI53 50, BI54 38, BI55 49), older ones from 25 to 72. Do not cite a "note" from Cameron unless it is quoted. | BI56 said "per your note" for a baseline of 53 Yes, which already passes. |
 | 30 | **Do not substitute characters.** If the bill needs a person who does not exist (a trainer, an influencer), ask Cameron to add one; do not borrow a celebrity visitor whose own questions concern something else (VI168 is Doki Doki Picante Pulse's brand ambassador). | BI56 used VI168 as the trainer stand-in. |
 | 31 | **The Attach List is mechanical.** Every pool row of a stage's generic family room gains the new stage (Opponent Cues, Player Cues, Stage Questions) and the visitors gain the level's non-combat room. Send exactly that, never a row scoped to another bill, and **omit the Opponents rows**: the Room Cast already sets every cast. (Proposed, waiting for Cameron: the importer derives the pool rows from the QA line's family rooms, so a package sends only the visitor rows.) | BI56 sent 683 mirrored rows; 41 duplicated the Room Cast. |
+| 32 | **Every cloned stage copies its family room's Background ID**: the Stages column `Background ID` holds the family room's stage ID (ST19, ST07, ST21, ST04, ST06, ST03, ST02, a committee room), or a list of outside scenes for a walkabout. A stage with a blank Background ID has no picture and fails `test_bill_stages`. | BI56's seven stages had no Background ID column. |
+
+### Checks every bill import must pass (run by Claude on a scratch copy before assessing, and again after the import)
+
+| Check | What it catches |
+|---|---|
+| `python3 tools/export_data.py` | Unknown IDs, missing Affinity, Text keys, cross-references |
+| `tests/test_canon_names.gd` | "Environment Ministry", "Health Ministry", "Finance Committee": any made-up ministry or committee |
+| `tests/test_bill_stages.gd`, `test_bill_content.gd`, `test_bill_visitors.gd`, `test_visitor_question_bills.gd` | Backgrounds, minimum cue and question counts, visitor attachment |
+| `tests/test_spoken_no_game_terms.gd` | Characters naming "level", "turn", "threshold" |
+| A search for British spellings and for names of bodies not in `CANON_RULINGS.md` section 6 | What the tests cannot see |
+
+The BI54 and BI55 imports were first merged without `test_canon_names.gd` and left 26 lines wrong ("Environment Ministry", "Finance Committee"); they were corrected on 2026-12-14 (Ministry of the Environment, Committee on Finance). Do not narrow this list.
 
 ### How a package is sent
 
