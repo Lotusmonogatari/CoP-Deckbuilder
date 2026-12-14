@@ -26,10 +26,13 @@ ap.add_argument("package")
 ap.add_argument("--drop-visitors", default="")
 ap.add_argument("--mirror-opponents", action="append", default=[])
 ap.add_argument("--set", action="append", default=[])
+ap.add_argument("--skip-keys", default="", help="comma list of new-row keys left out of the import (for example TC517,TD3838)")
+ap.add_argument("--affinity-from", default="", help="NEW=SOURCE,... overrides the QA tab's cloned-rooms line (use the generic family room)")
 args = ap.parse_args()
 
-SKIP_TABS = {"README", "QA", "Attach List"}
+SKIP_TABS = {"README", "QA", "Attach List", "Room Cast"}
 DROP = {v.strip() for v in args.drop_visitors.split(",") if v.strip()}
+SKIP = {v.strip() for v in args.skip_keys.split(",") if v.strip()}
 w = WB("design/Game_Workbook.xlsx")
 pk = openpyxl.load_workbook(args.package, data_only=True)
 
@@ -44,7 +47,7 @@ for ws in pk:
         continue
     hl = hdr_letters(ws.title)
     heads = [c.value for c in ws[1]]
-    rows = [r for r in ws.iter_rows(min_row=2, values_only=True) if r[0] not in (None, "")]
+    rows = [r for r in ws.iter_rows(min_row=2, values_only=True) if r[0] not in (None, "") and str(r[0]) not in SKIP]
     if not rows:
         continue
     try:
@@ -62,7 +65,10 @@ for ws in pk:
 sources = {}
 for r in pk["QA"].iter_rows(values_only=True):
     if r[0] and str(r[0]).startswith("Cloned source rooms"):
-        sources = dict(re.findall(r"(ST\d+)<-(ST\d+)", str(r[2])))
+        sources = dict(re.findall(r"(ST\d+)<-(ST\d+)", " ".join(str(c) for c in r if c)))   # the list may sit in any cell of the row
+for pair in [p for p in args.affinity_from.split(",") if p.strip()]:
+    new_stage, source_stage = pair.split("=")
+    sources[new_stage.strip()] = source_stage.strip()
 arows = w.rows("Affinity")
 col_of = {v: k for k, v in arows[1].items()}
 last = max(col2n(c) for c in arows[1])
@@ -107,6 +113,16 @@ for spec in args.mirror_opponents:
         if row > 1 and source in [s.strip() for s in str(cells.get(letter, "")).split(";")]:
             n += append_stage("Opponents", cells["A"], "Stage", [new])
     print(f"mirrored {source} -> {new}: {n} opponents")
+
+# 4b. A "Room Cast" tab (Stage ID, Opponent ID, Reason) sets each listed room's cast exactly.
+if "Room Cast" in pk.sheetnames:
+    from cast_tools import set_room_cast
+    cast = {}
+    for r in pk["Room Cast"].iter_rows(min_row=2, values_only=True):
+        if r[0] and r[1]:
+            cast.setdefault(str(r[0]), []).append(str(r[1]))
+    for stage_id, ids in cast.items():
+        print("room cast", stage_id, len(ids), "people (added, removed):", set_room_cast(w, stage_id, ids))
 
 # 5. One-off cell overwrites.
 for spec in args.set:

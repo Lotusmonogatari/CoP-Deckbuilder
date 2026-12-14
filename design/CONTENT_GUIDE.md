@@ -439,32 +439,53 @@ A **Venue Milestones** row's Result Text is shown on a card of its own ("Milesto
 
 Names are `{ID}_{expression}.png` in the character's folder, expression in lower case (capitals are read too): `neutral` first, then `attacking`, `guarding`, `gaining`, `damaged`, optionally `defeated`. A face that is not drawn falls back to the neutral, so a scene or an event that asks for an attacking face is safe. **Head shots** are for the floor vote's party leaders only: `{ID}_head_{expression}.png` (or `{ID}_{expression}_head.png`), 1024 x 1024, plain (the game draws the party-colour frame and fade). Full detail: art.json's README. Which pictures the floor vote still needs: the five leaders OP91, OP27, OP80, OP83, OP67 (neutral at least).
 
-## Checklist for a content package: a bill and its level (2026-12-14, from the BI53 import)
+## Checklist for a content package: a bill and its level (revised 2026-12-14)
 
-Send this with a package so it imports without rework. Everything in a package is a draft for Cameron.
+**Principle (Cameron, 2026-12-14): build every room for the bill; take rules from the generic family room, never from another bill's room.** The first three packages (BI53 to BI55) copied rooms from earlier bills: BI54 and BI55 named another bill's Office Hours, committee, press, study and floor rooms as their "source" (ST101, ST189, ST187, ST292 and so on), so a room inherited that bill's cast and Affinity, and the study sessions and floor debates ended up with two-person pools or with the party whips as the only speakers. Everything below exists to stop that. Everything in a package is a draft for Cameron.
+
+### What is inherited, what is customized
+
+| Part of a room | Inherit | Customize for the bill |
+|---|---|---|
+| Rules and numbers (turns, hand, threshold, bar, Stage Type) | The **generic family room's** row: ST02 Floor Debate, ST03 Caucus, ST04 Press Conference, ST07 Office Hours, ST16 and ST17 and the other committee rooms, ST19 Media Ambush, ST20 Lobbyist, ST21 Policy Study, ST05 Town Hall, ST267 Constituency Walkabout. Never another bill's room. | A threshold or turn limit that suits the bill's difficulty, with a one-line reason. |
+| **Affinity** (suit multipliers) | Start from the family room's column. | Then choose two suits up, two down and two level for what this bill's room rewards, and say why in the QA tab. |
+| **Cast** (the people drawn for the room) | Nothing. | A **Room Cast** tab (see below): members of parliament whose committee the bill touches, spread across the parties, each with a reason. |
+| Cues and questions | The family room's shared pool rows get the new stage id (mechanical). | The bill's own lines, tagged with its Bill ID, are the content. |
+| Visitors | Nothing. | About ten themed visitors by Location (rule 6). |
+| Transition speakers | Wildcard speakers and `OPPONENT` lines. | Room-scoped speakers who suit the room, each with at least one line. |
+
+### The rules
 
 | # | Rule | Why |
 |---|---|---|
-| 1 | A bill level has `Needs Discovery = No`; leave Weekend OK and Event Only as the sibling bill levels have them. | `Yes` needs an event choice or a Host Org to unlock the level; the exporter refuses a level nothing can unlock. |
-| 2 | Stage Questions for a bill carry the **Bill ID** and **no Stage ID**; write at least four per bill. | The tests count a bill's questions by Bill ID, and every room in the level can then ask them. |
-| 3 | Give every new stage an **Affinity** column, or name the room it clones so it can be copied. | The exporter errors on a stage with no Affinity column. |
+| 1 | The level has `Needs Discovery = No` unless the package ships discovery events (Events and Event Choices rows whose choice has `Unlocks Level`); then `Yes`. Leave Weekend OK and Event Only as the sibling bill levels have them. | `Yes` with nothing to unlock the level is refused by the exporter. |
+| 2 | Stage Questions for a bill carry the **Bill ID** and **no Stage ID**; write at least four. | The tests count a bill's questions by Bill ID, and every room can then ask them. |
+| 3 | Every new stage gets an **Affinity** column. The QA tab line `Cloned source rooms: ST361<-ST04; ST362<-ST21 ...` names the **generic family room** each copies; the importer copies that column. | The exporter errors on a stage with no Affinity column. |
 | 4 | Use the workbook's exact header text and real numbers; no formulas in the Stages tab (Win %, Segment check, Favored suit). | Hand-copied shared formulas make Excel ask to repair the file. |
-| 5 | A Visitor Question that names a bill or its subject carries a **Bill ID** (see "Seasonal visitor questions" above). | Without one, an everyday visitor asks it in every Office Hours room they attend. |
-| 6 | Attach visitors to the level's Office Hours room by their **Location**. A Capitol level draws Capitol-tagged visitors first and fills from the District only when fewer than six qualify, at random. Attach about ten themed visitors from both offices rather than all 74. | Otherwise District visitors almost never appear in a Capitol level. |
-| 7 | A level slot takes **one** visitor pin (`level_visitor_overrides.json`). | The pin file is keyed by level and slot. |
-| 8 | List any new canon in the README as a **question** for Cameron, not as a ruling. | Canon is his call (`CANON_RULINGS.md`). |
-| 9 | Run `python3 tools/voice_audit.py` or the equivalent, and list lines that are 65 to 70 percent similar to existing ones. | The Voice and Tone Guide is the standard for spoken lines. |
-| 10 | State the intended Floor Vote baseline (BI53: 50 Yes against a majority of 51). | It saves a question. |
-| 11 | Mark Japanese names that need Cameron's check. | His Japanese is the authority. |
+| 5 | A Visitor Question that names a bill or its subject carries a **Bill ID**. | Otherwise it is asked in every Office Hours room the visitor attends. |
+| 6 | Attach visitors by Location. **"Either" counts as local in both offices.** Rooms draw from visitors local to the player's office and add random visitors from the other office only when fewer than (seats + 1) are local. Count local = this office's tag + Either, and keep it at (seats) or fewer so the other office appears. Attach the visitors to the level's **own** first room's Stage ID. | BI53, BI54 and BI55 each miscounted this once. |
+| 7 | A level slot takes one visitor pin (`level_visitor_overrides.json`). | The pin file is keyed by level and slot. |
+| 8 | List new canon in the README as a **question**. | Canon is Cameron's call (`CANON_RULINGS.md`). |
+| 9 | Run `python3 tools/voice_audit.py` or the equivalent; list lines 65 to 70 percent similar to existing ones. | The Voice and Tone Guide is the standard for spoken lines. |
+| 10 | State the intended Floor Vote baseline. | It saves a question. |
+| 11 | Mark Japanese names for Cameron's check. | His Japanese is the authority. |
+| 12 | **The source of every cloned room is a generic family room**, never another bill's. | Prior bills' rooms carry their cast, Affinity and cue scoping. |
+| 13 | **Send a Room Cast tab** (Stage ID, Opponent ID, Reason) for every combat room, using existing people. A **policy study** needs at least 8 eligible people, a **committee** room its committee's members, a **press** room journalists, a **lobbyist** room lobbyists and organization members. | The importer sets each room's cast exactly from the tab; copying another room's pool is what produced two-person pools. |
+| 14 | **A floor debate seats members of parliament only**: no party whips, journalists or lobbyists. Choose the party leaders plus members of the committees the bill touches, one or two per party. | Cameron, 2026-12-14. (Whips speak in the whip scenes and the vote, not in the debate. Older floor debates still list whips as transition speakers; they were left as they are.) |
+| 15 | **Write at least one room-scoped transition line for each Room Cast speaker you name in Transition Cast**, and none for people who will not be seated in that room. | A cast member with no line never speaks. |
+| 16 | **Discovery events** (EV, Event Choices) need real Decline results: add Text rows `event.decline.EVxxx` (the Decline choice reads them). | The exporter errors on an unknown text key. |
 
-**Next free IDs (2026-12-14, after BI53; check the workbook before assigning):** BI54, ST351, LV126, LW106, LD163, OC8531, PL6127, TD3762, TC495, TB92, VQ1269, S2987.
+### How a package is sent
 
-**Attach List format (2026-12-14, from the BI54 import; a proposal, not yet supported by the importer).** In the BI54 package most edits were just "this row already lists the room this stage clones, so it also lists the new stage". Checked against the data: all 14 cue groups (Opponent Cues and Player Cues) matched the cloned room's own rows exactly; the Stage Questions groups missed two rows each; the Opponents groups differed in 7 of 8 rooms (a smaller or larger cast, chosen by hand). A package could therefore send rules instead of one row per edit, plus short exception lists:
+1. One tab per table, with the real workbook headers: Floor Vote Bills, Floor Vote Party Positions, Law Effects, Library Documents, Vote Influence Cues, Stage Questions, Stages, Levels, Level Intro Cues, Level Intro Thoughts, Opponent Cues, Player Cues, Transition Dialogue, Transition Cast, Transition Backgrounds, Visitor Questions. Optional: Events, Event Choices, Text.
+2. **Room Cast** tab (rule 13). **Attach List** tab (Tab, Row key, Column, Action, Append value, Reason) for the generic pool rows of each family room, and the visitors.
+3. README (scope, canon questions, Japanese names, baseline, next free IDs) and QA (counts, the rule check, similar lines, cloned family rooms, a short reason for each Affinity change and each cast).
+4. Cameron assesses it first; after his answers the importer applies it and the export check runs.
 
-| Table | Columns | Meaning |
-|---|---|---|
-| Clone Rules | New Stage, Source Stage, Tabs | Every row in the named tabs (Opponent Cues, Player Cues, Stage Questions) that lists the Source Stage also lists the New Stage. |
-| Pool Exceptions | New Stage, Tab, Row key, Add or Remove | The rows that differ from their source, including each room's cast of Opponents. |
-| Visitors | Level, Visitor ID | The themed visitors for the level's own Office Hours room, **using the new room's Stage ID** (the BI54 Attach List used ST342, BI53's room, by mistake: check the id in the new level). |
+Importer: `python3 tools/workbook/import_bill_package.py PACKAGE.xlsx [--drop-visitors ...] [--skip-keys ...] [--affinity-from NEW=FAMILY,...] [--mirror-opponents NEW=SOURCE] [--set "Tab:Key:Header=value"]`. A Room Cast tab is applied automatically. `tools/workbook/cast_tools.py` has `set_room_cast` and `pick_members` (committee members spread across the parties) for drafting a cast.
 
-Until the importer reads these tables, keep sending the Attach List as before. `tools/workbook/import_bill_package.py` today applies Attach List rows, takes the Affinity sources from the QA tab's "Cloned source rooms" line, and mirrors one room's cast onto another with `--mirror-opponents NEW=SOURCE`.
+### Attach List: a proposal still waiting
+
+Most Attach List rows are "this row lists the family room, so it also lists the new stage". A shorter format (Clone Rules: New Stage, Source Stage, Tabs) would send about nine rules instead of hundreds of rows, but the importer does not read it yet, so keep sending Attach List rows. The Clone Rules source must be a generic family room (rule 12).
+
+**Next free IDs (2026-12-14, after BI55; check the workbook first):** BI56, ST364, LV128, LW110, LD165, OC8719, PL6271, TD3854, TC520, TB104, VQ1289, S3001, EV137.
