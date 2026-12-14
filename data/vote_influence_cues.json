@@ -518,5 +518,15 @@
     "bill_id": "BI54",
     "outcome_direction": "Flipped to Pass",
     "cue_text": "Your influence carried the Government Records Digitization Act. Colleagues noted who tipped the count."
+  },
+  {
+    "bill_id": "BI55",
+    "outcome_direction": "Flipped to Fail",
+    "cue_text": "Enough members would not hand a remote town's trash route to a distant depot."
+  },
+  {
+    "bill_id": "BI55",
+    "outcome_direction": "Flipped to Pass",
+    "cue_text": "Your influence carried the Joint Waste Service Act. Colleagues noted who tipped the count."
   }
 ]

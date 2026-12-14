@@ -38390,66 +38390,6 @@
     "component_ids": null
   },
   {
-    "transition_dialogue_id": "TD3732",
-    "character_id": "OP134",
-    "stage_id": "ST350",
-    "character_line_en": "The uni bill will come down to the coastal members. Leadership is counting on yours.",
-    "player_reply_en": "Count on it, because the divers on Rebun sell one short season a year.",
-    "bill_id": "BI53",
-    "stance": "Support",
-    "component_ids": null
-  },
-  {
-    "transition_dialogue_id": "TD3733",
-    "character_id": "OP134",
-    "stage_id": "ST350",
-    "character_line_en": "The Rausu harbor families say you gave them your word on the uni tax. Is that so?",
-    "player_reply_en": "It is so, and they had it before leadership asked.",
-    "bill_id": "BI53",
-    "stance": "Oppose",
-    "component_ids": null
-  },
-  {
-    "transition_dialogue_id": "TD3734",
-    "character_id": "OP133",
-    "stage_id": "ST350",
-    "character_line_en": "The Hakodate restaurants want a notice of the exemption posted in every window. What will they read beside your name?",
-    "player_reply_en": "Aye, and I will sign the notice at the Hakodate market myself.",
-    "bill_id": "BI53",
-    "stance": "Support",
-    "component_ids": null
-  },
-  {
-    "transition_dialogue_id": "TD3735",
-    "character_id": "OP133",
-    "stage_id": "ST350",
-    "character_line_en": "A Nay on the uni tax will be called a vote against the divers. Can you carry that?",
-    "player_reply_en": "I can, and I will offer an origin certificate on every landing instead.",
-    "bill_id": "BI53",
-    "stance": "Oppose",
-    "component_ids": null
-  },
-  {
-    "transition_dialogue_id": "TD3736",
-    "character_id": "OP132",
-    "stage_id": "ST350",
-    "character_line_en": "Leadership wants a member from a harbor town to answer the revenue argument. Will you?",
-    "player_reply_en": "I will, and my own town's pier budget will be the answer.",
-    "bill_id": "BI53",
-    "stance": "Support",
-    "component_ids": null
-  },
-  {
-    "transition_dialogue_id": "TD3737",
-    "character_id": "OP132",
-    "stage_id": "ST350",
-    "character_line_en": "You have been seen at the Mayors' Network meeting twice this month. Should leadership be worried about the uni tax?",
-    "player_reply_en": "Leadership should, because the mayors asked me to keep their town revenue whole.",
-    "bill_id": "BI53",
-    "stance": "Oppose",
-    "component_ids": null
-  },
-  {
     "transition_dialogue_id": "TD3738",
     "character_id": "SF01",
     "stage_id": "ST342",
@@ -38920,66 +38860,6 @@
     "component_ids": null
   },
   {
-    "transition_dialogue_id": "TD3785",
-    "character_id": "OP134",
-    "stage_id": "ST359",
-    "character_line_en": "The records bill will come down to the reform-minded members. Leadership is counting on yours.",
-    "player_reply_en": "Count on it, because citizens in my district ask for files every month.",
-    "bill_id": "BI54",
-    "stance": "Support",
-    "component_ids": null
-  },
-  {
-    "transition_dialogue_id": "TD3786",
-    "character_id": "OP134",
-    "stage_id": "ST359",
-    "character_line_en": "The clerks in Asahikawa say you gave them your word on the records bill. Is that so?",
-    "player_reply_en": "It is so, and they had it before leadership asked.",
-    "bill_id": "BI54",
-    "stance": "Oppose",
-    "component_ids": null
-  },
-  {
-    "transition_dialogue_id": "TD3787",
-    "character_id": "OP133",
-    "stage_id": "ST359",
-    "character_line_en": "The National Media wants your name beside the records bill. What will they read?",
-    "player_reply_en": "Aye, and I will brief them myself.",
-    "bill_id": "BI54",
-    "stance": "Support",
-    "component_ids": null
-  },
-  {
-    "transition_dialogue_id": "TD3788",
-    "character_id": "OP133",
-    "stage_id": "ST359",
-    "character_line_en": "A Nay on the records bill will be called a vote against transparency. Can you carry that?",
-    "player_reply_en": "I can, and I will offer an audit and a phase-in instead.",
-    "bill_id": "BI54",
-    "stance": "Oppose",
-    "component_ids": null
-  },
-  {
-    "transition_dialogue_id": "TD3789",
-    "character_id": "OP132",
-    "stage_id": "ST359",
-    "character_line_en": "Leadership wants a member from a town office to answer the staffing argument. Will you?",
-    "player_reply_en": "I will, and my own clerks will be the answer.",
-    "bill_id": "BI54",
-    "stance": "Support",
-    "component_ids": null
-  },
-  {
-    "transition_dialogue_id": "TD3790",
-    "character_id": "OP132",
-    "stage_id": "ST359",
-    "character_line_en": "You were seen at the Labor Federation meeting twice this month. Should leadership worry about the records bill?",
-    "player_reply_en": "Leadership should, because the unions asked me to keep their members employed.",
-    "bill_id": "BI54",
-    "stance": "Oppose",
-    "component_ids": null
-  },
-  {
     "transition_dialogue_id": "TD3791",
     "character_id": "SF01",
     "stage_id": "ST351",
@@ -39215,6 +39095,306 @@
     "stage_id": "ST358",
     "character_line_en": "Several members are uneasy about the clerks. Settle that before the floor sits.",
     "player_reply_en": "I will bring a retraining clause.",
+    "bill_id": null,
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3815",
+    "character_id": "SF01",
+    "stage_id": null,
+    "character_line_en": "The research folder on the Joint Waste Service Act backs your position. The route map sits at the front.",
+    "player_reply_en": "Route map first.",
+    "bill_id": "BI55",
+    "stance": "Support",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3816",
+    "character_id": "SF01",
+    "stage_id": null,
+    "character_line_en": "The research on the Joint Waste Service Act gives you firm ground to oppose. The contract list sits at the front.",
+    "player_reply_en": "Then the contract list.",
+    "bill_id": "BI55",
+    "stance": "Oppose",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3817",
+    "character_id": "SF08",
+    "stage_id": null,
+    "character_line_en": "You will have to explain why you back the waste bill to the mayors. Keep it short.",
+    "player_reply_en": "Short, and kind to mayors.",
+    "bill_id": "BI55",
+    "stance": "Support",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3818",
+    "character_id": "SF08",
+    "stage_id": null,
+    "character_line_en": "You will have to explain why you oppose the waste bill to the Chamber of Commerce. Keep it short.",
+    "player_reply_en": "Short, and fair to the Chamber.",
+    "bill_id": "BI55",
+    "stance": "Oppose",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3819",
+    "character_id": "SF15",
+    "stage_id": null,
+    "character_line_en": "Voters back home are watching how you handle the Joint Waste Service Act.",
+    "player_reply_en": "Then I will mind every word.",
+    "bill_id": "BI55",
+    "stance": "Support",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3820",
+    "character_id": "SF15",
+    "stage_id": null,
+    "character_line_en": "Voters back home are watching how you handle the Joint Waste Service Act. Some wanted a yes.",
+    "player_reply_en": "I owe them my reasons.",
+    "bill_id": "BI55",
+    "stance": "Oppose",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3821",
+    "character_id": "PLAYER",
+    "stage_id": null,
+    "character_line_en": "I chose to back the waste bill. Now I have to answer for the remote towns.",
+    "player_reply_en": null,
+    "bill_id": "BI55",
+    "stance": "Support",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3822",
+    "character_id": "PLAYER",
+    "stage_id": null,
+    "character_line_en": "I chose to oppose the waste bill. Now I have to answer to the ratepayers.",
+    "player_reply_en": null,
+    "bill_id": "BI55",
+    "stance": "Oppose",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3823",
+    "character_id": "PLAYER",
+    "stage_id": null,
+    "character_line_en": "Since I back this bill, I must answer for the hauler who loses a contract.",
+    "player_reply_en": null,
+    "bill_id": "BI55",
+    "stance": "Support",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3824",
+    "character_id": "PLAYER",
+    "stage_id": null,
+    "character_line_en": "Ratepayers, chambers and innovators are counting on this. I should not take that lightly.",
+    "player_reply_en": null,
+    "bill_id": "BI55",
+    "stance": "Support",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3825",
+    "character_id": "PLAYER",
+    "stage_id": null,
+    "character_line_en": "Since I oppose this bill, I must answer to families who wanted a lower bill.",
+    "player_reply_en": null,
+    "bill_id": "BI55",
+    "stance": "Oppose",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3826",
+    "character_id": "PLAYER",
+    "stage_id": null,
+    "character_line_en": "A member has to speak for the haulers who lose their routes. It may as well be me.",
+    "player_reply_en": null,
+    "bill_id": "BI55",
+    "stance": "Oppose",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3827",
+    "character_id": "OPPONENT",
+    "stage_id": null,
+    "character_line_en": "Ratepayers and chambers gain. Mayors and small haulers may pay.",
+    "player_reply_en": "I will ask the mayors.",
+    "bill_id": "BI55",
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3828",
+    "character_id": "OPPONENT",
+    "stage_id": null,
+    "character_line_en": "A route from a distant depot is what remote towns fear. That is the whole argument.",
+    "player_reply_en": "Then service matters.",
+    "bill_id": "BI55",
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3829",
+    "character_id": "OPPONENT",
+    "stage_id": null,
+    "character_line_en": "An opt-out for towns that meet a service standard is the cautious option.",
+    "player_reply_en": "That keeps both sides talking.",
+    "bill_id": "BI55",
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3830",
+    "character_id": "OPPONENT",
+    "stage_id": null,
+    "character_line_en": "You support it. Expect to hear that big operators get the contracts while local firms get a letter.",
+    "player_reply_en": "Ratepayers deserve savings.",
+    "bill_id": "BI55",
+    "stance": "Support",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3831",
+    "character_id": "OPPONENT",
+    "stage_id": null,
+    "character_line_en": "You oppose it. Expect to hear that you defended old truck routes.",
+    "player_reply_en": "I defended the towns.",
+    "bill_id": "BI55",
+    "stance": "Oppose",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3832",
+    "character_id": "SF01",
+    "stage_id": "ST363",
+    "character_line_en": "They will call it a bill for big trucks. Answer with the town that pays for two routes down one road.",
+    "player_reply_en": "The two routes.",
+    "bill_id": "BI55",
+    "stance": "Support",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3833",
+    "character_id": "SF01",
+    "stage_id": "ST363",
+    "character_line_en": "Section four orders towns into the service. Ask who asked the mayors first.",
+    "player_reply_en": "The mayors question.",
+    "bill_id": "BI55",
+    "stance": "Oppose",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3834",
+    "character_id": "SF08",
+    "stage_id": "ST363",
+    "character_line_en": "Mayors from the Okhotsk coast are in the gallery. Give them one sentence about the opt-out.",
+    "player_reply_en": "The opt-out is real.",
+    "bill_id": "BI55",
+    "stance": "Support",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3835",
+    "character_id": "SF08",
+    "stage_id": "ST363",
+    "character_line_en": "A no will be called a vote for higher bills. Offer the service standard and the local share.",
+    "player_reply_en": "Standard and local share.",
+    "bill_id": "BI55",
+    "stance": "Oppose",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3836",
+    "character_id": "PLAYER",
+    "stage_id": "ST363",
+    "character_line_en": "The waste bill is next. A town should not pay for the same road twice.",
+    "player_reply_en": null,
+    "bill_id": "BI55",
+    "stance": "Support",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3837",
+    "character_id": "PLAYER",
+    "stage_id": "ST363",
+    "character_line_en": "The waste bill is next. A hauler's forty years should not pay for a map.",
+    "player_reply_en": null,
+    "bill_id": "BI55",
+    "stance": "Oppose",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3844",
+    "character_id": "SF01",
+    "stage_id": "ST361",
+    "character_line_en": "The district press are gathered outside the town office. Expect questions about bins, routes and who pays.",
+    "player_reply_en": "I will keep it short.",
+    "bill_id": null,
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3845",
+    "character_id": "OP110",
+    "stage_id": "ST361",
+    "character_line_en": "I cover the north, and readers ask whether a joint service means a longer wait for pickup. What is your answer?",
+    "player_reply_en": "A standard that towns can check.",
+    "bill_id": null,
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3846",
+    "character_id": "OP112",
+    "stage_id": "ST361",
+    "character_line_en": "The Okhotsk coast has one transfer station for several towns. Is that the plan or the problem?",
+    "player_reply_en": "Both, and I will say why.",
+    "bill_id": null,
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3847",
+    "character_id": "SF02",
+    "stage_id": "ST362",
+    "character_line_en": "Researchers pulled collection fees for every town in the Kitami and Abashiri region.",
+    "player_reply_en": "Let me read them first.",
+    "bill_id": null,
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3848",
+    "character_id": "OP42",
+    "stage_id": "ST362",
+    "character_line_en": "Show me the route lengths behind the promise of savings.",
+    "player_reply_en": "Gladly, town by town.",
+    "bill_id": null,
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3849",
+    "character_id": "OP12",
+    "stage_id": "ST362",
+    "character_line_en": "I have studied the contract note closely. The local share is where the plan is thin.",
+    "player_reply_en": "Then we strengthen it.",
+    "bill_id": null,
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3850",
+    "character_id": "SF01",
+    "stage_id": "ST363",
+    "character_line_en": "The Assembly is nearly full, and the north is watching. Expect a tight count.",
+    "player_reply_en": "Let the speeches begin.",
     "bill_id": null,
     "stance": null,
     "component_ids": null

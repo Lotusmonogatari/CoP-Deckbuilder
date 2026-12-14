@@ -2455,21 +2455,6 @@
     "character_id": "OP67"
   },
   {
-    "transition_cast_id": "TC492",
-    "stage_id": "ST350",
-    "character_id": "OP132"
-  },
-  {
-    "transition_cast_id": "TC493",
-    "stage_id": "ST350",
-    "character_id": "OP133"
-  },
-  {
-    "transition_cast_id": "TC494",
-    "stage_id": "ST350",
-    "character_id": "OP134"
-  },
-  {
     "transition_cast_id": "TC495",
     "stage_id": "ST352",
     "character_id": "OP07"
@@ -2545,18 +2530,23 @@
     "character_id": "OP67"
   },
   {
-    "transition_cast_id": "TC510",
-    "stage_id": "ST359",
-    "character_id": "OP132"
+    "transition_cast_id": "TC513",
+    "stage_id": "ST361",
+    "character_id": "OP110"
   },
   {
-    "transition_cast_id": "TC511",
-    "stage_id": "ST359",
-    "character_id": "OP133"
+    "transition_cast_id": "TC514",
+    "stage_id": "ST361",
+    "character_id": "OP112"
   },
   {
-    "transition_cast_id": "TC512",
-    "stage_id": "ST359",
-    "character_id": "OP134"
+    "transition_cast_id": "TC515",
+    "stage_id": "ST362",
+    "character_id": "OP42"
+  },
+  {
+    "transition_cast_id": "TC516",
+    "stage_id": "ST362",
+    "character_id": "OP12"
   }
 ]

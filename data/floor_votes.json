@@ -4426,5 +4426,87 @@
         "salience": 70
       }
     ]
+  },
+  "BI55": {
+    "bill_id": "BI55",
+    "bill_name": "Northern Hokkaido Joint Waste Service Act",
+    "bill_description": "Requires towns in the Kitami and Abashiri region to run solid-waste collection and disposal as one joint service, with a service-standard opt-out for towns that already perform.",
+    "favorability_delta_supportive": 3,
+    "favorability_delta_opposed": -2,
+    "favorability_delta_neutral": 0,
+    "influence_bonus_reputation": null,
+    "influence_bonus_party_support": null,
+    "vote_requirement": null,
+    "proponent_party": "PT05",
+    "stakeholders_override": null,
+    "who_gains": "Chambers of commerce, innovators, ratepayers and rural revitalization groups",
+    "who_pays": "Mayors, small haulers and unionized collection crews",
+    "case_for": "Towns stop paying twice for overlapping trucks and half-empty transfer stations, and the region plans its landfill space together.",
+    "case_against": "A mandate from the capital overrides local voices, remote towns risk longer routes, and large operators may crowd out local firms.",
+    "main_risk": "Large operators crowd out local firms, remote towns get worse pickup and longer routes, and promised savings never reach residents.",
+    "middle_ground": "Towns may opt out if they meet a published service standard.",
+    "decision_scene": null,
+    "positions": [
+      {
+        "bill_id": "BI55",
+        "party_id": "PT01",
+        "votes_yes": 5,
+        "votes_no": 5,
+        "votes_abstain": 9,
+        "disposition": "Neutral",
+        "cue_text": "Waste reform, yes. A mandate, we are not sure.",
+        "salience": 70
+      },
+      {
+        "bill_id": "BI55",
+        "party_id": "PT02",
+        "votes_yes": 6,
+        "votes_no": 5,
+        "votes_abstain": 3,
+        "disposition": "Neutral",
+        "cue_text": "Who runs the trucks matters. Ainu communities should have a say.",
+        "salience": 80
+      },
+      {
+        "bill_id": "BI55",
+        "party_id": "PT03",
+        "votes_yes": 14,
+        "votes_no": 8,
+        "votes_abstain": 5,
+        "disposition": "Neutral",
+        "cue_text": "Show us the savings and the service first.",
+        "salience": 60
+      },
+      {
+        "bill_id": "BI55",
+        "party_id": "PT04",
+        "votes_yes": 1,
+        "votes_no": 4,
+        "votes_abstain": 0,
+        "disposition": "Opposed",
+        "cue_text": "No order from the capital should override a town's voice.",
+        "salience": 90
+      },
+      {
+        "bill_id": "BI55",
+        "party_id": "PT05",
+        "votes_yes": 22,
+        "votes_no": 2,
+        "votes_abstain": 1,
+        "disposition": "Supportive",
+        "cue_text": "One service, one plan, lower bills.",
+        "salience": 110
+      },
+      {
+        "bill_id": "BI55",
+        "party_id": "PT06",
+        "votes_yes": 1,
+        "votes_no": 9,
+        "votes_abstain": 1,
+        "disposition": "Opposed",
+        "cue_text": "Remote towns lose their pickup and their jobs.",
+        "salience": 70
+      }
+    ]
   }
 }

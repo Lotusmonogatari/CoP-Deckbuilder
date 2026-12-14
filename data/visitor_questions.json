@@ -102653,5 +102653,715 @@
     "bill_ids": [
       "BI54"
     ]
+  },
+  {
+    "question_id": "VQ1279",
+    "visitor_ids": [
+      "VI12"
+    ],
+    "question_text": "Our two towns each run a truck down the same road. If the capital orders one service, who answers when my residents complain?",
+    "choice_a": "The service standard answers, and towns can opt out if it fails.",
+    "choice_b": "The capital will handle it.",
+    "choice_c": "Residents should call the operator.",
+    "choice_d": "Complaints will fade once the trucks run.",
+    "correct_choice": "A",
+    "response_right": "A standard I can show my council is what I need.",
+    "response_wrong": "That is how a town loses its voice.",
+    "reaction_right": "Nods slowly.",
+    "reaction_wrong": "Folds his arms.",
+    "effects_a": [
+      {
+        "target": "BO04",
+        "delta": 3
+      },
+      {
+        "target": "BO30",
+        "delta": 1
+      }
+    ],
+    "effects_b": [
+      {
+        "target": "BO04",
+        "delta": -3
+      }
+    ],
+    "effects_c": [
+      {
+        "target": "BO04",
+        "delta": -2
+      }
+    ],
+    "effects_d": [
+      {
+        "target": "BO04",
+        "delta": -2
+      }
+    ],
+    "commitment_a": [
+      {
+        "kind": "promise_hours",
+        "amount": 1,
+        "within": 48,
+        "for": "BO04"
+      }
+    ],
+    "commitment_b": null,
+    "commitment_c": null,
+    "commitment_d": null,
+    "response_a": "Then I can explain the opt-out at home.",
+    "response_b": "The capital never takes the calls.",
+    "response_c": "An operator in another city does not answer to us.",
+    "response_d": "Complaints do not fade in a small town.",
+    "reaction_a": "Relaxes.",
+    "reaction_b": "Scowls.",
+    "reaction_c": "Sighs.",
+    "reaction_d": "Shakes his head.",
+    "promise_kept_text_a": "You commit to a written service standard and send the mayor the draft.",
+    "promise_kept_text_b": null,
+    "promise_kept_text_c": null,
+    "promise_kept_text_d": null,
+    "seasons": null,
+    "bill_ids": [
+      "BI55"
+    ]
+  },
+  {
+    "question_id": "VQ1280",
+    "visitor_ids": [
+      "VI13"
+    ],
+    "question_text": "I own a shop on the main street. Will a joint service change what I pay for my bins?",
+    "choice_a": "Fees should fall once the routes are combined, and the Act requires a report.",
+    "choice_b": "Fees will probably rise.",
+    "choice_c": "Nobody can say.",
+    "choice_d": "Shops pay what shops pay.",
+    "correct_choice": "A",
+    "response_right": "A report is more than I usually get.",
+    "response_wrong": "I have heard that before.",
+    "reaction_right": "Smiles.",
+    "reaction_wrong": "Looks away.",
+    "effects_a": [
+      {
+        "target": "BO05",
+        "delta": 3
+      },
+      {
+        "target": "BO25",
+        "delta": 1
+      }
+    ],
+    "effects_b": [
+      {
+        "target": "BO05",
+        "delta": -2
+      }
+    ],
+    "effects_c": [
+      {
+        "target": "BO05",
+        "delta": -2
+      }
+    ],
+    "effects_d": [
+      {
+        "target": "BO05",
+        "delta": -2
+      }
+    ],
+    "commitment_a": [
+      {
+        "kind": "promise_hours",
+        "amount": 1,
+        "within": 48,
+        "for": "BO05"
+      }
+    ],
+    "commitment_b": null,
+    "commitment_c": null,
+    "commitment_d": null,
+    "response_a": "A report I can read is a start.",
+    "response_b": "Rising fees close shops.",
+    "response_c": "Nobody can say, and that is the trouble.",
+    "response_d": "Shops pay too much already.",
+    "reaction_a": "Nods.",
+    "reaction_b": "Frowns.",
+    "reaction_c": "Sighs.",
+    "reaction_d": "Shrugs.",
+    "promise_kept_text_a": "You back a fee report in the bill and send the shopkeeper the clause.",
+    "promise_kept_text_b": null,
+    "promise_kept_text_c": null,
+    "promise_kept_text_d": null,
+    "seasons": null,
+    "bill_ids": [
+      "BI55"
+    ]
+  },
+  {
+    "question_id": "VQ1281",
+    "visitor_ids": [
+      "VI83"
+    ],
+    "question_text": "Our town office handles the complaints about missed pickups. Who will answer them after a joint service?",
+    "choice_a": "A regional line, and the standard sets the response time.",
+    "choice_b": "The operator, whenever it can.",
+    "choice_c": "The town office, as always.",
+    "choice_d": "No one yet.",
+    "correct_choice": "A",
+    "response_right": "A response time is something I can measure.",
+    "response_wrong": "We cannot afford to answer for another office.",
+    "reaction_right": "Straightens a ledger.",
+    "reaction_wrong": "Taps the desk.",
+    "effects_a": [
+      {
+        "target": "BO30",
+        "delta": 2
+      },
+      {
+        "target": "BO04",
+        "delta": 1
+      }
+    ],
+    "effects_b": [
+      {
+        "target": "BO30",
+        "delta": -2
+      }
+    ],
+    "effects_c": [
+      {
+        "target": "BO30",
+        "delta": -3
+      }
+    ],
+    "effects_d": [
+      {
+        "target": "BO30",
+        "delta": -2
+      }
+    ],
+    "commitment_a": [
+      {
+        "kind": "promise_hours",
+        "amount": 1,
+        "within": 48,
+        "for": "BO30"
+      }
+    ],
+    "commitment_b": null,
+    "commitment_c": null,
+    "commitment_d": null,
+    "response_a": "Measure it, and I can live with it.",
+    "response_b": "Whenever it can is never.",
+    "response_c": "We already answer for everything.",
+    "response_d": "No one yet means us.",
+    "reaction_a": "Nods.",
+    "reaction_b": "Frowns.",
+    "reaction_c": "Sighs.",
+    "reaction_d": "Shrugs.",
+    "promise_kept_text_a": "You ask for a published response time and send the town office the answer.",
+    "promise_kept_text_b": null,
+    "promise_kept_text_c": null,
+    "promise_kept_text_d": null,
+    "seasons": null,
+    "bill_ids": [
+      "BI55"
+    ]
+  },
+  {
+    "question_id": "VQ1282",
+    "visitor_ids": [
+      "VI92"
+    ],
+    "question_text": "I clear snow for the town in winter and haul in summer. Will a regional contract leave room for a firm my size?",
+    "choice_a": "A local share is the amendment I would back.",
+    "choice_b": "Bigger firms do it cheaper.",
+    "choice_c": "Firms your size should merge.",
+    "choice_d": "That is not for the Assembly.",
+    "correct_choice": "A",
+    "response_right": "A share is a seat at the table.",
+    "response_wrong": "Cheaper for whom?",
+    "reaction_right": "Brightens.",
+    "reaction_wrong": "Shakes his head.",
+    "effects_a": [
+      {
+        "target": "BO25",
+        "delta": 3
+      },
+      {
+        "target": "BO30",
+        "delta": 1
+      }
+    ],
+    "effects_b": [
+      {
+        "target": "BO25",
+        "delta": -3
+      }
+    ],
+    "effects_c": [
+      {
+        "target": "BO25",
+        "delta": -2
+      }
+    ],
+    "effects_d": [
+      {
+        "target": "BO25",
+        "delta": -2
+      }
+    ],
+    "commitment_a": [
+      {
+        "kind": "promise_hours",
+        "amount": 1,
+        "within": 72,
+        "for": "BO25"
+      }
+    ],
+    "commitment_b": null,
+    "commitment_c": null,
+    "commitment_d": null,
+    "response_a": "A share I can plan around.",
+    "response_b": "Cheaper until the snow falls.",
+    "response_c": "Merging is not an option for a family firm.",
+    "response_d": "The Assembly writes the contract rules.",
+    "reaction_a": "Smiles.",
+    "reaction_b": "Frowns.",
+    "reaction_c": "Scoffs.",
+    "reaction_d": "Sighs.",
+    "promise_kept_text_a": "You commit to a local share and send the contractor the clause.",
+    "promise_kept_text_b": null,
+    "promise_kept_text_c": null,
+    "promise_kept_text_d": null,
+    "seasons": null,
+    "bill_ids": [
+      "BI55"
+    ]
+  },
+  {
+    "question_id": "VQ1283",
+    "visitor_ids": [
+      "VI111"
+    ],
+    "question_text": "My bakery bags are full by noon. Will a regional service pick up more often, or less?",
+    "choice_a": "The standard sets a minimum, and commercial pickup is in it.",
+    "choice_b": "Less often, probably.",
+    "choice_c": "The same as now.",
+    "choice_d": "Ask the operator.",
+    "correct_choice": "A",
+    "response_right": "A minimum is all a baker asks.",
+    "response_wrong": "Less often means smell and fines.",
+    "reaction_right": "Smiles.",
+    "reaction_wrong": "Wrinkles nose.",
+    "effects_a": [
+      {
+        "target": "BO25",
+        "delta": 2
+      },
+      {
+        "target": "BO06",
+        "delta": 1
+      }
+    ],
+    "effects_b": [
+      {
+        "target": "BO25",
+        "delta": -2
+      }
+    ],
+    "effects_c": [
+      {
+        "target": "BO25",
+        "delta": -1
+      }
+    ],
+    "effects_d": [
+      {
+        "target": "BO25",
+        "delta": -2
+      }
+    ],
+    "commitment_a": [
+      {
+        "kind": "promise_hours",
+        "amount": 1,
+        "within": 48,
+        "for": "BO25"
+      }
+    ],
+    "commitment_b": null,
+    "commitment_c": null,
+    "commitment_d": null,
+    "response_a": "That I can plan around.",
+    "response_b": "Fines for a trash problem I did not make.",
+    "response_c": "The same is fine, if it stays.",
+    "response_d": "The operator never visits.",
+    "reaction_a": "Nods.",
+    "reaction_b": "Frowns.",
+    "reaction_c": "Shrugs.",
+    "reaction_d": "Sighs.",
+    "promise_kept_text_a": "You back a pickup minimum for shops and send the baker the text.",
+    "promise_kept_text_b": null,
+    "promise_kept_text_c": null,
+    "promise_kept_text_d": null,
+    "seasons": null,
+    "bill_ids": [
+      "BI55"
+    ]
+  },
+  {
+    "question_id": "VQ1284",
+    "visitor_ids": [
+      "VI11"
+    ],
+    "question_text": "My startup builds route software. A joint waste service sounds like our kind of problem. Will the Act buy tools like ours?",
+    "choice_a": "It could, if the bidding rule is open to small vendors.",
+    "choice_b": "Only large firms will qualify.",
+    "choice_c": "The ministry builds its own.",
+    "choice_d": "I cannot say.",
+    "correct_choice": "A",
+    "response_right": "An open rule is all I ask.",
+    "response_wrong": "Then why would I bid?",
+    "reaction_right": "Leans forward.",
+    "reaction_wrong": "Leans back.",
+    "effects_a": [
+      {
+        "target": "BO16",
+        "delta": 3
+      },
+      {
+        "target": "BO05",
+        "delta": 1
+      }
+    ],
+    "effects_b": [
+      {
+        "target": "BO16",
+        "delta": -2
+      }
+    ],
+    "effects_c": [
+      {
+        "target": "BO16",
+        "delta": -3
+      }
+    ],
+    "effects_d": [
+      {
+        "target": "BO16",
+        "delta": -1
+      }
+    ],
+    "commitment_a": [
+      {
+        "kind": "promise_hours",
+        "amount": 1,
+        "within": 72,
+        "for": "BO16"
+      }
+    ],
+    "commitment_b": null,
+    "commitment_c": null,
+    "commitment_d": null,
+    "response_a": "Open bids are what my team needs.",
+    "response_b": "Large firms take it by default.",
+    "response_c": "The ministry never builds well.",
+    "response_d": "Not knowing is the problem.",
+    "reaction_a": "Smiles.",
+    "reaction_b": "Frowns.",
+    "reaction_c": "Scoffs.",
+    "reaction_d": "Shrugs.",
+    "promise_kept_text_a": "You back an open bidding rule and send the founder the clause.",
+    "promise_kept_text_b": null,
+    "promise_kept_text_c": null,
+    "promise_kept_text_d": null,
+    "seasons": null,
+    "bill_ids": [
+      "BI55"
+    ]
+  },
+  {
+    "question_id": "VQ1285",
+    "visitor_ids": [
+      "VI179"
+    ],
+    "question_text": "I run trucks out of Shiribeshi. If the north buys one regional waste contract, does a haulage firm like mine get to bid, or only the big names?",
+    "choice_a": "The bidding rule is open, and a local share is in the draft amendment.",
+    "choice_b": "Only the biggest operator qualifies.",
+    "choice_c": "Haulage firms should subcontract.",
+    "choice_d": "I cannot promise a bid.",
+    "correct_choice": "A",
+    "response_right": "An open rule is all a trucker asks for.",
+    "response_wrong": "Then we sit out another decade.",
+    "reaction_right": "Nods.",
+    "reaction_wrong": "Folds his arms.",
+    "effects_a": [
+      {
+        "target": "BO05",
+        "delta": 2
+      },
+      {
+        "target": "BO14",
+        "delta": 1
+      }
+    ],
+    "effects_b": [
+      {
+        "target": "BO05",
+        "delta": -2
+      }
+    ],
+    "effects_c": [
+      {
+        "target": "BO05",
+        "delta": -2
+      }
+    ],
+    "effects_d": [
+      {
+        "target": "BO05",
+        "delta": -1
+      }
+    ],
+    "commitment_a": [
+      {
+        "kind": "promise_hours",
+        "amount": 1,
+        "within": 72,
+        "for": "BO05"
+      }
+    ],
+    "commitment_b": null,
+    "commitment_c": null,
+    "commitment_d": null,
+    "response_a": "Open rules I can staff for.",
+    "response_b": "A closed contract is a closed road.",
+    "response_c": "Subcontracting means taking whatever scraps are left.",
+    "response_d": "A promise is what a bid needs.",
+    "reaction_a": "Smiles.",
+    "reaction_b": "Scowls.",
+    "reaction_c": "Sighs.",
+    "reaction_d": "Shrugs.",
+    "promise_kept_text_a": "You back an open bidding rule and send the trucking firm the clause.",
+    "promise_kept_text_b": null,
+    "promise_kept_text_c": null,
+    "promise_kept_text_d": null,
+    "seasons": null,
+    "bill_ids": [
+      "BI55"
+    ]
+  },
+  {
+    "question_id": "VQ1286",
+    "visitor_ids": [
+      "VI67"
+    ],
+    "question_text": "My group sits on contracts across the north. A regional waste service is a large procurement. Will the Act keep the bid honest?",
+    "choice_a": "Yes, bids are public and the service standard is published.",
+    "choice_b": "Bids will go to whoever lobbies hardest.",
+    "choice_c": "The Assembly does not review bids.",
+    "choice_d": "That is a ministry matter.",
+    "correct_choice": "A",
+    "response_right": "Public bids are what we prefer.",
+    "response_wrong": "Lobbying is not a plan.",
+    "reaction_right": "Straightens a cuff.",
+    "reaction_wrong": "Frowns.",
+    "effects_a": [
+      {
+        "target": "BO05",
+        "delta": 2
+      },
+      {
+        "target": "BO24",
+        "delta": 1
+      }
+    ],
+    "effects_b": [
+      {
+        "target": "BO05",
+        "delta": -2
+      }
+    ],
+    "effects_c": [
+      {
+        "target": "BO05",
+        "delta": -3
+      }
+    ],
+    "effects_d": [
+      {
+        "target": "BO05",
+        "delta": -1
+      }
+    ],
+    "commitment_a": [
+      {
+        "kind": "promise_hours",
+        "amount": 1,
+        "within": 72,
+        "for": "BO05"
+      }
+    ],
+    "commitment_b": null,
+    "commitment_c": null,
+    "commitment_d": null,
+    "response_a": "Public bids reward the best offer.",
+    "response_b": "That is how contracts get a bad name.",
+    "response_c": "Nobody reviews, and nobody learns.",
+    "response_d": "The ministry takes months to answer.",
+    "reaction_a": "Nods.",
+    "reaction_b": "Sighs.",
+    "reaction_c": "Shakes head.",
+    "reaction_d": "Shrugs.",
+    "promise_kept_text_a": "You commit to public bids and send the lobbyist the published rule.",
+    "promise_kept_text_b": null,
+    "promise_kept_text_c": null,
+    "promise_kept_text_d": null,
+    "seasons": null,
+    "bill_ids": [
+      "BI55"
+    ]
+  },
+  {
+    "question_id": "VQ1287",
+    "visitor_ids": [
+      "VI177"
+    ],
+    "question_text": "Our shopping street keeps paying for bins that sit half empty. Would a joint service cut what the street pays?",
+    "choice_a": "It should, and the Act requires a report on fees for shopping streets.",
+    "choice_b": "Fees will stay the same.",
+    "choice_c": "Shops should pay more for waste.",
+    "choice_d": "That is not in the bill.",
+    "correct_choice": "A",
+    "response_right": "A fee report is more than we have now.",
+    "response_wrong": "We already pay too much.",
+    "reaction_right": "Smiles.",
+    "reaction_wrong": "Frowns.",
+    "effects_a": [
+      {
+        "target": "BO25",
+        "delta": 3
+      },
+      {
+        "target": "BO06",
+        "delta": 1
+      }
+    ],
+    "effects_b": [
+      {
+        "target": "BO25",
+        "delta": -2
+      }
+    ],
+    "effects_c": [
+      {
+        "target": "BO25",
+        "delta": -3
+      }
+    ],
+    "effects_d": [
+      {
+        "target": "BO25",
+        "delta": -2
+      }
+    ],
+    "commitment_a": [
+      {
+        "kind": "promise_hours",
+        "amount": 1,
+        "within": 48,
+        "for": "BO25"
+      }
+    ],
+    "commitment_b": null,
+    "commitment_c": null,
+    "commitment_d": null,
+    "response_a": "A report we can quote at our next meeting.",
+    "response_b": "The same fees mean the same closures.",
+    "response_c": "Shops are not the problem.",
+    "response_d": "If it is not in the bill, it is not real.",
+    "reaction_a": "Nods.",
+    "reaction_b": "Sighs.",
+    "reaction_c": "Glares.",
+    "reaction_d": "Shrugs.",
+    "promise_kept_text_a": "You back a fee report for shopping streets and send the improvement club the clause.",
+    "promise_kept_text_b": null,
+    "promise_kept_text_c": null,
+    "promise_kept_text_d": null,
+    "seasons": null,
+    "bill_ids": [
+      "BI55"
+    ]
+  },
+  {
+    "question_id": "VQ1288",
+    "visitor_ids": [
+      "VI182"
+    ],
+    "question_text": "We pack salmon and scallops on the Okhotsk coast. Fish waste and shells go to the same landfill. Will a joint service handle them better?",
+    "choice_a": "It could, and the standard covers shell and fish waste separately.",
+    "choice_b": "Shellfish waste is not covered.",
+    "choice_c": "The landfill will absorb it.",
+    "choice_d": "That is for the harbor office.",
+    "correct_choice": "A",
+    "response_right": "A separate rule for shell waste is overdue.",
+    "response_wrong": "Then nothing changes at the harbor.",
+    "reaction_right": "Brightens.",
+    "reaction_wrong": "Looks away.",
+    "effects_a": [
+      {
+        "target": "BO07",
+        "delta": 2
+      },
+      {
+        "target": "BO30",
+        "delta": 1
+      }
+    ],
+    "effects_b": [
+      {
+        "target": "BO07",
+        "delta": -2
+      }
+    ],
+    "effects_c": [
+      {
+        "target": "BO07",
+        "delta": -2
+      }
+    ],
+    "effects_d": [
+      {
+        "target": "BO07",
+        "delta": -1
+      }
+    ],
+    "commitment_a": [
+      {
+        "kind": "promise_hours",
+        "amount": 1,
+        "within": 72,
+        "for": "BO07"
+      }
+    ],
+    "commitment_b": null,
+    "commitment_c": null,
+    "commitment_d": null,
+    "response_a": "Separate handling is what we asked for.",
+    "response_b": "Absorbing it is how a landfill fills.",
+    "response_c": "The harbor office has no budget.",
+    "response_d": "Not covered means not our problem.",
+    "reaction_a": "Smiles.",
+    "reaction_b": "Frowns.",
+    "reaction_c": "Sighs.",
+    "reaction_d": "Shrugs.",
+    "promise_kept_text_a": "You ask for separate shell and fish waste handling and send the packer the text.",
+    "promise_kept_text_b": null,
+    "promise_kept_text_c": null,
+    "promise_kept_text_d": null,
+    "seasons": null,
+    "bill_ids": [
+      "BI55"
+    ]
   }
 ]

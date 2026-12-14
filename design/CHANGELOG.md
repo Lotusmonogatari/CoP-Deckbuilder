@@ -3473,3 +3473,15 @@ Checked at the **quick tier**: `python3 tools/export_data.py` says "No errors" a
 | Japanese name (Cameron) | ST351 is 政府記録電子化法案, romaji Seifu Kiroku Denshika Hōan (the other Office Hours rooms end in 陳情). |
 | Canon | The Yezo Heritage Party can still vote against bills on the floor (`CANON_RULINGS.md` log). |
 | Guide | `CONTENT_GUIDE.md` gains an Attach List format: Clone Rules, Pool Exceptions and Visitors tables instead of one row per edit. |
+
+## 2026-12-14: BI55 Northern Hokkaido Joint Waste Service Act imported, and rooms built for the bill (Cameron; branch `claude/clever-goodall-aagrc8`, not merged)
+
+| What | Detail |
+|---|---|
+| New | Bill BI55, level LV127 (District, one trip to the Capitol, discoverable through EV135 and EV136), stages ST360 to ST363, visitors, questions, cues, transitions, Library document. |
+| Cameron's rulings | Whips do not take part in floor debates, only members of parliament. YHP written as Neutral on BI55 is approved. The Japanese names for ST360 to ST363 are approved. EV38 does not mention the bill yet. |
+| Dropped | The two "Either" visitors VI11 and VI67 (so the other office fills the room). |
+| Rooms built for the bill | Affinity columns copy the generic family rooms (ST04, ST21, ST02; ST342 for the walkabout, since ST267 has no column), not other bills' rooms. Study-session and floor-debate casts for BI53, BI54 and BI55 (ST346, ST350, ST355, ST359, ST362, ST363) are now twelve chosen members of parliament each; whips removed from ST350, ST359 and ST363 transitions. |
+| Tools and guide | `import_bill_package.py` reads a Room Cast tab, `--skip-keys` and `--affinity-from`; `cast_tools.py`; the CONTENT_GUIDE checklist is rewritten (generic family rooms only, Room Cast table, MPs only in floor debates, "Either" counts as local, Decline text rows). |
+| Fixes | EV136's Speaker Title "Mayor" matched no opponent, so it is blank. Two Decline Text rows added. `test_offices_content` tally 66 to 68 District events. |
+| Not checked | Click tests, bot trial, voice audit, full gate. Quick tier only. |

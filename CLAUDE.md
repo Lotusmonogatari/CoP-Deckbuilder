@@ -477,3 +477,4 @@ The September and October 2026 work is summarized at the top of `design/CHANGELO
 - Five tester reports: cues hide under Details, a sake item, two gaffe lessons at the Speech Coach, moved-card wording, the Decision! speaker picture, and the battle-bar polygon error (2026-12-13, Cameron; branch `ccr-f53f8c6a-hvcfh4`)
 - BI53 Hokkaidō Uni Promotion Act imported; visitor questions can belong to a bill (2026-12-14, Cameron; branch `claude/clever-goodall-aagrc8`)
 - BI54 Government Records Digitization Act imported; a general bill-package importer and an Attach List format (2026-12-14, Cameron; branch `claude/clever-goodall-aagrc8`)
+- BI55 Northern Hokkaido Joint Waste Service Act imported; rooms built for the bill, not copied from other bills (2026-12-14, Cameron; branch `claude/clever-goodall-aagrc8`)

@@ -2443,5 +2443,20 @@
     "hint": "Opens once the act passes.",
     "note": null,
     "video": null
+  },
+  {
+    "doc_id": "LD164",
+    "category": "law",
+    "order": 55,
+    "title": "The Northern Hokkaido Joint Waste Service Act",
+    "title_jp": null,
+    "kicker": "LAW",
+    "body": "The Northern Hokkaido Joint Waste Service Act requires the towns of the Kitami and Abashiri region to run solid-waste collection and disposal as one joint service. Towns that meet a published service standard may opt out.\n\nThe Keizaijiyuutou proposed it. Supporters said it ends duplicate truck routes and half-empty transfer stations and lets the region plan its landfill space together. Opponents warned that a mandate from the capital overrides local voices, that remote towns risk longer routes, and that large operators could crowd out local firms.\n\nChambers of commerce, innovators, taxpayers and rural revitalization groups stand to gain the most. Mayors, small haulers and collection crews give up the most. The risks critics raise most often: remote towns with worse pickup, small haulers pushed out, and savings that never reach residents.",
+    "party": null,
+    "unlock": "law",
+    "unlock_value": "BI55 passed",
+    "hint": "Opens once the act passes.",
+    "note": null,
+    "video": null
   }
 ]

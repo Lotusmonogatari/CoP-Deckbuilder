@@ -3381,5 +3381,89 @@
     "party_support": null,
     "xp": null,
     "note": "Draft 2026-12-14: reformers disappointed, taxpayers and unions relieved."
+  },
+  {
+    "law_id": "LW108",
+    "bill_id": "BI55",
+    "outcome": "Passed",
+    "timing": "Once",
+    "effects": [
+      {
+        "target": "BO05",
+        "delta": 3
+      },
+      {
+        "target": "BO16",
+        "delta": 2
+      },
+      {
+        "target": "BO23",
+        "delta": 2
+      },
+      {
+        "target": "BO30",
+        "delta": 2
+      },
+      {
+        "target": "BO04",
+        "delta": -2
+      },
+      {
+        "target": "BO25",
+        "delta": -2
+      },
+      {
+        "target": "BO09",
+        "delta": -2
+      }
+    ],
+    "constituency_support": null,
+    "reputation": null,
+    "funds": null,
+    "party_support": null,
+    "xp": null,
+    "note": "Draft 2026-12-14: Chambers, innovators, taxpayers and rural revitalization gain; mayors, small businesses and unions carry the cost."
+  },
+  {
+    "law_id": "LW109",
+    "bill_id": "BI55",
+    "outcome": "Failed",
+    "timing": "Once",
+    "effects": [
+      {
+        "target": "BO05",
+        "delta": -1
+      },
+      {
+        "target": "BO16",
+        "delta": -1
+      },
+      {
+        "target": "BO23",
+        "delta": -1
+      },
+      {
+        "target": "BO30",
+        "delta": -1
+      },
+      {
+        "target": "BO04",
+        "delta": 1
+      },
+      {
+        "target": "BO25",
+        "delta": 1
+      },
+      {
+        "target": "BO09",
+        "delta": 1
+      }
+    ],
+    "constituency_support": null,
+    "reputation": null,
+    "funds": null,
+    "party_support": null,
+    "xp": null,
+    "note": "Draft 2026-12-14: reformers disappointed, mayors, small haulers and unions relieved."
   }
 ]

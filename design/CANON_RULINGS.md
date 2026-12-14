@@ -147,4 +147,4 @@ Cameron's answers to the per-organization questions. Officers and wants come fro
 | 2026-12-09 | Song documents LD145 to LD161 imported from Cameron's Yezo Song Lyrics Compendium, with Yezo as エゾ in the Japanese lyrics and the ね3 concert video on LD152. |
 | 2026-12-14 | Ruling recorded: Chinese boats may be named outright and opponents may say "shadow fleet" (section 3), from the BI53 Hokkaidō Uni Promotion Act package. |
 | 2026-12-14 | Ruling recorded from the BI54 package question: the Yezo Heritage Party (the governing party, led by the Prime Minister) can still vote against bills on the floor; BI54 has it opposed. |
-
+| 2026-12-14 | YHP written as Neutral on BI55 (Northern Hokkaido Joint Waste Service Act) is approved by Cameron. |

@@ -2263,5 +2263,20 @@
     "level_id": "LV126",
     "role": "District Representative",
     "cue_text": "Remember which town offices and clerks the records bill touches back home."
+  },
+  {
+    "level_id": "LV127",
+    "role": "Policy Research Assistant",
+    "cue_text": "Know the opt-out and the service standard before you speak."
+  },
+  {
+    "level_id": "LV127",
+    "role": "Media Spokesperson",
+    "cue_text": "Whatever you say about trash will be quoted, and nobody forgets a bin."
+  },
+  {
+    "level_id": "LV127",
+    "role": "District Representative",
+    "cue_text": "Remember which haulers and transfer stations the northern towns depend on."
   }
 ]

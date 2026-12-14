@@ -13977,5 +13977,19 @@
     "english": "In battle, a card that would leave you one gaffe from the limit glows yellow",
     "placeholders": null,
     "notes": "2026-12-13 (Claude's draft for Cameron to reword)."
+  },
+  {
+    "key": "event.decline.EV135",
+    "where": "Event Choices: the result of declining EV135",
+    "english": "You say you cannot stop today. She folds the bill and walks back to her shop.",
+    "placeholders": null,
+    "notes": "2026-12-14 BI55 discovery events (Claude's draft for Cameron to rewrite)"
+  },
+  {
+    "key": "event.decline.EV136",
+    "where": "Event Choices: the result of declining EV136",
+    "english": "You say the schedule is full. The mayor closes the ledger and thanks you for your time.",
+    "placeholders": null,
+    "notes": "2026-12-14 BI55 discovery events (Claude's draft for Cameron to rewrite)"
   }
 ]
