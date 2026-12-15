@@ -3592,9 +3592,7 @@
     "party_acronym": "KJT",
     "affiliation": "BO17",
     "role": "Committee on Agriculture",
-    "stages": [
-      "ST344"
-    ],
+    "stages": null,
     "suit_1": "Appeal",
     "suit_2": "Emotional",
     "suit_3": "Data Driven",

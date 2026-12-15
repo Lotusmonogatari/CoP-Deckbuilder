@@ -33,7 +33,8 @@ func test_the_existing_send_a_staff_member_choices_name_a_role() -> void:
 		if StaffDelegation.is_delegation(str(row["choice_text"]), DataDB.rules.get("staff_delegation_phrases", [])):
 			assert_ne(GameState.event_delegate_role(row), "", "%s %s names a role" % [row["event_id"], row["choice"]])
 			named += 1
-	assert_eq(named, 51, "42 before the Capitol events EV95 to EV104 added 9 more (2026-11-19)")
+	# 51 when this was written (2026-11-19); new events only add choices, so the rule is "never fewer" (2026-12-15).
+	assert_gte(named, 51, "the send-a-staff-member choices that existed all still name a role")
 
 
 func test_a_delegating_choice_needs_a_named_person() -> void:

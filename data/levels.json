@@ -10350,8 +10350,8 @@
     },
     "bonus_win_range_reputation": null,
     "bonus_win_range_xp": {
-      "min": 41,
-      "max": 41
+      "min": 45,
+      "max": 45
     },
     "bonus_win_range_party_support": null,
     "win_delta_bo01": null,
@@ -10426,8 +10426,8 @@
     },
     "bonus_win_range_reputation": null,
     "bonus_win_range_xp": {
-      "min": 41,
-      "max": 41
+      "min": 44,
+      "max": 44
     },
     "bonus_win_range_party_support": null,
     "win_delta_bo01": null,
@@ -10666,8 +10666,8 @@
     },
     "bonus_win_range_reputation": null,
     "bonus_win_range_xp": {
-      "min": 41,
-      "max": 41
+      "min": 32,
+      "max": 32
     },
     "bonus_win_range_party_support": null,
     "win_delta_bo01": null,

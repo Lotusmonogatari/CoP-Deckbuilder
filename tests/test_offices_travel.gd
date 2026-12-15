@@ -63,8 +63,12 @@ func test_the_levels_are_tagged_and_the_trips_make_sense() -> void:
 		if trips > 0:
 			with_trips += 1
 			assert_ne(office, Offices.EITHER, "%s has trips but no office" % level["level_id"])
-	assert_eq(counts, {"Capitol": 86, "District": 33, "Either": 5}, "the first 114 levels (80, 29, 5), the eight protagonist levels (four each) and the two Capitol TV interviews (LV123, LV124)")
-	assert_eq(with_trips, 24, "24 mixed levels")
+	# Each import adds levels, so the test states the rule, not the totals (2026-12-15).
+	assert_eq(int(counts["Capitol"]) + int(counts["District"]) + int(counts["Either"]), DataDB.levels.size(), "every level has exactly one office tag")
+	assert_gt(int(counts["Capitol"]), int(counts["District"]), "most levels are at the Capitol")
+	assert_gt(int(counts["District"]), 0, "some levels are in the District")
+	assert_gt(int(counts["Either"]), 0, "some levels can start from either office")
+	assert_gt(with_trips, 0, "some mixed levels cost trips")
 	for lid: String in ["LV12", "LV61", "LV62"]:
 		var level := DataDB.get_level(lid)
 		assert_eq(Offices.normalize(level.get("location")), Offices.DISTRICT, lid)

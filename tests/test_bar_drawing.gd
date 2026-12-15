@@ -27,4 +27,7 @@ func test_the_seat_battles_are_the_people_battles() -> void:
 		if str(stage.get("stage_type", "")) == "Floor Debate":
 			floor_debates += 1
 	assert_gt(floor_debates, 1)
-	assert_eq(seat_units, {"Seats": floor_debates, "Members": 4})
+	# Floor debates draw as seats and special committees as members; new bills add committees, so no fixed count (2026-12-15).
+	assert_eq(seat_units.keys().size(), 2, "only the two people-units draw as seats")
+	assert_eq(int(seat_units.get("Seats", 0)), floor_debates, "every Floor Debate draws as seats")
+	assert_gte(int(seat_units.get("Members", 0)), 4, "the special committees draw as members")

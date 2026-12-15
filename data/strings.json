@@ -13981,7 +13981,7 @@
   {
     "key": "event.decline.EV135",
     "where": "Event Choices: the result of declining EV135",
-    "english": "You say you cannot stop today. She folds the bill and walks back to her shop.",
+    "english": "You say you cannot stop today. The member folds the bill and walks back to the shop.",
     "placeholders": null,
     "notes": "2026-12-14 BI55 discovery events (Claude's draft for Cameron to rewrite)"
   },

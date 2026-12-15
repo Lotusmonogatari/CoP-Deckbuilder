@@ -3055,7 +3055,7 @@
   {
     "event_id": "EV135",
     "title": "A Chamber Member Flags You Down",
-    "flavor": "A Chamber of Commerce member stops you on the main street with a folded bill from the transfer station. Two trucks passed her shop this morning, she says, and she wants to know why.",
+    "flavor": "A Chamber of Commerce member stops you on the main street with a folded bill from the transfer station. Two trucks passed the shop this morning, the member says, and the member wants to know why.",
     "trigger": "Random",
     "available": "Weekday",
     "hours": 1,
@@ -3078,7 +3078,7 @@
   {
     "event_id": "EV136",
     "title": "A Mayor Brings a Trash Problem to Office Hours",
-    "flavor": "A mayor from the Okhotsk coast takes the first slot at your district office and lays out a ledger of collection fees. Her town and the next one share a road and a landfill, and neither can afford to keep both.",
+    "flavor": "A mayor from the Okhotsk coast takes the first slot at your district office and lays out a ledger of collection fees. The mayor's town and the next one share a road and a landfill, and neither can afford to keep both.",
     "trigger": "Random",
     "available": "Weekday",
     "hours": 1,
