@@ -3557,3 +3557,7 @@ Correction (2026-12-14, Cameron): BI56's Media Ambush-first order and its 53-Yes
 ## A Law Effects column for the campaign fund (2026-12-15, Cameron; branch `claude/clever-goodall-aagrc8`)
 
 Cameron chose a new column (option B) so a law can pay or take from the campaign fund. **Law Effects** gets an optional **Campaign fund** column (a number in 円): a plus goes into the fund up to its limit, a minus comes out and never takes it below 0. **Funds** still means the player's own money and **XP** is Political Capital. The law's pop-up shows it as "Campaign fund +##円". New: `StatuteBook.campaign_fund_delta`, one test in `test_statute_book`. Quick checks: export "No errors", `test_statute_book`.
+
+## Content expansion template v1.4 (2026-12-15, Cameron; branch `claude/clever-goodall-aagrc8`)
+
+The content team template gains rules 35 to 37 (the conditional whip room with Plays If, the `law_passed` follow-up, and the Law Effects money and points columns including Campaign fund), two pointers in the bills section and a version line. File: `design/CoP_Content_Expansion_Templates_2026-12-15_v1.4.docx`; v1.3 is kept until Cameron says to delete it.

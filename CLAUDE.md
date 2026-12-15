@@ -483,3 +483,4 @@ The September and October 2026 work is summarized at the top of `design/CHANGELO
 - The ten `test_stage_transition` failures from BI54 and BI55 fixed (2026-12-15, Cameron; branch `claude/clever-goodall-aagrc8`)
 - Plays If: a whip fight inside a bill level that plays only when the lean opposes the party, briefing "up to" hours, and Follow If `law_passed` (2026-12-15, Cameron; branch `claude/clever-goodall-aagrc8`)
 - A Law Effects column for the campaign fund (2026-12-15, Cameron; branch `claude/clever-goodall-aagrc8`)
+- Content expansion template v1.4: Plays If, law_passed and Campaign fund rules (2026-12-15, Cameron; branch `claude/clever-goodall-aagrc8`)
