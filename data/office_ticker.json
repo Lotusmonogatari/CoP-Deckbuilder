@@ -2527,5 +2527,31 @@
     "to_date": "18.11.15",
     "yearly": "Yes",
     "location": null
+  },
+  {
+    "ticker_id": "TK195",
+    "condition_type": "always",
+    "condition_target": null,
+    "condition_op": null,
+    "condition_value": null,
+    "text_en": "Our field reporter joins us to discuss the crowds of protesters angry with the Oshima Housing Authority denying yet another application for multi-story workforce housing - Yezo News Nightly ☼",
+    "weekdays": null,
+    "from_date": null,
+    "to_date": null,
+    "yearly": null,
+    "location": null
+  },
+  {
+    "ticker_id": "TK196",
+    "condition_type": "always",
+    "condition_target": null,
+    "condition_op": null,
+    "condition_value": null,
+    "text_en": "Yezo News Nightly will host a debate between Usagi Gigi G.K.'s chief executive vice president of Class A regional development and a sixty-year elder resident next to the proposed clustered apartment complex - ☼",
+    "weekdays": null,
+    "from_date": null,
+    "to_date": null,
+    "yearly": null,
+    "location": null
   }
 ]

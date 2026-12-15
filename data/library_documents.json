@@ -2473,5 +2473,20 @@
     "hint": "Opens once the act passes.",
     "note": null,
     "video": null
+  },
+  {
+    "doc_id": "LD166",
+    "category": "law",
+    "order": 57,
+    "title": "The Unified Housing Minimums Act",
+    "title_jp": null,
+    "kicker": "LAW",
+    "body": "The Unified Housing Minimums Act sets a national floor for building height and housing density in town and city centers. Municipal bureaus of zoning keep their maps, but they may not zone below the floor.\n\nMunicipalities that need national permit approvals work toward zoning goals. Fiscal incentives and quicker permit review reward the towns that meet them.\n\nAfter passage the Ministry of Construction and Development administers the program and reviews the permits.",
+    "party": null,
+    "unlock": "law",
+    "unlock_value": "BI57 passed",
+    "hint": "Opens once the act passes.",
+    "note": "Draft 2026-12-14 (law document; Japanese title left for Cameron).",
+    "video": null
   }
 ]

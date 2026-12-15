@@ -10511,5 +10511,95 @@
     "location": "Capitol",
     "travel_trips": null,
     "protagonist": null
+  },
+  {
+    "level_id": "LV129",
+    "description": "Unified Housing Minimums Act",
+    "cooldown": 1248,
+    "tier": 1,
+    "unlock_cost_vacant": 100,
+    "unlock_cost_tier_0": 80,
+    "unlock_cost_tier_1": 60,
+    "unlock_cost_tier_2": 40,
+    "stage_1": "ST371",
+    "stage_2": "ST372",
+    "stage_3": "ST373",
+    "stage_4": "ST374",
+    "stage_5": "ST375",
+    "stage_6": "ST376",
+    "stage_7": "ST377",
+    "stage_8": "BI57",
+    "stage_9": null,
+    "stage_10": null,
+    "bonus_win_range_jiban": null,
+    "bonus_win_range_yen": {
+      "min": 16000,
+      "max": 16000
+    },
+    "bonus_win_range_reputation": null,
+    "bonus_win_range_xp": {
+      "min": 41,
+      "max": 41
+    },
+    "bonus_win_range_party_support": null,
+    "win_delta_bo01": null,
+    "win_delta_bo02": null,
+    "win_delta_bo03": null,
+    "win_delta_bo04": null,
+    "win_delta_bo05": {
+      "min": 0,
+      "max": 1
+    },
+    "win_delta_bo06": null,
+    "win_delta_bo07": null,
+    "win_delta_bo08": null,
+    "win_delta_bo09": {
+      "min": 0,
+      "max": 1
+    },
+    "win_delta_bo10": null,
+    "win_delta_bo11": {
+      "min": 0,
+      "max": 1
+    },
+    "win_delta_bo12": null,
+    "win_delta_bo13": null,
+    "win_delta_bo14": null,
+    "win_delta_bo15": null,
+    "win_delta_bo16": null,
+    "win_delta_bo17": null,
+    "win_delta_bo18": null,
+    "win_delta_bo19": null,
+    "win_delta_bo20": null,
+    "win_delta_bo21": null,
+    "win_delta_bo22": null,
+    "win_delta_bo23": null,
+    "win_delta_bo24": null,
+    "win_delta_bo25": null,
+    "win_delta_bo26": null,
+    "win_delta_bo27": {
+      "min": 0,
+      "max": 1
+    },
+    "win_delta_bo28": null,
+    "win_delta_bo29": null,
+    "win_delta_bo30": null,
+    "win_delta_bo31": null,
+    "win_delta_bo32": null,
+    "one_time": "No",
+    "weekend_ok": null,
+    "needs_discovery": "Yes",
+    "host_org": null,
+    "special_trigger": null,
+    "seasons": [
+      "Spring",
+      "Summer"
+    ],
+    "event_only": null,
+    "purpose": "The Unified Housing Minimums Act is heading for a floor vote in the National Assembly. Builders, renters and city-center groups are for it; mayors, shop owners and families are wary.",
+    "purpose_speaker": "Policy Research Assistant",
+    "location": "Capitol",
+    "travel_trips": null,
+    "protagonist": null
   }
 ]

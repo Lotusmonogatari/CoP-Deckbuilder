@@ -2968,5 +2968,31 @@
     "location": "District",
     "needs_place": null,
     "lead_organizations": null
+  },
+  {
+    "event_id": "EV137",
+    "title": "A Mayor Asks Where You Stand on Housing",
+    "flavor": "Kiyoshi Murata, a town mayor, catches you outside a Mayors' Network meeting. The housing lobby wants national minimums for height and density again, and the mayor wants to know where you stand before the Capitol sets a date.",
+    "trigger": "Dated",
+    "available": "Both",
+    "hours": 1,
+    "cost_funds": null,
+    "cost_xp": null,
+    "weight": null,
+    "cooldown_hours": null,
+    "min_district_awareness": null,
+    "min_national_awareness": null,
+    "image": "ST05",
+    "needs_dues_owed": null,
+    "on_date": "19.03.04",
+    "speaker_title": null,
+    "seasons": [
+      "Spring"
+    ],
+    "location": "District",
+    "needs_place": null,
+    "lead_organizations": [
+      "BO04"
+    ]
   }
 ]

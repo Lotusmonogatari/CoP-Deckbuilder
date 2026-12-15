@@ -3652,5 +3652,91 @@
     "xp": null,
     "campaign_fund": null,
     "note": "Draft 2026-12-14: traditionalists disappointed; taxpayers, unions, students and mayors relieved."
+  },
+  {
+    "law_id": "LW112",
+    "bill_id": "BI57",
+    "outcome": "Passed",
+    "timing": "Once",
+    "effects": [
+      {
+        "target": "BO09",
+        "delta": 2
+      },
+      {
+        "target": "BO27",
+        "delta": 2
+      },
+      {
+        "target": "BO05",
+        "delta": 2
+      },
+      {
+        "target": "BO11",
+        "delta": 2
+      },
+      {
+        "target": "BO25",
+        "delta": -2
+      },
+      {
+        "target": "BO12",
+        "delta": -2
+      },
+      {
+        "target": "BO04",
+        "delta": -3
+      }
+    ],
+    "constituency_support": -5.0,
+    "reputation": null,
+    "funds": null,
+    "party_support": null,
+    "xp": 3.0,
+    "campaign_fund": 500000.0,
+    "note": "Draft 2026-12-14: no segment codes in Effects (not compatible with the code). The SG03 -5 and SG04 +5 asks are dropped from the data and held as README question 2. Political Capital +3 is XP; campaign fund +500000 yen in its own column. Renters, urban groups and builders gain; mayors, shop owners and families lose."
+  },
+  {
+    "law_id": "LW113",
+    "bill_id": "BI57",
+    "outcome": "Failed",
+    "timing": "Once",
+    "effects": [
+      {
+        "target": "BO09",
+        "delta": -1
+      },
+      {
+        "target": "BO27",
+        "delta": -1
+      },
+      {
+        "target": "BO05",
+        "delta": -1
+      },
+      {
+        "target": "BO11",
+        "delta": -1
+      },
+      {
+        "target": "BO25",
+        "delta": 1
+      },
+      {
+        "target": "BO12",
+        "delta": 1
+      },
+      {
+        "target": "BO04",
+        "delta": 1
+      }
+    ],
+    "constituency_support": null,
+    "reputation": null,
+    "funds": null,
+    "party_support": null,
+    "xp": null,
+    "campaign_fund": null,
+    "note": "Draft 2026-12-14: mirrors the passed row at about half size on organizations only."
   }
 ]

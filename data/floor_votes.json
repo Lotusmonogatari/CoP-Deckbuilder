@@ -4590,5 +4590,87 @@
         "salience": 111
       }
     ]
+  },
+  "BI57": {
+    "bill_id": "BI57",
+    "bill_name": "Unified Housing Minimums Act",
+    "bill_description": "Sets nationwide minimums for building height and housing density in town and city centers, brought back after an earlier attempt stalled. Municipal bureaus of zoning keep their maps but may not zone below the floor, and the Ministry of Construction and Development administers the program after passage.",
+    "favorability_delta_supportive": 3,
+    "favorability_delta_opposed": -2,
+    "favorability_delta_neutral": 0,
+    "influence_bonus_reputation": null,
+    "influence_bonus_party_support": null,
+    "vote_requirement": null,
+    "proponent_party": "PT05",
+    "stakeholders_override": null,
+    "who_gains": "Renters, young families and students who want apartments in town and city centers, builders, and urban neighborhood groups",
+    "who_pays": "Mayors and councils who lose their height caps, shop owners near new towers, and families and seniors who fear overdevelopment",
+    "case_for": "Rents climb while town and city centers stay capped low, and young people leave for lack of apartments. A national floor ends the local veto on housing near jobs and shops.",
+    "case_against": "Towns know their own streets. A national floor invites towers where families and seniors do not want them, and it moves zoning decisions out of the town hall and into the Capitol.",
+    "main_risk": "Mega towers rise in towns that never asked for them, and permit decisions at the Ministry of Construction and Development become a fight no mayor can settle.",
+    "middle_ground": "Zoning goals backed by fiscal incentives and permit priority for municipalities that need national approvals, in place of hard minimums.",
+    "decision_scene": null,
+    "positions": [
+      {
+        "bill_id": "BI57",
+        "party_id": "PT01",
+        "votes_yes": 6,
+        "votes_no": 8,
+        "votes_abstain": 5,
+        "disposition": "Neutral",
+        "cue_text": "Towns need a say, but rents will not wait.",
+        "salience": 20
+      },
+      {
+        "bill_id": "BI57",
+        "party_id": "PT02",
+        "votes_yes": 0,
+        "votes_no": 13,
+        "votes_abstain": 1,
+        "disposition": "Opposed",
+        "cue_text": "Our towns set their own skylines. Capitol minimums erase that.",
+        "salience": 250
+      },
+      {
+        "bill_id": "BI57",
+        "party_id": "PT03",
+        "votes_yes": 13,
+        "votes_no": 9,
+        "votes_abstain": 5,
+        "disposition": "Neutral",
+        "cue_text": "Rural towns need homes, but not towers nobody asked for.",
+        "salience": 5
+      },
+      {
+        "bill_id": "BI57",
+        "party_id": "PT04",
+        "votes_yes": 0,
+        "votes_no": 5,
+        "votes_abstain": 0,
+        "disposition": "Opposed",
+        "cue_text": "Zoning stays local. The Capitol should not draw our skyline.",
+        "salience": 120
+      },
+      {
+        "bill_id": "BI57",
+        "party_id": "PT05",
+        "votes_yes": 25,
+        "votes_no": 0,
+        "votes_abstain": 0,
+        "disposition": "Supportive",
+        "cue_text": "Build up where people want to live. End the caps.",
+        "salience": 300
+      },
+      {
+        "bill_id": "BI57",
+        "party_id": "PT06",
+        "votes_yes": 0,
+        "votes_no": 7,
+        "votes_abstain": 4,
+        "disposition": "Opposed",
+        "cue_text": "Towers hollow out the inaka. This bill serves builders.",
+        "salience": 30
+      }
+    ]
   }
 }

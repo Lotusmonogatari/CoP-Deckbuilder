@@ -104158,5 +104158,800 @@
     "bill_ids": [
       "BI56"
     ]
+  },
+  {
+    "question_id": "VQ1299",
+    "visitor_ids": [
+      "VI04"
+    ],
+    "question_text": "Union members rent near the ports and drive in from small towns. Would national minimums help them live near work?",
+    "choice_a": "Yes. More apartments near work keep wages from going to rent.",
+    "choice_b": "Towns should decide. Members can commute.",
+    "choice_c": "I will ask the sponsors to protect tenants first.",
+    "choice_d": "Rents are a market problem, not mine.",
+    "correct_choice": null,
+    "response_right": null,
+    "response_wrong": null,
+    "reaction_right": null,
+    "reaction_wrong": null,
+    "effects_a": [
+      {
+        "target": "BO09",
+        "delta": 3
+      },
+      {
+        "target": "BO25",
+        "delta": -1
+      }
+    ],
+    "effects_b": [
+      {
+        "target": "BO04",
+        "delta": 3
+      },
+      {
+        "target": "BO09",
+        "delta": -1
+      }
+    ],
+    "effects_c": [
+      {
+        "target": "BO09",
+        "delta": 2
+      },
+      {
+        "target": "BO27",
+        "delta": -1
+      }
+    ],
+    "effects_d": [
+      {
+        "target": "BO09",
+        "delta": -3
+      },
+      {
+        "target": "BO05",
+        "delta": -1
+      }
+    ],
+    "commitment_a": null,
+    "commitment_b": null,
+    "commitment_c": [
+      {
+        "kind": "promise_hours",
+        "amount": 1,
+        "within": 48,
+        "for": "BO09"
+      }
+    ],
+    "commitment_d": null,
+    "response_a": "Near work is where members need to be. Thank you.",
+    "response_b": "Commuting costs a day of pay, but I hear you.",
+    "response_c": "Tenants first is a start. Hold them to it.",
+    "response_d": "Not yours? Then whose, if not the Assembly's?",
+    "reaction_a": "Nods.",
+    "reaction_b": "Frowns.",
+    "reaction_c": "Leans in.",
+    "reaction_d": "Folds arms.",
+    "promise_kept_text_a": null,
+    "promise_kept_text_b": null,
+    "promise_kept_text_c": "You kept your word on the housing question.",
+    "promise_kept_text_d": null,
+    "seasons": null,
+    "bill_ids": [
+      "BI57"
+    ]
+  },
+  {
+    "question_id": "VQ1300",
+    "visitor_ids": [
+      "VI177"
+    ],
+    "question_text": "Shop owners fear new towers will shade the shōtengai and pull customers elsewhere. Do you stand with the arcade?",
+    "choice_a": "Yes. The arcade comes first.",
+    "choice_b": "More residents nearby means more customers.",
+    "choice_c": "I will ask for height limits near arcades.",
+    "choice_d": "Shop owners should adapt.",
+    "correct_choice": null,
+    "response_right": null,
+    "response_wrong": null,
+    "reaction_right": null,
+    "reaction_wrong": null,
+    "effects_a": [
+      {
+        "target": "BO25",
+        "delta": 3
+      },
+      {
+        "target": "BO27",
+        "delta": -1
+      }
+    ],
+    "effects_b": [
+      {
+        "target": "BO27",
+        "delta": 3
+      },
+      {
+        "target": "BO25",
+        "delta": -1
+      }
+    ],
+    "effects_c": [
+      {
+        "target": "BO25",
+        "delta": 2
+      },
+      {
+        "target": "BO05",
+        "delta": -1
+      }
+    ],
+    "effects_d": [
+      {
+        "target": "BO25",
+        "delta": -3
+      },
+      {
+        "target": "BO04",
+        "delta": -1
+      }
+    ],
+    "commitment_a": null,
+    "commitment_b": null,
+    "commitment_c": null,
+    "commitment_d": null,
+    "response_a": "The arcade has stood longer than any tower. Thank you.",
+    "response_b": "Residents help, but only if the shade does not drive customers off.",
+    "response_c": "Limits near arcades would be welcome.",
+    "response_d": "Adapt? We have adapted for fifty years.",
+    "reaction_a": "Smiles.",
+    "reaction_b": "Shrugs.",
+    "reaction_c": "Nods slowly.",
+    "reaction_d": "Scowls.",
+    "promise_kept_text_a": null,
+    "promise_kept_text_b": null,
+    "promise_kept_text_c": null,
+    "promise_kept_text_d": null,
+    "seasons": null,
+    "bill_ids": [
+      "BI57"
+    ]
+  },
+  {
+    "question_id": "VQ1301",
+    "visitor_ids": [
+      "VI179"
+    ],
+    "question_text": "Builders cannot plan around town-by-town vetoes. Would you back permit priority for towns that meet zoning goals?",
+    "choice_a": "Yes. Reward the towns that build.",
+    "choice_b": "Permits belong to the town, not the ministry.",
+    "choice_c": "Priority only for towns that agree.",
+    "choice_d": "I cannot promise anyone priority.",
+    "correct_choice": null,
+    "response_right": null,
+    "response_wrong": null,
+    "reaction_right": null,
+    "reaction_wrong": null,
+    "effects_a": [
+      {
+        "target": "BO05",
+        "delta": 3
+      },
+      {
+        "target": "BO04",
+        "delta": -1
+      }
+    ],
+    "effects_b": [
+      {
+        "target": "BO04",
+        "delta": 3
+      },
+      {
+        "target": "BO05",
+        "delta": -1
+      }
+    ],
+    "effects_c": [
+      {
+        "target": "BO05",
+        "delta": 2
+      },
+      {
+        "target": "BO04",
+        "delta": -1
+      }
+    ],
+    "effects_d": [
+      {
+        "target": "BO05",
+        "delta": -3
+      },
+      {
+        "target": "BO27",
+        "delta": -1
+      }
+    ],
+    "commitment_a": [
+      {
+        "kind": "promise_hours",
+        "amount": 1,
+        "within": 48,
+        "for": "BO05"
+      }
+    ],
+    "commitment_b": null,
+    "commitment_c": null,
+    "commitment_d": null,
+    "response_a": "Predictable permits are all we ask. Thank you.",
+    "response_b": "Then every project waits on a council. We will remember that.",
+    "response_c": "Priority by agreement is workable. Keep that wording.",
+    "response_d": "No promise, then no plan to offer anyone.",
+    "reaction_a": "Nods.",
+    "reaction_b": "Sighs.",
+    "reaction_c": "Considers it.",
+    "reaction_d": "Looks away.",
+    "promise_kept_text_a": "You kept your word on the housing question.",
+    "promise_kept_text_b": null,
+    "promise_kept_text_c": null,
+    "promise_kept_text_d": null,
+    "seasons": null,
+    "bill_ids": [
+      "BI57"
+    ]
+  },
+  {
+    "question_id": "VQ1302",
+    "visitor_ids": [
+      "CA52"
+    ],
+    "question_text": "Investors read a national housing floor as a signal. Will you say it is good for business?",
+    "choice_a": "Yes. It shows the Assembly wants homes near the work.",
+    "choice_b": "Families are not a signal. Say it is good for them.",
+    "choice_c": "I will say it depends on the incentives.",
+    "choice_d": "I will not describe it for investors.",
+    "correct_choice": null,
+    "response_right": null,
+    "response_wrong": null,
+    "reaction_right": null,
+    "reaction_wrong": null,
+    "effects_a": [
+      {
+        "target": "BO05",
+        "delta": 3
+      },
+      {
+        "target": "BO12",
+        "delta": -1
+      }
+    ],
+    "effects_b": [
+      {
+        "target": "BO12",
+        "delta": 3
+      },
+      {
+        "target": "BO05",
+        "delta": -1
+      }
+    ],
+    "effects_c": [
+      {
+        "target": "BO05",
+        "delta": 2
+      },
+      {
+        "target": "BO04",
+        "delta": -1
+      }
+    ],
+    "effects_d": [
+      {
+        "target": "BO05",
+        "delta": -3
+      },
+      {
+        "target": "BO27",
+        "delta": -1
+      }
+    ],
+    "commitment_a": null,
+    "commitment_b": null,
+    "commitment_c": null,
+    "commitment_d": null,
+    "response_a": "A clear signal is worth more than a long study.",
+    "response_b": "Families matter, and so does the money that builds for them.",
+    "response_c": "It depends is fair. Tell us which way.",
+    "response_d": "Then investors will write their own story.",
+    "reaction_a": "Smiles.",
+    "reaction_b": "Tilts head.",
+    "reaction_c": "Nods.",
+    "reaction_d": "Shakes head.",
+    "promise_kept_text_a": null,
+    "promise_kept_text_b": null,
+    "promise_kept_text_c": null,
+    "promise_kept_text_d": null,
+    "seasons": null,
+    "bill_ids": [
+      "BI57"
+    ]
+  },
+  {
+    "question_id": "VQ1303",
+    "visitor_ids": [
+      "VI12"
+    ],
+    "question_text": "A national height floor takes my council's vote away. Will you defend the town's say?",
+    "choice_a": "Yes. Councils should keep their say over their streets.",
+    "choice_b": "Towns have capped heights for too long.",
+    "choice_c": "I will ask for local opt-outs.",
+    "choice_d": "The Assembly decides, not the council.",
+    "correct_choice": null,
+    "response_right": null,
+    "response_wrong": null,
+    "reaction_right": null,
+    "reaction_wrong": null,
+    "effects_a": [
+      {
+        "target": "BO04",
+        "delta": 3
+      },
+      {
+        "target": "BO05",
+        "delta": -1
+      }
+    ],
+    "effects_b": [
+      {
+        "target": "BO05",
+        "delta": 3
+      },
+      {
+        "target": "BO04",
+        "delta": -1
+      }
+    ],
+    "effects_c": [
+      {
+        "target": "BO04",
+        "delta": 2
+      },
+      {
+        "target": "BO27",
+        "delta": -1
+      }
+    ],
+    "effects_d": [
+      {
+        "target": "BO04",
+        "delta": -3
+      },
+      {
+        "target": "BO25",
+        "delta": -1
+      }
+    ],
+    "commitment_a": [
+      {
+        "kind": "promise_hours",
+        "amount": 1,
+        "within": 72,
+        "for": "BO04"
+      }
+    ],
+    "commitment_b": null,
+    "commitment_c": null,
+    "commitment_d": null,
+    "response_a": "My council will be glad to hear that.",
+    "response_b": "Capped for too long? By whose measure?",
+    "response_c": "An opt-out would help. Put it in writing.",
+    "response_d": "The Assembly decides, and my town lives with it.",
+    "reaction_a": "Nods.",
+    "reaction_b": "Frowns.",
+    "reaction_c": "Leans in.",
+    "reaction_d": "Stiffens.",
+    "promise_kept_text_a": "You kept your word on the housing question.",
+    "promise_kept_text_b": null,
+    "promise_kept_text_c": null,
+    "promise_kept_text_d": null,
+    "seasons": null,
+    "bill_ids": [
+      "BI57"
+    ]
+  },
+  {
+    "question_id": "VQ1304",
+    "visitor_ids": [
+      "VI78"
+    ],
+    "question_text": "Apartment residents in the old city centers want homes that are not walk-ups. Where do you stand on minimum density?",
+    "choice_a": "For it. More apartments mean more neighbors.",
+    "choice_b": "Families need space, not density.",
+    "choice_c": "I will ask for a mix of homes.",
+    "choice_d": "Density is not my concern.",
+    "correct_choice": null,
+    "response_right": null,
+    "response_wrong": null,
+    "reaction_right": null,
+    "reaction_wrong": null,
+    "effects_a": [
+      {
+        "target": "BO27",
+        "delta": 3
+      },
+      {
+        "target": "BO12",
+        "delta": -1
+      }
+    ],
+    "effects_b": [
+      {
+        "target": "BO12",
+        "delta": 3
+      },
+      {
+        "target": "BO27",
+        "delta": -1
+      }
+    ],
+    "effects_c": [
+      {
+        "target": "BO27",
+        "delta": 2
+      },
+      {
+        "target": "BO25",
+        "delta": -1
+      }
+    ],
+    "effects_d": [
+      {
+        "target": "BO27",
+        "delta": -3
+      },
+      {
+        "target": "BO04",
+        "delta": -1
+      }
+    ],
+    "commitment_a": null,
+    "commitment_b": null,
+    "commitment_c": null,
+    "commitment_d": null,
+    "response_a": "More neighbors is what a city center is for.",
+    "response_b": "Space for families is fair. Cities need both.",
+    "response_c": "A mix is a sensible ask.",
+    "response_d": "Not your concern? We live in it.",
+    "reaction_a": "Smiles.",
+    "reaction_b": "Shrugs.",
+    "reaction_c": "Nods.",
+    "reaction_d": "Frowns.",
+    "promise_kept_text_a": null,
+    "promise_kept_text_b": null,
+    "promise_kept_text_c": null,
+    "promise_kept_text_d": null,
+    "seasons": null,
+    "bill_ids": [
+      "BI57"
+    ]
+  },
+  {
+    "question_id": "VQ1305",
+    "visitor_ids": [
+      "VI194"
+    ],
+    "question_text": "Buyers ask me for apartments and I sell single-family homes. Will this bill change what I can sell?",
+    "choice_a": "Yes. More apartments will open the market.",
+    "choice_b": "Buyers who want yards will still need homes with yards.",
+    "choice_c": "It should widen choices without forcing towers.",
+    "choice_d": "I do not know what you can sell.",
+    "correct_choice": null,
+    "response_right": null,
+    "response_wrong": null,
+    "reaction_right": null,
+    "reaction_wrong": null,
+    "effects_a": [
+      {
+        "target": "BO05",
+        "delta": 3
+      },
+      {
+        "target": "BO12",
+        "delta": -1
+      }
+    ],
+    "effects_b": [
+      {
+        "target": "BO12",
+        "delta": 3
+      },
+      {
+        "target": "BO05",
+        "delta": -1
+      }
+    ],
+    "effects_c": [
+      {
+        "target": "BO05",
+        "delta": 2
+      },
+      {
+        "target": "BO04",
+        "delta": -1
+      }
+    ],
+    "effects_d": [
+      {
+        "target": "BO05",
+        "delta": -3
+      },
+      {
+        "target": "BO27",
+        "delta": -1
+      }
+    ],
+    "commitment_a": null,
+    "commitment_b": null,
+    "commitment_c": [
+      {
+        "kind": "promise_hours",
+        "amount": 1,
+        "within": 48,
+        "for": "BO05"
+      }
+    ],
+    "commitment_d": null,
+    "response_a": "A wider market is a better market.",
+    "response_b": "Yards still sell. Good point.",
+    "response_c": "Choice without force is all I ask.",
+    "response_d": "Then I will keep selling what I can.",
+    "reaction_a": "Nods.",
+    "reaction_b": "Shrugs.",
+    "reaction_c": "Leans in.",
+    "reaction_d": "Looks away.",
+    "promise_kept_text_a": null,
+    "promise_kept_text_b": null,
+    "promise_kept_text_c": "You kept your word on the housing question.",
+    "promise_kept_text_d": null,
+    "seasons": null,
+    "bill_ids": [
+      "BI57"
+    ]
+  },
+  {
+    "question_id": "VQ1306",
+    "visitor_ids": [
+      "VI06"
+    ],
+    "question_text": "Students cannot afford rent near campus. Will this bill help?",
+    "choice_a": "Yes. More apartments near campus lower the pressure.",
+    "choice_b": "Families need quiet streets too.",
+    "choice_c": "I will push for incentives for student housing.",
+    "choice_d": "Students should find roommates.",
+    "correct_choice": null,
+    "response_right": null,
+    "response_wrong": null,
+    "reaction_right": null,
+    "reaction_wrong": null,
+    "effects_a": [
+      {
+        "target": "BO11",
+        "delta": 3
+      },
+      {
+        "target": "BO12",
+        "delta": -1
+      }
+    ],
+    "effects_b": [
+      {
+        "target": "BO12",
+        "delta": 3
+      },
+      {
+        "target": "BO11",
+        "delta": -1
+      }
+    ],
+    "effects_c": [
+      {
+        "target": "BO11",
+        "delta": 2
+      },
+      {
+        "target": "BO25",
+        "delta": -1
+      }
+    ],
+    "effects_d": [
+      {
+        "target": "BO11",
+        "delta": -3
+      },
+      {
+        "target": "BO27",
+        "delta": -1
+      }
+    ],
+    "commitment_a": null,
+    "commitment_b": null,
+    "commitment_c": [
+      {
+        "kind": "promise_hours",
+        "amount": 1,
+        "within": 48,
+        "for": "BO11"
+      }
+    ],
+    "commitment_d": null,
+    "response_a": "Campus rents are our biggest worry. Thank you.",
+    "response_b": "Quiet streets are fine, but we need a place to sleep.",
+    "response_c": "Student housing incentives would help. Follow through.",
+    "response_d": "Roommates? We already have four.",
+    "reaction_a": "Brightens.",
+    "reaction_b": "Frowns.",
+    "reaction_c": "Nods.",
+    "reaction_d": "Groans.",
+    "promise_kept_text_a": null,
+    "promise_kept_text_b": null,
+    "promise_kept_text_c": "You kept your word on the housing question.",
+    "promise_kept_text_d": null,
+    "seasons": null,
+    "bill_ids": [
+      "BI57"
+    ]
+  },
+  {
+    "question_id": "VQ1307",
+    "visitor_ids": [
+      "VI07"
+    ],
+    "question_text": "Parents want a yard and a quiet street. Will this bill bury them in towers?",
+    "choice_a": "No. Quiet streets should stay quiet.",
+    "choice_b": "Parents also need apartments they can afford.",
+    "choice_c": "I will ask for limits near family streets.",
+    "choice_d": "You cannot stop a growing city.",
+    "correct_choice": null,
+    "response_right": null,
+    "response_wrong": null,
+    "reaction_right": null,
+    "reaction_wrong": null,
+    "effects_a": [
+      {
+        "target": "BO12",
+        "delta": 3
+      },
+      {
+        "target": "BO05",
+        "delta": -1
+      }
+    ],
+    "effects_b": [
+      {
+        "target": "BO05",
+        "delta": 3
+      },
+      {
+        "target": "BO12",
+        "delta": -1
+      }
+    ],
+    "effects_c": [
+      {
+        "target": "BO12",
+        "delta": 2
+      },
+      {
+        "target": "BO27",
+        "delta": -1
+      }
+    ],
+    "effects_d": [
+      {
+        "target": "BO12",
+        "delta": -3
+      },
+      {
+        "target": "BO11",
+        "delta": -1
+      }
+    ],
+    "commitment_a": null,
+    "commitment_b": null,
+    "commitment_c": null,
+    "commitment_d": null,
+    "response_a": "Thank you. A yard matters to a child.",
+    "response_b": "Affordable matters, yes. But so does a quiet street.",
+    "response_c": "Limits near family streets would help.",
+    "response_d": "A city grows, but it does not have to flatten us.",
+    "reaction_a": "Smiles.",
+    "reaction_b": "Sighs.",
+    "reaction_c": "Nods.",
+    "reaction_d": "Frowns.",
+    "promise_kept_text_a": null,
+    "promise_kept_text_b": null,
+    "promise_kept_text_c": null,
+    "promise_kept_text_d": null,
+    "seasons": null,
+    "bill_ids": [
+      "BI57"
+    ]
+  },
+  {
+    "question_id": "VQ1308",
+    "visitor_ids": [
+      "VI13"
+    ],
+    "question_text": "Customers leave when nobody lives nearby. Will more apartments bring them back to the shōtengai?",
+    "choice_a": "Yes. Residents shop where they live.",
+    "choice_b": "Customers come from the towns. Protect their parking.",
+    "choice_c": "I will ask for housing that keeps shops open.",
+    "choice_d": "Shops should not count on neighbors.",
+    "correct_choice": null,
+    "response_right": null,
+    "response_wrong": null,
+    "reaction_right": null,
+    "reaction_wrong": null,
+    "effects_a": [
+      {
+        "target": "BO27",
+        "delta": 3
+      },
+      {
+        "target": "BO25",
+        "delta": -1
+      }
+    ],
+    "effects_b": [
+      {
+        "target": "BO25",
+        "delta": 3
+      },
+      {
+        "target": "BO27",
+        "delta": -1
+      }
+    ],
+    "effects_c": [
+      {
+        "target": "BO25",
+        "delta": 2
+      },
+      {
+        "target": "BO05",
+        "delta": -1
+      }
+    ],
+    "effects_d": [
+      {
+        "target": "BO25",
+        "delta": -3
+      },
+      {
+        "target": "BO12",
+        "delta": -1
+      }
+    ],
+    "commitment_a": null,
+    "commitment_b": null,
+    "commitment_c": null,
+    "commitment_d": null,
+    "response_a": "A neighbor is a customer. Thank you.",
+    "response_b": "Parking keeps half my customers. Good point.",
+    "response_c": "Housing that keeps shops open is all I ask.",
+    "response_d": "Not count on neighbors? Then on whom?",
+    "reaction_a": "Smiles.",
+    "reaction_b": "Nods.",
+    "reaction_c": "Leans in.",
+    "reaction_d": "Scowls.",
+    "promise_kept_text_a": null,
+    "promise_kept_text_b": null,
+    "promise_kept_text_c": null,
+    "promise_kept_text_d": null,
+    "seasons": null,
+    "bill_ids": [
+      "BI57"
+    ]
   }
 ]

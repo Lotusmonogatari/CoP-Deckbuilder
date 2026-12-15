@@ -39718,5 +39718,275 @@
     "bill_id": null,
     "stance": null,
     "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3886",
+    "character_id": "OP86",
+    "stage_id": "ST372",
+    "character_line_en": "The committee will hear the permit figures before anyone argues principle. Bring more than a slogan.",
+    "player_reply_en": "I brought the numbers.",
+    "bill_id": "BI57",
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3887",
+    "character_id": "OP13",
+    "stage_id": "ST372",
+    "character_line_en": "Rural towns need homes too. Tell me why a tower belongs on a main street.",
+    "player_reply_en": "Only where the town agrees.",
+    "bill_id": "BI57",
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3888",
+    "character_id": "SF01",
+    "stage_id": "ST372",
+    "character_line_en": "Expect a question on height caps. Answer that incentives reward towns that choose to build.",
+    "player_reply_en": "Reward, not force.",
+    "bill_id": "BI57",
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3889",
+    "character_id": "SF01",
+    "stage_id": "ST372",
+    "character_line_en": "Ask who certifies a town's zoning goals. The bill is silent on that point.",
+    "player_reply_en": "I will press for that.",
+    "bill_id": "BI57",
+    "stance": "Oppose",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3890",
+    "character_id": "OP111",
+    "stage_id": "ST373",
+    "character_line_en": "Rents or skylines? Pick the headline you want printed.",
+    "player_reply_en": null,
+    "bill_id": "BI57",
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3891",
+    "character_id": "OP114",
+    "stage_id": "ST373",
+    "character_line_en": "Do you build tall in a town that never asked for it?",
+    "player_reply_en": null,
+    "bill_id": "BI57",
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3892",
+    "character_id": "OP115",
+    "stage_id": "ST373",
+    "character_line_en": "Renters are waiting at the door. What do you tell them?",
+    "player_reply_en": null,
+    "bill_id": "BI57",
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3893",
+    "character_id": "SF01",
+    "stage_id": "ST373",
+    "character_line_en": "Reporters will press the tower question. Say each town chooses what it builds.",
+    "player_reply_en": "Choice stays local.",
+    "bill_id": "BI57",
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3894",
+    "character_id": "OP118",
+    "stage_id": "ST374",
+    "character_line_en": "Builders cannot plan around town-by-town vetoes. Permit priority is all we ask.",
+    "player_reply_en": "Priority for whom, exactly?",
+    "bill_id": "BI57",
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3895",
+    "character_id": "OP122",
+    "stage_id": "ST374",
+    "character_line_en": "Our councils set the heights. Tell me the capital will not take that away.",
+    "player_reply_en": "I will hear every council.",
+    "bill_id": "BI57",
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3896",
+    "character_id": "SF01",
+    "stage_id": "ST374",
+    "character_line_en": "The lobbyists want certainty and the mayors want a veto. Find an answer that gives both something.",
+    "player_reply_en": "Both. I will look.",
+    "bill_id": "BI57",
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3897",
+    "character_id": "SF01",
+    "stage_id": "ST375",
+    "character_line_en": "Expect the party to ask who answers for towers on main streets. Point to the incentives.",
+    "player_reply_en": "Incentives answer that.",
+    "bill_id": "BI57",
+    "stance": "Support",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3898",
+    "character_id": "SF01",
+    "stage_id": "ST375",
+    "character_line_en": "Colleagues will ask what you offer renters instead. Have a middle path ready.",
+    "player_reply_en": "Incentives and permit priority.",
+    "bill_id": "BI57",
+    "stance": "Oppose",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3899",
+    "character_id": "SF08",
+    "stage_id": "ST375",
+    "character_line_en": "Colleagues are counting who is on record for height floors. Say it once, plainly.",
+    "player_reply_en": "Once, plainly.",
+    "bill_id": "BI57",
+    "stance": "Support",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3900",
+    "character_id": "SF08",
+    "stage_id": "ST375",
+    "character_line_en": "Expect a no to be called a vote against renters. Bring a plan.",
+    "player_reply_en": "A plan first.",
+    "bill_id": "BI57",
+    "stance": "Oppose",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3901",
+    "character_id": "OP132",
+    "stage_id": "ST376",
+    "character_line_en": "The order paper lists the housing minimums for a final vote. Leadership wants to know where you stand.",
+    "player_reply_en": "Where my renters need me. I will explain.",
+    "bill_id": "BI57",
+    "stance": "Support",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3902",
+    "character_id": "OP133",
+    "stage_id": "ST376",
+    "character_line_en": "The sponsors count short on the Aye side. Leadership asks that nobody surprise them.",
+    "player_reply_en": "My constituents come first.",
+    "bill_id": "BI57",
+    "stance": "Support",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3903",
+    "character_id": "OP134",
+    "stage_id": "ST376",
+    "character_line_en": "The Chief Whip's list shows you wavering on height floors. Which way can your party count you?",
+    "player_reply_en": "My vote follows the rents in my district.",
+    "bill_id": "BI57",
+    "stance": "Support",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3904",
+    "character_id": "OP132",
+    "stage_id": "ST376",
+    "character_line_en": "Opponents of the minimums want a united front before the vote. Will you hold the line?",
+    "player_reply_en": "I hold where my towns hold.",
+    "bill_id": "BI57",
+    "stance": "Oppose",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3905",
+    "character_id": "OP133",
+    "stage_id": "ST376",
+    "character_line_en": "Leadership expects the roll call to show a clear Nay. The tally is close.",
+    "player_reply_en": "My towns decide my vote, not the tally.",
+    "bill_id": "BI57",
+    "stance": "Oppose",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3906",
+    "character_id": "OP134",
+    "stage_id": "ST376",
+    "character_line_en": "The Chief Whip asks whether your constituents truly oppose height floors, or only the mayors do.",
+    "player_reply_en": "Both. I will say so in the Assembly.",
+    "bill_id": "BI57",
+    "stance": "Oppose",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3907",
+    "character_id": "SF01",
+    "stage_id": "ST376",
+    "character_line_en": "Expect the claim that towers will rise on main streets. Say incentives reward towns that choose to build.",
+    "player_reply_en": "Noted. Incentives, not orders.",
+    "bill_id": "BI57",
+    "stance": "Support",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3908",
+    "character_id": "SF01",
+    "stage_id": "ST376",
+    "character_line_en": "Press on who certifies a town's zoning goals and who pays for permit review.",
+    "player_reply_en": "Press for the certifier.",
+    "bill_id": "BI57",
+    "stance": "Oppose",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3909",
+    "character_id": "SF08",
+    "stage_id": "ST376",
+    "character_line_en": "Renters and builders fill the gallery. The line they need: homes where people already work.",
+    "player_reply_en": "Homes where people work.",
+    "bill_id": "BI57",
+    "stance": "Support",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3910",
+    "character_id": "SF08",
+    "stage_id": "ST376",
+    "character_line_en": "A no will be called blocking homes. Offer incentives for towns that choose to grow instead.",
+    "player_reply_en": "Incentives first. Understood.",
+    "bill_id": "BI57",
+    "stance": "Oppose",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3911",
+    "character_id": "PLAYER",
+    "stage_id": "ST376",
+    "character_line_en": "Rents keep climbing while the height caps stay exactly where they were.",
+    "player_reply_en": null,
+    "bill_id": "BI57",
+    "stance": "Support",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3912",
+    "character_id": "PLAYER",
+    "stage_id": "ST376",
+    "character_line_en": "A town knows its own skyline better than the Capitol does.",
+    "player_reply_en": null,
+    "bill_id": "BI57",
+    "stance": "Oppose",
+    "component_ids": null
   }
 ]

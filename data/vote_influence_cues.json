@@ -533,5 +533,10 @@
     "bill_id": "BI56",
     "outcome_direction": "Flipped to Fail",
     "cue_text": "A late wind convinced enough members against the idea of mandating budō practices and instruction without clear funding and instructor standards."
+  },
+  {
+    "bill_id": "BI57",
+    "outcome_direction": "Flipped to Pass",
+    "cue_text": "Enough members decided that height caps were the reason rents kept climbing."
   }
 ]

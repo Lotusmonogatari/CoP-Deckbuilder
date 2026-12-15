@@ -2293,5 +2293,20 @@
     "level_id": "LV128",
     "role": "District Representative",
     "cue_text": "Remember which dōjō and school gyms your district depends on."
+  },
+  {
+    "level_id": "LV129",
+    "role": "Policy Research Assistant",
+    "cue_text": "Know who loses a say over height caps before anyone asks about rents."
+  },
+  {
+    "level_id": "LV129",
+    "role": "Media Spokesperson",
+    "cue_text": "Reporters will ask about rents first and skylines second. Answer both."
+  },
+  {
+    "level_id": "LV129",
+    "role": "District Representative",
+    "cue_text": "Mayors and shop owners will ask who decides the height cap at home."
   }
 ]

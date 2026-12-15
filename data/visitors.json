@@ -243,7 +243,8 @@
       "ST276",
       "ST281",
       "ST282",
-      "ST365"
+      "ST365",
+      "ST371"
     ],
     "reward": [
       {
@@ -383,7 +384,8 @@
       "ST275",
       "ST276",
       "ST281",
-      "ST282"
+      "ST282",
+      "ST371"
     ],
     "reward": [
       {
@@ -453,7 +455,8 @@
       "ST275",
       "ST276",
       "ST281",
-      "ST282"
+      "ST282",
+      "ST371"
     ],
     "reward": [
       {
@@ -801,7 +804,8 @@
       "ST281",
       "ST282",
       "ST342",
-      "ST360"
+      "ST360",
+      "ST371"
     ],
     "reward": [
       {
@@ -869,7 +873,8 @@
       "ST281",
       "ST282",
       "ST342",
-      "ST360"
+      "ST360",
+      "ST371"
     ],
     "reward": [
       {
@@ -3692,7 +3697,8 @@
       "ST275",
       "ST276",
       "ST281",
-      "ST282"
+      "ST282",
+      "ST371"
     ],
     "reward": [
       {
@@ -6998,7 +7004,8 @@
       "ST281",
       "ST282",
       "ST342",
-      "ST360"
+      "ST360",
+      "ST371"
     ],
     "reward": [
       {
@@ -7131,7 +7138,8 @@
       "ST276",
       "ST281",
       "ST282",
-      "ST360"
+      "ST360",
+      "ST371"
     ],
     "reward": [
       {
@@ -8129,7 +8137,8 @@
       "ST275",
       "ST276",
       "ST281",
-      "ST282"
+      "ST282",
+      "ST371"
     ],
     "reward": [
       {
@@ -8230,7 +8239,7 @@
     "name_en": "Tadao and Fumiko Nishida",
     "name_jp": "西田忠雄・文子",
     "romaji": "Nishida Tadao and Fumiko",
-    "title": "Retiree",
+    "title": "Retirees",
     "stages": [
       "ST07",
       "ST101",
@@ -9227,7 +9236,8 @@
       "ST276",
       "ST281",
       "ST282",
-      "ST279"
+      "ST279",
+      "ST371"
     ],
     "reward": [
       {
@@ -9527,7 +9537,7 @@
     "name_en": "Katsumi and Tatsuo Yamauchi",
     "name_jp": "山内勝美・辰男",
     "romaji": "Yamauchi Katsumi and Tatsuo",
-    "title": "Retiree",
+    "title": "Recent Retirees",
     "stages": [
       "ST07",
       "ST101",
