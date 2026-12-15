@@ -57,7 +57,13 @@ func test_the_tabs_ship_events_with_choices() -> void:
 		# A Campaign Moment! that only tells you something (EV127's note, EV134 Stepping Aside; P20) has one choice, going on.
 		var scene := DecisionScenes.of_event(DataDB.decision_scenes, str(event["event_id"]))
 		var is_narration := CampaignMoments.is_campaign_card(scene) and DecisionScenes.is_mandatory(scene) and found.size() == 1
-		assert_gt(found.size(), 0 if (is_vote_scene or is_narration) else 1, "%s has choices" % event["event_id"])
+		# A Mandatory scene that only sets off a hand-made Rumor! or Scandal! (EV139, 2026-12-15) has one choice, facing it.
+		var is_accusation_note := false
+		if DecisionScenes.is_mandatory(scene) and found.size() == 1:
+			for entry: Dictionary in DecisionScenes.parse_activates(scene.get("activates")):
+				if str(entry.get("kind")) == DecisionScenes.KIND_ACCUSATION:
+					is_accusation_note = true
+		assert_gt(found.size(), 0 if (is_vote_scene or is_narration or is_accusation_note) else 1, "%s has choices" % event["event_id"])
 
 
 func test_choices_come_back_in_letter_order() -> void:

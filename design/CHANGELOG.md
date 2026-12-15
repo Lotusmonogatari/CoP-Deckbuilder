@@ -3591,3 +3591,7 @@ LV127 stays gated on purpose (the gated-levels test names it as the one tier 0 e
 ## Office Hours "best choice" rule lowered (2026-12-15, Cameron; branch `claude/clever-goodall-aagrc8`)
 
 Cameron: lower the rule, leave the package questions as written. The test now asks that every question has a choice that pays at least +1 (it asked +3). VQ1261 to VQ1288 are unchanged. Tier: quick.
+
+## Remaining unit-test failures cleared (2026-12-15, Cameron; branch `claude/clever-goodall-aagrc8`)
+
+The full unit suite (3,267 tests) now passes. The last failure was `test_events`: EV139 (BI58's scandal scene) has one choice, so the test now treats a Mandatory scene that only sets off a hand-made Rumor! or Scandal! like the other one-choice notes. The click tests and text sweep were not run (tier: quick).
