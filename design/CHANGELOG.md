@@ -3587,3 +3587,7 @@ Cameron asked which failing tests were real errors and which only pinned content
 ## Test failures: Cameron's four decisions applied (2026-12-15, Cameron; branch `claude/clever-goodall-aagrc8`)
 
 LV127 stays gated on purpose (the gated-levels test names it as the one tier 0 exception). The five newer Caucus and Town Hall rooms (ST345, ST349, ST358, ST369, ST375) are on backing M47. The Office Hours size rule now allows a 1-point choice (minimum 1, still at most 7). The BI56 to BI58 floor debates (ST370, ST376, ST380) follow the 2026-12-07 rule: 2 hours and a loss lets the level go on. Found on the way: VQ1261 to VQ1288 (21 questions) have no choice worth +3 or more, which a second Office Hours rule asks for; left for Cameron. Tier: quick.
+
+## Office Hours "best choice" rule lowered (2026-12-15, Cameron; branch `claude/clever-goodall-aagrc8`)
+
+Cameron: lower the rule, leave the package questions as written. The test now asks that every question has a choice that pays at least +1 (it asked +3). VQ1261 to VQ1288 are unchanged. Tier: quick.

@@ -260,7 +260,8 @@ func test_every_real_dilemma_stays_inside_the_content_budget() -> void:
 				var amount := absf(float(delta)) if not (delta is Dictionary) else absf(float(delta.get("max", 0)))
 				total += amount
 				has_cost = has_cost or float(delta) < 0.0
-				strong = strong or float(delta) >= 3.0
+				# The best choice must be worth at least +1 (was +3; lowered 2026-12-15 by Cameron so package questions stay as written).
+				strong = strong or float(delta) >= 1.0
 			assert_between(total, 1.0, 7.0, "%s %s size" % [question["question_id"], letter])
 			assert_true(net <= 1.0 or has_cost, "%s %s gains without a cost" % [question["question_id"], letter])
 			if net >= 2.0:
