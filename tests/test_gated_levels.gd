@@ -23,6 +23,9 @@ func after_each() -> void:
 	GameState.time_units = _units_before
 
 
+const TIER_ZERO_GATED_ON_PURPOSE := ["LV127"]
+
+
 func _bill_levels_by_tier() -> Dictionary:
 	var by_tier := {}
 	for level: Dictionary in DataDB.levels:
@@ -47,7 +50,8 @@ func test_half_of_each_tiers_bill_levels_are_gated() -> void:
 			if str(level.get("needs_discovery", "")) == "Yes":
 				gated += 1
 		# Tier 0 is shown in full (Cameron, 2026-10-23); the other tiers gate half.
-		var expected := 0 if tier == 0 else all.size() / 2
+		# Cameron kept LV127 (BI55) gated on purpose (2026-12-15), so it is the one allowed tier 0 exception.
+		var expected := TIER_ZERO_GATED_ON_PURPOSE.size() if tier == 0 else all.size() / 2
 		assert_eq(gated, expected, "tier %d gates %d of %d" % [tier, expected, all.size()])
 
 

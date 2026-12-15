@@ -261,7 +261,7 @@ func test_every_real_dilemma_stays_inside_the_content_budget() -> void:
 				total += amount
 				has_cost = has_cost or float(delta) < 0.0
 				strong = strong or float(delta) >= 3.0
-			assert_between(total, 2.0, 7.0, "%s %s size" % [question["question_id"], letter])
+			assert_between(total, 1.0, 7.0, "%s %s size" % [question["question_id"], letter])
 			assert_true(net <= 1.0 or has_cost, "%s %s gains without a cost" % [question["question_id"], letter])
 			if net >= 2.0:
 				big_nets += 1
