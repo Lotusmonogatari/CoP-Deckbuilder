@@ -487,3 +487,4 @@ The September and October 2026 work is summarized at the top of `design/CHANGELO
 - BI57 Unified Housing Minimums Act imported: LV129, ST371 to ST377, whip room, DS26 (2026-12-15, Cameron; branch `claude/clever-goodall-aagrc8`)
 - Bill-wide Player Cues written for BI56 and BI57; content guide rule 33 (2026-12-15, Cameron; branch `claude/clever-goodall-aagrc8`)
 - After Law column on scenes, events and levels; Claims Accuser column (2026-12-15, Cameron; branch `claude/clever-goodall-aagrc8`)
+- BI58 Repeal the 2009 Chopsticks Safety Regulations imported (LV130, DS28 After Law, H07 accuser, 36 bill-wide cues); template v1.5 (2026-12-15, Cameron; branch `claude/clever-goodall-aagrc8`)

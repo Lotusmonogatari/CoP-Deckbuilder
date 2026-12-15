@@ -2553,5 +2553,31 @@
     "to_date": null,
     "yearly": null,
     "location": null
+  },
+  {
+    "ticker_id": "TK197",
+    "condition_type": "law",
+    "condition_target": "BI58",
+    "condition_op": "passed",
+    "condition_value": null,
+    "text_en": "Parliament has repealed the Chopsticks Safety Regulations, with the Butsutou caucus absent for the vote. - Yezo News Nightly ☼",
+    "weekdays": null,
+    "from_date": null,
+    "to_date": null,
+    "yearly": null,
+    "location": null
+  },
+  {
+    "ticker_id": "TK198",
+    "condition_type": "law",
+    "condition_target": "BI58",
+    "condition_op": "failed",
+    "condition_value": null,
+    "text_en": "The Chopsticks Safety Regulations stand after a vote the Butsutou caucus skipped. - Yezo Political Insider ☼",
+    "weekdays": null,
+    "from_date": null,
+    "to_date": null,
+    "yearly": null,
+    "location": null
   }
 ]

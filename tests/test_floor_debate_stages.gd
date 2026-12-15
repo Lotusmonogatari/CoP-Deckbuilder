@@ -17,7 +17,11 @@ func _debate_before_the_vote() -> Dictionary:
 	for level: Dictionary in DataDB.levels:
 		for slot in range(2, 11):
 			if _slot(level, slot).begins_with("BI"):
-				out[str(level["level_id"])] = _slot(level, slot - 1)
+				# A whip room (Plays If set) can sit right before the vote; it is not a debate, so look past it (2026-12-15).
+				var before := slot - 1
+				while before > 1 and DataDB.get_stage(_slot(level, before)).get("plays_if") != null:
+					before -= 1
+				out[str(level["level_id"])] = _slot(level, before)
 				break
 	return out
 

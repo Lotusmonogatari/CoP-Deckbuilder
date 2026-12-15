@@ -2308,5 +2308,20 @@
     "level_id": "LV129",
     "role": "District Representative",
     "cue_text": "Mayors and shop owners will ask who decides the height cap at home."
+  },
+  {
+    "level_id": "LV130",
+    "role": "Policy Research Assistant",
+    "cue_text": "The Labor Federation treats repeal as an attack on its craftspeople. Expect a hard penalty if you back it."
+  },
+  {
+    "level_id": "LV130",
+    "role": "Media Spokesperson",
+    "cue_text": "Reporters will ask about airports first and artisans second. The Labor Federation will answer on air."
+  },
+  {
+    "level_id": "LV130",
+    "role": "District Representative",
+    "cue_text": "Workshops in the district signed the register. Ask what repeal does to them before you commit."
   }
 ]

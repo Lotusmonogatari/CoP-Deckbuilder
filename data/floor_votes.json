@@ -4672,5 +4672,87 @@
         "salience": 30
       }
     ]
+  },
+  "BI58": {
+    "bill_id": "BI58",
+    "bill_name": "Repeal the 2009 Chopsticks Safety Regulations",
+    "bill_description": "Repeals the chopstick regulations of April 2009, which required that chopsticks made in, sold into or brought into Yezo be crafted by approved artisans, made of Yezo-sourced materials and cut to fixed length and diameter. No government has enforced them since the August 2009 election, except the airport screening a court forced on the Ministry in March 2013. The Yezo Artisans Guild and the Labor Federation call repeal a betrayal of the craftspeople; the Chamber of Commerce and the Innovation Society call the rule a dead letter.",
+    "favorability_delta_supportive": 3,
+    "favorability_delta_opposed": -2,
+    "favorability_delta_neutral": 0,
+    "influence_bonus_reputation": null,
+    "influence_bonus_party_support": null,
+    "vote_requirement": null,
+    "proponent_party": "PT03",
+    "stakeholders_override": null,
+    "who_gains": "Restaurants and cooks who buy imported chopsticks, travelers screened at airport checkpoints, importers and the businesses that trade with them",
+    "who_pays": "Chopstick artisans and apprentices, the Yezo Artisans Guild, and the Labor Federation's craftspeople in Muroran and Tsugaru",
+    "case_for": "A rule that no minister has enforced since the August 2009 election protects no one and still measures travelers' gifts at the airport. Repeal removes a nationalist ploy from the books and lets trade partners and restaurants buy freely.",
+    "case_against": "The approved-artisan register is the only promise ever made to chopstick craftspeople, and a court has already called the airport rule binding. Repeal tells every apprentice that the promise was paperwork.",
+    "main_risk": "The Labor Federation treats passage as a stab in the back, and the loss of the register leaves workshops in Tsugaru and Nibutani with no protection against cheap imports.",
+    "middle_ground": "Keep the court-ordered airport screening, end the length and diameter mandate, and replace the register with a voluntary seal and an apprenticeship fund.",
+    "decision_scene": null,
+    "positions": [
+      {
+        "bill_id": "BI58",
+        "party_id": "PT01",
+        "votes_yes": 0,
+        "votes_no": 0,
+        "votes_abstain": 19,
+        "disposition": "Neutral",
+        "cue_text": "The Butsutou caucus is absent for the vote.",
+        "salience": 10
+      },
+      {
+        "bill_id": "BI58",
+        "party_id": "PT02",
+        "votes_yes": 4,
+        "votes_no": 5,
+        "votes_abstain": 5,
+        "disposition": "Neutral",
+        "cue_text": "An old rule, a young economy, and no clear answer.",
+        "salience": 20
+      },
+      {
+        "bill_id": "BI58",
+        "party_id": "PT03",
+        "votes_yes": 25,
+        "votes_no": 0,
+        "votes_abstain": 2,
+        "disposition": "Supportive",
+        "cue_text": "Repeal the rule nobody follows and free the economy.",
+        "salience": 300
+      },
+      {
+        "bill_id": "BI58",
+        "party_id": "PT04",
+        "votes_yes": 2,
+        "votes_no": 2,
+        "votes_abstain": 1,
+        "disposition": "Neutral",
+        "cue_text": "The Ministry should answer for the register before we vote.",
+        "salience": 15
+      },
+      {
+        "bill_id": "BI58",
+        "party_id": "PT05",
+        "votes_yes": 22,
+        "votes_no": 0,
+        "votes_abstain": 3,
+        "disposition": "Supportive",
+        "cue_text": "Trade should be free, and the regulation never worked.",
+        "salience": 200
+      },
+      {
+        "bill_id": "BI58",
+        "party_id": "PT06",
+        "votes_yes": 0,
+        "votes_no": 11,
+        "votes_abstain": 0,
+        "disposition": "Opposed",
+        "cue_text": "Protect the craftspeople. Repeal sells out the artisans.",
+        "salience": 250
+      }
+    ]
   }
 }

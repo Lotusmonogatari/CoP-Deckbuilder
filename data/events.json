@@ -3124,5 +3124,28 @@
       "BO04"
     ],
     "after_law": null
+  },
+  {
+    "event_id": "EV139",
+    "title": "The Labor Federation Calls It Betrayal",
+    "flavor": "The president of the Labor Federation gathers the press outside the Capitol. The union has carved, polished and shipped Yezo's chopsticks for generations, and its members say the repeal cut them down.",
+    "trigger": "Followup",
+    "available": "Both",
+    "hours": 1,
+    "cost_funds": null,
+    "cost_xp": null,
+    "weight": null,
+    "cooldown_hours": null,
+    "min_district_awareness": null,
+    "min_national_awareness": null,
+    "image": null,
+    "needs_dues_owed": null,
+    "on_date": null,
+    "speaker_title": null,
+    "seasons": null,
+    "location": "Capitol",
+    "needs_place": null,
+    "lead_organizations": null,
+    "after_law": null
   }
 ]

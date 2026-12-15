@@ -3738,5 +3738,67 @@
     "xp": null,
     "campaign_fund": null,
     "note": "Draft 2026-12-14: mirrors the passed row at about half size on organizations only."
+  },
+  {
+    "law_id": "LW114",
+    "bill_id": "BI58",
+    "outcome": "Passed",
+    "timing": "Once",
+    "effects": [
+      {
+        "target": "BO05",
+        "delta": 2
+      },
+      {
+        "target": "BO16",
+        "delta": 2
+      },
+      {
+        "target": "BO13",
+        "delta": -2
+      },
+      {
+        "target": "BO09",
+        "delta": -15
+      }
+    ],
+    "constituency_support": null,
+    "reputation": null,
+    "funds": null,
+    "party_support": null,
+    "xp": 3.0,
+    "campaign_fund": null,
+    "note": "Draft 2026-12-15: Chamber of Commerce and Innovation Society gain; the Artisans Guild loses 2. The Labor Federation takes the atypical -15 hit your answer asked for, and the level's intro cues, questions, transitions and floor lines telegraph it. No segment codes. XP 3 and the blank Campaign fund are my drafts."
+  },
+  {
+    "law_id": "LW115",
+    "bill_id": "BI58",
+    "outcome": "Failed",
+    "timing": "Once",
+    "effects": [
+      {
+        "target": "BO05",
+        "delta": -1
+      },
+      {
+        "target": "BO16",
+        "delta": -1
+      },
+      {
+        "target": "BO13",
+        "delta": 1
+      },
+      {
+        "target": "BO09",
+        "delta": 5
+      }
+    ],
+    "constituency_support": null,
+    "reputation": null,
+    "funds": null,
+    "party_support": null,
+    "xp": null,
+    "campaign_fund": null,
+    "note": "Draft 2026-12-15: mirrors the passed row, with the Labor Federation relief at +5 (a third of its -15), a draft number."
   }
 ]

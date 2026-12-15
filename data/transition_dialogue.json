@@ -39988,5 +39988,255 @@
     "bill_id": "BI57",
     "stance": "Oppose",
     "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3913",
+    "character_id": "OP111",
+    "stage_id": "ST378",
+    "character_line_en": "Reporters hold the court ruling and the Ministry's silence. Which will you answer first?",
+    "player_reply_en": null,
+    "bill_id": "BI58",
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3914",
+    "character_id": "OP114",
+    "stage_id": "ST378",
+    "character_line_en": "Artisans or airports? The viewers want one plain answer.",
+    "player_reply_en": null,
+    "bill_id": "BI58",
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3915",
+    "character_id": "OP115",
+    "stage_id": "ST378",
+    "character_line_en": "A union chair is already calling repeal a betrayal. Will you respond?",
+    "player_reply_en": null,
+    "bill_id": "BI58",
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3916",
+    "character_id": "SF01",
+    "stage_id": "ST378",
+    "character_line_en": "Open with the court order on airport screening. Then say what repeal still leaves standing.",
+    "player_reply_en": "Court order first.",
+    "bill_id": "BI58",
+    "stance": "Support",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3917",
+    "character_id": "SF01",
+    "stage_id": "ST378",
+    "character_line_en": "Reporters will ask who inspects the register now. Say the Ministry must answer that.",
+    "player_reply_en": "Make the Ministry answer.",
+    "bill_id": "BI58",
+    "stance": "Oppose",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3918",
+    "character_id": "SF08",
+    "stage_id": "ST378",
+    "character_line_en": "The line for the cameras: a rule nobody enforces protects nobody.",
+    "player_reply_en": "Nobody enforces it.",
+    "bill_id": "BI58",
+    "stance": "Support",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3919",
+    "character_id": "SF08",
+    "stage_id": "ST378",
+    "character_line_en": "The line for the cameras: a promise to artisans is not paperwork.",
+    "player_reply_en": "A promise, not paperwork.",
+    "bill_id": "BI58",
+    "stance": "Oppose",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3920",
+    "character_id": "OP36",
+    "stage_id": "ST379",
+    "character_line_en": "Construction and Development wrote that table in a hurry, and everyone here knows it.",
+    "player_reply_en": "I read it closely.",
+    "bill_id": "BI58",
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3921",
+    "character_id": "OP62",
+    "stage_id": "ST379",
+    "character_line_en": "Heritage matters here. Yet nobody has inspected a workshop since the government changed.",
+    "player_reply_en": "Then who guards the stamp?",
+    "bill_id": "BI58",
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3922",
+    "character_id": "SF01",
+    "stage_id": "ST379",
+    "character_line_en": "Ask the committee who has issued a fine under the rule. The answer is no one.",
+    "player_reply_en": "No one. I will say so.",
+    "bill_id": "BI58",
+    "stance": "Support",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3923",
+    "character_id": "SF01",
+    "stage_id": "ST379",
+    "character_line_en": "Ask who certifies the approved artisans now. The register is only as strong as its inspector.",
+    "player_reply_en": "Who inspects the inspector?",
+    "bill_id": "BI58",
+    "stance": "Oppose",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3924",
+    "character_id": "SF08",
+    "stage_id": "ST379",
+    "character_line_en": "A voluntary seal could replace the mandate. Offer it and see who objects.",
+    "player_reply_en": "A seal, not a mandate.",
+    "bill_id": "BI58",
+    "stance": "Support",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3925",
+    "character_id": "SF08",
+    "stage_id": "ST379",
+    "character_line_en": "Carvers and lacquer workers signed that register. Ask the committee whether it means anything.",
+    "player_reply_en": "Does the register mean anything?",
+    "bill_id": "BI58",
+    "stance": "Oppose",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3926",
+    "character_id": "OP132",
+    "stage_id": "ST380",
+    "character_line_en": "The order paper lists the repeal of the chopstick regulations. Leadership wants to know where you stand.",
+    "player_reply_en": "With my district. I will explain.",
+    "bill_id": "BI58",
+    "stance": "Support",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3927",
+    "character_id": "OP133",
+    "stage_id": "ST380",
+    "character_line_en": "The sponsors count short on the Aye side. Leadership asks that nobody surprise them.",
+    "player_reply_en": "My constituents come first.",
+    "bill_id": "BI58",
+    "stance": "Support",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3928",
+    "character_id": "OP134",
+    "stage_id": "ST380",
+    "character_line_en": "The Chief Whip's list shows you wavering on repeal. Which way can your party count you?",
+    "player_reply_en": "My vote follows my district.",
+    "bill_id": "BI58",
+    "stance": "Support",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3929",
+    "character_id": "OP132",
+    "stage_id": "ST380",
+    "character_line_en": "Opponents of repeal want a united front before the vote. Will you hold the line?",
+    "player_reply_en": "I hold with the workshops.",
+    "bill_id": "BI58",
+    "stance": "Oppose",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3930",
+    "character_id": "OP133",
+    "stage_id": "ST380",
+    "character_line_en": "Leadership expects a clear Nay on the roll call. The count is close.",
+    "player_reply_en": "The workshops decide my vote.",
+    "bill_id": "BI58",
+    "stance": "Oppose",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3931",
+    "character_id": "OP134",
+    "stage_id": "ST380",
+    "character_line_en": "The Chief Whip asks whether the artisans truly oppose repeal, or only the union does.",
+    "player_reply_en": "Both. I will say so.",
+    "bill_id": "BI58",
+    "stance": "Oppose",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3932",
+    "character_id": "SF01",
+    "stage_id": "ST380",
+    "character_line_en": "Back repeal and the Labor Federation will answer with its full anger. Expect that cost.",
+    "player_reply_en": "I accept that cost.",
+    "bill_id": "BI58",
+    "stance": "Support",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3933",
+    "character_id": "SF01",
+    "stage_id": "ST380",
+    "character_line_en": "Oppose repeal and the Chamber and Innovation Society will remember. The union will thank you.",
+    "player_reply_en": "Noted. I stand with the union.",
+    "bill_id": "BI58",
+    "stance": "Oppose",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3934",
+    "character_id": "SF08",
+    "stage_id": "ST380",
+    "character_line_en": "Cooks and travelers fill the gallery. The line they need: a gift is not a crime.",
+    "player_reply_en": "A gift is not a crime.",
+    "bill_id": "BI58",
+    "stance": "Support",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3935",
+    "character_id": "SF08",
+    "stage_id": "ST380",
+    "character_line_en": "Apprentices fill the gallery. The line they need: the craft is worth a promise.",
+    "player_reply_en": "The craft deserves a promise.",
+    "bill_id": "BI58",
+    "stance": "Oppose",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3936",
+    "character_id": "PLAYER",
+    "stage_id": "ST380",
+    "character_line_en": "A rule nobody enforces is a promise nobody can keep.",
+    "player_reply_en": null,
+    "bill_id": "BI58",
+    "stance": "Support",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3937",
+    "character_id": "PLAYER",
+    "stage_id": "ST380",
+    "character_line_en": "A register is a promise, and a promise to artisans is not paperwork.",
+    "player_reply_en": null,
+    "bill_id": "BI58",
+    "stance": "Oppose",
+    "component_ids": null
   }
 ]

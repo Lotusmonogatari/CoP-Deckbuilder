@@ -2488,5 +2488,20 @@
     "hint": "Opens once the act passes.",
     "note": "Draft 2026-12-14 (law document; Japanese title left for Cameron).",
     "video": null
+  },
+  {
+    "doc_id": "LD167",
+    "category": "law",
+    "order": 58,
+    "title": "Repeal the 2009 Chopsticks Safety Regulations",
+    "title_jp": null,
+    "kicker": "LAW",
+    "body": "The Act repeals the Chopsticks Safety Regulations that the Minister of Construction and Development, Mojyuu Tantensan, pushed through in April 2009. The regulations required that chopsticks made in, sold into or brought into Yezo be crafted by approved artisans, made of materials sourced in Yezo, and cut to a fixed length and diameter.\n\nNo government enforced them after Naridane Hosokawa's coalition won the August 2009 election. Critics had called the rule a nationalist ploy to bring industry home while finance collapsed after the 2008 crisis, and an electoral ploy to court artisans. A court ruling in March 2013 forced one part to apply: the screening of chopsticks at airport security checkpoints. The Act removes the regulations, and that screening with them.\n\nThe repeal follows the same argument about open trade that ran through the vote on the CPTPP. Hosokawa carried that file as special envoy (see Yezo Joins the CPTPP and Yezo Stays Out of the CPTPP). The Labor Federation and the Yezo Artisans Guild call repeal a stab in the back of the craftspeople who carve and polish Yezo's chopsticks.",
+    "party": null,
+    "unlock": "law",
+    "unlock_value": "BI58 passed",
+    "hint": "Opens once the repeal passes.",
+    "note": "Draft 2026-12-15 (law document; Japanese title left for Cameron; links the CPTPP history documents LD28 and LD29 in the text).",
+    "video": null
   }
 ]

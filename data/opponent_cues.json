@@ -81446,7 +81446,8 @@
     "cue_5": "You cannot sit on both sides of the aisle.",
     "stage_ids": [
       "ST290",
-      "ST377"
+      "ST377",
+      "ST381"
     ],
     "bill_ids": null,
     "component_ids": null,
@@ -81470,7 +81471,8 @@
     "cue_5": "I have the list. It is a good list.",
     "stage_ids": [
       "ST290",
-      "ST377"
+      "ST377",
+      "ST381"
     ],
     "bill_ids": null,
     "component_ids": null,
@@ -81494,7 +81496,8 @@
     "cue_5": "Take it to the chief, not to me.",
     "stage_ids": [
       "ST290",
-      "ST377"
+      "ST377",
+      "ST381"
     ],
     "bill_ids": null,
     "component_ids": null,
@@ -81518,7 +81521,8 @@
     "cue_5": "Do not make me tell the chief you were not listening.",
     "stage_ids": [
       "ST290",
-      "ST377"
+      "ST377",
+      "ST381"
     ],
     "bill_ids": null,
     "component_ids": null,
@@ -81542,7 +81546,8 @@
     "cue_5": "We look after each other. It is the whole point.",
     "stage_ids": [
       "ST290",
-      "ST377"
+      "ST377",
+      "ST381"
     ],
     "bill_ids": null,
     "component_ids": null,
@@ -81566,7 +81571,8 @@
     "cue_5": "That is not mine to give away.",
     "stage_ids": [
       "ST290",
-      "ST377"
+      "ST377",
+      "ST381"
     ],
     "bill_ids": null,
     "component_ids": null,
@@ -81590,7 +81596,8 @@
     "cue_5": "Say it plainly. I will write it down.",
     "stage_ids": [
       "ST290",
-      "ST377"
+      "ST377",
+      "ST381"
     ],
     "bill_ids": null,
     "component_ids": null,
@@ -81614,7 +81621,8 @@
     "cue_5": "I have done this long enough to be fair about it.",
     "stage_ids": [
       "ST290",
-      "ST377"
+      "ST377",
+      "ST381"
     ],
     "bill_ids": null,
     "component_ids": null,
@@ -81638,7 +81646,8 @@
     "cue_5": "That is all I have. Truly.",
     "stage_ids": [
       "ST290",
-      "ST377"
+      "ST377",
+      "ST381"
     ],
     "bill_ids": null,
     "component_ids": null,
@@ -81662,7 +81671,8 @@
     "cue_5": "Choose a side before the side chooses you.",
     "stage_ids": [
       "ST290",
-      "ST377"
+      "ST377",
+      "ST381"
     ],
     "bill_ids": null,
     "component_ids": null,
@@ -81686,7 +81696,8 @@
     "cue_5": "I speak for a party that votes together.",
     "stage_ids": [
       "ST290",
-      "ST377"
+      "ST377",
+      "ST381"
     ],
     "bill_ids": null,
     "component_ids": null,
@@ -81710,7 +81721,8 @@
     "cue_5": "Take it up in caucus, where it belongs.",
     "stage_ids": [
       "ST290",
-      "ST377"
+      "ST377",
+      "ST381"
     ],
     "bill_ids": null,
     "component_ids": null,
@@ -81734,7 +81746,8 @@
     "cue_5": "It hurts the whole bench when one of us wavers.",
     "stage_ids": [
       "ST290",
-      "ST377"
+      "ST377",
+      "ST381"
     ],
     "bill_ids": null,
     "component_ids": null,
@@ -81758,7 +81771,8 @@
     "cue_5": "Their trust is the only authority I have.",
     "stage_ids": [
       "ST290",
-      "ST377"
+      "ST377",
+      "ST381"
     ],
     "bill_ids": null,
     "component_ids": null,
@@ -81782,7 +81796,8 @@
     "cue_5": "Leave the members out of this.",
     "stage_ids": [
       "ST290",
-      "ST377"
+      "ST377",
+      "ST381"
     ],
     "bill_ids": null,
     "component_ids": null,
@@ -81806,7 +81821,8 @@
     "cue_5": "I would rather hear no than be surprised.",
     "stage_ids": [
       "ST290",
-      "ST377"
+      "ST377",
+      "ST381"
     ],
     "bill_ids": null,
     "component_ids": null,
@@ -81830,7 +81846,8 @@
     "cue_5": "The party's trust is earned the slow way.",
     "stage_ids": [
       "ST290",
-      "ST377"
+      "ST377",
+      "ST381"
     ],
     "bill_ids": null,
     "component_ids": null,
@@ -81854,7 +81871,8 @@
     "cue_5": "Fair question. Wrong room.",
     "stage_ids": [
       "ST290",
-      "ST377"
+      "ST377",
+      "ST381"
     ],
     "bill_ids": null,
     "component_ids": null,
@@ -82147,7 +82165,8 @@
       "ST341",
       "ST363",
       "ST370",
-      "ST376"
+      "ST376",
+      "ST380"
     ],
     "bill_ids": null,
     "component_ids": null,
@@ -82224,7 +82243,8 @@
       "ST341",
       "ST363",
       "ST370",
-      "ST376"
+      "ST376",
+      "ST380"
     ],
     "bill_ids": null,
     "component_ids": null,
@@ -82301,7 +82321,8 @@
       "ST341",
       "ST363",
       "ST370",
-      "ST376"
+      "ST376",
+      "ST380"
     ],
     "bill_ids": null,
     "component_ids": null,
@@ -82378,7 +82399,8 @@
       "ST341",
       "ST363",
       "ST370",
-      "ST376"
+      "ST376",
+      "ST380"
     ],
     "bill_ids": null,
     "component_ids": null,
@@ -82455,7 +82477,8 @@
       "ST341",
       "ST363",
       "ST370",
-      "ST376"
+      "ST376",
+      "ST380"
     ],
     "bill_ids": null,
     "component_ids": null,
@@ -82532,7 +82555,8 @@
       "ST341",
       "ST363",
       "ST370",
-      "ST376"
+      "ST376",
+      "ST380"
     ],
     "bill_ids": null,
     "component_ids": null,
@@ -82609,7 +82633,8 @@
       "ST341",
       "ST363",
       "ST370",
-      "ST376"
+      "ST376",
+      "ST380"
     ],
     "bill_ids": null,
     "component_ids": null,
@@ -82686,7 +82711,8 @@
       "ST341",
       "ST363",
       "ST370",
-      "ST376"
+      "ST376",
+      "ST380"
     ],
     "bill_ids": null,
     "component_ids": null,
@@ -82763,7 +82789,8 @@
       "ST341",
       "ST363",
       "ST370",
-      "ST376"
+      "ST376",
+      "ST380"
     ],
     "bill_ids": null,
     "component_ids": null,
@@ -83317,7 +83344,8 @@
       "ST341",
       "ST363",
       "ST370",
-      "ST376"
+      "ST376",
+      "ST380"
     ],
     "bill_ids": null,
     "component_ids": null,
@@ -83394,7 +83422,8 @@
       "ST341",
       "ST363",
       "ST370",
-      "ST376"
+      "ST376",
+      "ST380"
     ],
     "bill_ids": null,
     "component_ids": null,
@@ -83471,7 +83500,8 @@
       "ST341",
       "ST363",
       "ST370",
-      "ST376"
+      "ST376",
+      "ST380"
     ],
     "bill_ids": null,
     "component_ids": null,
@@ -83548,7 +83578,8 @@
       "ST341",
       "ST363",
       "ST370",
-      "ST376"
+      "ST376",
+      "ST380"
     ],
     "bill_ids": null,
     "component_ids": null,
@@ -83625,7 +83656,8 @@
       "ST341",
       "ST363",
       "ST370",
-      "ST376"
+      "ST376",
+      "ST380"
     ],
     "bill_ids": null,
     "component_ids": null,
@@ -83702,7 +83734,8 @@
       "ST341",
       "ST363",
       "ST370",
-      "ST376"
+      "ST376",
+      "ST380"
     ],
     "bill_ids": null,
     "component_ids": null,
@@ -83779,7 +83812,8 @@
       "ST341",
       "ST363",
       "ST370",
-      "ST376"
+      "ST376",
+      "ST380"
     ],
     "bill_ids": null,
     "component_ids": null,
@@ -83856,7 +83890,8 @@
       "ST341",
       "ST363",
       "ST370",
-      "ST376"
+      "ST376",
+      "ST380"
     ],
     "bill_ids": null,
     "component_ids": null,
@@ -83933,7 +83968,8 @@
       "ST341",
       "ST363",
       "ST370",
-      "ST376"
+      "ST376",
+      "ST380"
     ],
     "bill_ids": null,
     "component_ids": null,
@@ -84352,7 +84388,8 @@
       "ST341",
       "ST363",
       "ST370",
-      "ST376"
+      "ST376",
+      "ST380"
     ],
     "bill_ids": null,
     "component_ids": null,
@@ -84429,7 +84466,8 @@
       "ST341",
       "ST363",
       "ST370",
-      "ST376"
+      "ST376",
+      "ST380"
     ],
     "bill_ids": null,
     "component_ids": null,
@@ -84506,7 +84544,8 @@
       "ST341",
       "ST363",
       "ST370",
-      "ST376"
+      "ST376",
+      "ST380"
     ],
     "bill_ids": null,
     "component_ids": null,
@@ -84583,7 +84622,8 @@
       "ST341",
       "ST363",
       "ST370",
-      "ST376"
+      "ST376",
+      "ST380"
     ],
     "bill_ids": null,
     "component_ids": null,
@@ -84660,7 +84700,8 @@
       "ST341",
       "ST363",
       "ST370",
-      "ST376"
+      "ST376",
+      "ST380"
     ],
     "bill_ids": null,
     "component_ids": null,
@@ -84737,7 +84778,8 @@
       "ST341",
       "ST363",
       "ST370",
-      "ST376"
+      "ST376",
+      "ST380"
     ],
     "bill_ids": null,
     "component_ids": null,
@@ -84814,7 +84856,8 @@
       "ST341",
       "ST363",
       "ST370",
-      "ST376"
+      "ST376",
+      "ST380"
     ],
     "bill_ids": null,
     "component_ids": null,
@@ -84891,7 +84934,8 @@
       "ST341",
       "ST363",
       "ST370",
-      "ST376"
+      "ST376",
+      "ST380"
     ],
     "bill_ids": null,
     "component_ids": null,
@@ -84968,7 +85012,8 @@
       "ST341",
       "ST363",
       "ST370",
-      "ST376"
+      "ST376",
+      "ST380"
     ],
     "bill_ids": null,
     "component_ids": null,
@@ -85043,7 +85088,8 @@
       "ST341",
       "ST363",
       "ST370",
-      "ST376"
+      "ST376",
+      "ST380"
     ],
     "bill_ids": null,
     "component_ids": null,
@@ -85118,7 +85164,8 @@
       "ST341",
       "ST363",
       "ST370",
-      "ST376"
+      "ST376",
+      "ST380"
     ],
     "bill_ids": null,
     "component_ids": null,
@@ -85193,7 +85240,8 @@
       "ST341",
       "ST363",
       "ST370",
-      "ST376"
+      "ST376",
+      "ST380"
     ],
     "bill_ids": null,
     "component_ids": null,
@@ -85268,7 +85316,8 @@
       "ST341",
       "ST363",
       "ST370",
-      "ST376"
+      "ST376",
+      "ST380"
     ],
     "bill_ids": null,
     "component_ids": null,
@@ -85343,7 +85392,8 @@
       "ST341",
       "ST363",
       "ST370",
-      "ST376"
+      "ST376",
+      "ST380"
     ],
     "bill_ids": null,
     "component_ids": null,
@@ -85418,7 +85468,8 @@
       "ST341",
       "ST363",
       "ST370",
-      "ST376"
+      "ST376",
+      "ST380"
     ],
     "bill_ids": null,
     "component_ids": null,
@@ -85493,7 +85544,8 @@
       "ST341",
       "ST363",
       "ST370",
-      "ST376"
+      "ST376",
+      "ST380"
     ],
     "bill_ids": null,
     "component_ids": null,
@@ -85568,7 +85620,8 @@
       "ST341",
       "ST363",
       "ST370",
-      "ST376"
+      "ST376",
+      "ST380"
     ],
     "bill_ids": null,
     "component_ids": null,
@@ -85643,7 +85696,8 @@
       "ST341",
       "ST363",
       "ST370",
-      "ST376"
+      "ST376",
+      "ST380"
     ],
     "bill_ids": null,
     "component_ids": null,
@@ -85718,7 +85772,8 @@
       "ST341",
       "ST363",
       "ST370",
-      "ST376"
+      "ST376",
+      "ST380"
     ],
     "bill_ids": null,
     "component_ids": null,
@@ -85793,7 +85848,8 @@
       "ST341",
       "ST363",
       "ST370",
-      "ST376"
+      "ST376",
+      "ST380"
     ],
     "bill_ids": null,
     "component_ids": null,
@@ -85868,7 +85924,8 @@
       "ST341",
       "ST363",
       "ST370",
-      "ST376"
+      "ST376",
+      "ST380"
     ],
     "bill_ids": null,
     "component_ids": null,
@@ -85943,7 +86000,8 @@
       "ST341",
       "ST363",
       "ST370",
-      "ST376"
+      "ST376",
+      "ST380"
     ],
     "bill_ids": null,
     "component_ids": null,
@@ -86018,7 +86076,8 @@
       "ST341",
       "ST363",
       "ST370",
-      "ST376"
+      "ST376",
+      "ST380"
     ],
     "bill_ids": null,
     "component_ids": null,
@@ -86093,7 +86152,8 @@
       "ST341",
       "ST363",
       "ST370",
-      "ST376"
+      "ST376",
+      "ST380"
     ],
     "bill_ids": null,
     "component_ids": null,
@@ -86168,7 +86228,8 @@
       "ST341",
       "ST363",
       "ST370",
-      "ST376"
+      "ST376",
+      "ST380"
     ],
     "bill_ids": null,
     "component_ids": null,
@@ -86243,7 +86304,8 @@
       "ST341",
       "ST363",
       "ST370",
-      "ST376"
+      "ST376",
+      "ST380"
     ],
     "bill_ids": null,
     "component_ids": null,
@@ -86318,7 +86380,8 @@
       "ST341",
       "ST363",
       "ST370",
-      "ST376"
+      "ST376",
+      "ST380"
     ],
     "bill_ids": null,
     "component_ids": null,
@@ -86393,7 +86456,8 @@
       "ST341",
       "ST363",
       "ST370",
-      "ST376"
+      "ST376",
+      "ST380"
     ],
     "bill_ids": null,
     "component_ids": null,
@@ -86468,7 +86532,8 @@
       "ST341",
       "ST363",
       "ST370",
-      "ST376"
+      "ST376",
+      "ST380"
     ],
     "bill_ids": null,
     "component_ids": null,
@@ -86543,7 +86608,8 @@
       "ST341",
       "ST363",
       "ST370",
-      "ST376"
+      "ST376",
+      "ST380"
     ],
     "bill_ids": null,
     "component_ids": null,
@@ -86618,7 +86684,8 @@
       "ST341",
       "ST363",
       "ST370",
-      "ST376"
+      "ST376",
+      "ST380"
     ],
     "bill_ids": null,
     "component_ids": null,
@@ -86693,7 +86760,8 @@
       "ST341",
       "ST363",
       "ST370",
-      "ST376"
+      "ST376",
+      "ST380"
     ],
     "bill_ids": null,
     "component_ids": null,
@@ -86768,7 +86836,8 @@
       "ST341",
       "ST363",
       "ST370",
-      "ST376"
+      "ST376",
+      "ST380"
     ],
     "bill_ids": null,
     "component_ids": null,
@@ -86843,7 +86912,8 @@
       "ST341",
       "ST363",
       "ST370",
-      "ST376"
+      "ST376",
+      "ST380"
     ],
     "bill_ids": null,
     "component_ids": null,
@@ -86918,7 +86988,8 @@
       "ST341",
       "ST363",
       "ST370",
-      "ST376"
+      "ST376",
+      "ST380"
     ],
     "bill_ids": null,
     "component_ids": null,
@@ -86993,7 +87064,8 @@
       "ST341",
       "ST363",
       "ST370",
-      "ST376"
+      "ST376",
+      "ST380"
     ],
     "bill_ids": null,
     "component_ids": null,
@@ -87068,7 +87140,8 @@
       "ST341",
       "ST363",
       "ST370",
-      "ST376"
+      "ST376",
+      "ST380"
     ],
     "bill_ids": null,
     "component_ids": null,
@@ -87143,7 +87216,8 @@
       "ST341",
       "ST363",
       "ST370",
-      "ST376"
+      "ST376",
+      "ST380"
     ],
     "bill_ids": null,
     "component_ids": null,
@@ -87218,7 +87292,8 @@
       "ST341",
       "ST363",
       "ST370",
-      "ST376"
+      "ST376",
+      "ST380"
     ],
     "bill_ids": null,
     "component_ids": null,
@@ -87293,7 +87368,8 @@
       "ST341",
       "ST363",
       "ST370",
-      "ST376"
+      "ST376",
+      "ST380"
     ],
     "bill_ids": null,
     "component_ids": null,
@@ -87368,7 +87444,8 @@
       "ST341",
       "ST363",
       "ST370",
-      "ST376"
+      "ST376",
+      "ST380"
     ],
     "bill_ids": null,
     "component_ids": null,
@@ -87443,7 +87520,8 @@
       "ST341",
       "ST363",
       "ST370",
-      "ST376"
+      "ST376",
+      "ST380"
     ],
     "bill_ids": null,
     "component_ids": null,
@@ -87518,7 +87596,8 @@
       "ST341",
       "ST363",
       "ST370",
-      "ST376"
+      "ST376",
+      "ST380"
     ],
     "bill_ids": null,
     "component_ids": null,
@@ -87593,7 +87672,8 @@
       "ST341",
       "ST363",
       "ST370",
-      "ST376"
+      "ST376",
+      "ST380"
     ],
     "bill_ids": null,
     "component_ids": null,
@@ -87668,7 +87748,8 @@
       "ST341",
       "ST363",
       "ST370",
-      "ST376"
+      "ST376",
+      "ST380"
     ],
     "bill_ids": null,
     "component_ids": null,
@@ -87717,7 +87798,8 @@
       "ST257",
       "ST354",
       "ST361",
-      "ST367"
+      "ST367",
+      "ST378"
     ],
     "bill_ids": null,
     "component_ids": null,
@@ -87766,7 +87848,8 @@
       "ST257",
       "ST354",
       "ST361",
-      "ST367"
+      "ST367",
+      "ST378"
     ],
     "bill_ids": null,
     "component_ids": null,
@@ -87815,7 +87898,8 @@
       "ST257",
       "ST354",
       "ST361",
-      "ST367"
+      "ST367",
+      "ST378"
     ],
     "bill_ids": null,
     "component_ids": null,
@@ -87864,7 +87948,8 @@
       "ST257",
       "ST354",
       "ST361",
-      "ST367"
+      "ST367",
+      "ST378"
     ],
     "bill_ids": null,
     "component_ids": null,
@@ -87913,7 +87998,8 @@
       "ST257",
       "ST354",
       "ST361",
-      "ST367"
+      "ST367",
+      "ST378"
     ],
     "bill_ids": null,
     "component_ids": null,
@@ -87962,7 +88048,8 @@
       "ST257",
       "ST354",
       "ST361",
-      "ST367"
+      "ST367",
+      "ST378"
     ],
     "bill_ids": null,
     "component_ids": null,
@@ -88011,7 +88098,8 @@
       "ST257",
       "ST354",
       "ST361",
-      "ST367"
+      "ST367",
+      "ST378"
     ],
     "bill_ids": null,
     "component_ids": null,
@@ -88060,7 +88148,8 @@
       "ST257",
       "ST354",
       "ST361",
-      "ST367"
+      "ST367",
+      "ST378"
     ],
     "bill_ids": null,
     "component_ids": null,
@@ -88109,7 +88198,8 @@
       "ST257",
       "ST354",
       "ST361",
-      "ST367"
+      "ST367",
+      "ST378"
     ],
     "bill_ids": null,
     "component_ids": null,
@@ -88158,7 +88248,8 @@
       "ST257",
       "ST354",
       "ST361",
-      "ST367"
+      "ST367",
+      "ST378"
     ],
     "bill_ids": null,
     "component_ids": null,
@@ -88207,7 +88298,8 @@
       "ST257",
       "ST354",
       "ST361",
-      "ST367"
+      "ST367",
+      "ST378"
     ],
     "bill_ids": null,
     "component_ids": null,
@@ -88256,7 +88348,8 @@
       "ST257",
       "ST354",
       "ST361",
-      "ST367"
+      "ST367",
+      "ST378"
     ],
     "bill_ids": null,
     "component_ids": null,
@@ -92182,7 +92275,8 @@
       "ST346",
       "ST355",
       "ST362",
-      "ST366"
+      "ST366",
+      "ST379"
     ],
     "bill_ids": null,
     "component_ids": null,
@@ -92220,7 +92314,8 @@
       "ST346",
       "ST355",
       "ST362",
-      "ST366"
+      "ST366",
+      "ST379"
     ],
     "bill_ids": null,
     "component_ids": null,
@@ -92258,7 +92353,8 @@
       "ST346",
       "ST355",
       "ST362",
-      "ST366"
+      "ST366",
+      "ST379"
     ],
     "bill_ids": null,
     "component_ids": null,
@@ -92296,7 +92392,8 @@
       "ST346",
       "ST355",
       "ST362",
-      "ST366"
+      "ST366",
+      "ST379"
     ],
     "bill_ids": null,
     "component_ids": null,
@@ -92334,7 +92431,8 @@
       "ST346",
       "ST355",
       "ST362",
-      "ST366"
+      "ST366",
+      "ST379"
     ],
     "bill_ids": null,
     "component_ids": null,
@@ -92372,7 +92470,8 @@
       "ST346",
       "ST355",
       "ST362",
-      "ST366"
+      "ST366",
+      "ST379"
     ],
     "bill_ids": null,
     "component_ids": null,
@@ -92410,7 +92509,8 @@
       "ST346",
       "ST355",
       "ST362",
-      "ST366"
+      "ST366",
+      "ST379"
     ],
     "bill_ids": null,
     "component_ids": null,
@@ -92448,7 +92548,8 @@
       "ST346",
       "ST355",
       "ST362",
-      "ST366"
+      "ST366",
+      "ST379"
     ],
     "bill_ids": null,
     "component_ids": null,
@@ -92486,7 +92587,8 @@
       "ST346",
       "ST355",
       "ST362",
-      "ST366"
+      "ST366",
+      "ST379"
     ],
     "bill_ids": null,
     "component_ids": null,
@@ -92524,7 +92626,8 @@
       "ST346",
       "ST355",
       "ST362",
-      "ST366"
+      "ST366",
+      "ST379"
     ],
     "bill_ids": null,
     "component_ids": null,
@@ -92562,7 +92665,8 @@
       "ST346",
       "ST355",
       "ST362",
-      "ST366"
+      "ST366",
+      "ST379"
     ],
     "bill_ids": null,
     "component_ids": null,
@@ -92600,7 +92704,8 @@
       "ST346",
       "ST355",
       "ST362",
-      "ST366"
+      "ST366",
+      "ST379"
     ],
     "bill_ids": null,
     "component_ids": null,
@@ -92638,7 +92743,8 @@
       "ST346",
       "ST355",
       "ST362",
-      "ST366"
+      "ST366",
+      "ST379"
     ],
     "bill_ids": null,
     "component_ids": null,
@@ -92676,7 +92782,8 @@
       "ST346",
       "ST355",
       "ST362",
-      "ST366"
+      "ST366",
+      "ST379"
     ],
     "bill_ids": null,
     "component_ids": null,
@@ -92714,7 +92821,8 @@
       "ST346",
       "ST355",
       "ST362",
-      "ST366"
+      "ST366",
+      "ST379"
     ],
     "bill_ids": null,
     "component_ids": null,
@@ -92752,7 +92860,8 @@
       "ST346",
       "ST355",
       "ST362",
-      "ST366"
+      "ST366",
+      "ST379"
     ],
     "bill_ids": null,
     "component_ids": null,
@@ -92790,7 +92899,8 @@
       "ST346",
       "ST355",
       "ST362",
-      "ST366"
+      "ST366",
+      "ST379"
     ],
     "bill_ids": null,
     "component_ids": null,
@@ -92828,7 +92938,8 @@
       "ST346",
       "ST355",
       "ST362",
-      "ST366"
+      "ST366",
+      "ST379"
     ],
     "bill_ids": null,
     "component_ids": null,
@@ -92866,7 +92977,8 @@
       "ST346",
       "ST355",
       "ST362",
-      "ST366"
+      "ST366",
+      "ST379"
     ],
     "bill_ids": null,
     "component_ids": null,
@@ -92904,7 +93016,8 @@
       "ST346",
       "ST355",
       "ST362",
-      "ST366"
+      "ST366",
+      "ST379"
     ],
     "bill_ids": null,
     "component_ids": null,
@@ -92942,7 +93055,8 @@
       "ST346",
       "ST355",
       "ST362",
-      "ST366"
+      "ST366",
+      "ST379"
     ],
     "bill_ids": null,
     "component_ids": null,
@@ -92980,7 +93094,8 @@
       "ST346",
       "ST355",
       "ST362",
-      "ST366"
+      "ST366",
+      "ST379"
     ],
     "bill_ids": null,
     "component_ids": null,
@@ -93018,7 +93133,8 @@
       "ST346",
       "ST355",
       "ST362",
-      "ST366"
+      "ST366",
+      "ST379"
     ],
     "bill_ids": null,
     "component_ids": null,
@@ -93056,7 +93172,8 @@
       "ST346",
       "ST355",
       "ST362",
-      "ST366"
+      "ST366",
+      "ST379"
     ],
     "bill_ids": null,
     "component_ids": null,
@@ -93094,7 +93211,8 @@
       "ST346",
       "ST355",
       "ST362",
-      "ST366"
+      "ST366",
+      "ST379"
     ],
     "bill_ids": null,
     "component_ids": null,
@@ -93132,7 +93250,8 @@
       "ST346",
       "ST355",
       "ST362",
-      "ST366"
+      "ST366",
+      "ST379"
     ],
     "bill_ids": null,
     "component_ids": null,
@@ -93170,7 +93289,8 @@
       "ST346",
       "ST355",
       "ST362",
-      "ST366"
+      "ST366",
+      "ST379"
     ],
     "bill_ids": null,
     "component_ids": null,
@@ -93208,7 +93328,8 @@
       "ST346",
       "ST355",
       "ST362",
-      "ST366"
+      "ST366",
+      "ST379"
     ],
     "bill_ids": null,
     "component_ids": null,
@@ -93246,7 +93367,8 @@
       "ST346",
       "ST355",
       "ST362",
-      "ST366"
+      "ST366",
+      "ST379"
     ],
     "bill_ids": null,
     "component_ids": null,
@@ -93284,7 +93406,8 @@
       "ST346",
       "ST355",
       "ST362",
-      "ST366"
+      "ST366",
+      "ST379"
     ],
     "bill_ids": null,
     "component_ids": null,
@@ -93322,7 +93445,8 @@
       "ST346",
       "ST355",
       "ST362",
-      "ST366"
+      "ST366",
+      "ST379"
     ],
     "bill_ids": null,
     "component_ids": null,
@@ -93360,7 +93484,8 @@
       "ST346",
       "ST355",
       "ST362",
-      "ST366"
+      "ST366",
+      "ST379"
     ],
     "bill_ids": null,
     "component_ids": null,
@@ -93398,7 +93523,8 @@
       "ST346",
       "ST355",
       "ST362",
-      "ST366"
+      "ST366",
+      "ST379"
     ],
     "bill_ids": null,
     "component_ids": null,
@@ -93436,7 +93562,8 @@
       "ST346",
       "ST355",
       "ST362",
-      "ST366"
+      "ST366",
+      "ST379"
     ],
     "bill_ids": null,
     "component_ids": null,
@@ -93474,7 +93601,8 @@
       "ST346",
       "ST355",
       "ST362",
-      "ST366"
+      "ST366",
+      "ST379"
     ],
     "bill_ids": null,
     "component_ids": null,
@@ -93512,7 +93640,8 @@
       "ST346",
       "ST355",
       "ST362",
-      "ST366"
+      "ST366",
+      "ST379"
     ],
     "bill_ids": null,
     "component_ids": null,
@@ -209783,5 +209912,4032 @@
     "cue_3_side": "Ally",
     "cue_4_side": "Ally",
     "cue_5_side": "Ally"
+  },
+  {
+    "cue_id": "OC9154",
+    "suit": "Earnest",
+    "verb": "attack",
+    "opponent_ids": null,
+    "cue_1": "Does the member know who inspects a traveler's chopsticks at Chitose?",
+    "cue_2": "When did anyone last enforce the artisan register?",
+    "cue_3": "Which workshops still hold the approved stamp?",
+    "cue_4": "Did a court order airport screening or not?",
+    "cue_5": "What does the member tell a visitor with lacquer chopsticks?",
+    "stage_ids": [
+      "ST378"
+    ],
+    "bill_ids": [
+      "BI58"
+    ],
+    "component_ids": null,
+    "cue_1_side": null,
+    "cue_2_side": null,
+    "cue_3_side": null,
+    "cue_4_side": null,
+    "cue_5_side": null
+  },
+  {
+    "cue_id": "OC9155",
+    "suit": "Earnest",
+    "verb": "gain",
+    "opponent_ids": null,
+    "cue_1": "A short answer would help me write the story.",
+    "cue_2": "Give me one example and I will print it.",
+    "cue_3": "Tell me which workshop you visited last.",
+    "cue_4": "I will quote the member plainly, if the member is plain.",
+    "cue_5": "Say what the rule costs and who pays.",
+    "stage_ids": [
+      "ST378"
+    ],
+    "bill_ids": [
+      "BI58"
+    ],
+    "component_ids": null,
+    "cue_1_side": null,
+    "cue_2_side": null,
+    "cue_3_side": null,
+    "cue_4_side": null,
+    "cue_5_side": null
+  },
+  {
+    "cue_id": "OC9156",
+    "suit": "Earnest",
+    "verb": "block",
+    "opponent_ids": null,
+    "cue_1": "That is not what the Ministry told me.",
+    "cue_2": "Can you cite who said that?",
+    "cue_3": "My editor wants a source for that number.",
+    "cue_4": "That answer dodges the court ruling.",
+    "cue_5": "I will check that against the register.",
+    "stage_ids": [
+      "ST378"
+    ],
+    "bill_ids": [
+      "BI58"
+    ],
+    "component_ids": null,
+    "cue_1_side": null,
+    "cue_2_side": null,
+    "cue_3_side": null,
+    "cue_4_side": null,
+    "cue_5_side": null
+  },
+  {
+    "cue_id": "OC9157",
+    "suit": "Emotional",
+    "verb": "attack",
+    "opponent_ids": null,
+    "cue_1": "Tell the artisans in Tsugaru why their stamp is for sale!",
+    "cue_2": "The cameras are outside the workshop. What will the member say!",
+    "cue_3": "A craftsperson is crying on the steps of the Assembly!",
+    "cue_4": "Why would anyone stab the apprentices in the back!",
+    "cue_5": "The union is watching this live!",
+    "stage_ids": [
+      "ST378"
+    ],
+    "bill_ids": [
+      "BI58"
+    ],
+    "component_ids": null,
+    "cue_1_side": null,
+    "cue_2_side": null,
+    "cue_3_side": null,
+    "cue_4_side": null,
+    "cue_5_side": null
+  },
+  {
+    "cue_id": "OC9158",
+    "suit": "Emotional",
+    "verb": "gain",
+    "opponent_ids": null,
+    "cue_1": "Give the cameras one kind word for the workshops!",
+    "cue_2": "A smile for the artisans would go a long way!",
+    "cue_3": "Say something warm for the families who make these!",
+    "cue_4": "One gesture would calm the whole crowd!",
+    "cue_5": "Help me end this story on a good note!",
+    "stage_ids": [
+      "ST378"
+    ],
+    "bill_ids": [
+      "BI58"
+    ],
+    "component_ids": null,
+    "cue_1_side": null,
+    "cue_2_side": null,
+    "cue_3_side": null,
+    "cue_4_side": null,
+    "cue_5_side": null
+  },
+  {
+    "cue_id": "OC9159",
+    "suit": "Emotional",
+    "verb": "block",
+    "opponent_ids": null,
+    "cue_1": "I am hurt you would call the story unfair!",
+    "cue_2": "We only asked what everyone is asking!",
+    "cue_3": "Do not blame the cameras for the question!",
+    "cue_4": "The workshops deserve a straight answer!",
+    "cue_5": "The tourists deserve one too!",
+    "stage_ids": [
+      "ST378"
+    ],
+    "bill_ids": [
+      "BI58"
+    ],
+    "component_ids": null,
+    "cue_1_side": null,
+    "cue_2_side": null,
+    "cue_3_side": null,
+    "cue_4_side": null,
+    "cue_5_side": null
+  },
+  {
+    "cue_id": "OC9160",
+    "suit": "Appeal",
+    "verb": "attack",
+    "opponent_ids": null,
+    "cue_1": "Friends, may I ask what the artisans did to deserve this?",
+    "cue_2": "Friends, will the member explain the repeal to a lacquer shop?",
+    "cue_3": "Friends, who benefits when the stamp disappears?",
+    "cue_4": "Friends, shall we hear from a traveler with a confiscated gift?",
+    "cue_5": "Friends, why not ask the workshops first?",
+    "stage_ids": [
+      "ST378"
+    ],
+    "bill_ids": [
+      "BI58"
+    ],
+    "component_ids": null,
+    "cue_1_side": null,
+    "cue_2_side": null,
+    "cue_3_side": null,
+    "cue_4_side": null,
+    "cue_5_side": null
+  },
+  {
+    "cue_id": "OC9161",
+    "suit": "Appeal",
+    "verb": "gain",
+    "opponent_ids": null,
+    "cue_1": "Friends, the evening broadcast has a slot for a clear answer.",
+    "cue_2": "Friends, would the member share one idea both sides could print?",
+    "cue_3": "Friends, a joint statement would make the front page.",
+    "cue_4": "Friends, may we quote a compromise?",
+    "cue_5": "Friends, who will speak for the workshops and the cooks together?",
+    "stage_ids": [
+      "ST378"
+    ],
+    "bill_ids": [
+      "BI58"
+    ],
+    "component_ids": null,
+    "cue_1_side": null,
+    "cue_2_side": null,
+    "cue_3_side": null,
+    "cue_4_side": null,
+    "cue_5_side": null
+  },
+  {
+    "cue_id": "OC9162",
+    "suit": "Appeal",
+    "verb": "block",
+    "opponent_ids": null,
+    "cue_1": "Friends, perhaps the question was not clear.",
+    "cue_2": "Friends, I only report what the Ministry sends.",
+    "cue_3": "Friends, shall we move on to another topic?",
+    "cue_4": "Friends, I'll check the record and return.",
+    "cue_5": "Friends, the answer may be longer than the broadcast.",
+    "stage_ids": [
+      "ST378"
+    ],
+    "bill_ids": [
+      "BI58"
+    ],
+    "component_ids": null,
+    "cue_1_side": null,
+    "cue_2_side": null,
+    "cue_3_side": null,
+    "cue_4_side": null,
+    "cue_5_side": null
+  },
+  {
+    "cue_id": "OC9163",
+    "suit": "Data Driven",
+    "verb": "attack",
+    "opponent_ids": null,
+    "cue_1": "How many inspections has the Ministry reported since the election?",
+    "cue_2": "Does the approved register list more than a handful of artisans?",
+    "cue_3": "What share of chopsticks sold here are imported?",
+    "cue_4": "How many gifts were confiscated at Chitose last year?",
+    "cue_5": "Why isn't the airport count on page one?",
+    "stage_ids": [
+      "ST378"
+    ],
+    "bill_ids": [
+      "BI58"
+    ],
+    "component_ids": null,
+    "cue_1_side": null,
+    "cue_2_side": null,
+    "cue_3_side": null,
+    "cue_4_side": null,
+    "cue_5_side": null
+  },
+  {
+    "cue_id": "OC9164",
+    "suit": "Data Driven",
+    "verb": "gain",
+    "opponent_ids": null,
+    "cue_1": "Give me a table and I'll run it.",
+    "cue_2": "A single chart would settle this segment.",
+    "cue_3": "Send the register and the import count together.",
+    "cue_4": "I'll print any figure with a source.",
+    "cue_5": "Hand me a number the Ministry cannot dispute.",
+    "stage_ids": [
+      "ST378"
+    ],
+    "bill_ids": [
+      "BI58"
+    ],
+    "component_ids": null,
+    "cue_1_side": null,
+    "cue_2_side": null,
+    "cue_3_side": null,
+    "cue_4_side": null,
+    "cue_5_side": null
+  },
+  {
+    "cue_id": "OC9165",
+    "suit": "Data Driven",
+    "verb": "block",
+    "opponent_ids": null,
+    "cue_1": "That figure doesn't match the table.",
+    "cue_2": "Which Ministry report says that?",
+    "cue_3": "I need the page number.",
+    "cue_4": "That is a rounding, not a source.",
+    "cue_5": "Let me verify that with the register clerk.",
+    "stage_ids": [
+      "ST378"
+    ],
+    "bill_ids": [
+      "BI58"
+    ],
+    "component_ids": null,
+    "cue_1_side": null,
+    "cue_2_side": null,
+    "cue_3_side": null,
+    "cue_4_side": null,
+    "cue_5_side": null
+  },
+  {
+    "cue_id": "OC9166",
+    "suit": "Divisive",
+    "verb": "attack",
+    "opponent_ids": null,
+    "cue_1": "The roll call will name each member who scrapped the stamp.",
+    "cue_2": "Whose side is the member on, the cooks or the craftspeople?",
+    "cue_3": "The union will remember this vote at the next election.",
+    "cue_4": "Two camps are outside, and the cameras like both.",
+    "cue_5": "Will the member take a side or take a seat?",
+    "stage_ids": [
+      "ST378"
+    ],
+    "bill_ids": [
+      "BI58"
+    ],
+    "component_ids": null,
+    "cue_1_side": null,
+    "cue_2_side": null,
+    "cue_3_side": null,
+    "cue_4_side": null,
+    "cue_5_side": null
+  },
+  {
+    "cue_id": "OC9167",
+    "suit": "Divisive",
+    "verb": "gain",
+    "opponent_ids": null,
+    "cue_1": "Pick a side on camera and the headline writes itself.",
+    "cue_2": "Cross over and share the credit, member.",
+    "cue_3": "Be the first to break ranks and I'll say so.",
+    "cue_4": "One quote splits the crowd, and the crowd is yours.",
+    "cue_5": "A joint statement would end the shouting outside.",
+    "stage_ids": [
+      "ST378"
+    ],
+    "bill_ids": [
+      "BI58"
+    ],
+    "component_ids": null,
+    "cue_1_side": null,
+    "cue_2_side": null,
+    "cue_3_side": null,
+    "cue_4_side": null,
+    "cue_5_side": null
+  },
+  {
+    "cue_id": "OC9168",
+    "suit": "Divisive",
+    "verb": "block",
+    "opponent_ids": null,
+    "cue_1": "Both camps claim the cameras. Neither should.",
+    "cue_2": "A label is not an answer to my question.",
+    "cue_3": "I'm not picking a team on air.",
+    "cue_4": "Sides are for the roll call, not the broadcast.",
+    "cue_5": "Calling it a betrayal won't fill the studio.",
+    "stage_ids": [
+      "ST378"
+    ],
+    "bill_ids": [
+      "BI58"
+    ],
+    "component_ids": null,
+    "cue_1_side": null,
+    "cue_2_side": null,
+    "cue_3_side": null,
+    "cue_4_side": null,
+    "cue_5_side": null
+  },
+  {
+    "cue_id": "OC9169",
+    "suit": "Duplicitous",
+    "verb": "attack",
+    "opponent_ids": null,
+    "cue_1": "I hear a certain importer paid for the member's trip.",
+    "cue_2": "Word is the Guild already has its own draft.",
+    "cue_3": "I'm told the Ministry's register is mostly blank.",
+    "cue_4": "Some say the union chose the airport on purpose.",
+    "cue_5": "They say a pen company wrote half this bill.",
+    "stage_ids": [
+      "ST378"
+    ],
+    "bill_ids": [
+      "BI58"
+    ],
+    "component_ids": null,
+    "cue_1_side": null,
+    "cue_2_side": null,
+    "cue_3_side": null,
+    "cue_4_side": null,
+    "cue_5_side": null
+  },
+  {
+    "cue_id": "OC9170",
+    "suit": "Duplicitous",
+    "verb": "gain",
+    "opponent_ids": null,
+    "cue_1": "Off the record, member, what would settle this?",
+    "cue_2": "I hear a deal is near, and I'd like it first.",
+    "cue_3": "Word is a compromise exists. Care to leak it?",
+    "cue_4": "A quiet word could change the front page.",
+    "cue_5": "Some say you could still reshape the story.",
+    "stage_ids": [
+      "ST378"
+    ],
+    "bill_ids": [
+      "BI58"
+    ],
+    "component_ids": null,
+    "cue_1_side": null,
+    "cue_2_side": null,
+    "cue_3_side": null,
+    "cue_4_side": null,
+    "cue_5_side": null
+  },
+  {
+    "cue_id": "OC9171",
+    "suit": "Duplicitous",
+    "verb": "block",
+    "opponent_ids": null,
+    "cue_1": "I'm told that was a misquote.",
+    "cue_2": "Word is the transcript reads differently.",
+    "cue_3": "I hear that was a draft line.",
+    "cue_4": "Some say the quote was trimmed.",
+    "cue_5": "That wasn't on the record, I'm told.",
+    "stage_ids": [
+      "ST378"
+    ],
+    "bill_ids": [
+      "BI58"
+    ],
+    "component_ids": null,
+    "cue_1_side": null,
+    "cue_2_side": null,
+    "cue_3_side": null,
+    "cue_4_side": null,
+    "cue_5_side": null
+  },
+  {
+    "cue_id": "OC9172",
+    "suit": "Earnest",
+    "verb": "attack",
+    "opponent_ids": null,
+    "cue_1": "The airport clause still binds. How do we repeal around it?",
+    "cue_2": "Who certifies an approved artisan now?",
+    "cue_3": "Does the register list any workshop outside Honshu?",
+    "cue_4": "The Yezo-sourced materials test cannot be audited. Strike it.",
+    "cue_5": "Yezo-sourced materials protect forests and the workshops they feed.",
+    "stage_ids": [
+      "ST379"
+    ],
+    "bill_ids": [
+      "BI58"
+    ],
+    "component_ids": null,
+    "cue_1_side": null,
+    "cue_2_side": null,
+    "cue_3_side": null,
+    "cue_4_side": "For",
+    "cue_5_side": "Against"
+  },
+  {
+    "cue_id": "OC9173",
+    "suit": "Earnest",
+    "verb": "gain",
+    "opponent_ids": null,
+    "cue_1": "Offer a draft clause and I'll read it aloud.",
+    "cue_2": "Name one change both sides could sign.",
+    "cue_3": "Which workshop should the committee visit first?",
+    "cue_4": "Record zero fines. That is the clerk's number.",
+    "cue_5": "Repeal nothing until enforcement is tested for a year.",
+    "stage_ids": [
+      "ST379"
+    ],
+    "bill_ids": [
+      "BI58"
+    ],
+    "component_ids": null,
+    "cue_1_side": null,
+    "cue_2_side": null,
+    "cue_3_side": null,
+    "cue_4_side": "For",
+    "cue_5_side": "Against"
+  },
+  {
+    "cue_id": "OC9174",
+    "suit": "Earnest",
+    "verb": "block",
+    "opponent_ids": null,
+    "cue_1": "That clause conflicts with the airport screening order.",
+    "cue_2": "The table says otherwise on page four.",
+    "cue_3": "I can't record that without a source.",
+    "cue_4": "The draft is before us. Read the repeal clause.",
+    "cue_5": "The draft is before us. Read what it erases.",
+    "stage_ids": [
+      "ST379"
+    ],
+    "bill_ids": [
+      "BI58"
+    ],
+    "component_ids": null,
+    "cue_1_side": null,
+    "cue_2_side": null,
+    "cue_3_side": null,
+    "cue_4_side": "For",
+    "cue_5_side": "Against"
+  },
+  {
+    "cue_id": "OC9175",
+    "suit": "Emotional",
+    "verb": "attack",
+    "opponent_ids": null,
+    "cue_1": "The artisans are in the hall, and they are not smiling!",
+    "cue_2": "Do we want to be the committee that ended the stamp!",
+    "cue_3": "Families in Muroran are watching this session!",
+    "cue_4": "Spare the clerks a register no one reads!",
+    "cue_5": "Do not stab the workshops in the back with a footnote!",
+    "stage_ids": [
+      "ST379"
+    ],
+    "bill_ids": [
+      "BI58"
+    ],
+    "component_ids": null,
+    "cue_1_side": null,
+    "cue_2_side": null,
+    "cue_3_side": null,
+    "cue_4_side": "For",
+    "cue_5_side": "Against"
+  },
+  {
+    "cue_id": "OC9176",
+    "suit": "Emotional",
+    "verb": "gain",
+    "opponent_ids": null,
+    "cue_1": "A kind word would calm the hall!",
+    "cue_2": "Say something the families can hold on to!",
+    "cue_3": "Help us end this session on a good note!",
+    "cue_4": "Let the clerk record that repeal comes with a fund!",
+    "cue_5": "Let the clerk record that enforcement comes with a budget!",
+    "stage_ids": [
+      "ST379"
+    ],
+    "bill_ids": [
+      "BI58"
+    ],
+    "component_ids": null,
+    "cue_1_side": null,
+    "cue_2_side": null,
+    "cue_3_side": null,
+    "cue_4_side": "For",
+    "cue_5_side": "Against"
+  },
+  {
+    "cue_id": "OC9177",
+    "suit": "Emotional",
+    "verb": "block",
+    "opponent_ids": null,
+    "cue_1": "I did not mean to wound anyone!",
+    "cue_2": "The question was fair, and so is the answer!",
+    "cue_3": "Please do not shout at the clerk!",
+    "cue_4": "Call me what you like, but read the ruling!",
+    "cue_5": "Insult me if you must, but read the register!",
+    "stage_ids": [
+      "ST379"
+    ],
+    "bill_ids": [
+      "BI58"
+    ],
+    "component_ids": null,
+    "cue_1_side": null,
+    "cue_2_side": null,
+    "cue_3_side": null,
+    "cue_4_side": "For",
+    "cue_5_side": "Against"
+  },
+  {
+    "cue_id": "OC9178",
+    "suit": "Appeal",
+    "verb": "attack",
+    "opponent_ids": null,
+    "cue_1": "Friends, shall we hear from the artisans before we vote?",
+    "cue_2": "Friends, may we read the airport clause aloud?",
+    "cue_3": "Friends, will the committee ask the Guild what they need?",
+    "cue_4": "Friends, could a voluntary seal serve the Guild better?",
+    "cue_5": "Friends, could the airport clause stand while the register is funded?",
+    "stage_ids": [
+      "ST379"
+    ],
+    "bill_ids": [
+      "BI58"
+    ],
+    "component_ids": null,
+    "cue_1_side": null,
+    "cue_2_side": null,
+    "cue_3_side": null,
+    "cue_4_side": "For",
+    "cue_5_side": "Against"
+  },
+  {
+    "cue_id": "OC9179",
+    "suit": "Appeal",
+    "verb": "gain",
+    "opponent_ids": null,
+    "cue_1": "Friends, a joint amendment would save the session an hour.",
+    "cue_2": "Friends, who will propose the first compromise?",
+    "cue_3": "Friends, would a pilot in one prefecture help both camps?",
+    "cue_4": "Friends, I'll back an artisan fund beside the repeal.",
+    "cue_5": "Friends, I'll back a voluntary seal beside the register.",
+    "stage_ids": [
+      "ST379"
+    ],
+    "bill_ids": [
+      "BI58"
+    ],
+    "component_ids": null,
+    "cue_1_side": null,
+    "cue_2_side": null,
+    "cue_3_side": null,
+    "cue_4_side": "For",
+    "cue_5_side": "Against"
+  },
+  {
+    "cue_id": "OC9180",
+    "suit": "Appeal",
+    "verb": "block",
+    "opponent_ids": null,
+    "cue_1": "Friends, perhaps the draft needs a plainer reading.",
+    "cue_2": "Friends, shall we pause and consult the clerk?",
+    "cue_3": "Friends, I only ask that we read the clause together.",
+    "cue_4": "Friends, the table is long, and every row is zero.",
+    "cue_5": "Friends, each row in that table is a workshop with a name.",
+    "stage_ids": [
+      "ST379"
+    ],
+    "bill_ids": [
+      "BI58"
+    ],
+    "component_ids": null,
+    "cue_1_side": null,
+    "cue_2_side": null,
+    "cue_3_side": null,
+    "cue_4_side": "For",
+    "cue_5_side": "Against"
+  },
+  {
+    "cue_id": "OC9181",
+    "suit": "Data Driven",
+    "verb": "attack",
+    "opponent_ids": null,
+    "cue_1": "What share of restaurant chopsticks are imported?",
+    "cue_2": "How many artisans hold the approved stamp?",
+    "cue_3": "How many fines has the Ministry issued since the election?",
+    "cue_4": "Zero fines. Zero inspections. Zero reasons to keep it.",
+    "cue_5": "The airport count shows the rule works when enforced.",
+    "stage_ids": [
+      "ST379"
+    ],
+    "bill_ids": [
+      "BI58"
+    ],
+    "component_ids": null,
+    "cue_1_side": null,
+    "cue_2_side": null,
+    "cue_3_side": null,
+    "cue_4_side": "For",
+    "cue_5_side": "Against"
+  },
+  {
+    "cue_id": "OC9182",
+    "suit": "Data Driven",
+    "verb": "gain",
+    "opponent_ids": null,
+    "cue_1": "Give the clerk the register and the import figures.",
+    "cue_2": "A single table would settle the dispute.",
+    "cue_3": "I'll enter any figure that carries a source.",
+    "cue_4": "Both sides accept the date of the ruling. Start there.",
+    "cue_5": "Both sides accept the ruling's date, so begin there.",
+    "stage_ids": [
+      "ST379"
+    ],
+    "bill_ids": [
+      "BI58"
+    ],
+    "component_ids": null,
+    "cue_1_side": null,
+    "cue_2_side": null,
+    "cue_3_side": null,
+    "cue_4_side": "For",
+    "cue_5_side": "Against"
+  },
+  {
+    "cue_id": "OC9183",
+    "suit": "Data Driven",
+    "verb": "block",
+    "opponent_ids": null,
+    "cue_1": "That figure isn't in the table.",
+    "cue_2": "Which page in the report says that?",
+    "cue_3": "The count doesn't match the register.",
+    "cue_4": "Flag it. The clerk will find the same zero.",
+    "cue_5": "Flag it, and the clerk will find these same names.",
+    "stage_ids": [
+      "ST379"
+    ],
+    "bill_ids": [
+      "BI58"
+    ],
+    "component_ids": null,
+    "cue_1_side": null,
+    "cue_2_side": null,
+    "cue_3_side": null,
+    "cue_4_side": "For",
+    "cue_5_side": "Against"
+  },
+  {
+    "cue_id": "OC9184",
+    "suit": "Divisive",
+    "verb": "attack",
+    "opponent_ids": null,
+    "cue_1": "The committee splits along familiar lines on this one.",
+    "cue_2": "Two blocs will vote, and the cameras will name both.",
+    "cue_3": "Members will be asked who they stood with.",
+    "cue_4": "Keep the rule and own every confiscated gift.",
+    "cue_5": "Repeal the rule and own every closed workshop.",
+    "stage_ids": [
+      "ST379"
+    ],
+    "bill_ids": [
+      "BI58"
+    ],
+    "component_ids": null,
+    "cue_1_side": null,
+    "cue_2_side": null,
+    "cue_3_side": null,
+    "cue_4_side": "For",
+    "cue_5_side": "Against"
+  },
+  {
+    "cue_id": "OC9185",
+    "suit": "Divisive",
+    "verb": "gain",
+    "opponent_ids": null,
+    "cue_1": "A member who crosses the aisle would be remembered.",
+    "cue_2": "Share the credit and the committee moves faster.",
+    "cue_3": "Break ranks once and the vote is decided.",
+    "cue_4": "Cross the aisle, and the register can be revised, not erased.",
+    "cue_5": "Cross the aisle, and the airport rule can be eased, not scrapped.",
+    "stage_ids": [
+      "ST379"
+    ],
+    "bill_ids": [
+      "BI58"
+    ],
+    "component_ids": null,
+    "cue_1_side": null,
+    "cue_2_side": null,
+    "cue_3_side": null,
+    "cue_4_side": "For",
+    "cue_5_side": "Against"
+  },
+  {
+    "cue_id": "OC9186",
+    "suit": "Divisive",
+    "verb": "block",
+    "opponent_ids": null,
+    "cue_1": "I won't name sides in this session.",
+    "cue_2": "Labels don't change the clause.",
+    "cue_3": "Both camps are speaking out of order.",
+    "cue_4": "The register belongs to those it protects. Ask them.",
+    "cue_5": "Carvers own that register. Go and ask them.",
+    "stage_ids": [
+      "ST379"
+    ],
+    "bill_ids": [
+      "BI58"
+    ],
+    "component_ids": null,
+    "cue_1_side": null,
+    "cue_2_side": null,
+    "cue_3_side": null,
+    "cue_4_side": "For",
+    "cue_5_side": "Against"
+  },
+  {
+    "cue_id": "OC9187",
+    "suit": "Duplicitous",
+    "verb": "attack",
+    "opponent_ids": null,
+    "cue_1": "I hear the draft was written in a shipping office.",
+    "cue_2": "Word is the Guild has its own amendment.",
+    "cue_3": "I'm told one ministry hasn't read the ruling.",
+    "cue_4": "They say the court ruling favored one family's firm.",
+    "cue_5": "They say the sponsors' friends own the freight lines.",
+    "stage_ids": [
+      "ST379"
+    ],
+    "bill_ids": [
+      "BI58"
+    ],
+    "component_ids": null,
+    "cue_1_side": null,
+    "cue_2_side": null,
+    "cue_3_side": null,
+    "cue_4_side": "For",
+    "cue_5_side": "Against"
+  },
+  {
+    "cue_id": "OC9188",
+    "suit": "Duplicitous",
+    "verb": "gain",
+    "opponent_ids": null,
+    "cue_1": "Quietly, then: what would end this dispute?",
+    "cue_2": "I hear a deal is near. Care to share it?",
+    "cue_3": "Word is a compromise exists in the clerk's drawer.",
+    "cue_4": "Some say the Ministry would welcome a clean slate.",
+    "cue_5": "Some say the Ministry would rather fix than repeal.",
+    "stage_ids": [
+      "ST379"
+    ],
+    "bill_ids": [
+      "BI58"
+    ],
+    "component_ids": null,
+    "cue_1_side": null,
+    "cue_2_side": null,
+    "cue_3_side": null,
+    "cue_4_side": "For",
+    "cue_5_side": "Against"
+  },
+  {
+    "cue_id": "OC9189",
+    "suit": "Duplicitous",
+    "verb": "block",
+    "opponent_ids": null,
+    "cue_1": "I'm told that wasn't the draft's wording.",
+    "cue_2": "Word is the clerk records it differently.",
+    "cue_3": "I hear that was a placeholder.",
+    "cue_4": "Some say context is missing from the minutes.",
+    "cue_5": "Some say context is missing from the Ministry's brief.",
+    "stage_ids": [
+      "ST379"
+    ],
+    "bill_ids": [
+      "BI58"
+    ],
+    "component_ids": null,
+    "cue_1_side": null,
+    "cue_2_side": null,
+    "cue_3_side": null,
+    "cue_4_side": "For",
+    "cue_5_side": "Against"
+  },
+  {
+    "cue_id": "OC9190",
+    "suit": "Earnest",
+    "verb": "attack",
+    "opponent_ids": null,
+    "cue_1": "Does the member know the rule has not been enforced since the election, except at the airport gate?",
+    "cue_2": "Which approved artisan has the Ministry inspected this year? Name one and I will sit down.",
+    "cue_3": "My constituent's lacquer box was measured at Chitose and found short. Does the member call that protection?",
+    "cue_4": "The court ordered airport screening, not a revival of the whole rule. Why defend the rest?",
+    "cue_5": "Does the member buy chopsticks made in Yezo for the restaurants of Hakodate, or only speak of them?",
+    "stage_ids": [
+      "ST380"
+    ],
+    "bill_ids": [
+      "BI58"
+    ],
+    "component_ids": null,
+    "cue_1_side": "For",
+    "cue_2_side": "For",
+    "cue_3_side": "For",
+    "cue_4_side": "For",
+    "cue_5_side": "For"
+  },
+  {
+    "cue_id": "OC9191",
+    "suit": "Earnest",
+    "verb": "gain",
+    "opponent_ids": null,
+    "cue_1": "I would support a fund for the artisans if the mandate ends. Will the opposition meet me there?",
+    "cue_2": "Let the register become a voluntary seal. Will the Guild sign that?",
+    "cue_3": "I will visit a Tsugaru workshop if the member visits a Hakodate kitchen. Agreed?",
+    "cue_4": "Pair repeal with a grant for apprentices. Does the member accept that trade?",
+    "cue_5": "Let us repeal the gauge today and study the register next session. Does that satisfy the member?",
+    "stage_ids": [
+      "ST380"
+    ],
+    "bill_ids": [
+      "BI58"
+    ],
+    "component_ids": null,
+    "cue_1_side": "For",
+    "cue_2_side": "For",
+    "cue_3_side": "For",
+    "cue_4_side": "For",
+    "cue_5_side": "For"
+  },
+  {
+    "cue_id": "OC9192",
+    "suit": "Earnest",
+    "verb": "block",
+    "opponent_ids": null,
+    "cue_1": "The member's own register shows no inspection since the election. That is not an attack. That is the record.",
+    "cue_2": "The ruling covered airport screening only. The member read more into it than the court wrote.",
+    "cue_3": "The Ministry has published no inspection table. Ask the Ministry, not me.",
+    "cue_4": "I did not say the artisans do not matter. I said the rule does not help them.",
+    "cue_5": "The Yezo-materials test cannot be audited, and the member knows it.",
+    "stage_ids": [
+      "ST380"
+    ],
+    "bill_ids": [
+      "BI58"
+    ],
+    "component_ids": null,
+    "cue_1_side": "For",
+    "cue_2_side": "For",
+    "cue_3_side": "For",
+    "cue_4_side": "For",
+    "cue_5_side": "For"
+  },
+  {
+    "cue_id": "OC9193",
+    "suit": "Emotional",
+    "verb": "attack",
+    "opponent_ids": null,
+    "cue_1": "Tell the traveler with a confiscated gift the gauge protects anyone! Tell the cook with imported sticks that lunch is a crime!",
+    "cue_2": "The rule fines no one and frightens everyone! Is that the legacy the member wants?",
+    "cue_3": "Parliament has kept this dead rule alive for sixteen years! Shame!",
+    "cue_4": "A cook in Hakodate lost a night's income to a measuring tape! Where is the member's outrage!",
+    "cue_5": "Do not hide behind artisans who were never inspected and never helped!",
+    "stage_ids": [
+      "ST380"
+    ],
+    "bill_ids": [
+      "BI58"
+    ],
+    "component_ids": null,
+    "cue_1_side": "For",
+    "cue_2_side": "For",
+    "cue_3_side": "For",
+    "cue_4_side": "For",
+    "cue_5_side": "For"
+  },
+  {
+    "cue_id": "OC9194",
+    "suit": "Emotional",
+    "verb": "gain",
+    "opponent_ids": null,
+    "cue_1": "Give the cooks and travelers one kind sentence, and the chamber will remember it!",
+    "cue_2": "Let us end this rule with dignity for the artisans and relief for everyone else!",
+    "cue_3": "I will thank every member who helps the gauge disappear!",
+    "cue_4": "Stand with the traveler, stand with the cook, and the Gallery will cheer!",
+    "cue_5": "One gesture of fairness will carry this chamber!",
+    "stage_ids": [
+      "ST380"
+    ],
+    "bill_ids": [
+      "BI58"
+    ],
+    "component_ids": null,
+    "cue_1_side": "For",
+    "cue_2_side": "For",
+    "cue_3_side": "For",
+    "cue_4_side": "For",
+    "cue_5_side": "For"
+  },
+  {
+    "cue_id": "OC9195",
+    "suit": "Emotional",
+    "verb": "block",
+    "opponent_ids": null,
+    "cue_1": "I am hurt that the member would call repeal a betrayal! I have never betrayed an artisan!",
+    "cue_2": "Do not shout at me for naming the gauge! I only say what travelers say!",
+    "cue_3": "I stand here with the cooks and the clerks, and I will not apologize!",
+    "cue_4": "The register helped no one, and the member knows it!",
+    "cue_5": "I will not be shamed by a stamp nobody checks!",
+    "stage_ids": [
+      "ST380"
+    ],
+    "bill_ids": [
+      "BI58"
+    ],
+    "component_ids": null,
+    "cue_1_side": "For",
+    "cue_2_side": "For",
+    "cue_3_side": "For",
+    "cue_4_side": "For",
+    "cue_5_side": "For"
+  },
+  {
+    "cue_id": "OC9196",
+    "suit": "Appeal",
+    "verb": "attack",
+    "opponent_ids": null,
+    "cue_1": "Friends, may I ask who inspects a chopstick, when no one inspects the register itself?",
+    "cue_2": "Friends, will the member explain the gauge to a traveler at Chitose?",
+    "cue_3": "Friends, shall we admit the rule failed, and move to something that works?",
+    "cue_4": "Friends, who among us has measured a chopstick at the gate?",
+    "cue_5": "Friends, could a voluntary seal do the work the mandate never did?",
+    "stage_ids": [
+      "ST380"
+    ],
+    "bill_ids": [
+      "BI58"
+    ],
+    "component_ids": null,
+    "cue_1_side": "For",
+    "cue_2_side": "For",
+    "cue_3_side": "For",
+    "cue_4_side": "For",
+    "cue_5_side": "For"
+  },
+  {
+    "cue_id": "OC9197",
+    "suit": "Appeal",
+    "verb": "gain",
+    "opponent_ids": null,
+    "cue_1": "Friends, repeal with a fund for the apprentices, and the chamber can be proud.",
+    "cue_2": "Friends, shall we make the register a seal that artisans choose?",
+    "cue_3": "Friends, I offer a sunset clause, so the Guild can prepare.",
+    "cue_4": "Friends, will the opposition accept a phase-out in place of a vote?",
+    "cue_5": "Friends, could travelers and carvers both leave this chamber satisfied?",
+    "stage_ids": [
+      "ST380"
+    ],
+    "bill_ids": [
+      "BI58"
+    ],
+    "component_ids": null,
+    "cue_1_side": "For",
+    "cue_2_side": "For",
+    "cue_3_side": "For",
+    "cue_4_side": "For",
+    "cue_5_side": "For"
+  },
+  {
+    "cue_id": "OC9198",
+    "suit": "Appeal",
+    "verb": "block",
+    "opponent_ids": null,
+    "cue_1": "Friends, perhaps the member misread the repeal clause, which is short.",
+    "cue_2": "Friends, shall we return to the airport gate, where the rule is actually enforced?",
+    "cue_3": "Friends, I say again that the register has served no one.",
+    "cue_4": "Friends, may we leave the artisans out of an argument about paperwork?",
+    "cue_5": "Friends, let us not mistake nostalgia for protection.",
+    "stage_ids": [
+      "ST380"
+    ],
+    "bill_ids": [
+      "BI58"
+    ],
+    "component_ids": null,
+    "cue_1_side": "For",
+    "cue_2_side": "For",
+    "cue_3_side": "For",
+    "cue_4_side": "For",
+    "cue_5_side": "For"
+  },
+  {
+    "cue_id": "OC9199",
+    "suit": "Data Driven",
+    "verb": "attack",
+    "opponent_ids": null,
+    "cue_1": "The Ministry reports no fines and no inspections since the election. Where is the table that proves the rule works?",
+    "cue_2": "Imports supply most restaurant chopsticks in Yezo. What share does the member believe the register covers?",
+    "cue_3": "The airport counted confiscations last year. How many approved artisans gained a customer from them?",
+    "cue_4": "Page eleven of the Ministry's report lists the length table. Page twelve lists no enforcement. Why?",
+    "cue_5": "The register has not been revised since the election. How current is a list nobody maintains?",
+    "stage_ids": [
+      "ST380"
+    ],
+    "bill_ids": [
+      "BI58"
+    ],
+    "component_ids": null,
+    "cue_1_side": "For",
+    "cue_2_side": "For",
+    "cue_3_side": "For",
+    "cue_4_side": "For",
+    "cue_5_side": "For"
+  },
+  {
+    "cue_id": "OC9200",
+    "suit": "Data Driven",
+    "verb": "gain",
+    "opponent_ids": null,
+    "cue_1": "Send me the Guild's membership table, and I will show you the Ministry's zero beside it.",
+    "cue_2": "I will table the inspection record if the opposition tables the closure record.",
+    "cue_3": "Give me one figure both sides accept, and I will build the amendment from it.",
+    "cue_4": "The import invoices are public. I will share them with any member who asks.",
+    "cue_5": "Attach the apprentice count to the repeal, and I will vote for the attachment.",
+    "stage_ids": [
+      "ST380"
+    ],
+    "bill_ids": [
+      "BI58"
+    ],
+    "component_ids": null,
+    "cue_1_side": "For",
+    "cue_2_side": "For",
+    "cue_3_side": "For",
+    "cue_4_side": "For",
+    "cue_5_side": "For"
+  },
+  {
+    "cue_id": "OC9201",
+    "suit": "Data Driven",
+    "verb": "block",
+    "opponent_ids": null,
+    "cue_1": "That figure is the Guild's, not the Ministry's. The Ministry's number is zero.",
+    "cue_2": "The ruling covered airport screening only. That is a matter of record.",
+    "cue_3": "Closures are not caused by the regulation. They predate it.",
+    "cue_4": "Page eleven stands as written. The member should read it again.",
+    "cue_5": "Estimates are what we have when no one inspects.",
+    "stage_ids": [
+      "ST380"
+    ],
+    "bill_ids": [
+      "BI58"
+    ],
+    "component_ids": null,
+    "cue_1_side": "For",
+    "cue_2_side": "For",
+    "cue_3_side": "For",
+    "cue_4_side": "For",
+    "cue_5_side": "For"
+  },
+  {
+    "cue_id": "OC9202",
+    "suit": "Divisive",
+    "verb": "attack",
+    "opponent_ids": null,
+    "cue_1": "Members who vote to keep a rule nobody follows will explain it to every traveler at Chitose.",
+    "cue_2": "The union has friends in this chamber, and travelers have votes.",
+    "cue_3": "This roll call will show who defended a stamp and who defended a restaurant.",
+    "cue_4": "A campaign ploy from the crash years should not bind a chamber that wants a working economy.",
+    "cue_5": "A vote against repeal is a vote for the gauge at the gate.",
+    "stage_ids": [
+      "ST380"
+    ],
+    "bill_ids": [
+      "BI58"
+    ],
+    "component_ids": null,
+    "cue_1_side": "For",
+    "cue_2_side": "For",
+    "cue_3_side": "For",
+    "cue_4_side": "For",
+    "cue_5_side": "For"
+  },
+  {
+    "cue_id": "OC9203",
+    "suit": "Divisive",
+    "verb": "gain",
+    "opponent_ids": null,
+    "cue_1": "Cross the aisle, and I will share the credit for ending the gauge.",
+    "cue_2": "First member to break ranks gets the headline, and I will say so.",
+    "cue_3": "Join the cooks and importers, and the register can be rewritten, not erased.",
+    "cue_4": "Vote with me, and the workshops get a fund, not a footnote.",
+    "cue_5": "Come over now, and I will carry the amendment myself.",
+    "stage_ids": [
+      "ST380"
+    ],
+    "bill_ids": [
+      "BI58"
+    ],
+    "component_ids": null,
+    "cue_1_side": "For",
+    "cue_2_side": "For",
+    "cue_3_side": "For",
+    "cue_4_side": "For",
+    "cue_5_side": "For"
+  },
+  {
+    "cue_id": "OC9204",
+    "suit": "Divisive",
+    "verb": "block",
+    "opponent_ids": null,
+    "cue_1": "I will not be called a traitor for repealing a rule that never worked.",
+    "cue_2": "Labels do not make a rule enforceable.",
+    "cue_3": "My place is with the cooks and clerks, and I make no apology.",
+    "cue_4": "The roll call will say what I already said.",
+    "cue_5": "Calling repeal a betrayal is a slogan, not an argument.",
+    "stage_ids": [
+      "ST380"
+    ],
+    "bill_ids": [
+      "BI58"
+    ],
+    "component_ids": null,
+    "cue_1_side": "For",
+    "cue_2_side": "For",
+    "cue_3_side": "For",
+    "cue_4_side": "For",
+    "cue_5_side": "For"
+  },
+  {
+    "cue_id": "OC9205",
+    "suit": "Duplicitous",
+    "verb": "attack",
+    "opponent_ids": null,
+    "cue_1": "I hear the register lists more cousins than carvers.",
+    "cue_2": "Word is a single workshop collected half the approvals.",
+    "cue_3": "I'm told the gauge at Chitose was bought in bulk and forgotten.",
+    "cue_4": "Some say the Guild wrote the length table to suit its own members.",
+    "cue_5": "They say the Ministry quietly stopped inspecting after the election.",
+    "stage_ids": [
+      "ST380"
+    ],
+    "bill_ids": [
+      "BI58"
+    ],
+    "component_ids": null,
+    "cue_1_side": "For",
+    "cue_2_side": "For",
+    "cue_3_side": "For",
+    "cue_4_side": "For",
+    "cue_5_side": "For"
+  },
+  {
+    "cue_id": "OC9206",
+    "suit": "Duplicitous",
+    "verb": "gain",
+    "opponent_ids": null,
+    "cue_1": "Off the record, a voluntary seal is already drafted, I hear.",
+    "cue_2": "Word is the Guild will take a phase-out if asked quietly.",
+    "cue_3": "I'm told the apprentice fund is ready, if the vote is.",
+    "cue_4": "They say the gauge could go in the same bill.",
+    "cue_5": "Rumor says the Ministry itself would like to start over.",
+    "stage_ids": [
+      "ST380"
+    ],
+    "bill_ids": [
+      "BI58"
+    ],
+    "component_ids": null,
+    "cue_1_side": "For",
+    "cue_2_side": "For",
+    "cue_3_side": "For",
+    "cue_4_side": "For",
+    "cue_5_side": "For"
+  },
+  {
+    "cue_id": "OC9207",
+    "suit": "Duplicitous",
+    "verb": "block",
+    "opponent_ids": null,
+    "cue_1": "I'm told that quote was trimmed.",
+    "cue_2": "I'm told the official transcript tells another story.",
+    "cue_3": "I hear that was a draft line, not a position.",
+    "cue_4": "Some say the clause changed overnight.",
+    "cue_5": "None of that was spoken on the record, I'm told.",
+    "stage_ids": [
+      "ST380"
+    ],
+    "bill_ids": [
+      "BI58"
+    ],
+    "component_ids": null,
+    "cue_1_side": "For",
+    "cue_2_side": "For",
+    "cue_3_side": "For",
+    "cue_4_side": "For",
+    "cue_5_side": "For"
+  },
+  {
+    "cue_id": "OC9208",
+    "suit": "Earnest",
+    "verb": "attack",
+    "opponent_ids": null,
+    "cue_1": "Does the member know who carves the chopsticks in the Tsugaru workshops this repeal would leave unprotected?",
+    "cue_2": "Which importer will train the next apprentice in Nibutani? Name one and I will sit down.",
+    "cue_3": "My constituent's workshop signed the register in good faith. Does the member call that paperwork?",
+    "cue_4": "The court called the airport rule binding. Why pretend the rest is optional?",
+    "cue_5": "Does the member eat with imported sticks, or only speak of freedom?",
+    "stage_ids": [
+      "ST380"
+    ],
+    "bill_ids": [
+      "BI58"
+    ],
+    "component_ids": null,
+    "cue_1_side": "Against",
+    "cue_2_side": "Against",
+    "cue_3_side": "Against",
+    "cue_4_side": "Against",
+    "cue_5_side": "Against"
+  },
+  {
+    "cue_id": "OC9209",
+    "suit": "Earnest",
+    "verb": "gain",
+    "opponent_ids": null,
+    "cue_1": "I would support a lighter rule if the register stays. Will the sponsors meet me there?",
+    "cue_2": "Let enforcement start in Tsugaru, where the shops are. Will the sponsors agree to a pilot?",
+    "cue_3": "I will visit a Hakodate kitchen if the member visits a Nibutani carver. Agreed?",
+    "cue_4": "Attach a grant for apprentices to the rule, and the register stays. Will the sponsors accept those terms?",
+    "cue_5": "Let us drop the airport gauge today and enforce the rest next session. Does that satisfy the member?",
+    "stage_ids": [
+      "ST380"
+    ],
+    "bill_ids": [
+      "BI58"
+    ],
+    "component_ids": null,
+    "cue_1_side": "Against",
+    "cue_2_side": "Against",
+    "cue_3_side": "Against",
+    "cue_4_side": "Against",
+    "cue_5_side": "Against"
+  },
+  {
+    "cue_id": "OC9210",
+    "suit": "Earnest",
+    "verb": "block",
+    "opponent_ids": null,
+    "cue_1": "The member's own party let the register lapse. That is not an attack. That is the record.",
+    "cue_2": "The ruling made the airport rule binding. The member read less into it than the court wrote.",
+    "cue_3": "The Guild has published its membership. Ask the Guild, not me.",
+    "cue_4": "I did not say the rule is perfect. I said the register deserves a chance.",
+    "cue_5": "The Yezo-materials test protects forests, and the member knows it.",
+    "stage_ids": [
+      "ST380"
+    ],
+    "bill_ids": [
+      "BI58"
+    ],
+    "component_ids": null,
+    "cue_1_side": "Against",
+    "cue_2_side": "Against",
+    "cue_3_side": "Against",
+    "cue_4_side": "Against",
+    "cue_5_side": "Against"
+  },
+  {
+    "cue_id": "OC9211",
+    "suit": "Emotional",
+    "verb": "attack",
+    "opponent_ids": null,
+    "cue_1": "Tell the carver of Nibutani the craft is a footnote! Tell the lacquer worker the stamp is nothing!",
+    "cue_2": "This repeal erases the one promise made to artisans! Is that the legacy the member wants!",
+    "cue_3": "Parliament passed this rule to protect real families, and now we throw it away! Shame!",
+    "cue_4": "A workshop in Tsugaru will close for good if the register goes! Where is the member's conscience!",
+    "cue_5": "Do not hide behind travelers who never lost a craft!",
+    "stage_ids": [
+      "ST380"
+    ],
+    "bill_ids": [
+      "BI58"
+    ],
+    "component_ids": null,
+    "cue_1_side": "Against",
+    "cue_2_side": "Against",
+    "cue_3_side": "Against",
+    "cue_4_side": "Against",
+    "cue_5_side": "Against"
+  },
+  {
+    "cue_id": "OC9212",
+    "suit": "Emotional",
+    "verb": "gain",
+    "opponent_ids": null,
+    "cue_1": "Offer the carvers and lacquer workers one generous word, and Yezo will remember it!",
+    "cue_2": "Let us keep this rule with pride for the artisans and patience for everyone else!",
+    "cue_3": "I will thank every member who helps the register survive!",
+    "cue_4": "Side with the apprentice and the workshop, and the Gallery will rise with you!",
+    "cue_5": "A single act of respect could carry this whole chamber!",
+    "stage_ids": [
+      "ST380"
+    ],
+    "bill_ids": [
+      "BI58"
+    ],
+    "component_ids": null,
+    "cue_1_side": "Against",
+    "cue_2_side": "Against",
+    "cue_3_side": "Against",
+    "cue_4_side": "Against",
+    "cue_5_side": "Against"
+  },
+  {
+    "cue_id": "OC9213",
+    "suit": "Emotional",
+    "verb": "block",
+    "opponent_ids": null,
+    "cue_1": "I am hurt that the member would call the rule a joke! I have never mocked an apprentice!",
+    "cue_2": "Do not shout at me for naming the register! I only say what the workshops say!",
+    "cue_3": "I am here for the carvers and the union, and I take back nothing!",
+    "cue_4": "The rule helped many, and the member knows it!",
+    "cue_5": "I will not be shamed by importers who never carved a thing!",
+    "stage_ids": [
+      "ST380"
+    ],
+    "bill_ids": [
+      "BI58"
+    ],
+    "component_ids": null,
+    "cue_1_side": "Against",
+    "cue_2_side": "Against",
+    "cue_3_side": "Against",
+    "cue_4_side": "Against",
+    "cue_5_side": "Against"
+  },
+  {
+    "cue_id": "OC9214",
+    "suit": "Appeal",
+    "verb": "attack",
+    "opponent_ids": null,
+    "cue_1": "Friends, may I ask who will carve the next lacquer chopstick, if the register is erased?",
+    "cue_2": "Friends, will the member carry that repeal into a Tsugaru workshop and say it aloud?",
+    "cue_3": "Friends, shall we admit the rule was never tried, and give it the year it deserves?",
+    "cue_4": "Friends, who among us has held a stamp from a Nibutani carver?",
+    "cue_5": "Friends, could an inspector and a seal do together what neither could do alone?",
+    "stage_ids": [
+      "ST380"
+    ],
+    "bill_ids": [
+      "BI58"
+    ],
+    "component_ids": null,
+    "cue_1_side": "Against",
+    "cue_2_side": "Against",
+    "cue_3_side": "Against",
+    "cue_4_side": "Against",
+    "cue_5_side": "Against"
+  },
+  {
+    "cue_id": "OC9215",
+    "suit": "Appeal",
+    "verb": "gain",
+    "opponent_ids": null,
+    "cue_1": "Friends, keep the register and fund the apprentices, and this chamber may take pride.",
+    "cue_2": "Friends, shall we make the gauge optional and keep the register?",
+    "cue_3": "Friends, I offer a pilot in Tsugaru, so the sponsors can see it work.",
+    "cue_4": "Friends, will the sponsors accept a year of enforcement in place of a vote?",
+    "cue_5": "Friends, might a traveler and a carver both go home content after this vote?",
+    "stage_ids": [
+      "ST380"
+    ],
+    "bill_ids": [
+      "BI58"
+    ],
+    "component_ids": null,
+    "cue_1_side": "Against",
+    "cue_2_side": "Against",
+    "cue_3_side": "Against",
+    "cue_4_side": "Against",
+    "cue_5_side": "Against"
+  },
+  {
+    "cue_id": "OC9216",
+    "suit": "Appeal",
+    "verb": "block",
+    "opponent_ids": null,
+    "cue_1": "Friends, perhaps the member misread the register, which is long.",
+    "cue_2": "Friends, shall we return to the workshops, where the rule matters?",
+    "cue_3": "Friends, once more: the register has served many a family.",
+    "cue_4": "Friends, may we keep the artisans in an argument about their own craft?",
+    "cue_5": "Friends, let us not mistake convenience for conviction.",
+    "stage_ids": [
+      "ST380"
+    ],
+    "bill_ids": [
+      "BI58"
+    ],
+    "component_ids": null,
+    "cue_1_side": "Against",
+    "cue_2_side": "Against",
+    "cue_3_side": "Against",
+    "cue_4_side": "Against",
+    "cue_5_side": "Against"
+  },
+  {
+    "cue_id": "OC9217",
+    "suit": "Data Driven",
+    "verb": "attack",
+    "opponent_ids": null,
+    "cue_1": "The Guild's table shows apprentice numbers falling in every year enforcement lapsed. Where is the sponsors' table?",
+    "cue_2": "Imported sticks undercut the stamp by half, per the Guild. What price gap would the sponsors accept?",
+    "cue_3": "The court ruling is dated and public. How many months did the Ministry ignore it?",
+    "cue_4": "The register lists every approved workshop by town. What list does repeal put in its place?",
+    "cue_5": "Closures in Tsugaru and Nibutani are on page four. Why do the sponsors skip that page?",
+    "stage_ids": [
+      "ST380"
+    ],
+    "bill_ids": [
+      "BI58"
+    ],
+    "component_ids": null,
+    "cue_1_side": "Against",
+    "cue_2_side": "Against",
+    "cue_3_side": "Against",
+    "cue_4_side": "Against",
+    "cue_5_side": "Against"
+  },
+  {
+    "cue_id": "OC9218",
+    "suit": "Data Driven",
+    "verb": "gain",
+    "opponent_ids": null,
+    "cue_1": "Send me the Ministry's zero, and I will show you the Guild's closure count beside it.",
+    "cue_2": "I will table the closure record if the sponsors table the inspection record.",
+    "cue_3": "Give me one figure both sides accept, and I will build the enforcement plan from it.",
+    "cue_4": "The register is public. I will share it with any member who asks.",
+    "cue_5": "Attach the inspection budget to the rule, and I will vote for the attachment.",
+    "stage_ids": [
+      "ST380"
+    ],
+    "bill_ids": [
+      "BI58"
+    ],
+    "component_ids": null,
+    "cue_1_side": "Against",
+    "cue_2_side": "Against",
+    "cue_3_side": "Against",
+    "cue_4_side": "Against",
+    "cue_5_side": "Against"
+  },
+  {
+    "cue_id": "OC9219",
+    "suit": "Data Driven",
+    "verb": "block",
+    "opponent_ids": null,
+    "cue_1": "That figure is the Ministry's own silence, not mine. The Guild's number is public.",
+    "cue_2": "The ruling made the rule binding. That is a matter of record.",
+    "cue_3": "Closures grew after enforcement lapsed. The dates are on page four.",
+    "cue_4": "Page four says what it says. The member may read it twice.",
+    "cue_5": "Estimates are what we have when the Ministry will not publish.",
+    "stage_ids": [
+      "ST380"
+    ],
+    "bill_ids": [
+      "BI58"
+    ],
+    "component_ids": null,
+    "cue_1_side": "Against",
+    "cue_2_side": "Against",
+    "cue_3_side": "Against",
+    "cue_4_side": "Against",
+    "cue_5_side": "Against"
+  },
+  {
+    "cue_id": "OC9220",
+    "suit": "Divisive",
+    "verb": "attack",
+    "opponent_ids": null,
+    "cue_1": "Members who vote to repeal will explain it to every workshop in Tsugaru and every dock in Muroran.",
+    "cue_2": "The importers have friends in this chamber, and the workshops have a register.",
+    "cue_3": "This roll call will show who defended a craft and who defended a shipping contract.",
+    "cue_4": "The financial crash did not make artisans the villain, and the sponsors know it.",
+    "cue_5": "A vote for repeal is a vote against the carvers.",
+    "stage_ids": [
+      "ST380"
+    ],
+    "bill_ids": [
+      "BI58"
+    ],
+    "component_ids": null,
+    "cue_1_side": "Against",
+    "cue_2_side": "Against",
+    "cue_3_side": "Against",
+    "cue_4_side": "Against",
+    "cue_5_side": "Against"
+  },
+  {
+    "cue_id": "OC9221",
+    "suit": "Divisive",
+    "verb": "gain",
+    "opponent_ids": null,
+    "cue_1": "Join us across the aisle, and the credit for saving the stamp is shared.",
+    "cue_2": "The first Member to cross over will own the headline, and I will say it.",
+    "cue_3": "Join the carvers and the union, and the airport rule can be eased, not scrapped.",
+    "cue_4": "Vote with me, and the importers get a phase-out, not a prize.",
+    "cue_5": "Come over now, and I will carry the enforcement plan myself.",
+    "stage_ids": [
+      "ST380"
+    ],
+    "bill_ids": [
+      "BI58"
+    ],
+    "component_ids": null,
+    "cue_1_side": "Against",
+    "cue_2_side": "Against",
+    "cue_3_side": "Against",
+    "cue_4_side": "Against",
+    "cue_5_side": "Against"
+  },
+  {
+    "cue_id": "OC9222",
+    "suit": "Divisive",
+    "verb": "block",
+    "opponent_ids": null,
+    "cue_1": "I will not be called a protectionist for defending a craft that still works.",
+    "cue_2": "Labels do not close a workshop. Repeal does.",
+    "cue_3": "My ground is beside the carvers and the union, and I offer no apology.",
+    "cue_4": "When the roll is read, it will echo what the Guild has said.",
+    "cue_5": "Calling the rule a joke is a slogan, not an argument.",
+    "stage_ids": [
+      "ST380"
+    ],
+    "bill_ids": [
+      "BI58"
+    ],
+    "component_ids": null,
+    "cue_1_side": "Against",
+    "cue_2_side": "Against",
+    "cue_3_side": "Against",
+    "cue_4_side": "Against",
+    "cue_5_side": "Against"
+  },
+  {
+    "cue_id": "OC9223",
+    "suit": "Duplicitous",
+    "verb": "attack",
+    "opponent_ids": null,
+    "cue_1": "I hear the repeal was drafted in a shipping office.",
+    "cue_2": "Word is the cooks' association is quietly funded by importers.",
+    "cue_3": "I'm told the sponsors' friends own half the container fleet.",
+    "cue_4": "Some say the airports want the gauge gone for the duty-free trade.",
+    "cue_5": "They say the old election ploy is a convenient excuse for the repeal.",
+    "stage_ids": [
+      "ST380"
+    ],
+    "bill_ids": [
+      "BI58"
+    ],
+    "component_ids": null,
+    "cue_1_side": "Against",
+    "cue_2_side": "Against",
+    "cue_3_side": "Against",
+    "cue_4_side": "Against",
+    "cue_5_side": "Against"
+  },
+  {
+    "cue_id": "OC9224",
+    "suit": "Duplicitous",
+    "verb": "gain",
+    "opponent_ids": null,
+    "cue_1": "Off the record, funding for the register is already set, I hear.",
+    "cue_2": "Word is the importers will take a longer phase-out.",
+    "cue_3": "I'm told the apprentice money sits in reserve.",
+    "cue_4": "They say the airport rule could be softened without a vote.",
+    "cue_5": "Rumor says the Ministry would sooner mend the rule than bury it.",
+    "stage_ids": [
+      "ST380"
+    ],
+    "bill_ids": [
+      "BI58"
+    ],
+    "component_ids": null,
+    "cue_1_side": "Against",
+    "cue_2_side": "Against",
+    "cue_3_side": "Against",
+    "cue_4_side": "Against",
+    "cue_5_side": "Against"
+  },
+  {
+    "cue_id": "OC9225",
+    "suit": "Duplicitous",
+    "verb": "block",
+    "opponent_ids": null,
+    "cue_1": "I'm told that figure lost a digit in the retelling.",
+    "cue_2": "Word is the Guild's table reads differently.",
+    "cue_3": "I hear that sentence came from a draft, not a position.",
+    "cue_4": "Some say the repeal text was rewritten in the night.",
+    "cue_5": "That was not in the packet, I'm told.",
+    "stage_ids": [
+      "ST380"
+    ],
+    "bill_ids": [
+      "BI58"
+    ],
+    "component_ids": null,
+    "cue_1_side": "Against",
+    "cue_2_side": "Against",
+    "cue_3_side": "Against",
+    "cue_4_side": "Against",
+    "cue_5_side": "Against"
+  },
+  {
+    "cue_id": "OC9226",
+    "suit": "Earnest",
+    "verb": "attack",
+    "opponent_ids": null,
+    "cue_1": "Does the sponsor know how many approved artisans are still working in Yezo?",
+    "cue_2": "Does the opposition know what the airport screening costs the traveler each year?",
+    "cue_3": "Which part of the rule is actually enforced, and which part is merely printed?",
+    "cue_4": "Would anyone here keep the airport clause and drop the rest?",
+    "cue_5": "Has the committee heard from a single cook or a single carver?",
+    "stage_ids": [
+      "ST380"
+    ],
+    "bill_ids": [
+      "BI58"
+    ],
+    "component_ids": null,
+    "cue_1_side": "Undecided",
+    "cue_2_side": "Undecided",
+    "cue_3_side": "Undecided",
+    "cue_4_side": "Undecided",
+    "cue_5_side": "Undecided"
+  },
+  {
+    "cue_id": "OC9227",
+    "suit": "Earnest",
+    "verb": "gain",
+    "opponent_ids": null,
+    "cue_1": "Offer me a clause that keeps the register and ends the gauge, and I will read it carefully.",
+    "cue_2": "Name an amendment both camps can sign, and I will vote for it.",
+    "cue_3": "Tell me what happens to the apprentices on the day after repeal.",
+    "cue_4": "Show me the airport clause in one sentence, and I will decide.",
+    "cue_5": "Give me one workshop visit and one kitchen visit. That is all I ask.",
+    "stage_ids": [
+      "ST380"
+    ],
+    "bill_ids": [
+      "BI58"
+    ],
+    "component_ids": null,
+    "cue_1_side": "Undecided",
+    "cue_2_side": "Undecided",
+    "cue_3_side": "Undecided",
+    "cue_4_side": "Undecided",
+    "cue_5_side": "Undecided"
+  },
+  {
+    "cue_id": "OC9228",
+    "suit": "Earnest",
+    "verb": "block",
+    "opponent_ids": null,
+    "cue_1": "Both sides are quoting the same ruling and reaching different conclusions.",
+    "cue_2": "I ask each speaker to show me the table, not the slogan.",
+    "cue_3": "Neither side has told me what happens to the apprentices.",
+    "cue_4": "The record is thin on enforcement and thick on rhetoric.",
+    "cue_5": "I would like one fact from each camp before I decide.",
+    "stage_ids": [
+      "ST380"
+    ],
+    "bill_ids": [
+      "BI58"
+    ],
+    "component_ids": null,
+    "cue_1_side": "Undecided",
+    "cue_2_side": "Undecided",
+    "cue_3_side": "Undecided",
+    "cue_4_side": "Undecided",
+    "cue_5_side": "Undecided"
+  },
+  {
+    "cue_id": "OC9229",
+    "suit": "Emotional",
+    "verb": "attack",
+    "opponent_ids": null,
+    "cue_1": "I came here to listen, and I hear only shouting from both sides!",
+    "cue_2": "Why must every artisan and every cook be a weapon in this fight!",
+    "cue_3": "The Gallery is watching, and no one has spoken to them!",
+    "cue_4": "Is there not one member who will speak plainly for both!",
+    "cue_5": "I am troubled by what I hear from both camps!",
+    "stage_ids": [
+      "ST380"
+    ],
+    "bill_ids": [
+      "BI58"
+    ],
+    "component_ids": null,
+    "cue_1_side": "Undecided",
+    "cue_2_side": "Undecided",
+    "cue_3_side": "Undecided",
+    "cue_4_side": "Undecided",
+    "cue_5_side": "Undecided"
+  },
+  {
+    "cue_id": "OC9230",
+    "suit": "Emotional",
+    "verb": "gain",
+    "opponent_ids": null,
+    "cue_1": "Give me a reason to believe in either side, and I will stand!",
+    "cue_2": "Say something true about the apprentices, and I will listen!",
+    "cue_3": "Show me the heart of this rule, and I will follow it!",
+    "cue_4": "Let one member speak plainly for the cooks and the carvers alike!",
+    "cue_5": "One honest word from either camp would move me!",
+    "stage_ids": [
+      "ST380"
+    ],
+    "bill_ids": [
+      "BI58"
+    ],
+    "component_ids": null,
+    "cue_1_side": "Undecided",
+    "cue_2_side": "Undecided",
+    "cue_3_side": "Undecided",
+    "cue_4_side": "Undecided",
+    "cue_5_side": "Undecided"
+  },
+  {
+    "cue_id": "OC9231",
+    "suit": "Emotional",
+    "verb": "block",
+    "opponent_ids": null,
+    "cue_1": "I will not be pushed by either side!",
+    "cue_2": "Asking questions makes me careful, not a coward!",
+    "cue_3": "I came to listen, and I will vote as I find!",
+    "cue_4": "Stop shouting and show me the table!",
+    "cue_5": "I am neither the cook's enemy nor the carver's!",
+    "stage_ids": [
+      "ST380"
+    ],
+    "bill_ids": [
+      "BI58"
+    ],
+    "component_ids": null,
+    "cue_1_side": "Undecided",
+    "cue_2_side": "Undecided",
+    "cue_3_side": "Undecided",
+    "cue_4_side": "Undecided",
+    "cue_5_side": "Undecided"
+  },
+  {
+    "cue_id": "OC9232",
+    "suit": "Appeal",
+    "verb": "attack",
+    "opponent_ids": null,
+    "cue_1": "Friends, shall we hear from the artisans and the cooks before we vote?",
+    "cue_2": "Friends, may I ask both sides to name what they would give up?",
+    "cue_3": "Friends, will a member offer the amendment both camps can accept?",
+    "cue_4": "Friends, could we keep the register and end the gauge?",
+    "cue_5": "Friends, who speaks for the apprentice in this chamber?",
+    "stage_ids": [
+      "ST380"
+    ],
+    "bill_ids": [
+      "BI58"
+    ],
+    "component_ids": null,
+    "cue_1_side": "Undecided",
+    "cue_2_side": "Undecided",
+    "cue_3_side": "Undecided",
+    "cue_4_side": "Undecided",
+    "cue_5_side": "Undecided"
+  },
+  {
+    "cue_id": "OC9233",
+    "suit": "Appeal",
+    "verb": "gain",
+    "opponent_ids": null,
+    "cue_1": "Friends, give me the amendment, and I will carry it to my caucus.",
+    "cue_2": "Friends, shall we put a sunset on the rule and a fund on the table?",
+    "cue_3": "Friends, which Member will put the first compromise on the table?",
+    "cue_4": "Friends, could we vote on the gauge first and the register next?",
+    "cue_5": "Friends, may I ask both sides to meet this evening?",
+    "stage_ids": [
+      "ST380"
+    ],
+    "bill_ids": [
+      "BI58"
+    ],
+    "component_ids": null,
+    "cue_1_side": "Undecided",
+    "cue_2_side": "Undecided",
+    "cue_3_side": "Undecided",
+    "cue_4_side": "Undecided",
+    "cue_5_side": "Undecided"
+  },
+  {
+    "cue_id": "OC9234",
+    "suit": "Appeal",
+    "verb": "block",
+    "opponent_ids": null,
+    "cue_1": "Friends, perhaps both sides have misread the other.",
+    "cue_2": "Friends, shall we return to the clause itself?",
+    "cue_3": "Friends, I say again that neither camp has answered the apprentices.",
+    "cue_4": "Friends, may we lower our voices, and our assumptions?",
+    "cue_5": "Friends, let us not mistake volume for argument.",
+    "stage_ids": [
+      "ST380"
+    ],
+    "bill_ids": [
+      "BI58"
+    ],
+    "component_ids": null,
+    "cue_1_side": "Undecided",
+    "cue_2_side": "Undecided",
+    "cue_3_side": "Undecided",
+    "cue_4_side": "Undecided",
+    "cue_5_side": "Undecided"
+  },
+  {
+    "cue_id": "OC9235",
+    "suit": "Data Driven",
+    "verb": "attack",
+    "opponent_ids": null,
+    "cue_1": "Which table shows how many artisans earn a living under the register?",
+    "cue_2": "What share of chopsticks sold in Yezo were made here before the rule?",
+    "cue_3": "How many fines has the Ministry actually issued?",
+    "cue_4": "Does either side have the airport count in one place?",
+    "cue_5": "Can the Ministry publish its inspection record before the vote?",
+    "stage_ids": [
+      "ST380"
+    ],
+    "bill_ids": [
+      "BI58"
+    ],
+    "component_ids": null,
+    "cue_1_side": "Undecided",
+    "cue_2_side": "Undecided",
+    "cue_3_side": "Undecided",
+    "cue_4_side": "Undecided",
+    "cue_5_side": "Undecided"
+  },
+  {
+    "cue_id": "OC9236",
+    "suit": "Data Driven",
+    "verb": "gain",
+    "opponent_ids": null,
+    "cue_1": "Table both records, and I will compare them before the vote.",
+    "cue_2": "One figure from each side is all I ask.",
+    "cue_3": "Show me the apprentice count and the import count side by side.",
+    "cue_4": "Publish the airport confiscation count and I will weigh it.",
+    "cue_5": "An amendment with a number in it would earn my vote.",
+    "stage_ids": [
+      "ST380"
+    ],
+    "bill_ids": [
+      "BI58"
+    ],
+    "component_ids": null,
+    "cue_1_side": "Undecided",
+    "cue_2_side": "Undecided",
+    "cue_3_side": "Undecided",
+    "cue_4_side": "Undecided",
+    "cue_5_side": "Undecided"
+  },
+  {
+    "cue_id": "OC9237",
+    "suit": "Data Driven",
+    "verb": "block",
+    "opponent_ids": null,
+    "cue_1": "Neither figure has a source I can check.",
+    "cue_2": "I would like the page number, please.",
+    "cue_3": "A rounded figure is not a record.",
+    "cue_4": "I will wait for the clerk to confirm.",
+    "cue_5": "Both tables disagree with each other.",
+    "stage_ids": [
+      "ST380"
+    ],
+    "bill_ids": [
+      "BI58"
+    ],
+    "component_ids": null,
+    "cue_1_side": "Undecided",
+    "cue_2_side": "Undecided",
+    "cue_3_side": "Undecided",
+    "cue_4_side": "Undecided",
+    "cue_5_side": "Undecided"
+  },
+  {
+    "cue_id": "OC9238",
+    "suit": "Divisive",
+    "verb": "attack",
+    "opponent_ids": null,
+    "cue_1": "Two camps, two slogans, and one clause between them.",
+    "cue_2": "The cameras want a side, and I am not ready to give one.",
+    "cue_3": "The roll call will remember each of us, whatever the headlines say.",
+    "cue_4": "Sides were drawn before the clause was written.",
+    "cue_5": "I will not be sorted into a camp by shouting.",
+    "stage_ids": [
+      "ST380"
+    ],
+    "bill_ids": [
+      "BI58"
+    ],
+    "component_ids": null,
+    "cue_1_side": "Undecided",
+    "cue_2_side": "Undecided",
+    "cue_3_side": "Undecided",
+    "cue_4_side": "Undecided",
+    "cue_5_side": "Undecided"
+  },
+  {
+    "cue_id": "OC9239",
+    "suit": "Divisive",
+    "verb": "gain",
+    "opponent_ids": null,
+    "cue_1": "Whoever crosses first will be remembered by both camps.",
+    "cue_2": "A joint amendment would end the shouting.",
+    "cue_3": "Break ranks one time and the outcome settles itself.",
+    "cue_4": "Offer me a deal that both camps can take home.",
+    "cue_5": "The cameras like a surprise, and so do I.",
+    "stage_ids": [
+      "ST380"
+    ],
+    "bill_ids": [
+      "BI58"
+    ],
+    "component_ids": null,
+    "cue_1_side": "Undecided",
+    "cue_2_side": "Undecided",
+    "cue_3_side": "Undecided",
+    "cue_4_side": "Undecided",
+    "cue_5_side": "Undecided"
+  },
+  {
+    "cue_id": "OC9240",
+    "suit": "Divisive",
+    "verb": "block",
+    "opponent_ids": null,
+    "cue_1": "I will not be sorted by slogan.",
+    "cue_2": "Neither camp owns this clause.",
+    "cue_3": "I stand where the facts stand, and I have not found them yet.",
+    "cue_4": "The roll call will find me when I am ready.",
+    "cue_5": "Call me undecided. I am honest, and that is enough.",
+    "stage_ids": [
+      "ST380"
+    ],
+    "bill_ids": [
+      "BI58"
+    ],
+    "component_ids": null,
+    "cue_1_side": "Undecided",
+    "cue_2_side": "Undecided",
+    "cue_3_side": "Undecided",
+    "cue_4_side": "Undecided",
+    "cue_5_side": "Undecided"
+  },
+  {
+    "cue_id": "OC9241",
+    "suit": "Duplicitous",
+    "verb": "attack",
+    "opponent_ids": null,
+    "cue_1": "I hear both sides have offered deals behind the curtain.",
+    "cue_2": "Word is the Ministry is about to publish something.",
+    "cue_3": "I'm told one party has already counted the votes.",
+    "cue_4": "Some say the whip's office has the numbers.",
+    "cue_5": "They say a compromise exists in a clerk's drawer.",
+    "stage_ids": [
+      "ST380"
+    ],
+    "bill_ids": [
+      "BI58"
+    ],
+    "component_ids": null,
+    "cue_1_side": "Undecided",
+    "cue_2_side": "Undecided",
+    "cue_3_side": "Undecided",
+    "cue_4_side": "Undecided",
+    "cue_5_side": "Undecided"
+  },
+  {
+    "cue_id": "OC9242",
+    "suit": "Duplicitous",
+    "verb": "gain",
+    "opponent_ids": null,
+    "cue_1": "Off the record, which camp has the numbers, I wonder.",
+    "cue_2": "Word is a deal is closer than the speeches suggest.",
+    "cue_3": "I'm told the whips are counting again.",
+    "cue_4": "They say one amendment would settle it all.",
+    "cue_5": "Some say the Ministry will publish something before the bell.",
+    "stage_ids": [
+      "ST380"
+    ],
+    "bill_ids": [
+      "BI58"
+    ],
+    "component_ids": null,
+    "cue_1_side": "Undecided",
+    "cue_2_side": "Undecided",
+    "cue_3_side": "Undecided",
+    "cue_4_side": "Undecided",
+    "cue_5_side": "Undecided"
+  },
+  {
+    "cue_id": "OC9243",
+    "suit": "Duplicitous",
+    "verb": "block",
+    "opponent_ids": null,
+    "cue_1": "I'm told both sides misread the clause.",
+    "cue_2": "I hear the clerk's minutes read another way.",
+    "cue_3": "I hear that quote was out of context.",
+    "cue_4": "Some say the packet is incomplete.",
+    "cue_5": "That was not on my copy, I'm told.",
+    "stage_ids": [
+      "ST380"
+    ],
+    "bill_ids": [
+      "BI58"
+    ],
+    "component_ids": null,
+    "cue_1_side": "Undecided",
+    "cue_2_side": "Undecided",
+    "cue_3_side": "Undecided",
+    "cue_4_side": "Undecided",
+    "cue_5_side": "Undecided"
+  },
+  {
+    "cue_id": "OC9244",
+    "suit": "Emotional",
+    "verb": "attack",
+    "opponent_ids": [
+      "OP27"
+    ],
+    "cue_1": "Parliament has guarded a rule nobody follows for sixteen years! Will this chamber guard it for sixteen more!",
+    "cue_2": "I have watched cooks and travelers pay for a promise the Ministry never kept!",
+    "cue_3": "Do not call repeal a betrayal! The betrayal is a rule that fines no one and helps no one!",
+    "cue_4": "The union is angry! So are the importers, the cooks, and the travelers at Chitose!",
+    "cue_5": "Vote Yes, and end the gauge at the gate!",
+    "stage_ids": [
+      "ST380"
+    ],
+    "bill_ids": [
+      "BI58"
+    ],
+    "component_ids": null,
+    "cue_1_side": "For",
+    "cue_2_side": "For",
+    "cue_3_side": "For",
+    "cue_4_side": "For",
+    "cue_5_side": "For"
+  },
+  {
+    "cue_id": "OC9245",
+    "suit": "Appeal",
+    "verb": "gain",
+    "opponent_ids": [
+      "OP27"
+    ],
+    "cue_1": "Friends, let repeal arrive with an apprentice fund, and no one leaves this chamber ashamed.",
+    "cue_2": "Friends, shall we end the mandate and keep a seal artisans choose?",
+    "cue_3": "Friends, who will join me in a clean repeal with a fair phase-out?",
+    "cue_4": "Friends, may the Guild and the cooks both go home content?",
+    "cue_5": "Friends, I offer a sunset clause and a seat for the Guild.",
+    "stage_ids": [
+      "ST380"
+    ],
+    "bill_ids": [
+      "BI58"
+    ],
+    "component_ids": null,
+    "cue_1_side": "For",
+    "cue_2_side": "For",
+    "cue_3_side": "For",
+    "cue_4_side": "For",
+    "cue_5_side": "For"
+  },
+  {
+    "cue_id": "OC9246",
+    "suit": "Appeal",
+    "verb": "attack",
+    "opponent_ids": [
+      "OP83"
+    ],
+    "cue_1": "Friends, a rule nobody enforces is a rule nobody respects. Shall we repeal it?",
+    "cue_2": "Friends, which workshop was saved by a gauge at the airport?",
+    "cue_3": "Friends, may I ask who gained a customer from the register?",
+    "cue_4": "Friends, shall Yezo defend a stamp the Ministry never checks?",
+    "cue_5": "Friends, could trade and craft both thrive without the mandate?",
+    "stage_ids": [
+      "ST380"
+    ],
+    "bill_ids": [
+      "BI58"
+    ],
+    "component_ids": null,
+    "cue_1_side": "For",
+    "cue_2_side": "For",
+    "cue_3_side": "For",
+    "cue_4_side": "For",
+    "cue_5_side": "For"
+  },
+  {
+    "cue_id": "OC9247",
+    "suit": "Appeal",
+    "verb": "attack",
+    "opponent_ids": [
+      "OP67"
+    ],
+    "cue_1": "Friends, will this chamber tell the carvers of Nibutani their promise has expired?",
+    "cue_2": "Friends, who will teach the next apprentice if the register is erased?",
+    "cue_3": "Friends, shall Yezo trade away its lacquer and its pride for cheap imports?",
+    "cue_4": "Friends, may I ask the sponsors who built the first workshop they ever visited?",
+    "cue_5": "Friends, shall we enforce first and judge the rule afterward?",
+    "stage_ids": [
+      "ST380"
+    ],
+    "bill_ids": [
+      "BI58"
+    ],
+    "component_ids": null,
+    "cue_1_side": "Against",
+    "cue_2_side": "Against",
+    "cue_3_side": "Against",
+    "cue_4_side": "Against",
+    "cue_5_side": "Against"
+  },
+  {
+    "cue_id": "OC9248",
+    "suit": "Earnest",
+    "verb": "block",
+    "opponent_ids": [
+      "OP67"
+    ],
+    "cue_1": "The court called the airport rule binding. Repeal ignores that, and I will say so.",
+    "cue_2": "The register is the only record of who still carves. Do not erase it.",
+    "cue_3": "I read the repeal. It leaves nothing for the workshops.",
+    "cue_4": "The Ministry never tried enforcement. Do not repeal a rule that was never tested.",
+    "cue_5": "Ask the Guild what it needs. Then decide.",
+    "stage_ids": [
+      "ST380"
+    ],
+    "bill_ids": [
+      "BI58"
+    ],
+    "component_ids": null,
+    "cue_1_side": "Against",
+    "cue_2_side": "Against",
+    "cue_3_side": "Against",
+    "cue_4_side": "Against",
+    "cue_5_side": "Against"
+  },
+  {
+    "cue_id": "OC9249",
+    "suit": "Earnest",
+    "verb": "attack",
+    "opponent_ids": [
+      "OP10"
+    ],
+    "cue_1": "Does the repeal keep any screening at the airport, or does it end that too?",
+    "cue_2": "Which workshops still hold the approved stamp, and which have closed?",
+    "cue_3": "What replaces the register if it goes?",
+    "cue_4": "Has anyone asked the Guild what a voluntary seal would cost?",
+    "cue_5": "The Cabinet has not taken a side. Who here can tell me what repeal leaves behind?",
+    "stage_ids": [
+      "ST380"
+    ],
+    "bill_ids": [
+      "BI58"
+    ],
+    "component_ids": null,
+    "cue_1_side": "Undecided",
+    "cue_2_side": "Undecided",
+    "cue_3_side": "Undecided",
+    "cue_4_side": "Undecided",
+    "cue_5_side": "Undecided"
+  },
+  {
+    "cue_id": "OC9250",
+    "suit": "Earnest",
+    "verb": "gain",
+    "opponent_ids": [
+      "OP80"
+    ],
+    "cue_1": "I would back repeal if the apprentices were funded.",
+    "cue_2": "I would back the rule if enforcement were funded.",
+    "cue_3": "Offer me an amendment with a number in it.",
+    "cue_4": "Tell me what a workshop in Tsugaru needs this year.",
+    "cue_5": "Give me one concession from each side, and I will decide.",
+    "stage_ids": [
+      "ST380"
+    ],
+    "bill_ids": [
+      "BI58"
+    ],
+    "component_ids": null,
+    "cue_1_side": "Undecided",
+    "cue_2_side": "Undecided",
+    "cue_3_side": "Undecided",
+    "cue_4_side": "Undecided",
+    "cue_5_side": "Undecided"
+  },
+  {
+    "cue_id": "OC9251",
+    "suit": "Earnest",
+    "verb": "attack",
+    "opponent_ids": [
+      "OP132",
+      "OP133",
+      "OP134",
+      "OP10",
+      "OP27",
+      "OP67",
+      "OP80",
+      "OP83",
+      "OP91"
+    ],
+    "cue_1": "The party backs repeal, and your vote belongs to it.",
+    "cue_2": "Your district has no carvers. Why break ranks?",
+    "cue_3": "The leadership counted you as a Yes. Explain.",
+    "cue_4": "One gauge at the gate costs us more than one stamp.",
+    "cue_5": "Sit down, vote Yes, and explain it at home.",
+    "stage_ids": [
+      "ST381"
+    ],
+    "bill_ids": [
+      "BI58"
+    ],
+    "component_ids": null,
+    "cue_1_side": "For",
+    "cue_2_side": "For",
+    "cue_3_side": "For",
+    "cue_4_side": "For",
+    "cue_5_side": "For"
+  },
+  {
+    "cue_id": "OC9252",
+    "suit": "Earnest",
+    "verb": "gain",
+    "opponent_ids": [
+      "OP132",
+      "OP133",
+      "OP134",
+      "OP10",
+      "OP27",
+      "OP67",
+      "OP80",
+      "OP83",
+      "OP91"
+    ],
+    "cue_1": "Vote Yes and the party will remember your district.",
+    "cue_2": "A Yes now earns you a seat on the next committee.",
+    "cue_3": "Come back to the line and I will carry your amendment.",
+    "cue_4": "Leadership will fund a seal for the workshops on a Yes.",
+    "cue_5": "One Yes, and the whips stop calling.",
+    "stage_ids": [
+      "ST381"
+    ],
+    "bill_ids": [
+      "BI58"
+    ],
+    "component_ids": null,
+    "cue_1_side": "For",
+    "cue_2_side": "For",
+    "cue_3_side": "For",
+    "cue_4_side": "For",
+    "cue_5_side": "For"
+  },
+  {
+    "cue_id": "OC9253",
+    "suit": "Earnest",
+    "verb": "block",
+    "opponent_ids": [
+      "OP132",
+      "OP133",
+      "OP134",
+      "OP10",
+      "OP27",
+      "OP67",
+      "OP80",
+      "OP83",
+      "OP91"
+    ],
+    "cue_1": "The line was set before you arrived.",
+    "cue_2": "I cannot hear your district from here.",
+    "cue_3": "The leadership has already counted you.",
+    "cue_4": "You said Yes in caucus.",
+    "cue_5": "Your reasons are noted and set aside.",
+    "stage_ids": [
+      "ST381"
+    ],
+    "bill_ids": [
+      "BI58"
+    ],
+    "component_ids": null,
+    "cue_1_side": "For",
+    "cue_2_side": "For",
+    "cue_3_side": "For",
+    "cue_4_side": "For",
+    "cue_5_side": "For"
+  },
+  {
+    "cue_id": "OC9254",
+    "suit": "Emotional",
+    "verb": "attack",
+    "opponent_ids": [
+      "OP132",
+      "OP133",
+      "OP134",
+      "OP10",
+      "OP27",
+      "OP67",
+      "OP80",
+      "OP83",
+      "OP91"
+    ],
+    "cue_1": "You would break the party for a stamp nobody checks!",
+    "cue_2": "Your colleagues are counting on you, and you hesitate!",
+    "cue_3": "The party gave you everything, and you hesitate now!",
+    "cue_4": "We stood with you in the campaign, and now this!",
+    "cue_5": "The leadership is furious, and so am I!",
+    "stage_ids": [
+      "ST381"
+    ],
+    "bill_ids": [
+      "BI58"
+    ],
+    "component_ids": null,
+    "cue_1_side": "For",
+    "cue_2_side": "For",
+    "cue_3_side": "For",
+    "cue_4_side": "For",
+    "cue_5_side": "For"
+  },
+  {
+    "cue_id": "OC9255",
+    "suit": "Emotional",
+    "verb": "gain",
+    "opponent_ids": [
+      "OP132",
+      "OP133",
+      "OP134",
+      "OP10",
+      "OP27",
+      "OP67",
+      "OP80",
+      "OP83",
+      "OP91"
+    ],
+    "cue_1": "Come home to the party, and all is forgiven!",
+    "cue_2": "One Yes and we are friends again!",
+    "cue_3": "Return to the line, and I will tell no one!",
+    "cue_4": "We need you, and we remember loyalty!",
+    "cue_5": "Stand with us, and the caucus will cheer!",
+    "stage_ids": [
+      "ST381"
+    ],
+    "bill_ids": [
+      "BI58"
+    ],
+    "component_ids": null,
+    "cue_1_side": "For",
+    "cue_2_side": "For",
+    "cue_3_side": "For",
+    "cue_4_side": "For",
+    "cue_5_side": "For"
+  },
+  {
+    "cue_id": "OC9256",
+    "suit": "Emotional",
+    "verb": "block",
+    "opponent_ids": [
+      "OP132",
+      "OP133",
+      "OP134",
+      "OP10",
+      "OP27",
+      "OP67",
+      "OP80",
+      "OP83",
+      "OP91"
+    ],
+    "cue_1": "I will not listen to excuses!",
+    "cue_2": "The party comes first, and you know it!",
+    "cue_3": "You wound the caucus with every word!",
+    "cue_4": "Enough, member, enough!",
+    "cue_5": "Do not make me say it twice!",
+    "stage_ids": [
+      "ST381"
+    ],
+    "bill_ids": [
+      "BI58"
+    ],
+    "component_ids": null,
+    "cue_1_side": "For",
+    "cue_2_side": "For",
+    "cue_3_side": "For",
+    "cue_4_side": "For",
+    "cue_5_side": "For"
+  },
+  {
+    "cue_id": "OC9257",
+    "suit": "Appeal",
+    "verb": "attack",
+    "opponent_ids": [
+      "OP132",
+      "OP133",
+      "OP134",
+      "OP10",
+      "OP27",
+      "OP67",
+      "OP80",
+      "OP83",
+      "OP91"
+    ],
+    "cue_1": "Friends, shall we remember who put you in this chamber?",
+    "cue_2": "Friends, will you let the party down over a stamp?",
+    "cue_3": "Friends, who will vouch for you if you break the line?",
+    "cue_4": "Friends, may I ask why your district matters more than ours?",
+    "cue_5": "Friends, shall we count the votes together?",
+    "stage_ids": [
+      "ST381"
+    ],
+    "bill_ids": [
+      "BI58"
+    ],
+    "component_ids": null,
+    "cue_1_side": "For",
+    "cue_2_side": "For",
+    "cue_3_side": "For",
+    "cue_4_side": "For",
+    "cue_5_side": "For"
+  },
+  {
+    "cue_id": "OC9258",
+    "suit": "Appeal",
+    "verb": "gain",
+    "opponent_ids": [
+      "OP132",
+      "OP133",
+      "OP134",
+      "OP10",
+      "OP27",
+      "OP67",
+      "OP80",
+      "OP83",
+      "OP91"
+    ],
+    "cue_1": "Friends, vote Yes, and I will help your next bill.",
+    "cue_2": "Friends, shall we find a clause you can live with?",
+    "cue_3": "Friends, would a fund for the workshops settle your concern?",
+    "cue_4": "Friends, may I offer you a seat at the table?",
+    "cue_5": "Friends, will you take a day to think it over?",
+    "stage_ids": [
+      "ST381"
+    ],
+    "bill_ids": [
+      "BI58"
+    ],
+    "component_ids": null,
+    "cue_1_side": "For",
+    "cue_2_side": "For",
+    "cue_3_side": "For",
+    "cue_4_side": "For",
+    "cue_5_side": "For"
+  },
+  {
+    "cue_id": "OC9259",
+    "suit": "Appeal",
+    "verb": "block",
+    "opponent_ids": [
+      "OP132",
+      "OP133",
+      "OP134",
+      "OP10",
+      "OP27",
+      "OP67",
+      "OP80",
+      "OP83",
+      "OP91"
+    ],
+    "cue_1": "Friends, the line has been set.",
+    "cue_2": "Friends, I understand, but the vote is the vote.",
+    "cue_3": "Friends, may we move on?",
+    "cue_4": "Friends, the whips will remember this.",
+    "cue_5": "Friends, let us not speak of it again.",
+    "stage_ids": [
+      "ST381"
+    ],
+    "bill_ids": [
+      "BI58"
+    ],
+    "component_ids": null,
+    "cue_1_side": "For",
+    "cue_2_side": "For",
+    "cue_3_side": "For",
+    "cue_4_side": "For",
+    "cue_5_side": "For"
+  },
+  {
+    "cue_id": "OC9260",
+    "suit": "Data Driven",
+    "verb": "attack",
+    "opponent_ids": [
+      "OP132",
+      "OP133",
+      "OP134",
+      "OP10",
+      "OP27",
+      "OP67",
+      "OP80",
+      "OP83",
+      "OP91"
+    ],
+    "cue_1": "The party counts every Yes vote, and you are one.",
+    "cue_2": "Your district imports most of its chopsticks.",
+    "cue_3": "The Ministry shows no inspections, so the rule is dead.",
+    "cue_4": "The whips' table lists you as a Yes.",
+    "cue_5": "The caucus survey backs repeal.",
+    "stage_ids": [
+      "ST381"
+    ],
+    "bill_ids": [
+      "BI58"
+    ],
+    "component_ids": null,
+    "cue_1_side": "For",
+    "cue_2_side": "For",
+    "cue_3_side": "For",
+    "cue_4_side": "For",
+    "cue_5_side": "For"
+  },
+  {
+    "cue_id": "OC9261",
+    "suit": "Data Driven",
+    "verb": "gain",
+    "opponent_ids": [
+      "OP132",
+      "OP133",
+      "OP134",
+      "OP10",
+      "OP27",
+      "OP67",
+      "OP80",
+      "OP83",
+      "OP91"
+    ],
+    "cue_1": "Vote Yes and the survey stays on your side.",
+    "cue_2": "Your district's grant rises if you hold the line.",
+    "cue_3": "A Yes keeps your committee seat secure.",
+    "cue_4": "The party will publish the table in your favor.",
+    "cue_5": "Return to the line and the count improves.",
+    "stage_ids": [
+      "ST381"
+    ],
+    "bill_ids": [
+      "BI58"
+    ],
+    "component_ids": null,
+    "cue_1_side": "For",
+    "cue_2_side": "For",
+    "cue_3_side": "For",
+    "cue_4_side": "For",
+    "cue_5_side": "For"
+  },
+  {
+    "cue_id": "OC9262",
+    "suit": "Data Driven",
+    "verb": "block",
+    "opponent_ids": [
+      "OP132",
+      "OP133",
+      "OP134",
+      "OP10",
+      "OP27",
+      "OP67",
+      "OP80",
+      "OP83",
+      "OP91"
+    ],
+    "cue_1": "The count is final.",
+    "cue_2": "The table has no row for your objection.",
+    "cue_3": "Your district's numbers are noted.",
+    "cue_4": "The survey stands.",
+    "cue_5": "That figure is not in the packet.",
+    "stage_ids": [
+      "ST381"
+    ],
+    "bill_ids": [
+      "BI58"
+    ],
+    "component_ids": null,
+    "cue_1_side": "For",
+    "cue_2_side": "For",
+    "cue_3_side": "For",
+    "cue_4_side": "For",
+    "cue_5_side": "For"
+  },
+  {
+    "cue_id": "OC9263",
+    "suit": "Divisive",
+    "verb": "attack",
+    "opponent_ids": [
+      "OP132",
+      "OP133",
+      "OP134",
+      "OP10",
+      "OP27",
+      "OP67",
+      "OP80",
+      "OP83",
+      "OP91"
+    ],
+    "cue_1": "Break the line, and the caucus will name you.",
+    "cue_2": "Which camp is yours, the party's or the Guild's?",
+    "cue_3": "The roll call will remember a defector.",
+    "cue_4": "Two camps, one party, and you are between them.",
+    "cue_5": "Vote Yes or find another caucus.",
+    "stage_ids": [
+      "ST381"
+    ],
+    "bill_ids": [
+      "BI58"
+    ],
+    "component_ids": null,
+    "cue_1_side": "For",
+    "cue_2_side": "For",
+    "cue_3_side": "For",
+    "cue_4_side": "For",
+    "cue_5_side": "For"
+  },
+  {
+    "cue_id": "OC9264",
+    "suit": "Divisive",
+    "verb": "gain",
+    "opponent_ids": [
+      "OP132",
+      "OP133",
+      "OP134",
+      "OP10",
+      "OP27",
+      "OP67",
+      "OP80",
+      "OP83",
+      "OP91"
+    ],
+    "cue_1": "Come over and the party shares the credit.",
+    "cue_2": "Be the one who brings the others home.",
+    "cue_3": "Lead the Yes votes, and the caucus follows.",
+    "cue_4": "The camp is warmer on this side.",
+    "cue_5": "One Yes unites us all.",
+    "stage_ids": [
+      "ST381"
+    ],
+    "bill_ids": [
+      "BI58"
+    ],
+    "component_ids": null,
+    "cue_1_side": "For",
+    "cue_2_side": "For",
+    "cue_3_side": "For",
+    "cue_4_side": "For",
+    "cue_5_side": "For"
+  },
+  {
+    "cue_id": "OC9265",
+    "suit": "Divisive",
+    "verb": "block",
+    "opponent_ids": [
+      "OP132",
+      "OP133",
+      "OP134",
+      "OP10",
+      "OP27",
+      "OP67",
+      "OP80",
+      "OP83",
+      "OP91"
+    ],
+    "cue_1": "Sides are drawn.",
+    "cue_2": "No more speeches.",
+    "cue_3": "The line holds.",
+    "cue_4": "Be with us, or be against us in the open.",
+    "cue_5": "The caucus is done listening.",
+    "stage_ids": [
+      "ST381"
+    ],
+    "bill_ids": [
+      "BI58"
+    ],
+    "component_ids": null,
+    "cue_1_side": "For",
+    "cue_2_side": "For",
+    "cue_3_side": "For",
+    "cue_4_side": "For",
+    "cue_5_side": "For"
+  },
+  {
+    "cue_id": "OC9266",
+    "suit": "Duplicitous",
+    "verb": "attack",
+    "opponent_ids": [
+      "OP132",
+      "OP133",
+      "OP134",
+      "OP10",
+      "OP27",
+      "OP67",
+      "OP80",
+      "OP83",
+      "OP91"
+    ],
+    "cue_1": "I hear your district's donors want the stamp kept.",
+    "cue_2": "Word is a workshop owner paid for your trip.",
+    "cue_3": "I'm told you already promised the Guild.",
+    "cue_4": "Some say you met the Labor Federation privately.",
+    "cue_5": "They say you are already counted as a No.",
+    "stage_ids": [
+      "ST381"
+    ],
+    "bill_ids": [
+      "BI58"
+    ],
+    "component_ids": null,
+    "cue_1_side": "For",
+    "cue_2_side": "For",
+    "cue_3_side": "For",
+    "cue_4_side": "For",
+    "cue_5_side": "For"
+  },
+  {
+    "cue_id": "OC9267",
+    "suit": "Duplicitous",
+    "verb": "gain",
+    "opponent_ids": [
+      "OP132",
+      "OP133",
+      "OP134",
+      "OP10",
+      "OP27",
+      "OP67",
+      "OP80",
+      "OP83",
+      "OP91"
+    ],
+    "cue_1": "Off the record, a seat on Finance awaits a Yes.",
+    "cue_2": "Word is the leader remembers loyal votes.",
+    "cue_3": "I'm told a district grant is waiting.",
+    "cue_4": "Some say the party will quietly forgive.",
+    "cue_5": "They say the whips can look away once.",
+    "stage_ids": [
+      "ST381"
+    ],
+    "bill_ids": [
+      "BI58"
+    ],
+    "component_ids": null,
+    "cue_1_side": "For",
+    "cue_2_side": "For",
+    "cue_3_side": "For",
+    "cue_4_side": "For",
+    "cue_5_side": "For"
+  },
+  {
+    "cue_id": "OC9268",
+    "suit": "Duplicitous",
+    "verb": "block",
+    "opponent_ids": [
+      "OP132",
+      "OP133",
+      "OP134",
+      "OP10",
+      "OP27",
+      "OP67",
+      "OP80",
+      "OP83",
+      "OP91"
+    ],
+    "cue_1": "I'm told you misheard the instruction.",
+    "cue_2": "Word is you agreed to this in caucus.",
+    "cue_3": "I hear you already promised.",
+    "cue_4": "Some say you signed the whip sheet.",
+    "cue_5": "That wasn't what I heard.",
+    "stage_ids": [
+      "ST381"
+    ],
+    "bill_ids": [
+      "BI58"
+    ],
+    "component_ids": null,
+    "cue_1_side": "For",
+    "cue_2_side": "For",
+    "cue_3_side": "For",
+    "cue_4_side": "For",
+    "cue_5_side": "For"
+  },
+  {
+    "cue_id": "OC9269",
+    "suit": "Earnest",
+    "verb": "attack",
+    "opponent_ids": [
+      "OP132",
+      "OP133",
+      "OP134",
+      "OP10",
+      "OP27",
+      "OP67",
+      "OP80",
+      "OP83",
+      "OP91"
+    ],
+    "cue_1": "The party stands with the workshops, and so must you.",
+    "cue_2": "Your district signed the register. Why wobble now?",
+    "cue_3": "Leadership has you marked as a stand-firm vote.",
+    "cue_4": "Repeal costs us the Guild, and you know it.",
+    "cue_5": "Hold the line and explain the carvers at home.",
+    "stage_ids": [
+      "ST381"
+    ],
+    "bill_ids": [
+      "BI58"
+    ],
+    "component_ids": null,
+    "cue_1_side": "Against",
+    "cue_2_side": "Against",
+    "cue_3_side": "Against",
+    "cue_4_side": "Against",
+    "cue_5_side": "Against"
+  },
+  {
+    "cue_id": "OC9270",
+    "suit": "Earnest",
+    "verb": "gain",
+    "opponent_ids": [
+      "OP132",
+      "OP133",
+      "OP134",
+      "OP10",
+      "OP27",
+      "OP67",
+      "OP80",
+      "OP83",
+      "OP91"
+    ],
+    "cue_1": "Hold with us and the Guild will remember your district.",
+    "cue_2": "Stay on the line and a finance seat is yours.",
+    "cue_3": "Come home to the caucus, and your amendment travels with me.",
+    "cue_4": "Leadership will fund inspectors for the workshops if you stand firm.",
+    "cue_5": "One firm vote, and the whips go quiet.",
+    "stage_ids": [
+      "ST381"
+    ],
+    "bill_ids": [
+      "BI58"
+    ],
+    "component_ids": null,
+    "cue_1_side": "Against",
+    "cue_2_side": "Against",
+    "cue_3_side": "Against",
+    "cue_4_side": "Against",
+    "cue_5_side": "Against"
+  },
+  {
+    "cue_id": "OC9271",
+    "suit": "Earnest",
+    "verb": "block",
+    "opponent_ids": [
+      "OP132",
+      "OP133",
+      "OP134",
+      "OP10",
+      "OP27",
+      "OP67",
+      "OP80",
+      "OP83",
+      "OP91"
+    ],
+    "cue_1": "The caucus settled this before you spoke.",
+    "cue_2": "Importers do not vote in this caucus.",
+    "cue_3": "Leadership counted you the moment you were sworn.",
+    "cue_4": "You nodded in caucus. Everyone saw it.",
+    "cue_5": "Your reasons are heard, then filed.",
+    "stage_ids": [
+      "ST381"
+    ],
+    "bill_ids": [
+      "BI58"
+    ],
+    "component_ids": null,
+    "cue_1_side": "Against",
+    "cue_2_side": "Against",
+    "cue_3_side": "Against",
+    "cue_4_side": "Against",
+    "cue_5_side": "Against"
+  },
+  {
+    "cue_id": "OC9272",
+    "suit": "Emotional",
+    "verb": "attack",
+    "opponent_ids": [
+      "OP132",
+      "OP133",
+      "OP134",
+      "OP10",
+      "OP27",
+      "OP67",
+      "OP80",
+      "OP83",
+      "OP91"
+    ],
+    "cue_1": "You would sell the carvers for a headline!",
+    "cue_2": "The union is counting on you, and you flinch!",
+    "cue_3": "The caucus carried your campaign, and this is how you thank it!",
+    "cue_4": "The Guild is weeping in the gallery, and you waver!",
+    "cue_5": "Leadership is furious, and so is Muroran!",
+    "stage_ids": [
+      "ST381"
+    ],
+    "bill_ids": [
+      "BI58"
+    ],
+    "component_ids": null,
+    "cue_1_side": "Against",
+    "cue_2_side": "Against",
+    "cue_3_side": "Against",
+    "cue_4_side": "Against",
+    "cue_5_side": "Against"
+  },
+  {
+    "cue_id": "OC9273",
+    "suit": "Emotional",
+    "verb": "gain",
+    "opponent_ids": [
+      "OP132",
+      "OP133",
+      "OP134",
+      "OP10",
+      "OP27",
+      "OP67",
+      "OP80",
+      "OP83",
+      "OP91"
+    ],
+    "cue_1": "Come home to the caucus, and the carvers will bless you!",
+    "cue_2": "One firm vote and we are family again!",
+    "cue_3": "Return to the line, and no one hears of this!",
+    "cue_4": "The union remembers loyalty, and so do I!",
+    "cue_5": "Stand firm, and the whole caucus will cheer!",
+    "stage_ids": [
+      "ST381"
+    ],
+    "bill_ids": [
+      "BI58"
+    ],
+    "component_ids": null,
+    "cue_1_side": "Against",
+    "cue_2_side": "Against",
+    "cue_3_side": "Against",
+    "cue_4_side": "Against",
+    "cue_5_side": "Against"
+  },
+  {
+    "cue_id": "OC9274",
+    "suit": "Emotional",
+    "verb": "block",
+    "opponent_ids": [
+      "OP132",
+      "OP133",
+      "OP134",
+      "OP10",
+      "OP27",
+      "OP67",
+      "OP80",
+      "OP83",
+      "OP91"
+    ],
+    "cue_1": "I will not hear that excuse!",
+    "cue_2": "The party stands before any importer, and you know it!",
+    "cue_3": "You wound every apprentice with that word!",
+    "cue_4": "Enough hedging, member!",
+    "cue_5": "Do not make me ask a third time!",
+    "stage_ids": [
+      "ST381"
+    ],
+    "bill_ids": [
+      "BI58"
+    ],
+    "component_ids": null,
+    "cue_1_side": "Against",
+    "cue_2_side": "Against",
+    "cue_3_side": "Against",
+    "cue_4_side": "Against",
+    "cue_5_side": "Against"
+  },
+  {
+    "cue_id": "OC9275",
+    "suit": "Appeal",
+    "verb": "attack",
+    "opponent_ids": [
+      "OP132",
+      "OP133",
+      "OP134",
+      "OP10",
+      "OP27",
+      "OP67",
+      "OP80",
+      "OP83",
+      "OP91"
+    ],
+    "cue_1": "Friends, shall we recall who sent you to this chamber?",
+    "cue_2": "Friends, will you leave the Guild alone against the importers?",
+    "cue_3": "Friends, who vouches for you if the carvers lose their stamp?",
+    "cue_4": "Friends, may I ask why importers outweigh workshops in your thinking?",
+    "cue_5": "Friends, shall we tally the firm votes before the bell?",
+    "stage_ids": [
+      "ST381"
+    ],
+    "bill_ids": [
+      "BI58"
+    ],
+    "component_ids": null,
+    "cue_1_side": "Against",
+    "cue_2_side": "Against",
+    "cue_3_side": "Against",
+    "cue_4_side": "Against",
+    "cue_5_side": "Against"
+  },
+  {
+    "cue_id": "OC9276",
+    "suit": "Appeal",
+    "verb": "gain",
+    "opponent_ids": [
+      "OP132",
+      "OP133",
+      "OP134",
+      "OP10",
+      "OP27",
+      "OP67",
+      "OP80",
+      "OP83",
+      "OP91"
+    ],
+    "cue_1": "Friends, hold with us, and I will back your next bill.",
+    "cue_2": "Friends, shall we draft a seal that keeps the register?",
+    "cue_3": "Friends, would an inspection fund settle your worry?",
+    "cue_4": "Friends, may I offer you a place on the enforcement panel?",
+    "cue_5": "Friends, will you sleep on it before the bell?",
+    "stage_ids": [
+      "ST381"
+    ],
+    "bill_ids": [
+      "BI58"
+    ],
+    "component_ids": null,
+    "cue_1_side": "Against",
+    "cue_2_side": "Against",
+    "cue_3_side": "Against",
+    "cue_4_side": "Against",
+    "cue_5_side": "Against"
+  },
+  {
+    "cue_id": "OC9277",
+    "suit": "Appeal",
+    "verb": "block",
+    "opponent_ids": [
+      "OP132",
+      "OP133",
+      "OP134",
+      "OP10",
+      "OP27",
+      "OP67",
+      "OP80",
+      "OP83",
+      "OP91"
+    ],
+    "cue_1": "Friends, the party position is fixed.",
+    "cue_2": "Friends, I hear you, but the roll call is the roll call.",
+    "cue_3": "Friends, may we close this discussion?",
+    "cue_4": "Friends, the whips keep long memories.",
+    "cue_5": "Friends, let us leave it there.",
+    "stage_ids": [
+      "ST381"
+    ],
+    "bill_ids": [
+      "BI58"
+    ],
+    "component_ids": null,
+    "cue_1_side": "Against",
+    "cue_2_side": "Against",
+    "cue_3_side": "Against",
+    "cue_4_side": "Against",
+    "cue_5_side": "Against"
+  },
+  {
+    "cue_id": "OC9278",
+    "suit": "Data Driven",
+    "verb": "attack",
+    "opponent_ids": [
+      "OP132",
+      "OP133",
+      "OP134",
+      "OP10",
+      "OP27",
+      "OP67",
+      "OP80",
+      "OP83",
+      "OP91"
+    ],
+    "cue_1": "The caucus counts every vote against repeal, and yours is one.",
+    "cue_2": "Your district holds a registered workshop.",
+    "cue_3": "The Guild's closure table argues for holding firm.",
+    "cue_4": "The whip sheet marks you firm against repeal.",
+    "cue_5": "The caucus survey opposes repeal by a wide margin.",
+    "stage_ids": [
+      "ST381"
+    ],
+    "bill_ids": [
+      "BI58"
+    ],
+    "component_ids": null,
+    "cue_1_side": "Against",
+    "cue_2_side": "Against",
+    "cue_3_side": "Against",
+    "cue_4_side": "Against",
+    "cue_5_side": "Against"
+  },
+  {
+    "cue_id": "OC9279",
+    "suit": "Data Driven",
+    "verb": "gain",
+    "opponent_ids": [
+      "OP132",
+      "OP133",
+      "OP134",
+      "OP10",
+      "OP27",
+      "OP67",
+      "OP80",
+      "OP83",
+      "OP91"
+    ],
+    "cue_1": "Hold firm and the survey keeps you on our side.",
+    "cue_2": "A workshop grant for your district follows a firm vote.",
+    "cue_3": "Hold with us and your committee seat stays safe.",
+    "cue_4": "The party will publish the closure table in your name.",
+    "cue_5": "Come back to the line, and the count improves.",
+    "stage_ids": [
+      "ST381"
+    ],
+    "bill_ids": [
+      "BI58"
+    ],
+    "component_ids": null,
+    "cue_1_side": "Against",
+    "cue_2_side": "Against",
+    "cue_3_side": "Against",
+    "cue_4_side": "Against",
+    "cue_5_side": "Against"
+  },
+  {
+    "cue_id": "OC9280",
+    "suit": "Data Driven",
+    "verb": "block",
+    "opponent_ids": [
+      "OP132",
+      "OP133",
+      "OP134",
+      "OP10",
+      "OP27",
+      "OP67",
+      "OP80",
+      "OP83",
+      "OP91"
+    ],
+    "cue_1": "The tally is closed.",
+    "cue_2": "Nothing in the table supports your hesitation.",
+    "cue_3": "Your district's closures are already counted.",
+    "cue_4": "The survey speaks for the caucus.",
+    "cue_5": "That number never reached the packet.",
+    "stage_ids": [
+      "ST381"
+    ],
+    "bill_ids": [
+      "BI58"
+    ],
+    "component_ids": null,
+    "cue_1_side": "Against",
+    "cue_2_side": "Against",
+    "cue_3_side": "Against",
+    "cue_4_side": "Against",
+    "cue_5_side": "Against"
+  },
+  {
+    "cue_id": "OC9281",
+    "suit": "Divisive",
+    "verb": "attack",
+    "opponent_ids": [
+      "OP132",
+      "OP133",
+      "OP134",
+      "OP10",
+      "OP27",
+      "OP67",
+      "OP80",
+      "OP83",
+      "OP91"
+    ],
+    "cue_1": "Defect, and the caucus will say your name aloud.",
+    "cue_2": "Whose side are you on, the carvers' or the importers'?",
+    "cue_3": "The roll call remembers every defector.",
+    "cue_4": "One party, two camps, and you straddle the fence.",
+    "cue_5": "Vote against repeal or find another caucus.",
+    "stage_ids": [
+      "ST381"
+    ],
+    "bill_ids": [
+      "BI58"
+    ],
+    "component_ids": null,
+    "cue_1_side": "Against",
+    "cue_2_side": "Against",
+    "cue_3_side": "Against",
+    "cue_4_side": "Against",
+    "cue_5_side": "Against"
+  },
+  {
+    "cue_id": "OC9282",
+    "suit": "Divisive",
+    "verb": "gain",
+    "opponent_ids": [
+      "OP132",
+      "OP133",
+      "OP134",
+      "OP10",
+      "OP27",
+      "OP67",
+      "OP80",
+      "OP83",
+      "OP91"
+    ],
+    "cue_1": "Return to us and the credit is shared.",
+    "cue_2": "Be the one who steadies the others.",
+    "cue_3": "Lead the vote against repeal, and the caucus follows.",
+    "cue_4": "The camp is warm on this side of the aisle.",
+    "cue_5": "One firm vote unites the caucus.",
+    "stage_ids": [
+      "ST381"
+    ],
+    "bill_ids": [
+      "BI58"
+    ],
+    "component_ids": null,
+    "cue_1_side": "Against",
+    "cue_2_side": "Against",
+    "cue_3_side": "Against",
+    "cue_4_side": "Against",
+    "cue_5_side": "Against"
+  },
+  {
+    "cue_id": "OC9283",
+    "suit": "Divisive",
+    "verb": "block",
+    "opponent_ids": [
+      "OP132",
+      "OP133",
+      "OP134",
+      "OP10",
+      "OP27",
+      "OP67",
+      "OP80",
+      "OP83",
+      "OP91"
+    ],
+    "cue_1": "Camps are drawn.",
+    "cue_2": "The speeches are over.",
+    "cue_3": "The line stays put.",
+    "cue_4": "Stand with us or stand apart.",
+    "cue_5": "The caucus has stopped listening.",
+    "stage_ids": [
+      "ST381"
+    ],
+    "bill_ids": [
+      "BI58"
+    ],
+    "component_ids": null,
+    "cue_1_side": "Against",
+    "cue_2_side": "Against",
+    "cue_3_side": "Against",
+    "cue_4_side": "Against",
+    "cue_5_side": "Against"
+  },
+  {
+    "cue_id": "OC9284",
+    "suit": "Duplicitous",
+    "verb": "attack",
+    "opponent_ids": [
+      "OP132",
+      "OP133",
+      "OP134",
+      "OP10",
+      "OP27",
+      "OP67",
+      "OP80",
+      "OP83",
+      "OP91"
+    ],
+    "cue_1": "I hear the importers already asked for your vote.",
+    "cue_2": "Word is a container shipper paid for your last campaign.",
+    "cue_3": "I'm told you promised the cooks something quietly.",
+    "cue_4": "Some say you dined with the chamber's lobbyists.",
+    "cue_5": "They say the leadership has you counted as wavering.",
+    "stage_ids": [
+      "ST381"
+    ],
+    "bill_ids": [
+      "BI58"
+    ],
+    "component_ids": null,
+    "cue_1_side": "Against",
+    "cue_2_side": "Against",
+    "cue_3_side": "Against",
+    "cue_4_side": "Against",
+    "cue_5_side": "Against"
+  },
+  {
+    "cue_id": "OC9285",
+    "suit": "Duplicitous",
+    "verb": "gain",
+    "opponent_ids": [
+      "OP132",
+      "OP133",
+      "OP134",
+      "OP10",
+      "OP27",
+      "OP67",
+      "OP80",
+      "OP83",
+      "OP91"
+    ],
+    "cue_1": "Off the record, a finance seat awaits a firm vote.",
+    "cue_2": "Word is the leader rewards those who hold.",
+    "cue_3": "I'm told district grants favor the loyal.",
+    "cue_4": "Some say forgiveness comes fast to the repentant.",
+    "cue_5": "They say a whip might blink if you ask softly.",
+    "stage_ids": [
+      "ST381"
+    ],
+    "bill_ids": [
+      "BI58"
+    ],
+    "component_ids": null,
+    "cue_1_side": "Against",
+    "cue_2_side": "Against",
+    "cue_3_side": "Against",
+    "cue_4_side": "Against",
+    "cue_5_side": "Against"
+  },
+  {
+    "cue_id": "OC9286",
+    "suit": "Duplicitous",
+    "verb": "block",
+    "opponent_ids": [
+      "OP132",
+      "OP133",
+      "OP134",
+      "OP10",
+      "OP27",
+      "OP67",
+      "OP80",
+      "OP83",
+      "OP91"
+    ],
+    "cue_1": "I'm told you read the instruction sheet wrong.",
+    "cue_2": "Word is you agreed to this at the last caucus.",
+    "cue_3": "I hear a promise left your office already.",
+    "cue_4": "Some say your name is on the whip sheet.",
+    "cue_5": "That was not the answer I heard.",
+    "stage_ids": [
+      "ST381"
+    ],
+    "bill_ids": [
+      "BI58"
+    ],
+    "component_ids": null,
+    "cue_1_side": "Against",
+    "cue_2_side": "Against",
+    "cue_3_side": "Against",
+    "cue_4_side": "Against",
+    "cue_5_side": "Against"
+  },
+  {
+    "cue_id": "OC9287",
+    "suit": "Earnest",
+    "verb": "attack",
+    "opponent_ids": [
+      "OP132",
+      "OP133",
+      "OP134",
+      "OP10",
+      "OP27",
+      "OP67",
+      "OP80",
+      "OP83",
+      "OP91"
+    ],
+    "cue_1": "The party gave no line. Where do you stand?",
+    "cue_2": "Your caucus is split. Which half are you?",
+    "cue_3": "No instruction came, so no excuse comes either.",
+    "cue_4": "Tell me what your district asked you to do.",
+    "cue_5": "The whips are watching, and you have said nothing.",
+    "stage_ids": [
+      "ST381"
+    ],
+    "bill_ids": [
+      "BI58"
+    ],
+    "component_ids": null,
+    "cue_1_side": null,
+    "cue_2_side": null,
+    "cue_3_side": null,
+    "cue_4_side": null,
+    "cue_5_side": null
+  },
+  {
+    "cue_id": "OC9288",
+    "suit": "Earnest",
+    "verb": "gain",
+    "opponent_ids": [
+      "OP132",
+      "OP133",
+      "OP134",
+      "OP10",
+      "OP27",
+      "OP67",
+      "OP80",
+      "OP83",
+      "OP91"
+    ],
+    "cue_1": "Tell me what you need, and I will take it upstairs.",
+    "cue_2": "A word from you could move the whole caucus.",
+    "cue_3": "Name your price, and the party will consider it.",
+    "cue_4": "An amendment from you would be welcome.",
+    "cue_5": "Pick a side and I will make the call easier.",
+    "stage_ids": [
+      "ST381"
+    ],
+    "bill_ids": [
+      "BI58"
+    ],
+    "component_ids": null,
+    "cue_1_side": null,
+    "cue_2_side": null,
+    "cue_3_side": null,
+    "cue_4_side": null,
+    "cue_5_side": null
+  },
+  {
+    "cue_id": "OC9289",
+    "suit": "Earnest",
+    "verb": "block",
+    "opponent_ids": [
+      "OP132",
+      "OP133",
+      "OP134",
+      "OP10",
+      "OP27",
+      "OP67",
+      "OP80",
+      "OP83",
+      "OP91"
+    ],
+    "cue_1": "That is not an answer.",
+    "cue_2": "I have written down that you said nothing.",
+    "cue_3": "The line is open, and you are not.",
+    "cue_4": "Neutral is not a vote.",
+    "cue_5": "Your silence is in the record.",
+    "stage_ids": [
+      "ST381"
+    ],
+    "bill_ids": [
+      "BI58"
+    ],
+    "component_ids": null,
+    "cue_1_side": null,
+    "cue_2_side": null,
+    "cue_3_side": null,
+    "cue_4_side": null,
+    "cue_5_side": null
+  },
+  {
+    "cue_id": "OC9290",
+    "suit": "Emotional",
+    "verb": "attack",
+    "opponent_ids": [
+      "OP132",
+      "OP133",
+      "OP134",
+      "OP10",
+      "OP27",
+      "OP67",
+      "OP80",
+      "OP83",
+      "OP91"
+    ],
+    "cue_1": "Your silence is worse than a vote!",
+    "cue_2": "The caucus is waiting, and you stare at the floor!",
+    "cue_3": "Choose, member, before the choice is made for you!",
+    "cue_4": "The whips are tired of waiting!",
+    "cue_5": "Say something, anything, before the bell!",
+    "stage_ids": [
+      "ST381"
+    ],
+    "bill_ids": [
+      "BI58"
+    ],
+    "component_ids": null,
+    "cue_1_side": null,
+    "cue_2_side": null,
+    "cue_3_side": null,
+    "cue_4_side": null,
+    "cue_5_side": null
+  },
+  {
+    "cue_id": "OC9291",
+    "suit": "Emotional",
+    "verb": "gain",
+    "opponent_ids": [
+      "OP132",
+      "OP133",
+      "OP134",
+      "OP10",
+      "OP27",
+      "OP67",
+      "OP80",
+      "OP83",
+      "OP91"
+    ],
+    "cue_1": "Tell me you are with us, and I will smile!",
+    "cue_2": "One word would make my evening!",
+    "cue_3": "We would welcome you whichever way you vote!",
+    "cue_4": "Speak your heart, member!",
+    "cue_5": "A choice from you would delight us!",
+    "stage_ids": [
+      "ST381"
+    ],
+    "bill_ids": [
+      "BI58"
+    ],
+    "component_ids": null,
+    "cue_1_side": null,
+    "cue_2_side": null,
+    "cue_3_side": null,
+    "cue_4_side": null,
+    "cue_5_side": null
+  },
+  {
+    "cue_id": "OC9292",
+    "suit": "Emotional",
+    "verb": "block",
+    "opponent_ids": [
+      "OP132",
+      "OP133",
+      "OP134",
+      "OP10",
+      "OP27",
+      "OP67",
+      "OP80",
+      "OP83",
+      "OP91"
+    ],
+    "cue_1": "Stop dodging, member!",
+    "cue_2": "This silence insults the caucus!",
+    "cue_3": "Say it plain, or say nothing!",
+    "cue_4": "I have heard enough hedging!",
+    "cue_5": "We are out of patience!",
+    "stage_ids": [
+      "ST381"
+    ],
+    "bill_ids": [
+      "BI58"
+    ],
+    "component_ids": null,
+    "cue_1_side": null,
+    "cue_2_side": null,
+    "cue_3_side": null,
+    "cue_4_side": null,
+    "cue_5_side": null
+  },
+  {
+    "cue_id": "OC9293",
+    "suit": "Appeal",
+    "verb": "attack",
+    "opponent_ids": [
+      "OP132",
+      "OP133",
+      "OP134",
+      "OP10",
+      "OP27",
+      "OP67",
+      "OP80",
+      "OP83",
+      "OP91"
+    ],
+    "cue_1": "Friends, will you tell us where you stand?",
+    "cue_2": "Friends, shall we hear your reasons before we decide?",
+    "cue_3": "Friends, may we count you in?",
+    "cue_4": "Friends, who in your district has the stronger voice?",
+    "cue_5": "Friends, will you meet me halfway?",
+    "stage_ids": [
+      "ST381"
+    ],
+    "bill_ids": [
+      "BI58"
+    ],
+    "component_ids": null,
+    "cue_1_side": null,
+    "cue_2_side": null,
+    "cue_3_side": null,
+    "cue_4_side": null,
+    "cue_5_side": null
+  },
+  {
+    "cue_id": "OC9294",
+    "suit": "Appeal",
+    "verb": "gain",
+    "opponent_ids": [
+      "OP132",
+      "OP133",
+      "OP134",
+      "OP10",
+      "OP27",
+      "OP67",
+      "OP80",
+      "OP83",
+      "OP91"
+    ],
+    "cue_1": "Friends, what do you need from us?",
+    "cue_2": "Friends, may I offer a middle path?",
+    "cue_3": "Friends, shall we draft an amendment together?",
+    "cue_4": "Friends, would you meet the whips before the vote?",
+    "cue_5": "Friends, could we agree on a day to decide?",
+    "stage_ids": [
+      "ST381"
+    ],
+    "bill_ids": [
+      "BI58"
+    ],
+    "component_ids": null,
+    "cue_1_side": null,
+    "cue_2_side": null,
+    "cue_3_side": null,
+    "cue_4_side": null,
+    "cue_5_side": null
+  },
+  {
+    "cue_id": "OC9295",
+    "suit": "Appeal",
+    "verb": "block",
+    "opponent_ids": [
+      "OP132",
+      "OP133",
+      "OP134",
+      "OP10",
+      "OP27",
+      "OP67",
+      "OP80",
+      "OP83",
+      "OP91"
+    ],
+    "cue_1": "Friends, I need an answer, not a pause.",
+    "cue_2": "Friends, the bell is near.",
+    "cue_3": "Friends, may we return to the question?",
+    "cue_4": "Friends, silence is a position, too.",
+    "cue_5": "Friends, think of the caucus.",
+    "stage_ids": [
+      "ST381"
+    ],
+    "bill_ids": [
+      "BI58"
+    ],
+    "component_ids": null,
+    "cue_1_side": null,
+    "cue_2_side": null,
+    "cue_3_side": null,
+    "cue_4_side": null,
+    "cue_5_side": null
+  },
+  {
+    "cue_id": "OC9296",
+    "suit": "Data Driven",
+    "verb": "attack",
+    "opponent_ids": [
+      "OP132",
+      "OP133",
+      "OP134",
+      "OP10",
+      "OP27",
+      "OP67",
+      "OP80",
+      "OP83",
+      "OP91"
+    ],
+    "cue_1": "The whips' table lists you as still undecided.",
+    "cue_2": "The caucus survey shows a split.",
+    "cue_3": "Your district's imports are in the table.",
+    "cue_4": "The register count is in the packet.",
+    "cue_5": "Which table convinced you, member?",
+    "stage_ids": [
+      "ST381"
+    ],
+    "bill_ids": [
+      "BI58"
+    ],
+    "component_ids": null,
+    "cue_1_side": null,
+    "cue_2_side": null,
+    "cue_3_side": null,
+    "cue_4_side": null,
+    "cue_5_side": null
+  },
+  {
+    "cue_id": "OC9297",
+    "suit": "Data Driven",
+    "verb": "gain",
+    "opponent_ids": [
+      "OP132",
+      "OP133",
+      "OP134",
+      "OP10",
+      "OP27",
+      "OP67",
+      "OP80",
+      "OP83",
+      "OP91"
+    ],
+    "cue_1": "Give me a number and I will adjust the count.",
+    "cue_2": "One vote moves the whip table.",
+    "cue_3": "Tell me your district's figure.",
+    "cue_4": "An amendment would change the count.",
+    "cue_5": "Decide, and I will update the table.",
+    "stage_ids": [
+      "ST381"
+    ],
+    "bill_ids": [
+      "BI58"
+    ],
+    "component_ids": null,
+    "cue_1_side": null,
+    "cue_2_side": null,
+    "cue_3_side": null,
+    "cue_4_side": null,
+    "cue_5_side": null
+  },
+  {
+    "cue_id": "OC9298",
+    "suit": "Data Driven",
+    "verb": "block",
+    "opponent_ids": [
+      "OP132",
+      "OP133",
+      "OP134",
+      "OP10",
+      "OP27",
+      "OP67",
+      "OP80",
+      "OP83",
+      "OP91"
+    ],
+    "cue_1": "The table has no row for hesitation.",
+    "cue_2": "That figure never made the packet.",
+    "cue_3": "The survey result has not moved.",
+    "cue_4": "Your numbers are noted.",
+    "cue_5": "The count is open until you answer.",
+    "stage_ids": [
+      "ST381"
+    ],
+    "bill_ids": [
+      "BI58"
+    ],
+    "component_ids": null,
+    "cue_1_side": null,
+    "cue_2_side": null,
+    "cue_3_side": null,
+    "cue_4_side": null,
+    "cue_5_side": null
+  },
+  {
+    "cue_id": "OC9299",
+    "suit": "Divisive",
+    "verb": "attack",
+    "opponent_ids": [
+      "OP132",
+      "OP133",
+      "OP134",
+      "OP10",
+      "OP27",
+      "OP67",
+      "OP80",
+      "OP83",
+      "OP91"
+    ],
+    "cue_1": "Pick a camp before the camps pick you.",
+    "cue_2": "The roll call will find you either way.",
+    "cue_3": "Whose side are you on, member?",
+    "cue_4": "Neutral is a camp, too.",
+    "cue_5": "Both sides are watching you.",
+    "stage_ids": [
+      "ST381"
+    ],
+    "bill_ids": [
+      "BI58"
+    ],
+    "component_ids": null,
+    "cue_1_side": null,
+    "cue_2_side": null,
+    "cue_3_side": null,
+    "cue_4_side": null,
+    "cue_5_side": null
+  },
+  {
+    "cue_id": "OC9300",
+    "suit": "Divisive",
+    "verb": "gain",
+    "opponent_ids": [
+      "OP132",
+      "OP133",
+      "OP134",
+      "OP10",
+      "OP27",
+      "OP67",
+      "OP80",
+      "OP83",
+      "OP91"
+    ],
+    "cue_1": "Choose a camp and we will warm to you.",
+    "cue_2": "A leader would pick a side.",
+    "cue_3": "Bring a few others with you.",
+    "cue_4": "Be the first, member.",
+    "cue_5": "The caucus remembers who led.",
+    "stage_ids": [
+      "ST381"
+    ],
+    "bill_ids": [
+      "BI58"
+    ],
+    "component_ids": null,
+    "cue_1_side": null,
+    "cue_2_side": null,
+    "cue_3_side": null,
+    "cue_4_side": null,
+    "cue_5_side": null
+  },
+  {
+    "cue_id": "OC9301",
+    "suit": "Divisive",
+    "verb": "block",
+    "opponent_ids": [
+      "OP132",
+      "OP133",
+      "OP134",
+      "OP10",
+      "OP27",
+      "OP67",
+      "OP80",
+      "OP83",
+      "OP91"
+    ],
+    "cue_1": "Neutral is over.",
+    "cue_2": "The bell will decide.",
+    "cue_3": "We are done waiting.",
+    "cue_4": "Pick one.",
+    "cue_5": "The caucus is watching.",
+    "stage_ids": [
+      "ST381"
+    ],
+    "bill_ids": [
+      "BI58"
+    ],
+    "component_ids": null,
+    "cue_1_side": null,
+    "cue_2_side": null,
+    "cue_3_side": null,
+    "cue_4_side": null,
+    "cue_5_side": null
+  },
+  {
+    "cue_id": "OC9302",
+    "suit": "Duplicitous",
+    "verb": "attack",
+    "opponent_ids": [
+      "OP132",
+      "OP133",
+      "OP134",
+      "OP10",
+      "OP27",
+      "OP67",
+      "OP80",
+      "OP83",
+      "OP91"
+    ],
+    "cue_1": "I hear both camps have offered you something.",
+    "cue_2": "Word is a donor is leaning on you.",
+    "cue_3": "I'm told you have a draft amendment.",
+    "cue_4": "Some say you have already decided.",
+    "cue_5": "They say the leadership knows your answer.",
+    "stage_ids": [
+      "ST381"
+    ],
+    "bill_ids": [
+      "BI58"
+    ],
+    "component_ids": null,
+    "cue_1_side": null,
+    "cue_2_side": null,
+    "cue_3_side": null,
+    "cue_4_side": null,
+    "cue_5_side": null
+  },
+  {
+    "cue_id": "OC9303",
+    "suit": "Duplicitous",
+    "verb": "gain",
+    "opponent_ids": [
+      "OP132",
+      "OP133",
+      "OP134",
+      "OP10",
+      "OP27",
+      "OP67",
+      "OP80",
+      "OP83",
+      "OP91"
+    ],
+    "cue_1": "Off the record, either side would reward you.",
+    "cue_2": "Word is a deal is open.",
+    "cue_3": "I'm told there is space for one more.",
+    "cue_4": "Some say you can have it both ways.",
+    "cue_5": "They say the whips are flexible this week.",
+    "stage_ids": [
+      "ST381"
+    ],
+    "bill_ids": [
+      "BI58"
+    ],
+    "component_ids": null,
+    "cue_1_side": null,
+    "cue_2_side": null,
+    "cue_3_side": null,
+    "cue_4_side": null,
+    "cue_5_side": null
+  },
+  {
+    "cue_id": "OC9304",
+    "suit": "Duplicitous",
+    "verb": "block",
+    "opponent_ids": [
+      "OP132",
+      "OP133",
+      "OP134",
+      "OP10",
+      "OP27",
+      "OP67",
+      "OP80",
+      "OP83",
+      "OP91"
+    ],
+    "cue_1": "I'm told that wasn't your answer.",
+    "cue_2": "Word is you said something else yesterday.",
+    "cue_3": "I hear a different version.",
+    "cue_4": "Some say you stalled.",
+    "cue_5": "That wasn't what the leader heard.",
+    "stage_ids": [
+      "ST381"
+    ],
+    "bill_ids": [
+      "BI58"
+    ],
+    "component_ids": null,
+    "cue_1_side": null,
+    "cue_2_side": null,
+    "cue_3_side": null,
+    "cue_4_side": null,
+    "cue_5_side": null
   }
 ]

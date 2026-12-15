@@ -538,5 +538,10 @@
     "bill_id": "BI57",
     "outcome_direction": "Flipped to Pass",
     "cue_text": "Enough members decided that height caps were the reason rents kept climbing."
+  },
+  {
+    "bill_id": "BI58",
+    "outcome_direction": "Flipped to Fail",
+    "cue_text": "Enough members sided with the craftspeople before the register could be erased."
   }
 ]
