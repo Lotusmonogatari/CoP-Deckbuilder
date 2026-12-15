@@ -62,6 +62,9 @@ static func office(scene: Dictionary) -> String:
 ## The most follow-ups one first scene may have in total, down every branch (Cameron, 2026-11-21).
 const MAX_FOLLOW_UPS := 5
 
+## The Follow If word for "the vote this scene started has passed" (2026-12-15).
+const LAW_PASSED := "law_passed"
+
 
 ## The most follow-ups one first scene may have: its own Max Follow-Ups cell when Cameron has approved a longer chain (P15,
 ## 2026-11-23), else MAX_FOLLOW_UPS.
@@ -122,7 +125,12 @@ static func due_day(scene: Dictionary, log: Dictionary, outcomes: Dictionary = {
 	var wanted := follow_if(scene)
 	# A challenge scene's follow-ups are judged by `outcomes` ({scene_id: "challenge_met" | "challenge_failed"}), not by a letter (P20).
 	var judged := wanted.has(CampaignMoments.CHALLENGE_MET.to_upper()) or wanted.has(CampaignMoments.CHALLENGE_FAILED.to_upper())
-	if judged:
+	# "law_passed" (2026-12-15): the earlier scene's vote has passed. Any scene that started a vote comes only once it has; the
+	# word is true for as long as the law stands, so the follow-up comes once (a scene fires once) and never after a failure.
+	if wanted.has(LAW_PASSED.to_upper()):
+		if str(outcomes.get(str(scene.get("follows")), "")).to_lower() != LAW_PASSED:
+			return -1
+	elif judged:
 		if not wanted.has(str(outcomes.get(str(scene.get("follows")), "")).to_upper()):
 			return -1
 	elif not wanted.is_empty() and not wanted.has(str((parent as Dictionary).get("choice", "")).to_upper()):
@@ -193,6 +201,17 @@ static func is_whip(scene: Dictionary) -> bool:
 ## A scene with a Vote Bill ends in that bill's Floor Vote.
 static func vote_bill(scene: Dictionary) -> String:
 	return _text_cell(scene, "vote_bill")
+
+
+## The bill a scene's answer starts a Floor Vote on: its Vote Bill, else the id of a `vote:` entry in Activates; "" when none.
+static func vote_started_by(scene: Dictionary) -> String:
+	var bill := vote_bill(scene)
+	if not bill.is_empty():
+		return bill
+	for entry: Dictionary in parse_activates(scene.get("activates")):
+		if str(entry["kind"]) == KIND_VOTE:
+			return str(entry["id"])
+	return ""
 
 
 ## A whip scene with no Speaker picks its whip from the player's Party support; one with a Speaker (the Minister of

@@ -13991,5 +13991,26 @@
     "english": "You say the schedule is full. The mayor closes the ledger and thanks you for your time.",
     "placeholders": null,
     "notes": "2026-12-14 BI55 discovery events (Claude's draft for Cameron to rewrite)"
+  },
+  {
+    "key": "briefing.badge_hours_up_to",
+    "where": "Level briefing, the word under the hours number in the badge, for a level with a room that may not play",
+    "english": "hours at most",
+    "placeholders": null,
+    "notes": "2026-12-15 Plays If whip stage (Claude's draft)"
+  },
+  {
+    "key": "briefing.go_in_hours_up_to",
+    "where": "Level briefing, the Go in button when a room may not play",
+    "english": "Go in · up to {count} hours",
+    "placeholders": "count",
+    "notes": "2026-12-15 Plays If whip stage (Claude's draft)"
+  },
+  {
+    "key": "briefing.go_in_hours_up_to.one",
+    "where": "Level briefing, the Go in button when a room may not play, one hour",
+    "english": "Go in · up to 1 hour",
+    "placeholders": null,
+    "notes": "2026-12-15 Plays If whip stage (Claude's draft)"
   }
 ]

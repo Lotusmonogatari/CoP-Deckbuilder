@@ -3224,7 +3224,20 @@ func challenge_outcomes() -> Dictionary:
 		var verdict := CampaignMoments.verdict(challenge as Dictionary, today)
 		if not verdict.is_empty():
 			out[str((challenge as Dictionary).get("scene_id", ""))] = verdict
+	# A scene that started a Floor Vote is "law_passed" for its follow-ups once that bill stands as a passed law (2026-12-15).
+	for scene: Dictionary in DataDB.decision_scenes:
+		var bill_id := DecisionScenes.vote_started_by(scene)
+		if not bill_id.is_empty() and _law_has_passed(bill_id):
+			out[str(scene.get("scene_id", ""))] = DecisionScenes.LAW_PASSED
 	return out
+
+
+## True when the statute book holds a passed vote on this bill.
+func _law_has_passed(bill_id: String) -> bool:
+	for law: Dictionary in statute_book:
+		if str(law.get("bill_id", "")) == bill_id and bool(law.get("passed", false)):
+			return true
+	return false
 
 
 ## A campaign action was taken: each open challenge for that activity counts it (inside its window).
@@ -3924,6 +3937,31 @@ func whip_pick_for(scene: Dictionary) -> String:
 	return str(whip_picks[scene_id])
 
 
+## The whip fight a level holds in a Plays If stage (2026-12-15): who whips the player (picked by Party support the first time it
+## is asked, then fixed for the level, as for a whip scene), the bill and what the party asks ("Yes" or "No"). {} when the level
+## has no bill. `level_id` doubles as the scene id in `whip_picks` and in the lock.
+func level_whip(level_id: String) -> Dictionary:
+	var bill := DataDB.get_floor_vote(level_id)
+	if bill.is_empty():
+		return {}
+	var key := "level:%s" % level_id
+	if not whip_picks.has(key):
+		var bands: Dictionary = DataDB.rules.get("whip_bands", {})
+		whip_picks[key] = WhipPick.pick(party_support_effective(), bands, DataDB.get_party(str(DataDB.player.get("party", ""))), {})
+	return {"opp_id": str(whip_picks[key]), "bill": str(bill.get("bill_id", "")),
+		"line": WhipPick.party_line(bill, own_party_id()), "scene_id": level_id}
+
+
+## Skips the stages ahead whose Plays If condition does not hold (PlaysIf; LevelRunner.skip_unplayed): a whip fight the player
+## is not walking into. Called when a level begins, when a lean is picked and after every stage. Returns how many were skipped.
+func skip_unplayed_stages() -> int:
+	if level_runner == null:
+		return 0
+	var level_id := str(level_runner.level.get("level_id", ""))
+	var line := WhipPick.party_line(DataDB.get_floor_vote(level_id), own_party_id())
+	return level_runner.skip_unplayed(stance_lean(), line)
+
+
 ## The opponent a whip fights as: the pick, with the player's own party written on a Party Whip's Office row (their party cell is
 ## blank so one row serves every party), so the cue lines "the party backs / opposes joining" read the player's party's line.
 func whip_opponent(opp_id: String) -> Dictionary:
@@ -3945,8 +3983,9 @@ func vote_lock(bill_id: String) -> Dictionary:
 
 ## A whip stage has ended: losing it locks the bill's vote to what the whip asked (the level carries "whip"). Returns the lock
 ## state after, {} when the stage was not a whip fight or was won.
-func _record_whip_result(level: Dictionary, outcome: String) -> Dictionary:
-	var whip: Variant = level.get("whip")
+func _record_whip_result(level: Dictionary, outcome: String, stage: Dictionary = {}) -> Dictionary:
+	# A whip fight inside a level (a Plays If stage) carries its own whip; a whip scene's one-stage level carries it on the level.
+	var whip: Variant = stage.get("whip") if stage.get("whip") is Dictionary else level.get("whip")
 	if not (whip is Dictionary) or outcome != LevelRunner.LOST:
 		return {}
 	var bill_id := str((whip as Dictionary).get("bill", ""))
@@ -6698,7 +6737,7 @@ func finish_stage(outcome: String, score: int = 0, boosters: Array = [],
 	if outcome == LevelRunner.WON and str(stage.get("stage_id", "")) == MpVisit.FIGHT_STAGE:
 		_won_over_member()
 	_apply_stage_rewards(stage, outcome, score)
-	last_whip_lock = _record_whip_result(level_runner.level, outcome)
+	last_whip_lock = _record_whip_result(level_runner.level, outcome, stage)
 	if outcome == LevelRunner.WON:
 		apply_awareness_delta("district", MetaRules.stage_delta(stage, "win_delta_awareness_district"))
 		apply_awareness_delta("national", MetaRules.stage_delta(stage, "win_delta_awareness_national"))
@@ -6708,6 +6747,7 @@ func finish_stage(outcome: String, score: int = 0, boosters: Array = [],
 		_apply_stance_win_drift()
 
 	level_runner.finish_stage(outcome, score, boosters)
+	skip_unplayed_stages()
 
 	# Funding freeze has nothing to insert into the queue, so both its edges
 	# are always checked — a level ending on this very stage doesn't stop
@@ -8589,6 +8629,8 @@ func set_bill_lean(bill_id: String, lean: String) -> void:
 	if bill_id.is_empty() or not BillStance.is_lean(lean):
 		return
 	bill_stance = {"bill_id": bill_id, "lean": lean, "cost": {}, "voted": false}
+	# A whip fight that plays only against the party's line is decided by the lean just taken (Plays If, 2026-12-15).
+	skip_unplayed_stages()
 
 
 func stance_lean() -> String:

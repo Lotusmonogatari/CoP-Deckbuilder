@@ -21,6 +21,8 @@ const ONGOING := "ongoing"
 const WON := "win"
 const RETRY := "retry"
 const LOST := "loss"
+## A stage whose Plays If condition did not hold: never played, no rewards, no penalties, no hours.
+const SKIPPED := "skipped"
 
 var level: Dictionary = {}
 var stages: Array = []
@@ -194,6 +196,20 @@ func finish_stage(stage_outcome: String, score: int = 0, boosters: Array = []) -
 	index += 1
 	if index >= stages.size():
 		_outcome = WON
+
+
+## Passes over the stages ahead whose Plays If condition does not hold (PlaysIf), recording each as SKIPPED. Called whenever a
+## stage is about to begin: the lean and the party's line are what the player has taken and the bill says. A level whose last
+## stage is skipped is won. Returns how many stages were skipped.
+func skip_unplayed(lean: String, party_line: String) -> int:
+	var skipped := 0
+	while not is_finished() and not current_stage().is_empty() and not PlaysIf.holds(current_stage(), lean, party_line):
+		results[int(current_stage().get("seq", index + 1))] = {"outcome": SKIPPED, "score": 0, "boosters": []}
+		index += 1
+		skipped += 1
+		if index >= stages.size():
+			_outcome = WON
+	return skipped
 
 
 ## Whether losing `stage` ends the level — public (rather than the usual

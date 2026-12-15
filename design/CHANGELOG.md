@@ -3541,3 +3541,15 @@ Correction (2026-12-14, Cameron): BI56's Media Ambush-first order and its 53-Yes
 | ST346, ST355, ST362 asked for two transition speakers but seated too few | OP29 seated in ST346; OP42 and OP12 seated in ST355 and ST362 (the Room Cast rebuild had dropped them) |
 | OP103 had one line (2 checks) | A second line, TD3885, in ST345 |
 | Check tier | Quick: `test_stage_transition` passes all 44 checks, plus the canon, bill, visitor, spoken-terms, briefing and tier tests; the export says "No errors". Not run: click tests, a bot trial, the full gate. |
+
+## Plays If: a whip fight inside a bill level, and `law_passed` (2026-12-15, Cameron; branch `claude/clever-goodall-aagrc8`)
+
+| Part | Change |
+|---|---|
+| Stages tab | New column **Plays If** (blank = always). `lean_against_party`: the room plays only when the player's lean on the bill is opposite their party's line; a Neutral party or no lean skips it. The exporter checks the word and that the room is Combat. |
+| Level runner | `LevelRunner.skip_unplayed` passes over rooms whose condition fails (outcome `skipped`: no rewards, penalties or hours); run when a lean is picked and after every room. |
+| Whip fight | `GameState.level_whip` picks the party's whip by Party support; `BattleSetup` seats them and attaches the whip to the room; losing it locks the Floor Vote exactly as a whip scene does. |
+| Briefing | A level with a conditional room says "Go in · up to ## hours" and the badge "hours at most" (3 new Text rows, drafts); the room is hidden with Reveal In Briefing No, its hours counted. |
+| Decision scenes | Follow If **`law_passed`**: the follow-up comes only once the vote its earlier scene started has passed. Scenes fire once. |
+| Tests | `tests/test_plays_if.gd` (14): the lean matrix, skip, last-stage skip, the lock after a loss, the level whip, the briefing, `law_passed`, and a whole real bill level. |
+| Check tier | Quick. Passing: `test_plays_if`, level runner, runner snapshot, briefing (and wording, contrast), `level_briefing_test` click test, whip scenes, whip pick, vote whip, decision scenes, decision clash, stage rules columns, stage routing, bill stages, stage transition, canon names, spoken terms; the export says "No errors". Not run: the other click tests, a bot trial, the full gate. No level uses Plays If yet: the BI57 and BI58 rooms come with the content team's package. |

@@ -192,6 +192,14 @@ static func build_stage_for_slot(level_id: String, stage_id: String, slot: int) 
 		# eligible pool and fight them one at a time, not a special branch.
 		stage["opponents"] = _opponents_for(level_id, stage_id, slot, _opponent_count(stage))
 		stage["visitors"] = []
+		# A whip fight inside a level (Plays If = lean_against_party, 2026-12-15) is against the party's whip, not a room draw;
+		# the fight carries who and what was asked, so losing it locks the vote (GameState._record_whip_result).
+		if PlaysIf.condition(stage) == PlaysIf.LEAN_AGAINST_PARTY:
+			var whip := GameState.level_whip(level_id)
+			var fighter := GameState.whip_opponent(str(whip.get("opp_id", ""))) if not whip.is_empty() else {}
+			if not fighter.is_empty():
+				stage["opponents"] = [fighter]
+				stage["whip"] = whip
 		if stage_id == MpVisit.FIGHT_STAGE:
 			# The one-on-one fight is against the member who visited.
 			var visit_index := _visit_index(level_id, stage_id, slot)

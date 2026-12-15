@@ -142,9 +142,9 @@ static func primary_ink(look: Dictionary, enabled: bool) -> Color:
 
 ## The hours badge beside the title: a tilted vermilion seal (Woodblock), an amber ring (Living Office) or a gold
 ## slanted chip (Broadcast). Returns the badge with its labels already in it.
-static func hours_badge(look: Dictionary, hours: int) -> Control:
+static func hours_badge(look: Dictionary, hours: int, up_to: bool = false) -> Control:
 	var number := str(hours)
-	var word := Text.say("briefing.badge_hours.one" if hours == 1 else "briefing.badge_hours")
+	var word := Text.say("briefing.badge_hours_up_to" if up_to else ("briefing.badge_hours.one" if hours == 1 else "briefing.badge_hours"))
 	# The badge grows with the text-size setting (never shrinks), so "hours" stays inside its seal or ring at Large.
 	var grow := maxf(1.0, TextScale.factor(Layout.text_size_setting, DataDB.balance))
 	var plate := BriefingPlate.new()

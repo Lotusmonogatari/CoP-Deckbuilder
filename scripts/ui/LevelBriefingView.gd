@@ -93,7 +93,9 @@ static func bottom_bar(view: Dictionary, look: Dictionary, on_back: Callable, on
 	var go := Button.new()
 	go.name = "Confirm"
 	var hours := int(view.get("hours", 0))
-	go.text = Text.say("briefing.go_in_hours", {"count": hours}) if can_go else refusal
+	var go_text := Text.say("briefing.go_in_hours_up_to", {"count": hours}) if bool(view.get("hours_up_to", false)) \
+		else Text.say("briefing.go_in_hours", {"count": hours})
+	go.text = go_text if can_go else refusal
 	go.disabled = not can_go
 	go.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	go.custom_minimum_size = Vector2(0, LevelBriefingStyles.len_px(48.0))
@@ -166,7 +168,7 @@ static func _title_row(view: Dictionary, look: Dictionary) -> Control:
 			LevelBriefingStyles.SIZE_SMALL + 1.0, look["on_ground_muted"], false)
 		travel.name = "TravelIncluded"
 		text.add_child(travel)
-	var badge := LevelBriefingStyles.hours_badge(look, int(view.get("hours", 0)))
+	var badge := LevelBriefingStyles.hours_badge(look, int(view.get("hours", 0)), bool(view.get("hours_up_to", false)))
 	badge.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
 	row.add_child(badge)
 	return row

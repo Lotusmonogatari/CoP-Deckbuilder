@@ -13,7 +13,7 @@ extends RefCounted
 ## timeline, so nothing hints it exists; its hours still count in the total, as they always have.
 ##
 ## The dictionary (all keys always present):
-##   level_id, title, tier (int), hours (total, hidden rooms and built-in travel included), room_count (shown rooms),
+##   level_id, title, tier (int), hours (total, hidden rooms and built-in travel included), hours_up_to (a room plays only on a condition, so the hours are a ceiling), room_count (shown rooms),
 ##   travel_hours (the built-in trips' hours, 0 for most levels), travel_trips, travel_mode (the mode id they are priced at),
 ##   travel_options ([ { mode, hours, owned, enough } ]: the ways to pay for the trips, for the briefing's row),
 ##   lists_rooms (false for a level with one shown room: totals only),
@@ -40,8 +40,12 @@ static func build(level: Dictionary, tier: String, base_balance: Dictionary, con
 	var stages: Array = level.get("stages", [])
 	var shown: Array = []
 	var total_hours := 0
+	var up_to := false
 	for stage: Dictionary in stages:
 		total_hours += TimeClock.units_for_stage(stage)
+		# A room that plays only on a condition (Plays If) may not happen, so the hours are a ceiling (2026-12-15).
+		if PlaysIf.is_conditional(stage):
+			up_to = true
 		if is_revealed(stage):
 			shown.append(stage)
 
@@ -81,6 +85,7 @@ static func build(level: Dictionary, tier: String, base_balance: Dictionary, con
 		"title": str(level.get("description", "")).strip_edges(),
 		"tier": int(level.get("tier", 0)),
 		"hours": total_hours + travel_hours,
+		"hours_up_to": up_to,
 		"travel_hours": travel_hours,
 		"travel_trips": int(context.get("travel_trips", 0)),
 		"travel_mode": str(context.get("travel_mode", "")),

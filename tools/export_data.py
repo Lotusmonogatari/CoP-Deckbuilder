@@ -916,7 +916,7 @@ SHEETS = {
             "Bar Model", "Energy Mode", "Energy Pool", "Sequence Mode",
             "Opponent Count", "Question Pool", "Reputation Affects Start",
             "Reveal In Briefing", "Loss Ends Level",
-            "Show Transition", "Transition Speaker Count", "Own Party Only", "Stage Type",
+            "Show Transition", "Transition Speaker Count", "Own Party Only", "Stage Type", "Plays If",
         ],
         "columns": [
             ("Stage ID", "stage_id", "id"),
@@ -1007,6 +1007,9 @@ SHEETS = {
             # 2026-12-07 (Cameron): which kind of room this is for the vote reading a bill level builds up
             # (Committee, Caucus or Floor Debate; blank = none). A win in one of these adds to the Read.
             ("Stage Type", "stage_type", "str"),
+            # 2026-12-15 (Cameron): blank = always plays; `lean_against_party` = plays only when the player's lean on the level's bill
+            # opposes their party's line (a whip fight inside a bill level). PlaysIf.gd; the exporter checks the word.
+            ("Plays If", "plays_if", "str"),
         ],
     },
     "Cards": {
@@ -4005,6 +4008,11 @@ def check_rooms(data, report):
         kind = str(stage.get("stage_type") or "").strip()
         if kind and kind not in ("Committee", "Caucus", "Floor Debate"):
             report.error("Stages", f"{sid} Stage Type '{kind}' must be Committee, Caucus, Floor Debate or blank")
+        plays_if = str(stage.get("plays_if") or "").strip().lower()
+        if plays_if and plays_if not in PLAYS_IF_WORDS:
+            report.error("Stages", f"{sid} Plays If '{plays_if}' must be one of: {', '.join(PLAYS_IF_WORDS)}, or blank")
+        elif plays_if and stage.get("mode") != "Combat":
+            report.error("Stages", f"{sid} Plays If '{plays_if}' is for a Combat room (a whip fight)")
         raw = str(stage.get("background_id") or "").replace("|", ";")
         for pic in [x.strip() for x in raw.split(";") if x.strip()]:
             if pic in stage_ids or (prefix and pic.startswith(prefix)) or (bg_dir / f"{pic}.png").exists():
@@ -4228,6 +4236,9 @@ SCENE_CARDS = ("Decision", "Campaign")
 CAMPAIGN_PHASES = ("any", "building", "mustering", "campaign")
 CAMPAIGN_NEEDS = ("office_open", "van", "van_speech_done", "campaign_staff_hired", "campaign_staff_free")
 CHALLENGE_FOLLOW_IF = ("challenge_met", "challenge_failed")
+# Follow If: "law_passed" = the vote the earlier scene started has passed (2026-12-15); the Stages tab's Plays If words (PlaysIf.gd).
+LAW_PASSED_FOLLOW_IF = "law_passed"
+PLAYS_IF_WORDS = ("lean_against_party",)
 CAMPAIGN_ROLES = ("Campaign Organizer", "Campaign Fundraiser", "Campaign Van Announcer")
 CAMPAIGN_AVAILABLE = ("office", "chain")
 SCENE_FACES = ("neutral", "attacking", "gaining")
@@ -4387,6 +4398,10 @@ def check_decision_scenes(data, report):
             report.error(where, f"Follows '{scene['follows']}', which is not a Scene ID")
             continue
         for letter in scene.get("follow_if") or []:
+            if str(letter).lower() == LAW_PASSED_FOLLOW_IF:
+                if not (parent.get("vote_bill") or "vote:" in str(parent.get("activates") or "")):
+                    report.error(where, f"Follow If '{letter}' needs {parent.get('scene_id')} to start a Floor Vote (a Vote Bill or Activates vote:...)")
+                continue
             if str(letter).lower() in CHALLENGE_FOLLOW_IF:
                 if "challenge:" not in str(parent.get("activates") or ""):
                     report.error(where, f"Follow If '{letter}' needs {parent.get('scene_id')} to start a challenge (Activates challenge:...)")
