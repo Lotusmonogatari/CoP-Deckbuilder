@@ -827,5 +827,17 @@
     "source": "Hand-made",
     "note": "Draft 2026-12-15: fired by DS28 (accusation:H07). The wording \"a crazy and rampant liar\" is a reconstruction of Cameron's answer and needs his check. Accuser AC17 is set in the Accuser column.",
     "accuser": "AC17"
+  },
+  {
+    "claim_id": "H08",
+    "kind": "Scandal!",
+    "claim_en": "{accuser_full} says {player} and the others who voted for repeal stabbed the drivers who haul Yezo's freight in the back, and calls {player} a heartless fraud.",
+    "fits": [
+      "any"
+    ],
+    "target": "Player",
+    "source": "Hand-made",
+    "note": "Draft 2026-12-15: fired by DS29 (accusation:H08). Wording is my draft (modeled on H07, not given in the brief) and needs Cameron's check.",
+    "accuser": "AC17"
   }
 ]

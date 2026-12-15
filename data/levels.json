@@ -10815,5 +10815,93 @@
     "travel_trips": null,
     "protagonist": null,
     "after_law": null
+  },
+  {
+    "level_id": "LV131",
+    "description": "Repeal the 1988 Vehicle Revised Safety Act",
+    "cooldown": 1248,
+    "tier": 0,
+    "unlock_cost_vacant": 50,
+    "unlock_cost_tier_0": 40,
+    "unlock_cost_tier_1": 30,
+    "unlock_cost_tier_2": 0,
+    "stage_1": "ST382",
+    "stage_2": "ST383",
+    "stage_3": "ST384",
+    "stage_4": "ST385",
+    "stage_5": "BI59",
+    "stage_6": null,
+    "stage_7": null,
+    "stage_8": null,
+    "stage_9": null,
+    "stage_10": null,
+    "bonus_win_range_jiban": null,
+    "bonus_win_range_yen": null,
+    "bonus_win_range_reputation": null,
+    "bonus_win_range_xp": null,
+    "bonus_win_range_party_support": null,
+    "win_delta_bo01": null,
+    "win_delta_bo02": null,
+    "win_delta_bo03": null,
+    "win_delta_bo04": null,
+    "win_delta_bo05": null,
+    "win_delta_bo06": null,
+    "win_delta_bo07": null,
+    "win_delta_bo08": null,
+    "win_delta_bo09": {
+      "min": 0,
+      "max": 1
+    },
+    "win_delta_bo10": null,
+    "win_delta_bo11": null,
+    "win_delta_bo12": null,
+    "win_delta_bo13": null,
+    "win_delta_bo14": null,
+    "win_delta_bo15": null,
+    "win_delta_bo16": null,
+    "win_delta_bo17": null,
+    "win_delta_bo18": null,
+    "win_delta_bo19": null,
+    "win_delta_bo20": null,
+    "win_delta_bo21": null,
+    "win_delta_bo22": null,
+    "win_delta_bo23": null,
+    "win_delta_bo24": null,
+    "win_delta_bo25": {
+      "min": 0,
+      "max": 1
+    },
+    "win_delta_bo26": {
+      "min": 0,
+      "max": 1
+    },
+    "win_delta_bo27": {
+      "min": 0,
+      "max": 1
+    },
+    "win_delta_bo28": null,
+    "win_delta_bo29": null,
+    "win_delta_bo30": {
+      "min": 0,
+      "max": 1
+    },
+    "win_delta_bo31": null,
+    "win_delta_bo32": null,
+    "one_time": "No",
+    "weekend_ok": null,
+    "needs_discovery": "No",
+    "host_org": null,
+    "special_trigger": null,
+    "seasons": [
+      "Spring",
+      "Summer"
+    ],
+    "event_only": null,
+    "purpose": "Repeal of the 1988 Vehicle Revised Safety Act is heading for a floor vote in the National Assembly. Consumer advocates, small business, and rural councils want the old crash standards back; the Labor Federation, fierce in defense of the specialized drivers of large trucks, and the Urban Neighborhood Alliance will make any supporter pay.",
+    "purpose_speaker": "Policy Research Assistant",
+    "location": "Capitol",
+    "travel_trips": null,
+    "protagonist": null,
+    "after_law": null
   }
 ]

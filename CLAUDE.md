@@ -490,3 +490,4 @@ The September and October 2026 work is summarized at the top of `design/CHANGELO
 - BI58 Repeal the 2009 Chopsticks Safety Regulations imported (LV130, DS28 After Law, H07 accuser, 36 bill-wide cues); template v1.5 (2026-12-15, Cameron; branch `claude/clever-goodall-aagrc8`)
 - Test failures assessed: real errors fixed, count tests made into rules, eight floor-debate questions and six question themes drafted (2026-12-15, Cameron; branch `claude/clever-goodall-aagrc8`)
 - Test failures: Cameron's four decisions applied (LV127 gated, M47 rooms, size rule, short floor debates) (2026-12-15, Cameron; branch `claude/clever-goodall-aagrc8`)
+- BI59 Repeal the 1988 Vehicle Revised Safety Act imported (LV131, DS29 After Law, H08 accuser, renumbered IDs, 36 bill-wide cues) (2026-12-15, Cameron; branch `claude/clever-goodall-aagrc8`)

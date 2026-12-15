@@ -543,5 +543,10 @@
     "bill_id": "BI58",
     "outcome_direction": "Flipped to Fail",
     "cue_text": "Enough members sided with the craftspeople before the register could be erased."
+  },
+  {
+    "bill_id": "BI59",
+    "outcome_direction": "Flipped to Fail",
+    "cue_text": "Enough members sided with the drivers before the old crash standards could return."
   }
 ]

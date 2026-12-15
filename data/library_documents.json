@@ -2503,5 +2503,20 @@
     "hint": "Opens once the repeal passes.",
     "note": "Draft 2026-12-15 (law document; Japanese title left for Cameron; links the CPTPP history documents LD28 and LD29 in the text).",
     "video": null
+  },
+  {
+    "doc_id": "LD168",
+    "category": "law",
+    "order": 59,
+    "title": "Repeal the 1988 Vehicle Revised Safety Act",
+    "title_jp": null,
+    "kicker": "LAW",
+    "body": "The Act repeals the Vehicle Revised Safety Act of 1988, which lowered the crash standards for large trucks in Yezo.\n\nThe coalition then in government wanted cheap American truck imports and an alliance with Washington, as the United States turned against Japan's rise and its auto industry. Lower standards let bigger trucks onto the road. The government expected savings from hauling more per trip and a shift to hub-and-spoke regional distribution.\n\nNeither promise held. Hub-and-spoke never caught on, and by 2018 fuel prices had outrun the savings. Sapporo, Hakodate and Aomori widened their roads for the large rigs, while smaller cities fought to keep their streets narrow. Periodic crashes brought brief protests, and rigs parked across sidewalks and traffic lanes became a fixture of small towns.\n\nLarge-truck drivers grew into a specialized class, and the Labor Federation stands with them. The Urban Neighborhood Alliance prizes the efficiency of large trucks in dense areas and fears more small trucks contesting the road between port and city. Consumer advocates, small businesses and rural councils backed the repeal.",
+    "party": null,
+    "unlock": "law",
+    "unlock_value": "BI59 passed",
+    "hint": "Opens once the repeal passes.",
+    "note": "Draft 2026-12-15 (law document; Japanese title left for Cameron; history details come from your brief and are the part to check).",
+    "video": null
   }
 ]

@@ -4754,5 +4754,87 @@
         "salience": 250
       }
     ]
+  },
+  "BI59": {
+    "bill_id": "BI59",
+    "bill_name": "Repeal the 1988 Vehicle Revised Safety Act",
+    "bill_description": "Repeals the Vehicle Revised Safety Act of 1988, which lowered the crash standards for large trucks so that cheap American truck imports could enter Yezo and bigger rigs could haul more per trip. The promised savings and the hub-and-spoke freight model never arrived, while rigs blocked sidewalks in small towns and crashes kept drawing protests. Consumer advocates, small businesses, and rural councils back the repeal; the Labor Federation, whose members drive the large trucks, and the Urban Neighborhood Alliance oppose it.",
+    "favorability_delta_supportive": 3,
+    "favorability_delta_opposed": -2,
+    "favorability_delta_neutral": 0,
+    "influence_bonus_reputation": null,
+    "influence_bonus_party_support": null,
+    "vote_requirement": null,
+    "proponent_party": "PT03",
+    "stakeholders_override": null,
+    "who_gains": "Residents and mayors of small towns, consumers, small businesses, rural districts, and pedestrians who share the road with large trucks",
+    "who_pays": "Licensed large-truck drivers, the Labor Federation, and the Urban Neighborhood Alliance's harbor-to-city freight corridor in Sapporo, Hakodate, and Aomori",
+    "case_for": "The 1988 act cut crash standards to win cheap imports and a foreign alliance, and the savings it promised were eaten by fuel prices. Repeal puts the old crash tests back and stops rigs from blocking small-town sidewalks.",
+    "case_against": "Drivers earned their permits over years and the large rigs move more freight per trip on roads three cities built for them. Repeal puts more small trucks on the harbor road and tells a skilled class its trade is a loophole.",
+    "main_risk": "The Labor Federation treats passage as an abandonment of its drivers, and the Urban Neighborhood Alliance fears more small trucks contesting the road between port and city.",
+    "middle_ground": "Restore the old crash tests, keep the permit class, phase the large rigs out slowly, and fund retraining and a city-by-city crash audit.",
+    "decision_scene": null,
+    "positions": [
+      {
+        "bill_id": "BI59",
+        "party_id": "PT01",
+        "votes_yes": 6,
+        "votes_no": 4,
+        "votes_abstain": 9,
+        "disposition": "Neutral",
+        "cue_text": "Butsutou members are split on trucks and mostly sit this one out.",
+        "salience": 10
+      },
+      {
+        "bill_id": "BI59",
+        "party_id": "PT02",
+        "votes_yes": 6,
+        "votes_no": 4,
+        "votes_abstain": 4,
+        "disposition": "Neutral",
+        "cue_text": "Safe streets and honest work both matter. We want the numbers first.",
+        "salience": 20
+      },
+      {
+        "bill_id": "BI59",
+        "party_id": "PT03",
+        "votes_yes": 25,
+        "votes_no": 0,
+        "votes_abstain": 2,
+        "disposition": "Supportive",
+        "cue_text": "End the standard written for importers and clear our sidewalks.",
+        "salience": 300
+      },
+      {
+        "bill_id": "BI59",
+        "party_id": "PT04",
+        "votes_yes": 2,
+        "votes_no": 1,
+        "votes_abstain": 2,
+        "disposition": "Neutral",
+        "cue_text": "Neither side has shown us the crash audit.",
+        "salience": 15
+      },
+      {
+        "bill_id": "BI59",
+        "party_id": "PT05",
+        "votes_yes": 4,
+        "votes_no": 17,
+        "votes_abstain": 4,
+        "disposition": "Opposed",
+        "cue_text": "Free trade moves on large trucks. Do not undo what works.",
+        "salience": 200
+      },
+      {
+        "bill_id": "BI59",
+        "party_id": "PT06",
+        "votes_yes": 9,
+        "votes_no": 0,
+        "votes_abstain": 2,
+        "disposition": "Supportive",
+        "cue_text": "Small towns asked for safe streets. Give them back their sidewalks.",
+        "salience": 250
+      }
+    ]
   }
 }

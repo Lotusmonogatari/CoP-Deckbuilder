@@ -578,5 +578,20 @@
     "transition_background_id": "TB117",
     "stage_id": "ST380",
     "background_id": "ST02"
+  },
+  {
+    "transition_background_id": "TB118",
+    "stage_id": "ST382",
+    "background_id": "ST04"
+  },
+  {
+    "transition_background_id": "TB119",
+    "stage_id": "ST383",
+    "background_id": "ST21"
+  },
+  {
+    "transition_background_id": "TB120",
+    "stage_id": "ST384",
+    "background_id": "ST02"
   }
 ]

@@ -3800,5 +3800,75 @@
     "xp": null,
     "campaign_fund": null,
     "note": "Draft 2026-12-15: mirrors the passed row, with the Labor Federation relief at +5 (a third of its -15), a draft number."
+  },
+  {
+    "law_id": "LW116",
+    "bill_id": "BI59",
+    "outcome": "Passed",
+    "timing": "Once",
+    "effects": [
+      {
+        "target": "BO26",
+        "delta": 2
+      },
+      {
+        "target": "BO25",
+        "delta": 2
+      },
+      {
+        "target": "BO30",
+        "delta": 2
+      },
+      {
+        "target": "BO09",
+        "delta": -10
+      },
+      {
+        "target": "BO27",
+        "delta": -5
+      }
+    ],
+    "constituency_support": null,
+    "reputation": null,
+    "funds": null,
+    "party_support": null,
+    "xp": 3.0,
+    "campaign_fund": null,
+    "note": "Draft 2026-12-15: Consumer Advocacy Network, Small Business Owners' Association, and Rural Revitalization Council gain 2 each. The Labor Federation takes the atypical -10 and the Urban Neighborhood Alliance -5, as your answer asked. The brief also listed BO27 -2 under other effects; I applied the larger -5. No segment codes. XP 3 and the blank Campaign fund are my drafts."
+  },
+  {
+    "law_id": "LW117",
+    "bill_id": "BI59",
+    "outcome": "Failed",
+    "timing": "Once",
+    "effects": [
+      {
+        "target": "BO26",
+        "delta": -1
+      },
+      {
+        "target": "BO25",
+        "delta": -1
+      },
+      {
+        "target": "BO30",
+        "delta": -1
+      },
+      {
+        "target": "BO09",
+        "delta": 3
+      },
+      {
+        "target": "BO27",
+        "delta": 2
+      }
+    ],
+    "constituency_support": null,
+    "reputation": null,
+    "funds": null,
+    "party_support": null,
+    "xp": null,
+    "campaign_fund": null,
+    "note": "Draft 2026-12-15: mirrors the passed row at about a third of the size (BO09 +3, BO27 +2). All draft numbers."
   }
 ]

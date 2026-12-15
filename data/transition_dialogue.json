@@ -40238,5 +40238,255 @@
     "bill_id": "BI58",
     "stance": "Oppose",
     "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3938",
+    "character_id": "OP111",
+    "stage_id": "ST382",
+    "character_line_en": "Reporters hold the crash table and the Ministry's silence. Which will you answer first?",
+    "player_reply_en": null,
+    "bill_id": "BI59",
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3939",
+    "character_id": "OP114",
+    "stage_id": "ST382",
+    "character_line_en": "Sidewalks or freight? The viewers want one plain answer.",
+    "player_reply_en": null,
+    "bill_id": "BI59",
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3940",
+    "character_id": "OP115",
+    "stage_id": "ST382",
+    "character_line_en": "A union president is already calling repeal an abandonment. Will you respond?",
+    "player_reply_en": null,
+    "bill_id": "BI59",
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3941",
+    "character_id": "SF01",
+    "stage_id": "ST382",
+    "character_line_en": "Open with the crash table. Then say what repeal still leaves standing.",
+    "player_reply_en": "Crash table first.",
+    "bill_id": "BI59",
+    "stance": "Support",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3942",
+    "character_id": "SF01",
+    "stage_id": "ST382",
+    "character_line_en": "Reporters will ask who inspects the big rigs. Say the drivers' permits are the real inspection.",
+    "player_reply_en": "The permits are the inspection.",
+    "bill_id": "BI59",
+    "stance": "Oppose",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3943",
+    "character_id": "SF08",
+    "stage_id": "ST382",
+    "character_line_en": "The line for the cameras: a rule written for importers protects nobody.",
+    "player_reply_en": "Written for importers.",
+    "bill_id": "BI59",
+    "stance": "Support",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3944",
+    "character_id": "SF08",
+    "stage_id": "ST382",
+    "character_line_en": "The line for the cameras: a driver's permit is not a loophole.",
+    "player_reply_en": "Not a loophole.",
+    "bill_id": "BI59",
+    "stance": "Oppose",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3945",
+    "character_id": "OP36",
+    "stage_id": "ST383",
+    "character_line_en": "Construction and Development widened those roads for the big rigs, and everyone here knows it.",
+    "player_reply_en": "I read the road plans.",
+    "bill_id": "BI59",
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3946",
+    "character_id": "OP62",
+    "stage_id": "ST383",
+    "character_line_en": "Heritage matters here. Yet nobody has published a large-truck crash audit since the act began.",
+    "player_reply_en": "Then who audits them?",
+    "bill_id": "BI59",
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3947",
+    "character_id": "SF01",
+    "stage_id": "ST383",
+    "character_line_en": "Ask the committee who ever published a crash audit under the act. The answer is no one.",
+    "player_reply_en": "No one. I will say so.",
+    "bill_id": "BI59",
+    "stance": "Support",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3948",
+    "character_id": "SF01",
+    "stage_id": "ST383",
+    "character_line_en": "Ask who pays to rebuild the harbor road if the big rigs go. The Ministry has no figure.",
+    "player_reply_en": "Who pays for the road?",
+    "bill_id": "BI59",
+    "stance": "Oppose",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3949",
+    "character_id": "SF08",
+    "stage_id": "ST383",
+    "character_line_en": "Smaller trucks with the old tests could replace the rigs. Offer it and see who objects.",
+    "player_reply_en": "Old tests, smaller rigs.",
+    "bill_id": "BI59",
+    "stance": "Support",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3950",
+    "character_id": "SF08",
+    "stage_id": "ST383",
+    "character_line_en": "Drivers earned those permits over years. Ask the committee whether that counts for anything.",
+    "player_reply_en": "Does the permit count?",
+    "bill_id": "BI59",
+    "stance": "Oppose",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3951",
+    "character_id": "OP132",
+    "stage_id": "ST384",
+    "character_line_en": "The order paper lists the repeal of the old truck act. Leadership wants to know where you stand.",
+    "player_reply_en": "With my towns. I will explain.",
+    "bill_id": "BI59",
+    "stance": "Support",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3952",
+    "character_id": "OP133",
+    "stage_id": "ST384",
+    "character_line_en": "The sponsors count short on the Yes side. Leadership asks that nobody surprise them.",
+    "player_reply_en": "My constituents come first.",
+    "bill_id": "BI59",
+    "stance": "Support",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3953",
+    "character_id": "OP134",
+    "stage_id": "ST384",
+    "character_line_en": "The Chief Whip's list shows you wavering on repeal. Which way can your party count you?",
+    "player_reply_en": "My vote follows my district.",
+    "bill_id": "BI59",
+    "stance": "Support",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3954",
+    "character_id": "OP132",
+    "stage_id": "ST384",
+    "character_line_en": "Opponents of repeal want a united front before the vote. Will you hold the line?",
+    "player_reply_en": "I hold with the drivers.",
+    "bill_id": "BI59",
+    "stance": "Oppose",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3955",
+    "character_id": "OP133",
+    "stage_id": "ST384",
+    "character_line_en": "Leadership expects a clear No on the roll call. The count is close.",
+    "player_reply_en": "The drivers decide my vote.",
+    "bill_id": "BI59",
+    "stance": "Oppose",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3956",
+    "character_id": "OP134",
+    "stage_id": "ST384",
+    "character_line_en": "The Chief Whip asks whether the drivers truly oppose repeal, or only the union does.",
+    "player_reply_en": "Both. I will say so.",
+    "bill_id": "BI59",
+    "stance": "Oppose",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3957",
+    "character_id": "SF01",
+    "stage_id": "ST384",
+    "character_line_en": "Back repeal and the Labor Federation and the Urban Neighborhood Alliance will both answer. Expect that cost.",
+    "player_reply_en": "I accept that cost.",
+    "bill_id": "BI59",
+    "stance": "Support",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3958",
+    "character_id": "SF01",
+    "stage_id": "ST384",
+    "character_line_en": "Oppose repeal and consumer groups, small business, and rural councils will remember. The drivers will thank you.",
+    "player_reply_en": "Noted. I stand with the drivers.",
+    "bill_id": "BI59",
+    "stance": "Oppose",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3959",
+    "character_id": "SF08",
+    "stage_id": "ST384",
+    "character_line_en": "Parents and mayors fill the gallery. The line they need: a sidewalk is not a loading dock.",
+    "player_reply_en": "A sidewalk is not a dock.",
+    "bill_id": "BI59",
+    "stance": "Support",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3960",
+    "character_id": "SF08",
+    "stage_id": "ST384",
+    "character_line_en": "Drivers fill the gallery. The line they need: the trade is worth a promise.",
+    "player_reply_en": "The trade deserves a promise.",
+    "bill_id": "BI59",
+    "stance": "Oppose",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3961",
+    "character_id": "PLAYER",
+    "stage_id": "ST384",
+    "character_line_en": "A standard cut for importers protects the importers, not the street.",
+    "player_reply_en": null,
+    "bill_id": "BI59",
+    "stance": "Support",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3962",
+    "character_id": "PLAYER",
+    "stage_id": "ST384",
+    "character_line_en": "A permit is a promise, and a promise to drivers is not paperwork.",
+    "player_reply_en": null,
+    "bill_id": "BI59",
+    "stance": "Oppose",
+    "component_ids": null
   }
 ]

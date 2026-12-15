@@ -2323,5 +2323,20 @@
     "level_id": "LV130",
     "role": "District Representative",
     "cue_text": "Workshops in the district signed the register. Ask what repeal does to them before you commit."
+  },
+  {
+    "level_id": "LV131",
+    "role": "Policy Research Assistant",
+    "cue_text": "The Labor Federation treats repeal as an attack on its drivers. Expect a hard penalty if you back it."
+  },
+  {
+    "level_id": "LV131",
+    "role": "Media Spokesperson",
+    "cue_text": "Reporters will ask about sidewalks first and drivers second. The Labor Federation will answer on air."
+  },
+  {
+    "level_id": "LV131",
+    "role": "District Representative",
+    "cue_text": "Small towns want the big rigs gone, but the harbor city relies on them. Ask who suffers before you commit."
   }
 ]

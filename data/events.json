@@ -3147,5 +3147,28 @@
     "needs_place": null,
     "lead_organizations": null,
     "after_law": null
+  },
+  {
+    "event_id": "EV140",
+    "title": "The Labor Federation Calls It Abandonment",
+    "flavor": "The president of the Labor Federation gathers the press outside the Capitol. The union's members have driven Yezo's freight for decades, and the president says the repeal left them on the shoulder.",
+    "trigger": "Followup",
+    "available": "Both",
+    "hours": 1,
+    "cost_funds": null,
+    "cost_xp": null,
+    "weight": null,
+    "cooldown_hours": null,
+    "min_district_awareness": null,
+    "min_national_awareness": null,
+    "image": null,
+    "needs_dues_owed": null,
+    "on_date": null,
+    "speaker_title": null,
+    "seasons": null,
+    "location": "Capitol",
+    "needs_place": null,
+    "lead_organizations": null,
+    "after_law": null
   }
 ]
