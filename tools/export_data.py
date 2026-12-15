@@ -430,6 +430,7 @@ SHEETS = {
             ("Funds", "funds", "num"),
             ("Party support", "party_support", "num"),
             ("XP", "xp", "num"),
+            ("Campaign fund", "campaign_fund", "num"),   # optional: what a law adds to (or takes from) the campaign fund, in 円
             ("Note", "note", "str"),
         ],
     },

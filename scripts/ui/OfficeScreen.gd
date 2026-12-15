@@ -3162,6 +3162,9 @@ func _law_effect_lines(bill_id: String, passed: bool, timing: String) -> Array[S
 		var xp := StatuteBook.xp_delta(row)
 		if xp != 0:
 			lines.append(_effect_line("XP", xp))
+		var fund := StatuteBook.campaign_fund_delta(row)
+		if fund != 0:
+			lines.append(Text.say("record.effect_line", {"name": Text.say("campaign.office.fund"), "delta": Phrase.meta_amount("Funds", fund, true)}))
 	return lines
 
 

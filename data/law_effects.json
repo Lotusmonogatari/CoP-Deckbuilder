@@ -27,6 +27,7 @@
     "funds": null,
     "party_support": null,
     "xp": null,
+    "campaign_fund": null,
     "note": "Draft 2026-10-12: Ainu groups gain; the Chamber of Commerce and Our Traditional Society object. Rebalanced 2026-10-13 (draft): party-tier organizations now follow the player's party lean (Balance tab)."
   },
   {
@@ -57,6 +58,7 @@
     "funds": null,
     "party_support": null,
     "xp": null,
+    "campaign_fund": null,
     "note": "Draft 2026-10-12: supporters disappointed, opponents relieved."
   },
   {
@@ -87,6 +89,7 @@
     "funds": null,
     "party_support": null,
     "xp": null,
+    "campaign_fund": null,
     "note": "Draft 2026-10-12: Farmers gain; taxpayers and consumers pay. Rebalanced 2026-10-13 (draft): party-tier organizations now follow the player's party lean (Balance tab)."
   },
   {
@@ -117,6 +120,7 @@
     "funds": null,
     "party_support": null,
     "xp": null,
+    "campaign_fund": null,
     "note": "Draft 2026-10-12: supporters disappointed, opponents relieved."
   },
   {
@@ -155,6 +159,7 @@
     "funds": null,
     "party_support": null,
     "xp": null,
+    "campaign_fund": null,
     "note": "Draft 2026-10-12: Business, innovators and finance gain; labor, artisans and city neighborhoods lose protections. Rebalanced 2026-10-13 (draft): party-tier organizations now follow the player's party lean (Balance tab)."
   },
   {
@@ -193,6 +198,7 @@
     "funds": null,
     "party_support": null,
     "xp": null,
+    "campaign_fund": null,
     "note": "Draft 2026-10-12: supporters disappointed, opponents relieved."
   },
   {
@@ -223,6 +229,7 @@
     "funds": null,
     "party_support": null,
     "xp": null,
+    "campaign_fund": null,
     "note": "Draft 2026-10-12: Commuters, mayors and business gain; taxpayers pay. Rebalanced 2026-10-13 (draft): party-tier organizations now follow the player's party lean (Balance tab)."
   },
   {
@@ -253,6 +260,7 @@
     "funds": null,
     "party_support": null,
     "xp": null,
+    "campaign_fund": null,
     "note": "Draft 2026-10-12: supporters disappointed, opponents relieved."
   },
   {
@@ -283,6 +291,7 @@
     "funds": null,
     "party_support": null,
     "xp": null,
+    "campaign_fund": null,
     "note": "Draft 2026-10-12: Veterans, fishing towns and Our Traditional Society gain; taxpayers pay. Rebalanced 2026-10-13 (draft): party-tier organizations now follow the player's party lean (Balance tab)."
   },
   {
@@ -313,6 +322,7 @@
     "funds": null,
     "party_support": null,
     "xp": null,
+    "campaign_fund": null,
     "note": "Draft 2026-10-12: supporters disappointed, opponents relieved."
   },
   {
@@ -343,6 +353,7 @@
     "funds": null,
     "party_support": null,
     "xp": null,
+    "campaign_fund": null,
     "note": "Draft 2026-10-12: Employers gain workers; traditionalists and unions object. Rebalanced 2026-10-13 (draft): party-tier organizations now follow the player's party lean (Balance tab)."
   },
   {
@@ -373,6 +384,7 @@
     "funds": null,
     "party_support": null,
     "xp": null,
+    "campaign_fund": null,
     "note": "Draft 2026-10-12: supporters disappointed, opponents relieved."
   },
   {
@@ -407,6 +419,7 @@
     "funds": null,
     "party_support": null,
     "xp": null,
+    "campaign_fund": null,
     "note": "Draft 2026-10-12: Innovators, rural towns and mayors gain; business and taxpayers pay. Rebalanced 2026-10-13 (draft): party-tier organizations now follow the player's party lean (Balance tab)."
   },
   {
@@ -420,6 +433,7 @@
     "funds": 1000.0,
     "party_support": null,
     "xp": null,
+    "campaign_fund": null,
     "note": "Draft 2026-10-12: Cheaper, steadier power for the office."
   },
   {
@@ -454,6 +468,7 @@
     "funds": null,
     "party_support": null,
     "xp": null,
+    "campaign_fund": null,
     "note": "Draft 2026-10-12: supporters disappointed, opponents relieved."
   },
   {
@@ -492,6 +507,7 @@
     "funds": null,
     "party_support": null,
     "xp": null,
+    "campaign_fund": null,
     "note": "Draft 2026-10-12: Care sector gains; commuters, voters, consumers, small business and taxpayers pay. Rebalanced 2026-10-13 (draft): party-tier organizations now follow the player's party lean (Balance tab)."
   },
   {
@@ -530,6 +546,7 @@
     "funds": null,
     "party_support": null,
     "xp": null,
+    "campaign_fund": null,
     "note": "Draft 2026-10-12: supporters disappointed, opponents relieved."
   },
   {
@@ -556,6 +573,7 @@
     "funds": null,
     "party_support": null,
     "xp": null,
+    "campaign_fund": null,
     "note": "Draft 2026-10-12: Mayors, local Kōenkai and taxpayers gain; no organization loses standing. Rebalanced 2026-10-13 (draft): party-tier organizations now follow the player's party lean (Balance tab)."
   },
   {
@@ -582,6 +600,7 @@
     "funds": null,
     "party_support": null,
     "xp": null,
+    "campaign_fund": null,
     "note": "Draft 2026-10-12: supporters disappointed, opponents relieved."
   },
   {
@@ -600,6 +619,7 @@
     "funds": null,
     "party_support": null,
     "xp": null,
+    "campaign_fund": null,
     "note": "Draft 2026-10-12: The Family Network welcomes it; no organization loses standing. Rebalanced 2026-10-13 (draft): party-tier organizations now follow the player's party lean (Balance tab)."
   },
   {
@@ -618,6 +638,7 @@
     "funds": null,
     "party_support": null,
     "xp": null,
+    "campaign_fund": null,
     "note": "Draft 2026-10-12: supporters disappointed, opponents relieved."
   },
   {
@@ -640,6 +661,7 @@
     "funds": null,
     "party_support": null,
     "xp": null,
+    "campaign_fund": null,
     "note": "Draft 2026-10-12: Fishers and commuters gain; no organization loses standing. Rebalanced 2026-10-13 (draft): party-tier organizations now follow the player's party lean (Balance tab)."
   },
   {
@@ -662,6 +684,7 @@
     "funds": null,
     "party_support": null,
     "xp": null,
+    "campaign_fund": null,
     "note": "Draft 2026-10-12: supporters disappointed, opponents relieved."
   },
   {
@@ -684,6 +707,7 @@
     "funds": null,
     "party_support": null,
     "xp": null,
+    "campaign_fund": null,
     "note": "Draft 2026-10-12: Media and consumer watchdogs gain; no organization loses standing. Rebalanced 2026-10-13 (draft): party-tier organizations now follow the player's party lean (Balance tab)."
   },
   {
@@ -706,6 +730,7 @@
     "funds": null,
     "party_support": null,
     "xp": null,
+    "campaign_fund": null,
     "note": "Draft 2026-10-12: supporters disappointed, opponents relieved."
   },
   {
@@ -732,6 +757,7 @@
     "funds": null,
     "party_support": null,
     "xp": null,
+    "campaign_fund": null,
     "note": "Draft 2026-10-12: Temples, shrines and traditionalists gain; no organization loses standing. Rebalanced 2026-10-13 (draft): party-tier organizations now follow the player's party lean (Balance tab)."
   },
   {
@@ -758,6 +784,7 @@
     "funds": null,
     "party_support": null,
     "xp": null,
+    "campaign_fund": null,
     "note": "Draft 2026-10-12: supporters disappointed, opponents relieved."
   },
   {
@@ -796,6 +823,7 @@
     "funds": null,
     "party_support": null,
     "xp": null,
+    "campaign_fund": null,
     "note": "Draft 2026-10-12: Members and districts gain; taxpayers and press call it pork. BO06 added: neighborhood projects get funded. Rebalanced 2026-10-13 (draft): party-tier organizations now follow the player's party lean (Balance tab)."
   },
   {
@@ -809,6 +837,7 @@
     "funds": 2000.0,
     "party_support": null,
     "xp": null,
+    "campaign_fund": null,
     "note": "Draft 2026-10-12: Your own district grant."
   },
   {
@@ -847,6 +876,7 @@
     "funds": null,
     "party_support": null,
     "xp": null,
+    "campaign_fund": null,
     "note": "Draft 2026-10-12: supporters disappointed, opponents relieved. BO06 added: the grants it hoped for are lost."
   },
   {
@@ -877,6 +907,7 @@
     "funds": null,
     "party_support": null,
     "xp": null,
+    "campaign_fund": null,
     "note": "Draft 2026-10-12: Tech, students and business gain; artisans feel left behind. Rebalanced 2026-10-13 (draft): party-tier organizations now follow the player's party lean (Balance tab)."
   },
   {
@@ -907,6 +938,7 @@
     "funds": null,
     "party_support": null,
     "xp": null,
+    "campaign_fund": null,
     "note": "Draft 2026-10-12: supporters disappointed, opponents relieved."
   },
   {
@@ -941,6 +973,7 @@
     "funds": null,
     "party_support": null,
     "xp": null,
+    "campaign_fund": null,
     "note": "Draft 2026-10-12: Security-minded groups gain; press, finance and consumer groups object. Rebalanced 2026-10-13 (draft): party-tier organizations now follow the player's party lean (Balance tab)."
   },
   {
@@ -975,6 +1008,7 @@
     "funds": null,
     "party_support": null,
     "xp": null,
+    "campaign_fund": null,
     "note": "Draft 2026-10-12: supporters disappointed, opponents relieved."
   },
   {
@@ -1009,6 +1043,7 @@
     "funds": null,
     "party_support": null,
     "xp": null,
+    "campaign_fund": null,
     "note": "Draft 2026-10-12: Students and city voters gain; families, traditionalists and shrines object. Rebalanced 2026-10-13 (draft): party-tier organizations now follow the player's party lean (Balance tab)."
   },
   {
@@ -1043,6 +1078,7 @@
     "funds": null,
     "party_support": null,
     "xp": null,
+    "campaign_fund": null,
     "note": "Draft 2026-10-12: supporters disappointed, opponents relieved."
   },
   {
@@ -1089,6 +1125,7 @@
     "funds": null,
     "party_support": null,
     "xp": null,
+    "campaign_fund": null,
     "note": "Draft 2026-10-12: Veterans and traditionalists gain; mayors, press, students, innovators, voters and consumer watchdogs lose. Rebalanced 2026-10-13 (draft): party-tier organizations now follow the player's party lean (Balance tab)."
   },
   {
@@ -1135,6 +1172,7 @@
     "funds": null,
     "party_support": null,
     "xp": null,
+    "campaign_fund": null,
     "note": "Draft 2026-10-12: supporters disappointed, opponents relieved."
   },
   {
@@ -1157,6 +1195,7 @@
     "funds": null,
     "party_support": null,
     "xp": null,
+    "campaign_fund": null,
     "note": "Draft 2026-10-12: Veterans gain; the Labor Federation objects. Rebalanced 2026-10-13 (draft): party-tier organizations now follow the player's party lean (Balance tab)."
   },
   {
@@ -1179,6 +1218,7 @@
     "funds": null,
     "party_support": null,
     "xp": null,
+    "campaign_fund": null,
     "note": "Draft 2026-10-12: supporters disappointed, opponents relieved."
   },
   {
@@ -1213,6 +1253,7 @@
     "funds": null,
     "party_support": null,
     "xp": null,
+    "campaign_fund": null,
     "note": "Draft 2026-10-12: Exporters gain; farmers face EU dairy and wine. Rebalanced 2026-10-13 (draft): party-tier organizations now follow the player's party lean (Balance tab)."
   },
   {
@@ -1247,6 +1288,7 @@
     "funds": null,
     "party_support": null,
     "xp": null,
+    "campaign_fund": null,
     "note": "Draft 2026-10-12: supporters disappointed, opponents relieved."
   },
   {
@@ -1281,6 +1323,7 @@
     "funds": null,
     "party_support": null,
     "xp": null,
+    "campaign_fund": null,
     "note": "Draft 2026-10-12: Security and coastal groups gain; finance loses deals. Rebalanced 2026-10-13 (draft): party-tier organizations now follow the player's party lean (Balance tab)."
   },
   {
@@ -1315,6 +1358,7 @@
     "funds": null,
     "party_support": null,
     "xp": null,
+    "campaign_fund": null,
     "note": "Draft 2026-10-12: supporters disappointed, opponents relieved."
   },
   {
@@ -1341,6 +1385,7 @@
     "funds": null,
     "party_support": null,
     "xp": null,
+    "campaign_fund": null,
     "note": "Draft 2026-10-12: Tourism businesses gain; traditionalists wary. Rebalanced 2026-10-13 (draft): party-tier organizations now follow the player's party lean (Balance tab)."
   },
   {
@@ -1367,6 +1412,7 @@
     "funds": null,
     "party_support": null,
     "xp": null,
+    "campaign_fund": null,
     "note": "Draft 2026-10-12: supporters disappointed, opponents relieved."
   },
   {
@@ -1397,6 +1443,7 @@
     "funds": null,
     "party_support": null,
     "xp": null,
+    "campaign_fund": null,
     "note": "Draft 2026-10-12: Fishers and small business gain; veterans and traditionalists object. Rebalanced 2026-10-13 (draft): party-tier organizations now follow the player's party lean (Balance tab)."
   },
   {
@@ -1427,6 +1474,7 @@
     "funds": null,
     "party_support": null,
     "xp": null,
+    "campaign_fund": null,
     "note": "Draft 2026-10-12: supporters disappointed, opponents relieved."
   },
   {
@@ -1461,6 +1509,7 @@
     "funds": null,
     "party_support": null,
     "xp": null,
+    "campaign_fund": null,
     "note": "Draft 2026-10-12: Industry gains; fishers and consumer groups fear the risk. Rebalanced 2026-10-13 (draft): party-tier organizations now follow the player's party lean (Balance tab)."
   },
   {
@@ -1474,6 +1523,7 @@
     "funds": 1000.0,
     "party_support": null,
     "xp": null,
+    "campaign_fund": null,
     "note": "Draft 2026-10-12: Cheaper power for the office."
   },
   {
@@ -1508,6 +1558,7 @@
     "funds": null,
     "party_support": null,
     "xp": null,
+    "campaign_fund": null,
     "note": "Draft 2026-10-12: supporters disappointed, opponents relieved."
   },
   {
@@ -1554,6 +1605,7 @@
     "funds": null,
     "party_support": null,
     "xp": null,
+    "campaign_fund": null,
     "note": "Draft 2026-10-12: Business and mayors gain; families and temples object. BO06 added: a casino resort is a neighborhood worry. Rebalanced 2026-10-13 (draft): party-tier organizations now follow the player's party lean (Balance tab)."
   },
   {
@@ -1600,6 +1652,7 @@
     "funds": null,
     "party_support": null,
     "xp": null,
+    "campaign_fund": null,
     "note": "Draft 2026-10-12: supporters disappointed, opponents relieved. BO06 added: the neighborhood is spared a casino."
   },
   {
@@ -1634,6 +1687,7 @@
     "funds": null,
     "party_support": null,
     "xp": null,
+    "campaign_fund": null,
     "note": "Draft 2026-10-12: Watchdogs gain; members and koenkai lose referrals. Rebalanced 2026-10-13 (draft): party-tier organizations now follow the player's party lean (Balance tab)."
   },
   {
@@ -1668,6 +1722,7 @@
     "funds": null,
     "party_support": null,
     "xp": null,
+    "campaign_fund": null,
     "note": "Draft 2026-10-12: supporters disappointed, opponents relieved."
   },
   {
@@ -1702,6 +1757,7 @@
     "funds": null,
     "party_support": null,
     "xp": null,
+    "campaign_fund": null,
     "note": "Draft 2026-10-12: Workers and students gain; employers pay. Rebalanced 2026-10-13 (draft): party-tier organizations now follow the player's party lean (Balance tab)."
   },
   {
@@ -1736,6 +1792,7 @@
     "funds": null,
     "party_support": null,
     "xp": null,
+    "campaign_fund": null,
     "note": "Draft 2026-10-12: supporters disappointed, opponents relieved."
   },
   {
@@ -1762,6 +1819,7 @@
     "funds": null,
     "party_support": null,
     "xp": null,
+    "campaign_fund": null,
     "note": "Draft 2026-10-12: Watchdogs gain; Members of Parliament lose control of districts. Rebalanced 2026-10-13 (draft): party-tier organizations now follow the player's party lean (Balance tab)."
   },
   {
@@ -1788,6 +1846,7 @@
     "funds": null,
     "party_support": null,
     "xp": null,
+    "campaign_fund": null,
     "note": "Draft 2026-10-12: supporters disappointed, opponents relieved."
   },
   {
@@ -1822,6 +1881,7 @@
     "funds": null,
     "party_support": null,
     "xp": null,
+    "campaign_fund": null,
     "note": "Draft 2026-10-12: Traditionalists gain; students and city voters object. Rebalanced 2026-10-13 (draft): party-tier organizations now follow the player's party lean (Balance tab)."
   },
   {
@@ -1856,6 +1916,7 @@
     "funds": null,
     "party_support": null,
     "xp": null,
+    "campaign_fund": null,
     "note": "Draft 2026-10-12: supporters disappointed, opponents relieved."
   },
   {
@@ -1886,6 +1947,7 @@
     "funds": null,
     "party_support": null,
     "xp": null,
+    "campaign_fund": null,
     "note": "Draft 2026-10-12: City voters gain; traditionalists and veterans object. Rebalanced 2026-10-13 (draft): party-tier organizations now follow the player's party lean (Balance tab)."
   },
   {
@@ -1916,6 +1978,7 @@
     "funds": null,
     "party_support": null,
     "xp": null,
+    "campaign_fund": null,
     "note": "Draft 2026-10-12: supporters disappointed, opponents relieved."
   },
   {
@@ -1946,6 +2009,7 @@
     "funds": null,
     "party_support": null,
     "xp": null,
+    "campaign_fund": null,
     "note": "Draft 2026-10-13: Ainu groups and shrines gain; business and rural towns object. Rebalanced 2026-10-13 (draft): party-tier organizations now follow the player's party lean (Balance tab)."
   },
   {
@@ -1976,6 +2040,7 @@
     "funds": null,
     "party_support": null,
     "xp": null,
+    "campaign_fund": null,
     "note": "Draft 2026-10-13: supporters disappointed, opponents relieved."
   },
   {
@@ -2006,6 +2071,7 @@
     "funds": null,
     "party_support": null,
     "xp": null,
+    "campaign_fund": null,
     "note": "Draft 2026-10-13: Rural towns, care and mayors gain; taxpayers pay. Rebalanced 2026-10-13 (draft): party-tier organizations now follow the player's party lean (Balance tab)."
   },
   {
@@ -2036,6 +2102,7 @@
     "funds": null,
     "party_support": null,
     "xp": null,
+    "campaign_fund": null,
     "note": "Draft 2026-10-13: supporters disappointed, opponents relieved."
   },
   {
@@ -2066,6 +2133,7 @@
     "funds": null,
     "party_support": null,
     "xp": null,
+    "campaign_fund": null,
     "note": "Draft 2026-10-13: Tech and finance gain; press and consumer groups worry about privacy. Rebalanced 2026-10-13 (draft): party-tier organizations now follow the player's party lean (Balance tab)."
   },
   {
@@ -2096,6 +2164,7 @@
     "funds": null,
     "party_support": null,
     "xp": null,
+    "campaign_fund": null,
     "note": "Draft 2026-10-13: supporters disappointed, opponents relieved."
   },
   {
@@ -2114,6 +2183,7 @@
     "funds": null,
     "party_support": null,
     "xp": null,
+    "campaign_fund": null,
     "note": "Draft 2026-10-13: The press gains; no organization loses standing. Rebalanced 2026-10-13 (draft): party-tier organizations now follow the player's party lean (Balance tab)."
   },
   {
@@ -2132,6 +2202,7 @@
     "funds": null,
     "party_support": null,
     "xp": null,
+    "campaign_fund": null,
     "note": "Draft 2026-10-13: supporters disappointed, opponents relieved."
   },
   {
@@ -2166,6 +2237,7 @@
     "funds": null,
     "party_support": null,
     "xp": null,
+    "campaign_fund": null,
     "note": "Draft 2026-10-13: Watchdogs, press and taxpayers gain; business and Members of Parliament lose fundraising freedom. Rebalanced 2026-10-13 (draft): party-tier organizations now follow the player's party lean (Balance tab)."
   },
   {
@@ -2200,6 +2272,7 @@
     "funds": null,
     "party_support": null,
     "xp": null,
+    "campaign_fund": null,
     "note": "Draft 2026-10-13: supporters disappointed, opponents relieved."
   },
   {
@@ -2242,6 +2315,7 @@
     "funds": null,
     "party_support": null,
     "xp": null,
+    "campaign_fund": null,
     "note": "Draft 2026-10-13: Business and taxpayers gain; mayors, students and care lose. Rebalanced 2026-10-13 (draft): party-tier organizations now follow the player's party lean (Balance tab)."
   },
   {
@@ -2284,6 +2358,7 @@
     "funds": null,
     "party_support": null,
     "xp": null,
+    "campaign_fund": null,
     "note": "Draft 2026-10-13: supporters disappointed, opponents relieved."
   },
   {
@@ -2334,6 +2409,7 @@
     "funds": null,
     "party_support": null,
     "xp": null,
+    "campaign_fund": null,
     "note": "Draft 2026-10-13: Innovators, students and cities gain; business, farmers and taxpayers pay. Rebalanced 2026-10-13 (draft): party-tier organizations now follow the player's party lean (Balance tab)."
   },
   {
@@ -2384,6 +2460,7 @@
     "funds": null,
     "party_support": null,
     "xp": null,
+    "campaign_fund": null,
     "note": "Draft 2026-10-13: supporters disappointed, opponents relieved."
   },
   {
@@ -2410,6 +2487,7 @@
     "funds": null,
     "party_support": null,
     "xp": null,
+    "campaign_fund": null,
     "note": "Draft 2026-10-13: Fishers and consumers gain; small operators face new costs. Rebalanced 2026-10-13 (draft): party-tier organizations now follow the player's party lean (Balance tab)."
   },
   {
@@ -2436,6 +2514,7 @@
     "funds": null,
     "party_support": null,
     "xp": null,
+    "campaign_fund": null,
     "note": "Draft 2026-10-13: supporters disappointed, opponents relieved."
   },
   {
@@ -2482,6 +2561,7 @@
     "funds": null,
     "party_support": null,
     "xp": null,
+    "campaign_fund": null,
     "note": "Draft 2026-10-13: Veterans, industry and labor gain; taxpayers and consumers pay. Rebalanced 2026-10-13 (draft): party-tier organizations now follow the player's party lean (Balance tab)."
   },
   {
@@ -2528,6 +2608,7 @@
     "funds": null,
     "party_support": null,
     "xp": null,
+    "campaign_fund": null,
     "note": "Draft 2026-10-13: supporters disappointed, opponents relieved."
   },
   {
@@ -2546,6 +2627,7 @@
     "funds": null,
     "party_support": null,
     "xp": null,
+    "campaign_fund": null,
     "note": "Draft 2026-10-13: Members of Parliament gain; no organization loses standing. Rebalanced 2026-10-13 (draft): party-tier organizations now follow the player's party lean (Balance tab)."
   },
   {
@@ -2564,6 +2646,7 @@
     "funds": null,
     "party_support": null,
     "xp": null,
+    "campaign_fund": null,
     "note": "Draft 2026-10-13: supporters disappointed, opponents relieved."
   },
   {
@@ -2590,6 +2673,7 @@
     "funds": null,
     "party_support": null,
     "xp": null,
+    "campaign_fund": null,
     "note": "Draft 2026-10-13: Business gains; traditionalists and Ainu groups wary of border sharing. Rebalanced 2026-10-13 (draft): party-tier organizations now follow the player's party lean (Balance tab)."
   },
   {
@@ -2616,6 +2700,7 @@
     "funds": null,
     "party_support": null,
     "xp": null,
+    "campaign_fund": null,
     "note": "Draft 2026-10-13: supporters disappointed, opponents relieved."
   },
   {
@@ -2650,6 +2735,7 @@
     "funds": null,
     "party_support": null,
     "xp": null,
+    "campaign_fund": null,
     "note": "Draft 2026-10-13: Industry gains; fishers and Ainu groups object to island development. Rebalanced 2026-10-13 (draft): party-tier organizations now follow the player's party lean (Balance tab)."
   },
   {
@@ -2684,6 +2770,7 @@
     "funds": null,
     "party_support": null,
     "xp": null,
+    "campaign_fund": null,
     "note": "Draft 2026-10-13: supporters disappointed, opponents relieved."
   },
   {
@@ -2726,6 +2813,7 @@
     "funds": null,
     "party_support": null,
     "xp": null,
+    "campaign_fund": null,
     "note": "Draft 2026-10-13: Business and consumers gain; farmers, labor and veterans object. Rebalanced 2026-10-13 (draft): party-tier organizations now follow the player's party lean (Balance tab)."
   },
   {
@@ -2768,6 +2856,7 @@
     "funds": null,
     "party_support": null,
     "xp": null,
+    "campaign_fund": null,
     "note": "Draft 2026-10-13: supporters disappointed, opponents relieved."
   },
   {
@@ -2798,6 +2887,7 @@
     "funds": null,
     "party_support": null,
     "xp": null,
+    "campaign_fund": null,
     "note": "Draft 2026-10-13: Farmers, traditionalists and rural towns gain; taxpayers pay. Rebalanced 2026-10-13 (draft): party-tier organizations now follow the player's party lean (Balance tab)."
   },
   {
@@ -2828,6 +2918,7 @@
     "funds": null,
     "party_support": null,
     "xp": null,
+    "campaign_fund": null,
     "note": "Draft 2026-10-13: supporters disappointed, opponents relieved."
   },
   {
@@ -2850,6 +2941,7 @@
     "funds": null,
     "party_support": null,
     "xp": null,
+    "campaign_fund": null,
     "note": "Draft 2026-10-13: Students and families gain; no organization loses standing. Rebalanced 2026-10-13 (draft): party-tier organizations now follow the player's party lean (Balance tab)."
   },
   {
@@ -2872,6 +2964,7 @@
     "funds": null,
     "party_support": null,
     "xp": null,
+    "campaign_fund": null,
     "note": "Draft 2026-10-13: supporters disappointed, opponents relieved."
   },
   {
@@ -2910,6 +3003,7 @@
     "funds": null,
     "party_support": null,
     "xp": null,
+    "campaign_fund": null,
     "note": "Draft 2026-10-13: Labor, students and Ainu groups gain; business and small employers object. Rebalanced 2026-10-13 (draft): party-tier organizations now follow the player's party lean (Balance tab)."
   },
   {
@@ -2948,6 +3042,7 @@
     "funds": null,
     "party_support": null,
     "xp": null,
+    "campaign_fund": null,
     "note": "Draft 2026-10-13: supporters disappointed, opponents relieved."
   },
   {
@@ -2986,6 +3081,7 @@
     "funds": null,
     "party_support": null,
     "xp": null,
+    "campaign_fund": null,
     "note": "Draft 2026-10-13: Families, labor and care gain; employers pay. Rebalanced 2026-10-13 (draft): party-tier organizations now follow the player's party lean (Balance tab)."
   },
   {
@@ -3024,6 +3120,7 @@
     "funds": null,
     "party_support": null,
     "xp": null,
+    "campaign_fund": null,
     "note": "Draft 2026-10-13: supporters disappointed, opponents relieved."
   },
   {
@@ -3062,6 +3159,7 @@
     "funds": null,
     "party_support": null,
     "xp": null,
+    "campaign_fund": null,
     "note": "Draft 2026-10-13: Veterans, cities and tech gain; press, consumers and students object. Rebalanced 2026-10-13 (draft): party-tier organizations now follow the player's party lean (Balance tab)."
   },
   {
@@ -3100,6 +3198,7 @@
     "funds": null,
     "party_support": null,
     "xp": null,
+    "campaign_fund": null,
     "note": "Draft 2026-10-13: supporters disappointed, opponents relieved."
   },
   {
@@ -3138,6 +3237,7 @@
     "funds": null,
     "party_support": null,
     "xp": null,
+    "campaign_fund": null,
     "note": "Draft 2026-10-13: Taxpayers and business gain; mayors, neighborhoods and rural towns lose. Rebalanced 2026-10-13 (draft): party-tier organizations now follow the player's party lean (Balance tab)."
   },
   {
@@ -3176,6 +3276,7 @@
     "funds": null,
     "party_support": null,
     "xp": null,
+    "campaign_fund": null,
     "note": "Draft 2026-10-13: supporters disappointed, opponents relieved."
   },
   {
@@ -3206,6 +3307,7 @@
     "funds": null,
     "party_support": null,
     "xp": null,
+    "campaign_fund": null,
     "note": "Draft 2026-10-13: Students, press and voters gain; Members of Parliament lose control. Rebalanced 2026-10-13 (draft): party-tier organizations now follow the player's party lean (Balance tab)."
   },
   {
@@ -3236,6 +3338,7 @@
     "funds": null,
     "party_support": null,
     "xp": null,
+    "campaign_fund": null,
     "note": "Draft 2026-10-13: supporters disappointed, opponents relieved."
   },
   {
@@ -3274,6 +3377,7 @@
     "funds": null,
     "party_support": null,
     "xp": null,
+    "campaign_fund": null,
     "note": "Draft 2026-12-14: Harbors, shops and shoppers gain; mayors, neighborhoods and care services lose the revenue."
   },
   {
@@ -3312,6 +3416,7 @@
     "funds": null,
     "party_support": null,
     "xp": null,
+    "campaign_fund": null,
     "note": "Draft 2026-12-14: supporters disappointed, opponents relieved."
   },
   {
@@ -3346,6 +3451,7 @@
     "funds": null,
     "party_support": null,
     "xp": null,
+    "campaign_fund": null,
     "note": "Draft 2026-12-14: Media, consumers and innovators gain; taxpayers and unions carry the cost."
   },
   {
@@ -3380,6 +3486,7 @@
     "funds": null,
     "party_support": null,
     "xp": null,
+    "campaign_fund": null,
     "note": "Draft 2026-12-14: reformers disappointed, taxpayers and unions relieved."
   },
   {
@@ -3422,6 +3529,7 @@
     "funds": null,
     "party_support": null,
     "xp": null,
+    "campaign_fund": null,
     "note": "Draft 2026-12-14: Chambers, innovators, taxpayers and rural revitalization gain; mayors, small businesses and unions carry the cost."
   },
   {
@@ -3464,6 +3572,7 @@
     "funds": null,
     "party_support": null,
     "xp": null,
+    "campaign_fund": null,
     "note": "Draft 2026-12-14: reformers disappointed, mayors, small haulers and unions relieved."
   },
   {
@@ -3502,6 +3611,7 @@
     "funds": null,
     "party_support": null,
     "xp": null,
+    "campaign_fund": null,
     "note": "Draft 2026-12-14: Traditional-values groups and neighborhood associations gain; taxpayers, unions, students and mayors carry the cost."
   },
   {
@@ -3540,6 +3650,7 @@
     "funds": null,
     "party_support": null,
     "xp": null,
+    "campaign_fund": null,
     "note": "Draft 2026-12-14: traditionalists disappointed; taxpayers, unions, students and mayors relieved."
   }
 ]

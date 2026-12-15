@@ -8786,6 +8786,11 @@ func _apply_law_effect_rows(rows: Array) -> void:
 			_apply_meta_reward(name, int(deltas[name]))
 		_cause = ""
 		_move_xp(StatuteBook.xp_delta(row))
+		var fund_delta := StatuteBook.campaign_fund_delta(row)
+		if fund_delta > 0:
+			campaign_fund = int(CampaignOffice.fund_after_income(campaign_fund, fund_delta)["fund"])
+		elif fund_delta < 0:
+			campaign_fund = maxi(0, campaign_fund + fund_delta)
 
 
 ## Every segment favorability change goes through here, clamped 0-100

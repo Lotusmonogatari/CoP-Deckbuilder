@@ -184,6 +184,13 @@ static func xp_delta(row: Dictionary) -> int:
 	return 0 if raw == null else int(raw)
 
 
+## A row's campaign fund change in 円 (blank = 0). Positive money goes into the
+## fund up to its limit; negative money comes out, never below zero.
+static func campaign_fund_delta(row: Dictionary) -> int:
+	var raw: Variant = row.get("campaign_fund")
+	return 0 if raw == null else int(raw)
+
+
 ## How a party-tier organisation (Party Headquarters, Party Faction: the
 ## Boosters tab's tier "Party") reacts to a law, from where the PLAYER'S OWN
 ## party stood on the bill (2026-10-13, Cameron): it follows the party's lean,

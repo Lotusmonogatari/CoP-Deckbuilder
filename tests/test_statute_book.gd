@@ -81,6 +81,20 @@ func test_recording_a_vote_applies_its_once_effects() -> void:
 		"only the Passed row applies")
 
 
+func test_a_law_can_add_to_and_take_from_the_campaign_fund() -> void:
+	assert_eq(StatuteBook.campaign_fund_delta({"campaign_fund": null}), 0)
+	assert_eq(StatuteBook.campaign_fund_delta({}), 0)
+	GameState.campaign_fund = 1000
+	DataDB.law_effects = [
+		{"law_id": "LW01", "bill_id": "BI01", "outcome": "Passed", "timing": null, "effects": null, "campaign_fund": 5000},
+		{"law_id": "LW02", "bill_id": "BI02", "outcome": "Passed", "timing": null, "effects": null, "campaign_fund": -999999},
+	]
+	GameState.record_floor_vote({"bill_id": "BI01"}, _result(true), "Yes")
+	assert_eq(GameState.campaign_fund, 6000, "a gain goes into the fund")
+	GameState.record_floor_vote({"bill_id": "BI02"}, _result(true), "Yes")
+	assert_eq(GameState.campaign_fund, 0, "a loss never takes the fund below zero")
+
+
 func test_a_bill_is_never_recorded_twice() -> void:
 	DataDB.law_effects = [{"law_id": "LW01", "bill_id": "BI01", "outcome": "Passed",
 		"timing": null, "effects": null, "reputation": 2}]

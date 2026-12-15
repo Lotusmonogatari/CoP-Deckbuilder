@@ -3553,3 +3553,7 @@ Correction (2026-12-14, Cameron): BI56's Media Ambush-first order and its 53-Yes
 | Decision scenes | Follow If **`law_passed`**: the follow-up comes only once the vote its earlier scene started has passed. Scenes fire once. |
 | Tests | `tests/test_plays_if.gd` (14): the lean matrix, skip, last-stage skip, the lock after a loss, the level whip, the briefing, `law_passed`, and a whole real bill level. |
 | Check tier | Quick. Passing: `test_plays_if`, level runner, runner snapshot, briefing (and wording, contrast), `level_briefing_test` click test, whip scenes, whip pick, vote whip, decision scenes, decision clash, stage rules columns, stage routing, bill stages, stage transition, canon names, spoken terms; the export says "No errors". Not run: the other click tests, a bot trial, the full gate. No level uses Plays If yet: the BI57 and BI58 rooms come with the content team's package. |
+
+## A Law Effects column for the campaign fund (2026-12-15, Cameron; branch `claude/clever-goodall-aagrc8`)
+
+Cameron chose a new column (option B) so a law can pay or take from the campaign fund. **Law Effects** gets an optional **Campaign fund** column (a number in 円): a plus goes into the fund up to its limit, a minus comes out and never takes it below 0. **Funds** still means the player's own money and **XP** is Political Capital. The law's pop-up shows it as "Campaign fund +##円". New: `StatuteBook.campaign_fund_delta`, one test in `test_statute_book`. Quick checks: export "No errors", `test_statute_book`.
