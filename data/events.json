@@ -21,7 +21,8 @@
     ],
     "location": "District",
     "needs_place": null,
-    "lead_organizations": null
+    "lead_organizations": null,
+    "after_law": null
   },
   {
     "event_id": "EV02",
@@ -49,7 +50,8 @@
     ],
     "lead_organizations": [
       "BO19"
-    ]
+    ],
+    "after_law": null
   },
   {
     "event_id": "EV03",
@@ -71,7 +73,8 @@
     "seasons": null,
     "location": "Either",
     "needs_place": null,
-    "lead_organizations": null
+    "lead_organizations": null,
+    "after_law": null
   },
   {
     "event_id": "EV04",
@@ -93,7 +96,8 @@
     "seasons": null,
     "location": "Capitol",
     "needs_place": null,
-    "lead_organizations": null
+    "lead_organizations": null,
+    "after_law": null
   },
   {
     "event_id": "EV05",
@@ -115,7 +119,8 @@
     "seasons": null,
     "location": "District",
     "needs_place": null,
-    "lead_organizations": null
+    "lead_organizations": null,
+    "after_law": null
   },
   {
     "event_id": "EV06",
@@ -137,7 +142,8 @@
     "seasons": null,
     "location": "District",
     "needs_place": null,
-    "lead_organizations": null
+    "lead_organizations": null,
+    "after_law": null
   },
   {
     "event_id": "EV11",
@@ -159,7 +165,8 @@
     "seasons": null,
     "location": "Capitol",
     "needs_place": null,
-    "lead_organizations": null
+    "lead_organizations": null,
+    "after_law": null
   },
   {
     "event_id": "EV12",
@@ -183,7 +190,8 @@
     "needs_place": [
       "station"
     ],
-    "lead_organizations": null
+    "lead_organizations": null,
+    "after_law": null
   },
   {
     "event_id": "EV13",
@@ -207,7 +215,8 @@
     "needs_place": [
       "festival"
     ],
-    "lead_organizations": null
+    "lead_organizations": null,
+    "after_law": null
   },
   {
     "event_id": "EV14",
@@ -229,7 +238,8 @@
     "seasons": null,
     "location": "Either",
     "needs_place": null,
-    "lead_organizations": null
+    "lead_organizations": null,
+    "after_law": null
   },
   {
     "event_id": "EV15",
@@ -251,7 +261,8 @@
     "seasons": null,
     "location": "District",
     "needs_place": null,
-    "lead_organizations": null
+    "lead_organizations": null,
+    "after_law": null
   },
   {
     "event_id": "EV16",
@@ -273,7 +284,8 @@
     "seasons": null,
     "location": "Capitol",
     "needs_place": null,
-    "lead_organizations": null
+    "lead_organizations": null,
+    "after_law": null
   },
   {
     "event_id": "EV17",
@@ -297,7 +309,8 @@
     "needs_place": [
       "landmark"
     ],
-    "lead_organizations": null
+    "lead_organizations": null,
+    "after_law": null
   },
   {
     "event_id": "EV18",
@@ -319,7 +332,8 @@
     "seasons": null,
     "location": "Capitol",
     "needs_place": null,
-    "lead_organizations": null
+    "lead_organizations": null,
+    "after_law": null
   },
   {
     "event_id": "EV19",
@@ -341,7 +355,8 @@
     "seasons": null,
     "location": "District",
     "needs_place": null,
-    "lead_organizations": null
+    "lead_organizations": null,
+    "after_law": null
   },
   {
     "event_id": "EV20",
@@ -365,7 +380,8 @@
     "needs_place": [
       "travel_route"
     ],
-    "lead_organizations": null
+    "lead_organizations": null,
+    "after_law": null
   },
   {
     "event_id": "EV21",
@@ -387,7 +403,8 @@
     "seasons": null,
     "location": "District",
     "needs_place": null,
-    "lead_organizations": null
+    "lead_organizations": null,
+    "after_law": null
   },
   {
     "event_id": "EV22",
@@ -409,7 +426,8 @@
     "seasons": null,
     "location": "Capitol",
     "needs_place": null,
-    "lead_organizations": null
+    "lead_organizations": null,
+    "after_law": null
   },
   {
     "event_id": "EV23",
@@ -431,7 +449,8 @@
     "seasons": null,
     "location": "Capitol",
     "needs_place": null,
-    "lead_organizations": null
+    "lead_organizations": null,
+    "after_law": null
   },
   {
     "event_id": "EV24",
@@ -455,7 +474,8 @@
     "needs_place": [
       "school"
     ],
-    "lead_organizations": null
+    "lead_organizations": null,
+    "after_law": null
   },
   {
     "event_id": "EV25",
@@ -477,7 +497,8 @@
     "seasons": null,
     "location": "Capitol",
     "needs_place": null,
-    "lead_organizations": null
+    "lead_organizations": null,
+    "after_law": null
   },
   {
     "event_id": "EV26",
@@ -501,7 +522,8 @@
     "needs_place": [
       "onsen_town"
     ],
-    "lead_organizations": null
+    "lead_organizations": null,
+    "after_law": null
   },
   {
     "event_id": "EV27",
@@ -525,7 +547,8 @@
     "needs_place": [
       "harbor"
     ],
-    "lead_organizations": null
+    "lead_organizations": null,
+    "after_law": null
   },
   {
     "event_id": "EV31",
@@ -547,7 +570,8 @@
     "seasons": null,
     "location": "District",
     "needs_place": null,
-    "lead_organizations": null
+    "lead_organizations": null,
+    "after_law": null
   },
   {
     "event_id": "EV32",
@@ -569,7 +593,8 @@
     "seasons": null,
     "location": "District",
     "needs_place": null,
-    "lead_organizations": null
+    "lead_organizations": null,
+    "after_law": null
   },
   {
     "event_id": "EV33",
@@ -591,7 +616,8 @@
     "seasons": null,
     "location": "Either",
     "needs_place": null,
-    "lead_organizations": null
+    "lead_organizations": null,
+    "after_law": null
   },
   {
     "event_id": "EV34",
@@ -613,7 +639,8 @@
     "seasons": null,
     "location": "District",
     "needs_place": null,
-    "lead_organizations": null
+    "lead_organizations": null,
+    "after_law": null
   },
   {
     "event_id": "EV35",
@@ -637,7 +664,8 @@
     "needs_place": [
       "festival"
     ],
-    "lead_organizations": null
+    "lead_organizations": null,
+    "after_law": null
   },
   {
     "event_id": "EV36",
@@ -659,7 +687,8 @@
     "seasons": null,
     "location": "Either",
     "needs_place": null,
-    "lead_organizations": null
+    "lead_organizations": null,
+    "after_law": null
   },
   {
     "event_id": "EV37",
@@ -683,7 +712,8 @@
     "needs_place": [
       "school"
     ],
-    "lead_organizations": null
+    "lead_organizations": null,
+    "after_law": null
   },
   {
     "event_id": "EV38",
@@ -705,7 +735,8 @@
     "seasons": null,
     "location": "District",
     "needs_place": null,
-    "lead_organizations": null
+    "lead_organizations": null,
+    "after_law": null
   },
   {
     "event_id": "EV39",
@@ -729,7 +760,8 @@
     "needs_place": [
       "market"
     ],
-    "lead_organizations": null
+    "lead_organizations": null,
+    "after_law": null
   },
   {
     "event_id": "EV40",
@@ -751,7 +783,8 @@
     "seasons": null,
     "location": "District",
     "needs_place": null,
-    "lead_organizations": null
+    "lead_organizations": null,
+    "after_law": null
   },
   {
     "event_id": "EV41",
@@ -775,7 +808,8 @@
     ],
     "location": "District",
     "needs_place": null,
-    "lead_organizations": null
+    "lead_organizations": null,
+    "after_law": null
   },
   {
     "event_id": "EV42",
@@ -803,7 +837,8 @@
     "needs_place": [
       "school"
     ],
-    "lead_organizations": null
+    "lead_organizations": null,
+    "after_law": null
   },
   {
     "event_id": "EV43",
@@ -825,7 +860,8 @@
     "seasons": null,
     "location": "Either",
     "needs_place": null,
-    "lead_organizations": null
+    "lead_organizations": null,
+    "after_law": null
   },
   {
     "event_id": "EV44",
@@ -849,7 +885,8 @@
     "needs_place": null,
     "lead_organizations": [
       "BO01"
-    ]
+    ],
+    "after_law": null
   },
   {
     "event_id": "EV45",
@@ -871,7 +908,8 @@
     "seasons": null,
     "location": "Capitol",
     "needs_place": null,
-    "lead_organizations": null
+    "lead_organizations": null,
+    "after_law": null
   },
   {
     "event_id": "EV46",
@@ -893,7 +931,8 @@
     "seasons": null,
     "location": "Capitol",
     "needs_place": null,
-    "lead_organizations": null
+    "lead_organizations": null,
+    "after_law": null
   },
   {
     "event_id": "EV47",
@@ -915,7 +954,8 @@
     "seasons": null,
     "location": "Capitol",
     "needs_place": null,
-    "lead_organizations": null
+    "lead_organizations": null,
+    "after_law": null
   },
   {
     "event_id": "EV48",
@@ -943,7 +983,8 @@
     "needs_place": [
       "landmark"
     ],
-    "lead_organizations": null
+    "lead_organizations": null,
+    "after_law": null
   },
   {
     "event_id": "EV49",
@@ -970,7 +1011,8 @@
     "needs_place": [
       "ainu_site"
     ],
-    "lead_organizations": null
+    "lead_organizations": null,
+    "after_law": null
   },
   {
     "event_id": "EV50",
@@ -994,7 +1036,8 @@
     "needs_place": [
       "ainu_site"
     ],
-    "lead_organizations": null
+    "lead_organizations": null,
+    "after_law": null
   },
   {
     "event_id": "EV51",
@@ -1016,7 +1059,8 @@
     "seasons": null,
     "location": "District",
     "needs_place": null,
-    "lead_organizations": null
+    "lead_organizations": null,
+    "after_law": null
   },
   {
     "event_id": "EV52",
@@ -1042,7 +1086,8 @@
     ],
     "lead_organizations": [
       "BO11"
-    ]
+    ],
+    "after_law": null
   },
   {
     "event_id": "EV53",
@@ -1068,7 +1113,8 @@
     ],
     "lead_organizations": [
       "BO07"
-    ]
+    ],
+    "after_law": null
   },
   {
     "event_id": "EV54",
@@ -1092,7 +1138,8 @@
     "needs_place": null,
     "lead_organizations": [
       "BO05"
-    ]
+    ],
+    "after_law": null
   },
   {
     "event_id": "EV55",
@@ -1114,7 +1161,8 @@
     "seasons": null,
     "location": "Capitol",
     "needs_place": null,
-    "lead_organizations": null
+    "lead_organizations": null,
+    "after_law": null
   },
   {
     "event_id": "EV56",
@@ -1140,7 +1188,8 @@
     "needs_place": [
       "farmland"
     ],
-    "lead_organizations": null
+    "lead_organizations": null,
+    "after_law": null
   },
   {
     "event_id": "EV57",
@@ -1164,7 +1213,8 @@
     "needs_place": [
       "market"
     ],
-    "lead_organizations": null
+    "lead_organizations": null,
+    "after_law": null
   },
   {
     "event_id": "EV58",
@@ -1190,7 +1240,8 @@
     ],
     "lead_organizations": [
       "BO14"
-    ]
+    ],
+    "after_law": null
   },
   {
     "event_id": "EV59",
@@ -1214,7 +1265,8 @@
     "needs_place": null,
     "lead_organizations": [
       "BO23"
-    ]
+    ],
+    "after_law": null
   },
   {
     "event_id": "EV60",
@@ -1238,7 +1290,8 @@
     "needs_place": null,
     "lead_organizations": [
       "BO24"
-    ]
+    ],
+    "after_law": null
   },
   {
     "event_id": "EV61",
@@ -1262,7 +1315,8 @@
     "needs_place": null,
     "lead_organizations": [
       "BO26"
-    ]
+    ],
+    "after_law": null
   },
   {
     "event_id": "EV62",
@@ -1284,7 +1338,8 @@
     "seasons": null,
     "location": "District",
     "needs_place": null,
-    "lead_organizations": null
+    "lead_organizations": null,
+    "after_law": null
   },
   {
     "event_id": "EV63",
@@ -1308,7 +1363,8 @@
     "needs_place": [
       "harbor"
     ],
-    "lead_organizations": null
+    "lead_organizations": null,
+    "after_law": null
   },
   {
     "event_id": "EV64",
@@ -1330,7 +1386,8 @@
     "seasons": null,
     "location": "Capitol",
     "needs_place": null,
-    "lead_organizations": null
+    "lead_organizations": null,
+    "after_law": null
   },
   {
     "event_id": "EV65",
@@ -1352,7 +1409,8 @@
     "seasons": null,
     "location": "District",
     "needs_place": null,
-    "lead_organizations": null
+    "lead_organizations": null,
+    "after_law": null
   },
   {
     "event_id": "EV66",
@@ -1376,7 +1434,8 @@
     ],
     "location": "District",
     "needs_place": null,
-    "lead_organizations": null
+    "lead_organizations": null,
+    "after_law": null
   },
   {
     "event_id": "EV67",
@@ -1400,7 +1459,8 @@
     ],
     "location": "District",
     "needs_place": null,
-    "lead_organizations": null
+    "lead_organizations": null,
+    "after_law": null
   },
   {
     "event_id": "EV68",
@@ -1422,7 +1482,8 @@
     "seasons": null,
     "location": "District",
     "needs_place": null,
-    "lead_organizations": null
+    "lead_organizations": null,
+    "after_law": null
   },
   {
     "event_id": "EV69",
@@ -1449,7 +1510,8 @@
     "needs_place": [
       "farmland"
     ],
-    "lead_organizations": null
+    "lead_organizations": null,
+    "after_law": null
   },
   {
     "event_id": "EV70",
@@ -1471,7 +1533,8 @@
     "seasons": null,
     "location": "District",
     "needs_place": null,
-    "lead_organizations": null
+    "lead_organizations": null,
+    "after_law": null
   },
   {
     "event_id": "EV71",
@@ -1495,7 +1558,8 @@
     "needs_place": null,
     "lead_organizations": [
       "BO03"
-    ]
+    ],
+    "after_law": null
   },
   {
     "event_id": "EV72",
@@ -1519,7 +1583,8 @@
     ],
     "location": "District",
     "needs_place": null,
-    "lead_organizations": null
+    "lead_organizations": null,
+    "after_law": null
   },
   {
     "event_id": "EV73",
@@ -1541,7 +1606,8 @@
     "seasons": null,
     "location": "District",
     "needs_place": null,
-    "lead_organizations": null
+    "lead_organizations": null,
+    "after_law": null
   },
   {
     "event_id": "EV74",
@@ -1563,7 +1629,8 @@
     "seasons": null,
     "location": "District",
     "needs_place": null,
-    "lead_organizations": null
+    "lead_organizations": null,
+    "after_law": null
   },
   {
     "event_id": "EV75",
@@ -1585,7 +1652,8 @@
     "seasons": null,
     "location": "Capitol",
     "needs_place": null,
-    "lead_organizations": null
+    "lead_organizations": null,
+    "after_law": null
   },
   {
     "event_id": "EV76",
@@ -1607,7 +1675,8 @@
     "seasons": null,
     "location": "District",
     "needs_place": null,
-    "lead_organizations": null
+    "lead_organizations": null,
+    "after_law": null
   },
   {
     "event_id": "EV77",
@@ -1629,7 +1698,8 @@
     "seasons": null,
     "location": "District",
     "needs_place": null,
-    "lead_organizations": null
+    "lead_organizations": null,
+    "after_law": null
   },
   {
     "event_id": "EV78",
@@ -1653,7 +1723,8 @@
     "needs_place": null,
     "lead_organizations": [
       "BO22"
-    ]
+    ],
+    "after_law": null
   },
   {
     "event_id": "EV79",
@@ -1675,7 +1746,8 @@
     "seasons": null,
     "location": "District",
     "needs_place": null,
-    "lead_organizations": null
+    "lead_organizations": null,
+    "after_law": null
   },
   {
     "event_id": "EV80",
@@ -1697,7 +1769,8 @@
     "seasons": null,
     "location": "District",
     "needs_place": null,
-    "lead_organizations": null
+    "lead_organizations": null,
+    "after_law": null
   },
   {
     "event_id": "EV81",
@@ -1719,7 +1792,8 @@
     "seasons": null,
     "location": "District",
     "needs_place": null,
-    "lead_organizations": null
+    "lead_organizations": null,
+    "after_law": null
   },
   {
     "event_id": "EV82",
@@ -1743,7 +1817,8 @@
     "needs_place": [
       "energy_site"
     ],
-    "lead_organizations": null
+    "lead_organizations": null,
+    "after_law": null
   },
   {
     "event_id": "EV83",
@@ -1767,7 +1842,8 @@
     "needs_place": null,
     "lead_organizations": [
       "BO23"
-    ]
+    ],
+    "after_law": null
   },
   {
     "event_id": "EV84",
@@ -1791,7 +1867,8 @@
     "needs_place": null,
     "lead_organizations": [
       "BO23"
-    ]
+    ],
+    "after_law": null
   },
   {
     "event_id": "EV85",
@@ -1815,7 +1892,8 @@
     "needs_place": null,
     "lead_organizations": [
       "BO05"
-    ]
+    ],
+    "after_law": null
   },
   {
     "event_id": "EV86",
@@ -1841,7 +1919,8 @@
     ],
     "lead_organizations": [
       "BO05"
-    ]
+    ],
+    "after_law": null
   },
   {
     "event_id": "EV87",
@@ -1867,7 +1946,8 @@
     ],
     "lead_organizations": [
       "BO25"
-    ]
+    ],
+    "after_law": null
   },
   {
     "event_id": "EV88",
@@ -1891,7 +1971,8 @@
     "needs_place": null,
     "lead_organizations": [
       "BO25"
-    ]
+    ],
+    "after_law": null
   },
   {
     "event_id": "EV89",
@@ -1915,7 +1996,8 @@
     "needs_place": null,
     "lead_organizations": [
       "BO24"
-    ]
+    ],
+    "after_law": null
   },
   {
     "event_id": "EV90",
@@ -1942,7 +2024,8 @@
     "lead_organizations": [
       "BO12",
       "BO24"
-    ]
+    ],
+    "after_law": null
   },
   {
     "event_id": "EV91",
@@ -1966,7 +2049,8 @@
     "needs_place": null,
     "lead_organizations": [
       "BO16"
-    ]
+    ],
+    "after_law": null
   },
   {
     "event_id": "EV92",
@@ -1991,7 +2075,8 @@
     "lead_organizations": [
       "BO05",
       "BO16"
-    ]
+    ],
+    "after_law": null
   },
   {
     "event_id": "EV93",
@@ -2013,7 +2098,8 @@
     "seasons": null,
     "location": "District",
     "needs_place": null,
-    "lead_organizations": null
+    "lead_organizations": null,
+    "after_law": null
   },
   {
     "event_id": "EV94",
@@ -2039,7 +2125,8 @@
     ],
     "lead_organizations": [
       "BO15"
-    ]
+    ],
+    "after_law": null
   },
   {
     "event_id": "EV95",
@@ -2061,7 +2148,8 @@
     "seasons": null,
     "location": "Capitol",
     "needs_place": null,
-    "lead_organizations": null
+    "lead_organizations": null,
+    "after_law": null
   },
   {
     "event_id": "EV96",
@@ -2083,7 +2171,8 @@
     "seasons": null,
     "location": "Capitol",
     "needs_place": null,
-    "lead_organizations": null
+    "lead_organizations": null,
+    "after_law": null
   },
   {
     "event_id": "EV97",
@@ -2105,7 +2194,8 @@
     "seasons": null,
     "location": "Capitol",
     "needs_place": null,
-    "lead_organizations": null
+    "lead_organizations": null,
+    "after_law": null
   },
   {
     "event_id": "EV98",
@@ -2127,7 +2217,8 @@
     "seasons": null,
     "location": "Capitol",
     "needs_place": null,
-    "lead_organizations": null
+    "lead_organizations": null,
+    "after_law": null
   },
   {
     "event_id": "EV99",
@@ -2149,7 +2240,8 @@
     "seasons": null,
     "location": "Capitol",
     "needs_place": null,
-    "lead_organizations": null
+    "lead_organizations": null,
+    "after_law": null
   },
   {
     "event_id": "EV100",
@@ -2173,7 +2265,8 @@
     "needs_place": null,
     "lead_organizations": [
       "BO02"
-    ]
+    ],
+    "after_law": null
   },
   {
     "event_id": "EV101",
@@ -2195,7 +2288,8 @@
     "seasons": null,
     "location": "Capitol",
     "needs_place": null,
-    "lead_organizations": null
+    "lead_organizations": null,
+    "after_law": null
   },
   {
     "event_id": "EV102",
@@ -2217,7 +2311,8 @@
     "seasons": null,
     "location": "Capitol",
     "needs_place": null,
-    "lead_organizations": null
+    "lead_organizations": null,
+    "after_law": null
   },
   {
     "event_id": "EV103",
@@ -2239,7 +2334,8 @@
     "seasons": null,
     "location": "Capitol",
     "needs_place": null,
-    "lead_organizations": null
+    "lead_organizations": null,
+    "after_law": null
   },
   {
     "event_id": "EV104",
@@ -2263,7 +2359,8 @@
     "needs_place": null,
     "lead_organizations": [
       "BO09"
-    ]
+    ],
+    "after_law": null
   },
   {
     "event_id": "EV105",
@@ -2285,7 +2382,8 @@
     "seasons": null,
     "location": "Either",
     "needs_place": null,
-    "lead_organizations": null
+    "lead_organizations": null,
+    "after_law": null
   },
   {
     "event_id": "EV106",
@@ -2307,7 +2405,8 @@
     "seasons": null,
     "location": "Either",
     "needs_place": null,
-    "lead_organizations": null
+    "lead_organizations": null,
+    "after_law": null
   },
   {
     "event_id": "EV107",
@@ -2329,7 +2428,8 @@
     "seasons": null,
     "location": "Either",
     "needs_place": null,
-    "lead_organizations": null
+    "lead_organizations": null,
+    "after_law": null
   },
   {
     "event_id": "EV108",
@@ -2351,7 +2451,8 @@
     "seasons": null,
     "location": "Either",
     "needs_place": null,
-    "lead_organizations": null
+    "lead_organizations": null,
+    "after_law": null
   },
   {
     "event_id": "EV109",
@@ -2373,7 +2474,8 @@
     "seasons": null,
     "location": "Either",
     "needs_place": null,
-    "lead_organizations": null
+    "lead_organizations": null,
+    "after_law": null
   },
   {
     "event_id": "EV110",
@@ -2395,7 +2497,8 @@
     "seasons": null,
     "location": "Either",
     "needs_place": null,
-    "lead_organizations": null
+    "lead_organizations": null,
+    "after_law": null
   },
   {
     "event_id": "EV111",
@@ -2417,7 +2520,8 @@
     "seasons": null,
     "location": "Capitol",
     "needs_place": null,
-    "lead_organizations": null
+    "lead_organizations": null,
+    "after_law": null
   },
   {
     "event_id": "EV112",
@@ -2439,7 +2543,8 @@
     "seasons": null,
     "location": "District",
     "needs_place": null,
-    "lead_organizations": null
+    "lead_organizations": null,
+    "after_law": null
   },
   {
     "event_id": "EV113",
@@ -2461,7 +2566,8 @@
     "seasons": null,
     "location": "Capitol",
     "needs_place": null,
-    "lead_organizations": null
+    "lead_organizations": null,
+    "after_law": null
   },
   {
     "event_id": "EV114",
@@ -2483,7 +2589,8 @@
     "seasons": null,
     "location": "Capitol",
     "needs_place": null,
-    "lead_organizations": null
+    "lead_organizations": null,
+    "after_law": null
   },
   {
     "event_id": "EV115",
@@ -2505,7 +2612,8 @@
     "seasons": null,
     "location": "Capitol",
     "needs_place": null,
-    "lead_organizations": null
+    "lead_organizations": null,
+    "after_law": null
   },
   {
     "event_id": "EV116",
@@ -2527,7 +2635,8 @@
     "seasons": null,
     "location": "Capitol",
     "needs_place": null,
-    "lead_organizations": null
+    "lead_organizations": null,
+    "after_law": null
   },
   {
     "event_id": "EV117",
@@ -2549,7 +2658,8 @@
     "seasons": null,
     "location": "Capitol",
     "needs_place": null,
-    "lead_organizations": null
+    "lead_organizations": null,
+    "after_law": null
   },
   {
     "event_id": "EV118",
@@ -2571,7 +2681,8 @@
     "seasons": null,
     "location": "Capitol",
     "needs_place": null,
-    "lead_organizations": null
+    "lead_organizations": null,
+    "after_law": null
   },
   {
     "event_id": "EV119",
@@ -2593,7 +2704,8 @@
     "seasons": null,
     "location": "District",
     "needs_place": null,
-    "lead_organizations": null
+    "lead_organizations": null,
+    "after_law": null
   },
   {
     "event_id": "EV120",
@@ -2615,7 +2727,8 @@
     "seasons": null,
     "location": "District",
     "needs_place": null,
-    "lead_organizations": null
+    "lead_organizations": null,
+    "after_law": null
   },
   {
     "event_id": "EV121",
@@ -2637,7 +2750,8 @@
     "seasons": null,
     "location": "District",
     "needs_place": null,
-    "lead_organizations": null
+    "lead_organizations": null,
+    "after_law": null
   },
   {
     "event_id": "EV122",
@@ -2659,7 +2773,8 @@
     "seasons": null,
     "location": "District",
     "needs_place": null,
-    "lead_organizations": null
+    "lead_organizations": null,
+    "after_law": null
   },
   {
     "event_id": "EV123",
@@ -2681,7 +2796,8 @@
     "seasons": null,
     "location": "District",
     "needs_place": null,
-    "lead_organizations": null
+    "lead_organizations": null,
+    "after_law": null
   },
   {
     "event_id": "EV124",
@@ -2703,7 +2819,8 @@
     "seasons": null,
     "location": "Capitol",
     "needs_place": null,
-    "lead_organizations": null
+    "lead_organizations": null,
+    "after_law": null
   },
   {
     "event_id": "EV125",
@@ -2725,7 +2842,8 @@
     "seasons": null,
     "location": "District",
     "needs_place": null,
-    "lead_organizations": null
+    "lead_organizations": null,
+    "after_law": null
   },
   {
     "event_id": "EV126",
@@ -2747,7 +2865,8 @@
     "seasons": null,
     "location": "District",
     "needs_place": null,
-    "lead_organizations": null
+    "lead_organizations": null,
+    "after_law": null
   },
   {
     "event_id": "EV127",
@@ -2769,7 +2888,8 @@
     "seasons": null,
     "location": "District",
     "needs_place": null,
-    "lead_organizations": null
+    "lead_organizations": null,
+    "after_law": null
   },
   {
     "event_id": "EV128",
@@ -2791,7 +2911,8 @@
     "seasons": null,
     "location": "District",
     "needs_place": null,
-    "lead_organizations": null
+    "lead_organizations": null,
+    "after_law": null
   },
   {
     "event_id": "EV129",
@@ -2813,7 +2934,8 @@
     "seasons": null,
     "location": "District",
     "needs_place": null,
-    "lead_organizations": null
+    "lead_organizations": null,
+    "after_law": null
   },
   {
     "event_id": "EV130",
@@ -2835,7 +2957,8 @@
     "seasons": null,
     "location": "District",
     "needs_place": null,
-    "lead_organizations": null
+    "lead_organizations": null,
+    "after_law": null
   },
   {
     "event_id": "EV131",
@@ -2857,7 +2980,8 @@
     "seasons": null,
     "location": "Capitol",
     "needs_place": null,
-    "lead_organizations": null
+    "lead_organizations": null,
+    "after_law": null
   },
   {
     "event_id": "EV132",
@@ -2879,7 +3003,8 @@
     "seasons": null,
     "location": "District",
     "needs_place": null,
-    "lead_organizations": null
+    "lead_organizations": null,
+    "after_law": null
   },
   {
     "event_id": "EV133",
@@ -2901,7 +3026,8 @@
     "seasons": null,
     "location": "District",
     "needs_place": null,
-    "lead_organizations": null
+    "lead_organizations": null,
+    "after_law": null
   },
   {
     "event_id": "EV134",
@@ -2923,7 +3049,8 @@
     "seasons": null,
     "location": "Capitol",
     "needs_place": null,
-    "lead_organizations": null
+    "lead_organizations": null,
+    "after_law": null
   },
   {
     "event_id": "EV135",
@@ -2945,7 +3072,8 @@
     "seasons": null,
     "location": "District",
     "needs_place": null,
-    "lead_organizations": null
+    "lead_organizations": null,
+    "after_law": null
   },
   {
     "event_id": "EV136",
@@ -2967,7 +3095,8 @@
     "seasons": null,
     "location": "District",
     "needs_place": null,
-    "lead_organizations": null
+    "lead_organizations": null,
+    "after_law": null
   },
   {
     "event_id": "EV137",
@@ -2993,6 +3122,7 @@
     "needs_place": null,
     "lead_organizations": [
       "BO04"
-    ]
+    ],
+    "after_law": null
   }
 ]

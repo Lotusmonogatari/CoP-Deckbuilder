@@ -1323,8 +1323,10 @@ SHEETS = {
             # organization the event's own text names, usually the one bringing the issue forward; an organization that only has a
             # passive plus or minus from a choice is not a lead. Blank = no lead.
             ("Lead Organizations", "lead_organizations", "id_list"),
+            # 2026-12-15 (Version C): "BI58 passed" or "BI58 failed": the event is offered only once the statute book holds that result.
+            ("After Law", "after_law", "str"),
         ],
-        "optional": ["Seasons", "Location", "Needs Place", "Lead Organizations"],
+        "optional": ["Seasons", "Location", "Needs Place", "Lead Organizations", "After Law"],
     },
     "Event Choices": {
         "out": "event_choices.json",
@@ -1427,9 +1429,12 @@ SHEETS = {
             ("Cooldown Weeks", "cooldown_weeks", "int"),
             ("Phase", "phase", "id_list"),
             ("Needs", "needs", "id_list"),
+            # 2026-12-15 (Version C): "BI58 passed" or "BI58 failed": a Mandatory scene with no Opens and no Follows that comes Delay days
+            # after the law was decided (the bill's own result, so a bill level's vote can start a Scandal! or a follow-up).
+            ("After Law", "after_law", "str"),
         ],
         "optional": ["Whip Bill", "Whip Line", "Minister", "Vote Bill", "Max Follow-Ups", "Must End By",
-                     "Card", "Weight", "Weight Late", "Repeat", "Cooldown Weeks", "Phase", "Needs"],
+                     "Card", "Weight", "Weight Late", "Repeat", "Cooldown Weeks", "Phase", "Needs", "After Law"],
     },
     # P20 (2026-11-26, Cameron): the election cycles. Banners < Campaign Open < Election Day (YY.MM.DD). Exactly one cycle may have Player Runs N,
     # and it is the last: the player steps aside and the run ends on its Election Day.
@@ -1477,7 +1482,7 @@ SHEETS = {
         "key": "claim_id",
         "id_pattern": r"^[RSH]\d+$",
         "optional_sheet": True,
-        "optional": ["Claim (EN)", "Fits", "Target", "Source", "Note"],
+        "optional": ["Claim (EN)", "Fits", "Target", "Source", "Note", "Accuser"],
         "columns": [
             ("ID", "claim_id", "id"),
             ("Kind", "kind", "str"),
@@ -1486,6 +1491,8 @@ SHEETS = {
             ("Target", "target", "str"),
             ("Source", "source", "str"),
             ("Note", "note", "str"),
+            # 2026-12-15: an Accusers ID (AC17). A Hand-made claim with one is always spoken by that person, not drawn from the pool.
+            ("Accuser", "accuser", "str"),
         ],
     },
     "Outlets": {
@@ -2110,8 +2117,10 @@ SHEETS = {
             ("Travel Trips", "travel_trips", "int"),
             # 2026-11-20 (slice 6): the protagonists a level is offered to ("PC02"); blank means all of them.
             ("Protagonist", "protagonist", "id_list"),
+            # 2026-12-15 (Version C): "BI58 passed" or "BI58 failed": the level is listed only once the statute book holds that result.
+            ("After Law", "after_law", "str"),
         ],
-        "optional": ["Seasons", "Event Only (Yes/No)", "Level Purpose", "Purpose Speaker", "Location", "Travel Trips", "Protagonist"],
+        "optional": ["Seasons", "Event Only (Yes/No)", "Level Purpose", "Purpose Speaker", "Location", "Travel Trips", "Protagonist", "After Law"],
     },
     # 3 roles (Policy Research Assistant, Media Spokesperson, District
     # Representative) x 7 starting/upgrade tier configs each. The Reward
@@ -4255,6 +4264,19 @@ def _real_date(text):
         return False
 
 
+def check_law_gates(data, report):
+    """After Law (Version C, 2026-12-15): `BIxx passed` or `BIxx failed` on a Decision! scene, an event or a level."""
+    bills = {str(k) for k in data.get("floor_votes", {})}
+    for table, key, label in (("decision_scenes", "scene_id", "Decision Scenes"), ("events", "event_id", "Events"), ("levels", "level_id", "Levels")):
+        for row in data.get(table, []):
+            cell = row.get("after_law")
+            if not cell:
+                continue
+            parts = str(cell).split()
+            if len(parts) != 2 or parts[0] not in bills or parts[1] not in ("passed", "failed"):
+                report.error(f"{label} {row.get(key)}", f"After Law {cell!r} must be 'BIxx passed' or 'BIxx failed' with a real bill")
+
+
 def check_decision_scenes(data, report):
     """Decision Scenes (2026-11-21): each row names a real event that is Dated on the scene's Opens day, a Kind (Mandatory or
     Optional), an office, speakers that exist (opponent, staff or visitor IDs) and a face. A picture with no file is only a
@@ -4286,6 +4308,15 @@ def check_decision_scenes(data, report):
                     report.error(where, "A Random scene is a first scene with no Opens; it is drawn by Weight")
             elif str(event.get("trigger")) == "Campaign":
                 report.error(where, f"Event {eid} has Trigger Campaign, which only a Random scene may use")
+            elif scene.get("after_law"):
+                if str(event.get("trigger")) != "Followup":
+                    report.error(where, f"Event {eid} has Trigger '{event.get('trigger')}'; a scene that waits on a law needs a Followup event")
+                if scene.get("opens") or scene.get("follows"):
+                    report.error(where, "A scene with After Law has no Opens and no Follows; its day is the law's day plus Delay")
+                if scene.get("kind") != "Mandatory":
+                    report.error(where, "After Law is for Mandatory scenes only")
+                if scene.get("delay") is not None and scene["delay"] < 0:
+                    report.error(where, "Delay cannot be negative")
             elif scene.get("follows"):
                 if str(event.get("trigger")) != "Followup":
                     report.error(where, f"Event {eid} has Trigger '{event.get('trigger')}'; a follow-up's event must be Followup")
@@ -4301,7 +4332,7 @@ def check_decision_scenes(data, report):
             report.error(where, f"Kind is {scene.get('kind')!r}; it must be Mandatory, Optional or Random")
         if scene.get("follows") and not scene.get("delay") and scene.get("delay") != 0:
             report.warn(where, "A follow-up with no Delay comes due the day the earlier scene is answered")
-        if not scene.get("follows") and scene.get("kind") != "Random" and not _real_date(scene.get("opens")):
+        if not scene.get("follows") and not scene.get("after_law") and scene.get("kind") != "Random" and not _real_date(scene.get("opens")):
             report.error(where, f"Opens {scene.get('opens')!r} is not a real YY.MM.DD date")
         # P20 columns: the card, the Random draw (Weight, Weight Late, Repeat, Cooldown Weeks), the phases it may appear in and what it needs.
         if scene.get("card") not in (None, "") and scene["card"] not in SCENE_CARDS:
@@ -4705,6 +4736,11 @@ def check_accusation_pool(data, report):
             report.error("Claims", f"{cid} starts with R but its Kind is '{row.get('kind')}'")
         if cid and cid[0] == "S" and row.get("kind") != "Scandal!":
             report.error("Claims", f"{cid} starts with S but its Kind is '{row.get('kind')}'")
+        if row.get("accuser"):
+            if row.get("source") != "Hand-made":
+                report.error("Claims", f"{cid} names an Accuser, which only a Hand-made claim may do")
+            if str(row["accuser"]) not in {str(x.get("accuser_id")) for x in data.get("accusers", [])}:
+                report.error("Claims", f"{cid} names Accuser '{row['accuser']}', who is not in the Accusers tab")
         if row.get("target") not in (None, *CLAIM_TARGETS):
             report.error("Claims", f"{cid} has Target '{row.get('target')}' — expected {', '.join(CLAIM_TARGETS)} or blank")
         if row.get("source") not in (None, *CLAIM_SOURCES):
@@ -6411,6 +6447,7 @@ def main():
     check_offices(data, report)
     check_event_leads(data, report)
     check_decision_scenes(data, report)
+    check_law_gates(data, report)
     check_area_characters(data, report)
     check_stage_events(data, report)
     check_election_cycles(data, report)

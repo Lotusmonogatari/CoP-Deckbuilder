@@ -78,6 +78,11 @@ static func is_follow_up(scene: Dictionary) -> bool:
 	return raw != null and not str(raw).strip_edges().is_empty()
 
 
+## True when the scene waits on a law's result (its After Law cell, "BI58 passed" or "BI58 failed") instead of an earlier scene.
+static func has_after_law(scene: Dictionary) -> bool:
+	return not LawGate.parse(scene.get("after_law")).is_empty()
+
+
 ## The scene IDs an earlier scene's choice has to be one of, for a follow-up to come; [] means any choice.
 static func follow_if(scene: Dictionary) -> Array[String]:
 	var out: Array[String] = []
@@ -116,7 +121,15 @@ static func descendant_count(scenes: Array, scene_id: String) -> int:
 
 ## The day a follow-up comes due: the day its earlier scene was answered plus its Delay; -1 when it cannot come (the earlier
 ## scene has not been answered, the choice made is not in Follow If, or the scene is not a follow-up).
-static func due_day(scene: Dictionary, log: Dictionary, outcomes: Dictionary = {}) -> int:
+static func due_day(scene: Dictionary, log: Dictionary, outcomes: Dictionary = {}, laws: Dictionary = {}) -> int:
+	# A scene with an After Law cell (Version C, 2026-12-15) has no earlier scene: it comes Delay days after the law was decided, and
+	# never when the law went the other way or is not decided yet.
+	if has_after_law(scene):
+		if not LawGate.met(scene.get("after_law"), laws):
+			return -1
+		var decided := LawGate.day(scene.get("after_law"), laws)
+		var wait: Variant = scene.get("delay")
+		return maxi(decided, 0) + (0 if wait == null else int(wait))
 	if not is_follow_up(scene):
 		return -1
 	var parent: Variant = log.get(str(scene.get("follows")))
@@ -140,8 +153,8 @@ static func due_day(scene: Dictionary, log: Dictionary, outcomes: Dictionary = {
 
 
 ## The follow-ups due on or before `today` that have not happened, earliest first (ties in the tab's order).
-static func due_follow_ups(scenes: Array, log: Dictionary, today: int, outcomes: Dictionary = {}) -> Array:
-	return _follow_ups_between(scenes, log, -1000000, today, outcomes)
+static func due_follow_ups(scenes: Array, log: Dictionary, today: int, outcomes: Dictionary = {}, laws: Dictionary = {}) -> Array:
+	return _follow_ups_between(scenes, log, -1000000, today, outcomes, laws)
 
 
 ## The follow-ups that will come due after `today` and within `days_ahead` days, earliest first.
@@ -149,13 +162,13 @@ static func upcoming_follow_ups(scenes: Array, log: Dictionary, today: int, days
 	return _follow_ups_between(scenes, log, today + 1, today + days_ahead)
 
 
-static func _follow_ups_between(scenes: Array, log: Dictionary, first: int, last: int, outcomes: Dictionary = {}) -> Array:
+static func _follow_ups_between(scenes: Array, log: Dictionary, first: int, last: int, outcomes: Dictionary = {}, laws: Dictionary = {}) -> Array:
 	var found: Array = []
 	for scene: Variant in scenes:
 		# An Optional follow-up is opened by the player from the Events screen, never by itself.
 		if not (scene is Dictionary) or log.has(str((scene as Dictionary).get("scene_id", ""))) or is_optional(scene as Dictionary):
 			continue
-		var day := due_day(scene as Dictionary, log, outcomes)
+		var day := due_day(scene as Dictionary, log, outcomes, laws)
 		if day >= 0 and day >= first and day <= last:
 			found.append({"day": day, "scene": scene})
 	found.sort_custom(func(a: Dictionary, b: Dictionary) -> bool: return int(a["day"]) < int(b["day"]))

@@ -33,7 +33,7 @@ const META_COLUMNS := {
 ## lost Act, or one abandoned; 2026-11-12, Cameron): the player abstained, the
 ## book keeps only a limited entry, and a real vote later replaces it.
 static func entry(bill: Dictionary, result: Dictionary, choice: String,
-		level_id: String, enacted_at: int, absent: bool = false) -> Dictionary:
+		level_id: String, enacted_at: int, absent: bool = false, enacted_day: int = -1) -> Dictionary:
 	var totals: Dictionary = result.get("totals", {})
 	return {
 		"bill_id": str(bill.get("bill_id", "")),
@@ -47,6 +47,7 @@ static func entry(bill: Dictionary, result: Dictionary, choice: String,
 		"yes_needed": int(result.get("yes_needed", 0)),
 		"level_id": level_id,
 		"enacted_at": enacted_at,
+		"enacted_day": enacted_day,
 		"absent": absent,
 	}
 
@@ -58,6 +59,15 @@ static func status_map(book: Array) -> Dictionary:
 	for law: Dictionary in book:
 		statuses[str(law.get("bill_id", ""))] = PASSED if bool(law.get("passed", false)) else FAILED
 	return statuses
+
+
+## { bill_id: { "result": "passed" | "failed", "day": the calendar day it was decided, or -1 } } for LawGate (2026-12-15).
+static func law_facts(book: Array) -> Dictionary:
+	var facts := {}
+	for law: Dictionary in book:
+		facts[str(law.get("bill_id", ""))] = {"result": PASSED if bool(law.get("passed", false)) else FAILED,
+			"day": int(law.get("enacted_day", -1))}
+	return facts
 
 
 ## Whether the book's entry for a bill is the limited "absent" kind.

@@ -100,6 +100,17 @@ func test_a_hand_made_claim_names_its_kind_and_target() -> void:
 	assert_eq(str(card["claim_id"]), "H01")
 
 
+func test_a_hand_made_claim_with_an_accuser_is_always_spoken_by_that_person() -> void:
+	DataDB.claims.append({"claim_id": "H07", "kind": "Scandal!", "claim_en": "{accuser_full} says the vote was a betrayal.", "fits": ["any"], "target": "Player", "source": "Hand-made", "accuser": "AC02"})
+	for _i in 6:
+		GameState.accusation_card = {}
+		GameState.accusations_pending.clear()
+		assert_true(GameState.queue_hand_made_accusation("H07"))
+		var card := GameState.accusation_next()
+		assert_eq(str(card["accuser_id"]), "AC02", "the named accuser, whatever the draw would have picked")
+		assert_eq(str(card["org_id"]), "BO11", "and that person's organization")
+
+
 # --- Answering a player's accusation ------------------------------------------------------------------------------------------
 
 func test_answering_with_credibility_clears_it_and_spends_exactly_the_price() -> void:

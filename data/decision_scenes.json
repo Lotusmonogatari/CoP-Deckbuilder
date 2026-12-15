@@ -29,7 +29,8 @@
     "repeat": null,
     "cooldown_weeks": null,
     "phase": null,
-    "needs": null
+    "needs": null,
+    "after_law": null
   },
   {
     "scene_id": "DS02",
@@ -61,7 +62,8 @@
     "repeat": null,
     "cooldown_weeks": null,
     "phase": null,
-    "needs": null
+    "needs": null,
+    "after_law": null
   },
   {
     "scene_id": "DS03",
@@ -91,7 +93,8 @@
     "repeat": null,
     "cooldown_weeks": null,
     "phase": null,
-    "needs": null
+    "needs": null,
+    "after_law": null
   },
   {
     "scene_id": "DS04",
@@ -121,7 +124,8 @@
     "repeat": null,
     "cooldown_weeks": null,
     "phase": null,
-    "needs": null
+    "needs": null,
+    "after_law": null
   },
   {
     "scene_id": "DS05",
@@ -151,7 +155,8 @@
     "repeat": null,
     "cooldown_weeks": null,
     "phase": null,
-    "needs": null
+    "needs": null,
+    "after_law": null
   },
   {
     "scene_id": "DS06",
@@ -181,7 +186,8 @@
     "repeat": null,
     "cooldown_weeks": null,
     "phase": null,
-    "needs": null
+    "needs": null,
+    "after_law": null
   },
   {
     "scene_id": "DS07",
@@ -211,7 +217,8 @@
     "repeat": null,
     "cooldown_weeks": null,
     "phase": null,
-    "needs": null
+    "needs": null,
+    "after_law": null
   },
   {
     "scene_id": "DS08",
@@ -241,7 +248,8 @@
     "repeat": null,
     "cooldown_weeks": null,
     "phase": null,
-    "needs": null
+    "needs": null,
+    "after_law": null
   },
   {
     "scene_id": "DS09",
@@ -271,7 +279,8 @@
     "repeat": null,
     "cooldown_weeks": null,
     "phase": null,
-    "needs": null
+    "needs": null,
+    "after_law": null
   },
   {
     "scene_id": "DS10",
@@ -301,7 +310,8 @@
     "repeat": null,
     "cooldown_weeks": null,
     "phase": null,
-    "needs": null
+    "needs": null,
+    "after_law": null
   },
   {
     "scene_id": "DS11",
@@ -331,7 +341,8 @@
     "repeat": null,
     "cooldown_weeks": null,
     "phase": null,
-    "needs": null
+    "needs": null,
+    "after_law": null
   },
   {
     "scene_id": "DS12",
@@ -365,7 +376,8 @@
     ],
     "needs": [
       "office_open"
-    ]
+    ],
+    "after_law": null
   },
   {
     "scene_id": "DS13",
@@ -398,7 +410,8 @@
     "repeat": null,
     "cooldown_weeks": null,
     "phase": null,
-    "needs": null
+    "needs": null,
+    "after_law": null
   },
   {
     "scene_id": "DS14",
@@ -431,7 +444,8 @@
     "repeat": null,
     "cooldown_weeks": null,
     "phase": null,
-    "needs": null
+    "needs": null,
+    "after_law": null
   },
   {
     "scene_id": "DS15",
@@ -466,7 +480,8 @@
     ],
     "needs": [
       "office_open"
-    ]
+    ],
+    "after_law": null
   },
   {
     "scene_id": "DS16",
@@ -499,7 +514,8 @@
     "repeat": null,
     "cooldown_weeks": null,
     "phase": null,
-    "needs": null
+    "needs": null,
+    "after_law": null
   },
   {
     "scene_id": "DS17",
@@ -531,7 +547,8 @@
     "repeat": null,
     "cooldown_weeks": null,
     "phase": null,
-    "needs": null
+    "needs": null,
+    "after_law": null
   },
   {
     "scene_id": "DS18",
@@ -563,7 +580,8 @@
     "repeat": null,
     "cooldown_weeks": null,
     "phase": null,
-    "needs": null
+    "needs": null,
+    "after_law": null
   },
   {
     "scene_id": "DS19",
@@ -597,7 +615,8 @@
     ],
     "needs": [
       "van_speech_done"
-    ]
+    ],
+    "after_law": null
   },
   {
     "scene_id": "DS20",
@@ -630,7 +649,8 @@
     "repeat": null,
     "cooldown_weeks": null,
     "phase": null,
-    "needs": null
+    "needs": null,
+    "after_law": null
   },
   {
     "scene_id": "DS21",
@@ -663,7 +683,8 @@
     "repeat": null,
     "cooldown_weeks": null,
     "phase": null,
-    "needs": null
+    "needs": null,
+    "after_law": null
   },
   {
     "scene_id": "DS22",
@@ -697,7 +718,8 @@
     ],
     "needs": [
       "office_open"
-    ]
+    ],
+    "after_law": null
   },
   {
     "scene_id": "DS23",
@@ -731,7 +753,8 @@
     ],
     "needs": [
       "office_open"
-    ]
+    ],
+    "after_law": null
   },
   {
     "scene_id": "DS24",
@@ -765,7 +788,8 @@
     ],
     "needs": [
       "campaign_staff_free"
-    ]
+    ],
+    "after_law": null
   },
   {
     "scene_id": "DS25",
@@ -795,7 +819,8 @@
     "repeat": null,
     "cooldown_weeks": null,
     "phase": null,
-    "needs": null
+    "needs": null,
+    "after_law": null
   },
   {
     "scene_id": "DS26",
@@ -825,6 +850,7 @@
     "repeat": null,
     "cooldown_weeks": null,
     "phase": null,
-    "needs": null
+    "needs": null,
+    "after_law": null
   }
 ]

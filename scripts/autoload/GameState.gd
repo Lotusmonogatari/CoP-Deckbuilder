@@ -2483,7 +2483,11 @@ func queue_hand_made_accusation(claim_id: String) -> bool:
 		return false
 	var kind := Accusations.RUMOR if str(claim.get("kind", "")) == str(Accusations.KIND_WORD[Accusations.RUMOR]) else Accusations.SCANDAL
 	var target := Accusations.TARGET_COLLEAGUE if str(claim.get("target", "")) == "Colleague" else Accusations.TARGET_PLAYER
-	accusations_pending.append({"kind": kind, "target": target, "source": "hand", "claim_id": claim_id, "day": campaign_today()})
+	var entry := {"kind": kind, "target": target, "source": "hand", "claim_id": claim_id, "day": campaign_today()}
+	# A claim with an Accuser (a Claims column, 2026-12-15) is always spoken by that person; the draw only fills in who the cell leaves blank.
+	if claim.get("accuser") != null and not str(claim.get("accuser")).strip_edges().is_empty():
+		entry["accuser_id"] = str(claim.get("accuser")).strip_edges()
+	accusations_pending.append(entry)
 	return true
 
 
@@ -3854,7 +3858,7 @@ func event_context() -> Dictionary:
 		"default_cooldown": Levers.whole("event_default_cooldown_hours"),
 		"district": int(awareness.get("district", 0)), "national": int(awareness.get("national", 0)), "dues_owed": dues_balance,
 		"month": current_month(), "seasons": DataDB.rules.get("seasons", {}), "office": office_location,
-		"place_types": DataDB.place_types_for(protagonist_id)}
+		"place_types": DataDB.place_types_for(protagonist_id), "laws": law_facts()}
 
 
 ## Today's calendar month, 1-12 (for seasonal levels and events).
@@ -3883,12 +3887,12 @@ func due_dated_event() -> String:
 	for scene: Dictionary in DataDB.decision_scenes:
 		if DecisionScenes.is_optional(scene):
 			held_back.append(str(scene.get("event_id", "")))
-	var due := EventEngine.due_dated(DataDB.events, today, held_back)
+	var due := EventEngine.due_dated(DataDB.events, today, held_back, law_facts())
 	if not due.is_empty():
 		return str(due[0].get("event_id", ""))
 	# A Decision! follow-up whose Delay has run out comes next (Mandatory: it opens by itself). One waits while what its earlier
 	# scene started (a whip fight, a vote) has not been played yet, and a whip scene for a party with no line never opens (P15).
-	for scene: Dictionary in DecisionScenes.due_follow_ups(DataDB.decision_scenes, decision_log, today, challenge_outcomes()):
+	for scene: Dictionary in DecisionScenes.due_follow_ups(DataDB.decision_scenes, decision_log, today, challenge_outcomes(), law_facts()):
 		if _scene_waits_for_activation(str(scene.get("follows", ""))):
 			continue
 		if DecisionScenes.whip_is_banded(scene) and whip_line(scene).is_empty():
@@ -5484,6 +5488,11 @@ func level_is_for_player(level: Dictionary) -> bool:
 	return not (who is Array) or (who as Array).is_empty() or (who as Array).has(protagonist_id)
 
 
+## False while a level's After Law cell asks for a law result the statute book does not hold (Version C, 2026-12-15).
+func level_law_open(level: Dictionary) -> bool:
+	return LawGate.met(level.get("after_law"), law_facts())
+
+
 ## Whether a level an event can reveal is open to the player. Levels not
 ## marked "Needs Discovery" always are.
 func is_level_discovered(level: Dictionary) -> bool:
@@ -5792,7 +5801,7 @@ func levels_on_offer() -> Array:
 			continue
 		# A level starts only at its own office (Either levels from both; two offices, 2026-11-20), and a protagonist's own levels
 		# (slice 6) are listed only for them.
-		if not level_at_this_office(level) or not level_is_for_player(level):
+		if not level_at_this_office(level) or not level_is_for_player(level) or not level_law_open(level):
 			continue
 		out.append(level)
 	return out
@@ -7736,7 +7745,7 @@ func buy_random_level(item_id: String) -> Dictionary:
 	var tier := int(item.get("level_tier", 0))
 	var choices: Array[String] = []
 	for level: Dictionary in DataDB.levels:
-		if int(level.get("tier", -1)) == tier and is_level_discovered(level) and not is_event_only(level) and level_is_for_player(level) \
+		if int(level.get("tier", -1)) == tier and is_level_discovered(level) and not is_event_only(level) and level_is_for_player(level) and level_law_open(level) \
 				and not act_is_settled(level) \
 				and not Ledger.is_level_unlocked(level, levels_unlocked, staff_hired):
 			choices.append(str(level.get("level_id", "")))
@@ -8569,7 +8578,7 @@ func record_floor_vote(bill: Dictionary, result: Dictionary, choice: String, abs
 	var level_id := ""
 	if level_runner != null:
 		level_id = str(level_runner.level.get("level_id", ""))
-	var law := StatuteBook.entry(bill, result, choice, level_id, levels_completed_count, absent)
+	var law := StatuteBook.entry(bill, result, choice, level_id, levels_completed_count, absent, campaign_today())
 	statute_book.append(law)
 	codex_sync_laws()
 	_apply_law_effect_rows(StatuteBook.effects_for(
@@ -8763,6 +8772,11 @@ func stance_drift_preview() -> Dictionary:
 	if lean.is_empty():
 		return {}
 	return BillStance.win_drift(stance_sides(), lean, Levers.whole("stance_win_drift"))
+
+
+## What LawGate reads: { bill_id: { "result", "day" } } for every decided bill (After Law cells on scenes, events and levels).
+func law_facts() -> Dictionary:
+	return StatuteBook.law_facts(statute_book)
 
 
 ## bill_id -> "passed"/"failed", for Office Notices and the Ticker.
