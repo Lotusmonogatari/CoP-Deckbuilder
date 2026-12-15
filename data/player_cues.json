@@ -129965,7 +129965,7 @@
     "verb": null,
     "stage_ids": null,
     "cue_1": "The cost lands on the haulers and the town offices, and I say so plainly.",
-    "cue_2": "The Northern Hokkaido Joint Waste Service Act is the right fix for a region that pays for the same road twice.",
+    "cue_2": "The Northern Hokkaido Joint Waste Service Act is the fix for a region that pays for the same road twice.",
     "cue_3": "Some find a regional order too heavy. Let me explain why section four is lighter than it looks.",
     "cue_4": "Gate fees rose again in Kitami this year, and section two is my answer.",
     "cue_5": "I want the plan written down, with each town's duties in one table.",
@@ -139239,6 +139239,1302 @@
     "cue_3": "I'm not shouting, I'm pleading for the councils!",
     "cue_4": "Don't make me explain an order at home!",
     "cue_5": "The elders are counting on us, truly!",
+    "bill_ids": [
+      "BI57"
+    ],
+    "stance": "Oppose",
+    "component_ids": null,
+    "reply_kinds": null,
+    "theme_ids": null
+  },
+  {
+    "cue_id": "PL6811",
+    "suit": "Earnest",
+    "verb": null,
+    "stage_ids": null,
+    "cue_1": "Two arts, kendo and kyūdō, taught where a gym already stands. That is what section two asks, and no more.",
+    "cue_2": "I visited the dōjō in Asahikawa. The children there bowed before they spoke, and nobody had told them to.",
+    "cue_3": "Section five is about bamboo swords and a few trained instructors. Has anyone priced it honestly?",
+    "cue_4": "My answer to the cost worry is plain: the Education Bureau certifies teachers, and the towns choose their hours.",
+    "cue_5": "I read the bill twice before I backed it, and I found no creed in it.",
+    "bill_ids": [
+      "BI56"
+    ],
+    "stance": "Support",
+    "component_ids": null,
+    "reply_kinds": null,
+    "theme_ids": null
+  },
+  {
+    "cue_id": "PL6812",
+    "suit": "Earnest",
+    "verb": null,
+    "stage_ids": null,
+    "cue_1": "A child who learns to bow loses nothing. I would ask the critics what they think is lost.",
+    "cue_2": "The halls exist. The teachers are the gap, and section five is the part that pays for them.",
+    "cue_3": "I will say it for the record: this bill orders two sports taught, and it orders no belief.",
+    "cue_4": "A town that already runs a dōjō club asks only for a certified teacher.",
+    "cue_5": "If a school can show me a certified teacher it sent away, I will reconsider section two.",
+    "bill_ids": [
+      "BI56"
+    ],
+    "stance": "Support",
+    "component_ids": null,
+    "reply_kinds": null,
+    "theme_ids": null
+  },
+  {
+    "cue_id": "PL6813",
+    "suit": "Earnest",
+    "verb": null,
+    "stage_ids": null,
+    "cue_1": "Does the member opposed object to the arts, or only to the invoice?",
+    "cue_2": "I want the schools to keep their calendars. Section two leaves the days and hours with them.",
+    "cue_3": "The regional traditions deserve a place too, and I will help write an amendment that makes room.",
+    "cue_4": "Fifty years from now, I would like a student in Sapporo to say the Assembly kept these halls open.",
+    "cue_5": "I have heard the mayors, and I take their cost seriously. Central training would ease it.",
+    "bill_ids": [
+      "BI56"
+    ],
+    "stance": "Support",
+    "component_ids": null,
+    "reply_kinds": null,
+    "theme_ids": null
+  },
+  {
+    "cue_id": "PL6814",
+    "suit": "Emotional",
+    "verb": null,
+    "stage_ids": null,
+    "cue_1": "A shy child can find a first place to stand tall in a dōjō! I have watched it happen!",
+    "cue_2": "I have watched a volunteer sweep the same hall floor every week for years! Give that work a future!",
+    "cue_3": "A grandparent who bows to every stranger is teaching us something! Let the grandchildren learn it!",
+    "cue_4": "A child who cannot settle can find calm with a bamboo sword! I have seen it!",
+    "cue_5": "These halls are full of patient teachers! Do not tell them the Assembly had no room for them!",
+    "bill_ids": [
+      "BI56"
+    ],
+    "stance": "Support",
+    "component_ids": null,
+    "reply_kinds": null,
+    "theme_ids": null
+  },
+  {
+    "cue_id": "PL6815",
+    "suit": "Emotional",
+    "verb": null,
+    "stage_ids": null,
+    "cue_1": "Courtesy is not a burden! It is the first thing a town teaches its young!",
+    "cue_2": "I cannot vote to let a good teacher walk out of an empty gym!",
+    "cue_3": "Every town has a hall like the one in Asahikawa! Please let them be used!",
+    "cue_4": "Tell the parents who bow at the door that the Assembly heard them!",
+    "cue_5": "A tradition handed down in a gym is worth more than a budget line!",
+    "bill_ids": [
+      "BI56"
+    ],
+    "stance": "Support",
+    "component_ids": null,
+    "reply_kinds": null,
+    "theme_ids": null
+  },
+  {
+    "cue_id": "PL6816",
+    "suit": "Emotional",
+    "verb": null,
+    "stage_ids": null,
+    "cue_1": "My own teacher taught me to stand straight, and I want that for every child!",
+    "cue_2": "Do not say these arts belong only to the past! The children in the gallery say otherwise!",
+    "cue_3": "The volunteers are asking so little, and the Assembly can give it!",
+    "cue_4": "Let one more school hall ring with the sound of practice!",
+    "cue_5": "Stand with the families who want this, and say it to their faces!",
+    "bill_ids": [
+      "BI56"
+    ],
+    "stance": "Support",
+    "component_ids": null,
+    "reply_kinds": null,
+    "theme_ids": null
+  },
+  {
+    "cue_id": "PL6817",
+    "suit": "Appeal",
+    "verb": null,
+    "stage_ids": null,
+    "cue_1": "Friends, can we agree that a child's first lesson in manners should not depend on the town's budget?",
+    "cue_2": "Friends, I will trade an instructor certification clause for your vote. Will you sit with me on the wording?",
+    "cue_3": "Friends, every town keeps its halls and its days. Is that not a fair price for two old arts?",
+    "cue_4": "Friends, anyone who wants Ainu and regional traditions in section two can sit with me. Shall we draft?",
+    "cue_5": "Friends, the mayors worry about cost, and I share the worry. Would central training settle it for you?",
+    "bill_ids": [
+      "BI56"
+    ],
+    "stance": "Support",
+    "component_ids": null,
+    "reply_kinds": null,
+    "theme_ids": null
+  },
+  {
+    "cue_id": "PL6818",
+    "suit": "Appeal",
+    "verb": null,
+    "stage_ids": null,
+    "cue_1": "Friends, none of us wants a creed in the classroom. Can we pass the arts without one?",
+    "cue_2": "Friends, the opposite side has good questions. Shall we answer them in the bill instead of the press?",
+    "cue_3": "Friends, a vote for this is a vote for the volunteers in the gallery. Will you stand with them?",
+    "cue_4": "Friends, I came to this with doubts too. Would an amendment on instructors settle yours?",
+    "cue_5": "Friends, if section five frightens you, tell me what number would not. I will listen.",
+    "bill_ids": [
+      "BI56"
+    ],
+    "stance": "Support",
+    "component_ids": null,
+    "reply_kinds": null,
+    "theme_ids": null
+  },
+  {
+    "cue_id": "PL6819",
+    "suit": "Appeal",
+    "verb": null,
+    "stage_ids": null,
+    "cue_1": "Friends, we can each go home to a town with a dōjō. Can we agree they deserve a teacher?",
+    "cue_2": "Friends, the Education Bureau has offered to certify the coaches. Is that enough to bring you along?",
+    "cue_3": "Friends, there are two sides here, and both love these children. Can we write the bill they would both sign?",
+    "cue_4": "Friends, the schools keep the choice of hours. Will you take that and give me your vote?",
+    "cue_5": "Friends, what would it take for you to say yes? I am asking in earnest.",
+    "bill_ids": [
+      "BI56"
+    ],
+    "stance": "Support",
+    "component_ids": null,
+    "reply_kinds": null,
+    "theme_ids": null
+  },
+  {
+    "cue_id": "PL6820",
+    "suit": "Data Driven",
+    "verb": null,
+    "stage_ids": null,
+    "cue_1": "The bamboo sword costs less than a school tablet. Why isn't that on page one of the opposition's costing?",
+    "cue_2": "Section five funds equipment and a handful of instructors. Where is the opposing table showing otherwise?",
+    "cue_3": "The Budget Bureau can cost one dōjō in one sitting. Has the other side asked it to?",
+    "cue_4": "The critics cite crowded timetables. I would like the study, with the hours per week written out.",
+    "cue_5": "Asahikawa and Sapporo already run these halls. What does the member's own district spend on its gym?",
+    "bill_ids": [
+      "BI56"
+    ],
+    "stance": "Support",
+    "component_ids": null,
+    "reply_kinds": null,
+    "theme_ids": null
+  },
+  {
+    "cue_id": "PL6821",
+    "suit": "Data Driven",
+    "verb": null,
+    "stage_ids": null,
+    "cue_1": "The Education Bureau's certification figure is public. Why does nobody quote it?",
+    "cue_2": "Cost per child is small once the hall exists. Show me the table that says it is not.",
+    "cue_3": "Instructor supply is the real figure. Section five funds training, and the opposition never cites it.",
+    "cue_4": "A mandate can cost more than a choice. Section two leaves schedules to the town, so where is the extra?",
+    "cue_5": "Three sources were quoted against this bill, and not one gave a unit price. I checked.",
+    "bill_ids": [
+      "BI56"
+    ],
+    "stance": "Support",
+    "component_ids": null,
+    "reply_kinds": null,
+    "theme_ids": null
+  },
+  {
+    "cue_id": "PL6822",
+    "suit": "Data Driven",
+    "verb": null,
+    "stage_ids": null,
+    "cue_1": "Participation records from the existing clubs are on file. Why not look at them before the vote?",
+    "cue_2": "The cost of an empty gym is also a number. Has the opposing side counted it?",
+    "cue_3": "What is the opposing estimate of lost class time? I have asked and not found a figure.",
+    "cue_4": "The Ministry's estimate of towns that can afford this is missing from the objection. Why?",
+    "cue_5": "A budget line is a choice, not a fact. The line in section five is smaller than the opposition implies.",
+    "bill_ids": [
+      "BI56"
+    ],
+    "stance": "Support",
+    "component_ids": null,
+    "reply_kinds": null,
+    "theme_ids": null
+  },
+  {
+    "cue_id": "PL6823",
+    "suit": "Divisive",
+    "verb": null,
+    "stage_ids": null,
+    "cue_1": "A Nay tells the dōjō volunteers their halls can stay empty. Say it to their faces.",
+    "cue_2": "The roll call is coming, and the towns will read it. I would not want to explain a Nay.",
+    "cue_3": "Every member here has a hall in the district. Tell the volunteers you could not spare a teacher.",
+    "cue_4": "Call it nationalism if you like, and then explain why your own constituents bow.",
+    "cue_5": "The opposition has no alternative, only a delay. The next election will notice.",
+    "bill_ids": [
+      "BI56"
+    ],
+    "stance": "Support",
+    "component_ids": null,
+    "reply_kinds": null,
+    "theme_ids": null
+  },
+  {
+    "cue_id": "PL6824",
+    "suit": "Divisive",
+    "verb": null,
+    "stage_ids": null,
+    "cue_1": "Conscience is a good thing to have, and this vote is the place to use it.",
+    "cue_2": "The members opposite spoke for the budget. They did not speak for the child.",
+    "cue_3": "I will remember who sat on their hands when the schools asked for help.",
+    "cue_4": "Nobody forced the arts on us. Some members are trying to force them out.",
+    "cue_5": "A Nay is a vote against the volunteers. Make it, and own it.",
+    "bill_ids": [
+      "BI56"
+    ],
+    "stance": "Support",
+    "component_ids": null,
+    "reply_kinds": null,
+    "theme_ids": null
+  },
+  {
+    "cue_id": "PL6825",
+    "suit": "Divisive",
+    "verb": null,
+    "stage_ids": null,
+    "cue_1": "The sponsors of the delay never offered a number, only a mood.",
+    "cue_2": "Members who prefer a closed hall can say so to the families outside.",
+    "cue_3": "I will not shout. I will only read the roll back to the district.",
+    "cue_4": "If the cost worries you, vote for the amendment. If it does not, vote for the bill.",
+    "cue_5": "The Assembly can answer the volunteers, or it can answer the press about why it did not.",
+    "bill_ids": [
+      "BI56"
+    ],
+    "stance": "Support",
+    "component_ids": null,
+    "reply_kinds": null,
+    "theme_ids": null
+  },
+  {
+    "cue_id": "PL6826",
+    "suit": "Duplicitous",
+    "verb": null,
+    "stage_ids": null,
+    "cue_1": "I hear a few members opposed this bill after a very pleasant dinner with the other side.",
+    "cue_2": "I'm told the real objection is not the cost, only who gets the credit.",
+    "cue_3": "A little bird says the opposition would back it if the sponsor's name were different.",
+    "cue_4": "I hear the teachers' unions have asked for a private word, and I keep my door open.",
+    "cue_5": "I'm told some members support the arts in Sapporo and oppose them in committee. Funny how that works.",
+    "bill_ids": [
+      "BI56"
+    ],
+    "stance": "Support",
+    "component_ids": null,
+    "reply_kinds": null,
+    "theme_ids": null
+  },
+  {
+    "cue_id": "PL6827",
+    "suit": "Duplicitous",
+    "verb": null,
+    "stage_ids": null,
+    "cue_1": "They say the budget is the worry. I hear it is the guest list at the opening.",
+    "cue_2": "I'm told a certain mayor promised a dōjō a teacher, and then voted against.",
+    "cue_3": "Between us, the cost is smaller than the speeches. I hear the clerk has the figure.",
+    "cue_4": "I'm told the opposition's papers were drafted before they read section two.",
+    "cue_5": "I hear the lobby against this has a very polite way of saying no.",
+    "bill_ids": [
+      "BI56"
+    ],
+    "stance": "Support",
+    "component_ids": null,
+    "reply_kinds": null,
+    "theme_ids": null
+  },
+  {
+    "cue_id": "PL6828",
+    "suit": "Duplicitous",
+    "verb": null,
+    "stage_ids": null,
+    "cue_1": "A friend tells me several members want to say yes and need a reason. I have one.",
+    "cue_2": "I'm told the amendment on instructors is already half agreed in the corridor.",
+    "cue_3": "I hear the other side has quietly sent their children to a dōjō. I say nothing.",
+    "cue_4": "They say these arts are not for everyone. I hear most of the members opposite learned manners somewhere.",
+    "cue_5": "I'm told a few votes can move if the training clause is generous. Draw your own conclusion.",
+    "bill_ids": [
+      "BI56"
+    ],
+    "stance": "Support",
+    "component_ids": null,
+    "reply_kinds": null,
+    "theme_ids": null
+  },
+  {
+    "cue_id": "PL6829",
+    "suit": "Earnest",
+    "verb": null,
+    "stage_ids": null,
+    "cue_1": "Section five hands the towns the bill for equipment, halls and instructors, and the bill has no answer for them.",
+    "cue_2": "I respect these arts. I do not accept that the Assembly should order every school to teach them.",
+    "cue_3": "Instructors are scarce in Hokkaido, and the bill assumes they are not. Where will the teachers come from?",
+    "cue_4": "Ainu and regional traditions get no mention in section two, and I raised that in committee.",
+    "cue_5": "A mandate with no money behind it is a promise the mayors cannot keep.",
+    "bill_ids": [
+      "BI56"
+    ],
+    "stance": "Oppose",
+    "component_ids": null,
+    "reply_kinds": null,
+    "theme_ids": null
+  },
+  {
+    "cue_id": "PL6830",
+    "suit": "Earnest",
+    "verb": null,
+    "stage_ids": null,
+    "cue_1": "Schools may already offer these arts. Why does the bill order what a school can choose?",
+    "cue_2": "I have no quarrel with a bow. My quarrel is with who pays for the sword.",
+    "cue_3": "Section two names two arts and nothing else, and I find that narrow for a national curriculum.",
+    "cue_4": "My own district's gym has a waiting list for the tutoring room. Where does a dōjō fit?",
+    "cue_5": "If the bill said choose and not require, I could vote for it.",
+    "bill_ids": [
+      "BI56"
+    ],
+    "stance": "Oppose",
+    "component_ids": null,
+    "reply_kinds": null,
+    "theme_ids": null
+  },
+  {
+    "cue_id": "PL6831",
+    "suit": "Earnest",
+    "verb": null,
+    "stage_ids": null,
+    "cue_1": "The Education Bureau should certify teachers first, and the schools should adopt second.",
+    "cue_2": "Does the sponsor intend to ask the towns before spending their money?",
+    "cue_3": "I have read the nationalist argument and the traditional argument. The bill sits uneasily between them.",
+    "cue_4": "A bill that divides a town over a gymnasium has not done its work.",
+    "cue_5": "The teachers' unions asked for time, and the bill gave them none. I want that fixed.",
+    "bill_ids": [
+      "BI56"
+    ],
+    "stance": "Oppose",
+    "component_ids": null,
+    "reply_kinds": null,
+    "theme_ids": null
+  },
+  {
+    "cue_id": "PL6832",
+    "suit": "Emotional",
+    "verb": null,
+    "stage_ids": null,
+    "cue_1": "Tell the mayor who has no instructor and no budget that the Assembly ordered the course anyway!",
+    "cue_2": "I have watched a small school choose between a roof and a curriculum! Do not make it choose again!",
+    "cue_3": "Do not tell the Ainu families that their own traditions are an afterthought!",
+    "cue_4": "The teacher in the small town is already working past midnight! Do not pile on one more order!",
+    "cue_5": "Children should learn courtesy at home and in school without a command from the capital!",
+    "bill_ids": [
+      "BI56"
+    ],
+    "stance": "Oppose",
+    "component_ids": null,
+    "reply_kinds": null,
+    "theme_ids": null
+  },
+  {
+    "cue_id": "PL6833",
+    "suit": "Emotional",
+    "verb": null,
+    "stage_ids": null,
+    "cue_1": "I cannot stand by while a hall full of students is told its tradition does not count!",
+    "cue_2": "Do not make the village pay for what the capital wants to admire!",
+    "cue_3": "This bill sounds warm and lands cold on the towns that must pay!",
+    "cue_4": "Tell the student groups that nobody asked what they wanted to learn!",
+    "cue_5": "A school should choose its own arts, not have them handed down!",
+    "bill_ids": [
+      "BI56"
+    ],
+    "stance": "Oppose",
+    "component_ids": null,
+    "reply_kinds": null,
+    "theme_ids": null
+  },
+  {
+    "cue_id": "PL6834",
+    "suit": "Emotional",
+    "verb": null,
+    "stage_ids": null,
+    "cue_1": "I love these halls too! That is why I will not see them made into an order!",
+    "cue_2": "Every town has its own heritage! Let each one teach it!",
+    "cue_3": "The volunteers deserve more than a mandate! Give them a plan and a budget!",
+    "cue_4": "Do not make a bow into a quota!",
+    "cue_5": "I will not vote to put a bill above a child's own wishes!",
+    "bill_ids": [
+      "BI56"
+    ],
+    "stance": "Oppose",
+    "component_ids": null,
+    "reply_kinds": null,
+    "theme_ids": null
+  },
+  {
+    "cue_id": "PL6835",
+    "suit": "Appeal",
+    "verb": null,
+    "stage_ids": null,
+    "cue_1": "Friends, we all love these arts. Can we agree the schools should choose them, not be ordered to?",
+    "cue_2": "Friends, I will vote yes on a choose-and-support version. Would the sponsors write it with me?",
+    "cue_3": "Friends, the mayors cannot pay for section five. Will you stand beside them?",
+    "cue_4": "Friends, a bill that leaves out Ainu and regional traditions is half a bill. Shall we fix it together?",
+    "cue_5": "Friends, instructors come before halls. Would the sponsors agree to train first and mandate second?",
+    "bill_ids": [
+      "BI56"
+    ],
+    "stance": "Oppose",
+    "component_ids": null,
+    "reply_kinds": null,
+    "theme_ids": null
+  },
+  {
+    "cue_id": "PL6836",
+    "suit": "Appeal",
+    "verb": null,
+    "stage_ids": null,
+    "cue_1": "Friends, my door is open if the cost clause changes. What number would work for you?",
+    "cue_2": "Friends, we are not enemies of the dōjō. Can we find a way to keep them and skip the order?",
+    "cue_3": "Friends, the unions asked for time and got none. Is that how a good bill is made?",
+    "cue_4": "Friends, take it back to committee and I will help. Will you give it one more month?",
+    "cue_5": "Friends, the Education Bureau can certify coaches without a mandate. Shall we ask it?",
+    "bill_ids": [
+      "BI56"
+    ],
+    "stance": "Oppose",
+    "component_ids": null,
+    "reply_kinds": null,
+    "theme_ids": null
+  },
+  {
+    "cue_id": "PL6837",
+    "suit": "Appeal",
+    "verb": null,
+    "stage_ids": null,
+    "cue_1": "Friends, a voluntary program would pass quickly with my vote. Would you try it?",
+    "cue_2": "Friends, I share your goal and I differ on the means. Can we meet in the middle?",
+    "cue_3": "Friends, who among us wants to tell the towns the bill is theirs to pay?",
+    "cue_4": "Friends, the schools already have the power to offer these courses. Is a mandate really needed?",
+    "cue_5": "Friends, give the towns the training and the choice. Would that not be enough?",
+    "bill_ids": [
+      "BI56"
+    ],
+    "stance": "Oppose",
+    "component_ids": null,
+    "reply_kinds": null,
+    "theme_ids": null
+  },
+  {
+    "cue_id": "PL6838",
+    "suit": "Data Driven",
+    "verb": null,
+    "stage_ids": null,
+    "cue_1": "Section five does not list a cost per school. Why isn't that figure on page one?",
+    "cue_2": "Show me the table of certified kendo and kyūdō instructors in Hokkaido. I looked and did not find one.",
+    "cue_3": "The sponsors cited participation, not hours. Where is the study of crowded timetables?",
+    "cue_4": "The Budget Bureau has not costed section five for every town. Why not?",
+    "cue_5": "A mandate in forty towns is a different number than a mandate in four. Which one did the sponsors price?",
+    "bill_ids": [
+      "BI56"
+    ],
+    "stance": "Oppose",
+    "component_ids": null,
+    "reply_kinds": null,
+    "theme_ids": null
+  },
+  {
+    "cue_id": "PL6839",
+    "suit": "Data Driven",
+    "verb": null,
+    "stage_ids": null,
+    "cue_1": "The bill cites equipment but not insurance or upkeep. Is that line missing, or hidden?",
+    "cue_2": "Class time is finite. The sponsors never gave the cost in hours.",
+    "cue_3": "Teachers' unions raised workload figures. They are in the record. Why are they not in the bill?",
+    "cue_4": "I counted the instructors named in the bill's own annex, and the list is short.",
+    "cue_5": "Where is the evidence that a mandate raises participation more than an offer would?",
+    "bill_ids": [
+      "BI56"
+    ],
+    "stance": "Oppose",
+    "component_ids": null,
+    "reply_kinds": null,
+    "theme_ids": null
+  },
+  {
+    "cue_id": "PL6840",
+    "suit": "Data Driven",
+    "verb": null,
+    "stage_ids": null,
+    "cue_1": "The Ainu share of the student body is in the Education Bureau's own tables. The bill ignores it.",
+    "cue_2": "The sponsors' estimate leaves out transport to a shared hall. Is that a rounding error?",
+    "cue_3": "I asked for the cost per student and the answer was a mood. Please table the number.",
+    "cue_4": "A single pilot is not a national result. The sponsors should say how many schools it covered.",
+    "cue_5": "The funding source in section five is a blank. Who pays in the second year?",
+    "bill_ids": [
+      "BI56"
+    ],
+    "stance": "Oppose",
+    "component_ids": null,
+    "reply_kinds": null,
+    "theme_ids": null
+  },
+  {
+    "cue_id": "PL6841",
+    "suit": "Divisive",
+    "verb": null,
+    "stage_ids": null,
+    "cue_1": "Members who vote Yea can explain to their mayors why the towns must pay for it.",
+    "cue_2": "The roll call will show who spoke for the towns and who spoke for the capital.",
+    "cue_3": "Call it tradition if you like, and then explain why the Ainu were left out.",
+    "cue_4": "Every Yea is a bill passed to a town hall. The next election will remember.",
+    "cue_5": "Conscience tells me the bill orders what a town should choose.",
+    "bill_ids": [
+      "BI56"
+    ],
+    "stance": "Oppose",
+    "component_ids": null,
+    "reply_kinds": null,
+    "theme_ids": null
+  },
+  {
+    "cue_id": "PL6842",
+    "suit": "Divisive",
+    "verb": null,
+    "stage_ids": null,
+    "cue_1": "The sponsors had a year and produced no cost at all. I will not reward that.",
+    "cue_2": "A Yea is a signature on an invoice for people who never saw it.",
+    "cue_3": "Members who claim to love local control can show it with their vote.",
+    "cue_4": "I will not apologize for opposing an unfunded mandate.",
+    "cue_5": "The teachers' unions are watching. So are the mayors.",
+    "bill_ids": [
+      "BI56"
+    ],
+    "stance": "Oppose",
+    "component_ids": null,
+    "reply_kinds": null,
+    "theme_ids": null
+  },
+  {
+    "cue_id": "PL6843",
+    "suit": "Divisive",
+    "verb": null,
+    "stage_ids": null,
+    "cue_1": "Pass this and own the closing of every small school hall that cannot afford it.",
+    "cue_2": "Nobody here is against courtesy. Some are against compulsion.",
+    "cue_3": "The members opposite want credit for a gift the towns must pay for.",
+    "cue_4": "If the bill is so good, let schools choose it freely.",
+    "cue_5": "I will read the roll back to the district, one Yea at a time.",
+    "bill_ids": [
+      "BI56"
+    ],
+    "stance": "Oppose",
+    "component_ids": null,
+    "reply_kinds": null,
+    "theme_ids": null
+  },
+  {
+    "cue_id": "PL6844",
+    "suit": "Duplicitous",
+    "verb": null,
+    "stage_ids": null,
+    "cue_1": "I hear a few sponsors have not read section five, and I am sure it is an oversight.",
+    "cue_2": "I'm told the Budget Bureau has a figure it would rather not share before the vote.",
+    "cue_3": "A little bird says the training clause was dropped in committee. I'm sure that was an accident.",
+    "cue_4": "I hear one mayor said yes in public and no in the corridor. I name no names.",
+    "cue_5": "I'm told the dōjō in a certain district already has a sponsor with a very big budget.",
+    "bill_ids": [
+      "BI56"
+    ],
+    "stance": "Oppose",
+    "component_ids": null,
+    "reply_kinds": null,
+    "theme_ids": null
+  },
+  {
+    "cue_id": "PL6845",
+    "suit": "Duplicitous",
+    "verb": null,
+    "stage_ids": null,
+    "cue_1": "They say the bill is for the children. I hear it is for the ribbon cutting.",
+    "cue_2": "I'm told several members want to oppose and are waiting for cover. I have an umbrella.",
+    "cue_3": "I hear the unions have a private memo. I'm sure it says nothing important.",
+    "cue_4": "Between us, I hear the Budget Bureau's sheet runs well past the sponsors' figure.",
+    "cue_5": "I'm told the sponsors' papers were prepared before the committee met, and nobody mentions it.",
+    "bill_ids": [
+      "BI56"
+    ],
+    "stance": "Oppose",
+    "component_ids": null,
+    "reply_kinds": null,
+    "theme_ids": null
+  },
+  {
+    "cue_id": "PL6846",
+    "suit": "Duplicitous",
+    "verb": null,
+    "stage_ids": null,
+    "cue_1": "A friend tells me the traditional groups have asked for an exemption of their own.",
+    "cue_2": "I hear the Education Bureau is nervous about the instructor count. I say nothing.",
+    "cue_3": "They say a vote against is a vote against manners. I hear a few have never bowed in their lives.",
+    "cue_4": "I'm told a quiet amendment is circulating in the corridor, and it is very generous to the sponsors.",
+    "cue_5": "I hear the mandate has a very polite way of becoming optional once the cameras leave.",
+    "bill_ids": [
+      "BI56"
+    ],
+    "stance": "Oppose",
+    "component_ids": null,
+    "reply_kinds": null,
+    "theme_ids": null
+  },
+  {
+    "cue_id": "PL6847",
+    "suit": "Earnest",
+    "verb": null,
+    "stage_ids": null,
+    "cue_1": "The bill sets a floor, not a tower. Every Housing Authority keeps its maps, and I read that twice.",
+    "cue_2": "A nurse in Hakodate drives an hour because nothing near the hospital is built. That is my reason.",
+    "cue_3": "Young families leave the town centers for lack of apartments. I would like to keep them.",
+    "cue_4": "I know the snow load and sewer worries. The bill leaves both with the people who know them best.",
+    "cue_5": "Does the member opposed object to the apartments, or only to the Ministry that administers them?",
+    "bill_ids": [
+      "BI57"
+    ],
+    "stance": "Support",
+    "component_ids": null,
+    "reply_kinds": null,
+    "theme_ids": null
+  },
+  {
+    "cue_id": "PL6848",
+    "suit": "Earnest",
+    "verb": null,
+    "stage_ids": null,
+    "cue_1": "A five-story building near a station is not a threat to a town. It is a roof for a worker.",
+    "cue_2": "My answer to local control is simple: the Housing Authorities decide where, and the floor decides how little.",
+    "cue_3": "I will say it plainly: the bill asks towns to allow housing, and it orders none built.",
+    "cue_4": "Rents rose while the caps stayed low. I take that as a fact, not a theory.",
+    "cue_5": "If the Ministry's clerks need more capacity, I will help write it into the bill.",
+    "bill_ids": [
+      "BI57"
+    ],
+    "stance": "Support",
+    "component_ids": null,
+    "reply_kinds": null,
+    "theme_ids": null
+  },
+  {
+    "cue_id": "PL6849",
+    "suit": "Earnest",
+    "verb": null,
+    "stage_ids": null,
+    "cue_1": "The ski-lift workers in Kutchan cannot afford to live where they work. This bill is for them.",
+    "cue_2": "I have heard the mayors, and I take their worry about overdevelopment seriously.",
+    "cue_3": "A permit that is refused should come with a reason. The bill requires one, and that matters.",
+    "cue_4": "I came to this bill from the students who sleep on a friend's floor in Sapporo.",
+    "cue_5": "The appeal route is part of the bill, and I want it kept in the final text.",
+    "bill_ids": [
+      "BI57"
+    ],
+    "stance": "Support",
+    "component_ids": null,
+    "reply_kinds": null,
+    "theme_ids": null
+  },
+  {
+    "cue_id": "PL6850",
+    "suit": "Emotional",
+    "verb": null,
+    "stage_ids": null,
+    "cue_1": "Tell the nurse who drives an hour each way that the Assembly listened!",
+    "cue_2": "A student is sleeping on a friend's floor because nothing near campus is allowed!",
+    "cue_3": "Think of the sixty-year elder who wants to stay in town and cannot afford the rent!",
+    "cue_4": "The ski-lift workers in Kutchan keep the valley alive! Let them live in it!",
+    "cue_5": "I cannot vote to keep a young family out of the town it grew up in!",
+    "bill_ids": [
+      "BI57"
+    ],
+    "stance": "Support",
+    "component_ids": null,
+    "reply_kinds": null,
+    "theme_ids": null
+  },
+  {
+    "cue_id": "PL6851",
+    "suit": "Emotional",
+    "verb": null,
+    "stage_ids": null,
+    "cue_1": "A roof near work is not a luxury! It is the first thing a person needs!",
+    "cue_2": "Do not tell the young that the town has no room for them!",
+    "cue_3": "Every closed permit is a family that moved away! I have met them!",
+    "cue_4": "The shop owners need customers, and customers need a home nearby!",
+    "cue_5": "Let the town centers breathe again with people who live in them!",
+    "bill_ids": [
+      "BI57"
+    ],
+    "stance": "Support",
+    "component_ids": null,
+    "reply_kinds": null,
+    "theme_ids": null
+  },
+  {
+    "cue_id": "PL6852",
+    "suit": "Emotional",
+    "verb": null,
+    "stage_ids": null,
+    "cue_1": "Tell the renters in the gallery that they were not forgotten!",
+    "cue_2": "This bill is not about towers! It is about a kitchen light in a window!",
+    "cue_3": "A town that cannot keep its teachers has already lost something!",
+    "cue_4": "Stand with those who just want somewhere to live near their work!",
+    "cue_5": "I will not let another winter pass with this question unanswered!",
+    "bill_ids": [
+      "BI57"
+    ],
+    "stance": "Support",
+    "component_ids": null,
+    "reply_kinds": null,
+    "theme_ids": null
+  },
+  {
+    "cue_id": "PL6853",
+    "suit": "Appeal",
+    "verb": null,
+    "stage_ids": null,
+    "cue_1": "Friends, can we agree that a young nurse should be able to live near the hospital?",
+    "cue_2": "Friends, I will write snow-load language into the bill if it earns your vote. Shall we begin?",
+    "cue_3": "Friends, the Housing Authorities keep their maps under this bill. Is that not a fair deal?",
+    "cue_4": "Friends, every mayor in this room knows a family that left. Can we keep the next one?",
+    "cue_5": "Friends, my door is open to anyone who wants incentives beside the floor. Shall we draft them together?",
+    "bill_ids": [
+      "BI57"
+    ],
+    "stance": "Support",
+    "component_ids": null,
+    "reply_kinds": null,
+    "theme_ids": null
+  },
+  {
+    "cue_id": "PL6854",
+    "suit": "Appeal",
+    "verb": null,
+    "stage_ids": null,
+    "cue_1": "Friends, the sewer question is real. Would a capacity review in the text settle it for you?",
+    "cue_2": "Friends, none of us wants a tower where it does not belong. Can we write the floor to prevent that?",
+    "cue_3": "Friends, the objections are fair, and the text can answer them. Will you help me draft?",
+    "cue_4": "Friends, I hesitated once as well. Would a firmer appeal clause move you?",
+    "cue_5": "Friends, if the floor feels too high, name a figure you could accept. I will hear it.",
+    "bill_ids": [
+      "BI57"
+    ],
+    "stance": "Support",
+    "component_ids": null,
+    "reply_kinds": null,
+    "theme_ids": null
+  },
+  {
+    "cue_id": "PL6855",
+    "suit": "Appeal",
+    "verb": null,
+    "stage_ids": null,
+    "cue_1": "Friends, we all go home to a town center. Can we agree it should hold people?",
+    "cue_2": "Friends, the renters in the gallery are watching the board. Will you give them a reason to go home glad?",
+    "cue_3": "Friends, the Ministry's clerks can handle the appeals if we give them the staff. Will you help?",
+    "cue_4": "Friends, we disagree on the means, not the goal. Shall we meet at a clearer floor?",
+    "cue_5": "Friends, name the one change that gets you to yes. I mean the offer.",
+    "bill_ids": [
+      "BI57"
+    ],
+    "stance": "Support",
+    "component_ids": null,
+    "reply_kinds": null,
+    "theme_ids": null
+  },
+  {
+    "cue_id": "PL6856",
+    "suit": "Data Driven",
+    "verb": null,
+    "stage_ids": null,
+    "cue_1": "Rents rose while permits fell. Why isn't that table on page one of the opposition's brief?",
+    "cue_2": "The Housing Authorities hold the denial letters. Has anyone on the other side counted them?",
+    "cue_3": "A five-story building adds apartments per lot without adding a road. Where is the figure showing otherwise?",
+    "cue_4": "I asked the Ministry for the permit queue. It exists. Why is it not quoted against this bill?",
+    "cue_5": "Denials cluster near stations. The study is public, so why is it not in the objection?",
+    "bill_ids": [
+      "BI57"
+    ],
+    "stance": "Support",
+    "component_ids": null,
+    "reply_kinds": null,
+    "theme_ids": null
+  },
+  {
+    "cue_id": "PL6857",
+    "suit": "Data Driven",
+    "verb": null,
+    "stage_ids": null,
+    "cue_1": "Sewer capacity is a number the Housing Authorities know. Show me the town where it is exceeded.",
+    "cue_2": "Cost per apartment falls with scale. I would like the opposing table that says it rises.",
+    "cue_3": "The workforce housing gap in the north is documented. Why does the opposition skip it?",
+    "cue_4": "The Ministry's own clerk capacity is the real question. The bill funds it, and nobody cites that.",
+    "cue_5": "Three towns were named as victims of the floor, and none had a permit on file. I checked.",
+    "bill_ids": [
+      "BI57"
+    ],
+    "stance": "Support",
+    "component_ids": null,
+    "reply_kinds": null,
+    "theme_ids": null
+  },
+  {
+    "cue_id": "PL6858",
+    "suit": "Data Driven",
+    "verb": null,
+    "stage_ids": null,
+    "cue_1": "The snow-load tables are in the engineering code, not in the bill. Why does anyone expect otherwise?",
+    "cue_2": "What is the opposing estimate of towers the floor will create? I could not find one.",
+    "cue_3": "The appeal route has a stated timetable. Why does the opposition ignore it?",
+    "cue_4": "Unused upper floors in the station districts are a figure the Authorities can supply. Has anyone asked?",
+    "cue_5": "A forecast of mega towers needs a source. I have not seen one.",
+    "bill_ids": [
+      "BI57"
+    ],
+    "stance": "Support",
+    "component_ids": null,
+    "reply_kinds": null,
+    "theme_ids": null
+  },
+  {
+    "cue_id": "PL6859",
+    "suit": "Divisive",
+    "verb": null,
+    "stage_ids": null,
+    "cue_1": "Members who vote Nay can explain to the renters in the gallery why the caps stay.",
+    "cue_2": "Every Nay goes on the record, and young renters can read. Explain it to them if you must.",
+    "cue_3": "Every member has a town center in the district. Tell the nurse you could not help.",
+    "cue_4": "Call it centralism if you like, and then explain why the rents keep rising.",
+    "cue_5": "The opposition brought a delay, not a plan, and the election will remember.",
+    "bill_ids": [
+      "BI57"
+    ],
+    "stance": "Support",
+    "component_ids": null,
+    "reply_kinds": null,
+    "theme_ids": null
+  },
+  {
+    "cue_id": "PL6860",
+    "suit": "Divisive",
+    "verb": null,
+    "stage_ids": null,
+    "cue_1": "Conscience asks a plain question: who gets to live in town? This vote answers it.",
+    "cue_2": "The members opposite defended the old ceiling. Nobody defended the tenant.",
+    "cue_3": "Remember who stayed seated while the towns begged for apartments.",
+    "cue_4": "No one is forcing a tower on anyone. Some members are forcing the young out of town.",
+    "cue_5": "A Nay is a vote for another winter in a cold rental. Make it and own it.",
+    "bill_ids": [
+      "BI57"
+    ],
+    "stance": "Support",
+    "component_ids": null,
+    "reply_kinds": null,
+    "theme_ids": null
+  },
+  {
+    "cue_id": "PL6861",
+    "suit": "Divisive",
+    "verb": null,
+    "stage_ids": null,
+    "cue_1": "The delay camp offered a mood and no figure. I offered a floor and a reason.",
+    "cue_2": "Members who prefer a quiet neighborhood can say so to the families who cannot afford one.",
+    "cue_3": "I will not raise my voice. I will read every Nay back to the town centers.",
+    "cue_4": "If the incentives worry you, vote for the amendment. If they do not, vote for the bill.",
+    "cue_5": "Answer the renters now, or answer the papers about why you did not.",
+    "bill_ids": [
+      "BI57"
+    ],
+    "stance": "Support",
+    "component_ids": null,
+    "reply_kinds": null,
+    "theme_ids": null
+  },
+  {
+    "cue_id": "PL6862",
+    "suit": "Duplicitous",
+    "verb": null,
+    "stage_ids": null,
+    "cue_1": "I hear several members of the opposition found their principles over lunch with a landlord.",
+    "cue_2": "Between friends, the objection has less to do with the floor than with the ribbon-cutting.",
+    "cue_3": "A little bird says the opposition would back it if a different sponsor had written it.",
+    "cue_4": "I hear the builders have been knocking on doors. Mine stayed shut.",
+    "cue_5": "I'm told some members cheer housing at home and cool on it the moment a committee sits.",
+    "bill_ids": [
+      "BI57"
+    ],
+    "stance": "Support",
+    "component_ids": null,
+    "reply_kinds": null,
+    "theme_ids": null
+  },
+  {
+    "cue_id": "PL6863",
+    "suit": "Duplicitous",
+    "verb": null,
+    "stage_ids": null,
+    "cue_1": "They say snow load is the worry. I hear the real worry is who sits in the front row.",
+    "cue_2": "I'm told a certain mayor already promised an apartment block, then voted against it.",
+    "cue_3": "The cost sheet sits in a drawer at the Ministry, and I hear it reads kinder than the speeches.",
+    "cue_4": "I'm told the objections were printed before the permit queue was ever opened.",
+    "cue_5": "I hear the landlords' lobby never says no. It says perhaps next session.",
+    "bill_ids": [
+      "BI57"
+    ],
+    "stance": "Support",
+    "component_ids": null,
+    "reply_kinds": null,
+    "theme_ids": null
+  },
+  {
+    "cue_id": "PL6864",
+    "suit": "Duplicitous",
+    "verb": null,
+    "stage_ids": null,
+    "cue_1": "I'm told a handful of members privately want yes and are hunting for a face-saving reason.",
+    "cue_2": "I'm told the appeals fix is already drafted on a napkin in the corridor.",
+    "cue_3": "I hear a few members rent out their own spare floors. I say nothing.",
+    "cue_4": "They say a floor is not for everyone. I hear most members opposite live above a shop.",
+    "cue_5": "I'm told a generous incentive fund can change a few minds. I merely observe.",
+    "bill_ids": [
+      "BI57"
+    ],
+    "stance": "Support",
+    "component_ids": null,
+    "reply_kinds": null,
+    "theme_ids": null
+  },
+  {
+    "cue_id": "PL6865",
+    "suit": "Earnest",
+    "verb": null,
+    "stage_ids": null,
+    "cue_1": "The Housing Authorities know their snow, their sewers and their streets, and the bill sets them aside.",
+    "cue_2": "I respect the goal of more apartments. I do not accept a floor that no town asked for.",
+    "cue_3": "The Ministry's clerks cannot handle the appeals the bill creates. Where are the staff?",
+    "cue_4": "On paper a tower is only a number. I have seen what one does to a street.",
+    "cue_5": "A sixty-year elder told me a five-story block would end the afternoons on that street, and I believe it.",
+    "bill_ids": [
+      "BI57"
+    ],
+    "stance": "Oppose",
+    "component_ids": null,
+    "reply_kinds": null,
+    "theme_ids": null
+  },
+  {
+    "cue_id": "PL6866",
+    "suit": "Earnest",
+    "verb": null,
+    "stage_ids": null,
+    "cue_1": "Zoning belongs in the town hall. The bill moves it to the Capitol, and I cannot support that.",
+    "cue_2": "If the bill said incentives, not minimums, I could vote for it.",
+    "cue_3": "Shop owners near new towers carry the cost, and the bill never asks them.",
+    "cue_4": "Does the sponsor intend to consult the Authorities before ordering them to change their maps?",
+    "cue_5": "Housing matters and local control matters. The bill picks one and tells the other to wait.",
+    "bill_ids": [
+      "BI57"
+    ],
+    "stance": "Oppose",
+    "component_ids": null,
+    "reply_kinds": null,
+    "theme_ids": null
+  },
+  {
+    "cue_id": "PL6867",
+    "suit": "Earnest",
+    "verb": null,
+    "stage_ids": null,
+    "cue_1": "Sewer capacity in Shiribeshi is not a theory. It is a pipe that is already full.",
+    "cue_2": "Mayors lose their height caps under this bill, and the bill gives them nothing in return.",
+    "cue_3": "A town split over one block is a bill that skipped the hard conversation.",
+    "cue_4": "I want the snow load written into the bill, not left to a later regulation.",
+    "cue_5": "The Ministry should help towns build first, and order them second.",
+    "bill_ids": [
+      "BI57"
+    ],
+    "stance": "Oppose",
+    "component_ids": null,
+    "reply_kinds": null,
+    "theme_ids": null
+  },
+  {
+    "cue_id": "PL6868",
+    "suit": "Emotional",
+    "verb": null,
+    "stage_ids": null,
+    "cue_1": "Tell the mayor with no sewer room that the capital ordered the tower anyway!",
+    "cue_2": "I have watched a small town fight for its main street! Do not hand it to the Ministry!",
+    "cue_3": "Do not tell the elders that their street no longer belongs to them!",
+    "cue_4": "A family that fears the tower next door will not sleep easy under this bill!",
+    "cue_5": "Towns should decide what their own streets look like, not the capital!",
+    "bill_ids": [
+      "BI57"
+    ],
+    "stance": "Oppose",
+    "component_ids": null,
+    "reply_kinds": null,
+    "theme_ids": null
+  },
+  {
+    "cue_id": "PL6869",
+    "suit": "Emotional",
+    "verb": null,
+    "stage_ids": null,
+    "cue_1": "I cannot stand by while a shop owner loses the sunlight in the window!",
+    "cue_2": "Do not send the town an invoice for the Ministry's vision!",
+    "cue_3": "It reads kindly in the Capitol and lands hard on Main Street!",
+    "cue_4": "Ask the neighbors what they want before you decide for them!",
+    "cue_5": "A Housing Authority should choose its own height, not have it handed down!",
+    "bill_ids": [
+      "BI57"
+    ],
+    "stance": "Oppose",
+    "component_ids": null,
+    "reply_kinds": null,
+    "theme_ids": null
+  },
+  {
+    "cue_id": "PL6870",
+    "suit": "Emotional",
+    "verb": null,
+    "stage_ids": null,
+    "cue_1": "I want apartments too! Just not by order!",
+    "cue_2": "A skyline belongs to the town that lives under it!",
+    "cue_3": "The families who fear overdevelopment deserve more than a minimum! Give them a plan!",
+    "cue_4": "Do not let a floor become a lid on local voices!",
+    "cue_5": "No bill should outrank what a town says about its own street!",
+    "bill_ids": [
+      "BI57"
+    ],
+    "stance": "Oppose",
+    "component_ids": null,
+    "reply_kinds": null,
+    "theme_ids": null
+  },
+  {
+    "cue_id": "PL6871",
+    "suit": "Appeal",
+    "verb": null,
+    "stage_ids": null,
+    "cue_1": "Friends, we all want more apartments. Can we agree the towns should lead, not be ordered?",
+    "cue_2": "Friends, bring me an incentive version and I will vote yes. Shall we start drafting?",
+    "cue_3": "Friends, the sewer bill lands on mayors with empty budgets. Will you stand with them?",
+    "cue_4": "Friends, a bill with no snow-load clause is half a bill. Shall we fix it together?",
+    "cue_5": "Friends, the Ministry's clerks come before the appeals. Would the sponsors fund them first?",
+    "bill_ids": [
+      "BI57"
+    ],
+    "stance": "Oppose",
+    "component_ids": null,
+    "reply_kinds": null,
+    "theme_ids": null
+  },
+  {
+    "cue_id": "PL6872",
+    "suit": "Appeal",
+    "verb": null,
+    "stage_ids": null,
+    "cue_1": "Friends, my door is open if the minimum becomes a goal. What would work for you?",
+    "cue_2": "Friends, nobody here opposes apartments. Can we build them without the order?",
+    "cue_3": "Friends, the shop owners asked to be heard and were not. Is that how we make a floor?",
+    "cue_4": "Friends, send it back for another round and I will bring amendments. Can you wait?",
+    "cue_5": "Friends, the Authorities can set their own targets without a floor. Shall we ask them?",
+    "bill_ids": [
+      "BI57"
+    ],
+    "stance": "Oppose",
+    "component_ids": null,
+    "reply_kinds": null,
+    "theme_ids": null
+  },
+  {
+    "cue_id": "PL6873",
+    "suit": "Appeal",
+    "verb": null,
+    "stage_ids": null,
+    "cue_1": "Friends, an optional program would have my vote by Friday. Would the sponsors try one?",
+    "cue_2": "Friends, we want the same roofs and disagree on the road. Can we find a shared one?",
+    "cue_3": "Friends, who here wants to tell a mayor the cost is theirs alone?",
+    "cue_4": "Friends, towns already have the power to rezone. Is a floor really needed?",
+    "cue_5": "Friends, fund the Authorities and let them choose their own height. Is that too much to ask?",
+    "bill_ids": [
+      "BI57"
+    ],
+    "stance": "Oppose",
+    "component_ids": null,
+    "reply_kinds": null,
+    "theme_ids": null
+  },
+  {
+    "cue_id": "PL6874",
+    "suit": "Data Driven",
+    "verb": null,
+    "stage_ids": null,
+    "cue_1": "Where is the sewer cost for each town? The bill leaves that line blank.",
+    "cue_2": "Show me the table of applications the Ministry can process in a year. I looked and did not find one.",
+    "cue_3": "The sponsors cited rents, not permits. Where is the study of towns that blocked housing?",
+    "cue_4": "The Housing Authorities were not asked to cost the floor. Why not?",
+    "cue_5": "Forty towns or four? The sponsors never said which one they priced.",
+    "bill_ids": [
+      "BI57"
+    ],
+    "stance": "Oppose",
+    "component_ids": null,
+    "reply_kinds": null,
+    "theme_ids": null
+  },
+  {
+    "cue_id": "PL6875",
+    "suit": "Data Driven",
+    "verb": null,
+    "stage_ids": null,
+    "cue_1": "The bill cites density but not parking or snow removal. Is that line missing, or hidden?",
+    "cue_2": "Appeals are finite. The sponsors never gave the Ministry's capacity in cases per month.",
+    "cue_3": "Sewer operators put capacity numbers on the record. The bill never mentions them.",
+    "cue_4": "I counted the towns the bill's own annex says are under the floor, and the list is short.",
+    "cue_5": "Where is the evidence that a floor lowers rents more than an incentive would?",
+    "bill_ids": [
+      "BI57"
+    ],
+    "stance": "Oppose",
+    "component_ids": null,
+    "reply_kinds": null,
+    "theme_ids": null
+  },
+  {
+    "cue_id": "PL6876",
+    "suit": "Data Driven",
+    "verb": null,
+    "stage_ids": null,
+    "cue_1": "The share of shop owners near station districts is in the Ministry's own tables. The bill ignores it.",
+    "cue_2": "The sponsors' estimate leaves out the cost of snow removal around taller buildings. Is that a rounding error?",
+    "cue_3": "I asked the sponsors for the denial rate. They answered with a feeling. Table the figure, please.",
+    "cue_4": "One pilot proves little. How many towns did it cover, and how did their sewers cope?",
+    "cue_5": "The funding line for the Ministry's staff is a blank. Who pays in the second year?",
+    "bill_ids": [
+      "BI57"
+    ],
+    "stance": "Oppose",
+    "component_ids": null,
+    "reply_kinds": null,
+    "theme_ids": null
+  },
+  {
+    "cue_id": "PL6877",
+    "suit": "Divisive",
+    "verb": null,
+    "stage_ids": null,
+    "cue_1": "A Yea means explaining to your own mayor why the town now carries the cost.",
+    "cue_2": "Read the roll call afterward and see which members sided with the Ministry.",
+    "cue_3": "Call it housing if you like, and then explain who in the district asked for it.",
+    "cue_4": "Every Yea is a permit signed over to the Ministry. The next election will remember.",
+    "cue_5": "My conscience says a town should choose its own height.",
+    "bill_ids": [
+      "BI57"
+    ],
+    "stance": "Oppose",
+    "component_ids": null,
+    "reply_kinds": null,
+    "theme_ids": null
+  },
+  {
+    "cue_id": "PL6878",
+    "suit": "Divisive",
+    "verb": null,
+    "stage_ids": null,
+    "cue_1": "A year of drafting, and not one sewer figure. I will not reward that.",
+    "cue_2": "A Yea signs an invoice that mayors never saw.",
+    "cue_3": "Anyone who says they love local control can prove it on the roll call.",
+    "cue_4": "Call me stubborn, but a floor with no funding behind it is an empty promise.",
+    "cue_5": "The shop owners are watching. So are the elders.",
+    "bill_ids": [
+      "BI57"
+    ],
+    "stance": "Oppose",
+    "component_ids": null,
+    "reply_kinds": null,
+    "theme_ids": null
+  },
+  {
+    "cue_id": "PL6879",
+    "suit": "Divisive",
+    "verb": null,
+    "stage_ids": null,
+    "cue_1": "Pass this and own the first tower that blocks a main street.",
+    "cue_2": "Apartments are not the quarrel. The order is.",
+    "cue_3": "Credit is easy when the towns pay the bill.",
+    "cue_4": "A good bill can survive a free choice. Let the Authorities adopt it on their own.",
+    "cue_5": "Every Yea will be read aloud in a town hall near you.",
+    "bill_ids": [
+      "BI57"
+    ],
+    "stance": "Oppose",
+    "component_ids": null,
+    "reply_kinds": null,
+    "theme_ids": null
+  },
+  {
+    "cue_id": "PL6880",
+    "suit": "Duplicitous",
+    "verb": null,
+    "stage_ids": null,
+    "cue_1": "I hear a few sponsors never read the appeal clause, and I'm sure that was an oversight.",
+    "cue_2": "I'm told the Ministry's staffing plan fits on a postcard, and nobody has shown it.",
+    "cue_3": "Word is a snow-load paragraph sat in an early draft. I'm sure its absence is a coincidence.",
+    "cue_4": "I'm told a mayor nodded at the podium and shook their head in the hallway. No names from me.",
+    "cue_5": "I'm told Usagi Gigi G.K. has already drawn a five-story plan for a certain town.",
+    "bill_ids": [
+      "BI57"
+    ],
+    "stance": "Oppose",
+    "component_ids": null,
+    "reply_kinds": null,
+    "theme_ids": null
+  },
+  {
+    "cue_id": "PL6881",
+    "suit": "Duplicitous",
+    "verb": null,
+    "stage_ids": null,
+    "cue_1": "They say it is for renters. I hear a developer had it printed first.",
+    "cue_2": "I'm told several members want to oppose and are looking for a safe moment to say so.",
+    "cue_3": "I hear the Authorities wrote a memo nobody asked them to publish. I'm sure it is dull.",
+    "cue_4": "Between us, I hear the Ministry's own costing runs larger than anything said on the floor.",
+    "cue_5": "I'm told the sponsors' talking points were laminated before the first hearing.",
+    "bill_ids": [
+      "BI57"
+    ],
+    "stance": "Oppose",
+    "component_ids": null,
+    "reply_kinds": null,
+    "theme_ids": null
+  },
+  {
+    "cue_id": "PL6882",
+    "suit": "Duplicitous",
+    "verb": null,
+    "stage_ids": null,
+    "cue_1": "A friend tells me the builders have asked for a clause of their own.",
+    "cue_2": "I hear the Ministry is nervous about the appeals backlog. I say nothing.",
+    "cue_3": "They say a vote against is a vote against young families. I hear a few members have never rented.",
+    "cue_4": "I'm told a late amendment is making the rounds, and the builders already approve it.",
+    "cue_5": "I hear a floor can grow into a ceiling once the cameras go home.",
     "bill_ids": [
       "BI57"
     ],

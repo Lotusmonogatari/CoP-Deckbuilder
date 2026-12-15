@@ -485,3 +485,4 @@ The September and October 2026 work is summarized at the top of `design/CHANGELO
 - A Law Effects column for the campaign fund (2026-12-15, Cameron; branch `claude/clever-goodall-aagrc8`)
 - Content expansion template v1.4: Plays If, law_passed and Campaign fund rules (2026-12-15, Cameron; branch `claude/clever-goodall-aagrc8`)
 - BI57 Unified Housing Minimums Act imported: LV129, ST371 to ST377, whip room, DS26 (2026-12-15, Cameron; branch `claude/clever-goodall-aagrc8`)
+- Bill-wide Player Cues written for BI56 and BI57; content guide rule 33 (2026-12-15, Cameron; branch `claude/clever-goodall-aagrc8`)
