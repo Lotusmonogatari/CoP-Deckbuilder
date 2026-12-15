@@ -39398,5 +39398,315 @@
     "bill_id": null,
     "stance": null,
     "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3854",
+    "character_id": "OP132",
+    "stage_id": "ST370",
+    "character_line_en": "The Budō Education Act is listed for a final vote, and leadership expects your name among the Ayes.",
+    "player_reply_en": "I'll vote where schools need me, and explain.",
+    "bill_id": "BI56",
+    "stance": "Support",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3855",
+    "character_id": "OP133",
+    "stage_id": "ST370",
+    "character_line_en": "The sponsors count short in the Aye column, so they asked whether you are firm.",
+    "player_reply_en": "Firm on training. I answer to constituents.",
+    "bill_id": "BI56",
+    "stance": "Support",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3856",
+    "character_id": "OP134",
+    "stage_id": "ST370",
+    "character_line_en": "The chief whip's list marks you as possible on section two. Can the count record you as secure?",
+    "player_reply_en": "Record me as thoughtful. I'll explain my vote.",
+    "bill_id": "BI56",
+    "stance": "Support",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3857",
+    "character_id": "OP132",
+    "stage_id": "ST370",
+    "character_line_en": "Members say you are drafting a Nay. The party would rather hear it from you.",
+    "player_reply_en": "After I read section five twice.",
+    "bill_id": "BI56",
+    "stance": "Oppose",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3858",
+    "character_id": "OP133",
+    "stage_id": "ST370",
+    "character_line_en": "The sponsors count one short without you. What should I tell them when they call?",
+    "player_reply_en": "A Nay is mine, and it's for schools.",
+    "bill_id": "BI56",
+    "stance": "Oppose",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3859",
+    "character_id": "OP134",
+    "stage_id": "ST370",
+    "character_line_en": "The list marks you unreliable on the bill, and a letter from the Ainu elders waits here.",
+    "player_reply_en": "Read the letter, not the list. They wrote.",
+    "bill_id": "BI56",
+    "stance": "Oppose",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3860",
+    "character_id": "SF01",
+    "stage_id": "ST370",
+    "character_line_en": "They will call it a flag bill. Answer with one child learning to bow near home.",
+    "player_reply_en": "The child who bows.",
+    "bill_id": "BI56",
+    "stance": "Support",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3861",
+    "character_id": "SF01",
+    "stage_id": "ST370",
+    "character_line_en": "Section five sends the bill to the towns. Ask which town agreed to pay it.",
+    "player_reply_en": "Which town agreed?",
+    "bill_id": "BI56",
+    "stance": "Oppose",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3862",
+    "character_id": "SF08",
+    "stage_id": "ST370",
+    "character_line_en": "Neighborhood Associations from Sapporo fill the gallery. Give them one sentence about halls and teachers close to home.",
+    "player_reply_en": "Local halls, local teachers.",
+    "bill_id": "BI56",
+    "stance": "Support",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3863",
+    "character_id": "SF08",
+    "stage_id": "ST370",
+    "character_line_en": "A no will be called a vote against courtesy. Offer certification and a school's own choice.",
+    "player_reply_en": "Training and a choice.",
+    "bill_id": "BI56",
+    "stance": "Oppose",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3864",
+    "character_id": "PLAYER",
+    "stage_id": "ST370",
+    "character_line_en": "The budō bill is next. A child should learn to bow in a hall close to home.",
+    "player_reply_en": null,
+    "bill_id": "BI56",
+    "stance": "Support",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3865",
+    "character_id": "PLAYER",
+    "stage_id": "ST370",
+    "character_line_en": "The budō bill is next. A school's week should not be ordered from the capital.",
+    "player_reply_en": null,
+    "bill_id": "BI56",
+    "stance": "Oppose",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3866",
+    "character_id": "SF02",
+    "stage_id": "ST366",
+    "character_line_en": "Researchers pulled school budgets from Sapporo and Asahikawa and put the equipment costs in one folder.",
+    "player_reply_en": "Costs first, opinions second.",
+    "bill_id": null,
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3867",
+    "character_id": "OP87",
+    "stage_id": "ST366",
+    "character_line_en": "The Education Bureau backs training for any school that asks. Would you rely on that?",
+    "player_reply_en": "Only in writing.",
+    "bill_id": null,
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3868",
+    "character_id": "OP100",
+    "stage_id": "ST366",
+    "character_line_en": "Schools hold the authority to offer these arts. Why legislate what a principal can decide?",
+    "player_reply_en": "Because principals need help.",
+    "bill_id": null,
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3869",
+    "character_id": "SF01",
+    "stage_id": "ST367",
+    "character_line_en": "Reporters are seated and waiting. One will ask about cost, another about the Ainu arts.",
+    "player_reply_en": "I will answer both.",
+    "bill_id": null,
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3870",
+    "character_id": "OP110",
+    "stage_id": "ST367",
+    "character_line_en": "My readers ask whether this bill is about schools or about flags. Which is it?",
+    "player_reply_en": "Schools first, then I'll explain.",
+    "bill_id": null,
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3871",
+    "character_id": "OP112",
+    "stage_id": "ST367",
+    "character_line_en": "Teachers tell me there are too few instructors. Where do they come from?",
+    "player_reply_en": "Training them comes first.",
+    "bill_id": null,
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3872",
+    "character_id": "SF01",
+    "stage_id": "ST369",
+    "character_line_en": "Your own party will test every answer. Expect questions on cost, on the Ainu arts and on loyalty.",
+    "player_reply_en": "Bring every question.",
+    "bill_id": null,
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3873",
+    "character_id": "SF01",
+    "stage_id": "ST370",
+    "character_line_en": "Members are filing in and the gallery is full. Keep your first sentence short and plain.",
+    "player_reply_en": "Short, then plain.",
+    "bill_id": null,
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3874",
+    "character_id": "OP26",
+    "stage_id": "ST368",
+    "character_line_en": "Studio lights are warm, and viewers at home want one clear answer on the bow.",
+    "player_reply_en": "One clear answer.",
+    "bill_id": null,
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3875",
+    "character_id": "OP26",
+    "stage_id": "ST368",
+    "character_line_en": "The host wants a plain case for the bow and the mats. Keep it short.",
+    "player_reply_en": "Short and plain.",
+    "bill_id": null,
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3876",
+    "character_id": "OP28",
+    "stage_id": "ST368",
+    "character_line_en": "Viewers at home will ask who pays for the mats. Have the figure ready.",
+    "player_reply_en": "I will have it.",
+    "bill_id": null,
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3877",
+    "character_id": "OP28",
+    "stage_id": "ST368",
+    "character_line_en": "The cameras do not forgive a vague answer on cost. Bring a number.",
+    "player_reply_en": "Numbers, then words.",
+    "bill_id": null,
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3878",
+    "character_id": "SF01",
+    "stage_id": "ST369",
+    "character_line_en": "Members are filing in. Some are sure and some are quiet, so watch the quiet ones.",
+    "player_reply_en": "I will watch them.",
+    "bill_id": null,
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3879",
+    "character_id": "SF01",
+    "stage_id": "ST369",
+    "character_line_en": "The whip is counting hands near the door. Say what you believe before the count.",
+    "player_reply_en": "I will say it.",
+    "bill_id": null,
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3880",
+    "character_id": "OP111",
+    "stage_id": "ST364",
+    "character_line_en": "Parents ask whether kendo belongs in every public school. What is your answer?",
+    "player_reply_en": "Schools should offer it well.",
+    "bill_id": null,
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3881",
+    "character_id": "OP114",
+    "stage_id": "ST364",
+    "character_line_en": "Mayors say halls and instructors would come out of town budgets. Who pays?",
+    "player_reply_en": "Section five must answer that.",
+    "bill_id": null,
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3882",
+    "character_id": "OP115",
+    "stage_id": "ST364",
+    "character_line_en": "Viewers ask whether a bow in the gym is courtesy or a flag. Which is it?",
+    "player_reply_en": "Courtesy comes first.",
+    "bill_id": null,
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3883",
+    "character_id": "SF01",
+    "stage_id": "ST364",
+    "character_line_en": "Reporters are waiting by the doors. Expect questions on cost, mats and flags.",
+    "player_reply_en": "I will keep it plain.",
+    "bill_id": null,
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3884",
+    "character_id": "OP100",
+    "stage_id": "ST366",
+    "character_line_en": "Principals tell me they lack instructors, not interest. Does the bill train anyone?",
+    "player_reply_en": "I want to hear what they need.",
+    "bill_id": null,
+    "stance": null,
+    "component_ids": null
   }
 ]

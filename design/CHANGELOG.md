@@ -3521,3 +3521,13 @@ Correction (2026-12-14, Cameron): BI56's Media Ambush-first order and its 53-Yes
 | `VOICE_AND_TONE_GUIDE.md` | Government names cite `CANON_RULINGS.md` section 6 (the old file name did not exist); checklist rows for canon names, spelling and whips; change-log row |
 | `FLOOR_DEBATE_VOICE.md` | Change-log row for the whips ruling and the checks |
 | Check tier | No checks (documents only), except the export check. |
+
+## BI56 Budō Education Act imported (2026-12-15, Cameron; branch `claude/clever-goodall-aagrc8`)
+
+| Part | Change |
+|---|---|
+| Content | LV128 and ST364 to ST370, 220 Opponent Cues and 216 Player Cues rows, 26 transition rows, 10 visitor questions, Room Cast for six rooms, LD165; the importer derived the pool attaches |
+| Claude's fixes | ST364 shows its transition (the three reporters, a staff line, background ST19); OP100 gets a second line in ST366 (TD3880 to TD3884, drafts for Cameron; script in `tools/workbook/archive/bi56_transition_fixes_2026-12-15.py`) |
+| Cameron's edits kept | Room values that differ from the family, including Opponent Count 2 on ST364 and ST367; `test_bill_stages` no longer pins Opponent Count |
+| Guide | `test_stage_transition` joins the import checks; the ambush-room recipe and the room-size rule are written down |
+| Check tier | Quick. Passing: canon names, bill stages, bill content, bill visitors, visitor question bills, spoken terms, level briefing, non-combat tiers, custom bill transitions, offices content, protagonist levels, and the export check. `test_stage_transition` still fails on 10 checks that `main` already had (BI54 and BI55 rooms ST342, ST346, ST351, ST355, ST362, OP103, TD3791); none is BI56's. Not run: click tests, a bot trial, the full gate. |

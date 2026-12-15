@@ -528,5 +528,10 @@
     "bill_id": "BI55",
     "outcome_direction": "Flipped to Pass",
     "cue_text": "Your influence carried the Joint Waste Service Act. Colleagues noted who tipped the count."
+  },
+  {
+    "bill_id": "BI56",
+    "outcome_direction": "Flipped to Fail",
+    "cue_text": "A late wind convinced enough members against the idea of mandating budō practices and instruction without clear funding and instructor standards."
   }
 ]

@@ -2278,5 +2278,20 @@
     "level_id": "LV127",
     "role": "District Representative",
     "cue_text": "Remember which haulers and transfer stations the northern towns depend on."
+  },
+  {
+    "level_id": "LV128",
+    "role": "Policy Research Assistant",
+    "cue_text": "Know section two and the cost in section five before you speak."
+  },
+  {
+    "level_id": "LV128",
+    "role": "Media Spokesperson",
+    "cue_text": "Reporters will ask about flags before cost. Have both answers ready."
+  },
+  {
+    "level_id": "LV128",
+    "role": "District Representative",
+    "cue_text": "Remember which dōjō and school gyms your district depends on."
   }
 ]

@@ -2458,5 +2458,20 @@
     "hint": "Opens once the act passes.",
     "note": null,
     "video": null
+  },
+  {
+    "doc_id": "LD165",
+    "category": "law",
+    "order": 56,
+    "title": "The Budō Education Act",
+    "title_jp": null,
+    "kicker": "LAW",
+    "body": "The Budō Education Act requires every public school to teach kendo and kyūdō as part of physical education. Equipment, halls, and instructors are paid for by the towns and local education system.\n\nThe Butsutou proposed it. Supporters said it teaches courtesy and discipline and puts idle dōjō and school gyms to use. Opponents warned of the cost to the towns, a crowded timetable, a shortage of trained instructors, nationalist overtones, and the neglect of Ainu and regional traditions.\n\nTraditional-values groups and neighborhood associations stand to gain the most. Taxpayers, teachers' unions, students and mayors give up the most. The risks critics raise most often are about instructors who are not trained in mindfulness and opt for physical punishment, a fiscal burden the towns and educational systems cannot afford, and an order to schools that already have the authority to offer such courses.",
+    "party": null,
+    "unlock": "law",
+    "unlock_value": "BI56 passed",
+    "hint": "Opens once the act passes.",
+    "note": null,
+    "video": null
   }
 ]

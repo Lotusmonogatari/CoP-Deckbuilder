@@ -3465,5 +3465,81 @@
     "party_support": null,
     "xp": null,
     "note": "Draft 2026-12-14: reformers disappointed, mayors, small haulers and unions relieved."
+  },
+  {
+    "law_id": "LW110",
+    "bill_id": "BI56",
+    "outcome": "Passed",
+    "timing": "Once",
+    "effects": [
+      {
+        "target": "BO15",
+        "delta": 3
+      },
+      {
+        "target": "BO06",
+        "delta": 2
+      },
+      {
+        "target": "BO23",
+        "delta": -2
+      },
+      {
+        "target": "BO09",
+        "delta": -2
+      },
+      {
+        "target": "BO11",
+        "delta": -2
+      },
+      {
+        "target": "BO04",
+        "delta": -2
+      }
+    ],
+    "constituency_support": null,
+    "reputation": null,
+    "funds": null,
+    "party_support": null,
+    "xp": null,
+    "note": "Draft 2026-12-14: Traditional-values groups and neighborhood associations gain; taxpayers, unions, students and mayors carry the cost."
+  },
+  {
+    "law_id": "LW111",
+    "bill_id": "BI56",
+    "outcome": "Failed",
+    "timing": "Once",
+    "effects": [
+      {
+        "target": "BO15",
+        "delta": -1
+      },
+      {
+        "target": "BO06",
+        "delta": -1
+      },
+      {
+        "target": "BO23",
+        "delta": 1
+      },
+      {
+        "target": "BO09",
+        "delta": 1
+      },
+      {
+        "target": "BO11",
+        "delta": 1
+      },
+      {
+        "target": "BO04",
+        "delta": 1
+      }
+    ],
+    "constituency_support": null,
+    "reputation": null,
+    "funds": null,
+    "party_support": null,
+    "xp": null,
+    "note": "Draft 2026-12-14: traditionalists disappointed; taxpayers, unions, students and mayors relieved."
   }
 ]

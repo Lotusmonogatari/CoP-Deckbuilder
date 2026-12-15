@@ -2548,5 +2548,50 @@
     "transition_cast_id": "TC516",
     "stage_id": "ST362",
     "character_id": "OP12"
+  },
+  {
+    "transition_cast_id": "TC520",
+    "stage_id": "ST366",
+    "character_id": "OP87"
+  },
+  {
+    "transition_cast_id": "TC521",
+    "stage_id": "ST366",
+    "character_id": "OP100"
+  },
+  {
+    "transition_cast_id": "TC522",
+    "stage_id": "ST367",
+    "character_id": "OP110"
+  },
+  {
+    "transition_cast_id": "TC523",
+    "stage_id": "ST367",
+    "character_id": "OP112"
+  },
+  {
+    "transition_cast_id": "TC524",
+    "stage_id": "ST368",
+    "character_id": "OP26"
+  },
+  {
+    "transition_cast_id": "TC525",
+    "stage_id": "ST368",
+    "character_id": "OP28"
+  },
+  {
+    "transition_cast_id": "TC526",
+    "stage_id": "ST364",
+    "character_id": "OP111"
+  },
+  {
+    "transition_cast_id": "TC527",
+    "stage_id": "ST364",
+    "character_id": "OP114"
+  },
+  {
+    "transition_cast_id": "TC528",
+    "stage_id": "ST364",
+    "character_id": "OP115"
   }
 ]

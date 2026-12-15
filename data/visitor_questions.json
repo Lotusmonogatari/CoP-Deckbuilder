@@ -103363,5 +103363,800 @@
     "bill_ids": [
       "BI55"
     ]
+  },
+  {
+    "question_id": "VQ1289",
+    "visitor_ids": [
+      "VI04"
+    ],
+    "question_text": "Teachers' unions worry that a new class means more work for the same pay. Where do you stand?",
+    "choice_a": "Pay for training time before any class begins.",
+    "choice_b": "Volunteer coaches should carry the load, not teachers.",
+    "choice_c": "I will raise the pay question with the sponsors.",
+    "choice_d": "Teachers should be glad to help.",
+    "correct_choice": null,
+    "response_right": null,
+    "response_wrong": null,
+    "reaction_right": null,
+    "reaction_wrong": null,
+    "effects_a": [
+      {
+        "target": "BO09",
+        "delta": 3
+      },
+      {
+        "target": "BO23",
+        "delta": -1
+      }
+    ],
+    "effects_b": [
+      {
+        "target": "BO23",
+        "delta": 3
+      },
+      {
+        "target": "BO09",
+        "delta": -1
+      }
+    ],
+    "effects_c": [
+      {
+        "target": "BO09",
+        "delta": 2
+      },
+      {
+        "target": "BO15",
+        "delta": -1
+      }
+    ],
+    "effects_d": [
+      {
+        "target": "BO09",
+        "delta": -3
+      },
+      {
+        "target": "BO12",
+        "delta": -1
+      }
+    ],
+    "commitment_a": null,
+    "commitment_b": null,
+    "commitment_c": [
+      {
+        "kind": "promise_hours",
+        "amount": 1,
+        "within": 48,
+        "for": "BO09"
+      }
+    ],
+    "commitment_d": null,
+    "response_a": "Paid training time is a fair request. Thank you.",
+    "response_b": "Volunteers help, but a class needs a teacher at the front.",
+    "response_c": "Raise it, and tell me what they say.",
+    "response_d": "Glad to help? Tell that to the payroll office.",
+    "reaction_a": "Nods.",
+    "reaction_b": "Folds arms.",
+    "reaction_c": "Leans in.",
+    "reaction_d": "Glares.",
+    "promise_kept_text_a": null,
+    "promise_kept_text_b": null,
+    "promise_kept_text_c": "You raised the pay question with the sponsors.",
+    "promise_kept_text_d": null,
+    "seasons": null,
+    "bill_ids": [
+      "BI56"
+    ]
+  },
+  {
+    "question_id": "VQ1290",
+    "visitor_ids": [
+      "VI04"
+    ],
+    "question_text": "Some members call the unions unpatriotic for opposing the mandate. Is that fair?",
+    "choice_a": "No. Cost and workload are fair questions.",
+    "choice_b": "Opposing the bill sounds like opposing tradition.",
+    "choice_c": "I will ask both sides to keep it civil.",
+    "choice_d": "Unions say that about everything.",
+    "correct_choice": null,
+    "response_right": null,
+    "response_wrong": null,
+    "reaction_right": null,
+    "reaction_wrong": null,
+    "effects_a": [
+      {
+        "target": "BO09",
+        "delta": 3
+      },
+      {
+        "target": "BO15",
+        "delta": -1
+      }
+    ],
+    "effects_b": [
+      {
+        "target": "BO15",
+        "delta": 3
+      },
+      {
+        "target": "BO09",
+        "delta": -1
+      }
+    ],
+    "effects_c": [
+      {
+        "target": "BO09",
+        "delta": 2
+      },
+      {
+        "target": "BO15",
+        "delta": -1
+      }
+    ],
+    "effects_d": [
+      {
+        "target": "BO09",
+        "delta": -3
+      },
+      {
+        "target": "BO11",
+        "delta": -1
+      }
+    ],
+    "commitment_a": null,
+    "commitment_b": null,
+    "commitment_c": null,
+    "commitment_d": null,
+    "response_a": "Cost and workload are not disloyalty. I appreciate that.",
+    "response_b": "A classroom carries more than tradition. It carries a timetable.",
+    "response_c": "Civil is a start. Keep asking.",
+    "response_d": "Everything? We raised two things: pay and safety.",
+    "reaction_a": "Nods.",
+    "reaction_b": "Frowns.",
+    "reaction_c": "Shrugs.",
+    "reaction_d": "Folds arms.",
+    "promise_kept_text_a": null,
+    "promise_kept_text_b": null,
+    "promise_kept_text_c": null,
+    "promise_kept_text_d": null,
+    "seasons": null,
+    "bill_ids": [
+      "BI56"
+    ]
+  },
+  {
+    "question_id": "VQ1291",
+    "visitor_ids": [
+      "VI187"
+    ],
+    "question_text": "We conserve temples and training halls. Will this bill protect the oldest dōjō or only add new ones?",
+    "choice_a": "Section two should list old halls for restoration funds.",
+    "choice_b": "Old halls should stay with their communities, not the state.",
+    "choice_c": "Send me your list of halls and I will read it.",
+    "choice_d": "A hall is a building. Buildings are budgeted elsewhere.",
+    "correct_choice": null,
+    "response_right": null,
+    "response_wrong": null,
+    "reaction_right": null,
+    "reaction_wrong": null,
+    "effects_a": [
+      {
+        "target": "BO15",
+        "delta": 3
+      },
+      {
+        "target": "BO23",
+        "delta": -1
+      }
+    ],
+    "effects_b": [
+      {
+        "target": "BO06",
+        "delta": 3
+      },
+      {
+        "target": "BO15",
+        "delta": -1
+      }
+    ],
+    "effects_c": [
+      {
+        "target": "BO15",
+        "delta": 2
+      },
+      {
+        "target": "BO23",
+        "delta": -1
+      }
+    ],
+    "effects_d": [
+      {
+        "target": "BO15",
+        "delta": -3
+      },
+      {
+        "target": "BO06",
+        "delta": -1
+      }
+    ],
+    "commitment_a": null,
+    "commitment_b": null,
+    "commitment_c": [
+      {
+        "kind": "promise_hours",
+        "amount": 1,
+        "within": 72,
+        "for": "BO15"
+      }
+    ],
+    "commitment_d": null,
+    "response_a": "A list is a promise. We will keep a copy.",
+    "response_b": "Communities cannot afford every roof. Think about that.",
+    "response_c": "I will send it. Please read all of it.",
+    "response_d": "A hall holds centuries of practice. It is more than a building.",
+    "reaction_a": "Smiles.",
+    "reaction_b": "Frowns.",
+    "reaction_c": "Nods.",
+    "reaction_d": "Looks away.",
+    "promise_kept_text_a": null,
+    "promise_kept_text_b": null,
+    "promise_kept_text_c": "You asked for the list of old halls and read it.",
+    "promise_kept_text_d": null,
+    "seasons": null,
+    "bill_ids": [
+      "BI56"
+    ]
+  },
+  {
+    "question_id": "VQ1292",
+    "visitor_ids": [
+      "CA50"
+    ],
+    "question_text": "I train adults who were never taught to move well as children. Would kendo in school have helped them?",
+    "choice_a": "Yes, but trained instructors should teach it, not volunteers.",
+    "choice_b": "Let schools offer it with trainers from the community.",
+    "choice_c": "I'll ask the Education Bureau what safety training exists.",
+    "choice_d": "Children get enough exercise.",
+    "correct_choice": null,
+    "response_right": null,
+    "response_wrong": null,
+    "reaction_right": null,
+    "reaction_wrong": null,
+    "effects_a": [
+      {
+        "target": "BO21",
+        "delta": 3
+      },
+      {
+        "target": "BO25",
+        "delta": -1
+      }
+    ],
+    "effects_b": [
+      {
+        "target": "BO25",
+        "delta": 3
+      },
+      {
+        "target": "BO21",
+        "delta": -1
+      }
+    ],
+    "effects_c": [
+      {
+        "target": "BO21",
+        "delta": 2
+      },
+      {
+        "target": "BO04",
+        "delta": -1
+      }
+    ],
+    "effects_d": [
+      {
+        "target": "BO21",
+        "delta": -3
+      },
+      {
+        "target": "BO11",
+        "delta": -1
+      }
+    ],
+    "commitment_a": null,
+    "commitment_b": null,
+    "commitment_c": [
+      {
+        "kind": "promise_hours",
+        "amount": 1,
+        "within": 48,
+        "for": "BO21"
+      }
+    ],
+    "commitment_d": null,
+    "response_a": "Training matters more than enthusiasm. I agree.",
+    "response_b": "Community trainers vary. I have seen both kinds.",
+    "response_c": "Good. Tell me what they say.",
+    "response_d": "Enough exercise is not the same as moving well.",
+    "reaction_a": "Nods.",
+    "reaction_b": "Tilts head.",
+    "reaction_c": "Leans in.",
+    "reaction_d": "Sighs.",
+    "promise_kept_text_a": null,
+    "promise_kept_text_b": null,
+    "promise_kept_text_c": "You asked the Education Bureau about safety training and told Natsuki.",
+    "promise_kept_text_d": null,
+    "seasons": null,
+    "bill_ids": [
+      "BI56"
+    ]
+  },
+  {
+    "question_id": "VQ1293",
+    "visitor_ids": [
+      "CA50"
+    ],
+    "question_text": "Beginners get hurt when martial arts are taught badly. Who answers when a child is injured?",
+    "choice_a": "The school, so it needs insured and certified instructors.",
+    "choice_b": "The instructor, under a clear code of practice.",
+    "choice_c": "Show me the injury figures you have seen.",
+    "choice_d": "Children get hurt in every sport.",
+    "correct_choice": null,
+    "response_right": null,
+    "response_wrong": null,
+    "reaction_right": null,
+    "reaction_wrong": null,
+    "effects_a": [
+      {
+        "target": "BO21",
+        "delta": 3
+      },
+      {
+        "target": "BO04",
+        "delta": -1
+      }
+    ],
+    "effects_b": [
+      {
+        "target": "BO25",
+        "delta": 3
+      },
+      {
+        "target": "BO21",
+        "delta": -1
+      }
+    ],
+    "effects_c": [
+      {
+        "target": "BO21",
+        "delta": 2
+      },
+      {
+        "target": "BO25",
+        "delta": -1
+      }
+    ],
+    "effects_d": [
+      {
+        "target": "BO21",
+        "delta": -3
+      },
+      {
+        "target": "BO12",
+        "delta": -1
+      }
+    ],
+    "commitment_a": null,
+    "commitment_b": null,
+    "commitment_c": null,
+    "commitment_d": null,
+    "response_a": "Then insurance and certificates must come first.",
+    "response_b": "A code helps, but a school carries the child.",
+    "response_c": "I can send what I have seen. It is sobering.",
+    "response_d": "That is no answer for the parent holding the form.",
+    "reaction_a": "Nods.",
+    "reaction_b": "Frowns.",
+    "reaction_c": "Studies you.",
+    "reaction_d": "Stiffens.",
+    "promise_kept_text_a": null,
+    "promise_kept_text_b": null,
+    "promise_kept_text_c": null,
+    "promise_kept_text_d": null,
+    "seasons": null,
+    "bill_ids": [
+      "BI56"
+    ]
+  },
+  {
+    "question_id": "VQ1294",
+    "visitor_ids": [
+      "CA51"
+    ],
+    "question_text": "My followers ask whether budō is a trend or a duty. What do I tell them?",
+    "choice_a": "A duty to pass on, but taught well and openly.",
+    "choice_b": "A trend schools may follow if families like it.",
+    "choice_c": "Send me what the bill says, and I'll read it first.",
+    "choice_d": "Tell them it is tradition and that settles it.",
+    "correct_choice": null,
+    "response_right": null,
+    "response_wrong": null,
+    "reaction_right": null,
+    "reaction_wrong": null,
+    "effects_a": [
+      {
+        "target": "BO26",
+        "delta": 3
+      },
+      {
+        "target": "BO16",
+        "delta": -1
+      }
+    ],
+    "effects_b": [
+      {
+        "target": "BO16",
+        "delta": 3
+      },
+      {
+        "target": "BO15",
+        "delta": -1
+      }
+    ],
+    "effects_c": [
+      {
+        "target": "BO26",
+        "delta": 2
+      },
+      {
+        "target": "BO16",
+        "delta": -1
+      }
+    ],
+    "effects_d": [
+      {
+        "target": "BO26",
+        "delta": -3
+      },
+      {
+        "target": "BO16",
+        "delta": -1
+      }
+    ],
+    "commitment_a": null,
+    "commitment_b": null,
+    "commitment_c": [
+      {
+        "kind": "promise_hours",
+        "amount": 1,
+        "within": 48,
+        "for": "BO26"
+      }
+    ],
+    "commitment_d": null,
+    "response_a": "Taught well and openly. That I can share.",
+    "response_b": "Families decide quickly. I'll tell them that.",
+    "response_c": "Fair. I'll wait for your summary.",
+    "response_d": "My followers hate being told what settles it.",
+    "reaction_a": "Smiles.",
+    "reaction_b": "Grins.",
+    "reaction_c": "Shrugs.",
+    "reaction_d": "Winces.",
+    "promise_kept_text_a": null,
+    "promise_kept_text_b": null,
+    "promise_kept_text_c": "You gave Dai a plain summary of the bill to share.",
+    "promise_kept_text_d": null,
+    "seasons": null,
+    "bill_ids": [
+      "BI56"
+    ]
+  },
+  {
+    "question_id": "VQ1295",
+    "visitor_ids": [
+      "CA51"
+    ],
+    "question_text": "Followers share clips of children in dōjō, and some look strained. Is that fine?",
+    "choice_a": "Ask parents for consent before any child is filmed.",
+    "choice_b": "Post the instructors only, not the children.",
+    "choice_c": "I'll bring a parents' group to review the clips with you.",
+    "choice_d": "Views are views.",
+    "correct_choice": null,
+    "response_right": null,
+    "response_wrong": null,
+    "reaction_right": null,
+    "reaction_wrong": null,
+    "effects_a": [
+      {
+        "target": "BO26",
+        "delta": 3
+      },
+      {
+        "target": "BO16",
+        "delta": -1
+      }
+    ],
+    "effects_b": [
+      {
+        "target": "BO16",
+        "delta": 3
+      },
+      {
+        "target": "BO26",
+        "delta": -1
+      }
+    ],
+    "effects_c": [
+      {
+        "target": "BO26",
+        "delta": 2
+      },
+      {
+        "target": "BO16",
+        "delta": -1
+      }
+    ],
+    "effects_d": [
+      {
+        "target": "BO26",
+        "delta": -3
+      },
+      {
+        "target": "BO12",
+        "delta": -1
+      }
+    ],
+    "commitment_a": null,
+    "commitment_b": null,
+    "commitment_c": null,
+    "commitment_d": null,
+    "response_a": "Consent first. My followers will respect that.",
+    "response_b": "Instructors alone make duller clips, but safer ones.",
+    "response_c": "A parents' group could keep me honest.",
+    "response_d": "Views are how a strained child gets noticed, and not helped.",
+    "reaction_a": "Nods.",
+    "reaction_b": "Sighs.",
+    "reaction_c": "Considers it.",
+    "reaction_d": "Stares.",
+    "promise_kept_text_a": null,
+    "promise_kept_text_b": null,
+    "promise_kept_text_c": null,
+    "promise_kept_text_d": null,
+    "seasons": null,
+    "bill_ids": [
+      "BI56"
+    ]
+  },
+  {
+    "question_id": "VQ1296",
+    "visitor_ids": [
+      "CA60"
+    ],
+    "question_text": "My readers say budō feels expensive: uniforms, mats, fees. Who covers it?",
+    "choice_a": "The towns, with a cap so families pay nothing extra.",
+    "choice_b": "Schools lend the gear, and families give what they can.",
+    "choice_c": "I'll ask a few schools what the gear costs.",
+    "choice_d": "Families can afford a uniform.",
+    "correct_choice": null,
+    "response_right": null,
+    "response_wrong": null,
+    "reaction_right": null,
+    "reaction_wrong": null,
+    "effects_a": [
+      {
+        "target": "BO26",
+        "delta": 3
+      },
+      {
+        "target": "BO04",
+        "delta": -1
+      }
+    ],
+    "effects_b": [
+      {
+        "target": "BO04",
+        "delta": 3
+      },
+      {
+        "target": "BO26",
+        "delta": -1
+      }
+    ],
+    "effects_c": [
+      {
+        "target": "BO16",
+        "delta": 2
+      },
+      {
+        "target": "BO04",
+        "delta": -1
+      }
+    ],
+    "effects_d": [
+      {
+        "target": "BO26",
+        "delta": -3
+      },
+      {
+        "target": "BO12",
+        "delta": -1
+      }
+    ],
+    "commitment_a": null,
+    "commitment_b": null,
+    "commitment_c": [
+      {
+        "kind": "promise_hours",
+        "amount": 1,
+        "within": 72,
+        "for": "BO16"
+      }
+    ],
+    "commitment_d": null,
+    "response_a": "A cap is what my readers asked for.",
+    "response_b": "Lending works until the gear wears out.",
+    "response_c": "Do that. Real prices beat guesses.",
+    "response_d": "Some can. My inbox says many cannot.",
+    "reaction_a": "Smiles.",
+    "reaction_b": "Frowns.",
+    "reaction_c": "Nods.",
+    "reaction_d": "Shakes head.",
+    "promise_kept_text_a": null,
+    "promise_kept_text_b": null,
+    "promise_kept_text_c": "You asked schools what the gear costs and told Shu the answer.",
+    "promise_kept_text_d": null,
+    "seasons": null,
+    "bill_ids": [
+      "BI56"
+    ]
+  },
+  {
+    "question_id": "VQ1297",
+    "visitor_ids": [
+      "CA60"
+    ],
+    "question_text": "Readers ask whether old arts belong in a modern school. What do I tell them?",
+    "choice_a": "Old arts teach patience, and schools may teach patience.",
+    "choice_b": "Teach them beside modern sports, not instead of them.",
+    "choice_c": "Tell them to visit a dōjō and decide.",
+    "choice_d": "Tell them to ask their grandparents.",
+    "correct_choice": null,
+    "response_right": null,
+    "response_wrong": null,
+    "reaction_right": null,
+    "reaction_wrong": null,
+    "effects_a": [
+      {
+        "target": "BO16",
+        "delta": 3
+      },
+      {
+        "target": "BO11",
+        "delta": -1
+      }
+    ],
+    "effects_b": [
+      {
+        "target": "BO11",
+        "delta": 3
+      },
+      {
+        "target": "BO15",
+        "delta": -1
+      }
+    ],
+    "effects_c": [
+      {
+        "target": "BO16",
+        "delta": 2
+      },
+      {
+        "target": "BO15",
+        "delta": -1
+      }
+    ],
+    "effects_d": [
+      {
+        "target": "BO16",
+        "delta": -3
+      },
+      {
+        "target": "BO11",
+        "delta": -1
+      }
+    ],
+    "commitment_a": null,
+    "commitment_b": null,
+    "commitment_c": null,
+    "commitment_d": null,
+    "response_a": "Patience is a good thing to put in a headline.",
+    "response_b": "Beside, not instead. Students would nod at that.",
+    "response_c": "Good advice. I'll book a visit.",
+    "response_d": "My readers want an answer, not homework.",
+    "reaction_a": "Smiles.",
+    "reaction_b": "Nods.",
+    "reaction_c": "Grins.",
+    "reaction_d": "Sighs.",
+    "promise_kept_text_a": null,
+    "promise_kept_text_b": null,
+    "promise_kept_text_c": null,
+    "promise_kept_text_d": null,
+    "seasons": null,
+    "bill_ids": [
+      "BI56"
+    ]
+  },
+  {
+    "question_id": "VQ1298",
+    "visitor_ids": [
+      "VI187"
+    ],
+    "question_text": "A teacher told me kendo without respect is only hitting. How does the bill protect respect?",
+    "choice_a": "Section two should require teaching the bow and etiquette first.",
+    "choice_b": "Let each hall's master set the etiquette.",
+    "choice_c": "Show me what your halls teach in the first lesson.",
+    "choice_d": "Respect cannot be written into a statute.",
+    "correct_choice": null,
+    "response_right": null,
+    "response_wrong": null,
+    "reaction_right": null,
+    "reaction_wrong": null,
+    "effects_a": [
+      {
+        "target": "BO15",
+        "delta": 3
+      },
+      {
+        "target": "BO11",
+        "delta": -1
+      }
+    ],
+    "effects_b": [
+      {
+        "target": "BO06",
+        "delta": 3
+      },
+      {
+        "target": "BO15",
+        "delta": -1
+      }
+    ],
+    "effects_c": [
+      {
+        "target": "BO15",
+        "delta": 2
+      },
+      {
+        "target": "BO23",
+        "delta": -1
+      }
+    ],
+    "effects_d": [
+      {
+        "target": "BO15",
+        "delta": -3
+      },
+      {
+        "target": "BO06",
+        "delta": -1
+      }
+    ],
+    "commitment_a": null,
+    "commitment_b": null,
+    "commitment_c": null,
+    "commitment_d": null,
+    "response_a": "Etiquette first is how a hall begins every lesson.",
+    "response_b": "Each hall differs, and that is both strength and risk.",
+    "response_c": "Come and watch one. Bring a notebook.",
+    "response_d": "A statute can say where respect begins.",
+    "reaction_a": "Bows slightly.",
+    "reaction_b": "Hesitates.",
+    "reaction_c": "Brightens.",
+    "reaction_d": "Frowns.",
+    "promise_kept_text_a": null,
+    "promise_kept_text_b": null,
+    "promise_kept_text_c": null,
+    "promise_kept_text_d": null,
+    "seasons": null,
+    "bill_ids": [
+      "BI56"
+    ]
   }
 ]

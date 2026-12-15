@@ -69,7 +69,9 @@ func test_a_bill_specific_copy_plays_like_its_family() -> void:
 		var generic := DataDB.get_stage(base)
 		assert_eq(stage["mode"], generic["mode"], stage_id)
 		assert_eq(stage.get("sequence_mode"), generic.get("sequence_mode"), stage_id)
-		assert_eq(stage.get("opponent_count"), generic.get("opponent_count"), stage_id)
+		# How many people sit in a bill's room is the designer's call (BI56 seats two in its ambush and press rooms),
+		# so only require that the room asks for at least one.
+		assert_gte(int((stage.get("opponent_count") as Dictionary).get("min", 0)), 1, stage_id)
 
 
 func test_every_visitor_pinned_to_a_level_exists_and_is_eligible_for_that_slot() -> void:

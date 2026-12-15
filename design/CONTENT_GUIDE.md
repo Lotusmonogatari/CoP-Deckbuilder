@@ -511,10 +511,15 @@ Names are `{ID}_{expression}.png` in the character's folder, expression in lower
 | `python3 tools/export_data.py` | Unknown IDs, missing Affinity, Text keys, cross-references |
 | `tests/test_canon_names.gd` | "Environment Ministry", "Health Ministry", "Finance Committee": any made-up ministry or committee |
 | `tests/test_bill_stages.gd`, `test_bill_content.gd`, `test_bill_visitors.gd`, `test_visitor_question_bills.gd` | Backgrounds, minimum cue and question counts, visitor attachment |
+| `tests/test_stage_transition.gd` | A Media Ambush room with no transition (it needs Show Transition = Yes, three Transition Cast reporters, a Transition Backgrounds row and room lines), a speaker with fewer than two lines that fit their rooms, a cast too small to seat. Run it **before and after** the import and compare: it already had failures from BI54 and BI55 that only this comparison shows |
 | `tests/test_spoken_no_game_terms.gd` | Characters naming "level", "turn", "threshold" |
 | A search for British spellings and for names of bodies not in `CANON_RULINGS.md` section 6 | What the tests cannot see |
 
 The BI54 and BI55 imports were first merged without `test_canon_names.gd` and left 25 cue cells wrong ("Environment Ministry", "Finance Committee"); they were corrected on 2026-12-14 (Ministry of the Environment, Committee on Finance). Do not narrow this list.
+
+**Media Ambush as the first room (BI53 to BI56):** Show Transition Yes, Transition Cast OP111, OP114 and OP115, Transition Background ST19, one room line each plus one from the staff speaker SF01 (see ST347, ST356, ST364). BI56's first package left these out.
+
+**Room size is the designer's call:** a bill room may seat two opponents where its family seats one (BI56's ambush and press rooms); tests do not pin Opponent Count to the family.
 
 ### Decisions, defects and questions (how every package is assessed)
 

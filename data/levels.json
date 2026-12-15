@@ -10424,5 +10424,92 @@
     "location": "District",
     "travel_trips": 1,
     "protagonist": null
+  },
+  {
+    "level_id": "LV128",
+    "description": "Budō Education Act",
+    "cooldown": 1248,
+    "tier": 0,
+    "unlock_cost_vacant": 50,
+    "unlock_cost_tier_0": 40,
+    "unlock_cost_tier_1": 30,
+    "unlock_cost_tier_2": 0,
+    "stage_1": "ST364",
+    "stage_2": "ST365",
+    "stage_3": "ST366",
+    "stage_4": "ST367",
+    "stage_5": "ST368",
+    "stage_6": "ST369",
+    "stage_7": "ST370",
+    "stage_8": "BI56",
+    "stage_9": null,
+    "stage_10": null,
+    "bonus_win_range_jiban": null,
+    "bonus_win_range_yen": null,
+    "bonus_win_range_reputation": null,
+    "bonus_win_range_xp": null,
+    "bonus_win_range_party_support": null,
+    "win_delta_bo01": null,
+    "win_delta_bo02": null,
+    "win_delta_bo03": null,
+    "win_delta_bo04": {
+      "min": 0,
+      "max": 1
+    },
+    "win_delta_bo05": null,
+    "win_delta_bo06": {
+      "min": 0,
+      "max": 1
+    },
+    "win_delta_bo07": null,
+    "win_delta_bo08": null,
+    "win_delta_bo09": {
+      "min": 0,
+      "max": 1
+    },
+    "win_delta_bo10": null,
+    "win_delta_bo11": {
+      "min": 0,
+      "max": 1
+    },
+    "win_delta_bo12": null,
+    "win_delta_bo13": null,
+    "win_delta_bo14": null,
+    "win_delta_bo15": {
+      "min": 0,
+      "max": 1
+    },
+    "win_delta_bo16": null,
+    "win_delta_bo17": null,
+    "win_delta_bo18": null,
+    "win_delta_bo19": null,
+    "win_delta_bo20": null,
+    "win_delta_bo21": null,
+    "win_delta_bo22": null,
+    "win_delta_bo23": {
+      "min": 0,
+      "max": 1
+    },
+    "win_delta_bo24": null,
+    "win_delta_bo25": null,
+    "win_delta_bo26": null,
+    "win_delta_bo27": null,
+    "win_delta_bo28": null,
+    "win_delta_bo29": null,
+    "win_delta_bo30": null,
+    "win_delta_bo31": null,
+    "win_delta_bo32": null,
+    "one_time": "No",
+    "weekend_ok": null,
+    "needs_discovery": "No",
+    "host_org": null,
+    "special_trigger": null,
+    "seasons": null,
+    "event_only": null,
+    "purpose": "The Budō Education Act is heading for a floor vote in the National Assembly. Traditional-values groups and neighborhood associations are for it; taxpayers, teachers' unions, students and mayors are wary.",
+    "purpose_speaker": "Policy Research Assistant",
+    "location": "Capitol",
+    "travel_trips": null,
+    "protagonist": null
   }
 ]

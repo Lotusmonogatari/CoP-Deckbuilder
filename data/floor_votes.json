@@ -4508,5 +4508,87 @@
         "salience": 70
       }
     ]
+  },
+  "BI56": {
+    "bill_id": "BI56",
+    "bill_name": "Budō Education Act",
+    "bill_description": "Requires every public school to teach kendo and kyūdō as part of physical education, with equipment, halls and instructors paid by the towns.",
+    "favorability_delta_supportive": 3,
+    "favorability_delta_opposed": -2,
+    "favorability_delta_neutral": 0,
+    "influence_bonus_reputation": null,
+    "influence_bonus_party_support": null,
+    "vote_requirement": null,
+    "proponent_party": "PT01",
+    "stakeholders_override": null,
+    "who_gains": "Traditional-values groups and neighborhood associations",
+    "who_pays": "Taxpayers, teachers' unions, student groups and mayors",
+    "case_for": "Children learn courtesy and discipline in halls and gyms that already exist, and the old arts are passed on in every town.",
+    "case_against": "The mandate costs the towns, crowds the curriculum, overlooks Ainu and regional traditions, and orders schools to do what they may already choose.",
+    "main_risk": "Too few trained instructors and a bill the towns cannot pay, with nationalist overtones that divide communities.",
+    "middle_ground": "Central training and certification for instructors and coaches, for schools that choose to use their existing authority to offer the courses.",
+    "decision_scene": null,
+    "positions": [
+      {
+        "bill_id": "BI56",
+        "party_id": "PT01",
+        "votes_yes": 18,
+        "votes_no": 0,
+        "votes_abstain": 1,
+        "disposition": "Supportive",
+        "cue_text": "Mindfulness, breathwork, and character-focused training are health and well-being.",
+        "salience": 186
+      },
+      {
+        "bill_id": "BI56",
+        "party_id": "PT02",
+        "votes_yes": 3,
+        "votes_no": 11,
+        "votes_abstain": 0,
+        "disposition": "Opposed",
+        "cue_text": "Are amappo and surku another afterthought?",
+        "salience": 325
+      },
+      {
+        "bill_id": "BI56",
+        "party_id": "PT03",
+        "votes_yes": 13,
+        "votes_no": 4,
+        "votes_abstain": 10,
+        "disposition": "Neutral",
+        "cue_text": "Schools may already teach these arts. Why order it?",
+        "salience": 1
+      },
+      {
+        "bill_id": "BI56",
+        "party_id": "PT04",
+        "votes_yes": 2,
+        "votes_no": 1,
+        "votes_abstain": 2,
+        "disposition": "Neutral",
+        "cue_text": "Local sports follow local funding and interest.",
+        "salience": 55
+      },
+      {
+        "bill_id": "BI56",
+        "party_id": "PT05",
+        "votes_yes": 6,
+        "votes_no": 19,
+        "votes_abstain": 0,
+        "disposition": "Opposed",
+        "cue_text": "Leave it local. The cost is unnecessary.",
+        "salience": 181
+      },
+      {
+        "bill_id": "BI56",
+        "party_id": "PT06",
+        "votes_yes": 11,
+        "votes_no": 0,
+        "votes_abstain": 0,
+        "disposition": "Supportive",
+        "cue_text": "Budō practice instills discipline and strength in students.",
+        "salience": 111
+      }
+    ]
   }
 }
