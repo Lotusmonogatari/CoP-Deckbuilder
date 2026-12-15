@@ -3561,3 +3561,5 @@ Cameron chose a new column (option B) so a law can pay or take from the campaign
 ## Content expansion template v1.4 (2026-12-15, Cameron; branch `claude/clever-goodall-aagrc8`)
 
 The content team template gains rules 35 to 37 (the conditional whip room with Plays If, the `law_passed` follow-up, and the Law Effects money and points columns including Campaign fund), two pointers in the bills section and a version line. File: `design/CoP_Content_Expansion_Templates_2026-12-15_v1.4.docx`; v1.3 is kept until Cameron says to delete it.
+
+Segments are not used in Law Effects (2026-12-15, Cameron): the Effects column keeps accepting SG entries, but nothing reads them. The guide and template rule 37 now tell content teams to use organizations instead. No code was changed.
