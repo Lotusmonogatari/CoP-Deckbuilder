@@ -163,7 +163,7 @@ static func build_stage_for_slot(level_id: String, stage_id: String, slot: int) 
 		stage["visitors"] = []
 		var visit_index := _visit_index(level_id, stage_id, slot)
 		stage["visit_index"] = visit_index
-		stage["visit"] = (DataDB.get_level(level_id).get(PatronLevel.visit_key(visit_index), {}) as Dictionary).duplicate(true)
+		stage["visit"] = _visit_of(level_id, visit_index).duplicate(true)
 		stage["question_pool_size"] = 0
 		return stage
 	elif str(stage.get("mode", "")) == "Non-combat":
@@ -204,7 +204,7 @@ static func build_stage_for_slot(level_id: String, stage_id: String, slot: int) 
 			# The one-on-one fight is against the member who visited.
 			var visit_index := _visit_index(level_id, stage_id, slot)
 			stage["visit_index"] = visit_index
-			var visit: Dictionary = DataDB.get_level(level_id).get(PatronLevel.visit_key(visit_index), {})
+			var visit: Dictionary = _visit_of(level_id, visit_index)
 			var member := DataDB.get_opponent(str(visit.get("opp_id", ""))) if not visit.is_empty() else {}
 			stage["opponents"] = [member] if not member.is_empty() else []
 			# "Convince <the member>" (Cameron, 2026-11-05); the Stages tab's own
@@ -244,6 +244,15 @@ static func build_stage_for_slot(level_id: String, stage_id: String, slot: int) 
 ## Which member visit a Member Visit or Win Over a Member stage belongs to:
 ## 1 for the first such stage in the level, 2 for the second. A stage added
 ## to a running level (`slot` below 1) counts as the first.
+## The Nth visit of a level: a sponsored bill's own (drawn when it was built), else the
+## one a workbook level names (GameState.level_visit).
+static func _visit_of(level_id: String, visit_index: int) -> Dictionary:
+	var own: Variant = DataDB.get_level(level_id).get(PatronLevel.visit_key(visit_index))
+	if own is Dictionary and not (own as Dictionary).is_empty():
+		return own
+	return GameState.level_visit(level_id, visit_index)
+
+
 static func _visit_index(level_id: String, stage_id: String, slot: int) -> int:
 	var level := DataDB.get_level(level_id)
 	var earlier := 0

@@ -602,6 +602,10 @@ var statute_book: Array = []
 var patron_requests: Dictionary = {}
 var enacted_components: Array = []
 var patron_runtime: Dictionary = {}
+## Member visits of workbook levels (2026-12-15): {level_id: {"visit": {...}, "visit_2": {...}}},
+## built the first time a level's Member Visit stage is expanded and cleared when a level begins,
+## so the questions, rapport and result are saved with the run (see level_visit).
+var level_visits: Dictionary = {}
 ## When each request's countdown began ({patron_bill_id: clock units}); a
 ## request shows once special_level_delay units have run (step 4).
 ## What the latest sponsored-bill vote did (empty otherwise); read once by the
@@ -733,7 +737,7 @@ const _SAVED_FIELDS := [
 	"stage_type_results", "lifetime_gaffes", "stages_lost_to_gaffes",
 	"gaffe_penalty_applied", "bills_flipped_by_influence", "statute_book", "faced_people", "met_characters", "run_stats",
 	"bill_stance", "weekly_directive",
-	"patron_requests", "enacted_components", "patron_runtime", "patron_composed", "patron_armed",
+	"patron_requests", "enacted_components", "patron_runtime", "level_visits", "patron_composed", "patron_armed",
 	"bill_assist", "patron_news", "patron_drafts", "draft_counter", "last_draft_at",
 	"promises", "promises_broken_unseen", "promise_serial", "scheduled_events",
 	"level_clock_started", "pending_trigger_alerts", "office_location", "level_travel",
@@ -6594,6 +6598,7 @@ func begin_level(runner: LevelRunner) -> void:
 	_resume_promise_deadlines()
 	level_clock_started = time_units
 	level_runner = runner
+	level_visits = {}
 	transition_memory = {}
 	opponent_lines_said = {}
 	player_lines_said = {}
@@ -9173,16 +9178,42 @@ func add_worked_against(party_id: String, seats: int = 1) -> void:
 ## The visit in progress, or {} (the dictionary is the level's own, so changes
 ## to it are saved with the patron level).
 func current_visit() -> Dictionary:
-	var level: Variant = patron_runtime.get("level")
-	if not (level is Dictionary):
-		return {}
 	# A drafted bill may have a second visit (2026-11-05): the stage in progress
 	# says which one it belongs to; with no stage in progress it is the first.
 	var index := 1
 	if level_runner != null and not level_runner.is_finished():
 		index = int(level_runner.current_stage().get("visit_index", 1))
+	var level: Variant = patron_runtime.get("level")
+	if not (level is Dictionary):
+		# A workbook level that names its member (Levels: Visit Members).
+		return level_visit(str(level_runner.level.get("level_id", "")), index) if level_runner != null else {}
 	var visit: Variant = (level as Dictionary).get(PatronLevel.visit_key(index))
 	return visit if visit is Dictionary else {}
+
+
+## The Nth visit of a workbook level (Levels: Visit Members names the people, Visit
+## Topic the phrase the questions are about), built once and kept in `level_visits`
+## so its rapport and result are saved. {} when the level names no such member.
+func level_visit(level_id: String, index: int) -> Dictionary:
+	var key := PatronLevel.visit_key(index)
+	var kept: Variant = (level_visits.get(level_id, {}) as Dictionary).get(key)
+	if kept is Dictionary:
+		return kept
+	var names: Array = DataDB.get_level(level_id).get("visit_members", []) as Array
+	if index < 1 or index > names.size():
+		return {}
+	var member := DataDB.get_opponent(str(names[index - 1]))
+	var party := DataDB.get_party(str(member.get("party", ""))) if not member.is_empty() else {}
+	var rng := RandomNumberGenerator.new()
+	rng.randomize()
+	var built := MpVisit.build_named_visit(member, party, DataDB.visit_questions, DataDB.visit_answers,
+		Levers.whole("mp_visit_questions"), str(DataDB.get_level(level_id).get("visit_topic", "")), rng)
+	if built.is_empty():
+		return {}
+	if not level_visits.has(level_id):
+		level_visits[level_id] = {}
+	(level_visits[level_id] as Dictionary)[key] = built
+	return built
 
 
 ## The one-on-one fight was won: the member is won over for this vote.

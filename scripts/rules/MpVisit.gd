@@ -88,6 +88,24 @@ static func pick_member(opponents: Array, party_name: String, committee_name: St
 	return drawn[0] if not drawn.is_empty() else {}
 
 
+## The visit for a member a workbook level names (2026-12-15, Cameron): the same
+## shape PatronLevel draws for a sponsored bill, but the member is fixed and the
+## questions are asked about `topic` (a verb phrase, such as "repeal the rules").
+## {} when the member has no party row or the question pool is empty.
+static func build_named_visit(member: Dictionary, party: Dictionary, stems: Array, answers: Array,
+		count: int, topic: String, rng: RandomNumberGenerator) -> Dictionary:
+	if member.is_empty() or party.is_empty():
+		return {}
+	var questions := build_questions(member, stems, answers, count, topic, rng)
+	if questions.is_empty():
+		return {}
+	return {
+		"party_id": str(party.get("party_id", "")), "party_name": str(party.get("name", "")),
+		"opp_id": str(member.get("opp_id", "")), "member_name": str(member.get("name", "")),
+		"questions": questions, "rapport": 0, "taken": false, "won": false,
+	}
+
+
 ## How a style lands with this member: Strong for either of their first two
 ## styles, Medium for their third, Weak for any other.
 static func grade(member: Dictionary, style: String) -> String:

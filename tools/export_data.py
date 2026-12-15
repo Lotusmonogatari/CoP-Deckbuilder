@@ -2119,8 +2119,12 @@ SHEETS = {
             ("Protagonist", "protagonist", "id_list"),
             # 2026-12-15 (Version C): "BI58 passed" or "BI58 failed": the level is listed only once the statute book holds that result.
             ("After Law", "after_law", "str"),
+            # 2026-12-15 (Cameron): the members a Member Visit stage in this level sends, one per ST260 in order
+            # (Opponents IDs), and the verb phrase their questions are about ("repeal the old rules").
+            ("Visit Members", "visit_members", "id_list"),
+            ("Visit Topic", "visit_topic", "str"),
         ],
-        "optional": ["Seasons", "Event Only (Yes/No)", "Level Purpose", "Purpose Speaker", "Location", "Travel Trips", "Protagonist", "After Law"],
+        "optional": ["Seasons", "Event Only (Yes/No)", "Level Purpose", "Purpose Speaker", "Location", "Travel Trips", "Protagonist", "After Law", "Visit Members", "Visit Topic"],
     },
     # 3 roles (Policy Research Assistant, Media Spokesperson, District
     # Representative) x 7 starting/upgrade tier configs each. The Reward
@@ -4262,6 +4266,32 @@ def _real_date(text):
         return True
     except ValueError:
         return False
+
+
+def check_visit_members(data, report):
+    """Visit Members (2026-12-15): a workbook level's Member Visit stages (ST260) each name a real opponent whose party exists,
+    and a Visit Topic gives the questions their phrase. Sponsored and drafted bills draw their own and are not checked here."""
+    opponents = {str(o.get("opp_id")): o for o in data.get("opponents", [])}
+    parties = {str(p.get("name")) for p in data.get("parties", [])}
+    for level in data.get("levels", []):
+        slots = [level.get(f"stage_{n}") for n in range(1, 11)]
+        visits = sum(1 for stage in slots if stage == "ST260")
+        names = level.get("visit_members") or []
+        where = f"Levels {level.get('level_id')}"
+        if not names and not visits:
+            continue
+        if not names:
+            continue   # only sponsored levels (built at run time) lack the column
+        if len(names) != visits:
+            report.error(where, f"Visit Members lists {len(names)} people but the level has {visits} Member Visit stages (ST260)")
+        if not level.get("visit_topic"):
+            report.error(where, "Visit Members needs a Visit Topic (the phrase the questions are about)")
+        for name in names:
+            member = opponents.get(str(name))
+            if member is None:
+                report.error(where, f"Visit Members names {name!r}, which is not an opponent")
+            elif str(member.get("party", "")).strip() not in parties:
+                report.error(where, f"{name} has no party row, so a visit cannot say whose seat is won")
 
 
 def check_law_gates(data, report):
@@ -6448,6 +6478,7 @@ def main():
     check_event_leads(data, report)
     check_decision_scenes(data, report)
     check_law_gates(data, report)
+    check_visit_members(data, report)
     check_area_characters(data, report)
     check_stage_events(data, report)
     check_election_cycles(data, report)
