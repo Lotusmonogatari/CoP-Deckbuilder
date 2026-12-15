@@ -361,7 +361,8 @@
       "ST205",
       "ST224",
       "ST245",
-      "ST344"
+      "ST344",
+      "ST346"
     ],
     "suit_1": "Emotional",
     "suit_2": "Appeal",
@@ -2332,7 +2333,9 @@
       "ST235",
       "ST219",
       "ST244",
-      "ST254"
+      "ST254",
+      "ST355",
+      "ST362"
     ],
     "suit_1": "Earnest",
     "suit_2": "Data Driven",
@@ -3279,7 +3282,9 @@
       "ST219",
       "ST244",
       "ST254",
-      "ST366"
+      "ST366",
+      "ST355",
+      "ST362"
     ],
     "suit_1": "Earnest",
     "suit_2": "Appeal",

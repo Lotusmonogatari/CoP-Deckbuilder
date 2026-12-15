@@ -3531,3 +3531,13 @@ Correction (2026-12-14, Cameron): BI56's Media Ambush-first order and its 53-Yes
 | Cameron's edits kept | Room values that differ from the family, including Opponent Count 2 on ST364 and ST367; `test_bill_stages` no longer pins Opponent Count |
 | Guide | `test_stage_transition` joins the import checks; the ambush-room recipe and the room-size rule are written down |
 | Check tier | Quick. Passing: canon names, bill stages, bill content, bill visitors, visitor question bills, spoken terms, level briefing, non-combat tiers, custom bill transitions, offices content, protagonist levels, and the export check. `test_stage_transition` still fails on 10 checks that `main` already had (BI54 and BI55 rooms ST342, ST346, ST351, ST355, ST362, OP103, TD3791); none is BI56's. Not run: click tests, a bot trial, the full gate. |
+
+## The ten `test_stage_transition` failures fixed (2026-12-15, Cameron; branch `claude/clever-goodall-aagrc8`)
+
+| Failure | Fix (drafts for Cameron; script `tools/workbook/archive/transition_failures_fix_2026-12-15.py`) |
+|---|---|
+| ST342 and ST351 had a transition line and background but did not show one (4 checks) | Show Transition set to Yes on both bill Office Hours rooms, as the rows intended. This is new behavior: a staff line plays before those two Office Hours rooms. |
+| TD3791 spoke of reporters in an Office Hours room | "a few reporters" removed from the line |
+| ST346, ST355, ST362 asked for two transition speakers but seated too few | OP29 seated in ST346; OP42 and OP12 seated in ST355 and ST362 (the Room Cast rebuild had dropped them) |
+| OP103 had one line (2 checks) | A second line, TD3885, in ST345 |
+| Check tier | Quick: `test_stage_transition` passes all 44 checks, plus the canon, bill, visitor, spoken-terms, briefing and tier tests; the export says "No errors". Not run: click tests, a bot trial, the full gate. |

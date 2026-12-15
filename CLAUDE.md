@@ -480,3 +480,4 @@ The September and October 2026 work is summarized at the top of `design/CHANGELO
 - BI55 Northern Hokkaido Joint Waste Service Act imported; rooms built for the bill, not copied from other bills (2026-12-14, Cameron; branch `claude/clever-goodall-aagrc8`)
 - BI56 assessed, not imported; the importer derives the pool attaches; content guide rules 21 to 32 (2026-12-14, Cameron; branch `claude/clever-goodall-aagrc8`)
 - BI56 Budō Education Act imported (LV128, ST364 to ST370) with an ambush transition and a second OP100 line; `test_stage_transition` joins the import checks (2026-12-15, Cameron; branch `claude/clever-goodall-aagrc8`)
+- The ten `test_stage_transition` failures from BI54 and BI55 fixed (2026-12-15, Cameron; branch `claude/clever-goodall-aagrc8`)

@@ -38863,7 +38863,7 @@
     "transition_dialogue_id": "TD3791",
     "character_id": "SF01",
     "stage_id": "ST351",
-    "character_line_en": "Citizens, clerks and a few reporters are booked back to back. Expect talk of files and who sees them.",
+    "character_line_en": "Citizens and clerks are booked back to back. Expect talk of files and who sees them.",
     "player_reply_en": "I will keep each visit short.",
     "bill_id": null,
     "stance": null,
@@ -39705,6 +39705,16 @@
     "stage_id": "ST366",
     "character_line_en": "Principals tell me they lack instructors, not interest. Does the bill train anyone?",
     "player_reply_en": "I want to hear what they need.",
+    "bill_id": null,
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3885",
+    "character_id": "OP103",
+    "stage_id": "ST345",
+    "character_line_en": "Half this town works the piers, and the other half buys what they land. Hear us both.",
+    "player_reply_en": "I will hear you both.",
     "bill_id": null,
     "stance": null,
     "component_ids": null
