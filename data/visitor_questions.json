@@ -104321,9 +104321,9 @@
   {
     "question_id": "VQ1301",
     "visitor_ids": [
-      "VI179"
+      "VI123"
     ],
-    "question_text": "Builders cannot plan around town-by-town vetoes. Would you back permit priority for towns that meet zoning goals?",
+    "question_text": "My crew builds only what permits allow, and some towns refuse every one. Would you back permit priority for towns that meet zoning goals?",
     "choice_a": "Yes. Reward the towns that build.",
     "choice_b": "Permits belong to the town, not the ministry.",
     "choice_c": "Priority only for towns that agree.",

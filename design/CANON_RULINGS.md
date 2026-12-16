@@ -193,3 +193,13 @@ Spelling ruling (2026-12-16): write **Ōma** with the macron everywhere, includi
 | 1980 Ferries Privatization Act | Did it sell the routes to private operators? Lines say it "left the routes to the market"; confirm |
 | Commuter Committee on BI61 | Scored as a winner; urban riders could split |
 | BI62 to BI68 places and companies | Real-world check and lore (operators, local organizations, precedents) wait for Cameron's six answers per bill |
+
+## 11. Canon Questions answers approved (2026-12-16)
+
+Cameron approved items 1 to 5 of the BI53 to BI68 Canon Questions workbook ("1-5 approved").
+
+- The 14 placeholder firm names in that workbook's Placeholders tab stand as written (no game text changed; they were already in use).
+- The draft cost ranges (Cost Ranges tab) are approved as reference for writing lines. They assume ¥150 per US dollar, a 10% consumption tax and about 150,000 Hokkaidō junior-high students. Treat them as ranges, not exact prices.
+- BI53: Taxpayers' Alliance (BO23) gains +2 when the Act passes (LW104) and loses 1 when it fails (LW105).
+- BI57: VQ1301 now belongs to VI123 (a District construction worker) in his own voice; ST371 moved from VI179 to VI123.
+- Not yet ruled: the year the budō ban ended (item 5 had no year given). Keep lines free of that year until Cameron names it.

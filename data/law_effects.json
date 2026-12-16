@@ -3360,6 +3360,10 @@
         "delta": 2
       },
       {
+        "target": "BO23",
+        "delta": 2
+      },
+      {
         "target": "BO04",
         "delta": -2
       },
@@ -3396,6 +3400,10 @@
       },
       {
         "target": "BO26",
+        "delta": -1
+      },
+      {
+        "target": "BO23",
         "delta": -1
       },
       {
