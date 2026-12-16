@@ -3681,7 +3681,7 @@ Eight Tier 2 bill levels, two per protagonist, built so that whipping and member
 | LV136 | BI64 Foreign Port Operator Lease (gated, host BO24) | PC02 | 54-40-7 | OP97; OP18 |
 | LV137 | BI65 Corporate Farmland Ownership | PC03 Arata Ran | 47-45-9 | OP47; OP70 |
 | LV138 | BI66 Port Operations Public Corporation (gated, host BO25) | PC03 | 54-39-8 | OP77; OP86 |
-| LV139 | BI67 Oma and Mutsu Bay Harbor Safety Grants | PC04 Jyurou Nishihara | 47-45-9 | OP39; OP05 |
+| LV139 | BI67 Oma and Mutsu Bay Harbor Safety Grants | PC04 Jyurou Nishihara | 47-45-9 | OP39; OP36 |
 | LV140 | BI68 Towada Seasonal Agricultural Worker Visa (gated, host BO10) | PC04 | 54-39-8 | OP46; OP98 |
 
 | Piece | What |
