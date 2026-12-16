@@ -3740,3 +3740,7 @@ Cameron asked for all guidance brought up to date and old documents deleted ("su
 | Kept | Specs of live systems, rubrics, bench data, `economy/`, `reference/`, `brand/`, `prompts/`, the voice guide, canon rulings |
 | Code touched | Two comments pointing at deleted plans (`tools/export_data.py`, `tools/content_lint.py`); no behavior change |
 | Checks | Tier: no checks. `python3 tools/export_data.py` says "No errors". Not run: GUT, click tests, full gate. Some other code comments still name deleted plans; they are history notes only |
+
+## Event chains guide: context, intent and questionnaire (2026-12-16, Cameron)
+
+Cameron asked for an assessment of an outside events review and a questionnaire for writing event chains. Added `design/EVENT_CHAINS_GUIDE.md`: the recounted baseline (133 events, 446 choices, 29 scenes; only 2 events schedule a follow-up from their own choices), the intent, the one-follow-up cap, and a copyable questionnaire. The review's own workbook was not available in this session, so its pilots (EV142 to EV145) and its 25 written ideas were **not** imported. Tier: no checks, docs only.
