@@ -81,7 +81,7 @@ func _ready() -> void:
 	if not bill_id.is_empty():
 		thought_chance = Levers.whole("transition_bill_level_thought_chance")
 	var result := StageTransition.resolve(
-		_stage, DataDB.transition_cast, DataDB.transition_backgrounds, DataDB.transition_dialogue, rng, hired_ids,
+		_stage, StageTransition.without_character(DataDB.transition_cast, _own_opponent_id()), DataDB.transition_backgrounds, DataDB.transition_dialogue, rng, hired_ids,
 		thought_chance, bill_id, _lean(), DataDB.component_ids_of(bill_id),
 		Levers.whole("transition_staff_speaker_chance"), GameState.transition_memory,
 		_opponent_lock())
@@ -351,3 +351,12 @@ func _lean() -> String:
 	if bill_id.is_empty() or str(GameState.bill_stance.get("bill_id", "")) != bill_id:
 		return ""
 	return GameState.stance_lean()
+
+
+## The Opponents row that shares the chosen protagonist's name ("" when there is none): that person never speaks here.
+func _own_opponent_id() -> String:
+	var player_name := str(DataDB.player.get("name_en", "")).strip_edges()
+	for opponent: Dictionary in DataDB.opponents:
+		if not player_name.is_empty() and str(opponent.get("name", "")).strip_edges() == player_name:
+			return str(opponent.get("opp_id", ""))
+	return ""

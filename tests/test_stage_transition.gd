@@ -548,3 +548,11 @@ func test_no_transition_row_is_tied_to_a_stage_that_never_shows_one() -> void:
 			for part: String in str(raw).split(";"):
 				assert_true(shown.has(part.strip_edges()),
 					"a %s row is tied to %s, which shows no transition" % [table_name, part.strip_edges()])
+
+
+func test_a_protagonists_own_row_never_speaks_in_their_own_transition() -> void:
+	var cast := [{"stage_id": "ST02", "character_id": "OP06"}, {"stage_id": "ST02", "character_id": "OP10"}]
+	var kept := StageTransition.without_character(cast, "OP06")
+	assert_eq(kept.size(), 1)
+	assert_eq(str(kept[0].get("character_id")), "OP10")
+	assert_eq(StageTransition.without_character(cast, "").size(), 2, "no id leaves the cast as it is")

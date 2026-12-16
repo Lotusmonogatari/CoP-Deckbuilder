@@ -97,3 +97,17 @@ func test_the_assistance_dogs_level_sends_its_own_member_after_the_study_session
 	assert_false(bool(stages[at + 3].get("member_fight", false)), "the Floor Debate is not")
 	assert_eq(str((stages[at + 2].get("opponents", [{}])[0] as Dictionary).get("opp_id", "")), str(visit.get("opp_id", "")))
 	assert_eq(LevelRunner.new(expanded).problems().size(), 0)
+
+
+## Protagonists as colleagues (2026-12-16): a level names a protagonist's Opponents row only when it is locked to others.
+func test_no_level_names_the_protagonist_who_plays_it() -> void:
+	var by_name := {}
+	for opponent: Dictionary in DataDB.opponents:
+		by_name[str(opponent.get("name", ""))] = str(opponent.get("opp_id", ""))
+	for level: Dictionary in DataDB.levels:
+		var locked: Array = level.get("protagonist", []) if level.get("protagonist") is Array else []
+		for member: Variant in (level.get("visit_members", []) if level.get("visit_members") is Array else []):
+			for protagonist: Dictionary in DataDB.protagonists:
+				if by_name.get(str(protagonist.get("name_en", ""))) == str(member):
+					assert_false(locked.is_empty() or locked.has(str(protagonist.get("player_id"))),
+						"%s names %s, who may play it" % [level.get("level_id"), member])

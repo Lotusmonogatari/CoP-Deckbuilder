@@ -4274,8 +4274,6 @@ def check_visit_members(data, report):
     opponents = {str(o.get("opp_id")): o for o in data.get("opponents", [])}
     parties = {str(p.get("name")) for p in data.get("parties", [])}
     visit_stages = {str(s.get("stage_id")) for s in data.get("stages", []) if s.get("mode") == "Visit"}
-    # The four protagonists also have Opponents rows; a visit to one would send a player to themselves.
-    playable = {str(p.get("name_en", "")).strip() for p in (data.get("player", {}) or {}).get("protagonists", [])}
     for level in data.get("levels", []):
         slots = [level.get(f"stage_{n}") for n in range(1, 11)]
         visits = sum(1 for stage in slots if stage in visit_stages)
@@ -4293,10 +4291,44 @@ def check_visit_members(data, report):
             member = opponents.get(str(name))
             if member is None:
                 report.error(where, f"Visit Members names {name!r}, which is not an opponent")
-            elif str(member.get("name", "")).strip() in playable:
-                report.error(where, f"{name} ({member.get('name')}) is a playable protagonist; a visit cannot be to one")
             elif str(member.get("party", "")).strip() not in parties:
                 report.error(where, f"{name} has no party row, so a visit cannot say whose seat is won")
+
+
+def check_protagonists_as_colleagues(data, report):
+    """The four protagonists also have Opponents rows (Cameron, 2026-12-16). A level may name one of them (Visit Members,
+    a room's cast or its cue rows; a transition cast is skipped for the player at play time) only when its Protagonist column is set and leaves that person out,
+    so the player can never meet themselves. A shared room that names one makes every open level using it an error."""
+    protagonists = (data.get("player", {}) or {}).get("protagonists", [])
+    opp_by_name = {str(o.get("name", "")).strip(): str(o.get("opp_id")) for o in data.get("opponents", [])}
+    opp_of = {str(p.get("player_id")): opp_by_name.get(str(p.get("name_en", "")).strip()) for p in protagonists}
+    opp_of = {pc: opp for pc, opp in opp_of.items() if opp}
+    if not opp_of:
+        return
+    named_in = {}   # opp id -> {stage id: where it is named}
+    def note(opp, stage, how):
+        named_in.setdefault(opp, {}).setdefault(str(stage), how)
+    wanted = set(opp_of.values())
+    for o in data.get("opponents", []):
+        if str(o.get("opp_id")) in wanted:
+            for st in o.get("stages") or []:
+                note(str(o["opp_id"]), st, "its Stage cell in Opponents")
+    # A transition cast is left out on purpose: the transition never seats the protagonist being played (StageTransition.without_character).
+    for row in data.get("opponent_cues", []):
+        for opp in row.get("opponent_ids") or []:
+            if str(opp) in wanted:
+                for st in row.get("stage_ids") or []:
+                    note(str(opp), st, f"cue row {row.get('cue_id')}")
+    for level in data.get("levels", []):
+        locked = [str(x) for x in (level.get("protagonist") or [])]
+        slots = [str(level.get(f"stage_{n}")) for n in range(1, 11) if level.get(f"stage_{n}")]
+        for pc, opp in opp_of.items():
+            uses = [f"{opp} is in {how} of {st}" for st in slots for how in [named_in.get(opp, {}).get(st)] if how]
+            if opp in [str(x) for x in (level.get("visit_members") or [])]:
+                uses.append(f"{opp} is a Visit Member")
+            if uses and (not locked or pc in locked):
+                why = "the level is open to every protagonist" if not locked else f"the level is locked to {', '.join(locked)}"
+                report.error(f"Levels {level.get('level_id')}", f"{uses[0]}, but {pc} plays this level ({why}); name a protagonist only in a level that leaves them out")
 
 
 def check_law_gates(data, report):
@@ -6484,6 +6516,7 @@ def main():
     check_decision_scenes(data, report)
     check_law_gates(data, report)
     check_visit_members(data, report)
+    check_protagonists_as_colleagues(data, report)
     check_area_characters(data, report)
     check_stage_events(data, report)
     check_election_cycles(data, report)

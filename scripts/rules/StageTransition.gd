@@ -63,6 +63,14 @@ static func briefing_exchange(rows: Array, kind: String, bill_id: String, lean: 
 ## "opponent" for an OPxx Character ID, "staff" for an SFxx one, "" for
 ## anything else — the same prefix-tells-you-the-kind trick
 ## BattleSetup._is_bill_id() already uses for a BIxx vs. an STxx.
+## The cast without one character: a protagonist's own Opponents row never speaks to the player who is that
+## protagonist (Cameron, 2026-12-16). An empty id leaves the cast as it is.
+static func without_character(cast_rows: Array, character_id: String) -> Array:
+	if character_id.is_empty():
+		return cast_rows
+	return cast_rows.filter(func(row: Dictionary) -> bool: return str(row.get("character_id", "")) != character_id)
+
+
 static func character_kind(character_id: String) -> String:
 	if character_id == ANY_OPPONENT:
 		return ""
