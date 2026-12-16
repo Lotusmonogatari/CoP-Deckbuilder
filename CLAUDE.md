@@ -501,3 +501,4 @@ The September and October 2026 work is summarized at the top of `design/CHANGELO
 - BI53 to BI68 voice audit, and BI61's fresh bill-wide lines with the air-link fix (2026-12-16, Cameron; branch `claude/clever-goodall-aagrc8`)
 - Content test runner, lore section 10 and a quiet risky test (2026-12-16, Cameron; branch `claude/clever-goodall-aagrc8`)
 - BI62 to BI68 fresh bill-wide lines: 1,260 lines from each bill's own facts (2026-12-16, Cameron; branch `claude/clever-goodall-aagrc8`)
+- BI51/BI52 numbers approved; BI62 to BI68 room-line pass (2026-12-16, Cameron; branch `claude/clever-goodall-aagrc8`)

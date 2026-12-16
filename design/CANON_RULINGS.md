@@ -143,7 +143,7 @@ Cameron's answers to the per-organization questions. Officers and wants come fro
 | District documents | To be written and found through Capital Area lines. |
 | Budō ban | When the occupation-era ban on mandated budō in schools ended is not ruled; BI56 does not state a year. |
 | Moral education ban | When the occupation-era ban on moral education ended is not ruled; BI29 does not state a year. |
-| BI51 and BI52 Law Effects | Cameron wants rows for both treaty motions (2026-12-16). Claude drafted LW136 to LW139 (BI51: Agricultural Cooperatives +3, Our Traditional Society +2, Fisheries Cooperative +2, Innovation Society −2, Chamber −2; BI52: Innovation Society +3, Chamber +2, Financial Industry +2, Agricultural Cooperatives −2, Fisheries Cooperative −2, Our Traditional Society −2; failures the opposite at size 1). Draft, awaiting Cameron's corrections. |
+| BI51 and BI52 Law Effects | Cameron wants rows for both treaty motions (2026-12-16). Claude drafted LW136 to LW139 and Cameron approved them with edits (2026-12-16): Chamber of Commerce ±5 and Agricultural Cooperatives ±10 (BI51 pass: Agricultural +10, Our Traditional Society +2, Fisheries +2, Innovation −2, Chamber −5; BI52 pass: Innovation +3, Chamber +5, Financial +2, Agricultural −10, Fisheries −2, Our Traditional Society −2; failures the opposite sign, with Chamber and Agricultural at the same size and the rest at 1). |
 | BI15 university name | Settled 2026-12-16: "Yezo National University" replaces the real name in six BI15 cue cells. |
 
 ## 9. Log

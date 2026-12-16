@@ -3724,3 +3724,7 @@ Following the BI61 pilot, the 36 bill-wide Player Cue rows of each of BI62 to BI
 ## BI15 university name and BI51/BI52 Law Effects drafts (2026-12-16, Cameron)
 
 The real university name in six BI15 cue cells became "Yezo National University" (Cameron's choice). Draft Law Effects rows LW136 to LW139 added for the two CPTPP motions, for Cameron to correct. Checks (quick tier): export "No errors"; `tools/content_tests.sh` 1,160 pass; full gate not run.
+
+## BI51/BI52 numbers approved and the BI62 to BI68 room-line pass (2026-12-16, Cameron)
+
+LW136 to LW139 now carry Cameron's edits (Chamber of Commerce ±5, Agricultural Cooperatives ±10). In BI62 to BI68, 197 repeated room-line frames ("Friends, shall we tell...", "Whose side are you on...", "Word is that claim...", "Halfway, yes, if...") were reworded to fit each bill, and 12 "could still be added" lines became "Rumor has it ... may yet be added". About 40 harmless room lines with " still " remain. Checks (quick tier): export "No errors"; `tools/content_tests.sh` 1,160 pass; full gate and click tests not run.
