@@ -219773,7 +219773,7 @@
     "cue_1": "Friends, the question was fair, and so is the answer.",
     "cue_2": "Friends, I repeat only what the care workers told me.",
     "cue_3": "Friends, may we return to the families waiting?",
-    "cue_4": "Friends, the Health Bureau will answer that in writing.",
+    "cue_4": "Friends, the Department of Health will answer that in writing.",
     "cue_5": "Friends, I will check the record and come back.",
     "stage_ids": [
       "ST388"
@@ -219839,7 +219839,7 @@
     "suit": "Data Driven",
     "verb": "block",
     "opponent_ids": null,
-    "cue_1": "That figure came from the Health Bureau, not from me.",
+    "cue_1": "That figure came from the Department of Health, not from me.",
     "cue_2": "Check the table. The waitlist grew every year.",
     "cue_3": "The rate of misuse is small. Cite a larger one.",
     "cue_4": "Your number is a guess. Mine is a record.",
@@ -220004,7 +220004,7 @@
     "cue_2": "Tell viewers what a licensing desk will cost.",
     "cue_3": "Which shop pays when a dog is refused?",
     "cue_4": "Name the inspector who checks a vest.",
-    "cue_5": "How many dogs can the Health Bureau test each year?",
+    "cue_5": "How many dogs can the Department of Health test each year?",
     "stage_ids": [
       "ST388"
     ],
@@ -220046,7 +220046,7 @@
     "suit": "Earnest",
     "verb": "block",
     "opponent_ids": null,
-    "cue_1": "The Health Bureau gave no cost. Read its letter.",
+    "cue_1": "The Department of Health gave no cost. Read its letter.",
     "cue_2": "I counted the shop aisles myself.",
     "cue_3": "That answer skipped the liability question.",
     "cue_4": "Ask any shopkeeper. Nobody consulted them.",
@@ -220207,7 +220207,7 @@
     "suit": "Data Driven",
     "verb": "attack",
     "opponent_ids": null,
-    "cue_1": "What does one license cost the Health Bureau?",
+    "cue_1": "What does one license cost the Department of Health?",
     "cue_2": "How many inspectors will the bureau need?",
     "cue_3": "Which table shows the shops can comply?",
     "cue_4": "What share of small shops have narrow aisles?",
@@ -220829,7 +220829,7 @@
     "verb": "attack",
     "opponent_ids": null,
     "cue_1": "Which conditions does the new list add to eligibility?",
-    "cue_2": "Does the Health Bureau train the inspectors itself?",
+    "cue_2": "Does the Department of Health train the inspectors itself?",
     "cue_3": "How many licenses were issued in the last full year?",
     "cue_4": "Failed dogs return to training, and the license waits.",
     "cue_5": "A failed dog has no section, and no appeal.",
@@ -221246,7 +221246,7 @@
     "cue_2": "I read the regulation line by line. Every added category needs a certified trainer, so tell me which clause is reckless.",
     "cue_3": "A veteran with a shaking hand needs a dog that steadies, and the bureau already knows how to train one. Why block it?",
     "cue_4": "Apartment towers in Sapporo ban pets but must admit assistance dogs. Does the opposition want families evicted over a rule?",
-    "cue_5": "The Health Bureau issued the old licenses without a scandal. Show the Assembly one disaster the new list would cause.",
+    "cue_5": "The Department of Health issued the old licenses without a scandal. Show the Assembly one disaster the new list would cause.",
     "stage_ids": [
       "ST391"
     ],
@@ -221268,7 +221268,7 @@
     "cue_1": "I will accept a one-year grace period for small shops if the opposition accepts the new categories. That is a fair exchange.",
     "cue_2": "Give me a registry for trainers and a fee cap, and I will vote for them myself. Tell me which of those you need.",
     "cue_3": "Name one amendment the opposition can sign today. I will carry it to the sponsors this evening and bring back an answer.",
-    "cue_4": "A review after the first full year is reasonable. Let the Health Bureau report to this Assembly, and let us judge together.",
+    "cue_4": "A review after the first full year is reasonable. Let the Department of Health report to this Assembly, and let us judge together.",
     "cue_5": "Let shops post a notice that dogs are welcome, and let the bureau supply it free. That costs little and prevents most disputes.",
     "stage_ids": [
       "ST391"
@@ -221290,7 +221290,7 @@
     "opponent_ids": null,
     "cue_1": "The member has read a different draft than I have. Page three defines trained dog, and it requires a certified trainer every time.",
     "cue_2": "That claim does not appear in the regulation. I invite the member to read it aloud so the Assembly can hear what it says.",
-    "cue_3": "I checked the figure with the Health Bureau this morning. It matches the table the member just called a guess.",
+    "cue_3": "I checked the figure with the Department of Health this morning. It matches the table the member just called a guess.",
     "cue_4": "A fake vest is already an offense under existing law. This regulation adds nothing to that offense, and removes nothing.",
     "cue_5": "The member asks who pays. The bureau does, from the same budget that pays for the old licenses, and the appendix says so.",
     "stage_ids": [
@@ -221429,7 +221429,7 @@
     "cue_1": "Friends, perhaps the question was unclear. I will answer it more slowly, and the families can judge the answer for themselves.",
     "cue_2": "Friends, I repeat only what the care workers told me, and I repeat it because nobody has contradicted them.",
     "cue_3": "Friends, may we return to the families who are waiting? I think they would like the debate to end on them.",
-    "cue_4": "Friends, the Health Bureau will answer that in writing, and I will place its answer on the table for everyone.",
+    "cue_4": "Friends, the Department of Health will answer that in writing, and I will place its answer on the table for everyone.",
     "cue_5": "Friends, I will check the record and return with the figure. I promise not to leave this chamber without it.",
     "stage_ids": [
       "ST391"
@@ -221449,7 +221449,7 @@
     "suit": "Data Driven",
     "verb": "attack",
     "opponent_ids": null,
-    "cue_1": "The Health Bureau reports far more applicants than licenses issued. Which figure do the critics dispute, and what do they offer in its place?",
+    "cue_1": "The Department of Health reports more applicants than licenses issued. Which figure do the critics dispute, and what do they offer in its place?",
     "cue_2": "Misuse reports are a small fraction of licenses issued. Name the count that justifies leaving people on a waitlist for years.",
     "cue_3": "The old rule covered three groups, and the waitlist grew every year. What does the opposition propose to do about that curve?",
     "cue_4": "The appendix prices a license below one month of institutional care. Show the Assembly the table that says otherwise.",
@@ -221475,7 +221475,7 @@
     "cue_1": "Publish the cost table before the vote, and I will read it aloud myself. The sponsors have nothing to hide here.",
     "cue_2": "Give me a misuse count by year, and I will write a quarterly report into the regulation. That is a real concession.",
     "cue_3": "Which figure would move the opposition? Name it, and I will ask the bureau to produce it by Friday.",
-    "cue_4": "A one-year review with real numbers would satisfy me. The Health Bureau reports, and we judge together.",
+    "cue_4": "A one-year review with real numbers would satisfy me. The Department of Health reports, and we judge together.",
     "cue_5": "Share the shop survey, and let the bureau compare it with the waitlist. We may find more common ground than we fear.",
     "stage_ids": [
       "ST391"
@@ -221495,7 +221495,7 @@
     "suit": "Data Driven",
     "verb": "block",
     "opponent_ids": null,
-    "cue_1": "That figure came from the Health Bureau, not from me. I invite the member to take the question to the bureau directly.",
+    "cue_1": "That figure came from the Department of Health, not from me. I invite the member to take the question to the bureau directly.",
     "cue_2": "Check the table. The waitlist grew every year, and the bureau's own report shows it.",
     "cue_3": "The misuse rate is small, and the record shows it. Cite a larger one, or withdraw the claim.",
     "cue_4": "The member's number is a guess. Mine is a record, and I will table it now.",
@@ -221588,7 +221588,7 @@
     "verb": "attack",
     "opponent_ids": null,
     "cue_1": "I hear the opposition drafted its objections at a trade group lunch. The notes reportedly read the same as the lobby's brochure.",
-    "cue_2": "I'm told the cost table came from a hotel conference, not from the Health Bureau. Perhaps the member can confirm that.",
+    "cue_2": "I'm told the cost table came from a hotel conference, not from the Department of Health. Perhaps the member can confirm that.",
     "cue_3": "Word is the shopkeepers' letter was written for them, then signed in a hurry. Some owners have said as much privately.",
     "cue_4": "Some say the critic skipped the family hearing to attend a reception. I am sure there is an innocent explanation.",
     "cue_5": "I hear the opposition quietly wants this regulation to pass and prefers not to be blamed for it.",
@@ -221656,7 +221656,7 @@
     "suit": "Earnest",
     "verb": "attack",
     "opponent_ids": null,
-    "cue_1": "The draft adds categories the Health Bureau has never tested. Who certifies a dog for a condition nobody has defined?",
+    "cue_1": "The draft adds categories the Department of Health has never tested. Who certifies a dog for a condition nobody has defined?",
     "cue_2": "A baker in Nishiya asked me what happens if the shop refuses a dog nobody knew was licensed. Nobody here has answered.",
     "cue_3": "The regulation takes effect before the inspectors exist. Who answers for a shop fined during that gap?",
     "cue_4": "I count one licensing desk in the whole country. Where do the new applicants go, and who pays for the desk?",
@@ -221863,7 +221863,7 @@
     "suit": "Data Driven",
     "verb": "attack",
     "opponent_ids": null,
-    "cue_1": "What does the Health Bureau spend per added license, and which budget line holds it? The appendix is silent, and so are the sponsors.",
+    "cue_1": "What does the Department of Health spend per added license, and which budget line holds it? The appendix is silent, as are the sponsors.",
     "cue_2": "How many inspectors will the bureau need once the list widens, and how many does it employ now? The gap is the real cost.",
     "cue_3": "The shop association surveyed its members, and most aisles are too narrow for a working dog and a customer. Where is the sponsors' survey?",
     "cue_4": "What share of added applicants will pass the training test in the first year? Nobody has measured it, and the bill assumes the answer.",
@@ -222074,7 +222074,7 @@
     "cue_2": "The sponsors say misuse is rare and the critics say it is common. Has anyone counted, or are we all guessing?",
     "cue_3": "A grace period for shops sounds fair. Does the draft contain one, or would it need an amendment before I can support it?",
     "cue_4": "Who trains the trainers? If the answer is nobody yet, then I need to hear how that gets fixed before the vote.",
-    "cue_5": "Both sides cite the Health Bureau. Would the minister tell us plainly which of those two readings the bureau actually holds?",
+    "cue_5": "Both sides cite the Department of Health. Would the minister tell us plainly which of those two readings the bureau actually holds?",
     "stage_ids": [
       "ST391"
     ],
@@ -222118,7 +222118,7 @@
     "opponent_ids": null,
     "cue_1": "Both of you cite page four and read it differently. Could a clerk read the page aloud, so the rest of us can judge?",
     "cue_2": "I have heard that claim and its opposite in the same hour. Whoever is right, please produce the source and not another assertion.",
-    "cue_3": "I will not take either figure as given. Let the Health Bureau send the Assembly one table, and we can argue from it.",
+    "cue_3": "I will not take either figure as given. Let the Department of Health send the Assembly one table, and we can argue from it.",
     "cue_4": "You both say the other side misread the text. I would like the text read slowly, once, with no commentary.",
     "cue_5": "If the answer is in the appendix, show the appendix. If not, say so, and let us vote on what is written.",
     "stage_ids": [
@@ -222235,7 +222235,7 @@
     "cue_2": "Friends, shall we adjourn for one hour and let a small group draft a single amendment? I will wait and then vote.",
     "cue_3": "Friends, would a review in one year satisfy the sponsors and the critics? I would like to hear them both agree on that.",
     "cue_4": "Friends, I thank the care workers and the shopkeepers equally. Which of you will write the first line of the compromise?",
-    "cue_5": "Friends, may I propose that the Health Bureau report to us in six months? That would let me vote with a calm heart.",
+    "cue_5": "Friends, may I propose that the Department of Health report to us in six months? That would let me vote with a calm heart.",
     "stage_ids": [
       "ST391"
     ],
@@ -222442,7 +222442,7 @@
     "cue_2": "Word is one amendment would unite both camps. I will wait to see whether it is real.",
     "cue_3": "Some say the sponsors and critics agree on more than they admit. Let them prove it on the floor.",
     "cue_4": "I hear the chair would call a quick vote if a compromise appeared. I have no objection.",
-    "cue_5": "I'm told the Health Bureau would help, if asked by both sides. Has anybody asked?",
+    "cue_5": "I'm told the Department of Health would help, if asked by both sides. Has anybody asked?",
     "stage_ids": [
       "ST391"
     ],
@@ -222489,7 +222489,7 @@
     "cue_1": "The old license reached a few kinds of need and left others waiting outside. Who here will tell them the door stays shut?",
     "cue_2": "I led on the open-doors agenda, and this regulation is the same promise in small print. Which word of it do you reject?",
     "cue_3": "A trained dog is a tool as plain as a cane. Name the member who would take a cane from a citizen.",
-    "cue_4": "Nobody has shown me a harm the Health Bureau cannot manage. Show it now, or admit the objection is cost.",
+    "cue_4": "Nobody has shown me a harm the Department of Health cannot manage. Show it now, or admit the objection is cost.",
     "cue_5": "Families and veterans sat in my office for months. I will not tell them this Assembly had a better idea.",
     "stage_ids": [
       "ST391"
@@ -222537,7 +222537,7 @@
       "OP91"
     ],
     "cue_1": "Friends, a grace period honors patience and compassion alike, and I offer it in writing.",
-    "cue_2": "Friends, let the Health Bureau train, test and report, and let this Assembly review it in a year.",
+    "cue_2": "Friends, let the Department of Health train, test and report, and let this Assembly review it in a year.",
     "cue_3": "Friends, may the critics and the sponsors sit together once more before the vote? I will host the table.",
     "cue_4": "Friends, no one should be fined for an honest mistake, and no one should wait for a dog. Both can be true.",
     "cue_5": "Friends, I ask each member to carry one family's story and one shopkeeper's worry into the vote.",
