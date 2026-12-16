@@ -3641,3 +3641,13 @@ Cameron chose option B: a protagonist's Opponents row (OP40 Sako, OP22 Yashi, OP
 | Play | A transition no longer seats the protagonist being played (`StageTransition.without_character`). This was a small existing gap: OP06 sits in the generic ST02 transition cast, so a player of Arata Ran could have seen themselves speak. Transition casts are therefore not checked by the exporter. |
 | Tests | Two new tests (the cast filter; no level names the protagonist who may play it). Quick checks only. |
 | Guide | Rule for content teams: name a protagonist as a colleague only in a protagonist-locked level that leaves them out. |
+
+## The other protagonists join the pools of locked levels (2026-12-16, Cameron; branch `claude/clever-goodall-aagrc8`)
+
+In a level whose Protagonist column locks it to a protagonist (today LV115 to LV122), the other protagonists' Opponents rows now join the draw for every battle room that already seats members of parliament. The player's own row is never drawn, open levels have no rivals, and a room that seats only reporters (a press room) stays reporters. No workbook change: the lock column is the switch, and a rival draws on the general cue pools like any other member.
+
+| Piece | What |
+|---|---|
+| Code | `BattleSetup.eligible_opponents(stage_id, level_id)` takes the level; `rival_protagonists(level_id)` lists the others; the level-aware draw, pin check and single-opponent pick pass the level. Calls with no level behave as before. |
+| Tests | `tests/test_rival_protagonists.gd` (4 tests); the opponent-draw, seating, question-asker, real-battle and bill-stage tests still pass (78). Quick checks only. |
+| Open | A rival's lines come from the general pools by suit; nothing is written for protagonist-versus-protagonist yet. A room that is Own Party Only keeps only same-party rivals. |

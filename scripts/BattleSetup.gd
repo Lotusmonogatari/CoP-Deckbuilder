@@ -306,7 +306,7 @@ static func build_inserted_stage(level_id: String, stage_id: String) -> Dictiona
 ## DataDB.opponents, so each one already carries its built intent_pattern —
 ## an opponent handed to a battle without it plays as the generic default,
 ## which is exactly the bug this would otherwise reintroduce for every level.
-static func eligible_opponents(stage_id: String) -> Array:
+static func eligible_opponents(stage_id: String, level_id: String = "") -> Array:
 	# Never the player's own name (Cameron, 2026-09-26): four opponents share
 	# a name with a protagonist — the same character, before being cast as
 	# playable — and the workbook leaves their own Stage column blank so the
@@ -320,9 +320,43 @@ static func eligible_opponents(stage_id: String) -> Array:
 		if not player_name.is_empty() and str(candidate.get("name", "")).strip_edges() == player_name:
 			continue
 		found.append(candidate)
+	# In a level locked to a protagonist, the other protagonists join the pool of every battle room that
+	# already seats members of parliament (Cameron, 2026-12-16).
+	if not level_id.is_empty() and str(DataDB.get_stage(stage_id).get("mode", "")) == "Combat" and _seats_members(found):
+		var seated := {}
+		for person: Dictionary in found:
+			seated[str(person.get("opp_id", ""))] = true
+		for rival: Dictionary in rival_protagonists(level_id):
+			if not seated.has(str(rival.get("opp_id", ""))):
+				found.append(rival)
 	found.sort_custom(func(a: Dictionary, b: Dictionary) -> bool:
 		return str(a.get("opp_id", "")) < str(b.get("opp_id", "")))
 	return _own_party_filter(stage_id, found)
+
+
+## The other protagonists' Opponents rows when `level_id` is locked to the protagonist in play, else [].
+## The player's own row is never among them, and an open level has no rivals.
+static func rival_protagonists(level_id: String) -> Array:
+	var locked: Variant = DataDB.get_level(level_id).get("protagonist")
+	var own_id := str(DataDB.player.get("player_id", ""))
+	if not (locked is Array) or (locked as Array).is_empty() or not (locked as Array).has(own_id):
+		return []
+	var own_name := str(DataDB.player.get("name_en", "")).strip_edges()
+	var rivals: Array = []
+	for protagonist: Dictionary in DataDB.protagonists:
+		var name := str(protagonist.get("name_en", "")).strip_edges()
+		if name == own_name:
+			continue
+		for opponent: Dictionary in DataDB.opponents:
+			if str(opponent.get("name", "")).strip_edges() == name:
+				rivals.append(DataDB.get_opponent(str(opponent.get("opp_id", ""))))
+				break
+	return rivals
+
+
+## Whether a room's pool holds anyone but reporters (a press room stays a press room).
+static func _seats_members(pool: Array) -> bool:
+	return pool.any(func(o: Dictionary) -> bool: return str(o.get("role", "")).strip_edges() != "Journalist")
 
 
 ## A room marked "Own Party Only" on the Stages tab (the party caucus,
@@ -382,7 +416,7 @@ static func _opponent_for(level_id: String, stage_id: String, slot: int) -> Dict
 		var whip := GameState.whip_opponent(whip_pin)
 		if not whip.is_empty():
 			return whip
-	var eligible := eligible_opponents(stage_id)
+	var eligible := eligible_opponents(stage_id, level_id)
 	var pinned := _resolve_pin(level_id, stage_id, slot)
 	if not pinned.is_empty():
 		return pinned
@@ -449,7 +483,7 @@ static func _opponents_for(level_id: String, stage_id: String, slot: int, count:
 		var opponent := _opponent_for(level_id, stage_id, slot)
 		return [opponent] if not opponent.is_empty() else []
 
-	var eligible := eligible_opponents(stage_id)
+	var eligible := eligible_opponents(stage_id, level_id)
 	var chosen: Array = []
 
 	var pinned := _resolve_pin(level_id, stage_id, slot)
@@ -482,7 +516,7 @@ static func _resolve_pin(level_id: String, stage_id: String, slot: int) -> Dicti
 	if pinned.is_empty():
 		push_warning("BattleSetup: %s slot %d pins unknown opponent '%s'." % [level_id, slot, opp_id])
 		return {}
-	var seated := eligible_opponents(stage_id).any(func(o: Dictionary) -> bool:
+	var seated := eligible_opponents(stage_id, level_id).any(func(o: Dictionary) -> bool:
 		return str(o.get("opp_id", "")) == opp_id)
 	if not (pinned.get("stages", []) as Array).has(stage_id) or not seated:
 		push_warning(("BattleSetup: %s slot %d pins %s, who is not eligible for %s. "

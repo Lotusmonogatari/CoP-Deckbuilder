@@ -495,3 +495,4 @@ The September and October 2026 work is summarized at the top of `design/CHANGELO
 - BI60 Assistance Dogs Licenses imported with a member visit of its own: ST392 and ST393, member fights follow any Visit room (2026-12-16, Cameron; branch `claude/clever-goodall-aagrc8`)
 
 - Protagonists as colleagues: only in levels locked to other protagonists (2026-12-16, Cameron; branch `claude/clever-goodall-aagrc8`)
+- The other protagonists join the pools of protagonist-locked levels (2026-12-16, Cameron; branch `claude/clever-goodall-aagrc8`)
