@@ -4274,6 +4274,8 @@ def check_visit_members(data, report):
     opponents = {str(o.get("opp_id")): o for o in data.get("opponents", [])}
     parties = {str(p.get("name")) for p in data.get("parties", [])}
     visit_stages = {str(s.get("stage_id")) for s in data.get("stages", []) if s.get("mode") == "Visit"}
+    # The four protagonists also have Opponents rows; a visit to one would send a player to themselves.
+    playable = {str(p.get("name_en", "")).strip() for p in (data.get("player", {}) or {}).get("protagonists", [])}
     for level in data.get("levels", []):
         slots = [level.get(f"stage_{n}") for n in range(1, 11)]
         visits = sum(1 for stage in slots if stage in visit_stages)
@@ -4291,6 +4293,8 @@ def check_visit_members(data, report):
             member = opponents.get(str(name))
             if member is None:
                 report.error(where, f"Visit Members names {name!r}, which is not an opponent")
+            elif str(member.get("name", "")).strip() in playable:
+                report.error(where, f"{name} ({member.get('name')}) is a playable protagonist; a visit cannot be to one")
             elif str(member.get("party", "")).strip() not in parties:
                 report.error(where, f"{name} has no party row, so a visit cannot say whose seat is won")
 

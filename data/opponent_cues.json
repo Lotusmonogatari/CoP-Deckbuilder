@@ -221439,7 +221439,7 @@
     "suit": "Earnest",
     "verb": "attack",
     "opponent_ids": [
-      "OP40"
+      "OP12"
     ],
     "cue_1": "A grace period of one year is not a plan. What happens in the second year?",
     "cue_2": "My shopkeepers want rules they can read. Show me the page that names a fine.",
@@ -221464,7 +221464,7 @@
     "suit": "Earnest",
     "verb": "gain",
     "opponent_ids": [
-      "OP40"
+      "OP12"
     ],
     "cue_1": "Give me a written grace period and I will listen to the rest.",
     "cue_2": "A phased start would let me bring shopkeepers along with me.",
@@ -221489,7 +221489,7 @@
     "suit": "Earnest",
     "verb": "block",
     "opponent_ids": [
-      "OP40"
+      "OP12"
     ],
     "cue_1": "I have heard the speech about families. It does not answer my shops.",
     "cue_2": "Come back with the price of a license, and we can talk further.",
@@ -221514,7 +221514,7 @@
     "suit": "Emotional",
     "verb": "attack",
     "opponent_ids": [
-      "OP40"
+      "OP12"
     ],
     "cue_1": "A baker could lose a shop over one fine! Would you call that necessary?",
     "cue_2": "You speak for the families who wait! Who speaks for the shop that closes?",
@@ -221539,7 +221539,7 @@
     "suit": "Emotional",
     "verb": "gain",
     "opponent_ids": [
-      "OP40"
+      "OP12"
     ],
     "cue_1": "Promise the children are trained for first, and my heart is with you!",
     "cue_2": "I came to help the families! Give me a reason to say so out loud.",
@@ -221564,7 +221564,7 @@
     "suit": "Emotional",
     "verb": "block",
     "opponent_ids": [
-      "OP40"
+      "OP12"
     ],
     "cue_1": "I cannot choose between families and shops with a lump in my throat!",
     "cue_2": "Do not ask me to abandon either one!",
@@ -221586,16 +221586,16 @@
   },
   {
     "cue_id": "OC9599",
-    "suit": "Duplicitous",
+    "suit": "Appeal",
     "verb": "attack",
     "opponent_ids": [
-      "OP40"
+      "OP12"
     ],
-    "cue_1": "I hear the sponsors counted me as a quiet yes. Who said that?",
-    "cue_2": "Word is the Health Bureau has no inspectors to spare. Is the rumor wrong?",
-    "cue_3": "Some say fake vests are common already. Do you have numbers, or only a whisper?",
-    "cue_4": "I am told the license fee is not final. Final to whom?",
-    "cue_5": "They say your coalition has more questions than answers. Prove them wrong.",
+    "cue_1": "Friends do not leave shops to carry the cost alone. Do they?",
+    "cue_2": "We are neighbors, and the shopkeepers are mine. Will you answer to them?",
+    "cue_3": "Tell me honestly, friend: who pays when a dog costs a shop its day?",
+    "cue_4": "Can we agree the families matter and the shops matter? Then why does this bill pick one?",
+    "cue_5": "I would like to stand with you. Give me a reason I can repeat to my neighbors.",
     "stage_ids": [
       "ST393"
     ],
@@ -221611,16 +221611,16 @@
   },
   {
     "cue_id": "OC9600",
-    "suit": "Duplicitous",
+    "suit": "Appeal",
     "verb": "gain",
     "opponent_ids": [
-      "OP40"
+      "OP12"
     ],
-    "cue_1": "Between us, a quiet amendment on phasing would make my vote easier.",
-    "cue_2": "I hear a few shop owners would accept a one-year delay. Bring me those names.",
-    "cue_3": "Some in my party would follow me if the bureau shared its plan first.",
-    "cue_4": "I am told a pilot in one city would calm many nerves. Could it be drafted?",
-    "cue_5": "A word with the sponsors could change my mind. Arrange it quietly.",
+    "cue_1": "Friends can find a middle path. Bring me a phased start, and I will walk it with you.",
+    "cue_2": "Let us sit with the shopkeepers together, and I will gladly lend my name.",
+    "cue_3": "If the bureau shares its plan with the shops, I will help carry it to my party.",
+    "cue_4": "We are on the same side of the families. Show me you are on the shops' side too.",
+    "cue_5": "Write the grace period into the rule, friend, and I will say so to the room.",
     "stage_ids": [
       "ST393"
     ],
@@ -221636,16 +221636,16 @@
   },
   {
     "cue_id": "OC9601",
-    "suit": "Duplicitous",
+    "suit": "Appeal",
     "verb": "block",
     "opponent_ids": [
-      "OP40"
+      "OP12"
     ],
-    "cue_1": "I hear nothing, and I promise nothing.",
-    "cue_2": "Word is I am undecided. Let them keep saying it.",
-    "cue_3": "Some say I abstain by habit. They have not read my notes.",
-    "cue_4": "I am told patience is rewarded. I mean to test that.",
-    "cue_5": "Ask me again after the committee reports, and I may answer.",
+    "cue_1": "Friends should be patient with one another. I ask the same of you.",
+    "cue_2": "I hear you, and I stay with my neighbors until their questions are answered.",
+    "cue_3": "We are not enemies. I simply need the numbers before I raise my hand.",
+    "cue_4": "A warm speech is welcome, friend. A written plan is better.",
+    "cue_5": "Ask me again once the shops have been heard, and I will answer gladly.",
     "stage_ids": [
       "ST393"
     ],

@@ -40801,7 +40801,7 @@
   },
   {
     "transition_dialogue_id": "TD3994",
-    "character_id": "OP40",
+    "character_id": "OP12",
     "stage_id": "ST392",
     "character_line_en": "I hear shops are worried and families are waiting. Come in and tell me which you would answer first.",
     "player_reply_en": null,
@@ -40813,7 +40813,7 @@
     "transition_dialogue_id": "TD3995",
     "character_id": "SF01",
     "stage_id": "ST392",
-    "character_line_en": "Sako has to hold a split party together. Lead with a family on the waitlist, then offer shops a grace period.",
+    "character_line_en": "Zoku has to hold a split party together. Lead with a family on the waitlist, then offer shops a grace period.",
     "player_reply_en": "Family first.",
     "bill_id": "BI60",
     "stance": "Support",
@@ -40823,7 +40823,7 @@
     "transition_dialogue_id": "TD3996",
     "character_id": "SF01",
     "stage_id": "ST392",
-    "character_line_en": "Sako will ask who pays and who inspects. Start with the license price, and say the bureau must answer both.",
+    "character_line_en": "Zoku will ask who pays and who inspects. Start with the license price, and say the bureau must answer both.",
     "player_reply_en": "Price first.",
     "bill_id": "BI60",
     "stance": "Oppose",
@@ -40851,7 +40851,7 @@
   },
   {
     "transition_dialogue_id": "TD3999",
-    "character_id": "OP40",
+    "character_id": "OP12",
     "stage_id": null,
     "character_line_en": "I abstain a great deal, and I read every bill I abstain on.",
     "player_reply_en": null,
@@ -40861,7 +40861,7 @@
   },
   {
     "transition_dialogue_id": "TD4000",
-    "character_id": "OP40",
+    "character_id": "OP12",
     "stage_id": null,
     "character_line_en": "My party asks me to listen first and speak last. I try to do both.",
     "player_reply_en": null,
@@ -40871,7 +40871,7 @@
   },
   {
     "transition_dialogue_id": "TD4001",
-    "character_id": "OP40",
+    "character_id": "OP12",
     "stage_id": "ST392",
     "character_line_en": "Frontier members weigh shops and families alike. Make your case, and I will weigh it.",
     "player_reply_en": null,
