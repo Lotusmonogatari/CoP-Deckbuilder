@@ -498,3 +498,4 @@ The September and October 2026 work is summarized at the top of `design/CHANGELO
 - The other protagonists join the pools of protagonist-locked levels (2026-12-16, Cameron; branch `claude/clever-goodall-aagrc8`)
 - Member visits added to 18 earlier bill levels, and the missed BI60 question-theme row (2026-12-16, Cameron; branch `claude/clever-goodall-aagrc8`)
 - BI61 to BI68 imported: the protagonist flip set, LV133 to LV140, two visits each, four levels gated (2026-12-16, Cameron; branch `claude/clever-goodall-aagrc8`)
+- BI53 to BI68 voice audit, and BI61's fresh bill-wide lines with the air-link fix (2026-12-16, Cameron; branch `claude/clever-goodall-aagrc8`)

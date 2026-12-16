@@ -3692,3 +3692,15 @@ Eight Tier 2 bill levels, two per protagonist, built so that whipping and member
 | Gating (a draft choice) | Tier 2 must gate half its bill levels (`test_gated_levels`): LV134, LV136, LV138, LV140 start hidden and are revealed by hosting BO10, BO24, BO25, BO10. Cameron may pick other levels or hosts. |
 
 Flags for Cameron: BI67's name is spelled "Oma" in the package, the game uses "Ōma"; BI63 has zero margin (three whips plus two visits reach exactly 51); BI63 overlaps BI21 (port screening) and BI68 overlaps BI06 (skilled worker visa); PC02 to PC04 start below 30 Party support, so whipping needs them to have built it up first. Quick tier only; the full gate, click tests and a real run of these levels were not done.
+
+## BI61 pilot: fresh bill-wide lines, room-line frames, and the air-link fix (2026-12-16, Cameron; branch `claude/clever-goodall-aagrc8`)
+
+Cameron answered the six knowledge questions for BI61 (places and routes, daily life, money, precedent, voices, care) and approved the pilot. All writing is a **draft for Cameron**.
+
+| Piece | What |
+|---|---|
+| Fact fix | The only air link is Rishiri to Sapporo (Rebun's Wakkanai flights stopped in 2003). The bill description, Library document, ticker, LV133 visit topic and a player cue now say "ferry sailings between Wakkanai and the islands, and the air link from Rishiri to Sapporo". |
+| Fresh bill-wide lines | The 36 Player Cue rows for BI61 (12 groups of 15 lines) were rewritten from the bill's own facts: Wakkanai, Oshidomari, Kafuka and Kutsugata, the crossing times, Samui Waves Transit, the clinic, school, kelp, urchin and inns, the 1980 and 2006 Acts, the Chishima Islands Caucus, the Taxpayers' Alliance and the Urban Neighborhood Alliance. Numbers are spelled out. Ainu fishing families and the real tragedies (Okushiri 1993, Toya Maru 1954) are not used. |
+| Room-line frames | 45 room lines that used sentence frames repeated in six or more of BI61 to BI68 were rewritten to name the bill's places and people; the six near-duplicates and the " still " lines in BI61 are gone. |
+| Checks | `tools/bill_voice_audit.py BI61 BI61` reports no near-duplicates and no banned words; the bill, cue, floor-debate, transition and wording tests are re-run (quick tier). |
+| Next | BI62 to BI68 wait for Cameron's six answers per bill. |
