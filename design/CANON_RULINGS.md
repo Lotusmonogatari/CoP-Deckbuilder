@@ -148,3 +148,48 @@ Cameron's answers to the per-organization questions. Officers and wants come fro
 | 2026-12-14 | Ruling recorded: Chinese boats may be named outright and opponents may say "shadow fleet" (section 3), from the BI53 Hokkaidō Uni Promotion Act package. |
 | 2026-12-14 | Ruling recorded from the BI54 package question: the Yezo Heritage Party (the governing party, led by the Prime Minister) can still vote against bills on the floor; BI54 has it opposed. |
 | 2026-12-14 | YHP written as Neutral on BI55 (Northern Hokkaido Joint Waste Service Act) is approved by Cameron. |
+| 2026-12-16 | Section 10 added: the Rishiri, Rebun and Wakkanai route facts, Samui Waves Transit G.K., the 1980 and 2006 ferry acts, the Chishima Islands Caucus and the Ōma spelling ruling, from Cameron's BI61 answers, plus the draft BI61 to BI68 bill table. |
+
+## 10. Bills, routes, companies and economy facts (added 2026-12-16)
+
+Facts Cameron gave while answering the BI61 knowledge questions (2026-12-16) are **confirmed**. Facts taken from the BI53 to BI68 content packages, or inferred from bill text, are **draft**: they are used in game text but wait for Cameron's check.
+
+### Rishiri, Rebun and the Wakkanai routes (confirmed, BI61)
+
+| Item | Ruling |
+|---|---|
+| Ports | Wakkanai, Oshidomari (Rishiri), Kafuka (Rebun); Kutsugata on Rishiri is a fourth terminal |
+| Crossings | Wakkanai to Oshidomari about 100 minutes, Wakkanai to Kafuka about 115, Oshidomari to Kafuka about 45; two or three round trips a day each way |
+| Air | Rishiri Airport flies daily to Sapporo's Okadama Airport. Rebun's scheduled flights to Wakkanai stopped in 2003, so there are no Wakkanai-island flights. The BI61 text says "ferry sailings between Wakkanai and the islands, and the air link from Rishiri to Sapporo" |
+| Operator | Samui Waves Transit G.K. |
+| Geography | Rishiri and Rebun belong to Hokkaidō, not Chishima. The Port of Wakkanai ("ferries to Rishiri and Rebun") is in the Places tab |
+| Names | Both names are Ainu: Rishiri means "high island", Rebun comes from a word meaning "island in the open sea". Use them as place names only |
+| Island economy | Tourism and marine products, mainly sea urchin and kelp. A lost sailing means urchin that misses the buyer's day, kelp waiting on the pier, a slipped patient transfer (on Rebun the boat is the only way out), students and teachers stranded, and cancelled inn bookings |
+| Subsidy | 50,000円 per rider on the guaranteed routes |
+| Earlier acts | 1980 Ferries Privatization Act (passed); 2006 Outer Islands Connections Act (failed) |
+| Rival voice | The Chishima Islands Caucus (does not cover Rishiri and Rebun); Okushiri is the example of another island that would ask for the same terms |
+| People | Sora Kudo (VI19), Ferry Captain; Saya Shimabuku (VI51), Islander Elder. A quotable islander line: "With over 100,000,000円 spent on plans since I was born we could have a private plane by now." |
+| Care | Ainu fishing families sit on the Fisheries Cooperative board: treat respectfully and never make them the face of the subsidy. The 1993 Okushiri earthquake and the 1954 Toya Maru disaster are real tragedies and are not used in bill lines |
+
+### Bills BI61 to BI68 (draft, from the content package)
+
+| Bill | Sponsor | What the text says | Places and organizations named |
+|---|---|---|---|
+| BI61 Rishiri and Rebun Island Lifeline | Frontier | Guaranteed weekly ferry schedule plus the Rishiri to Sapporo air link; subsidy where routes lose money; the ministry sets the schedule and the national budget pays | see above |
+| BI62 Sarobetsu Wetland Reclamation | Keizaijiyuutou | Dairy farms may drain defined parcels for pasture; state fund for ditches and fences; ministry reviews each parcel against a drainage standard | Sarobetsu wetland |
+| BI63 Port Security and Foreign Vessel Inspection | Frontier | Ports and the Coast Guard may board, inspect and hold foreign-flagged ships; a port fund compensates shippers after a two-day detention | Yezo's ports, Coast Guard |
+| BI64 Foreign Port Operator Lease | Keizaijiyuutou | Container and bulk terminals leased to overseas operators for up to thirty years for cranes, berths and dredging; terminal workers keep jobs for two years | Yezo's terminals |
+| BI65 Corporate Farmland Ownership | Keizaijiyuutou | Registered corporations may own up to a fixed area of farmland; they must farm it for ten years and report yields to the prefecture | farm cooperatives |
+| BI66 Port Operations Public Corporation | Heritage (PT02) | Ishikari Bay's New Port goes under a public corporation that owns the terminals and sets berth fees; private operators bought out over five years | Ishikari Bay |
+| BI67 Ōma and Mutsu Bay Harbor Safety Grants | Country Initiative | Five years of grants for breakwater repairs, harbor lighting and a rescue boat per fishing harbor; yearly loss reports to the coast guard | Ōma, Mutsu Bay |
+| BI68 Towada Seasonal Agricultural Worker Visa | Keizaijiyuutou | One-season visa for foreign pickers in Towada's apple and garlic harvest; wage floor, inspected housing, local vacancies posted first | Towada |
+
+Spelling ruling (2026-12-16): write **Ōma** with the macron everywhere, including BI67's name.
+
+### Still open (ask before use)
+
+| Item | Question |
+|---|---|
+| 1980 Ferries Privatization Act | Did it sell the routes to private operators? Lines say it "left the routes to the market"; confirm |
+| Commuter Committee on BI61 | Scored as a winner; urban riders could split |
+| BI62 to BI68 places and companies | Real-world check and lore (operators, local organizations, precedents) wait for Cameron's six answers per bill |

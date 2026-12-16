@@ -104,6 +104,8 @@ func test_no_level_names_the_protagonist_who_plays_it() -> void:
 	var by_name := {}
 	for opponent: Dictionary in DataDB.opponents:
 		by_name[str(opponent.get("name", ""))] = str(opponent.get("opp_id", ""))
+	# The loop below asserts only on a violation, so this keeps the test from being reported "risky" when none exists.
+	assert_gt(by_name.size(), 0, "opponents are loaded")
 	for level: Dictionary in DataDB.levels:
 		var locked: Array = level.get("protagonist", []) if level.get("protagonist") is Array else []
 		for member: Variant in (level.get("visit_members", []) if level.get("visit_members") is Array else []):

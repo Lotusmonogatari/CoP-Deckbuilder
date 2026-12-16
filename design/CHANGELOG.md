@@ -3704,3 +3704,11 @@ Cameron answered the six knowledge questions for BI61 (places and routes, daily 
 | Room-line frames | 45 room lines that used sentence frames repeated in six or more of BI61 to BI68 were rewritten to name the bill's places and people; the six near-duplicates and the " still " lines in BI61 are gone. |
 | Checks | `tools/bill_voice_audit.py BI61 BI61` reports no near-duplicates and no banned words; the bill, cue, floor-debate, transition and wording tests are re-run (quick tier). |
 | Next | BI62 to BI68 wait for Cameron's six answers per bill. |
+
+## Content test runner, lore section 10 and a quiet risky test (2026-12-16, Cameron; branch `claude/clever-goodall-aagrc8`)
+
+| Piece | What |
+|---|---|
+| `tools/content_tests.sh` | One command for workbook content work: exports the workbook, runs only the 100 content-related unit test files (about 3 minutes, 1,160 tests), prints only failures and totals, and logs to `.tools/content_tests.log`. It fingerprints the workbook, data and tests, so a repeat run with nothing changed skips at once. It never pipes through `tail` or a timeout, which is what cut earlier runs off. |
+| Lore | `design/CANON_RULINGS.md` section 10: Rishiri, Rebun and Wakkanai routes, Samui Waves Transit G.K., the 1980 and 2006 ferry acts, the Chishima Islands Caucus, island economy and care notes (confirmed by Cameron), and a draft table of BI61 to BI68 with sponsors, places and open questions. The Ōma spelling is recorded. |
+| Test | `test_no_level_names_the_protagonist_who_plays_it` now asserts that opponents load, so it no longer shows as "risky". |

@@ -154,7 +154,7 @@ How the code is organised (autoloads, the rules-versus-screens split, the battle
   | Tier | When | What to run |
   |---|---|---|
   | **No checks** | Workbook content (rows, text, cues), quick code adjustments, light work | Only the free sanity step: `python3 tools/export_data.py` for workbook edits ("No errors"). Nothing else; merge when Cameron says "merge". |
-  | **Quick checks** | Most changes | Only the tests that relate to the change: the matching GUT test files, `tools/click_test.sh <name>` for the screen touched, `tools/affected.py` as a guide. `tools/verify.sh --quick` only if the change is wide enough to need it. |
+  | **Quick checks** | Most changes | Only the tests that relate to the change: the matching GUT test files, `tools/click_test.sh <name>` for the screen touched, `tools/affected.py` as a guide. `tools/verify.sh --quick` only if the change is wide enough to need it. **Workbook content (bills, cues, transitions, visits): `tools/content_tests.sh`** (about 3 minutes, skips itself when nothing changed since its last pass, logs to `.tools/content_tests.log`). |
   | **Full checks** | Significant code updates, or several ongoing workstreams landing together | `tools/verify.sh` (15 to 18 minutes). **Ask Cameron first**, with a popup; never start it on your own. |
 
   When unsure between two tiers, take the lighter one and say so. Cameron can still override any tier ("no checks", "run the full gate"). The older notes below describe how the full gate and its helpers work.
@@ -499,3 +499,4 @@ The September and October 2026 work is summarized at the top of `design/CHANGELO
 - Member visits added to 18 earlier bill levels, and the missed BI60 question-theme row (2026-12-16, Cameron; branch `claude/clever-goodall-aagrc8`)
 - BI61 to BI68 imported: the protagonist flip set, LV133 to LV140, two visits each, four levels gated (2026-12-16, Cameron; branch `claude/clever-goodall-aagrc8`)
 - BI53 to BI68 voice audit, and BI61's fresh bill-wide lines with the air-link fix (2026-12-16, Cameron; branch `claude/clever-goodall-aagrc8`)
+- Content test runner, lore section 10 and a quiet risky test (2026-12-16, Cameron; branch `claude/clever-goodall-aagrc8`)
