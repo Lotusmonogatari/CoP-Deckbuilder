@@ -3720,3 +3720,7 @@ Following the BI61 pilot, the 36 bill-wide Player Cue rows of each of BI62 to BI
 ## Canon rulings from the BI01 to BI52 review (2026-12-16, Cameron)
 
 `design/CANON_RULINGS.md` now holds Cameron's new rulings (Ainu Community Council and Japan, the occupation-era budō and moral education bans, open items for BI51 and BI52 Law Effects and BI15's real university name). BI18's Five Point Independents is now Neutral (4-1-0 kept). Six "Tama Tsujikonou" cells in the Assets tab now read "Tama Tsujikono". Checks (quick tier): export "No errors"; `tools/content_tests.sh` 1,160 pass; full gate not run.
+
+## BI15 university name and BI51/BI52 Law Effects drafts (2026-12-16, Cameron)
+
+The real university name in six BI15 cue cells became "Yezo National University" (Cameron's choice). Draft Law Effects rows LW136 to LW139 added for the two CPTPP motions, for Cameron to correct. Checks (quick tier): export "No errors"; `tools/content_tests.sh` 1,160 pass; full gate not run.

@@ -4516,5 +4516,153 @@
     "xp": null,
     "campaign_fund": null,
     "note": "Draft 2026-12-15: mirrors the passed row at about a third of the size. Draft numbers."
+  },
+  {
+    "law_id": "LW136",
+    "bill_id": "BI51",
+    "outcome": "Passed",
+    "timing": "Once",
+    "effects": [
+      {
+        "target": "BO10",
+        "delta": 3
+      },
+      {
+        "target": "BO15",
+        "delta": 2
+      },
+      {
+        "target": "BO07",
+        "delta": 2
+      },
+      {
+        "target": "BO16",
+        "delta": -2
+      },
+      {
+        "target": "BO05",
+        "delta": -2
+      }
+    ],
+    "constituency_support": null,
+    "reputation": null,
+    "funds": null,
+    "party_support": null,
+    "xp": null,
+    "campaign_fund": null,
+    "note": "Draft 2026-12-16 (Claude, for Cameron): farm, fishing and traditionalist groups gain a safeguard; trade groups object."
+  },
+  {
+    "law_id": "LW137",
+    "bill_id": "BI51",
+    "outcome": "Failed",
+    "timing": "Once",
+    "effects": [
+      {
+        "target": "BO10",
+        "delta": -1
+      },
+      {
+        "target": "BO15",
+        "delta": -1
+      },
+      {
+        "target": "BO07",
+        "delta": -1
+      },
+      {
+        "target": "BO16",
+        "delta": 1
+      },
+      {
+        "target": "BO05",
+        "delta": 1
+      }
+    ],
+    "constituency_support": null,
+    "reputation": null,
+    "funds": null,
+    "party_support": null,
+    "xp": null,
+    "campaign_fund": null,
+    "note": "Draft 2026-12-16: supporters disappointed, opponents relieved."
+  },
+  {
+    "law_id": "LW138",
+    "bill_id": "BI52",
+    "outcome": "Passed",
+    "timing": "Once",
+    "effects": [
+      {
+        "target": "BO16",
+        "delta": 3
+      },
+      {
+        "target": "BO05",
+        "delta": 2
+      },
+      {
+        "target": "BO24",
+        "delta": 2
+      },
+      {
+        "target": "BO10",
+        "delta": -2
+      },
+      {
+        "target": "BO07",
+        "delta": -2
+      },
+      {
+        "target": "BO15",
+        "delta": -2
+      }
+    ],
+    "constituency_support": null,
+    "reputation": null,
+    "funds": null,
+    "party_support": null,
+    "xp": null,
+    "campaign_fund": null,
+    "note": "Draft 2026-12-16 (Claude, for Cameron): trade and finance groups gain; farm, fishing and traditionalist groups lose."
+  },
+  {
+    "law_id": "LW139",
+    "bill_id": "BI52",
+    "outcome": "Failed",
+    "timing": "Once",
+    "effects": [
+      {
+        "target": "BO16",
+        "delta": -1
+      },
+      {
+        "target": "BO05",
+        "delta": -1
+      },
+      {
+        "target": "BO24",
+        "delta": -1
+      },
+      {
+        "target": "BO10",
+        "delta": 1
+      },
+      {
+        "target": "BO07",
+        "delta": 1
+      },
+      {
+        "target": "BO15",
+        "delta": 1
+      }
+    ],
+    "constituency_support": null,
+    "reputation": null,
+    "funds": null,
+    "party_support": null,
+    "xp": null,
+    "campaign_fund": null,
+    "note": "Draft 2026-12-16: supporters disappointed, opponents relieved."
   }
 ]

@@ -143,8 +143,8 @@ Cameron's answers to the per-organization questions. Officers and wants come fro
 | District documents | To be written and found through Capital Area lines. |
 | Budō ban | When the occupation-era ban on mandated budō in schools ended is not ruled; BI56 does not state a year. |
 | Moral education ban | When the occupation-era ban on moral education ended is not ruled; BI29 does not state a year. |
-| BI51 and BI52 Law Effects | Cameron wants rows for both treaty motions (2026-12-16). Which organizations move, and by how much, is not yet decided. |
-| BI15 real university name | Hokkaidō University appears in six BI15 cue cells (OC6399, OC6425, OC6426, OC6435, PL4795, PL4804); awaiting Cameron's choice to keep or swap for a fictional university. |
+| BI51 and BI52 Law Effects | Cameron wants rows for both treaty motions (2026-12-16). Claude drafted LW136 to LW139 (BI51: Agricultural Cooperatives +3, Our Traditional Society +2, Fisheries Cooperative +2, Innovation Society −2, Chamber −2; BI52: Innovation Society +3, Chamber +2, Financial Industry +2, Agricultural Cooperatives −2, Fisheries Cooperative −2, Our Traditional Society −2; failures the opposite at size 1). Draft, awaiting Cameron's corrections. |
+| BI15 university name | Settled 2026-12-16: "Yezo National University" replaces the real name in six BI15 cue cells. |
 
 ## 9. Log
 
