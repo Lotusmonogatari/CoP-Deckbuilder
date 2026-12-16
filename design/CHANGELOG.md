@@ -3614,3 +3614,7 @@ Until now only sponsored and drafted bills could send a member to convince, beca
 | Test | `tests/test_workbook_visit.gd` (5 tests). Checked: quick tier (it plus the visit tests). |
 
 Not changed: no level was given a visit; which levels get one, and who, is Cameron's call.
+
+## New area character names and 19 pictures (2026-12-16, Cameron; branch `claude/clever-goodall-aagrc8`)
+
+Cameron uploaded a new workbook and 19 area-character pictures straight to `main`. Merged with the member-visit work (the two new Levels headers were re-added to his workbook). Names filled for CA85, CA87, CB43, CB45, CB48, CB50, CB55, CB56 and VEN08; titles and notes for CA49, CA66, CB47, CB49, CB51 to CB54; new people DI84 to DI86. Pictures added: CA49, CA66, CA85, CA87, CB43, CB45, CB47 to CB56, DI84 to DI86; none replaced an existing file. Still without a picture: CB70. Checked: export "No errors", area, venue, font-coverage, genderless and visit tests (50 pass); full suite not run.
