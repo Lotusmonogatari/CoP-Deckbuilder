@@ -110,7 +110,8 @@
       "ST276",
       "ST281",
       "ST282",
-      "ST342"
+      "ST342",
+      "ST409"
     ],
     "reward": [
       {
@@ -314,7 +315,8 @@
       "ST275",
       "ST276",
       "ST281",
-      "ST282"
+      "ST282",
+      "ST399"
     ],
     "reward": [
       {
@@ -805,7 +807,8 @@
       "ST282",
       "ST342",
       "ST360",
-      "ST371"
+      "ST371",
+      "ST424"
     ],
     "reward": [
       {
@@ -874,7 +877,8 @@
       "ST282",
       "ST342",
       "ST360",
-      "ST371"
+      "ST371",
+      "ST419"
     ],
     "reward": [
       {
@@ -1291,7 +1295,8 @@
       "ST276",
       "ST281",
       "ST282",
-      "ST342"
+      "ST342",
+      "ST394"
     ],
     "reward": [
       {
@@ -2330,7 +2335,8 @@
     "romaji": "Hoshino Mika",
     "title": "Greenhouse Grower",
     "stages": [
-      "ST107"
+      "ST107",
+      "ST414"
     ],
     "reward": [
       {
@@ -2365,7 +2371,8 @@
     "title": "Boat Captain",
     "stages": [
       "ST108",
-      "ST342"
+      "ST342",
+      "ST404"
     ],
     "reward": [
       {
@@ -2498,7 +2505,8 @@
     "romaji": "Shimabuku Saaya",
     "title": "Islander Elder",
     "stages": [
-      "ST112"
+      "ST112",
+      "ST394"
     ],
     "reward": [
       {
@@ -2532,7 +2540,8 @@
     "romaji": "Aizawa Kenji",
     "title": "Export Trader",
     "stages": [
-      "ST113"
+      "ST113",
+      "ST409"
     ],
     "reward": [
       {
@@ -2566,7 +2575,8 @@
     "romaji": "Nomura Haruka",
     "title": "Young Farmer",
     "stages": [
-      "ST114"
+      "ST114",
+      "ST414"
     ],
     "reward": [
       {
@@ -2634,7 +2644,8 @@
     "romaji": "Tsukishima Aya",
     "title": "Factory Line Supervisor",
     "stages": [
-      "ST116"
+      "ST116",
+      "ST404"
     ],
     "reward": [
       {
@@ -2801,7 +2812,8 @@
     "romaji": "Masanori Sannyoaino",
     "title": "Sirur Council Envoy",
     "stages": [
-      "ST121"
+      "ST121",
+      "ST399"
     ],
     "reward": [
       {
@@ -4436,7 +4448,8 @@
     "romaji": "Kikuchi Shinobu",
     "title": "Salmon Fisher",
     "stages": [
-      "ST265"
+      "ST265",
+      "ST419"
     ],
     "reward": [
       {
@@ -6171,7 +6184,8 @@
     "stages": [
       "ST270",
       "ST287",
-      "ST288"
+      "ST288",
+      "ST429"
     ],
     "reward": [
       {
@@ -6235,7 +6249,8 @@
     "stages": [
       "ST270",
       "ST287",
-      "ST288"
+      "ST288",
+      "ST424"
     ],
     "reward": [
       {
@@ -6491,7 +6506,8 @@
     "stages": [
       "ST270",
       "ST287",
-      "ST288"
+      "ST288",
+      "ST429"
     ],
     "reward": [
       {

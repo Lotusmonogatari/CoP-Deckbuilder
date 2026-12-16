@@ -106004,5 +106004,1333 @@
     "bill_ids": [
       "BI60"
     ]
+  },
+  {
+    "question_id": "VQ1322",
+    "visitor_ids": [
+      "VI19"
+    ],
+    "question_text": "Winter crossings lose money, Captain Kudo says. Will you back a guaranteed schedule?",
+    "choice_a": "Yes. A ferry that sails keeps an island alive.",
+    "choice_b": "Yes, with a review of each route every three years.",
+    "choice_c": "I will ask the ministry for the operator's accounts.",
+    "choice_d": "A ferry that loses money should not sail.",
+    "correct_choice": null,
+    "response_right": null,
+    "response_wrong": null,
+    "reaction_right": null,
+    "reaction_wrong": null,
+    "effects_a": [
+      {
+        "target": "BO14",
+        "delta": 3
+      },
+      {
+        "target": "BO23",
+        "delta": -1
+      }
+    ],
+    "effects_b": [
+      {
+        "target": "BO23",
+        "delta": 3
+      },
+      {
+        "target": "BO14",
+        "delta": -1
+      }
+    ],
+    "effects_c": [
+      {
+        "target": "BO07",
+        "delta": 2
+      },
+      {
+        "target": "BO23",
+        "delta": -1
+      }
+    ],
+    "effects_d": [
+      {
+        "target": "BO14",
+        "delta": -3
+      },
+      {
+        "target": "BO30",
+        "delta": -1
+      }
+    ],
+    "commitment_a": null,
+    "commitment_b": null,
+    "commitment_c": [
+      {
+        "kind": "promise_hours",
+        "amount": 1,
+        "within": 48,
+        "for": "BO07"
+      }
+    ],
+    "commitment_d": null,
+    "response_a": "Good. Say it where the islanders can hear.",
+    "response_b": "A review is fair. Keep the winter sailings.",
+    "response_c": "Ask quickly. The boats wait for nobody.",
+    "response_d": "Tell that to the clinic on the pier.",
+    "reaction_a": "Nods.",
+    "reaction_b": "Leans in.",
+    "reaction_c": "Shrugs.",
+    "reaction_d": "Glares.",
+    "promise_kept_text_a": null,
+    "promise_kept_text_b": null,
+    "promise_kept_text_c": "You asked the ministry for the operator's accounts and reported back to Captain Kudo.",
+    "promise_kept_text_d": null,
+    "seasons": null,
+    "bill_ids": [
+      "BI61"
+    ]
+  },
+  {
+    "question_id": "VQ1323",
+    "visitor_ids": [
+      "VI51"
+    ],
+    "question_text": "The clinic on Rebun sends patients by boat. What happens when the boat stops?",
+    "choice_a": "I will fight for sailings every week, storm or not.",
+    "choice_b": "I will back sailings with a fuel reserve the islands help fund.",
+    "choice_c": "I will visit the clinic and see the pier myself.",
+    "choice_d": "The islands should plan for fewer boats.",
+    "correct_choice": null,
+    "response_right": null,
+    "response_wrong": null,
+    "reaction_right": null,
+    "reaction_wrong": null,
+    "effects_a": [
+      {
+        "target": "BO30",
+        "delta": 3
+      },
+      {
+        "target": "BO23",
+        "delta": -1
+      }
+    ],
+    "effects_b": [
+      {
+        "target": "BO23",
+        "delta": 3
+      },
+      {
+        "target": "BO30",
+        "delta": -1
+      }
+    ],
+    "effects_c": [
+      {
+        "target": "BO04",
+        "delta": 2
+      },
+      {
+        "target": "BO23",
+        "delta": -1
+      }
+    ],
+    "effects_d": [
+      {
+        "target": "BO30",
+        "delta": -3
+      },
+      {
+        "target": "BO04",
+        "delta": -1
+      }
+    ],
+    "commitment_a": null,
+    "commitment_b": null,
+    "commitment_c": [
+      {
+        "kind": "promise_hours",
+        "amount": 1,
+        "within": 48,
+        "for": "BO04"
+      }
+    ],
+    "commitment_d": null,
+    "response_a": "Thank you. The islands will remember that.",
+    "response_b": "A reserve is sensible. Do not let it slow the schedule.",
+    "response_c": "Come in winter. The pier looks different.",
+    "response_d": "Plan? We have planned for years.",
+    "reaction_a": "Nods.",
+    "reaction_b": "Folds arms.",
+    "reaction_c": "Smiles.",
+    "reaction_d": "Frowns.",
+    "promise_kept_text_a": null,
+    "promise_kept_text_b": null,
+    "promise_kept_text_c": "You visited the island clinic and walked the pier.",
+    "promise_kept_text_d": null,
+    "seasons": null,
+    "bill_ids": [
+      "BI61"
+    ]
+  },
+  {
+    "question_id": "VQ1324",
+    "visitor_ids": [
+      "VI05"
+    ],
+    "question_text": "Pasture is running out, and my son wants the farm. Will you back drainage on the parcels the bill names?",
+    "choice_a": "Yes. A farm that cannot grow cannot be passed on.",
+    "choice_b": "Yes, but only on the degraded margin of the wetland.",
+    "choice_c": "I will ask the ministry for the parcel map before I decide.",
+    "choice_d": "The wetland should stay as it is.",
+    "correct_choice": null,
+    "response_right": null,
+    "response_wrong": null,
+    "reaction_right": null,
+    "reaction_wrong": null,
+    "effects_a": [
+      {
+        "target": "BO10",
+        "delta": 3
+      },
+      {
+        "target": "BO28",
+        "delta": -1
+      }
+    ],
+    "effects_b": [
+      {
+        "target": "BO28",
+        "delta": 3
+      },
+      {
+        "target": "BO10",
+        "delta": -1
+      }
+    ],
+    "effects_c": [
+      {
+        "target": "BO30",
+        "delta": 2
+      },
+      {
+        "target": "BO28",
+        "delta": -1
+      }
+    ],
+    "effects_d": [
+      {
+        "target": "BO10",
+        "delta": -3
+      },
+      {
+        "target": "BO30",
+        "delta": -1
+      }
+    ],
+    "commitment_a": null,
+    "commitment_b": null,
+    "commitment_c": [
+      {
+        "kind": "promise_hours",
+        "amount": 1,
+        "within": 48,
+        "for": "BO30"
+      }
+    ],
+    "commitment_d": null,
+    "response_a": "Good. Say it to the farms that watch.",
+    "response_b": "Margins are a start. Do not stop there.",
+    "response_c": "Bring the map. We have nothing to hide.",
+    "response_d": "Ask my son what the old pasture can feed.",
+    "reaction_a": "Nods.",
+    "reaction_b": "Folds arms.",
+    "reaction_c": "Leans in.",
+    "reaction_d": "Glares.",
+    "promise_kept_text_a": null,
+    "promise_kept_text_b": null,
+    "promise_kept_text_c": "You asked the ministry for the parcel map and brought it to the farm.",
+    "promise_kept_text_d": null,
+    "seasons": null,
+    "bill_ids": [
+      "BI62"
+    ]
+  },
+  {
+    "question_id": "VQ1325",
+    "visitor_ids": [
+      "VI60"
+    ],
+    "question_text": "The wetland is a gathering ground our elders protected. What will you say to the farmers who want it drained?",
+    "choice_a": "I will stand with the wetland and say it to their faces.",
+    "choice_b": "I will back drainage only where gathering grounds are protected by law.",
+    "choice_c": "I will visit the wetland with the elders before I vote.",
+    "choice_d": "Farmers have rights too, and we must balance them.",
+    "correct_choice": null,
+    "response_right": null,
+    "response_wrong": null,
+    "reaction_right": null,
+    "reaction_wrong": null,
+    "effects_a": [
+      {
+        "target": "BO28",
+        "delta": 3
+      },
+      {
+        "target": "BO10",
+        "delta": -1
+      }
+    ],
+    "effects_b": [
+      {
+        "target": "BO10",
+        "delta": 3
+      },
+      {
+        "target": "BO28",
+        "delta": -1
+      }
+    ],
+    "effects_c": [
+      {
+        "target": "BO29",
+        "delta": 2
+      },
+      {
+        "target": "BO10",
+        "delta": -1
+      }
+    ],
+    "effects_d": [
+      {
+        "target": "BO28",
+        "delta": -3
+      },
+      {
+        "target": "BO29",
+        "delta": -1
+      }
+    ],
+    "commitment_a": null,
+    "commitment_b": null,
+    "commitment_c": [
+      {
+        "kind": "promise_hours",
+        "amount": 1,
+        "within": 48,
+        "for": "BO29"
+      }
+    ],
+    "commitment_d": null,
+    "response_a": "Thank you. The elders will hear of it.",
+    "response_b": "Protection in law is a start. Write it into the bill.",
+    "response_c": "Come in the morning. The wetland looks different then.",
+    "response_d": "Balance? The elders have balanced for centuries.",
+    "reaction_a": "Nods.",
+    "reaction_b": "Folds arms.",
+    "reaction_c": "Smiles.",
+    "reaction_d": "Frowns.",
+    "promise_kept_text_a": null,
+    "promise_kept_text_b": null,
+    "promise_kept_text_c": "You walked the Sarobetsu wetland with the elders before the vote.",
+    "promise_kept_text_d": null,
+    "seasons": null,
+    "bill_ids": [
+      "BI62"
+    ]
+  },
+  {
+    "question_id": "VQ1326",
+    "visitor_ids": [
+      "VI47"
+    ],
+    "question_text": "Illegal catches slip past our nets every season, Captain Nakaura says. Will you back boarding and inspection?",
+    "choice_a": "Yes. A port should know what sails into it.",
+    "choice_b": "Yes, with a detention cap and compensation for shippers.",
+    "choice_c": "I will ask the Coast Guard for the boarding log.",
+    "choice_d": "Inspections will only drive the ships away.",
+    "correct_choice": null,
+    "response_right": null,
+    "response_wrong": null,
+    "reaction_right": null,
+    "reaction_wrong": null,
+    "effects_a": [
+      {
+        "target": "BO07",
+        "delta": 3
+      },
+      {
+        "target": "BO05",
+        "delta": -1
+      }
+    ],
+    "effects_b": [
+      {
+        "target": "BO05",
+        "delta": 3
+      },
+      {
+        "target": "BO07",
+        "delta": -1
+      }
+    ],
+    "effects_c": [
+      {
+        "target": "BO22",
+        "delta": 2
+      },
+      {
+        "target": "BO05",
+        "delta": -1
+      }
+    ],
+    "effects_d": [
+      {
+        "target": "BO07",
+        "delta": -3
+      },
+      {
+        "target": "BO09",
+        "delta": -1
+      }
+    ],
+    "commitment_a": null,
+    "commitment_b": null,
+    "commitment_c": [
+      {
+        "kind": "promise_hours",
+        "amount": 1,
+        "within": 48,
+        "for": "BO22"
+      }
+    ],
+    "commitment_d": null,
+    "response_a": "Good. Say it where the fleet can hear.",
+    "response_b": "A cap is fair. Keep the boardings.",
+    "response_c": "Ask quickly. The catches will not wait.",
+    "response_d": "Away? Tell that to the fleet.",
+    "reaction_a": "Nods.",
+    "reaction_b": "Leans in.",
+    "reaction_c": "Shrugs.",
+    "reaction_d": "Glares.",
+    "promise_kept_text_a": null,
+    "promise_kept_text_b": null,
+    "promise_kept_text_c": "You asked the Coast Guard for the boarding log and brought it back to the captain.",
+    "promise_kept_text_d": null,
+    "seasons": null,
+    "bill_ids": [
+      "BI63"
+    ]
+  },
+  {
+    "question_id": "VQ1327",
+    "visitor_ids": [
+      "VI55"
+    ],
+    "question_text": "A held ship means idle cranes and idle crews, Supervisor Tsukishima says. Who pays for the wait?",
+    "choice_a": "The port fund pays, and the bill says so.",
+    "choice_b": "The shippers pay if the ship was at fault.",
+    "choice_c": "I will ask the ministry how the fund would work.",
+    "choice_d": "Idle crews are the price of a safe port.",
+    "correct_choice": null,
+    "response_right": null,
+    "response_wrong": null,
+    "reaction_right": null,
+    "reaction_wrong": null,
+    "effects_a": [
+      {
+        "target": "BO09",
+        "delta": 3
+      },
+      {
+        "target": "BO24",
+        "delta": -1
+      }
+    ],
+    "effects_b": [
+      {
+        "target": "BO24",
+        "delta": 3
+      },
+      {
+        "target": "BO09",
+        "delta": -1
+      }
+    ],
+    "effects_c": [
+      {
+        "target": "BO05",
+        "delta": 2
+      },
+      {
+        "target": "BO24",
+        "delta": -1
+      }
+    ],
+    "effects_d": [
+      {
+        "target": "BO09",
+        "delta": -3
+      },
+      {
+        "target": "BO05",
+        "delta": -1
+      }
+    ],
+    "commitment_a": null,
+    "commitment_b": null,
+    "commitment_c": [
+      {
+        "kind": "promise_hours",
+        "amount": 1,
+        "within": 48,
+        "for": "BO05"
+      }
+    ],
+    "commitment_d": null,
+    "response_a": "Good. Crews cannot wait on a promise.",
+    "response_b": "Fault is hard to prove. Be careful.",
+    "response_c": "Ask the ministry. Then ask the crews.",
+    "response_d": "Price? The crews will not agree.",
+    "reaction_a": "Nods.",
+    "reaction_b": "Folds arms.",
+    "reaction_c": "Leans in.",
+    "reaction_d": "Frowns.",
+    "promise_kept_text_a": null,
+    "promise_kept_text_b": null,
+    "promise_kept_text_c": "You asked the ministry how the port fund would work.",
+    "promise_kept_text_d": null,
+    "seasons": null,
+    "bill_ids": [
+      "BI63"
+    ]
+  },
+  {
+    "question_id": "VQ1328",
+    "visitor_ids": [
+      "VI02"
+    ],
+    "question_text": "Dredging for bigger berths will bury the clam beds, Mr. Tsukamoto says. Will you back the lease?",
+    "choice_a": "No. The coast is not for sale.",
+    "choice_b": "Only if dredging is limited and the fishers are paid.",
+    "choice_c": "I will ask the ministry for the dredging plan.",
+    "choice_d": "The port needs the berths more than the clams.",
+    "correct_choice": null,
+    "response_right": null,
+    "response_wrong": null,
+    "reaction_right": null,
+    "reaction_wrong": null,
+    "effects_a": [
+      {
+        "target": "BO07",
+        "delta": 3
+      },
+      {
+        "target": "BO05",
+        "delta": -1
+      }
+    ],
+    "effects_b": [
+      {
+        "target": "BO05",
+        "delta": 3
+      },
+      {
+        "target": "BO07",
+        "delta": -1
+      }
+    ],
+    "effects_c": [
+      {
+        "target": "BO15",
+        "delta": 2
+      },
+      {
+        "target": "BO05",
+        "delta": -1
+      }
+    ],
+    "effects_d": [
+      {
+        "target": "BO07",
+        "delta": -3
+      },
+      {
+        "target": "BO09",
+        "delta": -1
+      }
+    ],
+    "commitment_a": null,
+    "commitment_b": null,
+    "commitment_c": [
+      {
+        "kind": "promise_hours",
+        "amount": 1,
+        "within": 48,
+        "for": "BO15"
+      }
+    ],
+    "commitment_d": null,
+    "response_a": "Good. Say it where the fleet can hear.",
+    "response_b": "Limits and payment are fair. Write them down.",
+    "response_c": "Ask quickly. The dredgers are already booked.",
+    "response_d": "Clams are a living, and so is the port.",
+    "reaction_a": "Nods.",
+    "reaction_b": "Folds arms.",
+    "reaction_c": "Leans in.",
+    "reaction_d": "Glares.",
+    "promise_kept_text_a": null,
+    "promise_kept_text_b": null,
+    "promise_kept_text_c": "You asked the ministry for the dredging plan and brought it back to the fisherman.",
+    "promise_kept_text_d": null,
+    "seasons": null,
+    "bill_ids": [
+      "BI64"
+    ]
+  },
+  {
+    "question_id": "VQ1329",
+    "visitor_ids": [
+      "VI52"
+    ],
+    "question_text": "New berths mean new contracts, Mr. Aizawa says. Will you back a long lease to get them?",
+    "choice_a": "Yes. Cranes are cheaper than lost trade.",
+    "choice_b": "Yes, but the lease must be reviewed every five years.",
+    "choice_c": "I will ask the ministry how many contracts the berths bring.",
+    "choice_d": "Not for thirty years. That is too long.",
+    "correct_choice": null,
+    "response_right": null,
+    "response_wrong": null,
+    "reaction_right": null,
+    "reaction_wrong": null,
+    "effects_a": [
+      {
+        "target": "BO05",
+        "delta": 3
+      },
+      {
+        "target": "BO09",
+        "delta": -1
+      }
+    ],
+    "effects_b": [
+      {
+        "target": "BO09",
+        "delta": 3
+      },
+      {
+        "target": "BO05",
+        "delta": -1
+      }
+    ],
+    "effects_c": [
+      {
+        "target": "BO24",
+        "delta": 2
+      },
+      {
+        "target": "BO09",
+        "delta": -1
+      }
+    ],
+    "effects_d": [
+      {
+        "target": "BO05",
+        "delta": -3
+      },
+      {
+        "target": "BO24",
+        "delta": -1
+      }
+    ],
+    "commitment_a": null,
+    "commitment_b": null,
+    "commitment_c": [
+      {
+        "kind": "promise_hours",
+        "amount": 1,
+        "within": 48,
+        "for": "BO24"
+      }
+    ],
+    "commitment_d": null,
+    "response_a": "Good. Trade waits for no Assembly.",
+    "response_b": "A review is fair. Keep the cranes coming.",
+    "response_c": "Ask the ministry. Then tell the trade.",
+    "response_d": "Thirty years is a generation. Think about that.",
+    "reaction_a": "Nods.",
+    "reaction_b": "Leans in.",
+    "reaction_c": "Shrugs.",
+    "reaction_d": "Frowns.",
+    "promise_kept_text_a": null,
+    "promise_kept_text_b": null,
+    "promise_kept_text_c": "You asked the ministry how many contracts the new berths would bring.",
+    "promise_kept_text_d": null,
+    "seasons": null,
+    "bill_ids": [
+      "BI64"
+    ]
+  },
+  {
+    "question_id": "VQ1330",
+    "visitor_ids": [
+      "VI46"
+    ],
+    "question_text": "My greenhouses need capital, and the banks want land as security. Will you back corporate ownership?",
+    "choice_a": "Yes. Capital grows food, and idle land does not.",
+    "choice_b": "Yes, with a cap on area and a first refusal for cooperatives.",
+    "choice_c": "I will ask the prefecture how much land sits idle.",
+    "choice_d": "Land should stay with farmers and cooperatives.",
+    "correct_choice": null,
+    "response_right": null,
+    "response_wrong": null,
+    "reaction_right": null,
+    "reaction_wrong": null,
+    "effects_a": [
+      {
+        "target": "BO16",
+        "delta": 3
+      },
+      {
+        "target": "BO10",
+        "delta": -1
+      }
+    ],
+    "effects_b": [
+      {
+        "target": "BO10",
+        "delta": 3
+      },
+      {
+        "target": "BO16",
+        "delta": -1
+      }
+    ],
+    "effects_c": [
+      {
+        "target": "BO05",
+        "delta": 2
+      },
+      {
+        "target": "BO10",
+        "delta": -1
+      }
+    ],
+    "effects_d": [
+      {
+        "target": "BO16",
+        "delta": -3
+      },
+      {
+        "target": "BO24",
+        "delta": -1
+      }
+    ],
+    "commitment_a": null,
+    "commitment_b": null,
+    "commitment_c": [
+      {
+        "kind": "promise_hours",
+        "amount": 1,
+        "within": 48,
+        "for": "BO05"
+      }
+    ],
+    "commitment_d": null,
+    "response_a": "Good. Capital will remember who said so.",
+    "response_b": "A cap and a refusal are sensible. Write them down.",
+    "response_c": "Ask quickly. The banks will not wait.",
+    "response_d": "Stay? Tell that to a mortgage broker.",
+    "reaction_a": "Nods.",
+    "reaction_b": "Leans in.",
+    "reaction_c": "Shrugs.",
+    "reaction_d": "Glares.",
+    "promise_kept_text_a": null,
+    "promise_kept_text_b": null,
+    "promise_kept_text_c": "You asked the prefecture how much farmland sits idle and brought the answer back to the grower.",
+    "promise_kept_text_d": null,
+    "seasons": null,
+    "bill_ids": [
+      "BI65"
+    ]
+  },
+  {
+    "question_id": "VQ1331",
+    "visitor_ids": [
+      "VI53"
+    ],
+    "question_text": "Land prices already shut out farmers my age. What happens when companies bid?",
+    "choice_a": "I will fight for a cap on corporate bidding.",
+    "choice_b": "I will back ownership with a first refusal for young farmers.",
+    "choice_c": "I will ask the prefecture how prices have moved.",
+    "choice_d": "Prices follow capital, and that is the market.",
+    "correct_choice": null,
+    "response_right": null,
+    "response_wrong": null,
+    "reaction_right": null,
+    "reaction_wrong": null,
+    "effects_a": [
+      {
+        "target": "BO30",
+        "delta": 3
+      },
+      {
+        "target": "BO16",
+        "delta": -1
+      }
+    ],
+    "effects_b": [
+      {
+        "target": "BO16",
+        "delta": 3
+      },
+      {
+        "target": "BO30",
+        "delta": -1
+      }
+    ],
+    "effects_c": [
+      {
+        "target": "BO10",
+        "delta": 2
+      },
+      {
+        "target": "BO16",
+        "delta": -1
+      }
+    ],
+    "effects_d": [
+      {
+        "target": "BO30",
+        "delta": -3
+      },
+      {
+        "target": "BO10",
+        "delta": -1
+      }
+    ],
+    "commitment_a": null,
+    "commitment_b": null,
+    "commitment_c": [
+      {
+        "kind": "promise_hours",
+        "amount": 1,
+        "within": 48,
+        "for": "BO10"
+      }
+    ],
+    "commitment_d": null,
+    "response_a": "Thank you. Young farmers will hear of it.",
+    "response_b": "A first refusal is a start. Make it real.",
+    "response_c": "Ask the prefecture. Then ask the farmers.",
+    "response_d": "Market? We are the ones who lose.",
+    "reaction_a": "Nods.",
+    "reaction_b": "Folds arms.",
+    "reaction_c": "Leans in.",
+    "reaction_d": "Frowns.",
+    "promise_kept_text_a": null,
+    "promise_kept_text_b": null,
+    "promise_kept_text_c": "You asked the prefecture how land prices have moved in recent years.",
+    "promise_kept_text_d": null,
+    "seasons": null,
+    "bill_ids": [
+      "BI65"
+    ]
+  },
+  {
+    "question_id": "VQ1332",
+    "visitor_ids": [
+      "VI98"
+    ],
+    "question_text": "The landing berth is where the salmon come in, Mr. Kikuchi says. Who owns it after the corporation?",
+    "choice_a": "The public, and it should stay open to the fleet.",
+    "choice_b": "The corporation, but with a berth reserved for netters.",
+    "choice_c": "I will ask the ministry how the landing berth is handled.",
+    "choice_d": "The corporation will decide, and the fleet must adapt.",
+    "correct_choice": null,
+    "response_right": null,
+    "response_wrong": null,
+    "reaction_right": null,
+    "reaction_wrong": null,
+    "effects_a": [
+      {
+        "target": "BO07",
+        "delta": 3
+      },
+      {
+        "target": "BO05",
+        "delta": -1
+      }
+    ],
+    "effects_b": [
+      {
+        "target": "BO05",
+        "delta": 3
+      },
+      {
+        "target": "BO07",
+        "delta": -1
+      }
+    ],
+    "effects_c": [
+      {
+        "target": "BO04",
+        "delta": 2
+      },
+      {
+        "target": "BO05",
+        "delta": -1
+      }
+    ],
+    "effects_d": [
+      {
+        "target": "BO07",
+        "delta": -3
+      },
+      {
+        "target": "BO09",
+        "delta": -1
+      }
+    ],
+    "commitment_a": null,
+    "commitment_b": null,
+    "commitment_c": [
+      {
+        "kind": "promise_hours",
+        "amount": 1,
+        "within": 48,
+        "for": "BO04"
+      }
+    ],
+    "commitment_d": null,
+    "response_a": "Good. Say it where the fleet can hear.",
+    "response_b": "A reserved berth is fair. Write it down.",
+    "response_c": "Ask quickly. The season will not wait.",
+    "response_d": "Adapt? The fleet has adapted enough.",
+    "reaction_a": "Nods.",
+    "reaction_b": "Leans in.",
+    "reaction_c": "Shrugs.",
+    "reaction_d": "Glares.",
+    "promise_kept_text_a": null,
+    "promise_kept_text_b": null,
+    "promise_kept_text_c": "You asked the ministry how the landing berth would be handled and told Mr. Kikuchi.",
+    "promise_kept_text_d": null,
+    "seasons": null,
+    "bill_ids": [
+      "BI66"
+    ]
+  },
+  {
+    "question_id": "VQ1333",
+    "visitor_ids": [
+      "VI13"
+    ],
+    "question_text": "The port feeds my shop, Ms. Ide says. Will a public corporation keep the fees fair?",
+    "choice_a": "Yes. A published fee list keeps everyone honest.",
+    "choice_b": "Yes, if a private berth keeps the corporation honest.",
+    "choice_c": "I will ask the ministry how fees would be set.",
+    "choice_d": "No. Officials set fees badly.",
+    "correct_choice": null,
+    "response_right": null,
+    "response_wrong": null,
+    "reaction_right": null,
+    "reaction_wrong": null,
+    "effects_a": [
+      {
+        "target": "BO09",
+        "delta": 3
+      },
+      {
+        "target": "BO05",
+        "delta": -1
+      }
+    ],
+    "effects_b": [
+      {
+        "target": "BO05",
+        "delta": 3
+      },
+      {
+        "target": "BO09",
+        "delta": -1
+      }
+    ],
+    "effects_c": [
+      {
+        "target": "BO24",
+        "delta": 2
+      },
+      {
+        "target": "BO05",
+        "delta": -1
+      }
+    ],
+    "effects_d": [
+      {
+        "target": "BO09",
+        "delta": -3
+      },
+      {
+        "target": "BO04",
+        "delta": -1
+      }
+    ],
+    "commitment_a": null,
+    "commitment_b": null,
+    "commitment_c": [
+      {
+        "kind": "promise_hours",
+        "amount": 1,
+        "within": 48,
+        "for": "BO24"
+      }
+    ],
+    "commitment_d": null,
+    "response_a": "Good. Shops live on fair fees.",
+    "response_b": "A rival berth is a good check. Keep it.",
+    "response_c": "Ask the ministry. Then tell the shops.",
+    "response_d": "Badly? Officials answer to voters.",
+    "reaction_a": "Nods.",
+    "reaction_b": "Folds arms.",
+    "reaction_c": "Leans in.",
+    "reaction_d": "Frowns.",
+    "promise_kept_text_a": null,
+    "promise_kept_text_b": null,
+    "promise_kept_text_c": "You asked the ministry how port fees would be set.",
+    "promise_kept_text_d": null,
+    "seasons": null,
+    "bill_ids": [
+      "BI66"
+    ]
+  },
+  {
+    "question_id": "VQ1334",
+    "visitor_ids": [
+      "VI155"
+    ],
+    "question_text": "Two of our boats broke up on the Oma breakwater last winter. Will you fund the repairs?",
+    "choice_a": "Yes. Repair the breakwater and fund the rescue launch.",
+    "choice_b": "Yes, with a spending cap and a yearly report.",
+    "choice_c": "I will ask the coast guard which harbors are worst.",
+    "choice_d": "Concrete is a waste. Fund lights and nothing more.",
+    "correct_choice": null,
+    "response_right": null,
+    "response_wrong": null,
+    "reaction_right": null,
+    "reaction_wrong": null,
+    "effects_a": [
+      {
+        "target": "BO07",
+        "delta": 3
+      },
+      {
+        "target": "BO23",
+        "delta": -1
+      }
+    ],
+    "effects_b": [
+      {
+        "target": "BO23",
+        "delta": 3
+      },
+      {
+        "target": "BO07",
+        "delta": -1
+      }
+    ],
+    "effects_c": [
+      {
+        "target": "BO04",
+        "delta": 2
+      },
+      {
+        "target": "BO23",
+        "delta": -1
+      }
+    ],
+    "effects_d": [
+      {
+        "target": "BO07",
+        "delta": -3
+      },
+      {
+        "target": "BO27",
+        "delta": -1
+      }
+    ],
+    "commitment_a": null,
+    "commitment_b": null,
+    "commitment_c": [
+      {
+        "kind": "promise_hours",
+        "amount": 1,
+        "within": 48,
+        "for": "BO04"
+      }
+    ],
+    "commitment_d": null,
+    "response_a": "Good. The crews will hear it.",
+    "response_b": "A cap and a report are fair. Write them down.",
+    "response_c": "Ask quickly. The season will not wait.",
+    "response_d": "Nothing more? The crews will remember that.",
+    "reaction_a": "Nods.",
+    "reaction_b": "Leans in.",
+    "reaction_c": "Shrugs.",
+    "reaction_d": "Glares.",
+    "promise_kept_text_a": null,
+    "promise_kept_text_b": null,
+    "promise_kept_text_c": "You asked the coast guard which harbors had the worst losses and told Mr. Kato.",
+    "promise_kept_text_d": null,
+    "seasons": null,
+    "bill_ids": [
+      "BI67"
+    ]
+  },
+  {
+    "question_id": "VQ1335",
+    "visitor_ids": [
+      "VI12"
+    ],
+    "question_text": "Our town harbor has no light at the pier head, the mayor says. Will the grant reach us?",
+    "choice_a": "I will fight to put every harbor on the first list.",
+    "choice_b": "I will back the grants if lights and rescue boats come first.",
+    "choice_c": "I will ask the coast guard how the list is drawn.",
+    "choice_d": "Large harbors come first. Small ones can wait.",
+    "correct_choice": null,
+    "response_right": null,
+    "response_wrong": null,
+    "reaction_right": null,
+    "reaction_wrong": null,
+    "effects_a": [
+      {
+        "target": "BO30",
+        "delta": 3
+      },
+      {
+        "target": "BO07",
+        "delta": -1
+      }
+    ],
+    "effects_b": [
+      {
+        "target": "BO07",
+        "delta": 3
+      },
+      {
+        "target": "BO30",
+        "delta": -1
+      }
+    ],
+    "effects_c": [
+      {
+        "target": "BO04",
+        "delta": 2
+      },
+      {
+        "target": "BO07",
+        "delta": -1
+      }
+    ],
+    "effects_d": [
+      {
+        "target": "BO30",
+        "delta": -3
+      },
+      {
+        "target": "BO27",
+        "delta": -1
+      }
+    ],
+    "commitment_a": null,
+    "commitment_b": null,
+    "commitment_c": [
+      {
+        "kind": "promise_hours",
+        "amount": 1,
+        "within": 48,
+        "for": "BO30"
+      }
+    ],
+    "commitment_d": null,
+    "response_a": "Thank you. Small harbors rarely hear that.",
+    "response_b": "Lights first is sensible. Hold to it.",
+    "response_c": "Ask the coast guard. Then tell the harbor.",
+    "response_d": "Wait? Our crews fish in the dark.",
+    "reaction_a": "Nods.",
+    "reaction_b": "Folds arms.",
+    "reaction_c": "Leans in.",
+    "reaction_d": "Frowns.",
+    "promise_kept_text_a": null,
+    "promise_kept_text_b": null,
+    "promise_kept_text_c": "You asked the coast guard how the harbor list is drawn up.",
+    "promise_kept_text_d": null,
+    "seasons": null,
+    "bill_ids": [
+      "BI67"
+    ]
+  },
+  {
+    "question_id": "VQ1336",
+    "visitor_ids": [
+      "VI153"
+    ],
+    "question_text": "My fields need forty pickers and I found nine. Will the visa fix that?",
+    "choice_a": "Yes. Open the visa and keep the wage floor.",
+    "choice_b": "Yes, with a local posting rule and housing checks.",
+    "choice_c": "I will ask the prefecture how many locals applied.",
+    "choice_d": "The wage should follow the market, floor or not.",
+    "correct_choice": null,
+    "response_right": null,
+    "response_wrong": null,
+    "reaction_right": null,
+    "reaction_wrong": null,
+    "effects_a": [
+      {
+        "target": "BO10",
+        "delta": 3
+      },
+      {
+        "target": "BO09",
+        "delta": -1
+      }
+    ],
+    "effects_b": [
+      {
+        "target": "BO09",
+        "delta": 3
+      },
+      {
+        "target": "BO10",
+        "delta": -1
+      }
+    ],
+    "effects_c": [
+      {
+        "target": "BO30",
+        "delta": 2
+      },
+      {
+        "target": "BO09",
+        "delta": -1
+      }
+    ],
+    "effects_d": [
+      {
+        "target": "BO10",
+        "delta": -3
+      },
+      {
+        "target": "BO15",
+        "delta": -1
+      }
+    ],
+    "commitment_a": null,
+    "commitment_b": null,
+    "commitment_c": [
+      {
+        "kind": "promise_hours",
+        "amount": 1,
+        "within": 48,
+        "for": "BO30"
+      }
+    ],
+    "commitment_d": null,
+    "response_a": "Good. Fruit will not wait.",
+    "response_b": "A posting rule and housing checks are fair. Write them down.",
+    "response_c": "Ask quickly. The harvest will not wait.",
+    "response_d": "The market? Pickers will not travel for less.",
+    "reaction_a": "Nods.",
+    "reaction_b": "Leans in.",
+    "reaction_c": "Shrugs.",
+    "reaction_d": "Glares.",
+    "promise_kept_text_a": null,
+    "promise_kept_text_b": null,
+    "promise_kept_text_c": "You asked the prefecture how many local pickers applied and told Mr. Ito.",
+    "promise_kept_text_d": null,
+    "seasons": null,
+    "bill_ids": [
+      "BI68"
+    ]
+  },
+  {
+    "question_id": "VQ1337",
+    "visitor_ids": [
+      "VI163"
+    ],
+    "question_text": "I came to Towada to farm and pick each autumn. Will the visa cut my wage?",
+    "choice_a": "I will fight for a wage floor that protects you.",
+    "choice_b": "I will back the visa if housing and wages are inspected.",
+    "choice_c": "I will ask the prefecture what pickers earn now.",
+    "choice_d": "The visa will lift the whole harvest, wages included.",
+    "correct_choice": null,
+    "response_right": null,
+    "response_wrong": null,
+    "reaction_right": null,
+    "reaction_wrong": null,
+    "effects_a": [
+      {
+        "target": "BO25",
+        "delta": 3
+      },
+      {
+        "target": "BO10",
+        "delta": -1
+      }
+    ],
+    "effects_b": [
+      {
+        "target": "BO10",
+        "delta": 3
+      },
+      {
+        "target": "BO25",
+        "delta": -1
+      }
+    ],
+    "effects_c": [
+      {
+        "target": "BO30",
+        "delta": 2
+      },
+      {
+        "target": "BO10",
+        "delta": -1
+      }
+    ],
+    "effects_d": [
+      {
+        "target": "BO25",
+        "delta": -3
+      },
+      {
+        "target": "BO15",
+        "delta": -1
+      }
+    ],
+    "commitment_a": null,
+    "commitment_b": null,
+    "commitment_c": [
+      {
+        "kind": "promise_hours",
+        "amount": 1,
+        "within": 48,
+        "for": "BO25"
+      }
+    ],
+    "commitment_d": null,
+    "response_a": "Thank you. Pickers rarely hear that.",
+    "response_b": "Inspections are a good start. Hold to them.",
+    "response_c": "Ask the prefecture. Then tell the pickers.",
+    "response_d": "Lift it? You have not carried the ladder.",
+    "reaction_a": "Nods.",
+    "reaction_b": "Folds arms.",
+    "reaction_c": "Leans in.",
+    "reaction_d": "Frowns.",
+    "promise_kept_text_a": null,
+    "promise_kept_text_b": null,
+    "promise_kept_text_c": "You asked the prefecture what pickers earn in the Towada harvest.",
+    "promise_kept_text_d": null,
+    "seasons": null,
+    "bill_ids": [
+      "BI68"
+    ]
   }
 ]

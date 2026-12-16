@@ -40878,5 +40878,1645 @@
     "bill_id": "BI60",
     "stance": null,
     "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD4002",
+    "character_id": "OP111",
+    "stage_id": "ST396",
+    "character_line_en": "Reporters hold the cancellation log for last winter. Which sailing will you answer for first?",
+    "player_reply_en": null,
+    "bill_id": "BI61",
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD4003",
+    "character_id": "OP115",
+    "stage_id": "ST396",
+    "character_line_en": "An island nurse told the evening paper the boat never came. Will you respond?",
+    "player_reply_en": null,
+    "bill_id": "BI61",
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD4004",
+    "character_id": "SF01",
+    "stage_id": "ST396",
+    "character_line_en": "Open with the clinic and the missed crossings. Then say the schedule is written down.",
+    "player_reply_en": "Clinic first.",
+    "bill_id": "BI61",
+    "stance": "Support",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD4005",
+    "character_id": "SF08",
+    "stage_id": "ST396",
+    "character_line_en": "Reporters will ask about the end date. Say the bill has none, and ask for one.",
+    "player_reply_en": "End date first.",
+    "bill_id": "BI61",
+    "stance": "Oppose",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD4006",
+    "character_id": "OP101",
+    "stage_id": "ST397",
+    "character_line_en": "The operator briefed the committee on winter losses. Nobody has said who covers a storm week.",
+    "player_reply_en": "Then I will ask.",
+    "bill_id": "BI61",
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD4007",
+    "character_id": "SF01",
+    "stage_id": "ST397",
+    "character_line_en": "Ask the committee for the cancelled sailings, island by island. The count makes the case.",
+    "player_reply_en": "Island by island.",
+    "bill_id": "BI61",
+    "stance": "Support",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD4008",
+    "character_id": "SF08",
+    "stage_id": "ST397",
+    "character_line_en": "Ask who decides when a route no longer needs help. Nobody has answered yet.",
+    "player_reply_en": "Who decides?",
+    "bill_id": "BI61",
+    "stance": "Oppose",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD4009",
+    "character_id": "OP62",
+    "stage_id": "ST395",
+    "character_line_en": "The studio is bright, and viewers want one plain answer about the ferry.",
+    "player_reply_en": null,
+    "bill_id": "BI61",
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD4010",
+    "character_id": "SF01",
+    "stage_id": "ST395",
+    "character_line_en": "Speak to the island family, not to your critic. Viewers remember the pier.",
+    "player_reply_en": "Speak to the family.",
+    "bill_id": "BI61",
+    "stance": "Support",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD4011",
+    "character_id": "SF08",
+    "stage_id": "ST395",
+    "character_line_en": "Honor the islanders, then ask for the ceiling. Viewers forgive the second only after the first.",
+    "player_reply_en": "Honor first, ceiling second.",
+    "bill_id": "BI61",
+    "stance": "Oppose",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD4012",
+    "character_id": "OP132",
+    "stage_id": "ST398",
+    "character_line_en": "The order paper lists the lifeline act. Leadership wants to know where you stand.",
+    "player_reply_en": "With the islands. I will explain.",
+    "bill_id": "BI61",
+    "stance": "Support",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD4013",
+    "character_id": "OP133",
+    "stage_id": "ST398",
+    "character_line_en": "The sponsors count short on the Aye side. Leadership asks that nobody surprise them.",
+    "player_reply_en": "My district comes first.",
+    "bill_id": "BI61",
+    "stance": "Oppose",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD4014",
+    "character_id": "OP111",
+    "stage_id": "ST401",
+    "character_line_en": "Reporters have photographs of the wetland in May and the ditches in August. Which will you answer first?",
+    "player_reply_en": null,
+    "bill_id": "BI62",
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD4015",
+    "character_id": "OP115",
+    "stage_id": "ST401",
+    "character_line_en": "A kelp fisher told the evening paper the water was brown last year. Will you respond?",
+    "player_reply_en": null,
+    "bill_id": "BI62",
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD4016",
+    "character_id": "SF01",
+    "stage_id": "ST401",
+    "character_line_en": "Open with the farm families and the pasture they cannot add. Then name the buffer strips.",
+    "player_reply_en": "Families first.",
+    "bill_id": "BI62",
+    "stance": "Support",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD4017",
+    "character_id": "SF08",
+    "stage_id": "ST401",
+    "character_line_en": "Reporters will ask about the strait. Say the bill has no runoff test, and ask for one.",
+    "player_reply_en": "Runoff first.",
+    "bill_id": "BI62",
+    "stance": "Oppose",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD4018",
+    "character_id": "OP33",
+    "stage_id": "ST402",
+    "character_line_en": "The ministry briefed the committee on drainage standards. Nobody has said how silt is measured downstream.",
+    "player_reply_en": "Then I will ask.",
+    "bill_id": "BI62",
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD4019",
+    "character_id": "SF01",
+    "stage_id": "ST402",
+    "character_line_en": "Ask the committee which parcels qualify, one by one. Farmers can read a map, and so can the committee.",
+    "player_reply_en": "Parcel by parcel.",
+    "bill_id": "BI62",
+    "stance": "Support",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD4020",
+    "character_id": "SF08",
+    "stage_id": "ST402",
+    "character_line_en": "Ask who pays when the standard is met and the strait still runs brown. Nobody has answered yet.",
+    "player_reply_en": "Who pays?",
+    "bill_id": "BI62",
+    "stance": "Oppose",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD4021",
+    "character_id": "OP75",
+    "stage_id": "ST400",
+    "character_line_en": "The studio is bright, and viewers want one plain answer about the wetland.",
+    "player_reply_en": null,
+    "bill_id": "BI62",
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD4022",
+    "character_id": "SF01",
+    "stage_id": "ST400",
+    "character_line_en": "Speak to the dairy family, not to your critic. Viewers remember a farmer's hands.",
+    "player_reply_en": "Speak to the farmer.",
+    "bill_id": "BI62",
+    "stance": "Support",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD4023",
+    "character_id": "SF08",
+    "stage_id": "ST400",
+    "character_line_en": "Honor the farmers, then ask for the runoff test. Viewers forgive the second only after the first.",
+    "player_reply_en": "Honor first, test second.",
+    "bill_id": "BI62",
+    "stance": "Oppose",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD4024",
+    "character_id": "OP132",
+    "stage_id": "ST403",
+    "character_line_en": "The order paper lists the wetland bill. Leadership wants to know where you stand.",
+    "player_reply_en": "With the farmers. I will explain.",
+    "bill_id": "BI62",
+    "stance": "Support",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD4025",
+    "character_id": "OP133",
+    "stage_id": "ST403",
+    "character_line_en": "The sponsors count short on the Aye side. Leadership asks that nobody surprise them.",
+    "player_reply_en": "My district comes first.",
+    "bill_id": "BI62",
+    "stance": "Oppose",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD4026",
+    "character_id": "OP111",
+    "stage_id": "ST406",
+    "character_line_en": "Reporters hold the detention log from last season and a letter from the shippers. Which will you answer first?",
+    "player_reply_en": null,
+    "bill_id": "BI63",
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD4027",
+    "character_id": "OP115",
+    "stage_id": "ST406",
+    "character_line_en": "A dockhand told the evening paper nobody checks the crew lists. Will you respond?",
+    "player_reply_en": null,
+    "bill_id": "BI63",
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD4028",
+    "character_id": "SF01",
+    "stage_id": "ST406",
+    "character_line_en": "Open with the crew lists and the illegal catches. Then say the port fund pays for delays.",
+    "player_reply_en": "Crews first.",
+    "bill_id": "BI63",
+    "stance": "Support",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD4029",
+    "character_id": "SF08",
+    "stage_id": "ST406",
+    "character_line_en": "Reporters will ask about lost contracts. Say the bill has no ceiling on detention, and ask for one.",
+    "player_reply_en": "Ceiling first.",
+    "bill_id": "BI63",
+    "stance": "Oppose",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD4030",
+    "character_id": "OP55",
+    "stage_id": "ST407",
+    "character_line_en": "The Coast Guard briefed the committee on boardings. Nobody has said how many officers the bill requires.",
+    "player_reply_en": "Then I will ask.",
+    "bill_id": "BI63",
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD4031",
+    "character_id": "SF01",
+    "stage_id": "ST407",
+    "character_line_en": "Ask the committee for the boarding log, ship by ship. The count makes the case.",
+    "player_reply_en": "Ship by ship.",
+    "bill_id": "BI63",
+    "stance": "Support",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD4032",
+    "character_id": "SF08",
+    "stage_id": "ST407",
+    "character_line_en": "Ask who decides which vessel is held. Nobody has answered yet.",
+    "player_reply_en": "Who decides?",
+    "bill_id": "BI63",
+    "stance": "Oppose",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD4033",
+    "character_id": "OP57",
+    "stage_id": "ST405",
+    "character_line_en": "The studio is bright, and viewers want one plain answer about the port.",
+    "player_reply_en": null,
+    "bill_id": "BI63",
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD4034",
+    "character_id": "SF01",
+    "stage_id": "ST405",
+    "character_line_en": "Speak to the dockhand, not to your critic. Viewers remember a worker's face.",
+    "player_reply_en": "Speak to the dockhand.",
+    "bill_id": "BI63",
+    "stance": "Support",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD4035",
+    "character_id": "SF08",
+    "stage_id": "ST405",
+    "character_line_en": "Honor the workers, then ask for the detention cap. Viewers forgive the second only after the first.",
+    "player_reply_en": "Honor first, cap second.",
+    "bill_id": "BI63",
+    "stance": "Oppose",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD4036",
+    "character_id": "OP132",
+    "stage_id": "ST408",
+    "character_line_en": "The order paper lists the inspection act. Leadership wants to know where you stand.",
+    "player_reply_en": "With the port workers. I will explain.",
+    "bill_id": "BI63",
+    "stance": "Support",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD4037",
+    "character_id": "OP133",
+    "stage_id": "ST408",
+    "character_line_en": "The sponsors count short on the Aye side. Leadership asks that nobody surprise them.",
+    "player_reply_en": "My district comes first.",
+    "bill_id": "BI63",
+    "stance": "Oppose",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD4038",
+    "character_id": "OP111",
+    "stage_id": "ST411",
+    "character_line_en": "Reporters hold the draft lease and a letter from the terminal union. Which will you answer first?",
+    "player_reply_en": null,
+    "bill_id": "BI64",
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD4039",
+    "character_id": "OP115",
+    "stage_id": "ST411",
+    "character_line_en": "A crane operator told the evening paper nobody has said who signs the next contract. Will you respond?",
+    "player_reply_en": null,
+    "bill_id": "BI64",
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD4040",
+    "character_id": "SF01",
+    "stage_id": "ST411",
+    "character_line_en": "Open with the workers and the gate. Then say the lease can be reviewed and cancelled.",
+    "player_reply_en": "Workers first.",
+    "bill_id": "BI64",
+    "stance": "Oppose",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD4041",
+    "character_id": "SF08",
+    "stage_id": "ST411",
+    "character_line_en": "Reporters will ask about the cranes. Say the port cannot afford them alone, and ask for the terms.",
+    "player_reply_en": "Terms first.",
+    "bill_id": "BI64",
+    "stance": "Support",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD4042",
+    "character_id": "OP15",
+    "stage_id": "ST412",
+    "character_line_en": "The ministry briefed the committee on the lease terms. Nobody has said who inspects the operator's books.",
+    "player_reply_en": "Then I will ask.",
+    "bill_id": "BI64",
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD4043",
+    "character_id": "SF01",
+    "stage_id": "ST412",
+    "character_line_en": "Ask the committee who holds the security board seat. Nobody has answered yet.",
+    "player_reply_en": "Who holds the seat?",
+    "bill_id": "BI64",
+    "stance": "Oppose",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD4044",
+    "character_id": "SF08",
+    "stage_id": "ST412",
+    "character_line_en": "Ask the committee for the investment schedule, crane by crane. The count makes the case.",
+    "player_reply_en": "Crane by crane.",
+    "bill_id": "BI64",
+    "stance": "Support",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD4045",
+    "character_id": "OP68",
+    "stage_id": "ST410",
+    "character_line_en": "The studio is bright, and viewers want one plain answer about the port.",
+    "player_reply_en": null,
+    "bill_id": "BI64",
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD4046",
+    "character_id": "SF01",
+    "stage_id": "ST410",
+    "character_line_en": "Speak to the terminal worker, not to your critic. Viewers remember a union jacket.",
+    "player_reply_en": "Speak to the worker.",
+    "bill_id": "BI64",
+    "stance": "Oppose",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD4047",
+    "character_id": "SF08",
+    "stage_id": "ST410",
+    "character_line_en": "Honor the workers, then ask for the investment schedule. Viewers forgive the second only after the first.",
+    "player_reply_en": "Honor first, schedule second.",
+    "bill_id": "BI64",
+    "stance": "Support",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD4048",
+    "character_id": "OP132",
+    "stage_id": "ST413",
+    "character_line_en": "The order paper lists the lease act. Leadership wants to know where you stand.",
+    "player_reply_en": "With the port workers. I will explain.",
+    "bill_id": "BI64",
+    "stance": "Oppose",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD4049",
+    "character_id": "OP133",
+    "stage_id": "ST413",
+    "character_line_en": "The sponsors count a close margin on the Aye side. Leadership asks that nobody surprise them.",
+    "player_reply_en": "My district comes first.",
+    "bill_id": "BI64",
+    "stance": "Oppose",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD4050",
+    "character_id": "OP111",
+    "stage_id": "ST416",
+    "character_line_en": "Reporters hold the owner register and a letter from the cooperatives. Which will you answer first?",
+    "player_reply_en": null,
+    "bill_id": "BI65",
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD4051",
+    "character_id": "OP115",
+    "stage_id": "ST416",
+    "character_line_en": "A young farmer told the evening paper land prices already shut young farmers out. Will you respond?",
+    "player_reply_en": null,
+    "bill_id": "BI65",
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD4052",
+    "character_id": "SF01",
+    "stage_id": "ST416",
+    "character_line_en": "Open with the idle fields and the ten-year duty. Then name the local hiring clause.",
+    "player_reply_en": "Idle fields first.",
+    "bill_id": "BI65",
+    "stance": "Support",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD4053",
+    "character_id": "SF08",
+    "stage_id": "ST416",
+    "character_line_en": "Reporters will ask about the village. Say the bill gives the cooperative no first refusal, and ask for one.",
+    "player_reply_en": "First refusal first.",
+    "bill_id": "BI65",
+    "stance": "Oppose",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD4054",
+    "character_id": "OP70",
+    "stage_id": "ST417",
+    "character_line_en": "The prefecture briefed the committee on land registers. Nobody has said how absentee owners are tracked.",
+    "player_reply_en": "Then I will ask.",
+    "bill_id": "BI65",
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD4055",
+    "character_id": "SF01",
+    "stage_id": "ST417",
+    "character_line_en": "Ask the committee how much farmland sits idle, parcel by parcel. The count makes the case.",
+    "player_reply_en": "Parcel by parcel.",
+    "bill_id": "BI65",
+    "stance": "Support",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD4056",
+    "character_id": "SF08",
+    "stage_id": "ST417",
+    "character_line_en": "Ask who stops a company selling after ten years. Nobody has answered yet.",
+    "player_reply_en": "Who stops it?",
+    "bill_id": "BI65",
+    "stance": "Oppose",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD4057",
+    "character_id": "OP79",
+    "stage_id": "ST415",
+    "character_line_en": "The studio is bright, and viewers want one plain answer about the fields.",
+    "player_reply_en": null,
+    "bill_id": "BI65",
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD4058",
+    "character_id": "SF01",
+    "stage_id": "ST415",
+    "character_line_en": "Speak to the grower, not to your critic. Viewers remember a greenhouse.",
+    "player_reply_en": "Speak to the grower.",
+    "bill_id": "BI65",
+    "stance": "Support",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD4059",
+    "character_id": "SF08",
+    "stage_id": "ST415",
+    "character_line_en": "Honor the farmers, then ask for the cooperative's first refusal. Viewers forgive the second only after the first.",
+    "player_reply_en": "Honor first, refusal second.",
+    "bill_id": "BI65",
+    "stance": "Oppose",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD4060",
+    "character_id": "OP132",
+    "stage_id": "ST418",
+    "character_line_en": "The order paper lists the farmland act. Leadership wants to know where you stand.",
+    "player_reply_en": "With the growers. I will explain.",
+    "bill_id": "BI65",
+    "stance": "Support",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD4061",
+    "character_id": "OP133",
+    "stage_id": "ST418",
+    "character_line_en": "The sponsors count short on the Aye side. Leadership asks that nobody surprise them.",
+    "player_reply_en": "My district comes first.",
+    "bill_id": "BI65",
+    "stance": "Oppose",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD4062",
+    "character_id": "OP111",
+    "stage_id": "ST421",
+    "character_line_en": "Reporters hold the appraiser's draft and a letter from the private operators. Which will you answer first?",
+    "player_reply_en": null,
+    "bill_id": "BI66",
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD4063",
+    "character_id": "OP115",
+    "stage_id": "ST421",
+    "character_line_en": "A salmon netter told the evening paper nobody has said who owns the landing berth. Will you respond?",
+    "player_reply_en": null,
+    "bill_id": "BI66",
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD4064",
+    "character_id": "SF01",
+    "stage_id": "ST421",
+    "character_line_en": "Open with the buyout schedule and the fee list. Then say the appraiser is independent.",
+    "player_reply_en": "Schedule first.",
+    "bill_id": "BI66",
+    "stance": "Support",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD4065",
+    "character_id": "SF08",
+    "stage_id": "ST421",
+    "character_line_en": "Reporters will ask about the buyout price. Say the bill names no figure, and ask for one.",
+    "player_reply_en": "Price first.",
+    "bill_id": "BI66",
+    "stance": "Oppose",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD4066",
+    "character_id": "OP13",
+    "stage_id": "ST422",
+    "character_line_en": "The ministry briefed the committee on the buyout schedule. Nobody has said what happens if the price is disputed.",
+    "player_reply_en": "Then I will ask.",
+    "bill_id": "BI66",
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD4067",
+    "character_id": "SF01",
+    "stage_id": "ST422",
+    "character_line_en": "Ask the committee for the fee schedule, berth by berth. The count makes the case.",
+    "player_reply_en": "Berth by berth.",
+    "bill_id": "BI66",
+    "stance": "Support",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD4068",
+    "character_id": "SF08",
+    "stage_id": "ST422",
+    "character_line_en": "Ask who covers the debt if the corporation loses money. Nobody has answered yet.",
+    "player_reply_en": "Who covers it?",
+    "bill_id": "BI66",
+    "stance": "Oppose",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD4069",
+    "character_id": "OP62",
+    "stage_id": "ST420",
+    "character_line_en": "The studio is bright, and viewers want one plain answer about the port.",
+    "player_reply_en": null,
+    "bill_id": "BI66",
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD4070",
+    "character_id": "SF01",
+    "stage_id": "ST420",
+    "character_line_en": "Speak to the port worker, not to your critic. Viewers remember a hard hat.",
+    "player_reply_en": "Speak to the worker.",
+    "bill_id": "BI66",
+    "stance": "Support",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD4071",
+    "character_id": "SF08",
+    "stage_id": "ST420",
+    "character_line_en": "Honor the workers, then ask for the buyout price. Viewers forgive the second only after the first.",
+    "player_reply_en": "Honor first, price second.",
+    "bill_id": "BI66",
+    "stance": "Oppose",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD4072",
+    "character_id": "OP132",
+    "stage_id": "ST423",
+    "character_line_en": "The order paper lists the corporation act. Leadership wants to know where you stand.",
+    "player_reply_en": "With the port workers. I will explain.",
+    "bill_id": "BI66",
+    "stance": "Support",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD4073",
+    "character_id": "OP133",
+    "stage_id": "ST423",
+    "character_line_en": "The sponsors count a comfortable margin on the Aye side. Leadership asks that nobody surprise them.",
+    "player_reply_en": "My district comes first.",
+    "bill_id": "BI66",
+    "stance": "Oppose",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD4074",
+    "character_id": "OP111",
+    "stage_id": "ST426",
+    "character_line_en": "Reporters hold the coast guard's loss record and a letter from the shoreline groups. Which will you answer first?",
+    "player_reply_en": null,
+    "bill_id": "BI67",
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD4075",
+    "character_id": "OP115",
+    "stage_id": "ST426",
+    "character_line_en": "A skipper told the evening paper the lights at the harbor have been out for a year. Will you respond?",
+    "player_reply_en": null,
+    "bill_id": "BI67",
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD4076",
+    "character_id": "SF01",
+    "stage_id": "ST426",
+    "character_line_en": "Open with the lost boats and the rescue launch. Then name the yearly report.",
+    "player_reply_en": "Lost boats first.",
+    "bill_id": "BI67",
+    "stance": "Support",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD4077",
+    "character_id": "SF08",
+    "stage_id": "ST426",
+    "character_line_en": "Reporters will ask about the overrun. Say the bill has no cap, and ask for one.",
+    "player_reply_en": "Cap first.",
+    "bill_id": "BI67",
+    "stance": "Oppose",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD4078",
+    "character_id": "OP33",
+    "stage_id": "ST427",
+    "character_line_en": "The coast guard briefed the committee on lost boats. Nobody has said which harbor gets funded first.",
+    "player_reply_en": "Then I will ask.",
+    "bill_id": "BI67",
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD4079",
+    "character_id": "SF01",
+    "stage_id": "ST427",
+    "character_line_en": "Ask the committee for the loss record, harbor by harbor. The count makes the case.",
+    "player_reply_en": "Harbor by harbor.",
+    "bill_id": "BI67",
+    "stance": "Support",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD4080",
+    "character_id": "SF08",
+    "stage_id": "ST427",
+    "character_line_en": "Ask who stops a breakwater running over budget. Nobody has answered yet.",
+    "player_reply_en": "Who stops it?",
+    "bill_id": "BI67",
+    "stance": "Oppose",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD4081",
+    "character_id": "OP64",
+    "stage_id": "ST425",
+    "character_line_en": "The studio is bright, and viewers want one plain answer about the bay.",
+    "player_reply_en": null,
+    "bill_id": "BI67",
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD4082",
+    "character_id": "SF01",
+    "stage_id": "ST425",
+    "character_line_en": "Speak to the skipper, not to your critic. Viewers remember a lost boat.",
+    "player_reply_en": "Speak to the skipper.",
+    "bill_id": "BI67",
+    "stance": "Support",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD4083",
+    "character_id": "SF08",
+    "stage_id": "ST425",
+    "character_line_en": "Honor the crews, then ask for a spending cap. Viewers forgive the second only after the first.",
+    "player_reply_en": "Honor first, cap second.",
+    "bill_id": "BI67",
+    "stance": "Oppose",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD4084",
+    "character_id": "OP132",
+    "stage_id": "ST428",
+    "character_line_en": "The order paper lists the harbor grants. Leadership wants to know where you stand.",
+    "player_reply_en": "With the crews. I will explain.",
+    "bill_id": "BI67",
+    "stance": "Support",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD4085",
+    "character_id": "OP133",
+    "stage_id": "ST428",
+    "character_line_en": "The sponsors count short on the Aye side. Leadership asks that nobody surprise them.",
+    "player_reply_en": "My district comes first.",
+    "bill_id": "BI67",
+    "stance": "Oppose",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD4086",
+    "character_id": "OP111",
+    "stage_id": "ST431",
+    "character_line_en": "Reporters hold the vacancy survey and a letter from the workers' groups. Which will you answer first?",
+    "player_reply_en": null,
+    "bill_id": "BI68",
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD4087",
+    "character_id": "OP115",
+    "stage_id": "ST431",
+    "character_line_en": "A local picker told the evening paper the wage will drop the day the visas arrive. Will you respond?",
+    "player_reply_en": null,
+    "bill_id": "BI68",
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD4088",
+    "character_id": "SF01",
+    "stage_id": "ST431",
+    "character_line_en": "Open with the unpicked orchards and the wage floor. Then name the local posting rule.",
+    "player_reply_en": "Orchards first.",
+    "bill_id": "BI68",
+    "stance": "Support",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD4089",
+    "character_id": "SF08",
+    "stage_id": "ST431",
+    "character_line_en": "Reporters will ask about the broker licenses. Say the bill has no audit, and ask for one.",
+    "player_reply_en": "Audit first.",
+    "bill_id": "BI68",
+    "stance": "Oppose",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD4090",
+    "character_id": "OP70",
+    "stage_id": "ST432",
+    "character_line_en": "The prefecture briefed the committee on vacancies. Nobody has said who inspects the housing.",
+    "player_reply_en": "Then I will ask.",
+    "bill_id": "BI68",
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD4091",
+    "character_id": "SF01",
+    "stage_id": "ST432",
+    "character_line_en": "Ask the committee for the vacancy count, orchard by orchard. The count makes the case.",
+    "player_reply_en": "Orchard by orchard.",
+    "bill_id": "BI68",
+    "stance": "Support",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD4092",
+    "character_id": "SF08",
+    "stage_id": "ST432",
+    "character_line_en": "Ask what stops a broker from cutting wages. Nobody has answered yet.",
+    "player_reply_en": "What stops it?",
+    "bill_id": "BI68",
+    "stance": "Oppose",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD4093",
+    "character_id": "OP79",
+    "stage_id": "ST430",
+    "character_line_en": "The studio is bright, and viewers want one plain answer about the harvest.",
+    "player_reply_en": null,
+    "bill_id": "BI68",
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD4094",
+    "character_id": "SF01",
+    "stage_id": "ST430",
+    "character_line_en": "Speak to the grower, not to your critic. Viewers remember an unpicked orchard.",
+    "player_reply_en": "Speak to the grower.",
+    "bill_id": "BI68",
+    "stance": "Support",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD4095",
+    "character_id": "SF08",
+    "stage_id": "ST430",
+    "character_line_en": "Honor the growers, then ask for a wage floor. Viewers forgive the second only after the first.",
+    "player_reply_en": "Honor first, wage second.",
+    "bill_id": "BI68",
+    "stance": "Oppose",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD4096",
+    "character_id": "OP132",
+    "stage_id": "ST433",
+    "character_line_en": "The order paper lists the harvest visa act. Leadership wants to know where you stand.",
+    "player_reply_en": "With the growers. I will explain.",
+    "bill_id": "BI68",
+    "stance": "Support",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD4097",
+    "character_id": "OP133",
+    "stage_id": "ST433",
+    "character_line_en": "The sponsors count a comfortable margin on the Aye side. Leadership asks that nobody surprise them.",
+    "player_reply_en": "My district comes first.",
+    "bill_id": "BI68",
+    "stance": "Oppose",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD4098",
+    "character_id": "SF01",
+    "stage_id": "ST398",
+    "character_line_en": "They will call it a subsidy with no end. Answer with one ferry that sails on a Tuesday.",
+    "player_reply_en": "The ferry that sails.",
+    "bill_id": "BI61",
+    "stance": "Support",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD4099",
+    "character_id": "SF01",
+    "stage_id": "ST398",
+    "character_line_en": "Their first question will be which route pays for itself. Ask what a closed route costs.",
+    "player_reply_en": "What does a closed route cost?",
+    "bill_id": "BI61",
+    "stance": "Oppose",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD4100",
+    "character_id": "SF08",
+    "stage_id": "ST398",
+    "character_line_en": "Fishing families from Rishiri sit in the gallery. Give them one sentence about the clinic and the school.",
+    "player_reply_en": "Clinic, school, ferry.",
+    "bill_id": "BI61",
+    "stance": "Support",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD4101",
+    "character_id": "SF08",
+    "stage_id": "ST398",
+    "character_line_en": "Members from the city are counting every route this will invite. Say why an island is not a precedent.",
+    "player_reply_en": "Islands are not a pattern.",
+    "bill_id": "BI61",
+    "stance": "Oppose",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD4102",
+    "character_id": "PLAYER",
+    "stage_id": "ST398",
+    "character_line_en": "The lifeline bill is next. An island should not be one storm away from its doctor.",
+    "player_reply_en": null,
+    "bill_id": "BI61",
+    "stance": "Support",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD4103",
+    "character_id": "PLAYER",
+    "stage_id": "ST398",
+    "character_line_en": "The lifeline bill is next. A subsidy with no end date is a promise nobody has priced.",
+    "player_reply_en": null,
+    "bill_id": "BI61",
+    "stance": "Oppose",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD4104",
+    "character_id": "SF01",
+    "stage_id": "ST403",
+    "character_line_en": "They will call it a war on cranes. Answer with one dairy family and one drained field.",
+    "player_reply_en": "One family, one field.",
+    "bill_id": "BI62",
+    "stance": "Support",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD4105",
+    "character_id": "SF01",
+    "stage_id": "ST403",
+    "character_line_en": "They will say the marsh cannot be put back. Ask who has measured what it holds.",
+    "player_reply_en": "Who measured it?",
+    "bill_id": "BI62",
+    "stance": "Oppose",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD4106",
+    "character_id": "SF08",
+    "stage_id": "ST403",
+    "character_line_en": "Dairy farmers from the Sarobetsu fill the gallery. Give them one sentence about land they can use.",
+    "player_reply_en": "Land they can use.",
+    "bill_id": "BI62",
+    "stance": "Support",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD4107",
+    "character_id": "SF08",
+    "stage_id": "ST403",
+    "character_line_en": "Birdwatchers and fishers sit in the gallery. Give them one sentence about what the wetland already does.",
+    "player_reply_en": "What the marsh does.",
+    "bill_id": "BI62",
+    "stance": "Oppose",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD4108",
+    "character_id": "PLAYER",
+    "stage_id": "ST403",
+    "character_line_en": "The wetland bill is next. A farm that cannot grow should be allowed to try.",
+    "player_reply_en": null,
+    "bill_id": "BI62",
+    "stance": "Support",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD4109",
+    "character_id": "PLAYER",
+    "stage_id": "ST403",
+    "character_line_en": "The wetland bill is next. Once a marsh is drained, nobody can vote it back.",
+    "player_reply_en": null,
+    "bill_id": "BI62",
+    "stance": "Oppose",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD4110",
+    "character_id": "SF01",
+    "stage_id": "ST408",
+    "character_line_en": "They will say it slows every ship. Answer with one boat that should have been stopped.",
+    "player_reply_en": "The boat we missed.",
+    "bill_id": "BI63",
+    "stance": "Support",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD4111",
+    "character_id": "SF01",
+    "stage_id": "ST408",
+    "character_line_en": "They will ask what inspection means for a fishing boat. Ask what it means for a foreign hull.",
+    "player_reply_en": "Fishing boat or hull?",
+    "bill_id": "BI63",
+    "stance": "Oppose",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD4112",
+    "character_id": "SF08",
+    "stage_id": "ST408",
+    "character_line_en": "Harbor workers from Tomakomai fill the gallery. Give them one sentence about knowing who ties up at their dock.",
+    "player_reply_en": "Know the dock.",
+    "bill_id": "BI63",
+    "stance": "Support",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD4113",
+    "character_id": "SF08",
+    "stage_id": "ST408",
+    "character_line_en": "Shippers fear a delay at every berth. Give them one sentence about clear rules and fast lanes.",
+    "player_reply_en": "Clear rules, fast lanes.",
+    "bill_id": "BI63",
+    "stance": "Oppose",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD4114",
+    "character_id": "PLAYER",
+    "stage_id": "ST408",
+    "character_line_en": "The port inspection bill is next. A harbor that cannot look at a ship cannot protect itself.",
+    "player_reply_en": null,
+    "bill_id": "BI63",
+    "stance": "Support",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD4115",
+    "character_id": "PLAYER",
+    "stage_id": "ST408",
+    "character_line_en": "The port inspection bill is next. Searching every ship is a slow way to welcome trade.",
+    "player_reply_en": null,
+    "bill_id": "BI63",
+    "stance": "Oppose",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD4116",
+    "character_id": "SF01",
+    "stage_id": "ST413",
+    "character_line_en": "They will say we are selling the harbor. Answer with one terminal that sits empty.",
+    "player_reply_en": "The empty terminal.",
+    "bill_id": "BI64",
+    "stance": "Support",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD4117",
+    "character_id": "SF01",
+    "stage_id": "ST413",
+    "character_line_en": "They will ask who answers when the operator leaves. Ask who answers now.",
+    "player_reply_en": "Who answers now?",
+    "bill_id": "BI64",
+    "stance": "Oppose",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD4118",
+    "character_id": "SF08",
+    "stage_id": "ST413",
+    "character_line_en": "Dock workers sit in the gallery. Give them one sentence about wages and the jobs that come with a full berth.",
+    "player_reply_en": "Full berths, steady wages.",
+    "bill_id": "BI64",
+    "stance": "Support",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD4119",
+    "character_id": "SF08",
+    "stage_id": "ST413",
+    "character_line_en": "Local towns watch for a clause about who holds the gate. Give them one sentence about control.",
+    "player_reply_en": "Who holds the gate.",
+    "bill_id": "BI64",
+    "stance": "Oppose",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD4120",
+    "character_id": "PLAYER",
+    "stage_id": "ST413",
+    "character_line_en": "The port lease bill is next. A terminal that sits idle pays no one.",
+    "player_reply_en": null,
+    "bill_id": "BI64",
+    "stance": "Support",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD4121",
+    "character_id": "PLAYER",
+    "stage_id": "ST413",
+    "character_line_en": "The port lease bill is next. A harbor leased is a harbor that answers to someone else.",
+    "player_reply_en": null,
+    "bill_id": "BI64",
+    "stance": "Oppose",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD4122",
+    "character_id": "SF01",
+    "stage_id": "ST418",
+    "character_line_en": "They will say outside money buys the fields. Answer with one farm that has no heir.",
+    "player_reply_en": "The farm with no heir.",
+    "bill_id": "BI65",
+    "stance": "Support",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD4123",
+    "character_id": "SF01",
+    "stage_id": "ST418",
+    "character_line_en": "They will ask whether a company will stay when prices fall. Ask who stays now.",
+    "player_reply_en": "Who stays now?",
+    "bill_id": "BI65",
+    "stance": "Oppose",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD4124",
+    "character_id": "SF08",
+    "stage_id": "ST418",
+    "character_line_en": "Young farmers sit in the gallery. Give them one sentence about capital and a chance to start.",
+    "player_reply_en": "Capital to start.",
+    "bill_id": "BI65",
+    "stance": "Support",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD4125",
+    "character_id": "SF08",
+    "stage_id": "ST418",
+    "character_line_en": "Older owners fear they will be pushed to sell. Give them one sentence about their right to say no.",
+    "player_reply_en": "The right to say no.",
+    "bill_id": "BI65",
+    "stance": "Oppose",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD4126",
+    "character_id": "PLAYER",
+    "stage_id": "ST418",
+    "character_line_en": "The farmland bill is next. A field with no one to farm it is not worth keeping in the family.",
+    "player_reply_en": null,
+    "bill_id": "BI65",
+    "stance": "Support",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD4127",
+    "character_id": "PLAYER",
+    "stage_id": "ST418",
+    "character_line_en": "The farmland bill is next. Land is not a share, and the village should not be sold like one.",
+    "player_reply_en": null,
+    "bill_id": "BI65",
+    "stance": "Oppose",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD4128",
+    "character_id": "SF01",
+    "stage_id": "ST423",
+    "character_line_en": "They will say another corporation means another payroll. Answer with one dock that has three managers.",
+    "player_reply_en": "Three managers, one dock.",
+    "bill_id": "BI66",
+    "stance": "Support",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD4129",
+    "character_id": "SF01",
+    "stage_id": "ST423",
+    "character_line_en": "They will ask who covers its debts. Ask who covers them today.",
+    "player_reply_en": "Who covers them today?",
+    "bill_id": "BI66",
+    "stance": "Oppose",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD4130",
+    "character_id": "SF08",
+    "stage_id": "ST423",
+    "character_line_en": "Harbor pilots and clerks sit in the gallery. Give them one sentence about one office answering for the bay.",
+    "player_reply_en": "One office, one answer.",
+    "bill_id": "BI66",
+    "stance": "Support",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD4131",
+    "character_id": "SF08",
+    "stage_id": "ST423",
+    "character_line_en": "Fishers fear a corporation will care more for cargo than catch. Give them one sentence about a seat at the table.",
+    "player_reply_en": "A seat for fishers.",
+    "bill_id": "BI66",
+    "stance": "Oppose",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD4132",
+    "character_id": "PLAYER",
+    "stage_id": "ST423",
+    "character_line_en": "The port corporation bill is next. One body answering for the bay is better than five pointing at one another.",
+    "player_reply_en": null,
+    "bill_id": "BI66",
+    "stance": "Support",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD4133",
+    "character_id": "PLAYER",
+    "stage_id": "ST423",
+    "character_line_en": "The port corporation bill is next. A public body with a bay of its own will answer to no voter.",
+    "player_reply_en": null,
+    "bill_id": "BI66",
+    "stance": "Oppose",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD4134",
+    "character_id": "SF01",
+    "stage_id": "ST428",
+    "character_line_en": "They will say only a few harbors benefit. Answer with one rescue boat that arrived in time.",
+    "player_reply_en": "The boat that arrived.",
+    "bill_id": "BI67",
+    "stance": "Support",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD4135",
+    "character_id": "SF01",
+    "stage_id": "ST428",
+    "character_line_en": "They will ask why not every harbor. Ask which ones lose boats each winter.",
+    "player_reply_en": "Which harbors lose boats?",
+    "bill_id": "BI67",
+    "stance": "Oppose",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD4136",
+    "character_id": "SF08",
+    "stage_id": "ST428",
+    "character_line_en": "Fishing crews from Ōma and Mutsu Bay sit in the gallery. Give them one sentence about a breakwater.",
+    "player_reply_en": "A breakwater, a safe return.",
+    "bill_id": "BI67",
+    "stance": "Support",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD4137",
+    "character_id": "SF08",
+    "stage_id": "ST428",
+    "character_line_en": "City members wonder what the grants cost. Give them one sentence about what a loss costs.",
+    "player_reply_en": "Count the loss.",
+    "bill_id": "BI67",
+    "stance": "Oppose",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD4138",
+    "character_id": "PLAYER",
+    "stage_id": "ST428",
+    "character_line_en": "The harbor grants bill is next. A grant for a breakwater costs less than one funeral.",
+    "player_reply_en": null,
+    "bill_id": "BI67",
+    "stance": "Support",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD4139",
+    "character_id": "PLAYER",
+    "stage_id": "ST428",
+    "character_line_en": "The harbor grants bill is next. A grant that reaches a few harbors will be asked for by all of them.",
+    "player_reply_en": null,
+    "bill_id": "BI67",
+    "stance": "Oppose",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD4140",
+    "character_id": "SF01",
+    "stage_id": "ST433",
+    "character_line_en": "They will say it undercuts local wages. Answer with one orchard and one harvest nobody could pick.",
+    "player_reply_en": "The unpicked harvest.",
+    "bill_id": "BI68",
+    "stance": "Support",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD4141",
+    "character_id": "SF01",
+    "stage_id": "ST433",
+    "character_line_en": "They will ask who protects the workers who come. Ask who protects them without a visa.",
+    "player_reply_en": "Who protects them now?",
+    "bill_id": "BI68",
+    "stance": "Oppose",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD4142",
+    "character_id": "SF08",
+    "stage_id": "ST433",
+    "character_line_en": "Orchard owners from Towada sit in the gallery. Give them one sentence about the weeks that decide the year.",
+    "player_reply_en": "The weeks that decide it.",
+    "bill_id": "BI68",
+    "stance": "Support",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD4143",
+    "character_id": "SF08",
+    "stage_id": "ST433",
+    "character_line_en": "Union members sit in the gallery. Give them one sentence about pay and a fair contract.",
+    "player_reply_en": "Fair pay, written down.",
+    "bill_id": "BI68",
+    "stance": "Oppose",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD4144",
+    "character_id": "PLAYER",
+    "stage_id": "ST433",
+    "character_line_en": "The harvest visa bill is next. An apple left on the branch is wages nobody earned.",
+    "player_reply_en": null,
+    "bill_id": "BI68",
+    "stance": "Support",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD4145",
+    "character_id": "PLAYER",
+    "stage_id": "ST433",
+    "character_line_en": "The harvest visa bill is next. A season of cheap labor can become a habit nobody breaks.",
+    "player_reply_en": null,
+    "bill_id": "BI68",
+    "stance": "Oppose",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD4146",
+    "character_id": "OP15",
+    "stage_id": null,
+    "character_line_en": "A project is only as good as its schedule. I read yours.",
+    "player_reply_en": "Then you know I kept it short.",
+    "bill_id": null,
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD4147",
+    "character_id": "OP15",
+    "stage_id": null,
+    "character_line_en": "I ask one thing of a speaker: say what it costs.",
+    "player_reply_en": "I will.",
+    "bill_id": null,
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD4148",
+    "character_id": "OP18",
+    "stage_id": null,
+    "character_line_en": "Treaties are slow because trust is slow. I do not mind.",
+    "player_reply_en": "Nor do I.",
+    "bill_id": null,
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD4149",
+    "character_id": "OP18",
+    "stage_id": null,
+    "character_line_en": "I prefer a long discussion to a quick vote.",
+    "player_reply_en": "I have time.",
+    "bill_id": null,
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD4150",
+    "character_id": "OP20",
+    "stage_id": null,
+    "character_line_en": "Our neighbors read what we say. Choose your words as if they do.",
+    "player_reply_en": "They will hear them plainly.",
+    "bill_id": null,
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD4151",
+    "character_id": "OP20",
+    "stage_id": null,
+    "character_line_en": "I have sat through worse debates than this one.",
+    "player_reply_en": "Let me improve on it.",
+    "bill_id": null,
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD4152",
+    "character_id": "OP24",
+    "stage_id": null,
+    "character_line_en": "The land does not vote, so someone must speak for it.",
+    "player_reply_en": "Then I will listen first.",
+    "bill_id": null,
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD4153",
+    "character_id": "OP24",
+    "stage_id": null,
+    "character_line_en": "I have walked those marshes. Have you?",
+    "player_reply_en": "Not yet. Tell me about them.",
+    "bill_id": null,
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD4154",
+    "character_id": "OP30",
+    "stage_id": null,
+    "character_line_en": "I came to argue about the forests. Do not argue about something else.",
+    "player_reply_en": "Forests it is.",
+    "bill_id": null,
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD4155",
+    "character_id": "OP30",
+    "stage_id": null,
+    "character_line_en": "A good rule outlasts the member who wrote it.",
+    "player_reply_en": "Then let us write it carefully.",
+    "bill_id": null,
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD4156",
+    "character_id": "OP68",
+    "stage_id": null,
+    "character_line_en": "I have no patience for plans without a budget line.",
+    "player_reply_en": "Then we will start with the budget.",
+    "bill_id": null,
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD4157",
+    "character_id": "OP68",
+    "stage_id": null,
+    "character_line_en": "Build it, or say why you cannot. Both are honest.",
+    "player_reply_en": "Both, then.",
+    "bill_id": null,
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD4158",
+    "character_id": "OP75",
+    "stage_id": null,
+    "character_line_en": "I speak slowly so I am understood. I hope you do the same.",
+    "player_reply_en": "I will.",
+    "bill_id": null,
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD4159",
+    "character_id": "OP75",
+    "stage_id": null,
+    "character_line_en": "Everything on the land is connected. I will ask how this fits.",
+    "player_reply_en": "Ask. I will show you.",
+    "bill_id": null,
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD4160",
+    "character_id": "OP77",
+    "stage_id": null,
+    "character_line_en": "My constituents want to see something built. Show me something real.",
+    "player_reply_en": "I brought a plan.",
+    "bill_id": null,
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD4161",
+    "character_id": "OP77",
+    "stage_id": null,
+    "character_line_en": "I like a debate where nobody raises a voice.",
+    "player_reply_en": "Then we will get along.",
+    "bill_id": null,
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD4162",
+    "character_id": "OP79",
+    "stage_id": null,
+    "character_line_en": "Farmers plan in seasons. I hope you can wait for the right one.",
+    "player_reply_en": "I can wait.",
+    "bill_id": null,
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD4163",
+    "character_id": "OP79",
+    "stage_id": null,
+    "character_line_en": "Talk to me about the harvest, not the slogans.",
+    "player_reply_en": "The harvest it is.",
+    "bill_id": null,
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD4164",
+    "character_id": "OP98",
+    "stage_id": null,
+    "character_line_en": "Every field has someone behind it. Remember that when you speak.",
+    "player_reply_en": "I will.",
+    "bill_id": null,
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD4165",
+    "character_id": "OP98",
+    "stage_id": null,
+    "character_line_en": "I will give you a fair hearing. Do not waste it.",
+    "player_reply_en": "I will not.",
+    "bill_id": null,
+    "stance": null,
+    "component_ids": null
   }
 ]

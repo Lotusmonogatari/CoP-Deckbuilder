@@ -11293,5 +11293,819 @@
       "OP12"
     ],
     "visit_topic": "widen who may have a licensed assistance dog"
+  },
+  {
+    "level_id": "LV133",
+    "description": "Rishiri and Rebun Island Lifeline Act",
+    "cooldown": 1248,
+    "tier": 2,
+    "unlock_cost_vacant": 200,
+    "unlock_cost_tier_0": 150,
+    "unlock_cost_tier_1": 100,
+    "unlock_cost_tier_2": 50,
+    "stage_1": "ST394",
+    "stage_2": "ST395",
+    "stage_3": "ST396",
+    "stage_4": "ST397",
+    "stage_5": "ST260",
+    "stage_6": "ST261",
+    "stage_7": "ST260",
+    "stage_8": "ST261",
+    "stage_9": "ST398",
+    "stage_10": "BI61",
+    "bonus_win_range_jiban": null,
+    "bonus_win_range_yen": {
+      "min": 27000,
+      "max": 27000
+    },
+    "bonus_win_range_reputation": null,
+    "bonus_win_range_xp": {
+      "min": 67,
+      "max": 67
+    },
+    "bonus_win_range_party_support": null,
+    "win_delta_bo01": null,
+    "win_delta_bo02": null,
+    "win_delta_bo03": null,
+    "win_delta_bo04": {
+      "min": 0,
+      "max": 1
+    },
+    "win_delta_bo05": null,
+    "win_delta_bo06": null,
+    "win_delta_bo07": {
+      "min": 0,
+      "max": 1
+    },
+    "win_delta_bo08": null,
+    "win_delta_bo09": null,
+    "win_delta_bo10": null,
+    "win_delta_bo11": null,
+    "win_delta_bo12": null,
+    "win_delta_bo13": null,
+    "win_delta_bo14": {
+      "min": 0,
+      "max": 1
+    },
+    "win_delta_bo15": null,
+    "win_delta_bo16": null,
+    "win_delta_bo17": null,
+    "win_delta_bo18": null,
+    "win_delta_bo19": null,
+    "win_delta_bo20": null,
+    "win_delta_bo21": null,
+    "win_delta_bo22": null,
+    "win_delta_bo23": {
+      "min": 0,
+      "max": 1
+    },
+    "win_delta_bo24": null,
+    "win_delta_bo25": null,
+    "win_delta_bo26": null,
+    "win_delta_bo27": {
+      "min": 0,
+      "max": 1
+    },
+    "win_delta_bo28": null,
+    "win_delta_bo29": null,
+    "win_delta_bo30": {
+      "min": 0,
+      "max": 1
+    },
+    "win_delta_bo31": null,
+    "win_delta_bo32": null,
+    "one_time": "No",
+    "weekend_ok": null,
+    "needs_discovery": "No",
+    "host_org": null,
+    "special_trigger": null,
+    "seasons": [
+      "Winter",
+      "Spring"
+    ],
+    "event_only": null,
+    "purpose": "The Rishiri and Rebun Island Lifeline Act is heading for a floor vote in the National Assembly. Island families, fishers and rural councils are for it; taxpayers and urban neighborhoods ask who pays for a subsidy with no end date.",
+    "purpose_speaker": "Policy Research Assistant",
+    "location": "District",
+    "travel_trips": 1,
+    "protagonist": [
+      "PC01"
+    ],
+    "after_law": null,
+    "visit_members": [
+      "OP87",
+      "OP62"
+    ],
+    "visit_topic": "guarantee ferry and air service to Rishiri and Rebun"
+  },
+  {
+    "level_id": "LV134",
+    "description": "Sarobetsu Wetland Reclamation Act",
+    "cooldown": 1248,
+    "tier": 2,
+    "unlock_cost_vacant": 200,
+    "unlock_cost_tier_0": 150,
+    "unlock_cost_tier_1": 100,
+    "unlock_cost_tier_2": 50,
+    "stage_1": "ST399",
+    "stage_2": "ST400",
+    "stage_3": "ST401",
+    "stage_4": "ST402",
+    "stage_5": "ST260",
+    "stage_6": "ST261",
+    "stage_7": "ST260",
+    "stage_8": "ST261",
+    "stage_9": "ST403",
+    "stage_10": "BI62",
+    "bonus_win_range_jiban": null,
+    "bonus_win_range_yen": {
+      "min": 27000,
+      "max": 27000
+    },
+    "bonus_win_range_reputation": null,
+    "bonus_win_range_xp": {
+      "min": 67,
+      "max": 67
+    },
+    "bonus_win_range_party_support": null,
+    "win_delta_bo01": null,
+    "win_delta_bo02": null,
+    "win_delta_bo03": null,
+    "win_delta_bo04": null,
+    "win_delta_bo05": null,
+    "win_delta_bo06": null,
+    "win_delta_bo07": {
+      "min": 0,
+      "max": 1
+    },
+    "win_delta_bo08": null,
+    "win_delta_bo09": null,
+    "win_delta_bo10": {
+      "min": 0,
+      "max": 1
+    },
+    "win_delta_bo11": null,
+    "win_delta_bo12": null,
+    "win_delta_bo13": null,
+    "win_delta_bo14": null,
+    "win_delta_bo15": null,
+    "win_delta_bo16": null,
+    "win_delta_bo17": null,
+    "win_delta_bo18": null,
+    "win_delta_bo19": null,
+    "win_delta_bo20": null,
+    "win_delta_bo21": null,
+    "win_delta_bo22": null,
+    "win_delta_bo23": null,
+    "win_delta_bo24": null,
+    "win_delta_bo25": null,
+    "win_delta_bo26": null,
+    "win_delta_bo27": null,
+    "win_delta_bo28": {
+      "min": 0,
+      "max": 1
+    },
+    "win_delta_bo29": {
+      "min": 0,
+      "max": 1
+    },
+    "win_delta_bo30": {
+      "min": 0,
+      "max": 1
+    },
+    "win_delta_bo31": null,
+    "win_delta_bo32": null,
+    "one_time": "No",
+    "weekend_ok": null,
+    "needs_discovery": "Yes",
+    "host_org": "BO10",
+    "special_trigger": null,
+    "seasons": [
+      "Spring",
+      "Summer",
+      "Autumn"
+    ],
+    "event_only": null,
+    "purpose": "The Sarobetsu Wetland Reclamation Act is heading for a floor vote in the National Assembly. Dairy farms and farm cooperatives are for it; the Ainu Center and the fishers downstream warn that the runoff will reach the strait.",
+    "purpose_speaker": "Policy Research Assistant",
+    "location": "District",
+    "travel_trips": 1,
+    "protagonist": [
+      "PC01"
+    ],
+    "after_law": null,
+    "visit_members": [
+      "OP75",
+      "OP01"
+    ],
+    "visit_topic": "let dairy farms drain parts of the Sarobetsu wetland"
+  },
+  {
+    "level_id": "LV135",
+    "description": "Port Security and Foreign Vessel Inspection Act",
+    "cooldown": 1248,
+    "tier": 2,
+    "unlock_cost_vacant": 200,
+    "unlock_cost_tier_0": 150,
+    "unlock_cost_tier_1": 100,
+    "unlock_cost_tier_2": 50,
+    "stage_1": "ST404",
+    "stage_2": "ST405",
+    "stage_3": "ST406",
+    "stage_4": "ST407",
+    "stage_5": "ST260",
+    "stage_6": "ST261",
+    "stage_7": "ST260",
+    "stage_8": "ST261",
+    "stage_9": "ST408",
+    "stage_10": "BI63",
+    "bonus_win_range_jiban": null,
+    "bonus_win_range_yen": {
+      "min": 27000,
+      "max": 27000
+    },
+    "bonus_win_range_reputation": null,
+    "bonus_win_range_xp": {
+      "min": 67,
+      "max": 67
+    },
+    "bonus_win_range_party_support": null,
+    "win_delta_bo01": null,
+    "win_delta_bo02": null,
+    "win_delta_bo03": null,
+    "win_delta_bo04": null,
+    "win_delta_bo05": {
+      "min": 0,
+      "max": 1
+    },
+    "win_delta_bo06": null,
+    "win_delta_bo07": {
+      "min": 0,
+      "max": 1
+    },
+    "win_delta_bo08": null,
+    "win_delta_bo09": {
+      "min": 0,
+      "max": 1
+    },
+    "win_delta_bo10": null,
+    "win_delta_bo11": null,
+    "win_delta_bo12": null,
+    "win_delta_bo13": null,
+    "win_delta_bo14": null,
+    "win_delta_bo15": null,
+    "win_delta_bo16": null,
+    "win_delta_bo17": null,
+    "win_delta_bo18": null,
+    "win_delta_bo19": null,
+    "win_delta_bo20": null,
+    "win_delta_bo21": null,
+    "win_delta_bo22": {
+      "min": 0,
+      "max": 1
+    },
+    "win_delta_bo23": null,
+    "win_delta_bo24": {
+      "min": 0,
+      "max": 1
+    },
+    "win_delta_bo25": null,
+    "win_delta_bo26": null,
+    "win_delta_bo27": null,
+    "win_delta_bo28": null,
+    "win_delta_bo29": null,
+    "win_delta_bo30": null,
+    "win_delta_bo31": null,
+    "win_delta_bo32": null,
+    "one_time": "No",
+    "weekend_ok": null,
+    "needs_discovery": "No",
+    "host_org": null,
+    "special_trigger": null,
+    "seasons": [
+      "Spring",
+      "Summer",
+      "Autumn"
+    ],
+    "event_only": null,
+    "purpose": "The Port Security and Foreign Vessel Inspection Act is heading for a floor vote in the National Assembly. Port workers, fishers and veterans are for it; the Chamber of Commerce and the financial industry warn about delays and lost contracts.",
+    "purpose_speaker": "Policy Research Assistant",
+    "location": "District",
+    "travel_trips": 1,
+    "protagonist": [
+      "PC02"
+    ],
+    "after_law": null,
+    "visit_members": [
+      "OP72",
+      "OP95"
+    ],
+    "visit_topic": "let ports inspect and hold foreign ships"
+  },
+  {
+    "level_id": "LV136",
+    "description": "Foreign Port Operator Lease Act",
+    "cooldown": 1248,
+    "tier": 2,
+    "unlock_cost_vacant": 200,
+    "unlock_cost_tier_0": 150,
+    "unlock_cost_tier_1": 100,
+    "unlock_cost_tier_2": 50,
+    "stage_1": "ST409",
+    "stage_2": "ST410",
+    "stage_3": "ST411",
+    "stage_4": "ST412",
+    "stage_5": "ST260",
+    "stage_6": "ST261",
+    "stage_7": "ST260",
+    "stage_8": "ST261",
+    "stage_9": "ST413",
+    "stage_10": "BI64",
+    "bonus_win_range_jiban": null,
+    "bonus_win_range_yen": {
+      "min": 27000,
+      "max": 27000
+    },
+    "bonus_win_range_reputation": null,
+    "bonus_win_range_xp": {
+      "min": 67,
+      "max": 67
+    },
+    "bonus_win_range_party_support": null,
+    "win_delta_bo01": null,
+    "win_delta_bo02": null,
+    "win_delta_bo03": null,
+    "win_delta_bo04": null,
+    "win_delta_bo05": {
+      "min": 0,
+      "max": 1
+    },
+    "win_delta_bo06": null,
+    "win_delta_bo07": {
+      "min": 0,
+      "max": 1
+    },
+    "win_delta_bo08": null,
+    "win_delta_bo09": {
+      "min": 0,
+      "max": 1
+    },
+    "win_delta_bo10": null,
+    "win_delta_bo11": null,
+    "win_delta_bo12": null,
+    "win_delta_bo13": null,
+    "win_delta_bo14": null,
+    "win_delta_bo15": {
+      "min": 0,
+      "max": 1
+    },
+    "win_delta_bo16": null,
+    "win_delta_bo17": null,
+    "win_delta_bo18": null,
+    "win_delta_bo19": null,
+    "win_delta_bo20": null,
+    "win_delta_bo21": null,
+    "win_delta_bo22": null,
+    "win_delta_bo23": null,
+    "win_delta_bo24": {
+      "min": 0,
+      "max": 1
+    },
+    "win_delta_bo25": null,
+    "win_delta_bo26": null,
+    "win_delta_bo27": null,
+    "win_delta_bo28": null,
+    "win_delta_bo29": null,
+    "win_delta_bo30": null,
+    "win_delta_bo31": null,
+    "win_delta_bo32": null,
+    "one_time": "No",
+    "weekend_ok": null,
+    "needs_discovery": "Yes",
+    "host_org": "BO24",
+    "special_trigger": null,
+    "seasons": [
+      "Summer",
+      "Autumn"
+    ],
+    "event_only": null,
+    "purpose": "The Foreign Port Operator Lease Act is heading for a floor vote in the National Assembly. Shippers, the Chamber of Commerce and the financial industry are for it; port workers, fishers and traditional societies fear a foreign hand on the gate.",
+    "purpose_speaker": "Policy Research Assistant",
+    "location": "District",
+    "travel_trips": 1,
+    "protagonist": [
+      "PC02"
+    ],
+    "after_law": null,
+    "visit_members": [
+      "OP97",
+      "OP18"
+    ],
+    "visit_topic": "lease Yezo's port terminals to overseas operators"
+  },
+  {
+    "level_id": "LV137",
+    "description": "Corporate Farmland Ownership Act",
+    "cooldown": 1248,
+    "tier": 2,
+    "unlock_cost_vacant": 200,
+    "unlock_cost_tier_0": 150,
+    "unlock_cost_tier_1": 100,
+    "unlock_cost_tier_2": 50,
+    "stage_1": "ST414",
+    "stage_2": "ST415",
+    "stage_3": "ST416",
+    "stage_4": "ST417",
+    "stage_5": "ST260",
+    "stage_6": "ST261",
+    "stage_7": "ST260",
+    "stage_8": "ST261",
+    "stage_9": "ST418",
+    "stage_10": "BI65",
+    "bonus_win_range_jiban": null,
+    "bonus_win_range_yen": {
+      "min": 27000,
+      "max": 27000
+    },
+    "bonus_win_range_reputation": null,
+    "bonus_win_range_xp": {
+      "min": 67,
+      "max": 67
+    },
+    "bonus_win_range_party_support": null,
+    "win_delta_bo01": null,
+    "win_delta_bo02": null,
+    "win_delta_bo03": null,
+    "win_delta_bo04": null,
+    "win_delta_bo05": {
+      "min": 0,
+      "max": 1
+    },
+    "win_delta_bo06": null,
+    "win_delta_bo07": null,
+    "win_delta_bo08": null,
+    "win_delta_bo09": null,
+    "win_delta_bo10": {
+      "min": 0,
+      "max": 1
+    },
+    "win_delta_bo11": null,
+    "win_delta_bo12": null,
+    "win_delta_bo13": null,
+    "win_delta_bo14": null,
+    "win_delta_bo15": null,
+    "win_delta_bo16": {
+      "min": 0,
+      "max": 1
+    },
+    "win_delta_bo17": null,
+    "win_delta_bo18": null,
+    "win_delta_bo19": null,
+    "win_delta_bo20": null,
+    "win_delta_bo21": null,
+    "win_delta_bo22": null,
+    "win_delta_bo23": null,
+    "win_delta_bo24": {
+      "min": 0,
+      "max": 1
+    },
+    "win_delta_bo25": null,
+    "win_delta_bo26": null,
+    "win_delta_bo27": null,
+    "win_delta_bo28": null,
+    "win_delta_bo29": null,
+    "win_delta_bo30": {
+      "min": 0,
+      "max": 1
+    },
+    "win_delta_bo31": null,
+    "win_delta_bo32": null,
+    "one_time": "No",
+    "weekend_ok": null,
+    "needs_discovery": "No",
+    "host_org": null,
+    "special_trigger": null,
+    "seasons": [
+      "Spring",
+      "Summer",
+      "Autumn"
+    ],
+    "event_only": null,
+    "purpose": "The Corporate Farmland Ownership Act is heading for a floor vote in the National Assembly. Growers who need capital and the Innovation Society are for it; farm cooperatives and rural councils fear absentee owners and rising land prices.",
+    "purpose_speaker": "Policy Research Assistant",
+    "location": "District",
+    "travel_trips": 1,
+    "protagonist": [
+      "PC03"
+    ],
+    "after_law": null,
+    "visit_members": [
+      "OP47",
+      "OP70"
+    ],
+    "visit_topic": "let companies own farmland"
+  },
+  {
+    "level_id": "LV138",
+    "description": "Port Operations Public Corporation Act",
+    "cooldown": 1248,
+    "tier": 2,
+    "unlock_cost_vacant": 200,
+    "unlock_cost_tier_0": 150,
+    "unlock_cost_tier_1": 100,
+    "unlock_cost_tier_2": 50,
+    "stage_1": "ST419",
+    "stage_2": "ST420",
+    "stage_3": "ST421",
+    "stage_4": "ST422",
+    "stage_5": "ST260",
+    "stage_6": "ST261",
+    "stage_7": "ST260",
+    "stage_8": "ST261",
+    "stage_9": "ST423",
+    "stage_10": "BI66",
+    "bonus_win_range_jiban": null,
+    "bonus_win_range_yen": {
+      "min": 27000,
+      "max": 27000
+    },
+    "bonus_win_range_reputation": null,
+    "bonus_win_range_xp": {
+      "min": 67,
+      "max": 67
+    },
+    "bonus_win_range_party_support": null,
+    "win_delta_bo01": null,
+    "win_delta_bo02": null,
+    "win_delta_bo03": null,
+    "win_delta_bo04": {
+      "min": 0,
+      "max": 1
+    },
+    "win_delta_bo05": {
+      "min": 0,
+      "max": 1
+    },
+    "win_delta_bo06": null,
+    "win_delta_bo07": {
+      "min": 0,
+      "max": 1
+    },
+    "win_delta_bo08": null,
+    "win_delta_bo09": {
+      "min": 0,
+      "max": 1
+    },
+    "win_delta_bo10": null,
+    "win_delta_bo11": null,
+    "win_delta_bo12": null,
+    "win_delta_bo13": null,
+    "win_delta_bo14": null,
+    "win_delta_bo15": null,
+    "win_delta_bo16": null,
+    "win_delta_bo17": null,
+    "win_delta_bo18": null,
+    "win_delta_bo19": null,
+    "win_delta_bo20": null,
+    "win_delta_bo21": null,
+    "win_delta_bo22": null,
+    "win_delta_bo23": null,
+    "win_delta_bo24": {
+      "min": 0,
+      "max": 1
+    },
+    "win_delta_bo25": null,
+    "win_delta_bo26": null,
+    "win_delta_bo27": null,
+    "win_delta_bo28": null,
+    "win_delta_bo29": null,
+    "win_delta_bo30": null,
+    "win_delta_bo31": null,
+    "win_delta_bo32": null,
+    "one_time": "No",
+    "weekend_ok": null,
+    "needs_discovery": "Yes",
+    "host_org": "BO25",
+    "special_trigger": null,
+    "seasons": [
+      "Summer",
+      "Autumn"
+    ],
+    "event_only": null,
+    "purpose": "The Port Operations Public Corporation Act is heading for a floor vote in the National Assembly. Port workers, mayors and consumer groups are for it; the Chamber of Commerce, the financial industry and the salmon netters call it a power grab.",
+    "purpose_speaker": "Policy Research Assistant",
+    "location": "District",
+    "travel_trips": 1,
+    "protagonist": [
+      "PC03"
+    ],
+    "after_law": null,
+    "visit_members": [
+      "OP77",
+      "OP86"
+    ],
+    "visit_topic": "put Ishikari Bay's port under a public corporation"
+  },
+  {
+    "level_id": "LV139",
+    "description": "Oma and Mutsu Bay Harbor Safety Grants Act",
+    "cooldown": 1248,
+    "tier": 2,
+    "unlock_cost_vacant": 200,
+    "unlock_cost_tier_0": 150,
+    "unlock_cost_tier_1": 100,
+    "unlock_cost_tier_2": 50,
+    "stage_1": "ST424",
+    "stage_2": "ST425",
+    "stage_3": "ST426",
+    "stage_4": "ST427",
+    "stage_5": "ST260",
+    "stage_6": "ST261",
+    "stage_7": "ST260",
+    "stage_8": "ST261",
+    "stage_9": "ST428",
+    "stage_10": "BI67",
+    "bonus_win_range_jiban": null,
+    "bonus_win_range_yen": {
+      "min": 27000,
+      "max": 27000
+    },
+    "bonus_win_range_reputation": null,
+    "bonus_win_range_xp": {
+      "min": 67,
+      "max": 67
+    },
+    "bonus_win_range_party_support": null,
+    "win_delta_bo01": null,
+    "win_delta_bo02": null,
+    "win_delta_bo03": null,
+    "win_delta_bo04": {
+      "min": 0,
+      "max": 1
+    },
+    "win_delta_bo05": null,
+    "win_delta_bo06": null,
+    "win_delta_bo07": {
+      "min": 0,
+      "max": 1
+    },
+    "win_delta_bo08": null,
+    "win_delta_bo09": null,
+    "win_delta_bo10": null,
+    "win_delta_bo11": null,
+    "win_delta_bo12": null,
+    "win_delta_bo13": null,
+    "win_delta_bo14": null,
+    "win_delta_bo15": null,
+    "win_delta_bo16": null,
+    "win_delta_bo17": null,
+    "win_delta_bo18": null,
+    "win_delta_bo19": null,
+    "win_delta_bo20": null,
+    "win_delta_bo21": null,
+    "win_delta_bo22": null,
+    "win_delta_bo23": {
+      "min": 0,
+      "max": 1
+    },
+    "win_delta_bo24": null,
+    "win_delta_bo25": null,
+    "win_delta_bo26": null,
+    "win_delta_bo27": {
+      "min": 0,
+      "max": 1
+    },
+    "win_delta_bo28": null,
+    "win_delta_bo29": null,
+    "win_delta_bo30": {
+      "min": 0,
+      "max": 1
+    },
+    "win_delta_bo31": null,
+    "win_delta_bo32": null,
+    "one_time": "No",
+    "weekend_ok": null,
+    "needs_discovery": "No",
+    "host_org": null,
+    "special_trigger": null,
+    "seasons": [
+      "Summer",
+      "Autumn"
+    ],
+    "event_only": null,
+    "purpose": "The Oma and Mutsu Bay Harbor Safety Grants Act is heading for a floor vote in the National Assembly. Fishing crews and coastal mayors are for it; budget watchers and shoreline groups warn about overruns and new concrete.",
+    "purpose_speaker": "Policy Research Assistant",
+    "location": "District",
+    "travel_trips": 1,
+    "protagonist": [
+      "PC04"
+    ],
+    "after_law": null,
+    "visit_members": [
+      "OP39",
+      "OP05"
+    ],
+    "visit_topic": "pay for breakwaters and rescue boats at fishing harbors"
+  },
+  {
+    "level_id": "LV140",
+    "description": "Towada Seasonal Agricultural Worker Visa Act",
+    "cooldown": 1248,
+    "tier": 2,
+    "unlock_cost_vacant": 200,
+    "unlock_cost_tier_0": 150,
+    "unlock_cost_tier_1": 100,
+    "unlock_cost_tier_2": 50,
+    "stage_1": "ST429",
+    "stage_2": "ST430",
+    "stage_3": "ST431",
+    "stage_4": "ST432",
+    "stage_5": "ST260",
+    "stage_6": "ST261",
+    "stage_7": "ST260",
+    "stage_8": "ST261",
+    "stage_9": "ST433",
+    "stage_10": "BI68",
+    "bonus_win_range_jiban": null,
+    "bonus_win_range_yen": {
+      "min": 27000,
+      "max": 27000
+    },
+    "bonus_win_range_reputation": null,
+    "bonus_win_range_xp": {
+      "min": 67,
+      "max": 67
+    },
+    "bonus_win_range_party_support": null,
+    "win_delta_bo01": null,
+    "win_delta_bo02": null,
+    "win_delta_bo03": null,
+    "win_delta_bo04": null,
+    "win_delta_bo05": null,
+    "win_delta_bo06": null,
+    "win_delta_bo07": null,
+    "win_delta_bo08": null,
+    "win_delta_bo09": {
+      "min": 0,
+      "max": 1
+    },
+    "win_delta_bo10": {
+      "min": 0,
+      "max": 1
+    },
+    "win_delta_bo11": null,
+    "win_delta_bo12": null,
+    "win_delta_bo13": null,
+    "win_delta_bo14": null,
+    "win_delta_bo15": {
+      "min": 0,
+      "max": 1
+    },
+    "win_delta_bo16": null,
+    "win_delta_bo17": null,
+    "win_delta_bo18": null,
+    "win_delta_bo19": null,
+    "win_delta_bo20": null,
+    "win_delta_bo21": null,
+    "win_delta_bo22": null,
+    "win_delta_bo23": null,
+    "win_delta_bo24": null,
+    "win_delta_bo25": {
+      "min": 0,
+      "max": 1
+    },
+    "win_delta_bo26": null,
+    "win_delta_bo27": null,
+    "win_delta_bo28": null,
+    "win_delta_bo29": null,
+    "win_delta_bo30": {
+      "min": 0,
+      "max": 1
+    },
+    "win_delta_bo31": null,
+    "win_delta_bo32": null,
+    "one_time": "No",
+    "weekend_ok": null,
+    "needs_discovery": "Yes",
+    "host_org": "BO10",
+    "special_trigger": null,
+    "seasons": [
+      "Summer",
+      "Autumn"
+    ],
+    "event_only": null,
+    "purpose": "The Towada Seasonal Agricultural Worker Visa Act is heading for a floor vote in the National Assembly. Growers and the Innovation Society are for it; workers' groups and village councils fear lower wages and crowded housing.",
+    "purpose_speaker": "Policy Research Assistant",
+    "location": "District",
+    "travel_trips": 1,
+    "protagonist": [
+      "PC04"
+    ],
+    "after_law": null,
+    "visit_members": [
+      "OP46",
+      "OP98"
+    ],
+    "visit_topic": "bring in seasonal foreign pickers for the Towada harvest"
   }
 ]

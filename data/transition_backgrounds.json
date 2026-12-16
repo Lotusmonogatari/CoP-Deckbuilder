@@ -618,5 +618,165 @@
     "transition_background_id": "TB125",
     "stage_id": "ST392",
     "background_id": "ST07"
+  },
+  {
+    "transition_background_id": "TB126",
+    "stage_id": "ST395",
+    "background_id": "ST06"
+  },
+  {
+    "transition_background_id": "TB127",
+    "stage_id": "ST396",
+    "background_id": "ST04"
+  },
+  {
+    "transition_background_id": "TB128",
+    "stage_id": "ST397",
+    "background_id": "ST21"
+  },
+  {
+    "transition_background_id": "TB129",
+    "stage_id": "ST398",
+    "background_id": "ST02"
+  },
+  {
+    "transition_background_id": "TB130",
+    "stage_id": "ST400",
+    "background_id": "ST06"
+  },
+  {
+    "transition_background_id": "TB131",
+    "stage_id": "ST401",
+    "background_id": "ST04"
+  },
+  {
+    "transition_background_id": "TB132",
+    "stage_id": "ST402",
+    "background_id": "ST21"
+  },
+  {
+    "transition_background_id": "TB133",
+    "stage_id": "ST403",
+    "background_id": "ST02"
+  },
+  {
+    "transition_background_id": "TB134",
+    "stage_id": "ST405",
+    "background_id": "ST06"
+  },
+  {
+    "transition_background_id": "TB135",
+    "stage_id": "ST406",
+    "background_id": "ST04"
+  },
+  {
+    "transition_background_id": "TB136",
+    "stage_id": "ST407",
+    "background_id": "ST21"
+  },
+  {
+    "transition_background_id": "TB137",
+    "stage_id": "ST408",
+    "background_id": "ST02"
+  },
+  {
+    "transition_background_id": "TB138",
+    "stage_id": "ST410",
+    "background_id": "ST06"
+  },
+  {
+    "transition_background_id": "TB139",
+    "stage_id": "ST411",
+    "background_id": "ST04"
+  },
+  {
+    "transition_background_id": "TB140",
+    "stage_id": "ST412",
+    "background_id": "ST21"
+  },
+  {
+    "transition_background_id": "TB141",
+    "stage_id": "ST413",
+    "background_id": "ST02"
+  },
+  {
+    "transition_background_id": "TB142",
+    "stage_id": "ST415",
+    "background_id": "ST06"
+  },
+  {
+    "transition_background_id": "TB143",
+    "stage_id": "ST416",
+    "background_id": "ST04"
+  },
+  {
+    "transition_background_id": "TB144",
+    "stage_id": "ST417",
+    "background_id": "ST21"
+  },
+  {
+    "transition_background_id": "TB145",
+    "stage_id": "ST418",
+    "background_id": "ST02"
+  },
+  {
+    "transition_background_id": "TB146",
+    "stage_id": "ST420",
+    "background_id": "ST06"
+  },
+  {
+    "transition_background_id": "TB147",
+    "stage_id": "ST421",
+    "background_id": "ST04"
+  },
+  {
+    "transition_background_id": "TB148",
+    "stage_id": "ST422",
+    "background_id": "ST21"
+  },
+  {
+    "transition_background_id": "TB149",
+    "stage_id": "ST423",
+    "background_id": "ST02"
+  },
+  {
+    "transition_background_id": "TB150",
+    "stage_id": "ST425",
+    "background_id": "ST06"
+  },
+  {
+    "transition_background_id": "TB151",
+    "stage_id": "ST426",
+    "background_id": "ST04"
+  },
+  {
+    "transition_background_id": "TB152",
+    "stage_id": "ST427",
+    "background_id": "ST21"
+  },
+  {
+    "transition_background_id": "TB153",
+    "stage_id": "ST428",
+    "background_id": "ST02"
+  },
+  {
+    "transition_background_id": "TB154",
+    "stage_id": "ST430",
+    "background_id": "ST06"
+  },
+  {
+    "transition_background_id": "TB155",
+    "stage_id": "ST431",
+    "background_id": "ST04"
+  },
+  {
+    "transition_background_id": "TB156",
+    "stage_id": "ST432",
+    "background_id": "ST21"
+  },
+  {
+    "transition_background_id": "TB157",
+    "stage_id": "ST433",
+    "background_id": "ST02"
   }
 ]

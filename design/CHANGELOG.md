@@ -3668,3 +3668,27 @@ Cameron approved the candidate list from the vote-split review (priority 1 and 2
 | Eighteen different members (Cameron's note, same day, regardless of art) | Nobody repeats. Each is in the same party as before (so the seat rules hold) and, where possible, sits on the committee that fits the bill (for example OP41 on Finance for the consumption tax, OP25 on Agriculture for farm prices). Most have no picture yet, so the placeholder shows. |
 
 Also fixed: the BI60 import (2026-12-15) never got its **Question Themes** row, so its 12 bill questions (S3093 to S3104) named no organization to please and `test_questions` failed. The row is added (pleases BO21, BO27, BO22; annoys BO25, BO23, from the Passed law effects), a draft. Test added: `test_every_level_with_visit_members_builds_its_visit_and_fight`. Checked at the quick tier: export "No errors", `test_questions` and `test_workbook_visit` pass, and the wider bill, level, stage, cue, transition and opponent tests (1,090) passed except the question-theme failure now fixed. The full gate and click tests were not run, and no real run or screenshot of these visit screens was made.
+
+## BI61 to BI68 imported: the protagonist flip set (2026-12-16, Cameron; branch `claude/clever-goodall-aagrc8`)
+
+Eight Tier 2 bill levels, two per protagonist, built so that whipping and member visits can turn a vote: the "success" bill passes once the Aye count reaches 47 (BI63: 46), the "fail" bill is defeated once it drops below 54. All content is **draft for Cameron**.
+
+| Level | Bill | Protagonist | Split (Aye-Nay-Abstain) | Visit members |
+|---|---|---|---|---|
+| LV133 | BI61 Rishiri and Rebun Island Lifeline | PC01 Kenshin Sako | 47-45-9 | OP87; OP62 |
+| LV134 | BI62 Sarobetsu Wetland Reclamation (gated, host BO10) | PC01 | 54-38-9 | OP75; OP01 |
+| LV135 | BI63 Port Security and Foreign Vessel Inspection | PC02 Haru Yashi | 46-45-10 | OP72; OP95 |
+| LV136 | BI64 Foreign Port Operator Lease (gated, host BO24) | PC02 | 54-40-7 | OP97; OP18 |
+| LV137 | BI65 Corporate Farmland Ownership | PC03 Arata Ran | 47-45-9 | OP47; OP70 |
+| LV138 | BI66 Port Operations Public Corporation (gated, host BO25) | PC03 | 54-39-8 | OP77; OP86 |
+| LV139 | BI67 Oma and Mutsu Bay Harbor Safety Grants | PC04 Jyurou Nishihara | 47-45-9 | OP39; OP05 |
+| LV140 | BI68 Towada Seasonal Agricultural Worker Visa (gated, host BO10) | PC04 | 54-39-8 | OP46; OP98 |
+
+| Piece | What |
+|---|---|
+| Import | Package imported with `import_bill_package.py` on a renumbered copy (the package's IDs collided with BI60: stages +2, opponent cues +9, player cues +180, questions +8, transition dialogue +8, transition cast +1, backgrounds +1). Ticker `passed`/`failed` moved into the operator column; floor debates set to 2 hours and a loss does not end the level. |
+| Member visits | Each level has two Visit/Convince pairs (ST260/ST261 twice) with two draft members and a Visit Topic. For the four "fail" bills the visited parties have more Ayes than abstainers, so an Oppose pick can still move the count. |
+| Draft additions | Question Themes (8 rows); 288 bill-wide Player Cue rows (the package's stage lines plus 36 new lines per bill, 15 per suit and lean); 48 floor-debate transition rows (SF01, SF08, PLAYER per lean); 20 generic transition lines for ten members the package cast without lines (OP15, OP18, OP20, OP24, OP30, OP68, OP75, OP77, OP79, OP98). |
+| Gating (a draft choice) | Tier 2 must gate half its bill levels (`test_gated_levels`): LV134, LV136, LV138, LV140 start hidden and are revealed by hosting BO10, BO24, BO25, BO10. Cameron may pick other levels or hosts. |
+
+Flags for Cameron: BI67's name is spelled "Oma" in the package, the game uses "Ōma"; BI63 has zero margin (three whips plus two visits reach exactly 51); BI63 overlaps BI21 (port screening) and BI68 overlaps BI06 (skilled worker visa); PC02 to PC04 start below 30 Party support, so whipping needs them to have built it up first. Quick tier only; the full gate, click tests and a real run of these levels were not done.

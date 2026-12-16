@@ -553,5 +553,45 @@
     "bill_id": "BI60",
     "outcome_direction": "Flipped to Fail",
     "cue_text": "Enough members hesitated over the cost and the first-year fines before the licenses could expand."
+  },
+  {
+    "bill_id": "BI61",
+    "outcome_direction": "Flipped to Pass",
+    "cue_text": "Enough members came around on the winter schedule that the island routes finally had the votes."
+  },
+  {
+    "bill_id": "BI62",
+    "outcome_direction": "Flipped to Fail",
+    "cue_text": "Enough members worried about the strait and the Ainu gathering grounds that the drainage votes slipped away."
+  },
+  {
+    "bill_id": "BI63",
+    "outcome_direction": "Flipped to Pass",
+    "cue_text": "Enough members decided the coast needed a lock that the inspection votes finally came together."
+  },
+  {
+    "bill_id": "BI64",
+    "outcome_direction": "Flipped to Fail",
+    "cue_text": "Enough members worried about who really held the gate that the lease votes slipped away."
+  },
+  {
+    "bill_id": "BI65",
+    "outcome_direction": "Flipped to Pass",
+    "cue_text": "Enough members saw idle fields as the bigger threat that the ownership votes finally came together."
+  },
+  {
+    "bill_id": "BI66",
+    "outcome_direction": "Flipped to Fail",
+    "cue_text": "Enough members feared the buyout bill that the public corporation votes slipped away."
+  },
+  {
+    "bill_id": "BI67",
+    "outcome_direction": "Flipped to Pass",
+    "cue_text": "Enough members feared another lost crew that the harbor grant votes finally came together."
+  },
+  {
+    "bill_id": "BI68",
+    "outcome_direction": "Flipped to Fail",
+    "cue_text": "Enough members feared for local wages that the harvest visa votes slipped away."
   }
 ]

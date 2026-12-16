@@ -4918,5 +4918,661 @@
         "salience": 150
       }
     ]
+  },
+  "BI61": {
+    "bill_id": "BI61",
+    "bill_name": "Rishiri and Rebun Island Lifeline Act",
+    "bill_description": "Guarantees a minimum weekly schedule of ferry sailings and flights between Wakkanai and the islands of Rishiri and Rebun, and pays operators a subsidy on routes that lose money. The ministry sets the schedule, and the national budget carries the cost. The Frontier Party sponsors it.",
+    "favorability_delta_supportive": 3,
+    "favorability_delta_opposed": -2,
+    "favorability_delta_neutral": 0,
+    "influence_bonus_reputation": null,
+    "influence_bonus_party_support": null,
+    "vote_requirement": null,
+    "proponent_party": "PT03",
+    "stakeholders_override": null,
+    "who_gains": "Island families, clinics and schools, fish buyers, and the Wakkanai operators who run the routes",
+    "who_pays": "Taxpayers, who fund the subsidy with no end date, and urban neighborhoods whose own transit lines wait behind the new commitment",
+    "case_for": "An island without a ferry is a village cut off from its clinic, its school and its buyers, and a guaranteed schedule keeps all three within reach.",
+    "case_against": "A permanent subsidy for routes that lose money has no end date, and every other thin route in Yezo will ask for the same terms.",
+    "main_risk": "A route that stays half empty despite the subsidy becomes a permanent bill, and urban members will call it the first of many.",
+    "middle_ground": "Guarantee winter sailings first, review each route every three years against ridership, and let the islands co-fund a fuel reserve.",
+    "decision_scene": null,
+    "positions": [
+      {
+        "bill_id": "BI61",
+        "party_id": "PT01",
+        "votes_yes": 10,
+        "votes_no": 8,
+        "votes_abstain": 1,
+        "disposition": "Neutral",
+        "cue_text": "A ferry is a duty, but the cost needs a ceiling.",
+        "salience": 100
+      },
+      {
+        "bill_id": "BI61",
+        "party_id": "PT02",
+        "votes_yes": 9,
+        "votes_no": 5,
+        "votes_abstain": 0,
+        "disposition": "Supportive",
+        "cue_text": "Our islands are part of Yezo, and we keep them connected.",
+        "salience": 120
+      },
+      {
+        "bill_id": "BI61",
+        "party_id": "PT03",
+        "votes_yes": 18,
+        "votes_no": 5,
+        "votes_abstain": 4,
+        "disposition": "Supportive",
+        "cue_text": "Remote Yezo is owed a boat that sails.",
+        "salience": 300
+      },
+      {
+        "bill_id": "BI61",
+        "party_id": "PT04",
+        "votes_yes": 3,
+        "votes_no": 0,
+        "votes_abstain": 2,
+        "disposition": "Supportive",
+        "cue_text": "Publish the ledger and fund the sailings.",
+        "salience": 40
+      },
+      {
+        "bill_id": "BI61",
+        "party_id": "PT05",
+        "votes_yes": 4,
+        "votes_no": 20,
+        "votes_abstain": 1,
+        "disposition": "Opposed",
+        "cue_text": "A subsidy with no end date is not a lifeline.",
+        "salience": 200
+      },
+      {
+        "bill_id": "BI61",
+        "party_id": "PT06",
+        "votes_yes": 3,
+        "votes_no": 7,
+        "votes_abstain": 1,
+        "disposition": "Opposed",
+        "cue_text": "Fund the routes that pay before the routes that do not.",
+        "salience": 150
+      }
+    ]
+  },
+  "BI62": {
+    "bill_id": "BI62",
+    "bill_name": "Sarobetsu Wetland Reclamation Act",
+    "bill_description": "Allows dairy farms to drain defined parcels of the Sarobetsu wetland for pasture, with a state fund for ditches and fences. The ministry reviews each parcel against a drainage standard and may not refuse one that meets it. The Keizaijiyuutou sponsors it.",
+    "favorability_delta_supportive": 3,
+    "favorability_delta_opposed": -2,
+    "favorability_delta_neutral": 0,
+    "influence_bonus_reputation": null,
+    "influence_bonus_party_support": null,
+    "vote_requirement": null,
+    "proponent_party": "PT05",
+    "stakeholders_override": null,
+    "who_gains": "Dairy farms around Sarobetsu, farm cooperatives, and rural councils that need pasture to keep young farmers on the land",
+    "who_pays": "Kelp and scallop fishers downstream of the runoff, Ainu communities for whom the wetland is a gathering ground, and taxpayers who fund the ditches",
+    "case_for": "Dairy is the backbone of the district, and a farm that cannot add pasture cannot be handed to the next generation.",
+    "case_against": "Drained peat sends silt and acid to the strait, and the wetland holds gathering grounds that no fund can replace.",
+    "main_risk": "One bad runoff season and the fishers blame the sponsors for the ruin of the coast, while the Ainu Center asks why the ministry could not say no.",
+    "middle_ground": "Allow drainage on the degraded margin only, fund buffer strips along every ditch, and review each parcel's runoff after two seasons.",
+    "decision_scene": null,
+    "positions": [
+      {
+        "bill_id": "BI62",
+        "party_id": "PT01",
+        "votes_yes": 9,
+        "votes_no": 10,
+        "votes_abstain": 0,
+        "disposition": "Neutral",
+        "cue_text": "Pasture matters, and so does the strait. Show us the runoff.",
+        "salience": 100
+      },
+      {
+        "bill_id": "BI62",
+        "party_id": "PT02",
+        "votes_yes": 5,
+        "votes_no": 8,
+        "votes_abstain": 1,
+        "disposition": "Opposed",
+        "cue_text": "The wetland is a living place, not an empty field.",
+        "salience": 250
+      },
+      {
+        "bill_id": "BI62",
+        "party_id": "PT03",
+        "votes_yes": 14,
+        "votes_no": 9,
+        "votes_abstain": 4,
+        "disposition": "Neutral",
+        "cue_text": "Dairy families and the coast are both ours. We want a middle path.",
+        "salience": 200
+      },
+      {
+        "bill_id": "BI62",
+        "party_id": "PT04",
+        "votes_yes": 2,
+        "votes_no": 2,
+        "votes_abstain": 1,
+        "disposition": "Neutral",
+        "cue_text": "Publish the runoff study before the vote.",
+        "salience": 40
+      },
+      {
+        "bill_id": "BI62",
+        "party_id": "PT05",
+        "votes_yes": 19,
+        "votes_no": 4,
+        "votes_abstain": 2,
+        "disposition": "Supportive",
+        "cue_text": "Let farmers farm, and let the ministry stop blocking them.",
+        "salience": 250
+      },
+      {
+        "bill_id": "BI62",
+        "party_id": "PT06",
+        "votes_yes": 5,
+        "votes_no": 5,
+        "votes_abstain": 1,
+        "disposition": "Neutral",
+        "cue_text": "Land is for use, but the coast is for everyone.",
+        "salience": 100
+      }
+    ]
+  },
+  "BI63": {
+    "bill_id": "BI63",
+    "bill_name": "Port Security and Foreign Vessel Inspection Act",
+    "bill_description": "Lets port authorities and the Coast Guard board, inspect and hold foreign-flagged vessels in Yezo's ports, with mandatory crew and cargo checks. A port fund compensates shippers for any detention longer than two days. The Frontier Party sponsors it.",
+    "favorability_delta_supportive": 3,
+    "favorability_delta_opposed": -2,
+    "favorability_delta_neutral": 0,
+    "influence_bonus_reputation": null,
+    "influence_bonus_party_support": null,
+    "vote_requirement": null,
+    "proponent_party": "PT03",
+    "stakeholders_override": null,
+    "who_gains": "Port workers, fishers facing illegal catches, coastal security services, and communities near busy terminals",
+    "who_pays": "Shippers, exporters and port logistics firms who lose time to detentions, and taxpayers who fund the compensation",
+    "case_for": "A port that cannot inspect what enters it cannot say it controls its own coast, and the crews and cargo aboard are the first thing a bad actor hides.",
+    "case_against": "Every held vessel delays cargo, and shippers will route around a port that treats every ship as a suspect.",
+    "main_risk": "One long detention of a major carrier and the Chamber of Commerce blames the sponsors for every lost contract at the terminal.",
+    "middle_ground": "Inspect by risk score instead of every vessel, cap detention at two days, and pay shippers from the port fund.",
+    "decision_scene": null,
+    "positions": [
+      {
+        "bill_id": "BI63",
+        "party_id": "PT01",
+        "votes_yes": 9,
+        "votes_no": 8,
+        "votes_abstain": 2,
+        "disposition": "Neutral",
+        "cue_text": "Security is a duty, but trade is a livelihood. Show us the balance.",
+        "salience": 100
+      },
+      {
+        "bill_id": "BI63",
+        "party_id": "PT02",
+        "votes_yes": 6,
+        "votes_no": 8,
+        "votes_abstain": 0,
+        "disposition": "Opposed",
+        "cue_text": "A port is a door, and we should not slam it on every guest.",
+        "salience": 150
+      },
+      {
+        "bill_id": "BI63",
+        "party_id": "PT03",
+        "votes_yes": 18,
+        "votes_no": 5,
+        "votes_abstain": 4,
+        "disposition": "Supportive",
+        "cue_text": "Our coast is ours to inspect.",
+        "salience": 300
+      },
+      {
+        "bill_id": "BI63",
+        "party_id": "PT04",
+        "votes_yes": 2,
+        "votes_no": 3,
+        "votes_abstain": 0,
+        "disposition": "Neutral",
+        "cue_text": "Publish the detention rules before the vote.",
+        "salience": 40
+      },
+      {
+        "bill_id": "BI63",
+        "party_id": "PT05",
+        "votes_yes": 3,
+        "votes_no": 19,
+        "votes_abstain": 3,
+        "disposition": "Opposed",
+        "cue_text": "Detention without compensation is a tax on trade.",
+        "salience": 250
+      },
+      {
+        "bill_id": "BI63",
+        "party_id": "PT06",
+        "votes_yes": 8,
+        "votes_no": 2,
+        "votes_abstain": 1,
+        "disposition": "Supportive",
+        "cue_text": "A nation that cannot board a ship cannot defend its coast.",
+        "salience": 250
+      }
+    ]
+  },
+  "BI64": {
+    "bill_id": "BI64",
+    "bill_name": "Foreign Port Operator Lease Act",
+    "bill_description": "Lets the government lease the operation of Yezo's container and bulk terminals to overseas operators for up to thirty years, in return for upfront investment in cranes, berths and dredging. Terminal workers keep their jobs for two years, and a ministry panel reviews each lease. The Keizaijiyuutou sponsors it.",
+    "favorability_delta_supportive": 3,
+    "favorability_delta_opposed": -2,
+    "favorability_delta_neutral": 0,
+    "influence_bonus_reputation": null,
+    "influence_bonus_party_support": null,
+    "vote_requirement": null,
+    "proponent_party": "PT05",
+    "stakeholders_override": null,
+    "who_gains": "Shippers, exporters and the Chamber of Commerce, investors, and port city budgets that need new berths without new debt",
+    "who_pays": "Terminal workers facing layoffs once the two years end, fishers displaced by dredging, and a public that loses direct control of its own gate",
+    "case_for": "A port that cannot afford new cranes loses trade to ports that can, and an operator who brings the money brings the contracts with it.",
+    "case_against": "A thirty-year lease hands the busiest gate in the district to a company that answers to a foreign board, and the workers lose their protection in two.",
+    "main_risk": "One labor dispute at a leased terminal and the sponsors own every stalled ship, every layoff and every question about who really controls the port.",
+    "middle_ground": "Shorten the lease to fifteen years, keep workers for five, and keep a ministry seat on the operator's security board.",
+    "decision_scene": null,
+    "positions": [
+      {
+        "bill_id": "BI64",
+        "party_id": "PT01",
+        "votes_yes": 10,
+        "votes_no": 9,
+        "votes_abstain": 0,
+        "disposition": "Neutral",
+        "cue_text": "Investment is welcome, but the gate belongs to the nation.",
+        "salience": 100
+      },
+      {
+        "bill_id": "BI64",
+        "party_id": "PT02",
+        "votes_yes": 5,
+        "votes_no": 8,
+        "votes_abstain": 1,
+        "disposition": "Opposed",
+        "cue_text": "A port is our doorway, and we do not hand over the key.",
+        "salience": 200
+      },
+      {
+        "bill_id": "BI64",
+        "party_id": "PT03",
+        "votes_yes": 13,
+        "votes_no": 10,
+        "votes_abstain": 4,
+        "disposition": "Neutral",
+        "cue_text": "Trade needs new cranes, and the workers need a promise.",
+        "salience": 250
+      },
+      {
+        "bill_id": "BI64",
+        "party_id": "PT04",
+        "votes_yes": 3,
+        "votes_no": 1,
+        "votes_abstain": 1,
+        "disposition": "Supportive",
+        "cue_text": "Publish the lease terms and let the market compete.",
+        "salience": 40
+      },
+      {
+        "bill_id": "BI64",
+        "party_id": "PT05",
+        "votes_yes": 20,
+        "votes_no": 4,
+        "votes_abstain": 1,
+        "disposition": "Supportive",
+        "cue_text": "A port without investment is a port without cargo.",
+        "salience": 300
+      },
+      {
+        "bill_id": "BI64",
+        "party_id": "PT06",
+        "votes_yes": 3,
+        "votes_no": 8,
+        "votes_abstain": 0,
+        "disposition": "Opposed",
+        "cue_text": "No foreign board should run a national gate.",
+        "salience": 250
+      }
+    ]
+  },
+  "BI65": {
+    "bill_id": "BI65",
+    "bill_name": "Corporate Farmland Ownership Act",
+    "bill_description": "Lets registered corporations own up to a fixed area of farmland, where only farmers and farm cooperatives could before. Owners must farm the land for ten years and report yields to the prefecture. The Keizaijiyuutou sponsors it.",
+    "favorability_delta_supportive": 3,
+    "favorability_delta_opposed": -2,
+    "favorability_delta_neutral": 0,
+    "influence_bonus_reputation": null,
+    "influence_bonus_party_support": null,
+    "vote_requirement": null,
+    "proponent_party": "PT05",
+    "stakeholders_override": null,
+    "who_gains": "Investors and agricultural technology firms, farm households that want to sell land at a fair price, and growers who need capital to expand",
+    "who_pays": "Young farmers who face higher land prices, cooperatives that lose their power as buyers, and rural towns that fear absentee owners",
+    "case_for": "Farmland that nobody can afford to buy or work sits idle, and a company with capital and a ten-year duty can put it back to use.",
+    "case_against": "Land held by companies can be sold to the next company, and the village loses its say over who owns the field.",
+    "main_risk": "One corporation that buys, strips and sells within ten years makes the sponsors the face of every empty field.",
+    "middle_ground": "Cap ownership by area, require local hiring, and give the cooperative first refusal on any sale.",
+    "decision_scene": null,
+    "positions": [
+      {
+        "bill_id": "BI65",
+        "party_id": "PT01",
+        "votes_yes": 9,
+        "votes_no": 9,
+        "votes_abstain": 1,
+        "disposition": "Neutral",
+        "cue_text": "Land is a trust. Show us who holds it in ten years.",
+        "salience": 100
+      },
+      {
+        "bill_id": "BI65",
+        "party_id": "PT02",
+        "votes_yes": 3,
+        "votes_no": 10,
+        "votes_abstain": 1,
+        "disposition": "Opposed",
+        "cue_text": "A field belongs to a family and a village, not a balance sheet.",
+        "salience": 200
+      },
+      {
+        "bill_id": "BI65",
+        "party_id": "PT03",
+        "votes_yes": 6,
+        "votes_no": 19,
+        "votes_abstain": 2,
+        "disposition": "Opposed",
+        "cue_text": "Farmers farm. Companies buy.",
+        "salience": 300
+      },
+      {
+        "bill_id": "BI65",
+        "party_id": "PT04",
+        "votes_yes": 3,
+        "votes_no": 1,
+        "votes_abstain": 1,
+        "disposition": "Supportive",
+        "cue_text": "Publish the owner register and let capital in.",
+        "salience": 40
+      },
+      {
+        "bill_id": "BI65",
+        "party_id": "PT05",
+        "votes_yes": 20,
+        "votes_no": 2,
+        "votes_abstain": 3,
+        "disposition": "Supportive",
+        "cue_text": "Idle land helps nobody. Let capital put it to work.",
+        "salience": 300
+      },
+      {
+        "bill_id": "BI65",
+        "party_id": "PT06",
+        "votes_yes": 6,
+        "votes_no": 4,
+        "votes_abstain": 1,
+        "disposition": "Supportive",
+        "cue_text": "Productive land is a national asset, and we should use it.",
+        "salience": 150
+      }
+    ]
+  },
+  "BI66": {
+    "bill_id": "BI66",
+    "bill_name": "Port Operations Public Corporation Act",
+    "bill_description": "Puts Ishikari Bay's New Port under a public corporation that owns the terminals, sets berth fees and answers to the ministry, in place of the private operators now on the quay. Private operators are bought out over five years at a price set by an independent appraiser. The Yezo Heritage Party sponsors it.",
+    "favorability_delta_supportive": 3,
+    "favorability_delta_opposed": -2,
+    "favorability_delta_neutral": 0,
+    "influence_bonus_reputation": null,
+    "influence_bonus_party_support": null,
+    "vote_requirement": null,
+    "proponent_party": "PT02",
+    "stakeholders_override": null,
+    "who_gains": "Port workers on a public pay scale, mayors who gain port revenue, and shippers who want a fixed and published fee schedule",
+    "who_pays": "Private operators and their investors, fishers whose landing berths may change hands, and taxpayers who carry the buyout",
+    "case_for": "A port that earns for the public keeps its fees in the public interest, and workers answer to a pay scale instead of a quarterly report.",
+    "case_against": "A public corporation inherits the buyout, the debt and every labor dispute, and it has no rival to keep it efficient.",
+    "main_risk": "One missed buyout payment and the sponsors own a port with no operator and no revenue, while the Chamber of Commerce says it warned them.",
+    "middle_ground": "Buy out the operators over ten years, keep two private berths for competition, and publish the fee schedule every year.",
+    "decision_scene": null,
+    "positions": [
+      {
+        "bill_id": "BI66",
+        "party_id": "PT01",
+        "votes_yes": 12,
+        "votes_no": 5,
+        "votes_abstain": 2,
+        "disposition": "Supportive",
+        "cue_text": "A port serves the whole nation. We support public stewardship.",
+        "salience": 150
+      },
+      {
+        "bill_id": "BI66",
+        "party_id": "PT02",
+        "votes_yes": 8,
+        "votes_no": 5,
+        "votes_abstain": 1,
+        "disposition": "Supportive",
+        "cue_text": "Public gates, public fees, public good.",
+        "salience": 250
+      },
+      {
+        "bill_id": "BI66",
+        "party_id": "PT03",
+        "votes_yes": 22,
+        "votes_no": 3,
+        "votes_abstain": 2,
+        "disposition": "Supportive",
+        "cue_text": "Our workers deserve a port that answers to them.",
+        "salience": 250
+      },
+      {
+        "bill_id": "BI66",
+        "party_id": "PT04",
+        "votes_yes": 2,
+        "votes_no": 2,
+        "votes_abstain": 1,
+        "disposition": "Neutral",
+        "cue_text": "Publish the buyout price before anyone votes.",
+        "salience": 40
+      },
+      {
+        "bill_id": "BI66",
+        "party_id": "PT05",
+        "votes_yes": 5,
+        "votes_no": 18,
+        "votes_abstain": 2,
+        "disposition": "Opposed",
+        "cue_text": "A port run by officials is a port run into the ground.",
+        "salience": 300
+      },
+      {
+        "bill_id": "BI66",
+        "party_id": "PT06",
+        "votes_yes": 5,
+        "votes_no": 6,
+        "votes_abstain": 0,
+        "disposition": "Neutral",
+        "cue_text": "A gate should be secure, and a ledger should be honest.",
+        "salience": 100
+      }
+    ]
+  },
+  "BI67": {
+    "bill_id": "BI67",
+    "bill_name": "Oma and Mutsu Bay Harbor Safety Grants Act",
+    "bill_description": "Funds breakwater repairs, harbor lighting and a rescue boat for each fishing harbor around Oma and Mutsu Bay. Grants run for five years, and each harbor must report losses and repairs to the coast guard every year. The Country Initiative sponsors it.",
+    "favorability_delta_supportive": 3,
+    "favorability_delta_opposed": -2,
+    "favorability_delta_neutral": 0,
+    "influence_bonus_reputation": null,
+    "influence_bonus_party_support": null,
+    "vote_requirement": null,
+    "proponent_party": "PT06",
+    "stakeholders_override": null,
+    "who_gains": "Fishing crews and their families, harbor towns that lose boats to storms, and coast guard rescue teams that now arrive late",
+    "who_pays": "Taxpayers who carry five years of grants, seabed and shoreline interests that object to new concrete, and harbors left off the first list",
+    "case_for": "A harbor with working lights and a rescue boat saves crews that no insurance payment can replace.",
+    "case_against": "Grants for concrete can run past their budget, and a harbor list drawn in Aomori may favor the well connected.",
+    "main_risk": "One overrun at a single breakwater and the sponsors answer for every cost in the bay.",
+    "middle_ground": "Fund rescue boats and lights first, hold the breakwaters until an audit, and publish the harbor list every year.",
+    "decision_scene": null,
+    "positions": [
+      {
+        "bill_id": "BI67",
+        "party_id": "PT01",
+        "votes_yes": 12,
+        "votes_no": 7,
+        "votes_abstain": 0,
+        "disposition": "Supportive",
+        "cue_text": "Crews who fish the bay deserve a harbor that holds.",
+        "salience": 150
+      },
+      {
+        "bill_id": "BI67",
+        "party_id": "PT02",
+        "votes_yes": 8,
+        "votes_no": 6,
+        "votes_abstain": 0,
+        "disposition": "Neutral",
+        "cue_text": "Safety is a duty. A blank check is not.",
+        "salience": 100
+      },
+      {
+        "bill_id": "BI67",
+        "party_id": "PT03",
+        "votes_yes": 12,
+        "votes_no": 13,
+        "votes_abstain": 2,
+        "disposition": "Neutral",
+        "cue_text": "Back the crews, but count the concrete.",
+        "salience": 150
+      },
+      {
+        "bill_id": "BI67",
+        "party_id": "PT04",
+        "votes_yes": 4,
+        "votes_no": 0,
+        "votes_abstain": 1,
+        "disposition": "Supportive",
+        "cue_text": "Publish the harbor list and fund the rescue boats.",
+        "salience": 40
+      },
+      {
+        "bill_id": "BI67",
+        "party_id": "PT05",
+        "votes_yes": 6,
+        "votes_no": 17,
+        "votes_abstain": 2,
+        "disposition": "Opposed",
+        "cue_text": "Concrete without a cap is waste on a grand scale.",
+        "salience": 300
+      },
+      {
+        "bill_id": "BI67",
+        "party_id": "PT06",
+        "votes_yes": 5,
+        "votes_no": 2,
+        "votes_abstain": 4,
+        "disposition": "Supportive",
+        "cue_text": "The bay feeds our towns. Let us keep its crews alive.",
+        "salience": 350
+      }
+    ]
+  },
+  "BI68": {
+    "bill_id": "BI68",
+    "bill_name": "Towada Seasonal Agricultural Worker Visa Act",
+    "bill_description": "Creates a seasonal visa for foreign pickers in Towada's apple and garlic harvest, valid for one season at a time. Employers must meet a wage floor, provide inspected housing and post every vacancy locally first. The Keizaijiyuutou sponsors it.",
+    "favorability_delta_supportive": 3,
+    "favorability_delta_opposed": -2,
+    "favorability_delta_neutral": 0,
+    "influence_bonus_reputation": null,
+    "influence_bonus_party_support": null,
+    "vote_requirement": null,
+    "proponent_party": "PT05",
+    "stakeholders_override": null,
+    "who_gains": "Orchard and garlic growers who cannot fill their ladders, licensed brokers, and foreign pickers who want legal seasonal work",
+    "who_pays": "Local workers who fear lower wages, villages that carry the housing and school costs, and taxpayers who fund the inspections",
+    "case_for": "Fruit that rots on the branch pays nobody, and a visa with a wage floor protects both the grower and the picker.",
+    "case_against": "Cheap seasonal labor can undercut local wages, and brokers have a record of cutting corners on housing.",
+    "main_risk": "One broker who cheats a crew of pickers and the sponsors answer for every complaint in the prefecture.",
+    "middle_ground": "Cap permits at the posted vacancy count, inspect housing before arrival, and review the visa after two seasons.",
+    "decision_scene": null,
+    "positions": [
+      {
+        "bill_id": "BI68",
+        "party_id": "PT01",
+        "votes_yes": 4,
+        "votes_no": 14,
+        "votes_abstain": 1,
+        "disposition": "Opposed",
+        "cue_text": "No worker should pick for less than a neighbor would.",
+        "salience": 250
+      },
+      {
+        "bill_id": "BI68",
+        "party_id": "PT02",
+        "votes_yes": 5,
+        "votes_no": 7,
+        "votes_abstain": 2,
+        "disposition": "Neutral",
+        "cue_text": "Honor the harvest, but protect the village.",
+        "salience": 100
+      },
+      {
+        "bill_id": "BI68",
+        "party_id": "PT03",
+        "votes_yes": 20,
+        "votes_no": 5,
+        "votes_abstain": 2,
+        "disposition": "Supportive",
+        "cue_text": "Let the orchards run, and let the wages hold.",
+        "salience": 250
+      },
+      {
+        "bill_id": "BI68",
+        "party_id": "PT04",
+        "votes_yes": 0,
+        "votes_no": 5,
+        "votes_abstain": 0,
+        "disposition": "Opposed",
+        "cue_text": "Publish the wage floor and the vacancy count first.",
+        "salience": 40
+      },
+      {
+        "bill_id": "BI68",
+        "party_id": "PT05",
+        "votes_yes": 20,
+        "votes_no": 3,
+        "votes_abstain": 2,
+        "disposition": "Supportive",
+        "cue_text": "Fruit left to rot is wealth thrown away.",
+        "salience": 300
+      },
+      {
+        "bill_id": "BI68",
+        "party_id": "PT06",
+        "votes_yes": 5,
+        "votes_no": 5,
+        "votes_abstain": 1,
+        "disposition": "Neutral",
+        "cue_text": "The harvest matters, but so do local jobs.",
+        "salience": 150
+      }
+    ]
   }
 }

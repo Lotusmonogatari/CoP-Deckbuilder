@@ -3940,5 +3940,573 @@
     "xp": null,
     "campaign_fund": null,
     "note": "Draft 2026-12-15: mirrors the passed row at about a third of the size. All draft numbers. The protest event (EV141) adds its own standing swings when the regulation fails."
+  },
+  {
+    "law_id": "LW120",
+    "bill_id": "BI61",
+    "outcome": "Passed",
+    "timing": "Once",
+    "effects": [
+      {
+        "target": "BO14",
+        "delta": 3
+      },
+      {
+        "target": "BO07",
+        "delta": 3
+      },
+      {
+        "target": "BO30",
+        "delta": 2
+      },
+      {
+        "target": "BO04",
+        "delta": 2
+      },
+      {
+        "target": "BO23",
+        "delta": -2
+      },
+      {
+        "target": "BO27",
+        "delta": -2
+      }
+    ],
+    "constituency_support": null,
+    "reputation": null,
+    "funds": null,
+    "party_support": null,
+    "xp": 5.0,
+    "campaign_fund": null,
+    "note": "Draft 2026-12-15: stake organizations BO14, BO07, BO30, BO04, BO23, BO27. XP 5 is my draft. No segment codes."
+  },
+  {
+    "law_id": "LW121",
+    "bill_id": "BI61",
+    "outcome": "Failed",
+    "timing": "Once",
+    "effects": [
+      {
+        "target": "BO14",
+        "delta": -1
+      },
+      {
+        "target": "BO07",
+        "delta": -1
+      },
+      {
+        "target": "BO30",
+        "delta": -1
+      },
+      {
+        "target": "BO04",
+        "delta": -1
+      },
+      {
+        "target": "BO23",
+        "delta": 1
+      },
+      {
+        "target": "BO27",
+        "delta": 1
+      }
+    ],
+    "constituency_support": null,
+    "reputation": null,
+    "funds": null,
+    "party_support": null,
+    "xp": null,
+    "campaign_fund": null,
+    "note": "Draft 2026-12-15: mirrors the passed row at about a third of the size. Draft numbers."
+  },
+  {
+    "law_id": "LW122",
+    "bill_id": "BI62",
+    "outcome": "Passed",
+    "timing": "Once",
+    "effects": [
+      {
+        "target": "BO10",
+        "delta": 3
+      },
+      {
+        "target": "BO30",
+        "delta": 2
+      },
+      {
+        "target": "BO28",
+        "delta": -3
+      },
+      {
+        "target": "BO07",
+        "delta": -3
+      },
+      {
+        "target": "BO29",
+        "delta": -2
+      }
+    ],
+    "constituency_support": null,
+    "reputation": null,
+    "funds": null,
+    "party_support": null,
+    "xp": 5.0,
+    "campaign_fund": null,
+    "note": "Draft 2026-12-15: stake organizations BO10, BO30, BO28, BO07, BO29. XP 5 is my draft. No segment codes."
+  },
+  {
+    "law_id": "LW123",
+    "bill_id": "BI62",
+    "outcome": "Failed",
+    "timing": "Once",
+    "effects": [
+      {
+        "target": "BO10",
+        "delta": -1
+      },
+      {
+        "target": "BO30",
+        "delta": -1
+      },
+      {
+        "target": "BO28",
+        "delta": 1
+      },
+      {
+        "target": "BO07",
+        "delta": 1
+      },
+      {
+        "target": "BO29",
+        "delta": 1
+      }
+    ],
+    "constituency_support": null,
+    "reputation": null,
+    "funds": null,
+    "party_support": null,
+    "xp": null,
+    "campaign_fund": null,
+    "note": "Draft 2026-12-15: mirrors the passed row at about a third of the size. Draft numbers."
+  },
+  {
+    "law_id": "LW124",
+    "bill_id": "BI63",
+    "outcome": "Passed",
+    "timing": "Once",
+    "effects": [
+      {
+        "target": "BO09",
+        "delta": 3
+      },
+      {
+        "target": "BO07",
+        "delta": 2
+      },
+      {
+        "target": "BO22",
+        "delta": 2
+      },
+      {
+        "target": "BO05",
+        "delta": -3
+      },
+      {
+        "target": "BO24",
+        "delta": -2
+      }
+    ],
+    "constituency_support": null,
+    "reputation": null,
+    "funds": null,
+    "party_support": null,
+    "xp": 5.0,
+    "campaign_fund": null,
+    "note": "Draft 2026-12-15: stake organizations BO09, BO07, BO22, BO05, BO24. XP 5 is my draft. No segment codes."
+  },
+  {
+    "law_id": "LW125",
+    "bill_id": "BI63",
+    "outcome": "Failed",
+    "timing": "Once",
+    "effects": [
+      {
+        "target": "BO09",
+        "delta": -1
+      },
+      {
+        "target": "BO07",
+        "delta": -1
+      },
+      {
+        "target": "BO22",
+        "delta": -1
+      },
+      {
+        "target": "BO05",
+        "delta": 1
+      },
+      {
+        "target": "BO24",
+        "delta": 1
+      }
+    ],
+    "constituency_support": null,
+    "reputation": null,
+    "funds": null,
+    "party_support": null,
+    "xp": null,
+    "campaign_fund": null,
+    "note": "Draft 2026-12-15: mirrors the passed row at about a third of the size. Draft numbers."
+  },
+  {
+    "law_id": "LW126",
+    "bill_id": "BI64",
+    "outcome": "Passed",
+    "timing": "Once",
+    "effects": [
+      {
+        "target": "BO05",
+        "delta": 3
+      },
+      {
+        "target": "BO24",
+        "delta": 2
+      },
+      {
+        "target": "BO09",
+        "delta": -3
+      },
+      {
+        "target": "BO07",
+        "delta": -2
+      },
+      {
+        "target": "BO15",
+        "delta": -2
+      }
+    ],
+    "constituency_support": null,
+    "reputation": null,
+    "funds": null,
+    "party_support": null,
+    "xp": 5.0,
+    "campaign_fund": null,
+    "note": "Draft 2026-12-15: stake organizations BO05, BO24, BO09, BO07, BO15. XP 5 is my draft. No segment codes."
+  },
+  {
+    "law_id": "LW127",
+    "bill_id": "BI64",
+    "outcome": "Failed",
+    "timing": "Once",
+    "effects": [
+      {
+        "target": "BO05",
+        "delta": -1
+      },
+      {
+        "target": "BO24",
+        "delta": -1
+      },
+      {
+        "target": "BO09",
+        "delta": 1
+      },
+      {
+        "target": "BO07",
+        "delta": 1
+      },
+      {
+        "target": "BO15",
+        "delta": 1
+      }
+    ],
+    "constituency_support": null,
+    "reputation": null,
+    "funds": null,
+    "party_support": null,
+    "xp": null,
+    "campaign_fund": null,
+    "note": "Draft 2026-12-15: mirrors the passed row at about a third of the size. Draft numbers."
+  },
+  {
+    "law_id": "LW128",
+    "bill_id": "BI65",
+    "outcome": "Passed",
+    "timing": "Once",
+    "effects": [
+      {
+        "target": "BO16",
+        "delta": 3
+      },
+      {
+        "target": "BO24",
+        "delta": 2
+      },
+      {
+        "target": "BO05",
+        "delta": 2
+      },
+      {
+        "target": "BO10",
+        "delta": -3
+      },
+      {
+        "target": "BO30",
+        "delta": -3
+      }
+    ],
+    "constituency_support": null,
+    "reputation": null,
+    "funds": null,
+    "party_support": null,
+    "xp": 5.0,
+    "campaign_fund": null,
+    "note": "Draft 2026-12-15: stake organizations BO16, BO24, BO05, BO10, BO30. XP 5 is my draft. No segment codes."
+  },
+  {
+    "law_id": "LW129",
+    "bill_id": "BI65",
+    "outcome": "Failed",
+    "timing": "Once",
+    "effects": [
+      {
+        "target": "BO16",
+        "delta": -1
+      },
+      {
+        "target": "BO24",
+        "delta": -1
+      },
+      {
+        "target": "BO05",
+        "delta": -1
+      },
+      {
+        "target": "BO10",
+        "delta": 1
+      },
+      {
+        "target": "BO30",
+        "delta": 1
+      }
+    ],
+    "constituency_support": null,
+    "reputation": null,
+    "funds": null,
+    "party_support": null,
+    "xp": null,
+    "campaign_fund": null,
+    "note": "Draft 2026-12-15: mirrors the passed row at about a third of the size. Draft numbers."
+  },
+  {
+    "law_id": "LW130",
+    "bill_id": "BI66",
+    "outcome": "Passed",
+    "timing": "Once",
+    "effects": [
+      {
+        "target": "BO09",
+        "delta": 3
+      },
+      {
+        "target": "BO04",
+        "delta": 2
+      },
+      {
+        "target": "BO05",
+        "delta": -3
+      },
+      {
+        "target": "BO24",
+        "delta": -2
+      },
+      {
+        "target": "BO07",
+        "delta": -2
+      }
+    ],
+    "constituency_support": null,
+    "reputation": null,
+    "funds": null,
+    "party_support": null,
+    "xp": 5.0,
+    "campaign_fund": null,
+    "note": "Draft 2026-12-15: stake organizations BO09, BO04, BO05, BO24, BO07. XP 5 is my draft. No segment codes."
+  },
+  {
+    "law_id": "LW131",
+    "bill_id": "BI66",
+    "outcome": "Failed",
+    "timing": "Once",
+    "effects": [
+      {
+        "target": "BO09",
+        "delta": -1
+      },
+      {
+        "target": "BO04",
+        "delta": -1
+      },
+      {
+        "target": "BO05",
+        "delta": 1
+      },
+      {
+        "target": "BO24",
+        "delta": 1
+      },
+      {
+        "target": "BO07",
+        "delta": 1
+      }
+    ],
+    "constituency_support": null,
+    "reputation": null,
+    "funds": null,
+    "party_support": null,
+    "xp": null,
+    "campaign_fund": null,
+    "note": "Draft 2026-12-15: mirrors the passed row at about a third of the size. Draft numbers."
+  },
+  {
+    "law_id": "LW132",
+    "bill_id": "BI67",
+    "outcome": "Passed",
+    "timing": "Once",
+    "effects": [
+      {
+        "target": "BO07",
+        "delta": 3
+      },
+      {
+        "target": "BO04",
+        "delta": 2
+      },
+      {
+        "target": "BO30",
+        "delta": 2
+      },
+      {
+        "target": "BO23",
+        "delta": -3
+      },
+      {
+        "target": "BO27",
+        "delta": -2
+      }
+    ],
+    "constituency_support": null,
+    "reputation": null,
+    "funds": null,
+    "party_support": null,
+    "xp": 5.0,
+    "campaign_fund": null,
+    "note": "Draft 2026-12-15: stake organizations BO07, BO04, BO30, BO23, BO27. XP 5 is my draft. No segment codes."
+  },
+  {
+    "law_id": "LW133",
+    "bill_id": "BI67",
+    "outcome": "Failed",
+    "timing": "Once",
+    "effects": [
+      {
+        "target": "BO07",
+        "delta": -1
+      },
+      {
+        "target": "BO04",
+        "delta": -1
+      },
+      {
+        "target": "BO30",
+        "delta": -1
+      },
+      {
+        "target": "BO23",
+        "delta": 1
+      },
+      {
+        "target": "BO27",
+        "delta": 1
+      }
+    ],
+    "constituency_support": null,
+    "reputation": null,
+    "funds": null,
+    "party_support": null,
+    "xp": null,
+    "campaign_fund": null,
+    "note": "Draft 2026-12-15: mirrors the passed row at about a third of the size. Draft numbers."
+  },
+  {
+    "law_id": "LW134",
+    "bill_id": "BI68",
+    "outcome": "Passed",
+    "timing": "Once",
+    "effects": [
+      {
+        "target": "BO10",
+        "delta": 3
+      },
+      {
+        "target": "BO30",
+        "delta": 2
+      },
+      {
+        "target": "BO25",
+        "delta": 2
+      },
+      {
+        "target": "BO09",
+        "delta": -3
+      },
+      {
+        "target": "BO15",
+        "delta": -2
+      }
+    ],
+    "constituency_support": null,
+    "reputation": null,
+    "funds": null,
+    "party_support": null,
+    "xp": 5.0,
+    "campaign_fund": null,
+    "note": "Draft 2026-12-15: stake organizations BO10, BO30, BO25, BO09, BO15. XP 5 is my draft. No segment codes."
+  },
+  {
+    "law_id": "LW135",
+    "bill_id": "BI68",
+    "outcome": "Failed",
+    "timing": "Once",
+    "effects": [
+      {
+        "target": "BO10",
+        "delta": -1
+      },
+      {
+        "target": "BO30",
+        "delta": -1
+      },
+      {
+        "target": "BO25",
+        "delta": -1
+      },
+      {
+        "target": "BO09",
+        "delta": 1
+      },
+      {
+        "target": "BO15",
+        "delta": 1
+      }
+    ],
+    "constituency_support": null,
+    "reputation": null,
+    "funds": null,
+    "party_support": null,
+    "xp": null,
+    "campaign_fund": null,
+    "note": "Draft 2026-12-15: mirrors the passed row at about a third of the size. Draft numbers."
   }
 ]

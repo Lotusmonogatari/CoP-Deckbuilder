@@ -2353,5 +2353,125 @@
     "level_id": "LV132",
     "role": "District Representative",
     "cue_text": "Shopkeepers worry about space and fines, and Dog Man speaks up for the families. Hear both before you commit."
+  },
+  {
+    "level_id": "LV133",
+    "role": "Policy Research Assistant",
+    "cue_text": "Island families, fishers and rural councils back the guarantee. The Taxpayers' Alliance and urban neighborhoods will ask who pays."
+  },
+  {
+    "level_id": "LV133",
+    "role": "Media Spokesperson",
+    "cue_text": "Reporters will ask about the winter cancellations first. Expect the cost question right after."
+  },
+  {
+    "level_id": "LV133",
+    "role": "District Representative",
+    "cue_text": "Wakkanai has watched the crossings thin for years. Hear the ferry captain and the island elder before you commit."
+  },
+  {
+    "level_id": "LV134",
+    "role": "Policy Research Assistant",
+    "cue_text": "Dairy farms and farm cooperatives back the bill. The Ainu Community Council and the Fisheries Cooperative will warn about runoff."
+  },
+  {
+    "level_id": "LV134",
+    "role": "Media Spokesperson",
+    "cue_text": "Reporters will ask about the kelp beds first. Expect a photograph of the wetland by the end of the week."
+  },
+  {
+    "level_id": "LV134",
+    "role": "District Representative",
+    "cue_text": "The dairy farmers are loyal and tired, and the fishers have long memories. Hear the farmer and the Sirur envoy before you commit."
+  },
+  {
+    "level_id": "LV135",
+    "role": "Policy Research Assistant",
+    "cue_text": "Port workers, fishers and veterans back the inspections. The Chamber of Commerce and the financial industry will warn about delays."
+  },
+  {
+    "level_id": "LV135",
+    "role": "Media Spokesperson",
+    "cue_text": "Reporters will ask about the last detained vessel first. Expect a shipper to be on the evening news."
+  },
+  {
+    "level_id": "LV135",
+    "role": "District Representative",
+    "cue_text": "Tomakomai lives on its port, and every dockhand has an opinion. Hear the boat captain and the line supervisor before you commit."
+  },
+  {
+    "level_id": "LV136",
+    "role": "Policy Research Assistant",
+    "cue_text": "The Chamber of Commerce and the financial industry back the lease. The Labor Federation and the fishers will warn about layoffs and dredging."
+  },
+  {
+    "level_id": "LV136",
+    "role": "Media Spokesperson",
+    "cue_text": "Reporters will ask who the operator answers to first. Expect a union rally by the end of the week."
+  },
+  {
+    "level_id": "LV136",
+    "role": "District Representative",
+    "cue_text": "Tomakomai's terminal workers are loyal and worried. Hear the fisherman and the trader before you commit."
+  },
+  {
+    "level_id": "LV137",
+    "role": "Policy Research Assistant",
+    "cue_text": "The Innovation Society, investors and growers back the bill. The Agricultural Cooperatives and the Rural Revitalization Council will warn about absentee owners."
+  },
+  {
+    "level_id": "LV137",
+    "role": "Media Spokesperson",
+    "cue_text": "Reporters will ask about the first company to buy. Expect a young farmer on the evening news by the end of the week."
+  },
+  {
+    "level_id": "LV137",
+    "role": "District Representative",
+    "cue_text": "Teine's market gardeners are proud and short on capital. Hear the greenhouse grower and the young farmer before you commit."
+  },
+  {
+    "level_id": "LV138",
+    "role": "Policy Research Assistant",
+    "cue_text": "Port workers and mayors back the corporation. The Chamber of Commerce and the financial industry will warn about the buyout."
+  },
+  {
+    "level_id": "LV138",
+    "role": "Media Spokesperson",
+    "cue_text": "Reporters will ask about the buyout price first. Expect a shipper to be on the evening news by the end of the week."
+  },
+  {
+    "level_id": "LV138",
+    "role": "District Representative",
+    "cue_text": "The New Port feeds half of Ishikari, and the salmon netters have long memories. Hear the netter and the shop owner before you commit."
+  },
+  {
+    "level_id": "LV139",
+    "role": "Policy Research Assistant",
+    "cue_text": "Fishing cooperatives and coastal mayors back the grants. Budget watchers and shoreline groups will warn about overruns."
+  },
+  {
+    "level_id": "LV139",
+    "role": "Media Spokesperson",
+    "cue_text": "Reporters will ask about the lost boats first. Expect a skipper on the evening news by the end of the week."
+  },
+  {
+    "level_id": "LV139",
+    "role": "District Representative",
+    "cue_text": "Noheji sits on the bay, and every family there knows a crew that never came home. Hear the skipper and the taxpayer before you commit."
+  },
+  {
+    "level_id": "LV140",
+    "role": "Policy Research Assistant",
+    "cue_text": "Growers and the Innovation Society back the visa. Workers' groups and village councils will warn about wages and housing."
+  },
+  {
+    "level_id": "LV140",
+    "role": "Media Spokesperson",
+    "cue_text": "Reporters will ask about the first broker to be licensed. Expect a picker on the evening news by the end of the week."
+  },
+  {
+    "level_id": "LV140",
+    "role": "District Representative",
+    "cue_text": "Noheji's orchards borrow pickers every autumn, and its families know the wage that follows. Hear the grower and the local picker before you commit."
   }
 ]
