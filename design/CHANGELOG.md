@@ -3728,3 +3728,15 @@ The real university name in six BI15 cue cells became "Yezo National University"
 ## BI51/BI52 numbers approved and the BI62 to BI68 room-line pass (2026-12-16, Cameron)
 
 LW136 to LW139 now carry Cameron's edits (Chamber of Commerce ±5, Agricultural Cooperatives ±10). In BI62 to BI68, 197 repeated room-line frames ("Friends, shall we tell...", "Whose side are you on...", "Word is that claim...", "Halfway, yes, if...") were reworded to fit each bill, and 12 "could still be added" lines became "Rumor has it ... may yet be added". About 40 harmless room lines with " still " remain. Checks (quick tier): export "No errors"; `tools/content_tests.sh` 1,160 pass; full gate and click tests not run.
+
+## Guidance documents refreshed and superseded papers removed (2026-12-16, Cameron)
+
+Cameron asked for all guidance brought up to date and old documents deleted ("superseded papers only", "all core guides").
+
+| Area | What changed |
+|---|---|
+| Refreshed | `NEW_CHAT_STARTUP.md` (rewritten: current counts, document map, bill-import section, 20 pitfalls, open items), `CLAUDE.md` (snapshot counts, shorter verification notes, change-log index cut to the latest 20), `GAME_DESIGN.md` (counts, two save files, music, Floor Debate and vote reading, bill return rules, two offices, venues, Decision! scenes, campaign), `CONTENT_GUIDE.md` and `GAME_SYSTEMS.md` headers, `README.md` (gate times, working papers) |
+| Deleted (23 files, all in git history) | Finished build plans and prompts in `design/proposals/` (P9, P10, P12 to P16, P20, P21, phased plan, Two Offices build plan, patron bills plan, content review plan, writing review plan, code simplification plan, roadmap), `BALANCE_AUDIT_2026-10-18.md`, `NEW_CHAT_PROMPT_2026-11-20.md`, `design/archive/` (three draft workbooks), and the two older Content Expansion Templates (v1.5 is kept) |
+| Kept | Specs of live systems, rubrics, bench data, `economy/`, `reference/`, `brand/`, `prompts/`, the voice guide, canon rulings |
+| Code touched | Two comments pointing at deleted plans (`tools/export_data.py`, `tools/content_lint.py`); no behavior change |
+| Checks | Tier: no checks. `python3 tools/export_data.py` says "No errors". Not run: GUT, click tests, full gate. Some other code comments still name deleted plans; they are history notes only |

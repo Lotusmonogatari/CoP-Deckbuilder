@@ -358,3 +358,7 @@ Cameron's van pictures (`assets/campaign/PCxx_VAN_1` to `_3`) replace it, so `va
 ## Not a candidate: the 300 staff Floor Debate lines (corrected 2026-12-08)
 
 TD3095 to TD3394 were Claude's 12-07 drafts of the staff briefings before each Floor Debate (speakers SF01 and SF08, replies by the player), six per stage. They are **not** whip lines. An earlier note here called them duplicate whip lines and suggested retiring them; Cameron corrected that (2026-12-08). Cameron then rewrote all 300 himself in his 2026-12-08 workbook, so nothing is left to decide here.
+
+## Done 2026-12-16
+
+Cameron approved removing superseded papers: finished plans and prompts in `design/proposals/`, the 2026-10-18 balance audit, the 2026-11-20 chat prompt, `design/archive/` and the two older Content Expansion Templates. Still open: 23 old remote branches (`feature/*`, `fix/*`, `docs/*`, `claude/focused-rubin-dz896z`) are far behind `main` and their work is already in it; deleting them needs Cameron's say-so. Duplicate icon prompt files (`ICON_PROMPT.md`, `ICON_ART_PROMPT.md`, `ICON_PROMPT_AUDIENCE.md`, `ICON_GENERATION_BRIEF.md`) are candidates to merge.

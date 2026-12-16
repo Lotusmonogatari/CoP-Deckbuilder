@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Mechanical checks over every content text in data/*.json (2026-10-23).
 
-Pass 1 of the content review (design/proposals/CONTENT_REVIEW_PLAN_2026-10-23.md):
+Pass 1 of the content review (a finished plan, removed 2026-12-16; see git history):
 doubled words, double spaces, stray punctuation, unfilled placeholders,
 British spellings, over-long lines and exact duplicates inside a group. It
 only reads; it prints one line per finding: file | id | field | problem | text.

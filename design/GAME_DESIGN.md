@@ -1,6 +1,6 @@
 # Coliseum of Parliament — Game Design, As It Currently Stands
 
-*A description of what the game does and how its systems connect, written for a reader rather than a build tool. **Refreshed 2026-10-29; brought up to date 2026-11-06.** Counts: 70 cards, 131 opponents, 101 levels, 273 stages, 32 organizations, 53 backings, 6 real parties, 50 Floor Vote bills, 166 visitors, 56 events, 34 shop items, 21 staff. Numbers marked "first draft" are Cameron's to retune. Where a system is designed but not yet doing anything, that is said at the point it comes up and gathered again at the end. For the exact rules, numbers and every piece of state see `design/GAME_SYSTEMS.md`; for how the player must be told things see `design/INFORMATION_STANDARDS.md`; for the code see `design/ARCHITECTURE.md`; for how to add content see `design/CONTENT_GUIDE.md`; for the day-to-day state see `design/NEW_CHAT_STARTUP.md`; for recent changes see `design/CHANGELOG.md`.*
+*A description of what the game does and how its systems connect, written for a reader rather than a build tool. **Refreshed 2026-12-16.** Counts: 70 cards, 134 opponents, 140 levels, 433 stages, 32 organizations, 53 backings, 6 real parties, 68 Floor Vote bills, 216 visitors, 133 events, 44 shop items, 21 staff. Numbers marked "first draft" are Cameron's to retune. Where a system is designed but not yet doing anything, that is said at the point it comes up and gathered again at the end. For the exact rules, numbers and every piece of state see `design/GAME_SYSTEMS.md`; for how the player must be told things see `design/INFORMATION_STANDARDS.md`; for the code see `design/ARCHITECTURE.md`; for how to add content see `design/CONTENT_GUIDE.md`; for the day-to-day state see `design/NEW_CHAT_STARTUP.md`; for recent changes see `design/CHANGELOG.md`.*
 
 ## In one page
 
@@ -8,7 +8,7 @@
 |---|---|---|
 | **The fight** | A turn-based card battle in a room (committee, floor, caucus, press, town hall, TV, lobbyist, study session), or a vote | A win or loss, and what the audience thought of your answers |
 | **Standing** | What 32 organizations, 6 parties and your four meta numbers think of you | Backings, opening positions, whether bills can be carried, the vote itself |
-| **Bills and votes** | 50 real bills in the Floor Vote, plus sponsored and self-drafted bills | Laws that change standing again |
+| **Bills and votes** | 68 bills (BI01 to BI68) in the Floor Vote, plus sponsored and self-drafted bills | Laws that change standing again |
 | **The Office** | Rhetoric Training, staff, the Marketplace, backings, deck, appearance | Strength for the next level |
 | **The week** | Hours, a work week and weekend, party dues, awareness, events | Pressure and opportunity between levels |
 
@@ -54,7 +54,7 @@ A **level** is an ordered chain of up to ten rooms, with its own tier, cooldown 
 | Kind | What it is |
 |---|---|
 | Ordinary levels (30) | Chains of generic rooms around a policy theme |
-| **Bill levels (50)** | Built around one Floor Vote bill. **Every room is a bill-specific copy of its generic room** ("Town Hall on Ainu Heritage and Language"), with its own questions, cues, transitions, a visitor for that bill's Office Hours, and a final vote. Half are hidden until found (below) |
+| **Bill levels (68, one per Floor Vote bill)** | Built around one Floor Vote bill. **Every room is a bill-specific copy of its generic room** ("Town Hall on Ainu Heritage and Language"), with its own questions, cues, transitions, a visitor for that bill's Office Hours, and a final vote. Half are hidden until found (below) |
 | Urgent matters (2) | A Constituency Town Hall and a Party Steering Committee check-in that appear when your numbers fall (below) |
 | **Outings (13)** | One-room, weekend-ready levels: a quiet word with a lobbyist, weekend Office Hours, a press gaggle, a town hall, a study evening, a late TV interview, three festivals (local, autumn harvest, winter snow), a walkabout, a clinic day, a school visit, a farmers' market |
 | Sponsored and drafted bills | Built during a run from an organization's request or from parts you pick (below); never in the ordinary list |
@@ -94,7 +94,7 @@ This is the second interdependence: **who you please in one room can make a late
 
 ## National Assembly Floor Voting
 
-Not a battle: one choice against one real bill, drawn from 50. You cast **Aye, Nay or Abstain**, and the chamber's other 100 seats fall the way each of the six parties' own baked-in split leans. A bill passes only if **Yes reaches 51 of the 101, abstentions counting against it**, and some bills need a supermajority.
+Not a battle: one choice against one bill, drawn from 68. You cast **Aye, Nay or Abstain**, and the chamber's other 100 seats fall the way each of the six parties' own baked-in split leans. A bill passes only if **Yes reaches 51 of the 101, abstentions counting against it**, and some bills need a supermajority.
 
 Your own seat sits wherever your party's majority sits, and voting otherwise moves exactly that one seat. Four things can move more:
 
@@ -103,7 +103,7 @@ Your own seat sits wherever your party's majority sits, and voting otherwise mov
 - **The influence swing.** A strong enough legislator can swing other parties' seats, gated behind hard thresholds (16 rows are enabled today: Reputation, several organization standings, some scoped to specific parties). The gate is an AND: every row must clear. Each party resists by its own resistance. The vote screen says whether you are ready and previews what each choice would do.
 - **Members won over and lobbyists working against you** (from sponsored-bill levels below) add or remove seats outside the gate.
 
-A flipped bill can show a cutscene line and carry a bonus. Every vote goes into **Legislative Work** (the record of laws; the code calls it the statute book), and each bill's **Law Effects** then change standing, meta numbers and Funds once or at the end of every later level. A bill you carried for an organization says so in its own pop-up, with that organization's comment on how it went. House rule: every organization is pleased by at least one outcome and annoyed by at least one.
+Every bill level ends in its own **Floor Debate** (two hours), and before the vote the player can **read the vote**: the projection is a best guess with a band of doubt that narrows as rooms are won and research is done (a briefing plays after each won Committee and Caucus). A flipped bill can show a cutscene line and carry a bonus. A bill that fails returns to the list by its result: passed bills or those that failed with 51 or more Nays never return; others return after six months of game time. Every vote goes into **Legislative Work** (the record of laws; the code calls it the statute book), and each bill's **Law Effects** then change standing, meta numbers and Funds once or at the end of every later level. A bill you carried for an organization says so in its own pop-up, with that organization's comment on how it went. House rule: every organization is pleased by at least one outcome and annoyed by at least one.
 
 ## Sponsored and drafted bills
 
@@ -141,6 +141,13 @@ The game has a calendar, kept in hours.
 - **Slips, Blunders!, Rumors! and Scandals!** Gaffes pile up over a run. Past a threshold a **Blunder!** may land: District and National awareness fall unless a Media Spokesperson (for Political Capital) heads it off. A Blunder! can leave a **Rumor!** or, less often, a **Scandal!**: an accuser from the organization that likes you least, in a paper, with a sentence. You answer with **credibility** (how far the five groups who watch you take your word), or Political Capital through the spokesperson, or a favor a colleague owes; half an answer halves the damage; or you let it stand and it costs Reputation and standing. A Rumor! left alone grows into a Scandal! after two weeks. A colleague's accusation can be answered by lending your credibility, and they then owe you a favor.
 - **The Office ticker and notices** speak a line of news or flavor under conditions: staff, thresholds, a bill passed or failed, a weekday or date range, a story you made.
 
+## Two offices, a Library and a campaign
+
+- **Two offices.** The player works from the Capitol (Sapporo) or a District office (Noheji, Akeno Shinmachi, Teine Ward or Daikoku, by protagonist). Levels, events, promises, notices and visitors belong to one office; moving between them is a trip by train, car or plane from a station and spends hours (the rail pass makes it cheap). Place names fill in from the chosen protagonist.
+- **The Capitol and its venues.** Between levels the player can step out to the Cafeteria, the Gardens, the Library (a Codex of laws, records, organizations, songs and a reference desk), the Speech Coach, the Sapporo Stage, and in the District an old shrine and a shotengai. Each venue has costed activities, area people who speak in passing, and milestone gifts.
+- **Decision! scenes.** Dated or optional scenes wrap an event with a speaker, follow-ups and consequences (a level, a stage, a named vote, an unlock): the Prime Minister's address, the CPTPP sequence with two whips and two votes, and Campaign Moment! scenes.
+- **Campaign and elections.** Election cycles bring the Candidate Selection card, polls, a Campaign Office (campaign fund, staff, van and Donate) and an end of the run for a player who is not selected or steps aside. **Political Capital** decays and buys a Media Spokesperson and other sinks. Election Day results for a selected player are still a stub (below).
+
 ## The Office loop
 
 Between levels the Office turns a level's rewards into the next level's capability:
@@ -152,7 +159,7 @@ Between levels the Office turns a level's rewards into the next level's capabili
 - **Boosters.** The backings above, bought here.
 - **The deck.** A fixed number of slots, so unlocking a card means leaving another out; each card has a **View** button showing its front and back.
 - **Appearance and Music.** Decorative packages bought with Funds or XP: an outfit, an upgraded Office, a music theme, a calendar style (Japanese era names or Ainu), a dining room and a walking-tour picture. Each piece is equipped on its own slot. No gameplay effect.
-- **Reputation and Results** holds Important Stakeholders (organizations), Parties, Boosters, Election Strength and **Your Record** (the lifetime tally and why each number last moved). **Administration** holds Save and Load (one automatic slot plus one manual backup), Appearance and Music, text size, New Game, and **How to Play**.
+- **Reputation and Results** holds Important Stakeholders (organizations), Parties, Boosters, Election Strength and **Your Record** (the lifetime tally and why each number last moved). **Administration** holds Save and Load (two save files: the main on every save and a second on every other save, both loadable), Appearance and Music, text size, New Game, and **How to Play**.
 
 ## Choosing who you are
 
@@ -164,12 +171,12 @@ Progress is saved automatically after every stage, whenever the Office opens, an
 
 Characters are drawn large: in a battle the two cutouts fill their half of the art box, and a visitor, visiting member or lobbyist stands 420 by 760. The score bars (a battle's support bar, the vote result bar and the party bars) lean at the same angle as the cue band and carry its thin gold edges; the hand's scroll bar sits above the cards in the same gold. The rules for how the player is told things are in `design/INFORMATION_STANDARDS.md`.
 
-Every picture is found by ID with a fallback, so nothing blocks the game: a card without art shows a shared stand-in; a character with no drawn face for an expression uses a neutral or a plain `ID.png`; a stage's picture is its own, else its family room's. **Outside scenes** (festival, harbor, school, shrine, street, village road in snow, a coastal battery, farm) are generic pictures that events and outings can list in twos and threes, one chosen each time; a picture carrying a term such as *winter* or *snow* is only used when the room or event mentions it. Undrawn outside scenes show the Town Hall. The game is **silent**: every sound is wired to a name and none has a file yet.
+Every picture is found by ID with a fallback, so nothing blocks the game: a card without art shows a shared stand-in; a character with no drawn face for an expression uses a neutral or a plain `ID.png`; a stage's picture is its own, else its family room's. **Outside scenes** (festival, harbor, school, shrine, street, village road in snow, a coastal battery, farm) are generic pictures that events and outings can list in twos and threes, one chosen each time; a picture carrying a term such as *winter* or *snow* is only used when the room or event mentions it. Undrawn outside scenes show the Town Hall. Background music plays from a playlist with five Sound sliders; effects, interface sounds and voices are wired to names and have no files yet, so they are silent.
 
 ## What is designed but not yet doing anything
 
 - **Election Day results:** Election Strength drives the Candidate Selection card, the polls and the Campaign Office, and a player who is Not Selected, or reaches the cycle they step aside from, ends the run. For a selected player Election Day is still a stub that seats them; losing a district seat on low strength, the list-seat safety net and results feeding party and personal success through thresholds are decided in direction but have no numbers yet.
-- **Audio:** the sounds and settings plan exists (`design/proposals/AUDIO_PLAN_2026-10-26.md`); no files and no volume controls yet.
+- **Audio:** the music playlist and sliders are built; effects, interface sounds and voices have no files (`design/proposals/AUDIO_PLAN_2026-10-26.md`).
 - **A real phone build** (iOS and Android) has not been done; layout has been checked only in desktop screenshots at several shapes and text sizes.
 - **Art:** most opponent, visitor and card art, 97 topic-room backgrounds, and the outside scenes not yet drawn.
 - **Cosmetic backgrounds** cover the Office, the dining room, the walking tour and the calendar, not every stage's own background.

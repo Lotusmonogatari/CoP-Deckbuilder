@@ -718,7 +718,7 @@ SHEETS = {
         ],
     },
     # Patron Bills and Custom Bills (2026-10-19, plan: design/proposals/
-    # PATRON_BILLS_BUILD_PLAN_2026-10-19.md). Four new tabs, all optional and
+    # the finished patron-bills plan, in git history). Four new tabs, all optional and
     # shipped small; nothing reads them yet (step 1: schema only).
     #
     # Bill Components: the pieces a bill is assembled from. Each non-party

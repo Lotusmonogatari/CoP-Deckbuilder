@@ -1,6 +1,6 @@
 # Content generation guide: levels, stages, events and what they depend on
 
-**Status: written 2026-10-29; brought up to date 2026-11-30; package rules (BI53 to BI56) added 2026-12-14** (122 levels, 290 stages, 134 opponents, 194 visitors with 581 questions, 52 bills, 127 events, 25 Decision! scenes, 127 Area Characters, 648 venue lines, 92 venue milestones, 107 Party Weekly Targets, the Rumor! and Scandal! pool, 32 organizations; `design/NEW_CHAT_STARTUP.md` keeps the current counts). It replaces the 2026-10-12/13 expansion guide, the content prompts and the visitor-dilemma note (see section 11). Everything an assistant writes is **a draft for Cameron** and never a canon decision.
+**Status: written 2026-10-29; brought up to date 2026-12-16** (140 levels, 433 stages, 134 opponents, 216 visitors with 1,337 questions, 68 bills, 133 events, 29 Decision! scenes, 253 Area Characters, 648 venue lines, 92 venue milestones, 107 Party Weekly Targets, the Rumor! and Scandal! pool, 32 organizations; `design/NEW_CHAT_STARTUP.md` keeps the current counts). It replaces the 2026-10-12/13 expansion guide, the content prompts and the visitor-dilemma note (see section 11). Everything an assistant writes is **a draft for Cameron** and never a canon decision.
 
 Read with: `design/EDITING_TEXT.md` (how to reword existing text, tab by tab), the workbook's **Tone Guide** tab and the header notes on each column, `tools/workbook/README.md` (the editing tool) and `CLAUDE.md` (the brief).
 

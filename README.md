@@ -20,7 +20,7 @@ Cameron (the designer) owns every design and canon decision. `CLAUDE.md` is the 
 
 Open the project in the Godot 4 editor (`project.godot` at the repo root), or run it headless if Godot is on the PATH; `tools/get_godot.sh` downloads one into `.tools/`. The main scene is the Office (`scenes/office_hours/OfficeScreen.tscn`).
 
-To check the whole project in one go (re-exports the workbook, boots the game, compiles every script, runs the GUT tests and clicks through the UI with a real display; needs `xvfb-run`; about 2 minutes):
+To check the whole project in one go (re-exports the workbook, boots the game, compiles every script, runs the GUT tests and clicks through the UI with a real display; needs `xvfb-run`; 15 to 18 minutes; for workbook content only, `tools/content_tests.sh` takes about 3 minutes):
 
 ```
 tools/verify.sh            # everything
@@ -38,4 +38,4 @@ tools/verify.sh --quick    # data, boot, compile and unit tests only
 | `scripts/ui/`, `scenes/` | Everything the player sees |
 | `tests/` | GUT unit tests, and real click-driven tests under `tests/interaction/` |
 | `tools/` | The workbook exporter and editor, verification, bots and audits, theme and scene builders |
-| `design/proposals/`, `design/review/`, `design/bench/` | Working papers: plans, reviews and benchmark results kept for the record (several are historical; see `design/CLEANUP_CANDIDATES.md`) |
+| `design/proposals/`, `design/review/`, `design/bench/` | Working papers the code or tools still read, plus specs of live systems (finished plans and old audits were removed 2026-12-16) |
