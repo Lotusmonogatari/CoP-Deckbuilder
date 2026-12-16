@@ -40488,5 +40488,395 @@
     "bill_id": "BI59",
     "stance": "Oppose",
     "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3963",
+    "character_id": "OP111",
+    "stage_id": "ST389",
+    "character_line_en": "Reporters hold the waitlist table and the shop survey. Which will you answer first?",
+    "player_reply_en": null,
+    "bill_id": "BI60",
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3964",
+    "character_id": "OP114",
+    "stage_id": "ST389",
+    "character_line_en": "Care workers or corner stores? Readers want one plain answer.",
+    "player_reply_en": null,
+    "bill_id": "BI60",
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3965",
+    "character_id": "OP115",
+    "stage_id": "ST389",
+    "character_line_en": "A baker has told the evening paper one fine could end the shop. Will you respond?",
+    "player_reply_en": null,
+    "bill_id": "BI60",
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3966",
+    "character_id": "SF01",
+    "stage_id": "ST389",
+    "character_line_en": "Open with the waitlist. Then say a grace period protects every shop.",
+    "player_reply_en": "Waitlist first.",
+    "bill_id": "BI60",
+    "stance": "Support",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3967",
+    "character_id": "SF01",
+    "stage_id": "ST389",
+    "character_line_en": "Reporters will ask who pays. Say the bill has no budget, and ask for one.",
+    "player_reply_en": "Budget first.",
+    "bill_id": "BI60",
+    "stance": "Oppose",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3968",
+    "character_id": "SF08",
+    "stage_id": "ST389",
+    "character_line_en": "The line for the cameras: a dog is a medical aid, not a favor.",
+    "player_reply_en": "Aid, not favor.",
+    "bill_id": "BI60",
+    "stance": "Support",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3969",
+    "character_id": "SF08",
+    "stage_id": "ST389",
+    "character_line_en": "The line for the cameras: a shop deserves a warning before a fine.",
+    "player_reply_en": "Warning before fines.",
+    "bill_id": "BI60",
+    "stance": "Oppose",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3970",
+    "character_id": "OP96",
+    "stage_id": "ST390",
+    "character_line_en": "Rural clinics wait longest for licenses. Nobody has said how many dogs one trainer can prepare.",
+    "player_reply_en": "Then I will ask.",
+    "bill_id": "BI60",
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3971",
+    "character_id": "OP53",
+    "stage_id": "ST390",
+    "character_line_en": "Keep the cost table in front of the committee. Every added license needs a line in the budget.",
+    "player_reply_en": "I will bring the table.",
+    "bill_id": "BI60",
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3972",
+    "character_id": "SF01",
+    "stage_id": "ST390",
+    "character_line_en": "Ask the committee for the waitlist ward by ward. The count makes the case itself.",
+    "player_reply_en": "Ward by ward.",
+    "bill_id": "BI60",
+    "stance": "Support",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3973",
+    "character_id": "SF01",
+    "stage_id": "ST390",
+    "character_line_en": "Ask who certifies a dog for a condition the draft never defines. Nobody has answered.",
+    "player_reply_en": "Who certifies?",
+    "bill_id": "BI60",
+    "stance": "Oppose",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3974",
+    "character_id": "SF08",
+    "stage_id": "ST390",
+    "character_line_en": "Offer a grace period for shops and a registry for trainers. See who objects.",
+    "player_reply_en": "Grace and registry.",
+    "bill_id": "BI60",
+    "stance": "Support",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3975",
+    "character_id": "SF08",
+    "stage_id": "ST390",
+    "character_line_en": "Offer a fee cap and a misuse penalty. See who objects.",
+    "player_reply_en": "Cap and penalty.",
+    "bill_id": "BI60",
+    "stance": "Oppose",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3976",
+    "character_id": "OP26",
+    "stage_id": "ST388",
+    "character_line_en": "The studio is bright, and viewers at home want a single plain answer about the dogs.",
+    "player_reply_en": null,
+    "bill_id": "BI60",
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3977",
+    "character_id": "OP28",
+    "stage_id": "ST388",
+    "character_line_en": "Viewers will ask who pays for the licensing desk. Have the figure ready.",
+    "player_reply_en": null,
+    "bill_id": "BI60",
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3978",
+    "character_id": "SF01",
+    "stage_id": "ST388",
+    "character_line_en": "Speak to the family on the waitlist, not to your critic. Viewers remember faces.",
+    "player_reply_en": "Speak to the family.",
+    "bill_id": "BI60",
+    "stance": "Support",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3979",
+    "character_id": "SF01",
+    "stage_id": "ST388",
+    "character_line_en": "Speak to the owner with the narrow aisle, not to your critic. Viewers remember worry.",
+    "player_reply_en": "Speak to the owner.",
+    "bill_id": "BI60",
+    "stance": "Oppose",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3980",
+    "character_id": "SF08",
+    "stage_id": "ST388",
+    "character_line_en": "Dog Man sits in the audience. Say the name kindly, and the families will hear it.",
+    "player_reply_en": "I will say it kindly.",
+    "bill_id": "BI60",
+    "stance": "Support",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3981",
+    "character_id": "SF08",
+    "stage_id": "ST388",
+    "character_line_en": "Say you honor the veterans, then ask for the budget. Viewers forgive the second only after the first.",
+    "player_reply_en": "Honor first, budget second.",
+    "bill_id": "BI60",
+    "stance": "Oppose",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3982",
+    "character_id": "OP132",
+    "stage_id": "ST391",
+    "character_line_en": "The order paper lists the assistance dogs regulation. Leadership wants to know where you stand.",
+    "player_reply_en": "With the families. I will explain.",
+    "bill_id": "BI60",
+    "stance": "Support",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3983",
+    "character_id": "OP133",
+    "stage_id": "ST391",
+    "character_line_en": "The sponsors count short on the Yes side. Leadership asks that nobody surprise them.",
+    "player_reply_en": "My district comes first.",
+    "bill_id": "BI60",
+    "stance": "Support",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3984",
+    "character_id": "OP134",
+    "stage_id": "ST391",
+    "character_line_en": "The Chief Whip's list shows you wavering on the dogs. Which way can your party count you?",
+    "player_reply_en": "My vote follows my district.",
+    "bill_id": "BI60",
+    "stance": "Support",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3985",
+    "character_id": "OP132",
+    "stage_id": "ST391",
+    "character_line_en": "Opponents want a united front before the vote. Will you hold the line against the regulation?",
+    "player_reply_en": "I hold with the shops.",
+    "bill_id": "BI60",
+    "stance": "Oppose",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3986",
+    "character_id": "OP133",
+    "stage_id": "ST391",
+    "character_line_en": "Leadership expects a clear No on the roll call. The count is close.",
+    "player_reply_en": "The shops decide my vote.",
+    "bill_id": "BI60",
+    "stance": "Oppose",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3987",
+    "character_id": "OP134",
+    "stage_id": "ST391",
+    "character_line_en": "The Chief Whip asks whether shopkeepers truly object, or only their association does.",
+    "player_reply_en": "Both. I will say so.",
+    "bill_id": "BI60",
+    "stance": "Oppose",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3988",
+    "character_id": "SF01",
+    "stage_id": "ST391",
+    "character_line_en": "Back the regulation, and the Taxpayers' Alliance and small business will both answer. Expect that cost.",
+    "player_reply_en": "I accept that cost.",
+    "bill_id": "BI60",
+    "stance": "Support",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3989",
+    "character_id": "SF01",
+    "stage_id": "ST391",
+    "character_line_en": "Oppose the regulation, and care workers, veterans and the neighborhoods will remember. Shopkeepers will thank you.",
+    "player_reply_en": "Noted. I stand with the shops.",
+    "bill_id": "BI60",
+    "stance": "Oppose",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3990",
+    "character_id": "SF08",
+    "stage_id": "ST391",
+    "character_line_en": "Families and veterans fill the gallery. The line they need: a dog is not a luxury.",
+    "player_reply_en": "A dog is not a luxury.",
+    "bill_id": "BI60",
+    "stance": "Support",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3991",
+    "character_id": "SF08",
+    "stage_id": "ST391",
+    "character_line_en": "Shopkeepers fill the gallery. The line they need: a rule needs a budget.",
+    "player_reply_en": "A rule needs a budget.",
+    "bill_id": "BI60",
+    "stance": "Oppose",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3992",
+    "character_id": "PLAYER",
+    "stage_id": "ST391",
+    "character_line_en": "A dog that opens a door should never wait years for a license.",
+    "player_reply_en": null,
+    "bill_id": "BI60",
+    "stance": "Support",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3993",
+    "character_id": "PLAYER",
+    "stage_id": "ST391",
+    "character_line_en": "Compassion without a budget is a promise a stranger pays for.",
+    "player_reply_en": null,
+    "bill_id": "BI60",
+    "stance": "Oppose",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3994",
+    "character_id": "OP40",
+    "stage_id": "ST392",
+    "character_line_en": "I hear shops are worried and families are waiting. Come in and tell me which you would answer first.",
+    "player_reply_en": null,
+    "bill_id": "BI60",
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3995",
+    "character_id": "SF01",
+    "stage_id": "ST392",
+    "character_line_en": "Sako has to hold a split party together. Lead with a family on the waitlist, then offer shops a grace period.",
+    "player_reply_en": "Family first.",
+    "bill_id": "BI60",
+    "stance": "Support",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3996",
+    "character_id": "SF01",
+    "stage_id": "ST392",
+    "character_line_en": "Sako will ask who pays and who inspects. Start with the license price, and say the bureau must answer both.",
+    "player_reply_en": "Price first.",
+    "bill_id": "BI60",
+    "stance": "Oppose",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3997",
+    "character_id": "SF08",
+    "stage_id": "ST392",
+    "character_line_en": "The line for a colleague who abstains: a trained dog is a medical aid, and shops get a year to adjust.",
+    "player_reply_en": "A year to adjust.",
+    "bill_id": "BI60",
+    "stance": "Support",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3998",
+    "character_id": "SF08",
+    "stage_id": "ST392",
+    "character_line_en": "The line for a colleague who abstains: a rule without a budget is a promise shops pay for.",
+    "player_reply_en": "Rule without a budget.",
+    "bill_id": "BI60",
+    "stance": "Oppose",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD3999",
+    "character_id": "OP40",
+    "stage_id": null,
+    "character_line_en": "I abstain a great deal, and I read every bill I abstain on.",
+    "player_reply_en": null,
+    "bill_id": null,
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD4000",
+    "character_id": "OP40",
+    "stage_id": null,
+    "character_line_en": "My party asks me to listen first and speak last. I try to do both.",
+    "player_reply_en": null,
+    "bill_id": null,
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD4001",
+    "character_id": "OP40",
+    "stage_id": "ST392",
+    "character_line_en": "Frontier members weigh shops and families alike. Make your case, and I will weigh it.",
+    "player_reply_en": null,
+    "bill_id": "BI60",
+    "stance": null,
+    "component_ids": null
   }
 ]

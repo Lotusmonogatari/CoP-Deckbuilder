@@ -4269,13 +4269,14 @@ def _real_date(text):
 
 
 def check_visit_members(data, report):
-    """Visit Members (2026-12-15): a workbook level's Member Visit stages (ST260) each name a real opponent whose party exists,
+    """Visit Members (2026-12-15): a workbook level's Member Visit stages (ST260 or a bill's own Visit-mode stage) each name a real opponent whose party exists,
     and a Visit Topic gives the questions their phrase. Sponsored and drafted bills draw their own and are not checked here."""
     opponents = {str(o.get("opp_id")): o for o in data.get("opponents", [])}
     parties = {str(p.get("name")) for p in data.get("parties", [])}
+    visit_stages = {str(s.get("stage_id")) for s in data.get("stages", []) if s.get("mode") == "Visit"}
     for level in data.get("levels", []):
         slots = [level.get(f"stage_{n}") for n in range(1, 11)]
-        visits = sum(1 for stage in slots if stage == "ST260")
+        visits = sum(1 for stage in slots if stage in visit_stages)
         names = level.get("visit_members") or []
         where = f"Levels {level.get('level_id')}"
         if not names and not visits:
@@ -4283,7 +4284,7 @@ def check_visit_members(data, report):
         if not names:
             continue   # only sponsored levels (built at run time) lack the column
         if len(names) != visits:
-            report.error(where, f"Visit Members lists {len(names)} people but the level has {visits} Member Visit stages (ST260)")
+            report.error(where, f"Visit Members lists {len(names)} people but the level has {visits} Member Visit stages")
         if not level.get("visit_topic"):
             report.error(where, "Visit Members needs a Visit Topic (the phrase the questions are about)")
         for name in names:

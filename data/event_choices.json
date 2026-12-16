@@ -17856,5 +17856,205 @@
     "lend_weeks": null,
     "favor_owed": null,
     "needs": null
+  },
+  {
+    "event_id": "EV141",
+    "choice": "A",
+    "choice_text": "Talk with them at the door",
+    "result_text": "You step outside and listen. Their spokesperson reads the waitlist aloud, and shopkeepers across the street watch through their windows.",
+    "funds_cost": null,
+    "funds_delta": null,
+    "xp_delta": null,
+    "constituency_delta": null,
+    "reputation_delta": null,
+    "party_support_delta": null,
+    "district_delta": null,
+    "national_delta": null,
+    "rewards": [
+      {
+        "target": "BO21",
+        "delta": 1
+      },
+      {
+        "target": "BO25",
+        "delta": -1
+      }
+    ],
+    "unlocks_level": null,
+    "dues_delta": null,
+    "starts_level": null,
+    "commitment": null,
+    "promise_kept": null,
+    "promise_broken": null,
+    "promise_kept_text": null,
+    "delegate_role": null,
+    "delegate_blocks": null,
+    "task_pool_family": null,
+    "task_pool_change": null,
+    "task_pool_days": null,
+    "location": "District",
+    "campaign_fund_delta": null,
+    "donate_funds": null,
+    "lend_weeks": null,
+    "favor_owed": null,
+    "needs": null
+  },
+  {
+    "event_id": "EV141",
+    "choice": "B",
+    "choice_text": "Stay inside until they leave",
+    "result_text": "You ask the staff to lock the front door and wait. Through the glass the advocates lower their banners one by one, and a photographer takes the picture.",
+    "funds_cost": null,
+    "funds_delta": null,
+    "xp_delta": null,
+    "constituency_delta": null,
+    "reputation_delta": null,
+    "party_support_delta": null,
+    "district_delta": null,
+    "national_delta": null,
+    "rewards": [
+      {
+        "target": "BO21",
+        "delta": -2
+      },
+      {
+        "target": "BO27",
+        "delta": -1
+      }
+    ],
+    "unlocks_level": null,
+    "dues_delta": null,
+    "starts_level": null,
+    "commitment": null,
+    "promise_kept": null,
+    "promise_broken": null,
+    "promise_kept_text": null,
+    "delegate_role": null,
+    "delegate_blocks": null,
+    "task_pool_family": null,
+    "task_pool_change": null,
+    "task_pool_days": null,
+    "location": "District",
+    "campaign_fund_delta": null,
+    "donate_funds": null,
+    "lend_weeks": null,
+    "favor_owed": null,
+    "needs": null
+  },
+  {
+    "event_id": "EV141",
+    "choice": "C",
+    "choice_text": "Shout them down",
+    "result_text": "You open the door and shout over their chant that the Assembly has decided. The dogs flinch, and the cameras do not.",
+    "funds_cost": null,
+    "funds_delta": null,
+    "xp_delta": null,
+    "constituency_delta": null,
+    "reputation_delta": {
+      "min": -2,
+      "max": -2
+    },
+    "party_support_delta": null,
+    "district_delta": null,
+    "national_delta": null,
+    "rewards": [
+      {
+        "target": "BO21",
+        "delta": -3
+      },
+      {
+        "target": "BO22",
+        "delta": -2
+      },
+      {
+        "target": "BO27",
+        "delta": -1
+      }
+    ],
+    "unlocks_level": null,
+    "dues_delta": null,
+    "starts_level": null,
+    "commitment": null,
+    "promise_kept": null,
+    "promise_broken": null,
+    "promise_kept_text": null,
+    "delegate_role": null,
+    "delegate_blocks": null,
+    "task_pool_family": null,
+    "task_pool_change": null,
+    "task_pool_days": null,
+    "location": "District",
+    "campaign_fund_delta": null,
+    "donate_funds": null,
+    "lend_weeks": null,
+    "favor_owed": null,
+    "needs": null
+  },
+  {
+    "event_id": "EV141",
+    "choice": "D",
+    "choice_text": "Promise to meet the care giving group",
+    "result_text": "You tell the advocates you will sit down with the care giving group and hear every case. Their spokesperson lowers the banner and thanks you in front of the cameras.",
+    "funds_cost": null,
+    "funds_delta": null,
+    "xp_delta": null,
+    "constituency_delta": null,
+    "reputation_delta": null,
+    "party_support_delta": null,
+    "district_delta": null,
+    "national_delta": null,
+    "rewards": [
+      {
+        "target": "BO21",
+        "delta": 3
+      },
+      {
+        "target": "BO12",
+        "delta": 1
+      }
+    ],
+    "unlocks_level": null,
+    "dues_delta": null,
+    "starts_level": null,
+    "commitment": [
+      {
+        "kind": "promise_hours",
+        "amount": 2,
+        "within": 72,
+        "for": "BO21"
+      }
+    ],
+    "promise_kept": [
+      {
+        "target": "BO21",
+        "delta": 1
+      },
+      {
+        "target": "BO12",
+        "delta": 1
+      }
+    ],
+    "promise_broken": [
+      {
+        "target": "BO21",
+        "delta": -3
+      },
+      {
+        "target": "Reputation",
+        "delta": -2
+      }
+    ],
+    "promise_kept_text": "You sit down with the care giving group at the district office, and the advocates read the waitlist aloud, name by name.",
+    "delegate_role": null,
+    "delegate_blocks": null,
+    "task_pool_family": null,
+    "task_pool_change": null,
+    "task_pool_days": null,
+    "location": "District",
+    "campaign_fund_delta": null,
+    "donate_funds": null,
+    "lend_weeks": null,
+    "favor_owed": null,
+    "needs": null
   }
 ]

@@ -4836,5 +4836,87 @@
         "salience": 250
       }
     ]
+  },
+  "BI60": {
+    "bill_id": "BI60",
+    "bill_name": "Approving a Regulation to Expand Eligibility for Assistance Dogs Licenses",
+    "bill_description": "Approves a Health Bureau regulation that widens who may hold an assistance dog license. The old license covers seniors with memory decline who get lost at least twice, seniors with impaired vision, and adults with spatial processing conditions. Every added license still requires a certified trainer and a Health Bureau record. The Yezo Heritage Party sponsors it. Care workers, urban neighborhoods and veterans back it. Small shops and the Taxpayers' Alliance worry about the cost of administration, the misuse of vests, and liability while shops learn the new rules.",
+    "favorability_delta_supportive": 3,
+    "favorability_delta_opposed": -2,
+    "favorability_delta_neutral": 0,
+    "influence_bonus_reputation": null,
+    "influence_bonus_party_support": null,
+    "vote_requirement": null,
+    "proponent_party": "PT02",
+    "stakeholders_override": null,
+    "who_gains": "Care workers and the families they serve, veterans, apartment residents in urban neighborhoods, and people with conditions the old license did not reach",
+    "who_pays": "Small shops, which face space, training and first-year compliance costs, and taxpayers, who fund the Health Bureau's licensing desk and inspectors",
+    "case_for": "A trained dog is a medical aid, and the old rule leaves families and veterans waiting. A certified trainer and a Health Bureau record keep each license honest.",
+    "case_against": "The Health Bureau has not priced the added licenses or hired the inspectors. Fake vests are easy to buy, and shops face fines and liability for mistakes made while the rule is new.",
+    "main_risk": "Small business and the Taxpayers' Alliance treat passage as an unfunded mandate, and one misuse scandal or one fined shop in the first year lands on the sponsors.",
+    "middle_ground": "Widen eligibility in phases, give shops a one-year grace period and a free guidebook, cap the license fee, fund the inspectors first, and review after one year.",
+    "decision_scene": null,
+    "positions": [
+      {
+        "bill_id": "BI60",
+        "party_id": "PT01",
+        "votes_yes": 18,
+        "votes_no": 0,
+        "votes_abstain": 1,
+        "disposition": "Supportive",
+        "cue_text": "Assistance dogs help keep our community members connected.",
+        "salience": 250
+      },
+      {
+        "bill_id": "BI60",
+        "party_id": "PT02",
+        "votes_yes": 14,
+        "votes_no": 0,
+        "votes_abstain": 0,
+        "disposition": "Supportive",
+        "cue_text": "Vote Aye on this sensible policy that will ease daily struggles.",
+        "salience": 300
+      },
+      {
+        "bill_id": "BI60",
+        "party_id": "PT03",
+        "votes_yes": 8,
+        "votes_no": 2,
+        "votes_abstain": 17,
+        "disposition": "Neutral",
+        "cue_text": "Shops have points that we can resolve during implementation.",
+        "salience": 20
+      },
+      {
+        "bill_id": "BI60",
+        "party_id": "PT04",
+        "votes_yes": 4,
+        "votes_no": 0,
+        "votes_abstain": 1,
+        "disposition": "Supportive",
+        "cue_text": "Aduit for misuse to strengthen the proper use.",
+        "salience": 15
+      },
+      {
+        "bill_id": "BI60",
+        "party_id": "PT05",
+        "votes_yes": 6,
+        "votes_no": 15,
+        "votes_abstain": 4,
+        "disposition": "Opposed",
+        "cue_text": "Who pays for the administrative bloat?",
+        "salience": 200
+      },
+      {
+        "bill_id": "BI60",
+        "party_id": "PT06",
+        "votes_yes": 4,
+        "votes_no": 6,
+        "votes_abstain": 1,
+        "disposition": "Opposed",
+        "cue_text": "Fund the fraud inspectors before allowing new special rights.",
+        "salience": 150
+      }
+    ]
   }
 }

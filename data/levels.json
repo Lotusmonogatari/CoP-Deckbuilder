@@ -11165,5 +11165,97 @@
     "after_law": null,
     "visit_members": null,
     "visit_topic": null
+  },
+  {
+    "level_id": "LV132",
+    "description": "Approving a Regulation to Expand Eligibility for Assistance Dogs Licenses",
+    "cooldown": 1248,
+    "tier": 0,
+    "unlock_cost_vacant": 50,
+    "unlock_cost_tier_0": 40,
+    "unlock_cost_tier_1": 30,
+    "unlock_cost_tier_2": 0,
+    "stage_1": "ST386",
+    "stage_2": "ST387",
+    "stage_3": "ST388",
+    "stage_4": "ST389",
+    "stage_5": "ST390",
+    "stage_6": "ST392",
+    "stage_7": "ST393",
+    "stage_8": "ST391",
+    "stage_9": "BI60",
+    "stage_10": null,
+    "bonus_win_range_jiban": null,
+    "bonus_win_range_yen": null,
+    "bonus_win_range_reputation": null,
+    "bonus_win_range_xp": null,
+    "bonus_win_range_party_support": null,
+    "win_delta_bo01": null,
+    "win_delta_bo02": null,
+    "win_delta_bo03": null,
+    "win_delta_bo04": null,
+    "win_delta_bo05": null,
+    "win_delta_bo06": null,
+    "win_delta_bo07": null,
+    "win_delta_bo08": null,
+    "win_delta_bo09": null,
+    "win_delta_bo10": null,
+    "win_delta_bo11": null,
+    "win_delta_bo12": null,
+    "win_delta_bo13": null,
+    "win_delta_bo14": null,
+    "win_delta_bo15": null,
+    "win_delta_bo16": null,
+    "win_delta_bo17": null,
+    "win_delta_bo18": null,
+    "win_delta_bo19": null,
+    "win_delta_bo20": null,
+    "win_delta_bo21": {
+      "min": 0,
+      "max": 1
+    },
+    "win_delta_bo22": {
+      "min": 0,
+      "max": 1
+    },
+    "win_delta_bo23": {
+      "min": 0,
+      "max": 1
+    },
+    "win_delta_bo24": null,
+    "win_delta_bo25": {
+      "min": 0,
+      "max": 1
+    },
+    "win_delta_bo26": null,
+    "win_delta_bo27": {
+      "min": 0,
+      "max": 1
+    },
+    "win_delta_bo28": null,
+    "win_delta_bo29": null,
+    "win_delta_bo30": null,
+    "win_delta_bo31": null,
+    "win_delta_bo32": null,
+    "one_time": "No",
+    "weekend_ok": null,
+    "needs_discovery": "No",
+    "host_org": null,
+    "special_trigger": null,
+    "seasons": [
+      "Spring",
+      "Summer"
+    ],
+    "event_only": null,
+    "purpose": "The regulation to expand eligibility for assistance dog licenses is heading for a floor vote in the National Assembly. Care workers, urban neighborhoods and veterans are for it; small business and the Taxpayers' Alliance are wary of the cost, the misuse, and the liability during the first year.",
+    "purpose_speaker": "Policy Research Assistant",
+    "location": "District",
+    "travel_trips": 1,
+    "protagonist": null,
+    "after_law": null,
+    "visit_members": [
+      "OP40"
+    ],
+    "visit_topic": "widen who may have a licensed assistance dog"
   }
 ]

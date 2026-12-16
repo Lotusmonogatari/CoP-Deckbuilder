@@ -104953,5 +104953,1056 @@
     "bill_ids": [
       "BI57"
     ]
+  },
+  {
+    "question_id": "VQ1309",
+    "visitor_ids": [
+      "VI21"
+    ],
+    "question_text": "My dog has opened every door in this district for years. Will you stand up for the families still waiting?",
+    "choice_a": "I will speak for every family on the waitlist.",
+    "choice_b": "I back it, but shops need a grace period.",
+    "choice_c": "I will study the regulation and report back.",
+    "choice_d": "A dog in every shop is not realistic.",
+    "correct_choice": null,
+    "response_right": null,
+    "response_wrong": null,
+    "reaction_right": null,
+    "reaction_wrong": null,
+    "effects_a": [
+      {
+        "target": "BO21",
+        "delta": 3
+      },
+      {
+        "target": "BO25",
+        "delta": -1
+      }
+    ],
+    "effects_b": [
+      {
+        "target": "BO25",
+        "delta": 3
+      },
+      {
+        "target": "BO21",
+        "delta": -1
+      }
+    ],
+    "effects_c": [
+      {
+        "target": "BO21",
+        "delta": 2
+      },
+      {
+        "target": "BO23",
+        "delta": -1
+      }
+    ],
+    "effects_d": [
+      {
+        "target": "BO21",
+        "delta": -3
+      },
+      {
+        "target": "BO12",
+        "delta": -1
+      }
+    ],
+    "commitment_a": null,
+    "commitment_b": null,
+    "commitment_c": [
+      {
+        "kind": "promise_hours",
+        "amount": 1,
+        "within": 48,
+        "for": "BO21"
+      }
+    ],
+    "commitment_d": null,
+    "response_a": "Good. Say it loud, and say it often.",
+    "response_b": "Fair. Shops need a year, and families need dogs.",
+    "response_c": "Report quickly. The dogs wait for nobody.",
+    "response_d": "Realistic? Tell that to a family on the list.",
+    "reaction_a": "Nods.",
+    "reaction_b": "Leans in.",
+    "reaction_c": "Shrugs.",
+    "reaction_d": "Glares.",
+    "promise_kept_text_a": null,
+    "promise_kept_text_b": null,
+    "promise_kept_text_c": "You studied the regulation and reported back to Dog Man.",
+    "promise_kept_text_d": null,
+    "seasons": null,
+    "bill_ids": [
+      "BI60"
+    ]
+  },
+  {
+    "question_id": "VQ1310",
+    "visitor_ids": [
+      "VI21"
+    ],
+    "question_text": "Shops say dogs scare customers. Do you tell them to relax, or to adapt?",
+    "choice_a": "Tell them a trained dog behaves better than most customers.",
+    "choice_b": "Tell them help is coming: a guidebook and a notice for the door.",
+    "choice_c": "Ask the bureau to meet with shop owners.",
+    "choice_d": "Shops decide who comes through the door.",
+    "correct_choice": null,
+    "response_right": null,
+    "response_wrong": null,
+    "reaction_right": null,
+    "reaction_wrong": null,
+    "effects_a": [
+      {
+        "target": "BO21",
+        "delta": 3
+      },
+      {
+        "target": "BO25",
+        "delta": -1
+      }
+    ],
+    "effects_b": [
+      {
+        "target": "BO25",
+        "delta": 3
+      },
+      {
+        "target": "BO21",
+        "delta": -1
+      }
+    ],
+    "effects_c": [
+      {
+        "target": "BO27",
+        "delta": 2
+      },
+      {
+        "target": "BO25",
+        "delta": -1
+      }
+    ],
+    "effects_d": [
+      {
+        "target": "BO21",
+        "delta": -3
+      },
+      {
+        "target": "BO12",
+        "delta": -1
+      }
+    ],
+    "commitment_a": null,
+    "commitment_b": null,
+    "commitment_c": [
+      {
+        "kind": "promise_hours",
+        "amount": 1,
+        "within": 48,
+        "for": "BO25"
+      }
+    ],
+    "commitment_d": null,
+    "response_a": "Ha. That is the truth, and they should hear it.",
+    "response_b": "A guidebook helps. Make it short, and make it free.",
+    "response_c": "Good. Owners talk best over tea.",
+    "response_d": "A closed door is a closed life. Reconsider.",
+    "reaction_a": "Smiles.",
+    "reaction_b": "Nods.",
+    "reaction_c": "Leans in.",
+    "reaction_d": "Frowns.",
+    "promise_kept_text_a": null,
+    "promise_kept_text_b": null,
+    "promise_kept_text_c": "You arranged a meeting between the bureau and shop owners.",
+    "promise_kept_text_d": null,
+    "seasons": null,
+    "bill_ids": [
+      "BI60"
+    ]
+  },
+  {
+    "question_id": "VQ1311",
+    "visitor_ids": [
+      "VI77"
+    ],
+    "question_text": "Care workers want children with seizures and autism on the new list. Will you fight for that?",
+    "choice_a": "Yes, children belong on the list.",
+    "choice_b": "Children, yes, once the bureau has trainers.",
+    "choice_c": "I will ask the bureau for a training plan for the new list.",
+    "choice_d": "Start with veterans. Children can wait.",
+    "correct_choice": null,
+    "response_right": null,
+    "response_wrong": null,
+    "reaction_right": null,
+    "reaction_wrong": null,
+    "effects_a": [
+      {
+        "target": "BO21",
+        "delta": 3
+      },
+      {
+        "target": "BO23",
+        "delta": -1
+      }
+    ],
+    "effects_b": [
+      {
+        "target": "BO23",
+        "delta": 3
+      },
+      {
+        "target": "BO21",
+        "delta": -1
+      }
+    ],
+    "effects_c": [
+      {
+        "target": "BO21",
+        "delta": 2
+      },
+      {
+        "target": "BO23",
+        "delta": -1
+      }
+    ],
+    "effects_d": [
+      {
+        "target": "BO21",
+        "delta": -3
+      },
+      {
+        "target": "BO12",
+        "delta": -1
+      }
+    ],
+    "commitment_a": null,
+    "commitment_b": null,
+    "commitment_c": [
+      {
+        "kind": "promise_hours",
+        "amount": 1,
+        "within": 48,
+        "for": "BO21"
+      }
+    ],
+    "commitment_d": null,
+    "response_a": "Thank you. Families will remember that.",
+    "response_b": "Trainers first is sensible, but do not stall.",
+    "response_c": "A plan is a start. Send it to us.",
+    "response_d": "Wait? Ask a mother how long a year is.",
+    "reaction_a": "Nods.",
+    "reaction_b": "Folds arms.",
+    "reaction_c": "Leans in.",
+    "reaction_d": "Glares.",
+    "promise_kept_text_a": null,
+    "promise_kept_text_b": null,
+    "promise_kept_text_c": "You asked the bureau for a training plan for the new list.",
+    "promise_kept_text_d": null,
+    "seasons": null,
+    "bill_ids": [
+      "BI60"
+    ]
+  },
+  {
+    "question_id": "VQ1312",
+    "visitor_ids": [
+      "VI77"
+    ],
+    "question_text": "Fake vests hurt my clients most. Who stops them?",
+    "choice_a": "A public registry of licensed dogs, searchable by any shop.",
+    "choice_b": "Fines for people who fake a vest, enforced by the bureau.",
+    "choice_c": "A registry now and penalties after a trial period.",
+    "choice_d": "Vests are a matter for shops, not the state.",
+    "correct_choice": null,
+    "response_right": null,
+    "response_wrong": null,
+    "reaction_right": null,
+    "reaction_wrong": null,
+    "effects_a": [
+      {
+        "target": "BO21",
+        "delta": 3
+      },
+      {
+        "target": "BO25",
+        "delta": -1
+      }
+    ],
+    "effects_b": [
+      {
+        "target": "BO23",
+        "delta": 3
+      },
+      {
+        "target": "BO21",
+        "delta": -1
+      }
+    ],
+    "effects_c": [
+      {
+        "target": "BO21",
+        "delta": 2
+      },
+      {
+        "target": "BO23",
+        "delta": -1
+      }
+    ],
+    "effects_d": [
+      {
+        "target": "BO21",
+        "delta": -3
+      },
+      {
+        "target": "BO12",
+        "delta": -1
+      }
+    ],
+    "commitment_a": null,
+    "commitment_b": null,
+    "commitment_c": null,
+    "commitment_d": null,
+    "response_a": "A registry would let honest owners prove themselves.",
+    "response_b": "Penalties protect honest owners. I can accept that.",
+    "response_c": "Slowly, then. Keep the date in writing.",
+    "response_d": "Then shops will carry what the state refused.",
+    "reaction_a": "Nods.",
+    "reaction_b": "Shrugs.",
+    "reaction_c": "Leans in.",
+    "reaction_d": "Looks away.",
+    "promise_kept_text_a": null,
+    "promise_kept_text_b": null,
+    "promise_kept_text_c": null,
+    "promise_kept_text_d": null,
+    "seasons": null,
+    "bill_ids": [
+      "BI60"
+    ]
+  },
+  {
+    "question_id": "VQ1313",
+    "visitor_ids": [
+      "VI66"
+    ],
+    "question_text": "Veterans with injuries wait years for a dog that steadies them. Can you speed it up?",
+    "choice_a": "I will push for veterans first in the license line.",
+    "choice_b": "I will ask for more inspectors and trainers, paid by the bureau.",
+    "choice_c": "I will raise it with the sponsors.",
+    "choice_d": "Everyone waits. Veterans can too.",
+    "correct_choice": null,
+    "response_right": null,
+    "response_wrong": null,
+    "reaction_right": null,
+    "reaction_wrong": null,
+    "effects_a": [
+      {
+        "target": "BO22",
+        "delta": 3
+      },
+      {
+        "target": "BO21",
+        "delta": -1
+      }
+    ],
+    "effects_b": [
+      {
+        "target": "BO23",
+        "delta": 3
+      },
+      {
+        "target": "BO22",
+        "delta": -1
+      }
+    ],
+    "effects_c": [
+      {
+        "target": "BO22",
+        "delta": 2
+      },
+      {
+        "target": "BO23",
+        "delta": -1
+      }
+    ],
+    "effects_d": [
+      {
+        "target": "BO22",
+        "delta": -3
+      },
+      {
+        "target": "BO12",
+        "delta": -1
+      }
+    ],
+    "commitment_a": null,
+    "commitment_b": null,
+    "commitment_c": [
+      {
+        "kind": "promise_hours",
+        "amount": 1,
+        "within": 48,
+        "for": "BO22"
+      }
+    ],
+    "commitment_d": null,
+    "response_a": "Those who served should not queue at a desk.",
+    "response_b": "Staffing is the real cure. Keep at it.",
+    "response_c": "Raise it, and tell us what they say.",
+    "response_d": "Everyone? We carried more than a queue.",
+    "reaction_a": "Nods.",
+    "reaction_b": "Leans in.",
+    "reaction_c": "Shrugs.",
+    "reaction_d": "Glares.",
+    "promise_kept_text_a": null,
+    "promise_kept_text_b": null,
+    "promise_kept_text_c": "You raised the veterans' waiting time with the sponsors.",
+    "promise_kept_text_d": null,
+    "seasons": null,
+    "bill_ids": [
+      "BI60"
+    ]
+  },
+  {
+    "question_id": "VQ1314",
+    "visitor_ids": [
+      "VI177"
+    ],
+    "question_text": "Our aisles are narrow, and a dog beside a customer could knock goods down. What do I tell members?",
+    "choice_a": "Tell them I will push for a grace period and free guidance.",
+    "choice_b": "Tell them a licensed dog is a customer like any other.",
+    "choice_c": "I will ask the bureau for a shop guide and a hotline.",
+    "choice_d": "Tell them to widen the aisles.",
+    "correct_choice": null,
+    "response_right": null,
+    "response_wrong": null,
+    "reaction_right": null,
+    "reaction_wrong": null,
+    "effects_a": [
+      {
+        "target": "BO25",
+        "delta": 3
+      },
+      {
+        "target": "BO21",
+        "delta": -1
+      }
+    ],
+    "effects_b": [
+      {
+        "target": "BO21",
+        "delta": 3
+      },
+      {
+        "target": "BO25",
+        "delta": -1
+      }
+    ],
+    "effects_c": [
+      {
+        "target": "BO25",
+        "delta": 2
+      },
+      {
+        "target": "BO23",
+        "delta": -1
+      }
+    ],
+    "effects_d": [
+      {
+        "target": "BO25",
+        "delta": -3
+      },
+      {
+        "target": "BO26",
+        "delta": -1
+      }
+    ],
+    "commitment_a": null,
+    "commitment_b": null,
+    "commitment_c": [
+      {
+        "kind": "promise_hours",
+        "amount": 1,
+        "within": 48,
+        "for": "BO25"
+      }
+    ],
+    "commitment_d": null,
+    "response_a": "Free guidance helps. Members will hear that gladly.",
+    "response_b": "Customer, yes. But customers do not need a license.",
+    "response_c": "A hotline would help. Send us the number.",
+    "response_d": "Widen them? With what money?",
+    "reaction_a": "Nods.",
+    "reaction_b": "Frowns.",
+    "reaction_c": "Leans in.",
+    "reaction_d": "Glares.",
+    "promise_kept_text_a": null,
+    "promise_kept_text_b": null,
+    "promise_kept_text_c": "You asked the bureau for a shop guide and a hotline.",
+    "promise_kept_text_d": null,
+    "seasons": null,
+    "bill_ids": [
+      "BI60"
+    ]
+  },
+  {
+    "question_id": "VQ1315",
+    "visitor_ids": [
+      "VI177"
+    ],
+    "question_text": "If a dog is refused at the door and a fine follows, who pays?",
+    "choice_a": "No fine in the first year. I will push for that.",
+    "choice_b": "The shop pays. The law is clear.",
+    "choice_c": "The bureau should pay for notices and training.",
+    "choice_d": "Case by case. I have no rule.",
+    "correct_choice": null,
+    "response_right": null,
+    "response_wrong": null,
+    "reaction_right": null,
+    "reaction_wrong": null,
+    "effects_a": [
+      {
+        "target": "BO25",
+        "delta": 3
+      },
+      {
+        "target": "BO21",
+        "delta": -1
+      }
+    ],
+    "effects_b": [
+      {
+        "target": "BO21",
+        "delta": 3
+      },
+      {
+        "target": "BO25",
+        "delta": -1
+      }
+    ],
+    "effects_c": [
+      {
+        "target": "BO25",
+        "delta": 2
+      },
+      {
+        "target": "BO23",
+        "delta": -1
+      }
+    ],
+    "effects_d": [
+      {
+        "target": "BO25",
+        "delta": -3
+      },
+      {
+        "target": "BO21",
+        "delta": -1
+      }
+    ],
+    "commitment_a": null,
+    "commitment_b": null,
+    "commitment_c": null,
+    "commitment_d": null,
+    "response_a": "A free first year would calm everyone on the street.",
+    "response_b": "Clear, but shops need to learn the law first.",
+    "response_c": "Notices and training would help. Keep that promise.",
+    "response_d": "Case by case means every shop gambles.",
+    "reaction_a": "Smiles.",
+    "reaction_b": "Folds arms.",
+    "reaction_c": "Nods.",
+    "reaction_d": "Frowns.",
+    "promise_kept_text_a": null,
+    "promise_kept_text_b": null,
+    "promise_kept_text_c": null,
+    "promise_kept_text_d": null,
+    "seasons": null,
+    "bill_ids": [
+      "BI60"
+    ]
+  },
+  {
+    "question_id": "VQ1316",
+    "visitor_ids": [
+      "VI190"
+    ],
+    "question_text": "My training places are full. If eligibility expands, who trains the new dogs?",
+    "choice_a": "I will push for funds to open more training places.",
+    "choice_b": "Certify private trainers, and let the market supply them.",
+    "choice_c": "I will ask the bureau for a capacity report.",
+    "choice_d": "The bureau will cope.",
+    "correct_choice": null,
+    "response_right": null,
+    "response_wrong": null,
+    "reaction_right": null,
+    "reaction_wrong": null,
+    "effects_a": [
+      {
+        "target": "BO21",
+        "delta": 3
+      },
+      {
+        "target": "BO23",
+        "delta": -1
+      }
+    ],
+    "effects_b": [
+      {
+        "target": "BO25",
+        "delta": 3
+      },
+      {
+        "target": "BO21",
+        "delta": -1
+      }
+    ],
+    "effects_c": [
+      {
+        "target": "BO23",
+        "delta": 2
+      },
+      {
+        "target": "BO25",
+        "delta": -1
+      }
+    ],
+    "effects_d": [
+      {
+        "target": "BO25",
+        "delta": -3
+      },
+      {
+        "target": "BO21",
+        "delta": -1
+      }
+    ],
+    "commitment_a": null,
+    "commitment_b": null,
+    "commitment_c": [
+      {
+        "kind": "promise_hours",
+        "amount": 1,
+        "within": 48,
+        "for": "BO23"
+      }
+    ],
+    "commitment_d": null,
+    "response_a": "More places would be a real change. Families would feel it.",
+    "response_b": "Private trainers could do it, with fair certification.",
+    "response_c": "A report would show the gap. Ask for it.",
+    "response_d": "Cope? Every place is full.",
+    "reaction_a": "Nods.",
+    "reaction_b": "Leans in.",
+    "reaction_c": "Shrugs.",
+    "reaction_d": "Folds arms.",
+    "promise_kept_text_a": null,
+    "promise_kept_text_b": null,
+    "promise_kept_text_c": "You asked the bureau for a training capacity report.",
+    "promise_kept_text_d": null,
+    "seasons": null,
+    "bill_ids": [
+      "BI60"
+    ]
+  },
+  {
+    "question_id": "VQ1317",
+    "visitor_ids": [
+      "VI111"
+    ],
+    "question_text": "My bakery has two tables and a narrow aisle. Where does a dog stand?",
+    "choice_a": "I will ask for a grace period and a floor guide.",
+    "choice_b": "A licensed dog sits at its owner's feet and takes no space.",
+    "choice_c": "Let me visit and see the space myself.",
+    "choice_d": "Rearrange your shop.",
+    "correct_choice": null,
+    "response_right": null,
+    "response_wrong": null,
+    "reaction_right": null,
+    "reaction_wrong": null,
+    "effects_a": [
+      {
+        "target": "BO25",
+        "delta": 3
+      },
+      {
+        "target": "BO21",
+        "delta": -1
+      }
+    ],
+    "effects_b": [
+      {
+        "target": "BO21",
+        "delta": 3
+      },
+      {
+        "target": "BO25",
+        "delta": -1
+      }
+    ],
+    "effects_c": [
+      {
+        "target": "BO27",
+        "delta": 2
+      },
+      {
+        "target": "BO25",
+        "delta": -1
+      }
+    ],
+    "effects_d": [
+      {
+        "target": "BO25",
+        "delta": -3
+      },
+      {
+        "target": "BO27",
+        "delta": -1
+      }
+    ],
+    "commitment_a": null,
+    "commitment_b": null,
+    "commitment_c": [
+      {
+        "kind": "promise_hours",
+        "amount": 1,
+        "within": 48,
+        "for": "BO25"
+      }
+    ],
+    "commitment_d": null,
+    "response_a": "A guide for the floor would help. Thank you.",
+    "response_b": "At its feet. Good. Tell my neighbors that.",
+    "response_c": "Come at opening, before the line forms.",
+    "response_d": "Rearrange? Everything I own has a place.",
+    "reaction_a": "Nods.",
+    "reaction_b": "Smiles.",
+    "reaction_c": "Leans in.",
+    "reaction_d": "Glares.",
+    "promise_kept_text_a": null,
+    "promise_kept_text_b": null,
+    "promise_kept_text_c": "You visited the bakery and saw the space yourself.",
+    "promise_kept_text_d": null,
+    "seasons": null,
+    "bill_ids": [
+      "BI60"
+    ]
+  },
+  {
+    "question_id": "VQ1318",
+    "visitor_ids": [
+      "VI116"
+    ],
+    "question_text": "Dogs near raw fish worry me, and food inspectors will fine me. Who protects my stall?",
+    "choice_a": "Ask the bureau to publish hygiene rules for dogs in food shops.",
+    "choice_b": "A trained dog stays out of the stall, and the owner answers for it.",
+    "choice_c": "I will ask the sponsors for a food shop exception.",
+    "choice_d": "That is your problem.",
+    "correct_choice": null,
+    "response_right": null,
+    "response_wrong": null,
+    "reaction_right": null,
+    "reaction_wrong": null,
+    "effects_a": [
+      {
+        "target": "BO25",
+        "delta": 3
+      },
+      {
+        "target": "BO21",
+        "delta": -1
+      }
+    ],
+    "effects_b": [
+      {
+        "target": "BO21",
+        "delta": 3
+      },
+      {
+        "target": "BO25",
+        "delta": -1
+      }
+    ],
+    "effects_c": [
+      {
+        "target": "BO23",
+        "delta": 2
+      },
+      {
+        "target": "BO21",
+        "delta": -1
+      }
+    ],
+    "effects_d": [
+      {
+        "target": "BO25",
+        "delta": -3
+      },
+      {
+        "target": "BO12",
+        "delta": -1
+      }
+    ],
+    "commitment_a": null,
+    "commitment_b": null,
+    "commitment_c": null,
+    "commitment_d": null,
+    "response_a": "Hygiene rules in writing would protect the market.",
+    "response_b": "Out of the stall, yes. Owners should say so.",
+    "response_c": "An exception is worth asking for.",
+    "response_d": "My problem? Fish does not wait.",
+    "reaction_a": "Nods.",
+    "reaction_b": "Folds arms.",
+    "reaction_c": "Shrugs.",
+    "reaction_d": "Looks away.",
+    "promise_kept_text_a": null,
+    "promise_kept_text_b": null,
+    "promise_kept_text_c": null,
+    "promise_kept_text_d": null,
+    "seasons": null,
+    "bill_ids": [
+      "BI60"
+    ]
+  },
+  {
+    "question_id": "VQ1319",
+    "visitor_ids": [
+      "VI118"
+    ],
+    "question_text": "Pots, pollen and a dog's tail. One crash and it is a loss. Who covers it?",
+    "choice_a": "Liability should sit with the owner, not the florist.",
+    "choice_b": "Accidents are rare. Do not let fear shut the door.",
+    "choice_c": "I will raise a liability fund with the bureau.",
+    "choice_d": "Insurance is your business.",
+    "correct_choice": null,
+    "response_right": null,
+    "response_wrong": null,
+    "reaction_right": null,
+    "reaction_wrong": null,
+    "effects_a": [
+      {
+        "target": "BO25",
+        "delta": 3
+      },
+      {
+        "target": "BO21",
+        "delta": -1
+      }
+    ],
+    "effects_b": [
+      {
+        "target": "BO21",
+        "delta": 3
+      },
+      {
+        "target": "BO25",
+        "delta": -1
+      }
+    ],
+    "effects_c": [
+      {
+        "target": "BO25",
+        "delta": 2
+      },
+      {
+        "target": "BO23",
+        "delta": -1
+      }
+    ],
+    "effects_d": [
+      {
+        "target": "BO25",
+        "delta": -3
+      },
+      {
+        "target": "BO26",
+        "delta": -1
+      }
+    ],
+    "commitment_a": null,
+    "commitment_b": null,
+    "commitment_c": [
+      {
+        "kind": "promise_hours",
+        "amount": 1,
+        "within": 48,
+        "for": "BO25"
+      }
+    ],
+    "commitment_d": null,
+    "response_a": "Owner pays. That is fair, and it should be written.",
+    "response_b": "Rare, perhaps. A broken pot is not rare to me.",
+    "response_c": "A fund would help. Name the number.",
+    "response_d": "Insurance costs more than a bouquet earns.",
+    "reaction_a": "Smiles.",
+    "reaction_b": "Frowns.",
+    "reaction_c": "Leans in.",
+    "reaction_d": "Folds arms.",
+    "promise_kept_text_a": null,
+    "promise_kept_text_b": null,
+    "promise_kept_text_c": "You raised the question of a liability fund with the bureau.",
+    "promise_kept_text_d": null,
+    "seasons": null,
+    "bill_ids": [
+      "BI60"
+    ]
+  },
+  {
+    "question_id": "VQ1320",
+    "visitor_ids": [
+      "VI121"
+    ],
+    "question_text": "Allergic customers avoid dogs. If I refuse, I lose families. If I accept, I lose others.",
+    "choice_a": "A notice on the door and a quiet chair for allergic customers.",
+    "choice_b": "A licensed dog is a customer, and allergies can be managed.",
+    "choice_c": "Ask the bureau for a guide on mixed customers.",
+    "choice_d": "Pick one or lose one.",
+    "correct_choice": null,
+    "response_right": null,
+    "response_wrong": null,
+    "reaction_right": null,
+    "reaction_wrong": null,
+    "effects_a": [
+      {
+        "target": "BO25",
+        "delta": 3
+      },
+      {
+        "target": "BO21",
+        "delta": -1
+      }
+    ],
+    "effects_b": [
+      {
+        "target": "BO21",
+        "delta": 3
+      },
+      {
+        "target": "BO25",
+        "delta": -1
+      }
+    ],
+    "effects_c": [
+      {
+        "target": "BO27",
+        "delta": 2
+      },
+      {
+        "target": "BO25",
+        "delta": -1
+      }
+    ],
+    "effects_d": [
+      {
+        "target": "BO25",
+        "delta": -3
+      },
+      {
+        "target": "BO12",
+        "delta": -1
+      }
+    ],
+    "commitment_a": null,
+    "commitment_b": null,
+    "commitment_c": null,
+    "commitment_d": null,
+    "response_a": "A notice and a chair. That I can do.",
+    "response_b": "Managed how? I only have two chairs.",
+    "response_c": "A guide would help. I will read it.",
+    "response_d": "Pick one? Both are my regulars.",
+    "reaction_a": "Nods.",
+    "reaction_b": "Frowns.",
+    "reaction_c": "Leans in.",
+    "reaction_d": "Glares.",
+    "promise_kept_text_a": null,
+    "promise_kept_text_b": null,
+    "promise_kept_text_c": null,
+    "promise_kept_text_d": null,
+    "seasons": null,
+    "bill_ids": [
+      "BI60"
+    ]
+  },
+  {
+    "question_id": "VQ1321",
+    "visitor_ids": [
+      "VI124"
+    ],
+    "question_text": "Tourists and regulars share my cafe. If a dog is untrained, who corrects it?",
+    "choice_a": "A license can be revoked for a badly behaved dog, and the rules should say so.",
+    "choice_b": "A trained dog is trusted like a regular.",
+    "choice_c": "I will ask the bureau for training days for shops.",
+    "choice_d": "Cafe owners should accept the risk.",
+    "correct_choice": null,
+    "response_right": null,
+    "response_wrong": null,
+    "reaction_right": null,
+    "reaction_wrong": null,
+    "effects_a": [
+      {
+        "target": "BO25",
+        "delta": 3
+      },
+      {
+        "target": "BO21",
+        "delta": -1
+      }
+    ],
+    "effects_b": [
+      {
+        "target": "BO21",
+        "delta": 3
+      },
+      {
+        "target": "BO25",
+        "delta": -1
+      }
+    ],
+    "effects_c": [
+      {
+        "target": "BO27",
+        "delta": 2
+      },
+      {
+        "target": "BO23",
+        "delta": -1
+      }
+    ],
+    "effects_d": [
+      {
+        "target": "BO25",
+        "delta": -3
+      },
+      {
+        "target": "BO21",
+        "delta": -1
+      }
+    ],
+    "commitment_a": null,
+    "commitment_b": null,
+    "commitment_c": [
+      {
+        "kind": "promise_hours",
+        "amount": 1,
+        "within": 48,
+        "for": "BO27"
+      }
+    ],
+    "commitment_d": null,
+    "response_a": "Revocation would reassure my customers.",
+    "response_b": "Regulars earn trust. Dogs may need to earn it too.",
+    "response_c": "Training days would help my staff.",
+    "response_d": "Accept the risk? I have a lease to pay.",
+    "reaction_a": "Nods.",
+    "reaction_b": "Shrugs.",
+    "reaction_c": "Leans in.",
+    "reaction_d": "Folds arms.",
+    "promise_kept_text_a": null,
+    "promise_kept_text_b": null,
+    "promise_kept_text_c": "You asked the bureau about training days for shops.",
+    "promise_kept_text_d": null,
+    "seasons": null,
+    "bill_ids": [
+      "BI60"
+    ]
   }
 ]

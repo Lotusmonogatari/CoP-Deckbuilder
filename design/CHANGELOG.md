@@ -3618,3 +3618,15 @@ Not changed: no level was given a visit; which levels get one, and who, is Camer
 ## New area character names and 19 pictures (2026-12-16, Cameron; branch `claude/clever-goodall-aagrc8`)
 
 Cameron uploaded a new workbook and 19 area-character pictures straight to `main`. Merged with the member-visit work (the two new Levels headers were re-added to his workbook). Names filled for CA85, CA87, CB43, CB45, CB48, CB50, CB55, CB56 and VEN08; titles and notes for CA49, CA66, CB47, CB49, CB51 to CB54; new people DI84 to DI86. Pictures added: CA49, CA66, CA85, CA87, CB43, CB45, CB47 to CB56, DI84 to DI86; none replaced an existing file. Still without a picture: CB70. Checked: export "No errors", area, venue, font-coverage, genderless and visit tests (50 pass); full suite not run.
+
+## BI60 Assistance Dogs Licenses imported, with a member visit of its own (2026-12-16, Cameron; branch `claude/clever-goodall-aagrc8`)
+
+Cameron's new workbook (the LD168 note fix) was merged first. The BI60 package (Approving a Regulation to Expand Eligibility for Assistance Dogs Licenses) is in: LV132 (Tier 0, starts in the District), ST386 to ST391, the opponent, player, question and transition content, LW118 and LW119, LD169, EV141, DS30 (After Law `BI60 failed`), TK201 and TK202. Cameron asked for a unique member visit after ST390.
+
+| Piece | What |
+|---|---|
+| Package fixes | Player Cue IDs (PL6955 to PL7098) and Stage Question IDs (S3085 to S3104) collided with BI59's, so they became PL7099 to PL7242 and S3093 to S3112. Ticker `passed`/`failed` moved to the right column. ST391 is 2 hours and a loss lets the level go on. ST387's picture list copies the earlier walkabouts. ST387 seats five (it had six, but only five shopkeepers list it). The package's own Affinity numbers are used for ST388 to ST391. |
+| The visit | ST392 "Member Visit: Assistance Dogs Licenses" and ST393 "Convince Your Colleague: Assistance Dogs Licenses" sit after ST390 and before the Floor Debate. LV132 names **OP40 Kenshin Sako** (Frontier Party, 17 abstentions to win over) and the Visit Topic "widen who may have a licensed assistance dog". |
+| Visit content (drafts) | 9 Opponent Cue rows for OP40 in ST393 for BI60 (OC9593 to OC9601: Earnest, Emotional and Duplicitous, attack, gain and block), 7 transition lines for ST392 (TD3994 to TD4001: Sako, two staff pairs) with cast TC565 and picture TB125, 36 bill-wide Player Cues (PL7243 to PL7278). |
+| Code | A Combat room that follows a Visit-mode room is its one-on-one fight (`stage["member_fight"]`, set in `BattleSetup`), instead of only ST261; skipping a visit, the rapport start bonus and the seat won follow that flag. The exporter counts Visit-mode rooms. `test_bill_stages` knows member fights. |
+| Tests | New `test_the_assistance_dogs_level_sends_its_own_member_after_the_study_session`; the bill, stage, cue, transition and visit tests pass. Tier: quick checks; the full gate was not run. |

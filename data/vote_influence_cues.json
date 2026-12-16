@@ -548,5 +548,10 @@
     "bill_id": "BI59",
     "outcome_direction": "Flipped to Fail",
     "cue_text": "Enough members sided with the drivers before the old crash standards could return."
+  },
+  {
+    "bill_id": "BI60",
+    "outcome_direction": "Flipped to Fail",
+    "cue_text": "Enough members hesitated over the cost and the first-year fines before the licenses could expand."
   }
 ]

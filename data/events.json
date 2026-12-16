@@ -3170,5 +3170,30 @@
     "needs_place": null,
     "lead_organizations": null,
     "after_law": null
+  },
+  {
+    "event_id": "EV141",
+    "title": "Advocates Protest at the District Office",
+    "flavor": "Disability rights advocates gather outside the district office with banners and a few assistance dogs on leash. The license regulation has failed, and they have come to say what the waitlist cost them.",
+    "trigger": "Followup",
+    "available": "Both",
+    "hours": 1,
+    "cost_funds": null,
+    "cost_xp": null,
+    "weight": null,
+    "cooldown_hours": null,
+    "min_district_awareness": null,
+    "min_national_awareness": null,
+    "image": null,
+    "needs_dues_owed": null,
+    "on_date": null,
+    "speaker_title": null,
+    "seasons": null,
+    "location": "District",
+    "needs_place": null,
+    "lead_organizations": [
+      "BO21"
+    ],
+    "after_law": null
   }
 ]

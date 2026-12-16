@@ -6296,7 +6296,8 @@
       "ST205",
       "ST224",
       "ST245",
-      "ST368"
+      "ST368",
+      "ST388"
     ],
     "cue_1": "Viewers deserve a straight answer from you.",
     "cue_2": "I would rather be honest than polished.",
@@ -6324,7 +6325,8 @@
       "ST205",
       "ST224",
       "ST245",
-      "ST368"
+      "ST368",
+      "ST388"
     ],
     "cue_1": "I will tell viewers the plain truth.",
     "cue_2": "Judge me on what I deliver.",
@@ -6352,7 +6354,8 @@
       "ST205",
       "ST224",
       "ST245",
-      "ST368"
+      "ST368",
+      "ST388"
     ],
     "cue_1": "My record is public for viewers to see.",
     "cue_2": "I stand by what I have said.",
@@ -6380,7 +6383,8 @@
       "ST205",
       "ST224",
       "ST245",
-      "ST368"
+      "ST368",
+      "ST388"
     ],
     "cue_1": "Viewers at home are watching you dodge!",
     "cue_2": "Families deserve better than slogans!",
@@ -6408,7 +6412,8 @@
       "ST205",
       "ST224",
       "ST245",
-      "ST368"
+      "ST368",
+      "ST388"
     ],
     "cue_1": "I speak for everyone watching at home!",
     "cue_2": "Viewers, I am fighting for you!",
@@ -6436,7 +6441,8 @@
       "ST205",
       "ST224",
       "ST245",
-      "ST368"
+      "ST368",
+      "ST388"
     ],
     "cue_1": "Do not use cameras to wound people!",
     "cue_2": "I will not be mocked for caring!",
@@ -6464,7 +6470,8 @@
       "ST205",
       "ST224",
       "ST245",
-      "ST368"
+      "ST368",
+      "ST388"
     ],
     "cue_1": "Viewers, ask yourselves who really listens.",
     "cue_2": "We all deserve a calmer debate.",
@@ -6492,7 +6499,8 @@
       "ST205",
       "ST224",
       "ST245",
-      "ST368"
+      "ST368",
+      "ST388"
     ],
     "cue_1": "Viewers, we are in this together.",
     "cue_2": "Let us speak as one country.",
@@ -6520,7 +6528,8 @@
       "ST205",
       "ST224",
       "ST245",
-      "ST368"
+      "ST368",
+      "ST388"
     ],
     "cue_1": "Let us keep this civil for viewers.",
     "cue_2": "We can disagree and respect each other.",
@@ -6548,7 +6557,8 @@
       "ST205",
       "ST224",
       "ST245",
-      "ST368"
+      "ST368",
+      "ST388"
     ],
     "cue_1": "What is the source for that figure?",
     "cue_2": "Give viewers the number, not a slogan.",
@@ -6576,7 +6586,8 @@
       "ST205",
       "ST224",
       "ST245",
-      "ST368"
+      "ST368",
+      "ST388"
     ],
     "cue_1": "The figures are public. Viewers can check.",
     "cue_2": "Every claim here is sourced.",
@@ -6604,7 +6615,8 @@
       "ST205",
       "ST224",
       "ST245",
-      "ST368"
+      "ST368",
+      "ST388"
     ],
     "cue_1": "That statistic is taken out of context.",
     "cue_2": "Read the full survey.",
@@ -6632,7 +6644,8 @@
       "ST205",
       "ST224",
       "ST245",
-      "ST368"
+      "ST368",
+      "ST388"
     ],
     "cue_1": "Viewers, whose side is this person on?",
     "cue_2": "Pick a side in front of the country.",
@@ -6660,7 +6673,8 @@
       "ST205",
       "ST224",
       "ST245",
-      "ST368"
+      "ST368",
+      "ST388"
     ],
     "cue_1": "Viewers can see the divide for themselves.",
     "cue_2": "The country must choose a direction.",
@@ -6688,7 +6702,8 @@
       "ST205",
       "ST224",
       "ST245",
-      "ST368"
+      "ST368",
+      "ST388"
     ],
     "cue_1": "Slogans do not answer the question.",
     "cue_2": "You cannot label your way out of this.",
@@ -6716,7 +6731,8 @@
       "ST205",
       "ST224",
       "ST245",
-      "ST368"
+      "ST368",
+      "ST388"
     ],
     "cue_1": "Viewers may wonder what is being hidden...",
     "cue_2": "Perhaps you would care to clarify...",
@@ -6744,7 +6760,8 @@
       "ST205",
       "ST224",
       "ST245",
-      "ST368"
+      "ST368",
+      "ST388"
     ],
     "cue_1": "Viewers can rest assured, I think...",
     "cue_2": "We will certainly look into that...",
@@ -6772,7 +6789,8 @@
       "ST205",
       "ST224",
       "ST245",
-      "ST368"
+      "ST368",
+      "ST388"
     ],
     "cue_1": "I will have to get back to you...",
     "cue_2": "That is not quite what I meant...",
@@ -28896,7 +28914,8 @@
       "ST370",
       "ST376",
       "ST380",
-      "ST384"
+      "ST384",
+      "ST391"
     ],
     "cue_1": "Colleagues, the record is not on your side.",
     "cue_2": "I ask this chamber for an honest vote.",
@@ -28970,7 +28989,8 @@
       "ST370",
       "ST376",
       "ST380",
-      "ST384"
+      "ST384",
+      "ST391"
     ],
     "cue_1": "I say it plainly: this deserves your vote.",
     "cue_2": "Members, I ask you to judge it fairly.",
@@ -29044,7 +29064,8 @@
       "ST370",
       "ST376",
       "ST380",
-      "ST384"
+      "ST384",
+      "ST391"
     ],
     "cue_1": "I hold my seat and my position.",
     "cue_2": "I will not give ground on the floor.",
@@ -29118,7 +29139,8 @@
       "ST370",
       "ST376",
       "ST380",
-      "ST384"
+      "ST384",
+      "ST391"
     ],
     "cue_1": "Look at the public gallery and say that!",
     "cue_2": "Members, think of who you are failing!",
@@ -29192,7 +29214,8 @@
       "ST370",
       "ST376",
       "ST380",
-      "ST384"
+      "ST384",
+      "ST391"
     ],
     "cue_1": "Hear the voices behind this bill!",
     "cue_2": "Members, feel what this means to them!",
@@ -29266,7 +29289,8 @@
       "ST370",
       "ST376",
       "ST380",
-      "ST384"
+      "ST384",
+      "ST391"
     ],
     "cue_1": "I cannot let this pass in silence!",
     "cue_2": "I will not be shouted down on this floor!",
@@ -29340,7 +29364,8 @@
       "ST370",
       "ST376",
       "ST380",
-      "ST384"
+      "ST384",
+      "ST391"
     ],
     "cue_1": "Colleagues, we can do better than this.",
     "cue_2": "Members of every bench want a fairer way.",
@@ -29414,7 +29439,8 @@
       "ST370",
       "ST376",
       "ST380",
-      "ST384"
+      "ST384",
+      "ST391"
     ],
     "cue_1": "Together, this chamber can get it done.",
     "cue_2": "Members from every bench can agree here.",
@@ -29488,7 +29514,8 @@
       "ST370",
       "ST376",
       "ST380",
-      "ST384"
+      "ST384",
+      "ST391"
     ],
     "cue_1": "We keep faith with those who elected us.",
     "cue_2": "Let us not close this door on each other.",
@@ -29562,7 +29589,8 @@
       "ST370",
       "ST376",
       "ST380",
-      "ST384"
+      "ST384",
+      "ST391"
     ],
     "cue_1": "The tally does not support that claim.",
     "cue_2": "Members, check the committee figures.",
@@ -29636,7 +29664,8 @@
       "ST370",
       "ST376",
       "ST380",
-      "ST384"
+      "ST384",
+      "ST391"
     ],
     "cue_1": "The evidence on the floor favors this bill.",
     "cue_2": "Count the seats. The numbers hold.",
@@ -29710,7 +29739,8 @@
       "ST370",
       "ST376",
       "ST380",
-      "ST384"
+      "ST384",
+      "ST391"
     ],
     "cue_1": "No. The figures do not justify a yes.",
     "cue_2": "I need the audited numbers first.",
@@ -29784,7 +29814,8 @@
       "ST370",
       "ST376",
       "ST380",
-      "ST384"
+      "ST384",
+      "ST391"
     ],
     "cue_1": "Members, pick a side on this floor.",
     "cue_2": "Those benches voted against the people.",
@@ -29858,7 +29889,8 @@
       "ST370",
       "ST376",
       "ST380",
-      "ST384"
+      "ST384",
+      "ST391"
     ],
     "cue_1": "Our side of the floor carries this bill.",
     "cue_2": "Join the members who stand for the people.",
@@ -29932,7 +29964,8 @@
       "ST370",
       "ST376",
       "ST380",
-      "ST384"
+      "ST384",
+      "ST391"
     ],
     "cue_1": "We do not give the other benches that win.",
     "cue_2": "No deal with the side that opposes us.",
@@ -30006,7 +30039,8 @@
       "ST370",
       "ST376",
       "ST380",
-      "ST384"
+      "ST384",
+      "ST391"
     ],
     "cue_1": "It has been suggested members were misled...",
     "cue_2": "One hears concerns about this bill, quietly...",
@@ -30080,7 +30114,8 @@
       "ST370",
       "ST376",
       "ST380",
-      "ST384"
+      "ST384",
+      "ST391"
     ],
     "cue_1": "I could be persuaded, on the right terms...",
     "cue_2": "The bill may have friends in unexpected places...",
@@ -30154,7 +30189,8 @@
       "ST370",
       "ST376",
       "ST380",
-      "ST384"
+      "ST384",
+      "ST391"
     ],
     "cue_1": "No decision has been made on the floor...",
     "cue_2": "The amendment is under review, of course...",
@@ -30202,7 +30238,8 @@
       "ST361",
       "ST367",
       "ST378",
-      "ST382"
+      "ST382",
+      "ST389"
     ],
     "cue_1": "Quote the whole answer, not a fragment.",
     "cue_2": "That question deserves a straight reply. Here it is.",
@@ -30250,7 +30287,8 @@
       "ST361",
       "ST367",
       "ST378",
-      "ST382"
+      "ST382",
+      "ST389"
     ],
     "cue_1": "Here is exactly where I stand.",
     "cue_2": "Write this down: I mean every word.",
@@ -30298,7 +30336,8 @@
       "ST361",
       "ST367",
       "ST378",
-      "ST382"
+      "ST382",
+      "ST389"
     ],
     "cue_1": "I decline to speculate on that.",
     "cue_2": "My answer has not changed and will not.",
@@ -30346,7 +30385,8 @@
       "ST361",
       "ST367",
       "ST378",
-      "ST382"
+      "ST382",
+      "ST389"
     ],
     "cue_1": "Behind every headline there is a family!",
     "cue_2": "Reporters, ask them how it feels!",
@@ -30394,7 +30434,8 @@
       "ST361",
       "ST367",
       "ST378",
-      "ST382"
+      "ST382",
+      "ST389"
     ],
     "cue_1": "I came here to speak for those who cannot!",
     "cue_2": "Please tell their story fairly!",
@@ -30442,7 +30483,8 @@
       "ST361",
       "ST367",
       "ST378",
-      "ST382"
+      "ST382",
+      "ST389"
     ],
     "cue_1": "I will not answer a cruel question!",
     "cue_2": "That framing hurts people!",
@@ -30490,7 +30532,8 @@
       "ST361",
       "ST367",
       "ST378",
-      "ST382"
+      "ST382",
+      "ST389"
     ],
     "cue_1": "Friends of the press, please be fair to everyone here.",
     "cue_2": "Readers deserve better than that framing.",
@@ -30538,7 +30581,8 @@
       "ST361",
       "ST367",
       "ST378",
-      "ST382"
+      "ST382",
+      "ST389"
     ],
     "cue_1": "The public wants to know. Let us tell them.",
     "cue_2": "Together we can get the facts out.",
@@ -30586,7 +30630,8 @@
       "ST361",
       "ST367",
       "ST378",
-      "ST382"
+      "ST382",
+      "ST389"
     ],
     "cue_1": "Let us stay on what matters to readers.",
     "cue_2": "Friends, that is not a fair question.",
@@ -30634,7 +30679,8 @@
       "ST361",
       "ST367",
       "ST378",
-      "ST382"
+      "ST382",
+      "ST389"
     ],
     "cue_1": "What is your source for that figure?",
     "cue_2": "That statistic is out of context.",
@@ -30682,7 +30728,8 @@
       "ST361",
       "ST367",
       "ST378",
-      "ST382"
+      "ST382",
+      "ST389"
     ],
     "cue_1": "The numbers support my answer.",
     "cue_2": "Here is the figure, with its source.",
@@ -30730,7 +30777,8 @@
       "ST361",
       "ST367",
       "ST378",
-      "ST382"
+      "ST382",
+      "ST389"
     ],
     "cue_1": "That number is selectively quoted.",
     "cue_2": "The headline overstates the finding.",
@@ -30778,7 +30826,8 @@
       "ST361",
       "ST367",
       "ST378",
-      "ST382"
+      "ST382",
+      "ST389"
     ],
     "cue_1": "Whose side is your paper on?",
     "cue_2": "Reporters, you picked a narrative.",
@@ -30826,7 +30875,8 @@
       "ST361",
       "ST367",
       "ST378",
-      "ST382"
+      "ST382",
+      "ST389"
     ],
     "cue_1": "Our side has the facts. Print them.",
     "cue_2": "The public is with us, reporters.",
@@ -30874,7 +30924,8 @@
       "ST361",
       "ST367",
       "ST378",
-      "ST382"
+      "ST382",
+      "ST389"
     ],
     "cue_1": "I will not play into their story.",
     "cue_2": "That is the other camp's question.",
@@ -30922,7 +30973,8 @@
       "ST361",
       "ST367",
       "ST378",
-      "ST382"
+      "ST382",
+      "ST389"
     ],
     "cue_1": "One might wonder why that question was chosen...",
     "cue_2": "It has been suggested your sources are thin...",
@@ -30970,7 +31022,8 @@
       "ST361",
       "ST367",
       "ST378",
-      "ST382"
+      "ST382",
+      "ST389"
     ],
     "cue_1": "I may have something for the right outlet...",
     "cue_2": "The story could be a good one, for friends...",
@@ -31018,7 +31071,8 @@
       "ST361",
       "ST367",
       "ST378",
-      "ST382"
+      "ST382",
+      "ST389"
     ],
     "cue_1": "I could not possibly comment...",
     "cue_2": "No decision has been announced, of course...",
@@ -32459,7 +32513,8 @@
       "ST362",
       "ST366",
       "ST379",
-      "ST383"
+      "ST383",
+      "ST390"
     ],
     "cue_1": "The study does not say what you claim.",
     "cue_2": "Experts, tell me what the evidence shows.",
@@ -32496,7 +32551,8 @@
       "ST362",
       "ST366",
       "ST379",
-      "ST383"
+      "ST383",
+      "ST390"
     ],
     "cue_1": "The evidence supports this, plainly.",
     "cue_2": "I read the report and I agree.",
@@ -32533,7 +32589,8 @@
       "ST362",
       "ST366",
       "ST379",
-      "ST383"
+      "ST383",
+      "ST390"
     ],
     "cue_1": "I will not accept an unsupported conclusion.",
     "cue_2": "The report does not justify that.",
@@ -32570,7 +32627,8 @@
       "ST362",
       "ST366",
       "ST379",
-      "ST383"
+      "ST383",
+      "ST390"
     ],
     "cue_1": "Behind every table in this study is a person!",
     "cue_2": "Do the experts feel what the numbers hide?",
@@ -32607,7 +32665,8 @@
       "ST362",
       "ST366",
       "ST379",
-      "ST383"
+      "ST383",
+      "ST390"
     ],
     "cue_1": "This study gives hope to so many!",
     "cue_2": "I am moved by what the researchers found!",
@@ -32644,7 +32703,8 @@
       "ST362",
       "ST366",
       "ST379",
-      "ST383"
+      "ST383",
+      "ST390"
     ],
     "cue_1": "I cannot accept a report that ignores them!",
     "cue_2": "Please do not reduce them to a footnote!",
@@ -32681,7 +32741,8 @@
       "ST362",
       "ST366",
       "ST379",
-      "ST383"
+      "ST383",
+      "ST390"
     ],
     "cue_1": "Friends, let us read this study together.",
     "cue_2": "Experts, help the public understand it.",
@@ -32718,7 +32779,8 @@
       "ST362",
       "ST366",
       "ST379",
-      "ST383"
+      "ST383",
+      "ST390"
     ],
     "cue_1": "Together we can build on this finding.",
     "cue_2": "The study belongs to all of us.",
@@ -32755,7 +32817,8 @@
       "ST362",
       "ST366",
       "ST379",
-      "ST383"
+      "ST383",
+      "ST390"
     ],
     "cue_1": "Let us not rush to conclusions, friends.",
     "cue_2": "We can wait for the full report together.",
@@ -32792,7 +32855,8 @@
       "ST362",
       "ST366",
       "ST379",
-      "ST383"
+      "ST383",
+      "ST390"
     ],
     "cue_1": "What is the sample size behind that finding?",
     "cue_2": "The confidence interval is too wide.",
@@ -32829,7 +32893,8 @@
       "ST362",
       "ST366",
       "ST379",
-      "ST383"
+      "ST383",
+      "ST390"
     ],
     "cue_1": "The data support this at the stated level.",
     "cue_2": "The method is sound and the result holds.",
@@ -32866,7 +32931,8 @@
       "ST362",
       "ST366",
       "ST379",
-      "ST383"
+      "ST383",
+      "ST390"
     ],
     "cue_1": "No. The evidence does not support that.",
     "cue_2": "The method fails a basic check.",
@@ -32903,7 +32969,8 @@
       "ST362",
       "ST366",
       "ST379",
-      "ST383"
+      "ST383",
+      "ST390"
     ],
     "cue_1": "Some experts serve one side. Name them.",
     "cue_2": "Whose study is this, really?",
@@ -32940,7 +33007,8 @@
       "ST362",
       "ST366",
       "ST379",
-      "ST383"
+      "ST383",
+      "ST390"
     ],
     "cue_1": "The strongest evidence is on our side.",
     "cue_2": "Let the other camp rebut these findings.",
@@ -32977,7 +33045,8 @@
       "ST362",
       "ST366",
       "ST379",
-      "ST383"
+      "ST383",
+      "ST390"
     ],
     "cue_1": "I will not accept their framing of the data.",
     "cue_2": "No deal on the other camp's study.",
@@ -33014,7 +33083,8 @@
       "ST362",
       "ST366",
       "ST379",
-      "ST383"
+      "ST383",
+      "ST390"
     ],
     "cue_1": "One wonders who funded this study...",
     "cue_2": "It has been suggested the sample was chosen...",
@@ -33051,7 +33121,8 @@
       "ST362",
       "ST366",
       "ST379",
-      "ST383"
+      "ST383",
+      "ST390"
     ],
     "cue_1": "The findings may be encouraging...",
     "cue_2": "Let us say the study points somewhere helpful...",
@@ -33088,7 +33159,8 @@
       "ST362",
       "ST366",
       "ST379",
-      "ST383"
+      "ST383",
+      "ST390"
     ],
     "cue_1": "No conclusion has been reached, of course...",
     "cue_2": "I would need to see the full report...",
@@ -77802,7 +77874,8 @@
       "ST370",
       "ST376",
       "ST380",
-      "ST384"
+      "ST384",
+      "ST391"
     ],
     "cue_1": "Put it on the record, and the record will judge it.",
     "cue_2": "Members, the other side has a slogan, not a plan.",
@@ -77876,7 +77949,8 @@
       "ST370",
       "ST376",
       "ST380",
-      "ST384"
+      "ST384",
+      "ST391"
     ],
     "cue_1": "I will say it plainly to the house: vote for this.",
     "cue_2": "Here is my position, and I will stand by it.",
@@ -77950,7 +78024,8 @@
       "ST370",
       "ST376",
       "ST380",
-      "ST384"
+      "ST384",
+      "ST391"
     ],
     "cue_1": "My position is on the record, and it stays there.",
     "cue_2": "I will answer that through the Speaker, and fully.",
@@ -78024,7 +78099,8 @@
       "ST370",
       "ST376",
       "ST380",
-      "ST384"
+      "ST384",
+      "ST391"
     ],
     "cue_1": "Tell the families in the gallery why they should wait!",
     "cue_2": "Members, people are watching this vote from home!",
@@ -78098,7 +78174,8 @@
       "ST370",
       "ST376",
       "ST380",
-      "ST384"
+      "ST384",
+      "ST391"
     ],
     "cue_1": "I stand here for every district that feels forgotten!",
     "cue_2": "This house can do something good, right here!",
@@ -78172,7 +78249,8 @@
       "ST370",
       "ST376",
       "ST380",
-      "ST384"
+      "ST384",
+      "ST391"
     ],
     "cue_1": "I will not be shouted down in this house!",
     "cue_2": "No! Not with my district watching!",
@@ -78246,7 +78324,8 @@
       "ST370",
       "ST376",
       "ST380",
-      "ST384"
+      "ST384",
+      "ST391"
     ],
     "cue_1": "Friends on every bench know this will not hold.",
     "cue_2": "Members, ask whether your districts would sign this.",
@@ -78320,7 +78399,8 @@
       "ST370",
       "ST376",
       "ST380",
-      "ST384"
+      "ST384",
+      "ST391"
     ],
     "cue_1": "Members, there is room on this side for everyone.",
     "cue_2": "We built this majority together, one member at a time.",
@@ -78394,7 +78474,8 @@
       "ST370",
       "ST376",
       "ST380",
-      "ST384"
+      "ST384",
+      "ST391"
     ],
     "cue_1": "Colleagues, let us not tear this house apart over it.",
     "cue_2": "We will keep faith with each other on this vote.",
@@ -78468,7 +78549,8 @@
       "ST370",
       "ST376",
       "ST380",
-      "ST384"
+      "ST384",
+      "ST391"
     ],
     "cue_1": "Count the seats. The numbers are not there for that.",
     "cue_2": "What does it cost, and who pays? Two questions.",
@@ -78542,7 +78624,8 @@
       "ST370",
       "ST376",
       "ST380",
-      "ST384"
+      "ST384",
+      "ST391"
     ],
     "cue_1": "Fifty-one votes carry this house. We can reach them.",
     "cue_2": "The figures are published. Every member can check them.",
@@ -78616,7 +78699,8 @@
       "ST370",
       "ST376",
       "ST380",
-      "ST384"
+      "ST384",
+      "ST391"
     ],
     "cue_1": "No costing, no vote. That is my position.",
     "cue_2": "Members cannot be asked to vote on a guess.",
@@ -78690,7 +78774,8 @@
       "ST370",
       "ST376",
       "ST380",
-      "ST384"
+      "ST384",
+      "ST391"
     ],
     "cue_1": "The other side wants the vote without the scrutiny.",
     "cue_2": "Members can see who is stalling and who is working.",
@@ -78764,7 +78849,8 @@
       "ST370",
       "ST376",
       "ST380",
-      "ST384"
+      "ST384",
+      "ST391"
     ],
     "cue_1": "This side of the house has the votes and the reasons.",
     "cue_2": "The other benches are split. Ours are not.",
@@ -78838,7 +78924,8 @@
       "ST370",
       "ST376",
       "ST380",
-      "ST384"
+      "ST384",
+      "ST391"
     ],
     "cue_1": "I will not cross the floor for a slogan.",
     "cue_2": "My side holds. Theirs is wavering.",
@@ -78912,7 +78999,8 @@
       "ST370",
       "ST376",
       "ST380",
-      "ST384"
+      "ST384",
+      "ST391"
     ],
     "cue_1": "One might ask what was promised to whom...",
     "cue_2": "The house may wonder why the costing went missing...",
@@ -78986,7 +79074,8 @@
       "ST370",
       "ST376",
       "ST380",
-      "ST384"
+      "ST384",
+      "ST391"
     ],
     "cue_1": "I could support it, in a certain form...",
     "cue_2": "My bench will be... flexible, for the right terms.",
@@ -79060,7 +79149,8 @@
       "ST370",
       "ST376",
       "ST380",
-      "ST384"
+      "ST384",
+      "ST391"
     ],
     "cue_1": "I will consider it, in due course...",
     "cue_2": "My position is... evolving.",
@@ -79081,7 +79171,8 @@
       "ST04",
       "ST367",
       "ST378",
-      "ST382"
+      "ST382",
+      "ST389"
     ],
     "cue_1": "Print the whole answer, and readers can judge it.",
     "cue_2": "The record is public. Read it before the headline.",
@@ -79102,7 +79193,8 @@
       "ST04",
       "ST367",
       "ST378",
-      "ST382"
+      "ST382",
+      "ST389"
     ],
     "cue_1": "Here is my answer, in one sentence.",
     "cue_2": "I will say it plainly, for the record.",
@@ -79123,7 +79215,8 @@
       "ST04",
       "ST367",
       "ST378",
-      "ST382"
+      "ST382",
+      "ST389"
     ],
     "cue_1": "I will not guess. When I know, you will know.",
     "cue_2": "That is not my decision to announce.",
@@ -79144,7 +79237,8 @@
       "ST04",
       "ST367",
       "ST378",
-      "ST382"
+      "ST382",
+      "ST389"
     ],
     "cue_1": "Put a family on your front page, not a feud!",
     "cue_2": "Your readers are real people. Write for them!",
@@ -79165,7 +79259,8 @@
       "ST04",
       "ST367",
       "ST378",
-      "ST382"
+      "ST382",
+      "ST389"
     ],
     "cue_1": "I came into politics to speak for people like your readers!",
     "cue_2": "Tell them I care, because I do!",
@@ -79186,7 +79281,8 @@
       "ST04",
       "ST367",
       "ST378",
-      "ST382"
+      "ST382",
+      "ST389"
     ],
     "cue_1": "I will not let a rumor become a headline!",
     "cue_2": "That question is beneath your readers!",
@@ -79207,7 +79303,8 @@
       "ST04",
       "ST367",
       "ST378",
-      "ST382"
+      "ST382",
+      "ST389"
     ],
     "cue_1": "Come on, we both know that is not the real story.",
     "cue_2": "Your readers deserve better than a quarrel, and so do you.",
@@ -79228,7 +79325,8 @@
       "ST04",
       "ST367",
       "ST378",
-      "ST382"
+      "ST382",
+      "ST389"
     ],
     "cue_1": "We all want the same thing here: the facts.",
     "cue_2": "Your readers and my constituents are the same people.",
@@ -79249,7 +79347,8 @@
       "ST04",
       "ST367",
       "ST378",
-      "ST382"
+      "ST382",
+      "ST389"
     ],
     "cue_1": "Let us keep it about the people, not the politics.",
     "cue_2": "Fair question. Let me come back with the details.",
@@ -79270,7 +79369,8 @@
       "ST04",
       "ST367",
       "ST378",
-      "ST382"
+      "ST382",
+      "ST389"
     ],
     "cue_1": "Which figure? Give me the source, and I will check it.",
     "cue_2": "That number is from a different year. Check it.",
@@ -79291,7 +79391,8 @@
       "ST04",
       "ST367",
       "ST378",
-      "ST382"
+      "ST382",
+      "ST389"
     ],
     "cue_1": "Three facts, all on the record. Here they are.",
     "cue_2": "The figures are published. Anyone can check them.",
@@ -79312,7 +79413,8 @@
       "ST04",
       "ST367",
       "ST378",
-      "ST382"
+      "ST382",
+      "ST389"
     ],
     "cue_1": "I will not give a number I cannot source.",
     "cue_2": "When the figures are final, you will have them.",
@@ -79333,7 +79435,8 @@
       "ST04",
       "ST367",
       "ST378",
-      "ST382"
+      "ST382",
+      "ST389"
     ],
     "cue_1": "Ask the other side why they leaked that.",
     "cue_2": "Some outlets want a fight. I want results.",
@@ -79354,7 +79457,8 @@
       "ST04",
       "ST367",
       "ST378",
-      "ST382"
+      "ST382",
+      "ST389"
     ],
     "cue_1": "My district knows who showed up. Print that.",
     "cue_2": "One side did the work. Write about that side.",
@@ -79375,7 +79479,8 @@
       "ST04",
       "ST367",
       "ST378",
-      "ST382"
+      "ST382",
+      "ST389"
     ],
     "cue_1": "I will not answer the other side's question for them.",
     "cue_2": "That is their spin. I am not repeating it.",
@@ -79396,7 +79501,8 @@
       "ST04",
       "ST367",
       "ST378",
-      "ST382"
+      "ST382",
+      "ST389"
     ],
     "cue_1": "Perhaps you should ask who briefed you, and why...",
     "cue_2": "Interesting question. I wonder who suggested it...",
@@ -79417,7 +79523,8 @@
       "ST04",
       "ST367",
       "ST378",
-      "ST382"
+      "ST382",
+      "ST389"
     ],
     "cue_1": "Let us just say the matter is in hand...",
     "cue_2": "I am confident things will work out, broadly.",
@@ -79438,7 +79545,8 @@
       "ST04",
       "ST367",
       "ST378",
-      "ST382"
+      "ST382",
+      "ST389"
     ],
     "cue_1": "I could not possibly comment on that.",
     "cue_2": "That is being looked at, as I understand it.",
@@ -80771,7 +80879,8 @@
       "ST362",
       "ST366",
       "ST379",
-      "ST383"
+      "ST383",
+      "ST390"
     ],
     "cue_1": "Which page supports that reading?",
     "cue_2": "The authors say otherwise in their summary.",
@@ -80808,7 +80917,8 @@
       "ST362",
       "ST366",
       "ST379",
-      "ST383"
+      "ST383",
+      "ST390"
     ],
     "cue_1": "I read the full report, appendices included.",
     "cue_2": "The findings are clear enough for me to act.",
@@ -80845,7 +80955,8 @@
       "ST362",
       "ST366",
       "ST379",
-      "ST383"
+      "ST383",
+      "ST390"
     ],
     "cue_1": "I will not claim more than the report claims.",
     "cue_2": "I need the full findings before I decide.",
@@ -80882,7 +80993,8 @@
       "ST362",
       "ST366",
       "ST379",
-      "ST383"
+      "ST383",
+      "ST390"
     ],
     "cue_1": "These averages hide whole villages!",
     "cue_2": "You read the tables. Did you read the interviews?",
@@ -80919,7 +81031,8 @@
       "ST362",
       "ST366",
       "ST379",
-      "ST383"
+      "ST383",
+      "ST390"
     ],
     "cue_1": "These findings could change lives in my district!",
     "cue_2": "The researchers heard people. I am grateful!",
@@ -80956,7 +81069,8 @@
       "ST362",
       "ST366",
       "ST379",
-      "ST383"
+      "ST383",
+      "ST390"
     ],
     "cue_1": "I cannot accept a study that skips the poorest!",
     "cue_2": "No! The people in this report deserve better!",
@@ -80993,7 +81107,8 @@
       "ST362",
       "ST366",
       "ST379",
-      "ST383"
+      "ST383",
+      "ST390"
     ],
     "cue_1": "Colleagues, test this study with me.",
     "cue_2": "Experts, help every bench understand this.",
@@ -81030,7 +81145,8 @@
       "ST362",
       "ST366",
       "ST379",
-      "ST383"
+      "ST383",
+      "ST390"
     ],
     "cue_1": "Every bench can build on this finding.",
     "cue_2": "Members from every party can use this.",
@@ -81067,7 +81183,8 @@
       "ST362",
       "ST366",
       "ST379",
-      "ST383"
+      "ST383",
+      "ST390"
     ],
     "cue_1": "Let us hold our views until the appendix arrives.",
     "cue_2": "Friends, nobody votes in a study session.",
@@ -81104,7 +81221,8 @@
       "ST362",
       "ST366",
       "ST379",
-      "ST383"
+      "ST383",
+      "ST390"
     ],
     "cue_1": "How many respondents, and how were they chosen?",
     "cue_2": "Was the result replicated anywhere?",
@@ -81141,7 +81259,8 @@
       "ST362",
       "ST366",
       "ST379",
-      "ST383"
+      "ST383",
+      "ST390"
     ],
     "cue_1": "The finding holds in town and country alike.",
     "cue_2": "Other studies point the same way.",
@@ -81178,7 +81297,8 @@
       "ST362",
       "ST366",
       "ST379",
-      "ST383"
+      "ST383",
+      "ST390"
     ],
     "cue_1": "A small sample cannot carry that claim.",
     "cue_2": "That finding is not statistically significant.",
@@ -81215,7 +81335,8 @@
       "ST362",
       "ST366",
       "ST379",
-      "ST383"
+      "ST383",
+      "ST390"
     ],
     "cue_1": "Who funded the institute behind this study?",
     "cue_2": "These experts were hired to agree.",
@@ -81252,7 +81373,8 @@
       "ST362",
       "ST366",
       "ST379",
-      "ST383"
+      "ST383",
+      "ST390"
     ],
     "cue_1": "Every finding here favors our position.",
     "cue_2": "Let them find a study that says otherwise.",
@@ -81289,7 +81411,8 @@
       "ST362",
       "ST366",
       "ST379",
-      "ST383"
+      "ST383",
+      "ST390"
     ],
     "cue_1": "I reject the other side's spin on this study.",
     "cue_2": "Their summary leaves out the inconvenient page.",
@@ -81326,7 +81449,8 @@
       "ST362",
       "ST366",
       "ST379",
-      "ST383"
+      "ST383",
+      "ST390"
     ],
     "cue_1": "One wonders who chose these villages...",
     "cue_2": "Curious that the appendix was left out...",
@@ -81363,7 +81487,8 @@
       "ST362",
       "ST366",
       "ST379",
-      "ST383"
+      "ST383",
+      "ST390"
     ],
     "cue_1": "A friend at the institute speaks well of it...",
     "cue_2": "The findings point somewhere useful, broadly...",
@@ -81400,7 +81525,8 @@
       "ST362",
       "ST366",
       "ST379",
-      "ST383"
+      "ST383",
+      "ST390"
     ],
     "cue_1": "The authors are better placed to say...",
     "cue_2": "Perhaps the peer reviewers will settle it...",
@@ -81428,7 +81554,8 @@
       "ST205",
       "ST224",
       "ST245",
-      "ST368"
+      "ST368",
+      "ST388"
     ],
     "cue_1": "Answer the viewer's question, not your own.",
     "cue_2": "You promised that on this program and did not deliver.",
@@ -81456,7 +81583,8 @@
       "ST205",
       "ST224",
       "ST245",
-      "ST368"
+      "ST368",
+      "ST388"
     ],
     "cue_1": "Here is my plan, in plain words.",
     "cue_2": "I will answer anything viewers ask.",
@@ -81484,7 +81612,8 @@
       "ST205",
       "ST224",
       "ST245",
-      "ST368"
+      "ST368",
+      "ST388"
     ],
     "cue_1": "That clip was edited. Here is the full quote.",
     "cue_2": "I will not answer a twisted question.",
@@ -81512,7 +81641,8 @@
       "ST205",
       "ST224",
       "ST245",
-      "ST368"
+      "ST368",
+      "ST388"
     ],
     "cue_1": "Tell the families watching why they should wait!",
     "cue_2": "You smile while people at home suffer!",
@@ -81540,7 +81670,8 @@
       "ST205",
       "ST224",
       "ST245",
-      "ST368"
+      "ST368",
+      "ST388"
     ],
     "cue_1": "Everyone watching, I am fighting for you!",
     "cue_2": "This is about your families, and I care!",
@@ -81568,7 +81699,8 @@
       "ST205",
       "ST224",
       "ST245",
-      "ST368"
+      "ST368",
+      "ST388"
     ],
     "cue_1": "Do not frighten viewers with that!",
     "cue_2": "I will not let you mock real suffering!",
@@ -81596,7 +81728,8 @@
       "ST205",
       "ST224",
       "ST245",
-      "ST368"
+      "ST368",
+      "ST388"
     ],
     "cue_1": "Viewers, you can judge who is being fair.",
     "cue_2": "Let us respect the audience with real answers.",
@@ -81624,7 +81757,8 @@
       "ST205",
       "ST224",
       "ST245",
-      "ST368"
+      "ST368",
+      "ST388"
     ],
     "cue_1": "Friends at home, this plan is for all of us.",
     "cue_2": "We share more than we disagree on.",
@@ -81652,7 +81786,8 @@
       "ST205",
       "ST224",
       "ST245",
-      "ST368"
+      "ST368",
+      "ST388"
     ],
     "cue_1": "Let us keep this respectful for the audience.",
     "cue_2": "We can find agreement on air.",
@@ -81680,7 +81815,8 @@
       "ST205",
       "ST224",
       "ST245",
-      "ST368"
+      "ST368",
+      "ST388"
     ],
     "cue_1": "Show viewers the source for that.",
     "cue_2": "Your statistic is from an old survey.",
@@ -81708,7 +81844,8 @@
       "ST205",
       "ST224",
       "ST245",
-      "ST368"
+      "ST368",
+      "ST388"
     ],
     "cue_1": "The numbers are on screen. Read them.",
     "cue_2": "Every figure I use is sourced.",
@@ -81736,7 +81873,8 @@
       "ST205",
       "ST224",
       "ST245",
-      "ST368"
+      "ST368",
+      "ST388"
     ],
     "cue_1": "That number is taken out of context.",
     "cue_2": "A single poll does not settle this.",
@@ -81764,7 +81902,8 @@
       "ST205",
       "ST224",
       "ST245",
-      "ST368"
+      "ST368",
+      "ST388"
     ],
     "cue_1": "Viewers, see who my opponent protects.",
     "cue_2": "Your side caused this problem.",
@@ -81792,7 +81931,8 @@
       "ST205",
       "ST224",
       "ST245",
-      "ST368"
+      "ST368",
+      "ST388"
     ],
     "cue_1": "Ordinary viewers are on our side.",
     "cue_2": "Viewers know who works for them.",
@@ -81820,7 +81960,8 @@
       "ST205",
       "ST224",
       "ST245",
-      "ST368"
+      "ST368",
+      "ST388"
     ],
     "cue_1": "Labels will not answer the question.",
     "cue_2": "That is your party's spin.",
@@ -81848,7 +81989,8 @@
       "ST205",
       "ST224",
       "ST245",
-      "ST368"
+      "ST368",
+      "ST388"
     ],
     "cue_1": "Viewers may wonder who funds that idea...",
     "cue_2": "Curious what your colleagues say privately...",
@@ -81876,7 +82018,8 @@
       "ST205",
       "ST224",
       "ST245",
-      "ST368"
+      "ST368",
+      "ST388"
     ],
     "cue_1": "There may be news soon, for viewers...",
     "cue_2": "Let us say things are moving...",
@@ -81904,7 +82047,8 @@
       "ST205",
       "ST224",
       "ST245",
-      "ST368"
+      "ST368",
+      "ST388"
     ],
     "cue_1": "Speculation helps nobody watching...",
     "cue_2": "That is not how I would describe it...",
@@ -147809,6 +147953,3534 @@
     "cue_5": "I hear the sponsors prefer a quick vote to a long hearing. Naturally.",
     "bill_ids": [
       "BI59"
+    ],
+    "stance": "Oppose",
+    "component_ids": null,
+    "reply_kinds": null,
+    "theme_ids": null
+  },
+  {
+    "cue_id": "PL7099",
+    "suit": "Earnest",
+    "verb": "attack",
+    "stage_ids": [
+      "ST388"
+    ],
+    "cue_1": "Read the eligibility list with me. Which line is reckless?",
+    "cue_2": "I have met the families waiting. Have you?",
+    "cue_3": "A license is a test, a vest, a record. Which worries you?",
+    "cue_4": "The bill asks for a certified trainer. Which part is loose?",
+    "cue_5": "Show viewers one clause that lets a pet through.",
+    "bill_ids": [
+      "BI60"
+    ],
+    "stance": "Support",
+    "component_ids": null,
+    "reply_kinds": null,
+    "theme_ids": null
+  },
+  {
+    "cue_id": "PL7100",
+    "suit": "Earnest",
+    "verb": "gain",
+    "stage_ids": [
+      "ST388"
+    ],
+    "cue_1": "A grace period for shops is something I'd draft with you.",
+    "cue_2": "We could cap the license fee together, on air.",
+    "cue_3": "Certified trainers for every new license. Would that settle it?",
+    "cue_4": "I'd welcome a one-year review. Say so to viewers.",
+    "cue_5": "Which clause would bring you aboard? Name it.",
+    "bill_ids": [
+      "BI60"
+    ],
+    "stance": "Support",
+    "component_ids": null,
+    "reply_kinds": null,
+    "theme_ids": null
+  },
+  {
+    "cue_id": "PL7101",
+    "suit": "Earnest",
+    "verb": "block",
+    "stage_ids": [
+      "ST388"
+    ],
+    "cue_1": "The clause is on page two. Read it again.",
+    "cue_2": "Fake vests are already an offense. I checked.",
+    "cue_3": "My number comes from the Health Bureau's own table.",
+    "cue_4": "I met the trainers. Their record is public.",
+    "cue_5": "The family waitlist is a matter of record.",
+    "bill_ids": [
+      "BI60"
+    ],
+    "stance": "Support",
+    "component_ids": null,
+    "reply_kinds": null,
+    "theme_ids": null
+  },
+  {
+    "cue_id": "PL7102",
+    "suit": "Emotional",
+    "verb": "attack",
+    "stage_ids": [
+      "ST388"
+    ],
+    "cue_1": "Look at these families! They want a door opened!",
+    "cue_2": "A trained dog can wake a child from a seizure!",
+    "cue_3": "You fear a vest while a veteran fears the street!",
+    "cue_4": "Stop calling a lifeline a loophole!",
+    "cue_5": "I have met the children who wait. Have you!",
+    "bill_ids": [
+      "BI60"
+    ],
+    "stance": "Support",
+    "component_ids": null,
+    "reply_kinds": null,
+    "theme_ids": null
+  },
+  {
+    "cue_id": "PL7103",
+    "suit": "Emotional",
+    "verb": "gain",
+    "stage_ids": [
+      "ST388"
+    ],
+    "cue_1": "Let me tell the families the wait is ending!",
+    "cue_2": "Give me one line for every veteran watching!",
+    "cue_3": "Let me promise shops a year to adjust!",
+    "cue_4": "I would love to say yes to a kind compromise!",
+    "cue_5": "Help me tell the children their dogs are coming!",
+    "bill_ids": [
+      "BI60"
+    ],
+    "stance": "Support",
+    "component_ids": null,
+    "reply_kinds": null,
+    "theme_ids": null
+  },
+  {
+    "cue_id": "PL7104",
+    "suit": "Emotional",
+    "verb": "block",
+    "stage_ids": [
+      "ST388"
+    ],
+    "cue_1": "I am not dodging! The vest check is in the bill!",
+    "cue_2": "Do not call a lifeline a loophole!",
+    "cue_3": "Blame the fake vests, not the families!",
+    "cue_4": "I stand with the veterans, and I will not apologize!",
+    "cue_5": "Read the clause aloud to the viewers!",
+    "bill_ids": [
+      "BI60"
+    ],
+    "stance": "Support",
+    "component_ids": null,
+    "reply_kinds": null,
+    "theme_ids": null
+  },
+  {
+    "cue_id": "PL7105",
+    "suit": "Appeal",
+    "verb": "attack",
+    "stage_ids": [
+      "ST388"
+    ],
+    "cue_1": "Friends, will we tell the veterans to wait another year?",
+    "cue_2": "Friends, may I ask viewers who has met a dog like this?",
+    "cue_3": "Friends, shall we give the families what they asked?",
+    "cue_4": "Friends, who here has waited for a door to open?",
+    "cue_5": "Friends, could a trained dog really be a threat?",
+    "bill_ids": [
+      "BI60"
+    ],
+    "stance": "Support",
+    "component_ids": null,
+    "reply_kinds": null,
+    "theme_ids": null
+  },
+  {
+    "cue_id": "PL7106",
+    "suit": "Appeal",
+    "verb": "gain",
+    "stage_ids": [
+      "ST388"
+    ],
+    "cue_1": "Friends, I will back a grace period for every small shop.",
+    "cue_2": "Friends, shall we put a trainer registry in the bill?",
+    "cue_3": "Friends, would a year of guidance before fines help?",
+    "cue_4": "Friends, may I offer shops a free training day?",
+    "cue_5": "Friends, who joins me for a pilot in one ward?",
+    "bill_ids": [
+      "BI60"
+    ],
+    "stance": "Support",
+    "component_ids": null,
+    "reply_kinds": null,
+    "theme_ids": null
+  },
+  {
+    "cue_id": "PL7107",
+    "suit": "Appeal",
+    "verb": "block",
+    "stage_ids": [
+      "ST388"
+    ],
+    "cue_1": "Friends, the question was clear. The vest check is real.",
+    "cue_2": "Friends, the licensing record is public. Shall we read it?",
+    "cue_3": "Friends, may I repeat it slowly for viewers?",
+    "cue_4": "Friends, let us stay with the families.",
+    "cue_5": "Friends, I will wait while you read the clause.",
+    "bill_ids": [
+      "BI60"
+    ],
+    "stance": "Support",
+    "component_ids": null,
+    "reply_kinds": null,
+    "theme_ids": null
+  },
+  {
+    "cue_id": "PL7108",
+    "suit": "Data Driven",
+    "verb": "attack",
+    "stage_ids": [
+      "ST388"
+    ],
+    "cue_1": "Waitlist figures are public. Which number do you dispute?",
+    "cue_2": "Misuse cases are few. Show viewers a larger count.",
+    "cue_3": "One license costs less than a year of care. Check the table.",
+    "cue_4": "The bureau says a handful of inspectors. Where is your number?",
+    "cue_5": "The old rule covered few people. Name the share it missed.",
+    "bill_ids": [
+      "BI60"
+    ],
+    "stance": "Support",
+    "component_ids": null,
+    "reply_kinds": null,
+    "theme_ids": null
+  },
+  {
+    "cue_id": "PL7109",
+    "suit": "Data Driven",
+    "verb": "gain",
+    "stage_ids": [
+      "ST388"
+    ],
+    "cue_1": "I will publish the waitlist and the cost table together.",
+    "cue_2": "A yearly audit with named figures is fine with me.",
+    "cue_3": "Give me your inspector count, and I will check it.",
+    "cue_4": "Misuse reports could go public every quarter. Agreed?",
+    "cue_5": "Let the bureau report license numbers by ward.",
+    "bill_ids": [
+      "BI60"
+    ],
+    "stance": "Support",
+    "component_ids": null,
+    "reply_kinds": null,
+    "theme_ids": null
+  },
+  {
+    "cue_id": "PL7110",
+    "suit": "Data Driven",
+    "verb": "block",
+    "stage_ids": [
+      "ST388"
+    ],
+    "cue_1": "The waitlist table is the bureau's own. Read it.",
+    "cue_2": "Misuse is rare in the record. Show a larger count.",
+    "cue_3": "The cost per license is in the bill's appendix.",
+    "cue_4": "My figure is published. Yours is a guess.",
+    "cue_5": "Check the care workers' count. It matches.",
+    "bill_ids": [
+      "BI60"
+    ],
+    "stance": "Support",
+    "component_ids": null,
+    "reply_kinds": null,
+    "theme_ids": null
+  },
+  {
+    "cue_id": "PL7111",
+    "suit": "Divisive",
+    "verb": "attack",
+    "stage_ids": [
+      "ST388"
+    ],
+    "cue_1": "Lobbyists profit from delay. Veterans pay for it. Choose.",
+    "cue_2": "Say it to the care workers. Whose side are you on?",
+    "cue_3": "The families will remember who closed the door.",
+    "cue_4": "On the roll call, every name tells the families where it stands.",
+    "cue_5": "One side wants a door open. One side wants it shut.",
+    "bill_ids": [
+      "BI60"
+    ],
+    "stance": "Support",
+    "component_ids": null,
+    "reply_kinds": null,
+    "theme_ids": null
+  },
+  {
+    "cue_id": "PL7112",
+    "suit": "Divisive",
+    "verb": "gain",
+    "stage_ids": [
+      "ST388"
+    ],
+    "cue_1": "Stand with the veterans, and the shops get relief from us.",
+    "cue_2": "Cross over for the families, and I'll cross over for you.",
+    "cue_3": "The care workers are watching. Join them.",
+    "cue_4": "Take the credit with us. The wait ends.",
+    "cue_5": "Two votes short. Will the critics help?",
+    "bill_ids": [
+      "BI60"
+    ],
+    "stance": "Support",
+    "component_ids": null,
+    "reply_kinds": null,
+    "theme_ids": null
+  },
+  {
+    "cue_id": "PL7113",
+    "suit": "Divisive",
+    "verb": "block",
+    "stage_ids": [
+      "ST388"
+    ],
+    "cue_1": "That label is the critics' favorite. The families disagree.",
+    "cue_2": "I will not apologize for the veterans.",
+    "cue_3": "Count the waitlist, then count the votes.",
+    "cue_4": "Critics chose the counter. We chose the child.",
+    "cue_5": "Say that to the care workers' faces.",
+    "bill_ids": [
+      "BI60"
+    ],
+    "stance": "Support",
+    "component_ids": null,
+    "reply_kinds": null,
+    "theme_ids": null
+  },
+  {
+    "cue_id": "PL7114",
+    "suit": "Duplicitous",
+    "verb": "attack",
+    "stage_ids": [
+      "ST388"
+    ],
+    "cue_1": "I hear your cost table came from a trade group.",
+    "cue_2": "I'm told the critic's shop was never asked either.",
+    "cue_3": "Word is the fake vest story started in a lobby.",
+    "cue_4": "Some say the fine print was written to scare owners.",
+    "cue_5": "Word is the critics' seats were empty at the family hearing.",
+    "bill_ids": [
+      "BI60"
+    ],
+    "stance": "Support",
+    "component_ids": null,
+    "reply_kinds": null,
+    "theme_ids": null
+  },
+  {
+    "cue_id": "PL7115",
+    "suit": "Duplicitous",
+    "verb": "gain",
+    "stage_ids": [
+      "ST388"
+    ],
+    "cue_1": "Word is a grace period could be added quietly.",
+    "cue_2": "I hear the sponsors might accept a fee cap.",
+    "cue_3": "Some say a review in a year would end this.",
+    "cue_4": "I'm told the shops would take a year without fines.",
+    "cue_5": "Rumor says no member wants the first No on the record.",
+    "bill_ids": [
+      "BI60"
+    ],
+    "stance": "Support",
+    "component_ids": null,
+    "reply_kinds": null,
+    "theme_ids": null
+  },
+  {
+    "cue_id": "PL7116",
+    "suit": "Duplicitous",
+    "verb": "block",
+    "stage_ids": [
+      "ST388"
+    ],
+    "cue_1": "I hear that claim was copied from a trade flyer.",
+    "cue_2": "Some say you read that from a card.",
+    "cue_3": "Word is the studio checked, and it does not hold.",
+    "cue_4": "I'm told the clause says the opposite.",
+    "cue_5": "Some say the host is on our side.",
+    "bill_ids": [
+      "BI60"
+    ],
+    "stance": "Support",
+    "component_ids": null,
+    "reply_kinds": null,
+    "theme_ids": null
+  },
+  {
+    "cue_id": "PL7117",
+    "suit": "Earnest",
+    "verb": "attack",
+    "stage_ids": [
+      "ST388"
+    ],
+    "cue_1": "Who pays for the licensing desk? Say it to the cameras.",
+    "cue_2": "Show me where the bill defines misuse.",
+    "cue_3": "Which shopkeeper did the sponsors ask before writing this?",
+    "cue_4": "Name the inspector. Then name the budget line.",
+    "cue_5": "If a dog bites on opening day, who answers?",
+    "bill_ids": [
+      "BI60"
+    ],
+    "stance": "Oppose",
+    "component_ids": null,
+    "reply_kinds": null,
+    "theme_ids": null
+  },
+  {
+    "cue_id": "PL7118",
+    "suit": "Earnest",
+    "verb": "gain",
+    "stage_ids": [
+      "ST388"
+    ],
+    "cue_1": "Fund the desk and the vest check, and I'd reconsider.",
+    "cue_2": "Give small shops a year, and I'd say so gladly.",
+    "cue_3": "A penalty for fake vests would change my view.",
+    "cue_4": "Let the Health Bureau publish costs first. Then we talk.",
+    "cue_5": "Put a trainer test in the bill, and I'd listen.",
+    "bill_ids": [
+      "BI60"
+    ],
+    "stance": "Oppose",
+    "component_ids": null,
+    "reply_kinds": null,
+    "theme_ids": null
+  },
+  {
+    "cue_id": "PL7119",
+    "suit": "Earnest",
+    "verb": "block",
+    "stage_ids": [
+      "ST388"
+    ],
+    "cue_1": "The bill sets no budget. Read it twice.",
+    "cue_2": "My count comes from the shopkeepers' own survey.",
+    "cue_3": "You skipped the first-year problem.",
+    "cue_4": "The bureau's own letter says it lacks inspectors.",
+    "cue_5": "I asked the shops myself. Nobody had been called.",
+    "bill_ids": [
+      "BI60"
+    ],
+    "stance": "Oppose",
+    "component_ids": null,
+    "reply_kinds": null,
+    "theme_ids": null
+  },
+  {
+    "cue_id": "PL7120",
+    "suit": "Emotional",
+    "verb": "attack",
+    "stage_ids": [
+      "ST388"
+    ],
+    "cue_1": "A fine for the baker, and no word of warning!",
+    "cue_2": "Shopkeepers are shaking! Who protects them!",
+    "cue_3": "The vest is a costume, and nobody checks it!",
+    "cue_4": "If a dog bites, who pays! The shop!",
+    "cue_5": "Caution is not cruelty, and I will not be called cruel!",
+    "bill_ids": [
+      "BI60"
+    ],
+    "stance": "Oppose",
+    "component_ids": null,
+    "reply_kinds": null,
+    "theme_ids": null
+  },
+  {
+    "cue_id": "PL7121",
+    "suit": "Emotional",
+    "verb": "gain",
+    "stage_ids": [
+      "ST388"
+    ],
+    "cue_1": "Let me tell shopkeepers they were heard!",
+    "cue_2": "Give me one line for every corner store!",
+    "cue_3": "Let me promise a fair fee for the small shops!",
+    "cue_4": "I would love to say safety and kindness agree!",
+    "cue_5": "Help me tell the owners they are not alone!",
+    "bill_ids": [
+      "BI60"
+    ],
+    "stance": "Oppose",
+    "component_ids": null,
+    "reply_kinds": null,
+    "theme_ids": null
+  },
+  {
+    "cue_id": "PL7122",
+    "suit": "Emotional",
+    "verb": "block",
+    "stage_ids": [
+      "ST388"
+    ],
+    "cue_1": "I am not dodging! The fee has no owner yet!",
+    "cue_2": "Do not call a worried shop heartless!",
+    "cue_3": "Blame the missing budget, not the shopkeeper!",
+    "cue_4": "The owners have my word, and I will keep it!",
+    "cue_5": "Tell the viewers what the price tag says!",
+    "bill_ids": [
+      "BI60"
+    ],
+    "stance": "Oppose",
+    "component_ids": null,
+    "reply_kinds": null,
+    "theme_ids": null
+  },
+  {
+    "cue_id": "PL7123",
+    "suit": "Appeal",
+    "verb": "attack",
+    "stage_ids": [
+      "ST388"
+    ],
+    "cue_1": "Friends, will we tell the shops the cost is theirs?",
+    "cue_2": "Friends, may I ask viewers who pays for the licensing desk?",
+    "cue_3": "Friends, shall we hear the shopkeepers before we vote?",
+    "cue_4": "Friends, who here has run a shop with narrow aisles?",
+    "cue_5": "Friends, could kindness and a budget share one bill?",
+    "bill_ids": [
+      "BI60"
+    ],
+    "stance": "Oppose",
+    "component_ids": null,
+    "reply_kinds": null,
+    "theme_ids": null
+  },
+  {
+    "cue_id": "PL7124",
+    "suit": "Appeal",
+    "verb": "gain",
+    "stage_ids": [
+      "ST388"
+    ],
+    "cue_1": "Friends, I will back eligibility if the fee is capped.",
+    "cue_2": "Friends, shall we put a misuse penalty in the bill?",
+    "cue_3": "Friends, would a year without fines for shops suit everyone?",
+    "cue_4": "Friends, may I offer to fund the inspectors first?",
+    "cue_5": "Friends, who joins me for a pilot on one shopping street?",
+    "bill_ids": [
+      "BI60"
+    ],
+    "stance": "Oppose",
+    "component_ids": null,
+    "reply_kinds": null,
+    "theme_ids": null
+  },
+  {
+    "cue_id": "PL7125",
+    "suit": "Appeal",
+    "verb": "block",
+    "stage_ids": [
+      "ST388"
+    ],
+    "cue_1": "Friends, the question was clear. The fee is missing.",
+    "cue_2": "Friends, the cost line is blank, and the letter proves it.",
+    "cue_3": "Friends, may I repeat it for the owners watching?",
+    "cue_4": "Friends, let us stay with the small shops.",
+    "cue_5": "Friends, take your time finding the cost. I will wait.",
+    "bill_ids": [
+      "BI60"
+    ],
+    "stance": "Oppose",
+    "component_ids": null,
+    "reply_kinds": null,
+    "theme_ids": null
+  },
+  {
+    "cue_id": "PL7126",
+    "suit": "Data Driven",
+    "verb": "attack",
+    "stage_ids": [
+      "ST388"
+    ],
+    "cue_1": "The bureau gave no cost. Where is the figure?",
+    "cue_2": "How many inspectors does this need? Nobody has said.",
+    "cue_3": "Show viewers the survey where small shops can comply.",
+    "cue_4": "Misuse figures are missing. Why is the bill silent?",
+    "cue_5": "Liability costs are unpriced. Who will price them?",
+    "bill_ids": [
+      "BI60"
+    ],
+    "stance": "Oppose",
+    "component_ids": null,
+    "reply_kinds": null,
+    "theme_ids": null
+  },
+  {
+    "cue_id": "PL7127",
+    "suit": "Data Driven",
+    "verb": "gain",
+    "stage_ids": [
+      "ST388"
+    ],
+    "cue_1": "Publish costs per license, and I may back the bill.",
+    "cue_2": "A quarterly misuse report would earn my attention.",
+    "cue_3": "Hand me the inspector roster, and I will verify it.",
+    "cue_4": "A first-year liability audit would help me vote yes.",
+    "cue_5": "Let the bureau report fines by shopping street.",
+    "bill_ids": [
+      "BI60"
+    ],
+    "stance": "Oppose",
+    "component_ids": null,
+    "reply_kinds": null,
+    "theme_ids": null
+  },
+  {
+    "cue_id": "PL7128",
+    "suit": "Data Driven",
+    "verb": "block",
+    "stage_ids": [
+      "ST388"
+    ],
+    "cue_1": "The bill's cost line is blank. Read it again.",
+    "cue_2": "Shop survey figures are public. Check them.",
+    "cue_3": "The liability estimate is missing. Show me one.",
+    "cue_4": "My figure is a letter from the bureau.",
+    "cue_5": "Check the inspector count. It does not match.",
+    "bill_ids": [
+      "BI60"
+    ],
+    "stance": "Oppose",
+    "component_ids": null,
+    "reply_kinds": null,
+    "theme_ids": null
+  },
+  {
+    "cue_id": "PL7129",
+    "suit": "Divisive",
+    "verb": "attack",
+    "stage_ids": [
+      "ST388"
+    ],
+    "cue_1": "Whose side are you on, the program or the owners?",
+    "cue_2": "Say it to the shopkeepers. Whose side are you on?",
+    "cue_3": "The shops will remember who sent the fines.",
+    "cue_4": "Each name on the roll call tells the corner stores something.",
+    "cue_5": "One side writes the rule. One side pays for it.",
+    "bill_ids": [
+      "BI60"
+    ],
+    "stance": "Oppose",
+    "component_ids": null,
+    "reply_kinds": null,
+    "theme_ids": null
+  },
+  {
+    "cue_id": "PL7130",
+    "suit": "Divisive",
+    "verb": "gain",
+    "stage_ids": [
+      "ST388"
+    ],
+    "cue_1": "Stand with the owners, and the families get a review.",
+    "cue_2": "Cross over for the shops, and I'll cross for you.",
+    "cue_3": "The corner stores are watching. Join them.",
+    "cue_4": "Take the credit with us. The fines can wait.",
+    "cue_5": "We are two short. Will sponsors step forward?",
+    "bill_ids": [
+      "BI60"
+    ],
+    "stance": "Oppose",
+    "component_ids": null,
+    "reply_kinds": null,
+    "theme_ids": null
+  },
+  {
+    "cue_id": "PL7131",
+    "suit": "Divisive",
+    "verb": "block",
+    "stage_ids": [
+      "ST388"
+    ],
+    "cue_1": "That label is the sponsors' favorite. The owners disagree.",
+    "cue_2": "I will not apologize for the shops.",
+    "cue_3": "Total the fines first. Then total the votes.",
+    "cue_4": "Sponsors chose the program. We chose the aisle.",
+    "cue_5": "Say that to the shopkeepers' faces.",
+    "bill_ids": [
+      "BI60"
+    ],
+    "stance": "Oppose",
+    "component_ids": null,
+    "reply_kinds": null,
+    "theme_ids": null
+  },
+  {
+    "cue_id": "PL7132",
+    "suit": "Duplicitous",
+    "verb": "attack",
+    "stage_ids": [
+      "ST388"
+    ],
+    "cue_1": "I hear the sponsors met a training company first.",
+    "cue_2": "I'm told the bureau has no vests, no desk, no budget.",
+    "cue_3": "Word is the family letters were drafted by staff.",
+    "cue_4": "Some say the fee was set before the debate.",
+    "cue_5": "I hear the sponsors skipped the shopkeepers' meeting.",
+    "bill_ids": [
+      "BI60"
+    ],
+    "stance": "Oppose",
+    "component_ids": null,
+    "reply_kinds": null,
+    "theme_ids": null
+  },
+  {
+    "cue_id": "PL7133",
+    "suit": "Duplicitous",
+    "verb": "gain",
+    "stage_ids": [
+      "ST388"
+    ],
+    "cue_1": "Word is a penalty for fake vests could be added quietly.",
+    "cue_2": "I hear the opposition might accept a trainer test.",
+    "cue_3": "Some say a first-year audit would end this.",
+    "cue_4": "I'm told the families would take a slower start.",
+    "cue_5": "I hear nobody wants to own the first lawsuit.",
+    "bill_ids": [
+      "BI60"
+    ],
+    "stance": "Oppose",
+    "component_ids": null,
+    "reply_kinds": null,
+    "theme_ids": null
+  },
+  {
+    "cue_id": "PL7134",
+    "suit": "Duplicitous",
+    "verb": "block",
+    "stage_ids": [
+      "ST388"
+    ],
+    "cue_1": "I hear that claim came out of a sponsor's folder.",
+    "cue_2": "Word is that line came off a card as well.",
+    "cue_3": "Word is the bureau would contradict that.",
+    "cue_4": "I'm told the cost line says something else.",
+    "cue_5": "Some say the host agrees with the shops.",
+    "bill_ids": [
+      "BI60"
+    ],
+    "stance": "Oppose",
+    "component_ids": null,
+    "reply_kinds": null,
+    "theme_ids": null
+  },
+  {
+    "cue_id": "PL7135",
+    "suit": "Earnest",
+    "verb": "attack",
+    "stage_ids": [
+      "ST389"
+    ],
+    "cue_1": "The list adds people who wait now: veterans, children, hearing loss.",
+    "cue_2": "A certified trainer signs off, and the Health Bureau records it.",
+    "cue_3": "Processing time is the bureau's burden, and it must publish it.",
+    "cue_4": "A fake vest is an offense under existing rules, and stays one.",
+    "cue_5": "Care groups wrote to us. Shop groups are welcome to as well.",
+    "bill_ids": [
+      "BI60"
+    ],
+    "stance": "Support",
+    "component_ids": null,
+    "reply_kinds": null,
+    "theme_ids": null
+  },
+  {
+    "cue_id": "PL7136",
+    "suit": "Earnest",
+    "verb": "gain",
+    "stage_ids": [
+      "ST389"
+    ],
+    "cue_1": "More people get a trained dog, and shops get clear rules.",
+    "cue_2": "I would accept a one-year grace period for small shops.",
+    "cue_3": "Owners should hear that no one fines an honest mistake.",
+    "cue_4": "A dog in a clinic, a train, a bakery. Always welcome.",
+    "cue_5": "A fair first year teaches, then enforces.",
+    "bill_ids": [
+      "BI60"
+    ],
+    "stance": "Support",
+    "component_ids": null,
+    "reply_kinds": null,
+    "theme_ids": null
+  },
+  {
+    "cue_id": "PL7137",
+    "suit": "Earnest",
+    "verb": "block",
+    "stage_ids": [
+      "ST389"
+    ],
+    "cue_1": "Page three of the regulation. I will hand you a copy.",
+    "cue_2": "The bureau's waitlist count is the source.",
+    "cue_3": "A slogan does not wait years for a dog.",
+    "cue_4": "Check it. The letter confirms the waitlist.",
+    "cue_5": "Read the definition of trained dog. It is specific.",
+    "bill_ids": [
+      "BI60"
+    ],
+    "stance": "Support",
+    "component_ids": null,
+    "reply_kinds": null,
+    "theme_ids": null
+  },
+  {
+    "cue_id": "PL7138",
+    "suit": "Emotional",
+    "verb": "attack",
+    "stage_ids": [
+      "ST389"
+    ],
+    "cue_1": "Those parents have waited years for a door to open!",
+    "cue_2": "No shop needs fear a fine for an honest mistake!",
+    "cue_3": "Veterans earned this answer, and I will give it!",
+    "cue_4": "I will face every family, and I will not flinch!",
+    "cue_5": "Ugly, yes! The waiting list was uglier!",
+    "bill_ids": [
+      "BI60"
+    ],
+    "stance": "Support",
+    "component_ids": null,
+    "reply_kinds": null,
+    "theme_ids": null
+  },
+  {
+    "cue_id": "PL7139",
+    "suit": "Emotional",
+    "verb": "gain",
+    "stage_ids": [
+      "ST389"
+    ],
+    "cue_1": "To every family waiting, your dog is coming!",
+    "cue_2": "To every shop, help is coming with the rules!",
+    "cue_3": "Report this! Veterans and owners can share one street!",
+    "cue_4": "Decent ending: a dog at every door that needs one!",
+    "cue_5": "Print this! Kindness and order can sit together!",
+    "bill_ids": [
+      "BI60"
+    ],
+    "stance": "Support",
+    "component_ids": null,
+    "reply_kinds": null,
+    "theme_ids": null
+  },
+  {
+    "cue_id": "PL7140",
+    "suit": "Emotional",
+    "verb": "block",
+    "stage_ids": [
+      "ST389"
+    ],
+    "cue_1": "You did not upset me! The wait did!",
+    "cue_2": "A straight answer: yes, the dogs are trained!",
+    "cue_3": "Owners get an answer too, and it is a grace period!",
+    "cue_4": "Blame the old rule, not the reporter!",
+    "cue_5": "The street asks for a door, and I agree!",
+    "bill_ids": [
+      "BI60"
+    ],
+    "stance": "Support",
+    "component_ids": null,
+    "reply_kinds": null,
+    "theme_ids": null
+  },
+  {
+    "cue_id": "PL7141",
+    "suit": "Appeal",
+    "verb": "attack",
+    "stage_ids": [
+      "ST389"
+    ],
+    "cue_1": "Friends, a trained dog is inspected before it ever enters.",
+    "cue_2": "Friends, I have visited a care home, and I will take you.",
+    "cue_3": "Friends, I speak for the baker, and I back a grace period.",
+    "cue_4": "Friends, the trainers wrote to us, and we answered.",
+    "cue_5": "Friends, the veterans did answer, and they said yes.",
+    "bill_ids": [
+      "BI60"
+    ],
+    "stance": "Support",
+    "component_ids": null,
+    "reply_kinds": null,
+    "theme_ids": null
+  },
+  {
+    "cue_id": "PL7142",
+    "suit": "Appeal",
+    "verb": "gain",
+    "stage_ids": [
+      "ST389"
+    ],
+    "cue_1": "Friends, a joint statement on training is within reach.",
+    "cue_2": "Friends, I concede a grace period, and I hope critics will too.",
+    "cue_3": "Friends, a pilot in one ward is a wise idea.",
+    "cue_4": "Friends, quote this: dogs welcome, shops supported.",
+    "cue_5": "Friends, I invite the shop associations first.",
+    "bill_ids": [
+      "BI60"
+    ],
+    "stance": "Support",
+    "component_ids": null,
+    "reply_kinds": null,
+    "theme_ids": null
+  },
+  {
+    "cue_id": "PL7143",
+    "suit": "Appeal",
+    "verb": "block",
+    "stage_ids": [
+      "ST389"
+    ],
+    "cue_1": "Friends, the question was fair, and the regulation answers it.",
+    "cue_2": "Friends, the offices sent a list. Let me read it.",
+    "cue_3": "Friends, may I stay with the families a moment longer?",
+    "cue_4": "Friends, the answer is short: trained, licensed, recorded.",
+    "cue_5": "Friends, confirm it. The record backs me.",
+    "bill_ids": [
+      "BI60"
+    ],
+    "stance": "Support",
+    "component_ids": null,
+    "reply_kinds": null,
+    "theme_ids": null
+  },
+  {
+    "cue_id": "PL7144",
+    "suit": "Data Driven",
+    "verb": "attack",
+    "stage_ids": [
+      "ST389"
+    ],
+    "cue_1": "The waitlist shows the people who join the list.",
+    "cue_2": "The bureau's estimate sits in the appendix.",
+    "cue_3": "Shops already admit guide dogs, so few adjust.",
+    "cue_4": "The training test is public, and pass rates are posted.",
+    "cue_5": "No claims are expected in a licensed, insured system.",
+    "bill_ids": [
+      "BI60"
+    ],
+    "stance": "Support",
+    "component_ids": null,
+    "reply_kinds": null,
+    "theme_ids": null
+  },
+  {
+    "cue_id": "PL7145",
+    "suit": "Data Driven",
+    "verb": "gain",
+    "stage_ids": [
+      "ST389"
+    ],
+    "cue_1": "The waitlist, ward by ward, is what I would publish.",
+    "cue_2": "A yearly audit is welcome, and I would write it in.",
+    "cue_3": "One in a thousand misuse reports is the figure to know.",
+    "cue_4": "Yes. The bureau should release the cost table.",
+    "cue_5": "A misuse rate above a few percent would change my mind.",
+    "bill_ids": [
+      "BI60"
+    ],
+    "stance": "Support",
+    "component_ids": null,
+    "reply_kinds": null,
+    "theme_ids": null
+  },
+  {
+    "cue_id": "PL7146",
+    "suit": "Data Driven",
+    "verb": "block",
+    "stage_ids": [
+      "ST389"
+    ],
+    "cue_1": "My count is the bureau's latest waitlist.",
+    "cue_2": "The bureau's table is the study. I can send it.",
+    "cue_3": "Then ask the bureau which count is current.",
+    "cue_4": "A measurement, taken at the licensing desk.",
+    "cue_5": "That figure is the most recent one published.",
+    "bill_ids": [
+      "BI60"
+    ],
+    "stance": "Support",
+    "component_ids": null,
+    "reply_kinds": null,
+    "theme_ids": null
+  },
+  {
+    "cue_id": "PL7147",
+    "suit": "Divisive",
+    "verb": "attack",
+    "stage_ids": [
+      "ST389"
+    ],
+    "cue_1": "The side of the families waiting for a dog.",
+    "cue_2": "My party holds with veterans and care workers.",
+    "cue_3": "I will lose none who have waited for a door.",
+    "cue_4": "A giveaway to people who earned a license? No.",
+    "cue_5": "Heartless is the label for a wait that never ends.",
+    "bill_ids": [
+      "BI60"
+    ],
+    "stance": "Support",
+    "component_ids": null,
+    "reply_kinds": null,
+    "theme_ids": null
+  },
+  {
+    "cue_id": "PL7148",
+    "suit": "Divisive",
+    "verb": "gain",
+    "stage_ids": [
+      "ST389"
+    ],
+    "cue_1": "I welcome every vote, including shopkeepers' friends.",
+    "cue_2": "The members who visited care homes are my allies.",
+    "cue_3": "A shared platform is fine if the dogs get licensed.",
+    "cue_4": "Yes. A grace period would earn the aisle.",
+    "cue_5": "The other side would need to drop the delay.",
+    "bill_ids": [
+      "BI60"
+    ],
+    "stance": "Support",
+    "component_ids": null,
+    "reply_kinds": null,
+    "theme_ids": null
+  },
+  {
+    "cue_id": "PL7149",
+    "suit": "Divisive",
+    "verb": "block",
+    "stage_ids": [
+      "ST389"
+    ],
+    "cue_1": "Loaded is a wait that outlasts the applicant.",
+    "cue_2": "My colleagues know I stand with them on care.",
+    "cue_3": "The families divided it. I only answered.",
+    "cue_4": "A slogan is the best summary of a long wait.",
+    "cue_5": "Fair is a dog for every person who qualifies.",
+    "bill_ids": [
+      "BI60"
+    ],
+    "stance": "Support",
+    "component_ids": null,
+    "reply_kinds": null,
+    "theme_ids": null
+  },
+  {
+    "cue_id": "PL7150",
+    "suit": "Duplicitous",
+    "verb": "attack",
+    "stage_ids": [
+      "ST389"
+    ],
+    "cue_1": "I'm told the bureau has been preparing for months.",
+    "cue_2": "Word is the lobby wanted a shorter list, not a longer one.",
+    "cue_3": "I hear shop friends saw the draft and kept quiet.",
+    "cue_4": "Some say fake vests are fewer than the rumors.",
+    "cue_5": "I'm told my allies own nothing but a kennel.",
+    "bill_ids": [
+      "BI60"
+    ],
+    "stance": "Support",
+    "component_ids": null,
+    "reply_kinds": null,
+    "theme_ids": null
+  },
+  {
+    "cue_id": "PL7151",
+    "suit": "Duplicitous",
+    "verb": "gain",
+    "stage_ids": [
+      "ST389"
+    ],
+    "cue_1": "I hear a grace period could be added with one amendment.",
+    "cue_2": "Word is the shops could take a trial year.",
+    "cue_3": "I'm told a longer phase-in is not off the table.",
+    "cue_4": "Some say a quiet fix beats a loud failure.",
+    "cue_5": "I hear nobody wants the wait to grow.",
+    "bill_ids": [
+      "BI60"
+    ],
+    "stance": "Support",
+    "component_ids": null,
+    "reply_kinds": null,
+    "theme_ids": null
+  },
+  {
+    "cue_id": "PL7152",
+    "suit": "Duplicitous",
+    "verb": "block",
+    "stage_ids": [
+      "ST389"
+    ],
+    "cue_1": "I'm told the full quote is kinder.",
+    "cue_2": "Some say every reporter got that question.",
+    "cue_3": "Some say rehearsal is just preparation.",
+    "cue_4": "I hear my office wrote the same thing ten times.",
+    "cue_5": "I'm told the bureau agrees with me.",
+    "bill_ids": [
+      "BI60"
+    ],
+    "stance": "Support",
+    "component_ids": null,
+    "reply_kinds": null,
+    "theme_ids": null
+  },
+  {
+    "cue_id": "PL7153",
+    "suit": "Earnest",
+    "verb": "attack",
+    "stage_ids": [
+      "ST389"
+    ],
+    "cue_1": "I cannot find who pays for the added licenses.",
+    "cue_2": "The bill never says who certifies the trainers.",
+    "cue_3": "No one has said how long applicants must wait.",
+    "cue_4": "Nothing here defines misuse, so enforcement is guesswork.",
+    "cue_5": "Shop associations tell me nobody sent them the draft.",
+    "bill_ids": [
+      "BI60"
+    ],
+    "stance": "Oppose",
+    "component_ids": null,
+    "reply_kinds": null,
+    "theme_ids": null
+  },
+  {
+    "cue_id": "PL7154",
+    "suit": "Earnest",
+    "verb": "gain",
+    "stage_ids": [
+      "ST389"
+    ],
+    "cue_1": "The cost needs an owner before the bill needs a vote.",
+    "cue_2": "I would accept a fee cap and a misuse penalty.",
+    "cue_3": "Owners should hear what the rules cost them, in yen.",
+    "cue_4": "A clinic is easy. A fish market is not.",
+    "cue_5": "A fair first year pays for training, then fines.",
+    "bill_ids": [
+      "BI60"
+    ],
+    "stance": "Oppose",
+    "component_ids": null,
+    "reply_kinds": null,
+    "theme_ids": null
+  },
+  {
+    "cue_id": "PL7155",
+    "suit": "Earnest",
+    "verb": "block",
+    "stage_ids": [
+      "ST389"
+    ],
+    "cue_1": "Page four has no cost line. I will hand you a copy.",
+    "cue_2": "The bureau's own letter admits the staffing gap.",
+    "cue_3": "A slogan does not pay an inspector.",
+    "cue_4": "Check it. The letter confirms the missing budget.",
+    "cue_5": "Read the liability clause. It is one sentence long.",
+    "bill_ids": [
+      "BI60"
+    ],
+    "stance": "Oppose",
+    "component_ids": null,
+    "reply_kinds": null,
+    "theme_ids": null
+  },
+  {
+    "cue_id": "PL7156",
+    "suit": "Emotional",
+    "verb": "attack",
+    "stage_ids": [
+      "ST389"
+    ],
+    "cue_1": "Those owners have never been asked a single question!",
+    "cue_2": "One fine could close a baker's shop, and nobody cares!",
+    "cue_3": "Veterans deserve dogs! They also deserve a plan that works!",
+    "cue_4": "I will face the families, and I will tell them the truth!",
+    "cue_5": "Ugly, yes! A rushed bill is uglier!",
+    "bill_ids": [
+      "BI60"
+    ],
+    "stance": "Oppose",
+    "component_ids": null,
+    "reply_kinds": null,
+    "theme_ids": null
+  },
+  {
+    "cue_id": "PL7157",
+    "suit": "Emotional",
+    "verb": "gain",
+    "stage_ids": [
+      "ST389"
+    ],
+    "cue_1": "To every shop owner, we heard you!",
+    "cue_2": "To every family, we will not leave you waiting!",
+    "cue_3": "Report this! A clear budget helps everyone!",
+    "cue_4": "Decent ending: a rule the whole street can follow!",
+    "cue_5": "Print this! Caution is care, too!",
+    "bill_ids": [
+      "BI60"
+    ],
+    "stance": "Oppose",
+    "component_ids": null,
+    "reply_kinds": null,
+    "theme_ids": null
+  },
+  {
+    "cue_id": "PL7158",
+    "suit": "Emotional",
+    "verb": "block",
+    "stage_ids": [
+      "ST389"
+    ],
+    "cue_1": "You did not upset me! The silence on costs did!",
+    "cue_2": "A straight answer: nobody knows the price!",
+    "cue_3": "The owners get a straight answer: a budget line!",
+    "cue_4": "Blame the missing plan, not the reporter!",
+    "cue_5": "The street wants a number, and so do I!",
+    "bill_ids": [
+      "BI60"
+    ],
+    "stance": "Oppose",
+    "component_ids": null,
+    "reply_kinds": null,
+    "theme_ids": null
+  },
+  {
+    "cue_id": "PL7159",
+    "suit": "Appeal",
+    "verb": "attack",
+    "stage_ids": [
+      "ST389"
+    ],
+    "cue_1": "Friends, the Health Bureau has no inspectors for this.",
+    "cue_2": "Friends, a care home visit is good. A shop visit is better.",
+    "cue_3": "Friends, I speak for the baker, who was never asked.",
+    "cue_4": "Friends, let the trainers testify before any vote.",
+    "cue_5": "Friends, the veterans said yes, and the shops said wait.",
+    "bill_ids": [
+      "BI60"
+    ],
+    "stance": "Oppose",
+    "component_ids": null,
+    "reply_kinds": null,
+    "theme_ids": null
+  },
+  {
+    "cue_id": "PL7160",
+    "suit": "Appeal",
+    "verb": "gain",
+    "stage_ids": [
+      "ST389"
+    ],
+    "cue_1": "Friends, one shared page on the budget is easily within reach.",
+    "cue_2": "Friends, I concede wider eligibility, and I hope sponsors concede a cap.",
+    "cue_3": "Friends, a pilot on one shopping street is a wise idea.",
+    "cue_4": "Friends, quote this: dogs welcome, bills paid.",
+    "cue_5": "Friends, I invite the care workers to sit beside the owners.",
+    "bill_ids": [
+      "BI60"
+    ],
+    "stance": "Oppose",
+    "component_ids": null,
+    "reply_kinds": null,
+    "theme_ids": null
+  },
+  {
+    "cue_id": "PL7161",
+    "suit": "Appeal",
+    "verb": "block",
+    "stage_ids": [
+      "ST389"
+    ],
+    "cue_1": "Friends, the question was fair, and the bill does not answer it.",
+    "cue_2": "Friends, the offices sent no cost. Let me say so.",
+    "cue_3": "Friends, allow me one more minute for the shopkeepers.",
+    "cue_4": "Friends, the answer is short: unpriced, unreviewed, unscheduled.",
+    "cue_5": "Friends, check it. The empty cost line backs me.",
+    "bill_ids": [
+      "BI60"
+    ],
+    "stance": "Oppose",
+    "component_ids": null,
+    "reply_kinds": null,
+    "theme_ids": null
+  },
+  {
+    "cue_id": "PL7162",
+    "suit": "Data Driven",
+    "verb": "attack",
+    "stage_ids": [
+      "ST389"
+    ],
+    "cue_1": "Nobody has counted who joins the list.",
+    "cue_2": "The appendix has no cost per license.",
+    "cue_3": "Most small shops will need to adjust.",
+    "cue_4": "Pass rates for the new categories do not exist yet.",
+    "cue_5": "The liability figure is missing from the bill.",
+    "bill_ids": [
+      "BI60"
+    ],
+    "stance": "Oppose",
+    "component_ids": null,
+    "reply_kinds": null,
+    "theme_ids": null
+  },
+  {
+    "cue_id": "PL7163",
+    "suit": "Data Driven",
+    "verb": "gain",
+    "stage_ids": [
+      "ST389"
+    ],
+    "cue_1": "The cost per license, in yen, is what I would publish.",
+    "cue_2": "A yearly audit is welcome, with a fines count included.",
+    "cue_3": "The number of shops with narrow aisles is the figure to know.",
+    "cue_4": "Yes. And a liability estimate beside it.",
+    "cue_5": "A published budget would change my mind.",
+    "bill_ids": [
+      "BI60"
+    ],
+    "stance": "Oppose",
+    "component_ids": null,
+    "reply_kinds": null,
+    "theme_ids": null
+  },
+  {
+    "cue_id": "PL7164",
+    "suit": "Data Driven",
+    "verb": "block",
+    "stage_ids": [
+      "ST389"
+    ],
+    "cue_1": "My notes say the cost line is blank.",
+    "cue_2": "There is no study. That is my objection.",
+    "cue_3": "Then ask the bureau why it gave you two.",
+    "cue_4": "An estimate, and a rough one.",
+    "cue_5": "That figure is older than the bill.",
+    "bill_ids": [
+      "BI60"
+    ],
+    "stance": "Oppose",
+    "component_ids": null,
+    "reply_kinds": null,
+    "theme_ids": null
+  },
+  {
+    "cue_id": "PL7165",
+    "suit": "Divisive",
+    "verb": "attack",
+    "stage_ids": [
+      "ST389"
+    ],
+    "cue_1": "The side of the shop that cannot absorb the cost.",
+    "cue_2": "My party holds with owners and taxpayers.",
+    "cue_3": "I would rather lose votes than pass an unpriced bill.",
+    "cue_4": "A giveaway is a program nobody paid for.",
+    "cue_5": "Heartless is a word for people who skip the budget.",
+    "bill_ids": [
+      "BI60"
+    ],
+    "stance": "Oppose",
+    "component_ids": null,
+    "reply_kinds": null,
+    "theme_ids": null
+  },
+  {
+    "cue_id": "PL7166",
+    "suit": "Divisive",
+    "verb": "gain",
+    "stage_ids": [
+      "ST389"
+    ],
+    "cue_1": "Votes from the care homes are welcome here too.",
+    "cue_2": "The members who heard the owners are my allies.",
+    "cue_3": "A shared platform is fine if the budget gets written.",
+    "cue_4": "Yes. A cost cap would earn the aisle.",
+    "cue_5": "Sponsors would have to give up the hurry.",
+    "bill_ids": [
+      "BI60"
+    ],
+    "stance": "Oppose",
+    "component_ids": null,
+    "reply_kinds": null,
+    "theme_ids": null
+  },
+  {
+    "cue_id": "PL7167",
+    "suit": "Divisive",
+    "verb": "block",
+    "stage_ids": [
+      "ST389"
+    ],
+    "cue_1": "Loaded is a bill with no budget.",
+    "cue_2": "My colleagues know where I stand on shops.",
+    "cue_3": "The cost divided it. I only said so.",
+    "cue_4": "A slogan is cheaper than a licensing desk.",
+    "cue_5": "Fair is a rule every shop can follow.",
+    "bill_ids": [
+      "BI60"
+    ],
+    "stance": "Oppose",
+    "component_ids": null,
+    "reply_kinds": null,
+    "theme_ids": null
+  },
+  {
+    "cue_id": "PL7168",
+    "suit": "Duplicitous",
+    "verb": "attack",
+    "stage_ids": [
+      "ST389"
+    ],
+    "cue_1": "I hear the bureau has not printed a single form.",
+    "cue_2": "Word is the lobby wrote the list and the fee.",
+    "cue_3": "I'm told shop friends were shown the draft last.",
+    "cue_4": "Some say fake vests are a rumor with a receipt.",
+    "cue_5": "I hear a sponsor's cousin runs a training firm.",
+    "bill_ids": [
+      "BI60"
+    ],
+    "stance": "Oppose",
+    "component_ids": null,
+    "reply_kinds": null,
+    "theme_ids": null
+  },
+  {
+    "cue_id": "PL7169",
+    "suit": "Duplicitous",
+    "verb": "gain",
+    "stage_ids": [
+      "ST389"
+    ],
+    "cue_1": "Word is a fee cap needs only one amendment.",
+    "cue_2": "Word is the families could take a slower start.",
+    "cue_3": "I'm told a budget line is not off the table.",
+    "cue_4": "Some say a lawsuit costs more than a fix.",
+    "cue_5": "I hear nobody wants the bill to fail on cost.",
+    "bill_ids": [
+      "BI60"
+    ],
+    "stance": "Oppose",
+    "component_ids": null,
+    "reply_kinds": null,
+    "theme_ids": null
+  },
+  {
+    "cue_id": "PL7170",
+    "suit": "Duplicitous",
+    "verb": "block",
+    "stage_ids": [
+      "ST389"
+    ],
+    "cue_1": "I'm told the full quote is more careful.",
+    "cue_2": "Word is the question was easy to dodge.",
+    "cue_3": "Some say rehearsal is just a good memory.",
+    "cue_4": "I hear the sponsors' office wrote theirs overnight.",
+    "cue_5": "I'm told the bureau would rather stay quiet.",
+    "bill_ids": [
+      "BI60"
+    ],
+    "stance": "Oppose",
+    "component_ids": null,
+    "reply_kinds": null,
+    "theme_ids": null
+  },
+  {
+    "cue_id": "PL7171",
+    "suit": "Earnest",
+    "verb": "attack",
+    "stage_ids": [
+      "ST390"
+    ],
+    "cue_1": "The list adds mobility, hearing, seizure and combat injury.",
+    "cue_2": "The bureau trains inspectors, but only a few dozen exist.",
+    "cue_3": "Licenses issued last year barely covered a tenth of applicants.",
+    "cue_4": "A certified trainer signs, and the bureau countersigns.",
+    "cue_5": "Who signs a trainer's certificate under the draft?",
+    "bill_ids": [
+      "BI60"
+    ],
+    "stance": "Support",
+    "component_ids": null,
+    "reply_kinds": null,
+    "theme_ids": null
+  },
+  {
+    "cue_id": "PL7172",
+    "suit": "Earnest",
+    "verb": "gain",
+    "stage_ids": [
+      "ST390"
+    ],
+    "cue_1": "Add a one-year grace period for shops that did not know.",
+    "cue_2": "Fund two regional licensing offices from the first budget.",
+    "cue_3": "Visit an apartment tower first. The pet rules explain a lot.",
+    "cue_4": "Require a trainer's certificate with every new application.",
+    "cue_5": "Propose a fix for trainer certification.",
+    "bill_ids": [
+      "BI60"
+    ],
+    "stance": "Support",
+    "component_ids": null,
+    "reply_kinds": null,
+    "theme_ids": null
+  },
+  {
+    "cue_id": "PL7173",
+    "suit": "Earnest",
+    "verb": "block",
+    "stage_ids": [
+      "ST390"
+    ],
+    "cue_1": "Section two says it plainly. Read the first line.",
+    "cue_2": "The appendix prices it. Read the second table.",
+    "cue_3": "My source is the bureau's own waitlist.",
+    "cue_4": "The draft ties them together, and I can show where.",
+    "cue_5": "Licensing and access are separate questions.",
+    "bill_ids": [
+      "BI60"
+    ],
+    "stance": "Support",
+    "component_ids": null,
+    "reply_kinds": null,
+    "theme_ids": null
+  },
+  {
+    "cue_id": "PL7174",
+    "suit": "Emotional",
+    "verb": "attack",
+    "stage_ids": [
+      "ST390"
+    ],
+    "cue_1": "Families have waited for years, and the committee still hesitates!",
+    "cue_2": "Do not tell veterans their dogs are a risk!",
+    "cue_3": "Look at that boy! A dog changes the whole day!",
+    "cue_4": "Owners will adjust! Children cannot wait!",
+    "cue_5": "Owners are waiting in the corridor!",
+    "bill_ids": [
+      "BI60"
+    ],
+    "stance": "Support",
+    "component_ids": null,
+    "reply_kinds": null,
+    "theme_ids": null
+  },
+  {
+    "cue_id": "PL7175",
+    "suit": "Emotional",
+    "verb": "gain",
+    "stage_ids": [
+      "ST390"
+    ],
+    "cue_1": "Let us promise families the wait ends this year!",
+    "cue_2": "Give veterans a date for their license appointments!",
+    "cue_3": "Tell owners nobody will punish an honest mistake!",
+    "cue_4": "End on kindness: every dog trained, every person served!",
+    "cue_5": "Let this session end on a gentle note!",
+    "bill_ids": [
+      "BI60"
+    ],
+    "stance": "Support",
+    "component_ids": null,
+    "reply_kinds": null,
+    "theme_ids": null
+  },
+  {
+    "cue_id": "PL7176",
+    "suit": "Emotional",
+    "verb": "block",
+    "stage_ids": [
+      "ST390"
+    ],
+    "cue_1": "I am not wounded! I am impatient for the families!",
+    "cue_2": "I twisted nothing! The waitlist speaks for itself!",
+    "cue_3": "Calm is a luxury for those who do not wait!",
+    "cue_4": "The transcript will show we asked first!",
+    "cue_5": "Check the transcript for the first word spoken!",
+    "bill_ids": [
+      "BI60"
+    ],
+    "stance": "Support",
+    "component_ids": null,
+    "reply_kinds": null,
+    "theme_ids": null
+  },
+  {
+    "cue_id": "PL7177",
+    "suit": "Appeal",
+    "verb": "attack",
+    "stage_ids": [
+      "ST390"
+    ],
+    "cue_1": "Friends, shall we tell families the committee needs more time?",
+    "cue_2": "Friends, who among us has stood outside a closed door for years?",
+    "cue_3": "Friends, may I ask the opposition to meet a veteran?",
+    "cue_4": "Friends, will members visit a care home before voting?",
+    "cue_5": "Friends, why not visit a care home together?",
+    "bill_ids": [
+      "BI60"
+    ],
+    "stance": "Support",
+    "component_ids": null,
+    "reply_kinds": null,
+    "theme_ids": null
+  },
+  {
+    "cue_id": "PL7178",
+    "suit": "Appeal",
+    "verb": "gain",
+    "stage_ids": [
+      "ST390"
+    ],
+    "cue_1": "Friends, a grace period would let shops and families both succeed.",
+    "cue_2": "Friends, I will back a pilot office in one ward.",
+    "cue_3": "Friends, may we write a trainer registry into the text?",
+    "cue_4": "Friends, may the committee thank every care worker present?",
+    "cue_5": "Friends, may the committee thank everyone for staying so long?",
+    "bill_ids": [
+      "BI60"
+    ],
+    "stance": "Support",
+    "component_ids": null,
+    "reply_kinds": null,
+    "theme_ids": null
+  },
+  {
+    "cue_id": "PL7179",
+    "suit": "Appeal",
+    "verb": "block",
+    "stage_ids": [
+      "ST390"
+    ],
+    "cue_1": "Friends, the question belongs here, and the draft answers it.",
+    "cue_2": "Friends, what the bureau sent supports the clause.",
+    "cue_3": "Friends, may we pause on the families before moving on?",
+    "cue_4": "Friends, my written notes agree with the draft.",
+    "cue_5": "Friends, an answer this long deserves written notes.",
+    "bill_ids": [
+      "BI60"
+    ],
+    "stance": "Support",
+    "component_ids": null,
+    "reply_kinds": null,
+    "theme_ids": null
+  },
+  {
+    "cue_id": "PL7180",
+    "suit": "Data Driven",
+    "verb": "attack",
+    "stage_ids": [
+      "ST390"
+    ],
+    "cue_1": "Roughly one in five applicants is approved now, per the bureau.",
+    "cue_2": "The testing count rises with eligibility, and the bureau says so.",
+    "cue_3": "The appendix prices each new license below a month of care.",
+    "cue_4": "The bureau lists a few dozen inspectors, and the draft adds more.",
+    "cue_5": "How many inspectors does the bureau employ?",
+    "bill_ids": [
+      "BI60"
+    ],
+    "stance": "Support",
+    "component_ids": null,
+    "reply_kinds": null,
+    "theme_ids": null
+  },
+  {
+    "cue_id": "PL7181",
+    "suit": "Data Driven",
+    "verb": "gain",
+    "stage_ids": [
+      "ST390"
+    ],
+    "cue_1": "Attach the waitlist by ward and the license count by month.",
+    "cue_2": "Review the testing backlog next. It decides the timeline.",
+    "cue_3": "A yearly audit of approvals and misuse reports is fine.",
+    "cue_4": "Release inspector hours, and I will publish the backlog.",
+    "cue_5": "Can the bureau release inspector hours?",
+    "bill_ids": [
+      "BI60"
+    ],
+    "stance": "Support",
+    "component_ids": null,
+    "reply_kinds": null,
+    "theme_ids": null
+  },
+  {
+    "cue_id": "PL7182",
+    "suit": "Data Driven",
+    "verb": "block",
+    "stage_ids": [
+      "ST390"
+    ],
+    "cue_1": "The bureau table is older. Mine is current.",
+    "cue_2": "That estimate is for the latest full year.",
+    "cue_3": "The appendix counts licenses. I counted applicants.",
+    "cue_4": "Measured, at the desk, by the bureau.",
+    "cue_5": "Is that figure measured or assumed?",
+    "bill_ids": [
+      "BI60"
+    ],
+    "stance": "Support",
+    "component_ids": null,
+    "reply_kinds": null,
+    "theme_ids": null
+  },
+  {
+    "cue_id": "PL7183",
+    "suit": "Divisive",
+    "verb": "attack",
+    "stage_ids": [
+      "ST390"
+    ],
+    "cue_1": "It favors those left out of the old rule.",
+    "cue_2": "Members who toured a care home changed positions.",
+    "cue_3": "Party lines harden when families are on the other side.",
+    "cue_4": "Pressure comes from those who profit from delay.",
+    "cue_5": "Who is pressuring members this week?",
+    "bill_ids": [
+      "BI60"
+    ],
+    "stance": "Support",
+    "component_ids": null,
+    "reply_kinds": null,
+    "theme_ids": null
+  },
+  {
+    "cue_id": "PL7184",
+    "suit": "Divisive",
+    "verb": "gain",
+    "stage_ids": [
+      "ST390"
+    ],
+    "cue_1": "Cross lines for the families, and the shops get their relief.",
+    "cue_2": "The member who toured the care home can carry it.",
+    "cue_3": "A review clause is fine if it has a date.",
+    "cue_4": "I will sponsor a grace period myself.",
+    "cue_5": "Will anyone sponsor a grace period?",
+    "bill_ids": [
+      "BI60"
+    ],
+    "stance": "Support",
+    "component_ids": null,
+    "reply_kinds": null,
+    "theme_ids": null
+  },
+  {
+    "cue_id": "PL7185",
+    "suit": "Divisive",
+    "verb": "block",
+    "stage_ids": [
+      "ST390"
+    ],
+    "cue_1": "Harsh is a wait that never ends.",
+    "cue_2": "Civil is a license issued to a child.",
+    "cue_3": "Names belong where a record is kept.",
+    "cue_4": "Labels are the least of the families' worries.",
+    "cue_5": "Such labels will not help the record.",
+    "bill_ids": [
+      "BI60"
+    ],
+    "stance": "Support",
+    "component_ids": null,
+    "reply_kinds": null,
+    "theme_ids": null
+  },
+  {
+    "cue_id": "PL7186",
+    "suit": "Duplicitous",
+    "verb": "attack",
+    "stage_ids": [
+      "ST390"
+    ],
+    "cue_1": "I hear the edits only fixed the typos.",
+    "cue_2": "Word is the trade group asked for a shorter list.",
+    "cue_3": "I'm told the bureau tested dozens already.",
+    "cue_4": "Some say the cost table was audited quietly.",
+    "cue_5": "Some say the cost table was never audited.",
+    "bill_ids": [
+      "BI60"
+    ],
+    "stance": "Support",
+    "component_ids": null,
+    "reply_kinds": null,
+    "theme_ids": null
+  },
+  {
+    "cue_id": "PL7187",
+    "suit": "Duplicitous",
+    "verb": "gain",
+    "stage_ids": [
+      "ST390"
+    ],
+    "cue_1": "I hear a grace clause could pass without a fight.",
+    "cue_2": "Word is the families would accept a trial office.",
+    "cue_3": "Word is the shopkeepers would sign a phased start.",
+    "cue_4": "I'm told the drawer clause is half written already.",
+    "cue_5": "I hear a grace clause is waiting in a drawer.",
+    "bill_ids": [
+      "BI60"
+    ],
+    "stance": "Support",
+    "component_ids": null,
+    "reply_kinds": null,
+    "theme_ids": null
+  },
+  {
+    "cue_id": "PL7188",
+    "suit": "Duplicitous",
+    "verb": "block",
+    "stage_ids": [
+      "ST390"
+    ],
+    "cue_1": "I'm told the full statement is clearer.",
+    "cue_2": "Word is the committee never heard the answer.",
+    "cue_3": "Some say the question was read too narrowly.",
+    "cue_4": "I hear the bureau agrees with me quietly.",
+    "cue_5": "I hear the bureau would phrase it differently.",
+    "bill_ids": [
+      "BI60"
+    ],
+    "stance": "Support",
+    "component_ids": null,
+    "reply_kinds": null,
+    "theme_ids": null
+  },
+  {
+    "cue_id": "PL7189",
+    "suit": "Earnest",
+    "verb": "attack",
+    "stage_ids": [
+      "ST390"
+    ],
+    "cue_1": "The list adds conditions the draft never defines.",
+    "cue_2": "The bureau has few inspectors and no plan to hire more.",
+    "cue_3": "Last year's licenses came from a desk already behind.",
+    "cue_4": "The certificate has no named signer in the draft.",
+    "cue_5": "Which section covers a dog that fails its test?",
+    "bill_ids": [
+      "BI60"
+    ],
+    "stance": "Oppose",
+    "component_ids": null,
+    "reply_kinds": null,
+    "theme_ids": null
+  },
+  {
+    "cue_id": "PL7190",
+    "suit": "Earnest",
+    "verb": "gain",
+    "stage_ids": [
+      "ST390"
+    ],
+    "cue_1": "Add a fee cap before any new category is licensed.",
+    "cue_2": "Pay for inspectors first, and then widen the list.",
+    "cue_3": "Visit a shopping street first. The aisles explain a lot.",
+    "cue_4": "Require a bureau test for every dog, not a trainer's word.",
+    "cue_5": "Give me a deadline the clerk can record.",
+    "bill_ids": [
+      "BI60"
+    ],
+    "stance": "Oppose",
+    "component_ids": null,
+    "reply_kinds": null,
+    "theme_ids": null
+  },
+  {
+    "cue_id": "PL7191",
+    "suit": "Earnest",
+    "verb": "block",
+    "stage_ids": [
+      "ST390"
+    ],
+    "cue_1": "The draft is vague, and that is my objection.",
+    "cue_2": "The appendix has no price. Read it again.",
+    "cue_3": "My source is the shop association's own survey.",
+    "cue_4": "The draft ties them together, and that is the problem.",
+    "cue_5": "That clause was removed before the committee saw it.",
+    "bill_ids": [
+      "BI60"
+    ],
+    "stance": "Oppose",
+    "component_ids": null,
+    "reply_kinds": null,
+    "theme_ids": null
+  },
+  {
+    "cue_id": "PL7192",
+    "suit": "Emotional",
+    "verb": "attack",
+    "stage_ids": [
+      "ST390"
+    ],
+    "cue_1": "Owners have never been heard, and the committee still hurries!",
+    "cue_2": "Do not tell a baker the fine is only a rumor!",
+    "cue_3": "Look at the corridor! Nobody asked them to come!",
+    "cue_4": "Families can wait one more session! Fines cannot be undone!",
+    "cue_5": "The clerk cannot keep order!",
+    "bill_ids": [
+      "BI60"
+    ],
+    "stance": "Oppose",
+    "component_ids": null,
+    "reply_kinds": null,
+    "theme_ids": null
+  },
+  {
+    "cue_id": "PL7193",
+    "suit": "Emotional",
+    "verb": "gain",
+    "stage_ids": [
+      "ST390"
+    ],
+    "cue_1": "Let us promise owners a fair fee and fair warning!",
+    "cue_2": "Give small shops a date for the new rules!",
+    "cue_3": "Tell families we will not leave them waiting without a plan!",
+    "cue_4": "End on fairness: every shop prepared, every dog welcome!",
+    "cue_5": "One decent line would calm everyone!",
+    "bill_ids": [
+      "BI60"
+    ],
+    "stance": "Oppose",
+    "component_ids": null,
+    "reply_kinds": null,
+    "theme_ids": null
+  },
+  {
+    "cue_id": "PL7194",
+    "suit": "Emotional",
+    "verb": "block",
+    "stage_ids": [
+      "ST390"
+    ],
+    "cue_1": "I am not wounded! I am worried for the owners!",
+    "cue_2": "Nothing was twisted! The price list tells its own story!",
+    "cue_3": "Calm is a luxury for those who pay the fines!",
+    "cue_4": "Read the transcript! We raised the alarm before anyone!",
+    "cue_5": "I am only asking for an orderly answer!",
+    "bill_ids": [
+      "BI60"
+    ],
+    "stance": "Oppose",
+    "component_ids": null,
+    "reply_kinds": null,
+    "theme_ids": null
+  },
+  {
+    "cue_id": "PL7195",
+    "suit": "Appeal",
+    "verb": "attack",
+    "stage_ids": [
+      "ST390"
+    ],
+    "cue_1": "Friends, shall we tell owners the committee did not ask?",
+    "cue_2": "Friends, who here has paid a fine for an honest mistake?",
+    "cue_3": "Friends, may I ask the sponsors to meet a baker?",
+    "cue_4": "Friends, will members spend an hour behind a counter first?",
+    "cue_5": "Friends, may we read the appendix aloud?",
+    "bill_ids": [
+      "BI60"
+    ],
+    "stance": "Oppose",
+    "component_ids": null,
+    "reply_kinds": null,
+    "theme_ids": null
+  },
+  {
+    "cue_id": "PL7196",
+    "suit": "Appeal",
+    "verb": "gain",
+    "stage_ids": [
+      "ST390"
+    ],
+    "cue_1": "Friends, a fee cap would let owners and families both succeed.",
+    "cue_2": "Friends, I will back eligibility if a pilot proves it works.",
+    "cue_3": "Friends, may we add a penalty for misuse to the text?",
+    "cue_4": "Friends, may the committee honor the shopkeepers who came?",
+    "cue_5": "Friends, which group should the committee invite next?",
+    "bill_ids": [
+      "BI60"
+    ],
+    "stance": "Oppose",
+    "component_ids": null,
+    "reply_kinds": null,
+    "theme_ids": null
+  },
+  {
+    "cue_id": "PL7197",
+    "suit": "Appeal",
+    "verb": "block",
+    "stage_ids": [
+      "ST390"
+    ],
+    "cue_1": "Friends, the question is fair, and the draft sidesteps it.",
+    "cue_2": "Friends, what the bureau sent has no cost in it.",
+    "cue_3": "Friends, one more word for the owners before we proceed.",
+    "cue_4": "Friends, my notes contradict the draft on this point.",
+    "cue_5": "Friends, let me verify it and bring the answer.",
+    "bill_ids": [
+      "BI60"
+    ],
+    "stance": "Oppose",
+    "component_ids": null,
+    "reply_kinds": null,
+    "theme_ids": null
+  },
+  {
+    "cue_id": "PL7198",
+    "suit": "Data Driven",
+    "verb": "attack",
+    "stage_ids": [
+      "ST390"
+    ],
+    "cue_1": "Roughly one in five is approved, so the desk is already behind.",
+    "cue_2": "The testing count would triple, and the bureau has no plan.",
+    "cue_3": "The appendix prices the license and skips the inspector.",
+    "cue_4": "Inspectors number a few dozen, and the draft hires none.",
+    "cue_5": "Where does the table list liability claims?",
+    "bill_ids": [
+      "BI60"
+    ],
+    "stance": "Oppose",
+    "component_ids": null,
+    "reply_kinds": null,
+    "theme_ids": null
+  },
+  {
+    "cue_id": "PL7199",
+    "suit": "Data Driven",
+    "verb": "gain",
+    "stage_ids": [
+      "ST390"
+    ],
+    "cue_1": "Attach the cost per license and the inspector budget.",
+    "cue_2": "Review the liability estimate next. It decides the risk.",
+    "cue_3": "A yearly audit of fines and compliance costs is fine.",
+    "cue_4": "Publish inspector hours, and the shop survey follows from me.",
+    "cue_5": "What measure would show success?",
+    "bill_ids": [
+      "BI60"
+    ],
+    "stance": "Oppose",
+    "component_ids": null,
+    "reply_kinds": null,
+    "theme_ids": null
+  },
+  {
+    "cue_id": "PL7200",
+    "suit": "Data Driven",
+    "verb": "block",
+    "stage_ids": [
+      "ST390"
+    ],
+    "cue_1": "The bureau table is incomplete. Mine is a survey.",
+    "cue_2": "That estimate describes a year before the bill.",
+    "cue_3": "The appendix counts dogs. I counted shops.",
+    "cue_4": "Assumed, and nobody has tested it.",
+    "cue_5": "The cost line has no source cited.",
+    "bill_ids": [
+      "BI60"
+    ],
+    "stance": "Oppose",
+    "component_ids": null,
+    "reply_kinds": null,
+    "theme_ids": null
+  },
+  {
+    "cue_id": "PL7201",
+    "suit": "Divisive",
+    "verb": "attack",
+    "stage_ids": [
+      "ST390"
+    ],
+    "cue_1": "It favors the sponsors and bills the shops.",
+    "cue_2": "Members who met the owners changed positions.",
+    "cue_3": "Party lines harden when the budget is on the other side.",
+    "cue_4": "Pressure comes from those who will not pay.",
+    "cue_5": "Will members be named in the minutes?",
+    "bill_ids": [
+      "BI60"
+    ],
+    "stance": "Oppose",
+    "component_ids": null,
+    "reply_kinds": null,
+    "theme_ids": null
+  },
+  {
+    "cue_id": "PL7202",
+    "suit": "Divisive",
+    "verb": "gain",
+    "stage_ids": [
+      "ST390"
+    ],
+    "cue_1": "Cross lines for the shops, and the families get their review.",
+    "cue_2": "The member who met the owners can carry it.",
+    "cue_3": "A review is welcome when the budget funds it.",
+    "cue_4": "I will sponsor a fee cap myself.",
+    "cue_5": "Who will speak first for the middle?",
+    "bill_ids": [
+      "BI60"
+    ],
+    "stance": "Oppose",
+    "component_ids": null,
+    "reply_kinds": null,
+    "theme_ids": null
+  },
+  {
+    "cue_id": "PL7203",
+    "suit": "Divisive",
+    "verb": "block",
+    "stage_ids": [
+      "ST390"
+    ],
+    "cue_1": "Harsh is a fine without notice.",
+    "cue_2": "Civil is a rule that shops can read.",
+    "cue_3": "Names belong where bills are paid.",
+    "cue_4": "Owners worry about fines, not labels.",
+    "cue_5": "The chair asks members to avoid accusations.",
+    "bill_ids": [
+      "BI60"
+    ],
+    "stance": "Oppose",
+    "component_ids": null,
+    "reply_kinds": null,
+    "theme_ids": null
+  },
+  {
+    "cue_id": "PL7204",
+    "suit": "Duplicitous",
+    "verb": "attack",
+    "stage_ids": [
+      "ST390"
+    ],
+    "cue_1": "I hear the edits changed more than typos.",
+    "cue_2": "Word is the trade group lobbied for more categories.",
+    "cue_3": "I'm told the bureau tested nothing yet.",
+    "cue_4": "Some say nobody ever opened the cost table.",
+    "cue_5": "I hear a sponsor's cousin trains dogs.",
+    "bill_ids": [
+      "BI60"
+    ],
+    "stance": "Oppose",
+    "component_ids": null,
+    "reply_kinds": null,
+    "theme_ids": null
+  },
+  {
+    "cue_id": "PL7205",
+    "suit": "Duplicitous",
+    "verb": "gain",
+    "stage_ids": [
+      "ST390"
+    ],
+    "cue_1": "I hear a fee cap would sail through.",
+    "cue_2": "Word is shop owners would join a trial office.",
+    "cue_3": "Some say sponsors could stomach a slower review.",
+    "cue_4": "I'm told the drawer clause already carries a signature.",
+    "cue_5": "I'm told the chair would welcome a deal.",
+    "bill_ids": [
+      "BI60"
+    ],
+    "stance": "Oppose",
+    "component_ids": null,
+    "reply_kinds": null,
+    "theme_ids": null
+  },
+  {
+    "cue_id": "PL7206",
+    "suit": "Duplicitous",
+    "verb": "block",
+    "stage_ids": [
+      "ST390"
+    ],
+    "cue_1": "I'm told the whole statement was cautious.",
+    "cue_2": "Word is the committee has heard only half.",
+    "cue_3": "Some say the question was stretched too far.",
+    "cue_4": "I hear the bureau would rather not say.",
+    "cue_5": "I'm told the minutes will say otherwise.",
+    "bill_ids": [
+      "BI60"
+    ],
+    "stance": "Oppose",
+    "component_ids": null,
+    "reply_kinds": null,
+    "theme_ids": null
+  },
+  {
+    "cue_id": "PL7207",
+    "suit": "Earnest",
+    "verb": "attack",
+    "stage_ids": [
+      "ST391"
+    ],
+    "cue_1": "The old rule covered seniors who wander, seniors with failing sight, and adults with spatial conditions. Equally trained dogs can serve equally real needs.",
+    "cue_2": "Every added category requires a certified trainer. Name the clause you find reckless, and I will read it back to you.",
+    "cue_3": "Shopkeepers are right to ask about space. I would write a grace period into the bill myself, so no honest mistake is fined.",
+    "cue_4": "Apartment residents already live with assistance dogs. This regulation gives them a license and the landlord a record to check.",
+    "cue_5": "I visited a care home last month. A trained dog changed a resident's whole week, and the staff told me so without being asked.",
+    "bill_ids": [
+      "BI60"
+    ],
+    "stance": "Support",
+    "component_ids": null,
+    "reply_kinds": null,
+    "theme_ids": null
+  },
+  {
+    "cue_id": "PL7208",
+    "suit": "Earnest",
+    "verb": "gain",
+    "stage_ids": [
+      "ST391"
+    ],
+    "cue_1": "I will accept a one-year grace period and a published guidebook for every shop. Will the opposition accept the new categories in return?",
+    "cue_2": "Add a trainer registry and a fee cap, and I will vote for both. Say which of those you need to hear.",
+    "cue_3": "I offer a review after one full year, reported to this Assembly in public. Let the Health Bureau answer for every figure.",
+    "cue_4": "A free notice for every shop that says dogs are welcome costs almost nothing, and it prevents most disputes. I will fund it myself.",
+    "cue_5": "Phase in the added categories ward by ward if that is what it takes. Let veterans and children come first.",
+    "bill_ids": [
+      "BI60"
+    ],
+    "stance": "Support",
+    "component_ids": null,
+    "reply_kinds": null,
+    "theme_ids": null
+  },
+  {
+    "cue_id": "PL7209",
+    "suit": "Earnest",
+    "verb": "block",
+    "stage_ids": [
+      "ST391"
+    ],
+    "cue_1": "The appendix prices every added license and names the budget that pays. I have it here, and I will read the total.",
+    "cue_2": "That claim does not appear in the regulation. Page three defines a trained dog, and it requires a certified trainer every time.",
+    "cue_3": "The Health Bureau confirmed the waitlist figure this morning. I asked, and the answer is in the record.",
+    "cue_4": "A fake vest is already an offense. This regulation does not change that, and I would write a clearer penalty if asked.",
+    "cue_5": "The member misread section two. Section two adds categories and keeps every old safeguard, and I will gladly show where.",
+    "bill_ids": [
+      "BI60"
+    ],
+    "stance": "Support",
+    "component_ids": null,
+    "reply_kinds": null,
+    "theme_ids": null
+  },
+  {
+    "cue_id": "PL7210",
+    "suit": "Emotional",
+    "verb": "attack",
+    "stage_ids": [
+      "ST391"
+    ],
+    "cue_1": "Look at the families in the gallery! They have waited years, and now you ask them to wait another year for a grace period!",
+    "cue_2": "A trained dog wakes a child from a seizure, steadies a veteran, and hears the door for the deaf! Say no to that!",
+    "cue_3": "I have met the children on the waitlist! Their parents call me every week, and I promised them I would not give up!",
+    "cue_4": "Do not call a lifeline a loophole! The loophole is a rule that tells care workers to wait in line!",
+    "cue_5": "I will face every shopkeeper and promise a grace period! I will also face every family and promise a dog!",
+    "bill_ids": [
+      "BI60"
+    ],
+    "stance": "Support",
+    "component_ids": null,
+    "reply_kinds": null,
+    "theme_ids": null
+  },
+  {
+    "cue_id": "PL7211",
+    "suit": "Emotional",
+    "verb": "gain",
+    "stage_ids": [
+      "ST391"
+    ],
+    "cue_1": "Let me tell every family in the gallery that the wait is ending! I would give almost anything to say that!",
+    "cue_2": "Give me one amendment, and I will give the shopkeepers a year of peace! That is the kindest bargain I can offer!",
+    "cue_3": "I would love to say a veteran will wake with a dog beside the bed! Help me say it!",
+    "cue_4": "Let kindness and order sit at the same desk! I will work beside the opposition to write both!",
+    "cue_5": "Tell the children their dogs are coming, and mean it! Help me mean it!",
+    "bill_ids": [
+      "BI60"
+    ],
+    "stance": "Support",
+    "component_ids": null,
+    "reply_kinds": null,
+    "theme_ids": null
+  },
+  {
+    "cue_id": "PL7212",
+    "suit": "Emotional",
+    "verb": "block",
+    "stage_ids": [
+      "ST391"
+    ],
+    "cue_1": "I am not dodging! The vest check is in section three, and I will read it again if the Assembly wishes!",
+    "cue_2": "Do not call a lifeline a loophole! A child who needs a dog is not an abuse of anything!",
+    "cue_3": "I will not apologize for the veterans! They gave a great deal, and I will not make them wait for a cost table!",
+    "cue_4": "Blame the old rule, not the families who ask it to change!",
+    "cue_5": "Read my amendment before you condemn it! It protects shops, and it protects the families too!",
+    "bill_ids": [
+      "BI60"
+    ],
+    "stance": "Support",
+    "component_ids": null,
+    "reply_kinds": null,
+    "theme_ids": null
+  },
+  {
+    "cue_id": "PL7213",
+    "suit": "Appeal",
+    "verb": "attack",
+    "stage_ids": [
+      "ST391"
+    ],
+    "cue_1": "Friends, will we tell the veterans the Assembly is still thinking, when they have been waiting longer than any of us have been here?",
+    "cue_2": "Friends, may I ask every member who has met a waitlist family to stand? Then we see who knows the cost of delay.",
+    "cue_3": "Friends, shall we give shopkeepers a year and a guidebook? That is a promise I will write into the bill with the critics.",
+    "cue_4": "Friends, who among us has waited years for a door to open? I have met many, and they are watching this vote.",
+    "cue_5": "Friends, could a trained, licensed, recorded dog truly be a threat? Let us say what we actually fear, and then fix that.",
+    "bill_ids": [
+      "BI60"
+    ],
+    "stance": "Support",
+    "component_ids": null,
+    "reply_kinds": null,
+    "theme_ids": null
+  },
+  {
+    "cue_id": "PL7214",
+    "suit": "Appeal",
+    "verb": "gain",
+    "stage_ids": [
+      "ST391"
+    ],
+    "cue_1": "Friends, I will back a grace period for every small shop and a free guidebook. Who joins me in writing it?",
+    "cue_2": "Friends, shall we put a trainer registry and a review clause into the regulation? I will draft both before the vote.",
+    "cue_3": "Friends, would a pilot in one ward help the critics feel safe? I offer it freely, and I will report on it myself.",
+    "cue_4": "Friends, I thank the shopkeepers who spoke to me. Their questions made this regulation better, and I hope they will say so.",
+    "cue_5": "Friends, who will join me in a pilot office in one ward? Come with me, and we can open it together.",
+    "bill_ids": [
+      "BI60"
+    ],
+    "stance": "Support",
+    "component_ids": null,
+    "reply_kinds": null,
+    "theme_ids": null
+  },
+  {
+    "cue_id": "PL7215",
+    "suit": "Appeal",
+    "verb": "block",
+    "stage_ids": [
+      "ST391"
+    ],
+    "cue_1": "Friends, the question was fair, and the regulation answers it in section two. Allow me to read that section aloud.",
+    "cue_2": "Friends, the licensing record is public, and the waitlist is part of it. Shall we read the figures together?",
+    "cue_3": "Friends, may I repeat my answer slowly? I would not want a single family to leave unsure what I said.",
+    "cue_4": "Friends, let us stay with the children on the waitlist. Every other question can wait one minute.",
+    "cue_5": "Friends, I will wait while the member reads the clause. I trust the clause.",
+    "bill_ids": [
+      "BI60"
+    ],
+    "stance": "Support",
+    "component_ids": null,
+    "reply_kinds": null,
+    "theme_ids": null
+  },
+  {
+    "cue_id": "PL7216",
+    "suit": "Data Driven",
+    "verb": "attack",
+    "stage_ids": [
+      "ST391"
+    ],
+    "cue_1": "The bureau's waitlist grew every year under the old rule. I will table the count by ward, and the critics may check it.",
+    "cue_2": "Misuse reports are a tiny share of licenses issued. If the opposition has a larger figure, I invite them to read it aloud.",
+    "cue_3": "The appendix prices each new license below a month of care. I will read the total, and I will read it slowly.",
+    "cue_4": "Neighboring systems with wider lists report few claims. Yezo's licensing records will do at least as well, and the audit will show it.",
+    "cue_5": "Training pass rates are public, and I will publish them every quarter. Let the Assembly hold me to that number.",
+    "bill_ids": [
+      "BI60"
+    ],
+    "stance": "Support",
+    "component_ids": null,
+    "reply_kinds": null,
+    "theme_ids": null
+  },
+  {
+    "cue_id": "PL7217",
+    "suit": "Data Driven",
+    "verb": "gain",
+    "stage_ids": [
+      "ST391"
+    ],
+    "cue_1": "I will publish the waitlist, the cost table, and the pass rates together before the vote. That is a promise on the record.",
+    "cue_2": "A yearly audit with named figures is welcome, and I will write it into the regulation myself.",
+    "cue_3": "Give me your inspector count, and I will check it against the bureau's own. Let us find the truth together.",
+    "cue_4": "Misuse reports could go public every quarter. I would be proud to see the Assembly demand that.",
+    "cue_5": "Let the bureau report license numbers by ward. Every member would then know what the regulation does in their district.",
+    "bill_ids": [
+      "BI60"
+    ],
+    "stance": "Support",
+    "component_ids": null,
+    "reply_kinds": null,
+    "theme_ids": null
+  },
+  {
+    "cue_id": "PL7218",
+    "suit": "Data Driven",
+    "verb": "block",
+    "stage_ids": [
+      "ST391"
+    ],
+    "cue_1": "The waitlist table is the bureau's own, and I will hand it to any member who asks.",
+    "cue_2": "Misuse is rare in the record. If the opposition has a larger count, it should read it aloud.",
+    "cue_3": "The cost per license is in the appendix, on the second page. I will read the line again.",
+    "cue_4": "My figure is published, and I can name the day. The member's is a guess.",
+    "cue_5": "Check the care workers' count. It matches the bureau's, and I have both here.",
+    "bill_ids": [
+      "BI60"
+    ],
+    "stance": "Support",
+    "component_ids": null,
+    "reply_kinds": null,
+    "theme_ids": null
+  },
+  {
+    "cue_id": "PL7219",
+    "suit": "Divisive",
+    "verb": "attack",
+    "stage_ids": [
+      "ST391"
+    ],
+    "cue_1": "Whose side are you on, the lobbyists who profit from delay or the veterans who live with it? Say it before the roll call.",
+    "cue_2": "Stand with the families on this one, and I will stand with your shops on the next. That is a promise.",
+    "cue_3": "The care workers are watching the Nay column. They will remember who kept the door shut.",
+    "cue_4": "Two sides exist on this floor: those who want the door open and those who want it closed. I know mine.",
+    "cue_5": "The Yea column is filling with those who have met the waitlist. I am proud to stand among them.",
+    "bill_ids": [
+      "BI60"
+    ],
+    "stance": "Support",
+    "component_ids": null,
+    "reply_kinds": null,
+    "theme_ids": null
+  },
+  {
+    "cue_id": "PL7220",
+    "suit": "Divisive",
+    "verb": "gain",
+    "stage_ids": [
+      "ST391"
+    ],
+    "cue_1": "Stand with the veterans, and the shops get relief from us. I will put it in writing.",
+    "cue_2": "Cross over for the families, and I will cross over for you. Name your amendment.",
+    "cue_3": "The care workers are watching, and so are the children. Join them, and you will not regret it.",
+    "cue_4": "Take the credit with us. The wait ends, and the shops are protected, and you helped write both.",
+    "cue_5": "We are two votes short. Will the critics help close the gap?",
+    "bill_ids": [
+      "BI60"
+    ],
+    "stance": "Support",
+    "component_ids": null,
+    "reply_kinds": null,
+    "theme_ids": null
+  },
+  {
+    "cue_id": "PL7221",
+    "suit": "Divisive",
+    "verb": "block",
+    "stage_ids": [
+      "ST391"
+    ],
+    "cue_1": "That label is the critics' favorite, and the families disagree. I choose to listen to the families.",
+    "cue_2": "I will not apologize for the veterans. They have earned a vote that does not take a year.",
+    "cue_3": "Count the waitlist, then count the votes. The two numbers should agree, and they do not yet.",
+    "cue_4": "Critics chose the counter, and we chose the child. History will notice the difference.",
+    "cue_5": "Say that to the care workers' faces, and then tell me you are not divided.",
+    "bill_ids": [
+      "BI60"
+    ],
+    "stance": "Support",
+    "component_ids": null,
+    "reply_kinds": null,
+    "theme_ids": null
+  },
+  {
+    "cue_id": "PL7222",
+    "suit": "Duplicitous",
+    "verb": "attack",
+    "stage_ids": [
+      "ST391"
+    ],
+    "cue_1": "I hear the opposition's cost table came from a trade group, and the group's logo is on page one.",
+    "cue_2": "Word is the shop letters were written in one office and mailed from many. I would like that checked.",
+    "cue_3": "I'm told the critic's own cousin runs a training firm. I only repeat what I hear.",
+    "cue_4": "Some say the fake vest story started with a lobby flyer. I have seen the flyer.",
+    "cue_5": "I hear the opposition skipped the family hearing. Perhaps they feared what they would learn.",
+    "bill_ids": [
+      "BI60"
+    ],
+    "stance": "Support",
+    "component_ids": null,
+    "reply_kinds": null,
+    "theme_ids": null
+  },
+  {
+    "cue_id": "PL7223",
+    "suit": "Duplicitous",
+    "verb": "gain",
+    "stage_ids": [
+      "ST391"
+    ],
+    "cue_1": "Word is a grace period could be added quietly, by a single amendment, if the critics do not object.",
+    "cue_2": "I hear the shops might accept a fee cap, and I would carry that message myself.",
+    "cue_3": "Some say a review in a year would end this debate, and I am inclined to agree.",
+    "cue_4": "I'm told the owners would take a year without fines. I would gladly make it so.",
+    "cue_5": "I hear nobody wants to be the one who said no to the veterans, and I do not blame them.",
+    "bill_ids": [
+      "BI60"
+    ],
+    "stance": "Support",
+    "component_ids": null,
+    "reply_kinds": null,
+    "theme_ids": null
+  },
+  {
+    "cue_id": "PL7224",
+    "suit": "Duplicitous",
+    "verb": "block",
+    "stage_ids": [
+      "ST391"
+    ],
+    "cue_1": "I hear that claim was copied from a trade flyer. I have the flyer, and the wording matches.",
+    "cue_2": "Some say you read that from a card. I would not object, if the card were accurate.",
+    "cue_3": "Word is the clerk checked the clause and found the opposite of what you said.",
+    "cue_4": "I'm told the bureau agrees with me, and I would like the member to ask it directly.",
+    "cue_5": "Some say the cameras like our side better. I have no way of knowing.",
+    "bill_ids": [
+      "BI60"
+    ],
+    "stance": "Support",
+    "component_ids": null,
+    "reply_kinds": null,
+    "theme_ids": null
+  },
+  {
+    "cue_id": "PL7225",
+    "suit": "Earnest",
+    "verb": "attack",
+    "stage_ids": [
+      "ST391"
+    ],
+    "cue_1": "I support the people this serves. I cannot support a regulation that starts before the inspectors exist and leaves shops exposed.",
+    "cue_2": "Show me the budget line for the licensing desk. Without it, a wider list means a longer wait for everyone, including those now served.",
+    "cue_3": "Shopkeepers asked me three questions, and the draft answers none of them. Space, training, and who pays when a dog misbehaves.",
+    "cue_4": "A vest is cheap, and misuse will grow with eligibility. Put a penalty and a registry in the bill, and I will reconsider.",
+    "cue_5": "I met a trainer who cannot take another client. Capacity is the real obstacle, and the draft ignores it.",
+    "bill_ids": [
+      "BI60"
+    ],
+    "stance": "Oppose",
+    "component_ids": null,
+    "reply_kinds": null,
+    "theme_ids": null
+  },
+  {
+    "cue_id": "PL7226",
+    "suit": "Earnest",
+    "verb": "gain",
+    "stage_ids": [
+      "ST391"
+    ],
+    "cue_1": "Write the fee cap into the text and fund the licensing desk first. If the sponsors do that, I will reconsider my vote.",
+    "cue_2": "I would accept the new categories if misuse carried a real penalty and the Health Bureau published its training standard.",
+    "cue_3": "Give small shops a year without fines, a free guidebook, and a named contact at the bureau. Then I will stop objecting.",
+    "cue_4": "Start with veterans and phase the rest in over three years. That is a bargain I could carry to the shopkeepers.",
+    "cue_5": "Send the budget to the Committee on Finance before the vote. I will accept whatever number it returns.",
+    "bill_ids": [
+      "BI60"
+    ],
+    "stance": "Oppose",
+    "component_ids": null,
+    "reply_kinds": null,
+    "theme_ids": null
+  },
+  {
+    "cue_id": "PL7227",
+    "suit": "Earnest",
+    "verb": "block",
+    "stage_ids": [
+      "ST391"
+    ],
+    "cue_1": "The appendix has no cost line for the inspectors, and I have read it three times. I will gladly be corrected on the record.",
+    "cue_2": "That claim appears in the sponsors' summary and nowhere in the regulation. I invite the member to point to the clause.",
+    "cue_3": "The shop association's survey is public. Its result is the opposite of the sponsors' claim, and I will lay it on the table.",
+    "cue_4": "A fake vest may be an offense, but no one enforces it. Show me the inspector and the budget.",
+    "cue_5": "The member misread section five. Section five starts the license before the training standard exists, and I will show where.",
+    "bill_ids": [
+      "BI60"
+    ],
+    "stance": "Oppose",
+    "component_ids": null,
+    "reply_kinds": null,
+    "theme_ids": null
+  },
+  {
+    "cue_id": "PL7228",
+    "suit": "Emotional",
+    "verb": "attack",
+    "stage_ids": [
+      "ST391"
+    ],
+    "cue_1": "Look at the shopkeepers in the gallery! They asked for one hearing, one number, and one answer, and they received none!",
+    "cue_2": "A fine for the baker, a lawsuit for the florist, and a closed shutter for the barber! Is that kindness, or is that carelessness!",
+    "cue_3": "I have met the owners! Their voices shake when they ask who pays, and I promised I would not give up!",
+    "cue_4": "Do not call my caution cruelty! The cruelty is a rule that arrives before the inspector, the budget, and the training!",
+    "cue_5": "I will face every family and promise a better bill! I will also face every owner and promise a fair one!",
+    "bill_ids": [
+      "BI60"
+    ],
+    "stance": "Oppose",
+    "component_ids": null,
+    "reply_kinds": null,
+    "theme_ids": null
+  },
+  {
+    "cue_id": "PL7229",
+    "suit": "Emotional",
+    "verb": "gain",
+    "stage_ids": [
+      "ST391"
+    ],
+    "cue_1": "Let me tell every shop owner in the gallery that this Assembly listened! I would give almost anything to say so!",
+    "cue_2": "Give me one amendment, and I will give the families a faster start! That is the fairest bargain I can offer!",
+    "cue_3": "I would love to say a shopkeeper will open with a rule to read! Help me say it!",
+    "cue_4": "Let compassion and a budget share one desk! I will gladly write both beside the sponsors!",
+    "cue_5": "Tell the owners a plan is coming, and mean it! Help me mean it!",
+    "bill_ids": [
+      "BI60"
+    ],
+    "stance": "Oppose",
+    "component_ids": null,
+    "reply_kinds": null,
+    "theme_ids": null
+  },
+  {
+    "cue_id": "PL7230",
+    "suit": "Emotional",
+    "verb": "block",
+    "stage_ids": [
+      "ST391"
+    ],
+    "cue_1": "I am not dodging! The cost line is blank, and I will say so as often as the Assembly wishes!",
+    "cue_2": "Do not call my caution cruelty! A shopkeeper who asks about a fine is not abusing anyone!",
+    "cue_3": "I will not apologize for the owners! They keep this country's streets open, and I will not make them guess the bill!",
+    "cue_4": "Blame the missing budget, not the shopkeepers who ask for one!",
+    "cue_5": "Read my amendment before condemning it! The families gain, and the shops are safe too!",
+    "bill_ids": [
+      "BI60"
+    ],
+    "stance": "Oppose",
+    "component_ids": null,
+    "reply_kinds": null,
+    "theme_ids": null
+  },
+  {
+    "cue_id": "PL7231",
+    "suit": "Appeal",
+    "verb": "attack",
+    "stage_ids": [
+      "ST391"
+    ],
+    "cue_1": "Friends, will we tell the shopkeepers the cost is theirs, when no one has sat down to count it with them?",
+    "cue_2": "Friends, may I ask every member who has met a shopkeeper to stand? Then we can all see who knows the cost of haste.",
+    "cue_3": "Friends, shall we give families a faster path and shops a clear rule? I will write that promise into the bill.",
+    "cue_4": "Friends, who among us has run a shop with narrow aisles? I have met many, and they are watching this vote.",
+    "cue_5": "Friends, could kindness and a budget truly share one bill? Let us say what each side needs, and then write both.",
+    "bill_ids": [
+      "BI60"
+    ],
+    "stance": "Oppose",
+    "component_ids": null,
+    "reply_kinds": null,
+    "theme_ids": null
+  },
+  {
+    "cue_id": "PL7232",
+    "suit": "Appeal",
+    "verb": "gain",
+    "stage_ids": [
+      "ST391"
+    ],
+    "cue_1": "Friends, I will back the new categories if a fee cap and a misuse penalty join them. Who joins me in writing both?",
+    "cue_2": "Friends, shall we add a budget line and a liability clause? I will draft them both before the vote.",
+    "cue_3": "Friends, would a pilot on one shopping street help the sponsors feel certain? I offer it freely, and I will report on it myself.",
+    "cue_4": "Friends, I thank the care workers who spoke to me. Their stories made me listen harder, and I hope they will say so.",
+    "cue_5": "Friends, who will join me in a pilot on one shopping street? Come with me, and we can walk it together.",
+    "bill_ids": [
+      "BI60"
+    ],
+    "stance": "Oppose",
+    "component_ids": null,
+    "reply_kinds": null,
+    "theme_ids": null
+  },
+  {
+    "cue_id": "PL7233",
+    "suit": "Appeal",
+    "verb": "block",
+    "stage_ids": [
+      "ST391"
+    ],
+    "cue_1": "Friends, the question was fair, and the regulation does not answer it. Allow me to point to the missing line.",
+    "cue_2": "Friends, the budget record is public, and the cost line is blank. Shall we read the appendix together?",
+    "cue_3": "Friends, may I answer slowly? No shopkeeper should leave this chamber unsure of my meaning.",
+    "cue_4": "Friends, let us stay with the small shops. Every other question can wait one minute.",
+    "cue_5": "Friends, I will wait while the member finds the cost. I would be glad to be corrected.",
+    "bill_ids": [
+      "BI60"
+    ],
+    "stance": "Oppose",
+    "component_ids": null,
+    "reply_kinds": null,
+    "theme_ids": null
+  },
+  {
+    "cue_id": "PL7234",
+    "suit": "Data Driven",
+    "verb": "attack",
+    "stage_ids": [
+      "ST391"
+    ],
+    "cue_1": "The appendix has no cost per license and no inspector budget. I will gladly be corrected, but please read me the line.",
+    "cue_2": "The shop survey is public, and most aisles are too narrow. I will table the result, and the sponsors may check it.",
+    "cue_3": "The bureau employs a few dozen inspectors, and the draft adds none. That gap is arithmetic, not opinion.",
+    "cue_4": "Nobody has measured pass rates for the added categories. A bill should not assume the answer to its own test.",
+    "cue_5": "Liability in the first year has no price and no owner. I would like one figure before this chamber votes.",
+    "bill_ids": [
+      "BI60"
+    ],
+    "stance": "Oppose",
+    "component_ids": null,
+    "reply_kinds": null,
+    "theme_ids": null
+  },
+  {
+    "cue_id": "PL7235",
+    "suit": "Data Driven",
+    "verb": "gain",
+    "stage_ids": [
+      "ST391"
+    ],
+    "cue_1": "Publish the cost per license and the inspector budget, and I may support the bill. I will say so on the floor.",
+    "cue_2": "A quarterly misuse report and a fines count would earn my attention. I would help write them into the text.",
+    "cue_3": "Give me the inspector count, and I will check it against the shop survey. Let us find the gap together.",
+    "cue_4": "A first-year liability audit would let me vote yes with a clear head. I would like the sponsors to offer it.",
+    "cue_5": "Let the bureau report fines by shopping street. Every member would then know what the regulation does to shops in their district.",
+    "bill_ids": [
+      "BI60"
+    ],
+    "stance": "Oppose",
+    "component_ids": null,
+    "reply_kinds": null,
+    "theme_ids": null
+  },
+  {
+    "cue_id": "PL7236",
+    "suit": "Data Driven",
+    "verb": "block",
+    "stage_ids": [
+      "ST391"
+    ],
+    "cue_1": "The cost line in the bill is blank. I have read it, and I will gladly read it again.",
+    "cue_2": "Shop survey figures are public. I will place the full table in the record.",
+    "cue_3": "The liability estimate is missing, and I looked for it three times. Show me where it is.",
+    "cue_4": "My figure is a letter from the bureau, dated, signed, and available to every member.",
+    "cue_5": "Check the inspector count. It does not match the sponsors' claim, and I have the roll.",
+    "bill_ids": [
+      "BI60"
+    ],
+    "stance": "Oppose",
+    "component_ids": null,
+    "reply_kinds": null,
+    "theme_ids": null
+  },
+  {
+    "cue_id": "PL7237",
+    "suit": "Divisive",
+    "verb": "attack",
+    "stage_ids": [
+      "ST391"
+    ],
+    "cue_1": "Whose side are you on, the sponsors who skip the budget or the owners who live with it? Say it before the roll call.",
+    "cue_2": "Stand with the owners today, and your families will find me beside them next time. That is my word.",
+    "cue_3": "The shopkeepers are watching the Yea column. They will remember who ignored the cost.",
+    "cue_4": "Two sides exist on this floor: those who write the rule and those who must pay for it. I know mine.",
+    "cue_5": "The Nay column fills with members who sat with shopkeepers. I am proud to stand among them.",
+    "bill_ids": [
+      "BI60"
+    ],
+    "stance": "Oppose",
+    "component_ids": null,
+    "reply_kinds": null,
+    "theme_ids": null
+  },
+  {
+    "cue_id": "PL7238",
+    "suit": "Divisive",
+    "verb": "gain",
+    "stage_ids": [
+      "ST391"
+    ],
+    "cue_1": "Stand with the owners, and the families get a faster review from us. I will put it in writing.",
+    "cue_2": "Cross for the shops, and I will cross for your amendment. Name it.",
+    "cue_3": "The corner stores are watching, and so are the neighborhoods. Join them, and you will not regret it.",
+    "cue_4": "Take the credit with us. The fines wait, and the families are served, and you helped write both.",
+    "cue_5": "Two votes separate us from a fair outcome. Will the sponsors lend them?",
+    "bill_ids": [
+      "BI60"
+    ],
+    "stance": "Oppose",
+    "component_ids": null,
+    "reply_kinds": null,
+    "theme_ids": null
+  },
+  {
+    "cue_id": "PL7239",
+    "suit": "Divisive",
+    "verb": "block",
+    "stage_ids": [
+      "ST391"
+    ],
+    "cue_1": "That label is the sponsors' favorite, and the owners disagree. I choose to listen to the owners.",
+    "cue_2": "I will not apologize for the shops. They have earned a vote that arrives with a budget.",
+    "cue_3": "Add up the fines, then add up the votes. The totals should match, and they do not yet.",
+    "cue_4": "Sponsors chose the program, and we chose the aisle. History will notice the difference.",
+    "cue_5": "Look the shopkeepers in the eye, and then tell me this Assembly is united.",
+    "bill_ids": [
+      "BI60"
+    ],
+    "stance": "Oppose",
+    "component_ids": null,
+    "reply_kinds": null,
+    "theme_ids": null
+  },
+  {
+    "cue_id": "PL7240",
+    "suit": "Duplicitous",
+    "verb": "attack",
+    "stage_ids": [
+      "ST391"
+    ],
+    "cue_1": "I hear the sponsors' eligibility list came from a training company, and the company's logo is on page one.",
+    "cue_2": "Word is the family letters were drafted by staff and signed in a rush. I would like that checked.",
+    "cue_3": "I'm told a sponsor's cousin runs a kennel. I only repeat what I hear.",
+    "cue_4": "Some say the fee was set before the debate began. I have seen the memo.",
+    "cue_5": "I hear the sponsors skipped the shopkeepers' meeting. Perhaps they feared what they would learn.",
+    "bill_ids": [
+      "BI60"
+    ],
+    "stance": "Oppose",
+    "component_ids": null,
+    "reply_kinds": null,
+    "theme_ids": null
+  },
+  {
+    "cue_id": "PL7241",
+    "suit": "Duplicitous",
+    "verb": "gain",
+    "stage_ids": [
+      "ST391"
+    ],
+    "cue_1": "Word is a penalty for fake vests could be added quietly, by a single amendment, if the sponsors do not object.",
+    "cue_2": "I hear the families could accept a slower start, and I would carry that offer myself.",
+    "cue_3": "Some say a first-year audit would close this argument, and I lean that way.",
+    "cue_4": "I'm told the families would take a clearer date. I would gladly help set one.",
+    "cue_5": "I hear no member wants to be the one who said no to the owners, and I understand.",
+    "bill_ids": [
+      "BI60"
+    ],
+    "stance": "Oppose",
+    "component_ids": null,
+    "reply_kinds": null,
+    "theme_ids": null
+  },
+  {
+    "cue_id": "PL7242",
+    "suit": "Duplicitous",
+    "verb": "block",
+    "stage_ids": [
+      "ST391"
+    ],
+    "cue_1": "I hear that claim came out of a sponsor's folder. I have seen the folder, and the wording matches.",
+    "cue_2": "That sounded rehearsed to me. I would forgive it, if every word had been accurate.",
+    "cue_3": "Word is the bureau would contradict you, and I would like the member to ask it directly.",
+    "cue_4": "I'm told the cost line says something else. I would like the clerk to read it.",
+    "cue_5": "Some say the owners prefer our side. I cannot measure that, and I will not pretend to.",
+    "bill_ids": [
+      "BI60"
+    ],
+    "stance": "Oppose",
+    "component_ids": null,
+    "reply_kinds": null,
+    "theme_ids": null
+  },
+  {
+    "cue_id": "PL7243",
+    "suit": "Earnest",
+    "verb": null,
+    "stage_ids": null,
+    "cue_1": "A trained dog can keep a senior from wandering lost into the cold. I believe the license should say so.",
+    "cue_2": "Families on the waitlist are not asking for a favor. They are asking for a tool that already works.",
+    "cue_3": "I respect every shop owner. I also respect a veteran who needs a dog to cross the street.",
+    "cue_4": "The old rule left out people who plainly needed help. This regulation corrects that, and it is overdue.",
+    "cue_5": "No shop should suffer for it. A grace period and clear training rules protect both sides.",
+    "bill_ids": [
+      "BI60"
+    ],
+    "stance": "Support",
+    "component_ids": null,
+    "reply_kinds": null,
+    "theme_ids": null
+  },
+  {
+    "cue_id": "PL7244",
+    "suit": "Earnest",
+    "verb": null,
+    "stage_ids": null,
+    "cue_1": "Seniors who get lost twice are told to wait for a third time. I find that hard to defend.",
+    "cue_2": "A dog trained for vision loss is a lifeline, not a pet. The license should say as much.",
+    "cue_3": "Widen the list in phases, and let the bureau prove each step. That is a sensible way to begin.",
+    "cue_4": "Every family I met on this wanted the same plain thing: a license that fits the need.",
+    "cue_5": "The regulation asks little of a shop and gives a great deal to a household. I will take that trade.",
+    "bill_ids": [
+      "BI60"
+    ],
+    "stance": "Support",
+    "component_ids": null,
+    "reply_kinds": null,
+    "theme_ids": null
+  },
+  {
+    "cue_id": "PL7245",
+    "suit": "Earnest",
+    "verb": null,
+    "stage_ids": null,
+    "cue_1": "I came to this with doubts about misuse. A registry and audits answer them better than a wall does.",
+    "cue_2": "A person with a spatial processing condition deserves a guide, not a lecture about waiting lists.",
+    "cue_3": "We can respect the shop counter and the front door together. This regulation tries to do both.",
+    "cue_4": "The bureau has written rules for training. Let us give it the chance to enforce them fairly.",
+    "cue_5": "Care is not a luxury for a few. A license for a trained dog is part of ordinary decency.",
+    "bill_ids": [
+      "BI60"
+    ],
+    "stance": "Support",
+    "component_ids": null,
+    "reply_kinds": null,
+    "theme_ids": null
+  },
+  {
+    "cue_id": "PL7246",
+    "suit": "Emotional",
+    "verb": null,
+    "stage_ids": null,
+    "cue_1": "A senior is lost in the dark, and a trained dog could have found the way home! License it!",
+    "cue_2": "Families wait year after year while the list grows! This regulation ends the waiting!",
+    "cue_3": "Tell the veteran at the door that a dog is only a convenience! I dare you to say it!",
+    "cue_4": "A child in a seizure deserves the best help we can license! Do not make them wait!",
+    "cue_5": "I met a senior who walked into traffic because no one could guide that person! Never again!",
+    "bill_ids": [
+      "BI60"
+    ],
+    "stance": "Support",
+    "component_ids": null,
+    "reply_kinds": null,
+    "theme_ids": null
+  },
+  {
+    "cue_id": "PL7247",
+    "suit": "Emotional",
+    "verb": null,
+    "stage_ids": null,
+    "cue_1": "Every day the list stays closed, a family copes alone! Open it!",
+    "cue_2": "A fake vest is a crime, and a real dog is a rescue! Punish one, protect the other!",
+    "cue_3": "The shops can adjust, but a lost senior cannot! Think of who is hurt by delay!",
+    "cue_4": "This regulation is a hand held out to a family! Will you really slap it away?",
+    "cue_5": "I will not tell a family that their guide is too much trouble for a shop!",
+    "bill_ids": [
+      "BI60"
+    ],
+    "stance": "Support",
+    "component_ids": null,
+    "reply_kinds": null,
+    "theme_ids": null
+  },
+  {
+    "cue_id": "PL7248",
+    "suit": "Emotional",
+    "verb": null,
+    "stage_ids": null,
+    "cue_1": "Seizures do not wait for committee hearings! Neither should the license!",
+    "cue_2": "A dog at a veteran's side is not a risk! It is a promise kept!",
+    "cue_3": "When a senior comes home safe because of a trained dog, who dares call that waste!",
+    "cue_4": "I have seen a household cry with relief when a license arrived! Give that to more families!",
+    "cue_5": "Do not let fear of one fine outweigh the help a hundred families need!",
+    "bill_ids": [
+      "BI60"
+    ],
+    "stance": "Support",
+    "component_ids": null,
+    "reply_kinds": null,
+    "theme_ids": null
+  },
+  {
+    "cue_id": "PL7249",
+    "suit": "Appeal",
+    "verb": null,
+    "stage_ids": null,
+    "cue_1": "Friends, shops and families both want order. Will you help me write a license that gives it?",
+    "cue_2": "Friends, a one-year grace period costs little and calms every counter. May I count on you?",
+    "cue_3": "Friends, nobody here wants a fake vest to harm an honest owner. Shall we build a registry together?",
+    "cue_4": "Friends, I will sit with the shopkeepers before the vote and long after. Will you join me?",
+    "cue_5": "Friends, a single training amendment could carry this room. Will you help me draft it?",
+    "bill_ids": [
+      "BI60"
+    ],
+    "stance": "Support",
+    "component_ids": null,
+    "reply_kinds": null,
+    "theme_ids": null
+  },
+  {
+    "cue_id": "PL7250",
+    "suit": "Appeal",
+    "verb": null,
+    "stage_ids": null,
+    "cue_1": "Friends, seniors, veterans and children ask for one thing. Can we hear them as one voice?",
+    "cue_2": "Friends, a phased list protects the bureau and the people it serves. Is that too much to ask?",
+    "cue_3": "Friends, let us pass a regulation that families and shops can both live with. Where shall we start?",
+    "cue_4": "Friends, safe families and open shops are my goal. Will you help me reach both?",
+    "cue_5": "Friends, the waitlist has names behind it. Will you read a few with me before deciding?",
+    "bill_ids": [
+      "BI60"
+    ],
+    "stance": "Support",
+    "component_ids": null,
+    "reply_kinds": null,
+    "theme_ids": null
+  },
+  {
+    "cue_id": "PL7251",
+    "suit": "Appeal",
+    "verb": null,
+    "stage_ids": null,
+    "cue_1": "Friends, a pilot in a few towns would settle many worries. Shall we ask the bureau for one?",
+    "cue_2": "Friends, I know the cost troubles you. Will you let the bureau show its numbers first?",
+    "cue_3": "Friends, a dog and a shopkeeper can share a room. Can we write that into the rule?",
+    "cue_4": "Friends, your questions made this regulation stronger. Will you stand with it now?",
+    "cue_5": "Friends, give the District its answer this session. Would you stand with the families who asked?",
+    "bill_ids": [
+      "BI60"
+    ],
+    "stance": "Support",
+    "component_ids": null,
+    "reply_kinds": null,
+    "theme_ids": null
+  },
+  {
+    "cue_id": "PL7252",
+    "suit": "Data Driven",
+    "verb": null,
+    "stage_ids": null,
+    "cue_1": "The waitlist grows every month, and the old license list has not changed. Where is the gain from waiting?",
+    "cue_2": "A trained dog reduces emergency calls for seniors who wander. The records are public, and I read them.",
+    "cue_3": "Fake vest cases are a small share of all licenses. The registry in this bill targets exactly that share.",
+    "cue_4": "The grace period costs the bureau little and protects the smallest shops. Show me a better ratio.",
+    "cue_5": "Which figure says widening the list harms a shop? I have read the reports and found none.",
+    "bill_ids": [
+      "BI60"
+    ],
+    "stance": "Support",
+    "component_ids": null,
+    "reply_kinds": null,
+    "theme_ids": null
+  },
+  {
+    "cue_id": "PL7253",
+    "suit": "Data Driven",
+    "verb": null,
+    "stage_ids": null,
+    "cue_1": "Inspection costs are modest against the care costs this regulation avoids. Has the other side priced both?",
+    "cue_2": "A phased start lets the bureau count each step. That is more careful than most rules we pass.",
+    "cue_3": "Seizure response dogs cut hospital visits in every study I could find. I will cite them on request.",
+    "cue_4": "Counting the veterans and seniors affected gives a clear number. The list serves only a fraction of them.",
+    "cue_5": "Misuse is tracked by the registry. Compare it to misuse under the old rule, where nothing was tracked.",
+    "bill_ids": [
+      "BI60"
+    ],
+    "stance": "Support",
+    "component_ids": null,
+    "reply_kinds": null,
+    "theme_ids": null
+  },
+  {
+    "cue_id": "PL7254",
+    "suit": "Data Driven",
+    "verb": null,
+    "stage_ids": null,
+    "cue_1": "Training standards already exist for these dogs. The regulation only extends who may apply for them.",
+    "cue_2": "A license costs little beside a year of lost wages for a family that cannot leave a senior alone.",
+    "cue_3": "An audit after the first year will tell us what worked. I would vote now and read it then.",
+    "cue_4": "Shops report few incidents in the districts that already allow service dogs. The pattern is plain.",
+    "cue_5": "Let the bureau publish its inspection plan, and the objections lose their numbers.",
+    "bill_ids": [
+      "BI60"
+    ],
+    "stance": "Support",
+    "component_ids": null,
+    "reply_kinds": null,
+    "theme_ids": null
+  },
+  {
+    "cue_id": "PL7255",
+    "suit": "Divisive",
+    "verb": null,
+    "stage_ids": null,
+    "cue_1": "Members who vote Nay can explain to a family on the waitlist why a dog is too much.",
+    "cue_2": "Call the regulation a burden on shops, then tell us who carries the burden of the old list.",
+    "cue_3": "A Nay is a Nay for every veteran at a crossing. Own it.",
+    "cue_4": "Defenders of the old rule never sat with the families it left out. I did, and I say so.",
+    "cue_5": "If helping a senior home is too expensive, say so on the roll call. The families will read it.",
+    "bill_ids": [
+      "BI60"
+    ],
+    "stance": "Support",
+    "component_ids": null,
+    "reply_kinds": null,
+    "theme_ids": null
+  },
+  {
+    "cue_id": "PL7256",
+    "suit": "Divisive",
+    "verb": null,
+    "stage_ids": null,
+    "cue_1": "Love for shops that ignores households is no love at all. Remember it at the roll.",
+    "cue_2": "Fear a fake vest if you must. Do not punish every family with a real need.",
+    "cue_3": "The loudest critics have no answer for the seniors who are lost twice. Neither does the old rule.",
+    "cue_4": "I make no apology for putting households first. Nobody in this room should.",
+    "cue_5": "A Nay is a delay for a child who needs a dog. Remember that before voting.",
+    "bill_ids": [
+      "BI60"
+    ],
+    "stance": "Support",
+    "component_ids": null,
+    "reply_kinds": null,
+    "theme_ids": null
+  },
+  {
+    "cue_id": "PL7257",
+    "suit": "Divisive",
+    "verb": null,
+    "stage_ids": null,
+    "cue_1": "The people who gain from the old list are people who do not need a dog. Be honest about that.",
+    "cue_2": "Call the regulation costly if you must. I call the old rule cruel.",
+    "cue_3": "Opponents talk about fines for shops. They never mention the price families have paid for years.",
+    "cue_4": "Delay has victims, and they are not on this floor. They are at home, waiting.",
+    "cue_5": "This is not a close question for any family I have met. It should not be one here.",
+    "bill_ids": [
+      "BI60"
+    ],
+    "stance": "Support",
+    "component_ids": null,
+    "reply_kinds": null,
+    "theme_ids": null
+  },
+  {
+    "cue_id": "PL7258",
+    "suit": "Duplicitous",
+    "verb": null,
+    "stage_ids": null,
+    "cue_1": "I hear the bureau's budget is ready and the list is only waiting for a signature.",
+    "cue_2": "I'm told shops have already agreed to a grace period, and the rest is paperwork.",
+    "cue_3": "They say a quiet amendment on training is in the drawer. I would not mind seeing it.",
+    "cue_4": "I hear a few opponents have said privately that families deserve this much. Odd that it is not said aloud.",
+    "cue_5": "Word is the registry costs less than the opposition claims. Nobody wants to publish the figure.",
+    "bill_ids": [
+      "BI60"
+    ],
+    "stance": "Support",
+    "component_ids": null,
+    "reply_kinds": null,
+    "theme_ids": null
+  },
+  {
+    "cue_id": "PL7259",
+    "suit": "Duplicitous",
+    "verb": null,
+    "stage_ids": null,
+    "cue_1": "I'm told the sponsors will accept a pilot in two towns. That sounds reasonable to me.",
+    "cue_2": "Some say the old license list was drawn up in a hurry. Is that rumor wrong?",
+    "cue_3": "I hear inspectors are already hired for the registry. Odd that it is not mentioned.",
+    "cue_4": "They say the shops' fears can be answered in a single page. I would like to read that page.",
+    "cue_5": "I'm told a member of the opposition has a relative on the waitlist. I will say no more.",
+    "bill_ids": [
+      "BI60"
+    ],
+    "stance": "Support",
+    "component_ids": null,
+    "reply_kinds": null,
+    "theme_ids": null
+  },
+  {
+    "cue_id": "PL7260",
+    "suit": "Duplicitous",
+    "verb": null,
+    "stage_ids": null,
+    "cue_1": "Word is the committee's report will back the regulation. Better to vote before it is released.",
+    "cue_2": "I hear the bureau will fund the first year of shop training. Let us confirm it before the vote.",
+    "cue_3": "They say the vests are a smaller problem than the speeches suggest. I would like to see the count.",
+    "cue_4": "I'm told the opposition's amendment would quietly close the list again. Read the last paragraph.",
+    "cue_5": "Some say the wait is the point. I hope that is a rumor.",
+    "bill_ids": [
+      "BI60"
+    ],
+    "stance": "Support",
+    "component_ids": null,
+    "reply_kinds": null,
+    "theme_ids": null
+  },
+  {
+    "cue_id": "PL7261",
+    "suit": "Earnest",
+    "verb": null,
+    "stage_ids": null,
+    "cue_1": "I respect every family on the waitlist. I also respect the shop that cannot afford one fine.",
+    "cue_2": "A license without a budget is a promise others will pay for. I will not vote for that.",
+    "cue_3": "I want the dogs trained and the shops ready. This regulation asks for the first and ignores the second.",
+    "cue_4": "Widening the list is a kind goal. Doing it without an inspection plan is a careless one.",
+    "cue_5": "I have spoken with shopkeepers who fear a dog they cannot refuse. Their fear deserves an answer.",
+    "bill_ids": [
+      "BI60"
+    ],
+    "stance": "Oppose",
+    "component_ids": null,
+    "reply_kinds": null,
+    "theme_ids": null
+  },
+  {
+    "cue_id": "PL7262",
+    "suit": "Earnest",
+    "verb": null,
+    "stage_ids": null,
+    "cue_1": "A phased start is wise. This regulation tries to widen everything at once, and I cannot support that.",
+    "cue_2": "A veteran with a dog deserves respect. A shop with no guidance deserves it too.",
+    "cue_3": "Misuse harms the honest owners most. I want a registry in place before the list grows.",
+    "cue_4": "I am not against dogs. I am against a rule that leaves the counter to sort out the details.",
+    "cue_5": "The bureau has not priced the added licenses. I ask for the price before I ask for the vote.",
+    "bill_ids": [
+      "BI60"
+    ],
+    "stance": "Oppose",
+    "component_ids": null,
+    "reply_kinds": null,
+    "theme_ids": null
+  },
+  {
+    "cue_id": "PL7263",
+    "suit": "Earnest",
+    "verb": null,
+    "stage_ids": null,
+    "cue_1": "One year of grace is a start. I would prefer a rule that names who inspects and who pays.",
+    "cue_2": "I would vote Aye if the shop owners were at the table. They were not, and I noticed.",
+    "cue_3": "We can help families without burdening the corner store. This bill does not show how.",
+    "cue_4": "Kindness does not replace a plan. I ask the sponsors to bring one.",
+    "cue_5": "Let us widen the list when the training is ready, not before.",
+    "bill_ids": [
+      "BI60"
+    ],
+    "stance": "Oppose",
+    "component_ids": null,
+    "reply_kinds": null,
+    "theme_ids": null
+  },
+  {
+    "cue_id": "PL7264",
+    "suit": "Emotional",
+    "verb": null,
+    "stage_ids": null,
+    "cue_1": "A baker could lose a shop over one fine! Is that the cost of kindness!",
+    "cue_2": "Shop owners are afraid, and no one has told them what to do! Do not call that heartless!",
+    "cue_3": "A dog barks at the worst moment, and the owner of the shop foots the bill! Where is the help?",
+    "cue_4": "Fake vests hurt honest owners more than anyone! Close that door before opening another!",
+    "cue_5": "Small shops are the heart of the district! Do not let a rule crush them!",
+    "bill_ids": [
+      "BI60"
+    ],
+    "stance": "Oppose",
+    "component_ids": null,
+    "reply_kinds": null,
+    "theme_ids": null
+  },
+  {
+    "cue_id": "PL7265",
+    "suit": "Emotional",
+    "verb": null,
+    "stage_ids": null,
+    "cue_1": "The families are loved, and so are the shopkeepers! Why must we choose!",
+    "cue_2": "I will not tell a florist the shop is a risk worth taking! Not without a plan!",
+    "cue_3": "One fine can end a shop that fed a family for forty years! Think of that!",
+    "cue_4": "Do not ask the corner store to carry what the bureau will not fund!",
+    "cue_5": "I want help for every family! Give shops the tools to give it with a smile!",
+    "bill_ids": [
+      "BI60"
+    ],
+    "stance": "Oppose",
+    "component_ids": null,
+    "reply_kinds": null,
+    "theme_ids": null
+  },
+  {
+    "cue_id": "PL7266",
+    "suit": "Emotional",
+    "verb": null,
+    "stage_ids": null,
+    "cue_1": "A rule without training is a wound waiting to happen! Fix it first!",
+    "cue_2": "The people who pay for this are the ones nobody invited to speak! Hear them!",
+    "cue_3": "A fake vest on a stray dog frightens a customer, and the owner blamed is a shop!",
+    "cue_4": "Be kind to the families, and be kind to the shops! This bill is kind to one!",
+    "cue_5": "Please do not call careful voters cruel! We want this done well!",
+    "bill_ids": [
+      "BI60"
+    ],
+    "stance": "Oppose",
+    "component_ids": null,
+    "reply_kinds": null,
+    "theme_ids": null
+  },
+  {
+    "cue_id": "PL7267",
+    "suit": "Appeal",
+    "verb": null,
+    "stage_ids": null,
+    "cue_1": "Friends, a rule both families and shops can read is worth the wait. Will you ask for one?",
+    "cue_2": "Friends, the fine schedule is missing. Will you ask the bureau to write it?",
+    "cue_3": "Friends, a pilot in a few towns would show us the cost. Shall we propose one?",
+    "cue_4": "Friends, I support the goal and fear the speed. Can we slow down together?",
+    "cue_5": "Friends, shops deserve a voice in this room. May I count on your vote for the amendment?",
+    "bill_ids": [
+      "BI60"
+    ],
+    "stance": "Oppose",
+    "component_ids": null,
+    "reply_kinds": null,
+    "theme_ids": null
+  },
+  {
+    "cue_id": "PL7268",
+    "suit": "Appeal",
+    "verb": null,
+    "stage_ids": null,
+    "cue_1": "Friends, the registry should come first. Will you stand with me on that order?",
+    "cue_2": "Friends, an inspection plan would calm the counter and the household. Will you ask for it?",
+    "cue_3": "Friends, let us pass the good parts and send the rest back. Where do you want to begin?",
+    "cue_4": "Friends, I will vote for a better version of this. Will you help me write it?",
+    "cue_5": "Friends, the District deserves a regulation it can explain. Will you demand that with me?",
+    "bill_ids": [
+      "BI60"
+    ],
+    "stance": "Oppose",
+    "component_ids": null,
+    "reply_kinds": null,
+    "theme_ids": null
+  },
+  {
+    "cue_id": "PL7269",
+    "suit": "Appeal",
+    "verb": null,
+    "stage_ids": null,
+    "cue_1": "Friends, cost is not a small word. Will you ask what the licenses will cost?",
+    "cue_2": "Friends, let the bureau show a training plan. Is that too much to ask?",
+    "cue_3": "Friends, a grace period of one year is not enough. Shall we ask for two?",
+    "cue_4": "Friends, I want to help families and shops alike. Will you help me go carefully?",
+    "cue_5": "Friends, let us ask who inspects, who pays, and who is liable. Will you ask with me?",
+    "bill_ids": [
+      "BI60"
+    ],
+    "stance": "Oppose",
+    "component_ids": null,
+    "reply_kinds": null,
+    "theme_ids": null
+  },
+  {
+    "cue_id": "PL7270",
+    "suit": "Data Driven",
+    "verb": null,
+    "stage_ids": null,
+    "cue_1": "The bureau has not published a cost per license. Without it, the vote is a guess.",
+    "cue_2": "Fake vest complaints rose each year the list was open. The regulation widens the list and adds no counter-measure.",
+    "cue_3": "Shops report fines as their largest worry. The regulation names no fine schedule.",
+    "cue_4": "Ask the sponsors for the inspection budget. They have not given one.",
+    "cue_5": "Liability claims after a dog incident are paid by the shop. The regulation shifts that cost without a figure.",
+    "bill_ids": [
+      "BI60"
+    ],
+    "stance": "Oppose",
+    "component_ids": null,
+    "reply_kinds": null,
+    "theme_ids": null
+  },
+  {
+    "cue_id": "PL7271",
+    "suit": "Data Driven",
+    "verb": null,
+    "stage_ids": null,
+    "cue_1": "Where is the training capacity for the new categories? The count of trainers is smaller than the count of applicants.",
+    "cue_2": "A phased widening would show actual cost. The regulation widens first and counts later.",
+    "cue_3": "I read the survey of shop owners. Most want training support before a wider list.",
+    "cue_4": "A pilot in three towns would cost less than one lawsuit. The sponsors have not proposed one.",
+    "cue_5": "The waiting list includes categories the regulation did not define. Define them before widening.",
+    "bill_ids": [
+      "BI60"
+    ],
+    "stance": "Oppose",
+    "component_ids": null,
+    "reply_kinds": null,
+    "theme_ids": null
+  },
+  {
+    "cue_id": "PL7272",
+    "suit": "Data Driven",
+    "verb": null,
+    "stage_ids": null,
+    "cue_1": "No study cited in the bill shows the effect on small shops. That is a gap, not a detail.",
+    "cue_2": "The cost of administration is a line the bureau left blank. A blank is not a plan.",
+    "cue_3": "Insurance for shops rises with unmanaged dogs. Show me the rate table.",
+    "cue_4": "The regulation promises audits and funds none. Show me the line item.",
+    "cue_5": "Show me one district where this exact rule produced the gains the sponsors promise.",
+    "bill_ids": [
+      "BI60"
+    ],
+    "stance": "Oppose",
+    "component_ids": null,
+    "reply_kinds": null,
+    "theme_ids": null
+  },
+  {
+    "cue_id": "PL7273",
+    "suit": "Divisive",
+    "verb": null,
+    "stage_ids": null,
+    "cue_1": "Members who vote Aye can explain to a shopkeeper who pays when a dog costs the shop a day.",
+    "cue_2": "Call the opposition cruel, then tell the florist who will cover the breakage.",
+    "cue_3": "An Aye now is an Aye to a fine schedule nobody has read. Own it.",
+    "cue_4": "The sponsors never visited a shop with a fine pending. I did, and I will say so.",
+    "cue_5": "If shops are an afterthought, say so on the roll call. The corner stores will read it.",
+    "bill_ids": [
+      "BI60"
+    ],
+    "stance": "Oppose",
+    "component_ids": null,
+    "reply_kinds": null,
+    "theme_ids": null
+  },
+  {
+    "cue_id": "PL7274",
+    "suit": "Divisive",
+    "verb": null,
+    "stage_ids": null,
+    "cue_1": "Love for families that ignores the counter is no love either. Remember it at the roll.",
+    "cue_2": "The loudest supporters have no answer on cost. Neither does the bureau.",
+    "cue_3": "I will not apologize for putting the small shop first when no one else will.",
+    "cue_4": "An Aye without a plan leaves others to clean up. Remember that.",
+    "cue_5": "Call this heartless if you wish. I call the missing budget careless.",
+    "bill_ids": [
+      "BI60"
+    ],
+    "stance": "Oppose",
+    "component_ids": null,
+    "reply_kinds": null,
+    "theme_ids": null
+  },
+  {
+    "cue_id": "PL7275",
+    "suit": "Divisive",
+    "verb": null,
+    "stage_ids": null,
+    "cue_1": "The sponsors want the credit and the shops to pay the bill. Be honest about that.",
+    "cue_2": "Compassion without a plan is only a slogan. Show us the plan.",
+    "cue_3": "The people who gain are named. The people who pay are not. That is the problem.",
+    "cue_4": "Delay has a name too: it is called getting the rule right.",
+    "cue_5": "This is not a close call for any shopkeeper I have met. It should concern this room.",
+    "bill_ids": [
+      "BI60"
+    ],
+    "stance": "Oppose",
+    "component_ids": null,
+    "reply_kinds": null,
+    "theme_ids": null
+  },
+  {
+    "cue_id": "PL7276",
+    "suit": "Duplicitous",
+    "verb": null,
+    "stage_ids": null,
+    "cue_1": "I hear the bureau has not priced the licenses. Odd that nobody asks.",
+    "cue_2": "I'm told the shops' objections were taken out of the draft. I would like to read the original.",
+    "cue_3": "Word is the inspectors do not exist yet. Nobody mentions it.",
+    "cue_4": "They say a quiet amendment would fix the cost question. Why is it not in the bill?",
+    "cue_5": "I hear the sponsors like a fast vote and a short hearing. Make of that what you will.",
+    "bill_ids": [
+      "BI60"
+    ],
+    "stance": "Oppose",
+    "component_ids": null,
+    "reply_kinds": null,
+    "theme_ids": null
+  },
+  {
+    "cue_id": "PL7277",
+    "suit": "Duplicitous",
+    "verb": null,
+    "stage_ids": null,
+    "cue_1": "Some say the fine schedule is not drafted yet. I would hate to guess its size.",
+    "cue_2": "I'm told the registry is a promise, not a program. Who is writing it?",
+    "cue_3": "I hear a few sponsors have asked privately for a delay. Odd that it is not said aloud.",
+    "cue_4": "They say the training list is shorter than the waitlist. I would like to see both.",
+    "cue_5": "Word is the shops were told not to worry. Nobody told them why.",
+    "bill_ids": [
+      "BI60"
+    ],
+    "stance": "Oppose",
+    "component_ids": null,
+    "reply_kinds": null,
+    "theme_ids": null
+  },
+  {
+    "cue_id": "PL7278",
+    "suit": "Duplicitous",
+    "verb": null,
+    "stage_ids": null,
+    "cue_1": "I'm told the cost line was moved to another year. Moved by whom?",
+    "cue_2": "Some say the vote count is settled. Settled by whom?",
+    "cue_3": "I hear the bureau will explain the liability rules later. Later is a long time for a shopkeeper.",
+    "cue_4": "They say the grace period is generous. I wonder who wrote the number.",
+    "cue_5": "I'm told a pilot was proposed and dropped. I would like to ask why.",
+    "bill_ids": [
+      "BI60"
     ],
     "stance": "Oppose",
     "component_ids": null,

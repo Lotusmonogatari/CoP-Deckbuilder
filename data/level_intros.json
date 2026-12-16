@@ -2338,5 +2338,20 @@
     "level_id": "LV131",
     "role": "District Representative",
     "cue_text": "Small towns want the big rigs gone, but the harbor city relies on them. Ask who suffers before you commit."
+  },
+  {
+    "level_id": "LV132",
+    "role": "Policy Research Assistant",
+    "cue_text": "Care workers, urban neighborhoods and veterans back the regulation. Small business and the Taxpayers' Alliance will push back on cost and fines."
+  },
+  {
+    "level_id": "LV132",
+    "role": "Media Spokesperson",
+    "cue_text": "Reporters will ask about fake vests and fines first. Families on the waitlist will be on the evening news too."
+  },
+  {
+    "level_id": "LV132",
+    "role": "District Representative",
+    "cue_text": "Shopkeepers worry about space and fines, and Dog Man speaks up for the families. Hear both before you commit."
   }
 ]

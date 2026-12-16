@@ -77,3 +77,23 @@ func test_winning_the_fight_wins_the_member_over_once() -> void:
 func test_no_named_member_means_no_visit() -> void:
 	DataDB.register_runtime_level({"level_id": LEVEL_ID, "stage_1": MpVisit.VISIT_STAGE})
 	assert_true(GameState.level_visit(LEVEL_ID, 1).is_empty())
+
+
+## BI60's level (2026-12-16) has a visit and a fight of its own, after the Policy Study Session and before the Floor Debate.
+func test_the_assistance_dogs_level_sends_its_own_member_after_the_study_session() -> void:
+	var level := DataDB.get_level("LV132")
+	assert_false(level.is_empty())
+	var expanded := BattleSetup.expand_level(level)
+	var ids: Array = []
+	for stage: Dictionary in expanded.get("stages", []):
+		ids.append(str(stage.get("stage_id", "")))
+	var at := ids.find("ST390")
+	assert_gt(at, -1)
+	assert_eq(ids.slice(at + 1, at + 4), ["ST392", "ST393", "ST391"])
+	var stages: Array = expanded.get("stages", [])
+	var visit: Dictionary = stages[at + 1].get("visit", {})
+	assert_eq(str(visit.get("opp_id", "")), str((level.get("visit_members", []) as Array)[0]))
+	assert_true(bool(stages[at + 2].get("member_fight", false)), "the room after the visit is the one-on-one fight")
+	assert_false(bool(stages[at + 3].get("member_fight", false)), "the Floor Debate is not")
+	assert_eq(str((stages[at + 2].get("opponents", [{}])[0] as Dictionary).get("opp_id", "")), str(visit.get("opp_id", "")))
+	assert_eq(LevelRunner.new(expanded).problems().size(), 0)

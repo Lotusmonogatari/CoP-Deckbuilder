@@ -593,5 +593,30 @@
     "transition_background_id": "TB120",
     "stage_id": "ST384",
     "background_id": "ST02"
+  },
+  {
+    "transition_background_id": "TB121",
+    "stage_id": "ST388",
+    "background_id": "ST06"
+  },
+  {
+    "transition_background_id": "TB122",
+    "stage_id": "ST389",
+    "background_id": "ST04"
+  },
+  {
+    "transition_background_id": "TB123",
+    "stage_id": "ST390",
+    "background_id": "ST21"
+  },
+  {
+    "transition_background_id": "TB124",
+    "stage_id": "ST391",
+    "background_id": "ST02"
+  },
+  {
+    "transition_background_id": "TB125",
+    "stage_id": "ST392",
+    "background_id": "ST07"
   }
 ]

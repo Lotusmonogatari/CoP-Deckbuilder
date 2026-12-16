@@ -2486,7 +2486,7 @@
     "unlock": "law",
     "unlock_value": "BI57 passed",
     "hint": "Opens once the act passes.",
-    "note": "Draft 2026-12-14 (law document; Japanese title left for Cameron).",
+    "note": null,
     "video": null
   },
   {
@@ -2501,7 +2501,7 @@
     "unlock": "law",
     "unlock_value": "BI58 passed",
     "hint": "Opens once the repeal passes.",
-    "note": "Draft 2026-12-15 (law document; Japanese title left for Cameron; links the CPTPP history documents LD28 and LD29 in the text).",
+    "note": null,
     "video": null
   },
   {
@@ -2516,7 +2516,22 @@
     "unlock": "law",
     "unlock_value": "BI59 passed",
     "hint": "Opens once the repeal passes.",
-    "note": "Draft 2026-12-15 (law document; Japanese title left for Cameron; history details come from your brief and are the part to check).",
+    "note": null,
+    "video": null
+  },
+  {
+    "doc_id": "LD169",
+    "category": "law",
+    "order": 60,
+    "title": "Approving a Regulation to Expand Eligibility for Assistance Dogs Licenses",
+    "title_jp": null,
+    "kicker": "LAW",
+    "body": "The regulation widens who may hold an assistance dog license in Yezo to most individuals with mobility and medical needs. The old license covered seniors with memory decline who get lost at least twice, seniors with impaired vision, and adults with spatial processing conditions. Every added license still needs a certified trainer to provide the assistance dogs and the Health Bureau keeps the records.\n\nThe Yezo Heritage Party sponsored it. The Butsutou supported it, and the Five Point Independents joined them. The Keizaijiyuutou and the Country Initiative mostly opposed it, and most of the Frontier Party abstained.\n\nCare workers, urban neighborhoods and veterans pressed for it. Small shops and the Taxpayers' Alliance warned about the cost of administration, the misuse of vests, and liability while shops learned the new rules.",
+    "party": null,
+    "unlock": "law",
+    "unlock_value": "BI60 passed",
+    "hint": "Opens once the regulation passes.",
+    "note": null,
     "video": null
   }
 ]

@@ -3870,5 +3870,75 @@
     "xp": null,
     "campaign_fund": null,
     "note": "Draft 2026-12-15: mirrors the passed row at about a third of the size (BO09 +3, BO27 +2). All draft numbers."
+  },
+  {
+    "law_id": "LW118",
+    "bill_id": "BI60",
+    "outcome": "Passed",
+    "timing": "Once",
+    "effects": [
+      {
+        "target": "BO21",
+        "delta": 3
+      },
+      {
+        "target": "BO27",
+        "delta": 3
+      },
+      {
+        "target": "BO22",
+        "delta": 3
+      },
+      {
+        "target": "BO25",
+        "delta": -3
+      },
+      {
+        "target": "BO23",
+        "delta": -3
+      }
+    ],
+    "constituency_support": null,
+    "reputation": null,
+    "funds": null,
+    "party_support": null,
+    "xp": 3.0,
+    "campaign_fund": null,
+    "note": "Draft 2026-12-15: Care and Welfare Council, Urban Neighborhood Alliance and Veterans' Association gain 3 each; Small Business Owners' Association and Taxpayers' Alliance lose 3 each, per your Tier 0 answer. No segment codes. XP 3 is my draft."
+  },
+  {
+    "law_id": "LW119",
+    "bill_id": "BI60",
+    "outcome": "Failed",
+    "timing": "Once",
+    "effects": [
+      {
+        "target": "BO21",
+        "delta": -1
+      },
+      {
+        "target": "BO27",
+        "delta": -1
+      },
+      {
+        "target": "BO22",
+        "delta": -1
+      },
+      {
+        "target": "BO25",
+        "delta": 1
+      },
+      {
+        "target": "BO23",
+        "delta": 1
+      }
+    ],
+    "constituency_support": null,
+    "reputation": null,
+    "funds": null,
+    "party_support": null,
+    "xp": null,
+    "campaign_fund": null,
+    "note": "Draft 2026-12-15: mirrors the passed row at about a third of the size. All draft numbers. The protest event (EV141) adds its own standing swings when the regulation fails."
   }
 ]

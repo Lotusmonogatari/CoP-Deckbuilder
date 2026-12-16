@@ -134,6 +134,9 @@ static func build_stage_for_slot(level_id: String, stage_id: String, slot: int) 
 		push_warning("BattleSetup: %s names stage '%s', which does not exist." % [level_id, stage_id])
 		return {}
 	stage = stage.duplicate(true)
+	# The one-on-one fight is whatever Combat stage follows a Member Visit stage, so a bill can have visit
+	# and fight stages of its own (BI60, 2026-12-16) as well as the shared ST260 and ST261.
+	stage["member_fight"] = str(stage.get("mode", "")) == "Combat" and _follows_visit(level_id, slot)
 
 	if str(stage.get("mode", "")) == "Vote":
 		# National Assembly Floor Voting (ST23): not a battle and not a
@@ -200,7 +203,7 @@ static func build_stage_for_slot(level_id: String, stage_id: String, slot: int) 
 			if not fighter.is_empty():
 				stage["opponents"] = [fighter]
 				stage["whip"] = whip
-		if stage_id == MpVisit.FIGHT_STAGE:
+		if bool(stage.get("member_fight", false)):
 			# The one-on-one fight is against the member who visited.
 			var visit_index := _visit_index(level_id, stage_id, slot)
 			stage["visit_index"] = visit_index
@@ -255,11 +258,22 @@ static func _visit_of(level_id: String, visit_index: int) -> Dictionary:
 
 static func _visit_index(level_id: String, stage_id: String, slot: int) -> int:
 	var level := DataDB.get_level(level_id)
+	# Count the visits before this one; a fight counts the visit it follows.
 	var earlier := 0
 	for number in range(1, slot):
-		if str(level.get("stage_%d" % number, "")) == stage_id:
+		if str(DataDB.get_stage(str(level.get("stage_%d" % number, ""))).get("mode", "")) == "Visit":
 			earlier += 1
+	if str(DataDB.get_stage(stage_id).get("mode", "")) != "Visit":
+		earlier -= 1   # the fight's own visit is one of those counted
 	return earlier + 1
+
+
+## Whether the stage in `slot` comes straight after a Member Visit stage of the same level.
+static func _follows_visit(level_id: String, slot: int) -> bool:
+	if slot < 2:
+		return false
+	var before: Variant = DataDB.get_level(level_id).get("stage_%d" % (slot - 1))
+	return before != null and str(DataDB.get_stage(str(before)).get("mode", "")) == "Visit"
 
 
 ## The questions written about a bill (Stage Questions rows with a Bill ID)
@@ -676,7 +690,7 @@ static func for_playtest_stage(stage: Dictionary, buffs: Dictionary = {},
 	var bonus := backing_bonus(stage)
 
 	var start_adjustment := int(buffs.get("support_bonus", 0)) + int(bonus.get("start_support", 0))
-	if stage_id == MpVisit.FIGHT_STAGE:
+	if bool(stage.get("member_fight", false)):
 		# Rapport built in the visit changes how the fight opens.
 		start_adjustment += PatronLevel.visit_start_bonus()
 	# Reputation opens a press stage for or against the player — the same

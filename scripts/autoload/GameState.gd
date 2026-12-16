@@ -6748,7 +6748,7 @@ func finish_stage(outcome: String, score: int = 0, boosters: Array = [],
 
 	# What the stage just played did to the player's standing, before the
 	# runner moves on and current_stage() becomes the next one.
-	if outcome == LevelRunner.WON and str(stage.get("stage_id", "")) == MpVisit.FIGHT_STAGE:
+	if outcome == LevelRunner.WON and bool(stage.get("member_fight", false)):
 		_won_over_member()
 	_apply_stage_rewards(stage, outcome, score)
 	last_whip_lock = _record_whip_result(level_runner.level, outcome, stage)
@@ -9228,10 +9228,10 @@ func _won_over_member() -> void:
 ## The player declined the visit: both of its stages pass with nothing earned
 ## (no rewards, no fight, no cost, no time).
 func skip_member_visit() -> void:
-	if level_runner == null or str(level_runner.current_stage().get("stage_id", "")) != MpVisit.VISIT_STAGE:
+	if level_runner == null or str(level_runner.current_stage().get("mode", "")) != "Visit":
 		return
 	level_runner.finish_stage(LevelRunner.WON)
-	if str(level_runner.current_stage().get("stage_id", "")) == MpVisit.FIGHT_STAGE:
+	if bool(level_runner.current_stage().get("member_fight", false)):
 		level_runner.finish_stage(LevelRunner.WON)
 	SaveManager.autosave(true)
 

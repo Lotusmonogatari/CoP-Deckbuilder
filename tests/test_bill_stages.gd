@@ -49,6 +49,9 @@ func test_every_combat_stage_in_a_bill_level_seats_people() -> void:
 			if stage_id.is_empty() or stage_id.begins_with("BI"):
 				continue
 			var stage := DataDB.get_stage(stage_id)
+			# A member fight (the Combat room straight after a Member Visit) is against the member the level names.
+			if BattleSetup._follows_visit(str(level.get("level_id", "")), slot + 1):
+				continue
 			if str(stage.get("mode", "")) == "Combat":
 				assert_gt(BattleSetup.eligible_opponents(stage_id).size(), 0, "%s seats nobody" % stage_id)
 
@@ -65,6 +68,9 @@ func test_a_bill_specific_copy_plays_like_its_family() -> void:
 		# The member visit's two stages borrow a family's picture but play
 		# differently on purpose (influence building step B).
 		if stage_id == MpVisit.VISIT_STAGE or stage_id == MpVisit.FIGHT_STAGE or stage_id == LobbyistTrade.TRADE_STAGE or stage_id == PatronVisit.STAGE:
+			continue
+		# A bill's own visit and fight rooms (a Visit-mode room and the Combat room right after it) play differently on purpose too.
+		if str(stage.get("mode", "")) == "Visit" or _member_fight_stages().has(stage_id):
 			continue
 		var generic := DataDB.get_stage(base)
 		assert_eq(stage["mode"], generic["mode"], stage_id)
@@ -123,3 +129,14 @@ func test_a_stage_copy_draws_from_its_families_question_pool() -> void:
 			continue
 		var actual := str(stage.get("question_pool", "")).to_lower() if stage.get("question_pool") != null else ""
 		assert_eq(actual, expected, "%s should draw from the %s pool" % [sid, expected])
+
+
+## Every room some level places straight after a Member Visit room: the one-on-one fights.
+func _member_fight_stages() -> Dictionary:
+	var found := {}
+	for level: Dictionary in DataDB.levels:
+		for slot in range(2, 11):
+			var stage_id := _slot(level, slot)
+			if not stage_id.is_empty() and BattleSetup._follows_visit(str(level.get("level_id", "")), slot):
+				found[stage_id] = true
+	return found
