@@ -53,7 +53,7 @@ corners of the art box).
 ```
 Flat vector icon: {SUBJECT}, standing for {MEANING}. Dominant colour {COLOUR}.
 ```
-For icons, use the full ready-made prompt `design/ICON_PROMPT.md` (palette, file checks, NOTES.txt); this slot block is what changes per icon.
+This slot block is what changes per icon; the icon palette and file checks are in the project art notes.
 
 ## 3. Return checklist (append to any prompt)
 

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Check and merge new organisation icons (design/ICON_GENERATION_BRIEF.md).
+"""Check and merge new organisation icons (the icon brief, removed 2026-12-16; see git history).
 
     python3 tools/merge_icons.py <folder>           check only
     python3 tools/merge_icons.py <folder> --apply   copy into assets/icons/
