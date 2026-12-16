@@ -500,3 +500,4 @@ The September and October 2026 work is summarized at the top of `design/CHANGELO
 - BI61 to BI68 imported: the protagonist flip set, LV133 to LV140, two visits each, four levels gated (2026-12-16, Cameron; branch `claude/clever-goodall-aagrc8`)
 - BI53 to BI68 voice audit, and BI61's fresh bill-wide lines with the air-link fix (2026-12-16, Cameron; branch `claude/clever-goodall-aagrc8`)
 - Content test runner, lore section 10 and a quiet risky test (2026-12-16, Cameron; branch `claude/clever-goodall-aagrc8`)
+- BI62 to BI68 fresh bill-wide lines: 1,260 lines from each bill's own facts (2026-12-16, Cameron; branch `claude/clever-goodall-aagrc8`)
