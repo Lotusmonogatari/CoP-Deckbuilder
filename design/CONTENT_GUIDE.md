@@ -568,3 +568,5 @@ Importer: `python3 tools/workbook/import_bill_package.py PACKAGE.xlsx [--drop-vi
 `tools/workbook/test_attach_tools.py` checks the rule on made-up rows.
 
 **Next free IDs (2026-12-14, after BI55; check the workbook first):** BI56, ST364, LV128, LW110, LD165, OC8719, PL6271, TD3854, TC520, TB104, VQ1289, S3001, EV137.
+
+**Protagonists as colleagues (2026-12-16).** The four playable characters (Kenshin Sako OP40, Haru Yashi OP22, Arata Ran OP06, Jyurou Nishihara OP35) also have Opponents rows. Name one in Visit Members, a room's cast or a room's cue rows only in a level whose Protagonist column is set and leaves that person out. The exporter refuses anything else.

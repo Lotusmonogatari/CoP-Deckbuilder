@@ -3630,3 +3630,14 @@ Cameron's new workbook (the LD168 note fix) was merged first. The BI60 package (
 | Visit content (drafts) | 9 Opponent Cue rows for OP12 in ST393 for BI60 (OC9593 to OC9601: Earnest, Emotional and Appeal, attack, gain and block), 7 transition lines for ST392 (TD3994 to TD4001: Zoku, two staff pairs) with cast TC565 and picture TB125, 36 bill-wide Player Cues (PL7243 to PL7278). |
 | Code | A Combat room that follows a Visit-mode room is its one-on-one fight (`stage["member_fight"]`, set in `BattleSetup`), instead of only ST261; skipping a visit, the rapport start bonus and the seat won follow that flag. The exporter counts Visit-mode rooms. `test_bill_stages` knows member fights. |
 | Tests | New `test_the_assistance_dogs_level_sends_its_own_member_after_the_study_session`; the bill, stage, cue, transition and visit tests pass. Tier: quick checks; the full gate was not run. |
+
+## Protagonists as colleagues (2026-12-16, Cameron; branch `claude/clever-goodall-aagrc8`)
+
+Cameron chose option B: a protagonist's Opponents row (OP40 Sako, OP22 Yashi, OP06 Ran, OP35 Nishihara) can be named in a level only when that level's Protagonist column is set and leaves them out, so a player never meets themselves.
+
+| Piece | What |
+|---|---|
+| Exporter | `check_protagonists_as_colleagues` refuses a protagonist named in Visit Members, in a room's cast (the Opponents Stage cell) or in a room's cue rows when the level is open to every protagonist or locked to that protagonist. Replaces the blunt "no protagonist as a visit member" guard. |
+| Play | A transition no longer seats the protagonist being played (`StageTransition.without_character`). This was a small existing gap: OP06 sits in the generic ST02 transition cast, so a player of Arata Ran could have seen themselves speak. Transition casts are therefore not checked by the exporter. |
+| Tests | Two new tests (the cast filter; no level names the protagonist who may play it). Quick checks only. |
+| Guide | Rule for content teams: name a protagonist as a colleague only in a protagonist-locked level that leaves them out. |

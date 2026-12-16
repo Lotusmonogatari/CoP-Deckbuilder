@@ -493,3 +493,5 @@ The September and October 2026 work is summarized at the top of `design/CHANGELO
 - BI59 Repeal the 1988 Vehicle Revised Safety Act imported (LV131, DS29 After Law, H08 accuser, renumbered IDs, 36 bill-wide cues) (2026-12-15, Cameron; branch `claude/clever-goodall-aagrc8`)
 - Member visits in workbook levels: Visit Members and Visit Topic columns (2026-12-15, Cameron; branch `claude/clever-goodall-aagrc8`)
 - BI60 Assistance Dogs Licenses imported with a member visit of its own: ST392 and ST393, member fights follow any Visit room (2026-12-16, Cameron; branch `claude/clever-goodall-aagrc8`)
+
+- Protagonists as colleagues: only in levels locked to other protagonists (2026-12-16, Cameron; branch `claude/clever-goodall-aagrc8`)
