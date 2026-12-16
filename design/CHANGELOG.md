@@ -3716,3 +3716,7 @@ Cameron answered the six knowledge questions for BI61 (places and routes, daily 
 ## BI62 to BI68 fresh bill-wide lines (2026-12-16, Cameron)
 
 Following the BI61 pilot, the 36 bill-wide Player Cue rows of each of BI62 to BI68 (180 lines per bill, 1,260 in all) were rewritten from each bill's own facts (places, firms, costs, voices) using the approved Canon Questions answers. Draft for Cameron. Room-line frames shared across bills (the "Word is ... could still be added" family) were left alone; five package lines with "today" or "someone" and four repeated lines were fixed. Checks (quick tier): export "No errors", `tools/content_tests.sh` 1,160 pass; not run: full gate, click tests.
+
+## Canon rulings from the BI01 to BI52 review (2026-12-16, Cameron)
+
+`design/CANON_RULINGS.md` now holds Cameron's new rulings (Ainu Community Council and Japan, the occupation-era budō and moral education bans, open items for BI51 and BI52 Law Effects and BI15's real university name). BI18's Five Point Independents is now Neutral (4-1-0 kept). Six "Tama Tsujikonou" cells in the Assets tab now read "Tama Tsujikono". Checks (quick tier): export "No errors"; `tools/content_tests.sh` 1,160 pass; full gate not run.

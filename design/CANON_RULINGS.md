@@ -19,8 +19,11 @@
 |---|---|
 | Status | An independent country. A lingering question remains of eventual reunification with Japan and how the two constitutions would merge; if Yezo were folded into Japan, the Ainu quota blocks and the rights tied to them would no longer exist. |
 | Reunification sides | Party Values, "Unification with Japan Desire" (value / salience): Country Initiative 21 / 42 (most for); Butsutou 11 / 22; Five Point Independents 5 / 5; Frontier Party −4 / −4; Keizaijiyuutou −12 / −36; Yezo Heritage Party −27 / −81 (most against). |
+| Ainu Community Council and Japan | The Council opposes greater cohesion with Japan (Cameron, 2026-12-16): closer ties could dilute the gains the Ainu made from a split Yezo, with its institutional protections and favored policies. This is the reason for its −2 on BI41 (Japan Customs and Border Cooperation Act). |
 | Head of state | The Emperor of Japan, as "symbol of the state" in the same way as in Japan. The Prime Minister is head of government. |
 | Era names | Shōwa to 1989-01-07; Heisei from 1989-01-08; Reiwa (令和) from 19.05.01. The 2019 abdication carries over. |
+| Budō in schools | Occupation forces banned mandated budō in schools (Cameron, 2026-12-16). When the ban ended is not ruled (section 8). |
+| Moral education in schools | Occupation forces also banned moral education in Yezo schools (Cameron, 2026-12-16, answering the BI29 question). When the ban ended is not ruled (section 8). |
 | Currency | Japanese yen, with active use of the US dollar. |
 | Languages | Japanese, English and Ainu are official; Chinese, Korean and Russian are recognized minority languages. Official does not mean required in every setting, so Ainu and, to a lesser degree, English can still need legislation to systematize their use. |
 
@@ -138,6 +141,10 @@ Cameron's answers to the per-organization questions. Officers and wants come fro
 | Kushiro food recall | Stays in the staff bio only, with no date and no tie to the Consumer Advocacy Network; confirm. |
 | Places category | Named in section 5 but not built; waits for the place documents. |
 | District documents | To be written and found through Capital Area lines. |
+| Budō ban | When the occupation-era ban on mandated budō in schools ended is not ruled; BI56 does not state a year. |
+| Moral education ban | When the occupation-era ban on moral education ended is not ruled; BI29 does not state a year. |
+| BI51 and BI52 Law Effects | Cameron wants rows for both treaty motions (2026-12-16). Which organizations move, and by how much, is not yet decided. |
+| BI15 real university name | Hokkaidō University appears in six BI15 cue cells (OC6399, OC6425, OC6426, OC6435, PL4795, PL4804); awaiting Cameron's choice to keep or swap for a fictional university. |
 
 ## 9. Log
 
@@ -149,6 +156,8 @@ Cameron's answers to the per-organization questions. Officers and wants come fro
 | 2026-12-14 | Ruling recorded from the BI54 package question: the Yezo Heritage Party (the governing party, led by the Prime Minister) can still vote against bills on the floor; BI54 has it opposed. |
 | 2026-12-14 | YHP written as Neutral on BI55 (Northern Hokkaido Joint Waste Service Act) is approved by Cameron. |
 | 2026-12-16 | Section 10 added: the Rishiri, Rebun and Wakkanai route facts, Samui Waves Transit G.K., the 1980 and 2006 ferry acts, the Chishima Islands Caucus and the Ōma spelling ruling, from Cameron's BI61 answers, plus the draft BI61 to BI68 bill table. |
+| 2026-12-16 | Ruling recorded: occupation forces banned mandated budō in schools (section 2), from the BI56 canon question. |
+| 2026-12-16 | From the BI01–BI52 review: the Ainu Community Council opposes greater cohesion with Japan (reason for BI41's −2); occupation forces also banned moral education in Yezo schools (BI29); BI18's Five Point Independents becomes Neutral with the 4-1-0 split kept; BI51 and BI52 get Law Effects rows (contents open). Placeholders and cost ranges approved as drafts, not canon. |
 
 ## 10. Bills, routes, companies and economy facts (added 2026-12-16)
 
