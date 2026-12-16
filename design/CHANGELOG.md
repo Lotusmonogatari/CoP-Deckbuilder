@@ -3658,13 +3658,13 @@ Cameron approved the candidate list from the vote-split review (priority 1 and 2
 
 | Group | Levels (member) |
 |---|---|
-| Priority 1, one seat or one whip decides | LV32 (OP94), LV38 (OP41), LV43 (OP65), LV44 (OP70), LV36, LV39, LV42, LV127 (OP38 each), LV131 (OP60) |
-| Priority 2, visit plus two or three whips | LV35 (OP20), LV40 (OP69), LV50 (OP94), LV52 (OP93), LV130 (OP70), LV128 (OP72), LV68 (OP41), LV47 (OP38), LV70 (OP60) |
+| Priority 1, one seat or one whip decides | LV32 (OP25), LV38 (OP41), LV43 (OP76), LV44 (OP13), LV36 (OP89), LV39 (OP26), LV42 (OP81), LV127 (OP71), LV131 (OP101) |
+| Priority 2, visit plus two or three whips | LV35 (OP54), LV40 (OP96), LV50 (OP55), LV52 (OP61), LV130 (OP16), LV128 (OP45), LV68 (OP53), LV47 (OP31), LV70 (OP17) |
 | Not done (no room for two more rooms) | LV125, LV48, LV33, LV45, LV55 (each would have to drop a room first) |
 
 | Rule | What it means for the member choice |
 |---|---|
 | A won-over seat comes from the member's party's larger bucket outside the player's pick (`FloorVoteEngine._apply_won_over`) | For a **Support** pick any member helps (a Nay or an abstainer becomes an Aye). For an **Oppose** pick the member's party needs more Ayes than abstainers, or the Aye count does not move; so the Oppose-side levels (LV131, LV130, LV128, LV68, LV47, LV70) name members of Frontier, Butsutou, Country Initiative or Keizaijiyuutou parties with a big Aye bloc. |
-| Only members with art were named | OP38 serves five levels, OP94 two, OP70 two, OP41 two, OP60 two. Cameron may want to vary these once more members are drawn. |
+| Eighteen different members (Cameron's note, same day, regardless of art) | Nobody repeats. Each is in the same party as before (so the seat rules hold) and, where possible, sits on the committee that fits the bill (for example OP41 on Finance for the consumption tax, OP25 on Agriculture for farm prices). Most have no picture yet, so the placeholder shows. |
 
 Also fixed: the BI60 import (2026-12-15) never got its **Question Themes** row, so its 12 bill questions (S3093 to S3104) named no organization to please and `test_questions` failed. The row is added (pleases BO21, BO27, BO22; annoys BO25, BO23, from the Passed law effects), a draft. Test added: `test_every_level_with_visit_members_builds_its_visit_and_fight`. Checked at the quick tier: export "No errors", `test_questions` and `test_workbook_visit` pass, and the wider bill, level, stage, cue, transition and opponent tests (1,090) passed except the question-theme failure now fixed. The full gate and click tests were not run, and no real run or screenshot of these visit screens was made.
