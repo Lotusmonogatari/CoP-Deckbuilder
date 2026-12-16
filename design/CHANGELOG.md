@@ -3651,3 +3651,20 @@ In a level whose Protagonist column locks it to a protagonist (today LV115 to LV
 | Code | `BattleSetup.eligible_opponents(stage_id, level_id)` takes the level; `rival_protagonists(level_id)` lists the others; the level-aware draw, pin check and single-opponent pick pass the level. Calls with no level behave as before. |
 | Tests | `tests/test_rival_protagonists.gd` (4 tests); the opponent-draw, seating, question-asker, real-battle and bill-stage tests still pass (78). Quick checks only. |
 | Open | A rival's lines come from the general pools by suit; nothing is written for protagonist-versus-protagonist yet. A room that is Own Party Only keeps only same-party rivals. |
+
+## Member visits added to 18 earlier bill levels (2026-12-16, Cameron; branch `claude/clever-goodall-aagrc8`)
+
+Cameron approved the candidate list from the vote-split review (priority 1 and 2). Each level now has the generic Member Visit and Convince Your Colleague pair (ST260 then ST261, one hour each) directly before its Floor Debate, with a named member and a Visit Topic in the Levels tab. Only the Levels tab changed (no new stages, cues or Text rows); the fight uses the shared one-on-one cues. All members, topics and the chosen lean are **drafts for Cameron**.
+
+| Group | Levels (member) |
+|---|---|
+| Priority 1, one seat or one whip decides | LV32 (OP94), LV38 (OP41), LV43 (OP65), LV44 (OP70), LV36, LV39, LV42, LV127 (OP38 each), LV131 (OP60) |
+| Priority 2, visit plus two or three whips | LV35 (OP20), LV40 (OP69), LV50 (OP94), LV52 (OP93), LV130 (OP70), LV128 (OP72), LV68 (OP41), LV47 (OP38), LV70 (OP60) |
+| Not done (no room for two more rooms) | LV125, LV48, LV33, LV45, LV55 (each would have to drop a room first) |
+
+| Rule | What it means for the member choice |
+|---|---|
+| A won-over seat comes from the member's party's larger bucket outside the player's pick (`FloorVoteEngine._apply_won_over`) | For a **Support** pick any member helps (a Nay or an abstainer becomes an Aye). For an **Oppose** pick the member's party needs more Ayes than abstainers, or the Aye count does not move; so the Oppose-side levels (LV131, LV130, LV128, LV68, LV47, LV70) name members of Frontier, Butsutou, Country Initiative or Keizaijiyuutou parties with a big Aye bloc. |
+| Only members with art were named | OP38 serves five levels, OP94 two, OP70 two, OP41 two, OP60 two. Cameron may want to vary these once more members are drawn. |
+
+Also fixed: the BI60 import (2026-12-15) never got its **Question Themes** row, so its 12 bill questions (S3093 to S3104) named no organization to please and `test_questions` failed. The row is added (pleases BO21, BO27, BO22; annoys BO25, BO23, from the Passed law effects), a draft. Test added: `test_every_level_with_visit_members_builds_its_visit_and_fight`. Checked at the quick tier: export "No errors", `test_questions` and `test_workbook_visit` pass, and the wider bill, level, stage, cue, transition and opponent tests (1,090) passed except the question-theme failure now fixed. The full gate and click tests were not run, and no real run or screenshot of these visit screens was made.

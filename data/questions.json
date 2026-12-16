@@ -88261,6 +88261,15 @@
         "Divisive": "W",
         "Duplicitous": "M"
       },
+      "pleases_boosters": [
+        "BO21",
+        "BO27",
+        "BO22"
+      ],
+      "displeases_boosters": [
+        "BO25",
+        "BO23"
+      ],
       "reply_kind": "Cost",
       "bill_ids": [
         "BI60"
@@ -88279,6 +88288,15 @@
         "Divisive": "S",
         "Duplicitous": "M"
       },
+      "pleases_boosters": [
+        "BO21",
+        "BO27",
+        "BO22"
+      ],
+      "displeases_boosters": [
+        "BO25",
+        "BO23"
+      ],
       "reply_kind": "Principle",
       "bill_ids": [
         "BI60"
@@ -88297,6 +88315,15 @@
         "Divisive": "M",
         "Duplicitous": "S"
       },
+      "pleases_boosters": [
+        "BO21",
+        "BO27",
+        "BO22"
+      ],
+      "displeases_boosters": [
+        "BO25",
+        "BO23"
+      ],
       "reply_kind": "Criticism",
       "bill_ids": [
         "BI60"
@@ -88315,6 +88342,15 @@
         "Divisive": "W",
         "Duplicitous": "S"
       },
+      "pleases_boosters": [
+        "BO21",
+        "BO27",
+        "BO22"
+      ],
+      "displeases_boosters": [
+        "BO25",
+        "BO23"
+      ],
       "reply_kind": "Alternative",
       "bill_ids": [
         "BI60"
@@ -88333,6 +88369,15 @@
         "Divisive": "S",
         "Duplicitous": "S"
       },
+      "pleases_boosters": [
+        "BO21",
+        "BO27",
+        "BO22"
+      ],
+      "displeases_boosters": [
+        "BO25",
+        "BO23"
+      ],
       "reply_kind": "Oversight",
       "bill_ids": [
         "BI60"
@@ -88351,6 +88396,15 @@
         "Divisive": "S",
         "Duplicitous": "W"
       },
+      "pleases_boosters": [
+        "BO21",
+        "BO27",
+        "BO22"
+      ],
+      "displeases_boosters": [
+        "BO25",
+        "BO23"
+      ],
       "reply_kind": "Impact",
       "bill_ids": [
         "BI60"
@@ -88369,6 +88423,15 @@
         "Divisive": "S",
         "Duplicitous": "W"
       },
+      "pleases_boosters": [
+        "BO21",
+        "BO27",
+        "BO22"
+      ],
+      "displeases_boosters": [
+        "BO25",
+        "BO23"
+      ],
       "reply_kind": "Cost",
       "bill_ids": [
         "BI60"
@@ -88387,6 +88450,15 @@
         "Divisive": "W",
         "Duplicitous": "M"
       },
+      "pleases_boosters": [
+        "BO21",
+        "BO27",
+        "BO22"
+      ],
+      "displeases_boosters": [
+        "BO25",
+        "BO23"
+      ],
       "reply_kind": "Principle",
       "stage_ids": [
         "ST388"
@@ -88405,6 +88477,15 @@
         "Divisive": "S",
         "Duplicitous": "S"
       },
+      "pleases_boosters": [
+        "BO21",
+        "BO27",
+        "BO22"
+      ],
+      "displeases_boosters": [
+        "BO25",
+        "BO23"
+      ],
       "reply_kind": "Impact",
       "stage_ids": [
         "ST388"
@@ -88423,6 +88504,15 @@
         "Divisive": "M",
         "Duplicitous": "M"
       },
+      "pleases_boosters": [
+        "BO21",
+        "BO27",
+        "BO22"
+      ],
+      "displeases_boosters": [
+        "BO25",
+        "BO23"
+      ],
       "reply_kind": "Cost",
       "stage_ids": [
         "ST388"
@@ -88441,6 +88531,15 @@
         "Divisive": "S",
         "Duplicitous": "W"
       },
+      "pleases_boosters": [
+        "BO21",
+        "BO27",
+        "BO22"
+      ],
+      "displeases_boosters": [
+        "BO25",
+        "BO23"
+      ],
       "reply_kind": "Impact",
       "stage_ids": [
         "ST389"
@@ -88459,6 +88558,15 @@
         "Divisive": "M",
         "Duplicitous": "M"
       },
+      "pleases_boosters": [
+        "BO21",
+        "BO27",
+        "BO22"
+      ],
+      "displeases_boosters": [
+        "BO25",
+        "BO23"
+      ],
       "reply_kind": "Oversight",
       "stage_ids": [
         "ST389"
@@ -88477,6 +88585,15 @@
         "Divisive": "S",
         "Duplicitous": "S"
       },
+      "pleases_boosters": [
+        "BO21",
+        "BO27",
+        "BO22"
+      ],
+      "displeases_boosters": [
+        "BO25",
+        "BO23"
+      ],
       "reply_kind": "Criticism",
       "stage_ids": [
         "ST389"
@@ -88495,6 +88612,15 @@
         "Divisive": "M",
         "Duplicitous": "M"
       },
+      "pleases_boosters": [
+        "BO21",
+        "BO27",
+        "BO22"
+      ],
+      "displeases_boosters": [
+        "BO25",
+        "BO23"
+      ],
       "reply_kind": "Oversight",
       "stage_ids": [
         "ST390"
@@ -88513,6 +88639,15 @@
         "Divisive": "M",
         "Duplicitous": "M"
       },
+      "pleases_boosters": [
+        "BO21",
+        "BO27",
+        "BO22"
+      ],
+      "displeases_boosters": [
+        "BO25",
+        "BO23"
+      ],
       "reply_kind": "Principle",
       "stage_ids": [
         "ST390"
@@ -88531,6 +88666,15 @@
         "Divisive": "S",
         "Duplicitous": "M"
       },
+      "pleases_boosters": [
+        "BO21",
+        "BO27",
+        "BO22"
+      ],
+      "displeases_boosters": [
+        "BO25",
+        "BO23"
+      ],
       "reply_kind": "Cost",
       "stage_ids": [
         "ST390"
@@ -88549,6 +88693,15 @@
         "Divisive": "M",
         "Duplicitous": "W"
       },
+      "pleases_boosters": [
+        "BO21",
+        "BO27",
+        "BO22"
+      ],
+      "displeases_boosters": [
+        "BO25",
+        "BO23"
+      ],
       "reply_kind": "Alternative",
       "stage_ids": [
         "ST390"
@@ -88567,6 +88720,15 @@
         "Divisive": "M",
         "Duplicitous": "M"
       },
+      "pleases_boosters": [
+        "BO21",
+        "BO27",
+        "BO22"
+      ],
+      "displeases_boosters": [
+        "BO25",
+        "BO23"
+      ],
       "reply_kind": "Oversight",
       "stage_ids": [
         "ST391"
@@ -88585,6 +88747,15 @@
         "Divisive": "S",
         "Duplicitous": "M"
       },
+      "pleases_boosters": [
+        "BO21",
+        "BO27",
+        "BO22"
+      ],
+      "displeases_boosters": [
+        "BO25",
+        "BO23"
+      ],
       "reply_kind": "Criticism",
       "stage_ids": [
         "ST391"
@@ -88603,6 +88774,15 @@
         "Divisive": "W",
         "Duplicitous": "S"
       },
+      "pleases_boosters": [
+        "BO21",
+        "BO27",
+        "BO22"
+      ],
+      "displeases_boosters": [
+        "BO25",
+        "BO23"
+      ],
       "reply_kind": "Principle",
       "stage_ids": [
         "ST391"

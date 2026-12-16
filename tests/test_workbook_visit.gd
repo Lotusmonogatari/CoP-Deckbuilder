@@ -111,3 +111,30 @@ func test_no_level_names_the_protagonist_who_plays_it() -> void:
 				if by_name.get(str(protagonist.get("name_en", ""))) == str(member):
 					assert_false(locked.is_empty() or locked.has(str(protagonist.get("player_id"))),
 						"%s names %s, who may play it" % [level.get("level_id"), member])
+
+
+## Every workbook level that names visit members builds a visit then a one-on-one
+## fight against that same person (2026-12-16: 18 older bill levels got the pair).
+func test_every_level_with_visit_members_builds_its_visit_and_fight() -> void:
+	var checked := 0
+	for level: Dictionary in DataDB.levels:
+		var members: Array = level.get("visit_members", []) if level.get("visit_members") != null else []
+		if members.is_empty():
+			continue
+		var built := BattleSetup.expand_level(level)
+		var index := 0
+		var stages: Array = built.get("stages", [])
+		for slot in stages.size():
+			var stage: Dictionary = stages[slot]
+			if not stage.has("visit"):
+				continue
+			var member_id := str(members[index])
+			assert_eq(str((stage.get("visit", {}) as Dictionary).get("opp_id")), member_id,
+				"%s visit %d is %s" % [level.get("level_id"), index + 1, member_id])
+			var fight: Dictionary = stages[slot + 1]
+			assert_true(bool(fight.get("member_fight", false)), "%s: the room after a visit is its fight" % level.get("level_id"))
+			assert_eq(str((fight.get("opponents", [{}])[0] as Dictionary).get("opp_id")), member_id)
+			index += 1
+		assert_eq(index, members.size(), "%s: one visit room per named member" % level.get("level_id"))
+		checked += 1
+	assert_gt(checked, 18, "the 18 added levels and LV132 are all checked")

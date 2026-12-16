@@ -496,3 +496,4 @@ The September and October 2026 work is summarized at the top of `design/CHANGELO
 
 - Protagonists as colleagues: only in levels locked to other protagonists (2026-12-16, Cameron; branch `claude/clever-goodall-aagrc8`)
 - The other protagonists join the pools of protagonist-locked levels (2026-12-16, Cameron; branch `claude/clever-goodall-aagrc8`)
+- Member visits added to 18 earlier bill levels, and the missed BI60 question-theme row (2026-12-16, Cameron; branch `claude/clever-goodall-aagrc8`)

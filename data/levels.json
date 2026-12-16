@@ -2982,10 +2982,10 @@
     "stage_2": "ST126",
     "stage_3": "ST127",
     "stage_4": "ST128",
-    "stage_5": "ST293",
-    "stage_6": "BI02",
-    "stage_7": null,
-    "stage_8": null,
+    "stage_5": "ST260",
+    "stage_6": "ST261",
+    "stage_7": "ST293",
+    "stage_8": "BI02",
     "stage_9": null,
     "stage_10": null,
     "bonus_win_range_jiban": null,
@@ -3038,8 +3038,10 @@
     "travel_trips": null,
     "protagonist": null,
     "after_law": null,
-    "visit_members": null,
-    "visit_topic": null
+    "visit_members": [
+      "OP94"
+    ],
+    "visit_topic": "stabilize the price farmers get for rice and dairy"
   },
   {
     "level_id": "LV33",
@@ -3197,10 +3199,10 @@
     "stage_1": "ST142",
     "stage_2": "ST143",
     "stage_3": "ST144",
-    "stage_4": "ST296",
-    "stage_5": "BI05",
-    "stage_6": null,
-    "stage_7": null,
+    "stage_4": "ST260",
+    "stage_5": "ST261",
+    "stage_6": "ST296",
+    "stage_7": "BI05",
     "stage_8": null,
     "stage_9": null,
     "stage_10": null,
@@ -3263,8 +3265,10 @@
     "travel_trips": null,
     "protagonist": null,
     "after_law": null,
-    "visit_members": null,
-    "visit_topic": null
+    "visit_members": [
+      "OP20"
+    ],
+    "visit_topic": "pay for new patrol vessels and radar in the Chishima islands"
   },
   {
     "level_id": "LV36",
@@ -3279,10 +3283,10 @@
     "stage_2": "ST146",
     "stage_3": "ST147",
     "stage_4": "ST148",
-    "stage_5": "ST297",
-    "stage_6": "BI06",
-    "stage_7": null,
-    "stage_8": null,
+    "stage_5": "ST260",
+    "stage_6": "ST261",
+    "stage_7": "ST297",
+    "stage_8": "BI06",
     "stage_9": null,
     "stage_10": null,
     "bonus_win_range_jiban": null,
@@ -3341,8 +3345,10 @@
     "travel_trips": null,
     "protagonist": null,
     "after_law": null,
-    "visit_members": null,
-    "visit_topic": null
+    "visit_members": [
+      "OP38"
+    ],
+    "visit_topic": "open five-year work visas to foreign workers"
   },
   {
     "level_id": "LV37",
@@ -3435,10 +3441,10 @@
     "stage_2": "ST154",
     "stage_3": "ST155",
     "stage_4": "ST156",
-    "stage_5": "ST299",
-    "stage_6": "BI08",
-    "stage_7": null,
-    "stage_8": null,
+    "stage_5": "ST260",
+    "stage_6": "ST261",
+    "stage_7": "ST299",
+    "stage_8": "BI08",
     "stage_9": null,
     "stage_10": null,
     "bonus_win_range_jiban": null,
@@ -3500,8 +3506,10 @@
     "travel_trips": null,
     "protagonist": null,
     "after_law": null,
-    "visit_members": null,
-    "visit_topic": null
+    "visit_members": [
+      "OP41"
+    ],
+    "visit_topic": "raise the consumption tax to pay for pensions and elder care"
   },
   {
     "level_id": "LV39",
@@ -3516,10 +3524,10 @@
     "stage_2": "ST158",
     "stage_3": "ST159",
     "stage_4": "ST160",
-    "stage_5": "ST300",
-    "stage_6": "BI09",
-    "stage_7": null,
-    "stage_8": null,
+    "stage_5": "ST260",
+    "stage_6": "ST261",
+    "stage_7": "ST300",
+    "stage_8": "BI09",
     "stage_9": null,
     "stage_10": null,
     "bonus_win_range_jiban": null,
@@ -3578,8 +3586,10 @@
     "travel_trips": null,
     "protagonist": null,
     "after_law": null,
-    "visit_members": null,
-    "visit_topic": null
+    "visit_members": [
+      "OP38"
+    ],
+    "visit_topic": "move budget authority to the prefectural assemblies"
   },
   {
     "level_id": "LV40",
@@ -3594,10 +3604,10 @@
     "stage_2": "ST162",
     "stage_3": "ST163",
     "stage_4": "ST164",
-    "stage_5": "ST301",
-    "stage_6": "BI10",
-    "stage_7": null,
-    "stage_8": null,
+    "stage_5": "ST260",
+    "stage_6": "ST261",
+    "stage_7": "ST301",
+    "stage_8": "BI10",
     "stage_9": null,
     "stage_10": null,
     "bonus_win_range_jiban": null,
@@ -3656,8 +3666,10 @@
     "travel_trips": null,
     "protagonist": null,
     "after_law": null,
-    "visit_members": null,
-    "visit_topic": null
+    "visit_members": [
+      "OP69"
+    ],
+    "visit_topic": "ask parties to field equal numbers of men and women"
   },
   {
     "level_id": "LV41",
@@ -3750,10 +3762,10 @@
     "stage_2": "ST171",
     "stage_3": "ST172",
     "stage_4": "ST173",
-    "stage_5": "ST303",
-    "stage_6": "BI12",
-    "stage_7": null,
-    "stage_8": null,
+    "stage_5": "ST260",
+    "stage_6": "ST261",
+    "stage_7": "ST303",
+    "stage_8": "BI12",
     "stage_9": null,
     "stage_10": null,
     "bonus_win_range_jiban": null,
@@ -3812,8 +3824,10 @@
     "travel_trips": null,
     "protagonist": null,
     "after_law": null,
-    "visit_members": null,
-    "visit_topic": null
+    "visit_members": [
+      "OP38"
+    ],
+    "visit_topic": "take Supreme Court nominations away from the Cabinet"
   },
   {
     "level_id": "LV43",
@@ -3830,10 +3844,10 @@
     "stage_4": "ST177",
     "stage_5": "ST178",
     "stage_6": "ST179",
-    "stage_7": "ST304",
-    "stage_8": "BI13",
-    "stage_9": null,
-    "stage_10": null,
+    "stage_7": "ST260",
+    "stage_8": "ST261",
+    "stage_9": "ST304",
+    "stage_10": "BI13",
     "bonus_win_range_jiban": null,
     "bonus_win_range_yen": {
       "min": 16000,
@@ -3896,8 +3910,10 @@
     "travel_trips": 2,
     "protagonist": null,
     "after_law": null,
-    "visit_members": null,
-    "visit_topic": null
+    "visit_members": [
+      "OP65"
+    ],
+    "visit_topic": "pay for restoring historic temples and shrines"
   },
   {
     "level_id": "LV44",
@@ -3914,10 +3930,10 @@
     "stage_4": "ST183",
     "stage_5": "ST184",
     "stage_6": "ST185",
-    "stage_7": "ST305",
-    "stage_8": "BI14",
-    "stage_9": null,
-    "stage_10": null,
+    "stage_7": "ST260",
+    "stage_8": "ST261",
+    "stage_9": "ST305",
+    "stage_10": "BI14",
     "bonus_win_range_jiban": null,
     "bonus_win_range_yen": {
       "min": 16000,
@@ -3980,8 +3996,10 @@
     "travel_trips": 2,
     "protagonist": null,
     "after_law": null,
-    "visit_members": null,
-    "visit_topic": null
+    "visit_members": [
+      "OP70"
+    ],
+    "visit_topic": "give each member a grant to spend in their own district"
   },
   {
     "level_id": "LV45",
@@ -4154,10 +4172,10 @@
     "stage_1": "ST198",
     "stage_2": "ST199",
     "stage_3": "ST200",
-    "stage_4": "ST308",
-    "stage_5": "BI17",
-    "stage_6": null,
-    "stage_7": null,
+    "stage_4": "ST260",
+    "stage_5": "ST261",
+    "stage_6": "ST308",
+    "stage_7": "BI17",
     "stage_8": null,
     "stage_9": null,
     "stage_10": null,
@@ -4217,8 +4235,10 @@
     "travel_trips": 2,
     "protagonist": null,
     "after_law": null,
-    "visit_members": null,
-    "visit_topic": null
+    "visit_members": [
+      "OP38"
+    ],
+    "visit_topic": "register same-sex partnerships nationwide"
   },
   {
     "level_id": "LV48",
@@ -4399,10 +4419,10 @@
     "stage_3": "ST215",
     "stage_4": "ST216",
     "stage_5": "ST217",
-    "stage_6": "ST311",
-    "stage_7": "BI20",
-    "stage_8": null,
-    "stage_9": null,
+    "stage_6": "ST260",
+    "stage_7": "ST261",
+    "stage_8": "ST311",
+    "stage_9": "BI20",
     "stage_10": null,
     "bonus_win_range_jiban": null,
     "bonus_win_range_yen": {
@@ -4460,8 +4480,10 @@
     "travel_trips": null,
     "protagonist": null,
     "after_law": null,
-    "visit_members": null,
-    "visit_topic": null
+    "visit_members": [
+      "OP94"
+    ],
+    "visit_topic": "cut tariffs on European dairy, wine and cars"
   },
   {
     "level_id": "LV51",
@@ -4557,10 +4579,10 @@
     "stage_2": "ST224",
     "stage_3": "ST225",
     "stage_4": "ST226",
-    "stage_5": "ST313",
-    "stage_6": "BI22",
-    "stage_7": null,
-    "stage_8": null,
+    "stage_5": "ST260",
+    "stage_6": "ST261",
+    "stage_7": "ST313",
+    "stage_8": "BI22",
     "stage_9": null,
     "stage_10": null,
     "bonus_win_range_jiban": null,
@@ -4622,8 +4644,10 @@
     "travel_trips": null,
     "protagonist": null,
     "after_law": null,
-    "visit_members": null,
-    "visit_topic": null
+    "visit_members": [
+      "OP93"
+    ],
+    "visit_topic": "let tourists in without visas"
   },
   {
     "level_id": "LV53",
@@ -5865,10 +5889,10 @@
     "stage_2": "ST50",
     "stage_3": "ST51",
     "stage_4": "ST52",
-    "stage_5": "ST327",
-    "stage_6": "BI36",
-    "stage_7": null,
-    "stage_8": null,
+    "stage_5": "ST260",
+    "stage_6": "ST261",
+    "stage_7": "ST327",
+    "stage_8": "BI36",
     "stage_9": null,
     "stage_10": null,
     "bonus_win_range_jiban": null,
@@ -5933,8 +5957,10 @@
     "travel_trips": null,
     "protagonist": null,
     "after_law": null,
-    "visit_members": null,
-    "visit_topic": null
+    "visit_members": [
+      "OP41"
+    ],
+    "visit_topic": "cut the corporate tax rate"
   },
   {
     "level_id": "LV69",
@@ -6027,10 +6053,10 @@
     "stage_2": "ST57",
     "stage_3": "ST58",
     "stage_4": "ST59",
-    "stage_5": "ST329",
-    "stage_6": "BI38",
-    "stage_7": null,
-    "stage_8": null,
+    "stage_5": "ST260",
+    "stage_6": "ST261",
+    "stage_7": "ST329",
+    "stage_8": "BI38",
     "stage_9": null,
     "stage_10": null,
     "bonus_win_range_jiban": null,
@@ -6089,8 +6115,10 @@
     "travel_trips": 2,
     "protagonist": null,
     "after_law": null,
-    "visit_members": null,
-    "visit_topic": null
+    "visit_members": [
+      "OP60"
+    ],
+    "visit_topic": "replace catch limits with tradeable fishing quotas"
   },
   {
     "level_id": "LV71",
@@ -10740,10 +10768,10 @@
     "stage_1": "ST360",
     "stage_2": "ST361",
     "stage_3": "ST362",
-    "stage_4": "ST363",
-    "stage_5": "BI55",
-    "stage_6": null,
-    "stage_7": null,
+    "stage_4": "ST260",
+    "stage_5": "ST261",
+    "stage_6": "ST363",
+    "stage_7": "BI55",
     "stage_8": null,
     "stage_9": null,
     "stage_10": null,
@@ -10803,8 +10831,10 @@
     "travel_trips": 1,
     "protagonist": null,
     "after_law": null,
-    "visit_members": null,
-    "visit_topic": null
+    "visit_members": [
+      "OP38"
+    ],
+    "visit_topic": "run waste collection as one joint service across the north"
   },
   {
     "level_id": "LV128",
@@ -10821,10 +10851,10 @@
     "stage_4": "ST367",
     "stage_5": "ST368",
     "stage_6": "ST369",
-    "stage_7": "ST370",
-    "stage_8": "BI56",
-    "stage_9": null,
-    "stage_10": null,
+    "stage_7": "ST260",
+    "stage_8": "ST261",
+    "stage_9": "ST370",
+    "stage_10": "BI56",
     "bonus_win_range_jiban": null,
     "bonus_win_range_yen": null,
     "bonus_win_range_reputation": null,
@@ -10893,8 +10923,10 @@
     "travel_trips": null,
     "protagonist": null,
     "after_law": null,
-    "visit_members": null,
-    "visit_topic": null
+    "visit_members": [
+      "OP72"
+    ],
+    "visit_topic": "make every school teach kendo and kyūdō"
   },
   {
     "level_id": "LV129",
@@ -11000,11 +11032,11 @@
     "unlock_cost_tier_2": 0,
     "stage_1": "ST378",
     "stage_2": "ST379",
-    "stage_3": "ST380",
-    "stage_4": "ST381",
-    "stage_5": "BI58",
-    "stage_6": null,
-    "stage_7": null,
+    "stage_3": "ST260",
+    "stage_4": "ST261",
+    "stage_5": "ST380",
+    "stage_6": "ST381",
+    "stage_7": "BI58",
     "stage_8": null,
     "stage_9": null,
     "stage_10": null,
@@ -11073,8 +11105,10 @@
     "travel_trips": null,
     "protagonist": null,
     "after_law": null,
-    "visit_members": null,
-    "visit_topic": null
+    "visit_members": [
+      "OP70"
+    ],
+    "visit_topic": "repeal the 2009 chopstick rules"
   },
   {
     "level_id": "LV131",
@@ -11087,11 +11121,11 @@
     "unlock_cost_tier_2": 0,
     "stage_1": "ST382",
     "stage_2": "ST383",
-    "stage_3": "ST384",
-    "stage_4": "ST385",
-    "stage_5": "BI59",
-    "stage_6": null,
-    "stage_7": null,
+    "stage_3": "ST260",
+    "stage_4": "ST261",
+    "stage_5": "ST384",
+    "stage_6": "ST385",
+    "stage_7": "BI59",
     "stage_8": null,
     "stage_9": null,
     "stage_10": null,
@@ -11163,8 +11197,10 @@
     "travel_trips": null,
     "protagonist": null,
     "after_law": null,
-    "visit_members": null,
-    "visit_topic": null
+    "visit_members": [
+      "OP60"
+    ],
+    "visit_topic": "repeal the 1988 vehicle safety standards"
   },
   {
     "level_id": "LV132",
