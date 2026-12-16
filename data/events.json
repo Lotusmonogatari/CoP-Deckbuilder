@@ -3195,5 +3195,188 @@
       "BO21"
     ],
     "after_law": null
+  },
+  {
+    "event_id": "EV142",
+    "title": "One Slot on the Slate",
+    "flavor": "The Candidate Selection Committee's chair has one slot left on the district slate and two names for it. One is the branch secretary, who has stuffed envelopes at every campaign anyone can remember. The other is a newcomer who arrived with forty volunteers and a thermos each.",
+    "trigger": "Random",
+    "available": "Both",
+    "hours": 1,
+    "cost_funds": null,
+    "cost_xp": null,
+    "weight": 5,
+    "cooldown_hours": null,
+    "min_district_awareness": null,
+    "min_national_awareness": null,
+    "image": null,
+    "needs_dues_owed": null,
+    "on_date": null,
+    "speaker_title": null,
+    "seasons": null,
+    "location": "District",
+    "needs_place": null,
+    "lead_organizations": [
+      "BO32"
+    ],
+    "after_law": null
+  },
+  {
+    "event_id": "EV143",
+    "title": "The Secretary Remembers",
+    "flavor": "The Candidate Selection Committee has slated the branch secretary. A pot of ishikari-nabe arrives at your office with a note taped to the lid: \"Return when empty.\" Word is that the Party Activists who backed the newcomer have folded their banners.",
+    "trigger": "Followup",
+    "available": "Both",
+    "hours": 1,
+    "cost_funds": null,
+    "cost_xp": null,
+    "weight": null,
+    "cooldown_hours": null,
+    "min_district_awareness": null,
+    "min_national_awareness": null,
+    "image": null,
+    "needs_dues_owed": null,
+    "on_date": null,
+    "speaker_title": null,
+    "seasons": null,
+    "location": "District",
+    "needs_place": null,
+    "lead_organizations": [
+      "BO32",
+      "BO31"
+    ],
+    "after_law": null
+  },
+  {
+    "event_id": "EV144",
+    "title": "Forty Volunteers, One Folding Table",
+    "flavor": "The Candidate Selection Committee has slated the newcomer. The Party Activists have taken over the break room, rearranged the folding table and brought labels for the labels. The branch secretary is looking at the labels.",
+    "trigger": "Followup",
+    "available": "Both",
+    "hours": 1,
+    "cost_funds": null,
+    "cost_xp": null,
+    "weight": null,
+    "cooldown_hours": null,
+    "min_district_awareness": null,
+    "min_national_awareness": null,
+    "image": null,
+    "needs_dues_owed": null,
+    "on_date": null,
+    "speaker_title": null,
+    "seasons": null,
+    "location": "District",
+    "needs_place": null,
+    "lead_organizations": [
+      "BO31",
+      "BO32"
+    ],
+    "after_law": null
+  },
+  {
+    "event_id": "EV145",
+    "title": "A Saturday for the Door-Knockers",
+    "flavor": "The Party Activists want a Saturday of door-knocking in the district and a name for the banner. They would like it to be yours. A volunteer unfolds a route map with three streets circled and a note in the margin: \"Dogs.\"",
+    "trigger": "Random",
+    "available": "Both",
+    "hours": 2,
+    "cost_funds": null,
+    "cost_xp": null,
+    "weight": 5,
+    "cooldown_hours": null,
+    "min_district_awareness": null,
+    "min_national_awareness": null,
+    "image": null,
+    "needs_dues_owed": null,
+    "on_date": null,
+    "speaker_title": null,
+    "seasons": [
+      "Autumn"
+    ],
+    "location": "District",
+    "needs_place": null,
+    "lead_organizations": [
+      "BO31"
+    ],
+    "after_law": null
+  },
+  {
+    "event_id": "EV146",
+    "title": "The Hiba Beams",
+    "flavor": "The heritage grants have reached {place:shrine_temple}. The Shrine Association has a carpenter, a budget and a problem: the old hall was built of hiba, the pale, sharp-smelling wood Aomori is known for, and the new beams must match. The head carpenter would like a legislator standing where the first beam goes up.",
+    "trigger": "Random",
+    "available": "Both",
+    "hours": 2,
+    "cost_funds": null,
+    "cost_xp": null,
+    "weight": 10,
+    "cooldown_hours": null,
+    "min_district_awareness": null,
+    "min_national_awareness": null,
+    "image": "OUT_SHRINE_1; OUT_SHRINE_2",
+    "needs_dues_owed": null,
+    "on_date": null,
+    "speaker_title": null,
+    "seasons": null,
+    "location": "District",
+    "needs_place": [
+      "shrine_temple"
+    ],
+    "lead_organizations": [
+      "BO20"
+    ],
+    "after_law": "BI13 passed"
+  },
+  {
+    "event_id": "EV147",
+    "title": "The Hall Smells of Hiba",
+    "flavor": "The shrine hall is finished. The new beams smell of hiba, and so do the old ones, now stacked in the yard. The Shrine Association asks what should become of them.",
+    "trigger": "Followup",
+    "available": "Both",
+    "hours": 1,
+    "cost_funds": null,
+    "cost_xp": null,
+    "weight": null,
+    "cooldown_hours": null,
+    "min_district_awareness": null,
+    "min_national_awareness": null,
+    "image": "OUT_SHRINE_1; OUT_SHRINE_2",
+    "needs_dues_owed": null,
+    "on_date": null,
+    "speaker_title": null,
+    "seasons": null,
+    "location": "District",
+    "needs_place": [
+      "shrine_temple"
+    ],
+    "lead_organizations": [
+      "BO20"
+    ],
+    "after_law": null
+  },
+  {
+    "event_id": "EV148",
+    "title": "The Route Sheet Comes Back",
+    "flavor": "The Party Activists return your route sheet with every street crossed off in a different pen. One entry reads \"Dogs, again.\" A volunteer asks whether you will come to the thank-you supper.",
+    "trigger": "Followup",
+    "available": "Both",
+    "hours": 1,
+    "cost_funds": null,
+    "cost_xp": null,
+    "weight": null,
+    "cooldown_hours": null,
+    "min_district_awareness": null,
+    "min_national_awareness": null,
+    "image": null,
+    "needs_dues_owed": null,
+    "on_date": null,
+    "speaker_title": null,
+    "seasons": null,
+    "location": "District",
+    "needs_place": null,
+    "lead_organizations": [
+      "BO31"
+    ],
+    "after_law": null
   }
 ]

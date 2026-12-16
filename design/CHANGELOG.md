@@ -3744,3 +3744,15 @@ Cameron asked for all guidance brought up to date and old documents deleted ("su
 ## Event chains guide: context, intent and questionnaire (2026-12-16, Cameron)
 
 Cameron asked for an assessment of an outside events review and a questionnaire for writing event chains. Added `design/EVENT_CHAINS_GUIDE.md`: the recounted baseline (133 events, 446 choices, 29 scenes; only 2 events schedule a follow-up from their own choices), the intent, the one-follow-up cap, and a copyable questionnaire. The review's own workbook was not available in this session, so its pilots (EV142 to EV145) and its 25 written ideas were **not** imported. Tier: no checks, docs only.
+
+## Three event chains imported: EV142 to EV148 (2026-12-16, Cameron)
+
+Cameron approved fixing and improving the Event Chains draft and merging it. All rows are Claude's drafts for Cameron to rewrite.
+
+| Chain | Rows | Mechanic |
+|---|---|---|
+| Slate (Candidate Selection Committee, Party Activists) | EV142 seed; EV143 and EV144 follow-ups after 72 hours, one per choice A or B | A follow-up scheduled by the choice; promises in the follow-ups |
+| Door-knockers (Party Activists, Autumn) | EV145 seed, new EV148 "The Route Sheet Comes Back" after 120 hours | Hours or item promise, plus a follow-up; the staffer choice now costs 15,000 Funds |
+| Hiba beams (Shrine Association) | EV146 (After Law `BI13 passed`, weight 10), EV147 follow-up after 96 hours | Law-gated seed, a promise to the Buddhist Temples Association |
+
+**Fixes to the draft:** the promise columns were one cell off (Promise Kept held the penalty), stray Delegate Role values cleared, real IDs assigned, lead organizations named in the flavor of EV143 and EV144, "grandmother" changed to "neighbor" (the genderless rule). **Improvements:** EV143 C now gives Party Activists +1, EV148 added, EV145 C dearer, EV146 weight raised. Open for Cameron: real-world details (ishikari-nabe, nishin-zuke, hiba, barley tea), the follow-up payoffs, and whether Candidate Selection Committee standing should touch the selection score. Next free: EV149. Tier: quick (`tools/content_tests.sh`, 1,160 passing); not run: click tests, full gate.

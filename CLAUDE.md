@@ -193,3 +193,4 @@ How the code is organised (autoloads, the rules-versus-screens split, the battle
 - BI62 to BI68 fresh bill-wide lines: 1,260 lines from each bill's own facts (2026-12-16, Cameron; branch `claude/clever-goodall-aagrc8`)
 - BI51/BI52 numbers approved; BI62 to BI68 room-line pass (2026-12-16, Cameron; branch `claude/clever-goodall-aagrc8`)
 - Guidance documents refreshed and superseded papers removed (2026-12-16, Cameron; branch `claude/clever-goodall-aagrc8`)
+- Three event chains imported: EV142 to EV148 (2026-12-16, Cameron; branch `claude/clever-goodall-aagrc8`)

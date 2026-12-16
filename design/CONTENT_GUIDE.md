@@ -246,7 +246,7 @@ A transition plays before a stage that is **not first in its level**, shows one 
 
 ### 9.1 Events (Events and Event Choices tabs)
 
-An event is a screen of flavor text with two to four fixed choices; each choice rolls its own ranges. Next free **EV142**; shop items: see `NEW_CHAT_STARTUP.md`. Writing a chain of events: `design/EVENT_CHAINS_GUIDE.md` (context, intent and a questionnaire).
+An event is a screen of flavor text with two to four fixed choices; each choice rolls its own ranges. Next free **EV149**; shop items: see `NEW_CHAT_STARTUP.md`. Writing a chain of events: `design/EVENT_CHAINS_GUIDE.md` (context, intent and a questionnaire).
 
 | Events column | Meaning |
 |---|---|

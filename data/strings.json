@@ -14012,5 +14012,54 @@
     "english": "Go in · up to 1 hour",
     "placeholders": null,
     "notes": "2026-12-15 Plays If whip stage (Claude's draft)"
+  },
+  {
+    "key": "event.decline.EV142",
+    "where": "Event Choices: the result of declining EV142",
+    "english": "You decline to weigh in. The chair says that is also an answer, and moves to the next item.",
+    "placeholders": null,
+    "notes": "2026-12-16 Decline result line, Claude's draft for Cameron to rewrite."
+  },
+  {
+    "key": "event.decline.EV143",
+    "where": "Event Choices: the result of declining EV143",
+    "english": "You leave the pot on the windowsill. It is still there the next time anyone asks.",
+    "placeholders": null,
+    "notes": "2026-12-16 Decline result line, Claude's draft for Cameron to rewrite."
+  },
+  {
+    "key": "event.decline.EV144",
+    "where": "Event Choices: the result of declining EV144",
+    "english": "You leave the break room to the volunteers. Nobody asks you for the key.",
+    "placeholders": null,
+    "notes": "2026-12-16 Decline result line, Claude's draft for Cameron to rewrite."
+  },
+  {
+    "key": "event.decline.EV145",
+    "where": "Event Choices: the result of declining EV145",
+    "english": "You decline to put your name on the banner. The Activists leave a blank stretch of cloth and say they will fill it in later.",
+    "placeholders": null,
+    "notes": "2026-12-16 Decline result line, Claude's draft for Cameron to rewrite."
+  },
+  {
+    "key": "event.decline.EV146",
+    "where": "Event Choices: the result of declining EV146",
+    "english": "You decline to stand at the first beam. The head carpenter hands the rope to the nearest apprentice, who looks pleased and slightly alarmed.",
+    "placeholders": null,
+    "notes": "2026-12-16 Decline result line, Claude's draft for Cameron to rewrite."
+  },
+  {
+    "key": "event.decline.EV147",
+    "where": "Event Choices: the result of declining EV147",
+    "english": "You decline to decide. The old beams lean against the shed, waiting like people at a bus stop.",
+    "placeholders": null,
+    "notes": "2026-12-16 Decline result line, Claude's draft for Cameron to rewrite."
+  },
+  {
+    "key": "event.decline.EV148",
+    "where": "Event Choices: the result of declining EV148",
+    "english": "You miss the supper. The Activists save you a seat and then a bowl, and the bowl is still warm when someone checks.",
+    "placeholders": null,
+    "notes": "2026-12-16 Decline result line, Claude's draft for Cameron to rewrite."
   }
 ]

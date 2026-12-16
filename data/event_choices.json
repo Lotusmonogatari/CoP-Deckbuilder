@@ -18056,5 +18056,1297 @@
     "lend_weeks": null,
     "favor_owed": null,
     "needs": null
+  },
+  {
+    "event_id": "EV142",
+    "choice": "A",
+    "choice_text": "Back the branch secretary",
+    "result_text": "You tell the chair the slot should go to the person who knows where every envelope is kept. The chair writes the name down. The newcomer's volunteers hear of it before the tea is cold.",
+    "funds_cost": null,
+    "funds_delta": null,
+    "xp_delta": null,
+    "constituency_delta": null,
+    "reputation_delta": null,
+    "party_support_delta": null,
+    "district_delta": null,
+    "national_delta": null,
+    "rewards": [
+      {
+        "target": "BO32",
+        "delta": 1
+      },
+      {
+        "target": "BO31",
+        "delta": -1
+      }
+    ],
+    "unlocks_level": null,
+    "dues_delta": null,
+    "starts_level": null,
+    "commitment": [
+      {
+        "kind": "followup",
+        "event_id": "EV143",
+        "after": 72
+      }
+    ],
+    "promise_kept": null,
+    "promise_broken": null,
+    "promise_kept_text": null,
+    "delegate_role": null,
+    "delegate_blocks": null,
+    "task_pool_family": null,
+    "task_pool_change": null,
+    "task_pool_days": null,
+    "location": null,
+    "campaign_fund_delta": null,
+    "donate_funds": null,
+    "lend_weeks": null,
+    "favor_owed": null,
+    "needs": null
+  },
+  {
+    "event_id": "EV142",
+    "choice": "B",
+    "choice_text": "Back the newcomer and the volunteers",
+    "result_text": "You tell the chair the slate could use forty people who show up. The chair nods slowly, the way one nods at a number. The branch secretary hears of it by evening.",
+    "funds_cost": null,
+    "funds_delta": null,
+    "xp_delta": null,
+    "constituency_delta": null,
+    "reputation_delta": null,
+    "party_support_delta": null,
+    "district_delta": null,
+    "national_delta": null,
+    "rewards": [
+      {
+        "target": "BO31",
+        "delta": 1
+      },
+      {
+        "target": "BO32",
+        "delta": -1
+      }
+    ],
+    "unlocks_level": null,
+    "dues_delta": null,
+    "starts_level": null,
+    "commitment": [
+      {
+        "kind": "followup",
+        "event_id": "EV144",
+        "after": 72
+      }
+    ],
+    "promise_kept": null,
+    "promise_broken": null,
+    "promise_kept_text": null,
+    "delegate_role": null,
+    "delegate_blocks": null,
+    "task_pool_family": null,
+    "task_pool_change": null,
+    "task_pool_days": null,
+    "location": null,
+    "campaign_fund_delta": null,
+    "donate_funds": null,
+    "lend_weeks": null,
+    "favor_owed": null,
+    "needs": null
+  },
+  {
+    "event_id": "EV142",
+    "choice": "C",
+    "choice_text": "Send a deputy to sit in on both interviews",
+    "result_text": "Your deputy sits through both interviews and takes notes on the answers, the chairs and the tea. The chair says the notes were more use than a recommendation.",
+    "funds_cost": null,
+    "funds_delta": null,
+    "xp_delta": null,
+    "constituency_delta": null,
+    "reputation_delta": null,
+    "party_support_delta": null,
+    "district_delta": null,
+    "national_delta": null,
+    "rewards": [
+      {
+        "target": "BO32",
+        "delta": 1
+      }
+    ],
+    "unlocks_level": null,
+    "dues_delta": null,
+    "starts_level": null,
+    "commitment": null,
+    "promise_kept": null,
+    "promise_broken": null,
+    "promise_kept_text": null,
+    "delegate_role": "District Representative",
+    "delegate_blocks": null,
+    "task_pool_family": null,
+    "task_pool_change": null,
+    "task_pool_days": null,
+    "location": null,
+    "campaign_fund_delta": null,
+    "donate_funds": null,
+    "lend_weeks": null,
+    "favor_owed": null,
+    "needs": null
+  },
+  {
+    "event_id": "EV142",
+    "choice": "D",
+    "choice_text": "Decline",
+    "result_text": "You decline to weigh in. The chair says that is also an answer, and moves to the next item.",
+    "funds_cost": null,
+    "funds_delta": null,
+    "xp_delta": null,
+    "constituency_delta": null,
+    "reputation_delta": null,
+    "party_support_delta": null,
+    "district_delta": null,
+    "national_delta": null,
+    "rewards": [
+      {
+        "target": "BO32",
+        "delta": -2
+      }
+    ],
+    "unlocks_level": null,
+    "dues_delta": null,
+    "starts_level": null,
+    "commitment": null,
+    "promise_kept": null,
+    "promise_broken": null,
+    "promise_kept_text": null,
+    "delegate_role": null,
+    "delegate_blocks": null,
+    "task_pool_family": null,
+    "task_pool_change": null,
+    "task_pool_days": null,
+    "location": null,
+    "campaign_fund_delta": null,
+    "donate_funds": null,
+    "lend_weeks": null,
+    "favor_owed": null,
+    "needs": null
+  },
+  {
+    "event_id": "EV143",
+    "choice": "A",
+    "choice_text": "Return the pot in person, scraped clean",
+    "result_text": "You return the pot yourself, scraped clean. The branch secretary says the next mailing will be stuffed by Friday, and means it.",
+    "funds_cost": null,
+    "funds_delta": null,
+    "xp_delta": null,
+    "constituency_delta": null,
+    "reputation_delta": null,
+    "party_support_delta": null,
+    "district_delta": null,
+    "national_delta": null,
+    "rewards": [
+      {
+        "target": "BO32",
+        "delta": 1
+      }
+    ],
+    "unlocks_level": null,
+    "dues_delta": null,
+    "starts_level": null,
+    "commitment": null,
+    "promise_kept": null,
+    "promise_broken": null,
+    "promise_kept_text": null,
+    "delegate_role": null,
+    "delegate_blocks": null,
+    "task_pool_family": null,
+    "task_pool_change": null,
+    "task_pool_days": null,
+    "location": null,
+    "campaign_fund_delta": null,
+    "donate_funds": null,
+    "lend_weeks": null,
+    "favor_owed": null,
+    "needs": null
+  },
+  {
+    "event_id": "EV143",
+    "choice": "B",
+    "choice_text": "Ask the secretary to find the volunteers a job",
+    "result_text": "The branch secretary agrees to give the newcomer's volunteers the Saturday route, folding tables included. Nobody is thrilled. Everybody is assigned.",
+    "funds_cost": null,
+    "funds_delta": null,
+    "xp_delta": null,
+    "constituency_delta": null,
+    "reputation_delta": null,
+    "party_support_delta": null,
+    "district_delta": null,
+    "national_delta": null,
+    "rewards": [
+      {
+        "target": "BO31",
+        "delta": 1
+      },
+      {
+        "target": "BO32",
+        "delta": 1
+      }
+    ],
+    "unlocks_level": null,
+    "dues_delta": null,
+    "starts_level": null,
+    "commitment": [
+      {
+        "kind": "promise_hours",
+        "amount": 1,
+        "within": 72,
+        "for": "BO31"
+      }
+    ],
+    "promise_kept": [
+      {
+        "target": "BO31",
+        "delta": 2
+      },
+      {
+        "target": "BO32",
+        "delta": 1
+      }
+    ],
+    "promise_broken": [
+      {
+        "target": "BO31",
+        "delta": -3
+      },
+      {
+        "target": "Reputation",
+        "delta": -1
+      }
+    ],
+    "promise_kept_text": "You introduce the volunteers to the branch secretary, who hands each of them a stack of envelopes. They take them.",
+    "delegate_role": null,
+    "delegate_blocks": null,
+    "task_pool_family": null,
+    "task_pool_change": null,
+    "task_pool_days": null,
+    "location": null,
+    "campaign_fund_delta": null,
+    "donate_funds": null,
+    "lend_weeks": null,
+    "favor_owed": null,
+    "needs": null
+  },
+  {
+    "event_id": "EV143",
+    "choice": "C",
+    "choice_text": "Send a note and keep the pot",
+    "result_text": "You send a note of thanks and keep the pot. The branch secretary mentions the pot at the next three meetings.",
+    "funds_cost": null,
+    "funds_delta": null,
+    "xp_delta": null,
+    "constituency_delta": null,
+    "reputation_delta": null,
+    "party_support_delta": null,
+    "district_delta": null,
+    "national_delta": null,
+    "rewards": [
+      {
+        "target": "BO32",
+        "delta": -1
+      },
+      {
+        "target": "BO31",
+        "delta": 1
+      }
+    ],
+    "unlocks_level": null,
+    "dues_delta": null,
+    "starts_level": null,
+    "commitment": null,
+    "promise_kept": null,
+    "promise_broken": null,
+    "promise_kept_text": null,
+    "delegate_role": null,
+    "delegate_blocks": null,
+    "task_pool_family": null,
+    "task_pool_change": null,
+    "task_pool_days": null,
+    "location": null,
+    "campaign_fund_delta": null,
+    "donate_funds": null,
+    "lend_weeks": null,
+    "favor_owed": null,
+    "needs": null
+  },
+  {
+    "event_id": "EV143",
+    "choice": "D",
+    "choice_text": "Decline",
+    "result_text": "You leave the pot on the windowsill. It is still there the next time anyone asks.",
+    "funds_cost": null,
+    "funds_delta": null,
+    "xp_delta": null,
+    "constituency_delta": {
+      "min": -2,
+      "max": -2
+    },
+    "reputation_delta": null,
+    "party_support_delta": null,
+    "district_delta": null,
+    "national_delta": null,
+    "rewards": [
+      {
+        "target": "BO32",
+        "delta": -3
+      }
+    ],
+    "unlocks_level": null,
+    "dues_delta": null,
+    "starts_level": null,
+    "commitment": null,
+    "promise_kept": null,
+    "promise_broken": null,
+    "promise_kept_text": null,
+    "delegate_role": null,
+    "delegate_blocks": null,
+    "task_pool_family": null,
+    "task_pool_change": null,
+    "task_pool_days": null,
+    "location": null,
+    "campaign_fund_delta": null,
+    "donate_funds": null,
+    "lend_weeks": null,
+    "favor_owed": null,
+    "needs": null
+  },
+  {
+    "event_id": "EV144",
+    "choice": "A",
+    "choice_text": "Ask the newcomer to learn the branch's old routes",
+    "result_text": "The newcomer spends an afternoon with the branch secretary's route maps. Both leave with a pencil behind the ear.",
+    "funds_cost": null,
+    "funds_delta": null,
+    "xp_delta": null,
+    "constituency_delta": null,
+    "reputation_delta": null,
+    "party_support_delta": null,
+    "district_delta": null,
+    "national_delta": null,
+    "rewards": [
+      {
+        "target": "BO32",
+        "delta": 1
+      }
+    ],
+    "unlocks_level": null,
+    "dues_delta": null,
+    "starts_level": null,
+    "commitment": [
+      {
+        "kind": "promise_hours",
+        "amount": 1,
+        "within": 72,
+        "for": "BO32"
+      }
+    ],
+    "promise_kept": [
+      {
+        "target": "BO32",
+        "delta": 2
+      },
+      {
+        "target": "BO31",
+        "delta": 1
+      }
+    ],
+    "promise_broken": [
+      {
+        "target": "BO32",
+        "delta": -3
+      },
+      {
+        "target": "Reputation",
+        "delta": -1
+      }
+    ],
+    "promise_kept_text": "You sit in while the branch secretary hands over the route maps. The newcomer asks four questions. All four are good.",
+    "delegate_role": null,
+    "delegate_blocks": null,
+    "task_pool_family": null,
+    "task_pool_change": null,
+    "task_pool_days": null,
+    "location": null,
+    "campaign_fund_delta": null,
+    "donate_funds": null,
+    "lend_weeks": null,
+    "favor_owed": null,
+    "needs": null
+  },
+  {
+    "event_id": "EV144",
+    "choice": "B",
+    "choice_text": "Offer the break room for the campaign",
+    "result_text": "You offer the break room and the folding table. By evening there are labels on the labels' labels.",
+    "funds_cost": null,
+    "funds_delta": null,
+    "xp_delta": null,
+    "constituency_delta": null,
+    "reputation_delta": null,
+    "party_support_delta": null,
+    "district_delta": null,
+    "national_delta": null,
+    "rewards": [
+      {
+        "target": "BO31",
+        "delta": 2
+      },
+      {
+        "target": "BO32",
+        "delta": -1
+      }
+    ],
+    "unlocks_level": null,
+    "dues_delta": null,
+    "starts_level": null,
+    "commitment": null,
+    "promise_kept": null,
+    "promise_broken": null,
+    "promise_kept_text": null,
+    "delegate_role": null,
+    "delegate_blocks": null,
+    "task_pool_family": null,
+    "task_pool_change": null,
+    "task_pool_days": null,
+    "location": null,
+    "campaign_fund_delta": null,
+    "donate_funds": null,
+    "lend_weeks": null,
+    "favor_owed": null,
+    "needs": null
+  },
+  {
+    "event_id": "EV144",
+    "choice": "C",
+    "choice_text": "Let them sort it out at the table",
+    "result_text": "The volunteers and the branch secretary sort it out at the folding table. The table is no longer folding.",
+    "funds_cost": null,
+    "funds_delta": null,
+    "xp_delta": null,
+    "constituency_delta": null,
+    "reputation_delta": null,
+    "party_support_delta": null,
+    "district_delta": null,
+    "national_delta": null,
+    "rewards": [
+      {
+        "target": "BO31",
+        "delta": 1
+      }
+    ],
+    "unlocks_level": null,
+    "dues_delta": null,
+    "starts_level": null,
+    "commitment": null,
+    "promise_kept": null,
+    "promise_broken": null,
+    "promise_kept_text": null,
+    "delegate_role": null,
+    "delegate_blocks": null,
+    "task_pool_family": null,
+    "task_pool_change": null,
+    "task_pool_days": null,
+    "location": null,
+    "campaign_fund_delta": null,
+    "donate_funds": null,
+    "lend_weeks": null,
+    "favor_owed": null,
+    "needs": null
+  },
+  {
+    "event_id": "EV144",
+    "choice": "D",
+    "choice_text": "Decline",
+    "result_text": "You leave the break room to the volunteers. Nobody asks you for the key.",
+    "funds_cost": null,
+    "funds_delta": null,
+    "xp_delta": null,
+    "constituency_delta": {
+      "min": -2,
+      "max": -2
+    },
+    "reputation_delta": null,
+    "party_support_delta": null,
+    "district_delta": null,
+    "national_delta": null,
+    "rewards": [
+      {
+        "target": "BO31",
+        "delta": -3
+      }
+    ],
+    "unlocks_level": null,
+    "dues_delta": null,
+    "starts_level": null,
+    "commitment": null,
+    "promise_kept": null,
+    "promise_broken": null,
+    "promise_kept_text": null,
+    "delegate_role": null,
+    "delegate_blocks": null,
+    "task_pool_family": null,
+    "task_pool_change": null,
+    "task_pool_days": null,
+    "location": null,
+    "campaign_fund_delta": null,
+    "donate_funds": null,
+    "lend_weeks": null,
+    "favor_owed": null,
+    "needs": null
+  },
+  {
+    "event_id": "EV145",
+    "choice": "A",
+    "choice_text": "Lend your name and knock on doors yourself",
+    "result_text": "You write your name on the banner in a marker that is not quite dry. A volunteer hands you a route sheet and a pair of gloves.",
+    "funds_cost": null,
+    "funds_delta": null,
+    "xp_delta": null,
+    "constituency_delta": null,
+    "reputation_delta": null,
+    "party_support_delta": null,
+    "district_delta": null,
+    "national_delta": null,
+    "rewards": [
+      {
+        "target": "BO31",
+        "delta": 1
+      }
+    ],
+    "unlocks_level": null,
+    "dues_delta": null,
+    "starts_level": null,
+    "commitment": [
+      {
+        "kind": "promise_hours",
+        "amount": 2,
+        "within": 96,
+        "for": "BO31"
+      },
+      {
+        "kind": "followup",
+        "event_id": "EV148",
+        "after": 120
+      }
+    ],
+    "promise_kept": [
+      {
+        "target": "BO31",
+        "delta": 2
+      },
+      {
+        "target": "BO18",
+        "delta": 1
+      }
+    ],
+    "promise_broken": [
+      {
+        "target": "BO31",
+        "delta": -3
+      },
+      {
+        "target": "BO18",
+        "delta": -1
+      },
+      {
+        "target": "Reputation",
+        "delta": -2
+      }
+    ],
+    "promise_kept_text": "You knock until the light fades. A neighbor on the last street hands you a jar of nishin-zuke for the walk back, and the volunteers write your name at the top of the route sheet.",
+    "delegate_role": null,
+    "delegate_blocks": null,
+    "task_pool_family": null,
+    "task_pool_change": null,
+    "task_pool_days": null,
+    "location": null,
+    "campaign_fund_delta": null,
+    "donate_funds": null,
+    "lend_weeks": null,
+    "favor_owed": null,
+    "needs": null
+  },
+  {
+    "event_id": "EV145",
+    "choice": "B",
+    "choice_text": "Send a box of Aomori apples for the volunteers' table",
+    "result_text": "You promise a box of Aomori apples for the volunteers' table. The Activists write \"apples\" on the route map in the same pen as \"dogs.\"",
+    "funds_cost": null,
+    "funds_delta": null,
+    "xp_delta": null,
+    "constituency_delta": null,
+    "reputation_delta": null,
+    "party_support_delta": null,
+    "district_delta": null,
+    "national_delta": null,
+    "rewards": [
+      {
+        "target": "BO31",
+        "delta": 1
+      }
+    ],
+    "unlocks_level": null,
+    "dues_delta": null,
+    "starts_level": null,
+    "commitment": [
+      {
+        "kind": "promise_item",
+        "item_id": "SH25",
+        "within": 72,
+        "for": "BO31"
+      },
+      {
+        "kind": "followup",
+        "event_id": "EV148",
+        "after": 120
+      }
+    ],
+    "promise_kept": [
+      {
+        "target": "BO31",
+        "delta": 2
+      },
+      {
+        "target": "BO18",
+        "delta": 1
+      }
+    ],
+    "promise_broken": [
+      {
+        "target": "BO31",
+        "delta": -3
+      },
+      {
+        "target": "Reputation",
+        "delta": -1
+      }
+    ],
+    "promise_kept_text": "The apples arrive before the first door is knocked. By noon the box is a pile of cores, and the Activists mention you at every house, relevant or not.",
+    "delegate_role": null,
+    "delegate_blocks": null,
+    "task_pool_family": null,
+    "task_pool_change": null,
+    "task_pool_days": null,
+    "location": null,
+    "campaign_fund_delta": null,
+    "donate_funds": null,
+    "lend_weeks": null,
+    "favor_owed": null,
+    "needs": null
+  },
+  {
+    "event_id": "EV145",
+    "choice": "C",
+    "choice_text": "Send a staffer to carry the banner",
+    "result_text": "A staffer carries the banner along the whole route and comes back with a thermos of barley tea nobody remembers filling.",
+    "funds_cost": null,
+    "funds_delta": null,
+    "xp_delta": null,
+    "constituency_delta": null,
+    "reputation_delta": null,
+    "party_support_delta": null,
+    "district_delta": null,
+    "national_delta": null,
+    "rewards": [
+      {
+        "target": "BO31",
+        "delta": 1
+      }
+    ],
+    "unlocks_level": null,
+    "dues_delta": null,
+    "starts_level": null,
+    "commitment": [
+      {
+        "kind": "funds",
+        "amount": 15000
+      }
+    ],
+    "promise_kept": null,
+    "promise_broken": null,
+    "promise_kept_text": null,
+    "delegate_role": "District Representative",
+    "delegate_blocks": null,
+    "task_pool_family": null,
+    "task_pool_change": null,
+    "task_pool_days": null,
+    "location": null,
+    "campaign_fund_delta": null,
+    "donate_funds": null,
+    "lend_weeks": null,
+    "favor_owed": null,
+    "needs": null
+  },
+  {
+    "event_id": "EV145",
+    "choice": "D",
+    "choice_text": "Decline",
+    "result_text": "You decline to put your name on the banner. The Activists leave a blank stretch of cloth and say they will fill it in later.",
+    "funds_cost": null,
+    "funds_delta": null,
+    "xp_delta": null,
+    "constituency_delta": null,
+    "reputation_delta": null,
+    "party_support_delta": null,
+    "district_delta": null,
+    "national_delta": null,
+    "rewards": [
+      {
+        "target": "BO31",
+        "delta": -2
+      }
+    ],
+    "unlocks_level": null,
+    "dues_delta": null,
+    "starts_level": null,
+    "commitment": null,
+    "promise_kept": null,
+    "promise_broken": null,
+    "promise_kept_text": null,
+    "delegate_role": null,
+    "delegate_blocks": null,
+    "task_pool_family": null,
+    "task_pool_change": null,
+    "task_pool_days": null,
+    "location": null,
+    "campaign_fund_delta": null,
+    "donate_funds": null,
+    "lend_weeks": null,
+    "favor_owed": null,
+    "needs": null
+  },
+  {
+    "event_id": "EV146",
+    "choice": "A",
+    "choice_text": "Stand at the raising of the first beam",
+    "result_text": "You stand where the carpenter points and hold a rope you were not told was optional. The beam goes up on the second try. The carpenter says the second try is the one that counts.",
+    "funds_cost": null,
+    "funds_delta": null,
+    "xp_delta": null,
+    "constituency_delta": null,
+    "reputation_delta": null,
+    "party_support_delta": null,
+    "district_delta": null,
+    "national_delta": null,
+    "rewards": [
+      {
+        "target": "BO20",
+        "delta": 1
+      }
+    ],
+    "unlocks_level": null,
+    "dues_delta": null,
+    "starts_level": null,
+    "commitment": [
+      {
+        "kind": "followup",
+        "event_id": "EV147",
+        "after": 96
+      }
+    ],
+    "promise_kept": null,
+    "promise_broken": null,
+    "promise_kept_text": null,
+    "delegate_role": null,
+    "delegate_blocks": null,
+    "task_pool_family": null,
+    "task_pool_change": null,
+    "task_pool_days": null,
+    "location": null,
+    "campaign_fund_delta": null,
+    "donate_funds": null,
+    "lend_weeks": null,
+    "favor_owed": null,
+    "needs": null
+  },
+  {
+    "event_id": "EV146",
+    "choice": "B",
+    "choice_text": "Send a deputy with a letter of thanks",
+    "result_text": "Your deputy reads the letter at the site and stays to watch the beam go up. The Shrine Association pins the letter inside the tool shed.",
+    "funds_cost": null,
+    "funds_delta": null,
+    "xp_delta": null,
+    "constituency_delta": null,
+    "reputation_delta": null,
+    "party_support_delta": null,
+    "district_delta": null,
+    "national_delta": null,
+    "rewards": [
+      {
+        "target": "BO20",
+        "delta": 1
+      }
+    ],
+    "unlocks_level": null,
+    "dues_delta": null,
+    "starts_level": null,
+    "commitment": null,
+    "promise_kept": null,
+    "promise_broken": null,
+    "promise_kept_text": null,
+    "delegate_role": "District Representative",
+    "delegate_blocks": null,
+    "task_pool_family": null,
+    "task_pool_change": null,
+    "task_pool_days": null,
+    "location": null,
+    "campaign_fund_delta": null,
+    "donate_funds": null,
+    "lend_weeks": null,
+    "favor_owed": null,
+    "needs": null
+  },
+  {
+    "event_id": "EV146",
+    "choice": "C",
+    "choice_text": "Ask the Historic Buildings Office to inspect the work first",
+    "result_text": "The Historic Buildings Office sends an inspector who taps three beams and writes four pages. The head carpenter says taps are free and pages are not.",
+    "funds_cost": null,
+    "funds_delta": null,
+    "xp_delta": null,
+    "constituency_delta": null,
+    "reputation_delta": null,
+    "party_support_delta": null,
+    "district_delta": null,
+    "national_delta": null,
+    "rewards": [
+      {
+        "target": "BO20",
+        "delta": -1
+      },
+      {
+        "target": "BO23",
+        "delta": 1
+      }
+    ],
+    "unlocks_level": null,
+    "dues_delta": null,
+    "starts_level": null,
+    "commitment": null,
+    "promise_kept": null,
+    "promise_broken": null,
+    "promise_kept_text": null,
+    "delegate_role": null,
+    "delegate_blocks": null,
+    "task_pool_family": null,
+    "task_pool_change": null,
+    "task_pool_days": null,
+    "location": null,
+    "campaign_fund_delta": null,
+    "donate_funds": null,
+    "lend_weeks": null,
+    "favor_owed": null,
+    "needs": null
+  },
+  {
+    "event_id": "EV146",
+    "choice": "D",
+    "choice_text": "Decline",
+    "result_text": "You decline to stand at the first beam. The head carpenter hands the rope to the nearest apprentice, who looks pleased and slightly alarmed.",
+    "funds_cost": null,
+    "funds_delta": null,
+    "xp_delta": null,
+    "constituency_delta": null,
+    "reputation_delta": null,
+    "party_support_delta": null,
+    "district_delta": null,
+    "national_delta": null,
+    "rewards": [
+      {
+        "target": "BO20",
+        "delta": -2
+      }
+    ],
+    "unlocks_level": null,
+    "dues_delta": null,
+    "starts_level": null,
+    "commitment": null,
+    "promise_kept": null,
+    "promise_broken": null,
+    "promise_kept_text": null,
+    "delegate_role": null,
+    "delegate_blocks": null,
+    "task_pool_family": null,
+    "task_pool_change": null,
+    "task_pool_days": null,
+    "location": null,
+    "campaign_fund_delta": null,
+    "donate_funds": null,
+    "lend_weeks": null,
+    "favor_owed": null,
+    "needs": null
+  },
+  {
+    "event_id": "EV147",
+    "choice": "A",
+    "choice_text": "Carve the old beams into charms for the festival",
+    "result_text": "The old beams become small wooden charms, each stamped by the head carpenter. They sell out before the festival's second night.",
+    "funds_cost": null,
+    "funds_delta": null,
+    "xp_delta": null,
+    "constituency_delta": null,
+    "reputation_delta": null,
+    "party_support_delta": null,
+    "district_delta": null,
+    "national_delta": null,
+    "rewards": [
+      {
+        "target": "BO20",
+        "delta": 2
+      },
+      {
+        "target": "BO23",
+        "delta": -1
+      }
+    ],
+    "unlocks_level": null,
+    "dues_delta": null,
+    "starts_level": null,
+    "commitment": [
+      {
+        "kind": "funds",
+        "amount": 15000
+      }
+    ],
+    "promise_kept": null,
+    "promise_broken": null,
+    "promise_kept_text": null,
+    "delegate_role": null,
+    "delegate_blocks": null,
+    "task_pool_family": null,
+    "task_pool_change": null,
+    "task_pool_days": null,
+    "location": null,
+    "campaign_fund_delta": null,
+    "donate_funds": null,
+    "lend_weeks": null,
+    "favor_owed": null,
+    "needs": null
+  },
+  {
+    "event_id": "EV147",
+    "choice": "B",
+    "choice_text": "Keep the old beams for the next repair",
+    "result_text": "The old beams go under a tarp, labeled in the carpenter's hand. They will be needed, the carpenter says, though not in this lifetime.",
+    "funds_cost": null,
+    "funds_delta": null,
+    "xp_delta": null,
+    "constituency_delta": null,
+    "reputation_delta": null,
+    "party_support_delta": null,
+    "district_delta": null,
+    "national_delta": null,
+    "rewards": [
+      {
+        "target": "BO20",
+        "delta": 1
+      }
+    ],
+    "unlocks_level": null,
+    "dues_delta": null,
+    "starts_level": null,
+    "commitment": null,
+    "promise_kept": null,
+    "promise_broken": null,
+    "promise_kept_text": null,
+    "delegate_role": null,
+    "delegate_blocks": null,
+    "task_pool_family": null,
+    "task_pool_change": null,
+    "task_pool_days": null,
+    "location": null,
+    "campaign_fund_delta": null,
+    "donate_funds": null,
+    "lend_weeks": null,
+    "favor_owed": null,
+    "needs": null
+  },
+  {
+    "event_id": "EV147",
+    "choice": "C",
+    "choice_text": "Offer the beams to the Buddhist Temples Association",
+    "result_text": "The beams go to a bell tower roof across the valley. Both associations send notes. The notes arrive in the same mail and do not mention each other.",
+    "funds_cost": null,
+    "funds_delta": null,
+    "xp_delta": null,
+    "constituency_delta": null,
+    "reputation_delta": null,
+    "party_support_delta": null,
+    "district_delta": null,
+    "national_delta": null,
+    "rewards": [
+      {
+        "target": "BO20",
+        "delta": 1
+      },
+      {
+        "target": "BO19",
+        "delta": 1
+      }
+    ],
+    "unlocks_level": null,
+    "dues_delta": null,
+    "starts_level": null,
+    "commitment": [
+      {
+        "kind": "promise_hours",
+        "amount": 1,
+        "within": 72,
+        "for": "BO19"
+      }
+    ],
+    "promise_kept": [
+      {
+        "target": "BO19",
+        "delta": 2
+      },
+      {
+        "target": "BO20",
+        "delta": 1
+      }
+    ],
+    "promise_broken": [
+      {
+        "target": "BO19",
+        "delta": -3
+      },
+      {
+        "target": "BO20",
+        "delta": -1
+      },
+      {
+        "target": "Reputation",
+        "delta": -1
+      }
+    ],
+    "promise_kept_text": "You see the beams onto the cart. The abbot and the head carpenter shake hands over them and discuss, politely, whose wood it really is.",
+    "delegate_role": null,
+    "delegate_blocks": null,
+    "task_pool_family": null,
+    "task_pool_change": null,
+    "task_pool_days": null,
+    "location": null,
+    "campaign_fund_delta": null,
+    "donate_funds": null,
+    "lend_weeks": null,
+    "favor_owed": null,
+    "needs": null
+  },
+  {
+    "event_id": "EV147",
+    "choice": "D",
+    "choice_text": "Decline",
+    "result_text": "You decline to decide. The old beams lean against the shed, waiting like people at a bus stop.",
+    "funds_cost": null,
+    "funds_delta": null,
+    "xp_delta": null,
+    "constituency_delta": {
+      "min": -2,
+      "max": -2
+    },
+    "reputation_delta": null,
+    "party_support_delta": null,
+    "district_delta": null,
+    "national_delta": null,
+    "rewards": [
+      {
+        "target": "BO20",
+        "delta": -3
+      }
+    ],
+    "unlocks_level": null,
+    "dues_delta": null,
+    "starts_level": null,
+    "commitment": null,
+    "promise_kept": null,
+    "promise_broken": null,
+    "promise_kept_text": null,
+    "delegate_role": null,
+    "delegate_blocks": null,
+    "task_pool_family": null,
+    "task_pool_change": null,
+    "task_pool_days": null,
+    "location": null,
+    "campaign_fund_delta": null,
+    "donate_funds": null,
+    "lend_weeks": null,
+    "favor_owed": null,
+    "needs": null
+  },
+  {
+    "event_id": "EV148",
+    "choice": "A",
+    "choice_text": "Come to the thank-you supper",
+    "result_text": "You sit at the end of a long table and are handed a bowl before you can say anything. The Activists tell the story of the dogs twice, and the second telling has more dogs.",
+    "funds_cost": null,
+    "funds_delta": null,
+    "xp_delta": null,
+    "constituency_delta": null,
+    "reputation_delta": null,
+    "party_support_delta": null,
+    "district_delta": null,
+    "national_delta": null,
+    "rewards": [
+      {
+        "target": "BO31",
+        "delta": 2
+      },
+      {
+        "target": "BO18",
+        "delta": 1
+      }
+    ],
+    "unlocks_level": null,
+    "dues_delta": null,
+    "starts_level": null,
+    "commitment": [
+      {
+        "kind": "hours",
+        "amount": 1
+      }
+    ],
+    "promise_kept": null,
+    "promise_broken": null,
+    "promise_kept_text": null,
+    "delegate_role": null,
+    "delegate_blocks": null,
+    "task_pool_family": null,
+    "task_pool_change": null,
+    "task_pool_days": null,
+    "location": null,
+    "campaign_fund_delta": null,
+    "donate_funds": null,
+    "lend_weeks": null,
+    "favor_owed": null,
+    "needs": null
+  },
+  {
+    "event_id": "EV148",
+    "choice": "B",
+    "choice_text": "Send a note of thanks and the apple order for next time",
+    "result_text": "The note goes round the table at the supper you are not at. The apples are written into the schedule in the same pen as \"dogs.\"",
+    "funds_cost": null,
+    "funds_delta": null,
+    "xp_delta": null,
+    "constituency_delta": null,
+    "reputation_delta": null,
+    "party_support_delta": null,
+    "district_delta": null,
+    "national_delta": null,
+    "rewards": [
+      {
+        "target": "BO31",
+        "delta": 1
+      }
+    ],
+    "unlocks_level": null,
+    "dues_delta": null,
+    "starts_level": null,
+    "commitment": null,
+    "promise_kept": null,
+    "promise_broken": null,
+    "promise_kept_text": null,
+    "delegate_role": null,
+    "delegate_blocks": null,
+    "task_pool_family": null,
+    "task_pool_change": null,
+    "task_pool_days": null,
+    "location": null,
+    "campaign_fund_delta": null,
+    "donate_funds": null,
+    "lend_weeks": null,
+    "favor_owed": null,
+    "needs": null
+  },
+  {
+    "event_id": "EV148",
+    "choice": "C",
+    "choice_text": "Let the volunteers take the last street without you",
+    "result_text": "The volunteers knock on the last street and report back that nobody was home. Several of them look relieved.",
+    "funds_cost": null,
+    "funds_delta": null,
+    "xp_delta": null,
+    "constituency_delta": null,
+    "reputation_delta": null,
+    "party_support_delta": null,
+    "district_delta": null,
+    "national_delta": null,
+    "rewards": [
+      {
+        "target": "BO31",
+        "delta": 1
+      },
+      {
+        "target": "BO18",
+        "delta": -1
+      }
+    ],
+    "unlocks_level": null,
+    "dues_delta": null,
+    "starts_level": null,
+    "commitment": null,
+    "promise_kept": null,
+    "promise_broken": null,
+    "promise_kept_text": null,
+    "delegate_role": null,
+    "delegate_blocks": null,
+    "task_pool_family": null,
+    "task_pool_change": null,
+    "task_pool_days": null,
+    "location": null,
+    "campaign_fund_delta": null,
+    "donate_funds": null,
+    "lend_weeks": null,
+    "favor_owed": null,
+    "needs": null
+  },
+  {
+    "event_id": "EV148",
+    "choice": "D",
+    "choice_text": "Decline",
+    "result_text": "You miss the supper. The Activists save you a seat and then a bowl, and the bowl is still warm when someone checks.",
+    "funds_cost": null,
+    "funds_delta": null,
+    "xp_delta": null,
+    "constituency_delta": {
+      "min": -2,
+      "max": -2
+    },
+    "reputation_delta": null,
+    "party_support_delta": null,
+    "district_delta": null,
+    "national_delta": null,
+    "rewards": [
+      {
+        "target": "BO31",
+        "delta": -3
+      }
+    ],
+    "unlocks_level": null,
+    "dues_delta": null,
+    "starts_level": null,
+    "commitment": null,
+    "promise_kept": null,
+    "promise_broken": null,
+    "promise_kept_text": null,
+    "delegate_role": null,
+    "delegate_blocks": null,
+    "task_pool_family": null,
+    "task_pool_change": null,
+    "task_pool_days": null,
+    "location": null,
+    "campaign_fund_delta": null,
+    "donate_funds": null,
+    "lend_weeks": null,
+    "favor_owed": null,
+    "needs": null
   }
 ]
