@@ -491,5 +491,7 @@
   "card_sound_mid_max": 9,
   "decision_speaker_height_one_speaker": 640,
   "decision_speaker_height_two_speakers": 480,
+  "rumor_penalty_staff_loyalty": 2,
+  "scandal_penalty_staff_loyalty": 5,
   "xp_tiers": {}
 }

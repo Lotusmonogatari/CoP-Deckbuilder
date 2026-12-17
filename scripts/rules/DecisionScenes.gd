@@ -163,6 +163,32 @@ static func due_day(scene: Dictionary, log: Dictionary, outcomes: Dictionary = {
 	return int((parent as Dictionary).get("day", 0)) + (0 if delay == null else int(delay))
 
 
+## The day a sponsored level's deadline falls (2026-12-17): the level was unlocked by an answered scene whose answer opens it, and a deadline
+## scene (Follow If `level_not_played`) follows that scene. -1 when no deadline is running: no such scene, the level has been played, or
+## the deadline scene has already come. `outcomes` is GameState.challenge_outcomes().
+static func level_deadline(scenes: Array, log: Dictionary, level_id: String, outcomes: Dictionary = {}) -> int:
+	for scene: Variant in scenes:
+		if not (scene is Dictionary):
+			continue
+		var scene_id := str((scene as Dictionary).get("scene_id", ""))
+		var answered: Variant = log.get(scene_id)
+		if not (answered is Dictionary):
+			continue
+		var opened := false
+		for entry: Dictionary in activations_for(scene as Dictionary, str((answered as Dictionary).get("choice", ""))):
+			if str(entry["kind"]) == KIND_UNLOCK and str(entry["id"]) == level_id:
+				opened = true
+		if not opened:
+			continue
+		for child: Dictionary in children_of(scenes, scene_id):
+			if not follow_if(child).has(LEVEL_NOT_PLAYED.to_upper()) or log.has(str(child.get("scene_id", ""))):
+				continue
+			var day := due_day(child, log, outcomes)
+			if day >= 0:
+				return day
+	return -1
+
+
 ## The follow-ups due on or before `today` that have not happened, earliest first (ties in the tab's order).
 static func due_follow_ups(scenes: Array, log: Dictionary, today: int, outcomes: Dictionary = {}, laws: Dictionary = {}) -> Array:
 	return _follow_ups_between(scenes, log, -1000000, today, outcomes, laws)

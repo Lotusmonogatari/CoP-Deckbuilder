@@ -268,8 +268,7 @@ An event is a screen of flavor text with two to four fixed choices; each choice 
 | **Starts Level** | Starts a level (2026-10-31): the choice opens that level's usual briefing; **Go in** takes the choice (its rewards and the event's own hours) and begins the level, **Back** returns to the event with nothing taken. The level must be marked **Event Only** on the Levels tab (it then never shows in the Office list) and should be one stage; the export errors otherwise. The choice greys out with "Insufficient Work Hours" when the event's hours plus the level's do not fit the hours left, and the event screen shows its duration from the quickest choice to the longest. Give the starting choice a small direct reward so the Decline rule has something to scale. |
 | Dues Δ | A negative number writes down the carried balance |
 | **Accusation** (2026-12-17) | A hand-made claim ID (`H09`, a Claims row with Source Hand-made) that the choice lodges as a Rumor! or Scandal! when taken. The claim names its own Accuser. Say in the choice text that the person will say so publicly: no surprise accusations |
-| **Staff Loyalty** (2026-12-17) | A whole number added to **every hired person's** Loyalty when the choice is taken (a cost is negative, within -30 to +15). A line tells the player. Pair it with `Needs` `office_staff_hired` so the choice shows only when someone is hired, or a player with no staff gets the benefit for free |
-| **Wage Hold Weeks** (2026-12-17) | 1 to 4: the staff's wages are held for that many week-ends (nobody is paid, so the usual unpaid-week Loyalty loss applies, the rule for Funds that fall short; Mentoring still shields the one mentored). Give the choice a real benefit and say the cost in its text; never present unpaid work as a virtue |
+| **Staff Loyalty** (2026-12-17) | A whole number added to **every hired person's** Loyalty when the choice is taken (a cost is negative, within -30 to +15). This is how "asking the staff to work extra" is priced: the choice text is flavor, the Loyalty is the cost, and no wage is withheld. A line tells the player afterward; say the cost in the choice text beforehand. Pair it with `Needs` `office_staff_hired` so the choice shows only when someone is hired, or a player with no staff gets the benefit for free |
 
 **Event levels today:** LV98 Radio Debate (ST271), LV99 Radio Call-In Hour (ST272), LV100 the Fisheries Cooperative's meeting at the harbor (ST29, OP121 pinned in `data/level_opponent_overrides.json`), LV101 Campus Q&A (ST273, the three Students United members); started by EV51-EV53 and by the converted EV36 A, EV27 A and EV50 A.
 
@@ -574,3 +573,12 @@ Importer: `python3 tools/workbook/import_bill_package.py PACKAGE.xlsx [--drop-vi
 
 **Protagonists as colleagues (2026-12-16).** The four playable characters (Kenshin Sako OP40, Haru Yashi OP22, Arata Ran OP06, Jyurou Nishihara OP35) also have Opponents rows. Name one in Visit Members, a room's cast or a room's cue rows only in a level whose Protagonist column is set and leaves that person out. The exporter refuses anything else.
 In a level locked to a protagonist, the other protagonists are also drawn into its battle rooms that seat members of parliament (BattleSetup.rival_protagonists); no workbook row is needed for that.
+
+
+## Staff Loyalty on laws and accusations; the level deadline (2026-12-17, Cameron)
+
+| Where | How |
+|---|---|
+| **Law Effects** | An optional **Staff Loyalty** column (header M): a whole number added to every hired person's Loyalty when the law's row applies (a cost is negative). Say it in the Library page or ticker so the player is not surprised |
+| **Rumors and Scandals** | A claim that stands (or is half-answered) takes every hired person's Loyalty down by the Balance rows `Rumor Penalty Staff Loyalty` (draft 2) and `Scandal Penalty Staff Loyalty` (draft 5), half when half-cleared. The card says so before the player answers ("If it stands, every member of your staff loses N Loyalty"), shown only when someone is hired. Cameron tunes the numbers |
+| **A sponsored level's deadline** | A level that a Decision! scene unlocked (`unlock:LVxx`) and that has a deadline scene (Follow If `level_not_played`) shows "Move this bill by {date}" in its row of the Levels list until it is played. The Scandal! and the scene are the consequence |

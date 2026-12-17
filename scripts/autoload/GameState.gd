@@ -733,7 +733,7 @@ const _SAVED_FIELDS := [
 	"booster_standing", "segment_favorability", "party_standing", "staff_hired", "staff_extra", "staff_slot_buys", "staff_fired", "staff_loyalty", "staff_invested", "staff_weeks", "staff_quit", "staff_raise_pay", "staff_thanked", "staff_week_tasks", "staff_last_week", "staff_day_key", "staff_day_blocks_total", "staff_day_pool", "staff_day_plan", "staff_day_confirmed", "staff_day_delegated", "staff_full_days", "staff_report_pending", "staff_day_items", "staff_pool_mods", "staff_office_items", "staff_day_reasons", "staff_day_max", "staff_day_adds", "staff_day_shuffles", "staff_taste_known", "vote_unknown_percent", "vote_briefed", "vote_read",
 	"levels_unlocked", "levels_completed_count", "level_last_completed_at", "levels_cleared", "level_cleared_units", "timed_bonuses", "modifier_expires", "last_decay_at", "booster_moved_in_period",
 	"staff_recruitment_tier", "funds_cap_bonus", "deck_size_bonus", "deck_expansions",
-	"town_hall_active", "steering_committee_active", "funding_frozen_active", "time_units", "calendar", "week_funds_earned", "dues_balance", "awareness", "awareness_streaks", "election_strength", "xp_earned_total", "campaign_fund", "campaign_capital", "venues_opened", "campaign_staff_hired", "campaign_staff_unlocked", "campaign_van_tier", "campaign_actions_week", "campaign_staff_weeks", "campaign_howto_seen", "campaign_banners_shown", "campaign_moments_week", "campaign_moment_open", "campaign_draw_day", "scene_cooldowns", "scene_colleagues", "campaign_challenges", "campaign_favors", "van_speech_done", "trims_done", "staff_mentored", "staff_pepped", "staff_wage_hold_weeks", "rush_day", "suit_plays", "segment_debits", "decay_holds", "hold_streaks", "cap_calls_done", "awareness_paid_months", "funds_cap_petitions", "selection_results", "campaign_polls", "campaign_last_poll", "campaign_poll_parts", "campaign_poll_late", "campaign_office_opened_on", "election_results", "event_last_at", "discovered_levels", "dated_events_done", "decision_log", "pending_activations", "scene_runtime", "whip_picks", "whip_locks", "run_seed", "venue_days", "venue_heard_once", "venue_activity_log", "venue_activity_totals", "staff_activity_hours", "overheard_moves", "overheard_fired", "overheard_recent", "venue_choice_rolls", "codex_found", "room_files", "held_tips", "special_levels", "special_forced",
+	"town_hall_active", "steering_committee_active", "funding_frozen_active", "time_units", "calendar", "week_funds_earned", "dues_balance", "awareness", "awareness_streaks", "election_strength", "xp_earned_total", "campaign_fund", "campaign_capital", "venues_opened", "campaign_staff_hired", "campaign_staff_unlocked", "campaign_van_tier", "campaign_actions_week", "campaign_staff_weeks", "campaign_howto_seen", "campaign_banners_shown", "campaign_moments_week", "campaign_moment_open", "campaign_draw_day", "scene_cooldowns", "scene_colleagues", "campaign_challenges", "campaign_favors", "van_speech_done", "trims_done", "staff_mentored", "staff_pepped", "rush_day", "suit_plays", "segment_debits", "decay_holds", "hold_streaks", "cap_calls_done", "awareness_paid_months", "funds_cap_petitions", "selection_results", "campaign_polls", "campaign_last_poll", "campaign_poll_parts", "campaign_poll_late", "campaign_office_opened_on", "election_results", "event_last_at", "discovered_levels", "dated_events_done", "decision_log", "pending_activations", "scene_runtime", "whip_picks", "whip_locks", "run_seed", "venue_days", "venue_heard_once", "venue_activity_log", "venue_activity_totals", "staff_activity_hours", "overheard_moves", "overheard_fired", "overheard_recent", "venue_choice_rolls", "codex_found", "room_files", "held_tips", "special_levels", "special_forced",
 	"stage_type_results", "lifetime_gaffes", "stages_lost_to_gaffes",
 	"gaffe_penalty_applied", "bills_flipped_by_influence", "statute_book", "faced_people", "met_characters", "run_stats",
 	"bill_stance", "weekly_directive",
@@ -1001,7 +1001,6 @@ func reset_crisis_triggers() -> void:
 	van_speech_done = false
 	trims_done = 0
 	staff_mentored = {}
-	staff_wage_hold_weeks = 0
 	staff_pepped = {}
 	rush_day = -1
 	suit_plays = {}
@@ -2151,10 +2150,6 @@ func _settle_staff_week() -> Dictionary:
 		entries.append({"staff_id": id, "primary": member["primary"], "loyalty": staff_loyalty_of(id),
 			"wage": staff_wage_of(id)})
 	var settled := StaffLoyalty.settle_wages(StaffLoyalty.pay_order(entries), int(meta.get("Funds", 0)))
-	# A held week (an event choice, 2026-12-17): nobody is paid, so every person counts as unpaid; the hold counts one week off.
-	if staff_wage_hold_weeks > 0:
-		settled = EventLinks.held_settlement(entries)
-		staff_wage_hold_weeks -= 1
 	if int(settled["spent"]) > 0:
 		_links_suspended = true
 		_under_cause(Text.say("record.cause_staff_wages"),
@@ -2617,7 +2612,7 @@ func accusation_view() -> Dictionary:
 			options.append({"id": "favor", "colleague": owed_by, "refusal": ""})
 		options.append({"id": "stand", "refusal": ""})
 	return {"kind": kind, "target": str(card["target"]), "tag": Text.say("rumor.title") if kind == Accusations.RUMOR else Text.say("scandal.title"), "accuser_id": str(words["accuser_id"]), "text": str(words["text"]), "outlet": str(words["outlet"]),
-		"colleague": str(words["colleague"]), "organization": str(words["organization"]), "penalty": Accusations.penalty(kind), "options": options,
+		"colleague": str(words["colleague"]), "organization": str(words["organization"]), "penalty": Accusations.penalty(kind), "staff_hired": not staff_members().is_empty(), "options": options,
 		"reopened": bool(card.get("reopened", false)), "grew": bool(card.get("grew", false)),
 		"days_left": Accusations.days_left(card, campaign_today()) if int(card.get("grow_at", -1)) >= 0 else -1}
 
@@ -2634,6 +2629,11 @@ func _apply_accusation_penalty(org_id: String, penalty: Dictionary) -> Array[Str
 	if int(penalty.get("standing", 0)) > 0:
 		_apply_booster_delta(org_id, -int(penalty["standing"]))
 		lines.append(Text.say("accusation.effect_standing", {"name": str(DataDB.get_booster(org_id).get("name_en", org_id)), "delta": "-%d" % int(penalty["standing"])}))
+	# The staff feel it too (2026-12-17): every hired person's Loyalty falls; nothing is said when nobody is hired.
+	if int(penalty.get("staff_loyalty", 0)) > 0 and not staff_members().is_empty():
+		for member: Dictionary in staff_members():
+			staff_loyalty_add(str(member["staff_id"]), -int(penalty["staff_loyalty"]))
+		lines.append(Text.say("accusation.effect_staff", {"delta": "-%d" % int(penalty["staff_loyalty"])}))
 	return lines
 
 
@@ -2828,8 +2828,6 @@ var selection_results: Array = []
 ## P21 phase E: cards trimmed from the deck, who was mentored and given a pep talk this week, and the day of the Library's last rush request.
 var trims_done := 0
 var staff_mentored: Dictionary = {}
-## Week-ends still to pass with the staff's wages held (an event choice's Wage Hold Weeks, 2026-12-17); each week-end pays nobody and counts one off.
-var staff_wage_hold_weeks := 0
 var staff_pepped: Dictionary = {}
 var rush_day := -1
 var suit_plays: Dictionary = {}
@@ -3250,6 +3248,11 @@ func challenge_outcomes() -> Dictionary:
 		if not unlocked.is_empty() and level_last_completed_at.has(unlocked):
 			out[str(scene.get("scene_id", ""))] = DecisionScenes.LEVEL_PLAYED
 	return out
+
+
+## The day a sponsored level's deadline falls, or -1 (see DecisionScenes.level_deadline).
+func level_deadline_day(level_id: String) -> int:
+	return DecisionScenes.level_deadline(DataDB.decision_scenes, decision_log, level_id, challenge_outcomes())
 
 
 ## True when the statute book holds a passed vote on this bill.
@@ -5339,7 +5342,7 @@ func apply_event_choice(event_id: String, letter: String, delegate_id: String = 
 
 
 ## What an answered event choice does through its link columns (2026-12-17): lodges its hand-made Rumor! or Scandal!, moves every
-## hired person's Loyalty, and holds the staff's wages for some week-ends. Returns the lines that tell the player.
+## hired person's Loyalty (2026-12-17). Returns the lines that tell the player.
 func _apply_event_links(choice: Dictionary) -> Array[String]:
 	var lines: Array[String] = []
 	var claim_id := EventLinks.accusation_of(choice)
@@ -5350,10 +5353,6 @@ func _apply_event_links(choice: Dictionary) -> Array[String]:
 		for member: Dictionary in staff_members():
 			staff_loyalty_add(str(member["staff_id"]), loyalty)
 		lines.append(Text.say("event.link.staff_loyalty", {"change": ("+" if loyalty > 0 else "") + str(loyalty)}))
-	var hold := EventLinks.wage_hold_weeks_of(choice)
-	if hold > 0 and not staff_members().is_empty():
-		staff_wage_hold_weeks += hold
-		lines.append(Text.say("event.link.wage_hold", {"weeks": hold}))
 	return lines
 
 
@@ -8842,6 +8841,10 @@ func _apply_law_effect_rows(rows: Array) -> void:
 			campaign_fund = int(CampaignOffice.fund_after_income(campaign_fund, fund_delta)["fund"])
 		elif fund_delta < 0:
 			campaign_fund = maxi(0, campaign_fund + fund_delta)
+		var staff_delta := StatuteBook.staff_loyalty_delta(row)
+		if staff_delta != 0:
+			for member: Dictionary in staff_members():
+				staff_loyalty_add(str(member["staff_id"]), staff_delta)
 
 
 ## Every segment favorability change goes through here, clamped 0-100

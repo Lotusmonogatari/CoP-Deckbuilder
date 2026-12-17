@@ -14070,10 +14070,24 @@
     "notes": "Claude's draft 2026-12-17"
   },
   {
-    "key": "event.link.wage_hold",
-    "where": "Event Choices: the line after a choice that holds the staff's wages",
-    "english": "The staff's wages are held for the next {weeks} week-end(s); nobody is paid.",
-    "placeholders": "weeks",
+    "key": "accusation.effect_staff",
+    "where": "Accusation card result: the line after a stood claim that costs the staff Loyalty",
+    "english": "Your staff's Loyalty {delta}.",
+    "placeholders": "delta",
+    "notes": "Claude's draft 2026-12-17"
+  },
+  {
+    "key": "accusation.if_stands_staff",
+    "where": "Accusation card: what a claim that stands costs the staff, before the player answers",
+    "english": "If it stands, every member of your staff loses {staff} Loyalty.",
+    "placeholders": "staff",
+    "notes": "Claude's draft 2026-12-17"
+  },
+  {
+    "key": "office.level_deadline",
+    "where": "Levels list: the date a sponsored bill must be moved by",
+    "english": "Move this bill by {date}.",
+    "placeholders": "date",
     "notes": "Claude's draft 2026-12-17"
   }
 ]

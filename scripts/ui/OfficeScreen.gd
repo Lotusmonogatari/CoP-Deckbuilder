@@ -1067,6 +1067,8 @@ func _show_accusation_if_any() -> bool:
 		var slots := {"constituency": int(penalty["constituency"]), "reputation": int(penalty["reputation"]), "standing": int(penalty["standing"]),
 			"organization": str(view["organization"])}
 		body.append(UiKit.line(Text.say("accusation.if_stands_rumor" if is_rumor else "accusation.if_stands_scandal", slots), "SmallLabel"))
+		if bool(view.get("staff_hired", false)) and int(penalty.get("staff_loyalty", 0)) > 0:
+			body.append(UiKit.line(Text.say("accusation.if_stands_staff", {"staff": int(penalty["staff_loyalty"])}), "SmallLabel"))
 	if is_rumor and int(view["days_left"]) >= 0 and str(view["target"]) == Accusations.TARGET_PLAYER:
 		body.append(UiKit.line(Text.say("rumor.open", {"days": int(view["days_left"])}), "SmallLabel"))
 	var buttons: Array[Control] = []
@@ -5348,6 +5350,10 @@ func _level_row_plain(level: Dictionary) -> Control:
 	if trip_hours > 0:
 		place_line = "%s · %s" % [place_line, Text.say("office.level_travel_line", {"count": trip_hours})]
 	box.add_child(UiKit.line(place_line, "SmallLabel"))
+	# A sponsored bill with a deadline says by when it must be moved (2026-12-17).
+	var deadline_day := GameState.level_deadline_day(str(level.get("level_id", "")))
+	if deadline_day >= 0:
+		box.add_child(UiKit.line(Text.say("office.level_deadline", {"date": WeekCalendar.date_label(deadline_day)}), "SmallLabel"))
 	# A level with a tipped room says so (P16).
 	var tipped := GameState.tipped_rooms(level)
 	if tipped > 0:

@@ -32,3 +32,16 @@ func test_never_comes_once_the_level_has_been_played() -> void:
 
 func test_a_listed_letter_still_has_to_match() -> void:
 	assert_eq(DecisionScenes.due_day(_scenes()[1], _log("B"), {}), -1, "choice B did not sponsor the bill")
+
+
+func test_the_level_shows_a_deadline_until_it_is_played() -> void:
+	var scenes := _scenes()
+	var log := _log("A")
+	assert_eq(DecisionScenes.level_deadline(scenes, log, "LV99", {}), 190, "the deadline is the follow-up's day")
+	assert_eq(DecisionScenes.level_deadline(scenes, log, "LV77", {}), -1, "a level no scene unlocked")
+	assert_eq(DecisionScenes.level_deadline(scenes, {}, "LV99", {}), -1, "nothing answered yet")
+	assert_eq(DecisionScenes.level_deadline(scenes, _log("B"), "LV99", {}), -1, "choice B did not open the level")
+	assert_eq(DecisionScenes.level_deadline(scenes, log, "LV99", {"DS90": DecisionScenes.LEVEL_PLAYED}), -1, "played")
+	log["DS91"] = {"day": 190, "choice": "A"}
+	log["DS92"] = {"day": 190, "choice": "A"}
+	assert_eq(DecisionScenes.level_deadline(scenes, log, "LV99", {}), -1, "the deadline scenes have come")

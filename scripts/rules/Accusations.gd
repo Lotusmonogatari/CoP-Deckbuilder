@@ -175,17 +175,20 @@ static func half_price(cost: int) -> int:
 	return (maxi(0, cost) + 1) / 2
 
 
-## What an accusation that stands takes: {constituency, reputation, standing} as positive numbers (a Rumor! takes no Constituency support).
+## What an accusation that stands takes: {constituency, reputation, standing, staff_loyalty} as positive numbers (a Rumor! takes no
+## Constituency support; staff_loyalty is what every hired person's Loyalty falls by, added 2026-12-17).
 static func penalty(kind: String) -> Dictionary:
 	if kind == SCANDAL:
 		return {"constituency": Levers.whole("scandal_penalty_constituency"), "reputation": Levers.whole("scandal_penalty_reputation"),
-			"standing": Levers.whole("scandal_penalty_standing")}
-	return {"constituency": 0, "reputation": Levers.whole("rumor_penalty_reputation"), "standing": Levers.whole("rumor_penalty_standing")}
+			"standing": Levers.whole("scandal_penalty_standing"), "staff_loyalty": Levers.whole("scandal_penalty_staff_loyalty")}
+	return {"constituency": 0, "reputation": Levers.whole("rumor_penalty_reputation"), "standing": Levers.whole("rumor_penalty_standing"),
+		"staff_loyalty": Levers.whole("rumor_penalty_staff_loyalty")}
 
 
 ## Half a penalty, rounded toward the player (down).
 static func half_penalty(full: Dictionary) -> Dictionary:
-	return {"constituency": int(full.get("constituency", 0)) / 2, "reputation": int(full.get("reputation", 0)) / 2, "standing": int(full.get("standing", 0)) / 2}
+	return {"constituency": int(full.get("constituency", 0)) / 2, "reputation": int(full.get("reputation", 0)) / 2, "standing": int(full.get("standing", 0)) / 2,
+		"staff_loyalty": int(full.get("staff_loyalty", 0)) / 2}
 
 
 ## Party Members favorability a colleague's lending earns (Balance colleague_lend_reward_rumor, _scandal).

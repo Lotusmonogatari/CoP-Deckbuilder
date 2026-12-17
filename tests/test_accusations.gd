@@ -138,7 +138,7 @@ func test_a_rumor_costs_reputation_and_standing_and_a_scandal_adds_constituency_
 
 
 func test_half_a_penalty_rounds_toward_the_player() -> void:
-	assert_eq(Accusations.half_penalty({"constituency": 10, "reputation": 5, "standing": 7}), {"constituency": 5, "reputation": 2, "standing": 3})
+	assert_eq(Accusations.half_penalty({"constituency": 10, "reputation": 5, "standing": 7, "staff_loyalty": 5}), {"constituency": 5, "reputation": 2, "standing": 3, "staff_loyalty": 2})
 
 
 # --- Growth ---------------------------------------------------------------------------------------------------------

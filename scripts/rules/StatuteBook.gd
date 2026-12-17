@@ -201,6 +201,12 @@ static func campaign_fund_delta(row: Dictionary) -> int:
 	return 0 if raw == null else int(raw)
 
 
+## A row's change to every hired person's Loyalty (blank = 0; a cost is negative; added 2026-12-17).
+static func staff_loyalty_delta(row: Dictionary) -> int:
+	var raw: Variant = row.get("staff_loyalty")
+	return 0 if raw == null else int(raw)
+
+
 ## How a party-tier organisation (Party Headquarters, Party Faction: the
 ## Boosters tab's tier "Party") reacts to a law, from where the PLAYER'S OWN
 ## party stood on the bill (2026-10-13, Cameron): it follows the party's lean,

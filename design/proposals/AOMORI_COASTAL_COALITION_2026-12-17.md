@@ -7,10 +7,10 @@
 | Step | Row | Rule |
 |---|---|---|
 | Meeting request | DS31 / EV149 (Optional, District) | A: debate stage ST434; B: a deputy; D: decline |
-| Sponsor or pass | DS32 / EV150 (Follows DS31, Delay 1, Follow If A) | A: sponsor and draft it yourself (2 hours); C: sponsor and have the staff draft it unpaid (Staff Loyalty -4, Wage Hold Weeks 1, shown only when someone is hired); A and C `unlock:LV141`. B and the decline carry the Accusation `H09` |
+| Sponsor or pass | DS32 / EV150 (Follows DS31, Delay 1, Follow If A) | A: sponsor and draft it yourself (2 hours); C: sponsor and ask the staff to draft it on their own time (Staff Loyalty -4, shown only when someone is hired; the extra work is flavor text, no wage is withheld); A and C `unlock:LV141`. B and the decline carry the Accusation `H09` |
 | Deadline | DS33 / EV151 (Follows DS32, Delay 90, Follow If `A; C; level_not_played`) | EV151's choice carries the Accusation `H10`; never comes once LV141 has been played |
 
-The code the chain needs is built (2026-12-17): Follow If `level_not_played`, the Event Choices columns Accusation, Staff Loyalty and Wage Hold Weeks, and the Needs word `office_staff_hired`. The chain **cannot be imported until the BI69 package exists**, because LV141, ST434, OP135 and BI69 must resolve.
+The code the chain needs is built (2026-12-17): Follow If `level_not_played`, the Event Choices columns Accusation and Staff Loyalty (also on Law Effects and charged when a Rumor! or Scandal! stands), the Needs word `office_staff_hired`, and a "Move this bill by {date}" line on the level's row. The chain **cannot be imported until the BI69 package exists**, because LV141, ST434, OP135 and BI69 must resolve.
 
 ## What the BI69 package needs (the importer's tabs, the template v1.5 rules, `NEW_CHAT_STARTUP.md` section 5)
 

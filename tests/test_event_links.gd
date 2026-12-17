@@ -15,23 +15,14 @@ func after_each() -> void:
 func test_reads_blank_cells_safely() -> void:
 	assert_eq(EventLinks.accusation_of({}), "")
 	assert_eq(EventLinks.staff_loyalty_of({"staff_loyalty": null}), 0)
-	assert_eq(EventLinks.wage_hold_weeks_of({}), 0)
 	assert_false(EventLinks.has_links({"accusation": null}))
 
 
 func test_reads_filled_cells() -> void:
-	var choice := {"accusation": " H09 ", "staff_loyalty": -4, "wage_hold_weeks": 2}
+	var choice := {"accusation": " H09 ", "staff_loyalty": -4}
 	assert_eq(EventLinks.accusation_of(choice), "H09")
 	assert_eq(EventLinks.staff_loyalty_of(choice), -4)
-	assert_eq(EventLinks.wage_hold_weeks_of(choice), 2)
 	assert_true(EventLinks.has_links(choice))
-
-
-func test_a_held_week_pays_nobody() -> void:
-	var held := EventLinks.held_settlement([{"staff_id": "SF01"}, {"staff_id": "SF02"}])
-	assert_eq(held["spent"], 0)
-	assert_eq(held["paid"], [])
-	assert_eq(held["missed"], ["SF01", "SF02"])
 
 
 func test_a_choice_with_an_accusation_queues_that_claim() -> void:
@@ -51,3 +42,16 @@ func test_the_office_staff_needs_word() -> void:
 	assert_true(CampaignMoments.needs_met(["office_staff_hired"], {"office_staff": true}))
 	assert_false(CampaignMoments.needs_met(["office_staff_hired"], {"office_staff": false}))
 	assert_false(CampaignMoments.needs_met(["office_staff_hired"], {}))
+
+
+func test_an_accusation_that_stands_costs_the_staff_loyalty() -> void:
+	assert_eq(int(Accusations.penalty(Accusations.SCANDAL)["staff_loyalty"]), Levers.whole("scandal_penalty_staff_loyalty"))
+	assert_eq(int(Accusations.penalty(Accusations.RUMOR)["staff_loyalty"]), Levers.whole("rumor_penalty_staff_loyalty"))
+	var full := Accusations.penalty(Accusations.SCANDAL)
+	assert_eq(int(Accusations.half_penalty(full)["staff_loyalty"]), int(full["staff_loyalty"]) / 2)
+
+
+func test_a_law_row_reads_its_staff_loyalty() -> void:
+	assert_eq(StatuteBook.staff_loyalty_delta({"staff_loyalty": -3}), -3)
+	assert_eq(StatuteBook.staff_loyalty_delta({"staff_loyalty": null}), 0)
+	assert_eq(StatuteBook.staff_loyalty_delta({}), 0)
