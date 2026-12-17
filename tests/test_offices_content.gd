@@ -45,7 +45,7 @@ func test_the_visitors_and_notices_are_tagged() -> void:
 	var visitors := {"Capitol": 0, "District": 0, "Either": 0}
 	for visitor: Dictionary in DataDB.visitors:
 		visitors[Offices.normalize(visitor.get("location"))] += 1
-	assert_eq(visitors, {"Capitol": 49, "District": 151, "Either": 16})   # 2026-12-13: 22 Area Characters people join as visitors (9 Capitol, 13 District). VI175 and VI176, the new party whips (P15); VI177 to VI194 (2026-11-29): 13 Capitol and 5 District people from the Area Characters
+	assert_eq(visitors, {"Capitol": 49, "District": 151, "Either": 17})   # 2026-12-17: VI195 Umi Sorazami (Either). 2026-12-13: 22 Area Characters people join as visitors (9 Capitol, 13 District). VI175 and VI176, the new party whips (P15); VI177 to VI194 (2026-11-29): 13 Capitol and 5 District people from the Area Characters
 	var greeting: Dictionary = {}
 	for row: Dictionary in DataDB.office_notices:
 		if str(row["notice_id"]) == "ON01":
@@ -130,7 +130,8 @@ func test_the_visitors_who_come_depend_on_the_office() -> void:
 	var district_only := ""
 	var capitol_only := ""
 	for visitor: Dictionary in DataDB.visitors:
-		if (visitor.get("stages", []) as Array).has("ST07"):
+		# A visitor with no rooms yet (VI195, 2026-12-17) has a null Stages cell.
+		if visitor.get("stages") is Array and (visitor.get("stages") as Array).has("ST07"):
 			var office := Offices.normalize(visitor.get("location"))
 			if office == Offices.DISTRICT and district_only.is_empty():
 				district_only = str(visitor["visitor_id"])

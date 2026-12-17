@@ -3784,3 +3784,8 @@ Cameron answered the Aomori Coastal Town Coalition questions: the chain is for *
 ## Guidance prompt for the BI69 package (2026-12-17, Cameron)
 
 Cameron kept EV151 as provided and asked for a guidance prompt for the content team. Added `design/proposals/BI69_TEAM_PROMPT_2026-12-17.md`: the story, what already exists (VI195, the chain code and rows), what the team sends (bill, party positions, Law Effects, LV141 gated by DS32, debate stage ST434 and opponent OP135, visitors including VI195's rooms and six questions, cues), the decisions the team must state first, canon guards and the checks. No code or workbook change. Tier: no checks (documents only).
+
+## BI69 package assessed (2026-12-17, Cameron)
+
+Assessed the team's BI69 package on a scratch copy with the chain rows imported: export "No errors"; content tests 1,158 passing and 7 groups failing, all traced to package defects (clashing IDs, hand-cloned colleague rooms that should be Visit pairs, a floor debate missing two questions and Loss Ends Level No, a missing Question Themes row, transition lines) plus my own VI195 (one test pinned 16 Either visitors and crashed on a visitor with no rooms; fixed). Nothing imported. The write-up is `design/proposals/BI69_ASSESSMENT_2026-12-17.md`. Tier: quick. Not run: click tests, full gate.
+
