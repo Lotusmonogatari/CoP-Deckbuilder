@@ -3854,3 +3854,7 @@ The templated passed and failed ticker lines for BI01 to BI50 (TK44 to TK143, 88
 ## 2026-12-17: Tone review, fourth tranche: venue lines, claims, accusers, library
 
 Reviewed the 573 Claude-drafted venue lines, 69 claims, 65 accuser manners and 178 library documents. They are already concrete and in voice (claims name checkable records; accusers carry manner notes; library entries are reference text), so only one line changed: VL1042 lost "tonight". The 24 "someone" lines are scene narration, not spoken lines, and were left; Cameron may overrule. Checks (quick tier): export "No errors". Not run: content tests, click tests.
+
+## 2026-12-17: Visitor reactions made genderless
+
+Cameron's playtest: Kaede Okuda (drawn as a woman) was narrated "Pulls his bag higher". Cause: Visitors have no gender recorded, yet 530 reaction lines (Reaction Right, Wrong and A to D on 338 questions) were written with he, she, his and her by guess. They now read "their", "themself" or "theirs", with two lines reworded by hand. Third people inside a visitor's own question or choice (a neighbor, a carver) were left, since the visitor is speaking about them. New test `test_visitor_reactions_have_no_gendered_pronouns`. Agreed next step: add a Gender column to Visitors later (schema change, Cameron to confirm each person's gender). Checks (quick tier): export "No errors", `test_events_genderless` passing. Not run: the content tests, click tests.

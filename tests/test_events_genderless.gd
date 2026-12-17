@@ -39,3 +39,18 @@ func test_event_text_about_unnamed_people_has_no_gendered_words() -> void:
 		if rx.search(line_text) != null:
 			bad.append("%s: %s" % [row.get("line_id"), str(row.get("text", "")).left(70)])
 	assert_eq(bad, [], "gendered words in text about an unnamed person (say 'they' or the person's role)")
+
+
+## Visitor reactions are stage directions about the visitor, and visitors have no recorded gender (Cameron, 2026-12-17: Kaede Okuda,
+## drawn as a woman, got "his"). So no reaction line uses he, she, his, her or himself/herself until Visitors gain a Gender column.
+func test_visitor_reactions_have_no_gendered_pronouns() -> void:
+	var rx := RegEx.create_from_string("(?i)\\b(he|she|his|him|himself|herself|her|hers)\\b")
+	var bad: Array[String] = []
+	for row: Dictionary in DataDB.visitor_questions:
+		for field: String in row.keys():
+			if not field.begins_with("reaction_"):
+				continue
+			var text: Variant = row.get(field)
+			if text != null and rx.search(str(text)) != null:
+				bad.append("%s %s: %s" % [row.get("question_id"), field, str(text).left(60)])
+	assert_eq(bad, [], "gendered pronoun in a visitor reaction (use 'their' or a plain article)")
