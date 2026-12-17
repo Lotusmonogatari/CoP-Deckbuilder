@@ -93337,6 +93337,131 @@
         "ST442"
       ],
       "asked_by": "OP71"
+    },
+    {
+      "id": "S3226",
+      "text": "How would the ministry review a town's plan before any sand is moved?",
+      "theme": "Coastal Shoreline Restoration Act",
+      "grades": {
+        "Earnest": "S",
+        "Emotional": "W",
+        "Appeal": "M",
+        "Data Driven": "S",
+        "Divisive": "M",
+        "Duplicitous": "M"
+      },
+      "pleases_boosters": [
+        "BO07",
+        "BO18"
+      ],
+      "displeases_boosters": [
+        "BO23"
+      ],
+      "reply_kind": "Oversight",
+      "stage_ids": [
+        "ST436"
+      ],
+      "asked_by": "OP17"
+    },
+    {
+      "id": "S3227",
+      "text": "Who inspects the habitats after they are planted, and who reports what the inspector finds?",
+      "theme": "Coastal Shoreline Restoration Act",
+      "grades": {
+        "Earnest": "S",
+        "Emotional": "M",
+        "Appeal": "M",
+        "Data Driven": "S",
+        "Divisive": "W",
+        "Duplicitous": "M"
+      },
+      "pleases_boosters": [
+        "BO07",
+        "BO18"
+      ],
+      "displeases_boosters": [
+        "BO23"
+      ],
+      "reply_kind": "Oversight",
+      "stage_ids": [
+        "ST436"
+      ],
+      "asked_by": "OP23"
+    },
+    {
+      "id": "S3228",
+      "text": "A mayor says the bill helps the coast and burdens the town. Which half is true?",
+      "theme": "Coastal Shoreline Restoration Act",
+      "grades": {
+        "Earnest": "M",
+        "Emotional": "M",
+        "Appeal": "S",
+        "Data Driven": "M",
+        "Divisive": "S",
+        "Duplicitous": "W"
+      },
+      "pleases_boosters": [
+        "BO07",
+        "BO18"
+      ],
+      "displeases_boosters": [
+        "BO23"
+      ],
+      "reply_kind": "Criticism",
+      "stage_ids": [
+        "ST436"
+      ],
+      "asked_by": "OP24"
+    },
+    {
+      "id": "S3229",
+      "text": "The sponsors say a town can refuse the program. Is that a promise or a hope?",
+      "theme": "Coastal Shoreline Restoration Act",
+      "grades": {
+        "Earnest": "M",
+        "Emotional": "W",
+        "Appeal": "M",
+        "Data Driven": "S",
+        "Divisive": "M",
+        "Duplicitous": "S"
+      },
+      "pleases_boosters": [
+        "BO07",
+        "BO18"
+      ],
+      "displeases_boosters": [
+        "BO23"
+      ],
+      "reply_kind": "Criticism",
+      "stage_ids": [
+        "ST442"
+      ],
+      "asked_by": "OP10"
+    },
+    {
+      "id": "S3230",
+      "text": "Which member will tell the fishers they must wait for a pilot?",
+      "theme": "Coastal Shoreline Restoration Act",
+      "grades": {
+        "Earnest": "M",
+        "Emotional": "S",
+        "Appeal": "S",
+        "Data Driven": "M",
+        "Divisive": "M",
+        "Duplicitous": "W"
+      },
+      "pleases_boosters": [
+        "BO07",
+        "BO18"
+      ],
+      "displeases_boosters": [
+        "BO23"
+      ],
+      "reply_kind": "Criticism",
+      "stage_ids": [
+        "ST442"
+      ],
+      "asked_by": "OP17"
     }
   ]
 }

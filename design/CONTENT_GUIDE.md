@@ -570,7 +570,7 @@ Importer: `python3 tools/workbook/import_bill_package.py PACKAGE.xlsx [--drop-vi
 
 `tools/workbook/test_attach_tools.py` checks the rule on made-up rows.
 
-**Next free IDs (2026-12-17, after BI69; always check the workbook first, because stale numbers clashed in the BI69 package):** BI70, ST443, LV142, LW142, LD179, OC10533, PL8791, TD4202, TC657, TB166, VQ1353, S3226, VI196, EV152, DS34, H11, AC66.
+**Next free IDs (2026-12-17, after BI69; always check the workbook first, because stale numbers clashed in the BI69 package):** BI70, ST443, LV142, LW142, LD179, OC10549, PL8791, TD4213, TC660, TB166, VQ1353, S3226, VI196, EV152, DS34, H11, AC66.; also S3231 (stage questions), TK221 (ticker)
 
 **Protagonists as colleagues (2026-12-16).** The four playable characters (Kenshin Sako OP40, Haru Yashi OP22, Arata Ran OP06, Jyurou Nishihara OP35) also have Opponents rows. Name one in Visit Members, a room's cast or a room's cue rows only in a level whose Protagonist column is set and leaves that person out. The exporter refuses anything else.
 In a level locked to a protagonist, the other protagonists are also drawn into its battle rooms that seat members of parliament (BattleSetup.rival_protagonists); no workbook row is needed for that.

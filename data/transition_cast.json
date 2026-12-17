@@ -3213,5 +3213,20 @@
     "transition_cast_id": "TC653",
     "stage_id": "ST439",
     "character_id": "OP62"
+  },
+  {
+    "transition_cast_id": "TC657",
+    "stage_id": "ST442",
+    "character_id": "OP132"
+  },
+  {
+    "transition_cast_id": "TC658",
+    "stage_id": "ST442",
+    "character_id": "OP133"
+  },
+  {
+    "transition_cast_id": "TC659",
+    "stage_id": "ST442",
+    "character_id": "OP134"
   }
 ]

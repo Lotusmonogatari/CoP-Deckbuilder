@@ -42788,5 +42788,115 @@
     "bill_id": null,
     "stance": null,
     "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD4202",
+    "character_id": "OP33",
+    "stage_id": "ST436",
+    "character_line_en": "The ministry has reviewed plans before, and some of them aged badly. What would you change?",
+    "player_reply_en": "I would ask for a second reading.",
+    "bill_id": null,
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD4203",
+    "character_id": "OP106",
+    "stage_id": "ST438",
+    "character_line_en": "My neighbors came tonight because they want a straight answer. Will you give them one?",
+    "player_reply_en": "I will, even if it is short.",
+    "bill_id": null,
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD4204",
+    "character_id": "OP108",
+    "stage_id": "ST438",
+    "character_line_en": "Our town budget is a small drawer. Please do not promise what it cannot hold.",
+    "player_reply_en": "I will not promise past the budget.",
+    "bill_id": null,
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD4205",
+    "character_id": "OP17",
+    "stage_id": "ST439",
+    "character_line_en": "Researchers like clean tables, and the sea does not. How do you plan for the difference?",
+    "player_reply_en": "I plan for the messy part.",
+    "bill_id": null,
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD4206",
+    "character_id": "OP62",
+    "stage_id": "ST439",
+    "character_line_en": "Schools and harbors do not ask for the same help. Does the bill hear both?",
+    "player_reply_en": "It should, and I will check.",
+    "bill_id": null,
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD4207",
+    "character_id": "SF01",
+    "stage_id": "ST436",
+    "character_line_en": "Keep the committee's own wording in mind. Members respect a witness who quotes the page.",
+    "player_reply_en": "Quote the page, then explain.",
+    "bill_id": "BI69",
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD4208",
+    "character_id": "SF01",
+    "stage_id": "ST436",
+    "character_line_en": "If a member asks about sand, answer with the review in section three before anything else.",
+    "player_reply_en": "Section three first.",
+    "bill_id": "BI69",
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD4209",
+    "character_id": "SF01",
+    "stage_id": "ST438",
+    "character_line_en": "Residents want to hear their own street named. Learn two or three places from the coast.",
+    "player_reply_en": "Name the places.",
+    "bill_id": "BI69",
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD4210",
+    "character_id": "SF01",
+    "stage_id": "ST438",
+    "character_line_en": "Say what the bill does for a town that has no spare money, and say it early.",
+    "player_reply_en": "Money first, plainly.",
+    "bill_id": "BI69",
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD4211",
+    "character_id": "SF01",
+    "stage_id": "ST439",
+    "character_line_en": "Researchers dislike big promises. Say what the surveys show and where they stop.",
+    "player_reply_en": "Surveys, and their limits.",
+    "bill_id": "BI69",
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD4212",
+    "character_id": "SF01",
+    "stage_id": "ST439",
+    "character_line_en": "Bring one example from a storm year. It makes the average honest.",
+    "player_reply_en": "One storm year.",
+    "bill_id": "BI69",
+    "stance": null,
+    "component_ids": null
   }
 ]

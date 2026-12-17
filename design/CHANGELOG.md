@@ -3793,3 +3793,15 @@ Assessed the team's BI69 package on a scratch copy with the chain rows imported:
 ## BI69 and the Aomori Coastal Town Coalition chain imported (2026-12-17, Cameron)
 
 Cameron answered the assessment: drop ST440; leave Umi Sorazami's gender blank and give her the title "Lobbyist, Aomori Coastal Town Coalition"; approve the team's proposals (47 / 37 / 17 split, title, sections, Law Effects numbers); the Coalition is 青森県沿岸都市連合 and speaks for Hachinohe, Rokkasho, Yomogita, Sotogahama, Imabetsu and Ōmagoshi (recorded in `CANON_RULINGS.md` section 12). Claude applied the assessment's fixes to the package (renumbered clashing IDs; ST437 and ST441 became two ST260/ST261 Visit pairs with Visit Members OP70 and OP32; ST440 and its rows dropped; ST442 Loss Ends Level No and two floor-debate questions S3224 and S3225; a Question Themes row; OP135's and OP23's transition lines without a Bill ID) and imported it: LV141 (10 parts, Needs Discovery Yes, unlocked by DS32 and the Unlocks Level column on EV150 A and C), BI69, LW140 and LW141, LD178, ST434 to ST436, ST438, ST439 and ST442, OP135 and VI195's six questions plus nine bill questions. The chain rows came with it (EV149 to EV151, DS31 to DS33, H09, H10, AC65 with Group (JP)). Next free: BI70, LV142, LW142, LD179, OC10533, PL8791, S3226, TD4202, TC657, TB166, VQ1353, VI196, EV152, DS34, H11, AC66 (ST437, ST440 and ST441 stay unused). Tier: quick (export "No errors"; `tools/content_tests.sh` 1,165 passing). The package's voice hits (today, win, still, near-duplicates of opponent lines) are left for Cameron. Not run: click tests, a bot trial, the full gate, a playthrough.
+
+## BI69 package finished: dates, transitions, voice, enough lines, EV150 C picks one person (2026-12-17, Cameron)
+
+| Item | What changed |
+|---|---|
+| Scene dates | EV149 and DS31 open 19.02.01; DS31 closes 19.03.30 (DS32 and DS33 follow as before) |
+| Transitions | ST442 now has its cast (OP132, OP133, OP134, TC657 to TC659); every cast speaker in ST436, ST438 and ST439 has at least two lines (TD4202 to TD4206); staff (SF01) has two more briefing lines in each of those rooms (TD4207 to TD4212) |
+| Voice | 96 + 12 cue lines reworded; `bill_voice_audit.py BI69 BI69` shows 0 flags and 0 near-duplicates |
+| No repeats | 16 neutral opponent bill-line rows (OC10533 to OC10548, 32 lines, no Stage ID, no side) cover every short pool; `cue_coverage.py --list` lists nothing for BI69; five Stage Questions (S3226 to S3230: three for the committee ST436, two more for the floor debate ST442); ticker rows TK219 (passed) and TK220 (failed) |
+| EV150 choice C | Now a delegated choice: the player picks one hired Policy Research Assistant (2 hours); only that person's Loyalty drops (Staff Loyalty -4, Who `delegate`). It no longer needs a hired staff member to show, so the usual "nobody to send" text explains a locked button. No code was needed; `tests/test_event_links.gd` has a new test for the row |
+
+Checks: quick tier. Export "No errors"; `tools/content_tests.sh`; GUT `test_event_links`. Not run: click tests, bot trial, full gate, a playthrough.

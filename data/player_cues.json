@@ -181085,7 +181085,7 @@
     "verb": null,
     "stage_ids": null,
     "cue_1": "I walked an Aomori beach after a storm. Section two gives that town a shore that can recover.",
-    "cue_2": "Section two helps only towns that ask. Which town does the member think should be refused?",
+    "cue_2": "Section two reaches only the towns that ask for it. I would like to meet the town that objects.",
     "cue_3": "A fisher showed me an empty nursery bed. A living shore could grow it back.",
     "cue_4": "I read section three twice. Every plan goes to the Ministry of the Environment first, and I like that.",
     "cue_5": "Eelgrass and dune grass cost little to plant. Has the member seen what they hold?",
@@ -181139,7 +181139,7 @@
     "verb": null,
     "stage_ids": null,
     "cue_1": "Section five sends a share of the bill to the towns. I asked a mayor, and the mayor said no.",
-    "cue_2": "I stood on a Sapporo breakwater and watched sand leave in a night. Who repays the town here?",
+    "cue_2": "I walked a Sapporo breakwater after a storm. The sand was gone and the bill remained.",
     "cue_3": "A wall that held in the last typhoon has earned its place. Why trade it for a promise?",
     "cue_4": "I read section two twice. It says where habitats go and not where the sand comes from.",
     "cue_5": "Every harbor master I asked doubted the plan. I trust their word over a drawing.",
@@ -181174,11 +181174,11 @@
     "suit": "Earnest",
     "verb": null,
     "stage_ids": null,
-    "cue_1": "My constituents pay for walls and hear that grass is better. They want proof first.",
+    "cue_1": "My voters pay for their walls and are told grass is cheaper. They ask for proof before they believe it.",
     "cue_2": "Call my caution cruel if you like. A town that keeps its budget keeps its schools open too.",
     "cue_3": "Let the sponsors show one harbor saved by sand, and I will read the bill again.",
     "cue_4": "Promises of habitats are easy to make and hard to pay. I need more than a promise.",
-    "cue_5": "I ask only that no town pay before the sand has stayed through one season.",
+    "cue_5": "I ask one thing: no town should pay for sand until a full season has tested it.",
     "bill_ids": [
       "BI69"
     ],
@@ -181196,7 +181196,7 @@
     "cue_2": "Fishers hold up empty nets and ask where the eelgrass went! I hear them, and I hope you do too!",
     "cue_3": "A harbor keeper wept over a broken breakwater! I want this Assembly to act before the next one breaks!",
     "cue_4": "An elder in Aomori watched a garden wash into the strait! Will we help the next family?",
-    "cue_5": "A shore that holds is a gift to a hundred years of children! Let us give it!",
+    "cue_5": "Children will play on beaches we save this year! Let us hand them a shore, not a story!",
     "bill_ids": [
       "BI69"
     ],
@@ -181213,7 +181213,7 @@
     "cue_1": "The pine belt that sheltered a village is gone! Shall we plant it again?",
     "cue_2": "Every town that asked for this bill loves its coast! We should love it back!",
     "cue_3": "When the first eelgrass bed returns, the fishers will thank this chamber! I want that day!",
-    "cue_4": "I will carry the towns' letters into every room, and the Assembly will read them!",
+    "cue_4": "Six towns signed one plea! I will read every signature aloud until this Assembly listens!",
     "cue_5": "A bill with a kind heart and a plan is one I can be proud of!",
     "bill_ids": [
       "BI69"
@@ -181246,10 +181246,10 @@
     "suit": "Emotional",
     "verb": null,
     "stage_ids": null,
-    "cue_1": "A family was told sand would save them, and the sea took it in one night! Who answers to them?",
-    "cue_2": "Taxpayers already carry so much, and this bill asks them to buy sand for the tide! Is that mercy?",
-    "cue_3": "A mayor showed me the seawall that saved a school! Will the member trade it for grass?",
-    "cue_4": "Promises of habitats are easy to cheer and hard to pay! Who stands with the town when the bill comes?",
+    "cue_1": "A family trusted new sand to protect their home, and one storm took it! Who answers to them?",
+    "cue_2": "Taxpayers carry so much already! Must they also buy sand for the sea to take?",
+    "cue_3": "That seawall kept a schoolyard dry in the last typhoon! Will we trade it for a patch of grass?",
+    "cue_4": "Habitats are lovely to cheer and hard to fund! Who stands beside the town when the invoice arrives?",
     "cue_5": "My neighbors read this bill and felt a chill! Did anyone ask them before drafting it?",
     "bill_ids": [
       "BI69"
@@ -181283,7 +181283,7 @@
     "verb": null,
     "stage_ids": null,
     "cue_1": "Trust the tide, they say! I trust the wall that kept my school dry!",
-    "cue_2": "A bill should protect a street today, and not a hope for next year!",
+    "cue_2": "A bill should protect a street that floods, and not a hope that may never grow!",
     "cue_3": "My town loves its shore, and my town cannot pay for this bill! I will not hide it!",
     "cue_4": "The roll call is no place for slogans! Our towns want answers!",
     "cue_5": "Think of the town that spends and loses! I cannot vote for that!",
@@ -181301,9 +181301,9 @@
     "verb": null,
     "stage_ids": null,
     "cue_1": "Friends, section two helps only towns that ask. Who among you would refuse them?",
-    "cue_2": "Friends, a harbor that loses its beach loses its summer visitors. Shall we leave it that way?",
+    "cue_2": "Friends, a harbor without a beach loses its visitors and its livelihood. Shall we let that happen?",
     "cue_3": "Friends, the Fisheries Cooperative asked for its nursery beds year after year. Will this chamber answer?",
-    "cue_4": "Friends, a shore that holds is a road that stays open. Who wants it closed each spring?",
+    "cue_4": "Friends, a shore that holds keeps the coast road open. Let us give every town that safety.",
     "cue_5": "Friends, every side claims to love the coast. Let us prove it with one vote for living habitats.",
     "bill_ids": [
       "BI69"
@@ -181319,8 +181319,8 @@
     "verb": null,
     "stage_ids": null,
     "cue_1": "Friends, I will back a stronger review in section three if it wins over the cautious members.",
-    "cue_2": "Friends, let one town prove the shore first, and the others will ask to follow.",
-    "cue_3": "Friends, tell me which town worries you most, and I will ask the ministry to start there.",
+    "cue_2": "Friends, let a single town show us what a living shore can do, and the rest will come.",
+    "cue_3": "Friends, name the town you worry about most, and I will ask the ministry to look there first.",
     "cue_4": "Friends, a report on cost after one storm season would settle half our quarrel. Shall we require it?",
     "cue_5": "Friends, the Aomori Coastal Town Coalition asks to be heard. Will this chamber answer?",
     "bill_ids": [
@@ -181336,11 +181336,11 @@
     "suit": "Appeal",
     "verb": null,
     "stage_ids": null,
-    "cue_1": "Friends, a wall repaired is a wall paid for again. A shore restored pays for itself.",
+    "cue_1": "Friends, every wall repaired is a bill paid twice. A shore restored asks far less over the years.",
     "cue_2": "Friends, a bill can be kind to the coast and careful with the budget. Let us write it so.",
-    "cue_3": "Friends, the towns asked together, and that is rare. Please honor it.",
+    "cue_3": "Friends, six towns asked as one, and that rarely happens. Let us answer them together.",
     "cue_4": "Friends, a living shore is slow, and the sea is slower to forgive neglect. Let us begin.",
-    "cue_5": "Friends, vote for the coast and mend the cost in committee. The towns will bless this chamber.",
+    "cue_5": "Friends, vote for the coast, and we will mend the cost together in committee.",
     "bill_ids": [
       "BI69"
     ],
@@ -181354,11 +181354,11 @@
     "suit": "Appeal",
     "verb": null,
     "stage_ids": null,
-    "cue_1": "Friends, section five hands part of the bill to the towns. Can the sponsors name a town that agreed?",
-    "cue_2": "Friends, a seawall protects a street today. Which would you choose in a storm?",
-    "cue_3": "Friends, the Taxpayers' Alliance asked one question and received no answer. Who will answer it?",
+    "cue_1": "Friends, section five gives the towns a share of the cost. Has any mayor agreed to that share?",
+    "cue_2": "Friends, a seawall guards a street in every storm. Would you trade it for a promise?",
+    "cue_3": "Friends, the Taxpayers' Alliance sent the sponsors a plain question and got silence. Shall we ask again together?",
     "cue_4": "Friends, no mayor can pay a harbor crew with hope. What does section five give the town in coin?",
-    "cue_5": "Friends, the Ministry of Construction and Development mends walls today. Why build a second office beside it?",
+    "cue_5": "Friends, the walls already have a ministry looking after them. What would a second office add?",
     "bill_ids": [
       "BI69"
     ],
@@ -181372,11 +181372,11 @@
     "suit": "Appeal",
     "verb": null,
     "stage_ids": null,
-    "cue_1": "Friends, a pilot in a few willing towns would earn my vote. Will the sponsors write one?",
+    "cue_1": "Friends, begin with the towns that want this, and prove it works. Then I will gladly say Aye.",
     "cue_2": "Friends, a cost ceiling in section five would change this debate. Will the sponsors add it?",
-    "cue_3": "Friends, let the walls stand while the habitats prove themselves, and we will stand with you.",
-    "cue_4": "Friends, saying no to this bill is not saying no to the coast. Let us be plain about that.",
-    "cue_5": "Friends, let the Ministry of Finance price section five first, and then we may talk about habitats.",
+    "cue_3": "Friends, keep the walls up while the habitats grow, and you will find us beside you.",
+    "cue_4": "Friends, voting against this bill is not voting against the shore. Let us keep those two apart.",
+    "cue_5": "Friends, ask the Ministry of Finance for section five's price, and then let us speak of habitats.",
     "bill_ids": [
       "BI69"
     ],
@@ -181393,8 +181393,8 @@
     "cue_1": "Friends, a careful member is not a cold member. Keep that in mind when the roll is read.",
     "cue_2": "Friends, one side asks towns to trust the tide, and the other asks them to trust a ledger.",
     "cue_3": "Friends, I honor the fishers, and I honor the town budgets too. Surely this chamber can honor both.",
-    "cue_4": "Friends, a bill that frightens mayors is not yet a good bill. Mend it, and I will vote Aye.",
-    "cue_5": "Friends, a promise of habitats does not pay a town's bills. Let us pay for what we can see.",
+    "cue_4": "Friends, a bill that worries the mayors needs mending first. Mend it, and I will vote Aye.",
+    "cue_5": "Friends, hopes for habitats cannot settle a town's accounts. Let us fund what is already proven.",
     "bill_ids": [
       "BI69"
     ],
@@ -181409,10 +181409,10 @@
     "verb": null,
     "stage_ids": null,
     "cue_1": "The ministry measured the shore at each town that asked. Which of them gained ground by doing nothing?",
-    "cue_2": "Eelgrass beds hold sand better than bare bottom, and the fisheries records show where the young fish went.",
+    "cue_2": "Fisheries records show young fish gathering where eelgrass grows, and eelgrass holds sand that bare bottom lets go.",
     "cue_3": "A wall must be rebuilt at every repair. A nourished shore needs only top-ups, and the tables agree.",
-    "cue_4": "Dune grass roots within a few seasons, and the survey shows it holding after storms.",
-    "cue_5": "Section five shares the cost with towns that ask. Is there a cheaper plan that keeps the beach?",
+    "cue_4": "Dune grass roots within a few seasons, and the ministry's survey finds it holding through storms.",
+    "cue_5": "Section five bills only the towns that ask. Name a cheaper plan that also keeps the beach.",
     "bill_ids": [
       "BI69"
     ],
@@ -181426,11 +181426,11 @@
     "suit": "Data Driven",
     "verb": null,
     "stage_ids": null,
-    "cue_1": "I will accept a cost report to the Committee on the Environment after each storm season.",
-    "cue_2": "Name one measured shore that lost ground under a living habitat, and I will rewrite section two myself.",
-    "cue_3": "Judge this bill by what the surveys show after a winter, not by speeches before it.",
+    "cue_1": "I will accept a yearly cost report to the Committee on the Environment, filed after every storm season.",
+    "cue_2": "Find me a measured shore that lost ground with living habitats in place, and section two is yours to rewrite.",
+    "cue_3": "Wait for the winter surveys, and let their numbers decide this bill, not our speeches.",
     "cue_4": "A young program is uncertain by nature. That calls for measuring, and not for refusing.",
-    "cue_5": "Every figure I cite comes from a ministry, and members may check each one.",
+    "cue_5": "My figures come from ministry reports, and every member has the right to check them.",
     "bill_ids": [
       "BI69"
     ],
@@ -181444,11 +181444,11 @@
     "suit": "Data Driven",
     "verb": null,
     "stage_ids": null,
-    "cue_1": "Tell me which table you distrust, and I will ask the ministry to publish its source.",
+    "cue_1": "Name the table you distrust, and I will ask the ministry to publish where it came from.",
     "cue_2": "A pilot with published results would answer most doubts in this chamber.",
     "cue_3": "Fisheries records show the nursery beds shrinking. What does the member offer to reverse it?",
     "cue_4": "Compare repair costs over a decade, and the living shore looks cheaper. Has the member compared them?",
-    "cue_5": "The Budget Bureau can price section five, and I welcome the figure.",
+    "cue_5": "The Budget Bureau can price section five, and I will accept whatever figure it gives.",
     "bill_ids": [
       "BI69"
     ],
@@ -181462,10 +181462,10 @@
     "suit": "Data Driven",
     "verb": null,
     "stage_ids": null,
-    "cue_1": "The sponsors have shown no survey of how long nourished sand stays after a typhoon.",
-    "cue_2": "Section five names a share for the towns and sets no ceiling. Has the Budget Bureau priced it?",
+    "cue_1": "No survey on the table tells us how long nourished sand lasts after a typhoon.",
+    "cue_2": "Section five gives towns a share of the cost and names no ceiling. What does the Budget Bureau say?",
     "cue_3": "A habitat that takes years to grow protects nothing in the first storm season.",
-    "cue_4": "The Ministry of Construction and Development counts every wall it repairs. How many does this bill replace?",
+    "cue_4": "The Ministry of Construction and Development counts the walls it mends. How many would this bill replace?",
     "cue_5": "Sand that leaves in one winter takes money with it. Where does the bill tell us how often?",
     "bill_ids": [
       "BI69"
@@ -181480,11 +181480,11 @@
     "suit": "Data Driven",
     "verb": null,
     "stage_ids": null,
-    "cue_1": "Every survey cited measures a calm season. The sea measures a storm one.",
-    "cue_2": "A habitat that fails costs the town twice, once for sand and once for the wall it should have mended.",
+    "cue_1": "The surveys cited cover calm seasons. The sea tests a shore in storms.",
+    "cue_2": "A failed habitat costs a town twice: once for the sand, and again for the wall it needs.",
     "cue_3": "I would welcome the evidence, if the sponsors would bring it to the chamber.",
-    "cue_4": "Section two lists habitats and says nothing about how many towns can be served. Give the figure.",
-    "cue_5": "A cost report promised after the vote is not a cost report. The Assembly should have it before.",
+    "cue_4": "Section two lists habitats but never says how many towns it can serve. Give us the figure.",
+    "cue_5": "A cost report promised after the vote helps no one. The Assembly deserves the figures first.",
     "bill_ids": [
       "BI69"
     ],
@@ -181498,11 +181498,11 @@
     "suit": "Data Driven",
     "verb": null,
     "stage_ids": null,
-    "cue_1": "No report compares a nourished shore with a repaired wall over the same span. Why not?",
+    "cue_1": "No report sets a nourished shore beside a repaired wall over the same years. Why is that?",
     "cue_2": "No one at the Budget Bureau has priced section five, so no member can vote on its cost.",
     "cue_3": "Measured results from a pilot would do more for this bill than any speech.",
     "cue_4": "Every plan goes to the Ministry of the Environment under section three. Can the ministry review them all in time?",
-    "cue_5": "I decide by the record, and the record is incomplete.",
+    "cue_5": "I judge a bill by its record, and this record has gaps.",
     "bill_ids": [
       "BI69"
     ],
@@ -181516,11 +181516,11 @@
     "suit": "Divisive",
     "verb": null,
     "stage_ids": null,
-    "cue_1": "Members who call this a handout to fishers never called a seawall a handout to builders.",
-    "cue_2": "Opposing living shores means opposing the coast voters beg us to save. Will members say so on the record?",
-    "cue_3": "Every town that asked for this bill sent a member to this chamber. Which of you will tell them no?",
+    "cue_1": "Members who call this a gift to fishers never called a seawall a gift to contractors.",
+    "cue_2": "A Nay against living shores is a Nay against the coast. Will its members say that to the towns?",
+    "cue_3": "The towns that asked for this bill vote for members here. Which of you will refuse them?",
     "cue_4": "Members sing about the coast at festivals and vote against it in the chamber. Which is the real song?",
-    "cue_5": "A Nay today is a Nay to every harbor that asked, and the record will show it.",
+    "cue_5": "A Nay on this vote is a Nay to every harbor that asked, and the record will show it.",
     "bill_ids": [
       "BI69"
     ],
@@ -181536,9 +181536,9 @@
     "stage_ids": null,
     "cue_1": "Members who love the shore, come and sit with me. Together we can speak for every town that asked.",
     "cue_2": "I will recall each member who voted for the coast, and their voters will recall it too.",
-    "cue_3": "A coalition of fishers, towns and mayors is forming around section two. Will you join?",
-    "cue_4": "Members who join today will be named among those who saved a beach.",
-    "cue_5": "Call it a favor to fishers, and the fishers will give their answer at the polls.",
+    "cue_3": "Fishers, mayors and whole towns are lining up behind section two. Which side will the member take?",
+    "cue_4": "Members who stand with us on this vote will be remembered by every shore they helped.",
+    "cue_5": "Call it a favor to fishers if you wish. The fishers vote, and they keep count.",
     "bill_ids": [
       "BI69"
     ],
@@ -181553,9 +181553,9 @@
     "verb": null,
     "stage_ids": null,
     "cue_1": "A Nay over cost is a choice like any other, and the record will name who made it.",
-    "cue_2": "Members who scoff at the shore must explain to voters why they never visited it.",
+    "cue_2": "Members who sneer at the shore should first walk it and then explain themselves to its voters.",
     "cue_3": "A conscience that will not stoop to a beach has nothing to offer a harbor.",
-    "cue_4": "I will happily read the Nay speeches to the crowds at every shore festival.",
+    "cue_4": "Every Nay speech will be heard by the festival crowds on the coast, and I will make sure of it.",
     "cue_5": "By the end of the roll, we will know who stood by the harbors and who stood by the walls.",
     "bill_ids": [
       "BI69"
@@ -181573,7 +181573,7 @@
     "cue_1": "Sponsors say restoration and taxpayers say sand. I know which of the two pays me a visit.",
     "cue_2": "Members who vote Aye should be ready to tell a mayor why the town's share cannot be bargained.",
     "cue_3": "A bill drafted for one cooperative will be called a favor, and the roll will remember who signed.",
-    "cue_4": "The sponsors ask the capital to decide what a town may build on its own shore. Is that local choice?",
+    "cue_4": "Section three hands the capital a say over what a town builds on its own shore. Call that local choice?",
     "cue_5": "Anyone calling a cost objection disloyal should say so to a mayor's face.",
     "bill_ids": [
       "BI69"
@@ -181590,7 +181590,7 @@
     "stage_ids": null,
     "cue_1": "We oppose the bill as written and not the shore, and our record will bear that out.",
     "cue_2": "Sponsors keep shifting from cost to sentiment, but a ledger does not change the subject.",
-    "cue_3": "A wall that survived the typhoon has more friends than a promise of grass ever will.",
+    "cue_3": "A wall that held through the typhoon has more friends on this coast than any promise of grass.",
     "cue_4": "Members who call us enemies of the coast can explain who pays for the sand.",
     "cue_5": "Members who sit with the cautious will be remembered by every taxpayer on the coast.",
     "bill_ids": [
@@ -181607,9 +181607,9 @@
     "verb": null,
     "stage_ids": null,
     "cue_1": "Voters will notice who answered a budget question with a slogan.",
-    "cue_2": "A majority of the cautious is forming, and it welcomes any member who reads section five.",
+    "cue_2": "The careful members are gathering, and any member who has read section five may sit with them.",
     "cue_3": "Members who asked about the cost before voting will find the record on their side.",
-    "cue_4": "I am gathering members who believe a town should pick its own wall.",
+    "cue_4": "I stand with the members who say a town should choose its own wall.",
     "cue_5": "Members who brush aside the Taxpayers' Alliance can explain that to their own mayors.",
     "bill_ids": [
       "BI69"
@@ -181624,11 +181624,11 @@
     "suit": "Duplicitous",
     "verb": null,
     "stage_ids": null,
-    "cue_1": "Perhaps a small amendment in section three would make everyone comfortable, and I will draft it quietly.",
+    "cue_1": "A small amendment to section three might put everyone at ease, and one could be drafted discreetly.",
     "cue_2": "The cautious members have private doubts, and I would gladly hear them over a quiet cup of tea.",
     "cue_3": "A smaller first round of towns could please both camps, and nobody would need to take credit.",
     "cue_4": "Quietly, a cost ceiling would delight the Ministry of Finance and cost the sponsors almost nothing.",
-    "cue_5": "Let the fishers believe this is the beginning, and let the Assembly believe it is the whole.",
+    "cue_5": "The fishers may take this as a start, and the Assembly may take it as the whole.",
     "bill_ids": [
       "BI69"
     ],
@@ -181642,10 +181642,10 @@
     "suit": "Duplicitous",
     "verb": null,
     "stage_ids": null,
-    "cue_1": "How convenient that the members opposite praise the shore in committee and ask for delay on the floor.",
-    "cue_2": "A friend in the ministry tells me the plans are already drawn. Why would we hide them?",
-    "cue_3": "I have no quarrel with a beach, only with members who vote against one and call it caution.",
-    "cue_4": "Members who call themselves undecided have usually decided for some time. Have they said so to the coast?",
+    "cue_1": "It is curious that praise for the shore is heard in committee and a request for delay on the floor.",
+    "cue_2": "I am told the ministry's plans are drawn. One wonders why they are not on the table.",
+    "cue_3": "No one here quarrels with a beach. Only the votes against one are being called caution.",
+    "cue_4": "Some members call themselves undecided. It may be that the coast has not been told.",
     "cue_5": "One wonders which contractor profits if the walls are never rebuilt.",
     "bill_ids": [
       "BI69"
@@ -181660,8 +181660,8 @@
     "suit": "Duplicitous",
     "verb": null,
     "stage_ids": null,
-    "cue_1": "I will not discuss who sits in whose pocket. The record will.",
-    "cue_2": "Members who suspect a bargain are welcome to name it.",
+    "cue_1": "Who has been talking to whom is not for me to say. The record may say it.",
+    "cue_2": "Any member who suspects a bargain may name it, and it will be noted.",
     "cue_3": "A rumor says a compromise is drafted. Who is keeping it out of the chamber?",
     "cue_4": "I admire a member who can flatter fishers and taxpayers in a single sentence.",
     "cue_5": "My vote is a precious thing, and I wonder what each side thinks it is worth.",
@@ -181698,8 +181698,8 @@
     "stage_ids": null,
     "cue_1": "A gentle amendment might move me, though I would rather not name it yet.",
     "cue_2": "Strike one clause, and my party may discover it always loved the shore.",
-    "cue_3": "A quiet word from the Ministry of Finance could shift a good many votes here.",
-    "cue_4": "Let the mayors fear the cost is theirs, and let the sponsors feel the vote is safe.",
+    "cue_3": "A quiet word from the Ministry of Finance might move more votes than any speech.",
+    "cue_4": "The mayors may feel the cost is theirs, and the sponsors may feel the vote is safe.",
     "cue_5": "I count friends on either side of this bill, and I plan to keep them all.",
     "bill_ids": [
       "BI69"
@@ -181717,7 +181717,7 @@
     "cue_1": "I accuse no sponsor of haste. I merely note how fast the vote arrived.",
     "cue_2": "Maybe the sponsors priced section five. They surely have not shared the price.",
     "cue_3": "Strange, how members who adored a harbor road have discovered a love of the shore.",
-    "cue_4": "Each side tells me the other hides a cost. Perhaps both are right.",
+    "cue_4": "Each side says the other is hiding a cost. It is possible both are correct.",
     "cue_5": "Luck belongs to the member who waits until the count is done.",
     "bill_ids": [
       "BI69"
@@ -181817,7 +181817,7 @@
     "cue_1": "I know the sand will move. The habitats exist so it moves back.",
     "cue_2": "Cost is a fair question, and I answer it with a plan, not a slogan.",
     "cue_3": "A beach cannot be rebuilt in a week, and I will not pretend otherwise.",
-    "cue_4": "I have read the objections, and I still believe a town should have the choice.",
+    "cue_4": "I have read the objections, and I believe a town should have the choice.",
     "cue_5": "My answer is the same at every harbor I visit: a shore the town can keep.",
     "bill_ids": [
       "BI69"
@@ -181838,7 +181838,7 @@
     "cue_2": "A promise of habitats is no answer to a town that fears a storm.",
     "cue_3": "I do not oppose the shore. I oppose a cost that has no ceiling.",
     "cue_4": "My constituents asked for proof, and I owe them an honest no until it arrives.",
-    "cue_5": "A careful no today may become a yes after the committee reports.",
+    "cue_5": "A careful no may become a yes after the committee reports.",
     "bill_ids": [
       "BI69"
     ],
@@ -181934,9 +181934,9 @@
     "stage_ids": [
       "ST442"
     ],
-    "cue_1": "Call it sentiment if you wish! The coast has no other voice!",
+    "cue_1": "Name it sentiment if you like! The coast has only us to speak for it!",
     "cue_2": "A wall cannot grieve, and a family can! Remember them!",
-    "cue_3": "Sand is fragile, and so are children, and we still protect both!",
+    "cue_3": "Sand is fragile, and so are children, and we protect both!",
     "cue_4": "I will not be shamed for caring about a beach!",
     "cue_5": "Cost matters, and so does the home beside the sea!",
     "bill_ids": [
@@ -181996,7 +181996,7 @@
     ],
     "cue_1": "Friends, can the sponsors name one town that has agreed to pay under section five?",
     "cue_2": "Friends, which would the members choose in a typhoon, the wall or the grass?",
-    "cue_3": "Friends, the Taxpayers' Alliance asked a question. Who will answer it?",
+    "cue_3": "Friends, one honest question from the Taxpayers' Alliance deserves an answer from the sponsors.",
     "cue_4": "Friends, why create a second program when the first already mends walls?",
     "cue_5": "Friends, a promise is not a plan. Where is the plan?",
     "bill_ids": [
@@ -182177,7 +182177,7 @@
     "cue_1": "Uncertainty is no reason to refuse measuring.",
     "cue_2": "Every figure I cite comes from a ministry, and the members may check it.",
     "cue_3": "Habitats cost less over the years, and the tables bear that out.",
-    "cue_4": "A cost ceiling is implied by the towns that ask, and section five says so.",
+    "cue_4": "Only towns that ask are served, so the towns themselves set the ceiling.",
     "cue_5": "Early surveys are modest, and the trend runs one way.",
     "bill_ids": [
       "BI69"
@@ -182237,7 +182237,7 @@
     "cue_1": "Whom does the member answer to, a cooperative or a taxpayer?",
     "cue_2": "Members who vote Aye can explain to a mayor why the town must pay.",
     "cue_3": "A bill for one group is a favor, and the roll will record the favor.",
-    "cue_4": "The capital decides what a town may build on its own shore. Is that local choice?",
+    "cue_4": "Whoever drafted this bill gave the capital a say over a town's own shore. Is that local choice?",
     "cue_5": "Which of the sponsors will face the Taxpayers' Alliance first?",
     "bill_ids": [
       "BI69"
@@ -182258,7 +182258,7 @@
     "cue_2": "Sit with me, and we will count the members who love the coast.",
     "cue_3": "The voters of the shore will remember who voted for them.",
     "cue_4": "A majority of the willing is forming, and it has room for you.",
-    "cue_5": "Members who join today will be named as the ones who saved a beach.",
+    "cue_5": "Members who join this vote will be counted among those who saved a beach.",
     "bill_ids": [
       "BI69"
     ],
@@ -182275,7 +182275,7 @@
       "ST442"
     ],
     "cue_1": "I am gathering members who believe a town should choose its own wall.",
-    "cue_2": "A coalition of the cautious welcomes every member who reads section five.",
+    "cue_2": "Those who prefer to read before voting are welcome beside us, section five in hand.",
     "cue_3": "Members who ask about cost before they vote will find friends here.",
     "cue_4": "Sit with the budget-minded, and the roll call will show it.",
     "cue_5": "A majority of towns wants a smaller bill, and I mean to give it to them.",
@@ -182296,9 +182296,9 @@
     ],
     "cue_1": "Call it a favor to fishers, and the fishers will answer at the polls.",
     "cue_2": "A member who will not kneel to a beach has little to say to a harbor.",
-    "cue_3": "I will read the Nay speeches aloud at every shore festival.",
+    "cue_3": "The coast will hear every Nay speech, and I will do the reading.",
     "cue_4": "Those who sneer at the coast can explain it to their voters.",
-    "cue_5": "A Nay over cost is still a Nay, and the record knows it.",
+    "cue_5": "A Nay over cost is a Nay all the same, and the record knows it.",
     "bill_ids": [
       "BI69"
     ],
@@ -182376,7 +182376,7 @@
     ],
     "cue_1": "A quiet amendment in section three could please every camp, and no one need know whose it was.",
     "cue_2": "Between us, a smaller first round would satisfy the cautious.",
-    "cue_3": "Let the fishers believe this is a beginning, and let the Assembly believe it is the whole.",
+    "cue_3": "The fishers may think this is a beginning, and the Assembly may think it is the end.",
     "cue_4": "I would gladly hear the cautious members' private worries over a cup of tea.",
     "cue_5": "A cost ceiling costs the sponsors little and pleases the Ministry of Finance very much.",
     "bill_ids": [
@@ -182415,7 +182415,7 @@
       "ST442"
     ],
     "cue_1": "If the members opposite suspect a bargain, they may name it.",
-    "cue_2": "I do not discuss who sits in whose pocket. The record will.",
+    "cue_2": "Whose pocket holds what is not for me to say. The record is open to everyone.",
     "cue_3": "Perhaps the opposition has read section two. It has certainly not read it aloud.",
     "cue_4": "I would never call a colleague timid. I only note the empty Nay speeches.",
     "cue_5": "A cost objection from the champions of the harbor road is a curious thing.",

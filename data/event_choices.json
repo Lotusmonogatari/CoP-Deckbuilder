@@ -20988,8 +20988,8 @@
   {
     "event_id": "EV150",
     "choice": "C",
-    "choice_text": "Sponsor the bill and ask the staff to draft it on their own time, which costs their loyalty; it must move within three months",
-    "result_text": "You sign the draft and ask your staff to write it in their own evenings. They do, and not one of them says anything cheerful about the favor.",
+    "choice_text": "Sponsor the bill and ask one staff member to draft it on their own time; it costs that person some loyalty, and it must move within three months",
+    "result_text": "You sign the draft and ask a member of your staff to write it in their own evenings. They do, and they say nothing cheerful about the favor.",
     "funds_cost": null,
     "funds_delta": null,
     "xp_delta": null,
@@ -21015,8 +21015,8 @@
     "promise_kept": null,
     "promise_broken": null,
     "promise_kept_text": null,
-    "delegate_role": null,
-    "delegate_blocks": null,
+    "delegate_role": "Policy Research Assistant",
+    "delegate_blocks": 2,
     "task_pool_family": null,
     "task_pool_change": null,
     "task_pool_days": null,
@@ -21025,12 +21025,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": [
-      "office_staff_hired"
-    ],
+    "needs": null,
     "accusation": null,
     "staff_loyalty": -4,
-    "staff_loyalty_who": null
+    "staff_loyalty_who": "delegate"
   },
   {
     "event_id": "EV150",

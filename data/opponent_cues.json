@@ -243070,7 +243070,7 @@
     "opponent_ids": null,
     "cue_1": "Section five sends a share of the bill to the towns. Which mayor told the sponsors the town could pay?",
     "cue_2": "I stood on a Sapporo breakwater and watched the sand leave in one night. Who repays the town when it happens here?",
-    "cue_3": "Sponsors speak of living shores, yet a seawall is standing in every harbor today. Which one does the bill replace?",
+    "cue_3": "Sponsors speak of living shores, yet a seawall stands in every harbor. Which one does the bill replace?",
     "cue_4": "The sponsors have shown the Assembly drawings but not a single harbor that was saved. Where is the proof?",
     "cue_5": "My constituents asked what sand costs after a typhoon. Can the sponsors answer them in plain words?",
     "stage_ids": [
@@ -243160,7 +243160,7 @@
     "suit": "Earnest",
     "verb": "gain",
     "opponent_ids": null,
-    "cue_1": "I came to the chamber without a side, and the sponsors can win me with a clear page on cost.",
+    "cue_1": "I came to the chamber without a side, and the sponsors can persuade me with a clear page on cost.",
     "cue_2": "I will vote for a bill that tells towns the truth about how long habitats take to grow.",
     "cue_3": "Bring me a letter from one town that has paid for nourishment before, and I will read it aloud.",
     "cue_4": "I would like to hear from a fisher and a mayor in the same room before I decide.",
@@ -243369,7 +243369,7 @@
     "opponent_ids": null,
     "cue_1": "Move my heart with one honest story from one town, and I will give my voice to it!",
     "cue_2": "I want to be proud of this vote, whichever way it goes!",
-    "cue_3": "A bill with a kind heart and a clear page on cost would win me today!",
+    "cue_3": "A bill with a kind heart and a clear page on cost would have my vote!",
     "cue_4": "Bring me a mayor and a fisher who agree, and I will bring my district!",
     "cue_5": "I am listening, and my district is listening with me!",
     "stage_ids": [
@@ -243392,7 +243392,7 @@
     "opponent_ids": null,
     "cue_1": "Do not tell the fishers their empty nets are an accounting problem! They are a harbor in mourning!",
     "cue_2": "A seawall does not mourn a lost beach, and the families do! Remember them!",
-    "cue_3": "We are told sand is fragile! So are children, and we still raise them!",
+    "cue_3": "We are told sand is fragile! So are children, and we raise them anyway!",
     "cue_4": "Call this sentiment if you wish! The coast has no other voice but ours!",
     "cue_5": "I will not apologize for loving a shore! Members opposite should try it!",
     "stage_ids": [
@@ -243436,11 +243436,11 @@
     "suit": "Emotional",
     "verb": "block",
     "opponent_ids": null,
-    "cue_1": "Do not shout at the members who are still listening! Persuade them!",
+    "cue_1": "Do not shout at the members who are listening! Persuade them!",
     "cue_2": "I feel for both the fishers and the mayors! Do not ask me to choose in anger!",
     "cue_3": "Hesitation is how a careful member loves the coast! Let me think!",
     "cue_4": "My district is divided, and so am I! Give us the truth, not a slogan!",
-    "cue_5": "A sincere vote takes a sincere reading! I am still reading!",
+    "cue_5": "A sincere vote takes a sincere reading! I am reading!",
     "stage_ids": [
       "ST442"
     ],
@@ -243483,10 +243483,10 @@
     "verb": "attack",
     "opponent_ids": null,
     "cue_1": "Friends, section five hands part of the bill to the towns. Can the sponsors name a town that agreed to pay?",
-    "cue_2": "Friends, a seawall protects a street today, and sand protects it only next year. Which would you choose in a storm?",
-    "cue_3": "Friends, the Taxpayers' Alliance asked one question and received no answer. Who will answer it today?",
+    "cue_2": "Friends, a seawall protects a street in any storm, while sand must first grow roots. Which would you choose?",
+    "cue_3": "Friends, the Taxpayers' Alliance asked one question and received no answer. Who will give it one?",
     "cue_4": "Friends, a mayor cannot spend a promise. What does section five give the town in plain money?",
-    "cue_5": "Friends, the Ministry of Construction and Development already repairs walls. Why create a second program?",
+    "cue_5": "Friends, repair of the walls is already a ministry's job. Must we invent a second program for it?",
     "stage_ids": [
       "ST442"
     ],
@@ -243601,7 +243601,7 @@
     "cue_2": "Friends, the members opposite fear slowness, and the sea does not wait for us. Do not wait either.",
     "cue_3": "Friends, calling this a luxury ignores every fishing family on the coast. Say it to them.",
     "cue_4": "Friends, towns that ask are not towns that were forced. Let us read section two as written.",
-    "cue_5": "Friends, a wall repaired is a wall still paid for. A shore restored pays itself.",
+    "cue_5": "Friends, a wall repaired is a wall paid for twice. A shore restored pays itself.",
     "stage_ids": [
       "ST442"
     ],
@@ -243644,9 +243644,9 @@
     "verb": "block",
     "opponent_ids": null,
     "cue_1": "Friends, a quiet member is not an opponent. Let the debate be about the bill.",
-    "cue_2": "Friends, pressure on the floor has never persuaded my district, and it will not today.",
+    "cue_2": "Friends, pressure on the floor has never persuaded my district, and it will not begin with this bill.",
     "cue_3": "Friends, I am reading section five, and I ask you to read it too.",
-    "cue_4": "Friends, do not assume the roll before it is called. We are still listening.",
+    "cue_4": "Friends, do not assume the roll before it is called. We are listening.",
     "cue_5": "Friends, give a hesitant member the facts and a little patience.",
     "stage_ids": [
       "ST442"
@@ -244058,7 +244058,7 @@
     "verb": "block",
     "opponent_ids": null,
     "cue_1": "I will not be counted by a whip for either side, and members can explain that to their party.",
-    "cue_2": "Pressure on the floor has never persuaded my district, and it will not persuade me.",
+    "cue_2": "My district has never been moved by floor pressure, and neither am I.",
     "cue_3": "My voters sent me to read the bill, and I am reading it.",
     "cue_4": "Do not assume the roll before it is called.",
     "cue_5": "A hesitant member is not an opponent, and members who say so can explain it to the voters.",
@@ -244241,7 +244241,7 @@
     "suit": "Duplicitous",
     "verb": "block",
     "opponent_ids": null,
-    "cue_1": "Members who suspect the opposition of a bargain are welcome to name it.",
+    "cue_1": "Any member who suspects the opposition of striking a bargain may say so openly.",
     "cue_2": "I would never accuse the sponsors of haste. I only observe how quickly the vote was called.",
     "cue_3": "Perhaps the sponsors have not priced section five. They certainly have not shown it.",
     "cue_4": "A love of the shore from members who loved a harbor road is a curious thing.",
@@ -244364,7 +244364,7 @@
     "opponent_ids": [
       "OP67"
     ],
-    "cue_1": "My party votes as one against this bill as written. A wall that held in the last typhoon has earned its place. Does the member disagree?",
+    "cue_1": "My party votes as one against this bill as written. A wall that held a typhoon has earned its keep.",
     "cue_2": "My party believes a harbor should stand first and bloom second. Which member objects?",
     "cue_3": "Section five asks towns to pay before the sand has stayed one winter. Can this Assembly not agree on prudence?",
     "cue_4": "My party will support repairs to every wall in need, because a harbor must stand. Will the sponsors?",
@@ -244464,7 +244464,7 @@
     "opponent_ids": [
       "OP135"
     ],
-    "cue_1": "Friends, a coastal town cannot wait for a perfect bill. Will you help it hold what it still has?",
+    "cue_1": "Friends, a coastal town cannot wait for a perfect bill. Will you help it hold what it has left?",
     "cue_2": "Friends, the Coalition has listened to every side, and now it asks to be heard. Will you listen?",
     "cue_3": "Friends, a seawall protects one street, and a shore protects the whole town. Which would you give your own?",
     "cue_4": "Friends, the fishers lose their nursery beds each season. Will the sponsor help them keep what remains?",
@@ -244542,8 +244542,8 @@
     "cue_1": "The ministry measured the shore at each coastal town, and many have lost ground each season. Will you read the tables?",
     "cue_2": "Eelgrass beds hold more sand than bare bottom, and the fisheries records say where the young fish went. Which record do you doubt?",
     "cue_3": "A wall is rebuilt at each repair, and a nourished shore needs only top-ups. Have you compared the two?",
-    "cue_4": "Dune grass roots within a few seasons, and the survey shows it holding after storms. What do you offer in its place?",
-    "cue_5": "Section five shares the cost with towns that ask. Have you seen a cheaper plan that keeps the beach?",
+    "cue_4": "Dune grass is a modest thing, but the survey shows it holding through storms. What would you offer instead?",
+    "cue_5": "Towns that ask pay a share under section five. Can you point me to a cheaper plan that saves the beach?",
     "stage_ids": [
       "ST434"
     ],
@@ -244590,7 +244590,7 @@
       "OP135"
     ],
     "cue_1": "Fair, the sand will move. The tables say how far, and how often it returns.",
-    "cue_2": "Uncertainty in a young program is a reason to measure it, not to refuse it.",
+    "cue_2": "A young program is uncertain, and that calls for measuring it rather than turning it away.",
     "cue_3": "I do not claim habitats cost nothing. I claim they cost less over time, and the tables agree.",
     "cue_4": "The Budget Bureau can price section five, and I welcome it.",
     "cue_5": "Every figure I cite comes from a ministry, so you may check each one.",
@@ -244606,5 +244606,341 @@
     "cue_3_side": "For",
     "cue_4_side": "For",
     "cue_5_side": "For"
+  },
+  {
+    "cue_id": "OC10533",
+    "suit": "Earnest",
+    "verb": "attack",
+    "opponent_ids": null,
+    "cue_1": "Section three asks the towns for a yearly report on their shores. Has the member read what it requires?",
+    "cue_2": "I grew up beside a harbor like those on the Aomori coast. What does the member say to a town that is waiting?",
+    "cue_3": "Sand and eelgrass are patient work, and the Assembly is not. Can the member explain the rush?",
+    "cue_4": "The Aomori Coastal Town Coalition wrote to every member. Which line of the letter does the member answer?",
+    "cue_5": null,
+    "stage_ids": null,
+    "bill_ids": [
+      "BI69"
+    ],
+    "component_ids": null,
+    "cue_1_side": null,
+    "cue_2_side": null,
+    "cue_3_side": null,
+    "cue_4_side": null,
+    "cue_5_side": null
+  },
+  {
+    "cue_id": "OC10534",
+    "suit": "Earnest",
+    "verb": "block",
+    "opponent_ids": null,
+    "cue_1": "I am not against the coast. I ask only that we read section two before we promise anything.",
+    "cue_2": "A town that asks for help deserves a plain answer, and I mean to give one.",
+    "cue_3": "Please do not mistake my care for delay. A shore is easy to promise and hard to keep.",
+    "cue_4": null,
+    "cue_5": null,
+    "stage_ids": null,
+    "bill_ids": [
+      "BI69"
+    ],
+    "component_ids": null,
+    "cue_1_side": null,
+    "cue_2_side": null,
+    "cue_3_side": null,
+    "cue_4_side": null,
+    "cue_5_side": null
+  },
+  {
+    "cue_id": "OC10535",
+    "suit": "Earnest",
+    "verb": "gain",
+    "opponent_ids": null,
+    "cue_1": "I will walk the sea wall at Hachinohe with any member who wants to see it for themselves.",
+    "cue_2": "I will read every letter from the coastal towns, and I invite the Assembly to do the same.",
+    "cue_3": "Let me visit one harbor before the vote, and I will tell this chamber exactly what I find.",
+    "cue_4": null,
+    "cue_5": null,
+    "stage_ids": null,
+    "bill_ids": [
+      "BI69"
+    ],
+    "component_ids": null,
+    "cue_1_side": null,
+    "cue_2_side": null,
+    "cue_3_side": null,
+    "cue_4_side": null,
+    "cue_5_side": null
+  },
+  {
+    "cue_id": "OC10536",
+    "suit": "Emotional",
+    "verb": "attack",
+    "opponent_ids": null,
+    "cue_1": "A fisher in Imabetsu told me the beach is where three generations of the family walked! Does the member have an answer?",
+    "cue_2": "Every storm takes a little more of the shore, and families watch it go! Will the member watch too?",
+    "cue_3": "Somewhere a child asks why the sand is gone! What will the member say?",
+    "cue_4": null,
+    "cue_5": null,
+    "stage_ids": null,
+    "bill_ids": [
+      "BI69"
+    ],
+    "component_ids": null,
+    "cue_1_side": null,
+    "cue_2_side": null,
+    "cue_3_side": null,
+    "cue_4_side": null,
+    "cue_5_side": null
+  },
+  {
+    "cue_id": "OC10537",
+    "suit": "Emotional",
+    "verb": "block",
+    "opponent_ids": null,
+    "cue_1": "Do not tell the towns to wait another season! They have waited long enough, and they know it!",
+    "cue_2": "I will not be scolded for caring about a beach that is vanishing in front of us!",
+    "cue_3": null,
+    "cue_4": null,
+    "cue_5": null,
+    "stage_ids": null,
+    "bill_ids": [
+      "BI69"
+    ],
+    "component_ids": null,
+    "cue_1_side": null,
+    "cue_2_side": null,
+    "cue_3_side": null,
+    "cue_4_side": null,
+    "cue_5_side": null
+  },
+  {
+    "cue_id": "OC10538",
+    "suit": "Emotional",
+    "verb": "gain",
+    "opponent_ids": null,
+    "cue_1": "I carry the voices of the coast into this chamber, and I will not set them down!",
+    "cue_2": "Let every member remember a shore they loved as a child, and vote with that memory!",
+    "cue_3": "I feel the weight of this vote, and I think the Assembly feels it too!",
+    "cue_4": null,
+    "cue_5": null,
+    "stage_ids": null,
+    "bill_ids": [
+      "BI69"
+    ],
+    "component_ids": null,
+    "cue_1_side": null,
+    "cue_2_side": null,
+    "cue_3_side": null,
+    "cue_4_side": null,
+    "cue_5_side": null
+  },
+  {
+    "cue_id": "OC10539",
+    "suit": "Appeal",
+    "verb": "attack",
+    "opponent_ids": null,
+    "cue_1": "Friends, the coastal towns asked politely and waited patiently. Will the Assembly make them ask again?",
+    "cue_2": "Friends, a vote against the shore is a vote the harbors will remember. Is the member sure of it?",
+    "cue_3": "Friends, every member here has a coast in their district, or a cousin who does. Why act as if it were far away?",
+    "cue_4": null,
+    "cue_5": null,
+    "stage_ids": null,
+    "bill_ids": [
+      "BI69"
+    ],
+    "component_ids": null,
+    "cue_1_side": null,
+    "cue_2_side": null,
+    "cue_3_side": null,
+    "cue_4_side": null,
+    "cue_5_side": null
+  },
+  {
+    "cue_id": "OC10540",
+    "suit": "Appeal",
+    "verb": "block",
+    "opponent_ids": null,
+    "cue_1": "Friends, I ask only for time to read before we act. Is that so much to ask of this Assembly?",
+    "cue_2": "Friends, a careful word is not an unkind one, and I hope the members will hear it so.",
+    "cue_3": null,
+    "cue_4": null,
+    "cue_5": null,
+    "stage_ids": null,
+    "bill_ids": [
+      "BI69"
+    ],
+    "component_ids": null,
+    "cue_1_side": null,
+    "cue_2_side": null,
+    "cue_3_side": null,
+    "cue_4_side": null,
+    "cue_5_side": null
+  },
+  {
+    "cue_id": "OC10541",
+    "suit": "Appeal",
+    "verb": "gain",
+    "opponent_ids": null,
+    "cue_1": "Friends, let us find the part of this bill that every member can accept, and begin there.",
+    "cue_2": "Friends, I believe this Assembly can agree on the shore if we speak plainly. Shall we try?",
+    "cue_3": null,
+    "cue_4": null,
+    "cue_5": null,
+    "stage_ids": null,
+    "bill_ids": [
+      "BI69"
+    ],
+    "component_ids": null,
+    "cue_1_side": null,
+    "cue_2_side": null,
+    "cue_3_side": null,
+    "cue_4_side": null,
+    "cue_5_side": null
+  },
+  {
+    "cue_id": "OC10542",
+    "suit": "Data Driven",
+    "verb": "attack",
+    "opponent_ids": null,
+    "cue_1": "Section five names a share for the towns. Which figure does the member rely on, and who published it?",
+    "cue_2": null,
+    "cue_3": null,
+    "cue_4": null,
+    "cue_5": null,
+    "stage_ids": null,
+    "bill_ids": [
+      "BI69"
+    ],
+    "component_ids": null,
+    "cue_1_side": null,
+    "cue_2_side": null,
+    "cue_3_side": null,
+    "cue_4_side": null,
+    "cue_5_side": null
+  },
+  {
+    "cue_id": "OC10543",
+    "suit": "Data Driven",
+    "verb": "block",
+    "opponent_ids": null,
+    "cue_1": "The shoreline survey is public, and I invite the members to check its method before they judge my words.",
+    "cue_2": null,
+    "cue_3": null,
+    "cue_4": null,
+    "cue_5": null,
+    "stage_ids": null,
+    "bill_ids": [
+      "BI69"
+    ],
+    "component_ids": null,
+    "cue_1_side": null,
+    "cue_2_side": null,
+    "cue_3_side": null,
+    "cue_4_side": null,
+    "cue_5_side": null
+  },
+  {
+    "cue_id": "OC10544",
+    "suit": "Data Driven",
+    "verb": "gain",
+    "opponent_ids": null,
+    "cue_1": "I will table the survey results beside the bill, so that every member argues from the same page.",
+    "cue_2": null,
+    "cue_3": null,
+    "cue_4": null,
+    "cue_5": null,
+    "stage_ids": null,
+    "bill_ids": [
+      "BI69"
+    ],
+    "component_ids": null,
+    "cue_1_side": null,
+    "cue_2_side": null,
+    "cue_3_side": null,
+    "cue_4_side": null,
+    "cue_5_side": null
+  },
+  {
+    "cue_id": "OC10545",
+    "suit": "Divisive",
+    "verb": "attack",
+    "opponent_ids": null,
+    "cue_1": "Members who speak of the coast only before an election can explain to the harbors why they stayed silent in between.",
+    "cue_2": null,
+    "cue_3": null,
+    "cue_4": null,
+    "cue_5": null,
+    "stage_ids": null,
+    "bill_ids": [
+      "BI69"
+    ],
+    "component_ids": null,
+    "cue_1_side": null,
+    "cue_2_side": null,
+    "cue_3_side": null,
+    "cue_4_side": null,
+    "cue_5_side": null
+  },
+  {
+    "cue_id": "OC10546",
+    "suit": "Duplicitous",
+    "verb": "attack",
+    "opponent_ids": null,
+    "cue_1": "It is curious how many members love the shore until a bill arrives. Which of them will admit it?",
+    "cue_2": null,
+    "cue_3": null,
+    "cue_4": null,
+    "cue_5": null,
+    "stage_ids": null,
+    "bill_ids": [
+      "BI69"
+    ],
+    "component_ids": null,
+    "cue_1_side": null,
+    "cue_2_side": null,
+    "cue_3_side": null,
+    "cue_4_side": null,
+    "cue_5_side": null
+  },
+  {
+    "cue_id": "OC10547",
+    "suit": "Duplicitous",
+    "verb": "block",
+    "opponent_ids": null,
+    "cue_1": "I would never question a colleague's motives. I merely wonder why the amendments arrived so late.",
+    "cue_2": null,
+    "cue_3": null,
+    "cue_4": null,
+    "cue_5": null,
+    "stage_ids": null,
+    "bill_ids": [
+      "BI69"
+    ],
+    "component_ids": null,
+    "cue_1_side": null,
+    "cue_2_side": null,
+    "cue_3_side": null,
+    "cue_4_side": null,
+    "cue_5_side": null
+  },
+  {
+    "cue_id": "OC10548",
+    "suit": "Duplicitous",
+    "verb": "gain",
+    "opponent_ids": null,
+    "cue_1": "Perhaps a quiet word with the sponsors would settle everything, and I would be glad to arrange one.",
+    "cue_2": null,
+    "cue_3": null,
+    "cue_4": null,
+    "cue_5": null,
+    "stage_ids": null,
+    "bill_ids": [
+      "BI69"
+    ],
+    "component_ids": null,
+    "cue_1_side": null,
+    "cue_2_side": null,
+    "cue_3_side": null,
+    "cue_4_side": null,
+    "cue_5_side": null
   }
 ]

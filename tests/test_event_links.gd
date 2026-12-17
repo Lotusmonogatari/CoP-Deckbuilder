@@ -84,3 +84,17 @@ func test_delegate_reaches_the_person_who_was_sent() -> void:
 func test_a_row_reads_its_who_cell() -> void:
 	assert_eq(EventLinks.staff_loyalty_who_of({"staff_loyalty_who": " SF03 "}), "SF03")
 	assert_eq(StatuteBook.staff_loyalty_who({}), "")
+
+
+# EV150 choice C (Aomori coastal bill): the staff member picked to draft it is
+# the only one whose Loyalty falls (Cameron, 2026-12-17).
+func test_ev150_choice_c_sends_one_person_and_hits_only_them() -> void:
+	var row: Dictionary = {}
+	for choice in DataDB.event_choices:
+		if str(choice.get("event_id")) == "EV150" and str(choice.get("choice")) == "C":
+			row = choice
+	assert_false(row.is_empty(), "EV150 C exists")
+	assert_false(str(row.get("delegate_role", "")).is_empty(), "C asks the player to pick a staff member")
+	assert_eq(EventLinks.staff_loyalty_who_of(row), "delegate")
+	assert_lt(int(row.get("staff_loyalty", 0)), 0, "the pick loses Loyalty")
+	assert_eq(EventLinks.loyalty_targets("delegate", _members(), "SF09"), ["SF09"])

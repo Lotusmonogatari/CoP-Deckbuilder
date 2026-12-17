@@ -2839,5 +2839,31 @@
     "to_date": null,
     "yearly": null,
     "location": null
+  },
+  {
+    "ticker_id": "TK219",
+    "condition_type": "law",
+    "condition_target": "BI69",
+    "condition_op": "passed",
+    "condition_value": null,
+    "text_en": "Parliament passes the Coastal Shoreline Restoration Act. Fishers cheer the new beds, and mayors ask who pays for the sand. - Sapporo Daily ☼",
+    "weekdays": null,
+    "from_date": null,
+    "to_date": null,
+    "yearly": null,
+    "location": null
+  },
+  {
+    "ticker_id": "TK220",
+    "condition_type": "law",
+    "condition_target": "BI69",
+    "condition_op": "failed",
+    "condition_value": null,
+    "text_en": "The shoreline bill falls short, and the Aomori coastal towns say the sea will not wait for the next Assembly. - Yezo Political Insider ☼",
+    "weekdays": null,
+    "from_date": null,
+    "to_date": null,
+    "yearly": null,
+    "location": null
   }
 ]
