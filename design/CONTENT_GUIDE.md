@@ -269,6 +269,7 @@ An event is a screen of flavor text with two to four fixed choices; each choice 
 | Dues Δ | A negative number writes down the carried balance |
 | **Accusation** (2026-12-17) | A hand-made claim ID (`H09`, a Claims row with Source Hand-made) that the choice lodges as a Rumor! or Scandal! when taken. The claim names its own Accuser. Say in the choice text that the person will say so publicly: no surprise accusations |
 | **Staff Loyalty** (2026-12-17) | A whole number added to **every hired person's** Loyalty when the choice is taken (a cost is negative, within -30 to +15). This is how "asking the staff to work extra" is priced: the choice text is flavor, the Loyalty is the cost, and no wage is withheld. A line tells the player afterward; say the cost in the choice text beforehand. Pair it with `Needs` `office_staff_hired` so the choice shows only when someone is hired, or a player with no staff gets the benefit for free |
+| **Staff Loyalty Who** (2026-12-17) | Optional: who the Staff Loyalty change is for. Blank = every hired person; a staff ID (`SF03`); a role name (`Media Spokesperson`, everyone hired in that role); or `delegate` (the person this choice sent, needs a Delegate Role). Someone who is not hired is not reached and no line is shown. Needs a Staff Loyalty number; the exporter checks the ID, role and word |
 
 **Event levels today:** LV98 Radio Debate (ST271), LV99 Radio Call-In Hour (ST272), LV100 the Fisheries Cooperative's meeting at the harbor (ST29, OP121 pinned in `data/level_opponent_overrides.json`), LV101 Campus Q&A (ST273, the three Students United members); started by EV51-EV53 and by the converted EV36 A, EV27 A and EV50 A.
 
@@ -579,6 +580,6 @@ In a level locked to a protagonist, the other protagonists are also drawn into i
 
 | Where | How |
 |---|---|
-| **Law Effects** | An optional **Staff Loyalty** column (header M): a whole number added to every hired person's Loyalty when the law's row applies (a cost is negative). Say it in the Library page or ticker so the player is not surprised |
+| **Law Effects** | Optional **Staff Loyalty** (header M) and **Staff Loyalty Who** (header N) columns: a whole number added to the Loyalty of everyone hired, or of the named staff ID or role, when the law's row applies (a cost is negative; `delegate` is not allowed here). Say it in the Library page or ticker so the player is not surprised |
 | **Rumors and Scandals** | A claim that stands (or is half-answered) takes every hired person's Loyalty down by the Balance rows `Rumor Penalty Staff Loyalty` (draft 2) and `Scandal Penalty Staff Loyalty` (draft 5), half when half-cleared. The card says so before the player answers ("If it stands, every member of your staff loses N Loyalty"), shown only when someone is hired. Cameron tunes the numbers |
 | **A sponsored level's deadline** | A level that a Decision! scene unlocked (`unlock:LVxx`) and that has a deadline scene (Follow If `level_not_played`) shows "Move this bill by {date}" in its row of the Levels list until it is played. The Scandal! and the scene are the consequence |

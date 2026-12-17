@@ -5334,7 +5334,7 @@ func apply_event_choice(event_id: String, letter: String, delegate_id: String = 
 		lines.append_array(_start_scene_activations(scene, letter))
 	if not scene.is_empty():
 		lines.append_array(_campaign_scene_answered(scene, chosen, letter))
-	lines.append_array(_apply_event_links(chosen))
+	lines.append_array(_apply_event_links(chosen, delegate_id))
 	check_crisis_triggers()
 	return {"ok": true, "result_text": fill_scene_text(event_id, str(chosen.get("result_text", ""))), "lines": lines,
 		"chips": chips, "revealed": revealed, "hours": hours,
@@ -5343,16 +5343,34 @@ func apply_event_choice(event_id: String, letter: String, delegate_id: String = 
 
 ## What an answered event choice does through its link columns (2026-12-17): lodges its hand-made Rumor! or Scandal!, moves every
 ## hired person's Loyalty (2026-12-17). Returns the lines that tell the player.
-func _apply_event_links(choice: Dictionary) -> Array[String]:
+func _apply_event_links(choice: Dictionary, delegate_id: String = "") -> Array[String]:
 	var lines: Array[String] = []
 	var claim_id := EventLinks.accusation_of(choice)
 	if not claim_id.is_empty():
 		queue_hand_made_accusation(claim_id)
 	var loyalty := EventLinks.staff_loyalty_of(choice)
-	if loyalty != 0 and not staff_members().is_empty():
-		for member: Dictionary in staff_members():
-			staff_loyalty_add(str(member["staff_id"]), loyalty)
-		lines.append(Text.say("event.link.staff_loyalty", {"change": ("+" if loyalty > 0 else "") + str(loyalty)}))
+	if loyalty != 0:
+		lines.append_array(_staff_loyalty_change(EventLinks.staff_loyalty_who_of(choice), loyalty, delegate_id))
+	return lines
+
+
+## Moves the Loyalty of the people a Staff Loyalty cell names (everyone hired, one person, a role, or the person sent); the line that tells
+## the player ("" lines when nobody is reached).
+func _staff_loyalty_change(who: String, change: int, delegate_id: String = "") -> Array[String]:
+	var lines: Array[String] = []
+	var reached := EventLinks.loyalty_targets(who, staff_members(), delegate_id)
+	if reached.is_empty():
+		return lines
+	for id: String in reached:
+		staff_loyalty_add(id, change)
+	var shown := ("+" if change > 0 else "") + str(change)
+	if who.is_empty():
+		lines.append(Text.say("event.link.staff_loyalty", {"change": shown}))
+	else:
+		var names: Array[String] = []
+		for id: String in reached:
+			names.append(str(DataDB.get_staff(id).get("name", id)))
+		lines.append(Text.say("event.link.staff_loyalty_one", {"name": ", ".join(names), "change": shown}))
 	return lines
 
 
@@ -8843,8 +8861,7 @@ func _apply_law_effect_rows(rows: Array) -> void:
 			campaign_fund = maxi(0, campaign_fund + fund_delta)
 		var staff_delta := StatuteBook.staff_loyalty_delta(row)
 		if staff_delta != 0:
-			for member: Dictionary in staff_members():
-				staff_loyalty_add(str(member["staff_id"]), staff_delta)
+			_staff_loyalty_change(StatuteBook.staff_loyalty_who(row), staff_delta)
 
 
 ## Every segment favorability change goes through here, clamped 0-100

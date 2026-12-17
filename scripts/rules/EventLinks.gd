@@ -20,3 +20,25 @@ static func staff_loyalty_of(choice: Dictionary) -> int:
 static func has_links(choice: Dictionary) -> bool:
 	return not accusation_of(choice).is_empty() or staff_loyalty_of(choice) != 0
 
+
+## The word for "the person this choice sent" in a Staff Loyalty Who cell.
+const DELEGATE := "delegate"
+
+
+## Who a Staff Loyalty change is for: blank (every hired person), a staff ID (SF03), a role name (everyone hired in that role) or
+## `delegate` (the person the choice sent; Event Choices only). 2026-12-17.
+static func staff_loyalty_who_of(row: Dictionary) -> String:
+	var raw: Variant = row.get("staff_loyalty_who")
+	return "" if raw == null else str(raw).strip_edges()
+
+
+## The hired people a Staff Loyalty change reaches. `members` is GameState.staff_members() ({staff_id, role, ...}); `delegate_id` is the
+## person the choice sent ("" when nobody was sent). A person who is not hired is not reached.
+static func loyalty_targets(who: String, members: Array, delegate_id: String = "") -> Array[String]:
+	var out: Array[String] = []
+	for member: Variant in members:
+		var id := str((member as Dictionary).get("staff_id", ""))
+		var role := str((member as Dictionary).get("role", ""))
+		if who.is_empty() or who == id or who == role or (who.to_lower() == DELEGATE and not delegate_id.is_empty() and id == delegate_id):
+			out.append(id)
+	return out

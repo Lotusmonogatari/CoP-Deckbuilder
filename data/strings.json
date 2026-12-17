@@ -14089,5 +14089,12 @@
     "english": "Move this bill by {date}.",
     "placeholders": "date",
     "notes": "Claude's draft 2026-12-17"
+  },
+  {
+    "key": "event.link.staff_loyalty_one",
+    "where": "Event Choices: the line after a choice that moves one person's Loyalty",
+    "english": "{name}'s Loyalty changes by {change}.",
+    "placeholders": "name, change",
+    "notes": "Claude's draft 2026-12-17"
   }
 ]

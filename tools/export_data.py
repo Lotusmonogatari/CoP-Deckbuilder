@@ -432,6 +432,7 @@ SHEETS = {
             ("XP", "xp", "num"),
             ("Campaign fund", "campaign_fund", "num"),   # optional: what a law adds to (or takes from) the campaign fund, in 円
             ("Staff Loyalty", "staff_loyalty", "num"),   # optional (2026-12-17): what a law adds to (or takes from) every hired person's Loyalty
+            ("Staff Loyalty Who", "staff_loyalty_who", "str"),   # optional: one staff ID or role instead of everyone
             ("Note", "note", "str"),
         ],
     },
@@ -1385,12 +1386,13 @@ SHEETS = {
             # every hired person's Loyalty (see EventLinks.gd).
             ("Accusation", "accusation", "str"),
             ("Staff Loyalty", "staff_loyalty", "int"),
+            ("Staff Loyalty Who", "staff_loyalty_who", "str"),
         ],
         "optional": ["Starts Level", "Commitment", "Promise Kept", "Promise Broken", "Promise Kept Text",
                      "Delegate Role", "Delegate Hours",
                      "Task Pool Family", "Task Pool Change", "Task Pool Days", "Location",
                      "Campaign Fund Delta", "Donate Funds", "Lend Campaign Staff Weeks", "Favor Owed", "Needs",
-                     "Accusation", "Staff Loyalty"],
+                     "Accusation", "Staff Loyalty", "Staff Loyalty Who"],
     },
     # Decision scenes (2026-11-21, Cameron): the calendar's own DECISION! moments. A scene names the event that holds its title,
     # flavor, choices and effects, says whether it is Mandatory (opens by itself and moves you) or Optional (opened from the Events
@@ -6227,6 +6229,7 @@ def check_staff_item_and_driver_tables(data, report):
             report.error("Event Choices", f"{row.get('event_id')} {row.get('choice')}: a Task Pool Family needs a Task Pool Change")
     # Links to other mechanics (2026-12-17): a hand-made claim and a Loyalty change for every hired person.
     hand_made = {str(c.get("claim_id")) for c in data.get("claims", []) if c.get("source") == "Hand-made"}
+    staff_ids_and_roles = {str(r.get("staff_id")) for r in data.get("staff", [])} | {str(r.get("role")) for r in data.get("staff", [])}
     for row in data.get("event_choices", []):
         where = f"{row.get('event_id')} {row.get('choice')}"
         claim = row.get("accusation")
@@ -6235,6 +6238,22 @@ def check_staff_item_and_driver_tables(data, report):
         loyalty = row.get("staff_loyalty")
         if loyalty is not None and not -30 <= int(loyalty) <= 15:
             report.error("Event Choices", f"{where}: Staff Loyalty {loyalty} is outside the week's own limit (-30 to +15)")
+        who = row.get("staff_loyalty_who")
+        if who not in (None, ""):
+            if loyalty is None:
+                report.error("Event Choices", f"{where}: Staff Loyalty Who '{who}' needs a Staff Loyalty number")
+            elif str(who).lower() == "delegate":
+                if not row.get("delegate_role"):
+                    report.error("Event Choices", f"{where}: Staff Loyalty Who 'delegate' needs a Delegate Role (someone has to be sent)")
+            elif str(who) not in staff_ids_and_roles:
+                report.error("Event Choices", f"{where}: Staff Loyalty Who '{who}' is not a staff ID, a staff role or 'delegate'")
+    for row in data.get("law_effects", []):
+        who = row.get("staff_loyalty_who")
+        if who not in (None, ""):
+            if row.get("staff_loyalty") is None:
+                report.error("Law Effects", f"{row.get('law_id')}: Staff Loyalty Who '{who}' needs a Staff Loyalty number")
+            elif str(who) not in staff_ids_and_roles:
+                report.error("Law Effects", f"{row.get('law_id')}: Staff Loyalty Who '{who}' is not a staff ID or a staff role")
 
 
 def check_audit_gaps(data, report):

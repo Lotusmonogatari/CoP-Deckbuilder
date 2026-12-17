@@ -55,3 +55,32 @@ func test_a_law_row_reads_its_staff_loyalty() -> void:
 	assert_eq(StatuteBook.staff_loyalty_delta({"staff_loyalty": -3}), -3)
 	assert_eq(StatuteBook.staff_loyalty_delta({"staff_loyalty": null}), 0)
 	assert_eq(StatuteBook.staff_loyalty_delta({}), 0)
+
+
+func _members() -> Array:
+	return [{"staff_id": "SF01", "role": "Policy Research Assistant"}, {"staff_id": "SF05", "role": "Media Spokesperson"},
+		{"staff_id": "SF09", "role": "Media Spokesperson"}]
+
+
+func test_a_blank_who_reaches_everyone_hired() -> void:
+	assert_eq(EventLinks.loyalty_targets("", _members()), ["SF01", "SF05", "SF09"])
+	assert_eq(EventLinks.loyalty_targets("", []), [])
+
+
+func test_a_staff_id_reaches_only_that_person_and_only_when_hired() -> void:
+	assert_eq(EventLinks.loyalty_targets("SF05", _members()), ["SF05"])
+	assert_eq(EventLinks.loyalty_targets("SF20", _members()), [], "not hired")
+
+
+func test_a_role_reaches_everyone_in_that_role() -> void:
+	assert_eq(EventLinks.loyalty_targets("Media Spokesperson", _members()), ["SF05", "SF09"])
+
+
+func test_delegate_reaches_the_person_who_was_sent() -> void:
+	assert_eq(EventLinks.loyalty_targets("delegate", _members(), "SF09"), ["SF09"])
+	assert_eq(EventLinks.loyalty_targets("delegate", _members(), ""), [], "nobody was sent")
+
+
+func test_a_row_reads_its_who_cell() -> void:
+	assert_eq(EventLinks.staff_loyalty_who_of({"staff_loyalty_who": " SF03 "}), "SF03")
+	assert_eq(StatuteBook.staff_loyalty_who({}), "")

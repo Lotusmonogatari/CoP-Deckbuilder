@@ -207,6 +207,11 @@ static func staff_loyalty_delta(row: Dictionary) -> int:
 	return 0 if raw == null else int(raw)
 
 
+## Who a row's Staff Loyalty change is for (a staff ID or a role; blank = every hired person; 2026-12-17).
+static func staff_loyalty_who(row: Dictionary) -> String:
+	return EventLinks.staff_loyalty_who_of(row)
+
+
 ## How a party-tier organisation (Party Headquarters, Party Faction: the
 ## Boosters tab's tier "Party") reacts to a law, from where the PLAYER'S OWN
 ## party stood on the bill (2026-10-13, Cameron): it follows the party's lean,
