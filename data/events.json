@@ -3378,5 +3378,80 @@
       "BO31"
     ],
     "after_law": null
+  },
+  {
+    "event_id": "EV149",
+    "title": "The Coastal Towns Ask for a Meeting",
+    "flavor": "The Aomori Coastal Town Coalition, with a letter of support from the Fisheries Cooperative's harbor office, has sent Umi Sorazami with a folder of tide charts and a bag of rice crackers. The coalition wants the legislator's ear on coastal nourishment: new sand for the eroding beaches and living habitats along the shore. Sorazami asks for a meeting, and for a debate while there are still beaches to debate on.",
+    "trigger": "Dated",
+    "available": "Both",
+    "hours": 2,
+    "cost_funds": null,
+    "cost_xp": null,
+    "weight": null,
+    "cooldown_hours": null,
+    "min_district_awareness": null,
+    "min_national_awareness": null,
+    "image": "OUT_HARBOR_1; OUT_HARBOR_2",
+    "needs_dues_owed": null,
+    "on_date": "19.05.06",
+    "speaker_title": null,
+    "seasons": null,
+    "location": "District",
+    "needs_place": null,
+    "lead_organizations": [
+      "BO07"
+    ],
+    "after_law": null
+  },
+  {
+    "event_id": "EV150",
+    "title": "Sponsor the Shoreline Bill, or Pass",
+    "flavor": "The debate is over. The Aomori Coastal Town Coalition representative has put a draft bill on the table: sand for the eroding beaches and protected habitats for the shore. The Coalition asks you to sponsor it and to move it within three months. If you pass, or do not answer, the Coalition has said it will tell the towns so and the Fisheries Cooperative will hear it too. If you sponsor and the bill is not moved in three months, the Coalition will say that too.",
+    "trigger": "Followup",
+    "available": "Both",
+    "hours": 1,
+    "cost_funds": null,
+    "cost_xp": null,
+    "weight": null,
+    "cooldown_hours": null,
+    "min_district_awareness": null,
+    "min_national_awareness": null,
+    "image": "OUT_HARBOR_1; OUT_HARBOR_2",
+    "needs_dues_owed": null,
+    "on_date": null,
+    "speaker_title": null,
+    "seasons": null,
+    "location": "District",
+    "needs_place": null,
+    "lead_organizations": [
+      "BO07"
+    ],
+    "after_law": null
+  },
+  {
+    "event_id": "EV151",
+    "title": "The Coalition Reads Its Statement",
+    "flavor": "Three months have gone by and the shoreline bill has not been brought forward. The Aomori Coastal Town Coalition has called the reporters to the Fisheries Cooperative's harbor office, and and Umi Sorazami is holding a folder of tide charts and a copy of the sign-off sheet.",
+    "trigger": "Followup",
+    "available": "Both",
+    "hours": 1,
+    "cost_funds": null,
+    "cost_xp": null,
+    "weight": null,
+    "cooldown_hours": null,
+    "min_district_awareness": null,
+    "min_national_awareness": null,
+    "image": "OUT_HARBOR_1; OUT_HARBOR_2",
+    "needs_dues_owed": null,
+    "on_date": null,
+    "speaker_title": null,
+    "seasons": null,
+    "location": "District",
+    "needs_place": null,
+    "lead_organizations": [
+      "BO07"
+    ],
+    "after_law": null
   }
 ]

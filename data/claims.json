@@ -839,5 +839,29 @@
     "source": "Hand-made",
     "note": "Draft 2026-12-15: fired by DS29 (accusation:H08). Wording is my draft (modeled on H07, not given in the brief) and needs Cameron's check.",
     "accuser": "AC17"
+  },
+  {
+    "claim_id": "H09",
+    "kind": "Rumor!",
+    "claim_en": "{accuser_full} says people in the coastal towns are repeating that {player} sat through the Coalition's meeting, took the folder and walked away from the shoreline bill.",
+    "fits": [
+      "any"
+    ],
+    "target": "Player",
+    "source": "Hand-made",
+    "note": "Claude's draft 2026-12-17; fired by DS32 (accusation:H09)",
+    "accuser": "AC65"
+  },
+  {
+    "claim_id": "H10",
+    "kind": "Scandal!",
+    "claim_en": "{accuser_full} has the sign-off sheet showing {player} agreed to sponsor the shoreline bill, and says the bill has sat untouched since.",
+    "fits": [
+      "any"
+    ],
+    "target": "Player",
+    "source": "Hand-made",
+    "note": "Claude's draft 2026-12-17; fired by DS33 (accusation:H10)",
+    "accuser": "AC65"
   }
 ]

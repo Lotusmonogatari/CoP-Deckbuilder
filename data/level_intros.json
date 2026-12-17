@@ -2473,5 +2473,20 @@
     "level_id": "LV140",
     "role": "District Representative",
     "cue_text": "Noheji's orchards borrow pickers every autumn, and its families know the wage that follows. Hear the grower and the local picker before you commit."
+  },
+  {
+    "level_id": "LV141",
+    "role": "Policy Research Assistant",
+    "cue_text": "Know section two and the cost share in section five before you speak."
+  },
+  {
+    "level_id": "LV141",
+    "role": "Media Spokesperson",
+    "cue_text": "Reporters will ask about walls before habitats. Have both answers ready."
+  },
+  {
+    "level_id": "LV141",
+    "role": "District Representative",
+    "cue_text": "Remember which harbors and beaches in your district depend on this shore."
   }
 ]

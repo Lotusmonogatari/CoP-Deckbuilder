@@ -830,5 +830,18 @@
     "group_jp": null,
     "region": null,
     "manner": "Calm and hard to read; every sentence is on the record"
+  },
+  {
+    "accuser_id": "AC65",
+    "accuser": "Umi Sorazami",
+    "gender": null,
+    "title": "Lobbyist",
+    "group": "Aomori Coastal Town Coalition",
+    "tracked_org": "BO07",
+    "name_jp": "空座見海",
+    "romaji": "Sorazami Umi",
+    "group_jp": "青森県沿岸都市連合",
+    "region": "Aomori",
+    "manner": "Patient and exact; speaks in tide tables and takes notes at every meeting"
   }
 ]

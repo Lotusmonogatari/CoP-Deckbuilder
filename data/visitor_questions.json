@@ -107332,5 +107332,1166 @@
     "bill_ids": [
       "BI68"
     ]
+  },
+  {
+    "question_id": "VQ1338",
+    "visitor_ids": [
+      "VI195"
+    ],
+    "question_text": "Nourishment means trucking sand to a shore that keeps losing it. Who should pay for the first load?",
+    "choice_a": "The state, since the whole coast benefits.",
+    "choice_b": "The towns that ask, with a ceiling on the share.",
+    "choice_c": "Let the ministry price the first load and report.",
+    "choice_d": "Sand is wasted money. Rebuild the walls.",
+    "correct_choice": "A",
+    "response_right": "Then the towns can begin with hope.",
+    "response_wrong": "Walls crack. We have buried too many already.",
+    "reaction_right": "Brightens.",
+    "reaction_wrong": "Folds her arms.",
+    "effects_a": [
+      {
+        "target": "BO07",
+        "delta": 3
+      },
+      {
+        "target": "BO23",
+        "delta": -2
+      }
+    ],
+    "effects_b": [
+      {
+        "target": "BO23",
+        "delta": 3
+      },
+      {
+        "target": "BO04",
+        "delta": -1
+      }
+    ],
+    "effects_c": [
+      {
+        "target": "BO04",
+        "delta": 1
+      },
+      {
+        "target": "BO07",
+        "delta": 1
+      }
+    ],
+    "effects_d": [
+      {
+        "target": "BO07",
+        "delta": -3
+      },
+      {
+        "target": "BO18",
+        "delta": -1
+      }
+    ],
+    "commitment_a": null,
+    "commitment_b": null,
+    "commitment_c": [
+      {
+        "kind": "promise_hours",
+        "amount": 1,
+        "within": 48,
+        "for": "BO04"
+      }
+    ],
+    "commitment_d": null,
+    "response_a": "Then the towns can begin with hope.",
+    "response_b": "A ceiling is fair. Write it before towns pay.",
+    "response_c": "Price it honestly, and I will carry the number home.",
+    "response_d": "Walls crack. We have buried too many already.",
+    "reaction_a": "Brightens.",
+    "reaction_b": "Nods slowly.",
+    "reaction_c": "Takes notes.",
+    "reaction_d": "Folds her arms.",
+    "promise_kept_text_a": null,
+    "promise_kept_text_b": null,
+    "promise_kept_text_c": "You asked the ministry to price the first load of sand.",
+    "promise_kept_text_d": null,
+    "seasons": null,
+    "bill_ids": [
+      "BI69"
+    ]
+  },
+  {
+    "question_id": "VQ1339",
+    "visitor_ids": [
+      "VI195"
+    ],
+    "question_text": "Eelgrass beds shelter young fish, but they take years to grow. Will you wait for them?",
+    "choice_a": "Yes, and I will say so in committee.",
+    "choice_b": "Only if the walls are mended in the meantime.",
+    "choice_c": "I will ask what the survey shows.",
+    "choice_d": "Fishers should find another trade.",
+    "correct_choice": "B",
+    "response_right": "Fair. A town should not stand unguarded.",
+    "response_wrong": "The sea does not hear that, and neither do I.",
+    "reaction_right": "Considers it.",
+    "reaction_wrong": "Turns away.",
+    "effects_a": [
+      {
+        "target": "BO07",
+        "delta": 3
+      },
+      {
+        "target": "BO18",
+        "delta": -1
+      }
+    ],
+    "effects_b": [
+      {
+        "target": "BO18",
+        "delta": 2
+      },
+      {
+        "target": "BO07",
+        "delta": -1
+      }
+    ],
+    "effects_c": [
+      {
+        "target": "BO07",
+        "delta": 1
+      },
+      {
+        "target": "BO23",
+        "delta": 1
+      }
+    ],
+    "effects_d": [
+      {
+        "target": "BO07",
+        "delta": -4
+      }
+    ],
+    "commitment_a": null,
+    "commitment_b": null,
+    "commitment_c": null,
+    "commitment_d": null,
+    "response_a": "Then the fishers will remember your patience.",
+    "response_b": "Fair. A town should not stand unguarded.",
+    "response_c": "Good. I will send you the tables.",
+    "response_d": "The sea does not hear that, and neither do I.",
+    "reaction_a": "Smiles.",
+    "reaction_b": "Considers it.",
+    "reaction_c": "Hands over a folder.",
+    "reaction_d": "Turns away.",
+    "promise_kept_text_a": null,
+    "promise_kept_text_b": null,
+    "promise_kept_text_c": null,
+    "promise_kept_text_d": null,
+    "seasons": null,
+    "bill_ids": [
+      "BI69"
+    ]
+  },
+  {
+    "question_id": "VQ1340",
+    "visitor_ids": [
+      "VI195"
+    ],
+    "question_text": "Dune grass and pine belts hold the sand behind the beach. Should the bill pay for planting them?",
+    "choice_a": "Yes, planting is cheap and the belts last.",
+    "choice_b": "Only where a town agrees to tend them.",
+    "choice_c": "Fund a trial in a few towns first.",
+    "choice_d": "Planting is for gardeners, not the Assembly.",
+    "correct_choice": "C",
+    "response_right": "A trial will speak for itself.",
+    "response_wrong": "The Assembly funds harbors. Why not their shelter?",
+    "reaction_right": "Smiles.",
+    "reaction_wrong": "Frowns.",
+    "effects_a": [
+      {
+        "target": "BO18",
+        "delta": 3
+      },
+      {
+        "target": "BO23",
+        "delta": -2
+      }
+    ],
+    "effects_b": [
+      {
+        "target": "BO04",
+        "delta": 2
+      },
+      {
+        "target": "BO18",
+        "delta": -1
+      }
+    ],
+    "effects_c": [
+      {
+        "target": "BO23",
+        "delta": 1
+      },
+      {
+        "target": "BO18",
+        "delta": 1
+      }
+    ],
+    "effects_d": [
+      {
+        "target": "BO18",
+        "delta": -3
+      },
+      {
+        "target": "BO07",
+        "delta": -1
+      }
+    ],
+    "commitment_a": null,
+    "commitment_b": null,
+    "commitment_c": null,
+    "commitment_d": null,
+    "response_a": "Cheap, and the roots work every storm.",
+    "response_b": "Towns tend what they own. That is wise.",
+    "response_c": "A trial will speak for itself.",
+    "response_d": "The Assembly funds harbors. Why not their shelter?",
+    "reaction_a": "Brightens.",
+    "reaction_b": "Nods.",
+    "reaction_c": "Smiles.",
+    "reaction_d": "Frowns.",
+    "promise_kept_text_a": null,
+    "promise_kept_text_b": null,
+    "promise_kept_text_c": null,
+    "promise_kept_text_d": null,
+    "seasons": null,
+    "bill_ids": [
+      "BI69"
+    ]
+  },
+  {
+    "question_id": "VQ1341",
+    "visitor_ids": [
+      "VI195"
+    ],
+    "question_text": "Section five makes towns share the cost. How would you keep small towns from being priced out?",
+    "choice_a": "Set a ceiling on every town's share.",
+    "choice_b": "Let richer towns pay more, and poorer towns less.",
+    "choice_c": "Ask the Ministry of Finance for a fair table.",
+    "choice_d": "Towns that cannot pay should not ask.",
+    "correct_choice": "A",
+    "response_right": "A ceiling lets a mayor sleep at night.",
+    "response_wrong": "Then only rich towns keep their beaches.",
+    "reaction_right": "Relaxes.",
+    "reaction_wrong": "Stiffens.",
+    "effects_a": [
+      {
+        "target": "BO04",
+        "delta": 3
+      },
+      {
+        "target": "BO23",
+        "delta": -2
+      }
+    ],
+    "effects_b": [
+      {
+        "target": "BO23",
+        "delta": 3
+      },
+      {
+        "target": "BO04",
+        "delta": -2
+      }
+    ],
+    "effects_c": [
+      {
+        "target": "BO04",
+        "delta": 1
+      },
+      {
+        "target": "BO23",
+        "delta": 1
+      }
+    ],
+    "effects_d": [
+      {
+        "target": "BO04",
+        "delta": -3
+      },
+      {
+        "target": "BO18",
+        "delta": -1
+      }
+    ],
+    "commitment_a": null,
+    "commitment_b": null,
+    "commitment_c": [
+      {
+        "kind": "promise_hours",
+        "amount": 1,
+        "within": 72,
+        "for": "BO23"
+      }
+    ],
+    "commitment_d": null,
+    "response_a": "A ceiling lets a mayor sleep at night.",
+    "response_b": "Then the Assembly must name who is rich.",
+    "response_c": "Ask them. I will bring the towns' own figures.",
+    "response_d": "Then only rich towns keep their beaches.",
+    "reaction_a": "Relaxes.",
+    "reaction_b": "Raises an eyebrow.",
+    "reaction_c": "Nods.",
+    "reaction_d": "Stiffens.",
+    "promise_kept_text_a": null,
+    "promise_kept_text_b": null,
+    "promise_kept_text_c": "You asked the Ministry of Finance for a fair table of shares.",
+    "promise_kept_text_d": null,
+    "seasons": null,
+    "bill_ids": [
+      "BI69"
+    ]
+  },
+  {
+    "question_id": "VQ1342",
+    "visitor_ids": [
+      "VI195"
+    ],
+    "question_text": "Which towns should receive nourishment first, and who decides?",
+    "choice_a": "The towns with the worst loss, chosen by the ministry.",
+    "choice_b": "The towns that asked first, in order.",
+    "choice_c": "A joint panel of mayors and fishers.",
+    "choice_d": "The towns that can repay it fastest.",
+    "correct_choice": "C",
+    "response_right": "A panel that hears both has my trust.",
+    "response_wrong": "Then the sea picks the winners, not the Assembly.",
+    "reaction_right": "Smiles.",
+    "reaction_wrong": "Shakes her head.",
+    "effects_a": [
+      {
+        "target": "BO07",
+        "delta": 2
+      },
+      {
+        "target": "BO04",
+        "delta": -1
+      }
+    ],
+    "effects_b": [
+      {
+        "target": "BO04",
+        "delta": 3
+      },
+      {
+        "target": "BO07",
+        "delta": -2
+      }
+    ],
+    "effects_c": [
+      {
+        "target": "BO04",
+        "delta": 1
+      },
+      {
+        "target": "BO07",
+        "delta": 1
+      }
+    ],
+    "effects_d": [
+      {
+        "target": "BO23",
+        "delta": 2
+      },
+      {
+        "target": "BO07",
+        "delta": -3
+      }
+    ],
+    "commitment_a": null,
+    "commitment_b": null,
+    "commitment_c": null,
+    "commitment_d": null,
+    "response_a": "Then the ministry must walk each shore itself.",
+    "response_b": "First come, first served can leave the worst behind.",
+    "response_c": "A panel that hears both has my trust.",
+    "response_d": "Then the sea picks the winners, not the Assembly.",
+    "reaction_a": "Nods.",
+    "reaction_b": "Hesitates.",
+    "reaction_c": "Smiles.",
+    "reaction_d": "Shakes her head.",
+    "promise_kept_text_a": null,
+    "promise_kept_text_b": null,
+    "promise_kept_text_c": null,
+    "promise_kept_text_d": null,
+    "seasons": null,
+    "bill_ids": [
+      "BI69"
+    ]
+  },
+  {
+    "question_id": "VQ1343",
+    "visitor_ids": [
+      "VI195"
+    ],
+    "question_text": "The Coalition spans many towns. Would you meet its mayors and fishers together?",
+    "choice_a": "Gladly, in the room where the plan is written.",
+    "choice_b": "Separately, so each can speak plainly.",
+    "choice_c": "Send me a letter, and I will read it.",
+    "choice_d": "I have no time for another meeting.",
+    "correct_choice": "A",
+    "response_right": "Then the towns will remember who came.",
+    "response_wrong": "Then the towns will know they were not heard.",
+    "reaction_right": "Brightens.",
+    "reaction_wrong": "Closes her folder.",
+    "effects_a": [
+      {
+        "target": "BO07",
+        "delta": 2
+      },
+      {
+        "target": "BO04",
+        "delta": 2
+      },
+      {
+        "target": "BO23",
+        "delta": -1
+      }
+    ],
+    "effects_b": [
+      {
+        "target": "BO04",
+        "delta": 1
+      },
+      {
+        "target": "BO07",
+        "delta": 1
+      }
+    ],
+    "effects_c": [
+      {
+        "target": "BO18",
+        "delta": 1
+      },
+      {
+        "target": "BO07",
+        "delta": -1
+      }
+    ],
+    "effects_d": [
+      {
+        "target": "BO07",
+        "delta": -2
+      },
+      {
+        "target": "BO04",
+        "delta": -2
+      }
+    ],
+    "commitment_a": [
+      {
+        "kind": "promise_hours",
+        "amount": 1,
+        "within": 96,
+        "for": "BO04"
+      }
+    ],
+    "commitment_b": null,
+    "commitment_c": null,
+    "commitment_d": null,
+    "response_a": "Then the towns will remember who came.",
+    "response_b": "Plain speech is fair. I will arrange it.",
+    "response_c": "I will write one worth reading.",
+    "response_d": "Then the towns will know they were not heard.",
+    "reaction_a": "Brightens.",
+    "reaction_b": "Considers it.",
+    "reaction_c": "Shrugs.",
+    "reaction_d": "Closes her folder.",
+    "promise_kept_text_a": "You said you would meet the Coalition's mayors and fishers together.",
+    "promise_kept_text_b": null,
+    "promise_kept_text_c": null,
+    "promise_kept_text_d": null,
+    "seasons": null,
+    "bill_ids": [
+      "BI69"
+    ]
+  },
+  {
+    "question_id": "VQ1344",
+    "visitor_ids": [
+      "VI68"
+    ],
+    "question_text": "Fishing boats need deep harbors, and nursery beds need shallow, grassy water. Which comes first?",
+    "choice_a": "Nursery beds, since the fish feed the harbors.",
+    "choice_b": "Deep harbors, since ships carry the catch.",
+    "choice_c": "Both, with the ministry drawing the line.",
+    "choice_d": "Neither, since the market decides.",
+    "correct_choice": "A",
+    "response_right": "The harbor lives on what the shallows raise.",
+    "response_wrong": "The market does not plant eelgrass.",
+    "reaction_right": "Nods.",
+    "reaction_wrong": "Looks away.",
+    "effects_a": [
+      {
+        "target": "BO07",
+        "delta": 3
+      },
+      {
+        "target": "BO05",
+        "delta": -2
+      }
+    ],
+    "effects_b": [
+      {
+        "target": "BO05",
+        "delta": 3
+      },
+      {
+        "target": "BO07",
+        "delta": -1
+      }
+    ],
+    "effects_c": [
+      {
+        "target": "BO07",
+        "delta": 1
+      },
+      {
+        "target": "BO05",
+        "delta": 1
+      }
+    ],
+    "effects_d": [
+      {
+        "target": "BO07",
+        "delta": -3
+      },
+      {
+        "target": "BO05",
+        "delta": -1
+      }
+    ],
+    "commitment_a": null,
+    "commitment_b": null,
+    "commitment_c": null,
+    "commitment_d": null,
+    "response_a": "The harbor lives on what the shallows raise.",
+    "response_b": "A harbor that cannot take a ship is a pond.",
+    "response_c": "Draw it carefully, and I will help.",
+    "response_d": "The market does not plant eelgrass.",
+    "reaction_a": "Nods.",
+    "reaction_b": "Frowns slightly.",
+    "reaction_c": "Takes notes.",
+    "reaction_d": "Looks away.",
+    "promise_kept_text_a": null,
+    "promise_kept_text_b": null,
+    "promise_kept_text_c": null,
+    "promise_kept_text_d": null,
+    "seasons": null,
+    "bill_ids": [
+      "BI69"
+    ]
+  },
+  {
+    "question_id": "VQ1345",
+    "visitor_ids": [
+      "VI182"
+    ],
+    "question_text": "Scallop spat settles on eelgrass. Would you protect a bed before a ferry dock?",
+    "choice_a": "Yes, the bed feeds more families than a dock.",
+    "choice_b": "The dock first, with a bed beside it.",
+    "choice_c": "Let a survey show where each belongs.",
+    "choice_d": "Scallops will find another shore.",
+    "correct_choice": "A",
+    "response_right": "Spat does not wait for a dock.",
+    "response_wrong": "They will not. Neither will we.",
+    "reaction_right": "Smiles.",
+    "reaction_wrong": "Stiffens.",
+    "effects_a": [
+      {
+        "target": "BO07",
+        "delta": 3
+      },
+      {
+        "target": "BO25",
+        "delta": -2
+      }
+    ],
+    "effects_b": [
+      {
+        "target": "BO25",
+        "delta": 3
+      },
+      {
+        "target": "BO07",
+        "delta": -2
+      }
+    ],
+    "effects_c": [
+      {
+        "target": "BO07",
+        "delta": 1
+      },
+      {
+        "target": "BO25",
+        "delta": 1
+      }
+    ],
+    "effects_d": [
+      {
+        "target": "BO07",
+        "delta": -3
+      },
+      {
+        "target": "BO25",
+        "delta": -1
+      }
+    ],
+    "commitment_a": null,
+    "commitment_b": null,
+    "commitment_c": null,
+    "commitment_d": null,
+    "response_a": "Spat does not wait for a dock.",
+    "response_b": "Beside it is better than under it.",
+    "response_c": "A survey will show the bed.",
+    "response_d": "They will not. Neither will we.",
+    "reaction_a": "Smiles.",
+    "reaction_b": "Nods.",
+    "reaction_c": "Hands over a note.",
+    "reaction_d": "Stiffens.",
+    "promise_kept_text_a": null,
+    "promise_kept_text_b": null,
+    "promise_kept_text_c": null,
+    "promise_kept_text_d": null,
+    "seasons": null,
+    "bill_ids": [
+      "BI69"
+    ]
+  },
+  {
+    "question_id": "VQ1346",
+    "visitor_ids": [
+      "VI188"
+    ],
+    "question_text": "Shipping wants dredged channels, and living shores want quiet water. Who gives way?",
+    "choice_a": "Shipping, in the bays where habitats are planted.",
+    "choice_b": "The habitats, wherever a channel is needed.",
+    "choice_c": "Chart both and let the ministry decide.",
+    "choice_d": "Neither should be asked to give way.",
+    "correct_choice": "B",
+    "response_right": "Channels pay the harbor's bills.",
+    "response_wrong": "Then someone else will decide.",
+    "reaction_right": "Folds his hands.",
+    "reaction_wrong": "Frowns.",
+    "effects_a": [
+      {
+        "target": "BO07",
+        "delta": 3
+      },
+      {
+        "target": "BO05",
+        "delta": -2
+      }
+    ],
+    "effects_b": [
+      {
+        "target": "BO05",
+        "delta": 3
+      },
+      {
+        "target": "BO07",
+        "delta": -2
+      }
+    ],
+    "effects_c": [
+      {
+        "target": "BO07",
+        "delta": 1
+      },
+      {
+        "target": "BO05",
+        "delta": 1
+      }
+    ],
+    "effects_d": [
+      {
+        "target": "BO07",
+        "delta": -2
+      },
+      {
+        "target": "BO05",
+        "delta": -2
+      }
+    ],
+    "commitment_a": null,
+    "commitment_b": null,
+    "commitment_c": null,
+    "commitment_d": null,
+    "response_a": "Quiet bays are worth a longer route.",
+    "response_b": "Channels pay the harbor's bills.",
+    "response_c": "A chart is a fair beginning.",
+    "response_d": "Then someone else will decide.",
+    "reaction_a": "Nods.",
+    "reaction_b": "Folds his hands.",
+    "reaction_c": "Takes notes.",
+    "reaction_d": "Frowns.",
+    "promise_kept_text_a": null,
+    "promise_kept_text_b": null,
+    "promise_kept_text_c": null,
+    "promise_kept_text_d": null,
+    "seasons": null,
+    "bill_ids": [
+      "BI69"
+    ]
+  },
+  {
+    "question_id": "VQ1347",
+    "visitor_ids": [
+      "VI65"
+    ],
+    "question_text": "Constituents write to my office about flooded roads. Should the bill name a deadline for the first towns?",
+    "choice_a": "Yes, so the first towns are not forgotten.",
+    "choice_b": "No, a deadline may force a poor plan.",
+    "choice_c": "Ask the ministry what it can deliver.",
+    "choice_d": "Roads flood. Nothing helps.",
+    "correct_choice": "A",
+    "response_right": "Voters remember a date.",
+    "response_wrong": "Then I will tell them you said so.",
+    "reaction_right": "Smiles.",
+    "reaction_wrong": "Shuts his folder.",
+    "effects_a": [
+      {
+        "target": "BO18",
+        "delta": 3
+      },
+      {
+        "target": "BO23",
+        "delta": -2
+      }
+    ],
+    "effects_b": [
+      {
+        "target": "BO23",
+        "delta": 3
+      },
+      {
+        "target": "BO18",
+        "delta": -1
+      }
+    ],
+    "effects_c": [
+      {
+        "target": "BO18",
+        "delta": 1
+      },
+      {
+        "target": "BO23",
+        "delta": 1
+      }
+    ],
+    "effects_d": [
+      {
+        "target": "BO18",
+        "delta": -3
+      },
+      {
+        "target": "BO04",
+        "delta": -1
+      }
+    ],
+    "commitment_a": null,
+    "commitment_b": null,
+    "commitment_c": null,
+    "commitment_d": null,
+    "response_a": "Voters remember a date.",
+    "response_b": "A rushed plan costs the most.",
+    "response_c": "Ask them, and bring me the answer.",
+    "response_d": "Then I will tell them you said so.",
+    "reaction_a": "Smiles.",
+    "reaction_b": "Nods.",
+    "reaction_c": "Takes notes.",
+    "reaction_d": "Shuts his folder.",
+    "promise_kept_text_a": null,
+    "promise_kept_text_b": null,
+    "promise_kept_text_c": null,
+    "promise_kept_text_d": null,
+    "seasons": null,
+    "bill_ids": [
+      "BI69"
+    ]
+  },
+  {
+    "question_id": "VQ1348",
+    "visitor_ids": [
+      "VI12"
+    ],
+    "question_text": "My town cannot pay a share it has not seen. Will you push for a ceiling in section five?",
+    "choice_a": "Yes, a ceiling for every town.",
+    "choice_b": "Only for towns that agree to a pilot.",
+    "choice_c": "I will ask the Ministry of Finance.",
+    "choice_d": "Towns must carry their own weight.",
+    "correct_choice": "A",
+    "response_right": "Then my council can plan.",
+    "response_wrong": "Then my town carries it alone.",
+    "reaction_right": "Relaxes.",
+    "reaction_wrong": "Frowns.",
+    "effects_a": [
+      {
+        "target": "BO04",
+        "delta": 3
+      },
+      {
+        "target": "BO23",
+        "delta": -2
+      }
+    ],
+    "effects_b": [
+      {
+        "target": "BO23",
+        "delta": 3
+      },
+      {
+        "target": "BO04",
+        "delta": -1
+      }
+    ],
+    "effects_c": [
+      {
+        "target": "BO04",
+        "delta": 1
+      },
+      {
+        "target": "BO23",
+        "delta": 1
+      }
+    ],
+    "effects_d": [
+      {
+        "target": "BO04",
+        "delta": -3
+      },
+      {
+        "target": "BO23",
+        "delta": 1
+      }
+    ],
+    "commitment_a": null,
+    "commitment_b": null,
+    "commitment_c": null,
+    "commitment_d": null,
+    "response_a": "Then my council can plan.",
+    "response_b": "A pilot is a fair trade.",
+    "response_c": "Ask, and tell me what they say.",
+    "response_d": "Then my town carries it alone.",
+    "reaction_a": "Relaxes.",
+    "reaction_b": "Nods.",
+    "reaction_c": "Leans in.",
+    "reaction_d": "Frowns.",
+    "promise_kept_text_a": null,
+    "promise_kept_text_b": null,
+    "promise_kept_text_c": null,
+    "promise_kept_text_d": null,
+    "seasons": null,
+    "bill_ids": [
+      "BI69"
+    ]
+  },
+  {
+    "question_id": "VQ1349",
+    "visitor_ids": [
+      "VI160"
+    ],
+    "question_text": "Kelp needs clean, rooted shore. Would you let a seawall repair crush a kelp bed?",
+    "choice_a": "No, repairs should avoid the beds.",
+    "choice_b": "Yes, if the wall protects a town.",
+    "choice_c": "Survey the bed first, then decide.",
+    "choice_d": "Kelp grows everywhere.",
+    "correct_choice": "A",
+    "response_right": "Kelp takes years to return.",
+    "response_wrong": "Not on a shore that is buried.",
+    "reaction_right": "Brightens.",
+    "reaction_wrong": "Frowns.",
+    "effects_a": [
+      {
+        "target": "BO07",
+        "delta": 3
+      },
+      {
+        "target": "BO05",
+        "delta": -2
+      }
+    ],
+    "effects_b": [
+      {
+        "target": "BO05",
+        "delta": 3
+      },
+      {
+        "target": "BO07",
+        "delta": -2
+      }
+    ],
+    "effects_c": [
+      {
+        "target": "BO07",
+        "delta": 1
+      },
+      {
+        "target": "BO05",
+        "delta": 1
+      }
+    ],
+    "effects_d": [
+      {
+        "target": "BO07",
+        "delta": -3
+      },
+      {
+        "target": "BO25",
+        "delta": -1
+      }
+    ],
+    "commitment_a": null,
+    "commitment_b": null,
+    "commitment_c": null,
+    "commitment_d": null,
+    "response_a": "Kelp takes years to return.",
+    "response_b": "A wall saves lives, but not kelp.",
+    "response_c": "A survey before the digging is wise.",
+    "response_d": "Not on a shore that is buried.",
+    "reaction_a": "Brightens.",
+    "reaction_b": "Sighs.",
+    "reaction_c": "Nods.",
+    "reaction_d": "Frowns.",
+    "promise_kept_text_a": null,
+    "promise_kept_text_b": null,
+    "promise_kept_text_c": null,
+    "promise_kept_text_d": null,
+    "seasons": null,
+    "bill_ids": [
+      "BI69"
+    ]
+  },
+  {
+    "question_id": "VQ1350",
+    "visitor_ids": [
+      "VI191"
+    ],
+    "question_text": "Our trials show habitats help after storms. Should the bill pay for monitoring?",
+    "choice_a": "Yes, so every plan is measured.",
+    "choice_b": "Only for towns that request it.",
+    "choice_c": "Let the ministry fund a few trials.",
+    "choice_d": "Monitoring is a waste.",
+    "correct_choice": "A",
+    "response_right": "Measured plans keep the funds honest.",
+    "response_wrong": "Without it, no one knows what works.",
+    "reaction_right": "Smiles.",
+    "reaction_wrong": "Looks disappointed.",
+    "effects_a": [
+      {
+        "target": "BO07",
+        "delta": 2
+      },
+      {
+        "target": "BO23",
+        "delta": -2
+      }
+    ],
+    "effects_b": [
+      {
+        "target": "BO23",
+        "delta": 2
+      },
+      {
+        "target": "BO07",
+        "delta": -1
+      }
+    ],
+    "effects_c": [
+      {
+        "target": "BO07",
+        "delta": 1
+      },
+      {
+        "target": "BO16",
+        "delta": 1
+      }
+    ],
+    "effects_d": [
+      {
+        "target": "BO07",
+        "delta": -3
+      },
+      {
+        "target": "BO16",
+        "delta": -1
+      }
+    ],
+    "commitment_a": null,
+    "commitment_b": null,
+    "commitment_c": null,
+    "commitment_d": null,
+    "response_a": "Measured plans keep the funds honest.",
+    "response_b": "Fair. Monitoring should not be forced.",
+    "response_c": "A few trials would teach us all.",
+    "response_d": "Without it, no one knows what works.",
+    "reaction_a": "Smiles.",
+    "reaction_b": "Nods.",
+    "reaction_c": "Takes notes.",
+    "reaction_d": "Looks disappointed.",
+    "promise_kept_text_a": null,
+    "promise_kept_text_b": null,
+    "promise_kept_text_c": null,
+    "promise_kept_text_d": null,
+    "seasons": null,
+    "bill_ids": [
+      "BI69"
+    ]
+  },
+  {
+    "question_id": "VQ1351",
+    "visitor_ids": [
+      "VI110"
+    ],
+    "question_text": "Visitors come for the shore, and a bare shore loses them. Should tourism pay a share?",
+    "choice_a": "Yes, visitors gain from a good shore.",
+    "choice_b": "No, the towns should keep their tourism income.",
+    "choice_c": "Ask the towns what they can offer.",
+    "choice_d": "Tourism is not the Assembly's concern.",
+    "correct_choice": "B",
+    "response_right": "The income barely covers our costs.",
+    "response_wrong": "Then the shore loses its visitors.",
+    "reaction_right": "Smiles.",
+    "reaction_wrong": "Frowns.",
+    "effects_a": [
+      {
+        "target": "BO07",
+        "delta": 2
+      },
+      {
+        "target": "BO25",
+        "delta": -2
+      }
+    ],
+    "effects_b": [
+      {
+        "target": "BO25",
+        "delta": 3
+      },
+      {
+        "target": "BO23",
+        "delta": -2
+      }
+    ],
+    "effects_c": [
+      {
+        "target": "BO25",
+        "delta": 1
+      },
+      {
+        "target": "BO07",
+        "delta": 1
+      }
+    ],
+    "effects_d": [
+      {
+        "target": "BO25",
+        "delta": -3
+      },
+      {
+        "target": "BO07",
+        "delta": -1
+      }
+    ],
+    "commitment_a": null,
+    "commitment_b": null,
+    "commitment_c": null,
+    "commitment_d": null,
+    "response_a": "Visitors will pay if they see the shore.",
+    "response_b": "The income barely covers our costs.",
+    "response_c": "Ask them. They know their own visitors.",
+    "response_d": "Then the shore loses its visitors.",
+    "reaction_a": "Considers it.",
+    "reaction_b": "Smiles.",
+    "reaction_c": "Nods.",
+    "reaction_d": "Frowns.",
+    "promise_kept_text_a": null,
+    "promise_kept_text_b": null,
+    "promise_kept_text_c": null,
+    "promise_kept_text_d": null,
+    "seasons": null,
+    "bill_ids": [
+      "BI69"
+    ]
+  },
+  {
+    "question_id": "VQ1352",
+    "visitor_ids": [
+      "VI155"
+    ],
+    "question_text": "Do you trust a pine belt over a wall in a typhoon?",
+    "choice_a": "A pine belt, with a wall behind it.",
+    "choice_b": "A wall, because it does not move.",
+    "choice_c": "Ask the ministry which suits each shore.",
+    "choice_d": "Neither will save the harbor.",
+    "correct_choice": "A",
+    "response_right": "A belt breaks the wind. A wall holds the rest.",
+    "response_wrong": "Then we have only prayer.",
+    "reaction_right": "Nods.",
+    "reaction_wrong": "Looks at the floor.",
+    "effects_a": [
+      {
+        "target": "BO07",
+        "delta": 3
+      },
+      {
+        "target": "BO10",
+        "delta": -2
+      }
+    ],
+    "effects_b": [
+      {
+        "target": "BO10",
+        "delta": 3
+      },
+      {
+        "target": "BO07",
+        "delta": -2
+      }
+    ],
+    "effects_c": [
+      {
+        "target": "BO07",
+        "delta": 1
+      },
+      {
+        "target": "BO10",
+        "delta": 1
+      }
+    ],
+    "effects_d": [
+      {
+        "target": "BO07",
+        "delta": -3
+      },
+      {
+        "target": "BO10",
+        "delta": -1
+      }
+    ],
+    "commitment_a": null,
+    "commitment_b": null,
+    "commitment_c": null,
+    "commitment_d": null,
+    "response_a": "A belt breaks the wind. A wall holds the rest.",
+    "response_b": "A wall does not move, and neither does a town.",
+    "response_c": "Each shore is different. Ask, then decide.",
+    "response_d": "Then we have only prayer.",
+    "reaction_a": "Nods.",
+    "reaction_b": "Folds his arms.",
+    "reaction_c": "Takes notes.",
+    "reaction_d": "Looks at the floor.",
+    "promise_kept_text_a": null,
+    "promise_kept_text_b": null,
+    "promise_kept_text_c": null,
+    "promise_kept_text_d": null,
+    "seasons": null,
+    "bill_ids": [
+      "BI69"
+    ]
   }
 ]

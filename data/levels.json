@@ -12107,5 +12107,95 @@
       "OP98"
     ],
     "visit_topic": "bring in seasonal foreign pickers for the Towada harvest"
+  },
+  {
+    "level_id": "LV141",
+    "description": "Coastal Shoreline Restoration Act",
+    "cooldown": 1248,
+    "tier": 1,
+    "unlock_cost_vacant": 100,
+    "unlock_cost_tier_0": 80,
+    "unlock_cost_tier_1": 60,
+    "unlock_cost_tier_2": 40,
+    "stage_1": "ST435",
+    "stage_2": "ST436",
+    "stage_3": "ST260",
+    "stage_4": "ST261",
+    "stage_5": "ST438",
+    "stage_6": "ST439",
+    "stage_7": "ST260",
+    "stage_8": "ST261",
+    "stage_9": "ST442",
+    "stage_10": "BI69",
+    "bonus_win_range_jiban": null,
+    "bonus_win_range_yen": {
+      "min": 16000,
+      "max": 16000
+    },
+    "bonus_win_range_reputation": null,
+    "bonus_win_range_xp": {
+      "min": 41,
+      "max": 41
+    },
+    "bonus_win_range_party_support": null,
+    "win_delta_bo01": null,
+    "win_delta_bo02": null,
+    "win_delta_bo03": null,
+    "win_delta_bo04": null,
+    "win_delta_bo05": null,
+    "win_delta_bo06": null,
+    "win_delta_bo07": {
+      "min": 0,
+      "max": 2
+    },
+    "win_delta_bo08": null,
+    "win_delta_bo09": null,
+    "win_delta_bo10": null,
+    "win_delta_bo11": null,
+    "win_delta_bo12": null,
+    "win_delta_bo13": null,
+    "win_delta_bo14": null,
+    "win_delta_bo15": null,
+    "win_delta_bo16": null,
+    "win_delta_bo17": null,
+    "win_delta_bo18": {
+      "min": 0,
+      "max": 2
+    },
+    "win_delta_bo19": null,
+    "win_delta_bo20": null,
+    "win_delta_bo21": null,
+    "win_delta_bo22": null,
+    "win_delta_bo23": {
+      "min": 0,
+      "max": 2
+    },
+    "win_delta_bo24": null,
+    "win_delta_bo25": null,
+    "win_delta_bo26": null,
+    "win_delta_bo27": null,
+    "win_delta_bo28": null,
+    "win_delta_bo29": null,
+    "win_delta_bo30": null,
+    "win_delta_bo31": null,
+    "win_delta_bo32": null,
+    "one_time": "No",
+    "weekend_ok": null,
+    "needs_discovery": "Yes",
+    "host_org": null,
+    "special_trigger": null,
+    "seasons": null,
+    "event_only": null,
+    "purpose": "The Coastal Shoreline Restoration Act is heading for a floor vote in the National Assembly. Fishers and coastal towns are for it; taxpayers and mayors who must share the cost are wary.",
+    "purpose_speaker": "Policy Research Assistant",
+    "location": "Capitol",
+    "travel_trips": null,
+    "protagonist": null,
+    "after_law": null,
+    "visit_members": [
+      "OP70",
+      "OP32"
+    ],
+    "visit_topic": "back sand and living shores for the Aomori coastal towns"
   }
 ]

@@ -157,7 +157,8 @@
       "ST418",
       "ST423",
       "ST428",
-      "ST433"
+      "ST433",
+      "ST442"
     ],
     "suit_1": "Appeal",
     "suit_2": "Earnest",
@@ -225,7 +226,8 @@
       "ST418",
       "ST423",
       "ST428",
-      "ST433"
+      "ST433",
+      "ST442"
     ],
     "suit_1": "Earnest",
     "suit_2": "Duplicitous",
@@ -354,7 +356,8 @@
       "ST418",
       "ST423",
       "ST428",
-      "ST433"
+      "ST433",
+      "ST442"
     ],
     "suit_1": "Appeal",
     "suit_2": "Emotional",
@@ -574,7 +577,8 @@
       "ST418",
       "ST423",
       "ST428",
-      "ST433"
+      "ST433",
+      "ST442"
     ],
     "suit_1": "Emotional",
     "suit_2": "Appeal",
@@ -898,7 +902,9 @@
       "ST403",
       "ST425",
       "ST427",
-      "ST428"
+      "ST428",
+      "ST436",
+      "ST442"
     ],
     "suit_1": "Appeal",
     "suit_2": "Data Driven",
@@ -981,7 +987,8 @@
       "ST174",
       "ST180",
       "ST198",
-      "ST345"
+      "ST345",
+      "ST438"
     ],
     "suit_1": "Earnest",
     "suit_2": "Divisive",
@@ -1119,7 +1126,8 @@
       "ST174",
       "ST180",
       "ST198",
-      "ST345"
+      "ST345",
+      "ST438"
     ],
     "suit_1": "Data Driven",
     "suit_2": "Divisive",
@@ -1165,7 +1173,8 @@
       "ST174",
       "ST180",
       "ST198",
-      "ST345"
+      "ST345",
+      "ST438"
     ],
     "suit_1": "Earnest",
     "suit_2": "Appeal",
@@ -1211,7 +1220,8 @@
       "ST174",
       "ST180",
       "ST198",
-      "ST345"
+      "ST345",
+      "ST438"
     ],
     "suit_1": "Divisive",
     "suit_2": "Emotional",
@@ -1858,7 +1868,10 @@
       "ST289",
       "ST346",
       "ST375",
-      "ST402"
+      "ST402",
+      "ST436",
+      "ST439",
+      "ST442"
     ],
     "suit_1": "Earnest",
     "suit_2": "Emotional",
@@ -1898,7 +1911,9 @@
       "ST244",
       "ST254",
       "ST346",
-      "ST362"
+      "ST362",
+      "ST436",
+      "ST442"
     ],
     "suit_1": "Emotional",
     "suit_2": "Duplicitous",
@@ -1941,7 +1956,8 @@
       "ST402",
       "ST425",
       "ST427",
-      "ST428"
+      "ST428",
+      "ST436"
     ],
     "suit_1": "Emotional",
     "suit_2": "Appeal",
@@ -1979,7 +1995,9 @@
       "ST230",
       "ST219",
       "ST244",
-      "ST254"
+      "ST254",
+      "ST436",
+      "ST442"
     ],
     "suit_1": "Emotional",
     "suit_2": "Duplicitous",
@@ -2020,7 +2038,9 @@
       "ST254",
       "ST425",
       "ST427",
-      "ST428"
+      "ST428",
+      "ST436",
+      "ST439"
     ],
     "suit_1": "Earnest",
     "suit_2": "Data Driven",
@@ -2061,7 +2081,9 @@
       "ST254",
       "ST400",
       "ST402",
-      "ST403"
+      "ST403",
+      "ST436",
+      "ST439"
     ],
     "suit_1": "Earnest",
     "suit_2": "Emotional",
@@ -2102,7 +2124,8 @@
       "ST254",
       "ST400",
       "ST402",
-      "ST403"
+      "ST403",
+      "ST436"
     ],
     "suit_1": "Emotional",
     "suit_2": "Duplicitous",
@@ -2206,7 +2229,8 @@
       "ST346",
       "ST362",
       "ST363",
-      "ST372"
+      "ST372",
+      "ST436"
     ],
     "suit_1": "Earnest",
     "suit_2": "Appeal",
@@ -2297,7 +2321,8 @@
       "ST339",
       "ST340",
       "ST341",
-      "ST346"
+      "ST346",
+      "ST436"
     ],
     "suit_1": "Appeal",
     "suit_2": "Emotional",
@@ -2394,7 +2419,8 @@
       "ST402",
       "ST425",
       "ST427",
-      "ST428"
+      "ST428",
+      "ST436"
     ],
     "suit_1": "Appeal",
     "suit_2": "Divisive",
@@ -2448,7 +2474,10 @@
       "ST254",
       "ST355",
       "ST362",
-      "ST402"
+      "ST402",
+      "ST436",
+      "ST439",
+      "ST442"
     ],
     "suit_1": "Earnest",
     "suit_2": "Data Driven",
@@ -2499,7 +2528,10 @@
       "ST235",
       "ST219",
       "ST244",
-      "ST254"
+      "ST254",
+      "ST436",
+      "ST439",
+      "ST442"
     ],
     "suit_1": "Earnest",
     "suit_2": "Emotional",
@@ -4584,7 +4616,8 @@
       "ST384",
       "ST397",
       "ST412",
-      "ST422"
+      "ST422",
+      "ST439"
     ],
     "suit_1": "Appeal",
     "suit_2": "Divisive",
@@ -4854,7 +4887,8 @@
       "ST420",
       "ST422",
       "ST423",
-      "ST427"
+      "ST427",
+      "ST439"
     ],
     "suit_1": "Earnest",
     "suit_2": "Emotional",
@@ -4904,7 +4938,8 @@
       "ST346",
       "ST355",
       "ST362",
-      "ST372"
+      "ST372",
+      "ST439"
     ],
     "suit_1": "Appeal",
     "suit_2": "Data Driven",
@@ -5045,7 +5080,8 @@
       "ST352",
       "ST350",
       "ST372",
-      "ST376"
+      "ST376",
+      "ST439"
     ],
     "suit_1": "Appeal",
     "suit_2": "Data Driven",
@@ -5299,7 +5335,8 @@
       "ST350",
       "ST355",
       "ST362",
-      "ST363"
+      "ST363",
+      "ST439"
     ],
     "suit_1": "Appeal",
     "suit_2": "Data Driven",
@@ -6758,7 +6795,8 @@
       "ST348",
       "ST345",
       "ST357",
-      "ST374"
+      "ST374",
+      "ST438"
     ],
     "suit_1": "Earnest",
     "suit_2": "Emotional",
@@ -7103,7 +7141,8 @@
       "ST418",
       "ST423",
       "ST428",
-      "ST433"
+      "ST433",
+      "ST442"
     ],
     "suit_1": "Emotional",
     "suit_2": "Appeal",
@@ -7148,7 +7187,8 @@
       "ST149",
       "ST174",
       "ST180",
-      "ST198"
+      "ST198",
+      "ST438"
     ],
     "suit_1": "Earnest",
     "suit_2": "Appeal",
@@ -7248,7 +7288,8 @@
       "ST418",
       "ST423",
       "ST428",
-      "ST433"
+      "ST433",
+      "ST442"
     ],
     "suit_1": "Earnest",
     "suit_2": "Emotional",
@@ -7526,6 +7567,34 @@
     "intent_block_range": {
       "min": 0,
       "max": 2
+    }
+  },
+  {
+    "opp_id": "OP135",
+    "name": "Umi Sorazami",
+    "title": "Lobbyist, Aomori Coastal Town Coalition",
+    "gender": "F",
+    "party": null,
+    "party_acronym": null,
+    "affiliation": "BO07",
+    "role": "Aomori Coastal Town Coalition Lobbyist",
+    "stages": [
+      "ST434"
+    ],
+    "suit_1": "Earnest",
+    "suit_2": "Appeal",
+    "suit_3": "Data Driven",
+    "intent_attack_range": {
+      "min": 0,
+      "max": 2
+    },
+    "intent_gain_range": {
+      "min": 3,
+      "max": 5
+    },
+    "intent_block_range": {
+      "min": 2,
+      "max": 4
     }
   }
 ]

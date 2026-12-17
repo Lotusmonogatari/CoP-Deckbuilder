@@ -42518,5 +42518,275 @@
     "bill_id": null,
     "stance": null,
     "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD4166",
+    "character_id": "OP135",
+    "stage_id": "ST434",
+    "character_line_en": "The Coalition asked for this meeting because our towns lose shore every season. Will you hear us?",
+    "player_reply_en": "Tell me what the towns have seen.",
+    "bill_id": null,
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD4167",
+    "character_id": "OP135",
+    "stage_id": "ST434",
+    "character_line_en": "We do not ask walls to fall. We ask a shore to mend itself. Will you sponsor that?",
+    "player_reply_en": "Show me a plan I can defend.",
+    "bill_id": null,
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD4168",
+    "character_id": "OP135",
+    "stage_id": "ST434",
+    "character_line_en": "Fishers, mayors and elders signed one letter. That has never happened on our coast before.",
+    "player_reply_en": "Then it deserves a careful answer.",
+    "bill_id": null,
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD4169",
+    "character_id": "SF01",
+    "stage_id": "ST434",
+    "character_line_en": "The Coalition's representative has come a long way. Listen first and promise nothing you cannot keep.",
+    "player_reply_en": "Listen first, promise carefully.",
+    "bill_id": "BI69",
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD4170",
+    "character_id": "SF01",
+    "stage_id": "ST436",
+    "character_line_en": "The Committee on the Environment will ask how section three reviews each town's plan. Know it well.",
+    "player_reply_en": "Review first, then the habitats.",
+    "bill_id": "BI69",
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD4171",
+    "character_id": "OP33",
+    "stage_id": "ST436",
+    "character_line_en": "The ministry can review every plan, but it cannot promise the sand will stay. How do you answer?",
+    "player_reply_en": "With a cost report after storms.",
+    "bill_id": "BI69",
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD4172",
+    "character_id": "OP23",
+    "stage_id": "ST436",
+    "character_line_en": "This committee has seen drawings of beaches and no ledgers. Where is the ledger?",
+    "player_reply_en": "Section five holds it. I will read it.",
+    "bill_id": null,
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD4176",
+    "character_id": "SF01",
+    "stage_id": "ST438",
+    "character_line_en": "Residents have come from the coast with questions. Answer on cost first and on the beach second.",
+    "player_reply_en": "Cost first, beach second.",
+    "bill_id": "BI69",
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD4177",
+    "character_id": "OP106",
+    "stage_id": "ST438",
+    "character_line_en": "My street floods every spring. Will this bill keep the water out?",
+    "player_reply_en": "It slows water. It cannot promise dry streets.",
+    "bill_id": "BI69",
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD4178",
+    "character_id": "OP108",
+    "stage_id": "ST438",
+    "character_line_en": "Who pays when the sand leaves? My town has no spare money.",
+    "player_reply_en": "Section five shares it. I want a ceiling.",
+    "bill_id": "BI69",
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD4179",
+    "character_id": "SF01",
+    "stage_id": "ST439",
+    "character_line_en": "Researchers put the ministry's shore surveys and the repair records on one table. Read both before you speak.",
+    "player_reply_en": "Surveys first, then repair costs.",
+    "bill_id": "BI69",
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD4180",
+    "character_id": "OP17",
+    "stage_id": "ST439",
+    "character_line_en": "The surveys show gains in calm years. What do they show after a storm?",
+    "player_reply_en": "Less, and I will say how much.",
+    "bill_id": "BI69",
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD4181",
+    "character_id": "OP62",
+    "stage_id": "ST439",
+    "character_line_en": "A coastal school gym needs a wall, not pines. Where does the bill leave it?",
+    "player_reply_en": "The ministry reviews both, and the town chooses.",
+    "bill_id": "BI69",
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD4188",
+    "character_id": "OP132",
+    "stage_id": "ST442",
+    "character_line_en": "The Coastal Shoreline Restoration Act is up for a final vote, and the sponsors hope for your Aye.",
+    "player_reply_en": "My name goes where the shore needs it.",
+    "bill_id": "BI69",
+    "stance": "Support",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD4189",
+    "character_id": "OP133",
+    "stage_id": "ST442",
+    "character_line_en": "The sponsors are short in the Aye column, so they asked me whether you are firm.",
+    "player_reply_en": "Firm on the shore and the cost.",
+    "bill_id": "BI69",
+    "stance": "Support",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD4190",
+    "character_id": "OP134",
+    "stage_id": "ST442",
+    "character_line_en": "The chief whip's list marks you possible on section two. Can the count record you as secure?",
+    "player_reply_en": "Record me as thoughtful, not secure.",
+    "bill_id": "BI69",
+    "stance": "Support",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD4191",
+    "character_id": "OP132",
+    "stage_id": "ST442",
+    "character_line_en": "Members say you are drafting a Nay. The party would rather hear it from you.",
+    "player_reply_en": "After I read section five, you will know.",
+    "bill_id": "BI69",
+    "stance": "Oppose",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD4192",
+    "character_id": "OP133",
+    "stage_id": "ST442",
+    "character_line_en": "The sponsors count one short without you. What should I tell them when they call?",
+    "player_reply_en": "My Nay, if any, is mine to give.",
+    "bill_id": "BI69",
+    "stance": "Oppose",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD4193",
+    "character_id": "OP134",
+    "stage_id": "ST442",
+    "character_line_en": "Leadership marks you unreliable on the coastal bill, and a mayor's letter sits on the whip's desk.",
+    "player_reply_en": "Read the letter, not the list.",
+    "bill_id": "BI69",
+    "stance": "Oppose",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD4194",
+    "character_id": "SF01",
+    "stage_id": "ST442",
+    "character_line_en": "They will call it a fishers' bill. Answer with one town keeping its beach.",
+    "player_reply_en": "The town that keeps its beach.",
+    "bill_id": "BI69",
+    "stance": "Support",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD4195",
+    "character_id": "SF01",
+    "stage_id": "ST442",
+    "character_line_en": "Section five sends a share to the towns. Ask which town agreed to pay it.",
+    "player_reply_en": "Which town agreed?",
+    "bill_id": "BI69",
+    "stance": "Oppose",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD4196",
+    "character_id": "SF08",
+    "stage_id": "ST442",
+    "character_line_en": "Fishers from the coast fill the gallery. Give them one sentence about the nursery beds.",
+    "player_reply_en": "The beds will grow back.",
+    "bill_id": "BI69",
+    "stance": "Support",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD4197",
+    "character_id": "SF08",
+    "stage_id": "ST442",
+    "character_line_en": "A no will be called a vote against the coast. Offer a pilot and a ceiling.",
+    "player_reply_en": "A pilot and a ceiling.",
+    "bill_id": "BI69",
+    "stance": "Oppose",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD4198",
+    "character_id": "PLAYER",
+    "stage_id": "ST442",
+    "character_line_en": "The shore bill is next. A town should keep its beach and its harbor.",
+    "player_reply_en": null,
+    "bill_id": "BI69",
+    "stance": "Support",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD4199",
+    "character_id": "PLAYER",
+    "stage_id": "ST442",
+    "character_line_en": "The shore bill is next. A town should not pay for sand it has not seen hold.",
+    "player_reply_en": null,
+    "bill_id": "BI69",
+    "stance": "Oppose",
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD4200",
+    "character_id": "SF01",
+    "stage_id": "ST442",
+    "character_line_en": "Members are filing in and the gallery is full. Keep your first sentence short and plain.",
+    "player_reply_en": "Short, then plain.",
+    "bill_id": "BI69",
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD4201",
+    "character_id": "OP23",
+    "stage_id": "ST436",
+    "character_line_en": "Sand is cheap in a calm year. Show this committee what it costs after the first storm.",
+    "player_reply_en": "A fair question. Section five answers it.",
+    "bill_id": null,
+    "stance": null,
+    "component_ids": null
   }
 ]

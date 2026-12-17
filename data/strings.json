@@ -14096,5 +14096,26 @@
     "english": "{name}'s Loyalty changes by {change}.",
     "placeholders": "name, change",
     "notes": "Claude's draft 2026-12-17"
+  },
+  {
+    "key": "event.decline.EV149",
+    "where": null,
+    "english": "You decline the meeting. The representative leaves the folder with your receptionist and takes a rice cracker for the road.",
+    "placeholders": null,
+    "notes": "Claude's draft 2026-12-17"
+  },
+  {
+    "key": "event.decline.EV150",
+    "where": null,
+    "english": "You say you need more time. The representative says the Coalition has noted that too.",
+    "placeholders": null,
+    "notes": "Claude's draft 2026-12-17"
+  },
+  {
+    "key": "event.decline.EV151",
+    "where": null,
+    "english": "You say you need a moment. The statement is read without you.",
+    "placeholders": null,
+    "notes": "Claude's draft 2026-12-17"
   }
 ]

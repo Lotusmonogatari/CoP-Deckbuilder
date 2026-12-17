@@ -4942,5 +4942,63 @@
     "staff_loyalty": null,
     "staff_loyalty_who": null,
     "note": "Draft 2026-12-16: supporters disappointed, opponents relieved."
+  },
+  {
+    "law_id": "LW140",
+    "bill_id": "BI69",
+    "outcome": "Passed",
+    "timing": "Once",
+    "effects": [
+      {
+        "target": "BO07",
+        "delta": 3
+      },
+      {
+        "target": "BO18",
+        "delta": 2
+      },
+      {
+        "target": "BO23",
+        "delta": -2
+      }
+    ],
+    "constituency_support": null,
+    "reputation": null,
+    "funds": null,
+    "party_support": null,
+    "xp": null,
+    "campaign_fund": null,
+    "staff_loyalty": null,
+    "staff_loyalty_who": null,
+    "note": "Draft 26.12.17: fisheries cooperatives and coastal voters gain; taxpayers carry the cost."
+  },
+  {
+    "law_id": "LW141",
+    "bill_id": "BI69",
+    "outcome": "Failed",
+    "timing": "Once",
+    "effects": [
+      {
+        "target": "BO07",
+        "delta": -1
+      },
+      {
+        "target": "BO18",
+        "delta": -1
+      },
+      {
+        "target": "BO23",
+        "delta": 1
+      }
+    ],
+    "constituency_support": null,
+    "reputation": null,
+    "funds": null,
+    "party_support": null,
+    "xp": null,
+    "campaign_fund": null,
+    "staff_loyalty": null,
+    "staff_loyalty_who": null,
+    "note": "Draft 26.12.17: fishers and shore voters disappointed; taxpayers relieved."
   }
 ]

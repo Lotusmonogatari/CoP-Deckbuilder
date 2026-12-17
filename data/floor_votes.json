@@ -5574,5 +5574,87 @@
         "salience": 150
       }
     ]
+  },
+  "BI69": {
+    "bill_id": "BI69",
+    "bill_name": "Coastal Shoreline Restoration Act",
+    "bill_description": "Pays for sand nourishment and living habitats (eelgrass beds, dune grass and pine belts) along the coasts of towns that ask, with the towns sharing the cost.",
+    "favorability_delta_supportive": 3,
+    "favorability_delta_opposed": -2,
+    "favorability_delta_neutral": 0,
+    "influence_bonus_reputation": null,
+    "influence_bonus_party_support": null,
+    "vote_requirement": null,
+    "proponent_party": "PT01",
+    "stakeholders_override": null,
+    "who_gains": "Fisheries cooperatives, coastal towns and constituents who live on the shore",
+    "who_pays": "Taxpayers and the town budgets that carry a share",
+    "case_for": "A living shore holds sand, shelters young fish and costs less over the years than a wall that must be rebuilt.",
+    "case_against": "The cost lands on towns and taxpayers, habitats take years to grow, and a seawall protects a street today.",
+    "main_risk": "The first big storm washes the sand away and towns have paid before they see results.",
+    "middle_ground": "A pilot in a few willing towns first, with the Ministry of the Environment reviewing each plan and a ceiling on the towns' share.",
+    "decision_scene": null,
+    "positions": [
+      {
+        "bill_id": "BI69",
+        "party_id": "PT01",
+        "votes_yes": 17,
+        "votes_no": 0,
+        "votes_abstain": 2,
+        "disposition": "Supportive",
+        "cue_text": "A living shore holds the sand and shelters the fish.",
+        "salience": 134
+      },
+      {
+        "bill_id": "BI69",
+        "party_id": "PT02",
+        "votes_yes": 10,
+        "votes_no": 1,
+        "votes_abstain": 3,
+        "disposition": "Supportive",
+        "cue_text": "Coastal towns know their own shores better than the capital.",
+        "salience": 78
+      },
+      {
+        "bill_id": "BI69",
+        "party_id": "PT03",
+        "votes_yes": 13,
+        "votes_no": 8,
+        "votes_abstain": 6,
+        "disposition": "Neutral",
+        "cue_text": "Show us the cost, and which towns want it first.",
+        "salience": 19
+      },
+      {
+        "bill_id": "BI69",
+        "party_id": "PT04",
+        "votes_yes": 4,
+        "votes_no": 0,
+        "votes_abstain": 1,
+        "disposition": "Supportive",
+        "cue_text": "Let each town choose its own shoreline plan.",
+        "salience": 101
+      },
+      {
+        "bill_id": "BI69",
+        "party_id": "PT05",
+        "votes_yes": 3,
+        "votes_no": 19,
+        "votes_abstain": 3,
+        "disposition": "Opposed",
+        "cue_text": "Sand washes away. Taxpayers should not fund the tide.",
+        "salience": 364
+      },
+      {
+        "bill_id": "BI69",
+        "party_id": "PT06",
+        "votes_yes": 0,
+        "votes_no": 9,
+        "votes_abstain": 2,
+        "disposition": "Opposed",
+        "cue_text": "A seawall protects a street today. Sand protects nothing yet.",
+        "salience": 67
+      }
+    ]
   }
 }

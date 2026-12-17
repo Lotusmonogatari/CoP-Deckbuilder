@@ -212,3 +212,10 @@ Cameron approved items 1 to 5 of the BI53 to BI68 Canon Questions workbook ("1-5
 - BI53: Taxpayers' Alliance (BO23) gains +2 when the Act passes (LW104) and loses 1 when it fails (LW105).
 - BI57: VQ1301 now belongs to VI123 (a District construction worker) in his own voice; ST371 moved from VI179 to VI123.
 - Not yet ruled: the year the budō ban ended (item 5 had no year given). Keep lines free of that year until Cameron names it.
+
+## 12. The Aomori Coastal Town Coalition (Cameron, 2026-12-17)
+
+- **Name:** 青森県沿岸都市連合 (English: Aomori Coastal Town Coalition). It is not one of the 32 organizations (not a Boosters row); its accuser tracks the Fisheries Cooperative (BO07).
+- **Towns it speaks for:** Hachinohe, Rokkasho, Yomogita, Sotogahama, Imabetsu and Ōmagoshi.
+- **Representative:** Umi Sorazami (空座見海), Lobbyist, Aomori Coastal Town Coalition: visitor VI195, opponent OP135 and accuser AC65. Her gender is not stated (the Opponents Gender cell is blank).
+- **The chain** is for every protagonist; declining the sponsor decision counts as passing. BI69 (Coastal Shoreline Restoration Act, sponsored by Butsutou) falls short at 47 Yes of 101.

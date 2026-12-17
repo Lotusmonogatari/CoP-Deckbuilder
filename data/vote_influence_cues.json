@@ -593,5 +593,10 @@
     "bill_id": "BI68",
     "outcome_direction": "Flipped to Fail",
     "cue_text": "Enough members feared for local wages that the harvest visa votes slipped away."
+  },
+  {
+    "bill_id": "BI69",
+    "outcome_direction": "Flipped to Pass",
+    "cue_text": "Enough members would pay for a shore that holds its own sand."
   }
 ]

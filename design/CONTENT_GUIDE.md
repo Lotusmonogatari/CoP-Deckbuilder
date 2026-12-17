@@ -91,7 +91,7 @@ A level is a row of up to ten stage slots plus rewards, cost and availability.
 
 ## 4. Stages (Stages tab)
 
-A stage is one room. **Mode**: `Combat` (card battle), `Non-combat` (Office Hours-style visitor room), `Vote` (ST23 only), `Visit` and `Trade` (the patron member visit and lobbyist trade, run by the patron machinery). Next free ID: **ST342**. Other next-free IDs today: stage questions **S2980**, player cues **PL6055**, opponent cues **OC8438**, transition dialogue **TD3709**, transition cast **TC477**, transition backgrounds **TB79**, ticker **TK156**.
+A stage is one room. **Mode**: `Combat` (card battle), `Non-combat` (Office Hours-style visitor room), `Vote` (ST23 only), `Visit` and `Trade` (the patron member visit and lobbyist trade, run by the patron machinery). Next free IDs: see the list under "How a package is sent" (checked 2026-12-17; ST437, ST440 and ST441 stay unused).
 
 ### 4.1 The columns that matter
 
@@ -246,7 +246,7 @@ A transition plays before a stage that is **not first in its level**, shows one 
 
 ### 9.1 Events (Events and Event Choices tabs)
 
-An event is a screen of flavor text with two to four fixed choices; each choice rolls its own ranges. Next free **EV149**; shop items: see `NEW_CHAT_STARTUP.md`. Writing a chain of events: `design/EVENT_CHAINS_GUIDE.md` (context, intent and a questionnaire).
+An event is a screen of flavor text with two to four fixed choices; each choice rolls its own ranges. Next free **EV152**; shop items: see `NEW_CHAT_STARTUP.md`. Writing a chain of events: `design/EVENT_CHAINS_GUIDE.md` (context, intent and a questionnaire).
 
 | Events column | Meaning |
 |---|---|
@@ -570,7 +570,7 @@ Importer: `python3 tools/workbook/import_bill_package.py PACKAGE.xlsx [--drop-vi
 
 `tools/workbook/test_attach_tools.py` checks the rule on made-up rows.
 
-**Next free IDs (2026-12-14, after BI55; check the workbook first):** BI56, ST364, LV128, LW110, LD165, OC8719, PL6271, TD3854, TC520, TB104, VQ1289, S3001, EV137.
+**Next free IDs (2026-12-17, after BI69; always check the workbook first, because stale numbers clashed in the BI69 package):** BI70, ST443, LV142, LW142, LD179, OC10533, PL8791, TD4202, TC657, TB166, VQ1353, S3226, VI196, EV152, DS34, H11, AC66.
 
 **Protagonists as colleagues (2026-12-16).** The four playable characters (Kenshin Sako OP40, Haru Yashi OP22, Arata Ran OP06, Jyurou Nishihara OP35) also have Opponents rows. Name one in Visit Members, a room's cast or a room's cue rows only in a level whose Protagonist column is set and leaves that person out. The exporter refuses anything else.
 In a level locked to a protagonist, the other protagonists are also drawn into its battle rooms that seat members of parliament (BattleSetup.rival_protagonists); no workbook row is needed for that.

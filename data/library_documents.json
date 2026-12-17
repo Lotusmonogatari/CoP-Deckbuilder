@@ -2653,5 +2653,20 @@
     "hint": "Opens once the harvest visa act passes.",
     "note": "Draft 2026-12-15 (law document; Japanese title left for Cameron).",
     "video": null
+  },
+  {
+    "doc_id": "LD178",
+    "category": "law",
+    "order": 69,
+    "title": "The Coastal Shoreline Restoration Act",
+    "title_jp": null,
+    "kicker": "LAW",
+    "body": "The Coastal Shoreline Restoration Act pays for sand nourishment and living habitats, such as eelgrass beds, dune grass and pine belts, along the coasts of towns that ask for them. Each plan goes to the Ministry of the Environment for review, and the towns share the cost.\n\nThe Butsutou proposed it after the Aomori Coastal Town Coalition asked for a meeting. Supporters said a living shore holds sand, shelters young fish and costs less over the years than a wall that must be rebuilt. Opponents warned of the cost to the towns, the long wait for habitats to grow, and the first big storm.\n\nFisheries cooperatives and coastal voters stand to gain the most. Taxpayers give up the most. The risks critics raise most often: sand that washes away, towns that pay before they see results, and a second program beside the repairs that walls already receive.",
+    "party": null,
+    "unlock": "law",
+    "unlock_value": "BI69 passed",
+    "hint": "Opens once the act passes.",
+    "note": null,
+    "video": null
   }
 ]

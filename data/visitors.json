@@ -808,7 +808,8 @@
       "ST342",
       "ST360",
       "ST371",
-      "ST424"
+      "ST424",
+      "ST435"
     ],
     "reward": [
       {
@@ -2979,7 +2980,8 @@
     "romaji": "Kunimoto Tadashi",
     "title": "Parliamentary Liaison",
     "stages": [
-      "ST181"
+      "ST181",
+      "ST435"
     ],
     "reward": [
       {
@@ -3082,7 +3084,8 @@
     "romaji": "Hamano Ushio",
     "title": "Tsugaru Strait Fisheries Lobbyist",
     "stages": [
-      "ST227"
+      "ST227",
+      "ST435"
     ],
     "reward": [
       {
@@ -4801,7 +4804,8 @@
     "romaji": "Shimizu Reiko",
     "title": "Drift-Ice Tour Operator",
     "stages": [
-      "ST266"
+      "ST266",
+      "ST435"
     ],
     "reward": [
       {
@@ -6251,7 +6255,8 @@
       "ST270",
       "ST287",
       "ST288",
-      "ST424"
+      "ST424",
+      "ST435"
     ],
     "reward": [
       {
@@ -6411,7 +6416,8 @@
     "stages": [
       "ST270",
       "ST287",
-      "ST288"
+      "ST288",
+      "ST435"
     ],
     "reward": [
       {
@@ -7365,7 +7371,8 @@
       "ST281",
       "ST282",
       "ST342",
-      "ST360"
+      "ST360",
+      "ST435"
     ],
     "reward": [
       {
@@ -7764,7 +7771,8 @@
       "ST276",
       "ST281",
       "ST282",
-      "ST342"
+      "ST342",
+      "ST435"
     ],
     "reward": [
       {
@@ -7965,7 +7973,8 @@
       "ST276",
       "ST281",
       "ST282",
-      "ST342"
+      "ST342",
+      "ST435"
     ],
     "reward": [
       {
@@ -9702,7 +9711,9 @@
     "name_jp": "空座見海",
     "romaji": "Sorazami Umi",
     "title": "Lobbyist, Aomori Coastal Town Coalition",
-    "stages": null,
+    "stages": [
+      "ST435"
+    ],
     "reward": [
       {
         "target": "BO07",
