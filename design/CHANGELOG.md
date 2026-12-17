@@ -3805,3 +3805,7 @@ Cameron answered the assessment: drop ST440; leave Umi Sorazami's gender blank a
 | EV150 choice C | Now a delegated choice: the player picks one hired Policy Research Assistant (2 hours); only that person's Loyalty drops (Staff Loyalty -4, Who `delegate`). It no longer needs a hired staff member to show, so the usual "nobody to send" text explains a locked button. No code was needed; `tests/test_event_links.gd` has a new test for the row |
 
 Checks: quick tier. Export "No errors"; `tools/content_tests.sh`; GUT `test_event_links`. Not run: click tests, bot trial, full gate, a playthrough.
+
+## EV141 names its lead organization (2026-12-17, Cameron)
+
+EV141's flavor text now names the Care and Welfare Council, its lead (Cameron chose option A). A draft sentence for Cameron to rewrite. Fixes the `test_event_leads` failure. Quick tier: export "No errors", `test_event_leads` 4/4.
