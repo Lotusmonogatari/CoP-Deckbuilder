@@ -109,11 +109,11 @@ Out of scope until Cameron decides: levels started or unlocked by a chain (the l
 |---|---|---|
 | **Another event** | Commitment `Followup EVxx after H` (hours) on a choice; the target is a Followup event. May sit beside a promise: `Promise Hours 2 within 96 for BO31; Followup EV148 after 120` | The follow-up always comes; it cannot depend on whether a promise was kept |
 | **A level, started now** | **Starts Level** (the level is Event Only, one stage); **Go in** takes the choice and begins the level | A debate is one stage; the result of the stage does not choose the next event |
-| **A level, unlocked** | **Unlocks Level** on a choice, or `unlock:LVxx` in a Decision! scene's Activates (DS26 does `unlock:LV129@A`) | The unlocked level has **no deadline**; nothing happens if it is never played |
+| **A level, unlocked** | **Unlocks Level** on a choice, or `unlock:LVxx` in a Decision! scene's Activates (DS26 does `unlock:LV129@A`) | The unlocked level has no deadline of its own; a **deadline scene** (Follow If `level_not_played`, built 2026-12-17) reacts if it is never played |
 | **A bill** | **After Law** (`BI13 passed`) gates a seed event, a scene, a venue line or a level; `vote:BIxx` in a scene starts a Floor Vote; a bill package (`import_bill_package.py`) builds a new bill, its levels, Law Effects and Library page | A new bill is a whole package (about 25 minutes of import and an approved Law Effects row); a chain cannot create a bill by itself |
 | **Standing and organizations** | Rewards (`BO07 +1`), leads, promise terms; every organization named needs an existing ID | A coalition or group that is not a Boosters row is flavor only; it has no standing |
 | **Rumor! or Scandal!** | A Decision! scene's Activates `accusation:Hxx`; the claim (`H##` in the Claims tab) names an **Accuser** (`AC##`, who is tracked to an organization). Rumor! is hearsay, Scandal! a specific allegation | **An event choice cannot fire a claim**; only a scene or the Rules row `accusation_triggers`. A claim needs an approved accuser, so a new group means a new accuser row and an organization to track it |
-| **A Decision! scene** | Chain scenes with **Follows**, **Delay** (days), **Follow If** (choice letters, `L`, `law_passed`); Optional scenes lapse on **Closes** and apply choice `L` | Closes is an **absolute date**, not "N days after". No condition for "level played" or "not played" |
+| **A Decision! scene** | Chain scenes with **Follows**, **Delay** (days), **Follow If** (choice letters, `L`, `law_passed`, `level_not_played`); Optional scenes lapse on **Closes** and apply choice `L` | Closes is an **absolute date**, not "N days after"; use Delay with `level_not_played` for a relative deadline |
 | **Staff treatment** | `Delegate Role` sends a person (strong fit +1 Loyalty, poor fit −1); `Task Pool Family`, `Task Pool Change` and `Task Pool Days` add tasks to the next days (EV55, EV84); gifts and items (`Item SHxx`, such as Flex-Work) are paid by a Commitment | **No column changes Loyalty or withholds a wage.** "Overwork" can be shown only as extra tasks, and "unpaid work" not at all, until a column or rule is added (a proposal, not built) |
 | **Promises** | `Promise Hours / Funds / Item`; deadlines run through levels and trips | There is **no promise to play a level** |
 | **Hours and weeks** | An event's Hours, a delegate's hours, a trip, a level's time units | The player never sees the hidden clock; do not state hours in character speech |
@@ -121,7 +121,7 @@ Out of scope until Cameron decides: levels started or unlocked by a chain (the l
 
 **Timer arithmetic.** Event follow-ups count in **hours**; scene follow-ups in **days**. Three months is about 90 days (the calendar uses real months from 18.10.01).
 
-**Four things that need code, to be proposed to Cameron, never added silently:** (1) a Follow If condition for a level (`level_played:LVxx` / `level_not_played:LVxx`) so a deadline scene can fire only if the level was ignored; (2) a way for an event choice to fire an accusation claim; (3) a Loyalty or wage column for staff-treatment choices; (4) a deadline on an unlocked level.
+**Three things still need code, to be proposed to Cameron, never added silently** (the level deadline condition was built 2026-12-17): (1) a way for an event choice to fire an accusation claim; (2) a Loyalty or wage column for staff-treatment choices.
 
 ## 6. Writing rules for linked chains
 
@@ -144,7 +144,7 @@ Out of scope until Cameron decides: levels started or unlocked by a chain (the l
 | 3. Sponsor or pass | After the debate: "Sponsor the bill" or "Pass" | A Decision! scene (Optional) that **Follows** the meeting scene, or a Followup event; choices A (sponsor) and B (pass) | Buildable now, **but a scene follows only scenes**, so step 1 must be a Decision! scene too |
 | 4a. Pass | The Coalition grows angry and lodges a Rumor! | Choice B has `accusation:Hxx` in Activates; claim Hxx (Rumor!, a draft) with an accuser | Needs an accuser (a Coalition person tracked to an organization) |
 | 4b. Sponsor | A new level opens, and the bill must move within three months | Choice A has `unlock:LV141`; the level is a bill level | Needs the bill package and a level |
-| 5. The deadline | If the level is not played in three months, a Scandal! | A scene that **Follows** step 3 with Delay 90 and Follow If `level_not_played:LV141`, activating `accusation:Hyy` | **Needs code** (the condition) |
+| 5. The deadline | If the level is not played in three months, a Scandal! | A scene that **Follows** step 3 with Delay 90 and Follow If `A; level_not_played`, activating `accusation:Hyy` | Built (code, 2026-12-17) |
 
 **Decisions needed before building** (asked as a popup): the bill (a full new package BI69, a lighter level without a Floor Vote, or an existing bill), the Coalition's tracked organization for the accuser (Fisheries Cooperative is the nearest existing one, but a Coalition is not a Boosters row), and permission to add the level-played condition.
 

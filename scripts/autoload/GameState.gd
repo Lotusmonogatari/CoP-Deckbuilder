@@ -3237,6 +3237,11 @@ func challenge_outcomes() -> Dictionary:
 		var bill_id := DecisionScenes.vote_started_by(scene)
 		if not bill_id.is_empty() and _law_has_passed(bill_id):
 			out[str(scene.get("scene_id", ""))] = DecisionScenes.LAW_PASSED
+	# A scene that unlocked a level is "level_played" for its follow-ups once that level has been played, win or loss (2026-12-17).
+	for scene: Dictionary in DataDB.decision_scenes:
+		var unlocked := DecisionScenes.level_unlocked_by(scene)
+		if not unlocked.is_empty() and level_last_completed_at.has(unlocked):
+			out[str(scene.get("scene_id", ""))] = DecisionScenes.LEVEL_PLAYED
 	return out
 
 

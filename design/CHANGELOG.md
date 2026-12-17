@@ -3760,3 +3760,7 @@ Cameron approved fixing and improving the Event Chains draft and merging it. All
 ## Event chain guidance extended: link map, lessons and the Coalition proposal (2026-12-17, Cameron)
 
 Cameron asked for better guidance on linking chains to bills, staff treatment, rumors and decisions, and for a chain about the Aomori Coastal Town Coalition. `design/EVENT_CHAINS_GUIDE.md` now has the lessons from the first three chains, a link map of what each mechanic allows today (with limits), writing rules for linked chains, a section F in the questionnaire, and a worked proposal for the Coalition chain. **Not built:** the chain needs a new bill or level, an accuser, and a Follow If level-played condition (code), which are asked of Cameron first. Tier: no checks, docs only.
+
+## Follow If `level_not_played`: a level deadline for Decision! scenes (2026-12-17, Cameron)
+
+Cameron approved a small code change for the Aomori Coastal Town Coalition chain: a deadline scene that fires only if a sponsored level is still unplayed after its Delay (about 90 days for three months). Added the word to `DecisionScenes.gd` (`LEVEL_NOT_PLAYED`, `level_unlocked_by`, a branch in `due_day`), `GameState.challenge_outcomes()` (records `level_played`), the exporter check (the earlier scene must `unlock:`), a test file `tests/test_level_deadline_follow_if.gd` (4 tests), and the guides. Tier: quick (the new test plus `test_decision_scenes.gd` and `test_law_gate.gd`, 40 passing; export "No errors"). Not run: click tests, full gate.

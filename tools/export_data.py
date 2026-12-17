@@ -4252,6 +4252,8 @@ CAMPAIGN_NEEDS = ("office_open", "van", "van_speech_done", "campaign_staff_hired
 CHALLENGE_FOLLOW_IF = ("challenge_met", "challenge_failed")
 # Follow If: "law_passed" = the vote the earlier scene started has passed (2026-12-15); the Stages tab's Plays If words (PlaysIf.gd).
 LAW_PASSED_FOLLOW_IF = "law_passed"
+# Follow If: "level_not_played" = the level the earlier scene unlocked has not been played when the follow-up is due (2026-12-17).
+LEVEL_NOT_PLAYED_FOLLOW_IF = "level_not_played"
 PLAYS_IF_WORDS = ("lean_against_party",)
 CAMPAIGN_ROLES = ("Campaign Organizer", "Campaign Fundraiser", "Campaign Van Announcer")
 CAMPAIGN_AVAILABLE = ("office", "chain")
@@ -4500,6 +4502,10 @@ def check_decision_scenes(data, report):
             if str(letter).lower() == LAW_PASSED_FOLLOW_IF:
                 if not (parent.get("vote_bill") or "vote:" in str(parent.get("activates") or "")):
                     report.error(where, f"Follow If '{letter}' needs {parent.get('scene_id')} to start a Floor Vote (a Vote Bill or Activates vote:...)")
+                continue
+            if str(letter).lower() == LEVEL_NOT_PLAYED_FOLLOW_IF:
+                if "unlock:" not in str(parent.get("activates") or ""):
+                    report.error(where, f"Follow If '{letter}' needs {parent.get('scene_id')} to unlock a level (Activates unlock:LVxx)")
                 continue
             if str(letter).lower() in CHALLENGE_FOLLOW_IF:
                 if "challenge:" not in str(parent.get("activates") or ""):

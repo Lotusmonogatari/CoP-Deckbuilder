@@ -65,6 +65,11 @@ const MAX_FOLLOW_UPS := 5
 ## The Follow If word for "the vote this scene started has passed" (2026-12-15).
 const LAW_PASSED := "law_passed"
 
+## The Follow If word for "the level the earlier scene unlocked has not been played" (2026-12-17): a deadline scene. Its
+## counterpart is the outcome word `LEVEL_PLAYED`, which GameState records for a scene whose unlocked level has been played.
+const LEVEL_NOT_PLAYED := "level_not_played"
+const LEVEL_PLAYED := "level_played"
+
 
 ## The most follow-ups one first scene may have: its own Max Follow-Ups cell when Cameron has approved a longer chain (P15,
 ## 2026-11-23), else MAX_FOLLOW_UPS.
@@ -136,6 +141,12 @@ static func due_day(scene: Dictionary, log: Dictionary, outcomes: Dictionary = {
 	if not (parent is Dictionary):
 		return -1
 	var wanted := follow_if(scene)
+	# "level_not_played" (2026-12-17): the level the earlier scene unlocked is still unplayed when the follow-up is due; once it has
+	# been played (win or loss) the follow-up never comes. Any choice letters beside the word still apply.
+	if wanted.has(LEVEL_NOT_PLAYED.to_upper()):
+		if str(outcomes.get(str(scene.get("follows")), "")).to_lower() == LEVEL_PLAYED:
+			return -1
+		wanted.erase(LEVEL_NOT_PLAYED.to_upper())
 	# A challenge scene's follow-ups are judged by `outcomes` ({scene_id: "challenge_met" | "challenge_failed"}), not by a letter (P20).
 	var judged := wanted.has(CampaignMoments.CHALLENGE_MET.to_upper()) or wanted.has(CampaignMoments.CHALLENGE_FAILED.to_upper())
 	# "law_passed" (2026-12-15): the earlier scene's vote has passed. Any scene that started a vote comes only once it has; the
@@ -214,6 +225,14 @@ static func is_whip(scene: Dictionary) -> bool:
 ## A scene with a Vote Bill ends in that bill's Floor Vote.
 static func vote_bill(scene: Dictionary) -> String:
 	return _text_cell(scene, "vote_bill")
+
+
+## The level a scene's answer unlocks (the id of its first `unlock:` entry in Activates); "" when none (2026-12-17).
+static func level_unlocked_by(scene: Dictionary) -> String:
+	for entry: Dictionary in parse_activates(scene.get("activates")):
+		if str(entry["kind"]) == KIND_UNLOCK:
+			return str(entry["id"])
+	return ""
 
 
 ## The bill a scene's answer starts a Floor Vote on: its Vote Bill, else the id of a `vote:` entry in Activates; "" when none.
