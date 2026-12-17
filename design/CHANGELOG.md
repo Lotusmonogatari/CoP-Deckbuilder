@@ -3850,3 +3850,7 @@ Cameron ruled that a member's invented past within the working of the bill is ac
 ## 2026-12-17: Tone review, third tranche: 88 law-conditioned ticker lines
 
 The templated passed and failed ticker lines for BI01 to BI50 (TK44 to TK143, 88 rows) were rewritten in each outlet's manner, each with a fact from its own bill. Outlets and conditions are unchanged; draft for Cameron. Checks (quick tier): export "No errors", `tools/content_tests.sh` 1,165 passing. Not run: click tests, the full gate.
+
+## 2026-12-17: Tone review, fourth tranche: venue lines, claims, accusers, library
+
+Reviewed the 573 Claude-drafted venue lines, 69 claims, 65 accuser manners and 178 library documents. They are already concrete and in voice (claims name checkable records; accusers carry manner notes; library entries are reference text), so only one line changed: VL1042 lost "tonight". The 24 "someone" lines are scene narration, not spoken lines, and were left; Cameron may overrule. Checks (quick tier): export "No errors". Not run: content tests, click tests.
