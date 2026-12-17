@@ -8,7 +8,8 @@
     "site": null,
     "note": null,
     "days": null,
-    "months": "3-8"
+    "months": "3-8",
+    "gender": null
   },
   {
     "character_id": "CA02",
@@ -19,7 +20,8 @@
     "site": null,
     "note": null,
     "days": null,
-    "months": "6-10; 3-4"
+    "months": "6-10; 3-4",
+    "gender": null
   },
   {
     "character_id": "CA03",
@@ -30,7 +32,8 @@
     "site": null,
     "note": null,
     "days": null,
-    "months": "10-12"
+    "months": "10-12",
+    "gender": null
   },
   {
     "character_id": "CA04",
@@ -41,7 +44,8 @@
     "site": null,
     "note": null,
     "days": null,
-    "months": null
+    "months": null,
+    "gender": null
   },
   {
     "character_id": "CA05",
@@ -52,7 +56,8 @@
     "site": null,
     "note": null,
     "days": null,
-    "months": null
+    "months": null,
+    "gender": null
   },
   {
     "character_id": "CA06",
@@ -63,7 +68,8 @@
     "site": null,
     "note": null,
     "days": null,
-    "months": null
+    "months": null,
+    "gender": null
   },
   {
     "character_id": "CA07",
@@ -74,7 +80,8 @@
     "site": null,
     "note": null,
     "days": "Mon; Tues",
-    "months": null
+    "months": null,
+    "gender": null
   },
   {
     "character_id": "CA08",
@@ -85,7 +92,8 @@
     "site": null,
     "note": null,
     "days": "Tues; Thurs",
-    "months": null
+    "months": null,
+    "gender": null
   },
   {
     "character_id": "CA09",
@@ -96,7 +104,8 @@
     "site": null,
     "note": null,
     "days": "Wed",
-    "months": null
+    "months": null,
+    "gender": null
   },
   {
     "character_id": "CA10",
@@ -107,7 +116,8 @@
     "site": null,
     "note": null,
     "days": "Wed; Thurs; Fri",
-    "months": null
+    "months": null,
+    "gender": null
   },
   {
     "character_id": "CA11",
@@ -118,7 +128,8 @@
     "site": null,
     "note": null,
     "days": "Wed; Thurs; Fri",
-    "months": null
+    "months": null,
+    "gender": null
   },
   {
     "character_id": "CA13",
@@ -129,7 +140,8 @@
     "site": null,
     "note": null,
     "days": "Tues; Wed; Sat",
-    "months": null
+    "months": null,
+    "gender": null
   },
   {
     "character_id": "CA14",
@@ -140,7 +152,8 @@
     "site": null,
     "note": null,
     "days": "Mon; Tues; Wed; Sat",
-    "months": null
+    "months": null,
+    "gender": null
   },
   {
     "character_id": "CA16",
@@ -151,7 +164,8 @@
     "site": null,
     "note": null,
     "days": "Wed; Thurs; Fri; Sat; Sun",
-    "months": null
+    "months": null,
+    "gender": null
   },
   {
     "character_id": "CA17",
@@ -162,7 +176,8 @@
     "site": null,
     "note": null,
     "days": "Sat",
-    "months": "9-3"
+    "months": "9-3",
+    "gender": null
   },
   {
     "character_id": "CA18",
@@ -173,7 +188,8 @@
     "site": null,
     "note": null,
     "days": "Sat",
-    "months": "9-3"
+    "months": "9-3",
+    "gender": null
   },
   {
     "character_id": "CA19",
@@ -184,7 +200,8 @@
     "site": null,
     "note": null,
     "days": "Sat",
-    "months": "9-3"
+    "months": "9-3",
+    "gender": null
   },
   {
     "character_id": "CA20",
@@ -195,7 +212,8 @@
     "site": null,
     "note": null,
     "days": "Sun",
-    "months": "9-3"
+    "months": "9-3",
+    "gender": null
   },
   {
     "character_id": "CA21",
@@ -206,7 +224,8 @@
     "site": null,
     "note": null,
     "days": "Sun",
-    "months": "9-3"
+    "months": "9-3",
+    "gender": null
   },
   {
     "character_id": "CA22",
@@ -217,7 +236,8 @@
     "site": null,
     "note": null,
     "days": "Sun",
-    "months": "9-3"
+    "months": "9-3",
+    "gender": null
   },
   {
     "character_id": "CA23",
@@ -228,7 +248,8 @@
     "site": null,
     "note": null,
     "days": "Sat",
-    "months": "9-3"
+    "months": "9-3",
+    "gender": null
   },
   {
     "character_id": "CA24",
@@ -239,7 +260,8 @@
     "site": null,
     "note": null,
     "days": "Sat",
-    "months": "9-3"
+    "months": "9-3",
+    "gender": null
   },
   {
     "character_id": "CA25",
@@ -250,7 +272,8 @@
     "site": null,
     "note": null,
     "days": "Sat",
-    "months": "9-3"
+    "months": "9-3",
+    "gender": null
   },
   {
     "character_id": "CA26",
@@ -261,7 +284,8 @@
     "site": null,
     "note": null,
     "days": "Sat",
-    "months": "9-3"
+    "months": "9-3",
+    "gender": null
   },
   {
     "character_id": "CA27",
@@ -272,7 +296,8 @@
     "site": null,
     "note": null,
     "days": "Sat",
-    "months": "9-3"
+    "months": "9-3",
+    "gender": null
   },
   {
     "character_id": "CA28",
@@ -283,7 +308,8 @@
     "site": null,
     "note": null,
     "days": "Sun",
-    "months": "9-3"
+    "months": "9-3",
+    "gender": null
   },
   {
     "character_id": "CA29",
@@ -294,7 +320,8 @@
     "site": null,
     "note": null,
     "days": "Sun",
-    "months": "9-3"
+    "months": "9-3",
+    "gender": null
   },
   {
     "character_id": "CA30",
@@ -305,7 +332,8 @@
     "site": null,
     "note": null,
     "days": "Fri",
-    "months": "4-10"
+    "months": "4-10",
+    "gender": "F"
   },
   {
     "character_id": "CA31",
@@ -316,7 +344,8 @@
     "site": null,
     "note": null,
     "days": "Mon",
-    "months": "7-12"
+    "months": "7-12",
+    "gender": null
   },
   {
     "character_id": "CA32",
@@ -327,7 +356,8 @@
     "site": null,
     "note": null,
     "days": "Mon",
-    "months": "7-12"
+    "months": "7-12",
+    "gender": null
   },
   {
     "character_id": "CA33",
@@ -338,7 +368,8 @@
     "site": null,
     "note": null,
     "days": null,
-    "months": null
+    "months": null,
+    "gender": null
   },
   {
     "character_id": "CA34",
@@ -349,7 +380,8 @@
     "site": null,
     "note": null,
     "days": null,
-    "months": null
+    "months": null,
+    "gender": null
   },
   {
     "character_id": "CA35",
@@ -360,7 +392,8 @@
     "site": null,
     "note": null,
     "days": null,
-    "months": null
+    "months": null,
+    "gender": null
   },
   {
     "character_id": "CA36",
@@ -371,7 +404,8 @@
     "site": null,
     "note": null,
     "days": null,
-    "months": null
+    "months": null,
+    "gender": null
   },
   {
     "character_id": "CA37",
@@ -382,7 +416,8 @@
     "site": null,
     "note": null,
     "days": null,
-    "months": null
+    "months": null,
+    "gender": null
   },
   {
     "character_id": "CA38",
@@ -393,7 +428,8 @@
     "site": null,
     "note": null,
     "days": "Mon; Wed; Thurs",
-    "months": null
+    "months": null,
+    "gender": null
   },
   {
     "character_id": "CA39",
@@ -404,7 +440,8 @@
     "site": null,
     "note": null,
     "days": null,
-    "months": null
+    "months": null,
+    "gender": null
   },
   {
     "character_id": "CA40",
@@ -415,7 +452,8 @@
     "site": null,
     "note": null,
     "days": null,
-    "months": null
+    "months": null,
+    "gender": null
   },
   {
     "character_id": "CA41",
@@ -426,7 +464,8 @@
     "site": null,
     "note": null,
     "days": null,
-    "months": null
+    "months": null,
+    "gender": null
   },
   {
     "character_id": "CA42",
@@ -437,7 +476,8 @@
     "site": null,
     "note": null,
     "days": null,
-    "months": null
+    "months": null,
+    "gender": null
   },
   {
     "character_id": "CA43",
@@ -448,7 +488,8 @@
     "site": null,
     "note": null,
     "days": "Tues; Wed; Fri; Sun",
-    "months": null
+    "months": null,
+    "gender": null
   },
   {
     "character_id": "CA44",
@@ -459,7 +500,8 @@
     "site": null,
     "note": null,
     "days": "Tues; Wed; Thurs; Fri",
-    "months": null
+    "months": null,
+    "gender": null
   },
   {
     "character_id": "CA45",
@@ -470,7 +512,8 @@
     "site": null,
     "note": null,
     "days": "Mon; Sat; Sun",
-    "months": null
+    "months": null,
+    "gender": null
   },
   {
     "character_id": "CA46",
@@ -481,7 +524,8 @@
     "site": null,
     "note": null,
     "days": null,
-    "months": null
+    "months": null,
+    "gender": null
   },
   {
     "character_id": "CB01",
@@ -492,7 +536,8 @@
     "site": null,
     "note": null,
     "days": "Tues; Wed; Thurs",
-    "months": null
+    "months": null,
+    "gender": null
   },
   {
     "character_id": "CB02",
@@ -503,7 +548,8 @@
     "site": null,
     "note": null,
     "days": "Mon; Tues; Wed; Thurs; Fri",
-    "months": null
+    "months": null,
+    "gender": null
   },
   {
     "character_id": "CB03",
@@ -514,7 +560,8 @@
     "site": null,
     "note": null,
     "days": "Mon; Tues",
-    "months": null
+    "months": null,
+    "gender": null
   },
   {
     "character_id": "CB04",
@@ -525,7 +572,8 @@
     "site": null,
     "note": null,
     "days": "Mon; Wed; Fri; Sat",
-    "months": null
+    "months": null,
+    "gender": null
   },
   {
     "character_id": "CB05",
@@ -536,7 +584,8 @@
     "site": null,
     "note": null,
     "days": "Tues; Wed; Thurs",
-    "months": null
+    "months": null,
+    "gender": null
   },
   {
     "character_id": "CB06",
@@ -547,7 +596,8 @@
     "site": null,
     "note": null,
     "days": "Mon; Tues; Wed; Thurs; Fri",
-    "months": null
+    "months": null,
+    "gender": null
   },
   {
     "character_id": "CB07",
@@ -558,7 +608,8 @@
     "site": null,
     "note": null,
     "days": "Mon; Tues; Wed; Thurs; Fri",
-    "months": null
+    "months": null,
+    "gender": null
   },
   {
     "character_id": "CB08",
@@ -569,7 +620,8 @@
     "site": null,
     "note": null,
     "days": "Tues; Wed; Thurs",
-    "months": null
+    "months": null,
+    "gender": null
   },
   {
     "character_id": "CB09",
@@ -580,7 +632,8 @@
     "site": null,
     "note": null,
     "days": "Tues; Wed; Thurs",
-    "months": null
+    "months": null,
+    "gender": null
   },
   {
     "character_id": "CB10",
@@ -591,7 +644,8 @@
     "site": null,
     "note": null,
     "days": "Tues; Wed; Thurs",
-    "months": null
+    "months": null,
+    "gender": null
   },
   {
     "character_id": "CB12",
@@ -602,7 +656,8 @@
     "site": null,
     "note": null,
     "days": "Tues; Wed; Thurs",
-    "months": null
+    "months": null,
+    "gender": null
   },
   {
     "character_id": "CB13",
@@ -613,7 +668,8 @@
     "site": null,
     "note": null,
     "days": "Mon; Tues; Wed; Thurs; Fri",
-    "months": null
+    "months": null,
+    "gender": null
   },
   {
     "character_id": "CB14",
@@ -624,7 +680,8 @@
     "site": null,
     "note": null,
     "days": "Mon; Tues; Wed; Thurs; Fri",
-    "months": null
+    "months": null,
+    "gender": null
   },
   {
     "character_id": "CB15",
@@ -635,7 +692,8 @@
     "site": null,
     "note": null,
     "days": "Mon; Fri",
-    "months": null
+    "months": null,
+    "gender": null
   },
   {
     "character_id": "CB16",
@@ -646,7 +704,8 @@
     "site": null,
     "note": null,
     "days": "Mon; Tues; Thurs; Fri",
-    "months": null
+    "months": null,
+    "gender": null
   },
   {
     "character_id": "CB17",
@@ -657,7 +716,8 @@
     "site": null,
     "note": null,
     "days": "Mon; Tues; Wed; Thurs; Fri",
-    "months": null
+    "months": null,
+    "gender": null
   },
   {
     "character_id": "CB18",
@@ -668,7 +728,8 @@
     "site": null,
     "note": null,
     "days": "Mon; Tues; Wed; Thurs; Fri",
-    "months": null
+    "months": null,
+    "gender": null
   },
   {
     "character_id": "CB19",
@@ -679,7 +740,8 @@
     "site": null,
     "note": null,
     "days": "Mon; Tues; Wed; Thurs; Fri",
-    "months": null
+    "months": null,
+    "gender": null
   },
   {
     "character_id": "CB20",
@@ -690,7 +752,8 @@
     "site": null,
     "note": null,
     "days": "Mon; Tues; Wed; Thurs; Fri",
-    "months": null
+    "months": null,
+    "gender": null
   },
   {
     "character_id": "CB21",
@@ -701,7 +764,8 @@
     "site": null,
     "note": null,
     "days": "Mon; Tues; Wed; Thurs; Fri",
-    "months": null
+    "months": null,
+    "gender": null
   },
   {
     "character_id": "CB22",
@@ -712,7 +776,8 @@
     "site": null,
     "note": null,
     "days": "Mon; Tues; Wed; Thurs; Fri",
-    "months": null
+    "months": null,
+    "gender": null
   },
   {
     "character_id": "CB23",
@@ -723,7 +788,8 @@
     "site": null,
     "note": null,
     "days": "Mon; Tues; Wed; Thurs",
-    "months": null
+    "months": null,
+    "gender": null
   },
   {
     "character_id": "CB24",
@@ -734,7 +800,8 @@
     "site": null,
     "note": null,
     "days": "Mon; Tues; Wed; Thurs; Fri",
-    "months": null
+    "months": null,
+    "gender": null
   },
   {
     "character_id": "CB25",
@@ -745,7 +812,8 @@
     "site": null,
     "note": null,
     "days": "Mon; Tues; Wed; Thurs; Fri",
-    "months": null
+    "months": null,
+    "gender": null
   },
   {
     "character_id": "CB26",
@@ -756,7 +824,8 @@
     "site": null,
     "note": null,
     "days": "Mon; Tues; Wed; Thurs; Fri",
-    "months": null
+    "months": null,
+    "gender": null
   },
   {
     "character_id": "CB27",
@@ -767,7 +836,8 @@
     "site": null,
     "note": null,
     "days": "Mon; Tues",
-    "months": null
+    "months": null,
+    "gender": null
   },
   {
     "character_id": "CB28",
@@ -778,7 +848,8 @@
     "site": null,
     "note": null,
     "days": "Mon; Tues; Wed; Thurs; Fri",
-    "months": null
+    "months": null,
+    "gender": null
   },
   {
     "character_id": "CB29",
@@ -789,7 +860,8 @@
     "site": null,
     "note": null,
     "days": "Mon; Tues; Wed; Thurs; Fri",
-    "months": null
+    "months": null,
+    "gender": null
   },
   {
     "character_id": "CB30",
@@ -800,7 +872,8 @@
     "site": null,
     "note": null,
     "days": "Mon; Tues; Wed; Thurs; Fri",
-    "months": null
+    "months": null,
+    "gender": null
   },
   {
     "character_id": "CB31",
@@ -811,7 +884,8 @@
     "site": null,
     "note": null,
     "days": "Mon; Tues; Wed; Thurs; Fri",
-    "months": null
+    "months": null,
+    "gender": null
   },
   {
     "character_id": "CB32",
@@ -822,7 +896,8 @@
     "site": null,
     "note": null,
     "days": "Mon; Tues; Wed; Thurs; Fri",
-    "months": null
+    "months": null,
+    "gender": null
   },
   {
     "character_id": "CB33",
@@ -833,7 +908,8 @@
     "site": null,
     "note": null,
     "days": "Mon; Tues; Wed; Thurs; Fri",
-    "months": null
+    "months": null,
+    "gender": null
   },
   {
     "character_id": "CB34",
@@ -844,7 +920,8 @@
     "site": null,
     "note": null,
     "days": "Mon; Tues; Wed; Thurs; Fri",
-    "months": null
+    "months": null,
+    "gender": null
   },
   {
     "character_id": "CB35",
@@ -855,7 +932,8 @@
     "site": null,
     "note": null,
     "days": "Mon; Tues; Wed; Thurs; Fri",
-    "months": null
+    "months": null,
+    "gender": null
   },
   {
     "character_id": "CB36",
@@ -866,7 +944,8 @@
     "site": null,
     "note": null,
     "days": "Mon; Tues; Wed; Thurs; Fri",
-    "months": null
+    "months": null,
+    "gender": null
   },
   {
     "character_id": "CB37",
@@ -877,7 +956,8 @@
     "site": null,
     "note": null,
     "days": "Mon; Tues; Wed; Thurs; Fri",
-    "months": null
+    "months": null,
+    "gender": null
   },
   {
     "character_id": "CB38",
@@ -888,7 +968,8 @@
     "site": null,
     "note": null,
     "days": "Wed; Thurs; Fri; Sat",
-    "months": null
+    "months": null,
+    "gender": null
   },
   {
     "character_id": "CB39",
@@ -899,7 +980,8 @@
     "site": null,
     "note": null,
     "days": "Mon; Tues; Wed; Sat",
-    "months": null
+    "months": null,
+    "gender": null
   },
   {
     "character_id": "CB40",
@@ -910,7 +992,8 @@
     "site": null,
     "note": null,
     "days": "Wed; Thurs; Fri",
-    "months": null
+    "months": null,
+    "gender": null
   },
   {
     "character_id": "CB41",
@@ -921,7 +1004,8 @@
     "site": null,
     "note": null,
     "days": "Mon; Thurs; Fri; Sat",
-    "months": null
+    "months": null,
+    "gender": null
   },
   {
     "character_id": "DI01",
@@ -932,7 +1016,8 @@
     "site": null,
     "note": null,
     "days": null,
-    "months": null
+    "months": null,
+    "gender": null
   },
   {
     "character_id": "DI02",
@@ -943,7 +1028,8 @@
     "site": null,
     "note": null,
     "days": null,
-    "months": null
+    "months": null,
+    "gender": null
   },
   {
     "character_id": "DI03",
@@ -954,7 +1040,8 @@
     "site": null,
     "note": null,
     "days": null,
-    "months": null
+    "months": null,
+    "gender": null
   },
   {
     "character_id": "DI05",
@@ -965,7 +1052,8 @@
     "site": null,
     "note": null,
     "days": null,
-    "months": null
+    "months": null,
+    "gender": null
   },
   {
     "character_id": "DI06",
@@ -976,7 +1064,8 @@
     "site": null,
     "note": null,
     "days": null,
-    "months": null
+    "months": null,
+    "gender": null
   },
   {
     "character_id": "DI07",
@@ -987,7 +1076,8 @@
     "site": null,
     "note": null,
     "days": null,
-    "months": null
+    "months": null,
+    "gender": null
   },
   {
     "character_id": "DI08",
@@ -998,7 +1088,8 @@
     "site": null,
     "note": null,
     "days": null,
-    "months": null
+    "months": null,
+    "gender": null
   },
   {
     "character_id": "DI09",
@@ -1009,7 +1100,8 @@
     "site": null,
     "note": null,
     "days": null,
-    "months": null
+    "months": null,
+    "gender": null
   },
   {
     "character_id": "DI10",
@@ -1020,7 +1112,8 @@
     "site": null,
     "note": null,
     "days": null,
-    "months": null
+    "months": null,
+    "gender": null
   },
   {
     "character_id": "DI11",
@@ -1031,7 +1124,8 @@
     "site": null,
     "note": null,
     "days": null,
-    "months": null
+    "months": null,
+    "gender": null
   },
   {
     "character_id": "DI12",
@@ -1042,7 +1136,8 @@
     "site": null,
     "note": null,
     "days": null,
-    "months": null
+    "months": null,
+    "gender": null
   },
   {
     "character_id": "DI13",
@@ -1053,7 +1148,8 @@
     "site": null,
     "note": null,
     "days": null,
-    "months": null
+    "months": null,
+    "gender": null
   },
   {
     "character_id": "DI14",
@@ -1064,7 +1160,8 @@
     "site": null,
     "note": null,
     "days": "Sat; Sun",
-    "months": null
+    "months": null,
+    "gender": null
   },
   {
     "character_id": "DI15",
@@ -1075,7 +1172,8 @@
     "site": null,
     "note": null,
     "days": "Fri",
-    "months": "4-10"
+    "months": "4-10",
+    "gender": "F"
   },
   {
     "character_id": "DI16",
@@ -1086,7 +1184,8 @@
     "site": null,
     "note": null,
     "days": "Mon",
-    "months": "7-12"
+    "months": "7-12",
+    "gender": null
   },
   {
     "character_id": "DI17",
@@ -1097,7 +1196,8 @@
     "site": null,
     "note": null,
     "days": "Mon",
-    "months": "7-12"
+    "months": "7-12",
+    "gender": null
   },
   {
     "character_id": "DI18",
@@ -1108,7 +1208,8 @@
     "site": null,
     "note": null,
     "days": "Fri",
-    "months": "4-10"
+    "months": "4-10",
+    "gender": null
   },
   {
     "character_id": "DI19",
@@ -1119,7 +1220,8 @@
     "site": null,
     "note": null,
     "days": "Fri",
-    "months": "4-10"
+    "months": "4-10",
+    "gender": null
   },
   {
     "character_id": "DI20",
@@ -1130,7 +1232,8 @@
     "site": null,
     "note": null,
     "days": "Mon",
-    "months": "7-12"
+    "months": "7-12",
+    "gender": null
   },
   {
     "character_id": "DI21",
@@ -1141,7 +1244,8 @@
     "site": null,
     "note": null,
     "days": null,
-    "months": null
+    "months": null,
+    "gender": null
   },
   {
     "character_id": "DI22",
@@ -1152,7 +1256,8 @@
     "site": null,
     "note": null,
     "days": null,
-    "months": null
+    "months": null,
+    "gender": null
   },
   {
     "character_id": "DI23",
@@ -1163,7 +1268,8 @@
     "site": null,
     "note": null,
     "days": null,
-    "months": null
+    "months": null,
+    "gender": null
   },
   {
     "character_id": "DI24",
@@ -1174,7 +1280,8 @@
     "site": null,
     "note": null,
     "days": null,
-    "months": null
+    "months": null,
+    "gender": null
   },
   {
     "character_id": "DI25",
@@ -1185,7 +1292,8 @@
     "site": null,
     "note": null,
     "days": null,
-    "months": null
+    "months": null,
+    "gender": null
   },
   {
     "character_id": "DI26",
@@ -1196,7 +1304,8 @@
     "site": null,
     "note": null,
     "days": null,
-    "months": null
+    "months": null,
+    "gender": null
   },
   {
     "character_id": "DI27",
@@ -1207,7 +1316,8 @@
     "site": null,
     "note": null,
     "days": null,
-    "months": null
+    "months": null,
+    "gender": null
   },
   {
     "character_id": "DI28",
@@ -1218,7 +1328,8 @@
     "site": null,
     "note": null,
     "days": null,
-    "months": null
+    "months": null,
+    "gender": null
   },
   {
     "character_id": "DI29",
@@ -1229,7 +1340,8 @@
     "site": null,
     "note": null,
     "days": null,
-    "months": null
+    "months": null,
+    "gender": null
   },
   {
     "character_id": "DI30",
@@ -1240,7 +1352,8 @@
     "site": null,
     "note": null,
     "days": "Mon",
-    "months": "7-12"
+    "months": "7-12",
+    "gender": null
   },
   {
     "character_id": "DI31",
@@ -1251,7 +1364,8 @@
     "site": null,
     "note": null,
     "days": null,
-    "months": null
+    "months": null,
+    "gender": null
   },
   {
     "character_id": "DI32",
@@ -1262,7 +1376,8 @@
     "site": null,
     "note": null,
     "days": null,
-    "months": null
+    "months": null,
+    "gender": null
   },
   {
     "character_id": "DI33",
@@ -1273,7 +1388,8 @@
     "site": null,
     "note": null,
     "days": null,
-    "months": null
+    "months": null,
+    "gender": null
   },
   {
     "character_id": "DI34",
@@ -1284,7 +1400,8 @@
     "site": null,
     "note": null,
     "days": null,
-    "months": null
+    "months": null,
+    "gender": null
   },
   {
     "character_id": "DI35",
@@ -1295,7 +1412,8 @@
     "site": null,
     "note": null,
     "days": null,
-    "months": null
+    "months": null,
+    "gender": null
   },
   {
     "character_id": "DI36",
@@ -1306,7 +1424,8 @@
     "site": null,
     "note": null,
     "days": "Thurs; Fri; Sat",
-    "months": null
+    "months": null,
+    "gender": null
   },
   {
     "character_id": "DI37",
@@ -1317,7 +1436,8 @@
     "site": null,
     "note": null,
     "days": "Mon; Tues; Thurs; Fri",
-    "months": null
+    "months": null,
+    "gender": null
   },
   {
     "character_id": "VEN01",
@@ -1328,7 +1448,8 @@
     "site": "VN04",
     "note": null,
     "days": null,
-    "months": null
+    "months": null,
+    "gender": null
   },
   {
     "character_id": "VEN02",
@@ -1339,7 +1460,8 @@
     "site": "VN06; VN07",
     "note": null,
     "days": null,
-    "months": null
+    "months": null,
+    "gender": null
   },
   {
     "character_id": "VEN03",
@@ -1350,7 +1472,8 @@
     "site": "VN05",
     "note": null,
     "days": null,
-    "months": null
+    "months": null,
+    "gender": null
   },
   {
     "character_id": "VEN04",
@@ -1361,7 +1484,8 @@
     "site": "VN05",
     "note": null,
     "days": "Wed; Sun",
-    "months": "10-12; 4-7"
+    "months": "10-12; 4-7",
+    "gender": null
   },
   {
     "character_id": "VEN05",
@@ -1372,7 +1496,8 @@
     "site": "VN05",
     "note": null,
     "days": "Fri; Sat",
-    "months": "8-12; 1-3"
+    "months": "8-12; 1-3",
+    "gender": null
   },
   {
     "character_id": "VEN06",
@@ -1383,7 +1508,8 @@
     "site": "VN02",
     "note": null,
     "days": null,
-    "months": null
+    "months": null,
+    "gender": null
   },
   {
     "character_id": "VEN07",
@@ -1394,7 +1520,8 @@
     "site": "VN01",
     "note": null,
     "days": null,
-    "months": null
+    "months": null,
+    "gender": null
   },
   {
     "character_id": "VEN08",
@@ -1405,7 +1532,8 @@
     "site": "VN05",
     "note": null,
     "days": "Thurs; Fri",
-    "months": "11-2"
+    "months": "11-2",
+    "gender": null
   },
   {
     "character_id": "VEN09",
@@ -1416,7 +1544,8 @@
     "site": "VN05",
     "note": "Celtic, Irish",
     "days": "Tues",
-    "months": "6-4"
+    "months": "6-4",
+    "gender": null
   },
   {
     "character_id": "DI38",
@@ -1427,7 +1556,8 @@
     "site": null,
     "note": "Songhai tourist, male, middle age",
     "days": null,
-    "months": null
+    "months": null,
+    "gender": null
   },
   {
     "character_id": "DI39",
@@ -1438,7 +1568,8 @@
     "site": "VN09",
     "note": "AC26",
     "days": "Tues; Thurs; Fri; Sat",
-    "months": null
+    "months": null,
+    "gender": null
   },
   {
     "character_id": "DI40",
@@ -1449,7 +1580,8 @@
     "site": null,
     "note": "business man",
     "days": "Mon; Tues; Wed; Thurs; Fri",
-    "months": null
+    "months": null,
+    "gender": null
   },
   {
     "character_id": "DI41",
@@ -1460,7 +1592,8 @@
     "site": null,
     "note": "student",
     "days": "Mon; Tues; Wed; Thurs; Fri",
-    "months": "12-4"
+    "months": "12-4",
+    "gender": null
   },
   {
     "character_id": "DI42",
@@ -1471,7 +1604,8 @@
     "site": null,
     "note": "elderly couple, one in wheelchair",
     "days": null,
-    "months": null
+    "months": null,
+    "gender": "G"
   },
   {
     "character_id": "DI43",
@@ -1482,7 +1616,8 @@
     "site": null,
     "note": "young adult, female, american",
     "days": null,
-    "months": null
+    "months": null,
+    "gender": null
   },
   {
     "character_id": "DI44",
@@ -1493,7 +1628,8 @@
     "site": null,
     "note": "ainu woman",
     "days": null,
-    "months": "8-4"
+    "months": "8-4",
+    "gender": null
   },
   {
     "character_id": "DI45",
@@ -1504,7 +1640,8 @@
     "site": null,
     "note": "ainu young adult",
     "days": null,
-    "months": "1-3; 7-9"
+    "months": "1-3; 7-9",
+    "gender": null
   },
   {
     "character_id": "DI46",
@@ -1515,7 +1652,8 @@
     "site": "VN09",
     "note": "yakiniku sign holder, young woman",
     "days": "Mon; Wed; Thurs; Sat",
-    "months": null
+    "months": null,
+    "gender": null
   },
   {
     "character_id": "DI47",
@@ -1526,7 +1664,8 @@
     "site": "VN09",
     "note": "yakiniku sign holder, male adult",
     "days": "Tues; Fri; Sun",
-    "months": null
+    "months": null,
+    "gender": null
   },
   {
     "character_id": "DI48",
@@ -1537,7 +1676,8 @@
     "site": "VN09",
     "note": "yakitori sign holder",
     "days": "Mon; Tues; Fri; Sat; Sun",
-    "months": null
+    "months": null,
+    "gender": null
   },
   {
     "character_id": "DI49",
@@ -1548,7 +1688,8 @@
     "site": "VN09",
     "note": "old male shopowner",
     "days": "Tues; Wed; Thurs; Fri; Sat",
-    "months": null
+    "months": null,
+    "gender": null
   },
   {
     "character_id": "DI50",
@@ -1559,7 +1700,8 @@
     "site": "VN09",
     "note": "old female shopowner",
     "days": "Mon; Tues; Thurs; Fri; Sat",
-    "months": null
+    "months": null,
+    "gender": null
   },
   {
     "character_id": "DI51",
@@ -1570,7 +1712,8 @@
     "site": "VN09",
     "note": "old female shopowner",
     "days": "Wed; Thurs; Fri; Sat; Sun",
-    "months": null
+    "months": null,
+    "gender": null
   },
   {
     "character_id": "DI52",
@@ -1581,7 +1724,8 @@
     "site": "VN09",
     "note": "adult women, couple",
     "days": null,
-    "months": "10; 12; 1-5"
+    "months": "10; 12; 1-5",
+    "gender": "G"
   },
   {
     "character_id": "DI53",
@@ -1592,7 +1736,8 @@
     "site": "VN09",
     "note": "adult male and female, couple",
     "days": null,
-    "months": "3-7"
+    "months": "3-7",
+    "gender": null
   },
   {
     "character_id": "DI54",
@@ -1603,7 +1748,8 @@
     "site": "VN09",
     "note": "adult male and female, couple",
     "days": null,
-    "months": "9-2"
+    "months": "9-2",
+    "gender": null
   },
   {
     "character_id": "DI55",
@@ -1614,7 +1760,8 @@
     "site": null,
     "note": "elderly couple, one in wheelchair",
     "days": null,
-    "months": null
+    "months": null,
+    "gender": "G"
   },
   {
     "character_id": "DI56",
@@ -1625,7 +1772,8 @@
     "site": null,
     "note": "matsuri couple",
     "days": "Fri; Sat; Sun",
-    "months": "12"
+    "months": "12",
+    "gender": null
   },
   {
     "character_id": "DI57",
@@ -1636,7 +1784,8 @@
     "site": null,
     "note": "matsuri couple",
     "days": "Fri; Sat; Sun",
-    "months": "12"
+    "months": "12",
+    "gender": null
   },
   {
     "character_id": "DI58",
@@ -1647,7 +1796,8 @@
     "site": null,
     "note": "matsuri couple, youth",
     "days": "Fri; Sat; Sun",
-    "months": "12"
+    "months": "12",
+    "gender": null
   },
   {
     "character_id": "DI59",
@@ -1658,7 +1808,8 @@
     "site": null,
     "note": "matsuri couple",
     "days": "Fri; Sat; Sun",
-    "months": "12"
+    "months": "12",
+    "gender": null
   },
   {
     "character_id": "DI60",
@@ -1669,7 +1820,8 @@
     "site": null,
     "note": "couple, young adults",
     "days": null,
-    "months": null
+    "months": null,
+    "gender": null
   },
   {
     "character_id": "DI61",
@@ -1680,7 +1832,8 @@
     "site": null,
     "note": "elderly couple",
     "days": null,
-    "months": null
+    "months": null,
+    "gender": null
   },
   {
     "character_id": "DI62",
@@ -1691,7 +1844,8 @@
     "site": null,
     "note": "business man",
     "days": "Mon; Tues; Wed; Thurs; Fri",
-    "months": null
+    "months": null,
+    "gender": null
   },
   {
     "character_id": "DI63",
@@ -1702,7 +1856,8 @@
     "site": null,
     "note": "woman",
     "days": null,
-    "months": "8-5"
+    "months": "8-5",
+    "gender": null
   },
   {
     "character_id": "DI64",
@@ -1713,7 +1868,8 @@
     "site": null,
     "note": "woman",
     "days": null,
-    "months": null
+    "months": null,
+    "gender": null
   },
   {
     "character_id": "DI65",
@@ -1724,7 +1880,8 @@
     "site": null,
     "note": "man",
     "days": null,
-    "months": null
+    "months": null,
+    "gender": null
   },
   {
     "character_id": "DI66",
@@ -1735,7 +1892,8 @@
     "site": null,
     "note": "high school girl",
     "days": "Mon; Tues; Wed; Thurs; Fri",
-    "months": null
+    "months": null,
+    "gender": "F"
   },
   {
     "character_id": "DI67",
@@ -1746,7 +1904,8 @@
     "site": null,
     "note": "business woman",
     "days": "Mon; Tues; Wed; Thurs; Fri",
-    "months": null
+    "months": null,
+    "gender": null
   },
   {
     "character_id": "DI68",
@@ -1757,7 +1916,8 @@
     "site": null,
     "note": "young adult, male",
     "days": null,
-    "months": null
+    "months": null,
+    "gender": null
   },
   {
     "character_id": "DI69",
@@ -1768,7 +1928,8 @@
     "site": null,
     "note": "young adult woman",
     "days": "Mon; Tues; Wed; Thurs; Fri",
-    "months": null
+    "months": null,
+    "gender": null
   },
   {
     "character_id": "DI70",
@@ -1779,7 +1940,8 @@
     "site": "VN09",
     "note": "woman, sitting, with artisan tool",
     "days": null,
-    "months": null
+    "months": null,
+    "gender": null
   },
   {
     "character_id": "DI71",
@@ -1790,7 +1952,8 @@
     "site": null,
     "note": "young adult, business man",
     "days": "Mon; Tues; Wed; Thurs; Fri",
-    "months": null
+    "months": null,
+    "gender": null
   },
   {
     "character_id": "DI72",
@@ -1801,7 +1964,8 @@
     "site": null,
     "note": "high school boy",
     "days": "Mon; Tues; Wed; Thurs; Fri",
-    "months": null
+    "months": null,
+    "gender": "M"
   },
   {
     "character_id": "DI73",
@@ -1812,7 +1976,8 @@
     "site": null,
     "note": "local reporter, woman",
     "days": "Mon; Tues; Wed; Thurs; Fri",
-    "months": null
+    "months": null,
+    "gender": null
   },
   {
     "character_id": "DI74",
@@ -1823,7 +1988,8 @@
     "site": "VN07",
     "note": "old woman, hooligan",
     "days": "Mon",
-    "months": null
+    "months": null,
+    "gender": null
   },
   {
     "character_id": "DI75",
@@ -1834,7 +2000,8 @@
     "site": "VN07",
     "note": "older man, hooligan",
     "days": "Tues",
-    "months": null
+    "months": null,
+    "gender": null
   },
   {
     "character_id": "DI76",
@@ -1845,7 +2012,8 @@
     "site": "VN07",
     "note": "older man, hooligan",
     "days": "Wed",
-    "months": null
+    "months": null,
+    "gender": null
   },
   {
     "character_id": "CA47",
@@ -1856,7 +2024,8 @@
     "site": null,
     "note": "old man, fashion",
     "days": "Mon; Tues; Thurs; Sat",
-    "months": "8-12"
+    "months": "8-12",
+    "gender": "M"
   },
   {
     "character_id": "CA48",
@@ -1867,7 +2036,8 @@
     "site": null,
     "note": "old man, fashion",
     "days": "Tues; Wed; Sat; Sun",
-    "months": "1-4"
+    "months": "1-4",
+    "gender": null
   },
   {
     "character_id": "CA49",
@@ -1878,7 +2048,8 @@
     "site": null,
     "note": "not holding anything",
     "days": "Mon; Tues",
-    "months": "1-5"
+    "months": "1-5",
+    "gender": null
   },
   {
     "character_id": "CA50",
@@ -1889,7 +2060,8 @@
     "site": null,
     "note": "woman",
     "days": "Mon; Wed; Fri; Sat",
-    "months": null
+    "months": null,
+    "gender": null
   },
   {
     "character_id": "CA51",
@@ -1900,7 +2072,8 @@
     "site": null,
     "note": "man holding brick and sub",
     "days": null,
-    "months": null
+    "months": null,
+    "gender": null
   },
   {
     "character_id": "CA52",
@@ -1911,7 +2084,8 @@
     "site": "VN05",
     "note": "celtic tourist, irish theme",
     "days": "Fri; Sat; Sun",
-    "months": "5-12"
+    "months": "5-12",
+    "gender": null
   },
   {
     "character_id": "CA53",
@@ -1922,7 +2096,8 @@
     "site": null,
     "note": "AC59",
     "days": "Mon; Tues; Wed; Thurs",
-    "months": null
+    "months": null,
+    "gender": null
   },
   {
     "character_id": "CA54",
@@ -1933,7 +2108,8 @@
     "site": null,
     "note": "young adult female",
     "days": "Mon; Tues; Wed; Thurs; Fri",
-    "months": null
+    "months": null,
+    "gender": null
   },
   {
     "character_id": "CA55",
@@ -1944,7 +2120,8 @@
     "site": null,
     "note": "young adult female, british",
     "days": "Wed; Thurs; Sat; Sun",
-    "months": null
+    "months": null,
+    "gender": null
   },
   {
     "character_id": "CA56",
@@ -1955,7 +2132,8 @@
     "site": null,
     "note": "young adult female, songhai",
     "days": "Mon; Fri; Sun",
-    "months": null
+    "months": null,
+    "gender": null
   },
   {
     "character_id": "CA57",
@@ -1966,7 +2144,8 @@
     "site": null,
     "note": "elderly couple, one in wheelchair",
     "days": null,
-    "months": null
+    "months": null,
+    "gender": "G"
   },
   {
     "character_id": "CA58",
@@ -1977,7 +2156,8 @@
     "site": null,
     "note": "adult couple out and about",
     "days": null,
-    "months": null
+    "months": null,
+    "gender": null
   },
   {
     "character_id": "CA59",
@@ -1988,7 +2168,8 @@
     "site": null,
     "note": "elderly couple, one in wheelchair",
     "days": null,
-    "months": null
+    "months": null,
+    "gender": null
   },
   {
     "character_id": "CA60",
@@ -1999,7 +2180,8 @@
     "site": null,
     "note": "male",
     "days": null,
-    "months": null
+    "months": null,
+    "gender": null
   },
   {
     "character_id": "CA61",
@@ -2010,7 +2192,8 @@
     "site": null,
     "note": "Business woman",
     "days": "Mon; Tues; Wed; Thurs; Fri",
-    "months": null
+    "months": null,
+    "gender": null
   },
   {
     "character_id": "CA62",
@@ -2021,7 +2204,8 @@
     "site": null,
     "note": "couple, both african",
     "days": null,
-    "months": "11-5"
+    "months": "11-5",
+    "gender": null
   },
   {
     "character_id": "CA63",
@@ -2032,7 +2216,8 @@
     "site": null,
     "note": "couple, woman is african",
     "days": null,
-    "months": "6-12"
+    "months": "6-12",
+    "gender": null
   },
   {
     "character_id": "CA64",
@@ -2043,7 +2228,8 @@
     "site": null,
     "note": "couple, women",
     "days": null,
-    "months": null
+    "months": null,
+    "gender": null
   },
   {
     "character_id": "CA65",
@@ -2054,7 +2240,8 @@
     "site": null,
     "note": "couple, women, ainu and japanese",
     "days": null,
-    "months": null
+    "months": null,
+    "gender": null
   },
   {
     "character_id": "CA66",
@@ -2065,7 +2252,8 @@
     "site": null,
     "note": null,
     "days": "Fri; Sat",
-    "months": "4-9"
+    "months": "4-9",
+    "gender": null
   },
   {
     "character_id": "CA67",
@@ -2076,7 +2264,8 @@
     "site": null,
     "note": "couple, out and about",
     "days": null,
-    "months": null
+    "months": null,
+    "gender": null
   },
   {
     "character_id": "CA68",
@@ -2087,7 +2276,8 @@
     "site": null,
     "note": "young adult male, songhai tourist",
     "days": null,
-    "months": null
+    "months": null,
+    "gender": null
   },
   {
     "character_id": "CA69",
@@ -2098,7 +2288,8 @@
     "site": null,
     "note": "summer couple vacationing, african male and european woman",
     "days": null,
-    "months": "6-8"
+    "months": "6-8",
+    "gender": null
   },
   {
     "character_id": "CA70",
@@ -2109,7 +2300,8 @@
     "site": null,
     "note": "couple, out and about",
     "days": null,
-    "months": null
+    "months": null,
+    "gender": null
   },
   {
     "character_id": "CA71",
@@ -2120,7 +2312,8 @@
     "site": null,
     "note": "couple, young, summer tourists",
     "days": null,
-    "months": "6-8"
+    "months": "6-8",
+    "gender": null
   },
   {
     "character_id": "CA72",
@@ -2131,7 +2324,8 @@
     "site": null,
     "note": "couple, young, african woman, japanese male",
     "days": null,
-    "months": null
+    "months": null,
+    "gender": null
   },
   {
     "character_id": "CA73",
@@ -2142,7 +2336,8 @@
     "site": null,
     "note": "shopkeeper, woman",
     "days": "Tues; Wed; Thurs; Fri; Sat; Sun",
-    "months": null
+    "months": null,
+    "gender": null
   },
   {
     "character_id": "CA74",
@@ -2153,7 +2348,8 @@
     "site": null,
     "note": "male, cryptocoin scammer",
     "days": null,
-    "months": null
+    "months": null,
+    "gender": null
   },
   {
     "character_id": "CA75",
@@ -2164,7 +2360,8 @@
     "site": null,
     "note": "woman, adult",
     "days": null,
-    "months": "10-2"
+    "months": "10-2",
+    "gender": null
   },
   {
     "character_id": "CA76",
@@ -2175,7 +2372,8 @@
     "site": null,
     "note": "woman, youth",
     "days": "Mon; Tues; Wed; Thurs; Fri",
-    "months": "11-3"
+    "months": "11-3",
+    "gender": null
   },
   {
     "character_id": "CA77",
@@ -2186,7 +2384,8 @@
     "site": null,
     "note": "woman, young adult",
     "days": null,
-    "months": "9-4"
+    "months": "9-4",
+    "gender": null
   },
   {
     "character_id": "CA78",
@@ -2197,7 +2396,8 @@
     "site": null,
     "note": "woman, young adult",
     "days": "Mon; Tues; Wed; Thurs; Fri",
-    "months": "8-2"
+    "months": "8-2",
+    "gender": null
   },
   {
     "character_id": "CA79",
@@ -2208,7 +2408,8 @@
     "site": null,
     "note": "woman with cat she is allergic to",
     "days": "Tues; Wed; Thurs",
-    "months": null
+    "months": null,
+    "gender": null
   },
   {
     "character_id": "CA80",
@@ -2219,7 +2420,8 @@
     "site": null,
     "note": "man with cane",
     "days": "Tues; Wed; Thurs",
-    "months": null
+    "months": null,
+    "gender": null
   },
   {
     "character_id": "CA81",
@@ -2230,7 +2432,8 @@
     "site": null,
     "note": "shopkeeper, woman",
     "days": "Mon; Tues; Thurs; Fri; Sat",
-    "months": null
+    "months": null,
+    "gender": null
   },
   {
     "character_id": "CA82",
@@ -2241,7 +2444,8 @@
     "site": null,
     "note": "couple, youth",
     "days": null,
-    "months": "5-8"
+    "months": "5-8",
+    "gender": null
   },
   {
     "character_id": "CA83",
@@ -2252,7 +2456,8 @@
     "site": null,
     "note": "youth",
     "days": "Mon; Tues; Wed; Thurs; Fri",
-    "months": "10-2"
+    "months": "10-2",
+    "gender": null
   },
   {
     "character_id": "CA84",
@@ -2263,7 +2468,8 @@
     "site": null,
     "note": "adult, female businesswoman, british",
     "days": null,
-    "months": null
+    "months": null,
+    "gender": null
   },
   {
     "character_id": "CA85",
@@ -2274,7 +2480,8 @@
     "site": null,
     "note": "colourful attire, holding scissors and a spool of cloth",
     "days": null,
-    "months": null
+    "months": null,
+    "gender": null
   },
   {
     "character_id": "CA86",
@@ -2285,7 +2492,8 @@
     "site": null,
     "note": null,
     "days": null,
-    "months": null
+    "months": null,
+    "gender": null
   },
   {
     "character_id": "CA87",
@@ -2296,7 +2504,8 @@
     "site": null,
     "note": null,
     "days": null,
-    "months": null
+    "months": null,
+    "gender": null
   },
   {
     "character_id": "CA88",
@@ -2307,7 +2516,8 @@
     "site": null,
     "note": "older couple",
     "days": null,
-    "months": null
+    "months": null,
+    "gender": "G"
   },
   {
     "character_id": "CA89",
@@ -2318,7 +2528,8 @@
     "site": null,
     "note": "young adult, female",
     "days": "Tues; Wed; Thurs; Fri",
-    "months": null
+    "months": null,
+    "gender": null
   },
   {
     "character_id": "CA90",
@@ -2329,7 +2540,8 @@
     "site": null,
     "note": "young adult, female",
     "days": "Mon; Tues; Wed; Thurs; Fri",
-    "months": null
+    "months": null,
+    "gender": null
   },
   {
     "character_id": "CA91",
@@ -2340,7 +2552,8 @@
     "site": null,
     "note": "AC29",
     "days": "Tues; Wed; Thurs",
-    "months": null
+    "months": null,
+    "gender": null
   },
   {
     "character_id": "CB42",
@@ -2351,7 +2564,8 @@
     "site": null,
     "note": null,
     "days": null,
-    "months": null
+    "months": null,
+    "gender": null
   },
   {
     "character_id": "CB43",
@@ -2362,7 +2576,8 @@
     "site": null,
     "note": "holding a woven bag with the flag of italy",
     "days": null,
-    "months": null
+    "months": null,
+    "gender": null
   },
   {
     "character_id": "CB44",
@@ -2373,7 +2588,8 @@
     "site": null,
     "note": null,
     "days": "Mon; Tues; Wed; Thurs; Fri",
-    "months": null
+    "months": null,
+    "gender": null
   },
   {
     "character_id": "CB45",
@@ -2384,7 +2600,8 @@
     "site": null,
     "note": "older man, business casual with motif of islands",
     "days": null,
-    "months": null
+    "months": null,
+    "gender": null
   },
   {
     "character_id": "CB46",
@@ -2395,7 +2612,8 @@
     "site": null,
     "note": null,
     "days": "Mon; Tues; Wed; Thurs; Fri",
-    "months": null
+    "months": null,
+    "gender": null
   },
   {
     "character_id": "CB47",
@@ -2406,7 +2624,8 @@
     "site": null,
     "note": "Hiking boots, holding gold bag; Tokachi Repair Cooperative covers the Tokachi sub-prefecture as an on-demand household repair firm for rural homes",
     "days": null,
-    "months": null
+    "months": null,
+    "gender": null
   },
   {
     "character_id": "CB48",
@@ -2417,7 +2636,8 @@
     "site": null,
     "note": "holding a to-go cup of tea",
     "days": null,
-    "months": null
+    "months": null,
+    "gender": null
   },
   {
     "character_id": "CB49",
@@ -2428,7 +2648,8 @@
     "site": null,
     "note": "carrying a vinyl record and gold over-ear headphones around neck",
     "days": null,
-    "months": null
+    "months": null,
+    "gender": null
   },
   {
     "character_id": "CB50",
@@ -2439,7 +2660,8 @@
     "site": null,
     "note": "old man, hunchback, with a walking cane",
     "days": null,
-    "months": null
+    "months": null,
+    "gender": "M"
   },
   {
     "character_id": "CB51",
@@ -2450,7 +2672,8 @@
     "site": null,
     "note": null,
     "days": null,
-    "months": null
+    "months": null,
+    "gender": null
   },
   {
     "character_id": "CB52",
@@ -2461,7 +2684,8 @@
     "site": null,
     "note": "South Sapporo Theatre Company produces community center theatre productions, often providing free admission to seniors, special needs patrons, and international visitors",
     "days": null,
-    "months": null
+    "months": null,
+    "gender": null
   },
   {
     "character_id": "CB53",
@@ -2472,7 +2696,8 @@
     "site": null,
     "note": null,
     "days": null,
-    "months": null
+    "months": null,
+    "gender": null
   },
   {
     "character_id": "CB54",
@@ -2483,7 +2708,8 @@
     "site": null,
     "note": "Yezo Sika Conservancy and Management Corporation helps manage deer population in certain hokkaido conservancy areas and provide humane processing for meat and products, biome tours, and research partnerships",
     "days": null,
-    "months": null
+    "months": null,
+    "gender": null
   },
   {
     "character_id": "CB55",
@@ -2494,7 +2720,8 @@
     "site": null,
     "note": null,
     "days": null,
-    "months": null
+    "months": null,
+    "gender": null
   },
   {
     "character_id": "CB56",
@@ -2505,7 +2732,8 @@
     "site": null,
     "note": "holding a vinyl record and over-ear headphones",
     "days": null,
-    "months": null
+    "months": null,
+    "gender": null
   },
   {
     "character_id": "CB57",
@@ -2516,7 +2744,8 @@
     "site": null,
     "note": null,
     "days": "Tues; Wed; Thurs",
-    "months": null
+    "months": null,
+    "gender": null
   },
   {
     "character_id": "CB58",
@@ -2527,7 +2756,8 @@
     "site": null,
     "note": null,
     "days": "Tues; Wed; Thurs",
-    "months": null
+    "months": null,
+    "gender": null
   },
   {
     "character_id": "CB59",
@@ -2538,7 +2768,8 @@
     "site": null,
     "note": "AC42",
     "days": null,
-    "months": null
+    "months": null,
+    "gender": null
   },
   {
     "character_id": "CB60",
@@ -2549,7 +2780,8 @@
     "site": null,
     "note": "AC32",
     "days": "Tues; Wed; Thurs",
-    "months": null
+    "months": null,
+    "gender": null
   },
   {
     "character_id": "CB61",
@@ -2560,7 +2792,8 @@
     "site": null,
     "note": "AC28",
     "days": "Tues; Wed; Thurs",
-    "months": null
+    "months": null,
+    "gender": null
   },
   {
     "character_id": "CB62",
@@ -2571,7 +2804,8 @@
     "site": null,
     "note": "AC34",
     "days": "Mon; Tues; Wed; Thurs",
-    "months": null
+    "months": null,
+    "gender": null
   },
   {
     "character_id": "CB63",
@@ -2582,7 +2816,8 @@
     "site": null,
     "note": "AC24",
     "days": "Tues; Wed; Thurs",
-    "months": null
+    "months": null,
+    "gender": null
   },
   {
     "character_id": "CB64",
@@ -2593,7 +2828,8 @@
     "site": null,
     "note": "AC16",
     "days": "Mon; Tues; Wed; Thurs; Fri",
-    "months": null
+    "months": null,
+    "gender": null
   },
   {
     "character_id": "CB65",
@@ -2604,7 +2840,8 @@
     "site": null,
     "note": "AC21",
     "days": "Tues; Wed; Thurs; Fri",
-    "months": null
+    "months": null,
+    "gender": null
   },
   {
     "character_id": "CB66",
@@ -2615,7 +2852,8 @@
     "site": null,
     "note": "AC18",
     "days": "Tues; Wed; Thurs",
-    "months": null
+    "months": null,
+    "gender": null
   },
   {
     "character_id": "CB67",
@@ -2626,7 +2864,8 @@
     "site": null,
     "note": "AC60",
     "days": "Tues; Wed; Thurs",
-    "months": null
+    "months": null,
+    "gender": null
   },
   {
     "character_id": "CB68",
@@ -2637,7 +2876,8 @@
     "site": null,
     "note": "AC10",
     "days": "Tues; Wed; Thurs",
-    "months": null
+    "months": null,
+    "gender": null
   },
   {
     "character_id": "CB69",
@@ -2648,7 +2888,8 @@
     "site": null,
     "note": "AC37",
     "days": "Mon; Tues; Wed; Thurs",
-    "months": null
+    "months": null,
+    "gender": null
   },
   {
     "character_id": "CB70",
@@ -2659,7 +2900,8 @@
     "site": null,
     "note": null,
     "days": "Mon; Tues; Wed; Thurs; Fri",
-    "months": null
+    "months": null,
+    "gender": null
   },
   {
     "character_id": "DI77",
@@ -2670,7 +2912,8 @@
     "site": "VN09",
     "note": "father and son with groceries",
     "days": null,
-    "months": null
+    "months": null,
+    "gender": "G"
   },
   {
     "character_id": "DI78",
@@ -2681,7 +2924,8 @@
     "site": "VN09",
     "note": "mother and son with groceries",
     "days": null,
-    "months": null
+    "months": null,
+    "gender": "G"
   },
   {
     "character_id": "DI79",
@@ -2692,7 +2936,8 @@
     "site": null,
     "note": "high school boy",
     "days": "Mon; Tues; Wed; Thurs; Fri",
-    "months": null
+    "months": null,
+    "gender": "M"
   },
   {
     "character_id": "DI80",
@@ -2703,7 +2948,8 @@
     "site": "VN09",
     "note": "mother with baby",
     "days": null,
-    "months": null
+    "months": null,
+    "gender": "G"
   },
   {
     "character_id": "DI81",
@@ -2714,7 +2960,8 @@
     "site": null,
     "note": "high school girl",
     "days": "Mon; Tues; Wed; Thurs; Fri",
-    "months": null
+    "months": null,
+    "gender": "F"
   },
   {
     "character_id": "DI82",
@@ -2725,7 +2972,8 @@
     "site": "VN09",
     "note": "father and son with groceries",
     "days": null,
-    "months": null
+    "months": null,
+    "gender": null
   },
   {
     "character_id": "DI83",
@@ -2736,7 +2984,8 @@
     "site": "VN08",
     "note": "AC05",
     "days": "Fri; Sat; Sun",
-    "months": null
+    "months": null,
+    "gender": null
   },
   {
     "character_id": "CB71",
@@ -2747,7 +2996,8 @@
     "site": null,
     "note": "AC40",
     "days": null,
-    "months": null
+    "months": null,
+    "gender": null
   },
   {
     "character_id": "DI84",
@@ -2758,7 +3008,8 @@
     "site": null,
     "note": "Holding a telescope",
     "days": "Mon; Tues",
-    "months": "5-7; 11-12"
+    "months": "5-7; 11-12",
+    "gender": null
   },
   {
     "character_id": "DI85",
@@ -2769,7 +3020,8 @@
     "site": null,
     "note": "Holding a telescope",
     "days": "Mon; Tues",
-    "months": "5-7"
+    "months": "5-7",
+    "gender": null
   },
   {
     "character_id": "DI86",
@@ -2780,6 +3032,7 @@
     "site": null,
     "note": "Holding a telescope",
     "days": "Wed",
-    "months": "5-8"
+    "months": "5-8",
+    "gender": null
   }
 ]

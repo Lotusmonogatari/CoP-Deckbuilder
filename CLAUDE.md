@@ -209,3 +209,4 @@ How the code is organised (autoloads, the rules-versus-screens split, the battle
 - Tone review, second tranche: 122 combat lines reworded to argue from the bill; invented-past ruling (2026-12-17, Cameron; branch `claude/clever-goodall-aagrc8`)
 - Tone review, third tranche: 88 law-conditioned ticker lines rewritten by outlet manner (2026-12-17, Cameron; branch `claude/clever-goodall-aagrc8`)
 - Visitor reactions made genderless: 530 lines, new test; Gender column for Visitors planned (2026-12-17, Cameron; branch `claude/clever-goodall-aagrc8`)
+- Gender column (M/F/G) on Visitors and Area Characters; reaction lines use pronoun slots (2026-12-17, Cameron; branch `claude/clever-goodall-aagrc8`)
