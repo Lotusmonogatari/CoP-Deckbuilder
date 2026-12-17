@@ -1,6 +1,6 @@
 # Event Chains: Context, Intent and Questionnaire
 
-*Written 2026-12-16 for Cameron. A **draft**: nothing here is canon, and every event written from it is a draft for him. Mechanics are in `CONTENT_GUIDE.md` section 9.1 (events), "Decision! scenes" and "Event lead organizations"; this paper says **why** and **what to ask** before writing a chain.*
+*Written 2026-12-16, extended 2026-12-17 (lessons from the first three chains and the link map), for Cameron. A **draft**: nothing here is canon, and every event written from it is a draft for him. Mechanics are in `CONTENT_GUIDE.md` section 9.1 (events), "Decision! scenes" and "Event lead organizations"; this paper says **why** and **what to ask** before writing a chain.*
 
 ## 1. Context (the baseline, recounted from `data/` on 2026-12-16)
 
@@ -77,9 +77,78 @@ Out of scope until Cameron decides: levels started or unlocked by a chain (the l
 | D4 | Do text keys, place tokens and organization IDs resolve? Image IDs exist or fall back? | |
 | D5 | Which tests apply (`python3 tools/export_data.py`, then `tools/content_tests.sh`)? | |
 
+**F. Links to other mechanics** (fill only the rows the chain uses; the limits are in section 5)
+
+| # | Question | Answer |
+|---|---|---|
+| F1 | Does it gate on a bill (After Law), start a Floor Vote, or need a new bill package? Name the BIxx | |
+| F2 | Does it start or unlock a level? Is the level Event Only, one stage, and has it a deadline (needs code)? | |
+| F3 | Does it fire a Rumor! or Scandal!? Which claim, which accuser, and what did the player do to earn it (rule 3)? | |
+| F4 | Does it touch staff (a deputy sent, extra tasks, an item)? Is any "overwork" or "unpaid" idea needing a new column? | |
+| F5 | Does a Decision! scene have to start it (because an event cannot fire an accusation or follow a scene)? | |
+| F6 | Is the stake stated to the player before the choice (rule 2)? | |
+
 **E. Decisions for Cameron** (leave blank if none): canon questions, number choices, anything that needs code.
 
-## 4. Process
+## 4. Lessons from the first three chains (EV142 to EV148)
+
+| Pitfall found | Rule |
+|---|---|
+| Promise values sat one column left (Promise Kept held the penalty, so a kept promise would have punished the player) | Column order is **Commitment, Promise Kept (gain), Promise Broken (penalty), Promise Kept Text (story), Delegate Role**. Read the exporter's header row before pasting; after import print the parsed `promise_kept` and `promise_broken` and check the signs |
+| Delegate Role held a reward string | Delegate Role takes only a role name (District Representative, Media Spokesperson, Policy Research Assistant) |
+| A lead organization was in the Lead column but not in the title or flavor | The flavor must **name** every lead (the exporter warns) |
+| A content test flagged "grandmother" | Events are genderless: no he, she, mother, grandmother and the like |
+| One choice was plainly the worst (keep the pot, with only a penalty) | Give every choice a real upside; check for a dominant option before import |
+| A law-gated seed is Random, so it may take long to appear | Raise Weight, or start it from a Decision! scene |
+| Decline rows | A Random or Followup event needs an `@event.decline` choice D and a Text row `event.decline.EVxx`; scale standing only |
+| IDs | Draft IDs (CH1) are replaced by real IDs when imported; update every Followup commitment and Text key with them. Run `export_data.py --accept-wording` after the new Text rows |
+
+## 5. Link map: what an event chain can touch today
+
+| Mechanic | How a chain links to it | Limits (what does not exist) |
+|---|---|---|
+| **Another event** | Commitment `Followup EVxx after H` (hours) on a choice; the target is a Followup event. May sit beside a promise: `Promise Hours 2 within 96 for BO31; Followup EV148 after 120` | The follow-up always comes; it cannot depend on whether a promise was kept |
+| **A level, started now** | **Starts Level** (the level is Event Only, one stage); **Go in** takes the choice and begins the level | A debate is one stage; the result of the stage does not choose the next event |
+| **A level, unlocked** | **Unlocks Level** on a choice, or `unlock:LVxx` in a Decision! scene's Activates (DS26 does `unlock:LV129@A`) | The unlocked level has **no deadline**; nothing happens if it is never played |
+| **A bill** | **After Law** (`BI13 passed`) gates a seed event, a scene, a venue line or a level; `vote:BIxx` in a scene starts a Floor Vote; a bill package (`import_bill_package.py`) builds a new bill, its levels, Law Effects and Library page | A new bill is a whole package (about 25 minutes of import and an approved Law Effects row); a chain cannot create a bill by itself |
+| **Standing and organizations** | Rewards (`BO07 +1`), leads, promise terms; every organization named needs an existing ID | A coalition or group that is not a Boosters row is flavor only; it has no standing |
+| **Rumor! or Scandal!** | A Decision! scene's Activates `accusation:Hxx`; the claim (`H##` in the Claims tab) names an **Accuser** (`AC##`, who is tracked to an organization). Rumor! is hearsay, Scandal! a specific allegation | **An event choice cannot fire a claim**; only a scene or the Rules row `accusation_triggers`. A claim needs an approved accuser, so a new group means a new accuser row and an organization to track it |
+| **A Decision! scene** | Chain scenes with **Follows**, **Delay** (days), **Follow If** (choice letters, `L`, `law_passed`); Optional scenes lapse on **Closes** and apply choice `L` | Closes is an **absolute date**, not "N days after". No condition for "level played" or "not played" |
+| **Staff treatment** | `Delegate Role` sends a person (strong fit +1 Loyalty, poor fit −1); `Task Pool Family`, `Task Pool Change` and `Task Pool Days` add tasks to the next days (EV55, EV84); gifts and items (`Item SHxx`, such as Flex-Work) are paid by a Commitment | **No column changes Loyalty or withholds a wage.** "Overwork" can be shown only as extra tasks, and "unpaid work" not at all, until a column or rule is added (a proposal, not built) |
+| **Promises** | `Promise Hours / Funds / Item`; deadlines run through levels and trips | There is **no promise to play a level** |
+| **Hours and weeks** | An event's Hours, a delegate's hours, a trip, a level's time units | The player never sees the hidden clock; do not state hours in character speech |
+| **Venues, notices, Library, ticker** | A venue line or Office notice with **After Law**, a Library page (`law` unlock), a ticker row when a chain ends | Venue lines have no hook to "this chain" except dates and After Law |
+
+**Timer arithmetic.** Event follow-ups count in **hours**; scene follow-ups in **days**. Three months is about 90 days (the calendar uses real months from 18.10.01).
+
+**Four things that need code, to be proposed to Cameron, never added silently:** (1) a Follow If condition for a level (`level_played:LVxx` / `level_not_played:LVxx`) so a deadline scene can fire only if the level was ignored; (2) a way for an event choice to fire an accusation claim; (3) a Loyalty or wage column for staff-treatment choices; (4) a deadline on an unlocked level.
+
+## 6. Writing rules for linked chains
+
+1. **One link per choice, two per chain at most.** A choice may start a debate *or* make a promise *or* schedule a follow-up; stacking three makes the cost unreadable.
+2. **Tell the player the stakes before the choice.** If declining will cause a Rumor!, or ignoring a level will cause a Scandal!, say so in plain words in the choice text or flavor ("The Coalition will say so publicly if you refuse"); never leave a trap.
+3. **A threat must be fair.** A Rumor! is for refusing, a Scandal! for a broken commitment the player took on; neither follows an action the player could not foresee.
+4. **Staff treatment is a choice with a price on both sides.** Pushing staff buys something (a faster result, a standing gain) and costs something visible (Loyalty or a hired person's tasks); an unpaid option is never the only thoughtful one, and no line praises it as a virtue.
+5. **A bill link names the bill.** After Law needs a real `BIxx`; a bill the chain would sponsor needs its own package first.
+6. **Accusers and organizations are never invented in a chain.** A claim names an existing accuser; a new group is Cameron's call (see section 3, E).
+7. **After a chain ends, say so.** A result line, a ticker row or a notice tells the player what the chain did.
+
+## 7. Worked example (a proposal for Cameron): the Aomori Coastal Town Coalition
+
+*Asked 2026-12-17. Nothing here is built; the chain needs the decisions in the last table.*
+
+| Step | What the player sees | How it is built | Status |
+|---|---|---|---|
+| 1. Meeting request | The Coalition (several Aomori coastal towns) asks for a meeting about coastal nourishment and living shorelines | A Random event (District, Aomori, seasonal if wanted) with choices: meet, send staff (a deputy), decline | Buildable now |
+| 2. The debate | A short one-stage debate against the Coalition's representative | **Starts Level** on choice A: a new **Event Only** level of one stage (a Press Conference or Town Hall type) with a new opponent drawn as "Representative A" until named | Buildable now (new level, stage, opponent, cues) |
+| 3. Sponsor or pass | After the debate: "Sponsor the bill" or "Pass" | A Decision! scene (Optional) that **Follows** the meeting scene, or a Followup event; choices A (sponsor) and B (pass) | Buildable now, **but a scene follows only scenes**, so step 1 must be a Decision! scene too |
+| 4a. Pass | The Coalition grows angry and lodges a Rumor! | Choice B has `accusation:Hxx` in Activates; claim Hxx (Rumor!, a draft) with an accuser | Needs an accuser (a Coalition person tracked to an organization) |
+| 4b. Sponsor | A new level opens, and the bill must move within three months | Choice A has `unlock:LV141`; the level is a bill level | Needs the bill package and a level |
+| 5. The deadline | If the level is not played in three months, a Scandal! | A scene that **Follows** step 3 with Delay 90 and Follow If `level_not_played:LV141`, activating `accusation:Hyy` | **Needs code** (the condition) |
+
+**Decisions needed before building** (asked as a popup): the bill (a full new package BI69, a lighter level without a Floor Vote, or an existing bill), the Coalition's tracked organization for the accuser (Fisheries Cooperative is the nearest existing one, but a Coalition is not a Boosters row), and permission to add the level-played condition.
+
+## 8. Process
 
 1. Fill one block per chain; Claude drafts the rows from it and shows them for approval before touching the workbook.
 2. Rows are added only with `tools/workbook/wbx.py`; run `python3 tools/export_data.py` ("No errors") and `tools/content_tests.sh`.
