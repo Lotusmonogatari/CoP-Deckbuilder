@@ -14061,5 +14061,19 @@
     "english": "You miss the supper. The Activists save you a seat and then a bowl, and the bowl is still warm when someone checks.",
     "placeholders": null,
     "notes": "2026-12-16 Decline result line, Claude's draft for Cameron to rewrite."
+  },
+  {
+    "key": "event.link.staff_loyalty",
+    "where": "Event Choices: the line after a choice that moves the staff's Loyalty",
+    "english": "Your staff's Loyalty changes by {change}.",
+    "placeholders": "change",
+    "notes": "Claude's draft 2026-12-17"
+  },
+  {
+    "key": "event.link.wage_hold",
+    "where": "Event Choices: the line after a choice that holds the staff's wages",
+    "english": "The staff's wages are held for the next {weeks} week-end(s); nobody is paid.",
+    "placeholders": "weeks",
+    "notes": "Claude's draft 2026-12-17"
   }
 ]

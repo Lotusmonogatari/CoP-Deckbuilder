@@ -1380,11 +1380,17 @@ SHEETS = {
             ("Lend Campaign Staff Weeks", "lend_weeks", "int"),
             ("Favor Owed", "favor_owed", "str"),
             ("Needs", "needs", "id_list"),
+            # 2026-12-17 (Cameron): links to other mechanics. Accusation is a hand-made claim (H09) the choice lodges; Staff Loyalty changes
+            # every hired person's Loyalty; Wage Hold Weeks holds the staff's wages for that many week-ends (see EventLinks.gd).
+            ("Accusation", "accusation", "str"),
+            ("Staff Loyalty", "staff_loyalty", "int"),
+            ("Wage Hold Weeks", "wage_hold_weeks", "int"),
         ],
         "optional": ["Starts Level", "Commitment", "Promise Kept", "Promise Broken", "Promise Kept Text",
                      "Delegate Role", "Delegate Hours",
                      "Task Pool Family", "Task Pool Change", "Task Pool Days", "Location",
-                     "Campaign Fund Delta", "Donate Funds", "Lend Campaign Staff Weeks", "Favor Owed", "Needs"],
+                     "Campaign Fund Delta", "Donate Funds", "Lend Campaign Staff Weeks", "Favor Owed", "Needs",
+                     "Accusation", "Staff Loyalty", "Wage Hold Weeks"],
     },
     # Decision scenes (2026-11-21, Cameron): the calendar's own DECISION! moments. A scene names the event that holds its title,
     # flavor, choices and effects, says whether it is Mandatory (opens by itself and moves you) or Optional (opened from the Events
@@ -4248,7 +4254,7 @@ MAX_SCENE_FOLLOW_UPS = 5
 SCENE_ACTIVATIONS = ("level", "stage", "vote", "event", "unlock", "venue", "campaign_staff", "challenge", "accusation")
 SCENE_CARDS = ("Decision", "Campaign")
 CAMPAIGN_PHASES = ("any", "building", "mustering", "campaign")
-CAMPAIGN_NEEDS = ("office_open", "van", "van_speech_done", "campaign_staff_hired", "campaign_staff_free")
+CAMPAIGN_NEEDS = ("office_open", "van", "van_speech_done", "campaign_staff_hired", "campaign_staff_free", "office_staff_hired")
 CHALLENGE_FOLLOW_IF = ("challenge_met", "challenge_failed")
 # Follow If: "law_passed" = the vote the earlier scene started has passed (2026-12-15); the Stages tab's Plays If words (PlaysIf.gd).
 LAW_PASSED_FOLLOW_IF = "law_passed"
@@ -6219,6 +6225,19 @@ def check_staff_item_and_driver_tables(data, report):
             report.error("Event Choices", f"{row.get('event_id')} {row.get('choice')}: Task Pool Family '{family}' is not a task family (or MAX)")
         if family not in (None, "") and row.get("task_pool_change") is None:
             report.error("Event Choices", f"{row.get('event_id')} {row.get('choice')}: a Task Pool Family needs a Task Pool Change")
+    # Links to other mechanics (2026-12-17): a hand-made claim, a Loyalty change for every hired person, a wage hold.
+    hand_made = {str(c.get("claim_id")) for c in data.get("claims", []) if c.get("source") == "Hand-made"}
+    for row in data.get("event_choices", []):
+        where = f"{row.get('event_id')} {row.get('choice')}"
+        claim = row.get("accusation")
+        if claim not in (None, "") and str(claim) not in hand_made:
+            report.error("Event Choices", f"{where}: Accusation '{claim}' is not a hand-made claim (a Claims row with Source Hand-made)")
+        loyalty = row.get("staff_loyalty")
+        if loyalty is not None and not -30 <= int(loyalty) <= 15:
+            report.error("Event Choices", f"{where}: Staff Loyalty {loyalty} is outside the week's own limit (-30 to +15)")
+        hold = row.get("wage_hold_weeks")
+        if hold is not None and not 1 <= int(hold) <= 4:
+            report.error("Event Choices", f"{where}: Wage Hold Weeks must be 1 to 4 (or blank)")
 
 
 def check_audit_gaps(data, report):

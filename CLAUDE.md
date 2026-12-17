@@ -195,3 +195,4 @@ How the code is organised (autoloads, the rules-versus-screens split, the battle
 - Guidance documents refreshed and superseded papers removed (2026-12-16, Cameron; branch `claude/clever-goodall-aagrc8`)
 - Three event chains imported: EV142 to EV148 (2026-12-16, Cameron; branch `claude/clever-goodall-aagrc8`)
 - Follow If `level_not_played`: a level deadline for Decision! scenes (2026-12-17, Cameron; branch `claude/clever-goodall-aagrc8`)
+- Event choices can lodge a claim, move the staff's Loyalty and hold wages (2026-12-17, Cameron; branch `claude/clever-goodall-aagrc8`)

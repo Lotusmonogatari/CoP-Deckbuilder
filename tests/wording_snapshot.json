@@ -805,6 +805,8 @@
   "event.hours_line.one": "It took {hours} hour.",
   "event.hours_range": "{low}–{high}",
   "event.level_revealed": "A new level is open to you: {name}.",
+  "event.link.staff_loyalty": "Your staff's Loyalty changes by {change}.",
+  "event.link.wage_hold": "The staff's wages are held for the next {weeks} week-end(s); nobody is paid.",
   "event.list_hint": "Arrange an event. It costs Funds and hours, and what comes of it depends on what you choose to do.",
   "event.list_title": "Events",
   "event.menu_button": "Events",

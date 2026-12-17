@@ -90,6 +90,9 @@ static func needs_met(wanted: Array, facts: Dictionary) -> bool:
 				if not bool(facts.get("staff_hired", false)): return false
 			"campaign_staff_free":
 				if not bool(facts.get("staff_free", false)): return false
+			# 2026-12-17: the Office has at least one hired staff member (a choice that moves the staff's Loyalty or wages needs one).
+			"office_staff_hired":
+				if not bool(facts.get("office_staff", false)): return false
 	return true
 
 

@@ -76,7 +76,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV01",
@@ -177,7 +180,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV01",
@@ -227,7 +233,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV02",
@@ -271,7 +280,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV02",
@@ -314,7 +326,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV02",
@@ -381,7 +396,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV03",
@@ -417,7 +435,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV03",
@@ -456,7 +477,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV04",
@@ -492,7 +516,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV04",
@@ -531,7 +558,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV04",
@@ -570,7 +600,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV05",
@@ -614,7 +647,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV05",
@@ -655,7 +691,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV05",
@@ -694,7 +733,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV06",
@@ -736,7 +778,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV06",
@@ -775,7 +820,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV11",
@@ -814,7 +862,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV11",
@@ -847,7 +898,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV11",
@@ -886,7 +940,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV12",
@@ -928,7 +985,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV12",
@@ -964,7 +1024,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV12",
@@ -1003,7 +1066,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV13",
@@ -1044,7 +1110,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV13",
@@ -1088,7 +1157,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV14",
@@ -1124,7 +1196,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV14",
@@ -1163,7 +1238,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV14",
@@ -1202,7 +1280,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV15",
@@ -1241,7 +1322,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV15",
@@ -1277,7 +1361,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV16",
@@ -1313,7 +1400,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV16",
@@ -1354,7 +1444,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV17",
@@ -1395,7 +1488,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV17",
@@ -1431,7 +1527,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV17",
@@ -1464,7 +1563,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV18",
@@ -1505,7 +1607,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV18",
@@ -1545,7 +1650,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV18",
@@ -1581,7 +1689,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV19",
@@ -1623,7 +1734,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV19",
@@ -1667,7 +1781,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV19",
@@ -1705,7 +1822,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV20",
@@ -1749,7 +1869,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV20",
@@ -1789,7 +1912,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV20",
@@ -1827,7 +1953,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV21",
@@ -1871,7 +2000,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV21",
@@ -1904,7 +2036,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV21",
@@ -1947,7 +2082,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV22",
@@ -1991,7 +2129,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV22",
@@ -2033,7 +2174,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV22",
@@ -2069,7 +2213,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV23",
@@ -2110,7 +2257,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV23",
@@ -2146,7 +2296,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV23",
@@ -2182,7 +2335,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV24",
@@ -2226,7 +2382,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV24",
@@ -2262,7 +2421,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV24",
@@ -2298,7 +2460,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV25",
@@ -2339,7 +2504,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV25",
@@ -2372,7 +2540,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV25",
@@ -2408,7 +2579,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV26",
@@ -2461,7 +2635,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV26",
@@ -2497,7 +2674,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV26",
@@ -2542,7 +2722,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV27",
@@ -2580,7 +2763,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV27",
@@ -2619,7 +2805,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV27",
@@ -2652,7 +2841,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV31",
@@ -2688,7 +2880,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV31",
@@ -2727,7 +2922,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV31",
@@ -2766,7 +2964,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV32",
@@ -2810,7 +3011,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV32",
@@ -2846,7 +3050,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV32",
@@ -2890,7 +3097,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV33",
@@ -2926,7 +3136,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV33",
@@ -2965,7 +3178,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV33",
@@ -3004,7 +3220,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV34",
@@ -3046,7 +3265,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV34",
@@ -3085,7 +3307,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV34",
@@ -3126,7 +3351,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV35",
@@ -3170,7 +3398,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV35",
@@ -3206,7 +3437,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV35",
@@ -3250,7 +3484,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV36",
@@ -3289,7 +3526,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV36",
@@ -3331,7 +3571,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV36",
@@ -3364,7 +3607,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV37",
@@ -3408,7 +3654,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV37",
@@ -3444,7 +3693,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV37",
@@ -3482,7 +3734,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV38",
@@ -3529,7 +3784,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV38",
@@ -3570,7 +3828,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV38",
@@ -3623,7 +3884,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV39",
@@ -3662,7 +3926,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV39",
@@ -3695,7 +3962,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV39",
@@ -3736,7 +4006,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV40",
@@ -3780,7 +4053,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV40",
@@ -3826,7 +4102,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV40",
@@ -3864,7 +4143,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV41",
@@ -3912,7 +4194,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV41",
@@ -3948,7 +4233,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV41",
@@ -3989,7 +4277,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV42",
@@ -4038,7 +4329,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV42",
@@ -4071,7 +4365,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV42",
@@ -4112,7 +4409,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV43",
@@ -4155,7 +4455,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV43",
@@ -4188,7 +4491,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV43",
@@ -4226,7 +4532,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV44",
@@ -4265,7 +4574,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV44",
@@ -4301,7 +4613,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV44",
@@ -4337,7 +4652,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV45",
@@ -4381,7 +4699,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV45",
@@ -4420,7 +4741,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV45",
@@ -4456,7 +4780,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV46",
@@ -4495,7 +4822,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV46",
@@ -4531,7 +4861,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV46",
@@ -4574,7 +4907,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV47",
@@ -4613,7 +4949,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV47",
@@ -4649,7 +4988,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV47",
@@ -4685,7 +5027,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV12",
@@ -4721,7 +5066,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV13",
@@ -4762,7 +5110,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV15",
@@ -4801,7 +5152,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV16",
@@ -4837,7 +5191,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV17",
@@ -4878,7 +5235,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV18",
@@ -4919,7 +5279,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV19",
@@ -4961,7 +5324,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV22",
@@ -5005,7 +5371,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV23",
@@ -5046,7 +5415,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV25",
@@ -5084,7 +5456,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV26",
@@ -5132,7 +5507,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV27",
@@ -5170,7 +5548,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV37",
@@ -5211,7 +5592,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV38",
@@ -5252,7 +5636,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV41",
@@ -5300,7 +5687,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV42",
@@ -5344,7 +5734,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV43",
@@ -5382,7 +5775,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV48",
@@ -5434,7 +5830,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV48",
@@ -5473,7 +5872,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV48",
@@ -5509,7 +5911,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV48",
@@ -5561,7 +5966,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV49",
@@ -5609,7 +6017,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV49",
@@ -5650,7 +6061,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV49",
@@ -5699,7 +6113,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV49",
@@ -5743,7 +6160,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV50",
@@ -5791,7 +6211,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV50",
@@ -5832,7 +6255,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV50",
@@ -5868,7 +6294,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV50",
@@ -5912,7 +6341,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV51",
@@ -5948,7 +6380,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV51",
@@ -5987,7 +6422,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV51",
@@ -6020,7 +6458,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV51",
@@ -6056,7 +6497,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV52",
@@ -6094,7 +6538,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV52",
@@ -6130,7 +6577,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV52",
@@ -6171,7 +6621,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV52",
@@ -6209,7 +6662,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV53",
@@ -6247,7 +6703,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV53",
@@ -6283,7 +6742,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV53",
@@ -6323,7 +6785,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV53",
@@ -6361,7 +6826,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV54",
@@ -6402,7 +6870,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV54",
@@ -6435,7 +6906,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV54",
@@ -6479,7 +6953,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV54",
@@ -6520,7 +6997,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV55",
@@ -6561,7 +7041,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV55",
@@ -6597,7 +7080,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV55",
@@ -6630,7 +7116,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV55",
@@ -6671,7 +7160,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV56",
@@ -6712,7 +7204,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV56",
@@ -6748,7 +7243,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV56",
@@ -6789,7 +7287,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV56",
@@ -6830,7 +7331,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV57",
@@ -6871,7 +7375,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV57",
@@ -6907,7 +7414,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV57",
@@ -6950,7 +7460,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV57",
@@ -6991,7 +7504,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV58",
@@ -7032,7 +7548,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV58",
@@ -7068,7 +7587,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV58",
@@ -7106,7 +7628,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV58",
@@ -7144,7 +7669,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV59",
@@ -7185,7 +7713,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV59",
@@ -7218,7 +7749,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV59",
@@ -7256,7 +7790,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV59",
@@ -7297,7 +7834,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV60",
@@ -7339,7 +7879,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV60",
@@ -7377,7 +7920,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV60",
@@ -7410,7 +7956,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV60",
@@ -7448,7 +7997,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV61",
@@ -7496,7 +8048,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV61",
@@ -7532,7 +8087,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV61",
@@ -7570,7 +8128,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV61",
@@ -7608,7 +8169,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV62",
@@ -7653,7 +8217,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV62",
@@ -7694,7 +8261,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV62",
@@ -7732,7 +8302,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV62",
@@ -7773,7 +8346,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV63",
@@ -7811,7 +8387,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV63",
@@ -7847,7 +8426,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV63",
@@ -7885,7 +8467,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV64",
@@ -7921,7 +8506,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV64",
@@ -7957,7 +8545,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV64",
@@ -7990,7 +8581,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV63",
@@ -8028,7 +8622,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV64",
@@ -8064,7 +8661,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV65",
@@ -8130,7 +8730,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV65",
@@ -8179,7 +8782,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV65",
@@ -8215,7 +8821,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV65",
@@ -8264,7 +8873,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV66",
@@ -8309,7 +8921,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV66",
@@ -8350,7 +8965,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV66",
@@ -8395,7 +9013,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV66",
@@ -8436,7 +9057,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV67",
@@ -8481,7 +9105,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV67",
@@ -8522,7 +9149,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV67",
@@ -8564,7 +9194,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV67",
@@ -8605,7 +9238,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV68",
@@ -8646,7 +9282,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV68",
@@ -8684,7 +9323,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV68",
@@ -8726,7 +9368,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV68",
@@ -8767,7 +9412,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV69",
@@ -8812,7 +9460,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV69",
@@ -8853,7 +9504,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV69",
@@ -8920,7 +9574,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV69",
@@ -8961,7 +9618,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV70",
@@ -9003,7 +9663,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV70",
@@ -9041,7 +9704,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV70",
@@ -9083,7 +9749,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV71",
@@ -9128,7 +9797,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV71",
@@ -9166,7 +9838,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV71",
@@ -9213,7 +9888,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV71",
@@ -9249,7 +9927,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV72",
@@ -9294,7 +9975,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV72",
@@ -9335,7 +10019,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV72",
@@ -9402,7 +10089,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV72",
@@ -9443,7 +10133,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV73",
@@ -9488,7 +10181,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV73",
@@ -9526,7 +10222,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV73",
@@ -9568,7 +10267,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV73",
@@ -9609,7 +10311,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV74",
@@ -9650,7 +10355,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV74",
@@ -9688,7 +10396,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV74",
@@ -9747,7 +10458,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV75",
@@ -9792,7 +10506,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV75",
@@ -9830,7 +10547,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV75",
@@ -9871,7 +10591,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV76",
@@ -9930,7 +10653,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV76",
@@ -9972,7 +10698,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV76",
@@ -10010,7 +10739,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV77",
@@ -10048,7 +10780,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV77",
@@ -10089,7 +10824,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV78",
@@ -10134,7 +10872,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV78",
@@ -10172,7 +10913,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV78",
@@ -10239,7 +10983,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV79",
@@ -10281,7 +11028,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV79",
@@ -10323,7 +11073,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV79",
@@ -10365,7 +11118,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV80",
@@ -10411,7 +11167,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV80",
@@ -10453,7 +11212,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV80",
@@ -10491,7 +11253,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV81",
@@ -10554,7 +11319,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV81",
@@ -10596,7 +11364,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV81",
@@ -10634,7 +11405,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV82",
@@ -10676,7 +11450,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV82",
@@ -10718,7 +11495,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV82",
@@ -10764,7 +11544,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV83",
@@ -10806,7 +11589,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV83",
@@ -10844,7 +11630,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV83",
@@ -10886,7 +11675,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV83",
@@ -10924,7 +11716,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV84",
@@ -10970,7 +11765,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV84",
@@ -11008,7 +11806,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV84",
@@ -11050,7 +11851,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV84",
@@ -11092,7 +11896,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV85",
@@ -11138,7 +11945,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV85",
@@ -11176,7 +11986,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV85",
@@ -11218,7 +12031,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV85",
@@ -11260,7 +12076,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV86",
@@ -11306,7 +12125,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV86",
@@ -11344,7 +12166,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV86",
@@ -11386,7 +12211,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV86",
@@ -11428,7 +12256,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV87",
@@ -11474,7 +12305,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV87",
@@ -11512,7 +12346,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV87",
@@ -11558,7 +12395,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV87",
@@ -11596,7 +12436,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV88",
@@ -11642,7 +12485,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV88",
@@ -11680,7 +12526,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV88",
@@ -11722,7 +12571,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV88",
@@ -11764,7 +12616,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV89",
@@ -11810,7 +12665,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV89",
@@ -11848,7 +12706,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV89",
@@ -11890,7 +12751,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV89",
@@ -11932,7 +12796,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV90",
@@ -11978,7 +12845,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV90",
@@ -12016,7 +12886,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV90",
@@ -12058,7 +12931,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV90",
@@ -12100,7 +12976,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV91",
@@ -12146,7 +13025,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV91",
@@ -12184,7 +13066,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV91",
@@ -12226,7 +13111,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV91",
@@ -12268,7 +13156,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV92",
@@ -12314,7 +13205,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV92",
@@ -12352,7 +13246,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV92",
@@ -12394,7 +13291,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV92",
@@ -12436,7 +13336,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV93",
@@ -12482,7 +13385,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV93",
@@ -12520,7 +13426,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV93",
@@ -12562,7 +13471,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV93",
@@ -12604,7 +13516,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV94",
@@ -12650,7 +13565,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV94",
@@ -12688,7 +13606,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV94",
@@ -12730,7 +13651,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV94",
@@ -12772,7 +13696,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV95",
@@ -12813,7 +13740,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV95",
@@ -12846,7 +13776,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV95",
@@ -12886,7 +13819,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV95",
@@ -12927,7 +13863,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV96",
@@ -12968,7 +13907,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV96",
@@ -13006,7 +13948,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV96",
@@ -13046,7 +13991,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV96",
@@ -13084,7 +14032,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV97",
@@ -13128,7 +14079,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV97",
@@ -13164,7 +14118,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV97",
@@ -13209,7 +14166,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV97",
@@ -13253,7 +14213,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV98",
@@ -13294,7 +14257,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV98",
@@ -13330,7 +14296,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV98",
@@ -13371,7 +14340,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV98",
@@ -13407,7 +14379,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV99",
@@ -13448,7 +14423,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV99",
@@ -13484,7 +14462,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV99",
@@ -13523,7 +14504,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV99",
@@ -13564,7 +14548,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV100",
@@ -13609,7 +14596,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV100",
@@ -13647,7 +14637,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV100",
@@ -13688,7 +14681,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV100",
@@ -13729,7 +14725,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV101",
@@ -13770,7 +14769,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV101",
@@ -13806,7 +14808,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV101",
@@ -13851,7 +14856,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV101",
@@ -13889,7 +14897,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV102",
@@ -13930,7 +14941,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV102",
@@ -13963,7 +14977,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV102",
@@ -13999,7 +15016,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV102",
@@ -14040,7 +15060,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV103",
@@ -14081,7 +15104,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV103",
@@ -14119,7 +15145,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV103",
@@ -14155,7 +15184,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV103",
@@ -14193,7 +15225,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV104",
@@ -14234,7 +15269,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV104",
@@ -14267,7 +15305,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV104",
@@ -14312,7 +15353,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV104",
@@ -14353,7 +15397,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV105",
@@ -14395,7 +15442,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV105",
@@ -14433,7 +15483,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV105",
@@ -14466,7 +15519,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV106",
@@ -14504,7 +15560,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV106",
@@ -14542,7 +15601,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV106",
@@ -14575,7 +15637,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV107",
@@ -14617,7 +15682,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV107",
@@ -14655,7 +15723,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV107",
@@ -14688,7 +15759,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV108",
@@ -14730,7 +15804,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV108",
@@ -14768,7 +15845,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV108",
@@ -14801,7 +15881,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV109",
@@ -14843,7 +15926,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV109",
@@ -14881,7 +15967,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV109",
@@ -14914,7 +16003,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV110",
@@ -14956,7 +16048,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV110",
@@ -14994,7 +16089,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV110",
@@ -15027,7 +16125,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV111",
@@ -15088,7 +16189,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV111",
@@ -15134,7 +16238,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV111",
@@ -15195,7 +16302,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV112",
@@ -15244,7 +16354,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV112",
@@ -15286,7 +16399,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV112",
@@ -15329,7 +16445,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV112",
@@ -15370,7 +16489,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV113",
@@ -15416,7 +16538,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV113",
@@ -15462,7 +16587,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV113",
@@ -15500,7 +16628,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV113",
@@ -15538,7 +16669,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV114",
@@ -15576,7 +16710,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV114",
@@ -15614,7 +16751,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV114",
@@ -15652,7 +16792,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV115",
@@ -15694,7 +16837,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV115",
@@ -15732,7 +16878,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV115",
@@ -15774,7 +16923,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV116",
@@ -15812,7 +16964,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV116",
@@ -15850,7 +17005,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV116",
@@ -15892,7 +17050,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV117",
@@ -15925,7 +17086,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV118",
@@ -15958,7 +17122,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV119",
@@ -16005,7 +17172,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV119",
@@ -16043,7 +17213,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV119",
@@ -16081,7 +17254,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV119",
@@ -16122,7 +17298,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV120",
@@ -16155,7 +17334,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV120",
@@ -16188,7 +17370,10 @@
     "donate_funds": 50000,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV121",
@@ -16221,7 +17406,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV121",
@@ -16254,7 +17442,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV121",
@@ -16287,7 +17478,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV122",
@@ -16325,7 +17519,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV122",
@@ -16358,7 +17555,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV122",
@@ -16391,7 +17591,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV123",
@@ -16424,7 +17627,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV123",
@@ -16457,7 +17663,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV124",
@@ -16490,7 +17699,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV124",
@@ -16523,7 +17735,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV124",
@@ -16556,7 +17771,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV125",
@@ -16589,7 +17807,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV125",
@@ -16622,7 +17843,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV126",
@@ -16655,7 +17879,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV126",
@@ -16688,7 +17915,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV127",
@@ -16721,7 +17951,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV128",
@@ -16754,7 +17987,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV128",
@@ -16787,7 +18023,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV128",
@@ -16820,7 +18059,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV129",
@@ -16856,7 +18098,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV129",
@@ -16892,7 +18137,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV129",
@@ -16925,7 +18173,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV130",
@@ -16958,7 +18209,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV130",
@@ -16991,7 +18245,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV131",
@@ -17032,7 +18289,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": "Y",
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV131",
@@ -17073,7 +18333,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": "Y",
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV131",
@@ -17109,7 +18372,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV132",
@@ -17153,7 +18419,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": "Y",
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV132",
@@ -17199,7 +18468,10 @@
     "favor_owed": "Y",
     "needs": [
       "campaign_staff_free"
-    ]
+    ],
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV132",
@@ -17232,7 +18504,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV133",
@@ -17268,7 +18543,10 @@
     "donate_funds": null,
     "lend_weeks": 1,
     "favor_owed": "Y",
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV133",
@@ -17309,7 +18587,10 @@
     "donate_funds": null,
     "lend_weeks": 2,
     "favor_owed": "Y",
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV133",
@@ -17342,7 +18623,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV134",
@@ -17375,7 +18659,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV135",
@@ -17416,7 +18703,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV135",
@@ -17452,7 +18742,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV135",
@@ -17485,7 +18778,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV135",
@@ -17526,7 +18822,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV136",
@@ -17567,7 +18866,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV136",
@@ -17603,7 +18905,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV136",
@@ -17636,7 +18941,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV136",
@@ -17677,7 +18985,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV137",
@@ -17715,7 +19026,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV137",
@@ -17753,7 +19067,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV137",
@@ -17789,7 +19106,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV139",
@@ -17822,7 +19142,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV140",
@@ -17855,7 +19178,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV141",
@@ -17897,7 +19223,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV141",
@@ -17939,7 +19268,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV141",
@@ -17988,7 +19320,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV141",
@@ -18055,7 +19390,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV142",
@@ -18103,7 +19441,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV142",
@@ -18151,7 +19492,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV142",
@@ -18189,7 +19533,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV142",
@@ -18227,7 +19574,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV143",
@@ -18265,7 +19615,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV143",
@@ -18332,7 +19685,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV143",
@@ -18374,7 +19730,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV143",
@@ -18415,7 +19774,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV144",
@@ -18478,7 +19840,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV144",
@@ -18520,7 +19885,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV144",
@@ -18558,7 +19926,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV144",
@@ -18599,7 +19970,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV145",
@@ -18671,7 +20045,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV145",
@@ -18739,7 +20116,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV145",
@@ -18782,7 +20162,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV145",
@@ -18820,7 +20203,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV146",
@@ -18864,7 +20250,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV146",
@@ -18902,7 +20291,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV146",
@@ -18944,7 +20336,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV146",
@@ -18982,7 +20377,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV147",
@@ -19029,7 +20427,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV147",
@@ -19067,7 +20468,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV147",
@@ -19138,7 +20542,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV147",
@@ -19179,7 +20586,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV148",
@@ -19226,7 +20636,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV148",
@@ -19264,7 +20677,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV148",
@@ -19306,7 +20722,10 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   },
   {
     "event_id": "EV148",
@@ -19347,6 +20766,9 @@
     "donate_funds": null,
     "lend_weeks": null,
     "favor_owed": null,
-    "needs": null
+    "needs": null,
+    "accusation": null,
+    "staff_loyalty": null,
+    "wage_hold_weeks": null
   }
 ]
