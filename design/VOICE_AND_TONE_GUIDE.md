@@ -5,7 +5,7 @@ Version 1.2 (draft for Cameron) · December 17, 2026 (1.1: December 8, 2026) · 
 
 # Executive summary
 
-**v1.2 draft (2026-12-17):** section 2A records how Cameron writes, from eight sample lines he wrote himself. Where it conflicts with an older rule below (the 20-word target, Appeal opening every line, Emotional-only exclamation), **2A and the Interim voice decisions win once Cameron confirms**. `tools/voice_audit.py` and `tools/bill_voice_audit.py` still enforce the 1.1 rules and have not been changed.
+**v1.2 draft (2026-12-17):** section 2A records how Cameron writes, from eight sample lines he wrote himself. Where it conflicts with an older rule below (the 20-word target, Appeal opening every line, leader templates), **2A and the Interim voice decisions win once Cameron confirms**. `tools/voice_audit.py` and `tools/bill_voice_audit.py` follow 1.2 since 2026-12-17: the Appeal opener is no longer flagged and the length limit is about 30 words; every other 1.1 check is unchanged.
 
 One voice system covers four kinds of spoken content: card flavor cues, Floor Debate lines, whip transition lines and the generic debate for drafted and patron bills. Every line follows the universal rules in section 2. The suit sets the tactic, the stance sets the argument and the content type sets the length and setting.
 
@@ -73,12 +73,25 @@ Cameron wrote one line for each of eight situations on the coastal shoreline bil
 - **Questions: roughly half of the lines, not a hard rule.**
 - **Names for people on the other side:** the proponents, the opponents, the sponsors, the member.
 
+## How often (Cameron, 2026-12-17)
+
+His patterns are a seasoning, not a template. Taken together they describe about **half** of all lines; the other half is ordinary, varied speech that needs no special device. Of all lines in a bill:
+
+| **Pattern (the first five rows of the table above)** | **Share of a bill's lines** |
+|---|---|
+| Opens on the bill's own provision and how it fails the claim, and argues from the bill's text and the opponents' claims (rows 1 and 2) | about 30% |
+| One-sentence concession and turn, and the formal professional word choice (rows 3 and 4) | occasional, about 10% |
+| Direct address ("You put your name to this...", "Surely, you think...") (row 5) | about 10% |
+| Everything else: any plain, connected line in the suit's manner | about 50% |
+
+The shares are a guide for a batch, not a per-line test. A bill whose lines all use the same pattern fails the purpose of the table.
+
 ## Suits in Cameron's examples
 
 | **Suit** | **What his line did** | **Draft rule** |
 |---|---|---|
 | Earnest | Names the section and the gap between it and the promise. | A provision set against what was promised. |
-| Emotional | A plea, with a concession first ("I cannot guarantee... please listen"). No exclamation mark. | Sincere and overwhelmed, never calculating. Amplified drama in what is at stake; **whether "!" is still required is open (below)**. |
+| Emotional | A plea, with a concession first ("I cannot guarantee... please listen"). | Sincere and overwhelmed, never calculating. Amplified drama in what is at stake. May use "!" (Cameron, 2026-12-17); no other suit may. |
 | Duplicitous | False concern and insinuation: closed-door talks with developers; sugary sympathy for fish "who do not pay for groceries". | Polite, warm on the surface, deniable, with a hook. Quiet, not loud. |
 | Data Driven | Challenges how the other side presents its figures: what they ignored and what they presume. | Measurements, metrics, results, and how data is presented: what a figure leaves out, how it was counted, what it assumes. |
 | Divisive | Direct accusation: "You put your name to this", endorsing the harm. | Pins the member to the vote and its cost. |
@@ -92,9 +105,12 @@ Cameron wrote one line for each of eight situations on the coastal shoreline bil
 - **Whips** (OP132 to OP134): procedural pressure only, calm and short, ending in a clear question. "The party does not want a surprise today. Are you going to flip or remain steady?" is the model.
 - "Today" is allowed in whip lines (Cameron used it); the time-word rule in section 2 still bans tomorrow, tonight and this morning.
 
-## Named members
+## Party leaders and whips (Cameron, 2026-12-17)
 
-Leaders and whips get their own verbal habits. The habits are recorded here once Cameron describes them; until then only the suit rules apply. (Open: see the questions at the end of section 3.)
+- **No template.** Do not open leader lines with “My party votes as one” or any other stock frame. Use each leader's listed rhetoric (the Leader suits table in section 4: temples and generations for OP91, ancestors and conscience for OP10, farm towns for OP27, regional towns and holding ministries to account for OP80, business and investors for OP83, nation and order for OP67).
+- **Firm and in control.** Leaders state what their party requires or will not accept, and ask for a clear answer. They do not plead, hedge or bargain on the floor.
+- Party names rule still applies: never name FP, KJT or CI.
+- Whips stay calm and procedural (see above).
 
 # 3. Suits
 
@@ -116,7 +132,7 @@ The suit decides the tactic. Flavor-cue register and floor tactic are the same v
 | Appeal voice      | **Resolved 2026-12-17 (Cameron):** keep “Friends,” (or “Friends and colleagues,”) as the opener, but not on every line; ends on an offer or a bridge | High |
 | Data Driven voice | **Resolved 2026-12-17 (Cameron):** the discussion of stats, metrics, result measurement and how data is being presented | High |
 | Question share    | Roughly half of the lines are questions; not a hard rule (Cameron, 2026-12-17) | High |
-| Exclamation marks | Cameron's Emotional sample used none. Open: keep “!” only in Emotional, or drop it | Open |
+| Exclamation marks | **Resolved 2026-12-17 (Cameron):** Emotional may use “!”; no other suit | High |
 
 # 4. Stances and speakers
 
@@ -125,7 +141,7 @@ The suit decides the tactic. Flavor-cue register and floor tactic are the same v
 | For                        | The sponsors’ case, carrying the supporting parties’ concerns.                                                        |
 | Against                    | The opponents’ case, carrying the opposing parties’ concerns.                                                         |
 | Undecided                  | Bargains for the bill’s middle ground, a divided district, the missing figure; resists pressure; open to offers.      |
-| Party leader               | “My party votes as one”. Written in the leader’s suit. Only parties that support or oppose the bill get leader lines. |
+| Party leader               | Firm and in control; no stock opener (v1.2). Written in the leader’s suit and listed rhetoric. Only parties that support or oppose the bill get leader lines. |
 | Whip (transition only)     | Procedural pressure: the tally, leadership’s list, the order paper.                                                   |
 | Player reply to a whip     | Firm and independent; answers to constituents, not the party. May run past eight words.                               |
 | Player (Support or Oppose) | First person, may hedge (“I hear”, “I think”), uses contractions and tag questions.                                   |
@@ -215,7 +231,7 @@ Status: paused at Cameron’s direction. Full spec in generic-floor-debate-spec.
 |-------------------|--------------------------------------------------|
 | Banned words      | Build reports zero warnings                      |
 | Exclamation marks | Only in Emotional rows                           |
-| Appeal openings   | Most Appeal lines begin “Friends,” or “Friends and colleagues,”; not all (v1.2) |
+| Appeal openings   | Most Appeal lines begin “Friends,” or “Friends and colleagues,”; not all (v1.2; no longer flagged) |
 | Ellipses          | None mid-line                                    |
 | Near-duplicates   | None at 85% or above, cross-bill pass included   |
 | Exact duplicates  | None                                             |

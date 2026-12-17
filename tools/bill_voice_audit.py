@@ -76,9 +76,9 @@ def main():
                 hit("BANNED:" + m.group(0).lower())
             if src != "VQ" and re.search(r"\d", t): hit("DIGIT")
             if " still " in f" {t.lower()} ": hit("STILL")
-            if len(t.split()) > (20 if src == "PC-bill" else 24) and src.startswith(("PC", "OC")): hit("LONG")
+            if len(t.split()) > 30 and src.startswith(("PC", "OC")): hit("LONG")  # v1.2: uneven length, up to about 30 words
             if "..." in t or "…" in t: hit("ELLIPSIS")
-            if src == "PC-bill" and suit == "Appeal" and not t.startswith("Friends,"): hit("APPEAL")
+            # v1.2 (2026-12-17, Cameron): Appeal opens "Friends," on most lines, not all, so no per-line flag.
             if "!" in t and suit not in ("Emotional", None) and src.startswith("PC"): hit("EXCL-OUTSIDE-EMOTIONAL")
             if src == "PC-bill" and suit == "Emotional" and "!" not in t: hit("NO-EXCL-EMOTIONAL")
             if src != "TD":
