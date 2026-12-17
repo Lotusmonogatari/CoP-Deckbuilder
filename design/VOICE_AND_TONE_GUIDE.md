@@ -68,7 +68,7 @@ Cameron wrote one line for each of eight situations on the coastal shoreline bil
 - **One bill fact per line.** Name one concrete thing from this bill (a section, a group, a cost, a habitat) and keep the whole line about it.
 - **A second sentence must follow the first.** It answers, presses or turns it. No stand-alone slogans.
 - **Match the room and the speaker.** Town hall: talking to residents. Committee: questioning a witness. Floor: the whole Assembly. A sponsor, critic or undecided member says what that person needs to say.
-- **No invented history or anecdote.** Lines argue from the bill, the opponent's claims and the player's position.
+- **Argue from the bill first.** Lines argue from the bill, the opponents' claims and the player's position. **Invented past (Cameron, 2026-12-17):** a member's own past within the working of this bill (a question put to the Ministry, a meeting in committee) is acceptable, as long as it creates no permanent lore flag (no new named person, place history, vote or event that other content would have to honor). Do not use one skeleton across bills: "I asked my members to ... They came back ready to ..." is retired.
 - **Length is uneven on purpose.** About 4 to 30 words; no fixed target. This replaces "about 20 words" in section 1.
 - **Questions: roughly half of the lines, not a hard rule.**
 - **Names for people on the other side:** the proponents, the opponents, the sponsors, the member.

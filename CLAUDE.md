@@ -206,3 +206,4 @@ How the code is organised (autoloads, the rules-versus-screens split, the battle
 - Full-gate failures fixed: XP bonuses, 13 visitor-question choices, a pinned count test, M47 covers ST438 (2026-12-17, Cameron; branch `claude/clever-goodall-aagrc8`)
 - Voice guide 1.2 draft: Cameron's voice, leaders, non-combat text, Outlets Manner column (2026-12-17, Cameron; branch `claude/clever-goodall-aagrc8`)
 - Tone review, first tranche: 144 visitor replies rewritten, `tools/tone_triage.py` added (2026-12-17, Cameron; branch `claude/clever-goodall-aagrc8`)
+- Tone review, second tranche: 122 combat lines reworded to argue from the bill; invented-past ruling (2026-12-17, Cameron; branch `claude/clever-goodall-aagrc8`)

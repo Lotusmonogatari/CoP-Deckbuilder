@@ -11023,7 +11023,7 @@
     "cue_2": "The wilderness weighs on me.",
     "cue_3": "Their stories made me care about the wilderness.",
     "cue_4": "I carry those families with me.",
-    "cue_5": "Every family I met raised the wilderness.",
+    "cue_5": "Families raise the wilderness more than anything else!",
     "bill_ids": null,
     "stance": null,
     "component_ids": null,
@@ -11400,7 +11400,7 @@
     "cue_1": "Rural hospitals weigh on me.",
     "cue_2": "Their stories made me care about rural hospitals.",
     "cue_3": "I carry those families with me.",
-    "cue_4": "Every family I met raised rural hospitals.",
+    "cue_4": "Rural hospitals are what families ask me about first!",
     "cue_5": "I have met people touched by rural hospitals.",
     "bill_ids": null,
     "stance": null,
@@ -11772,7 +11772,7 @@
     ],
     "cue_1": "Their stories made me care about the identity card.",
     "cue_2": "I carry those families with me.",
-    "cue_3": "Every family I met raised the identity card.",
+    "cue_3": "I cannot ignore the identity card when families bring it up!",
     "cue_4": "I have met people touched by the identity card.",
     "cue_5": "The identity card weighs on me.",
     "bill_ids": null,
@@ -12131,7 +12131,7 @@
       "ST45"
     ],
     "cue_1": "I carry those families with me.",
-    "cue_2": "Every family I met raised the broadcaster.",
+    "cue_2": "Families want an answer on the broadcaster!",
     "cue_3": "I have met people touched by the broadcaster.",
     "cue_4": "The broadcaster weighs on me.",
     "cue_5": "Their stories made me care about the broadcaster.",
@@ -12495,7 +12495,7 @@
       "ST48",
       "ST49"
     ],
-    "cue_1": "Every family I met raised political donations.",
+    "cue_1": "Families raise political donations more than anything else!",
     "cue_2": "I have met people touched by political donations.",
     "cue_3": "Political donations weigh on me.",
     "cue_4": "Their stories made me care about political donations.",
@@ -12872,7 +12872,7 @@
     "cue_2": "The tax cut weighs on me.",
     "cue_3": "Their stories made me care about the tax cut.",
     "cue_4": "I carry those families with me.",
-    "cue_5": "Every family I met raised the tax cut.",
+    "cue_5": "The tax cut is what families ask me about first!",
     "bill_ids": null,
     "stance": null,
     "component_ids": null,
@@ -13236,7 +13236,7 @@
     "cue_1": "The carbon levy weighs on me.",
     "cue_2": "Their stories made me care about the carbon levy.",
     "cue_3": "I carry those families with me.",
-    "cue_4": "Every family I met raised the carbon levy.",
+    "cue_4": "I cannot ignore the carbon levy when families bring it up!",
     "cue_5": "I have met people touched by the carbon levy.",
     "bill_ids": null,
     "stance": null,
@@ -13608,7 +13608,7 @@
     ],
     "cue_1": "Their stories made me care about tradeable quotas.",
     "cue_2": "I carry those families with me.",
-    "cue_3": "Every family I met raised tradeable quotas.",
+    "cue_3": "Families want an answer on tradeable quotas!",
     "cue_4": "I have met people touched by tradeable quotas.",
     "cue_5": "Tradeable quotas weigh on me.",
     "bill_ids": null,
@@ -13967,7 +13967,7 @@
       "ST62"
     ],
     "cue_1": "I carry those families with me.",
-    "cue_2": "Every family I met raised the shipyards.",
+    "cue_2": "Families raise the shipyards more than anything else!",
     "cue_3": "I have met people touched by the shipyards.",
     "cue_4": "The shipyards weigh on me.",
     "cue_5": "Their stories made me care about the shipyards.",
@@ -14326,7 +14326,7 @@
       "ST64",
       "ST65"
     ],
-    "cue_1": "Every family I met raised the review.",
+    "cue_1": "The review is what families ask me about first!",
     "cue_2": "I have met people touched by the review.",
     "cue_3": "The review weighs on me.",
     "cue_4": "Their stories made me care about the review.",
@@ -14690,7 +14690,7 @@
     "cue_2": "Border sharing weighs on me.",
     "cue_3": "Their stories made me care about border sharing.",
     "cue_4": "I carry those families with me.",
-    "cue_5": "Every family I met raised border sharing.",
+    "cue_5": "I cannot ignore border sharing when families bring it up!",
     "bill_ids": null,
     "stance": null,
     "component_ids": null,
@@ -15054,7 +15054,7 @@
     "cue_1": "The islands weigh on me.",
     "cue_2": "Their stories made me care about the islands.",
     "cue_3": "I carry those families with me.",
-    "cue_4": "Every family I met raised the islands.",
+    "cue_4": "Families want an answer on the islands!",
     "cue_5": "I have met people touched by the islands.",
     "bill_ids": null,
     "stance": null,
@@ -15426,7 +15426,7 @@
     ],
     "cue_1": "Their stories made me care about open trade.",
     "cue_2": "I carry those families with me.",
-    "cue_3": "Every family I met raised open trade.",
+    "cue_3": "Families raise open trade more than anything else!",
     "cue_4": "I have met people touched by open trade.",
     "cue_5": "Open trade weighs on me.",
     "bill_ids": null,
@@ -15785,7 +15785,7 @@
       "ST78"
     ],
     "cue_1": "I carry those families with me.",
-    "cue_2": "Every family I met raised family farms.",
+    "cue_2": "Family farms are what families ask me about first!",
     "cue_3": "I have met people touched by family farms.",
     "cue_4": "Family farms weigh on me.",
     "cue_5": "Their stories made me care about family farms.",
@@ -16144,7 +16144,7 @@
       "ST80",
       "ST81"
     ],
-    "cue_1": "Every family I met raised research funding.",
+    "cue_1": "I cannot ignore research funding when families bring it up!",
     "cue_2": "I have met people touched by research funding.",
     "cue_3": "Research funding weighs on me.",
     "cue_4": "Their stories made me care about research funding.",
@@ -16513,7 +16513,7 @@
     "cue_2": "Equal treatment weighs on me.",
     "cue_3": "Their stories made me care about equal treatment.",
     "cue_4": "I carry those families with me.",
-    "cue_5": "Every family I met raised equal treatment.",
+    "cue_5": "Families want an answer on equal treatment!",
     "bill_ids": null,
     "stance": null,
     "component_ids": null,
@@ -16890,7 +16890,7 @@
     "cue_1": "Parental leave weighs on me.",
     "cue_2": "Their stories made me care about parental leave.",
     "cue_3": "I carry those families with me.",
-    "cue_4": "Every family I met raised parental leave.",
+    "cue_4": "Families raise parental leave more than anything else!",
     "cue_5": "I have met people touched by parental leave.",
     "bill_ids": null,
     "stance": null,
@@ -17267,7 +17267,7 @@
     ],
     "cue_1": "Their stories made me care about the cameras.",
     "cue_2": "I carry those families with me.",
-    "cue_3": "Every family I met raised the cameras.",
+    "cue_3": "The cameras are what families ask me about first!",
     "cue_4": "I have met people touched by the cameras.",
     "cue_5": "The cameras weigh on me.",
     "bill_ids": null,
@@ -17644,7 +17644,7 @@
       "ST97"
     ],
     "cue_1": "I carry those families with me.",
-    "cue_2": "Every family I met raised town mergers.",
+    "cue_2": "I cannot ignore town mergers when families bring it up!",
     "cue_3": "I have met people touched by town mergers.",
     "cue_4": "Town mergers weigh on me.",
     "cue_5": "Their stories made me care about town mergers.",
@@ -18016,7 +18016,7 @@
       "ST99",
       "ST100"
     ],
-    "cue_1": "Every family I met raised open ballots.",
+    "cue_1": "Families want an answer on open ballots!",
     "cue_2": "I have met people touched by open ballots.",
     "cue_3": "Open ballots weigh on me.",
     "cue_4": "Their stories made me care about open ballots.",
@@ -94042,7 +94042,7 @@
     "cue_2": "Which towns asked for co-official status? Name one.",
     "cue_3": "The sponsors fund the schools and not the town clerks who must carry this.",
     "cue_4": "Who settles a disputed claim, and who pays the surveyor? The bill is silent. Why?",
-    "cue_5": "I asked in committee who pays for the land process. I am still asking.",
+    "cue_5": "Who pays for the land process? The bill does not say.",
     "bill_ids": [
       "BI01"
     ],
@@ -94401,7 +94401,7 @@
     "cue_1": "If not this tax, then what? The member has not said.",
     "cue_2": "The member wants care for the elderly and offers no way to pay for it.",
     "cue_3": "Name the member's alternative for funding care. Just one.",
-    "cue_4": "I asked in committee how else we fund care. I am still waiting.",
+    "cue_4": "How else do we fund care? The member has not offered an alternative.",
     "cue_5": "The member has no plan for an aging country, only objections.",
     "bill_ids": [
       "BI08"
@@ -94761,7 +94761,7 @@
     "cue_1": "The sponsors say every yen is for care. Where in the act does it stay there?",
     "cue_2": "Tell the shop owners what two more points of tax do to their margins.",
     "cue_3": "Who pays at the register? The poorest households. The sponsors have no answer.",
-    "cue_4": "I asked in committee why the largest incomes were left out. I am still asking.",
+    "cue_4": "Why were the largest incomes left out? The sponsors have not explained.",
     "cue_5": "Name one relief measure for small shops in this bill. There is none.",
     "bill_ids": [
       "BI08"
@@ -95482,7 +95482,7 @@
     "cue_2": "The sponsors gave us a good-year cost and stopped. What does this floor cost in a glut year?",
     "cue_3": "Who sets the floor price, and how often can it change? The bill hands that to the ministry with no limits that I can see.",
     "cue_4": "The sponsors speak for family farms, sure. I'd like to see the share of payments that actually reaches a family farm in Kamikawa.",
-    "cue_5": "I asked in committee who pays for the surplus butter when the floor keeps every cow milking. I'm asking again.",
+    "cue_5": "Who pays for the surplus butter when the floor keeps every cow milking? The sponsors have not said.",
     "bill_ids": [
       "BI02"
     ],
@@ -95842,7 +95842,7 @@
     "cue_2": "The Tomakomai port authority told me investors walk away because permits take three years. Has the member called them?",
     "cue_3": "I think the member wants new employers and an unchanged permit office. Can those really coexist?",
     "cue_4": "Which worker in Hakodate owes their job to the current system? I'd like a name, if the member has one.",
-    "cue_5": "I asked in committee for the member's alternative plan for Tomakomai. I'm still waiting to read it.",
+    "cue_5": "I cannot find the member's alternative plan for Tomakomai anywhere. Where is it?",
     "bill_ids": [
       "BI03"
     ],
@@ -98561,7 +98561,7 @@
     "cue_1": "The Ministry of Government Administration names exploitation and housing as the main risks, and the bill funds neither.",
     "cue_2": "I found the Ministry of Government Administration's regional wage comparison in an appendix. In every comparable region, wages stalled. Did the sponsors find it?",
     "cue_3": "Housing one worker in a resort town costs more than the program's entire per-worker budget.",
-    "cue_4": "I asked the Ministry of Government Administration to cost five-year visas across four industries. They told me they hadn't tried.",
+    "cue_4": "Five-year visas across four industries have not been costed, because the Ministry of Government Administration has not tried.",
     "cue_5": "Broker fees in the old program averaged months of wages. Who's funded to check this time?",
     "bill_ids": [
       "BI06"
@@ -99138,7 +99138,7 @@
     "stage_ids": [
       "ST298"
     ],
-    "cue_1": "I sat with a pensioner in Kushiro who already skips meals to pay the power bill! Explain the surcharge to that kitchen table!",
+    "cue_1": "A pensioner in Kushiro already skips meals to pay the power bill! Explain the surcharge to that kitchen table!",
     "cue_2": "The onsen families in my district have kept those springs for generations! The sponsors want to drill beside them!",
     "cue_3": "I've seen the eagle carcasses under the Wakkanai turbines! Tell me that's acceptable!",
     "cue_4": "You'd send this bill to every family already choosing between heat and food!",
@@ -100879,7 +100879,7 @@
       "ST302"
     ],
     "cue_1": "I sat in a customs line at Tomakomai for four hours last spring with a truck full of my district's potatoes. What would the member have done?",
-    "cue_2": "I asked the Ministry of Foreign Affairs how long the Hachinohe trawler investigation took. Fourteen months. Has the member asked?",
+    "cue_2": "The Hachinohe trawler investigation took fourteen months. Does the member think that was fast enough?",
     "cue_3": "If a commission can't bind anyone, what exactly is the member afraid of? I'd honestly like to know.",
     "cue_4": "I think the member wants smooth ferries and no body to arrange them. Can those really go together?",
     "cue_5": "The Ōma fishers and the Iwate fishers both asked for one place to talk. Who does the member think should host it?",
@@ -101419,7 +101419,7 @@
       "ST302"
     ],
     "cue_1": "The Japanese statement calls this a foundation for integration. Why isn't that on page one?",
-    "cue_2": "I asked the Ministry of Foreign Affairs how many Japanese officials would staff the Aomori office. They didn't know.",
+    "cue_2": "How many Japanese officials would staff the Aomori office? The Ministry of Foreign Affairs does not know.",
     "cue_3": "Where are the commission's rules of procedure? The Ministry of Foreign Affairs hasn't published them.",
     "cue_4": "Translation, legal staff and travel all cost money, and I can't find any of it in the figures.",
     "cue_5": "What happens when Japan doesn't cooperate on a case? The efficiency figures assume it always will.",
@@ -103039,7 +103039,7 @@
       "ST305"
     ],
     "cue_1": "I waited with a constituent at the broken bus shelter outside Bihoro for forty minutes in January. Where would the member have sent that person?",
-    "cue_2": "I asked the Ministry of Government Administration how long villages wait for a crosswalk signal. Nine years. Has the member asked?",
+    "cue_2": "Nine years is how long a village waits for a crosswalk signal. How long should it be?",
     "cue_3": "If section six publishes every grant within thirty days, what exactly is the member afraid of? I'd like to know.",
     "cue_4": "I think the member wants the villages served and no money to serve them. Can those go together?",
     "cue_5": "My party already funds district offices. Why is a grant for a heater worse than that?",
@@ -104318,7 +104318,7 @@
     "stage_ids": [
       "ST306"
     ],
-    "cue_1": "I asked the Ministry of Construction and Development how it would tell whether a firm needed the incentive. They said they'd trust the firm's word.",
+    "cue_1": "How would the Ministry of Construction and Development tell whether a firm needed the incentive? Its answer is to trust the firm's word.",
     "cue_2": "Data centers in the comparison regions averaged a few dozen permanent jobs per site.",
     "cue_3": "Small-firm grants created more jobs per yen in the same study. Has the sponsor read that?",
     "cue_4": "Grid expansion raised local power prices in several comparison regions.",
@@ -104478,7 +104478,7 @@
     "stage_ids": [
       "ST307"
     ],
-    "cue_1": "I sat with a pensioner in my district who lost twenty years of savings to one phone call. What would the member have done to stop that call?",
+    "cue_1": "A pensioner in my district lost twenty years of savings to one phone call. What would the member have done to stop that call?",
     "cue_2": "I asked the coast guard how long they listened to the Nemuro crab ring plan its runs. Three years. Has the member asked?",
     "cue_3": "If section two lists twenty-one specific crimes, where exactly is the thought crime? I'd honestly like the member to show me.",
     "cue_4": "I think the member wants organized crime stopped without letting police act before it happens. Can that really work?",
@@ -105038,7 +105038,7 @@
     "stage_ids": [
       "ST307"
     ],
-    "cue_1": "I asked the Ministry of Ethics and Prosecution what penalty applies if police breach section four. They said they'd consider one later.",
+    "cue_1": "What penalty applies if police breach section four? The Ministry of Ethics and Prosecution will consider one later.",
     "cue_2": "Countries that expanded wiretaps without per-tap orders saw surveillance of activists rise. Has the sponsor read that?",
     "cue_3": "Court orders for each tap preserved most of the crime-fighting gains abroad.",
     "cue_4": "Similar section nine clauses abroad grew the list within a few years.",
@@ -105258,7 +105258,7 @@
     "stage_ids": [
       "ST308"
     ],
-    "cue_1": "I sat with a constituent who was kept from a partner's bedside for the last hours of their life! Tell them this protects families!",
+    "cue_1": "A constituent was kept from a partner's bedside for the last hours of their life! Tell them this protects families!",
     "cue_2": "A couple moved from Sapporo to Kushiro and lost every right at the city line! Tell them that makes sense!",
     "cue_3": "The member would let a hospital keep a partner in the corridor!",
     "cue_4": "How many more couples turned away before the member admits something is wrong?",
@@ -107198,7 +107198,7 @@
     "stage_ids": [
       "ST310"
     ],
-    "cue_1": "I asked the Ministry of War how it would handle a request to join a foreign operation. They said they'd consult.",
+    "cue_1": "How would the Ministry of War handle a request to join a foreign operation? It has not decided.",
     "cue_2": "Exercise calendars grew every year in comparable agreements. Has the sponsor read that?",
     "cue_3": "A dialogue with every neighbor would cost almost nothing.",
     "cue_4": "I asked the dairy cooperative how many farms sit within earshot of Yausubetsu. They're still counting.",
@@ -107359,7 +107359,7 @@
       "ST311"
     ],
     "cue_1": "The machine shop in my district lost a European order over an eight percent tariff. What would the member have told its workers?",
-    "cue_2": "I asked the Ministry of Foreign Affairs how many Yezo firms gave up on Europe because of tariffs. Hundreds. Has the member asked?",
+    "cue_2": "Hundreds of Yezo firms gave up on Europe because of tariffs. What does the member say to them?",
     "cue_3": "If chapter four phases dairy over fifteen years with a safeguard, what exactly is the member afraid of? I'd honestly like to know.",
     "cue_4": "I think the member wants farms protected and has no plan for the factory towns. Can that really be right?",
     "cue_5": "The safeguard lets Yezo restore a tariff. Can the member name a protection the dairy chapter lacks?",
@@ -107918,7 +107918,7 @@
     "stage_ids": [
       "ST311"
     ],
-    "cue_1": "I asked the Ministry of Agriculture how many small farms survive a fast phase-out. They didn't have a figure.",
+    "cue_1": "How many small farms survive a fast phase-out? The Ministry of Agriculture has no figure.",
     "cue_2": "Countries that opened dairy quickly lost a third of their small farms. Has the sponsor read that?",
     "cue_3": "A machinery-only agreement captures most of the gains. Why include dairy at all?",
     "cue_4": "I asked the dairy cooperative how many creameries depend on Tokachi milk. They're still counting.",
@@ -110078,7 +110078,7 @@
     "stage_ids": [
       "ST314"
     ],
-    "cue_1": "I asked the Ministry of Foreign Affairs how it would defend article two in arbitration. They said they'd consult.",
+    "cue_1": "How would the Ministry of Foreign Affairs defend article two in arbitration? It has not said.",
     "cue_2": "Foreign law in disputed zones was cited against those countries later. Has the sponsor read that?",
     "cue_3": "A fishing-only agreement ends the seizures. Why include tourism at all?",
     "cue_4": "I asked the island councils how many residents want Russian tourists. They're still counting.",
@@ -112080,7 +112080,7 @@
     ],
     "cue_1": "I hear the sponsors say the fund protects small shops, but it ends after two years, doesn't it?",
     "cue_2": "Dignity is a fine word. Who sets the rate after year two?",
-    "cue_3": "In committee I asked for three years for the poorest towns. I'm still asking.",
+    "cue_3": "Three years for the poorest towns is a fair request. Why does the bill refuse it?",
     "cue_4": "I've asked three times who qualifies for the transition fund.",
     "cue_5": "Section five will hear from me at every reading until the sponsors defend it.",
     "bill_ids": [
@@ -112238,7 +112238,7 @@
     "stage_ids": [
       "ST318"
     ],
-    "cue_1": "I asked the Ministry of Government Administration how many shifts would be cut in the poorest towns. They said they'd consult.",
+    "cue_1": "How many shifts would be cut in the poorest towns? The Ministry of Government Administration says it will consult.",
     "cue_2": "Two-year raises closed shops at twice the normal rate. Has the sponsor read that?",
     "cue_3": "A prefecture-indexed rate delivers most of the raise. Why one rate?",
     "cue_4": "I asked the Tsugaru growers how many pickers they could afford. Fewer, they said.",
@@ -112800,7 +112800,7 @@
     ],
     "cue_1": "I hear the sponsors say every map comes back here, but it's a yes-or-no vote, isn't it?",
     "cue_2": "Fairness is a fine word. Who chooses the commissioners?",
-    "cue_3": "In committee I asked for public hearings. I'm still asking.",
+    "cue_3": "Public hearings would cost the sponsors little. Why does the bill leave them out?",
     "cue_4": "I've asked three times how the commissioners are chosen.",
     "cue_5": "At every reading I'll ask again who appoints the chair.",
     "bill_ids": [
@@ -113520,7 +113520,7 @@
     ],
     "cue_1": "I hear the sponsors say section six grades reasoning, but a teacher still grades the child, doesn't it?",
     "cue_2": "Kindness is a fine word. Who decides when an answer is wrong?",
-    "cue_3": "In committee I asked for an ungraded elective. I'm still asking.",
+    "cue_3": "An ungraded elective is a small ask. Why does the bill refuse it?",
     "cue_4": "Three requests for a lesson plan, three silences.",
     "cue_5": "At every reading I'll ask again how virtue is graded.",
     "bill_ids": [
@@ -114240,7 +114240,7 @@
     ],
     "cue_1": "I hear the sponsors say section five stops this at the town hall, but the courts aren't bound by it, are they?",
     "cue_2": "Belonging is a fine word. Why does a non-citizen choose the mayor?",
-    "cue_3": "In committee I asked for advisory seats. I'm still asking.",
+    "cue_3": "Advisory seats would give the people affected a voice. Why does the bill omit them?",
     "cue_4": "Three requests for a count of qualifying residents, three silences.",
     "cue_5": "At every reading I'll ask again why the mayor is in section four.",
     "bill_ids": [
@@ -115680,7 +115680,7 @@
     ],
     "cue_1": "I hear the sponsors say the tuition scheme fills the posts, but only for five years, doesn't it?",
     "cue_2": "Compassion is a fine word. Who operates at two in the morning?",
-    "cue_3": "In committee I asked for more helicopters. I'm still asking.",
+    "cue_3": "More helicopters would reach the villages this bill promises to serve. Where are they?",
     "cue_4": "I've written to the ministry three times about staffing. No reply.",
     "cue_5": "At every reading I'll ask again who works in these hospitals.",
     "bill_ids": [
@@ -116400,7 +116400,7 @@
     ],
     "cue_1": "I hear the sponsors say health records stay separate, but section eight lets the police into both, doesn't it?",
     "cue_2": "Convenience is a fine word. Who checks the police queries?",
-    "cue_3": "In committee I asked for separate cards. I'm still asking.",
+    "cue_3": "Separate cards are a modest request. Why has the bill not offered them?",
     "cue_4": "I've written to the digital agency three times about its security audit. No reply.",
     "cue_5": "At every reading I'll ask again who can open the database.",
     "bill_ids": [
@@ -117120,7 +117120,7 @@
     ],
     "cue_1": "I hear the sponsors say the hearing checks spending, but a hearing can't cut a budget, can it?",
     "cue_2": "Free speech is a fine phrase. Who checks the budget?",
-    "cue_3": "In committee I asked for a ministerial appointee. I'm still asking.",
+    "cue_3": "A ministerial appointee would put a name to the responsibility. Why does the bill leave one out?",
     "cue_4": "I've written to the communications ministry three times about the budget formula. No reply.",
     "cue_5": "I'll keep asking about the budget vote at every reading.",
     "bill_ids": [
@@ -117840,7 +117840,7 @@
     ],
     "cue_1": "I hear the sponsors say section seven covers foundations, but it only covers associations, doesn't it?",
     "cue_2": "Clean politics is a fine phrase. Where does the capped money go?",
-    "cue_3": "In committee I asked for publication without caps. I'm still asking.",
+    "cue_3": "Publication without caps is a simple request. Why has the bill not offered it?",
     "cue_4": "I've written to the elections office three times about foundations. No reply.",
     "cue_5": "At every reading I'll ask again where capped money goes.",
     "bill_ids": [
@@ -118159,7 +118159,7 @@
       "ST327"
     ],
     "cue_1": "The parts plant in my district can build in Vietnam for a fifth less. What would the member tell its workers?",
-    "cue_2": "I asked the Ministry of Finance how many firms named our rate as the reason they left. Thirty-one. Has the member asked?",
+    "cue_2": "Thirty-one firms named our rate as the reason they left. What does the member call that?",
     "cue_3": "If section four ties the full cut to investment here, what exactly is the member afraid of? I'd honestly like to know.",
     "cue_4": "The member speaks of fairness. Has the member walked through an empty warehouse at Tomakomai?",
     "cue_5": "Section five requires payroll reporting. Can the member name a safeguard it's missing?",
@@ -118560,7 +118560,7 @@
     ],
     "cue_1": "I hear the sponsors say section four requires investment, but a new office chair counts, doesn't it?",
     "cue_2": "Investment is a fine word. What's cut to pay for it?",
-    "cue_3": "In committee I asked for a small-firm cut only. I'm still asking.",
+    "cue_3": "A cut for small firms only is the narrow version of this bill. Why will the sponsors not offer it?",
     "cue_4": "I've written to the Ministry of Finance three times about the revenue plan. No reply.",
     "cue_5": "At every reading I'll ask again which services lose money.",
     "bill_ids": [
@@ -118718,7 +118718,7 @@
     "stage_ids": [
       "ST327"
     ],
-    "cue_1": "I asked the Ministry of Finance which services would be cut. They said they'd consult.",
+    "cue_1": "Which services would be cut? The Ministry of Finance has not said.",
     "cue_2": "Without clawbacks, half the cut went to buybacks. Has the sponsor read that?",
     "cue_3": "A small-firm cut costs a fifth as much. Why cut for the giants?",
     "cue_4": "I asked my district's care homes how long their waiting lists are. Two years.",
@@ -118879,7 +118879,7 @@
       "ST328"
     ],
     "cue_1": "The sea ice off Abashiri has shrunk by a third in twenty years. What would the member tell the scallop fishers?",
-    "cue_2": "I asked the Ministry of the Environment how much the Muroran steelworks emits. More than every household in Hokkaidō. Has the member asked?",
+    "cue_2": "The Muroran steelworks emits more than every household in Hokkaidō. Who should pay for that?",
     "cue_3": "If section five returns two thirds to households, what exactly is the member afraid of? I'd honestly like to know.",
     "cue_4": "The member speaks of winter. Has the member stood on the shore at Abashiri and looked for the ice?",
     "cue_5": "Section seven refunds small boats' fuel. Can the member name a safeguard it's missing?",
@@ -119280,7 +119280,7 @@
     ],
     "cue_1": "I hear the sponsors say the dividend covers the cold towns, but it's quarterly and the bill is weekly, isn't it?",
     "cue_2": "Climate is a fine word. What does a family in Rikubetsu pay in year ten?",
-    "cue_3": "In committee I asked for a heating exemption. I'm still asking.",
+    "cue_3": "A heating exemption is all the cold towns ask. Why does the bill refuse it?",
     "cue_4": "Three letters to the Ministry of Finance asking what Rikubetsu gets back. Three silences.",
     "cue_5": "At every reading I'll ask again what a cold-town family pays.",
     "bill_ids": [
@@ -119438,7 +119438,7 @@
     "stage_ids": [
       "ST328"
     ],
-    "cue_1": "I asked the Ministry of Finance what a Rikubetsu family gets back. They said they'd consult.",
+    "cue_1": "What does a Rikubetsu family get back? The Ministry of Finance has promised an answer later.",
     "cue_2": "Countries without cold-region exemptions saw fuel poverty rise. Has the sponsor read that?",
     "cue_3": "A levy on industry alone captures most emissions. Why tax the kerosene?",
     "cue_4": "I asked the cold towns in my district what they spend on kerosene. A tenth of their income.",
@@ -120000,7 +120000,7 @@
     ],
     "cue_1": "I hear the sponsors say the cap protects small boats, but a tenth of every species adds up, doesn't it?",
     "cue_2": "Recovery is a fine word. Who owns the quota in twenty years?",
-    "cue_3": "In committee I asked for quotas tied to the boat. I'm still asking.",
+    "cue_3": "Quotas tied to the boat are what fishers ask for. Why does the bill ignore them?",
     "cue_4": "Three letters to the fisheries agency asking who'd hold quotas in ten years. Three silences.",
     "cue_5": "At every reading I'll ask again who can buy a quota.",
     "bill_ids": [
@@ -120319,7 +120319,7 @@
       "ST330"
     ],
     "cue_1": "I stood in the Hakodate yard the day half its welders went home. What would the member tell them?",
-    "cue_2": "I asked the Ministry of War how long a foreign yard takes to replace a cutter. Four years. Has the member asked?",
+    "cue_2": "A foreign yard takes four years to replace a cutter. How long can we wait?",
     "cue_3": "Every contract goes online under section six. What's left to hide?",
     "cue_4": "The member speaks of waste. Has the member counted the apprentices in Muroran?",
     "cue_5": "Section seven makes the yards pay overruns above fifteen percent. Can the member name a safeguard it's missing?",
@@ -120878,7 +120878,7 @@
     "stage_ids": [
       "ST330"
     ],
-    "cue_1": "I asked the Ministry of War what happens when a contract runs over. They said they'd consult.",
+    "cue_1": "What happens when a contract runs over? The Ministry of War has no answer yet.",
     "cue_2": "Guaranteed orders without bidding raised costs by a third. Has the sponsor read that?",
     "cue_3": "Apprenticeships alone kept the skills. Why guarantee the orders?",
     "cue_4": "I asked the auditors how many real bids the frigate had. One.",
@@ -121440,7 +121440,7 @@
     ],
     "cue_1": "I hear the sponsors say the commission can't draft, but it can write \"options,\" can't it?",
     "cue_2": "Calm study is a fine phrase. Why must it be permanent?",
-    "cue_3": "In committee I asked for a temporary commission. I'm still asking.",
+    "cue_3": "A temporary commission is the cautious way to begin. Why will the sponsors not offer one?",
     "cue_4": "Three letters to the legal office asking for the topic list. Three silences.",
     "cue_5": "At every reading I'll ask again who sits on the commission.",
     "bill_ids": [
@@ -123038,7 +123038,7 @@
     "stage_ids": [
       "ST333"
     ],
-    "cue_1": "I asked the Ministry of Finance where the tailings go. They said they'd consult.",
+    "cue_1": "Where do the tailings go? The Ministry of Finance says it will consult.",
     "cue_2": "Mines without inland storage damaged fisheries elsewhere. Has the sponsor read that?",
     "cue_3": "A fishing venture creates half the jobs. Why mine at all?",
     "cue_4": "I asked the Ainu council how many chashi are unsurveyed. Most of them.",
@@ -123199,7 +123199,7 @@
       "ST334"
     ],
     "cue_1": "A scallop grower in my district lost a season's catch waiting nine weeks for a license. What would the member tell that grower?",
-    "cue_2": "I asked the Ministry of Foreign Affairs how many firms gave up on the Chinese market. Over four hundred. Has the member asked?",
+    "cue_2": "Over four hundred firms gave up on the Chinese market. What does the member offer them instead?",
     "cue_3": "Thirty days to restore any tariff. What more protection does the member want?",
     "cue_4": "The member speaks of dependence. Has the member stood in the Saroma packing shed while a catch spoiled?",
     "cue_5": "Section four keeps the vegetable tariff for ten years. Can the member name a safeguard it's missing?",
@@ -123758,7 +123758,7 @@
     "stage_ids": [
       "ST334"
     ],
-    "cue_1": "I asked the Ministry of Foreign Affairs what happens to Muroran. They said they'd consult.",
+    "cue_1": "What happens to Muroran? The Ministry of Foreign Affairs has not said.",
     "cue_2": "All-at-once cuts halved steel industries elsewhere. Has the sponsor read that?",
     "cue_3": "Phased cuts capture most of the gains. Why cut steel?",
     "cue_4": "I asked the Kitami onion growers how many farms would close. Most of them.",
@@ -123919,7 +123919,7 @@
       "ST335"
     ],
     "cue_1": "A dairy farmer in my district sold the family herd to pay the inheritance bill. What would the member tell that farmer?",
-    "cue_2": "I asked the Ministry of Agriculture how many farms closed last year for want of an heir. Nine hundred. Has the member asked?",
+    "cue_2": "Nine hundred farms closed last year for want of an heir. Who inherits the next one?",
     "cue_3": "If section five claws back the grant from anyone who quits, what exactly is the member afraid of? I'd honestly like to know.",
     "cue_4": "The member speaks of waste. Has the member sat with a farmer selling the herd?",
     "cue_5": "Section six bars non-farm use of grant land for twenty years. Can the member name a safeguard it's missing?",
@@ -125040,7 +125040,7 @@
     ],
     "cue_1": "I hear the sponsors say the annual audit protects us, but it only reports waste after the fact, doesn't it?",
     "cue_2": "Brain drain is a vivid phrase. Who audits the boards?",
-    "cue_3": "In committee I asked for a public member on each board. I'm still asking.",
+    "cue_3": "A public member on each board is a modest request. Why does the bill refuse it?",
     "cue_4": "Three letters to the Education Bureau asking how grants would follow results. Three silences.",
     "cue_5": "At every reading I'll ask again about the overruns.",
     "bill_ids": [
@@ -125359,7 +125359,7 @@
       "ST337"
     ],
     "cue_1": "A constituent with a cane was refused at three interviews for a standing job that wasn't. What would the member say to that worker?",
-    "cue_2": "I asked the Ministry of Government Administration how many complaints it could act on last year. None of three thousand. Has the member asked?",
+    "cue_2": "Of three thousand complaints last year, the ministry could act on none. What is the member's answer?",
     "cue_3": "If section five sends every complaint to mediation first, what is the member actually afraid of? I'd like to know.",
     "cue_4": "The member speaks of red tape. Has the member sat with a worker refused for a cane?",
     "cue_5": "Section six gives small firms a guidance year. What safeguard does the member think is missing?",
@@ -125760,7 +125760,7 @@
     ],
     "cue_1": "I hear the sponsors say mediation protects us, but three cases in ten don't settle, do they?",
     "cue_2": "Fairness is a fine word. What does a complaint cost a bakery?",
-    "cue_3": "In committee I asked for a guidance year for all firms. I'm still asking.",
+    "cue_3": "A guidance year for all firms would ease the change. Why does the bill skip it?",
     "cue_4": "Three letters to the Ministry of Government Administration asking how many cases mediation settles. Three silences.",
     "cue_5": "At every reading I'll raise the twenty-staff cutoff again.",
     "bill_ids": [
@@ -125918,7 +125918,7 @@
     "stage_ids": [
       "ST337"
     ],
-    "cue_1": "I asked the Ministry of Government Administration how many cases mediation settles here. They promised to consult.",
+    "cue_1": "How many cases does mediation settle here? The Ministry of Government Administration has promised an answer later.",
     "cue_2": "Three cases in ten don't settle in mediation. What happens then?",
     "cue_3": "Guidance alone narrowed gaps almost as much. Why the fines?",
     "cue_4": "A third of employers here have fewer than five staff. Has the sponsor read that?",
@@ -126079,7 +126079,7 @@
       "ST338"
     ],
     "cue_1": "A nurse in my district resigned for want of a nursery place. What would the member say to that nurse?",
-    "cue_2": "I asked the Ministry of Government Administration how many children wait for a place. Six thousand. Has the member asked?",
+    "cue_2": "Six thousand children wait for a place. Which of them does the member ask to wait longer?",
     "cue_3": "If section four has the state pay the wages, what is the member afraid of? I'd honestly like to know.",
     "cue_4": "The member speaks of burdens. Has the member sat with a parent forced to resign?",
     "cue_5": "Section six funds a temporary replacement. What safeguard does the member think is missing?",
@@ -126638,7 +126638,7 @@
     "stage_ids": [
       "ST338"
     ],
-    "cue_1": "I asked the Ministry of Government Administration how many teachers this needs. They promised to consult.",
+    "cue_1": "How many teachers does this need? The Ministry of Government Administration has no answer yet.",
     "cue_2": "A tenth of nursery posts are already empty. What happens with more nurseries?",
     "cue_3": "Paid leave alone kept parents in work almost as well. Why rush the nurseries?",
     "cue_4": "Phasing in childcare cost a quarter less. Has the sponsor read that?",
@@ -127200,7 +127200,7 @@
     ],
     "cue_1": "I hear the sponsors say officer confirmation protects us, but officers usually trust the machine, don't they?",
     "cue_2": "Safer stations is a fine phrase. Who watches the watchers?",
-    "cue_3": "In committee I asked for a warrant requirement. I'm still asking.",
+    "cue_3": "A warrant requirement is the minimum safeguard. Why does the bill leave it out?",
     "cue_4": "Three letters to the police agency asking for the Otaru false-match rate. Three silences.",
     "cue_5": "At every reading I'll raise the warrant again.",
     "bill_ids": [
@@ -127920,7 +127920,7 @@
     ],
     "cue_1": "I hear the sponsors say branch offices protect us, but half closed last time, didn't they?",
     "cue_2": "Efficiency is a fine word. Who speaks for the village?",
-    "cue_3": "In committee I asked for a local referendum. I'm still asking.",
+    "cue_3": "A local referendum would let the people decide. Why does the bill refuse it?",
     "cue_4": "Three letters to the ministry asking how many branch offices survived last time. Three silences.",
     "cue_5": "Each reading, I'll ask once more why the villages can't vote.",
     "bill_ids": [
@@ -152233,7 +152233,7 @@
     "cue_1": "Seniors who get lost twice are told to wait for a third time. I find that hard to defend.",
     "cue_2": "A dog trained for vision loss is a lifeline, not a pet. The license should say as much.",
     "cue_3": "Widen the list in phases, and let the bureau prove each step. That is a sensible way to begin.",
-    "cue_4": "Every family I met on this wanted the same plain thing: a license that fits the need.",
+    "cue_4": "A license that fits the need is the plain thing families asked for.",
     "cue_5": "The regulation asks little of a shop and gives a great deal to a household. I will take that trade.",
     "bill_ids": [
       "BI60"
