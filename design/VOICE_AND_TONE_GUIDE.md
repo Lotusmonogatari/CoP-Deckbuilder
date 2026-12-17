@@ -112,6 +112,49 @@ The shares are a guide for a batch, not a per-line test. A bill whose lines all 
 - Party names rule still applies: never name FP, KJT or CI.
 - Whips stay calm and procedural (see above).
 
+# 2B. Non-combat text: events, visitors, accusers and the press (v1.2 draft, Cameron, 2026-12-17)
+
+Covers event titles, flavor, choices and results (Events, Event Choices, Decision Scenes), visitor questions and replies (Visitor Questions), accusers, claims, outlets and the Office ticker. Sections 1 to 6 are about combat lines and do not apply here, except the universal rules in section 2 that are about words (spelling, no game words, canon names). The information standards still bind: stakes before a choice, results after, and text about an unnamed person is genderless.
+
+## Events and Decision! scenes
+
+| **Part** | **Rule** |
+|---|---|
+| Voice | Warmer and more human than the earlier dry, wry narrator. Second person. The people in the scene want something and feel something; small details are welcome but the narrator does not wink at the reader. |
+| One conversation | The flavor (the opening cue), the choice and the result read as one exchange. The result answers what the flavor set up and what the choice did, in the same cast of people and the same place. |
+| Choice Text | The plain action and its cost, in the same wording style every time ("Give the paper the story"). No flavor and no moral before the choice. Stakes (what happens if the player declines or ignores it) are said plainly here. |
+| Result Text | What other people do in response: a reply, a look, an action, a consequence. Not the player's feelings, and not a lesson. One to three sentences. |
+| Genderless | Unnamed people get no he, she, mother, grandmother and the like. |
+
+Draft examples (existing text, with a proposed reading; for Cameron to rewrite):
+
+| **Where** | **Now** | **Proposed** |
+|---|---|---|
+| EV121 C result | The person nods and keeps carrying. The van pulls away an hour later. | Keep. It is a concrete beat and people reacting. |
+| EV75 A result | The story runs with your photograph. Some readers ask why their own forms are still waiting. | Keep. Other people respond, and the cost is felt. |
+| EV151 D result | You say you need a moment. The statement is read without you. | Keep. Short, consequence follows the choice. |
+
+## Visitors (Office Hours dilemmas)
+
+- **Talk in their own trade and worry, by role.** Ordinary residents talk plainly about one concrete problem (a greenhouse, rent, a road) and then ask the question. Lobbyists, officials and people who speak for groups are more formal. (Cameron, 2026-12-17: both of these, "can vary by their description but the sentences should be human".)
+- **The reply must respond to the choice, not repeat it.** A visitor never restates the player's words as a short label ("Cash. That's useful."). The reply either answers what the choice means or weaves it into a larger sentence that says why it matters, good or bad.
+- **Show the reason.** The reply gives the visitor's reason in their own terms, such as the reason cash is useful: "At least cash doesn't have technical issues or lose power."
+- **Reactions** (the short beat, "Nods.", "Frowns.") show mood and may stay short. They are not the place for the reasoning.
+
+Draft examples (existing, with a proposed reply; for Cameron to rewrite):
+
+| **Where** | **Choice** | **Now** | **Proposed** |
+|---|---|---|---|
+| VQ1330 A | Yes. Capital grows food, and idle land does not. | Good. Capital will remember who said so. | A grower with no land to pledge can still use capital. If the banks hear you say so, some of them may listen. |
+| VQ107 A | Everyone pays the levy; fairness matters. | Everyone pays, including growers who cannot move. | Fair, yes. But a grower cannot move a greenhouse, so the levy lands harder on us than on anyone with a choice. |
+| VQ511 A | Ask the city to publish an official route map. | An official map would give guides cover. | A map from the city means a guide can point to it when a guest asks to go somewhere closed. Right now we guess. |
+
+## Accusers, claims, outlets and the ticker
+
+- **By outlet.** Each outlet and each accuser writes in its own manner; the Accusers tab's Manner column already holds the manner for accusers ("Dry and quick; asks the question twice"). A national paper is dry and factual, a local station is chattier. Write each claim, headline or ticker line in the voice of the outlet or accuser who says it.
+- **Specific and checkable.** A claim names the document, the signature, the date or the place ("has the road closure order with the player's signature"). No name-calling.
+- **Open (needs Cameron):** outlets have no manner column yet. Either add a Manner column to the Outlets tab (a schema change, so it needs approval) or record each outlet's manner in this guide. Until then, outlet lines follow the note in the Outlets tab.
+
 # 3. Suits
 
 The suit decides the tactic. Flavor-cue register and floor tactic are the same voice at two lengths.
@@ -264,3 +307,4 @@ Status: paused at Cameron’s direction. Full spec in generic-floor-debate-spec.
 | 2026-12-08 | This guide 1.1  | Cameron’s clarifications: gendered words only for specific characters; points and room by context; anyone allowed; card titles exempt. Added canon government names and the Transition Dialogue speaker table. |
 | 2026-12-14 | BI53 to BI56 assessment | Government names now cite `CANON_RULINGS.md` section 6 (the old `government-structure.md` does not exist). Check canon bodies and American spelling before delivery. Whips speak transitions only. |
 | 2026-12-17 | Cameron's eight sample lines | Draft 1.2: new section 2A (how Cameron writes, what to avoid), Appeal and Data Driven resolved, question share about half, uneven line length, staff and transition tone. The audit tools still check the 1.1 rules. |
+| 2026-12-17 | Non-combat answers | Draft 1.2: new section 2B. Events warmer and more human, flavor, choice and result as one conversation, visitor replies respond rather than restate and give a reason, accusers and outlets by manner. |
