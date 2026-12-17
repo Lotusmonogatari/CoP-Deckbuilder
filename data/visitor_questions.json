@@ -107455,10 +107455,6 @@
       {
         "target": "BO07",
         "delta": 1
-      },
-      {
-        "target": "BO23",
-        "delta": 1
       }
     ],
     "effects_d": [
@@ -107526,10 +107522,6 @@
     "effects_c": [
       {
         "target": "BO23",
-        "delta": 1
-      },
-      {
-        "target": "BO18",
         "delta": 1
       }
     ],
@@ -107686,10 +107678,6 @@
       {
         "target": "BO04",
         "delta": 1
-      },
-      {
-        "target": "BO07",
-        "delta": 1
       }
     ],
     "effects_d": [
@@ -107755,10 +107743,6 @@
     "effects_b": [
       {
         "target": "BO04",
-        "delta": 1
-      },
-      {
-        "target": "BO07",
         "delta": 1
       }
     ],
@@ -107849,10 +107833,6 @@
       {
         "target": "BO07",
         "delta": 1
-      },
-      {
-        "target": "BO05",
-        "delta": 1
       }
     ],
     "effects_d": [
@@ -107924,10 +107904,6 @@
     "effects_c": [
       {
         "target": "BO07",
-        "delta": 1
-      },
-      {
-        "target": "BO25",
         "delta": 1
       }
     ],
@@ -108001,10 +107977,6 @@
       {
         "target": "BO07",
         "delta": 1
-      },
-      {
-        "target": "BO05",
-        "delta": 1
       }
     ],
     "effects_d": [
@@ -108076,10 +108048,6 @@
     "effects_c": [
       {
         "target": "BO18",
-        "delta": 1
-      },
-      {
-        "target": "BO23",
         "delta": 1
       }
     ],
@@ -108153,10 +108121,6 @@
       {
         "target": "BO04",
         "delta": 1
-      },
-      {
-        "target": "BO23",
-        "delta": 1
       }
     ],
     "effects_d": [
@@ -108228,10 +108192,6 @@
     "effects_c": [
       {
         "target": "BO07",
-        "delta": 1
-      },
-      {
-        "target": "BO05",
         "delta": 1
       }
     ],
@@ -108305,10 +108265,6 @@
       {
         "target": "BO07",
         "delta": 1
-      },
-      {
-        "target": "BO16",
-        "delta": 1
       }
     ],
     "effects_d": [
@@ -108381,10 +108337,6 @@
       {
         "target": "BO25",
         "delta": 1
-      },
-      {
-        "target": "BO07",
-        "delta": 1
       }
     ],
     "effects_d": [
@@ -108456,10 +108408,6 @@
     "effects_c": [
       {
         "target": "BO07",
-        "delta": 1
-      },
-      {
-        "target": "BO10",
         "delta": 1
       }
     ],

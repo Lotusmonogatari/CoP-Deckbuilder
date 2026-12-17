@@ -3809,3 +3809,16 @@ Checks: quick tier. Export "No errors"; `tools/content_tests.sh`; GUT `test_even
 ## EV141 names its lead organization (2026-12-17, Cameron)
 
 EV141's flavor text now names the Care and Welfare Council, its lead (Cameron chose option A). A draft sentence for Cameron to rewrite. Fixes the `test_event_leads` failure. Quick tier: export "No errors", `test_event_leads` 4/4.
+
+## Full-gate failures fixed (2026-12-17, Cameron)
+
+The full gate ran 3,297 unit tests with 4 failing; click tests and text sweeps passed. Fixes (Cameron: "apply fixes"):
+
+| Failure | Fix |
+|---|---|
+| XP bonus on LV133 to LV140 (67) and LV141 (41) off the 10% / 25% rule | Set to the rule: 56 for LV133 to LV140, 22 for LV141 |
+| Visitor questions VQ1339 to VQ1352: a choice gained with no cost | The second small gain was dropped from those 13 choices so each nets +1 (draft for Cameron to rewrite) |
+| "27 events ask for place types" | The test no longer types a count (the real count is 29) |
+| M47 did not cover the new Town Hall ST438 | ST438 added to M47's rooms |
+
+Also regenerated `design/economy/` (the gate's freshness check). Checks: quick tier for the fixes (six related GUT files, `content_tests.sh` 1,165 passing); the full gate is not rerun after the fixes.

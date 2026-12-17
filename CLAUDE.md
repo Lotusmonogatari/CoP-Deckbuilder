@@ -203,3 +203,4 @@ How the code is organised (autoloads, the rules-versus-screens split, the battle
 - BI69 package assessed: clashing IDs, colleague rooms as Visit pairs, floor-debate gaps, VI195 test fix (2026-12-17, Cameron; branch `claude/clever-goodall-aagrc8`)
 - BI69 and the Aomori Coastal Town Coalition chain imported: LV141, DS31 to DS33, EV149 to EV151 (2026-12-17, Cameron; branch `claude/clever-goodall-aagrc8`)
 - BI69 package finished: scene dates 19.02.01 to 19.03.30, transitions, voice fixes, neutral lines, EV150 C hits the staff member picked (2026-12-17, Cameron; branch `claude/clever-goodall-aagrc8`)
+- Full-gate failures fixed: XP bonuses, 13 visitor-question choices, a pinned count test, M47 covers ST438 (2026-12-17, Cameron; branch `claude/clever-goodall-aagrc8`)

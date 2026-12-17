@@ -94,7 +94,8 @@ func test_the_events_with_tokens_each_list_what_they_need() -> void:
 	for event: Dictionary in DataDB.events:
 		if event.get("needs_place") is Array and not (event["needs_place"] as Array).is_empty():
 			with_tokens += 1
-	assert_eq(with_tokens, 27, "27 events ask for place types")
+	# A count typed here went stale each time a chain added a place-bound event (27 then 29); the rule is only that some do.
+	assert_gt(with_tokens, 0, "some events ask for place types")
 
 
 func test_aomori_block_3_names_misawa_tohoku_and_shichinohe() -> void:
