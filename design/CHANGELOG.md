@@ -3834,3 +3834,7 @@ Cameron's answers: about half of the lines use his patterns (30% provision-first
 ## Voice guide 1.2: section 2B for non-combat text (2026-12-17, Cameron)
 
 New section 2B in `design/VOICE_AND_TONE_GUIDE.md` covers events and Decision! scenes (warmer and more human; flavor, choice and result read as one conversation; choice is the plain action and cost; result is what others do), visitors (own trade and worry, formal for lobbyists and officials; a reply must respond to the choice, not restate it, and give the visitor's reason) and accusers, claims, outlets and the ticker (by outlet or accuser manner; specific and checkable). Draft before and after examples are in the guide. Open: outlets have no Manner column (a schema change, so it needs Cameron's approval). Docs only; no content rewritten.
+
+## Outlets get a Manner column (2026-12-17, Cameron)
+
+Cameron approved a Manner column on the Outlets tab (column F, exported as `manner` in `outlets.json`; optional, nothing in the game reads it yet) and approved the visitor-reply and event-result examples in guide section 2B as models. The seven outlet manners are Claude's draft for Cameron to correct. Export "No errors".

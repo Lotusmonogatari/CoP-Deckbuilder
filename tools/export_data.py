@@ -1508,13 +1508,14 @@ SHEETS = {
         "key": "outlet_id",
         "id_pattern": r"^PR\d+$",
         "optional_sheet": True,
-        "optional": ["Reach", "Lodges", "Note"],
+        "optional": ["Reach", "Lodges", "Note", "Manner"],
         "columns": [
             ("ID", "outlet_id", "id"),
             ("Outlet (EN)", "outlet", "str"),
             ("Reach", "reach", "str"),
             ("Lodges", "lodges", "str"),
             ("Note", "note", "str"),
+            ("Manner", "manner", "str"),
         ],
     },
     "Segment Map": {

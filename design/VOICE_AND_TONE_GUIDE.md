@@ -153,7 +153,7 @@ Draft examples (existing, with a proposed reply; for Cameron to rewrite):
 
 - **By outlet.** Each outlet and each accuser writes in its own manner; the Accusers tab's Manner column already holds the manner for accusers ("Dry and quick; asks the question twice"). A national paper is dry and factual, a local station is chattier. Write each claim, headline or ticker line in the voice of the outlet or accuser who says it.
 - **Specific and checkable.** A claim names the document, the signature, the date or the place ("has the road closure order with the player's signature"). No name-calling.
-- **Open (needs Cameron):** outlets have no manner column yet. Either add a Manner column to the Outlets tab (a schema change, so it needs approval) or record each outlet's manner in this guide. Until then, outlet lines follow the note in the Outlets tab.
+- **Outlet manners (resolved 2026-12-17, Cameron):** the Outlets tab has a Manner column (column F), like Accusers. The seven drafts are Claude's, for Cameron to correct: PR01 dry and well-sourced; PR02 plain broadcast; PR03 cautious and official; PR04 fast and online; PR05 chatty and warm; PR06 plain local daily; PR07 upbeat radio with a good-humored edge. Cameron approved the visitor-reply and event-result examples in this section as models.
 
 # 3. Suits
 
