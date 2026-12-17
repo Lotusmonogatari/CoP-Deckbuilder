@@ -9695,5 +9695,33 @@
       }
     ],
     "location": "Capitol"
+  },
+  {
+    "visitor_id": "VI195",
+    "name_en": "Umi Sorazami",
+    "name_jp": "空座見海",
+    "romaji": "Sorazami Umi",
+    "title": "Lobbyist, Aomori Coastal Town Coalition",
+    "stages": null,
+    "reward": [
+      {
+        "target": "BO07",
+        "delta": {
+          "min": 1,
+          "max": 2
+        }
+      },
+      {
+        "target": "BO18",
+        "delta": 1
+      }
+    ],
+    "penalty": [
+      {
+        "target": "BO07",
+        "delta": -2
+      }
+    ],
+    "location": "Either"
   }
 ]

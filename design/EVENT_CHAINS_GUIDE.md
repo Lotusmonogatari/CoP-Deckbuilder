@@ -135,19 +135,19 @@ Out of scope until Cameron decides: levels started or unlocked by a chain (the l
 
 ## 7. Worked example (a proposal for Cameron): the Aomori Coastal Town Coalition
 
-*Asked 2026-12-17. Nothing here is built; the chain needs the decisions in the last table.*
+*Asked 2026-12-17. The code is built; the chain's rows wait for the BI69 package (see the decisions below).*
 
 | Step | What the player sees | How it is built | Status |
 |---|---|---|---|
 | 1. Meeting request | The Coalition (several Aomori coastal towns) asks for a meeting about coastal nourishment and living shorelines | A Random event (District, Aomori, seasonal if wanted) with choices: meet, send staff (a deputy), decline | Buildable now |
-| 2. The debate | A short one-stage debate against the Coalition's representative | **Starts Level** on choice A: a new **Event Only** level of one stage (a Press Conference or Town Hall type) with a new opponent drawn as "Representative A" until named | Buildable now (new level, stage, opponent, cues) |
+| 2. The debate | A short one-stage debate against the Coalition's representative | **Starts Level** on choice A: a new **Event Only** level of one stage (a Press Conference or Town Hall type) with a new opponent (in the Coalition worked example, Umi Sorazami; other unnamed people stay "Representative A" until named) | Buildable now (new level, stage, opponent, cues) |
 | 3. Sponsor or pass | After the debate: "Sponsor the bill" or "Pass" | A Decision! scene (Optional) that **Follows** the meeting scene, or a Followup event; choices A (sponsor) and B (pass) | Buildable now, **but a scene follows only scenes**, so step 1 must be a Decision! scene too |
 | 4a. Pass | The Coalition grows angry and lodges a Rumor! | Choice B and the decline carry the **Accusation** column `H09`; claim H09 (Rumor!, a draft) names accuser AC65 | Built; the accuser is a draft |
 | 4b. Sponsor | A new level opens, and the bill must move within three months | Choice A has `unlock:LV141`; the level is a bill level | Needs the bill package and a level |
 | 4c. Sponsor, staff on their own time | A third way to sponsor: the staff draft it on their own time | Choice C: no hours, **Staff Loyalty -4**, Needs `office_staff_hired`; the "extra work" is flavor text | Built (2026-12-17) |
 | 5. The deadline | The level's row shows "Move this bill by {date}"; if it is not played in three months, a Scandal! (and the staff lose Loyalty, because a Scandal! that stands costs it) | A scene that **Follows** step 3 with Delay 90 and Follow If `A; C; level_not_played`; its event's choice carries the Accusation `H10` | Built (code, 2026-12-17) |
 
-**Decisions needed before building** (asked as a popup): the bill (a full new package BI69, a lighter level without a Floor Vote, or an existing bill), the Coalition's tracked organization for the accuser (Fisheries Cooperative is the nearest existing one, but a Coalition is not a Boosters row), (the level-played condition is built).
+**Decisions (Cameron, 2026-12-17):** a full new bill, BI69, written by his content team; the accuser tracks the Fisheries Cooperative (BO07), because a Coalition is not a Boosters row; the chain is for every protagonist; declining the sponsor decision counts as passing; the representative is Umi Sorazami (空座見海), Lobbyist, Aomori Coastal Town Coalition, who is also visitor VI195. **Still open:** the scene dates, the Coalition's Japanese name and the towns it speaks for.
 
 ## 8. Process
 

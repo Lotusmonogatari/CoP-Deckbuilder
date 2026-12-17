@@ -198,3 +198,4 @@ How the code is organised (autoloads, the rules-versus-screens split, the battle
 - Event choices can lodge a claim, move the staff's Loyalty and hold wages (2026-12-17, Cameron; branch `claude/clever-goodall-aagrc8`)
 - Staff Loyalty tied to events, laws and accusations; the deadline on the level; wage hold removed (2026-12-17, Cameron; branch `claude/clever-goodall-aagrc8`)
 - Staff Loyalty for one named person, a role or the person sent (2026-12-17, Cameron; branch `claude/clever-goodall-aagrc8`)
+- Coalition decisions (every protagonist, decline counts as passing, content team writes BI69) and visitor VI195 Umi Sorazami (2026-12-17, Cameron; branch `claude/clever-goodall-aagrc8`)

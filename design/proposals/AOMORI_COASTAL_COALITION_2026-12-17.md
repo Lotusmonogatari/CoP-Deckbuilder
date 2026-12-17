@@ -20,14 +20,20 @@ The code the chain needs is built (2026-12-17): Follow If `level_not_played`, th
 | Party positions (6 parties) | Canon; Cameron decides each party's Yes/No/Abstain and disposition |
 | Law Effects (Passed and Failed) | Numbers are Cameron's; BO07 and BO18 are the obvious organizations, others (Environment-minded, Taxpayers' Alliance BO23) are asks |
 | Level LV141 | A bill level (patron visit, hearing, member visit, floor debate, vote). **Gating:** it must start hidden (the scene unlocks it) and obey the gating count rule (`test_gated_levels`) |
-| Debate stage ST434 | One stage against the Coalition representative (OP135, "Representative A" until named); a Town Hall or Press Conference clone with the Coalition as the room's opponent |
-| Opponent OP135 and the accuser AC65 | Placeholders: name, title, Japanese name (Cameron's) |
+| Debate stage ST434 | One stage against the Coalition representative (OP135, **Umi Sorazami 空座見海, Lobbyist, Aomori Coastal Town Coalition**, named by Cameron 2026-12-17; the same person is visitor VI195 and the accuser AC65); a Town Hall or Press Conference clone with the Coalition as the room's opponent |
+| Opponent OP135 and the accuser AC65 | Both are Umi Sorazami (name, 空座見海, title Lobbyist, group Aomori Coastal Town Coalition), the same person as visitor VI195. Opponent needs six expressions of art and a stage seat; the accuser's Manner note is still a draft |
 | Cues | Opponent, player and bill-wide Player Cues (36 rows), transitions, ticker rows, a Library page, venue lines |
 | The chain rows | The draft workbook's Events, Event Choices, Decision Scenes, Claims, Accusers and Text rows |
 
-## Open questions for Cameron
+## Decisions (Cameron, 2026-12-17) and what is still open
 
-1. The scene dates (19.05.06 to 19.05.20 are placeholders) and whether the chain belongs to every protagonist or only the Noheji (Aomori) protagonist.
-2. The Coalition's name in Japanese, the representative's name, and which Aomori towns it speaks for.
-3. Whether declining the sponsor decision should count as passing (the draft says yes, and says so in the choice text).
-4. Who writes the BI69 package: Cameron's content team, or Claude as a draft (the bill-wide cues and room lines are Claude's drafts in every earlier package).
+| Question | Answer |
+|---|---|
+| Who gets the chain | **Every protagonist** (no Noheji-only gate) |
+| The representative | **Umi Sorazami (空座見海), Lobbyist, Aomori Coastal Town Coalition.** Added as visitor **VI195** (Visitors tab, Role "Lobbyist, Aomori Coastal Town Coalition", Location Either, placeholder standing BO07 +1-2 and BO18 +1, penalty BO07 -2: drafts to tune; Assets row, art not drawn). No Stage cell yet, so she is not offered anywhere; her rooms and her six questions arrive with the BI69 package |
+| Declining the sponsor decision | **Counts as passing** (the Rumor! H09) |
+| Who writes BI69 | **Cameron's content team**; Claude imports it when it arrives |
+| Scene dates | **Still open.** 19.05.06 to 19.05.20 are placeholders |
+| The Coalition's own Japanese name, and which Aomori towns it speaks for | **Still open.** The Coalition is not a Boosters row, so the accuser tracks BO07 |
+
+**One person, three tabs.** Umi Sorazami will be the visitor VI195, the debate opponent OP135 and the accuser AC65. The whips (VI175/OP133, VI176/OP134) are the precedent: a name, Japanese name or romaji change has to be made in each tab. **Handover for the content team:** import with `tools/workbook/import_bill_package.py` and the template v1.5; BI69, LV141 (starts hidden, unlocked by DS32), ST434 and OP135 must exist before the draft chain rows can be imported; give VI195 a Stage cell of the BI69 rooms and six questions.

@@ -120,6 +120,7 @@ The code-level ones are in `design/ARCHITECTURE.md` section 8. Workbook and cont
 | 15 | Pinned art | `DISTRICT_LEGISLATURE_1` to `_3` and `DISTRICT_LIBRARY_1` and `_2` are in `assets/backgrounds/` and unused: pinned for future stages and events |
 | 16 | Rooms with no gift or milestone counters | Rhetoric Training, both Departures and the four Campaign Office actions have no milestones because the game does not count their uses; a milestone there needs code first |
 | 17 | Ministers | Five ministers sit in every TV debate; Cameron chose to leave it |
+| 18 | Aomori Coastal Town Coalition chain | Draft rows exist (Events EV149 to EV151, Decision Scenes DS31 to DS33, Claims H09 and H10, Accuser AC65) but are not imported: they need **BI69, LV141, ST434 and OP135**, which **Cameron's content team** writes (brief: `design/proposals/AOMORI_COASTAL_COALITION_2026-12-17.md`). Decided 2026-12-17: every protagonist; declining counts as passing; the representative is **Umi Sorazami 空座見海, Lobbyist, Aomori Coastal Town Coalition**, already in the workbook as visitor **VI195** (no rooms, questions or art yet; the same person is OP135 and AC65, so a name change goes in all three tabs). **Still open:** the scene dates (19.05.06 to 19.05.20 are placeholders), the Coalition's Japanese name, which towns it speaks for, and whether EV150 C's Staff Loyalty should aim at one role |
 
 ## 8. A good first message
 
