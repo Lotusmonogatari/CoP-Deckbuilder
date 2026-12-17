@@ -3822,3 +3822,7 @@ The full gate ran 3,297 unit tests with 4 failing; click tests and text sweeps p
 | M47 did not cover the new Town Hall ST438 | ST438 added to M47's rooms |
 
 Also regenerated `design/economy/` (the gate's freshness check). Checks: quick tier for the fixes (six related GUT files, `content_tests.sh` 1,165 passing); the full gate is not rerun after the fixes.
+
+## Voice and Tone Guide 1.2 draft from Cameron's own sample lines (2026-12-17, Cameron)
+
+Cameron wrote eight sample lines (Earnest, Emotional, two Duplicitous, Data Driven, Divisive, Appeal, whip) and answered questions on voice. New section 2A in `design/VOICE_AND_TONE_GUIDE.md` records how he writes and what to avoid (invented anecdotes, aphorism closers, matched pairs, disconnected second sentences). Appeal ("Friends," on most lines, not all) and Data Driven (how data is presented) are resolved; about half the lines are questions; line length is uneven; staff and whip lines are toned down. Open: whether "!" stays Emotional-only, and the named members' habits. Docs only: `tools/voice_audit.py` and `tools/bill_voice_audit.py` still enforce the 1.1 rules, and no existing line was rewritten.

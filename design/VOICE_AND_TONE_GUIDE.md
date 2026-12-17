@@ -1,9 +1,11 @@
-<!-- Cameron's Master Voice and Tone Guide v1.1, 2026-12-08, converted from the uploaded .docx. It supersedes FLOOR_DEBATE_VOICE.md v1.0 notes. Checked by tools/voice_audit.py. -->
+<!-- Cameron's Master Voice and Tone Guide v1.2 DRAFT (2026-12-17: section 2A added from Cameron's own sample lines; awaiting his review), v1.1 2026-12-08 converted from the uploaded .docx. It supersedes FLOOR_DEBATE_VOICE.md v1.0 notes. Checked by tools/voice_audit.py. -->
 # Coliseum of Parliament: Master Voice and Tone Guide
 
-Version 1.1 · December 8, 2026 · Supersedes floor-debate-voice.md (Batches R, S, T) and consolidates flavor-text.md and generic-floor-debate-spec.md.
+Version 1.2 (draft for Cameron) · December 17, 2026 (1.1: December 8, 2026) · Supersedes floor-debate-voice.md (Batches R, S, T) and consolidates flavor-text.md and generic-floor-debate-spec.md.
 
 # Executive summary
+
+**v1.2 draft (2026-12-17):** section 2A records how Cameron writes, from eight sample lines he wrote himself. Where it conflicts with an older rule below (the 20-word target, Appeal opening every line, Emotional-only exclamation), **2A and the Interim voice decisions win once Cameron confirms**. `tools/voice_audit.py` and `tools/bill_voice_audit.py` still enforce the 1.1 rules and have not been changed.
 
 One voice system covers four kinds of spoken content: card flavor cues, Floor Debate lines, whip transition lines and the generic debate for drafted and patron bills. Every line follows the universal rules in section 2. The suit sets the tactic, the stance sets the argument and the content type sets the length and setting.
 
@@ -24,7 +26,7 @@ This version adds five rules learned while writing the 47 remaining regular bill
 | **Content type**                       | **Where it plays**                    | **Length**                | **Setting rule**                                 |
 |----------------------------------------|---------------------------------------|---------------------------|--------------------------------------------------|
 | Flavor cues (C01–C54)                  | On-screen card cues, any venue        | 9 words max               | Universal: town hall, press conference or debate |
-| Floor Debate opponent and player lines | Floor Debate for one bill             | About 20 words            | Floor of Yaerou Hall                             |
+| Floor Debate opponent and player lines | Floor Debate for one bill             | Uneven, about 4 to 30 words (v1.2) | Floor of Yaerou Hall                             |
 | Party leader lines                     | Floor Debate, positioned parties only | About 20 words            | Floor; party discipline                          |
 | Whip transition lines (OP132–134)      | Transition before a Floor Debate      | About 18 words, no digits | Procedural, off the floor                        |
 | Generic debate (ST291)                 | Drafted and patron bills              | About 20 words            | Floor; no policy area named                      |
@@ -46,6 +48,54 @@ This version adds five rules learned while writing the 47 remaining regular bill
 | Card titles (1.1)          | Card names are not bound by these rules (“Back-Room Bargain” stays).                                                                                                                                                                                                                                                                                                                                                                                          |
 | Government names (1.1)     | Use only canon bodies from `CANON_RULINGS.md` section 6 (`tests/test_canon_names.gd` fails the build on a made-up body): Ministry of Finance, Foreign Affairs (trade), War, Agriculture (Fisheries Agency), the Environment, Government Administration (labor, transport, welfare, police; Department of Health; Education Bureau), Construction and Development, Ethics and Prosecution. Committees are “Committee on …”. Possessive: “Ministry of Foreign Affairs’”. Never an invented ministry (trade, health, labor, justice). |
 
+# 2A. Cameron's voice (v1.2 draft, from his own sample lines)
+
+Cameron wrote one line for each of eight situations on the coastal shoreline bill (BI69). What he did, and what Claude's earlier lines did instead:
+
+| **Cameron's lines do this** | **Claude's lines did this (avoid)** |
+|---|---|
+| Open on the bill's own provision and say how it fails the claim: "The Section Five provisions do not line up with the promise to cap local cost sharing." | Open on a scene or image: "I walked the Aomori coast after the last storm and saw a seawall standing in the surf." |
+| Argue from the bill's text and the opponents' claims. No invented anecdotes, visits, letters or memories. | Invent first-person backstory and witnesses. |
+| One sentence, sometimes a concession and a turn: "I cannot guarantee the beaches we lost will return but, please listen, we can hold the sea back for beaches that remain." | Two short sentences where the second is a slogan bolted on ("The sea does not hear that, and neither do I."). |
+| Formal, professional word choice: provisions, proponents, presumption, endorse, entertain an amendment, ensuring balance and care. | Folksy or poetic words and ornament. |
+| Direct address where it fits: "You put your name to this today", "Surely, you think...". | Narration about the member in the third person. |
+| About half the lines are questions, and they are pointed: "why were the proponents speaking behind closed doors with beachside developers?", "Are you going to flip or remain steady?" | A question on almost every attack, always "Does the member...?" |
+| Plain lists only when the content is a list ("clean water, sewers, and safety"). | Matched halves and triples used as decoration. |
+| Participial openers for reasoning: "Looking closely at the figures opponents raise we see...", "Listening across the aisle we can yet connect...". | The same opener frames repeated across bills. |
+
+## Rules that follow (draft)
+
+- **One bill fact per line.** Name one concrete thing from this bill (a section, a group, a cost, a habitat) and keep the whole line about it.
+- **A second sentence must follow the first.** It answers, presses or turns it. No stand-alone slogans.
+- **Match the room and the speaker.** Town hall: talking to residents. Committee: questioning a witness. Floor: the whole Assembly. A sponsor, critic or undecided member says what that person needs to say.
+- **No invented history or anecdote.** Lines argue from the bill, the opponent's claims and the player's position.
+- **Length is uneven on purpose.** About 4 to 30 words; no fixed target. This replaces "about 20 words" in section 1.
+- **Questions: roughly half of the lines, not a hard rule.**
+- **Names for people on the other side:** the proponents, the opponents, the sponsors, the member.
+
+## Suits in Cameron's examples
+
+| **Suit** | **What his line did** | **Draft rule** |
+|---|---|---|
+| Earnest | Names the section and the gap between it and the promise. | A provision set against what was promised. |
+| Emotional | A plea, with a concession first ("I cannot guarantee... please listen"). No exclamation mark. | Sincere and overwhelmed, never calculating. Amplified drama in what is at stake; **whether "!" is still required is open (below)**. |
+| Duplicitous | False concern and insinuation: closed-door talks with developers; sugary sympathy for fish "who do not pay for groceries". | Polite, warm on the surface, deniable, with a hook. Quiet, not loud. |
+| Data Driven | Challenges how the other side presents its figures: what they ignored and what they presume. | Measurements, metrics, results, and how data is presented: what a figure leaves out, how it was counted, what it assumes. |
+| Divisive | Direct accusation: "You put your name to this", endorsing the harm. | Pins the member to the vote and its cost. |
+| Appeal | "Friends and colleagues," then a concrete offer (an amendment on costs); the next line has no opener and reasons across the aisle. | Opens "Friends," or "Friends and colleagues," on most lines, not all. Ends on an offer or a bridge. |
+| Whip | Short statement of leadership's wish, then a forced-choice question. | See the staff and transition tone below. |
+
+## Staff and transition lines
+
+- They set up the next room and are **toned down** compared with combat lines.
+- **Staff** (SF01, SF08): reassuring and helpful. They tell the player what to expect and what to say, never press or taunt.
+- **Whips** (OP132 to OP134): procedural pressure only, calm and short, ending in a clear question. "The party does not want a surprise today. Are you going to flip or remain steady?" is the model.
+- "Today" is allowed in whip lines (Cameron used it); the time-word rule in section 2 still bans tomorrow, tonight and this morning.
+
+## Named members
+
+Leaders and whips get their own verbal habits. The habits are recorded here once Cameron describes them; until then only the suit rules apply. (Open: see the questions at the end of section 3.)
+
 # 3. Suits
 
 The suit decides the tactic. Flavor-cue register and floor tactic are the same voice at two lengths.
@@ -63,8 +113,10 @@ The suit decides the tactic. Flavor-cue register and floor tactic are the same v
 
 | **Question**      | **Working answer**                                                                    | **Confidence**           |
 |-------------------|---------------------------------------------------------------------------------------|--------------------------|
-| Appeal voice      | Option A: warm, opens “Friends,”, ends on a question or an offer                      | Medium; awaiting Cameron |
-| Data Driven voice | Options A and C: blunt figures, plus pointing out what the opponent’s source left out | Medium; awaiting Cameron |
+| Appeal voice      | **Resolved 2026-12-17 (Cameron):** keep “Friends,” (or “Friends and colleagues,”) as the opener, but not on every line; ends on an offer or a bridge | High |
+| Data Driven voice | **Resolved 2026-12-17 (Cameron):** the discussion of stats, metrics, result measurement and how data is being presented | High |
+| Question share    | Roughly half of the lines are questions; not a hard rule (Cameron, 2026-12-17) | High |
+| Exclamation marks | Cameron's Emotional sample used none. Open: keep “!” only in Emotional, or drop it | Open |
 
 # 4. Stances and speakers
 
@@ -163,7 +215,7 @@ Status: paused at Cameron’s direction. Full spec in generic-floor-debate-spec.
 |-------------------|--------------------------------------------------|
 | Banned words      | Build reports zero warnings                      |
 | Exclamation marks | Only in Emotional rows                           |
-| Appeal openings   | Every Appeal line begins “Friends,”              |
+| Appeal openings   | Most Appeal lines begin “Friends,” or “Friends and colleagues,”; not all (v1.2) |
 | Ellipses          | None mid-line                                    |
 | Near-duplicates   | None at 85% or above, cross-bill pass included   |
 | Exact duplicates  | None                                             |
@@ -195,3 +247,4 @@ Status: paused at Cameron’s direction. Full spec in generic-floor-debate-spec.
 | 2026-12-08 | This guide      | Ellipsis ban, 85% cross-bill limit, fresh skeletons, expanded banned list, interim Appeal and Data decisions, flavor-cue conflict list                                                                         |
 | 2026-12-08 | This guide 1.1  | Cameron’s clarifications: gendered words only for specific characters; points and room by context; anyone allowed; card titles exempt. Added canon government names and the Transition Dialogue speaker table. |
 | 2026-12-14 | BI53 to BI56 assessment | Government names now cite `CANON_RULINGS.md` section 6 (the old `government-structure.md` does not exist). Check canon bodies and American spelling before delivery. Whips speak transitions only. |
+| 2026-12-17 | Cameron's eight sample lines | Draft 1.2: new section 2A (how Cameron writes, what to avoid), Appeal and Data Driven resolved, question share about half, uneven line length, staff and transition tone. The audit tools still check the 1.1 rules. |
