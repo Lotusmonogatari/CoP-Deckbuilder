@@ -3838,3 +3838,7 @@ New section 2B in `design/VOICE_AND_TONE_GUIDE.md` covers events and Decision! s
 ## Outlets get a Manner column (2026-12-17, Cameron)
 
 Cameron approved a Manner column on the Outlets tab (column F, exported as `manner` in `outlets.json`; optional, nothing in the game reads it yet) and approved the visitor-reply and event-result examples in guide section 2B as models. The seven outlet manners are Claude's draft for Cameron to correct. Export "No errors".
+
+## Tone review, first tranche: 144 visitor replies (2026-12-17, Cameron)
+
+Cameron asked for a full content review and rewrite of text that is clearly out of voice. New read-only tool `tools/tone_triage.py` counts the markers the guide names. First tranche: 144 visitor replies in 140 questions (Visitor Questions, Response A to D) that only repeated the player's choice with a filler word ("Top three. Fine.", "Labels. Trust.") now answer it and give the visitor's reason, per guide section 2B. Reactions, effects and choices are unchanged. Also fixed a doubled "and and" in EV151's flavor. Events were sampled (22 flavors, 483 results) and are not clearly out of voice, so none were rewritten. Not yet done: 607 combat lines with an invented first-person anecdote ("I asked the Ministry ... and got silence", "I sat with ...", "Every family I met ..."), which the guide now bans; 66 begin "I asked the Ministry". Checks: export "No errors", `content_tests.sh` 1,165 passing, `test_office_hours_engine`, `test_events_genderless`, `test_spoken_no_game_terms`.
