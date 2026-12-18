@@ -863,5 +863,77 @@
     "source": "Hand-made",
     "note": "Claude's draft 2026-12-17; fired by DS33 (accusation:H10)",
     "accuser": "AC65"
+  },
+  {
+    "claim_id": "R31",
+    "kind": "Rumor!",
+    "claim_en": "{accuser_full} says growers in the districts are repeating that {player}'s office returns the city's calls before it returns theirs.",
+    "fits": [
+      "rural"
+    ],
+    "target": "Player",
+    "source": "Blunder!",
+    "note": "Claude's draft 2026-12-18; written for AC66's organization (BO10 tastes: rural, protect, humble); Cameron to approve and revise",
+    "accuser": null
+  },
+  {
+    "claim_id": "R32",
+    "kind": "Rumor!",
+    "claim_en": "{accuser_full} says shoppers keep asking {group} whether {player} read the safety notices before backing the bill.",
+    "fits": [
+      "protect"
+    ],
+    "target": "Player",
+    "source": "Blunder!",
+    "note": "Claude's draft 2026-12-18; written for AC66's organization (BO10 tastes: rural, protect, humble); Cameron to approve and revise",
+    "accuser": null
+  },
+  {
+    "claim_id": "R33",
+    "kind": "Rumor!",
+    "claim_en": "{accuser_full} says people are repeating that {player} accepted a lunch from a lobbyist and asked the host not to mention it.",
+    "fits": [
+      "humble"
+    ],
+    "target": "Player",
+    "source": "Blunder!",
+    "note": "Claude's draft 2026-12-18; written for AC66's organization (BO10 tastes: rural, protect, humble); Cameron to approve and revise",
+    "accuser": null
+  },
+  {
+    "claim_id": "S30",
+    "kind": "Scandal!",
+    "claim_en": "{accuser_full} has records showing {player}'s office logged three meetings with growers and wrote down none of what was promised.",
+    "fits": [
+      "rural"
+    ],
+    "target": "Player",
+    "source": "Blunder!",
+    "note": "Claude's draft 2026-12-18; written for AC66's organization (BO10 tastes: rural, protect, humble); Cameron to approve and revise",
+    "accuser": null
+  },
+  {
+    "claim_id": "S31",
+    "kind": "Scandal!",
+    "claim_en": "{accuser_full} alleges that {player} asked staff to shorten a consumer warning after a private meeting with the maker.",
+    "fits": [
+      "protect"
+    ],
+    "target": "Player",
+    "source": "Blunder!",
+    "note": "Claude's draft 2026-12-18; written for AC66's organization (BO10 tastes: rural, protect, humble); Cameron to approve and revise",
+    "accuser": null
+  },
+  {
+    "claim_id": "S32",
+    "kind": "Scandal!",
+    "claim_en": "{accuser_full} has receipts showing {player}'s office billed a dinner for two to the constituency fund, and says the second guest was never named.",
+    "fits": [
+      "humble"
+    ],
+    "target": "Player",
+    "source": "Blunder!",
+    "note": "Claude's draft 2026-12-18; written for AC66's organization (BO10 tastes: rural, protect, humble); Cameron to approve and revise",
+    "accuser": null
   }
 ]

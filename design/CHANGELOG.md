@@ -3927,3 +3927,11 @@ Also: the member-visit rooms ST260 and ST261 draw their fighters from each level
 - **Art:** `assets/characters/visitors/VI198.png` renamed `VI197.png` (it is Fey Ishigani's picture).
 - **Drafted visitor questions (for Cameron to rewrite):** VQ1353 to VQ1358 for VI195 Umi Sorazami (patient and exact, tide tables), VQ1359 to VQ1364 for VI196 Kanzu Otsunomi (formal and dutiful), VQ1365 to VQ1370 for VI197 Fey Ishigani (proud of tradition, aloof). Written only from the organization profiles and the Coalition ruling; the Nanbu Myōtangaki product is left unnamed because canon does not say what it is.
 - **Open:** VI196 and VI197 have no Stage cell, so they never appear in a room.
+
+## 2026-12-18 — Where VI196 and VI197 appear, six draft claims for AC66, and lines for four area characters
+
+- **Visitors' Stage cells (Cameron):** VI196 Kanzu Otsunomi: ST435 (BI69) plus ST386 (BI60 Assistance Dogs, veterans among those who gain), ST404 (BI63 Port Security), ST424 (BI67 Harbor Safety Grants), ST109 (BI39 Shipbuilding and Defense Industry). VI197 Fey Ishigani: ST429 (BI68 Towada Seasonal Agricultural Worker Visa), ST414 (BI65 Corporate Farmland), ST114 (BI44 Farm Succession), ST399 (BI62 Sarobetsu Wetland), ST360 (BI55 Northern Hokkaido Joint Waste Service).
+- **Claims R31 to R33 and S30 to S32 (Draft):** three Rumor! and three Scandal! for AC66 Chimi Suga's organization (BO10 tastes: rural, protect, humble), office conduct only. They are not drawn until Cameron sets them to Approved. (A claim may be pinned to an accuser only when it is Hand-made, so these are not pinned.)
+- **Overheard lines VL1232 to VL1243 (drafts):** three each for CA92 (red-line protesters), DI88 (community-consensus protesters), CB72 (Peaches from Peace lobbyist) and DI87 (Chief of Staff, hands in pockets), heard anywhere in their zone.
+- **Noticed, not changed:** the Visitors tab has a stray row 219 holding `AC66` (skipped by the exporter).
+- Content tests: 1,175 passing.

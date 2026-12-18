@@ -9958,7 +9958,13 @@
     "name_jp": "乙のみかんず",
     "romaji": "Otsunomi Kanzu",
     "title": "Lobbyist, Marine Veterans Memorial Fund",
-    "stages": null,
+    "stages": [
+      "ST435",
+      "ST386",
+      "ST404",
+      "ST424",
+      "ST109"
+    ],
     "reward": [
       {
         "target": "BO22",
@@ -9983,7 +9989,13 @@
     "name_jp": "石蟹フェ",
     "romaji": "Ishigani Fe",
     "title": "Owner, Nanbu Myōtangaki Collective",
-    "stages": null,
+    "stages": [
+      "ST429",
+      "ST414",
+      "ST114",
+      "ST399",
+      "ST360"
+    ],
     "reward": [
       {
         "target": "BO25",
