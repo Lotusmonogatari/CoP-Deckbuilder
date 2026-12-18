@@ -3871,3 +3871,7 @@ Examples filled in (draft, Cameron to confirm): M: VI56 New Father, VI64 and VI7
 - **Office notices:** all 124 reviewed; varied and concrete, none changed.
 - **Visitor replies:** a stricter check (reply echoes a few words of the choice and adds only "Good", "Yes" or "Thank you") found seven; each now gives the visitor's reason (VQ19 a, VQ36 d, VQ37 d, VQ59 a, VQ335 a, VQ538 a, VQ971 a).
 - Checks (quick tier): export "No errors". Not run: content tests, click tests.
+
+## 2026-12-18: Visitor replies merged into cohesive thoughts (tone review, sixth tranche)
+
+Cameron asked for the clipped visitor replies (`Response A` to `D`) to become longer, cohesive thoughts. About 1,360 replies were rewritten as one or two flowing sentences that answer the choice and give the visitor's reason (voice guide rule 2B). Draft for Cameron. A check ran on every line (no he/she/his/her/him, someone/somebody, time words or machinery words; "Sapporo Stage" is a venue name and allowed). Checks (No checks tier plus quick): export "No errors"; `tools/content_tests.sh` 1,169 passing; `test_office_hours_engine`, `test_events_genderless`, `test_spoken_no_game_terms`. Not run: the full gate and click tests.
