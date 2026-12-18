@@ -3940,3 +3940,7 @@ Also: the member-visit rooms ST260 and ST261 draw their fighters from each level
 
 - A Visitors row may now carry an `AC##` ID (name, Japanese name, romaji, "Title, Group" and gender come from the Accusers tab) or an `OP##` ID (name, title and gender from the Opponents tab), as `CA/CB/DI/VEN` rows already borrowed from Area Characters. Blank cells you fill yourself win. This makes the stray `AC66` row work (Chimi Suga, Lobbyist, Peaches from Peace G.K.; it still needs a Stage cell). The exporter does the borrowing (`fold_area_visitors`); the game needed no change because pictures already follow the ID's prefix. Test: `test_visitor_borrowed_ids.gd`.
 - Canon ruling 13 recorded: Myōtangaki is persimmons. VQ1365, VQ1366, VQ1369 and VQ1370 now say persimmons.
+
+## 2026-12-18 — AC66 Chimi Suga placed in five rooms
+
+- Visitors row AC66 Stage cell: ST213 (BI20 Yezo–EU Economic Partnership), ST113 (BI43 Yezo–China Trade Normalization), ST342 (BI53 Hokkaidō Uni Promotion), ST414 (BI65 Corporate Farmland Ownership), ST114 (BI44 Farm Succession), chosen from the Consumer Advocacy Network's tastes (rural, protect, local; dislikes open trade and foreign goods). Draft for Cameron.

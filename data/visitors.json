@@ -9958,7 +9958,13 @@
     "name_jp": "菅ちみ",
     "romaji": "Suga Chimi",
     "title": "Lobbyist, Peaches from Peace G.K.",
-    "stages": null,
+    "stages": [
+      "ST213",
+      "ST113",
+      "ST342",
+      "ST414",
+      "ST114"
+    ],
     "reward": null,
     "penalty": null,
     "location": "Capitol",
