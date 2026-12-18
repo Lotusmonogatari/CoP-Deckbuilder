@@ -3902,3 +3902,8 @@ The new staff prices (hire 230,000 to 300,000円, explicit firing costs) broke t
 - New `tests/test_data_lazy_load.gd`. Full unit run: 3,307 passing, 0 failing. Not run: the full gate, click tests, or a real-device check.
 - Background and dish pictures use compressed import (mode 2); on the dev branch only, not merged.
 
+
+## 2026-12-18 — Full gate run: four failures fixed
+
+- The full gate (`tools/verify.sh`) ran on the lazy-load build and found four failures, all fixed: (1) the compile check crashed because the new background data reader was still running when it reloaded scripts, so `DataDB` now joins its reader thread on exit and the compile check finishes the load first; (2) `tests/test_data_lazy_load.gd` did not parse (arrays have no keys) and is fixed; (3) the economy map files were stale and are regenerated; (4) the staff profile click test gave itself 400,000 Funds, too little at the new staff prices, so it now reads hiring, upgrade and firing costs from the workbook.
+- Still reported, not failures: 59 short opponent line pools (`tools/cue_coverage.py --list`), and visitors VI195 to VI197 with no Visitor Questions.

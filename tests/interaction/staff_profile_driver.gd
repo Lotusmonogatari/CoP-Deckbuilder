@@ -22,7 +22,10 @@ func _run() -> void:
 	SaveManager.delete_save()
 	GameState.start_new_run("PC02")
 	GameState.staff_recruitment_tier = 2
-	GameState.meta["Funds"] = 400000
+	# Enough Funds for hiring, both upgrades and the firing, read from the workbook so a price change cannot break this.
+	var priced := DataDB.get_staff(CANDIDATE)
+	GameState.meta["Funds"] = int(priced.get("hiring_cost_yen", 0)) + int(priced.get("upgrade_cost_0_to_1_yen", 0)) \
+		+ int(priced.get("upgrade_cost_1_to_2_yen", 0)) + int(priced.get("firing_cost_yen", 0)) + 1000
 	get_tree().change_scene_to_file(OFFICE_SCENE)
 	await get_tree().process_frame
 	await get_tree().create_timer(0.6).timeout

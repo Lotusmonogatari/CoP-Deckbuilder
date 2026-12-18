@@ -16,6 +16,7 @@ func _ready() -> void:
 
 
 func _run() -> void:
+	DataDB.ensure_heavy()  # no background reader may be running while scripts reload
 	var failed: PackedStringArray = []
 	var checked := 0
 	for folder: String in FOLDERS:

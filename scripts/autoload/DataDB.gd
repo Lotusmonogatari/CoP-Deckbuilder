@@ -612,6 +612,13 @@ func ensure_heavy() -> void:
 	_finish_heavy()
 
 
+## Never leave the reader thread running when the game closes.
+func _exit_tree() -> void:
+	if _heavy_thread != null:
+		_heavy_thread.wait_to_finish()
+		_heavy_thread = null
+
+
 func _process(_delta: float) -> void:
 	# While the title shows, finish the job as soon as the thread has read the files (indexing is the only work left).
 	if _heavy_thread != null and not _heavy_thread.is_alive():
