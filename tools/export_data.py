@@ -1925,6 +1925,9 @@ SHEETS = {
             ("Kind", "kind", "str"),
             ("Strong Fit", "strong_role", "str"),
             ("Fair Fit", "fair_role", "str"),
+            # 2026-12-18 (Cameron): the Chief of Staff makes four roles, so a
+            # task may name a second middle fit. Either column counts as fair.
+            ("Moderate Fit", "moderate_role", "str"),
             ("Poor Fit", "poor_role", "str"),
             ("Strong Reward", "strong_reward", "str"),
             ("Poor Penalty", "poor_penalty", "str"),
@@ -1936,7 +1939,7 @@ SHEETS = {
             # under the task's icon in a staff box. Same icon, same word.
             ("Family", "family", "str"),
         ],
-        "optional": ["Family"],
+        "optional": ["Family", "Moderate Fit"],
     },
     # 2026-11-16 (Cameron): how many tasks of each family a day rolls, between
     # Min and Max (Cap is the most drivers and items can push it to), and how
@@ -2756,11 +2759,16 @@ def coerce(value, kind, where, report):
             clause = clause.strip()
             if not clause:
                 continue
-            match = re.match(r"^([+-]?\d+)\s+for\s+(\S+)$", clause, re.IGNORECASE)
+            # "+1 of SH04" (Cameron, 2026-12-18): a one-time gift of shop items,
+            # so the thing after "of" must be a shop item ID.
+            match = re.match(r"^([+-]?\d+)\s+(for|of)\s+(\S+)$", clause, re.IGNORECASE)
             if not match:
-                report.error(where, f"reward clause {clause!r} doesn't match '+N for <ID>'")
+                report.error(where, f"reward clause {clause!r} doesn't match '+N for <ID>' or '+N of SH##'")
                 continue
-            rewards.append({"delta": int(match.group(1)), "target": match.group(2)})
+            if match.group(2).lower() == "of" and not re.match(r"^SH\d+$", match.group(3)):
+                report.error(where, f"reward clause {clause!r}: '+N of' must name a shop item (SH##)")
+                continue
+            rewards.append({"delta": int(match.group(1)), "target": match.group(3)})
         return rewards
 
     if kind == "target_delta_list":
@@ -3562,11 +3570,17 @@ def validate(data, report):
                     report.error(
                         "staff", f"{sfid} {tier_key} rewards segment '{target}', which does not exist",
                     )
+                elif target.startswith("SH"):
+                    # "+1 of SH04": a one-time gift of a shop item (2026-12-18).
+                    if target not in {str(r.get("item_id")) for r in data.get("shop", [])}:
+                        report.error(
+                            "staff", f"{sfid} {tier_key} gives shop item '{target}', which does not exist",
+                        )
                 elif not target.startswith("BO") and not target.startswith("SG"):
                     report.error(
                         "staff",
                         f"{sfid} {tier_key} rewards '{target}', which is neither a BOxx "
-                        "booster nor an SGxx segment",
+                        "booster, an SGxx segment nor an SHxx shop item",
                     )
 
     # --- level_intros ----------------------------------------------------------
@@ -6128,9 +6142,14 @@ def check_staff_tasks(data, report):
         if not row.get("title") or not row.get("context") or not row.get("work"):
             report.error("Staff Assignments", f"{tid}: Task, Context and Work Performed need text")
         if row.get("kind") != "time_off":
-            fits = [row.get("strong_role"), row.get("fair_role"), row.get("poor_role")]
-            if sorted(str(f) for f in fits) != sorted(roles):
-                report.error("Staff Assignments", f"{tid}: Strong, Fair and Poor Fit must be the three Staff roles once each, not {fits}")
+            # Each Staff role at most once: Strong, Fair, Poor, plus Moderate
+            # when a fourth role (Chief of Staff) exists. A role a task leaves
+            # out is read as fair by the game, so only the first three are
+            # required.
+            fits = [row.get("strong_role"), row.get("fair_role"), row.get("moderate_role"), row.get("poor_role")]
+            named = [str(f) for f in fits if f not in (None, "")]
+            if len(set(named)) != len(named) or not set(named) <= roles or len(named) < 3:
+                report.error("Staff Assignments", f"{tid}: Strong, Fair, Moderate and Poor Fit must each name a different Staff role (Strong, Fair and Poor are required), not {fits}")
         for column in ("strong_reward", "poor_penalty", "due_penalty"):
             text = row.get(column)
             if text in (None, ""):

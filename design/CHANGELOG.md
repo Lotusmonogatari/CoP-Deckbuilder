@@ -3875,3 +3875,11 @@ Examples filled in (draft, Cameron to confirm): M: VI56 New Father, VI64 and VI7
 ## 2026-12-18: Visitor replies merged into cohesive thoughts (tone review, sixth tranche)
 
 Cameron asked for the clipped visitor replies (`Response A` to `D`) to become longer, cohesive thoughts. About 1,360 replies were rewritten as one or two flowing sentences that answer the choice and give the visitor's reason (voice guide rule 2B). Draft for Cameron. A check ran on every line (no he/she/his/her/him, someone/somebody, time words or machinery words; "Sapporo Stage" is a venue name and allowed). Checks (No checks tier plus quick): export "No errors"; `tools/content_tests.sh` 1,169 passing; `test_office_hours_engine`, `test_events_genderless`, `test_spoken_no_game_terms`. Not run: the full gate and click tests.
+
+## 2026-12-18: Staff rewards can give items; a second middle fit for the Chief of Staff
+
+Cameron's two decisions on the new staff upload.
+
+- **"+N of SH##" staff rewards.** A staff rank's reward cell may now say `+1 of SH04` beside `+2 for BO07`. It is a one-time gift of that shop item: handed over when the rank is first reached (hire or upgrade), never taken back, and never repeated for the same person and rank in a run (`staff_item_gifts`, saved). The exporter checks the item exists; the Staff Profile shows "One-time gift: 1 of <item>" (Text row `staff.reward_item`).
+- **Moderate Fit.** The Staff Assignments tab may have a second middle column, "Moderate Fit", for the fourth role. Strong, Fair and Poor are still required; a role a task leaves out already reads as fair in play, and "Moderate Fit" counts as fair too. The exporter and `test_staff_tasks` now accept the column (it is optional and not yet in the workbook: Cameron to add it and fill the Chief of Staff column).
+- Checks (quick): export "No errors"; `test_staff_tasks` 49, `test_staff_profile` 8, `test_save_*`, `test_balance_keys`. Not run: the full gate. **Open:** `test_staff_items`, `test_staff_loyalty` and `test_staff_slots` (8 failures) pin the old staff prices and hours, which the new staff data changed; they pass on the old data.

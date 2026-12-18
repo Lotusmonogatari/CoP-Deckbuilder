@@ -4459,7 +4459,7 @@ func _show_staff_profile(staff_id: String) -> void:
 	var tiers := OfficeFrameStyles.card(look, Text.say("staff.tiers_heading"))
 	tiers.name = "StaffTiersCard"
 	var tiers_column := tiers.get_node("Column") as VBoxContainer
-	for entry: Dictionary in StaffProfile.tiers(candidate, DataDB.boosters, DataDB.segments, Text.phrase()):
+	for entry: Dictionary in StaffProfile.tiers(candidate, DataDB.boosters, DataDB.segments, Text.phrase(), DataDB.shop):
 		var box := UiKit.tight_column()
 		box.name = "Tier_%d" % int(entry["tier"])
 		box.add_child(UiKit.line(_tier_label(entry, current_tier), "HeaderLabel"))

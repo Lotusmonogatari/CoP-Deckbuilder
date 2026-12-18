@@ -8393,7 +8393,7 @@
   {
     "visitor_id": "DI39",
     "name_en": "Kana Higuchi",
-    "name_jp": "樋口佳奈",
+    "name_jp": null,
     "romaji": "Higuchi Kana",
     "title": "Secretary, Yezo Artisans Guild",
     "stages": [
@@ -8467,7 +8467,7 @@
   {
     "visitor_id": "DI42",
     "name_en": "Tadao and Fumiko Nishida",
-    "name_jp": "西田忠雄・文子",
+    "name_jp": null,
     "romaji": "Nishida Tadao and Fumiko",
     "title": "Retirees",
     "stages": [
@@ -8539,7 +8539,7 @@
   {
     "visitor_id": "DI43",
     "name_en": "Emily Carter",
-    "name_jp": "エミリー・カーター",
+    "name_jp": null,
     "romaji": "Emirī Kātā",
     "title": "Tourist",
     "stages": [
@@ -8609,7 +8609,7 @@
   {
     "visitor_id": "DI45",
     "name_en": "Rera Kawakami",
-    "name_jp": "川上レラ",
+    "name_jp": null,
     "romaji": "Kawakami Rera",
     "title": "Apprentice, Ainu Wood Carving Studio",
     "stages": [
@@ -8679,7 +8679,7 @@
   {
     "visitor_id": "DI46",
     "name_en": "Mizuki Noguchi",
-    "name_jp": "野口瑞希",
+    "name_jp": null,
     "romaji": "Noguchi Mizuki",
     "title": "Sign Holder, Yakiniku Kitaguma",
     "stages": [
@@ -8748,7 +8748,7 @@
   {
     "visitor_id": "DI47",
     "name_en": "Daigo Hasegawa",
-    "name_jp": "長谷川大吾",
+    "name_jp": null,
     "romaji": "Hasegawa Daigo",
     "title": "Sign Holder, Yakiniku Kitaguma",
     "stages": [
@@ -8817,7 +8817,7 @@
   {
     "visitor_id": "DI49",
     "name_en": "Tomio Ishida",
-    "name_jp": "石田富雄",
+    "name_jp": null,
     "romaji": "Ishida Tomio",
     "title": "Owner, Ishida Tofu Shop",
     "stages": [
@@ -8887,7 +8887,7 @@
   {
     "visitor_id": "DI50",
     "name_en": "Sachiko Wakabayashi",
-    "name_jp": "若林幸子",
+    "name_jp": null,
     "romaji": "Wakabayashi Sachiko",
     "title": "Owner, Wakabayashi Dry Goods",
     "stages": [
@@ -8952,12 +8952,12 @@
       }
     ],
     "location": "District",
-    "gender": null
+    "gender": "G"
   },
   {
     "visitor_id": "DI66",
     "name_en": "Hinako Kondo",
-    "name_jp": "近藤陽菜子",
+    "name_jp": null,
     "romaji": "Kondo Hinako",
     "title": "Student, Teine High School",
     "stages": [
@@ -9027,7 +9027,7 @@
   {
     "visitor_id": "DI72",
     "name_en": "Kaito Hirota",
-    "name_jp": "広田海斗",
+    "name_jp": null,
     "romaji": "Hirota Kaito",
     "title": "Student, Teine High School",
     "stages": [
@@ -9097,7 +9097,7 @@
   {
     "visitor_id": "DI73",
     "name_en": "Chinatsu Abe",
-    "name_jp": "阿部千夏",
+    "name_jp": null,
     "romaji": "Abe Chinatsu",
     "title": "Reporter, Sapporo Broadcasting Center",
     "stages": [
@@ -9167,7 +9167,7 @@
   {
     "visitor_id": "DI74",
     "name_en": "Toshie Baba",
-    "name_jp": "馬場トシ江",
+    "name_jp": null,
     "romaji": "Baba Toshie",
     "title": "Unemployed",
     "stages": [
@@ -9233,7 +9233,7 @@
   {
     "visitor_id": "DI76",
     "name_en": "Saburo Kajiwara",
-    "name_jp": "梶原三郎",
+    "name_jp": null,
     "romaji": "Kajiwara Saburo",
     "title": "Unemployed",
     "stages": [
@@ -9299,7 +9299,7 @@
   {
     "visitor_id": "CA50",
     "name_en": "Natsuki Kawamura",
-    "name_jp": "川村夏希",
+    "name_jp": null,
     "romaji": "Kawamura Natsuki",
     "title": "Personal Trainer",
     "stages": [
@@ -9369,7 +9369,7 @@
   {
     "visitor_id": "CA51",
     "name_en": "Dai Kurosu",
-    "name_jp": "黒須大",
+    "name_jp": null,
     "romaji": "Kurosu Dai",
     "title": "Fitness Influencer",
     "stages": [
@@ -9439,7 +9439,7 @@
   {
     "visitor_id": "CA52",
     "name_en": "Niamh Gallagher",
-    "name_jp": "ニーヴ・ギャラガー",
+    "name_jp": null,
     "romaji": "Nīvu Gyaragā",
     "title": "Tourist",
     "stages": [
@@ -9508,7 +9508,7 @@
   {
     "visitor_id": "CA60",
     "name_en": "Shu Amano",
-    "name_jp": "天野周",
+    "name_jp": null,
     "romaji": "Amano Shu",
     "title": "Lifestyle Blogger",
     "stages": [
@@ -9578,7 +9578,7 @@
   {
     "visitor_id": "CA74",
     "name_en": "Jackson Rowe",
-    "name_jp": "ジャクソン・ロウ",
+    "name_jp": null,
     "romaji": "Jakuson Rō",
     "title": "Creator, Fr33dom Win$ BlockCoin$",
     "stages": [
@@ -9644,7 +9644,7 @@
   {
     "visitor_id": "CA79",
     "name_en": "Erina Sawada",
-    "name_jp": "澤田恵里奈",
+    "name_jp": null,
     "romaji": "Sawada Erina",
     "title": "Clinical Researcher",
     "stages": [
@@ -9714,7 +9714,7 @@
   {
     "visitor_id": "CA80",
     "name_en": "Naoyuki Nomura",
-    "name_jp": "野村直之",
+    "name_jp": null,
     "romaji": "Nomura Naoyuki",
     "title": "Clinical Researcher",
     "stages": [
@@ -9784,7 +9784,7 @@
   {
     "visitor_id": "CA88",
     "name_en": "Katsumi and Tatsuo Yamauchi",
-    "name_jp": "山内勝美・辰男",
+    "name_jp": null,
     "romaji": "Yamauchi Katsumi and Tatsuo",
     "title": "Recent Retirees",
     "stages": [
@@ -9852,7 +9852,7 @@
   {
     "visitor_id": "CA91",
     "name_en": "Genzō Kurokawa",
-    "name_jp": "黒川源三",
+    "name_jp": null,
     "romaji": "Kurokawa Genzō",
     "title": "Chair, Our Traditional Society",
     "stages": [
@@ -9950,6 +9950,67 @@
       }
     ],
     "location": "Either",
-    "gender": null
+    "gender": "F"
+  },
+  {
+    "visitor_id": "VI196",
+    "name_en": "Kanzu Otsunomi",
+    "name_jp": "乙のみかんず",
+    "romaji": "Otsunomi Kanzu",
+    "title": "Lobbyist, Marine Veterans Memorial Fund",
+    "stages": null,
+    "reward": [
+      {
+        "target": "BO22",
+        "delta": {
+          "min": 2,
+          "max": 5
+        }
+      }
+    ],
+    "penalty": [
+      {
+        "target": "BO22",
+        "delta": -4
+      }
+    ],
+    "location": "Either",
+    "gender": "F"
+  },
+  {
+    "visitor_id": "VI197",
+    "name_en": "Fey Ishigani",
+    "name_jp": "石蟹フェ",
+    "romaji": "Ishigani Fe",
+    "title": "Owner, Nanbu Myōtangaki Collective",
+    "stages": null,
+    "reward": [
+      {
+        "target": "BO25",
+        "delta": {
+          "min": 2,
+          "max": 4
+        }
+      },
+      {
+        "target": "BO30",
+        "delta": {
+          "min": 1,
+          "max": 3
+        }
+      }
+    ],
+    "penalty": [
+      {
+        "target": "BO25",
+        "delta": -4
+      },
+      {
+        "target": "BO30",
+        "delta": -3
+      }
+    ],
+    "location": "Either",
+    "gender": "F"
   }
 ]

@@ -64,6 +64,9 @@ static func fit_of(task: Dictionary, role: String) -> String:
 	for fit: String in [STRONG, FAIR, POOR]:
 		if role_for(task, fit) == role:
 			return fit
+	# A second middle column ("Moderate Fit", for the fourth role) counts as fair.
+	if role_for(task, "moderate") == role:
+		return FAIR
 	return FAIR
 
 

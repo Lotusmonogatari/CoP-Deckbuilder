@@ -5,10 +5,10 @@
     "name": "Hana Takahashi",
     "starting_tier": 0,
     "highest_tier": 0,
-    "hiring_cost_yen": 40000,
+    "hiring_cost_yen": 240000,
     "upgrade_cost_0_to_1_yen": null,
     "upgrade_cost_1_to_2_yen": null,
-    "firing_cost_yen": 120000,
+    "firing_cost_yen": 153000,
     "tier_0_reward": [
       {
         "delta": 2,
@@ -26,9 +26,9 @@
     "gift_dislikes": [
       "SH30"
     ],
-    "gift_like_loyalty": 8,
-    "gift_neutral_loyalty": 2,
-    "gift_dislike_loyalty": -2
+    "gift_like_loyalty": 4,
+    "gift_neutral_loyalty": 1,
+    "gift_dislike_loyalty": -1
   },
   {
     "staff_id": "SF02",
@@ -36,10 +36,10 @@
     "name": "Yui Kobayashi",
     "starting_tier": 0,
     "highest_tier": 1,
-    "hiring_cost_yen": 30000,
-    "upgrade_cost_0_to_1_yen": 60000,
+    "hiring_cost_yen": 230000,
+    "upgrade_cost_0_to_1_yen": 260000,
     "upgrade_cost_1_to_2_yen": null,
-    "firing_cost_yen": 90000,
+    "firing_cost_yen": 369750,
     "tier_0_reward": [
       {
         "delta": 2,
@@ -66,9 +66,9 @@
     "gift_dislikes": [
       "SH32"
     ],
-    "gift_like_loyalty": 10,
-    "gift_neutral_loyalty": 3,
-    "gift_dislike_loyalty": -5
+    "gift_like_loyalty": 5,
+    "gift_neutral_loyalty": 1,
+    "gift_dislike_loyalty": -2
   },
   {
     "staff_id": "SF03",
@@ -76,10 +76,10 @@
     "name": "Sheen Donalds",
     "starting_tier": 0,
     "highest_tier": 1,
-    "hiring_cost_yen": 30000,
-    "upgrade_cost_0_to_1_yen": 60000,
+    "hiring_cost_yen": 230000,
+    "upgrade_cost_0_to_1_yen": 260000,
     "upgrade_cost_1_to_2_yen": null,
-    "firing_cost_yen": 90000,
+    "firing_cost_yen": 369750,
     "tier_0_reward": [
       {
         "delta": 2,
@@ -106,9 +106,9 @@
     "gift_dislikes": [
       "SH25"
     ],
-    "gift_like_loyalty": 12,
-    "gift_neutral_loyalty": 4,
-    "gift_dislike_loyalty": -8
+    "gift_like_loyalty": 6,
+    "gift_neutral_loyalty": 2,
+    "gift_dislike_loyalty": -4
   },
   {
     "staff_id": "SF04",
@@ -116,10 +116,10 @@
     "name": "Marcus O'Connor",
     "starting_tier": 0,
     "highest_tier": 2,
-    "hiring_cost_yen": 50000,
-    "upgrade_cost_0_to_1_yen": 30000,
-    "upgrade_cost_1_to_2_yen": 50000,
-    "firing_cost_yen": 150000,
+    "hiring_cost_yen": 250000,
+    "upgrade_cost_0_to_1_yen": 230000,
+    "upgrade_cost_1_to_2_yen": 250000,
+    "firing_cost_yen": 565250,
     "tier_0_reward": [
       {
         "delta": 2,
@@ -159,9 +159,9 @@
     "gift_dislikes": [
       "SH27"
     ],
-    "gift_like_loyalty": 15,
-    "gift_neutral_loyalty": 5,
-    "gift_dislike_loyalty": -4
+    "gift_like_loyalty": 7,
+    "gift_neutral_loyalty": 2,
+    "gift_dislike_loyalty": -2
   },
   {
     "staff_id": "SF05",
@@ -169,11 +169,16 @@
     "name": "Stephen Sato",
     "starting_tier": 1,
     "highest_tier": 1,
-    "hiring_cost_yen": 75000,
+    "hiring_cost_yen": 275000,
     "upgrade_cost_0_to_1_yen": null,
     "upgrade_cost_1_to_2_yen": null,
-    "firing_cost_yen": 225000,
-    "tier_0_reward": null,
+    "firing_cost_yen": 167875,
+    "tier_0_reward": [
+      {
+        "delta": 1,
+        "target": "BO23"
+      }
+    ],
     "tier_1_reward": [
       {
         "delta": 2,
@@ -194,9 +199,9 @@
     "gift_dislikes": [
       "SH29"
     ],
-    "gift_like_loyalty": 8,
-    "gift_neutral_loyalty": 2,
-    "gift_dislike_loyalty": -7
+    "gift_like_loyalty": 4,
+    "gift_neutral_loyalty": 1,
+    "gift_dislike_loyalty": -3
   },
   {
     "staff_id": "SF06",
@@ -204,10 +209,10 @@
     "name": "Hiromi Tanaka",
     "starting_tier": 0,
     "highest_tier": 2,
-    "hiring_cost_yen": 90000,
-    "upgrade_cost_0_to_1_yen": 30000,
-    "upgrade_cost_1_to_2_yen": 10000,
-    "firing_cost_yen": 270000,
+    "hiring_cost_yen": 290000,
+    "upgrade_cost_0_to_1_yen": 230000,
+    "upgrade_cost_1_to_2_yen": 210000,
+    "firing_cost_yen": 548250,
     "tier_0_reward": [
       {
         "delta": 2,
@@ -247,9 +252,9 @@
     "gift_dislikes": [
       "SH31"
     ],
-    "gift_like_loyalty": 10,
-    "gift_neutral_loyalty": 3,
-    "gift_dislike_loyalty": -3
+    "gift_like_loyalty": 5,
+    "gift_neutral_loyalty": 1,
+    "gift_dislike_loyalty": -1
   },
   {
     "staff_id": "SF07",
@@ -257,11 +262,20 @@
     "name": "Ako Ban",
     "starting_tier": 1,
     "highest_tier": 2,
-    "hiring_cost_yen": 100000,
+    "hiring_cost_yen": 300000,
     "upgrade_cost_0_to_1_yen": null,
-    "upgrade_cost_1_to_2_yen": 25000,
-    "firing_cost_yen": 300000,
-    "tier_0_reward": null,
+    "upgrade_cost_1_to_2_yen": 225000,
+    "firing_cost_yen": 178500,
+    "tier_0_reward": [
+      {
+        "delta": 1,
+        "target": "BO05"
+      },
+      {
+        "delta": 1,
+        "target": "BO09"
+      }
+    ],
     "tier_1_reward": [
       {
         "delta": 2,
@@ -291,9 +305,9 @@
     "gift_dislikes": [
       "SH33"
     ],
-    "gift_like_loyalty": 12,
-    "gift_neutral_loyalty": 4,
-    "gift_dislike_loyalty": -6
+    "gift_like_loyalty": 6,
+    "gift_neutral_loyalty": 2,
+    "gift_dislike_loyalty": -3
   },
   {
     "staff_id": "SF08",
@@ -301,10 +315,10 @@
     "name": "Aoi Suzuki",
     "starting_tier": 0,
     "highest_tier": 0,
-    "hiring_cost_yen": 40000,
+    "hiring_cost_yen": 240000,
     "upgrade_cost_0_to_1_yen": null,
     "upgrade_cost_1_to_2_yen": null,
-    "firing_cost_yen": 120000,
+    "firing_cost_yen": 153000,
     "tier_0_reward": [
       {
         "delta": 2,
@@ -322,9 +336,9 @@
     "gift_dislikes": [
       "SH26"
     ],
-    "gift_like_loyalty": 15,
-    "gift_neutral_loyalty": 5,
-    "gift_dislike_loyalty": -2
+    "gift_like_loyalty": 8,
+    "gift_neutral_loyalty": 2,
+    "gift_dislike_loyalty": -1
   },
   {
     "staff_id": "SF09",
@@ -332,10 +346,10 @@
     "name": "Isela Kobayashi",
     "starting_tier": 0,
     "highest_tier": 1,
-    "hiring_cost_yen": 30000,
-    "upgrade_cost_0_to_1_yen": 60000,
+    "hiring_cost_yen": 230000,
+    "upgrade_cost_0_to_1_yen": 260000,
     "upgrade_cost_1_to_2_yen": null,
-    "firing_cost_yen": 90000,
+    "firing_cost_yen": 369750,
     "tier_0_reward": [
       {
         "delta": 2,
@@ -362,9 +376,9 @@
     "gift_dislikes": [
       "SH28"
     ],
-    "gift_like_loyalty": 8,
-    "gift_neutral_loyalty": 2,
-    "gift_dislike_loyalty": -5
+    "gift_like_loyalty": 4,
+    "gift_neutral_loyalty": 1,
+    "gift_dislike_loyalty": -2
   },
   {
     "staff_id": "SF10",
@@ -372,10 +386,10 @@
     "name": "Himari Sato",
     "starting_tier": 0,
     "highest_tier": 1,
-    "hiring_cost_yen": 30000,
-    "upgrade_cost_0_to_1_yen": 60000,
+    "hiring_cost_yen": 230000,
+    "upgrade_cost_0_to_1_yen": 260000,
     "upgrade_cost_1_to_2_yen": null,
-    "firing_cost_yen": 90000,
+    "firing_cost_yen": 369750,
     "tier_0_reward": [
       {
         "delta": 2,
@@ -402,9 +416,9 @@
     "gift_dislikes": [
       "SH30"
     ],
-    "gift_like_loyalty": 10,
-    "gift_neutral_loyalty": 3,
-    "gift_dislike_loyalty": -8
+    "gift_like_loyalty": 5,
+    "gift_neutral_loyalty": 1,
+    "gift_dislike_loyalty": -4
   },
   {
     "staff_id": "SF11",
@@ -412,10 +426,10 @@
     "name": "Alejandro Uzeko",
     "starting_tier": 0,
     "highest_tier": 2,
-    "hiring_cost_yen": 50000,
-    "upgrade_cost_0_to_1_yen": 30000,
-    "upgrade_cost_1_to_2_yen": 50000,
-    "firing_cost_yen": 150000,
+    "hiring_cost_yen": 250000,
+    "upgrade_cost_0_to_1_yen": 230000,
+    "upgrade_cost_1_to_2_yen": 250000,
+    "firing_cost_yen": 565250,
     "tier_0_reward": [
       {
         "delta": 2,
@@ -447,9 +461,9 @@
     "gift_dislikes": [
       "SH32"
     ],
-    "gift_like_loyalty": 12,
-    "gift_neutral_loyalty": 4,
-    "gift_dislike_loyalty": -4
+    "gift_like_loyalty": 6,
+    "gift_neutral_loyalty": 2,
+    "gift_dislike_loyalty": -2
   },
   {
     "staff_id": "SF12",
@@ -457,11 +471,20 @@
     "name": "Santiago Portillo",
     "starting_tier": 1,
     "highest_tier": 1,
-    "hiring_cost_yen": 75000,
+    "hiring_cost_yen": 275000,
     "upgrade_cost_0_to_1_yen": null,
     "upgrade_cost_1_to_2_yen": null,
-    "firing_cost_yen": 225000,
-    "tier_0_reward": null,
+    "firing_cost_yen": 167875,
+    "tier_0_reward": [
+      {
+        "delta": 1,
+        "target": "BO15"
+      },
+      {
+        "delta": 1,
+        "target": "BO22"
+      }
+    ],
     "tier_1_reward": [
       {
         "delta": 2,
@@ -482,9 +505,9 @@
     "gift_dislikes": [
       "SH25"
     ],
-    "gift_like_loyalty": 15,
-    "gift_neutral_loyalty": 5,
-    "gift_dislike_loyalty": -7
+    "gift_like_loyalty": 7,
+    "gift_neutral_loyalty": 2,
+    "gift_dislike_loyalty": -3
   },
   {
     "staff_id": "SF13",
@@ -492,10 +515,10 @@
     "name": "Kenta Izuke",
     "starting_tier": 0,
     "highest_tier": 2,
-    "hiring_cost_yen": 90000,
-    "upgrade_cost_0_to_1_yen": 30000,
-    "upgrade_cost_1_to_2_yen": 10000,
-    "firing_cost_yen": 270000,
+    "hiring_cost_yen": 290000,
+    "upgrade_cost_0_to_1_yen": 230000,
+    "upgrade_cost_1_to_2_yen": 210000,
+    "firing_cost_yen": 548250,
     "tier_0_reward": [
       {
         "delta": 2,
@@ -531,9 +554,9 @@
     "gift_dislikes": [
       "SH27"
     ],
-    "gift_like_loyalty": 8,
-    "gift_neutral_loyalty": 2,
-    "gift_dislike_loyalty": -3
+    "gift_like_loyalty": 4,
+    "gift_neutral_loyalty": 1,
+    "gift_dislike_loyalty": -1
   },
   {
     "staff_id": "SF14",
@@ -541,11 +564,20 @@
     "name": "Honoka Richardson",
     "starting_tier": 1,
     "highest_tier": 2,
-    "hiring_cost_yen": 100000,
+    "hiring_cost_yen": 300000,
     "upgrade_cost_0_to_1_yen": null,
-    "upgrade_cost_1_to_2_yen": 25000,
-    "firing_cost_yen": 300000,
-    "tier_0_reward": null,
+    "upgrade_cost_1_to_2_yen": 225000,
+    "firing_cost_yen": 178500,
+    "tier_0_reward": [
+      {
+        "delta": 1,
+        "target": "BO19"
+      },
+      {
+        "delta": 1,
+        "target": "BO20"
+      }
+    ],
     "tier_1_reward": [
       {
         "delta": 2,
@@ -575,9 +607,9 @@
     "gift_dislikes": [
       "SH29"
     ],
-    "gift_like_loyalty": 10,
-    "gift_neutral_loyalty": 3,
-    "gift_dislike_loyalty": -6
+    "gift_like_loyalty": 5,
+    "gift_neutral_loyalty": 1,
+    "gift_dislike_loyalty": -3
   },
   {
     "staff_id": "SF15",
@@ -585,10 +617,10 @@
     "name": "Miharu Daitani",
     "starting_tier": 0,
     "highest_tier": 0,
-    "hiring_cost_yen": 40000,
+    "hiring_cost_yen": 240000,
     "upgrade_cost_0_to_1_yen": null,
     "upgrade_cost_1_to_2_yen": null,
-    "firing_cost_yen": 120000,
+    "firing_cost_yen": 153000,
     "tier_0_reward": [
       {
         "delta": 2,
@@ -606,9 +638,9 @@
     "gift_dislikes": [
       "SH31"
     ],
-    "gift_like_loyalty": 12,
-    "gift_neutral_loyalty": 4,
-    "gift_dislike_loyalty": -2
+    "gift_like_loyalty": 6,
+    "gift_neutral_loyalty": 2,
+    "gift_dislike_loyalty": -1
   },
   {
     "staff_id": "SF16",
@@ -616,10 +648,10 @@
     "name": "Hiroki Shitamachi",
     "starting_tier": 0,
     "highest_tier": 1,
-    "hiring_cost_yen": 30000,
-    "upgrade_cost_0_to_1_yen": 60000,
+    "hiring_cost_yen": 230000,
+    "upgrade_cost_0_to_1_yen": 260000,
     "upgrade_cost_1_to_2_yen": null,
-    "firing_cost_yen": 90000,
+    "firing_cost_yen": 369750,
     "tier_0_reward": [
       {
         "delta": 2,
@@ -646,9 +678,9 @@
     "gift_dislikes": [
       "SH33"
     ],
-    "gift_like_loyalty": 15,
-    "gift_neutral_loyalty": 5,
-    "gift_dislike_loyalty": -5
+    "gift_like_loyalty": 8,
+    "gift_neutral_loyalty": 2,
+    "gift_dislike_loyalty": -2
   },
   {
     "staff_id": "SF17",
@@ -656,10 +688,10 @@
     "name": "Grant Stark",
     "starting_tier": 0,
     "highest_tier": 1,
-    "hiring_cost_yen": 30000,
-    "upgrade_cost_0_to_1_yen": 60000,
+    "hiring_cost_yen": 230000,
+    "upgrade_cost_0_to_1_yen": 260000,
     "upgrade_cost_1_to_2_yen": null,
-    "firing_cost_yen": 90000,
+    "firing_cost_yen": 369750,
     "tier_0_reward": [
       {
         "delta": 2,
@@ -686,9 +718,9 @@
     "gift_dislikes": [
       "SH26"
     ],
-    "gift_like_loyalty": 8,
-    "gift_neutral_loyalty": 2,
-    "gift_dislike_loyalty": -8
+    "gift_like_loyalty": 4,
+    "gift_neutral_loyalty": 1,
+    "gift_dislike_loyalty": -4
   },
   {
     "staff_id": "SF18",
@@ -696,10 +728,10 @@
     "name": "Leo Vargar",
     "starting_tier": 0,
     "highest_tier": 2,
-    "hiring_cost_yen": 50000,
-    "upgrade_cost_0_to_1_yen": 30000,
-    "upgrade_cost_1_to_2_yen": 50000,
-    "firing_cost_yen": 150000,
+    "hiring_cost_yen": 250000,
+    "upgrade_cost_0_to_1_yen": 230000,
+    "upgrade_cost_1_to_2_yen": 250000,
+    "firing_cost_yen": 565250,
     "tier_0_reward": [
       {
         "delta": 2,
@@ -739,9 +771,9 @@
     "gift_dislikes": [
       "SH28"
     ],
-    "gift_like_loyalty": 10,
-    "gift_neutral_loyalty": 3,
-    "gift_dislike_loyalty": -4
+    "gift_like_loyalty": 5,
+    "gift_neutral_loyalty": 1,
+    "gift_dislike_loyalty": -2
   },
   {
     "staff_id": "SF19",
@@ -749,11 +781,20 @@
     "name": "Kanima Namamura",
     "starting_tier": 1,
     "highest_tier": 1,
-    "hiring_cost_yen": 75000,
+    "hiring_cost_yen": 275000,
     "upgrade_cost_0_to_1_yen": null,
     "upgrade_cost_1_to_2_yen": null,
-    "firing_cost_yen": 225000,
-    "tier_0_reward": null,
+    "firing_cost_yen": 167875,
+    "tier_0_reward": [
+      {
+        "delta": 1,
+        "target": "BO28"
+      },
+      {
+        "delta": 1,
+        "target": "BO30"
+      }
+    ],
     "tier_1_reward": [
       {
         "delta": 2,
@@ -774,9 +815,9 @@
     "gift_dislikes": [
       "SH30"
     ],
-    "gift_like_loyalty": 12,
-    "gift_neutral_loyalty": 4,
-    "gift_dislike_loyalty": -7
+    "gift_like_loyalty": 6,
+    "gift_neutral_loyalty": 2,
+    "gift_dislike_loyalty": -3
   },
   {
     "staff_id": "SF20",
@@ -784,10 +825,10 @@
     "name": "Haruka Kamikawa",
     "starting_tier": 0,
     "highest_tier": 2,
-    "hiring_cost_yen": 90000,
-    "upgrade_cost_0_to_1_yen": 30000,
-    "upgrade_cost_1_to_2_yen": 10000,
-    "firing_cost_yen": 270000,
+    "hiring_cost_yen": 290000,
+    "upgrade_cost_0_to_1_yen": 230000,
+    "upgrade_cost_1_to_2_yen": 210000,
+    "firing_cost_yen": 548250,
     "tier_0_reward": [
       {
         "delta": 2,
@@ -827,9 +868,9 @@
     "gift_dislikes": [
       "SH32"
     ],
-    "gift_like_loyalty": 15,
-    "gift_neutral_loyalty": 5,
-    "gift_dislike_loyalty": -3
+    "gift_like_loyalty": 6,
+    "gift_neutral_loyalty": 3,
+    "gift_dislike_loyalty": -2
   },
   {
     "staff_id": "SF21",
@@ -837,12 +878,11 @@
     "name": "Ari Inamu",
     "starting_tier": 1,
     "highest_tier": 2,
-    "hiring_cost_yen": 100000,
+    "hiring_cost_yen": 300000,
     "upgrade_cost_0_to_1_yen": null,
-    "upgrade_cost_1_to_2_yen": 25000,
-    "firing_cost_yen": 300000,
-    "tier_0_reward": null,
-    "tier_1_reward": [
+    "upgrade_cost_1_to_2_yen": 225000,
+    "firing_cost_yen": 178500,
+    "tier_0_reward": [
       {
         "delta": 2,
         "target": "BO25"
@@ -850,6 +890,12 @@
       {
         "delta": 2,
         "target": "BO03"
+      }
+    ],
+    "tier_1_reward": [
+      {
+        "delta": 1,
+        "target": "BO25"
       }
     ],
     "tier_2_reward": [
@@ -871,8 +917,239 @@
     "gift_dislikes": [
       "SH25"
     ],
-    "gift_like_loyalty": 8,
+    "gift_like_loyalty": 4,
+    "gift_neutral_loyalty": 1,
+    "gift_dislike_loyalty": -3
+  },
+  {
+    "staff_id": "SF22",
+    "role": "Chief of Staff",
+    "name": "Suiko Yutaka",
+    "starting_tier": 0,
+    "highest_tier": 2,
+    "hiring_cost_yen": 300000,
+    "upgrade_cost_0_to_1_yen": 300000,
+    "upgrade_cost_1_to_2_yen": 300000,
+    "firing_cost_yen": 688500,
+    "tier_0_reward": [
+      {
+        "delta": 1,
+        "target": "SH04"
+      },
+      {
+        "delta": 1,
+        "target": "SH05"
+      },
+      {
+        "delta": 1,
+        "target": "SH42"
+      },
+      {
+        "delta": 3,
+        "target": "BO07"
+      }
+    ],
+    "tier_1_reward": [
+      {
+        "delta": 2,
+        "target": "SH04"
+      },
+      {
+        "delta": 2,
+        "target": "SH05"
+      },
+      {
+        "delta": 2,
+        "target": "SH42"
+      },
+      {
+        "delta": 2,
+        "target": "BO07"
+      }
+    ],
+    "tier_2_reward": [
+      {
+        "delta": 2,
+        "target": "SH04"
+      },
+      {
+        "delta": 2,
+        "target": "SH05"
+      },
+      {
+        "delta": 1,
+        "target": "SH42"
+      },
+      {
+        "delta": 1,
+        "target": "BO07"
+      }
+    ],
+    "biography": "Suiko was responsible for organizing a three-party agreement involving Yezo deep sea fishing companies, the Republic of Korea, and Japan, which resulted in mutual oversight of  fry release, adaptive quotas, and resource pooling.",
+    "role_flavor": "She made a name steering through rough seas of conference room negotiations and being a competent captain to her crew.",
+    "gift_likes": [
+      "SH27",
+      "SH28"
+    ],
+    "gift_dislikes": [
+      "SH32"
+    ],
+    "gift_like_loyalty": 5,
     "gift_neutral_loyalty": 2,
-    "gift_dislike_loyalty": -6
+    "gift_dislike_loyalty": -3
+  },
+  {
+    "staff_id": "SF23",
+    "role": "Chief of Staff",
+    "name": "Jitō Sumera",
+    "starting_tier": 0,
+    "highest_tier": 2,
+    "hiring_cost_yen": 300000,
+    "upgrade_cost_0_to_1_yen": 300000,
+    "upgrade_cost_1_to_2_yen": 300000,
+    "firing_cost_yen": 688500,
+    "tier_0_reward": [
+      {
+        "delta": 1,
+        "target": "SH40"
+      },
+      {
+        "delta": 1,
+        "target": "SH43"
+      }
+    ],
+    "tier_1_reward": [
+      {
+        "delta": 1,
+        "target": "SH04"
+      },
+      {
+        "delta": 1,
+        "target": "SH40"
+      },
+      {
+        "delta": 1,
+        "target": "SH43"
+      },
+      {
+        "delta": 2,
+        "target": "BO16"
+      },
+      {
+        "delta": 2,
+        "target": "BO21"
+      }
+    ],
+    "tier_2_reward": [
+      {
+        "delta": 1,
+        "target": "SH04"
+      },
+      {
+        "delta": 1,
+        "target": "SH40"
+      },
+      {
+        "delta": 1,
+        "target": "SH43"
+      },
+      {
+        "delta": 1,
+        "target": "BO16"
+      },
+      {
+        "delta": 1,
+        "target": "BO21"
+      }
+    ],
+    "biography": "Jitō rose the ranks of local and prefectural government office management by keeping her true colors hidden until it was her time to shine and rise to the occasion, after all of the men in the room failed.",
+    "role_flavor": "She can see patterns before others such as linking emerging technology and trends to effective social service provision. Staff rally behind her as a model problem solver.",
+    "gift_likes": [
+      "SH26",
+      "SH32"
+    ],
+    "gift_dislikes": [
+      "SH30"
+    ],
+    "gift_like_loyalty": 3,
+    "gift_neutral_loyalty": 2,
+    "gift_dislike_loyalty": -5
+  },
+  {
+    "staff_id": "SF24",
+    "role": "Chief of Staff",
+    "name": "Saimei Subera",
+    "starting_tier": 0,
+    "highest_tier": 2,
+    "hiring_cost_yen": 300000,
+    "upgrade_cost_0_to_1_yen": 300000,
+    "upgrade_cost_1_to_2_yen": 300000,
+    "firing_cost_yen": 688500,
+    "tier_0_reward": [
+      {
+        "delta": 2,
+        "target": "SH40"
+      },
+      {
+        "delta": 1,
+        "target": "SH44"
+      }
+    ],
+    "tier_1_reward": [
+      {
+        "delta": 1,
+        "target": "SH05"
+      },
+      {
+        "delta": 2,
+        "target": "SH40"
+      },
+      {
+        "delta": 1,
+        "target": "SH44"
+      },
+      {
+        "delta": 2,
+        "target": "BO19"
+      },
+      {
+        "delta": 2,
+        "target": "BO22"
+      }
+    ],
+    "tier_2_reward": [
+      {
+        "delta": 1,
+        "target": "SH05"
+      },
+      {
+        "delta": 2,
+        "target": "SH40"
+      },
+      {
+        "delta": 1,
+        "target": "SH44"
+      },
+      {
+        "delta": 1,
+        "target": "BO19"
+      },
+      {
+        "delta": 1,
+        "target": "BO22"
+      }
+    ],
+    "biography": "Through college and her numerous part-time jobs Saimei was gently removed from duties. Without fail, Saimei always found time to volunteer at her local temple and servicemembers' retirement home. Then one day, when shadowing a member of parliament, all of her life's experience clicked into place.",
+    "role_flavor": "Everyone seems to know Saimei from a prior failure that she later rectified through unrelenting study, dialogue, and management prowess.",
+    "gift_likes": [
+      "SH25",
+      "SH31"
+    ],
+    "gift_dislikes": [
+      "SH29"
+    ],
+    "gift_like_loyalty": 7,
+    "gift_neutral_loyalty": 0,
+    "gift_dislike_loyalty": 0
   }
 ]

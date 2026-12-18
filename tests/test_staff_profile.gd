@@ -68,3 +68,12 @@ func test_every_real_candidate_builds_a_profile_with_no_blank_lines() -> void:
 			for line: String in entry["lines"]:
 				assert_false(line.strip_edges().is_empty())
 				assert_false(line.contains("{"), "an unfilled placeholder in '%s'" % line)
+
+
+func test_an_item_reward_line_names_the_count_and_the_item() -> void:
+	var lines := StaffProfile.reward_lines([{"delta": 2, "target": "SH04"}], DataDB.boosters, DataDB.segments,
+		Text.phrase(), DataDB.shop)
+	assert_eq(lines.size(), 1)
+	assert_true(lines[0].contains("2"), "the count")
+	assert_true(lines[0].contains(str(DataDB.get_shop_item("SH04")["name"])), "the item's own name")
+

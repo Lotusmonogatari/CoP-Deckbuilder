@@ -9,11 +9,15 @@
     "highest_tier": 1,
     "biography": "A campaign organizer.",
     "role_flavor": "Runs the campaign's volunteers and its schedule.",
-    "gift_likes": null,
-    "gift_dislikes": null,
-    "gift_like_loyalty": null,
-    "gift_neutral_loyalty": null,
-    "gift_dislike_loyalty": null,
+    "gift_likes": [
+      "SH31"
+    ],
+    "gift_dislikes": [
+      "SH27"
+    ],
+    "gift_like_loyalty": 3,
+    "gift_neutral_loyalty": 0,
+    "gift_dislike_loyalty": -2,
     "available": "office",
     "note": null
   },
@@ -27,11 +31,15 @@
     "highest_tier": 2,
     "biography": "A campaign organizer.",
     "role_flavor": "Runs the campaign's volunteers and its schedule.",
-    "gift_likes": null,
-    "gift_dislikes": null,
-    "gift_like_loyalty": null,
-    "gift_neutral_loyalty": null,
-    "gift_dislike_loyalty": null,
+    "gift_likes": [
+      "SH32"
+    ],
+    "gift_dislikes": [
+      "SH31"
+    ],
+    "gift_like_loyalty": 2,
+    "gift_neutral_loyalty": 0,
+    "gift_dislike_loyalty": -3,
     "available": "chain",
     "note": null
   },
@@ -45,11 +53,15 @@
     "highest_tier": 1,
     "biography": "A campaign fundraiser.",
     "role_flavor": "Raises the money the campaign runs on.",
-    "gift_likes": null,
-    "gift_dislikes": null,
-    "gift_like_loyalty": null,
-    "gift_neutral_loyalty": null,
-    "gift_dislike_loyalty": null,
+    "gift_likes": [
+      "SH26"
+    ],
+    "gift_dislikes": [
+      "SH25"
+    ],
+    "gift_like_loyalty": 3,
+    "gift_neutral_loyalty": 0,
+    "gift_dislike_loyalty": -2,
     "available": "office",
     "note": null
   },
@@ -63,11 +75,15 @@
     "highest_tier": 2,
     "biography": "A campaign fundraiser.",
     "role_flavor": "Raises the money the campaign runs on.",
-    "gift_likes": null,
-    "gift_dislikes": null,
-    "gift_like_loyalty": null,
-    "gift_neutral_loyalty": null,
-    "gift_dislike_loyalty": null,
+    "gift_likes": [
+      "SH30"
+    ],
+    "gift_dislikes": [
+      "SH26"
+    ],
+    "gift_like_loyalty": 2,
+    "gift_neutral_loyalty": 0,
+    "gift_dislike_loyalty": -3,
     "available": "chain",
     "note": null
   },
@@ -81,11 +97,15 @@
     "highest_tier": 1,
     "biography": "A campaign van announcer.",
     "role_flavor": "Speaks for the campaign from the van.",
-    "gift_likes": null,
-    "gift_dislikes": null,
-    "gift_like_loyalty": null,
-    "gift_neutral_loyalty": null,
-    "gift_dislike_loyalty": null,
+    "gift_likes": [
+      "SH29"
+    ],
+    "gift_dislikes": [
+      "SH28"
+    ],
+    "gift_like_loyalty": 3,
+    "gift_neutral_loyalty": 0,
+    "gift_dislike_loyalty": -2,
     "available": "office",
     "note": null
   },
@@ -99,11 +119,15 @@
     "highest_tier": 2,
     "biography": "A campaign van announcer.",
     "role_flavor": "Speaks for the campaign from the van.",
-    "gift_likes": null,
-    "gift_dislikes": null,
-    "gift_like_loyalty": null,
-    "gift_neutral_loyalty": null,
-    "gift_dislike_loyalty": null,
+    "gift_likes": [
+      "SH33"
+    ],
+    "gift_dislikes": [
+      "SH32"
+    ],
+    "gift_like_loyalty": 2,
+    "gift_neutral_loyalty": 0,
+    "gift_dislike_loyalty": -3,
     "available": "chain",
     "note": null
   }

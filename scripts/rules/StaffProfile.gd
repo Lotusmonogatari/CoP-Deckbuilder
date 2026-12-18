@@ -20,7 +20,7 @@ extends RefCounted
 ## `boosters` and `segments` are the data rows (for the names), `words` the
 ## wording table; nothing here reaches for an autoload.
 static func tiers(candidate: Dictionary, boosters: Array, segments: Array,
-		words: Phrase) -> Array[Dictionary]:
+		words: Phrase, items: Array = []) -> Array[Dictionary]:
 	var found: Array[Dictionary] = []
 	var first := int(candidate.get("starting_tier", 0))
 	var last := maxi(int(candidate.get("highest_tier", 0)), first)
@@ -33,7 +33,7 @@ static func tiers(candidate: Dictionary, boosters: Array, segments: Array,
 			"tier": tier,
 			"on_hire": tier == first,
 			"cost": cost,
-			"lines": reward_lines(candidate.get("tier_%d_reward" % tier), boosters, segments, words),
+			"lines": reward_lines(candidate.get("tier_%d_reward" % tier), boosters, segments, words, items),
 		})
 	return found
 
@@ -41,7 +41,7 @@ static func tiers(candidate: Dictionary, boosters: Array, segments: Array,
 ## The bonus lines for one tier's reward list. A tier with no reward says so,
 ## rather than showing an empty gap that looks like missing text.
 static func reward_lines(rewards: Variant, boosters: Array, segments: Array,
-		words: Phrase) -> Array[String]:
+		words: Phrase, items: Array = []) -> Array[String]:
 	var lines: Array[String] = []
 	if rewards is Array:
 		for reward: Variant in rewards:
@@ -55,6 +55,9 @@ static func reward_lines(rewards: Variant, boosters: Array, segments: Array,
 			elif target.begins_with("SG"):
 				lines.append(words.say("staff.reward_segment",
 					{"delta": delta, "name": _name_of(target, "segment_id", segments)}))
+			elif target.begins_with("SH"):
+				lines.append(words.say("staff.reward_item",
+					{"count": str(int((reward as Dictionary).get("delta", 0))), "name": _name_of(target, "item_id", items, "name")}))
 	if lines.is_empty():
 		lines.append(words.say("staff.reward_none"))
 	return lines
@@ -62,8 +65,8 @@ static func reward_lines(rewards: Variant, boosters: Array, segments: Array,
 
 ## An organisation's or audience group's own name, or its ID where the data
 ## has no row (the usual placeholder bargain, never a blank).
-static func _name_of(id: String, key: String, rows: Array) -> String:
+static func _name_of(id: String, key: String, rows: Array, name_key: String = "name_en") -> String:
 	for row: Variant in rows:
 		if row is Dictionary and str((row as Dictionary).get(key, "")) == id:
-			return str((row as Dictionary).get("name_en", id))
+			return str((row as Dictionary).get(name_key, id))
 	return id

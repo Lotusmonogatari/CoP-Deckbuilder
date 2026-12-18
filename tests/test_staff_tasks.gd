@@ -46,13 +46,35 @@ func test_sixty_four_tasks_in_eight_icon_families_of_eight() -> void:
 	assert_gte(icons.size(), 8, "at least the eight icon families")
 
 
-func test_every_task_has_one_strong_fair_and_poor_role() -> void:
+func test_every_task_names_each_staff_role_at_most_once() -> void:
+	# Strong, Fair and Poor are required; a second middle column ("Moderate
+	# Fit") holds the fourth role (Chief of Staff). A role left out reads as fair.
+	var staff_roles := {}
+	for row: Dictionary in DataDB.staff:
+		staff_roles[str(row["role"])] = true
 	for task: Dictionary in DataDB.staff_tasks:
 		if task["kind"] == "time_off":
 			continue
-		var roles := [task["strong_role"], task["fair_role"], task["poor_role"]]
-		roles.sort()
-		assert_eq(roles, [D, M, R], str(task["task_id"]))
+		var named: Array = []
+		for key: String in ["strong_role", "fair_role", "moderate_role", "poor_role"]:
+			if task.get(key) != null and str(task[key]) != "":
+				named.append(str(task[key]))
+		var seen := {}
+		for role: String in named:
+			assert_true(staff_roles.has(role), "%s names a real role" % task["task_id"])
+			assert_false(seen.has(role), "%s names %s once" % [task["task_id"], role])
+			seen[role] = true
+		assert_gte(named.size(), 3, str(task["task_id"]))
+
+
+func test_a_moderate_fit_role_counts_as_fair_and_a_missing_role_too() -> void:
+	var task := {"kind": "plain", "strong_role": D, "fair_role": M, "moderate_role": "Chief of Staff", "poor_role": R}
+	assert_eq(StaffTasks.fit_of(task, "Chief of Staff"), StaffTasks.FAIR)
+	assert_eq(StaffTasks.fit_of(task, M), StaffTasks.FAIR)
+	assert_eq(StaffTasks.fit_of(task, D), StaffTasks.STRONG)
+	assert_eq(StaffTasks.fit_of(task, R), StaffTasks.POOR)
+	task.erase("moderate_role")
+	assert_eq(StaffTasks.fit_of(task, "Chief of Staff"), StaffTasks.FAIR, "a role the task leaves out is fair")
 
 
 func test_each_icon_family_has_one_one_word_name() -> void:
@@ -500,3 +522,16 @@ func test_the_day_state_survives_a_save() -> void:
 	GameState.load_save(saved)
 	assert_eq(GameState.staff_day_pool.size(), 8)
 	assert_eq(GameState.staff_day_plan.size(), 1)
+
+
+# --- one-time item gifts from a staff rank ("+1 of SH04") --------------------
+
+func test_a_staff_rank_hands_over_its_items_once_for_the_whole_run() -> void:
+	var candidate := {"staff_id": "SFX", "tier_0_reward": [{"delta": 2, "target": "SH04"}]}
+	var before := GameState.item_count("SH04")
+	GameState._apply_staff_reward(candidate, 0)
+	assert_eq(GameState.item_count("SH04"), before + 2)
+	GameState._apply_staff_reward(candidate, 0)
+	assert_eq(GameState.item_count("SH04"), before + 2, "rehiring or buying the rank again gives nothing more")
+	GameState._apply_staff_reward(candidate, 0, -1)
+	assert_eq(GameState.item_count("SH04"), before + 2, "losing the rank never takes the gift back")

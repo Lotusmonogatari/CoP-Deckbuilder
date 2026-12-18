@@ -237,6 +237,10 @@ var staff_weeks: Dictionary = {}
 var staff_quit: Dictionary = {}
 var staff_raise_pay: Dictionary = {}
 var staff_thanked: Dictionary = {}
+## One-time item gifts from staff ranks ("+1 of SH04"), keyed "SF22:0": given once
+## per person per rank for the whole run, so firing, rehiring or losing a rank
+## and buying it again never hands the item over twice.
+var staff_item_gifts: Dictionary = {}
 var staff_week_tasks: Dictionary = {}
 var staff_last_week: Dictionary = {}
 
@@ -730,7 +734,7 @@ const _SAVED_FIELDS := [
 	"owned_cosmetic_packages", "active_cosmetics",
 	"inventory", "item_uses", "shop_bought_this_level", "card_draw",
 	"pending_stage_bonuses", "pending_level_bonuses", "level_bonuses",
-	"booster_standing", "segment_favorability", "party_standing", "staff_hired", "staff_extra", "staff_slot_buys", "staff_fired", "staff_loyalty", "staff_invested", "staff_weeks", "staff_quit", "staff_raise_pay", "staff_thanked", "staff_week_tasks", "staff_last_week", "staff_day_key", "staff_day_blocks_total", "staff_day_pool", "staff_day_plan", "staff_day_confirmed", "staff_day_delegated", "staff_full_days", "staff_report_pending", "staff_day_items", "staff_pool_mods", "staff_office_items", "staff_day_reasons", "staff_day_max", "staff_day_adds", "staff_day_shuffles", "staff_taste_known", "vote_unknown_percent", "vote_briefed", "vote_read",
+	"booster_standing", "segment_favorability", "party_standing", "staff_hired", "staff_extra", "staff_slot_buys", "staff_fired", "staff_loyalty", "staff_invested", "staff_weeks", "staff_quit", "staff_raise_pay", "staff_thanked", "staff_item_gifts", "staff_week_tasks", "staff_last_week", "staff_day_key", "staff_day_blocks_total", "staff_day_pool", "staff_day_plan", "staff_day_confirmed", "staff_day_delegated", "staff_full_days", "staff_report_pending", "staff_day_items", "staff_pool_mods", "staff_office_items", "staff_day_reasons", "staff_day_max", "staff_day_adds", "staff_day_shuffles", "staff_taste_known", "vote_unknown_percent", "vote_briefed", "vote_read",
 	"levels_unlocked", "levels_completed_count", "level_last_completed_at", "levels_cleared", "level_cleared_units", "timed_bonuses", "modifier_expires", "last_decay_at", "booster_moved_in_period",
 	"staff_recruitment_tier", "funds_cap_bonus", "deck_size_bonus", "deck_expansions",
 	"town_hall_active", "steering_committee_active", "funding_frozen_active", "time_units", "calendar", "week_funds_earned", "dues_balance", "awareness", "awareness_streaks", "election_strength", "xp_earned_total", "campaign_fund", "campaign_capital", "venues_opened", "campaign_staff_hired", "campaign_staff_unlocked", "campaign_van_tier", "campaign_actions_week", "campaign_staff_weeks", "campaign_howto_seen", "campaign_banners_shown", "campaign_moments_week", "campaign_moment_open", "campaign_draw_day", "scene_cooldowns", "scene_colleagues", "campaign_challenges", "campaign_favors", "van_speech_done", "trims_done", "staff_mentored", "staff_pepped", "rush_day", "suit_plays", "segment_debits", "decay_holds", "hold_streaks", "cap_calls_done", "awareness_paid_months", "funds_cap_petitions", "selection_results", "campaign_polls", "campaign_last_poll", "campaign_poll_parts", "campaign_poll_late", "campaign_office_opened_on", "election_results", "event_last_at", "discovered_levels", "dated_events_done", "decision_log", "pending_activations", "scene_runtime", "whip_picks", "whip_locks", "run_seed", "venue_days", "venue_heard_once", "venue_activity_log", "venue_activity_totals", "staff_activity_hours", "overheard_moves", "overheard_fired", "overheard_recent", "venue_choice_rolls", "codex_found", "room_files", "held_tips", "special_levels", "special_forced",
@@ -1086,6 +1090,7 @@ func reset_staff() -> void:
 	staff_quit = {}
 	staff_raise_pay = {}
 	staff_thanked = {}
+	staff_item_gifts = {}
 	staff_week_tasks = {}
 	staff_last_week = {}
 	_staff_clear_day()
@@ -2284,6 +2289,13 @@ func _apply_staff_reward(candidate: Dictionary, tier: int, sign: int = 1) -> voi
 			_under_cause(Text.say("record.cause_staff"), func() -> void: _apply_booster_delta(target, delta))
 		elif target.begins_with("SG"):
 			_apply_segment_delta(target, delta)
+		elif target.begins_with("SH") and sign > 0 and delta > 0:
+			# "+1 of SH04": a one-time gift of shop items (Cameron, 2026-12-18).
+			# Never taken back, and never given twice for the same person and rank.
+			var gift_key := "%s:%d:%s" % [str(candidate.get("staff_id", "")), tier, target]
+			if not bool(staff_item_gifts.get(gift_key, false)):
+				staff_item_gifts[gift_key] = true
+				add_item(target, delta)
 
 
 ## Replaces the deck, if the new one is legal.

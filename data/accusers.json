@@ -834,7 +834,7 @@
   {
     "accuser_id": "AC65",
     "accuser": "Umi Sorazami",
-    "gender": null,
+    "gender": "Female",
     "title": "Lobbyist",
     "group": "Aomori Coastal Town Coalition",
     "tracked_org": "BO07",
@@ -843,5 +843,18 @@
     "group_jp": "青森県沿岸都市連合",
     "region": "Aomori",
     "manner": "Patient and exact; speaks in tide tables and takes notes at every meeting"
+  },
+  {
+    "accuser_id": "AC66",
+    "accuser": "Chimi Suga",
+    "gender": "Female",
+    "title": "Lobbyist",
+    "group": "Peaches from Peace G.K.",
+    "tracked_org": "BO10",
+    "name_jp": "菅ちみ",
+    "romaji": "Suga Chimi",
+    "group_jp": "平和で桃",
+    "region": "Hokkaidō",
+    "manner": "Direct; firm and unrelenting pressure on her target"
   }
 ]

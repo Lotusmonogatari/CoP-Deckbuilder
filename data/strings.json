@@ -14117,5 +14117,12 @@
     "english": "You say you need a moment. The statement is read without you.",
     "placeholders": null,
     "notes": "Claude's draft 2026-12-17"
+  },
+  {
+    "key": "staff.reward_item",
+    "where": "Office · Staff Profile, a bonus line for a gift of an item",
+    "english": "One-time gift: {count} of {name}",
+    "placeholders": "count, name",
+    "notes": "A rank that hands over shop items once, the first time it is reached. {count} is how many."
   }
 ]
