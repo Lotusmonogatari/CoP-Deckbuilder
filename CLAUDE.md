@@ -212,3 +212,4 @@ How the code is organised (autoloads, the rules-versus-screens split, the battle
 - Gender column (M/F/G) on Visitors and Area Characters; reaction lines use pronoun slots (2026-12-17, Cameron; branch `claude/clever-goodall-aagrc8`)
 - Visitor replies merged into cohesive thoughts: about 1,360 clipped replies rewritten (2026-12-18, Cameron; branch `claude/clever-goodall-aagrc8`)
 - Staff rewards can give a one-time item (+N of SH##); Moderate Fit column for the Chief of Staff (2026-12-18, Cameron; branch `claude/clever-goodall-aagrc8`)
+- Chief of Staff lines, dish pictures on meal cards, no blank Japanese, tests off typed numbers, performance findings (2026-12-18, Cameron; branch `claude/clever-goodall-aagrc8`)
