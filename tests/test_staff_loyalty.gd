@@ -10,6 +10,16 @@ func before_each() -> void:
 	GameState.staff_recruitment_tier = 2
 
 
+## What a hired person's wage is: the wage percent of their hiring price (plus
+## any upgrades paid), read from the data so a price change never breaks a test.
+func _wage_for(invested: int, raised: bool = false) -> int:
+	return StaffLoyalty.wage(invested, raised)
+
+
+func _hire_price(staff_id: String) -> int:
+	return int(DataDB.get_staff(staff_id)["hiring_cost_yen"])
+
+
 func _hire(staff_id: String) -> void:
 	assert_eq(GameState.hire_staff(staff_id), "", "hired " + staff_id)
 
@@ -109,9 +119,9 @@ func test_a_restless_person_does_strong_work_as_fair() -> void:
 	assert_eq(StaffLoyalty.weakened_fit("strong", 60), "strong")
 
 
-func test_severance_is_three_times_the_hiring_price() -> void:
+func test_severance_is_the_firing_cost_the_workbook_names() -> void:
 	var hana := DataDB.get_staff("SF01")
-	assert_eq(Ledger.staff_firing_cost(hana), 120000)
+	assert_eq(Ledger.staff_firing_cost(hana), int(hana["firing_cost_yen"]))
 
 
 # --- the week end in a real run --------------------------------------------
@@ -121,8 +131,9 @@ func test_wages_are_paid_after_dues_and_loyalty_rises() -> void:
 	GameState.booster_standing["BO21"] = 60   # an ally you treat well
 	var before := int(GameState.meta["Funds"])
 	var report := GameState._settle_staff_week()
-	assert_eq(int(report["paid_total"]), 4000)
-	assert_eq(int(GameState.meta["Funds"]), before - 4000)
+	var wage := _wage_for(_hire_price("SF01"))
+	assert_eq(int(report["paid_total"]), wage)
+	assert_eq(int(GameState.meta["Funds"]), before - wage)
 	assert_gt(GameState.staff_loyalty_of("SF01"), 30, "paid on time: Loyalty up")
 
 
@@ -169,10 +180,12 @@ func test_a_lost_rank_takes_its_rewards_back_and_can_be_bought_again() -> void:
 
 func test_upgrades_count_toward_the_wage() -> void:
 	_hire("SF02")
-	assert_eq(GameState.staff_wage_of("SF02"), 3000)
+	var hire := _hire_price("SF02")
+	assert_eq(GameState.staff_wage_of("SF02"), _wage_for(hire))
 	GameState.staff_loyalty["SF02"] = 60
 	assert_eq(GameState.upgrade_staff_member("SF02"), "")
-	assert_eq(GameState.staff_wage_of("SF02"), 9000, "30,000 hire plus 60,000 upgrade is 90,000, and the wage 10% of it")
+	var upgrade := int(DataDB.get_staff("SF02")["upgrade_cost_0_to_1_yen"])
+	assert_eq(GameState.staff_wage_of("SF02"), _wage_for(hire + upgrade), "the hire price plus the upgrade, and the wage a share of it")
 
 
 func test_a_restless_person_will_not_take_a_promotion() -> void:
@@ -186,7 +199,7 @@ func test_raise_pay_costs_more_and_pays_loyalty_once_a_week() -> void:
 	_hire("SF01")
 	assert_eq(GameState.raise_pay("SF01"), "")
 	assert_eq(GameState.staff_loyalty_of("SF01"), 60)
-	assert_eq(GameState.staff_wage_of("SF01"), 6000)
+	assert_eq(GameState.staff_wage_of("SF01"), _wage_for(_hire_price("SF01"), true))
 	assert_ne(GameState.raise_pay("SF01"), "", "once a week")
 
 
@@ -205,7 +218,7 @@ func test_an_old_save_gets_loyalty_and_invested_filled_in() -> void:
 	GameState.staff_invested = {}
 	GameState.sanitize_loaded_run()
 	assert_eq(GameState.staff_loyalty_of("SF01"), 50)
-	assert_eq(int(GameState.staff_invested["SF01"]), 40000)
+	assert_eq(int(GameState.staff_invested["SF01"]), _hire_price("SF01"))
 
 
 func test_loyalty_survives_a_save_round_trip() -> void:

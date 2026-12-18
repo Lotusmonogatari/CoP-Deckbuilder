@@ -8,7 +8,7 @@ extends GutTest
 func before_each() -> void:
 	GameState.start_new_run("PC01")
 	GameState.staff_recruitment_tier = 9
-	GameState.meta["Funds"] = 1000000
+	GameState.meta["Funds"] = 2000000
 	GameState.meta["Reputation"] = 50
 	GameState.xp = 500
 
@@ -48,7 +48,7 @@ func test_it_is_refused_when_reputation_is_short_and_says_so() -> void:
 	assert_false(result["ok"])
 	assert_string_contains(str(result["message"]), "Reputation")
 	assert_eq(GameState.staff_slots(), 1)
-	assert_eq(int(GameState.meta["Funds"]), 1000000, "nothing was charged")
+	assert_eq(int(GameState.meta["Funds"]), 2000000, "nothing was charged")
 
 
 func test_it_can_be_bought_up_to_the_balance_limit_and_no_more() -> void:
@@ -56,7 +56,7 @@ func test_it_can_be_bought_up_to_the_balance_limit_and_no_more() -> void:
 	for i in limit:
 		assert_true(GameState.buy_staff_slots("SH35")["ok"])
 		GameState.xp = 500
-		GameState.meta["Funds"] = 1000000
+		GameState.meta["Funds"] = 2000000
 		GameState.meta["Reputation"] = 50
 	assert_false(GameState.buy_staff_slots("SH35")["ok"])
 	assert_true(GameState.staff_slots_maxed())

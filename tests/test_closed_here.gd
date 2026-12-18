@@ -26,6 +26,8 @@ func test_the_moved_card_names_the_speaker_and_what_is_closed() -> void:
 	DataDB.clear_runtime()
 	GameState.start_new_run("PC01")
 	GameState.awaiting_new_game = false
+	GameState.meta["Funds"] = 2000000   # staff prices rose with the 2026-12-18 staff data
+	GameState.staff_recruitment_tier = 2
 	GameState.hire_staff(str(DataDB.staff[0].get("staff_id", "")))
 	GameState.office_location = Offices.CAPITOL
 	var office := (load("res://scenes/office_hours/OfficeScreen.tscn") as PackedScene).instantiate() as Control

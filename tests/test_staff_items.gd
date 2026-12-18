@@ -5,7 +5,7 @@ extends GutTest
 func before_each() -> void:
 	DataDB.clear_runtime()
 	GameState.start_new_run("PC01")
-	GameState.meta["Funds"] = 900000
+	GameState.meta["Funds"] = 2000000
 	GameState.staff_recruitment_tier = 2
 	GameState.calendar["week"] = 9   # past the ramp-up: tasks are delivered
 	GameState.hire_staff("SF04")
