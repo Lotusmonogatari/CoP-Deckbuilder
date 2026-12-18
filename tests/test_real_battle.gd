@@ -41,6 +41,7 @@ func _setup(engine: BattleEngine, config: Dictionary) -> bool:
 
 
 func before_all() -> void:
+	DataDB.ensure_heavy()
 	assert_true(DataDB.is_loaded(), "the game data loaded")
 	assert_eq(DataDB.errors.size(), 0,
 		"the data has no errors: %s" % [DataDB.errors])

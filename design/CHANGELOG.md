@@ -3895,3 +3895,10 @@ The new staff prices (hire 230,000 to 300,000円, explicit firing costs) broke t
 - **No Japanese name, nothing shown.** A blank Japanese name used to print as "<null>". `UiKit.jp()` now returns "" and every screen that shows a Japanese name (stage names on the five room screens, venues, the speech coach, organizations, the codex, the library, banners) hides the line when it is empty. New `test_japanese_name_blank`; `test_speech_coach` reads the workbook.
 - **Tests off typed numbers.** Prices, counts, dates and caps in `test_calendar_styles`, `test_economy_p17`, `test_election_cycle`, `test_hosted_event`, `test_segments`, `test_noncombat_tiers`, `test_pc_upkeep`, `test_inventory`, `test_overheard_lines` and the two visitor-group tests now read the workbook or check only that a value exists. The old-save petition count in `GameState` reads the SH13 step from the shop instead of a typed 100,000. Still to do (listed, not changed): the default 50 for a missing standing in eight places, the 100,000 Funds fallbacks, and tests that pin sizes of fixtures they build themselves (those are fine).
 - **Performance and asset size.** Findings and options in `design/proposals/PERFORMANCE_AND_ASSET_SIZE_2026-12-18.md`. Nothing built.
+
+## 2026-12-18 — Faster start: four big data files load in the background, and compressed art test
+
+- `DataDB` now loads `questions`, `visitor_questions`, `opponent_cues` and `player_cues` on a background thread after the light data is ready, so the title screen no longer waits for them. Every accessor that reads them (`get_questions_for_visitor`, the cue getters, `get_bill_questions`, `get_stage_questions`) calls `ensure_heavy()` first and waits if the load is not done, so a room always sees complete data. `BootCheck` and `test_real_battle` call `ensure_heavy()` before reading `DataDB.errors`.
+- New `tests/test_data_lazy_load.gd`. Full unit run: 3,307 passing, 0 failing. Not run: the full gate, click tests, or a real-device check.
+- Background and dish pictures use compressed import (mode 2); on the dev branch only, not merged.
+

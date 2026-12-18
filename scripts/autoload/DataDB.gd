@@ -147,7 +147,14 @@ var shop: Array = []
 ## POSSIBLE exchange — many rows can share a visitor_id, the "several
 ## questions per visitor" shape Cameron asked for 2026-09-25.
 var visitors: Array = []
-var visitor_questions: Array = []
+var visitor_questions: Array:
+	get:
+		ensure_heavy()
+		return _visitor_questions
+	set(value):
+		ensure_heavy()
+		_visitor_questions = value
+var _visitor_questions: Array = []
 
 ## The 21 hireable Staff candidates (SF01-21): 3 roles x 7 candidates each.
 ## Names come from the workbook's own Name column where it is filled in, and
@@ -248,12 +255,26 @@ var card_cues: Dictionary = {}
 ## Cues tab — raw rows, kept for OpponentCues.gd and the tests; see
 ## _opponent_cues_by_suit_verb / _opponent_cues_by_opponent_verb below for
 ## what actually gets looked up.
-var opponent_cues: Array = []
+var opponent_cues: Array:
+	get:
+		ensure_heavy()
+		return _opponent_cues
+	set(value):
+		ensure_heavy()
+		_opponent_cues = value
+var _opponent_cues: Array = []
 
 ## What the PLAYER says, by suit and what the card did, from the workbook's
 ## Player Cues tab (2026-10-12) — raw rows; see _player_cue_lines below for
 ## the lookup. Checked before a card's own Flavor Text lines (CardCues.gd).
-var player_cues: Array = []
+var player_cues: Array:
+	get:
+		ensure_heavy()
+		return _player_cues
+	set(value):
+		ensure_heavy()
+		_player_cues = value
+var _player_cues: Array = []
 
 ## Law Effects (2026-10-12): what a passed or failed bill does, once at the
 ## vote or after every later level. See StatuteBook.gd.
@@ -304,7 +325,14 @@ var lobbyist_lines: Array = []   ## Lobbyist Lines tab: an organization's own Pr
 ## The questions each kind of room can ask, by stage type, from the five
 ## question tabs. A stage draws from the pool for its type rather than
 ## naming its own, so a new question is one row in the workbook.
-var questions: Dictionary = {}
+var questions: Dictionary:
+	get:
+		ensure_heavy()
+		return _questions
+	set(value):
+		ensure_heavy()
+		_questions = value
+var _questions: Dictionary = {}
 
 ## How standing with the organizations works: where it starts, what it
 ## is bounded by, and what pleasing one is worth. Hand-written.
@@ -386,17 +414,35 @@ var warnings: PackedStringArray = []
 
 var _loaded := false
 
+## The four big files (19 of the 25 MB of data: what opponents and the player say, the visitors' questions and the room
+## questions) are read on a background thread while the title screen shows, and are only needed once a battle or a visit
+## starts. Anything that reads them through the properties above (or an accessor below) waits for them if they are not
+## ready yet, so no caller has to know. (Cameron, 2026-12-18: a faster start.)
+const HEAVY_FILES := ["opponent_cues", "player_cues", "questions", "visitor_questions"]
+var _heavy_ready := true
+var _heavy_thread: Thread = null
+var _heavy_raw: Dictionary = {}
+var _heavy_errors: Array[String] = []
+
 
 func _ready() -> void:
-	load_all()
+	load_all(true)
 
 
 ## Loads and checks everything. Safe to call again — it starts from scratch.
-func load_all() -> void:
+func load_all(background: bool = false) -> void:
+	# A reload never leaves a half-finished thread behind.
+	if _heavy_thread != null:
+		_heavy_thread.wait_to_finish()
+		_heavy_thread = null
+	_heavy_raw = {}
+	_heavy_ready = false
 	errors.clear()
 	warnings.clear()
 
 	for file_name in REQUIRED_FILES:
+		if HEAVY_FILES.has(file_name):
+			continue
 		var content: Variant = _read_json(file_name)
 		if content == null:
 			continue
@@ -464,8 +510,6 @@ func load_all() -> void:
 
 			"strings": strings = _strings_by_key(content)
 			"card_cues": card_cues = _cues_by_card(content)
-			"opponent_cues": opponent_cues = content if content is Array else []
-			"player_cues": player_cues = content if content is Array else []
 			"law_effects": law_effects = content if content is Array else []
 			"bill_components": bill_components = content if content is Array else []
 			"patron_bills": patron_bills = content if content is Array else []
@@ -497,7 +541,6 @@ func load_all() -> void:
 			"outlets": outlets = content if content is Array else []
 			"campaign_staff": campaign_staff = content if content is Array else []
 			"venue_lines": venue_lines = content if content is Array else []
-			"questions": questions = content
 			"sounds":
 				sounds = _map_under(content, file_name, "sounds")
 				speech = _map_under(content, file_name, "speech")
@@ -507,7 +550,6 @@ func load_all() -> void:
 			"party_standing": party_standing = content if content is Dictionary else {}
 			"shop": shop = content
 			"visitors": visitors = content
-			"visitor_questions": visitor_questions = content
 			# Cards that exist for the playtest but are not in the workbook
 			# yet. Appended rather than kept apart, so everything downstream —
 			# the card table, the starter deck, every lookup — treats them as
@@ -538,16 +580,82 @@ func load_all() -> void:
 	_fill_name_tokens()
 	_fill_place_tokens()
 	_build_lookups()
-	_validate()
 	_loaded = true
 
-	# The report is for developers; a release build stays quiet (audit C-11).
-	if OS.is_debug_build():
-		print_report()
+	if background:
+		_heavy_thread = Thread.new()
+		_heavy_thread.start(_heavy_worker)
+		set_process(true)
+	else:
+		_heavy_raw = _read_heavy_files(_heavy_errors)
+		_finish_heavy()
 
 
 func is_loaded() -> bool:
 	return _loaded
+
+
+## True once the four big files are read and indexed (the title screen does not need them).
+func is_heavy_ready() -> bool:
+	return _heavy_ready
+
+
+## Waits for the four big files if they are not ready: the thread is joined and the indexes built. Cheap when ready.
+func ensure_heavy() -> void:
+	if _heavy_ready:
+		return
+	if _heavy_thread != null:
+		_heavy_thread.wait_to_finish()
+		_heavy_thread = null
+	if _heavy_raw.is_empty():
+		_heavy_raw = _read_heavy_files(_heavy_errors)
+	_finish_heavy()
+
+
+func _process(_delta: float) -> void:
+	# While the title shows, finish the job as soon as the thread has read the files (indexing is the only work left).
+	if _heavy_thread != null and not _heavy_thread.is_alive():
+		ensure_heavy()
+	if _heavy_ready:
+		set_process(false)
+
+
+func _heavy_worker() -> void:
+	_heavy_raw = _read_heavy_files(_heavy_errors)
+
+
+## Reads and parses the four big files. Touches nothing shared except the arrays it is given and is safe on a thread.
+func _read_heavy_files(problems: Array[String]) -> Dictionary:
+	var out := {}
+	for file_name: String in HEAVY_FILES:
+		var path := DATA_PATH + file_name + ".json"
+		if not FileAccess.file_exists(path):
+			problems.append("%s.json is missing. Run: python3 tools/export_data.py" % file_name)
+			continue
+		var json := JSON.new()
+		if json.parse(FileAccess.get_file_as_string(path)) != OK:
+			problems.append("%s.json is not valid JSON: line %d, %s" % [file_name, json.get_error_line(), json.get_error_message()])
+			continue
+		out[file_name] = json.data
+	return out
+
+
+## Puts the four files in place, builds what is looked up from them, and runs the checks (developers only report them).
+func _finish_heavy() -> void:
+	_heavy_ready = true
+	errors.append_array(_heavy_errors)
+	_heavy_errors.clear()
+	var raw := _heavy_raw
+	_heavy_raw = {}
+	_opponent_cues = raw.get("opponent_cues", []) if raw.get("opponent_cues") is Array else []
+	_player_cues = raw.get("player_cues", []) if raw.get("player_cues") is Array else []
+	_questions = raw.get("questions", {}) if raw.get("questions") is Dictionary else {}
+	_visitor_questions = raw.get("visitor_questions", []) if raw.get("visitor_questions") is Array else []
+	_build_heavy_lookups()
+	_validate()
+	# The report is for developers; a release build stays quiet (audit C-11).
+	if OS.is_debug_build():
+		print_report()
 
 
 ## Substitutes {party} in stage names with the player's actual party.
@@ -826,8 +934,15 @@ func _build_lookups() -> void:
 	_shop_by_id = _index(shop, "item_id")
 	_visitors_by_id = _index(visitors, "visitor_id")
 
+	if _heavy_ready:
+		_build_heavy_lookups()
+	_build_light_lookups()
+
+
+## What is looked up from the four big files (visitor questions, both sets of cues, the room questions).
+func _build_heavy_lookups() -> void:
 	_questions_by_visitor.clear()
-	for question: Dictionary in visitor_questions:
+	for question: Dictionary in _visitor_questions:
 		# "VI01; VI02" — one question shared by several visitors — is already
 		# a list by the time it gets here (tools/export_data.py's "id_list"),
 		# so it is registered under every one of them.
@@ -840,6 +955,8 @@ func _build_lookups() -> void:
 	_index_player_cues()
 	_index_stage_questions()
 
+
+func _build_light_lookups() -> void:
 	_sanban_by_name = _index(sanban, "name_en")
 	_levels_by_id = _index(levels, "level_id")
 	_staff_by_id = _index(staff, "staff_id")
@@ -1190,6 +1307,7 @@ static func _list_or_empty(value: Variant) -> Array:
 ## turns up in another room the visitor attends. With no `bill_id` (the default) only general questions come back;
 ## in a bill's level the general questions and that bill's own are both returned.
 func get_questions_for_visitor(visitor_id: String, bill_id: String = "") -> Array:
+	ensure_heavy()
 	return (_questions_by_visitor.get(visitor_id, []) as Array).filter(func(question: Dictionary) -> bool:
 		var scope: Variant = question.get("bill_ids")
 		if not (scope is Array) or (scope as Array).is_empty():
@@ -1204,6 +1322,7 @@ func get_questions_for_visitor(visitor_id: String, bill_id: String = "") -> Arra
 ## With a stage_id, a row naming that stage wins over the any-stage rows.
 func get_bespoke_opponent_cue_lines(opponent_id: String, verb: String,
 		stage_id: String = "", suit: String = "") -> Array[String]:
+	ensure_heavy()
 	var found: Array = []
 	if not stage_id.is_empty():
 		found = _opponent_cues_by_opponent_stage_verb.get(
@@ -1225,6 +1344,7 @@ func get_bespoke_opponent_cue_lines(opponent_id: String, verb: String,
 ## wins over the any-stage rows.
 func get_general_opponent_cue_lines(suit: String, verb: String,
 		stage_id: String = "") -> Array[String]:
+	ensure_heavy()
 	var found: Array = []
 	if not stage_id.is_empty():
 		found = _opponent_cues_by_stage_suit_verb.get(
@@ -1262,6 +1382,7 @@ func get_player_cue_lines(suit: String, verb: String, stage_id: String = "") -> 
 ## this stance, this verb any stance, any verb this stance, any verb any
 ## stance. Empty when nothing is written for the bill.
 func get_bill_player_cue_lines(bill_id: String, suit: String, verb: String, stance: String, stage_id: String = "") -> Array:
+	ensure_heavy()
 	var verbs: Array[String] = []
 	if not verb.is_empty():
 		verbs.append(verb)
@@ -1295,6 +1416,7 @@ func get_bill_player_cue_lines(bill_id: String, suit: String, verb: String, stan
 ## those tagged with the lean and those tagged for either side (2026-11-09).
 ## Empty for a generic room, or when none are written.
 func get_room_player_cue_lines(stage_id: String, suit: String, verb: String, lean: String) -> Array:
+	ensure_heavy()
 	var out: Array = []
 	if not lean.is_empty():
 		out.append_array(_room_player_cues.get("%s|%s|%s|%s" % [stage_id, suit, verb, lean], []))
@@ -1305,6 +1427,7 @@ func get_room_player_cue_lines(stage_id: String, suit: String, verb: String, lea
 ## The lines of the theme rows that answer a question of `theme` for this suit and move, in this room (a row with no Stage ID answers
 ## everywhere). Empty when none is written.
 func get_theme_player_cue_lines(theme: String, suit: String, verb: String, stage_id: String) -> Array:
+	ensure_heavy()
 	var out: Array = []
 	if theme.is_empty():
 		return out
@@ -1317,6 +1440,7 @@ func get_theme_player_cue_lines(theme: String, suit: String, verb: String, stage
 
 ## {own, rest} for this room, suit and move (M13), or {} when the rows that name the room are not split (one row, or all the same size).
 func get_player_cue_split(suit: String, verb: String, stage_id: String) -> Dictionary:
+	ensure_heavy()
 	return _player_cue_split.get("%s|%s|%s" % [stage_id, suit, verb], {})
 
 
@@ -1326,6 +1450,7 @@ func get_player_cue_split(suit: String, verb: String, stage_id: String) -> Dicti
 ## written for it, the lines written for either lean. Each line still holds
 ## {bill} / {Bill}, which CardCues.gd fills in.
 func get_reply_player_cue_lines(reply_kind: String, suit: String, stance: String) -> Array:
+	ensure_heavy()
 	if reply_kind.is_empty():
 		return []
 	if not stance.is_empty():
@@ -1341,6 +1466,7 @@ func get_reply_player_cue_lines(reply_kind: String, suit: String, stance: String
 ## first, then the style's, whichever has a line on an allowed side.
 func get_bill_opponent_cue_lines(bill_id: String, opp_id: String, suit: String, verb: String,
 		allowed_sides: Array = [], include_ally: bool = true, stage_id: String = "") -> Array[String]:
+	ensure_heavy()
 	var lines: Array[String] = []
 	for scope: String in content_keys(bill_id):
 		for who in [opp_id, suit]:
@@ -1377,6 +1503,7 @@ func has_bill_opponent_side_lines(bill_id: String, opp_id: String, suit: String,
 ## The shared demanding-ally lines for a suit and verb: they fit any bill, and
 ## only a same-side speaker says them (Opponent Cues rows with an Ally side).
 func get_ally_opponent_cue_lines(suit: String, verb: String) -> Array[String]:
+	ensure_heavy()
 	var lines: Array[String] = []
 	for line: Variant in _ally_opponent_cues.get("%s|%s" % [suit, verb], []):
 		lines.append(str(line))
@@ -1388,6 +1515,7 @@ func get_ally_opponent_cue_lines(suit: String, verb: String) -> Array[String]:
 ## questions are dealt round-robin across its components, so any prefix of the
 ## list is an even mix of them.
 func get_bill_questions(bill_id: String) -> Array:
+	ensure_heavy()
 	var per_key: Array = []
 	for scope: String in content_keys(bill_id):
 		var list: Array = _questions_by_bill.get(scope, [])
@@ -1409,6 +1537,7 @@ func get_bill_questions(bill_id: String) -> Array:
 ## The Stage Questions tab's questions that name this stage, asked before the
 ## room's own pool (BattleSetup). Empty for a stage with none written.
 func get_stage_questions(stage_id: String) -> Array:
+	ensure_heavy()
 	return (_questions_by_stage.get(stage_id, []) as Array).duplicate()
 
 

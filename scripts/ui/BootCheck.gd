@@ -39,6 +39,7 @@ func _ready() -> void:
 
 func _build_data_section() -> void:
 	_heading("Game data")
+	DataDB.ensure_heavy()  # the four big files finish loading so the error list is complete
 
 	var status := _line(DataDB.summary_line())
 	status.add_theme_color_override(
@@ -170,6 +171,7 @@ func _print_headless_summary() -> void:
 	if DisplayServer.get_name() != "headless":
 		return
 
+	DataDB.ensure_heavy()
 	print("BOOT CHECK")
 	print("  data:  %s" % DataDB.summary_line())
 	print("  font:  %s" % ("loaded" if _font_loaded() else "MISSING — falling back to Godot's default"))
