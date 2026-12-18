@@ -26,3 +26,10 @@ func test_accessors_match_after_a_fresh_background_reload() -> void:
 	assert_eq(after_visitor, before_visitor, "visitor questions identical after reload")
 	assert_eq(after_stage, before_stage, "stage questions identical after reload")
 	assert_true(DataDB.is_heavy_ready(), "an accessor finished the load")
+
+
+## load_all swaps in new dictionaries; Text still holds the old strings
+## dictionary, so point it at the fresh one so later tests see what they expect.
+func after_all() -> void:
+	DataDB.ensure_heavy()
+	Text._phrase = Phrase.new(DataDB.strings)

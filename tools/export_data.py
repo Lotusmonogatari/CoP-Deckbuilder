@@ -6476,8 +6476,19 @@ def reshape_affinity(rows):
 # Main
 # ---------------------------------------------------------------------------
 
+# A file whose readable form is bigger than this is written compact (no
+# indentation): the game reads the same data, just faster and smaller. Small
+# files stay readable for anyone who opens them (2026-12-18).
+COMPACT_ABOVE_BYTES = 300_000
+
+
 def write_json(path, payload):
-    path.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    readable = json.dumps(payload, ensure_ascii=False, indent=2)
+    if len(readable.encode("utf-8")) > COMPACT_ABOVE_BYTES:
+        text = json.dumps(payload, ensure_ascii=False, separators=(",", ":"))
+    else:
+        text = readable
+    path.write_text(text + "\n", encoding="utf-8")
 
 
 def main():

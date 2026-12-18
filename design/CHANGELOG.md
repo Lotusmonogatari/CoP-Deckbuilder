@@ -3907,3 +3907,16 @@ The new staff prices (hire 230,000 to 300,000円, explicit firing costs) broke t
 
 - The full gate (`tools/verify.sh`) ran on the lazy-load build and found four failures, all fixed: (1) the compile check crashed because the new background data reader was still running when it reloaded scripts, so `DataDB` now joins its reader thread on exit and the compile check finishes the load first; (2) `tests/test_data_lazy_load.gd` did not parse (arrays have no keys) and is fixed; (3) the economy map files were stale and are regenerated; (4) the staff profile click test gave itself 400,000 Funds, too little at the new staff prices, so it now reads hiring, upgrade and firing costs from the workbook.
 - Still reported, not failures: 59 short opponent line pools (`tools/cue_coverage.py --list`), and visitors VI195 to VI197 with no Visitor Questions.
+
+## 2026-12-18 — Optimization pass: compact data, smaller music, scene warm-up
+
+| Change | Result |
+|---|---|
+| `tools/export_data.py` writes any JSON file over 300 KB without indentation | `data/` 24.6 MB down to 19.9 MB; small files stay readable |
+| Music re-encoded from about 155 kbps to 96 kbps Vorbis (same lengths) | `assets/audio/music` 47.8 MB down to 26.2 MB; the full-quality files are in git history |
+| `SceneChange.warm(path)` starts a background read of a scene; the title screen warms the Office and the battle screen | The first move from the title to the Office finds its scene already loaded; skipped in test runs |
+| Character art tried as compressed (BC7/ASTC) import | **Not kept.** At 35 dB the cutout edges of a portrait showed dotted noise, which breaks the "character art is the hero" rule. Characters stay lossless. |
+
+Not done: shrinking picture sizes (changes Cameron's art files; needs his say-so), showing the title before the data finishes, and the Noto Sans JP subset (Cameron excluded the font).
+
+Also: the member-visit rooms ST260 and ST261 draw their fighters from each level's Visit Members, so the "no eligible opponent" warnings for them are false alarms (recommendations sent to Cameron).

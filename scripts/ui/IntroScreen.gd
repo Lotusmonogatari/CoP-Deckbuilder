@@ -40,6 +40,9 @@ func _ready() -> void:
 	Layout.set_outline_override(CueBanner.EDGE_COLOUR, true)
 
 	_dress()
+	# While the player reads the title, the Office and the battle screen load in the background.
+	SceneChange.warm(StageRouting.OFFICE_SCENE)
+	SceneChange.warm(StageRouting.BATTLE_SCENE)
 
 	_continue_button.text = Text.say("intro.continue")
 	_continue_button.disabled = not SaveManager.has_save()

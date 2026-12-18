@@ -214,3 +214,4 @@ How the code is organised (autoloads, the rules-versus-screens split, the battle
 - Staff rewards can give a one-time item (+N of SH##); Moderate Fit column for the Chief of Staff (2026-12-18, Cameron; branch `claude/clever-goodall-aagrc8`)
 - Chief of Staff lines, dish pictures on meal cards, no blank Japanese, tests off typed numbers, performance findings (2026-12-18, Cameron; branch `claude/clever-goodall-aagrc8`)
 - Faster start: four big data files load in the background; compressed import for backgrounds and dish pictures (2026-12-18, Cameron; branch `claude/clever-goodall-aagrc8`)
+- Optimization pass: compact JSON, music at 96 kbps, scene warm-up; compressed character art rejected (2026-12-18, Cameron; branch `claude/clever-goodall-aagrc8`)

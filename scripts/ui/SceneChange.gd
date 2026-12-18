@@ -14,6 +14,17 @@ static var fade_enabled := not SaveManager._is_test_run()
 const LAYER_NAME := "SceneFade"
 
 
+## Starts reading a scene file on a background thread so the change to it later
+## finds it already loaded (2026-12-18). Safe to call twice; does nothing in a
+## test run, so tests keep their old timing.
+static func warm(path: String) -> void:
+	if SaveManager._is_test_run():
+		return
+	if ResourceLoader.has_cached(path):
+		return
+	ResourceLoader.load_threaded_request(path)
+
+
 ## Changes to the scene at `path`. A second call while a fade is already
 ## running is ignored, so two quick taps cannot change scene twice.
 static func to(tree: SceneTree, path: String) -> void:
