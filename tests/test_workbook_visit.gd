@@ -74,9 +74,13 @@ func test_winning_the_fight_wins_the_member_over_once() -> void:
 	assert_eq(BillAssist.total(GameState.bill_assist, "won_over"), Levers.whole("mp_visit_seats_won"))
 
 
-func test_no_named_member_means_no_visit() -> void:
+func test_no_named_member_means_any_seated_member_visits() -> void:
 	DataDB.register_runtime_level({"level_id": LEVEL_ID, "stage_1": MpVisit.VISIT_STAGE})
-	assert_true(GameState.level_visit(LEVEL_ID, 1).is_empty())
+	var visit := GameState.level_visit(LEVEL_ID, 1)
+	assert_false(visit.is_empty(), "a level naming nobody still gets a visit")
+	assert_false(DataDB.get_opponent(str(visit.get("opp_id", ""))).is_empty(), "the visitor is a real member")
+	assert_false(str(visit.get("party_id", "")).is_empty(), "who belongs to a party")
+	assert_eq(GameState.level_visit(LEVEL_ID, 1).get("opp_id"), visit.get("opp_id"), "and is the same one when asked again")
 
 
 ## BI60's level (2026-12-16) has a visit and a fight of its own, after the Policy Study Session and before the Floor Debate.

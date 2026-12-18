@@ -9276,12 +9276,21 @@ func level_visit(level_id: String, index: int) -> Dictionary:
 	if kept is Dictionary:
 		return kept
 	var names: Array = DataDB.get_level(level_id).get("visit_members", []) as Array
-	if index < 1 or index > names.size():
+	if index < 1 or (index > names.size() and not names.is_empty()):
 		return {}
-	var member := DataDB.get_opponent(str(names[index - 1]))
-	var party := DataDB.get_party(str(member.get("party", ""))) if not member.is_empty() else {}
 	var rng := RandomNumberGenerator.new()
 	rng.randomize()
+	var member: Dictionary
+	if names.is_empty():
+		# The level names nobody: any seated member visits (kept in level_visits, so it is the same one on a reload).
+		var already: Array = []
+		for earlier: Variant in (level_visits.get(level_id, {}) as Dictionary).values():
+			if earlier is Dictionary:
+				already.append(str((earlier as Dictionary).get("opp_id", "")))
+		member = MpVisit.fallback_member(DataDB.opponents, already, rng)
+	else:
+		member = DataDB.get_opponent(str(names[index - 1]))
+	var party := DataDB.get_party(str(member.get("party", ""))) if not member.is_empty() else {}
 	var built := MpVisit.build_named_visit(member, party, DataDB.visit_questions, DataDB.visit_answers,
 		Levers.whole("mp_visit_questions"), str(DataDB.get_level(level_id).get("visit_topic", "")), rng)
 	if built.is_empty():

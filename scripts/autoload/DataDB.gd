@@ -1963,6 +1963,17 @@ func _validate() -> void:
 						("%s's stage '%s' (slot %d) has no eligible visitor in visitors.json, "
 						+ "so it cannot open until level_visitor_overrides.json pins one "
 						+ "or the workbook adds one.") % [lid, stage_id, slot])
+			elif slot_value == MpVisit.VISIT_STAGE or slot_value == MpVisit.FIGHT_STAGE:
+				# The member-visit pair draws its colleagues from the level's own
+				# Visit Members column, not from the opponent pool (2026-12-18).
+				var members_raw: Variant = level.get("visit_members")
+				var members: Array = members_raw if members_raw is Array else []
+				if members.is_empty():
+					warnings.append(("%s uses the member-visit stage '%s' (slot %d) but names no "
+						+ "Visit Members, so any seated member will visit.") % [lid, stage_id, slot])
+				for member: Variant in members:
+					if not opp_ids.has(str(member)):
+						errors.append("%s's Visit Members names '%s', who is not in opponents.json" % [lid, str(member)])
 			elif get_opponents_for_stage(slot_value).is_empty():
 				warnings.append(
 					("%s's stage '%s' (slot %d) has no eligible opponent in opponents.json, "

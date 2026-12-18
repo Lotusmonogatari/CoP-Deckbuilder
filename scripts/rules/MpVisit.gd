@@ -106,6 +106,26 @@ static func build_named_visit(member: Dictionary, party: Dictionary, stems: Arra
 	}
 
 
+## A level that names no Visit Members still gets a visit: any seated member
+## (an opponent who belongs to a party) not already named, picked at random
+## (2026-12-18, Cameron's "any seated member" fallback). {} when none exist.
+static func fallback_member(opponents: Array, excluded_ids: Array, rng: RandomNumberGenerator) -> Dictionary:
+	var pool: Array = []
+	for row: Variant in opponents:
+		if not (row is Dictionary):
+			continue
+		var member := row as Dictionary
+		var party: Variant = member.get("party")
+		if party == null or str(party).is_empty():
+			continue
+		if excluded_ids.has(str(member.get("opp_id", ""))):
+			continue
+		pool.append(member)
+	if pool.is_empty():
+		return {}
+	return pool[rng.randi_range(0, pool.size() - 1)]
+
+
 ## How a style lands with this member: Strong for either of their first two
 ## styles, Medium for their third, Weak for any other.
 static func grade(member: Dictionary, style: String) -> String:

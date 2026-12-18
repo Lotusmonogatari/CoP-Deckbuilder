@@ -3920,3 +3920,10 @@ The new staff prices (hire 230,000 to 300,000円, explicit firing costs) broke t
 Not done: shrinking picture sizes (changes Cameron's art files; needs his say-so), showing the title before the data finishes, and the Noto Sans JP subset (Cameron excluded the font).
 
 Also: the member-visit rooms ST260 and ST261 draw their fighters from each level's Visit Members, so the "no eligible opponent" warnings for them are false alarms (recommendations sent to Cameron).
+
+## 2026-12-18 — Member-visit fallback, VI197 art, and 18 drafted visitor questions
+
+- **ST260 and ST261 (Cameron: "A and B").** A: the data check no longer warns about the member-visit pair when a level names Visit Members; it reports an unknown member as an error. B: a level that uses the pair but names no Visit Members now gets any seated member (an opponent who belongs to a party), kept for the run (`MpVisit.fallback_member`, `GameState.level_visit`); the data check flags it as a warning. Tests: `test_visit_stage_validation.gd`, `test_workbook_visit.gd`.
+- **Art:** `assets/characters/visitors/VI198.png` renamed `VI197.png` (it is Fey Ishigani's picture).
+- **Drafted visitor questions (for Cameron to rewrite):** VQ1353 to VQ1358 for VI195 Umi Sorazami (patient and exact, tide tables), VQ1359 to VQ1364 for VI196 Kanzu Otsunomi (formal and dutiful), VQ1365 to VQ1370 for VI197 Fey Ishigani (proud of tradition, aloof). Written only from the organization profiles and the Coalition ruling; the Nanbu Myōtangaki product is left unnamed because canon does not say what it is.
+- **Open:** VI196 and VI197 have no Stage cell, so they never appear in a room.
