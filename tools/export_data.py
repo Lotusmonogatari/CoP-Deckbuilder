@@ -2336,7 +2336,7 @@ SHEETS = {
     "Visitors": {
         "out": "visitors.json",
         "key": "visitor_id",
-        "id_pattern": r"^(VI|VEN|CA|CB|DI)\d+$",   # a CA/CB/DI/VEN row borrows its blank name, Japanese name, romaji and role from Area Characters
+        "id_pattern": r"^(VI|VEN|CA|CB|DI|AC|OP)\d+$",   # an AC row borrows from Accusers and an OP row from Opponents (2026-12-18); a CA/CB/DI/VEN row borrows its blank name, Japanese name, romaji and role from Area Characters
         "optional_sheet": True,
         "columns": [
             ("Visitor ID", "visitor_id", "id"),
@@ -5024,24 +5024,40 @@ def check_stage_events(data, report):
 
 
 def fold_area_visitors(data, report):
-    """A Visitors row whose ID is an Area Characters ID (CA, CB, DI or VEN) borrows its blank Visitor (EN), Visitor (JP), Romaji and Role from the Area
-    Characters row with the same ID (Cameron, 2026-12-13); the picture already follows the ID's prefix. A row still without a name after that is a
-    placeholder: it is left out of visitors.json until it is named, like an unnamed Area Characters row."""
+    """A Visitors row whose ID is not a VI ID borrows its blank Visitor (EN), Visitor (JP), Romaji, Role and Gender from the tab that owns that
+    ID (Cameron, 2026-12-13, widened 2026-12-18): CA, CB, DI and VEN from Area Characters, AC from Accusers (Role is "Title, Group"; Female and
+    Male read F and M), OP from Opponents (Title; no Japanese name there). The picture already follows the ID's prefix. A row still without a
+    name after that is a placeholder: it is left out of visitors.json until it is named, like an unnamed Area Characters row."""
     area = {str(c.get("character_id")): c for c in data.get("area_characters", [])}
+    accusers = {str(a.get("accuser_id")): a for a in data.get("accusers", [])}
+    opponents = {str(o.get("opp_id")): o for o in data.get("opponents", [])}
+    gender_letter = {"Female": "F", "Male": "M", "F": "F", "M": "M", "G": "G"}
     kept, hidden = [], []
     for row in data.get("visitors", []):
         vid = str(row.get("visitor_id"))
         if not vid.startswith("VI"):
-            person = area.get(vid, {})
-            for mine, theirs in (("name_en", "name"), ("name_jp", "name_jp"), ("romaji", "romaji"), ("title", "title"), ("gender", "gender")):
-                if not row.get(mine) and person.get(theirs):
-                    row[mine] = person[theirs]
+            if vid.startswith("AC"):
+                a = accusers.get(vid, {})
+                title = ", ".join(x for x in (a.get("title"), a.get("group")) if x)
+                borrowed = {"name_en": a.get("accuser"), "name_jp": a.get("name_jp"), "romaji": a.get("romaji"),
+                            "title": title, "gender": gender_letter.get(str(a.get("gender")))}
+            elif vid.startswith("OP"):
+                o = opponents.get(vid, {})
+                borrowed = {"name_en": o.get("name"), "title": o.get("title") or o.get("role"),
+                            "gender": gender_letter.get(str(o.get("gender")))}
+            else:
+                person = area.get(vid, {})
+                borrowed = {mine: person.get(theirs) for mine, theirs in
+                            (("name_en", "name"), ("name_jp", "name_jp"), ("romaji", "romaji"), ("title", "title"), ("gender", "gender"))}
+            for mine, value in borrowed.items():
+                if not row.get(mine) and value:
+                    row[mine] = value
             if not row.get("name_en"):
                 hidden.append(vid)
                 continue
         kept.append(row)
     if hidden:
-        report.warn("Visitors", f"{len(hidden)} rows borrow from Area Characters but have no name yet and are left out until named ({hidden[0]} to {hidden[-1]})")
+        report.warn("Visitors", f"{len(hidden)} rows borrow from another tab but have no name yet and are left out until named ({hidden[0]} to {hidden[-1]})")
     data["visitors"] = kept
 
 

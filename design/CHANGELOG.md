@@ -3935,3 +3935,8 @@ Also: the member-visit rooms ST260 and ST261 draw their fighters from each level
 - **Overheard lines VL1232 to VL1243 (drafts):** three each for CA92 (red-line protesters), DI88 (community-consensus protesters), CB72 (Peaches from Peace lobbyist) and DI87 (Chief of Staff, hands in pockets), heard anywhere in their zone.
 - **Noticed, not changed:** the Visitors tab has a stray row 219 holding `AC66` (skipped by the exporter).
 - Content tests: 1,175 passing.
+
+## 2026-12-18 — Visitors tab accepts accuser and opponent IDs; Myōtangaki is persimmons
+
+- A Visitors row may now carry an `AC##` ID (name, Japanese name, romaji, "Title, Group" and gender come from the Accusers tab) or an `OP##` ID (name, title and gender from the Opponents tab), as `CA/CB/DI/VEN` rows already borrowed from Area Characters. Blank cells you fill yourself win. This makes the stray `AC66` row work (Chimi Suga, Lobbyist, Peaches from Peace G.K.; it still needs a Stage cell). The exporter does the borrowing (`fold_area_visitors`); the game needed no change because pictures already follow the ID's prefix. Test: `test_visitor_borrowed_ids.gd`.
+- Canon ruling 13 recorded: Myōtangaki is persimmons. VQ1365, VQ1366, VQ1369 and VQ1370 now say persimmons.

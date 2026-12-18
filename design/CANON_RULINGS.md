@@ -219,3 +219,7 @@ Cameron approved items 1 to 5 of the BI53 to BI68 Canon Questions workbook ("1-5
 - **Towns it speaks for:** Hachinohe, Rokkasho, Yomogita, Sotogahama, Imabetsu and Ōmagoshi.
 - **Representative:** Umi Sorazami (空座見海), Lobbyist, Aomori Coastal Town Coalition: visitor VI195, opponent OP135 and accuser AC65. Her gender is not stated (the Opponents Gender cell is blank).
 - **The chain** is for every protagonist; declining the sponsor decision counts as passing. BI69 (Coastal Shoreline Restoration Act, sponsored by Butsutou) falls short at 47 Yes of 101.
+
+## 13. Nanbu Myōtangaki Collective (Cameron, 2026-12-18)
+
+- Myōtangaki is about **persimmons**: the Nanbu Myōtangaki Collective (owner Fey Ishigani, VI197) grows and sells persimmons. VI197's questions now say so.

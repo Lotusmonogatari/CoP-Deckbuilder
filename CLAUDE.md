@@ -217,3 +217,4 @@ How the code is organised (autoloads, the rules-versus-screens split, the battle
 - Optimization pass: compact JSON, music at 96 kbps, scene warm-up; compressed character art rejected (2026-12-18, Cameron; branch `claude/clever-goodall-aagrc8`)
 - Member-visit fallback (any seated member), VI197 art renamed, 18 drafted visitor questions for VI195 to VI197 (2026-12-18, Cameron; branch `claude/clever-goodall-aagrc8`)
 - VI196/VI197 stages, six draft claims for AC66, overheard lines for CA92, CB72, DI87, DI88 (2026-12-18, Cameron; branch `claude/clever-goodall-aagrc8`)
+- Visitors tab accepts AC and OP IDs; Myōtangaki is persimmons (2026-12-18, Cameron; branch `claude/clever-goodall-aagrc8`)
