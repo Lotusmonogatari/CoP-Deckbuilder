@@ -4,48 +4,55 @@
     "outlet": "Yezo Political Insider",
     "reach": "National",
     "lodges": "Both",
-    "note": "Named in the poll cards (Text poll.source.pr01). Reach and Lodges: Claude's draft 2026-11-29."
+    "note": "Named in the poll cards (Text poll.source.pr01). Reach and Lodges: Claude's draft 2026-11-29.",
+    "manner": "Dry and well-sourced, like a trade paper; reports who said what and leaves the judging to the reader (draft by Claude 2026-12-17, Cameron to correct)"
   },
   {
     "outlet_id": "PR02",
     "outlet": "Yezo News Nightly",
     "reach": "National",
     "lodges": "Both",
-    "note": "Named in the poll cards (Text poll.source.pr02). Reach and Lodges: Claude's draft 2026-11-29."
+    "note": "Named in the poll cards (Text poll.source.pr02). Reach and Lodges: Claude's draft 2026-11-29.",
+    "manner": "Plain broadcast delivery: short sentences, the main fact first, one quote (draft by Claude 2026-12-17, Cameron to correct)"
   },
   {
     "outlet_id": "PR03",
     "outlet": "Sapporo Broadcasting Center",
     "reach": "District",
     "lodges": "Rumor!",
-    "note": "Named in the poll cards (Text poll.source.pr03). Reach and Lodges: Claude's draft 2026-11-29."
+    "note": "Named in the poll cards (Text poll.source.pr03). Reach and Lodges: Claude's draft 2026-11-29.",
+    "manner": "Cautious and official-sounding, slow to accuse; says reportedly and viewers have asked (draft by Claude 2026-12-17, Cameron to correct)"
   },
   {
     "outlet_id": "PR04",
     "outlet": "Sapporo Digital Networks",
     "reach": "District",
     "lodges": "Both",
-    "note": "Named in the Office ticker. Reach and Lodges: Claude's draft 2026-11-29."
+    "note": "Named in the Office ticker. Reach and Lodges: Claude's draft 2026-11-29.",
+    "manner": "Fast and online: short lines, a question as a headline, quick to repeat what others post (draft by Claude 2026-12-17, Cameron to correct)"
   },
   {
     "outlet_id": "PR05",
     "outlet": "Otaru Radio 今日",
     "reach": "District",
     "lodges": "Rumor!",
-    "note": "Named in the Office ticker. Reach and Lodges: Claude's draft 2026-11-29."
+    "note": "Named in the Office ticker. Reach and Lodges: Claude's draft 2026-11-29.",
+    "manner": "Chatty and warm, like a local host who knows everyone; rumor comes as gossip, not a charge (draft by Claude 2026-12-17, Cameron to correct)"
   },
   {
     "outlet_id": "PR06",
     "outlet": "Aomori's Morning Mori",
     "reach": "District",
     "lodges": "Rumor!",
-    "note": "Named in the Office ticker. Reach and Lodges: Claude's draft 2026-11-29."
+    "note": "Named in the Office ticker. Reach and Lodges: Claude's draft 2026-11-29.",
+    "manner": "Plain local daily; names the town, the street and the shop, and gets the details right (draft by Claude 2026-12-17, Cameron to correct)"
   },
   {
     "outlet_id": "PR07",
     "outlet": "Aomori Blue Sky 109.9",
     "reach": "District",
     "lodges": "Rumor!",
-    "note": "Named in the Office ticker (Japanese only there: 青森の青空109.9!). The English name is a draft by Claude, 2026-11-29; Cameron to confirm. Reach and Lodges: Claude's draft."
+    "note": "Named in the Office ticker (Japanese only there: 青森の青空109.9!). The English name is a draft by Claude, 2026-11-29; Cameron to confirm. Reach and Lodges: Claude's draft.",
+    "manner": "Upbeat radio with a good-humored edge; teases but never accuses outright (draft by Claude 2026-12-17, Cameron to correct)"
   }
 ]

@@ -2551,6 +2551,17 @@ func _draw_accusation(entry: Dictionary) -> Dictionary:
 		"source": source, "outcome": "", "grew": bool(entry.get("grew", false)), "reopened": false}
 
 
+## A visitor's reaction line with its pronoun slots filled ({they}, {their}, {them}, {themself}, {They}, {Their}, {Them}) from the visitor's Gender:
+## M reads he/his, F reads she/her, G or blank reads they/their (Cameron, 2026-12-17). The words are the same Text rows the accusers use.
+func fill_visitor_pronouns(text: String, visitor: Dictionary) -> String:
+	var forms := Text.say("accusation.pronouns_neutral")
+	if visitor.get("gender") == "M":
+		forms = Text.say("accusation.pronouns_male")
+	elif visitor.get("gender") == "F":
+		forms = Text.say("accusation.pronouns_female")
+	return Accusations.fill(text, Accusations.pronoun_slots(forms))
+
+
 ## The words of one accusation: its sentence with every slot filled, who said it, the paper, the organization and the colleague.
 func accusation_text(card: Dictionary) -> Dictionary:
 	var accuser := _pool_row(DataDB.accusers, "accuser_id", str(card.get("accuser_id", "")))

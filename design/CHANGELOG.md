@@ -3822,3 +3822,56 @@ The full gate ran 3,297 unit tests with 4 failing; click tests and text sweeps p
 | M47 did not cover the new Town Hall ST438 | ST438 added to M47's rooms |
 
 Also regenerated `design/economy/` (the gate's freshness check). Checks: quick tier for the fixes (six related GUT files, `content_tests.sh` 1,165 passing); the full gate is not rerun after the fixes.
+
+## Voice and Tone Guide 1.2 draft from Cameron's own sample lines (2026-12-17, Cameron)
+
+Cameron wrote eight sample lines (Earnest, Emotional, two Duplicitous, Data Driven, Divisive, Appeal, whip) and answered questions on voice. New section 2A in `design/VOICE_AND_TONE_GUIDE.md` records how he writes and what to avoid (invented anecdotes, aphorism closers, matched pairs, disconnected second sentences). Appeal ("Friends," on most lines, not all) and Data Driven (how data is presented) are resolved; about half the lines are questions; line length is uneven; staff and whip lines are toned down. Open: whether "!" stays Emotional-only, and the named members' habits. Docs only: `tools/voice_audit.py` and `tools/bill_voice_audit.py` still enforce the 1.1 rules, and no existing line was rewritten.
+
+## Voice guide 1.2: Cameron's answers and a 20-line sample audit (2026-12-17, Cameron)
+
+Cameron's answers: about half of the lines use his patterns (30% provision-first and argued from the bill, 10% concession-and-turn and formal wording, 10% direct address; the other 50% is ordinary speech); Emotional may use "!"; leaders use no template, follow their listed rhetoric and are firm and in control; the audit tools follow 1.2. The guide has a "How often" table and a "Party leaders and whips" section. `tools/voice_audit.py` no longer flags an Appeal line without "Friends,", and `tools/bill_voice_audit.py` no longer flags it or lines over 20 words (now about 30). A random sample of 20 existing lines with proposed rewrites is in `design/review/VOICE_SAMPLE_AUDIT_2026-12-17.md`. One of my own new BI69 transition lines (TD4203) said "tonight" and was reworded. No existing line was rewritten. Checks: export "No errors", BI69 voice audit 0 flags.
+
+## Voice guide 1.2: section 2B for non-combat text (2026-12-17, Cameron)
+
+New section 2B in `design/VOICE_AND_TONE_GUIDE.md` covers events and Decision! scenes (warmer and more human; flavor, choice and result read as one conversation; choice is the plain action and cost; result is what others do), visitors (own trade and worry, formal for lobbyists and officials; a reply must respond to the choice, not restate it, and give the visitor's reason) and accusers, claims, outlets and the ticker (by outlet or accuser manner; specific and checkable). Draft before and after examples are in the guide. Open: outlets have no Manner column (a schema change, so it needs Cameron's approval). Docs only; no content rewritten.
+
+## Outlets get a Manner column (2026-12-17, Cameron)
+
+Cameron approved a Manner column on the Outlets tab (column F, exported as `manner` in `outlets.json`; optional, nothing in the game reads it yet) and approved the visitor-reply and event-result examples in guide section 2B as models. The seven outlet manners are Claude's draft for Cameron to correct. Export "No errors".
+
+## Tone review, first tranche: 144 visitor replies (2026-12-17, Cameron)
+
+Cameron asked for a full content review and rewrite of text that is clearly out of voice. New read-only tool `tools/tone_triage.py` counts the markers the guide names. First tranche: 144 visitor replies in 140 questions (Visitor Questions, Response A to D) that only repeated the player's choice with a filler word ("Top three. Fine.", "Labels. Trust.") now answer it and give the visitor's reason, per guide section 2B. Reactions, effects and choices are unchanged. Also fixed a doubled "and and" in EV151's flavor. Events were sampled (22 flavors, 483 results) and are not clearly out of voice, so none were rewritten. Not yet done: 607 combat lines with an invented first-person anecdote ("I asked the Ministry ... and got silence", "I sat with ...", "Every family I met ..."), which the guide now bans; 66 begin "I asked the Ministry". Checks: export "No errors", `content_tests.sh` 1,165 passing, `test_office_hours_engine`, `test_events_genderless`, `test_spoken_no_game_terms`.
+
+## Tone review, second tranche: 122 combat lines and the invented-past ruling (2026-12-17, Cameron)
+
+Cameron ruled that a member's invented past within the working of the bill is acceptable as long as it creates no permanent lore flag, that "I asked my members to ... They came back ready ..." needs scrutiny, and that arguing from the bill is the right intent for most cases. Guide section 2B/2A now says so (and retires the "I asked my members" skeleton). Rewritten (Opponent Cues and Player Cues, all drafts for Cameron): the 28 "I asked my members" lines (BI05 to BI55, one per bill, each now a provision-first question), 22 "I sat with" lines, 21 generic "Every family I met raised ..." lines, 15 "In committee I asked for X. I'm still asking" lines, and about 36 "I asked the Ministry for a figure ... They said they'd consult" and "Has the member asked?" lines, whose repeated tails were varied. Lines of the form "I asked the Ministry about X myself, and section N says Y" were kept: they argue from the bill. `tools/tone_triage.py` combat count: 614 to 460; the rest are the kept "myself, and section N" lines and similar bill-rooted ones. Checks: export "No errors", `content_tests.sh` 1,165 passing, voice audit counts unchanged from before. Not run: the full gate, click tests.
+
+## 2026-12-17: Tone review, third tranche: 88 law-conditioned ticker lines
+
+The templated passed and failed ticker lines for BI01 to BI50 (TK44 to TK143, 88 rows) were rewritten in each outlet's manner, each with a fact from its own bill. Outlets and conditions are unchanged; draft for Cameron. Checks (quick tier): export "No errors", `tools/content_tests.sh` 1,165 passing. Not run: click tests, the full gate.
+
+## 2026-12-17: Tone review, fourth tranche: venue lines, claims, accusers, library
+
+Reviewed the 573 Claude-drafted venue lines, 69 claims, 65 accuser manners and 178 library documents. They are already concrete and in voice (claims name checkable records; accusers carry manner notes; library entries are reference text), so only one line changed: VL1042 lost "tonight". The 24 "someone" lines are scene narration, not spoken lines, and were left; Cameron may overrule. Checks (quick tier): export "No errors". Not run: content tests, click tests.
+
+## 2026-12-17: Visitor reactions made genderless
+
+Cameron's playtest: Kaede Okuda (drawn as a woman) was narrated "Pulls his bag higher". Cause: Visitors have no gender recorded, yet 530 reaction lines (Reaction Right, Wrong and A to D on 338 questions) were written with he, she, his and her by guess. They now read "their", "themself" or "theirs", with two lines reworded by hand. Third people inside a visitor's own question or choice (a neighbor, a carver) were left, since the visitor is speaking about them. New test `test_visitor_reactions_have_no_gendered_pronouns`. Agreed next step: add a Gender column to Visitors later (schema change, Cameron to confirm each person's gender). Checks (quick tier): export "No errors", `test_events_genderless` passing. Not run: the content tests, click tests.
+
+## 2026-12-17: Gender column on Visitors and Area Characters (M / F / G)
+
+Cameron: add the column, M male pronouns, F female, G group (neutral), and populate several examples. The Visitors and Area Characters tabs gained an optional **Gender** column (exporter checks M, F, G or blank; a CA/CB/DI/VEN visitor row borrows a blank Gender from Area Characters). The 528 reaction lines made neutral earlier now carry the slots `{they}`, `{their}`, `{them}`, `{themself}` (and capitalized forms), and `GameState.fill_visitor_pronouns` fills them when the reply is shown on the visitor screen, using the same Text rows as accusers (`accusation.pronouns_male`, `_female`, `_neutral`). Blank Gender reads they/their, so nothing changes for the many visitors not yet filled in. Two reaction lines about a stall were reworded ("beside {their} own").
+
+Examples filled in (draft, Cameron to confirm): M: VI56 New Father, VI64 and VI70 (Spokesman roles), DI72, DI79, CA47, CB50; F: VI117 Kaede Okuda (drawn female), DI66, DI81, CA30, DI15; G: DI42, DI52, DI55, CA57, CA88, DI77, DI78, DI80 (couples and parent-child pairs). New tests in `test_events_genderless.gd` (slots fill correctly, only known slots appear, Gender values are valid). Checks (quick tier): export "No errors", `test_events_genderless`, `test_office_hours_engine`, `test_spoken_no_game_terms`, click tests `office_hours` and `visitor_large_text`; `content_tests.sh` 1,169 passing. Not run: the full gate.
+
+## 2026-12-17: Tone review, fifth tranche: rest of the ticker, notices, seven visitor replies
+
+- **Ticker:** reviewed the 120 lines outside the law-conditioned set. Removed time words (this evening, tomorrow morning, "the evening broadcast") from TK02, TK21, TK26 and TK38, and fixed TK195 and TK196 (a missing full stop, and "a sixty-year elder resident" became "a resident in their sixties"). Everything else is seasonal or festival color, or Cameron's own lines, and was left. Flag for Cameron: TK16, TK17, TK18, TK29 and TK42 are Japanese only, which the text rule says should sit beside English.
+- **Office notices:** all 124 reviewed; varied and concrete, none changed.
+- **Visitor replies:** a stricter check (reply echoes a few words of the choice and adds only "Good", "Yes" or "Thank you") found seven; each now gives the visitor's reason (VQ19 a, VQ36 d, VQ37 d, VQ59 a, VQ335 a, VQ538 a, VQ971 a).
+- Checks (quick tier): export "No errors". Not run: content tests, click tests.
+
+## 2026-12-18: Visitor replies merged into cohesive thoughts (tone review, sixth tranche)
+
+Cameron asked for the clipped visitor replies (`Response A` to `D`) to become longer, cohesive thoughts. About 1,360 replies were rewritten as one or two flowing sentences that answer the choice and give the visitor's reason (voice guide rule 2B). Draft for Cameron. A check ran on every line (no he/she/his/her/him, someone/somebody, time words or machinery words; "Sapporo Stage" is a venue name and allowed). Checks (No checks tier plus quick): export "No errors"; `tools/content_tests.sh` 1,169 passing; `test_office_hours_engine`, `test_events_genderless`, `test_spoken_no_game_terms`. Not run: the full gate and click tests.

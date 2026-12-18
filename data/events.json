@@ -3432,7 +3432,7 @@
   {
     "event_id": "EV151",
     "title": "The Coalition Reads Its Statement",
-    "flavor": "Three months have gone by and the shoreline bill has not been brought forward. The Aomori Coastal Town Coalition has called the reporters to the Fisheries Cooperative's harbor office, and and Umi Sorazami is holding a folder of tide charts and a copy of the sign-off sheet.",
+    "flavor": "Three months have gone by and the shoreline bill has not been brought forward. The Aomori Coastal Town Coalition has called the reporters to the Fisheries Cooperative's harbor office, and Umi Sorazami is holding a folder of tide charts and a copy of the sign-off sheet.",
     "trigger": "Followup",
     "available": "Both",
     "hours": 1,

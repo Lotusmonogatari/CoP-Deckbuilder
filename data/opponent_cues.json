@@ -135800,7 +135800,7 @@
     "verb": "gain",
     "opponent_ids": null,
     "cue_1": "I support this because the coast guard crews on Kunashiri deserve vessels that can reach a sinking boat in winter.",
-    "cue_2": "I sat with island families on Shikotan whose fishing boats were shadowed by Russian patrols for hours. They asked us to be seen.",
+    "cue_2": "Island families on Shikotan watched Russian patrols shadow their fishing boats for hours. They asked us only to be seen.",
     "cue_3": "The policy report shows our radar coverage north of Etorofu has a gap the size of a prefecture. That alone earns my vote.",
     "cue_4": "The new vessels would double our search-and-rescue reach. When a crab boat goes down in the Okhotsk ice, reach is everything.",
     "cue_5": "I'll vote yes and explain it at the fishing cooperative in Nemuro, where the families already know why.",
@@ -137053,7 +137053,7 @@
     "cue_2": "My members represent the harbors that would service these vessels. Every one of them is voting yes.",
     "cue_3": "I lead the Five Point Independents, and I'll be watching to see that the repair yards on the islands get their share.",
     "cue_4": "Our districts asked for coast guard jobs on the islands, not just coast guard boats. My members will hold the ministry to it.",
-    "cue_5": "I asked my members to read the procurement annex before voting. They did, and they'll vote yes with conditions in mind.",
+    "cue_5": "The procurement annex attaches conditions to every purchase. Has the member read them before objecting?",
     "stage_ids": [
       "ST296"
     ],
@@ -137189,7 +137189,7 @@
     "suit": "Earnest",
     "verb": "gain",
     "opponent_ids": null,
-    "cue_1": "I sat with the construction union in Asahikawa. Their members haven't had a real raise in eight years, and this bill makes the next one less likely.",
+    "cue_1": "The construction union in Asahikawa has gone eight years without a real raise, and this bill makes the next one less likely.",
     "cue_2": "My position is the same as it was in committee: fill the jobs by paying for them first, then talk about visas.",
     "cue_3": "I'll vote no, and I'll explain to the dairy workers in Tokachi that I'm protecting their wages.",
     "cue_4": "I'd support a seasonal quota for the harvest. Five-year visas across four industries is a different promise.",
@@ -138395,7 +138395,7 @@
     "cue_2": "My members represent the ryokan towns and the fishing ports both. Every one of them is voting yes.",
     "cue_3": "I lead the Five Point Independents, and I'll be watching to see the workers who come are housed and paid fairly.",
     "cue_4": "Our districts asked for staff, not slogans. My members will hold the ministry to the equal-pay clause.",
-    "cue_5": "I asked my members to spend a day at a processing plant before voting. They came back ready to vote yes.",
+    "cue_5": "A processing plant shows what this bill protects and what it leaves out. Will the member see one before voting no?",
     "stage_ids": [
       "ST297"
     ],
@@ -138466,7 +138466,7 @@
     "opponent_ids": null,
     "cue_1": "When the Tomato-Atsuma plant tripped after the Iburi quake, the whole island went dark in eighteen minutes. What in the member's plan stops that happening twice?",
     "cue_2": "The member calls this expensive power. Has the member priced the milk the Tokachi dairies poured out during the blackout?",
-    "cue_3": "I asked in committee how the member would keep dialysis clinics running through a week without power. The answer was diesel and luck.",
+    "cue_3": "How would the member keep dialysis clinics running through a week without power? The answer so far is diesel and luck.",
     "cue_4": "The member wants cheap power and a grid that survives a quake. Those come from different plans. Which one is the member offering?",
     "cue_5": "The undersea link to Honshu carried barely a sliver of what we needed that week. Does the member think that's enough?",
     "stage_ids": [
@@ -139787,7 +139787,7 @@
     "cue_2": "My members represent the towns that waited longest for power to return. Every one of them is voting yes.",
     "cue_3": "I lead the Five Point Independents, and I'll be watching to see that the small towns get power back as fast as Sapporo next time.",
     "cue_4": "Our districts asked for a grid that holds, not a slogan. My members will hold the ministry to section five.",
-    "cue_5": "I asked my members to visit the towns that were dark longest. They came back ready to vote.",
+    "cue_5": "Some towns were dark longer than others. Will the member tell them to wait for another bill?",
     "stage_ids": [
       "ST298"
     ],
@@ -139858,7 +139858,7 @@
     "opponent_ids": null,
     "cue_1": "Aomori waited three years for the capital to approve a bridge repair in Hachinohe. Does the member think that's how a country should run?",
     "cue_2": "The member says devolution lets rich areas keep their wealth. Which national program has actually closed the gap between Sapporo and Mutsu?",
-    "cue_3": "I asked in committee how many grant applications from Chishima were rejected last year for missing paperwork. Nobody in the ministry could tell me.",
+    "cue_3": "How many grant applications from Chishima were rejected last year for missing paperwork? The ministry cannot say.",
     "cue_4": "The member keeps defending the capital's budget office. When did that office last visit a valley in Aomori?",
     "cue_5": "If the prefectures can't be trusted with their own budgets, why do we let them run every school and clinic already?",
     "stage_ids": [
@@ -139926,7 +139926,7 @@
     "verb": "gain",
     "opponent_ids": null,
     "cue_1": "I support devolution because the Aomori assembly understands Hachinohe's harbor better than any desk in the capital.",
-    "cue_2": "I sat with Chishima's assembly members last spring. They spend a third of their year filling out forms for Sapporo.",
+    "cue_2": "Chishima's assembly members spend a third of their year filling out forms for Sapporo.",
     "cue_3": "The policy report shows grant processing takes eleven months on average. Local budgets could cut that to weeks.",
     "cue_4": "Every prefecture has needs the capital can't see from here: snow removal in Asahikawa, ferry routes in Chishima, apple frost in Hirosaki.",
     "cue_5": "I'll vote yes and explain it to the mayors in my district who've waited years for approvals.",
@@ -141154,7 +141154,7 @@
     "cue_2": "My members brought the grant queue figures for their own towns to our caucus. Not one of them could defend the delays.",
     "cue_3": "I lead the Five Point Independents, and I'll be watching to see that the small towns get their share of the new prefectural budgets.",
     "cue_4": "Our districts asked for authority, not another form to fill out. My members will hold the prefectures to section twelve.",
-    "cue_5": "I asked my members to count the months their towns waited on the capital. They came back ready to vote.",
+    "cue_5": "Count the months these towns waited on the capital. Will the member call that wait acceptable?",
     "stage_ids": [
       "ST300"
     ],
@@ -141200,7 +141200,7 @@
     "opponent_ids": null,
     "cue_1": "Fewer than one in six members of this Assembly are women. Does the member think that's because the other five were simply better?",
     "cue_2": "The member says this treats candidates as numbers. The selection committees already count: they count incumbents, donors and family names.",
-    "cue_3": "I asked in committee how many women each party nominated in the last general election. Not one party could answer without checking.",
+    "cue_3": "How many women did each party nominate in the last general election? No party can answer without checking.",
     "cue_4": "The member calls the bill coercive. It asks parties to make efforts and report them. Which part of reporting frightens the member?",
     "cue_5": "The member keeps defending merit. When did a district association last pick a candidate on merit over a retiring member's relative?",
     "stage_ids": [
@@ -142496,7 +142496,7 @@
     "cue_2": "My members represent districts where the best candidates were often women nobody asked. Every one of them is voting yes.",
     "cue_3": "I lead the Five Point Independents, and I'll be watching to see that the effort stays an effort and never becomes a penalty.",
     "cue_4": "My members will be watching the ministry closely to make sure an effort never becomes a penalty.",
-    "cue_5": "I asked my members to count the women their districts never nominated. They came back ready to vote.",
+    "cue_5": "Count the women the districts never nominated. What does that count tell the member?",
     "stage_ids": [
       "ST301"
     ],
@@ -142567,7 +142567,7 @@
     "opponent_ids": null,
     "cue_1": "Ōma's tuna boats and Japan's boats from Iwate argued over the same grounds for six seasons. Where does the member propose they settle it, on the water?",
     "cue_2": "The member says this hands our waters to talks. Which part of our waters does a commission on ferry customs actually hand over?",
-    "cue_3": "I asked in committee how long a ferry from Tomakomai to Sendai sits in customs on a bad day. The answer was four hours. Is the member content with that?",
+    "cue_3": "A ferry from Tomakomai to Sendai can sit in customs for four hours on a bad day. Does the member call that acceptable?",
     "cue_4": "The member wants smooth shipping and no standing body to arrange it. Who does the member expect to arrange it, the ferry captains?",
     "cue_5": "When a Japanese cargo ship collided with a Hachinohe trawler two winters ago, it took fourteen months to agree who would investigate. Is that the member's model?",
     "stage_ids": [
@@ -142635,7 +142635,7 @@
     "verb": "gain",
     "opponent_ids": null,
     "cue_1": "I support the commission because the ferry operators in Hakodate lose a full day's sailing every week to customs delays.",
-    "cue_2": "I sat with Ōma's tuna cooperative and Japan's Iwate fishers at the same table last year. Both asked for one place to settle disputes.",
+    "cue_2": "Ōma's tuna cooperative and Japan's Iwate fishers both want one place to settle disputes.",
     "cue_3": "The policy report shows strait disputes taking over a year to resolve through embassies. A standing body could settle most in weeks.",
     "cue_4": "Good neighbors share their waters, and a standing commission is how neighbors share without shouting.",
     "cue_5": "I'll vote yes and explain it at the Hakodate ferry terminal, where the delays happen.",
@@ -143863,7 +143863,7 @@
     "cue_2": "My members drafted this bill after twenty years of listening to the ferry captains. They're proud to vote for it.",
     "cue_3": "I lead the Five Point Independents, and I'll be watching to see that the commission stays limited to its three subjects.",
     "cue_4": "Our districts asked for faster customs and fewer disputes, not grand diplomacy. My members will hold the ministry to section three.",
-    "cue_5": "I asked my members to sit in the Tomakomai customs line before voting. They came back ready to vote.",
+    "cue_5": "The Tomakomai customs line is where this bill is felt. Will the member vote no without standing in it?",
     "stage_ids": [
       "ST302"
     ],
@@ -143934,7 +143934,7 @@
     "opponent_ids": null,
     "cue_1": "The last three Supreme Court nominees were all former Cabinet legal advisers. Does the member think that's coincidence?",
     "cue_2": "The member says this takes power from elected leaders. Which elected leader should choose the judges who rule on that leader's own laws?",
-    "cue_3": "I asked in committee how a citizen could challenge a Cabinet nomination today. The answer was they can't, until a review ballot years later.",
+    "cue_3": "A citizen cannot challenge a Cabinet nomination today, and a review ballot comes years later. Who does that serve?",
     "cue_4": "The member wants an independent court and a Cabinet that picks its members. Can the member explain how those fit together?",
     "cue_5": "When the Supreme Court struck down the emergency decree after the Iburi quake, the Cabinet replaced two justices within a year. Is the member comfortable with that pattern?",
     "stage_ids": [
@@ -145276,7 +145276,7 @@
     "opponent_ids": null,
     "cue_1": "The main hall at Ryūun-in in Matsumae has a roof held up by props the fire department calls temporary. How long does the member think temporary lasts?",
     "cue_2": "The member says this spends public money on religion. Does the member also object to funding the Hirosaki castle walls because samurai built them?",
-    "cue_3": "I asked in committee how many historic temple halls in Aomori lost their roofs to snow in the last decade. The answer was eleven. Is the member content with that?",
+    "cue_3": "Eleven historic temple halls in Aomori lost their roofs to snow in the last decade. What will the member say to the next one?",
     "cue_4": "The member wants the Nebuta festival and no money for the shrines it starts from. How does that work, exactly?",
     "cue_5": "The last master temple carpenter in Esashi is seventy-eight. When the member says wait, who does the member think will be left to do the work?",
     "stage_ids": [
@@ -146568,7 +146568,7 @@
     "opponent_ids": null,
     "cue_1": "The bus shelter on Route 39 outside Bihoro has been broken for four winters because no ministry owns it. What's the member's plan for that shelter?",
     "cue_2": "The member says members will buy votes. Has the member read section six, which publishes every grant online within thirty days?",
-    "cue_3": "I asked in committee how long a village gets to wait for a crosswalk signal through the national budget. The answer was nine years.",
+    "cue_3": "A village waits nine years for a crosswalk signal through the national budget. What does the member call that?",
     "cue_4": "The member wants local problems fixed and no local money to fix them. Who exactly does the member expect to show up?",
     "cue_5": "The member's party already funds district offices that run constituency services. What's the difference between that and a grant for a snow-melting sidewalk?",
     "stage_ids": [
@@ -147889,7 +147889,7 @@
     "cue_2": "My members represent the villages that wait longest on the ministries. Every one of them is voting yes.",
     "cue_3": "I lead the Five Point Independents, and I'll be watching to see that every grant is published within thirty days.",
     "cue_4": "Our districts asked for fixes, not speeches. My members will hold every grant to section six.",
-    "cue_5": "I asked my members to list the small repairs their districts are waiting for. The lists were long, and they're ready to vote.",
+    "cue_5": "Every district has a list of small repairs still waiting. Which of them does the member want to keep waiting?",
     "stage_ids": [
       "ST305"
     ],
@@ -147960,7 +147960,7 @@
     "opponent_ids": null,
     "cue_1": "Ishikari's winter air cools a server hall for free most of the year. Where does the member think those firms go if we don't ask them here?",
     "cue_2": "The member says this hands tax breaks to giants. Has the member read section four, which caps the break for any single firm?",
-    "cue_3": "I asked in committee how many Yezo National University computing graduates took jobs in Yezo last year. Fewer than one in five. Is the member content with that?",
+    "cue_3": "Fewer than one in five Yezo National University computing graduates took a job in Yezo last year. Does the member see the problem?",
     "cue_4": "The member wants tech jobs and no reason for tech firms to come. Who does the member expect to hire our graduates?",
     "cue_5": "The snow-cooled data hall in Bibai has run for a decade on stored winter snow. Does the member think that idea should leave the country?",
     "stage_ids": [
@@ -149277,7 +149277,7 @@
     "opponent_ids": null,
     "cue_1": "The crab smuggling ring out of Nemuro planned every run by phone for three years. Under current law the police could only act after the boats sailed. What's the member's alternative?",
     "cue_2": "The member says this criminalizes thoughts. Has the member read section two, which lists twenty-one specific serious crimes and nothing else?",
-    "cue_3": "I asked in committee how many elderly people in Yezo lost savings to phone fraud rings last year. The answer was over four thousand. Is the member content with that?",
+    "cue_3": "Over four thousand elderly people in Yezo lost savings to phone fraud rings last year. What does the member offer them?",
     "cue_4": "The member wants organized crime stopped and no tools to stop it before the harm is done. How does the member expect the police to manage?",
     "cue_5": "The trafficking ring broken up in Susukino last spring had planned for months. Under this bill it could have been stopped in the first week.",
     "stage_ids": [
@@ -149345,7 +149345,7 @@
     "verb": "gain",
     "opponent_ids": null,
     "cue_1": "I support this because the pensioners in my district who lost their savings to phone fraud deserve police who can stop the next call before it's made.",
-    "cue_2": "I sat with the coast guard officers who tracked the Nemuro crab ring. They heard the planning for years and couldn't act until the boats sailed.",
+    "cue_2": "The coast guard officers who tracked the Nemuro crab ring heard the planning for years and could not act until the boats sailed.",
     "cue_3": "The policy report shows countries with conspiracy laws for serious crimes broke up trafficking rings years earlier on average.",
     "cue_4": "Our coasts need protection from smuggling rings, and the rings plan on phones we can't currently touch.",
     "cue_5": "I'll vote yes and explain it to every fraud victims' group in my district.",
@@ -150598,7 +150598,7 @@
     "cue_2": "My members represent towns where the police are neighbors and the activists are cousins. Every one of them is voting no.",
     "cue_3": "I lead the Five Point Independents, and I'll be watching to see that no wiretap expansion passes without a judge for every tap.",
     "cue_4": "Our districts asked for safety and privacy both. This bill gives them only one.",
-    "cue_5": "I asked my members to read section nine twice. They came back ready to vote no.",
+    "cue_5": "Section nine is the part that needs two readings. Will the sponsors explain what it requires of a town?",
     "stage_ids": [
       "ST307"
     ],
@@ -150669,7 +150669,7 @@
     "opponent_ids": null,
     "cue_1": "A couple registered in Sapporo who moves to Asahikawa loses every right the city gave them at the prefectural line. Does the member think that makes sense?",
     "cue_2": "The member says this redefines the family. Has the member read section two? It creates a registry and leaves the family register untouched.",
-    "cue_3": "I asked in committee how many hospitals in Yezo refuse a partner's consent for emergency surgery outside Sapporo. The answer was most of them.",
+    "cue_3": "Most hospitals outside Sapporo refuse a partner's consent for emergency surgery. Who should answer for that?",
     "cue_4": "The member wants families protected and leaves some families with no legal standing at a hospital bedside. How does that protect anyone?",
     "cue_5": "Sapporo has registered couples for years. Can the member name a single harm the city's system has caused?",
     "stage_ids": [
@@ -150737,7 +150737,7 @@
     "verb": "gain",
     "opponent_ids": null,
     "cue_1": "I support this because a couple in my district was turned away from a hospital bedside in Obihiro after twenty years together.",
-    "cue_2": "I sat with Sapporo's registry office. Thousands of couples registered, and the city's services carried on without a single complaint about the system.",
+    "cue_2": "Thousands of couples have registered in Sapporo, and the city's services carry on without a single complaint about the system.",
     "cue_3": "The policy report shows recognition registries in comparable countries reduced disputes over medical consent and inheritance.",
     "cue_4": "Neighbors are neighbors, whoever they love, and a couple's rights shouldn't end at a town line.",
     "cue_5": "I'll vote yes and explain it to every family in my district, including the ones who disagree with me.",
@@ -151965,7 +151965,7 @@
     "cue_2": "My members represent towns where couples have moved from Sapporo and lost their rights. Every one of them is voting yes.",
     "cue_3": "I lead the Five Point Independents, and I'll be watching to see that the registry works as well in Rumoi as in Sapporo.",
     "cue_4": "Our districts asked for one set of rules, not a patchwork. My members will hold the ministry to section two.",
-    "cue_5": "I asked my members to talk with a couple who'd moved from Sapporo. They came back ready to vote.",
+    "cue_5": "A couple who moved from Sapporo can say what registration changes for them. Will the member hear them first?",
     "stage_ids": [
       "ST308"
     ],
@@ -152104,7 +152104,7 @@
     "verb": "gain",
     "opponent_ids": null,
     "cue_1": "I support this because my district's hospital ran its generators for thirty hours before fuel arrived after Iburi.",
-    "cue_2": "I sat with the disaster management agency's after-action team. Every delay they found traced back to waiting for authority.",
+    "cue_2": "Every delay the disaster management agency's after-action team found traced back to waiting for authority.",
     "cue_3": "The policy report shows countries with clear emergency powers restored power and fuel days faster after major earthquakes.",
     "cue_4": "When the lights go out, a decision has to be made by an office that can make it. I'll vote yes.",
     "cue_5": "I'll vote yes and explain it to every family in my district who spent those two days in the dark.",
@@ -153357,7 +153357,7 @@
     "cue_2": "My members represent towns that sat in the dark after Iburi. Every one of them is still voting no.",
     "cue_3": "I lead the Five Point Independents, and I'll be watching to see that any emergency power answers to this Assembly.",
     "cue_4": "Our districts asked for a faster response, not a single ruler. My members will hold the cabinet to that.",
-    "cue_5": "I asked my members to read section four before voting. They came back ready to oppose it.",
+    "cue_5": "Section four is the problem. Will the sponsors explain what it asks of the people it covers?",
     "stage_ids": [
       "ST309"
     ],
@@ -153428,7 +153428,7 @@
     "opponent_ids": null,
     "cue_1": "Article three says plainly that no new permanent base may be built. Has the member read it, or only the headlines about it?",
     "cue_2": "The member says this ties us to another country's wars. Where in article five is there a single word committing Yezo to fight anywhere?",
-    "cue_3": "I asked the Ministry of War how often our Navy and the American fleet have trained together in the last decade. Never. Does the member find that reassuring?",
+    "cue_3": "Our Navy and the American fleet have never trained together in the last decade. Does the member find that reassuring?",
     "cue_4": "The member wants a neutral Yezo. Which of our neighbors has promised to respect that neutrality in writing?",
     "cue_5": "Can the member name one country that was dragged into a war by holding a meeting once a year?",
     "stage_ids": [
@@ -153496,7 +153496,7 @@
     "verb": "gain",
     "opponent_ids": null,
     "cue_1": "I support this because our Navy has never trained with the ally it would rely on in a crisis, and that should worry every member.",
-    "cue_2": "I sat with the Coast Guard commanders in Kushiro. They want to know the Americans' procedures before an emergency, not during one.",
+    "cue_2": "The Coast Guard commanders in Kushiro want the Americans' procedures settled before an emergency, not during one.",
     "cue_3": "The policy report shows deterrence holds better when allies plan together openly than when they guess at each other.",
     "cue_4": "Our freedom depends on reliable friends, and friendship needs a calendar and a meeting. I'll vote yes.",
     "cue_5": "I'll vote yes and explain it to every family in my district who wants Yezo left alone, because this is how small nations are left alone.",
@@ -154745,7 +154745,7 @@
     "opponent_ids": null,
     "cue_1": "Northern Motors pays a ten percent tariff on every car it ships to Rotterdam. Does the member think that helps the workers in Tomakomai?",
     "cue_2": "The member says this sells out our farmers. Has the member read chapter four, which phases the cheese tariff down over fifteen years?",
-    "cue_3": "I asked the Ministry of Foreign Affairs how many Yezo firms export to Europe today. Fewer than two hundred. How many could, without the tariffs?",
+    "cue_3": "Fewer than two hundred Yezo firms export to Europe today. How many could, without the tariffs?",
     "cue_4": "The member wants farms protected and leaves every factory town paying for it. Is that fair to Tomakomai?",
     "cue_5": "Can the member name a single dairy product whose tariff falls to zero before the safeguard clause can be used?",
     "stage_ids": [
@@ -156041,7 +156041,7 @@
     "cue_2": "My members represent towns where store shelves emptied after the earthquake. More suppliers means fuller shelves next time.",
     "cue_3": "I lead the Five Point Independents, and I'll be watching to see that the adjustment fund reaches the dairy towns.",
     "cue_4": "Our districts asked for steadier prices and new buyers. My members will hold the Ministry of Foreign Affairs to both.",
-    "cue_5": "I asked my members to talk with a dairy farmer and a machinist before voting. They came back ready to support both through this agreement.",
+    "cue_5": "A dairy farmer and a machinist both live inside this agreement. Which of them will the member tell to wait?",
     "stage_ids": [
       "ST311"
     ],
@@ -157433,7 +157433,7 @@
     "cue_2": "My members represent towns whose springs are owned by companies nobody can find. Every one of them is voting yes.",
     "cue_3": "I lead the Five Point Independents, and I'll be watching to see that town councils are consulted on every review in their area.",
     "cue_4": "Our districts asked for a voice in who buys their land. My members will hold the board to that.",
-    "cue_5": "I asked my members to visit their water intakes before voting. They came back ready to protect them.",
+    "cue_5": "The water intakes sit on land this bill screens. Will the member vote against protecting them?",
     "stage_ids": [
       "ST312"
     ],
@@ -158825,7 +158825,7 @@
     "cue_2": "My members represent towns whose inns lost Korean and Taiwanese guests to the visa wait. Every one of them is voting yes.",
     "cue_3": "I lead the Five Point Independents, and my members will report each season whether the crowding fund reached their towns.",
     "cue_4": "Our districts asked for guests and for help managing them. My members will hold the tourism agency to both.",
-    "cue_5": "I asked my members to spend a night at an inn in their districts before voting. They came back ready to fill the beds.",
+    "cue_5": "Inn beds sit empty out of season. Will the member vote against filling them?",
     "stage_ids": [
       "ST313"
     ],
@@ -158939,7 +158939,7 @@
     "verb": "gain",
     "opponent_ids": null,
     "cue_1": "I support this because a crab boat from my district was towed to Sakhalin last winter, and its crew spent three months waiting for a court.",
-    "cue_2": "I sat with the island families on Kunashiri. They want to visit their relatives' graves without asking two governments for permission.",
+    "cue_2": "The island families on Kunashiri want to visit their relatives' graves without asking two governments for permission.",
     "cue_3": "The policy report shows the seizures stopped in every comparable zone once both coast guards shared a fishing register.",
     "cue_4": "Island families finally reconnect across the water, and our fishers finally work in peace. I'll vote yes.",
     "cue_5": "I'll vote yes and explain it to every family on the islands, alongside article two, which keeps our claim exactly where it is.",
@@ -160167,7 +160167,7 @@
     "cue_2": "My members represent harbors that lost boats to seizure. Every one of them is voting yes.",
     "cue_3": "I lead the Five Point Independents, and I'll be watching to see that article two is honored in every meeting with Moscow.",
     "cue_4": "Our districts asked for safe fishing and a living for the islands. My members will hold the Ministry of Foreign Affairs to both.",
-    "cue_5": "I asked my members to visit Nemuro before voting. They came back ready to bring the crews home.",
+    "cue_5": "The crews at Nemuro want to come home. Which section does the member say stops them?",
     "stage_ids": [
       "ST314"
     ],
@@ -161534,7 +161534,7 @@
     "cue_2": "My members represent towns that lost their mills and mines. Every one of them is voting yes.",
     "cue_3": "I lead the Five Point Independents, and I'll be watching to see that the visit limits and the treatment fund are enforced.",
     "cue_4": "Our districts asked for jobs and for protection. My members will hold the commission to both.",
-    "cue_5": "I asked my members to visit Tomakomai before voting. They came back ready to build.",
+    "cue_5": "Tomakomai is ready to build. What exactly does the member want to hold up?",
     "stage_ids": [
       "ST316"
     ],
@@ -161673,7 +161673,7 @@
     "verb": "gain",
     "opponent_ids": null,
     "cue_1": "I support this because a young engineer in my district applied to the prefectural roads office four times and lost every place to a candidate with a referral.",
-    "cue_2": "I sat with the personnel authority's auditors. Half the referral hires they reviewed couldn't pass the probation review on their own.",
+    "cue_2": "Half the referral hires the personnel authority's auditors reviewed could not pass the probation review on their own.",
     "cue_3": "The policy report shows countries that ended referrals saw public trust in their civil service rise within a decade.",
     "cue_4": "A post earned fairly serves everyone, and the applicants who've never had a member's letter deserve their chance. I'll vote yes.",
     "cue_5": "I'll vote yes and explain it to every family in my district who wrote to me asking for a referral, because they deserve a fairer way.",
@@ -161767,7 +161767,7 @@
     "cue_1": "Saying fairness doesn't answer who writes the questions.",
     "cue_2": "My answer is the one I gave in committee: senior posts by exam, the rest by local boards.",
     "cue_3": "I heard the sponsors' answer on practical tests. Section four lets an office add one; it doesn't require it.",
-    "cue_4": "I asked in committee who would write the exams. Nobody answered, and I'm still asking.",
+    "cue_4": "Who would write the exams? The bill does not say.",
     "cue_5": "The sponsors grow impatient whenever the technical colleges come up. Their graduates have waited long enough.",
     "stage_ids": [
       "ST317"
@@ -162926,7 +162926,7 @@
     "cue_2": "My members represent towns that hire their own snowplow drivers and clerks. Every one of them is voting no.",
     "cue_3": "I lead the Five Point Independents, and I'd support a ban on referral letters without the national exams the moment it's tabled.",
     "cue_4": "Our districts asked for honest hiring and a local voice. My members will hold out for both.",
-    "cue_5": "I asked my members to talk with their town clerks before voting. They came back opposed.",
+    "cue_5": "Town clerks will carry the paperwork this bill creates. Have the sponsors asked a single one?",
     "stage_ids": [
       "ST317"
     ],
@@ -162997,7 +162997,7 @@
     "opponent_ids": null,
     "cue_1": "A cashier in Hachinohe earns a hundred and forty yen an hour less than a cashier in Sapporo for the same shift at the same chain. Can the member explain why?",
     "cue_2": "The member says this ignores local costs. Has the member read section three, which phases the new rate in over two years?",
-    "cue_3": "I asked the Ministry of Government Administration how many full-time workers in Aomori still qualify for food assistance. One in nine. Is the member comfortable with that?",
+    "cue_3": "One in nine full-time workers in Aomori still qualifies for food assistance. What does the member say to them?",
     "cue_4": "The member defends the small shops and says nothing about the clerks behind their counters. Who speaks for them?",
     "cue_5": "Can the member name one town where paying a worker less has kept its young people from leaving for Sapporo?",
     "stage_ids": [
@@ -163065,7 +163065,7 @@
     "verb": "gain",
     "opponent_ids": null,
     "cue_1": "I support this because a care worker in my district holds two jobs and still can't afford the bus fare to visit family in Mutsu.",
-    "cue_2": "I sat with the Ministry of Government Administration's wage council. Aomori's rate has trailed Sapporo's for thirty years with no sign of closing.",
+    "cue_2": "Aomori's wage rate has trailed Sapporo's for thirty years with no sign of closing.",
     "cue_3": "The policy report shows comparable countries raised wage floors in poor regions without a measurable rise in unemployment.",
     "cue_4": "A day's work deserves a dignified wage, wherever in Yezo it's worked. I'll vote yes.",
     "cue_5": "I'll vote yes and explain it to every shopkeeper in my district, with the transition fund in hand.",
@@ -164407,7 +164407,7 @@
     "verb": "gain",
     "opponent_ids": null,
     "cue_1": "I support this because the district next to mine runs eighty kilometers along the coast to collect exactly the towns its member needed.",
-    "cue_2": "I sat with the elections office's statisticians. The gap between the largest and smallest districts has doubled since the last map.",
+    "cue_2": "The gap between the largest and smallest districts has doubled since the last map.",
     "cue_3": "The policy report shows countries with independent commissions saw public trust in elections rise within two cycles.",
     "cue_4": "Citizens should choose us, not maps. I'll vote yes.",
     "cue_5": "I'll vote yes and explain it to the voters in my district, even if the new lines move me out of half of it.",
@@ -167041,7 +167041,7 @@
     "verb": "gain",
     "opponent_ids": null,
     "cue_1": "I support this because a shopkeeper in my district, born in Otaru to Chinese parents, has paid tax to the town for fifty years and can't vote for the council that sets it.",
-    "cue_2": "I sat with the Higashi ward residents' association. Half its volunteers can clear the snow from the elderly's paths but can't vote on the snow budget.",
+    "cue_2": "Half the volunteers in Higashi ward can clear snow from the elderly's paths but cannot vote on the snow budget.",
     "cue_3": "The policy report shows countries with local residents' suffrage saw no change in who governs and a rise in volunteering.",
     "cue_4": "Neighbors who pay in should have a voice. I'll vote yes.",
     "cue_5": "I'll vote yes and explain it to every citizen in my district, with the ten-year rule in section two.",
@@ -167135,7 +167135,7 @@
     "cue_1": "Saying belonging doesn't answer why a non-citizen should choose a mayor.",
     "cue_2": "My answer is the one I gave in committee: advisory seats, and easier citizenship.",
     "cue_3": "I heard the sponsors' answer on the prefecture. Section five is a promise; the courts aren't bound by promises.",
-    "cue_4": "In committee I asked why the mayor is included. I'm still waiting for a reason.",
+    "cue_4": "Why is the mayor included? The bill gives no reason.",
     "cue_5": "The sponsors grow impatient whenever Kutchan comes up. Kutchan's citizens aren't impatient; they're worried.",
     "stage_ids": [
       "ST321"
@@ -170953,7 +170953,7 @@
     "cue_2": "My members have sat in clinics that closed for want of a doctor. They're voting yes.",
     "cue_3": "I lead the Five Point Independents, and I'll be watching to see that every hospital is staffed, not just built.",
     "cue_4": "Our districts asked for care close by. My members will hold the Department of Health to that.",
-    "cue_5": "I asked my members to ride with an ambulance crew before voting. They came back ready.",
+    "cue_5": "An ambulance crew covers distances this bill is meant to shorten. Will the member vote to leave them long?",
     "stage_ids": [
       "ST323"
     ],
@@ -171067,7 +171067,7 @@
     "verb": "gain",
     "opponent_ids": null,
     "cue_1": "I support this because a pensioner in my district filled out the same address on fourteen forms last year and cried at the fifteenth.",
-    "cue_2": "I sat with the welfare office staff in Atsuma after Iburi. They matched tax records to benefit claims by hand for six weeks.",
+    "cue_2": "After Iburi, the welfare office staff in Atsuma matched tax records to benefit claims by hand for six weeks.",
     "cue_3": "The policy report shows countries with linked identity cards cut the time to reach benefits by two thirds.",
     "cue_4": "One secure card makes commerce faster, and it makes life easier for every family that deals with a ministry. I'll vote yes.",
     "cue_5": "I'll vote yes and explain it to every pensioner in my district, with the separate health vault in section four in hand.",
@@ -172384,7 +172384,7 @@
     "verb": "gain",
     "opponent_ids": null,
     "cue_1": "I support this because a reporter in my district lost the Kushiro bureau's budget after investigating a ministry contract.",
-    "cue_2": "I sat with the broadcaster's regional editors. Every one could name a story they dropped after a call from a ministry.",
+    "cue_2": "Every one of the broadcaster's regional editors can name a story dropped after a call from a ministry.",
     "cue_3": "The policy report shows countries with fixed broadcaster budgets saw public trust in the news rise within five years.",
     "cue_4": "A free broadcaster serves our voters, whoever is in office. I'll vote yes.",
     "cue_5": "I'll vote yes and send every fee-payer in my district a copy of section six's reporting rule.",
@@ -173562,7 +173562,7 @@
     "cue_2": "My members represent towns whose only local news comes from the public broadcaster's regional bureaus. Every one of them is voting yes.",
     "cue_3": "I lead the Five Point Independents, and I'll be watching to see that section eight's regional bureaus are funded, not just promised.",
     "cue_4": "Our districts asked for news that answers to them, not to a minister. My members will hold the board to that.",
-    "cue_5": "I asked my members to visit their regional bureau before voting. They came back ready.",
+    "cue_5": "Regional bureaus carry the work this bill assigns. Will the member vote to leave them without it?",
     "stage_ids": [
       "ST325"
     ],
@@ -173676,7 +173676,7 @@
     "verb": "gain",
     "opponent_ids": null,
     "cue_1": "I support this because the ticket scandal showed that three hundred million yen can vanish from the books of this very Assembly.",
-    "cue_2": "I sat with the elections office's auditors. Two in five donations last year had no name at all.",
+    "cue_2": "Two in five donations last year had no name at all.",
     "cue_3": "The policy report shows countries with full publication and caps saw trust in politicians rise and scandals fall.",
     "cue_4": "Voters deserve to know who pays for the people they elect. I'll vote yes.",
     "cue_5": "My kōenkai's books will be online the morning after this passes.",
@@ -174950,7 +174950,7 @@
     "opponent_ids": null,
     "cue_1": "Northern Motors moved its new engine line to Thailand last year and named our tax rate as the reason. Does the member think the jobs went for the weather?",
     "cue_2": "The member says this cuts taxes for the strongest first. Has the member read section four, which ties the full cut to new investment in Yezo?",
-    "cue_3": "I asked the Ministry of Finance how many firms listed Yezo's tax rate as their reason for building elsewhere. Thirty-one in five years. Is the member comfortable with that?",
+    "cue_3": "Thirty-one firms in five years named Yezo's tax rate as their reason for building elsewhere. What does the member say to them?",
     "cue_4": "The member defends public services and says nothing about the payroll taxes that leave with every plant. Who pays for the services then?",
     "cue_5": "Can the member name one country our size that kept its firms with a rate seven points of tax above its neighbors?",
     "stage_ids": [
@@ -175684,7 +175684,7 @@
     "suit": "Data Driven",
     "verb": "gain",
     "opponent_ids": null,
-    "cue_1": "I asked the Ministry of Finance for its revenue plan before autumn. Still nothing.",
+    "cue_1": "The Ministry of Finance promised its revenue plan before autumn, and it has not arrived.",
     "cue_2": "Show me a full cut next to a small-firm cut, jobs against services, and then I'll decide.",
     "cue_3": "The chambers counted plants and the care homes counted beds. Nobody laid one count beside the other.",
     "cue_4": "The Ministry of Finance and the Ministry of Finance disagree on revenue. Let them disagree in front of the committee.",
@@ -176342,7 +176342,7 @@
     "opponent_ids": null,
     "cue_1": "The Muroran steelworks emits more carbon than every household in Hokkaidō combined and pays nothing for it. Does the member think that's fair to the households?",
     "cue_2": "The member says this makes winter more expensive. Has the member read section five, which returns two thirds of the levy to households, with a larger share in the coldest towns?",
-    "cue_3": "I asked the Ministry of the Environment how many days of sea ice Abashiri lost in the last twenty years. A third. Is the member comfortable with a third?",
+    "cue_3": "Abashiri lost a third of its days of sea ice in the last twenty years. Can the member accept a third?",
     "cue_4": "The member defends the fuel users and says nothing about the fishers whose catch is moving north as the sea warms. Who speaks for them?",
     "cue_5": "Can the member name one way to cut emissions that costs the polluters nothing?",
     "stage_ids": [
@@ -176410,7 +176410,7 @@
     "verb": "gain",
     "opponent_ids": null,
     "cue_1": "I support this because the sea ice off Abashiri, which the scallop beds depend on, has shrunk by a third in my lifetime.",
-    "cue_2": "I sat with the Ministry of the Environment's modelers. A rising levy cuts our emissions by a quarter within ten years.",
+    "cue_2": "The Ministry of the Environment's modelers say a rising levy cuts our emissions by a quarter within ten years.",
     "cue_3": "The policy report shows countries that returned levy revenue to households saw most families come out ahead.",
     "cue_4": "Make polluters pay and protect the north. This bill does both. I'll vote yes.",
     "cue_5": "I'll vote yes and post the dividend for every town in my district on the town hall noticeboards.",
@@ -177663,7 +177663,7 @@
     "cue_2": "My members represent towns where kerosene is the largest winter bill. Every one of them is voting no.",
     "cue_3": "I lead the Five Point Independents, and I'll support a levy on industry alone the day it's tabled.",
     "cue_4": "Our districts asked for affordable winters. My members will hold out for that.",
-    "cue_5": "I asked my members to check their constituents' heating bills before voting. They came back opposed.",
+    "cue_5": "Constituents' heating bills are the cost of this levy, and the bill does not show them. Where is the number?",
     "stage_ids": [
       "ST328"
     ],
@@ -177802,7 +177802,7 @@
     "verb": "gain",
     "opponent_ids": null,
     "cue_1": "I support this because my grandparents fished saury off Nemuro by the ton, and last season the whole harbor landed less than their boat used to.",
-    "cue_2": "I sat with the fisheries agency's stock scientists. Every species they track is below where it was when the old limits began.",
+    "cue_2": "Every species the fisheries agency's stock scientists track is below where it was when the old limits began.",
     "cue_3": "The policy report shows countries with quotas and onboard reporting saw their stocks recover within a decade.",
     "cue_4": "Fishing families need rules they can trust, and rules nobody can check aren't rules. I'll vote yes.",
     "cue_5": "I'll vote yes and explain it to every boat in my harbor, with the ownership cap in section six in hand.",
@@ -179030,7 +179030,7 @@
     "cue_2": "My members represent harbors that lost a species under the old limits. Every one of them is voting yes.",
     "cue_3": "I lead the Five Point Independents, and I'll be watching to see that the ownership cap is enforced, subsidiaries included.",
     "cue_4": "Our districts asked for a sea that recovers and a fair share of it. My members will hold the fisheries agency to both.",
-    "cue_5": "I asked my members to stand on their harbor piers at dawn before voting. They came back ready.",
+    "cue_5": "Harbor piers at dawn are where the work this bill supports begins. Will the member vote against it?",
     "stage_ids": [
       "ST329"
     ],
@@ -179076,7 +179076,7 @@
     "opponent_ids": null,
     "cue_1": "The Hakodate dockyard laid off half its welders last year because the Navy bought its last two patrol ships abroad. Does the member think we can build a navy without shipbuilders?",
     "cue_2": "The member says this feeds a defense lobby. Has the member read section six, which publishes every contract and its cost on the Ministry of War's website?",
-    "cue_3": "I asked the Ministry of War how long it would take to replace a damaged cutter if foreign yards were busy. Four years. Is the member comfortable with four years?",
+    "cue_3": "Replacing a damaged cutter takes four years when foreign yards are busy. What does the member propose for those four years?",
     "cue_4": "The member worries about waste and says nothing about the welders who'll retire with no apprentices to replace them. Who speaks for the skills?",
     "cue_5": "Can the member name one maritime country that kept a navy without a yard of its own?",
     "stage_ids": [
@@ -179810,7 +179810,7 @@
     "suit": "Data Driven",
     "verb": "gain",
     "opponent_ids": null,
-    "cue_1": "I asked the Ministry of War for the cost per job in spring. It's nearly winter.",
+    "cue_1": "The Ministry of War has not given the cost per job, and winter is nearly here.",
     "cue_2": "Show me guaranteed orders next to open bidding, jobs against overruns, and then I'll decide.",
     "cue_3": "The unions measured lost shifts and the auditors measured lost yen. Nobody measured both.",
     "cue_4": "The Ministry of War's costs and the auditors' costs differ by half. Both should testify.",
@@ -180372,7 +180372,7 @@
     "cue_2": "My members represent inland towns that will never see a ship launched. Every one of them is voting no.",
     "cue_3": "I lead the Five Point Independents, and open bidding would have our votes at the next sitting.",
     "cue_4": "Our districts want value for every yen. My members won't sign a guarantee.",
-    "cue_5": "I asked my members to read the frigate audit before voting. They came back opposed.",
+    "cue_5": "The frigate audit raised concerns. Where in this bill are they answered?",
     "stage_ids": [
       "ST330"
     ],
@@ -180511,7 +180511,7 @@
     "verb": "gain",
     "opponent_ids": null,
     "cue_1": "I support this because I sat through the year-long fight over the emergency clause after Iburi, and I never want to argue that way again.",
-    "cue_2": "I sat with the Assembly's legal office. They've written twenty-six separate opinions on constitutional questions with no one to read them together.",
+    "cue_2": "The Assembly's legal office has written twenty-six separate opinions on constitutional questions with no one to read them together.",
     "cue_3": "The policy report shows countries with standing review commissions made fewer, better-considered amendments.",
     "cue_4": "Orderly reform beats ad hoc fixes, and a commission that studies is not a commission that rewrites. I'll vote yes.",
     "cue_5": "I'll vote yes and read section five's drafting ban aloud at my next town meeting.",
@@ -181778,7 +181778,7 @@
     "verb": "gain",
     "opponent_ids": null,
     "cue_1": "I support this because an apple shipper in my district lost a load to frost waiting six hours at Sannohe last November.",
-    "cue_2": "I sat with the customs officers at Hachinohe port. They check the same container Japan checked an hour earlier, form for form.",
+    "cue_2": "Customs officers at Hachinohe port check the same container Japan checked an hour earlier, form for form.",
     "cue_3": "The policy report shows neighbors who merged their checks cut crossing times by two thirds.",
     "cue_4": "Fewer border delays help ordinary travelers, and the apple trucks too. I'll vote yes.",
     "cue_5": "I'll vote yes and post section four's officer rule at every ferry terminal in my district.",
@@ -183006,7 +183006,7 @@
     "cue_2": "My members represent inland towns that never cross the border. Every one of them is voting no.",
     "cue_3": "I lead the Five Point Independents. Table a one-port trial and my members are with you.",
     "cue_4": "Our districts asked for value, not for Tokyo to keep their records. My members will hold out for that.",
-    "cue_5": "I asked my members to read the privacy commissioner's submission before voting. They came back opposed.",
+    "cue_5": "The privacy commissioner's submission names the risks. Which of them do the sponsors answer?",
     "stage_ids": [
       "ST332"
     ],
@@ -183811,7 +183811,7 @@
     "suit": "Data Driven",
     "verb": "gain",
     "opponent_ids": null,
-    "cue_1": "I asked the Ministry of Finance who conducts the review. Still waiting.",
+    "cue_1": "Who conducts the review? The Ministry of Finance has not said.",
     "cue_2": "Show me mining and fishing next to fishing alone, jobs against risk, and then I'll decide.",
     "cue_3": "The council counted jobs and the fishers counted fish. Nobody laid one count beside the other.",
     "cue_4": "The Ministry of Finance calls the harbor safe and the fisheries agency calls it at risk. Both should testify together.",
@@ -184394,7 +184394,7 @@
     "opponent_ids": null,
     "cue_1": "Scallop growers in Saroma wait nine weeks for a Chinese import license on every shipment. Does the member think the scallops keep that long?",
     "cue_2": "The member says this makes us rely on a rival. Has the member read section seven, which lets Yezo restore any tariff within thirty days if trade is used as a weapon?",
-    "cue_3": "I asked the Ministry of Foreign Affairs how many Yezo firms gave up on the Chinese market because of licensing delays. Over four hundred. Is the member comfortable with that?",
+    "cue_3": "Over four hundred Yezo firms gave up on the Chinese market because of licensing delays. How does the member answer them?",
     "cue_4": "The member worries about dependence and says nothing about the families paying double for clothes and tools. Who speaks for them?",
     "cue_5": "Can the member name one country our size that prospered by keeping its largest neighbor's market at arm's length?",
     "stage_ids": [
@@ -185128,7 +185128,7 @@
     "suit": "Data Driven",
     "verb": "gain",
     "opponent_ids": null,
-    "cue_1": "I asked the Ministry of Foreign Affairs how much of our trade would depend on China. Still waiting.",
+    "cue_1": "How much of our trade would depend on China? The Ministry of Foreign Affairs has not said.",
     "cue_2": "Show me full normalization next to phased cuts, exports against dependence, and then I'll decide.",
     "cue_3": "The exporters counted scallops and the steelworkers counted jobs. Nobody laid one count beside the other.",
     "cue_4": "The Ministry of Foreign Affairs and the steelworkers' union disagree on Muroran. Let them disagree in front of the committee.",
@@ -185761,7 +185761,7 @@
     "opponent_ids": null,
     "cue_1": "The average farmer in Tokachi is sixty-eight, and four farms in five have no successor named. Does the member think the fields will farm themselves?",
     "cue_2": "The member says this pays people to farm who won't stay. Has the member read section five, which claws back the grant from anyone who quits within five years?",
-    "cue_3": "I asked the Ministry of Agriculture how many family farms closed last year for want of an heir. Nine hundred. Is the member comfortable with nine hundred?",
+    "cue_3": "Nine hundred family farms closed last year for want of an heir. What does the member say to the next one?",
     "cue_4": "The member worries about wasted grants and says nothing about the inheritance bill that forces heirs to sell the land to pay it. Who speaks for them?",
     "cue_5": "Can the member name one farm town that's kept its school after its farms closed?",
     "stage_ids": [
@@ -185829,7 +185829,7 @@
     "verb": "gain",
     "opponent_ids": null,
     "cue_1": "I support this because a dairy farmer in my district sold the family herd last spring because the inheritance bill would have taken the farm anyway.",
-    "cue_2": "I sat with the young farmers' association in Obihiro. Every one of them could name a farm they wanted and couldn't afford to inherit.",
+    "cue_2": "Every young farmer in Obihiro's association can name a farm they wanted and could not afford to inherit.",
     "cue_3": "The policy report shows countries with succession grants kept twice as many family farms working after a decade.",
     "cue_4": "The land passes to those who love it, if we let it. I'll vote yes.",
     "cue_5": "I'll vote yes and post the clawback rules on every farm co-op noticeboard in my district.",
@@ -186495,7 +186495,7 @@
     "suit": "Data Driven",
     "verb": "gain",
     "opponent_ids": null,
-    "cue_1": "I asked the Ministry of Agriculture how many grant farms would be viable. Still waiting.",
+    "cue_1": "How many grant farms would be viable? The Ministry of Agriculture has not said.",
     "cue_2": "Show me grants for every farm next to grants for viable farms, farms saved against money spent, and then I'll decide.",
     "cue_3": "One side measured farms without heirs, the other measured grant farms that failed. Nobody measured both.",
     "cue_4": "The ministry calls Aomori a lesson learned. The auditors call it a warning ignored. Both should testify.",
@@ -187082,7 +187082,7 @@
     "cue_2": "My members represent farm towns losing their last young families. Every one of them is voting yes.",
     "cue_3": "I lead the Five Point Independents, and I'll be watching to see that the clawback and land-use rules are enforced.",
     "cue_4": "Our districts asked for farms that stay in the family. My members will hold the Ministry of Agriculture to that.",
-    "cue_5": "I asked my members to visit a farm with no heir before voting. They came back ready.",
+    "cue_5": "A farm with no heir is a farm this bill is meant to keep. Will the member vote it out?",
     "stage_ids": [
       "ST335"
     ],
@@ -188399,7 +188399,7 @@
     "cue_2": "My members represent college towns losing their brightest graduates. Every one of them votes yes.",
     "cue_3": "I lead the Five Point Independents. If the regional colleges are shortchanged, my members will say so loudly.",
     "cue_4": "Our districts asked for universities that answer to their regions. My members will hold the boards to that.",
-    "cue_5": "I asked my members to visit their nearest college before voting. Each came back convinced.",
+    "cue_5": "The nearest college is where this bill shows its effect. Will the member vote against it?",
     "stage_ids": [
       "ST336"
     ],
@@ -188470,7 +188470,7 @@
     "opponent_ids": null,
     "cue_1": "The Ministry of Government Administration received three thousand discrimination complaints last year and could act on none of them. Does the member think that's acceptable?",
     "cue_2": "The member says small firms will drown in lawsuits. Has the member read section five, which sends every complaint to mediation first?",
-    "cue_3": "I asked the Ministry of Government Administration how many wheelchair users in Yezo hold full-time jobs. One in five. Does the member know the figure for everyone else?",
+    "cue_3": "One in five wheelchair users in Yezo holds a full-time job. What is the figure for everyone else?",
     "cue_4": "The member worries about red tape and says nothing about the applicant rejected for a surname. Who speaks for that applicant?",
     "cue_5": "Can the member name one firm in Yezo that lost money by hiring fairly?",
     "stage_ids": [
@@ -188538,7 +188538,7 @@
     "verb": "gain",
     "opponent_ids": null,
     "cue_1": "I support this because a constituent with a cane was told at three interviews that the job required standing all day. It didn't.",
-    "cue_2": "I sat with the disabled workers' association in Sapporo. Every member could name a job lost before the first question.",
+    "cue_2": "Every member of the disabled workers' association in Sapporo can name a job lost before the first question.",
     "cue_3": "Countries with equality laws narrowed their hiring gaps by a third within a decade, the comparative study found.",
     "cue_4": "Every worker deserves a fair start. I'll vote yes.",
     "cue_5": "I'll vote yes and send section five to every chamber of commerce in my district so owners can read the mediation rules.",
@@ -189204,7 +189204,7 @@
     "suit": "Data Driven",
     "verb": "gain",
     "opponent_ids": null,
-    "cue_1": "I asked the Ministry of Government Administration how many cases mediation would settle. Still waiting.",
+    "cue_1": "How many cases would mediation settle? The Ministry of Government Administration has not said.",
     "cue_2": "Show me penalties now beside guidance first, complaints resolved against shops affected, and I'll decide.",
     "cue_3": "The disabled workers counted refusals and the federation counted bills. Nobody set the counts together.",
     "cue_4": "The Ministry of Government Administration and the federation disagree on costs. Let them disagree before the committee.",
@@ -189862,7 +189862,7 @@
     "opponent_ids": null,
     "cue_1": "Six thousand children in Yezo are on childcare waiting lists, and births fell again last year. Does the member see no connection?",
     "cue_2": "The member says small firms can't spare the staff. Has the member read section six, which pays for a temporary replacement while a parent is on leave?",
-    "cue_3": "I asked the Ministry of Government Administration how many parents quit work within a year of a birth. One in three. Is the member content with that?",
+    "cue_3": "One in three parents quit work within a year of a birth. What does the member say to them?",
     "cue_4": "The member worries about small employers and says nothing about the parent who resigns because no nursery has a place. Who speaks for that parent?",
     "cue_5": "Can the member name one town in Yezo whose school grew last year?",
     "stage_ids": [
@@ -189930,7 +189930,7 @@
     "verb": "gain",
     "opponent_ids": null,
     "cue_1": "I support this because a nurse in my district resigned last spring when no nursery within an hour had a place.",
-    "cue_2": "I sat with the young parents' network in Asahikawa. Every one of them knew a colleague who had quit after a birth.",
+    "cue_2": "Every young parent in the Asahikawa network knows a colleague who quit after a birth.",
     "cue_3": "Countries with paid leave for both parents kept a third more new parents in work, the comparative study found.",
     "cue_4": "Parents shouldn't have to choose between work and their children. I'll vote yes.",
     "cue_5": "I'll vote yes and hold a meeting at the Asahikawa chamber hall to walk owners through the replacement fund.",
@@ -190596,7 +190596,7 @@
     "suit": "Data Driven",
     "verb": "gain",
     "opponent_ids": null,
-    "cue_1": "I asked the Ministry of Government Administration how many nursery teachers this needs. Still waiting.",
+    "cue_1": "How many nursery teachers does this need? The Ministry of Government Administration has not said.",
     "cue_2": "Show me leave and childcare together beside leave first, parents kept against posts emptied, and I'll decide.",
     "cue_3": "The young parents counted waiting lists and the chamber counted empty posts. Nobody set one count beside the other.",
     "cue_4": "The chamber says shortages, the Ministry of Government Administration says none. Both should testify.",
@@ -191183,7 +191183,7 @@
     "cue_2": "Young families are leaving my members' towns for Sapporo. A nursery nearby might keep them. We all vote yes.",
     "cue_3": "I lead the Five Point Independents. If the replacement fund doesn't reach small workshops, I'll be the first to say so.",
     "cue_4": "My members will check every year that the new nurseries open where our districts asked for them.",
-    "cue_5": "I asked my members to visit a nursery with a waiting list before voting. They came back convinced.",
+    "cue_5": "A nursery with a waiting list is what this bill speaks to. Which child does the member leave on the list?",
     "stage_ids": [
       "ST338"
     ],
@@ -191297,7 +191297,7 @@
     "verb": "gain",
     "opponent_ids": null,
     "cue_1": "I support this because a pickpocket worked the Otaru platform for a year, and the old cameras never identified the culprit.",
-    "cue_2": "I sat with the station staff union in Sapporo. Every one of them could describe an assault the cameras saw and the police couldn't trace.",
+    "cue_2": "Every member of the station staff union in Sapporo can describe an assault the cameras saw and the police could not trace.",
     "cue_3": "In the Otaru pilot, the police identified suspects in two days instead of eleven, the Ministry of Government Administration reports.",
     "cue_4": "Commuters deserve to feel safe on the platform. I'll vote yes.",
     "cue_5": "I'll vote yes and post section five at my district's station so every commuter can read the deletion rule.",
@@ -192589,7 +192589,7 @@
     "verb": "gain",
     "opponent_ids": null,
     "cue_1": "I support this because a village in my district couldn't repair its water main for three months. It had no engineer to sign the plans.",
-    "cue_2": "I sat with the municipal workers' union in Asahikawa. Every village clerk could name a service they'd stopped offering.",
+    "cue_2": "Every village clerk in Asahikawa's municipal workers' union can name a service they stopped offering.",
     "cue_3": "Merged municipalities cut administrative costs by a fifth on average, the internal affairs ministry found.",
     "cue_4": "Services keep running when towns share the work. I'll vote yes.",
     "cue_5": "I'll vote yes and send section four to every village council in my district so they can read the branch office rule.",
@@ -193817,7 +193817,7 @@
     "cue_2": "My members represent villages that would lose their councils under section two. Every one of them is voting no.",
     "cue_3": "I lead the Five Point Independents, and I'll support voluntary sharing with grants if the sponsors drop the forced mergers.",
     "cue_4": "Our districts asked us to keep their councils. My members will keep that promise.",
-    "cue_5": "I asked my members to visit a village council meeting before voting. Each came back opposed.",
+    "cue_5": "A village council meeting is where this bill's costs will be argued. Have the sponsors attended one?",
     "stage_ids": [
       "ST340"
     ],
@@ -193906,7 +193906,7 @@
     "verb": "gain",
     "opponent_ids": null,
     "cue_1": "I support this because my branch has paid dues for twenty years and never once been asked who should lead.",
-    "cue_2": "I sat with the young members' councils in Sapporo. Every one of them asked why a leader they never voted for speaks for them.",
+    "cue_2": "Every member of the young members' councils in Sapporo asks why a leader they never voted for speaks for them.",
     "cue_3": "Parties abroad that adopted open ballots grew their membership by a third, the comparative study found.",
     "cue_4": "Members should choose who leads them. I'll vote yes.",
     "cue_5": "I'll vote yes and send section three to every branch in my district so members can read the eligibility rules.",
@@ -199330,7 +199330,7 @@
     "cue_2": "I lead a party of towns and districts where local hires know every file by heart! We will not abandon them!",
     "cue_3": "The clerks in my districts begged me to vote no! I will not betray them!",
     "cue_4": "My members will not be told that their staff are obsolete!",
-    "cue_5": "I asked my members to visit a town office before the vote! They came back angry, and so am I!",
+    "cue_5": "A town office will carry the cost of this bill, and no one has asked it! Who speaks for the clerks?",
     "stage_ids": [
       "ST359"
     ],
@@ -201403,7 +201403,7 @@
     "cue_2": "I lead a party of towns where the hauler is also the neighbor! We will not hand them to a giant!",
     "cue_3": "Small haulers in my districts pleaded with me to say no! I will not let them down!",
     "cue_4": "My members will not be told that local firms are a cost to be trimmed!",
-    "cue_5": "I asked my members to ride a collection route in the north before the vote! They came back angry, and so am I!",
+    "cue_5": "Who will answer for the crews on the northern collection routes when this bill lands on them!",
     "stage_ids": [
       "ST363"
     ],
@@ -210338,7 +210338,7 @@
     ],
     "cue_1": "Tell me what you need to feel settled about it.",
     "cue_2": "I know this is hard, and I'm here.",
-    "cue_3": "I sat with these members through harder votes.",
+    "cue_3": "These members have taken harder votes than this one, and they have not wavered!",
     "cue_4": "Whatever you choose, I won't hold it against you.",
     "cue_5": "Say the thing that's keeping you up, and I'll listen.",
     "stage_ids": [

@@ -1508,13 +1508,14 @@ SHEETS = {
         "key": "outlet_id",
         "id_pattern": r"^PR\d+$",
         "optional_sheet": True,
-        "optional": ["Reach", "Lodges", "Note"],
+        "optional": ["Reach", "Lodges", "Note", "Manner"],
         "columns": [
             ("ID", "outlet_id", "id"),
             ("Outlet (EN)", "outlet", "str"),
             ("Reach", "reach", "str"),
             ("Lodges", "lodges", "str"),
             ("Note", "note", "str"),
+            ("Manner", "manner", "str"),
         ],
     },
     "Segment Map": {
@@ -1682,7 +1683,7 @@ SHEETS = {
         "key": "character_id",
         "id_pattern": r"^(VEN|CA|CB|DI)\d+$",
         "optional_sheet": True,
-        "optional": ["Name JP", "Romaji", "Title", "Site", "Note", "Days", "Months"],
+        "optional": ["Name JP", "Romaji", "Title", "Site", "Note", "Days", "Months", "Gender"],
         "columns": [
             ("Character ID", "character_id", "id"),
             ("Name", "name", "str"),
@@ -1693,6 +1694,8 @@ SHEETS = {
             ("Note", "note", "str"),
             ("Days", "days", "str"),
             ("Months", "months", "str"),
+            # M, F or G (a group or pair): which pronouns a visitor's reaction lines use. Blank reads they/their (2026-12-17).
+            ("Gender", "gender", "str"),
         ],
     },
     "Stage Events": {
@@ -2352,8 +2355,10 @@ SHEETS = {
             ("Penalty", "penalty", "target_delta_list"),
             # 2026-11-20 (two offices): Capitol, District or Either (blank means Either).
             ("Location", "location", "str"),
+            # M, F or G (a group or pair); blank reads they/their. A CA/CB/DI/VEN row borrows a blank Gender from Area Characters (2026-12-17).
+            ("Gender", "gender", "str"),
         ],
-        "optional": ["Location"],
+        "optional": ["Location", "Gender"],
     },
     # One row = one possible exchange; many rows can share a Visitor ID —
     # the "several questions per visitor" shape, resolved by drawing one at
@@ -5014,7 +5019,7 @@ def fold_area_visitors(data, report):
         vid = str(row.get("visitor_id"))
         if not vid.startswith("VI"):
             person = area.get(vid, {})
-            for mine, theirs in (("name_en", "name"), ("name_jp", "name_jp"), ("romaji", "romaji"), ("title", "title")):
+            for mine, theirs in (("name_en", "name"), ("name_jp", "name_jp"), ("romaji", "romaji"), ("title", "title"), ("gender", "gender")):
                 if not row.get(mine) and person.get(theirs):
                     row[mine] = person[theirs]
             if not row.get("name_en"):
@@ -5038,6 +5043,9 @@ def check_area_characters(data, report):
     if unnamed:
         report.warn("Area Characters", f"{len(unnamed)} rows have no Name yet and are hidden from players until named ({unnamed[0]} to {unnamed[-1]})")
         rows = [r for r in rows if r.get("name")]   # the checks below look at named people only; the file keeps every row
+    for row in data.get("area_characters", []) + data.get("visitors", []):
+        if row.get("gender") not in (None, "M", "F", "G"):
+            report.error("Gender", f"{row.get('character_id') or row.get('visitor_id')} has Gender '{row.get('gender')}': expected M, F or G, or blank")
     for row in rows:
         cid = str(row.get("character_id"))
         where = f"Area Characters {cid}"

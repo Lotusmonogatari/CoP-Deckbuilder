@@ -88,8 +88,7 @@ def check_line(scope, rid, field, text, suit, bill, trans=False, staff=False):
         add(scope, "ELLIPSIS", rid, field, text, bill)
     if "!" in text and suit != "Emotional":
         add(scope, "EXCLAIM", rid, field, text, bill)
-    if scope == "floor" and suit == "Appeal" and not text.startswith("Friends,"):
-        add(scope, "APPEAL", rid, field, text, bill)
+    # v1.2 (2026-12-17, Cameron): Appeal opens "Friends," on most lines, not all, so no per-line flag.
     words = len(text.split())
     if trans and re.search(r"\d", text):
         add(scope, "DIGIT", rid, field, text, bill)

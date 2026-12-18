@@ -253,7 +253,7 @@ func _on_choice(letter: String) -> void:
 	var visitor := engine.current_visitor()
 	_banner.clear()   # the question's band gives way to the reply
 	_banner.say(CueBanner.OPPONENT, str(visitor.get("name_en", "")),
-		str(result.get("response_text", "")), str(result.get("reaction", "")))
+		str(result.get("response_text", "")), GameState.fill_visitor_pronouns(str(result.get("reaction", "")), visitor))
 
 	# Applied the moment it is actually worth something to the player, not
 	# batched up for the end of the room — the same reason a card's own

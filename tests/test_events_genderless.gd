@@ -39,3 +39,47 @@ func test_event_text_about_unnamed_people_has_no_gendered_words() -> void:
 		if rx.search(line_text) != null:
 			bad.append("%s: %s" % [row.get("line_id"), str(row.get("text", "")).left(70)])
 	assert_eq(bad, [], "gendered words in text about an unnamed person (say 'they' or the person's role)")
+
+
+## Visitor reactions are stage directions about the visitor, and visitors have no recorded gender (Cameron, 2026-12-17: Kaede Okuda,
+## drawn as a woman, got "his"). So no reaction line uses he, she, his, her or himself/herself until Visitors gain a Gender column.
+func test_visitor_reactions_have_no_fixed_gendered_pronouns() -> void:
+	var rx := RegEx.create_from_string("(?i)\\b(he|she|his|him|himself|herself|her|hers)\\b")
+	var bad: Array[String] = []
+	for row: Dictionary in DataDB.visitor_questions:
+		for field: String in row.keys():
+			if not field.begins_with("reaction_"):
+				continue
+			var text: Variant = row.get(field)
+			if text != null and rx.search(str(text)) != null:
+				bad.append("%s %s: %s" % [row.get("question_id"), field, str(text).left(60)])
+	assert_eq(bad, [], "gendered pronoun in a visitor reaction (use 'their' or a plain article)")
+
+
+## Gender on visitors (Cameron, 2026-12-17): M reads he/his, F reads she/her, G or blank reads they/their, in the reaction lines' slots.
+func test_visitor_gender_fills_reaction_pronouns() -> void:
+	var line := "{They} rolls {their} eyes and fans {themself}. {Their} smile fades."
+	assert_eq(GameState.fill_visitor_pronouns(line, {"gender": "M"}), "He rolls his eyes and fans himself. His smile fades.")
+	assert_eq(GameState.fill_visitor_pronouns(line, {"gender": "F"}), "She rolls her eyes and fans herself. Her smile fades.")
+	assert_eq(GameState.fill_visitor_pronouns(line, {"gender": "G"}), "They rolls their eyes and fans themself. Their smile fades.")
+	assert_eq(GameState.fill_visitor_pronouns(line, {}), "They rolls their eyes and fans themself. Their smile fades.")
+
+
+func test_every_reaction_slot_is_one_the_game_fills() -> void:
+	var rx := RegEx.create_from_string("\\{([A-Za-z_]+)\\}")
+	var known := ["they", "their", "them", "themself", "They", "Their", "Them"]
+	var bad: Array[String] = []
+	for row: Dictionary in DataDB.visitor_questions:
+		for field: String in row.keys():
+			if field.begins_with("reaction_") and row.get(field) != null:
+				for m in rx.search_all(str(row[field])):
+					if not known.has(m.get_string(1)):
+						bad.append("%s %s: %s" % [row.get("question_id"), field, m.get_string(0)])
+	assert_eq(bad, [], "a reaction slot the game does not fill")
+
+
+func test_visitor_and_area_gender_is_m_f_g_or_blank() -> void:
+	for table: Array in [DataDB.visitors, DataDB.area_characters]:
+		for row: Dictionary in table:
+			var g: Variant = row.get("gender")
+			assert_true(g == null or ["M", "F", "G"].has(g), "Gender %s on %s" % [str(g), str(row.get("visitor_id", row.get("character_id")))])
