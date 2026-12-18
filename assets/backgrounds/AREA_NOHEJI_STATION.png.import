@@ -3,19 +3,21 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://gfqi6ebsqjtl"
-path="res://.godot/imported/AREA_NOHEJI_STATION.png-864fbdef5f0aac120c070e7f7ab76f05.ctex"
+path.s3tc="res://.godot/imported/AREA_NOHEJI_STATION.png-864fbdef5f0aac120c070e7f7ab76f05.s3tc.ctex"
+path.etc2="res://.godot/imported/AREA_NOHEJI_STATION.png-864fbdef5f0aac120c070e7f7ab76f05.etc2.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/backgrounds/AREA_NOHEJI_STATION.png"
-dest_files=["res://.godot/imported/AREA_NOHEJI_STATION.png-864fbdef5f0aac120c070e7f7ab76f05.ctex"]
+dest_files=["res://.godot/imported/AREA_NOHEJI_STATION.png-864fbdef5f0aac120c070e7f7ab76f05.s3tc.ctex", "res://.godot/imported/AREA_NOHEJI_STATION.png-864fbdef5f0aac120c070e7f7ab76f05.etc2.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

@@ -3,19 +3,21 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://deaspnrd5ebmf"
-path="res://.godot/imported/AREA_CAMPAIGN_OFFICE_PC01.png-2e731ad416262609a39ec5ad250c2caa.ctex"
+path.s3tc="res://.godot/imported/AREA_CAMPAIGN_OFFICE_PC01.png-2e731ad416262609a39ec5ad250c2caa.s3tc.ctex"
+path.etc2="res://.godot/imported/AREA_CAMPAIGN_OFFICE_PC01.png-2e731ad416262609a39ec5ad250c2caa.etc2.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/backgrounds/AREA_CAMPAIGN_OFFICE_PC01.png"
-dest_files=["res://.godot/imported/AREA_CAMPAIGN_OFFICE_PC01.png-2e731ad416262609a39ec5ad250c2caa.ctex"]
+dest_files=["res://.godot/imported/AREA_CAMPAIGN_OFFICE_PC01.png-2e731ad416262609a39ec5ad250c2caa.s3tc.ctex", "res://.godot/imported/AREA_CAMPAIGN_OFFICE_PC01.png-2e731ad416262609a39ec5ad250c2caa.etc2.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

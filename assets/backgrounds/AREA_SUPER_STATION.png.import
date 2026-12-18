@@ -3,19 +3,21 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://dmpghtjb6u1d1"
-path="res://.godot/imported/AREA_SUPER_STATION.png-d4dbd1f0df19980c02d88495bf082259.ctex"
+path.s3tc="res://.godot/imported/AREA_SUPER_STATION.png-d4dbd1f0df19980c02d88495bf082259.s3tc.ctex"
+path.etc2="res://.godot/imported/AREA_SUPER_STATION.png-d4dbd1f0df19980c02d88495bf082259.etc2.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/backgrounds/AREA_SUPER_STATION.png"
-dest_files=["res://.godot/imported/AREA_SUPER_STATION.png-d4dbd1f0df19980c02d88495bf082259.ctex"]
+dest_files=["res://.godot/imported/AREA_SUPER_STATION.png-d4dbd1f0df19980c02d88495bf082259.s3tc.ctex", "res://.godot/imported/AREA_SUPER_STATION.png-d4dbd1f0df19980c02d88495bf082259.etc2.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

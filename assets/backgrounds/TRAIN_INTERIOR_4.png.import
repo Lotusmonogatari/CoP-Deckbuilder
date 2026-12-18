@@ -3,19 +3,21 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://b2f0ewp2avc6i"
-path="res://.godot/imported/TRAIN_INTERIOR_4.png-ced70fa62d5e42f98b7fa40f9aa953a3.ctex"
+path.s3tc="res://.godot/imported/TRAIN_INTERIOR_4.png-ced70fa62d5e42f98b7fa40f9aa953a3.s3tc.ctex"
+path.etc2="res://.godot/imported/TRAIN_INTERIOR_4.png-ced70fa62d5e42f98b7fa40f9aa953a3.etc2.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/backgrounds/TRAIN_INTERIOR_4.png"
-dest_files=["res://.godot/imported/TRAIN_INTERIOR_4.png-ced70fa62d5e42f98b7fa40f9aa953a3.ctex"]
+dest_files=["res://.godot/imported/TRAIN_INTERIOR_4.png-ced70fa62d5e42f98b7fa40f9aa953a3.s3tc.ctex", "res://.godot/imported/TRAIN_INTERIOR_4.png-ced70fa62d5e42f98b7fa40f9aa953a3.etc2.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

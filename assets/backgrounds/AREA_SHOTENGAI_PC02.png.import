@@ -3,19 +3,21 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://cn5cni34q814s"
-path="res://.godot/imported/AREA_SHOTENGAI_PC02.png-445b0231e7fb6581972ca3bbaeb7afac.ctex"
+path.s3tc="res://.godot/imported/AREA_SHOTENGAI_PC02.png-445b0231e7fb6581972ca3bbaeb7afac.s3tc.ctex"
+path.etc2="res://.godot/imported/AREA_SHOTENGAI_PC02.png-445b0231e7fb6581972ca3bbaeb7afac.etc2.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/backgrounds/AREA_SHOTENGAI_PC02.png"
-dest_files=["res://.godot/imported/AREA_SHOTENGAI_PC02.png-445b0231e7fb6581972ca3bbaeb7afac.ctex"]
+dest_files=["res://.godot/imported/AREA_SHOTENGAI_PC02.png-445b0231e7fb6581972ca3bbaeb7afac.s3tc.ctex", "res://.godot/imported/AREA_SHOTENGAI_PC02.png-445b0231e7fb6581972ca3bbaeb7afac.etc2.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

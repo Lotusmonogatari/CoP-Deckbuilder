@@ -3,19 +3,21 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://o1cxpnx2fthu"
-path="res://.godot/imported/DISTRICT_LIBRARY_2.png-5b5ca66d2f60bc09f3cccf96de1fbdad.ctex"
+path.s3tc="res://.godot/imported/DISTRICT_LIBRARY_2.png-5b5ca66d2f60bc09f3cccf96de1fbdad.s3tc.ctex"
+path.etc2="res://.godot/imported/DISTRICT_LIBRARY_2.png-5b5ca66d2f60bc09f3cccf96de1fbdad.etc2.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/backgrounds/DISTRICT_LIBRARY_2.png"
-dest_files=["res://.godot/imported/DISTRICT_LIBRARY_2.png-5b5ca66d2f60bc09f3cccf96de1fbdad.ctex"]
+dest_files=["res://.godot/imported/DISTRICT_LIBRARY_2.png-5b5ca66d2f60bc09f3cccf96de1fbdad.s3tc.ctex", "res://.godot/imported/DISTRICT_LIBRARY_2.png-5b5ca66d2f60bc09f3cccf96de1fbdad.etc2.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0
