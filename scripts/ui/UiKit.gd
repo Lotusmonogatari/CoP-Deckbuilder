@@ -15,6 +15,13 @@ const ONE_LINE_META := "one_line"
 
 
 ## A line that wraps rather than running off the screen.
+## A row's Japanese name, or "" when the workbook has none (a blank cell is JSON null, and str(null)
+## is the word "<null>"): callers show the Japanese accent only when this is not empty.
+static func jp(row: Dictionary, key: String = "name_jp") -> String:
+	var value: Variant = row.get(key)
+	return "" if value == null else str(value)
+
+
 static func line(text: String, variation: String = "") -> Label:
 	var label := Label.new()
 	label.text = text

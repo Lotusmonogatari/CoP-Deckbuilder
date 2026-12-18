@@ -57,7 +57,7 @@ func show_page(page: Dictionary) -> void:
 	add_child(column)
 	column.add_child(_text(str(page.get("kicker", "")).to_upper(), LevelBriefingStyles.SIZE_SMALL, _look["muted"], null, "BannerKicker"))
 	column.add_child(_text(LevelBriefingStyles.title_text(_look, str(page.get("title", ""))), 36.0, _look["ink"], _look["display_font"], "BannerTitle"))
-	column.add_child(_text(str(page.get("jp", "")), 16.0, _look["skin_jp"], null, "BannerJapanese"))
+	column.add_child(_text(UiKit.jp(page, "jp"), 16.0, _look["skin_jp"], null, "BannerJapanese"))
 	column.add_child(_text(str(page.get("sub", "")), 14.0, _look["ink"], null, "BannerSentence"))
 	var band := ColorRect.new()
 	band.name = "BannerBand"

@@ -158,7 +158,7 @@ func _on_seat(seat_id: String, venue_id: String) -> void:
 func _open_choice_frame(venue_id: String, rows: Array[Control]) -> void:
 	var venue := GameState.venue_row(venue_id)
 	var frame := OfficeScreenFrame.new()
-	frame.setup({"title": str(venue.get("name", venue_id)), "subtitle": str(venue.get("name_jp", "")), "chips": _chips(), "rows": rows})
+	frame.setup({"title": str(venue.get("name", venue_id)), "subtitle": UiKit.jp(venue), "chips": _chips(), "rows": rows})
 	_venue_panel.open_frame(frame, Text.say("venue.screen_back"))
 
 
@@ -271,8 +271,9 @@ func _venue_card(look: Dictionary, venue: Dictionary) -> Control:
 	var title := UiKit.heading(str(venue.get("name", venue_id)))
 	title.custom_minimum_size.x = 0.0
 	words.add_child(title)
-	var jp := UiKit.line(str(venue.get("name_jp", "")), "SmallLabel")
+	var jp := UiKit.line(UiKit.jp(venue), "SmallLabel")
 	jp.custom_minimum_size.x = 0.0
+	jp.visible = not jp.text.is_empty()
 	words.add_child(jp)
 	var blurb := UiKit.line(str(venue.get("blurb", "")), "SmallLabel")
 	blurb.custom_minimum_size.x = 0.0
@@ -359,7 +360,7 @@ func show_venue(venue_id: String) -> void:
 		column.add_child(counter)
 	rows.append(card)
 	var frame := OfficeScreenFrame.new()
-	frame.setup({"title": str(venue.get("name", venue_id)), "subtitle": str(venue.get("name_jp", "")), "chips": _chips(), "rows": rows})
+	frame.setup({"title": str(venue.get("name", venue_id)), "subtitle": UiKit.jp(venue), "chips": _chips(), "rows": rows})
 	_venue_panel.open_frame(frame, Text.say("venue.screen_back"))
 
 
@@ -422,7 +423,7 @@ func _show_activities(venue: Dictionary) -> void:
 	for activity: Dictionary in GameState.venue_activities_of(venue_id):
 		rows.append(VenueActivityViews.card(look, activity, _on_do_activity, _on_activity))
 	var frame := OfficeScreenFrame.new()
-	frame.setup({"title": str(venue.get("name", venue_id)), "subtitle": str(venue.get("name_jp", "")), "chips": _chips(), "rows": rows})
+	frame.setup({"title": str(venue.get("name", venue_id)), "subtitle": UiKit.jp(venue), "chips": _chips(), "rows": rows})
 	_venue_panel.open_frame(frame, Text.say("venue.screen_back"))
 
 
@@ -631,7 +632,7 @@ func _show_station(venue: Dictionary, activity: Dictionary) -> void:
 		rows.append(tracks_card)
 	rows.append(StationViews.departures_card(look, str(activity.get("name", "")), hooks, _station_mode, at_district))
 	var frame := OfficeScreenFrame.new()
-	frame.setup({"title": str(venue.get("name", venue_id)), "subtitle": str(venue.get("name_jp", "")), "chips": _chips(), "rows": rows})
+	frame.setup({"title": str(venue.get("name", venue_id)), "subtitle": UiKit.jp(venue), "chips": _chips(), "rows": rows})
 	_venue_panel.open_frame(frame, Text.say("venue.screen_back"))
 
 

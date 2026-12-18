@@ -193,7 +193,7 @@ static func reader(doc: Dictionary) -> Control:
 	if not kicker.is_empty():
 		body.add_child(ink_label(kicker.to_upper() if not _has_kana(kicker) else kicker, 12.0, ScrollStyle.colour("kicker"), true, "ScrollKicker"))
 	body.add_child(ink_label(str(doc.get("title", "")), 26.0, ScrollStyle.colour("ink"), true, "ScrollHeading"))
-	var jp := str(doc.get("title_jp", ""))
+	var jp := UiKit.jp(doc, "title_jp")
 	if not jp.is_empty():
 		body.add_child(ink_label(jp, 13.0, ScrollStyle.colour("muted"), false, "ScrollTitleJp"))
 	var subtitle := str(doc.get("subtitle", ""))

@@ -95,7 +95,7 @@ func _build_font_section() -> void:
 	# real content rather than only with hardcoded samples.
 	var stage := DataDB.get_stage("ST02")
 	if not stage.is_empty():
-		_line("From the workbook: %s %s" % [stage.get("name_en"), stage.get("name_jp")], "SmallLabel")
+		_line("From the workbook: %s %s" % [stage.get("name_en"), UiKit.jp(stage)], "SmallLabel")
 
 
 # ---------------------------------------------------------------------------

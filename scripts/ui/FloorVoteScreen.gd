@@ -120,7 +120,8 @@ func start_voting() -> void:
 		return
 
 	_stage_name.text = str(_stage.get("name_en", "National Assembly Floor Voting"))
-	_stage_name_jp.text = str(_stage.get("name_jp", ""))
+	_stage_name_jp.text = UiKit.jp(_stage)
+	_stage_name_jp.visible = not _stage_name_jp.text.is_empty()   # no Japanese name, nothing shown
 	_fit_stage_name.call_deferred()
 	_background.art_id = str(_stage.get("stage_id", ""))
 

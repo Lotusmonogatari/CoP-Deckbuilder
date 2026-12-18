@@ -29,6 +29,9 @@ func test_the_rhetoric_training_page_opens_with_the_coach() -> void:
 	assert_not_null(coach)
 	assert_eq(coach.art_id, "VEN01")
 	assert_eq((first.find_child("CoachName", true, false) as Label).text, "Masayuki Katō", "his name, with the accented ō")
-	assert_eq((first.find_child("CoachNameJp", true, false) as Label).text, "加藤正幸", "his name in kanji beside it")
+	var coach_jp := UiKit.jp(DataDB.get_area_character("VEN01"))
+	var jp_label := first.find_child("CoachNameJp", true, false) as Label
+	assert_eq(jp_label.text, coach_jp, "his name in kanji beside it, when the workbook has one")
+	assert_eq(jp_label.visible, not coach_jp.is_empty(), "and nothing shown when it has none")
 	for row: Variant in rows:
 		(row as Node).queue_free()

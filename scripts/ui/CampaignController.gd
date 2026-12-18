@@ -104,7 +104,7 @@ func _draw() -> void:
 		rows.push_front(bar)
 	var frame := OfficeScreenFrame.new()
 	frame.setup({
-		"title": str(venue.get("name", Text.say("campaign.office.name"))), "subtitle": str(venue.get("name_jp", "")), "chips": _chips.call(),
+		"title": str(venue.get("name", Text.say("campaign.office.name"))), "subtitle": UiKit.jp(venue), "chips": _chips.call(),
 		"tabs": [{"id": TAB_ACTIONS, "node": "ActionsTab", "text": Text.say("campaign.tab.actions")},
 			{"id": TAB_STAFF, "node": "StaffTab", "text": Text.say("campaign.tab.staff")},
 			{"id": TAB_VAN, "node": "VanTab", "text": Text.say("campaign.tab.van")}],

@@ -144,7 +144,7 @@ func show_card(card: Dictionary, here: String) -> void:
 	_lines = []
 	_write(str(card.get("name_en", "")), TITLE_SCALE, INK)
 
-	var jp := str(card.get("name_jp", ""))
+	var jp := UiKit.jp(card)
 	if not jp.is_empty():
 		_write(jp, BODY_SCALE, FAINT_INK)
 

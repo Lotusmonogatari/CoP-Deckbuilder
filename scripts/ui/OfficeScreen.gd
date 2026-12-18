@@ -2117,11 +2117,11 @@ func _organisation_row(booster: Dictionary) -> Control:
 	var booster_id := str(booster.get("booster_id", ""))
 	var standing := int(GameState.booster_standing.get(booster_id, 50))
 
-	var line := "%s %s  —  %d" % [
-		booster.get("name_en", booster_id),
-		booster.get("name_jp", ""),
-		standing,
-	]
+	# The Japanese name follows the English one only when the workbook has it.
+	var names := str(booster.get("name_en", booster_id))
+	if not UiKit.jp(booster).is_empty():
+		names += " " + UiKit.jp(booster)
+	var line := "%s  —  %d" % [names, standing]
 
 	# What moved last level is a button reading only the change (2026-11-09,
 	# Cameron); pressing it lists the factors behind that number.
@@ -2236,7 +2236,7 @@ func _show_speech_coach_page() -> void:
 	var frame := OfficeScreenFrame.new()
 	frame.setup({
 		"title": str(venue.get("name", Text.say("office.rhetoric_training"))),
-		"subtitle": str(venue.get("name_jp", "")),
+		"subtitle": UiKit.jp(venue),
 		"chips": [Text.say("office.funds", {"count": int(GameState.meta.get("Funds", 0))}), Text.say("office.xp", {"count": GameState.xp}),
 			Text.say("office.deck_count", {"count": GameState.deck.size(), "size": GameState.deck_size()})],
 		"rows": rows,
@@ -2268,8 +2268,9 @@ func _rhetoric_cards(look: Dictionary) -> Array[Control]:
 	coach_name.set_meta(UiKit.ONE_LINE_META, true)
 	coach_name.autowrap_mode = TextServer.AUTOWRAP_OFF
 	name_row.add_child(coach_name)
-	var coach_name_jp := UiKit.line(str(DataDB.get_area_character(COACH_ID).get("name_jp", "")), "SmallLabel")
+	var coach_name_jp := UiKit.line(UiKit.jp(DataDB.get_area_character(COACH_ID)), "SmallLabel")
 	coach_name_jp.name = "CoachNameJp"
+	coach_name_jp.visible = not coach_name_jp.text.is_empty()
 	coach_name_jp.custom_minimum_size.x = 0.0
 	coach_name_jp.set_meta(UiKit.ONE_LINE_META, true)
 	coach_name_jp.autowrap_mode = TextServer.AUTOWRAP_OFF
@@ -2577,7 +2578,7 @@ func _champion_card(protagonist: Dictionary) -> Control:
 	var box := UiKit.tight_column()
 	box.name = "Protagonist_" + player_id
 	box.add_child(UiKit.heading(str(protagonist.get("name_en", player_id))))
-	var name_jp := str(protagonist.get("name_jp", ""))
+	var name_jp := UiKit.jp(protagonist)
 	if not name_jp.is_empty():
 		box.add_child(UiKit.line(name_jp, "JapaneseAccent"))
 	var party := PartyDisplay.party_name(protagonist)
@@ -4029,7 +4030,7 @@ func _show_card_look(card_id: String) -> void:
 		return
 	var rows: Array[Control] = []
 	# The Japanese name sits beside the English one as a muted line (Standard 6).
-	var japanese := str(card.get("name_jp", "")) if card.get("name_jp") != null else ""
+	var japanese := UiKit.jp(card) if card.get("name_jp") != null else ""
 	if not japanese.is_empty():
 		rows.append(UiKit.line(japanese, "SmallLabel"))
 	rows.append_array(_card_faces(card, CARD_LOOK_CHROME))

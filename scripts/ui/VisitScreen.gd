@@ -99,7 +99,8 @@ func _start() -> void:
 	_member = DataDB.get_opponent(str(_visit.get("opp_id", "")))
 	GameState.meet_character(str(_visit.get("opp_id", "")))   # Characters list
 	_stage_name.text = str(_stage.get("name_en", ""))
-	_stage_name_jp.text = str(_stage.get("name_jp", ""))
+	_stage_name_jp.text = UiKit.jp(_stage)
+	_stage_name_jp.visible = not _stage_name_jp.text.is_empty()   # no Japanese name, nothing shown
 	_background.art_id = str(_stage.get("stage_id", ""))
 	_portrait.kind = PlaceholderArt.Kind.CHARACTER
 	_portrait.art_id = str(_visit.get("opp_id", ""))

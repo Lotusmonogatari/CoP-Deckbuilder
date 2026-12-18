@@ -152,7 +152,8 @@ func _start() -> void:
 	_protect_line = LobbyistTrade.flavor_line(DataDB.lobbyist_lines, str(_trade.get("org", "")), "Protect", flavor_rng)
 	_deal_line = LobbyistTrade.flavor_line(DataDB.lobbyist_lines, str(_trade.get("org", "")), "Deal", flavor_rng)
 	_stage_name.text = str(_stage.get("name_en", ""))
-	_stage_name_jp.text = str(_stage.get("name_jp", ""))
+	_stage_name_jp.text = UiKit.jp(_stage)
+	_stage_name_jp.visible = not _stage_name_jp.text.is_empty()   # no Japanese name, nothing shown
 	_background.art_id = str(_stage.get("stage_id", ""))
 	_portrait.kind = PlaceholderArt.Kind.CHARACTER
 	_portrait.art_id = str(_trade.get("opp_id", ""))

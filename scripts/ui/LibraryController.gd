@@ -91,7 +91,7 @@ func _draw() -> void:
 				rows = _desk_rows(look)
 	var frame := OfficeScreenFrame.new()
 	frame.setup({
-		"title": str(venue.get("name", _venue_id)), "subtitle": str(venue.get("name_jp", "")), "chips": _chips.call(),
+		"title": str(venue.get("name", _venue_id)), "subtitle": UiKit.jp(venue), "chips": _chips.call(),
 		"active_tab": _tab, "rows": rows, "footer": footer,
 	})
 	_venue_panel.open_frame(frame, Text.say("venue.screen_back"))
@@ -385,7 +385,7 @@ func _document_doc(doc_id: String) -> Dictionary:
 	for paragraph: String in str(doc.get("body", "")).split("\n\n"):
 		if not paragraph.strip_edges().is_empty():
 			paragraphs.append(paragraph.strip_edges())
-	var result := {"kicker": str(doc.get("kicker", "")), "title": str(doc.get("title", "")), "title_jp": str(doc.get("title_jp", "")),
+	var result := {"kicker": str(doc.get("kicker", "")), "title": str(doc.get("title", "")), "title_jp": UiKit.jp(doc, "title_jp"),
 		"paragraphs": paragraphs, "footer": ""}
 	var poster := CodexVideo.poster(_video_of(doc_id))
 	if poster != null:
@@ -403,7 +403,7 @@ func _video_of(doc_id: String) -> String:
 func _room_file_doc(stage_id: String, look: Dictionary) -> Dictionary:
 	var file := GameState.room_file(stage_id)
 	var stage := DataDB.get_stage(stage_id)
-	var jp := str(stage.get("name_jp", ""))
+	var jp := UiKit.jp(stage)
 	var days := GameState.room_file_days_left(stage_id)
 	var date := GameState.day_date_text(int(file.get("day", 0)))
 	var level := str(DataDB.get_level(str(file.get("level_id", ""))).get("description", ""))
