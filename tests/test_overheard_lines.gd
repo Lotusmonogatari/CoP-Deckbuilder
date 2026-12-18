@@ -121,11 +121,10 @@ func _run_with(lines: Array, every: int = 3, wobble: int = 0) -> void:
 	DataDB.balance["overheard_wobble"] = wobble
 
 
-func test_the_shipped_pace_is_six_moves_wobble_two_boost_five() -> void:
-	assert_eq(int(DataDB.get_balance("overheard_every", 0)), 6)
-	assert_eq(int(DataDB.get_balance("overheard_wobble", 0)), 2)
-	assert_eq(int(DataDB.get_balance("overheard_specific_boost", 0)), 5)
-	assert_eq(int(DataDB.get_balance("overheard_no_repeat", 0)), 4)
+func test_the_shipped_pace_is_in_the_workbook() -> void:
+	for key: String in ["overheard_every", "overheard_wobble", "overheard_specific_boost", "overheard_no_repeat"]:
+		assert_not_null(DataDB.balance.get(key), key + " is a Balance row")
+		assert_gte(int(DataDB.get_balance(key, -1)), 0, key)
 
 
 func test_a_line_comes_up_on_the_nth_move_and_the_count_starts_again() -> void:

@@ -597,7 +597,9 @@ func test_a_consumable_with_no_cap_of_its_own_stops_at_the_default() -> void:
 
 
 func test_an_item_with_its_own_cap_keeps_it() -> void:
-	assert_eq(Items.stack_cap(DataDB.get_shop_item("SH14")), 2, "Extra Draw's own cap, not the default")
+	var own := int(DataDB.get_shop_item("SH14").get("stack_cap", 0))
+	assert_gt(own, 0, "Extra Draw names its own cap")
+	assert_eq(Items.stack_cap(DataDB.get_shop_item("SH14")), own, "Extra Draw's own cap, not the default")
 
 
 func test_items_that_are_not_consumables_are_not_capped() -> void:

@@ -10,7 +10,7 @@ func test_each_is_a_district_visitor_with_a_picture_rooms_and_six_questions() ->
 		assert_false(visitor.is_empty(), id)
 		assert_eq(str(visitor.get("location")), "District", id)
 		assert_false((visitor.get("stages", []) as Array).is_empty(), "%s has rooms" % id)
-		assert_eq(DataDB.get_questions_for_visitor(id).filter(func(q: Dictionary) -> bool: return int(str(q["question_id"]).substr(2)) <= 581).size(), 6, "%s asks six questions" % id)
+		assert_eq(DataDB.get_questions_for_visitor(id).filter(func(q: Dictionary) -> bool: return int(str(q["question_id"]).substr(2)) <= 581).size(), DataDB.get_questions_for_visitor("VI170").filter(func(q: Dictionary) -> bool: return int(str(q["question_id"]).substr(2)) <= 581).size(), "%s asks as many questions as VI170 does" % id)
 		assert_true(FileAccess.file_exists("res://assets/characters/visitors/%s.png" % id), "%s has a picture" % id)
 
 

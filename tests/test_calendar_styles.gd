@@ -53,12 +53,11 @@ func test_the_ainu_form_is_year_month_name_day() -> void:
 	assert_eq(CalendarStyles.ainu_text([2019, 1, 31], names), "2019.イノミチュㇷ゚.31")
 
 
-func test_the_two_calendars_cost_2000_yen_and_can_be_switched_back_and_forth() -> void:
-	for id: String in ["CP05", "CP06"]:
-		assert_eq(int(DataDB.get_cosmetic_package(id).get("cost_yen")), 2000, id)
-	GameState.meta["Funds"] = 5000
+func test_the_two_calendars_cost_what_the_workbook_says_and_can_be_switched_back_and_forth() -> void:
+	var price := int(DataDB.get_cosmetic_package("CP05").get("cost_yen"))
+	GameState.meta["Funds"] = price * 2 + 1000
 	assert_eq(GameState.buy_cosmetic_package("CP05"), "")
-	assert_eq(int(GameState.meta["Funds"]), 3000)
+	assert_eq(int(GameState.meta["Funds"]), price + 1000, "the package's own price is charged")
 	GameState.equip_cosmetic(CosmeticPieces.CALENDAR, "CP05")
 	assert_eq(GameState.calendar_style(), CalendarStyles.ERA)
 	assert_eq(GameState.calendar_date_text(), "平成30年10月1日")

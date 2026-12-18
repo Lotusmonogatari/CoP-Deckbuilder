@@ -9,8 +9,8 @@ func before_each() -> void:
 	GameState.calendar = {"week": 10, "phase": "work", "hours": 0}
 
 
-func test_the_segment_map_loads_with_five_segments_each_with_a_suit_and_organizations() -> void:
-	assert_eq(DataDB.segment_map.size(), 5)
+func test_the_segment_map_loads_with_every_segment_having_a_suit_and_organizations() -> void:
+	assert_eq(DataDB.segment_map.size(), DataDB.segments.size(), "one map entry per segment")
 	var boosters := {}
 	for booster: Dictionary in DataDB.boosters:
 		boosters[str(booster["booster_id"])] = true

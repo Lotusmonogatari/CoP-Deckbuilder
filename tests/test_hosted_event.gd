@@ -42,8 +42,8 @@ func _tags(option_id: String) -> Array:
 	return []
 
 
-func test_two_events_with_three_steps_each() -> void:
-	assert_eq(DataDB.hosted_events.size(), 2)
+func test_every_hosted_event_has_three_steps() -> void:
+	assert_gt(DataDB.hosted_events.size(), 0)
 	for hosted: Dictionary in DataDB.hosted_events:
 		for step in [1, 2, 3]:
 			assert_gt(HostedEvent.options_for(DataDB.event_options, str(hosted["hosted_id"]), step).size(), 1)

@@ -23,8 +23,8 @@ func _sum(level: Dictionary, key: String) -> int:
 	return total
 
 
-func test_twelve_levels_exist() -> void:
-	assert_eq(_levels().size(), 12)
+func test_the_tiered_levels_exist() -> void:
+	assert_gte(_levels().size(), 12, "at least the original twelve; more may be added")
 
 
 func test_stage_counts_follow_tier() -> void:

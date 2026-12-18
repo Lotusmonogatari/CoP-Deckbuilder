@@ -798,7 +798,8 @@ func load_save(saved: Dictionary) -> void:
 		staff_office_items = [str(saved["staff_office_item"])]
 	# A save from before the petition's price stepped up: the petitions already bought are what the cap bonus was made of.
 	if not saved.has("funds_cap_petitions"):
-		funds_cap_petitions = funds_cap_bonus / 100000
+		var per_petition := int(DataDB.get_shop_item("SH13").get("funds_cap_increase", 0))
+		funds_cap_petitions = funds_cap_bonus / per_petition if per_petition > 0 else 0
 	# A save from before Blunders had one tally per meter; the District one (the larger count) is the run's total.
 	if not saved.has("gaffe_total") and saved.get("awareness_gaffe_tally") is Dictionary:
 		gaffe_total = int((saved["awareness_gaffe_tally"] as Dictionary).get("district", 0))

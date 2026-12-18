@@ -89,14 +89,17 @@ func test_the_dues_bailout_writes_off_ten_thousand_and_never_goes_below_nothing(
 
 func test_the_petition_price_steps_up_each_purchase() -> void:
 	var item := DataDB.get_shop_item("SH13")
-	assert_eq(int(item["cost_xp"]), 100)
+	var first := int(item["cost_xp"])
+	var step := int(item["cost_step_xp"])
+	var raise := int(item["funds_cap_increase"])
+	var limit_before := GameState.funds_limit()
 	GameState.xp = 10000
 	GameState.meta["Funds"] = 1000
 	assert_true(bool(GameState.buy_funds_cap("SH13")["ok"]))
-	assert_eq(int(DataDB.get_shop_item("SH13")["cost_xp"]), 150)
+	assert_eq(int(DataDB.get_shop_item("SH13")["cost_xp"]), first + step)
 	assert_true(bool(GameState.buy_funds_cap("SH13")["ok"]))
-	assert_eq(int(DataDB.get_shop_item("SH13")["cost_xp"]), 200)
-	assert_eq(GameState.funds_limit(), 300000)
+	assert_eq(int(DataDB.get_shop_item("SH13")["cost_xp"]), first + 2 * step)
+	assert_eq(GameState.funds_limit(), limit_before + 2 * raise)
 
 
 func test_the_petition_stops_at_one_million_and_the_calls_go_beyond_it() -> void:
