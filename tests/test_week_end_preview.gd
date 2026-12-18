@@ -11,6 +11,7 @@ func before_each() -> void:
 	GameState.calendar["week"] = 6          # past the dues holiday
 	GameState.week_funds_earned = 80000
 	GameState.meta["Party support"] = 55
+	GameState.meta["Funds"] = 5000000   # enough to hire at the workbook's staff prices
 	for id: String in ["SF04", "SF08"]:
 		GameState.hire_staff(id)
 
