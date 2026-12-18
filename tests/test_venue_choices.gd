@@ -287,3 +287,20 @@ func test_the_paperwork_button_shares_a_row_with_step_out_and_asks_before_it_doe
 	card.confirmed.emit()
 	await get_tree().process_frame
 	assert_eq(GameState.work_hours_left(), 39)
+
+
+# --- the dish pictures ---------------------------------------------------------------------------------------------------------------
+
+func test_every_drawn_dish_shows_its_picture_on_its_card_and_an_undrawn_one_shows_none() -> void:
+	var shown := 0
+	for row: Dictionary in DataDB.venue_choices:
+		var id := str(row["choice_id"])
+		var card := VenueChoiceViews.card(OfficeFrameStyles.look(), row, "Order", func(_id: String) -> void: pass)
+		add_child_autofree(card)
+		var picture := card.find_child("ChoiceDish", true, false) as TextureRect
+		if ArtLoader.dish_icon(id) != null:
+			assert_not_null(picture, id + " has a drawn dish, so the card shows it")
+			shown += 1
+		else:
+			assert_null(picture, id + " has no picture, so the card shows none")
+	assert_gt(shown, 0, "at least one dish picture is wired in")

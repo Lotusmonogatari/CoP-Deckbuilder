@@ -11,6 +11,17 @@ static func card(look: Dictionary, row: Dictionary, button_text: String, on_pick
 	var card := OfficeFrameStyles.card(look, GameState.choice_name(row))
 	card.name = "Choice_" + id
 	var column := card.get_node("Column") as VBoxContainer
+	var dish := ArtLoader.dish_icon(id)
+	if dish != null:
+		# The dish's own picture sits above its description, so the meal is seen as well as read.
+		var picture := TextureRect.new()
+		picture.name = "ChoiceDish"
+		picture.texture = dish
+		picture.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		picture.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		picture.custom_minimum_size = Vector2(0, OfficeFrameStyles.len_px(220.0))
+		picture.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		column.add_child(picture)
 	column.add_child(_line("ChoiceBlurb", GameState.choice_blurb(row)))
 	var sure := GameState.choice_sure_lines(row)
 	var odds := GameState.chance_line(row)

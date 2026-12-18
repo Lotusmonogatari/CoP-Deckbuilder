@@ -176,6 +176,16 @@ static func icon(icon_name: String) -> Texture2D:
 	return _load(_first_existing([folder("icon") + icon_name + ".png"]), icon_name)
 
 
+## A Cafeteria dish's picture (assets/icons/dish_vc20.png for choice VC20), or
+## null when that dish is not drawn yet: a dish without a picture simply shows
+## no picture, not a placeholder square.
+static func dish_icon(choice_id: String) -> Texture2D:
+	var path := folder("icon") + "dish_" + choice_id.to_lower() + ".png"
+	if not exists(path):
+		return null
+	return load(path) as Texture2D
+
+
 ## A shop item's icon (the Shop tab's Icon column). A missing file shows a
 ## plain blue square — Cameron, 2026-09-25 — rather than the ID-coloured
 ## placeholder other art gets, so every item without art yet looks the same
