@@ -42898,5 +42898,425 @@
     "bill_id": "BI69",
     "stance": null,
     "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD4213",
+    "character_id": "SF22",
+    "stage_id": null,
+    "character_line_en": "We do not stop between rooms. Keep moving, and keep your head clear.",
+    "player_reply_en": "Moving. Clear.",
+    "bill_id": null,
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD4214",
+    "character_id": "SF22",
+    "stage_id": null,
+    "character_line_en": "Each opponent you beat gives you one breath. Take it, then reset.",
+    "player_reply_en": "One breath is plenty.",
+    "bill_id": null,
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD4215",
+    "character_id": "SF22",
+    "stage_id": null,
+    "character_line_en": "Check which styles the room favors before you play a single card.",
+    "player_reply_en": "Favored styles first.",
+    "bill_id": null,
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD4216",
+    "character_id": "SF22",
+    "stage_id": null,
+    "character_line_en": "Tap a card and read what the room does to it. I have already done it twice.",
+    "player_reply_en": "Then I will do it once.",
+    "bill_id": null,
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD4217",
+    "character_id": "SF22",
+    "stage_id": null,
+    "character_line_en": "Answer the question in a style it respects. Do not waste a good argument on the wrong one.",
+    "player_reply_en": "The right style, then.",
+    "bill_id": null,
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD4218",
+    "character_id": "SF22",
+    "stage_id": null,
+    "character_line_en": "Raise your guard early. It holds from one exchange to the next.",
+    "player_reply_en": "Guard first. Understood.",
+    "bill_id": null,
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD4219",
+    "character_id": "SF22",
+    "stage_id": null,
+    "character_line_en": "Watch what your opponent intends before you spend anything.",
+    "player_reply_en": "I will read the signs.",
+    "bill_id": null,
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD4220",
+    "character_id": "SF22",
+    "stage_id": null,
+    "character_line_en": "Mind your words. A cheap point is never worth a gaffe.",
+    "player_reply_en": "No cheap points.",
+    "bill_id": null,
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD4221",
+    "character_id": "SF22",
+    "stage_id": null,
+    "character_line_en": "There is no time for a long speech. Land one strong point at a time.",
+    "player_reply_en": "One at a time.",
+    "bill_id": null,
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD4222",
+    "character_id": "SF22",
+    "stage_id": null,
+    "character_line_en": "A card you do not play costs you the same as one you waste. Use your hand.",
+    "player_reply_en": "I will use all of it.",
+    "bill_id": null,
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD4223",
+    "character_id": "SF22",
+    "stage_id": null,
+    "character_line_en": "Run the numbers once and trust them. We have no time to second-guess.",
+    "player_reply_en": "Trusting them.",
+    "bill_id": null,
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD4224",
+    "character_id": "SF22",
+    "stage_id": null,
+    "character_line_en": "The room will test you early. Hold your ground and the rest follows.",
+    "player_reply_en": "Holding.",
+    "bill_id": null,
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD4225",
+    "character_id": "SF22",
+    "stage_id": null,
+    "character_line_en": "You have prepared. I have prepared. Walk in as if the room is already ours.",
+    "player_reply_en": "Already ours.",
+    "bill_id": null,
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD4226",
+    "character_id": "SF22",
+    "stage_id": null,
+    "character_line_en": "Be brisk. Be clear. Be done before they find their rhythm.",
+    "player_reply_en": "Done before they start.",
+    "bill_id": null,
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD4227",
+    "character_id": "SF23",
+    "stage_id": null,
+    "character_line_en": "The opponents come one after another, so pace yourself and keep the pressure on.",
+    "player_reply_en": "Steady pressure.",
+    "bill_id": null,
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD4228",
+    "character_id": "SF23",
+    "stage_id": null,
+    "character_line_en": "When one opponent falls, the next walks in fresh. So do you.",
+    "player_reply_en": "Fresh each time.",
+    "bill_id": null,
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD4229",
+    "character_id": "SF23",
+    "stage_id": null,
+    "character_line_en": "Know the room before you speak. Some styles carry here, and some do not.",
+    "player_reply_en": "I will pick carefully.",
+    "bill_id": null,
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD4230",
+    "character_id": "SF23",
+    "stage_id": null,
+    "character_line_en": "Look at a card to see how the room changes it. Never play blind.",
+    "player_reply_en": "Never blind.",
+    "bill_id": null,
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD4231",
+    "character_id": "SF23",
+    "stage_id": null,
+    "character_line_en": "The question comes first. Match your style to it and the people behind it will notice.",
+    "player_reply_en": "They will notice.",
+    "bill_id": null,
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD4232",
+    "character_id": "SF23",
+    "stage_id": null,
+    "character_line_en": "Build your guard before the heavy hits. It stays with you between exchanges.",
+    "player_reply_en": "Guard, then strike.",
+    "bill_id": null,
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD4233",
+    "character_id": "SF23",
+    "stage_id": null,
+    "character_line_en": "Read the opponent's plan. A good counter is worth two good arguments.",
+    "player_reply_en": "A counter, then.",
+    "bill_id": null,
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD4234",
+    "character_id": "SF23",
+    "stage_id": null,
+    "character_line_en": "Slow down on risky cards. A gaffe costs more than a quiet exchange.",
+    "player_reply_en": "No risky plays.",
+    "bill_id": null,
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD4235",
+    "character_id": "SF23",
+    "stage_id": null,
+    "character_line_en": "We have little time here, so waste none of it. Every card should earn its place.",
+    "player_reply_en": "Every card earns it.",
+    "bill_id": null,
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD4236",
+    "character_id": "SF23",
+    "stage_id": null,
+    "character_line_en": "You will get a moment after this one. Until then, stay sharp.",
+    "player_reply_en": "Sharp until then.",
+    "bill_id": null,
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD4237",
+    "character_id": "SF23",
+    "stage_id": null,
+    "character_line_en": "I would not send anyone in if I doubted them. Go.",
+    "player_reply_en": "Then I will go.",
+    "bill_id": null,
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD4238",
+    "character_id": "SF23",
+    "stage_id": null,
+    "character_line_en": "Say what you came to say, and say it in the style the room respects.",
+    "player_reply_en": "In its own style.",
+    "bill_id": null,
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD4239",
+    "character_id": "SF23",
+    "stage_id": null,
+    "character_line_en": "Keep your hand in order. A tidy hand wins the argument before it starts.",
+    "player_reply_en": "Tidy. Noted.",
+    "bill_id": null,
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD4240",
+    "character_id": "SF23",
+    "stage_id": null,
+    "character_line_en": "Do not chase every point. Choose the ones that move the room.",
+    "player_reply_en": "The ones that move it.",
+    "bill_id": null,
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD4241",
+    "character_id": "SF24",
+    "stage_id": null,
+    "character_line_en": "This is a straight run. One opponent after another, and no time to idle.",
+    "player_reply_en": "No idling.",
+    "bill_id": null,
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD4242",
+    "character_id": "SF24",
+    "stage_id": null,
+    "character_line_en": "The moment an opponent is beaten, everything resets. Use that pause to regroup.",
+    "player_reply_en": "I will regroup.",
+    "bill_id": null,
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD4243",
+    "character_id": "SF24",
+    "stage_id": null,
+    "character_line_en": "Study what the room favors. Style matters here more than volume.",
+    "player_reply_en": "Style over volume.",
+    "bill_id": null,
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD4244",
+    "character_id": "SF24",
+    "stage_id": null,
+    "character_line_en": "Tap a card before you play it. What it shows is what you will get.",
+    "player_reply_en": "What it shows.",
+    "bill_id": null,
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD4245",
+    "character_id": "SF24",
+    "stage_id": null,
+    "character_line_en": "Answer the question in a style its organization respects, and you will carry them with you.",
+    "player_reply_en": "I will carry them.",
+    "bill_id": null,
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD4246",
+    "character_id": "SF24",
+    "stage_id": null,
+    "character_line_en": "Guard is cheap and it stays up between exchanges. Build it early.",
+    "player_reply_en": "Early, then.",
+    "bill_id": null,
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD4247",
+    "character_id": "SF24",
+    "stage_id": null,
+    "character_line_en": "Your opponent telegraphs. Read it, then move first.",
+    "player_reply_en": "First.",
+    "bill_id": null,
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD4248",
+    "character_id": "SF24",
+    "stage_id": null,
+    "character_line_en": "Watch for gaffes. One is hard to take back in a quick round.",
+    "player_reply_en": "I will watch.",
+    "bill_id": null,
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD4249",
+    "character_id": "SF24",
+    "stage_id": null,
+    "character_line_en": "Be efficient. Short, strong points land harder than long ones.",
+    "player_reply_en": "Short and strong.",
+    "bill_id": null,
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD4250",
+    "character_id": "SF24",
+    "stage_id": null,
+    "character_line_en": "Use what is in your hand. An unplayed card helps no one.",
+    "player_reply_en": "Everything gets used.",
+    "bill_id": null,
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD4251",
+    "character_id": "SF24",
+    "stage_id": null,
+    "character_line_en": "If a plan fails, change it at once. There is no time to argue with yourself.",
+    "player_reply_en": "Changing it.",
+    "bill_id": null,
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD4252",
+    "character_id": "SF24",
+    "stage_id": null,
+    "character_line_en": "After this opponent you get a breath. Spend it on the next room's styles.",
+    "player_reply_en": "On the styles.",
+    "bill_id": null,
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD4253",
+    "character_id": "SF24",
+    "stage_id": null,
+    "character_line_en": "You are better prepared than anyone in there. Remember that going in.",
+    "player_reply_en": "I will remember.",
+    "bill_id": null,
+    "stance": null,
+    "component_ids": null
+  },
+  {
+    "transition_dialogue_id": "TD4254",
+    "character_id": "SF24",
+    "stage_id": null,
+    "character_line_en": "Go in steady. We will sort out the rest when the room goes quiet.",
+    "player_reply_en": "Steady. Going in.",
+    "bill_id": null,
+    "stance": null,
+    "component_ids": null
   }
 ]
