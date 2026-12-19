@@ -3966,3 +3966,9 @@ Also: the member-visit rooms ST260 and ST261 draw their fighters from each level
 - Task wording from his file: TK23, TK31, TK32, TK34, TK35, TK36 (title, and Context and Work Performed on TK23 and TK32).
 - Tests no longer pin which task pays Funds to a researcher or which task is the lunch: `test_staff_pool_modifiers` and `test_staff_tasks` find them in the data and respect the daily Funds cap.
 - Checks: quick tier (staff unit tests 199 passing, content tests 1,177 passing).
+
+## 2026-12-19 — Quick-check fixes: costs on 16 visitor choices, six questions for AC66
+
+- The full unit suite found two failures from the 12-18 visitor content. (1) The 16 best choices in VQ1353 to VQ1370 (VI195, VI196, VI197) gained support with no cost; each now also costs one point with a rival organization (BO23 for VI195 and VI196, BO16 for VI197), the way older questions do it. (2) AC66 had stages but no questions; six drafted questions VQ1371 to VQ1376 (the orchard growers; organization BO10) were added.
+- Both are drafts for Cameron: the rival organizations, the wording and AC66's blank reward and penalty are his to set.
+- Checks (quick tier): export no errors; content tests 1,177 passing; full unit suite 3,318 passing, 0 failing. Not run: click tests on the final state, full gate.
