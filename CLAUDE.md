@@ -221,3 +221,4 @@ How the code is organised (autoloads, the rules-versus-screens split, the battle
 - Staff Roles tab: no role name typed in the code; the Chief of Staff speaks a moved line (2026-12-18, Cameron; branch `claude/clever-goodall-aagrc8`)
 - Chief of Staff fits and eight task wordings copied from Cameron's attached workbook; Moderate Fit column filled (2026-12-19, Cameron; branch `claude/clever-goodall-aagrc8`)
 - Lobbyist rooms that play on: one vote flips at 75% of the bar; ST434 in LV141 (2026-12-19, Cameron; branch `claude/clever-goodall-aagrc8`)
+- Event promise texts rewritten as five-part scenes: 32 Promise Kept Text rows (2026-12-19, Cameron; branch `claude/clever-goodall-aagrc8`)

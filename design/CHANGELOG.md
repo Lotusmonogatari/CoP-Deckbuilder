@@ -3981,3 +3981,7 @@ Also: the member-visit rooms ST260 and ST261 draw their fighters from each level
 - **Content:** ST434 (Lobbyist Meeting: Aomori Coastal Town Coalition, Umi Sorazami OP135) is set to 75 and now sits in **LV141** in place of its second member visit (slots 7 and 8 are now ST434, then ST442 and BI69); Visit Members is OP70 only; the level's XP bonus is 26 (10% of its rooms, the P17 rule).
 - Docs: `GAME_SYSTEMS.md`, `CONTENT_GUIDE.md`. Test: `test_lobbyist_flip.gd` (19).
 - Checks (quick tier): export no errors, content tests 1,177, battle engine 188, outcome presenter, balance keys, level briefing, lobbyist flip 19, click tests battle_long_title and level_briefing passing. Not run: the full suite on the final state, the full gate, a play of ST434 on screen.
+
+## 2026-12-19: Event promise texts rewritten as short scenes (draft)
+
+All 32 "Promise Kept Text" cells in Event Choices now follow Cameron's five-part shape: restate the commitment, name who is involved (the organization or a local branch), reflect the tension in a fresh way, describe the player's actions, then the payoff. Hours and items match each choice's Commitment. Wording only; no mechanics changed. All lines are drafts for Cameron to rewrite. Checked at the No-checks tier (export says "No errors"; wording snapshot refreshed).
