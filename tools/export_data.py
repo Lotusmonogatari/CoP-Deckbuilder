@@ -1956,6 +1956,19 @@ SHEETS = {
             ("Note", "note", "str"),
         ],
     },
+    # 2026-12-18 (Cameron): what each Staff role does that is not in the other tabs, so no role name is typed in the code: the line it
+    # says when the player is moved, and the two jobs one role holds (the vote and visit briefings; handling a Blunder!).
+    "Staff Roles": {
+        "out": "staff_roles.json",
+        "optional_sheet": True,
+        "columns": [
+            ("Role", "role", "str"),
+            ("Moved Line", "moved_line", "str"),
+            ("Briefs Votes And Visits", "briefs", "str"),
+            ("Handles Blunders", "handles_blunders", "str"),
+            ("Note", "note", "str"),
+        ],
+    },
     # 2026-11-16 (Cameron): the most tasks a day delivers, by calendar week (the
     # last row applies to every later week). The families decide how many
     # tasks are generated; this maximum trims the list before it is shown.
@@ -6214,6 +6227,30 @@ def check_staff_task_tables(data, report):
             report.error("Staff Task Ramp", f"week {row.get('week')}: Weekend Factor must be 0 to 100")
 
 
+def check_staff_roles(data, report):
+    """Staff Roles (2026-12-18): one row for every role in the Staff tab, Y or N for the two jobs, and at most one role for each job."""
+    rows = data.get("staff_roles", [])
+    if not rows:
+        return
+    listed = [str(r.get("role")) for r in rows]
+    for role in sorted({str(s.get("role")) for s in data.get("staff", [])} - set(listed)):
+        report.error("Staff Roles", f"the Staff role '{role}' has no row here")
+    for role in sorted(set(listed) - {str(s.get("role")) for s in data.get("staff", [])}):
+        report.warn("Staff Roles", f"'{role}' has a row but no one in the Staff tab holds it")
+    for column, label in (("briefs", "Briefs Votes And Visits"), ("handles_blunders", "Handles Blunders")):
+        holders = []
+        for row in rows:
+            value = row.get(column)
+            if value not in ("Y", "N"):
+                report.error("Staff Roles", f"{row.get('role')}: {label} must be Y or N")
+            elif value == "Y":
+                holders.append(str(row.get("role")))
+        if len(holders) > 1:
+            report.error("Staff Roles", f"{label} is Y for {', '.join(holders)}: only one role can hold that job")
+        if not holders:
+            report.warn("Staff Roles", f"no role has {label} = Y, so nobody does that job")
+
+
 def check_staff_item_and_driver_tables(data, report):
     """Staff Task Drivers, the Shop's Staff Effect columns, gift tastes and the
     event task-pool columns (2026-11-16)."""
@@ -6604,6 +6641,7 @@ def main():
     check_seasons(data, report)
     check_visitor_question_bills(data, report)
     check_inventory_tabs(data, report)
+    check_staff_roles(data, report)
     check_event_levels(data, report)
     check_commitments(data, report)
     check_offices(data, report)

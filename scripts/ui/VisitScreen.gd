@@ -146,7 +146,7 @@ func _show_offer() -> void:
 ## in natural speech. Empty when no researcher is hired or the one hired is
 ## below the staff rank the lever asks for.
 func briefing_text() -> String:
-	if not MpVisit.briefing_available(GameState.staff_hired, Levers.whole("mp_visit_briefing_staff_rank")):
+	if not MpVisit.briefing_available(GameState.staff_hired, Levers.whole("mp_visit_briefing_staff_rank"), DataDB.staff_role_for(DataDB.JOB_BRIEFS)):
 		return ""
 	var styles := MpVisit.favored_styles(_member)
 	if styles.is_empty():
@@ -161,7 +161,7 @@ func briefing_text() -> String:
 
 
 func _researcher_name() -> String:
-	var hired: Dictionary = GameState.staff_hired.get("Policy Research Assistant", {})
+	var hired: Dictionary = GameState.staff_hired.get(DataDB.staff_role_for(DataDB.JOB_BRIEFS), {})
 	return str(DataDB.get_staff(str(hired.get("staff_id", ""))).get("name", ""))
 
 

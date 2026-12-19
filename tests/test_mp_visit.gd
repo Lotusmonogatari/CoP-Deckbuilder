@@ -107,10 +107,17 @@ func test_the_real_pools_are_big_enough_for_the_three_times_rule() -> void:
 
 
 func test_only_a_senior_enough_researcher_briefs() -> void:
-	assert_false(MpVisit.briefing_available({}, 2), "nobody hired: no briefing")
-	assert_false(MpVisit.briefing_available({"Policy Research Assistant": {"staff_id": "SF01", "tier": 1}}, 2))
-	assert_true(MpVisit.briefing_available({"Policy Research Assistant": {"staff_id": "SF01", "tier": 2}}, 2))
-	assert_false(MpVisit.briefing_available({"Media Spokesperson": {"staff_id": "SF08", "tier": 2}}, 2), "only the researcher counts")
+	# The roles come from the Staff Roles tab, not from typed names.
+	var briefer := DataDB.staff_role_for(DataDB.JOB_BRIEFS)
+	var other := ""
+	for row: Dictionary in DataDB.staff_roles:
+		if str(row.get("role", "")) != briefer:
+			other = str(row.get("role", ""))
+	assert_false(briefer.is_empty(), "the workbook names a briefing role")
+	assert_false(MpVisit.briefing_available({}, 2, briefer), "nobody hired: no briefing")
+	assert_false(MpVisit.briefing_available({briefer: {"staff_id": "SF01", "tier": 1}}, 2, briefer))
+	assert_true(MpVisit.briefing_available({briefer: {"staff_id": "SF01", "tier": 2}}, 2, briefer))
+	assert_false(MpVisit.briefing_available({other: {"staff_id": "SF08", "tier": 2}}, 2, briefer), "only the briefing role counts")
 	assert_eq(MpVisit.favored_styles({"suit_1": "Earnest", "suit_2": "Earnest", "suit_3": "Divisive"}), ["Earnest", "Divisive"])
 
 

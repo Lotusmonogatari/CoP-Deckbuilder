@@ -2423,7 +2423,7 @@ func blunder_spokesperson() -> Dictionary:
 	staff_ensure_day()
 	var best := {}
 	for member: Dictionary in staff_members():
-		if str(member["role"]) != "Media Spokesperson" or staff_blocks_left(str(member["staff_id"])) <= 0:
+		if str(member["role"]) != DataDB.staff_role_for(DataDB.JOB_BLUNDERS) or staff_blocks_left(str(member["staff_id"])) <= 0:
 			continue
 		if best.is_empty() or int(member["tier"]) > int(best["tier"]):
 			best = member
@@ -6546,7 +6546,7 @@ func reset_segment_favorability() -> void:
 ## The tier of the primary Policy Research Assistant; -1 when none is hired.
 ## (Extra staff do not count: the primary is the one every scene reads.)
 func research_tier() -> int:
-	var primary: Dictionary = staff_hired.get("Policy Research Assistant", {})
+	var primary: Dictionary = staff_hired.get(DataDB.staff_role_for(DataDB.JOB_BRIEFS), {})
 	return int(primary.get("tier", 0)) if not primary.is_empty() else -1
 
 
@@ -6610,7 +6610,7 @@ func take_vote_briefing() -> Dictionary:
 	var bill := _vote_bill()
 	if bill.is_empty():
 		return {}
-	var assistants := staff_in_role("Policy Research Assistant")
+	var assistants := staff_in_role(DataDB.staff_role_for(DataDB.JOB_BRIEFS))
 	if not assistants.is_empty():
 		return {"presenter": str(assistants[0].get("staff_id", "")), "kind": StageTransition.BRIEFING_STAFF, "bill": bill}
 	var whips: Array[String] = []

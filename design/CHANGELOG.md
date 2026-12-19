@@ -3952,3 +3952,10 @@ Also: the member-visit rooms ST260 and ST261 draw their fighters from each level
 ## 2026-12-19 — The accuser line is standardized (Cameron)
 
 - Text row `accusation.accuser_full` now reads "{accuser}, {accuser_title}, {group}," (before: "{accuser}, {accuser_title} of the {group}"). No "the" before the group, and a closing comma, so every claim reads "Chimi Suga, Lobbyist, Peaches from Peace G.K., says …", matching the Role style in the Visitors tab. All 75 claims (and the six drafts) begin with the slot followed by a verb. Two tests that typed the old wording now read the Text row. Content tests: 1,177 passing.
+
+## 2026-12-19 — Staff Roles tab: no role name typed in the code (Cameron)
+
+- New workbook tab **Staff Roles** (`data/staff_roles.json`): one row per Staff role with **Moved Line** (what the primary staff member says when the player is moved), **Briefs Votes And Visits** (Y/N) and **Handles Blunders** (Y/N). The exporter requires a row for every role in the Staff tab, Y or N in the two columns, and at most one Y per column.
+- The code no longer names a role: `DataDB.staff_role_for(job)` and `staff_role_moved_line(role)` replace the typed "Policy Research Assistant" and "Media Spokesperson" in the vote and visit briefings (`GameState.research_tier`, `take_vote_briefing`, `MpVisit.briefing_available`, the Visit screen), the Blunder! handler (`blunder_spokesperson`), and the moved-line speaker. `MpVisit.briefing_available` takes the briefing role as its third argument.
+- The Chief of Staff now has a moved line (a draft for Cameron) and is set N for both jobs until he decides; set Y in the tab to give the Chief a job. The three old Text rows `travel.moved_line_*` are no longer asked for (listed in CLEANUP_CANDIDATES.md; nothing deleted).
+- Tests: `test_staff_roles_tab.gd` (new); `test_mp_visit` reads the role from the tab. Unit tests for blunders, vote briefing, staff, inventory, gating and accusations pass; click tests `travel` and `visit` pass.

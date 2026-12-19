@@ -235,10 +235,10 @@ static func favored_styles(member: Dictionary) -> Array:
 	return out
 
 
-## Whether a hired Policy Research Assistant is senior enough to brief the
+## Whether the hired person in the briefing role (the Staff Roles tab names it) is senior enough to brief the
 ## player (staff rank = the tier stored for the hire).
-static func briefing_available(staff_hired: Dictionary, min_rank: int) -> bool:
-	var hired: Variant = staff_hired.get("Policy Research Assistant")
+static func briefing_available(staff_hired: Dictionary, min_rank: int, briefing_role: String) -> bool:
+	var hired: Variant = staff_hired.get(briefing_role)
 	return hired is Dictionary and int((hired as Dictionary).get("tier", 0)) >= min_rank
 
 

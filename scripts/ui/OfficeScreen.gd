@@ -1467,21 +1467,14 @@ func _on_moved_continue(event_id: String) -> void:
 
 ## The first primary staff member and the line their role gives; {} when no one is hired.
 func _moved_speaker() -> Dictionary:
-	var lines := {"Policy Research Assistant": "travel.moved_line_research", "Media Spokesperson": "travel.moved_line_media",
-		"District Representative": "travel.moved_line_district"}
 	for member: Dictionary in GameState.staff_members():
 		if not bool(member.get("primary", false)):
 			continue
 		var role := str(member.get("role", ""))
-		var key := str(lines.get(role, ""))
-		if key.is_empty():
+		var text := DataDB.staff_role_moved_line(role)
+		if text.is_empty():
 			continue
 		var staff := DataDB.get_staff(str(member.get("staff_id", "")))
-		var text := ""
-		match key:
-			"travel.moved_line_research": text = Text.say("travel.moved_line_research")
-			"travel.moved_line_media": text = Text.say("travel.moved_line_media")
-			_: text = Text.say("travel.moved_line_district")
 		return {"name": str(staff.get("name", "")), "role": role, "line": text}
 	return {}
 

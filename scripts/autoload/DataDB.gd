@@ -42,7 +42,7 @@ const REQUIRED_FILES := [
 	"card_cues", "questions", "shop", "visitors", "visitor_questions",
 	"sounds", "staff", "strings",
 	"segments", "stages", "suits", "vote_influence_triggers", "vote_influence_cues", "awareness_effects", "events", "decision_scenes", "event_choices", "hosted_events", "event_options", "organization_tastes", "reaction_lines",
-	"cosmetic_packages", "ui_styles", "move_flashes", "staff_tasks", "staff_task_families", "staff_task_ramp", "staff_task_drivers", "transition_cast", "transition_backgrounds", "transition_dialogue",
+	"cosmetic_packages", "ui_styles", "move_flashes", "staff_tasks", "staff_roles", "staff_task_families", "staff_task_ramp", "staff_task_drivers", "transition_cast", "transition_backgrounds", "transition_dialogue",
 ]
 
 # --- Raw loaded content ----------------------------------------------------
@@ -117,6 +117,8 @@ var move_flashes: Array = []
 ## The daily staff tasks (Staff Assignments tab, 2026-11-16).
 var staff_tasks: Array = []
 ## Each family's daily range, and the weekly ramp of the day's maximum (2026-11-16).
+## What each Staff role does beyond the other tabs (Staff Roles tab, 2026-12-18): its "moved" line and the two jobs one role holds.
+var staff_roles: Array = []
 var staff_task_families: Array = []
 var staff_task_ramp: Array = []
 var staff_task_drivers: Array = []
@@ -502,6 +504,7 @@ func load_all(background: bool = false) -> void:
 			"ui_styles": ui_styles = content if content is Array else []
 			"move_flashes": move_flashes = content if content is Array else []
 			"staff_tasks": staff_tasks = content if content is Array else []
+			"staff_roles": staff_roles = content if content is Array else []
 			"staff_task_families": staff_task_families = content if content is Array else []
 			"staff_task_ramp": staff_task_ramp = content if content is Array else []
 			"staff_task_drivers": staff_task_drivers = content if content is Array else []
@@ -1181,6 +1184,27 @@ func get_bill(bill_id: String) -> Dictionary:
 
 func get_staff(staff_id: String) -> Dictionary:
 	return _lookup(_staff_by_id, staff_id, "staff candidate")
+
+
+## The role that holds a job in the Staff Roles tab: JOB_BRIEFS (the vote and visit briefings) or JOB_BLUNDERS (cancels a Blunder!). "" when no
+## role holds it. Nothing in the code names a role.
+const JOB_BRIEFS := "briefs"
+const JOB_BLUNDERS := "handles_blunders"
+
+
+func staff_role_for(job: String) -> String:
+	for row: Dictionary in staff_roles:
+		if str(row.get(job, "")) == "Y":
+			return str(row.get("role", ""))
+	return ""
+
+
+## What a role says when the player is moved ("" when the tab gives it no line).
+func staff_role_moved_line(role: String) -> String:
+	for row: Dictionary in staff_roles:
+		if str(row.get("role", "")) == role:
+			return str(row.get("moved_line", "")) if row.get("moved_line") != null else ""
+	return ""
 
 
 ## Every candidate for one Staff role ("Policy Research Assistant", "Media

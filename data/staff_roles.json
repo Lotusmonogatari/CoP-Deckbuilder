@@ -1,0 +1,30 @@
+[
+  {
+    "role": "Policy Research Assistant",
+    "moved_line": "I took the early train with you, and your seat is ready.",
+    "briefs": "Y",
+    "handles_blunders": "N",
+    "note": "Moved from the code 2026-12-18: gives the vote and visit briefings."
+  },
+  {
+    "role": "Media Spokesperson",
+    "moved_line": "The press will be waiting. I told them you are on your way.",
+    "briefs": "N",
+    "handles_blunders": "Y",
+    "note": "Moved from the code 2026-12-18: can cancel a Blunder! for a price."
+  },
+  {
+    "role": "District Representative",
+    "moved_line": "I called ahead. The people there know to expect you today.",
+    "briefs": "N",
+    "handles_blunders": "N",
+    "note": "Moved from the code 2026-12-18."
+  },
+  {
+    "role": "Chief of Staff",
+    "moved_line": "I cleared the way and the car is waiting. Go, and I will follow.",
+    "briefs": "N",
+    "handles_blunders": "N",
+    "note": "Claude's draft 2026-12-18: the moved line is a draft for Cameron; the Chief does neither job until he sets Y here."
+  }
+]

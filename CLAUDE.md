@@ -69,7 +69,7 @@ You are the sole programmer on a solo-developer mobile game. The designer (Camer
 |---|---|
 | Numbers and switches | `balance` (every design number), `sanban` (the four meta numbers' ranges, starts, decay), `rules` (the switches, below; from the Rules tab), `booster_standing` (Standing Rules tab), `party_standing` (Party Start Standing tab), `awareness_effects`, `standing_links`, `vote_influence_triggers` |
 | Cards and rooms | `cards`, `suits`, `affinity` (suit multipliers per room), `stages`, `segments`, `modifiers` (backings), `questions` (the room question pools and Stage Questions), `opponents`, `opponent_cues`, `player_cues`, `card_cues` |
-| Levels and people | `levels`, `level_intros`, `level_intro_thoughts`, `level_opponent_overrides`, `level_visitor_overrides`, `visitors`, `visitor_questions`, `staff`, `staff_names`, `staff_tasks` (the Staff Assignments tab), `staff_task_families`, `staff_task_ramp`, `staff_task_drivers`, `player` (the four protagonists) |
+| Levels and people | `levels`, `level_intros`, `level_intro_thoughts`, `level_opponent_overrides`, `level_visitor_overrides`, `visitors`, `visitor_questions`, `staff`, `staff_names`, `staff_tasks` (the Staff Assignments tab), `staff_task_families`, `staff_task_ramp`, `staff_task_drivers`, `staff_roles` (what each role does beyond the other tabs), `player` (the four protagonists) |
 | Standing and parties | `boosters` (organizations), `parties`, `party_stakeholders`, `party_values`, `organization_tastes` |
 | Bills and laws | `floor_votes` (bills and party positions), `law_effects`, `vote_influence_cues`, `bill_components`, `patron_bills`, `bill_level_templates`, `visit_questions`, `visit_answers`, `trade_questions`, `lobbyist_lines` |
 | Week and events | `events`, `decision_scenes`, `event_choices`, `event_options`, `hosted_events`, `reaction_lines`, `shop` (items), `cosmetic_packages`, `office_notices`, `office_ticker`, `transition_cast`, `transition_backgrounds`, `transition_dialogue` |
@@ -218,3 +218,4 @@ How the code is organised (autoloads, the rules-versus-screens split, the battle
 - Member-visit fallback (any seated member), VI197 art renamed, 18 drafted visitor questions for VI195 to VI197 (2026-12-18, Cameron; branch `claude/clever-goodall-aagrc8`)
 - VI196/VI197 stages, six draft claims for AC66, overheard lines for CA92, CB72, DI87, DI88 (2026-12-18, Cameron; branch `claude/clever-goodall-aagrc8`)
 - Visitors tab accepts AC and OP IDs; Myōtangaki is persimmons (2026-12-18, Cameron; branch `claude/clever-goodall-aagrc8`)
+- Staff Roles tab: no role name typed in the code; the Chief of Staff speaks a moved line (2026-12-18, Cameron; branch `claude/clever-goodall-aagrc8`)
