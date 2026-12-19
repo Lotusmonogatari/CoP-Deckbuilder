@@ -169,6 +169,13 @@ var win_kind := ""
 ## One number from 0 to 1 for each opponent beaten so far: the turns left when they fell over the stage's own turn limit (VoteRead, 2026-12-07).
 var win_margins: Array = []
 
+## A lobbyist room that plays on after it is won (LobbyistFlip, 2026-12-19). `flip_pct` is the stage's Flip Vote At number (0 = an
+## ordinary room); `flip_threshold_met` is set when the threshold is first reached, and the room then waits for the clock or for the
+## player to finish it; `flip_earned` says the bar ended at or above `flip_pct` of its maximum, so one vote flips.
+var flip_pct := 0
+var flip_threshold_met := false
+var flip_earned := false
+
 
 func is_over() -> bool:
 	return outcome != "ongoing"

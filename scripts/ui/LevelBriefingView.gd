@@ -509,6 +509,10 @@ static func _block(room: Dictionary, look: Dictionary) -> Control:
 		var carries := _label(Text.say("briefing.loss_continues"), LevelBriefingStyles.SIZE_SMALL - 0.5, look["muted"], false)
 		carries.name = "LossContinues"
 		column.add_child(carries)
+	if bool(room.get("flips_vote", false)):
+		var flips := _label(Text.say("briefing.lobbyist_flip"), LevelBriefingStyles.SIZE_SMALL - 0.5, look["muted"], false)
+		flips.name = "LobbyistFlip"
+		column.add_child(flips)
 	# A rhetoric tip the player holds about this room, or a person who may sit in it (P16, 2026-11-23).
 	for tip: Dictionary in room.get("tips", []):
 		column.add_child(_tip_mark(tip, look))

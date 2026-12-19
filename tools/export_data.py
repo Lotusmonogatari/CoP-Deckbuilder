@@ -919,7 +919,7 @@ SHEETS = {
             "Bar Model", "Energy Mode", "Energy Pool", "Sequence Mode",
             "Opponent Count", "Question Pool", "Reputation Affects Start",
             "Reveal In Briefing", "Loss Ends Level",
-            "Show Transition", "Transition Speaker Count", "Own Party Only", "Stage Type", "Plays If",
+            "Show Transition", "Transition Speaker Count", "Own Party Only", "Stage Type", "Plays If", "Flip Vote At (% of bar)",
         ],
         "columns": [
             ("Stage ID", "stage_id", "id"),
@@ -1013,6 +1013,9 @@ SHEETS = {
             # 2026-12-15 (Cameron): blank = always plays; `lean_against_party` = plays only when the player's lean on the level's bill
             # opposes their party's line (a whip fight inside a bill level). PlaysIf.gd; the exporter checks the word.
             ("Plays If", "plays_if", "str"),
+            # 2026-12-19 (Cameron): blank = an ordinary room. A number (1 to 100) makes it a lobbyist room that keeps playing after the
+            # threshold is reached; finishing it with the bar at or above that percentage of its maximum flips one vote to the player.
+            ("Flip Vote At (% of bar)", "flip_vote_pct", "int"),
         ],
     },
     "Cards": {
@@ -4067,6 +4070,11 @@ def check_rooms(data, report):
             report.error("Stages", f"{sid} Plays If '{plays_if}' must be one of: {', '.join(PLAYS_IF_WORDS)}, or blank")
         elif plays_if and stage.get("mode") != "Combat":
             report.error("Stages", f"{sid} Plays If '{plays_if}' is for a Combat room (a whip fight)")
+        flip_at = stage.get("flip_vote_pct")
+        if flip_at is not None and not (1 <= int(flip_at) <= 100):
+            report.error("Stages", f"{sid} Flip Vote At (% of bar) must be a whole number from 1 to 100, or blank")
+        elif flip_at is not None and stage.get("mode") != "Combat":
+            report.error("Stages", f"{sid} Flip Vote At (% of bar) is for a Combat room (a lobbyist meeting)")
         raw = str(stage.get("background_id") or "").replace("|", ";")
         for pic in [x.strip() for x in raw.split(";") if x.strip()]:
             if pic in stage_ids or (prefix and pic.startswith(prefix)) or (bg_dir / f"{pic}.png").exists():

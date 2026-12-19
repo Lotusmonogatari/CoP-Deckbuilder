@@ -104,6 +104,8 @@ var _card_back: CardBackView = null
 @onready var _energy_row: HFlowContainer = %EnergyRow
 @onready var _gaffe_label: Label = %GaffeLabel
 @onready var _end_turn_button: Button = %EndTurnButton
+## Shown only while a won lobbyist room waits to be finished (Flip Vote At, 2026-12-19); built in _ready, above End turn.
+var _finish_meeting_button: Button = null
 @onready var _details_button: Button = %DetailsButton
 @onready var _details_panel: PanelContainer = %DetailsPanel
 @onready var _details_text: Label = %DetailsText
@@ -182,6 +184,14 @@ func _ready() -> void:
 		%OutcomeBoosters)
 
 	_end_turn_button.pressed.connect(_on_end_turn)
+	_finish_meeting_button = Button.new()
+	_finish_meeting_button.name = "FinishMeetingButton"
+	_finish_meeting_button.custom_minimum_size = Vector2(0, 110)
+	_finish_meeting_button.text = Text.say("battle.finish_meeting")
+	_finish_meeting_button.visible = false
+	_finish_meeting_button.pressed.connect(_on_finish_meeting)
+	_end_turn_button.get_parent().add_child(_finish_meeting_button)
+	_end_turn_button.get_parent().move_child(_finish_meeting_button, _end_turn_button.get_index())
 	_details_button.pressed.connect(_toggle_details)
 	%DetailsClose.pressed.connect(func() -> void: _details_panel.hide())
 	_build_stage_menu()
@@ -488,6 +498,7 @@ func _refresh() -> void:
 		_refresh_details(state)
 
 	_end_turn_button.disabled = state.is_over()
+	_finish_meeting_button.visible = engine.can_finish_meeting()
 
 	if state.is_over():
 		_record_result_once()
@@ -1435,6 +1446,16 @@ func _lean() -> String:
 	return GameState.stance_lean()
 
 
+## The player ends a won lobbyist room early (Flip Vote At); the bar as it stands is what counts.
+func _on_finish_meeting() -> void:
+	Haptics.confirm()
+	if not _ready_to_play:
+		return
+	_end_pick()
+	engine.finish_meeting()
+	_refresh()
+
+
 func _on_end_turn() -> void:
 	Haptics.confirm()
 	if not _ready_to_play:
@@ -1720,7 +1741,7 @@ func _stage_result_args() -> Dictionary:
 		"gaffes": state.gaffe, "displeased": engine.displeased_boosters(),
 		"crushed": engine.crushed_opponent_boosters(), "opposed": engine.opposed_boosters(),
 		"tally": engine.booster_tally(), "win_kind": state.win_kind,
-		"win_margins": state.win_margins.duplicate(),
+		"win_margins": state.win_margins.duplicate(), "flip_earned": state.flip_earned,
 	}
 
 
@@ -1740,7 +1761,7 @@ func _conclude_stage(args: Dictionary) -> void:
 		str(args["outcome"]), int(args["score"]), args["boosters"] as Array,
 		bool(args["gaffe_loss"]), int(args["gaffes"]), args["displeased"] as Array,
 		args["crushed"] as Array, args["opposed"] as Array, args["tally"] as Dictionary, str(args.get("win_kind", "")),
-		args.get("win_margins", []) as Array)
+		args.get("win_margins", []) as Array, bool(args.get("flip_earned", false)))
 
 	if level_over:
 		GameState.end_level()

@@ -493,5 +493,6 @@
   "decision_speaker_height_two_speakers": 480,
   "rumor_penalty_staff_loyalty": 2,
   "scandal_penalty_staff_loyalty": 5,
+  "lobbyist_flip_seats": 1,
   "xp_tiers": {}
 }

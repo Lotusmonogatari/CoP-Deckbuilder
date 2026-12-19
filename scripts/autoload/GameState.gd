@@ -6796,7 +6796,7 @@ func finish_stage(outcome: String, score: int = 0, boosters: Array = [],
 		gaffe_caused_loss: bool = false, gaffes: int = 0,
 		displeased_boosters: Array = [], crushed_boosters: Array = [],
 		opposed_boosters: Array = [], booster_tally: Dictionary = {}, win_kind: String = "",
-		win_margins: Array = []) -> bool:
+		win_margins: Array = [], flip_earned: bool = false) -> bool:
 	mid_stage = false
 	stage_checkpoint = {}
 	pending_stage_result = {}
@@ -6823,6 +6823,9 @@ func finish_stage(outcome: String, score: int = 0, boosters: Array = [],
 	# runner moves on and current_stage() becomes the next one.
 	if outcome == LevelRunner.WON and bool(stage.get("member_fight", false)):
 		_won_over_member()
+	# A lobbyist room played on and finished high enough (Flip Vote At, 2026-12-19): one vote comes round to the player's side.
+	if outcome == LevelRunner.WON and flip_earned:
+		_apply_lobbyist_flip()
 	_apply_stage_rewards(stage, outcome, score)
 	last_whip_lock = _record_whip_result(level_runner.level, outcome, stage)
 	if outcome == LevelRunner.WON:
@@ -9308,6 +9311,23 @@ func _won_over_member() -> void:
 		return
 	visit["won"] = true
 	add_won_over(str(visit.get("party_id", "")), Levers.whole("mp_visit_seats_won"))
+
+
+## The party a lobbyist room's flipped vote would come from: the one with the most seats outside the player's lean on the level's
+## bill ("" when there is no bill or no such seat). The result panel names it before the stage is counted.
+func lobbyist_flip_party() -> String:
+	var bill := level_bill()
+	if bill.is_empty():
+		return ""
+	return LobbyistFlip.party_for_flip(bill.get("positions", []) as Array, LobbyistFlip.pick_for_lean(stance_lean()))
+
+
+## One vote comes round: a won-over seat, the same kind a member visit gives (Lobbyist Flip: Seats in Balance).
+func _apply_lobbyist_flip() -> void:
+	var party_id := lobbyist_flip_party()
+	if party_id.is_empty():
+		return
+	add_won_over(party_id, Levers.whole("lobbyist_flip_seats"))
 
 
 ## The player declined the visit: both of its stages pass with nothing earned

@@ -66,6 +66,8 @@ static func build(level: Dictionary, tier: String, base_balance: Dictionary, con
 			"rewards": BriefingSummary.stage_rewards(stage),
 			"rewards_unset": unset,
 			"loss_continues": loses_continue(stage),
+			# A lobbyist room that plays on after it is won (Flip Vote At, 2026-12-19).
+			"flips_vote": LobbyistFlip.is_flip_stage(stage),
 			"loss": LevelRunner.loss_penalties(stage),
 			# The rhetoric tips the player holds about this room, or a person who may sit in it (P16, 2026-11-23): "room_tips" in
 			# the context is {stage_id: [tip rows]}.

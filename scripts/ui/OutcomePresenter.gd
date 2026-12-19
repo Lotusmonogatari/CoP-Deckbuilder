@@ -208,6 +208,18 @@ func _body_for(engine: BattleEngine, stage: Dictionary) -> String:
 		elif seats < 0:
 			lines.append(Text.say("outcome.behind", {"count": -seats}))
 
+	# A lobbyist room that played on says whether the meeting moved a vote (Flip Vote At, 2026-12-19).
+	if state.flip_pct > 0:
+		lines.append("")
+		if not state.flip_earned:
+			lines.append(Text.say("outcome.vote_not_flipped"))
+		else:
+			var party := DataDB.get_party_by_id(GameState.lobbyist_flip_party())
+			if party.is_empty():
+				lines.append(Text.say("outcome.vote_no_one_to_flip"))
+			else:
+				lines.append(Text.say("outcome.vote_flipped", {"party": str(party.get("name", ""))}))
+
 	var changes := _what_it_was_worth(stage, score)
 	if not changes.is_empty():
 		lines.append("")

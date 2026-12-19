@@ -168,6 +168,7 @@ func setup(config: Dictionary) -> bool:
 	state.energy_per_turn = SafeNum.to_int(_stage.get("energy_per_turn"), 3)
 	state.energy_mode = _string_field(_stage, "energy_mode", "per_turn")
 	state.win_mode = str(_stage.get("win_mode", "threshold"))
+	state.flip_pct = SafeNum.to_int(_stage.get("flip_vote_pct"), 0)
 	state.draw_mode = str(_stage.get("draw_mode", "refill"))
 	_questions = _stage.get("questions", [])
 	if _questions.is_empty():
@@ -961,6 +962,11 @@ func _check_outcome(end_of_turn: bool = false) -> void:
 		and state.bar.model != BarModel.Model.SINGLE)
 
 	if has_threshold and state.bar.player_has_won():
+		# A lobbyist room that plays on (Flip Vote At, 2026-12-19): the threshold is won, but the meeting is not over. It ends at the
+		# clock or when the player finishes it, and what counts is how high the bar stands then. A gaffe-out above still loses.
+		if state.flip_pct > 0:
+			state.flip_threshold_met = true
+			return
 		# Where a stage lines several people up, the threshold is what it
 		# takes to finish THE PERSON IN FRONT OF YOU, not the stage. In a
 		# committee the next member of the panel is waiting; on the floor
@@ -1036,6 +1042,11 @@ func _check_outcome(end_of_turn: bool = false) -> void:
 func _check_turn_limit() -> void:
 	var limit := turn_limit()
 	if limit <= 0 or state.turn < limit:
+		return
+
+	# A lobbyist room that was won and played on: the clock running out finishes it as the win it already was.
+	if state.flip_threshold_met:
+		_finish_flip_room()
 		return
 
 	# A press conference's clock and its questions are dealt to match (one
@@ -1735,9 +1746,27 @@ func forfeit() -> void:
 		_finish("loss", _words.say("outcome.reason.abandoned"))
 
 
+## True while a won lobbyist room waits for the player to finish it (the Finish the meeting button).
+func can_finish_meeting() -> bool:
+	return state.flip_threshold_met and not state.is_over()
+
+
+## The player ends a won lobbyist room early; the bar as it stands is what counts.
+func finish_meeting() -> void:
+	if can_finish_meeting():
+		_finish_flip_room()
+
+
+func _finish_flip_room() -> void:
+	_finish("win", _victory_reason())
+	state.win_kind = RunStats.KIND_THRESHOLD
+
+
 func _finish(outcome: String, reason: String) -> void:
 	if outcome == "win":
 		_note_bout_won()
+		if state.flip_pct > 0 and state.bar != null:
+			state.flip_earned = LobbyistFlip.reached(state.bar.player, state.bar.maximum, state.flip_pct)
 	state.outcome = outcome
 	state.outcome_reason = reason
 	state.win_kind = RunStats.KIND_OTHER if outcome == "win" else ""   # the two paths that know better set it right after
