@@ -109,9 +109,17 @@ func test_a_strong_fit_pays_the_reward_a_poor_fit_the_penalty_a_fair_fit_nothing
 
 
 func test_rank_grows_a_strong_reward_but_not_a_penalty() -> void:
-	var pool := _pool(["TK36"])   # review the budget lines: Funds +3,000, strong for a researcher
+	# A task the researcher is strong at that pays Funds, found in the data.
+	var task := {}
+	for candidate: Dictionary in DataDB.staff_tasks:
+		if str(candidate.get("strong_role", "")) == R and str(candidate.get("strong_reward", "")).begins_with("Funds:"):
+			task = candidate
+			break
+	assert_false(task.is_empty(), "some task pays Funds to a strong researcher")
+	var base := int(str(task["strong_reward"]).split(":")[1])
+	var pool := _pool([task["task_id"]])
 	var tier_two := _eval(pool, {"R1": ["T0"]}, [_member("R1", R, 2)])
-	assert_eq(int(tier_two["meta"]["Funds"]), 4500, "3,000 grows by 25% per rank, rounded down: 3,000 + 1,500")
+	assert_eq(int(tier_two["meta"]["Funds"]), base + base / 4 * 2, "grows by 25% per rank (two ranks), rounded down")
 	assert_eq(StaffTasks.rank_scaled(-2, "Reputation", 2), -2)
 	assert_eq(StaffTasks.rank_scaled(1, "Loyalty", 2), 1, "Loyalty never grows")
 
@@ -225,7 +233,16 @@ func test_a_due_task_that_was_given_out_costs_nothing() -> void:
 
 
 func test_the_lunch_lifts_everyone() -> void:
-	var result := _eval(_pool(["TK15"]), {"D1": ["T0"]}, [_member("D1", D), _member("R1", R)])
+	# The lunch task: whoever is strong at it earns "Loyalty all"; found in the data.
+	var lunch := {}
+	for candidate: Dictionary in DataDB.staff_tasks:
+		if str(candidate.get("strong_reward", "")).begins_with("Loyalty all"):
+			lunch = candidate
+			break
+	assert_false(lunch.is_empty(), "some task lifts everyone's Loyalty")
+	var cook := str(lunch["strong_role"])
+	var other := R if cook != R else D
+	var result := _eval(_pool([lunch["task_id"]]), {"D1": ["T0"]}, [_member("D1", cook), _member("R1", other)])
 	assert_eq(int(result["loyalty"]["R1"]), 1, "not idle (no work left), lunch +1")
 
 

@@ -219,3 +219,4 @@ How the code is organised (autoloads, the rules-versus-screens split, the battle
 - VI196/VI197 stages, six draft claims for AC66, overheard lines for CA92, CB72, DI87, DI88 (2026-12-18, Cameron; branch `claude/clever-goodall-aagrc8`)
 - Visitors tab accepts AC and OP IDs; Myōtangaki is persimmons (2026-12-18, Cameron; branch `claude/clever-goodall-aagrc8`)
 - Staff Roles tab: no role name typed in the code; the Chief of Staff speaks a moved line (2026-12-18, Cameron; branch `claude/clever-goodall-aagrc8`)
+- Chief of Staff fits and eight task wordings copied from Cameron's attached workbook; Moderate Fit column filled (2026-12-19, Cameron; branch `claude/clever-goodall-aagrc8`)

@@ -170,19 +170,39 @@ func test_lunch_delivery_zeroes_the_weak_fit_penalties() -> void:
 	assert_gt(int(lunch["loyalty"]["SF04"]), int(without["loyalty"]["SF04"]), "no Loyalty lost for the weak fit")
 
 
+## A task the researcher is strong at that pays Funds, found in the data (the
+## fits are Cameron's to change, so no task id is typed here).
+func _funds_task_for_researcher() -> Dictionary:
+	var best := {}
+	for task: Dictionary in DataDB.staff_tasks:
+		if str(task.get("strong_role", "")) == R and str(task.get("strong_reward", "")).begins_with("Funds:"):
+			if best.is_empty() or _funds_amount(task) < _funds_amount(best):   # the smallest stays under any daily cap
+				best = task
+	return best
+
+
+func _funds_amount(task: Dictionary) -> int:
+	return int(str(task["strong_reward"]).split(":")[1])
+
+
 func test_flex_work_doubles_the_best_paying_task_and_adds_two_loyalty() -> void:
-	var plain := _eval_with({}, ["TK36"])   # Funds +3,000 for a researcher
-	assert_eq(int(plain["meta"]["Funds"]), 3000)
-	var flex := _eval_with({"SF04": "SH38"}, ["TK36"])
-	assert_eq(int(flex["meta"]["Funds"]), 6000)
+	var task := _funds_task_for_researcher()
+	assert_false(task.is_empty(), "some task pays Funds to a strong researcher")
+	var tid := str(task["task_id"])
+	var plain := _eval_with({}, [tid])
+	assert_eq(int(plain["meta"]["Funds"]), _funds_amount(task))
+	var flex := _eval_with({"SF04": "SH38"}, [tid])
+	assert_eq(int(flex["meta"]["Funds"]), 2 * _funds_amount(task))
 	assert_eq(int(flex["loyalty"]["SF04"]), int(plain["loyalty"]["SF04"]) + 2)
 
 
 func test_flex_work_doubles_only_one_task() -> void:
-	var plain := _eval_with({}, ["TK36", "TK36"])
-	var pay_one := int(_eval_with({}, ["TK36"])["meta"]["Funds"])
-	var flex := _eval_with({"SF04": "SH38"}, ["TK36", "TK36"])
-	assert_eq(int(flex["meta"]["Funds"]), int(plain["meta"]["Funds"]) + pay_one)
+	var tid := str(_funds_task_for_researcher()["task_id"])
+	var plain := _eval_with({}, [tid, tid])
+	var pay_one := int(_eval_with({}, [tid])["meta"]["Funds"])
+	var flex := _eval_with({"SF04": "SH38"}, [tid, tid])
+	var cap := Levers.whole("staff_tasks_cap_funds")   # a day's Funds are held inside this
+	assert_eq(int(flex["meta"]["Funds"]), mini(int(plain["meta"]["Funds"]) + pay_one, cap))
 
 
 func test_a_commendation_gift_stops_idle_loyalty_loss() -> void:

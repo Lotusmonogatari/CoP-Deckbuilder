@@ -3959,3 +3959,10 @@ Also: the member-visit rooms ST260 and ST261 draw their fighters from each level
 - The code no longer names a role: `DataDB.staff_role_for(job)` and `staff_role_moved_line(role)` replace the typed "Policy Research Assistant" and "Media Spokesperson" in the vote and visit briefings (`GameState.research_tier`, `take_vote_briefing`, `MpVisit.briefing_available`, the Visit screen), the Blunder! handler (`blunder_spokesperson`), and the moved-line speaker. `MpVisit.briefing_available` takes the briefing role as its third argument.
 - The Chief of Staff now has a moved line (a draft for Cameron) and is set N for both jobs until he decides; set Y in the tab to give the Chief a job. The three old Text rows `travel.moved_line_*` are no longer asked for (listed in CLEANUP_CANDIDATES.md; nothing deleted).
 - Tests: `test_staff_roles_tab.gd` (new); `test_mp_visit` reads the role from the tab. Unit tests for blunders, vote briefing, staff, inventory, gating and accusations pass; click tests `travel` and `visit` pass.
+
+## 2026-12-19 — Chief of Staff fits and task wording copied from Cameron's workbook
+
+- From the workbook Cameron attached (an older snapshot), every Staff Assignments task now names the **Chief of Staff** in a fit column. The new optional **Moderate Fit** column (column P) holds the fourth role; Strong, Fair and Poor were rewritten to place the Chief where his file did. Where the current order of the other three roles differed from his file (TK12, TK15, TK16, TK33), the current order was kept and the Chief inserted at his rank. The seven Time Off tasks (TK17, TK58 to TK63), which had no fits, took his file's fits.
+- Task wording from his file: TK23, TK31, TK32, TK34, TK35, TK36 (title, and Context and Work Performed on TK23 and TK32).
+- Tests no longer pin which task pays Funds to a researcher or which task is the lunch: `test_staff_pool_modifiers` and `test_staff_tasks` find them in the data and respect the daily Funds cap.
+- Checks: quick tier (staff unit tests 199 passing, content tests 1,177 passing).
