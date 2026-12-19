@@ -3944,3 +3944,7 @@ Also: the member-visit rooms ST260 and ST261 draw their fighters from each level
 ## 2026-12-18 — AC66 Chimi Suga placed in five rooms
 
 - Visitors row AC66 Stage cell: ST213 (BI20 Yezo–EU Economic Partnership), ST113 (BI43 Yezo–China Trade Normalization), ST342 (BI53 Hokkaidō Uni Promotion), ST414 (BI65 Corporate Farmland Ownership), ST114 (BI44 Farm Succession), chosen from the Consumer Advocacy Network's tastes (rural, protect, local; dislikes open trade and foreign goods). Draft for Cameron.
+
+## 2026-12-19 — Grammar pass on the six AC66 draft claims
+
+- R32 no longer uses the `{group}` slot (a group name read badly there: "asking Peaches from Peace G.K. whether…"); it now reads "…keep asking whether {player} read the safety notices before voting." S31 says "a manufacturer" instead of "the maker". No other claim used `{group}`.

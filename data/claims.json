@@ -879,7 +879,7 @@
   {
     "claim_id": "R32",
     "kind": "Rumor!",
-    "claim_en": "{accuser_full} says shoppers keep asking {group} whether {player} read the safety notices before backing the bill.",
+    "claim_en": "{accuser_full} says shoppers keep asking whether {player} read the safety notices before voting.",
     "fits": [
       "protect"
     ],
@@ -915,7 +915,7 @@
   {
     "claim_id": "S31",
     "kind": "Scandal!",
-    "claim_en": "{accuser_full} alleges that {player} asked staff to shorten a consumer warning after a private meeting with the maker.",
+    "claim_en": "{accuser_full} alleges that {player} asked staff to shorten a consumer warning after a private meeting with a manufacturer.",
     "fits": [
       "protect"
     ],
