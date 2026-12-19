@@ -62,7 +62,7 @@ func test_the_accuser_speaks_for_the_organization_with_the_lowest_standing() -> 
 	assert_eq(str(card["claim_id"]), "R01")
 	assert_eq(int(card["grow_at"]), Accusations.grow_day(GameState.campaign_today()), "a player's Rumor! has a day to grow")
 	var view := GameState.accusation_view()
-	assert_true(str(view["text"]).contains("Rep A, Chair of the Fisheries Cooperative"), "the slot is filled: " + str(view["text"]))
+	assert_true(str(view["text"]).contains(Text.say("accusation.accuser_full", {"accuser": "Rep A", "accuser_title": "Chair", "group": "Fisheries Cooperative"})), "the slot is filled: " + str(view["text"]))
 	assert_true(str(view["text"]).contains(str(DataDB.player.get("name_en", "x"))))
 
 

@@ -37,7 +37,7 @@ func _run() -> void:
 	var credibility := office.find_child("Accusation_credibility", true, false) as Button
 	_expect(credibility != null and not credibility.disabled, "the credibility answer is a real button with its price")
 	_expect(office.find_child("Accusation_stand", true, false) != null, "and Let it stand is there")
-	_expect(_card_text(panel).contains("Rep A, Chair of the Fisheries Cooperative"), "the card says who is accusing")
+	_expect(_card_text(panel).contains(Text.say("accusation.accuser_full", {"accuser": "Rep A", "accuser_title": "Chair", "group": "Fisheries Cooperative"})), "the card says who is accusing")
 	_expect(_card_text(panel).contains("The Daily"), "and in which paper")
 
 	# First, let it stand: the penalty lands and the Rumor! stays open.

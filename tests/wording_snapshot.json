@@ -1,5 +1,5 @@
 {
-  "accusation.accuser_full": "{accuser}, {accuser_title} of the {group}",
+  "accusation.accuser_full": "{accuser}, {accuser_title}, {group},",
   "accusation.answer_credibility": "Answer it with credibility ({cost})",
   "accusation.answer_pc": "Have {spokesperson} answer it ({price} PC)",
   "accusation.cleared": "Your answer runs beside the story. By the next edition, neither is mentioned.",

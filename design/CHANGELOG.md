@@ -3948,3 +3948,7 @@ Also: the member-visit rooms ST260 and ST261 draw their fighters from each level
 ## 2026-12-19 — Grammar pass on the six AC66 draft claims
 
 - R32 no longer uses the `{group}` slot (a group name read badly there: "asking Peaches from Peace G.K. whether…"); it now reads "…keep asking whether {player} read the safety notices before voting." S31 says "a manufacturer" instead of "the maker". No other claim used `{group}`.
+
+## 2026-12-19 — The accuser line is standardized (Cameron)
+
+- Text row `accusation.accuser_full` now reads "{accuser}, {accuser_title}, {group}," (before: "{accuser}, {accuser_title} of the {group}"). No "the" before the group, and a closing comma, so every claim reads "Chimi Suga, Lobbyist, Peaches from Peace G.K., says …", matching the Role style in the Visitors tab. All 75 claims (and the six drafts) begin with the slot followed by a verb. Two tests that typed the old wording now read the Text row. Content tests: 1,177 passing.
