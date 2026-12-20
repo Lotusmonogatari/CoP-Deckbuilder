@@ -15,6 +15,8 @@
   "neglect_decay": 1,
   "decay_percent": 5,
   "required_standing": 60,
+  "per_mild_please": 2,
+  "per_mild_displease": 1,
   "gain_bands": [
     {
       "below": 40,

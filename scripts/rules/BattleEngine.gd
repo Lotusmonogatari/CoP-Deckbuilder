@@ -1408,6 +1408,14 @@ func _answer_question(card: Dictionary, advance := true) -> Dictionary:
 				if not state.displeased_boosters.has(booster):
 					state.displeased_boosters.append(booster)
 			state.weak_answers += 1
+		_:
+			# A Middle answer does nothing by itself, but a suit whose kin
+			# suit is Strong (or Weak) here earns a mild please (or annoy)
+			# for the organizations the question names.
+			var mild := kin_effect(card, question)
+			if not mild.is_empty():
+				for booster: String in (question.get("pleases_boosters", []) as Array):
+					_tally_answer(booster, mild)
 
 	if advance:
 		state.question_index += 1
@@ -1423,20 +1431,43 @@ func answer_effect(card: Dictionary) -> Dictionary:
 		return {}
 	var grade := _grade_of(card, question)
 	var pleases: Array = question.get("pleases_boosters", [])
-	var out := {"grade": grade, "pleased": [], "displeased": [], "opposed": []}
+	var out := {"grade": grade, "pleased": [], "displeased": [], "opposed": [],
+		"mild_pleased": [], "mild_displeased": []}
 	if grade == "S":
 		out["pleased"] = pleases.duplicate()
 		out["opposed"] = (question.get("displeases_boosters", []) as Array).duplicate()
 	elif grade == "W":
 		out["displeased"] = pleases.duplicate()
+	else:
+		var mild := kin_effect(card, question)
+		if not mild.is_empty():
+			out[mild] = pleases.duplicate()
 	return out
+
+
+## For a Middle answer: "mild_pleased" when the card suit's kin suit is Strong on
+## this question, "mild_displeased" when it is Weak, otherwise "" (Kin Suit column
+## of the Suits tab; a card of any other grade, or a suit with no kin, gives "").
+func kin_effect(card: Dictionary, question: Dictionary) -> String:
+	if _grade_of(card, question) != "M":
+		return ""
+	var kin := str(Levers.kin_of.get(str(card.get("suit", "")), ""))
+	if kin.is_empty():
+		return ""
+	var grades: Dictionary = question.get("grades", {})
+	match str(grades.get(kin, "M")):
+		"S":
+			return "mild_pleased"
+		"W":
+			return "mild_displeased"
+	return ""
 
 
 ## Counts one answer toward an organisation's standing change this stage.
 func _tally_answer(booster_id: String, kind: String) -> void:
 	var row: Dictionary = state.booster_tally.get(booster_id,
 		{"pleased": 0, "displeased": 0, "opposed": 0})
-	row[kind] = int(row[kind]) + 1
+	row[kind] = int(row.get(kind, 0)) + 1
 	state.booster_tally[booster_id] = row
 
 

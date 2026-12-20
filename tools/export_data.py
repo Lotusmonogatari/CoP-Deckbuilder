@@ -121,7 +121,9 @@ SHEETS = {
             ("Romaji", "romaji", "str"),
             ("Gloss", "gloss", "str"),
             ("Card Design Template", "card_design_template", "str"),
+            ("Kin Suit", "kin_suit", "str"),
         ],
+        "optional": ["Kin Suit"],
     },
     # Who the player can be (2026-09-26 pull — was data/player.json, written
     # by hand, until now). Reshaped below (fold_player()) into
@@ -2588,6 +2590,7 @@ def read_standing_rules_tab(sheet, report):
     out["loss_bands"] = [b for b in bands["loss_band"] if b]
     out["required_standing_by_modifier"] = by_modifier
     for needed in ("start", "min", "max", "per_please", "per_displease", "per_opposed", "question_swing_cap",
+                   "per_mild_please", "per_mild_displease",
                    "instant_win_penalty", "neglect_decay", "decay_percent", "required_standing"):
         if out.get(needed) is None:
             report.error("Standing Rules", f"the row '{needed}' is missing or empty")
@@ -3035,6 +3038,16 @@ def ids_from(records, key):
 
 def validate(data, report):
     suits = ids_from(data["suits"], "element")
+    # Kin Suit (Suits tab): each suit's kin must be another real suit, and the
+    # pairing must run both ways (Earnest <-> Data Driven), so the rule is fair.
+    kin_by_suit = {r["element"]: r.get("kin_suit") for r in data["suits"] if r.get("element")}
+    for suit, kin in kin_by_suit.items():
+        if kin is None:
+            continue
+        if kin not in suits or kin == suit:
+            report.error("Suits", f"{suit}: Kin Suit '{kin}' is not another suit")
+        elif kin_by_suit.get(kin) != suit:
+            report.error("Suits", f"{suit}: Kin Suit '{kin}' does not name {suit} back")
     stage_ids = ids_from(data["stages"], "stage_id")
     bill_ids_all = set((data.get("floor_votes") or {}).keys()) if isinstance(
         data.get("floor_votes"), dict) else set()

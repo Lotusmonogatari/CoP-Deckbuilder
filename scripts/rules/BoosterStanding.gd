@@ -38,8 +38,12 @@ static func band_factor(bands: Array, standing: int) -> float:
 
 ## One organisation's net change for the stage, before any crush penalty.
 static func net_for(row: Dictionary, current: int, cfg: Dictionary) -> int:
-	var gain := int(row.get("pleased", 0)) * int(cfg.get("per_please", 5))
+	# Mild answers (a Middle grade whose kin suit is Strong or Weak) count too,
+	# for less: `per_mild_please` and `per_mild_displease`.
+	var gain := int(row.get("pleased", 0)) * int(cfg.get("per_please", 5)) \
+		+ int(row.get("mild_pleased", 0)) * int(cfg.get("per_mild_please", 2))
 	var loss := int(row.get("displeased", 0)) * int(cfg.get("per_displease", 3)) \
+		+ int(row.get("mild_displeased", 0)) * int(cfg.get("per_mild_displease", 1)) \
 		+ int(row.get("opposed", 0)) * int(cfg.get("per_opposed", 3))
 	var gained := _scaled(gain, band_factor(cfg.get("gain_bands", []), current))
 	var lost := _scaled(loss, band_factor(cfg.get("loss_bands", []), current))

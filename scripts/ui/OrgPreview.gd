@@ -17,11 +17,11 @@ static func changes(engine: BattleEngine, card: Dictionary) -> Array[Dictionary]
 		return []
 	var now := engine.booster_tally()
 	var after := now.duplicate(true)
-	for kind: String in ["pleased", "displeased", "opposed"]:
+	for kind: String in ["pleased", "displeased", "opposed", "mild_pleased", "mild_displeased"]:
 		for booster_id: String in (effect.get(kind, []) as Array):
 			var row: Dictionary = after.get(booster_id,
 				{"pleased": 0, "displeased": 0, "opposed": 0})
-			row[kind] = int(row[kind]) + 1
+			row[kind] = int(row.get(kind, 0)) + 1
 			after[booster_id] = row
 	var standing := DataDB.booster_standing
 	var current := GameState.booster_standing

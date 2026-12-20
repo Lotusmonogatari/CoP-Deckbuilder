@@ -10,6 +10,10 @@ class_name Levers
 
 static var balance: Dictionary = {}
 static var suit_names: Array[String] = []
+## Each suit's kin suit (the Suits tab's Kin Suit column), {suit: kin}. A Middle
+## answer in a suit counts as a mild please or annoy when its kin suit is Strong
+## or Weak on the same question (BattleEngine.kin_effect).
+static var kin_of: Dictionary = {}
 ## The Staff role whose tier prices level unlocks: the first role in the Staff tab.
 static var unlock_role := ""
 

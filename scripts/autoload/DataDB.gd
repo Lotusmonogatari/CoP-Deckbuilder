@@ -233,6 +233,16 @@ static func _suit_names(rows: Variant) -> Array[String]:
 	return out
 
 
+## {suit: kin suit} from suits.json; a suit with a blank Kin Suit is left out.
+static func _kin_of(rows: Variant) -> Dictionary:
+	var out := {}
+	if rows is Array:
+		for row: Variant in rows:
+			if row is Dictionary and row.get("kin_suit") != null and not str(row["kin_suit"]).is_empty():
+				out[str(row["element"])] = str(row["kin_suit"])
+	return out
+
+
 ## Where art lives and what it is called (data/art.json). ArtLoader reads it.
 var art: Dictionary = {}
 
@@ -454,6 +464,7 @@ func load_all(background: bool = false) -> void:
 			"suits":
 				suits = content
 				Levers.suit_names = _suit_names(content)
+				Levers.kin_of = _kin_of(content)
 			"segments": segments = content
 			"modifiers": modifiers = content
 			"boosters": boosters = content

@@ -112,6 +112,7 @@ static func adjust_tally(tally: Dictionary, far_side_ids: Array, percent: int) -
 			continue
 		var row: Dictionary = out[id]
 		row["pleased"] = int(floor(float(int(row.get("pleased", 0))) * float(percent) / 100.0))
+		row["mild_pleased"] = int(floor(float(int(row.get("mild_pleased", 0))) * float(percent) / 100.0))
 		out[id] = row
 	return out
 

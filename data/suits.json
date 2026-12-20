@@ -4,41 +4,47 @@
     "suit_jp": "誠実",
     "romaji": "Seijitsu",
     "gloss": "sincerity",
-    "card_design_template": "Sumo"
+    "card_design_template": "Sumo",
+    "kin_suit": "Data Driven"
   },
   {
     "element": "Emotional",
     "suit_jp": "情熱",
     "romaji": "Jōnetsu",
     "gloss": "passion",
-    "card_design_template": "Sakura"
+    "card_design_template": "Sakura",
+    "kin_suit": "Appeal"
   },
   {
     "element": "Appeal",
     "suit_jp": "求心",
     "romaji": "Kyūshin",
     "gloss": "rallying pull",
-    "card_design_template": "Ukiyoe"
+    "card_design_template": "Ukiyoe",
+    "kin_suit": "Emotional"
   },
   {
     "element": "Data Driven",
     "suit_jp": "実証",
     "romaji": "Jisshō",
     "gloss": "evidence",
-    "card_design_template": "Shoji"
+    "card_design_template": "Shoji",
+    "kin_suit": "Earnest"
   },
   {
     "element": "Divisive",
     "suit_jp": "分断",
     "romaji": "Bundan",
     "gloss": "division",
-    "card_design_template": "Castle"
+    "card_design_template": "Castle",
+    "kin_suit": "Duplicitous"
   },
   {
     "element": "Duplicitous",
     "suit_jp": "二枚舌",
     "romaji": "Nimaijita",
     "gloss": "two tongues",
-    "card_design_template": "Ninja"
+    "card_design_template": "Ninja",
+    "kin_suit": "Divisive"
   }
 ]
