@@ -229,5 +229,115 @@
     "case_against": "Small firms cannot afford to pay interns and will offer fewer places, leaving students with nothing.",
     "who_gains": "Students and families who cannot support unpaid work.",
     "who_pays": "Small employers who may offer fewer internships."
+  },
+  {
+    "topic_id": "TP22",
+    "name": "A Shared Park for Seniors and Children",
+    "description": "Whether a neighborhood park should be shared between seniors and children, or divided into separate quiet and play areas.",
+    "room": "Town hall",
+    "stakeholders_override": "BO12+; BO21+; BO06-; BO23-",
+    "case_for": "A shared park brings generations together and makes one good park out of two thin ones.",
+    "case_against": "Seniors need quiet and children need space; mixing them costs more in fixes than separate areas would.",
+    "who_gains": "Families, children and older residents who want company.",
+    "who_pays": "Neighbors who want quiet; taxpayers who pay for redesign."
+  },
+  {
+    "topic_id": "TP23",
+    "name": "Late-Night Shop Hours",
+    "description": "Whether shops should be allowed to stay open late at night, or kept to earlier closing hours.",
+    "room": "Lobbyist meeting",
+    "stakeholders_override": "BO25+; BO11+; BO06-; BO09-",
+    "case_for": "Late hours bring customers and jobs, and students and night workers have no other time to shop.",
+    "case_against": "Late hours mean worse jobs for staff and noise for neighbors.",
+    "who_gains": "Shop owners, students and night workers.",
+    "who_pays": "Neighbors and shop workers who do the late shifts."
+  },
+  {
+    "topic_id": "TP24",
+    "name": "A Toll to Drive in the Metro Core",
+    "description": "Whether drivers should pay a toll to enter the busiest part of the metro core.",
+    "room": "Hearing",
+    "stakeholders_override": "BO14+; BO27+; BO25-; BO05-",
+    "case_for": "A toll clears the roads, speeds buses and pays for transit.",
+    "case_against": "A toll taxes shoppers and workers who have no other way to travel, and hurts the shops it drives away.",
+    "who_gains": "Commuters on trains and buses; residents of the core.",
+    "who_pays": "Drivers and shops that rely on car customers."
+  },
+  {
+    "topic_id": "TP25",
+    "name": "Preserving Old Wooden Townhouses",
+    "description": "Whether the old wooden townhouses in the town center should be protected from demolition, or freed for new building.",
+    "room": "Town hall",
+    "stakeholders_override": "BO15+; BO19+; BO05-; BO16-",
+    "case_for": "The townhouses hold the town's memory; once torn down they cannot return.",
+    "case_against": "Protecting old buildings blocks new homes and shops and leaves owners with costly repairs.",
+    "who_gains": "Neighbors, temples and those who value the town's character.",
+    "who_pays": "Owners who want to build or sell; builders and firms."
+  },
+  {
+    "topic_id": "TP26",
+    "name": "Faster Building Permit Approvals",
+    "description": "Whether building permits should be approved on a short deadline, or kept to the full review.",
+    "room": "Hearing",
+    "stakeholders_override": "BO16+; BO05+; BO06-; BO26-",
+    "case_for": "Slow permits raise costs and delay homes; a deadline makes approvals fair and predictable.",
+    "case_against": "A short deadline cuts corners on safety and leaves neighbors with no time to object.",
+    "who_gains": "Builders, firms and applicants waiting on a decision.",
+    "who_pays": "Neighbors and buyers who rely on careful review."
+  },
+  {
+    "topic_id": "TP27",
+    "name": "Sharing Snow-Removal Budgets Between Towns",
+    "description": "Whether snowy towns should share a snow-removal budget with the state, or each pay for their own roads.",
+    "room": "Policy study",
+    "stakeholders_override": "BO04+; BO30+; BO23-; BO27-",
+    "case_for": "Heavy snow is a burden no small town can carry alone; sharing spreads the risk.",
+    "case_against": "Sharing rewards towns that plan poorly and sends city taxes to pay for rural roads.",
+    "who_gains": "Snowy towns and their mayors.",
+    "who_pays": "Taxpayers and city residents who would pay."
+  },
+  {
+    "topic_id": "TP28",
+    "name": "Timber-Industry Jobs for Young Workers",
+    "description": "Whether the government should fund training and wages to bring young workers into the timber industry.",
+    "room": "Town hall",
+    "stakeholders_override": "BO30+; BO09+; BO11-; BO26-",
+    "case_for": "Forestry towns are losing their young people, and training gives them a living at home.",
+    "case_against": "Young workers should be free to choose their own work, and the public should not subsidize a trade that is shrinking.",
+    "who_gains": "Forestry towns and the young people who stay.",
+    "who_pays": "Students who want other paths; taxpayers."
+  },
+  {
+    "topic_id": "TP29",
+    "name": "Protecting Family Noodle Shops",
+    "description": "Whether family noodle shops should have rent and tax protection against chains and rising costs.",
+    "room": "Town hall",
+    "stakeholders_override": "BO03+; BO25+; BO26-; BO05-",
+    "case_for": "Family noodle shops hold neighborhoods together, and without protection the chains will take their place.",
+    "case_against": "Protecting some shops raises prices and keeps chains and newcomers out.",
+    "who_gains": "Family shops and the neighbors who eat there.",
+    "who_pays": "Customers who pay higher prices; chains and newer firms."
+  },
+  {
+    "topic_id": "TP30",
+    "name": "Rebuilding or Closing Aging Bridges",
+    "description": "Whether aging bridges should be rebuilt at public expense, or closed when the cost of repair is too high.",
+    "room": "Hearing",
+    "stakeholders_override": "BO04+; BO14+; BO23-; BO30-",
+    "case_for": "A bridge is a lifeline, and closing it cuts a town off from its work and its hospital.",
+    "case_against": "Rebuilding every old bridge costs more than the state can afford; the least-used should close.",
+    "who_gains": "Towns and commuters who cross the bridge every day.",
+    "who_pays": "Taxpayers and rural towns that fear a long wait for repairs."
+  },
+  {
+    "topic_id": "TP31",
+    "name": "A Cross-Party Package for Seafood Processing",
+    "description": "Whether the Assembly should back a cross-party package of loans and training for seafood processing plants.",
+    "room": "Floor debate",
+    "stakeholders_override": "BO07+; BO30+; BO23-; BO26-",
+    "case_for": "Seafood plants employ whole coast towns, and a package gives them a way through the lean years.",
+    "case_against": "A package favors one industry, and its cost falls on taxpayers and on shoppers who pay more for fish.",
+    "who_gains": "Coast towns, fishers and the workers in the plants.",
+    "who_pays": "Taxpayers and shoppers."
   }
 ]
