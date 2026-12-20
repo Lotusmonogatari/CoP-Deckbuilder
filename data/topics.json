@@ -9,5 +9,16 @@
     "case_against": "A cull is cruel and short-lived; fences, patrols and food management fix the cause.",
     "who_gains": "Residents near the forest edge; farmers; mayors who want a clear tool.",
     "who_pays": "Wildlife groups; taxpayers who fund the permits; the bears."
+  },
+  {
+    "topic_id": "TP06",
+    "name": "Exploring a Fast-Track Permit System",
+    "description": "Whether the Ministry of Construction and Development should keep exploring a fast-track permit system for developers who pay into a Project Acceleration Fund, or shut the idea down.",
+    "room": "Press conference",
+    "stakeholders_override": "BO04+; BO05+; BO16+; BO17+; BO08-; BO26-; BO27-; BO06-",
+    "case_for": "The ministry says the idea is one of many it is weighing. Exploring it in the open, with communities at the table, costs nothing and may speed honest building.",
+    "case_against": "Letting developers pay for speed puts permits up for sale. The idea should be condemned now, before it becomes policy.",
+    "who_gains": "Builders who wait months for permits; towns that want housing built.",
+    "who_pays": "Ordinary applicants who wait behind those who pay; neighbors with no seat at the table."
   }
 ]

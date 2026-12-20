@@ -44,7 +44,10 @@
       "ST272",
       "ST354",
       "ST361",
-      "ST367"
+      "ST367",
+      "ST446",
+      "ST447",
+      "ST448"
     ],
     "suit_1": "Divisive",
     "suit_2": "Duplicitous",
@@ -158,7 +161,8 @@
       "ST423",
       "ST428",
       "ST433",
-      "ST442"
+      "ST442",
+      "ST450"
     ],
     "suit_1": "Appeal",
     "suit_2": "Earnest",
@@ -357,7 +361,8 @@
       "ST423",
       "ST428",
       "ST433",
-      "ST442"
+      "ST442",
+      "ST450"
     ],
     "suit_1": "Appeal",
     "suit_2": "Emotional",
@@ -411,7 +416,8 @@
       "ST418",
       "ST430",
       "ST432",
-      "ST433"
+      "ST433",
+      "ST450"
     ],
     "suit_1": "Emotional",
     "suit_2": "Appeal",
@@ -466,7 +472,8 @@
       "ST420",
       "ST422",
       "ST423",
-      "ST427"
+      "ST427",
+      "ST449"
     ],
     "suit_1": "Emotional",
     "suit_2": "Duplicitous",
@@ -578,7 +585,8 @@
       "ST423",
       "ST428",
       "ST433",
-      "ST442"
+      "ST442",
+      "ST450"
     ],
     "suit_1": "Emotional",
     "suit_2": "Appeal",
@@ -637,7 +645,8 @@
       "ST355",
       "ST359",
       "ST369",
-      "ST370"
+      "ST370",
+      "ST450"
     ],
     "suit_1": "Data Driven",
     "suit_2": "Appeal",
@@ -800,7 +809,8 @@
       "ST383",
       "ST388",
       "ST390",
-      "ST391"
+      "ST391",
+      "ST450"
     ],
     "suit_1": "Appeal",
     "suit_2": "Divisive",
@@ -904,7 +914,9 @@
       "ST427",
       "ST428",
       "ST436",
-      "ST442"
+      "ST442",
+      "ST445",
+      "ST450"
     ],
     "suit_1": "Appeal",
     "suit_2": "Data Driven",
@@ -1779,7 +1791,8 @@
       "ST219",
       "ST244",
       "ST254",
-      "ST366"
+      "ST366",
+      "ST444"
     ],
     "suit_1": "Earnest",
     "suit_2": "Emotional",
@@ -1875,7 +1888,8 @@
       "ST402",
       "ST436",
       "ST439",
-      "ST442"
+      "ST442",
+      "ST445"
     ],
     "suit_1": "Earnest",
     "suit_2": "Emotional",
@@ -1917,7 +1931,8 @@
       "ST346",
       "ST362",
       "ST436",
-      "ST442"
+      "ST442",
+      "ST445"
     ],
     "suit_1": "Emotional",
     "suit_2": "Duplicitous",
@@ -1961,7 +1976,8 @@
       "ST425",
       "ST427",
       "ST428",
-      "ST436"
+      "ST436",
+      "ST445"
     ],
     "suit_1": "Emotional",
     "suit_2": "Appeal",
@@ -2001,7 +2017,8 @@
       "ST244",
       "ST254",
       "ST436",
-      "ST442"
+      "ST442",
+      "ST445"
     ],
     "suit_1": "Emotional",
     "suit_2": "Duplicitous",
@@ -2044,7 +2061,8 @@
       "ST427",
       "ST428",
       "ST436",
-      "ST439"
+      "ST439",
+      "ST445"
     ],
     "suit_1": "Earnest",
     "suit_2": "Data Driven",
@@ -2087,7 +2105,8 @@
       "ST402",
       "ST403",
       "ST436",
-      "ST439"
+      "ST439",
+      "ST445"
     ],
     "suit_1": "Earnest",
     "suit_2": "Emotional",
@@ -2129,7 +2148,8 @@
       "ST400",
       "ST402",
       "ST403",
-      "ST436"
+      "ST436",
+      "ST445"
     ],
     "suit_1": "Emotional",
     "suit_2": "Duplicitous",
@@ -2234,7 +2254,9 @@
       "ST362",
       "ST363",
       "ST372",
-      "ST436"
+      "ST436",
+      "ST445",
+      "ST450"
     ],
     "suit_1": "Earnest",
     "suit_2": "Appeal",
@@ -2326,7 +2348,8 @@
       "ST340",
       "ST341",
       "ST346",
-      "ST436"
+      "ST436",
+      "ST445"
     ],
     "suit_1": "Appeal",
     "suit_2": "Emotional",
@@ -2424,7 +2447,8 @@
       "ST425",
       "ST427",
       "ST428",
-      "ST436"
+      "ST436",
+      "ST445"
     ],
     "suit_1": "Appeal",
     "suit_2": "Divisive",
@@ -2481,7 +2505,9 @@
       "ST402",
       "ST436",
       "ST439",
-      "ST442"
+      "ST442",
+      "ST444",
+      "ST445"
     ],
     "suit_1": "Earnest",
     "suit_2": "Data Driven",
@@ -2535,7 +2561,9 @@
       "ST254",
       "ST436",
       "ST439",
-      "ST442"
+      "ST442",
+      "ST444",
+      "ST445"
     ],
     "suit_1": "Earnest",
     "suit_2": "Emotional",
@@ -3385,7 +3413,8 @@
       "ST254",
       "ST355",
       "ST359",
-      "ST366"
+      "ST366",
+      "ST444"
     ],
     "suit_1": "Earnest",
     "suit_2": "Data Driven",
@@ -3438,7 +3467,8 @@
       "ST254",
       "ST366",
       "ST355",
-      "ST362"
+      "ST362",
+      "ST444"
     ],
     "suit_1": "Earnest",
     "suit_2": "Appeal",
@@ -3892,7 +3922,8 @@
       "ST244",
       "ST254",
       "ST344",
-      "ST366"
+      "ST366",
+      "ST444"
     ],
     "suit_1": "Earnest",
     "suit_2": "Emotional",
@@ -4348,7 +4379,8 @@
       "ST244",
       "ST254",
       "ST405",
-      "ST408"
+      "ST408",
+      "ST444"
     ],
     "suit_1": "Earnest",
     "suit_2": "Data Driven",
@@ -4404,7 +4436,8 @@
       "ST235",
       "ST219",
       "ST244",
-      "ST254"
+      "ST254",
+      "ST444"
     ],
     "suit_1": "Earnest",
     "suit_2": "Data Driven",
@@ -4461,7 +4494,8 @@
       "ST412",
       "ST413",
       "ST422",
-      "ST427"
+      "ST427",
+      "ST449"
     ],
     "suit_1": "Emotional",
     "suit_2": "Data Driven",
@@ -4517,7 +4551,8 @@
       "ST412",
       "ST413",
       "ST422",
-      "ST427"
+      "ST427",
+      "ST449"
     ],
     "suit_1": "Appeal",
     "suit_2": "Emotional",
@@ -4621,7 +4656,8 @@
       "ST397",
       "ST412",
       "ST422",
-      "ST439"
+      "ST439",
+      "ST449"
     ],
     "suit_1": "Appeal",
     "suit_2": "Divisive",
@@ -4720,7 +4756,8 @@
       "ST372",
       "ST397",
       "ST412",
-      "ST422"
+      "ST422",
+      "ST449"
     ],
     "suit_1": "Emotional",
     "suit_2": "Divisive",
@@ -4819,7 +4856,8 @@
       "ST412",
       "ST420",
       "ST422",
-      "ST423"
+      "ST423",
+      "ST449"
     ],
     "suit_1": "Appeal",
     "suit_2": "Divisive",
@@ -4892,7 +4930,9 @@
       "ST422",
       "ST423",
       "ST427",
-      "ST439"
+      "ST439",
+      "ST444",
+      "ST449"
     ],
     "suit_1": "Earnest",
     "suit_2": "Emotional",
@@ -5937,7 +5977,8 @@
       "ST366",
       "ST369",
       "ST370",
-      "ST390"
+      "ST390",
+      "ST444"
     ],
     "suit_1": "Earnest",
     "suit_2": "Emotional",
@@ -6000,7 +6041,8 @@
       "ST244",
       "ST254",
       "ST366",
-      "ST369"
+      "ST369",
+      "ST444"
     ],
     "suit_1": "Earnest",
     "suit_2": "Emotional",
@@ -6066,7 +6108,8 @@
       "ST366",
       "ST369",
       "ST388",
-      "ST390"
+      "ST390",
+      "ST444"
     ],
     "suit_1": "Earnest",
     "suit_2": "Data Driven",
@@ -6141,7 +6184,10 @@
       "ST416",
       "ST421",
       "ST426",
-      "ST431"
+      "ST431",
+      "ST446",
+      "ST447",
+      "ST448"
     ],
     "suit_1": "Data Driven",
     "suit_2": "Divisive",
@@ -6198,7 +6244,10 @@
       "ST272",
       "ST354",
       "ST361",
-      "ST367"
+      "ST367",
+      "ST446",
+      "ST447",
+      "ST448"
     ],
     "suit_1": "Duplicitous",
     "suit_2": "Appeal",
@@ -6252,7 +6301,10 @@
       "ST194",
       "ST203",
       "ST234",
-      "ST272"
+      "ST272",
+      "ST446",
+      "ST447",
+      "ST448"
     ],
     "suit_1": "Emotional",
     "suit_2": "Divisive",
@@ -6324,7 +6376,10 @@
       "ST416",
       "ST421",
       "ST426",
-      "ST431"
+      "ST431",
+      "ST446",
+      "ST447",
+      "ST448"
     ],
     "suit_1": "Divisive",
     "suit_2": "Data Driven",
@@ -6396,7 +6451,10 @@
       "ST416",
       "ST421",
       "ST426",
-      "ST431"
+      "ST431",
+      "ST446",
+      "ST447",
+      "ST448"
     ],
     "suit_1": "Duplicitous",
     "suit_2": "Emotional",
@@ -6453,7 +6511,10 @@
       "ST272",
       "ST354",
       "ST361",
-      "ST367"
+      "ST367",
+      "ST446",
+      "ST447",
+      "ST448"
     ],
     "suit_1": "Data Driven",
     "suit_2": "Appeal",
@@ -6507,7 +6568,10 @@
       "ST194",
       "ST203",
       "ST234",
-      "ST272"
+      "ST272",
+      "ST446",
+      "ST447",
+      "ST448"
     ],
     "suit_1": "Emotional",
     "suit_2": "Duplicitous",
@@ -7006,7 +7070,8 @@
       "ST412",
       "ST420",
       "ST422",
-      "ST423"
+      "ST423",
+      "ST449"
     ],
     "suit_1": "Emotional",
     "suit_2": "Data Driven",
@@ -7150,7 +7215,8 @@
       "ST423",
       "ST428",
       "ST433",
-      "ST442"
+      "ST442",
+      "ST450"
     ],
     "suit_1": "Emotional",
     "suit_2": "Appeal",

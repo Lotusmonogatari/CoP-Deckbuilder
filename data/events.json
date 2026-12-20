@@ -3882,5 +3882,31 @@
     "is_repeatable": null,
     "activation_duration": null,
     "repeat_gap_weeks": null
+  },
+  {
+    "event_id": "EV152",
+    "title": "The Minister's Remark Reaches the Press",
+    "flavor": "National Media has the story: at a fundraising dinner the Minister of Construction and Development is said to have promised a fast-track permit system for developers who pay into a Project Acceleration Fund. The minister's office denies it. Leaked ministry files list it as one of many ideas being discussed. The reporters want members to say, on the record, whether the idea should be condemned or whether the ministry should be left to work it through with the public.",
+    "trigger": "Random",
+    "available": "Weekday",
+    "hours": 1,
+    "cost_funds": 100000,
+    "cost_xp": null,
+    "weight": 4,
+    "cooldown_hours": null,
+    "min_district_awareness": null,
+    "min_national_awareness": null,
+    "image": null,
+    "needs_dues_owed": null,
+    "on_date": null,
+    "speaker_title": null,
+    "seasons": null,
+    "location": "Capitol",
+    "needs_place": null,
+    "lead_organizations": null,
+    "after_law": null,
+    "is_repeatable": "No",
+    "activation_duration": null,
+    "repeat_gap_weeks": null
   }
 ]
