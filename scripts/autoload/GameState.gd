@@ -2120,6 +2120,8 @@ func _staff_resolve_day() -> void:
 	# A day that was not confirmed (or has no staff) is judged as if nothing was
 	# given out: only the Due tasks nobody took cost anything.
 	var confirmed := staff_day_confirmed and not staff_members().is_empty()
+	var before_meta := meta.duplicate()
+	var before_xp := xp
 	var result := StaffTasks.evaluate(staff_day_pool, DataDB.staff_tasks, staff_day_plan if confirmed else {},
 		_staff_eval_members() if confirmed else [], _staff_day_info() if confirmed else {"blocks": staff_day_blocks_total})
 	if (result["lines"] as Array).is_empty() and (result["undone"] as Array).is_empty():
@@ -2138,7 +2140,8 @@ func _staff_resolve_day() -> void:
 	for id: String in (result["full_days"] as Dictionary).keys():
 		staff_full_days[id] = int(result["full_days"][id])
 	staff_report_pending = {"date": WeekCalendar.date_label(staff_day_key), "result": result,
-		"pool": staff_day_pool.duplicate(true)}
+		"pool": staff_day_pool.duplicate(true), "before_meta": before_meta, "before_xp": before_xp,
+		"after_meta": meta.duplicate(), "after_xp": xp}
 
 
 ## The last day's result, once: the Office shows it and it is forgotten.

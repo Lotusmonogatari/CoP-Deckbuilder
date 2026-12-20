@@ -4142,3 +4142,11 @@ Checks: export "No errors"; `tools/content_tests.sh` 1,197 passing. Not run: the
 - The Music, Effects and Interface sliders now carry their icons (`audio_music`, `audio_effects`, `audio_ui`); the 16 icons import at 128 px.
 - New: `MusicTracks` (rules), `MusicTracksPanel`, `Layout.music_off`, `Audio.refresh_playlist`, 9 Text rows, `tests/test_music_tracks.gd`, click test `music_tracks_test`; `tools/office_screen_shots.gd` gets a `music` screen.
 - Checked: quick tier. Not checked: full gate, a look on a phone, hearing a switched-off track skipped (the rule is unit-tested).
+
+## 2026-12-20 — End-of-week card and staff Day report re-laid out
+
+- **End of Week card:** the bill (dues, wages, total, funds after) first; then a block of its own with a bright outline and the tag "Needs your decision" holding what is still open (the party whip's directive progress, then, only when they apply, the shortfall and its penalties, withdrawn backings and the missed-wage warning); the two choices stay at the foot. The block turns red when Funds are short.
+- **Staff Day report** moved onto the shared Office frame (its Back button was nearly invisible on the old plain screen). Order: "Needs your attention" (tasks left undone and what each cost, with a pointer to the cure; only when something was), "What changed" (each number before and after, with the tasks that moved it), "What each person did". Each fact is said once (the left-undone line used to appear twice).
+- GameState's day report now keeps the numbers before and after the day (`before_meta`, `after_meta`, `before_xp`, `after_xp`).
+- New: `DecisionBlock`, `StaffDayReportView`, 7 Text rows, `tests/test_staff_day_report_view.gd`; `tools/office_screen_shots.gd` gets `weekend` and `dayreport` screens. Before and after pictures in `design/review/end_screens_2026-12-20/`.
+- Checked: quick tier (new unit test, staff view and task tests, week and directive-card click tests). Not checked: full gate, a phone, the other day-over report in the Office after a level (`_dues_report_rows`, still the old rows).

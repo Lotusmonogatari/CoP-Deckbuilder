@@ -873,8 +873,13 @@ func _show_week_over_if_due() -> void:
 		return
 	# Cameron (2026-12-03): the pop-up opens straight on the End of Week Payments; the title, the "work week is over" line and the
 	# "if you pay dues and go home" heading are gone (the tag says "Week's end" and the two buttons are the choice).
+	# The bill first, then (Cameron, 2026-12-20) a block of its own for what is still open, then the two choices at the foot.
 	var rows: Array[Control] = []
 	rows.append_array(_week_cost_rows())
+	var open_items := _week_decision_lines()
+	if not open_items.is_empty():
+		rows.append(DecisionBlock.make(OfficeFrameStyles.look(), Text.say("weekend.decisions_heading"), open_items,
+			PopupCardStyles.ALARM if int(GameState.week_end_preview()["short"]) > 0 else PopupCardStyles.ACCENT))
 	var weekend := Button.new()
 	weekend.name = "WorkWeekendButton"
 	weekend.custom_minimum_size = Vector2(0, 110)
@@ -908,6 +913,19 @@ func _week_cost_rows() -> Array[Control]:
 			"share": Phrase.with_separators(int(dues["share"])), "earned": Phrase.with_separators(int(dues["earned"]))}), "SmallLabel"))
 	if int(dues["limit"]) > 0:
 		out.append(UiKit.line(Text.say("office.week_cost_limit", {"yen": Phrase.with_separators(int(dues["limit"]))}), "SmallLabel"))
+	return out
+
+
+## What is still open at the week's end, for the decision block: the party whip's directive and what missing the dues or a wage costs. Empty
+## when nothing is. Numbers come from the same preview the bill uses.
+func _week_decision_lines() -> Array[Control]:
+	var out: Array[Control] = []
+	var preview := GameState.week_end_preview()
+	var staff: Dictionary = preview["staff"]
+	if GameState.weekly_directive_active():
+		var directive := GameState.weekly_directive_view()
+		out.append(UiKit.line(Text.say("directive.progress_on_track" if bool(directive["on_track"]) else "directive.progress",
+			{"booster": str(directive["booster"]), "moved": "%+d" % int(directive["moved"]), "target": "%+d" % int(directive["target"])})))
 	if int(preview["short"]) > 0:
 		var penalties: Dictionary = preview["penalties"]
 		var hq := str(DataDB.get_booster(str(DataDB.get_rule("party_dues_hq_organization", ""))).get("name_en", ""))
@@ -920,10 +938,6 @@ func _week_cost_rows() -> Array[Control]:
 			out.append(UiKit.line(Text.say("office.week_cost_backings", {"names": ", ".join(PackedStringArray(withdrawn))}), "SmallLabel"))
 	if int(staff["wages_missed"]) > 0:
 		out.append(UiKit.line(Text.say("staff.week_warning", {"yen": int(staff["wages"])}), "SmallLabel"))
-	if GameState.weekly_directive_active():
-		var directive := GameState.weekly_directive_view()
-		out.append(UiKit.line(Text.say("directive.progress_on_track" if bool(directive["on_track"]) else "directive.progress",
-			{"booster": str(directive["booster"]), "moved": "%+d" % int(directive["moved"]), "target": "%+d" % int(directive["target"])}), "SmallLabel"))
 	return out
 
 
@@ -4739,8 +4753,7 @@ func _maybe_show_staff_report() -> void:
 	for child in get_children():
 		if child is Overlay and (child as Overlay).visible:
 			return
-	_staff_report_panel.top_aligned = true
-	_staff_report_panel.open(Text.say("assign.report_title"), StaffAssignmentsView.report_rows(GameState.take_staff_report()))
+	_staff_report_panel.open_frame(StaffDayReportView.frame(GameState.take_staff_report()), Text.say("ui.back"))
 	SaveManager.autosave()
 
 
