@@ -4038,3 +4038,16 @@ Cameron's direction: move away from generic stages toward topic-specific ones, w
 | **Pilot** | TP01 "A Regulated Bear Cull Near Towns" (no Ainu organizations: canon-sensitive), ST443 "Town Hall on Bear Sightings", LV142, 16 questions, 18 player and 18 opponent cues, 6 transition lines, 7 question themes. All of it is a draft for Cameron. LV83 and LV89 are untouched (fixtures and tests reference them). |
 
 Quick tier: `test_topic_levels` (new, 7), `test_people_draw`, `test_bill_stance`, `test_stage_transition`, `test_gated_levels`, `test_balance_keys`, `test_questions`, `test_real_battle`; content tests. Not run: the full gate, a click test of the pilot, an on-phone look.
+
+## 2026-12-20 — Topic series: a level of linked stages on one topic; side-pick figures; first two series
+
+Cameron's direction: a topic is a **level of several stages** (a "discussion series"), with the player's full figure on the side pick (gaining for Support, attacking for Oppose), and the topic list reviewed before building.
+
+| Piece | What it does |
+|---|---|
+| Side pick | On a topic level the player stands full size over each button (`gaining` over Support, `attacking` over Oppose); the neutral speaker picture steps aside. Bills still show the party leader's face. |
+| `tools/topic_series.py` and `tools/topic_specs/` | One spec per series builds the Topics row, the stages (each copied from a base room: a Town Hall, Study Session, Committee, Press Conference, TV Debate, Media Ambush…), their questions, 18 player and 18 opponent topic-wide cues, the level, and optionally an event that opens it. Opponents come from the base room's own people (journalists in a press room, committee members in a hearing); a room of residents also takes the people of the topic's organizations. Protagonists' colleague entries are never used. Safe to run twice. |
+| Series 1: Bear Population Management (LV142, TP01) | The pilot town hall grown to four stages: town hall, study session, environment committee hearing, press conference. |
+| Series 2: Fallout from the Minister's Remark (LV143, TP06) | Opened by event EV152 (choices: condemn, back an open process, decline); media ambush, press conference, construction committee hearing, TV debate. Event-only level; both active choices unlock and start it. |
+
+All wording is a draft for Cameron. Quick tier: `test_topic_levels`, `test_stage_transition`, `test_questions`, `test_events`, `test_gated_levels`, `test_balance_keys`; `tools/content_tests.sh` (1,193 passing). Not run: the full gate, an on-phone look. The other 49 topics are not built yet.
