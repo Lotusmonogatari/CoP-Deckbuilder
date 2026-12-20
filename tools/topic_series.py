@@ -18,6 +18,7 @@ WB_PATH = os.path.join(ROOT, "design", "Game_Workbook.xlsx")
 SUITS = ["Earnest", "Emotional", "Appeal", "Data Driven", "Divisive", "Duplicitous"]
 SUIT_COLS = "EFGHIJ"
 # Which suit is strong (S), middling (M) or weak (W) for each kind of question, in SUITS order.
+KIND_ALIAS = {"f": "fact", "e": "feel", "b": "blame", "u": "unite", "d": "dodge", "p": "promise"}
 KINDS = {
     "fact":    "MWMSWW",   # a question about evidence
     "feel":    "MSMWWW",   # a question about how people feel
@@ -176,11 +177,18 @@ def _override_cue(w, topic, who, suit, verb, lines):
                     w.set_cell(sheet, k, col, line)
 
 
+THEMES = set()
+
+
 def build(spec):
     w = wbx.WB(WB_PATH)
+    if not THEMES:
+        THEMES.update(v["A"] for k, v in w.rows("Question Themes").items() if k > 1)
     exists = _has_row(w, "Levels", spec["level"])
     if exists and not spec.get("extend"):
         print("skip (exists):", spec["level"]); return False
+    if exists and w.rows("Levels")[w.find_row("Levels", spec["level"])].get("J") not in (None, "N/A"):
+        print("skip (already extended):", spec["level"]); return False
     if exists and any(_has_row(w, "Stages", "ST%d" % n) and w.rows("Stages")[w.find_row("Stages", "ST%d" % n)].get("B") == spec["stages"][-1].get("name") for n in range(1, 1000) if False):
         return False
     topic = spec["topic"]
@@ -216,6 +224,9 @@ def build(spec):
                     tc += 1; w.append_row("Transition Cast", {"A": "TC%d" % tc, "B": sid, "C": v["C"]})
         for q in st.get("questions", []):
             text, theme, kind = q
+            kind = KIND_ALIAS.get(kind, kind)
+            if theme not in THEMES:
+                raise SystemExit("unknown question theme %r in %s" % (theme, spec["level"]))
             q_no += 1
             row = {"A": "S%d" % q_no, "B": sid, "C": text, "D": theme, "L": topic}
             for col_letter, grade in zip(SUIT_COLS, KINDS[kind]):
@@ -259,6 +270,8 @@ def build(spec):
         ov[c] = None
     if len(stage_ids) > 1:
         ov["BF"] = "No"
+    if not spec.get("event_only"):
+        ov["BG"] = "No"          # reachable from the Office list, not found through an event
     if spec.get("event_only"):
         ov["BJ"] = "Yes"
     w.copy_row("Levels", LEVEL_TEMPLATE[tier], ov)

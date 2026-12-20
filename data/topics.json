@@ -20,5 +20,104 @@
     "case_against": "Letting developers pay for speed puts permits up for sale. The idea should be condemned now, before it becomes policy.",
     "who_gains": "Builders who wait months for permits; towns that want housing built.",
     "who_pays": "Ordinary applicants who wait behind those who pay; neighbors with no seat at the table."
+  },
+  {
+    "topic_id": "TP02",
+    "name": "Open Play in Neighborhood Parks",
+    "description": "Whether neighborhood parks should stay open to children's play at any hour of the day, or carry posted quiet hours for the sake of nearby seniors.",
+    "room": "Town hall",
+    "stakeholders_override": "BO12+; BO11+; BO06-; BO21-",
+    "case_for": "Parks are the one place children can play near home; posted quiet hours would push them indoors.",
+    "case_against": "Seniors who live beside a park need rest, and quiet hours are a modest, fair limit.",
+    "who_gains": "Families with young children; students who use parks to meet.",
+    "who_pays": "Nearby seniors, who lose their quiet afternoons."
+  },
+  {
+    "topic_id": "TP03",
+    "name": "Buying Domestic Timber First",
+    "description": "Whether public buyers should prefer timber from Yezo's own forests over cheaper imported lumber.",
+    "room": "Lobbyist meeting",
+    "stakeholders_override": "BO30+; BO10+; BO05-; BO26-",
+    "case_for": "Buying local timber keeps mills, forest jobs and rural towns alive.",
+    "case_against": "Preferring domestic timber raises building costs for everyone and shuts out cheaper supply.",
+    "who_gains": "Forest towns, mills and loggers.",
+    "who_pays": "Builders and buyers who pay more for lumber."
+  },
+  {
+    "topic_id": "TP04",
+    "name": "Public Support for Yezo's Video Game Makers",
+    "description": "Whether the government should fund and give tax relief to Yezo's video game studios.",
+    "room": "Policy study",
+    "stakeholders_override": "BO16+; BO11+; BO23-; BO26-",
+    "case_for": "Games are a growing export and a first job for young creators; public support helps studios stay in Yezo.",
+    "case_against": "Public money for a private industry is a gamble, and the studios that need it least ask for it first.",
+    "who_gains": "Studios, young developers and students.",
+    "who_pays": "Taxpayers who fund the support."
+  },
+  {
+    "topic_id": "TP05",
+    "name": "Compensation and Control for Farm Wildlife Damage",
+    "description": "Whether farmers should be paid for crops lost to wildlife and be allowed wider control of deer and foxes, or whether the response should stay protective of wildlife.",
+    "room": "Committee hearing",
+    "stakeholders_override": "BO10+; BO30+; BO27-; BO11-",
+    "case_for": "Farmers lose crops every season; they need prompt compensation and the right to manage the animals that eat them.",
+    "case_against": "Wider culls and payouts treat wildlife as a pest and put the cost on the public.",
+    "who_gains": "Farm households.",
+    "who_pays": "Taxpayers and wildlife."
+  },
+  {
+    "topic_id": "TP07",
+    "name": "Succession and Exports for the Apple Orchards",
+    "description": "Whether the government should fund young orchard successors and an export campaign for Yezo apples.",
+    "room": "Policy study",
+    "stakeholders_override": "BO10+; BO30+; BO23-; BO26-",
+    "case_for": "Orchards are aging out; support for successors and export markets keeps a signature crop alive.",
+    "case_against": "Subsidies to growers raise taxes and may not change who takes over a farm.",
+    "who_gains": "Orchard families and rural towns.",
+    "who_pays": "Taxpayers and shoppers who pay for the support."
+  },
+  {
+    "topic_id": "TP08",
+    "name": "Port Expansion Beside a Coastal Town",
+    "description": "Whether to expand the commercial port next to a coastal town, or to protect the town's coastline and fishing from industrial growth.",
+    "room": "Hearing",
+    "stakeholders_override": "BO05+; BO04+; BO07-; BO06-",
+    "case_for": "A bigger port brings ships, trade and jobs that the whole region needs.",
+    "case_against": "The expansion crowds out fishing, noise and traffic fall on the town, and the coastline is changed for good.",
+    "who_gains": "Shippers, port workers and the businesses that serve them.",
+    "who_pays": "Fishers and neighbors who live beside the port."
+  },
+  {
+    "topic_id": "TP09",
+    "name": "Public Support for the Ski Industry",
+    "description": "Whether the government should help ski resorts with lift upgrades, snow-making and promotion.",
+    "room": "Lobbyist meeting",
+    "stakeholders_override": "BO25+; BO04+; BO23-; BO11-",
+    "case_for": "Skiing fills inns and shops through the winter; upgrades keep resorts competitive.",
+    "case_against": "Resorts are private businesses and a warming climate makes the support a poor long-term bet.",
+    "who_gains": "Resort towns, inns and seasonal workers.",
+    "who_pays": "Taxpayers and the climate."
+  },
+  {
+    "topic_id": "TP10",
+    "name": "Who Controls the Hot Spring Water",
+    "description": "Whether the water of the local hot springs should stay under the control of the existing inns or be shared under a town-wide management plan.",
+    "room": "Town hall",
+    "stakeholders_override": "BO03+; BO25+; BO06-; BO10-",
+    "case_for": "Inns built the springs' reputation and their water rights should stay with them.",
+    "case_against": "The springs are a shared resource; wells that run dry hurt neighbors and farms.",
+    "who_gains": "Established inns and their workers.",
+    "who_pays": "Neighbors and farmers who share the water table."
+  },
+  {
+    "topic_id": "TP11",
+    "name": "Shopping-Street Markets Against Big Stores",
+    "description": "Whether to limit large stores near old shopping streets to protect small merchants.",
+    "room": "Lobbyist meeting",
+    "stakeholders_override": "BO25+; BO03+; BO05-; BO26-",
+    "case_for": "Old shopping streets give a town its life; limits on big stores keep small merchants in business.",
+    "case_against": "Limits raise prices and protect owners from competition that shoppers benefit from.",
+    "who_gains": "Small merchants and the streets around them.",
+    "who_pays": "Shoppers who pay more and big retailers."
   }
 ]
