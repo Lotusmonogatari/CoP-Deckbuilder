@@ -394,6 +394,11 @@ var town_hall_active := false
 ## back (Cameron, 2026-10-13). Saved; cleared on a new run.
 var faced_people: Dictionary = {}
 
+## visitor_id -> the question IDs that visitor has asked this run, so a visitor who
+## returns is asked something new until every question that applies has been asked
+## (QuestionRotation, Cameron 2026-12-20). Saved; cleared on a new run.
+var visitor_questions_asked: Dictionary = {}
+
 ## Opponents and visitors the player has met once (id -> true), for the Characters list
 ## in Administration (CharacterCodex). Filled where a person actually appears (a bout, a transition, Office Hours,
 ## a visit, a trade), not at level start, so no one is spoiled.
@@ -693,6 +698,7 @@ func start_new_run(player_id: String, pressure: String = "standard") -> bool:
 	reset_segment_favorability()
 	reset_party_standing()
 	faced_people = {}
+	visitor_questions_asked = {}
 	met_characters = {}
 	run_stats = RunStats.fresh()
 	office_location = Offices.normalize(DataDB.get_rule("start_office", Offices.CAPITOL))
@@ -739,7 +745,7 @@ const _SAVED_FIELDS := [
 	"staff_recruitment_tier", "funds_cap_bonus", "deck_size_bonus", "deck_expansions",
 	"town_hall_active", "steering_committee_active", "funding_frozen_active", "time_units", "calendar", "week_funds_earned", "dues_balance", "awareness", "awareness_streaks", "election_strength", "xp_earned_total", "campaign_fund", "campaign_capital", "venues_opened", "campaign_staff_hired", "campaign_staff_unlocked", "campaign_van_tier", "campaign_actions_week", "campaign_staff_weeks", "campaign_howto_seen", "campaign_banners_shown", "campaign_moments_week", "campaign_moment_open", "campaign_draw_day", "scene_cooldowns", "scene_colleagues", "campaign_challenges", "campaign_favors", "van_speech_done", "trims_done", "staff_mentored", "staff_pepped", "rush_day", "suit_plays", "segment_debits", "decay_holds", "hold_streaks", "cap_calls_done", "awareness_paid_months", "funds_cap_petitions", "selection_results", "campaign_polls", "campaign_last_poll", "campaign_poll_parts", "campaign_poll_late", "campaign_office_opened_on", "election_results", "event_last_at", "discovered_levels", "dated_events_done", "decision_log", "pending_activations", "scene_runtime", "whip_picks", "whip_locks", "run_seed", "venue_days", "venue_heard_once", "venue_activity_log", "venue_activity_totals", "staff_activity_hours", "overheard_moves", "overheard_fired", "overheard_recent", "venue_choice_rolls", "codex_found", "room_files", "held_tips", "special_levels", "special_forced",
 	"stage_type_results", "lifetime_gaffes", "stages_lost_to_gaffes",
-	"gaffe_penalty_applied", "bills_flipped_by_influence", "statute_book", "faced_people", "met_characters", "run_stats",
+	"gaffe_penalty_applied", "bills_flipped_by_influence", "statute_book", "faced_people", "visitor_questions_asked", "met_characters", "run_stats",
 	"bill_stance", "weekly_directive",
 	"patron_requests", "enacted_components", "patron_runtime", "level_visits", "patron_composed", "patron_armed",
 	"bill_assist", "patron_news", "patron_drafts", "draft_counter", "last_draft_at",

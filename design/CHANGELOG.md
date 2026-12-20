@@ -3989,3 +3989,9 @@ All 32 "Promise Kept Text" cells in Event Choices now follow Cameron's five-part
 ## 2026-12-19: Visitor "Fund…" choices rewritten as active steps, all 532 (draft)
 
 All 532 visitor choices that began "Fund…", "Finance…" or "Subsidize…" now name something the player does: refer a proposal to the Committee on Finance, send a proposal to a city, town or prefectural budget office, help an organization apply for a grant (Hours 3), or offer ¥20,000–¥50,000 from office funds (Funds plus Hours 1). Referrals and proposals cost Hours 2. Effects and the correct-answer marks are unchanged. Choices that already had a cost kept it. The work ran in four tranches; checked at the Quick tier after each: content tests (1,177) and the Office Hours engine test pass. All lines are drafts for Cameron.
+
+## 2026-12-20: Visitors rotate through their questions; replies match the new Fund choices (draft)
+
+- **Question rotation.** A visitor who appears again is no longer asked at random. The run now remembers each visitor's asked question IDs (`GameState.visitor_questions_asked`, saved, cleared on a new run), and `QuestionRotation` (pure rules) picks only from the applicable questions not yet asked. When all of them have been asked, the visitor starts a new round. Applicable means the same filters as before: bill scope, then season. Questions asked in another bill's level stay on record. New test `tests/test_question_rotation.gd`.
+- **Reply lines.** 17 visitor replies that still said "Fund it", "Funded", "A subsidy" or "Funding…" now fit the new action (referral, proposal, grant). The other replies already answered the outcome and were left alone. They are drafts for Cameron.
+- Checked at the Quick tier: content tests, Office Hours engine, spoken-terms, question rotation and visitor selection tests. Not run: the full gate and click tests.

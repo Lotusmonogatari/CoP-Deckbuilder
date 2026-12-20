@@ -657,7 +657,11 @@ static func _question_for_visitor(visitor_id: String, level_id: String = "") -> 
 	var in_season: Array = questions.filter(func(question: Dictionary) -> bool: return GameState.in_season(question))
 	if not in_season.is_empty():
 		questions = in_season
-	return questions[randi() % questions.size()]
+	# A visitor who returns is asked something new until every applicable question has been asked (Cameron, 2026-12-20).
+	var rotation := QuestionRotation.pick(questions,
+		GameState.visitor_questions_asked.get(visitor_id, []) as Array, _rng())
+	GameState.visitor_questions_asked[visitor_id] = rotation["asked"]
+	return rotation["question"]
 
 
 ## Which stage IDs draw from which of data/questions.json's five pools.
