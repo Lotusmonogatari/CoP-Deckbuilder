@@ -4073,3 +4073,16 @@ Quick tier: topic, transition and question GUT tests; `tools/content_tests.sh` (
 | Not done | The generic levels are NOT retired yet (needs fixtures and tests for LV83 and LV89 fixed first, then Cameron's go). All wording is draft for Cameron to rewrite. |
 
 Quick tier after each batch: topic, transition, question, gated-level and spoken-words GUT tests; `tools/content_tests.sh` (1,193 passing). Not run: the full gate, click-through of the new series, an on-phone look.
+
+## 2026-12-20: Generic levels retired; tests and data fixed (DRAFT)
+
+| Part | What changed |
+|---|---|
+| Retired | 41 generic levels now have Retired = Yes (LV11 to LV30, LV61, LV62, LV85, LV88 to LV91, LV98 to LV101, LV115 to LV124): the topic series replace them. Rows stay in the workbook; the Office list and shop never offer them. Office Hours, festivals, tours, clinics, candidate selection, the crisis levels (LV83, LV84) and LV01 to LV10 stay live. |
+| Offices | Topic levels now sit at the office their room implies (town hall District, study and lobbyist Either, hearing, press, floor and TV Capitol), so most live levels are not all District. |
+| XP bonus | The 10% / 25% bonus was set on 34 topic levels, as the rule requires. |
+| Backing M47 | Now covers every Town Hall and Caucus stage, including the 45 new ones. |
+| Question themes | 76 topic questions moved off themes that please the Activists (Compromise, Motive, Money, Limits and others), so their taste stays Divisive and Duplicitous. |
+| Weekend test | The "no travel at the weekend" test now switches the house rule off first, since weekend travel is on. |
+
+Checks: the whole GUT suite (3,371 tests) and the five click tests that touch levels; content tests. Not run: `tools/verify.sh` (the full gate).

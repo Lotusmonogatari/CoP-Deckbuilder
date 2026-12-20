@@ -56,8 +56,12 @@ func test_a_trip_is_refused_with_a_reason() -> void:
 
 
 func test_no_travel_at_the_weekend() -> void:
+	# The house rule now allows weekend trips (Cameron, 2026-12-20); this test states the refusal for when it is switched off.
+	var allowed: Variant = DataDB.rules.get("travel_at_weekend")
+	DataDB.rules["travel_at_weekend"] = false
 	GameState.calendar = {"week": 0, "phase": WeekCalendar.WEEKEND, "hours": 0}
 	assert_eq(GameState.travel_refusal(), Text.say("travel.refuse_weekend"))
+	DataDB.rules["travel_at_weekend"] = allowed
 
 
 func test_a_level_is_listed_only_at_its_own_office() -> void:
