@@ -169,9 +169,10 @@ func playlist_now_playing() -> String:
 ## Plays the first track from `start` on whose file exists; a track that is not there is skipped.
 func _play_playlist_from(start: int) -> void:
 	var names := MusicPlaylist.files(DataDB.playlist)
-	var at := MusicPlaylist.first_playable(names, start, _file_exists)
+	var at := MusicPlaylist.first_playable(names, start, _can_play)
 	if at < 0:
-		_music_is_playlist = false
+		# Nothing is left to play (every track switched off, or no file there): silence.
+		stop_music()
 		return
 	var stream := _stream(names[at])
 	if stream == null:
@@ -184,6 +185,23 @@ func _play_playlist_from(start: int) -> void:
 func _on_music_finished() -> void:
 	if _music_is_playlist:
 		advance_playlist()
+
+
+## A playlist track plays when its file is there and the player has not switched it off.
+func _can_play(file: String) -> bool:
+	return _file_exists(file) and Layout.track_is_on(file)
+
+
+## The player switched tracks on or off: the track playing now moves on if it was switched off; with none playing, the music starts
+## again if a track was switched on.
+func refresh_playlist() -> void:
+	if not has_playlist():
+		return
+	var playing := playlist_now_playing()
+	if _music_is_playlist and not playing.is_empty() and not Layout.track_is_on(playing):
+		advance_playlist()
+	elif _music == null or not _music.playing:
+		start_playlist()
 
 
 func _file_exists(file: String) -> bool:

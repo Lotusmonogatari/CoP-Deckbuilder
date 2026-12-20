@@ -91,6 +91,16 @@ static func _slider_row(look: Dictionary, row: Dictionary) -> Control:
 	line.name = str(row["node"])
 	line.custom_minimum_size.y = OfficeFrameStyles.touch_height()
 	line.add_theme_constant_override("separation", int(OfficeFrameStyles.len_px(12.0)))
+	var picture := MusicTracksPanel.icon(str(spec.get("icon", ""))) if not str(spec.get("icon", "")).is_empty() else null
+	if picture != null:
+		var art := TextureRect.new()
+		art.name = "SliderIcon"
+		art.texture = picture
+		art.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		art.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		art.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		art.custom_minimum_size = Vector2(OfficeFrameStyles.len_px(56.0), OfficeFrameStyles.len_px(56.0))
+		line.add_child(art)
 	var label := Label.new()
 	label.name = "RowLabel"
 	label.text = str(row["label"])

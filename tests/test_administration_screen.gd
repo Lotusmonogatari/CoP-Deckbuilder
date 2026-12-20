@@ -32,7 +32,7 @@ func _actions() -> Dictionary:
 	autofree(button)
 	return {
 		"redraw": _note.bind("redraw"), "open_cosmetics": _note.bind("cosmetics"),
-		"open_how_to_play": _note.bind("how_to"), "open_characters": _note.bind("characters"), "open_statistics": _note.bind("statistics"),
+		"open_how_to_play": _note.bind("how_to"), "open_characters": _note.bind("characters"), "open_music_tracks": _note.bind("music_tracks"), "open_statistics": _note.bind("statistics"),
 		"load_main": _note.bind("main"), "load_second": _note.bind("second"), "backup_undo": _note.bind("undo"),
 		"new_game": _note.bind("new_game"),
 		"pressure": {"title": "Political Pressure", "now": "Now: Standard", "blurb": "Blurb", "button": button},

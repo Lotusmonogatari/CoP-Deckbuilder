@@ -30,6 +30,8 @@ var scroll_speed_level := ScrollSpeed.SLOWEST
 ## The five sound sliders (2026-12-01), slider key -> level 0 to 100. A slider never moved is missing here and reads as
 ## the Balance default; saved with the other settings. See VolumeMath for the keys and Audio for what each one sets.
 var volume_levels: Dictionary = {}
+## The background-music files the player switched off (file names from sounds.json's playlist). Kept with the other settings.
+var music_off: Array[String] = []
 ## The theme's own font sizes as authored, so scaling is never compounded.
 var _original_sizes := {}   # "Type/name" -> int
 var _original_default := 0
@@ -256,6 +258,25 @@ func set_volume_level(key: String, level: int) -> void:
 	Audio.apply_volumes()
 
 
+## Is this playlist file switched on? (Every track starts on.)
+func track_is_on(file: String) -> bool:
+	return not music_off.has(file)
+
+
+## Switches one track on or off, remembers it, and tells the music so a track playing now moves on.
+func set_track_on(file: String, on: bool) -> void:
+	music_off = MusicTracks.with_track(music_off, file, on)
+	_save_settings()
+	Audio.refresh_playlist()
+
+
+## Switches a whole group's files on or off at once.
+func set_tracks_on(files: Array, on: bool) -> void:
+	music_off = MusicTracks.with_files(music_off, files, on)
+	_save_settings()
+	Audio.refresh_playlist()
+
+
 ## How far lists move per unit of finger or wheel travel, for the chosen level.
 func scroll_speed_factor() -> float:
 	return ScrollSpeed.factor(scroll_speed_level, DataDB.balance)
@@ -303,6 +324,11 @@ func _load_settings() -> void:
 		for key: String in VolumeMath.KEYS:
 			if (saved_volumes as Dictionary).has(key):
 				volume_levels[key] = VolumeMath.clean((saved_volumes as Dictionary)[key], default_volume_level())
+	var saved_off: Variant = parsed.get("music_off")
+	if saved_off is Array:
+		music_off.clear()
+		for entry: Variant in saved_off:
+			music_off.append(str(entry))
 
 
 func _save_settings() -> void:
@@ -310,7 +336,8 @@ func _save_settings() -> void:
 	if file != null:
 		file.store_string(JSON.stringify({"text_size": text_size_setting,
 			"image_scroll": image_scroll_enabled, "image_pan": image_pan_enabled,
-			"haptics": haptics_enabled, "scroll_speed": scroll_speed_level, "volumes": volume_levels}))
+			"haptics": haptics_enabled, "scroll_speed": scroll_speed_level, "volumes": volume_levels,
+			"music_off": music_off}))
 
 
 ## One set of outlined style boxes for ordinary buttons (party colour) and a

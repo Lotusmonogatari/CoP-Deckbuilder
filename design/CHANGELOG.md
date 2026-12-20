@@ -4134,3 +4134,11 @@ Checks: export "No errors"; `tools/content_tests.sh` 1,197 passing. Not run: the
 - The Characters search looks only at what the player can already see: a person not met yet is found by the unmet label, never by name.
 - New: `ListFilter` (pure matcher, `scripts/rules/`), `ListSearch` (the box, `scripts/ui/`), three Text rows (`search.hint`, `search.clear`, `search.none`), `tests/test_list_search.gd` and the click test `list_search_test`.
 - Checked: quick tier (the new unit test, the new click test, market click tests, text and purity tests). Not checked: full gate, a look on a phone, the Library list by click (it uses the same helper).
+
+## 2026-12-20 — Music track list and sound icons
+
+- Administration, Sound: a new "Music tracks" row opens a list of every background track, grouped by the code at the front of its file name (Y, MH, ...). Each row shows the ID (Y01), the name ("The Northern Chamber", both cut from the file name) and an On/Off switch; each group card has its icon and a "Turn all off/on" button. The music skips tracks that are off; with all off it is silent and the screen says so. A track playing when it is switched off moves on at once.
+- What is switched off is kept with the other device settings (volumes, text size), not in the save file. A new group needs only its files in `sounds.json`'s playlist (and, for a picture, `assets/icons/music_<code>.png`; without one it uses the plain music icon).
+- The Music, Effects and Interface sliders now carry their icons (`audio_music`, `audio_effects`, `audio_ui`); the 16 icons import at 128 px.
+- New: `MusicTracks` (rules), `MusicTracksPanel`, `Layout.music_off`, `Audio.refresh_playlist`, 9 Text rows, `tests/test_music_tracks.gd`, click test `music_tracks_test`; `tools/office_screen_shots.gd` gets a `music` screen.
+- Checked: quick tier. Not checked: full gate, a look on a phone, hearing a switched-off track skipped (the rule is unit-tested).

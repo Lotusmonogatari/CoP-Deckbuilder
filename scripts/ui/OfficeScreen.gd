@@ -143,6 +143,8 @@ var _events_button: Button
 var _events_panel: Overlay
 var _event_panel: Overlay
 ## The Marketplace tab showing: Items.PERSONAL or Items.OFFICE_INVENTORY.
+var _music_panel: Overlay
+var _music_tracks: MusicTracksPanel
 var _market_tab := Items.PERSONAL
 ## The tab the Marketplace was last drawn on: drawing it again on the same tab (after a purchase) keeps the scroll place, a new tab starts at the top.
 var _market_drawn_tab := ""
@@ -3237,6 +3239,11 @@ func _build_cosmetics() -> void:
 	_character_detail_panel.name = "CharacterDetailPanel"
 	add_child(_character_detail_panel)
 	_characters = CharacterCodexPanel.new(_characters_panel, _character_detail_panel)
+	# The Music tracks list (Administration, 2026-12-20): which background tracks play.
+	_music_panel = Overlay.new()
+	_music_panel.name = "MusicTracksPanel"
+	add_child(_music_panel)
+	_music_tracks = MusicTracksPanel.new(_music_panel)
 	# Your Statistics (2026-11-25): the run's counts and the Export report button (Administration).
 	_statistics_panel = Overlay.new()
 	_statistics_panel.name = "StatisticsPanel"
@@ -3345,6 +3352,7 @@ func _show_administration_menu() -> void:
 		"open_cosmetics": _open_over.bind(_show_cosmetics, _cosmetics_panel),
 		"open_how_to_play": _open_over.bind(HowToPlayPanel.open.bind(_how_to_play_panel), _how_to_play_panel),
 		"open_characters": _open_over.bind(_characters.open, _characters_panel),
+		"open_music_tracks": _open_over.bind(_music_tracks.open, _music_panel),
 		"open_statistics": _open_over.bind(_statistics.open, _statistics_panel),
 		"load_main": _confirm_backup_action.bind("main"),
 		"load_second": _confirm_backup_action.bind("second"),

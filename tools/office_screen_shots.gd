@@ -5,7 +5,7 @@ extends Node
 ##   xvfb-run -a -s "-screen 0 1080x2340x24" .tools/godot --path . --resolution 1080x2340 \
 ##       res://tools/office_screen_shots.tscn -- <screen> <style> <out.png> [text_size] [pressure] [bottom]
 ##
-## screen: office (the Office with a paid ticket held, so the travel-mode row shows) | administration | events[:here|coming][:funds] | management[:staff|deck|rhetoric][:hire] | marketplace[:personal|office|styles] | reputation[:overview|stakeholders|backers|parties|election|laws][:resign][:factors] ·
+## screen: office (the Office with a paid ticket held, so the travel-mode row shows) | administration | music | events[:here|coming][:funds] | management[:staff|deck|rhetoric][:hire] | marketplace[:personal|office|styles] | reputation[:overview|stakeholders|backers|parties|election|laws][:resign][:factors] ·
 ## style: woodblock | living_office | broadcast · text_size: small | normal | large ·
 ## pressure: standard | harder (Political Pressure in force) · bottom: scroll the screen to its foot.
 ## Events are drawn at the Capitol; ":funds" empties Funds so priced events show their reason and a greyed button.
@@ -329,6 +329,10 @@ func _run() -> void:
 			if "hire" in parts:
 				office._show_staff_candidates(Ledger.staff_roles(DataDB.staff)[0])
 				menu = office.get_node("StaffPanel")
+		"music":
+			Layout.music_off = [MusicPlaylist.files(DataDB.playlist)[1]]
+			office._music_tracks.open()
+			menu = office.get_node("MusicTracksPanel")
 		"marketplace":
 			GameState.add_item("SH15", 3)
 			GameState.add_item("SH16", 2)

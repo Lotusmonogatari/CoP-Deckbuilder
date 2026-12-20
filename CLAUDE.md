@@ -233,3 +233,4 @@ How the code is organised (autoloads, the rules-versus-screens split, the battle
 - Topic series for all approved topics: LV144 to LV193, five builder specs, draft wording (2026-12-20, Cameron; branch `claude/clever-goodall-aagrc8`)
 - Generic levels retired (41), topic levels placed by room, XP bonuses, M47 coverage and theme taste fixed (2026-12-20, Cameron; branch `claude/clever-goodall-aagrc8`)
 - Search boxes on the Market, level list, Characters and Library documents (2026-12-20, Cameron; branch `claude/clever-goodall-aagrc8`)
+- Music track list with On/Off switches by group, and icons on the sound sliders (2026-12-20, Cameron; branch `claude/clever-goodall-aagrc8`)

@@ -12,10 +12,14 @@ static func _row(node: String, label: String, value: String, press: Callable) ->
 	return {"node": node, "label": label, "value": value, "press": press}
 
 
+## The icon (a file in assets/icons, without .png) beside a sound slider; Master and Cues have none.
+const SLIDER_ICONS := {"music": "audio_music", "effects": "audio_effects", "interface": "audio_ui"}
+
+
 ## One sound slider's row: the label, and the slider's key and level (0 to 100) for the view to draw.
 static func _slider_row(key: String, label: String) -> Dictionary:
 	return {"node": "VolumeRow_" + key, "label": label, "value": "", "press": Callable(),
-		"slider": {"key": key, "level": Layout.volume_level(key),
+		"slider": {"key": key, "level": Layout.volume_level(key), "icon": SLIDER_ICONS.get(key, ""),
 			"value_text": Text.say("admin.sound_level", {"level": Layout.volume_level(key)})}}
 
 
@@ -39,6 +43,7 @@ static func build(actions: Dictionary) -> Dictionary:
 	var sound: Array = [
 		_slider_row("master", Text.say("admin.sound_master")),
 		_slider_row("music", Text.say("admin.sound_music")),
+		_row("MusicTracksButton", Text.say("admin.music_tracks"), Text.say("admin.chip_open"), actions["open_music_tracks"]),
 		_slider_row("cues", Text.say("admin.sound_cues")),
 		_slider_row("effects", Text.say("admin.sound_effects")),
 		_slider_row("interface", Text.say("admin.sound_interface")),
