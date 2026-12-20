@@ -6,7 +6,7 @@ extends RefCounted
 ## switched off is kept by Layout, and the music skips it (Audio). A new group in the playlist needs no code here.
 
 const ICON_PATH := "res://assets/icons/%s.png"
-const ICON_SIZE := 72.0
+const ICON_SIZE := 32.0
 
 var _panel: Overlay
 ## The On/Off buttons by file name, and each group's summary and button, so a switch updates in place without redrawing the screen.

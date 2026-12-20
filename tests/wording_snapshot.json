@@ -1112,6 +1112,7 @@
   "new_game.title": "Choose your champion",
   "newweek.changed_heading": "What changed this week",
   "newweek.directive_heading": "The whip's directive",
+  "newweek.standing_block": "Name recognition: standing with these organizations changes by {count}.",
   "office.abandon_level": "Abandon level",
   "office.administration": "Administration",
   "office.backing": "Backers",

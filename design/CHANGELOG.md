@@ -4156,3 +4156,10 @@ Checks: export "No errors"; `tools/content_tests.sh` 1,197 passing. Not run: the
 - The report shown after "Pay Party Dues and Go Home" now follows the same order as the other end-of-period screens: "Needs your attention" first (dues still owed, the penalty and withdrawn backings, unpaid, demoted or departing staff), then "The whip's directive" result, then "What changed this week" (dues paid, awareness, campaign lines), then the staff's last day. "Start the Week" stays at the foot.
 - New: `NewWeekReportView`, two Text rows (`newweek.directive_heading`, `newweek.changed_heading`); `StaffDayReportView.rows` is now public; `tools/office_screen_shots.gd` gets a `newweek` screen. Picture: `design/review/end_screens_2026-12-20/new_week_new.png`.
 - Checked: quick tier (week and directive-card click tests). Not checked: full gate, a phone, a week with a staff member quitting.
+
+## 2026-12-20 — Name recognition on the new-week report: blocks by amount, with icons
+
+- The new-week report no longer lists every organization by name for name recognition's standing moves. One block per amount (for example -10, then -5), headed "Name recognition: standing with these organizations changes by -5.", holds the organizations' icons in a wrapping row; the name is on each icon's tooltip. An organization hit by two effects of the same amount shows once.
+- `GameState.go_home` now also returns `awareness_standing` (amount, organization ids, the original line) alongside the old text lines, which other code and tests still read. One new Text row (`newweek.standing_block`).
+- Icon sizes were too large on three screens (the mockup-pixel scale is about 2.8x): the new-week icons, the Music tracks group icons and the sound-slider icons are now about 80 px.
+- Checked: quick tier (awareness, upkeep, Day report and text tests; week, directive-card, music-tracks and sound-settings click tests). Not checked: full gate, a phone. The tooltip shows on a mouse hover only; there is no touch equivalent yet.

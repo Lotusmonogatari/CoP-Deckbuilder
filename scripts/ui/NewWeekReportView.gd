@@ -44,8 +44,17 @@ static func frame(result: Dictionary, staff_report: Dictionary, go: Button) -> O
 			column.add_child(UiKit.line(Text.say("dues.none_line")))
 		else:
 			column.add_child(UiKit.line(Text.say("dues.paid_line", {"yen_paid": int(dues.get("paid", 0))})))
+	# Name recognition's standing moves are blocked by amount, each organization shown by its icon (Cameron, 2026-12-20), not listed by name.
+	var standing: Array = result.get("awareness_standing", [])
+	var standing_lines: Array = []
+	for entry: Dictionary in standing:
+		standing_lines.append(str(entry["line"]))
+	for block: Control in _standing_blocks(standing):
+		column.add_child(block)
 	var more: Array = []
-	more.append_array(result.get("awareness", []))
+	for line: Variant in result.get("awareness", []):
+		if not standing_lines.has(str(line)):
+			more.append(line)
 	more.append_array(result.get("campaign", []))
 	for line: String in more:
 		column.add_child(UiKit.line(line))
@@ -58,3 +67,40 @@ static func frame(result: Dictionary, staff_report: Dictionary, go: Button) -> O
 	var screen := OfficeScreenFrame.new()
 	screen.setup({"title": Text.say("office.new_week_title"), "subtitle": "", "chips": [], "rows": rows, "footer": go})
 	return screen
+
+
+## One block for each amount (largest drop first): the words "standing with these organizations changes by -5" and the organizations' icons
+## in a wrapping row, the name on each icon's tooltip. An organization named by two effects of the same amount shows once.
+static func _standing_blocks(entries: Array) -> Array[Control]:
+	var by_amount := {}
+	for entry: Dictionary in entries:
+		var amount := int(entry["amount"])
+		if not by_amount.has(amount):
+			by_amount[amount] = []
+		for id: Variant in entry["ids"]:
+			if not (by_amount[amount] as Array).has(str(id)):
+				(by_amount[amount] as Array).append(str(id))
+	var amounts: Array = by_amount.keys()
+	amounts.sort()
+	var out: Array[Control] = []
+	for amount: int in amounts:
+		var block := VBoxContainer.new()
+		block.name = "StandingBlock_%d" % amount
+		block.add_theme_constant_override("separation", int(OfficeFrameStyles.len_px(6.0)))
+		block.add_child(UiKit.line(Text.say("newweek.standing_block", {"count": "%+d" % amount})))
+		var icons := HFlowContainer.new()
+		icons.name = "StandingIcons"
+		icons.add_theme_constant_override("h_separation", int(OfficeFrameStyles.len_px(8.0)))
+		icons.add_theme_constant_override("v_separation", int(OfficeFrameStyles.len_px(8.0)))
+		for id: String in by_amount[amount]:
+			var icon := TextureRect.new()
+			icon.name = "StandingIcon_" + id
+			icon.texture = ArtLoader.icon(id)
+			icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+			icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+			icon.custom_minimum_size = Vector2(OfficeFrameStyles.len_px(30.0), OfficeFrameStyles.len_px(30.0))
+			icon.tooltip_text = str(DataDB.get_booster(id).get("name_en", id))
+			icons.add_child(icon)
+		block.add_child(icons)
+		out.append(block)
+	return out

@@ -99,7 +99,7 @@ static func _slider_row(look: Dictionary, row: Dictionary) -> Control:
 		art.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 		art.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 		art.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-		art.custom_minimum_size = Vector2(OfficeFrameStyles.len_px(56.0), OfficeFrameStyles.len_px(56.0))
+		art.custom_minimum_size = Vector2(OfficeFrameStyles.len_px(24.0), OfficeFrameStyles.len_px(24.0))
 		line.add_child(art)
 	var label := Label.new()
 	label.name = "RowLabel"

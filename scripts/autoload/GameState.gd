@@ -6172,7 +6172,8 @@ func go_home() -> Dictionary:
 	ensure_weekly_directive()   # the new week's Directive, from where the decay has left every organization
 	check_crisis_triggers()
 	event_roll_due = true
-	return {"date": calendar_date_text(), "dues": dues, "awareness": awareness_lines, "staff": staff_report, "campaign": campaign_lines, "decay": decay_lines, "directive": directive_lines}
+	return {"date": calendar_date_text(), "dues": dues, "awareness": awareness_lines, "staff": staff_report, "campaign": campaign_lines, "decay": decay_lines, "directive": directive_lines,
+		"awareness_standing": awareness_standing_report.duplicate(true)}
 
 
 # ---------------------------------------------------------------------------
@@ -6281,8 +6282,13 @@ func awareness_start_bonus(stage_id: String) -> int:
 
 ## At each week end, once the dues are settled: standing, XP and coupons the
 ## awareness meters earn or cost. Returns lines for the popup (Text rows).
+## What the last week-end name-recognition pass did to standing, for the report to draw by amount: [{"amount", "ids", "line"}].
+var awareness_standing_report: Array = []
+
+
 func _apply_awareness_week_end() -> Array[String]:
 	var lines: Array[String] = []
+	awareness_standing_report = []
 	var result := AwarenessEffects.week_end(DataDB.awareness_effects, awareness, awareness_streaks, _month_key(), awareness_paid_months)
 	awareness_streaks = result["streaks"]
 	for paid: Variant in result["monthly"]:
@@ -6298,8 +6304,10 @@ func _apply_awareness_week_end() -> Array[String]:
 						func() -> void: _apply_booster_delta(id, amount))
 					names.append(str(DataDB.get_booster(id).get("name_en", id)))
 				if not names.is_empty():
-					lines.append(Text.say("awareness.week_standing",
-						{"names": ", ".join(PackedStringArray(names)), "count": amount}))
+					var standing_line := Text.say("awareness.week_standing",
+						{"names": ", ".join(PackedStringArray(names)), "count": amount})
+					lines.append(standing_line)
+					awareness_standing_report.append({"amount": amount, "ids": _awareness_standing_targets(effect), "line": standing_line})
 			AwarenessEffects.XP_CHANGE:
 				_move_xp(amount)
 				lines.append(Text.say("awareness.week_xp", {"count": amount}))

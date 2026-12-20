@@ -22,6 +22,8 @@ static func frame(report: Dictionary) -> OfficeScreenFrame:
 ## The blocks alone, for a screen that carries more above them (the new week's report).
 static func rows(report: Dictionary, look: Dictionary) -> Array[Control]:
 	var out: Array[Control] = []
+	if report.is_empty():
+		return out
 	var result: Dictionary = report["result"]
 	var pool: Array = report.get("pool", [])
 	var date := UiKit.line(Text.say("assign.report_date", {"date": str(report.get("date", ""))}), "SmallLabel")
