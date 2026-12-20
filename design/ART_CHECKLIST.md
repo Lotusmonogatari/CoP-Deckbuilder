@@ -8,7 +8,7 @@ stands in for every expression.
 | Kind | Drawn |
 |---|---|
 | Protagonists | 24 / 28 |
-| Opponents | 218 / 675 |
+| Opponents | 218 / 715 |
 | Staff | 120 / 120 |
 | Visitors | 985 / 1100 |
 | Card art | 70 / 70 |
@@ -170,6 +170,14 @@ stands in for every expression.
 | OP133 | Isamu Takaoka | ✓ | ✓ | ✓ | ✓ | ✓ |
 | OP134 | Nobuko Ezaki | ✓ | ✓ | ✓ | ✓ | ✓ |
 | OP135 | Umi Sorazami | ✓ | ☐ | ☐ | ☐ | ☐ |
+| OP136 | Tsuyoshi Nakahara | ☐ | ☐ | ☐ | ☐ | ☐ |
+| OP137 | Satomi Akaishi | ☐ | ☐ | ☐ | ☐ | ☐ |
+| OP138 | Naoki Hamasaki | ☐ | ☐ | ☐ | ☐ | ☐ |
+| OP139 | Mayumi Okuda | ☐ | ☐ | ☐ | ☐ | ☐ |
+| OP140 | Eriko Tsunoda | ☐ | ☐ | ☐ | ☐ | ☐ |
+| OP141 | Ryo Sakaguchi | ☐ | ☐ | ☐ | ☐ | ☐ |
+| OP142 | Kenji Inamura | ☐ | ☐ | ☐ | ☐ | ☐ |
+| OP143 | Aiko Fujikawa | ☐ | ☐ | ☐ | ☐ | ☐ |
 
 ## Staff — `assets/characters/staff/`
 

@@ -7735,5 +7735,269 @@
       "min": 2,
       "max": 4
     }
+  },
+  {
+    "opp_id": "OP136",
+    "name": "Tsuyoshi Nakahara",
+    "title": "Member, Rural Revitalization Council",
+    "gender": "M",
+    "party": null,
+    "party_acronym": null,
+    "affiliation": "BO30",
+    "role": "Rural Revitalization Council Member",
+    "stages": [
+      "ST443",
+      "ST444",
+      "ST445",
+      "ST446"
+    ],
+    "suit_1": "Earnest",
+    "suit_2": "Appeal",
+    "suit_3": "Emotional",
+    "intent_attack_range": {
+      "min": 1,
+      "max": 3
+    },
+    "intent_gain_range": {
+      "min": 2,
+      "max": 4
+    },
+    "intent_block_range": {
+      "min": 1,
+      "max": 3
+    }
+  },
+  {
+    "opp_id": "OP137",
+    "name": "Satomi Akaishi",
+    "title": "Member, Neighbors of Lake Akan",
+    "gender": "F",
+    "party": null,
+    "party_acronym": null,
+    "affiliation": "BO30",
+    "role": "Neighbors of Lake Akan Member",
+    "stages": [
+      "ST443",
+      "ST444",
+      "ST445",
+      "ST446"
+    ],
+    "suit_1": "Emotional",
+    "suit_2": "Earnest",
+    "suit_3": "Appeal",
+    "intent_attack_range": {
+      "min": 1,
+      "max": 3
+    },
+    "intent_gain_range": {
+      "min": 2,
+      "max": 4
+    },
+    "intent_block_range": {
+      "min": 1,
+      "max": 3
+    }
+  },
+  {
+    "opp_id": "OP138",
+    "name": "Naoki Hamasaki",
+    "title": "Advocate, Urban Neighborhood Alliance",
+    "gender": "M",
+    "party": null,
+    "party_acronym": null,
+    "affiliation": "BO27",
+    "role": "Urban Neighborhood Alliance Advocate",
+    "stages": [
+      "ST443",
+      "ST444",
+      "ST445",
+      "ST446",
+      "ST447",
+      "ST448",
+      "ST449",
+      "ST450"
+    ],
+    "suit_1": "Appeal",
+    "suit_2": "Data Driven",
+    "suit_3": "Earnest",
+    "intent_attack_range": {
+      "min": 1,
+      "max": 3
+    },
+    "intent_gain_range": {
+      "min": 2,
+      "max": 4
+    },
+    "intent_block_range": {
+      "min": 1,
+      "max": 3
+    }
+  },
+  {
+    "opp_id": "OP139",
+    "name": "Mayumi Okuda",
+    "title": "Advocate, Kokumin of the City",
+    "gender": "F",
+    "party": null,
+    "party_acronym": null,
+    "affiliation": "BO27",
+    "role": "Kokumin of the City Advocate",
+    "stages": [
+      "ST443",
+      "ST444",
+      "ST445",
+      "ST446",
+      "ST447",
+      "ST448",
+      "ST449",
+      "ST450"
+    ],
+    "suit_1": "Divisive",
+    "suit_2": "Emotional",
+    "suit_3": "Appeal",
+    "intent_attack_range": {
+      "min": 1,
+      "max": 3
+    },
+    "intent_gain_range": {
+      "min": 2,
+      "max": 4
+    },
+    "intent_block_range": {
+      "min": 1,
+      "max": 3
+    }
+  },
+  {
+    "opp_id": "OP140",
+    "name": "Eriko Tsunoda",
+    "title": "Member, Consumer Advocacy Network",
+    "gender": "F",
+    "party": null,
+    "party_acronym": null,
+    "affiliation": "BO26",
+    "role": "Consumer Advocacy Network Member",
+    "stages": [
+      "ST443",
+      "ST444",
+      "ST445",
+      "ST446",
+      "ST447",
+      "ST448",
+      "ST449",
+      "ST450"
+    ],
+    "suit_1": "Data Driven",
+    "suit_2": "Earnest",
+    "suit_3": "Divisive",
+    "intent_attack_range": {
+      "min": 1,
+      "max": 3
+    },
+    "intent_gain_range": {
+      "min": 2,
+      "max": 4
+    },
+    "intent_block_range": {
+      "min": 1,
+      "max": 3
+    }
+  },
+  {
+    "opp_id": "OP141",
+    "name": "Ryo Sakaguchi",
+    "title": "Member, Financial Fraud Busters",
+    "gender": "M",
+    "party": null,
+    "party_acronym": null,
+    "affiliation": "BO26",
+    "role": "Financial Fraud Busters Member",
+    "stages": [
+      "ST443",
+      "ST444",
+      "ST445",
+      "ST446",
+      "ST447",
+      "ST448",
+      "ST449",
+      "ST450"
+    ],
+    "suit_1": "Divisive",
+    "suit_2": "Data Driven",
+    "suit_3": "Duplicitous",
+    "intent_attack_range": {
+      "min": 1,
+      "max": 3
+    },
+    "intent_gain_range": {
+      "min": 2,
+      "max": 4
+    },
+    "intent_block_range": {
+      "min": 1,
+      "max": 3
+    }
+  },
+  {
+    "opp_id": "OP142",
+    "name": "Kenji Inamura",
+    "title": "Member, Innovation Society",
+    "gender": "M",
+    "party": null,
+    "party_acronym": null,
+    "affiliation": "BO16",
+    "role": "Innovation Society Member",
+    "stages": [
+      "ST447",
+      "ST448",
+      "ST449",
+      "ST450"
+    ],
+    "suit_1": "Data Driven",
+    "suit_2": "Appeal",
+    "suit_3": "Earnest",
+    "intent_attack_range": {
+      "min": 1,
+      "max": 3
+    },
+    "intent_gain_range": {
+      "min": 2,
+      "max": 4
+    },
+    "intent_block_range": {
+      "min": 1,
+      "max": 3
+    }
+  },
+  {
+    "opp_id": "OP143",
+    "name": "Aiko Fujikawa",
+    "title": "Academic, Technology Research Consortium",
+    "gender": "F",
+    "party": null,
+    "party_acronym": null,
+    "affiliation": "BO16",
+    "role": "Technology Research Consortium Academic",
+    "stages": [
+      "ST447",
+      "ST448",
+      "ST449",
+      "ST450"
+    ],
+    "suit_1": "Data Driven",
+    "suit_2": "Earnest",
+    "suit_3": "Emotional",
+    "intent_attack_range": {
+      "min": 1,
+      "max": 3
+    },
+    "intent_gain_range": {
+      "min": 2,
+      "max": 4
+    },
+    "intent_block_range": {
+      "min": 1,
+      "max": 3
+    }
   }
 ]
