@@ -147,26 +147,23 @@ SKIP_GUEST_ORGS = {"BO01", "BO02", "BO17", "BO18", "BO31", "BO32"}   # parties, 
 SUIT_SETS = [("Earnest", "Appeal", "Data Driven"), ("Emotional", "Earnest", "Appeal"), ("Divisive", "Emotional", "Data Driven"), ("Data Driven", "Divisive", "Appeal")]
 
 
-def add_guests(w, spec, stage_ids, letter):
-    """Two placeholder guests for each side of the topic, from the organizations the topic names. They are logged as opponents (new OP rows,
-    placeholder names the Cameron can change) so their pictures can be drawn, and they may sit in every stage of the series. `letter` keeps
-    names apart between series ("A", "B"...). Returns the new ids."""
+def add_guests(w, spec, stage_ids, letter=None):
+    """Affiliated guests (Cameron, 2026-12-20): EXISTING opponents whose affiliation is one of the topic's organizations (up to two per
+    organization) also sit in every stage of the series. No new people are created; an organization with nobody listed simply adds
+    nobody. Returns the ids added."""
     sides = spec["sides"].replace(" ", "")
-    backers = [x[:-1] for x in sides.split(";") if x.endswith("+") and x[:-1] not in SKIP_GUEST_ORGS][:2]
-    opposers = [x[:-1] for x in sides.split(";") if x.endswith("-") and x[:-1] not in SKIP_GUEST_ORGS][:2]
-    top = _next_num(w, "Opponents", "A", "OP")
-    made = []
-    for n, org in enumerate(backers + opposers):
-        name = "%s Delegate %s" % (_org_name(org), letter)
-        if any(v.get("B") == name for k, v in w.rows("Opponents").items() if k > 1):
-            continue
-        top += 1
-        suits = SUIT_SETS[n % len(SUIT_SETS)]
-        w.append_row("Opponents", {"A": "OP%d" % top, "B": name, "C": "Delegate, %s" % _org_name(org), "D": "F" if n % 2 == 0 else "M",
-                                   "E": "N/A", "F": "N/A", "G": org, "H": "%s Delegate" % _org_name(org), "I": "; ".join(stage_ids),
-                                   "J": suits[0], "K": suits[1], "L": suits[2], "M": "1-3", "N": "2-4", "O": "1-3"})
-        made.append("OP%d" % top)
-    return made
+    orgs = [x[:-1] for x in sides.split(";") if x and x[:-1] not in SKIP_GUEST_ORGS]
+    opps = [o for o in json.load(open(os.path.join(ROOT, "data", "opponents.json"))) if o["name"] not in _protagonist_names()]
+    chosen = []
+    for org in orgs:
+        chosen += [o["opp_id"] for o in opps if o.get("affiliation") == org][:2]
+    for k, v in w.rows("Opponents").items():
+        if k > 1 and v.get("A") in chosen:
+            cur = [c for c in (v.get("I") or "").split("; ") if c]
+            add = [sid for sid in stage_ids if sid not in cur]
+            if add:
+                w.set_cell("Opponents", k, "I", "; ".join(cur + add))
+    return chosen
 
 
 def _override_cue(w, topic, who, suit, verb, lines):
@@ -277,7 +274,7 @@ def build(spec):
             if ch.get("starts"):
                 row["P"] = spec["level"]; row["N"] = spec["level"]
             w.append_row("Event Choices", row)
-    add_guests(w, spec, stage_ids, spec.get("guest_letter", "A"))
+    add_guests(w, spec, stage_ids)
     for (who, suit, verb), lines in spec.get("cue_overrides", {}).items():
         _override_cue(w, spec["topic"], who, suit, verb, lines)
     w.save()

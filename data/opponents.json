@@ -47,7 +47,9 @@
       "ST367",
       "ST446",
       "ST447",
-      "ST448"
+      "ST448",
+      "ST449",
+      "ST450"
     ],
     "suit_1": "Divisive",
     "suit_2": "Duplicitous",
@@ -1004,7 +1006,14 @@
       "ST198",
       "ST345",
       "ST438",
-      "ST443"
+      "ST443",
+      "ST444",
+      "ST445",
+      "ST446",
+      "ST447",
+      "ST448",
+      "ST449",
+      "ST450"
     ],
     "suit_1": "Earnest",
     "suit_2": "Divisive",
@@ -1051,7 +1060,10 @@
       "ST180",
       "ST198",
       "ST374",
-      "ST443"
+      "ST443",
+      "ST444",
+      "ST445",
+      "ST446"
     ],
     "suit_1": "Emotional",
     "suit_2": "Earnest",
@@ -1098,7 +1110,10 @@
       "ST180",
       "ST198",
       "ST273",
-      "ST443"
+      "ST443",
+      "ST444",
+      "ST445",
+      "ST446"
     ],
     "suit_1": "Emotional",
     "suit_2": "Divisive",
@@ -1286,7 +1301,10 @@
       "ST180",
       "ST198",
       "ST273",
-      "ST443"
+      "ST443",
+      "ST444",
+      "ST445",
+      "ST446"
     ],
     "suit_1": "Data Driven",
     "suit_2": "Appeal",
@@ -6208,7 +6226,9 @@
       "ST431",
       "ST446",
       "ST447",
-      "ST448"
+      "ST448",
+      "ST449",
+      "ST450"
     ],
     "suit_1": "Data Driven",
     "suit_2": "Divisive",
@@ -6630,7 +6650,11 @@
       "ST271",
       "ST348",
       "ST357",
-      "ST374"
+      "ST374",
+      "ST447",
+      "ST448",
+      "ST449",
+      "ST450"
     ],
     "suit_1": "Data Driven",
     "suit_2": "Appeal",
@@ -6732,7 +6756,10 @@
       "ST186",
       "ST233",
       "ST271",
-      "ST443"
+      "ST443",
+      "ST444",
+      "ST445",
+      "ST446"
     ],
     "suit_1": "Earnest",
     "suit_2": "Data Driven",
@@ -6823,7 +6850,14 @@
       "ST345",
       "ST357",
       "ST374",
-      "ST443"
+      "ST443",
+      "ST444",
+      "ST445",
+      "ST446",
+      "ST447",
+      "ST448",
+      "ST449",
+      "ST450"
     ],
     "suit_1": "Appeal",
     "suit_2": "Data Driven",
@@ -6888,7 +6922,14 @@
       "ST357",
       "ST374",
       "ST438",
-      "ST443"
+      "ST443",
+      "ST444",
+      "ST445",
+      "ST446",
+      "ST447",
+      "ST448",
+      "ST449",
+      "ST450"
     ],
     "suit_1": "Earnest",
     "suit_2": "Emotional",
@@ -7693,246 +7734,6 @@
     "intent_block_range": {
       "min": 2,
       "max": 4
-    }
-  },
-  {
-    "opp_id": "OP136",
-    "name": "Rural Revitalization Council Delegate A",
-    "title": "Delegate, Rural Revitalization Council",
-    "gender": "F",
-    "party": null,
-    "party_acronym": null,
-    "affiliation": "BO30",
-    "role": "Rural Revitalization Council Delegate",
-    "stages": [
-      "ST443",
-      "ST446"
-    ],
-    "suit_1": "Earnest",
-    "suit_2": "Appeal",
-    "suit_3": "Data Driven",
-    "intent_attack_range": {
-      "min": 1,
-      "max": 3
-    },
-    "intent_gain_range": {
-      "min": 2,
-      "max": 4
-    },
-    "intent_block_range": {
-      "min": 1,
-      "max": 3
-    }
-  },
-  {
-    "opp_id": "OP137",
-    "name": "Agricultural Cooperatives Delegate A",
-    "title": "Delegate, Agricultural Cooperatives",
-    "gender": "M",
-    "party": null,
-    "party_acronym": null,
-    "affiliation": "BO10",
-    "role": "Agricultural Cooperatives Delegate",
-    "stages": [
-      "ST443",
-      "ST446"
-    ],
-    "suit_1": "Emotional",
-    "suit_2": "Earnest",
-    "suit_3": "Appeal",
-    "intent_attack_range": {
-      "min": 1,
-      "max": 3
-    },
-    "intent_gain_range": {
-      "min": 2,
-      "max": 4
-    },
-    "intent_block_range": {
-      "min": 1,
-      "max": 3
-    }
-  },
-  {
-    "opp_id": "OP138",
-    "name": "Students United Delegate A",
-    "title": "Delegate, Students United",
-    "gender": "F",
-    "party": null,
-    "party_acronym": null,
-    "affiliation": "BO11",
-    "role": "Students United Delegate",
-    "stages": [
-      "ST443",
-      "ST446"
-    ],
-    "suit_1": "Divisive",
-    "suit_2": "Emotional",
-    "suit_3": "Data Driven",
-    "intent_attack_range": {
-      "min": 1,
-      "max": 3
-    },
-    "intent_gain_range": {
-      "min": 2,
-      "max": 4
-    },
-    "intent_block_range": {
-      "min": 1,
-      "max": 3
-    }
-  },
-  {
-    "opp_id": "OP139",
-    "name": "Urban Neighborhood Alliance Delegate A",
-    "title": "Delegate, Urban Neighborhood Alliance",
-    "gender": "M",
-    "party": null,
-    "party_acronym": null,
-    "affiliation": "BO27",
-    "role": "Urban Neighborhood Alliance Delegate",
-    "stages": [
-      "ST443",
-      "ST446"
-    ],
-    "suit_1": "Data Driven",
-    "suit_2": "Divisive",
-    "suit_3": "Appeal",
-    "intent_attack_range": {
-      "min": 1,
-      "max": 3
-    },
-    "intent_gain_range": {
-      "min": 2,
-      "max": 4
-    },
-    "intent_block_range": {
-      "min": 1,
-      "max": 3
-    }
-  },
-  {
-    "opp_id": "OP140",
-    "name": "Mayors' Network Delegate B",
-    "title": "Delegate, Mayors' Network",
-    "gender": "F",
-    "party": null,
-    "party_acronym": null,
-    "affiliation": "BO04",
-    "role": "Mayors' Network Delegate",
-    "stages": [
-      "ST447",
-      "ST448",
-      "ST449",
-      "ST450"
-    ],
-    "suit_1": "Earnest",
-    "suit_2": "Appeal",
-    "suit_3": "Data Driven",
-    "intent_attack_range": {
-      "min": 1,
-      "max": 3
-    },
-    "intent_gain_range": {
-      "min": 2,
-      "max": 4
-    },
-    "intent_block_range": {
-      "min": 1,
-      "max": 3
-    }
-  },
-  {
-    "opp_id": "OP141",
-    "name": "Chamber of Commerce Delegate B",
-    "title": "Delegate, Chamber of Commerce",
-    "gender": "M",
-    "party": null,
-    "party_acronym": null,
-    "affiliation": "BO05",
-    "role": "Chamber of Commerce Delegate",
-    "stages": [
-      "ST447",
-      "ST448",
-      "ST449",
-      "ST450"
-    ],
-    "suit_1": "Emotional",
-    "suit_2": "Earnest",
-    "suit_3": "Appeal",
-    "intent_attack_range": {
-      "min": 1,
-      "max": 3
-    },
-    "intent_gain_range": {
-      "min": 2,
-      "max": 4
-    },
-    "intent_block_range": {
-      "min": 1,
-      "max": 3
-    }
-  },
-  {
-    "opp_id": "OP142",
-    "name": "National Media Delegate B",
-    "title": "Delegate, National Media",
-    "gender": "F",
-    "party": null,
-    "party_acronym": null,
-    "affiliation": "BO08",
-    "role": "National Media Delegate",
-    "stages": [
-      "ST447",
-      "ST448",
-      "ST449",
-      "ST450"
-    ],
-    "suit_1": "Divisive",
-    "suit_2": "Emotional",
-    "suit_3": "Data Driven",
-    "intent_attack_range": {
-      "min": 1,
-      "max": 3
-    },
-    "intent_gain_range": {
-      "min": 2,
-      "max": 4
-    },
-    "intent_block_range": {
-      "min": 1,
-      "max": 3
-    }
-  },
-  {
-    "opp_id": "OP143",
-    "name": "Consumer Advocacy Network Delegate B",
-    "title": "Delegate, Consumer Advocacy Network",
-    "gender": "M",
-    "party": null,
-    "party_acronym": null,
-    "affiliation": "BO26",
-    "role": "Consumer Advocacy Network Delegate",
-    "stages": [
-      "ST447",
-      "ST448",
-      "ST449",
-      "ST450"
-    ],
-    "suit_1": "Data Driven",
-    "suit_2": "Divisive",
-    "suit_3": "Appeal",
-    "intent_attack_range": {
-      "min": 1,
-      "max": 3
-    },
-    "intent_gain_range": {
-      "min": 2,
-      "max": 4
-    },
-    "intent_block_range": {
-      "min": 1,
-      "max": 3
     }
   }
 ]

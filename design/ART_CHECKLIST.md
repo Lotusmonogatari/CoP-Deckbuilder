@@ -8,7 +8,7 @@ stands in for every expression.
 | Kind | Drawn |
 |---|---|
 | Protagonists | 24 / 28 |
-| Opponents | 218 / 715 |
+| Opponents | 218 / 675 |
 | Staff | 120 / 120 |
 | Visitors | 985 / 1100 |
 | Card art | 70 / 70 |
@@ -170,14 +170,6 @@ stands in for every expression.
 | OP133 | Isamu Takaoka | ✓ | ✓ | ✓ | ✓ | ✓ |
 | OP134 | Nobuko Ezaki | ✓ | ✓ | ✓ | ✓ | ✓ |
 | OP135 | Umi Sorazami | ✓ | ☐ | ☐ | ☐ | ☐ |
-| OP136 | Rural Revitalization Council Delegate A | ☐ | ☐ | ☐ | ☐ | ☐ |
-| OP137 | Agricultural Cooperatives Delegate A | ☐ | ☐ | ☐ | ☐ | ☐ |
-| OP138 | Students United Delegate A | ☐ | ☐ | ☐ | ☐ | ☐ |
-| OP139 | Urban Neighborhood Alliance Delegate A | ☐ | ☐ | ☐ | ☐ | ☐ |
-| OP140 | Mayors' Network Delegate B | ☐ | ☐ | ☐ | ☐ | ☐ |
-| OP141 | Chamber of Commerce Delegate B | ☐ | ☐ | ☐ | ☐ | ☐ |
-| OP142 | National Media Delegate B | ☐ | ☐ | ☐ | ☐ | ☐ |
-| OP143 | Consumer Advocacy Network Delegate B | ☐ | ☐ | ☐ | ☐ | ☐ |
 
 ## Staff — `assets/characters/staff/`
 

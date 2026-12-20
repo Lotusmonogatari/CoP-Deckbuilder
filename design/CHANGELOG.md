@@ -4058,6 +4058,6 @@ All wording is a draft for Cameron. Quick tier: `test_topic_levels`, `test_stage
 |---|---|
 | Lines | Cameron's eight rewordings applied: the bear count and patrol questions, the permit-authority question, the bear and permit "Divisive block" player lines, the permit "Earnest attack" and "Emotional gain" lines. |
 | Bear committees | The study session and the hearing now draw Environment and Agriculture committee members only. |
-| Guests | Each series gets four placeholder guest delegates (two per side, from the topic's own organizations), added as opponents OP136 to OP143 so their pictures can be drawn; they appear in `design/ART_CHECKLIST.md`. Names are placeholders ("... Delegate A/B") for Cameron to replace. The builder (`tools/topic_series.py`) now adds guests and accepts per-topic cue overrides for every later series. |
+| Guests | Affiliated guests are EXISTING opponents (up to two per organization the topic names) who also sit in every stage of the series; no new people are created (Cameron, 2026-12-20: the placeholder "Delegate A/B" rows first added were removed again). The builder (`tools/topic_series.py`) does this for every later series and accepts per-topic cue overrides. |
 
 Quick tier: topic, transition and question GUT tests; `tools/content_tests.sh` (1,193 passing). Not run: the full gate.
