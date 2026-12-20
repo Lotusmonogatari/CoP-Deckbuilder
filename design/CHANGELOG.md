@@ -4115,3 +4115,15 @@ Checks: export "No errors"; topic cue stance, topic level, question, spoken-word
 ## 2026-12-20: Appeal, Duplicitous and Divisive second pass, pilot on three topics (DRAFT)
 
 TP14 (sake), TP26 (permits) and TP37 (health devices): Appeal lines no longer all open "Friends," and end in a question; Duplicitous lines use varied shapes and keep every claim exactly as written (Cameron: do not touch the invented claims); Divisive lines attack the other side's motives (their next election, lobbyists, donors). Ally lines (Cue 5) unchanged. 108 player and 108 opponent lines. The other 49 topics are not yet done. Checks: export "No errors"; `tools/content_tests.sh` 1,197 passing.
+
+## 2026-12-20: Appeal, Duplicitous and Divisive second pass for the other 49 topics (DRAFT)
+
+Done by rule, not by hand, so the claims stay exactly as written (Cameron: do not touch the invented claims): 876 player rows and 427 opponent rows (4,336 lines; Ally lines and TP01's stage-specific rows untouched).
+
+| Suit | What the rule does |
+|---|---|
+| Appeal | "Friends," is dropped or swapped for Neighbors, Colleagues or nothing; a stock closing question of four words or fewer is cut from the first and third lines. |
+| Duplicitous | "I hear", "I'm told", "I'd never say", "I couldn't possibly say" and their kin are replaced by rotating openers (Word is, One hears, Rumor has it, Apparently, So I gather, It is not my place to say, Far be it from me to say). The claim in each line is unchanged. |
+| Divisive | The last Against/attack line of each row is replaced from three shared pools of 30 lines (attack, gain, block) that attack the other side's motives and name no organization, so they repeat across topics (Cameron OK'd reuse). |
+
+Checks: export "No errors"; `tools/content_tests.sh` 1,197 passing. Not run: the full gate; a read of every line in play.
