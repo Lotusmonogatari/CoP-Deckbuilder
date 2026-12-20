@@ -3985,3 +3985,7 @@ Also: the member-visit rooms ST260 and ST261 draw their fighters from each level
 ## 2026-12-19: Event promise texts rewritten as short scenes (draft)
 
 All 32 "Promise Kept Text" cells in Event Choices now follow Cameron's five-part shape: restate the commitment, name who is involved (the organization or a local branch), reflect the tension in a fresh way, describe the player's actions, then the payoff. Hours and items match each choice's Commitment. Wording only; no mechanics changed. All lines are drafts for Cameron to rewrite. Checked at the No-checks tier (export says "No errors"; wording snapshot refreshed).
+
+## 2026-12-19: Visitor "Fund…" choices rewritten as active steps, tranche 1 of 4 (draft)
+
+135 of the 532 visitor choices that began "Fund…", "Finance…" or "Subsidize…" now name something the player does: refer a proposal to the Committee on Finance, send a proposal to a city, town or prefectural budget office, help an organization apply for a grant (Hours 3), or offer ¥20,000–¥50,000 from office funds (Funds plus Hours 1). Referrals and proposals cost Hours 2. Effects and the correct-answer marks are unchanged. Choices that already had a cost kept it. Checked at the Quick tier: content tests (1,177) and the Office Hours engine test pass. All lines are drafts for Cameron.
