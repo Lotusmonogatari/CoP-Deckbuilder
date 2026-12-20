@@ -4111,3 +4111,7 @@ Checks: the new test (4), opponent cue, member stance, bill stance, topic level 
 | Wording | S3311 and S3590 made neutral ("my child"), at Cameron's say-so. |
 
 Checks: export "No errors"; topic cue stance, topic level, question, spoken-words, opponent cue and genderless tests; `tools/content_tests.sh` (1,197 passing). Not run: the full gate. Next: a second pass on Appeal, Duplicitous and Divisive lines.
+
+## 2026-12-20: Appeal, Duplicitous and Divisive second pass, pilot on three topics (DRAFT)
+
+TP14 (sake), TP26 (permits) and TP37 (health devices): Appeal lines no longer all open "Friends," and end in a question; Duplicitous lines use varied shapes and keep every claim exactly as written (Cameron: do not touch the invented claims); Divisive lines attack the other side's motives (their next election, lobbyists, donors). Ally lines (Cue 5) unchanged. 108 player and 108 opponent lines. The other 49 topics are not yet done. Checks: export "No errors"; `tools/content_tests.sh` 1,197 passing.
