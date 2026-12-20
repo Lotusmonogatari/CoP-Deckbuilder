@@ -55,6 +55,9 @@ var _dossier: Overlay = null
 ## big the column squeezes its slot and the text lies over the lower part of the picture; the
 ## page scrolls only if it is still too tall (panel P3, 2026-11-17).
 const PORTRAIT_SLOT_FLOOR := 200.0
+## The size of each full figure on a topic level's side pick (base 1080 x 2340).
+const TOPIC_FIGURE_WIDTH := 480.0
+const TOPIC_FIGURE_HEIGHT := 900.0
 var _portrait_behind: PortraitBehind
 
 
@@ -211,8 +214,12 @@ func _show_lean_choice() -> void:
 	_stance_note().text = "\n".join(note)
 	_stance_note().visible = not _stance_note().text.is_empty()
 	var own_party := DataDB.get_party(str(DataDB.player.get("party", "")))
-	# A topic has no party line to stand on, so its buttons show the player's own face (Cameron, 2026-12-20); a bill shows the party leader.
-	var leader_id := str(DataDB.player.get("player_id", "")) if bool(_bill.get("is_topic", false)) else str(own_party.get("leader_opp_id", ""))
+	# A topic has no party line to stand on, so the choice is made by the player's own full-size figure (Cameron, 2026-12-20): gaining for
+	# Support, attacking for Oppose, as in a fight. The speaker's neutral picture steps aside; the art is the hero of the screen.
+	if bool(_bill.get("is_topic", false)):
+		_show_topic_figures()
+		return
+	var leader_id := str(own_party.get("leader_opp_id", ""))
 	_support_portrait.art_id = leader_id
 	_support_portrait.expression = "neutral"
 	_oppose_portrait.art_id = leader_id
@@ -228,6 +235,24 @@ func _show_lean_choice() -> void:
 			var disc := PartyDiscView.build(own_party, 160.0)
 			portrait.get_parent().add_child(disc)
 			portrait.get_parent().move_child(disc, 0)
+	_lean_row.visible = true
+
+
+## The side pick of a topic level: the player's full figure over each button, gaining over Support and attacking over Oppose.
+func _show_topic_figures() -> void:
+	_portrait.visible = false
+	_name_label.visible = false
+	var player_id := str(DataDB.player.get("player_id", ""))
+	var figures := [[_support_portrait, ArtLoader.GAINING], [_oppose_portrait, ArtLoader.ATTACKING]]
+	for pair: Array in figures:
+		var figure: PlaceholderArt = pair[0]
+		var disc := figure.get_parent().get_node_or_null("Disc")
+		if disc != null:
+			disc.free()
+		figure.art_id = player_id
+		figure.expression = str(pair[1])
+		figure.custom_minimum_size = Vector2(TOPIC_FIGURE_WIDTH, TOPIC_FIGURE_HEIGHT)
+		figure.visible = true
 	_lean_row.visible = true
 
 
