@@ -18,9 +18,13 @@ static func largest_size(base_size: int, floor_size: int, max_lines: int, lines_
 
 
 ## Fits `label` to `max_lines`. Call it after the text is set (and, for a label whose width is not known yet, after layout: call_deferred).
-static func fit(label: Label, max_lines: int) -> void:
-	if not is_instance_valid(label):
+## `target` has no class on purpose (a Variant): a deferred call whose label was freed before it ran (a screen closed or a test ended) is
+## refused by the engine before this body starts if the parameter is typed Label or even Object ("Cannot convert argument 1 from Object to
+## Object"), so the is_instance_valid guard below could never run. An untyped parameter lets the guard do its job (2026-12-20).
+static func fit(target: Variant, max_lines: int) -> void:
+	if not is_instance_valid(target) or not (target is Label):
 		return
+	var label := target as Label
 	if label.has_theme_font_size_override("font_size"):
 		label.remove_theme_font_size_override("font_size")
 	var base := label.get_theme_font_size("font_size")

@@ -4086,3 +4086,7 @@ Quick tier after each batch: topic, transition, question, gated-level and spoken
 | Weekend test | The "no travel at the weekend" test now switches the house rule off first, since weekend travel is on. |
 
 Checks: the whole GUT suite (3,371 tests) and the five click tests that touch levels; content tests. Not run: `tools/verify.sh` (the full gate).
+
+## 2026-12-20: The press-flash test error fixed at its source
+
+`test_press_flash` failed only in a full run with "Error calling deferred method 'fit': Cannot convert argument 1 from Object to Object". It was not the press flash: an earlier test closed a battle screen while `OpponentPresenter` still had a deferred `LineFit.fit(label, ...)` queued, and the engine refuses a deferred call whose label has been freed whenever the parameter is typed (Label or Object), so the function's own freed-label guard never ran. The error landed on whichever test was running next. `LineFit.fit` now takes an untyped first parameter and checks it itself. This could also have shown in play when a screen closed quickly. Whole suite: 3,370 passing, 0 failing (the one risky test, the blunder handler, is long-standing and asserts nothing).
