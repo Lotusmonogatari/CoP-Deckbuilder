@@ -4100,3 +4100,14 @@ Checks: the whole GUT suite (3,371 tests) and the five click tests that touch le
 | Opponent cues | **Was broken, now fixed.** `OpponentCues` looked a topic up among the Floor Vote bills, found nothing, and so gave every opponent only neutral lines; For and Against lines were never heard in a topic. It now reads the topic row, so an opponent's side follows their organization (a backer's person argues For, an opposing organization's person Against, each toward a player on the other side). |
 
 Checks: the new test (4), opponent cue, member stance, bill stance, topic level and real-battle tests. Not run: the full suite, `tools/content_tests.sh`.
+
+## 2026-12-20: Content team's topic cue pass imported (DRAFT)
+
+| Part | What changed |
+|---|---|
+| Player cues | All 52 topics: 954 existing rows became the Support rows (Stance set) and 954 Oppose rows were added (PL9745 on). |
+| Opponent cues | 954 rows rewritten with a Side on each line (Cue 1-2 For, 3-4 Against, 5 Ally). |
+| Questions | 12 added (S11503 to S11514); 7 bear questions moved off the crowded first stage. |
+| Wording | S3311 and S3590 made neutral ("my child"), at Cameron's say-so. |
+
+Checks: export "No errors"; topic cue stance, topic level, question, spoken-words, opponent cue and genderless tests; `tools/content_tests.sh` (1,197 passing). Not run: the full gate. Next: a second pass on Appeal, Duplicitous and Divisive lines.
