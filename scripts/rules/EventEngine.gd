@@ -67,6 +67,59 @@ static func _cooldown_over(event: Dictionary, ctx: Dictionary) -> bool:
 	return int(ctx.get("now", 0)) - int(last[id]) >= cooldown
 
 
+## How many times an event may come back after its first showing (Events tab, Is Repeatable, Cameron 2026-12-20):
+## "No" is 0 (once per run), a number N is N repeats, and a blank is 0 for a Random event (it arrives once) and
+## unlimited for any other trigger. -1 means no limit.
+static func repeats_allowed(event: Dictionary) -> int:
+	var raw: Variant = event.get("is_repeatable")
+	if raw == null or str(raw).strip_edges().is_empty():
+		return 0 if str(event.get("trigger", "")) == "Random" else -1
+	var text := str(raw).strip_edges().to_lower()
+	if text == "no":
+		return 0
+	return maxi(int(float(text)), 0) if text.is_valid_float() else 0
+
+
+## Times the run has already shown this event. An event shown before the fire log existed counts once.
+static func times_fired(event: Dictionary, ctx: Dictionary) -> int:
+	var id := str(event.get("event_id", ""))
+	var logged := int(((ctx.get("fired", {}) as Dictionary).get(id, {}) as Dictionary).get("count", 0))
+	if logged == 0 and (ctx.get("last_at", {}) as Dictionary).has(id):
+		return 1
+	return logged
+
+
+## The Repeat limit and the Repeat Duration Gap (weeks between showings).
+static func _repeat_ok(event: Dictionary, ctx: Dictionary) -> bool:
+	var fired := times_fired(event, ctx)
+	if fired <= 0:
+		return true
+	var allowed := repeats_allowed(event)
+	if allowed >= 0 and fired > allowed:
+		return false
+	var gap: Variant = event.get("repeat_gap_weeks")
+	if gap != null and ctx.has("today"):
+		var id := str(event.get("event_id", ""))
+		var last_day := int(((ctx.get("fired", {}) as Dictionary).get(id, {}) as Dictionary).get("last_day", -1))
+		if last_day >= 0 and int(ctx["today"]) - last_day < int(gap) * 7:
+			return false
+	return true
+
+
+## Activation Duration, "YY.MM.DD to YY.MM.DD": the event may arrive only on days inside it (blank = always).
+static func _active_today(event: Dictionary, ctx: Dictionary) -> bool:
+	var raw: Variant = event.get("activation_duration")
+	if raw == null or not ctx.has("today"):
+		return true
+	var parts := str(raw).split(" to ")
+	if parts.size() != 2:
+		return true
+	var first := WeekCalendar.parse_date(parts[0].strip_edges())
+	var last := WeekCalendar.parse_date(parts[1].strip_edges())
+	var today := int(ctx["today"])
+	return (first < 0 or today >= first) and (last < 0 or today <= last)
+
+
 ## Why a bought event cannot be arranged now, as a code, or "" when it can.
 static func refusal(event: Dictionary, ctx: Dictionary) -> String:
 	var weekend := bool(ctx.get("weekend", false))
@@ -77,6 +130,8 @@ static func refusal(event: Dictionary, ctx: Dictionary) -> String:
 	if weekend and hours_of(event) > int(ctx.get("hours_left", 0)):
 		return REFUSE_HOURS
 	if not _cooldown_over(event, ctx):
+		return REFUSE_COOLDOWN
+	if not _repeat_ok(event, ctx) or not _active_today(event, ctx):
 		return REFUSE_COOLDOWN
 	var cost_funds: Variant = event.get("cost_funds")
 	if cost_funds != null and int(ctx.get("funds", 0)) < int(cost_funds):
@@ -99,6 +154,8 @@ static func eligible_random(events: Array, ctx: Dictionary) -> Array:
 		if int(event.get("weight", 0) if event.get("weight") != null else 0) <= 0:
 			continue
 		if not available_now(event, weekend) or not _cooldown_over(event, ctx):
+			continue
+		if not _repeat_ok(event, ctx) or not _active_today(event, ctx):
 			continue
 		if ctx.has("month") and not Seasons.in_season(event, int(ctx["month"]), ctx.get("seasons", {})):
 			continue

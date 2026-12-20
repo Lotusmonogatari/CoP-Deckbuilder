@@ -22,7 +22,10 @@
     "location": "District",
     "needs_place": null,
     "lead_organizations": null,
-    "after_law": null
+    "after_law": null,
+    "is_repeatable": "No",
+    "activation_duration": null,
+    "repeat_gap_weeks": null
   },
   {
     "event_id": "EV02",
@@ -51,7 +54,10 @@
     "lead_organizations": [
       "BO19"
     ],
-    "after_law": null
+    "after_law": null,
+    "is_repeatable": "No",
+    "activation_duration": null,
+    "repeat_gap_weeks": null
   },
   {
     "event_id": "EV03",
@@ -74,7 +80,10 @@
     "location": "Either",
     "needs_place": null,
     "lead_organizations": null,
-    "after_law": null
+    "after_law": null,
+    "is_repeatable": null,
+    "activation_duration": null,
+    "repeat_gap_weeks": null
   },
   {
     "event_id": "EV04",
@@ -97,7 +106,10 @@
     "location": "Capitol",
     "needs_place": null,
     "lead_organizations": null,
-    "after_law": null
+    "after_law": null,
+    "is_repeatable": null,
+    "activation_duration": null,
+    "repeat_gap_weeks": null
   },
   {
     "event_id": "EV05",
@@ -120,7 +132,10 @@
     "location": "District",
     "needs_place": null,
     "lead_organizations": null,
-    "after_law": null
+    "after_law": null,
+    "is_repeatable": null,
+    "activation_duration": null,
+    "repeat_gap_weeks": null
   },
   {
     "event_id": "EV06",
@@ -143,7 +158,10 @@
     "location": "District",
     "needs_place": null,
     "lead_organizations": null,
-    "after_law": null
+    "after_law": null,
+    "is_repeatable": null,
+    "activation_duration": null,
+    "repeat_gap_weeks": null
   },
   {
     "event_id": "EV11",
@@ -166,7 +184,10 @@
     "location": "Capitol",
     "needs_place": null,
     "lead_organizations": null,
-    "after_law": null
+    "after_law": null,
+    "is_repeatable": "No",
+    "activation_duration": null,
+    "repeat_gap_weeks": null
   },
   {
     "event_id": "EV12",
@@ -191,7 +212,10 @@
       "station"
     ],
     "lead_organizations": null,
-    "after_law": null
+    "after_law": null,
+    "is_repeatable": "No",
+    "activation_duration": null,
+    "repeat_gap_weeks": null
   },
   {
     "event_id": "EV13",
@@ -216,7 +240,10 @@
       "festival"
     ],
     "lead_organizations": null,
-    "after_law": null
+    "after_law": null,
+    "is_repeatable": "No",
+    "activation_duration": null,
+    "repeat_gap_weeks": null
   },
   {
     "event_id": "EV14",
@@ -239,7 +266,10 @@
     "location": "Either",
     "needs_place": null,
     "lead_organizations": null,
-    "after_law": null
+    "after_law": null,
+    "is_repeatable": "No",
+    "activation_duration": null,
+    "repeat_gap_weeks": null
   },
   {
     "event_id": "EV15",
@@ -262,7 +292,10 @@
     "location": "District",
     "needs_place": null,
     "lead_organizations": null,
-    "after_law": null
+    "after_law": null,
+    "is_repeatable": "No",
+    "activation_duration": null,
+    "repeat_gap_weeks": null
   },
   {
     "event_id": "EV16",
@@ -285,7 +318,10 @@
     "location": "Capitol",
     "needs_place": null,
     "lead_organizations": null,
-    "after_law": null
+    "after_law": null,
+    "is_repeatable": "No",
+    "activation_duration": null,
+    "repeat_gap_weeks": null
   },
   {
     "event_id": "EV17",
@@ -310,7 +346,10 @@
       "landmark"
     ],
     "lead_organizations": null,
-    "after_law": null
+    "after_law": null,
+    "is_repeatable": "No",
+    "activation_duration": null,
+    "repeat_gap_weeks": null
   },
   {
     "event_id": "EV18",
@@ -333,7 +372,10 @@
     "location": "Capitol",
     "needs_place": null,
     "lead_organizations": null,
-    "after_law": null
+    "after_law": null,
+    "is_repeatable": "No",
+    "activation_duration": null,
+    "repeat_gap_weeks": null
   },
   {
     "event_id": "EV19",
@@ -356,7 +398,10 @@
     "location": "District",
     "needs_place": null,
     "lead_organizations": null,
-    "after_law": null
+    "after_law": null,
+    "is_repeatable": "No",
+    "activation_duration": null,
+    "repeat_gap_weeks": null
   },
   {
     "event_id": "EV20",
@@ -381,7 +426,10 @@
       "travel_route"
     ],
     "lead_organizations": null,
-    "after_law": null
+    "after_law": null,
+    "is_repeatable": "No",
+    "activation_duration": null,
+    "repeat_gap_weeks": null
   },
   {
     "event_id": "EV21",
@@ -404,7 +452,10 @@
     "location": "District",
     "needs_place": null,
     "lead_organizations": null,
-    "after_law": null
+    "after_law": null,
+    "is_repeatable": "No",
+    "activation_duration": null,
+    "repeat_gap_weeks": null
   },
   {
     "event_id": "EV22",
@@ -427,7 +478,10 @@
     "location": "Capitol",
     "needs_place": null,
     "lead_organizations": null,
-    "after_law": null
+    "after_law": null,
+    "is_repeatable": "No",
+    "activation_duration": null,
+    "repeat_gap_weeks": null
   },
   {
     "event_id": "EV23",
@@ -450,7 +504,10 @@
     "location": "Capitol",
     "needs_place": null,
     "lead_organizations": null,
-    "after_law": null
+    "after_law": null,
+    "is_repeatable": "No",
+    "activation_duration": null,
+    "repeat_gap_weeks": null
   },
   {
     "event_id": "EV24",
@@ -475,7 +532,10 @@
       "school"
     ],
     "lead_organizations": null,
-    "after_law": null
+    "after_law": null,
+    "is_repeatable": "No",
+    "activation_duration": null,
+    "repeat_gap_weeks": null
   },
   {
     "event_id": "EV25",
@@ -498,7 +558,10 @@
     "location": "Capitol",
     "needs_place": null,
     "lead_organizations": null,
-    "after_law": null
+    "after_law": null,
+    "is_repeatable": "No",
+    "activation_duration": null,
+    "repeat_gap_weeks": null
   },
   {
     "event_id": "EV26",
@@ -523,7 +586,10 @@
       "onsen_town"
     ],
     "lead_organizations": null,
-    "after_law": null
+    "after_law": null,
+    "is_repeatable": "No",
+    "activation_duration": null,
+    "repeat_gap_weeks": null
   },
   {
     "event_id": "EV27",
@@ -548,7 +614,10 @@
       "harbor"
     ],
     "lead_organizations": null,
-    "after_law": null
+    "after_law": null,
+    "is_repeatable": "No",
+    "activation_duration": null,
+    "repeat_gap_weeks": null
   },
   {
     "event_id": "EV31",
@@ -571,7 +640,10 @@
     "location": "District",
     "needs_place": null,
     "lead_organizations": null,
-    "after_law": null
+    "after_law": null,
+    "is_repeatable": null,
+    "activation_duration": null,
+    "repeat_gap_weeks": null
   },
   {
     "event_id": "EV32",
@@ -594,7 +666,10 @@
     "location": "District",
     "needs_place": null,
     "lead_organizations": null,
-    "after_law": null
+    "after_law": null,
+    "is_repeatable": null,
+    "activation_duration": null,
+    "repeat_gap_weeks": null
   },
   {
     "event_id": "EV33",
@@ -617,7 +692,10 @@
     "location": "Either",
     "needs_place": null,
     "lead_organizations": null,
-    "after_law": null
+    "after_law": null,
+    "is_repeatable": null,
+    "activation_duration": null,
+    "repeat_gap_weeks": null
   },
   {
     "event_id": "EV34",
@@ -640,7 +718,10 @@
     "location": "District",
     "needs_place": null,
     "lead_organizations": null,
-    "after_law": null
+    "after_law": null,
+    "is_repeatable": null,
+    "activation_duration": null,
+    "repeat_gap_weeks": null
   },
   {
     "event_id": "EV35",
@@ -665,7 +746,10 @@
       "festival"
     ],
     "lead_organizations": null,
-    "after_law": null
+    "after_law": null,
+    "is_repeatable": null,
+    "activation_duration": null,
+    "repeat_gap_weeks": null
   },
   {
     "event_id": "EV36",
@@ -688,7 +772,10 @@
     "location": "Either",
     "needs_place": null,
     "lead_organizations": null,
-    "after_law": null
+    "after_law": null,
+    "is_repeatable": "No",
+    "activation_duration": null,
+    "repeat_gap_weeks": null
   },
   {
     "event_id": "EV37",
@@ -713,7 +800,10 @@
       "school"
     ],
     "lead_organizations": null,
-    "after_law": null
+    "after_law": null,
+    "is_repeatable": "No",
+    "activation_duration": null,
+    "repeat_gap_weeks": null
   },
   {
     "event_id": "EV38",
@@ -736,7 +826,10 @@
     "location": "District",
     "needs_place": null,
     "lead_organizations": null,
-    "after_law": null
+    "after_law": null,
+    "is_repeatable": "No",
+    "activation_duration": null,
+    "repeat_gap_weeks": null
   },
   {
     "event_id": "EV39",
@@ -761,7 +854,10 @@
       "market"
     ],
     "lead_organizations": null,
-    "after_law": null
+    "after_law": null,
+    "is_repeatable": "No",
+    "activation_duration": null,
+    "repeat_gap_weeks": null
   },
   {
     "event_id": "EV40",
@@ -784,7 +880,10 @@
     "location": "District",
     "needs_place": null,
     "lead_organizations": null,
-    "after_law": null
+    "after_law": null,
+    "is_repeatable": "No",
+    "activation_duration": null,
+    "repeat_gap_weeks": null
   },
   {
     "event_id": "EV41",
@@ -809,7 +908,10 @@
     "location": "District",
     "needs_place": null,
     "lead_organizations": null,
-    "after_law": null
+    "after_law": null,
+    "is_repeatable": "No",
+    "activation_duration": null,
+    "repeat_gap_weeks": null
   },
   {
     "event_id": "EV42",
@@ -838,7 +940,10 @@
       "school"
     ],
     "lead_organizations": null,
-    "after_law": null
+    "after_law": null,
+    "is_repeatable": "No",
+    "activation_duration": null,
+    "repeat_gap_weeks": null
   },
   {
     "event_id": "EV43",
@@ -861,7 +966,10 @@
     "location": "Either",
     "needs_place": null,
     "lead_organizations": null,
-    "after_law": null
+    "after_law": null,
+    "is_repeatable": "No",
+    "activation_duration": null,
+    "repeat_gap_weeks": null
   },
   {
     "event_id": "EV44",
@@ -886,7 +994,10 @@
     "lead_organizations": [
       "BO01"
     ],
-    "after_law": null
+    "after_law": null,
+    "is_repeatable": "No",
+    "activation_duration": null,
+    "repeat_gap_weeks": null
   },
   {
     "event_id": "EV45",
@@ -909,7 +1020,10 @@
     "location": "Capitol",
     "needs_place": null,
     "lead_organizations": null,
-    "after_law": null
+    "after_law": null,
+    "is_repeatable": "No",
+    "activation_duration": null,
+    "repeat_gap_weeks": null
   },
   {
     "event_id": "EV46",
@@ -932,7 +1046,10 @@
     "location": "Capitol",
     "needs_place": null,
     "lead_organizations": null,
-    "after_law": null
+    "after_law": null,
+    "is_repeatable": "No",
+    "activation_duration": null,
+    "repeat_gap_weeks": null
   },
   {
     "event_id": "EV47",
@@ -955,7 +1072,10 @@
     "location": "Capitol",
     "needs_place": null,
     "lead_organizations": null,
-    "after_law": null
+    "after_law": null,
+    "is_repeatable": null,
+    "activation_duration": null,
+    "repeat_gap_weeks": null
   },
   {
     "event_id": "EV48",
@@ -984,7 +1104,10 @@
       "landmark"
     ],
     "lead_organizations": null,
-    "after_law": null
+    "after_law": null,
+    "is_repeatable": "No",
+    "activation_duration": null,
+    "repeat_gap_weeks": null
   },
   {
     "event_id": "EV49",
@@ -1012,7 +1135,10 @@
       "ainu_site"
     ],
     "lead_organizations": null,
-    "after_law": null
+    "after_law": null,
+    "is_repeatable": "No",
+    "activation_duration": null,
+    "repeat_gap_weeks": null
   },
   {
     "event_id": "EV50",
@@ -1037,7 +1163,10 @@
       "ainu_site"
     ],
     "lead_organizations": null,
-    "after_law": null
+    "after_law": null,
+    "is_repeatable": "No",
+    "activation_duration": null,
+    "repeat_gap_weeks": null
   },
   {
     "event_id": "EV51",
@@ -1060,7 +1189,10 @@
     "location": "District",
     "needs_place": null,
     "lead_organizations": null,
-    "after_law": null
+    "after_law": null,
+    "is_repeatable": "No",
+    "activation_duration": null,
+    "repeat_gap_weeks": null
   },
   {
     "event_id": "EV52",
@@ -1087,7 +1219,10 @@
     "lead_organizations": [
       "BO11"
     ],
-    "after_law": null
+    "after_law": null,
+    "is_repeatable": "No",
+    "activation_duration": null,
+    "repeat_gap_weeks": null
   },
   {
     "event_id": "EV53",
@@ -1114,7 +1249,10 @@
     "lead_organizations": [
       "BO07"
     ],
-    "after_law": null
+    "after_law": null,
+    "is_repeatable": "No",
+    "activation_duration": null,
+    "repeat_gap_weeks": null
   },
   {
     "event_id": "EV54",
@@ -1139,7 +1277,10 @@
     "lead_organizations": [
       "BO05"
     ],
-    "after_law": null
+    "after_law": null,
+    "is_repeatable": "No",
+    "activation_duration": null,
+    "repeat_gap_weeks": null
   },
   {
     "event_id": "EV55",
@@ -1162,7 +1303,10 @@
     "location": "Capitol",
     "needs_place": null,
     "lead_organizations": null,
-    "after_law": null
+    "after_law": null,
+    "is_repeatable": "No",
+    "activation_duration": null,
+    "repeat_gap_weeks": null
   },
   {
     "event_id": "EV56",
@@ -1189,7 +1333,10 @@
       "farmland"
     ],
     "lead_organizations": null,
-    "after_law": null
+    "after_law": null,
+    "is_repeatable": "No",
+    "activation_duration": null,
+    "repeat_gap_weeks": null
   },
   {
     "event_id": "EV57",
@@ -1214,7 +1361,10 @@
       "market"
     ],
     "lead_organizations": null,
-    "after_law": null
+    "after_law": null,
+    "is_repeatable": "No",
+    "activation_duration": null,
+    "repeat_gap_weeks": null
   },
   {
     "event_id": "EV58",
@@ -1241,7 +1391,10 @@
     "lead_organizations": [
       "BO14"
     ],
-    "after_law": null
+    "after_law": null,
+    "is_repeatable": "No",
+    "activation_duration": null,
+    "repeat_gap_weeks": null
   },
   {
     "event_id": "EV59",
@@ -1266,7 +1419,10 @@
     "lead_organizations": [
       "BO23"
     ],
-    "after_law": null
+    "after_law": null,
+    "is_repeatable": "No",
+    "activation_duration": null,
+    "repeat_gap_weeks": null
   },
   {
     "event_id": "EV60",
@@ -1291,7 +1447,10 @@
     "lead_organizations": [
       "BO24"
     ],
-    "after_law": null
+    "after_law": null,
+    "is_repeatable": "No",
+    "activation_duration": null,
+    "repeat_gap_weeks": null
   },
   {
     "event_id": "EV61",
@@ -1316,7 +1475,10 @@
     "lead_organizations": [
       "BO26"
     ],
-    "after_law": null
+    "after_law": null,
+    "is_repeatable": "No",
+    "activation_duration": null,
+    "repeat_gap_weeks": null
   },
   {
     "event_id": "EV62",
@@ -1339,7 +1501,10 @@
     "location": "District",
     "needs_place": null,
     "lead_organizations": null,
-    "after_law": null
+    "after_law": null,
+    "is_repeatable": null,
+    "activation_duration": null,
+    "repeat_gap_weeks": null
   },
   {
     "event_id": "EV63",
@@ -1364,7 +1529,10 @@
       "harbor"
     ],
     "lead_organizations": null,
-    "after_law": null
+    "after_law": null,
+    "is_repeatable": null,
+    "activation_duration": null,
+    "repeat_gap_weeks": null
   },
   {
     "event_id": "EV64",
@@ -1387,7 +1555,10 @@
     "location": "Capitol",
     "needs_place": null,
     "lead_organizations": null,
-    "after_law": null
+    "after_law": null,
+    "is_repeatable": null,
+    "activation_duration": null,
+    "repeat_gap_weeks": null
   },
   {
     "event_id": "EV65",
@@ -1410,7 +1581,10 @@
     "location": "District",
     "needs_place": null,
     "lead_organizations": null,
-    "after_law": null
+    "after_law": null,
+    "is_repeatable": "No",
+    "activation_duration": null,
+    "repeat_gap_weeks": null
   },
   {
     "event_id": "EV66",
@@ -1435,7 +1609,10 @@
     "location": "District",
     "needs_place": null,
     "lead_organizations": null,
-    "after_law": null
+    "after_law": null,
+    "is_repeatable": "No",
+    "activation_duration": null,
+    "repeat_gap_weeks": null
   },
   {
     "event_id": "EV67",
@@ -1460,7 +1637,10 @@
     "location": "District",
     "needs_place": null,
     "lead_organizations": null,
-    "after_law": null
+    "after_law": null,
+    "is_repeatable": "No",
+    "activation_duration": null,
+    "repeat_gap_weeks": null
   },
   {
     "event_id": "EV68",
@@ -1483,7 +1663,10 @@
     "location": "District",
     "needs_place": null,
     "lead_organizations": null,
-    "after_law": null
+    "after_law": null,
+    "is_repeatable": "No",
+    "activation_duration": null,
+    "repeat_gap_weeks": null
   },
   {
     "event_id": "EV69",
@@ -1511,7 +1694,10 @@
       "farmland"
     ],
     "lead_organizations": null,
-    "after_law": null
+    "after_law": null,
+    "is_repeatable": "No",
+    "activation_duration": null,
+    "repeat_gap_weeks": null
   },
   {
     "event_id": "EV70",
@@ -1534,7 +1720,10 @@
     "location": "District",
     "needs_place": null,
     "lead_organizations": null,
-    "after_law": null
+    "after_law": null,
+    "is_repeatable": "No",
+    "activation_duration": null,
+    "repeat_gap_weeks": null
   },
   {
     "event_id": "EV71",
@@ -1559,7 +1748,10 @@
     "lead_organizations": [
       "BO03"
     ],
-    "after_law": null
+    "after_law": null,
+    "is_repeatable": "No",
+    "activation_duration": null,
+    "repeat_gap_weeks": null
   },
   {
     "event_id": "EV72",
@@ -1584,7 +1776,10 @@
     "location": "District",
     "needs_place": null,
     "lead_organizations": null,
-    "after_law": null
+    "after_law": null,
+    "is_repeatable": "No",
+    "activation_duration": null,
+    "repeat_gap_weeks": null
   },
   {
     "event_id": "EV73",
@@ -1607,7 +1802,10 @@
     "location": "District",
     "needs_place": null,
     "lead_organizations": null,
-    "after_law": null
+    "after_law": null,
+    "is_repeatable": "No",
+    "activation_duration": null,
+    "repeat_gap_weeks": null
   },
   {
     "event_id": "EV74",
@@ -1630,7 +1828,10 @@
     "location": "District",
     "needs_place": null,
     "lead_organizations": null,
-    "after_law": null
+    "after_law": null,
+    "is_repeatable": null,
+    "activation_duration": null,
+    "repeat_gap_weeks": null
   },
   {
     "event_id": "EV75",
@@ -1653,7 +1854,10 @@
     "location": "Capitol",
     "needs_place": null,
     "lead_organizations": null,
-    "after_law": null
+    "after_law": null,
+    "is_repeatable": null,
+    "activation_duration": null,
+    "repeat_gap_weeks": null
   },
   {
     "event_id": "EV76",
@@ -1676,7 +1880,10 @@
     "location": "District",
     "needs_place": null,
     "lead_organizations": null,
-    "after_law": null
+    "after_law": null,
+    "is_repeatable": null,
+    "activation_duration": null,
+    "repeat_gap_weeks": null
   },
   {
     "event_id": "EV77",
@@ -1699,7 +1906,10 @@
     "location": "District",
     "needs_place": null,
     "lead_organizations": null,
-    "after_law": null
+    "after_law": null,
+    "is_repeatable": null,
+    "activation_duration": null,
+    "repeat_gap_weeks": null
   },
   {
     "event_id": "EV78",
@@ -1724,7 +1934,10 @@
     "lead_organizations": [
       "BO22"
     ],
-    "after_law": null
+    "after_law": null,
+    "is_repeatable": null,
+    "activation_duration": null,
+    "repeat_gap_weeks": null
   },
   {
     "event_id": "EV79",
@@ -1747,7 +1960,10 @@
     "location": "District",
     "needs_place": null,
     "lead_organizations": null,
-    "after_law": null
+    "after_law": null,
+    "is_repeatable": null,
+    "activation_duration": null,
+    "repeat_gap_weeks": null
   },
   {
     "event_id": "EV80",
@@ -1770,7 +1986,10 @@
     "location": "District",
     "needs_place": null,
     "lead_organizations": null,
-    "after_law": null
+    "after_law": null,
+    "is_repeatable": null,
+    "activation_duration": null,
+    "repeat_gap_weeks": null
   },
   {
     "event_id": "EV81",
@@ -1793,7 +2012,10 @@
     "location": "District",
     "needs_place": null,
     "lead_organizations": null,
-    "after_law": null
+    "after_law": null,
+    "is_repeatable": null,
+    "activation_duration": null,
+    "repeat_gap_weeks": null
   },
   {
     "event_id": "EV82",
@@ -1818,7 +2040,10 @@
       "energy_site"
     ],
     "lead_organizations": null,
-    "after_law": null
+    "after_law": null,
+    "is_repeatable": null,
+    "activation_duration": null,
+    "repeat_gap_weeks": null
   },
   {
     "event_id": "EV83",
@@ -1843,7 +2068,10 @@
     "lead_organizations": [
       "BO23"
     ],
-    "after_law": null
+    "after_law": null,
+    "is_repeatable": "No",
+    "activation_duration": null,
+    "repeat_gap_weeks": null
   },
   {
     "event_id": "EV84",
@@ -1868,7 +2096,10 @@
     "lead_organizations": [
       "BO23"
     ],
-    "after_law": null
+    "after_law": null,
+    "is_repeatable": "No",
+    "activation_duration": null,
+    "repeat_gap_weeks": null
   },
   {
     "event_id": "EV85",
@@ -1893,7 +2124,10 @@
     "lead_organizations": [
       "BO05"
     ],
-    "after_law": null
+    "after_law": null,
+    "is_repeatable": "No",
+    "activation_duration": null,
+    "repeat_gap_weeks": null
   },
   {
     "event_id": "EV86",
@@ -1920,7 +2154,10 @@
     "lead_organizations": [
       "BO05"
     ],
-    "after_law": null
+    "after_law": null,
+    "is_repeatable": "No",
+    "activation_duration": null,
+    "repeat_gap_weeks": null
   },
   {
     "event_id": "EV87",
@@ -1947,7 +2184,10 @@
     "lead_organizations": [
       "BO25"
     ],
-    "after_law": null
+    "after_law": null,
+    "is_repeatable": "No",
+    "activation_duration": null,
+    "repeat_gap_weeks": null
   },
   {
     "event_id": "EV88",
@@ -1972,7 +2212,10 @@
     "lead_organizations": [
       "BO25"
     ],
-    "after_law": null
+    "after_law": null,
+    "is_repeatable": "No",
+    "activation_duration": null,
+    "repeat_gap_weeks": null
   },
   {
     "event_id": "EV89",
@@ -1997,7 +2240,10 @@
     "lead_organizations": [
       "BO24"
     ],
-    "after_law": null
+    "after_law": null,
+    "is_repeatable": "No",
+    "activation_duration": null,
+    "repeat_gap_weeks": null
   },
   {
     "event_id": "EV90",
@@ -2025,7 +2271,10 @@
       "BO12",
       "BO24"
     ],
-    "after_law": null
+    "after_law": null,
+    "is_repeatable": "No",
+    "activation_duration": null,
+    "repeat_gap_weeks": null
   },
   {
     "event_id": "EV91",
@@ -2050,7 +2299,10 @@
     "lead_organizations": [
       "BO16"
     ],
-    "after_law": null
+    "after_law": null,
+    "is_repeatable": "No",
+    "activation_duration": null,
+    "repeat_gap_weeks": null
   },
   {
     "event_id": "EV92",
@@ -2076,7 +2328,10 @@
       "BO05",
       "BO16"
     ],
-    "after_law": null
+    "after_law": null,
+    "is_repeatable": "No",
+    "activation_duration": null,
+    "repeat_gap_weeks": null
   },
   {
     "event_id": "EV93",
@@ -2099,7 +2354,10 @@
     "location": "District",
     "needs_place": null,
     "lead_organizations": null,
-    "after_law": null
+    "after_law": null,
+    "is_repeatable": "No",
+    "activation_duration": null,
+    "repeat_gap_weeks": null
   },
   {
     "event_id": "EV94",
@@ -2126,7 +2384,10 @@
     "lead_organizations": [
       "BO15"
     ],
-    "after_law": null
+    "after_law": null,
+    "is_repeatable": "No",
+    "activation_duration": null,
+    "repeat_gap_weeks": null
   },
   {
     "event_id": "EV95",
@@ -2149,7 +2410,10 @@
     "location": "Capitol",
     "needs_place": null,
     "lead_organizations": null,
-    "after_law": null
+    "after_law": null,
+    "is_repeatable": "No",
+    "activation_duration": null,
+    "repeat_gap_weeks": null
   },
   {
     "event_id": "EV96",
@@ -2172,7 +2436,10 @@
     "location": "Capitol",
     "needs_place": null,
     "lead_organizations": null,
-    "after_law": null
+    "after_law": null,
+    "is_repeatable": "No",
+    "activation_duration": null,
+    "repeat_gap_weeks": null
   },
   {
     "event_id": "EV97",
@@ -2195,7 +2462,10 @@
     "location": "Capitol",
     "needs_place": null,
     "lead_organizations": null,
-    "after_law": null
+    "after_law": null,
+    "is_repeatable": "No",
+    "activation_duration": null,
+    "repeat_gap_weeks": null
   },
   {
     "event_id": "EV98",
@@ -2218,7 +2488,10 @@
     "location": "Capitol",
     "needs_place": null,
     "lead_organizations": null,
-    "after_law": null
+    "after_law": null,
+    "is_repeatable": "No",
+    "activation_duration": null,
+    "repeat_gap_weeks": null
   },
   {
     "event_id": "EV99",
@@ -2241,7 +2514,10 @@
     "location": "Capitol",
     "needs_place": null,
     "lead_organizations": null,
-    "after_law": null
+    "after_law": null,
+    "is_repeatable": "No",
+    "activation_duration": null,
+    "repeat_gap_weeks": null
   },
   {
     "event_id": "EV100",
@@ -2266,7 +2542,10 @@
     "lead_organizations": [
       "BO02"
     ],
-    "after_law": null
+    "after_law": null,
+    "is_repeatable": "No",
+    "activation_duration": null,
+    "repeat_gap_weeks": null
   },
   {
     "event_id": "EV101",
@@ -2289,7 +2568,10 @@
     "location": "Capitol",
     "needs_place": null,
     "lead_organizations": null,
-    "after_law": null
+    "after_law": null,
+    "is_repeatable": "No",
+    "activation_duration": null,
+    "repeat_gap_weeks": null
   },
   {
     "event_id": "EV102",
@@ -2312,7 +2594,10 @@
     "location": "Capitol",
     "needs_place": null,
     "lead_organizations": null,
-    "after_law": null
+    "after_law": null,
+    "is_repeatable": "No",
+    "activation_duration": null,
+    "repeat_gap_weeks": null
   },
   {
     "event_id": "EV103",
@@ -2335,7 +2620,10 @@
     "location": "Capitol",
     "needs_place": null,
     "lead_organizations": null,
-    "after_law": null
+    "after_law": null,
+    "is_repeatable": "No",
+    "activation_duration": null,
+    "repeat_gap_weeks": null
   },
   {
     "event_id": "EV104",
@@ -2360,7 +2648,10 @@
     "lead_organizations": [
       "BO09"
     ],
-    "after_law": null
+    "after_law": null,
+    "is_repeatable": "No",
+    "activation_duration": null,
+    "repeat_gap_weeks": null
   },
   {
     "event_id": "EV105",
@@ -2383,7 +2674,10 @@
     "location": "Either",
     "needs_place": null,
     "lead_organizations": null,
-    "after_law": null
+    "after_law": null,
+    "is_repeatable": null,
+    "activation_duration": null,
+    "repeat_gap_weeks": null
   },
   {
     "event_id": "EV106",
@@ -2406,7 +2700,10 @@
     "location": "Either",
     "needs_place": null,
     "lead_organizations": null,
-    "after_law": null
+    "after_law": null,
+    "is_repeatable": null,
+    "activation_duration": null,
+    "repeat_gap_weeks": null
   },
   {
     "event_id": "EV107",
@@ -2429,7 +2726,10 @@
     "location": "Either",
     "needs_place": null,
     "lead_organizations": null,
-    "after_law": null
+    "after_law": null,
+    "is_repeatable": null,
+    "activation_duration": null,
+    "repeat_gap_weeks": null
   },
   {
     "event_id": "EV108",
@@ -2452,7 +2752,10 @@
     "location": "Either",
     "needs_place": null,
     "lead_organizations": null,
-    "after_law": null
+    "after_law": null,
+    "is_repeatable": null,
+    "activation_duration": null,
+    "repeat_gap_weeks": null
   },
   {
     "event_id": "EV109",
@@ -2475,7 +2778,10 @@
     "location": "Either",
     "needs_place": null,
     "lead_organizations": null,
-    "after_law": null
+    "after_law": null,
+    "is_repeatable": null,
+    "activation_duration": null,
+    "repeat_gap_weeks": null
   },
   {
     "event_id": "EV110",
@@ -2498,7 +2804,10 @@
     "location": "Either",
     "needs_place": null,
     "lead_organizations": null,
-    "after_law": null
+    "after_law": null,
+    "is_repeatable": null,
+    "activation_duration": null,
+    "repeat_gap_weeks": null
   },
   {
     "event_id": "EV111",
@@ -2521,7 +2830,10 @@
     "location": "Capitol",
     "needs_place": null,
     "lead_organizations": null,
-    "after_law": null
+    "after_law": null,
+    "is_repeatable": null,
+    "activation_duration": null,
+    "repeat_gap_weeks": null
   },
   {
     "event_id": "EV112",
@@ -2544,7 +2856,10 @@
     "location": "District",
     "needs_place": null,
     "lead_organizations": null,
-    "after_law": null
+    "after_law": null,
+    "is_repeatable": null,
+    "activation_duration": null,
+    "repeat_gap_weeks": null
   },
   {
     "event_id": "EV113",
@@ -2567,7 +2882,10 @@
     "location": "Capitol",
     "needs_place": null,
     "lead_organizations": null,
-    "after_law": null
+    "after_law": null,
+    "is_repeatable": null,
+    "activation_duration": null,
+    "repeat_gap_weeks": null
   },
   {
     "event_id": "EV114",
@@ -2590,7 +2908,10 @@
     "location": "Capitol",
     "needs_place": null,
     "lead_organizations": null,
-    "after_law": null
+    "after_law": null,
+    "is_repeatable": null,
+    "activation_duration": null,
+    "repeat_gap_weeks": null
   },
   {
     "event_id": "EV115",
@@ -2613,7 +2934,10 @@
     "location": "Capitol",
     "needs_place": null,
     "lead_organizations": null,
-    "after_law": null
+    "after_law": null,
+    "is_repeatable": null,
+    "activation_duration": null,
+    "repeat_gap_weeks": null
   },
   {
     "event_id": "EV116",
@@ -2636,7 +2960,10 @@
     "location": "Capitol",
     "needs_place": null,
     "lead_organizations": null,
-    "after_law": null
+    "after_law": null,
+    "is_repeatable": null,
+    "activation_duration": null,
+    "repeat_gap_weeks": null
   },
   {
     "event_id": "EV117",
@@ -2659,7 +2986,10 @@
     "location": "Capitol",
     "needs_place": null,
     "lead_organizations": null,
-    "after_law": null
+    "after_law": null,
+    "is_repeatable": null,
+    "activation_duration": null,
+    "repeat_gap_weeks": null
   },
   {
     "event_id": "EV118",
@@ -2682,7 +3012,10 @@
     "location": "Capitol",
     "needs_place": null,
     "lead_organizations": null,
-    "after_law": null
+    "after_law": null,
+    "is_repeatable": null,
+    "activation_duration": null,
+    "repeat_gap_weeks": null
   },
   {
     "event_id": "EV119",
@@ -2705,7 +3038,10 @@
     "location": "District",
     "needs_place": null,
     "lead_organizations": null,
-    "after_law": null
+    "after_law": null,
+    "is_repeatable": null,
+    "activation_duration": null,
+    "repeat_gap_weeks": null
   },
   {
     "event_id": "EV120",
@@ -2728,7 +3064,10 @@
     "location": "District",
     "needs_place": null,
     "lead_organizations": null,
-    "after_law": null
+    "after_law": null,
+    "is_repeatable": null,
+    "activation_duration": null,
+    "repeat_gap_weeks": null
   },
   {
     "event_id": "EV121",
@@ -2751,7 +3090,10 @@
     "location": "District",
     "needs_place": null,
     "lead_organizations": null,
-    "after_law": null
+    "after_law": null,
+    "is_repeatable": null,
+    "activation_duration": null,
+    "repeat_gap_weeks": null
   },
   {
     "event_id": "EV122",
@@ -2774,7 +3116,10 @@
     "location": "District",
     "needs_place": null,
     "lead_organizations": null,
-    "after_law": null
+    "after_law": null,
+    "is_repeatable": null,
+    "activation_duration": null,
+    "repeat_gap_weeks": null
   },
   {
     "event_id": "EV123",
@@ -2797,7 +3142,10 @@
     "location": "District",
     "needs_place": null,
     "lead_organizations": null,
-    "after_law": null
+    "after_law": null,
+    "is_repeatable": null,
+    "activation_duration": null,
+    "repeat_gap_weeks": null
   },
   {
     "event_id": "EV124",
@@ -2820,7 +3168,10 @@
     "location": "Capitol",
     "needs_place": null,
     "lead_organizations": null,
-    "after_law": null
+    "after_law": null,
+    "is_repeatable": null,
+    "activation_duration": null,
+    "repeat_gap_weeks": null
   },
   {
     "event_id": "EV125",
@@ -2843,7 +3194,10 @@
     "location": "District",
     "needs_place": null,
     "lead_organizations": null,
-    "after_law": null
+    "after_law": null,
+    "is_repeatable": null,
+    "activation_duration": null,
+    "repeat_gap_weeks": null
   },
   {
     "event_id": "EV126",
@@ -2866,7 +3220,10 @@
     "location": "District",
     "needs_place": null,
     "lead_organizations": null,
-    "after_law": null
+    "after_law": null,
+    "is_repeatable": null,
+    "activation_duration": null,
+    "repeat_gap_weeks": null
   },
   {
     "event_id": "EV127",
@@ -2889,7 +3246,10 @@
     "location": "District",
     "needs_place": null,
     "lead_organizations": null,
-    "after_law": null
+    "after_law": null,
+    "is_repeatable": null,
+    "activation_duration": null,
+    "repeat_gap_weeks": null
   },
   {
     "event_id": "EV128",
@@ -2912,7 +3272,10 @@
     "location": "District",
     "needs_place": null,
     "lead_organizations": null,
-    "after_law": null
+    "after_law": null,
+    "is_repeatable": null,
+    "activation_duration": null,
+    "repeat_gap_weeks": null
   },
   {
     "event_id": "EV129",
@@ -2935,7 +3298,10 @@
     "location": "District",
     "needs_place": null,
     "lead_organizations": null,
-    "after_law": null
+    "after_law": null,
+    "is_repeatable": null,
+    "activation_duration": null,
+    "repeat_gap_weeks": null
   },
   {
     "event_id": "EV130",
@@ -2958,7 +3324,10 @@
     "location": "District",
     "needs_place": null,
     "lead_organizations": null,
-    "after_law": null
+    "after_law": null,
+    "is_repeatable": null,
+    "activation_duration": null,
+    "repeat_gap_weeks": null
   },
   {
     "event_id": "EV131",
@@ -2981,7 +3350,10 @@
     "location": "Capitol",
     "needs_place": null,
     "lead_organizations": null,
-    "after_law": null
+    "after_law": null,
+    "is_repeatable": null,
+    "activation_duration": null,
+    "repeat_gap_weeks": null
   },
   {
     "event_id": "EV132",
@@ -3004,7 +3376,10 @@
     "location": "District",
     "needs_place": null,
     "lead_organizations": null,
-    "after_law": null
+    "after_law": null,
+    "is_repeatable": null,
+    "activation_duration": null,
+    "repeat_gap_weeks": null
   },
   {
     "event_id": "EV133",
@@ -3027,7 +3402,10 @@
     "location": "District",
     "needs_place": null,
     "lead_organizations": null,
-    "after_law": null
+    "after_law": null,
+    "is_repeatable": null,
+    "activation_duration": null,
+    "repeat_gap_weeks": null
   },
   {
     "event_id": "EV134",
@@ -3050,7 +3428,10 @@
     "location": "Capitol",
     "needs_place": null,
     "lead_organizations": null,
-    "after_law": null
+    "after_law": null,
+    "is_repeatable": null,
+    "activation_duration": null,
+    "repeat_gap_weeks": null
   },
   {
     "event_id": "EV135",
@@ -3073,7 +3454,10 @@
     "location": "District",
     "needs_place": null,
     "lead_organizations": null,
-    "after_law": null
+    "after_law": null,
+    "is_repeatable": "No",
+    "activation_duration": null,
+    "repeat_gap_weeks": null
   },
   {
     "event_id": "EV136",
@@ -3096,7 +3480,10 @@
     "location": "District",
     "needs_place": null,
     "lead_organizations": null,
-    "after_law": null
+    "after_law": null,
+    "is_repeatable": "No",
+    "activation_duration": null,
+    "repeat_gap_weeks": null
   },
   {
     "event_id": "EV137",
@@ -3123,7 +3510,10 @@
     "lead_organizations": [
       "BO04"
     ],
-    "after_law": null
+    "after_law": null,
+    "is_repeatable": null,
+    "activation_duration": null,
+    "repeat_gap_weeks": null
   },
   {
     "event_id": "EV139",
@@ -3146,7 +3536,10 @@
     "location": "Capitol",
     "needs_place": null,
     "lead_organizations": null,
-    "after_law": null
+    "after_law": null,
+    "is_repeatable": null,
+    "activation_duration": null,
+    "repeat_gap_weeks": null
   },
   {
     "event_id": "EV140",
@@ -3169,7 +3562,10 @@
     "location": "Capitol",
     "needs_place": null,
     "lead_organizations": null,
-    "after_law": null
+    "after_law": null,
+    "is_repeatable": null,
+    "activation_duration": null,
+    "repeat_gap_weeks": null
   },
   {
     "event_id": "EV141",
@@ -3194,7 +3590,10 @@
     "lead_organizations": [
       "BO21"
     ],
-    "after_law": null
+    "after_law": null,
+    "is_repeatable": null,
+    "activation_duration": null,
+    "repeat_gap_weeks": null
   },
   {
     "event_id": "EV142",
@@ -3219,7 +3618,10 @@
     "lead_organizations": [
       "BO32"
     ],
-    "after_law": null
+    "after_law": null,
+    "is_repeatable": "No",
+    "activation_duration": null,
+    "repeat_gap_weeks": null
   },
   {
     "event_id": "EV143",
@@ -3245,7 +3647,10 @@
       "BO32",
       "BO31"
     ],
-    "after_law": null
+    "after_law": null,
+    "is_repeatable": null,
+    "activation_duration": null,
+    "repeat_gap_weeks": null
   },
   {
     "event_id": "EV144",
@@ -3271,7 +3676,10 @@
       "BO31",
       "BO32"
     ],
-    "after_law": null
+    "after_law": null,
+    "is_repeatable": null,
+    "activation_duration": null,
+    "repeat_gap_weeks": null
   },
   {
     "event_id": "EV145",
@@ -3298,7 +3706,10 @@
     "lead_organizations": [
       "BO31"
     ],
-    "after_law": null
+    "after_law": null,
+    "is_repeatable": "No",
+    "activation_duration": null,
+    "repeat_gap_weeks": null
   },
   {
     "event_id": "EV146",
@@ -3325,7 +3736,10 @@
     "lead_organizations": [
       "BO20"
     ],
-    "after_law": "BI13 passed"
+    "after_law": "BI13 passed",
+    "is_repeatable": "No",
+    "activation_duration": null,
+    "repeat_gap_weeks": null
   },
   {
     "event_id": "EV147",
@@ -3352,7 +3766,10 @@
     "lead_organizations": [
       "BO20"
     ],
-    "after_law": null
+    "after_law": null,
+    "is_repeatable": null,
+    "activation_duration": null,
+    "repeat_gap_weeks": null
   },
   {
     "event_id": "EV148",
@@ -3377,7 +3794,10 @@
     "lead_organizations": [
       "BO31"
     ],
-    "after_law": null
+    "after_law": null,
+    "is_repeatable": null,
+    "activation_duration": null,
+    "repeat_gap_weeks": null
   },
   {
     "event_id": "EV149",
@@ -3402,7 +3822,10 @@
     "lead_organizations": [
       "BO07"
     ],
-    "after_law": null
+    "after_law": null,
+    "is_repeatable": null,
+    "activation_duration": null,
+    "repeat_gap_weeks": null
   },
   {
     "event_id": "EV150",
@@ -3427,7 +3850,10 @@
     "lead_organizations": [
       "BO07"
     ],
-    "after_law": null
+    "after_law": null,
+    "is_repeatable": null,
+    "activation_duration": null,
+    "repeat_gap_weeks": null
   },
   {
     "event_id": "EV151",
@@ -3452,6 +3878,9 @@
     "lead_organizations": [
       "BO07"
     ],
-    "after_law": null
+    "after_law": null,
+    "is_repeatable": null,
+    "activation_duration": null,
+    "repeat_gap_weeks": null
   }
 ]

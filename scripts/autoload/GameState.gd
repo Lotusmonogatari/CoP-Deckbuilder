@@ -482,6 +482,8 @@ var venues_opened: Array = []
 ## the levels an event has revealed, and whether a random event may arrive the
 ## next time the Office opens (not saved).
 var event_last_at: Dictionary = {}
+## event_id -> {count: times shown this run, last_day: the day number it last showed}, for Is Repeatable and Repeat Duration Gap.
+var event_fire_log: Dictionary = {}
 var discovered_levels: Array[String] = []
 ## Dated events already played (2026-10-23).
 var dated_events_done: Array[String] = []
@@ -743,7 +745,7 @@ const _SAVED_FIELDS := [
 	"booster_standing", "segment_favorability", "party_standing", "staff_hired", "staff_extra", "staff_slot_buys", "staff_fired", "staff_loyalty", "staff_invested", "staff_weeks", "staff_quit", "staff_raise_pay", "staff_thanked", "staff_item_gifts", "staff_week_tasks", "staff_last_week", "staff_day_key", "staff_day_blocks_total", "staff_day_pool", "staff_day_plan", "staff_day_confirmed", "staff_day_delegated", "staff_full_days", "staff_report_pending", "staff_day_items", "staff_pool_mods", "staff_office_items", "staff_day_reasons", "staff_day_max", "staff_day_adds", "staff_day_shuffles", "staff_taste_known", "vote_unknown_percent", "vote_briefed", "vote_read",
 	"levels_unlocked", "levels_completed_count", "level_last_completed_at", "levels_cleared", "level_cleared_units", "timed_bonuses", "modifier_expires", "last_decay_at", "booster_moved_in_period",
 	"staff_recruitment_tier", "funds_cap_bonus", "deck_size_bonus", "deck_expansions",
-	"town_hall_active", "steering_committee_active", "funding_frozen_active", "time_units", "calendar", "week_funds_earned", "dues_balance", "awareness", "awareness_streaks", "election_strength", "xp_earned_total", "campaign_fund", "campaign_capital", "venues_opened", "campaign_staff_hired", "campaign_staff_unlocked", "campaign_van_tier", "campaign_actions_week", "campaign_staff_weeks", "campaign_howto_seen", "campaign_banners_shown", "campaign_moments_week", "campaign_moment_open", "campaign_draw_day", "scene_cooldowns", "scene_colleagues", "campaign_challenges", "campaign_favors", "van_speech_done", "trims_done", "staff_mentored", "staff_pepped", "rush_day", "suit_plays", "segment_debits", "decay_holds", "hold_streaks", "cap_calls_done", "awareness_paid_months", "funds_cap_petitions", "selection_results", "campaign_polls", "campaign_last_poll", "campaign_poll_parts", "campaign_poll_late", "campaign_office_opened_on", "election_results", "event_last_at", "discovered_levels", "dated_events_done", "decision_log", "pending_activations", "scene_runtime", "whip_picks", "whip_locks", "run_seed", "venue_days", "venue_heard_once", "venue_activity_log", "venue_activity_totals", "staff_activity_hours", "overheard_moves", "overheard_fired", "overheard_recent", "venue_choice_rolls", "codex_found", "room_files", "held_tips", "special_levels", "special_forced",
+	"town_hall_active", "steering_committee_active", "funding_frozen_active", "time_units", "calendar", "week_funds_earned", "dues_balance", "awareness", "awareness_streaks", "election_strength", "xp_earned_total", "campaign_fund", "campaign_capital", "venues_opened", "campaign_staff_hired", "campaign_staff_unlocked", "campaign_van_tier", "campaign_actions_week", "campaign_staff_weeks", "campaign_howto_seen", "campaign_banners_shown", "campaign_moments_week", "campaign_moment_open", "campaign_draw_day", "scene_cooldowns", "scene_colleagues", "campaign_challenges", "campaign_favors", "van_speech_done", "trims_done", "staff_mentored", "staff_pepped", "rush_day", "suit_plays", "segment_debits", "decay_holds", "hold_streaks", "cap_calls_done", "awareness_paid_months", "funds_cap_petitions", "selection_results", "campaign_polls", "campaign_last_poll", "campaign_poll_parts", "campaign_poll_late", "campaign_office_opened_on", "election_results", "event_last_at", "event_fire_log", "discovered_levels", "dated_events_done", "decision_log", "pending_activations", "scene_runtime", "whip_picks", "whip_locks", "run_seed", "venue_days", "venue_heard_once", "venue_activity_log", "venue_activity_totals", "staff_activity_hours", "overheard_moves", "overheard_fired", "overheard_recent", "venue_choice_rolls", "codex_found", "room_files", "held_tips", "special_levels", "special_forced",
 	"stage_type_results", "lifetime_gaffes", "stages_lost_to_gaffes",
 	"gaffe_penalty_applied", "bills_flipped_by_influence", "statute_book", "faced_people", "visitor_questions_asked", "met_characters", "run_stats",
 	"bill_stance", "weekly_directive",
@@ -1030,6 +1032,7 @@ func reset_crisis_triggers() -> void:
 	campaign_office_opened_on = -1
 	election_results = []
 	event_last_at = {}
+	event_fire_log = {}
 	discovered_levels = []
 	dated_events_done = []
 	decision_log = {}
@@ -3903,7 +3906,8 @@ func event_context() -> Dictionary:
 	var cfg := calendar_config()
 	return {"weekend": in_weekend(), "week_full": work_week_is_full(),
 		"hours_left": WeekCalendar.hours_left(calendar, cfg),
-		"funds": int(meta.get("Funds", 0)), "xp": xp, "now": time_units, "last_at": event_last_at,
+		"funds": int(meta.get("Funds", 0)), "xp": xp, "now": time_units, "last_at": event_last_at, "fired": event_fire_log,
+		"today": WeekCalendar.today_number(calendar, cfg),
 		"default_cooldown": Levers.whole("event_default_cooldown_hours"),
 		"district": int(awareness.get("district", 0)), "national": int(awareness.get("national", 0)), "dues_owed": dues_balance,
 		"month": current_month(), "seasons": DataDB.rules.get("seasons", {}), "office": office_location,
@@ -5355,6 +5359,10 @@ func apply_event_choice(event_id: String, letter: String, delegate_id: String = 
 		Promises.terms_of(chosen), str(chosen.get("location", "")) if chosen.get("location") != null else ""))
 	hours += Commitments.hours(commitments)
 	event_last_at[event_id] = time_units
+	var fire_entry: Dictionary = event_fire_log.get(event_id, {"count": 0, "last_day": -1})
+	fire_entry["count"] = int(fire_entry.get("count", 0)) + 1
+	fire_entry["last_day"] = WeekCalendar.today_number(calendar, calendar_config())
+	event_fire_log[event_id] = fire_entry
 	if str(event.get("trigger", "")) == "Dated" and not dated_events_done.has(event_id):
 		dated_events_done.append(event_id)
 	# A Decision! scene is remembered with the day it was answered and the choice made, so its follow-ups can count their Delay.

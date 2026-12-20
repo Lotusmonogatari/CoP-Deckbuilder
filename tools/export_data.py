@@ -1330,8 +1330,13 @@ SHEETS = {
             ("Lead Organizations", "lead_organizations", "id_list"),
             # 2026-12-15 (Version C): "BI58 passed" or "BI58 failed": the event is offered only once the statute book holds that result.
             ("After Law", "after_law", "str"),
+            # 2026-12-20 (Cameron): "No" or a number of repeats (blank = once for a Random event, unlimited otherwise); the dates
+            # "YY.MM.DD to YY.MM.DD" between which it can arrive; the weeks that must pass between showings.
+            ("Is Repeatable", "is_repeatable", "str"),
+            ("Activation Duration", "activation_duration", "str"),
+            ("Repeat Duration Gap", "repeat_gap_weeks", "int"),
         ],
-        "optional": ["Seasons", "Location", "Needs Place", "Lead Organizations", "After Law"],
+        "optional": ["Seasons", "Location", "Needs Place", "Lead Organizations", "After Law", "Is Repeatable", "Activation Duration", "Repeat Duration Gap"],
     },
     "Event Choices": {
         "out": "event_choices.json",
@@ -3794,6 +3799,25 @@ def validate(data, report):
             report.error("Events", f"{eid} needs Hours (0 or more)")
         if row["trigger"] == "Random" and not row.get("weight"):
             report.warn("Events", f"{eid} is Random but has no Weight, so it never arrives")
+        repeat = row.get("is_repeatable")
+        if repeat is not None and str(repeat).strip().lower() != "no":
+            try:
+                if int(float(str(repeat))) < 1:
+                    raise ValueError
+            except ValueError:
+                report.error("Events", f"{eid} has Is Repeatable '{repeat}' — expected No or a whole number of repeats (1 or more)")
+        if row.get("activation_duration"):
+            span = str(row["activation_duration"]).split(" to ")
+            try:
+                if len(span) != 2:
+                    raise ValueError
+                first, last = (datetime.date(2000 + int(p.split(".")[0]), int(p.split(".")[1]), int(p.split(".")[2])) for p in (x.strip() for x in span))
+                if first > last:
+                    report.error("Events", f"{eid} has an Activation Duration that ends before it starts")
+            except (ValueError, IndexError):
+                report.error("Events", f"{eid} has Activation Duration '{row['activation_duration']}' — expected 'YY.MM.DD to YY.MM.DD'")
+        if row.get("repeat_gap_weeks") is not None and row["repeat_gap_weeks"] < 1:
+            report.error("Events", f"{eid} has a Repeat Duration Gap below 1 week")
     letters_seen = {}
     level_ids_here = {lv["level_id"] for lv in data["levels"]}
     staff_roles = {str(r.get("role")) for r in data.get("staff", [])}

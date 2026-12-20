@@ -225,3 +225,4 @@ How the code is organised (autoloads, the rules-versus-screens split, the battle
 - Visitor "Fund…" choices rewritten as active steps: 532 choices (2026-12-20, Cameron; branch `claude/clever-goodall-aagrc8`)
 - Visitors rotate through their questions before repeating; 17 replies matched to the new Fund choices (2026-12-20, Cameron; branch `claude/clever-goodall-aagrc8`)
 - Character art cropped to the figure (423 PNGs); whip message reworded (2026-12-20, Cameron; branch `claude/clever-goodall-aagrc8`)
+- Events: Is Repeatable, Activation Duration, Repeat Duration Gap; 80 Random events set to No (2026-12-20, Cameron; branch `claude/clever-goodall-aagrc8`)

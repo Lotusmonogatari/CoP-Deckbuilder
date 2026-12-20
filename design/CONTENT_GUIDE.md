@@ -255,6 +255,7 @@ An event is a screen of flavor text with two to four fixed choices; each choice 
 | Available | `Weekday`, `Weekend` or `Both` |
 | Hours | 1, 2 or 4; a weekend event must fit the hours left, a finished work week takes none |
 | Cost (Funds / XP), Weight, Cooldown Hours | price and frequency |
+| **Is Repeatable**, **Activation Duration**, **Repeat Duration Gap** (2026-12-20) | **Is Repeatable**: `No` (once a run) or a number of repeats after the first showing; blank means once for a Random event and unlimited for any other trigger. **Activation Duration**: `YY.MM.DD to YY.MM.DD`, the dates between which it can arrive or be arranged. **Repeat Duration Gap**: weeks that must pass between showings (the run keeps each event's count and last day). All three are optional. |
 | Min District / National Awareness | the player must be known enough |
 | **Needs Dues Owed** | arrives only while party dues are carried over |
 | **Image** | one background ID, or several separated by semicolons; one is chosen each time and the result screen keeps it. Term pictures obey the event's title and flavor (4.3). Outdoor events use `OUT_` scenes. A picture with no file is an export warning (an `OUT_` one just shows the Town Hall). |
