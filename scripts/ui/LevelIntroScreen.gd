@@ -211,7 +211,8 @@ func _show_lean_choice() -> void:
 	_stance_note().text = "\n".join(note)
 	_stance_note().visible = not _stance_note().text.is_empty()
 	var own_party := DataDB.get_party(str(DataDB.player.get("party", "")))
-	var leader_id := str(own_party.get("leader_opp_id", ""))
+	# A topic has no party line to stand on, so its buttons show the player's own face (Cameron, 2026-12-20); a bill shows the party leader.
+	var leader_id := str(DataDB.player.get("player_id", "")) if bool(_bill.get("is_topic", false)) else str(own_party.get("leader_opp_id", ""))
 	_support_portrait.art_id = leader_id
 	_support_portrait.expression = "neutral"
 	_oppose_portrait.art_id = leader_id
