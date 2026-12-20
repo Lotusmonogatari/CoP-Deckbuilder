@@ -224,3 +224,4 @@ How the code is organised (autoloads, the rules-versus-screens split, the battle
 - Event promise texts rewritten as five-part scenes: 32 Promise Kept Text rows (2026-12-19, Cameron; branch `claude/clever-goodall-aagrc8`)
 - Visitor "Fund…" choices rewritten as active steps: 532 choices (2026-12-20, Cameron; branch `claude/clever-goodall-aagrc8`)
 - Visitors rotate through their questions before repeating; 17 replies matched to the new Fund choices (2026-12-20, Cameron; branch `claude/clever-goodall-aagrc8`)
+- Character art cropped to the figure (423 PNGs); whip message reworded (2026-12-20, Cameron; branch `claude/clever-goodall-aagrc8`)

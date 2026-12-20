@@ -908,7 +908,7 @@
   "floor_vote.whip_heading": "Whip the vote: pull more members of your own party to your side.",
   "floor_vote.whip_less": "Fewer",
   "floor_vote.whip_more": "More",
-  "floor_vote.whip_none": "Nobody in your party is left to whip, or you cannot spare the Party support.",
+  "floor_vote.whip_none": "There remain no party members for you to whip today.",
   "floor_vote.whip_result": "You whipped {count} extra votes, spending {cost} Party support.",
   "floor_vote.whip_word": "You gave the whip your word.",
   "game_over.not_selected.body": "The polls close without your name on the ballot. The party chose someone else, and the district will learn the new name by morning.",
