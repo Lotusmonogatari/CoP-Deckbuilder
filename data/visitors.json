@@ -10042,5 +10042,17 @@
     ],
     "location": "Either",
     "gender": "F"
+  },
+  {
+    "visitor_id": "VI198",
+    "name_en": "Daichi Moribe",
+    "name_jp": null,
+    "romaji": null,
+    "title": "Neighborhood Association Member",
+    "stages": null,
+    "reward": null,
+    "penalty": null,
+    "location": "Either",
+    "gender": "M"
   }
 ]

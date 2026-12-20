@@ -4163,3 +4163,8 @@ Checks: export "No errors"; `tools/content_tests.sh` 1,197 passing. Not run: the
 - `GameState.go_home` now also returns `awareness_standing` (amount, organization ids, the original line) alongside the old text lines, which other code and tests still read. One new Text row (`newweek.standing_block`).
 - Icon sizes were too large on three screens (the mockup-pixel scale is about 2.8x): the new-week icons, the Music tracks group icons and the sound-slider icons are now about 80 px.
 - Checked: quick tier (awareness, upkeep, Day report and text tests; week, directive-card, music-tracks and sound-settings click tests). Not checked: full gate, a phone. The tooltip shows on a mouse hover only; there is no touch equivalent yet.
+
+## 2026-12-20 — Visitor VI198 Daichi Moribe added
+
+- New Visitors row VI198, Daichi Moribe (from opponent OP103), role "Neighborhood Association Member" (his organization is BO06), male, location Either. Japanese name, romaji, stages, reward, penalty and visitor questions are blank: without a Stage cell he never appears (the exporter says so as a warning). Drafts and canon are Cameron's to fill.
+- Checked: no-checks tier (export "No errors") plus the visitor unit tests.
