@@ -339,5 +339,115 @@
     "case_against": "A package favors one industry, and its cost falls on taxpayers and on shoppers who pay more for fish.",
     "who_gains": "Coast towns, fishers and the workers in the plants.",
     "who_pays": "Taxpayers and shoppers."
+  },
+  {
+    "topic_id": "TP32",
+    "name": "Commuter Rail Fares and Timetables",
+    "description": "Whether commuter rail fares should be held down and timetables expanded with public money, or fares set to cover the cost.",
+    "room": "Hearing",
+    "stakeholders_override": "BO14+; BO26+; BO23-; BO05-",
+    "case_for": "Cheap, frequent trains keep workers moving and cars off the road.",
+    "case_against": "Holding fares down means taxpayers cover the loss, and more trains empty out when the riders are few.",
+    "who_gains": "Commuters and the families who depend on trains.",
+    "who_pays": "Taxpayers and firms that pay the bill."
+  },
+  {
+    "topic_id": "TP33",
+    "name": "Fishery Management: Habitat Versus Overuse",
+    "description": "Whether the fishing grounds should be protected with stricter limits to restore the habitat, or fished at the current rate to protect livelihoods.",
+    "room": "Policy study",
+    "stakeholders_override": "BO07+; BO30+; BO05-; BO26-",
+    "case_for": "Healthy fishing grounds are what the fleet depends on; limits now protect the catch for later.",
+    "case_against": "Strict limits cost fishers their living now, on science that remains uncertain.",
+    "who_gains": "Fishers and coast towns that rely on the grounds.",
+    "who_pays": "Processors and buyers who need steady supply; consumers who pay more."
+  },
+  {
+    "topic_id": "TP34",
+    "name": "A Subsidy for Domestic Film Production",
+    "description": "Whether the state should subsidize film made in Yezo, or leave film to private money.",
+    "room": "Lobbyist meeting",
+    "stakeholders_override": "BO13+; BO16+; BO23-; BO26-",
+    "case_for": "Film brings tourism, jobs and the country's stories to a world audience.",
+    "case_against": "Subsidies pay for films that private money would not back, and few earn their cost back.",
+    "who_gains": "Filmmakers, crews and the towns that host a shoot.",
+    "who_pays": "Taxpayers and viewers who pay for films they do not watch."
+  },
+  {
+    "topic_id": "TP35",
+    "name": "Siting a Semiconductor Plant",
+    "description": "Whether a large semiconductor plant should be built on farmland near the town, or sited elsewhere.",
+    "room": "Hearing",
+    "stakeholders_override": "BO16+; BO05+; BO10-; BO06-",
+    "case_for": "A plant brings jobs, tax revenue and a place in a strategic industry.",
+    "case_against": "The plant would take farmland and strain water and roads, and neighbors would carry the burden.",
+    "who_gains": "Firms, workers and the region that wants the jobs.",
+    "who_pays": "Farmers and neighbors who live beside the site."
+  },
+  {
+    "topic_id": "TP36",
+    "name": "Stray Dogs and Cats in Town",
+    "description": "Whether the town should fund a program to catch, neuter and rehome stray animals, or leave the strays to neighbors and shelters.",
+    "room": "Town hall",
+    "stakeholders_override": "BO06+; BO12+; BO23-; BO04-",
+    "case_for": "Strays are a safety and health problem, and a program is cheaper than the damage they do.",
+    "case_against": "The program is costly and the town has more urgent needs; neighbors and shelters already manage.",
+    "who_gains": "Neighbors and families who worry about strays.",
+    "who_pays": "Taxpayers and town budgets."
+  },
+  {
+    "topic_id": "TP37",
+    "name": "Incentives for Health-Device Makers",
+    "description": "Whether the state should offer incentives to firms that make health devices in Yezo.",
+    "room": "Lobbyist meeting",
+    "stakeholders_override": "BO16+; BO21+; BO23-; BO26-",
+    "case_for": "Home health devices help care workers and patients, and Yezo should make them.",
+    "case_against": "Incentives favor a few firms and push up costs for the patients who need the devices.",
+    "who_gains": "Device makers, patients and the care workers who use the devices.",
+    "who_pays": "Taxpayers and patients who pay the prices."
+  },
+  {
+    "topic_id": "TP38",
+    "name": "Layoffs at an Electronics Plant",
+    "description": "Whether the state should help a plant avoid layoffs with a rescue package, or let the firm adjust and support the workers who lose jobs.",
+    "room": "Town hall",
+    "stakeholders_override": "BO09+; BO04+; BO05-; BO23-",
+    "case_for": "A plant closing empties a town, and a rescue buys time to find a new owner.",
+    "case_against": "A rescue props up a firm that failed and leaves taxpayers with the bill; help should go to the workers.",
+    "who_gains": "Plant workers and the town around the plant.",
+    "who_pays": "Taxpayers and the firm's creditors."
+  },
+  {
+    "topic_id": "TP39",
+    "name": "Licensing Live-Music Venues",
+    "description": "Whether small live-music venues should have a simpler license and later hours, or the current noise and safety rules.",
+    "room": "Town hall",
+    "stakeholders_override": "BO13+; BO11+; BO06-; BO05-",
+    "case_for": "Small venues are where musicians start, and the license rules treat them like large clubs.",
+    "case_against": "Venues are noisy and crowded late at night, and the rules protect neighbors and safety.",
+    "who_gains": "Musicians, students and the fans of small venues.",
+    "who_pays": "Neighbors and the owners who follow the current rules."
+  },
+  {
+    "topic_id": "TP40",
+    "name": "Gasoline Prices",
+    "description": "Whether the state should cap or reduce the gasoline tax to ease prices at the pump.",
+    "room": "Press conference",
+    "stakeholders_override": "BO26+; BO14+; BO05-; BO23-",
+    "case_for": "Drivers in rural areas have no other way to travel, and a price cap protects their budget.",
+    "case_against": "Holding prices down costs the state revenue, encourages driving and helps drivers who can afford more.",
+    "who_gains": "Drivers, households and delivery workers.",
+    "who_pays": "Taxpayers and the budget that pays for roads and transit."
+  },
+  {
+    "topic_id": "TP41",
+    "name": "Who Pays for Harbor Dredging",
+    "description": "Whether the state should pay for dredging the harbor, or the towns and shipping firms that use it.",
+    "room": "Hearing",
+    "stakeholders_override": "BO07+; BO04+; BO23-; BO26-",
+    "case_for": "A silted harbor stops boats and trade, and the cost is too high for a small town.",
+    "case_against": "Dredging mostly serves the shipping firms and the cost should fall on them, not the public.",
+    "who_gains": "Fishers, harbor towns and their mayors.",
+    "who_pays": "Taxpayers and shoppers."
   }
 ]
