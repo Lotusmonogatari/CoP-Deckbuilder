@@ -4051,3 +4051,13 @@ Cameron's direction: a topic is a **level of several stages** (a "discussion ser
 | Series 2: Fallout from the Minister's Remark (LV143, TP06) | Opened by event EV152 (choices: condemn, back an open process, decline); media ambush, press conference, construction committee hearing, TV debate. Event-only level; both active choices unlock and start it. |
 
 All wording is a draft for Cameron. Quick tier: `test_topic_levels`, `test_stage_transition`, `test_questions`, `test_events`, `test_gated_levels`, `test_balance_keys`; `tools/content_tests.sh` (1,193 passing). Not run: the full gate, an on-phone look. The other 49 topics are not built yet.
+
+## 2026-12-20 — Review of the first two topic series: line changes, bear committees, affiliated guests
+
+| Change | Detail |
+|---|---|
+| Lines | Cameron's eight rewordings applied: the bear count and patrol questions, the permit-authority question, the bear and permit "Divisive block" player lines, the permit "Earnest attack" and "Emotional gain" lines. |
+| Bear committees | The study session and the hearing now draw Environment and Agriculture committee members only. |
+| Guests | Each series gets four placeholder guest delegates (two per side, from the topic's own organizations), added as opponents OP136 to OP143 so their pictures can be drawn; they appear in `design/ART_CHECKLIST.md`. Names are placeholders ("... Delegate A/B") for Cameron to replace. The builder (`tools/topic_series.py`) now adds guests and accepts per-topic cue overrides for every later series. |
+
+Quick tier: topic, transition and question GUT tests; `tools/content_tests.sh` (1,193 passing). Not run: the full gate.

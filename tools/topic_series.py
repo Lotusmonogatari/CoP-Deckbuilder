@@ -133,6 +133,52 @@ def _cast_candidates(pool):
     return [p for p in pool if count.get(p, 0) >= 2]
 
 
+ORG_NAMES = {}
+
+
+def _org_name(org):
+    if not ORG_NAMES:
+        for b in json.load(open(os.path.join(ROOT, "data", "boosters.json"))):
+            ORG_NAMES[b["booster_id"]] = b.get("name_en") or b.get("name")
+    return ORG_NAMES.get(org, org)
+
+
+SKIP_GUEST_ORGS = {"BO01", "BO02", "BO17", "BO18", "BO31", "BO32"}   # parties, the Assembly and plain voters already sit in rooms
+SUIT_SETS = [("Earnest", "Appeal", "Data Driven"), ("Emotional", "Earnest", "Appeal"), ("Divisive", "Emotional", "Data Driven"), ("Data Driven", "Divisive", "Appeal")]
+
+
+def add_guests(w, spec, stage_ids, letter):
+    """Two placeholder guests for each side of the topic, from the organizations the topic names. They are logged as opponents (new OP rows,
+    placeholder names the Cameron can change) so their pictures can be drawn, and they may sit in every stage of the series. `letter` keeps
+    names apart between series ("A", "B"...). Returns the new ids."""
+    sides = spec["sides"].replace(" ", "")
+    backers = [x[:-1] for x in sides.split(";") if x.endswith("+") and x[:-1] not in SKIP_GUEST_ORGS][:2]
+    opposers = [x[:-1] for x in sides.split(";") if x.endswith("-") and x[:-1] not in SKIP_GUEST_ORGS][:2]
+    top = _next_num(w, "Opponents", "A", "OP")
+    made = []
+    for n, org in enumerate(backers + opposers):
+        name = "%s Delegate %s" % (_org_name(org), letter)
+        if any(v.get("B") == name for k, v in w.rows("Opponents").items() if k > 1):
+            continue
+        top += 1
+        suits = SUIT_SETS[n % len(SUIT_SETS)]
+        w.append_row("Opponents", {"A": "OP%d" % top, "B": name, "C": "Delegate, %s" % _org_name(org), "D": "F" if n % 2 == 0 else "M",
+                                   "E": "N/A", "F": "N/A", "G": org, "H": "%s Delegate" % _org_name(org), "I": "; ".join(stage_ids),
+                                   "J": suits[0], "K": suits[1], "L": suits[2], "M": "1-3", "N": "2-4", "O": "1-3"})
+        made.append("OP%d" % top)
+    return made
+
+
+def _override_cue(w, topic, who, suit, verb, lines):
+    """Replaces the lines of one topic-wide cue row; who is "player" or "opp"."""
+    sheet, tcol, cols = ("Player Cues", "J", "EFG") if who == "player" else ("Opponent Cues", "K", "EFG")
+    for k, v in w.rows(sheet).items():
+        if k > 1 and v.get(tcol) == topic and v.get("B") == suit and v.get("C") == verb and not v.get("D" if who == "player" else "J"):
+            for col, line in zip(cols, lines):
+                if line is not None:
+                    w.set_cell(sheet, k, col, line)
+
+
 def build(spec):
     w = wbx.WB(WB_PATH)
     exists = _has_row(w, "Levels", spec["level"])
@@ -231,6 +277,9 @@ def build(spec):
             if ch.get("starts"):
                 row["P"] = spec["level"]; row["N"] = spec["level"]
             w.append_row("Event Choices", row)
+    add_guests(w, spec, stage_ids, spec.get("guest_letter", "A"))
+    for (who, suit, verb), lines in spec.get("cue_overrides", {}).items():
+        _override_cue(w, spec["topic"], who, suit, verb, lines)
     w.save()
     print("built", spec["level"], spec["level_name"], stage_ids)
     return True

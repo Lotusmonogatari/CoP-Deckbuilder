@@ -8,19 +8,19 @@ stands in for every expression.
 | Kind | Drawn |
 |---|---|
 | Protagonists | 24 / 28 |
-| Opponents | 7 / 670 |
-| Staff | 105 / 105 |
-| Visitors | 870 / 880 |
+| Opponents | 218 / 715 |
+| Staff | 120 / 120 |
+| Visitors | 985 / 1100 |
 | Card art | 70 / 70 |
 | Backgrounds | 52 / 52 |
-| Area characters (open-world people: VEN = one venue, CA = Capital Area, CB = Capitol interior, DI = District) | 57 / 57 |
+| Area characters (open-world people: VEN = one venue, CA = Capital Area, CB = Capitol interior, DI = District) | 257 / 257 |
 | Organisation icons | 32 / 32 |
 | Audience icons (Boosters panel) | 5 / 5 |
 | Shop item icons | 40 / 40 |
 | Cosmetic package icons | 9 / 9 |
 | Venue backgrounds | 19 / 20 |
-| Venue activity icons | 19 / 24 |
-| Decision scenes with a picture to show | 0 / 10 |
+| Venue activity icons | 25 / 26 |
+| Decision scenes with a picture to show | 6 / 32 |
 
 ## Protagonists — `assets/characters/protagonists/`
 
@@ -35,37 +35,37 @@ stands in for every expression.
 
 | ID | Name | neutral | attacking | guarding | gaining | damaged |
 |---|---|---|---|---|---|---|
-| OP110 | Kenta Aoshima | ☐ | ☐ | ☐ | ☐ | ☐ |
-| OP67 | Okabe Hideriai | ☐ | ☐ | ☐ | ☐ | ☐ |
-| OP80 | Soma Umehori | ☐ | ☐ | ☐ | ☐ | ☐ |
-| OP83 | Teinei Macmillan | ☐ | ☐ | ☐ | ☐ | ☐ |
+| OP110 | Kenta Aoshima | ✓ | ✓ | ✓ | ✓ | ✓ |
+| OP67 | Okabe Hideriai | ✓ | ✓ | ✓ | ✓ | ✓ |
+| OP80 | Soma Umehori | ✓ | ✓ | ✓ | ✓ | ✓ |
+| OP83 | Teinei Macmillan | ✓ | ✓ | ✓ | ✓ | ✓ |
 | OP29 | Imekanu Resu | ☐ | ☐ | ☐ | ☐ | ☐ |
 | OP36 | Kakuei Sato | ☐ | ☐ | ☐ | ☐ | ☐ |
 | OP91 | Utemaru Naizen | ☐ | ☐ | ☐ | ☐ | ☐ |
 | OP47 | Kitahime Haibi | ☐ | ☐ | ☐ | ☐ | ☐ |
 | OP82 | Tama Tsujikono | ☐ | ☐ | ☐ | ☐ | ☐ |
 | OP78 | Siatuy Sanota | ☐ | ☐ | ☐ | ☐ | ☐ |
-| OP33 | Juba Kasumu | ☐ | ☐ | ☐ | ☐ | ☐ |
+| OP33 | Juba Kasumu | ✓ | ✓ | ✓ | ✓ | ✓ |
 | OP57 | Masanori Shizugata | ☐ | ☐ | ☐ | ☐ | ☐ |
 | OP103 | Daichi Moribe | ☐ | ☐ | ☐ | ☐ | ☐ |
 | OP104 | Haruna Sekiguchi | ✓ | ☐ | ☐ | ☐ | ☐ |
 | OP105 | Ryusei Tobata | ☐ | ☐ | ☐ | ☐ | ☐ |
 | OP106 | Kanae Isurugi | ☐ | ☐ | ☐ | ☐ | ☐ |
 | OP107 | Motoharu Zenke | ☐ | ☐ | ☐ | ☐ | ☐ |
-| OP108 | Sachiko Endou | ☐ | ☐ | ☐ | ☐ | ☐ |
+| OP108 | Sachiko Endou | ✓ | ✓ | ✓ | ✓ | ✓ |
 | OP109 | Renji Kobata | ☐ | ☐ | ☐ | ☐ | ☐ |
 | OP14 | Donald Shibata | ☐ | ☐ | ☐ | ☐ | ☐ |
 | OP34 | Tae-jun Jung | ☐ | ☐ | ☐ | ☐ | ☐ |
-| OP60 | Migimura Okamuradonzai | ☐ | ☐ | ☐ | ☐ | ☐ |
-| OP65 | Nonaka Tomiko | ☐ | ☐ | ☐ | ☐ | ☐ |
-| OP69 | Pirkaike Tsuki | ☐ | ☐ | ☐ | ☐ | ☐ |
+| OP60 | Migimura Okamuradonzai | ✓ | ✓ | ✓ | ✓ | ✓ |
+| OP65 | Nonaka Tomiko | ✓ | ✓ | ✓ | ✓ | ✓ |
+| OP69 | Pirkaike Tsuki | ✓ | ✓ | ✓ | ✓ | ✓ |
 | OP99 | Yoshimura Hideko | ☐ | ☐ | ☐ | ☐ | ☐ |
 | OP45 | Kinkokoro Matsumae | ☐ | ☐ | ☐ | ☐ | ☐ |
 | OP50 | Kokuni Yatsumachi | ☐ | ☐ | ☐ | ☐ | ☐ |
-| OP09 | Atsushi Fujioka | ☐ | ☐ | ☐ | ☐ | ☐ |
+| OP09 | Atsushi Fujioka | ✓ | ✓ | ✓ | ✓ | ✓ |
 | OP85 | Tobira Hideyoshi | ☐ | ☐ | ☐ | ☐ | ☐ |
 | OP81 | Taiyou Nigate | ☐ | ☐ | ☐ | ☐ | ☐ |
-| OP17 | Furukawa Hideki | ☐ | ☐ | ☐ | ☐ | ☐ |
+| OP17 | Furukawa Hideki | ✓ | ✓ | ✓ | ✓ | ✓ |
 | OP23 | Harumi Asato | ☐ | ☐ | ☐ | ☐ | ☐ |
 | OP24 | Hideaki Terada | ☐ | ☐ | ☐ | ☐ | ☐ |
 | OP37 | Kang Guang | ☐ | ☐ | ☐ | ☐ | ☐ |
@@ -73,14 +73,14 @@ stands in for every expression.
 | OP75 | Seta Anramasu | ☐ | ☐ | ☐ | ☐ | ☐ |
 | OP92 | Walter Peard | ☐ | ☐ | ☐ | ☐ | ☐ |
 | OP01 | Ayala Taiyounokage | ✓ | ✓ | ✓ | ✓ | ✓ |
-| OP51 | Kotake Kasumu | ☐ | ☐ | ☐ | ☐ | ☐ |
-| OP30 | Isoroku Adams | ☐ | ☐ | ☐ | ☐ | ☐ |
+| OP51 | Kotake Kasumu | ✓ | ✓ | ✓ | ✓ | ✓ |
+| OP30 | Isoroku Adams | ✓ | ✓ | ✓ | ✓ | ✓ |
 | OP42 | Keu Shibatani | ☐ | ☐ | ☐ | ☐ | ☐ |
 | OP71 | Ran Sachiko | ☐ | ☐ | ☐ | ☐ | ☐ |
 | OP54 | Luo Guang | ☐ | ☐ | ☐ | ☐ | ☐ |
 | OP63 | Namgung Ryung | ☐ | ☐ | ☐ | ☐ | ☐ |
 | OP73 | Lee-min Seong | ☐ | ☐ | ☐ | ☐ | ☐ |
-| OP21 | Hee-seop Han | ☐ | ☐ | ☐ | ☐ | ☐ |
+| OP21 | Hee-seop Han | ✓ | ✓ | ✓ | ✓ | ✓ |
 | OP52 | Koyki Kurasno | ☐ | ☐ | ☐ | ☐ | ☐ |
 | OP66 | Nonaka Yoshie | ☐ | ☐ | ☐ | ☐ | ☐ |
 | OP48 | Kiyabu Waritai | ☐ | ☐ | ☐ | ☐ | ☐ |
@@ -91,58 +91,58 @@ stands in for every expression.
 | OP58 | Masato Maruyama | ☐ | ☐ | ☐ | ☐ | ☐ |
 | OP90 | Tsutomu Hirano | ☐ | ☐ | ☐ | ☐ | ☐ |
 | OP11 | Barclay Brigham | ☐ | ☐ | ☐ | ☐ | ☐ |
-| OP12 | Chi Zoku | ☐ | ☐ | ☐ | ☐ | ☐ |
+| OP12 | Chi Zoku | ✓ | ✓ | ✓ | ✓ | ✓ |
 | OP25 | Hikari Suimoto | ☐ | ☐ | ☐ | ☐ | ☐ |
-| OP70 | Poiya Kanu | ☐ | ☐ | ☐ | ☐ | ☐ |
+| OP70 | Poiya Kanu | ✓ | ✓ | ✓ | ✓ | ✓ |
 | OP74 | Yun-hee Seong | ☐ | ☐ | ☐ | ☐ | ☐ |
-| OP79 | Sikanna Sapanipa | ☐ | ☐ | ☐ | ☐ | ☐ |
+| OP79 | Sikanna Sapanipa | ✓ | ✓ | ✓ | ✓ | ✓ |
 | OP84 | Tian Zhao Bo | ☐ | ☐ | ☐ | ☐ | ☐ |
-| OP94 | Xiaobo Jiang | ☐ | ☐ | ☐ | ☐ | ☐ |
+| OP94 | Xiaobo Jiang | ✓ | ✓ | ✓ | ✓ | ✓ |
 | OP98 | Yoshida Cho | ☐ | ☐ | ☐ | ☐ | ☐ |
-| OP06 | Arata Ran | ☐ | ☐ | ☐ | ☐ | ☐ |
-| OP43 | Kimiko Chinen | ☐ | ☐ | ☐ | ☐ | ☐ |
+| OP06 | Arata Ran | ✓ | ✓ | ✓ | ✓ | ✓ |
+| OP43 | Kimiko Chinen | ✓ | ✓ | ✓ | ✓ | ✓ |
 | OP46 | Kisar Masayoshi | ☐ | ☐ | ☐ | ☐ | ☐ |
-| OP20 | Gorou Kon | ☐ | ☐ | ☐ | ☐ | ☐ |
+| OP20 | Gorou Kon | ✓ | ✓ | ✓ | ✓ | ✓ |
 | OP44 | Kina Kewtum | ☐ | ☐ | ☐ | ☐ | ☐ |
 | OP55 | Lyosha Morozov | ☐ | ☐ | ☐ | ☐ | ☐ |
 | OP61 | Miho Shingumi | ☐ | ☐ | ☐ | ☐ | ☐ |
 | OP89 | Tsuneo Yoneda | ☐ | ☐ | ☐ | ☐ | ☐ |
 | OP95 | Xiong Xiaodan | ☐ | ☐ | ☐ | ☐ | ☐ |
-| OP38 | Katsumiko Yamamura | ☐ | ☐ | ☐ | ☐ | ☐ |
-| OP72 | Sadao Nishikawa | ☐ | ☐ | ☐ | ☐ | ☐ |
+| OP38 | Katsumiko Yamamura | ✓ | ✓ | ✓ | ✓ | ✓ |
+| OP72 | Sadao Nishikawa | ✓ | ✓ | ✓ | ✓ | ✓ |
 | OP56 | Mao Saeki | ☐ | ☐ | ☐ | ☐ | ☐ |
 | OP18 | Gavin Ronaldson | ☐ | ☐ | ☐ | ☐ | ☐ |
 | OP59 | Masayoshi Sera | ☐ | ☐ | ☐ | ☐ | ☐ |
 | OP19 | Goko Morino | ☐ | ☐ | ☐ | ☐ | ☐ |
 | OP68 | Okita Shiori | ☐ | ☐ | ☐ | ☐ | ☐ |
-| OP13 | Cyril Slater | ☐ | ☐ | ☐ | ☐ | ☐ |
-| OP101 | Yuriko Mayeda | ☐ | ☐ | ☐ | ☐ | ☐ |
-| OP77 | Shizutake Matsumae | ☐ | ☐ | ☐ | ☐ | ☐ |
-| OP62 | Minami Okirasnunipa | ☐ | ☐ | ☐ | ☐ | ☐ |
+| OP13 | Cyril Slater | ✓ | ✓ | ✓ | ✓ | ✓ |
+| OP101 | Yuriko Mayeda | ✓ | ✓ | ✓ | ✓ | ✓ |
+| OP77 | Shizutake Matsumae | ✓ | ✓ | ✓ | ✓ | ✓ |
+| OP62 | Minami Okirasnunipa | ✓ | ✓ | ✓ | ✓ | ✓ |
 | OP05 | Aptoas Ahun | ☐ | ☐ | ☐ | ☐ | ☐ |
 | OP32 | Jiayi Gong | ☐ | ☐ | ☐ | ☐ | ☐ |
 | OP39 | Kaya Ukor | ☐ | ☐ | ☐ | ☐ | ☐ |
-| OP41 | Kenta Hamasaki | ☐ | ☐ | ☐ | ☐ | ☐ |
+| OP41 | Kenta Hamasaki | ✓ | ✓ | ✓ | ✓ | ✓ |
 | OP97 | Yoshi Toda | ☐ | ☐ | ☐ | ☐ | ☐ |
 | OP03 | Ani Aman | ☐ | ☐ | ☐ | ☐ | ☐ |
 | OP07 | Arisu Fukunaga | ☐ | ☐ | ☐ | ☐ | ☐ |
 | OP49 | Kiyomi Gima | ☐ | ☐ | ☐ | ☐ | ☐ |
 | OP53 | Leonard Ridgway | ☐ | ☐ | ☐ | ☐ | ☐ |
 | OP86 | Tomihisa Shimao | ☐ | ☐ | ☐ | ☐ | ☐ |
-| OP93 | Xiang Huang | ☐ | ☐ | ☐ | ☐ | ☐ |
+| OP93 | Xiang Huang | ✓ | ✓ | ✓ | ✓ | ✓ |
 | OP96 | Yakuwakka Yayarini | ☐ | ☐ | ☐ | ☐ | ☐ |
 | OP08 | Atsuko Takeo | ☐ | ☐ | ☐ | ☐ | ☐ |
-| OP28 | Iida Eri | ☐ | ☐ | ☐ | ☐ | ☐ |
-| OP02 | Amaya Matsumae | ☐ | ☐ | ☐ | ☐ | ☐ |
+| OP28 | Iida Eri | ✓ | ✓ | ✓ | ✓ | ✓ |
+| OP02 | Amaya Matsumae | ✓ | ✓ | ✓ | ✓ | ✓ |
 | OP26 | Hyun-jae Hyeong | ☐ | ☐ | ☐ | ☐ | ☐ |
 | OP100 | Yuki Kasukasa | ☐ | ☐ | ☐ | ☐ | ☐ |
 | OP16 | Eiji Fujioka | ☐ | ☐ | ☐ | ☐ | ☐ |
 | OP87 | Tomio Katayama | ☐ | ☐ | ☐ | ☐ | ☐ |
-| OP111 | Reiko Habutae | ☐ | ☐ | ☐ | ☐ | ☐ |
+| OP111 | Reiko Habutae | ✓ | ✓ | ✓ | ✓ | ✓ |
 | OP112 | Julian Beckett | ☐ | ☐ | ☐ | ☐ | ☐ |
 | OP113 | Miyu Katsuranagi | ☐ | ☐ | ☐ | ☐ | ☐ |
-| OP114 | Soutarou Ebina | ☐ | ☐ | ☐ | ☐ | ☐ |
-| OP115 | Aoba Shindou | ☐ | ☐ | ☐ | ☐ | ☐ |
+| OP114 | Soutarou Ebina | ✓ | ✓ | ✓ | ✓ | ✓ |
+| OP115 | Aoba Shindou | ✓ | ✓ | ✓ | ✓ | ✓ |
 | OP116 | Torao Kishibe | ☐ | ☐ | ☐ | ☐ | ☐ |
 | OP117 | Nanase Orikuchi | ☐ | ☐ | ☐ | ☐ | ☐ |
 | OP118 | Fumihiko Takashiro | ☐ | ☐ | ☐ | ☐ | ☐ |
@@ -150,16 +150,16 @@ stands in for every expression.
 | OP120 | Genzou Amamiya | ☐ | ☐ | ☐ | ☐ | ☐ |
 | OP121 | Umiko Sagawatari | ☐ | ☐ | ☐ | ☐ | ☐ |
 | OP122 | Norio Machimura | ☐ | ☐ | ☐ | ☐ | ☐ |
-| OP123 | Yuzuki Handa | ☐ | ☐ | ☐ | ☐ | ☐ |
+| OP123 | Yuzuki Handa | ✓ | ✓ | ✓ | ✓ | ✓ |
 | OP124 | Kotarou Shishikura | ☐ | ☐ | ☐ | ☐ | ☐ |
 | OP125 | Reona Tatebayashi | ☐ | ☐ | ☐ | ☐ | ☐ |
-| OP15 | Edward Grinner | ☐ | ☐ | ☐ | ☐ | ☐ |
-| OP22 | Haru Yashi | ☐ | ☐ | ☐ | ☐ | ☐ |
-| OP35 | Jyurou Nishihara | ☐ | ☐ | ☐ | ☐ | ☐ |
-| OP40 | Kenshin Sako | ☐ | ☐ | ☐ | ☐ | ☐ |
+| OP15 | Edward Grinner | ✓ | ✓ | ✓ | ✓ | ✓ |
+| OP22 | Haru Yashi | ✓ | ✓ | ✓ | ✓ | ✓ |
+| OP35 | Jyurou Nishihara | ✓ | ✓ | ✓ | ✓ | ✓ |
+| OP40 | Kenshin Sako | ✓ | ✓ | ✓ | ✓ | ✓ |
 | OP27 | Ichizaki Namu | ☐ | ☐ | ☐ | ☐ | ☐ |
 | OP102 | Emi Katsuragawa | ✓ | ☐ | ☐ | ☐ | ☐ |
-| OP10 | Aki Rono | ☐ | ☐ | ☐ | ☐ | ☐ |
+| OP10 | Aki Rono | ✓ | ✓ | ✓ | ✓ | ✓ |
 | OP126 | Hinata Kusakabe | ☐ | ☐ | ☐ | ☐ | ☐ |
 | OP127 | Sota Arakawa | ☐ | ☐ | ☐ | ☐ | ☐ |
 | OP128 | Mio Takanashi | ☐ | ☐ | ☐ | ☐ | ☐ |
@@ -167,8 +167,17 @@ stands in for every expression.
 | OP130 | Aoi Kamishiro | ☐ | ☐ | ☐ | ☐ | ☐ |
 | OP131 | Yuto Hanazono | ☐ | ☐ | ☐ | ☐ | ☐ |
 | OP132 | Tomoe Sakamoto | ☐ | ☐ | ☐ | ☐ | ☐ |
-| OP133 | Isamu Takaoka | ☐ | ☐ | ☐ | ☐ | ☐ |
-| OP134 | Nobuko Ezaki | ☐ | ☐ | ☐ | ☐ | ☐ |
+| OP133 | Isamu Takaoka | ✓ | ✓ | ✓ | ✓ | ✓ |
+| OP134 | Nobuko Ezaki | ✓ | ✓ | ✓ | ✓ | ✓ |
+| OP135 | Umi Sorazami | ✓ | ☐ | ☐ | ☐ | ☐ |
+| OP136 | Rural Revitalization Council Delegate A | ☐ | ☐ | ☐ | ☐ | ☐ |
+| OP137 | Agricultural Cooperatives Delegate A | ☐ | ☐ | ☐ | ☐ | ☐ |
+| OP138 | Students United Delegate A | ☐ | ☐ | ☐ | ☐ | ☐ |
+| OP139 | Urban Neighborhood Alliance Delegate A | ☐ | ☐ | ☐ | ☐ | ☐ |
+| OP140 | Mayors' Network Delegate B | ☐ | ☐ | ☐ | ☐ | ☐ |
+| OP141 | Chamber of Commerce Delegate B | ☐ | ☐ | ☐ | ☐ | ☐ |
+| OP142 | National Media Delegate B | ☐ | ☐ | ☐ | ☐ | ☐ |
+| OP143 | Consumer Advocacy Network Delegate B | ☐ | ☐ | ☐ | ☐ | ☐ |
 
 ## Staff — `assets/characters/staff/`
 
@@ -195,6 +204,9 @@ stands in for every expression.
 | SF19 | Kanima Namamura | ◆ | ◆ | ◆ | ◆ | ◆ |
 | SF20 | Haruka Kamikawa | ◆ | ◆ | ◆ | ◆ | ◆ |
 | SF21 | Ari Inamu | ◆ | ◆ | ◆ | ◆ | ◆ |
+| SF22 | Suiko Yutaka | ◆ | ◆ | ◆ | ◆ | ◆ |
+| SF23 | Jitō Sumera | ◆ | ◆ | ◆ | ◆ | ◆ |
+| SF24 | Saimei Subera | ◆ | ◆ | ◆ | ◆ | ◆ |
 
 ## Visitors — `assets/characters/visitors/`
 
@@ -374,8 +386,52 @@ stands in for every expression.
 | VI172 | Nanami Arai | ◆ | ◆ | ◆ | ◆ | ◆ |
 | VI173 | Reina Mochizuki | ◆ | ◆ | ◆ | ◆ | ◆ |
 | VI174 | Harue Kobayashi | ◆ | ◆ | ◆ | ◆ | ◆ |
-| VI175 | Isamu Takaoka | ☐ | ☐ | ☐ | ☐ | ☐ |
-| VI176 | Nobuko Ezaki | ☐ | ☐ | ☐ | ☐ | ☐ |
+| VI175 | Isamu Takaoka | ◆ | ◆ | ◆ | ◆ | ◆ |
+| VI176 | Nobuko Ezaki | ◆ | ◆ | ◆ | ◆ | ◆ |
+| VI177 | Yui Sato | ◆ | ◆ | ◆ | ◆ | ◆ |
+| VI178 | Larry Gyokuō | ◆ | ◆ | ◆ | ◆ | ◆ |
+| VI179 | Masaru Ogata | ◆ | ◆ | ◆ | ◆ | ◆ |
+| VI180 | Takahashi Hana | ◆ | ◆ | ◆ | ◆ | ◆ |
+| VI181 | Aoife Ó Maoilriain | ◆ | ◆ | ◆ | ◆ | ◆ |
+| VI182 | Rera Yamamaru | ◆ | ◆ | ◆ | ◆ | ◆ |
+| VI183 | Nanami Hirata | ◆ | ◆ | ◆ | ◆ | ◆ |
+| VI184 | Chihiro Sugiura | ◆ | ◆ | ◆ | ◆ | ◆ |
+| VI185 | Tatsuya Morioka | ◆ | ◆ | ◆ | ◆ | ◆ |
+| VI186 | Mukkuri Hidaka | ◆ | ◆ | ◆ | ◆ | ◆ |
+| VI187 | Akira Sugimoto | ◆ | ◆ | ◆ | ◆ | ◆ |
+| VI188 | Ryota Kamiya | ◆ | ◆ | ◆ | ◆ | ◆ |
+| VI189 | Sayaka Ono | ◆ | ◆ | ◆ | ◆ | ◆ |
+| VI190 | Meridith Tanner | ◆ | ◆ | ◆ | ◆ | ◆ |
+| VI191 | Konrusan Mizushima | ◆ | ◆ | ◆ | ◆ | ◆ |
+| VI192 | Nupuri Kikuchi | ◆ | ◆ | ◆ | ◆ | ◆ |
+| VI193 | Tomoya Shibata | ◆ | ◆ | ◆ | ◆ | ◆ |
+| VI194 | Ekashiba Ogasawara | ◆ | ◆ | ◆ | ◆ | ◆ |
+| DI39 | Kana Higuchi | ☐ | ☐ | ☐ | ☐ | ☐ |
+| DI42 | Tadao and Fumiko Nishida | ☐ | ☐ | ☐ | ☐ | ☐ |
+| DI43 | Emily Carter | ☐ | ☐ | ☐ | ☐ | ☐ |
+| DI45 | Rera Kawakami | ☐ | ☐ | ☐ | ☐ | ☐ |
+| DI46 | Mizuki Noguchi | ☐ | ☐ | ☐ | ☐ | ☐ |
+| DI47 | Daigo Hasegawa | ☐ | ☐ | ☐ | ☐ | ☐ |
+| DI49 | Tomio Ishida | ☐ | ☐ | ☐ | ☐ | ☐ |
+| DI50 | Sachiko Wakabayashi | ☐ | ☐ | ☐ | ☐ | ☐ |
+| DI66 | Hinako Kondo | ☐ | ☐ | ☐ | ☐ | ☐ |
+| DI72 | Kaito Hirota | ☐ | ☐ | ☐ | ☐ | ☐ |
+| DI73 | Chinatsu Abe | ☐ | ☐ | ☐ | ☐ | ☐ |
+| DI74 | Toshie Baba | ☐ | ☐ | ☐ | ☐ | ☐ |
+| DI76 | Saburo Kajiwara | ☐ | ☐ | ☐ | ☐ | ☐ |
+| CA50 | Natsuki Kawamura | ☐ | ☐ | ☐ | ☐ | ☐ |
+| CA51 | Dai Kurosu | ☐ | ☐ | ☐ | ☐ | ☐ |
+| CA52 | Niamh Gallagher | ☐ | ☐ | ☐ | ☐ | ☐ |
+| CA60 | Shu Amano | ☐ | ☐ | ☐ | ☐ | ☐ |
+| CA74 | Jackson Rowe | ☐ | ☐ | ☐ | ☐ | ☐ |
+| CA79 | Erina Sawada | ☐ | ☐ | ☐ | ☐ | ☐ |
+| CA80 | Naoyuki Nomura | ☐ | ☐ | ☐ | ☐ | ☐ |
+| CA88 | Katsumi and Tatsuo Yamauchi | ☐ | ☐ | ☐ | ☐ | ☐ |
+| CA91 | Genzō Kurokawa | ☐ | ☐ | ☐ | ☐ | ☐ |
+| VI195 | Umi Sorazami | ◆ | ◆ | ◆ | ◆ | ◆ |
+| AC66 | Chimi Suga | ☐ | ☐ | ☐ | ☐ | ☐ |
+| VI196 | Kanzu Otsunomi | ◆ | ◆ | ◆ | ◆ | ◆ |
+| VI197 | Fey Ishigani | ◆ | ◆ | ◆ | ◆ | ◆ |
 
 ## Card art — `assets/cards/art/`
 
@@ -513,63 +569,263 @@ stands in for every expression.
 
 | File | For | Drawn |
 |---|---|---|
+| CA01.png | Yui Sato (whole zone) | ✓ |
+| CA02.png | Larry Gyokuō (whole zone) | ✓ |
+| CA03.png | Naoki Fujita (whole zone) | ✓ |
+| CA04.png | Masaru Ogata (whole zone) | ✓ |
+| CA05.png | Daisuke Nomoto (whole zone) | ✓ |
+| CA06.png | Aoi Suzuki (whole zone) | ✓ |
+| CA07.png | Shigeru Endo (whole zone) | ✓ |
+| CA08.png | Takahashi Hana (whole zone) | ✓ |
+| CA09.png | Kiku Kobayashi (whole zone) | ✓ |
+| CA10.png | Camila Ríos (whole zone) | ✓ |
+| CA11.png | Mía Ríos (whole zone) | ✓ |
+| CA13.png | Aoife Ó Maoilriain (whole zone) | ✓ |
+| CA14.png | Rera Yamamaru (whole zone) | ✓ |
+| CA16.png | Nanami Hirata (whole zone) | ✓ |
+| CA17.png | Mio Takeuchi (whole zone) | ✓ |
+| CA18.png | Rina Matsuda (whole zone) | ✓ |
+| CA19.png | Kanon Shimizu (whole zone) | ✓ |
+| CA20.png | Ren Sasaki (whole zone) | ✓ |
+| CA21.png | Daiki Hayashi (whole zone) | ✓ |
+| CA22.png | Shota Kanno (whole zone) | ✓ |
+| CA23.png | Ayaka Sakamoto (whole zone) | ✓ |
+| CA24.png | Misaki Shirokuro (whole zone) | ✓ |
+| CA25.png | Hinata Shirokuro (whole zone) | ✓ |
+| CA26.png | Yuzuki Okamoto (whole zone) | ✓ |
+| CA27.png | Wakka Aoyagi (whole zone) | ✓ |
+| CA28.png | Sota Shirokuro (whole zone) | ✓ |
+| CA29.png | Ryusei Tanabe (whole zone) | ✓ |
+| CA30.png | Mei Kurosawa (whole zone) | ✓ |
+| CA31.png | Haruki Arakawa (whole zone) | ✓ |
+| CA32.png | Yuto Sekine (whole zone) | ✓ |
+| CA33.png | Chihiro Sugiura (whole zone) | ✓ |
+| CA34.png | Kinji Nagashimata (whole zone) | ✓ |
+| CA35.png | Tatsuya Morioka (whole zone) | ✓ |
+| CA36.png | Aterui Otaki (whole zone) | ✓ |
+| CA37.png | Mukkuri Hidaka (whole zone) | ✓ |
+| CA38.png | Kazuo Hoshino (whole zone) | ✓ |
+| CA39.png | Rumi Aizawa (whole zone) | ✓ |
+| CA40.png | Oki Honma (whole zone) | ✓ |
+| CA41.png | Tetsuya Moriguchi (whole zone) | ✓ |
+| CA42.png | Gōki Ōtsuka (whole zone) | ✓ |
+| CA43.png | Riku Yamaguchi (whole zone) | ✓ |
+| CA44.png | Aya Takeda (whole zone) | ✓ |
+| CA45.png | Haruna Kubo (whole zone) | ✓ |
+| CA46.png | Sap (whole zone) | ✓ |
+| CA47.png | Eiji Takasugi (whole zone) | ✓ |
+| CA48.png | Masao Sakurada (whole zone) | ✓ |
+| CA49.png | Haruka Ishizuka (whole zone) | ✓ |
+| CA50.png | Natsuki Kawamura (whole zone) | ✓ |
+| CA51.png | Dai Kurosu (whole zone) | ✓ |
+| CA52.png | Niamh Gallagher (VN05) | ✓ |
+| CA53.png | Fujio Nakano (whole zone) | ✓ |
+| CA54.png | Misuzu Fukuhara (whole zone) | ✓ |
+| CA55.png | Charlotte Hughes (whole zone) | ✓ |
+| CA56.png | Mariama Touré (whole zone) | ✓ |
+| CA57.png | Yoshiko and Shoji Kimura (whole zone) | ✓ |
+| CA58.png | Kazuhiro and Rumiko Suda (whole zone) | ✓ |
+| CA59.png | Tsuneo and Setsuko Honda (whole zone) | ✓ |
+| CA60.png | Shu Amano (whole zone) | ✓ |
+| CA61.png | Ayako Sakuma (whole zone) | ✓ |
+| CA62.png | Ibrahim and Aïssata Cissé (whole zone) | ✓ |
+| CA63.png | Fatoumata Sidibé and Hiroshi Maeda (whole zone) | ✓ |
+| CA64.png | Haruka Nishioka and Eriko Masuda (whole zone) | ✓ |
+| CA65.png | Mina Okuno and Satomi Hanai (whole zone) | ✓ |
+| CA66.png | Sora Matsumoto (whole zone) | ✓ |
+| CA67.png | Tomohiro and Junko Seki (whole zone) | ✓ |
+| CA68.png | Moussa Zakari (whole zone) | ✓ |
+| CA69.png | Issoufou Garba and Anna Lindqvist (whole zone) | ✓ |
+| CA70.png | Mitsuru and Sayuri Okazaki (whole zone) | ✓ |
+| CA71.png | Lena Fischer and Jonas Weber (whole zone) | ✓ |
+| CA72.png | Kenta Ogura and Hawa Dicko (whole zone) | ✓ |
+| CA73.png | Michiyo Terada (whole zone) | ✓ |
+| CA74.png | Jackson Rowe (whole zone) | ✓ |
+| CA75.png | Sayo Hirai (whole zone) | ✓ |
+| CA76.png | Yuna Takeshita (whole zone) | ✓ |
+| CA77.png | Ami Kitajima (whole zone) | ✓ |
+| CA78.png | Chisato Wada (whole zone) | ✓ |
+| CA79.png | Erina Sawada (whole zone) | ✓ |
+| CA80.png | Naoyuki Nomura (whole zone) | ✓ |
+| CA81.png | Hatsue Oda (whole zone) | ✓ |
+| CA82.png | Ryohei Kubota and Hina Sano (whole zone) | ✓ |
+| CA83.png | Kota Hamano (whole zone) | ✓ |
+| CA84.png | Eleanor Whitfield (whole zone) | ✓ |
+| CA85.png | Tayet Obata (whole zone) | ✓ |
+| CA86.png | Ryuji Matsunaga (whole zone) | ✓ |
+| CA87.png | Tetsu Yoshimura (whole zone) | ✓ |
+| CA88.png | Katsumi and Tatsuo Yamauchi (whole zone) | ✓ |
+| CA89.png | Rina Takase (whole zone) | ✓ |
+| CA90.png | Madoka Shindo (whole zone) | ✓ |
+| CA91.png | Genzō Kurokawa (whole zone) | ✓ |
+| CA92.png | Nozomi Wada, Sota Yoshida, and Naoki Menemoto (whole zone) | ✓ |
+| CB01.png | Jun Tachibana (whole zone) | ✓ |
+| CB02.png | Kota Aihara (whole zone) | ✓ |
+| CB03.png | Pierre Marchand (whole zone) | ✓ |
+| CB04.png | Tsubasa Mizuno (whole zone) | ✓ |
+| CB05.png | Takumi Hamada (whole zone) | ✓ |
+| CB06.png | Hime Wari (whole zone) | ✓ |
+| CB07.png | Reiko Matsuura (whole zone) | ✓ |
+| CB08.png | Mayumi Ohashi (whole zone) | ✓ |
+| CB09.png | Mariko Kitagawa (whole zone) | ✓ |
+| CB10.png | Mika Furukawa (whole zone) | ✓ |
+| CB12.png | Tomoko Hayakawa (whole zone) | ✓ |
+| CB13.png | Yuka Shirai (whole zone) | ✓ |
+| CB14.png | Shinji Kitamura (whole zone) | ✓ |
+| CB15.png | Akira Sugimoto (whole zone) | ✓ |
+| CB16.png | Ryota Kamiya (whole zone) | ✓ |
+| CB17.png | Sho Ichikawa (whole zone) | ✓ |
+| CB18.png | Kenichi Saito (whole zone) | ✓ |
+| CB19.png | Naoko Yamazaki (whole zone) | ✓ |
+| CB20.png | Kazuya Nagata (whole zone) | ✓ |
+| CB21.png | Hiroyuki Nakajima (whole zone) | ✓ |
+| CB22.png | Shuichi Iwata (whole zone) | ✓ |
+| CB23.png | Misa Tsuchiya (whole zone) | ✓ |
+| CB24.png | Nozomi Hirano (whole zone) | ✓ |
+| CB25.png | Chie Nakagawa (whole zone) | ✓ |
+| CB26.png | Daichi Oikawa (whole zone) | ✓ |
+| CB27.png | Sayaka Ono (whole zone) | ✓ |
+| CB28.png | Saranip Ohara (whole zone) | ✓ |
+| CB29.png | Ai Miyamoto (whole zone) | ✓ |
+| CB30.png | Hiroki Fukushima (whole zone) | ✓ |
+| CB31.png | Hanae Shinohara (whole zone) | ✓ |
+| CB32.png | Yosuke Tamura (whole zone) | ✓ |
+| CB33.png | Masato Okada (whole zone) | ✓ |
+| CB34.png | Noboru Miyata (whole zone) | ✓ |
+| CB35.png | Kosei Ando (whole zone) | ✓ |
+| CB36.png | Shun Egawa (whole zone) | ✓ |
+| CB37.png | Kanako Takano (whole zone) | ✓ |
+| CB38.png | Yuma Kuwabara (whole zone) | ✓ |
+| CB39.png | Sannyoaino Tsuji (whole zone) | ✓ |
+| CB40.png | Nonno Mukashika (whole zone) | ✓ |
+| CB41.png | Fumie Narita (whole zone) | ✓ |
+| CB42.png | Naomi Shiraishi (whole zone) | ✓ |
+| CB43.png | Vittoria Greco (whole zone) | ✓ |
+| CB44.png | Akira Nishimura (whole zone) | ✓ |
+| CB45.png | Sione Maivia (whole zone) | ✓ |
+| CB46.png | Sumika Ueno (whole zone) | ✓ |
+| CB47.png | Reiji Kitamura (whole zone) | ✓ |
+| CB48.png | Amelia Stone (whole zone) | ✓ |
+| CB49.png | Yutaka Miyoshi (whole zone) | ✓ |
+| CB50.png | Taichi Yasuda (whole zone) | ✓ |
+| CB51.png | Rikuto Shiraki (whole zone) | ✓ |
+| CB52.png | Yoshie Tsuda (whole zone) | ✓ |
+| CB53.png | Shoko Mizuguchi (whole zone) | ✓ |
+| CB54.png | Hisashi Kawata (whole zone) | ✓ |
+| CB55.png | Teppei Māhoe (whole zone) | ✓ |
+| CB56.png | Raku Fukui (whole zone) | ✓ |
+| CB57.png | Kaoru Tominaga (whole zone) | ✓ |
+| CB58.png | Jun Kishimoto (whole zone) | ✓ |
+| CB59.png | Ken Ogiwara (whole zone) | ✓ |
+| CB60.png | Kevin Reyes (whole zone) | ✓ |
+| CB61.png | Yuka Hattori (whole zone) | ✓ |
+| CB62.png | Michitaka Ōno (whole zone) | ✓ |
+| CB63.png | Hiroko Sekiya (whole zone) | ✓ |
+| CB64.png | Alina Sorokina (whole zone) | ✓ |
+| CB65.png | Mei Lin (whole zone) | ✓ |
+| CB66.png | Michiru Hanzawa (whole zone) | ✓ |
+| CB67.png | Momoko Togashi (whole zone) | ✓ |
+| CB68.png | Rie Dunbar (whole zone) | ✓ |
+| CB69.png | Jikai Doi (whole zone) | ✓ |
+| CB70.png | Ryo Sugiyama (whole zone) | ✓ |
+| CB71.png | Akiko Kanzaki (whole zone) | ✓ |
+| CB72.png | Isuin Saiponov (whole zone) | ✓ |
+| DI01.png | Amamomo Saji (whole zone) | ✓ |
+| DI02.png | Fuyuka Miyazaki (whole zone) | ✓ |
+| DI03.png | Yuji Sakurai (whole zone) | ✓ |
+| DI05.png | Takeshi Ueno (whole zone) | ✓ |
+| DI06.png | Riko Kondo (whole zone) | ✓ |
+| DI07.png | Kaneko Kondo (whole zone) | ✓ |
+| DI08.png | Haruo Takagi (whole zone) | ✓ |
+| DI09.png | Otenba Wari (whole zone) | ✓ |
+| DI10.png | Miya Rodriguez (whole zone) | ✓ |
+| DI11.png | Laila Herrera (whole zone) | ✓ |
+| DI12.png | Gorō Tsuchida (whole zone) | ✓ |
+| DI13.png | Mina Fujimoto (whole zone) | ✓ |
+| DI14.png | Alpia Bridei (whole zone) | ✓ |
+| DI15.png | Kokoro Yamane (whole zone) | ✓ |
+| DI16.png | Kaisei Mizuguchi (whole zone) | ✓ |
+| DI17.png | Itsuki Hosokawa (whole zone) | ✓ |
+| DI18.png | Shinenemat Nagai (whole zone) | ✓ |
+| DI19.png | Usapte Kamei (whole zone) | ✓ |
+| DI20.png | Ayumu Kishi (whole zone) | ✓ |
+| DI21.png | Konrusan Mizushima (whole zone) | ✓ |
+| DI22.png | Makoto Sekiguchi (whole zone) | ✓ |
+| DI23.png | Meridith Tanner (whole zone) | ✓ |
+| DI24.png | Toshio Maeda (whole zone) | ✓ |
+| DI25.png | More Hatakeyama (whole zone) | ✓ |
+| DI26.png | Akari Toda (whole zone) | ✓ |
+| DI27.png | Yuina Chanami (whole zone) | ✓ |
+| DI28.png | Hajime Ishikawa (whole zone) | ✓ |
+| DI29.png | Nupuri Kikuchi (whole zone) | ✓ |
+| DI30.png | Kinji Nagashimata (whole zone) | ✓ |
+| DI31.png | Moe Arima (whole zone) | ✓ |
+| DI32.png | Misakimori Iijima (whole zone) | ✓ |
+| DI33.png | Kou Inoue (whole zone) | ✓ |
+| DI34.png | Chiseko Murakami (whole zone) | ✓ |
+| DI35.png | Tomoya Shibata (whole zone) | ✓ |
+| DI36.png | Ekashiba Ogasawara (whole zone) | ✓ |
+| DI37.png | Marcus Maru (whole zone) | ✓ |
+| DI38.png | Harouna Maïga (whole zone) | ✓ |
+| DI39.png | Kana Higuchi (VN09) | ✓ |
+| DI40.png | Takuya Sugawara (whole zone) | ✓ |
+| DI41.png | Rin Kudo (whole zone) | ✓ |
+| DI42.png | Tadao and Fumiko Nishida (whole zone) | ✓ |
+| DI43.png | Emily Carter (whole zone) | ✓ |
+| DI44.png | Pirka Sasaki (whole zone) | ✓ |
+| DI45.png | Rera Kawakami (whole zone) | ✓ |
+| DI46.png | Mizuki Noguchi (VN09) | ✓ |
+| DI47.png | Daigo Hasegawa (VN09) | ✓ |
+| DI48.png | Kaoru Yamane (VN09) | ✓ |
+| DI49.png | Tomio Ishida (VN09) | ✓ |
+| DI50.png | Sachiko Wakabayashi (VN09) | ✓ |
+| DI51.png | Yoshie Fukuda (VN09) | ✓ |
+| DI52.png | Emi Okabe and Chiaki Sone (VN09) | ✓ |
+| DI53.png | Masaki and Rika Aoki (VN09) | ✓ |
+| DI54.png | Hideaki and Keiko Taguchi (VN09) | ✓ |
+| DI55.png | Michio and Hanae Kaneko (whole zone) | ✓ |
+| DI56.png | Kenji and Yuri Sakurai (whole zone) | ✓ |
+| DI57.png | Yoko and Shigeki Fujisaki (whole zone) | ✓ |
+| DI58.png | Haru Kinoshita and Sena Ishimaru (whole zone) | ✓ |
+| DI59.png | Hayato and Nana Ozawa (whole zone) | ✓ |
+| DI60.png | Nanase Ito and Taiga Okamura (whole zone) | ✓ |
+| DI61.png | Shizue and Kiyoshi Yoshida (whole zone) | ✓ |
+| DI62.png | Tetsuo Ikeda (whole zone) | ✓ |
+| DI63.png | Kimiko Aida (whole zone) | ✓ |
+| DI64.png | Noriko Sugita (whole zone) | ✓ |
+| DI65.png | Hideo Noda (whole zone) | ✓ |
+| DI66.png | Hinako Kondo (whole zone) | ✓ |
+| DI67.png | Reina Kawai (whole zone) | ✓ |
+| DI68.png | Yuta Shimura (whole zone) | ✓ |
+| DI69.png | Mayu Kitano (whole zone) | ✓ |
+| DI70.png | Tamae Hosokawa (VN09) | ✓ |
+| DI71.png | Shingo Ueda (whole zone) | ✓ |
+| DI72.png | Kaito Hirota (whole zone) | ✓ |
+| DI73.png | Chinatsu Abe (whole zone) | ✓ |
+| DI74.png | Toshie Baba (VN07) | ✓ |
+| DI75.png | Kunio Yabe (VN07) | ✓ |
+| DI76.png | Saburo Kajiwara (VN07) | ✓ |
+| DI77.png | Shinya and Haruto Mukai (VN09) | ✓ |
+| DI78.png | Ayano and Sho Hoshi (VN09) | ✓ |
+| DI79.png | Ren Takagi (whole zone) | ✓ |
+| DI80.png | Riko and Hinata Morita (VN09) | ✓ |
+| DI81.png | Sakura Hayase (whole zone) | ✓ |
+| DI82.png | Tadashi and Itsuki Maruyama (VN09) | ✓ |
+| DI83.png | Shigeo Tabuchi (VN08) | ✓ |
+| DI84.png | Amami Sataka (whole zone) | ✓ |
+| DI85.png | Soranari Chiba (whole zone) | ✓ |
+| DI86.png | Mitsumi Oda (whole zone) | ✓ |
+| DI87.png | Sashia Takena (whole zone) | ✓ |
+| DI88.png | Sumika Fujii, Ren Suzuki, and Riku Ishii (whole zone) | ✓ |
 | VEN01.png | Masayuki Katō (VN04) | ✓ |
-| CA01.png | Passerby (whole zone) | ✓ |
-| CA02.png | Passerby (whole zone) | ✓ |
-| CA03.png | Passerby (whole zone) | ✓ |
-| CA04.png | Passerby (whole zone) | ✓ |
-| CA05.png | Passerby (whole zone) | ✓ |
-| CA06.png | Passerby (whole zone) | ✓ |
-| CA07.png | Passerby (whole zone) | ✓ |
-| CA08.png | Passerby (whole zone) | ✓ |
-| CA09.png | Passerby (whole zone) | ✓ |
-| CA10.png | Passerby (whole zone) | ✓ |
-| CA11.png | Passerby (whole zone) | ✓ |
-| CA13.png | Passerby (whole zone) | ✓ |
-| CA14.png | Passerby (whole zone) | ✓ |
-| CA16.png | Passerby (whole zone) | ✓ |
-| CB01.png | Passerby (whole zone) | ✓ |
-| CB02.png | Passerby (whole zone) | ✓ |
-| CB03.png | Passerby (whole zone) | ✓ |
-| CB04.png | Passerby (whole zone) | ✓ |
-| CB05.png | Passerby (whole zone) | ✓ |
-| CB06.png | Passerby (whole zone) | ✓ |
-| CB07.png | Passerby (whole zone) | ✓ |
-| CB08.png | Passerby (whole zone) | ✓ |
-| CB09.png | Passerby (whole zone) | ✓ |
-| CB10.png | Passerby (whole zone) | ✓ |
-| CB12.png | Passerby (whole zone) | ✓ |
-| CB13.png | Passerby (whole zone) | ✓ |
-| CB14.png | Passerby (whole zone) | ✓ |
-| CB15.png | Passerby (whole zone) | ✓ |
-| CB16.png | Passerby (whole zone) | ✓ |
-| CB17.png | Passerby (whole zone) | ✓ |
-| CB18.png | Passerby (whole zone) | ✓ |
-| CB19.png | Passerby (whole zone) | ✓ |
-| CB20.png | Passerby (whole zone) | ✓ |
-| CB21.png | Passerby (whole zone) | ✓ |
-| CB22.png | Passerby (whole zone) | ✓ |
-| CB23.png | Passerby (whole zone) | ✓ |
-| CB24.png | Passerby (whole zone) | ✓ |
-| DI01.png | Passerby (whole zone) | ✓ |
-| DI02.png | Passerby (whole zone) | ✓ |
-| DI03.png | Passerby (whole zone) | ✓ |
-| DI05.png | Passerby (whole zone) | ✓ |
-| DI06.png | Passerby (whole zone) | ✓ |
-| DI07.png | Passerby (whole zone) | ✓ |
-| DI08.png | Passerby (whole zone) | ✓ |
-| DI09.png | Passerby (whole zone) | ✓ |
-| DI10.png | Passerby (whole zone) | ✓ |
-| DI11.png | Passerby (whole zone) | ✓ |
-| DI12.png | Passerby (whole zone) | ✓ |
-| DI13.png | Passerby (whole zone) | ✓ |
-| DI14.png | Passerby (whole zone) | ✓ |
-| VEN02.png | Station attendant (VN06; VN07) | ✓ |
-| VEN03.png | Sapporo Stage Manager (VN05) | ✓ |
-| VEN04.png | Street musician (VN05) | ✓ |
-| VEN05.png | Shamisen player (VN05) | ✓ |
-| VEN06.png | Special Parliament Staff (VN02) | ✓ |
-| VEN07.png | Special Parliament Staff (VN01) | ✓ |
+| VEN02.png | Marcus Yutonosona (VN06; VN07) | ✓ |
+| VEN03.png | Ume Oho (VN05) | ✓ |
+| VEN04.png | Zenbō (VN05) | ✓ |
+| VEN05.png | Akahime (VN05) | ✓ |
+| VEN06.png | Taki Sasa (VN02) | ✓ |
+| VEN07.png | Matsy Nakamura (VN01) | ✓ |
+| VEN08.png | Fuyudzuru Fujiwara (VN05) | ✓ |
+| VEN09.png | Ciarán Doyle (VN05) | ✓ |
 
 ## Organisation icons — `assets/icons/`
 
@@ -645,7 +901,7 @@ stands in for every expression.
 | BO01.png | Public Rebuke | ✓ |
 | BOX_OF_AOMORI_APPLES.png | Box of Aomori Apples | ✓ |
 | TSUGARU_LACQUER_CHOPSTICKS.png | Tsugaru Lacquer Chopsticks | ✓ |
-| DRIED_HOKKAIDO_SCALLOPS.png | Dried Hokkaido Scallops | ✓ |
+| DRIED_HOKKAIDO_SCALLOPS.png | Dried Hokkaidō Scallops | ✓ |
 | WIND_DRIED_SALMON.png | Wind-Dried Salmon | ✓ |
 | WAKKANAI_MILK_CARAMELS.png | Wakkanai Milk Caramels | ✓ |
 | WHITE_CHOCOLATE_COOKIES.png | White Chocolate Cookies | ✓ |
@@ -696,10 +952,10 @@ stands in for every expression.
 | AREA_SHRINE_PC02.png | Old Shrine (PC02) | ✓ |
 | AREA_SHRINE_PC03.png | Old Shrine (PC03) | ✓ |
 | AREA_SHRINE_PC04.png | Old Shrine (PC04) | ✓ |
-| AREA_SHOTENGAI_PC01.png | Local Shotengai (PC01) | ✓ |
-| AREA_SHOTENGAI_PC02.png | Local Shotengai (PC02) | ✓ |
-| AREA_SHOTENGAI_PC03.png | Local Shotengai (PC03) | ✓ |
-| AREA_SHOTENGAI_PC04.png | Local Shotengai (PC04) | ✓ |
+| AREA_SHOTENGAI_PC01.png | Local Shōtengai (PC01) | ✓ |
+| AREA_SHOTENGAI_PC02.png | Local Shōtengai (PC02) | ✓ |
+| AREA_SHOTENGAI_PC03.png | Local Shōtengai (PC03) | ✓ |
+| AREA_SHOTENGAI_PC04.png | Local Shōtengai (PC04) | ✓ |
 | AREA_CAMPAIGN_OFFICE.png | Campaign Office | ☐ |
 
 ## Venue activity icons — `assets/icons/`
@@ -726,17 +982,19 @@ stands in for every expression.
 | ACT_DESK.png | Ask the Reference Desk | ✓ |
 | ACT_PAPERWORK.png | Catch Up on Paperwork | ☐ |
 | ACT_SHOW.png | Watch the Performance | ✓ |
-| ACT_CAMPAIGN_FUNDRAISE.png | Fundraising calls | ☐ |
-| ACT_CAMPAIGN_LETTERS.png | Outreach letters | ☐ |
-| ACT_CAMPAIGN_MAILINGS.png | Mailings to local organizations | ☐ |
-| ACT_CAMPAIGN_VAN.png | Campaign van speech | ☐ |
+| ACT_CAMPAIGN_FUNDRAISE.png | Fundraising calls | ✓ |
+| ACT_CAMPAIGN_LETTERS.png | Outreach letters | ✓ |
+| ACT_CAMPAIGN_MAILINGS.png | Mailings to local organizations | ✓ |
+| ACT_CAMPAIGN_VAN.png | Campaign van speech | ✓ |
+| ACT_TRAIN.png | Learn to hear a slip coming | ✓ |
+| ACT_TRAIN.png | Learn to feel a slip at the edge | ✓ |
 
 ## Decision scenes
 
 | Scene | Event | Own picture(s) | Shared office picture | Speakers |
 |---|---|---|---|---|
-| DS01 (Mandatory) | EV47 | none named | DEC_PLACE_CAPITOL ☐ | OP10 ☐ |
-| DS02 (Mandatory) | EV111 | none named | DEC_PLACE_CAPITOL ☐ | OP10 ☐ |
+| DS01 (Mandatory) | EV47 | ST02 ✓ | DEC_PLACE_CAPITOL ☐ | OP10 ✓ |
+| DS02 (Mandatory) | EV111 | ST02 ✓ | DEC_PLACE_CAPITOL ☐ | OP10 ✓ |
 | DS03 (Optional) | EV112 | none named | DEC_PLACE_DISTRICT ☐ | VI95 ✓ |
 | DS04 (Optional) | EV113 | none named | DEC_PLACE_CAPITOL ☐ | VI23 ✓ |
 | DS05 (Mandatory) | EV114 | none named | DEC_PLACE_CAPITOL ☐ | OP29 ☐ |
@@ -745,3 +1003,25 @@ stands in for every expression.
 | DS08 (Mandatory) | EV117 | none named | DEC_PLACE_CAPITOL ☐ | OP27 ☐ |
 | DS09 (Mandatory) | EV118 | none named | DEC_PLACE_CAPITOL ☐ | OP27 ☐ |
 | DS10 (Optional) | EV119 | none named | DEC_PLACE_DISTRICT ☐ | VI98 ✓ |
+| DS11 (Mandatory) | EV120 | none named | DEC_PLACE_DISTRICT ☐ | none |
+| DS12 (Random) | EV121 | none named | DEC_PLACE_DISTRICT ☐ | CS02 ☐ |
+| DS13 (Mandatory) | EV122 | none named | DEC_PLACE_DISTRICT ☐ | CS02 ☐ |
+| DS14 (Mandatory) | EV123 | none named | DEC_PLACE_DISTRICT ☐ | CS02 ☐ |
+| DS15 (Random) | EV124 | none named | DEC_PLACE_CAPITOL ☐ | CS04 ☐ |
+| DS16 (Mandatory) | EV125 | none named | DEC_PLACE_DISTRICT ☐ | CS04 ☐ |
+| DS17 (Mandatory) | EV126 | none named | DEC_PLACE_DISTRICT ☐ | CS04 ☐ |
+| DS18 (Mandatory) | EV127 | none named | DEC_PLACE_DISTRICT ☐ | none |
+| DS19 (Random) | EV128 | none named | DEC_PLACE_DISTRICT ☐ | CS06 ☐ |
+| DS20 (Mandatory) | EV129 | none named | DEC_PLACE_DISTRICT ☐ | CS06 ☐ |
+| DS21 (Mandatory) | EV130 | none named | DEC_PLACE_DISTRICT ☐ | CS06 ☐ |
+| DS22 (Random) | EV131 | none named | DEC_PLACE_CAPITOL ☐ | colleague ☐ |
+| DS23 (Random) | EV132 | none named | DEC_PLACE_DISTRICT ☐ | colleague ☐ |
+| DS24 (Random) | EV133 | none named | DEC_PLACE_DISTRICT ☐ | colleague ☐ |
+| DS25 (Mandatory) | EV134 | none named | DEC_PLACE_CAPITOL ☐ | none |
+| DS26 (Optional) | EV137 | none named | DEC_PLACE_DISTRICT ☐ | VI12 ✓ |
+| DS28 (Mandatory) | EV139 | none named | DEC_PLACE_CAPITOL ☐ | none |
+| DS29 (Mandatory) | EV140 | none named | DEC_PLACE_CAPITOL ☐ | none |
+| DS30 (Mandatory) | EV141 | none named | DEC_PLACE_DISTRICT ☐ | none |
+| DS31 (Optional) | EV149 | none named | DEC_PLACE_DISTRICT ☐ | OP135 ✓ |
+| DS32 (Mandatory) | EV150 | none named | DEC_PLACE_DISTRICT ☐ | OP135 ✓ |
+| DS33 (Mandatory) | EV151 | none named | DEC_PLACE_DISTRICT ☐ | OP135 ✓ |
