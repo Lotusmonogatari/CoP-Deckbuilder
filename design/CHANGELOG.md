@@ -4150,3 +4150,9 @@ Checks: export "No errors"; `tools/content_tests.sh` 1,197 passing. Not run: the
 - GameState's day report now keeps the numbers before and after the day (`before_meta`, `after_meta`, `before_xp`, `after_xp`).
 - New: `DecisionBlock`, `StaffDayReportView`, 7 Text rows, `tests/test_staff_day_report_view.gd`; `tools/office_screen_shots.gd` gets `weekend` and `dayreport` screens. Before and after pictures in `design/review/end_screens_2026-12-20/`.
 - Checked: quick tier (new unit test, staff view and task tests, week and directive-card click tests). Not checked: full gate, a phone, the other day-over report in the Office after a level (`_dues_report_rows`, still the old rows).
+
+## 2026-12-20 — The new-week report on the Office frame
+
+- The report shown after "Pay Party Dues and Go Home" now follows the same order as the other end-of-period screens: "Needs your attention" first (dues still owed, the penalty and withdrawn backings, unpaid, demoted or departing staff), then "The whip's directive" result, then "What changed this week" (dues paid, awareness, campaign lines), then the staff's last day. "Start the Week" stays at the foot.
+- New: `NewWeekReportView`, two Text rows (`newweek.directive_heading`, `newweek.changed_heading`); `StaffDayReportView.rows` is now public; `tools/office_screen_shots.gd` gets a `newweek` screen. Picture: `design/review/end_screens_2026-12-20/new_week_new.png`.
+- Checked: quick tier (week and directive-card click tests). Not checked: full gate, a phone, a week with a staff member quitting.

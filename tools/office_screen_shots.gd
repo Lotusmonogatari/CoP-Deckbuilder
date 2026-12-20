@@ -329,6 +329,13 @@ func _run() -> void:
 			if "hire" in parts:
 				office._show_staff_candidates(Ledger.staff_roles(DataDB.staff)[0])
 				menu = office.get_node("StaffPanel")
+		"newweek":
+			# The report that opens a new week, drawn from a staffed run with the dues unpaid so the attention block shows.
+			GameState.calendar = {"week": 9, "phase": "work", "hours": 40}
+			GameState.hire_staff("SF15")
+			GameState.meta["Funds"] = 0
+			office._go_home()
+			menu = office._new_week_panel
 		"weekend", "dayreport":
 			# The two end-of-period screens (2026-12-20): the End of Week card, and the staff's day report. Both draw from a staffed run.
 			GameState.calendar = {"week": 9, "phase": "work", "hours": 0}

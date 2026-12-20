@@ -1202,20 +1202,14 @@ func _go_home() -> void:
 	SaveManager.autosave()
 	_week_report_open = true
 	_build()
-	var rows: Array[Control] = [UiKit.line(Text.say("office.new_week_body",
-		{"date": str(result.get("date", ""))}))]
-	rows.append_array(_dues_report_rows(result.get("dues", {})))
-	rows.append_array(StaffAssignmentsView.report_rows(GameState.take_staff_report()))
-	rows.append_array(StaffLoyaltyView.week_rows(result.get("staff", {})))
-	for directive_line: String in result.get("directive", []):
-		rows.append(UiKit.line(directive_line))
-	for awareness_line: String in result.get("awareness", []):
-		rows.append(UiKit.line(awareness_line, "SmallLabel"))
-	for campaign_line: String in result.get("campaign", []):
-		rows.append(UiKit.line(campaign_line, "SmallLabel"))
-	# The fade lines (Political Capital, Party support, the awareness meters) are not shown in the report (Cameron, 2026-12-03);
-	# result["decay"] still carries them.
-	_new_week_panel.open(Text.say("office.new_week_title"), rows, Text.say("office.new_week_go"))
+	# On the shared frame (Cameron, 2026-12-20): attention first, then the directive, what changed and the staff's day. The Go button
+	# at the foot closes it the way the pop-up's own button did. The fade lines (Political Capital, Party support, the awareness
+	# meters) are not shown (Cameron, 2026-12-03); result["decay"] still carries them.
+	var go := Button.new()
+	go.name = "NewWeekGo"
+	go.text = Text.say("office.new_week_go")
+	go.pressed.connect(_new_week_panel.close)
+	_new_week_panel.open_frame(NewWeekReportView.frame(result, GameState.take_staff_report(), go), Text.say("ui.back"))
 
 
 # ---------------------------------------------------------------------------

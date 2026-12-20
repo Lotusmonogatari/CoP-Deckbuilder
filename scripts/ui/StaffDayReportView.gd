@@ -13,13 +13,14 @@ static func frame(report: Dictionary) -> OfficeScreenFrame:
 	var look := OfficeFrameStyles.look()
 	var rows: Array[Control] = []
 	if not report.is_empty():
-		rows.append_array(_rows(report, look))
+		rows.append_array(rows(report, look))
 	var frame := OfficeScreenFrame.new()
 	frame.setup({"title": Text.say("assign.report_title"), "subtitle": "", "chips": [], "rows": rows})
 	return frame
 
 
-static func _rows(report: Dictionary, look: Dictionary) -> Array[Control]:
+## The blocks alone, for a screen that carries more above them (the new week's report).
+static func rows(report: Dictionary, look: Dictionary) -> Array[Control]:
 	var out: Array[Control] = []
 	var result: Dictionary = report["result"]
 	var pool: Array = report.get("pool", [])
