@@ -61,7 +61,7 @@ static func for_move(opponent: Dictionary, verb: String, stage_id: String, turn:
 		# Only lines on this person's side of the bill, or neutral ones, and a
 		# party leader may also say their party's own Floor Vote line
 		# (2026-11-04, Cameron; MemberStance.gd).
-		var bill: Dictionary = DataDB.floor_votes.get(bill_id, {})
+		var bill: Dictionary = DataDB.get_subject(bill_id)
 		var allowed := MemberStance.sides(opponent, bill, DataDB.parties,
 			BillStance.sides(bill, DataDB.law_effects, GameState._party_tier_booster_ids()),
 			Levers.whole("member_stance_split_party_abstain_percent"),

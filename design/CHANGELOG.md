@@ -4090,3 +4090,13 @@ Checks: the whole GUT suite (3,371 tests) and the five click tests that touch le
 ## 2026-12-20: The press-flash test error fixed at its source
 
 `test_press_flash` failed only in a full run with "Error calling deferred method 'fit': Cannot convert argument 1 from Object to Object". It was not the press flash: an earlier test closed a battle screen while `OpponentPresenter` still had a deferred `LineFit.fit(label, ...)` queued, and the engine refuses a deferred call whose label has been freed whenever the parameter is typed (Label or Object), so the function's own freed-label guard never ran. The error landed on whichever test was running next. `LineFit.fit` now takes an untyped first parameter and checks it itself. This could also have shown in play when a screen closed quickly. Whole suite: 3,370 passing, 0 failing (the one risky test, the blunder handler, is long-standing and asserts nothing).
+
+## 2026-12-20: Topic cues checked against the Stance column; opponents' sides fixed for topics
+
+| Part | Finding |
+|---|---|
+| Player cues | **Honor the side.** A topic cue row (TPxx in the Bill ID column) with Stance Support or Oppose is heard only by a player on that side; a blank Stance is heard by both; a side line comes before the shared line. New test `tests/test_topic_cue_stance.gd`. |
+| The cause of "oppose sounds like support" | The 18 player cues per topic I built carry **no Stance**, so both sides hear the same lines. It is content, not code. |
+| Opponent cues | **Was broken, now fixed.** `OpponentCues` looked a topic up among the Floor Vote bills, found nothing, and so gave every opponent only neutral lines; For and Against lines were never heard in a topic. It now reads the topic row, so an opponent's side follows their organization (a backer's person argues For, an opposing organization's person Against, each toward a player on the other side). |
+
+Checks: the new test (4), opponent cue, member stance, bill stance, topic level and real-battle tests. Not run: the full suite, `tools/content_tests.sh`.
