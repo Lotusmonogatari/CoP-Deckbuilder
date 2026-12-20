@@ -24,6 +24,9 @@ func open() -> void:
 	blurb.custom_minimum_size.x = 0.0
 	blurb.add_theme_color_override("font_color", look["on_ground_muted"])
 	rows.append(blurb)
+	var search := ListSearch.make()
+	rows.append(search)
+	var grids: Array[Node] = []
 	for group: Array in [["opponent", DataDB.opponents, "characters.opponents_heading"], ["visitor", DataDB.visitors, "characters.visitors_heading"]]:
 		var card := OfficeFrameStyles.card(look, Text.say(str(group[2])))
 		card.name = "CharactersCard_" + str(group[0])
@@ -35,11 +38,14 @@ func open() -> void:
 		for button: Control in _buttons(str(group[0]), group[1] as Array, look):
 			button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 			grid.add_child(button)
+		grid.set_meta(ListSearch.CARD_META, card)
+		grids.append(grid)
 		card.get_node("Column").add_child(grid)
 		rows.append(card)
 	var frame := OfficeScreenFrame.new()
 	frame.setup({"title": Text.say("office.characters"), "subtitle": "", "chips": [], "rows": rows})
 	_list.open_frame(frame, Text.say("ui.back"))
+	search.bind(grids)
 
 
 func _buttons(kind: String, people: Array, look: Dictionary) -> Array[Control]:
@@ -51,6 +57,8 @@ func _buttons(kind: String, people: Array, look: Dictionary) -> Array[Control]:
 		var button := UiKit.action_button(
 			str(entry["name"]) if met else Text.say("characters.unmet_name"), "", _show.bind(entry), 110.0)
 		button.name = "Character_" + str(entry["id"])
+		# Only what the player can already see is searchable: a person not met yet is found by the unmet label, never by name.
+		button.set_meta(ListSearch.TEXT_META, _searchable(entry, met))
 		button.custom_minimum_size.x = 0.0
 		button.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		_paint(button, entry["color"] as Color, look)
@@ -58,6 +66,13 @@ func _buttons(kind: String, people: Array, look: Dictionary) -> Array[Control]:
 			button.modulate = Color(1, 1, 1, 0.6)
 		made.append(button)
 	return made
+
+
+## The words a person's button can be found by: name, title, party and organizations once met; the unmet label before.
+static func _searchable(entry: Dictionary, met: bool) -> String:
+	if not met:
+		return Text.say("characters.unmet_name")
+	return " ".join([str(entry["name"]), str(entry["title"]), str(entry["party"]), ", ".join(PackedStringArray(entry["organizations"] as Array))])
 
 
 ## The button takes the character's colour in every state, with readable text.

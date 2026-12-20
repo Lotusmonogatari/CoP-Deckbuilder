@@ -232,3 +232,4 @@ How the code is organised (autoloads, the rules-versus-screens split, the battle
 - Topic series: a level of linked stages on one topic; player figures on the side pick; builder tool and first two series, LV142 bears and LV143 the minister's remark (2026-12-20, Cameron; branch `claude/clever-goodall-aagrc8`)
 - Topic series for all approved topics: LV144 to LV193, five builder specs, draft wording (2026-12-20, Cameron; branch `claude/clever-goodall-aagrc8`)
 - Generic levels retired (41), topic levels placed by room, XP bonuses, M47 coverage and theme taste fixed (2026-12-20, Cameron; branch `claude/clever-goodall-aagrc8`)
+- Search boxes on the Market, level list, Characters and Library documents (2026-12-20, Cameron; branch `claude/clever-goodall-aagrc8`)

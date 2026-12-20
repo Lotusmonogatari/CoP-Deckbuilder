@@ -95,6 +95,8 @@ func _draw() -> void:
 		"active_tab": _tab, "rows": rows, "footer": footer,
 	})
 	_venue_panel.open_frame(frame, Text.say("venue.screen_back"))
+	if _tab == TAB_CODEX and _codex_search != null:
+		_codex_search.bind([frame.body()])
 
 
 func _on_tab(tab_id: String) -> void:
@@ -248,6 +250,9 @@ func _desk_limit() -> int:
 
 func _codex_rows(look: Dictionary) -> Array[Control]:
 	var rows: Array[Control] = [UiKit.line(Text.say("codex.intro"), "SmallLabel")]
+	_codex_search = ListSearch.make(_codex_query)
+	_codex_search.query_changed.connect(_on_codex_query)
+	rows.append(_codex_search)
 	var room_ids := GameState.room_file_ids()
 	var categories := Codex.categories(DataDB.library_documents, not room_ids.is_empty())
 	if categories.is_empty():
@@ -255,21 +260,43 @@ func _codex_rows(look: Dictionary) -> Array[Control]:
 		return rows
 	for category: String in categories:
 		if category == Codex.ROOM_FILES:
-			rows.append(CodexViews.category_heading(_category_name(category), Text.say("codex.count_room_files", {"count": room_ids.size()})))
+			rows.append(_search_heading(CodexViews.category_heading(_category_name(category), Text.say("codex.count_room_files", {"count": room_ids.size()}))))
 			for stage_id: String in room_ids:
-				rows.append(CodexViews.closed_scroll(_room_file_row(stage_id), _on_open_room_file))
+				var room_row := _room_file_row(stage_id)
+				rows.append(_found_by(CodexViews.closed_scroll(room_row, _on_open_room_file), "%s %s" % [room_row["title"], _category_name(category)]))
 			continue
 		# Only what has been found is listed (Cameron, 2026-12-07); a category with nothing found yet is left out, and its heading counts
 		# what is there, never how many are missing.
 		var found_docs: Array = Codex.in_category(DataDB.library_documents, category).filter(_is_found)
 		if found_docs.is_empty():
 			continue
-		rows.append(CodexViews.category_heading(_category_name(category), Text.say("codex.count_found", {"found": found_docs.size()})))
+		rows.append(_search_heading(CodexViews.category_heading(_category_name(category), Text.say("codex.count_found", {"found": found_docs.size()}))))
 		for doc: Dictionary in found_docs:
-			rows.append(CodexViews.closed_scroll(_doc_row(doc), _on_open_doc))
-	if rows.size() == 1:
+			var doc_row := _doc_row(doc)
+			rows.append(_found_by(CodexViews.closed_scroll(doc_row, _on_open_doc), "%s %s" % [doc_row["title"], _category_name(category)]))
+	if rows.size() == 2:
 		rows.append(UiKit.line(Text.say("codex.empty")))
 	return rows
+
+
+## What was typed in the documents' search box, kept while the list is drawn again (after reading one).
+var _codex_query := ""
+var _codex_search: ListSearch
+
+
+func _on_codex_query(text: String) -> void:
+	_codex_query = text
+
+
+func _search_heading(heading: Control) -> Control:
+	heading.set_meta(ListSearch.HEADING_META, true)
+	return heading
+
+
+## Marks a document row with the words the search box looks through (its title and its category).
+func _found_by(row: Control, words: String) -> Control:
+	row.set_meta(ListSearch.TEXT_META, words)
+	return row
 
 
 func _is_found(doc: Variant) -> bool:

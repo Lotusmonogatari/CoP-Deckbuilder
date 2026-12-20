@@ -4127,3 +4127,10 @@ Done by rule, not by hand, so the claims stay exactly as written (Cameron: do no
 | Divisive | The last Against/attack line of each row is replaced from three shared pools of 30 lines (attack, gain, block) that attack the other side's motives and name no organization, so they repeat across topics (Cameron OK'd reuse). |
 
 Checks: export "No errors"; `tools/content_tests.sh` 1,197 passing. Not run: the full gate; a read of every line in play.
+
+## 2026-12-20 — Search boxes on the Market, level list, Characters and Library documents
+
+- A search box with a Clear button now sits at the top of the Market (Personal and Office tabs), the Office level list, the Characters list and the Library's document list. It narrows what each list already shows (tabs and chips keep working); every typed word must be found, ignoring capitals and accents ("ono" finds "Ōno"). Headings and cards with nothing left are hidden, and "Nothing matches" appears when no row is left.
+- The Characters search looks only at what the player can already see: a person not met yet is found by the unmet label, never by name.
+- New: `ListFilter` (pure matcher, `scripts/rules/`), `ListSearch` (the box, `scripts/ui/`), three Text rows (`search.hint`, `search.clear`, `search.none`), `tests/test_list_search.gd` and the click test `list_search_test`.
+- Checked: quick tier (the new unit test, the new click test, market click tests, text and purity tests). Not checked: full gate, a look on a phone, the Library list by click (it uses the same helper).

@@ -3667,12 +3667,15 @@ func _show_marketplace() -> void:
 		# At the Funds limit (or above it), say what the limit does (panel P4, item 3; Cameron's wording).
 		if _market_wants_limit_note():
 			rows.append(_market_limit_card(look))
+		_market_search = ListSearch.make(_market_query)
+		_market_search.query_changed.connect(_on_market_query)
+		rows.append(_market_search)
 		rows.append(_ground_line(Text.say("shop.supplies_blurb" if _market_tab == Items.PERSONAL else "shop.office_blurb"), look))
 		rows.append(MarketView.held_card(look, _inventory_panel.inventory_rows(_market_tab)))
 		_market_sigs = {}
 		for item: Dictionary in MarketModel.items(_market_tab, {"price_text": _price_text}):
 			_market_sigs[str(item["item_id"])] = var_to_str(item)
-			rows.append(MarketView.item_card(look, item, _on_buy_item))
+			rows.append(_market_card(look, item))
 	var frame := OfficeScreenFrame.new()
 	frame.setup({
 		"title": Text.say("office.marketplace"),
@@ -3689,6 +3692,8 @@ func _show_marketplace() -> void:
 	})
 	frame.tab_chosen.connect(_on_market_tab)
 	frame.scrolled.connect(_on_market_scrolled)
+	if _market_tab != STYLES_TAB:
+		_market_search.bind([frame.body()])
 	_inventory_panel.open_frame(frame, Text.say("ui.back_office"))
 	_market_drawn_tab = _market_tab
 	frame.restore_scroll(keep_scroll)
@@ -3704,8 +3709,25 @@ func _on_market_scrolled(value: int) -> void:
 	_market_scroll_memory = value
 
 
+## What was typed in the Market's search box, kept while the Market is drawn again on the same tab (an item's detail view).
+var _market_query := ""
+var _market_search: ListSearch
+
+
+func _on_market_query(text: String) -> void:
+	_market_query = text
+
+
+## One item's card, carrying the words the search box looks through (its name and what it does).
+func _market_card(look: Dictionary, item: Dictionary) -> Control:
+	var card := MarketView.item_card(look, item, _on_buy_item)
+	card.set_meta(ListSearch.TEXT_META, "%s %s" % [item.get("name", ""), item.get("description", "")])
+	return card
+
+
 ## The Market button: it opens at the top.
 func _open_marketplace() -> void:
+	_market_query = ""
 	_market_drawn_tab = ""
 	_market_scroll_memory = 0
 	_show_marketplace()
@@ -3759,8 +3781,10 @@ func _update_marketplace_in_place() -> bool:
 		var item_id := str(item["item_id"])
 		var sig := var_to_str(item)
 		if str(_market_sigs.get(item_id, "")) != sig:
-			frame.replace_row(cards[index], MarketView.item_card(look, item, _on_buy_item))
+			frame.replace_row(cards[index], _market_card(look, item))
 			_market_sigs[item_id] = sig
+	if _market_search != null and is_instance_valid(_market_search):
+		_market_search.apply()
 	return true
 
 
@@ -3894,6 +3918,7 @@ func cycle_look() -> String:
 ## A Marketplace tab button: rebuild the page for that tab.
 func _on_market_tab(tab: String) -> void:
 	_market_tab = tab
+	_market_query = ""
 	_show_marketplace()
 
 
@@ -5015,6 +5040,10 @@ func _show_levels() -> void:
 	tips_button.text = "%s  %d" % [Text.say("tips.button"), GameState.tips_held().size()]
 	tips_button.pressed.connect(_venues.show_tips)
 	rows.append(tips_button)
+	# A search box narrows the list below it by level name (2026-12-20).
+	var level_search := ListSearch.make(_levels_query)
+	level_search.query_changed.connect(_on_levels_query)
+	rows.append(level_search)
 
 	# Sponsored and custom bills are carried at the Capitol only (Cameron, 2026-11-21): elsewhere the list says so instead.
 	var bills_here := Offices.is_here(PatronLevel.office(), GameState.office_location)
@@ -5041,9 +5070,9 @@ func _show_levels() -> void:
 	# Special levels that have come due sit above everything else.
 	var due_rows := GameState.due_special_level_rows()
 	if not due_rows.is_empty():
-		rows.append(UiKit.heading(Text.say("office.special_levels_heading")))
+		rows.append(_search_heading(UiKit.heading(Text.say("office.special_levels_heading"))))
 		for special: Dictionary in due_rows:
-			rows.append(_level_row(special))
+			rows.append(_level_row_found(special))
 
 	var by_tier := {}
 	# The levels the list shows: GameState.levels_on_offer() holds the filters (the rhetoric tips read the same list, P16).
@@ -5056,7 +5085,7 @@ func _show_levels() -> void:
 	var tiers: Array = by_tier.keys()
 	tiers.sort()
 	for tier: int in tiers:
-		rows.append(LevelFolder.style_tier_heading(UiKit.heading(Text.say("office.tier_heading", {"tier": tier}))))
+		rows.append(_search_heading(LevelFolder.style_tier_heading(UiKit.heading(Text.say("office.tier_heading", {"tier": tier})))))
 		# Within a tier the non-combat levels come first, then the battles
 		# (2026-11-09, Cameron; the gold line between them was dropped).
 		var stages_by_id := {}
@@ -5067,11 +5096,34 @@ func _show_levels() -> void:
 		for level: Dictionary in by_tier[tier]:
 			(calm if Ledger.level_is_non_combat(level, stages_by_id) else battles).append(level)
 		for level: Dictionary in calm:
-			rows.append(_level_row(level))
+			rows.append(_level_row_found(level))
 		for level: Dictionary in battles:
-			rows.append(_level_row(level))
+			rows.append(_level_row_found(level))
 
 	_levels_panel.open(Text.say("office.levels_title"), rows)
+	if level_search.get_parent() != null:
+		level_search.bind([level_search.get_parent()])
+
+
+## What was typed in the level list's search box, kept while the list is drawn again.
+var _levels_query := ""
+
+
+func _on_levels_query(text: String) -> void:
+	_levels_query = text
+
+
+## Marks a heading so the search box hides it when none of its rows match.
+func _search_heading(heading: Control) -> Control:
+	heading.set_meta(ListSearch.HEADING_META, true)
+	return heading
+
+
+## A level's row carrying the words the search box looks through (its name).
+func _level_row_found(level: Dictionary) -> Control:
+	var row := _level_row(level)
+	row.set_meta(ListSearch.TEXT_META, str(level.get("description", "")))
+	return row
 
 
 ## One request in the Requests block: the organization's icon and a button.
