@@ -4008,3 +4008,19 @@ Three optional Events columns: **Is Repeatable** (`No` or a number of repeats), 
 ## 2026-12-20: Middle answers can mildly please or annoy by kin suit (Cameron)
 
 Cameron asked for a way to cut the zero reactions without new content. Each suit now has a **Kin Suit** (new Suits column; pairs Earnest and Data Driven, Emotional and Appeal, Divisive and Duplicitous; the exporter checks each names the other back). A Middle grade whose kin suit is Strong on the same question is a **moderate strong**: it mildly pleases the organizations behind the question (new Standing Rules row `per_mild_please`, draft 2). If the kin suit is Weak it is a **moderate weak** and mildly annoys them (`per_mild_displease`, draft 1). Strong and Weak answers are unchanged, and the card's own numbers are unchanged. Of 20,280 question grades, 8,977 (44%) are Middle; 5,351 of those now count, so zero reactions fall to about 18%. The stage tally carries `mild_pleased` and `mild_displeased` (the preview, outcome net, per-stage cap, bands and bill-stance far-side reduction all include them). The two amounts and the three pairs are drafts for Cameron. Rules in `BattleEngine.kin_effect` and `BoosterStanding.net_for`; test `tests/test_kin_suits.gd` (8). Quick tier: that test, battle engine, standing, preview, outcome, questions, real battle, stance and suit-reading tests. Not run: the full gate or an on-screen look at the strip.
+
+## 2026-12-20: Tester-report fixes: transitions, late Decision! scenes, name plate, buttons, press-conference end screen, weekend travel (Cameron)
+
+From the 13 tester reports of 12-19. All Claude's changes are drafts for Cameron where they touch wording.
+
+| Report | Fix |
+|---|---|
+| "No transition appears" (ST369) | A thought about a bill that was pinned to another stage hid all the general thoughts, so a stage with no speaker lost its whole transition. `StageTransition.player_thought` now keeps only thoughts that suit the stage, then prefers the bill ones. Up to 46 bill-level stages were exposed. Test added. |
+| Decision! came a day late (DS13) | The Office looked for due Decision! scenes only when it was built. Hours spent on the Office screen (mailings, paperwork) could carry the calendar into the next day without a rebuild. The one-second watch now runs the same two checks when the day changes and nothing else is open. Not covered by a new test; the event click test passes. |
+| "2 of 2 actions" vs "none available" | `campaign.office.actions_left` now reads "{used} of {limit} campaign actions used this week". |
+| Name past its plate; plate over the cue layer | `VisitLayout`: the name shrinks (to 60% at most) until its longest word fits the plate, and the plate sits under the spoken-line layer. Test `test_visit_layout_name.gd`. |
+| Inventory and Details buttons too tall | They no longer stretch to the height of the energy dots (centered at their own height). |
+| Last reporter vanishes at the end of a press conference | The last asker stays on the end screen, in the defeated face when the conference is won. Test `test_press_conference_last_asker.gd`. |
+| Weekend travel | Rules `travel_at_weekend` is now on (Cameron, 2026-12-20). A trip spends weekend hours like any hours (the longest, 7 h, fits the 8-hour weekend). The travel click test now expects an open slider at the weekend and a greyed one when too few hours are left. |
+
+Quick tier: the new and related GUT tests, and click tests event, office_hours, visit, visitor_large_text, press, stage_transition, travel, inventory, trade, battle_long_title. Not run: the full gate, and an on-phone look at the name plate, buttons and press-conference end screen.

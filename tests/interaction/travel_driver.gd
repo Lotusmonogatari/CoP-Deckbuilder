@@ -195,7 +195,11 @@ func _trip(style: String) -> void:
 	_expect(button != null and button.disabled and button.text == "The trip takes 7 h and the week has less left.", where + "too few hours: greyed, with the reason (%s)" % [button.text if button != null else "none"])
 	GameState.calendar = {"week": 0, "phase": WeekCalendar.WEEKEND, "hours": 0}
 	button = await _strip_here()
-	_expect(button != null and button.disabled and button.text == Text.say("travel.refuse_weekend"), where + "at the weekend: greyed, with the reason (%s)" % [button.text if button != null else "none"])
+	# 2026-12-20, Cameron: trips are allowed at the weekend (Rules: travel_at_weekend on); they spend weekend hours like any hours.
+	_expect(button != null and not button.disabled, where + "at the weekend with the hours: the slider is open (%s)" % [button.text if button != null else "none"])
+	GameState.calendar = {"week": 0, "phase": WeekCalendar.WEEKEND, "hours": 4}
+	button = await _strip_here()
+	_expect(button != null and button.disabled and button.text == "The trip takes 7 h and the week has less left.", where + "at the weekend with too few hours: greyed, with the reason (%s)" % [button.text if button != null else "none"])
 	GameState.office_location = Offices.CAPITOL
 	GameState.calendar = {"week": 0, "phase": WeekCalendar.WORK, "hours": 36}
 	var why := await _strip_here()

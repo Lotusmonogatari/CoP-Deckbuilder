@@ -573,6 +573,7 @@ func _build() -> void:
 		_show_trigger_alerts_if_any()
 		_show_broken_promises_if_any()
 		_show_resume_choice_if_in_level()
+		_day_seen = _today()
 		if not _show_lapses_if_any() and not _show_followup_if_due() and not _show_dated_event_if_due() and not _show_activation_if_pending():
 			_show_random_event_if_due()
 		_show_week_over_if_due()
@@ -702,7 +703,7 @@ func _build_week_controls() -> void:
 	_week_watch.name = "WeekWatch"
 	_week_watch.wait_time = 1.0
 	_week_watch.autostart = true
-	_week_watch.timeout.connect(_check_week_over)
+	_week_watch.timeout.connect(_watch_tick)
 	add_child(_week_watch)
 
 
@@ -766,6 +767,35 @@ func _on_end_work_week_confirmed() -> void:
 ## only some of them rebuild the Office afterwards, so on one Friday the hours hit
 ## zero and neither the pop-up nor a button appeared until the game was reloaded
 ## (2026-11-02, Cameron). Waits while any other pop-up is open.
+## The one-second watch: the week running out, and a new day arriving.
+func _watch_tick() -> void:
+	_check_week_over()
+	_check_new_day()
+
+
+## The day the Office last looked for something due. An action that spends hours (mailings, paperwork, a staff errand) can carry the
+## calendar into the next day without the Office being rebuilt, and a Decision! follow-up due that day then waited for the next
+## rebuild (tester report, 2026-12-19: Dan's farewell party came a day late). Here the same two checks the build makes run once
+## the day has changed, and only when nothing else is open.
+var _day_seen := -1
+
+
+func _today() -> int:
+	return WeekCalendar.today_number(GameState.calendar, GameState.calendar_config())
+
+
+func _check_new_day() -> void:
+	if _building or _day_seen < 0 or _today() == _day_seen or GameState.is_in_level():
+		return
+	for child in get_children():
+		if child is Overlay and (child as Overlay).visible:
+			return
+	_day_seen = _today()
+	_refresh_calendar()
+	if not _show_followup_if_due():
+		_show_dated_event_if_due()
+
+
 func _check_week_over() -> void:
 	if _building or _week_over_panel.visible or GameState.is_in_level() or not GameState.work_week_is_full():
 		return

@@ -227,3 +227,4 @@ How the code is organised (autoloads, the rules-versus-screens split, the battle
 - Character art cropped to the figure (423 PNGs); whip message reworded (2026-12-20, Cameron; branch `claude/clever-goodall-aagrc8`)
 - Events: Is Repeatable, Activation Duration, Repeat Duration Gap; 80 Random events set to No (2026-12-20, Cameron; branch `claude/clever-goodall-aagrc8`)
 - Middle answers mildly please or annoy by kin suit: Suits Kin Suit column, two Standing Rules rows (2026-12-20, Cameron; branch `claude/clever-goodall-aagrc8`)
+- Tester-report fixes: transitions, late Decision! scenes, name plate, buttons, press-conference end screen, weekend travel on (2026-12-20, Cameron; branch `claude/clever-goodall-aagrc8`)

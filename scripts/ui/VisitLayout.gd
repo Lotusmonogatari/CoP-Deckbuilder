@@ -64,9 +64,13 @@ static func fit(screen: Control, name_label: Label, portrait: Control,
 	if details.get_parent() != screen:
 		details.reparent(screen, false)
 	details.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	# The plate sits under the spoken-line layer, not over it (tester report, 2026-12-19: "name plate appears through the screen layer").
+	if banner != null and banner.get_parent() == screen and details.get_index() > banner.get_index():
+		screen.move_child(details, banner.get_index())
 	var box_width := NAME_BOX_WIDTH * maxf(1.0, TextScale.factor(Layout.text_size_setting, DataDB.balance))
 	details.custom_minimum_size.x = box_width
 	details.size = Vector2(box_width, 0.0)
+	_fit_name_font(name_label, box_width)
 	details.position = Vector2(column.get_global_rect().position.x - screen.get_global_rect().position.x, row_top)
 
 	portrait.custom_minimum_size = Vector2(PICTURE_WIDTH, maxf(picture_bottom - row_top, 300.0))
@@ -84,6 +88,26 @@ static func fit(screen: Control, name_label: Label, portrait: Control,
 		- continue_button.custom_minimum_size.y
 	if banner != null and choices_bottom > window_bottom:
 		banner.set_centre((window_bottom + choices_bottom) / 2.0 / screen_height)
+
+
+## The smallest the name may shrink to, as a share of its usual size.
+const NAME_SHRINK_FLOOR := 0.6
+
+
+## A name too wide for its plate shrinks until its longest word fits (tester report, 2026-12-19: "Wakabayashi" ran past the plate;
+## the label wraps at spaces, so a single long word cannot wrap). It never goes below NAME_SHRINK_FLOOR of the usual size.
+static func _fit_name_font(label: Label, box_width: float) -> void:
+	label.remove_theme_font_size_override("font_size")
+	var font := label.get_theme_font("font")
+	var usual := label.get_theme_font_size("font_size")
+	var plate := label.get_theme_stylebox("normal")
+	var room := box_width - (plate.get_margin(SIDE_LEFT) + plate.get_margin(SIDE_RIGHT) if plate != null else 0.0)
+	var widest := 0.0
+	for word: String in label.text.split(" ", false):
+		widest = maxf(widest, font.get_string_size(word, HORIZONTAL_ALIGNMENT_LEFT, -1.0, usual).x)
+	if widest <= room or widest <= 0.0 or usual <= 0:
+		return
+	label.add_theme_font_size_override("font_size", maxi(int(floor(usual * maxf(room / widest, NAME_SHRINK_FLOOR))), 1))
 
 
 ## The height the picture can have: everything under the header and the

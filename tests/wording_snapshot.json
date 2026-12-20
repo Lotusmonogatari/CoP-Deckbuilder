@@ -392,7 +392,7 @@
   "campaign.letters.row": "{org} · standing {standing}",
   "campaign.letters.title": "Who should the letters go to?",
   "campaign.moment_note": "A moment on the campaign trail. It came by itself, and you can answer it now.",
-  "campaign.office.actions_left": "{used} of {limit} campaign actions this week",
+  "campaign.office.actions_left": "{used} of {limit} campaign actions used this week",
   "campaign.office.actions_unlimited": "No limit on campaign actions during the campaign. Only your hours.",
   "campaign.office.capital": "Campaign capital",
   "campaign.office.fund": "Campaign fund",

@@ -303,12 +303,14 @@ static func player_thought(dialogue_rows: Array, stage_id: String, rng: RandomNu
 		heard: Dictionary = {}) -> String:
 	var mine := dialogue_rows.filter(func(row: Dictionary) -> bool:
 		return str(row.get("character_id", "")) == "PLAYER")
-	# A thought about this level's bill (already scoped by the caller) is
-	# preferred to a general one.
-	var about_bill := mine.filter(func(row: Dictionary) -> bool: return is_about_a_bill(row))
-	var source: Array = about_bill if not about_bill.is_empty() else mine
-	# Not one already heard this level, when another is written.
-	var eligible := PoolPicker.eligible(source, "stage_id", stage_id)
+	# Only thoughts that suit this stage count. A thought about this level's bill
+	# (already scoped by the caller) is preferred to a general one, but only among
+	# those that suit the stage: a bill thought pinned to another stage must not
+	# hide the general ones here (tester report, 2026-12-19: ST369 had none, so the
+	# whole transition was skipped).
+	var here := PoolPicker.eligible(mine, "stage_id", stage_id)
+	var about_bill := here.filter(func(row: Dictionary) -> bool: return is_about_a_bill(row))
+	var eligible: Array = about_bill if not about_bill.is_empty() else here
 	var unheard := eligible.filter(func(row: Dictionary) -> bool:
 		return not heard.has(line_key("PLAYER", str(row.get("character_line_en", "")))))
 	var choices: Array = unheard if not unheard.is_empty() else eligible

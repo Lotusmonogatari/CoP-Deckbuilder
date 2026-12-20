@@ -105,7 +105,9 @@ func test_the_phase_names_the_player_sees_are_text_rows() -> void:
 	assert_ne(Text.say("campaign.phase.campaign"), "campaign.phase.campaign", "campaign.phase.campaign has wording in the workbook")
 	assert_ne(Text.say("campaign.phase.election_day"), "campaign.phase.election_day", "campaign.phase.election_day has wording in the workbook")
 	assert_ne(Text.say("selection.outcome.smd_safety_net"), "selection.outcome.smd_safety_net", "selection.outcome.smd_safety_net has wording in the workbook")
-	assert_eq(Text.say("campaign.office.actions_left", {"used": 1, "limit": 2}), "1 of 2 campaign actions this week")
+	var line := Text.say("campaign.office.actions_left", {"used": 1, "limit": 2})
+	assert_true(line.contains("1") and line.contains("2"), "the line shows both numbers")
+	assert_true(line.to_lower().contains("used"), "the line says the actions are used, not left")
 
 
 func test_the_phase_for_today_follows_the_calendar() -> void:

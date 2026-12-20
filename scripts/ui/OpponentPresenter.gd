@@ -46,6 +46,9 @@ var _guard_label: Label
 var _opponent_guard_label: Label
 var _upcoming_intent_label: Label
 
+## The last reporter to ask a question in a press conference, kept so the end screen still shows them.
+var _last_asker: Dictionary = {}
+
 ## The face of the move the opponent has just made, while it is still showing
 ## ("" otherwise). show_state() leaves it on rather than redrawing neutral over
 ## it (a card played inside the window would otherwise cut it short).
@@ -89,7 +92,7 @@ func show_state(engine: BattleEngine, stage: String = "") -> void:
 		var question := engine.turn_question()
 		_intent_label.text = "" if question.is_empty() \
 			else IntentRunner.describe(engine.current_intent(), Text.phrase())
-		_show_journalist(question)
+		_show_journalist(question, resting_face(engine))
 		_show_upcoming_intent(engine.upcoming_intent())
 	else:
 		_intent_label.text = IntentRunner.describe(engine.current_intent(), Text.phrase())
@@ -175,12 +178,19 @@ func _show_opponent(engine: BattleEngine) -> void:
 ## (2026-09-26, Cameron: "the databook is the governing data" — an actual
 ## Opponents-tab row, not a hand-written placeholder roster), so this reads
 ## the same table every other opponent does.
-func _show_journalist(question: Dictionary) -> void:
+func _show_journalist(question: Dictionary, resting := NEUTRAL) -> void:
 	if question.is_empty():
-		# Between the last answer and the outcome panel there is nobody left
-		# to show.
-		_portrait.hide()
-		_name_label.hide()
+		# Between the last answer and the outcome panel the last one to ask stays on the end screen, wearing the defeated face
+		# when the conference was won (Cameron, from a tester's report, 2026-12-19). Nobody has asked yet: nobody to show.
+		if _last_asker.is_empty():
+			_portrait.hide()
+			_name_label.hide()
+			return
+		_portrait.show()
+		_name_label.show()
+		_name_label.text = _named_with_title(_last_asker)
+		LineFit.fit.call_deferred(_name_label, 2)
+		_wear(str(_last_asker.get("opp_id", "")), resting)
 		return
 
 	var asker := DataDB.get_opponent(str(question.get("asked_by", "")))
@@ -189,6 +199,7 @@ func _show_journalist(question: Dictionary) -> void:
 		_name_label.hide()
 		return
 
+	_last_asker = asker
 	_portrait.show()
 	_name_label.show()
 	var who := _named_with_title(asker)

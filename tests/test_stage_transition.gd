@@ -330,6 +330,17 @@ func test_a_thought_already_heard_is_skipped_for_another() -> void:
 		assert_eq(StageTransition.player_thought(rows, "ST02", _rng(seed_value), heard), "Two.")
 
 
+func test_a_bill_thought_for_another_stage_does_not_hide_the_general_ones() -> void:
+	# Tester report 2026-12-19: ST369 had no thought, because the only thought about the
+	# bill was pinned to ST370, so the whole transition was skipped.
+	var rows := [
+		{"character_id": "PLAYER", "stage_id": null, "bill_id": null, "character_line_en": "General."},
+		{"character_id": "PLAYER", "stage_id": "ST370", "bill_id": "BI56", "stance": "Oppose", "character_line_en": "About the bill."},
+	]
+	assert_eq(StageTransition.player_thought(rows, "ST369", _rng(1)), "General.")
+	assert_eq(StageTransition.player_thought(rows, "ST370", _rng(1)), "About the bill.", "the bill thought still wins on its own stage")
+
+
 func test_every_staff_candidate_can_speak_in_a_transition() -> void:
 	# Hiring any of the 21 staff must give a voice (2026-11-02): they were cast
 	# and written for only six before.

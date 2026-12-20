@@ -360,7 +360,7 @@
     "notes": "Overdue dues lower this organization's standing by the amount in the Dues levers."
   },
   "travel_at_weekend": {
-    "value": false,
+    "value": true,
     "options": [
       true,
       false
