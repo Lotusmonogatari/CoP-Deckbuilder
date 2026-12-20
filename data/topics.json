@@ -1,0 +1,13 @@
+[
+  {
+    "topic_id": "TP01",
+    "name": "A Regulated Bear Cull Near Towns",
+    "description": "Draft 2026-12-20 (Claude, for Cameron to rewrite). Whether towns should be allowed a regulated cull of bears that keep entering streets, or should rely on fences, patrols and patience.",
+    "room": "Town hall",
+    "stakeholders_override": "BO30+; BO10+; BO04+; BO06+; BO12+; BO11-; BO27-; BO26-",
+    "case_for": "Bears at the edge of town are a danger now; a regulated cull is the quickest way to protect residents.",
+    "case_against": "A cull is cruel and short-lived; fences, patrols and food management fix the cause.",
+    "who_gains": "Residents near the forest edge; farmers; mayors who want a clear tool.",
+    "who_pays": "Wildlife groups; taxpayers who fund the permits; the bears."
+  }
+]

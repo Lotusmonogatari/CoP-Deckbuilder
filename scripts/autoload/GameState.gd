@@ -5516,6 +5516,11 @@ static func event_choice_level(choice: Dictionary) -> String:
 	return "" if raw == null else str(raw).strip_edges()
 
 
+## True for a retired level (Levels tab, Retired = Yes, 2026-12-20): the row stays in the workbook but is never offered to the player.
+static func is_retired(level: Dictionary) -> bool:
+	return str(level.get("retired", "")).strip_edges().to_lower() == "yes"
+
+
 ## True for a level only an event can start (Levels tab, Event Only = Yes):
 ## it never shows in the Office's list.
 static func is_event_only(level: Dictionary) -> bool:
@@ -5888,7 +5893,7 @@ func levels_on_offer() -> Array:
 		if not in_season(level):
 			continue
 		# An Event Only level is started from an event choice, never the list.
-		if is_event_only(level):
+		if is_event_only(level) or is_retired(level):
 			continue
 		# A level starts only at its own office (Either levels from both; two offices, 2026-11-20), and a protagonist's own levels
 		# (slice 6) are listed only for them.
@@ -7840,7 +7845,7 @@ func buy_random_level(item_id: String) -> Dictionary:
 	var tier := int(item.get("level_tier", 0))
 	var choices: Array[String] = []
 	for level: Dictionary in DataDB.levels:
-		if int(level.get("tier", -1)) == tier and is_level_discovered(level) and not is_event_only(level) and level_is_for_player(level) and level_law_open(level) \
+		if int(level.get("tier", -1)) == tier and is_level_discovered(level) and not is_event_only(level) and not is_retired(level) and level_is_for_player(level) and level_law_open(level) \
 				and not act_is_settled(level) \
 				and not Ledger.is_level_unlocked(level, levels_unlocked, staff_hired):
 			choices.append(str(level.get("level_id", "")))
@@ -8733,6 +8738,9 @@ func set_bill_lean(bill_id: String, lean: String) -> void:
 	if bill_id.is_empty() or not BillStance.is_lean(lean):
 		return
 	bill_stance = {"bill_id": bill_id, "lean": lean, "cost": {}, "voted": false}
+	# A topic level draws its rooms' opponents again, now leaning toward the side against the player (BattleSetup.reseat_for_stance).
+	if bill_id.begins_with(DataDB.TOPIC_PREFIX) and level_runner != null:
+		BattleSetup.reseat_for_stance(level_runner.level, level_runner.stages)
 	# A whip fight that plays only against the party's line is decided by the lean just taken (Plays If, 2026-12-15).
 	skip_unplayed_stages()
 
@@ -8746,7 +8754,7 @@ func stance_lean() -> String:
 func stance_sides() -> Dictionary:
 	if bill_stance.is_empty():
 		return {"supporters": [], "opponents": []}
-	var bill: Dictionary = DataDB.floor_votes.get(str(bill_stance.get("bill_id", "")), {})
+	var bill: Dictionary = DataDB.get_subject(str(bill_stance.get("bill_id", "")))
 	return BillStance.sides(bill, DataDB.law_effects, _party_tier_booster_ids())
 
 
@@ -8793,7 +8801,7 @@ func stance_adjust_tally(tally: Dictionary) -> Dictionary:
 
 
 func _stance_bill_name() -> String:
-	return str(DataDB.floor_votes.get(str(bill_stance.get("bill_id", "")), {}).get("bill_name", ""))
+	return str(DataDB.get_subject(str(bill_stance.get("bill_id", ""))).get("bill_name", ""))
 
 
 ## Winning a Combat stage in a bill level: the side against your lean loses,

@@ -121,7 +121,7 @@ func _ready() -> void:
 			"staff_name": str(purpose["staff_name"]),
 			"text": str(purpose["text"]),
 		})
-	_bill = DataDB.get_floor_vote(lid)
+	_bill = DataDB.get_level_subject(lid)   # a bill, or a topic (2026-12-20): both carry the lean pick
 	# The player's thought speaks on any level whose intro shows (2026-10-18),
 	# not only on a bill level; one of the level's rows is picked at random.
 	_thought_text = LevelIntroCues.player_thought(DataDB.level_intro_thoughts, lid)
@@ -200,10 +200,14 @@ func _show_lean_choice() -> void:
 	_show_bill_card()
 	var note := StanceLines.intro_lines(_bill)
 	# What a lean is worth, from the Balance tab (2026-11-04, Cameron).
-	note.append(Text.say("level_intro.stakes", {
-		"win": Levers.whole("stance_win_drift"),
-		"vote": Levers.whole("stance_vote_delta"),
-		"switch": Levers.whole("stance_flip_abandoned_penalty")}))
+	# A topic has no vote to cast or switch, so its stakes are the win drift alone.
+	if bool(_bill.get("is_topic", false)):
+		note.append(Text.say("level_intro.stakes_topic", {"win": Levers.whole("stance_win_drift")}))
+	else:
+		note.append(Text.say("level_intro.stakes", {
+			"win": Levers.whole("stance_win_drift"),
+			"vote": Levers.whole("stance_vote_delta"),
+			"switch": Levers.whole("stance_flip_abandoned_penalty")}))
 	_stance_note().text = "\n".join(note)
 	_stance_note().visible = not _stance_note().text.is_empty()
 	var own_party := DataDB.get_party(str(DataDB.player.get("party", "")))
@@ -359,7 +363,7 @@ func _add_read_button() -> void:
 		return
 	var button := Button.new()
 	button.name = "ReadBill"
-	button.text = Text.say("level_intro.read_bill")
+	button.text = Text.say("level_intro.read_topic" if bool(_bill.get("is_topic", false)) else "level_intro.read_bill")
 	button.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 	button.pressed.connect(_open_dossier)
 	ConversationStyles.dress_button(button, OfficeFrameStyles.look(), false)

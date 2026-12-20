@@ -125,6 +125,26 @@ SHEETS = {
         ],
         "optional": ["Kin Suit"],
     },
+    # Topics (2026-12-20, Cameron): the subject of a non-bill level, like a bill without a Floor Vote. A level names one in its Topic
+    # column; its stakeholders give the two sides of the lean pick; cues, questions and transition lines name it where they name a bill.
+    "Topics": {
+        "out": "topics.json",
+        "key": "topic_id",
+        "id_pattern": r"^TP\d+$",
+        "optional_sheet": True,
+        "optional": ["Case For", "Case Against", "Who Gains", "Who Pays"],
+        "columns": [
+            ("Topic ID", "topic_id", "id"),
+            ("Topic Name", "name", "str"),
+            ("Description", "description", "str"),
+            ("Room", "room", "str"),
+            ("Stakeholders Override", "stakeholders_override", "str"),
+            ("Case For", "case_for", "str"),
+            ("Case Against", "case_against", "str"),
+            ("Who Gains", "who_gains", "str"),
+            ("Who Pays", "who_pays", "str"),
+        ],
+    },
     # Who the player can be (2026-09-26 pull — was data/player.json, written
     # by hand, until now). Reshaped below (fold_player()) into
     # {"protagonists": [...]}: the four meta columns fold into one
@@ -2160,8 +2180,11 @@ SHEETS = {
             # (Opponents IDs), and the verb phrase their questions are about ("repeal the old rules").
             ("Visit Members", "visit_members", "id_list"),
             ("Visit Topic", "visit_topic", "str"),
+            # 2026-12-20 (Cameron): the Topic (TPxx) a non-bill level is about, and Retired = Yes to keep a level's row but never offer it.
+            ("Topic", "topic", "str"),
+            ("Retired", "retired", "str"),
         ],
-        "optional": ["Seasons", "Event Only (Yes/No)", "Level Purpose", "Purpose Speaker", "Location", "Travel Trips", "Protagonist", "After Law", "Visit Members", "Visit Topic"],
+        "optional": ["Seasons", "Event Only (Yes/No)", "Level Purpose", "Purpose Speaker", "Location", "Travel Trips", "Protagonist", "After Law", "Visit Members", "Visit Topic", "Topic", "Retired"],
     },
     # 3 roles (Policy Research Assistant, Media Spokesperson, District
     # Representative) x 7 starting/upgrade tier configs each. The Reward
@@ -3036,6 +3059,40 @@ def ids_from(records, key):
     return {r[key] for r in records if r.get(key)}
 
 
+def check_topics(data, report, topic_ids):
+    """Topics (2026-12-20): each needs a name and stakeholders on both sides (existing organizations only); a level's Topic must exist,
+    must not share a level with a bill, and a Retired cell is Yes or blank."""
+    booster_ids = {str(b.get("booster_id")) for b in data.get("boosters", []) if isinstance(b, dict)}
+    for topic in data.get("topics", []):
+        tid = topic.get("topic_id")
+        if not topic.get("name"):
+            report.error("Topics", f"{tid} has no Topic Name")
+        pluses, minuses = 0, 0
+        for part in str(topic.get("stakeholders_override") or "").split(";"):
+            part = part.strip()
+            if not part:
+                continue
+            if part[-1] not in "+-" or part[:-1] not in booster_ids:
+                report.error("Topics", f"{tid} Stakeholders Override entry '{part}' must be an existing organization (BOxx) followed by + or -")
+            elif part[-1] == "+":
+                pluses += 1
+            else:
+                minuses += 1
+        if pluses == 0 or minuses == 0:
+            report.error("Topics", f"{tid} needs organizations on both sides (BOxx+ and BOxx-) in Stakeholders Override")
+    bills = set((data.get("floor_votes") or {}).keys()) if isinstance(data.get("floor_votes"), dict) else set()
+    for level in data.get("levels", []):
+        lid = level.get("level_id")
+        topic = level.get("topic")
+        if topic:
+            if topic not in topic_ids:
+                report.error("Levels", f"{lid} names Topic '{topic}', which is not in the Topics tab")
+            if any(str(level.get(f"stage_{n}") or "").strip() in bills for n in range(1, 11)):
+                report.error("Levels", f"{lid} names a Topic and a bill: a level is about one or the other")
+        if level.get("retired") not in (None, "Yes", "No"):
+            report.error("Levels", f"{lid} has Retired '{level.get('retired')}': it must be Yes, No or blank")
+
+
 def validate(data, report):
     suits = ids_from(data["suits"], "element")
     # Kin Suit (Suits tab): each suit's kin must be another real suit, and the
@@ -3051,6 +3108,10 @@ def validate(data, report):
     stage_ids = ids_from(data["stages"], "stage_id")
     bill_ids_all = set((data.get("floor_votes") or {}).keys()) if isinstance(
         data.get("floor_votes"), dict) else set()
+    # A topic (TPxx) can be named wherever a bill is, to scope a line or a question to it.
+    topic_ids = {t.get("topic_id") for t in data.get("topics", []) if t.get("topic_id")}
+    bill_ids_all |= topic_ids
+    check_topics(data, report, topic_ids)
     segment_names = {r["name_en"] for r in data["segments"] if r.get("name_en")}
     segment_ids = ids_from(data["segments"], "segment_id")
     card_ids = ids_from(data["cards"], "card_id")
@@ -6046,7 +6107,8 @@ def fold_questions(data, report):
                         question["component_ids"] = components_named
                     if bills_named:
                         question["bill_ids"] = bills_named
-                        known_bills = {b.get("bill_id") for b in data.get("floor_vote_bills_raw", [])}
+                        known_bills = {b.get("bill_id") for b in data.get("floor_vote_bills_raw", [])} \
+                            | {t.get("topic_id") for t in data.get("topics", [])}
                         for bid in bills_named:
                             if bid not in known_bills:
                                 report.error("Stage Questions", f"question {row['q_id']} names bill "

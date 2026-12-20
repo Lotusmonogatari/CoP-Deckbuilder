@@ -494,5 +494,6 @@
   "rumor_penalty_staff_loyalty": 2,
   "scandal_penalty_staff_loyalty": 5,
   "lobbyist_flip_seats": 1,
+  "topic_opposing_draw_percent": 70,
   "xp_tiers": {}
 }

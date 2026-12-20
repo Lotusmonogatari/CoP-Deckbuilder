@@ -3243,5 +3243,25 @@
     "transition_cast_id": "TC662",
     "stage_id": null,
     "character_id": "SF24"
+  },
+  {
+    "transition_cast_id": "TC663",
+    "stage_id": "ST443",
+    "character_id": "OP122"
+  },
+  {
+    "transition_cast_id": "TC664",
+    "stage_id": "ST443",
+    "character_id": "OP103"
+  },
+  {
+    "transition_cast_id": "TC665",
+    "stage_id": "ST443",
+    "character_id": "OP105"
+  },
+  {
+    "transition_cast_id": "TC666",
+    "stage_id": "ST443",
+    "character_id": "OP109"
   }
 ]

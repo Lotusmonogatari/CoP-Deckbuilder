@@ -228,3 +228,4 @@ How the code is organised (autoloads, the rules-versus-screens split, the battle
 - Events: Is Repeatable, Activation Duration, Repeat Duration Gap; 80 Random events set to No (2026-12-20, Cameron; branch `claude/clever-goodall-aagrc8`)
 - Middle answers mildly please or annoy by kin suit: Suits Kin Suit column, two Standing Rules rows (2026-12-20, Cameron; branch `claude/clever-goodall-aagrc8`)
 - Tester-report fixes: transitions, late Decision! scenes, name plate, buttons, press-conference end screen, weekend travel on (2026-12-20, Cameron; branch `claude/clever-goodall-aagrc8`)
+- Topic levels: a Topics tab, Topic and Retired columns on Levels, a side pick and an opposing-side draw; pilot LV142 bear-sightings town hall (2026-12-20, Cameron; branch `claude/clever-goodall-aagrc8`)

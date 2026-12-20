@@ -15,8 +15,11 @@ extends RefCounted
 ## Up to `count` people from `pool`, least-faced first, skipping any whose id
 ## is in `exclude_ids` (a pinned person already seated). `id_key` is the field
 ## holding a person's id ("opp_id" or "visitor_id").
+##
+## `prefer_ids` (2026-12-20, topic levels): people the draw leans toward. Within each group of equally-faced people, each preferred
+## person has `prefer_percent` chance of being moved to the front of the group; with no ids or 0 percent nothing changes.
 static func pick(pool: Array, id_key: String, faced: Dictionary, count: int,
-		exclude_ids: Array, rng: RandomNumberGenerator) -> Array:
+		exclude_ids: Array, rng: RandomNumberGenerator, prefer_ids: Array = [], prefer_percent: int = 0) -> Array:
 	var tiers := {}
 	for person: Variant in pool:
 		if not (person is Dictionary):
@@ -39,6 +42,15 @@ static func pick(pool: Array, id_key: String, faced: Dictionary, count: int,
 			var held: Variant = group[index]
 			group[index] = group[swap]
 			group[swap] = held
+		if not prefer_ids.is_empty() and prefer_percent > 0:
+			var front: Array = []
+			var rest: Array = []
+			for person: Variant in group:
+				if prefer_ids.has(str((person as Dictionary).get(id_key, ""))) and rng.randi_range(1, 100) <= prefer_percent:
+					front.append(person)
+				else:
+					rest.append(person)
+			group = front + rest
 		for person: Variant in group:
 			if chosen.size() >= count:
 				return chosen

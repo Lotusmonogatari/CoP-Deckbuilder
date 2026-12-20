@@ -43,6 +43,7 @@ const REQUIRED_FILES := [
 	"sounds", "staff", "strings",
 	"segments", "stages", "suits", "vote_influence_triggers", "vote_influence_cues", "awareness_effects", "events", "decision_scenes", "event_choices", "hosted_events", "event_options", "organization_tastes", "reaction_lines",
 	"cosmetic_packages", "ui_styles", "move_flashes", "staff_tasks", "staff_roles", "staff_task_families", "staff_task_ramp", "staff_task_drivers", "transition_cast", "transition_backgrounds", "transition_dialogue",
+	"topics",
 ]
 
 # --- Raw loaded content ----------------------------------------------------
@@ -222,6 +223,51 @@ var parties: Array = []
 ## around — see its own doc comment and tools/export_data.py's
 ## fold_floor_votes().
 var floor_votes: Dictionary = {}
+
+## Topics (Topics tab, TP##, 2026-12-20): a non-bill level's subject. Each is kept in the shape of a bill row
+## (bill_id, bill_name, bill_description, stakeholders_override, case_for ...) so the lean pick, the stance sides and the scoping of
+## cues, questions and transition lines treat a topic like a bill, with no Floor Vote and no party positions.
+var topics: Dictionary = {}
+## The ID prefix of a topic (TP01). A bill is BI##; a stance, a cue or a question names either.
+const TOPIC_PREFIX := "TP"
+
+
+static func _index_topics(rows: Variant) -> Dictionary:
+	var out := {}
+	if not (rows is Array):
+		return out
+	for row: Variant in rows:
+		if not (row is Dictionary):
+			continue
+		var topic_id := str((row as Dictionary).get("topic_id", "")).strip_edges()
+		if topic_id.is_empty():
+			continue
+		var subject := {"bill_id": topic_id, "bill_name": (row as Dictionary).get("name"),
+			"bill_description": (row as Dictionary).get("description"), "positions": [], "is_topic": true}
+		for field: String in ["case_for", "case_against", "who_gains", "who_pays", "stakeholders_override", "room"]:
+			subject[field] = (row as Dictionary).get(field)
+		out[topic_id] = subject
+	return out
+
+
+## The Topic a level is about (its Topic cell), in bill shape; {} for a level with none.
+func get_level_topic(level_id: String) -> Dictionary:
+	var raw: Variant = get_level(level_id).get("topic")
+	return topics.get(str(raw).strip_edges(), {}) if raw != null else {}
+
+
+## What a level is about: its Floor Vote bill, else its Topic, else {}. The lean pick, the stance and the scoping of lines read this.
+func get_level_subject(level_id: String) -> Dictionary:
+	var bill := get_floor_vote(level_id)
+	return bill if not bill.is_empty() else get_level_topic(level_id)
+
+
+## A bill or a topic by its ID (BIxx or TPxx).
+func get_subject(subject_id: String) -> Dictionary:
+	if floor_votes.has(subject_id):
+		return floor_votes[subject_id]
+	return topics.get(subject_id, {})
+
 
 ## The suit names in suits.json's own order, for Levers.
 static func _suit_names(rows: Variant) -> Array[String]:
@@ -499,6 +545,7 @@ func load_all(background: bool = false) -> void:
 			"standing_links": standing_links = content if content is Array else []
 			"how_to_play": how_to_play = content if content is Array else []
 			"transition_cast": transition_cast = content if content is Array else []
+			"topics": topics = _index_topics(content)
 			"transition_backgrounds": transition_backgrounds = content if content is Array else []
 			"transition_dialogue": transition_dialogue = content if content is Array else []
 			"vote_influence_triggers": vote_influence_triggers = content if content is Array else []

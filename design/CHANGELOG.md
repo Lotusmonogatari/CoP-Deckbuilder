@@ -4024,3 +4024,17 @@ From the 13 tester reports of 12-19. All Claude's changes are drafts for Cameron
 | Weekend travel | Rules `travel_at_weekend` is now on (Cameron, 2026-12-20). A trip spends weekend hours like any hours (the longest, 7 h, fits the 8-hour weekend). The travel click test now expects an open slider at the weekend and a greyed one when too few hours are left. |
 
 Quick tier: the new and related GUT tests, and click tests event, office_hours, visit, visitor_large_text, press, stage_transition, travel, inventory, trade, battle_long_title. Not run: the full gate, and an on-phone look at the name plate, buttons and press-conference end screen.
+
+## 2026-12-20 — Topic levels: a level about a topic instead of a bill (pilot: the bear-sightings town hall)
+
+Cameron's direction: move away from generic stages toward topic-specific ones, with a side pick so lines and opponents follow the player's side. Rulings: stay within existing organizations; no lasting vote after a topic level; the lean is required; generic lines stay as fallback pools; Office Hours-type levels stay; town halls become topic levels; old generic levels are kept in the workbook but hidden.
+
+| Piece | What it does |
+|---|---|
+| **Topics tab** (`data/topics.json`) | One row per topic (TP01…): name, description, room, Stakeholders Override (`BOxx+; BOxx-`, existing organizations only), case for/against, who gains/pays. Read like a bill for the lean pick, stance sides and line scoping. |
+| **Levels `Topic` and `Retired` columns** | A level with a Topic and no bill shows the lean screen ("Read the Topic"); stakes are the win drift only (`level_intro.stakes_topic`). `Retired = Yes` hides a level from the Office list and the shop's level choice but keeps the row. |
+| **Opposing draw** | After the lean is picked, ordinary Combat rooms of a topic level redraw their opponents so each draw prefers people from the other side (Balance `Topic: Opposing Draw Percent`, draft 70). Least-faced still comes first. |
+| **Lines** | Cues, questions and transition lines accept TP ids in the existing Bill ID columns. |
+| **Pilot** | TP01 "A Regulated Bear Cull Near Towns" (no Ainu organizations: canon-sensitive), ST443 "Town Hall on Bear Sightings", LV142, 16 questions, 18 player and 18 opponent cues, 6 transition lines, 7 question themes. All of it is a draft for Cameron. LV83 and LV89 are untouched (fixtures and tests reference them). |
+
+Quick tier: `test_topic_levels` (new, 7), `test_people_draw`, `test_bill_stance`, `test_stage_transition`, `test_gated_levels`, `test_balance_keys`, `test_questions`, `test_real_battle`; content tests. Not run: the full gate, a click test of the pilot, an on-phone look.

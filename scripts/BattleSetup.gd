@@ -77,7 +77,7 @@ static func expand_level(level: Dictionary) -> Dictionary:
 		if stage.is_empty():
 			continue
 		stage["seq"] = stages.size() + 1
-		var level_bill := str(DataDB.get_floor_vote(level_id).get("bill_id", ""))
+		var level_bill := str(DataDB.get_level_subject(level_id).get("bill_id", ""))
 		if not level_bill.is_empty() and not stage.has("bill_id"):
 			stage["bill_id"] = level_bill
 		stages.append(stage)
@@ -85,6 +85,35 @@ static func expand_level(level: Dictionary) -> Dictionary:
 	var expanded := level.duplicate(true)
 	expanded["stages"] = stages
 	return expanded
+
+
+## Draws the level's rooms again once the player has picked a side in a topic level (2026-12-20, Cameron): the opponents were drawn when the
+## level began, before any lean existed, and the draw now leans toward the side against the player (_opposing_people). Only ordinary Combat rooms
+## are redrawn; a one-on-one member fight, a whip fight and rooms with no drawn opponent are left alone. `stages` is the level runner's own list.
+static func reseat_for_stance(level: Dictionary, stages: Array) -> void:
+	var level_id := str(level.get("level_id", ""))
+	var index := 0
+	for slot in range(1, 11):
+		var raw: Variant = level.get("stage_%d" % slot)
+		if raw == null or str(raw).strip_edges().is_empty():
+			continue
+		if index >= stages.size():
+			return
+		var stage: Dictionary = stages[index]
+		index += 1
+		if str(stage.get("mode", "")) != "Combat" or bool(stage.get("member_fight", false)) or stage.has("whip") \
+				or (stage.get("opponents", []) as Array).is_empty():
+			continue
+		for person: Variant in (stage["opponents"] as Array):
+			var old_id := str((person as Dictionary).get("opp_id", ""))
+			GameState.faced_people[old_id] = maxi(int(GameState.faced_people.get(old_id, 0)) - 1, 0)
+		var seated := _opponents_for(level_id, str(stage.get("stage_id", "")), slot, _opponent_count(stage))
+		if seated.is_empty():
+			continue
+		stage["opponents"] = seated
+		for person: Variant in seated:
+			var new_id := str((person as Dictionary).get("opp_id", ""))
+			GameState.faced_people[new_id] = int(GameState.faced_people.get(new_id, 0)) + 1
 
 
 ## A bill with each position carrying what the Floor Vote screen needs: the
@@ -232,7 +261,7 @@ static func build_stage_for_slot(level_id: String, stage_id: String, slot: int) 
 	# on time with the questions nowhere near done.
 	# A level about a bill (2026-10-18) carries the bill's ID on its Combat
 	# stages, so the questions and lines written about that bill reach them.
-	var bill_id := str(DataDB.get_floor_vote(level_id).get("bill_id", ""))
+	var bill_id := str(DataDB.get_level_subject(level_id).get("bill_id", ""))   # a bill, or a topic (TPxx)
 	# A whip fight is about the bill the whip asks about, so the lines written for that bill reach it.
 	if bill_id.is_empty():
 		bill_id = str(DataDB.get_level(level_id).get("whip_bill", ""))
@@ -420,8 +449,22 @@ static func _opponent_for(level_id: String, stage_id: String, slot: int) -> Dict
 	var pinned := _resolve_pin(level_id, stage_id, slot)
 	if not pinned.is_empty():
 		return pinned
-	var drawn := PeopleDraw.pick(eligible, "opp_id", GameState.faced_people, 1, [], _rng())
+	var drawn := PeopleDraw.pick(eligible, "opp_id", GameState.faced_people, 1, [], _rng(), _opposing_people(eligible), Levers.whole("topic_opposing_draw_percent"))
 	return drawn[0] if not drawn.is_empty() else {}
+
+
+## The opponent ids in `eligible` who belong to the side AGAINST the player's lean, in a level about a topic (2026-12-20, Cameron): the
+## room draw then leans toward them. Their side is their organization (the Opponents tab's Affiliation) against the stance's sides.
+## Empty outside a topic level, before a lean is picked, or when the side has no members, so a bill level draws as it always has.
+static func _opposing_people(eligible: Array) -> Array:
+	if not str(GameState.bill_stance.get("bill_id", "")).begins_with(DataDB.TOPIC_PREFIX) or GameState.stance_lean().is_empty():
+		return []
+	var theirs: Array = BillStance.other_side(GameState.stance_sides(), GameState.stance_lean())
+	var out: Array = []
+	for person: Variant in eligible:
+		if theirs.has(str((person as Dictionary).get("affiliation", ""))):
+			out.append(str((person as Dictionary).get("opp_id", "")))
+	return out
 
 
 ## A fixed seed for the people draws, or -1 (the game: every draw is random).
@@ -496,7 +539,7 @@ static func _opponents_for(level_id: String, stage_id: String, slot: int, count:
 	# unseeded.
 	var excluded: Array = [str(pinned.get("opp_id", ""))] if not pinned.is_empty() else []
 	chosen.append_array(PeopleDraw.pick(eligible, "opp_id", GameState.faced_people,
-		count - chosen.size(), excluded, _rng()))
+		count - chosen.size(), excluded, _rng(), _opposing_people(eligible), Levers.whole("topic_opposing_draw_percent")))
 
 	return chosen
 

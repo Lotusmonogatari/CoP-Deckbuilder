@@ -5582,7 +5582,7 @@ func _on_start() -> void:
 	var level_id := str(runner.level.get("level_id", ""))
 	var cues := LevelIntroCues.resolve(DataDB.level_intros, level_id,
 		GameState.staff_hired, DataDB.staff)
-	var has_bill := not DataDB.get_floor_vote(level_id).is_empty()
+	var has_bill := not DataDB.get_level_subject(level_id).is_empty()   # a bill or a topic: the lean pick lives on the intro screen
 	# Every level with a Level Purpose opens on it (2026-11-04, Cameron).
 	var has_purpose := not LevelPurpose.text_for(DataDB.get_level(level_id)).is_empty()
 	if cues.is_empty() and not has_bill and not has_purpose:
