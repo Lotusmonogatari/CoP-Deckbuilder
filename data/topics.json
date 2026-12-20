@@ -119,5 +119,115 @@
     "case_against": "Limits raise prices and protect owners from competition that shoppers benefit from.",
     "who_gains": "Small merchants and the streets around them.",
     "who_pays": "Shoppers who pay more and big retailers."
+  },
+  {
+    "topic_id": "TP12",
+    "name": "Rent Help for Students",
+    "description": "Whether the government should fund rent help and public student housing, or leave the housing market to set student rents.",
+    "room": "Policy study",
+    "stakeholders_override": "BO11+; BO12+; BO05-; BO23-",
+    "case_for": "Rents near campuses have outrun student budgets; public help keeps study within reach.",
+    "case_against": "Rent aid mostly lifts rents and public housing is expensive; the market and landlords should respond.",
+    "who_gains": "Students and families with a student at university.",
+    "who_pays": "Taxpayers and landlords who face limits."
+  },
+  {
+    "topic_id": "TP13",
+    "name": "Free School Lunches",
+    "description": "Whether every school should serve a free lunch funded by the state, or whether lunches should stay a family cost with help only for those in need.",
+    "room": "Town hall",
+    "stakeholders_override": "BO12+; BO21+; BO23-; BO04-",
+    "case_for": "A free lunch ends hunger at school and removes any stigma for children who need help.",
+    "case_against": "Universal lunches cost the public a great deal and spend on families that can pay.",
+    "who_gains": "Children, parents and school staff.",
+    "who_pays": "Taxpayers and town budgets that share the cost."
+  },
+  {
+    "topic_id": "TP14",
+    "name": "Tax Relief for Small Sake Breweries",
+    "description": "Whether small sake breweries should receive a tax break to keep an old craft alive.",
+    "room": "Lobbyist meeting",
+    "stakeholders_override": "BO13+; BO10+; BO23-; BO26-",
+    "case_for": "Small breweries carry a craft tradition and local rice markets; tax relief keeps them going.",
+    "case_against": "A tax break for one trade is unfair to others and costs revenue.",
+    "who_gains": "Brewers and the farmers who sell them rice.",
+    "who_pays": "Taxpayers and other trades that receive no break."
+  },
+  {
+    "topic_id": "TP15",
+    "name": "Support for Domestic Car Manufacturing",
+    "description": "Whether the government should support Yezo's car makers with subsidies and purchasing preference.",
+    "room": "Hearing",
+    "stakeholders_override": "BO09+; BO05+; BO26-; BO16-",
+    "case_for": "Car plants employ thousands; support keeps skills and supply chains in Yezo.",
+    "case_against": "Subsidies keep an old industry alive at consumers' expense and slow the move to better products.",
+    "who_gains": "Plant workers, parts makers and the towns around the plants.",
+    "who_pays": "Car buyers and taxpayers."
+  },
+  {
+    "topic_id": "TP16",
+    "name": "Funding the Old Festival or Modernizing It",
+    "description": "Whether the public should fund the traditional shrine festival as it is, or help the festival modernize with new crowds, safety and costs.",
+    "room": "Town hall",
+    "stakeholders_override": "BO20+; BO15+; BO16-; BO23-",
+    "case_for": "The festival carries a community's identity; public money keeps it as it has always been.",
+    "case_against": "The festival must change to survive, and public money should not freeze it.",
+    "who_gains": "Shrines, festival groups and the families who carry the floats.",
+    "who_pays": "Taxpayers and the festival's newer participants who want change."
+  },
+  {
+    "topic_id": "TP17",
+    "name": "Publishing the Assembly's Data in Open Form",
+    "description": "Whether the Assembly should publish its votes, spending and committee records as open data anyone can search and reuse.",
+    "room": "Hearing",
+    "stakeholders_override": "BO08+; BO16+; BO17-; BO02-",
+    "case_for": "Open data lets voters and reporters see how members vote and spend, and holds everyone to account.",
+    "case_against": "Raw data can be misread and used against members, and it costs the Assembly staff time to clean and publish.",
+    "who_gains": "Voters, reporters and researchers.",
+    "who_pays": "Members who prefer less scrutiny; the Assembly's staff time."
+  },
+  {
+    "topic_id": "TP18",
+    "name": "Remote-Work Support for Rural Towns",
+    "description": "Whether the government should fund broadband, shared offices and moving grants so city workers can work from rural towns.",
+    "room": "Policy study",
+    "stakeholders_override": "BO30+; BO16+; BO14-; BO05-",
+    "case_for": "Remote workers bring income and young families to shrinking towns.",
+    "case_against": "Subsidies attract few workers and the money would do more good in schools, clinics and buses.",
+    "who_gains": "Rural towns and people who can work from anywhere.",
+    "who_pays": "Taxpayers and the commuter and city businesses that lose out."
+  },
+  {
+    "topic_id": "TP19",
+    "name": "Closing the Shopping Street to Cars",
+    "description": "Whether the main shopping street should be closed to cars and opened to pedestrians.",
+    "room": "Lobbyist meeting",
+    "stakeholders_override": "BO25+; BO06+; BO14-; BO05-",
+    "case_for": "Walkers spend more and linger; a car-free street makes the town center a place people want to be.",
+    "case_against": "Closing the street cuts deliveries and customers who drive, and pushes traffic into side streets.",
+    "who_gains": "Shops that depend on foot traffic; residents who want quiet.",
+    "who_pays": "Drivers, delivery firms and merchants who rely on cars."
+  },
+  {
+    "topic_id": "TP20",
+    "name": "Moving Town Office Filing Online",
+    "description": "Whether town offices should move to digital filing, or keep paper forms for residents who prefer them.",
+    "room": "Hearing",
+    "stakeholders_override": "BO16+; BO23+; BO15-; BO03-",
+    "case_for": "Digital filing is faster and cheaper; towns can serve more people with fewer staff.",
+    "case_against": "Many residents, especially older ones, rely on paper and counter service; going online leaves them behind.",
+    "who_gains": "Residents who like convenience; town budgets.",
+    "who_pays": "Residents who cannot use the system; the town clerks."
+  },
+  {
+    "topic_id": "TP21",
+    "name": "Paying Student Interns",
+    "description": "Whether student interns should have to be paid at least a minimum wage.",
+    "room": "Floor debate",
+    "stakeholders_override": "BO09+; BO11+; BO05-; BO25-",
+    "case_for": "Unpaid internships favor families who can afford to work for nothing; pay opens careers to everyone.",
+    "case_against": "Small firms cannot afford to pay interns and will offer fewer places, leaving students with nothing.",
+    "who_gains": "Students and families who cannot support unpaid work.",
+    "who_pays": "Small employers who may offer fewer internships."
   }
 ]
