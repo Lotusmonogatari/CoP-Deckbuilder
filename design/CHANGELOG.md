@@ -4061,3 +4061,15 @@ All wording is a draft for Cameron. Quick tier: `test_topic_levels`, `test_stage
 | Guests | Affiliated guests are EXISTING opponents (up to two per organization the topic names) who also sit in every stage of the series; no new people are created (Cameron, 2026-12-20: the placeholder "Delegate A/B" rows first added were removed again). The builder (`tools/topic_series.py`) does this for every later series and accepts per-topic cue overrides. |
 
 Quick tier: topic, transition and question GUT tests; `tools/content_tests.sh` (1,193 passing). Not run: the full gate.
+
+## 2026-12-20: Topic series for all 52 approved topics (DRAFT)
+
+| Part | What changed |
+|---|---|
+| Series | 50 new topic levels, LV144 to LV193 (topics 2 to 4 and 6 to 51 on Cameron's list; LV142 bears and LV143 the minister's remark were first). Each has one side pick, three or four linked stages, four questions per stage, 18 player and 18 opponent topic-wide cues, and a Topics row. Built by `tools/topic_series.py` from `tools/topic_specs/spec_batch1.py` to `spec_batch5.py`. |
+| Rooms | Varied by topic from the base rooms (town hall, study session, lobbyist, press, hearings, floor debate, TV debate, media ambush). |
+| Organizations | Backers and opponents are existing organizations only. |
+| Canon touch points | Topic 43 (northern island ferry) and 48 (Rokkasho fuel): built normally at Cameron's say-so; flagged for his review. |
+| Not done | The generic levels are NOT retired yet (needs fixtures and tests for LV83 and LV89 fixed first, then Cameron's go). All wording is draft for Cameron to rewrite. |
+
+Quick tier after each batch: topic, transition, question, gated-level and spoken-words GUT tests; `tools/content_tests.sh` (1,193 passing). Not run: the full gate, click-through of the new series, an on-phone look.

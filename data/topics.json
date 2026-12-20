@@ -449,5 +449,126 @@
     "case_against": "Dredging mostly serves the shipping firms and the cost should fall on them, not the public.",
     "who_gains": "Fishers, harbor towns and their mayors.",
     "who_pays": "Taxpayers and shoppers."
+  },
+  {
+    "topic_id": "TP42",
+    "name": "Limits on Students' Part-Time Work",
+    "description": "Whether students should be limited in how many hours they may work part-time, or free to work as much as they need.",
+    "room": "Town hall",
+    "stakeholders_override": "BO11+; BO09+; BO25-; BO05-",
+    "case_for": "Long shifts cut into study and health; a limit protects students from being used as cheap labor.",
+    "case_against": "Many students need every hour to pay for school, and employers need their help.",
+    "who_gains": "Students who work and the unions that speak for them.",
+    "who_pays": "Small shops and firms that rely on student shifts."
+  },
+  {
+    "topic_id": "TP43",
+    "name": "Keeping the Sōya Rail Line Running",
+    "description": "Whether the state should keep the loss-making Sōya line running, or close it and replace it with buses.",
+    "room": "Hearing",
+    "stakeholders_override": "BO04+; BO14+; BO23-; BO05-",
+    "case_for": "The line is a lifeline for towns in the far north; closing it takes away what is left of their connection.",
+    "case_against": "The line loses money every year and buses can do the job at a fraction of the cost.",
+    "who_gains": "Northern towns and those who ride the line.",
+    "who_pays": "Taxpayers who pay the loss."
+  },
+  {
+    "topic_id": "TP44",
+    "name": "A Passenger Ferry to the Northern Island",
+    "description": "Whether the state should fund a regular passenger ferry to the northern island.",
+    "room": "Hearing",
+    "stakeholders_override": "BO04+; BO07+; BO22-; BO23-",
+    "case_for": "A regular ferry ties the island to the mainland for work, care and trade.",
+    "case_against": "A ferry is costly and carries few riders, and an island link is a matter of security as well as money.",
+    "who_gains": "Island and port towns, and the fishers who sail the route.",
+    "who_pays": "Taxpayers and those who raise security concerns."
+  },
+  {
+    "topic_id": "TP45",
+    "name": "Carbon Storage Under the Harbor",
+    "description": "Whether carbon dioxide from industry should be stored in rock under the harbor.",
+    "room": "Policy study",
+    "stakeholders_override": "BO16+; BO05+; BO07-; BO06-",
+    "case_for": "Storage keeps industry running and cuts emissions, and the rock under the harbor is suited to it.",
+    "case_against": "Storage under a fishing harbor risks leaks that fall on fishers and neighbors, and delays real cuts.",
+    "who_gains": "Industrial firms and those who want lower emissions.",
+    "who_pays": "Fishers and neighbors beside the harbor."
+  },
+  {
+    "topic_id": "TP46",
+    "name": "A Casino Resort by the Lake",
+    "description": "Whether a casino resort should be allowed on the shore of the lake.",
+    "room": "Town hall",
+    "stakeholders_override": "BO05+; BO25+; BO06-; BO19-",
+    "case_for": "A resort brings visitors, jobs and tax revenue to a lakeside town in decline.",
+    "case_against": "A casino brings crowds, debt and crime, and the lake belongs to the neighbors, not an investor.",
+    "who_gains": "Business owners and workers who want the jobs.",
+    "who_pays": "Neighbors, temples and families who fear the harm."
+  },
+  {
+    "topic_id": "TP47",
+    "name": "Offshore Wind in Ishikari Bay",
+    "description": "Whether wind turbines should be built offshore in Ishikari Bay.",
+    "room": "Policy study",
+    "stakeholders_override": "BO16+; BO05+; BO07-; BO06-",
+    "case_for": "Wind gives clean power and jobs, and the bay is windy and close to demand.",
+    "case_against": "Turbines will disrupt the fishing grounds and the view, and the benefits go to distant firms.",
+    "who_gains": "Firms and workers who want clean energy jobs.",
+    "who_pays": "Fishers and coast neighbors."
+  },
+  {
+    "topic_id": "TP48",
+    "name": "A Rail Tunnel Under Teine",
+    "description": "Whether the state should build a rail tunnel under Teine to speed the line to the city.",
+    "room": "Hearing",
+    "stakeholders_override": "BO14+; BO04+; BO23-; BO06-",
+    "case_for": "A tunnel would cut the trip and open the western towns to the city.",
+    "case_against": "The tunnel is the costliest option, and neighbors above it will live with years of digging.",
+    "who_gains": "Commuters and the towns along the line.",
+    "who_pays": "Taxpayers and neighbors above the tunnel."
+  },
+  {
+    "topic_id": "TP49",
+    "name": "The Rokkasho Nuclear Fuel Question",
+    "description": "Whether the Rokkasho fuel facility should continue, with its cost and risk, or be wound down.",
+    "room": "Hearing",
+    "stakeholders_override": "BO05+; BO17+; BO26-; BO06-",
+    "case_for": "The facility holds energy and technical capacity that would be hard to rebuild.",
+    "case_against": "The facility has cost far more than planned and the risk falls on neighbors and the public.",
+    "who_gains": "Energy firms and members who value the capacity.",
+    "who_pays": "Consumers and neighbors who carry the risk and cost."
+  },
+  {
+    "topic_id": "TP50",
+    "name": "The Bluefin Tuna Quota",
+    "description": "Whether the bluefin tuna quota should be raised for fishers, or kept strict to protect the stock.",
+    "room": "Lobbyist meeting",
+    "stakeholders_override": "BO07+; BO30+; BO26-; BO05-",
+    "case_for": "Fishers have followed the rules and the stock has recovered; the quota should reflect that.",
+    "case_against": "The stock is still fragile, and a higher quota risks the next collapse and the price of every fish.",
+    "who_gains": "Fishers and coast towns.",
+    "who_pays": "Those who want a strict quota and the buyers who pay higher prices."
+  },
+  {
+    "topic_id": "TP51",
+    "name": "Housing for Seasonal Workers",
+    "description": "Whether the state should fund housing for seasonal farm and resort workers, or leave it to the employers and the market.",
+    "room": "Town hall",
+    "stakeholders_override": "BO10+; BO09+; BO06-; BO23-",
+    "case_for": "Farms and resorts cannot hire without housing, and workers should not sleep in vans.",
+    "case_against": "Housing for seasonal workers is the employers' cost, and neighbors should not carry the strain on their streets.",
+    "who_gains": "Seasonal workers and the farms that need them.",
+    "who_pays": "Neighbors and taxpayers."
+  },
+  {
+    "topic_id": "TP52",
+    "name": "Disaster-Preparedness Funding",
+    "description": "Whether the state should fund a large preparedness program for earthquakes, snow and floods, or leave it to the towns.",
+    "room": "Hearing",
+    "stakeholders_override": "BO04+; BO21+; BO23-; BO05-",
+    "case_for": "Preparing costs less than recovering, and small towns cannot afford it alone.",
+    "case_against": "A large program spends today's money on a risk that may not arrive, and towns know their own needs.",
+    "who_gains": "Mayors, care workers and families who live with the risk.",
+    "who_pays": "Taxpayers and firms that pay for the program."
   }
 ]
