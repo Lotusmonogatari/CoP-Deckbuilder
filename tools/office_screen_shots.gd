@@ -329,6 +329,24 @@ func _run() -> void:
 			if "hire" in parts:
 				office._show_staff_candidates(Ledger.staff_roles(DataDB.staff)[0])
 				menu = office.get_node("StaffPanel")
+		"weekend", "dayreport":
+			# The two end-of-period screens (2026-12-20): the End of Week card, and the staff's day report. Both draw from a staffed run.
+			GameState.calendar = {"week": 9, "phase": "work", "hours": 0}
+			GameState.hire_staff("SF15")
+			GameState.hire_staff("SF08")
+			GameState.booster_standing["BO18"] = 50
+			if parts[0] == "weekend":
+				GameState.calendar["hours"] = 40
+				office._show_week_over_if_due()
+				menu = office._week_over_panel
+			else:
+				GameState.staff_ensure_day()
+				for index in 3:
+					GameState.staff_assign(str(GameState.staff_day_pool[index]["uid"]), "SF15" if index != 1 else "SF08")
+				GameState.staff_confirm_day()
+				GameState.spend_hours(8)
+				office._maybe_show_staff_report()
+				menu = office._staff_report_panel
 		"music":
 			Layout.music_off = [MusicPlaylist.files(DataDB.playlist)[1]]
 			office._music_tracks.open()
