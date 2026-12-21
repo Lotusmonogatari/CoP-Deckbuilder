@@ -344,22 +344,38 @@ func _tickets(style: String) -> void:
 	GameState.inventory = {}
 
 
-## A protagonist's own levels (slice 6): PC04 is the Aomori protagonist, so the Rokkasho level is listed at the District office and
-## the bluefin quota at the Capitol; the Wakkanai levels (PC01's) never appear.
+## A protagonist's own levels (slice 6): PC04 is the Aomori protagonist, so a live level locked to PC04 is listed at its own office
+## and a live level locked to PC01 never appears. The names come from the workbook (the generic Rokkasho and bluefin levels were
+## retired on 2026-12-20, so no PC04 level sits at the Capitol any more; the Capitol list is checked for the District-only rule).
+func _first_live_level_for(protagonist: String, office: String) -> Dictionary:
+	for level: Dictionary in DataDB.levels:
+		var locked: Variant = level.get("protagonist")
+		if str(level.get("retired", "")) == "Yes" or not (locked is Array) or (locked as Array) != [protagonist]:
+			continue
+		if Offices.normalize(level.get("location")) == office:
+			return level
+	return {}
+
+
 func _own_levels(style: String) -> void:
 	var where := "in %s: " % style
+	var mine := _first_live_level_for("PC04", Offices.DISTRICT)
+	var other := _first_live_level_for("PC01", Offices.DISTRICT)
+	_expect(not mine.is_empty() and not other.is_empty(), where + "the workbook has live District levels for PC04 and PC01")
+	if mine.is_empty() or other.is_empty():
+		return
 	GameState.office_location = Offices.DISTRICT
 	var panel := await _levels_panel()
 	var seen := _texts(panel)
-	_expect(seen.has("The Rokkasho Question"), where + "PC04's District level is listed at the District office")
-	_expect(not seen.has("Keep the Sōya Line Running"), where + "PC01's is not")
+	_expect(seen.has(str(mine["description"])), where + "PC04's District level is listed at the District office")
+	_expect(not seen.has(str(other["description"])), where + "PC01's is not")
 	panel.close()
 	await get_tree().process_frame
 	GameState.office_location = Offices.CAPITOL
 	panel = await _levels_panel()
 	seen = _texts(panel)
-	_expect(seen.has("Ōma's Bluefin Quota"), where + "PC04's Capitol level is listed at the Capitol (autumn)")
-	_expect(not seen.has("The Sakhalin Ferry"), where + "PC01's is not")
+	_expect(not seen.has(str(mine["description"])), where + "PC04's District level is not listed at the Capitol")
+	_expect(not seen.has(str(other["description"])), where + "PC01's is not either")
 	panel.close()
 	await get_tree().process_frame
 

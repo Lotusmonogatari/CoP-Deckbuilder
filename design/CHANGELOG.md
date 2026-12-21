@@ -4192,3 +4192,20 @@ What Claude added or changed to make the tests pass (all drafts for Cameron):
 | Other | LV194 Needs Discovery No (event only); BI70's Decision Scene left blank (the vote is in LV196) |
 
 Not changed from the package: PL10861, OC11918, OC11934 and OC11935 trip the voice audit (`today`, `turned`); they are candidates for Cameron. Checks: export "No errors" and `tools/content_tests.sh` passed (1,197 tests). Not run: the full gate, a bot trial of LV194 to LV196, a look at the new screens.
+
+## Full-gate failures fixed after the BI70 import (2026-12-21)
+
+The first full gate since the topic, cue and BI70 work found these; all fixed and re-checked one by one.
+
+| Failure | Fix |
+|---|---|
+| Travel click test looked for the two retired PC04 levels (LV121, LV122) | The driver now reads a live PC04 level and a live PC01 level from the workbook; no PC04 level sits at the Capitol any more, so it checks the District-only rule there |
+| OP91 art tests assumed OP91 had no pictures | They now find someone with no head shot or portrait from the data |
+| M47 did not cover the caucus ST604 and the town hall ST605 | Both added to M47's rooms |
+| EV153 and EV154 named no lead organization in their text | One sentence each now names the Chamber of Commerce (and, in EV154, the Consumer Advocacy Network): a draft for Cameron |
+| LV194 to LV196 XP bonuses off the tier rule | Set to 12, 12 and 58 |
+| VQ1378 and VQ1382 best choice gained with no cost | A small rival loss added (BO23 -1 and BO05 -1) |
+| S11605's theme tipped the Candidate Selection Committee's taste | Theme changed from Party platform to Position |
+| Economy map out of date | Regenerated with `tools/economy_map.py` |
+
+Checks: export "No errors"; the failing test files and `tools/content_tests.sh` (1,197 tests) pass. Not rerun: the whole gate after these fixes.

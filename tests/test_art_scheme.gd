@@ -245,7 +245,14 @@ func test_head_shots_are_found_in_either_name_order() -> void:
 	# OP10's were uploaded as OP10_neutral_head.png; the documented order is OP10_head_neutral.png. Both are read.
 	assert_eq(ArtLoader.head_path("OP10", "gaining"), "res://assets/characters/opponents/OP10_gaining_head.png")
 	assert_eq(ArtLoader.head_path("OP10", "attacking"), "res://assets/characters/opponents/OP10_attacking_head.png")
-	assert_eq(ArtLoader.head_path("OP91", "neutral"), "", "no head shot of OP91 is drawn yet")
+	# A person with no head shot drawn yet (read from the art folder, not typed: pictures keep arriving).
+	var undrawn := ""
+	for opponent: Dictionary in DataDB.opponents:
+		if ArtLoader.head_path(str(opponent["opp_id"]), "neutral") == "":
+			undrawn = str(opponent["opp_id"])
+			break
+	assert_ne(undrawn, "", "some opponent still has no head shot")
+	assert_eq(ArtLoader.head_path(undrawn, "neutral"), "", "no head shot of %s is drawn yet" % undrawn)
 
 
 func test_a_leader_with_only_a_full_body_picture_still_shows_it_on_the_floor_vote() -> void:
@@ -261,7 +268,13 @@ func test_a_leader_with_only_a_full_body_picture_still_shows_it_on_the_floor_vot
 
 func test_the_party_disc_still_appears_for_a_leader_with_nothing_drawn() -> void:
 	assert_true(PartyDiscView.has_portrait("OP10"))
-	assert_false(PartyDiscView.has_portrait("OP91"), "no picture of either kind yet")
+	var undrawn := ""
+	for opponent: Dictionary in DataDB.opponents:
+		if not PartyDiscView.has_portrait(str(opponent["opp_id"])):
+			undrawn = str(opponent["opp_id"])
+			break
+	assert_ne(undrawn, "", "some opponent has no picture of either kind yet")
+	assert_false(PartyDiscView.has_portrait(undrawn), "no picture of either kind yet")
 
 
 func test_a_full_body_fallback_is_not_given_the_head_frame() -> void:
