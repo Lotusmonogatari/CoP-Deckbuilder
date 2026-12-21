@@ -225,7 +225,7 @@ func setup(config: Dictionary) -> bool:
 		var pool: Variant = _stage.get("energy_pool")
 		# An item's ENERGY already raised energy_per_turn above; a stage with
 		# its own pool size needs the same bonus added to the pool instead.
-		state.energy = (int(pool) + int(item_bonuses.get("ENERGY", 0))) if pool != null \
+		state.energy = maxi(int(pool) + int(item_bonuses.get("ENERGY", 0)), 1) if pool != null \
 			else state.energy_per_turn
 	else:
 		state.energy = state.energy_per_turn
@@ -1923,7 +1923,8 @@ func _apply_item_bonus(token: String, amount: int, now: bool) -> void:
 		return
 	match token.to_upper():
 		"ENERGY":
-			state.energy_per_turn += amount
+			# Never below one energy a turn, so a penalty (Exhaustion) cannot lock a stage.
+			state.energy_per_turn = maxi(state.energy_per_turn + amount, 1) if amount < 0 else state.energy_per_turn + amount
 			if now:
 				state.energy = maxi(state.energy + amount, 0)
 				state.energy_max = maxi(state.energy_max, state.energy)

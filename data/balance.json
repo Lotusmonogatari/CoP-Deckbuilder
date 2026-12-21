@@ -495,5 +495,7 @@
   "scandal_penalty_staff_loyalty": 5,
   "lobbyist_flip_seats": 1,
   "topic_opposing_draw_percent": 70,
+  "exhaustion_overtime_hours": 1,
+  "exhaustion_energy_lost": 1,
   "xp_tiers": {}
 }

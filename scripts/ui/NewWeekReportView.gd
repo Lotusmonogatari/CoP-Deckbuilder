@@ -24,6 +24,8 @@ static func frame(result: Dictionary, staff_report: Dictionary, go: Button) -> O
 			var withdrawn: Array = dues.get("withdrawn", [])
 			if not withdrawn.is_empty():
 				attention.append(UiKit.line(Text.say("dues.cancelled_line", {"names": ", ".join(PackedStringArray(withdrawn))})))
+	if bool(result.get("exhausted", false)):
+		attention.append(UiKit.line(Text.say("newweek.exhausted")))
 	attention.append_array(StaffLoyaltyView.week_rows(result.get("staff", {})))
 	if not attention.is_empty():
 		rows.append(DecisionBlock.make(look, Text.say("dayreport.attention_heading"), attention, PopupCardStyles.ALARM))

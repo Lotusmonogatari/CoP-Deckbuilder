@@ -148,6 +148,11 @@ var pending_level_bonuses: Dictionary = {}
 ## rest of the level). Cleared when the level concludes.
 var level_bonuses: Dictionary = {}
 
+## Exhaustion (2026-12-21, Cameron): hours that ran past the end of this week's work or weekend pool, counted until the week ends.
+var week_overtime: int = 0
+## True through the week after one that ran over (see go_home): every stage starts with less energy. Never shown while it applies.
+var exhausted: bool = false
+
 ## Item effects that last a number of game-clock units from use (the Shop
 ## tab's Duration Units, 2026-10-18): [{"bonuses": {token: amount},
 ## "expires_at": clock}]. Merged into every stage's item bonuses until they
@@ -741,7 +746,7 @@ const _SAVED_FIELDS := [
 	"owned_cards", "deck", "owned_modifiers",
 	"owned_cosmetic_packages", "active_cosmetics",
 	"inventory", "item_uses", "shop_bought_this_level", "card_draw",
-	"pending_stage_bonuses", "pending_level_bonuses", "level_bonuses",
+	"pending_stage_bonuses", "pending_level_bonuses", "level_bonuses", "week_overtime", "exhausted",
 	"booster_standing", "segment_favorability", "party_standing", "staff_hired", "staff_extra", "staff_slot_buys", "staff_fired", "staff_loyalty", "staff_invested", "staff_weeks", "staff_quit", "staff_raise_pay", "staff_thanked", "staff_item_gifts", "staff_week_tasks", "staff_last_week", "staff_day_key", "staff_day_blocks_total", "staff_day_pool", "staff_day_plan", "staff_day_confirmed", "staff_day_delegated", "staff_full_days", "staff_report_pending", "staff_day_items", "staff_pool_mods", "staff_office_items", "staff_day_reasons", "staff_day_max", "staff_day_adds", "staff_day_shuffles", "staff_taste_known", "vote_unknown_percent", "vote_briefed", "vote_read",
 	"levels_unlocked", "levels_completed_count", "level_last_completed_at", "levels_cleared", "level_cleared_units", "timed_bonuses", "modifier_expires", "last_decay_at", "booster_moved_in_period",
 	"staff_recruitment_tier", "funds_cap_bonus", "deck_size_bonus", "deck_expansions",
@@ -3901,6 +3906,7 @@ func election_phase() -> Dictionary:
 func spend_hours(hours: int) -> void:
 	if hours <= 0:
 		return
+	week_overtime += WeekCalendar.overflow(calendar, hours, calendar_config())
 	calendar = WeekCalendar.advance(calendar, hours, calendar_config())
 	_advance_clock(hours)
 
@@ -6172,7 +6178,10 @@ func go_home() -> Dictionary:
 	ensure_weekly_directive()   # the new week's Directive, from where the decay has left every organization
 	check_crisis_triggers()
 	event_roll_due = true
-	return {"date": calendar_date_text(), "dues": dues, "awareness": awareness_lines, "staff": staff_report, "campaign": campaign_lines, "decay": decay_lines, "directive": directive_lines,
+	# Exhaustion: a week that ran over makes the next week's stages start with less energy; a week that did not clears it.
+	exhausted = week_overtime >= Levers.whole("exhaustion_overtime_hours")
+	week_overtime = 0
+	return {"date": calendar_date_text(), "exhausted": exhausted, "dues": dues, "awareness": awareness_lines, "staff": staff_report, "campaign": campaign_lines, "decay": decay_lines, "directive": directive_lines,
 		"awareness_standing": awareness_standing_report.duplicate(true)}
 
 
@@ -6835,6 +6844,7 @@ func finish_stage(outcome: String, score: int = 0, boosters: Array = [],
 
 	var stage := level_runner.current_stage()
 	var stage_hours := TimeClock.units_for_stage(stage)
+	week_overtime += WeekCalendar.overflow(calendar, stage_hours, calendar_config())
 	calendar = WeekCalendar.advance(calendar, stage_hours, calendar_config())
 	# The same clock step Office time takes, so backings lapse AND promises
 	# that fell due during the stage are broken now, not at the next event
@@ -8221,6 +8231,8 @@ func take_item_bonuses_for_stage() -> Dictionary:
 	for token: String in pending_stage_bonuses.keys():
 		_add_bonus(bonuses, token, int(pending_stage_bonuses[token]))
 	pending_stage_bonuses = {}
+	if exhausted:   # an invisible item given to the player and used on every stage of the week
+		_add_bonus(bonuses, "ENERGY", -Levers.whole("exhaustion_energy_lost"))
 	# Timed items still running (the rest are dropped as they run out).
 	var still_running: Array = []
 	for entry: Variant in timed_bonuses:

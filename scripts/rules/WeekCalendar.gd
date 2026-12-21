@@ -104,6 +104,13 @@ static func advance(state: Dictionary, hours: int, cfg: Dictionary) -> Dictionar
 	return next
 
 
+## How many of `hours` would run past the end of the pool (they are dropped by
+## advance). Zero while they all fit. Used for Exhaustion (2026-12-21).
+static func overflow(state: Dictionary, hours: int, cfg: Dictionary) -> int:
+	var pool := pool_hours(str(state["phase"]), cfg)
+	return maxi(0, int(state["hours"]) + maxi(0, hours) - pool)
+
+
 ## Work week over (finished or ended early): the weekend begins. `skipped` is
 ## the work hours that were never used, which still count as time passing.
 static func end_work_week(state: Dictionary, cfg: Dictionary) -> Dictionary:
