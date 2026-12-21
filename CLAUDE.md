@@ -235,3 +235,4 @@ How the code is organised (autoloads, the rules-versus-screens split, the battle
 - Search boxes on the Market, level list, Characters and Library documents (2026-12-20, Cameron; branch `claude/clever-goodall-aagrc8`)
 - Music track list with On/Off switches by group, and icons on the sound sliders (2026-12-20, Cameron; branch `claude/clever-goodall-aagrc8`)
 - End of Week card with a decision block, and the staff Day report rebuilt on the Office frame (2026-12-20, Cameron; branch `claude/clever-goodall-aagrc8`)
+- Visitor VI198 Daichi Moribe (OP103's crouching, stressed art): five stages, BO06 reward and six drafted questions (2026-12-21, Cameron; branch `claude/clever-goodall-aagrc8`)

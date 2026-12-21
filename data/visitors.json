@@ -10049,9 +10049,28 @@
     "name_jp": null,
     "romaji": null,
     "title": "Neighborhood Association Member",
-    "stages": null,
-    "reward": null,
-    "penalty": null,
+    "stages": [
+      "ST360",
+      "ST371",
+      "ST119",
+      "ST181",
+      "ST267"
+    ],
+    "reward": [
+      {
+        "target": "BO06",
+        "delta": {
+          "min": 2,
+          "max": 4
+        }
+      }
+    ],
+    "penalty": [
+      {
+        "target": "BO06",
+        "delta": -4
+      }
+    ],
     "location": "Either",
     "gender": "M"
   }

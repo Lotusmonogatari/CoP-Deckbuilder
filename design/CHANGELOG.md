@@ -4168,3 +4168,7 @@ Checks: export "No errors"; `tools/content_tests.sh` 1,197 passing. Not run: the
 
 - New Visitors row VI198, Daichi Moribe (from opponent OP103), role "Neighborhood Association Member" (his organization is BO06), male, location Either. Japanese name, romaji, stages, reward, penalty and visitor questions are blank: without a Stage cell he never appears (the exporter says so as a warning). Drafts and canon are Cameron's to fill.
 - Checked: no-checks tier (export "No errors") plus the visitor unit tests.
+
+## Visitor VI198 Daichi Moribe: stages, reward and six drafted questions (2026-12-21)
+
+VI198 is the same man as opponent OP103, shown in different art (crouching and stressed; art not made yet). He now appears in five visit stages (ST360, ST371, ST119, ST181, ST267), rewards `BO06 +2-4` and penalizes `BO06 -4`. Six draft questions VQ1377 to VQ1382 (lane trash, dues and the festival, snow, association merger, flooding drain, tall block of flats): the best answer is A with `BO06 +3` and a small rival move. All wording is a draft for Cameron; Japanese name and romaji left blank until he supplies them. Checks: export "No errors"; quick visitor and question tests pass.
