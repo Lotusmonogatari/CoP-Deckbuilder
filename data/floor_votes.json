@@ -5656,5 +5656,87 @@
         "salience": 67
       }
     ]
+  },
+  "BI70": {
+    "bill_id": "BI70",
+    "bill_name": "An Act to Enhance Nikkei Ties",
+    "bill_description": "Gives Nikkei and other Japanese-descent workers from Latin America a faster work permit and, after steady work, permanent residency, in copper refining, maritime logistics and imported foods. Each permit names an employer and a posted vacancy, the Ministry of Foreign Affairs runs the applications with Andean partner offices, and the Committee on Construction and Development reviews port housing each year.",
+    "favorability_delta_supportive": 3,
+    "favorability_delta_opposed": -2,
+    "favorability_delta_neutral": 0,
+    "influence_bonus_reputation": null,
+    "influence_bonus_party_support": null,
+    "vote_requirement": null,
+    "proponent_party": "PT01",
+    "stakeholders_override": "BO05+; BO25+; BO26+; BO27+; BO15-; BO28-; BO09-",
+    "who_gains": "Refiners, shippers and importers, port and factory towns, and shoppers who buy food the country does not grow.",
+    "who_pays": "Wage-earners who compete for the same shifts, the port-town housing budget, and the permit office that runs a second lane.",
+    "case_for": "Posted openings in copper, ports and food importing stay empty for seasons, and workers who share the language and family ties can fill them within weeks.",
+    "case_against": "A permit by ancestry sorts people before it hears their skills, the housing line is one sentence, and wage-earners in the port towns carry the cost.",
+    "main_risk": "Rents in the port towns rise faster than the housing line, and the ancestry link is challenged in court.",
+    "middle_ground": "A pilot in two port towns first, a housing budget in the act, and a yearly report on wages by sector.",
+    "decision_scene": null,
+    "positions": [
+      {
+        "bill_id": "BI70",
+        "party_id": "PT01",
+        "votes_yes": 19,
+        "votes_no": 0,
+        "votes_abstain": 0,
+        "disposition": "Supportive",
+        "cue_text": "The harbor asked, and the Assembly should answer.",
+        "salience": 70
+      },
+      {
+        "bill_id": "BI70",
+        "party_id": "PT02",
+        "votes_yes": 3,
+        "votes_no": 11,
+        "votes_abstain": 0,
+        "disposition": "Opposed",
+        "cue_text": "A new preference in the law is not a small matter.",
+        "salience": 72
+      },
+      {
+        "bill_id": "BI70",
+        "party_id": "PT03",
+        "votes_yes": 4,
+        "votes_no": 13,
+        "votes_abstain": 10,
+        "disposition": "Neutral",
+        "cue_text": "Our members came from ports and from farms, and they do not agree.",
+        "salience": 40
+      },
+      {
+        "bill_id": "BI70",
+        "party_id": "PT04",
+        "votes_yes": 5,
+        "votes_no": 0,
+        "votes_abstain": 0,
+        "disposition": "Supportive",
+        "cue_text": "Skilled hands and posted openings. We call that sensible.",
+        "salience": 66
+      },
+      {
+        "bill_id": "BI70",
+        "party_id": "PT05",
+        "votes_yes": 18,
+        "votes_no": 7,
+        "votes_abstain": 0,
+        "disposition": "Supportive",
+        "cue_text": "Most of the party backs a faster permit. A few want it wider.",
+        "salience": 54
+      },
+      {
+        "bill_id": "BI70",
+        "party_id": "PT06",
+        "votes_yes": 0,
+        "votes_no": 11,
+        "votes_abstain": 0,
+        "disposition": "Opposed",
+        "cue_text": "A rule by family tie is not the way to staff a refinery.",
+        "salience": 65
+      }
+    ]
   }
 }

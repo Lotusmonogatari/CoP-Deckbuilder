@@ -598,5 +598,25 @@
     "bill_id": "BI69",
     "outcome_direction": "Flipped to Pass",
     "cue_text": "Enough members would pay for a shore that holds its own sand."
+  },
+  {
+    "bill_id": "BI70",
+    "outcome_direction": "Flipped to Pass",
+    "cue_text": "Enough members would let the harbor have its crews."
+  },
+  {
+    "bill_id": "BI70",
+    "outcome_direction": "Flipped to Pass",
+    "cue_text": "A posted opening and a named employer was enough for the undecided."
+  },
+  {
+    "bill_id": "BI70",
+    "outcome_direction": "Flipped to Fail",
+    "cue_text": "Enough members doubted a permit sorted by family."
+  },
+  {
+    "bill_id": "BI70",
+    "outcome_direction": "Flipped to Fail",
+    "cue_text": "The housing sentence was too short for the undecided."
   }
 ]

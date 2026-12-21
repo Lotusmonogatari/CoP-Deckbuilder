@@ -2488,5 +2488,20 @@
     "level_id": "LV141",
     "role": "District Representative",
     "cue_text": "Remember which harbors and beaches in your district depend on this shore."
+  },
+  {
+    "level_id": "LV194",
+    "role": "District Representative",
+    "cue_text": "The Foreign Minister has spoken. Your constituents will want to know what you think of it."
+  },
+  {
+    "level_id": "LV195",
+    "role": "District Representative",
+    "cue_text": "Think of the yard, the shelf and the rent in your district before you pick a side."
+  },
+  {
+    "level_id": "LV196",
+    "role": "District Representative",
+    "cue_text": "The sponsors are counting votes. Every colleague you convince is one more."
   }
 ]

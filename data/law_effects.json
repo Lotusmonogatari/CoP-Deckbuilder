@@ -5000,5 +5000,87 @@
     "staff_loyalty": null,
     "staff_loyalty_who": null,
     "note": "Draft 26.12.17: fishers and shore voters disappointed; taxpayers relieved."
+  },
+  {
+    "law_id": "LW142",
+    "bill_id": "BI70",
+    "outcome": "Passed",
+    "timing": "Once",
+    "effects": [
+      {
+        "target": "BO05",
+        "delta": 1
+      },
+      {
+        "target": "BO25",
+        "delta": 1
+      },
+      {
+        "target": "BO26",
+        "delta": 1
+      },
+      {
+        "target": "BO27",
+        "delta": 1
+      },
+      {
+        "target": "BO09",
+        "delta": -1
+      },
+      {
+        "target": "BO15",
+        "delta": -1
+      },
+      {
+        "target": "BO28",
+        "delta": -1
+      }
+    ],
+    "constituency_support": null,
+    "reputation": null,
+    "funds": null,
+    "party_support": null,
+    "xp": null,
+    "campaign_fund": null,
+    "staff_loyalty": null,
+    "staff_loyalty_who": null,
+    "note": "Draft 26.12.21: merchants, shoppers and port towns gain; labor and traditionalists lose standing. Numbers are Cameron's."
+  },
+  {
+    "law_id": "LW143",
+    "bill_id": "BI70",
+    "outcome": "Failed",
+    "timing": "Once",
+    "effects": [
+      {
+        "target": "BO05",
+        "delta": -1
+      },
+      {
+        "target": "BO27",
+        "delta": -1
+      },
+      {
+        "target": "BO26",
+        "delta": -1
+      },
+      {
+        "target": "BO15",
+        "delta": 1
+      },
+      {
+        "target": "BO09",
+        "delta": 1
+      }
+    ],
+    "constituency_support": null,
+    "reputation": null,
+    "funds": null,
+    "party_support": null,
+    "xp": null,
+    "campaign_fund": null,
+    "staff_loyalty": null,
+    "staff_loyalty_who": null,
+    "note": "Draft 26.12.21: port towns and merchants disappointed; traditionalists and labor relieved."
   }
 ]

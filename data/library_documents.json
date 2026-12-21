@@ -2668,5 +2668,20 @@
     "hint": "Opens once the act passes.",
     "note": null,
     "video": null
+  },
+  {
+    "doc_id": "LD179",
+    "category": "law",
+    "order": 70,
+    "title": "An Act to Enhance Nikkei Ties",
+    "title_jp": null,
+    "kicker": "LAW",
+    "body": "An Act to Enhance Nikkei Ties gives Nikkei and other Japanese-descent workers from Latin America a faster work permit and, after steady work, a road to permanent residency, in three trades: copper refining, maritime logistics and imported foods. Each permit names an employer and a posted vacancy. The Ministry of Foreign Affairs runs applications with Andean partner offices, and the Committee on Construction and Development reviews port housing every year.\n\nButsutou and the Five Point Independents sponsored it after the Foreign Minister said at an Andean summit that Yezo was interested. Supporters said posted openings stay empty for seasons and that workers with shared language and family ties can fill them quickly. Opponents said a permit by ancestry sorts people before it hears their skills, crowds shifts and rents in the port towns, and touches what the law has settled for others.\n\nRefiners, shippers, importers and shoppers stand to gain the most. Wage-earners in the port towns and the housing budget carry the most cost. The risks critics raise most often: rents that rise faster than housing, wages that slip, and a court challenge to the ancestry link.",
+    "party": null,
+    "unlock": "law",
+    "unlock_value": "BI70 passed",
+    "hint": "Opens once the act passes.",
+    "note": null,
+    "video": null
   }
 ]

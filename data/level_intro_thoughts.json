@@ -1678,5 +1678,17 @@
   {
     "level_id": "LV141",
     "thought_text": "Walls or grass? Either way, the families on the coast live with the answer."
+  },
+  {
+    "level_id": "LV194",
+    "thought_text": "One sentence from a minister, and every reporter wants a reply."
+  },
+  {
+    "level_id": "LV195",
+    "thought_text": "A shorter queue for some is a longer one for others. Which queue is yours?"
+  },
+  {
+    "level_id": "LV196",
+    "thought_text": "A tight count means every conversation matters."
   }
 ]

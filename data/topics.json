@@ -570,5 +570,16 @@
     "case_against": "A large program spends today's money on a risk that may not arrive, and towns know their own needs.",
     "who_gains": "Mayors, care workers and families who live with the risk.",
     "who_pays": "Taxpayers and firms that pay for the program."
+  },
+  {
+    "topic_id": "TP53",
+    "name": "Work Permits for Nikkei Workers",
+    "description": "Whether Yezo should give faster work permits and a road to permanent residency to Nikkei and other Japanese-descent workers from Latin America who fill key jobs in copper refining, maritime logistics and imported foods.",
+    "room": "Town Hall",
+    "stakeholders_override": "BO05+; BO25+; BO26+; BO27+; BO15-; BO28-; BO09-",
+    "case_for": "Refineries, harbor yards and food importers cannot fill their posted openings, and workers who share the language and ties to Yezo can start quickly.",
+    "case_against": "A permit by ancestry sits uneasily with equal treatment, crowds the same shifts and rents that wage-earners already carry, and a new preference touches what is settled for others.",
+    "who_gains": "Refiners, shippers and importers, port and factory towns, and shoppers who buy goods the country does not grow.",
+    "who_pays": "Wage-earners who compete for the same shifts, the port-town housing budget, and the permit office that must run a second lane."
   }
 ]

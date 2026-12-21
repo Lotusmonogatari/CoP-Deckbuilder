@@ -739,6 +739,7 @@
   "event.decline.EV15": "You set the letter aside without answering. The resident notices when no reply comes.",
   "event.decline.EV150": "You say you need more time. The representative says the Coalition has noted that too.",
   "event.decline.EV151": "You say you need a moment. The statement is read without you.",
+  "event.decline.EV154": "You let the sponsors' request pass without an answer. The sponsors move on without you, and the port towns notice.",
   "event.decline.EV16": "You decline to discuss it. The treasurer leaves a note and a cooler goodbye.",
   "event.decline.EV17": "You decline to engage. The hall secretary will remember that nobody answered.",
   "event.decline.EV18": "You decline to see them. The mayors leave without their ten minutes.",

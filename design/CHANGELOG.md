@@ -4172,3 +4172,23 @@ Checks: export "No errors"; `tools/content_tests.sh` 1,197 passing. Not run: the
 ## Visitor VI198 Daichi Moribe: stages, reward and six drafted questions (2026-12-21)
 
 VI198 is the same man as opponent OP103, shown in different art (crouching and stressed; art not made yet). He now appears in five visit stages (ST360, ST371, ST119, ST181, ST267), rewards `BO06 +2-4` and penalizes `BO06 -4`. Six draft questions VQ1377 to VQ1382 (lane trash, dues and the festival, snow, association merger, flooding drain, tall block of flats): the best answer is A with `BO06 +3` and a small rival move. All wording is a draft for Cameron; Japanese name and romaji left blank until he supplies them. Checks: export "No errors"; quick visitor and question tests pass.
+
+## BI70 An Act to Enhance Nikkei Ties and the Nikkei work-permit chain imported (2026-12-21)
+
+Imported from the content team's package with `tools/workbook/import_bill_package.py` after Cameron's decisions: **49 Yes** baseline (Frontier Party 4 / 13 / 10), DS35 a **56-day** timer after the summit scene, the two colleagues **OP52 Koyki Kurasno** and **OP39 Kaya Ukor** (LV196's Visit Members), ST613 named 党議拘束 / Tōgi Kōsoku, and EV153's Starts Level dropped (DS34's Activates starts LV194). The team confirmed by message that the blank Bill ID and Stance on all 72 Player Cue rows were their builder's mistake: PL10800 to PL10835 are TP53 and PL10836 to PL10871 are BI70, the first 18 of each block Support and the next 18 Oppose.
+
+What arrived: TP53 and BI70, LV194 (event only: media ambush, emergency caucus), LV195 (topic level), LV196 (ten parts), ST603 to ST613, EV153 and EV154, DS34 and DS35, LW142 and LW143, LD179, TK221 and TK222, and the cue, question and transition rows.
+
+What Claude added or changed to make the tests pass (all drafts for Cameron):
+
+| Item | What |
+|---|---|
+| Bill-wide Player Cues | 36 rows, PL10872 to PL10907 (180 lines, 15 per suit and lean), written from the act's own sections |
+| Transition lines | TD4314 to TD4325 (bill and stance tagged), TD4326 to TD4328 (town hall and study session speakers) |
+| Affinity | Eleven new columns copied from the package (ST603 to ST613) |
+| Rooms | ST604 background ST03; ST604 seated like the party caucus; ST613 seated like the other whip fights; derived pool attaches for ST603 to ST612 from ST19, ST03, ST05, ST21, ST04, ST10 and ST02 |
+| Cast | The two ST608 cast rows and their two lines moved to the town hall (ST605), since Office Hours shows no transition; ST603 and ST607 gained the three generic reporters |
+| Questions | ST612's two own questions lose their Bill ID (like ST433's); `Asked By Organization` set to someone seated in the room (or blank in the caucus) on 14 questions |
+| Other | LV194 Needs Discovery No (event only); BI70's Decision Scene left blank (the vote is in LV196) |
+
+Not changed from the package: PL10861, OC11918, OC11934 and OC11935 trip the voice audit (`today`, `turned`); they are candidates for Cameron. Checks: export "No errors" and `tools/content_tests.sh` passed (1,197 tests). Not run: the full gate, a bot trial of LV194 to LV196, a look at the new screens.

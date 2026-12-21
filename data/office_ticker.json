@@ -2865,5 +2865,31 @@
     "to_date": null,
     "yearly": null,
     "location": null
+  },
+  {
+    "ticker_id": "TK221",
+    "condition_type": "law",
+    "condition_target": "BI70",
+    "condition_op": "passed",
+    "condition_value": null,
+    "text_en": "Nikkei workers will get a faster road to permits and residency, and the port towns say the refineries can finally hire. - Yezo Political Insider ☼",
+    "weekdays": null,
+    "from_date": null,
+    "to_date": null,
+    "yearly": null,
+    "location": null
+  },
+  {
+    "ticker_id": "TK222",
+    "condition_type": "law",
+    "condition_target": "BI70",
+    "condition_op": "failed",
+    "condition_value": null,
+    "text_en": "The Nikkei ties act falls short, and the refinery yards say the openings will stay posted another season. - Yezo Political Insider ☼",
+    "weekdays": null,
+    "from_date": null,
+    "to_date": null,
+    "yearly": null,
+    "location": null
   }
 ]

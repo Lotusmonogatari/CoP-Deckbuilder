@@ -3908,5 +3908,62 @@
     "is_repeatable": "No",
     "activation_duration": null,
     "repeat_gap_weeks": null
+  },
+  {
+    "event_id": "EV153",
+    "title": "The Foreign Minister Opens the Door to Nikkei Workers",
+    "flavor": "At a summit with the envoy of Líneas de la Comunidad Andina, the Foreign Minister said Yezo has an interest in faster work permits and a road to permanent residency for Nikkei and other Japanese-descent workers from Latin America, in copper refining, harbor logistics and imported foods. Reporters outside the hall want your answer, and your party wants to meet right after.",
+    "trigger": "Dated",
+    "available": "Both",
+    "hours": 1,
+    "cost_funds": null,
+    "cost_xp": null,
+    "weight": null,
+    "cooldown_hours": null,
+    "min_district_awareness": null,
+    "min_national_awareness": null,
+    "image": "ST04",
+    "needs_dues_owed": null,
+    "on_date": "19.02.04",
+    "speaker_title": null,
+    "seasons": null,
+    "location": "Capitol",
+    "needs_place": null,
+    "lead_organizations": [
+      "BO05"
+    ],
+    "after_law": null,
+    "is_repeatable": null,
+    "activation_duration": null,
+    "repeat_gap_weeks": null
+  },
+  {
+    "event_id": "EV154",
+    "title": "Sponsor An Act to Enhance Nikkei Ties?",
+    "flavor": "Butsutou and the Five Point Independents are ready to table An Act to Enhance Nikkei Ties, and the count is tight. The sponsors want your name beside theirs and your work in the committees and on the floor. If you say no, they will find another voice, and the port towns will notice.",
+    "trigger": "Followup",
+    "available": "Both",
+    "hours": 1,
+    "cost_funds": null,
+    "cost_xp": null,
+    "weight": null,
+    "cooldown_hours": null,
+    "min_district_awareness": null,
+    "min_national_awareness": null,
+    "image": "ST04",
+    "needs_dues_owed": null,
+    "on_date": null,
+    "speaker_title": null,
+    "seasons": null,
+    "location": "Capitol",
+    "needs_place": null,
+    "lead_organizations": [
+      "BO05",
+      "BO26"
+    ],
+    "after_law": null,
+    "is_repeatable": null,
+    "activation_duration": null,
+    "repeat_gap_weeks": null
   }
 ]
