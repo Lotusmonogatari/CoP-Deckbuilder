@@ -56,6 +56,15 @@ func _build(initial: String) -> void:
 	add_child(_empty)
 
 
+func _enter_tree() -> void:
+	# A panel that centres its column would move the list down each time a search shortens it (a tester's report, 2026-12-21).
+	var node: Node = get_parent()
+	while node != null and not (node is Overlay):
+		node = node.get_parent()
+	if node != null:
+		(node as Overlay).pin_to_top.call_deferred()
+
+
 ## The lists to narrow: each container's children carry the meta described above. Applies the current text at once.
 func bind(targets: Array[Node]) -> void:
 	_targets = targets

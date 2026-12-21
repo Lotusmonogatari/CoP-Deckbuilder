@@ -4209,3 +4209,7 @@ The first full gate since the topic, cue and BI70 work found these; all fixed an
 | Economy map out of date | Regenerated with `tools/economy_map.py` |
 
 Checks: export "No errors"; the failing test files and `tools/content_tests.sh` (1,197 tests) pass. Not rerun: the whole gate after these fixes.
+
+## Level search no longer pushes the list down (2026-12-21, tester report)
+
+A tester on an Android phone typed a few letters in the Levels search box and the whole list jumped down the screen. The panel centres its column, so a list that got shorter while searched re-centred, and the phone's keyboard also shrinks the window. Now a panel holding a search box keeps its column at the top (`Overlay.pin_to_top`, applied by `ListSearch` when it enters a panel) and pins it again whenever the panel's area changes. The list-search click test now fails if the heading moves while typing (it failed before the fix: 40 to 587 px). Checks: `list_search` click test and `test_list_search`. Not checked: on a real phone with the keyboard open.

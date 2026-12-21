@@ -137,6 +137,9 @@ func _build() -> void:
 	_foot.add_child(_foot_column)
 	_foot_column.minimum_size_changed.connect(_update_foot.call_deferred)
 	DragScroll.attach(scroll)
+	# The panel's area changes while it is open (a phone's keyboard shrinks the window): a pinned column is pinned again, so it
+	# never drifts to the middle (a tester's report, 2026-12-21: typing in the level search pushed the whole list down).
+	scroll.resized.connect(_repin)
 	# Text wraps; nothing in a panel should ever need a sideways scroll.
 	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	margin.visibility_changed.connect(_update_foot)   # the foot follows the plain column: gone while a frame or a card is showing
@@ -354,6 +357,17 @@ func has_frame() -> bool:
 ## The Office frame being shown, or null.
 func current_frame() -> OfficeScreenFrame:
 	return _frame
+
+
+## Keeps the column at the top of the panel, whatever it holds (a list that shrinks as it is searched must not re-centre).
+func pin_to_top() -> void:
+	top_aligned = true
+	_pin_to_top()
+
+
+func _repin() -> void:
+	if top_aligned:
+		_pin_to_top()
 
 
 func _pin_to_top() -> void:

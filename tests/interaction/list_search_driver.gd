@@ -89,9 +89,15 @@ func _run() -> void:
 		_failures.append("the level list has no search box or fewer than two levels")
 	else:
 		var level_text := str(level_rows[0].get_meta(ListSearch.TEXT_META))
+		var heading_top := (level_panel.find_child("Heading", true, false) as Control).get_global_rect().position.y
 		level_box.text = level_text
 		level_box.text_changed.emit(level_text)
 		await get_tree().process_frame
+		await get_tree().process_frame
+		# A tester's report (2026-12-21): a search that shortens the list must not push the heading down the screen.
+		var heading_after := (level_panel.find_child("Heading", true, false) as Control).get_global_rect().position.y
+		if absf(heading_after - heading_top) > 2.0:
+			_failures.append("searching moved the Levels heading from %.0f to %.0f" % [heading_top, heading_after])
 		if not (level_rows[0] as Control).visible:
 			_failures.append("typing a level's whole name hid that level")
 		level_box.text = ""
