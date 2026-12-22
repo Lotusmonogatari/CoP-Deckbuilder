@@ -1,6 +1,6 @@
 # Opponents that still need art, by how often they appear (2026-12-21)
 
-Same method as the 2026-12-20 list, recounted after your art upload. Five pictures each: neutral, attacking, guarding, gaining, damaged. "Stages in play" = stages in non-retired levels the opponent can be drawn for; "Levels in play" = those levels.
+Same method as the 2026-12-20 list, recounted after your art upload. Five pictures each: neutral, attacking, guarding, gaining, damaged. Affiliation/Party is the party acronym, or the organization for people with no party. Gender is M or F as in the data.
 
 **62 of 143 opponents are complete (OP52 counted as ready to upload, left off); 81 still miss at least one picture (80 have none).** Rows 52 to 81 are Cameron's group to draw last (his own list, in his order); rows 1 to 51 are by how often the opponent appears.
 
