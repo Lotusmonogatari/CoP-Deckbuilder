@@ -5091,19 +5091,19 @@
     "effects": [
       {
         "target": "BO21",
-        "delta": 1
+        "delta": 3
       },
       {
         "target": "BO12",
-        "delta": 1
+        "delta": 3
       },
       {
         "target": "BO30",
-        "delta": 1
+        "delta": 3
       },
       {
         "target": "BO26",
-        "delta": -1
+        "delta": -3
       }
     ],
     "constituency_support": null,
@@ -5124,19 +5124,19 @@
     "effects": [
       {
         "target": "BO21",
-        "delta": -1
+        "delta": -3
       },
       {
         "target": "BO12",
-        "delta": -1
+        "delta": -3
       },
       {
         "target": "BO30",
-        "delta": -1
+        "delta": -3
       },
       {
         "target": "BO26",
-        "delta": 1
+        "delta": 3
       }
     ],
     "constituency_support": null,
@@ -5157,23 +5157,23 @@
     "effects": [
       {
         "target": "BO25",
-        "delta": 1
+        "delta": 3
       },
       {
         "target": "BO05",
-        "delta": 1
+        "delta": 3
       },
       {
         "target": "BO24",
-        "delta": 1
+        "delta": 3
       },
       {
         "target": "BO09",
-        "delta": -1
+        "delta": -3
       },
       {
         "target": "BO15",
-        "delta": -1
+        "delta": -3
       }
     ],
     "constituency_support": null,
@@ -5194,23 +5194,23 @@
     "effects": [
       {
         "target": "BO25",
-        "delta": -1
+        "delta": -3
       },
       {
         "target": "BO05",
-        "delta": -1
+        "delta": -3
       },
       {
         "target": "BO24",
-        "delta": -1
+        "delta": -3
       },
       {
         "target": "BO09",
-        "delta": 1
+        "delta": 3
       },
       {
         "target": "BO15",
-        "delta": 1
+        "delta": 3
       }
     ],
     "constituency_support": null,
@@ -5231,23 +5231,23 @@
     "effects": [
       {
         "target": "BO09",
-        "delta": 1
+        "delta": 3
       },
       {
         "target": "BO25",
-        "delta": 1
+        "delta": 3
       },
       {
         "target": "BO21",
-        "delta": 1
+        "delta": 3
       },
       {
         "target": "BO05",
-        "delta": -1
+        "delta": -3
       },
       {
         "target": "BO23",
-        "delta": -1
+        "delta": -3
       }
     ],
     "constituency_support": null,
@@ -5268,23 +5268,23 @@
     "effects": [
       {
         "target": "BO09",
-        "delta": -1
+        "delta": -3
       },
       {
         "target": "BO25",
-        "delta": -1
+        "delta": -3
       },
       {
         "target": "BO21",
-        "delta": -1
+        "delta": -3
       },
       {
         "target": "BO05",
-        "delta": 1
+        "delta": 3
       },
       {
         "target": "BO23",
-        "delta": 1
+        "delta": 3
       }
     ],
     "constituency_support": null,
@@ -5305,23 +5305,23 @@
     "effects": [
       {
         "target": "BO09",
-        "delta": 1
+        "delta": 3
       },
       {
         "target": "BO21",
-        "delta": 1
+        "delta": 3
       },
       {
         "target": "BO12",
-        "delta": 1
+        "delta": 3
       },
       {
         "target": "BO23",
-        "delta": -1
+        "delta": -3
       },
       {
         "target": "BO05",
-        "delta": -1
+        "delta": -3
       }
     ],
     "constituency_support": null,
@@ -5342,23 +5342,23 @@
     "effects": [
       {
         "target": "BO09",
-        "delta": -1
+        "delta": -3
       },
       {
         "target": "BO21",
-        "delta": -1
+        "delta": -3
       },
       {
         "target": "BO12",
-        "delta": -1
+        "delta": -3
       },
       {
         "target": "BO23",
-        "delta": 1
+        "delta": 3
       },
       {
         "target": "BO05",
-        "delta": 1
+        "delta": 3
       }
     ],
     "constituency_support": null,

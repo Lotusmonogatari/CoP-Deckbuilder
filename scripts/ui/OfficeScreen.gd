@@ -3258,7 +3258,7 @@ func _show_law(law: Dictionary) -> void:
 	for timing: Array in [[StatuteBook.ONCE, "record.law_now_passed" if passed else "record.law_now_failed"],
 			[StatuteBook.EACH_LEVEL, "record.law_each"]]:
 		var lines := _law_effect_lines(bill_id, passed, str(timing[0]))
-		var chips := OrgChip.merged(_law_effect_chips(bill_id, passed, str(timing[0])))
+		var chips := OrgChip.merged(_law_effect_chips(bill_id, passed, str(timing[0]), bool(law.get("amended", false))))
 		if lines.is_empty() and chips.is_empty():
 			continue
 		any_effect = true
@@ -3295,8 +3295,8 @@ func _law_effect_lines(bill_id: String, passed: bool, timing: String) -> Array[S
 
 ## The organization and audience-group changes of the same rows, as chip
 ## entries ({ "id", "delta" }); everything else stays a line above.
-func _law_effect_chips(bill_id: String, passed: bool, timing: String) -> Array:
-	return StatuteBook.effect_chips(DataDB.law_effects, bill_id, passed, timing)
+func _law_effect_chips(bill_id: String, passed: bool, timing: String, amended: bool) -> Array:
+	return StatuteBook.effect_chips(DataDB.law_effects, bill_id, passed, timing, RunAmendment.law_size(amended))
 
 
 func _effect_line(name: String, delta: int) -> String:

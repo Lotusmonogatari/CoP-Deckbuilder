@@ -46,16 +46,22 @@ static func _party_tier_booster_ids(gs: Node) -> Array:
 	return ids
 
 
-## The Balance numbers BillStance.vote() reads.
+## The Balance numbers BillStance.vote() reads. Once an amendment is tabled the vote moves organizations less; once it has carried, neither
+## a vote nor a switch of sides moves them further than its Balance number (2026-12-23, Cameron).
 static func stance_config(gs: Node) -> Dictionary:
 	var balance := DataDB.balance
-	return {
+	var cfg := {
 		"vote_delta": int(balance.get("stance_vote_delta", 0)),
 		"abandoned_penalty": int(balance.get("stance_flip_abandoned_penalty", balance.get("stance_vote_delta", 0))),
 		"recovery_percent": int(balance.get("stance_flip_recovery_percent", 0)),
 		"party_away": int(balance.get("stance_flip_party_support_away", 0)),
 		"party_toward": int(balance.get("stance_flip_party_support_toward", 0)),
 	}
+	cfg["vote_delta"] = RunAmendment.org_move(gs, int(cfg["vote_delta"]))
+	if RunAmendment.state(gs) == Amendment.CARRIED:
+		cfg["abandoned_penalty"] = RunAmendment.org_move(gs, int(cfg["abandoned_penalty"]))
+		cfg["recovery_percent"] = 0
+	return cfg
 
 
 ## A stage's booster tally with the rhetoric rule applied: answers that would
@@ -91,7 +97,7 @@ static func _apply_stance_win_drift(gs: Node) -> void:
 	var lean := stance_lean(gs)
 	if lean.is_empty():
 		return
-	var drift := BillStance.win_drift(stance_sides(gs), lean, Levers.whole("stance_win_drift"))
+	var drift := BillStance.win_drift(stance_sides(gs), lean, RunAmendment.org_move(gs, Levers.whole("stance_win_drift")))
 	var cost: Dictionary = gs.bill_stance.get("cost", {})
 	for id: String in drift:
 		var delta := int(drift[id])
@@ -116,6 +122,8 @@ static func apply_stance_vote(gs: Node, choice: String) -> Dictionary:
 		else "record.cause_stance_vote", {"bill": str(bill.get("bill_name", ""))})
 	for id: String in (result["deltas"] as Dictionary):
 		var moved := int((result["deltas"] as Dictionary)[id])
+		if moved == 0:
+			continue
 		RunMeta._under_cause(gs, vote_cause, func() -> void: RunMeta._apply_booster_delta(gs, id, moved))
 	var party_delta := int(result["party_delta"])
 	if party_delta != 0:
@@ -154,7 +162,7 @@ static func stance_drift_preview(gs: Node) -> Dictionary:
 	var lean := stance_lean(gs)
 	if lean.is_empty():
 		return {}
-	return BillStance.win_drift(stance_sides(gs), lean, Levers.whole("stance_win_drift"))
+	return BillStance.win_drift(stance_sides(gs), lean, RunAmendment.org_move(gs, Levers.whole("stance_win_drift")))
 
 
 ## What LawGate reads: { bill_id: { "result", "day" } } for every decided bill (After Law cells on scenes, events and levels).

@@ -252,7 +252,7 @@ static func record_floor_vote(gs: Node, bill: Dictionary, result: Dictionary, ch
 	gs.statute_book.append(law)
 	RunCodex.codex_sync_laws(gs)
 	RunStance._apply_law_effect_rows(gs, StatuteBook.effects_for(
-		DataDB.law_effects, bill_id, bool(law["passed"]), StatuteBook.ONCE))
+		DataDB.law_effects, bill_id, bool(law["passed"]), StatuteBook.ONCE, RunAmendment.law_size(bool(law.get("amended", false)))))
 	_apply_party_tier_lean(gs, bill_id, bool(law["passed"]))
 	if gs.patron_requests.has(bill_id):
 		RunPatron._resolve_patron_vote(gs, bill_id, bool(law["passed"]))

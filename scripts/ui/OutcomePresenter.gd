@@ -357,6 +357,18 @@ static func with_drift(changes: Array[Dictionary], drift: Dictionary) -> Array[D
 	return out
 
 
+## What the stage's result does to the organizations on the level's bill: a won room's drift, a lost Amendment Debate's thanks and blame,
+## and nothing for any other loss (the icons once showed a lost room the drift only a win pays, 2026-12-23).
+static func bill_changes(stage: Dictionary, outcome: String) -> Dictionary:
+	if str(stage.get("mode", "")) != "Combat":
+		return {}
+	if outcome == "win":
+		return RunStance.stance_drift_preview(GameState)
+	if outcome == "loss" and RunAmendment.is_debate(stage):
+		return RunAmendment.loss(GameState)["orgs"]
+	return {}
+
+
 ## One icon per organisation the stage touched. Tapping an icon shows its name
 ## and the net change; tapping it again hides that. An organisation can be both
 ## pleased and annoyed, which is why the number is the aggregate.
@@ -369,8 +381,7 @@ func _build_booster_icons(engine: BattleEngine, stage: Dictionary = {}) -> void:
 	if not RunLevel.is_in_level(GameState):
 		return
 	var changes := booster_changes(engine)
-	if str(stage.get("mode", "")) == "Combat":
-		changes = with_drift(changes, RunStance.stance_drift_preview(GameState))
+	changes = with_drift(changes, bill_changes(stage, engine.state.outcome))
 	if changes.is_empty():
 		return
 	# Biggest gain first, biggest loss last (stable, so a tie keeps the order

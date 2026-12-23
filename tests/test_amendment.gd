@@ -49,7 +49,29 @@ func test_why_it_cannot_be_tabled() -> void:
 	assert_eq(Amendment.refusal(true, 2, 0), Amendment.LOCKED, "the whip's hold is the reason that matters")
 
 
-func test_a_loss_falls_on_everyone_who_took_a_side() -> void:
-	var loss := Amendment.loss(_bill(), {"supporters": ["BO1"], "opponents": ["BO2", "BO3"]}, 3)
-	assert_eq(loss["orgs"], {"BO1": -3, "BO2": -3, "BO3": -3})
-	assert_eq(loss["parties"], {"PT01": -3}, "a Neutral party has taken no side")
+func test_a_loss_annoys_the_supporters_and_is_thanked_by_the_opponents() -> void:
+	var bill := _bill()
+	(bill["positions"] as Array).append({"party_id": "PT03", "disposition": "Supportive"})
+	var loss := Amendment.loss(bill, {"supporters": ["BO1"], "opponents": ["BO2", "BO3"]}, 3)
+	assert_eq(loss["orgs"], {"BO1": -3, "BO2": 3, "BO3": 3})
+	assert_eq(loss["parties"], {"PT01": 3, "PT03": -3}, "a Neutral party has taken no side")
+
+
+func test_an_amendment_softens_what_organizations_feel() -> void:
+	for state: String in ["", Amendment.DECLINED]:
+		assert_eq(Amendment.org_move(state, 2, 1, 0), 2, "nothing was tabled")
+	assert_eq(Amendment.org_move(Amendment.TABLED, 2, 1, 0), 1)
+	assert_eq(Amendment.org_move(Amendment.FAILED, 2, 1, 0), 1)
+	assert_eq(Amendment.org_move(Amendment.CARRIED, 2, 1, 0), 0)
+	assert_eq(Amendment.org_move(Amendment.TABLED, 1, 3, 0), 1, "it never makes a move bigger")
+
+
+func test_an_amended_bills_law_effects_shrink_and_keep_their_direction() -> void:
+	var rows := [{"bill_id": "BI901", "outcome": "Passed", "timing": "Once",
+		"effects": [{"target": "BO01", "delta": 3}, {"target": "BO02", "delta": -3}, {"target": "BO03", "delta": {"min": -4, "max": -1}}]}]
+	var before := rows.duplicate(true)
+	var full: Array = StatuteBook.effects_for(rows, "BI901", true, StatuteBook.ONCE)
+	assert_eq(full, before, "a bill voted on as written")
+	var small: Array = StatuteBook.effects_for(rows, "BI901", true, StatuteBook.ONCE, 1)
+	assert_eq(small[0]["effects"], [{"target": "BO01", "delta": 1}, {"target": "BO02", "delta": -1}, {"target": "BO03", "delta": {"min": -1, "max": -1}}])
+	assert_eq(rows, before, "the rows themselves are untouched")

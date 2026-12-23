@@ -89,7 +89,18 @@ static func bill_in_force(gs: Node, bill: Dictionary) -> Dictionary:
 	return bill
 
 
-## What losing the debate costs: { "orgs": {id: change}, "parties": {party id: change} }.
+## How far a won room or the player's vote moves an organization on the level's bill: `usual`, or less once an amendment is tabled.
+static func org_move(gs: Node, usual: int) -> int:
+	return Amendment.org_move(state(gs), usual, Levers.whole("amendment_tabled_organization_move"),
+		Levers.whole("amendment_carried_organization_move"))
+
+
+## The most a bill's Law Effects move an organization: no limit of their own for a bill voted on as written.
+static func law_size(amended: bool) -> int:
+	return Levers.whole("amendment_law_effect") if amended else StatuteBook.FULL_SIZE
+
+
+## What losing the debate does to standing: { "orgs": {id: change}, "parties": {party id: change} }.
 static func loss(gs: Node) -> Dictionary:
 	var bill := _bill(gs)
 	return Amendment.loss(bill, BillStance.sides(bill, DataDB.law_effects, RunStance._party_tier_booster_ids(gs)),
@@ -127,7 +138,7 @@ static func _vote_stage(gs: Node) -> Dictionary:
 	return {}
 
 
-## Takes the standing, exactly as the offer said it would: allied and rival organizations do not follow along.
+## Moves the standing, exactly as the offer said it would: allied and rival organizations do not follow along.
 static func _charge_loss(gs: Node) -> void:
 	var cost := loss(gs)
 	var cause := Text.say("record.cause_amendment", {"bill": str(_bill(gs).get("bill_name", ""))})

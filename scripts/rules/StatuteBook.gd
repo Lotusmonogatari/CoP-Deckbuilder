@@ -14,6 +14,9 @@ const FAILED := "failed"
 const ONCE := "once"
 const EACH_LEVEL := "each level"
 
+## An `org_size` meaning "as the row says": the bill was not amended.
+const FULL_SIZE := -1
+
 ## The four meta-variables a Law Effects row can move, by their own column
 ## key in data/law_effects.json. The names are the Sanban lookup keys (§6).
 const META_COLUMNS := {
@@ -35,7 +38,7 @@ const META_COLUMNS := {
 static func entry(bill: Dictionary, result: Dictionary, choice: String,
 		level_id: String, enacted_at: int, absent: bool = false, enacted_day: int = -1) -> Dictionary:
 	var totals: Dictionary = result.get("totals", {})
-	return {
+	var law := {
 		"bill_id": str(bill.get("bill_id", "")),
 		"passed": bool(result.get("passed", false)),
 		"yes": int(totals.get("Yes", 0)),
@@ -50,6 +53,9 @@ static func entry(bill: Dictionary, result: Dictionary, choice: String,
 		"enacted_day": enacted_day,
 		"absent": absent,
 	}
+	if bool(bill.get("amended", false)):
+		law["amended"] = true   # its Law Effects on organizations are smaller, for as long as they last
+	return law
 
 
 ## bill_id -> PASSED / FAILED, for every bill in the book. What Office
@@ -130,9 +136,9 @@ static func has_bill(book: Array, bill_id: String) -> bool:
 ## The organization moves a bill's Law Effects rows carry for this outcome and
 ## timing, as OrgChip entries ({id, delta}). Shared by the vote result screen
 ## and Your Record's law panel (2026-11-04, Cameron).
-static func effect_chips(law_effects: Array, bill_id: String, passed: bool, timing: String) -> Array:
+static func effect_chips(law_effects: Array, bill_id: String, passed: bool, timing: String, org_size: int = FULL_SIZE) -> Array:
 	var chips: Array = []
-	for row: Dictionary in effects_for(law_effects, bill_id, passed, timing):
+	for row: Dictionary in effects_for(law_effects, bill_id, passed, timing, org_size):
 		var entries: Variant = row.get("effects")
 		if entries is Array:
 			for entry: Variant in entries:
@@ -141,9 +147,10 @@ static func effect_chips(law_effects: Array, bill_id: String, passed: bool, timi
 	return chips
 
 
-## The Law Effects rows for this bill and outcome, with this timing.
+## The Law Effects rows for this bill and outcome, with this timing. `org_size` is for a bill that was amended (2026-12-23, Cameron): each
+## organization then moves the same way as the row says, by at most that much. FULL_SIZE leaves the rows as written.
 static func effects_for(law_effects: Array, bill_id: String, passed: bool,
-		timing: String) -> Array:
+		timing: String, org_size: int = FULL_SIZE) -> Array:
 	var wanted_outcome := PASSED if passed else FAILED
 	var found: Array = []
 	for row: Dictionary in law_effects:
@@ -153,20 +160,37 @@ static func effects_for(law_effects: Array, bill_id: String, passed: bool,
 			continue
 		if timing_of(row) != timing:
 			continue
-		found.append(row)
+		found.append(row if org_size == FULL_SIZE else _shrunk(row, org_size))
 	return found
+
+
+## A copy of a row whose organizations move by at most `org_size`, in the same direction.
+static func _shrunk(row: Dictionary, org_size: int) -> Dictionary:
+	var out := row.duplicate(true)
+	var entries: Variant = out.get("effects")
+	if entries is Array:
+		for entry: Variant in entries:
+			if not (entry is Dictionary) or not RewardTargets.is_booster(str((entry as Dictionary).get("target", ""))):
+				continue
+			var delta: Variant = entry.get("delta")
+			if delta is Dictionary:
+				for end: String in ["min", "max"]:
+					delta[end] = clampi(int(delta.get(end, 0)), -org_size, org_size)
+			elif delta != null:
+				entry["delta"] = clampi(int(delta), -org_size, org_size)
+	return out
 
 
 ## The Law Effects rows that apply at the end of a level, for every law in
 ## the book enacted before that level began (`completed_now` is the level
-## count after this one has been counted).
-static func ongoing_effects(book: Array, law_effects: Array, completed_now: int) -> Array:
+## count after this one has been counted). `amended_size` is the org_size of a law that was amended.
+static func ongoing_effects(book: Array, law_effects: Array, completed_now: int, amended_size: int = FULL_SIZE) -> Array:
 	var found: Array = []
 	for law: Dictionary in book:
 		if completed_now <= int(law.get("enacted_at", 0)) + 1:
 			continue   # the level that passed it does not also pay it out
 		found.append_array(effects_for(law_effects, str(law.get("bill_id", "")),
-			bool(law.get("passed", false)), EACH_LEVEL))
+			bool(law.get("passed", false)), EACH_LEVEL, amended_size if bool(law.get("amended", false)) else FULL_SIZE))
 	return found
 
 

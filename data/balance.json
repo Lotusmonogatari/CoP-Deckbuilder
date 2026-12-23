@@ -500,5 +500,8 @@
   "mentoring_cost_multiplier": 5,
   "pep_talk_cost_multiplier": 2,
   "amendment_loss_standing": 3,
+  "amendment_tabled_organization_move": 1,
+  "amendment_carried_organization_move": 0,
+  "amendment_law_effect": 1,
   "xp_tiers": {}
 }

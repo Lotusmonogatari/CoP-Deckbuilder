@@ -873,7 +873,7 @@ func _show_outcome(result: Dictionary, stance_note: String = "") -> void:
 
 	_show_outcome_chips(RequestLines.outcome_entries(GameState.last_patron_outcome) + _stance_chips,
 		StatuteBook.effect_chips(DataDB.law_effects, str(engine.bill().get("bill_id", "")), passed,
-			StatuteBook.ONCE), passed)
+			StatuteBook.ONCE, RunAmendment.law_size(bool(engine.bill().get("amended", false)))), passed)
 	_show_result_summary(result, totals, passed)
 	_bar_yes.show_segments(_segments_for(result.get("positions", []), "votes_yes"))
 	_bar_no.show_segments(_segments_for(result.get("positions", []), "votes_no"))

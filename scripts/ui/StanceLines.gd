@@ -98,7 +98,7 @@ static func describe_changes(deltas: Dictionary, party_delta: int) -> String:
 	return CauseLines.join(parts) if not parts.is_empty() else Text.say("floor_vote.stance_none")
 
 
-## What a lost amendment costs (Amendment.loss()) in words: the organizations, then the parties, the player's own as Party support.
+## What a lost amendment does to standing (Amendment.loss()) in words: the organizations, then the parties, the player's own as Party support.
 static func describe_loss(loss: Dictionary) -> String:
 	var parts: Array[String] = []
 	var names := BattleSetup.booster_names()
