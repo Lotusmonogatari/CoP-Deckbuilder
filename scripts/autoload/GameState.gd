@@ -1489,136 +1489,60 @@ func _remove_staff_record(found: Dictionary) -> void:
 
 ## A person's Loyalty (the starting value for someone with no record yet).
 func staff_loyalty_of(staff_id: String) -> int:
-	return int(staff_loyalty.get(staff_id, Levers.whole("staff_loyalty_start")))
-
+	return RunStaffPay.staff_loyalty_of(self, staff_id)
 
 ## Everything paid for a person so far: what the run recorded, or (an older
 ## save) the hire and the upgrades up to the rank they hold.
 func staff_invested_in(staff_id: String) -> int:
-	if staff_invested.has(staff_id):
-		return int(staff_invested[staff_id])
-	var found := hired_member(staff_id)
-	return StaffLoyalty.invested_for(DataDB.get_staff(staff_id), int(found.get("tier", 0)))
-
+	return RunStaffPay.staff_invested_in(self, staff_id)
 
 ## This week's wage for a person (more when their pay was raised).
 func staff_wage_of(staff_id: String) -> int:
-	return StaffLoyalty.wage(staff_invested_in(staff_id), bool(staff_raise_pay.get(staff_id, false)))
-
+	return RunStaffPay.staff_wage_of(self, staff_id)
 
 ## Everyone hired, each { staff_id, role, primary, tier }, role by role.
 func staff_members() -> Array[Dictionary]:
-	var out: Array[Dictionary] = []
-	for role: String in Ledger.staff_roles(DataDB.staff):
-		var members := staff_in_role(role)
-		for i in members.size():
-			out.append({"staff_id": str(members[i].get("staff_id", "")), "role": role,
-				"primary": i == 0, "tier": int(members[i].get("tier", 0))})
-	return out
-
+	return RunStaffPay.staff_members(self)
 
 ## What all staff cost this week, and whether Funds after the party dues would
 ## cover it (the warning before the week ends).
 func staff_wage_preview() -> Dictionary:
-	var total := 0
-	for member: Dictionary in staff_members():
-		total += staff_wage_of(str(member["staff_id"]))
-	var after_dues := int(meta.get("Funds", 0)) - int(dues_preview()["total"])
-	return {"total": total, "funds_after_dues": after_dues, "short": total > maxi(0, after_dues)}
-
+	return RunStaffPay.staff_wage_preview(self)
 
 func staff_loyalty_add(staff_id: String, amount: int) -> void:
-	if not staff_loyalty.has(staff_id) and hired_member(staff_id).is_empty():
-		return
-	staff_loyalty[staff_id] = clampi(staff_loyalty_of(staff_id) + amount, 0, 100)
-
+	RunStaffPay.staff_loyalty_add(self, staff_id, amount)
 
 ## Why this person cannot have their pay raised this week, or "".
 func raise_pay_refusal(staff_id: String) -> String:
-	if hired_member(staff_id).is_empty():
-		return Text.say("staff.nobody_hired")
-	if bool(staff_raise_pay.get(staff_id, false)):
-		return Text.say("staff.raise_pay_done")
-	return ""
-
+	return RunStaffPay.raise_pay_refusal(self, staff_id)
 
 ## Pays one person half as much again this week for a one-time Loyalty gain.
 func raise_pay(staff_id: String) -> String:
-	var refusal := raise_pay_refusal(staff_id)
-	if not refusal.is_empty():
-		return refusal
-	staff_raise_pay[staff_id] = true
-	staff_loyalty_add(staff_id, Levers.whole("staff_raise_pay_loyalty"))
-	return ""
-
+	return RunStaffPay.raise_pay(self, staff_id)
 
 ## Why the public thank-you is not open now, or "".
 func thank_refusal(staff_id: String) -> String:
-	if hired_member(staff_id).is_empty():
-		return Text.say("staff.nobody_hired")
-	if bool(staff_thanked.get(staff_id, false)):
-		return Text.say("staff.thank_done")
-	var need := Levers.whole("staff_thank_in_public_minimum_reputation")
-	if int(meta.get("Reputation", 0)) < need:
-		return Text.say("staff.thank_reputation", {"count": need})
-	var hours := Levers.whole("staff_thank_in_public_hours")
-	if hours > WeekCalendar.hours_left(calendar, calendar_config()) or is_in_level():
-		return Text.say("staff.thank_hours", {"count": hours})
-	return ""
-
+	return RunStaffPay.thank_refusal(self, staff_id)
 
 ## Thanks a person in public: takes a few hours, once a week each, for a
 ## one-time Loyalty gain.
 func thank_in_public(staff_id: String) -> String:
-	var refusal := thank_refusal(staff_id)
-	if not refusal.is_empty():
-		return refusal
-	spend_hours(Levers.whole("staff_thank_in_public_hours"))
-	staff_thanked[staff_id] = true
-	staff_loyalty_add(staff_id, Levers.whole("staff_thank_in_public_loyalty"))
-	return ""
-
+	return RunStaffPay.thank_in_public(self, staff_id)
 
 ## Quit or fire penalty: standing with every ally (times its weight), and for a
 ## resignation Reputation. Returns StaffLoyalty.leaving_penalty()'s result.
 func _apply_leaving_penalty(candidate: Dictionary, tier: int, quit: bool) -> Dictionary:
-	var penalty := StaffLoyalty.leaving_penalty(StaffLoyalty.allies(candidate, tier), quit)
-	var standing: Dictionary = penalty["standing"]
-	_under_cause(Text.say("record.cause_staff"), func() -> void:
-		for organization: String in standing.keys():
-			_apply_booster_delta(organization, int(standing[organization])))
-	if int(penalty["reputation"]) != 0:
-		_under_cause(Text.say("record.cause_staff"),
-			func() -> void: _move_meta("Reputation", int(penalty["reputation"])))
-	return penalty
-
+	return RunStaffPay._apply_leaving_penalty(self, candidate, tier, quit)
 
 ## The person resigns for good: off the list, never hireable again, with the
 ## penalty. Returns what the report shows { name, reputation, allies }.
 func _staff_leave(staff_id: String) -> Dictionary:
-	var found := hired_member(staff_id)
-	var candidate := DataDB.get_staff(staff_id)
-	if found.is_empty() or candidate.is_empty():
-		return {}
-	var penalty := _apply_leaving_penalty(candidate, int(found.get("tier", 0)), true)
-	var names: Array[String] = []
-	for organization: String in (penalty["standing"] as Dictionary).keys():
-		names.append(str(DataDB.get_booster(organization).get("name_en", organization)))
-	_remove_staff_record(found)
-	staff_quit[staff_id] = true
-	return {"name": str(candidate.get("name", staff_id)), "reputation": int(penalty["reputation"]), "allies": names}
-
+	return RunStaffPay._staff_leave(self, staff_id)
 
 ## One rank lost: the rank's rewards are taken back (the standing they gave),
 ## and it can be bought again at the normal price.
 func _staff_lose_rank(staff_id: String) -> void:
-	var found := hired_member(staff_id)
-	var candidate := DataDB.get_staff(staff_id)
-	if found.is_empty() or candidate.is_empty():
-		return
-	var tier := int(found.get("tier", 0))
-	_apply_staff_reward(candidate, tier, -1)
-	_set_member_tier(str(found["role"]), staff_id, tier - 1)
+	RunStaffPay._staff_lose_rank(self, staff_id)
 
 
 # ---------------------------------------------------------------------------
