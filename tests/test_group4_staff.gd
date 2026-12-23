@@ -44,7 +44,7 @@ func test_every_hired_person_has_an_assignment_card_in_every_style() -> void:
 	# The first week gives no tasks (the ramp starts later), so move to week 3 and draw today's tasks now.
 	GameState.calendar = {"week": 3, "phase": "work", "hours": 0}
 	GameState.staff_day_key = -1
-	GameState.staff_ensure_day()
+	RunStaffDay.staff_ensure_day(GameState)
 	assert_gt(GameState.staff_day_pool.size(), 0, "there are tasks to give out")
 	for style: String in STYLES:
 		UiStyle.trying = style
@@ -90,6 +90,6 @@ func test_a_held_coupon_is_named_on_the_speech_coachs_page() -> void:
 	GameState.inventory.erase(coupon)
 	office._show_speech_coach_page()   # P16: the Rhetoric Training page is the Speech Coach's now
 	assert_null(panel.find_child("CouponNote_" + coupon, true, false), "no note while none is held")
-	GameState.add_item(coupon, 1)
+	RunInventory.add_item(GameState, coupon, 1)
 	office._show_speech_coach_page()
 	assert_not_null(panel.find_child("CouponNote_" + coupon, true, false), "named once one is held")

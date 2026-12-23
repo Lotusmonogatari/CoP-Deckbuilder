@@ -37,7 +37,7 @@ func test_the_text_rows_in_the_two_text_values_are_rules_rows() -> void:
 
 
 func test_the_campaign_office_is_a_district_venue_opened_by_a_scene() -> void:
-	var venue := GameState.venue_row("VN10")
+	var venue := RunVenues.venue_row(GameState, "VN10")
 	assert_eq(venue["name"], "Campaign Office")
 	assert_eq(venue["zone"], "District")
 	assert_eq(venue["unlock"], "scene")
@@ -47,7 +47,7 @@ func test_the_campaign_office_is_a_district_venue_opened_by_a_scene() -> void:
 			kinds.append(str(activity["kind"]))
 	assert_eq(kinds, ["campaign_fundraise", "campaign_letters", "campaign_mailings", "campaign_van"] as Array[String])
 	for id: String in ["CM01", "CM02", "CM03", "CM04"]:
-		assert_false(GameState.venue_activity(id).is_empty(), id)
+		assert_false(RunVenues.venue_activity(GameState, id).is_empty(), id)
 
 
 func test_the_map_does_not_list_the_campaign_office_until_a_scene_opens_it() -> void:
@@ -63,13 +63,13 @@ func test_the_map_does_not_list_the_campaign_office_until_a_scene_opens_it() -> 
 func test_a_scene_opens_the_venue_for_the_run() -> void:
 	GameState.office_location = Offices.DISTRICT
 	assert_false(GameState.venue_is_open("VN10"))
-	assert_false(GameState.venues_here().any(func(v: Dictionary) -> bool: return str(v["venue_id"]) == "VN10"))
+	assert_false(RunVenues.venues_here(GameState).any(func(v: Dictionary) -> bool: return str(v["venue_id"]) == "VN10"))
 	GameState.open_venue("VN10")
 	GameState.open_venue("VN10")
 	assert_eq(GameState.venues_opened, ["VN10"], "opening twice changes nothing")
 	assert_true(GameState.venue_is_open("VN10"))
 	assert_true(GameState.venue_is_open("VN09"), "a venue with no scene lock is always open")
-	assert_true(GameState.venues_here().any(func(v: Dictionary) -> bool: return str(v["venue_id"]) == "VN10"))
+	assert_true(RunVenues.venues_here(GameState).any(func(v: Dictionary) -> bool: return str(v["venue_id"]) == "VN10"))
 
 
 func test_the_campaign_ledgers_and_opened_venues_are_saved_and_reset_by_a_new_run() -> void:

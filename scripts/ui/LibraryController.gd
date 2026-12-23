@@ -46,7 +46,7 @@ func setup(office: Control, venues: Node, venue_panel: Overlay, chips: Callable)
 
 ## True for a venue this controller draws: one with a Codex or a reference desk.
 static func draws(venue_id: String) -> bool:
-	for activity: Dictionary in GameState.venue_activities_of(venue_id):
+	for activity: Dictionary in RunVenues.venue_activities_of(GameState, venue_id):
 		if str(activity.get("kind", "")) in ["read", "research"]:
 			return true
 	return false
@@ -67,7 +67,7 @@ func open(venue_id: String, tab: String = TAB_DESK) -> void:
 
 
 func _draw() -> void:
-	var venue := GameState.venue_row(_venue_id)
+	var venue := RunVenues.venue_row(GameState, _venue_id)
 	var look := OfficeFrameStyles.look()
 	var rows: Array[Control] = []
 	var footer: Button = null
@@ -110,7 +110,7 @@ func _on_tab(tab_id: String) -> void:
 
 func _desk_rows(look: Dictionary) -> Array[Control]:
 	var rows: Array[Control] = [UiKit.line(Text.say("desk.intro"), "SmallLabel")]
-	var activities := GameState.venue_activities_of(_venue_id)
+	var activities := RunVenues.venue_activities_of(GameState, _venue_id)
 	# The desk first, then Browse the Shelves, then the rest (Nap, Read about management practices) as they were.
 	var ordered: Array = []
 	for kind: String in ["research", "read"]:
@@ -120,7 +120,7 @@ func _desk_rows(look: Dictionary) -> Array[Control]:
 	for activity: Dictionary in activities:
 		if not ordered.has(activity):
 			ordered.append(activity)
-	var unread := GameState.codex_unread_count()
+	var unread := RunCodex.codex_unread_count(GameState)
 	for activity: Dictionary in ordered:
 		var card := VenueActivityViews.card(look, activity, _on_card_do)
 		# Browse the Shelves is the way into the Codex, so it carries the count of documents not opened yet (the Codex tab used to).
@@ -137,7 +137,7 @@ func _desk_rows(look: Dictionary) -> Array[Control]:
 
 ## What a card's button does: the desk opens the room list, Browse the Shelves opens the Codex tab, an act is done as before.
 func _on_card_do(activity_id: String) -> void:
-	match str(GameState.venue_activity(activity_id).get("kind", "")):
+	match str(RunVenues.venue_activity(GameState, activity_id).get("kind", "")):
 		"research":
 			_mode = MODE_PICK
 			_draw()
@@ -162,7 +162,7 @@ func _pick_rows(look: Dictionary) -> Array[Control]:
 		rush_button.pressed.connect(_on_rush_toggled)
 	rows.append(rush_button)
 	rows.append(UiKit.line(Text.say("venue.rush_request_body"), "SmallLabel"))
-	var rooms := GameState.desk_rooms()
+	var rooms := RunVenues.desk_rooms(GameState)
 	if rooms.is_empty():
 		rows.append(UiKit.line(Text.say("desk.pick_none")))
 	for room: Dictionary in rooms:
@@ -194,7 +194,7 @@ func _on_rush_toggled() -> void:
 
 
 func _on_pick(stage_id: String, level_id: String) -> void:
-	var done := GameState.do_research(stage_id, level_id, _rush)
+	var done := RunVenues.do_research(GameState, stage_id, level_id, _rush)
 	_rush = false
 	if not bool(done["ok"]):
 		_mode = MODE_DESK
@@ -239,11 +239,11 @@ func _result_rows(look: Dictionary) -> Array[Control]:
 
 
 func _desk_hours() -> int:
-	return int(VenueRules.visit_cost(GameState.desk_activity())["hours"])
+	return int(VenueRules.visit_cost(RunVenues.desk_activity(GameState))["hours"])
 
 
 func _desk_limit() -> int:
-	return int(GameState.desk_activity().get("per_day", 1))
+	return int(RunVenues.desk_activity(GameState).get("per_day", 1))
 
 
 # --- The Codex tab -------------------------------------------------------------------------------------------------------------------
@@ -253,7 +253,7 @@ func _codex_rows(look: Dictionary) -> Array[Control]:
 	_codex_search = ListSearch.make(_codex_query)
 	_codex_search.query_changed.connect(_on_codex_query)
 	rows.append(_codex_search)
-	var room_ids := GameState.room_file_ids()
+	var room_ids := RunCodex.room_file_ids(GameState)
 	var categories := Codex.categories(DataDB.library_documents, not room_ids.is_empty())
 	if categories.is_empty():
 		rows.append(UiKit.line(Text.say("codex.empty")))
@@ -300,7 +300,7 @@ func _found_by(row: Control, words: String) -> Control:
 
 
 func _is_found(doc: Variant) -> bool:
-	return GameState.codex_state(str(doc["doc_id"] if doc is Dictionary else doc)) != "sealed"
+	return RunCodex.codex_state(GameState, str(doc["doc_id"] if doc is Dictionary else doc)) != "sealed"
 
 
 func _category_name(category: String) -> String:
@@ -318,8 +318,8 @@ func _category_name(category: String) -> String:
 
 
 func _room_file_row(stage_id: String) -> Dictionary:
-	var days := GameState.room_file_days_left(stage_id)
-	var file := GameState.room_file(stage_id)
+	var days := RunCodex.room_file_days_left(GameState, stage_id)
+	var file := RunCodex.room_file(GameState, stage_id)
 	return {"id": stage_id, "node": "RoomFile_" + stage_id, "title": str(DataDB.get_stage(stage_id).get("name_en", stage_id)),
 		"line": Text.say("codex.from_desk_last") if days <= 1 else Text.say("codex.from_desk", {"days": days}),
 		"state": "read" if bool(file.get("read", false)) else "new"}
@@ -327,7 +327,7 @@ func _room_file_row(stage_id: String) -> Dictionary:
 
 func _doc_row(doc: Dictionary) -> Dictionary:
 	var id := str(doc["doc_id"])
-	var state := GameState.codex_state(id)
+	var state := RunCodex.codex_state(GameState, id)
 	if state == "sealed":
 		return {"id": id, "node": "Doc_" + id, "title": Text.say("codex.not_found"), "line": str(doc.get("hint", "")), "state": "sealed"}
 	var line := ""
@@ -342,7 +342,7 @@ func _doc_row(doc: Dictionary) -> Dictionary:
 # --- The reader ----------------------------------------------------------------------------------------------------------------------
 
 func _on_open_doc(doc_id: String) -> void:
-	_reader_entries = Codex.reading_order(DataDB.library_documents, GameState.room_file_ids(), _is_found)
+	_reader_entries = Codex.reading_order(DataDB.library_documents, RunCodex.room_file_ids(GameState), _is_found)
 	_show_reader(doc_id)
 
 
@@ -357,8 +357,8 @@ func _show_reader(id: String) -> void:
 	var category := str(_reader_entries[at]["category"]) if at >= 0 else ""
 	var is_room := category == Codex.ROOM_FILES
 	if is_room:
-		GameState.room_file_read(id)
-	elif GameState.codex_read(id) > 0:
+		RunCodex.room_file_read(GameState, id)
+	elif RunCodex.codex_read(GameState, id) > 0:
 		_venues.call("hours_spent")   # the XP shows in the chips
 	var look := OfficeFrameStyles.look()
 	# The scroll hangs on a dimmed copy of the style's ground; the line above it is light on a dark ground and dark on a light one.
@@ -407,7 +407,7 @@ func _reader_button(node_name: String, text: String, primary: bool, enabled: boo
 
 
 func _document_doc(doc_id: String) -> Dictionary:
-	var doc := GameState.codex_find_row(doc_id)
+	var doc := RunCodex.codex_find_row(GameState, doc_id)
 	var paragraphs: Array = []
 	for paragraph: String in str(doc.get("body", "")).split("\n\n"):
 		if not paragraph.strip_edges().is_empty():
@@ -422,17 +422,17 @@ func _document_doc(doc_id: String) -> Dictionary:
 
 ## The clip a document names in its Video column, or "" (no column value, or no file yet: the reader then shows no Watch button).
 func _video_of(doc_id: String) -> String:
-	var cell: Variant = GameState.codex_find_row(doc_id).get("video")   # a blank workbook cell is null
+	var cell: Variant = RunCodex.codex_find_row(GameState, doc_id).get("video")   # a blank workbook cell is null
 	var video := "" if cell == null else str(cell)
 	return video if CodexVideo.has_video(video) else ""
 
 
 func _room_file_doc(stage_id: String, look: Dictionary) -> Dictionary:
-	var file := GameState.room_file(stage_id)
+	var file := RunCodex.room_file(GameState, stage_id)
 	var stage := DataDB.get_stage(stage_id)
 	var jp := UiKit.jp(stage)
-	var days := GameState.room_file_days_left(stage_id)
-	var date := GameState.day_date_text(int(file.get("day", 0)))
+	var days := RunCodex.room_file_days_left(GameState, stage_id)
+	var date := RunCodex.day_date_text(GameState, int(file.get("day", 0)))
 	var level := str(DataDB.get_level(str(file.get("level_id", ""))).get("description", ""))
 	return {"kicker": Text.say("codex.room_kicker", {"jp": jp}) if not jp.is_empty() else Text.say("codex.room_kicker_plain"),
 		"title": str(stage.get("name_en", stage_id)), "title_jp": "",

@@ -62,8 +62,8 @@ func _ready() -> void:
 
 	var rng := RandomNumberGenerator.new()
 	# After a won Committee or Caucus in a bill level, the hired Policy Research Assistant (or a party whip) first shows where the vote stands.
-	if GameState.vote_briefing_due():
-		var given := GameState.take_vote_briefing()
+	if RunVoteRead.vote_briefing_due(GameState):
+		var given := RunVoteRead.take_vote_briefing(GameState)
 		var exchange := {} if given.is_empty() else StageTransition.briefing_exchange(DataDB.transition_dialogue,
 			str(given["kind"]), str((given["bill"] as Dictionary).get("bill_id", "")), _lean(), rng,
 			GameState.transition_memory.get("lines", {}))
@@ -350,7 +350,7 @@ func _lean() -> String:
 	var bill_id := str(_stage.get("bill_id", ""))
 	if bill_id.is_empty() or str(GameState.bill_stance.get("bill_id", "")) != bill_id:
 		return ""
-	return GameState.stance_lean()
+	return RunStance.stance_lean(GameState)
 
 
 ## The Opponents row that shares the chosen protagonist's name ("" when there is none): that person never speaks here.

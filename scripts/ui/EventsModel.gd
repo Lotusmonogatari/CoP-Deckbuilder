@@ -1,7 +1,7 @@
 class_name EventsModel
 extends RefCounted
 ## What the Events screen shows (P13, 2026-11-20), as plain data: the events that can be arranged at the office the player
-## stands at (GameState.buyable_events already filters by office), each with where it belongs, what it costs, how long it
+## stands at (RunEvents.buyable_events already filters by office), each with where it belongs, what it costs, how long it
 ## takes and, when it cannot be arranged now, the rules' own reason; and the dated events coming up. It asks the same
 ## questions the old list asked and says nothing it did not; EventsView only draws it.
 
@@ -9,15 +9,15 @@ extends RefCounted
 ## The events to arrange here, in workbook order.
 static func rows() -> Array:
 	var out: Array = []
-	for event: Dictionary in GameState.buyable_events():
+	for event: Dictionary in RunEvents.buyable_events(GameState):
 		var cost: Variant = event.get("cost_funds")
-		var hours := GameState.event_hours_text(event)
-		var top := GameState.event_hours_range(event)[1]
+		var hours := RunEvents.event_hours_text(GameState, event)
+		var top := RunEvents.event_hours_range(GameState, event)[1]
 		var line := Text.say("event.row", {"title": str(event.get("title", "")), "hours": hours, "count": top, "cost": int(cost)}) \
 			if cost != null and int(cost) > 0 \
 			else Text.say("event.row_free", {"title": str(event.get("title", "")), "hours": hours, "count": top})
 		out.append({"event_id": str(event.get("event_id", "")), "title": str(event.get("title", "")), "line": line,
-			"badge": TravelText.level_badge(event.get("location")), "refusal": GameState.event_refusal(event),
+			"badge": TravelText.level_badge(event.get("location")), "refusal": RunEvents.event_refusal(GameState, event),
 			"node": "Arrange_" + str(event.get("event_id", ""))})
 	return out
 
@@ -26,13 +26,13 @@ static func rows() -> Array:
 ## office badge and the reason in red when the player is not at the scene's office.
 static func optional_rows() -> Array:
 	var out: Array = []
-	for entry: Dictionary in GameState.optional_scenes_open():
+	for entry: Dictionary in RunScenes.optional_scenes_open(GameState):
 		var event: Dictionary = entry["event"]
 		var left := int(entry["days_left"])
 		var flavor: Variant = event.get("flavor")
 		out.append({"event_id": str(event.get("event_id", "")), "title": str(event.get("title", "")),
 			"meta": Text.say("event.optional_meta_one") if left <= 1 else Text.say("event.optional_meta", {"days": left}),
-			"flavor": "" if flavor == null else str(flavor), "badge": TravelText.level_badge(GameState.event_office(event)),
+			"flavor": "" if flavor == null else str(flavor), "badge": TravelText.level_badge(RunEvents.event_office(GameState, event)),
 			"refusal": str(entry["refusal"]), "node": "OpenOptional_" + str(event.get("event_id", ""))})
 	return out
 
@@ -40,7 +40,7 @@ static func optional_rows() -> Array:
 ## The dated events coming up: day, office, hours, title and a line about it (its own flavor text, or that the staff will
 ## move the player there when it is at the other office).
 static func coming() -> Array:
-	var today := WeekCalendar.today_number(GameState.calendar, GameState.calendar_config())
+	var today := WeekCalendar.today_number(GameState.calendar, RunCalendar.calendar_config(GameState))
 	var out: Array = []
 	# An Optional scene is never "coming up" as a Decision!: it has its own entry below and never moves the player.
 	var optional_events: Array[String] = []
@@ -51,31 +51,31 @@ static func coming() -> Array:
 	skip.append_array(optional_events)
 	for event: Dictionary in EventEngine.upcoming_dated(DataDB.events, today, Levers.whole("events_coming_up_days"), skip):
 		var when := WeekCalendar.parse_date(str(event.get("on_date", "")))
-		var tag := GameState.event_office(event)
+		var tag := RunEvents.event_office(GameState, event)
 		var line := ""
 		if tag != Offices.normalize(GameState.office_location) and tag != Offices.EITHER:
 			line = Text.say("event.decision_moves_you", {"place": TravelText.place_name(tag)})
 		var flavor: Variant = event.get("flavor")
 		out.append({"event_id": str(event.get("event_id", "")), "title": str(event.get("title", "")),
-			"meta": Text.say("event.coming_meta", {"day": _weekday(when), "office": TravelText.level_badge(GameState.event_office(event)),
-				"hours": GameState.event_hours_text(event)}),
+			"meta": Text.say("event.coming_meta", {"day": _weekday(when), "office": TravelText.level_badge(RunEvents.event_office(GameState, event)),
+				"hours": RunEvents.event_hours_text(GameState, event)}),
 			"flavor": "" if flavor == null else str(flavor), "moves": line})
 	# Follow-up scenes whose earlier scene is answered and whose Delay is still running (Decision! scenes, phase 2).
 	for scene: Dictionary in DecisionScenes.upcoming_follow_ups(DataDB.decision_scenes, GameState.decision_log, today, Levers.whole("events_coming_up_days")):
-		var event := GameState.get_event(str(scene.get("event_id", "")))
+		var event := RunScenes.get_event(GameState, str(scene.get("event_id", "")))
 		if event.is_empty():
 			continue
-		var tag := GameState.event_office(event)
+		var tag := RunEvents.event_office(GameState, event)
 		var flavor: Variant = event.get("flavor")
 		out.append({"event_id": str(event.get("event_id", "")), "title": str(event.get("title", "")),
 			"meta": Text.say("event.coming_meta", {"day": _weekday(DecisionScenes.due_day(scene, GameState.decision_log)),
-				"office": TravelText.level_badge(tag), "hours": GameState.event_hours_text(event)}),
+				"office": TravelText.level_badge(tag), "hours": RunEvents.event_hours_text(GameState, event)}),
 			"flavor": "" if flavor == null else str(flavor),
 			"moves": Text.say("event.decision_moves_you", {"place": TravelText.place_name(tag)}) \
 				if tag != Offices.normalize(GameState.office_location) and tag != Offices.EITHER else ""})
 	# Optional scenes whose window opens soon (phase 4): when they open, and that they never move you.
 	for scene: Dictionary in DecisionScenes.optional_upcoming(DataDB.decision_scenes, GameState.decision_log, today, Levers.whole("events_coming_up_days")):
-		var event := GameState.get_event(str(scene.get("event_id", "")))
+		var event := RunScenes.get_event(GameState, str(scene.get("event_id", "")))
 		if event.is_empty():
 			continue
 		var opens := DecisionScenes.window(scene, GameState.decision_log)[0]
@@ -89,13 +89,13 @@ static func coming() -> Array:
 ## The meta line of an event's pop-up card: the day (the event's own date when it has one, else today), the office it is at
 ## and the hours it takes ("Monday · District · 2 h").
 static func pop_meta(event: Dictionary) -> String:
-	var day := WeekCalendar.today_number(GameState.calendar, GameState.calendar_config())
+	var day := WeekCalendar.today_number(GameState.calendar, RunCalendar.calendar_config(GameState))
 	if str(event.get("trigger", "")) == "Dated":
 		var dated := WeekCalendar.parse_date(str(event.get("on_date", "")))
 		if dated >= 0:
 			day = dated
-	return Text.say("event.coming_meta", {"day": _weekday(day), "office": TravelText.level_badge(GameState.event_office(event)),
-		"hours": GameState.event_hours_text(event)})
+	return Text.say("event.coming_meta", {"day": _weekday(day), "office": TravelText.level_badge(RunEvents.event_office(GameState, event)),
+		"hours": RunEvents.event_hours_text(GameState, event)})
 
 
 ## The weekday of a day number ("Monday"), from the calendar's own rows.
@@ -112,4 +112,4 @@ static func _weekday(number: int) -> String:
 
 ## The chips: where the player stands and the hours left this week.
 static func chips() -> Array[String]:
-	return [TravelText.level_badge(GameState.office_location), GameState.hours_left_line()]
+	return [TravelText.level_badge(GameState.office_location), RunCalendar.hours_left_line(GameState)]

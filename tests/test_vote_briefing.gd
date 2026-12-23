@@ -9,7 +9,7 @@ func before_each() -> void:
 	_level_before = GameState.level_runner
 	GameState.staff_hired = {}
 	GameState.staff_extra = {}
-	GameState.reset_vote_read()
+	RunVoteRead.reset_vote_read(GameState)
 
 
 func after_each() -> void:
@@ -24,54 +24,54 @@ func _bill_level() -> void:
 
 func test_a_won_committee_in_a_bill_level_earns_a_briefing() -> void:
 	_bill_level()
-	assert_false(GameState.vote_briefing_due())
-	GameState._note_vote_read("ST124", [0.5])   # LV31's own caucus
-	assert_true(GameState.vote_briefing_due())
+	assert_false(RunVoteRead.vote_briefing_due(GameState))
+	RunVoteRead._note_vote_read(GameState, "ST124", [0.5])   # LV31's own caucus
+	assert_true(RunVoteRead.vote_briefing_due(GameState))
 
 
 func test_a_won_floor_debate_does_not_earn_one_for_the_vote_comes_next() -> void:
 	_bill_level()
-	GameState._note_vote_read("ST292", [0.5])
-	assert_false(GameState.vote_briefing_due())
+	RunVoteRead._note_vote_read(GameState, "ST292", [0.5])
+	assert_false(RunVoteRead.vote_briefing_due(GameState))
 
 
 func test_a_stage_that_was_not_won_does_not_earn_one() -> void:
 	_bill_level()
-	GameState._note_vote_read("ST124", [])
-	assert_false(GameState.vote_briefing_due())
+	RunVoteRead._note_vote_read(GameState, "ST124", [])
+	assert_false(RunVoteRead.vote_briefing_due(GameState))
 
 
 func test_a_level_with_no_vote_never_earns_one() -> void:
 	GameState.level_runner = null
-	GameState._note_vote_read("ST124", [0.5])
-	assert_false(GameState.vote_briefing_due())
+	RunVoteRead._note_vote_read(GameState, "ST124", [0.5])
+	assert_false(RunVoteRead.vote_briefing_due(GameState))
 
 
 func test_the_hired_research_assistant_gives_it() -> void:
 	_bill_level()
 	GameState.staff_hired["Policy Research Assistant"] = {"staff_id": "SF01", "tier": 0}
-	GameState._note_vote_read("ST124", [0.5])
-	var given := GameState.take_vote_briefing()
+	RunVoteRead._note_vote_read(GameState, "ST124", [0.5])
+	var given := RunVoteRead.take_vote_briefing(GameState)
 	assert_eq(given["presenter"], "SF01")
 	assert_eq(given["kind"], StageTransition.BRIEFING_STAFF)
-	assert_false(GameState.vote_briefing_due(), "taking it clears it")
+	assert_false(RunVoteRead.vote_briefing_due(GameState), "taking it clears it")
 
 
 func test_with_no_assistant_a_party_whip_gives_it() -> void:
 	_bill_level()
-	GameState._note_vote_read("ST124", [0.5])
-	var given := GameState.take_vote_briefing()
+	RunVoteRead._note_vote_read(GameState, "ST124", [0.5])
+	var given := RunVoteRead.take_vote_briefing(GameState)
 	assert_eq(given["kind"], StageTransition.BRIEFING_WHIP)
 	assert_eq(str(DataDB.get_opponent(str(given["presenter"])).get("role", "")), "Party Whip's Office")
 
 
 func test_the_waiting_briefing_is_saved_with_the_reading() -> void:
 	_bill_level()
-	GameState._note_vote_read("ST124", [0.5])
+	RunVoteRead._note_vote_read(GameState, "ST124", [0.5])
 	var copy := GameState.vote_read.duplicate(true)
 	GameState.vote_read = {}
 	GameState.vote_read = copy
-	assert_true(GameState.vote_briefing_due())
+	assert_true(RunVoteRead.vote_briefing_due(GameState))
 
 
 # --- the words ------------------------------------------------------------------------------------

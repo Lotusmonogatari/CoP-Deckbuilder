@@ -81,65 +81,65 @@ func test_every_row_names_a_real_party_and_organization_with_a_usable_range_and_
 # --- The run ----------------------------------------------------------------
 
 func _row(booster: String, low: int, high: int, target: int) -> Dictionary:
-	return {"party_id": GameState._player_party_id(), "booster_id": booster, "booster_name": "x", "directive_cue": "Cue for the {Booster Name}.",
+	return {"party_id": RunVenues._player_party_id(GameState), "booster_id": booster, "booster_name": "x", "directive_cue": "Cue for the {Booster Name}.",
 		"range": "%d-%d" % [low, high], "target_change": target, "reward": [{"target": "BO01", "delta": 3}], "penalty": [{"target": "BO01", "delta": -4}]}
 
 
 func test_a_week_with_a_matching_row_gets_a_directive_with_the_starting_standing() -> void:
 	DataDB.party_weekly_targets = [_row("BO10", 0, 100, 10)]
 	GameState.booster_standing["BO10"] = 42
-	GameState.ensure_weekly_directive()
-	assert_true(GameState.weekly_directive_active())
-	assert_true(GameState.weekly_directive_unseen())
+	RunDirective.ensure_weekly_directive(GameState)
+	assert_true(RunDirective.weekly_directive_active(GameState))
+	assert_true(RunDirective.weekly_directive_unseen(GameState))
 	assert_eq(GameState.weekly_directive["start"], 42)
 	assert_eq(GameState.weekly_directive["target"], 10)
-	var view := GameState.weekly_directive_view()
+	var view := RunDirective.weekly_directive_view(GameState)
 	assert_eq(view["booster"], str(DataDB.get_booster("BO10")["name_en"]))
 	assert_eq(str(view["cue"]), "Cue for the %s." % str(DataDB.get_booster("BO10")["name_en"]))
-	GameState.mark_weekly_directive_seen()
-	assert_false(GameState.weekly_directive_unseen())
+	RunDirective.mark_weekly_directive_seen(GameState)
+	assert_false(RunDirective.weekly_directive_unseen(GameState))
 
 
 func test_a_directive_reaches_the_player_in_two_steps_cue_then_information() -> void:
 	DataDB.party_weekly_targets = [_row("BO10", 0, 100, 10)]
 	GameState.booster_standing["BO10"] = 40
-	GameState.ensure_weekly_directive()
-	assert_true(GameState.weekly_directive_cue_unseen(), "first the whip's cue")
-	assert_true(GameState.weekly_directive_unseen())
-	GameState.mark_weekly_directive_cue_seen()
-	assert_false(GameState.weekly_directive_cue_unseen(), "the cue is read")
-	assert_true(GameState.weekly_directive_unseen(), "the information card is still to come")
-	GameState.mark_weekly_directive_seen()
-	assert_false(GameState.weekly_directive_unseen())
-	assert_eq(str(GameState.weekly_directive_view()["whip_id"]), str(DataDB.get_party_by_id(GameState._player_party_id())["chief_whip_opp_id"]), "the whip is the party's Chief Whip")
+	RunDirective.ensure_weekly_directive(GameState)
+	assert_true(RunDirective.weekly_directive_cue_unseen(GameState), "first the whip's cue")
+	assert_true(RunDirective.weekly_directive_unseen(GameState))
+	RunDirective.mark_weekly_directive_cue_seen(GameState)
+	assert_false(RunDirective.weekly_directive_cue_unseen(GameState), "the cue is read")
+	assert_true(RunDirective.weekly_directive_unseen(GameState), "the information card is still to come")
+	RunDirective.mark_weekly_directive_seen(GameState)
+	assert_false(RunDirective.weekly_directive_unseen(GameState))
+	assert_eq(str(RunDirective.weekly_directive_view(GameState)["whip_id"]), str(DataDB.get_party_by_id(RunVenues._player_party_id(GameState))["chief_whip_opp_id"]), "the whip is the party's Chief Whip")
 
 
 func test_a_week_with_no_matching_row_has_no_directive_and_is_not_rolled_again() -> void:
 	DataDB.party_weekly_targets = [_row("BO10", 90, 100, 5)]
 	GameState.booster_standing["BO10"] = 20
-	GameState.ensure_weekly_directive()
-	assert_false(GameState.weekly_directive_active())
+	RunDirective.ensure_weekly_directive(GameState)
+	assert_false(RunDirective.weekly_directive_active(GameState))
 	GameState.booster_standing["BO10"] = 95   # the standing moves into the range mid-week: still nothing this week
-	GameState.ensure_weekly_directive()
-	assert_false(GameState.weekly_directive_active(), "a week with nothing to give stays that way")
-	assert_eq(GameState.settle_weekly_directive(), [] as Array[String])
+	RunDirective.ensure_weekly_directive(GameState)
+	assert_false(RunDirective.weekly_directive_active(GameState), "a week with nothing to give stays that way")
+	assert_eq(RunDirective.settle_weekly_directive(GameState), [] as Array[String])
 
 
 func test_meeting_the_target_pays_the_reward_and_missing_it_charges_the_penalty() -> void:
 	DataDB.party_weekly_targets = [_row("BO10", 0, 100, 10)]
 	GameState.booster_standing["BO10"] = 40
 	GameState.booster_standing["BO01"] = 50
-	GameState.ensure_weekly_directive()
+	RunDirective.ensure_weekly_directive(GameState)
 	GameState.booster_standing["BO10"] = 52
-	var lines := GameState.settle_weekly_directive()
+	var lines := RunDirective.settle_weekly_directive(GameState)
 	assert_eq(lines.size(), 1)
 	assert_eq(GameState.booster_standing["BO01"], 53, "the reward +3")
-	assert_false(GameState.weekly_directive_active(), "settling clears the Directive")
+	assert_false(RunDirective.weekly_directive_active(GameState), "settling clears the Directive")
 	GameState.calendar["week"] = int(GameState.calendar["week"]) + 1
 	GameState.booster_standing["BO10"] = 40
-	GameState.ensure_weekly_directive()
+	RunDirective.ensure_weekly_directive(GameState)
 	GameState.booster_standing["BO10"] = 45
-	GameState.settle_weekly_directive()
+	RunDirective.settle_weekly_directive(GameState)
 	assert_eq(GameState.booster_standing["BO01"], 49, "the penalty -4 after a +5 that fell short of +10")
 
 
@@ -147,11 +147,11 @@ func test_going_home_settles_the_week_before_anything_else_moves_and_rolls_the_n
 	DataDB.party_weekly_targets = [_row("BO10", 0, 100, 5)]
 	GameState.booster_standing["BO10"] = 40
 	GameState.booster_standing["BO01"] = 50
-	GameState.ensure_weekly_directive()
+	RunDirective.ensure_weekly_directive(GameState)
 	GameState.booster_standing["BO10"] = 46
 	var result := GameState.go_home()
 	assert_eq((result["directive"] as Array).size(), 1, "the report says what happened")
-	assert_true(GameState.weekly_directive_active(), "the new week has its own Directive")
+	assert_true(RunDirective.weekly_directive_active(GameState), "the new week has its own Directive")
 	assert_eq(int(GameState.weekly_directive["week"]), int(GameState.calendar["week"]))
 	assert_false(bool(GameState.weekly_directive["seen"]), "and it waits to be read")
 
@@ -159,12 +159,12 @@ func test_going_home_settles_the_week_before_anything_else_moves_and_rolls_the_n
 func test_the_directive_is_saved_with_the_run_and_comes_back() -> void:
 	DataDB.party_weekly_targets = [_row("BO10", 0, 100, 10)]
 	GameState.booster_standing["BO10"] = 40
-	GameState.ensure_weekly_directive()
-	GameState.mark_weekly_directive_seen()
+	RunDirective.ensure_weekly_directive(GameState)
+	RunDirective.mark_weekly_directive_seen(GameState)
 	var saved: Dictionary = GameState.to_save()
 	assert_true(saved.has("weekly_directive"))
 	GameState.weekly_directive = {}
 	GameState.load_save(saved)
-	assert_true(GameState.weekly_directive_active())
+	assert_true(RunDirective.weekly_directive_active(GameState))
 	assert_eq(GameState.weekly_directive["start"], 40)
 	assert_true(bool(GameState.weekly_directive["seen"]), "a card already read is not shown again")

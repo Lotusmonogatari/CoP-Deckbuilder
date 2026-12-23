@@ -152,7 +152,7 @@ func _title_for(engine: BattleEngine, stage: Dictionary) -> String:
 ## number that moved silently may as well not have moved.
 ##
 ## Gaffes left on the counter still cost awareness
-## (GameState.apply_awareness_gaffes()), but this panel no longer spells it
+## (RunAwareness.apply_gaffes()), but this panel no longer spells it
 ## out (2026-11-04, Cameron).
 func _body_for(engine: BattleEngine, stage: Dictionary) -> String:
 	var state := engine.state
@@ -319,7 +319,7 @@ static func booster_changes(engine: BattleEngine) -> Array[Dictionary]:
 	for entry: Dictionary in BoosterChange.compute(
 			engine.pleased_boosters(), engine.displeased_boosters(),
 			engine.crushed_opponent_boosters(), DataDB.booster_standing,
-			engine.opposed_boosters(), GameState.stance_adjust_tally(engine.booster_tally()),
+			engine.opposed_boosters(), RunStance.stance_adjust_tally(GameState, engine.booster_tally()),
 			GameState.booster_standing):
 		var booster_id := str(entry["booster_id"])
 		out.append({"booster_id": booster_id,
@@ -358,7 +358,7 @@ func _build_booster_icons(engine: BattleEngine, stage: Dictionary = {}) -> void:
 		return
 	var changes := booster_changes(engine)
 	if str(stage.get("mode", "")) == "Combat":
-		changes = with_drift(changes, GameState.stance_drift_preview())
+		changes = with_drift(changes, RunStance.stance_drift_preview(GameState))
 	if changes.is_empty():
 		return
 	# Biggest gain first, biggest loss last (stable, so a tie keeps the order

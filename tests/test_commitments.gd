@@ -27,36 +27,36 @@ func test_each_shortfall_has_its_own_reason() -> void:
 func test_a_missing_item_is_named_in_words() -> void:
 	GameState.meta["Funds"] = 99999
 	GameState.inventory.erase("SH25")
-	var why := GameState.commitment_refusal(LIST)
+	var why := RunInventory.commitment_refusal(GameState, LIST)
 	assert_eq(why, Text.say("commit.refuse_item", {"item": str(DataDB.get_shop_item("SH25")["name"])}))
 
 
 func test_paying_spends_the_hours_the_funds_and_the_item() -> void:
 	GameState.meta["Funds"] = 100000
 	GameState.inventory.erase("SH25")   # PC01 now starts with the Aomori apples (the districts swapped, 2026-11-20)
-	GameState.add_item("SH25")
-	var hours_before := WeekCalendar.hours_left(GameState.calendar, GameState.calendar_config())
-	GameState.pay_commitments(LIST)
+	RunInventory.add_item(GameState, "SH25")
+	var hours_before := WeekCalendar.hours_left(GameState.calendar, RunCalendar.calendar_config(GameState))
+	RunInventory.pay_commitments(GameState, LIST)
 	assert_eq(int(GameState.meta["Funds"]), 70000)
-	assert_eq(GameState.item_count("SH25"), 0)
-	assert_eq(WeekCalendar.hours_left(GameState.calendar, GameState.calendar_config()), hours_before - 2)
+	assert_eq(RunInventory.item_count(GameState, "SH25"), 0)
+	assert_eq(WeekCalendar.hours_left(GameState.calendar, RunCalendar.calendar_config(GameState)), hours_before - 2)
 
 
 func test_the_label_says_what_the_choice_costs() -> void:
-	var label := GameState.commitment_label("Commission a study", [{"kind": "funds", "amount": 30000}])
+	var label := RunInventory.commitment_label(GameState, "Commission a study", [{"kind": "funds", "amount": 30000}])
 	assert_true(label.contains("Commission a study") and label.contains("30,000"), label)
-	assert_eq(GameState.commitment_label("Plain", []), "Plain")
+	assert_eq(RunInventory.commitment_label(GameState, "Plain", []), "Plain")
 
 
 func test_what_is_paid_now_is_headed_act_now_and_what_comes_later_is_not() -> void:
 	# (2026-11-02, Cameron) so an hour spent on the spot is not mistaken for a promise.
-	assert_eq(GameState.commitment_label("Ride along", [{"kind": "hours", "amount": 1}]),
+	assert_eq(RunInventory.commitment_label(GameState, "Ride along", [{"kind": "hours", "amount": 1}]),
 		"Ride along (Act Now: 1 hour)")
-	assert_eq(GameState.commitment_label("Ride along", [{"kind": "hours", "amount": 2}]),
+	assert_eq(RunInventory.commitment_label(GameState, "Ride along", [{"kind": "hours", "amount": 2}]),
 		"Ride along (Act Now: 2 hours)")
-	var both := GameState.commitment_label("Study", [{"kind": "hours", "amount": 2}, {"kind": "funds", "amount": 30000}])
+	var both := RunInventory.commitment_label(GameState, "Study", [{"kind": "hours", "amount": 2}, {"kind": "funds", "amount": 30000}])
 	assert_true(both.contains("Act Now: 2 hours, 30,000"), both)
-	var promised := GameState.commitment_label("Train once", [{"kind": "promise_hours", "amount": 1, "within": 168}])
+	var promised := RunInventory.commitment_label(GameState, "Train once", [{"kind": "promise_hours", "amount": 1, "within": 168}])
 	assert_true(promised.contains("Promise:") and not promised.contains("Act Now"), promised)
 
 
@@ -69,11 +69,11 @@ func test_an_event_choice_with_a_commitment_is_refused_until_it_can_be_paid() ->
 		if not GameState.event_delegate_role(choice).is_empty():
 			continue
 		GameState.meta["Funds"] = 0
-		var refused := GameState.apply_event_choice(str(choice["event_id"]), str(choice["choice"]))
+		var refused := RunEvents.apply_event_choice(GameState, str(choice["event_id"]), str(choice["choice"]))
 		assert_false(refused["ok"], "no Funds, no choice")
 		var before := Commitments.funds(list) + 5000
 		GameState.meta["Funds"] = before
-		var taken := GameState.apply_event_choice(str(choice["event_id"]), str(choice["choice"]))
+		var taken := RunEvents.apply_event_choice(GameState, str(choice["event_id"]), str(choice["choice"]))
 		assert_true(taken["ok"])
 		assert_lt(int(GameState.meta["Funds"]), before, "the Funds were paid")
 		return
@@ -84,9 +84,9 @@ func test_the_note_after_a_choice_says_the_hours_and_the_promise() -> void:
 	# Office Hours dropped these lines, so time passed and promises were made in silence (2026-11-02).
 	GameState.start_new_run("PC01")
 	var list := [{"kind": "hours", "amount": 2}, {"kind": "promise_hours", "amount": 1, "within": 168}]
-	var paid := GameState.pay_commitments(list, "Emi Takasugi")
-	var note := GameState.commitment_note(list, paid)
+	var paid := RunInventory.pay_commitments(GameState, list, "Emi Takasugi")
+	var note := RunInventory.commitment_note(GameState, list, paid)
 	assert_true(note.begins_with("2 hours pass."), note)
 	assert_true(note.contains("You promised Emi Takasugi"), note)
-	assert_eq(GameState.commitment_note([{"kind": "hours", "amount": 1}], []), Text.say("commit.hours_passed.one"))
-	assert_eq(GameState.commitment_note([], []), "")
+	assert_eq(RunInventory.commitment_note(GameState, [{"kind": "hours", "amount": 1}], []), Text.say("commit.hours_passed.one"))
+	assert_eq(RunInventory.commitment_note(GameState, [], []), "")

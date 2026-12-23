@@ -85,7 +85,7 @@ func _run() -> void:
 		_equip(style)
 		var office := await _screen(OFFICE)
 		var sub := office.find_child("DocketHours", true, false) as Label
-		if sub == null or not sub.text.contains(str(GameState.work_hours_left())):
+		if sub == null or not sub.text.contains(str(RunCalendar.work_hours_left(GameState))):
 			_failures.append("%s: the docket card does not say the hours left" % style)
 		# Living Office: the calendar is a page-a-day with a header and a curled corner, and the narration a
 		# speech bubble with a tail. Woodblock: the wave band and the framed print on the portrait.
@@ -170,14 +170,14 @@ func _run() -> void:
 		var page := office2.find_child("CalendarSquare", true, false) as Control
 		var date := office2.find_child("CalendarDate", true, false) as Label
 		var week := office2.find_child("CalendarWeekday", true, false) as Label
-		var tag := "calendar '%s': " % GameState.calendar_style()
-		if date == null or date.text != GameState.calendar_date_text():
-			_failures.append(tag + "the page shows '%s', the calendar says '%s'" % [date.text if date != null else "nothing", GameState.calendar_date_text()])
-		if week == null or week.text != GameState.calendar_weekday_text():
-			_failures.append(tag + "the page header shows '%s', the calendar says '%s'" % [week.text if week != null else "nothing", GameState.calendar_weekday_text()])
-		if GameState.calendar_style() == CalendarStyles.ERA and not date.text.contains("年"):
+		var tag := "calendar '%s': " % RunCalendar.calendar_style(GameState)
+		if date == null or date.text != RunCalendar.calendar_date_text(GameState):
+			_failures.append(tag + "the page shows '%s', the calendar says '%s'" % [date.text if date != null else "nothing", RunCalendar.calendar_date_text(GameState)])
+		if week == null or week.text != RunCalendar.calendar_weekday_text(GameState):
+			_failures.append(tag + "the page header shows '%s', the calendar says '%s'" % [week.text if week != null else "nothing", RunCalendar.calendar_weekday_text(GameState)])
+		if RunCalendar.calendar_style(GameState) == CalendarStyles.ERA and not date.text.contains("年"):
 			_failures.append(tag + "the Era page does not show an era year: '%s'" % date.text)
-		if GameState.calendar_style() == CalendarStyles.AINU and date.text.contains("年"):
+		if RunCalendar.calendar_style(GameState) == CalendarStyles.AINU and date.text.contains("年"):
 			_failures.append(tag + "the Ainu page shows an era year: '%s'" % date.text)
 		if page != null and date != null:
 			var inside := page.get_global_rect().grow(2.0)

@@ -75,7 +75,7 @@ static func phase_name(phase: String) -> String:
 ## "N days to ..." for the phase the player is counting toward, or "" after the last election.
 static func phase_note() -> String:
 	var info := GameState.election_phase()
-	var next := ElectionCycle.days_until_next_phase(GameState.campaign_today(), DataDB.election_cycles)
+	var next := ElectionCycle.days_until_next_phase(RunCampaign.campaign_today(GameState), DataDB.election_cycles)
 	var days := int(next["days"])
 	match str(info["phase"]):
 		ElectionCycle.BUILDING:
@@ -106,13 +106,13 @@ static func status_card(look: Dictionary) -> PanelContainer:
 	var note := phase_note()
 	if not note.is_empty():
 		column.add_child(_small("PhaseNote", note))
-	var locked := GameState.campaign_locked()
+	var locked := RunCampaign.campaign_locked(GameState)
 	if not locked.is_empty():
 		column.add_child(_small("LockedLine", Text.say("campaign.office.locked_stepped_aside")))
 	column.add_child(_small("FundLine", Text.say("campaign.stat.line", {"name": Text.say("campaign.office.fund"), "value": _yen(GameState.campaign_fund)})))
 	column.add_child(_small("CapitalLine", Text.say("campaign.stat.line", {"name": Text.say("campaign.office.capital"), "value": str(GameState.campaign_capital)})))
 	column.add_child(_small("StrengthLine", Text.say("campaign.stat.line", {"name": Text.say("campaign.stat.strength"), "value": str(roundi(GameState.election_strength))})))
-	column.add_child(_small("AlignmentLine", Text.say("campaign.stat.line", {"name": Text.say("campaign.alignment"), "value": str(GameState.party_alignment())})))
+	column.add_child(_small("AlignmentLine", Text.say("campaign.stat.line", {"name": Text.say("campaign.alignment"), "value": str(RunCampaign.party_alignment(GameState))})))
 	if GameState.campaign_fund >= Levers.whole("election_war_chest_limit"):
 		column.add_child(_small("FundFull", Text.say("campaign.office.fund_full")))
 	if ElectionCycle.is_campaign(str(info["phase"])):
@@ -131,9 +131,9 @@ static func _skinned_status(column: VBoxContainer, look: Dictionary) -> void:
 		CampaignSkinParts.stat_tile(look, Text.say("campaign.office.capital"), str(GameState.campaign_capital),
 			clampf(float(GameState.campaign_capital) / maxf(1.0, float(Levers.whole("election_capital_target"))), 0.0, 1.0), "", "CapitalTile"),
 		CampaignSkinParts.stat_tile(look, Text.say("campaign.stat.strength"), str(roundi(GameState.election_strength)), clampf(GameState.election_strength / 100.0, 0.0, 1.0), "", "StrengthTile"),
-		CampaignSkinParts.stat_tile(look, Text.say("campaign.alignment"), str(GameState.party_alignment()), clampf(float(GameState.party_alignment()) / 100.0, 0.0, 1.0), "", "AlignmentTile")]
+		CampaignSkinParts.stat_tile(look, Text.say("campaign.alignment"), str(RunCampaign.party_alignment(GameState)), clampf(float(RunCampaign.party_alignment(GameState)) / 100.0, 0.0, 1.0), "", "AlignmentTile")]
 	column.add_child(CampaignSkinParts.tile_grid(tiles))
-	if not GameState.campaign_locked().is_empty():
+	if not RunCampaign.campaign_locked(GameState).is_empty():
 		column.add_child(_small("LockedLine", Text.say("campaign.office.locked_stepped_aside")))
 	if GameState.campaign_fund >= Levers.whole("election_war_chest_limit"):
 		column.add_child(_small("FundFull", Text.say("campaign.office.fund_full")))
@@ -188,7 +188,7 @@ static func preview_lines(kind: String, result: Dictionary) -> Array[String]:
 static func _letters_amount(result: Dictionary, base: int) -> int:
 	var standing: Dictionary = result["standing"]
 	if standing.is_empty():
-		var probe := CampaignOffice.resolve(CampaignOffice.LETTERS, GameState.campaign_state(), "probe")
+		var probe := CampaignOffice.resolve(CampaignOffice.LETTERS, RunCampaign.campaign_state(GameState), "probe")
 		return int((probe["standing"] as Dictionary).get("probe", base))
 	return int(standing.values()[0])
 
@@ -198,7 +198,7 @@ static func action_card(look: Dictionary, kind: String, why: String, on_press: C
 	var card := OfficeFrameStyles.card(look, action_name(kind))
 	card.name = "CampaignAction_" + kind
 	var column := card.get_node("Column") as VBoxContainer
-	var result := GameState.campaign_preview(kind)
+	var result := RunCampaign.campaign_preview(GameState, kind)
 	column.add_child(_small("ActionBlurb", _blurb(kind)))
 	column.add_child(_small("ActionCost", cost_line(result)))
 	for line: String in preview_lines(kind, result):
@@ -252,7 +252,7 @@ static func staff_card(look: Dictionary, entry: Dictionary, on_hire: Callable, o
 	if member.is_empty():
 		var cost := CampaignStaff.hire_cost()
 		column.add_child(_small("StaffCost", Text.say("campaign.staff.cost", {"capital": int(cost["capital"]), "yen": int(cost["yen"])})))
-		var why := GameState.campaign_hire_refusal(id)
+		var why := RunCampaign.campaign_hire_refusal(GameState, id)
 		var hire := _button("Hire_" + id, Text.say("campaign.staff.hire") if why.is_empty() else why, why.is_empty(), look)
 		if why.is_empty():
 			hire.pressed.connect(on_hire.bind(id))
@@ -264,12 +264,12 @@ static func staff_card(look: Dictionary, entry: Dictionary, on_hire: Callable, o
 		column.add_child(CampaignSkinParts.tier_pips(look, tier, CampaignStaff.highest_tier(row)))
 	column.add_child(_small("StaffWage", Text.say("campaign.staff.wage", {"yen": CampaignStaff.wage_for(member)})))
 	column.add_child(_small("StaffLoyalty", Text.say("campaign.staff.loyalty", {"word": StaffLoyaltyView.word_text(int(member.get("loyalty", 0)))})))
-	if CampaignStaff.is_lent(member, GameState.campaign_today()):
+	if CampaignStaff.is_lent(member, RunCampaign.campaign_today(GameState)):
 		column.add_child(_small("StaffLent", Text.say("campaign.staff.lent", {"date": WeekCalendar.date_label(int(member["lent_until"]))})))
 	if tier < CampaignStaff.highest_tier(row):
 		var cost := CampaignStaff.upgrade_cost(tier)
 		column.add_child(_small("UpgradeCost", Text.say("campaign.staff.cost", {"capital": int(cost["capital"]), "yen": int(cost["yen"])})))
-		var why := GameState.campaign_upgrade_refusal(id)
+		var why := RunCampaign.campaign_upgrade_refusal(GameState, id)
 		var upgrade := _button("Upgrade_" + id, Text.say("campaign.staff.upgrade", {"tier": tier + 1}) if why.is_empty() else why, why.is_empty(), look)
 		if why.is_empty():
 			upgrade.pressed.connect(on_upgrade.bind(id))
@@ -301,9 +301,9 @@ static func van_card(look: Dictionary, on_buy: Callable) -> PanelContainer:
 			column.add_child(row)
 		else:
 			column.add_child(line)
-	var next_cost := GameState.campaign_van_next_cost()
+	var next_cost := RunCampaign.campaign_van_next_cost(GameState)
 	if next_cost >= 0:
-		var why := GameState.campaign_van_refusal()
+		var why := RunCampaign.campaign_van_refusal(GameState)
 		var label := Text.say("campaign.van.buy", {"yen": next_cost}) if tier < 0 else Text.say("campaign.van.upgrade", {"tier": tier + 1, "yen": next_cost})
 		var button := _button("BuyVan", label if why.is_empty() else why, why.is_empty(), look)
 		if why.is_empty():

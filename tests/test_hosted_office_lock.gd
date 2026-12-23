@@ -14,12 +14,12 @@ func before_each() -> void:
 
 
 func _item_for(hosted_id: String) -> Dictionary:
-	return DataDB.get_shop_item(str(GameState.get_hosted_event(hosted_id).get("item_id", "")))
+	return DataDB.get_shop_item(str(RunHosted.get_hosted_event(hosted_id).get("item_id", "")))
 
 
 func test_the_data_puts_the_dinner_at_the_capitol_and_the_tour_in_the_district() -> void:
-	assert_eq(Offices.normalize(GameState.get_hosted_event("HE02").get("location")), Offices.CAPITOL, "the dinner")
-	assert_eq(Offices.normalize(GameState.get_hosted_event("HE01").get("location")), Offices.DISTRICT, "the walking tour")
+	assert_eq(Offices.normalize(RunHosted.get_hosted_event("HE02").get("location")), Offices.CAPITOL, "the dinner")
+	assert_eq(Offices.normalize(RunHosted.get_hosted_event("HE01").get("location")), Offices.DISTRICT, "the walking tour")
 
 
 func test_the_pure_rule_refuses_only_at_the_other_office() -> void:
@@ -33,31 +33,31 @@ func test_the_pure_rule_refuses_only_at_the_other_office() -> void:
 
 func test_the_refusal_names_the_office_it_belongs_to() -> void:
 	GameState.office_location = Offices.DISTRICT
-	var refusal := GameState.item_office_refusal(_item_for("HE02"))
+	var refusal := RunInventory.item_office_refusal(GameState, _item_for("HE02"))
 	assert_true(refusal.contains(TravelText.place_name(Offices.CAPITOL)), "the dinner says it is hosted at the Capitol: " + refusal)
 	GameState.office_location = Offices.CAPITOL
-	assert_eq(GameState.item_office_refusal(_item_for("HE02")), "", "the dinner is fine at the Capitol")
-	assert_ne(GameState.item_office_refusal(_item_for("HE01")), "", "the walking tour is refused at the Capitol")
+	assert_eq(RunInventory.item_office_refusal(GameState, _item_for("HE02")), "", "the dinner is fine at the Capitol")
+	assert_ne(RunInventory.item_office_refusal(GameState, _item_for("HE01")), "", "the walking tour is refused at the Capitol")
 	GameState.office_location = Offices.DISTRICT
-	assert_eq(GameState.item_office_refusal(_item_for("HE01")), "", "and fine in the District")
+	assert_eq(RunInventory.item_office_refusal(GameState, _item_for("HE01")), "", "and fine in the District")
 
 
 func test_using_the_wrong_item_is_refused_in_the_rules_and_keeps_the_item() -> void:
 	var tour := _item_for("HE01")
 	var id := str(tour.get("item_id", ""))
-	GameState.add_item(id, 1)
+	RunInventory.add_item(GameState, id, 1)
 	GameState.office_location = Offices.CAPITOL
-	var held := GameState.item_count(id)
-	var result := GameState.use_item_in_office(id, "")
+	var held := RunInventory.item_count(GameState, id)
+	var result := RunInventory.use_item_in_office(GameState, id, "")
 	assert_false(bool(result.get("ok", false)) or bool(result.get("needs_choice", false)), "refused before it asks who to host")
-	assert_eq(GameState.item_count(id), held, "the item is kept")
+	assert_eq(RunInventory.item_count(GameState, id), held, "the item is kept")
 	assert_true(GameState.hosted_session.is_empty(), "no evening began")
 
 
 func test_the_use_button_is_greyed_with_the_reason_at_the_wrong_office() -> void:
 	var tour := _item_for("HE01")
 	var id := str(tour.get("item_id", ""))
-	GameState.add_item(id, 1)
+	RunInventory.add_item(GameState, id, 1)
 	GameState.office_location = Offices.CAPITOL
 	var panel := InventoryPanel.new()
 	add_child_autofree(panel)

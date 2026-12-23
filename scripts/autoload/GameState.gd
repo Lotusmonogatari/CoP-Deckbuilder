@@ -661,8 +661,8 @@ func _ready() -> void:
 	protagonist_id = str(DataDB.player.get("player_id", ""))
 	reset_meta()
 	reset_booster_standing()
-	reset_segment_favorability()
-	reset_party_standing()
+	RunWeekEnd.reset_segment_favorability(self)
+	RunWeekEnd.reset_party_standing(self)
 
 
 ## A fresh run as `player_id`: every number back to its start. False, and
@@ -702,8 +702,8 @@ func start_new_run(player_id: String, pressure: String = "standard") -> bool:
 	stage_checkpoint = {}
 	reset_meta()
 	reset_booster_standing()
-	reset_segment_favorability()
-	reset_party_standing()
+	RunWeekEnd.reset_segment_favorability(self)
+	RunWeekEnd.reset_party_standing(self)
 	faced_people = {}
 	visitor_questions_asked = {}
 	met_characters = {}
@@ -715,7 +715,7 @@ func start_new_run(player_id: String, pressure: String = "standard") -> bool:
 	awaiting_new_game = false
 	run_is_live = true
 	grant_default_ui_style()
-	_codex_start()
+	RunCodex._codex_start(self)
 	return true
 
 
@@ -818,7 +818,7 @@ func load_save(saved: Dictionary) -> void:
 		gaffe_total = int((saved["awareness_gaffe_tally"] as Dictionary).get("district", 0))
 	_apply_difficulty()
 
-	_register_saved_patron_bills()
+	RunPatron._register_saved_patron_bills(self)
 	var runner: Variant = saved.get("level_runner")
 	level_runner = LevelRunner.restored(runner) if runner is Dictionary else null
 	if level_runner != null and level_runner.is_finished():
@@ -860,7 +860,7 @@ func sanitize_loaded_run() -> int:
 			changed += 1
 	# Staff from a save made before wages existed start with the usual
 	# Loyalty and the price they cost; stored Loyalty stays inside 0 to 100.
-	for member: Dictionary in staff_members():
+	for member: Dictionary in RunStaffPay.staff_members(self):
 		var id := str(member["staff_id"])
 		if not staff_loyalty.has(id):
 			staff_loyalty[id] = Levers.whole("staff_loyalty_start")
@@ -877,7 +877,7 @@ func sanitize_loaded_run() -> int:
 ## from the opening recipe if that is not enough. Only used after a load that
 ## lost cards, so a saved deck of any other size is never touched.
 func _refill_deck() -> void:
-	var wanted := deck_size()
+	var wanted := RunInventory.deck_size(self)
 	if deck.size() > wanted:
 		deck.resize(wanted)
 	for card_id: String in owned_cards:
@@ -995,7 +995,7 @@ func reset_crisis_triggers() -> void:
 	calendar = WeekCalendar.fresh()
 	week_funds_earned = 0
 	dues_balance = 0
-	reset_awareness()
+	RunAwareness.reset(self)
 	weekly_directive = {}
 	election_strength = 0.0
 	xp_earned_total = 0
@@ -1110,7 +1110,7 @@ func reset_staff() -> void:
 	staff_item_gifts = {}
 	staff_week_tasks = {}
 	staff_last_week = {}
-	_staff_clear_day()
+	RunStaffDay._staff_clear_day(self)
 	staff_pool_mods = []
 	staff_office_items = []
 	staff_taste_known = {}
@@ -1370,7 +1370,7 @@ func hire_staff(staff_id: String) -> String:
 	staff_loyalty[staff_id] = Levers.whole("staff_loyalty_start")
 	staff_invested[staff_id] = int(candidate.get("hiring_cost_yen", 0))
 	staff_weeks[staff_id] = 0
-	_apply_staff_reward(candidate, starting_tier)
+	RunStaffDay._apply_staff_reward(self, candidate, starting_tier)
 	return ""
 
 
@@ -1401,16 +1401,16 @@ func upgrade_staff_member(staff_id: String) -> String:
 	var refusal := Ledger.staff_upgrade_refusal(candidate, tier, funds, Text.phrase())
 	if not refusal.is_empty():
 		return refusal
-	if StaffLoyalty.band(staff_loyalty_of(staff_id)) != StaffLoyalty.BAND_NORMAL:
+	if StaffLoyalty.band(RunStaffPay.staff_loyalty_of(self, staff_id)) != StaffLoyalty.BAND_NORMAL:
 		return Text.say("staff.upgrade_refused_restless", {"name": str(candidate.get("name", staff_id))})
 
 	var cost := int(Ledger.staff_upgrade_cost(candidate, tier))
 	_move_meta("Funds", -cost)
-	staff_invested[staff_id] = staff_invested_in(staff_id) + cost
+	staff_invested[staff_id] = RunStaffPay.staff_invested_in(self, staff_id) + cost
 
 	var new_tier := tier + 1
 	_set_member_tier(str(found["role"]), staff_id, new_tier)
-	_apply_staff_reward(candidate, new_tier)
+	RunStaffDay._apply_staff_reward(self, candidate, new_tier)
 	return ""
 
 
@@ -1457,7 +1457,7 @@ func fire_staff_member(staff_id: String) -> String:
 	_move_meta("Funds", -Ledger.staff_firing_cost(candidate))
 	# Firing costs standing with the people's allies, but no Reputation
 	# (Cameron, 2026-11-16); quitting costs more (_staff_leave).
-	_apply_leaving_penalty(candidate, int(found.get("tier", 0)), false)
+	RunStaffPay._apply_leaving_penalty(self, candidate, int(found.get("tier", 0)), false)
 	_remove_staff_record(found)
 	staff_fired[staff_id] = true
 	return ""
@@ -1487,265 +1487,9 @@ func _remove_staff_record(found: Dictionary) -> void:
 # Staff wages and Loyalty (Cameron, 2026-11-16). StaffLoyalty.gd holds the
 # rules; the run state is the staff_* dictionaries near the top of this file.
 
-## A person's Loyalty (the starting value for someone with no record yet).
-func staff_loyalty_of(staff_id: String) -> int:
-	return RunStaffPay.staff_loyalty_of(self, staff_id)
-
-## Everything paid for a person so far: what the run recorded, or (an older
-## save) the hire and the upgrades up to the rank they hold.
-func staff_invested_in(staff_id: String) -> int:
-	return RunStaffPay.staff_invested_in(self, staff_id)
-
-## This week's wage for a person (more when their pay was raised).
-func staff_wage_of(staff_id: String) -> int:
-	return RunStaffPay.staff_wage_of(self, staff_id)
-
-## Everyone hired, each { staff_id, role, primary, tier }, role by role.
-func staff_members() -> Array[Dictionary]:
-	return RunStaffPay.staff_members(self)
-
-## What all staff cost this week, and whether Funds after the party dues would
-## cover it (the warning before the week ends).
-func staff_wage_preview() -> Dictionary:
-	return RunStaffPay.staff_wage_preview(self)
-
-func staff_loyalty_add(staff_id: String, amount: int) -> void:
-	RunStaffPay.staff_loyalty_add(self, staff_id, amount)
-
-## Why this person cannot have their pay raised this week, or "".
-func raise_pay_refusal(staff_id: String) -> String:
-	return RunStaffPay.raise_pay_refusal(self, staff_id)
-
-## Pays one person half as much again this week for a one-time Loyalty gain.
-func raise_pay(staff_id: String) -> String:
-	return RunStaffPay.raise_pay(self, staff_id)
-
-## Why the public thank-you is not open now, or "".
-func thank_refusal(staff_id: String) -> String:
-	return RunStaffPay.thank_refusal(self, staff_id)
-
-## Thanks a person in public: takes a few hours, once a week each, for a
-## one-time Loyalty gain.
-func thank_in_public(staff_id: String) -> String:
-	return RunStaffPay.thank_in_public(self, staff_id)
-
-## Quit or fire penalty: standing with every ally (times its weight), and for a
-## resignation Reputation. Returns StaffLoyalty.leaving_penalty()'s result.
-func _apply_leaving_penalty(candidate: Dictionary, tier: int, quit: bool) -> Dictionary:
-	return RunStaffPay._apply_leaving_penalty(self, candidate, tier, quit)
-
-## The person resigns for good: off the list, never hireable again, with the
-## penalty. Returns what the report shows { name, reputation, allies }.
-func _staff_leave(staff_id: String) -> Dictionary:
-	return RunStaffPay._staff_leave(self, staff_id)
-
-## One rank lost: the rank's rewards are taken back (the standing they gave),
-## and it can be bought again at the normal price.
-func _staff_lose_rank(staff_id: String) -> void:
-	RunStaffPay._staff_lose_rank(self, staff_id)
-
 
 # ---------------------------------------------------------------------------
 # Daily staff tasks (Cameron, 2026-11-16). StaffTasks.gd holds the rules.
-
-## The game state the drivers read, as plain numbers (StaffPoolModifiers).
-func staff_driver_state() -> Dictionary:
-	return RunStaffDay.staff_driver_state(self)
-
-## Leaves a change for the next `days` task pools: extra (or fewer) tasks of a
-## family, or `MAX` to change the day's maximum. `label` is what the screen
-## says caused it.
-func staff_add_pool_change(family: String, amount: int, days: int, label: String) -> void:
-	RunStaffDay.staff_add_pool_change(self, family, amount, days, label)
-
-## Blocks in one person's day: one per hour of the calendar day (8 on a
-## weekday, 4 on a weekend day).
-func staff_day_blocks() -> int:
-	return RunStaffDay.staff_day_blocks(self)
-
-func _staff_today_key() -> int:
-	return RunStaffDay._staff_today_key(self)
-
-func _staff_clear_day() -> void:
-	RunStaffDay._staff_clear_day(self)
-
-## Brings the staff day up to the calendar. A confirmed plan whose day has just
-## ended (the next day, or the week was ended) is applied; a day that was
-## skipped over by a long level goes out of effect, no rewards or penalties.
-## `force_resolve` is the week's end, which always settles the day it leaves.
-func staff_day_sync(force_resolve: bool = false) -> void:
-	RunStaffDay.staff_day_sync(self, force_resolve)
-
-## Makes sure today has a pool of tasks (drawn once, seeded by the date and
-## the protagonist so it is the same however often the screen opens).
-func staff_ensure_day() -> void:
-	RunStaffDay.staff_ensure_day(self)
-
-## The named things the tasks need, all from the data: organizations (Boosters
-## tab), committees and ministers' posts (the opponents' Title column).
-func _staff_task_targets() -> Dictionary:
-	return RunStaffDay._staff_task_targets(self)
-
-## The people the evaluation reads: { staff_id, role, tier, loyalty }.
-func _staff_eval_members() -> Array:
-	return RunStaffDay._staff_eval_members(self)
-
-func _staff_day_info() -> Dictionary:
-	return RunStaffDay._staff_day_info(self)
-
-## What the plan, as it stands, would do: the same numbers the day's end applies.
-func staff_projection() -> Dictionary:
-	return RunStaffDay.staff_projection(self)
-
-## Hours in one person's day today: the day's hours plus any item given to them.
-func staff_day_hours(staff_id: String) -> int:
-	return RunStaffDay.staff_day_hours(self, staff_id)
-
-## Hours an item in the Office box adds to EVERY staff member's day today
-## (the Kaiju-sized coffee and tea), 0 when the box holds something else.
-func staff_office_hours() -> int:
-	return RunStaffDay.staff_office_hours(self)
-
-## How many items the Office box holds at once (Balance "Staff: Office Box Slots").
-func staff_office_slots() -> int:
-	return RunStaffDay.staff_office_slots(self)
-
-## The hours the Library's Read about management practices gave every staff member today (0 on another day).
-func staff_activity_hours_today() -> int:
-	return RunStaffDay.staff_activity_hours_today(self)
-
-## The extra hours a person's rank gives them on a weekday (Cameron,
-## 2026-11-16): one per rank (Balance `Staff Tasks: Hours Per Tier`), so Tier 0
-## works 8 hours, Tier 1 works 9 and Tier 2 works 10. It is the rank they hold
-## now, whatever they were hired at or the player has bought, and a weekend day
-## (shorter than a workday) has no bonus.
-func staff_rank_hours(staff_id: String) -> int:
-	return RunStaffDay.staff_rank_hours(self, staff_id)
-
-## What a staff item does (the Shop's Staff Effect columns): { effect, value,
-## target, slot, days }, effect "" for any other item. An item with only the
-## older Staff Hours cell counts as an HOURS item.
-func staff_item_info(item_id: String) -> Dictionary:
-	return RunStaffDay.staff_item_info(self, item_id)
-
-## The hours an item adds to a staff member's day; 0 for any other item.
-func staff_item_hours(item_id: String) -> int:
-	return RunStaffDay.staff_item_hours(self, item_id)
-
-## The items that can be used on the Staff Assignments screen, each { item_id,
-## name, effect, slot, value, target, hours, held, free, icon }: how many you
-## hold and how many are not yet promised. Only items you hold are listed.
-func staff_usable_items() -> Array[Dictionary]:
-	return RunStaffDay.staff_usable_items(self)
-
-func staff_item_is_instant(item_id: String) -> bool:
-	return RunStaffDay.staff_item_is_instant(self, item_id)
-
-## Why an item cannot go to a person (or the Office box) now: one of
-## StaffTasks.REFUSE_*, or "".
-func staff_item_refusal(item_id: String, target: String) -> String:
-	return RunStaffDay.staff_item_refusal(self, item_id, target)
-
-## Gives a person an item for the day (one each; a second replaces the first),
-## or puts an Office item in the Office box.
-func staff_assign_item(item_id: String, target: String) -> String:
-	return RunStaffDay.staff_assign_item(self, item_id, target)
-
-## Uses an Office item that acts at once, spending one use, and leaves a line
-## in `staff_use_notes` for the screen to show.
-func _staff_use_instant(item_id: String) -> void:
-	RunStaffDay._staff_use_instant(self, item_id)
-
-## Takes a person's item back, or one `item_id` out of the Office box (the last one placed when none is named); nothing
-## once the day is confirmed.
-func staff_unassign_item(target: String, item_id: String = "") -> void:
-	RunStaffDay.staff_unassign_item(self, target, item_id)
-
-## The person's taste in gifts: { likes, dislikes } (item ids), and the Loyalty each gives.
-func staff_gift_taste(staff_id: String) -> Dictionary:
-	return RunStaffDay.staff_gift_taste(self, staff_id)
-
-## What a gift does to this person's Loyalty (no change made).
-func staff_gift_loyalty(staff_id: String, item_id: String) -> int:
-	return RunStaffDay.staff_gift_loyalty(self, staff_id, item_id)
-
-## Hands a gift over: Loyalty by taste, and their taste becomes known.
-func _give_gift(staff_id: String, item_id: String) -> void:
-	RunStaffDay._give_gift(self, staff_id, item_id)
-
-## Blocks of a person's day already taken (tasks and delegated work).
-func staff_blocks_used(staff_id: String) -> int:
-	return RunStaffDay.staff_blocks_used(self, staff_id)
-
-## Why a task cannot go to a person now: one of StaffTasks.REFUSE_*, or "".
-func staff_assign_refusal(uid: String, staff_id: String) -> String:
-	return RunStaffDay.staff_assign_refusal(self, uid, staff_id)
-
-## Gives a task to a person (taking it off whoever had it). Returns a refusal code or "".
-func staff_assign(uid: String, staff_id: String) -> String:
-	return RunStaffDay.staff_assign(self, uid, staff_id)
-
-## Takes a task back off whoever holds it (nothing once the day is confirmed).
-func staff_unassign(uid: String) -> void:
-	RunStaffDay.staff_unassign(self, uid)
-
-## Why the day cannot be confirmed yet, or "".
-func staff_confirm_refusal() -> String:
-	return RunStaffDay.staff_confirm_refusal(self)
-
-## Locks the day's plan; it is applied when the day ends.
-func staff_confirm_day() -> String:
-	return RunStaffDay.staff_confirm_day(self)
-
-## Applies a confirmed day: meta, XP, awareness and standing from the tasks,
-## and Loyalty into the week's task bucket. Leaves a report for the screen.
-func _staff_resolve_day() -> void:
-	RunStaffDay._staff_resolve_day(self)
-
-## The last day's result, once: the Office shows it and it is forgotten.
-func take_staff_report() -> Dictionary:
-	return RunStaffDay.take_staff_report(self)
-
-## The week's end for the staff: wages are paid (in order, in full, while Funds
-## last), every person's Loyalty moves, ranks are lost, and people resign.
-## Called by go_home() after the party dues. Returns what the new-week popup
-## lists: { paid_total, paid [names], missed [names], rank_lost [names],
-## quit [{name, reputation, allies}] }.
-func _settle_staff_week() -> Dictionary:
-	return RunStaffDay._settle_staff_week(self)
-
-## Makes a hired extra the role's primary, the person every scene, notice and
-## item bonus reads; the old primary becomes an extra. "" when done.
-func make_primary(staff_id: String) -> String:
-	return RunStaffDay.make_primary(self, staff_id)
-
-## True for the Shop item that adds a place to every staff role (SH plus the
-## Balance number "Staff Slots: Item Number").
-func is_staff_slot_item(item: Dictionary) -> bool:
-	return RunStaffDay.is_staff_slot_item(self, item)
-
-## True once the staff slot item has been bought the most times allowed
-## (Balance "Staff Slots: Maximum Purchases").
-func staff_slots_maxed() -> bool:
-	return RunStaffDay.staff_slots_maxed(self)
-
-## Why the staff slot item cannot be bought now, in words, or "". The item's
-## XP and Funds prices go through Items; its Reputation price is a Balance
-## number (Cameron, 2026-11-08: no Shop column for it).
-func staff_slot_refusal(item: Dictionary) -> String:
-	return RunStaffDay.staff_slot_refusal(self, item)
-
-## The staff slot item: pays XP, Funds and Reputation, then every role holds one
-## more person. { ok, message }.
-func buy_staff_slots(item_id: String) -> Dictionary:
-	return RunStaffDay.buy_staff_slots(self, item_id)
-
-## A staff tier's reward, applied the moment it is reached (on hire, and
-## again on every upgrade that reaches a new tier).
-##
-## Each reward is {"delta": int, "target": "BOxx or SGxx"}.
-func _apply_staff_reward(candidate: Dictionary, tier: int, sign: int = 1) -> void:
-	RunStaffDay._apply_staff_reward(self, candidate, tier, sign)
 
 
 ## The place an item goes: a person's staff_id, or OFFICE for the Office box.
@@ -1759,7 +1503,7 @@ const INSTANT_EFFECTS := ["ADD_TASKS", "CLEAR_TASKS", "RESHUFFLE"]
 
 ## Replaces the deck, if the new one is legal.
 func set_deck(chosen: Array[String]) -> String:
-	var refusal := Ledger.deck_refusal(chosen, owned_cards, deck_balance(), Text.phrase())
+	var refusal := Ledger.deck_refusal(chosen, owned_cards, RunInventory.deck_balance(self), Text.phrase())
 	if not refusal.is_empty():
 		return refusal
 
@@ -1798,9 +1542,9 @@ func _apply_time_decays() -> void:
 	while time_units - last_decay_at >= interval:
 		last_decay_at += interval
 		_decaying = true
-		_apply_neglect_decay()
-		_apply_standing_decay()
-		_apply_meta_decay()
+		RunWeekEnd._apply_neglect_decay(self)
+		RunWeekEnd._apply_standing_decay(self)
+		RunWeekEnd._apply_meta_decay(self)
 		_decaying = false
 		booster_moved_in_period = {}
 
@@ -1808,124 +1552,10 @@ func _apply_time_decays() -> void:
 # ---------------------------------------------------------------------------
 # Name awareness (2026-10-23, Cameron): two meters, district and national.
 
-## Name awareness lives in scripts/run/RunAwareness.gd (moved 2026-12-23); these forward to it.
-## Both meters back to their starting values (Balance), for a fresh run.
-func reset_awareness() -> void:
-	RunAwareness.reset(self)
-
-
-func awareness_max() -> int:
-	return RunAwareness.maximum()
-
-
-## Moves one meter ("district" or "national"), clamped to 0 to the maximum.
-func apply_awareness_delta(meter: String, delta: int) -> void:
-	RunAwareness.apply_delta(self, meter, delta)
-
-
-## Gaffes still on the counter when a stage ends count against BOTH meters (see RunAwareness).
-func apply_awareness_gaffes(gaffes: int, stage_lost: bool = false) -> void:
-	RunAwareness.apply_gaffes(self, gaffes, stage_lost)
-
-
-## The Media Spokesperson who could cancel a Blunder! now, as {staff_id, name, tier, price}; {} when there is none.
-func blunder_spokesperson() -> Dictionary:
-	return RunAwareness.spokesperson(self)
-
-
-## What the first waiting Blunder! would cost in each meter now, with the floor applied: {district, national}.
-func blunder_loss_preview() -> Dictionary:
-	return RunAwareness.loss_preview(self)
-
-
-## Why the spokesperson cannot be asked, or "".
-func blunder_cancel_refusal() -> String:
-	return RunAwareness.cancel_refusal(self)
-
-
-## Settles the first waiting Blunder!, cancelled or taken (see RunAwareness). Returns {ok, cancelled, spokesperson, lost_district, lost_national, accusation}.
-func resolve_blunder(cancel: bool) -> Dictionary:
-	return RunAwareness.resolve_blunder(self, cancel)
-
-
-## How far the gaffe total is toward its next awareness check and Blunder! check, for the Office: {total, awareness_at, blunder_at, count}.
-func blunder_progress() -> Dictionary:
-	return RunAwareness.progress(self)
-
 
 # ---------------------------------------------------------------------------
 # Rumor! and Scandal! (P21 phase D, 2026-11-29, Cameron). The rules are in Accusations; this is the run's side: drawing the accusation, what the card
 # offers, answering it, the Rumors left open and their growth. The pool is the Accusers, Claims and Outlets tabs.
-
-func _pool_row(rows: Array, key: String, id: String) -> Dictionary:
-	return RunAccusations._pool_row(self, rows, key, id)
-
-## Queues a hand-made accusation (a Claims row with Source Hand-made): an event choice or a Decision! scene starts it with `accusation:H01` in Activates.
-## Its Kind and Target come from the row. False when there is no such row.
-func queue_hand_made_accusation(claim_id: String) -> bool:
-	return RunAccusations.queue_hand_made_accusation(self, claim_id)
-
-## The accusation the Office should show now: the one already on a card, else the next pending one drawn from the pool ({} when the pool cannot make a
-## card from it: no approved accuser, claim or outlet; that accusation is dropped and the next is tried).
-func accusation_next() -> Dictionary:
-	return RunAccusations.accusation_next(self)
-
-## One accusation drawn from the pool for a pending entry: the organization with the lowest standing, one of its accusers, a claim of the kind that
-## organization likes, and a paper. A Scandal! grown from a Rumor! keeps the Rumor!'s accuser and organization. Every roll is seeded by the run.
-func _draw_accusation(entry: Dictionary) -> Dictionary:
-	return RunAccusations._draw_accusation(self, entry)
-
-## A visitor's reaction line with its pronoun slots filled ({they}, {their}, {them}, {themself}, {They}, {Their}, {Them}) from the visitor's Gender:
-## M reads he/his, F reads she/her, G or blank reads they/their (Cameron, 2026-12-17). The words are the same Text rows the accusers use.
-func fill_visitor_pronouns(text: String, visitor: Dictionary) -> String:
-	return RunAccusations.fill_visitor_pronouns(self, text, visitor)
-
-## The words of one accusation: its sentence with every slot filled, who said it, the paper, the organization and the colleague.
-func accusation_text(card: Dictionary) -> Dictionary:
-	return RunAccusations.accusation_text(self, card)
-
-## The Media Spokesperson's price for an answer: {name, tier, price} with the difficulty's price change, or {} when none can be asked.
-func accusation_spokesperson(kind: String) -> Dictionary:
-	return RunAccusations.accusation_spokesperson(self, kind)
-
-## What the card shows and offers: {kind, target, tag, text, outlet, colleague, organization, penalty, options: [{id, cost, price, refusal}], reopened, days_left}.
-## An option's `refusal` is why it cannot be pressed ("" when it can); the card says what each costs before the choice (INFORMATION_STANDARDS).
-func accusation_view() -> Dictionary:
-	return RunAccusations.accusation_view(self)
-
-## Takes a penalty (positive numbers: constituency, reputation, standing) from the player; the lines that say what was lost.
-func _apply_accusation_penalty(org_id: String, penalty: Dictionary) -> Array[String]:
-	return RunAccusations._apply_accusation_penalty(self, org_id, penalty)
-
-## Answers the accusation on the card with option `option` (an id from accusation_view). Returns {ok, outcome, text, lines} or {ok: false, reason}.
-## Credibility and Political Capital are charged as the card promised; nothing is charged when the option is refused.
-func resolve_accusation(option: String) -> Dictionary:
-	return RunAccusations.resolve_accusation(self, option)
-
-## The Party Members segment gains favorability when the player lends credibility: its debit falls by the Balance amount (never below 0).
-func _lend_reward(kind: String) -> void:
-	RunAccusations._lend_reward(self, kind)
-
-func _close_open_accusation(id: String) -> void:
-	RunAccusations._close_open_accusation(self, id)
-
-## The Rumor! the player let stand and has not yet answered, for the Office: {count, days} (days until the nearest one grows); {} when none.
-func open_rumor_status() -> Dictionary:
-	return RunAccusations.open_rumor_status(self)
-
-## Puts the nearest open Rumor! back on a card so it can still be answered (stopping its growth, not refunding what it cost). False when none or a card
-## is already waiting.
-func reopen_rumor() -> bool:
-	return RunAccusations.reopen_rumor(self)
-
-## At a week's end: the hand-made claims whose meter is under its number (Rules accusation_triggers, temporary) are queued, unless one is already waiting
-## or open.
-func _fire_accusation_triggers() -> void:
-	RunAccusations._fire_accusation_triggers(self)
-
-## At a week's end: every open Rumor! whose day has come becomes a Scandal! (same accuser and organization), waiting for its card.
-func _grow_open_rumors() -> void:
-	RunAccusations._grow_open_rumors(self)
 
 
 # ---------------------------------------------------------------------------
@@ -1989,187 +1619,6 @@ var campaign_office_opened_on := -1
 var election_results: Array = []
 
 
-func campaign_office_open() -> bool:
-	return RunCampaign.campaign_office_open(self)
-
-func campaign_today() -> int:
-	return RunCampaign.campaign_today(self)
-
-## "" while the player's own campaign is open; "stepped_aside" from the Banners date of a cycle the player does not run in; "not_selected" once the
-## Candidate Selection Committee has turned the player down for the cycle ahead.
-func campaign_locked() -> String:
-	return RunCampaign.campaign_locked(self)
-
-## What CampaignOffice reads: the run's readings for today.
-func campaign_state() -> Dictionary:
-	return RunCampaign.campaign_state(self)
-
-## Why a campaign action cannot be taken now, in words, or "".
-func campaign_refusal(kind: String) -> String:
-	return RunCampaign.campaign_refusal(self, kind)
-
-## Takes a campaign action: {ok, reason, result, lines}. `target_org` is the organization the letters go to. The hours, the Political Capital,
-## the campaign fund, standing and awareness all move here, once.
-func campaign_act(kind: String, target_org: String = "") -> Dictionary:
-	return RunCampaign.campaign_act(self, kind, target_org)
-
-## What an action would do right now, before it is taken (the same numbers campaign_act applies): CampaignOffice.resolve's Dictionary.
-func campaign_preview(kind: String, target_org: String = "") -> Dictionary:
-	return RunCampaign.campaign_preview(self, kind, target_org)
-
-## The amounts the District office's Donate button offers (Rules campaign_donate_steps, semicolons).
-func campaign_donate_steps() -> Array[int]:
-	return RunCampaign.campaign_donate_steps(self)
-
-## Whether the Donate button shows: at the District office, with the Campaign Office open and the player's own campaign open.
-func campaign_donate_visible() -> bool:
-	return RunCampaign.campaign_donate_visible(self)
-
-## Why Donate cannot be used from the Campaign Office now, or "" (Cameron, 2026-11-30: Donate lives in the Campaign Office, not on the Office home screen).
-func campaign_donate_refusal() -> String:
-	return RunCampaign.campaign_donate_refusal(self)
-
-## Moves `amount` of the player's Funds into the campaign fund, one way: "" when done, else why not.
-func campaign_donate(amount: int) -> String:
-	return RunCampaign.campaign_donate(self, amount)
-
-## What the next van step costs from the campaign fund (buying it, then tier 1, then tier 2), or -1 at the top.
-func campaign_van_next_cost() -> int:
-	return RunCampaign.campaign_van_next_cost(self)
-
-func campaign_van_refusal() -> String:
-	return RunCampaign.campaign_van_refusal(self)
-
-func campaign_buy_van() -> String:
-	return RunCampaign.campaign_buy_van(self)
-
-func campaign_member(staff_id: String) -> Dictionary:
-	return RunCampaign.campaign_member(self, staff_id)
-
-## Every Campaign Staff row with what the player can do about it: [{row, member, available}] in the tab's order.
-func campaign_staff_rows() -> Array:
-	return RunCampaign.campaign_staff_rows(self)
-
-func _campaign_row(staff_id: String) -> Dictionary:
-	return RunCampaign._campaign_row(self, staff_id)
-
-func campaign_hire_refusal(staff_id: String) -> String:
-	return RunCampaign.campaign_hire_refusal(self, staff_id)
-
-func campaign_hire(staff_id: String) -> String:
-	return RunCampaign.campaign_hire(self, staff_id)
-
-func campaign_upgrade_refusal(staff_id: String) -> String:
-	return RunCampaign.campaign_upgrade_refusal(self, staff_id)
-
-func campaign_upgrade(staff_id: String) -> String:
-	return RunCampaign.campaign_upgrade(self, staff_id)
-
-## How closely the player's votes match their own party, 0 to 100 (PartyAlignment): floor-vote bills and composed bills both carry positions.
-func party_alignment() -> int:
-	return RunCampaign.party_alignment(self)
-
-## The campaign's part of a week's end, after the dues and the staff wages and before the strength step: campaign staff wages from the fund,
-## Loyalty, capital fading, and the week's action count back to zero. Returns lines for the new-week popup.
-func _settle_campaign_week() -> Array[String]:
-	return RunCampaign._settle_campaign_week(self)
-
-## Every campaign staff member goes home the day after an Election Day (no firing cost). `from_day` and `to_day` are the day numbers before
-## and after the week's end moved the calendar. Returns a line for the new-week popup, or none.
-func _campaign_after_election(from_day: int, to_day: int) -> Array[String]:
-	return RunCampaign._campaign_after_election(self, from_day, to_day)
-
-## The phase banner the Office should show now, or {}: {key, pages, cycle_id}. Banners of War Rising (then Mustering the War Campaign) on the
-## Banners date, Gladiators of War Unleashed on Campaign Open and Sengoku no Hi on Election Day; a banner missed (the date passed mid-week) shows
-## the next time the Office opens. None in the cycle the player does not run in. A banner already shown is never due again.
-func campaign_banner_due() -> Dictionary:
-	return RunCampaign.campaign_banner_due(self)
-
-## Remembers a banner as shown (and the ones before it in the cycle, so a late save does not show three in a row).
-func campaign_banner_shown(key: String) -> void:
-	RunCampaign.campaign_banner_shown(self, key)
-
-## What the Needs words read: whether the office is open, a van is owned, a van speech was ever given, anyone is hired and anyone is free.
-func campaign_facts() -> Dictionary:
-	return RunCampaign.campaign_facts(self)
-
-## The Random Campaign Moment! scene to open today, as its event ID, or "". One is drawn at most once a day, by weight, from the scenes the phase,
-## the office, the needs and the cooldowns allow, while the week's budget lasts; it stays the answer until the player has answered it. The draw
-## uses the run's seed and the day, so a reload draws the same scene. Never in a level, in a weekend, or when its hours would not fit.
-func campaign_moment_due() -> String:
-	return RunCampaign.campaign_moment_due(self)
-
-## {scene_id: "challenge_met" | "challenge_failed"} for each challenge that has been decided.
-func challenge_outcomes() -> Dictionary:
-	return RunCampaign.challenge_outcomes(self)
-
-## True when the statute book holds a passed vote on this bill.
-func _law_has_passed(bill_id: String) -> bool:
-	return RunCampaign._law_has_passed(self, bill_id)
-
-## A campaign action was taken: each open challenge for that activity counts it (inside its window).
-func _count_challenges(kind: String) -> void:
-	RunCampaign._count_challenges(self, kind)
-
-## The campaign action kind a Venue Activities row (CM01..CM04) stands for.
-func _activity_of_kind(activity_id: String) -> String:
-	return RunCampaign._activity_of_kind(self, activity_id)
-
-## Whether an event choice is shown at all: its Needs words (the campaign's) must hold.
-func choice_visible(choice: Dictionary) -> bool:
-	return RunCampaign.choice_visible(self, choice)
-
-## Why a campaign choice cannot be taken, or "": the campaign fund cannot cover its cost, the Funds cannot cover a donation, nobody is free to lend.
-func campaign_choice_refusal(choice: Dictionary) -> String:
-	return RunCampaign.campaign_choice_refusal(self, choice)
-
-## The campaign side of an answered scene: the choice's fund change, donation, lending and favor, and the bookkeeping of a Campaign Moment!
-## (the week's count, the cooldown, the open draw cleared). Returns the lines that tell the player.
-func _campaign_scene_answered(scene: Dictionary, choice: Dictionary, _letter: String) -> Array[String]:
-	return RunCampaign._campaign_scene_answered(self, scene, choice, _letter)
-
-## A scene's text with {colleague} and {campaign_staffer} filled in: the party member this scene drew, and the staff member a lending choice would lend.
-func fill_scene_text(event_id: String, text: String) -> String:
-	return RunCampaign.fill_scene_text(self, event_id, text)
-
-## The selection result kept for a cycle, or {}.
-func selection_of(cycle_id: String) -> Dictionary:
-	return RunCampaign.selection_of(self, cycle_id)
-
-## The cycle whose selection card is owed (Campaign Open has come and no result is kept), or {}.
-func selection_due() -> Dictionary:
-	return RunCampaign.selection_due(self)
-
-## The committee's standing with the player (organization BO32, the Candidate Selection Committee), 0 to 100.
-func committee_standing() -> int:
-	return RunCampaign.committee_standing(self)
-
-## Reads the run and decides: stores {cycle_id, strength, alignment, influence, score, outcome}. A player who is not selected loses the campaign staff
-## (they go home, no firing cost) and the office is closed to them for the cycle (campaign_locked). Returns the result.
-func take_selection(cycle: Dictionary) -> Dictionary:
-	return RunCampaign.take_selection(self, cycle)
-
-## The Election Day owed: {cycle, kind} with kind "not_selected" (game over), "stepped_aside" (the run ends) or "seated"; {} when none is owed.
-func election_due() -> Dictionary:
-	return RunCampaign.election_due(self)
-
-## Settles an Election Day: records it (a seated player's through ElectionOutcome). Returns the record.
-func settle_election(due: Dictionary) -> Dictionary:
-	return RunCampaign.settle_election(self, due)
-
-## The day the Campaign Office opened (the poll schedule counts from it); today for an older save that has the office open and no day.
-func campaign_office_day() -> int:
-	return RunCampaign.campaign_office_day(self)
-
-func poll_due() -> bool:
-	return RunCampaign.poll_due(self)
-
-## Takes the poll that is due: {date, source, low, high, likely, could_be, selected, trend, previous_mid, up, down, final}, kept in the history. The range is
-## seeded by the run and the day; the outlook says what the committee would likely decide, until it has decided.
-func take_poll() -> Dictionary:
-	return RunCampaign.take_poll(self)
-
-
 # --- The van -----------------------------------------------------------------------------------------------------------------------
 
 
@@ -2184,7 +1633,7 @@ func take_poll() -> Dictionary:
 
 ## The day a sponsored level's deadline falls, or -1 (see DecisionScenes.level_deadline).
 func level_deadline_day(level_id: String) -> int:
-	return DecisionScenes.level_deadline(DataDB.decision_scenes, decision_log, level_id, challenge_outcomes())
+	return DecisionScenes.level_deadline(DataDB.decision_scenes, decision_log, level_id, RunCampaign.challenge_outcomes(self))
 
 
 # --- Selection, polls and Election Day (phase D) ------------------------------------------------------------------------------------------
@@ -2209,7 +1658,7 @@ func pc_price(base: int) -> int:
 
 ## The calendar month as a key ("2018-11"): a monthly awareness effect pays once per key.
 func _month_key() -> String:
-	var date := WeekCalendar.civil_from_days(campaign_today())
+	var date := WeekCalendar.civil_from_days(RunCampaign.campaign_today(self))
 	return "%04d-%02d" % [int(date[0]), int(date[1])]
 
 
@@ -2293,7 +1742,7 @@ func pc_fade_preview() -> int:
 
 ## True from Wednesday on (and at the weekend): the Office tells the player what will fade.
 func pc_fade_visible() -> bool:
-	return in_weekend() or weekday_today() >= 3
+	return RunCalendar.in_weekend(self) or RunVenues.weekday_today(self) >= 3
 
 
 ## Political Capital, Party support and the awareness meters fade (holds respected), the holds are spent and their streaks counted.
@@ -2315,7 +1764,7 @@ func _apply_pc_and_meter_decay() -> Array[String]:
 			continue
 		var fade := meter_fade(str(pair[0]))
 		if fade > 0:
-			apply_awareness_delta(str(pair[1]), -fade)
+			RunAwareness.apply_delta(self, str(pair[1]), -fade)
 			lines.append(Text.say("decay.week_meter", {"name": str(pair[2]), "count": fade}))
 	hold_streaks = PcDecay.next_streaks(hold_streaks, decay_holds)
 	decay_holds = []
@@ -2330,7 +1779,7 @@ func trim_price() -> int:
 
 ## Why a card cannot be trimmed from the deck now, or "".
 func trim_refusal(card_id: String) -> String:
-	if not deck.has(card_id) or deck_size() - 1 < Levers.whole("trim_deck_min_size"):
+	if not deck.has(card_id) or RunInventory.deck_size(self) - 1 < Levers.whole("trim_deck_min_size"):
 		return Text.say("trim.refuse_min", {"min": Levers.whole("trim_deck_min_size")})
 	if xp < trim_price():
 		return Text.say("trim.refuse_pc")
@@ -2370,7 +1819,7 @@ func mentoring_refusal(staff_id: String) -> String:
 ## True when, as things stand, this person's wage will not be paid at the week's end (Funds fall short after dues).
 func staff_wage_at_risk(staff_id: String) -> bool:
 	var name := str(DataDB.get_staff(staff_id).get("name", staff_id))
-	return ((week_end_preview()["payments"] as Dictionary)["unpaid"] as Array).has(name)
+	return ((RunWeekEnd.week_end_preview(self)["payments"] as Dictionary)["unpaid"] as Array).has(name)
 
 
 ## Cancels the Loyalty loss from this week's unpaid or late wage for one person (once a week each).
@@ -2400,7 +1849,7 @@ func pep_talk(staff_id: String) -> String:
 	_move_xp(-pep_talk_price())
 	pep_talk_uses += 1
 	staff_pepped[staff_id] = true
-	staff_loyalty_add(staff_id, Levers.whole("pep_talk_loyalty"))
+	RunStaffPay.staff_loyalty_add(self, staff_id, Levers.whole("pep_talk_loyalty"))
 	return ""
 
 
@@ -2410,7 +1859,7 @@ func rush_price() -> int:
 
 ## Why a rushed reading cannot be asked for: already today, or not enough Political Capital.
 func rush_refusal() -> String:
-	if rush_day == venue_today():
+	if rush_day == RunVenues.venue_today(self):
 		return Text.say("venue.rush_refuse_used")
 	if xp < rush_price():
 		return Text.say("venue.rush_refuse_pc")
@@ -2550,12 +1999,12 @@ func open_venue(venue_id: String) -> void:
 	if not venue_id.is_empty() and not venues_opened.has(venue_id):
 		venues_opened.append(venue_id)
 		if venue_id == CAMPAIGN_VENUE and campaign_office_opened_on < 0:
-			campaign_office_opened_on = campaign_today()
+			campaign_office_opened_on = RunCampaign.campaign_today(self)
 
 
 ## Whether a venue is open to the player: any venue without Unlock `scene`, and a scene venue once opened.
 func venue_is_open(venue_id: String) -> bool:
-	var unlock: Variant = venue_row(venue_id).get("unlock")
+	var unlock: Variant = RunVenues.venue_row(self, venue_id).get("unlock")
 	return unlock == null or str(unlock) != VenueRules.UNLOCK_SCENE or venues_opened.has(venue_id)
 
 
@@ -2602,7 +2051,7 @@ func _update_election_strength() -> void:
 
 ## Which phase of the election cycle today is in: {cycle_id, phase, player_runs} (ElectionCycle.phase_on).
 func election_phase() -> Dictionary:
-	return ElectionCycle.phase_on(WeekCalendar.today_number(calendar, calendar_config()), DataDB.election_cycles)
+	return ElectionCycle.phase_on(WeekCalendar.today_number(calendar, RunCalendar.calendar_config(self)), DataDB.election_cycles)
 
 
 # ---------------------------------------------------------------------------
@@ -2612,141 +2061,31 @@ func election_phase() -> Dictionary:
 func spend_hours(hours: int) -> void:
 	if hours <= 0:
 		return
-	week_overtime += WeekCalendar.overflow(calendar, hours, calendar_config())
-	calendar = WeekCalendar.advance(calendar, hours, calendar_config())
+	week_overtime += WeekCalendar.overflow(calendar, hours, RunCalendar.calendar_config(self))
+	calendar = WeekCalendar.advance(calendar, hours, RunCalendar.calendar_config(self))
 	_advance_clock(hours)
 
 
 func event_context() -> Dictionary:
-	var cfg := calendar_config()
-	return {"weekend": in_weekend(), "week_full": work_week_is_full(),
+	var cfg := RunCalendar.calendar_config(self)
+	return {"weekend": RunCalendar.in_weekend(self), "week_full": RunCalendar.work_week_is_full(self),
 		"hours_left": WeekCalendar.hours_left(calendar, cfg),
 		"funds": int(meta.get("Funds", 0)), "xp": xp, "now": time_units, "last_at": event_last_at, "fired": event_fire_log,
 		"today": WeekCalendar.today_number(calendar, cfg),
 		"default_cooldown": Levers.whole("event_default_cooldown_hours"),
 		"district": int(awareness.get("district", 0)), "national": int(awareness.get("national", 0)), "dues_owed": dues_balance,
 		"month": current_month(), "seasons": DataDB.rules.get("seasons", {}), "office": office_location,
-		"place_types": DataDB.place_types_for(protagonist_id), "laws": law_facts()}
+		"place_types": DataDB.place_types_for(protagonist_id), "laws": RunStance.law_facts(self)}
 
 
 ## Today's calendar month, 1-12 (for seasonal levels and events).
 func current_month() -> int:
-	return int(WeekCalendar.civil_from_days(WeekCalendar.today_number(calendar, calendar_config()))[1])
+	return int(WeekCalendar.civil_from_days(WeekCalendar.today_number(calendar, RunCalendar.calendar_config(self)))[1])
 
 
 ## True when a seasonal level or event (its Seasons cell) may show today.
 func in_season(row: Dictionary) -> bool:
 	return Seasons.in_season(row, current_month(), DataDB.rules.get("seasons", {}))
-
-
-func get_event(event_id: String) -> Dictionary:
-	return RunScenes.get_event(self, event_id)
-
-## The dated event due today, as an Event ID; "" when none is. It stays due
-## until the player has made its choice.
-func due_dated_event() -> String:
-	return RunScenes.due_dated_event(self)
-
-## True while a scene's answer has started a level, stage or vote the player has not played yet.
-func _scene_waits_for_activation(scene_id: String) -> bool:
-	return RunScenes._scene_waits_for_activation(self, scene_id)
-
-## The Floor Vote bill a whip scene is about, as its data row; {} when the scene is not a whip scene.
-func whip_bill_of(scene: Dictionary) -> Dictionary:
-	return RunScenes.whip_bill_of(self, scene)
-
-## What the whip of this scene asks of the player: "Yes" or "No", or "" for a free vote (no line).
-func whip_line(scene: Dictionary) -> String:
-	return RunScenes.whip_line(self, scene)
-
-## Who whips the player in this scene, as an opponent ID: the scene's own Speaker, or, for a scene picked by Party support, the
-## party's whip for the band (WhipPick). Fixed the first time it is asked, so the card, the stage and a reload agree.
-func whip_pick_for(scene: Dictionary) -> String:
-	return RunScenes.whip_pick_for(self, scene)
-
-## The whip fight a level holds in a Plays If stage (2026-12-15): who whips the player (picked by Party support the first time it
-## is asked, then fixed for the level, as for a whip scene), the bill and what the party asks ("Yes" or "No"). {} when the level
-## has no bill. `level_id` doubles as the scene id in `whip_picks` and in the lock.
-func level_whip(level_id: String) -> Dictionary:
-	return RunScenes.level_whip(self, level_id)
-
-## Skips the stages ahead whose Plays If condition does not hold (PlaysIf; LevelRunner.skip_unplayed): a whip fight the player
-## is not walking into. Called when a level begins, when a lean is picked and after every stage. Returns how many were skipped.
-func skip_unplayed_stages() -> int:
-	return RunScenes.skip_unplayed_stages(self)
-
-## The opponent a whip fights as: the pick, with the player's own party written on a Party Whip's Office row (their party cell is
-## blank so one row serves every party), so the cue lines "the party backs / opposes joining" read the player's party's line.
-func whip_opponent(opp_id: String) -> Dictionary:
-	return RunScenes.whip_opponent(self, opp_id)
-
-## What the player may press on a Floor Vote for this bill: WhipPick.resolve over the locks lost whip fights put on it.
-func vote_lock(bill_id: String) -> Dictionary:
-	return RunScenes.vote_lock(self, bill_id)
-
-## A whip stage has ended: losing it locks the bill's vote to what the whip asked (the level carries "whip"). Returns the lock
-## state after, {} when the stage was not a whip fight or was won.
-func _record_whip_result(level: Dictionary, outcome: String, stage: Dictionary = {}) -> Dictionary:
-	return RunScenes._record_whip_result(self, level, outcome, stage)
-
-## What answering a scene with choice `letter` starts (Activates column, phase 3): an unlock and a queued event happen at once;
-## a level, stage or vote waits in pending_activations for the Office to offer. Returns the lines that tell the player.
-func _start_scene_activations(scene: Dictionary, letter: String) -> Array[String]:
-	return RunScenes._start_scene_activations(self, scene, letter)
-
-## Puts a scene's Activates cell back as it was (a test changes it on the loaded data and undoes it here).
-func scene_decision_scene_restore(event_id: String, activates: Variant) -> void:
-	RunScenes.scene_decision_scene_restore(self, event_id, activates)
-
-func _activation_pending(kind: String, id: String) -> bool:
-	return RunScenes._activation_pending(self, kind, id)
-
-## What the briefing and the notice call an activation: the level's description, the stage's name or the bill's name.
-func activation_name(kind: String, id: String) -> String:
-	return RunScenes.activation_name(self, kind, id)
-
-## The first level a scene has started and the player has not yet played, as {"kind", "id", "scene_id", "level"}; {} when none.
-## A stage or vote becomes a one-stage level here (registered so the briefing and the level runner can find it by its ID).
-func next_activation() -> Dictionary:
-	return RunScenes.next_activation(self)
-
-## The level has begun: its activation is no longer pending, and a one-stage level is remembered for a mid-level save.
-func finish_activation(level_id: String) -> void:
-	RunScenes.finish_activation(self, level_id)
-
-## The Optional scenes that can be opened today, as [{scene, event, days_left, refusal}]: refusal is "" when the player stands at
-## the scene's office, else why not.
-func optional_scenes_open() -> Array:
-	return RunScenes.optional_scenes_open(self)
-
-## Whether an Optional scene's event can be opened now; "" when it can, else why not.
-func optional_scene_refusal(event_id: String) -> String:
-	return RunScenes.optional_scene_refusal(self, event_id)
-
-## Optional scenes whose window closed unopened apply their lapse penalty (the reserved choice L) and are remembered as lapsed.
-## Returns what happened, one entry each: {event_id, result_text, lines}, for the Office to tell the player.
-func apply_scene_lapses() -> Array:
-	return RunScenes.apply_scene_lapses(self)
-
-## The opponent row an event is about, or {}: the Decision Scenes tab's Speaker when the event is a scene (and that speaker is
-## an opponent), else the event's Speaker Title.
-func event_speaker(event_id: String) -> Dictionary:
-	return RunScenes.event_speaker(self, event_id)
-
-## The Decision Scenes row that holds this event, or {} when it is not a scene (2026-11-21).
-func decision_scene_of(event_id: String) -> Dictionary:
-	return RunScenes.decision_scene_of(self, event_id)
-
-## True once an event has been answered for good: a Decision! scene that is in the decision log, or a Dated event that is done.
-## The Office asks before it shows an event a second time (a tester's report, 2026-12-02: a stale MOVED FOR YOU card re-opened
-## an answered scene).
-func event_is_answered(event_id: String) -> bool:
-	return RunScenes.event_is_answered(self, event_id)
-
-## The people on a Decision! card, first speaker then second: {id, name, title, face}. Each id may be an opponent, a staff
-## member or a visitor (the Decision Scenes tab's Speaker columns). With no scene, the event's own speaker (a title lookup), if any.
-func event_speakers(event_id: String) -> Array:
-	return RunScenes.event_speakers(self, event_id)
 
 
 ## The reserved choice letter a whip scene is remembered under when the player's party has no line on its bill: the scene never
@@ -2765,323 +2104,8 @@ const WHIP_SKIPPED_LETTER := "S"
 # The pure rules are VenueRules.gd, VenueLines.gd and RhetoricTips.gd; this is the state they read and write.
 # ---------------------------------------------------------------------------
 
-## Whether the player may step out now: one of VenueRules's reason codes (VenueRules.OPEN when they may).
-func step_out_state() -> String:
-	return RunVenues.step_out_state(self)
-
-## Why Step out cannot be used now, as a sentence; "" when it can.
-func step_out_refusal() -> String:
-	return RunVenues.step_out_refusal(self)
-
-## The Office's own activity (Kind office: Catch Up on Paperwork), or {}.
-func office_activity() -> Dictionary:
-	return RunVenues.office_activity(self)
-
-## The held tips about a room (the stage's own tip, and the tip of each person who may be seated there), as
-## [{"kind", "target", "suit", "where", "day"}].
-func tips_for_stage(stage_id: String) -> Array:
-	return RunVenues.tips_for_stage(self, stage_id)
-
-## How many rooms of a level carry a held tip (the Levels list's badge).
-func tipped_rooms(level: Dictionary) -> int:
-	return RunVenues.tipped_rooms(self, level)
-
-## Today as a day number (the venue lines' day).
-func venue_today() -> int:
-	return RunVenues.venue_today(self)
-
-## The venue row, its activity row and the Rules rows' walking hours, for the screens.
-func venue_row(venue_id: String) -> Dictionary:
-	return RunVenues.venue_row(self, venue_id)
-
-## The venues the map lists where the player stands (the Capitol's at the Capitol, the District's own places at the District
-## office), in Order, with a District venue's town and picture filled in.
-func venues_here() -> Array:
-	return RunVenues.venues_here(self)
-
-## A copy of the venue row with {office} and {OFFICE_ID} filled from the protagonist's District office and {PC_ID} from the
-## protagonist (travel at the stations and the District places, 2026-11-24); a venue with none of the tokens comes back unchanged.
-func _venue_for_office(venue: Dictionary) -> Dictionary:
-	return RunVenues._venue_for_office(self, venue)
-
-func venue_walk_hours(venue_id: String) -> int:
-	return RunVenues.venue_walk_hours(self, venue_id)
-
-func venue_limit() -> int:
-	return RunVenues.venue_limit(self)
-
-## What the lines' conditions, dates and seasons read today.
-func venue_context() -> Dictionary:
-	return RunVenues.venue_context(self)
-
-## How many Text rows each hint kind and suit has, {"stage_suit.earnest": 3, ...}, counted from the Text tab.
-func hint_phrasings() -> Dictionary:
-	return RunVenues.hint_phrasings(self)
-
-## The stages and people a rhetoric tip may be about this week: the rooms of the levels on offer here and of the next Decision! scene.
-func tip_targets() -> Dictionary:
-	return RunVenues.tip_targets(self)
-
-## Today's dealt set for a venue, dealt once and kept (so a reload never reshuffles): {"day", "dealt", "heard", "dry"}.
-func venue_day(venue_id: String) -> Dictionary:
-	return RunVenues.venue_day(self, venue_id)
-
-## Lines the player may still hear at a venue today before the dry line (0 when the set is used up).
-func venue_lines_left(venue_id: String) -> int:
-	return RunVenues.venue_lines_left(self, venue_id)
-
-## Today's set for a venue if it has been dealt, else {}. Never deals: a refused visit, or a look at a venue's screen, deals no line.
-func venue_day_peek(venue_id: String) -> Dictionary:
-	return RunVenues.venue_day_peek(self, venue_id)
-
-## Why a venue's activity cannot be started: "" when it can, else a Text row's sentence. The hours it needs come from the pool the
-## player is in: work hours on a weekday, weekend hours on a weekend (P16b, 2026-11-23). A refused visit takes no hour and deals no
-## line; a visit with nothing left to hear today is refused ("Come back tomorrow") the same way.
-func venue_visit_refusal(venue_id: String) -> String:
-	return RunVenues.venue_visit_refusal(self, venue_id)
-
-## Starts a visit: takes the walking and the activity's hours (once) and its Funds and XP. {"ok": false, "reason"} when it cannot.
-func venue_visit(venue_id: String) -> Dictionary:
-	return RunVenues.venue_visit(self, venue_id)
-
-## The player's party ID ("" when the protagonist has none), for an own_party document.
-func _player_party_id() -> String:
-	return RunVenues._player_party_id(self)
-
-## The reference desk's activity row (Kind research), or {}.
-func desk_activity() -> Dictionary:
-	return RunVenues.desk_activity(self)
-
-## Why the desk cannot be used now, as a sentence; "" when it can (the hours, today's use, a level in progress, the office).
-func desk_refusal() -> String:
-	return RunVenues.desk_refusal(self)
-
-## The rooms the desk may look up: the stages with a Favored Suit in the levels on offer, as [{"stage_id", "stage", "level_id",
-## "level", "number", "total"}] in the list's order.
-func desk_rooms() -> Array:
-	return RunVenues.desk_rooms(self)
-
-## Looks a room up: spends the desk's hours, uses today's one visit, saves the stage's tip (certain, source "library") and a Room file.
-## {"ok": false, "reason"} when refused (nothing changes); otherwise {"ok": true, "stage_id", "stage", "level_id", "level", "number",
-## "total", "suit", "reading": [...], "days": the tip's days}.
-func do_research(stage_id: String, level_id: String, rush: bool = false) -> Dictionary:
-	return RunVenues.do_research(self, stage_id, level_id, rush)
-
-## A venue activity row by ID, or {}.
-func venue_activity(activity_id: String) -> Dictionary:
-	return RunVenues.venue_activity(self, activity_id)
-
-## Every activity of a venue, in the workbook's order.
-func venue_activities_of(venue_id: String) -> Array:
-	return RunVenues.venue_activities_of(self, venue_id)
-
-func activity_times_done(activity_id: String) -> int:
-	return RunVenues.activity_times_done(self, activity_id)
-
-## The Speech Coach's gaffe lessons (Kind learn, Cameron 2026-12-13): the highest lesson learned, 0 when none. Each lesson row's Condition Value is
-## its tier: 1 lights a card red when it would reach the gaffe limit, 2 also lights one yellow when it would leave the player a point short.
-func gaffe_sense_tier() -> int:
-	return RunVenues.gaffe_sense_tier(self)
-
-## Times still allowed today; -1 when there is no daily limit.
-func activity_left_today(activity_id: String) -> int:
-	return RunVenues.activity_left_today(self, activity_id)
-
-## Why an activity cannot be done now, as a sentence; "" when it can.
-func activity_refusal(activity_id: String) -> String:
-	return RunVenues.activity_refusal(self, activity_id)
-
-## Does the activity: takes its hours and Funds, gives its standing, awareness, next-stage energy and staff hours, counts the use,
-## and hands out any gift the count reaches. {"ok": false, "reason"} when it is refused (nothing changes); otherwise
-## {"ok": true, "text": the result sentence, "effects": [lines], "gifts": [{"text", "effects": [lines]}]}.
-func do_activity(activity_id: String) -> Dictionary:
-	return RunVenues.do_activity(self, activity_id)
-
-func weekday_today() -> int:
-	return RunVenues.weekday_today(self)
-
-## The Stage's events on today (Stage Events rows inside their dates, not drafts).
-func stage_events_today() -> Array:
-	return RunVenues.stage_events_today(self)
-
-## Who is on stage at a venue today: an event's Performer, and the scheduled people (VEN04, VEN05) on their own days and months.
-func stage_performers(venue_id: String) -> Array:
-	return RunVenues.stage_performers(self, venue_id)
-
-## Whether a line's speaker (a person, "area" or "VEN04|VEN05") is about today: a named person on their schedule, a list when one of them is.
-func _line_speaker_about(line: Dictionary) -> bool:
-	return RunVenues._line_speaker_about(self, line)
-
-## The people of a Speaker cell who are about today (an alternatives list), for the draw.
-func _speakers_about(cell: String) -> Array[String]:
-	return RunVenues._speakers_about(self, cell)
-
-## Sit and Listen: one eligible line from the Stage's pool (its own lines first, then the Capital Area's) and who says it, drawn from a seed.
-func _stage_listen(venue_id: String, activity_id: String, before: int) -> Dictionary:
-	return RunVenues._stage_listen(self, venue_id, activity_id, before)
-
-## Watch the Performance: who is on stage (drawn if several) and one of their lines; "" when they have none.
-func _stage_perform(venue_id: String, activity_id: String, before: int) -> Dictionary:
-	return RunVenues._stage_perform(self, venue_id, activity_id, before)
-
-## An activity with both Rewards and Or XP gives one of them, drawn from a seed: its rewards, or its XP.
-func _give_either(activity: Dictionary, before: int) -> Array[String]:
-	return RunVenues._give_either(self, activity, before)
-
-## Gives a row's rewards (standing, next-stage energy, items), its District awareness and any Funds; the lines that say what was given.
-func _give_activity_effects(rewards: Variant, awareness_delta: Variant, funds_delta: int) -> Array[String]:
-	return RunVenues._give_activity_effects(self, rewards, awareness_delta, funds_delta)
-
-## The lines that say what a row's rewards and District awareness give: "Shrine Association +2", "Energy in your next stage +1",
-## "District awareness +1". Used before an activity is done (what it gives) and after (what it gave).
-func activity_reward_lines(rewards: Variant, awareness_delta: Variant) -> Array[String]:
-	return RunVenues.activity_reward_lines(self, rewards, awareness_delta)
-
-## What an activity will give if done now, as lines (its rewards, awareness and staff hours, the bonus included once earned).
-func activity_gives_lines(activity: Dictionary) -> Array[String]:
-	return RunVenues.activity_gives_lines(self, activity)
-
-## The next line at a venue, free of hours: {"ok", "number", "limit", "kind": "gossip", "watch", "hint" or "dry", "speaker", "text",
-## "hint": {...}, "last": true when no line is left}. After the limit (or the set) one dry line is shown, once; {"ok": false} after it.
-func venue_hear_next(venue_id: String) -> Dictionary:
-	return RunVenues.venue_hear_next(self, venue_id)
-
-## True when the venue's visit starts with a choice of seat and meal (it has Venue Choices seat rows).
-func venue_has_choices(venue_id: String) -> bool:
-	return RunVenues.venue_has_choices(self, venue_id)
-
-## The three seats on offer this visit, from a seed of the run, the day, the venue and the lunches taken: the same three until one is taken.
-func seat_options(venue_id: String) -> Array:
-	return RunVenues.seat_options(self, venue_id)
-
-func meal_options(venue_id: String) -> Array:
-	return RunVenues.meal_options(self, venue_id)
-
-func choice_row(choice_id: String) -> Dictionary:
-	return RunVenues.choice_row(self, choice_id)
-
-func _choice_party_name(row: Dictionary) -> String:
-	return RunVenues._choice_party_name(self, row)
-
-## A seat's or meal's name and blurb with its {party} filled in.
-func choice_name(row: Dictionary) -> String:
-	return RunVenues.choice_name(self, row)
-
-func choice_blurb(row: Dictionary) -> String:
-	return RunVenues.choice_blurb(self, row)
-
-## What a choice gives for sure, as lines ("Frontier Party opinion of you +1", "XP +5", a standing change); [] for nothing.
-func choice_sure_lines(row: Dictionary) -> Array[String]:
-	return RunVenues.choice_sure_lines(self, row)
-
-## "1 in 5: a rhetoric tip about one of their members" for a choice or activity that has an extra, "" otherwise. What it would give is
-## told before it is chosen (the odds too), as the information standards ask.
-func chance_line(row: Dictionary) -> String:
-	return RunVenues.chance_line(self, row)
-
-## The extra's parts as words. A pool of groups reads "A or B +1" because one of them gets it.
-func _extra_lines(row: Dictionary) -> Array[String]:
-	return RunVenues._extra_lines(self, row)
-
-## Sits at `seat_id`, eats `meal_id` and starts the visit (the hour is taken now, not before): each gives its sure reward and, on its chance, an
-## extra. {"ok", "seat", "meal", "effects": [lines]}, or {"ok": false, "reason"} with nothing changed.
-func do_choice_visit(venue_id: String, seat_id: String, meal_id: String) -> Dictionary:
-	return RunVenues.do_choice_visit(self, venue_id, seat_id, meal_id)
-
-## One choice's sure reward and, if its chance comes up, its extra: the lines that say what landed.
-func _apply_choice(row: Dictionary, salt: String) -> Array[String]:
-	return RunVenues._apply_choice(self, row, salt)
-
-## "A or B", "A, B, or C".
-func _names_or(names: Array[String]) -> String:
-	return RunVenues._names_or(self, names)
-
-## A party's opinion of the player moves by `delta` (the player's own party moves Party support); the line that says so.
-func _give_party_opinion(party_name: String, delta: int) -> String:
-	return RunVenues._give_party_opinion(self, party_name, delta)
-
-## A rhetoric tip held from the cafeteria: about a room on offer (with a Favored Suit) or about an opponent of `party_name`. [] when none fits.
-func _give_choice_tip(kind: String, party_name: String, seed_value: int) -> Array[String]:
-	return RunVenues._give_choice_tip(self, kind, party_name, seed_value)
-
-## Counts a move to a place (`screen` is "" or "tracks") and, when a line is due, returns it: {"line": the row, "speaker": the speaker ID or "",
-## "text"}; {} when no line comes up. The wait is the Balance pace (or the place's own) with its wobble, seeded by the run and the number of
-## lines so far, so a reload never changes it. A place with no fitting line keeps counting until one fits.
-func overheard_on_move(venue_id: String, screen: String = "") -> Dictionary:
-	return RunVenues.overheard_on_move(self, venue_id, screen)
-
-## A venue line's speaker ID: the row's own, or, for the word `area`, someone from the venue's pool (its zone's people plus the VEN people
-## whose Site names it), picked from a seed so a reload never reshuffles ("" when the pool is empty: the line is then narration).
-func _venue_speaker(raw: Variant, venue_id: String, salt: String) -> String:
-	return RunVenues._venue_speaker(self, raw, venue_id, salt)
-
-## The sentence of a dealt hint: its Text row with the stage's or the person's name filled in.
-func _hint_text(hint: Dictionary) -> String:
-	return RunVenues._hint_text(self, hint)
-
-## The rhetoric tips still held today (expired ones are dropped).
-func tips_held() -> Array:
-	return RunVenues.tips_held(self)
-
-func tip_days_left(tip: Dictionary) -> int:
-	return RunVenues.tip_days_left(self, tip)
-
 
 # --- The Library's Codex and reference desk (P18, 2026-11-24) -----------------------------------------------------------------------
-
-
-## A fresh run: the `start` documents and the player's own party's are found; no Room files.
-func _codex_start() -> void:
-	RunCodex._codex_start(self)
-
-func _library_document(doc_id: String) -> Dictionary:
-	return RunCodex._library_document(self, doc_id)
-
-## The documents players can see (no placeholders), in the tab's order.
-func codex_documents() -> Array:
-	return RunCodex.codex_documents(self)
-
-## Adds a document to the Codex (found today, unread). True only when it was newly found.
-func codex_find(doc_id: String) -> bool:
-	return RunCodex.codex_find(self, doc_id)
-
-## Finds the `law` documents whose bill has the result they name (called when a law is recorded and when the Library opens).
-func codex_sync_laws() -> void:
-	RunCodex.codex_sync_laws(self)
-
-func codex_state(doc_id: String) -> String:
-	return RunCodex.codex_state(self, doc_id)
-
-## The Room files shown, newest first, and how many of everything is unread (the Codex tab's count).
-func room_file_ids() -> Array[String]:
-	return RunCodex.room_file_ids(self)
-
-func codex_unread_count() -> int:
-	return RunCodex.codex_unread_count(self)
-
-## Reads a document: clears NEW and pays Balance-free Rules `codex_first_read_xp` once. Returns the XP paid (0 when it was read before).
-func codex_read(doc_id: String) -> int:
-	return RunCodex.codex_read(self, doc_id)
-
-## A Library Documents row by ID, or {}.
-func codex_find_row(doc_id: String) -> Dictionary:
-	return RunCodex.codex_find_row(self, doc_id)
-
-## A Room file's stored record ({day, level_id, reading, number, total, read}), or {}.
-func room_file(stage_id: String) -> Dictionary:
-	return RunCodex.room_file(self, stage_id)
-
-## Days a Room file stays (its tip's days left), 0 when it has none.
-func room_file_days_left(stage_id: String) -> int:
-	return RunCodex.room_file_days_left(self, stage_id)
-
-## A day number as the plain date, "YY.MM.DD".
-func day_date_text(day: int) -> String:
-	return RunCodex.day_date_text(self, day)
-
-## Reading a Room file clears its NEW mark (it never pays XP: it is a receipt for the reference desk's hours).
-func room_file_read(stage_id: String) -> void:
-	RunCodex.room_file_read(self, stage_id)
 
 
 # --- Costed venue activities (2026-11-24) -----------------------------------------------------------------------------------------
@@ -3093,94 +2117,6 @@ func room_file_read(stage_id: String) -> void:
 # --- Seats and meals (2026-11-25, Cameron's playtest ideas) ---------------------------------------------------------------------------
 
 
-## The office an event belongs to ("Capitol", "District", "Either"): its Decision Scenes row's Office when it is a scene, else
-## its own Location cell.
-func event_office(event: Dictionary) -> String:
-	return RunEvents.event_office(self, event)
-
-## The Buyable events, in workbook order.
-func buyable_events() -> Array:
-	return RunEvents.buyable_events(self)
-
-## Why this event cannot be arranged right now, as a sentence; "" when it can.
-func event_refusal(event: Dictionary) -> String:
-	return RunEvents.event_refusal(self, event)
-
-## Arranges a bought event: its price is paid now. False (nothing paid) when it
-## cannot be arranged.
-func start_event(event_id: String) -> bool:
-	return RunEvents.start_event(self, event_id)
-
-## At the Office after a level or a week end: maybe an event arrives. Returns
-## its id, or "" for a quiet day. Consumes the roll either way.
-func roll_random_event() -> String:
-	return RunEvents.roll_random_event(self)
-
-## The player's choice: pays any choice price, rolls and applies every reward,
-## reveals a level, spends the event's hours and starts its cooldown.
-## Returns { ok, result_text, lines: [String], chips: [..], revealed: level name }.
-## `lapse` is for an Optional Decision! scene whose window closed unopened: its reserved choice L is applied as the penalty, no
-## hours pass, no price can refuse it and the player is not asked.
-func apply_event_choice(event_id: String, letter: String, delegate_id: String = "", lapse: bool = false) -> Dictionary:
-	return RunEvents.apply_event_choice(self, event_id, letter, delegate_id, lapse)
-
-## What an answered event choice does through its link columns (2026-12-17): lodges its hand-made Rumor! or Scandal!, moves every
-## hired person's Loyalty (2026-12-17). Returns the lines that tell the player.
-func _apply_event_links(choice: Dictionary, delegate_id: String = "") -> Array[String]:
-	return RunEvents._apply_event_links(self, choice, delegate_id)
-
-## Moves the Loyalty of the people a Staff Loyalty cell names (everyone hired, one person, a role, or the person sent); the line that tells
-## the player ("" lines when nobody is reached).
-func _staff_loyalty_change(who: String, change: int, delegate_id: String = "") -> Array[String]:
-	return RunEvents._staff_loyalty_change(self, who, change, delegate_id)
-
-## How many blocks of a person's day a delegated choice takes: its Delegate
-## Blocks cell, else the event's own hours (at least one).
-func event_delegate_blocks(event: Dictionary, choice: Dictionary) -> int:
-	return RunEvents.event_delegate_blocks(self, event, choice)
-
-## Everyone who could take a delegated choice, each { staff_id, name, role, fit,
-## left, refusal } (refusal "" when they can). Opens today's staff day first.
-func event_delegates(event: Dictionary, choice: Dictionary) -> Array[Dictionary]:
-	return RunEvents.event_delegates(self, event, choice)
-
-## Whether anyone on staff could take a delegated choice now: "" or the reason.
-func event_delegate_refusal(event: Dictionary, choice: Dictionary) -> String:
-	return RunEvents.event_delegate_refusal(self, event, choice)
-
-## A choice's reward list with its gains scaled by how the delegate did.
-func _delegated_rewards(entries: Array, fit: String) -> Array:
-	return RunEvents._delegated_rewards(self, entries, fit)
-
-## "Strong fit", "Fair fit" or "Poor fit", in words.
-func _fit_label(fit: String) -> String:
-	return RunEvents._fit_label(self, fit)
-
-## Books a delegation: the person's blocks, a little Loyalty for the right (or
-## wrong) hands, and the lines the result screen adds.
-func _apply_delegation(staff_id: String, blocks: int, fit: String) -> Array[String]:
-	return RunEvents._apply_delegation(self, staff_id, blocks, fit)
-
-## How long a choice commits the player: the event's own hours, plus the
-## whole level it starts, if any (2026-10-31).
-func event_choice_hours(event: Dictionary, choice: Dictionary) -> int:
-	return RunEvents.event_choice_hours(self, event, choice)
-
-## The least and most an event can take, over its choices: [low, high].
-func event_hours_range(event: Dictionary) -> Array[int]:
-	return RunEvents.event_hours_range(self, event)
-
-## "2" or "1–4", for an event's duration.
-func event_hours_text(event: Dictionary) -> String:
-	return RunEvents.event_hours_text(self, event)
-
-## Why a choice that starts a level cannot be taken now, or "": the event and
-## its level must fit the hours left (Cameron, 2026-10-31: "Insufficient Work
-## Hours"), and a weekend needs a level that allows the weekend.
-func event_choice_refusal(event: Dictionary, choice: Dictionary) -> String:
-	return RunEvents.event_choice_refusal(self, event, choice)
-
-
 ## The staff role an event choice hands the job to (its Delegate Role cell), or "".
 static func event_delegate_role(choice: Dictionary) -> String:
 	var raw: Variant = choice.get("delegate_role")
@@ -3189,7 +2125,7 @@ static func event_delegate_role(choice: Dictionary) -> String:
 
 ## Blocks of a person's day not yet used by tasks or delegated work.
 func staff_blocks_left(staff_id: String) -> int:
-	return maxi(0, staff_day_hours(staff_id) - staff_blocks_used(staff_id))
+	return maxi(0, RunStaffDay.staff_day_hours(self, staff_id) - RunStaffDay.staff_blocks_used(self, staff_id))
 
 
 ## The level an event choice starts (its Starts Level cell), or "" (2026-10-31).
@@ -3218,7 +2154,7 @@ func level_is_for_player(level: Dictionary) -> bool:
 
 ## False while a level's After Law cell asks for a law result the statute book does not hold (Version C, 2026-12-15).
 func level_law_open(level: Dictionary) -> bool:
-	return LawGate.met(level.get("after_law"), law_facts())
+	return LawGate.met(level.get("after_law"), RunStance.law_facts(self))
 
 
 ## Whether a level an event can reveal is open to the player. Levels not
@@ -3232,118 +2168,17 @@ func is_level_discovered(level: Dictionary) -> bool:
 # ---------------------------------------------------------------------------
 # Hosted events (2026-10-23, Cameron): the walking tour and the dinner.
 
-## The walking tour and the dinner live in scripts/run/RunHosted.gd (moved 2026-12-23); these forward to it.
-func get_hosted_event(hosted_id: String) -> Dictionary:
-	return RunHosted.get_hosted_event(hosted_id)
-
-
-## Every character who could be a guest, by organization (see RunHosted).
-func hosted_people_by_org() -> Dictionary:
-	return RunHosted.people_by_org()
-
-
-## Starts the evening: picks the guests. `hours` is spent when it ends.
-func begin_hosted_event(hosted_id: String, org_id: String, hours: int = 0) -> Dictionary:
-	return RunHosted.begin(self, hosted_id, org_id, hours)
-
-
-## The options a screen offers: step 1 to 3, and a slot ("Entree") where the step has them.
-func hosted_options(step: int, slot: String = "") -> Array:
-	return RunHosted.options(self, step, slot)
-
-
-## The guests' reactions to what was picked on a step. Returns [{ guest, reaction, level, line }].
-func hosted_record_step(step: int, option_ids: Array) -> Array:
-	return RunHosted.record_step(self, step, option_ids)
-
-
-## The evening ends (see RunHosted.finish). Returns { net, deltas, awareness, meter, reputation, revealed, hours, lines }.
-func finish_hosted_event() -> Dictionary:
-	return RunHosted.finish(self)
-
 
 # ---------------------------------------------------------------------------
 # The week calendar (2026-10-23, Cameron). WeekCalendar.gd holds the rules;
 # these are the run's own entry points.
-
-func calendar_config() -> Dictionary:
-	return RunCalendar.calendar_config(self)
-
-## The Office calendar's date row, in the equipped calendar style
-## (CalendarStyles): plain "YY.MM.DD", Japanese era years, or the Ainu form.
-func calendar_date_text() -> String:
-	return RunCalendar.calendar_date_text(self)
-
-## Which calendar style is equipped: "" (plain), "era" or "ainu".
-func calendar_style() -> String:
-	return RunCalendar.calendar_style(self)
-
-## The calendar square's third row: the day of the week in English and
-## Japanese, from the Text tab ("Tuesday 火曜日").
-func calendar_weekday_text() -> String:
-	return RunCalendar.calendar_weekday_text(self)
-
-## The calendar square's second row: hours left today.
-func calendar_hours_text() -> String:
-	return RunCalendar.calendar_hours_text(self)
-
-func in_weekend() -> bool:
-	return RunCalendar.in_weekend(self)
-
-## The work week has run out of hours (finished, not ended early).
-func work_week_is_full() -> bool:
-	return RunCalendar.work_week_is_full(self)
-
-func work_hours_left() -> int:
-	return RunCalendar.work_hours_left(self)
-
-## "21 hours left this week" on a work week, "4 hours left this weekend" at the weekend, "1 hour left ..." for one. The one line every
-## screen uses for the hours still ahead, so none of them says something the calendar square does not (a tester's report, 2026-11-28).
-func hours_left_line() -> String:
-	return RunCalendar.hours_left_line(self)
-
-func can_end_work_week_early() -> bool:
-	return RunCalendar.can_end_work_week_early(self)
-
-## How many hours a level takes: the Stages tab's hours for each room, with a
-## bill vote counting as the Floor Vote room (ST23).
-func level_hours(level: Dictionary) -> int:
-	return RunCalendar.level_hours(self, level)
-
-## The ordinary levels on offer at the office the player stands at, in the Levels tab's order (P16 moved the filters here from the
-## Levels list so the rhetoric tips can read the same list): not special levels (listed above the rest, once due), not a One-Time level
-## already completed, not an Act already voted on, not a level cooling down, not one an event has yet to reveal, not out of season,
-## not Event Only, and only levels that start at this office and are for this protagonist.
-func levels_on_offer() -> Array:
-	return RunCalendar.levels_on_offer(self)
-
-## Why this level cannot be started on the calendar right now, as a sentence;
-## "" when it can.
-func level_calendar_refusal(level: Dictionary, mode: String = Travel.PASS) -> String:
-	return RunCalendar.level_calendar_refusal(self, level, mode)
-
-## A level that would still be running when a Mandatory Decision! opens is refused (P15, 2026-11-23, Cameron): the sentence saying
-## which day it would run into; "" when it clears them all.
-func decision_clash_refusal(level_hours: int) -> String:
-	return RunCalendar.decision_clash_refusal(self, level_hours)
-
-## An unanswered Optional Decision! whose window a level of this length would outlast, as {"title", "closes"}; {} when it fits
-## them all. The Office asks the player before starting the level (they may still choose to).
-func optional_decision_clash(level_hours: int) -> Dictionary:
-	return RunCalendar.optional_decision_clash(self, level_hours)
-
-## Why a sponsored or drafted bill's level cannot start now: the work week is
-## over, or the level would not end within it. "" when it can. (The weekend is
-## not checked here; those levels have never asked for a weekend flag.)
-func work_week_level_refusal(level: Dictionary) -> String:
-	return RunCalendar.work_week_level_refusal(self, level)
 
 
 ## Time passing with no stage played (hours skipped at a week's end).
 func _advance_clock(hours: int) -> void:
 	time_units += maxi(0, hours)
 	_expire_modifiers()
-	_break_overdue_promises()
+	RunPromises._break_overdue_promises(self)
 	check_crisis_triggers()
 
 
@@ -3358,63 +2193,12 @@ func check_crisis_triggers() -> void:
 	_check_steering_committee()
 
 
-## Promises that fell due unkept are broken: the organization they were made
-## to loses standing and Reputation drops (Balance levers), and the Office says
-## so next time it opens.
-func _break_overdue_promises() -> void:
-	RunPromises._break_overdue_promises(self)
-
-## The level is over: a promise made during it starts its clock now (its due time moves on by the hours since it was made), then any
-## that fell due while the level was played break.
-func _resume_promise_deadlines() -> void:
-	RunPromises._resume_promise_deadlines(self)
-
-## A promise's own kept or broken effects (Event Choices' Promise Kept /
-## Promise Broken): organizations, Sanban values and the awareness meters.
-func _apply_promise_effects(effects: Array, cause: String) -> void:
-	RunPromises._apply_promise_effects(self, effects, cause)
-
-## Who a promise was made to, in words: the organization, else where it came from.
-func promise_who(promise: Dictionary) -> String:
-	return RunPromises.promise_who(self, promise)
-
-## What a promise owes, in words.
-func promise_what(promise: Dictionary) -> String:
-	return RunPromises.promise_what(self, promise)
-
-## Why a promise cannot be kept now, in words, or "".
-func promise_keep_refusal(promise: Dictionary) -> String:
-	return RunPromises.promise_keep_refusal(self, promise)
-
-## Keeps a promise: the item is handed over or the hours spent, and the
-## organization it was made to gains standing. "" when kept, else the refusal.
-func keep_promise(promise_id: String) -> String:
-	return RunPromises.keep_promise(self, promise_id)
-
-## The first scheduled follow-up event that is due now, removed from the
-## queue, or "" (the Office shows it).
-func take_due_followup() -> String:
-	return RunPromises.take_due_followup(self)
-
-## True while a promise made with follow-up group `group` is still open.
-func _group_promise_open(group: String) -> bool:
-	return RunPromises._group_promise_open(self, group)
-
-## Drops the follow-ups queued with a promise that has just broken.
-func _drop_followups_of(promise: Dictionary) -> void:
-	RunPromises._drop_followups_of(self, promise)
-
-## True when some promise owes this item (the Marketplace marks it).
-func item_is_promised(item_id: String) -> bool:
-	return RunPromises.item_is_promised(self, item_id)
-
-
 ## The work week is over, finished or ended early on Friday: the weekend starts.
 ## Unused work hours still count as time passing (cooldowns keep running).
 func end_work_week() -> void:
-	if in_weekend():
+	if RunCalendar.in_weekend(self):
 		return
-	var moved := WeekCalendar.end_work_week(calendar, calendar_config())
+	var moved := WeekCalendar.end_work_week(calendar, RunCalendar.calendar_config(self))
 	calendar = moved["state"]
 	_advance_clock(int(moved["skipped"]))
 
@@ -3423,159 +2207,37 @@ func end_work_week() -> void:
 ## week begins on Monday. Standing and meta decay run here, once a week.
 ## Returns what the popup needs: { date }.
 func go_home() -> Dictionary:
-	if not in_weekend():
+	if not RunCalendar.in_weekend(self):
 		end_work_week()
-	var directive_lines := settle_weekly_directive()   # first: the week's own work counts, before dues, awareness and decay move anything
-	var dues := _settle_dues()
-	staff_day_sync(true)   # the day being left counts if it was confirmed
-	var staff_report := _settle_staff_week()
-	var awareness_lines := _apply_awareness_week_end()
-	var campaign_lines := _settle_campaign_week()
+	var directive_lines := RunDirective.settle_weekly_directive(self)   # first: the week's own work counts, before dues, awareness and decay move anything
+	var dues := RunWeekEnd._settle_dues(self)
+	RunStaffDay.staff_day_sync(self, true)   # the day being left counts if it was confirmed
+	var staff_report := RunStaffDay._settle_staff_week(self)
+	var awareness_lines := RunWeekEnd._apply_awareness_week_end(self)
+	var campaign_lines := RunCampaign._settle_campaign_week(self)
 	_update_election_strength()
-	var day_before := campaign_today()
-	var moved := WeekCalendar.go_home(calendar, calendar_config())
+	var day_before := RunCampaign.campaign_today(self)
+	var moved := WeekCalendar.go_home(calendar, RunCalendar.calendar_config(self))
 	calendar = moved["state"]
 	_advance_clock(int(moved["skipped"]))
-	campaign_lines.append_array(_campaign_after_election(day_before, campaign_today()))
-	_apply_week_decay()
+	campaign_lines.append_array(RunCampaign._campaign_after_election(self, day_before, RunCampaign.campaign_today(self)))
+	RunWeekEnd._apply_week_decay(self)
 	var decay_lines := _apply_pc_and_meter_decay()
 	_recover_credibility()
-	_grow_open_rumors()   # a Rumor! still open when its day comes becomes a Scandal! (it waits on a card)
-	_fire_accusation_triggers()
-	ensure_weekly_directive()   # the new week's Directive, from where the decay has left every organization
+	RunAccusations._grow_open_rumors(self)   # a Rumor! still open when its day comes becomes a Scandal! (it waits on a card)
+	RunAccusations._fire_accusation_triggers(self)
+	RunDirective.ensure_weekly_directive(self)   # the new week's Directive, from where the decay has left every organization
 	check_crisis_triggers()
 	event_roll_due = true
 	# Exhaustion: a week that ran over makes the next week's stages start with less energy; a week that did not clears it.
 	exhausted = week_overtime >= Levers.whole("exhaustion_overtime_hours")
 	week_overtime = 0
-	return {"date": calendar_date_text(), "exhausted": exhausted, "dues": dues, "awareness": awareness_lines, "staff": staff_report, "campaign": campaign_lines, "decay": decay_lines, "directive": directive_lines,
+	return {"date": RunCalendar.calendar_date_text(self), "exhausted": exhausted, "dues": dues, "awareness": awareness_lines, "staff": staff_report, "campaign": campaign_lines, "decay": decay_lines, "directive": directive_lines,
 		"awareness_standing": awareness_standing_report.duplicate(true)}
 
 
 # ---------------------------------------------------------------------------
 # The party whip's weekly Directive (2026-11-29, Cameron). PartyWeeklyTarget holds the rules; this is the run's side of it.
-
-## Rolls this week's Directive if the week has none: one row of the player's own party whose range holds the organization's standing now.
-## A week with nothing to give is remembered as such, so the roll is not repeated every time the Office draws.
-func ensure_weekly_directive() -> void:
-	RunDirective.ensure_weekly_directive(self)
-
-func weekly_directive_active() -> bool:
-	return RunDirective.weekly_directive_active(self)
-
-## True while the whip's Directive for the week has not been read yet (the Office shows it as a card).
-func weekly_directive_unseen() -> bool:
-	return RunDirective.weekly_directive_unseen(self)
-
-func mark_weekly_directive_seen() -> void:
-	RunDirective.mark_weekly_directive_seen(self)
-
-## True while the whip has not yet said the cue (step one: the whip's picture and the cue card; step two is the information card).
-func weekly_directive_cue_unseen() -> bool:
-	return RunDirective.weekly_directive_cue_unseen(self)
-
-func mark_weekly_directive_cue_seen() -> void:
-	RunDirective.mark_weekly_directive_cue_seen(self)
-
-## What the screens show of this week's Directive, or {} when there is none: { whip, whip_title, cue, booster, target, moved, on_track,
-## reward, penalty } (reward and penalty are the target/delta lists, for the screen to word).
-func weekly_directive_view() -> Dictionary:
-	return RunDirective.weekly_directive_view(self)
-
-## "Party Headquarters +3, Party Faction -1" for a reward or penalty list ({ target, delta } entries), for the card that shows what is at stake.
-func weekly_directive_effects_text(entries: Array) -> String:
-	return RunDirective.weekly_directive_effects_text(self, entries)
-
-## The week ends: the Directive is met or missed, its reward or penalty is applied, and the lines for the week's report come back.
-func settle_weekly_directive() -> Array[String]:
-	return RunDirective.settle_weekly_directive(self)
-
-
-## What the awareness effects take off the base dues (National Awareness at 80
-## or more). Filled in with the Awareness Effects tab; nothing yet.
-func _dues_reduction() -> int:
-	return RunWeekEnd._dues_reduction(self)
-
-## Starting support a room gets from awareness (State rows), for BattleSetup.
-func awareness_start_bonus(stage_id: String) -> int:
-	return RunWeekEnd.awareness_start_bonus(self, stage_id)
-
-func _apply_awareness_week_end() -> Array[String]:
-	return RunWeekEnd._apply_awareness_week_end(self)
-
-## The organization ids a STANDING_CHANGE row hits: named ids, or every
-## organization of a tier ("TIER:National").
-func _awareness_standing_targets(effect: Dictionary) -> Array[String]:
-	return RunWeekEnd._awareness_standing_targets(self, effect)
-
-## Adds Training Session Coupons (Rules: training_coupon_item) up to the item's own stack cap.
-func _give_training_coupons(count: int) -> bool:
-	return RunWeekEnd._give_training_coupons(self, count)
-
-## What the party is owed at this week's end: { week_dues, owed (carried),
-## total, funds }. Shown above the week button.
-func dues_preview() -> Dictionary:
-	return RunWeekEnd.dues_preview(self)
-
-## What going home will cost and pay (panel P4, 2026-11-17), worked out with the very
-## functions that settle the week (PartyDues.settle and overdue_penalties and party_backings,
-## StaffLoyalty.pay_order and settle_wages), in the order go_home() uses them: dues first, then
-## the confirmed staff day's Funds, then wages. Returns:
-##   dues:   { base, share, earned, relief, week_dues, carried, total, paid, owed }
-##   staff:  { wages, count, wages_paid, wages_missed, funds_before_wages }
-##   funds:  { now, after }  (after dues, the confirmed staff day and wages)
-##   short:  the Funds the dues fall short by (0 when they can be paid)
-##   penalties: PartyDues.overdue_penalties for what stays owed ({} when nothing is owed)
-##   withdrawn: names of the party's backings that would be withdrawn
-func week_end_preview() -> Dictionary:
-	return RunWeekEnd.week_end_preview(self)
-
-## Pays the party at the week's end with whatever Funds there are. Anything
-## unpaid rolls over; an unpaid week costs Party support, withdraws the
-## party's backings, and applies the scaled overdue penalties.
-## Returns { week_dues, carried, total, paid, owed, penalized, withdrawn }.
-func _settle_dues() -> Dictionary:
-	return RunWeekEnd._settle_dues(self)
-
-## Decay at a week's end, in bigger steps (Week Decay Multiplier) because a
-## week is about two and a half levels. Replaces the per-hour decay interval
-## (Balance "Decay Interval", now 0).
-func _apply_week_decay() -> void:
-	RunWeekEnd._apply_week_decay(self)
-
-## Neglect (2026-10-16, Cameron): at the end of a level, every organisation
-## whose standing did not move at all this level (last_booster_change, which
-## covers answers, visitors, items and laws alike) drifts `neglect_decay`
-## points toward its own starting standing. Standing has to be maintained.
-func _apply_neglect_decay() -> void:
-	RunWeekEnd._apply_neglect_decay(self)
-
-## Meta values that carry a Decay Percent on the Sanban tab (Reputation and
-## Constituency support today) settle back toward the protagonist's starting
-## value by that percent of the distance (at least 1 point) at the end of
-## every level (2026-10-18, balance audit: they sat at 100 from level 40).
-func _apply_meta_decay() -> void:
-	RunWeekEnd._apply_meta_decay(self)
-
-## Every organization settles back toward its starting standing by its own
-## Decay Percent of the distance (the Boosters tab; blank falls back to
-## booster_standing.json's decay_percent). Triggers no Standing Links.
-func _apply_standing_decay() -> void:
-	RunWeekEnd._apply_standing_decay(self)
-
-## The five parties the player isn't in, back to where party_standing.json
-## starts them. The player's own party is never in here — see
-## party_favorability()'s own comment.
-func reset_party_standing() -> void:
-	RunWeekEnd.reset_party_standing(self)
-
-## Every segment back to its own "Initial Favorability %" from the workbook.
-## Unlike booster_standing, there's no hand-written config file for this —
-## the workbook already gives each segment its own starting number, so there
-## is nothing left for a config file to add. 50 is the fallback only for a
-## segment row that somehow has no value at all.
-func reset_segment_favorability() -> void:
-	RunWeekEnd.reset_segment_favorability(self)
 
 
 ## At each week end, once the dues are settled: standing, XP and coupons the
@@ -3584,71 +2246,10 @@ func reset_segment_favorability() -> void:
 var awareness_standing_report: Array = []
 
 
-## The tier of the primary Policy Research Assistant; -1 when none is hired.
-## (Extra staff do not count: the primary is the one every scene reads.)
-func research_tier() -> int:
-	return RunVoteRead.research_tier(self)
-
-## Read the Vote Intention Research adds at the assistant's tier (VoteRead: 20, 25 or 30).
-func research_briefing_points() -> int:
-	return RunVoteRead.research_briefing_points(self)
-
-## A fresh reading for a new level: nothing won, nothing researched, and a new hidden draw.
-func reset_vote_read() -> void:
-	RunVoteRead.reset_vote_read(self)
-
-## The hidden draw behind the best guess (-100 to 100). An old save, or a screen opened before any level began, makes it now, once.
-func vote_read_draw() -> int:
-	return RunVoteRead.vote_read_draw(self)
-
-## What winning `stage_id` adds to the Read (a Committee, Caucus or Floor Debate; the stage's own Stage Type), from the margins recorded in the
-## battle. A stage played again keeps the better of its two results.
-func _note_vote_read(stage_id: String, win_margins: Array) -> void:
-	RunVoteRead._note_vote_read(self, stage_id, win_margins)
-
-## True when the level in progress has a Floor Vote stage.
-func _level_has_a_vote() -> bool:
-	return RunVoteRead._level_has_a_vote(self)
-
-## The bill of the level's Floor Vote stage ({} when the level has none): the stage's own floor_vote dictionary, with its party positions.
-func _vote_bill() -> Dictionary:
-	return RunVoteRead._vote_bill(self)
-
-## True when a briefing on the vote is waiting to be given (the next screen between two stages gives it).
-func vote_briefing_due() -> bool:
-	return RunVoteRead.vote_briefing_due(self)
-
-## Takes the waiting briefing: { "presenter": id, "kind": BRIEFING_STAFF or BRIEFING_WHIP, "bill": the bill } and clears it. The hired Policy
-## Research Assistant gives it; with none hired, one of the party whips does.
-func take_vote_briefing() -> Dictionary:
-	return RunVoteRead.take_vote_briefing(self)
-
-## The Read (0 to 100) the player has of this level's Floor Vote.
-func vote_read_points() -> int:
-	return RunVoteRead.vote_read_points(self)
-
-## True once the Vote Intention Research has been commissioned for this level.
-func vote_research_done() -> bool:
-	return RunVoteRead.vote_research_done(self)
-
-## True when nothing is left in doubt: research done, the top staff tier, and `whips` whipped votes (the Floor Vote screen's own count).
-func vote_confirmed(whips: int) -> bool:
-	return RunVoteRead.vote_confirmed(self, whips)
-
-## Why a Research Briefing cannot be bought now, as a sentence; "" when it can.
-func research_briefing_refusal() -> String:
-	return RunVoteRead.research_briefing_refusal(self)
-
-## Buys the briefing: hours and XP are paid, and the Unknown share shrinks by
-## the tier's points. Returns false (and charges nothing) when refused.
-func buy_research_briefing() -> bool:
-	return RunVoteRead.buy_research_briefing(self)
-
-
 ## Called by the Office when the player starts a level.
 func begin_level(runner: LevelRunner) -> void:
-	reset_vote_read()
-	_resume_promise_deadlines()
+	RunVoteRead.reset_vote_read(self)
+	RunPromises._resume_promise_deadlines(self)
 	level_clock_started = time_units
 	level_runner = runner
 	level_visits = {}
@@ -3785,20 +2386,20 @@ func finish_stage(outcome: String, score: int = 0, boosters: Array = [],
 
 	var stage := level_runner.current_stage()
 	var stage_hours := TimeClock.units_for_stage(stage)
-	week_overtime += WeekCalendar.overflow(calendar, stage_hours, calendar_config())
-	calendar = WeekCalendar.advance(calendar, stage_hours, calendar_config())
+	week_overtime += WeekCalendar.overflow(calendar, stage_hours, RunCalendar.calendar_config(self))
+	calendar = WeekCalendar.advance(calendar, stage_hours, RunCalendar.calendar_config(self))
 	# The same clock step Office time takes, so backings lapse AND promises
 	# that fell due during the stage are broken now, not at the next event
 	# or week end (mechanics audit, 2026-10-31).
 	_advance_clock(stage_hours)
 	_record_stage_type_result(str(stage.get("stage_id", "")), outcome)
 	if outcome == LevelRunner.WON:
-		_note_vote_read(str(stage.get("stage_id", "")), win_margins)
+		RunVoteRead._note_vote_read(self, str(stage.get("stage_id", "")), win_margins)
 		RunStats.note_win(run_stats, win_kind)
 	_record_lifetime_gaffes(gaffes, outcome, gaffe_caused_loss)
 	last_awareness_change = {}
 	if str(stage.get("mode", "")) == "Combat":
-		apply_awareness_gaffes(gaffes, gaffe_caused_loss)
+		RunAwareness.apply_gaffes(self, gaffes, gaffe_caused_loss)
 
 	# What the stage just played did to the player's standing, before the
 	# runner moves on and current_stage() becomes the next one.
@@ -3808,17 +2409,17 @@ func finish_stage(outcome: String, score: int = 0, boosters: Array = [],
 	if outcome == LevelRunner.WON and flip_earned:
 		_apply_lobbyist_flip()
 	_apply_stage_rewards(stage, outcome, score)
-	last_whip_lock = _record_whip_result(level_runner.level, outcome, stage)
+	last_whip_lock = RunScenes._record_whip_result(self, level_runner.level, outcome, stage)
 	if outcome == LevelRunner.WON:
-		apply_awareness_delta("district", MetaRules.stage_delta(stage, "win_delta_awareness_district"))
-		apply_awareness_delta("national", MetaRules.stage_delta(stage, "win_delta_awareness_national"))
+		RunAwareness.apply_delta(self, "district", MetaRules.stage_delta(stage, "win_delta_awareness_district"))
+		RunAwareness.apply_delta(self, "national", MetaRules.stage_delta(stage, "win_delta_awareness_national"))
 	_apply_question_boosters(boosters, displeased_boosters, opposed_boosters, booster_tally)
 	_apply_instant_win_penalties(crushed_boosters)
 	if outcome == LevelRunner.WON and str(stage.get("mode", "")) == "Combat":
-		_apply_stance_win_drift()
+		RunStance._apply_stance_win_drift(self)
 
 	level_runner.finish_stage(outcome, score, boosters)
-	skip_unplayed_stages()
+	RunScenes.skip_unplayed_stages(self)
 
 	# Funding freeze has nothing to insert into the queue, so both its edges
 	# are always checked — a level ending on this very stage doesn't stop
@@ -3828,7 +2429,7 @@ func finish_stage(outcome: String, score: int = 0, boosters: Array = [],
 	# nowhere left to put one (level_runner.is_finished()) — leaving a zone
 	# never needs anywhere to put anything, so that half always fires.
 	_apply_time_decays()
-	arm_patron_requests()
+	RunPatron.arm_patron_requests(self)
 	_check_funding_freeze()
 	var level_id := str(level_runner.level.get("level_id", ""))
 	_check_town_hall()
@@ -3854,7 +2455,7 @@ func finish_stage(outcome: String, score: int = 0, boosters: Array = [],
 
 		# Laws with an "each level" effect pay out at the end of every level
 		# after the one that passed them, win or loss (Law Effects tab).
-		_apply_law_effect_rows(StatuteBook.ongoing_effects(
+		RunStance._apply_law_effect_rows(self, StatuteBook.ongoing_effects(
 			statute_book, DataDB.law_effects, levels_completed_count))
 
 		if last_level_outcome == LevelRunner.WON:
@@ -3865,7 +2466,7 @@ func finish_stage(outcome: String, score: int = 0, boosters: Array = [],
 			if not level_id.is_empty() and not patron_level and not DecisionScenes.is_ad_hoc_level_id(level_id):
 				levels_cleared[level_id] = int(levels_cleared.get(level_id, 0)) + 1
 		if patron_level:
-			_conclude_patron_level()
+			RunPatron._conclude_patron_level(self)
 		record_absent_vote_if_lost_act()
 
 		# A special level, once played (win or lose), is done until its trigger
@@ -4001,7 +2602,7 @@ func due_special_level_rows() -> Array[Dictionary]:
 		var level := SpecialLevels.level_for(trigger, DataDB.levels)
 		# A crisis level waits at its own office (two offices, 2026-11-20): it is neither listed nor forced
 		# until the player is there, and it never moves them.
-		if not level.is_empty() and level_at_this_office(level):
+		if not level.is_empty() and RunOffices.level_at_this_office(self, level):
 			rows.append(level)
 	return rows
 
@@ -4357,7 +2958,7 @@ func _record_meta_change(applied: Dictionary, requested: Dictionary = {}) -> voi
 		last_meta_change[name] = int(last_meta_change.get(name, 0)) + int(applied[name])
 		# Funds earned on a weekday add to that week's dues (PartyDues.gd), counted as EARNED: what the win was worth before the
 		# Funds limit clamped it (P17, 2026-11-24), so a player sitting at the limit still owes the share. What is banked is unchanged.
-		if name == "Funds" and not in_weekend():
+		if name == "Funds" and not RunCalendar.in_weekend(self):
 			var earned := int(requested[name]) if requested.has(name) else int(applied[name])
 			if earned > 0:
 				week_funds_earned += earned
@@ -4395,7 +2996,7 @@ func _apply_question_boosters(pleased: Array, displeased: Array,
 	# One shared piece of arithmetic (BoosterStanding) with the outcome panel,
 	# read against where each organisation stands right now.
 	for entry: Dictionary in BoosterChange.compute(pleased, displeased, [],
-			DataDB.booster_standing, opposed, stance_adjust_tally(tally), booster_standing):
+			DataDB.booster_standing, opposed, RunStance.stance_adjust_tally(self, tally), booster_standing):
 		_under_cause(Text.say("record.cause_answers"),
 			func() -> void: _apply_booster_delta(str(entry["booster_id"]), int(entry["net"])))
 
@@ -4471,7 +3072,7 @@ func _apply_reward_entries(entries: Array, chosen_target: String = "",
 		var target_id: String = resolved.get("id", "")
 		match kind:
 			RewardTargets.BOOSTER:
-				var delta := _resolve_delta(resolved.get("delta")) + extra_delta
+				var delta := RunStance._resolve_delta(self, resolved.get("delta")) + extra_delta
 				_apply_booster_delta(target_id, delta)
 				applied.append({"kind": kind, "id": target_id, "delta": delta})
 			RewardTargets.BOOSTER_TIER:
@@ -4481,23 +3082,23 @@ func _apply_reward_entries(entries: Array, chosen_target: String = "",
 				if not pool.is_empty():
 					var picked: Dictionary = pool[randi() % pool.size()]
 					var picked_id := str(picked.get("booster_id", ""))
-					var delta := _resolve_delta(resolved.get("delta")) + extra_delta
+					var delta := RunStance._resolve_delta(self, resolved.get("delta")) + extra_delta
 					_apply_booster_delta(picked_id, delta)
 					applied.append({"kind": RewardTargets.BOOSTER, "id": picked_id, "delta": delta})
 			RewardTargets.MODIFIER:
-				_grant_backing_for(target_id, ModifierEffects.duration_units(DataDB.get_modifier(target_id)))
+				RunPatron._grant_backing_for(self, target_id, ModifierEffects.duration_units(DataDB.get_modifier(target_id)))
 				applied.append({"kind": kind, "id": target_id, "delta": 0})
 			RewardTargets.SEGMENT:
-				var delta := _resolve_delta(resolved.get("delta")) + extra_delta
-				_apply_segment_delta(target_id, delta)
+				var delta := RunStance._resolve_delta(self, resolved.get("delta")) + extra_delta
+				RunStance._apply_segment_delta(self, target_id, delta)
 				applied.append({"kind": kind, "id": target_id, "delta": delta})
 			RewardTargets.SHOP_ITEM:
 				# A delta, when given, is how many; a bare "SH04" is one.
-				var count := maxi(_resolve_delta(resolved.get("delta")), 1)
-				add_item(target_id, count)
+				var count := maxi(RunStance._resolve_delta(self, resolved.get("delta")), 1)
+				RunInventory.add_item(self, target_id, count)
 				applied.append({"kind": kind, "id": target_id, "delta": count})
 			RewardTargets.STAGE_EFFECT:
-				_add_bonus(pending_stage_bonuses, target_id, _stage_effect_amount(resolved.get("delta")))
+				RunInventory._add_bonus(self, pending_stage_bonuses, target_id, RunInventory._stage_effect_amount(self, resolved.get("delta")))
 			_:
 				push_warning("GameState: reward/penalty target '%s' did not resolve to anything." % target_id)
 	return applied
@@ -4554,281 +3155,6 @@ func _choose_target(entry: Dictionary, chosen_target: String) -> Dictionary:
 # ---------------------------------------------------------------------------
 # The inventory (design/proposals/inventory.md)
 # ---------------------------------------------------------------------------
-
-func item_count(item_id: String) -> int:
-	return RunInventory.item_count(self, item_id)
-
-## The uses left on each held copy of an item, fewest first (Cameron, 2026-11-16).
-## Kept in step with the count held: a copy with no record (a starting item, a
-## coupon, a save from before uses) has full uses.
-func item_copies(item_id: String) -> Array[int]:
-	return RunInventory.item_copies(self, item_id)
-
-## Uses left on the copy the next use would spend (0 when none is held).
-func item_uses_left(item_id: String) -> int:
-	return RunInventory.item_uses_left(self, item_id)
-
-## Spends one use of an item (the most-used copy first). A copy with no uses left
-## is thrown away and a line says so in `staff_use_notes`. Returns true when a
-## copy wore out.
-func _spend_use(item_id: String) -> bool:
-	return RunInventory._spend_use(self, item_id)
-
-func _drop_copy_count(item_id: String) -> void:
-	RunInventory._drop_copy_count(self, item_id)
-
-## Adds up to `count` of an item, never past its Stack Cap. Returns how many
-## actually went in — a visitor's gift beyond the cap is lost, not banked.
-func add_item(item_id: String, count: int = 1) -> int:
-	return RunInventory.add_item(self, item_id, count)
-
-## Buys one item from the Supplies shop: the Ledger-style refusal first, then
-## every non-zero price (XP and/or Funds) is spent and announced, and the item
-## goes into the inventory. Returns the refusal, or "" when it went through.
-func buy_shop_item(item_id: String) -> String:
-	return RunInventory.buy_shop_item(self, item_id)
-
-## Rhetoric Training (Cameron, 2026-09-27) — where new cards come from.
-## SH09-SH11 (XP), each naming a "card_tier" in shop.json, and the free
-## Training Session Coupon (SH21).
-## A draw shows the player a card BEFORE they pay for it:
-##
-##   offer_random_card()  starts a draw: one random card of that tier the
-##                        player does not own yet, look 1. Nothing is paid.
-##                        A draw already in progress is returned as it is.
-##   pass_offered_card()  swaps it for another card of the same tier, look
-##                        2, then 3 — rules.json's card_training_looks (3).
-##   learn_offered_card() pays the item's price, adds exactly the card on
-##                        screen, and ends the draw.
-##
-## The last look cannot be passed and a draw cannot be walked away from
-## (Cameron, 2026-09-27: "must learn it") — seeing a card commits the
-## player to learning one of up to three. The draw is saved, so closing
-## the app does not reroll it; learning a card is what starts a fresh one.
-##
-## Each returns { "ok": bool, "message": String }; an ok offer or pass also
-## carries { "card_id", "look", "looks" } for the pop-up's "#/3" counter.
-func offer_random_card(item_id: String) -> Dictionary:
-	return RunInventory.offer_random_card(self, item_id)
-
-func pass_offered_card() -> Dictionary:
-	return RunInventory.pass_offered_card(self)
-
-## True while the card on screen is not the draw's last look, and there is
-## some other card of that tier to swap it for.
-func can_pass_offered_card() -> bool:
-	return RunInventory.can_pass_offered_card(self)
-
-## How many cards one draw may show — rules.json's card_training_looks.
-func card_training_looks() -> int:
-	return RunInventory.card_training_looks(self)
-
-func learn_offered_card() -> Dictionary:
-	return RunInventory.learn_offered_card(self)
-
-func _draw_result() -> Dictionary:
-	return RunInventory._draw_result(self)
-
-## Why a training session cannot be had right now, or "": the item's own
-## price and stock (Items.buy_refusal), then whether any card of its tier
-## is left to learn. Shared by the Office's row (to grey its button) and
-## both steps above.
-func card_training_refusal(item_id: String) -> String:
-	return RunInventory.card_training_refusal(self, item_id)
-
-func _card_training_refusal(item: Dictionary) -> String:
-	return RunInventory._card_training_refusal(self, item)
-
-## The card tier an item draws from: a coupon's Free Card Tier, else a
-## training session's Card Tier.
-func _draw_tier(item: Dictionary) -> int:
-	return RunInventory._draw_tier(self, item)
-
-## True for a Training Session Coupon: its draw costs nothing (the coupon was
-## the payment).
-func _is_free_draw(item: Dictionary) -> bool:
-	return RunInventory._is_free_draw(self, item)
-
-## Whether a Rhetoric Training draw from this item costs nothing (a coupon), so the offer can say so.
-func draw_is_free(item: Dictionary) -> bool:
-	return RunInventory.draw_is_free(self, item)
-
-func _unowned_cards_at_tier(tier: int) -> Array[String]:
-	return RunInventory._unowned_cards_at_tier(self, tier)
-
-## A shop item with a "level_tier" (none in the current Shop tab; the code is
-## kept and tested): the same on-purchase shape as
-## the old one-step random-card purchase, and for the same reason — pays, then
-## immediately unlocks one random not-yet-unlocked level of shop.json's
-## own "level_tier". Ledger.is_level_unlocked() (not a bare levels_unlocked
-## check) is what decides "not-yet-unlocked", so a level that is already
-## open for some other reason (its own unlock cost is 0) is correctly
-## never offered here.
-func buy_random_level(item_id: String) -> Dictionary:
-	return RunInventory.buy_random_level(self, item_id)
-
-## The Staff Training Consultancy Session (SH12): pays, then raises
-## staff_recruitment_tier by 1 — Ledger.staff_hire_refusal() is where that
-## actually opens up candidates. Refuses once every candidate's own
-## highest_tier is already open, rather than let a purchase do nothing.
-## The highest staff rank any candidate can reach (the Staff tab's own
-## Highest Tier), so a new tier added to the workbook raises the ceiling.
-func staff_recruitment_max() -> int:
-	return RunInventory.staff_recruitment_max(self)
-
-## True once recruitment has reached the top tier: the Staff Training
-## Consultancy Session leaves the Marketplace (Cameron, 2026-10-31).
-func staff_recruitment_maxed() -> bool:
-	return RunInventory.staff_recruitment_maxed(self)
-
-func buy_staff_recruitment_tier(item_id: String) -> Dictionary:
-	return RunInventory.buy_staff_recruitment_tier(self, item_id)
-
-## The Fund Limit Increase Petition (SH13): pays, then permanently raises how
-## high Funds can go by the item's own "funds_cap_increase" — repeatable
-## until the player's own current cap (rules.json's funds_starting_cap
-## plus every funds_cap_bonus bought so far) reaches the hard ceiling
-## (sanban.json's own Funds "max", 1,000,000). See _sanban_row(), where
-## funds_cap_bonus is actually applied.
-## The Balance levers with the deck size raised by any expansions bought, for
-## everything that checks or builds the player's own deck.
-func deck_balance() -> Dictionary:
-	return RunInventory.deck_balance(self)
-
-## How many cards the player's deck holds now.
-func deck_size() -> int:
-	return RunInventory.deck_size(self)
-
-## True once deck expansions have been bought the most times allowed (Balance
-## "Deck Expansion: Maximum Purchases"): the item leaves the Marketplace.
-func deck_expansion_maxed() -> bool:
-	return RunInventory.deck_expansion_maxed(self)
-
-## A deck expansion: pays, then the deck holds `deck_size_increase` more cards
-## for the rest of the run. Owned cards not yet in the deck fill the new
-## slots at once, so the deck stays legal; it is refused when there are not
-## enough of them. Returns { ok, message }.
-func buy_deck_expansion(item_id: String) -> Dictionary:
-	return RunInventory.buy_deck_expansion(self, item_id)
-
-## True once the Funds limit has reached the hard ceiling, so no petition can
-## raise it further (2026-11-11, Cameron: the Marketplace then stops listing it).
-func funds_cap_maxed() -> bool:
-	return RunInventory.funds_cap_maxed(self)
-
-func buy_funds_cap(item_id: String) -> Dictionary:
-	return RunInventory.buy_funds_cap(self, item_id)
-
-## Uses one item from the Office. Its standing effects (boosters, segments,
-## modifiers) apply now; its stage effects wait for the next stage, or the
-## whole next level when its Duration is "Level".
-##
-## `chosen_target` is which of a Player Choice item's pool to use — required
-## the moment Items.is_player_choice(item) is true; left empty first, this
-## returns { "ok": false, "needs_choice": true } instead of a refusal, which
-## tells the UI to open the picker and call this again with the answer,
-## rather than a reason to show the player.
-##
-## Returns { "ok": bool, "message": String } or { "ok": false, "needs_choice": true }.
-## Why an item that hosts an event cannot be used at the office the player stands in, or "" (the dinner is locked to the
-## Capitol and the walking tour to the District, by the Hosted Events tab's Location).
-func item_office_refusal(item: Dictionary) -> String:
-	return RunInventory.item_office_refusal(self, item)
-
-func use_item_in_office(item_id: String, chosen_target: String = "") -> Dictionary:
-	return RunInventory.use_item_in_office(self, item_id, chosen_target)
-
-## Why an item that takes `hours` cannot be used now, as a sentence; "" when it can.
-## Why an Office item that takes hours (the dinner, the walking tour) cannot be
-## used right now for lack of time, else blank. The item pop-up shows it on a
-## disabled Use button (2026-11-12, Cameron).
-func item_hours_refusal(item: Dictionary) -> String:
-	return RunInventory.item_hours_refusal(self, item)
-
-## The hours using an item takes: its Shop Hours cell, or for a coaching coupon the hours of its tier's session.
-func _item_hours(item: Dictionary) -> int:
-	return RunInventory._item_hours(self, item)
-
-## The hours a Rhetoric Training session of `tier` takes (Balance: Rhetoric Training: Hours Per Tier, times the tier).
-func training_hours(tier: int) -> int:
-	return RunInventory.training_hours(self, tier)
-
-func _hours_refusal(hours: int) -> String:
-	return RunInventory._hours_refusal(self, hours)
-
-## What happens after a gathering: its hours pass, and hosting the organization
-## `chosen_target` may reveal a level. Returns the sentences to add to the
-## item's message ("" when there is nothing to add).
-func _after_gathering(hours: int, chosen_target: String) -> String:
-	return RunInventory._after_gathering(self, hours, chosen_target)
-
-## Hosting `org_id` reveals the first hidden level naming it as its Host Org.
-## Returns that level's name, or "" when there is none left.
-func reveal_by_hosting(org_id: String) -> String:
-	return RunInventory.reveal_by_hosting(self, org_id)
-
-## Uses one item during a stage. Its stage effects land on the battle now
-## (BattleEngine.use_item(), which also enforces Uses Per Turn); a level
-## buff keeps running for the rest of the level too. Standing effects apply
-## now, the same as in the Office. Nothing is taken from the inventory if
-## the battle refuses.
-##
-## `chosen_target` — see use_item_in_office()'s own note; the same
-## needs_choice contract applies here.
-func use_item_in_stage(item_id: String, engine: BattleEngine, chosen_target: String = "") -> Dictionary:
-	return RunInventory.use_item_in_stage(self, item_id, engine, chosen_target)
-
-## Everything item-driven the next stage starts with: the level's running
-## buffs plus anything used in the Office for "the next stage", which is
-## spent by asking. { "ENERGY": 2, ... }.
-func take_item_bonuses_for_stage() -> Dictionary:
-	return RunInventory.take_item_bonuses_for_stage(self)
-
-## Why a choice's commitments (Commitments.gd) cannot be paid now, in words,
-## or "" when they can (2026-10-31).
-func commitment_refusal(list: Array) -> String:
-	return RunInventory.commitment_refusal(self, list)
-
-## A choice's text with what it costs, e.g. "Commission a study (30,000円)".
-func commitment_label(text: String, list: Array) -> String:
-	return RunInventory.commitment_label(self, text, list)
-
-## What to tell the player once a choice's commitments have been paid: the hours
-## that passed on the spot, then each line pay_commitments() returned (the
-## promise made, Funds spent, an item handed over). Office Hours used to drop
-## all of it, so an hour could pass or a promise be made without a word
-## (2026-11-02).
-func commitment_note(list: Array, paid_lines: Array[String]) -> String:
-	return RunInventory.commitment_note(self, list, paid_lines)
-
-## Pays a choice's commitments: the hours pass, the Funds are spent, the items
-## are handed over. Returns lines for a result screen.
-func pay_commitments(list: Array, source: String = "", fallback_org: String = "", terms: Dictionary = {}, location: String = "") -> Array[String]:
-	return RunInventory.pay_commitments(self, list, source, fallback_org, terms, location)
-
-## One whole copy leaves the inventory (handed over, promised, given away): the
-## copy with the fewest uses left, whatever it had left.
-func _take_item(item_id: String) -> void:
-	RunInventory._take_item(self, item_id)
-
-## An item's stage-effect entries as [ { "token", "amount" } ], each pool
-## picked and each range rolled once, here, at the moment of use.
-func _resolve_stage_effects(entries: Array) -> Array:
-	return RunInventory._resolve_stage_effects(self, entries)
-
-## A stage effect written bare ("ENERGY") means +1 — the natural reading,
-## unlike a booster target where a bare ID has no amount to apply.
-func _stage_effect_amount(delta: Variant) -> int:
-	return RunInventory._stage_effect_amount(self, delta)
-
-func _add_bonus(bonuses: Dictionary, token: String, amount: int) -> void:
-	RunInventory._add_bonus(self, bonuses, token, amount)
-
-## The sum of an item's Bonus 1/2/3 rows whose named Staff role is hired at
-## or above that row's Min Tier — 0 where nobody qualifies. Cameron,
-## 2026-09-25: SH01-03 work without the role; having it layers this on top.
-func _staff_bonus_total(item: Dictionary) -> int:
-	return RunInventory._staff_bonus_total(self, item)
 
 
 ## The first organization a reward list raises, or "" (who a promise is owed to
@@ -5045,7 +3371,7 @@ func record_bill_flip(bill_id: String) -> void:
 	if bill_id.is_empty() or bills_flipped_by_influence.has(bill_id):
 		return
 	bills_flipped_by_influence.append(bill_id)
-	apply_awareness_delta("national", Levers.whole("awareness_flipped_bill_national"))
+	RunAwareness.apply_delta(self, "national", Levers.whole("awareness_flipped_bill_national"))
 
 
 ## An Act whose bill passed, or was rejected by 51 or more Nay votes, never comes
@@ -5069,7 +3395,7 @@ func record_absent_vote_if_lost_act() -> void:
 	var level_id := str(level_runner.level.get("level_id", ""))
 	if DataDB.is_runtime_level(level_id):
 		return
-	var source := level_bill()
+	var source := RunStance.level_bill(self)
 	if source.is_empty() or StatuteBook.has_bill(statute_book, str(source.get("bill_id", ""))):
 		return
 	var bill := BattleSetup.enriched_floor_vote(source)
@@ -5108,14 +3434,14 @@ func record_floor_vote(bill: Dictionary, result: Dictionary, choice: String, abs
 	var level_id := ""
 	if level_runner != null:
 		level_id = str(level_runner.level.get("level_id", ""))
-	var law := StatuteBook.entry(bill, result, choice, level_id, levels_completed_count, absent, campaign_today())
+	var law := StatuteBook.entry(bill, result, choice, level_id, levels_completed_count, absent, RunCampaign.campaign_today(self))
 	statute_book.append(law)
-	codex_sync_laws()
-	_apply_law_effect_rows(StatuteBook.effects_for(
+	RunCodex.codex_sync_laws(self)
+	RunStance._apply_law_effect_rows(self, StatuteBook.effects_for(
 		DataDB.law_effects, bill_id, bool(law["passed"]), StatuteBook.ONCE))
 	_apply_party_tier_lean(bill_id, bool(law["passed"]))
 	if patron_requests.has(bill_id):
-		_resolve_patron_vote(bill_id, bool(law["passed"]))
+		RunPatron._resolve_patron_vote(self, bill_id, bool(law["passed"]))
 
 
 ## Party-tier organisations (Party Headquarters, Party Faction) answer to
@@ -5155,99 +3481,11 @@ func _apply_party_tier_lean(bill_id: String, passed: bool) -> void:
 # A bill level's stance (BillStance, 2026-10-18)
 # ---------------------------------------------------------------------------
 
-## The Floor Vote bill the level in progress votes on ({} when it has none).
-func level_bill() -> Dictionary:
-	return RunStance.level_bill(self)
-
-## Records the lean picked on the Level Intro screen. Ignored for a bill with
-## nobody on either side to hear it.
-func set_bill_lean(bill_id: String, lean: String) -> void:
-	RunStance.set_bill_lean(self, bill_id, lean)
-
-func stance_lean() -> String:
-	return RunStance.stance_lean(self)
-
-## { "supporters": [...], "opponents": [...] } for the stance's bill. Party
-## Bodies are left out: they follow your party, not the bill's Law Effects.
-func stance_sides() -> Dictionary:
-	return RunStance.stance_sides(self)
-
-func _party_tier_booster_ids() -> Array:
-	return RunStance._party_tier_booster_ids(self)
-
-## The Balance numbers BillStance.vote() reads.
-func stance_config() -> Dictionary:
-	return RunStance.stance_config(self)
-
-## A stage's booster tally with the rhetoric rule applied: answers that would
-## please an organization on the side against your lean count for less. A copy;
-## the same tally the Outcome panel and the preview read.
-## The organisations whose backing the player owns (each owned modifier's
-## trigger organisations). Their tastes in rhetoric show on the battle screen.
-func backed_booster_ids() -> Array[String]:
-	return RunStance.backed_booster_ids(self)
-
-func stance_adjust_tally(tally: Dictionary) -> Dictionary:
-	return RunStance.stance_adjust_tally(self, tally)
-
-func _stance_bill_name() -> String:
-	return RunStance._stance_bill_name(self)
-
-## Winning a Combat stage in a bill level: the side against your lean loses,
-## your own side gains. What the far side lost is remembered, because a switch
-## at the vote can win a quarter of it back.
-func _apply_stance_win_drift() -> void:
-	RunStance._apply_stance_win_drift(self)
-
-## Your own vote on the stance's bill: moves its supporters and opponents, and
-## prices a switch (the side you leave loses more, the side you join wins a
-## little back, Party support moves). Returns BillStance.vote()'s result, or {}
-## when there is no stance or it was already applied.
-func apply_stance_vote(choice: String) -> Dictionary:
-	return RunStance.apply_stance_vote(self, choice)
-
-## What voting `choice` would do under the current stance, without doing it
-## (the vote screen's preview and apply_stance_vote() share this). { } with no
-## stance.
-func preview_stance_vote(choice: String) -> Dictionary:
-	return RunStance.preview_stance_vote(self, choice)
-
-## What winning a Combat stage would do to the stance's stakeholders, for the
-## Outcome panel. { } with no stance.
-func stance_drift_preview() -> Dictionary:
-	return RunStance.stance_drift_preview(self)
-
-## What LawGate reads: { bill_id: { "result", "day" } } for every decided bill (After Law cells on scenes, events and levels).
-func law_facts() -> Dictionary:
-	return RunStance.law_facts(self)
-
-## bill_id -> "passed"/"failed", for Office Notices and the Ticker.
-func law_statuses() -> Dictionary:
-	return RunStance.law_statuses(self)
-
-## Applies Law Effects rows: their Effects cell through the same reward path
-## shop items and visitors use (boosters, segments, modifiers, items), and
-## their meta and XP columns as rewards, so Your Record shows the change.
-func _apply_law_effect_rows(rows: Array) -> void:
-	RunStance._apply_law_effect_rows(self, rows)
-
-## Every segment favorability change goes through here, clamped 0-100
-## (segments.json carries no range of its own).
-func _apply_segment_delta(segment_id: String, delta: int) -> void:
-	RunStance._apply_segment_delta(self, segment_id, delta)
-
-## A target_delta_list entry's delta, resolved to a real number: null is no
-## magnitude (0), a plain number passes through, and a {"min","max"} range is
-## rolled — unseeded, the same as every other range roll in the game
-## (_roll_range() itself, BattleSetup._opponent_count()).
-func _resolve_delta(delta: Variant) -> int:
-	return RunStance._resolve_delta(self, delta)
-
 
 ## Clears the level, on the way back to the Office.
 func end_level() -> void:
 	level_runner = null
-	_resume_promise_deadlines()
+	RunPromises._resume_promise_deadlines(self)
 	patron_runtime = {}
 	scene_runtime = {}
 	bill_assist = BillAssist.empty()
@@ -5255,7 +3493,7 @@ func end_level() -> void:
 	# Level buffs belong to the level; nothing else here to clear, since
 	# finish_stage() already reset the purchase counts when it concluded.
 	level_bonuses = {}
-	_arrive_after_level()
+	RunOffices._arrive_after_level(self)
 
 
 ## Throws away a level in progress without recording a win, a loss, or a
@@ -5286,11 +3524,11 @@ func abandon_level() -> void:
 	scene_runtime = {}
 	bill_assist = BillAssist.empty()
 	level_runner = null
-	_resume_promise_deadlines()
+	RunPromises._resume_promise_deadlines(self)
 	bill_stance = {}
 	level_bonuses = {}
 	shop_bought_this_level = {}
-	_arrive_after_level()
+	RunOffices._arrive_after_level(self)
 
 
 func _conclude_level_items() -> void:
@@ -5301,74 +3539,6 @@ func _conclude_level_items() -> void:
 # ---------------------------------------------------------------------------
 # Patron Bills (2026-10-19)
 # ---------------------------------------------------------------------------
-
-## Patron bills that are due now: standing high enough, not yet asked, a
-## Flagship only after its organization's Favor is resolved. Step 4's Requests
-## block reads this; it moves nothing.
-func patron_bills_due() -> Array:
-	return RunPatron.patron_bills_due(self)
-
-## Starts the countdown for every request that has just become due (idempotent).
-func arm_patron_requests() -> void:
-	RunPatron.arm_patron_requests(self)
-
-## The requests the Requests block shows right now, oldest first: those whose
-## countdown has run out, plus any returned to the queue, up to
-## `patron_requests_waiting_at_once`. Requests that cannot be composed (every
-## alternative already law) are left out. Moves nothing but the countdown.
-func patron_requests_shown() -> Array:
-	return RunPatron.patron_requests_shown(self)
-
-## Accepts a patron bill (optionally amended) and starts its level. Returns
-## false, changing nothing, when a level is already running or the bill cannot
-## be composed. `replace`/`with_id` are an Amend swap, both blank for none.
-func start_patron_level(patron_bill_id: String, replace: String = "", with_id: String = "") -> bool:
-	return RunPatron.start_patron_level(self, patron_bill_id, replace, with_id)
-
-## Declines a request: the organization's standing drops and the request is
-## gone for the run.
-func decline_patron_bill(patron_bill_id: String) -> void:
-	RunPatron.decline_patron_bill(self, patron_bill_id)
-
-## The vote on a patron bill has happened: standing moves for the patron, the
-## ally and the organizations the bill hurts, the components' own effects
-## apply, and a passed bill's components become law.
-func _resolve_patron_vote(patron_bill_id: String, passed: bool) -> void:
-	RunPatron._resolve_patron_vote(self, patron_bill_id, passed)
-
-## Why a bill of `ids` cannot be drafted now ("" when it can).
-func draft_refusal(ids: Array, extra_visit: bool = false) -> String:
-	return RunPatron.draft_refusal(self, ids, extra_visit)
-
-## The Marketplace item that raises the Funds limit (the one with a Funds Cap Increase), by name.
-func funds_cap_item_name() -> String:
-	return RunPatron.funds_cap_item_name(self)
-
-## Drafts a bill from `ids`: pays the cost, files it as a runtime patron row
-## and starts its level. False (nothing paid) when it cannot be drafted.
-func start_draft(ids: Array, extra_visit: bool = false) -> bool:
-	return RunPatron.start_draft(self, ids, extra_visit)
-
-## A passed Flagship gives the patron's backing for free for a while, using the
-## same clock-expiry machinery as a timed backing.
-func _grant_free_backing(org: String, units: int) -> void:
-	RunPatron._grant_free_backing(self, org, units)
-
-## Gives a backing for free, for `units` of the clock (0 = for good). One
-## already held on a timer keeps the later of its own expiry and this grant's
-## (Cameron, 2026-10-31); one held for good stays held for good.
-func _grant_backing_for(mod_id: String, units: int) -> void:
-	RunPatron._grant_backing_for(self, mod_id, units)
-
-## A patron level ended. If the vote never happened (a stage lost ended the
-## level first) the request returns once; a second time it lapses.
-func _conclude_patron_level() -> void:
-	RunPatron._conclude_patron_level(self)
-
-## Re-files every composed bill (and the level in progress) with DataDB after a
-## load, so the statute book can name them and a resumed level finds its bill.
-func _register_saved_patron_bills() -> void:
-	RunPatron._register_saved_patron_bills(self)
 
 
 ## A story about the player's sponsored legislation starts running on the
@@ -5388,11 +3558,11 @@ func active_news() -> Array:
 ## What ticker rows and Office notices test their conditions against: the
 ## laws on the books, plus "news:<key>" for each story running.
 func ticker_facts() -> Dictionary:
-	var facts := law_statuses()
+	var facts := RunStance.law_statuses(self)
 	for key: Variant in active_news():
 		facts["news:%s" % str(key)] = "active"
 	# Today, for ticker lines gated to days or dates (OfficeTicker.calendar_met).
-	var cfg := calendar_config()
+	var cfg := RunCalendar.calendar_config(self)
 	facts["today"] = WeekCalendar.today_number(calendar, cfg)
 	facts["weekday"] = WeekCalendar.weekday_index(calendar, cfg)
 	facts["office"] = office_location   # a notice or a line can belong to one office (2026-11-20)
@@ -5470,10 +3640,10 @@ func _won_over_member() -> void:
 ## The party a lobbyist room's flipped vote would come from: the one with the most seats outside the player's lean on the level's
 ## bill ("" when there is no bill or no such seat). The result panel names it before the stage is counted.
 func lobbyist_flip_party() -> String:
-	var bill := level_bill()
+	var bill := RunStance.level_bill(self)
 	if bill.is_empty():
 		return ""
-	return LobbyistFlip.party_for_flip(bill.get("positions", []) as Array, LobbyistFlip.pick_for_lean(stance_lean()))
+	return LobbyistFlip.party_for_flip(bill.get("positions", []) as Array, LobbyistFlip.pick_for_lean(RunStance.stance_lean(self)))
 
 
 ## One vote comes round: a won-over seat, the same kind a member visit gives (Lobbyist Flip: Seats in Balance).
@@ -5498,22 +3668,6 @@ func skip_member_visit() -> void:
 # ---------------------------------------------------------------------------
 # The lobbyist trade (influence building step C, 2026-10-19)
 # ---------------------------------------------------------------------------
-
-## The trade in progress, or {} (the level's own dictionary, so changes are saved).
-## The lobbyist trade's logic moved to scripts/run/RunTrade.gd (2026-12-23); these forward to it.
-func current_trade() -> Dictionary:
-	return RunTrade.current_trade(self)
-
-
-## The player met the lobbyist (or refused to) and no deal was made (see RunTrade). Returns {"seats", "party_id"}.
-func conclude_trade_without_deal(refused: bool) -> Dictionary:
-	return RunTrade.conclude_without_deal(self, refused)
-
-
-## A deal: `dropped_id` leaves the bill and the chosen `rewards` are paid, if `leverage` covers them
-## (see RunTrade). Returns {"ok", "gains", "dropped"}; ok is false, and nothing changes, when the deal is not allowed.
-func conclude_trade_deal(dropped_id: String, rewards: Array, leverage: int) -> Dictionary:
-	return RunTrade.conclude_deal(self, dropped_id, rewards, leverage)
 
 
 ## Which stage a checkpoint belongs to: the level, the place in it and the
@@ -5568,91 +3722,5 @@ func stage_checkpoint_key() -> String:
 # "mixed" level has its trips built in and charges them with its own hours.
 # The rules are in Offices and Travel (pure); this is the run's side of them.
 # ---------------------------------------------------------------------------
-
-## The town or neighborhood of this protagonist's District office ("Noheji"); "" if the data has none.
-func district_office_name() -> String:
-	return RunOffices.district_office_name(self)
-
-## One-way hours for `mode` for this protagonist; -1 when they do not have that mode.
-func trip_hours(mode: String = Travel.PASS) -> int:
-	return RunOffices.trip_hours(self, mode)
-
-## The modes this player can travel by now: the member's rail pass always, and a paid train ticket or this
-## protagonist's fast mode (a private car, or a plane ticket for PC04) while they hold one.
-func travel_modes() -> Array[String]:
-	return RunOffices.travel_modes(self)
-
-## Whether a Shop item is sold to this protagonist (Offered For blank means everyone).
-func item_offered(item: Dictionary) -> bool:
-	return RunOffices.item_offered(self, item)
-
-## The Shop item that pays for a travel mode, or "" for the rail pass (free) and a mode nothing pays for.
-func travel_item_id(mode: String) -> String:
-	return RunOffices.travel_item_id(self, mode)
-
-## How many trips by `mode` the player has paid for (tickets held).
-func travel_tickets(mode: String) -> int:
-	return RunOffices.travel_tickets(self, mode)
-
-## Pays for `uses` trips by `mode`: that many tickets are handed over, and each use applies the ticket's own
-## standing grants (the paid train ticket: +2 with three organizations). The rail pass costs nothing.
-func _use_travel_tickets(mode: String, uses: int) -> void:
-	RunOffices._use_travel_tickets(self, mode, uses)
-
-## An encounter on the train, or "": one trip in `travel_encounter_one_in` by the rail pass or a paid ticket (a car
-## or a plane skips it). Real-click tests turn chance events off with COP_NO_RANDOM_EVENTS.
-func roll_travel_encounter(mode: String) -> String:
-	return RunOffices.roll_travel_encounter(self, mode)
-
-## The encounter a trip just brought, said once and forgotten ("" when none).
-func take_travel_encounter() -> String:
-	return RunOffices.take_travel_encounter(self)
-
-## Why a trip cannot be taken now, as a sentence; "" when it can.
-func travel_refusal(mode: String = Travel.PASS) -> String:
-	return RunOffices.travel_refusal(self, mode)
-
-## Takes the trip: spends its hours (so promise deadlines keep running, as decided), crosses to the other
-## office and saves. False, changing nothing, when it is refused.
-func travel(mode: String = Travel.PASS) -> bool:
-	return RunOffices.travel(self, mode)
-
-## True when `level` (or anything with a Location) can be started where the player stands.
-func level_at_this_office(level: Dictionary) -> bool:
-	return RunOffices.level_at_this_office(self, level)
-
-## Why `level` cannot start at this office, as a sentence; "" when it can.
-func level_office_refusal(level: Dictionary) -> String:
-	return RunOffices.level_office_refusal(self, level)
-
-## The hours a level's built-in trips add at `mode` (0 when it has none).
-func level_trip_hours(level: Dictionary, mode: String = Travel.PASS) -> int:
-	return RunOffices.level_trip_hours(self, level, mode)
-
-## A level's own hours plus its built-in trips at `mode`: what it takes from the week.
-func level_total_hours(level: Dictionary, mode: String = Travel.PASS) -> int:
-	return RunOffices.level_total_hours(self, level, mode)
-
-## Why a level's trips cannot be paid by `mode`: fewer tickets than trips. "" for the rail pass or enough tickets.
-func level_travel_refusal(level: Dictionary, mode: String) -> String:
-	return RunOffices.level_travel_refusal(self, level, mode)
-
-## The ways to pay for a mixed level's trips, for the briefing's row: [ { mode, hours, enough } ].
-func level_travel_options(level: Dictionary) -> Array:
-	return RunOffices.level_travel_options(self, level)
-
-## Charges a level's built-in trips as it begins: their hours come off the week, and the level remembers where
-## the player started and how many trips it has, so it can end them at the right office. Call before begin_level.
-func pay_level_travel(level: Dictionary, mode: String = Travel.PASS) -> void:
-	RunOffices.pay_level_travel(self, level, mode)
-
-## A level that had built-in trips is over (or abandoned): the player is where its trips left them.
-func _arrive_after_level() -> void:
-	RunOffices._arrive_after_level(self)
-
-## A Dated event that belongs to one office opens the week there: the player is taken to it, at the Balance
-## row's hours (0 = free). True when it moved them.
-func arrive_for_event(event: Dictionary) -> bool:
-	return RunOffices.arrive_for_event(self, event)
 
 

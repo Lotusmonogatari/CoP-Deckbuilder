@@ -117,16 +117,16 @@ func test_a_weighted_pick_follows_the_roll() -> void:
 
 
 func test_arranging_an_event_charges_its_price() -> void:
-	assert_true(GameState.start_event("EV32"))
+	assert_true(RunEvents.start_event(GameState, "EV32"))
 	assert_eq(int(GameState.meta["Funds"]), 180000)
 	GameState.meta["Funds"] = 100
-	assert_false(GameState.start_event("EV32"), "cannot afford it")
+	assert_false(RunEvents.start_event(GameState, "EV32"), "cannot afford it")
 	assert_eq(int(GameState.meta["Funds"]), 100)
 
 
 func test_a_choice_applies_its_rewards_and_spends_the_hours() -> void:
 	GameState.awareness = {"district": 20, "national": 10}
-	var result := GameState.apply_event_choice("EV32", "A")
+	var result := RunEvents.apply_event_choice(GameState, "EV32", "A")
 	assert_true(result["ok"])
 	assert_eq(int(GameState.calendar["hours"]), 2)
 	assert_gte(int(GameState.awareness["district"]), 22)
@@ -137,16 +137,16 @@ func test_a_choice_applies_its_rewards_and_spends_the_hours() -> void:
 
 func test_a_choice_with_a_price_needs_the_money() -> void:
 	GameState.meta["Funds"] = 1000
-	assert_false(GameState.apply_event_choice("EV31", "C")["ok"], "the whole week of spots costs 10,000")
+	assert_false(RunEvents.apply_event_choice(GameState, "EV31", "C")["ok"], "the whole week of spots costs 10,000")
 	assert_eq(int(GameState.calendar["hours"]), 0, "nothing happened")
 	GameState.meta["Funds"] = 15000
-	assert_true(GameState.apply_event_choice("EV31", "C")["ok"])
+	assert_true(RunEvents.apply_event_choice(GameState, "EV31", "C")["ok"])
 
 
 func test_a_choice_can_reveal_a_level_that_stays_hidden_until_then() -> void:
 	var level := DataDB.get_level("LV35")
 	assert_false(GameState.is_level_discovered(level), "LV35 needs discovering")
-	var result := GameState.apply_event_choice("EV17", "A")
+	var result := RunEvents.apply_event_choice(GameState, "EV17", "A")
 	assert_ne(str(result["revealed"]), "")
 	assert_true(GameState.is_level_discovered(level))
 	assert_true(GameState.discovered_levels.has("LV35"))
@@ -159,7 +159,7 @@ func test_ordinary_levels_are_always_discovered() -> void:
 func test_a_quiet_roll_consumes_the_chance() -> void:
 	DataDB.balance["event_random_chance_percent"] = 0
 	GameState.event_roll_due = true
-	assert_eq(GameState.roll_random_event(), "")
+	assert_eq(RunEvents.roll_random_event(GameState), "")
 	assert_false(GameState.event_roll_due)
 	DataDB.balance["event_random_chance_percent"] = 35
 
@@ -185,19 +185,19 @@ func test_the_overdue_reminder_only_arrives_while_dues_are_owed() -> void:
 
 func test_paying_part_of_the_dues_writes_down_the_carried_balance() -> void:
 	GameState.dues_balance = 100000
-	var result := GameState.apply_event_choice("EV44", "A")
+	var result := RunEvents.apply_event_choice(GameState, "EV44", "A")
 	assert_true(result["ok"])
 	assert_eq(GameState.dues_balance, 70000)
 	assert_eq(int(GameState.meta["Funds"]), 190000, "the choice costs 10,000")
 	GameState.dues_balance = 10000
 	GameState.event_last_at = {}
-	GameState.apply_event_choice("EV44", "A")
+	RunEvents.apply_event_choice(GameState, "EV44", "A")
 	assert_eq(GameState.dues_balance, 0, "never below nothing")
 
 
 func test_a_dues_change_does_nothing_when_nothing_is_owed() -> void:
 	GameState.dues_balance = 0
-	var result := GameState.apply_event_choice("EV45", "A")
+	var result := RunEvents.apply_event_choice(GameState, "EV45", "A")
 	assert_eq(GameState.dues_balance, 0)
 	for line: String in result["lines"]:
 		assert_false(line.begins_with("Dues owed"))
@@ -226,17 +226,17 @@ func test_the_prime_ministers_address_opens_parliament_on_october_15() -> void:
 	# the second week's Friday before.
 	GameState.dated_events_done = []
 	GameState.calendar = {"week": 0, "phase": "work", "hours": 39}
-	assert_eq(GameState.due_dated_event(), "", "Friday 18.10.05")
+	assert_eq(RunScenes.due_dated_event(GameState), "", "Friday 18.10.05")
 	GameState.calendar = {"week": 0, "phase": "weekend", "hours": 0}
-	assert_eq(GameState.due_dated_event(), "", "the weekend before")
+	assert_eq(RunScenes.due_dated_event(GameState), "", "the weekend before")
 	GameState.calendar = {"week": 1, "phase": "work", "hours": 0}
-	assert_eq(GameState.due_dated_event(), "", "Monday 18.10.08: parliament has not opened")
+	assert_eq(RunScenes.due_dated_event(GameState), "", "Monday 18.10.08: parliament has not opened")
 	GameState.calendar = {"week": 1, "phase": "work", "hours": 39}
-	assert_eq(GameState.due_dated_event(), "", "Friday 18.10.12")
+	assert_eq(RunScenes.due_dated_event(GameState), "", "Friday 18.10.12")
 	GameState.calendar = {"week": 2, "phase": "work", "hours": 0}
-	assert_eq(GameState.due_dated_event(), "EV47", "Monday 18.10.15, the first thing in the week")
-	assert_true(GameState.apply_event_choice("EV47", "A")["ok"])
-	assert_eq(GameState.due_dated_event(), "", "played once")
+	assert_eq(RunScenes.due_dated_event(GameState), "EV47", "Monday 18.10.15, the first thing in the week")
+	assert_true(RunEvents.apply_event_choice(GameState, "EV47", "A")["ok"])
+	assert_eq(RunScenes.due_dated_event(GameState), "", "played once")
 	assert_true(GameState.dated_events_done.has("EV47"))
 	assert_true((GameState.to_save()["dated_events_done"] as Array).has("EV47"))
 
@@ -255,6 +255,6 @@ func test_the_address_has_no_choice_that_needs_the_district() -> void:
 
 
 func test_the_speaker_is_found_by_the_titles_column() -> void:
-	var speaker := GameState.event_speaker("EV47")
+	var speaker := RunScenes.event_speaker(GameState, "EV47")
 	assert_eq(str(speaker.get("opp_id", "")), "OP10")
-	assert_true(GameState.event_speaker("EV31").is_empty(), "an event with no speaker")
+	assert_true(RunScenes.event_speaker(GameState, "EV31").is_empty(), "an event with no speaker")

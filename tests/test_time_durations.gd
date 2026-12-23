@@ -23,29 +23,29 @@ func _as_timed(units: int) -> void:
 
 func test_a_timed_item_used_in_the_office_runs_until_its_units_are_up() -> void:
 	_as_timed(10)
-	GameState.add_item("SH15", 1)
+	RunInventory.add_item(GameState, "SH15", 1)
 	GameState.time_units = 100
-	var used := GameState.use_item_in_office("SH15")
+	var used := RunInventory.use_item_in_office(GameState, "SH15")
 	assert_true(used["ok"])
 	GameState.time_units = 105
-	assert_eq(int(GameState.take_item_bonuses_for_stage().get("ENERGY", 0)), 1, "still running")
-	assert_eq(int(GameState.take_item_bonuses_for_stage().get("ENERGY", 0)), 1, "runs across stages, not once")
+	assert_eq(int(RunInventory.take_item_bonuses_for_stage(GameState).get("ENERGY", 0)), 1, "still running")
+	assert_eq(int(RunInventory.take_item_bonuses_for_stage(GameState).get("ENERGY", 0)), 1, "runs across stages, not once")
 	GameState.time_units = 110
-	assert_eq(int(GameState.take_item_bonuses_for_stage().get("ENERGY", 0)), 0, "ten units later it is over")
+	assert_eq(int(RunInventory.take_item_bonuses_for_stage(GameState).get("ENERGY", 0)), 0, "ten units later it is over")
 	assert_true(GameState.timed_bonuses.is_empty(), "and forgotten")
 
 
 func test_a_timed_item_does_not_use_up_the_levels_pending_buffs() -> void:
 	_as_timed(10)
-	GameState.add_item("SH15", 1)
-	GameState.use_item_in_office("SH15")
+	RunInventory.add_item(GameState, "SH15", 1)
+	RunInventory.use_item_in_office(GameState, "SH15")
 	assert_true(GameState.pending_level_bonuses.is_empty())
 	assert_true(GameState.pending_stage_bonuses.is_empty())
 
 
 func test_an_item_with_no_duration_units_behaves_as_before() -> void:
-	GameState.add_item("SH15", 1)
-	GameState.use_item_in_office("SH15")
+	RunInventory.add_item(GameState, "SH15", 1)
+	RunInventory.use_item_in_office(GameState, "SH15")
 	assert_eq(int(GameState.pending_level_bonuses.get("ENERGY", 0)), 1)
 	assert_true(GameState.timed_bonuses.is_empty())
 

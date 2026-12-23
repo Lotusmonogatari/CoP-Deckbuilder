@@ -141,7 +141,7 @@ func _start() -> void:
 		_fail()
 		return
 	_stage = GameState.level_runner.current_stage()
-	_trade = GameState.current_trade()
+	_trade = RunTrade.current_trade(GameState)
 	if _stage.is_empty() or _trade.is_empty():
 		_fail()
 		return
@@ -362,7 +362,7 @@ func _on_continue() -> void:
 		else:
 			_show_round()
 	elif _phase == "package":
-		var result := GameState.conclude_trade_deal(_dropped_id, _chosen, _leverage)
+		var result := RunTrade.conclude_deal(GameState, _dropped_id, _chosen, _leverage)
 		if not bool(result.get("ok", false)):
 			return
 		_show_deal_done(result)
@@ -378,7 +378,7 @@ func _on_walk_away() -> void:
 # ---------------------------------------------------------------------------
 
 func _finish_without_deal(refused: bool) -> void:
-	var result := GameState.conclude_trade_without_deal(refused)
+	var result := RunTrade.conclude_without_deal(GameState, refused)
 	_phase = "done"
 	_walk_away.visible = false
 	var cost := Text.say("trade.cost_seats", {"count": int(result["seats"])}) if int(result["seats"]) > 0 else Text.say("trade.cost_none")

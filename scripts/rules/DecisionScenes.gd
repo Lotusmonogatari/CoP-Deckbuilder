@@ -165,7 +165,7 @@ static func due_day(scene: Dictionary, log: Dictionary, outcomes: Dictionary = {
 
 ## The day a sponsored level's deadline falls (2026-12-17): the level was unlocked by an answered scene whose answer opens it, and a deadline
 ## scene (Follow If `level_not_played`) follows that scene. -1 when no deadline is running: no such scene, the level has been played, or
-## the deadline scene has already come. `outcomes` is GameState.challenge_outcomes().
+## the deadline scene has already come. `outcomes` is RunCampaign.challenge_outcomes().
 static func level_deadline(scenes: Array, log: Dictionary, level_id: String, outcomes: Dictionary = {}) -> int:
 	for scene: Variant in scenes:
 		if not (scene is Dictionary):

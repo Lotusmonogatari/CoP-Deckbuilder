@@ -2,7 +2,7 @@ class_name WeekPaymentsView
 extends RefCounted
 ## End of Week Payments (P9, 2026-11-17): the breakdown the Office box opens on
 ## a tap and the week-over popup shows before its choice. Every number comes
-## from GameState.week_end_preview()["payments"], which is WeekPayments, the
+## from RunWeekEnd.week_end_preview()["payments"], which is WeekPayments, the
 ## same functions the week end settles with. Draws; decides nothing.
 
 

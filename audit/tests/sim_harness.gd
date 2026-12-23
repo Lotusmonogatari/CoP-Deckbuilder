@@ -140,7 +140,7 @@ func _equip(pc: String) -> void:
 	scored.sort_custom(func(a: Array, b: Array) -> bool: return a[0] > b[0])
 	var chosen: Array[String] = []
 	for entry: Array in scored:
-		if chosen.size() < GameState.deck_size():
+		if chosen.size() < RunInventory.deck_size(GameState):
 			chosen.append(str(entry[1]))
 	GameState.deck = chosen
 	for key: String in ["Constituency support", "Reputation", "Party support"]:
@@ -168,7 +168,7 @@ func _build_room_deck(engine: BattleEngine) -> void:
 	scored.sort_custom(func(a: Array, b: Array) -> bool: return a[0] > b[0])
 	var chosen: Array[String] = []
 	for entry: Array in scored:
-		if chosen.size() < GameState.deck_size():
+		if chosen.size() < RunInventory.deck_size(GameState):
 			chosen.append(str(entry[1]))
 	GameState.deck = chosen
 

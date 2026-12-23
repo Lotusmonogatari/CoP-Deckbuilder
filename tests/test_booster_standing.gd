@@ -97,7 +97,7 @@ func test_an_organization_nobody_dealt_with_drifts_toward_its_start() -> void:
 	GameState.booster_standing["BO09"] = 10
 	GameState.booster_standing["BO03"] = 50
 	GameState.booster_moved_in_period = {"BO03": true}
-	GameState._apply_neglect_decay()
+	RunWeekEnd._apply_neglect_decay(GameState)
 	assert_eq(int(GameState.booster_standing["BO05"]), 49)
 	assert_eq(int(GameState.booster_standing["BO09"]), 11)
 	assert_eq(int(GameState.booster_standing["BO03"]), 50, "dealt with since decay last ran, so left alone")

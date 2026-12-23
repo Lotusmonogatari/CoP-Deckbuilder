@@ -43,7 +43,7 @@ func test_the_tracks_have_a_switch_for_the_rail_pass_and_a_ticket_and_one_slider
 	var ticket := tracks.find_child("TrainMode_" + Travel.TICKET, true, false) as Button
 	if ticket != null:
 		assert_true(ticket.disabled, "with no ticket the paid ticket is greyed")
-		GameState.inventory[GameState.travel_item_id(Travel.TICKET)] = 2
+		GameState.inventory[RunOffices.travel_item_id(GameState, Travel.TICKET)] = 2
 		office._venues._redraw_station()
 		await get_tree().process_frame
 		tracks = office.get_node("StationTracksPanel")
@@ -66,7 +66,7 @@ func test_a_district_station_keeps_all_four_ways_on_one_screen() -> void:
 func test_pressing_a_way_opens_its_areas_with_its_own_vehicle_and_again_closes_them() -> void:
 	var office := await _office()
 	var fast := Travel.fast_mode(DataDB.balance, GameState.protagonist_id)
-	GameState.inventory[GameState.travel_item_id(fast)] = 2
+	GameState.inventory[RunOffices.travel_item_id(GameState, fast)] = 2
 	office._venues.show_venue("VN06")
 	var panel := office.get_node("VenuePanel")
 	(panel.find_child("TravelMode_" + fast, true, false) as Button).pressed.emit()

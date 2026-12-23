@@ -89,7 +89,7 @@ static func rumor_card(look: Dictionary, status: Dictionary, on_open: Callable) 
 
 ## The party whip's Directive for the week (Cameron, 2026-11-30): the whip's picture, who speaks and what they say, the goal, and beside the
 ## goal the live change in that organization's standing, coloured by whether it moves the way the Directive asks. `view` is
-## GameState.weekly_directive_view(). Draws only.
+## RunDirective.weekly_directive_view(). Draws only.
 static func directive_card(look: Dictionary, view: Dictionary) -> Control:
 	var card := OfficeFrameStyles.card(look, Text.say("directive.title"))
 	card.name = "DirectiveCard"

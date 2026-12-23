@@ -131,7 +131,7 @@ func test_an_organization_moved_since_the_last_tick_is_spared_neglect_decay_once
 	_two_organizations()
 	GameState.booster_moved_in_period = {"BO09": true}
 	GameState.time_units += interval
-	GameState._apply_neglect_decay()
+	RunWeekEnd._apply_neglect_decay(GameState)
 	assert_eq(int(GameState.booster_standing["BO09"]), 10, "dealt with, so left alone")
 	assert_lt(int(GameState.booster_standing["BO05"]), 50)
 

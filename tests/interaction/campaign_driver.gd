@@ -16,7 +16,7 @@ func _go_to(phase: String) -> void:
 		GameState.calendar = {"week": week, "phase": "work", "hours": 0}
 		var info := GameState.election_phase()
 		if str(info["phase"]) == phase and bool(info["player_runs"]):
-			GameState.campaign_last_poll = GameState.campaign_today()   # no poll card this morning (those have their own test)
+			GameState.campaign_last_poll = RunCampaign.campaign_today(GameState)   # no poll card this morning (those have their own test)
 			return
 
 
@@ -48,11 +48,11 @@ func _run() -> void:
 	_expect(venue.find_child("CampaignStatusCard", true, false) != null, "the Campaign Office opens with its status card")
 	_expect(venue.find_child("ActionsTab", true, false) != null and venue.find_child("StaffTab", true, false) != null and venue.find_child("VanTab", true, false) != null,
 		"three tabs: Actions, Staff, Van")
-	var hours := GameState.work_hours_left()
+	var hours := RunCalendar.work_hours_left(GameState)
 	await _press(venue.find_child("Do_campaign_fundraise", true, false))
 	var result := office.get_node("CampaignResultPanel") as Overlay
 	_expect(result.visible, "a result card tells what the action did")
-	_expect(GameState.work_hours_left() == hours - 4 and GameState.xp == 900 and GameState.campaign_capital == 500,
+	_expect(RunCalendar.work_hours_left(GameState) == hours - 4 and GameState.xp == 900 and GameState.campaign_capital == 500,
 		"four hours and 100 XP spent; the XP became campaign capital")
 	_expect(GameState.campaign_fund == 900000 + 60000, "Mustering pays half again: the fund gained 60,000円")
 	await _click(result.find_child("Back", true, false))
@@ -72,7 +72,7 @@ func _run() -> void:
 	var hire := venue.find_child("Hire_CS01", true, false) as Button
 	_expect(hire != null and not hire.disabled, "Hire is available")
 	await _press(hire)
-	_expect(not GameState.campaign_member("CS01").is_empty() and GameState.campaign_capital == 410, "the organizer is hired for 150 capital (400 + 100 + 60 - 150)")
+	_expect(not RunCampaign.campaign_member(GameState, "CS01").is_empty() and GameState.campaign_capital == 410, "the organizer is hired for 150 capital (400 + 100 + 60 - 150)")
 	await _click(venue.find_child("ActionsTab", true, false))
 	var funds := int(GameState.meta["Funds"])
 	var donate := venue.find_child("DonateButton", true, false) as Button
@@ -102,12 +102,12 @@ func _run() -> void:
 	GameState.meta["Party support"] = 100
 	GameState.booster_standing["BO32"] = 100
 	GameState.campaign_banners_shown = ["EC01:announcement", "EC01:campaign"]
-	GameState.campaign_last_poll = GameState.campaign_today()   # no poll this morning
+	GameState.campaign_last_poll = RunCampaign.campaign_today(GameState)   # no poll this morning
 	await _open_office()
 	office = get_tree().current_scene
 	var selection_card := office.get_node("CampaignCardPanel") as Overlay
 	_expect(selection_card.visible and selection_card.find_child("SelectionOutcome", true, false) != null, "the selection card shows on the morning the campaign opens")
-	_expect(not GameState.selection_of("EC01").is_empty(), "and the decision is kept")
+	_expect(not RunCampaign.selection_of(GameState, "EC01").is_empty(), "and the decision is kept")
 	await _click(selection_card.find_child("Confirm", true, false))
 	await get_tree().create_timer(0.5).timeout
 	_expect(not selection_card.visible, "Continue closes it and the Office goes on")
@@ -129,7 +129,7 @@ func _go_to_day(day: int) -> void:
 		for phase: String in ["work", "weekend"]:
 			for hours in [0, 8, 16, 24, 32]:
 				GameState.calendar = {"week": week, "phase": phase, "hours": hours}
-				if GameState.campaign_today() == day:
+				if RunCampaign.campaign_today(GameState) == day:
 					return
 
 

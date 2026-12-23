@@ -47,7 +47,7 @@ static func cards(look: Dictionary, on_hold: Callable, on_bailout: Callable, on_
 	var slips := OfficeFrameStyles.card(look, Text.say("blunder.card_title"))
 	slips.name = "BlunderCounterCard"
 	var slips_column := slips.get_node("Column") as VBoxContainer
-	var progress := GameState.blunder_progress()
+	var progress := RunAwareness.progress(GameState)
 	slips_column.add_child(_small("BlunderCount", Text.say("blunder.counter", {"count": int(progress["count"])})))
 	slips_column.add_child(_small("BlunderProgress", Text.say("blunder.progress", {"total": int(progress["total"]), "awareness_at": int(progress["awareness_at"]), "blunder_at": int(progress["blunder_at"])})))
 	out.append(slips)

@@ -19,7 +19,7 @@ static func build() -> Dictionary:
 		roles.append({"role": role, "people": people, "open": maxi(0, slots - members.size()), "places": slots,
 			"filled_text": Text.say("office.staff_role_places", {"filled": members.size(), "places": slots})})
 	return {
-		"wages": Phrase.meta_amount("Funds", int(GameState.staff_wage_preview()["total"])),
+		"wages": Phrase.meta_amount("Funds", int(RunStaffPay.staff_wage_preview(GameState)["total"])),
 		"staff_count": Text.say("office.staff_count_of", {"count": hired_total, "total": roles.size() * slots}),
 		"hired_total": hired_total,
 		"places": slots,

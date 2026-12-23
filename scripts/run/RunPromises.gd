@@ -3,7 +3,6 @@ extends RefCounted
 ## Promises on the run (Events and Hosted events, 2026-10-31): promises that fall due, are kept or broken, and the follow-ups they leave.
 ## Moved out of GameState.gd on 2026-12-23 (phase 4 of design/proposals/GAMESTATE_SPLIT_PLAN_2026-12-23.md). Nothing about how the game plays changed.
 ## The rules are in Promises and Commitments (scripts/rules/); every function here takes `gs`, the GameState autoload, which still owns the run's fields.
-## GameState keeps one-line forwards for every function called from elsewhere.
 
 
 ## Promises that fell due unkept are broken: the organization they were made
@@ -56,7 +55,7 @@ static func _apply_promise_effects(gs: Node, effects: Array, cause: String) -> v
 		if target.begins_with("BO"):
 			gs._under_cause(cause, func() -> void: gs._apply_booster_delta(target, delta))
 		elif target == "District" or target == "National":
-			gs.apply_awareness_delta(target.to_lower(), delta)
+			RunAwareness.apply_delta(gs, target.to_lower(), delta)
 		else:
 			gs._under_cause(cause, func() -> void: gs._apply_meta_reward(target, delta))
 
@@ -81,7 +80,7 @@ static func promise_what(gs: Node, promise: Dictionary) -> String:
 
 ## Why a promise cannot be kept now, in words, or "".
 static func promise_keep_refusal(gs: Node, promise: Dictionary) -> String:
-	var cfg: Dictionary = gs.calendar_config()
+	var cfg: Dictionary = RunCalendar.calendar_config(gs)
 	var hours := 0 if WeekCalendar.is_full(gs.calendar, cfg) else WeekCalendar.hours_left(gs.calendar, cfg)
 	match Promises.keep_refusal(promise, gs.inventory, hours, int(gs.meta.get("Funds", 0)), gs.office_location):
 		"office":
@@ -108,7 +107,7 @@ static func keep_promise(gs: Node, promise_id: String) -> String:
 		gs.promises.erase(promise)
 		RunStats.note_promise(gs.run_stats, true)
 		if str(promise.get("kind", "")) == Promises.PROMISE_ITEM:
-			gs._take_item(str(promise.get("item_id", "")))
+			RunInventory._take_item(gs, str(promise.get("item_id", "")))
 		var org := str(promise.get("for_org", ""))
 		if Promises.has_own(promise, "kept"):
 			_apply_promise_effects(gs, promise["kept"], Text.say("record.cause_promise_kept"))
@@ -132,9 +131,9 @@ static func take_due_followup(gs: Node) -> String:
 		# A follow-up tied to a promise waits while that promise is still open.
 		if _group_promise_open(gs, str(entry.get("group", ""))):
 			continue
-		if gs.time_units >= int(entry.get("due_at", 0)) and not gs.get_event(str(entry.get("event_id", ""))).is_empty():
+		if gs.time_units >= int(entry.get("due_at", 0)) and not RunScenes.get_event(gs, str(entry.get("event_id", ""))).is_empty():
 			# A follow-up arrives at its own office (two offices, 2026-11-20); away from it, it waits.
-			if not Offices.is_here(gs.get_event(str(entry.get("event_id", ""))).get("location"), gs.office_location):
+			if not Offices.is_here(RunScenes.get_event(gs, str(entry.get("event_id", ""))).get("location"), gs.office_location):
 				continue
 			gs.scheduled_events.erase(entry)
 			return str(entry.get("event_id", ""))

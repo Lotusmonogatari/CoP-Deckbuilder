@@ -228,7 +228,7 @@ func test_the_flip_party_comes_from_the_levels_own_bill() -> void:
 	assert_ne(level_id, "")
 	var party_id := GameState.lobbyist_flip_party()
 	assert_ne(party_id, "", "a bill with seats outside the player's pick has a party to take a vote from")
-	var bill := GameState.level_bill()
+	var bill := RunStance.level_bill(GameState)
 	var ids: Array = []
 	for position: Dictionary in bill.get("positions", []):
 		ids.append(str(position.get("party_id", "")))

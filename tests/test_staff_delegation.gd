@@ -16,7 +16,7 @@ func before_each() -> void:
 	GameState.staff_loyalty["SF04"] = 60
 	GameState.staff_loyalty["SF15"] = 60
 	GameState.booster_standing["BO23"] = 50
-	GameState.staff_ensure_day()
+	RunStaffDay.staff_ensure_day(GameState)
 	_fix_pool()
 
 
@@ -38,13 +38,13 @@ func test_the_existing_send_a_staff_member_choices_name_a_role() -> void:
 
 
 func test_a_delegating_choice_needs_a_named_person() -> void:
-	assert_false(bool(GameState.apply_event_choice("EV83", "B").get("ok", false)))
+	assert_false(bool(RunEvents.apply_event_choice(GameState, "EV83", "B").get("ok", false)))
 
 
 func test_the_right_role_gets_the_whole_result_and_a_little_loyalty() -> void:
 	GameState.staff_week_tasks = {}
 	var before := int(GameState.booster_standing["BO23"])
-	var result := GameState.apply_event_choice("EV83", "B", "SF04")
+	var result := RunEvents.apply_event_choice(GameState, "EV83", "B", "SF04")
 	assert_true(bool(result["ok"]))
 	assert_eq(int(GameState.booster_standing["BO23"]), before + 1)
 	assert_eq(int(GameState.staff_week_tasks["SF04"]), 1)
@@ -52,7 +52,7 @@ func test_the_right_role_gets_the_whole_result_and_a_little_loyalty() -> void:
 
 func test_another_role_earns_half_the_gains_rounded_down() -> void:
 	var before := int(GameState.booster_standing["BO23"])
-	var result := GameState.apply_event_choice("EV83", "B", "SF15")
+	var result := RunEvents.apply_event_choice(GameState, "EV83", "B", "SF15")
 	assert_true(bool(result["ok"]))
 	assert_eq(int(GameState.booster_standing["BO23"]), before, "half of +1 rounds down to nothing")
 
@@ -72,37 +72,37 @@ func test_a_person_about_to_leave_earns_nothing() -> void:
 
 func test_it_takes_blocks_from_their_day() -> void:
 	var left := GameState.staff_blocks_left("SF04")
-	GameState.apply_event_choice("EV83", "B", "SF04")
+	RunEvents.apply_event_choice(GameState, "EV83", "B", "SF04")
 	assert_eq(GameState.staff_blocks_left("SF04"), left - 1)
 
 
 func test_nobody_with_no_blocks_left_can_take_it() -> void:
 	GameState.staff_day_delegated["SF04"] = 8
 	GameState.staff_day_delegated["SF15"] = 8
-	var event := GameState.get_event("EV83")
-	assert_ne(GameState.event_delegate_refusal(event, _choice("EV83", "B")), "")
-	assert_false(bool(GameState.apply_event_choice("EV83", "B", "SF04").get("ok", false)))
+	var event := RunScenes.get_event(GameState, "EV83")
+	assert_ne(RunEvents.event_delegate_refusal(GameState, event, _choice("EV83", "B")), "")
+	assert_false(bool(RunEvents.apply_event_choice(GameState, "EV83", "B", "SF04").get("ok", false)))
 
 
 func test_with_no_staff_the_choice_is_refused() -> void:
 	GameState.start_new_run("PC01")
-	assert_ne(GameState.event_delegate_refusal(GameState.get_event("EV83"), _choice("EV83", "B")), "")
+	assert_ne(RunEvents.event_delegate_refusal(GameState, RunScenes.get_event(GameState, "EV83"), _choice("EV83", "B")), "")
 
 
 func test_delegated_hours_are_halved_and_the_work_is_booked_for_the_day() -> void:
 	# EV02 takes 1 hour: delegated, the player pays none of it.
 	var before := int(GameState.calendar["hours"])
-	GameState.apply_event_choice("EV83", "B", "SF04")
+	RunEvents.apply_event_choice(GameState, "EV83", "B", "SF04")
 	assert_eq(int(GameState.calendar["hours"]), before, "1 hour halved rounds down to 0")
 	assert_eq(int(GameState.staff_day_delegated["SF04"]), 1)
 
 
 func test_a_delegated_day_still_resolves_with_the_blocks_counted() -> void:
 	# The delegated block means the person was not idle: no idle penalty.
-	GameState.apply_event_choice("EV83", "B", "SF04")
+	RunEvents.apply_event_choice(GameState, "EV83", "B", "SF04")
 	var plan := {"SF15": []}
 	var result := StaffTasks.evaluate(GameState.staff_day_pool, DataDB.staff_tasks, plan,
-		GameState._staff_eval_members(), GameState._staff_day_info())
+		RunStaffDay._staff_eval_members(GameState), RunStaffDay._staff_day_info(GameState))
 	assert_eq(int(result["used"]["SF04"]), 1)
 
 

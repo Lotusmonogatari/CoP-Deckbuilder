@@ -15,19 +15,19 @@ func test_the_coupon_is_a_real_shop_item_with_a_tier() -> void:
 
 func test_using_it_starts_a_free_draw_and_learning_costs_nothing() -> void:
 	var tier := int(DataDB.get_shop_item("SH21")["free_card_tier"])
-	if GameState._unowned_cards_at_tier(tier).is_empty():
+	if RunInventory._unowned_cards_at_tier(GameState, tier).is_empty():
 		pending("no unowned card at the coupon's tier")
 		return
 	GameState.inventory = {}
-	GameState.add_item("SH21")
+	RunInventory.add_item(GameState, "SH21")
 	var xp_before := GameState.xp
 	var funds_before := int(GameState.meta["Funds"])
-	var result := GameState.use_item_in_office("SH21")
+	var result := RunInventory.use_item_in_office(GameState, "SH21")
 	assert_true(result["ok"])
 	assert_true(result["opens_draw"])
-	assert_eq(GameState.item_count("SH21"), 0)
+	assert_eq(RunInventory.item_count(GameState, "SH21"), 0)
 	var card_id := str(GameState.card_draw["card_id"])
-	var learned := GameState.learn_offered_card()
+	var learned := RunInventory.learn_offered_card(GameState)
 	assert_true(learned["ok"])
 	assert_true(GameState.owned_cards.has(card_id))
 	assert_eq(GameState.xp, xp_before)
@@ -37,13 +37,13 @@ func test_using_it_starts_a_free_draw_and_learning_costs_nothing() -> void:
 
 func test_it_is_refused_and_kept_when_no_card_is_left_at_its_tier() -> void:
 	var tier := int(DataDB.get_shop_item("SH21")["free_card_tier"])
-	for id in GameState._unowned_cards_at_tier(tier):
+	for id in RunInventory._unowned_cards_at_tier(GameState, tier):
 		GameState.owned_cards.append(id)
 	GameState.inventory = {}
-	GameState.add_item("SH21")
-	var result := GameState.use_item_in_office("SH21")
+	RunInventory.add_item(GameState, "SH21")
+	var result := RunInventory.use_item_in_office(GameState, "SH21")
 	assert_false(result["ok"])
-	assert_eq(GameState.item_count("SH21"), 1)
+	assert_eq(RunInventory.item_count(GameState, "SH21"), 1)
 
 
 func test_a_new_run_starts_with_the_protagonist_s_starting_items() -> void:
@@ -54,7 +54,7 @@ func test_a_new_run_starts_with_the_protagonist_s_starting_items() -> void:
 	GameState.start_new_run(str(DataDB.player.get("player_id")))
 	assert_gt(int(want["SH21"]), 0, "every protagonist starts with a coupon")
 	for item_id: String in want:
-		assert_eq(GameState.item_count(item_id), int(want[item_id]), item_id)
+		assert_eq(RunInventory.item_count(GameState, item_id), int(want[item_id]), item_id)
 
 
 func test_every_protagonist_lists_starting_items_the_shop_has() -> void:

@@ -129,7 +129,7 @@ func test_an_empty_list_does_nothing() -> void:
 
 # ---------------------------------------------------------------------------
 # Segment entries (SGxx) — added 2026-09-25 alongside the Shop "Grants"
-# column, the same clamp GameState._apply_staff_reward() already used for
+# column, the same clamp RunStaffDay._apply_staff_reward() already used for
 # its own SGxx targets, now reusable through the shared apply path.
 # ---------------------------------------------------------------------------
 
@@ -164,13 +164,13 @@ func test_a_segment_delta_is_clamped_0_to_100() -> void:
 func test_a_shop_item_reward_goes_into_the_inventory() -> void:
 	GameState.inventory.erase("SH04")
 	GameState.apply_visitor_reward_entries([{"target": "SH04", "delta": null}])
-	assert_eq(GameState.item_count("SH04"), 1)
+	assert_eq(RunInventory.item_count(GameState, "SH04"), 1)
 
 
 func test_a_shop_item_reward_with_a_delta_gives_that_many() -> void:
 	GameState.inventory.erase("SH04")
 	GameState.apply_visitor_reward_entries([{"target": "SH04", "delta": 3}])
-	assert_eq(GameState.item_count("SH04"), 3)
+	assert_eq(RunInventory.item_count(GameState, "SH04"), 3)
 
 
 func test_a_shop_item_reward_does_not_apply_its_grants() -> void:
@@ -185,7 +185,7 @@ func test_a_shop_item_reward_respects_the_stack_cap() -> void:
 	# SH14 (Extra Draw) has a Stack Cap of 2 in the real workbook.
 	GameState.inventory["SH14"] = 1
 	GameState.apply_visitor_reward_entries([{"target": "SH14", "delta": 5}])
-	assert_eq(GameState.item_count("SH14"), 2, "a gift beyond the cap is lost, not banked")
+	assert_eq(RunInventory.item_count(GameState, "SH14"), 2, "a gift beyond the cap is lost, not banked")
 
 
 func test_a_stage_effect_reward_waits_for_the_next_stage() -> void:

@@ -43,7 +43,7 @@ func _run() -> void:
 	_expect(panel.visible and _texts(panel).contains(Text.say("event.scene_note_optional")), "opening shows the card with the Optional note")
 	await _click(panel.find_child("EventChoice_A", true, false))
 	_expect(GameState.decision_log.has("DS_O1"), "answering records it")
-	_expect(GameState.optional_scenes_open().is_empty(), "it does not come back")
+	_expect(RunScenes.optional_scenes_open(GameState).is_empty(), "it does not come back")
 	_drop()
 	OS.set_environment("COP_NO_RANDOM_EVENTS", "1")
 	_finish()

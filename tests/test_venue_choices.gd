@@ -113,13 +113,13 @@ func test_the_sito_dumplings_give_one_of_the_two_ainu_groups_on_the_extra() -> v
 
 func test_the_three_seats_stay_the_same_until_a_lunch_is_taken() -> void:
 	_fresh_run()
-	var first := GameState.seat_options("VN01").map(func(r: Dictionary) -> String: return str(r["choice_id"]))
+	var first := RunVenues.seat_options(GameState, "VN01").map(func(r: Dictionary) -> String: return str(r["choice_id"]))
 	assert_eq(first.size(), 3)
-	assert_eq(first, GameState.seat_options("VN01").map(func(r: Dictionary) -> String: return str(r["choice_id"])), "stable while you decide")
+	assert_eq(first, RunVenues.seat_options(GameState, "VN01").map(func(r: Dictionary) -> String: return str(r["choice_id"])), "stable while you decide")
 	var saved := GameState.to_save()
 	GameState.start_new_run("PC01")
 	GameState.load_save(saved)
-	assert_eq(first, GameState.seat_options("VN01").map(func(r: Dictionary) -> String: return str(r["choice_id"])), "and after a reload")
+	assert_eq(first, RunVenues.seat_options(GameState, "VN01").map(func(r: Dictionary) -> String: return str(r["choice_id"])), "and after a reload")
 
 
 func test_a_party_table_takes_an_hour_and_adds_a_point_to_that_partys_opinion() -> void:
@@ -134,13 +134,13 @@ func test_a_party_table_takes_an_hour_and_adds_a_point_to_that_partys_opinion() 
 	# Put that table on offer by making it the only one the draw can pick from.
 	DataDB.venue_choices = DataDB.venue_choices.filter(func(r: Dictionary) -> bool: return str(r.get("step")) == "meal" or str(r["choice_id"]) in [str(seat["choice_id"])])
 	DataDB.venue_choices.append_array(_pool(0))
-	var meals := GameState.meal_options("VN01")
+	var meals := RunVenues.meal_options(GameState, "VN01")
 	var plain := meals.filter(func(r: Dictionary) -> bool: return r.get("extra_rewards") == null)[0] as Dictionary
 	var before := int(GameState.party_standing.get(party_name, 50))
-	var hours := GameState.work_hours_left()
-	var done := GameState.do_choice_visit("VN01", str(seat["choice_id"]), str(plain["choice_id"]))
+	var hours := RunCalendar.work_hours_left(GameState)
+	var done := RunVenues.do_choice_visit(GameState, "VN01", str(seat["choice_id"]), str(plain["choice_id"]))
 	assert_true(bool(done["ok"]), str(done.get("reason", "")))
-	assert_eq(GameState.work_hours_left(), hours - 1, "the visit's hour")
+	assert_eq(RunCalendar.work_hours_left(GameState), hours - 1, "the visit's hour")
 	assert_eq(int(GameState.party_standing.get(party_name, 50)), before + 1, "+1 to %s's opinion" % party_name)
 	assert_eq(GameState.venue_choice_rolls, 1)
 	assert_true((done["effects"] as Array).any(func(line: String) -> bool: return line.contains(party_name)), "the result says so")
@@ -148,16 +148,16 @@ func test_a_party_table_takes_an_hour_and_adds_a_point_to_that_partys_opinion() 
 
 func test_a_seat_that_is_not_on_offer_is_refused_and_nothing_is_spent() -> void:
 	_fresh_run()
-	var offered := GameState.seat_options("VN01").map(func(r: Dictionary) -> String: return str(r["choice_id"]))
+	var offered := RunVenues.seat_options(GameState, "VN01").map(func(r: Dictionary) -> String: return str(r["choice_id"]))
 	var other := ""
 	for row: Dictionary in VenueChoices.rows_for(DataDB.venue_choices, "VN01", "seat"):
 		if not offered.has(str(row["choice_id"])):
 			other = str(row["choice_id"])
 			break
-	var meal := str(GameState.meal_options("VN01")[0]["choice_id"])
-	var hours := GameState.work_hours_left()
-	assert_false(bool(GameState.do_choice_visit("VN01", other, meal)["ok"]))
-	assert_eq(GameState.work_hours_left(), hours)
+	var meal := str(RunVenues.meal_options(GameState, "VN01")[0]["choice_id"])
+	var hours := RunCalendar.work_hours_left(GameState)
+	assert_false(bool(RunVenues.do_choice_visit(GameState, "VN01", other, meal)["ok"]))
+	assert_eq(RunCalendar.work_hours_left(GameState), hours)
 
 
 func test_a_certain_extra_lands_and_the_same_lunch_gives_the_same_luck_after_a_reload() -> void:
@@ -168,15 +168,15 @@ func test_a_certain_extra_lands_and_the_same_lunch_gives_the_same_luck_after_a_r
 			meal = row.duplicate(true)
 	meal["chance"] = 1   # certain, for the test
 	DataDB.venue_choices = DataDB.venue_choices.map(func(r: Dictionary) -> Dictionary: return meal if str(r["choice_id"]) == str(meal["choice_id"]) else r)
-	var seat := str(GameState.seat_options("VN01")[0]["choice_id"])
+	var seat := str(RunVenues.seat_options(GameState, "VN01")[0]["choice_id"])
 	var saved := GameState.to_save()
 	var ainu_before := [int(GameState.booster_standing.get("BO28", 0)), int(GameState.booster_standing.get("BO29", 0))]
-	var first := GameState.do_choice_visit("VN01", seat, str(meal["choice_id"]))
+	var first := RunVenues.do_choice_visit(GameState, "VN01", seat, str(meal["choice_id"]))
 	var gained: Array = [int(GameState.booster_standing.get("BO28", 0)) - ainu_before[0], int(GameState.booster_standing.get("BO29", 0)) - ainu_before[1]]
 	assert_eq(gained[0] + gained[1], 1, "one of the two Ainu groups gets the point")
 	GameState.start_new_run("PC01")
 	GameState.load_save(saved)
-	var again := GameState.do_choice_visit("VN01", seat, str(meal["choice_id"]))
+	var again := RunVenues.do_choice_visit(GameState, "VN01", seat, str(meal["choice_id"]))
 	assert_eq(again["effects"], first["effects"], "the same lunch, the same luck")
 
 
@@ -184,7 +184,7 @@ func test_the_extra_is_told_before_the_choice_with_its_odds() -> void:
 	_fresh_run()
 	for row: Dictionary in VenueChoices.rows_for(DataDB.venue_choices, "VN01", "meal"):
 		if str(row["name"]) == "Sito dumplings":
-			var line := GameState.chance_line(row)
+			var line := RunVenues.chance_line(GameState, row)
 			assert_true(line.begins_with("1 in 10: "), line)
 			assert_true(line.contains("Ainu Community Council or Ainu Language and Culture Foundation"), line)
 			return
@@ -193,30 +193,30 @@ func test_the_extra_is_told_before_the_choice_with_its_odds() -> void:
 
 func test_catch_up_on_paperwork_takes_one_hour_anywhere_and_has_a_one_in_ten_extra() -> void:
 	_fresh_run()
-	var activity := GameState.office_activity()
+	var activity := RunVenues.office_activity(GameState)
 	assert_eq(str(activity["activity_id"]), "VA19")
 	assert_eq(int(activity["chance"]), 10)
-	assert_eq(GameState.activity_refusal("VA19"), "", "available at the Capitol office")
+	assert_eq(RunVenues.activity_refusal(GameState, "VA19"), "", "available at the Capitol office")
 	GameState.office_location = Offices.DISTRICT
-	assert_eq(GameState.activity_refusal("VA19"), "", "and at the District office")
-	var hours := GameState.work_hours_left()
-	assert_true(bool(GameState.do_activity("VA19")["ok"]))
-	assert_eq(GameState.work_hours_left(), hours - 1, "one hour and no walking")
-	assert_true(GameState.chance_line(activity).begins_with("1 in 10: Party Headquarters, Party Faction"), GameState.chance_line(activity))
+	assert_eq(RunVenues.activity_refusal(GameState, "VA19"), "", "and at the District office")
+	var hours := RunCalendar.work_hours_left(GameState)
+	assert_true(bool(RunVenues.do_activity(GameState, "VA19")["ok"]))
+	assert_eq(RunCalendar.work_hours_left(GameState), hours - 1, "one hour and no walking")
+	assert_true(RunVenues.chance_line(GameState, activity).begins_with("1 in 10: Party Headquarters, Party Faction"), RunVenues.chance_line(GameState, activity))
 	GameState.calendar = {"week": 2, "phase": "work", "hours": 40}
-	assert_ne(GameState.activity_refusal("VA19"), "", "greyed with a reason when the week is full")
+	assert_ne(RunVenues.activity_refusal(GameState, "VA19"), "", "greyed with a reason when the week is full")
 
 
 func test_a_certain_paperwork_extra_adds_one_point_to_one_of_the_listed_groups() -> void:
 	_fresh_run()
-	var activity := GameState.office_activity()
+	var activity := RunVenues.office_activity(GameState)
 	var saved_chance: Variant = activity["chance"]
 	activity["chance"] = 1
 	var pool := ["BO01", "BO02", "BO31", "BO32", "BO17"]
 	var before := {}
 	for id: String in pool:
 		before[id] = int(GameState.booster_standing.get(id, 0))
-	assert_true(bool(GameState.do_activity("VA19")["ok"]))
+	assert_true(bool(RunVenues.do_activity(GameState, "VA19")["ok"]))
 	var total := 0
 	for id: String in pool:
 		total += int(GameState.booster_standing.get(id, 0)) - int(before[id])
@@ -235,7 +235,7 @@ func test_eat_with_colleagues_asks_for_a_seat_then_a_meal_then_listens_in() -> v
 	await get_tree().process_frame
 	var venue := office.get_node("VenuePanel") as Overlay
 	assert_eq(venue.find_children("Choice_*", "PanelContainer", true, false).size(), 3, "three seats")
-	var hours := GameState.work_hours_left()
+	var hours := RunCalendar.work_hours_left(GameState)
 	assert_eq(hours, 40, "nothing is spent before the meal is ordered")
 	var seat_button := venue.find_children("Pick_*", "Button", true, false)[0] as Button
 	seat_button.pressed.emit()
@@ -243,7 +243,7 @@ func test_eat_with_colleagues_asks_for_a_seat_then_a_meal_then_listens_in() -> v
 	assert_eq(venue.find_children("Choice_*", "PanelContainer", true, false).size(), VenueChoices.rows_for(DataDB.venue_choices, "VN01", "meal").size(), "one card per meal")
 	(venue.find_children("Pick_*", "Button", true, false)[0] as Button).pressed.emit()
 	await get_tree().process_frame
-	assert_eq(GameState.work_hours_left(), 39, "the hour is taken when the meal is ordered")
+	assert_eq(RunCalendar.work_hours_left(GameState), 39, "the hour is taken when the meal is ordered")
 	var result := office.get_node("VenueResultPanel") as Overlay
 	assert_true(result.visible and result.find_child("Back", true, false) != null, "the lunch result card")
 	(result.find_child("Back", true, false) as Button).pressed.emit()
@@ -259,7 +259,7 @@ func test_with_no_hours_left_step_out_and_paperwork_are_greyed_and_keep_their_pl
 	await get_tree().process_frame
 	GameState.calendar = {"week": 3, "phase": "work", "hours": 40}
 	office._venues.refresh_button()
-	assert_eq(GameState.work_hours_left(), 0, "the week is full")
+	assert_eq(RunCalendar.work_hours_left(GameState), 0, "the week is full")
 	var step := office.find_child("StepOutButton", true, false) as Button
 	var paperwork := office.find_child("PaperworkButton", true, false) as Button
 	for button: Button in [step, paperwork]:
@@ -283,10 +283,10 @@ func test_the_paperwork_button_shares_a_row_with_step_out_and_asks_before_it_doe
 	await get_tree().process_frame
 	var card := office.get_node("PaperworkPanel") as Overlay
 	assert_true(card.visible, "it asks first: the cost and the odds")
-	assert_eq(GameState.work_hours_left(), 40, "nothing spent yet")
+	assert_eq(RunCalendar.work_hours_left(GameState), 40, "nothing spent yet")
 	card.confirmed.emit()
 	await get_tree().process_frame
-	assert_eq(GameState.work_hours_left(), 39)
+	assert_eq(RunCalendar.work_hours_left(GameState), 39)
 
 
 # --- the dish pictures ---------------------------------------------------------------------------------------------------------------

@@ -107,11 +107,11 @@ func show_item(item_id: String) -> void:
 	icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 	rows.append(icon)
 
-	rows.append(UiKit.line(Text.say("item.quantity", {"count": GameState.item_count(item_id)})))
+	rows.append(UiKit.line(Text.say("item.quantity", {"count": RunInventory.item_count(GameState, item_id)})))
 	# An item with several uses says how many are left on each copy.
 	var full_uses := ItemUses.full_uses(item)
 	if full_uses > 1:
-		var copies := GameState.item_copies(item_id)
+		var copies := RunInventory.item_copies(GameState, item_id)
 		if copies.size() <= 1:
 			rows.append(UiKit.line(Text.say("item.uses_line", {"left": ItemUses.next_left(copies), "full": full_uses})))
 		else:
@@ -138,7 +138,7 @@ func show_item(item_id: String) -> void:
 	# greyed out and says so, as a level that is too long for the week does
 	# (2026-11-12, Cameron).
 	var no_time := "" if not refusal.is_empty() or context != Items.OFFICE \
-		else GameState.item_hours_refusal(item)
+		else RunInventory.item_hours_refusal(GameState, item)
 	# The picked item's details are a bottom sheet over the grid (P14b, 2026-11-20): the same pop-up card the Office uses, at the
 	# foot, with Use (greyed with its reason when it cannot be used) and Close.
 	var sheet := {"title": str(item.get("name", item_id)), "body": rows, "bottom": true}
@@ -157,10 +157,10 @@ static func icon_name(item: Dictionary) -> String:
 
 
 func _refusal(item_id: String, item: Dictionary) -> String:
-	var refusal := Items.use_refusal(item, context, GameState.item_count(item_id), Text.phrase())
+	var refusal := Items.use_refusal(item, context, RunInventory.item_count(GameState, item_id), Text.phrase())
 	# A dinner or a walking tour belongs to one office (Hosted Events' Location): greyed with the reason at the other one.
 	if refusal.is_empty() and context == Items.OFFICE:
-		refusal = GameState.item_office_refusal(item)
+		refusal = RunInventory.item_office_refusal(GameState, item)
 	if not refusal.is_empty() or context != Items.STAGE:
 		return refusal
 	# During a stage the battle has two more reasons of its own. Asked here
@@ -234,9 +234,9 @@ func _choice_button(item_id: String, booster: Dictionary) -> Button:
 func _use(item_id: String, chosen_target: String) -> void:
 	var result: Dictionary
 	if context == Items.STAGE:
-		result = GameState.use_item_in_stage(item_id, engine, chosen_target)
+		result = RunInventory.use_item_in_stage(GameState, item_id, engine, chosen_target)
 	else:
-		result = GameState.use_item_in_office(item_id, chosen_target)
+		result = RunInventory.use_item_in_office(GameState, item_id, chosen_target)
 	_notice_effects = result.get("effects", []) as Array
 	_notice = str(result.get("plain", result.get("message", ""))) if not _notice_effects.is_empty() \
 		else str(result.get("message", ""))
@@ -251,7 +251,7 @@ func _use(item_id: String, chosen_target: String) -> void:
 func _held_items() -> Array[String]:
 	var held: Array[String] = []
 	for item_id: Variant in GameState.inventory.keys():
-		if GameState.item_count(str(item_id)) > 0:
+		if RunInventory.item_count(GameState, str(item_id)) > 0:
 			held.append(str(item_id))
 	held.sort()
 	return held
@@ -269,7 +269,7 @@ func _item_button(item_id: String) -> Button:
 	button.icon_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	button.vertical_icon_alignment = VERTICAL_ALIGNMENT_TOP
 	button.custom_minimum_size = Vector2(240, 240)
-	button.text = Text.say("inventory.entry", {"count": GameState.item_count(item_id)})
+	button.text = Text.say("inventory.entry", {"count": RunInventory.item_count(GameState, item_id)})
 	button.pressed.connect(show_item.bind(item_id))
 	return button
 

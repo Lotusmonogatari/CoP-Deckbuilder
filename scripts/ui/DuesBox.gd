@@ -91,7 +91,7 @@ static func make(on_tap: Callable = Callable()) -> PanelContainer:
 static func refresh(square: PanelContainer) -> void:
 	if square == null:
 		return
-	var preview := GameState.week_end_preview()
+	var preview := RunWeekEnd.week_end_preview(GameState)
 	var pay: Dictionary = preview["payments"]
 	var dues_total := int((pay["dues"] as Dictionary)["total"])
 	(square.find_child("TitleLine", true, false) as Label).text = Text.say("office.week_payments_title")

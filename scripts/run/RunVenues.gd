@@ -3,12 +3,11 @@ extends RefCounted
 ## The Capitol venues on the run (P16, 2026-11-23, Cameron): stepping out, the day's visits and activities, stage shows, choices at a venue, tips and overheard lines.
 ## Moved out of GameState.gd on 2026-12-23 (phase 6 of design/proposals/GAMESTATE_SPLIT_PLAN_2026-12-23.md). Nothing about how the game plays changed.
 ## The rules are in Venues, VenueChoices, VenueLines and friends (scripts/rules/); every function here takes `gs`, the GameState autoload, which still owns the run's fields.
-## GameState keeps one-line forwards for every function called from elsewhere.
 
 
 ## Whether the player may step out now: one of VenueRules's reason codes (VenueRules.OPEN when they may).
 static func step_out_state(gs: Node) -> String:
-	return VenueRules.step_out_state(gs.is_in_level(), gs.work_hours_left())
+	return VenueRules.step_out_state(gs.is_in_level(), RunCalendar.work_hours_left(gs))
 
 
 ## Why Step out cannot be used now, as a sentence; "" when it can.
@@ -16,7 +15,7 @@ static func step_out_refusal(gs: Node) -> String:
 	match step_out_state(gs):
 		VenueRules.IN_LEVEL: return Text.say("venue.refuse_in_level")
 		# No hours left: work hours on a weekday, weekend hours on a weekend (P16b, 2026-11-23).
-		VenueRules.WEEK_FULL: return Text.say("venue.no_hours_weekend" if gs.in_weekend() else "venue.refuse_week_full")
+		VenueRules.WEEK_FULL: return Text.say("venue.no_hours_weekend" if RunCalendar.in_weekend(gs) else "venue.refuse_week_full")
 	return ""
 
 
@@ -58,7 +57,7 @@ static func tipped_rooms(gs: Node, level: Dictionary) -> int:
 
 ## Today as a day number (the venue lines' day).
 static func venue_today(gs: Node) -> int:
-	return WeekCalendar.today_number(gs.calendar, gs.calendar_config())
+	return WeekCalendar.today_number(gs.calendar, RunCalendar.calendar_config(gs))
 
 
 ## The venue row, its activity row and the Rules rows' walking hours, for the screens.
@@ -81,7 +80,7 @@ static func venues_here(gs: Node) -> Array:
 ## A copy of the venue row with {office} and {OFFICE_ID} filled from the protagonist's District office and {PC_ID} from the
 ## protagonist (travel at the stations and the District places, 2026-11-24); a venue with none of the tokens comes back unchanged.
 static func _venue_for_office(gs: Node, venue: Dictionary) -> Dictionary:
-	var town: String = gs.district_office_name()
+	var town: String = RunOffices.district_office_name(gs)
 	var filled := venue.duplicate()
 	for key: String in ["name", "background", "blurb"]:
 		if venue.get(key) != null:
@@ -101,7 +100,7 @@ static func venue_limit(gs: Node) -> int:
 ## What the lines' conditions, dates and seasons read today.
 static func venue_context(gs: Node) -> Dictionary:
 	return {"today": venue_today(gs), "month": gs.current_month(), "seasons": DataDB.rules.get("seasons", {}),
-		"meta": gs.effective_meta(), "laws": gs.law_statuses(), "staff_hired": gs.staff_hired, "heard": gs.venue_heard_once}
+		"meta": gs.effective_meta(), "laws": RunStance.law_statuses(gs), "staff_hired": gs.staff_hired, "heard": gs.venue_heard_once}
 
 
 ## How many Text rows each hint kind and suit has, {"stage_suit.earnest": 3, ...}, counted from the Text tab.
@@ -122,7 +121,7 @@ static func hint_phrasings(gs: Node) -> Dictionary:
 static func tip_targets(gs: Node) -> Dictionary:
 	var stage_ids: Array = []
 	var by_stage := {}
-	for level: Dictionary in gs.levels_on_offer():
+	for level: Dictionary in RunCalendar.levels_on_offer(gs):
 		for slot in range(1, 11):
 			var raw: Variant = level.get("stage_%d" % slot)
 			var stage_id := "" if raw == null else str(raw)
@@ -192,12 +191,12 @@ static func venue_visit_refusal(gs: Node, venue_id: String) -> String:
 		return Text.say("venue.refuse_elsewhere")
 	match step_out_state(gs):
 		VenueRules.IN_LEVEL: return Text.say("venue.refuse_in_level")
-		VenueRules.WEEK_FULL: return Text.say("venue.no_hours_weekend" if gs.in_weekend() else "venue.refuse_week_full")
+		VenueRules.WEEK_FULL: return Text.say("venue.no_hours_weekend" if RunCalendar.in_weekend(gs) else "venue.refuse_week_full")
 	var activity := VenueRules.activity_of(DataDB.venue_activities, venue_id)
 	if activity.is_empty() or not VenueRules.is_built(activity):
 		return Text.say("venue.coming_soon")
-	match VenueRules.visit_refusal(activity, gs.work_hours_left() - venue_walk_hours(gs, venue_id), int(gs.meta.get("Funds", 0)), gs.xp):
-		"hours": return Text.say("venue.refuse_hours_weekend" if gs.in_weekend() else "venue.refuse_hours")
+	match VenueRules.visit_refusal(activity, RunCalendar.work_hours_left(gs) - venue_walk_hours(gs, venue_id), int(gs.meta.get("Funds", 0)), gs.xp):
+		"hours": return Text.say("venue.refuse_hours_weekend" if RunCalendar.in_weekend(gs) else "venue.refuse_hours")
 		"funds": return Text.say("venue.refuse_funds")
 		"xp": return Text.say("venue.refuse_xp")
 	var dealt := venue_day_peek(gs, venue_id)
@@ -245,7 +244,7 @@ static func desk_refusal(gs: Node) -> String:
 ## "level", "number", "total"}] in the list's order.
 static func desk_rooms(gs: Node) -> Array:
 	var out: Array = []
-	for level: Dictionary in gs.levels_on_offer():
+	for level: Dictionary in RunCalendar.levels_on_offer(gs):
 		var stage_ids: Array = []
 		for slot in range(1, 11):
 			var raw: Variant = level.get("stage_%d" % slot)
@@ -349,7 +348,7 @@ static func activity_refusal(gs: Node, activity_id: String) -> String:
 		return Text.say("venue.refuse_elsewhere")
 	match step_out_state(gs):
 		VenueRules.IN_LEVEL: return Text.say("venue.refuse_in_level")
-		VenueRules.WEEK_FULL: return Text.say("venue.no_hours_weekend" if gs.in_weekend() else "venue.refuse_week_full")
+		VenueRules.WEEK_FULL: return Text.say("venue.no_hours_weekend" if RunCalendar.in_weekend(gs) else "venue.refuse_week_full")
 	if str(activity.get("kind", "")) == "perform" and stage_performers(gs, venue_id).is_empty():
 		return Text.say("stage.no_performer")
 	if activity_left_today(gs, activity_id) == 0:
@@ -360,8 +359,8 @@ static func activity_refusal(gs: Node, activity_id: String) -> String:
 			return Text.say("venue.refuse_learned")
 		if lesson > gaffe_sense_tier(gs) + 1:
 			return Text.say("venue.refuse_learn_first")
-	match VenueRules.visit_refusal(activity, gs.work_hours_left() - venue_walk_hours(gs, venue_id), int(gs.meta.get("Funds", 0)), gs.xp):
-		"hours": return Text.say("venue.refuse_hours_weekend" if gs.in_weekend() else "venue.refuse_hours")
+	match VenueRules.visit_refusal(activity, RunCalendar.work_hours_left(gs) - venue_walk_hours(gs, venue_id), int(gs.meta.get("Funds", 0)), gs.xp):
+		"hours": return Text.say("venue.refuse_hours_weekend" if RunCalendar.in_weekend(gs) else "venue.refuse_hours")
 		"funds": return Text.say("venue.refuse_funds")
 		"xp": return Text.say("venue.refuse_xp")
 	return ""
@@ -401,7 +400,7 @@ static func do_activity(gs: Node, activity_id: String) -> Dictionary:
 				hash("%d|%d|activity-pool|%s|%d" % [gs.run_seed, venue_today(gs), activity_id, before])), null, 0)))
 	var hours_for_staff := VenueActivities.staff_hours(activity, before)
 	if hours_for_staff > 0:
-		gs.staff_activity_hours = {"day": venue_today(gs), "hours": gs.staff_activity_hours_today() + hours_for_staff}
+		gs.staff_activity_hours = {"day": venue_today(gs), "hours": RunStaffDay.staff_activity_hours_today(gs) + hours_for_staff}
 		effects.append(Text.say("venue.effect_staff_hours", {"delta": "%+d" % hours_for_staff}))
 	var gifts: Array = []
 	for row: Dictionary in VenueActivities.milestones_crossed(DataDB.venue_milestones, activity_id, before, before + 1):
@@ -416,7 +415,7 @@ static func do_activity(gs: Node, activity_id: String) -> Dictionary:
 
 
 static func weekday_today(gs: Node) -> int:
-	return WeekCalendar.weekday_index(gs.calendar, gs.calendar_config())
+	return WeekCalendar.weekday_index(gs.calendar, RunCalendar.calendar_config(gs))
 
 
 ## The Stage's events on today (Stage Events rows inside their dates, not drafts).
@@ -461,7 +460,7 @@ static func _speakers_about(gs: Node, cell: String) -> Array[String]:
 static func _stage_listen(gs: Node, venue_id: String, activity_id: String, before: int) -> Dictionary:
 	var seed_text := "%d|%d|listen|%s|%d" % [gs.run_seed, venue_today(gs), activity_id, before]
 	var line := OverheardLines.pick(DataDB.venue_lines, venue_row(gs, venue_id), "", venue_context(gs), [], int(DataDB.get_balance("overheard_specific_boost", 5)),
-		hash(seed_text), gs._line_speaker_about)
+		hash(seed_text), func(line: Dictionary) -> bool: return _line_speaker_about(gs, line))
 	if line.is_empty():
 		return {"speaker": "", "text": Text.say("stage.nobody_said")}
 	return {"speaker": _venue_speaker(gs, line.get("speaker"), venue_id, "listen|%d|%d" % [venue_today(gs), before]), "text": str(line.get("text", ""))}
@@ -506,7 +505,7 @@ static func _give_activity_effects(gs: Node, rewards: Variant, awareness_delta: 
 	if rewards is Array and not (rewards as Array).is_empty():
 		gs._apply_reward_entries(rewards as Array)
 	if awareness_delta != null and int(awareness_delta) != 0:
-		gs.apply_awareness_delta("district", int(awareness_delta))
+		RunAwareness.apply_delta(gs, "district", int(awareness_delta))
 	lines.append_array(activity_reward_lines(gs, rewards, awareness_delta))
 	return lines
 
@@ -579,8 +578,8 @@ static func venue_hear_next(gs: Node, venue_id: String) -> Dictionary:
 	# A line may add a document to the Codex (its Unlocks Doc, P18): the title is told once, under the line.
 	var unlocked_title := ""
 	var unlocks: Variant = row.get("unlocks_doc")
-	if unlocks != null and not str(unlocks).strip_edges().is_empty() and gs.codex_find(str(unlocks)):
-		unlocked_title = str(gs._library_document(str(unlocks)).get("title", ""))
+	if unlocks != null and not str(unlocks).strip_edges().is_empty() and RunCodex.codex_find(gs, str(unlocks)):
+		unlocked_title = str(RunCodex._library_document(gs, str(unlocks)).get("title", ""))
 	return {"ok": true, "number": heard + 1, "limit": venue_limit(gs), "kind": "hint" if not hint.is_empty() else str(row.get("topic", "")),
 		"speaker": _venue_speaker(gs, raw_speaker, venue_id, str(row.get("line_id", ""))), "text": text, "hint": hint, "unlocked": unlocked_title,
 		# After the last dealt line the dry line follows (Keep listening stays live for it); with no dry line, this one is the last.
@@ -780,7 +779,7 @@ static func overheard_on_move(gs: Node, venue_id: String, screen: String = "") -
 	if not OverheardLines.due(gs.overheard_moves, every, wobble, hash("%d|overheard|%d" % [gs.run_seed, gs.overheard_fired])):
 		return {}
 	var line := OverheardLines.pick(DataDB.venue_lines, venue, screen, venue_context(gs), gs.overheard_recent, int(DataDB.get_balance("overheard_specific_boost", 5)),
-		hash("%d|overheard-line|%d" % [gs.run_seed, gs.overheard_fired]), gs._line_speaker_about)
+		hash("%d|overheard-line|%d" % [gs.run_seed, gs.overheard_fired]), func(line: Dictionary) -> bool: return _line_speaker_about(gs, line))
 	if line.is_empty():
 		return {}
 	gs.overheard_moves = 0

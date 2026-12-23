@@ -50,7 +50,7 @@ func test_each_outing_is_weekend_ready_and_open_from_the_start() -> void:
 		var level: Dictionary = entry["level"]
 		var stage: Dictionary = entry["stage"]
 		assert_ne(str(level.get("needs_discovery", "")), "Yes", "%s is open from the start" % level["level_id"])
-		assert_lte(GameState.level_hours(level), 4, "%s fits a weekend day" % level["level_id"])
+		assert_lte(RunCalendar.level_hours(GameState, level), 4, "%s fits a weekend day" % level["level_id"])
 		assert_gte(_seats(stage), 1, str(stage["stage_id"]))
 
 

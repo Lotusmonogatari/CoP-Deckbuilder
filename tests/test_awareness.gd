@@ -9,7 +9,7 @@ var _runner_before: LevelRunner = null
 func before_each() -> void:
 	_awareness_before = GameState.awareness.duplicate()
 	_runner_before = GameState.level_runner
-	GameState.reset_awareness()
+	RunAwareness.reset(GameState)
 
 
 func after_each() -> void:
@@ -23,30 +23,30 @@ func test_a_fresh_run_starts_both_meters_from_balance() -> void:
 
 
 func test_meters_stay_between_zero_and_the_maximum() -> void:
-	GameState.apply_awareness_delta("national", -50)
+	RunAwareness.apply_delta(GameState, "national", -50)
 	assert_eq(int(GameState.awareness["national"]), 0)
-	GameState.apply_awareness_delta("district", 500)
+	RunAwareness.apply_delta(GameState, "district", 500)
 	assert_eq(int(GameState.awareness["district"]), 100)
 
 
 func test_leftover_gaffes_add_up_into_one_run_total() -> void:
 	# P21 phase B (2026-11-26): one total; each threshold it passes is a seeded roll (Blunders), not a certain point.
-	GameState.apply_awareness_gaffes(34)
-	GameState.apply_awareness_gaffes(1)
+	RunAwareness.apply_gaffes(GameState, 34)
+	RunAwareness.apply_gaffes(GameState, 1)
 	assert_eq(GameState.gaffe_total, 35)
-	assert_eq(GameState.blunder_progress()["awareness_at"], 60)
-	assert_eq(GameState.blunder_progress()["blunder_at"], 50)
+	assert_eq(RunAwareness.progress(GameState)["awareness_at"], 60)
+	assert_eq(RunAwareness.progress(GameState)["blunder_at"], 50)
 
 
 func test_the_gaffe_total_is_saved_and_reset_with_a_new_run() -> void:
-	GameState.apply_awareness_gaffes(20)
+	RunAwareness.apply_gaffes(GameState, 20)
 	assert_eq(int(GameState.to_save()["gaffe_total"]), 20)
-	GameState.reset_awareness()
+	RunAwareness.reset(GameState)
 	assert_eq(GameState.gaffe_total, 0)
 
 
 func test_no_gaffes_left_costs_nothing() -> void:
-	GameState.apply_awareness_gaffes(0)
+	RunAwareness.apply_gaffes(GameState, 0)
 	assert_eq(int(GameState.awareness["district"]), 20)
 
 
@@ -71,7 +71,7 @@ func test_a_non_combat_stage_never_costs_awareness() -> void:
 
 
 func test_awareness_is_saved_with_the_run() -> void:
-	GameState.apply_awareness_delta("district", 7)
+	RunAwareness.apply_delta(GameState, "district", 7)
 	assert_eq(int((GameState.to_save()["awareness"] as Dictionary)["district"]), 27)
 
 

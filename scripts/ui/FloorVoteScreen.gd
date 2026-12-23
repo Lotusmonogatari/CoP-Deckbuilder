@@ -54,7 +54,7 @@ var _stance_chips: Array = []
 ## Extra votes the player has chosen to whip, and the vote buttons' own words.
 var _whips := 0
 var _whip_note := ""
-## What lost whip fights allow on this bill (GameState.vote_lock, P15, 2026-11-23): free, locked to one answer, or abstain only.
+## What lost whip fights allow on this bill (RunScenes.vote_lock, P15, 2026-11-23): free, locked to one answer, or abstain only.
 var _lock: Dictionary = {"state": "free", "allowed": ["Yes", "No", "Abstain"]}
 var _vote_words := {}
 @onready var _bar_yes: PartyVoteBar = %BarYes
@@ -160,7 +160,7 @@ func start_voting() -> void:
 	_vote_words = {"Yes": _vote_yes.text, "No": _vote_no.text, "Abstain": _vote_abstain.text}
 	_show_parties(engine.positions())
 	_show_influence_and_preview()
-	_lock = GameState.vote_lock(str(engine.bill().get("bill_id", "")))
+	_lock = RunScenes.vote_lock(GameState, str(engine.bill().get("bill_id", "")))
 	_show_lock_note()
 	_refresh_vote_buttons()
 
@@ -312,8 +312,8 @@ func _show_influence_and_preview() -> void:
 	var preview := _section(column, look, Text.say("floor_vote.preview_heading"))
 	preview.name = "VotePreview"
 	var labels := _vote_words.duplicate()
-	var read_points := GameState.vote_read_points()
-	var confirmed := GameState.vote_confirmed(_whips)
+	var read_points := RunVoteRead.vote_read_points(GameState)
+	var confirmed := RunVoteRead.vote_confirmed(GameState, _whips)
 	var half := VoteRead.half_width(read_points, confirmed, VoteRead.config())
 	var read_label := Label.new()
 	read_label.name = "ReadLine"
@@ -327,7 +327,7 @@ func _show_influence_and_preview() -> void:
 			continue
 		var needed := int(trial.get("yes_needed", 0))
 		var shown := VoteRead.display(trial.get("totals", {}), choice, int(trial.get("whips_applied", 0)), half,
-			GameState.vote_read_draw())
+			RunVoteRead.vote_read_draw(GameState))
 		var kind := VoteProjectionBars.verdict_kind(shown, half, needed)
 		# The choice at the left; the best guess at the right, green when the bill looks to pass and red when it looks to fail
 		# (Cameron, 2026-11-20), neither when it is too close to call. The words say it too, so colour is never the only signal.
@@ -361,12 +361,12 @@ func _show_influence_and_preview() -> void:
 		preview.add_child(UiKit.line(Text.say("floor_vote.projection_whipped"), "SmallLabel"))
 
 	# --- what each vote does to the bill's supporters and opponents, when you lean
-	if not GameState.stance_lean().is_empty():
+	if not RunStance.stance_lean(GameState).is_empty():
 		var stance := _section(column, look, Text.say("floor_vote.stance_heading", {
-			"lean": StanceLines.lean_name(GameState.stance_lean())}))
+			"lean": StanceLines.lean_name(RunStance.stance_lean(GameState))}))
 		stance.name = "StancePreview"
 		for choice: String in ["Yes", "No", "Abstain"]:
-			var trial := GameState.preview_stance_vote(choice)
+			var trial := RunStance.preview_stance_vote(GameState, choice)
 			var chips := StanceLines.chip_entries(trial.get("deltas", {}))
 			var party := int(trial.get("party_delta", 0))
 			var line := Label.new()
@@ -407,7 +407,7 @@ func _dress_action(button: Button, look: Dictionary) -> void:
 func _add_research_block(block: VBoxContainer, actions: Container) -> void:
 	if _voted:
 		return
-	var refusal := GameState.research_briefing_refusal()
+	var refusal := RunVoteRead.research_briefing_refusal(GameState)
 	if refusal.is_empty():
 		var cost := Label.new()
 		cost.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
@@ -415,7 +415,7 @@ func _add_research_block(block: VBoxContainer, actions: Container) -> void:
 		cost.text = Text.say("floor_vote.research_cost", {
 			"hours": Levers.whole("research_assistant_briefing_hours"),
 			"xp": Levers.whole("research_assistant_briefing_xp"),
-			"points": GameState.research_briefing_points()})
+			"points": RunVoteRead.research_briefing_points(GameState)})
 		block.add_child(cost)
 	var button := UiKit.action_button(Text.say("floor_vote.research_button"),
 		refusal, _on_research_briefing)
@@ -429,7 +429,7 @@ func _add_research_block(block: VBoxContainer, actions: Container) -> void:
 func _on_research_briefing() -> void:
 	if _voted:
 		return
-	GameState.buy_research_briefing()
+	RunVoteRead.buy_research_briefing(GameState)
 	_show_influence_and_preview()
 
 
@@ -740,7 +740,7 @@ func _on_vote(choice: String) -> void:
 		Text.say("record.cause_vote", {"bill": bill_name}))
 	# Into the statute book, applying the bill's own "once" Law Effects.
 	GameState.record_floor_vote(engine.bill(), result, choice)
-	var stance_result := GameState.apply_stance_vote(choice)
+	var stance_result := RunStance.apply_stance_vote(GameState, choice)
 	var stance_note := ""
 	if not stance_result.is_empty():
 		_stance_chips = StanceLines.chip_entries(stance_result.get("deltas", {}))

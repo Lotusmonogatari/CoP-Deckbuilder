@@ -27,7 +27,7 @@ func test_the_visit_has_two_questions_each_moving_the_patron() -> void:
 
 
 func test_a_sponsored_level_opens_with_the_visit() -> void:
-	assert_true(GameState.start_patron_level("PB051"))
+	assert_true(RunPatron.start_patron_level(GameState, "PB051"))
 	var runner := GameState.level_runner
 	assert_eq(str(runner.stages[0]["stage_id"]), PatronVisit.STAGE)
 	assert_eq((runner.stages[0]["visitors"] as Array).size(), 2)
@@ -35,7 +35,7 @@ func test_a_sponsored_level_opens_with_the_visit() -> void:
 
 
 func test_answering_the_visit_moves_the_patrons_standing() -> void:
-	GameState.start_patron_level("PB051")
+	RunPatron.start_patron_level(GameState, "PB051")
 	var engine := OfficeHoursEngine.new()
 	assert_true(engine.setup({"visitors": GameState.level_runner.stages[0]["visitors"]}))
 	var before := int(GameState.booster_standing["BO05"])

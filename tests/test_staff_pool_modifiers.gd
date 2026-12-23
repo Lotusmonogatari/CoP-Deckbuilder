@@ -77,7 +77,7 @@ func test_a_max_driver_changes_the_days_maximum() -> void:
 
 func test_unpaid_dues_raise_administration_in_a_real_pool() -> void:
 	GameState.dues_balance = 80000
-	GameState.staff_ensure_day()
+	RunStaffDay.staff_ensure_day(GameState)
 	var found := false
 	for reason: Dictionary in GameState.staff_day_reasons:
 		if reason["family"] == "Administration":
@@ -98,8 +98,8 @@ func test_a_change_lasts_its_draws_then_goes() -> void:
 
 
 func test_a_change_reaches_the_next_pool_only_once() -> void:
-	GameState.staff_add_pool_change("Press", 3, 1, "Test")
-	GameState.staff_ensure_day()
+	RunStaffDay.staff_add_pool_change(GameState, "Press", 3, 1, "Test")
+	RunStaffDay.staff_ensure_day(GameState)
 	var named := false
 	for reason: Dictionary in GameState.staff_day_reasons:
 		if reason["note"] == "Test" and reason["family"] == "Press":
@@ -109,14 +109,14 @@ func test_a_change_reaches_the_next_pool_only_once() -> void:
 
 
 func test_a_change_to_the_maximum_changes_it() -> void:
-	GameState.staff_add_pool_change("MAX", -10, 1, "Triage")
-	GameState.staff_ensure_day()
+	RunStaffDay.staff_add_pool_change(GameState, "MAX", -10, 1, "Triage")
+	RunStaffDay.staff_ensure_day(GameState)
 	assert_eq(GameState.staff_day_max, 5)
 	assert_lte(GameState.staff_day_pool.size(), 5)
 
 
 func test_an_event_choice_can_change_the_next_pool() -> void:
-	GameState.apply_event_choice("EV84", "A")
+	RunEvents.apply_event_choice(GameState, "EV84", "A")
 	assert_eq(GameState.staff_pool_mods.size(), 1)
 	assert_eq(GameState.staff_pool_mods[0]["family"], "Meetings")
 
@@ -126,7 +126,7 @@ func test_an_event_choice_can_change_the_next_pool() -> void:
 func test_every_staff_item_in_the_shop_is_valid() -> void:
 	var effects := {}
 	for item: Dictionary in DataDB.shop:
-		var info := GameState.staff_item_info(str(item["item_id"]))
+		var info := RunStaffDay.staff_item_info(GameState, str(item["item_id"]))
 		if not str(info["effect"]).is_empty():
 			effects[info["effect"]] = true
 	for effect in ["HOURS", "HOURS_ALL", "QUIET", "GIFT", "ADD_TASKS", "CLEAR_TASKS", "RESHUFFLE", "DOUBLE_BEST", "NO_PENALTY"]:
@@ -136,11 +136,11 @@ func test_every_staff_item_in_the_shop_is_valid() -> void:
 func test_a_person_item_goes_to_a_person_and_an_office_item_to_the_box() -> void:
 	_hire(["SF04"])
 	GameState.inventory = {"SH41": 1, "SH15": 1}
-	GameState.staff_ensure_day()
-	assert_eq(GameState.staff_item_refusal("SH41", "SF04"), "")
-	assert_eq(GameState.staff_item_refusal("SH41", GameState.OFFICE_BOX), StaffTasks.REFUSE_ITEM_SLOT)
-	assert_eq(GameState.staff_item_refusal("SH15", "SF04"), StaffTasks.REFUSE_ITEM_SLOT)
-	assert_eq(GameState.staff_item_refusal("SH15", GameState.OFFICE_BOX), "")
+	RunStaffDay.staff_ensure_day(GameState)
+	assert_eq(RunStaffDay.staff_item_refusal(GameState, "SH41", "SF04"), "")
+	assert_eq(RunStaffDay.staff_item_refusal(GameState, "SH41", GameState.OFFICE_BOX), StaffTasks.REFUSE_ITEM_SLOT)
+	assert_eq(RunStaffDay.staff_item_refusal(GameState, "SH15", "SF04"), StaffTasks.REFUSE_ITEM_SLOT)
+	assert_eq(RunStaffDay.staff_item_refusal(GameState, "SH15", GameState.OFFICE_BOX), "")
 
 
 func _eval_with(items: Dictionary, task_ids: Array, tier: int = 0, loyalty: int = 60, role: String = R, left_out: Array = []) -> Dictionary:
@@ -156,7 +156,7 @@ func _eval_with(items: Dictionary, task_ids: Array, tier: int = 0, loyalty: int 
 	for extra in left_out:   # work in the pool nobody is given
 		pool.append(StaffTasks._entry(StaffTasks.task_for(DataDB.staff_tasks, extra), pool.size(), {}))
 	GameState.staff_day_items = items
-	var info := GameState._staff_day_info()
+	var info := RunStaffDay._staff_day_info(GameState)
 	return StaffTasks.evaluate(pool, DataDB.staff_tasks, plan,
 		[{"staff_id": "SF04", "role": role, "tier": tier, "loyalty": loyalty}], info)
 
@@ -215,31 +215,31 @@ func test_a_commendation_gift_stops_idle_loyalty_loss() -> void:
 func test_a_kaiju_item_in_the_office_box_spends_one_use_a_confirmed_day() -> void:
 	_hire(["SF04"])
 	GameState.inventory = {"SH15": 1}
-	GameState.staff_ensure_day()
+	RunStaffDay.staff_ensure_day(GameState)
 	GameState.staff_day_pool = [StaffTasks._entry(StaffTasks.task_for(DataDB.staff_tasks, "TK04"), 0, {})]
-	assert_eq(GameState.staff_assign_item("SH15", GameState.OFFICE_BOX), "")
-	assert_eq(GameState.staff_assign("T0", "SF04"), "")
-	assert_eq(GameState.staff_confirm_day(), "")
-	assert_eq(GameState.item_count("SH15"), 1, "still held, one use left")
-	assert_eq(GameState.item_uses_left("SH15"), 1)
+	assert_eq(RunStaffDay.staff_assign_item(GameState, "SH15", GameState.OFFICE_BOX), "")
+	assert_eq(RunStaffDay.staff_assign(GameState, "T0", "SF04"), "")
+	assert_eq(RunStaffDay.staff_confirm_day(GameState), "")
+	assert_eq(RunInventory.item_count(GameState, "SH15"), 1, "still held, one use left")
+	assert_eq(RunInventory.item_uses_left(GameState, "SH15"), 1)
 	assert_true(GameState.staff_office_items.is_empty())
 
 
 func test_an_item_in_the_office_box_can_be_taken_back_for_free() -> void:
 	GameState.inventory = {"SH15": 1}
-	GameState.staff_ensure_day()
-	GameState.staff_assign_item("SH15", GameState.OFFICE_BOX)
-	GameState.staff_unassign_item(GameState.OFFICE_BOX)
+	RunStaffDay.staff_ensure_day(GameState)
+	RunStaffDay.staff_assign_item(GameState, "SH15", GameState.OFFICE_BOX)
+	RunStaffDay.staff_unassign_item(GameState, GameState.OFFICE_BOX)
 	assert_true(GameState.staff_office_items.is_empty())
-	assert_eq(GameState.item_count("SH15"), 1)
-	assert_eq(GameState.item_uses_left("SH15"), 2)
+	assert_eq(RunInventory.item_count(GameState, "SH15"), 1)
+	assert_eq(RunInventory.item_uses_left(GameState, "SH15"), 2)
 
 
 # --- gifts -------------------------------------------------------------------------
 
 func test_every_staff_member_has_a_taste() -> void:
 	for row: Dictionary in DataDB.staff:
-		var taste := GameState.staff_gift_taste(str(row["staff_id"]))
+		var taste := RunStaffDay.staff_gift_taste(GameState, str(row["staff_id"]))
 		assert_gt((taste["likes"] as Array).size(), 0, str(row["staff_id"]) + " likes something")
 		assert_gt((taste["dislikes"] as Array).size(), 0)
 		for liked: Variant in taste["likes"]:
@@ -247,36 +247,36 @@ func test_every_staff_member_has_a_taste() -> void:
 
 
 func test_a_liked_gift_pleases_more_than_a_neutral_one_and_a_disliked_one_costs() -> void:
-	var taste := GameState.staff_gift_taste("SF04")
+	var taste := RunStaffDay.staff_gift_taste(GameState, "SF04")
 	var liked := str(taste["likes"][0])
 	var disliked := str(taste["dislikes"][0])
 	var neutral := ""
 	for gift in ["SH25", "SH26", "SH27", "SH28", "SH29", "SH30", "SH31", "SH32", "SH33"]:
 		if not (taste["likes"] as Array).has(gift) and not (taste["dislikes"] as Array).has(gift):
 			neutral = gift
-	assert_gt(GameState.staff_gift_loyalty("SF04", liked), GameState.staff_gift_loyalty("SF04", neutral))
-	assert_lt(GameState.staff_gift_loyalty("SF04", disliked), 0)
+	assert_gt(RunStaffDay.staff_gift_loyalty(GameState, "SF04", liked), RunStaffDay.staff_gift_loyalty(GameState, "SF04", neutral))
+	assert_lt(RunStaffDay.staff_gift_loyalty(GameState, "SF04", disliked), 0)
 
 
 func test_confirming_hands_the_gift_over_and_the_taste_becomes_known() -> void:
 	_hire(["SF04"])
-	var liked := str(GameState.staff_gift_taste("SF04")["likes"][0])
+	var liked := str(RunStaffDay.staff_gift_taste(GameState, "SF04")["likes"][0])
 	GameState.inventory = {liked: 1}
-	GameState.staff_ensure_day()
+	RunStaffDay.staff_ensure_day(GameState)
 	GameState.staff_day_pool = [StaffTasks._entry(StaffTasks.task_for(DataDB.staff_tasks, "TK04"), 0, {})]
-	GameState.staff_assign("T0", "SF04")
+	RunStaffDay.staff_assign(GameState, "T0", "SF04")
 	assert_false(bool(GameState.staff_taste_known.get("SF04", false)))
-	var before := GameState.staff_loyalty_of("SF04")
-	GameState.staff_assign_item(liked, "SF04")
-	GameState.staff_confirm_day()
-	assert_eq(GameState.staff_loyalty_of("SF04"), before + GameState.staff_gift_loyalty("SF04", liked))
+	var before := RunStaffPay.staff_loyalty_of(GameState, "SF04")
+	RunStaffDay.staff_assign_item(GameState, liked, "SF04")
+	RunStaffDay.staff_confirm_day(GameState)
+	assert_eq(RunStaffPay.staff_loyalty_of(GameState, "SF04"), before + RunStaffDay.staff_gift_loyalty(GameState, "SF04", liked))
 	assert_true(bool(GameState.staff_taste_known["SF04"]))
-	assert_eq(GameState.item_count(liked), 0)
+	assert_eq(RunInventory.item_count(GameState, liked), 0)
 	assert_eq(GameState.staff_gift_notes.size(), 1)
 
 
 func test_an_item_in_the_office_box_does_not_get_a_person() -> void:
 	_hire(["SF04"])
 	GameState.inventory = {"SH15": 1}
-	GameState.staff_ensure_day()
-	assert_eq(GameState.staff_assign("T0", GameState.OFFICE_BOX), StaffTasks.REFUSE_UNKNOWN, "a task cannot go in the Office box")
+	RunStaffDay.staff_ensure_day(GameState)
+	assert_eq(RunStaffDay.staff_assign(GameState, "T0", GameState.OFFICE_BOX), StaffTasks.REFUSE_UNKNOWN, "a task cannot go in the Office box")

@@ -43,7 +43,7 @@ static func selection_config(result: Dictionary) -> Dictionary:
 		body.append(stamp)
 	body.append(_line(Text.say("selection.not_selected_note") if outcome == Selection.NOT_SELECTED else Text.say("selection.selected_note"), true))
 	var config := {"tag": Text.say("selection.tag"), "tag_kind": PopupCardStyles.ALARM if outcome == Selection.NOT_SELECTED else PopupCardStyles.GOOD,
-		"title": Text.say("selection.title"), "body": body, "meta": WeekCalendar.date_label(GameState.campaign_today())}
+		"title": Text.say("selection.title"), "body": body, "meta": WeekCalendar.date_label(RunCampaign.campaign_today(GameState))}
 	_skin_card(config)
 	return config
 

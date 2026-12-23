@@ -225,7 +225,7 @@ func test_a_special_level_in_play_whose_meter_recovers_ends_cleanly() -> void:
 # ---------------------------------------------------------------------------
 
 func test_a_due_crisis_is_forced_even_when_the_work_week_is_full() -> void:
-	var pool := WeekCalendar.pool_hours(WeekCalendar.WORK, GameState.calendar_config())
+	var pool := WeekCalendar.pool_hours(WeekCalendar.WORK, RunCalendar.calendar_config(GameState))
 	GameState.calendar = {"week": 0, "phase": WeekCalendar.WORK, "hours": pool}
 	GameState.special_levels = {"Town Hall": {"armed_at": 0}}
 	GameState.time_units = 10
@@ -233,15 +233,15 @@ func test_a_due_crisis_is_forced_even_when_the_work_week_is_full() -> void:
 	_ordinary_level(1)
 	GameState.finish_stage(LevelRunner.WON)
 
-	assert_true(GameState.work_week_is_full())
+	assert_true(RunCalendar.work_week_is_full(GameState))
 	var forced := GameState.take_forced_special()
 	assert_eq(forced.get("level_id"), "LV83", "it is still forced in")
-	assert_ne(GameState.level_calendar_refusal(forced), "",
+	assert_ne(RunCalendar.level_calendar_refusal(GameState, forced), "",
 		"an ordinary level this long would be refused; the crisis is not asked")
 
 
 func test_a_crisis_in_a_full_week_is_free_the_hours_stop_at_the_cap() -> void:
-	var cfg := GameState.calendar_config()
+	var cfg := RunCalendar.calendar_config(GameState)
 	var pool := WeekCalendar.pool_hours(WeekCalendar.WORK, cfg)
 	GameState.calendar = {"week": 0, "phase": WeekCalendar.WORK, "hours": pool}
 	GameState.meta["Constituency support"] = 50

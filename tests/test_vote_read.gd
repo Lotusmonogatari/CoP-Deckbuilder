@@ -246,27 +246,27 @@ func test_the_margins_survive_a_mid_stage_save() -> void:
 # --- the run keeps it --------------------------------------------------------------------------------
 
 func test_a_won_stage_adds_to_the_runs_read_and_a_lost_one_does_not() -> void:
-	GameState.reset_vote_read()
-	GameState._note_vote_read("ST292", [1.0])
-	var after_one := GameState.vote_read_points()
+	RunVoteRead.reset_vote_read(GameState)
+	RunVoteRead._note_vote_read(GameState, "ST292", [1.0])
+	var after_one := RunVoteRead.vote_read_points(GameState)
 	assert_eq(after_one, 20, "a decisive Floor Debate")
-	GameState._note_vote_read("ST124", [])
-	assert_eq(GameState.vote_read_points(), after_one, "no margins, no points")
+	RunVoteRead._note_vote_read(GameState, "ST124", [])
+	assert_eq(RunVoteRead.vote_read_points(GameState), after_one, "no margins, no points")
 
 
 func test_a_new_level_starts_with_nothing_read_and_a_new_draw() -> void:
-	GameState._note_vote_read("ST292", [1.0])
-	GameState.reset_vote_read()
-	assert_eq(GameState.vote_read_points(), 0)
-	assert_false(GameState.vote_research_done())
+	RunVoteRead._note_vote_read(GameState, "ST292", [1.0])
+	RunVoteRead.reset_vote_read(GameState)
+	assert_eq(RunVoteRead.vote_read_points(GameState), 0)
+	assert_false(RunVoteRead.vote_research_done(GameState))
 	assert_true(GameState.vote_read.has("draw"))
 
 
 func test_the_draw_does_not_change_when_asked_again() -> void:
-	GameState.reset_vote_read()
-	var first := GameState.vote_read_draw()
+	RunVoteRead.reset_vote_read(GameState)
+	var first := RunVoteRead.vote_read_draw(GameState)
 	for _i in 5:
-		assert_eq(GameState.vote_read_draw(), first)
+		assert_eq(RunVoteRead.vote_read_draw(GameState), first)
 	GameState.vote_read = {}
-	var made := GameState.vote_read_draw()
-	assert_eq(GameState.vote_read_draw(), made, "an old save without one makes it once")
+	var made := RunVoteRead.vote_read_draw(GameState)
+	assert_eq(RunVoteRead.vote_read_draw(GameState), made, "an old save without one makes it once")

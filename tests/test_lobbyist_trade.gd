@@ -154,7 +154,7 @@ func _start_trade_level() -> String:
 	if row["kind"] == "Flagship":
 		GameState.patron_requests[str(row["organization"]) .replace("BO", "PB") + "1"] = {}
 	DataDB.clear_runtime()
-	assert_true(GameState.start_patron_level(id))
+	assert_true(RunPatron.start_patron_level(GameState, id))
 	while str(GameState.level_runner.current_stage().get("stage_id", "")) != "ST262":
 		# A level may now carry the member visit (half of two-part levels): decline it,
 		# which passes its two stages with nothing earned, so these tests see the trade alone.
@@ -167,14 +167,14 @@ func _start_trade_level() -> String:
 
 func test_a_deal_drops_the_component_and_pays_what_was_chosen() -> void:
 	var id := _start_trade_level()
-	var trade := GameState.current_trade()
+	var trade := RunTrade.current_trade(GameState)
 	var ids: Array = (GameState.patron_requests[id]["components"] as Array).duplicate()
 	var dropped := str(ids[0])
 	GameState.meta["Funds"] = 20000   # below the starting Funds cap, so the gift lands in full
 	var funds := int(GameState.meta["Funds"])
 	var xp := GameState.xp
 	var old_name := str(DataDB.get_bill(id)["bill_name"])
-	var result := GameState.conclude_trade_deal(dropped, ["donation"], 50)
+	var result := RunTrade.conclude_deal(GameState, dropped, ["donation"], 50)
 	assert_true(result["ok"])
 	assert_eq(GameState.meta["Funds"], funds + int(DataDB.balance["trade_donation_funds"]))
 	assert_eq(GameState.xp, xp + int(DataDB.balance["trade_donation_xp"]))
@@ -195,11 +195,11 @@ func test_a_deal_drops_the_component_and_pays_what_was_chosen() -> void:
 func test_a_deal_is_refused_when_it_costs_more_than_the_leverage() -> void:
 	var id := _start_trade_level()
 	var ids: Array = GameState.patron_requests[id]["components"]
-	assert_false(GameState.conclude_trade_deal(str(ids[0]), ["donation", "help"], 69)["ok"])
-	assert_false(GameState.conclude_trade_deal(str(ids[0]), [], 100)["ok"])
-	assert_false(GameState.conclude_trade_deal("NOT_A_COMPONENT", ["donation"], 100)["ok"])
+	assert_false(RunTrade.conclude_deal(GameState, str(ids[0]), ["donation", "help"], 69)["ok"])
+	assert_false(RunTrade.conclude_deal(GameState, str(ids[0]), [], 100)["ok"])
+	assert_false(RunTrade.conclude_deal(GameState, "NOT_A_COMPONENT", ["donation"], 100)["ok"])
 	assert_eq((GameState.patron_requests[id]["components"] as Array).size(), ids.size(), "nothing changed")
-	assert_false(bool(GameState.current_trade()["done"]))
+	assert_false(bool(RunTrade.current_trade(GameState)["done"]))
 
 
 func test_help_adds_a_seat_to_the_bill_assist() -> void:
@@ -208,17 +208,17 @@ func test_help_adds_a_seat_to_the_bill_assist() -> void:
 	# The level may include a member visit (50% of two-part levels), and fast-forwarding past
 	# it counts as winning it, so measure what the trade itself adds.
 	var before := BillAssist.total(GameState.bill_assist, "won_over")
-	var result := GameState.conclude_trade_deal(str(ids[0]), ["help"], 60)
+	var result := RunTrade.conclude_deal(GameState, str(ids[0]), ["help"], 60)
 	assert_true(result["ok"])
 	assert_eq(BillAssist.total(GameState.bill_assist, "won_over"), before + 1)
 
 
 func test_sentiment_and_favor_move_standing() -> void:
 	var id := _start_trade_level()
-	var org := str(GameState.current_trade()["org"])
+	var org := str(RunTrade.current_trade(GameState)["org"])
 	var before := int(GameState.booster_standing[org])
 	var ids: Array = GameState.patron_requests[id]["components"]
-	var result := GameState.conclude_trade_deal(str(ids[0]), ["sentiment", "party_favor"], 100)
+	var result := RunTrade.conclude_deal(GameState, str(ids[0]), ["sentiment", "party_favor"], 100)
 	assert_true(result["ok"])
 	assert_eq(int(GameState.booster_standing[org]), before + int(DataDB.balance["trade_sentiment_standing"]))
 	var types: Array = []
@@ -238,22 +238,22 @@ func test_losing_a_patron_component_costs_the_patron() -> void:
 			own = str(component_id)
 	assert_ne(own, "")
 	var before := int(GameState.booster_standing[patron])
-	assert_true(GameState.conclude_trade_deal(own, ["donation"], 100)["ok"])
+	assert_true(RunTrade.conclude_deal(GameState, own, ["donation"], 100)["ok"])
 	assert_eq(int(GameState.booster_standing[patron]), before - int(DataDB.balance["trade_patron_cost"]))
 
 
 func test_meeting_without_a_deal_and_refusing_cost_seats_only_on_a_flagship() -> void:
 	var id := _start_trade_level()
 	var kind := str(PatronLevel.patron_bill(id)["kind"])
-	var result := GameState.conclude_trade_without_deal(true)
+	var result := RunTrade.conclude_without_deal(GameState, true)
 	if kind == "Flagship":
 		assert_eq(result["seats"], 2)
 		assert_eq(BillAssist.total(GameState.bill_assist, "worked_against"), 2)
 	else:
 		assert_eq(result["seats"], 0)
 		assert_true(BillAssist.is_empty(GameState.bill_assist))
-	assert_true(bool(GameState.current_trade()["done"]))
-	assert_eq(GameState.conclude_trade_without_deal(false)["seats"], 0, "settled once")
+	assert_true(bool(RunTrade.current_trade(GameState)["done"]))
+	assert_eq(RunTrade.conclude_without_deal(GameState, false)["seats"], 0, "settled once")
 
 
 func test_a_flagship_trade_costs_one_seat_without_agreement() -> void:
@@ -265,8 +265,8 @@ func test_a_flagship_trade_costs_one_seat_without_agreement() -> void:
 		pending("PB052 has no lobbyist in this data")
 		return
 	DataDB.clear_runtime()
-	assert_true(GameState.start_patron_level("PB052"))
-	assert_eq(GameState.conclude_trade_without_deal(false)["seats"], 1)
+	assert_true(RunPatron.start_patron_level(GameState, "PB052"))
+	assert_eq(RunTrade.conclude_without_deal(GameState, false)["seats"], 1)
 	assert_eq(BillAssist.total(GameState.bill_assist, "worked_against"), 1)
 
 
@@ -285,11 +285,11 @@ func test_a_lobbyist_story_runs_after_the_vote_when_they_worked_against_you() ->
 
 func test_the_trade_survives_save_and_load() -> void:
 	_start_trade_level()
-	var before := GameState.current_trade().duplicate(true)
+	var before := RunTrade.current_trade(GameState).duplicate(true)
 	var saved := GameState.to_save()
 	DataDB.clear_runtime()
 	GameState.load_save(saved)
-	assert_eq(GameState.current_trade()["opp_id"], before["opp_id"])
+	assert_eq(RunTrade.current_trade(GameState)["opp_id"], before["opp_id"])
 	assert_eq(str(GameState.level_runner.current_stage()["stage_id"]), "ST262")
 
 

@@ -19,7 +19,7 @@ static func mode_name(mode: String) -> String:
 ## Where a trip goes: "the Capitol", or the town of this protagonist's District office ("Noheji").
 static func place_name(office: String) -> String:
 	if Offices.normalize(office) == Offices.DISTRICT:
-		var town := GameState.district_office_name()
+		var town := RunOffices.district_office_name(GameState)
 		return town if not town.is_empty() else Text.say("travel.district_plain")
 	return Text.say("travel.place_capitol")
 
@@ -27,7 +27,7 @@ static func place_name(office: String) -> String:
 ## "You are at the Capitol." / "You are at your District office in Noheji."
 static func here_line() -> String:
 	if GameState.office_location == Offices.DISTRICT:
-		var town := GameState.district_office_name()
+		var town := RunOffices.district_office_name(GameState)
 		if town.is_empty():
 			return Text.say("travel.here_district_plain")
 		return Text.say("travel.here_district", {"place": town})

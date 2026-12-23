@@ -21,7 +21,7 @@ func _run() -> void:
 	GameState.decision_log = {}
 	GameState.pending_activations = []
 	var bill_id := str(DataDB.floor_votes.keys()[0])
-	var scene := GameState.decision_scene_of("EV47")
+	var scene := RunScenes.decision_scene_of(GameState, "EV47")
 	scene["activates"] = "vote:" + bill_id
 	OS.unset_environment("COP_NO_RANDOM_EVENTS")
 	await _open_office()

@@ -112,7 +112,7 @@ func test_the_book_survives_a_save_and_load() -> void:
 	assert_eq(GameState.statute_book.size(), 0)
 	GameState.load_save(saved)
 	assert_eq(GameState.statute_book.size(), 1)
-	assert_eq(GameState.law_statuses(), {"BI01": "failed"})
+	assert_eq(RunStance.law_statuses(GameState), {"BI01": "failed"})
 
 
 func test_a_new_run_clears_the_book() -> void:

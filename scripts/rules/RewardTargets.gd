@@ -49,7 +49,7 @@ const STAGE_EFFECT_TOKENS := ["ENERGY", "GUARD", "DRAW", "TURNS", "GAFFE_CAP", "
 ## can never shadow the three two-letter ones by accident.
 ##
 ## SEGMENT (SGxx, segment_favorability) added 2026-09-25 alongside the Shop
-## "Grants" column: GameState._apply_staff_reward() already moved
+## "Grants" column: RunStaffDay._apply_staff_reward() already moved
 ## segment_favorability by an SGxx target for Staff rewards, its own
 ## separate copy of this exact prefix rule — this is that rule made
 ## reusable, not a new idea.

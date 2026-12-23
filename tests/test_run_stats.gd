@@ -98,13 +98,13 @@ func test_keeping_and_breaking_a_promise_are_counted() -> void:
 	_fresh_run()
 	GameState.promises = [{"id": "P1", "kind": "hours", "hours": 1, "funds": 0, "due_at": GameState.time_units + 500, "made_at": 0,
 		"for_org": "", "source": "test", "location": "Either"}]
-	assert_eq(GameState.keep_promise("P1"), "")
+	assert_eq(RunPromises.keep_promise(GameState, "P1"), "")
 	assert_eq(GameState.run_stats["promises"]["kept"], 1)
 	GameState.promises = [{"id": "P2", "kind": "hours", "hours": 1, "funds": 0, "due_at": 0, "made_at": 0,
 		"for_org": "", "source": "test", "location": "Either"}]
 	GameState.time_units = 50
 	GameState.level_clock_started = -1
-	GameState._break_overdue_promises()
+	RunPromises._break_overdue_promises(GameState)
 	assert_eq(GameState.run_stats["promises"]["broken"], 1)
 
 
@@ -114,13 +114,13 @@ func test_using_an_item_counts_it() -> void:
 	GameState.calendar = {"week": 0, "phase": "weekend", "hours": 4}
 	GameState.office_location = Offices.DISTRICT
 	GameState.inventory["SH20"] = 1
-	assert_true(GameState.use_item_in_office("SH20", "BO07")["ok"])
+	assert_true(RunInventory.use_item_in_office(GameState, "SH20", "BO07")["ok"])
 	assert_eq(GameState.run_stats["items"], {"SH20": 1})
 	GameState.hosted_session = {}
 	# Any other use spends a copy through the same counter.
 	GameState.inventory["SH01"] = 2
-	GameState._spend_use("SH01")
-	GameState._spend_use("SH01")
+	RunInventory._spend_use(GameState, "SH01")
+	RunInventory._spend_use(GameState, "SH01")
 	assert_eq(GameState.run_stats["items"]["SH01"], 2)
 
 
@@ -177,8 +177,8 @@ func test_the_report_names_things_and_says_when_nothing_was_counted() -> void:
 		by_id[section["id"]] = section
 	assert_eq((by_id["suits"] as Dictionary)["rows"], [["Earnest", "3"], ["Appeal", "1"]])
 	assert_string_contains(str(by_id["suits"]["note"]), "Earnest")
-	assert_eq(by_id["venues"]["rows"][0], [str(GameState.venue_row("VN01").get("name", "")), "2"])
-	assert_eq(by_id["activities"]["rows"][0], [str(GameState.venue_activity("VA01").get("name", "")), "4"])
+	assert_eq(by_id["venues"]["rows"][0], [str(RunVenues.venue_row(GameState, "VN01").get("name", "")), "2"])
+	assert_eq(by_id["activities"]["rows"][0], [str(RunVenues.venue_activity(GameState, "VA01").get("name", "")), "4"])
 	assert_eq(by_id["people"]["rows"][0], [str(DataDB.get_opponent("OP01").get("name", "OP01")), "2"])
 	assert_eq(by_id["gaffes"]["rows"][0][1], "5")
 	assert_eq(by_id["wins"]["rows"][0][1], "1")

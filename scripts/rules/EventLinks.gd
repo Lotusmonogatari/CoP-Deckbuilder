@@ -32,7 +32,7 @@ static func staff_loyalty_who_of(row: Dictionary) -> String:
 	return "" if raw == null else str(raw).strip_edges()
 
 
-## The hired people a Staff Loyalty change reaches. `members` is GameState.staff_members() ({staff_id, role, ...}); `delegate_id` is the
+## The hired people a Staff Loyalty change reaches. `members` is RunStaffPay.staff_members() ({staff_id, role, ...}); `delegate_id` is the
 ## person the choice sent ("" when nobody was sent). A person who is not hired is not reached.
 static func loyalty_targets(who: String, members: Array, delegate_id: String = "") -> Array[String]:
 	var out: Array[String] = []

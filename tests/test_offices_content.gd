@@ -38,7 +38,7 @@ func test_the_events_are_tagged() -> void:
 	assert_gt(counts["Either"], 0, "some events work in both offices")
 	assert_eq(counts["Capitol"] + counts["District"] + counts["Either"], DataDB.events.size(), "every event is tagged with one office")
 	for n in range(95, 105):
-		assert_eq(Offices.normalize(GameState.get_event("EV%d" % n).get("location")), Offices.CAPITOL, "EV%d is a Capitol event" % n)
+		assert_eq(Offices.normalize(RunScenes.get_event(GameState, "EV%d" % n).get("location")), Offices.CAPITOL, "EV%d is a Capitol event" % n)
 
 
 func test_the_visitors_and_notices_are_tagged() -> void:
@@ -77,10 +77,10 @@ func test_a_follow_up_waits_for_its_office() -> void:
 			break
 	assert_false(district_event.is_empty(), "the data has a District follow-up")
 	GameState.scheduled_events = [{"event_id": district_event, "due_at": 0}]
-	assert_eq(GameState.take_due_followup(), "", "not at the Capitol")
+	assert_eq(RunPromises.take_due_followup(GameState), "", "not at the Capitol")
 	assert_eq(GameState.scheduled_events.size(), 1, "it is still waiting")
 	GameState.office_location = Offices.DISTRICT
-	assert_eq(GameState.take_due_followup(), district_event, "it arrives on arrival")
+	assert_eq(RunPromises.take_due_followup(GameState), district_event, "it arrives on arrival")
 
 
 # --- promises -------------------------------------------------------------------------
@@ -100,21 +100,21 @@ func test_a_promise_is_kept_at_the_office_of_its_choice() -> void:
 
 func test_a_promise_made_now_takes_the_office_the_player_is_at() -> void:
 	GameState.office_location = Offices.DISTRICT
-	GameState.pay_commitments([{"kind": Promises.PROMISE_HOURS, "amount": 2}], "A visit", "BO01")
+	RunInventory.pay_commitments(GameState, [{"kind": Promises.PROMISE_HOURS, "amount": 2}], "A visit", "BO01")
 	assert_eq(GameState.promises.size(), 1)
 	assert_eq(GameState.promises[0]["location"], Offices.DISTRICT)
 	GameState.promises = []
-	GameState.pay_commitments([{"kind": Promises.PROMISE_HOURS, "amount": 2}], "An event", "BO01", {}, "Capitol")
+	RunInventory.pay_commitments(GameState, [{"kind": Promises.PROMISE_HOURS, "amount": 2}], "An event", "BO01", {}, "Capitol")
 	assert_eq(GameState.promises[0]["location"], Offices.CAPITOL, "the choice's own Location wins")
 
 
 func test_the_keep_button_says_where_the_promise_is_kept() -> void:
 	GameState.office_location = Offices.DISTRICT
-	GameState.pay_commitments([{"kind": Promises.PROMISE_HOURS, "amount": 2}], "A visit", "BO01")
+	RunInventory.pay_commitments(GameState, [{"kind": Promises.PROMISE_HOURS, "amount": 2}], "A visit", "BO01")
 	GameState.office_location = Offices.CAPITOL
-	assert_eq(GameState.promise_keep_refusal(GameState.promises[0]), Text.say("promises.refuse_elsewhere", {"place": "Noheji"}))
+	assert_eq(RunPromises.promise_keep_refusal(GameState, GameState.promises[0]), Text.say("promises.refuse_elsewhere", {"place": "Noheji"}))
 	GameState.office_location = Offices.DISTRICT
-	assert_eq(GameState.promise_keep_refusal(GameState.promises[0]), "")
+	assert_eq(RunPromises.promise_keep_refusal(GameState, GameState.promises[0]), "")
 
 
 # --- notices, the ticker and visitors ------------------------------------------------------

@@ -80,11 +80,11 @@ static func _person_name(person_id: String) -> String:
 
 
 static func _venue_name(venue_id: String) -> String:
-	return str(GameState.venue_row(venue_id).get("name", venue_id))
+	return str(RunVenues.venue_row(GameState, venue_id).get("name", venue_id))
 
 
 static func _activity_name(activity_id: String) -> String:
-	return str(GameState.venue_activity(activity_id).get("name", activity_id))
+	return str(RunVenues.venue_activity(GameState, activity_id).get("name", activity_id))
 
 
 ## The report as plain text: a title, who played, then each section as a heading and its rows.

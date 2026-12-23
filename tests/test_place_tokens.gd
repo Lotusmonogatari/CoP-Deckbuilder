@@ -55,11 +55,11 @@ func test_pc04_and_pc01_have_swapped_districts() -> void:
 
 func test_events_read_in_the_protagonists_own_places() -> void:
 	DataDB.use_protagonist("PC01")
-	assert_string_contains(str(GameState.get_event("EV02").get("flavor")), "Hokumon Shrine")
+	assert_string_contains(str(RunScenes.get_event(GameState, "EV02").get("flavor")), "Hokumon Shrine")
 	DataDB.use_protagonist("PC03")
-	assert_string_contains(str(GameState.get_event("EV02").get("flavor")), "Ishikari Benten Shrine")
+	assert_string_contains(str(RunScenes.get_event(GameState, "EV02").get("flavor")), "Ishikari Benten Shrine")
 	DataDB.use_protagonist("PC04")
-	assert_string_contains(str(GameState.get_event("EV19").get("flavor")), "Noheji", "{office_city}")
+	assert_string_contains(str(RunScenes.get_event(GameState, "EV19").get("flavor")), "Noheji", "{office_city}")
 
 
 func test_no_token_is_left_on_screen_for_any_protagonist() -> void:

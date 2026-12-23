@@ -89,7 +89,7 @@ func _open_card(panel: Overlay, config: Dictionary, confirm_text: String = "", b
 func _draw() -> void:
 	CampaignLook.begin()
 	var look := CampaignViews.look()
-	var venue := GameState.venue_row(GameState.CAMPAIGN_VENUE)
+	var venue := RunVenues.venue_row(GameState, GameState.CAMPAIGN_VENUE)
 	var rows: Array[Control] = []
 	match _tab:
 		TAB_STAFF:
@@ -124,14 +124,14 @@ func _on_tab(tab_id: String) -> void:
 func _action_rows(look: Dictionary) -> Array[Control]:
 	var rows: Array[Control] = [CampaignViews.status_card(look)]
 	for kind: String in CampaignOffice.KINDS:
-		rows.append(CampaignViews.action_card(look, kind, GameState.campaign_refusal(kind), _on_action))
-	rows.append(CampaignViews.donate_card(look, GameState.campaign_donate_refusal(), open_donate.bind("")))
+		rows.append(CampaignViews.action_card(look, kind, RunCampaign.campaign_refusal(GameState, kind), _on_action))
+	rows.append(CampaignViews.donate_card(look, RunCampaign.campaign_donate_refusal(GameState), open_donate.bind("")))
 	return rows
 
 
 func _staff_rows(look: Dictionary) -> Array[Control]:
 	var rows: Array[Control] = [UiKit.line(Text.say("campaign.staff.intro"), "SmallLabel")]
-	for entry: Dictionary in GameState.campaign_staff_rows():
+	for entry: Dictionary in RunCampaign.campaign_staff_rows(GameState):
 		rows.append(CampaignViews.staff_card(look, entry, _on_hire, _on_upgrade))
 	return rows
 
@@ -172,7 +172,7 @@ func _on_org_picked(org_id: String) -> void:
 
 ## Takes the action and shows what it did; the result card's close brings the office back.
 func _do(kind: String, org_id: String) -> void:
-	var done := GameState.campaign_act(kind, org_id)
+	var done := RunCampaign.campaign_act(GameState, kind, org_id)
 	if not bool(done["ok"]):
 		_draw()
 		return
@@ -186,19 +186,19 @@ func _do(kind: String, org_id: String) -> void:
 
 
 func _on_hire(staff_id: String) -> void:
-	GameState.campaign_hire(staff_id)
+	RunCampaign.campaign_hire(GameState, staff_id)
 	_after_change()
 	_draw()
 
 
 func _on_upgrade(staff_id: String) -> void:
-	GameState.campaign_upgrade(staff_id)
+	RunCampaign.campaign_upgrade(GameState, staff_id)
 	_after_change()
 	_draw()
 
 
 func _on_buy_van() -> void:
-	GameState.campaign_buy_van()
+	RunCampaign.campaign_buy_van(GameState)
 	_after_change()
 	_draw()
 
@@ -218,7 +218,7 @@ func open_donate(done: String = "") -> void:
 		body.append(UiKit.line(done, "SmallLabel"))
 	body.append(UiKit.line(Text.say("campaign.stat.line", {"name": Text.say("campaign.office.fund"), "value": WeekPaymentsView.yen(GameState.campaign_fund)}), "SmallLabel"))
 	var buttons: Array[Control] = []
-	for amount: int in GameState.campaign_donate_steps():
+	for amount: int in RunCampaign.campaign_donate_steps(GameState):
 		var enabled := int(GameState.meta.get("Funds", 0)) >= amount
 		var button := Button.new()
 		button.name = "Donate_%d" % amount
@@ -235,7 +235,7 @@ func open_donate(done: String = "") -> void:
 
 
 func _on_donate(amount: int) -> void:
-	var why := GameState.campaign_donate(amount)
+	var why := RunCampaign.campaign_donate(GameState, amount)
 	if not why.is_empty():
 		open_donate(why)
 		return
@@ -284,7 +284,7 @@ func _on_howto_next() -> void:
 func show_banner_if_due() -> bool:
 	if GameState.is_in_level() or _banner_panel.visible or _banner_layer.visible:
 		return false
-	var due := GameState.campaign_banner_due()
+	var due := RunCampaign.campaign_banner_due(GameState)
 	if due.is_empty():
 		return false
 	_banner_pages = due["pages"]
@@ -301,7 +301,7 @@ func _show_banner_page() -> void:
 	var last := _banner_index >= _banner_pages.size() - 1
 	var cta := str(page["cta"])
 	# The last page of a muster says "To the Campaign Office" only when there is one to go to.
-	if last and phase == ElectionCycle.MUSTERING and not GameState.campaign_office_open():
+	if last and phase == ElectionCycle.MUSTERING and not RunCampaign.campaign_office_open(GameState):
 		cta = Text.say("event.continue")
 	if CampaignLook.begin():
 		var shown: Dictionary = page.duplicate()
@@ -318,5 +318,5 @@ func _on_banner_next() -> void:
 		_banner_index += 1
 		_show_banner_page()
 		return
-	GameState.campaign_banner_shown(_banner_key)
+	RunCampaign.campaign_banner_shown(GameState, _banner_key)
 	SaveManager.autosave()

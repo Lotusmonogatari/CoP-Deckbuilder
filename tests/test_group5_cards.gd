@@ -55,7 +55,7 @@ func test_the_card_look_is_a_pop_up_card() -> void:
 
 func test_an_item_opens_as_a_bottom_sheet_with_close() -> void:
 	var item := str(DataDB.shop[0].get("item_id", ""))
-	GameState.add_item(item, 1)
+	RunInventory.add_item(GameState, item, 1)
 	var panel := InventoryPanel.new()
 	add_child_autofree(panel)
 	await get_tree().process_frame

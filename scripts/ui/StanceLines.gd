@@ -34,10 +34,10 @@ static func intro_lines(bill: Dictionary) -> Array[String]:
 ## "Your stance: Oppose. With you: ... Against you: ..." for the bill in the
 ## run's current stance.
 static func stance_line() -> String:
-	var lean := GameState.stance_lean()
+	var lean := RunStance.stance_lean(GameState)
 	if lean.is_empty():
 		return ""
-	var sides := GameState.stance_sides()
+	var sides := RunStance.stance_sides(GameState)
 	var mine := BillStance.my_side(sides, lean)
 	var theirs := BillStance.other_side(sides, lean)
 	if mine.is_empty() and theirs.is_empty():
@@ -49,10 +49,10 @@ static func stance_line() -> String:
 ## against, each under a short heading. Empty with no stance or nobody on a side.
 static func stance_chip_rows(centered: bool = false) -> Array[Control]:
 	var rows: Array[Control] = []
-	var lean := GameState.stance_lean()
+	var lean := RunStance.stance_lean(GameState)
 	if lean.is_empty():
 		return rows
-	var sides := GameState.stance_sides()
+	var sides := RunStance.stance_sides(GameState)
 	for group: Array in [[BillStance.my_side(sides, lean), true, "stance.with_you"],
 			[BillStance.other_side(sides, lean), false, "stance.against_you"]]:
 		var ids: Array = group[0]

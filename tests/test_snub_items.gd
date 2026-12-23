@@ -47,12 +47,12 @@ func test_leak_a_memo_lowers_exactly_the_chosen_constituency_organization_by_fou
 	GameState.inventory["SH23"] = 1
 	GameState.booster_standing[ids[0]] = 50
 	GameState.booster_standing[ids[1]] = 50
-	assert_true(GameState.use_item_in_office("SH23")["needs_choice"])
-	var result := GameState.use_item_in_office("SH23", ids[1])
+	assert_true(RunInventory.use_item_in_office(GameState, "SH23")["needs_choice"])
+	var result := RunInventory.use_item_in_office(GameState, "SH23", ids[1])
 	assert_true(result["ok"])
 	assert_eq(int(GameState.booster_standing[ids[1]]), 46)
 	assert_eq(int(GameState.booster_standing[ids[0]]), 50)
-	assert_eq(GameState.item_count("SH23"), 0)
+	assert_eq(RunInventory.item_count(GameState, "SH23"), 0)
 
 
 func _tier_ids(tier: String) -> Array:
@@ -69,28 +69,28 @@ func test_each_snub_offers_only_its_own_tier() -> void:
 
 func test_leak_a_memo_is_refused_during_a_stage() -> void:
 	GameState.inventory["SH23"] = 1
-	var result := GameState.use_item_in_stage("SH23", _engine(), _tier_ids("Constituency")[0])
+	var result := RunInventory.use_item_in_stage(GameState, "SH23", _engine(), _tier_ids("Constituency")[0])
 	assert_false(result["ok"])
-	assert_eq(GameState.item_count("SH23"), 1, "kept")
+	assert_eq(RunInventory.item_count(GameState, "SH23"), 1, "kept")
 
 
 func test_attacking_op_ed_works_in_the_office_and_not_in_a_stage() -> void:
 	var target: String = _tier_ids("National")[0]
 	GameState.inventory["SH22"] = 2
 	GameState.booster_standing[target] = 50
-	assert_false(GameState.use_item_in_stage("SH22", _engine(), target)["ok"])
+	assert_false(RunInventory.use_item_in_stage(GameState, "SH22", _engine(), target)["ok"])
 	assert_eq(int(GameState.booster_standing[target]), 50)
-	var result := GameState.use_item_in_office("SH22", target)
+	var result := RunInventory.use_item_in_office(GameState, "SH22", target)
 	assert_true(result["ok"], str(result))
 	assert_eq(int(GameState.booster_standing[target]), 47)
-	assert_eq(GameState.item_count("SH22"), 1)
+	assert_eq(RunInventory.item_count(GameState, "SH22"), 1)
 
 
 func test_a_snub_never_pushes_standing_below_zero() -> void:
 	GameState.inventory["SH23"] = 1
 	var target: String = _tier_ids("Constituency")[0]
 	GameState.booster_standing[target] = 2
-	GameState.use_item_in_office("SH23", target)
+	RunInventory.use_item_in_office(GameState, "SH23", target)
 	assert_eq(int(GameState.booster_standing[target]), 0)
 
 
@@ -101,11 +101,11 @@ func test_public_rebuke_offers_only_party_bodies_and_takes_five() -> void:
 	assert_gt(options.size(), 0)
 	GameState.inventory["SH24"] = 1
 	GameState.booster_standing["BO01"] = 50
-	assert_true(GameState.use_item_in_office("SH24", "BO01")["ok"])
+	assert_true(RunInventory.use_item_in_office(GameState, "SH24", "BO01")["ok"])
 	assert_eq(int(GameState.booster_standing["BO01"]), 45)
 
 
 func test_public_rebuke_can_be_bought_once_a_level() -> void:
-	assert_eq(GameState.buy_shop_item("SH24"), "")
+	assert_eq(RunInventory.buy_shop_item(GameState, "SH24"), "")
 	GameState.inventory = {}
-	assert_ne(GameState.buy_shop_item("SH24"), "", "limit 1 per level")
+	assert_ne(RunInventory.buy_shop_item(GameState, "SH24"), "", "limit 1 per level")

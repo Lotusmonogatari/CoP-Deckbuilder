@@ -93,8 +93,8 @@ func test_a_party_whip_is_picked_once_and_wears_the_players_party() -> void:
 	var scene := DecisionScenes.find(DataDB.decision_scenes, "DS07")
 	assert_true(DecisionScenes.whip_is_banded(scene))
 	GameState.whip_picks = {"DS07": "OP133"}
-	assert_eq(GameState.whip_pick_for(scene), "OP133", "kept, so the card, the stage and a reload agree")
-	var speaker := GameState.event_speaker("EV116")
+	assert_eq(RunScenes.whip_pick_for(GameState, scene), "OP133", "kept, so the card, the stage and a reload agree")
+	var speaker := RunScenes.event_speaker(GameState, "EV116")
 	assert_eq(speaker["opp_id"], "OP133")
 	assert_eq(speaker["party"], str(DataDB.player.get("party", "")), "the blank party takes the player's own")
 	assert_true(((GameState.to_save()["whip_picks"]) as Dictionary).has("DS07"), "saved")
@@ -103,10 +103,10 @@ func test_a_party_whip_is_picked_once_and_wears_the_players_party() -> void:
 func test_the_minister_of_agriculture_whips_every_player_by_name() -> void:
 	var scene := DecisionScenes.find(DataDB.decision_scenes, "DS05")
 	assert_false(DecisionScenes.whip_is_banded(scene))
-	assert_eq(GameState.whip_pick_for(scene), "OP29")
-	assert_eq(GameState.whip_line(scene), WhipPick.YES, "she asks Aye on the amendment")
+	assert_eq(RunScenes.whip_pick_for(GameState, scene), "OP29")
+	assert_eq(RunScenes.whip_line(GameState, scene), WhipPick.YES, "she asks Aye on the amendment")
 	var final_scene := DecisionScenes.find(DataDB.decision_scenes, "DS06")
-	assert_eq(GameState.whip_line(final_scene), WhipPick.NO, "and Nay on the final vote")
+	assert_eq(RunScenes.whip_line(GameState, final_scene), WhipPick.NO, "and Nay on the final vote")
 
 
 func test_a_party_with_no_line_is_never_whipped_and_the_scene_is_marked_done() -> void:
@@ -119,10 +119,10 @@ func test_a_party_with_no_line_is_never_whipped_and_the_scene_is_marked_done() -
 			position["disposition"] = "Neutral"
 	GameState.decision_log = {"DS01": {"day": 0, "choice": "A"}, "DS02": {"day": _day("18.10.22"), "choice": "A"}}
 	GameState.calendar = {"week": 3, "phase": "work", "hours": 8 * 4}   # Friday 18.10.26
-	assert_eq(GameState.due_dated_event(), "EV114", "DS05, Resu's ask, still comes (the party's line is not hers)")
+	assert_eq(RunScenes.due_dated_event(GameState), "EV114", "DS05, Resu's ask, still comes (the party's line is not hers)")
 	GameState.decision_log["DS05"] = {"day": _day("18.10.25"), "choice": "A"}
 	GameState.decision_log["DS06"] = {"day": _day("18.10.25"), "choice": "A"}
-	assert_eq(GameState.due_dated_event(), "", "the party whip's scene is skipped")
+	assert_eq(RunScenes.due_dated_event(GameState), "", "the party whip's scene is skipped")
 	assert_eq((GameState.decision_log["DS07"] as Dictionary)["choice"], GameState.WHIP_SKIPPED_LETTER)
 	for position: Dictionary in bill["positions"]:
 		if str(position["party_id"]) == own:
@@ -134,12 +134,12 @@ func test_a_party_with_no_line_is_never_whipped_and_the_scene_is_marked_done() -
 func test_pushing_back_starts_the_fight_with_that_whip_over_that_bill() -> void:
 	GameState.whip_picks = {"DS07": "OP133"}
 	var scene := DecisionScenes.find(DataDB.decision_scenes, "DS07")
-	assert_eq(GameState.apply_event_choice("EV116", "A")["ok"], true)
+	assert_eq(RunEvents.apply_event_choice(GameState, "EV116", "A")["ok"], true)
 	assert_true(GameState.pending_activations.is_empty(), "siding with the party starts no fight")
 	GameState.decision_log.erase("DS07")
-	assert_eq(GameState.apply_event_choice("EV116", "C")["ok"], true)
+	assert_eq(RunEvents.apply_event_choice(GameState, "EV116", "C")["ok"], true)
 	assert_eq(GameState.pending_activations.size(), 1)
-	var next := GameState.next_activation()
+	var next := RunScenes.next_activation(GameState)
 	var level: Dictionary = next["level"]
 	assert_eq(level["opponent_pin"], "OP133")
 	assert_eq(level["whip_bill"], "BI52")
@@ -151,12 +151,12 @@ func test_pushing_back_starts_the_fight_with_that_whip_over_that_bill() -> void:
 
 func test_losing_the_fight_locks_the_vote_and_winning_does_not() -> void:
 	var whip := {"opp_id": "OP29", "bill": "BI51", "line": "Yes", "scene_id": "DS05"}
-	assert_true(GameState._record_whip_result({"whip": whip}, LevelRunner.WON).is_empty())
-	assert_eq(GameState.vote_lock("BI51")["state"], "free")
-	var state := GameState._record_whip_result({"whip": whip}, LevelRunner.LOST)
+	assert_true(RunScenes._record_whip_result(GameState, {"whip": whip}, LevelRunner.WON).is_empty())
+	assert_eq(RunScenes.vote_lock(GameState, "BI51")["state"], "free")
+	var state := RunScenes._record_whip_result(GameState, {"whip": whip}, LevelRunner.LOST)
 	assert_eq(state["state"], "locked")
-	assert_eq(GameState.vote_lock("BI51")["allowed"], ["Yes"])
-	assert_eq(GameState.vote_lock("BI52")["state"], "free", "the other vote is untouched")
+	assert_eq(RunScenes.vote_lock(GameState, "BI51")["allowed"], ["Yes"])
+	assert_eq(RunScenes.vote_lock(GameState, "BI52")["state"], "free", "the other vote is untouched")
 	assert_eq(GameState.pending_trigger_alerts.back()["kind"], "whip_lost")
 	assert_eq((GameState.to_save()["whip_locks"] as Dictionary).keys(), ["BI51"], "saved")
 
@@ -164,23 +164,23 @@ func test_losing_the_fight_locks_the_vote_and_winning_does_not() -> void:
 func test_losing_to_both_whips_on_the_final_vote_forces_an_abstention() -> void:
 	var resu := {"opp_id": "OP29", "bill": "BI52", "line": "No", "scene_id": "DS06"}
 	var party := {"opp_id": "OP133", "bill": "BI52", "line": "Yes", "scene_id": "DS07"}
-	GameState._record_whip_result({"whip": resu}, LevelRunner.LOST)
-	assert_eq(GameState.vote_lock("BI52")["allowed"], ["No"], "one lost fight holds the vote to what that whip asked")
-	var state := GameState._record_whip_result({"whip": party}, LevelRunner.LOST)
+	RunScenes._record_whip_result(GameState, {"whip": resu}, LevelRunner.LOST)
+	assert_eq(RunScenes.vote_lock(GameState, "BI52")["allowed"], ["No"], "one lost fight holds the vote to what that whip asked")
+	var state := RunScenes._record_whip_result(GameState, {"whip": party}, LevelRunner.LOST)
 	assert_eq(state["state"], "abstain")
-	assert_eq(GameState.vote_lock("BI52")["allowed"], ["Abstain"])
+	assert_eq(RunScenes.vote_lock(GameState, "BI52")["allowed"], ["Abstain"])
 	assert_eq(GameState.pending_trigger_alerts.back()["edge"], "abstain")
 
 
 func test_a_follow_up_waits_for_the_fight_its_earlier_scene_started() -> void:
 	GameState.decision_log = {"DS01": {"day": 0, "choice": "A"}, "DS02": {"day": _day("18.10.22"), "choice": "A"}}
 	GameState.calendar = {"week": 3, "phase": "work", "hours": 8 * 3}   # Thursday 18.10.25
-	assert_eq(GameState.due_dated_event(), "EV114")
-	assert_true(GameState.apply_event_choice("EV114", "B")["ok"], "Resu, on the amendment: push back")
+	assert_eq(RunScenes.due_dated_event(GameState), "EV114")
+	assert_true(RunEvents.apply_event_choice(GameState, "EV114", "B")["ok"], "Resu, on the amendment: push back")
 	assert_eq(GameState.pending_activations.size(), 1)
-	assert_ne(GameState.due_dated_event(), "EV115", "DS06 waits until the amendment fight has been played")
+	assert_ne(RunScenes.due_dated_event(GameState), "EV115", "DS06 waits until the amendment fight has been played")
 	GameState.pending_activations = []
-	assert_eq(GameState.due_dated_event(), "EV115")
+	assert_eq(RunScenes.due_dated_event(GameState), "EV115")
 
 
 # --- a level must not run over a Decision!; the after-hours trip -----------------------------------------------------------------
@@ -188,17 +188,17 @@ func test_a_follow_up_waits_for_the_fight_its_earlier_scene_started() -> void:
 func test_a_level_that_would_run_into_resus_day_is_refused_with_the_day() -> void:
 	GameState.decision_log = {"DS01": {"day": 0, "choice": "A"}, "DS02": {"day": _day("18.10.22"), "choice": "A"}}
 	GameState.calendar = {"week": 3, "phase": "work", "hours": 0}   # Monday 18.10.22; DS05 is Thursday
-	assert_eq(GameState.decision_clash_refusal(24), "", "24 hours end the evening before")
-	assert_true(GameState.decision_clash_refusal(25).contains("Thursday"))
+	assert_eq(RunCalendar.decision_clash_refusal(GameState, 24), "", "24 hours end the evening before")
+	assert_true(RunCalendar.decision_clash_refusal(GameState, 25).contains("Thursday"))
 
 
 func test_an_optional_scene_asks_before_a_level_that_outlasts_its_window() -> void:
 	GameState.decision_log = {"DS01": {"day": 0, "choice": "A"}, "DS02": {"day": _day("18.10.22"), "choice": "A"}}
 	GameState.calendar = {"week": 3, "phase": "work", "hours": 0}
-	assert_true(GameState.optional_decision_clash(8).is_empty(), "a short level ends before the window closes")
+	assert_true(RunCalendar.optional_decision_clash(GameState, 8).is_empty(), "a short level ends before the window closes")
 	# DS03's window closes on the Thursday: a level from Monday ending by Thursday evening (32 hours) clears it.
-	assert_true(GameState.optional_decision_clash(32).is_empty(), "32 hours end Thursday evening, the last day")
-	var clash := GameState.optional_decision_clash(33)
+	assert_true(RunCalendar.optional_decision_clash(GameState, 32).is_empty(), "32 hours end Thursday evening, the last day")
+	var clash := RunCalendar.optional_decision_clash(GameState, 33)
 	assert_false(clash.is_empty(), "one more hour runs into Friday, after the window closed")
 	assert_eq(clash["closes"], "18.10.25")
 	assert_true(str(clash["title"]).contains("Home Front"))
@@ -207,13 +207,13 @@ func test_an_optional_scene_asks_before_a_level_that_outlasts_its_window() -> vo
 func test_the_staff_bring_the_player_back_after_hours_for_a_mandatory_scene() -> void:
 	GameState.office_location = Offices.DISTRICT
 	GameState.xp = 250
-	assert_true(GameState.arrive_for_event(GameState.get_event("EV114")))
+	assert_true(RunOffices.arrive_for_event(GameState, RunScenes.get_event(GameState, "EV114")))
 	assert_eq(GameState.xp, 150, "100 XP, the cap")
 	assert_eq(int(GameState.last_evening_trip["xp"]), 100)
 	assert_eq(GameState.office_location, Offices.CAPITOL)
 	GameState.office_location = Offices.DISTRICT
 	GameState.xp = 60
-	assert_true(GameState.arrive_for_event(GameState.get_event("EV114")))
+	assert_true(RunOffices.arrive_for_event(GameState, RunScenes.get_event(GameState, "EV114")))
 	assert_eq(GameState.xp, 0, "all the XP there was")
 	assert_eq(int(GameState.last_evening_trip["xp"]), 60)
 
@@ -222,6 +222,6 @@ func test_an_ordinary_dated_event_costs_no_xp() -> void:
 	GameState.office_location = Offices.DISTRICT
 	GameState.xp = 250
 	var ordinary := {"event_id": "EV_NOT_A_SCENE", "location": "Capitol"}
-	assert_true(GameState.arrive_for_event(ordinary))
+	assert_true(RunOffices.arrive_for_event(GameState, ordinary))
 	assert_eq(GameState.xp, 250)
 	assert_true(GameState.last_evening_trip.is_empty())

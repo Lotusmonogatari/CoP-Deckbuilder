@@ -19,7 +19,7 @@ func _office() -> Control:
 
 
 func test_the_travel_page_has_a_button_for_every_way_the_player_can_go() -> void:
-	GameState.add_item("SH42", 1)
+	RunInventory.add_item(GameState, "SH42", 1)
 	var office := _office()
 	await get_tree().process_frame
 	office._show_travel_page()
@@ -27,7 +27,7 @@ func test_the_travel_page_has_a_button_for_every_way_the_player_can_go() -> void
 	assert_true(panel.has_frame(), "the page is on the frame")
 	assert_not_null(panel.find_child("TravelHereCard", true, false))
 	assert_not_null(panel.find_child("TravelDestinationCard", true, false))
-	for mode: String in GameState.travel_modes():
+	for mode: String in RunOffices.travel_modes(GameState):
 		assert_not_null(panel.find_child("TravelPageMode_" + mode, true, false), "a button for " + mode)
 
 

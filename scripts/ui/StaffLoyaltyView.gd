@@ -8,8 +8,8 @@ extends RefCounted
 
 ## "Steady · wage 4,000円 a week" under a hired person's row.
 static func summary(staff_id: String) -> String:
-	return Text.say("staff.summary", {"word": word_text(GameState.staff_loyalty_of(staff_id)),
-		"yen": GameState.staff_wage_of(staff_id)})
+	return Text.say("staff.summary", {"word": word_text(RunStaffPay.staff_loyalty_of(GameState, staff_id)),
+		"yen": RunStaffPay.staff_wage_of(GameState, staff_id)})
 
 
 ## The Loyalty word, from literal Text rows.
@@ -47,7 +47,7 @@ static func bar(loyalty: int) -> ProgressBar:
 ## moved at the last week's end.
 static func profile_rows(staff_id: String) -> Array[Control]:
 	var rows: Array[Control] = []
-	var loyalty := GameState.staff_loyalty_of(staff_id)
+	var loyalty := RunStaffPay.staff_loyalty_of(GameState, staff_id)
 	rows.append(UiKit.heading(Text.say("staff.loyalty_heading")))
 	rows.append(UiKit.line(summary(staff_id)))
 	rows.append(bar(loyalty))
@@ -60,7 +60,7 @@ static func profile_rows(staff_id: String) -> Array[Control]:
 		rows.append(UiKit.line(Text.say("staff.mentored_note")))
 	# What they like as a gift: shown once a gift has been given (Cameron, 2026-11-16).
 	if bool(GameState.staff_taste_known.get(staff_id, false)):
-		var taste := GameState.staff_gift_taste(staff_id)
+		var taste := RunStaffDay.staff_gift_taste(GameState, staff_id)
 		rows.append(UiKit.line(Text.say("staff.taste_known", {"likes": _item_names(taste["likes"]),
 			"dislikes": _item_names(taste["dislikes"])})))
 	else:

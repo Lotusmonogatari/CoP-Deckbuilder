@@ -8,10 +8,10 @@ extends RefCounted
 
 ## The game state the drivers read, as plain numbers (StaffPoolModifiers).
 static func staff_driver_state(gs: Node) -> Dictionary:
-	var members: Array[Dictionary] = gs.staff_members()
+	var members: Array[Dictionary] = RunStaffPay.staff_members(gs)
 	var loyalty_sum := 0
 	for member: Dictionary in members:
-		loyalty_sum += gs.staff_loyalty_of(str(member["staff_id"]))
+		loyalty_sum += RunStaffPay.staff_loyalty_of(gs, str(member["staff_id"]))
 	return {
 		"dues_owed": gs.dues_balance,
 		"open_promises": gs.promises.size(),
@@ -22,7 +22,7 @@ static func staff_driver_state(gs: Node) -> Dictionary:
 		"party_support": int(gs.meta.get("Party support", 0)),
 		"level_in_progress": 1 if gs.is_in_level() else 0,
 		"avg_staff_loyalty": -1 if members.is_empty() else int(float(loyalty_sum) / float(members.size())),
-		"weekday": WeekCalendar.weekday_index(gs.calendar, gs.calendar_config()),
+		"weekday": WeekCalendar.weekday_index(gs.calendar, RunCalendar.calendar_config(gs)),
 	}
 
 
@@ -38,11 +38,11 @@ static func staff_add_pool_change(gs: Node, family: String, amount: int, days: i
 ## Blocks in one person's day: one per hour of the calendar day (8 on a
 ## weekday, 4 on a weekend day).
 static func staff_day_blocks(gs: Node) -> int:
-	return WeekCalendar.day_limit(str(gs.calendar["phase"]), gs.calendar_config())
+	return WeekCalendar.day_limit(str(gs.calendar["phase"]), RunCalendar.calendar_config(gs))
 
 
 static func _staff_today_key(gs: Node) -> int:
-	return WeekCalendar.today_number(gs.calendar, gs.calendar_config())
+	return WeekCalendar.today_number(gs.calendar, RunCalendar.calendar_config(gs))
 
 
 static func _staff_clear_day(gs: Node) -> void:
@@ -83,7 +83,7 @@ static func staff_ensure_day(gs: Node) -> void:
 	var today := _staff_today_key(gs)
 	var rng := RandomNumberGenerator.new()
 	rng.seed = hash("%s:%d" % [gs.protagonist_id, today])
-	var weekend: bool = gs.in_weekend()
+	var weekend: bool = RunCalendar.in_weekend(gs)
 	# What changes today's pool: the drivers (game state) and the items and
 	# events that left a change for it, then the day's maximum from the ramp.
 	var driver_rng := RandomNumberGenerator.new()
@@ -134,16 +134,16 @@ static func _staff_task_targets(gs: Node) -> Dictionary:
 ## The people the evaluation reads: { staff_id, role, tier, loyalty }.
 static func _staff_eval_members(gs: Node) -> Array:
 	var out: Array = []
-	for member: Dictionary in gs.staff_members():
+	for member: Dictionary in RunStaffPay.staff_members(gs):
 		var id := str(member["staff_id"])
 		out.append({"staff_id": id, "role": str(member["role"]), "tier": int(member["tier"]),
-			"loyalty": gs.staff_loyalty_of(id)})
+			"loyalty": RunStaffPay.staff_loyalty_of(gs, id)})
 	return out
 
 
 static func _staff_day_info(gs: Node) -> Dictionary:
 	var bonus := {}
-	for member: Dictionary in gs.staff_members():
+	for member: Dictionary in RunStaffPay.staff_members(gs):
 		var rank_hours := staff_rank_hours(gs, str(member["staff_id"])) + staff_office_hours(gs)
 		if rank_hours > 0:
 			bonus[str(member["staff_id"])] = rank_hours
@@ -201,7 +201,7 @@ static func staff_office_slots(gs: Node) -> int:
 
 ## The hours the Library's Read about management practices gave every staff member today (0 on another day).
 static func staff_activity_hours_today(gs: Node) -> int:
-	if int(gs.staff_activity_hours.get("day", -1)) != gs.venue_today():
+	if int(gs.staff_activity_hours.get("day", -1)) != RunVenues.venue_today(gs):
 		return 0
 	return maxi(0, int(gs.staff_activity_hours.get("hours", 0)))
 
@@ -212,7 +212,7 @@ static func staff_activity_hours_today(gs: Node) -> int:
 ## now, whatever they were hired at or the player has bought, and a weekend day
 ## (shorter than a workday) has no bonus.
 static func staff_rank_hours(gs: Node, staff_id: String) -> int:
-	if gs.staff_day_blocks_total < int(gs.calendar_config()["workday_hours"]):
+	if gs.staff_day_blocks_total < int(RunCalendar.calendar_config(gs)["workday_hours"]):
 		return 0
 	return maxi(0, int(gs.hired_member(staff_id).get("tier", 0))) * Levers.whole("staff_tasks_hours_per_tier")
 
@@ -251,7 +251,7 @@ static func staff_usable_items(gs: Node) -> Array[Dictionary]:
 	for item: Dictionary in DataDB.shop:
 		var id := str(item.get("item_id", ""))
 		var info := staff_item_info(gs, id)
-		var held: int = gs.item_count(id)
+		var held: int = RunInventory.item_count(gs, id)
 		if str(info["effect"]).is_empty() or held <= 0:
 			continue
 		var planned := 0
@@ -262,7 +262,7 @@ static func staff_usable_items(gs: Node) -> Array[Dictionary]:
 		out.append({"item_id": id, "name": str(item.get("name", id)), "effect": str(info["effect"]),
 			"slot": str(info["slot"]), "value": int(info["value"]), "target": str(info["target"]),
 			"hours": staff_item_hours(gs, id), "held": held, "free": maxi(0, held - planned),
-			"uses": int(info.get("uses", 1)), "uses_left": gs.item_uses_left(id),
+			"uses": int(info.get("uses", 1)), "uses_left": RunInventory.item_uses_left(gs, id),
 			"icon": str(item.get("icon", "")) if item.get("icon") != null else ""})
 	return out
 
@@ -340,10 +340,10 @@ static func _staff_use_instant(gs: Node, item_id: String) -> void:
 			gs.staff_use_notes.append(Text.say("assign.use_cleared", {"item": label, "count": gone.size()}))
 		"RESHUFFLE":
 			gs.staff_day_pool = StaffTasks.draw_pool(DataDB.staff_tasks, DataDB.staff_task_families, _staff_task_targets(gs),
-				gs.staff_day_max, gs.in_weekend(), gs.staff_day_adds, rng)
+				gs.staff_day_max, RunCalendar.in_weekend(gs), gs.staff_day_adds, rng)
 			gs.staff_day_plan = {}
 			gs.staff_use_notes.append(Text.say("assign.use_reshuffled", {"item": label}))
-	gs._spend_use(item_id)
+	RunInventory._spend_use(gs, item_id)
 
 
 ## Takes a person's item back, or one `item_id` out of the Office box (the last one placed when none is named); nothing
@@ -383,7 +383,7 @@ static func staff_gift_loyalty(gs: Node, staff_id: String, item_id: String) -> i
 ## Hands a gift over: Loyalty by taste, and their taste becomes known.
 static func _give_gift(gs: Node, staff_id: String, item_id: String) -> void:
 	var change := staff_gift_loyalty(gs, staff_id, item_id)
-	gs.staff_loyalty_add(staff_id, change)
+	RunStaffPay.staff_loyalty_add(gs, staff_id, change)
 	gs.staff_taste_known[staff_id] = true
 	var taste := staff_gift_taste(gs, staff_id)
 	var key := "assign.gift_loved" if (taste["likes"] as Array).has(item_id) \
@@ -475,9 +475,9 @@ static func staff_confirm_day(gs: Node) -> String:
 		var item_id := str(gs.staff_day_items[id])
 		if str(staff_item_info(gs, item_id)["effect"]) == "GIFT":
 			_give_gift(gs, id, item_id)
-			gs._take_item(item_id)   # a gift is handed over whole
+			RunInventory._take_item(gs, item_id)   # a gift is handed over whole
 		else:
-			gs._spend_use(item_id)
+			RunInventory._spend_use(gs, item_id)
 	for placed: String in gs.staff_office_items:
 		var office := staff_item_info(gs, placed)
 		var label := str(DataDB.get_shop_item(placed).get("name", placed))
@@ -486,7 +486,7 @@ static func staff_confirm_day(gs: Node) -> String:
 				staff_add_pool_change(gs, str(office["target"]), int(office["value"]), int(office["days"]), label)
 			"POOL_MAX":
 				staff_add_pool_change(gs, StaffPoolModifiers.MAX, int(office["value"]), int(office["days"]), label)
-		gs._spend_use(placed)
+		RunInventory._spend_use(gs, placed)
 	gs.staff_office_items = Array([], TYPE_STRING, &"", null)
 	for note: Variant in gs.staff_use_notes:
 		gs.staff_gift_notes.append(note)
@@ -499,7 +499,7 @@ static func staff_confirm_day(gs: Node) -> String:
 static func _staff_resolve_day(gs: Node) -> void:
 	# A day that was not confirmed (or has no staff) is judged as if nothing was
 	# given out: only the Due tasks nobody took cost anything.
-	var confirmed: Variant = gs.staff_day_confirmed and not gs.staff_members().is_empty()
+	var confirmed: Variant = gs.staff_day_confirmed and not RunStaffPay.staff_members(gs).is_empty()
 	var before_meta: Variant = gs.meta.duplicate()
 	var before_xp: Variant = gs.xp
 	var result := StaffTasks.evaluate(gs.staff_day_pool, DataDB.staff_tasks, gs.staff_day_plan if confirmed else {},
@@ -513,7 +513,7 @@ static func _staff_resolve_day(gs: Node) -> void:
 			gs._apply_booster_delta(organization, int(result["standing"][organization])))
 	gs._move_xp(int(result["xp"]))
 	for meter: String in (result["awareness"] as Dictionary).keys():
-		gs.apply_awareness_delta(meter.to_lower(), int(result["awareness"][meter]))
+		RunAwareness.apply_delta(gs, meter.to_lower(), int(result["awareness"][meter]))
 	var cap := Levers.whole("staff_tasks_week_loyalty_cap")
 	for id: String in (result["loyalty"] as Dictionary).keys():
 		gs.staff_week_tasks[id] = clampi(int(gs.staff_week_tasks.get(id, 0)) + int(result["loyalty"][id]), -cap, cap)
@@ -538,15 +538,15 @@ static func take_staff_report(gs: Node) -> Dictionary:
 ## quit [{name, reputation, allies}] }.
 static func _settle_staff_week(gs: Node) -> Dictionary:
 	var report := {"paid_total": 0, "paid": [], "missed": [], "rank_lost": [], "quit": []}
-	var members: Array[Dictionary] = gs.staff_members()
+	var members: Array[Dictionary] = RunStaffPay.staff_members(gs)
 	if members.is_empty():
 		return report
 
 	var entries: Array = []
 	for member: Dictionary in members:
 		var id := str(member["staff_id"])
-		entries.append({"staff_id": id, "primary": member["primary"], "loyalty": gs.staff_loyalty_of(id),
-			"wage": gs.staff_wage_of(id)})
+		entries.append({"staff_id": id, "primary": member["primary"], "loyalty": RunStaffPay.staff_loyalty_of(gs, id),
+			"wage": RunStaffPay.staff_wage_of(gs, id)})
 	var settled := StaffLoyalty.settle_wages(StaffLoyalty.pay_order(entries), int(gs.meta.get("Funds", 0)))
 	if int(settled["spent"]) > 0:
 		gs._links_suspended = true
@@ -578,7 +578,7 @@ static func _settle_staff_week(gs: Node) -> Dictionary:
 			int(parts["pride"]), int(parts["tasks"]))
 		parts["total"] = change
 		gs.staff_last_week[id] = parts
-		var outcome := StaffLoyalty.after_week(clampi(gs.staff_loyalty_of(id) + change, 0, 100), not counts_as_paid, tier, starting)
+		var outcome := StaffLoyalty.after_week(clampi(RunStaffPay.staff_loyalty_of(gs, id) + change, 0, 100), not counts_as_paid, tier, starting)
 		gs.staff_loyalty[id] = int(outcome["loyalty"])
 		if paid:
 			(report["paid"] as Array).append(name)
@@ -587,10 +587,10 @@ static func _settle_staff_week(gs: Node) -> Dictionary:
 		if bool(outcome["quits"]):
 			leaving.append(id)
 		elif bool(outcome["rank_lost"]):
-			gs._staff_lose_rank(id)
+			RunStaffPay._staff_lose_rank(gs, id)
 			(report["rank_lost"] as Array).append(name)
 	for id: String in leaving:
-		var gone: Dictionary = gs._staff_leave(id)
+		var gone: Dictionary = RunStaffPay._staff_leave(gs, id)
 		if not gone.is_empty():
 			(report["quit"] as Array).append(gone)
 	gs.staff_raise_pay = {}
@@ -637,7 +637,7 @@ static func staff_slots_maxed(gs: Node) -> bool:
 ## XP and Funds prices go through Items; its Reputation price is a Balance
 ## number (Cameron, 2026-11-08: no Shop column for it).
 static func staff_slot_refusal(gs: Node, item: Dictionary) -> String:
-	var refusal := Items.buy_refusal(item, gs.item_count(str(item.get("item_id", ""))), 0,
+	var refusal := Items.buy_refusal(item, RunInventory.item_count(gs, str(item.get("item_id", ""))), 0,
 		gs.xp, int(gs.meta.get("Funds", 0)), Text.phrase())
 	if not refusal.is_empty():
 		return refusal
@@ -681,11 +681,11 @@ static func _apply_staff_reward(gs: Node, candidate: Dictionary, tier: int, sign
 		if target.begins_with("BO"):
 			gs._under_cause(Text.say("record.cause_staff"), func() -> void: gs._apply_booster_delta(target, delta))
 		elif target.begins_with("SG"):
-			gs._apply_segment_delta(target, delta)
+			RunStance._apply_segment_delta(gs, target, delta)
 		elif target.begins_with("SH") and sign > 0 and delta > 0:
 			# "+1 of SH04": a one-time gift of shop items (Cameron, 2026-12-18).
 			# Never taken back, and never given twice for the same person and rank.
 			var gift_key := "%s:%d:%s" % [str(candidate.get("staff_id", "")), tier, target]
 			if not bool(gs.staff_item_gifts.get(gift_key, false)):
 				gs.staff_item_gifts[gift_key] = true
-				gs.add_item(target, delta)
+				RunInventory.add_item(gs, target, delta)

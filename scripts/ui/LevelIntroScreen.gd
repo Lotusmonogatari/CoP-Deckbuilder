@@ -270,7 +270,7 @@ func _on_lean_chosen(lean: String) -> void:
 			own_position = position
 			break
 
-	GameState.set_bill_lean(str(_bill.get("bill_id", "")), lean)
+	RunStance.set_bill_lean(GameState, str(_bill.get("bill_id", "")), lean)
 
 	var magnitude := Levers.whole("lean_party_support_delta")
 	var delta := BillLean.party_support_delta(own_position, lean, magnitude)
@@ -363,7 +363,7 @@ func _show_bill_card() -> void:
 	column.add_child(panel)
 	column.move_child(panel, _stance_note().get_index())
 
-	var sides := BillStance.sides(_bill, DataDB.law_effects, GameState._party_tier_booster_ids())
+	var sides := BillStance.sides(_bill, DataDB.law_effects, RunStance._party_tier_booster_ids(GameState))
 	var box := VBoxContainer.new()
 	box.name = "BillSides"
 	for group: Array in [[sides.get("supporters", []), true, Text.say("level_intro.for_it")],

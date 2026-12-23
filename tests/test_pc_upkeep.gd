@@ -63,7 +63,7 @@ func test_keeping_in_touch_holds_an_organizations_standing_for_the_week() -> voi
 	assert_eq(GameState.hold_price_of("org:" + id), 60)
 	assert_eq(GameState.buy_hold("org:" + id), "")
 	var other := str(DataDB.boosters[0]["booster_id"]) if str(DataDB.boosters[0]["booster_id"]) != id else str(DataDB.boosters[1]["booster_id"])
-	GameState._apply_week_decay()
+	RunWeekEnd._apply_week_decay(GameState)
 	assert_eq(int(GameState.booster_standing[id]), 90, "the held organization did not fade")
 	assert_lt(int(GameState.booster_standing[other]), 90, "the others did")
 
@@ -95,9 +95,9 @@ func test_the_petition_price_steps_up_each_purchase() -> void:
 	var limit_before := GameState.funds_limit()
 	GameState.xp = 10000
 	GameState.meta["Funds"] = 1000
-	assert_true(bool(GameState.buy_funds_cap("SH13")["ok"]))
+	assert_true(bool(RunInventory.buy_funds_cap(GameState, "SH13")["ok"]))
 	assert_eq(int(DataDB.get_shop_item("SH13")["cost_xp"]), first + step)
-	assert_true(bool(GameState.buy_funds_cap("SH13")["ok"]))
+	assert_true(bool(RunInventory.buy_funds_cap(GameState, "SH13")["ok"]))
 	assert_eq(int(DataDB.get_shop_item("SH13")["cost_xp"]), first + 2 * step)
 	assert_eq(GameState.funds_limit(), limit_before + 2 * raise)
 
@@ -108,7 +108,7 @@ func test_the_petition_stops_at_one_million_and_the_calls_go_beyond_it() -> void
 	GameState.booster_standing[GameState.cap_call_org()] = 90
 	assert_eq(GameState.cap_call_refusal(GameState.CAP_PARTY), Text.say("upkeep.cap_refuse_petition", {"ceiling": 1000000}), "petitions come first")
 	GameState.funds_cap_bonus = 900000
-	assert_true(GameState.funds_cap_maxed(), "the petition reads 1,000,000 as its ceiling")
+	assert_true(RunInventory.funds_cap_maxed(GameState), "the petition reads 1,000,000 as its ceiling")
 	assert_eq(GameState.funds_limit(), 1000000)
 	assert_eq(GameState.buy_cap_call(GameState.CAP_PARTY), "")
 	assert_eq(GameState.funds_limit(), 1500000)
@@ -139,13 +139,13 @@ func test_the_dues_limit_follows_the_funds_cap() -> void:
 func test_the_district_80_coupon_pays_once_a_month() -> void:
 	GameState.awareness["district"] = 85
 	GameState.inventory = {}
-	var first := GameState._apply_awareness_week_end()
+	var first := RunWeekEnd._apply_awareness_week_end(GameState)
 	var coupon := str(DataDB.get_rule("training_coupon_item", ""))
 	assert_eq(int(GameState.inventory.get(coupon, 0)), 1, "the first week of the month pays")
-	GameState._apply_awareness_week_end()
+	RunWeekEnd._apply_awareness_week_end(GameState)
 	assert_eq(int(GameState.inventory.get(coupon, 0)), 1, "the second week the same month does not")
 	GameState.calendar = {"week": int(GameState.calendar["week"]) + 6, "phase": "work", "hours": 0}
-	GameState._apply_awareness_week_end()
+	RunWeekEnd._apply_awareness_week_end(GameState)
 	assert_eq(int(GameState.inventory.get(coupon, 0)), 2, "a later month pays again")
 	assert_gt(first.size(), 0)
 

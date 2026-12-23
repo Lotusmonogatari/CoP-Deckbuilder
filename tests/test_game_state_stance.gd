@@ -29,8 +29,8 @@ func _win_next_stage() -> void:
 
 func test_the_ainu_bill_has_ainu_groups_for_it_and_the_chamber_and_traditional_society_against() -> void:
 	_begin_lv31()
-	GameState.set_bill_lean("BI01", "Oppose")
-	var sides := GameState.stance_sides()
+	RunStance.set_bill_lean(GameState, "BI01", "Oppose")
+	var sides := RunStance.stance_sides(GameState)
 	assert_true("BO28" in sides["supporters"] and "BO29" in sides["supporters"])
 	assert_true("BO05" in sides["opponents"] and "BO15" in sides["opponents"])
 	assert_false("BO01" in sides["supporters"] or "BO01" in sides["opponents"], "party bodies follow the party")
@@ -38,7 +38,7 @@ func test_the_ainu_bill_has_ainu_groups_for_it_and_the_chamber_and_traditional_s
 
 func test_winning_combat_stages_with_an_oppose_lean_pushes_the_sides_apart() -> void:
 	_begin_lv31()
-	GameState.set_bill_lean("BI01", "Oppose")
+	RunStance.set_bill_lean(GameState, "BI01", "Oppose")
 	_win_next_stage()   # ST07 Office Hours: not Combat, no drift
 	assert_eq(GameState.booster_standing["BO28"], 50)
 	_win_next_stage()   # ST05 Town Hall
@@ -49,7 +49,7 @@ func test_winning_combat_stages_with_an_oppose_lean_pushes_the_sides_apart() -> 
 
 func test_a_lost_stage_moves_nobody() -> void:
 	_begin_lv31()
-	GameState.set_bill_lean("BI01", "Oppose")
+	RunStance.set_bill_lean(GameState, "BI01", "Oppose")
 	_win_next_stage()
 	# The lost Town Hall ends the Act, which now comes to a vote in the player's
 	# absence (2026-11-12) and takes its own Law Effects; this test is about the
@@ -66,13 +66,13 @@ func test_a_lost_stage_moves_nobody() -> void:
 
 func test_the_whole_ainu_example_with_a_switch_at_the_vote() -> void:
 	_begin_lv31()
-	GameState.set_bill_lean("BI01", "Oppose")
+	RunStance.set_bill_lean(GameState, "BI01", "Oppose")
 	for i in 4:
 		_win_next_stage()   # Office Hours, Town Hall, committee, caucus
 	assert_eq(GameState.booster_standing["BO28"], 44, "three Combat wins cost 6")
 	assert_eq(GameState.booster_standing["BO05"], 56)
 	var party_before: int = GameState.meta["Party support"]
-	var result := GameState.apply_stance_vote("Yes")
+	var result := RunStance.apply_stance_vote(GameState, "Yes")
 	assert_true(result["flip"])
 	assert_eq(GameState.booster_standing["BO28"], 47, "+2 for the vote, +1 recovered (25% of 6)")
 	assert_eq(GameState.booster_standing["BO05"], 51, "-5 for the side you leave")
@@ -82,17 +82,17 @@ func test_the_whole_ainu_example_with_a_switch_at_the_vote() -> void:
 
 func test_switching_toward_your_party_earns_one_party_support() -> void:
 	_begin_lv31()
-	GameState.set_bill_lean("BI01", "Support")   # against the party's Opposed
+	RunStance.set_bill_lean(GameState, "BI01", "Support")   # against the party's Opposed
 	var party_before: int = GameState.meta["Party support"]
-	GameState.apply_stance_vote("No")            # back with the party
+	RunStance.apply_stance_vote(GameState, "No")            # back with the party
 	assert_eq(GameState.meta["Party support"], party_before + 1)
 
 
 func test_a_vote_that_matches_the_lean_is_no_flip() -> void:
 	_begin_lv31()
-	GameState.set_bill_lean("BI01", "Oppose")
+	RunStance.set_bill_lean(GameState, "BI01", "Oppose")
 	var party_before: int = GameState.meta["Party support"]
-	var result := GameState.apply_stance_vote("No")
+	var result := RunStance.apply_stance_vote(GameState, "No")
 	assert_false(result["flip"])
 	assert_eq(GameState.booster_standing["BO05"], 52)
 	assert_eq(GameState.booster_standing["BO28"], 48)
@@ -101,10 +101,10 @@ func test_a_vote_that_matches_the_lean_is_no_flip() -> void:
 
 func test_abstaining_moves_nobody_and_a_second_vote_is_ignored() -> void:
 	_begin_lv31()
-	GameState.set_bill_lean("BI01", "Oppose")
-	GameState.apply_stance_vote("Abstain")
+	RunStance.set_bill_lean(GameState, "BI01", "Oppose")
+	RunStance.apply_stance_vote(GameState, "Abstain")
 	assert_eq(GameState.booster_standing["BO28"], 50)
-	assert_eq(GameState.apply_stance_vote("Yes"), {}, "the vote was already counted")
+	assert_eq(RunStance.apply_stance_vote(GameState, "Yes"), {}, "the vote was already counted")
 
 
 func test_without_a_lean_nothing_happens() -> void:
@@ -112,29 +112,29 @@ func test_without_a_lean_nothing_happens() -> void:
 	_win_next_stage()
 	_win_next_stage()
 	assert_eq(GameState.booster_standing["BO28"], 50)
-	assert_eq(GameState.apply_stance_vote("Yes"), {})
+	assert_eq(RunStance.apply_stance_vote(GameState, "Yes"), {})
 
 
 func test_rhetoric_pleasing_the_far_side_counts_less() -> void:
 	_begin_lv31()
-	GameState.set_bill_lean("BI01", "Oppose")
+	RunStance.set_bill_lean(GameState, "BI01", "Oppose")
 	var tally := {"BO28": {"pleased": 2, "displeased": 0, "opposed": 0},
 		"BO05": {"pleased": 2, "displeased": 0, "opposed": 0}}
-	var adjusted := GameState.stance_adjust_tally(tally)
+	var adjusted := RunStance.stance_adjust_tally(GameState, tally)
 	assert_eq(adjusted["BO28"]["pleased"], 1)
 	assert_eq(adjusted["BO05"]["pleased"], 2)
 
 
 func test_the_stance_survives_a_save_and_clears_when_the_level_ends() -> void:
 	_begin_lv31()
-	GameState.set_bill_lean("BI01", "Oppose")
+	RunStance.set_bill_lean(GameState, "BI01", "Oppose")
 	_win_next_stage()
 	_win_next_stage()
 	var saved := GameState.to_save()
 	GameState.end_level()
 	assert_eq(GameState.bill_stance, {})
 	GameState.load_save(saved)
-	assert_eq(GameState.stance_lean(), "Oppose")
+	assert_eq(RunStance.stance_lean(GameState), "Oppose")
 	assert_eq(int(GameState.bill_stance["cost"]["BO28"]), 2)
 	GameState.abandon_level()
 	assert_eq(GameState.bill_stance, {})
@@ -142,7 +142,7 @@ func test_the_stance_survives_a_save_and_clears_when_the_level_ends() -> void:
 
 func test_a_new_level_starts_without_a_stance() -> void:
 	_begin_lv31()
-	GameState.set_bill_lean("BI01", "Oppose")
+	RunStance.set_bill_lean(GameState, "BI01", "Oppose")
 	_begin_lv31()
 	assert_eq(GameState.bill_stance, {})
 
@@ -153,12 +153,12 @@ func test_an_old_save_with_no_stance_loads_with_none() -> void:
 	saved.erase("bill_stance")
 	GameState.load_save(saved)
 	assert_eq(GameState.bill_stance, {})
-	assert_eq(GameState.stance_lean(), "")
+	assert_eq(RunStance.stance_lean(GameState), "")
 
 
 func test_abandoning_a_level_forgets_the_stance_and_costs_nobody_anything() -> void:
 	_begin_lv31()
-	GameState.set_bill_lean("BI01", "Oppose")
+	RunStance.set_bill_lean(GameState, "BI01", "Oppose")
 	_win_next_stage()
 	var standing := GameState.booster_standing.duplicate()
 	GameState.abandon_level()
@@ -168,9 +168,9 @@ func test_abandoning_a_level_forgets_the_stance_and_costs_nobody_anything() -> v
 
 func test_a_vote_after_abandoning_does_nothing() -> void:
 	_begin_lv31()
-	GameState.set_bill_lean("BI01", "Oppose")
+	RunStance.set_bill_lean(GameState, "BI01", "Oppose")
 	GameState.abandon_level()
-	var result := GameState.apply_stance_vote("Yes")
+	var result := RunStance.apply_stance_vote(GameState, "Yes")
 	assert_true((result.get("deltas", {}) as Dictionary).is_empty())
 
 
@@ -180,10 +180,10 @@ func test_a_vote_after_abandoning_does_nothing() -> void:
 
 func test_the_statute_entry_remembers_what_the_vote_moved() -> void:
 	_begin_lv31()
-	GameState.set_bill_lean("BI01", "Oppose")
+	RunStance.set_bill_lean(GameState, "BI01", "Oppose")
 	var bill: Dictionary = DataDB.floor_votes["BI01"]
 	GameState.record_floor_vote(bill, {"passed": false, "totals": {"Yes": 45, "No": 48, "Abstain": 8}}, "No")
-	var result := GameState.apply_stance_vote("No")
+	var result := RunStance.apply_stance_vote(GameState, "No")
 	var law: Dictionary = GameState.statute_book[-1]
 	assert_eq(law.get("vote_effects"), result["deltas"], "the law keeps the vote's own moves")
 	assert_false((law["vote_effects"] as Dictionary).is_empty())

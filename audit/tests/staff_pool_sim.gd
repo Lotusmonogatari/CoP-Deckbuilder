@@ -34,7 +34,7 @@ func _due(pool: Array) -> int:
 
 func _row(label: String, week: int, state: Dictionary) -> String:
 	GameState.start_new_run("PC01")
-	var targets := GameState._staff_task_targets()
+	var targets := RunStaffDay._staff_task_targets(GameState)
 	var sizes := 0
 	var hours := 0
 	var due := 0

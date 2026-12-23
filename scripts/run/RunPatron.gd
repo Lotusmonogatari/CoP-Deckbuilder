@@ -76,9 +76,9 @@ static func start_patron_level(gs: Node, patron_bill_id: String, replace: String
 		return false
 	# The same rule as a written level: it must end within the work week
 	# (Cameron, 2026-11-04). Sponsored and drafted bills are work-week levels.
-	gs.last_level_start_refusal = gs.level_office_refusal(built["level"] as Dictionary)
+	gs.last_level_start_refusal = RunOffices.level_office_refusal(gs, built["level"] as Dictionary)
 	if gs.last_level_start_refusal.is_empty():
-		gs.last_level_start_refusal = gs.work_week_level_refusal(built["level"] as Dictionary)
+		gs.last_level_start_refusal = RunCalendar.work_week_level_refusal(gs, built["level"] as Dictionary)
 	if not gs.last_level_start_refusal.is_empty():
 		return false
 	var tries := int((gs.patron_requests.get(patron_bill_id, {}) as Dictionary).get("tries", 0))
@@ -127,8 +127,8 @@ static func _resolve_patron_vote(gs: Node, patron_bill_id: String, passed: bool)
 		"backing_org": org if passed and int(outcome["free_backing_units"]) > 0 else "",
 		"components": (state.get("components", []) as Array).duplicate()}
 	if passed:
-		gs.apply_awareness_delta("national", Levers.whole("awareness_passed_own_bill_national"))
-		gs.apply_awareness_delta("district", Levers.whole("awareness_passed_own_bill_district"))
+		RunAwareness.apply_delta(gs, "national", Levers.whole("awareness_passed_own_bill_national"))
+		RunAwareness.apply_delta(gs, "district", Levers.whole("awareness_passed_own_bill_district"))
 		gs._apply_reward_entries(effects)
 		for component_id: Variant in (state.get("components", []) as Array):
 			if not gs.enacted_components.has(component_id):
@@ -148,7 +148,7 @@ static func _resolve_patron_vote(gs: Node, patron_bill_id: String, passed: bool)
 ## Why a bill of `ids` cannot be drafted now ("" when it can).
 static func draft_refusal(gs: Node, ids: Array, extra_visit: bool = false) -> String:
 	# A custom bill is carried at the Capitol only (Cameron, 2026-11-21): refused first, with where to go.
-	var elsewhere: String = gs.level_office_refusal({"location": PatronLevel.office()})
+	var elsewhere: String = RunOffices.level_office_refusal(gs, {"location": PatronLevel.office()})
 	if not elsewhere.is_empty():
 		return elsewhere
 	return DraftBill.refusal(ids, {"enacted": gs.enacted_components, "xp": gs.xp, "funds": int(gs.meta.get("Funds", 0)),

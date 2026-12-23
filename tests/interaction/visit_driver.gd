@@ -33,7 +33,7 @@ func _start_flagship() -> bool:
 	GameState.start_new_run("PC01")
 	GameState.booster_standing["BO05"] = 75
 	GameState.patron_requests["PB051"] = {"status": PatronRequests.PASSED, "components": ["CB051", "CB052"], "amended": false, "tries": 0}
-	if not GameState.start_patron_level("PB052"):
+	if not RunPatron.start_patron_level(GameState, "PB052"):
 		_fail("the Flagship level would not start")
 		return false
 	while str(GameState.level_runner.current_stage().get("stage_id", "")) != MpVisit.VISIT_STAGE:

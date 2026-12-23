@@ -46,7 +46,7 @@ static func apply_delta(gs: Node, meter: String, delta: int) -> void:
 ## Gaffes still on the counter when a stage ends count against BOTH meters, one
 ## point each. A player who clears them before the end loses nothing; a stage
 ## lost to gaffes costs the stage's whole gaffe limit.
-static func apply_gaffes(gs: Node, gaffes: int, stage_lost: bool) -> void:
+static func apply_gaffes(gs: Node, gaffes: int, stage_lost: bool = false) -> void:
 	gaffes = Difficulty.awareness_gaffes(gaffes, DataDB.balance_base, gs.difficulty)
 	if gaffes > 0:
 		# Leftover gaffes add up across the whole run (Cameron, 2026-11-02) and, since P21 phase B, every threshold the total passes is a roll (Blunders):
@@ -79,9 +79,9 @@ static func queue_blunder(gs: Node) -> void:
 ## The Media Spokesperson who could cancel a Blunder! now: the highest tier among those hired with time in their day (not away on delegated work), as
 ## {staff_id, name, tier, price} (the price follows the difficulty); {} when there is none.
 static func spokesperson(gs: Node) -> Dictionary:
-	gs.staff_ensure_day()
+	RunStaffDay.staff_ensure_day(gs)
 	var best := {}
-	for member: Dictionary in gs.staff_members():
+	for member: Dictionary in RunStaffPay.staff_members(gs):
 		if str(member["role"]) != DataDB.staff_role_for(DataDB.JOB_BLUNDERS) or gs.staff_blocks_left(str(member["staff_id"])) <= 0:
 			continue
 		if best.is_empty() or int(member["tier"]) > int(best["tier"]):
@@ -128,7 +128,7 @@ static func resolve_blunder(gs: Node, cancel: bool) -> Dictionary:
 	var kind := Blunders.accusation(cancel, Blunders.draw(gs.run_seed, gs.blunder_rolls + 1), Blunders.draw(gs.run_seed, gs.blunder_rolls + 2))
 	gs.blunder_rolls += 2
 	if not kind.is_empty():
-		(gs.accusations_pending as Array).append({"kind": kind, "target": "player", "source": "blunder", "cancelled": cancel, "day": gs.campaign_today()})
+		(gs.accusations_pending as Array).append({"kind": kind, "target": "player", "source": "blunder", "cancelled": cancel, "day": RunCampaign.campaign_today(gs)})
 	return {"ok": true, "cancelled": cancel, "spokesperson": str(who.get("name", "")), "lost_district": int(lost["district"]),
 		"lost_national": int(lost["national"]), "accusation": kind}
 

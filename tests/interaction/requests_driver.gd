@@ -75,14 +75,14 @@ func _run() -> void:
 	var cost := int(DataDB.balance.get("patron_favor_decline_cost", 5))
 	if int(GameState.booster_standing.get("BO05", 0)) != before - cost:
 		_failures.append("declining did not cost %d standing" % cost)
-	if GameState.patron_requests_shown().has("PB051"):
+	if RunPatron.patron_requests_shown(GameState).has("PB051"):
 		_failures.append("a declined request was still shown")
 	else:
 		print("  Decline costs standing and removes the request")
 
 	# 6. Accept (a different organization's request) starts the level.
 	GameState.booster_standing["BO07"] = 55
-	GameState.arm_patron_requests()
+	RunPatron.arm_patron_requests(GameState)
 	GameState.time_units += 20
 	await _open_office()
 	await _open_levels()

@@ -11,46 +11,46 @@ func before_each() -> void:
 	GameState.hire_staff("SF04")
 	GameState.hire_staff("SF15")
 	GameState.inventory = {"SH04": 2, "SH15": 1}
-	GameState.staff_ensure_day()
+	RunStaffDay.staff_ensure_day(GameState)
 	_fix_pool()
 
 
 func test_the_shop_names_the_hours_each_item_adds() -> void:
-	assert_eq(GameState.staff_item_hours("SH04"), 1, "coffee")
-	assert_eq(GameState.staff_item_hours("SH05"), 1, "tea")
-	assert_eq(GameState.staff_item_hours("SH15"), 0, "the Kaiju-sized coffee is an Office item, not a person's")
-	assert_eq(GameState.staff_item_hours("SH17"), 0, "and so is the Kaiju-sized tea")
-	assert_eq(GameState.staff_item_hours("SH21"), 0, "anything else is not a staff item")
+	assert_eq(RunStaffDay.staff_item_hours(GameState, "SH04"), 1, "coffee")
+	assert_eq(RunStaffDay.staff_item_hours(GameState, "SH05"), 1, "tea")
+	assert_eq(RunStaffDay.staff_item_hours(GameState, "SH15"), 0, "the Kaiju-sized coffee is an Office item, not a person's")
+	assert_eq(RunStaffDay.staff_item_hours(GameState, "SH17"), 0, "and so is the Kaiju-sized tea")
+	assert_eq(RunStaffDay.staff_item_hours(GameState, "SH21"), 0, "anything else is not a staff item")
 
 
 func test_only_held_staff_items_are_offered() -> void:
 	var ids: Array = []
-	for entry: Dictionary in GameState.staff_usable_items():
+	for entry: Dictionary in RunStaffDay.staff_usable_items(GameState):
 		ids.append(entry["item_id"])
 	assert_eq(ids.size(), 2)
 	assert_true(ids.has("SH04") and ids.has("SH15"))
 
 
 func test_an_item_adds_hours_to_that_persons_day_only() -> void:
-	assert_eq(GameState.staff_day_hours("SF04"), 8)
-	assert_eq(GameState.staff_assign_item("SH04", "SF04"), "")
-	assert_eq(GameState.staff_day_hours("SF04"), 9)
-	assert_eq(GameState.staff_day_hours("SF15"), 8)
+	assert_eq(RunStaffDay.staff_day_hours(GameState, "SF04"), 8)
+	assert_eq(RunStaffDay.staff_assign_item(GameState, "SH04", "SF04"), "")
+	assert_eq(RunStaffDay.staff_day_hours(GameState, "SF04"), 9)
+	assert_eq(RunStaffDay.staff_day_hours(GameState, "SF15"), 8)
 
 
 func test_a_kaiju_sized_item_in_the_office_box_adds_an_hour_for_everyone() -> void:
-	assert_eq(GameState.staff_item_refusal("SH15", "SF04"), StaffTasks.REFUSE_ITEM_SLOT, "not for a person")
-	assert_eq(GameState.staff_assign_item("SH15", GameState.OFFICE_BOX), "")
-	assert_eq(GameState.staff_day_hours("SF04"), 9)
-	assert_eq(GameState.staff_day_hours("SF15"), 9)
-	GameState.staff_assign_item("SH04", "SF04")
-	assert_eq(GameState.staff_day_hours("SF04"), 10, "stacks with a person's coffee")
-	assert_eq(GameState.staff_day_hours("SF15"), 9)
+	assert_eq(RunStaffDay.staff_item_refusal(GameState, "SH15", "SF04"), StaffTasks.REFUSE_ITEM_SLOT, "not for a person")
+	assert_eq(RunStaffDay.staff_assign_item(GameState, "SH15", GameState.OFFICE_BOX), "")
+	assert_eq(RunStaffDay.staff_day_hours(GameState, "SF04"), 9)
+	assert_eq(RunStaffDay.staff_day_hours(GameState, "SF15"), 9)
+	RunStaffDay.staff_assign_item(GameState, "SH04", "SF04")
+	assert_eq(RunStaffDay.staff_day_hours(GameState, "SF04"), 10, "stacks with a person's coffee")
+	assert_eq(RunStaffDay.staff_day_hours(GameState, "SF15"), 9)
 
 
 func test_the_office_hour_reaches_the_days_evaluation() -> void:
-	GameState.staff_assign_item("SH15", GameState.OFFICE_BOX)
-	var info := GameState._staff_day_info()
+	RunStaffDay.staff_assign_item(GameState, "SH15", GameState.OFFICE_BOX)
+	var info := RunStaffDay._staff_day_info(GameState)
 	assert_eq(int(info["bonus"]["SF04"]), 1)
 	assert_eq(int(info["bonus"]["SF15"]), 1)
 
@@ -60,48 +60,48 @@ func test_a_longer_day_fits_more_tasks() -> void:
 	GameState.staff_day_pool = [{"uid": "T0", "task_id": "TK06", "target_id": "", "target_name": "", "title": "", "context": ""},
 		{"uid": "T1", "task_id": "TK06", "target_id": "", "target_name": "", "title": "", "context": ""},
 		{"uid": "T2", "task_id": "TK01", "target_id": "", "target_name": "", "title": "", "context": ""}]
-	assert_eq(GameState.staff_assign("T0", "SF04"), "")
-	assert_eq(GameState.staff_assign("T1", "SF04"), "")
-	assert_eq(GameState.staff_assign("T2", "SF04"), StaffTasks.REFUSE_BLOCKS, "8 hours are used")
-	GameState.staff_assign_item("SH15", GameState.OFFICE_BOX)
-	GameState.staff_assign_item("SH04", "SF04")
-	assert_eq(GameState.staff_assign("T2", "SF04"), "", "two more hours fit now")
+	assert_eq(RunStaffDay.staff_assign(GameState, "T0", "SF04"), "")
+	assert_eq(RunStaffDay.staff_assign(GameState, "T1", "SF04"), "")
+	assert_eq(RunStaffDay.staff_assign(GameState, "T2", "SF04"), StaffTasks.REFUSE_BLOCKS, "8 hours are used")
+	RunStaffDay.staff_assign_item(GameState, "SH15", GameState.OFFICE_BOX)
+	RunStaffDay.staff_assign_item(GameState, "SH04", "SF04")
+	assert_eq(RunStaffDay.staff_assign(GameState, "T2", "SF04"), "", "two more hours fit now")
 	GameState.staff_day_pool = pool
 
 
 func test_one_item_each_a_second_replaces_the_first() -> void:
-	GameState.staff_assign_item("SH04", "SF04")
-	assert_eq(GameState.staff_item_refusal("SH04", "SF04"), StaffTasks.REFUSE_ITEM_HAVE, "the same item twice is refused")
+	RunStaffDay.staff_assign_item(GameState, "SH04", "SF04")
+	assert_eq(RunStaffDay.staff_item_refusal(GameState, "SH04", "SF04"), StaffTasks.REFUSE_ITEM_HAVE, "the same item twice is refused")
 	GameState.inventory["SH05"] = 1
-	assert_eq(GameState.staff_assign_item("SH05", "SF04"), "", "a different one replaces it")
+	assert_eq(RunStaffDay.staff_assign_item(GameState, "SH05", "SF04"), "", "a different one replaces it")
 	assert_eq(GameState.staff_day_items["SF04"], "SH05")
 
 
 func test_you_cannot_give_more_than_you_hold() -> void:
-	assert_eq(GameState.staff_assign_item("SH15", GameState.OFFICE_BOX), "")
-	assert_eq(GameState.staff_item_refusal("SH15", GameState.OFFICE_BOX), StaffTasks.REFUSE_ITEM_NONE, "only one of it, so it cannot fill the second place")
+	assert_eq(RunStaffDay.staff_assign_item(GameState, "SH15", GameState.OFFICE_BOX), "")
+	assert_eq(RunStaffDay.staff_item_refusal(GameState, "SH15", GameState.OFFICE_BOX), StaffTasks.REFUSE_ITEM_NONE, "only one of it, so it cannot fill the second place")
 	GameState.inventory["SH05"] = 1
-	assert_eq(GameState.staff_assign_item("SH05", "SF04"), "")
-	assert_eq(GameState.staff_item_refusal("SH05", "SF15"), StaffTasks.REFUSE_ITEM_NONE, "only one tea")
-	assert_eq(GameState.staff_assign_item("SH04", "SF15"), "")
+	assert_eq(RunStaffDay.staff_assign_item(GameState, "SH05", "SF04"), "")
+	assert_eq(RunStaffDay.staff_item_refusal(GameState, "SH05", "SF15"), StaffTasks.REFUSE_ITEM_NONE, "only one tea")
+	assert_eq(RunStaffDay.staff_assign_item(GameState, "SH04", "SF15"), "")
 
 
 func test_taking_an_item_back_costs_nothing() -> void:
-	GameState.staff_assign_item("SH04", "SF04")
-	GameState.staff_unassign_item("SF04")
+	RunStaffDay.staff_assign_item(GameState, "SH04", "SF04")
+	RunStaffDay.staff_unassign_item(GameState, "SF04")
 	assert_false(GameState.staff_day_items.has("SF04"))
-	assert_eq(GameState.item_count("SH04"), 2)
+	assert_eq(RunInventory.item_count(GameState, "SH04"), 2)
 
 
 func test_confirming_uses_the_items_up() -> void:
-	GameState.staff_assign_item("SH04", "SF04")
-	GameState.staff_assign_item("SH15", GameState.OFFICE_BOX)
-	GameState.staff_assign(str(GameState.staff_day_pool[0]["uid"]), "SF04")
-	assert_eq(GameState.staff_confirm_day(), "")
-	assert_eq(GameState.item_count("SH04"), 1)
-	assert_eq(GameState.item_count("SH15"), 1, "a Kaiju-sized item has two uses: one is spent")
-	assert_eq(GameState.item_uses_left("SH15"), 1)
-	assert_eq(GameState.staff_assign_item("SH04", "SF15"), StaffTasks.REFUSE_LOCKED)
+	RunStaffDay.staff_assign_item(GameState, "SH04", "SF04")
+	RunStaffDay.staff_assign_item(GameState, "SH15", GameState.OFFICE_BOX)
+	RunStaffDay.staff_assign(GameState, str(GameState.staff_day_pool[0]["uid"]), "SF04")
+	assert_eq(RunStaffDay.staff_confirm_day(GameState), "")
+	assert_eq(RunInventory.item_count(GameState, "SH04"), 1)
+	assert_eq(RunInventory.item_count(GameState, "SH15"), 1, "a Kaiju-sized item has two uses: one is spent")
+	assert_eq(RunInventory.item_uses_left(GameState, "SH15"), 1)
+	assert_eq(RunStaffDay.staff_assign_item(GameState, "SH04", "SF15"), StaffTasks.REFUSE_LOCKED)
 
 
 func test_a_long_day_still_counts_as_full_only_at_its_own_length() -> void:
@@ -152,19 +152,19 @@ func _fix_pool() -> void:
 
 func test_a_persons_day_is_eight_nine_or_ten_hours_by_rank() -> void:
 	GameState.hire_staff("SF04")   # hired at Tier 0
-	GameState.staff_ensure_day()
-	assert_eq(GameState.staff_day_hours("SF04"), 8, "Tier 0")
+	RunStaffDay.staff_ensure_day(GameState)
+	assert_eq(RunStaffDay.staff_day_hours(GameState, "SF04"), 8, "Tier 0")
 	GameState.staff_loyalty["SF04"] = 60
 	assert_eq(GameState.upgrade_staff_member("SF04"), "")
-	assert_eq(GameState.staff_day_hours("SF04"), 9, "Tier 1")
+	assert_eq(RunStaffDay.staff_day_hours(GameState, "SF04"), 9, "Tier 1")
 	assert_eq(GameState.upgrade_staff_member("SF04"), "")
-	assert_eq(GameState.staff_day_hours("SF04"), 10, "Tier 2")
+	assert_eq(RunStaffDay.staff_day_hours(GameState, "SF04"), 10, "Tier 2")
 
 
 func test_a_person_hired_above_tier_zero_starts_with_the_longer_day() -> void:
 	assert_eq(GameState.hire_staff("SF12"), "")   # a media spokesperson who starts at Tier 1
-	GameState.staff_ensure_day()
-	assert_eq(GameState.staff_day_hours("SF12"), 9)
+	RunStaffDay.staff_ensure_day(GameState)
+	assert_eq(RunStaffDay.staff_day_hours(GameState, "SF12"), 9)
 
 
 func test_the_rank_hours_stack_with_an_item() -> void:
@@ -172,17 +172,17 @@ func test_the_rank_hours_stack_with_an_item() -> void:
 	GameState.staff_loyalty["SF04"] = 60
 	GameState.upgrade_staff_member("SF04")
 	GameState.inventory = {"SH04": 1, "SH15": 1}
-	GameState.staff_ensure_day()
-	GameState.staff_assign_item("SH04", "SF04")
-	GameState.staff_assign_item("SH15", GameState.OFFICE_BOX)
-	assert_eq(GameState.staff_day_hours("SF04"), 11, "8 + 1 for Tier 1 + 1 for the coffee + 1 for the Kaiju-sized item in the Office box")
+	RunStaffDay.staff_ensure_day(GameState)
+	RunStaffDay.staff_assign_item(GameState, "SH04", "SF04")
+	RunStaffDay.staff_assign_item(GameState, "SH15", GameState.OFFICE_BOX)
+	assert_eq(RunStaffDay.staff_day_hours(GameState, "SF04"), 11, "8 + 1 for Tier 1 + 1 for the coffee + 1 for the Kaiju-sized item in the Office box")
 
 
 func test_a_longer_day_holds_a_longer_plan_and_counts_as_full_only_at_its_length() -> void:
 	GameState.hire_staff("SF04")
 	GameState.staff_loyalty["SF04"] = 60
 	GameState.upgrade_staff_member("SF04")
-	var info := GameState._staff_day_info()
+	var info := RunStaffDay._staff_day_info(GameState)
 	assert_eq(int(info["bonus"]["SF04"]), 1)
 
 
@@ -191,7 +191,7 @@ func test_a_weekend_day_has_no_rank_bonus() -> void:
 	GameState.staff_loyalty["SF04"] = 60
 	GameState.upgrade_staff_member("SF04")
 	GameState.staff_day_blocks_total = 4   # a weekend day
-	assert_eq(GameState.staff_day_hours("SF04"), 4)
+	assert_eq(RunStaffDay.staff_day_hours(GameState, "SF04"), 4)
 
 
 func test_a_gift_is_told_as_a_scene_with_the_person_and_the_gift() -> void:
@@ -200,7 +200,7 @@ func test_a_gift_is_told_as_a_scene_with_the_person_and_the_gift() -> void:
 	GameState.staff_hired = {str(member["role"]): {"staff_id": str(member["staff_id"]), "tier": 0}}
 	GameState.staff_gift_notes = []
 	GameState.staff_gift_scenes = []
-	GameState._give_gift(str(member["staff_id"]), "SH04")
+	RunStaffDay._give_gift(GameState, str(member["staff_id"]), "SH04")
 	assert_eq(GameState.staff_gift_scenes.size(), 1)
 	var scene: Dictionary = GameState.staff_gift_scenes[0]
 	assert_eq(scene["staff_id"], str(member["staff_id"]))

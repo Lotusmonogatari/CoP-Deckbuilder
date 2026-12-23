@@ -71,5 +71,5 @@ func test_buying_the_dining_room_costs_yen_and_the_route_costs_xp() -> void:
 
 
 func test_the_hosted_events_carry_the_pictures() -> void:
-	assert_eq(str(GameState.get_hosted_event("HE01")["image"]), "TOUR")
-	assert_eq(str(GameState.get_hosted_event("HE02")["image"]), "DINING")
+	assert_eq(str(RunHosted.get_hosted_event("HE01")["image"]), "TOUR")
+	assert_eq(str(RunHosted.get_hosted_event("HE02")["image"]), "DINING")

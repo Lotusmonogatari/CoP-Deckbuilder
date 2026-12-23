@@ -7,7 +7,7 @@ extends GutTest
 ## Uses the real data/staff.json rows by ID rather than a hand-built fixture,
 ## because the point under test — a BOxx reward moving booster_standing, an
 ## SGxx reward moving segment_favorability — is exactly the shape those real
-## rows carry (see GameState._apply_staff_reward()).
+## rows carry (see RunStaffDay._apply_staff_reward()).
 
 var _meta_before: Dictionary = {}
 var _staff_before: Dictionary = {}
@@ -115,7 +115,7 @@ func test_an_sgxx_reward_moves_segment_favorability() -> void:
 	var standing_before := GameState.booster_standing.duplicate(true)
 	var before := int(GameState.segment_favorability.get("SG05", 50))
 
-	GameState._apply_staff_reward(candidate, 0)
+	RunStaffDay._apply_staff_reward(GameState, candidate, 0)
 
 	assert_eq(int(GameState.segment_favorability.get("SG05")), mini(before + 2, 100))
 	assert_eq(int(GameState.last_segment_change.get("SG05", 0)), mini(before + 2, 100) - before)
@@ -269,7 +269,7 @@ func test_firing_without_enough_funds_is_refused_and_the_hire_stays() -> void:
 # ---------------------------------------------------------------------------
 
 func test_reset_seeds_segment_favorability_from_the_workbook() -> void:
-	GameState.reset_segment_favorability()
+	RunWeekEnd.reset_segment_favorability(GameState)
 
 	for segment: Dictionary in DataDB.segments:
 		var segment_id := str(segment.get("segment_id"))

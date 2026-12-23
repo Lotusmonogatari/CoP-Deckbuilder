@@ -8,7 +8,7 @@ extends RefCounted
 ## One card for a Venue Choices row. `button_text` is "Sit here" or "Order this"; `on_pick` is called with the choice ID.
 static func card(look: Dictionary, row: Dictionary, button_text: String, on_pick: Callable) -> PanelContainer:
 	var id := str(row.get("choice_id", ""))
-	var card := OfficeFrameStyles.card(look, GameState.choice_name(row))
+	var card := OfficeFrameStyles.card(look, RunVenues.choice_name(GameState, row))
 	card.name = "Choice_" + id
 	var column := card.get_node("Column") as VBoxContainer
 	var dish := ArtLoader.dish_icon(id)
@@ -22,9 +22,9 @@ static func card(look: Dictionary, row: Dictionary, button_text: String, on_pick
 		picture.custom_minimum_size = Vector2(0, OfficeFrameStyles.len_px(220.0))
 		picture.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		column.add_child(picture)
-	column.add_child(_line("ChoiceBlurb", GameState.choice_blurb(row)))
-	var sure := GameState.choice_sure_lines(row)
-	var odds := GameState.chance_line(row)
+	column.add_child(_line("ChoiceBlurb", RunVenues.choice_blurb(GameState, row)))
+	var sure := RunVenues.choice_sure_lines(GameState, row)
+	var odds := RunVenues.chance_line(GameState, row)
 	if not sure.is_empty():
 		column.add_child(_line("ChoiceGives", Text.say("choice.gives", {"list": ", ".join(PackedStringArray(sure))})))
 	elif odds.is_empty():

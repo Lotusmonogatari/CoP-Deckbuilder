@@ -140,7 +140,7 @@ func _walk() -> void:
 
 	# The statute book (2026-10-12): the real click wrote this bill into it,
 	# with the same totals the outcome panel shows.
-	var statuses := GameState.law_statuses()
+	var statuses := RunStance.law_statuses(GameState)
 	if statuses.get("BI01", "") != "failed":
 		_failures.append("the vote was not written into the statute book as failed (got %s)" % statuses)
 		return

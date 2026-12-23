@@ -10,7 +10,7 @@ func before_each() -> void:
 	GameState.calendar["week"] = 9   # past the ramp-up: tasks are delivered
 	for id: String in ["SF04", "SF08", "SF18"]:
 		GameState.hire_staff(id)
-	GameState.staff_ensure_day()
+	RunStaffDay.staff_ensure_day(GameState)
 	_fix_pool()
 
 
@@ -37,7 +37,7 @@ func test_the_first_week_with_no_staff_says_so() -> void:
 func test_with_no_staff_the_days_tasks_can_be_read_but_not_given_out() -> void:
 	GameState.start_new_run("PC01")
 	GameState.calendar["week"] = 9
-	GameState.staff_ensure_day()
+	RunStaffDay.staff_ensure_day(GameState)
 	_fix_pool()
 	var rows := StaffAssignmentsView.rows(_handlers())
 	var chips := 0
@@ -68,7 +68,7 @@ func test_the_screen_shows_every_task_and_every_person() -> void:
 
 func test_a_given_task_moves_from_the_tray_into_the_persons_box() -> void:
 	var uid := str(GameState.staff_day_pool[0]["uid"])
-	GameState.staff_assign(uid, "SF04")
+	RunStaffDay.staff_assign(GameState, uid, "SF04")
 	var rows := StaffAssignmentsView.rows(_handlers())
 	var in_tray := 0
 	var in_box := 0
@@ -134,7 +134,7 @@ func test_no_assignment_can_be_pressed_with_nobody_on_the_task_and_is_greyed_onl
 	var rows := StaffAssignmentsView.popup_rows(uid, _handlers())
 	assert_false((_find(rows, "NoAssignmentButton")[0] as Button).disabled, "pressable with nobody on the task")
 	_free(rows)
-	GameState.staff_assign(uid, "SF04")
+	RunStaffDay.staff_assign(GameState, uid, "SF04")
 	rows = StaffAssignmentsView.popup_rows(uid, _handlers())
 	assert_false((_find(rows, "NoAssignmentButton")[0] as Button).disabled)
 	_free(rows)
@@ -157,7 +157,7 @@ func test_a_person_with_a_full_day_is_dimmed() -> void:
 
 
 func test_the_projection_names_what_would_change() -> void:
-	var lines := StaffAssignmentsView.projection_lines(GameState.staff_projection(), GameState.staff_day_pool)
+	var lines := StaffAssignmentsView.projection_lines(RunStaffDay.staff_projection(GameState), GameState.staff_day_pool)
 	assert_gt(lines.size(), 0)
 
 
@@ -175,11 +175,11 @@ func test_confirm_is_greyed_with_a_reason_until_something_is_given_out() -> void
 
 func test_the_report_reads_what_each_person_did() -> void:
 	var uid := str(GameState.staff_day_pool[1]["uid"])
-	GameState.staff_assign(uid, "SF04")
-	GameState.staff_confirm_day()
+	RunStaffDay.staff_assign(GameState, uid, "SF04")
+	RunStaffDay.staff_confirm_day(GameState)
 	GameState.spend_hours(8)
-	GameState.staff_day_sync()
-	var report := GameState.take_staff_report()
+	RunStaffDay.staff_day_sync(GameState)
+	var report := RunStaffDay.take_staff_report(GameState)
 	assert_false(report.is_empty())
 	var rows := StaffAssignmentsView.report_rows(report)
 	assert_gt(rows.size(), 2)

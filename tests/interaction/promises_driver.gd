@@ -28,7 +28,7 @@ func _run() -> void:
 				item_id = str(entry["item_id"])
 	GameState.inventory.erase(item_id)
 	# A promise is kept at the office of its choice (two offices, 2026-11-20): stand there.
-	var promise_office := Offices.normalize(GameState.get_event(event_id).get("location"))
+	var promise_office := Offices.normalize(RunScenes.get_event(GameState, event_id).get("location"))
 	GameState.office_location = Offices.CAPITOL if promise_office == Offices.EITHER else promise_office
 	for choice: Dictionary in DataDB.event_choices:
 		if str(choice["event_id"]) == event_id and str(choice["choice"]) == letter and choice.get("location") != null:
@@ -55,12 +55,12 @@ func _run() -> void:
 	var keep := panel.find_child("Keep_*", true, false) as Button
 	_expect(panel.visible and keep != null and keep.disabled, "Keep is greyed until the item is held")
 	panel.close()
-	GameState.add_item(item_id)
+	RunInventory.add_item(GameState, item_id)
 	await _click(button)
 	keep = panel.find_child("Keep_*", true, false) as Button
 	_expect(keep != null and not keep.disabled, "with the item held, Keep is available")
 	await _click(keep)
-	_expect(GameState.promises.is_empty() and GameState.item_count(item_id) == 0, "keeping it hands the item over")
+	_expect(GameState.promises.is_empty() and RunInventory.item_count(GameState, item_id) == 0, "keeping it hands the item over")
 	_finish()
 
 

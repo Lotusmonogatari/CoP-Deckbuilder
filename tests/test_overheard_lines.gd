@@ -129,20 +129,20 @@ func test_the_shipped_pace_is_in_the_workbook() -> void:
 
 func test_a_line_comes_up_on_the_nth_move_and_the_count_starts_again() -> void:
 	_run_with([_line("a", "Capitol Building")], 3, 0)
-	assert_true(GameState.overheard_on_move("VN01").is_empty())
-	assert_true(GameState.overheard_on_move("VN03").is_empty())
-	var heard := GameState.overheard_on_move("VN02")
+	assert_true(RunVenues.overheard_on_move(GameState, "VN01").is_empty())
+	assert_true(RunVenues.overheard_on_move(GameState, "VN03").is_empty())
+	var heard := RunVenues.overheard_on_move(GameState, "VN02")
 	assert_eq(str(heard["text"]), "Line a", "the third move")
 	assert_eq(GameState.overheard_moves, 0)
-	assert_true(GameState.overheard_on_move("VN01").is_empty())
+	assert_true(RunVenues.overheard_on_move(GameState, "VN01").is_empty())
 
 
 func test_a_place_with_no_fitting_line_keeps_counting_until_one_fits() -> void:
 	_run_with([_line("a", "Capital Area")], 2, 0)
 	for _move in range(5):
-		assert_true(GameState.overheard_on_move("VN01").is_empty(), "no Capitol line exists")
+		assert_true(RunVenues.overheard_on_move(GameState, "VN01").is_empty(), "no Capitol line exists")
 	assert_eq(GameState.overheard_moves, 5, "the count is kept")
-	assert_false(GameState.overheard_on_move("VN06").is_empty(), "the next move to a place with a line is due at once")
+	assert_false(RunVenues.overheard_on_move(GameState, "VN06").is_empty(), "the next move to a place with a line is due at once")
 
 
 func test_a_places_own_pace_overrides_the_default() -> void:
@@ -150,9 +150,9 @@ func test_a_places_own_pace_overrides_the_default() -> void:
 	for venue: Dictionary in DataDB.venues:
 		if str(venue["venue_id"]) == "VN01":
 			venue["overheard_every"] = 0
-	assert_true(GameState.overheard_on_move("VN01").is_empty())
-	assert_true(GameState.overheard_on_move("VN01").is_empty())
-	assert_true(GameState.overheard_on_move("VN01").is_empty(), "never at the Cafeteria")
+	assert_true(RunVenues.overheard_on_move(GameState, "VN01").is_empty())
+	assert_true(RunVenues.overheard_on_move(GameState, "VN01").is_empty())
+	assert_true(RunVenues.overheard_on_move(GameState, "VN01").is_empty(), "never at the Cafeteria")
 	for venue: Dictionary in DataDB.venues:
 		if str(venue["venue_id"]) == "VN01":
 			venue["overheard_every"] = null
@@ -160,20 +160,20 @@ func test_a_places_own_pace_overrides_the_default() -> void:
 
 func test_the_counter_is_saved_and_a_reload_does_not_change_the_wait() -> void:
 	_run_with([_line("a", "Capitol Building")], 6, 2)
-	GameState.overheard_on_move("VN01")
-	GameState.overheard_on_move("VN01")
+	RunVenues.overheard_on_move(GameState, "VN01")
+	RunVenues.overheard_on_move(GameState, "VN01")
 	var saved := GameState.to_save()
 	var seed_before := GameState.run_seed
 	var expected: Array = []
 	for _move in range(10):
-		expected.append(not GameState.overheard_on_move("VN01").is_empty())
+		expected.append(not RunVenues.overheard_on_move(GameState, "VN01").is_empty())
 	GameState.start_new_run("PC01")
 	GameState.load_save(saved)
 	assert_eq(GameState.run_seed, seed_before)
 	assert_eq(GameState.overheard_moves, 2)
 	var again: Array = []
 	for _move in range(10):
-		again.append(not GameState.overheard_on_move("VN01").is_empty())
+		again.append(not RunVenues.overheard_on_move(GameState, "VN01").is_empty())
 	assert_eq(again, expected, "the same moves bring the same lines after a reload")
 
 
@@ -190,8 +190,8 @@ func test_an_old_save_starts_the_counter_at_zero() -> void:
 
 func test_a_once_line_is_not_heard_again() -> void:
 	_run_with([_line("a", "Capitol Building", {"once": "Y"})], 1, 0)
-	assert_false(GameState.overheard_on_move("VN01").is_empty())
-	assert_true(GameState.overheard_on_move("VN01").is_empty(), "heard once, never again")
+	assert_false(RunVenues.overheard_on_move(GameState, "VN01").is_empty())
+	assert_true(RunVenues.overheard_on_move(GameState, "VN01").is_empty(), "heard once, never again")
 
 
 func test_cameron_s_six_sample_lines_and_550_draft_lines_are_in_the_data_and_every_place_has_some() -> void:

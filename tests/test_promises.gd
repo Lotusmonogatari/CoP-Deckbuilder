@@ -18,40 +18,40 @@ func before_each() -> void:
 
 func test_a_promise_is_made_not_paid() -> void:
 	var funds := int(GameState.meta["Funds"])
-	GameState.pay_commitments([ITEM], "A test", "")
+	RunInventory.pay_commitments(GameState, [ITEM], "A test", "")
 	assert_eq(GameState.promises.size(), 1)
 	assert_eq(str(GameState.promises[0]["for_org"]), "BO06")
 	assert_eq(int(GameState.promises[0]["due_at"]), GameState.time_units + 10)
 	assert_eq(int(GameState.meta["Funds"]), funds, "nothing is paid yet")
-	assert_true(GameState.item_is_promised("SH25"))
+	assert_true(RunPromises.item_is_promised(GameState, "SH25"))
 
 
 func test_a_promise_without_an_organization_goes_to_the_choice_s_own() -> void:
-	GameState.pay_commitments([HOURS], "A test", "BO12")
+	RunInventory.pay_commitments(GameState, [HOURS], "A test", "BO12")
 	assert_eq(str(GameState.promises[0]["for_org"]), "BO12")
 
 
 func test_an_item_promise_is_kept_once_the_item_is_held() -> void:
-	GameState.pay_commitments([ITEM], "A test", "")
+	RunInventory.pay_commitments(GameState, [ITEM], "A test", "")
 	var id := str(GameState.promises[0]["id"])
-	assert_ne(GameState.keep_promise(id), "", "not held yet")
-	GameState.add_item("SH25")
-	assert_eq(GameState.keep_promise(id), "")
+	assert_ne(RunPromises.keep_promise(GameState, id), "", "not held yet")
+	RunInventory.add_item(GameState, "SH25")
+	assert_eq(RunPromises.keep_promise(GameState, id), "")
 	assert_eq(GameState.promises.size(), 0)
-	assert_eq(GameState.item_count("SH25"), 0, "the item was handed over")
+	assert_eq(RunInventory.item_count(GameState, "SH25"), 0, "the item was handed over")
 	assert_eq(int(GameState.booster_standing["BO06"]), 50 + int(DataDB.balance.get("promise_kept_standing", 1)))
 
 
 func test_an_hours_promise_spends_the_hours_when_kept() -> void:
-	GameState.pay_commitments([HOURS], "A test", "")
-	var before := WeekCalendar.hours_left(GameState.calendar, GameState.calendar_config())
-	assert_eq(GameState.keep_promise(str(GameState.promises[0]["id"])), "")
-	assert_eq(WeekCalendar.hours_left(GameState.calendar, GameState.calendar_config()), before - 2)
+	RunInventory.pay_commitments(GameState, [HOURS], "A test", "")
+	var before := WeekCalendar.hours_left(GameState.calendar, RunCalendar.calendar_config(GameState))
+	assert_eq(RunPromises.keep_promise(GameState, str(GameState.promises[0]["id"])), "")
+	assert_eq(WeekCalendar.hours_left(GameState.calendar, RunCalendar.calendar_config(GameState)), before - 2)
 
 
 func test_a_promise_falling_due_unkept_is_broken() -> void:
 	var reputation := int(GameState.meta.get("Reputation", 0))
-	GameState.pay_commitments([ITEM], "A test", "")
+	RunInventory.pay_commitments(GameState, [ITEM], "A test", "")
 	GameState.spend_hours(11)
 	assert_eq(GameState.promises.size(), 0)
 	assert_eq(GameState.promises_broken_unseen.size(), 1)
@@ -62,7 +62,7 @@ func test_a_promise_falling_due_unkept_is_broken() -> void:
 ## Cameron, 2026-12-02: a promise made before a level keeps counting down through it (and through every later level): the level's
 ## hours pass. A promise due in 10 hours, before a 4-hour level, has 6 left afterwards.
 func test_a_promise_made_before_a_level_keeps_counting_through_it() -> void:
-	GameState.pay_commitments([ITEM], "A test", "")
+	RunInventory.pay_commitments(GameState, [ITEM], "A test", "")
 	GameState.begin_level(LevelRunner.new({"level_id": "LV_PR", "stages": [
 		{"seq": 1, "stage_id": "ST05", "mode": "Combat", "time_units": 4}]}))
 	GameState.finish_stage(LevelRunner.WON, 0, [], false, 0)
@@ -77,7 +77,7 @@ func test_a_promise_made_before_a_level_keeps_counting_through_it() -> void:
 
 ## A level longer than the promise has left breaks it the moment the level is over (nothing breaks while the level is played).
 func test_a_promise_that_falls_due_during_a_level_breaks_when_it_ends() -> void:
-	GameState.pay_commitments([ITEM], "A test", "")
+	RunInventory.pay_commitments(GameState, [ITEM], "A test", "")
 	GameState.begin_level(LevelRunner.new({"level_id": "LV_PR", "stages": [
 		{"seq": 1, "stage_id": "ST05", "mode": "Combat", "time_units": 11}]}))
 	GameState.finish_stage(LevelRunner.WON, 0, [], false, 0)
@@ -93,7 +93,7 @@ func test_a_promise_made_during_a_level_counts_from_its_end() -> void:
 		{"seq": 1, "stage_id": "ST05", "mode": "Combat", "time_units": 6},
 		{"seq": 2, "stage_id": "ST05", "mode": "Combat", "time_units": 20}]}))
 	GameState.finish_stage(LevelRunner.WON, 0, [], false, 0)
-	GameState.pay_commitments([ITEM], "A test", "")
+	RunInventory.pay_commitments(GameState, [ITEM], "A test", "")
 	GameState.finish_stage(LevelRunner.WON, 0, [], false, 0)
 	GameState.end_level()
 	assert_eq(GameState.promises.size(), 1)
@@ -104,7 +104,7 @@ func test_a_promise_made_during_a_level_counts_from_its_end() -> void:
 func test_a_promise_made_in_one_level_counts_down_through_the_next() -> void:
 	GameState.begin_level(LevelRunner.new({"level_id": "LV_PR", "stages": [
 		{"seq": 1, "stage_id": "ST05", "mode": "Combat", "time_units": 3}]}))
-	GameState.pay_commitments([ITEM], "A test", "")
+	RunInventory.pay_commitments(GameState, [ITEM], "A test", "")
 	GameState.finish_stage(LevelRunner.WON, 0, [], false, 0)
 	GameState.end_level()
 	assert_eq(Promises.hours_left(GameState.promises[0], GameState.time_units), 10)
@@ -117,7 +117,7 @@ func test_a_promise_made_in_one_level_counts_down_through_the_next() -> void:
 
 ## An abandoned level lets the deadlines run too, and the level clock is saved.
 func test_abandoning_a_level_clears_its_clock_and_the_hours_count() -> void:
-	GameState.pay_commitments([ITEM], "A test", "")
+	RunInventory.pay_commitments(GameState, [ITEM], "A test", "")
 	GameState.begin_level(LevelRunner.new({"level_id": "LV_PR", "stages": [
 		{"seq": 1, "stage_id": "ST05", "mode": "Combat", "time_units": 4},
 		{"seq": 2, "stage_id": "ST05", "mode": "Combat", "time_units": 4}]}))
@@ -129,7 +129,7 @@ func test_abandoning_a_level_clears_its_clock_and_the_hours_count() -> void:
 
 
 func test_promises_are_saved_with_the_run() -> void:
-	GameState.pay_commitments([ITEM], "A test", "")
+	RunInventory.pay_commitments(GameState, [ITEM], "A test", "")
 	var saved := GameState.to_save()
 	assert_true(saved.has("promises"))
 	assert_eq((saved["promises"] as Array).size(), 1)
@@ -150,27 +150,27 @@ func test_a_followup_waits_for_its_time_then_arrives_once() -> void:
 			break
 	assert_ne(followup, "", "the workbook has a Followup event")
 	# A follow-up arrives at its own office (two offices, 2026-11-20): stand there.
-	var here := Offices.normalize(GameState.get_event(followup).get("location"))
+	var here := Offices.normalize(RunScenes.get_event(GameState, followup).get("location"))
 	GameState.office_location = Offices.CAPITOL if here == Offices.EITHER else here
-	GameState.pay_commitments([{"kind": "followup", "event_id": followup, "after": 5}])
-	assert_eq(GameState.take_due_followup(), "", "not yet")
+	RunInventory.pay_commitments(GameState, [{"kind": "followup", "event_id": followup, "after": 5}])
+	assert_eq(RunPromises.take_due_followup(GameState), "", "not yet")
 	GameState.spend_hours(5)
-	assert_eq(GameState.take_due_followup(), followup)
-	assert_eq(GameState.take_due_followup(), "", "only once")
+	assert_eq(RunPromises.take_due_followup(GameState), followup)
+	assert_eq(RunPromises.take_due_followup(GameState), "", "only once")
 
 
 func test_followup_events_never_arrive_at_random_or_for_sale() -> void:
 	var ctx := GameState.event_context()
 	for event: Dictionary in EventEngine.eligible_random(DataDB.events, ctx):
 		assert_ne(str(event.get("trigger", "")), "Followup")
-	for event: Dictionary in GameState.buyable_events():
+	for event: Dictionary in RunEvents.buyable_events(GameState):
 		assert_ne(str(event.get("trigger", "")), "Followup")
 
 
 func test_a_promise_s_deadline_counts_from_after_the_choice_s_own_hours() -> void:
 	# 2026-10-31: hours a choice costs on the spot pass before the promise is dated.
 	var start := GameState.time_units
-	GameState.pay_commitments([{"kind": "hours", "amount": 2}, ITEM], "A test", "")
+	RunInventory.pay_commitments(GameState, [{"kind": "hours", "amount": 2}, ITEM], "A test", "")
 	assert_eq(int(GameState.promises[0]["due_at"]), start + 2 + 10)
 
 
@@ -179,9 +179,9 @@ func test_a_free_backing_extends_a_running_timer_never_shortens_it() -> void:
 	var mod_id := str(DataDB.modifiers[0]["mod_id"])
 	GameState.owned_modifiers = [mod_id]
 	GameState.modifier_expires = {mod_id: GameState.time_units + 5}
-	GameState._grant_backing_for(mod_id, 20)
+	RunPatron._grant_backing_for(GameState, mod_id, 20)
 	assert_eq(int(GameState.modifier_expires[mod_id]), GameState.time_units + 20)
-	GameState._grant_backing_for(mod_id, 3)
+	RunPatron._grant_backing_for(GameState, mod_id, 3)
 	assert_eq(int(GameState.modifier_expires[mod_id]), GameState.time_units + 20)
 
 
@@ -192,10 +192,10 @@ func test_a_promise_with_its_own_kept_effects_pays_them_instead_of_the_default()
 	var national := int(GameState.awareness.get("national", 0))
 	var terms := {"kept": [{"target": "BO28", "delta": 1}, {"target": "BO15", "delta": 2}, {"target": "National", "delta": 1}],
 		"broken": [{"target": "BO28", "delta": -5}], "kept_text": "Delivered."}
-	GameState.pay_commitments([{"kind": "promise_item", "item_id": "SH25", "within": 10, "for": "BO15"}], "A test", "", terms)
+	RunInventory.pay_commitments(GameState, [{"kind": "promise_item", "item_id": "SH25", "within": 10, "for": "BO15"}], "A test", "", terms)
 	assert_eq(str(GameState.promises[0]["kept_text"]), "Delivered.")
-	GameState.add_item("SH25")
-	assert_eq(GameState.keep_promise(str(GameState.promises[0]["id"])), "")
+	RunInventory.add_item(GameState, "SH25")
+	assert_eq(RunPromises.keep_promise(GameState, str(GameState.promises[0]["id"])), "")
 	assert_eq(int(GameState.booster_standing["BO28"]), 51)
 	assert_eq(int(GameState.booster_standing["BO15"]), 52, "its own +2, not the default as well")
 	assert_eq(int(GameState.awareness.get("national", 0)), national + 1)
@@ -204,7 +204,7 @@ func test_a_promise_with_its_own_kept_effects_pays_them_instead_of_the_default()
 func test_a_promise_with_its_own_broken_effects_charges_only_those() -> void:
 	GameState.booster_standing["BO28"] = 50
 	var reputation := int(GameState.meta.get("Reputation", 0))
-	GameState.pay_commitments([{"kind": "promise_item", "item_id": "SH25", "within": 10, "for": "BO06"}], "A test", "",
+	RunInventory.pay_commitments(GameState, [{"kind": "promise_item", "item_id": "SH25", "within": 10, "for": "BO06"}], "A test", "",
 		{"broken": [{"target": "BO28", "delta": -5}, {"target": "Reputation", "delta": -1}]})
 	GameState.spend_hours(11)
 	assert_eq(int(GameState.booster_standing["BO28"]), 45)
@@ -239,7 +239,7 @@ func test_every_promise_in_the_workbook_says_what_keeping_it_looks_like() -> voi
 
 
 func test_a_visitor_or_hosted_promise_keeps_its_kept_text() -> void:
-	GameState.pay_commitments([HOURS], "A visitor", "BO12", {"kept_text": "You followed through."})
+	RunInventory.pay_commitments(GameState, [HOURS], "A visitor", "BO12", {"kept_text": "You followed through."})
 	assert_eq(str(GameState.promises[0]["kept_text"]), "You followed through.")
 
 
@@ -249,7 +249,7 @@ func test_a_visitor_or_hosted_promise_keeps_its_kept_text() -> void:
 
 func test_a_funds_promise_is_made_not_paid() -> void:
 	var funds := int(GameState.meta["Funds"])
-	GameState.pay_commitments([FUNDS], "A test", "")
+	RunInventory.pay_commitments(GameState, [FUNDS], "A test", "")
 	assert_eq(GameState.promises.size(), 1)
 	assert_eq(int(GameState.promises[0]["funds"]), 5000)
 	assert_eq(int(GameState.meta["Funds"]), funds, "nothing is paid yet")
@@ -257,8 +257,8 @@ func test_a_funds_promise_is_made_not_paid() -> void:
 
 func test_a_funds_promise_is_paid_from_the_funds_on_hand_when_kept() -> void:
 	GameState.meta["Funds"] = 20000
-	GameState.pay_commitments([FUNDS], "A test", "")
-	assert_eq(GameState.keep_promise(str(GameState.promises[0]["id"])), "")
+	RunInventory.pay_commitments(GameState, [FUNDS], "A test", "")
+	assert_eq(RunPromises.keep_promise(GameState, str(GameState.promises[0]["id"])), "")
 	assert_eq(int(GameState.meta["Funds"]), 15000)
 	assert_eq(GameState.promises.size(), 0)
 	assert_eq(int(GameState.booster_standing["BO06"]), 50 + int(DataDB.balance.get("promise_kept_standing", 1)))
@@ -266,17 +266,17 @@ func test_a_funds_promise_is_paid_from_the_funds_on_hand_when_kept() -> void:
 
 func test_a_funds_promise_cannot_be_kept_while_short_and_says_why() -> void:
 	GameState.meta["Funds"] = 100
-	GameState.pay_commitments([FUNDS], "A test", "")
+	RunInventory.pay_commitments(GameState, [FUNDS], "A test", "")
 	var promise: Dictionary = GameState.promises[0]
-	assert_eq(GameState.promise_keep_refusal(promise), Text.say("event.refuse_funds"))
-	assert_ne(GameState.keep_promise(str(promise["id"])), "")
+	assert_eq(RunPromises.promise_keep_refusal(GameState, promise), Text.say("event.refuse_funds"))
+	assert_ne(RunPromises.keep_promise(GameState, str(promise["id"])), "")
 	assert_eq(int(GameState.meta["Funds"]), 100, "nothing was taken")
 	assert_eq(GameState.promises.size(), 1)
 
 
 func test_a_funds_promise_falling_due_unpaid_is_broken() -> void:
 	GameState.meta["Funds"] = 100
-	GameState.pay_commitments([FUNDS], "A test", "")
+	RunInventory.pay_commitments(GameState, [FUNDS], "A test", "")
 	GameState.spend_hours(11)
 	assert_eq(GameState.promises.size(), 0)
 	assert_eq(GameState.promises_broken_unseen.size(), 1)
@@ -284,15 +284,15 @@ func test_a_funds_promise_falling_due_unpaid_is_broken() -> void:
 
 
 func test_a_funds_promise_reads_in_yen_in_the_choice_label_and_the_panel() -> void:
-	var label := GameState.commitment_label("Back it", [FUNDS])
+	var label := RunInventory.commitment_label(GameState, "Back it", [FUNDS])
 	assert_string_contains(label, "5,000円")
-	GameState.pay_commitments([FUNDS], "A test", "")
-	assert_string_contains(GameState.promise_what(GameState.promises[0]), "5,000円")
+	RunInventory.pay_commitments(GameState, [FUNDS], "A test", "")
+	assert_string_contains(RunPromises.promise_what(GameState, GameState.promises[0]), "5,000円")
 
 
 func test_a_choice_owing_hours_and_funds_gives_its_own_terms_to_the_first_only() -> void:
 	var terms := {"kept": [{"target": "BO06", "delta": 4}], "broken": [{"target": "BO06", "delta": -4}]}
-	GameState.pay_commitments([HOURS, FUNDS], "A test", "", terms)
+	RunInventory.pay_commitments(GameState, [HOURS, FUNDS], "A test", "", terms)
 	assert_eq(GameState.promises.size(), 2)
 	assert_true(Promises.has_own(GameState.promises[0], "kept"))
 	assert_false(Promises.has_own(GameState.promises[1], "kept"), "no doubled bonus")
@@ -334,24 +334,24 @@ func _a_followup_event() -> String:
 
 func test_a_followup_with_a_broken_promise_never_fires() -> void:
 	var followup := _a_followup_event()
-	GameState.pay_commitments([HOURS, {"kind": "followup", "event_id": followup, "after": 5}], "A test", "BO06")
+	RunInventory.pay_commitments(GameState, [HOURS, {"kind": "followup", "event_id": followup, "after": 5}], "A test", "BO06")
 	GameState.spend_hours(5)
-	assert_eq(GameState.take_due_followup(), "", "waits while the promise is open")
+	assert_eq(RunPromises.take_due_followup(GameState), "", "waits while the promise is open")
 	GameState.spend_hours(6)
 	assert_eq(GameState.promises.size(), 0, "the promise broke")
-	assert_eq(GameState.take_due_followup(), "", "and the follow-up was dropped")
+	assert_eq(RunPromises.take_due_followup(GameState), "", "and the follow-up was dropped")
 
 
 func test_a_followup_with_a_kept_promise_fires() -> void:
 	var followup := _a_followup_event()
-	GameState.pay_commitments([HOURS, {"kind": "followup", "event_id": followup, "after": 5}], "A test", "BO06")
-	assert_eq(GameState.keep_promise(str(GameState.promises[0]["id"])), "")
+	RunInventory.pay_commitments(GameState, [HOURS, {"kind": "followup", "event_id": followup, "after": 5}], "A test", "BO06")
+	assert_eq(RunPromises.keep_promise(GameState, str(GameState.promises[0]["id"])), "")
 	GameState.spend_hours(5)
-	assert_eq(GameState.take_due_followup(), followup)
+	assert_eq(RunPromises.take_due_followup(GameState), followup)
 
 
 func test_a_followup_with_no_promise_still_fires_on_time() -> void:
 	var followup := _a_followup_event()
-	GameState.pay_commitments([{"kind": "followup", "event_id": followup, "after": 3}], "A test", "")
+	RunInventory.pay_commitments(GameState, [{"kind": "followup", "event_id": followup, "after": 3}], "A test", "")
 	GameState.spend_hours(3)
-	assert_eq(GameState.take_due_followup(), followup)
+	assert_eq(RunPromises.take_due_followup(GameState), followup)

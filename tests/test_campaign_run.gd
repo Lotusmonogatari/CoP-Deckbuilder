@@ -24,7 +24,7 @@ func _go_to_day(day: int) -> void:
 		for phase: String in ["work", "weekend"]:
 			for hours in [0, 8, 16, 24, 32]:
 				GameState.calendar = {"week": week, "phase": phase, "hours": hours}
-				if GameState.campaign_today() == day:
+				if RunCampaign.campaign_today(GameState) == day:
 					return
 	fail_test("no calendar state reaches day %d" % day)
 
@@ -61,16 +61,16 @@ func test_not_selected_closes_the_office_sends_the_staff_home_and_ends_the_run_o
 	GameState.election_strength = 0.0
 	GameState.meta["Party support"] = 0
 	GameState.booster_standing["BO32"] = 0
-	var due := GameState.selection_due()
+	var due := RunCampaign.selection_due(GameState)
 	assert_eq(str(due["id"]), "EC01")
-	var result := GameState.take_selection(due)
+	var result := RunCampaign.take_selection(GameState, due)
 	assert_eq(str(result["outcome"]), Selection.NOT_SELECTED)
-	assert_eq(GameState.campaign_locked(), "not_selected")
+	assert_eq(RunCampaign.campaign_locked(GameState), "not_selected")
 	assert_eq(GameState.campaign_staff_hired.size(), 0, "the staff have gone home")
-	assert_ne(GameState.campaign_refusal(CampaignOffice.FUNDRAISE), "")
-	assert_eq(GameState.selection_due(), {}, "the card is shown once")
+	assert_ne(RunCampaign.campaign_refusal(GameState, CampaignOffice.FUNDRAISE), "")
+	assert_eq(RunCampaign.selection_due(GameState), {}, "the card is shown once")
 	_go_to_day(int(cycle["day"]))
-	var election := GameState.election_due()
+	var election := RunCampaign.election_due(GameState)
 	assert_eq(str(election["kind"]), "not_selected")
 	GameState.end_run()
 	assert_true(GameState.awaiting_new_game, "the run is over")
@@ -83,14 +83,14 @@ func test_a_selected_player_is_seated_and_the_election_is_settled_once() -> void
 	GameState.election_strength = 100.0
 	GameState.meta["Party support"] = 100
 	GameState.booster_standing["BO32"] = 100
-	var result := GameState.take_selection(GameState.selection_due())
+	var result := RunCampaign.take_selection(GameState, RunCampaign.selection_due(GameState))
 	assert_ne(str(result["outcome"]), Selection.NOT_SELECTED)
 	_go_to_day(int(cycle["day"]))
-	var due := GameState.election_due()
+	var due := RunCampaign.election_due(GameState)
 	assert_eq(str(due["kind"]), "seated")
-	var record := GameState.settle_election(due)
+	var record := RunCampaign.settle_election(GameState, due)
 	assert_true(bool(record["seated"]))
-	assert_eq(GameState.election_due(), {}, "settled once")
+	assert_eq(RunCampaign.election_due(GameState), {}, "settled once")
 
 
 func test_the_cycle_the_player_does_not_run_in_ends_the_run_on_its_election_day() -> void:
@@ -98,22 +98,22 @@ func test_the_cycle_the_player_does_not_run_in_ends_the_run_on_its_election_day(
 	GameState.election_results = [{"cycle_id": "EC01"}, {"cycle_id": "EC02"}]
 	GameState.selection_results = [{"cycle_id": "EC01", "outcome": "smd"}, {"cycle_id": "EC02", "outcome": "smd"}]
 	_go_to_day(int(third["day"]))
-	assert_eq(str(GameState.election_due()["kind"]), "stepped_aside")
-	assert_eq(GameState.selection_due(), {}, "no selection card")
-	assert_false(GameState.poll_due(), "no polls")
-	assert_eq(GameState.campaign_banner_due(), {}, "no banners; the scene DS25 stands in for them")
+	assert_eq(str(RunCampaign.election_due(GameState)["kind"]), "stepped_aside")
+	assert_eq(RunCampaign.selection_due(GameState), {}, "no selection card")
+	assert_false(RunCampaign.poll_due(GameState), "no polls")
+	assert_eq(RunCampaign.campaign_banner_due(GameState), {}, "no banners; the scene DS25 stands in for them")
 
 
 func test_the_office_is_open_to_build_until_the_banners_of_a_cycle_the_player_does_not_run_in() -> void:
 	var third: Dictionary = _cycles()[2]
 	_go_to_day(int(third["banners"]) - 7)
-	assert_eq(GameState.campaign_locked(), "", "the building phase before it is not locked")
+	assert_eq(RunCampaign.campaign_locked(GameState), "", "the building phase before it is not locked")
 	_go_to_day(int(third["banners"]) + 1)
-	assert_eq(GameState.campaign_locked(), "stepped_aside")
+	assert_eq(RunCampaign.campaign_locked(GameState), "stepped_aside")
 
 
 func test_ds25_stepping_aside_is_a_mandatory_scene_on_the_banners_date() -> void:
-	var scene := GameState.decision_scene_of("EV134")
+	var scene := RunScenes.decision_scene_of(GameState, "EV134")
 	assert_eq(str(scene["scene_id"]), "DS25")
 	assert_eq(str(scene["opens"]), "27.10.11")
 	assert_eq(int(_cycles()[2]["banners"]), WeekCalendar.parse_date("27.10.11"))
@@ -122,7 +122,7 @@ func test_ds25_stepping_aside_is_a_mandatory_scene_on_the_banners_date() -> void
 func test_polls_come_every_four_weeks_while_building_then_every_two_and_a_final_one() -> void:
 	var cycle: Dictionary = _cycles()[0]
 	GameState.open_venue("VN10")
-	var opened := GameState.campaign_office_day()
+	var opened := RunCampaign.campaign_office_day(GameState)
 	assert_gte(opened, 0)
 	var seen: Array[int] = []
 	for day in range(opened, int(cycle["day"]) + 1):
@@ -140,11 +140,11 @@ func test_a_poll_is_kept_and_says_where_the_strength_moved() -> void:
 	var cycle: Dictionary = _cycles()[0]
 	_go_to_day(int(cycle["banners"]) - 30)
 	GameState.election_strength = 40.0
-	var first := GameState.take_poll()
+	var first := RunCampaign.take_poll(GameState)
 	assert_eq(first["previous_mid"], -1.0)
 	assert_true(float(first["low"]) <= 40.0 and float(first["high"]) >= 40.0, "the true strength is inside the range")
 	GameState.campaign_capital = 800
-	var second := GameState.take_poll()
+	var second := RunCampaign.take_poll(GameState)
 	assert_eq(GameState.campaign_polls.size(), 2)
 	assert_ne(str(second["up"]), "", "the capital that was added is named as what rose")
 
@@ -159,7 +159,7 @@ func test_the_new_state_survives_a_save() -> void:
 	GameState.start_new_run("PC01")
 	assert_eq(GameState.selection_results, [])
 	GameState.load_save(data)
-	assert_eq(str(GameState.selection_of("EC01")["outcome"]), "smd")
+	assert_eq(str(RunCampaign.selection_of(GameState, "EC01")["outcome"]), "smd")
 	assert_eq(GameState.campaign_last_poll, 5)
 	assert_eq(GameState.campaign_office_opened_on, 3)
 	assert_eq(GameState.election_results.size(), 1)
@@ -175,9 +175,9 @@ func _scripted_run(strong: bool) -> Dictionary:
 	var election := {}
 	GameState.dated_events_done = ["EV47"]
 	var guard := 0
-	while GameState.campaign_today() <= int(cycle["day"]) + 1 and guard < 400:
+	while RunCampaign.campaign_today(GameState) <= int(cycle["day"]) + 1 and guard < 400:
 		guard += 1
-		var today := GameState.campaign_today()
+		var today := RunCampaign.campaign_today(GameState)
 		if today >= WeekCalendar.parse_date("18.11.01"):
 			GameState.open_venue("VN10")
 		if strong:
@@ -188,29 +188,29 @@ func _scripted_run(strong: bool) -> Dictionary:
 			GameState.awareness["national"] = 60
 		else:
 			GameState.meta["Party support"] = 70
-		var owed := GameState.selection_due()
+		var owed := RunCampaign.selection_due(GameState)
 		if not owed.is_empty():
-			selection = GameState.take_selection(owed)
-		var election_due := GameState.election_due()
+			selection = RunCampaign.take_selection(GameState, owed)
+		var election_due := RunCampaign.election_due(GameState)
 		if not election_due.is_empty() and str(election_due["kind"]) == "seated":
-			election = GameState.settle_election(election_due)
-		if GameState.poll_due():
-			GameState.take_poll()
+			election = RunCampaign.settle_election(GameState, election_due)
+		if RunCampaign.poll_due(GameState):
+			RunCampaign.take_poll(GameState)
 			polls += 1
-		if GameState.campaign_office_open() and GameState.campaign_locked().is_empty() and not GameState.is_in_level():
+		if RunCampaign.campaign_office_open(GameState) and RunCampaign.campaign_locked(GameState).is_empty() and not GameState.is_in_level():
 			GameState.xp = 3000
 			GameState.meta["Funds"] = 5000000
 			for id: String in ["CS01", "CS03", "CS05"]:
-				if GameState.campaign_member(id).is_empty() and GameState.campaign_hire_refusal(id).is_empty():
-					GameState.campaign_hire(id)
-				elif GameState.campaign_member(id).is_empty() and GameState.campaign_fund < 300000:
-					GameState.campaign_donate(100000)
+				if RunCampaign.campaign_member(GameState, id).is_empty() and RunCampaign.campaign_hire_refusal(GameState, id).is_empty():
+					RunCampaign.campaign_hire(GameState, id)
+				elif RunCampaign.campaign_member(GameState, id).is_empty() and GameState.campaign_fund < 300000:
+					RunCampaign.campaign_donate(GameState, 100000)
 			for step in 4:
 				if GameState.campaign_fund < 600000:
-					GameState.campaign_donate(100000)
-				var done := GameState.campaign_act(CampaignOffice.FUNDRAISE)
+					RunCampaign.campaign_donate(GameState, 100000)
+				var done := RunCampaign.campaign_act(GameState, CampaignOffice.FUNDRAISE)
 				if not bool(done["ok"]):
-					done = GameState.campaign_act(CampaignOffice.MAILINGS)
+					done = RunCampaign.campaign_act(GameState, CampaignOffice.MAILINGS)
 				if not bool(done["ok"]):
 					break
 		GameState.go_home()

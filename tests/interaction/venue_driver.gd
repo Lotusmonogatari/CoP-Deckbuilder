@@ -22,7 +22,7 @@ func _run() -> void:
 	GameState.held_tips = []
 	# A level on offer here with a room that has a Favored Suit: the tip's target.
 	var picked := {}
-	for level: Dictionary in GameState.levels_on_offer():
+	for level: Dictionary in RunCalendar.levels_on_offer(GameState):
 		# A level with at least two rooms lists them in its briefing's timeline, where the tip mark shows.
 		var revealed: Array[String] = []
 		for expanded_stage: Dictionary in BattleSetup.expand_level(level).get("stages", []):
@@ -42,7 +42,7 @@ func _run() -> void:
 		return
 	var stage_id := str((picked["stage"] as Dictionary)["stage_id"])
 	var suit := str((picked["stage"] as Dictionary)["favored_suit"])
-	var entry := GameState.venue_day("VN01")
+	var entry := RunVenues.venue_day(GameState, "VN01")
 	var dealt: Array = entry["dealt"]
 	dealt[2] = {"line_id": "VL081", "hint": {"kind": "stage_suit", "target": stage_id, "suit": suit,
 		"text_key": "hint.stage_suit.%s_1" % VenueLines.suit_key_of(suit)}}
@@ -51,7 +51,7 @@ func _run() -> void:
 	var office := get_tree().current_scene
 	_expect(office.find_child("StepOutButton", true, false) != null and (office.find_child("StepOutButton", true, false) as Button).visible,
 		"Step out shows at the Capitol")
-	var hours := GameState.work_hours_left()
+	var hours := RunCalendar.work_hours_left(GameState)
 	await _click(office.find_child("StepOutButton", true, false))
 	var map := office.get_node("VenueMapPanel") as Overlay
 	_expect(map.visible, "Step out opens the place map")
@@ -62,12 +62,12 @@ func _run() -> void:
 	_expect(venue.visible, "the Cafeteria's screen opens")
 	await _click(venue.find_child("Activity_VN01", true, false))
 	# Eat with Colleagues asks where to sit and what to eat first (2026-11-25); the hour is taken when the meal is ordered.
-	_expect(GameState.work_hours_left() == hours, "nothing is spent before the meal is ordered")
+	_expect(RunCalendar.work_hours_left(GameState) == hours, "nothing is spent before the meal is ordered")
 	_expect(venue.find_children("Choice_*", "PanelContainer", true, false).size() == 3, "three seats are offered")
 	await _click(venue.find_children("Pick_*", "Button", true, false)[0])
 	_expect(venue.find_children("Choice_*", "PanelContainer", true, false).size() == 10, "ten meals are offered")
 	await _click(venue.find_children("Pick_*", "Button", true, false)[0])
-	_expect(GameState.work_hours_left() == hours - 1, "Eat with Colleagues takes one hour")
+	_expect(RunCalendar.work_hours_left(GameState) == hours - 1, "Eat with Colleagues takes one hour")
 	var lunch := office.get_node("VenueResultPanel") as Overlay
 	_expect(lunch.visible and _texts(lunch).contains("Seat: "), "the lunch result says where you sat")
 	await _click(lunch.find_child("Back", true, false))
@@ -79,7 +79,7 @@ func _run() -> void:
 		_expect(_heard_today("VN01") == number, "Keep listening shows line %d" % number)
 		if number == 3:
 			_expect(line.find_child("TipBox", true, false) != null, "the third line is the tip, in its tip box")
-	_expect(GameState.work_hours_left() == hours - 1, "Keep listening cost nothing")
+	_expect(RunCalendar.work_hours_left(GameState) == hours - 1, "Keep listening cost nothing")
 	# The ninth press is polled for like the others (a click aimed while the pop-up is still fitting can miss: the flake of 2026-12-04).
 	for attempt in 2:
 		await _click(line.find_child("Confirm", true, false))
@@ -96,7 +96,7 @@ func _run() -> void:
 	await _click(line.find_child("Back", true, false))
 	await _click((office.get_node("VenuePanel") as Overlay).find_child("Back", true, false))
 	await _click((office.get_node("VenueMapPanel") as Overlay).find_child("Back", true, false))
-	var held := GameState.tips_held().size()
+	var held := RunVenues.tips_held(GameState).size()
 	_expect(held >= 1, "the tip is held (%d: the day's other hints are held too)" % held)
 	await _click(office.get_node("%StartButton"))
 	var levels := office.get_node("%LevelsPanel") as Overlay
@@ -151,19 +151,19 @@ func _activities(office: Node) -> void:
 	var card_text := _texts(venue.find_child("ActivityCard_VA14", true, false))
 	_expect(card_text.contains("Costs 2 h") and card_text.contains("Energy in your next stage +1") and card_text.contains("1 of 1 left today"),
 		"the Nap says its cost, its gift and its limit before it is done (%s)" % card_text.replace("\n", " | "))
-	var hours := GameState.work_hours_left()
+	var hours := RunCalendar.work_hours_left(GameState)
 	(venue.find_child("Activity_VA14", true, false) as Button).pressed.emit()
 	await get_tree().create_timer(0.4).timeout
 	var result := office.get_node("VenueResultPanel") as Overlay
 	_expect(result.visible and _texts(result).contains("You wake rested"), "the result card tells what happened")
-	_expect(GameState.work_hours_left() == hours - 2 and int(GameState.pending_stage_bonuses.get("ENERGY", 0)) == 1, "two hours spent and +1 energy for the next stage")
+	_expect(RunCalendar.work_hours_left(GameState) == hours - 2 and int(GameState.pending_stage_bonuses.get("ENERGY", 0)) == 1, "two hours spent and +1 energy for the next stage")
 	await _click(result.find_child("Back", true, false))
 	await get_tree().create_timer(0.3).timeout
 	var again := (office.get_node("VenuePanel") as Overlay).find_child("Activity_VA14", true, false) as Button
 	_expect(again != null and again.disabled and again.text == Text.say("venue.refuse_limit"), "the Library is drawn again: Nap is done for today")
 	# The reference desk (P18): pick a room, read it, find its Room file in the Codex and unroll it.
 	var library := office.get_node("VenuePanel") as Overlay
-	var hours_before_desk := GameState.work_hours_left()
+	var hours_before_desk := RunCalendar.work_hours_left(GameState)
 	await _click(library.find_child("Activity_VA18", true, false))
 	var room_button: Button = null
 	for button in library.find_children("Room_*", "Button", true, false):
@@ -175,7 +175,7 @@ func _activities(office: Node) -> void:
 	await get_tree().create_timer(0.3).timeout
 	_expect(library.find_child("DeskResult", true, false) != null and library.find_child("DeskTipBox", true, false) != null, "the reading and the tip box show")
 	_expect(library.find_children("Reading_*", "", true, false).size() == 6, "all six styles are read")
-	_expect(GameState.work_hours_left() == hours_before_desk - 2, "the desk took two hours")
+	_expect(RunCalendar.work_hours_left(GameState) == hours_before_desk - 2, "the desk took two hours")
 	await _click(library.find_child("DeskBack", true, false))   # the reading's way back to the desk
 	await get_tree().create_timer(0.3).timeout
 	await _click(library.find_child("Activity_VA02", true, false))   # Browse the Shelves opens the Codex
@@ -184,7 +184,7 @@ func _activities(office: Node) -> void:
 	var listed_docs := library.find_children("Doc_*", "Button", true, false).size()
 	var expected_docs := 0
 	for doc: Variant in Codex.visible(DataDB.library_documents):
-		if GameState.codex_state(str((doc as Dictionary).get("doc_id", ""))) != "sealed":
+		if RunCodex.codex_state(GameState, str((doc as Dictionary).get("doc_id", ""))) != "sealed":
 			expected_docs += 1
 	_expect(listed_docs == expected_docs, "the Codex lists only found documents (%d listed, %d found)" % [listed_docs, expected_docs])
 	# The Library's own documents (shown from 2026-12-07) carry NEW marks too, so count them: reading the Room file removes exactly one.
@@ -198,7 +198,7 @@ func _activities(office: Node) -> void:
 	# the player has found any document, and never leads to one that is still sealed.
 	var found_docs := 0
 	for doc: Variant in DataDB.library_documents:
-		if not Codex.is_draft(doc as Dictionary) and GameState.codex_state(str((doc as Dictionary).get("doc_id", ""))) != "sealed":
+		if not Codex.is_draft(doc as Dictionary) and RunCodex.codex_state(GameState, str((doc as Dictionary).get("doc_id", ""))) != "sealed":
 			found_docs += 1
 	_expect((reader.find_child("ReaderPrevious", true, false) as Button).disabled, "a Room file is first in the Codex, so Previous is greyed")
 	_expect((reader.find_child("ReaderNext", true, false) as Button).disabled == (found_docs == 0), "Next leads to the next found entry, and is greyed only when there is none")
@@ -218,7 +218,7 @@ func _activities(office: Node) -> void:
 	(office.get_node("VenuePanel") as Overlay).find_child("Activity_VA10", true, false).emit_signal("pressed")
 	await get_tree().create_timer(0.4).timeout
 	_expect(int(GameState.meta["Funds"]) == 4000, "the saisenbako took 1,000円")
-	_expect(GameState.activity_left_today("VA10") == 0, "and it is once a day")
+	_expect(RunVenues.activity_left_today(GameState, "VA10") == 0, "and it is once a day")
 
 
 ## Presses Keep listening and waits for the next line to show. On a busy machine (the full gate runs the click tests beside the unit tests and

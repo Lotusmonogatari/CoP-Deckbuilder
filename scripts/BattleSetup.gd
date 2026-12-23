@@ -225,10 +225,10 @@ static func build_stage_for_slot(level_id: String, stage_id: String, slot: int) 
 		stage["opponents"] = _opponents_for(level_id, stage_id, slot, _opponent_count(stage))
 		stage["visitors"] = []
 		# A whip fight inside a level (Plays If = lean_against_party, 2026-12-15) is against the party's whip, not a room draw;
-		# the fight carries who and what was asked, so losing it locks the vote (GameState._record_whip_result).
+		# the fight carries who and what was asked, so losing it locks the vote (RunScenes._record_whip_result).
 		if PlaysIf.condition(stage) == PlaysIf.LEAN_AGAINST_PARTY:
-			var whip := GameState.level_whip(level_id)
-			var fighter := GameState.whip_opponent(str(whip.get("opp_id", ""))) if not whip.is_empty() else {}
+			var whip := RunScenes.level_whip(GameState, level_id)
+			var fighter := RunScenes.whip_opponent(GameState, str(whip.get("opp_id", ""))) if not whip.is_empty() else {}
 			if not fighter.is_empty():
 				stage["opponents"] = [fighter]
 				stage["whip"] = whip
@@ -442,7 +442,7 @@ static func _opponent_for(level_id: String, stage_id: String, slot: int) -> Dict
 	# Stage cell is not consulted (a minister or a leader is not listed for it).
 	var whip_pin := str(DataDB.get_level(level_id).get("opponent_pin", ""))
 	if not whip_pin.is_empty():
-		var whip := GameState.whip_opponent(whip_pin)
+		var whip := RunScenes.whip_opponent(GameState, whip_pin)
 		if not whip.is_empty():
 			return whip
 	var eligible := eligible_opponents(stage_id, level_id)
@@ -457,9 +457,9 @@ static func _opponent_for(level_id: String, stage_id: String, slot: int) -> Dict
 ## room draw then leans toward them. Their side is their organization (the Opponents tab's Affiliation) against the stance's sides.
 ## Empty outside a topic level, before a lean is picked, or when the side has no members, so a bill level draws as it always has.
 static func _opposing_people(eligible: Array) -> Array:
-	if not str(GameState.bill_stance.get("bill_id", "")).begins_with(DataDB.TOPIC_PREFIX) or GameState.stance_lean().is_empty():
+	if not str(GameState.bill_stance.get("bill_id", "")).begins_with(DataDB.TOPIC_PREFIX) or RunStance.stance_lean(GameState).is_empty():
 		return []
-	var theirs: Array = BillStance.other_side(GameState.stance_sides(), GameState.stance_lean())
+	var theirs: Array = BillStance.other_side(RunStance.stance_sides(GameState), RunStance.stance_lean(GameState))
 	var out: Array = []
 	for person: Variant in eligible:
 		if theirs.has(str((person as Dictionary).get("affiliation", ""))):
@@ -822,7 +822,7 @@ static func for_playtest_stage(stage: Dictionary, buffs: Dictionary = {},
 		# does an organisation whose backing you have bought (STAGE_START_BONUS).
 		"start_adjustment": start_adjustment,
 		"hand_size_bonus": int(bonus.get("hand_size_bonus", 0)),
-		"gaffe_sense": GameState.gaffe_sense_tier(),
+		"gaffe_sense": RunVenues.gaffe_sense_tier(GameState),
 		"gaffe_limit_bonus": Difficulty.gaffe_limit_bonus(DataDB.balance_base, GameState.difficulty,
 			SafeNum.to_int(stage.get("gaffe_limit"), 0), int(bonus.get("gaffe_limit_bonus", 0))),
 	}
@@ -850,7 +850,7 @@ static func backing_bonus(stage: Dictionary) -> Dictionary:
 		if not active.is_empty():
 			bonus = ModifierEffects.battle_start_bonus(active, str(stage.get("stage_id", "")))
 	# Name awareness (Awareness Effects tab): a well-known player starts some rooms ahead.
-	bonus["start_support"] += GameState.awareness_start_bonus(str(stage.get("stage_id", "")))
+	bonus["start_support"] += RunWeekEnd.awareness_start_bonus(GameState, str(stage.get("stage_id", "")))
 	return bonus
 
 

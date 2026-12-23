@@ -3,7 +3,6 @@ extends RefCounted
 ## How well the player can read a bill's vote, on the run (2026-12-07, Cameron): the Read earned in Committees, Caucuses and Floor Debates, the briefing, and the research the player buys.
 ## Moved out of GameState.gd on 2026-12-23 (phase 5 of design/proposals/GAMESTATE_SPLIT_PLAN_2026-12-23.md). Nothing about how the game plays changed.
 ## The rules are in VoteRead (scripts/rules/); every function here takes `gs`, the GameState autoload, which still owns the run's fields.
-## GameState keeps one-line forwards for every function called from elsewhere.
 
 
 ## The tier of the primary Policy Research Assistant; -1 when none is hired.
@@ -108,7 +107,7 @@ static func research_briefing_refusal(gs: Node) -> String:
 		return Text.say("floor_vote.research_done")
 	if vote_read_points(gs) >= 100:
 		return Text.say("floor_vote.research_nothing_left")
-	var hours_refusal: String = gs._hours_refusal(Levers.whole("research_assistant_briefing_hours"))
+	var hours_refusal: String = RunInventory._hours_refusal(gs, Levers.whole("research_assistant_briefing_hours"))
 	if not hours_refusal.is_empty():
 		return hours_refusal
 	var cost := Levers.whole("research_assistant_briefing_xp")

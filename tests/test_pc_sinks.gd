@@ -23,23 +23,23 @@ func test_trimming_removes_a_card_and_a_deck_slot_and_the_price_steps_up() -> vo
 	# Room to trim: the deck is raised above the minimum with spare owned cards.
 	GameState.deck_size_bonus = 5
 	for card: Dictionary in DataDB.cards:
-		if not GameState.owned_cards.has(str(card["card_id"])) and GameState.deck.size() < GameState.deck_size():
+		if not GameState.owned_cards.has(str(card["card_id"])) and GameState.deck.size() < RunInventory.deck_size(GameState):
 			GameState.owned_cards.append(str(card["card_id"]))
 			GameState.deck.append(str(card["card_id"]))
-	var before_size := GameState.deck_size()
+	var before_size := RunInventory.deck_size(GameState)
 	var victim: String = GameState.deck[0]
 	assert_eq(GameState.trim_price(), 75)
 	assert_eq(GameState.trim_deck(victim), "")
 	assert_false(GameState.deck.has(victim))
 	assert_false(GameState.owned_cards.has(victim), "gone for the run")
-	assert_eq(GameState.deck_size(), before_size - 1, "the deck loses a slot too, so it stays legal")
+	assert_eq(RunInventory.deck_size(GameState), before_size - 1, "the deck loses a slot too, so it stays legal")
 	assert_eq(GameState.xp, 1925)
 	assert_eq(GameState.trim_price(), 100, "the second costs 25 more")
 
 
 func test_the_deck_never_trims_below_twelve_and_a_card_outside_it_cannot_be_trimmed() -> void:
 	GameState.deck_size_bonus = 0
-	var base := GameState.deck_size()
+	var base := RunInventory.deck_size(GameState)
 	var why := GameState.trim_refusal(str(GameState.deck[0]))
 	if base - 1 < 12:
 		assert_eq(why, Text.say("trim.refuse_min", {"min": 12}))
@@ -47,7 +47,7 @@ func test_the_deck_never_trims_below_twelve_and_a_card_outside_it_cannot_be_trim
 	GameState.xp = 10
 	GameState.deck_size_bonus = 6
 	for card: Dictionary in DataDB.cards:
-		if GameState.deck.size() < GameState.deck_size() and not GameState.deck.has(str(card["card_id"])):
+		if GameState.deck.size() < RunInventory.deck_size(GameState) and not GameState.deck.has(str(card["card_id"])):
 			GameState.deck.append(str(card["card_id"]))
 			GameState.owned_cards.append(str(card["card_id"]))
 	assert_eq(GameState.trim_refusal(str(GameState.deck[0])), Text.say("trim.refuse_pc"))
@@ -55,10 +55,10 @@ func test_the_deck_never_trims_below_twelve_and_a_card_outside_it_cannot_be_trim
 
 func test_pep_talk_gives_loyalty_once_a_week() -> void:
 	var id := _hire_one()
-	var before := GameState.staff_loyalty_of(id)
+	var before := RunStaffPay.staff_loyalty_of(GameState, id)
 	assert_eq(GameState.pep_talk_price(), 60)
 	assert_eq(GameState.pep_talk(id), "")
-	assert_eq(GameState.staff_loyalty_of(id), before + 5)
+	assert_eq(RunStaffPay.staff_loyalty_of(GameState, id), before + 5)
 	assert_eq(GameState.xp, 1940)
 	assert_eq(GameState.pep_talk(id), Text.say("staff.pep_talk_done"))
 	assert_eq(GameState.xp, 1940, "a refused one costs nothing")
@@ -69,16 +69,16 @@ func test_mentoring_cancels_the_loyalty_loss_of_an_unpaid_week() -> void:
 	GameState.staff_loyalty[id] = 70
 	GameState.meta["Funds"] = 0   # the wage cannot be paid
 	GameState.dues_balance = 0
-	var unmentored_before := GameState.staff_loyalty_of(id)
-	GameState._settle_staff_week()
-	var unmentored_after := GameState.staff_loyalty_of(id)
+	var unmentored_before := RunStaffPay.staff_loyalty_of(GameState, id)
+	RunStaffDay._settle_staff_week(GameState)
+	var unmentored_after := RunStaffPay.staff_loyalty_of(GameState, id)
 	assert_lt(unmentored_after, unmentored_before, "an unpaid week costs Loyalty")
 	GameState.staff_loyalty[id] = 70
 	GameState.meta["Funds"] = 0
 	assert_eq(GameState.mentor(id), "")
 	assert_eq(GameState.xp, 1900)
-	GameState._settle_staff_week()
-	assert_gt(GameState.staff_loyalty_of(id), unmentored_after, "mentored: the loss is cancelled")
+	RunStaffDay._settle_staff_week(GameState)
+	assert_gt(RunStaffPay.staff_loyalty_of(GameState, id), unmentored_after, "mentored: the loss is cancelled")
 	assert_eq(GameState.mentor(id), "", "the flag is reset at the week's end, so it can be bought again")
 
 
@@ -115,14 +115,14 @@ func test_each_pep_talk_costs_the_multiplier_times_the_last() -> void:
 func test_a_rush_request_pays_capital_instead_of_hours_once_a_day() -> void:
 	assert_eq(GameState.rush_price(), 60)
 	assert_eq(GameState.rush_refusal(), "")
-	var rooms := GameState.desk_rooms()
+	var rooms := RunVenues.desk_rooms(GameState)
 	if rooms.is_empty():
 		pass_test("no room to look up in this data")
 		return
-	var hours := GameState.work_hours_left()
-	var done := GameState.do_research(str(rooms[0]["stage_id"]), str(rooms[0]["level_id"]), true)
+	var hours := RunCalendar.work_hours_left(GameState)
+	var done := RunVenues.do_research(GameState, str(rooms[0]["stage_id"]), str(rooms[0]["level_id"]), true)
 	assert_true(bool(done["ok"]), str(done.get("reason", "")))
-	assert_eq(GameState.work_hours_left(), hours - GameState.venue_walk_hours("VN02"), "the reading's own hours are not spent")
+	assert_eq(RunCalendar.work_hours_left(GameState), hours - RunVenues.venue_walk_hours(GameState, "VN02"), "the reading's own hours are not spent")
 	assert_eq(GameState.xp, 1940)
 	assert_eq(GameState.rush_refusal(), Text.say("venue.rush_refuse_used"), "once a day")
 

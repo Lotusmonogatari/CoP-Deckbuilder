@@ -62,11 +62,11 @@ static func house_rows(bill: Dictionary, with_note: bool) -> Array[Control]:
 		totals["Abstain"] += int(position.get("votes_abstain", 0))
 	if int(totals["Yes"]) + int(totals["No"]) + int(totals["Abstain"]) <= 0:
 		return out
-	var read_points := GameState.vote_read_points()
+	var read_points := RunVoteRead.vote_read_points(GameState)
 	var half := VoteRead.half_width(read_points, false, VoteRead.config())
 	var needed := FloorVoteEngine.yes_needed(totals, FloorVoteEngine.requirement_of(bill),
 		Levers.whole("supermajority_percent_of_house"))
-	var shown := VoteRead.display(totals, "", 0, half, GameState.vote_read_draw())
+	var shown := VoteRead.display(totals, "", 0, half, RunVoteRead.vote_read_draw(GameState))
 	out.append(UiKit.line(read_line(read_points, false)))
 	out.append(UiKit.line(Text.say("dossier.vote_house"), "SmallLabel"))
 	var bar_node := bar(shown, needed)

@@ -89,13 +89,13 @@ func test_a_line_that_names_area_takes_someone_from_the_venues_pool() -> void:
 	for row: Dictionary in DataDB.venue_lines:
 		if str(row.get("line_id", "")) == "VL001":
 			row["speaker"] = "area"
-	var entry := GameState.venue_day("VN01")
+	var entry := RunVenues.venue_day(GameState, "VN01")
 	(entry["dealt"] as Array)[0] = {"line_id": "VL001", "hint": {}}
-	GameState.venue_visit("VN01")
-	var heard := GameState.venue_hear_next("VN01")
+	RunVenues.venue_visit(GameState, "VN01")
+	var heard := RunVenues.venue_hear_next(GameState, "VN01")
 	assert_eq(str(heard["speaker"]), "CB01", "the Cafeteria's pool is the Capitol interior's people")
 	DataDB.area_characters = []
-	var again := GameState._venue_speaker("area", "VN01", "x")
+	var again := RunVenues._venue_speaker(GameState, "area", "VN01", "x")
 	assert_eq(again, "", "an empty pool makes the line narration")
 	DataDB.area_characters = real_people
 	DataDB.venue_lines = real_lines
@@ -236,13 +236,13 @@ func test_the_step_out_map_chips_follow_the_hours_a_venue_spends() -> void:
 	office._venues.show_map()
 	await get_tree().process_frame
 	var map_panel := office.get_node("VenueMapPanel") as Overlay
-	var before := GameState.hours_left_line()
+	var before := RunCalendar.hours_left_line(GameState)
 	GameState.spend_hours(1)
-	assert_ne(GameState.hours_left_line(), before, "the line changed once an hour was spent")
+	assert_ne(RunCalendar.hours_left_line(GameState), before, "the line changed once an hour was spent")
 	office._venues.hours_spent()
 	await get_tree().process_frame
 	var texts: Array = []
 	for chip: Node in map_panel.current_frame().find_children("ChipText", "Label", true, false):
 		texts.append((chip as Label).text)
-	assert_has(texts, GameState.hours_left_line(), "the map's hours chip shows the hours left now")
+	assert_has(texts, RunCalendar.hours_left_line(GameState), "the map's hours chip shows the hours left now")
 	assert_does_not_have(texts, before, "and not the old line")

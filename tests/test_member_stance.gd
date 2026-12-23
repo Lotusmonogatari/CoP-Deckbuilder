@@ -99,7 +99,7 @@ func test_no_one_in_a_bill_room_contradicts_their_side() -> void:
 		if bill.is_empty():
 			continue
 		var bill_id := str(bill["bill_id"])
-		var stake := BillStance.sides(bill, DataDB.law_effects, GameState._party_tier_booster_ids())
+		var stake := BillStance.sides(bill, DataDB.law_effects, RunStance._party_tier_booster_ids(GameState))
 		for i in range(1, 11):
 			var stage := DataDB.get_stage(str(level.get("stage_%d" % i, "")))
 			if str(stage.get("mode", "")) != "Combat":

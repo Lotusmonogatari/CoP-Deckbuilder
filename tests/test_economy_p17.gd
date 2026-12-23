@@ -139,4 +139,4 @@ func test_the_commission_items_and_event_costs_are_the_new_prices() -> void:
 	for item_id: String in ["SH01", "SH02", "SH03"]:
 		assert_gt(int(DataDB.get_shop_item(item_id)["cost_yen"]), 0, item_id)
 	for event_id: String in ["EV03", "EV05", "EV06", "EV31", "EV35", "EV04"]:
-		assert_gt(int(GameState.get_event(event_id)["cost_funds"]), 0, "%s costs Funds" % event_id)
+		assert_gt(int(RunScenes.get_event(GameState, event_id)["cost_funds"]), 0, "%s costs Funds" % event_id)

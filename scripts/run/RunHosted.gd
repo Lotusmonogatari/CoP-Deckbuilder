@@ -50,7 +50,7 @@ static func people_by_org() -> Dictionary:
 
 
 ## Starts the evening: picks the guests. `hours` is spent when it ends.
-static func begin(gs: Node, hosted_id: String, org_id: String, hours: int) -> Dictionary:
+static func begin(gs: Node, hosted_id: String, org_id: String, hours: int = 0) -> Dictionary:
 	var cfg := HostedEvent.settings(DataDB.balance)
 	var rng := RandomNumberGenerator.new()
 	rng.randomize()
@@ -62,7 +62,7 @@ static func begin(gs: Node, hosted_id: String, org_id: String, hours: int) -> Di
 
 
 ## The options a screen offers: step 1 to 3, and a slot ("Entree") where the step has them.
-static func options(gs: Node, step: int, slot: String) -> Array:
+static func options(gs: Node, step: int, slot: String = "") -> Array:
 	var session: Dictionary = gs.hosted_session
 	return HostedEvent.options_for_slot(DataDB.event_options, str(session.get("hosted_id", "")), step, slot)
 
@@ -114,17 +114,17 @@ static func finish(gs: Node) -> Dictionary:
 		if change != 0:
 			gs._under_cause(cause, func() -> void: gs._apply_booster_delta(guest_org, change))
 	var meter := str(get_hosted_event(str(session["hosted_id"])).get("meter", "District")).to_lower()
-	gs.apply_awareness_delta(meter, int(total["awareness"]))
+	RunAwareness.apply_delta(gs, meter, int(total["awareness"]))
 	if int(total["reputation"]) != 0:
 		gs._under_cause(cause, func() -> void: gs._apply_meta_reward("Reputation", int(total["reputation"])))
 	var hours := int(session.get("hours", 0))
 	gs.spend_hours(hours)
 	# What the picks cost or owe (Event Options' Commitment, 2026-10-31): step
 	# 3's promise is owed to the guest organization the evening pleased most.
-	var lines: Array = gs.pay_commitments(commitments(session),
+	var lines: Array = RunInventory.pay_commitments(gs, commitments(session),
 		str(get_hosted_event(str(session["hosted_id"])).get("title", "")),
 		HostedEvent.most_pleased(total["org_deltas"], org), promise_terms(session))
-	var revealed: Variant = gs.reveal_by_hosting(org)
+	var revealed: Variant = RunInventory.reveal_by_hosting(gs, org)
 	return {"net": int(total["net"]), "deltas": total["org_deltas"], "awareness": int(total["awareness"]),
 		"meter": meter, "reputation": int(total["reputation"]), "revealed": revealed, "hours": hours,
 		"lines": lines}

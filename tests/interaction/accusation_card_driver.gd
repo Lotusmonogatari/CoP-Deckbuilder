@@ -27,7 +27,7 @@ func _run() -> void:
 		GameState.booster_standing[str(booster["booster_id"])] = 60
 	GameState.booster_standing["BO07"] = 10
 	GameState.suit_plays = {"2": {"Divisive": 20, "Appeal": 20, "Earnest": 20, "Emotional": 20, "Data Driven": 20}}
-	GameState.accusations_pending = [{"kind": "rumor", "target": "player", "source": "blunder", "day": GameState.campaign_today()}]
+	GameState.accusations_pending = [{"kind": "rumor", "target": "player", "source": "blunder", "day": RunCampaign.campaign_today(GameState)}]
 	get_tree().change_scene_to_file("res://scenes/office_hours/OfficeScreen.tscn")
 	await get_tree().process_frame
 	await get_tree().create_timer(0.9).timeout
@@ -57,7 +57,7 @@ func _run() -> void:
 	_expect(open_button != null, "the open Rumor! is on the Events screen")
 	await _click(open_button)
 	await get_tree().create_timer(0.6).timeout
-	_expect(panel.visible and GameState.accusation_view().get("reopened", false), "a tap puts it back on a card")
+	_expect(panel.visible and RunAccusations.accusation_view(GameState).get("reopened", false), "a tap puts it back on a card")
 	var before := GameState.credibility_now()
 	await _click(office.find_child("Accusation_credibility", true, false))
 	await get_tree().create_timer(0.5).timeout

@@ -84,7 +84,7 @@ func test_no_mixed_level_passes_forty_hours_with_its_trips() -> void:
 	var over: Array[String] = []
 	for level: Dictionary in DataDB.levels:
 		for pid: String in ["PC04", "PC01"]:
-			var rooms := GameState.level_hours(level)
+			var rooms := RunCalendar.level_hours(GameState, level)
 			var total := rooms + Travel.level_hours(level, DataDB.balance, pid, Travel.PASS)
 			if total > 40:
 				over.append("%s %s %d" % [pid, level["level_id"], total])

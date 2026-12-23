@@ -209,8 +209,8 @@ func _show_visitor() -> void:
 		var commitments := Commitments.of(question, "commitment_" + str(pair[1]))
 		if commitments.is_empty():
 			continue
-		button.text = GameState.commitment_label(button.text, commitments)
-		var why := GameState.commitment_refusal(commitments)
+		button.text = RunInventory.commitment_label(GameState, button.text, commitments)
+		var why := RunInventory.commitment_refusal(GameState, commitments)
 		if not why.is_empty():
 			button.text += "\n" + why
 			button.disabled = true
@@ -242,11 +242,11 @@ func _on_choice(letter: String) -> void:
 	var question := engine.current_question()
 	var kept_text: Variant = question.get("promise_kept_text_" + letter.to_lower())
 	var commitments := Commitments.of(question, "commitment_" + letter.to_lower())
-	var paid := GameState.pay_commitments(commitments,
+	var paid := RunInventory.pay_commitments(GameState, commitments,
 		str(engine.current_visitor().get("name_en", "")),
 		GameState._first_pleased_org(question.get("effects_" + letter.to_lower())),
 		{"kept_text": str(kept_text)} if kept_text != null and not str(kept_text).is_empty() else {})
-	_show_commit_note(GameState.commitment_note(commitments, paid))
+	_show_commit_note(RunInventory.commitment_note(GameState, commitments, paid))
 	var result := engine.answer(letter)
 	var correct := bool(result.get("correct", false))
 	_visitor_presenter.react(correct)
@@ -254,7 +254,7 @@ func _on_choice(letter: String) -> void:
 	var visitor := engine.current_visitor()
 	_banner.clear()   # the question's band gives way to the reply
 	_banner.say(CueBanner.OPPONENT, str(visitor.get("name_en", "")),
-		str(result.get("response_text", "")), GameState.fill_visitor_pronouns(str(result.get("reaction", "")), visitor))
+		str(result.get("response_text", "")), RunAccusations.fill_visitor_pronouns(GameState, str(result.get("reaction", "")), visitor))
 
 	# Applied the moment it is actually worth something to the player, not
 	# batched up for the end of the room — the same reason a card's own

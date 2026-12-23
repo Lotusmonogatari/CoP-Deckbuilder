@@ -3,7 +3,6 @@ extends RefCounted
 ## The party whip's weekly Directive on the run (2026-11-29, Cameron): drawing it, showing it, and settling it at the week's end.
 ## Moved out of GameState.gd on 2026-12-23 (phase 5 of design/proposals/GAMESTATE_SPLIT_PLAN_2026-12-23.md). Nothing about how the game plays changed.
 ## The rules are in PartyWeeklyTarget (scripts/rules/); every function here takes `gs`, the GameState autoload, which still owns the run's fields.
-## GameState keeps one-line forwards for every function called from elsewhere.
 
 
 ## Rolls this week's Directive if the week has none: one row of the player's own party whose range holds the organization's standing now.
@@ -13,7 +12,7 @@ static func ensure_weekly_directive(gs: Node) -> void:
 	if not gs.weekly_directive.is_empty() and int(gs.weekly_directive.get("week", -1)) == week:
 		return
 	gs.weekly_directive = {"week": week, "none": true}
-	var party_id: String = gs._player_party_id()
+	var party_id: String = RunVenues._player_party_id(gs)
 	if party_id.is_empty():
 		return
 	var row := PartyWeeklyTarget.pick(PartyWeeklyTarget.eligible(DataDB.party_weekly_targets, party_id, gs.booster_standing), randf())

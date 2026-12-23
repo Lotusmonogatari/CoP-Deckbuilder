@@ -15,12 +15,12 @@ static func items(tab: String, helpers: Dictionary) -> Array:
 		# Card sessions live in Rhetoric Training, not here; an item marked "In Marketplace: No" (the Training Session
 		# Coupon) is only ever given.
 		if item.get("card_tier") == null and str(item.get("in_marketplace", "")).strip_edges().to_lower() != "no" \
-				and GameState.item_offered(item) \
+				and RunOffices.item_offered(GameState, item) \
 				and Items.inventory_tab(item) == tab \
-				and not (Items.is_yes(item.get("unlocks_recruitment_tier")) and GameState.staff_recruitment_maxed()) \
-				and not (item.get("deck_size_increase") != null and GameState.deck_expansion_maxed()) \
-				and not (item.get("funds_cap_increase") != null and GameState.funds_cap_maxed()) \
-				and not (GameState.is_staff_slot_item(item) and GameState.staff_slots_maxed()):
+				and not (Items.is_yes(item.get("unlocks_recruitment_tier")) and RunInventory.staff_recruitment_maxed(GameState)) \
+				and not (item.get("deck_size_increase") != null and RunInventory.deck_expansion_maxed(GameState)) \
+				and not (item.get("funds_cap_increase") != null and RunInventory.funds_cap_maxed(GameState)) \
+				and not (RunStaffDay.is_staff_slot_item(GameState, item) and RunStaffDay.staff_slots_maxed(GameState)):
 			out.append(row(item, helpers))
 	return out
 
@@ -31,13 +31,13 @@ static func row(item: Dictionary, helpers: Dictionary) -> Dictionary:
 	var price_text: String = (helpers["price_text"] as Callable).call(item)
 	var title := Text.say("shop.item_title", {"name": item.get("name", item_id), "price": price_text})
 	# An item a promise owes says so (2026-10-31).
-	if GameState.item_is_promised(item_id):
+	if RunPromises.item_is_promised(GameState, item_id):
 		title = Text.say("shop.promised", {"title": title})
 	var bought := int(GameState.shop_bought_this_level.get(item_id, 0))
-	var refusal := Items.buy_refusal(item, GameState.item_count(item_id), bought,
-		GameState.xp, int(GameState.meta.get("Funds", 0)), Text.phrase(), GameState.funds_limit(), GameState.funds_cap_item_name())
-	if refusal.is_empty() and GameState.is_staff_slot_item(item):
-		refusal = GameState.staff_slot_refusal(item)
+	var refusal := Items.buy_refusal(item, RunInventory.item_count(GameState, item_id), bought,
+		GameState.xp, int(GameState.meta.get("Funds", 0)), Text.phrase(), GameState.funds_limit(), RunPatron.funds_cap_item_name(GameState))
+	if refusal.is_empty() and RunStaffDay.is_staff_slot_item(GameState, item):
+		refusal = RunStaffDay.staff_slot_refusal(GameState, item)
 	return {"item_id": item_id, "name": str(item.get("name", item_id)), "price": price_text, "title": title,
 		"description": str(item.get("description", "")), "refusal": refusal,
 		"out_of_stock": Items.is_out_of_stock(item, bought), "icon": InventoryPanel.icon_name(item)}

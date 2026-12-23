@@ -69,28 +69,28 @@ func test_every_gated_level_can_be_reached() -> void:
 
 
 func test_hosting_reveals_one_hidden_level_at_a_time() -> void:
-	var first := GameState.reveal_by_hosting("BO05")
-	var second := GameState.reveal_by_hosting("BO05")
+	var first := RunInventory.reveal_by_hosting(GameState, "BO05")
+	var second := RunInventory.reveal_by_hosting(GameState, "BO05")
 	assert_ne(first, "")
 	assert_ne(second, "")
 	assert_ne(first, second)
-	assert_eq(GameState.reveal_by_hosting("BO05"), "", "nothing left to reveal for BO05")
-	assert_eq(GameState.reveal_by_hosting("BO08"), "", "an organization with none")
+	assert_eq(RunInventory.reveal_by_hosting(GameState, "BO05"), "", "nothing left to reveal for BO05")
+	assert_eq(RunInventory.reveal_by_hosting(GameState, "BO08"), "", "an organization with none")
 
 
 func _host_to_the_end(item_id: String, org: String) -> Dictionary:
 	GameState.inventory[item_id] = 1
 	# The dinner is the Capitol's and the walking tour the District's (Hosted Events' Location, 2026-11-21).
 	GameState.office_location = Offices.CAPITOL if item_id == "SH19" else Offices.DISTRICT
-	var started := GameState.use_item_in_office(item_id, org)
+	var started := RunInventory.use_item_in_office(GameState, item_id, org)
 	assert_true(started["ok"])
 	for step in [1, 2, 3]:
 		var picks: Array = []
 		var hosted_id := str(GameState.hosted_session["hosted_id"])
 		for slot: String in HostedEvent.slots_for(DataDB.event_options, hosted_id, step):
-			picks.append(str(GameState.hosted_options(step, slot)[0]["option_id"]))
-		GameState.hosted_record_step(step, picks)
-	return GameState.finish_hosted_event()
+			picks.append(str(RunHosted.options(GameState, step, slot)[0]["option_id"]))
+		RunHosted.record_step(GameState, step, picks)
+	return RunHosted.finish(GameState)
 
 
 func test_the_dinner_takes_four_hours_and_can_reveal_a_bill() -> void:
@@ -104,7 +104,7 @@ func test_a_gathering_is_refused_when_the_week_is_full() -> void:
 	GameState.calendar = {"week": 0, "phase": "work", "hours": 40}
 	GameState.inventory["SH20"] = 1
 	GameState.office_location = Offices.DISTRICT   # the walking tour is the District's (2026-11-21)
-	assert_false(GameState.use_item_in_office("SH20", "BO07")["ok"])
+	assert_false(RunInventory.use_item_in_office(GameState, "SH20", "BO07")["ok"])
 	assert_eq(int(GameState.inventory["SH20"]), 1, "nothing used")
 
 
@@ -112,9 +112,9 @@ func test_a_gathering_must_fit_the_weekend_hours_left() -> void:
 	GameState.calendar = {"week": 0, "phase": "weekend", "hours": 6}
 	GameState.inventory["SH20"] = 1
 	GameState.office_location = Offices.DISTRICT   # the walking tour is the District's (2026-11-21)
-	assert_false(GameState.use_item_in_office("SH20", "BO07")["ok"])
+	assert_false(RunInventory.use_item_in_office(GameState, "SH20", "BO07")["ok"])
 	GameState.calendar = {"week": 0, "phase": "weekend", "hours": 4}
-	assert_true(GameState.use_item_in_office("SH20", "BO07")["ok"])
+	assert_true(RunInventory.use_item_in_office(GameState, "SH20", "BO07")["ok"])
 	GameState.hosted_session = {}
 
 
@@ -122,7 +122,7 @@ func test_the_new_short_levels_fit_a_weekend_day() -> void:
 	for level_id: String in ["LV88", "LV89", "LV90", "LV91", "LV92", "LV93"]:
 		var level := DataDB.get_level(level_id)
 		assert_eq(str(level["weekend_ok"]), "Yes", level_id)
-		assert_lte(GameState.level_hours(level), 4, level_id)
+		assert_lte(RunCalendar.level_hours(GameState, level), 4, level_id)
 
 
 func test_every_festival_variant_seats_ten_distinct_constituents() -> void:

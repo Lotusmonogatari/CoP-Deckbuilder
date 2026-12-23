@@ -33,7 +33,7 @@ func test_a_choice_with_an_accusation_queues_that_claim() -> void:
 			break
 	assert_false(claim_id.is_empty(), "the data holds a hand-made claim")
 	var before := GameState.accusations_pending.size()
-	GameState._apply_event_links({"accusation": claim_id})
+	RunEvents._apply_event_links(GameState, {"accusation": claim_id})
 	assert_eq(GameState.accusations_pending.size(), before + 1)
 	assert_eq(str(GameState.accusations_pending[before].get("claim_id", "")), claim_id)
 

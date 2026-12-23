@@ -47,8 +47,8 @@ func _run() -> void:
 	var uid := ""
 	var who := ""
 	for entry: Dictionary in GameState.staff_day_pool:
-		for member: Dictionary in GameState.staff_members():
-			if GameState.staff_assign_refusal(str(entry["uid"]), str(member["staff_id"])) == "":
+		for member: Dictionary in RunStaffPay.staff_members(GameState):
+			if RunStaffDay.staff_assign_refusal(GameState, str(entry["uid"]), str(member["staff_id"])) == "":
 				uid = str(entry["uid"])
 				who = str(member["staff_id"])
 				break

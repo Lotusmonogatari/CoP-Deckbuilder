@@ -50,7 +50,7 @@ func test_a_district_level_reads_in_its_own_places() -> void:
 func test_the_levels_fit_the_week_and_use_existing_rooms() -> void:
 	for id: String in LEVELS:
 		var level := DataDB.get_level(id)
-		var hours := GameState.level_hours(level)
+		var hours := RunCalendar.level_hours(GameState, level)
 		assert_between(hours, 8, 16, "%s is %d hours" % [id, hours])
 		assert_true(LevelRunner.new(BattleSetup.expand_level(level)).is_valid(), "%s builds" % id)
 

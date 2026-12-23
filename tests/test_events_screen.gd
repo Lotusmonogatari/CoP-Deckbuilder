@@ -60,12 +60,12 @@ func test_only_events_that_can_be_arranged_here_are_listed_with_their_reason() -
 	for office_name: String in [Offices.CAPITOL, Offices.DISTRICT]:
 		GameState.office_location = office_name
 		var rows := EventsModel.rows()
-		var buyable := GameState.buyable_events()
+		var buyable := RunEvents.buyable_events(GameState)
 		assert_eq(rows.size(), buyable.size(), office_name + ": one row for each arrangeable event")
 		for i in rows.size():
 			var event: Dictionary = buyable[i]
 			assert_eq(rows[i]["event_id"], str(event.get("event_id", "")))
-			assert_eq(rows[i]["refusal"], GameState.event_refusal(event), "the rules' own reason")
+			assert_eq(rows[i]["refusal"], RunEvents.event_refusal(GameState, event), "the rules' own reason")
 			assert_true(Offices.is_here(event.get("location"), office_name), "belongs at this office or either")
 			assert_eq(rows[i]["badge"], TravelText.level_badge(event.get("location")))
 
@@ -74,7 +74,7 @@ func test_the_first_dated_event_is_coming_up_a_week_before_its_date() -> void:
 	var coming := EventsModel.coming()
 	assert_gt(coming.size(), 0, "EV47 is dated 18.10.15 and today is 18.10.08")
 	assert_eq(coming[0]["event_id"], "EV47")
-	assert_eq(coming[0]["title"], str(GameState.get_event("EV47").get("title", "")))
+	assert_eq(coming[0]["title"], str(RunScenes.get_event(GameState, "EV47").get("title", "")))
 
 
 # --- the cards -------------------------------------------------------------------------------------------------------
@@ -134,4 +134,4 @@ func test_the_screen_has_two_tabs_and_the_coming_up_tab_lists_no_buy_rows() -> v
 func test_the_chips_are_where_you_stand_and_the_hours_left() -> void:
 	var chips := EventsModel.chips()
 	assert_eq(chips[0], TravelText.level_badge(GameState.office_location))
-	assert_eq(chips[1], Text.say("office.docket_hours", {"count": GameState.work_hours_left()}))
+	assert_eq(chips[1], Text.say("office.docket_hours", {"count": RunCalendar.work_hours_left(GameState)}))

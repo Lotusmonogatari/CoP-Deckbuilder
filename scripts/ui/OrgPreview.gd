@@ -39,7 +39,7 @@ static func _nets(tally: Dictionary, standing: Dictionary, current: Dictionary) 
 	var out := {}
 	if tally.is_empty():
 		return out
-	var adjusted := GameState.stance_adjust_tally(tally)
+	var adjusted := RunStance.stance_adjust_tally(GameState, tally)
 	for row: Dictionary in BoosterChange.compute([], [], [], standing, [], adjusted, current):
 		out[str(row["booster_id"])] = int(row["net"])
 	return out

@@ -16,7 +16,7 @@ func _run() -> void:
 	GameState.awaiting_new_game = false
 	GameState.calendar = {"week": 2, "phase": "work", "hours": 0}
 	GameState.office_location = Offices.CAPITOL
-	DataDB.party_weekly_targets = [{"party_id": GameState._player_party_id(), "booster_id": "BO10", "booster_name": "Agricultural Cooperatives",
+	DataDB.party_weekly_targets = [{"party_id": RunVenues._player_party_id(GameState), "booster_id": "BO10", "booster_name": "Agricultural Cooperatives",
 		"directive_cue": "Our whips want to see you working well with the {Booster Name} more this week.", "range": "0-100", "target_change": 10,
 		"reward": [{"target": "BO01", "delta": 3}], "penalty": [{"target": "BO01", "delta": -4}]}]
 	GameState.booster_standing["BO10"] = 40
@@ -34,7 +34,7 @@ func _run() -> void:
 	_expect(shown.contains("Nobuko Ezaki"), "it says who is speaking")
 	_expect(shown.contains("working well with the Agricultural Cooperatives"), "it carries the cue with the organization's name")
 	_expect(not shown.contains("Raise your standing"), "the information waits for the next card")
-	_expect(GameState.weekly_directive_unseen() and GameState.weekly_directive_cue_unseen(), "the cue has not been read yet")
+	_expect(RunDirective.weekly_directive_unseen(GameState) and RunDirective.weekly_directive_cue_unseen(GameState), "the cue has not been read yet")
 	await _click(_button_with(panel, "Continue"))
 	await get_tree().create_timer(0.6).timeout
 	# Step two: the information card.
@@ -44,18 +44,18 @@ func _run() -> void:
 	_expect(shown.contains(Text.say("directive.title")), "it has its title")
 	_expect(shown.contains("Raise your standing with Agricultural Cooperatives by 10 or more"), "it states the target before the player acts")
 	_expect(shown.contains("Party Headquarters +3") and shown.contains("Party Headquarters -4"), "it says what meeting it pays and missing it costs")
-	_expect(not GameState.weekly_directive_cue_unseen() and GameState.weekly_directive_unseen(), "the cue is read, the information is not")
+	_expect(not RunDirective.weekly_directive_cue_unseen(GameState) and RunDirective.weekly_directive_unseen(GameState), "the cue is read, the information is not")
 	await _click(_button_with(panel, "Understood"))
 	await get_tree().create_timer(0.6).timeout
 	_expect(not panel.visible, "Understood closes it")
-	_expect(not GameState.weekly_directive_unseen(), "and it is not shown again")
+	_expect(not RunDirective.weekly_directive_unseen(GameState), "and it is not shown again")
 
 	GameState.booster_standing["BO10"] = 52   # the week's work: +12
 	office._go_home()
 	await get_tree().create_timer(0.6).timeout
 	var report := _texts(office.get_node("NewWeekPanel"))
 	_expect(report.contains("Directive was met"), "going home says the target was met")
-	_expect(GameState.weekly_directive_active() and GameState.weekly_directive_cue_unseen(), "and the new week has a Directive waiting, from its cue")
+	_expect(RunDirective.weekly_directive_active(GameState) and RunDirective.weekly_directive_cue_unseen(GameState), "and the new week has a Directive waiting, from its cue")
 	# Tester report 2026-11-30: the whip's card came up over "Choose your champion". With the New Game screen owed, no card is shown.
 	GameState.weekly_directive = {"week": 9, "booster_id": "BO10", "target": 10, "moved": 0, "reward": [], "penalty": [], "none": false}
 	GameState.awaiting_new_game = true

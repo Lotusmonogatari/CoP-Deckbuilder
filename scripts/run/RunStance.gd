@@ -23,7 +23,7 @@ static func set_bill_lean(gs: Node, bill_id: String, lean: String) -> void:
 	if bill_id.begins_with(DataDB.TOPIC_PREFIX) and gs.level_runner != null:
 		BattleSetup.reseat_for_stance(gs.level_runner.level, gs.level_runner.stages)
 	# A whip fight that plays only against the party's line is decided by the lean just taken (Plays If, 2026-12-15).
-	gs.skip_unplayed_stages()
+	RunScenes.skip_unplayed_stages(gs)
 
 
 static func stance_lean(gs: Node) -> String:
@@ -191,7 +191,7 @@ static func _apply_law_effect_rows(gs: Node, rows: Array) -> void:
 			gs.campaign_fund = maxi(0, gs.campaign_fund + fund_delta)
 		var staff_delta := StatuteBook.staff_loyalty_delta(row)
 		if staff_delta != 0:
-			gs._staff_loyalty_change(StatuteBook.staff_loyalty_who(row), staff_delta)
+			RunEvents._staff_loyalty_change(gs, StatuteBook.staff_loyalty_who(row), staff_delta)
 
 
 ## Every segment favorability change goes through here, clamped 0-100

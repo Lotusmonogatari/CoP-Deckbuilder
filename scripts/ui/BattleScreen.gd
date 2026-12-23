@@ -381,7 +381,7 @@ func start_battle() -> void:
 			if _checkpoint_applies():
 				config["item_bonuses"] = (GameState.stage_checkpoint.get("item_bonuses", {}) as Dictionary).duplicate()
 			else:
-				config["item_bonuses"] = GameState.take_item_bonuses_for_stage()
+				config["item_bonuses"] = RunInventory.take_item_bonuses_for_stage(GameState)
 			_stage_item_bonuses = config["item_bonuses"]
 	else:
 		config = BattleSetup.for_level_stage(level_id, stage_id)
@@ -526,7 +526,7 @@ func _show_bill_loss_cue(state: BattleState) -> bool:
 	if _loss_cue_done or not GameState.is_in_level() or GameState.level_runner == null:
 		return false
 	var kind := BillLossCue.kind(
-		not GameState.level_bill().is_empty() and not DataDB.is_runtime_level(
+		not RunStance.level_bill(GameState).is_empty() and not DataDB.is_runtime_level(
 			str(GameState.level_runner.level.get("level_id", ""))),
 		state.outcome == "loss", LevelRunner.loss_ends_level(_stage),
 		GameState.level_runner.abandoned, state.gaffe >= state.gaffe_limit)
@@ -1250,7 +1250,7 @@ func _style_names(suits: Array) -> String:
 
 func _tastes_for(ids: Array) -> Dictionary:
 	var out := {}
-	var backed := GameState.backed_booster_ids()
+	var backed := RunStance.backed_booster_ids(GameState)
 	var suits: Array = DataDB.suits.map(func(s: Dictionary) -> String: return str(s.get("element", "")))
 	for booster_id: String in ids:
 		if not backed.has(booster_id):
@@ -1459,7 +1459,7 @@ func _bill_id() -> String:
 func _lean() -> String:
 	if _bill_id().is_empty() or str(GameState.bill_stance.get("bill_id", "")) != _bill_id():
 		return ""
-	return GameState.stance_lean()
+	return RunStance.stance_lean(GameState)
 
 
 ## The player ends a won lobbyist room early (Flip Vote At); the bar as it stands is what counts.

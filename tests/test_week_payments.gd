@@ -17,7 +17,7 @@ func before_each() -> void:
 
 func test_the_total_is_dues_plus_every_wage() -> void:
 	GameState.meta["Funds"] = 900000
-	var pay: Dictionary = GameState.week_end_preview()["payments"]
+	var pay: Dictionary = RunWeekEnd.week_end_preview(GameState)["payments"]
 	var wages := 0
 	for line: Dictionary in pay["wages"]:
 		wages += int(line["wage"])
@@ -30,12 +30,12 @@ func test_the_total_is_dues_plus_every_wage() -> void:
 func test_raised_pay_shows_on_that_persons_line_and_is_charged() -> void:
 	GameState.meta["Funds"] = 900000
 	GameState.staff_raise_pay["SF04"] = true
-	var pay: Dictionary = GameState.week_end_preview()["payments"]
+	var pay: Dictionary = RunWeekEnd.week_end_preview(GameState)["payments"]
 	var raised := 0
 	for line: Dictionary in pay["wages"]:
 		if str(line["staff_id"]) == "SF04":
 			assert_true(bool(line["raised"]))
-			assert_eq(int(line["wage"]), GameState.staff_wage_of("SF04"))
+			assert_eq(int(line["wage"]), RunStaffPay.staff_wage_of(GameState, "SF04"))
 			raised += 1
 		else:
 			assert_false(bool(line["raised"]))
@@ -48,10 +48,10 @@ func test_raised_pay_shows_on_that_persons_line_and_is_charged() -> void:
 
 func test_a_shortfall_names_who_goes_unpaid_and_matches_the_settlement() -> void:
 	GameState.staff_raise_pay["SF04"] = true
-	var dues_total := int(GameState.week_end_preview()["dues"]["total"])
+	var dues_total := int(RunWeekEnd.week_end_preview(GameState)["dues"]["total"])
 	# Enough for the dues but not the (raised) wage.
 	GameState.meta["Funds"] = dues_total + 500
-	var pay: Dictionary = GameState.week_end_preview()["payments"]
+	var pay: Dictionary = RunWeekEnd.week_end_preview(GameState)["payments"]
 	assert_gt(int(pay["short_by"]), 0)
 	var unpaid_names: Array = pay["unpaid"]
 	assert_gt(unpaid_names.size(), 0, "somebody's wage will be missed")
@@ -69,7 +69,7 @@ func test_a_shortfall_names_who_goes_unpaid_and_matches_the_settlement() -> void
 
 func test_unpaid_dues_are_flagged_and_wages_follow_pay_order() -> void:
 	GameState.meta["Funds"] = 1000
-	var pay: Dictionary = GameState.week_end_preview()["payments"]
+	var pay: Dictionary = RunWeekEnd.week_end_preview(GameState)["payments"]
 	assert_true(bool(pay["unpaid_dues"]))
 	assert_eq((pay["unpaid"] as Array).size(), (pay["wages"] as Array).size(), "no Funds left for any wage")
 
@@ -116,7 +116,7 @@ func test_the_breakdown_of_a_week_with_no_staff_reads_none_for_wages_and_for_zer
 	GameState.staff_hired = {}
 	GameState.staff_extra = {}
 	GameState.week_funds_earned = 0
-	var preview := GameState.week_end_preview()
+	var preview := RunWeekEnd.week_end_preview(GameState)
 	var texts := []
 	for row: Control in WeekPaymentsView.rows(preview):
 		for label: Node in row.find_children("*", "Label", true, false):

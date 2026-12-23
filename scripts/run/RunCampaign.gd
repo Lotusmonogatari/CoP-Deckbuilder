@@ -3,7 +3,6 @@ extends RefCounted
 ## The campaign on the run (P20 phase B, 2026-11-26, Cameron): the Campaign Office, its donations, van and staff, candidate selection, polls, elections, and the moments between.
 ## Moved out of GameState.gd on 2026-12-23 (phase 6 of design/proposals/GAMESTATE_SPLIT_PLAN_2026-12-23.md). Nothing about how the game plays changed.
 ## The rules are in CampaignOffice, ElectionStrength and friends (scripts/rules/); every function here takes `gs`, the GameState autoload, which still owns the run's fields.
-## GameState keeps one-line forwards for every function called from elsewhere.
 
 
 static func campaign_office_open(gs: Node) -> bool:
@@ -11,7 +10,7 @@ static func campaign_office_open(gs: Node) -> bool:
 
 
 static func campaign_today(gs: Node) -> int:
-	return WeekCalendar.today_number(gs.calendar, gs.calendar_config())
+	return WeekCalendar.today_number(gs.calendar, RunCalendar.calendar_config(gs))
 
 
 ## "" while the player's own campaign is open; "stepped_aside" from the Banners date of a cycle the player does not run in; "not_selected" once the
@@ -35,7 +34,7 @@ static func campaign_state(gs: Node) -> Dictionary:
 	for id: String in str(DataDB.get_rule("campaign_van_speech_penalty_orgs", "")).split(";"):
 		if not id.strip_edges().is_empty():
 			penalty.append(id.strip_edges())
-	return {"office_open": campaign_office_open(gs), "locked": campaign_locked(gs), "work_hours_left": 0 if gs.in_weekend() else gs.work_hours_left(),
+	return {"office_open": campaign_office_open(gs), "locked": campaign_locked(gs), "work_hours_left": 0 if RunCalendar.in_weekend(gs) else RunCalendar.work_hours_left(gs),
 		"actions_this_week": gs.campaign_actions_week, "phase": str(gs.election_phase()["phase"]), "xp": gs.xp, "campaign_fund": gs.campaign_fund,
 		"van_tier": gs.campaign_van_tier, "staff": gs.campaign_staff_hired, "date": campaign_today(gs), "penalty_orgs": penalty,
 		"voters_org": str(DataDB.get_rule("campaign_van_voters_org", "")), "constituency_orgs": constituency}
@@ -75,10 +74,10 @@ static func campaign_act(gs: Node, kind: String, target_org: String = "") -> Dic
 		gs._under_cause(Text.say("record.cause_campaign"), func() -> void: gs._apply_booster_delta(org, delta))
 		lines.append(Text.say("campaign.result.standing", {"org": str(DataDB.get_booster(org).get("name_en", org)), "delta": "%+d" % delta}))
 	if int(result["district"]) != 0:
-		gs.apply_awareness_delta("district", int(result["district"]))
+		RunAwareness.apply_delta(gs, "district", int(result["district"]))
 		lines.append(Text.say("campaign.result.district", {"delta": "%+d" % int(result["district"])}))
 	if int(result["national"]) != 0:
-		gs.apply_awareness_delta("national", int(result["national"]))
+		RunAwareness.apply_delta(gs, "national", int(result["national"]))
 		lines.append(Text.say("campaign.result.national", {"delta": "%+d" % int(result["national"])}))
 	if int(result["capital_gained"]) > 0:
 		lines.append(Text.say("campaign.result.capital", {"count": int(result["capital_gained"])}))
@@ -345,7 +344,7 @@ static func campaign_banner_shown(gs: Node, key: String) -> void:
 static func campaign_facts(gs: Node) -> Dictionary:
 	var today := campaign_today(gs)
 	return {"office_open": campaign_office_open(gs), "van": gs.campaign_van_tier >= 0, "van_speech_done": gs.van_speech_done,
-		"office_staff": not gs.staff_members().is_empty(), "staff_hired": not gs.campaign_staff_hired.is_empty(), "staff_free": not CampaignStaff.best_free(gs.campaign_staff_hired, today).is_empty()}
+		"office_staff": not RunStaffPay.staff_members(gs).is_empty(), "staff_hired": not gs.campaign_staff_hired.is_empty(), "staff_free": not CampaignStaff.best_free(gs.campaign_staff_hired, today).is_empty()}
 
 
 ## The Random Campaign Moment! scene to open today, as its event ID, or "". One is drawn at most once a day, by weight, from the scenes the phase,
@@ -357,7 +356,7 @@ static func campaign_moment_due(gs: Node) -> String:
 	if not gs.campaign_moment_open.is_empty():
 		return str(DecisionScenes.find(DataDB.decision_scenes, gs.campaign_moment_open).get("event_id", ""))
 	var today := campaign_today(gs)
-	if gs.campaign_draw_day == today or not campaign_office_open(gs) or gs.in_weekend():
+	if gs.campaign_draw_day == today or not campaign_office_open(gs) or RunCalendar.in_weekend(gs):
 		return ""
 	gs.campaign_draw_day = today
 	var info: Dictionary = gs.election_phase()
@@ -371,7 +370,7 @@ static func campaign_moment_due(gs: Node) -> String:
 	var context := {"phase": phase, "office": gs.office_location, "locked": campaign_locked(gs), "facts": campaign_facts(gs), "colleague": not colleague.is_empty()}
 	var fitting: Array = []
 	for scene: Dictionary in CampaignMoments.eligible(DataDB.decision_scenes, gs.decision_log, gs.scene_cooldowns, today, context):
-		if EventEngine.hours_of(gs.get_event(str(scene.get("event_id", "")))) <= gs.work_hours_left():
+		if EventEngine.hours_of(RunScenes.get_event(gs, str(scene.get("event_id", "")))) <= RunCalendar.work_hours_left(gs):
 			fitting.append(scene)
 	var drawn := CampaignMoments.draw(fitting, phase, rng.randf())
 	if drawn.is_empty():
@@ -423,7 +422,7 @@ static func _count_challenges(gs: Node, kind: String) -> void:
 
 ## The campaign action kind a Venue Activities row (CM01..CM04) stands for.
 static func _activity_of_kind(gs: Node, activity_id: String) -> String:
-	return str(gs.venue_activity(activity_id).get("kind", ""))
+	return str(RunVenues.venue_activity(gs, activity_id).get("kind", ""))
 
 
 ## Whether an event choice is shown at all: its Needs words (the campaign's) must hold.
@@ -489,7 +488,7 @@ static func fill_scene_text(gs: Node, event_id: String, text: String) -> String:
 		return text
 	var out := text
 	if out.contains("{colleague}"):
-		var scene: Dictionary = gs.decision_scene_of(event_id)
+		var scene: Dictionary = RunScenes.decision_scene_of(gs, event_id)
 		var colleague := DataDB.get_opponent(str(gs.scene_colleagues.get(str(scene.get("scene_id", "")), "")))
 		out = out.replace("{colleague}", str(colleague.get("name", Text.say("campaign.colleague_unknown"))))
 	if out.contains("{campaign_staffer}"):

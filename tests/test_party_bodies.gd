@@ -85,7 +85,7 @@ func test_neglect_decay_does_not_trigger_links() -> void:
 	GameState.booster_standing["BO03"] = 60
 	GameState.booster_standing["BO32"] = 15
 	GameState.last_booster_change = {}
-	GameState._apply_neglect_decay()
+	RunWeekEnd._apply_neglect_decay(GameState)
 	assert_lt(int(GameState.booster_standing["BO03"]), 60, "it did decay")
 	assert_eq(int(GameState.booster_standing["BO32"]), 15, "decay of BO03 did not follow into BO32")
 
@@ -183,7 +183,7 @@ func test_ending_a_level_settles_every_organization_back() -> void:
 	for id: String in GameState.booster_standing:
 		GameState.booster_standing[id] = 100
 	GameState.last_booster_change = {}
-	GameState._apply_standing_decay()
+	RunWeekEnd._apply_standing_decay(GameState)
 	for booster: Dictionary in DataDB.boosters:
 		assert_lt(int(GameState.booster_standing[str(booster["booster_id"])]), 100,
 			"%s settled back" % booster["booster_id"])

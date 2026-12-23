@@ -116,21 +116,21 @@ func after_each() -> void:
 
 func test_buying_spends_the_price_and_adds_one() -> void:
 	var funds := int(GameState.meta["Funds"])
-	assert_eq(GameState.buy_shop_item("SH04"), "")
-	assert_eq(GameState.item_count("SH04"), 1)
+	assert_eq(RunInventory.buy_shop_item(GameState, "SH04"), "")
+	assert_eq(RunInventory.item_count(GameState, "SH04"), 1)
 	assert_eq(int(GameState.meta["Funds"]), funds - 10000, "Coffee costs 10000 Yen")
 
 
 func test_a_purchase_limit_runs_out_and_resets_when_the_level_concludes() -> void:
-	assert_eq(GameState.buy_shop_item("SH01"), "")
-	assert_eq(GameState.buy_shop_item("SH01"), Text.say("shop.out_of_stock"))
+	assert_eq(RunInventory.buy_shop_item(GameState, "SH01"), "")
+	assert_eq(RunInventory.buy_shop_item(GameState, "SH01"), Text.say("shop.out_of_stock"))
 	GameState._conclude_level_items()   # what finish_stage() does as a level ends, won or lost
-	assert_eq(GameState.buy_shop_item("SH01"), "", "a new level, a new stock")
+	assert_eq(RunInventory.buy_shop_item(GameState, "SH01"), "", "a new level, a new stock")
 
 
 func test_the_stack_cap_stops_a_purchase() -> void:
 	GameState.inventory["SH14"] = 2
-	assert_eq(GameState.buy_shop_item("SH14"), Text.say("shop.stack_full"))
+	assert_eq(RunInventory.buy_shop_item(GameState, "SH14"), Text.say("shop.stack_full"))
 
 
 # ---------------------------------------------------------------------------
@@ -150,10 +150,10 @@ func test_a_now_item_used_in_the_office_moves_one_booster_from_its_pool() -> voi
 	GameState.booster_standing["BO02"] = 50
 	GameState.booster_standing["BO31"] = 50
 	GameState.booster_standing["BO32"] = 50
-	assert_true(GameState.use_item_in_office("SH01")["ok"])
+	assert_true(RunInventory.use_item_in_office(GameState, "SH01")["ok"])
 	var moved := _party_bodies_total() - 200
 	assert_eq(moved, 1)
-	assert_eq(GameState.item_count("SH01"), 0)
+	assert_eq(RunInventory.item_count(GameState, "SH01"), 0)
 
 
 func test_a_tier_pool_only_ever_moves_a_booster_of_that_tier() -> void:
@@ -166,7 +166,7 @@ func test_a_tier_pool_only_ever_moves_a_booster_of_that_tier() -> void:
 		GameState.booster_standing["BO31"] = 50
 		GameState.booster_standing["BO32"] = 50
 		GameState.booster_standing["BO03"] = 50   # Constituency — not in the pool
-		GameState.use_item_in_office("SH01")
+		RunInventory.use_item_in_office(GameState, "SH01")
 		assert_eq(int(GameState.booster_standing["BO03"]), 50)
 
 
@@ -174,7 +174,7 @@ func test_a_random_grants_outcome_names_which_organisation_it_landed_on() -> voi
 	# 2026-09-29, Cameron: a Commission item's random pick has to say which
 	# organisation it actually favoured, not just move a number silently.
 	GameState.inventory["SH01"] = 1
-	var result := GameState.use_item_in_office("SH01")
+	var result := RunInventory.use_item_in_office(GameState, "SH01")
 	var bo01_name := str(DataDB.get_booster("BO01").get("name_en", "BO01"))
 	var bo02_name := str(DataDB.get_booster("BO02").get("name_en", "BO02"))
 	var bo31_name := str(DataDB.get_booster("BO31").get("name_en", "BO31"))
@@ -195,7 +195,7 @@ func test_hiring_the_named_staff_at_tier_2_layers_the_bonus_on_top() -> void:
 	GameState.booster_standing["BO02"] = 50
 	GameState.booster_standing["BO31"] = 50
 	GameState.booster_standing["BO32"] = 50
-	GameState.use_item_in_office("SH01")
+	RunInventory.use_item_in_office(GameState, "SH01")
 	var moved := _party_bodies_total() - 200
 	assert_eq(moved, 2, "base +1, Tier 2 bonus +1 more")
 
@@ -208,7 +208,7 @@ func test_hiring_the_staff_at_only_tier_1_does_not_reach_the_tier_2_bonus() -> v
 	GameState.booster_standing["BO02"] = 50
 	GameState.booster_standing["BO31"] = 50
 	GameState.booster_standing["BO32"] = 50
-	GameState.use_item_in_office("SH01")
+	RunInventory.use_item_in_office(GameState, "SH01")
 	var moved := _party_bodies_total() - 200
 	assert_eq(moved, 1)
 
@@ -220,7 +220,7 @@ func test_hiring_a_different_role_does_not_trigger_the_bonus() -> void:
 	GameState.booster_standing["BO02"] = 50
 	GameState.booster_standing["BO31"] = 50
 	GameState.booster_standing["BO32"] = 50
-	GameState.use_item_in_office("SH01")
+	RunInventory.use_item_in_office(GameState, "SH01")
 	var moved := _party_bodies_total() - 200
 	assert_eq(moved, 1)
 
@@ -232,10 +232,10 @@ func test_hiring_a_different_role_does_not_trigger_the_bonus() -> void:
 func test_a_player_choice_item_asks_for_a_choice_before_doing_anything() -> void:
 	GameState.inventory["SH19"] = 1
 	GameState.office_location = Offices.CAPITOL   # the dinner is the Capitol's (2026-11-21)
-	var result := GameState.use_item_in_office("SH19")
+	var result := RunInventory.use_item_in_office(GameState, "SH19")
 	assert_false(result.get("ok", true))
 	assert_true(result.get("needs_choice", false))
-	assert_eq(GameState.item_count("SH19"), 1, "nothing taken until a choice is actually made")
+	assert_eq(RunInventory.item_count(GameState, "SH19"), 1, "nothing taken until a choice is actually made")
 
 
 func test_a_player_choice_item_moves_exactly_the_chosen_booster() -> void:
@@ -245,7 +245,7 @@ func test_a_player_choice_item_moves_exactly_the_chosen_booster() -> void:
 	GameState.office_location = Offices.CAPITOL   # the dinner is the Capitol's (2026-11-21)
 	GameState.booster_standing["BO05"] = 50
 	GameState.booster_standing["BO08"] = 50
-	var result := GameState.use_item_in_office("SH19", "BO08")
+	var result := RunInventory.use_item_in_office(GameState, "SH19", "BO08")
 	assert_true(result.get("ok", false))
 	# The dinner starts a hosted event now (2026-10-23): nothing moves until the
 	# guests have reacted, so the choice itself gives no automatic bonus.
@@ -253,7 +253,7 @@ func test_a_player_choice_item_moves_exactly_the_chosen_booster() -> void:
 	assert_eq(str(GameState.hosted_session.get("org", "")), "BO08")
 	assert_eq(int(GameState.booster_standing["BO08"]), 50, "no automatic +2")
 	assert_eq(int(GameState.booster_standing["BO05"]), 50, "not the chosen one — untouched")
-	assert_eq(GameState.item_count("SH19"), 0)
+	assert_eq(RunInventory.item_count(GameState, "SH19"), 0)
 	GameState.hosted_session = {}
 
 
@@ -270,29 +270,29 @@ func test_choice_options_lists_every_booster_of_the_items_tier() -> void:
 
 func test_a_stage_item_used_in_the_office_waits_for_the_next_stage_only() -> void:
 	GameState.inventory["SH04"] = 1
-	GameState.use_item_in_office("SH04")
-	assert_eq(GameState.take_item_bonuses_for_stage(), {"ENERGY": 1})
-	assert_eq(GameState.take_item_bonuses_for_stage(), {}, "spent by the first stage that asks")
+	RunInventory.use_item_in_office(GameState, "SH04")
+	assert_eq(RunInventory.take_item_bonuses_for_stage(GameState), {"ENERGY": 1})
+	assert_eq(RunInventory.take_item_bonuses_for_stage(GameState), {}, "spent by the first stage that asks")
 
 
 func test_a_level_item_used_in_the_office_lasts_every_stage_of_the_next_level() -> void:
 	GameState.inventory["SH14"] = 1
-	GameState.use_item_in_office("SH14")
-	assert_eq(GameState.take_item_bonuses_for_stage(), {}, "nothing until the level begins")
+	RunInventory.use_item_in_office(GameState, "SH14")
+	assert_eq(RunInventory.take_item_bonuses_for_stage(GameState), {}, "nothing until the level begins")
 
 	GameState.begin_level(LevelRunner.new({"stages": [{"seq": 1}]}))
-	assert_eq(GameState.take_item_bonuses_for_stage(), {"DRAW": 1})
-	assert_eq(GameState.take_item_bonuses_for_stage(), {"DRAW": 1}, "and the stage after")
+	assert_eq(RunInventory.take_item_bonuses_for_stage(GameState), {"DRAW": 1})
+	assert_eq(RunInventory.take_item_bonuses_for_stage(GameState), {"DRAW": 1}, "and the stage after")
 	GameState._conclude_level_items()
-	assert_eq(GameState.take_item_bonuses_for_stage(), {}, "gone when the level concludes")
+	assert_eq(RunInventory.take_item_bonuses_for_stage(GameState), {}, "gone when the level concludes")
 	GameState.end_level()
 
 
 func test_an_item_marked_no_for_the_office_is_refused_and_kept() -> void:
 	GameState.inventory["SHTEST_NOUSE"] = 1
-	var result := GameState.use_item_in_office("SHTEST_NOUSE")
+	var result := RunInventory.use_item_in_office(GameState, "SHTEST_NOUSE")
 	assert_false(result["ok"])
-	assert_eq(GameState.item_count("SHTEST_NOUSE"), 1)
+	assert_eq(RunInventory.item_count(GameState, "SHTEST_NOUSE"), 1)
 
 
 # ---------------------------------------------------------------------------
@@ -311,25 +311,25 @@ func test_a_stage_item_used_mid_stage_lands_now_and_is_taken() -> void:
 	var engine := _engine()
 	GameState.inventory["SH04"] = 2
 	var energy := engine.state.energy
-	assert_true(GameState.use_item_in_stage("SH04", engine)["ok"])
+	assert_true(RunInventory.use_item_in_stage(GameState, "SH04", engine)["ok"])
 	assert_eq(engine.state.energy, energy + 1)
-	assert_eq(GameState.item_count("SH04"), 1)
+	assert_eq(RunInventory.item_count(GameState, "SH04"), 1)
 
 
 func test_a_refused_use_mid_stage_does_not_take_the_item() -> void:
 	var engine := _engine()
 	GameState.inventory["SH04"] = 2
-	GameState.use_item_in_stage("SH04", engine)
-	var second := GameState.use_item_in_stage("SH04", engine)
+	RunInventory.use_item_in_stage(GameState, "SH04", engine)
+	var second := RunInventory.use_item_in_stage(GameState, "SH04", engine)
 	assert_false(second["ok"], "Uses Per Turn is 1")
-	assert_eq(GameState.item_count("SH04"), 1, "the refused one is still held")
+	assert_eq(RunInventory.item_count(GameState, "SH04"), 1, "the refused one is still held")
 
 
 func test_a_level_item_used_mid_stage_also_covers_the_rest_of_the_level() -> void:
 	var engine := _engine()
 	GameState.inventory["SH14"] = 1
-	GameState.use_item_in_stage("SH14", engine)
-	assert_eq(GameState.take_item_bonuses_for_stage(), {"DRAW": 1})
+	RunInventory.use_item_in_stage(GameState, "SH14", engine)
+	assert_eq(RunInventory.take_item_bonuses_for_stage(GameState), {"DRAW": 1})
 
 
 # ---------------------------------------------------------------------------
@@ -340,16 +340,16 @@ func test_a_level_item_used_mid_stage_also_covers_the_rest_of_the_level() -> voi
 # learned. Learning is the only thing that ends a draw.
 
 func _learn(item_id: String) -> Dictionary:
-	var offer := GameState.offer_random_card(item_id)
+	var offer := RunInventory.offer_random_card(GameState, item_id)
 	if not offer["ok"]:
 		return offer
-	return GameState.learn_offered_card()
+	return RunInventory.learn_offered_card(GameState)
 
 
 func test_seeing_a_card_costs_nothing_and_changes_nothing() -> void:
 	GameState.owned_cards = []
 	var funds := int(GameState.meta["Funds"])
-	var offer := GameState.offer_random_card("SHTEST_CARD2")   # Tier 2, Yen
+	var offer := RunInventory.offer_random_card(GameState, "SHTEST_CARD2")   # Tier 2, Yen
 
 	assert_true(offer["ok"])
 	assert_eq(int(DataDB.get_card(str(offer["card_id"])).get("tier")), 2)
@@ -362,8 +362,8 @@ func test_seeing_a_card_costs_nothing_and_changes_nothing() -> void:
 func test_learning_the_offered_card_pays_grants_that_card_and_ends_the_draw() -> void:
 	GameState.owned_cards = []
 	var funds := int(GameState.meta["Funds"])
-	var offer := GameState.offer_random_card("SHTEST_CARD2")
-	var result := GameState.learn_offered_card()
+	var offer := RunInventory.offer_random_card(GameState, "SHTEST_CARD2")
+	var result := RunInventory.learn_offered_card(GameState)
 
 	assert_true(result["ok"])
 	assert_eq(GameState.owned_cards, [str(offer["card_id"])], "the card shown, not another draw")
@@ -374,24 +374,24 @@ func test_learning_the_offered_card_pays_grants_that_card_and_ends_the_draw() ->
 
 func test_a_draw_can_be_passed_twice_and_the_third_card_must_be_learned() -> void:
 	GameState.owned_cards = []
-	var first := GameState.offer_random_card("SHTEST_CARD1")
-	assert_true(GameState.can_pass_offered_card())
-	var second := GameState.pass_offered_card()
+	var first := RunInventory.offer_random_card(GameState, "SHTEST_CARD1")
+	assert_true(RunInventory.can_pass_offered_card(GameState))
+	var second := RunInventory.pass_offered_card(GameState)
 	assert_eq(int(second["look"]), 2)
 	assert_ne(str(second["card_id"]), str(first["card_id"]), "a pass shows a different card")
-	var third := GameState.pass_offered_card()
+	var third := RunInventory.pass_offered_card(GameState)
 	assert_eq(int(third["look"]), 3)
-	assert_false(GameState.can_pass_offered_card(), "3/3 cannot be passed")
-	assert_false(GameState.pass_offered_card()["ok"])
+	assert_false(RunInventory.can_pass_offered_card(GameState), "3/3 cannot be passed")
+	assert_false(RunInventory.pass_offered_card(GameState)["ok"])
 	assert_eq(str(GameState.card_draw["card_id"]), str(third["card_id"]), "and is still on offer")
 	assert_eq(GameState.owned_cards.size(), 0, "passing never pays or grants anything")
 
 
 func test_seeing_a_card_again_mid_draw_returns_the_same_card_not_a_reroll() -> void:
 	GameState.owned_cards = []
-	GameState.offer_random_card("SHTEST_CARD1")
-	var passed := GameState.pass_offered_card()
-	var again := GameState.offer_random_card("SHTEST_CARD2")   # even a different session
+	RunInventory.offer_random_card(GameState, "SHTEST_CARD1")
+	var passed := RunInventory.pass_offered_card(GameState)
+	var again := RunInventory.offer_random_card(GameState, "SHTEST_CARD2")   # even a different session
 	assert_eq(str(again["card_id"]), str(passed["card_id"]))
 	assert_eq(int(again["look"]), 2)
 
@@ -412,10 +412,10 @@ func test_a_training_session_never_offers_an_owned_card() -> void:
 	for card_id: String in tier_1_ids.slice(1):
 		GameState.owned_cards.append(card_id)
 
-	var offer := GameState.offer_random_card("SHTEST_CARD1")   # Tier 1
+	var offer := RunInventory.offer_random_card(GameState, "SHTEST_CARD1")   # Tier 1
 	assert_true(offer["ok"])
 	assert_eq(str(offer["card_id"]), tier_1_ids[0])
-	assert_false(GameState.can_pass_offered_card(), "nothing else of that tier to swap it for")
+	assert_false(RunInventory.can_pass_offered_card(GameState), "nothing else of that tier to swap it for")
 
 
 func test_owning_every_card_of_a_tier_refuses_the_session() -> void:
@@ -424,8 +424,8 @@ func test_owning_every_card_of_a_tier_refuses_the_session() -> void:
 			GameState.owned_cards.append(str(card["card_id"]))
 	var funds := int(GameState.meta["Funds"])
 
-	assert_false(GameState.offer_random_card("SHTEST_CARD3")["ok"])   # Tier 3
-	assert_false(GameState.card_training_refusal("SHTEST_CARD3").is_empty(), "the Office greys the button")
+	assert_false(RunInventory.offer_random_card(GameState, "SHTEST_CARD3")["ok"])   # Tier 3
+	assert_false(RunInventory.card_training_refusal(GameState, "SHTEST_CARD3").is_empty(), "the Office greys the button")
 	assert_eq(int(GameState.meta["Funds"]), funds, "a refusal never spends anything")
 	assert_true(GameState.card_draw.is_empty(), "and no draw was started")
 
@@ -453,7 +453,7 @@ func test_buying_a_random_level_unlock_opens_one_of_the_right_tier() -> void:
 	GameState.levels_unlocked = []
 	var xp := GameState.xp
 
-	var result := GameState.buy_random_level("SHTEST_LV2")   # Tier 2
+	var result := RunInventory.buy_random_level(GameState, "SHTEST_LV2")   # Tier 2
 
 	assert_true(result["ok"])
 	assert_eq(GameState.levels_unlocked.size(), 1)
@@ -468,7 +468,7 @@ func test_every_level_of_a_tier_already_open_refuses_the_purchase() -> void:
 		if int(level.get("tier", -1)) == 1 and not GameState.levels_unlocked.has(level_id):
 			GameState.levels_unlocked.append(level_id)
 
-	var result := GameState.buy_random_level("SHTEST_LV1")   # Tier 1
+	var result := RunInventory.buy_random_level(GameState, "SHTEST_LV1")   # Tier 1
 
 	assert_false(result["ok"])
 
@@ -479,7 +479,7 @@ func test_every_level_of_a_tier_already_open_refuses_the_purchase() -> void:
 
 func test_buying_a_recruitment_tier_raises_it_by_one() -> void:
 	GameState.staff_recruitment_tier = 0
-	var result := GameState.buy_staff_recruitment_tier("SH12")
+	var result := RunInventory.buy_staff_recruitment_tier(GameState, "SH12")
 
 	assert_true(result["ok"])
 	assert_eq(GameState.staff_recruitment_tier, 1)
@@ -491,7 +491,7 @@ func test_a_maxed_recruitment_tier_refuses_the_purchase() -> void:
 		highest = maxi(highest, int(candidate.get("highest_tier", 0)))
 	GameState.staff_recruitment_tier = highest
 
-	var result := GameState.buy_staff_recruitment_tier("SH12")
+	var result := RunInventory.buy_staff_recruitment_tier(GameState, "SH12")
 	assert_false(result["ok"])
 
 
@@ -538,7 +538,7 @@ func test_buying_a_funds_cap_increase_raises_the_effective_cap() -> void:
 	assert_eq(int(GameState.meta["Funds"]), starting_cap,
 		"with nothing purchased, Funds stops at the starting cap")
 
-	var result := GameState.buy_funds_cap("SH13")
+	var result := RunInventory.buy_funds_cap(GameState, "SH13")
 	assert_true(result["ok"])
 	assert_eq(GameState.funds_cap_bonus, 100000)
 
@@ -565,7 +565,7 @@ func test_buying_a_funds_cap_increase_is_refused_once_the_ceiling_is_reached() -
 	GameState.funds_cap_bonus = hard_max - starting_cap   # already at the ceiling
 	GameState.xp = 10000
 
-	var result := GameState.buy_funds_cap("SH13")
+	var result := RunInventory.buy_funds_cap(GameState, "SH13")
 	assert_false(result["ok"])
 	assert_eq(result["message"], Text.say("shop.funds_cap_maxed"))
 	assert_eq(GameState.funds_cap_bonus, hard_max - starting_cap, "refused — nothing changed")
@@ -577,11 +577,11 @@ func test_the_funds_cap_counts_as_maxed_only_at_the_ceiling() -> void:
 	# The petition stops at Funds Petition Ceiling (1,000,000); the hard maximum (2,000,000) is for the two calls (P21).
 	var ceiling := Levers.whole("funds_petition_ceiling")
 	GameState.funds_cap_bonus = 0
-	assert_false(GameState.funds_cap_maxed())
+	assert_false(RunInventory.funds_cap_maxed(GameState))
 	GameState.funds_cap_bonus = ceiling - starting_cap - 1
-	assert_false(GameState.funds_cap_maxed(), "one short of the ceiling")
+	assert_false(RunInventory.funds_cap_maxed(GameState), "one short of the ceiling")
 	GameState.funds_cap_bonus = ceiling - starting_cap
-	assert_true(GameState.funds_cap_maxed())
+	assert_true(RunInventory.funds_cap_maxed(GameState))
 
 
 # ---------------------------------------------------------------------------
@@ -627,10 +627,10 @@ func test_recruitment_tops_out_at_the_highest_staff_tier_in_the_data() -> void:
 		top = maxi(top, int(candidate.get("highest_tier", 0)))
 	var before := GameState.staff_recruitment_tier
 	GameState.staff_recruitment_tier = top - 1
-	assert_false(GameState.staff_recruitment_maxed())
+	assert_false(RunInventory.staff_recruitment_maxed(GameState))
 	GameState.staff_recruitment_tier = top
-	assert_true(GameState.staff_recruitment_maxed())
-	assert_eq(GameState.staff_recruitment_max(), top)
+	assert_true(RunInventory.staff_recruitment_maxed(GameState))
+	assert_eq(RunInventory.staff_recruitment_max(GameState), top)
 	GameState.staff_recruitment_tier = before
 
 
@@ -646,18 +646,18 @@ func test_a_deck_expansion_adds_a_slot_filled_from_owned_cards() -> void:
 	var spares: Array = DataDB.cards.map(func(c: Dictionary) -> String: return str(c["card_id"])) \
 		.filter(func(id: String) -> bool: return not GameState.deck.has(id))
 	GameState.owned_cards.append_array(spares)
-	var before := GameState.deck_size()
-	var result := GameState.buy_deck_expansion(item_id)
+	var before := RunInventory.deck_size(GameState)
+	var result := RunInventory.buy_deck_expansion(GameState, item_id)
 	assert_true(bool(result["ok"]), str(result))
-	assert_eq(GameState.deck_size(), before + 1)
+	assert_eq(RunInventory.deck_size(GameState), before + 1)
 	assert_eq(GameState.deck.size(), before + 1, "the new slot is filled at once")
-	assert_eq(Ledger.deck_refusal(GameState.deck, GameState.owned_cards, GameState.deck_balance()), "",
+	assert_eq(Ledger.deck_refusal(GameState.deck, GameState.owned_cards, RunInventory.deck_balance(GameState)), "",
 		"the grown deck is legal")
 	for _i in int(DataDB.balance.get("deck_expansion_maximum_purchases", 5)):
 		GameState.shop_bought_this_level = {}
-		GameState.buy_deck_expansion(item_id)
-	assert_true(GameState.deck_expansion_maxed())
-	assert_eq(GameState.deck_size(), before + int(DataDB.balance.get("deck_expansion_maximum_purchases", 5)))
+		RunInventory.buy_deck_expansion(GameState, item_id)
+	assert_true(RunInventory.deck_expansion_maxed(GameState))
+	assert_eq(RunInventory.deck_size(GameState), before + int(DataDB.balance.get("deck_expansion_maximum_purchases", 5)))
 
 
 func test_a_deck_expansion_is_refused_with_no_spare_card() -> void:
@@ -668,6 +668,6 @@ func test_a_deck_expansion_is_refused_with_no_spare_card() -> void:
 	GameState.start_new_run("PC01")
 	GameState.xp = 100000
 	GameState.owned_cards = GameState.deck.duplicate()
-	var result := GameState.buy_deck_expansion(item_id)
+	var result := RunInventory.buy_deck_expansion(GameState, item_id)
 	assert_false(bool(result["ok"]))
 	assert_eq(GameState.deck_size_bonus, 0)

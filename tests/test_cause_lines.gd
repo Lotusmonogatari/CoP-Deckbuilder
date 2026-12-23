@@ -46,9 +46,9 @@ func test_a_change_with_no_named_cause_still_says_something() -> void:
 func test_a_stance_vote_files_its_reason_for_each_organization() -> void:
 	GameState.start_new_run("PC04")
 	GameState.begin_level(LevelRunner.new(BattleSetup.expand_level(DataDB.get_level("LV31"))))
-	GameState.set_bill_lean("BI01", "Oppose")
+	RunStance.set_bill_lean(GameState, "BI01", "Oppose")
 	GameState.last_booster_cause = {}
-	GameState.apply_stance_vote("Yes")
+	RunStance.apply_stance_vote(GameState, "Yes")
 	var entry: Dictionary = GameState.last_booster_cause["BO28"][0]
 	assert_string_contains(entry["cause"], "switching your stance")
 	assert_string_contains(entry["cause"], "Ainu Heritage")

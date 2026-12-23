@@ -53,7 +53,7 @@ static func make() -> PanelContainer:
 
 ## Living Office draws the calendar as a page-a-day (P9 review): a red header strip with the weekday, the
 ## date and the hours left on paper, and a curled corner. The same three lines as the square, from the
-## same places: GameState.calendar_date_text() and calendar_weekday_text() already follow the equipped
+## same places: RunCalendar.calendar_date_text() and calendar_weekday_text() already follow the equipped
 ## calendar style, so the page shows Era years (平成30年10月1日, weekday in kanji) or the Ainu form
 ## (2018.イノミチュㇷ゚.01) exactly as the square does.
 static func _make_page() -> PanelContainer:
@@ -135,10 +135,10 @@ static func _make_page() -> PanelContainer:
 static func refresh(square: PanelContainer) -> void:
 	if square == null:
 		return
-	(square.find_child("CalendarDate", true, false) as Label).text = GameState.calendar_date_text()
-	(square.find_child("CalendarHours", true, false) as Label).text = GameState.calendar_hours_text()
+	(square.find_child("CalendarDate", true, false) as Label).text = RunCalendar.calendar_date_text(GameState)
+	(square.find_child("CalendarHours", true, false) as Label).text = RunCalendar.calendar_hours_text(GameState)
 	var weekday := square.find_child("CalendarWeekday", true, false) as Label
-	weekday.text = GameState.calendar_weekday_text()
+	weekday.text = RunCalendar.calendar_weekday_text(GameState)
 	weekday.visible = not weekday.text.is_empty()   # the Ainu calendar has two levels only
 
 

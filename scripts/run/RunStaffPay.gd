@@ -3,7 +3,6 @@ extends RefCounted
 ## Staff wages and Loyalty on the run (Cameron, 2026-11-16): who is hired, what they are paid, raises, thanks, and what happens when one leaves or loses rank.
 ## Moved out of GameState.gd on 2026-12-23 (phase 5 of design/proposals/GAMESTATE_SPLIT_PLAN_2026-12-23.md). Nothing about how the game plays changed.
 ## The rules are in StaffLoyalty (scripts/rules/); every function here takes `gs`, the GameState autoload, which still owns the run's fields.
-## GameState keeps one-line forwards for every function called from elsewhere.
 
 
 ## A person's Loyalty (the starting value for someone with no record yet).
@@ -42,7 +41,7 @@ static func staff_wage_preview(gs: Node) -> Dictionary:
 	var total := 0
 	for member: Dictionary in staff_members(gs):
 		total += staff_wage_of(gs, str(member["staff_id"]))
-	var after_dues := int(gs.meta.get("Funds", 0)) - int(gs.dues_preview()["total"])
+	var after_dues := int(gs.meta.get("Funds", 0)) - int(RunWeekEnd.dues_preview(gs)["total"])
 	return {"total": total, "funds_after_dues": after_dues, "short": total > maxi(0, after_dues)}
 
 
@@ -81,7 +80,7 @@ static func thank_refusal(gs: Node, staff_id: String) -> String:
 	if int(gs.meta.get("Reputation", 0)) < need:
 		return Text.say("staff.thank_reputation", {"count": need})
 	var hours := Levers.whole("staff_thank_in_public_hours")
-	if hours > WeekCalendar.hours_left(gs.calendar, gs.calendar_config()) or gs.is_in_level():
+	if hours > WeekCalendar.hours_left(gs.calendar, RunCalendar.calendar_config(gs)) or gs.is_in_level():
 		return Text.say("staff.thank_hours", {"count": hours})
 	return ""
 
@@ -136,5 +135,5 @@ static func _staff_lose_rank(gs: Node, staff_id: String) -> void:
 	if found.is_empty() or candidate.is_empty():
 		return
 	var tier := int(found.get("tier", 0))
-	gs._apply_staff_reward(candidate, tier, -1)
+	RunStaffDay._apply_staff_reward(gs, candidate, tier, -1)
 	gs._set_member_tier(str(found["role"]), staff_id, tier - 1)

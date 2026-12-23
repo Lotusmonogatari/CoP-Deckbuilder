@@ -17,7 +17,7 @@ func test_a_level_end_settles_a_maxed_value_back_and_leaves_funds_alone() -> voi
 	GameState.meta["Reputation"] = 100
 	GameState.meta["Constituency support"] = 100
 	GameState.meta["Funds"] = 12345
-	GameState._apply_meta_decay()
+	RunWeekEnd._apply_meta_decay(GameState)
 	var expected := BoosterStanding.decayed_percent(100, int(starts["Reputation"]), 6.0)
 	assert_eq(int(GameState.meta["Reputation"]), expected)
 	assert_lt(int(GameState.meta["Reputation"]), 100)
@@ -29,5 +29,5 @@ func test_a_value_at_its_start_does_not_move() -> void:
 	GameState.start_new_run("PC02")
 	var starts := BattleSetup.starting_meta_for(DataDB.player)
 	GameState.meta["Reputation"] = int(starts["Reputation"])
-	GameState._apply_meta_decay()
+	RunWeekEnd._apply_meta_decay(GameState)
 	assert_eq(int(GameState.meta["Reputation"]), int(starts["Reputation"]))

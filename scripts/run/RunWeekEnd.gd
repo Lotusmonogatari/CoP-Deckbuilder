@@ -3,7 +3,6 @@ extends RefCounted
 ## What a week's end does to the run (dues, awareness start bonus, training coupons, and the decay of Political Capital, Party support, awareness and standing).
 ## Moved out of GameState.gd on 2026-12-23 (phase 5 of design/proposals/GAMESTATE_SPLIT_PLAN_2026-12-23.md). Nothing about how the game plays changed.
 ## The rules are in WeekEnd, MetaRules and friends (scripts/rules/); every function here takes `gs`, the GameState autoload, which still owns the run's fields.
-## GameState keeps one-line forwards for every function called from elsewhere.
 
 
 ## What the awareness effects take off the base dues (National Awareness at 80
@@ -114,13 +113,13 @@ static func week_end_preview(gs: Node) -> Dictionary:
 			withdrawn.append(str(DataDB.get_modifier(mod_id).get("name_en", mod_id)))
 	# The confirmed staff day settles before wages and may move Funds.
 	var staff_funds := 0
-	if gs.staff_day_confirmed and not gs.staff_day_pool.is_empty() and not gs.staff_members().is_empty():
-		staff_funds = int((gs.staff_projection()["meta"] as Dictionary).get("Funds", 0))
+	if gs.staff_day_confirmed and not gs.staff_day_pool.is_empty() and not RunStaffPay.staff_members(gs).is_empty():
+		staff_funds = int((RunStaffDay.staff_projection(gs)["meta"] as Dictionary).get("Funds", 0))
 	var entries: Array = []
-	for member: Dictionary in gs.staff_members():
+	for member: Dictionary in RunStaffPay.staff_members(gs):
 		var id := str(member["staff_id"])
 		entries.append({"staff_id": id, "name": str(DataDB.get_staff(id).get("name", id)), "primary": member["primary"],
-			"loyalty": gs.staff_loyalty_of(id), "wage": gs.staff_wage_of(id), "raised": bool(gs.staff_raise_pay.get(id, false))})
+			"loyalty": RunStaffPay.staff_loyalty_of(gs, id), "wage": RunStaffPay.staff_wage_of(gs, id), "raised": bool(gs.staff_raise_pay.get(id, false))})
 	# The same functions the week end uses, in the same order (WeekPayments).
 	var payments := WeekPayments.build(int(due["total"]), gs.dues_balance, int(due["funds"]), staff_funds, entries)
 	var wage_result := {"spent": int(payments["wages_paid"]), "missed": payments["unpaid"]}

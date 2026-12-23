@@ -43,7 +43,7 @@ func _play_to_the_vote() -> void:
 
 
 func test_accepting_builds_a_short_level_that_is_not_in_the_levels_list() -> void:
-	assert_true(GameState.start_patron_level("PB051"))
+	assert_true(RunPatron.start_patron_level(GameState, "PB051"))
 	assert_true(GameState.is_in_level())
 	var stages := GameState.level_runner.stages
 	assert_true(stages.size() in [4, 5, 6, 7], "a Favor: meeting, hearing, an optional member visit (two stages), an optional lobbyist trade, the floor debate, the vote")
@@ -60,7 +60,7 @@ func test_accepting_builds_a_short_level_that_is_not_in_the_levels_list() -> voi
 
 
 func test_the_composed_bill_has_a_name_positions_and_stakeholders() -> void:
-	GameState.start_patron_level("PB051")
+	RunPatron.start_patron_level(GameState, "PB051")
 	var bill := DataDB.get_bill("PB051")
 	assert_true(str(bill["bill_name"]).begins_with("A bill to cut the corporate tax rate"))
 	assert_eq((bill["positions"] as Array).size(), 6)
@@ -69,8 +69,8 @@ func test_the_composed_bill_has_a_name_positions_and_stakeholders() -> void:
 
 
 func test_a_second_level_cannot_start_while_one_is_running() -> void:
-	assert_true(GameState.start_patron_level("PB051"))
-	assert_false(GameState.start_patron_level("PB071"))
+	assert_true(RunPatron.start_patron_level(GameState, "PB051"))
+	assert_false(RunPatron.start_patron_level(GameState, "PB071"))
 
 
 func test_content_about_a_component_reaches_its_bill_and_nothing_else() -> void:
@@ -86,7 +86,7 @@ func test_content_about_a_component_reaches_its_bill_and_nothing_else() -> void:
 	DataDB.player_cues.append(cue)
 	DataDB._index_player_cues()
 
-	GameState.start_patron_level("PB051")
+	RunPatron.start_patron_level(GameState, "PB051")
 	var ids: Array = []
 	for question: Dictionary in DataDB.get_bill_questions("PB051"):
 		# The real library now has questions about CB051 too; this test only
@@ -129,7 +129,7 @@ func test_a_transition_line_about_a_component_is_only_for_its_level() -> void:
 func test_passing_the_vote_pays_the_patron_and_makes_the_components_law() -> void:
 	var before := int(GameState.booster_standing["BO05"])
 	var levels_before := GameState.levels_completed_count
-	GameState.start_patron_level("PB051")
+	RunPatron.start_patron_level(GameState, "PB051")
 	_play_to_the_vote()
 	var result := _vote("Yes")
 	assert_true(result["passed"], "a full-strength player carries it")
@@ -147,7 +147,7 @@ func test_passing_the_vote_pays_the_patron_and_makes_the_components_law() -> voi
 
 
 func test_a_sponsored_bills_vote_leaves_lines_for_the_result_pop_up() -> void:
-	GameState.start_patron_level("PB051")
+	RunPatron.start_patron_level(GameState, "PB051")
 	_play_to_the_vote()
 	_vote("Yes")
 	var lines := RequestLines.outcome_lines(GameState.last_patron_outcome)
@@ -162,7 +162,7 @@ func test_a_sponsored_bills_vote_leaves_lines_for_the_result_pop_up() -> void:
 
 func test_a_failed_vote_costs_the_patron_and_leaves_the_components_open() -> void:
 	var before := int(GameState.booster_standing["BO05"])
-	GameState.start_patron_level("PB051")
+	RunPatron.start_patron_level(GameState, "PB051")
 	_play_to_the_vote()
 	var level_id := str(GameState.patron_runtime["level"]["level_id"])
 	var engine := FloorVoteEngine.new()
@@ -180,9 +180,9 @@ func test_a_flagship_follows_a_resolved_favor_and_pays_its_ally() -> void:
 	GameState.booster_standing["BO05"] = 75
 	GameState.booster_standing["BO24"] = 40
 	GameState.patron_requests["PB051"] = {"status": PatronRequests.PASSED, "components": ["CB051", "CB052"], "amended": false, "tries": 0}
-	assert_true(GameState.patron_bills_due().has("PB052"))
+	assert_true(RunPatron.patron_bills_due(GameState).has("PB052"))
 	var ally_before := int(GameState.booster_standing["BO24"])
-	GameState.start_patron_level("PB052")
+	RunPatron.start_patron_level(GameState, "PB052")
 	assert_true(GameState.level_runner.stages.size() in [6, 7, 8, 9])
 	_play_to_the_vote()
 	assert_true(_vote("Yes")["passed"])
@@ -194,16 +194,16 @@ func test_a_flagship_follows_a_resolved_favor_and_pays_its_ally() -> void:
 
 func test_option_a_swaps_a_component_that_is_already_law() -> void:
 	GameState.enacted_components = ["CB051"]
-	GameState.start_patron_level("PB051")
+	RunPatron.start_patron_level(GameState, "PB051")
 	assert_eq(GameState.patron_requests["PB051"]["components"], ["CB055", "CB052"])
 	assert_true(str(DataDB.get_bill("PB051")["bill_name"]).contains(str(DataDB.bill_components[0]["phrase"])) == false)
 
 
 func test_amend_swaps_one_component_and_scales_the_reward() -> void:
-	assert_false(GameState.start_patron_level("PB051", "CB051", "CB053"), "a Flagship component is not a legal swap")
+	assert_false(RunPatron.start_patron_level(GameState, "PB051", "CB051", "CB053"), "a Flagship component is not a legal swap")
 	assert_false(GameState.is_in_level())
 	assert_false(DataDB.is_runtime_level("PL_PB051"), "a refused start registers nothing")
-	assert_true(GameState.start_patron_level("PB051", "CB052", "CB055"))
+	assert_true(RunPatron.start_patron_level(GameState, "PB051", "CB052", "CB055"))
 	assert_eq(GameState.patron_requests["PB051"]["components"], ["CB051", "CB055"])
 	assert_true(GameState.patron_requests["PB051"]["amended"])
 	var before := int(GameState.booster_standing["BO05"])
@@ -216,36 +216,36 @@ func test_amend_swaps_one_component_and_scales_the_reward() -> void:
 
 func test_declining_costs_standing_and_closes_the_request() -> void:
 	var before := int(GameState.booster_standing["BO05"])
-	GameState.decline_patron_bill("PB051")
+	RunPatron.decline_patron_bill(GameState, "PB051")
 	assert_eq(int(GameState.booster_standing["BO05"]), before - int(DataDB.balance["patron_favor_decline_cost"]))
 	assert_eq(GameState.patron_requests["PB051"]["status"], PatronRequests.DECLINED)
-	assert_false(GameState.start_patron_level("PB051"))
-	assert_false(GameState.patron_bills_due().has("PB051"))
+	assert_false(RunPatron.start_patron_level(GameState, "PB051"))
+	assert_false(RunPatron.patron_bills_due(GameState).has("PB051"))
 
 
 func test_losing_a_stage_returns_the_request_once_then_lapses_it() -> void:
-	assert_true(GameState.start_patron_level("PB051"))
+	assert_true(RunPatron.start_patron_level(GameState, "PB051"))
 	GameState.finish_stage(LevelRunner.LOST)
 	assert_false(GameState.is_in_level())
 	assert_eq(GameState.patron_requests["PB051"]["status"], PatronRequests.WAITING)
-	assert_true(GameState.start_patron_level("PB051"), "it can be taken up again")
+	assert_true(RunPatron.start_patron_level(GameState, "PB051"), "it can be taken up again")
 	var before := int(GameState.booster_standing["BO05"])
 	GameState.finish_stage(LevelRunner.LOST)
 	assert_eq(GameState.patron_requests["PB051"]["status"], PatronRequests.LAPSED)
 	assert_lt(int(GameState.booster_standing["BO05"]), before)
-	assert_false(GameState.start_patron_level("PB051"))
+	assert_false(RunPatron.start_patron_level(GameState, "PB051"))
 
 
 func test_abandoning_leaves_the_request_open() -> void:
-	GameState.start_patron_level("PB051")
+	RunPatron.start_patron_level(GameState, "PB051")
 	GameState.abandon_level()
 	assert_eq(GameState.patron_requests["PB051"]["status"], PatronRequests.OPEN)
 	assert_true(GameState.patron_runtime.is_empty())
-	assert_true(GameState.start_patron_level("PB051"))
+	assert_true(RunPatron.start_patron_level(GameState, "PB051"))
 
 
 func test_a_level_in_progress_survives_save_and_load() -> void:
-	GameState.start_patron_level("PB051")
+	RunPatron.start_patron_level(GameState, "PB051")
 	GameState.finish_stage(LevelRunner.WON)
 	var saved := GameState.to_save()
 	DataDB.clear_runtime()
@@ -261,7 +261,7 @@ func test_a_level_in_progress_survives_save_and_load() -> void:
 
 
 func test_the_statute_book_still_names_the_bill_after_a_reload() -> void:
-	GameState.start_patron_level("PB051")
+	RunPatron.start_patron_level(GameState, "PB051")
 	_play_to_the_vote()
 	_vote("Yes")
 	GameState.finish_stage(LevelRunner.WON)
@@ -274,7 +274,7 @@ func test_the_statute_book_still_names_the_bill_after_a_reload() -> void:
 
 
 func test_a_new_run_forgets_patron_state() -> void:
-	GameState.start_patron_level("PB051")
+	RunPatron.start_patron_level(GameState, "PB051")
 	GameState.start_new_run("PC01")
 	assert_true(GameState.patron_requests.is_empty())
 	assert_true(GameState.enacted_components.is_empty())
@@ -307,24 +307,24 @@ func test_every_patron_bill_builds_a_playable_level() -> void:
 
 func test_a_request_shows_only_after_its_countdown() -> void:
 	GameState.booster_standing["BO05"] = 55
-	assert_false(GameState.patron_requests_shown().has("PB051"), "armed, not yet due")
+	assert_false(RunPatron.patron_requests_shown(GameState).has("PB051"), "armed, not yet due")
 	GameState.time_units += int(DataDB.balance["special_level_delay"])
-	assert_true(GameState.patron_requests_shown().has("PB051"))
-	GameState.decline_patron_bill("PB051")
-	assert_false(GameState.patron_requests_shown().has("PB051"), "declined requests are gone")
+	assert_true(RunPatron.patron_requests_shown(GameState).has("PB051"))
+	RunPatron.decline_patron_bill(GameState, "PB051")
+	assert_false(RunPatron.patron_requests_shown(GameState).has("PB051"), "declined requests are gone")
 
 
 func test_no_more_requests_show_than_the_lever_allows() -> void:
 	for org: String in ["BO05", "BO07", "BO10", "BO24"]:
 		GameState.booster_standing[org] = 60
-	GameState.arm_patron_requests()
+	RunPatron.arm_patron_requests(GameState)
 	GameState.time_units += 20
-	assert_lte(GameState.patron_requests_shown().size(), int(DataDB.balance["patron_requests_waiting_at_once"]))
+	assert_lte(RunPatron.patron_requests_shown(GameState).size(), int(DataDB.balance["patron_requests_waiting_at_once"]))
 
 
 func test_the_countdown_survives_a_save() -> void:
 	GameState.booster_standing["BO05"] = 55
-	GameState.arm_patron_requests()
+	RunPatron.arm_patron_requests(GameState)
 	var saved := GameState.to_save()
 	GameState.start_new_run("PC01")
 	GameState.load_save(saved)
@@ -336,7 +336,7 @@ func test_a_favor_with_nothing_left_to_swap_is_closed_so_the_flagship_is_not_hel
 	# once two are law (say, through a drafted bill) it can never be offered.
 	GameState.enacted_components = ["CB051", "CB052"]
 	GameState.booster_standing["BO05"] = 80
-	GameState.arm_patron_requests()
+	RunPatron.arm_patron_requests(GameState)
 	assert_eq(str(GameState.patron_requests["PB051"]["status"]), PatronRequests.LAPSED)
 	assert_true(GameState.patron_armed.has("PB052"), "the Flagship is due once the Favor is closed")
 	assert_false(GameState.patron_armed.has("PB051"))
@@ -398,10 +398,10 @@ func test_a_visit_level_lists_the_visit_and_the_fight_after_the_hearing() -> voi
 ## Cameron, 2026-11-04: a sponsored bill's level must end within the work week
 ## too; refused with a reason, nothing changes, and it starts on a new week.
 func test_a_patron_level_must_end_within_the_work_week() -> void:
-	GameState.calendar = WeekCalendar.advance(WeekCalendar.fresh(), 39, GameState.calendar_config())
-	assert_false(GameState.start_patron_level("PB051"))
+	GameState.calendar = WeekCalendar.advance(WeekCalendar.fresh(), 39, RunCalendar.calendar_config(GameState))
+	assert_false(RunPatron.start_patron_level(GameState, "PB051"))
 	assert_ne(GameState.last_level_start_refusal, "")
 	assert_false(GameState.is_in_level())
 	GameState.calendar = WeekCalendar.fresh()
-	assert_true(GameState.start_patron_level("PB051"))
+	assert_true(RunPatron.start_patron_level(GameState, "PB051"))
 	assert_eq(GameState.last_level_start_refusal, "")

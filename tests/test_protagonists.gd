@@ -47,8 +47,8 @@ func test_a_new_run_starts_every_number_again() -> void:
 	# Only what a new run is given: PC01's own Starting Items (2026-10-30),
 	# (the old Balance lever is no longer read); the 3 SH04 left over are gone.
 	var given: Dictionary = DataDB.get_protagonist("PC01").get("starting_items", {})
-	assert_eq(GameState.item_count("SH04"), int(given.get("SH04", 0)))
-	assert_eq(GameState.item_count("SH21"), int(given.get("SH21", 0)))
+	assert_eq(RunInventory.item_count(GameState, "SH04"), int(given.get("SH04", 0)))
+	assert_eq(RunInventory.item_count(GameState, "SH21"), int(given.get("SH21", 0)))
 	assert_false(GameState.awaiting_new_game)
 
 

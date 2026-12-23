@@ -51,10 +51,10 @@ func test_cancelling_halves_both_accusation_chances() -> void:
 
 func test_gaffes_add_to_one_run_total_and_progress_is_shown() -> void:
 	GameState.gaffe_total = 0
-	GameState.apply_awareness_gaffes(10)
-	GameState.apply_awareness_gaffes(14)
+	RunAwareness.apply_gaffes(GameState, 10)
+	RunAwareness.apply_gaffes(GameState, 14)
 	assert_eq(GameState.gaffe_total, 24)
-	var progress := GameState.blunder_progress()
+	var progress := RunAwareness.progress(GameState)
 	assert_eq(int(progress["awareness_at"]), 30)
 	assert_eq(int(progress["blunder_at"]), 25)
 
@@ -73,23 +73,23 @@ func _queued_after(gaffes: int) -> int:
 	GameState.blunder_rolls = 0
 	GameState.blunder_cards = []
 	for i in gaffes:
-		GameState.apply_awareness_gaffes(1)
+		RunAwareness.apply_gaffes(GameState, 1)
 	return GameState.blunder_cards.size() * 1000 + int(GameState.awareness["district"]) * 10 + int(GameState.awareness["national"])
 
 
 func test_a_stage_lost_to_gaffes_makes_its_own_check() -> void:
 	var rolls_before := GameState.blunder_rolls
-	GameState.apply_awareness_gaffes(5, true)
+	RunAwareness.apply_gaffes(GameState, 5, true)
 	assert_gt(GameState.blunder_rolls, rolls_before, "a lost stage rolls even under every threshold")
 	var rolls_mid := GameState.blunder_rolls
-	GameState.apply_awareness_gaffes(5, false)
+	RunAwareness.apply_gaffes(GameState, 5, false)
 	assert_eq(GameState.blunder_rolls, rolls_mid, "a stage that was not lost does not")
 
 
 func test_taking_a_blunder_costs_ten_awareness_and_never_below_the_floor() -> void:
 	GameState.awareness = {"district": 60, "national": 25}
 	GameState.blunder_cards = [{"id": 1}]
-	var done := GameState.resolve_blunder(false)
+	var done := RunAwareness.resolve_blunder(GameState, false)
 	assert_true(bool(done["ok"]))
 	assert_eq(int(GameState.awareness["district"]), 50)
 	assert_eq(int(GameState.awareness["national"]), 21, "25 would have gone to 15: held at the floor")
@@ -103,18 +103,18 @@ func test_a_media_spokesperson_cancels_for_the_price_of_their_tier() -> void:
 		if str(row["role"]) == "Media Spokesperson":
 			spokesperson_row = row
 	assert_false(spokesperson_row.is_empty())
-	assert_eq(GameState.blunder_spokesperson(), {}, "none hired: nobody to ask")
+	assert_eq(RunAwareness.spokesperson(GameState), {}, "none hired: nobody to ask")
 	GameState.blunder_cards = [{"id": 1}]
-	assert_eq(GameState.blunder_cancel_refusal(), Text.say("blunder.no_spokesperson"))
+	assert_eq(RunAwareness.cancel_refusal(GameState), Text.say("blunder.no_spokesperson"))
 	GameState.xp = 1000
 	GameState.meta["Funds"] = 1000000
 	GameState.staff_recruitment_tier = 5
 	assert_eq(GameState.hire_staff(str(spokesperson_row["staff_id"])), "")
-	var who := GameState.blunder_spokesperson()
+	var who := RunAwareness.spokesperson(GameState)
 	assert_false(who.is_empty())
 	assert_eq(int(who["price"]), Blunders.cancel_price(int(who["tier"])))
 	GameState.awareness = {"district": 60, "national": 60}
-	var done := GameState.resolve_blunder(true)
+	var done := RunAwareness.resolve_blunder(GameState, true)
 	assert_true(bool(done["ok"]))
 	assert_eq(int(GameState.awareness["district"]), 60, "cancelled: nothing lost")
 	assert_eq(GameState.xp, 1000 - int(who["price"]))
@@ -131,8 +131,8 @@ func test_cancel_is_refused_without_the_capital() -> void:
 	assert_eq(GameState.hire_staff(str(row["staff_id"])), "")
 	GameState.xp = 10
 	GameState.blunder_cards = [{"id": 1}]
-	assert_eq(GameState.blunder_cancel_refusal(), Text.say("blunder.refuse_pc"))
-	assert_false(bool(GameState.resolve_blunder(true)["ok"]))
+	assert_eq(RunAwareness.cancel_refusal(GameState), Text.say("blunder.refuse_pc"))
+	assert_false(bool(RunAwareness.resolve_blunder(GameState, true)["ok"]))
 	assert_eq(GameState.blunder_cards.size(), 1, "a refused cancel leaves the Blunder! waiting")
 
 
@@ -144,7 +144,7 @@ func test_an_accusation_is_recorded_not_shown() -> void:
 		GameState.blunder_rolls = 0
 		GameState.accusations_pending = []
 		GameState.blunder_cards = [{"id": 1}]
-		var done := GameState.resolve_blunder(false)
+		var done := RunAwareness.resolve_blunder(GameState, false)
 		if not str(done["accusation"]).is_empty():
 			assert_eq(GameState.accusations_pending.size(), 1)
 			assert_eq(str(GameState.accusations_pending[0]["kind"]), str(done["accusation"]))

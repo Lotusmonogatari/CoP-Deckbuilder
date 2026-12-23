@@ -64,8 +64,8 @@ func _walk() -> void:
 			return
 		var buy_button := buy.find_child("Buy", true, false) as Button
 		await _click(buy_button)
-	if GameState.item_count(COFFEE) != 2:
-		_failures.append("two Buy presses left %d Coffees, not 2" % GameState.item_count(COFFEE))
+	if RunInventory.item_count(GameState, COFFEE) != 2:
+		_failures.append("two Buy presses left %d Coffees, not 2" % RunInventory.item_count(GameState, COFFEE))
 		return
 	print("  bought two Coffees in the Marketplace")
 
@@ -94,7 +94,7 @@ func _walk() -> void:
 	if scroll.scroll_vertical <= 0:
 		_failures.append("dragging the Marketplace list did not scroll it")
 		return
-	if GameState.item_count(COFFEE) != 2 or int(GameState.meta.get("Funds", 0)) != funds_before:
+	if RunInventory.item_count(GameState, COFFEE) != 2 or int(GameState.meta.get("Funds", 0)) != funds_before:
 		_failures.append("dragging the Marketplace list also bought something")
 		return
 	print("  dragging the Marketplace list scrolls it and buys nothing")
@@ -168,8 +168,8 @@ func _walk() -> void:
 	if battle.engine.state.energy != energy_before + 1:
 		_failures.append("using Coffee mid-stage did not add 1 energy now")
 		return
-	if GameState.item_count(COFFEE) != 0:
-		_failures.append("both Coffees used, but %d still held" % GameState.item_count(COFFEE))
+	if RunInventory.item_count(GameState, COFFEE) != 0:
+		_failures.append("both Coffees used, but %d still held" % RunInventory.item_count(GameState, COFFEE))
 		return
 	print("  used the second Coffee mid-stage; +1 energy now")
 	battle_inventory.close()
@@ -221,12 +221,12 @@ func _walk_choice_picker(office: Node) -> bool:
 		_failures.append("Choice_%s has a degenerate size %s — a player could not see or tap it"
 			% [chosen_id, choice_rect.size])
 		return false
-	if GameState.item_count(DINNER) != 1:
+	if RunInventory.item_count(GameState, DINNER) != 1:
 		_failures.append("opening the picker already consumed the item, before a choice was made")
 		return false
 	await _click(choice)
 
-	if GameState.item_count(DINNER) != 0:
+	if RunInventory.item_count(GameState, DINNER) != 0:
 		_failures.append("choosing a booster did not use the Booster Dinner")
 		return false
 	# The dinner now starts a hosted event (2026-10-23): the choice moves nothing
@@ -298,14 +298,14 @@ func _use_from(inventory: InventoryPanel, where: String) -> bool:
 	if icon == null:
 		_failures.append("the inventory in %s does not show the Coffee" % where)
 		return false
-	var held := GameState.item_count(COFFEE)
+	var held := RunInventory.item_count(GameState, COFFEE)
 	await _click(icon)
 	var use := inventory.find_child("Confirm", true, false) as Button
 	if use == null or not use.visible:
 		_failures.append("the Coffee pop-up in %s has no Use button" % where)
 		return false
 	await _click(use)
-	if GameState.item_count(COFFEE) != held - 1:
+	if RunInventory.item_count(GameState, COFFEE) != held - 1:
 		_failures.append("pressing Use in %s did not take a Coffee" % where)
 		return false
 	return true

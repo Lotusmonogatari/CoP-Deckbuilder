@@ -85,8 +85,8 @@ func test_a_skipped_last_stage_wins_the_level() -> void:
 func test_losing_the_fight_in_a_level_locks_the_vote_and_winning_does_not() -> void:
 	var whip := {"opp_id": "OP133", "bill": "BI51", "line": WhipPick.NO, "scene_id": "LV1"}
 	var stage := {"stage_id": "STW", "whip": whip}
-	assert_true(GameState._record_whip_result({}, LevelRunner.WON, stage).is_empty())
-	var state := GameState._record_whip_result({}, LevelRunner.LOST, stage)
+	assert_true(RunScenes._record_whip_result(GameState, {}, LevelRunner.WON, stage).is_empty())
+	var state := RunScenes._record_whip_result(GameState, {}, LevelRunner.LOST, stage)
 	assert_eq(str(state["state"]), "locked")
 	assert_eq((state["allowed"] as Array), [WhipPick.NO], "the vote is held to what the party asked")
 
@@ -95,10 +95,10 @@ func test_a_level_whip_is_the_party_whip_for_the_levels_bill() -> void:
 	var bill_levels := DataDB.levels.filter(func(level: Dictionary) -> bool: return not DataDB.get_floor_vote(str(level["level_id"])).is_empty())
 	assert_gt(bill_levels.size(), 0)
 	var level_id := str(bill_levels[0]["level_id"])
-	var whip := GameState.level_whip(level_id)
+	var whip := RunScenes.level_whip(GameState, level_id)
 	assert_eq(str(whip["bill"]), str(DataDB.get_floor_vote(level_id)["bill_id"]))
 	assert_false(str(whip["opp_id"]).is_empty(), "somebody whips")
-	assert_eq(GameState.level_whip(level_id), whip, "fixed once asked")
+	assert_eq(RunScenes.level_whip(GameState, level_id), whip, "fixed once asked")
 	GameState.whip_picks.erase("level:%s" % level_id)
 
 
@@ -139,9 +139,9 @@ func test_a_passed_law_marks_its_scene_for_follow_ups() -> void:
 	var bill_id := DecisionScenes.vote_started_by(scenes[0])
 	var before := GameState.statute_book.duplicate(true)
 	GameState.statute_book = [{"bill_id": bill_id, "passed": true}]
-	assert_eq(GameState.challenge_outcomes().get(str(scenes[0]["scene_id"])), DecisionScenes.LAW_PASSED)
+	assert_eq(RunCampaign.challenge_outcomes(GameState).get(str(scenes[0]["scene_id"])), DecisionScenes.LAW_PASSED)
 	GameState.statute_book = [{"bill_id": bill_id, "passed": false}]
-	assert_false(GameState.challenge_outcomes().has(str(scenes[0]["scene_id"])), "a failed vote is not a pass")
+	assert_false(RunCampaign.challenge_outcomes(GameState).has(str(scenes[0]["scene_id"])), "a failed vote is not a pass")
 	GameState.statute_book = before
 
 

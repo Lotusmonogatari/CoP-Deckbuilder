@@ -3,7 +3,6 @@ extends RefCounted
 ## Rumor! and Scandal! on the run (P21 phase D, 2026-11-29, Cameron): drawing an accusation, what its card offers, answering it, the Rumors left open and their growth.
 ## Moved out of GameState.gd on 2026-12-23 (phase 4 of design/proposals/GAMESTATE_SPLIT_PLAN_2026-12-23.md). Nothing about how the game plays changed.
 ## The rules are in Accusations (scripts/rules/); every function here takes `gs`, the GameState autoload, which still owns the run's fields.
-## GameState keeps one-line forwards for every function called from elsewhere.
 
 
 static func _pool_row(gs: Node, rows: Array, key: String, id: String) -> Dictionary:
@@ -21,7 +20,7 @@ static func queue_hand_made_accusation(gs: Node, claim_id: String) -> bool:
 		return false
 	var kind := Accusations.RUMOR if str(claim.get("kind", "")) == str(Accusations.KIND_WORD[Accusations.RUMOR]) else Accusations.SCANDAL
 	var target := Accusations.TARGET_COLLEAGUE if str(claim.get("target", "")) == "Colleague" else Accusations.TARGET_PLAYER
-	var entry := {"kind": kind, "target": target, "source": "hand", "claim_id": claim_id, "day": gs.campaign_today()}
+	var entry := {"kind": kind, "target": target, "source": "hand", "claim_id": claim_id, "day": RunCampaign.campaign_today(gs)}
 	# A claim with an Accuser (a Claims column, 2026-12-15) is always spoken by that person; the draw only fills in who the cell leaves blank.
 	if claim.get("accuser") != null and not str(claim.get("accuser")).strip_edges().is_empty():
 		entry["accuser_id"] = str(claim.get("accuser")).strip_edges()
@@ -49,7 +48,7 @@ static func _draw_accusation(gs: Node, entry: Dictionary) -> Dictionary:
 	var kind := str(entry.get("kind", Accusations.RUMOR))
 	var target := str(entry.get("target", Accusations.TARGET_PLAYER))
 	var source := str(entry.get("source", "blunder"))
-	var today: int = gs.campaign_today()
+	var today: int = RunCampaign.campaign_today(gs)
 	gs.accusation_counter += 1
 	var counter: Variant = gs.accusation_counter
 	var org_id := str(entry.get("org_id", ""))
@@ -119,7 +118,7 @@ static func accusation_text(gs: Node, card: Dictionary) -> Dictionary:
 
 ## The Media Spokesperson's price for an answer: {name, tier, price} with the difficulty's price change, or {} when none can be asked.
 static func accusation_spokesperson(gs: Node, kind: String) -> Dictionary:
-	var spokesperson: Dictionary = gs.blunder_spokesperson()
+	var spokesperson: Dictionary = RunAwareness.spokesperson(gs)
 	if spokesperson.is_empty():
 		return {}
 	return {"name": str(spokesperson["name"]), "tier": int(spokesperson["tier"]), "price": gs.pc_price(Accusations.answer_pc(kind, int(spokesperson["tier"])))}
@@ -157,9 +156,9 @@ static func accusation_view(gs: Node) -> Dictionary:
 			options.append({"id": "favor", "colleague": owed_by, "refusal": ""})
 		options.append({"id": "stand", "refusal": ""})
 	return {"kind": kind, "target": str(card["target"]), "tag": Text.say("rumor.title") if kind == Accusations.RUMOR else Text.say("scandal.title"), "accuser_id": str(words["accuser_id"]), "text": str(words["text"]), "outlet": str(words["outlet"]),
-		"colleague": str(words["colleague"]), "organization": str(words["organization"]), "penalty": Accusations.penalty(kind), "staff_hired": not gs.staff_members().is_empty(), "options": options,
+		"colleague": str(words["colleague"]), "organization": str(words["organization"]), "penalty": Accusations.penalty(kind), "staff_hired": not RunStaffPay.staff_members(gs).is_empty(), "options": options,
 		"reopened": bool(card.get("reopened", false)), "grew": bool(card.get("grew", false)),
-		"days_left": Accusations.days_left(card, gs.campaign_today()) if int(card.get("grow_at", -1)) >= 0 else -1}
+		"days_left": Accusations.days_left(card, RunCampaign.campaign_today(gs)) if int(card.get("grow_at", -1)) >= 0 else -1}
 
 
 ## Takes a penalty (positive numbers: constituency, reputation, standing) from the player; the lines that say what was lost.
@@ -175,9 +174,9 @@ static func _apply_accusation_penalty(gs: Node, org_id: String, penalty: Diction
 		gs._apply_booster_delta(org_id, -int(penalty["standing"]))
 		lines.append(Text.say("accusation.effect_standing", {"name": str(DataDB.get_booster(org_id).get("name_en", org_id)), "delta": "-%d" % int(penalty["standing"])}))
 	# The staff feel it too (2026-12-17): every hired person's Loyalty falls; nothing is said when nobody is hired.
-	if int(penalty.get("staff_loyalty", 0)) > 0 and not gs.staff_members().is_empty():
-		for member: Dictionary in gs.staff_members():
-			gs.staff_loyalty_add(str(member["staff_id"]), -int(penalty["staff_loyalty"]))
+	if int(penalty.get("staff_loyalty", 0)) > 0 and not RunStaffPay.staff_members(gs).is_empty():
+		for member: Dictionary in RunStaffPay.staff_members(gs):
+			RunStaffPay.staff_loyalty_add(gs, str(member["staff_id"]), -int(penalty["staff_loyalty"]))
 		lines.append(Text.say("accusation.effect_staff", {"delta": "-%d" % int(penalty["staff_loyalty"])}))
 	return lines
 
@@ -203,7 +202,7 @@ static func resolve_accusation(gs: Node, option: String) -> Dictionary:
 				if not why.is_empty():
 					return {"ok": false, "reason": why}
 				lines.append(Text.say("accusation.effect_credibility", {"delta": "-%d" % cost}))
-				gs.campaign_favors.append({"colleague_id": str(card["colleague_id"]), "scene_id": str(card["id"]), "date": gs.campaign_today()})
+				gs.campaign_favors.append({"colleague_id": str(card["colleague_id"]), "scene_id": str(card["id"]), "date": RunCampaign.campaign_today(gs)})
 				_lend_reward(gs, kind)
 				outcome = Accusations.LENT
 			_:
@@ -292,7 +291,7 @@ static func open_rumor_status(gs: Node) -> Dictionary:
 		return {}
 	var days := 1000000
 	for entry: Variant in gs.accusations_open:
-		days = mini(days, Accusations.days_left(entry as Dictionary, gs.campaign_today()))
+		days = mini(days, Accusations.days_left(entry as Dictionary, RunCampaign.campaign_today(gs)))
 	return {"count": gs.accusations_open.size(), "days": days}
 
 
@@ -314,7 +313,7 @@ static func reopen_rumor(gs: Node) -> bool:
 ## or open.
 static func _fire_accusation_triggers(gs: Node) -> void:
 	var triggers := Accusations.parse_triggers(str(DataDB.get_rule("accusation_triggers", "")))
-	for claim_id: String in Accusations.due_triggers(triggers, gs.meta, gs.claim_history, gs.campaign_today()):
+	for claim_id: String in Accusations.due_triggers(triggers, gs.meta, gs.claim_history, RunCampaign.campaign_today(gs)):
 		var waiting: bool = gs.accusations_pending.any(func(entry: Variant) -> bool: return str((entry as Dictionary).get("claim_id", "")) == claim_id) \
 			or str(gs.accusation_card.get("claim_id", "")) == claim_id \
 			or gs.accusations_open.any(func(entry: Variant) -> bool: return str((entry as Dictionary).get("claim_id", "")) == claim_id)
@@ -324,7 +323,7 @@ static func _fire_accusation_triggers(gs: Node) -> void:
 
 ## At a week's end: every open Rumor! whose day has come becomes a Scandal! (same accuser and organization), waiting for its card.
 static func _grow_open_rumors(gs: Node) -> void:
-	var today: int = gs.campaign_today()
+	var today: int = RunCampaign.campaign_today(gs)
 	for entry: Variant in gs.accusations_open.duplicate():
 		var open_entry := entry as Dictionary
 		if Accusations.grows(open_entry, today):

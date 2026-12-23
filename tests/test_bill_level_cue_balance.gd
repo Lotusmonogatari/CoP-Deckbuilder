@@ -158,7 +158,7 @@ func _allied_pair() -> Dictionary:
 		for opp: Variant in DataDB.opponents:
 			var opponent: Dictionary = opp
 			var allowed := MemberStance.sides(opponent, bill, DataDB.parties,
-				BillStance.sides(bill, DataDB.law_effects, GameState._party_tier_booster_ids()),
+				BillStance.sides(bill, DataDB.law_effects, RunStance._party_tier_booster_ids(GameState)),
 				Levers.whole("member_stance_split_party_abstain_percent"), "For")
 			if allowed.has(MemberStance.ALLY):
 				return {"bill_id": bill_id, "opponent": opponent}

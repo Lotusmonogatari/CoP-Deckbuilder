@@ -59,10 +59,10 @@ func test_visitor_reactions_have_no_fixed_gendered_pronouns() -> void:
 ## Gender on visitors (Cameron, 2026-12-17): M reads he/his, F reads she/her, G or blank reads they/their, in the reaction lines' slots.
 func test_visitor_gender_fills_reaction_pronouns() -> void:
 	var line := "{They} rolls {their} eyes and fans {themself}. {Their} smile fades."
-	assert_eq(GameState.fill_visitor_pronouns(line, {"gender": "M"}), "He rolls his eyes and fans himself. His smile fades.")
-	assert_eq(GameState.fill_visitor_pronouns(line, {"gender": "F"}), "She rolls her eyes and fans herself. Her smile fades.")
-	assert_eq(GameState.fill_visitor_pronouns(line, {"gender": "G"}), "They rolls their eyes and fans themself. Their smile fades.")
-	assert_eq(GameState.fill_visitor_pronouns(line, {}), "They rolls their eyes and fans themself. Their smile fades.")
+	assert_eq(RunAccusations.fill_visitor_pronouns(GameState, line, {"gender": "M"}), "He rolls his eyes and fans himself. His smile fades.")
+	assert_eq(RunAccusations.fill_visitor_pronouns(GameState, line, {"gender": "F"}), "She rolls her eyes and fans herself. Her smile fades.")
+	assert_eq(RunAccusations.fill_visitor_pronouns(GameState, line, {"gender": "G"}), "They rolls their eyes and fans themself. Their smile fades.")
+	assert_eq(RunAccusations.fill_visitor_pronouns(GameState, line, {}), "They rolls their eyes and fans themself. Their smile fades.")
 
 
 func test_every_reaction_slot_is_one_the_game_fills() -> void:

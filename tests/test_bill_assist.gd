@@ -139,7 +139,7 @@ func test_the_real_ticker_has_a_line_for_each_story() -> void:
 
 func test_a_patron_vote_turns_the_assist_into_news_and_spends_it() -> void:
 	GameState.booster_standing["BO05"] = 55
-	assert_true(GameState.start_patron_level("PB051"))
+	assert_true(RunPatron.start_patron_level(GameState, "PB051"))
 	GameState.add_won_over("PT04", 1)
 	GameState.add_worked_against("PT02", 1)
 	while GameState.level_runner.current_stage().get("mode", "") != "Vote":

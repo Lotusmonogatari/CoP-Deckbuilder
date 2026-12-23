@@ -18,19 +18,19 @@ func _office() -> Control:
 # ---- an answered scene is not shown again ---------------------------------------------------------------------------------
 
 func test_a_scene_is_answered_once_it_is_in_the_decision_log() -> void:
-	assert_false(GameState.event_is_answered("EV122"))
+	assert_false(RunScenes.event_is_answered(GameState, "EV122"))
 	GameState.decision_log["DS13"] = {"day": 1, "choice": "C"}
-	assert_true(GameState.event_is_answered("EV122"))
+	assert_true(RunScenes.event_is_answered(GameState, "EV122"))
 
 
 func test_an_event_with_no_scene_and_not_dated_is_never_answered_for_good() -> void:
 	var plain := ""
 	for event: Dictionary in DataDB.events:
-		if GameState.decision_scene_of(str(event.get("event_id", ""))).is_empty() and str(event.get("trigger", "")) != "Dated":
+		if RunScenes.decision_scene_of(GameState, str(event.get("event_id", ""))).is_empty() and str(event.get("trigger", "")) != "Dated":
 			plain = str(event.get("event_id", ""))
 			break
 	assert_false(plain.is_empty())
-	assert_false(GameState.event_is_answered(plain))
+	assert_false(RunScenes.event_is_answered(GameState, plain))
 
 
 func test_continuing_a_stale_moved_card_does_not_reopen_an_answered_scene() -> void:
@@ -62,10 +62,10 @@ func test_a_second_build_does_not_open_a_due_event_under_a_waiting_moved_card() 
 	await get_tree().process_frame
 	var office := _office()
 	await get_tree().process_frame
-	var today := WeekCalendar.today_number(GameState.calendar, GameState.calendar_config())
+	var today := WeekCalendar.today_number(GameState.calendar, RunCalendar.calendar_config(GameState))
 	GameState.office_location = Offices.DISTRICT
 	GameState.decision_log["DS12"] = {"day": today - 30, "choice": "A"}
-	var due := GameState.due_dated_event()
+	var due := RunScenes.due_dated_event(GameState)
 	assert_false(due.is_empty(), "something is due")
 	(office.get_node("EventPanel") as Overlay).close()
 	office._show_moved_card(due)
@@ -100,31 +100,31 @@ func _office_item_ids() -> Array[String]:
 	var ids: Array[String] = []
 	for item: Dictionary in DataDB.shop:
 		var id := str(item.get("item_id", ""))
-		if str(GameState.staff_item_info(id).get("slot", "")) == "Office" and not GameState.staff_item_is_instant(id):
+		if str(RunStaffDay.staff_item_info(GameState, id).get("slot", "")) == "Office" and not RunStaffDay.staff_item_is_instant(GameState, id):
 			ids.append(id)
 	return ids
 
 
 func test_the_box_holds_as_many_items_as_the_balance_row_says_and_hours_add_up() -> void:
-	var slots := GameState.staff_office_slots()
+	var slots := RunStaffDay.staff_office_slots(GameState)
 	assert_gt(slots, 1, "more than one place")
 	var hours_items: Array[String] = []
 	for id in _office_item_ids():
-		if str(GameState.staff_item_info(id)["effect"]) == "HOURS_ALL":
+		if str(RunStaffDay.staff_item_info(GameState, id)["effect"]) == "HOURS_ALL":
 			hours_items.append(id)
 	assert_gt(hours_items.size(), 1, "the data has two hour items for the whole office")
 	for id in hours_items:
 		GameState.inventory[id] = 1
-	GameState.staff_ensure_day()
-	var before := GameState.staff_office_hours()
+	RunStaffDay.staff_ensure_day(GameState)
+	var before := RunStaffDay.staff_office_hours(GameState)
 	for id in hours_items.slice(0, slots):
-		assert_eq(GameState.staff_assign_item(id, GameState.OFFICE_BOX), "", id)
+		assert_eq(RunStaffDay.staff_assign_item(GameState, id, GameState.OFFICE_BOX), "", id)
 	var added := 0
 	for id in hours_items.slice(0, slots):
-		added += int(GameState.staff_item_info(id)["value"])
-	assert_eq(GameState.staff_office_hours(), before + added, "every placed item adds its hours")
+		added += int(RunStaffDay.staff_item_info(GameState, id)["value"])
+	assert_eq(RunStaffDay.staff_office_hours(GameState), before + added, "every placed item adds its hours")
 	GameState.inventory[hours_items[0]] = 5
-	assert_eq(GameState.staff_item_refusal(hours_items[0], GameState.OFFICE_BOX), StaffTasks.REFUSE_OFFICE_FULL, "the next one is refused as full")
+	assert_eq(RunStaffDay.staff_item_refusal(GameState, hours_items[0], GameState.OFFICE_BOX), StaffTasks.REFUSE_OFFICE_FULL, "the next one is refused as full")
 
 
 func test_taking_out_one_item_leaves_the_other() -> void:
@@ -132,10 +132,10 @@ func test_taking_out_one_item_leaves_the_other() -> void:
 	assert_gte(ids.size(), 2)
 	GameState.inventory[ids[0]] = 1
 	GameState.inventory[ids[1]] = 1
-	GameState.staff_ensure_day()
-	GameState.staff_assign_item(ids[0], GameState.OFFICE_BOX)
-	GameState.staff_assign_item(ids[1], GameState.OFFICE_BOX)
-	GameState.staff_unassign_item(GameState.OFFICE_BOX, ids[0])
+	RunStaffDay.staff_ensure_day(GameState)
+	RunStaffDay.staff_assign_item(GameState, ids[0], GameState.OFFICE_BOX)
+	RunStaffDay.staff_assign_item(GameState, ids[1], GameState.OFFICE_BOX)
+	RunStaffDay.staff_unassign_item(GameState, GameState.OFFICE_BOX, ids[0])
 	assert_eq(GameState.staff_office_items, [ids[1]] as Array[String])
 
 
@@ -154,7 +154,7 @@ func test_the_box_is_drawn_divided_in_two_and_only_the_first_place_has_words() -
 	var empty_row := StaffAssignmentsView._office_box({"popup": _ignore})
 	autofree(empty_row)
 	var boxes := empty_row.find_children("*", "TaskBox", true, false)
-	assert_eq(boxes.size(), GameState.staff_office_slots(), "one box per place")
+	assert_eq(boxes.size(), RunStaffDay.staff_office_slots(GameState), "one box per place")
 	var words := 0
 	for box in boxes:
 		for label in box.find_children("*", "Label", true, false):
@@ -181,7 +181,7 @@ func test_each_office_box_place_is_a_square_and_the_item_fills_it() -> void:
 	await get_tree().process_frame
 	await get_tree().process_frame
 	var boxes := row.find_children("*", "TaskBox", true, false)
-	assert_eq(boxes.size(), GameState.staff_office_slots())
+	assert_eq(boxes.size(), RunStaffDay.staff_office_slots(GameState))
 	for box in boxes:
 		assert_gt((box as Control).size.x, 100.0)
 		assert_almost_eq((box as Control).size.y, (box as Control).size.x, 2.0, "square")
@@ -199,7 +199,7 @@ func test_each_office_box_place_is_a_square_and_the_item_fills_it() -> void:
 func test_the_uses_left_sit_on_a_second_row_without_a_leading_separator() -> void:
 	var with_uses := ""
 	for id in _office_item_ids():
-		if int(GameState.staff_item_info(id).get("uses", 1)) > 1:
+		if int(RunStaffDay.staff_item_info(GameState, id).get("uses", 1)) > 1:
 			with_uses = id
 			GameState.inventory[id] = 1
 			break
@@ -211,7 +211,7 @@ func test_the_uses_left_sit_on_a_second_row_without_a_leading_separator() -> voi
 	var uses := chip.find_child("FillUses", true, false) as Label
 	assert_not_null(uses, "a second row for the uses left")
 	assert_false(uses.text.begins_with("·"), "no separator left hanging at the start")
-	assert_string_contains(uses.text, str(GameState.item_uses_left(with_uses)))
+	assert_string_contains(uses.text, str(RunInventory.item_uses_left(GameState, with_uses)))
 	for label in chip.find_children("*", "Label", true, false):
 		if label != uses:
 			assert_false((label as Label).text.contains("·"), "the description row carries no separator either")

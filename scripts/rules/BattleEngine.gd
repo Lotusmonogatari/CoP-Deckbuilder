@@ -202,7 +202,7 @@ func setup(config: Dictionary) -> bool:
 	state.guard_cap = int(_rules.get("guard_cap", 5))
 
 	# Items used before this stage began — a Coffee from the Office, or a
-	# level buff still running (GameState.take_item_bonuses_for_stage()).
+	# level buff still running (RunInventory.take_item_bonuses_for_stage()).
 	# { "ENERGY": 1, "DRAW": 2, ... }; applied before energy is handed out
 	# and the opening hand is dealt, so both already include them.
 	var item_bonuses: Dictionary = config.get("item_bonuses", {})

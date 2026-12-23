@@ -63,7 +63,7 @@ static func for_move(opponent: Dictionary, verb: String, stage_id: String, turn:
 		# (2026-11-04, Cameron; MemberStance.gd).
 		var bill: Dictionary = DataDB.get_subject(bill_id)
 		var allowed := MemberStance.sides(opponent, bill, DataDB.parties,
-			BillStance.sides(bill, DataDB.law_effects, GameState._party_tier_booster_ids()),
+			BillStance.sides(bill, DataDB.law_effects, RunStance._party_tier_booster_ids(GameState)),
 			Levers.whole("member_stance_split_party_abstain_percent"),
 			_player_side(bill_id))
 		# The shared demanding-ally lines fit any bill, so they are kept to a share of an
@@ -124,7 +124,7 @@ static func for_move(opponent: Dictionary, verb: String, stage_id: String, turn:
 static func _player_side(bill_id: String) -> String:
 	if str(GameState.bill_stance.get("bill_id", "")) != bill_id:
 		return ""
-	return MemberStance.player_side_for(GameState.stance_lean())
+	return MemberStance.player_side_for(RunStance.stance_lean(GameState))
 
 
 ## Which of `lines` to say, and records it in `said` ({text: order said}).

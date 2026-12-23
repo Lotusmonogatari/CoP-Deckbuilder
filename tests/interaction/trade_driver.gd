@@ -51,7 +51,7 @@ func _start_trade_level() -> bool:
 		return false
 	GameState.booster_standing[str(PatronLevel.patron_bill(_bill_id)["organization"])] = 80
 	GameState.meta["Funds"] = 20000
-	if not GameState.start_patron_level(_bill_id):
+	if not RunPatron.start_patron_level(GameState, _bill_id):
 		_fail("the patron level would not start")
 		return false
 	while str(GameState.level_runner.current_stage().get("stage_id", "")) != LobbyistTrade.TRADE_STAGE:
@@ -72,7 +72,7 @@ func _run() -> void:
 		_finish()
 		return
 	print("  opened the trade screen for %s" % _bill_id)
-	var trade := GameState.current_trade()
+	var trade := RunTrade.current_trade(GameState)
 	var question: Label = screen.get_node("%QuestionLabel")
 	if not str(question.text).contains(str(trade["lobbyist_name"])):
 		_fail("the offer does not name the lobbyist: '%s'" % question.text)
@@ -193,7 +193,7 @@ func _run() -> void:
 		_fail("refusing did not show a result")
 	else:
 		print("  refused: %s" % str(screen.get_node("%OutcomeBody").text).left(100))
-	if not bool(GameState.current_trade().get("done", false)):
+	if not bool(RunTrade.current_trade(GameState).get("done", false)):
 		_fail("the refusal was not recorded")
 	_finish()
 

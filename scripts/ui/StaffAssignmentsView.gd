@@ -32,7 +32,7 @@ const OFFICE_PLACE_SHARE := 0.7
 static func rows(handlers: Dictionary, with_confirm: bool = true) -> Array[Control]:
 	var out: Array[Control] = []
 	var look := OfficeFrameStyles.look()
-	var members := GameState.staff_members()
+	var members := RunStaffPay.staff_members(GameState)
 	if GameState.staff_day_pool.is_empty():
 		out.append(UiKit.line(Text.say("assign.no_tasks")))
 		if members.is_empty():
@@ -47,11 +47,11 @@ static func rows(handlers: Dictionary, with_confirm: bool = true) -> Array[Contr
 		out.append(UiKit.heading(Text.say("assign.tray_heading")))
 		out.append(_tray({}, handlers))
 		out.append(UiKit.heading(Text.say("assign.projection_heading")))
-		for line: String in projection_lines(GameState.staff_projection(), GameState.staff_day_pool):
+		for line: String in projection_lines(RunStaffDay.staff_projection(GameState), GameState.staff_day_pool):
 			out.append(UiKit.line(line))
 		return out
 
-	var projection := GameState.staff_projection()
+	var projection := RunStaffDay.staff_projection(GameState)
 	var fits := {}
 	for line: Dictionary in projection["lines"]:
 		fits[str(line["uid"])] = str(line["fit"])
@@ -84,7 +84,7 @@ static func rows(handlers: Dictionary, with_confirm: bool = true) -> Array[Contr
 	out.append(items_card)
 	var office_card := OfficeFrameStyles.card(look, Text.say("assign.office_heading"))
 	office_card.name = "OfficeBoxCard"
-	office_card.get_node("Column").add_child(UiKit.line(Text.say("assign.office_hint", {"count": GameState.staff_office_slots()}), "SmallLabel"))
+	office_card.get_node("Column").add_child(UiKit.line(Text.say("assign.office_hint", {"count": RunStaffDay.staff_office_slots(GameState)}), "SmallLabel"))
 	office_card.get_node("Column").add_child(_office_box(handlers))
 	out.append(office_card)
 
@@ -140,7 +140,7 @@ static func gift_scene(scene: Dictionary) -> Control:
 
 
 static func confirm_button(handlers: Dictionary) -> Button:
-	var confirm := UiKit.action_button(Text.say("assign.confirm"), GameState.staff_confirm_refusal(), handlers["confirm"], 110.0)
+	var confirm := UiKit.action_button(Text.say("assign.confirm"), RunStaffDay.staff_confirm_refusal(GameState), handlers["confirm"], 110.0)
 	confirm.name = "ConfirmDayButton"
 	return confirm
 
@@ -189,12 +189,12 @@ static func item_caption(item: Dictionary, free: int = -1, with_tail: bool = tru
 
 ## The same card info for one item id (a placed item).
 static func _item_info(item_id: String) -> Dictionary:
-	var info := GameState.staff_item_info(item_id)
+	var info := RunStaffDay.staff_item_info(GameState, item_id)
 	var item := DataDB.get_shop_item(item_id)
 	return {"item_id": item_id, "name": str(item.get("name", item_id)), "effect": str(info["effect"]),
 		"slot": str(info["slot"]), "value": int(info["value"]), "target": str(info["target"]),
-		"hours": GameState.staff_item_hours(item_id),
-		"uses": int(info.get("uses", 1)), "uses_left": GameState.item_uses_left(item_id),
+		"hours": RunStaffDay.staff_item_hours(GameState, item_id),
+		"uses": int(info.get("uses", 1)), "uses_left": RunInventory.item_uses_left(GameState, item_id),
 		"icon": str(item.get("icon", "")) if item.get("icon") != null else ""}
 
 
@@ -207,7 +207,7 @@ static func _items_row(handlers: Dictionary) -> Control:
 	flow.add_theme_constant_override("v_separation", 12)
 	flow.custom_minimum_size = Vector2(UiKit.LINE_WIDTH + 200, 0)
 	var any := false
-	for item: Dictionary in GameState.staff_usable_items():
+	for item: Dictionary in RunStaffDay.staff_usable_items(GameState):
 		any = true
 		var chip := TaskChip.new()
 		chip.setup_item(str(item["item_id"]), str(item["name"]), str(item["icon"]),
@@ -240,7 +240,7 @@ static func _office_box(handlers: Dictionary) -> Control:
 	row.add_theme_constant_override("separation", 12)
 	var placed := GameState.staff_office_items
 	# The places are 30% smaller than half the row each, and sit centred: a spacer takes the rest, half each side.
-	var slots := GameState.staff_office_slots()
+	var slots := RunStaffDay.staff_office_slots(GameState)
 	var share := OFFICE_PLACE_SHARE / float(slots)
 	row.add_child(_row_spacer((1.0 - OFFICE_PLACE_SHARE) / 2.0))
 	for slot in slots:
@@ -316,7 +316,7 @@ static func _chip(entry: Dictionary, frame: Color, compact: bool, handlers: Dict
 	var task := StaffTasks.task_for(DataDB.staff_tasks, str(entry.get("task_id", "")))
 	var chip := TaskChip.new()
 	chip.setup(str(entry["uid"]), str(entry.get("title", "")), str(task.get("icon", "")),
-		int(task.get("blocks", 1)), frame, compact, not GameState.staff_day_confirmed and not GameState.staff_members().is_empty(),
+		int(task.get("blocks", 1)), frame, compact, not GameState.staff_day_confirmed and not RunStaffPay.staff_members(GameState).is_empty(),
 		_family_of(task) if compact else "")
 	chip.theme = card_theme()
 	chip.tapped.connect(handlers["popup"])
@@ -357,14 +357,14 @@ static func _staff_card(member: Dictionary, projection: Dictionary, fits: Dictio
 	name_button.pressed.connect(handlers["profile"].bind(staff_id))
 	column.add_child(name_button)
 	column.add_child(UiKit.line(Text.say("assign.role_line", {"role": str(member["role"]), "tier": int(member["tier"])})))
-	var loyalty := GameState.staff_loyalty_of(staff_id)
+	var loyalty := RunStaffPay.staff_loyalty_of(GameState, staff_id)
 	var today := int((projection["loyalty"] as Dictionary).get(staff_id, 0))
 	column.add_child(UiKit.line(Text.say("assign.loyalty_line", {"word": StaffLoyaltyView.word_text(loyalty),
 		"count": "%+d" % today})))
 	column.add_child(StaffLoyaltyView.bar(loyalty))
 
-	var used := GameState.staff_blocks_used(staff_id)
-	var total := GameState.staff_day_hours(staff_id)
+	var used := RunStaffDay.staff_blocks_used(GameState, staff_id)
+	var total := RunStaffDay.staff_day_hours(GameState, staff_id)
 	column.add_child(UiKit.line(Text.say("assign.blocks_line", {"used": used, "total": total})))
 	column.add_child(blocks_bar(used, total))
 
@@ -586,13 +586,13 @@ static func popup_rows(uid: String, handlers: Dictionary) -> Array[Control]:
 	var strip := HBoxContainer.new()
 	strip.name = "StaffStrip"
 	strip.add_theme_constant_override("separation", 14)
-	for member: Dictionary in GameState.staff_members():
+	for member: Dictionary in RunStaffPay.staff_members(GameState):
 		var staff_id := str(member["staff_id"])
 		var note := ""
 		if staff_id == holder:
 			note = Text.say("assign.tile_has_it")
 		else:
-			match GameState.staff_assign_refusal(uid, staff_id):
+			match RunStaffDay.staff_assign_refusal(GameState, uid, staff_id):
 				StaffTasks.REFUSE_LOCKED:
 					note = Text.say("assign.tile_locked")
 				StaffTasks.REFUSE_BLOCKS:
@@ -715,15 +715,15 @@ static func item_popup_rows(item_id: String, handlers: Dictionary) -> Array[Cont
 	out.append(UiKit.line(item_description(item_id)))
 	if int(info["uses"]) > 1:
 		out.append(UiKit.line(Text.say("assign.item_uses_line", {"left": int(info["uses_left"]), "full": int(info["uses"])})))
-	var instant := GameState.staff_item_is_instant(item_id)
+	var instant := RunStaffDay.staff_item_is_instant(GameState, item_id)
 	var rule := Text.say("assign.use_instant_rule") if instant else (
-		Text.say("assign.office_one_rule", {"count": GameState.staff_office_slots()}) if str(info["slot"]) == "Office"
+		Text.say("assign.office_one_rule", {"count": RunStaffDay.staff_office_slots(GameState)}) if str(info["slot"]) == "Office"
 		else Text.say("assign.item_one_each"))
 	out.append(UiKit.line(rule))
 
 	if instant:
 		var why := ""
-		match GameState.staff_item_refusal(item_id, GameState.OFFICE_BOX):
+		match RunStaffDay.staff_item_refusal(GameState, item_id, GameState.OFFICE_BOX):
 			StaffTasks.REFUSE_LOCKED:
 				why = Text.say("assign.tile_locked")
 			StaffTasks.REFUSE_ITEM_NONE:
@@ -741,7 +741,7 @@ static func item_popup_rows(item_id: String, handlers: Dictionary) -> Array[Cont
 	if str(info["slot"]) == "Office":
 		var holder := GameState.staff_office_items.has(item_id)
 		var refusal := ""
-		match GameState.staff_item_refusal(item_id, GameState.OFFICE_BOX):
+		match RunStaffDay.staff_item_refusal(GameState, item_id, GameState.OFFICE_BOX):
 			StaffTasks.REFUSE_LOCKED:
 				refusal = Text.say("assign.tile_locked")
 			StaffTasks.REFUSE_OFFICE_FULL:
@@ -766,10 +766,10 @@ static func item_popup_rows(item_id: String, handlers: Dictionary) -> Array[Cont
 	var strip := HBoxContainer.new()
 	strip.name = "StaffStrip"
 	strip.add_theme_constant_override("separation", 14)
-	for member: Dictionary in GameState.staff_members():
+	for member: Dictionary in RunStaffPay.staff_members(GameState):
 		var staff_id := str(member["staff_id"])
 		var note := ""
-		match GameState.staff_item_refusal(item_id, staff_id):
+		match RunStaffDay.staff_item_refusal(GameState, item_id, staff_id):
 			StaffTasks.REFUSE_LOCKED:
 				note = Text.say("assign.tile_locked")
 			StaffTasks.REFUSE_ITEM_HAVE:
@@ -788,7 +788,7 @@ static func item_popup_rows(item_id: String, handlers: Dictionary) -> Array[Cont
 ## One sentence on what an item does, from its Shop columns.
 static func item_description(item_id: String) -> String:
 	var info := _item_info(item_id)
-	var days := int(GameState.staff_item_info(item_id).get("days", 1))
+	var days := int(RunStaffDay.staff_item_info(GameState, item_id).get("days", 1))
 	match str(info["effect"]):
 		"HOURS":
 			return Text.say("assign.item_effect_one" if int(info["hours"]) == 1 else "assign.item_effect_many", {"hours": int(info["hours"])})

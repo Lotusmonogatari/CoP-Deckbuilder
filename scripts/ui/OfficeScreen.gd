@@ -457,7 +457,7 @@ func _install_room_objects() -> void:
 ## seal in Woodblock). The button, its name and its handler are the same in every style.
 func _dress_docket() -> void:
 	if _start_button.has_node("DocketHours"):
-		(_start_button.get_node("DocketHours") as Label).text = GameState.hours_left_line()
+		(_start_button.get_node("DocketHours") as Label).text = RunCalendar.hours_left_line(GameState)
 		return
 	var style := UiStyle.current()
 	_start_button.custom_minimum_size.y = 160.0
@@ -473,7 +473,7 @@ func _dress_docket() -> void:
 	var sub := Label.new()
 	sub.name = "DocketHours"
 	sub.theme_type_variation = &"SmallLabel"
-	sub.text = GameState.hours_left_line()
+	sub.text = RunCalendar.hours_left_line(GameState)
 	sub.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	sub.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	sub.set_anchors_preset(Control.PRESET_BOTTOM_WIDE)
@@ -526,8 +526,8 @@ func _build() -> void:
 	# Woodblock: a wave band along the foot of the Office, above the news ticker (P9 review).
 	StyleMarks.add_wave_band(self, 64.0, 56.0)
 	StyleMarks.add_print_frame(_portrait)
-	GameState.staff_day_sync()   # a staff day that has ended is settled before the screen draws
-	GameState.staff_ensure_day()  # and today's tasks are delivered, whether or not anyone is hired
+	RunStaffDay.staff_day_sync(GameState)   # a staff day that has ended is settled before the screen draws
+	RunStaffDay.staff_ensure_day(GameState)  # and today's tasks are delivered, whether or not anyone is hired
 	# Whose office it is. A placeholder name until the protagonist is cast,
 	# but a named desk reads better than an anonymous one.
 	var player := DataDB.player
@@ -728,15 +728,15 @@ func _refresh_calendar() -> void:
 	if _week_button == null:
 		return
 	var mid_level := GameState.is_in_level()
-	if GameState.in_weekend():
+	if RunCalendar.in_weekend(GameState):
 		_week_button.text = Text.say("office.go_home")
 		_week_button.visible = not mid_level
-	elif GameState.work_week_is_full():
+	elif RunCalendar.work_week_is_full(GameState):
 		# No hours left: the choice (weekend or home) stays one tap away even if
 		# its pop-up was missed (2026-11-02).
 		_week_button.text = Text.say("office.week_over_button")
 		_week_button.visible = not mid_level
-	elif GameState.can_end_work_week_early():
+	elif RunCalendar.can_end_work_week_early(GameState):
 		_week_button.text = Text.say("office.end_work_week")
 		_week_button.visible = not mid_level
 	else:
@@ -746,14 +746,14 @@ func _refresh_calendar() -> void:
 
 
 func _on_week_button_pressed() -> void:
-	if GameState.in_weekend():
+	if RunCalendar.in_weekend(GameState):
 		_go_home()
 		return
-	if GameState.work_week_is_full():
+	if RunCalendar.work_week_is_full(GameState):
 		_show_week_over_if_due()
 		return
 	var rows: Array[Control] = [UiKit.line(Text.say("office.end_work_week_body",
-		{"hours": GameState.work_hours_left(), "count": GameState.work_hours_left()}))]
+		{"hours": RunCalendar.work_hours_left(GameState), "count": RunCalendar.work_hours_left(GameState)}))]
 	_week_confirm_panel.open(Text.say("office.end_work_week_title"), rows,
 		Text.say("office.end_work_week_yes"))
 
@@ -783,7 +783,7 @@ var _day_seen := -1
 
 
 func _today() -> int:
-	return WeekCalendar.today_number(GameState.calendar, GameState.calendar_config())
+	return WeekCalendar.today_number(GameState.calendar, RunCalendar.calendar_config(GameState))
 
 
 func _check_new_day() -> void:
@@ -799,7 +799,7 @@ func _check_new_day() -> void:
 
 
 func _check_week_over() -> void:
-	if _building or _week_over_panel.visible or GameState.is_in_level() or not GameState.work_week_is_full():
+	if _building or _week_over_panel.visible or GameState.is_in_level() or not RunCalendar.work_week_is_full(GameState):
 		return
 	for child in get_children():
 		if child is Overlay and child != _week_over_panel and (child as Overlay).visible:
@@ -869,7 +869,7 @@ func _apply_ui_style_veils() -> void:
 
 
 func _show_week_over_if_due() -> void:
-	if GameState.is_in_level() or not GameState.work_week_is_full():
+	if GameState.is_in_level() or not RunCalendar.work_week_is_full(GameState):
 		return
 	# Cameron (2026-12-03): the pop-up opens straight on the End of Week Payments; the title, the "work week is over" line and the
 	# "if you pay dues and go home" heading are gone (the tag says "Week's end" and the two buttons are the choice).
@@ -879,7 +879,7 @@ func _show_week_over_if_due() -> void:
 	var open_items := _week_decision_lines()
 	if not open_items.is_empty():
 		rows.append(DecisionBlock.make(OfficeFrameStyles.look(), Text.say("weekend.decisions_heading"), open_items,
-			PopupCardStyles.ALARM if int(GameState.week_end_preview()["short"]) > 0 else PopupCardStyles.ACCENT))
+			PopupCardStyles.ALARM if int(RunWeekEnd.week_end_preview(GameState)["short"]) > 0 else PopupCardStyles.ACCENT))
 	var weekend := Button.new()
 	weekend.name = "WorkWeekendButton"
 	weekend.custom_minimum_size = Vector2(0, 110)
@@ -897,11 +897,11 @@ func _show_week_over_if_due() -> void:
 
 
 ## What "Pay Party Dues and Go Home" will cost and pay, before the player chooses (Information
-## Standard 1; panel P4, 2026-11-17). Every number comes from GameState.week_end_preview(),
+## Standard 1; panel P4, 2026-11-17). Every number comes from RunWeekEnd.week_end_preview(),
 ## which uses the functions that settle the week, so the preview is the charge.
 func _week_cost_rows() -> Array[Control]:
 	var out: Array[Control] = []
-	var preview := GameState.week_end_preview()
+	var preview := RunWeekEnd.week_end_preview(GameState)
 	var dues: Dictionary = preview["dues"]
 	var staff: Dictionary = preview["staff"]
 	var funds: Dictionary = preview["funds"]
@@ -920,10 +920,10 @@ func _week_cost_rows() -> Array[Control]:
 ## when nothing is. Numbers come from the same preview the bill uses.
 func _week_decision_lines() -> Array[Control]:
 	var out: Array[Control] = []
-	var preview := GameState.week_end_preview()
+	var preview := RunWeekEnd.week_end_preview(GameState)
 	var staff: Dictionary = preview["staff"]
-	if GameState.weekly_directive_active():
-		var directive := GameState.weekly_directive_view()
+	if RunDirective.weekly_directive_active(GameState):
+		var directive := RunDirective.weekly_directive_view(GameState)
 		out.append(UiKit.line(Text.say("directive.progress_on_track" if bool(directive["on_track"]) else "directive.progress",
 			{"booster": str(directive["booster"]), "moved": "%+d" % int(directive["moved"]), "target": "%+d" % int(directive["target"])})))
 	if int(preview["short"]) > 0:
@@ -944,7 +944,7 @@ func _week_decision_lines() -> Array[Control]:
 ## The breakdown behind the Office's End of Week Payments box.
 func _show_week_payments() -> void:
 	Haptics.confirm()
-	var rows := WeekPaymentsView.rows(GameState.week_end_preview(), false)
+	var rows := WeekPaymentsView.rows(RunWeekEnd.week_end_preview(GameState), false)
 	_payments_panel.open(Text.say("office.week_payments_title"), rows)
 
 
@@ -960,24 +960,24 @@ func _on_work_weekend() -> void:
 func _show_campaign_card_if_due() -> bool:
 	if GameState.is_in_level() or _campaign_card_panel == null:
 		return false
-	var cycle := GameState.selection_due()
+	var cycle := RunCampaign.selection_due(GameState)
 	if not cycle.is_empty():
-		var result := GameState.take_selection(cycle)
+		var result := RunCampaign.take_selection(GameState, cycle)
 		SaveManager.autosave()
 		CampaignLook.begin()
 		_campaign_card_panel.open_card(CampaignCards.selection_config(result), Text.say("event.continue"))
 		CampaignLook.end()
 		return true
-	var due := GameState.election_due()
+	var due := RunCampaign.election_due(GameState)
 	if not due.is_empty():
 		if str(due["kind"]) == "seated":
-			GameState.settle_election(due)   # a seated player's Election Day shows nothing more yet (ElectionOutcome is a stub)
+			RunCampaign.settle_election(GameState, due)   # a seated player's Election Day shows nothing more yet (ElectionOutcome is a stub)
 			SaveManager.autosave()
 		else:
 			_campaign_end_panel.open_card(CampaignCards.end_config(str(due["kind"])), Text.say("resign.to_title"))
 			return true
-	if GameState.poll_due():
-		var poll := GameState.take_poll()
+	if RunCampaign.poll_due(GameState):
+		var poll := RunCampaign.take_poll(GameState)
 		SaveManager.autosave()
 		CampaignLook.begin()
 		_campaign_card_panel.open_card(CampaignCards.poll_config(poll), Text.say("event.continue"))
@@ -990,13 +990,13 @@ func _show_campaign_card_if_due() -> bool:
 ## card: what is asked, and what meeting or missing it pays, all before the player acts. True when a card went up. Each is read once and
 ## closes into a fresh build, which checks for the next thing owed.
 func _show_directive_if_unseen() -> bool:
-	GameState.ensure_weekly_directive()
+	RunDirective.ensure_weekly_directive(GameState)
 	# Real-click tests switch the card off with COP_NO_DIRECTIVE_CARD (some of them turn chance events on, and the card would stand in
 	# front of the scene they are about); directive_card_test turns it on.
-	if GameState.is_in_level() or _directive_panel == null or not GameState.weekly_directive_unseen() or OS.has_environment("COP_NO_DIRECTIVE_CARD"):
+	if GameState.is_in_level() or _directive_panel == null or not RunDirective.weekly_directive_unseen(GameState) or OS.has_environment("COP_NO_DIRECTIVE_CARD"):
 		return false
-	var view := GameState.weekly_directive_view()
-	if GameState.weekly_directive_cue_unseen():
+	var view := RunDirective.weekly_directive_view(GameState)
+	if RunDirective.weekly_directive_cue_unseen(GameState):
 		var picture := PlaceholderArt.new()
 		picture.name = "WhipPicture"
 		picture.kind = PlaceholderArt.Kind.CHARACTER
@@ -1016,8 +1016,8 @@ func _show_directive_if_unseen() -> bool:
 	var target := int(view["target"])
 	var body: Array[Control] = [
 		UiKit.line(Text.say("directive.target_up" if target > 0 else "directive.target_down", {"booster": str(view["booster"]), "count": absi(target)})),
-		UiKit.line(Text.say("directive.if_met", {"effects": GameState.weekly_directive_effects_text(view["reward"])}), "SmallLabel"),
-		UiKit.line(Text.say("directive.if_missed", {"effects": GameState.weekly_directive_effects_text(view["penalty"])}), "SmallLabel"),
+		UiKit.line(Text.say("directive.if_met", {"effects": RunDirective.weekly_directive_effects_text(GameState, view["reward"])}), "SmallLabel"),
+		UiKit.line(Text.say("directive.if_missed", {"effects": RunDirective.weekly_directive_effects_text(GameState, view["penalty"])}), "SmallLabel"),
 	]
 	_directive_panel.open_card({"tag": Text.say("directive.tag"), "tag_kind": PopupCardStyles.ACCENT, "title": Text.say("directive.title"),
 		"body": body}, Text.say("directive.understood"))
@@ -1027,10 +1027,10 @@ func _show_directive_if_unseen() -> bool:
 ## A Directive card is read: the cue card leads to the information card, and that one is the end of it. The Office builds again to
 ## show the next card or to check for the next thing owed.
 func _on_directive_read() -> void:
-	if GameState.weekly_directive_cue_unseen():
-		GameState.mark_weekly_directive_cue_seen()
+	if RunDirective.weekly_directive_cue_unseen(GameState):
+		RunDirective.mark_weekly_directive_cue_seen(GameState)
 	else:
-		GameState.mark_weekly_directive_seen()
+		RunDirective.mark_weekly_directive_seen(GameState)
 	SaveManager.autosave()
 	_build.call_deferred()
 
@@ -1040,16 +1040,16 @@ func _on_directive_read() -> void:
 func _show_blunder_if_any() -> bool:
 	if GameState.is_in_level() or _blunder_panel == null or GameState.blunder_cards.is_empty():
 		return false
-	var loss := GameState.blunder_loss_preview()
+	var loss := RunAwareness.loss_preview(GameState)
 	var body: Array[Control] = [UiKit.line(Text.say("blunder.body", {"amount": maxi(int(loss["district"]), int(loss["national"]))}))]
 	if int(loss["district"]) <= 0 and int(loss["national"]) <= 0:
 		body.append(UiKit.line(Text.say("blunder.floor"), "SmallLabel"))
 	var buttons: Array[Control] = []
-	var spokesperson := GameState.blunder_spokesperson()
+	var spokesperson := RunAwareness.spokesperson(GameState)
 	if spokesperson.is_empty():
 		body.append(UiKit.line(Text.say("blunder.no_spokesperson"), "SmallLabel"))
 	else:
-		var why := GameState.blunder_cancel_refusal()
+		var why := RunAwareness.cancel_refusal(GameState)
 		var cancel := UiKit.action_button(Text.say("blunder.cancel", {"spokesperson": str(spokesperson["name"]), "price": int(spokesperson["price"])}), why,
 			_on_blunder_choice.bind(true), 100.0)
 		cancel.name = "BlunderCancel"
@@ -1064,7 +1064,7 @@ func _show_blunder_if_any() -> bool:
 
 ## The player's answer: settle it, then show what happened on the same card.
 func _on_blunder_choice(cancel: bool) -> void:
-	var done := GameState.resolve_blunder(cancel)
+	var done := RunAwareness.resolve_blunder(GameState, cancel)
 	SaveManager.autosave()
 	_refresh_resources()
 	if not bool(done["ok"]):
@@ -1087,9 +1087,9 @@ func _on_blunder_card_done() -> void:
 ## with its price (a grey button says why it cannot be pressed). True when a card went up.
 func _show_accusation_if_any() -> bool:
 	# Real-click tests switch the card off with COP_NO_ACCUSATION_CARD (a low Reputation queues one at every week's end); only accusation_card_test turns it on.
-	if GameState.is_in_level() or _accusation_panel == null or OS.has_environment("COP_NO_ACCUSATION_CARD") or GameState.accusation_next().is_empty():
+	if GameState.is_in_level() or _accusation_panel == null or OS.has_environment("COP_NO_ACCUSATION_CARD") or RunAccusations.accusation_next(GameState).is_empty():
 		return false
-	var view := GameState.accusation_view()
+	var view := RunAccusations.accusation_view(GameState)
 	var is_rumor := str(view["kind"]) == Accusations.RUMOR
 	var body: Array[Control] = []
 	# The accuser's face tops the card (2026-12-13): the person is the hero of the scene, the words sit below.
@@ -1144,7 +1144,7 @@ func _accusation_option_text(option: Dictionary) -> String:
 
 ## The player's answer: settle it, then show what came of it on the same card.
 func _on_accusation_choice(option: String) -> void:
-	var done := GameState.resolve_accusation(option)
+	var done := RunAccusations.resolve_accusation(GameState, option)
 	SaveManager.autosave()
 	_refresh_resources()
 	if not bool(done["ok"]):
@@ -1164,7 +1164,7 @@ func _on_accusation_card_done() -> void:
 
 ## An open Rumor! is put back on a card from the Events screen, to be answered before it grows.
 func _on_open_rumor() -> void:
-	if GameState.reopen_rumor():
+	if RunAccusations.reopen_rumor(GameState):
 		_events_panel.close()
 		_show_accusation_if_any()
 
@@ -1209,13 +1209,13 @@ func _go_home() -> void:
 	go.name = "NewWeekGo"
 	go.text = Text.say("office.new_week_go")
 	go.pressed.connect(_new_week_panel.close)
-	_new_week_panel.open_frame(NewWeekReportView.frame(result, GameState.take_staff_report(), go), Text.say("ui.back"))
+	_new_week_panel.open_frame(NewWeekReportView.frame(result, RunStaffDay.take_staff_report(GameState), go), Text.say("ui.back"))
 
 
 # ---------------------------------------------------------------------------
 # Events (2026-10-23, Cameron): arranged from the Events list, or arriving on
 # their own after a level or a week end. Flavor text, a few fixed choices,
-# variable rewards (GameState.apply_event_choice).
+# variable rewards (RunEvents.apply_event_choice).
 
 func _show_events_list() -> void:
 	_show_events("here")
@@ -1241,7 +1241,7 @@ func _show_events(tab: String) -> void:
 	else:
 		rows.append(_ground_line(Text.say("event.list_hint"), look))
 		# The whip's weekly Directive, with how far the standing has moved so far (Cameron, 2026-11-30).
-		var directive := GameState.weekly_directive_view()
+		var directive := RunDirective.weekly_directive_view(GameState)
 		if not directive.is_empty():
 			rows.append(EventsView.directive_card(look, directive))
 		if not coming.is_empty():
@@ -1249,7 +1249,7 @@ func _show_events(tab: String) -> void:
 		# Optional Decision! scenes open now: opened from here, at their own office (phase 4).
 		for entry: Dictionary in EventsModel.optional_rows():
 			rows.append(EventsView.optional_card(look, entry, _on_open_optional))
-		var open_rumor := GameState.open_rumor_status()
+		var open_rumor := RunAccusations.open_rumor_status(GameState)
 		if not open_rumor.is_empty():
 			rows.append(EventsView.rumor_card(look, open_rumor, _on_open_rumor))
 		var arrangeable := EventsModel.rows()
@@ -1274,7 +1274,7 @@ func _show_events(tab: String) -> void:
 
 ## An Optional Decision! scene is opened from the Events screen: nothing is charged to open it, and it shows like any scene.
 func _on_open_optional(event_id: String) -> void:
-	if not GameState.optional_scene_refusal(event_id).is_empty():
+	if not RunScenes.optional_scene_refusal(GameState, event_id).is_empty():
 		_show_events_list()
 		return
 	_events_panel.close()
@@ -1285,12 +1285,12 @@ func _on_open_optional(event_id: String) -> void:
 func _show_lapses_if_any() -> bool:
 	if GameState.is_in_level() or OS.has_environment("COP_NO_RANDOM_EVENTS"):
 		return false
-	var told := GameState.apply_scene_lapses()
+	var told := RunScenes.apply_scene_lapses(GameState)
 	if told.is_empty():
 		return false
 	var rows: Array[Control] = []
 	for entry: Dictionary in told:
-		rows.append(UiKit.heading(str(GameState.get_event(str(entry["event_id"])).get("title", ""))))
+		rows.append(UiKit.heading(str(RunScenes.get_event(GameState, str(entry["event_id"])).get("title", ""))))
 		rows.append(UiKit.line(Text.say("decision.lapsed_note"), "SmallLabel"))
 		if not str(entry["result_text"]).is_empty():
 			rows.append(UiKit.line(str(entry["result_text"])))
@@ -1308,7 +1308,7 @@ func _show_lapses_if_any() -> bool:
 
 
 func _on_arrange_event(event_id: String) -> void:
-	if not GameState.start_event(event_id):
+	if not RunEvents.start_event(GameState, event_id):
 		_show_events_list()
 		return
 	_events_panel.close()
@@ -1358,7 +1358,7 @@ func _picture_row(art_id: String) -> Control:
 func _show_followup_if_due() -> bool:
 	if GameState.is_in_level():
 		return false
-	var event_id := GameState.take_due_followup()
+	var event_id := RunPromises.take_due_followup(GameState)
 	if event_id.is_empty():
 		return false
 	_present_event(event_id, true)
@@ -1370,7 +1370,7 @@ func _show_followup_if_due() -> bool:
 func _show_activation_if_pending() -> bool:
 	if GameState.is_in_level() or OS.has_environment("COP_NO_RANDOM_EVENTS"):
 		return false
-	var next := GameState.next_activation()
+	var next := RunScenes.next_activation(GameState)
 	if next.is_empty():
 		return false
 	_chosen_level = next["level"] as Dictionary
@@ -1385,11 +1385,11 @@ func _show_dated_event_if_due() -> bool:
 		return true
 	if GameState.is_in_level() or OS.has_environment("COP_NO_RANDOM_EVENTS"):
 		return false
-	var event_id := GameState.due_dated_event()
+	var event_id := RunScenes.due_dated_event(GameState)
 	if event_id.is_empty():
 		return false
 	# A Dated event that belongs to one office opens the week there (two offices, 2026-11-20).
-	if GameState.arrive_for_event(GameState.get_event(event_id)):
+	if RunOffices.arrive_for_event(GameState, RunScenes.get_event(GameState, event_id)):
 		_apply_office_look()
 		_report.text = "%s\n%s" % [Text.say("travel.forced_move", {"place": TravelText.place_name(GameState.office_location)}), _report_text()]
 		_refresh_resources()
@@ -1403,9 +1403,9 @@ func _show_dated_event_if_due() -> bool:
 
 ## A random event may arrive now (never while a choice about the week is pending).
 func _show_random_event_if_due() -> void:
-	if GameState.is_in_level() or GameState.work_week_is_full():
+	if GameState.is_in_level() or RunCalendar.work_week_is_full(GameState):
 		return
-	var event_id := GameState.roll_random_event()
+	var event_id := RunEvents.roll_random_event(GameState)
 	if not event_id.is_empty():
 		_present_event(event_id, true)
 
@@ -1460,7 +1460,7 @@ func _show_moved_card(event_id: String) -> void:
 	go.pressed.connect(_on_moved_continue.bind(event_id))
 	var foot: Array[Control] = [go]
 	var meta := Text.say("event.coming_meta", {"day": EventsModel.weekday_name(WeekCalendar.today_number(GameState.calendar,
-		GameState.calendar_config())), "office": TravelText.level_badge(GameState.office_location), "hours": 0})
+		RunCalendar.calendar_config(GameState))), "office": TravelText.level_badge(GameState.office_location), "hours": 0})
 	_moved_panel.open_card({"tag": Text.say("popup.tag_moved"), "tag_kind": PopupCardStyles.ALARM, "meta": meta,
 		"title": TravelText.here_line(), "body": rows, "buttons": foot, "primary": 0})
 
@@ -1500,14 +1500,14 @@ func _on_moved_continue(event_id: String) -> void:
 	_moved_panel.close()
 	# An event the player has already answered is not shown again: a MOVED FOR YOU card left open underneath another
 	# showing of the same event used to bring it back after the answer (tester report, 2026-12-02).
-	if GameState.event_is_answered(event_id):
+	if RunScenes.event_is_answered(GameState, event_id):
 		return
 	_present_event(event_id, false)
 
 
 ## The first primary staff member and the line their role gives; {} when no one is hired.
 func _moved_speaker() -> Dictionary:
-	for member: Dictionary in GameState.staff_members():
+	for member: Dictionary in RunStaffPay.staff_members(GameState):
 		if not bool(member.get("primary", false)):
 			continue
 		var role := str(member.get("role", ""))
@@ -1528,7 +1528,7 @@ func _event_tag(event: Dictionary) -> String:
 
 ## A CAMPAIGN MOMENT!: a Decision! scene whose Card is Campaign (P20 phase C).
 func _is_campaign_moment(event: Dictionary) -> bool:
-	return CampaignMoments.is_campaign_card(GameState.decision_scene_of(str(event.get("event_id", ""))))
+	return CampaignMoments.is_campaign_card(RunScenes.decision_scene_of(GameState, str(event.get("event_id", ""))))
 
 
 ## Red for a calendar event (the spec's alarm colour), the accent for the rest.
@@ -1540,13 +1540,13 @@ func _event_tag_kind(event: Dictionary) -> String:
 
 ## A DECISION! event: a Dated one, or any Decision! scene (a follow-up is a scene whose event is not Dated).
 func _is_decision(event: Dictionary) -> bool:
-	return str(event.get("trigger", "")) == "Dated" or not GameState.decision_scene_of(str(event.get("event_id", ""))).is_empty()
+	return str(event.get("trigger", "")) == "Dated" or not RunScenes.decision_scene_of(GameState, str(event.get("event_id", ""))).is_empty()
 
 
 ## The event screen: its title, flavor text and one button per choice, on the pop-up card (P14, 2026-11-20): the choices are
 ## the card's foot, so they stay in view while the story scrolls.
 func _present_event(event_id: String, arrived: bool, keep_picture: bool = false) -> void:
-	var event := GameState.get_event(event_id)
+	var event := RunScenes.get_event(GameState, event_id)
 	if event.is_empty():
 		return
 	var rows: Array[Control] = []
@@ -1555,7 +1555,7 @@ func _present_event(event_id: String, arrived: bool, keep_picture: bool = false)
 	# comes up and kept for its result screen (and when Back returns to it from
 	# a level's briefing).
 	# A Decision! scene's own pictures come first; with none, the event's Image cell (the fallback chain in the scheme).
-	var scene := GameState.decision_scene_of(event_id)
+	var scene := RunScenes.decision_scene_of(GameState, event_id)
 	var scene_pictures := DecisionScenes.pictures(scene)
 	var picture_cell: Variant = "; ".join(scene_pictures) if not scene_pictures.is_empty() else event.get("image")
 	# With neither, a scene wears its office's shared picture (DEC_PLACE_CAPITOL, DEC_PLACE_DISTRICT) when one is drawn.
@@ -1567,7 +1567,7 @@ func _present_event(event_id: String, arrived: bool, keep_picture: bool = false)
 		"%s %s" % [event.get("title", ""), event.get("flavor", "")], DataDB.art.get("image_terms", {}))
 	_event_pictures[event_id] = picture
 	var is_dated_or_scene := str(event.get("trigger", "")) == "Dated" or not scene.is_empty()
-	var speakers := GameState.event_speakers(event_id) if is_dated_or_scene else []
+	var speakers := RunScenes.event_speakers(GameState, event_id) if is_dated_or_scene else []
 	# The speakers stand ON the picture, as they do on every other screen (Cameron, 2026-12-13); with no picture they stand alone.
 	var stage_set: Control = null
 	if not picture.is_empty():
@@ -1613,14 +1613,14 @@ func _present_event(event_id: String, arrived: bool, keep_picture: bool = false)
 		rows.append(UiKit.line(Text.say("event.heading_train"), "SmallLabel"))
 	elif arrived:
 		rows.append(UiKit.line(Text.say("event.heading_arrives"), "SmallLabel"))
-	rows.append(UiKit.line(GameState.fill_scene_text(event_id, str(event.get("flavor", "")))))
+	rows.append(UiKit.line(RunCampaign.fill_scene_text(GameState, event_id, str(event.get("flavor", "")))))
 	# A whip scene says what the whip asks, so a choice worded "with the party" is not a guess (P15, 2026-11-23).
 	if DecisionScenes.is_whip(scene):
-		var asked := GameState.whip_line(scene)
+		var asked := RunScenes.whip_line(GameState, scene)
 		if not asked.is_empty():
-			rows.append(UiKit.line(Text.say("decision.whip_asks", {"name": str(GameState.event_speaker(event_id).get("name", "")),
+			rows.append(UiKit.line(Text.say("decision.whip_asks", {"name": str(RunScenes.event_speaker(GameState, event_id).get("name", "")),
 				"vote": Text.say("whip.aye" if asked == WhipPick.YES else "whip.nay"),
-				"bill": str(GameState.whip_bill_of(scene).get("bill_name", ""))}), "SmallLabel"))
+				"bill": str(RunScenes.whip_bill_of(GameState, scene).get("bill_name", ""))}), "SmallLabel"))
 	# The organizations that lead the event, with their icons (Lead Organizations column; at most two).
 	for lead_id: String in EventLeads.of(event):
 		var lead_name := str(DataDB.get_booster(lead_id).get("name_en", ""))
@@ -1630,16 +1630,16 @@ func _present_event(event_id: String, arrived: bool, keep_picture: bool = false)
 			rows.append(lead_row)
 	# How long it can take, from the quickest choice to the longest (a choice
 	# that starts a level adds that level's hours), 2026-10-31.
-	var span := GameState.event_hours_range(event)
+	var span := RunEvents.event_hours_range(GameState, event)
 	if span[1] > 0:
-		rows.append(UiKit.line(Text.say("event.duration", {"hours": GameState.event_hours_text(event),
+		rows.append(UiKit.line(Text.say("event.duration", {"hours": RunEvents.event_hours_text(GameState, event),
 			"count": span[1]}), "SmallLabel"))
 	for choice: Dictionary in EventEngine.choices_for(DataDB.event_choices, event_id):
 		# A choice whose Needs do not hold (no free campaign staff, say) is not offered (P20).
-		if not GameState.choice_visible(choice):
+		if not RunCampaign.choice_visible(GameState, choice):
 			continue
 		var price: Variant = choice.get("funds_cost")
-		var label := GameState.fill_scene_text(event_id, str(choice.get("choice_text", "")))
+		var label := RunCampaign.fill_scene_text(GameState, event_id, str(choice.get("choice_text", "")))
 		var refusal := ""
 		if price != null and int(price) > 0:
 			label = Text.say("event.choice_cost", {"text": label, "cost": int(price)})
@@ -1650,14 +1650,14 @@ func _present_event(event_id: String, arrived: bool, keep_picture: bool = false)
 			refusal = Text.say("event.refuse_no_staff")
 		var delegating := not GameState.event_delegate_role(choice).is_empty()
 		if refusal.is_empty() and delegating:
-			refusal = GameState.event_delegate_refusal(event, choice)
+			refusal = RunEvents.event_delegate_refusal(GameState, event, choice)
 		if refusal.is_empty():
-			refusal = GameState.event_choice_refusal(event, choice)
+			refusal = RunEvents.event_choice_refusal(GameState, event, choice)
 		# What the choice costs on the spot (hours, Funds, an item), 2026-10-31.
 		var commitments := Commitments.of(choice)
-		label = GameState.commitment_label(label, commitments)
+		label = RunInventory.commitment_label(GameState, label, commitments)
 		if refusal.is_empty():
-			refusal = GameState.commitment_refusal(commitments)
+			refusal = RunInventory.commitment_refusal(GameState, commitments)
 		var letter := str(choice.get("choice", ""))
 		# A choice that starts a level opens that level's briefing first.
 		var pressed := _on_event_level_choice.bind(event_id, letter, arrived) \
@@ -1712,7 +1712,7 @@ func _on_event_level_choice(event_id: String, letter: String, arrived: bool) -> 
 ## Who goes: every hired person with how well they suit it, how much of their
 ## day is left, and what it takes (Cameron, 2026-11-16).
 func _on_event_delegate(event_id: String, letter: String) -> void:
-	var event := GameState.get_event(event_id)
+	var event := RunScenes.get_event(GameState, event_id)
 	var choice := {}
 	for row: Dictionary in EventEngine.choices_for(DataDB.event_choices, event_id):
 		if str(row.get("choice", "")) == letter:
@@ -1720,8 +1720,8 @@ func _on_event_delegate(event_id: String, letter: String) -> void:
 	if event.is_empty() or choice.is_empty():
 		return
 	var rows: Array[Control] = []
-	var candidates := GameState.event_delegates(event, choice)
-	var blocks := GameState.event_delegate_blocks(event, choice)
+	var candidates := RunEvents.event_delegates(GameState, event, choice)
+	var blocks := RunEvents.event_delegate_blocks(GameState, event, choice)
 	rows.append(UiKit.line(Text.say("event.delegate_intro_one" if blocks == 1 else "event.delegate_intro",
 		{"role": GameState.event_delegate_role(choice), "count": blocks})))
 	for candidate: Dictionary in candidates:
@@ -1740,7 +1740,7 @@ func _on_delegate_picked(event_id: String, letter: String, staff_id: String) -> 
 
 
 func _on_event_choice(event_id: String, letter: String, delegate_id: String = "") -> void:
-	var result := GameState.apply_event_choice(event_id, letter, delegate_id)
+	var result := RunEvents.apply_event_choice(GameState, event_id, letter, delegate_id)
 	if not bool(result.get("ok", false)):
 		return
 	var rows: Array[Control] = []
@@ -1764,7 +1764,7 @@ func _on_event_choice(event_id: String, letter: String, delegate_id: String = ""
 	done.text = Text.say("event.continue")
 	done.pressed.connect(_on_event_done)
 	var foot: Array[Control] = [done]
-	var finished := GameState.get_event(event_id)
+	var finished := RunScenes.get_event(GameState, event_id)
 	_event_panel.open_card({"tag": _event_tag(finished), "tag_kind": _event_tag_kind(finished), "title": str(finished.get("title", "")),
 		"body": rows, "buttons": foot, "primary": 0})
 
@@ -1817,8 +1817,8 @@ func _show_promises() -> void:
 		inside.add_theme_constant_override("separation", int(OfficeFrameStyles.len_px(6.0)))
 		tile.add_child(inside)
 		var hours_left := Promises.hours_left(promise, GameState.time_units)
-		var due := UiKit.line(Text.say("promises.row", {"what": GameState.promise_what(promise),
-			"who": GameState.promise_who(promise), "count": hours_left}))
+		var due := UiKit.line(Text.say("promises.row", {"what": RunPromises.promise_what(GameState, promise),
+			"who": RunPromises.promise_who(GameState, promise), "count": hours_left}))
 		due.custom_minimum_size.x = 0.0
 		inside.add_child(due)
 		if hours_left <= Levers.whole("travel_promise_warning_hours"):
@@ -1829,7 +1829,7 @@ func _show_promises() -> void:
 			var badge := UiKit.line(Text.say("promises.badge", {"place": TravelText.place_name(promise_office)}), "SmallLabel")
 			badge.custom_minimum_size.x = 0.0
 			inside.add_child(badge)
-		var keep := UiKit.action_button(Text.say("promises.keep"), GameState.promise_keep_refusal(promise),
+		var keep := UiKit.action_button(Text.say("promises.keep"), RunPromises.promise_keep_refusal(GameState, promise),
 			_on_keep_promise.bind(str(promise.get("id", ""))), 100.0)
 		keep.name = "Keep_" + str(promise.get("id", ""))
 		inside.add_child(keep)
@@ -1842,9 +1842,9 @@ func _on_keep_promise(promise_id: String) -> void:
 	var kept_text := ""
 	for promise: Dictionary in GameState.promises:
 		if str(promise.get("id", "")) == promise_id:
-			who = GameState.promise_who(promise)
+			who = RunPromises.promise_who(GameState, promise)
 			kept_text = str(promise.get("kept_text", ""))
-	if not GameState.keep_promise(promise_id).is_empty():
+	if not RunPromises.keep_promise(GameState, promise_id).is_empty():
 		return
 	SaveManager.autosave()
 	_refresh_resources()
@@ -1868,8 +1868,8 @@ func _show_broken_promises_if_any() -> void:
 		return
 	var rows: Array[Control] = []
 	for promise: Dictionary in GameState.promises_broken_unseen:
-		rows.append(UiKit.line(Text.say("promises.broken_row", {"who": GameState.promise_who(promise),
-			"what": GameState.promise_what(promise)})))
+		rows.append(UiKit.line(Text.say("promises.broken_row", {"who": RunPromises.promise_who(GameState, promise),
+			"what": RunPromises.promise_what(GameState, promise)})))
 	GameState.promises_broken_unseen = []
 	_promises_panel.open_card({"tag": Text.say("popup.tag_broken"), "tag_kind": PopupCardStyles.ALARM,
 		"title": Text.say("promises.broken_title"), "body": rows})
@@ -2001,7 +2001,7 @@ func _refresh_resources() -> void:
 	# Step out follows where the player stands, whether a level is running and the hours left (P16).
 	if _venues != null:
 		_venues.refresh_button()
-	var refusal := Ledger.deck_refusal(GameState.deck, GameState.owned_cards, GameState.deck_balance(), Text.phrase())
+	var refusal := Ledger.deck_refusal(GameState.deck, GameState.owned_cards, RunInventory.deck_balance(GameState), Text.phrase())
 	if refusal.is_empty():
 		_resources.text = Text.say("office.in_order")
 	else:
@@ -2079,7 +2079,7 @@ func _show_management_tab(tab: String) -> void:
 			footer.name = "StaffAssignmentsButton"
 	_management_tab = tab
 	var chips: Array = [Text.say("office.funds", {"count": int(GameState.meta.get("Funds", 0))}), Text.say("office.xp", {"count": GameState.xp}),
-		Text.say("office.deck_count", {"count": GameState.deck.size(), "size": GameState.deck_size()})]
+		Text.say("office.deck_count", {"count": GameState.deck.size(), "size": RunInventory.deck_size(GameState)})]
 	if _sync_frame(_management_panel, Text.say("office.management"), tab, chips, rows, footer):
 		return
 	var frame := OfficeScreenFrame.new()
@@ -2244,7 +2244,7 @@ func _with_booster_icon(booster_id: String, content: Control) -> Control:
 ## row per training session in shop.json — any item naming a "card_tier"
 ## (SH09-SH11, paid in XP). "See a card" draws one random card of
 ## that tier the player doesn't own yet and shows it; nothing is paid until
-## the player chooses to learn it (GameState.offer_random_card() /
+## the player chooses to learn it (RunInventory.offer_random_card() /
 ## learn_offered_card()). Replaced the old "New cards" list, which let any
 ## card be bought outright for its XP price with no draw at all.
 func _show_rhetoric_training() -> void:
@@ -2255,7 +2255,7 @@ func _show_rhetoric_training() -> void:
 ## Capital Area and no longer a tab of Office Management.
 func _show_speech_coach_page() -> void:
 	var look := OfficeFrameStyles.look()
-	var venue := GameState.venue_row("VN04")
+	var venue := RunVenues.venue_row(GameState, "VN04")
 	# The studio's own picture (AREA_COACH_STUDIO) tops the page, as on the other venues' screens.
 	var rows: Array[Control] = []
 	var studio := PlaceholderArt.new()
@@ -2271,7 +2271,7 @@ func _show_speech_coach_page() -> void:
 		"title": str(venue.get("name", Text.say("office.rhetoric_training"))),
 		"subtitle": UiKit.jp(venue),
 		"chips": [Text.say("office.funds", {"count": int(GameState.meta.get("Funds", 0))}), Text.say("office.xp", {"count": GameState.xp}),
-			Text.say("office.deck_count", {"count": GameState.deck.size(), "size": GameState.deck_size()})],
+			Text.say("office.deck_count", {"count": GameState.deck.size(), "size": RunInventory.deck_size(GameState)})],
 		"rows": rows,
 	})
 	_management_panel.open_frame(frame, Text.say("ui.back_office"))
@@ -2317,7 +2317,7 @@ func _rhetoric_cards(look: Dictionary) -> Array[Control]:
 	var rows: Array[Control] = [coach_card]
 	# A coupon the player holds is named here (P14b, 2026-11-20): it is redeemed from the items, not taken off a price below.
 	for coupon: Dictionary in DataDB.shop:
-		var held := GameState.item_count(str(coupon.get("item_id", ""))) if coupon.get("free_card_tier") != null else 0
+		var held := RunInventory.item_count(GameState, str(coupon.get("item_id", ""))) if coupon.get("free_card_tier") != null else 0
 		if held > 0:
 			var note := OfficeFrameStyles.card(look)
 			note.name = "CouponNote_" + str(coupon.get("item_id", ""))
@@ -2342,18 +2342,18 @@ func _training_row(item: Dictionary) -> Control:
 	var item_id := str(item.get("item_id", ""))
 	var box := UiKit.tight_column()
 	box.name = "Training_" + item_id
-	var session_hours := GameState.training_hours(int(item.get("card_tier", 0)))
+	var session_hours := RunInventory.training_hours(GameState, int(item.get("card_tier", 0)))
 	box.add_child(UiKit.line(Text.say("rhetoric.session_one" if session_hours == 1 else "rhetoric.session",
 		{"tier": int(item.get("card_tier", 0)), "price": _price_text(item), "hours": session_hours})))
 	var button := UiKit.action_button(Text.say("rhetoric.see_card"),
-		GameState.card_training_refusal(item_id), _on_see_card.bind(item_id))
+		RunInventory.card_training_refusal(GameState, item_id), _on_see_card.bind(item_id))
 	button.name = "SeeCard"
 	box.add_child(button)
 	return box
 
 
 func _on_see_card(item_id: String) -> void:
-	var offer := GameState.offer_random_card(item_id)
+	var offer := RunInventory.offer_random_card(GameState, item_id)
 	if not offer.get("ok", false):
 		_report.text = str(offer.get("message", ""))
 		return
@@ -2371,7 +2371,7 @@ func _on_see_card(item_id: String) -> void:
 
 
 func _on_pass_card() -> void:
-	if GameState.pass_offered_card().get("ok", false):
+	if RunInventory.pass_offered_card(GameState).get("ok", false):
 		_show_card_offer()
 
 
@@ -2380,7 +2380,7 @@ func _on_learn_confirmed() -> void:
 	var coupon := DataDB.get_shop_item(str(GameState.card_draw.get("item_id", "")))
 	var reopen: Callable = (_show_marketplace if coupon.get("free_card_tier") != null
 		else _show_rhetoric_training)
-	var result := GameState.learn_offered_card()
+	var result := RunInventory.learn_offered_card(GameState)
 	if result.get("ok", false):
 		_report.text = str(result.get("message", ""))
 		_after_spending("", reopen)
@@ -2991,7 +2991,7 @@ func _election_cards(look: Dictionary) -> Array[Control]:
 		rows.add_child(line)
 		rows.add_child(_colour_bar(share, colour))
 	var cards: Array[Control] = [card]
-	if GameState.campaign_office_open():
+	if RunCampaign.campaign_office_open(GameState):
 		cards.append(CampaignViews.status_card(look))
 	return cards
 
@@ -3946,7 +3946,7 @@ func _price_text(item: Dictionary) -> String:
 		parts.append(Text.say("shop.item_price_xp", {"count": price["XP"]}))
 	if int(price["Funds"]) > 0:
 		parts.append(Text.say("shop.item_price_yen", {"count": price["Funds"]}))
-	if GameState.is_staff_slot_item(item):
+	if RunStaffDay.is_staff_slot_item(GameState, item):
 		parts.append(Text.say("shop.item_price_reputation",
 			{"count": Levers.whole("staff_slots_reputation_cost")}))
 	var text := Text.say("shop.item_free") if parts.is_empty() else " + ".join(parts)
@@ -3966,22 +3966,22 @@ func _price_text(item: Dictionary) -> String:
 func _on_buy_item(item_id: String) -> void:
 	var item := DataDB.get_shop_item(item_id)
 	if item.get("level_tier") != null:
-		_report_purchase_result(GameState.buy_random_level(item_id))
+		_report_purchase_result(RunInventory.buy_random_level(GameState, item_id))
 		return
 	if Items.is_yes(item.get("unlocks_recruitment_tier")):
-		_report_purchase_result(GameState.buy_staff_recruitment_tier(item_id))
+		_report_purchase_result(RunInventory.buy_staff_recruitment_tier(GameState, item_id))
 		return
 	if item.get("funds_cap_increase") != null:
-		_report_purchase_result(GameState.buy_funds_cap(item_id))
+		_report_purchase_result(RunInventory.buy_funds_cap(GameState, item_id))
 		return
 	if item.get("deck_size_increase") != null:
-		_report_purchase_result(GameState.buy_deck_expansion(item_id))
+		_report_purchase_result(RunInventory.buy_deck_expansion(GameState, item_id))
 		return
-	if GameState.is_staff_slot_item(item):
-		_report_purchase_result(GameState.buy_staff_slots(item_id))
+	if RunStaffDay.is_staff_slot_item(GameState, item):
+		_report_purchase_result(RunStaffDay.buy_staff_slots(GameState, item_id))
 		return
 
-	var refusal := GameState.buy_shop_item(item_id)
+	var refusal := RunInventory.buy_shop_item(GameState, item_id)
 	if refusal.is_empty():
 		_report.text = Text.say("shop.item_bought",
 			{"name": DataDB.get_shop_item(item_id).get("name", item_id)})
@@ -4019,7 +4019,7 @@ func _show_card_offer() -> void:
 
 	# "2/3": which look of the draw this is (rules.json card_training_looks).
 	var counter := UiKit.line(Text.say("rhetoric.counter", {
-		"number": int(draw.get("look", 1)), "total": GameState.card_training_looks()}), "HeaderLabel")
+		"number": int(draw.get("look", 1)), "total": RunInventory.card_training_looks(GameState)}), "HeaderLabel")
 	counter.name = "LookCounter"
 	counter.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 
@@ -4028,7 +4028,7 @@ func _show_card_offer() -> void:
 	var rows: Array[Control] = [counter]   # "2/3": which look of the draw this is
 	rows.append_array(faces)
 	var foot: Array[Control] = []
-	if GameState.can_pass_offered_card():
+	if RunInventory.can_pass_offered_card(GameState):
 		var pass_button := Button.new()
 		pass_button.name = "Pass"
 		pass_button.text = Text.say("rhetoric.pass")
@@ -4042,7 +4042,7 @@ func _show_card_offer() -> void:
 
 ## The price on Learn it: "Free" for a coupon's draw (it is never charged), else the item's price.
 func _offer_price_text(item: Dictionary) -> String:
-	if GameState.draw_is_free(item):
+	if RunInventory.draw_is_free(GameState, item):
 		return Text.say("shop.item_free")
 	return _price_text(item)
 
@@ -4117,7 +4117,7 @@ func _build_deck_screen() -> void:
 
 ## Why the deck being built cannot be taken in, or "".
 func _deck_refusal() -> String:
-	return Ledger.deck_refusal(_draft_deck, GameState.owned_cards, GameState.deck_balance(), Text.phrase())
+	return Ledger.deck_refusal(_draft_deck, GameState.owned_cards, RunInventory.deck_balance(GameState), Text.phrase())
 
 
 ## Which cards the Your Deck tab lists: "all" (the collection: every card you own, the ones left out dimmed) or "deck"
@@ -4128,7 +4128,7 @@ var _deck_view := "all"
 ## The Your Deck tab (P14b, 2026-11-20): how many are chosen, the hint, the suit counts of the deck being built, a switch
 ## between In your deck and the Collection, and the cards in two columns (tap to pick or drop, View to look).
 func _deck_cards(look: Dictionary) -> Array[Control]:
-	var size := GameState.deck_size()
+	var size := RunInventory.deck_size(GameState)
 	var refusal := _deck_refusal()
 	var warning := ("" if refusal.is_empty()
 		else Text.say("office.deck_warning_suffix", {"reason": refusal}))
@@ -4502,13 +4502,13 @@ func _show_staff_profile(staff_id: String) -> void:
 		for row: Control in StaffLoyaltyView.profile_rows(staff_id):
 			loyalty_column.add_child(row)
 		var raise := UiKit.effect_button(Text.say("staff.raise_pay_button"), Text.say("staff.raise_pay_effect",
-			{"yen": StaffLoyalty.wage(GameState.staff_invested_in(staff_id), true), "count": Levers.whole("staff_raise_pay_loyalty")}),
-			GameState.raise_pay_refusal(staff_id), _on_raise_pay.bind(staff_id))
+			{"yen": StaffLoyalty.wage(RunStaffPay.staff_invested_in(GameState, staff_id), true), "count": Levers.whole("staff_raise_pay_loyalty")}),
+			RunStaffPay.raise_pay_refusal(GameState, staff_id), _on_raise_pay.bind(staff_id))
 		raise.name = "RaisePayButton"
 		loyalty_column.add_child(_dress_profile_button(raise, look))
 		var thank := UiKit.effect_button(Text.say("staff.thank_button"), Text.say("staff.thank_effect",
 			{"hours": Levers.whole("staff_thank_in_public_hours"), "count": Levers.whole("staff_thank_in_public_loyalty")}),
-			GameState.thank_refusal(staff_id), _on_thank_staff.bind(staff_id))
+			RunStaffPay.thank_refusal(GameState, staff_id), _on_thank_staff.bind(staff_id))
 		thank.name = "ThankButton"
 		loyalty_column.add_child(_dress_profile_button(thank, look))
 		# Political Capital sinks (P21 phase E): Mentoring cancels this week's unpaid-wage Loyalty loss; a pep talk gives Loyalty.
@@ -4641,9 +4641,9 @@ func _assignment_handlers() -> Dictionary:
 
 
 func _show_staff_assignments() -> void:
-	GameState.staff_ensure_day()
+	RunStaffDay.staff_ensure_day(GameState)
 	var handlers := _assignment_handlers()
-	var confirm := StaffAssignmentsView.confirm_button(handlers) if not GameState.staff_members().is_empty() \
+	var confirm := StaffAssignmentsView.confirm_button(handlers) if not RunStaffPay.staff_members(GameState).is_empty() \
 		and not GameState.staff_day_pool.is_empty() else null
 	var rows := StaffAssignmentsView.rows(handlers, false)
 	# After a gift, a take-back or an assignment the screen is the same one: change only the cards that changed.
@@ -4685,7 +4685,7 @@ func _on_task_tapped(uid: String) -> void:
 
 func _on_item_given(item_id: String, staff_id: String) -> void:
 	GameState.staff_use_notes = []
-	GameState.staff_assign_item(item_id, staff_id)
+	RunStaffDay.staff_assign_item(GameState, item_id, staff_id)
 	SaveManager.autosave()
 	_show_staff_assignments()
 	# An Office item that acts at once answers in words, once.
@@ -4705,13 +4705,13 @@ func _on_item_given_from_popup(item_id: String, staff_id: String) -> void:
 
 func _on_item_taken_back(staff_id: String, item_id: String = "") -> void:
 	_task_popup_panel.close()
-	GameState.staff_unassign_item(staff_id, item_id)
+	RunStaffDay.staff_unassign_item(GameState, staff_id, item_id)
 	SaveManager.autosave()
 	_show_staff_assignments()
 
 
 func _on_task_given(uid: String, staff_id: String) -> void:
-	GameState.staff_assign(uid, staff_id)
+	RunStaffDay.staff_assign(GameState, uid, staff_id)
 	SaveManager.autosave()
 	_show_staff_assignments()
 
@@ -4723,13 +4723,13 @@ func _on_task_given_from_popup(uid: String, staff_id: String) -> void:
 
 func _on_task_taken_back(uid: String) -> void:
 	_task_popup_panel.close()
-	GameState.staff_unassign(uid)
+	RunStaffDay.staff_unassign(GameState, uid)
 	SaveManager.autosave()
 	_show_staff_assignments()
 
 
 func _on_confirm_day() -> void:
-	GameState.staff_confirm_day()
+	RunStaffDay.staff_confirm_day(GameState)
 	SaveManager.autosave()
 	_show_staff_assignments()
 	# Gifts handed over are answered once (Cameron, 2026-11-16): each as a scene, the person beside the gift and the answer as narration
@@ -4750,18 +4750,18 @@ func _on_confirm_day() -> void:
 
 ## The day just ended, once, when the Office is free to show it.
 func _maybe_show_staff_report() -> void:
-	GameState.staff_day_sync()
+	RunStaffDay.staff_day_sync(GameState)
 	if GameState.staff_report_pending.is_empty():
 		return
 	for child in get_children():
 		if child is Overlay and (child as Overlay).visible:
 			return
-	_staff_report_panel.open_frame(StaffDayReportView.frame(GameState.take_staff_report()), Text.say("ui.back"))
+	_staff_report_panel.open_frame(StaffDayReportView.frame(RunStaffDay.take_staff_report(GameState)), Text.say("ui.back"))
 	SaveManager.autosave()
 
 
 func _on_raise_pay(staff_id: String) -> void:
-	_after_spending(GameState.raise_pay(staff_id), _show_staff_profile.bind(staff_id))
+	_after_spending(RunStaffPay.raise_pay(GameState, staff_id), _show_staff_profile.bind(staff_id))
 
 
 func _on_mentor_staff(staff_id: String) -> void:
@@ -4784,7 +4784,7 @@ func _on_pep_talk_staff(staff_id: String) -> void:
 
 
 func _on_thank_staff(staff_id: String) -> void:
-	_after_spending(GameState.thank_in_public(staff_id), _show_staff_profile.bind(staff_id))
+	_after_spending(RunStaffPay.thank_in_public(GameState, staff_id), _show_staff_profile.bind(staff_id))
 
 
 func _on_profile_hire(staff_id: String) -> void:
@@ -4810,7 +4810,7 @@ func _on_profile_upgrade(staff_id: String) -> void:
 
 func _on_profile_make_primary(staff_id: String) -> void:
 	_staff_profile_panel.close()
-	_after_spending(GameState.make_primary(staff_id), _show_staff)
+	_after_spending(RunStaffDay.make_primary(GameState, staff_id), _show_staff)
 
 
 ## Firing is permanent and costs a severance, so it asks first — same
@@ -4880,7 +4880,7 @@ func _apply_office_look() -> void:
 func _report_text() -> String:
 	var last := _last_level_report()
 	var here := TravelText.here_line()
-	var rumor := GameState.open_rumor_status()
+	var rumor := RunAccusations.open_rumor_status(GameState)
 	if not rumor.is_empty():
 		here = "%s\n%s" % [here, Text.say("rumor.open", {"days": int(rumor["days"])})]
 	return here if last.is_empty() else "%s\n%s" % [here, last]
@@ -4913,7 +4913,7 @@ func _build_travel() -> void:
 
 
 func _travel_mode_for_strip() -> String:
-	return _strip_mode if GameState.travel_modes().has(_strip_mode) and _strip_mode != Travel.CAR and _strip_mode != Travel.PLANE else Travel.PASS
+	return _strip_mode if RunOffices.travel_modes(GameState).has(_strip_mode) and _strip_mode != Travel.CAR and _strip_mode != Travel.PLANE else Travel.PASS
 
 
 ## The station's rail pass and paid-ticket buttons choose how the train strip is pulled.
@@ -4931,21 +4931,21 @@ func _on_briefing_travel_mode(mode: String) -> void:
 func _show_travel(mode: String = "") -> void:
 	_popup_mode = mode if not mode.is_empty() else _travel_mode_for_strip()
 	var destination := Offices.other(GameState.office_location)
-	var hours := GameState.trip_hours(_popup_mode)
+	var hours := RunOffices.trip_hours(GameState, _popup_mode)
 	var rows: Array[Control] = []
 	var cost := Text.say("travel.cost_free") if _popup_mode == Travel.PASS else Text.say("travel.cost_ticket", {"mode": TravelText.mode_name(_popup_mode).to_lower()})
 	rows.append(UiKit.line(Text.say("travel.confirm_line", {
 		"place": TravelText.place_name(destination), "count": hours,
 		"mode": TravelText.mode_name(_popup_mode).to_lower(), "cost": cost})))
-	var refusal := GameState.travel_refusal(_popup_mode)
+	var refusal := RunOffices.travel_refusal(GameState, _popup_mode)
 	if not refusal.is_empty():
 		rows.append(UiKit.line(refusal))
-	rows.append(UiKit.line(Text.say("travel.after_line", {"count": maxi(0, GameState.work_hours_left() - hours)})))
+	rows.append(UiKit.line(Text.say("travel.after_line", {"count": maxi(0, RunCalendar.work_hours_left(GameState) - hours)})))
 	# A promise due soon that can only be kept where the player stands is named before they leave.
 	for promise: Dictionary in GameState.promises:
 		if Offices.normalize(promise.get("location")) == GameState.office_location \
 				and Promises.hours_left(promise, GameState.time_units) <= Levers.whole("travel_promise_warning_hours"):
-			rows.append(UiKit.line(Text.say("travel.promise_warning", {"what": GameState.promise_what(promise),
+			rows.append(UiKit.line(Text.say("travel.promise_warning", {"what": RunPromises.promise_what(GameState, promise),
 				"place": TravelText.place_name(GameState.office_location), "count": Promises.hours_left(promise, GameState.time_units)})))
 	# A crisis level waiting at the other office is named, so the trip is not a surprise.
 	for trigger: String in GameState.due_special_levels():
@@ -4977,7 +4977,7 @@ func _show_travel_page() -> void:
 	var here := OfficeFrameStyles.card(look, Text.say("travel.where_title"))
 	here.name = "TravelHereCard"
 	here.get_node("Column").add_child(UiKit.line(TravelText.here_line()))
-	here.get_node("Column").add_child(UiKit.line(GameState.hours_left_line(), "SmallLabel"))
+	here.get_node("Column").add_child(UiKit.line(RunCalendar.hours_left_line(GameState), "SmallLabel"))
 	rows.append(here)
 
 	var there := OfficeFrameStyles.card(look, Text.say("travel.destination", {"place": TravelText.place_name(destination)}))
@@ -4993,16 +4993,16 @@ func _show_travel_page() -> void:
 	for promise: Dictionary in GameState.promises:
 		if Offices.normalize(promise.get("location")) == GameState.office_location \
 				and Promises.hours_left(promise, GameState.time_units) <= Levers.whole("travel_promise_warning_hours"):
-			var warning := UiKit.line(Text.say("travel.promise_warning", {"what": GameState.promise_what(promise),
+			var warning := UiKit.line(Text.say("travel.promise_warning", {"what": RunPromises.promise_what(GameState, promise),
 				"place": TravelText.place_name(GameState.office_location), "count": Promises.hours_left(promise, GameState.time_units)}))
 			warning.add_theme_color_override("font_color", look["down"])
 			column.add_child(warning)
-	for mode: String in GameState.travel_modes():
-		var refusal := GameState.travel_refusal(mode)
-		var held := GameState.travel_tickets(mode)
-		var button := UiKit.action_button(Text.say("travel.mode_button", {"mode": TravelText.mode_name(mode), "count": GameState.trip_hours(mode)})
+	for mode: String in RunOffices.travel_modes(GameState):
+		var refusal := RunOffices.travel_refusal(GameState, mode)
+		var held := RunOffices.travel_tickets(GameState, mode)
+		var button := UiKit.action_button(Text.say("travel.mode_button", {"mode": TravelText.mode_name(mode), "count": RunOffices.trip_hours(GameState, mode)})
 			if mode == Travel.PASS else Text.say("travel.mode_button_owned", {"mode": TravelText.mode_name(mode),
-				"count": GameState.trip_hours(mode), "owned": held}), refusal, _show_travel.bind(mode), OfficeFrameStyles.touch_height())
+				"count": RunOffices.trip_hours(GameState, mode), "owned": held}), refusal, _show_travel.bind(mode), OfficeFrameStyles.touch_height())
 		button.name = "TravelPageMode_" + mode
 		TravelText.dress_mode_icon(button, mode, 90.0)
 		column.add_child(_dress_profile_button(button, look))
@@ -5026,17 +5026,17 @@ func _on_travel_confirmed() -> void:
 ## it, and the other office is there when the card fades.
 func _start_trip(mode: String = "") -> void:
 	var by := mode if not mode.is_empty() else _travel_mode_for_strip()
-	if not GameState.travel_refusal(by).is_empty():
+	if not RunOffices.travel_refusal(GameState, by).is_empty():
 		return
 	var words := Text.say("travel.card_line", {"mode": TravelText.mode_name(by),
 		"place": TravelText.place_name(Offices.other(GameState.office_location)),
-		"count": GameState.trip_hours(by)})
+		"count": RunOffices.trip_hours(GameState, by)})
 	move_child(_travel_card, get_child_count() - 1)   # above the station screens the trip may start from
 	_travel_card.play(words, _arrive.bind(by))
 
 
 func _arrive(by: String) -> void:
-	if not GameState.travel(by):
+	if not RunOffices.travel(GameState, by):
 		return
 	_venues.close_all()   # the station the trip left from, behind the card
 	_apply_office_look()
@@ -5047,32 +5047,32 @@ func _arrive(by: String) -> void:
 	_show_forced_special_if_due()
 	_install_room_objects()
 	# An encounter on the train: shown first when the trip brought one (a short dilemma, like an event).
-	var encounter := GameState.take_travel_encounter()
+	var encounter := RunOffices.take_travel_encounter(GameState)
 	if not encounter.is_empty():
 		_present_event(encounter, true)
 
 
 ## Why a level cannot be started now: not at its office first, then the calendar.
 func _level_refusal(level: Dictionary) -> String:
-	var elsewhere := GameState.level_office_refusal(level)
+	var elsewhere := RunOffices.level_office_refusal(GameState, level)
 	if not elsewhere.is_empty():
 		return elsewhere
-	var tickets := GameState.level_travel_refusal(level, _travel_mode)
+	var tickets := RunOffices.level_travel_refusal(GameState, level, _travel_mode)
 	if not tickets.is_empty():
 		return tickets
-	return GameState.level_calendar_refusal(level, _travel_mode)
+	return RunCalendar.level_calendar_refusal(GameState, level, _travel_mode)
 
 
 func _show_levels() -> void:
 	var rows: Array[Control] = []
 	rows.append(UiKit.line(Text.say("office.levels_blurb")))
 	# The hours left, at the top of the list (all styles; P9 review).
-	rows.append(UiKit.line(GameState.hours_left_line(), "HeaderLabel"))
+	rows.append(UiKit.line(RunCalendar.hours_left_line(GameState), "HeaderLabel"))
 	# The rhetoric tips the player holds (P16, 2026-11-23): a button with their count opens the Tips you hold pop-up.
 	var tips_button := Button.new()
 	tips_button.name = "TipsButton"
 	tips_button.custom_minimum_size = Vector2(0, 100)
-	tips_button.text = "%s  %d" % [Text.say("tips.button"), GameState.tips_held().size()]
+	tips_button.text = "%s  %d" % [Text.say("tips.button"), RunVenues.tips_held(GameState).size()]
 	tips_button.pressed.connect(_venues.show_tips)
 	rows.append(tips_button)
 	# A search box narrows the list below it by level name (2026-12-20).
@@ -5095,7 +5095,7 @@ func _show_levels() -> void:
 		rows.append(draft_button)
 
 	# Organizations asking the player to carry a bill sit first (patron step 4).
-	var shown := GameState.patron_requests_shown() if bills_here else []
+	var shown := RunPatron.patron_requests_shown(GameState) if bills_here else []
 	if not shown.is_empty():
 		rows.append(UiKit.heading(Text.say("office.requests_heading")))
 		rows.append(UiKit.line(Text.say("office.requests_hint"), "SmallLabel"))
@@ -5110,8 +5110,8 @@ func _show_levels() -> void:
 			rows.append(_level_row_found(special))
 
 	var by_tier := {}
-	# The levels the list shows: GameState.levels_on_offer() holds the filters (the rhetoric tips read the same list, P16).
-	for level: Dictionary in GameState.levels_on_offer():
+	# The levels the list shows: RunCalendar.levels_on_offer() holds the filters (the rhetoric tips read the same list, P16).
+	for level: Dictionary in RunCalendar.levels_on_offer(GameState):
 		var tier := int(level.get("tier", 0))
 		if not by_tier.has(tier):
 			by_tier[tier] = []
@@ -5321,7 +5321,7 @@ func _open_draft(fresh: bool = false) -> void:
 		preview.add_child(_dress_profile_button(extra, look))
 		rows.append(preview_card)
 	# Draft it: the button the frame fixes at the foot while the cards scroll (greyed with its reason).
-	var go := UiKit.action_button(Text.say("draft.go"), GameState.draft_refusal(_draft_ids, _draft_extra_visit), _on_draft_go, OfficeFrameStyles.touch_height())
+	var go := UiKit.action_button(Text.say("draft.go"), RunPatron.draft_refusal(GameState, _draft_ids, _draft_extra_visit), _on_draft_go, OfficeFrameStyles.touch_height())
 	go.name = "DraftGoButton"
 
 	# --- add a part from: the organizations with their standing, or one organization's parts
@@ -5391,7 +5391,7 @@ func _draft_toggle_extra_visit() -> void:
 
 
 func _on_draft_go() -> void:
-	if not GameState.start_draft(_draft_ids, _draft_extra_visit):
+	if not RunPatron.start_draft(GameState, _draft_ids, _draft_extra_visit):
 		_report.text = GameState.last_level_start_refusal if not GameState.last_level_start_refusal.is_empty() \
 			else Text.say("draft.cannot_start")
 		_draft_panel.close()
@@ -5402,7 +5402,7 @@ func _on_draft_go() -> void:
 
 
 func _on_request_accept(patron_bill_id: String) -> void:
-	if not GameState.start_patron_level(patron_bill_id, _request_replace, _request_with):
+	if not RunPatron.start_patron_level(GameState, patron_bill_id, _request_replace, _request_with):
 		_request_panel.close()
 		_report.text = GameState.last_level_start_refusal if not GameState.last_level_start_refusal.is_empty() \
 			else Text.say("request.cannot_start")
@@ -5427,7 +5427,7 @@ func _patron_answer_line(patron_bill_id: String, field: String) -> String:
 
 func _on_request_decline(patron_bill_id: String) -> void:
 	var declined_line := _patron_answer_line(patron_bill_id, "decline_line")
-	GameState.decline_patron_bill(patron_bill_id)
+	RunPatron.decline_patron_bill(GameState, patron_bill_id)
 	_request_panel.close()
 	_show_levels()
 	_refresh_resources()
@@ -5454,10 +5454,10 @@ func _level_row_plain(level: Dictionary) -> Control:
 	# asked for: just the name, which is what a player actually reads.
 	box.add_child(UiKit.line(str(level.get("description", ""))))
 	# How long it takes, so the list answers "can I fit it" before the button does (all styles).
-	box.add_child(UiKit.line(Text.say("office.level_hours_line", {"count": GameState.level_total_hours(level)}), "SmallLabel"))
+	box.add_child(UiKit.line(Text.say("office.level_hours_line", {"count": RunOffices.level_total_hours(GameState, level)}), "SmallLabel"))
 	# Where it starts, and that a mixed level's trips are in its hours (two offices, 2026-11-20).
 	var place_line := TravelText.level_badge(level.get("location"))
-	var trip_hours := GameState.level_trip_hours(level)
+	var trip_hours := RunOffices.level_trip_hours(GameState, level)
 	if trip_hours > 0:
 		place_line = "%s · %s" % [place_line, Text.say("office.level_travel_line", {"count": trip_hours})]
 	box.add_child(UiKit.line(place_line, "SmallLabel"))
@@ -5466,7 +5466,7 @@ func _level_row_plain(level: Dictionary) -> Control:
 	if deadline_day >= 0:
 		box.add_child(UiKit.line(Text.say("office.level_deadline", {"date": WeekCalendar.date_label(deadline_day)}), "SmallLabel"))
 	# A level with a tipped room says so (P16).
-	var tipped := GameState.tipped_rooms(level)
+	var tipped := RunVenues.tipped_rooms(GameState, level)
 	if tipped > 0:
 		var badge := UiKit.line(Text.say("tips.badge_one") if tipped == 1 else Text.say("tips.badge_many", {"count": tipped}), "SmallLabel")
 		badge.name = "TipBadge"
@@ -5477,7 +5477,7 @@ func _level_row_plain(level: Dictionary) -> Control:
 
 	# The calendar comes first: a weekend takes only weekend levels that fit,
 	# and a finished work week takes none.
-	var calendar_refusal := GameState.level_calendar_refusal(level)
+	var calendar_refusal := RunCalendar.level_calendar_refusal(GameState, level)
 	if not calendar_refusal.is_empty():
 		button.text = calendar_refusal
 		button.disabled = true
@@ -5544,7 +5544,7 @@ func _show_briefing() -> void:
 	# from the same rules the briefing always read (a room marked "Reveal In Briefing: No" stays out, its hours
 	# still counted), with the week's hours around the level and the reason the level cannot start; the panel draws
 	# them in the active style. The reading stays here, the drawing is LevelBriefingPanel's.
-	var cfg := GameState.calendar_config()
+	var cfg := RunCalendar.calendar_config(GameState)
 	var phase := str(GameState.calendar["phase"])
 	var context := {
 		"hours_left": WeekCalendar.hours_left(GameState.calendar, cfg),
@@ -5553,10 +5553,10 @@ func _show_briefing() -> void:
 		"purpose": LevelPurpose.resolve(_chosen_level, GameState.staff_hired, DataDB.staff),
 		"refusal": _level_refusal(_chosen_level),
 		"location": TravelText.level_badge(_chosen_level.get("location")) if Offices.normalize(_chosen_level.get("location")) != Offices.EITHER else "",
-		"travel_hours": GameState.level_trip_hours(_chosen_level, _travel_mode),
+		"travel_hours": RunOffices.level_trip_hours(GameState, _chosen_level, _travel_mode),
 		"travel_trips": Travel.level_trips(_chosen_level),
 		"travel_mode": _travel_mode,
-		"travel_options": GameState.level_travel_options(_chosen_level),
+		"travel_options": RunOffices.level_travel_options(GameState, _chosen_level),
 		"room_tips": _room_tips(expanded),
 	}
 	_briefing_panel.open_brief(LevelBriefing.build(expanded, GameState.difficulty, DataDB.balance_base, context))
@@ -5567,7 +5567,7 @@ func _room_tips(expanded: Dictionary) -> Dictionary:
 	var out := {}
 	for stage: Dictionary in expanded.get("stages", []):
 		var stage_id := str(stage.get("stage_id", ""))
-		var tips := GameState.tips_for_stage(stage_id)
+		var tips := RunVenues.tips_for_stage(GameState, stage_id)
 		if not tips.is_empty():
 			out[stage_id] = tips
 	return out
@@ -5614,7 +5614,7 @@ func _after_encounter_closed() -> void:
 
 func _on_start() -> void:
 	_briefing_went_in = true
-	var elsewhere := GameState.level_office_refusal(_chosen_level)
+	var elsewhere := RunOffices.level_office_refusal(GameState, _chosen_level)
 	if not elsewhere.is_empty():
 		_event_launch = {}
 		_report.text = elsewhere
@@ -5622,7 +5622,7 @@ func _on_start() -> void:
 	# A level that would still be running when an Optional Decision!'s window closes asks first (P15, 2026-11-23, Cameron): the
 	# player may still go on. (A Mandatory Decision! refuses the level in the list before this point.)
 	if not _clash_accepted:
-		var clash := GameState.optional_decision_clash(GameState.level_total_hours(_chosen_level, _travel_mode))
+		var clash := RunCalendar.optional_decision_clash(GameState, RunOffices.level_total_hours(GameState, _chosen_level, _travel_mode))
 		if not clash.is_empty():
 			_show_clash_card(clash)
 			return
@@ -5637,7 +5637,7 @@ func _on_start() -> void:
 	# A mixed level's trips may bring an encounter on the train (one roll, by the rail pass or a paid ticket): it is
 	# shown first, and the level begins when the player has dealt with it (two offices, slice 4, 2026-11-20).
 	if Travel.level_trips(_chosen_level) > 0 and not _encounter_cleared:
-		var encounter := GameState.roll_travel_encounter(_travel_mode)
+		var encounter := RunOffices.roll_travel_encounter(GameState, _travel_mode)
 		if not encounter.is_empty():
 			_start_after_encounter = true
 			_event_panel.closed.connect(_after_encounter_closed, CONNECT_ONE_SHOT)
@@ -5648,13 +5648,13 @@ func _on_start() -> void:
 	# Started from an event choice: the choice is taken now (its rewards and
 	# the event's own hours), then its level begins (2026-10-31).
 	if not _event_launch.is_empty():
-		GameState.apply_event_choice(str(_event_launch["event_id"]), str(_event_launch["letter"]))
+		RunEvents.apply_event_choice(GameState, str(_event_launch["event_id"]), str(_event_launch["letter"]))
 		_event_launch = {}
 
 	# A mixed level's trips between the offices come off the week as it begins (two offices, 2026-11-20).
-	GameState.pay_level_travel(_chosen_level, _travel_mode)
+	RunOffices.pay_level_travel(GameState, _chosen_level, _travel_mode)
 	# A level a Decision! scene started is no longer waiting (phase 3).
-	GameState.finish_activation(str(_chosen_level.get("level_id", "")))
+	RunScenes.finish_activation(GameState, str(_chosen_level.get("level_id", "")))
 
 	# The runner is handed over rather than rebuilt, so the level keeps its
 	# place and its carried buffs as the battle screen moves through it.

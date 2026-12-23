@@ -147,13 +147,13 @@ func test_the_first_weeks_owe_no_dues_on_standard_and_harder_has_no_holiday() ->
 	GameState.start_new_run("PC01")
 	GameState.week_funds_earned = 100000
 	GameState.calendar["week"] = 0
-	assert_eq(int(GameState.dues_preview()["week_dues"]), 0, "week 0 is a holiday")
+	assert_eq(int(RunWeekEnd.dues_preview(GameState)["week_dues"]), 0, "week 0 is a holiday")
 	GameState.calendar["week"] = 3
-	assert_gt(int(GameState.dues_preview()["week_dues"]), 0, "week 3 owes dues")
+	assert_gt(int(RunWeekEnd.dues_preview(GameState)["week_dues"]), 0, "week 3 owes dues")
 	GameState.start_new_run("PC01", "harder")
 	GameState.week_funds_earned = 100000
 	GameState.calendar["week"] = 0
-	assert_gt(int(GameState.dues_preview()["week_dues"]), 0, "Harder has no holiday")
+	assert_gt(int(RunWeekEnd.dues_preview(GameState)["week_dues"]), 0, "Harder has no holiday")
 
 
 ## 2026-11-03 (Cameron): drafting costs 100,000 less on Relaxed and 100,000 more on Harder.

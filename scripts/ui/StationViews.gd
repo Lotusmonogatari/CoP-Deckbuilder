@@ -22,7 +22,7 @@ const MODE_ORDER: Array[String] = [Travel.PASS, Travel.TICKET, Travel.PLANE, Tra
 static func is_yours(mode: String) -> bool:
 	match mode:
 		Travel.PASS: return true
-		Travel.TICKET: return not GameState.travel_item_id(Travel.TICKET).is_empty()
+		Travel.TICKET: return not RunOffices.travel_item_id(GameState, Travel.TICKET).is_empty()
 	return mode == Travel.fast_mode(DataDB.balance, GameState.protagonist_id)
 
 
@@ -36,11 +36,11 @@ static func mode_button(look: Dictionary, mode: String, hooks: Dictionary, open_
 	button.clip_text = false
 	var usable := true
 	if mode == Travel.PASS:
-		button.text = Text.say("travel.mode_button", {"mode": TravelText.mode_name(mode), "count": GameState.trip_hours(mode)})
+		button.text = Text.say("travel.mode_button", {"mode": TravelText.mode_name(mode), "count": RunOffices.trip_hours(GameState, mode)})
 	else:
-		var held := GameState.travel_tickets(mode)
+		var held := RunOffices.travel_tickets(GameState, mode)
 		button.text = Text.say("travel.mode_button_owned", {"mode": TravelText.mode_name(mode),
-			"count": GameState.trip_hours(mode), "owned": held})
+			"count": RunOffices.trip_hours(GameState, mode), "owned": held})
 		usable = held > 0
 	button.disabled = not usable
 	if mode == open_mode and usable:
@@ -59,7 +59,7 @@ static func departures_card(look: Dictionary, title: String, hooks: Dictionary, 
 	var card := OfficeFrameStyles.card(look, title)
 	card.name = "DeparturesCard"
 	var column := card.get_node("Column") as VBoxContainer
-	var open_usable := open_mode != "" and is_yours(open_mode) and (open_mode == Travel.PASS or GameState.travel_tickets(open_mode) > 0)
+	var open_usable := open_mode != "" and is_yours(open_mode) and (open_mode == Travel.PASS or RunOffices.travel_tickets(GameState, open_mode) > 0)
 	if not open_usable:
 		var hint := UiKit.line(Text.say("station.choose"), "SmallLabel")
 		hint.name = "DeparturesChoose"
@@ -93,10 +93,10 @@ static func train_switch(look: Dictionary, hooks: Dictionary) -> HBoxContainer:
 		button.clip_text = false
 		var usable := true
 		if mode == Travel.PASS:
-			button.text = Text.say("travel.mode_button", {"mode": TravelText.mode_name(mode), "count": GameState.trip_hours(mode)})
+			button.text = Text.say("travel.mode_button", {"mode": TravelText.mode_name(mode), "count": RunOffices.trip_hours(GameState, mode)})
 		else:
-			var held := GameState.travel_tickets(mode)
-			button.text = Text.say("travel.mode_button_owned", {"mode": TravelText.mode_name(mode), "count": GameState.trip_hours(mode), "owned": held})
+			var held := RunOffices.travel_tickets(GameState, mode)
+			button.text = Text.say("travel.mode_button_owned", {"mode": TravelText.mode_name(mode), "count": RunOffices.trip_hours(GameState, mode), "owned": held})
 			usable = held > 0
 		button.disabled = not usable
 		if mode == by and usable:
@@ -133,8 +133,8 @@ static func areas_card(look: Dictionary, mode: String, hooks: Dictionary) -> Pan
 	area.custom_minimum_size.x = 0.0
 	column.add_child(area)
 	column.add_child(train_strip(hooks, mode))
-	var why := GameState.travel_refusal(mode)
-	var after := UiKit.line(why if not why.is_empty() else Text.say("travel.after_line", {"count": maxi(0, GameState.work_hours_left() - GameState.trip_hours(mode))}), "SmallLabel")
+	var why := RunOffices.travel_refusal(GameState, mode)
+	var after := UiKit.line(why if not why.is_empty() else Text.say("travel.after_line", {"count": maxi(0, RunCalendar.work_hours_left(GameState) - RunOffices.trip_hours(GameState, mode))}), "SmallLabel")
 	after.name = "DeparturesAfter"
 	after.custom_minimum_size.x = 0.0
 	column.add_child(after)
@@ -146,12 +146,12 @@ static func areas_card(look: Dictionary, mode: String, hooks: Dictionary) -> Pan
 static func train_strip(hooks: Dictionary, mode: String = "") -> TravelStrip:
 	var by := mode if not mode.is_empty() else (hooks["mode"] as Callable).call() as String
 	var destination := Offices.other(GameState.office_location)
-	var refusal := GameState.travel_refusal(by)
+	var refusal := RunOffices.travel_refusal(GameState, by)
 	var strip := TravelStrip.new()
 	strip.name = "TravelButton"
 	strip.vehicle = by
 	strip.text = refusal if not refusal.is_empty() else Text.say("travel.button", {
-		"place": TravelText.place_name(destination), "count": GameState.trip_hours(by), "mode": TravelText.mode_name(by)})
+		"place": TravelText.place_name(destination), "count": RunOffices.trip_hours(GameState, by), "mode": TravelText.mode_name(by)})
 	strip.disabled = not refusal.is_empty()
 	strip.direction = 1 if GameState.office_location == Offices.CAPITOL else -1
 	strip.tapped.connect((hooks["confirm"] as Callable).bind(by))

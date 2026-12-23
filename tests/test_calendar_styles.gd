@@ -59,15 +59,15 @@ func test_the_two_calendars_cost_what_the_workbook_says_and_can_be_switched_back
 	assert_eq(GameState.buy_cosmetic_package("CP05"), "")
 	assert_eq(int(GameState.meta["Funds"]), price + 1000, "the package's own price is charged")
 	GameState.equip_cosmetic(CosmeticPieces.CALENDAR, "CP05")
-	assert_eq(GameState.calendar_style(), CalendarStyles.ERA)
-	assert_eq(GameState.calendar_date_text(), "平成30年10月1日")
-	assert_eq(GameState.calendar_weekday_text(), "月曜日", "kanji only")
+	assert_eq(RunCalendar.calendar_style(GameState), CalendarStyles.ERA)
+	assert_eq(RunCalendar.calendar_date_text(GameState), "平成30年10月1日")
+	assert_eq(RunCalendar.calendar_weekday_text(GameState), "月曜日", "kanji only")
 	GameState.equip_cosmetic(CosmeticPieces.CALENDAR, "")
-	assert_eq(GameState.calendar_date_text(), "18.10.01", "back to the plain calendar")
+	assert_eq(RunCalendar.calendar_date_text(GameState), "18.10.01", "back to the plain calendar")
 	assert_eq(GameState.buy_cosmetic_package("CP06"), "")
 	GameState.equip_cosmetic(CosmeticPieces.CALENDAR, "CP06")
-	assert_eq(GameState.calendar_date_text(), "2018.ウレポク.01")
-	assert_eq(GameState.calendar_weekday_text(), "クンネチュㇷ゚ト", "Monday in Ainu, katakana")
+	assert_eq(RunCalendar.calendar_date_text(GameState), "2018.ウレポク.01")
+	assert_eq(RunCalendar.calendar_weekday_text(GameState), "クンネチュㇷ゚ト", "Monday in Ainu, katakana")
 	GameState.equip_cosmetic(CosmeticPieces.CALENDAR, "")
 
 
@@ -76,7 +76,7 @@ func test_the_era_calendar_turns_from_heisei_to_reiwa_as_the_game_passes_the_dat
 	GameState.equip_cosmetic(CosmeticPieces.CALENDAR, "CP05")
 	# 30 weeks on from Monday 2018-10-01 is Monday 2019-04-29; 31 weeks is 2019-05-06.
 	GameState.calendar["week"] = 30
-	assert_eq(GameState.calendar_date_text(), "平成31年4月29日")
+	assert_eq(RunCalendar.calendar_date_text(GameState), "平成31年4月29日")
 	GameState.calendar["week"] = 31
-	assert_eq(GameState.calendar_date_text(), "令和元年5月6日")
+	assert_eq(RunCalendar.calendar_date_text(GameState), "令和元年5月6日")
 	GameState.equip_cosmetic(CosmeticPieces.CALENDAR, "")

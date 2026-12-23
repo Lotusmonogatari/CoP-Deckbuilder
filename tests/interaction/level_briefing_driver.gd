@@ -144,8 +144,8 @@ func _mixed_level(style: String) -> void:
 	_expect(panel.find_child("TravelIncluded", true, false) != null, where + "named TravelIncluded")
 	_expect(texts.has("Capitol"), where + "the badge says where it starts")
 	var go := panel.find_child("Confirm", true, false) as Button
-	_expect(go != null and go.text == "Go in · %d hours" % GameState.level_total_hours(level), where + "Go in counts the trips (%s)" % [go.text if go != null else "none"])
-	_expect(GameState.level_total_hours(level) == GameState.level_hours(level) + 14, where + "rooms plus 14")
+	_expect(go != null and go.text == "Go in · %d hours" % RunOffices.level_total_hours(GameState, level), where + "Go in counts the trips (%s)" % [go.text if go != null else "none"])
+	_expect(RunOffices.level_total_hours(GameState, level) == RunCalendar.level_hours(GameState, level) + 14, where + "rooms plus 14")
 	panel.close()
 	await get_tree().process_frame
 
@@ -208,7 +208,7 @@ func _does_not_fit(style: String) -> void:
 	var panel := await _brief("LV11")
 	var where := "a full week, LV11 in %s: " % style
 	var go := panel.find_child("Confirm", true, false) as Button
-	var reason := GameState.level_calendar_refusal(DataDB.get_level("LV11"))
+	var reason := RunCalendar.level_calendar_refusal(GameState, DataDB.get_level("LV11"))
 	_expect(not reason.is_empty(), where + "the game says the level does not fit")
 	_expect(go != null and go.disabled and go.text == reason, where + "Go in is greyed out and says why")
 	var texts := _labels(panel)
@@ -233,7 +233,7 @@ func _hidden_and_one_room() -> void:
 		var panel := await _brief(hidden_id)
 		var level := BattleSetup.expand_level(DataDB.get_level(hidden_id))
 		var shown := 0
-		var hours := GameState.level_trip_hours(DataDB.get_level(hidden_id))   # a mixed level's trips are in its hours
+		var hours := RunOffices.level_trip_hours(GameState, DataDB.get_level(hidden_id))   # a mixed level's trips are in its hours
 		for stage: Dictionary in level["stages"]:
 			hours += TimeClock.units_for_stage(stage)
 			if LevelBriefing.is_revealed(stage):

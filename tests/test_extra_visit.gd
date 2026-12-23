@@ -35,7 +35,7 @@ func _triple() -> Array:
 	for i in ids.size():
 		var triple := [(owners[ids[i]] as Array)[0], (owners[ids[(i + 3) % ids.size()]] as Array)[1],
 			(owners[ids[(i + 7) % ids.size()]] as Array)[2]]
-		if GameState.draft_refusal(triple, true).is_empty():
+		if RunPatron.draft_refusal(GameState, triple, true).is_empty():
 			return triple
 	return []
 
@@ -61,7 +61,7 @@ func _stage_ids() -> Array:
 func test_the_extra_visit_adds_a_second_pair_just_before_the_vote() -> void:
 	var triple := _triple()
 	assert_eq(triple.size(), 3, "a winnable three-part bill exists")
-	assert_true(GameState.start_draft(triple, true))
+	assert_true(RunPatron.start_draft(GameState, triple, true))
 	var stages := _stage_ids()
 	var n := stages.size()
 	assert_eq(stages.slice(n - 3), [MpVisit.VISIT_STAGE, MpVisit.FIGHT_STAGE, "ST23"],
@@ -75,13 +75,13 @@ func test_the_extra_visit_adds_a_second_pair_just_before_the_vote() -> void:
 
 func test_without_the_toggle_nothing_changes() -> void:
 	var triple := _triple()
-	assert_true(GameState.start_draft(triple, false))
+	assert_true(RunPatron.start_draft(GameState, triple, false))
 	assert_eq(_stage_ids().count(MpVisit.VISIT_STAGE), 1)
 	assert_false((GameState.patron_runtime["level"] as Dictionary).has("visit_2"))
 
 
 func test_each_visit_stage_reads_its_own_visit_and_the_fight_is_titled_for_its_member() -> void:
-	assert_true(GameState.start_draft(_triple(), true))
+	assert_true(RunPatron.start_draft(GameState, _triple(), true))
 	var level: Dictionary = GameState.patron_runtime["level"]
 	var fights: Array = []
 	var visits: Array = []
@@ -106,7 +106,7 @@ func test_a_fight_with_no_known_member_keeps_the_colleague_title() -> void:
 
 
 func test_the_current_visit_follows_the_stage_in_progress() -> void:
-	assert_true(GameState.start_draft(_triple(), true))
+	assert_true(RunPatron.start_draft(GameState, _triple(), true))
 	var level: Dictionary = GameState.patron_runtime["level"]
 	var seen: Array = []
 	while GameState.level_runner != null and not GameState.level_runner.is_finished():
@@ -120,7 +120,7 @@ func test_the_current_visit_follows_the_stage_in_progress() -> void:
 
 
 func test_winning_both_fights_wins_two_seats_and_declining_the_second_keeps_the_first() -> void:
-	assert_true(GameState.start_draft(_triple(), true))
+	assert_true(RunPatron.start_draft(GameState, _triple(), true))
 	# First fight won, second visit declined.
 	while str(GameState.level_runner.current_stage().get("stage_id", "")) != MpVisit.FIGHT_STAGE:
 		GameState.finish_stage(LevelRunner.WON)
@@ -134,7 +134,7 @@ func test_winning_both_fights_wins_two_seats_and_declining_the_second_keeps_the_
 
 
 func test_both_fights_won_give_two_seats() -> void:
-	assert_true(GameState.start_draft(_triple(), true))
+	assert_true(RunPatron.start_draft(GameState, _triple(), true))
 	for _round in 2:
 		while str(GameState.level_runner.current_stage().get("stage_id", "")) != MpVisit.FIGHT_STAGE:
 			GameState.finish_stage(LevelRunner.WON)
@@ -145,14 +145,14 @@ func test_both_fights_won_give_two_seats() -> void:
 func test_it_costs_fifty_more_xp_and_two_hours_more() -> void:
 	var triple := _triple()
 	var xp := GameState.xp
-	assert_true(GameState.start_draft(triple, true))
+	assert_true(RunPatron.start_draft(GameState, triple, true))
 	assert_eq(GameState.xp, xp - 350 - 50)
-	var with_extra := GameState.level_hours(GameState.patron_runtime["level"])
+	var with_extra := RunCalendar.level_hours(GameState, GameState.patron_runtime["level"])
 	_start_over()
 	xp = GameState.xp
-	assert_true(GameState.start_draft(triple, false))
+	assert_true(RunPatron.start_draft(GameState, triple, false))
 	assert_eq(GameState.xp, xp - 350)
-	assert_eq(with_extra - GameState.level_hours(GameState.patron_runtime["level"]), 2,
+	assert_eq(with_extra - RunCalendar.level_hours(GameState, GameState.patron_runtime["level"]), 2,
 		"a visit and a fight, an hour each")
 
 
@@ -164,29 +164,29 @@ func test_the_stage_hours_are_an_hour_each() -> void:
 func test_not_enough_xp_for_the_extra_visit_is_refused_with_the_cost() -> void:
 	var triple := _triple()
 	GameState.xp = 380   # enough for 350, not for 350 + 50
-	assert_eq(GameState.draft_refusal(triple, false), "")
-	assert_string_contains(GameState.draft_refusal(triple, true), "400")
-	assert_false(GameState.start_draft(triple, true))
+	assert_eq(RunPatron.draft_refusal(GameState, triple, false), "")
+	assert_string_contains(RunPatron.draft_refusal(GameState, triple, true), "400")
+	assert_false(RunPatron.start_draft(GameState, triple, true))
 	assert_eq(GameState.xp, 380, "nothing was paid")
 
 
 func test_a_level_too_long_for_the_week_is_refused_with_the_extra_visit() -> void:
 	var triple := _triple()
 	# How long the plain level is.
-	assert_true(GameState.start_draft(triple, false))
-	var plain := GameState.level_hours(GameState.patron_runtime["level"])
+	assert_true(RunPatron.start_draft(GameState, triple, false))
+	var plain := RunCalendar.level_hours(GameState, GameState.patron_runtime["level"])
 	_start_over()
 	# Leave exactly that many hours: the plain level fits, the extra pair cannot.
-	GameState.calendar = WeekCalendar.advance(WeekCalendar.fresh(), 40 - plain, GameState.calendar_config())
+	GameState.calendar = WeekCalendar.advance(WeekCalendar.fresh(), 40 - plain, RunCalendar.calendar_config(GameState))
 	var xp := GameState.xp
-	assert_false(GameState.start_draft(triple, true), "plain fits, plain + 2 hours does not")
+	assert_false(RunPatron.start_draft(GameState, triple, true), "plain fits, plain + 2 hours does not")
 	assert_ne(GameState.last_level_start_refusal, "")
 	assert_eq(GameState.xp, xp, "nothing was paid")
 	assert_false(GameState.patron_drafts.has("PD01"), "and no draft was left behind")
 
 
 func test_the_extra_visit_survives_a_save() -> void:
-	assert_true(GameState.start_draft(_triple(), true))
+	assert_true(RunPatron.start_draft(GameState, _triple(), true))
 	var level: Dictionary = GameState.patron_runtime["level"]
 	var saved := JSON.parse_string(JSON.stringify(GameState.to_save())) as Dictionary
 	GameState.load_save(saved)

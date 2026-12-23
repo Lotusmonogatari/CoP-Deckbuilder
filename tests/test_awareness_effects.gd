@@ -104,7 +104,7 @@ func test_a_week_end_in_the_game_applies_the_penalties() -> void:
 	GameState.booster_standing["BO32"] = 60
 	GameState.booster_standing["BO05"] = 60
 	GameState.meta["Funds"] = 0
-	var lines := GameState._apply_awareness_week_end()
+	var lines := RunWeekEnd._apply_awareness_week_end(GameState)
 	assert_eq(GameState.xp, 50, "district at or below AE06: -50 XP")
 	assert_lt(int(GameState.booster_standing["BO32"]), 60, "district at or below AE05: the Selection Committee")
 	assert_eq(int(GameState.booster_standing["BO05"]), 55, "national at or below AE07: a National organization")
@@ -114,14 +114,14 @@ func test_a_week_end_in_the_game_applies_the_penalties() -> void:
 func test_district_80_earns_a_free_training_coupon_at_week_end() -> void:
 	GameState.awareness = {"district": 85, "national": 50}
 	GameState.inventory.erase("SH21")
-	GameState._apply_awareness_week_end()
+	RunWeekEnd._apply_awareness_week_end(GameState)
 	assert_eq(int(GameState.inventory.get("SH21", 0)), 1)
 
 
 func test_high_national_awareness_lowers_the_dues_in_the_game() -> void:
 	GameState.meta["Party support"] = 70
 	GameState.awareness = {"district": 0, "national": 10}
-	var before := int(GameState.dues_preview()["week_dues"])
+	var before := int(RunWeekEnd.dues_preview(GameState)["week_dues"])
 	GameState.awareness = {"district": 0, "national": 85}
 	# The relief is 50,000 off the base (2026-11-11), never below nothing.
-	assert_eq(int(GameState.dues_preview()["week_dues"]), maxi(0, before - 50000))
+	assert_eq(int(RunWeekEnd.dues_preview(GameState)["week_dues"]), maxi(0, before - 50000))

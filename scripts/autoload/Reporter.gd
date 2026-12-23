@@ -390,7 +390,7 @@ func _run_facts() -> Dictionary:
 	run["Protagonist"] = GameState.protagonist_id
 	run["Difficulty"] = GameState.difficulty
 	run["Week"] = int(GameState.calendar.get("week", 0))
-	run["Work hours left"] = GameState.work_hours_left()
+	run["Work hours left"] = RunCalendar.work_hours_left(GameState)
 	for key: Variant in GameState.meta.keys():
 		run[str(key)] = GameState.meta[key]
 	run["XP"] = GameState.xp

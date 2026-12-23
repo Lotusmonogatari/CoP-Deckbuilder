@@ -25,7 +25,7 @@ func _init() -> void:
 
 ## Begins the evening already set up in GameState.hosted_session.
 func begin() -> void:
-	_hosted = GameState.get_hosted_event(str(GameState.hosted_session.get("hosted_id", "")))
+	_hosted = RunHosted.get_hosted_event(str(GameState.hosted_session.get("hosted_id", "")))
 	if _hosted.is_empty():
 		return
 	_step = 1
@@ -89,7 +89,7 @@ func _show_pick() -> void:
 		var button := Button.new()
 		button.name = "HostedOption_" + str(option.get("option_id", ""))
 		button.custom_minimum_size = Vector2(0, 100)
-		button.text = str(option.get("choice_text", "")) if not shared.is_empty() else GameState.commitment_label(str(option.get("choice_text", "")), Commitments.of(option))
+		button.text = str(option.get("choice_text", "")) if not shared.is_empty() else RunInventory.commitment_label(GameState, str(option.get("choice_text", "")), Commitments.of(option))
 		button.pressed.connect(_on_pick.bind(str(option.get("option_id", ""))))
 		options.append(button)
 	# The options are a two-column grid at the foot of the card (P14, 2026-11-20).
@@ -103,7 +103,7 @@ var _drawn := {}
 func _drawn_options(slot: String) -> Array:
 	var key := "%d|%s" % [_step, slot]
 	if not _drawn.has(key):
-		_drawn[key] = HostedEvent.shown(GameState.hosted_options(_step, slot), int(HostedEvent.settings(DataDB.balance)["promises_shown"]), RandomNumberGenerator.new())
+		_drawn[key] = HostedEvent.shown(RunHosted.options(GameState, _step, slot), int(HostedEvent.settings(DataDB.balance)["promises_shown"]), RandomNumberGenerator.new())
 	return _drawn[key]
 
 
@@ -145,7 +145,7 @@ func _show_reactions() -> void:
 			if not flavor.is_empty():
 				rows.append(UiKit.line(flavor, "SmallLabel"))
 	rows.append(UiKit.heading(Text.say("hosted.reactions_heading")))
-	for entry: Dictionary in GameState.hosted_record_step(_step, _picked):
+	for entry: Dictionary in RunHosted.record_step(GameState, _step, _picked):
 		rows.append(UiKit.line(str(entry["line"])))
 	var next := Button.new()
 	next.name = "HostedNextButton"
@@ -165,7 +165,7 @@ func _on_next() -> void:
 
 
 func _show_result() -> void:
-	var result := GameState.finish_hosted_event()
+	var result := RunHosted.finish(GameState)
 	var rows: Array[Control] = [_picture()]
 	var net := int(result.get("net", 0))
 	var settings := HostedEvent.settings(DataDB.balance)

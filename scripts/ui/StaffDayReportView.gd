@@ -8,7 +8,7 @@ extends RefCounted
 ## it noted); this draws them and decides nothing.
 
 
-## The whole screen for `report` (as GameState.take_staff_report gives it).
+## The whole screen for `report` (as RunStaffDay.take_staff_report gives it).
 static func frame(report: Dictionary) -> OfficeScreenFrame:
 	var look := OfficeFrameStyles.look()
 	var rows: Array[Control] = []

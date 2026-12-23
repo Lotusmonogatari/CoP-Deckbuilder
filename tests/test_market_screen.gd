@@ -37,7 +37,7 @@ func test_every_item_the_old_rows_offered_is_still_offered_with_the_same_words()
 			assert_eq(Items.inventory_tab(item), tab, "under its own tab")
 			assert_null(item.get("card_tier"), "no card session in the Marketplace")
 			assert_eq(row["title"], Text.say("shop.item_title", {"name": item.get("name", row["item_id"]), "price": _price(item)})
-				if not GameState.item_is_promised(str(row["item_id"])) else row["title"], "the title line")
+				if not RunPromises.item_is_promised(GameState, str(row["item_id"])) else row["title"], "the title line")
 			assert_eq(row["description"], str(item.get("description", "")), "what it does, as the Shop tab says")
 
 
@@ -54,7 +54,7 @@ func test_a_funds_short_item_says_so_and_a_sold_out_one_is_marked() -> void:
 
 
 func test_an_item_at_the_carrying_limit_says_you_cannot_carry_more() -> void:
-	GameState.add_item("SH15", 3)
+	RunInventory.add_item(GameState, "SH15", 3)
 	var row := MarketModel.row(DataDB.get_shop_item("SH15"), {"price_text": _price})
 	assert_eq(row["refusal"], Text.say("shop.stack_full"))
 

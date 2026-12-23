@@ -39,7 +39,7 @@ func _refresh_funds() -> void:
 
 
 func _today() -> int:
-	return WeekCalendar.today_number(GameState.calendar, GameState.calendar_config())
+	return WeekCalendar.today_number(GameState.calendar, RunCalendar.calendar_config(GameState))
 
 
 func _meta_snapshot() -> Dictionary:
@@ -67,7 +67,7 @@ func _points(diff: Dictionary) -> int:
 
 
 func _members() -> Array:
-	return GameState._staff_eval_members()
+	return RunStaffDay._staff_eval_members(GameState)
 
 
 func _fit(task: Dictionary, member: Dictionary) -> String:
@@ -118,7 +118,7 @@ func _assign_best() -> void:
 			var order := members.duplicate()
 			order.sort_custom(func(a: Dictionary, b: Dictionary) -> bool: return int(a["loyalty"]) < int(b["loyalty"]))
 			for member: Dictionary in order:
-				if _room(member) >= _hours_of(entry) and GameState.staff_assign(str(entry["uid"]), str(member["staff_id"])).is_empty():
+				if _room(member) >= _hours_of(entry) and RunStaffDay.staff_assign(GameState, str(entry["uid"]), str(member["staff_id"])).is_empty():
 					left.erase(entry)
 					break
 	# 4. Fair fits to fill the day.
@@ -141,7 +141,7 @@ func _give_best(entry: Dictionary, members: Array, allowed: Array) -> bool:
 			best = member
 	if best.is_empty():
 		return false
-	return GameState.staff_assign(str(entry["uid"]), str(best["staff_id"])).is_empty()
+	return RunStaffDay.staff_assign(GameState, str(entry["uid"]), str(best["staff_id"])).is_empty()
 
 
 func _assign_random(rng: RandomNumberGenerator) -> void:
@@ -150,7 +150,7 @@ func _assign_random(rng: RandomNumberGenerator) -> void:
 		var order := members.duplicate()
 		order.shuffle()
 		for member: Dictionary in order:
-			if _room(member) >= _hours_of(entry) and GameState.staff_assign(str(entry["uid"]), str(member["staff_id"])).is_empty():
+			if _room(member) >= _hours_of(entry) and RunStaffDay.staff_assign(GameState, str(entry["uid"]), str(member["staff_id"])).is_empty():
 				break
 
 
@@ -172,12 +172,12 @@ func _play(policy: String, week: int, visits: int, level_hours: Array = [], staf
 		"person_days": 0, "idle_days": 0, "full_days": 0, "empty_days": 0, "elapsed_days": 0,
 		"loyalty_start": {}, "loyalty_end": {}, "weekly": [], "funds": 0, "xp": 0, "same_pool_twice": 0, "log": []}
 	for id: String in _staff_ids:
-		stats["loyalty_start"][id] = GameState.staff_loyalty_of(id) if policy != "nostaff" else 0
+		stats["loyalty_start"][id] = RunStaffPay.staff_loyalty_of(GameState, id) if policy != "nostaff" else 0
 	var week_before := _meta_snapshot()
-	stats["wage_bill"] = int(GameState.staff_wage_preview()["total"])
+	stats["wage_bill"] = int(RunStaffPay.staff_wage_preview(GameState)["total"])
 	var last_signature := ""
 	for visit in visits:
-		GameState.staff_ensure_day()
+		RunStaffDay.staff_ensure_day(GameState)
 		var pool := GameState.staff_day_pool
 		var signature := ",".join(PackedStringArray(pool.map(func(e: Dictionary) -> String: return str(e["task_id"]))))
 		if signature == last_signature and not pool.is_empty():
@@ -208,8 +208,8 @@ func _play(policy: String, week: int, visits: int, level_hours: Array = [], staf
 				_assign_best()
 			"random":
 				_assign_random(rng)
-		if policy in ["best", "random"] and GameState.staff_confirm_refusal().is_empty():
-			var projection := GameState.staff_projection()
+		if policy in ["best", "random"] and RunStaffDay.staff_confirm_refusal(GameState).is_empty():
+			var projection := RunStaffDay.staff_projection(GameState)
 			for line: Dictionary in projection["lines"]:
 				stats["assigned"] += 1
 				stats["fits"][str(line["fit"])] += 1
@@ -220,9 +220,9 @@ func _play(policy: String, week: int, visits: int, level_hours: Array = [], staf
 				var used := int(projection["used"][id])
 				if used <= 0:
 					stats["idle_days"] += 1
-				elif used >= GameState.staff_day_hours(id):
+				elif used >= RunStaffDay.staff_day_hours(GameState, id):
 					stats["full_days"] += 1
-			GameState.staff_confirm_day()
+			RunStaffDay.staff_confirm_day(GameState)
 			confirmed = true
 			stats["_projection"] = projection
 		# Time passes: a level's hours, or the rest of the day.
@@ -236,9 +236,9 @@ func _play(policy: String, week: int, visits: int, level_hours: Array = [], staf
 			projected_meta["XP"] = int(p["xp"])
 		var key_before: int = GameState.staff_day_key
 		GameState.spend_hours(hours_passing)
-		var friday_full := GameState.work_week_is_full()
+		var friday_full := RunCalendar.work_week_is_full(GameState)
 		var gap := _today() - key_before
-		GameState.staff_day_sync(friday_full)   # the week's end settles the day it leaves
+		RunStaffDay.staff_day_sync(GameState, friday_full)   # the week's end settles the day it leaves
 		var after := _meta_snapshot()
 		var delta := _diff(after, before)
 		var resolved := not GameState.staff_report_pending.is_empty()
@@ -276,7 +276,7 @@ func _play(policy: String, week: int, visits: int, level_hours: Array = [], staf
 			var week_report := GameState.go_home()
 			var loyalty_now := {}
 			for id: String in _staff_ids:
-				loyalty_now[id] = GameState.staff_loyalty_of(id) if not GameState.hired_member(id).is_empty() else -1
+				loyalty_now[id] = RunStaffPay.staff_loyalty_of(GameState, id) if not GameState.hired_member(id).is_empty() else -1
 			(stats["log"] as Array).append("  parts of the week's Loyalty change (%s): %s" % [_staff_ids[0], str(GameState.staff_last_week.get(_staff_ids[0], {}))])
 			(stats["log"] as Array).append("  week end: Loyalty %s; wages paid %d; quit %s" % [str(loyalty_now),
 				int((week_report.get("staff", {}) as Dictionary).get("paid_total", 0)), str((week_report.get("staff", {}) as Dictionary).get("quit", []))])
@@ -284,7 +284,7 @@ func _play(policy: String, week: int, visits: int, level_hours: Array = [], staf
 			_refresh_funds()
 			week_before = _meta_snapshot()
 	for id: String in _staff_ids:
-		stats["loyalty_end"][id] = GameState.staff_loyalty_of(id) if policy != "nostaff" else 0
+		stats["loyalty_end"][id] = RunStaffPay.staff_loyalty_of(GameState, id) if policy != "nostaff" else 0
 	stats["funds"] = 0
 	return stats
 
@@ -325,7 +325,7 @@ func _run() -> void:
 	# Real level lengths, in hours, from the data (a spread of short and long levels).
 	var lengths: Array = []
 	for level: Dictionary in DataDB.levels:
-		var h := GameState.level_hours(level)
+		var h := RunCalendar.level_hours(GameState, level)
 		if h > 0:
 			lengths.append(h)
 	var rng := RandomNumberGenerator.new()

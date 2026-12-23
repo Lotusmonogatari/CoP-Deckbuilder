@@ -74,7 +74,7 @@ func _levels_panel() -> Overlay:
 
 
 func _left() -> int:
-	return WeekCalendar.hours_left(GameState.calendar, GameState.calendar_config())
+	return WeekCalendar.hours_left(GameState.calendar, RunCalendar.calendar_config(GameState))
 ## The slider for a way of going where the player stands. At the Capitol a train (the rail pass or a paid ticket) is on the tracks, reached
 ## from the concourse's To the tracks button and chosen on its switch; a plane or a car opens under its button on the concourse. At the
 ## District office's station all four ways are on its one screen. Null when the way is not there or cannot be opened.
@@ -232,7 +232,7 @@ func _promise(style: String) -> void:
 	GameState.office_location = Offices.DISTRICT
 	GameState.calendar = WeekCalendar.fresh()
 	GameState.promises = []
-	GameState.pay_commitments([{"kind": Promises.PROMISE_HOURS, "amount": 2, "within": 6}], "A visit", "BO01")
+	RunInventory.pay_commitments(GameState, [{"kind": Promises.PROMISE_HOURS, "amount": 2, "within": 6}], "A visit", "BO01")
 	office.call("_refresh_calendar")
 	office.call("_show_promises")
 	await get_tree().create_timer(0.3).timeout
@@ -280,14 +280,14 @@ func _tickets(style: String) -> void:
 	_expect(none_ticket != null and none_ticket.disabled and none_ticket.text == "Paid train ticket · 7 h · 0 left", where + "with no ticket the paid ticket is greyed (%s)" % [none_ticket.text if none_ticket != null else "none"])
 	_expect(none_plane != null and none_plane.disabled and none_plane.text == "Plane ticket · 2 h · 0 left", where + "and so is the plane (%s)" % [none_plane.text if none_plane != null else "none"])
 	_expect(not_car == null, where + "the car is not PC04's, so it is not listed at all")
-	GameState.add_item("SH42")
-	GameState.add_item("SH44")
-	GameState.add_item("SH44")
+	RunInventory.add_item(GameState, "SH42")
+	RunInventory.add_item(GameState, "SH44")
+	RunInventory.add_item(GameState, "SH44")
 	var standing := int(GameState.booster_standing.get("BO14", 0))
 	var strip := await _strip_here(Travel.TICKET)
 	_expect(strip != null and strip.text == "To Noheji · 7 h · Paid train ticket", where + "the strip is set to the ticket (%s)" % [strip.text if strip != null else "none"])
 	await _drag(strip, 0.9)
-	_expect(GameState.office_location == Offices.DISTRICT and GameState.item_count("SH42") == 0, where + "the ticket was handed over")
+	_expect(GameState.office_location == Offices.DISTRICT and RunInventory.item_count(GameState, "SH42") == 0, where + "the ticket was handed over")
 	_expect(int(GameState.booster_standing.get("BO14", 0)) == standing + 1, where + "and the Commuter Committee noticed (+1 since P17)")
 	# A plane: the confirm names the cost, then the trip is instant.
 	office.get("_venues").call("close_all")
@@ -305,11 +305,11 @@ func _tickets(style: String) -> void:
 	var go := _find_button(panel, Text.say("travel.confirm_go"))
 	go.pressed.emit()
 	await get_tree().create_timer(0.4).timeout
-	_expect(GameState.office_location == Offices.CAPITOL and GameState.item_count("SH44") == 1, where + "the plane took the player to the Capitol and used one ticket")
+	_expect(GameState.office_location == Offices.CAPITOL and RunInventory.item_count(GameState, "SH44") == 1, where + "the plane took the player to the Capitol and used one ticket")
 
 	# A mixed level's briefing: a row of ways to pay for the trips, and the hours follow the choice.
 	GameState.calendar = WeekCalendar.fresh()
-	GameState.add_item("SH44")   # two plane tickets: one for each trip
+	RunInventory.add_item(GameState, "SH44")   # two plane tickets: one for each trip
 	var briefing := await _brief("LV10")
 	var modes := briefing.find_child("TravelModes", true, false)
 	_expect(modes != null, where + "LV10's briefing has the row of travel modes")

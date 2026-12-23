@@ -40,7 +40,7 @@ static func resolve(notices: Array, staff_hired: Dictionary, meta: Dictionary,
 ## "passed" or "failed", condition_target its BIxx), or "always". Public:
 ## OfficeTicker.gd reads the exact same condition schema for its own rows,
 ## so it calls this rather than duplicating the match. `laws` is
-## bill_id -> "passed"/"failed" (GameState.law_statuses()).
+## bill_id -> "passed"/"failed" (RunStance.law_statuses()).
 static func condition_met(row: Dictionary, staff_hired: Dictionary, meta: Dictionary,
 		laws: Dictionary = {}) -> bool:
 	match str(row.get("condition_type", "")):

@@ -4,7 +4,7 @@ extends RefCounted
 ## Profile screen. Pure and UI-free (CLAUDE.md §12): OfficeScreen draws it.
 ##
 ## A candidate's rewards are one-time bonuses, paid the moment a tier is
-## reached (GameState._apply_staff_reward()): standing with an organisation
+## reached (RunStaffDay._apply_staff_reward()): standing with an organisation
 ## (a BOxx target) or sentiment among an audience group (an SGxx target).
 ## A tier is only listed if the candidate can actually be at it: from their
 ## own starting tier up to their highest tier. Someone who starts at tier 1

@@ -16,25 +16,25 @@ static func get_event(gs: Node, event_id: String) -> Dictionary:
 ## The dated event due today, as an Event ID; "" when none is. It stays due
 ## until the player has made its choice.
 static func due_dated_event(gs: Node) -> String:
-	var today := WeekCalendar.today_number(gs.calendar, gs.calendar_config())
+	var today := WeekCalendar.today_number(gs.calendar, RunCalendar.calendar_config(gs))
 	# An Optional scene's event is opened from the Events screen, never by itself.
 	var held_back: Array[String] = gs.dated_events_done.duplicate()
 	for scene: Dictionary in DataDB.decision_scenes:
 		if DecisionScenes.is_optional(scene):
 			held_back.append(str(scene.get("event_id", "")))
-	var due := EventEngine.due_dated(DataDB.events, today, held_back, gs.law_facts())
+	var due := EventEngine.due_dated(DataDB.events, today, held_back, RunStance.law_facts(gs))
 	if not due.is_empty():
 		return str(due[0].get("event_id", ""))
 	# A Decision! follow-up whose Delay has run out comes next (Mandatory: it opens by itself). One waits while what its earlier
 	# scene started (a whip fight, a vote) has not been played yet, and a whip scene for a party with no line never opens (P15).
-	for scene: Dictionary in DecisionScenes.due_follow_ups(DataDB.decision_scenes, gs.decision_log, today, gs.challenge_outcomes(), gs.law_facts()):
+	for scene: Dictionary in DecisionScenes.due_follow_ups(DataDB.decision_scenes, gs.decision_log, today, RunCampaign.challenge_outcomes(gs), RunStance.law_facts(gs)):
 		if _scene_waits_for_activation(gs, str(scene.get("follows", ""))):
 			continue
 		if DecisionScenes.whip_is_banded(scene) and whip_line(gs, scene).is_empty():
 			gs.decision_log[str(scene.get("scene_id", ""))] = {"day": today, "choice": gs.WHIP_SKIPPED_LETTER}
 			continue
 		return str(scene.get("event_id", ""))
-	return gs.campaign_moment_due()
+	return RunCampaign.campaign_moment_due(gs)
 
 
 ## True while a scene's answer has started a level, stage or vote the player has not played yet.
@@ -91,7 +91,7 @@ static func skip_unplayed_stages(gs: Node) -> int:
 		return 0
 	var level_id := str(gs.level_runner.level.get("level_id", ""))
 	var line := WhipPick.party_line(DataDB.get_floor_vote(level_id), gs.own_party_id())
-	return gs.level_runner.skip_unplayed(gs.stance_lean(), line)
+	return gs.level_runner.skip_unplayed(RunStance.stance_lean(gs), line)
 
 
 ## The opponent a whip fights as: the pick, with the player's own party written on a Party Whip's Office row (their party cell is
@@ -149,17 +149,17 @@ static func _start_scene_activations(gs: Node, scene: Dictionary, letter: String
 			DecisionScenes.KIND_VENUE:
 				if not gs.venues_opened.has(id):
 					gs.open_venue(id)
-					lines.append(Text.say("campaign.effect.venue_opened", {"name": str(gs.venue_row(id).get("name", id))}))
+					lines.append(Text.say("campaign.effect.venue_opened", {"name": str(RunVenues.venue_row(gs, id).get("name", id))}))
 			DecisionScenes.KIND_CAMPAIGN_STAFF:
 				if not gs.campaign_staff_unlocked.has(id):
 					gs.campaign_staff_unlocked.append(id)
-					lines.append(Text.say("campaign.effect.staff_found", {"name": str(gs._campaign_row(id).get("name", id))}))
+					lines.append(Text.say("campaign.effect.staff_found", {"name": str(RunCampaign._campaign_row(gs, id).get("name", id))}))
 			DecisionScenes.KIND_ACCUSATION:
-				gs.queue_hand_made_accusation(id)
+				RunAccusations.queue_hand_made_accusation(gs, id)
 			DecisionScenes.KIND_CHALLENGE:
 				var spec := CampaignMoments.parse_challenge(id)
 				if not spec.is_empty():
-					gs.campaign_challenges.append(CampaignMoments.start_challenge(str(scene.get("scene_id", "")), spec, gs.campaign_today()))
+					gs.campaign_challenges.append(CampaignMoments.start_challenge(str(scene.get("scene_id", "")), spec, RunCampaign.campaign_today(gs)))
 			_:
 				if DecisionScenes.LEVEL_KINDS.has(kind) and not _activation_pending(gs, kind, id):
 					var started := {"kind": kind, "id": id, "scene_id": str(scene.get("scene_id", ""))}
@@ -233,7 +233,7 @@ static func finish_activation(gs: Node, level_id: String) -> void:
 ## The Optional scenes that can be opened today, as [{scene, event, days_left, refusal}]: refusal is "" when the player stands at
 ## the scene's office, else why not.
 static func optional_scenes_open(gs: Node) -> Array:
-	var today := WeekCalendar.today_number(gs.calendar, gs.calendar_config())
+	var today := WeekCalendar.today_number(gs.calendar, RunCalendar.calendar_config(gs))
 	var out: Array = []
 	for scene: Dictionary in DecisionScenes.open_now(DataDB.decision_scenes, gs.decision_log, today):
 		var event := get_event(gs, str(scene.get("event_id", "")))
@@ -258,11 +258,11 @@ static func optional_scene_refusal(gs: Node, event_id: String) -> String:
 ## Optional scenes whose window closed unopened apply their lapse penalty (the reserved choice L) and are remembered as lapsed.
 ## Returns what happened, one entry each: {event_id, result_text, lines}, for the Office to tell the player.
 static func apply_scene_lapses(gs: Node) -> Array:
-	var today := WeekCalendar.today_number(gs.calendar, gs.calendar_config())
+	var today := WeekCalendar.today_number(gs.calendar, RunCalendar.calendar_config(gs))
 	var told: Array = []
 	for scene: Dictionary in DecisionScenes.lapsed(DataDB.decision_scenes, gs.decision_log, today):
 		var event_id := str(scene.get("event_id", ""))
-		var result: Dictionary = gs.apply_event_choice(event_id, DecisionScenes.LAPSE_LETTER, "", true)
+		var result: Dictionary = RunEvents.apply_event_choice(gs, event_id, DecisionScenes.LAPSE_LETTER, "", true)
 		# A scene with no penalty row still lapses (and is remembered), so it is not checked again every day.
 		if not gs.decision_log.has(str(scene.get("scene_id", ""))):
 			gs.decision_log[str(scene.get("scene_id", ""))] = {"day": today, "choice": DecisionScenes.LAPSE_LETTER}
@@ -323,7 +323,7 @@ static func event_speakers(gs: Node, event_id: String) -> Array:
 				"title": OpponentDisplay.title_for(colleague) if not colleague.is_empty() else "", "face": DecisionScenes.face(scene)})
 			continue
 		if DecisionScenes.person_kind(id) == "campaign_staff":
-			var member: Dictionary = gs._campaign_row(id)
+			var member: Dictionary = RunCampaign._campaign_row(gs, id)
 			out.append({"id": id, "name": str(member.get("name", id)), "title": CampaignViews.role_name(str(member.get("role", ""))), "face": DecisionScenes.face(scene)})
 			continue
 		var kind := DecisionScenes.person_kind(id)

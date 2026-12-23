@@ -100,7 +100,7 @@ func test_the_meta_line_names_the_day_office_and_hours() -> void:
 	if id.is_empty():
 		pending("the data has no Dated event")
 		return
-	var event := GameState.get_event(id)
+	var event := RunScenes.get_event(GameState, id)
 	assert_eq(EventsModel.pop_meta(event).count("·"), 2, "day · office · hours")
 
 

@@ -3,13 +3,12 @@ extends RefCounted
 ## Events the player buys or that arrive on their own, on the run (2026-10-23, Cameron): starting one, answering it, its links and delegation to staff, and what its choices cost in hours.
 ## Moved out of GameState.gd on 2026-12-23 (phase 6 of design/proposals/GAMESTATE_SPLIT_PLAN_2026-12-23.md). Nothing about how the game plays changed.
 ## The rules are in EventEngine (scripts/rules/); every function here takes `gs`, the GameState autoload, which still owns the run's fields.
-## GameState keeps one-line forwards for every function called from elsewhere.
 
 
 ## The office an event belongs to ("Capitol", "District", "Either"): its Decision Scenes row's Office when it is a scene, else
 ## its own Location cell.
 static func event_office(gs: Node, event: Dictionary) -> String:
-	var scene: Dictionary = gs.decision_scene_of(str(event.get("event_id", "")))
+	var scene: Dictionary = RunScenes.decision_scene_of(gs, str(event.get("event_id", "")))
 	return Offices.normalize(DecisionScenes.office(scene) if not scene.is_empty() else event.get("location"))
 
 
@@ -40,7 +39,7 @@ static func event_refusal(gs: Node, event: Dictionary) -> String:
 ## Arranges a bought event: its price is paid now. False (nothing paid) when it
 ## cannot be arranged.
 static func start_event(gs: Node, event_id: String) -> bool:
-	var event: Dictionary = gs.get_event(event_id)
+	var event: Dictionary = RunScenes.get_event(gs, event_id)
 	if event.is_empty() or not event_refusal(gs, event).is_empty():
 		return false
 	var cost_funds := int(event.get("cost_funds", 0)) if event.get("cost_funds") != null else 0
@@ -77,7 +76,7 @@ static func roll_random_event(gs: Node) -> String:
 ## `lapse` is for an Optional Decision! scene whose window closed unopened: its reserved choice L is applied as the penalty, no
 ## hours pass, no price can refuse it and the player is not asked.
 static func apply_event_choice(gs: Node, event_id: String, letter: String, delegate_id: String = "", lapse: bool = false) -> Dictionary:
-	var event: Dictionary = gs.get_event(event_id)
+	var event: Dictionary = RunScenes.get_event(gs, event_id)
 	var chosen := EventEngine.lapse_choice(DataDB.event_choices, event_id) if lapse else {}
 	if not lapse:
 		for row: Dictionary in EventEngine.choices_for(DataDB.event_choices, event_id):
@@ -97,17 +96,17 @@ static func apply_event_choice(gs: Node, event_id: String, letter: String, deleg
 		var found: Dictionary = gs.hired_member(delegate_id)
 		if delegate_id.is_empty() or found.is_empty():
 			return {"ok": false}
-		gs.staff_ensure_day()
+		RunStaffDay.staff_ensure_day(gs)
 		delegate_blocks = event_delegate_blocks(gs, event, chosen)
 		if gs.staff_blocks_left(delegate_id) < delegate_blocks:
 			return {"ok": false}
-		fit = StaffTasks.delegate_fit(delegate_role, str(found["role"]), gs.staff_loyalty_of(delegate_id))
+		fit = StaffTasks.delegate_fit(delegate_role, str(found["role"]), RunStaffPay.staff_loyalty_of(gs, delegate_id))
 		if fit == StaffTasks.STRONG:
 			price = 0   # the right person handles it without the spend
 	if price > 0 and int(gs.meta.get("Funds", 0)) < price:
 		return {"ok": false}
 	var commitments := [] if lapse else Commitments.of(chosen)
-	if not gs.commitment_refusal(commitments).is_empty():
+	if not RunInventory.commitment_refusal(gs, commitments).is_empty():
 		return {"ok": false}
 
 	var lines: Array[String] = []
@@ -134,7 +133,7 @@ static func apply_event_choice(gs: Node, event_id: String, letter: String, deleg
 		var meter_rolled := StaffTasks.delegate_gain(gs._roll_range(chosen.get(meter + "_delta")), fit)
 		if meter_rolled == 0:
 			continue
-		gs.apply_awareness_delta(meter, meter_rolled)
+		RunAwareness.apply_delta(gs, meter, meter_rolled)
 		lines.append(Text.say("event.effect_line", {"change": "%+d" % meter_rolled,
 			"name": Text.say("awareness.district") if meter == "district" else Text.say("awareness.national")}))
 
@@ -166,33 +165,33 @@ static func apply_event_choice(gs: Node, event_id: String, letter: String, deleg
 	# follow-up's delay counts from when the event is over (2026-10-31).
 	var pool_family: Variant = chosen.get("task_pool_family")
 	if pool_family != null and not str(pool_family).is_empty():
-		gs.staff_add_pool_change(str(pool_family), int(chosen.get("task_pool_change", 0)),
+		RunStaffDay.staff_add_pool_change(gs, str(pool_family), int(chosen.get("task_pool_change", 0)),
 			int(chosen.get("task_pool_days", 1)) if chosen.get("task_pool_days") != null else 1, str(event.get("title", "")))
 	var hours := 0 if lapse else EventEngine.hours_of(event)
 	if not delegate_role.is_empty():
 		hours = StaffTasks.delegate_hours(hours)
 		lines.append_array(_apply_delegation(gs, delegate_id, delegate_blocks, fit))
 	gs.spend_hours(hours)
-	lines.append_array(gs.pay_commitments(commitments, str(event.get("title", "")), gs._first_pleased_org(chosen.get("rewards")),
+	lines.append_array(RunInventory.pay_commitments(gs, commitments, str(event.get("title", "")), gs._first_pleased_org(chosen.get("rewards")),
 		Promises.terms_of(chosen), str(chosen.get("location", "")) if chosen.get("location") != null else ""))
 	hours += Commitments.hours(commitments)
 	gs.event_last_at[event_id] = gs.time_units
 	var fire_entry: Dictionary = gs.event_fire_log.get(event_id, {"count": 0, "last_day": -1})
 	fire_entry["count"] = int(fire_entry.get("count", 0)) + 1
-	fire_entry["last_day"] = WeekCalendar.today_number(gs.calendar, gs.calendar_config())
+	fire_entry["last_day"] = WeekCalendar.today_number(gs.calendar, RunCalendar.calendar_config(gs))
 	gs.event_fire_log[event_id] = fire_entry
 	if str(event.get("trigger", "")) == "Dated" and not gs.dated_events_done.has(event_id):
 		gs.dated_events_done.append(event_id)
 	# A Decision! scene is remembered with the day it was answered and the choice made, so its follow-ups can count their Delay.
-	var scene: Dictionary = gs.decision_scene_of(event_id)
+	var scene: Dictionary = RunScenes.decision_scene_of(gs, event_id)
 	if not scene.is_empty() and not gs.decision_log.has(str(scene.get("scene_id", ""))):
-		gs.decision_log[str(scene.get("scene_id", ""))] = {"day": WeekCalendar.today_number(gs.calendar, gs.calendar_config()), "choice": letter}
-		lines.append_array(gs._start_scene_activations(scene, letter))
+		gs.decision_log[str(scene.get("scene_id", ""))] = {"day": WeekCalendar.today_number(gs.calendar, RunCalendar.calendar_config(gs)), "choice": letter}
+		lines.append_array(RunScenes._start_scene_activations(gs, scene, letter))
 	if not scene.is_empty():
-		lines.append_array(gs._campaign_scene_answered(scene, chosen, letter))
+		lines.append_array(RunCampaign._campaign_scene_answered(gs, scene, chosen, letter))
 	lines.append_array(_apply_event_links(gs, chosen, delegate_id))
 	gs.check_crisis_triggers()
-	return {"ok": true, "result_text": gs.fill_scene_text(event_id, str(chosen.get("result_text", ""))), "lines": lines,
+	return {"ok": true, "result_text": RunCampaign.fill_scene_text(gs, event_id, str(chosen.get("result_text", ""))), "lines": lines,
 		"chips": chips, "revealed": revealed, "hours": hours,
 		"starts_level": gs.event_choice_level(chosen)}
 
@@ -203,7 +202,7 @@ static func _apply_event_links(gs: Node, choice: Dictionary, delegate_id: String
 	var lines: Array[String] = []
 	var claim_id := EventLinks.accusation_of(choice)
 	if not claim_id.is_empty():
-		gs.queue_hand_made_accusation(claim_id)
+		RunAccusations.queue_hand_made_accusation(gs, claim_id)
 	var loyalty := EventLinks.staff_loyalty_of(choice)
 	if loyalty != 0:
 		lines.append_array(_staff_loyalty_change(gs, EventLinks.staff_loyalty_who_of(choice), loyalty, delegate_id))
@@ -214,11 +213,11 @@ static func _apply_event_links(gs: Node, choice: Dictionary, delegate_id: String
 ## the player ("" lines when nobody is reached).
 static func _staff_loyalty_change(gs: Node, who: String, change: int, delegate_id: String = "") -> Array[String]:
 	var lines: Array[String] = []
-	var reached := EventLinks.loyalty_targets(who, gs.staff_members(), delegate_id)
+	var reached := EventLinks.loyalty_targets(who, RunStaffPay.staff_members(gs), delegate_id)
 	if reached.is_empty():
 		return lines
 	for id: String in reached:
-		gs.staff_loyalty_add(id, change)
+		RunStaffPay.staff_loyalty_add(gs, id, change)
 	var shown := ("+" if change > 0 else "") + str(change)
 	if who.is_empty():
 		lines.append(Text.say("event.link.staff_loyalty", {"change": shown}))
@@ -240,22 +239,22 @@ static func event_delegate_blocks(gs: Node, event: Dictionary, choice: Dictionar
 ## Everyone who could take a delegated choice, each { staff_id, name, role, fit,
 ## left, refusal } (refusal "" when they can). Opens today's staff day first.
 static func event_delegates(gs: Node, event: Dictionary, choice: Dictionary) -> Array[Dictionary]:
-	gs.staff_ensure_day()
+	RunStaffDay.staff_ensure_day(gs)
 	var needed: String = gs.event_delegate_role(choice)
 	var blocks := event_delegate_blocks(gs, event, choice)
 	var out: Array[Dictionary] = []
-	for member: Dictionary in gs.staff_members():
+	for member: Dictionary in RunStaffPay.staff_members(gs):
 		var id := str(member["staff_id"])
 		var left: int = gs.staff_blocks_left(id)
 		out.append({"staff_id": id, "name": str(DataDB.get_staff(id).get("name", id)), "role": str(member["role"]),
-			"fit": StaffTasks.delegate_fit(needed, str(member["role"]), gs.staff_loyalty_of(id)),
+			"fit": StaffTasks.delegate_fit(needed, str(member["role"]), RunStaffPay.staff_loyalty_of(gs, id)),
 			"left": left, "blocks": blocks, "refusal": "" if left >= blocks else Text.say("event.delegate_person_no_time", {"name": str(DataDB.get_staff(id).get("name", id))})})
 	return out
 
 
 ## Whether anyone on staff could take a delegated choice now: "" or the reason.
 static func event_delegate_refusal(gs: Node, event: Dictionary, choice: Dictionary) -> String:
-	if gs.staff_members().is_empty():
+	if RunStaffPay.staff_members(gs).is_empty():
 		return Text.say("event.refuse_no_staff")
 	for candidate: Dictionary in event_delegates(gs, event, choice):
 		if str(candidate["refusal"]).is_empty():
@@ -323,7 +322,7 @@ static func event_choice_hours(gs: Node, event: Dictionary, choice: Dictionary) 
 	var hours := EventEngine.hours_of(event) + Commitments.hours(Commitments.of(choice))
 	var level_id: String = gs.event_choice_level(choice)
 	if not level_id.is_empty():
-		hours += gs.level_hours(DataDB.get_level(level_id))
+		hours += RunCalendar.level_hours(gs, DataDB.get_level(level_id))
 	return hours
 
 
@@ -353,15 +352,15 @@ static func event_hours_text(gs: Node, event: Dictionary) -> String:
 ## its level must fit the hours left (Cameron, 2026-10-31: "Insufficient Work
 ## Hours"), and a weekend needs a level that allows the weekend.
 static func event_choice_refusal(gs: Node, event: Dictionary, choice: Dictionary) -> String:
-	var campaign_why: String = gs.campaign_choice_refusal(choice)
+	var campaign_why: String = RunCampaign.campaign_choice_refusal(gs, choice)
 	if not campaign_why.is_empty():
 		return campaign_why
 	var level_id: String = gs.event_choice_level(choice)
 	if level_id.is_empty():
 		return ""
 	var level := DataDB.get_level(level_id)
-	var cfg: Dictionary = gs.calendar_config()
+	var cfg: Dictionary = RunCalendar.calendar_config(gs)
 	if WeekCalendar.is_full(gs.calendar, cfg) or event_choice_hours(gs, event, choice) > WeekCalendar.hours_left(gs.calendar, cfg) \
-			or not gs.level_calendar_refusal(level).is_empty():
+			or not RunCalendar.level_calendar_refusal(gs, level).is_empty():
 		return Text.say("event.refuse_work_hours")
 	return ""

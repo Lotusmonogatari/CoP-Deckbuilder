@@ -33,20 +33,20 @@ func _run() -> void:
 	await get_tree().process_frame
 	await get_tree().create_timer(0.6).timeout
 	var office := get_tree().current_scene
-	var event := GameState.get_event(event_id)
-	var hours_before := WeekCalendar.hours_left(GameState.calendar, GameState.calendar_config())
+	var event := RunScenes.get_event(GameState, event_id)
+	var hours_before := WeekCalendar.hours_left(GameState.calendar, RunCalendar.calendar_config(GameState))
 
 	office._present_event(event_id, true)
 	await get_tree().process_frame
 	var panel := office.get_node("EventPanel") as Overlay
 	var text := _texts(panel)
-	_expect(text.contains(Text.say("event.duration", {"hours": GameState.event_hours_text(event),
-		"count": GameState.event_hours_range(event)[1]})), "the event shows its duration range")
+	_expect(text.contains(Text.say("event.duration", {"hours": RunEvents.event_hours_text(GameState, event),
+		"count": RunEvents.event_hours_range(GameState, event)[1]})), "the event shows its duration range")
 
 	await _click(panel.find_child("EventChoice_" + letter, true, false))
 	var briefing := office.get_node("%BriefingPanel") as Overlay
 	_expect(briefing.visible, "the choice opens the level's briefing")
-	_expect(WeekCalendar.hours_left(GameState.calendar, GameState.calendar_config()) == hours_before,
+	_expect(WeekCalendar.hours_left(GameState.calendar, RunCalendar.calendar_config(GameState)) == hours_before,
 		"nothing is taken before Go in")
 
 	await _click(briefing.find_child("Back", true, false))
@@ -58,7 +58,7 @@ func _run() -> void:
 	await _click(briefing.find_child("Confirm", true, false))
 	await get_tree().create_timer(0.8).timeout
 	_expect(GameState.is_in_level(), "Go in starts the level")
-	_expect(WeekCalendar.hours_left(GameState.calendar, GameState.calendar_config()) < hours_before
+	_expect(WeekCalendar.hours_left(GameState.calendar, RunCalendar.calendar_config(GameState)) < hours_before
 		or EventEngine.hours_of(event) == 0, "and the event's hours are spent")
 	_finish()
 

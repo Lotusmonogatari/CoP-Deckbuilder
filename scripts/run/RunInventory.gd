@@ -3,7 +3,6 @@ extends RefCounted
 ## The inventory on the run (design/proposals/inventory.md): items and their uses, the Market, cards offered and learned, deck size, recruitment and funds caps, item commitments and stage effects.
 ## Moved out of GameState.gd on 2026-12-23 (phase 6 of design/proposals/GAMESTATE_SPLIT_PLAN_2026-12-23.md). Nothing about how the game plays changed.
 ## The rules are in Items, Ledger, Commitments and friends (scripts/rules/); every function here takes `gs`, the GameState autoload, which still owns the run's fields and the core meta and standing helpers.
-## GameState keeps one-line forwards for every function called from elsewhere.
 
 
 static func item_count(gs: Node, item_id: String) -> int:
@@ -415,7 +414,7 @@ static func item_office_refusal(gs: Node, item: Dictionary) -> String:
 	var hosted_id := str(item.get("hosted_event", "")) if item.get("hosted_event") != null else ""
 	if hosted_id.is_empty():
 		return ""
-	var hosted: Dictionary = gs.get_hosted_event(hosted_id)
+	var hosted: Dictionary = RunHosted.get_hosted_event(hosted_id)
 	return Items.office_refusal(hosted, gs.office_location, TravelText.place_name(Offices.normalize(hosted.get("location"))), Text.phrase())
 
 
@@ -442,7 +441,7 @@ static func use_item_in_office(gs: Node, item_id: String, chosen_target: String 
 	if not hosted_id.is_empty():
 		RunStats.bump(gs.run_stats, "items", item_id)
 		_take_item(gs, item_id)
-		gs.begin_hosted_event(hosted_id, chosen_target, hours)
+		RunHosted.begin(gs, hosted_id, chosen_target, hours)
 		return {"ok": true, "opens_hosted": hosted_id, "org": chosen_target, "message": ""}
 	if _is_free_draw(gs, item):
 		# A Training Session Coupon: a free Rhetoric Training draw. Refused
@@ -525,7 +524,7 @@ static func _hours_refusal(gs: Node, hours: int) -> String:
 	# level_refusal, Cameron 2026-11-12): a full week refuses, and so does an
 	# item that needs more hours than are left, on a weekday as well as in a
 	# weekend. Items may be used in a weekend, so the weekend flag is "yes".
-	match WeekCalendar.level_refusal(gs.calendar, gs.calendar_config(), hours, true):
+	match WeekCalendar.level_refusal(gs.calendar, RunCalendar.calendar_config(gs), hours, true):
 		WeekCalendar.REFUSE_WEEK_OVER:
 			return Text.say("item.refuse_week_over")
 		WeekCalendar.REFUSE_TOO_LONG:
@@ -596,7 +595,7 @@ static func use_item_in_stage(gs: Node, item_id: String, engine: BattleEngine, c
 			gs.blunder_rolls += 1
 			rumor_started = Blunders.draw(gs.run_seed, gs.blunder_rolls) * 100.0 < float(effect.get("amount", 0))
 			if rumor_started:
-				gs.accusations_pending.append({"kind": Accusations.RUMOR, "target": Accusations.TARGET_PLAYER, "source": "blunder", "cancelled": false, "day": gs.campaign_today()})
+				gs.accusations_pending.append({"kind": Accusations.RUMOR, "target": Accusations.TARGET_PLAYER, "source": "blunder", "cancelled": false, "day": RunCampaign.campaign_today(gs)})
 	var stage_lasts := Items.duration_units(item)
 	if stage_lasts > 0:
 		var carried := {}
@@ -644,7 +643,7 @@ static func take_item_bonuses_for_stage(gs: Node) -> Dictionary:
 static func commitment_refusal(gs: Node, list: Array) -> String:
 	if list.is_empty():
 		return ""
-	var cfg: Dictionary = gs.calendar_config()
+	var cfg: Dictionary = RunCalendar.calendar_config(gs)
 	var hours_left := 0 if WeekCalendar.is_full(gs.calendar, cfg) else WeekCalendar.hours_left(gs.calendar, cfg)
 	var why := Commitments.refusal(list, hours_left, int(gs.meta.get("Funds", 0)), gs.inventory)
 	match why:
@@ -677,7 +676,7 @@ static func commitment_label(gs: Node, text: String, list: Array) -> String:
 			later_parts.append(Text.say("commit.followup"))
 		if Promises.is_promise(entry):
 			var shown := Promises.make(entry, 0, Levers.whole("promise_default_deadline_hours"), "", "", 0)
-			later_parts.append(Text.say("commit.promise", {"what": gs.promise_what(shown), "count": int(shown["due_at"])}))
+			later_parts.append(Text.say("commit.promise", {"what": RunPromises.promise_what(gs, shown), "count": int(shown["due_at"])}))
 	var parts: Array[String] = []
 	if not now_parts.is_empty():
 		parts.append(Text.say("commit.act_now", {"costs": ", ".join(now_parts)}))
@@ -750,7 +749,7 @@ static func pay_commitments(gs: Node, list: Array, source: String = "", fallback
 			if not group.is_empty():
 				promise["group"] = group
 			gs.promises.append(promise)
-			lines.append(Text.say("promise.made", {"what": gs.promise_what(promise), "who": gs.promise_who(promise),
+			lines.append(Text.say("promise.made", {"what": RunPromises.promise_what(gs, promise), "who": RunPromises.promise_who(gs, promise),
 				"count": int(promise["due_at"]) - gs.time_units}))
 	var funds := Commitments.funds(list)
 	if funds > 0:
@@ -787,7 +786,7 @@ static func _resolve_stage_effects(gs: Node, entries: Array) -> Array:
 ## A stage effect written bare ("ENERGY") means +1 — the natural reading,
 ## unlike a booster target where a bare ID has no amount to apply.
 static func _stage_effect_amount(gs: Node, delta: Variant) -> int:
-	return 1 if delta == null else gs._resolve_delta(delta)
+	return 1 if delta == null else RunStance._resolve_delta(gs, delta)
 
 
 static func _add_bonus(gs: Node, bonuses: Dictionary, token: String, amount: int) -> void:
@@ -809,7 +808,7 @@ static func _staff_bonus_total(gs: Node, item: Dictionary) -> int:
 		if int(hired.get("tier", -1)) >= int(row["min_tier"]):
 			var amount := int(row["amount"])
 			# A restless person's boosts count for less (Balance "Staff Loyalty: Restless Boost Percent").
-			if StaffLoyalty.band(gs.staff_loyalty_of(str(hired.get("staff_id", "")))) != StaffLoyalty.BAND_NORMAL:
+			if StaffLoyalty.band(RunStaffPay.staff_loyalty_of(gs, str(hired.get("staff_id", "")))) != StaffLoyalty.BAND_NORMAL:
 				amount = int(amount * Levers.num("staff_loyalty_restless_boost_percent") / 100.0)
 			total += amount
 	return total

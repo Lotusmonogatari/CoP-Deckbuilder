@@ -3,7 +3,6 @@ extends RefCounted
 ## The week calendar on the run (2026-10-23, Cameron): the date and hours the Office shows, who is on the weekend, which levels are on offer and why one is refused.
 ## Moved out of GameState.gd on 2026-12-23 (phase 4 of design/proposals/GAMESTATE_SPLIT_PLAN_2026-12-23.md). Nothing about how the game plays changed.
 ## The rules are in WeekCalendar (scripts/rules/); every function here takes `gs`, the GameState autoload, which still owns the run's fields.
-## GameState keeps one-line forwards for every function called from elsewhere.
 
 
 static func calendar_config(gs: Node) -> Dictionary:
@@ -152,7 +151,7 @@ static func levels_on_offer(gs: Node) -> Array:
 			continue
 		# A level starts only at its own office (Either levels from both; two offices, 2026-11-20), and a protagonist's own levels
 		# (slice 6) are listed only for them.
-		if not gs.level_at_this_office(level) or not gs.level_is_for_player(level) or not gs.level_law_open(level):
+		if not RunOffices.level_at_this_office(gs, level) or not gs.level_is_for_player(level) or not gs.level_law_open(level):
 			continue
 		out.append(level)
 	return out
@@ -162,14 +161,14 @@ static func levels_on_offer(gs: Node) -> Array:
 ## "" when it can.
 static func level_calendar_refusal(gs: Node, level: Dictionary, mode: String = Travel.PASS) -> String:
 	var weekend_ok := str(level.get("weekend_ok", "")).strip_edges().to_lower() == "yes"
-	match WeekCalendar.level_refusal(gs.calendar, calendar_config(gs), gs.level_total_hours(level, mode), weekend_ok):
+	match WeekCalendar.level_refusal(gs.calendar, calendar_config(gs), RunOffices.level_total_hours(gs, level, mode), weekend_ok):
 		WeekCalendar.REFUSE_WEEK_OVER:
 			return Text.say("calendar.refuse_week_over")
 		WeekCalendar.REFUSE_NOT_WEEKEND:
 			return Text.say("calendar.refuse_not_weekend")
 		WeekCalendar.REFUSE_TOO_LONG:
 			return Text.say("calendar.refuse_too_long")
-	return decision_clash_refusal(gs, gs.level_total_hours(level, mode))
+	return decision_clash_refusal(gs, RunOffices.level_total_hours(gs, level, mode))
 
 
 ## A level that would still be running when a Mandatory Decision! opens is refused (P15, 2026-11-23, Cameron): the sentence saying
@@ -188,7 +187,7 @@ static func optional_decision_clash(gs: Node, level_hours: int) -> Dictionary:
 	var clash := DecisionClash.optional_clash(DataDB.decision_scenes, gs.decision_log, gs.calendar, calendar_config(gs), level_hours)
 	if clash.is_empty():
 		return {}
-	var event: Dictionary = gs.get_event(str((clash["scene"] as Dictionary).get("event_id", "")))
+	var event: Dictionary = RunScenes.get_event(gs, str((clash["scene"] as Dictionary).get("event_id", "")))
 	return {"title": str(event.get("title", "")), "closes": WeekCalendar.date_label(int(clash["closes"]))}
 
 
@@ -201,6 +200,6 @@ static func work_week_level_refusal(gs: Node, level: Dictionary) -> String:
 		return ""
 	if WeekCalendar.is_full(gs.calendar, cfg):
 		return Text.say("calendar.refuse_week_over")
-	if gs.level_total_hours(level) > WeekCalendar.hours_left(gs.calendar, cfg):
+	if RunOffices.level_total_hours(gs, level) > WeekCalendar.hours_left(gs.calendar, cfg):
 		return Text.say("calendar.refuse_too_long")
 	return ""

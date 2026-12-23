@@ -26,7 +26,7 @@ func _go_to_day(weekday: int, month: int) -> bool:
 	for week in range(0, 45):
 		for day in range(0, 7):
 			GameState.calendar = {"week": week, "phase": "work", "hours": day * 8}
-			if GameState.weekday_today() == weekday and GameState.current_month() == month:
+			if RunVenues.weekday_today(GameState) == weekday and GameState.current_month() == month:
 				return true
 	return false
 
@@ -78,27 +78,27 @@ func test_the_performers_follow_the_schedule_and_an_event_adds_its_performer() -
 	_fresh_run()
 	DataDB.stage_events = []
 	assert_true(_go_to_day(3, 10))
-	assert_eq(GameState.stage_performers("VN05").map(func(p: Dictionary) -> String: return str(p["character_id"])), ["VEN04"], "Wednesday in October")
+	assert_eq(RunVenues.stage_performers(GameState, "VN05").map(func(p: Dictionary) -> String: return str(p["character_id"])), ["VEN04"], "Wednesday in October")
 	assert_true(_go_to_day(1, 11))
-	assert_eq(GameState.stage_performers("VN05").size(), 0, "a Monday in November: nobody")
-	DataDB.stage_events = [{"event_id": "SE9", "name": "Festival", "kind": "event", "date_from": GameState.calendar_date_text(), "date_to": GameState.calendar_date_text(),
+	assert_eq(RunVenues.stage_performers(GameState, "VN05").size(), 0, "a Monday in November: nobody")
+	DataDB.stage_events = [{"event_id": "SE9", "name": "Festival", "kind": "event", "date_from": RunCalendar.calendar_date_text(GameState), "date_to": RunCalendar.calendar_date_text(GameState),
 		"performer": "VEN05", "blurb": "A festival.", "note": null}]
-	assert_eq(GameState.stage_performers("VN05").map(func(p: Dictionary) -> String: return str(p["character_id"])), ["VEN05"], "the event's performer, off schedule")
-	assert_eq(GameState.stage_events_today().size(), 1)
+	assert_eq(RunVenues.stage_performers(GameState, "VN05").map(func(p: Dictionary) -> String: return str(p["character_id"])), ["VEN05"], "the event's performer, off schedule")
+	assert_eq(RunVenues.stage_events_today(GameState).size(), 1)
 
 
 func test_sit_and_listen_takes_an_hour_three_times_a_day_and_draws_a_line() -> void:
 	_fresh_run()
 	DataDB.stage_events = []
 	assert_true(_go_to_day(1, 11))
-	var hours := GameState.work_hours_left()
+	var hours := RunCalendar.work_hours_left(GameState)
 	for turn in range(3):
-		var done := GameState.do_activity("VA05")
+		var done := RunVenues.do_activity(GameState, "VA05")
 		assert_true(bool(done["ok"]), "listen %d: %s" % [turn + 1, str(done.get("reason", ""))])
 		assert_false(str((done["heard"] as Dictionary)["text"]).is_empty(), "a line is heard")
-	assert_eq(GameState.work_hours_left(), hours - 3, "an hour each")
-	assert_eq(GameState.activity_refusal("VA05"), Text.say("venue.refuse_limit"), "three a day")
-	assert_true(bool(GameState.venue_activity("VA05").get("per_day") == 3))
+	assert_eq(RunCalendar.work_hours_left(GameState), hours - 3, "an hour each")
+	assert_eq(RunVenues.activity_refusal(GameState, "VA05"), Text.say("venue.refuse_limit"), "three a day")
+	assert_true(bool(RunVenues.venue_activity(GameState, "VA05").get("per_day") == 3))
 
 
 func test_sit_and_listen_never_picks_a_performer_who_is_not_about() -> void:
@@ -106,7 +106,7 @@ func test_sit_and_listen_never_picks_a_performer_who_is_not_about() -> void:
 	DataDB.stage_events = []
 	assert_true(_go_to_day(1, 11))   # a Monday in November: neither VEN04 nor VEN05
 	for turn in range(60):
-		var heard := GameState._stage_listen("VN05", "VA05", turn)
+		var heard := RunVenues._stage_listen(GameState, "VN05", "VA05", turn)
 		assert_false(["VEN04", "VEN05"].has(str(heard["speaker"])), "%s is not about" % heard["speaker"])
 
 
@@ -114,13 +114,13 @@ func test_watch_the_performance_needs_a_performer_costs_two_hours_once_a_day() -
 	_fresh_run()
 	DataDB.stage_events = []
 	assert_true(_go_to_day(1, 11))
-	assert_eq(GameState.activity_refusal("VA20"), Text.say("stage.no_performer"), "nobody on stage")
+	assert_eq(RunVenues.activity_refusal(GameState, "VA20"), Text.say("stage.no_performer"), "nobody on stage")
 	assert_true(_go_to_day(3, 10))
-	assert_eq(GameState.activity_refusal("VA20"), "")
-	var hours := GameState.work_hours_left()
-	var done := GameState.do_activity("VA20")
+	assert_eq(RunVenues.activity_refusal(GameState, "VA20"), "")
+	var hours := RunCalendar.work_hours_left(GameState)
+	var done := RunVenues.do_activity(GameState, "VA20")
 	assert_true(bool(done["ok"]), str(done.get("reason", "")))
-	assert_eq(GameState.work_hours_left(), hours - 2, "two hours")
+	assert_eq(RunCalendar.work_hours_left(GameState), hours - 2, "two hours")
 	assert_eq(str((done["heard"] as Dictionary)["speaker"]), "VEN04", "the performer on stage")
 	# The performer's two basic lines, and (since 2026-12-13) the lines written for them at the Stage: any line VEN04 speaks there.
 	var performer_lines: Array[String] = []
@@ -129,17 +129,17 @@ func test_watch_the_performance_needs_a_performer_costs_two_hours_once_a_day() -
 			performer_lines.append(str(line.get("text", "")))
 	assert_true(performer_lines.has(str((done["heard"] as Dictionary)["text"])),
 		"one of VEN04's lines: %s" % (done["heard"] as Dictionary)["text"])
-	assert_eq(GameState.activity_refusal("VA20"), Text.say("venue.refuse_limit"), "once a day")
+	assert_eq(RunVenues.activity_refusal(GameState, "VA20"), Text.say("venue.refuse_limit"), "once a day")
 
 
 func test_the_reward_is_one_of_the_two_and_both_come_up() -> void:
 	_fresh_run()
-	var activity := GameState.venue_activity("VA20")
+	var activity := RunVenues.venue_activity(GameState, "VA20")
 	var seen := {}
 	for turn in range(40):
 		var xp_before := GameState.xp
 		var standing_before := [int(GameState.booster_standing.get("BO15", 0)), int(GameState.booster_standing.get("BO27", 0))]
-		GameState._give_either(activity, turn)
+		RunVenues._give_either(GameState, activity, turn)
 		var xp_gain := GameState.xp - xp_before
 		var gained := [int(GameState.booster_standing.get("BO15", 0)) - standing_before[0], int(GameState.booster_standing.get("BO27", 0)) - standing_before[1]]
 		if xp_gain == 50:
@@ -154,7 +154,7 @@ func test_the_reward_is_one_of_the_two_and_both_come_up() -> void:
 
 func test_the_card_tells_what_it_may_give_before_it_is_done() -> void:
 	_fresh_run()
-	var lines := GameState.activity_gives_lines(GameState.venue_activity("VA20"))
+	var lines := RunVenues.activity_gives_lines(GameState, RunVenues.venue_activity(GameState, "VA20"))
 	assert_eq(lines.size(), 1)
 	assert_eq(lines[0], "one of Our Traditional Society +1 and Urban Neighborhood Alliance +1, or PC +50")
 

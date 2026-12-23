@@ -179,7 +179,7 @@ func test_a_flagship_level_always_carries_a_visit() -> void:
 
 func _flagship_in_progress() -> void:
 	GameState.patron_requests["PB051"] = {"status": PatronRequests.PASSED, "components": ["CB051", "CB052"], "amended": false, "tries": 0}
-	assert_true(GameState.start_patron_level("PB052"))
+	assert_true(RunPatron.start_patron_level(GameState, "PB052"))
 
 
 func _play_to(stage_id: String) -> void:

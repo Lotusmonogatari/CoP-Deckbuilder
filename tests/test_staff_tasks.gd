@@ -364,7 +364,7 @@ func test_names_come_from_the_title_column() -> void:
 
 
 func test_the_real_data_names_ministers_and_committees() -> void:
-	var targets := GameState._staff_task_targets()
+	var targets := RunStaffDay._staff_task_targets(GameState)
 	assert_gt((targets["official"] as Array).size(), 5, "ministers, the prime minister, the speaker")
 	assert_gt((targets["committee"] as Array).size(), 5)
 	assert_eq((targets["organization"] as Array).size(), DataDB.boosters.size(), "every organization is a target")
@@ -381,7 +381,7 @@ func _staffed_run() -> void:
 
 ## Today's tasks, then a fixed set of eight so a test can name them.
 func _ensure_fixed() -> void:
-	GameState.staff_ensure_day()
+	RunStaffDay.staff_ensure_day(GameState)
 	_fix_pool()
 
 func _fix_pool() -> void:
@@ -395,32 +395,32 @@ func _fix_pool() -> void:
 
 func test_the_first_week_delivers_no_tasks() -> void:
 	GameState.calendar["week"] = 0
-	GameState.staff_ensure_day()
+	RunStaffDay.staff_ensure_day(GameState)
 	assert_eq(GameState.staff_day_pool.size(), 0)
 
 
 func test_week_two_delivers_one_task_even_with_no_staff() -> void:
 	GameState.calendar["week"] = 1
-	GameState.staff_ensure_day()
+	RunStaffDay.staff_ensure_day(GameState)
 	assert_eq(GameState.staff_day_pool.size(), 1, "tasks arrive whether or not anyone is hired")
-	assert_eq(GameState.staff_members().size(), 0)
+	assert_eq(RunStaffPay.staff_members(GameState).size(), 0)
 
 
 func test_the_ramp_grows_a_task_a_week() -> void:
 	for week in 4:
 		GameState.start_new_run("PC01")
 		GameState.calendar["week"] = week
-		GameState.staff_ensure_day()
+		RunStaffDay.staff_ensure_day(GameState)
 		assert_lte(GameState.staff_day_pool.size(), week, "week %d delivers at most %d" % [week + 1, week])
 
 
 func test_the_pool_is_drawn_once_a_day_and_repeats_on_reopening() -> void:
 	_staffed_run()
-	GameState.staff_ensure_day()
+	RunStaffDay.staff_ensure_day(GameState)
 	var first := GameState.staff_day_pool.duplicate(true)
 	assert_gt(first.size(), 0)
 	assert_lte(first.size(), 15)
-	GameState.staff_ensure_day()
+	RunStaffDay.staff_ensure_day(GameState)
 	assert_eq(GameState.staff_day_pool, first)
 
 
@@ -428,20 +428,20 @@ func test_giving_and_taking_back_a_task() -> void:
 	_staffed_run()
 	_ensure_fixed()
 	var uid := str(GameState.staff_day_pool[0]["uid"])
-	assert_eq(GameState.staff_assign(uid, "SF15"), "")
-	assert_eq(GameState.staff_assign(uid, "SF08"), "", "moving it to someone else")
+	assert_eq(RunStaffDay.staff_assign(GameState, uid, "SF15"), "")
+	assert_eq(RunStaffDay.staff_assign(GameState, uid, "SF08"), "", "moving it to someone else")
 	assert_false(GameState.staff_day_plan.has("SF15"))
-	GameState.staff_unassign(uid)
+	RunStaffDay.staff_unassign(GameState, uid)
 	assert_true(GameState.staff_day_plan.is_empty())
 
 
 func test_confirm_needs_something_assigned_and_locks_the_day() -> void:
 	_staffed_run()
 	_ensure_fixed()
-	assert_ne(GameState.staff_confirm_day(), "", "nothing given out yet")
-	GameState.staff_assign(str(GameState.staff_day_pool[0]["uid"]), "SF15")
-	assert_eq(GameState.staff_confirm_day(), "")
-	assert_eq(GameState.staff_assign(str(GameState.staff_day_pool[1]["uid"]), "SF15"), StaffTasks.REFUSE_LOCKED)
+	assert_ne(RunStaffDay.staff_confirm_day(GameState), "", "nothing given out yet")
+	RunStaffDay.staff_assign(GameState, str(GameState.staff_day_pool[0]["uid"]), "SF15")
+	assert_eq(RunStaffDay.staff_confirm_day(GameState), "")
+	assert_eq(RunStaffDay.staff_assign(GameState, str(GameState.staff_day_pool[1]["uid"]), "SF15"), StaffTasks.REFUSE_LOCKED)
 
 
 func test_a_confirmed_day_is_applied_when_the_next_day_begins() -> void:
@@ -451,13 +451,13 @@ func test_a_confirmed_day_is_applied_when_the_next_day_begins() -> void:
 	for entry: Dictionary in GameState.staff_day_pool:
 		if entry["task_id"] == "TK10":   # greet constituents, strong for the district rep
 			uid = str(entry["uid"])
-	GameState.staff_assign(uid, "SF15")
-	GameState.staff_confirm_day()
+	RunStaffDay.staff_assign(GameState, uid, "SF15")
+	RunStaffDay.staff_confirm_day(GameState)
 	var before := int(GameState.meta["Constituency support"])
-	var promised := int(GameState.staff_projection()["meta"].get("Constituency support", 0))
+	var promised := int(RunStaffDay.staff_projection(GameState)["meta"].get("Constituency support", 0))
 	assert_gt(promised, -99)
 	GameState.spend_hours(8)
-	GameState.staff_day_sync()
+	RunStaffDay.staff_day_sync(GameState)
 	assert_eq(int(GameState.meta["Constituency support"]), before + promised, "what the screen projected is what happens")
 	assert_false(GameState.staff_report_pending.is_empty(), "a report waits for the screen")
 	assert_eq(GameState.staff_day_key, -1, "the day is over")
@@ -466,11 +466,11 @@ func test_a_confirmed_day_is_applied_when_the_next_day_begins() -> void:
 func test_a_day_skipped_by_a_long_level_goes_out_of_effect() -> void:
 	_staffed_run()
 	_ensure_fixed()
-	GameState.staff_assign(str(GameState.staff_day_pool[0]["uid"]), "SF15")
-	GameState.staff_confirm_day()
+	RunStaffDay.staff_assign(GameState, str(GameState.staff_day_pool[0]["uid"]), "SF15")
+	RunStaffDay.staff_confirm_day(GameState)
 	var before := GameState.meta.duplicate()
 	GameState.spend_hours(24)   # three days at once
-	GameState.staff_day_sync()
+	RunStaffDay.staff_day_sync(GameState)
 	assert_eq(GameState.meta, before, "no rewards or penalties")
 	assert_true(GameState.staff_report_pending.is_empty())
 	assert_eq(GameState.staff_day_key, -1)
@@ -481,32 +481,32 @@ func test_an_unconfirmed_day_costs_only_the_due_tasks_nobody_took() -> void:
 	_ensure_fixed()
 	# Given out but never confirmed: no rewards, but the Due tasks (TK11 casework,
 	# TK14 scheduling) still cost their penalty.
-	GameState.staff_assign(_uid_of("TK10"), "SF15")
+	RunStaffDay.staff_assign(GameState, _uid_of("TK10"), "SF15")
 	var before_constituency := int(GameState.meta["Constituency support"])
 	var before_reputation := int(GameState.meta["Reputation"])
 	GameState.spend_hours(8)
-	GameState.staff_day_sync()
+	RunStaffDay.staff_day_sync(GameState)
 	assert_eq(int(GameState.meta["Constituency support"]), before_constituency - 1, "casework left undone")
 	assert_eq(int(GameState.meta["Reputation"]), before_reputation - 1, "scheduling left undone")
 
 
 func test_a_player_with_no_staff_still_pays_the_due_tasks() -> void:
 	GameState.calendar["week"] = 9
-	GameState.staff_ensure_day()
+	RunStaffDay.staff_ensure_day(GameState)
 	_fix_pool()
 	var before := int(GameState.meta["Constituency support"])
 	GameState.spend_hours(8)
-	GameState.staff_day_sync()
+	RunStaffDay.staff_day_sync(GameState)
 	assert_eq(int(GameState.meta["Constituency support"]), before - 1, "no one did the casework")
 	assert_false(GameState.staff_report_pending.is_empty(), "and the player is told")
 
 
 func test_a_day_with_nothing_due_says_nothing() -> void:
 	GameState.calendar["week"] = 9
-	GameState.staff_ensure_day()
+	RunStaffDay.staff_ensure_day(GameState)
 	GameState.staff_day_pool = _pool(["TK10"])   # no Due task
 	GameState.spend_hours(8)
-	GameState.staff_day_sync()
+	RunStaffDay.staff_day_sync(GameState)
 	assert_true(GameState.staff_report_pending.is_empty())
 
 
@@ -525,7 +525,7 @@ func test_task_loyalty_reaches_the_week_end_within_its_cap() -> void:
 	GameState.staff_day_plan = {"SF15": ["T0"]}
 	GameState.staff_day_confirmed = true
 	GameState.staff_day_blocks_total = 8
-	GameState._staff_resolve_day()
+	RunStaffDay._staff_resolve_day(GameState)
 	assert_gt(int(GameState.staff_week_tasks["SF15"]), 0)
 	assert_lte(int(GameState.staff_week_tasks["SF15"]), 6)
 
@@ -533,7 +533,7 @@ func test_task_loyalty_reaches_the_week_end_within_its_cap() -> void:
 func test_the_day_state_survives_a_save() -> void:
 	_staffed_run()
 	_ensure_fixed()
-	GameState.staff_assign(str(GameState.staff_day_pool[0]["uid"]), "SF15")
+	RunStaffDay.staff_assign(GameState, str(GameState.staff_day_pool[0]["uid"]), "SF15")
 	var saved := GameState.to_save()
 	GameState.start_new_run("PC01")
 	GameState.load_save(saved)
@@ -545,10 +545,10 @@ func test_the_day_state_survives_a_save() -> void:
 
 func test_a_staff_rank_hands_over_its_items_once_for_the_whole_run() -> void:
 	var candidate := {"staff_id": "SFX", "tier_0_reward": [{"delta": 2, "target": "SH04"}]}
-	var before := GameState.item_count("SH04")
-	GameState._apply_staff_reward(candidate, 0)
-	assert_eq(GameState.item_count("SH04"), before + 2)
-	GameState._apply_staff_reward(candidate, 0)
-	assert_eq(GameState.item_count("SH04"), before + 2, "rehiring or buying the rank again gives nothing more")
-	GameState._apply_staff_reward(candidate, 0, -1)
-	assert_eq(GameState.item_count("SH04"), before + 2, "losing the rank never takes the gift back")
+	var before := RunInventory.item_count(GameState, "SH04")
+	RunStaffDay._apply_staff_reward(GameState, candidate, 0)
+	assert_eq(RunInventory.item_count(GameState, "SH04"), before + 2)
+	RunStaffDay._apply_staff_reward(GameState, candidate, 0)
+	assert_eq(RunInventory.item_count(GameState, "SH04"), before + 2, "rehiring or buying the rank again gives nothing more")
+	RunStaffDay._apply_staff_reward(GameState, candidate, 0, -1)
+	assert_eq(RunInventory.item_count(GameState, "SH04"), before + 2, "losing the rank never takes the gift back")

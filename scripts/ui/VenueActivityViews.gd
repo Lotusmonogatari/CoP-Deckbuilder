@@ -25,17 +25,17 @@ static func card(look: Dictionary, activity: Dictionary, on_do: Callable, on_ope
 	if built:
 		var cost := cost_text(activity)
 		column.add_child(_line("ActCost", Text.say("venue.act_costs", {"list": cost}) if not cost.is_empty() else Text.say("venue.act_free")))
-		var gives := GameState.activity_gives_lines(activity)
+		var gives := RunVenues.activity_gives_lines(GameState, activity)
 		if not gives.is_empty():
 			column.add_child(_line("ActGives", Text.say("venue.act_gives", {"list": ", ".join(PackedStringArray(gives))})))
 		elif VenueActivities.has_milestones(DataDB.venue_milestones, id):
 			column.add_child(_line("ActGives", Text.say("venue.act_counted")))
-		var left := GameState.activity_left_today(id)
+		var left := RunVenues.activity_left_today(GameState, id)
 		if left >= 0:
 			column.add_child(_line("ActLeft", Text.say("venue.act_left", {"count": left, "limit": int(activity.get("per_day", 0))})))
 		if VenueActivities.has_milestones(DataDB.venue_milestones, id):
-			column.add_child(_line("ActTimes", Text.say("venue.act_times", {"count": GameState.activity_times_done(id)})))
-	var why := GameState.activity_refusal(id)
+			column.add_child(_line("ActTimes", Text.say("venue.act_times", {"count": RunVenues.activity_times_done(GameState, id)})))
+	var why := RunVenues.activity_refusal(GameState, id)
 	var button := Button.new()
 	button.name = "Activity_" + id
 	button.custom_minimum_size = Vector2(0, OfficeFrameStyles.touch_height())

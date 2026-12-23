@@ -8,7 +8,7 @@ extends RefCounted
 ## maximum, and the reasons, so the screen can say why the day looks as it does.
 ##
 ## Pure rules: no UI, no autoloads, no files. The game state comes in as a
-## dictionary of plain numbers (see GameState.staff_driver_state()).
+## dictionary of plain numbers (see RunStaffDay.staff_driver_state()).
 
 ## The family name that means "the day's maximum" instead of one family.
 const MAX := "MAX"

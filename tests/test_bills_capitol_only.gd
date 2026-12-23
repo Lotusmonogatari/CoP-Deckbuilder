@@ -26,16 +26,16 @@ func test_the_bills_belong_to_the_capitol_by_the_templates() -> void:
 
 func test_a_drafted_bill_is_refused_at_the_district_with_the_reason_and_allowed_at_the_capitol() -> void:
 	GameState.office_location = Offices.DISTRICT
-	var refusal := GameState.draft_refusal([])
+	var refusal := RunPatron.draft_refusal(GameState, [])
 	assert_eq(refusal, Text.say("travel.refuse_elsewhere_capitol"), "at the District it says to go to the Capitol")
 	GameState.office_location = Offices.CAPITOL
-	assert_ne(GameState.draft_refusal([]), Text.say("travel.refuse_elsewhere_capitol"), "at the Capitol that is not the reason")
+	assert_ne(RunPatron.draft_refusal(GameState, []), Text.say("travel.refuse_elsewhere_capitol"), "at the Capitol that is not the reason")
 
 
 func test_a_sponsored_bill_cannot_be_started_from_the_district() -> void:
 	GameState.office_location = Offices.DISTRICT
 	var id := str(DataDB.patron_bills[0].get("patron_bill_id", ""))
-	assert_false(GameState.start_patron_level(id), "refused")
+	assert_false(RunPatron.start_patron_level(GameState, id), "refused")
 	assert_eq(GameState.last_level_start_refusal, Text.say("travel.refuse_elsewhere_capitol"))
 	assert_false(GameState.is_in_level(), "no level began")
 	assert_eq(str((GameState.patron_requests.get(id, {}) as Dictionary).get("status", "")), "", "the request is untouched")

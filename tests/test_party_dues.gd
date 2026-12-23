@@ -94,7 +94,7 @@ func test_a_week_end_with_enough_funds_pays_in_full() -> void:
 	GameState.meta["Funds"] = 400000
 	GameState.meta["Party support"] = 40
 	GameState.week_funds_earned = 200000
-	var report := GameState._settle_dues()
+	var report := RunWeekEnd._settle_dues(GameState)
 	var owed := 50000 + roundi(200000.0 * float(DataDB.balance["dues_reward_percent"]) / 100.0)
 	assert_eq(report["total"], owed)
 	assert_eq(report["paid"], owed)
@@ -110,7 +110,7 @@ func test_a_short_week_rolls_over_and_costs_the_party_its_backings() -> void:
 	GameState.booster_standing["BO01"] = 50
 	GameState.booster_standing["BO32"] = 50
 	GameState.owned_modifiers.append("M11")
-	var report := GameState._settle_dues()
+	var report := RunWeekEnd._settle_dues(GameState)
 	assert_eq(report["paid"], 20000)
 	assert_eq(report["owed"], 30000)
 	assert_eq(GameState.dues_balance, 30000)
@@ -128,7 +128,7 @@ func test_the_carried_balance_is_added_next_week() -> void:
 	GameState.dues_balance = 80000
 	GameState.meta["Party support"] = 40
 	GameState.meta["Funds"] = 500000
-	var report := GameState._settle_dues()
+	var report := RunWeekEnd._settle_dues(GameState)
 	assert_eq(report["total"], 130000)
 	assert_eq(GameState.dues_balance, 0)
 

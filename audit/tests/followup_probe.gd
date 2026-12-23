@@ -35,7 +35,7 @@ func _run() -> void:
 ## INV-17: with H work hours left, a level starts only if it fits; none starts
 ## when the week is full; the weekend takes only weekend-ready levels that fit.
 func _inv17_calendar_gate() -> void:
-	var cfg := GameState.calendar_config()
+	var cfg := RunCalendar.calendar_config(GameState)
 	var wrong := []
 	var counts := {}
 	for hours_left: int in [40, 20, 10, 4, 0]:
@@ -45,8 +45,8 @@ func _inv17_calendar_gate() -> void:
 		for level: Dictionary in DataDB.levels:
 			# set hours so exactly `hours_left` remain in the work week
 			GameState.calendar = {"week": 0, "phase": "work", "hours": WeekCalendar.pool_hours("work", cfg) - hours_left}
-			var refusal := GameState.level_calendar_refusal(level)
-			var needed := GameState.level_hours(level)
+			var refusal := RunCalendar.level_calendar_refusal(GameState, level)
+			var needed := RunCalendar.level_hours(GameState, level)
 			var should_refuse := needed > hours_left or hours_left <= 0
 			checked += 1
 			if refusal.is_empty():
@@ -58,7 +58,7 @@ func _inv17_calendar_gate() -> void:
 		counts[str(hours_left)] = {"levels": checked, "startable": allowed, "refused": refused}
 	var longest := 0
 	for level: Dictionary in DataDB.levels:
-		longest = maxi(longest, GameState.level_hours(level))
+		longest = maxi(longest, RunCalendar.level_hours(GameState, level))
 	_out["INV-17"] = {"by_hours_left": counts, "mismatches": wrong, "longest_level_hours": longest,
 		"work_week_hours": WeekCalendar.pool_hours("work", cfg)}
 	GameState.calendar = WeekCalendar.fresh()

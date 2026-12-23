@@ -34,7 +34,7 @@ func test_the_three_ticket_items_have_their_icons_and_the_train_events_their_six
 		assert_ne(icon, "", item_id + " names an icon")
 		assert_true(FileAccess.file_exists("res://assets/icons/%s.png" % icon), item_id + "'s icon file exists")
 	for event_id: String in ["EV105", "EV106", "EV107", "EV108", "EV109", "EV110"]:
-		var pictures := EventPicture.options(GameState.get_event(event_id).get("image"))
+		var pictures := EventPicture.options(RunScenes.get_event(GameState, event_id).get("image"))
 		assert_eq(pictures.size(), 6, event_id + " lists six train pictures")
 		for picture: String in pictures:
 			assert_true(FileAccess.file_exists("res://assets/backgrounds/%s.png" % picture), picture + " exists")

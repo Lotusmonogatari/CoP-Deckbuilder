@@ -87,7 +87,7 @@ func test_the_roster_is_unique_and_no_bigger_than_asked() -> void:
 	var rng := RandomNumberGenerator.new()
 	rng.seed = 7
 	var allies := HostedEvent.allies("BO10", DataDB.party_stakeholders, DataDB.boosters)
-	var roster := HostedEvent.pick_roster("BO10", GameState.hosted_people_by_org(), allies, 5, rng)
+	var roster := HostedEvent.pick_roster("BO10", RunHosted.people_by_org(), allies, 5, rng)
 	assert_eq(roster.size(), 5)
 	var seen := {}
 	for guest: Dictionary in roster:
@@ -98,7 +98,7 @@ func test_the_roster_is_unique_and_no_bigger_than_asked() -> void:
 func test_an_organization_with_no_characters_still_gets_guests_from_its_allies() -> void:
 	var rng := RandomNumberGenerator.new()
 	rng.seed = 3
-	var people := GameState.hosted_people_by_org()
+	var people := RunHosted.people_by_org()
 	assert_false(people.has("BO13") and (people["BO13"] as Array).is_empty() == false and false)
 	var allies := HostedEvent.allies("BO13", DataDB.party_stakeholders, DataDB.boosters)
 	var roster := HostedEvent.pick_roster("BO13", people, allies, 5, rng)
@@ -106,7 +106,7 @@ func test_an_organization_with_no_characters_still_gets_guests_from_its_allies()
 
 
 func test_party_bodies_are_never_guests() -> void:
-	var people := GameState.hosted_people_by_org()
+	var people := RunHosted.people_by_org()
 	for org: String in people.keys():
 		assert_ne(str(DataDB.get_booster(org).get("tier", "")), "Party", org)
 
@@ -129,18 +129,18 @@ func test_totals_weight_the_patron_cap_each_org_and_clamp_awareness() -> void:
 func test_the_items_start_the_right_events() -> void:
 	GameState.inventory["SH20"] = 1
 	GameState.office_location = Offices.DISTRICT   # the walking tour is the District's
-	assert_eq(str(GameState.use_item_in_office("SH20", "BO07")["opens_hosted"]), "HE01")
+	assert_eq(str(RunInventory.use_item_in_office(GameState, "SH20", "BO07")["opens_hosted"]), "HE01")
 	GameState.hosted_session = {}
 	GameState.inventory["SH19"] = 1
 	GameState.office_location = Offices.CAPITOL   # the dinner is the Capitol's
-	assert_eq(str(GameState.use_item_in_office("SH19", "BO05")["opens_hosted"]), "HE02")
+	assert_eq(str(RunInventory.use_item_in_office(GameState, "SH19", "BO05")["opens_hosted"]), "HE02")
 
 
 func _play(hosted_id: String, org: String, picks_by_step: Dictionary) -> Dictionary:
-	GameState.begin_hosted_event(hosted_id, org, 4)
+	RunHosted.begin(GameState, hosted_id, org, 4)
 	for step: int in [1, 2, 3]:
-		GameState.hosted_record_step(step, picks_by_step[step])
-	return GameState.finish_hosted_event()
+		RunHosted.record_step(GameState, step, picks_by_step[step])
+	return RunHosted.finish(GameState)
 
 
 func test_a_tour_the_farmers_love_raises_their_standing() -> void:

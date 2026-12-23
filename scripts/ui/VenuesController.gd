@@ -103,7 +103,7 @@ func _panel(panel_name: String) -> Overlay:
 func refresh_button() -> void:
 	if _step_button == null:
 		return
-	var why := GameState.step_out_refusal()
+	var why := RunVenues.step_out_refusal(GameState)
 	_step_button.disabled = not why.is_empty()
 	_step_button.text = Text.say("venue.step_out")
 	_step_button.tooltip_text = why
@@ -125,11 +125,11 @@ func _refresh_map_chips() -> void:
 func _refresh_paperwork() -> void:
 	if _paperwork_button == null:
 		return
-	var activity := GameState.office_activity()
+	var activity := RunVenues.office_activity(GameState)
 	_paperwork_button.visible = not activity.is_empty()
 	if activity.is_empty():
 		return
-	var why := GameState.activity_refusal(str(activity["activity_id"]))
+	var why := RunVenues.activity_refusal(GameState, str(activity["activity_id"]))
 	_paperwork_button.disabled = not why.is_empty()
 	_paperwork_button.text = Text.say("paperwork.button", {"hours": int(VenueRules.visit_cost(activity)["hours"])})
 	_paperwork_button.tooltip_text = why
@@ -142,7 +142,7 @@ func _refresh_paperwork() -> void:
 func _show_seats(venue_id: String) -> void:
 	var look := OfficeFrameStyles.look()
 	var rows: Array[Control] = [UiKit.heading(Text.say("choice.seat_heading"))]
-	for row: Dictionary in GameState.seat_options(venue_id):
+	for row: Dictionary in RunVenues.seat_options(GameState, venue_id):
 		rows.append(VenueChoiceViews.card(look, row, Text.say("choice.sit"), _on_seat.bind(venue_id)))
 	_open_choice_frame(venue_id, rows)
 
@@ -150,20 +150,20 @@ func _show_seats(venue_id: String) -> void:
 func _on_seat(seat_id: String, venue_id: String) -> void:
 	var look := OfficeFrameStyles.look()
 	var rows: Array[Control] = [UiKit.heading(Text.say("choice.meal_heading"))]
-	for row: Dictionary in GameState.meal_options(venue_id):
+	for row: Dictionary in RunVenues.meal_options(GameState, venue_id):
 		rows.append(VenueChoiceViews.card(look, row, Text.say("choice.order"), _on_meal.bind(venue_id, seat_id)))
 	_open_choice_frame(venue_id, rows)
 
 
 func _open_choice_frame(venue_id: String, rows: Array[Control]) -> void:
-	var venue := GameState.venue_row(venue_id)
+	var venue := RunVenues.venue_row(GameState, venue_id)
 	var frame := OfficeScreenFrame.new()
 	frame.setup({"title": str(venue.get("name", venue_id)), "subtitle": UiKit.jp(venue), "chips": _chips(), "rows": rows})
 	_venue_panel.open_frame(frame, Text.say("venue.screen_back"))
 
 
 func _on_meal(meal_id: String, venue_id: String, seat_id: String) -> void:
-	var done := GameState.do_choice_visit(venue_id, seat_id, meal_id)
+	var done := RunVenues.do_choice_visit(GameState, venue_id, seat_id, meal_id)
 	if not bool(done["ok"]):
 		show_venue(venue_id)
 		return
@@ -180,16 +180,16 @@ func _on_meal(meal_id: String, venue_id: String, seat_id: String) -> void:
 	for line: String in effects:
 		body.append(UiKit.line(line, "SmallLabel"))
 	body.append(UiKit.line(Text.say("choice.result_hour"), "SmallLabel"))
-	_result_panel.open_card({"tag": Text.say("choice.result_tag"), "meta": str(GameState.venue_row(venue_id).get("name", "")), "body": body}, "",
+	_result_panel.open_card({"tag": Text.say("choice.result_tag"), "meta": str(RunVenues.venue_row(GameState, venue_id).get("name", "")), "body": body}, "",
 		Text.say("choice.result_continue"))
 
 
 ## Catch Up on Paperwork asks first, saying what it costs and the odds of an extra (the information standards), then does it.
 func _do_paperwork() -> void:
-	var activity := GameState.office_activity()
+	var activity := RunVenues.office_activity(GameState)
 	if activity.is_empty():
 		return
-	var odds := GameState.chance_line(activity)
+	var odds := RunVenues.chance_line(GameState, activity)
 	var body: Array[Control] = [UiKit.line(Text.say("paperwork.cost", {"hours": int(VenueRules.visit_cost(activity)["hours"])}))]
 	if not odds.is_empty():
 		body.append(UiKit.line(odds))
@@ -198,10 +198,10 @@ func _do_paperwork() -> void:
 
 
 func _paperwork_confirmed() -> void:
-	var activity := GameState.office_activity()
+	var activity := RunVenues.office_activity(GameState)
 	if activity.is_empty():
 		return
-	var done := GameState.do_activity(str(activity["activity_id"]))
+	var done := RunVenues.do_activity(GameState, str(activity["activity_id"]))
 	if not bool(done["ok"]):
 		refresh_button()
 		return
@@ -221,13 +221,13 @@ func _paperwork_confirmed() -> void:
 # --- The place map -----------------------------------------------------------------------------------------------------------------
 
 func show_map() -> void:
-	if not GameState.step_out_refusal().is_empty():
+	if not RunVenues.step_out_refusal(GameState).is_empty():
 		return
 	var look := OfficeFrameStyles.look()
 	var rows: Array[Control] = [UiKit.line(Text.say("venue.map_blurb"))]
 	var zone := ""
 	# The Capitol's places at the Capitol office; the District office's own places (its station) at the District office.
-	for venue: Dictionary in GameState.venues_here():
+	for venue: Dictionary in RunVenues.venues_here(GameState):
 		var this_zone := str(venue.get("zone", ""))
 		if this_zone != zone:
 			zone = this_zone
@@ -243,12 +243,12 @@ func show_map() -> void:
 func _zone_heading(zone: String) -> String:
 	match zone:
 		"Capital Area": return Text.say("venue.zone_capital_area")
-		"District": return Text.say("venue.zone_district", {"office": GameState.district_office_name()})
+		"District": return Text.say("venue.zone_district", {"office": RunOffices.district_office_name(GameState)})
 	return Text.say("venue.zone_capitol_building")
 
 
 func _chips() -> Array:
-	return [TravelText.level_badge(GameState.office_location), GameState.hours_left_line()]
+	return [TravelText.level_badge(GameState.office_location), RunCalendar.hours_left_line(GameState)]
 
 
 ## A venue's card on the map: its name with the Japanese accent, its blurb, and Go (or Coming soon, greyed).
@@ -304,7 +304,7 @@ func _venue_picture_id(venue: Dictionary) -> String:
 # --- A venue's screen ---------------------------------------------------------------------------------------------------------------
 
 func show_venue(venue_id: String) -> void:
-	var venue := GameState.venue_row(venue_id)
+	var venue := RunVenues.venue_row(GameState, venue_id)
 	var activity := VenueRules.activity_of(DataDB.venue_activities, venue_id)
 	if venue.is_empty():
 		return
@@ -318,7 +318,7 @@ func show_venue(venue_id: String) -> void:
 		_library_tab = LibraryController.TAB_DESK
 		return
 	# A venue with costed activities (the shrine, the shotengai) lists them all.
-	if GameState.venue_activities_of(venue_id).any(func(row: Dictionary) -> bool: return VenueActivities.is_act(row)):
+	if RunVenues.venue_activities_of(GameState, venue_id).any(func(row: Dictionary) -> bool: return VenueActivities.is_act(row)):
 		_show_activities(venue)
 		return
 	if not VenueRules.is_built(activity):
@@ -341,7 +341,7 @@ func show_venue(venue_id: String) -> void:
 	var column := card.get_node("Column") as VBoxContainer
 	var cost := VenueRules.visit_cost(activity)
 	var cost_text := Text.say("venue.activity_cost", {"hours": int(cost["hours"])}) if int(cost["hours"]) > 0 else Text.say("venue.activity_free")
-	var why := GameState.venue_visit_refusal(venue_id)
+	var why := RunVenues.venue_visit_refusal(GameState, venue_id)
 	var button := Button.new()
 	button.name = "Activity_" + venue_id
 	button.custom_minimum_size = Vector2(0, OfficeFrameStyles.touch_height())
@@ -353,8 +353,8 @@ func show_venue(venue_id: String) -> void:
 	column.add_child(button)
 	if VenueRules.deals_lines(activity):
 		# A look at the venue deals nothing: the counter reads today's set only if it has been dealt (P16b).
-		var heard := GameState.venue_day_peek(venue_id)
-		var counter := UiKit.line(Text.say("venue.heard_today", {"count": int(heard.get("heard", 0)), "limit": GameState.venue_limit()}), "SmallLabel")
+		var heard := RunVenues.venue_day_peek(GameState, venue_id)
+		var counter := UiKit.line(Text.say("venue.heard_today", {"count": int(heard.get("heard", 0)), "limit": RunVenues.venue_limit(GameState)}), "SmallLabel")
 		counter.name = "HeardToday"
 		counter.custom_minimum_size.x = 0.0
 		column.add_child(counter)
@@ -393,14 +393,14 @@ func _on_activity(venue_id: String) -> void:
 		_open_coach_page.call()
 		return
 	# A venue with seats and meals (the Cafeteria) asks where to sit and what to eat first; the hour is taken when the meal is ordered.
-	if GameState.venue_has_choices(venue_id):
-		var why := GameState.venue_visit_refusal(venue_id)
+	if RunVenues.venue_has_choices(GameState, venue_id):
+		var why := RunVenues.venue_visit_refusal(GameState, venue_id)
 		if not why.is_empty():
 			show_venue(venue_id)
 			return
 		_show_seats(venue_id)
 		return
-	var visit := GameState.venue_visit(venue_id)
+	var visit := RunVenues.venue_visit(GameState, venue_id)
 	if not bool(visit["ok"]):
 		show_venue(venue_id)
 		return
@@ -420,7 +420,7 @@ func _show_activities(venue: Dictionary) -> void:
 	var look := OfficeFrameStyles.look()
 	var rows: Array[Control] = [_picture(_venue_picture_id(venue), 460), UiKit.line(str(venue.get("blurb", "")))]
 	rows.append_array(_stage_rows(venue_id))
-	for activity: Dictionary in GameState.venue_activities_of(venue_id):
+	for activity: Dictionary in RunVenues.venue_activities_of(GameState, venue_id):
 		rows.append(VenueActivityViews.card(look, activity, _on_do_activity, _on_activity))
 	var frame := OfficeScreenFrame.new()
 	frame.setup({"title": str(venue.get("name", venue_id)), "subtitle": UiKit.jp(venue), "chips": _chips(), "rows": rows})
@@ -430,10 +430,10 @@ func _show_activities(venue: Dictionary) -> void:
 ## The Stage's header: the events on today (name and blurb) and who is on stage; "Nothing is on today" when neither. Other venues add nothing.
 func _stage_rows(venue_id: String) -> Array[Control]:
 	var rows: Array[Control] = []
-	if not GameState.venue_activities_of(venue_id).any(func(row: Dictionary) -> bool: return str(row.get("kind", "")) in ["listen", "perform"]):
+	if not RunVenues.venue_activities_of(GameState, venue_id).any(func(row: Dictionary) -> bool: return str(row.get("kind", "")) in ["listen", "perform"]):
 		return rows
-	var events := GameState.stage_events_today()
-	var performers := GameState.stage_performers(venue_id)
+	var events := RunVenues.stage_events_today(GameState)
+	var performers := RunVenues.stage_performers(GameState, venue_id)
 	for event: Dictionary in events:
 		var title := UiKit.heading(Text.say("stage.event_today", {"name": str(event.get("name", ""))}))
 		title.name = "StageEvent_" + str(event.get("event_id", ""))
@@ -458,9 +458,9 @@ func _stage_rows(venue_id: String) -> Array[Control]:
 
 func _on_do_activity(activity_id: String) -> void:
 	_pending_gifts = []
-	var activity := GameState.venue_activity(activity_id)
+	var activity := RunVenues.venue_activity(GameState, activity_id)
 	var venue_id := str(activity.get("venue_id", ""))
-	var done := GameState.do_activity(activity_id)
+	var done := RunVenues.do_activity(GameState, activity_id)
 	if not bool(done["ok"]):
 		show_venue(venue_id)
 		return
@@ -490,7 +490,7 @@ func _on_do_activity(activity_id: String) -> void:
 	if not (done["gifts"] as Array).is_empty():
 		_after_result = _show_milestones.bind((done["gifts"] as Array).duplicate(), show_venue.bind(venue_id))
 	_result_panel.open_card({"tag": Text.say("venue.tag_done"), "meta": str(activity.get("name", "")), "body": body}, "",
-		Text.say("venue.back_to", {"venue": str(GameState.venue_row(venue_id).get("name", ""))}))
+		Text.say("venue.back_to", {"venue": str(RunVenues.venue_row(GameState, venue_id).get("name", ""))}))
 
 
 ## Milestones reached by the last activity and not yet told (the Stage's listen and perform kinds, whose person's card comes first).
@@ -577,7 +577,7 @@ func _redraw_station() -> void:
 ## opens the place. The place's screen is drawn only after the line, so the move is not lost if the player leaves.
 func _go_to(venue_id: String, screen: String) -> void:
 	GameState.record_venue_visit(venue_id)
-	var heard := GameState.overheard_on_move(venue_id, screen)
+	var heard := RunVenues.overheard_on_move(GameState, venue_id, screen)
 	SaveManager.autosave()   # the move counter changed
 	if heard.is_empty():
 		_enter_place(venue_id, screen)
@@ -638,7 +638,7 @@ func _show_station(venue: Dictionary, activity: Dictionary) -> void:
 
 ## The tracks: the station's second picture, the rail pass or paid ticket switch and the train slider.
 func _show_tracks(venue_id: String) -> void:
-	var venue := GameState.venue_row(venue_id)
+	var venue := RunVenues.venue_row(GameState, venue_id)
 	_station_venue = venue_id
 	_station_on_tracks = true
 	var look := OfficeFrameStyles.look()
@@ -666,7 +666,7 @@ func close_all() -> void:
 
 ## Reveals the next line (free of hours) and shows it; with none left, the venue's screen shows again.
 func _hear(venue_id: String) -> void:
-	var heard := GameState.venue_hear_next(venue_id)
+	var heard := RunVenues.venue_hear_next(GameState, venue_id)
 	if not bool(heard["ok"]):
 		show_venue(venue_id)
 		return
@@ -678,7 +678,7 @@ func _hear(venue_id: String) -> void:
 ## card over the Office (Cameron, 2026-11-25). Split from `_hear` so a screen can be drawn from a line without dealing one.
 func _show_heard(venue_id: String, heard: Dictionary, overheard: bool = false, confirm_text: String = "", extra_lines: Array = []) -> void:
 	_clear_scene()
-	var venue := GameState.venue_row(venue_id)
+	var venue := RunVenues.venue_row(GameState, venue_id)
 	var pool := str(heard.get("where", ""))
 	var speaker := str(heard.get("speaker", ""))
 	# Anyone with a picture stands over the venue's background with a name plate (Cameron, 2026-12-03). A line with no one to show (narration,
@@ -752,10 +752,10 @@ func show_tips() -> void:
 	var look := OfficeFrameStyles.look()
 	var rows: Array[Control] = [UiKit.line(Text.say("tips.rule", {"days": int(DataDB.get_rule("tips_days", 14)),
 		"max": int(DataDB.get_rule("tips_max_held", 10))}), "SmallLabel")]
-	var held := GameState.tips_held()
+	var held := RunVenues.tips_held(GameState)
 	if held.is_empty():
 		rows.append(UiKit.line(Text.say("tips.empty")))
 	for tip: Dictionary in held:
-		rows.append(VenueViews.tip_row(look, tip, GameState.tip_days_left(tip)))
+		rows.append(VenueViews.tip_row(look, tip, RunVenues.tip_days_left(GameState, tip)))
 	_tips_panel.open_card({"tag": Text.say("tips.title"), "meta": Text.say("tips.count", {"count": held.size(),
 		"max": int(DataDB.get_rule("tips_max_held", 10))}), "body": rows}, "", Text.say("tips.close"))

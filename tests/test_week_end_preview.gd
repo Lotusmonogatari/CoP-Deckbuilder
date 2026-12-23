@@ -17,7 +17,7 @@ func before_each() -> void:
 
 
 func _go_and_compare(label: String) -> Dictionary:
-	var preview := GameState.week_end_preview()
+	var preview := RunWeekEnd.week_end_preview(GameState)
 	var funds_before := int(GameState.meta["Funds"])
 	var report := GameState.go_home()
 	var dues: Dictionary = report["dues"]
@@ -54,16 +54,16 @@ func test_the_preview_equals_the_charge_when_dues_are_short() -> void:
 
 
 func test_dues_that_are_paid_but_wages_that_are_not() -> void:
-	GameState.meta["Funds"] = int(GameState.week_end_preview()["dues"]["total"]) + 1000
+	GameState.meta["Funds"] = int(RunWeekEnd.week_end_preview(GameState)["dues"]["total"]) + 1000
 	var preview := _go_and_compare("wages short")
 	assert_gt(int((preview["staff"] as Dictionary)["wages_missed"]), 0, "somebody's wage is missed")
 
 
 func test_national_awareness_relief_is_named() -> void:
 	GameState.meta["Funds"] = 900000
-	var plain := int(GameState.week_end_preview()["dues"]["relief"])
+	var plain := int(RunWeekEnd.week_end_preview(GameState)["dues"]["relief"])
 	GameState.awareness["national"] = 95
-	var relieved := GameState.week_end_preview()["dues"] as Dictionary
+	var relieved := RunWeekEnd.week_end_preview(GameState)["dues"] as Dictionary
 	assert_gte(int(relieved["relief"]), plain)
 	assert_eq(int(relieved["week_dues"]), int(relieved["base"]) + int(relieved["share"]))
 
@@ -71,7 +71,7 @@ func test_national_awareness_relief_is_named() -> void:
 func test_the_dues_holiday_shows_nothing_owed() -> void:
 	GameState.calendar["week"] = 0
 	GameState.meta["Funds"] = 900000
-	var dues := GameState.week_end_preview()["dues"] as Dictionary
+	var dues := RunWeekEnd.week_end_preview(GameState)["dues"] as Dictionary
 	assert_eq(int(dues["week_dues"]), 0)
 	assert_eq(int(dues["base"]) + int(dues["share"]), 0)
 
@@ -80,12 +80,12 @@ func test_the_dues_holiday_shows_nothing_owed() -> void:
 
 func test_a_draft_cost_above_the_funds_limit_names_the_petition() -> void:
 	var state := {"enacted": [], "xp": 500, "funds": 100000, "time_units": 0, "last_draft_at": -1, "in_level": false,
-		"extra_visit": false, "funds_limit": 100000, "petition": GameState.funds_cap_item_name()}
+		"extra_visit": false, "funds_limit": 100000, "petition": RunPatron.funds_cap_item_name(GameState)}
 	var why := DraftBill.refusal(["CB031", "CB032"], state)
-	assert_string_contains(why, GameState.funds_cap_item_name())
+	assert_string_contains(why, RunPatron.funds_cap_item_name(GameState))
 	assert_string_contains(why, "100,000")
 	state["funds_limit"] = 1000000
-	assert_false(DraftBill.refusal(["CB031", "CB032"], state).contains(GameState.funds_cap_item_name()), "with room under the limit it is the ordinary short-Funds message")
+	assert_false(DraftBill.refusal(["CB031", "CB032"], state).contains(RunPatron.funds_cap_item_name(GameState)), "with room under the limit it is the ordinary short-Funds message")
 
 
 func test_an_item_priced_above_the_funds_limit_just_says_insufficient_funds() -> void:
@@ -97,7 +97,7 @@ func test_an_item_priced_above_the_funds_limit_just_says_insufficient_funds() ->
 
 
 func test_the_funds_cap_item_is_found_by_its_data() -> void:
-	assert_ne(GameState.funds_cap_item_name(), "")
+	assert_ne(RunPatron.funds_cap_item_name(GameState), "")
 
 
 # --- item 3: the Marketplace header explains the limit when Funds are at it ---------------------

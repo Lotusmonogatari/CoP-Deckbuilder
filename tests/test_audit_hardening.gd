@@ -70,7 +70,7 @@ func test_the_load_check_repairs_ranges_the_clock_and_the_deck() -> void:
 func test_a_deck_that_loses_a_stale_card_on_load_is_refilled() -> void:
 	GameState.deck.assign(["C23", "ZZ99"])
 	GameState.drop_stale_ids()
-	assert_eq(GameState.deck.size(), GameState.deck_size(), "the deck is refilled to its size")
+	assert_eq(GameState.deck.size(), RunInventory.deck_size(GameState), "the deck is refilled to its size")
 	assert_false(GameState.deck.has("ZZ99"))
 
 

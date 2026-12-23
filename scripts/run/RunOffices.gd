@@ -3,7 +3,6 @@ extends RefCounted
 ## The Capitol and a District office on the run (2026-11-20, Cameron): travel between them, tickets, travel encounters, and which level or event needs which office.
 ## Moved out of GameState.gd on 2026-12-23 (phase 3 of design/proposals/GAMESTATE_SPLIT_PLAN_2026-12-23.md). Nothing about how the game plays changed.
 ## Pure rules stay in Travel, Offices and friends; every function here takes `gs`, the GameState autoload, which still owns the run's fields.
-## GameState keeps one-line forwards for every function called from elsewhere.
 
 
 ## The town or neighborhood of this protagonist's District office ("Noheji"); "" if the data has none.
@@ -45,7 +44,7 @@ static func travel_item_id(gs: Node, mode: String) -> String:
 ## How many trips by `mode` the player has paid for (tickets held).
 static func travel_tickets(gs: Node, mode: String) -> int:
 	var id := travel_item_id(gs, mode)
-	return gs.item_count(id) if not id.is_empty() else 0
+	return RunInventory.item_count(gs, id) if not id.is_empty() else 0
 
 
 ## Pays for `uses` trips by `mode`: that many tickets are handed over, and each use applies the ticket's own
@@ -56,9 +55,9 @@ static func _use_travel_tickets(gs: Node, mode: String, uses: int) -> void:
 		return
 	var item := DataDB.get_shop_item(id)
 	for _i in uses:
-		if gs.item_count(id) <= 0:
+		if RunInventory.item_count(gs, id) <= 0:
 			break
-		gs._take_item(id)
+		RunInventory._take_item(gs, id)
 		var split := Items.split_grants(item)
 		var cause_before: Variant = gs._cause
 		gs._cause = Text.say("record.cause_item", {"item": str(item.get("name", id))})
@@ -91,9 +90,9 @@ static func travel_refusal(gs: Node, mode: String = Travel.PASS) -> String:
 	if mode != Travel.PASS and travel_tickets(gs, mode) < 1:
 		return Text.say("travel.refuse_no_ticket", {"mode": TravelText.mode_name(mode).to_lower()})
 	var why := Travel.refusal({
-		"in_level": gs.is_in_level(), "weekend": gs.in_weekend(),
+		"in_level": gs.is_in_level(), "weekend": RunCalendar.in_weekend(gs),
 		"travel_at_weekend": bool(DataDB.get_rule("travel_at_weekend", false)),
-		"hours_left": gs.work_hours_left(), "trip_hours": hours,
+		"hours_left": RunCalendar.work_hours_left(gs), "trip_hours": hours,
 	})
 	match why:
 		Travel.REFUSE_IN_LEVEL:
@@ -139,7 +138,7 @@ static func level_trip_hours(gs: Node, level: Dictionary, mode: String = Travel.
 
 ## A level's own hours plus its built-in trips at `mode`: what it takes from the week.
 static func level_total_hours(gs: Node, level: Dictionary, mode: String = Travel.PASS) -> int:
-	return gs.level_hours(level) + level_trip_hours(gs, level, mode)
+	return RunCalendar.level_hours(gs, level) + level_trip_hours(gs, level, mode)
 
 
 ## Why a level's trips cannot be paid by `mode`: fewer tickets than trips. "" for the rail pass or enough tickets.
@@ -185,7 +184,7 @@ static func _arrive_after_level(gs: Node) -> void:
 ## row's hours (0 = free). True when it moved them.
 static func arrive_for_event(gs: Node, event: Dictionary) -> bool:
 	gs.last_evening_trip = {}
-	var office: String = gs.event_office(event)
+	var office: String = RunEvents.event_office(gs, event)
 	if office == Offices.EITHER or office == gs.office_location:
 		return false
 	var cost := Levers.whole("travel_forced_hours")
@@ -193,7 +192,7 @@ static func arrive_for_event(gs: Node, event: Dictionary) -> bool:
 		gs.spend_hours(cost)
 	# A Mandatory Decision! scene sends the staff to bring the player back the evening before (P15, 2026-11-23, Cameron): no work
 	# hours, but the after-hours trip costs XP, all they have up to the Balance cap.
-	var scene: Dictionary = gs.decision_scene_of(str(event.get("event_id", "")))
+	var scene: Dictionary = RunScenes.decision_scene_of(gs, str(event.get("event_id", "")))
 	if not scene.is_empty() and DecisionScenes.is_mandatory(scene):
 		var xp_cost := DecisionClash.evening_xp_cost(gs.xp, Levers.whole("evening_travel_xp_cap"))
 		gs.last_evening_trip = {"xp": xp_cost, "place": office}

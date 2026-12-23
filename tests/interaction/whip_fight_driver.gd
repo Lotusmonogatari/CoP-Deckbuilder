@@ -26,11 +26,11 @@ func _run() -> void:
 	GameState.whip_picks = {}
 	GameState.whip_locks = {}
 	var scene := DecisionScenes.find(DataDB.decision_scenes, "DS07")
-	var picked := GameState.whip_pick_for(scene)
+	var picked := RunScenes.whip_pick_for(GameState, scene)
 	var role := WhipPick.role_for(GameState.party_support_effective(), DataDB.rules.get("whip_bands", {}))
 	print("  Party support %d -> the %s band -> %s" % [GameState.party_support_effective(), role, picked])
 	_expect(not picked.is_empty(), "the party support picks a whip")
-	var line := GameState.whip_line(scene)
+	var line := RunScenes.whip_line(GameState, scene)
 	_expect(not line.is_empty(), "the player's party has a line on the final bill")
 	OS.unset_environment("COP_NO_RANDOM_EVENTS")
 	await _open_office()
@@ -72,8 +72,8 @@ func _run() -> void:
 	await get_tree().create_timer(0.3).timeout
 	await _click(screen.get_node("%OutcomeClose"))
 	await get_tree().create_timer(0.8).timeout
-	_expect(GameState.vote_lock("BI52")["state"] == "locked", "the final vote is locked")
-	_expect(GameState.vote_lock("BI52")["allowed"] == [line], "to the party line")
+	_expect(RunScenes.vote_lock(GameState, "BI52")["state"] == "locked", "the final vote is locked")
+	_expect(RunScenes.vote_lock(GameState, "BI52")["allowed"] == [line], "to the party line")
 
 	# The final vote, with the lock.
 	DataDB.register_runtime_level(DecisionScenes.ad_hoc_level("vote", "BI52", "Joining the CPTPP", "Capitol"))
