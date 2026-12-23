@@ -4353,3 +4353,11 @@ Cameron: parties shouldn't reference their own name. Fourteen Floor Vote Party P
 | **New files** | `scripts/run/RunHosted.gd` (walking tour and dinner) and `scripts/run/RunAwareness.gd` (the two awareness meters, gaffe rolls, Blunder! cards). No behavior change. |
 | **GameState** | One-line forwards with the same names for every function a screen, test or tool calls. 9,672 to 9,469 lines. |
 | **Checks** | Quick tier: the matching GUT tests (hosted, awareness, blunders, accusations, gaffe sense), the hosted, accusation card and campaign click tests, the purity test, the compile check. Full gate not run; planned at the end of phase 3. |
+
+## 2026-12-23: GameState split, phase 3: bill stance, patron bills, the two offices
+
+| What | Detail |
+|---|---|
+| **New files** | `scripts/run/RunStance.gd` (bill stance, law effects), `scripts/run/RunPatron.gd` (patron bills, drafting, backing grants), `scripts/run/RunOffices.gd` (Capitol and District office, travel). No behavior change. |
+| **GameState** | 51 functions moved, each with a one-line forward of the same name. 9,469 to 9,061 lines. |
+| **Checks** | Quick tier: about 190 matching unit tests, six click tests, the purity test and the compile check. **The full gate was not run** (Cameron: no checks before the merge). |

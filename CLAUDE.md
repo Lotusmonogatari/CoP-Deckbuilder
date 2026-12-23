@@ -243,3 +243,5 @@ How the code is organised (autoloads, the rules-versus-screens split, the battle
 - BI74 wording, character art imported lossy at q90 (pack 585 MB to 306 MB), economy map refreshed, `tools/code_shape.py` and `tools/lint.sh`, GameState split plan (2026-12-23, Cameron; branch `claude/clever-goodall-aagrc8`)
 - A bill's own member-visit pair (ST392/ST393) found by Mode in the data check; LV132 warning gone (2026-12-23, Cameron; branch `claude/clever-goodall-aagrc8`)
 - Wave import test failures fixed; GameState split started with the lobbyist trade in `scripts/run/RunTrade.gd` (2026-12-23, Cameron; branch `claude/clever-goodall-aagrc8`)
+- Amendment Debate evaluation, mock-up screenshots, draft amended positions and party cue lines for BI71 to BI74 (proposals only), party cue lines no longer name their own party, playtest bot PLAYTEST_SEED (2026-12-23, Cameron; branch `claude/clever-goodall-aagrc8`)
+- GameState split phases 2 and 3: hosted events, name awareness, bill stance, patron bills and the two offices move to `scripts/run/` (2026-12-23, Cameron; branch `claude/clever-goodall-aagrc8`)
