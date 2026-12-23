@@ -625,5 +625,49 @@
     "case_against": "Clinic staff are already stretched, weekend pay costs money, and an hours rule could push small clinics to close.",
     "who_gains": "Parents and young children in small towns.",
     "who_pays": "Clinics, town budgets and the staff who work the extra shifts."
+  },
+  {
+    "topic_id": "TP58",
+    "name": "Station Shuttle and Resident Parking Permits",
+    "description": "Visitors fill the market-day lot beside Hakodate Station, and a market-day shuttle loop with permit stickers for the side streets would give residents their driveways back.",
+    "room": "Town hall",
+    "stakeholders_override": "BO25+; BO14+; BO06+; BO23-; BO10-",
+    "case_for": "Shoppers can ride in from the station while residents get their own streets back on market days, so stalls keep customers and neighbors keep driveways.",
+    "case_against": "A shuttle costs money every market day, permits make neighbors into gatekeepers, and drivers will simply park farther out.",
+    "who_gains": "Market stall owners, residents of the side streets and commuters.",
+    "who_pays": "The town budget and drivers who lose free parking."
+  },
+  {
+    "topic_id": "TP59",
+    "name": "Pay for Early Childhood Staff",
+    "description": "Kindergarten and nursery staff in Kushiro and Nemuro earn less than store clerks, so veterans leave, and a public wage supplement would raise their paychecks.",
+    "room": "Lobbyist meeting",
+    "stakeholders_override": "BO12+; BO21+; BO09+; BO23-; BO05-",
+    "case_for": "People who look after small children all day should earn at least what a store clerk earns, or the best ones will keep leaving.",
+    "case_against": "A public wage supplement adds a cost that grows every year, may not reach the staff who need it, and could push families' fees up.",
+    "who_gains": "Kindergarten and nursery staff, and families who want steady caregivers at the pickup bell.",
+    "who_pays": "Taxpayers and the town budget, and possibly parents through fees."
+  },
+  {
+    "topic_id": "TP60",
+    "name": "Teacher Overtime Pay and Retired Tutors",
+    "description": "Teachers in Takikawa and Teshikaga grade by lamplight and tutor without pay, and this plan would pay recorded overtime and hire retired teachers as part-time tutors.",
+    "room": "Hearing",
+    "stakeholders_override": "BO09+; BO12+; BO15+; BO23-; BO05-",
+    "case_for": "Teachers should be paid for the hours they work, and retired teachers can carry some of the load as part-time tutors so classrooms are not stretched thin.",
+    "case_against": "Paid overtime for every hour could become a large open-ended bill, background checks for tutors exist for children's safety, and schools could simply reduce the load.",
+    "who_gains": "Teachers, pupils who fall behind and retired teachers who want to help.",
+    "who_pays": "Taxpayers through the education budget and local school boards."
+  },
+  {
+    "topic_id": "TP61",
+    "name": "Stipends for Craft and Trade Apprentices",
+    "description": "Apprentices in the crafts and trades of Muroran and Otaru cannot live on what workshops can pay, and a public stipend would let them eat, rent a flat and keep learning at the bench.",
+    "room": "Policy study",
+    "stakeholders_override": "BO13+; BO11+; BO09+; BO23-; BO16-",
+    "case_for": "Apprentices who cannot live on a workshop wage give up, and a stipend keeps crafts and trades from dying with their last masters.",
+    "case_against": "Stipends spend public money on private workshops, may attract people who leave once paid, and automation or the trade itself could pay for training.",
+    "who_gains": "Apprentices, aging masters and workshops, and towns that keep their trades.",
+    "who_pays": "Taxpayers, and workshops that must match or supervise."
   }
 ]

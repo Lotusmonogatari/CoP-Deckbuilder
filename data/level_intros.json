@@ -2523,5 +2523,25 @@
     "level_id": "LV200",
     "role": "District Representative",
     "cue_text": "Closing bell at five, fever at nine. Clinic hours are the question in front of you, and the towns are watching."
+  },
+  {
+    "level_id": "LV201",
+    "role": "District Representative",
+    "cue_text": "The market bell is ringing, and the side streets behind Hakodate Station are packed. Hear the neighbors and the stalls."
+  },
+  {
+    "level_id": "LV202",
+    "role": "District Representative",
+    "cue_text": "Kushiro's nursery halls keep losing their veterans to shop counters. Hear the staff and the parents first."
+  },
+  {
+    "level_id": "LV203",
+    "role": "District Representative",
+    "cue_text": "Teachers in Takikawa are marking by lamplight and a retired principal waits at the school gate. Hear the town first."
+  },
+  {
+    "level_id": "LV204",
+    "role": "District Representative",
+    "cue_text": "Muroran's lathes and Otaru's kilns need hands, and the masters are growing old. Hear the benches before you speak."
   }
 ]

@@ -1706,5 +1706,21 @@
   {
     "level_id": "LV200",
     "thought_text": "A thermometer reads the same on Saturday as on Tuesday, but the clinic does not."
+  },
+  {
+    "level_id": "LV201",
+    "thought_text": "A full lot feeds the stalls, but an empty driveway feeds no one."
+  },
+  {
+    "level_id": "LV202",
+    "thought_text": "A child remembers the caregiver who stayed, and a budget remembers the one who left."
+  },
+  {
+    "level_id": "LV203",
+    "thought_text": "An unpaid hour is still an hour spent, and a teacher always pays."
+  },
+  {
+    "level_id": "LV204",
+    "thought_text": "A trade is only as old as its last willing apprentice."
   }
 ]
