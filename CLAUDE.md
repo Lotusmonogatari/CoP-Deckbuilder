@@ -42,6 +42,7 @@ You are the sole programmer on a solo-developer mobile game. The designer (Camer
 | `design/Game_Workbook.xlsx` | The design workbook, exported by `tools/export_data.py` |
 | `scripts/autoload/` | `DataDB`, `EventBus`, `Text`, `GameState`, `SaveManager`, `Audio`, `Layout` |
 | `scripts/rules/` | Pure rules: no UI, no autoloads, no files (tests prove it) |
+| `scripts/run/` | What the run does (levels, rewards, staff, venues, campaign ...): static functions that take the `GameState` autoload first; `GameState` holds the fields (`design/ARCHITECTURE.md` section 3a) |
 | `scripts/ui/`, `scenes/` | Screens and components |
 | `assets/` | Characters, backgrounds, cards, icons, fonts, shaders, how-to images |
 | `tests/`, `tests/interaction/` | GUT unit tests; real-click tests |
@@ -245,3 +246,6 @@ How the code is organised (autoloads, the rules-versus-screens split, the battle
 - Wave import test failures fixed; GameState split started with the lobbyist trade in `scripts/run/RunTrade.gd` (2026-12-23, Cameron; branch `claude/clever-goodall-aagrc8`)
 - Amendment Debate evaluation, mock-up screenshots, draft amended positions and party cue lines for BI71 to BI74 (proposals only), party cue lines no longer name their own party, playtest bot PLAYTEST_SEED (2026-12-23, Cameron; branch `claude/clever-goodall-aagrc8`)
 - GameState split phases 2 and 3: hosted events, name awareness, bill stance, patron bills and the two offices move to `scripts/run/` (2026-12-23, Cameron; branch `claude/clever-goodall-aagrc8`)
+- GameState split phases 4 to 6: accusations, scenes, calendar, promises, staff, campaign, venues, events and the inventory move to `scripts/run/` (2026-12-23, Cameron; branch `claude/clever-goodall-aagrc8`)
+- GameState split finished: forwards removed, the core moved, `GameState.gd` 9,771 to about 1,570 lines; a new game no longer inherits exhaustion, vote reads, bill stances or visits from the last run (2026-12-23, Cameron; branch `claude/clever-goodall-aagrc8`)
+- Playtest bot repeats from a seed, `tools/room_trial.gd` compares rooms fairly, faster unit tests in the gate, Amendment Debate numbers and build outline (proposals only) (2026-12-23, Cameron; branch `claude/clever-goodall-aagrc8`)

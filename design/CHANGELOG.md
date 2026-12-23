@@ -4385,3 +4385,14 @@ Cameron: parties shouldn't reference their own name. Fourteen Floor Vote Party P
 | **New files** | `scripts/run/RunCampaign.gd`, `RunCodex.gd`, `RunVenues.gd`, `RunEvents.gd`, `RunInventory.gd`. No behavior change. |
 | **GameState** | 188 functions moved, each with a one-line forward. 7,461 to 5,658 lines (9,771 at the start of the split, 42% smaller). |
 | **Checks** | Quick tier: matching unit tests and nine click tests, the compile check (789 scripts). `verify.sh --quick` passed on the phase 5 merge. **The full gate has not run for phases 4 to 6.** |
+
+## 2026-12-23: GameState split finished, a new-game bug fixed, and trustworthy room trials
+
+| What | Detail |
+|---|---|
+| **Split finished** | The 416 one-line forwards are gone and the core (levels, crises, meta numbers, parties, purchases, staff hiring, Political Capital) moved to `scripts/run/`. `GameState.gd` is about 1,570 lines, from 9,771. `design/ARCHITECTURE.md` section 3a says what goes where. |
+| **Bug fixed: a new game started dirty** | Ten things from the last run reached the next New Game: exhaustion (one less energy every stage), overtime hours, a pending stage result, what was read and briefed about a vote, bill stances, member visits and two staff-day counters. Loading an old save that lacked a field had the same fault. `tests/test_new_run_is_clean.gd` now sweeps every saved field. |
+| **Gate** | `tools/verify.sh` runs the unit tests in three processes and checks that every test file ran. |
+| **Playtest bot** | `PLAYTEST_SEED` repeats exactly: the opening deck had dice of its own. The bot's "full kit" now really builds a deck from every card; **figures from before today described as the full kit used the opening deck.** |
+| **`tools/room_trial.gd`** | Compares rooms with the same decks, opponents and dice. First use: the Amendment Debate numbers. |
+| **Code shape report** | 0.3 seconds instead of minutes, and it measures the real length of a function. Ten loop-variable warnings in the Python tools settled. |
