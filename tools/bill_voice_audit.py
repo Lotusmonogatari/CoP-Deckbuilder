@@ -69,7 +69,7 @@ def main():
         words = [len(x[4].split()) for x in L]
         flags = defaultdict(int)
         for src, cid, lean, suit, t in L:
-            def hit(code):
+            def hit(code, flags=flags, b=b, src=src, cid=cid, t=t):
                 flags[code] += 1; hits.append((b, code, src, cid, t))
             m = BANNED.search(t)
             if m and not (m.group(0).lower() in ("her", "his", "him", "he", "she", "man", "woman") and src in ("TD", "VQ")):

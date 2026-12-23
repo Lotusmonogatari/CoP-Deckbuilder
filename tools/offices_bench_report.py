@@ -66,7 +66,7 @@ def main():
         print("| Metric | " + " | ".join("%s (%s)" % (pc, RATING.get(pc, "")) for pc in pcs) + " |")
         print("|---|" + "---|" * len(pcs))
 
-        def cells_for(fn, fmt):
+        def cells_for(fn, fmt, pcs=pcs, runs=runs):
             cells = []
             for pc in pcs:
                 parts = []

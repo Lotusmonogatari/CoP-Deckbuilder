@@ -29,7 +29,7 @@ func _go_to_phase(phase: String) -> void:
 
 ## The Capitol venues screens (P16): each is drawn from a state set up here, with the day's set arranged to match the mockups.
 func _venue(office: Node, which: String) -> Overlay:
-	var today := GameState.venue_today()
+	var today := RunVenues.venue_today(GameState)
 	var stage_tip := {"kind": "stage_suit", "target": "ST16", "suit": "Data Driven", "where": "cafeteria", "day": today - 1}
 	var tips := [stage_tip, {"kind": "opponent_suit", "target": "OP29", "suit": "Emotional", "where": "gardens", "day": today - 5},
 		{"kind": "stage_suit", "target": "ST08", "suit": "Divisive", "where": "cafeteria", "day": today - 10},
@@ -53,10 +53,10 @@ func _venue(office: Node, which: String) -> Overlay:
 			GameState.meta["Funds"] = 50000
 			DataDB.library_documents = _fixture_documents()
 			GameState.codex_found = {"LD01": {"day": today, "read": false}}
-			GameState.codex_find("LD01")
+			RunCodex.codex_find(GameState, "LD01")
 			if which == "desk" or which == "scroll":
-				var rooms := GameState.desk_rooms()
-				var done := GameState.do_research(str(rooms[0]["stage_id"]), str(rooms[0]["level_id"]))
+				var rooms := RunVenues.desk_rooms(GameState)
+				var done := RunVenues.do_research(GameState, str(rooms[0]["stage_id"]), str(rooms[0]["level_id"]))
 				office._venues.show_venue("VN02")
 				if which == "desk":
 					var library: Node = office._venues._library
@@ -85,8 +85,8 @@ func _venue(office: Node, which: String) -> Overlay:
 			return office.get_node("VenuePanel")
 		"station", "tracks", "districtmap", "districtstation":
 			# Travel at the stations (2026-11-24): the Capitol's concourse and tracks, the District office's map and station.
-			GameState.add_item("SH42", 2)
-			GameState.add_item("SH44", 2)
+			RunInventory.add_item(GameState, "SH42", 2)
+			RunInventory.add_item(GameState, "SH44", 2)
 			if which.begins_with("district"):
 				GameState.office_location = Offices.DISTRICT
 				office._apply_office_look()
@@ -133,9 +133,9 @@ func _venue(office: Node, which: String) -> Overlay:
 			var phase := "mustering" if which.begins_with("campaign") or which == "donate" else which.trim_prefix("banner_")
 			_go_to_phase("announcement" if phase == "announcement" else phase)
 			if which == "campaignstaff":
-				GameState.campaign_hire("CS01")
+				RunCampaign.campaign_hire(GameState, "CS01")
 			if which == "campaignvan":
-				GameState.campaign_buy_van()
+				RunCampaign.campaign_buy_van(GameState)
 			office._venues.show_venue("VN10")
 			match which:
 				"campaignstaff":
@@ -178,7 +178,7 @@ func _venue(office: Node, which: String) -> Overlay:
 				office._venues._do_paperwork()
 				return office.get_node("PaperworkPanel")
 			office._venues._on_activity("VN01")
-			var seat_id := str(GameState.seat_options("VN01")[0]["choice_id"])
+			var seat_id := str(RunVenues.seat_options(GameState, "VN01")[0]["choice_id"])
 			if which == "meals":
 				office._venues._on_seat(seat_id, "VN01")
 			elif which == "lunch":
@@ -197,22 +197,22 @@ func _venue(office: Node, which: String) -> Overlay:
 			office._venues._go_to("VN01", "")
 			return office.get_node("VenueLinePanel")
 		"gossip", "tip", "dry":
-			var entry := GameState.venue_day("VN01")
+			var entry := RunVenues.venue_day(GameState, "VN01")
 			var dealt: Array = entry["dealt"]
 			dealt[0] = {"line_id": "VL001", "hint": {}}
 			if which == "tip":
 				dealt[0] = {"line_id": "VL081", "hint": {"kind": "stage_suit", "target": "ST16", "suit": "Data Driven", "text_key": "hint.stage_suit.data_driven_1"}}
 			if which == "dry":
 				entry["heard"] = dealt.size()
-			GameState.venue_visit("VN01")
+			RunVenues.venue_visit(GameState, "VN01")
 			office._venues._current_venue = "VN01"
 			office._venues._hear("VN01")
 			return office.get_node("VenueLinePanel")
 		"overheard":
-			var entry := GameState.venue_day("VN03")
+			var entry := RunVenues.venue_day(GameState, "VN03")
 			(entry["dealt"] as Array)[0] = {"line_id": "VL088", "hint": {"kind": "opponent_suit", "target": "OP29", "suit": "Emotional",
 				"text_key": "hint.opponent_suit.emotional_1"}}
-			GameState.venue_visit("VN03")
+			RunVenues.venue_visit(GameState, "VN03")
 			office._venues._current_venue = "VN03"
 			office._venues._hear("VN03")
 			return office.get_node("VenueLinePanel")
@@ -260,7 +260,7 @@ func _wednesday_in_october() -> void:
 	for week in range(0, 45):
 		for day in range(0, 7):
 			GameState.calendar = {"week": week, "phase": "work", "hours": day * 8}
-			if GameState.weekday_today() == 3 and GameState.current_month() == 10:
+			if RunVenues.weekday_today(GameState) == 3 and GameState.current_month() == 10:
 				return
 
 
@@ -305,7 +305,7 @@ func _run() -> void:
 			office._apply_office_look()
 			menu = null
 		"office":
-			GameState.add_item("SH42", 2)
+			RunInventory.add_item(GameState, "SH42", 2)
 			if "nohours" in parts:
 				# ":nohours" fills the week so Step out and Catch Up on Paperwork are greyed (2026-12-04).
 				GameState.calendar = {"week": 3, "phase": "work", "hours": 40}
@@ -347,10 +347,10 @@ func _run() -> void:
 				office._show_week_over_if_due()
 				menu = office._week_over_panel
 			else:
-				GameState.staff_ensure_day()
+				RunStaffDay.staff_ensure_day(GameState)
 				for index in 3:
-					GameState.staff_assign(str(GameState.staff_day_pool[index]["uid"]), "SF15" if index != 1 else "SF08")
-				GameState.staff_confirm_day()
+					RunStaffDay.staff_assign(GameState, str(GameState.staff_day_pool[index]["uid"]), "SF15" if index != 1 else "SF08")
+				RunStaffDay.staff_confirm_day(GameState)
 				GameState.spend_hours(8)
 				office._maybe_show_staff_report()
 				menu = office._staff_report_panel
@@ -359,8 +359,8 @@ func _run() -> void:
 			office._music_tracks.open()
 			menu = office.get_node("MusicTracksPanel")
 		"marketplace":
-			GameState.add_item("SH15", 3)
-			GameState.add_item("SH16", 2)
+			RunInventory.add_item(GameState, "SH15", 3)
+			RunInventory.add_item(GameState, "SH16", 2)
 			GameState.shop_bought_this_level["SH14"] = 2
 			var tabs := {"personal": Items.PERSONAL, "office": Items.OFFICE_INVENTORY, "styles": "Styles"}
 			office._market_tab = tabs.get(parts[1] if parts.size() > 1 else "personal", Items.PERSONAL)
@@ -423,7 +423,7 @@ func _popup(office: Node, kind: String) -> Overlay:
 				result = {"cycle_id": "EC01", "strength": 22.0, "alignment": 50.0, "influence": 30.0, "score": 31, "outcome": "not_selected"}
 			if kind == "poll":
 				CampaignLook.begin()
-				office._campaign_card_panel.open_card(CampaignCards.poll_config({"date": GameState.campaign_today(), "source": "poll.source.pr02", "low": 47, "high": 63,
+				office._campaign_card_panel.open_card(CampaignCards.poll_config({"date": RunCampaign.campaign_today(GameState), "source": "poll.source.pr02", "low": 47, "high": 63,
 					"likely": "smd", "could_be": "list", "selected": "", "previous_mid": 48.0, "up": "poll.up.capital", "down": "poll.down.district", "final": false}), "Continue")
 				CampaignLook.end()
 				return office._campaign_card_panel
@@ -470,7 +470,7 @@ func _popup(office: Node, kind: String) -> Overlay:
 			GameState.staff_hired = {str(member["role"]): {"staff_id": str(member["staff_id"]), "tier": 0}}
 			GameState.staff_gift_notes = []
 			GameState.staff_gift_scenes = []
-			GameState._give_gift(str(member["staff_id"]), "SH04")
+			RunStaffDay._give_gift(GameState, str(member["staff_id"]), "SH04")
 			office._staff_report_panel.open_card({"tag": Text.say("assign.gift_title"), "body": [StaffAssignmentsView.gift_scene(GameState.staff_gift_scenes[0])]}, "", Text.say("assign.close"))
 			return office._staff_report_panel
 		"assignments":
@@ -502,11 +502,11 @@ func _popup(office: Node, kind: String) -> Overlay:
 			office._venues.show_venue("VN06")
 			if OS.get_environment("STATION_OPEN") == "tracks":
 				# STATION_OPEN=tracks shows the tracks screen (the rail pass and paid ticket switch)
-				GameState.inventory[GameState.travel_item_id(Travel.TICKET)] = 2
+				GameState.inventory[RunOffices.travel_item_id(GameState, Travel.TICKET)] = 2
 				office._venues._show_tracks("VN06")
 				return office._venues._tracks_panel
 			if OS.get_environment("STATION_OPEN") != "":
-				var ticket := GameState.travel_item_id(OS.get_environment("STATION_OPEN"))
+				var ticket := RunOffices.travel_item_id(GameState, OS.get_environment("STATION_OPEN"))
 				if not ticket.is_empty():
 					GameState.inventory[ticket] = 2
 				office._venues._open_station_mode(OS.get_environment("STATION_OPEN"))
@@ -572,11 +572,11 @@ func _popup(office: Node, kind: String) -> Overlay:
 			office._show_new_game(false)
 			return office._new_game_panel
 		"travelpage":
-			GameState.add_item("SH42", 2)
+			RunInventory.add_item(GameState, "SH42", 2)
 			office._show_travel_page()
 			return office._travel_page_panel
 		"travelsheet":
-			GameState.add_item("SH42", 2)
+			RunInventory.add_item(GameState, "SH42", 2)
 			office._show_travel_page()
 			office._show_travel()
 			return office._travel_panel
@@ -605,7 +605,7 @@ func _popup(office: Node, kind: String) -> Overlay:
 				if item.get("card_tier") != null:
 					GameState.meta["Funds"] = 1000000
 					GameState.xp = 100000
-					GameState.offer_random_card(str(item.get("item_id", "")))
+					RunInventory.offer_random_card(GameState, str(item.get("item_id", "")))
 					break
 			office._show_card_offer()
 			return office._card_reveal_panel

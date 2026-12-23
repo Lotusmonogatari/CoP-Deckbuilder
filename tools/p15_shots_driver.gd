@@ -26,10 +26,10 @@ func _run() -> void:
 			await _shot("%s_whip_card_%s_support_%d" % [style, str(band[0]), int(band[1])])
 		_fresh_state()
 		GameState.whip_picks = {"DS07": "OP133"}
-		GameState.apply_event_choice("EV116", "C")
-		var next := GameState.next_activation()
+		RunEvents.apply_event_choice(GameState, "EV116", "C")
+		var next := RunScenes.next_activation(GameState)
 		var runner := LevelRunner.new(BattleSetup.expand_level(next["level"] as Dictionary))
-		GameState.finish_activation(str((next["level"] as Dictionary)["level_id"]))
+		RunScenes.finish_activation(GameState, str((next["level"] as Dictionary)["level_id"]))
 		GameState.begin_level(runner)
 		get_tree().change_scene_to_file(StageRouting.scene_for(runner.current_stage()))
 		await get_tree().create_timer(1.2).timeout

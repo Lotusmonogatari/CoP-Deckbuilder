@@ -351,7 +351,7 @@ def main():
         d = [r.get("drafts", {}) for r in rs]
         if not any(x.get("looks", 0) or x.get("started", 0) for x in d):
             continue
-        tot = lambda k: sum(int(x.get(k, 0)) for x in d)
+        tot = lambda k, d=d: sum(int(x.get(k, 0)) for x in d)
         refused = {}
         for x in d:
             for reason, n in (x.get("refused") or {}).items():

@@ -26,7 +26,7 @@ func _run() -> void:
 		tried += 1
 		GameState.start_new_run("PC01")
 		_strengthen()
-		var refusal := GameState.draft_refusal(pick)
+		var refusal := RunPatron.draft_refusal(GameState, pick)
 		var names := ", ".join(pick.map(func(x: Variant) -> String: return str((by_id[x] as Dictionary).get("short_label", x))))
 		if not refusal.is_empty():
 			summary["refused"] += 1
@@ -36,7 +36,7 @@ func _run() -> void:
 		var funds0 := int(GameState.meta["Funds"])
 		var standing0 := GameState.booster_standing.duplicate()
 		var party0 := int(GameState.meta["Party support"])
-		if not GameState.start_draft(pick):
+		if not RunPatron.start_draft(GameState, pick):
 			print("PROBE [%s] start_draft FAILED" % names)
 			continue
 		summary["started"] += 1
@@ -55,7 +55,7 @@ func _run() -> void:
 		print("PROBE [%s] status=%s xp %+d funds %+d party %+d stages=%d enacted=%s cooldown_refusal='%s' repeat_refusal='%s'\n        standing moves: %s\n        statute entries: %d (draft rows: %s)" % [
 			names, status, GameState.xp - xp0, int(GameState.meta["Funds"]) - funds0, int(GameState.meta["Party support"]) - party0,
 			_stages_played - stages_before, GameState.enacted_components,
-			GameState.draft_refusal(pick).left(60), GameState.draft_refusal(pick).left(60),
+			RunPatron.draft_refusal(GameState, pick).left(60), RunPatron.draft_refusal(GameState, pick).left(60),
 			", ".join(moved), GameState.statute_book.size(),
 			str(GameState.statute_book.filter(func(e: Dictionary) -> bool: return str(e.get("bill_id", "")).begins_with("PD")).size())])
 	print("PROBE SUMMARY %s" % [summary])

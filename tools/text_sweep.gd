@@ -68,7 +68,7 @@ func _wednesday_in_october() -> void:
 	for week in range(0, 45):
 		for day in range(0, 7):
 			GameState.calendar = {"week": week, "phase": "work", "hours": day * 8}
-			if GameState.weekday_today() == 3 and GameState.current_month() == 10:
+			if RunVenues.weekday_today(GameState) == 3 and GameState.current_month() == 10:
 				return
 
 
@@ -193,7 +193,7 @@ func _campaign_screen(office: Node, skin: String, which: String) -> void:
 			office._present_event("EV131", true)
 		"poll":
 			CampaignLook.begin()
-			office._campaign_card_panel.open_card(CampaignCards.poll_config({"date": GameState.campaign_today(), "source": "poll.source.pr02", "low": 47, "high": 63,
+			office._campaign_card_panel.open_card(CampaignCards.poll_config({"date": RunCampaign.campaign_today(GameState), "source": "poll.source.pr02", "low": 47, "high": 63,
 				"likely": "smd", "could_be": "list", "selected": "", "previous_mid": 48.0, "up": "poll.up.capital", "down": "poll.down.district", "final": false}), "Continue")
 			CampaignLook.end()
 		"selection":
@@ -251,10 +251,10 @@ func _sweep_shape(size: Vector2i) -> void:
 		["B12_staff_list", func() -> void: office._show_staff()],
 		["B13_staff_profile", func() -> void: office._show_staff_profile("SF04")],
 		["B14_staff_assignments", func() -> void:
-			GameState.staff_ensure_day()
+			RunStaffDay.staff_ensure_day(GameState)
 			office._show_staff_assignments()],
 		["B15_task_popup", func() -> void:
-			GameState.staff_ensure_day()
+			RunStaffDay.staff_ensure_day(GameState)
 			office._show_staff_assignments()
 			if not GameState.staff_day_pool.is_empty():
 				office._on_task_tapped(str(GameState.staff_day_pool[0]["uid"]))],
@@ -267,10 +267,10 @@ func _sweep_shape(size: Vector2i) -> void:
 		["B23_election_strength", func() -> void: office._show_election()],
 		["B24_your_record", func() -> void: office._show_record()],
 		["B25_request", func() -> void:
-			GameState.arm_patron_requests()
+			RunPatron.arm_patron_requests(GameState)
 			for id: String in GameState.patron_armed.keys():
 				GameState.patron_armed[id] = -100000
-			var shown := GameState.patron_requests_shown()
+			var shown := RunPatron.patron_requests_shown(GameState)
 			if not shown.is_empty():
 				office._open_request(str(shown[0]), "", "")],
 		["B26_draft_a_bill", func() -> void: office._open_draft(true)],
@@ -302,8 +302,8 @@ func _sweep_shape(size: Vector2i) -> void:
 		["B27f7_library_desk_reading", func() -> void:
 			GameState.office_location = Offices.CAPITOL
 			GameState.calendar = {"week": 3, "phase": "work", "hours": 0}
-			var rooms := GameState.desk_rooms()
-			var done := GameState.do_research(str(rooms[0]["stage_id"]), str(rooms[0]["level_id"]))
+			var rooms := RunVenues.desk_rooms(GameState)
+			var done := RunVenues.do_research(GameState, str(rooms[0]["stage_id"]), str(rooms[0]["level_id"]))
 			office._venues.show_venue("VN02")
 			office._venues._library._result = done
 			office._venues._library._mode = "result"
@@ -311,17 +311,17 @@ func _sweep_shape(size: Vector2i) -> void:
 		["B27f8_library_codex", func() -> void:
 			GameState.office_location = Offices.CAPITOL
 			DataDB.library_documents = _sweep_documents()
-			GameState.codex_found = {"LD01": {"day": GameState.venue_today(), "read": false}}
+			GameState.codex_found = {"LD01": {"day": RunVenues.venue_today(GameState), "read": false}}
 			office._venues.show_venue("VN02")
 			office._venues._library._on_tab("codex")],
 		["B27f9_library_scroll", func() -> void:
 			GameState.office_location = Offices.CAPITOL
 			DataDB.library_documents = _sweep_documents()
-			GameState.codex_found = {"LD01": {"day": GameState.venue_today(), "read": false}}
+			GameState.codex_found = {"LD01": {"day": RunVenues.venue_today(GameState), "read": false}}
 			office._venues.show_venue("VN02")
 			office._venues._library._on_open_doc("LD01")],
 		["B27g_venue_line", func() -> void:
-			GameState.venue_visit("VN01")
+			RunVenues.venue_visit(GameState, "VN01")
 			office._venues._current_venue = "VN01"
 			office._venues._hear("VN01")],
 		["B27g2_area_line_scene", func() -> void:
@@ -355,16 +355,16 @@ func _sweep_shape(size: Vector2i) -> void:
 		["B27g4_cafeteria_meals", func() -> void:
 			GameState.office_location = Offices.CAPITOL
 			office._venues._on_activity("VN01")
-			office._venues._on_seat(str(GameState.seat_options("VN01")[0]["choice_id"]), "VN01")],
+			office._venues._on_seat(str(RunVenues.seat_options(GameState, "VN01")[0]["choice_id"]), "VN01")],
 		["B27g5_cafeteria_lunch", func() -> void:
 			GameState.office_location = Offices.CAPITOL
 			office._venues._on_activity("VN01")
-			office._venues._on_meal("VC22", "VN01", str(GameState.seat_options("VN01")[0]["choice_id"]))],
+			office._venues._on_meal("VC22", "VN01", str(RunVenues.seat_options(GameState, "VN01")[0]["choice_id"]))],
 		["B27g6_paperwork_card", func() -> void:
 			office._venues._do_paperwork()],
 		["B27h_venue_tips", func() -> void:
-			GameState.held_tips = [{"kind": "stage_suit", "target": "ST16", "suit": "Data Driven", "where": "cafeteria", "day": GameState.venue_today()},
-				{"kind": "opponent_suit", "target": "OP29", "suit": "Emotional", "where": "gardens", "day": GameState.venue_today() - 13}]
+			GameState.held_tips = [{"kind": "stage_suit", "target": "ST16", "suit": "Data Driven", "where": "cafeteria", "day": RunVenues.venue_today(GameState)},
+				{"kind": "opponent_suit", "target": "OP29", "suit": "Emotional", "where": "gardens", "day": RunVenues.venue_today(GameState) - 13}]
 			office._venues.show_tips()],
 		["B27i_speech_coach", func() -> void: office._show_speech_coach_page()],
 		["B28_how_to_play", func() -> void: HowToPlayPanel.open(HowToPlayPanel.attach(office))],
@@ -466,10 +466,10 @@ func _sweep_shape(size: Vector2i) -> void:
 		GameState.end_level()
 	_fresh_run()
 	GameState.booster_standing["BO03"] = 70
-	GameState.arm_patron_requests()
+	RunPatron.arm_patron_requests(GameState)
 	for id: String in GameState.patron_armed.keys():
 		GameState.patron_armed[id] = -100000
-	if GameState.start_patron_level("PB032"):
+	if RunPatron.start_patron_level(GameState, "PB032"):
 		var got_visit := false
 		var got_trade := false
 		var guard := 0

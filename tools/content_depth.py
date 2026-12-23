@@ -95,7 +95,7 @@ def main():
             ends = turns
         cards, ends = max(cards, 1.0), max(ends, 1.0)
 
-        def cell_lines(table, suit, verb, key_is_opp=False):
+        def cell_lines(table, suit, verb, key_is_opp=False, sid=sid):
             have = 0
             for r in table:
                 if r.get("suit") != suit:

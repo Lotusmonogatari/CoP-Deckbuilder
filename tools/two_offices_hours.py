@@ -108,7 +108,7 @@ def main():
         for mode in ("rail pass", "fast"):
             for order in ("as played", "batched"):
                 rs = stats[(pc, mode, order)]
-                m = lambda k: statistics.mean(r[k] for r in rs)
+                m = lambda k, rs=rs: statistics.mean(r[k] for r in rs)
                 label = mode if mode == "rail pass" else FAST_NAME[pc]
                 summary[(pc, mode, order)] = (m("hours"), m("swipe_trips"), m("mixed_trips"))
                 out.append("| %s | %s | %s | %s | %.2f | %.2f | %.1f | %.0f%% | %d | %.0f%% |" % (

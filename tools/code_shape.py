@@ -15,6 +15,7 @@ Limits come from the two constants below; they are review thresholds, not game r
 """
 import re
 import sys
+from collections import Counter
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -43,7 +44,14 @@ def analyse() -> tuple[list, list, list]:
         sizes.append((len(lines), rel))
         starts = [(i, FUNC.match(line).group(1)) for i, line in enumerate(lines) if FUNC.match(line)]
         for n, (i, name) in enumerate(starts):
+            # The body is the indented (or blank) lines after the signature: constants and the next function's comments do not count.
             end = starts[n + 1][0] if n + 1 < len(starts) else len(lines)
+            body = i + 1
+            while body < end and (not lines[body].strip() or lines[body][0] in "\t )"):
+                body += 1
+            while not lines[body - 1].strip():
+                body -= 1
+            end = body
             longest.append((end - i, name, rel, i + 1))
             if name.startswith("_") and not ENGINE_HOOKS.match(name):
                 defs.append((name, rel, i + 1))
@@ -52,15 +60,14 @@ def analyse() -> tuple[list, list, list]:
 
 def unreferenced(defs: list) -> list:
     """Private functions whose bare name appears nowhere except on its own def line."""
-    corpus = ""
-    for folder in ("scripts", "tools", "tests"):
+    uses: Counter = Counter()   # every word once, counted in one pass (searching per function took minutes)
+    for folder in ("scripts", "scenes", "tools", "tests"):
         for path in (ROOT / folder).rglob("*"):
             if path.suffix in (".gd", ".tscn", ".tres"):
-                corpus += path.read_text(encoding="utf-8", errors="replace") + "\n"
+                uses.update(re.findall(r"\w+", path.read_text(encoding="utf-8", errors="replace")))
     found = []
     for name, rel, line in defs:
-        uses = len(re.findall(r"\b" + re.escape(name) + r"\b", corpus))
-        if uses <= 1:          # the one mention is the definition itself
+        if uses[name] <= 1:    # the one mention is the definition itself
             found.append((name, rel, line))
     return found
 

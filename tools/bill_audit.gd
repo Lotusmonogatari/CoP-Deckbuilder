@@ -139,7 +139,7 @@ func _run() -> void:
 		GameState._move_meta("Funds", 0)
 		GameState.meta["Funds"] = mini(int(GameState.meta["Funds"]), int(GameState._sanban_row("Funds").get("max", 0)))
 		print("- Funds cap petitions bought: %d, cap %d, Funds %d -> draft refusal: '%s'" % [petitions,
-			int(GameState._sanban_row("Funds").get("max", 0)), int(GameState.meta["Funds"]), GameState.draft_refusal(first)])
+			int(GameState._sanban_row("Funds").get("max", 0)), int(GameState.meta["Funds"]), RunPatron.draft_refusal(GameState, first)])
 
 	# 4. Which rooms does each kind of custom bill really get?
 	print("\n## Negotiation rooms actually built\n")

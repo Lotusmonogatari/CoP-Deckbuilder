@@ -83,18 +83,18 @@ func _try_buy_random_card() -> void:
 	var funds_before := int(GameState.meta.get("Funds", 0))
 
 	# Rhetoric Training's two steps: see the card, then learn it.
-	var result := GameState.offer_random_card(item_id)
+	var result := RunInventory.offer_random_card(GameState, item_id)
 	if result.get("ok", false):
 		var shown := str(result.get("card_id", ""))
 		if GameState.owned_cards != owned_before:
 			_fail("%s: merely seeing a card changed owned_cards" % item_id)
 		# Pass a random number of times (never past the last look), then learn.
 		for _pass in randi() % 3:
-			if GameState.can_pass_offered_card():
-				shown = str(GameState.pass_offered_card().get("card_id", shown))
+			if RunInventory.can_pass_offered_card(GameState):
+				shown = str(RunInventory.pass_offered_card(GameState).get("card_id", shown))
 		if GameState.owned_cards != owned_before:
 			_fail("%s: passing changed owned_cards" % item_id)
-		result = GameState.learn_offered_card()
+		result = RunInventory.learn_offered_card(GameState)
 		if result.get("ok", false) and not GameState.owned_cards.has(shown):
 			_fail("%s: learned a card other than the one shown (%s)" % [item_id, shown])
 		if not GameState.card_draw.is_empty():
@@ -130,7 +130,7 @@ func _try_buy_random_level() -> void:
 	var unlocked_before := GameState.levels_unlocked.duplicate()
 	var xp_before := GameState.xp
 
-	var result := GameState.buy_random_level(item_id)
+	var result := RunInventory.buy_random_level(GameState, item_id)
 
 	if result.get("ok", false):
 		var added: Array[String] = []
@@ -160,7 +160,7 @@ func _try_recruitment_tier() -> void:
 	for candidate: Dictionary in DataDB.staff:
 		highest = maxi(highest, int(candidate.get("highest_tier", 0)))
 
-	var result := GameState.buy_staff_recruitment_tier("SH12")
+	var result := RunInventory.buy_staff_recruitment_tier(GameState, "SH12")
 
 	if result.get("ok", false):
 		if GameState.staff_recruitment_tier != tier_before + 1:
@@ -192,7 +192,7 @@ func _try_funds_cap() -> void:
 	var item := DataDB.get_shop_item("SH13")
 	var increase := int(item.get("funds_cap_increase", 0))
 
-	var result := GameState.buy_funds_cap("SH13")
+	var result := RunInventory.buy_funds_cap(GameState, "SH13")
 
 	if result.get("ok", false):
 		if GameState.funds_cap_bonus != bonus_before + increase:

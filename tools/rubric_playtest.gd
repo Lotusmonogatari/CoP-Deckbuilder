@@ -240,7 +240,7 @@ func _section_a_new_game() -> void:
 				standing_ok = false
 
 		if not (GameState.owned_modifiers.is_empty() and GameState.statute_book.is_empty()
-				and GameState.law_statuses().is_empty()
+				and RunStance.law_statuses(GameState).is_empty()
 				and GameState.bills_flipped_by_influence.is_empty()
 				and GameState.levels_cleared.is_empty()):
 			clean_ok = false
@@ -982,7 +982,7 @@ func _d1_once_effects() -> void:
 						int(want["meta"].get(name, 0))])
 			if GameState.xp - xp_before != int(want["xp"]):
 				bad.append("%s XP" % bill_id)
-			if GameState.law_statuses().get(bill_id, "") != ("passed" if passed else "failed"):
+			if RunStance.law_statuses(GameState).get(bill_id, "") != ("passed" if passed else "failed"):
 				bad.append("%s not in the statute book as %s" % [bill_id, "passed" if passed else "failed"])
 	_check("D1", CRITICAL, bad.is_empty(),
 		"Passing or failing each of the 30 bills changes exactly the organisations, meta values and XP its workbook 'Once' row lists, and nothing else",
@@ -1111,7 +1111,7 @@ func _d5_save_reload() -> void:
 		for i in 2:
 			_complete_level(levels[i + 1])
 			funds.append(int(GameState.meta["Funds"]))
-		var book_ok: bool = GameState.statute_book.size() == 1 and GameState.law_statuses().get("BI14", "") == "passed"
+		var book_ok: bool = GameState.statute_book.size() == 1 and RunStance.law_statuses(GameState).get("BI14", "") == "passed"
 		funds.append(1 if book_ok else 0)
 		series.append(funds)
 	_check("D5", MAJOR, series[0] == series[1],
@@ -1126,7 +1126,7 @@ func _d6_new_game_clears() -> void:
 	GameState.record_bill_flip("BI14")
 	var had := GameState.statute_book.size() == 1
 	_new_run(_protagonists[1])
-	_check("D6", MAJOR, had and GameState.statute_book.is_empty() and GameState.law_statuses().is_empty()
+	_check("D6", MAJOR, had and GameState.statute_book.is_empty() and RunStance.law_statuses(GameState).is_empty()
 			and GameState.bills_flipped_by_influence.is_empty(),
 		"Starting a new game wipes the statute book and the flip record: laws never leak between runs",
 		"book had 1 entry, new run has %d" % GameState.statute_book.size())
@@ -1136,14 +1136,14 @@ func _d7_law_conditions() -> void:
 	_new_run(_protagonists[0])
 	var row := {"condition_type": "law", "condition_target": "BI14", "condition_op": "passed"}
 	var failed_row := {"condition_type": "law", "condition_target": "BI14", "condition_op": "failed"}
-	var before := OfficeNotices.condition_met(row, {}, GameState.meta, GameState.law_statuses())
+	var before := OfficeNotices.condition_met(row, {}, GameState.meta, RunStance.law_statuses(GameState))
 	GameState.record_floor_vote(DataDB.get_bill("BI14"),
 		{"totals": {"Yes": 60, "No": 30, "Abstain": 11}, "passed": true}, "Yes")
-	var after_pass := OfficeNotices.condition_met(row, {}, GameState.meta, GameState.law_statuses())
-	var wrong_op := OfficeNotices.condition_met(failed_row, {}, GameState.meta, GameState.law_statuses())
+	var after_pass := OfficeNotices.condition_met(row, {}, GameState.meta, RunStance.law_statuses(GameState))
+	var wrong_op := OfficeNotices.condition_met(failed_row, {}, GameState.meta, RunStance.law_statuses(GameState))
 	var ticker_line := OfficeTicker.eligible_lines([{"ticker_id": "T", "condition_type": "law",
 		"condition_target": "BI14", "condition_op": "passed", "text_en": "A grant arrived."}],
-		{}, GameState.meta, "", GameState.law_statuses())
+		{}, GameState.meta, "", RunStance.law_statuses(GameState))
 	_check("D7", MINOR, not before and after_pass and not wrong_op and ticker_line.size() == 1,
 		"Office notices and the ticker switch on only after the named bill has passed (and not for 'failed')",
 		"before %s, after pass %s, 'failed' test %s, ticker lines %d" % [before, after_pass, wrong_op, ticker_line.size()])

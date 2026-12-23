@@ -364,7 +364,7 @@ func _run_visit_trial(trials: int) -> void:
 			GameState.patron_requests.clear()
 			GameState.patron_runtime = {}
 			GameState.level_runner = null
-			if not GameState.start_patron_level(patron_bill):
+			if not RunPatron.start_patron_level(GameState, patron_bill):
 				_bug("could not start %s for the visit trial" % patron_bill)
 				return
 			var visit := GameState.current_visit()
@@ -431,8 +431,8 @@ func _run_office_visit() -> void:
 ## (2026-10-18, balance audit: it used to buy cards directly by their old
 ## unlock price, which let it own all 54 by about the fifth level).
 func _unlock_affordable_cards() -> void:
-	if GameState.item_count("SH21") > 0:
-		GameState.use_item_in_office("SH21")
+	if RunInventory.item_count(GameState, "SH21") > 0:
+		RunInventory.use_item_in_office(GameState, "SH21")
 	var guard := 0
 	while guard < 60:
 		guard += 1
@@ -444,17 +444,17 @@ func _unlock_affordable_cards() -> void:
 				return int(a.get("cost_xp", 0)) < int(b.get("cost_xp", 0)))
 			for item: Dictionary in sessions:
 				if GameState.xp >= int(item.get("cost_xp", 0)) \
-						and bool(GameState.offer_random_card(str(item["item_id"])).get("ok", false)):
+						and bool(RunInventory.offer_random_card(GameState, str(item["item_id"])).get("ok", false)):
 					started = true
 					break
 			if not started:
 				return
 		# A weak card is passed while passing is allowed; the last look is learned.
 		var shown := DataDB.get_card(str(GameState.card_draw.get("card_id", "")))
-		if GameState.can_pass_offered_card() and _card_strength(shown) < 1.5:
-			GameState.pass_offered_card()
+		if RunInventory.can_pass_offered_card(GameState) and _card_strength(shown) < 1.5:
+			RunInventory.pass_offered_card(GameState)
 			continue
-		var learned := GameState.learn_offered_card()
+		var learned := RunInventory.learn_offered_card(GameState)
 		if not bool(learned.get("ok", false)):
 			return
 		_log("  learned card %s (%s) in Rhetoric Training" % [shown.get("card_id"), shown.get("name_en")])
@@ -638,12 +638,12 @@ func _buy_items() -> void:
 				break
 			if int(GameState.meta.get("Funds", 0)) - int(price["Funds"]) < FUNDS_BUFFER and int(price["Funds"]) > 0:
 				break
-			var refusal := Items.buy_refusal(item, GameState.item_count(item_id),
+			var refusal := Items.buy_refusal(item, RunInventory.item_count(GameState, item_id),
 				int(GameState.shop_bought_this_level.get(item_id, 0)),
 				GameState.xp, int(GameState.meta.get("Funds", 0)), words)
 			if not refusal.is_empty():
 				break
-			var failed := GameState.buy_shop_item(item_id)
+			var failed := RunInventory.buy_shop_item(GameState, item_id)
 			if not failed.is_empty():
 				_bug("Items.buy_refusal() allowed %s but GameState.buy_shop_item() refused: '%s'" % [item_id, failed])
 				break
@@ -664,12 +664,12 @@ func _is_battle_item(item: Dictionary) -> bool:
 func _use_held_items(engine: BattleEngine, repro: String) -> void:
 	for item_id: String in GameState.inventory.keys():
 		var item := DataDB.get_shop_item(item_id)
-		if not _is_battle_item(item) or GameState.item_count(item_id) <= 0:
+		if not _is_battle_item(item) or RunInventory.item_count(GameState, item_id) <= 0:
 			continue
 		var is_level := Items.duration(item) == Items.DURATION_LEVEL
 		if is_level and _level_items_used.has(item_id):
 			continue
-		var result := GameState.use_item_in_stage(item_id, engine)
+		var result := RunInventory.use_item_in_stage(GameState, item_id, engine)
 		if result.get("ok", false):
 			_items_used += 1
 			if is_level:
@@ -688,7 +688,7 @@ func _use_held_items(engine: BattleEngine, repro: String) -> void:
 func _choose_level() -> String:
 	# The bot works the weekdays and skips the weekend: when the work week is
 	# full it goes home, which is where standing now decays (2026-10-23).
-	if GameState.work_week_is_full():
+	if RunCalendar.work_week_is_full(GameState):
 		GameState.go_home()
 	var ordered: Array = DataDB.levels.duplicate()
 	ordered.sort_custom(func(a: Dictionary, b: Dictionary) -> bool:
@@ -776,7 +776,7 @@ func _play_battle_stage(stage: Dictionary) -> void:
 		_bug("%s: BattleSetup.for_playtest_stage() returned an empty config" % stage_id)
 		_force_end_stage(LevelRunner.LOST)
 		return
-	config["item_bonuses"] = GameState.take_item_bonuses_for_stage()
+	config["item_bonuses"] = RunInventory.take_item_bonuses_for_stage(GameState)
 
 	# Explicit rather than left to BattleEngine's own randi() fallback, so a
 	# bug found below can be named and replayed exactly: this same stage,
@@ -946,7 +946,7 @@ func _play_patron_requests() -> void:
 	var guard := 0
 	while guard < 6:
 		guard += 1
-		var due := GameState.patron_bills_due()
+		var due := RunPatron.patron_bills_due(GameState)
 		var open_ids: Array = []
 		for id: Variant in GameState.patron_requests:
 			if GameState.patron_requests[id]["status"] in [PatronRequests.WAITING, PatronRequests.OPEN]:
@@ -960,9 +960,9 @@ func _play_patron_requests() -> void:
 		var id := str(candidates[0])
 		if GameState.is_in_level():
 			return
-		if not GameState.start_patron_level(id):
+		if not RunPatron.start_patron_level(GameState, id):
 			_bug("a due patron bill (%s) could not be started: %s" % [id, GameState.last_level_start_refusal])
-			GameState.decline_patron_bill(id)
+			RunPatron.decline_patron_bill(GameState, id)
 			continue
 		_patron["accepted"] += 1
 		_log("--- Patron bill %s (%s) ---" % [id, DataDB.get_bill(id).get("bill_name", "")])
@@ -1003,7 +1003,7 @@ func _play_visit_stage(stage: Dictionary) -> void:
 ## The lobbyist trade: drop what they asked for (or the first safe component),
 ## answer well, then buy the most useful reward the leverage allows, or walk away.
 func _play_trade_stage(stage: Dictionary) -> void:
-	var trade := GameState.current_trade()
+	var trade := RunTrade.current_trade(GameState)
 	if trade.is_empty():
 		_bug("a Trade stage has no lobbyist")
 		_force_end_stage(LevelRunner.WON)
@@ -1024,11 +1024,11 @@ func _play_trade_stage(stage: Dictionary) -> void:
 		if LobbyistTrade.can_close(chosen + [reward], leverage, DataDB.balance):
 			chosen.append(reward)
 	if chosen.is_empty():
-		var result := GameState.conclude_trade_without_deal(false)
+		var result := RunTrade.conclude_without_deal(GameState, false)
 		_patron["no_deal"] += 1
 		_log("  %s: no agreement (leverage %d), %d seats lost" % [stage.get("stage_id", ""), leverage, int(result["seats"])])
 	else:
-		var deal := GameState.conclude_trade_deal(dropped, chosen, leverage)
+		var deal := RunTrade.conclude_deal(GameState, dropped, chosen, leverage)
 		_patron["trades"] += 1
 		_log("  %s: traded away %s for %s (leverage %d)" % [stage.get("stage_id", ""), dropped, chosen, leverage])
 		if not bool(deal.get("ok", false)):

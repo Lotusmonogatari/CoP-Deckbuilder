@@ -17,7 +17,7 @@ func _run() -> void:
 	GameState.start_new_run("PC02")
 	GameState.xp = 2000
 	GameState.meta["Funds"] = 400000
-	GameState.add_item("SH21")
+	RunInventory.add_item(GameState, "SH21")
 	# The Office itself, then each panel on a fresh Office.
 	await _go(OFFICE)
 	_measure("Office")
@@ -38,7 +38,7 @@ func _run() -> void:
 	# The Capitol venues (P16, 2026-11-23): the place map, a venue, a line pop-up and the Tips you hold pop-up.
 	await _go(OFFICE)
 	var venues_office := get_tree().current_scene
-	GameState.held_tips = [{"kind": "stage_suit", "target": "ST16", "suit": "Data Driven", "where": "cafeteria", "day": GameState.venue_today()}]
+	GameState.held_tips = [{"kind": "stage_suit", "target": "ST16", "suit": "Data Driven", "where": "cafeteria", "day": RunVenues.venue_today(GameState)}]
 	venues_office._venues.show_map()
 	await get_tree().create_timer(0.5).timeout
 	_measure("Office > place map")
@@ -57,7 +57,7 @@ func _run() -> void:
 	venues_office._venues.show_venue("VN02")
 	await get_tree().create_timer(0.5).timeout
 	_measure("Office > Library activities")
-	GameState.venue_visit("VN01")
+	RunVenues.venue_visit(GameState, "VN01")
 	venues_office._venues._current_venue = "VN01"
 	venues_office._venues._hear("VN01")
 	await get_tree().create_timer(0.5).timeout

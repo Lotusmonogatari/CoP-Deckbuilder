@@ -185,7 +185,7 @@ func _run() -> void:
 		guard += 1
 		if OS.get_environment("PLAYTEST_DEBUG") == "1" and _weeks >= 28:
 			print("LOOP week=%d cal=%s units=%d full=%s weekend=%s attempts=%d" % [_weeks, GameState.calendar, GameState.time_units,
-				GameState.work_week_is_full(), GameState.in_weekend(), _level_attempts])
+				RunCalendar.work_week_is_full(GameState), RunCalendar.in_weekend(GameState), _level_attempts])
 		# A guard against a week that stops moving (nothing here should ever stall it).
 		if GameState.time_units == _last_units:
 			_still += 1
@@ -202,7 +202,7 @@ func _run() -> void:
 					ids.append(str((st as Dictionary).get("stage_id", "?")))
 				where = " runner index=%d stages=%s level=%s" % [runner.index, ids, runner.level.get("level_id", "?")]
 			_bug("clock stalled for %d iterations at week %d: calendar %s, strategy %s, full=%s, in_level=%s%s" % [
-				_still, _weeks, GameState.calendar, _name, GameState.work_week_is_full(), GameState.is_in_level(), where])
+				_still, _weeks, GameState.calendar, _name, RunCalendar.work_week_is_full(GameState), GameState.is_in_level(), where])
 			_still = 0
 			_end_week()
 			continue
@@ -229,7 +229,7 @@ func _office_visit() -> void:
 	# With "reserve", nothing is bought out of the money the party will ask for.
 	FUNDS_BUFFER = 5000
 	if bool(_s["reserve"]):
-		FUNDS_BUFFER = maxi(5000, int(float(GameState.dues_preview()["total"]) * 1.2))
+		FUNDS_BUFFER = maxi(5000, int(float(RunWeekEnd.dues_preview(GameState)["total"]) * 1.2))
 	# Cards, level unlocks and staff first, as the base bot does.
 	_unlock_affordable_cards()
 	_rebuild_deck()
@@ -251,7 +251,7 @@ func _buy_funds_cap() -> void:
 	var guard := 0
 	while guard < 12 and GameState.xp >= 100 + ITEM_XP_RESERVE:
 		guard += 1
-		if not bool(GameState.buy_funds_cap("SH13").get("ok", false)):
+		if not bool(RunInventory.buy_funds_cap(GameState, "SH13").get("ok", false)):
 			return
 		_caps_bought += 1
 
@@ -289,7 +289,7 @@ func _awareness_gaffes(leftover: int) -> int:
 ## Drafts a bill when the game allows it and plays the level through. "easy"
 ## looks for a first part whose hearing committee the bot usually wins.
 func _try_draft() -> bool:
-	if GameState.is_in_level() or GameState.work_week_is_full() or GameState.in_weekend():
+	if GameState.is_in_level() or RunCalendar.work_week_is_full(GameState) or RunCalendar.in_weekend(GameState):
 		return false
 	var ids: Array = []
 	for component: Dictionary in DataDB.bill_components:
@@ -308,7 +308,7 @@ func _try_draft() -> bool:
 		if second == first:
 			continue
 		pick.append(second)
-		var reason := GameState.draft_refusal(pick)
+		var reason := RunPatron.draft_refusal(GameState, pick)
 		if not reason.is_empty():
 			last_reason = reason
 			continue
@@ -317,7 +317,7 @@ func _try_draft() -> bool:
 		if not _ready_to_carry(pick):
 			last_reason = "not ready: influence gates unmet"
 			continue
-		if not GameState.start_draft(pick):
+		if not RunPatron.start_draft(GameState, pick):
 			continue
 		_drafts["started"] = int(_drafts["started"]) + 1
 		var hearing := str((by_id[first] as Dictionary).get("hearing_stage", ""))
@@ -392,7 +392,7 @@ func _card_strength(card: Dictionary) -> float:
 # ---------------------------------------------------------------------------
 
 func _choose_level() -> String:
-	if GameState.work_week_is_full():
+	if RunCalendar.work_week_is_full(GameState):
 		return ""   # the loop ends the week
 	var candidates: Array = []
 	for level: Dictionary in DataDB.levels:
@@ -430,9 +430,9 @@ func _choose_level() -> String:
 ## off, only the level's own hours (the behavior before the offices existed).
 func _calendar_ok(level: Dictionary) -> bool:
 	if _offices:
-		return GameState.level_calendar_refusal(level).is_empty()
+		return RunCalendar.level_calendar_refusal(GameState, level).is_empty()
 	var weekend_ok := str(level.get("weekend_ok", "")).strip_edges().to_lower() == "yes"
-	return WeekCalendar.level_refusal(GameState.calendar, GameState.calendar_config(), GameState.level_hours(level), weekend_ok).is_empty()
+	return WeekCalendar.level_refusal(GameState.calendar, RunCalendar.calendar_config(GameState), RunCalendar.level_hours(GameState, level), weekend_ok).is_empty()
 
 
 ## A batching player: levels at the office they stand at; when there are none, a trip (if a level over there
@@ -441,11 +441,11 @@ func _candidates_here_or_travel(candidates: Array) -> Array:
 	var here: Array = []
 	var there: Array = []
 	for level: Dictionary in candidates:
-		if GameState.level_at_this_office(level):
+		if RunOffices.level_at_this_office(GameState, level):
 			here.append(level)
 		else:
 			there.append(level)
-	if not here.is_empty() or there.is_empty() or not GameState.travel_refusal().is_empty():
+	if not here.is_empty() or there.is_empty() or not RunOffices.travel_refusal(GameState).is_empty():
 		return here
 	var reachable: Array = []
 	for level: Dictionary in there:
@@ -456,26 +456,26 @@ func _candidates_here_or_travel(candidates: Array) -> Array:
 	_take_trip()
 	var now_here: Array = []
 	for level: Dictionary in reachable:
-		if GameState.level_at_this_office(level):
+		if RunOffices.level_at_this_office(GameState, level):
 			now_here.append(level)
 	return now_here
 
 
 ## True when a trip to the other office, then `level`, still fits the week (and a trip is allowed now).
 func _trip_fits(level: Dictionary) -> bool:
-	if not GameState.travel_refusal().is_empty():
+	if not RunOffices.travel_refusal(GameState).is_empty():
 		return false
 	var weekend_ok := str(level.get("weekend_ok", "")).strip_edges().to_lower() == "yes"
-	return WeekCalendar.level_refusal(GameState.calendar, GameState.calendar_config(),
-			GameState.level_total_hours(level) + GameState.trip_hours(), weekend_ok).is_empty()
+	return WeekCalendar.level_refusal(GameState.calendar, RunCalendar.calendar_config(GameState),
+			RunOffices.level_total_hours(GameState, level) + RunOffices.trip_hours(GameState), weekend_ok).is_empty()
 
 
 func _take_trip() -> void:
-	var trip := GameState.trip_hours()
-	if GameState.travel():
+	var trip := RunOffices.trip_hours(GameState)
+	if RunOffices.travel(GameState):
 		_trips += 1
 		_trip_hours += trip
-		GameState.take_travel_encounter()   # the bot does not play the train dilemma
+		RunOffices.take_travel_encounter(GameState)   # the bot does not play the train dilemma
 
 
 ## The pessimistic order: the bot's own ranking decides, and it crosses whenever the best level is at the other office
@@ -488,18 +488,18 @@ func _choose_ranked_with_travel(candidates: Array) -> String:
 		candidates.sort_custom(func(a: Dictionary, b: Dictionary) -> bool:
 			return _level_rank(a, mode) > _level_rank(b, mode))
 	for level: Dictionary in candidates:
-		if GameState.level_at_this_office(level):
+		if RunOffices.level_at_this_office(GameState, level):
 			return str(level.get("level_id", ""))
 		if _trip_fits(level):
 			_take_trip()
-			return str(level.get("level_id", "")) if GameState.level_at_this_office(level) else ""
+			return str(level.get("level_id", "")) if RunOffices.level_at_this_office(GameState, level) else ""
 	return ""
 
 
 ## Higher is better. Sequential = never-played first, lowest id first.
 func _level_rank(level: Dictionary, mode: String) -> float:
 	var level_id := str(level.get("level_id", ""))
-	var hours := maxf(float(GameState.level_hours(level)), 1.0)
+	var hours := maxf(float(RunCalendar.level_hours(GameState, level)), 1.0)
 	match mode:
 		"seq":
 			var fresh := 0.0 if GameState.level_last_completed_at.has(level_id) else 1000.0
@@ -555,8 +555,8 @@ func _play_level(level_id: String) -> void:
 	var level := DataDB.get_level(level_id)
 	var level_travel_hours := 0
 	if _offices and Travel.level_trips(level) > 0:
-		level_travel_hours = GameState.level_trip_hours(level)
-		GameState.pay_level_travel(level)
+		level_travel_hours = RunOffices.level_trip_hours(GameState, level)
+		RunOffices.pay_level_travel(GameState, level)
 		_trips += Travel.level_trips(level)
 		_trip_hours += level_travel_hours
 		_mixed_levels += 1
@@ -602,7 +602,7 @@ func _end_week() -> void:
 	if bool(_s["weekend"]):
 		GameState.end_work_week()
 		var guard := 0
-		while guard < MAX_WEEK_VISITS and GameState.in_weekend() and not WeekCalendar.is_full(GameState.calendar, GameState.calendar_config()):
+		while guard < MAX_WEEK_VISITS and RunCalendar.in_weekend(GameState) and not WeekCalendar.is_full(GameState.calendar, RunCalendar.calendar_config(GameState)):
 			guard += 1
 			var played := false
 			var weekend_levels: Array = []
@@ -617,7 +617,7 @@ func _end_week() -> void:
 					continue
 				if Ledger.level_cooldown_remaining(level, GameState.time_units, GameState.level_cleared_units) > 0:
 					continue
-				if _offices and (not GameState.level_is_for_player(level) or not GameState.level_at_this_office(level)):
+				if _offices and (not GameState.level_is_for_player(level) or not RunOffices.level_at_this_office(GameState, level)):
 					continue
 				if _calendar_ok(level):
 					weekend_levels.append(level)
@@ -633,7 +633,7 @@ func _end_week() -> void:
 				played = _handle_events()
 			if not played:
 				break
-	var dues := GameState.dues_preview()
+	var dues := RunWeekEnd.dues_preview(GameState)
 	_last_week_dues = int(dues["week_dues"])
 	_last_week_earned = GameState.week_funds_earned
 	var funds_before_dues := int(GameState.meta.get("Funds", 0))
@@ -684,7 +684,7 @@ func _play_visitor_stage(stage: Dictionary) -> void:
 		var commitments := Commitments.of(question, "commitment_" + letter.to_lower())
 		_visitors["questions"] = int(_visitors["questions"]) + 1
 		if str(_s["visitors"]) != "net" or not commitments.is_empty():
-			if not GameState.commitment_refusal(commitments).is_empty():
+			if not RunInventory.commitment_refusal(GameState, commitments).is_empty():
 				_visitors["stuck"] = int(_visitors["stuck"]) + 1
 			else:
 				_visitors["paid_hours"] = int(_visitors["paid_hours"]) + Commitments.hours(commitments)
@@ -692,7 +692,7 @@ func _play_visitor_stage(stage: Dictionary) -> void:
 				for entry: Variant in commitments:
 					if entry is Dictionary and str((entry as Dictionary).get("kind", "")).begins_with("promise"):
 						_visitors["promises_made"] = int(_visitors["promises_made"]) + 1
-				GameState.pay_commitments(commitments, str(engine.current_visitor().get("name_en", "")),
+				RunInventory.pay_commitments(GameState, commitments, str(engine.current_visitor().get("name_en", "")),
 					GameState._first_pleased_org(question.get("effects_" + letter.to_lower())))
 		var result := engine.answer(letter)
 		GameState.apply_visitor_reward_entries(result.get("effects", []))
@@ -714,7 +714,7 @@ func _choose_letter(question: Dictionary) -> String:
 		if text == null or str(text).is_empty():
 			continue
 		var commitments := Commitments.of(question, "commitment_" + letter.to_lower())
-		if mode != "net" and not GameState.commitment_refusal(commitments).is_empty():
+		if mode != "net" and not RunInventory.commitment_refusal(GameState, commitments).is_empty():
 			continue
 		options.append(letter)
 	if options.is_empty():
@@ -756,8 +756,8 @@ func _keep_promises() -> void:
 		guard += 1
 		var kept := false
 		for promise: Dictionary in GameState.promises.duplicate():
-			if GameState.promise_keep_refusal(promise).is_empty():
-				if GameState.keep_promise(str(promise.get("id", ""))).is_empty():
+			if RunPromises.promise_keep_refusal(GameState, promise).is_empty():
+				if RunPromises.keep_promise(GameState, str(promise.get("id", ""))).is_empty():
 					_visitors["kept"] = int(_visitors["kept"]) + 1
 					kept = true
 					break
@@ -772,19 +772,19 @@ func _keep_promises() -> void:
 ## Runs whatever event is due. Returns true when one was played.
 func _handle_events() -> bool:
 	var played := false
-	var due := GameState.take_due_followup()
+	var due := RunPromises.take_due_followup(GameState)
 	if due.is_empty():
-		due = GameState.due_dated_event()
+		due = RunScenes.due_dated_event(GameState)
 	if due.is_empty():
-		due = GameState.roll_random_event()
+		due = RunEvents.roll_random_event(GameState)
 	if not due.is_empty():
 		_events["seen"] = int(_events["seen"]) + 1
 		played = _play_event(due, false)
-	if str(_s["events"]) == "buy" and not GameState.work_week_is_full():
+	if str(_s["events"]) == "buy" and not RunCalendar.work_week_is_full(GameState):
 		var best_id := ""
 		var best_score := 0.0
-		for event: Dictionary in GameState.buyable_events():
-			if not GameState.event_refusal(event).is_empty():
+		for event: Dictionary in RunEvents.buyable_events(GameState):
+			if not RunEvents.event_refusal(GameState, event).is_empty():
 				continue
 			var cost := _num(event.get("cost_funds"))
 			if int(GameState.meta.get("Funds", 0)) - cost < FUNDS_BUFFER * 2:
@@ -797,7 +797,7 @@ func _handle_events() -> bool:
 			if score > best_score:
 				best_score = score
 				best_id = str(event.get("event_id", ""))
-		if not best_id.is_empty() and GameState.start_event(best_id):
+		if not best_id.is_empty() and RunEvents.start_event(GameState, best_id):
 			_events["arranged"] = int(_events["arranged"]) + 1
 			played = _play_event(best_id, true) or played
 	return played
@@ -841,12 +841,12 @@ func _best_event_choice(event: Dictionary) -> String:
 	var best := ""
 	var best_score := -1.0e8
 	for row: Dictionary in EventEngine.choices_for(DataDB.event_choices, str(event.get("event_id", ""))):
-		if not GameState.commitment_refusal(Commitments.of(row)).is_empty():
+		if not RunInventory.commitment_refusal(GameState, Commitments.of(row)).is_empty():
 			continue
 		var price := int(row.get("funds_cost", 0)) if row.get("funds_cost") != null else 0
 		if price > int(GameState.meta.get("Funds", 0)):
 			continue
-		if not GameState.event_choice_refusal(event, row).is_empty():
+		if not RunEvents.event_choice_refusal(GameState, event, row).is_empty():
 			continue
 		var score := _event_choice_score(event, row)
 		if score > best_score:
@@ -856,7 +856,7 @@ func _best_event_choice(event: Dictionary) -> String:
 
 
 func _play_event(event_id: String, arranged: bool) -> bool:
-	var event := GameState.get_event(event_id)
+	var event := RunScenes.get_event(GameState, event_id)
 	if event.is_empty():
 		return false
 	var letter := _best_event_choice(event)
@@ -864,7 +864,7 @@ func _play_event(event_id: String, arranged: bool) -> bool:
 		_events["refused"] = int(_events["refused"]) + 1
 		return false
 	var before := _snapshot()
-	var outcome := GameState.apply_event_choice(event_id, letter)
+	var outcome := RunEvents.apply_event_choice(GameState, event_id, letter)
 	if not bool(outcome.get("ok", false)):
 		_events["refused"] = int(_events["refused"]) + 1
 		return false

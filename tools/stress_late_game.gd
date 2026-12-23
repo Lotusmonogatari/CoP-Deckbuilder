@@ -226,7 +226,7 @@ func _stage_b_fights(kind: String) -> void:
 			_problem(kind, "B", "%s: empty battle config" % stage_id)
 			GameState.end_level()
 			continue
-		config["item_bonuses"] = GameState.take_item_bonuses_for_stage()
+		config["item_bonuses"] = RunInventory.take_item_bonuses_for_stage(GameState)
 		var seed_value := randi()
 		config["seed"] = seed_value
 		var repro := "%s/%s seed=%d" % [kind, stage_id, seed_value]
