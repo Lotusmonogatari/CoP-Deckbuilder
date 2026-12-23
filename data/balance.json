@@ -497,5 +497,6 @@
   "topic_opposing_draw_percent": 70,
   "exhaustion_overtime_hours": 1,
   "exhaustion_energy_lost": 1,
+  "mentoring_cost_multiplier": 5,
   "xp_tiers": {}
 }

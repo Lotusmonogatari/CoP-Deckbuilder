@@ -91,6 +91,18 @@ func test_mentoring_is_once_a_week_and_needs_the_capital() -> void:
 	assert_eq(GameState.mentor(id), Text.say("staff.refuse_pc"))
 
 
+func test_each_mentoring_costs_the_multiplier_times_the_last() -> void:
+	var id := _hire_one()
+	var first := GameState.mentoring_price()
+	GameState.xp = first * 100
+	assert_eq(GameState.mentor(id), "")
+	assert_eq(GameState.mentoring_price(), first * Levers.whole("mentoring_cost_multiplier"), "the second costs the multiplier times the first")
+	GameState.staff_mentored = {}
+	assert_eq(GameState.mentor(id), "")
+	assert_eq(GameState.mentoring_price(), first * Levers.whole("mentoring_cost_multiplier") * Levers.whole("mentoring_cost_multiplier"))
+	GameState.mentoring_uses = 0
+
+
 func test_a_rush_request_pays_capital_instead_of_hours_once_a_day() -> void:
 	assert_eq(GameState.rush_price(), 60)
 	assert_eq(GameState.rush_refusal(), "")

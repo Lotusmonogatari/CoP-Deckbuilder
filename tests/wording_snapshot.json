@@ -1704,7 +1704,7 @@
   "staff.mentoring_done": "Mentored this week",
   "staff.mentoring_effect": "Costs {price} PC · Late pay won't lower their Loyalty",
   "staff.mentoring_idle": "Funds cover this week's wages right now, so there is nothing to forgive yet. The mentoring stays in place if that changes before the week ends.",
-  "staff.mentoring_result": "You sat down with {name}. If this week's pay comes late, it will not lower their Loyalty or cost them a rank. The missed wage is not paid back later.",
+  "staff.mentoring_result": "You sat down with {name}. If you miss this week's pay, it will not lower their loyalty or hamper their professional development.",
   "staff.mentoring_tag": "Mentoring",
   "staff.no_upgrades": "This person has no higher ranks.",
   "staff.nobody_hired": "Nobody is hired for this role yet.",
