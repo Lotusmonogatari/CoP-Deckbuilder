@@ -4396,3 +4396,13 @@ Cameron: parties shouldn't reference their own name. Fourteen Floor Vote Party P
 | **Playtest bot** | `PLAYTEST_SEED` repeats exactly: the opening deck had dice of its own. The bot's "full kit" now really builds a deck from every card; **figures from before today described as the full kit used the opening deck.** |
 | **`tools/room_trial.gd`** | Compares rooms with the same decks, opponents and dice. First use: the Amendment Debate numbers. |
 | **Code shape report** | 0.3 seconds instead of minutes, and it measures the real length of a function. Ten loop-variable warnings in the Python tools settled. |
+
+## 2026-12-23: The Amendment Debate, and the long functions split
+
+| What | Detail |
+|---|---|
+| **Amendment Debate** | On the way into a bill's floor debate the player can table an amendment. Win: the chamber votes on the amended bill with no floor debate. Lose: 3 standing with every organization and party that holds a position, then the floor debate as usual. BI71 to BI74 (LV214 to LV217) have one; every other bill plays as before. |
+| **Workbook** | Seven optional columns (two on Floor Vote Bills, five on Floor Vote Party Positions), rooms ST681 to ST684, one Balance row, eleven Text rows, and drafted cues, questions and transitions for the four rooms. The exporter checks them (`tools/test_amendment_exporter.py`). |
+| **Bugs fixed** | A saved level forgot stages added or changed while it was played (a Town Hall, a lobbyist's trade, an amended vote): it now keeps them. A blank transition reply is no longer spoken as "<null>". Long party lines on the Floor Vote no longer slide under the bill card. |
+| **Code health** | No function is over 100 lines any more. 2,529 seeded fights played identically before and after the battle split. |
+| **Known, not fixed** | `test_decision_scenes.gd` leaves something behind that fails tests in `test_inventory.gd` when both run in one process in that order. |

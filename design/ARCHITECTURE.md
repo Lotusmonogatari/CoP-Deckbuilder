@@ -45,6 +45,7 @@ Game_Workbook.xlsx ──export_data.py──► data/*.json ──► DataDB �
 |---|---|
 | `RunMeta` | The four meta numbers, Political Capital and organization standing: every reward, penalty, link and cap |
 | `RunLevel`, `RunCrisis` | A level from start to close and each stage's result; the Town Hall, Steering Committee and funding freeze |
+| `RunAmendment` | Tabling an amendment: the offer, the added room, the amended vote, the standing lost (rules in `scripts/rules/Amendment.gd`) |
 | `RunParties`, `RunVoteRead`, `RunStance` | Party opinion and the record of votes; reading a vote; a bill's stance and the laws it writes |
 | `RunPurchases`, `RunInventory`, `RunCapital` | Looks, levels, venues and backings; items, cards and deck; what Political Capital buys and how it fades |
 | `RunStaffHire`, `RunStaffPay`, `RunStaffDay` | Hiring and mentoring; wages and Loyalty; the day's tasks |

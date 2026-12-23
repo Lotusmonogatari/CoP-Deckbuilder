@@ -1,4 +1,4 @@
-# Amendment Debate: build outline (for Cameron's "go"; nothing here is built)
+# Amendment Debate: build outline (approved and built 2026-12-23; `design/GAME_SYSTEMS.md` section 8 says how it works)
 
 ## Summary
 
