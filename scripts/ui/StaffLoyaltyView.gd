@@ -51,6 +51,13 @@ static func profile_rows(staff_id: String) -> Array[Control]:
 	rows.append(UiKit.heading(Text.say("staff.loyalty_heading")))
 	rows.append(UiKit.line(summary(staff_id)))
 	rows.append(bar(loyalty))
+	# Whether this week's wage will be late, and what mentoring does about it (a tester's report, 2026-12-23: no sign of late pay).
+	var mentored := bool(GameState.staff_mentored.get(staff_id, false))
+	if GameState.staff_wage_at_risk(staff_id):
+		rows.append(UiKit.line(Text.say("staff.wage_at_risk_mentored" if mentored else "staff.wage_at_risk",
+			{"count": Levers.whole("staff_loyalty_missed_penalty")})))
+	elif mentored:
+		rows.append(UiKit.line(Text.say("staff.mentored_note")))
 	# What they like as a gift: shown once a gift has been given (Cameron, 2026-11-16).
 	if bool(GameState.staff_taste_known.get(staff_id, false)):
 		var taste := GameState.staff_gift_taste(staff_id)

@@ -3669,6 +3669,12 @@ func mentoring_refusal(staff_id: String) -> String:
 	return Text.say("staff.refuse_pc") if xp < mentoring_price() else ""
 
 
+## True when, as things stand, this person's wage will not be paid at the week's end (Funds fall short after dues).
+func staff_wage_at_risk(staff_id: String) -> bool:
+	var name := str(DataDB.get_staff(staff_id).get("name", staff_id))
+	return ((week_end_preview()["payments"] as Dictionary)["unpaid"] as Array).has(name)
+
+
 ## Cancels the Loyalty loss from this week's unpaid or late wage for one person (once a week each).
 func mentor(staff_id: String) -> String:
 	var why := mentoring_refusal(staff_id)

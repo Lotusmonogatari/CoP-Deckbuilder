@@ -50,9 +50,13 @@ func _run() -> void:
 			_failures.append("the Market has no search box")
 		else:
 			await _click(box)
+			var box_y := box.global_position.y
 			box.text = word
 			box.text_changed.emit(word)
 			await get_tree().process_frame
+			await _wait(0.2)
+			if absf(box.global_position.y - box_y) > 1.0:
+				_failures.append("typing in the Market moved the search box from y %d to y %d" % [int(box_y), int(box.global_position.y)])
 			if not wanted.visible:
 				_failures.append("typing '%s' hid the item that has it" % word)
 			var hidden := cards.filter(func(c: Control) -> bool: return not c.visible).size()

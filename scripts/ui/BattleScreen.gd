@@ -158,6 +158,7 @@ func _ready() -> void:
 		%Portrait, %OpponentName, %IntentLabel, %GuardLabel, %OpponentGuardLabel,
 		%UpcomingIntentLabel)
 	_style_intent_tag(%IntentLabel)
+	_style_guard_chip(%OpponentGuardLabel)
 	_style_chrome()
 	# Your side of the bar is your party's colour (none: the usual blue).
 	var own_party := PartyDisplay.party_name(DataDB.player)
@@ -1028,6 +1029,21 @@ func _refresh_intent_seal() -> void:
 ## The opponent's intent line as a red tag (P9, 2026-11-17): a pill in Living Office, a square-cut
 ## tag in Broadcast, a vermilion seal in Woodblock. Colours come from each style's tokens; the words
 ## ("Attacking · -1 to -2") are the same in every style and still come from IntentRunner.
+## "They guard 3 / 5" as a small chip on the intent pill's line (tester idea, 2026-12-21): it takes no line of its own, so the
+## gauge and the cards below never move when the opponent's guard appears or goes.
+func _style_guard_chip(label: Label) -> void:
+	var box := StyleBoxFlat.new()
+	box.bg_color = Color(0.95, 0.92, 0.84, 0.92)
+	box.set_corner_radius_all(32)
+	box.content_margin_left = 22.0
+	box.content_margin_right = 22.0
+	box.content_margin_top = 6.0
+	box.content_margin_bottom = 6.0
+	label.add_theme_stylebox_override("normal", box)
+	label.autowrap_mode = TextServer.AUTOWRAP_OFF
+	label.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
+
+
 func _style_intent_tag(label: Label) -> void:
 	var style := UiStyle.current()
 	# A floating pill in every style (Cameron, 2026-11-17): rounded, as wide as its words, coloured for

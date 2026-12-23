@@ -4225,3 +4225,17 @@ Cameron's idea after a Sunday level, visitor choices and an event ran past the w
 ## 2026-12-23: A hired person's page no longer shows the hiring cost
 
 From a tester screenshot of the Chief of Staff's profile. `OfficeScreen._show_staff_profile` shows "Hiring cost" only while the person is not yet hired. Checked at the Quick tier: `staff_profile` click test.
+
+## 2026-12-23: Tester follow-ups: EV16, guard chip, staff page buttons, mentoring feedback, "Will" wording (draft)
+
+| Change | Detail |
+|---|---|
+| EV16 "The Treasurer Drops By" | Now arrives only from 18.10.22 (after the three dues-holiday weeks; Activation Duration `18.10.22 to 29.12.31`). Choice B reads "Advance payment on future dues and funding"; its result says it is goodwill and does not reduce any week's dues (the choice never credited dues; the game's dues effect only writes down debt carried over from an unpaid week). |
+| Guard chip | "Guarding 3 / 5" is a small chip on the same line as the opponent's intent pill (new `IntentRow` in `BattleScreen.tscn`), so the gauge and cards no longer move when it appears. |
+| Intent wording | The pill reads "Will Attack", "Will Gain", "Will Guard"; the opponent's guard chip reads "Guarding N / cap". |
+| Staff page buttons (option B) | Raise pay, Thank, Mentor and Pep talk each show the action's name, then a muted line "Costs … · Loyalty +N" (`UiKit.effect_button`); a refused button keeps its name and gives the reason on the second line. |
+| Mentoring | A pop-up says what it did; the page now says when this week's wage will be late ("Funds fall short … Loyalty will fall by 20") and whether mentoring covers it. New `GameState.staff_wage_at_risk`. |
+| Hiring cost | Hidden once the person is hired (2026-12-23 earlier entry). |
+| Search box | Market search checked for movement in the click test; the phone report is not reproducible on a desktop (see report). |
+
+Checked at the Quick tier: export, `content_tests` (1,197), click tests `intent_pill`, `press`, `battle_long_title`, `staff_profile`, `list_search`, and GUT `intent_runner`, `battle_engine`, `text`, `pc_sinks`, `exhaustion`, `spoken_no_game_terms`. Not checked: a phone, the full gate.

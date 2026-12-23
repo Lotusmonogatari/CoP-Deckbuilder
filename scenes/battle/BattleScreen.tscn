@@ -137,7 +137,11 @@ theme_type_variation = &"HeaderLabel"
 text = "Opponent"
 autowrap_mode = 3
 
-[node name="IntentLabel" type="Label" parent="Safe/Column/OpponentRow/Details"]
+[node name="IntentRow" type="HBoxContainer" parent="Safe/Column/OpponentRow/Details"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="IntentLabel" type="Label" parent="Safe/Column/OpponentRow/Details/IntentRow"]
 unique_name_in_owner = true
 layout_mode = 2
 text = "Waiting"
@@ -150,12 +154,13 @@ theme_type_variation = &"SmallLabel"
 text = "Then: Waiting"
 autowrap_mode = 3
 
-[node name="OpponentGuardLabel" type="Label" parent="Safe/Column/OpponentRow/Details"]
+[node name="OpponentGuardLabel" type="Label" parent="Safe/Column/OpponentRow/Details/IntentRow"]
 unique_name_in_owner = true
 visible = false
 layout_mode = 2
+size_flags_vertical = 4
+theme_type_variation = &"SmallLabel"
 text = "They guard 0"
-autowrap_mode = 3
 
 [node name="SupportBar" type="Control" parent="Safe/Column"]
 unique_name_in_owner = true

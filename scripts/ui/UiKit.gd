@@ -101,6 +101,42 @@ static func action_button(ok_text: String, refusal: String, on_press: Callable,
 	return button
 
 
+## An action button in the staff page's one shape (Cameron, 2026-12-23, option B): the action's name on the first line and, under it
+## in smaller muted type, what it costs and gives. A button that cannot be pressed keeps its name and says why on the second line.
+## The dressing (OfficeScreen._dress_profile_button) colours both lines with the button's own colours.
+static func effect_button(title: String, effect: String, refusal: String, on_press: Callable, height: float = 120.0) -> Button:
+	var button := Button.new()
+	button.custom_minimum_size = Vector2(0, height)
+	button.disabled = not refusal.is_empty()
+	button.set_meta("two_line", true)
+	var column := VBoxContainer.new()
+	column.name = "TwoLines"
+	column.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	column.alignment = BoxContainer.ALIGNMENT_CENTER
+	column.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	column.add_theme_constant_override("separation", 2)
+	var first := Label.new()
+	first.name = "Title"
+	first.text = title
+	first.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	first.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	column.add_child(first)
+	var second := Label.new()
+	second.name = "Effect"
+	second.text = effect if refusal.is_empty() else refusal
+	second.theme_type_variation = &"SmallLabel"
+	second.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	second.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	second.modulate = Color(1, 1, 1, 0.8)
+	second.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	column.add_child(second)
+	button.add_child(column)
+	if refusal.is_empty():
+		button.pressed.connect(Haptics.confirm)
+		button.pressed.connect(on_press)
+	return button
+
+
 ## A column with no gap to speak of — a row's title, its details and its
 ## button, read as one thing.
 static func tight_column() -> VBoxContainer:

@@ -4501,22 +4501,23 @@ func _show_staff_profile(staff_id: String) -> void:
 		var loyalty_column := loyalty.get_node("Column") as VBoxContainer
 		for row: Control in StaffLoyaltyView.profile_rows(staff_id):
 			loyalty_column.add_child(row)
-		var raise := UiKit.action_button(Text.say("staff.raise_pay_button",
+		var raise := UiKit.effect_button(Text.say("staff.raise_pay_button"), Text.say("staff.raise_pay_effect",
 			{"yen": StaffLoyalty.wage(GameState.staff_invested_in(staff_id), true), "count": Levers.whole("staff_raise_pay_loyalty")}),
 			GameState.raise_pay_refusal(staff_id), _on_raise_pay.bind(staff_id))
 		raise.name = "RaisePayButton"
 		loyalty_column.add_child(_dress_profile_button(raise, look))
-		var thank := UiKit.action_button(Text.say("staff.thank_button",
+		var thank := UiKit.effect_button(Text.say("staff.thank_button"), Text.say("staff.thank_effect",
 			{"hours": Levers.whole("staff_thank_in_public_hours"), "count": Levers.whole("staff_thank_in_public_loyalty")}),
 			GameState.thank_refusal(staff_id), _on_thank_staff.bind(staff_id))
 		thank.name = "ThankButton"
 		loyalty_column.add_child(_dress_profile_button(thank, look))
 		# Political Capital sinks (P21 phase E): Mentoring cancels this week's unpaid-wage Loyalty loss; a pep talk gives Loyalty.
-		var mentor := UiKit.action_button(Text.say("staff.mentoring", {"price": GameState.mentoring_price()}), GameState.mentoring_refusal(staff_id),
-			_on_mentor_staff.bind(staff_id))
+		var mentor := UiKit.effect_button(Text.say("staff.mentoring"), Text.say("staff.mentoring_effect", {"price": GameState.mentoring_price()}),
+			GameState.mentoring_refusal(staff_id), _on_mentor_staff.bind(staff_id))
 		mentor.name = "MentoringButton"
 		loyalty_column.add_child(_dress_profile_button(mentor, look))
-		var pep := UiKit.action_button(Text.say("staff.pep_talk", {"price": GameState.pep_talk_price(), "count": Levers.whole("pep_talk_loyalty")}),
+		var pep := UiKit.effect_button(Text.say("staff.pep_talk"), Text.say("staff.pep_talk_effect",
+			{"price": GameState.pep_talk_price(), "count": Levers.whole("pep_talk_loyalty")}),
 			GameState.pep_talk_refusal(staff_id), _on_pep_talk_staff.bind(staff_id))
 		pep.name = "PepTalkButton"
 		loyalty_column.add_child(_dress_profile_button(pep, look))
@@ -4586,6 +4587,12 @@ func _show_staff_profile(staff_id: String) -> void:
 func _dress_profile_button(button: Button, look: Dictionary, danger: bool = false) -> Button:
 	OfficeFrameStyles.dress_card_button(button, look, not button.disabled)
 	button.custom_minimum_size.y = OfficeFrameStyles.touch_height()
+	if bool(button.get_meta("two_line", false)):
+		# The two lines are labels over the button: they take the colour the button's own text would have.
+		button.custom_minimum_size.y = maxf(button.custom_minimum_size.y, 130.0)
+		var ink := button.get_theme_color("font_disabled_color" if button.disabled else "font_color")
+		for label: Node in button.get_node("TwoLines").get_children():
+			(label as Label).add_theme_color_override("font_color", ink)
 	if danger and not button.disabled:
 		var down: Color = look["down"]
 		for state: String in ["font_color", "font_hover_color", "font_pressed_color", "font_focus_color"]:
@@ -4758,7 +4765,18 @@ func _on_raise_pay(staff_id: String) -> void:
 
 
 func _on_mentor_staff(staff_id: String) -> void:
-	_after_spending(GameState.mentor(staff_id), _show_staff_profile.bind(staff_id))
+	var at_risk := GameState.staff_wage_at_risk(staff_id)
+	var why := GameState.mentor(staff_id)
+	_after_spending(why, _show_staff_profile.bind(staff_id))
+	if not why.is_empty():
+		return
+	# A pop-up says what the mentoring did (a tester's report, 2026-12-23: nothing seemed to happen).
+	var name := str(DataDB.get_staff(staff_id).get("name", staff_id))
+	var body: Array[Control] = [UiKit.line(Text.say("staff.mentoring_result", {"name": name}))]
+	if not at_risk:
+		body.append(UiKit.line(Text.say("staff.mentoring_idle")))
+	_staff_report_panel.open_card({"tag": Text.say("staff.mentoring_tag"), "title": name, "body": body}, "", Text.say("assign.close"))
+	move_child(_staff_report_panel, get_child_count() - 1)
 
 
 func _on_pep_talk_staff(staff_id: String) -> void:
