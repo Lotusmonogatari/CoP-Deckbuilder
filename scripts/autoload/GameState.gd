@@ -1550,203 +1550,69 @@ func _staff_lose_rank(staff_id: String) -> void:
 
 ## The game state the drivers read, as plain numbers (StaffPoolModifiers).
 func staff_driver_state() -> Dictionary:
-	var members := staff_members()
-	var loyalty_sum := 0
-	for member: Dictionary in members:
-		loyalty_sum += staff_loyalty_of(str(member["staff_id"]))
-	return {
-		"dues_owed": dues_balance,
-		"open_promises": promises.size(),
-		"district_awareness": int(awareness.get("district", 0)),
-		"national_awareness": int(awareness.get("national", 0)),
-		"reputation": int(meta.get("Reputation", 0)),
-		"constituency_support": int(meta.get("Constituency support", 0)),
-		"party_support": int(meta.get("Party support", 0)),
-		"level_in_progress": 1 if is_in_level() else 0,
-		"avg_staff_loyalty": -1 if members.is_empty() else int(float(loyalty_sum) / float(members.size())),
-		"weekday": WeekCalendar.weekday_index(calendar, calendar_config()),
-	}
-
+	return RunStaffDay.staff_driver_state(self)
 
 ## Leaves a change for the next `days` task pools: extra (or fewer) tasks of a
 ## family, or `MAX` to change the day's maximum. `label` is what the screen
 ## says caused it.
 func staff_add_pool_change(family: String, amount: int, days: int, label: String) -> void:
-	if amount == 0 or family.is_empty():
-		return
-	staff_pool_mods.append({"family": family, "amount": amount, "draws_left": maxi(1, days), "label": label})
-
+	RunStaffDay.staff_add_pool_change(self, family, amount, days, label)
 
 ## Blocks in one person's day: one per hour of the calendar day (8 on a
 ## weekday, 4 on a weekend day).
 func staff_day_blocks() -> int:
-	return WeekCalendar.day_limit(str(calendar["phase"]), calendar_config())
-
+	return RunStaffDay.staff_day_blocks(self)
 
 func _staff_today_key() -> int:
-	return WeekCalendar.today_number(calendar, calendar_config())
-
+	return RunStaffDay._staff_today_key(self)
 
 func _staff_clear_day() -> void:
-	staff_day_key = -1
-	staff_day_pool = []
-	staff_day_plan = {}
-	staff_day_confirmed = false
-	staff_day_delegated = {}
-	staff_day_items = {}
-	staff_day_reasons = []
-	staff_day_adds = {}
-	staff_day_shuffles = 0
-
+	RunStaffDay._staff_clear_day(self)
 
 ## Brings the staff day up to the calendar. A confirmed plan whose day has just
 ## ended (the next day, or the week was ended) is applied; a day that was
 ## skipped over by a long level goes out of effect, no rewards or penalties.
 ## `force_resolve` is the week's end, which always settles the day it leaves.
 func staff_day_sync(force_resolve: bool = false) -> void:
-	if staff_day_key < 0:
-		return
-	var today := _staff_today_key()
-	if staff_day_key == today and not force_resolve:
-		return
-	# A delivered day settles when it ends, confirmed or not, with staff or not
-	# (Cameron, 2026-11-16): at least the Due tasks nobody took cost their penalty.
-	if not staff_day_pool.is_empty() and (force_resolve or today - staff_day_key == 1):
-		_staff_resolve_day()
-	_staff_clear_day()
-
+	RunStaffDay.staff_day_sync(self, force_resolve)
 
 ## Makes sure today has a pool of tasks (drawn once, seeded by the date and
 ## the protagonist so it is the same however often the screen opens).
 func staff_ensure_day() -> void:
-	staff_day_sync()
-	if staff_day_key >= 0 or DataDB.staff_tasks.is_empty():
-		return
-	var today := _staff_today_key()
-	var rng := RandomNumberGenerator.new()
-	rng.seed = hash("%s:%d" % [protagonist_id, today])
-	var weekend := in_weekend()
-	# What changes today's pool: the drivers (game state) and the items and
-	# events that left a change for it, then the day's maximum from the ramp.
-	var driver_rng := RandomNumberGenerator.new()
-	driver_rng.seed = hash("drivers:%s:%d" % [protagonist_id, today])
-	var changes := StaffPoolModifiers.merged(
-		StaffPoolModifiers.from_drivers(DataDB.staff_task_drivers, staff_driver_state(), driver_rng),
-		StaffPoolModifiers.from_mods(staff_pool_mods))
-	staff_pool_mods = StaffPoolModifiers.after_draw(staff_pool_mods)
-	var maximum := StaffTasks.day_maximum(DataDB.staff_task_ramp, int(calendar.get("week", 0)), weekend,
-		int(changes["max_delta"]))
-	staff_day_pool = StaffTasks.draw_pool(DataDB.staff_tasks, DataDB.staff_task_families, _staff_task_targets(),
-		maximum, weekend, changes["adds"], rng)
-	staff_day_reasons = changes["reasons"]
-	staff_day_max = maximum
-	staff_day_adds = changes["adds"]
-	staff_day_shuffles = 0
-	staff_day_key = today
-	staff_day_blocks_total = staff_day_blocks()
-	staff_day_plan = {}
-	staff_day_confirmed = false
-	staff_day_delegated = {}
-	staff_day_items = {}
-
+	RunStaffDay.staff_ensure_day(self)
 
 ## The named things the tasks need, all from the data: organizations (Boosters
 ## tab), committees and ministers' posts (the opponents' Title column).
 func _staff_task_targets() -> Dictionary:
-	var organizations: Array[Dictionary] = []
-	for booster: Dictionary in DataDB.boosters:
-		organizations.append({"id": str(booster.get("booster_id", "")), "name": str(booster.get("name_en", ""))})
-	var committees: Array[Dictionary] = []
-	var officials: Array[Dictionary] = []
-	var seen := {}
-	var prefixes: Array = DataDB.rules.get("staff_task_official_prefixes", [])
-	var marker := str(DataDB.rules.get("staff_task_committee_marker", ""))
-	for opponent: Dictionary in DataDB.opponents:
-		var committee := StaffTasks.committee_in(opponent.get("title"), marker)
-		if not committee.is_empty() and not seen.has(committee):
-			seen[committee] = true
-			committees.append({"id": committee, "name": committee})
-		for post: String in StaffTasks.official_posts(opponent.get("title"), prefixes):
-			if not seen.has(post):
-				seen[post] = true
-				officials.append({"id": str(opponent.get("opp_id", "")), "name": post})
-	return {"organization": organizations, "committee": committees, "official": officials}
-
+	return RunStaffDay._staff_task_targets(self)
 
 ## The people the evaluation reads: { staff_id, role, tier, loyalty }.
 func _staff_eval_members() -> Array:
-	var out: Array = []
-	for member: Dictionary in staff_members():
-		var id := str(member["staff_id"])
-		out.append({"staff_id": id, "role": str(member["role"]), "tier": int(member["tier"]),
-			"loyalty": staff_loyalty_of(id)})
-	return out
-
+	return RunStaffDay._staff_eval_members(self)
 
 func _staff_day_info() -> Dictionary:
-	var bonus := {}
-	for member: Dictionary in staff_members():
-		var rank_hours := staff_rank_hours(str(member["staff_id"])) + staff_office_hours()
-		if rank_hours > 0:
-			bonus[str(member["staff_id"])] = rank_hours
-	var strong := {}
-	var percent := {}
-	var quiet := {}
-	var no_penalty := {}
-	var double_best := {}
-	for id: String in staff_day_items.keys():
-		var info := staff_item_info(str(staff_day_items[id]))
-		match str(info["effect"]):
-			"HOURS":
-				bonus[id] = int(bonus.get(id, 0)) + int(info["value"])
-			"STRONG_FAMILY":
-				strong[id] = str(info["target"])
-			"REWARD_MULT":
-				percent[id] = int(info["value"])
-			"QUIET":
-				quiet[id] = true
-			"NO_PENALTY":
-				no_penalty[id] = true
-			"DOUBLE_BEST":
-				double_best[id] = int(info["value"])
-	return {"blocks": staff_day_blocks_total, "delegated": staff_day_delegated, "full_days": staff_full_days,
-		"bonus": bonus, "strong_family": strong, "reward_percent": percent, "quiet": quiet,
-		"no_penalty": no_penalty, "double_best": double_best}
-
+	return RunStaffDay._staff_day_info(self)
 
 ## What the plan, as it stands, would do: the same numbers the day's end applies.
 func staff_projection() -> Dictionary:
-	return StaffTasks.evaluate(staff_day_pool, DataDB.staff_tasks, staff_day_plan, _staff_eval_members(), _staff_day_info())
-
+	return RunStaffDay.staff_projection(self)
 
 ## Hours in one person's day today: the day's hours plus any item given to them.
 func staff_day_hours(staff_id: String) -> int:
-	return staff_day_blocks_total + staff_rank_hours(staff_id) + staff_office_hours() \
-		+ staff_item_hours(str(staff_day_items.get(staff_id, "")))
-
+	return RunStaffDay.staff_day_hours(self, staff_id)
 
 ## Hours an item in the Office box adds to EVERY staff member's day today
 ## (the Kaiju-sized coffee and tea), 0 when the box holds something else.
 func staff_office_hours() -> int:
-	var from_items := 0
-	for item_id: String in staff_office_items:
-		var info := staff_item_info(item_id)
-		if str(info["effect"]) == "HOURS_ALL":
-			from_items += maxi(0, int(info.get("value", 0)))
-	return from_items + staff_activity_hours_today()
-
+	return RunStaffDay.staff_office_hours(self)
 
 ## How many items the Office box holds at once (Balance "Staff: Office Box Slots").
 func staff_office_slots() -> int:
-	return maxi(1, Levers.whole("staff_office_box_slots"))
-
+	return RunStaffDay.staff_office_slots(self)
 
 ## The hours the Library's Read about management practices gave every staff member today (0 on another day).
 func staff_activity_hours_today() -> int:
-	if int(staff_activity_hours.get("day", -1)) != venue_today():
-		return 0
-	return maxi(0, int(staff_activity_hours.get("hours", 0)))
-
+	return RunStaffDay.staff_activity_hours_today(self)
 
 ## The extra hours a person's rank gives them on a weekday (Cameron,
 ## 2026-11-16): one per rank (Balance `Staff Tasks: Hours Per Tier`), so Tier 0
@@ -1754,59 +1620,132 @@ func staff_activity_hours_today() -> int:
 ## now, whatever they were hired at or the player has bought, and a weekend day
 ## (shorter than a workday) has no bonus.
 func staff_rank_hours(staff_id: String) -> int:
-	if staff_day_blocks_total < int(calendar_config()["workday_hours"]):
-		return 0
-	return maxi(0, int(hired_member(staff_id).get("tier", 0))) * Levers.whole("staff_tasks_hours_per_tier")
-
+	return RunStaffDay.staff_rank_hours(self, staff_id)
 
 ## What a staff item does (the Shop's Staff Effect columns): { effect, value,
 ## target, slot, days }, effect "" for any other item. An item with only the
 ## older Staff Hours cell counts as an HOURS item.
 func staff_item_info(item_id: String) -> Dictionary:
-	if item_id.is_empty():
-		return {"effect": ""}
-	var item := DataDB.get_shop_item(item_id)
-	var effect := str(item.get("staff_effect", "")) if item.get("staff_effect") != null else ""
-	if effect.is_empty() and item.get("staff_hours") != null and int(item["staff_hours"]) > 0:
-		return {"effect": "HOURS", "value": int(item["staff_hours"]), "target": "", "slot": "Person", "days": 1,
-			"uses": ItemUses.full_uses(item)}
-	if effect.is_empty():
-		return {"effect": ""}
-	return {"effect": effect, "value": int(item.get("staff_value", 0)) if item.get("staff_value") != null else 0,
-		"target": str(item.get("staff_target", "")) if item.get("staff_target") != null else "",
-		"slot": str(item.get("staff_slot", "Person")) if item.get("staff_slot") != null else "Person",
-		"days": maxi(1, int(item.get("staff_days", 1)) if item.get("staff_days") != null else 1),
-		"uses": ItemUses.full_uses(item)}
-
+	return RunStaffDay.staff_item_info(self, item_id)
 
 ## The hours an item adds to a staff member's day; 0 for any other item.
 func staff_item_hours(item_id: String) -> int:
-	var info := staff_item_info(item_id)
-	return maxi(0, int(info.get("value", 0))) if str(info["effect"]) == "HOURS" else 0
-
+	return RunStaffDay.staff_item_hours(self, item_id)
 
 ## The items that can be used on the Staff Assignments screen, each { item_id,
 ## name, effect, slot, value, target, hours, held, free, icon }: how many you
 ## hold and how many are not yet promised. Only items you hold are listed.
 func staff_usable_items() -> Array[Dictionary]:
-	var out: Array[Dictionary] = []
-	for item: Dictionary in DataDB.shop:
-		var id := str(item.get("item_id", ""))
-		var info := staff_item_info(id)
-		var held := item_count(id)
-		if str(info["effect"]).is_empty() or held <= 0:
-			continue
-		var planned := 0
-		for value: Variant in staff_day_items.values():
-			if str(value) == id:
-				planned += 1
-		planned += staff_office_items.count(id)
-		out.append({"item_id": id, "name": str(item.get("name", id)), "effect": str(info["effect"]),
-			"slot": str(info["slot"]), "value": int(info["value"]), "target": str(info["target"]),
-			"hours": staff_item_hours(id), "held": held, "free": maxi(0, held - planned),
-			"uses": int(info.get("uses", 1)), "uses_left": item_uses_left(id),
-			"icon": str(item.get("icon", "")) if item.get("icon") != null else ""})
-	return out
+	return RunStaffDay.staff_usable_items(self)
+
+func staff_item_is_instant(item_id: String) -> bool:
+	return RunStaffDay.staff_item_is_instant(self, item_id)
+
+## Why an item cannot go to a person (or the Office box) now: one of
+## StaffTasks.REFUSE_*, or "".
+func staff_item_refusal(item_id: String, target: String) -> String:
+	return RunStaffDay.staff_item_refusal(self, item_id, target)
+
+## Gives a person an item for the day (one each; a second replaces the first),
+## or puts an Office item in the Office box.
+func staff_assign_item(item_id: String, target: String) -> String:
+	return RunStaffDay.staff_assign_item(self, item_id, target)
+
+## Uses an Office item that acts at once, spending one use, and leaves a line
+## in `staff_use_notes` for the screen to show.
+func _staff_use_instant(item_id: String) -> void:
+	RunStaffDay._staff_use_instant(self, item_id)
+
+## Takes a person's item back, or one `item_id` out of the Office box (the last one placed when none is named); nothing
+## once the day is confirmed.
+func staff_unassign_item(target: String, item_id: String = "") -> void:
+	RunStaffDay.staff_unassign_item(self, target, item_id)
+
+## The person's taste in gifts: { likes, dislikes } (item ids), and the Loyalty each gives.
+func staff_gift_taste(staff_id: String) -> Dictionary:
+	return RunStaffDay.staff_gift_taste(self, staff_id)
+
+## What a gift does to this person's Loyalty (no change made).
+func staff_gift_loyalty(staff_id: String, item_id: String) -> int:
+	return RunStaffDay.staff_gift_loyalty(self, staff_id, item_id)
+
+## Hands a gift over: Loyalty by taste, and their taste becomes known.
+func _give_gift(staff_id: String, item_id: String) -> void:
+	RunStaffDay._give_gift(self, staff_id, item_id)
+
+## Blocks of a person's day already taken (tasks and delegated work).
+func staff_blocks_used(staff_id: String) -> int:
+	return RunStaffDay.staff_blocks_used(self, staff_id)
+
+## Why a task cannot go to a person now: one of StaffTasks.REFUSE_*, or "".
+func staff_assign_refusal(uid: String, staff_id: String) -> String:
+	return RunStaffDay.staff_assign_refusal(self, uid, staff_id)
+
+## Gives a task to a person (taking it off whoever had it). Returns a refusal code or "".
+func staff_assign(uid: String, staff_id: String) -> String:
+	return RunStaffDay.staff_assign(self, uid, staff_id)
+
+## Takes a task back off whoever holds it (nothing once the day is confirmed).
+func staff_unassign(uid: String) -> void:
+	RunStaffDay.staff_unassign(self, uid)
+
+## Why the day cannot be confirmed yet, or "".
+func staff_confirm_refusal() -> String:
+	return RunStaffDay.staff_confirm_refusal(self)
+
+## Locks the day's plan; it is applied when the day ends.
+func staff_confirm_day() -> String:
+	return RunStaffDay.staff_confirm_day(self)
+
+## Applies a confirmed day: meta, XP, awareness and standing from the tasks,
+## and Loyalty into the week's task bucket. Leaves a report for the screen.
+func _staff_resolve_day() -> void:
+	RunStaffDay._staff_resolve_day(self)
+
+## The last day's result, once: the Office shows it and it is forgotten.
+func take_staff_report() -> Dictionary:
+	return RunStaffDay.take_staff_report(self)
+
+## The week's end for the staff: wages are paid (in order, in full, while Funds
+## last), every person's Loyalty moves, ranks are lost, and people resign.
+## Called by go_home() after the party dues. Returns what the new-week popup
+## lists: { paid_total, paid [names], missed [names], rank_lost [names],
+## quit [{name, reputation, allies}] }.
+func _settle_staff_week() -> Dictionary:
+	return RunStaffDay._settle_staff_week(self)
+
+## Makes a hired extra the role's primary, the person every scene, notice and
+## item bonus reads; the old primary becomes an extra. "" when done.
+func make_primary(staff_id: String) -> String:
+	return RunStaffDay.make_primary(self, staff_id)
+
+## True for the Shop item that adds a place to every staff role (SH plus the
+## Balance number "Staff Slots: Item Number").
+func is_staff_slot_item(item: Dictionary) -> bool:
+	return RunStaffDay.is_staff_slot_item(self, item)
+
+## True once the staff slot item has been bought the most times allowed
+## (Balance "Staff Slots: Maximum Purchases").
+func staff_slots_maxed() -> bool:
+	return RunStaffDay.staff_slots_maxed(self)
+
+## Why the staff slot item cannot be bought now, in words, or "". The item's
+## XP and Funds prices go through Items; its Reputation price is a Balance
+## number (Cameron, 2026-11-08: no Shop column for it).
+func staff_slot_refusal(item: Dictionary) -> String:
+	return RunStaffDay.staff_slot_refusal(self, item)
+
+## The staff slot item: pays XP, Funds and Reputation, then every role holds one
+## more person. { ok, message }.
+func buy_staff_slots(item_id: String) -> Dictionary:
+	return RunStaffDay.buy_staff_slots(self, item_id)
+
+## A staff tier's reward, applied the moment it is reached (on hire, and
+## again on every upgrade that reaches a new tier).
+##
+## Each reward is {"delta": int, "target": "BOxx or SGxx"}.
+func _apply_staff_reward(candidate: Dictionary, tier: int, sign: int = 1) -> void:
+	RunStaffDay._apply_staff_reward(self, candidate, tier, sign)
 
 
 ## The place an item goes: a person's staff_id, or OFFICE for the Office box.
@@ -1816,430 +1755,6 @@ const OFFICE_BOX := "OFFICE"
 ## delivered, so they cannot wait for the day to be confirmed): the Printer, the
 ## Shredder and the Priority Inbox. Each spends one use when it acts.
 const INSTANT_EFFECTS := ["ADD_TASKS", "CLEAR_TASKS", "RESHUFFLE"]
-
-
-func staff_item_is_instant(item_id: String) -> bool:
-	return str(staff_item_info(item_id)["effect"]) in INSTANT_EFFECTS
-
-
-## Why an item cannot go to a person (or the Office box) now: one of
-## StaffTasks.REFUSE_*, or "".
-func staff_item_refusal(item_id: String, target: String) -> String:
-	if staff_day_confirmed:
-		return StaffTasks.REFUSE_LOCKED
-	var info := staff_item_info(item_id)
-	if str(info["effect"]).is_empty():
-		return StaffTasks.REFUSE_UNKNOWN
-	var to_office := target == OFFICE_BOX
-	if to_office != (str(info["slot"]) == "Office"):
-		return StaffTasks.REFUSE_ITEM_SLOT
-	if not to_office and hired_member(target).is_empty():
-		return StaffTasks.REFUSE_UNKNOWN
-	if staff_item_is_instant(item_id):
-		if staff_day_pool.is_empty():
-			return StaffTasks.REFUSE_UNKNOWN
-		if str(info["effect"]) == "CLEAR_TASKS" and StaffTasks.clearable(staff_day_pool, DataDB.staff_tasks, staff_day_plan).is_empty():
-			return StaffTasks.REFUSE_NOTHING
-	elif to_office and staff_office_items.size() >= staff_office_slots():
-		return StaffTasks.REFUSE_OFFICE_FULL
-	elif not to_office and str(staff_day_items.get(target, "")) == item_id:
-		return StaffTasks.REFUSE_ITEM_HAVE
-	for entry: Dictionary in staff_usable_items():
-		if str(entry["item_id"]) == item_id and int(entry["free"]) > 0:
-			return ""
-	return StaffTasks.REFUSE_ITEM_NONE
-
-
-## Gives a person an item for the day (one each; a second replaces the first),
-## or puts an Office item in the Office box.
-func staff_assign_item(item_id: String, target: String) -> String:
-	var refusal := staff_item_refusal(item_id, target)
-	if not refusal.is_empty():
-		return refusal
-	if staff_item_is_instant(item_id):
-		_staff_use_instant(item_id)
-	elif target == OFFICE_BOX:
-		staff_office_items.append(item_id)
-	else:
-		staff_day_items[target] = item_id
-	return ""
-
-
-## Uses an Office item that acts at once, spending one use, and leaves a line
-## in `staff_use_notes` for the screen to show.
-func _staff_use_instant(item_id: String) -> void:
-	staff_use_notes = []
-	var info := staff_item_info(item_id)
-	var label := str(DataDB.get_shop_item(item_id).get("name", item_id))
-	var rng := RandomNumberGenerator.new()
-	staff_day_shuffles += 1
-	rng.seed = hash("use:%s:%d:%d:%s" % [protagonist_id, staff_day_key, staff_day_shuffles, item_id])
-	match str(info["effect"]):
-		"ADD_TASKS":
-			var extra := StaffTasks.draw_extra(DataDB.staff_tasks, _staff_task_targets(), staff_day_pool, int(info["value"]), rng)
-			for entry: Dictionary in extra:
-				staff_day_pool.append(entry)
-			staff_day_max += extra.size()
-			staff_use_notes.append(Text.say("assign.use_added", {"item": label, "count": extra.size()}))
-		"CLEAR_TASKS":
-			var gone := StaffTasks.pick_to_clear(staff_day_pool, DataDB.staff_tasks, staff_day_plan, int(info["value"]), rng)
-			var kept: Array[Dictionary] = []
-			for entry: Dictionary in staff_day_pool:
-				if not gone.has(str(entry.get("uid", ""))):
-					kept.append(entry)
-			staff_day_pool = kept
-			staff_use_notes.append(Text.say("assign.use_cleared", {"item": label, "count": gone.size()}))
-		"RESHUFFLE":
-			staff_day_pool = StaffTasks.draw_pool(DataDB.staff_tasks, DataDB.staff_task_families, _staff_task_targets(),
-				staff_day_max, in_weekend(), staff_day_adds, rng)
-			staff_day_plan = {}
-			staff_use_notes.append(Text.say("assign.use_reshuffled", {"item": label}))
-	_spend_use(item_id)
-
-
-## Takes a person's item back, or one `item_id` out of the Office box (the last one placed when none is named); nothing
-## once the day is confirmed.
-func staff_unassign_item(target: String, item_id: String = "") -> void:
-	if staff_day_confirmed:
-		return
-	if target == OFFICE_BOX:
-		var at := staff_office_items.rfind(item_id) if not item_id.is_empty() else staff_office_items.size() - 1
-		if at >= 0:
-			staff_office_items.remove_at(at)
-	else:
-		staff_day_items.erase(target)
-
-
-## The person's taste in gifts: { likes, dislikes } (item ids), and the Loyalty each gives.
-func staff_gift_taste(staff_id: String) -> Dictionary:
-	var row := DataDB.get_staff(staff_id)
-	var likes: Array = row.get("gift_likes", []) if row.get("gift_likes") != null else []
-	var dislikes: Array = row.get("gift_dislikes", []) if row.get("gift_dislikes") != null else []
-	return {"likes": likes, "dislikes": dislikes,
-		"like_loyalty": int(row["gift_like_loyalty"]) if row.get("gift_like_loyalty") != null else Levers.whole("staff_gift_like_loyalty"),
-		"neutral_loyalty": int(row["gift_neutral_loyalty"]) if row.get("gift_neutral_loyalty") != null else Levers.whole("staff_gift_neutral_loyalty"),
-		"dislike_loyalty": int(row["gift_dislike_loyalty"]) if row.get("gift_dislike_loyalty") != null else Levers.whole("staff_gift_dislike_loyalty")}
-
-
-## What a gift does to this person's Loyalty (no change made).
-func staff_gift_loyalty(staff_id: String, item_id: String) -> int:
-	var taste := staff_gift_taste(staff_id)
-	if (taste["likes"] as Array).has(item_id):
-		return int(taste["like_loyalty"])
-	if (taste["dislikes"] as Array).has(item_id):
-		return int(taste["dislike_loyalty"])
-	return int(taste["neutral_loyalty"])
-
-
-## Hands a gift over: Loyalty by taste, and their taste becomes known.
-func _give_gift(staff_id: String, item_id: String) -> void:
-	var change := staff_gift_loyalty(staff_id, item_id)
-	staff_loyalty_add(staff_id, change)
-	staff_taste_known[staff_id] = true
-	var taste := staff_gift_taste(staff_id)
-	var key := "assign.gift_loved" if (taste["likes"] as Array).has(item_id) \
-		else ("assign.gift_disliked" if (taste["dislikes"] as Array).has(item_id) else "assign.gift_fine")
-	var name := str(DataDB.get_staff(staff_id).get("name", staff_id))
-	var item := str(DataDB.get_shop_item(item_id).get("name", item_id))
-	var said := ""
-	match key:
-		"assign.gift_loved":
-			said = Text.say("assign.gift_loved", {"name": name, "item": item, "count": "%+d" % change})
-		"assign.gift_disliked":
-			said = Text.say("assign.gift_disliked", {"name": name, "item": item, "count": "%+d" % change})
-		_:
-			said = Text.say("assign.gift_fine", {"name": name, "item": item, "count": "%+d" % change})
-	staff_gift_notes.append(said)
-	staff_gift_scenes.append({"staff_id": staff_id, "item_id": item_id, "text": said})
-
-
-## Blocks of a person's day already taken (tasks and delegated work).
-func staff_blocks_used(staff_id: String) -> int:
-	return StaffTasks.blocks_used(staff_id, staff_day_pool, DataDB.staff_tasks, staff_day_plan, staff_day_delegated)
-
-
-## Why a task cannot go to a person now: one of StaffTasks.REFUSE_*, or "".
-func staff_assign_refusal(uid: String, staff_id: String) -> String:
-	return StaffTasks.assign_refusal(uid, staff_id, staff_day_pool, DataDB.staff_tasks, staff_day_plan,
-		staff_day_delegated, staff_day_hours(staff_id), staff_day_confirmed)
-
-
-## Gives a task to a person (taking it off whoever had it). Returns a refusal code or "".
-func staff_assign(uid: String, staff_id: String) -> String:
-	if staff_day_confirmed:
-		return StaffTasks.REFUSE_LOCKED
-	if hired_member(staff_id).is_empty():
-		return StaffTasks.REFUSE_UNKNOWN
-	var holder := ""
-	for id: String in staff_day_plan.keys():
-		if (staff_day_plan[id] as Array).has(uid):
-			holder = id
-	staff_unassign(uid)
-	var refusal := staff_assign_refusal(uid, staff_id)
-	if not refusal.is_empty():
-		# Nothing moved: it goes back to whoever had it.
-		if not holder.is_empty():
-			if not staff_day_plan.has(holder):
-				staff_day_plan[holder] = []
-			(staff_day_plan[holder] as Array).append(uid)
-		return refusal
-	if not staff_day_plan.has(staff_id):
-		staff_day_plan[staff_id] = []
-	(staff_day_plan[staff_id] as Array).append(uid)
-	return ""
-
-
-## Takes a task back off whoever holds it (nothing once the day is confirmed).
-func staff_unassign(uid: String) -> void:
-	if staff_day_confirmed:
-		return
-	for id: String in staff_day_plan.keys():
-		(staff_day_plan[id] as Array).erase(uid)
-	for id: String in staff_day_plan.keys():
-		if (staff_day_plan[id] as Array).is_empty():
-			staff_day_plan.erase(id)
-
-
-## Why the day cannot be confirmed yet, or "".
-func staff_confirm_refusal() -> String:
-	if staff_day_confirmed:
-		return Text.say("assign.confirmed_already")
-	if staff_day_pool.is_empty():
-		return Text.say("assign.no_tasks")
-	if staff_day_plan.is_empty():
-		return Text.say("assign.nothing_assigned")
-	return ""
-
-
-## Locks the day's plan; it is applied when the day ends.
-func staff_confirm_day() -> String:
-	var refusal := staff_confirm_refusal()
-	if not refusal.is_empty():
-		return refusal
-	staff_day_confirmed = true
-	# The items given out are used up now: gifts are handed over, and an item in
-	# the Office box leaves a change for the next pool.
-	staff_gift_notes = []
-	staff_gift_scenes = []
-	staff_use_notes = []
-	for id: String in staff_day_items.keys():
-		var item_id := str(staff_day_items[id])
-		if str(staff_item_info(item_id)["effect"]) == "GIFT":
-			_give_gift(id, item_id)
-			_take_item(item_id)   # a gift is handed over whole
-		else:
-			_spend_use(item_id)
-	for placed: String in staff_office_items:
-		var office := staff_item_info(placed)
-		var label := str(DataDB.get_shop_item(placed).get("name", placed))
-		match str(office["effect"]):
-			"POOL_FAMILY":
-				staff_add_pool_change(str(office["target"]), int(office["value"]), int(office["days"]), label)
-			"POOL_MAX":
-				staff_add_pool_change(StaffPoolModifiers.MAX, int(office["value"]), int(office["days"]), label)
-		_spend_use(placed)
-	staff_office_items = []
-	for note: Variant in staff_use_notes:
-		staff_gift_notes.append(note)
-	staff_use_notes = []
-	return ""
-
-
-## Applies a confirmed day: meta, XP, awareness and standing from the tasks,
-## and Loyalty into the week's task bucket. Leaves a report for the screen.
-func _staff_resolve_day() -> void:
-	# A day that was not confirmed (or has no staff) is judged as if nothing was
-	# given out: only the Due tasks nobody took cost anything.
-	var confirmed := staff_day_confirmed and not staff_members().is_empty()
-	var before_meta := meta.duplicate()
-	var before_xp := xp
-	var result := StaffTasks.evaluate(staff_day_pool, DataDB.staff_tasks, staff_day_plan if confirmed else {},
-		_staff_eval_members() if confirmed else [], _staff_day_info() if confirmed else {"blocks": staff_day_blocks_total})
-	if (result["lines"] as Array).is_empty() and (result["undone"] as Array).is_empty():
-		return
-	_under_cause(Text.say("record.cause_staff"), func() -> void:
-		for name: String in (result["meta"] as Dictionary).keys():
-			_move_meta(name, int(result["meta"][name]))
-		for organization: String in (result["standing"] as Dictionary).keys():
-			_apply_booster_delta(organization, int(result["standing"][organization])))
-	_move_xp(int(result["xp"]))
-	for meter: String in (result["awareness"] as Dictionary).keys():
-		apply_awareness_delta(meter.to_lower(), int(result["awareness"][meter]))
-	var cap := Levers.whole("staff_tasks_week_loyalty_cap")
-	for id: String in (result["loyalty"] as Dictionary).keys():
-		staff_week_tasks[id] = clampi(int(staff_week_tasks.get(id, 0)) + int(result["loyalty"][id]), -cap, cap)
-	for id: String in (result["full_days"] as Dictionary).keys():
-		staff_full_days[id] = int(result["full_days"][id])
-	staff_report_pending = {"date": WeekCalendar.date_label(staff_day_key), "result": result,
-		"pool": staff_day_pool.duplicate(true), "before_meta": before_meta, "before_xp": before_xp,
-		"after_meta": meta.duplicate(), "after_xp": xp}
-
-
-## The last day's result, once: the Office shows it and it is forgotten.
-func take_staff_report() -> Dictionary:
-	var report := staff_report_pending
-	staff_report_pending = {}
-	return report
-
-
-## The week's end for the staff: wages are paid (in order, in full, while Funds
-## last), every person's Loyalty moves, ranks are lost, and people resign.
-## Called by go_home() after the party dues. Returns what the new-week popup
-## lists: { paid_total, paid [names], missed [names], rank_lost [names],
-## quit [{name, reputation, allies}] }.
-func _settle_staff_week() -> Dictionary:
-	var report := {"paid_total": 0, "paid": [], "missed": [], "rank_lost": [], "quit": []}
-	var members := staff_members()
-	if members.is_empty():
-		return report
-
-	var entries: Array = []
-	for member: Dictionary in members:
-		var id := str(member["staff_id"])
-		entries.append({"staff_id": id, "primary": member["primary"], "loyalty": staff_loyalty_of(id),
-			"wage": staff_wage_of(id)})
-	var settled := StaffLoyalty.settle_wages(StaffLoyalty.pay_order(entries), int(meta.get("Funds", 0)))
-	if int(settled["spent"]) > 0:
-		_links_suspended = true
-		_under_cause(Text.say("record.cause_staff_wages"),
-			func() -> void: _move_meta("Funds", -int(settled["spent"])))
-		_links_suspended = false
-	report["paid_total"] = int(settled["spent"])
-
-	var leaving: Array[String] = []
-	for member: Dictionary in members:
-		var id := str(member["staff_id"])
-		var candidate := DataDB.get_staff(id)
-		var name := str(candidate.get("name", id))
-		var paid := (settled["paid"] as Array).has(id)
-		var tier := int(member["tier"])
-		var starting := int(candidate.get("starting_tier", 0))
-		var weeks := int(staff_weeks.get(id, 0)) + 1
-		staff_weeks[id] = weeks
-		# Mentoring (P21 phase E): the Loyalty loss of an unpaid week is cancelled for the one mentored; the wage itself is still unpaid.
-		var counts_as_paid := paid or bool(staff_mentored.get(id, false))
-		var parts := {
-			"paid": counts_as_paid,
-			"affinity": StaffLoyalty.affinity(StaffLoyalty.allies(candidate, tier), booster_standing),
-			"tenure": StaffLoyalty.tenure_gain(weeks),
-			"pride": StaffLoyalty.pride_gain(tier, starting),
-			"tasks": int(staff_week_tasks.get(id, 0)),
-		}
-		var change := StaffLoyalty.weekly_total(counts_as_paid, int(parts["affinity"]), int(parts["tenure"]),
-			int(parts["pride"]), int(parts["tasks"]))
-		parts["total"] = change
-		staff_last_week[id] = parts
-		var outcome := StaffLoyalty.after_week(clampi(staff_loyalty_of(id) + change, 0, 100), not counts_as_paid, tier, starting)
-		staff_loyalty[id] = int(outcome["loyalty"])
-		if paid:
-			(report["paid"] as Array).append(name)
-		else:
-			(report["missed"] as Array).append(name)
-		if bool(outcome["quits"]):
-			leaving.append(id)
-		elif bool(outcome["rank_lost"]):
-			_staff_lose_rank(id)
-			(report["rank_lost"] as Array).append(name)
-	for id: String in leaving:
-		var gone := _staff_leave(id)
-		if not gone.is_empty():
-			(report["quit"] as Array).append(gone)
-	staff_raise_pay = {}
-	staff_thanked = {}
-	staff_mentored = {}
-	staff_pepped = {}
-	staff_week_tasks = {}
-	return report
-
-
-## Makes a hired extra the role's primary, the person every scene, notice and
-## item bonus reads; the old primary becomes an extra. "" when done.
-func make_primary(staff_id: String) -> String:
-	var found := hired_member(staff_id)
-	if found.is_empty():
-		return Text.say("staff.nobody_hired")
-	if bool(found.get("primary", false)):
-		return ""
-	var role := str(found["role"])
-	var old_primary: Dictionary = staff_hired.get(role, {})
-	var extras: Array = staff_extra.get(role, [])
-	for i in extras.size():
-		if str((extras[i] as Dictionary).get("staff_id", "")) == staff_id:
-			staff_hired[role] = extras[i]
-			extras[i] = old_primary
-			return ""
-	return Text.say("staff.nobody_hired")
-
-
-## True for the Shop item that adds a place to every staff role (SH plus the
-## Balance number "Staff Slots: Item Number").
-func is_staff_slot_item(item: Dictionary) -> bool:
-	var number := Levers.whole("staff_slots_item_number")
-	return number > 0 and str(item.get("item_id", "")) == "SH%d" % number
-
-
-## True once the staff slot item has been bought the most times allowed
-## (Balance "Staff Slots: Maximum Purchases").
-func staff_slots_maxed() -> bool:
-	return staff_slot_buys >= Levers.whole("staff_slots_maximum_purchases")
-
-
-## Why the staff slot item cannot be bought now, in words, or "". The item's
-## XP and Funds prices go through Items; its Reputation price is a Balance
-## number (Cameron, 2026-11-08: no Shop column for it).
-func staff_slot_refusal(item: Dictionary) -> String:
-	var refusal := Items.buy_refusal(item, item_count(str(item.get("item_id", ""))), 0,
-		xp, int(meta.get("Funds", 0)), Text.phrase())
-	if not refusal.is_empty():
-		return refusal
-	if staff_slots_maxed():
-		return Text.say("shop.staff_slots_maxed")
-	var need := Levers.whole("staff_slots_reputation_cost")
-	if int(meta.get("Reputation", 0)) < need:
-		return Text.say("shop.reputation_short", {"count": need - int(meta.get("Reputation", 0))})
-	return ""
-
-
-## The staff slot item: pays XP, Funds and Reputation, then every role holds one
-## more person. { ok, message }.
-func buy_staff_slots(item_id: String) -> Dictionary:
-	var item := DataDB.get_shop_item(item_id)
-	var refusal := staff_slot_refusal(item)
-	if not refusal.is_empty():
-		return {"ok": false, "message": refusal}
-	var price := Items.costs(item)
-	_move_xp(-int(price["XP"]))
-	_move_meta("Funds", -int(price["Funds"]))
-	_move_meta("Reputation", -Levers.whole("staff_slots_reputation_cost"))
-	staff_slot_buys += 1
-	return {"ok": true, "message": Text.say("shop.staff_slots_bought")}
-
-
-## A staff tier's reward, applied the moment it is reached (on hire, and
-## again on every upgrade that reaches a new tier).
-##
-## Each reward is {"delta": int, "target": "BOxx or SGxx"}.
-func _apply_staff_reward(candidate: Dictionary, tier: int, sign: int = 1) -> void:
-	var rewards: Variant = candidate.get("tier_%d_reward" % tier)
-	if not (rewards is Array):
-		return
-
-	for reward: Variant in rewards:
-		if not (reward is Dictionary):
-			continue
-		var target := str((reward as Dictionary).get("target", ""))
-		var delta := int((reward as Dictionary).get("delta", 0)) * sign
-		if target.begins_with("BO"):
-			_under_cause(Text.say("record.cause_staff"), func() -> void: _apply_booster_delta(target, delta))
-		elif target.begins_with("SG"):
-			_apply_segment_delta(target, delta)
-		elif target.begins_with("SH") and sign > 0 and delta > 0:
-			# "+1 of SH04": a one-time gift of shop items (Cameron, 2026-12-18).
-			# Never taken back, and never given twice for the same person and rank.
-			var gift_key := "%s:%d:%s" % [str(candidate.get("staff_id", "")), tier, target]
-			if not bool(staff_item_gifts.get(gift_key, false)):
-				staff_item_gifts[gift_key] = true
-				add_item(target, delta)
 
 
 ## Replaces the deck, if the new one is legal.
