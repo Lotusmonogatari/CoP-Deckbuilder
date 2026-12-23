@@ -1990,408 +1990,196 @@ var election_results: Array = []
 
 
 func campaign_office_open() -> bool:
-	return venues_opened.has(CAMPAIGN_VENUE)
-
+	return RunCampaign.campaign_office_open(self)
 
 func campaign_today() -> int:
-	return WeekCalendar.today_number(calendar, calendar_config())
-
+	return RunCampaign.campaign_today(self)
 
 ## "" while the player's own campaign is open; "stepped_aside" from the Banners date of a cycle the player does not run in; "not_selected" once the
 ## Candidate Selection Committee has turned the player down for the cycle ahead.
 func campaign_locked() -> String:
-	var info := election_phase()
-	if not bool(info["player_runs"]):
-		return "stepped_aside" if str(info["phase"]) != ElectionCycle.BUILDING else ""
-	if str(selection_of(str(info["cycle_id"])).get("outcome", "")) == Selection.NOT_SELECTED:
-		return "not_selected"
-	return ""
-
+	return RunCampaign.campaign_locked(self)
 
 ## What CampaignOffice reads: the run's readings for today.
 func campaign_state() -> Dictionary:
-	var constituency: Array[String] = []
-	for booster: Dictionary in DataDB.boosters:
-		if str(booster.get("tier", "")) == "Constituency":
-			constituency.append(str(booster.get("booster_id", "")))
-	var penalty: Array[String] = []
-	for id: String in str(DataDB.get_rule("campaign_van_speech_penalty_orgs", "")).split(";"):
-		if not id.strip_edges().is_empty():
-			penalty.append(id.strip_edges())
-	return {"office_open": campaign_office_open(), "locked": campaign_locked(), "work_hours_left": 0 if in_weekend() else work_hours_left(),
-		"actions_this_week": campaign_actions_week, "phase": str(election_phase()["phase"]), "xp": xp, "campaign_fund": campaign_fund,
-		"van_tier": campaign_van_tier, "staff": campaign_staff_hired, "date": campaign_today(), "penalty_orgs": penalty,
-		"voters_org": str(DataDB.get_rule("campaign_van_voters_org", "")), "constituency_orgs": constituency}
-
+	return RunCampaign.campaign_state(self)
 
 ## Why a campaign action cannot be taken now, in words, or "".
 func campaign_refusal(kind: String) -> String:
-	if is_in_level():
-		return Text.say("campaign.reason.in_level")
-	var verdict := CampaignOffice.can_act(kind, campaign_state())
-	return "" if bool(verdict["ok"]) else Text.say(str(verdict["reason_key"]))
-
+	return RunCampaign.campaign_refusal(self, kind)
 
 ## Takes a campaign action: {ok, reason, result, lines}. `target_org` is the organization the letters go to. The hours, the Political Capital,
 ## the campaign fund, standing and awareness all move here, once.
 func campaign_act(kind: String, target_org: String = "") -> Dictionary:
-	var why := campaign_refusal(kind)
-	if why.is_empty() and kind == CampaignOffice.LETTERS and target_org.is_empty():
-		why = Text.say("campaign.reason.pick_org")
-	if not why.is_empty():
-		return {"ok": false, "reason": why, "result": {}, "lines": []}
-	var result := CampaignOffice.resolve(kind, campaign_state(), target_org)
-	spend_hours(int(result["hours"]))
-	if int(result["xp_spent"]) > 0:
-		_move_xp(-int(result["xp_spent"]))
-	campaign_capital = CampaignOffice.capital_after_spend(campaign_capital, int(result["xp_spent"]))
-	campaign_fund -= int(result["fund_spent"])
-	var lines: Array[String] = []
-	if int(result["fund_gain"]) > 0:
-		var income := CampaignOffice.fund_after_income(campaign_fund, int(result["fund_gain"]))
-		campaign_fund = int(income["fund"])
-		lines.append(Text.say("campaign.result.fund_gain", {"yen": int(result["fund_gain"]) - int(income["lost"])}))
-		if int(income["lost"]) > 0:
-			lines.append(Text.say("campaign.result.fund_lost", {"yen": int(income["lost"])}))
-	for org: String in (result["standing"] as Dictionary).keys():
-		var delta := int((result["standing"] as Dictionary)[org])
-		_under_cause(Text.say("record.cause_campaign"), func() -> void: _apply_booster_delta(org, delta))
-		lines.append(Text.say("campaign.result.standing", {"org": str(DataDB.get_booster(org).get("name_en", org)), "delta": "%+d" % delta}))
-	if int(result["district"]) != 0:
-		apply_awareness_delta("district", int(result["district"]))
-		lines.append(Text.say("campaign.result.district", {"delta": "%+d" % int(result["district"])}))
-	if int(result["national"]) != 0:
-		apply_awareness_delta("national", int(result["national"]))
-		lines.append(Text.say("campaign.result.national", {"delta": "%+d" % int(result["national"])}))
-	if int(result["capital_gained"]) > 0:
-		lines.append(Text.say("campaign.result.capital", {"count": int(result["capital_gained"])}))
-	campaign_actions_week += 1
-	if kind == CampaignOffice.VAN:
-		van_speech_done = true
-	_count_challenges(kind)
-	return {"ok": true, "reason": "", "result": result, "lines": lines}
-
+	return RunCampaign.campaign_act(self, kind, target_org)
 
 ## What an action would do right now, before it is taken (the same numbers campaign_act applies): CampaignOffice.resolve's Dictionary.
 func campaign_preview(kind: String, target_org: String = "") -> Dictionary:
-	return CampaignOffice.resolve(kind, campaign_state(), target_org)
-
+	return RunCampaign.campaign_preview(self, kind, target_org)
 
 ## The amounts the District office's Donate button offers (Rules campaign_donate_steps, semicolons).
 func campaign_donate_steps() -> Array[int]:
-	var steps: Array[int] = []
-	for piece: String in str(DataDB.get_rule("campaign_donate_steps", "")).split(";"):
-		if piece.strip_edges().is_valid_int():
-			steps.append(int(piece.strip_edges()))
-	return steps
-
+	return RunCampaign.campaign_donate_steps(self)
 
 ## Whether the Donate button shows: at the District office, with the Campaign Office open and the player's own campaign open.
 func campaign_donate_visible() -> bool:
-	return office_location == Offices.DISTRICT and campaign_office_open() and campaign_locked().is_empty()
-
+	return RunCampaign.campaign_donate_visible(self)
 
 ## Why Donate cannot be used from the Campaign Office now, or "" (Cameron, 2026-11-30: Donate lives in the Campaign Office, not on the Office home screen).
 func campaign_donate_refusal() -> String:
-	if office_location != Offices.DISTRICT:
-		return Text.say("campaign.reason.not_district")
-	if not campaign_office_open():
-		return Text.say("campaign.reason.office_closed")
-	if not campaign_locked().is_empty():
-		return Text.say("campaign.reason.not_running")
-	return ""
-
+	return RunCampaign.campaign_donate_refusal(self)
 
 ## Moves `amount` of the player's Funds into the campaign fund, one way: "" when done, else why not.
 func campaign_donate(amount: int) -> String:
-	if not campaign_donate_visible():
-		return Text.say("campaign.reason.not_district")
-	if amount <= 0:
-		return Text.say("campaign.donate.choose")
-	if int(meta.get("Funds", 0)) < amount:
-		return Text.say("campaign.reason.no_funds")
-	_move_meta("Funds", -amount)
-	campaign_fund = int(CampaignOffice.fund_after_income(campaign_fund, amount)["fund"])
-	return ""
-
-
-# --- The van -----------------------------------------------------------------------------------------------------------------------
+	return RunCampaign.campaign_donate(self, amount)
 
 ## What the next van step costs from the campaign fund (buying it, then tier 1, then tier 2), or -1 at the top.
 func campaign_van_next_cost() -> int:
-	var next := campaign_van_tier + 1
-	return Levers.whole("campaign_van_tier_%d_cost" % next) if next <= 2 else -1
-
+	return RunCampaign.campaign_van_next_cost(self)
 
 func campaign_van_refusal() -> String:
-	if not campaign_office_open() or not campaign_locked().is_empty():
-		return Text.say("campaign.reason.office_closed")
-	if campaign_van_next_cost() < 0:
-		return Text.say("campaign.reason.van_max")
-	if campaign_fund < campaign_van_next_cost():
-		return Text.say("campaign.reason.no_fund")
-	return ""
-
+	return RunCampaign.campaign_van_refusal(self)
 
 func campaign_buy_van() -> String:
-	var why := campaign_van_refusal()
-	if not why.is_empty():
-		return why
-	campaign_fund -= campaign_van_next_cost()
-	campaign_van_tier += 1
-	return ""
-
-
-# --- Campaign staff ----------------------------------------------------------------------------------------------------------------
+	return RunCampaign.campaign_buy_van(self)
 
 func campaign_member(staff_id: String) -> Dictionary:
-	for member: Variant in campaign_staff_hired:
-		if str((member as Dictionary).get("staff_id", "")) == staff_id:
-			return member as Dictionary
-	return {}
-
+	return RunCampaign.campaign_member(self, staff_id)
 
 ## Every Campaign Staff row with what the player can do about it: [{row, member, available}] in the tab's order.
 func campaign_staff_rows() -> Array:
-	var out: Array = []
-	for row: Dictionary in DataDB.campaign_staff:
-		out.append({"row": row, "member": campaign_member(str(row["staff_id"])),
-			"available": CampaignStaff.available(row, campaign_office_open(), campaign_staff_unlocked)})
-	return out
-
+	return RunCampaign.campaign_staff_rows(self)
 
 func _campaign_row(staff_id: String) -> Dictionary:
-	for row: Dictionary in DataDB.campaign_staff:
-		if str(row["staff_id"]) == staff_id:
-			return row
-	return {}
-
+	return RunCampaign._campaign_row(self, staff_id)
 
 func campaign_hire_refusal(staff_id: String) -> String:
-	var row := _campaign_row(staff_id)
-	if row.is_empty() or not CampaignStaff.available(row, campaign_office_open(), campaign_staff_unlocked):
-		return Text.say("campaign.reason.not_available")
-	if not campaign_locked().is_empty():
-		return Text.say("campaign.office.locked_stepped_aside")
-	if not campaign_member(staff_id).is_empty():
-		return Text.say("campaign.reason.already_hired")
-	if not CampaignStaff.can_hire_on(campaign_today(), DataDB.election_cycles, campaign_office_open()):
-		return Text.say("campaign.reason.hire_blocked")
-	var cost := CampaignStaff.hire_cost()
-	if campaign_capital < int(cost["capital"]):
-		return Text.say("campaign.reason.no_capital")
-	if campaign_fund < int(cost["yen"]):
-		return Text.say("campaign.reason.no_fund")
-	return ""
-
+	return RunCampaign.campaign_hire_refusal(self, staff_id)
 
 func campaign_hire(staff_id: String) -> String:
-	var why := campaign_hire_refusal(staff_id)
-	if not why.is_empty():
-		return why
-	var cost := CampaignStaff.hire_cost()
-	campaign_capital -= int(cost["capital"])
-	campaign_fund -= int(cost["yen"])
-	campaign_staff_hired.append(CampaignStaff.hire(_campaign_row(staff_id)))
-	campaign_staff_weeks[staff_id] = 0
-	return ""
-
+	return RunCampaign.campaign_hire(self, staff_id)
 
 func campaign_upgrade_refusal(staff_id: String) -> String:
-	var member := campaign_member(staff_id)
-	if member.is_empty():
-		return Text.say("campaign.reason.not_hired")
-	var row := _campaign_row(staff_id)
-	var tier := int(member.get("tier", 0))
-	if tier >= CampaignStaff.highest_tier(row):
-		return Text.say("campaign.reason.top_tier")
-	var cost := CampaignStaff.upgrade_cost(tier)
-	if campaign_capital < int(cost["capital"]):
-		return Text.say("campaign.reason.no_capital")
-	if campaign_fund < int(cost["yen"]):
-		return Text.say("campaign.reason.no_fund")
-	return ""
-
+	return RunCampaign.campaign_upgrade_refusal(self, staff_id)
 
 func campaign_upgrade(staff_id: String) -> String:
-	var why := campaign_upgrade_refusal(staff_id)
-	if not why.is_empty():
-		return why
-	var member := campaign_member(staff_id)
-	var cost := CampaignStaff.upgrade_cost(int(member.get("tier", 0)))
-	campaign_capital -= int(cost["capital"])
-	campaign_fund -= int(cost["yen"])
-	var next := CampaignStaff.upgraded(member, _campaign_row(staff_id))
-	campaign_staff_hired[campaign_staff_hired.find(member)] = next
-	return ""
-
-
-# --- Alignment, the week's end and the phase banners ---------------------------------------------------------------------------------
+	return RunCampaign.campaign_upgrade(self, staff_id)
 
 ## How closely the player's votes match their own party, 0 to 100 (PartyAlignment): floor-vote bills and composed bills both carry positions.
 func party_alignment() -> int:
-	var bills := {}
-	for law: Variant in statute_book:
-		var bill_id := str((law as Dictionary).get("bill_id", ""))
-		var bill: Dictionary = DataDB.floor_votes.get(bill_id, {})
-		if bill.is_empty():
-			for entry: Variant in patron_composed.values():
-				var composed: Dictionary = (entry as Dictionary).get("bill", {})
-				if str(composed.get("bill_id", "")) == bill_id:
-					bill = composed
-		bills[bill_id] = bill
-	return PartyAlignment.score(statute_book, bills, own_party_id(), Levers.num("party_salience_reference"))
-
+	return RunCampaign.party_alignment(self)
 
 ## The campaign's part of a week's end, after the dues and the staff wages and before the strength step: campaign staff wages from the fund,
 ## Loyalty, capital fading, and the week's action count back to zero. Returns lines for the new-week popup.
 func _settle_campaign_week() -> Array[String]:
-	var lines: Array[String] = []
-	if not campaign_staff_hired.is_empty():
-		var settled := CampaignStaff.settle_week(campaign_staff_hired, campaign_fund)
-		campaign_fund -= int(settled["spent"])
-		if int(settled["spent"]) > 0:
-			lines.append(Text.say("campaign.week.wages", {"yen": int(settled["spent"])}))
-		var leaving: Array = []
-		for member: Variant in campaign_staff_hired.duplicate():
-			var staff := member as Dictionary
-			var id := str(staff.get("staff_id", ""))
-			var row := _campaign_row(id)
-			var name := str(row.get("name", id))
-			var paid := (settled["paid"] as Array).has(id)
-			var weeks := int(campaign_staff_weeks.get(id, 0)) + 1
-			campaign_staff_weeks[id] = weeks
-			var change := StaffLoyalty.weekly_total(paid, 0, StaffLoyalty.tenure_gain(weeks),
-				StaffLoyalty.pride_gain(int(staff.get("tier", 0)), int(row.get("starting_tier", 0))), 0)
-			var outcome := StaffLoyalty.after_week(clampi(int(staff.get("loyalty", 0)) + change, 0, 100), not paid, int(staff.get("tier", 0)), int(row.get("starting_tier", 0)))
-			var updated := staff.duplicate()
-			updated["loyalty"] = int(outcome["loyalty"])
-			if bool(outcome["rank_lost"]):
-				updated["tier"] = maxi(int(row.get("starting_tier", 0)), int(staff.get("tier", 0)) - 1)
-				lines.append(Text.say("campaign.week.rank_lost", {"name": name}))
-			if not paid:
-				lines.append(Text.say("campaign.week.missed", {"name": name}))
-			campaign_staff_hired[campaign_staff_hired.find(member)] = updated
-			if bool(outcome["quits"]):
-				leaving.append(updated)
-				lines.append(Text.say("campaign.week.quit", {"name": name}))
-		for gone: Variant in leaving:
-			campaign_staff_hired.erase(gone)
-	var faded := CampaignOffice.capital_after_week(campaign_capital)
-	if faded < campaign_capital:
-		lines.append(Text.say("campaign.week.faded", {"count": campaign_capital - faded}))
-	campaign_capital = faded
-	campaign_actions_week = 0
-	campaign_moments_week = 0
-	return lines
-
+	return RunCampaign._settle_campaign_week(self)
 
 ## Every campaign staff member goes home the day after an Election Day (no firing cost). `from_day` and `to_day` are the day numbers before
 ## and after the week's end moved the calendar. Returns a line for the new-week popup, or none.
 func _campaign_after_election(from_day: int, to_day: int) -> Array[String]:
-	if campaign_staff_hired.is_empty() or not ElectionCycle.passed_between(from_day, to_day, DataDB.election_cycles):
-		return []
-	campaign_staff_hired = CampaignStaff.after_leaving(campaign_staff_hired)
-	campaign_staff_weeks = {}
-	return [Text.say("campaign.staff.left")]
-
+	return RunCampaign._campaign_after_election(self, from_day, to_day)
 
 ## The phase banner the Office should show now, or {}: {key, pages, cycle_id}. Banners of War Rising (then Mustering the War Campaign) on the
 ## Banners date, Gladiators of War Unleashed on Campaign Open and Sengoku no Hi on Election Day; a banner missed (the date passed mid-week) shows
 ## the next time the Office opens. None in the cycle the player does not run in. A banner already shown is never due again.
 func campaign_banner_due() -> Dictionary:
-	var info := election_phase()
-	if str(info["cycle_id"]).is_empty() or not bool(info["player_runs"]):
-		return {}
-	var today := campaign_today()
-	var latest := {}
-	for phase: String in [ElectionCycle.ANNOUNCEMENT, ElectionCycle.CAMPAIGN, ElectionCycle.ELECTION_DAY]:
-		var start := ElectionCycle.start_of(phase, today, DataDB.election_cycles)
-		if start >= 0 and today >= start:
-			latest = {"key": "%s:%s" % [info["cycle_id"], phase], "phase": phase}
-	if latest.is_empty() or campaign_banners_shown.has(str(latest["key"])):
-		return {}
-	var pages: Array[String] = [str(latest["phase"])]
-	if str(latest["phase"]) == ElectionCycle.ANNOUNCEMENT:
-		pages.append(ElectionCycle.MUSTERING)
-	return {"key": str(latest["key"]), "pages": pages, "cycle_id": str(info["cycle_id"])}
-
+	return RunCampaign.campaign_banner_due(self)
 
 ## Remembers a banner as shown (and the ones before it in the cycle, so a late save does not show three in a row).
 func campaign_banner_shown(key: String) -> void:
-	if not campaign_banners_shown.has(key):
-		campaign_banners_shown.append(key)
-	var cycle := key.get_slice(":", 0)
-	var order: Array[String] = [ElectionCycle.ANNOUNCEMENT, ElectionCycle.CAMPAIGN, ElectionCycle.ELECTION_DAY]
-	var at := order.find(key.get_slice(":", 1))
-	for i in range(0, maxi(at, 0)):
-		var earlier := "%s:%s" % [cycle, order[i]]
-		if not campaign_banners_shown.has(earlier):
-			campaign_banners_shown.append(earlier)
-
-
-# --- Campaign Moment! scenes (phase C) -----------------------------------------------------------------------------------------------
+	RunCampaign.campaign_banner_shown(self, key)
 
 ## What the Needs words read: whether the office is open, a van is owned, a van speech was ever given, anyone is hired and anyone is free.
 func campaign_facts() -> Dictionary:
-	var today := campaign_today()
-	return {"office_open": campaign_office_open(), "van": campaign_van_tier >= 0, "van_speech_done": van_speech_done,
-		"office_staff": not staff_members().is_empty(), "staff_hired": not campaign_staff_hired.is_empty(), "staff_free": not CampaignStaff.best_free(campaign_staff_hired, today).is_empty()}
-
+	return RunCampaign.campaign_facts(self)
 
 ## The Random Campaign Moment! scene to open today, as its event ID, or "". One is drawn at most once a day, by weight, from the scenes the phase,
 ## the office, the needs and the cooldowns allow, while the week's budget lasts; it stays the answer until the player has answered it. The draw
 ## uses the run's seed and the day, so a reload draws the same scene. Never in a level, in a weekend, or when its hours would not fit.
 func campaign_moment_due() -> String:
-	if is_in_level() or OS.has_environment("COP_NO_RANDOM_EVENTS"):
-		return ""
-	if not campaign_moment_open.is_empty():
-		return str(DecisionScenes.find(DataDB.decision_scenes, campaign_moment_open).get("event_id", ""))
-	var today := campaign_today()
-	if campaign_draw_day == today or not campaign_office_open() or in_weekend():
-		return ""
-	campaign_draw_day = today
-	var info := election_phase()
-	var phase := str(info["phase"])
-	if campaign_moments_week >= CampaignMoments.weekly_budget(phase):
-		return ""
-	var rng := RandomNumberGenerator.new()
-	rng.seed = absi(("%d|%d" % [run_seed, today]).hash())
-	var party := DataDB.get_party(str(DataDB.player.get("party", "")))
-	var colleague := CampaignMoments.pick_colleague(DataDB.opponents, party, rng.randf())
-	var context := {"phase": phase, "office": office_location, "locked": campaign_locked(), "facts": campaign_facts(), "colleague": not colleague.is_empty()}
-	var fitting: Array = []
-	for scene: Dictionary in CampaignMoments.eligible(DataDB.decision_scenes, decision_log, scene_cooldowns, today, context):
-		if EventEngine.hours_of(get_event(str(scene.get("event_id", "")))) <= work_hours_left():
-			fitting.append(scene)
-	var drawn := CampaignMoments.draw(fitting, phase, rng.randf())
-	if drawn.is_empty():
-		return ""
-	campaign_moment_open = str(drawn.get("scene_id", ""))
-	if str(drawn.get("speaker", "")) == CampaignMoments.COLLEAGUE:
-		scene_colleagues[campaign_moment_open] = colleague
-	return str(drawn.get("event_id", ""))
-
+	return RunCampaign.campaign_moment_due(self)
 
 ## {scene_id: "challenge_met" | "challenge_failed"} for each challenge that has been decided.
 func challenge_outcomes() -> Dictionary:
-	var out := {}
-	var today := campaign_today()
-	for challenge: Variant in campaign_challenges:
-		var verdict := CampaignMoments.verdict(challenge as Dictionary, today)
-		if not verdict.is_empty():
-			out[str((challenge as Dictionary).get("scene_id", ""))] = verdict
-	# A scene that started a Floor Vote is "law_passed" for its follow-ups once that bill stands as a passed law (2026-12-15).
-	for scene: Dictionary in DataDB.decision_scenes:
-		var bill_id := DecisionScenes.vote_started_by(scene)
-		if not bill_id.is_empty() and _law_has_passed(bill_id):
-			out[str(scene.get("scene_id", ""))] = DecisionScenes.LAW_PASSED
-	# A scene that unlocked a level is "level_played" for its follow-ups once that level has been played, win or loss (2026-12-17).
-	for scene: Dictionary in DataDB.decision_scenes:
-		var unlocked := DecisionScenes.level_unlocked_by(scene)
-		if not unlocked.is_empty() and level_last_completed_at.has(unlocked):
-			out[str(scene.get("scene_id", ""))] = DecisionScenes.LEVEL_PLAYED
-	return out
+	return RunCampaign.challenge_outcomes(self)
+
+## True when the statute book holds a passed vote on this bill.
+func _law_has_passed(bill_id: String) -> bool:
+	return RunCampaign._law_has_passed(self, bill_id)
+
+## A campaign action was taken: each open challenge for that activity counts it (inside its window).
+func _count_challenges(kind: String) -> void:
+	RunCampaign._count_challenges(self, kind)
+
+## The campaign action kind a Venue Activities row (CM01..CM04) stands for.
+func _activity_of_kind(activity_id: String) -> String:
+	return RunCampaign._activity_of_kind(self, activity_id)
+
+## Whether an event choice is shown at all: its Needs words (the campaign's) must hold.
+func choice_visible(choice: Dictionary) -> bool:
+	return RunCampaign.choice_visible(self, choice)
+
+## Why a campaign choice cannot be taken, or "": the campaign fund cannot cover its cost, the Funds cannot cover a donation, nobody is free to lend.
+func campaign_choice_refusal(choice: Dictionary) -> String:
+	return RunCampaign.campaign_choice_refusal(self, choice)
+
+## The campaign side of an answered scene: the choice's fund change, donation, lending and favor, and the bookkeeping of a Campaign Moment!
+## (the week's count, the cooldown, the open draw cleared). Returns the lines that tell the player.
+func _campaign_scene_answered(scene: Dictionary, choice: Dictionary, _letter: String) -> Array[String]:
+	return RunCampaign._campaign_scene_answered(self, scene, choice, _letter)
+
+## A scene's text with {colleague} and {campaign_staffer} filled in: the party member this scene drew, and the staff member a lending choice would lend.
+func fill_scene_text(event_id: String, text: String) -> String:
+	return RunCampaign.fill_scene_text(self, event_id, text)
+
+## The selection result kept for a cycle, or {}.
+func selection_of(cycle_id: String) -> Dictionary:
+	return RunCampaign.selection_of(self, cycle_id)
+
+## The cycle whose selection card is owed (Campaign Open has come and no result is kept), or {}.
+func selection_due() -> Dictionary:
+	return RunCampaign.selection_due(self)
+
+## The committee's standing with the player (organization BO32, the Candidate Selection Committee), 0 to 100.
+func committee_standing() -> int:
+	return RunCampaign.committee_standing(self)
+
+## Reads the run and decides: stores {cycle_id, strength, alignment, influence, score, outcome}. A player who is not selected loses the campaign staff
+## (they go home, no firing cost) and the office is closed to them for the cycle (campaign_locked). Returns the result.
+func take_selection(cycle: Dictionary) -> Dictionary:
+	return RunCampaign.take_selection(self, cycle)
+
+## The Election Day owed: {cycle, kind} with kind "not_selected" (game over), "stepped_aside" (the run ends) or "seated"; {} when none is owed.
+func election_due() -> Dictionary:
+	return RunCampaign.election_due(self)
+
+## Settles an Election Day: records it (a seated player's through ElectionOutcome). Returns the record.
+func settle_election(due: Dictionary) -> Dictionary:
+	return RunCampaign.settle_election(self, due)
+
+## The day the Campaign Office opened (the poll schedule counts from it); today for an older save that has the office open and no day.
+func campaign_office_day() -> int:
+	return RunCampaign.campaign_office_day(self)
+
+func poll_due() -> bool:
+	return RunCampaign.poll_due(self)
+
+## Takes the poll that is due: {date, source, low, high, likely, could_be, selected, trend, previous_mid, up, down, final}, kept in the history. The range is
+## seeded by the run and the day; the outlook says what the committee would likely decide, until it has decided.
+func take_poll() -> Dictionary:
+	return RunCampaign.take_poll(self)
+
+
+# --- The van -----------------------------------------------------------------------------------------------------------------------
+
+
+# --- Campaign staff ----------------------------------------------------------------------------------------------------------------
+
+
+# --- Alignment, the week's end and the phase banners ---------------------------------------------------------------------------------
+
+
+# --- Campaign Moment! scenes (phase C) -----------------------------------------------------------------------------------------------
 
 
 ## The day a sponsored level's deadline falls, or -1 (see DecisionScenes.level_deadline).
@@ -2399,205 +2187,12 @@ func level_deadline_day(level_id: String) -> int:
 	return DecisionScenes.level_deadline(DataDB.decision_scenes, decision_log, level_id, challenge_outcomes())
 
 
-## True when the statute book holds a passed vote on this bill.
-func _law_has_passed(bill_id: String) -> bool:
-	for law: Dictionary in statute_book:
-		if str(law.get("bill_id", "")) == bill_id and bool(law.get("passed", false)):
-			return true
-	return false
-
-
-## A campaign action was taken: each open challenge for that activity counts it (inside its window).
-func _count_challenges(kind: String) -> void:
-	var today := campaign_today()
-	for i in campaign_challenges.size():
-		var challenge := campaign_challenges[i] as Dictionary
-		var activity := _activity_of_kind(str(challenge.get("activity", "")))
-		if activity == kind:
-			campaign_challenges[i] = CampaignMoments.counted(challenge, str(challenge.get("activity", "")), today)
-
-
-## The campaign action kind a Venue Activities row (CM01..CM04) stands for.
-func _activity_of_kind(activity_id: String) -> String:
-	return str(venue_activity(activity_id).get("kind", ""))
-
-
-## Whether an event choice is shown at all: its Needs words (the campaign's) must hold.
-func choice_visible(choice: Dictionary) -> bool:
-	return CampaignMoments.needs_met(CampaignMoments.words(choice.get("needs")), campaign_facts())
-
-
-## Why a campaign choice cannot be taken, or "": the campaign fund cannot cover its cost, the Funds cannot cover a donation, nobody is free to lend.
-func campaign_choice_refusal(choice: Dictionary) -> String:
-	var fund_delta := int(choice.get("campaign_fund_delta", 0)) if choice.get("campaign_fund_delta") != null else 0
-	if fund_delta < 0 and campaign_fund < -fund_delta:
-		return Text.say("campaign.reason.no_fund")
-	var donate := int(choice.get("donate_funds", 0)) if choice.get("donate_funds") != null else 0
-	if donate > 0 and int(meta.get("Funds", 0)) < donate:
-		return Text.say("campaign.reason.no_funds")
-	var lend := int(choice.get("lend_weeks", 0)) if choice.get("lend_weeks") != null else 0
-	if lend > 0 and CampaignStaff.best_free(campaign_staff_hired, campaign_today()).is_empty():
-		return Text.say("campaign.reason.no_staff_free")
-	return ""
-
-
-## The campaign side of an answered scene: the choice's fund change, donation, lending and favor, and the bookkeeping of a Campaign Moment!
-## (the week's count, the cooldown, the open draw cleared). Returns the lines that tell the player.
-func _campaign_scene_answered(scene: Dictionary, choice: Dictionary, _letter: String) -> Array[String]:
-	var lines: Array[String] = []
-	var scene_id := str(scene.get("scene_id", ""))
-	var today := campaign_today()
-	var fund_delta := int(choice.get("campaign_fund_delta", 0)) if choice.get("campaign_fund_delta") != null else 0
-	if fund_delta < 0:
-		campaign_fund -= mini(campaign_fund, -fund_delta)
-		lines.append(Text.say("campaign.effect.fund", {"change": WeekPaymentsView.yen(fund_delta)}))
-	elif fund_delta > 0:
-		var income := CampaignOffice.fund_after_income(campaign_fund, fund_delta)
-		campaign_fund = int(income["fund"])
-		lines.append(Text.say("campaign.effect.fund", {"change": "+" + WeekPaymentsView.yen(fund_delta - int(income["lost"]))}))
-	var donate := int(choice.get("donate_funds", 0)) if choice.get("donate_funds") != null else 0
-	if donate > 0 and int(meta.get("Funds", 0)) >= donate:
-		_move_meta("Funds", -donate)
-		campaign_fund = int(CampaignOffice.fund_after_income(campaign_fund, donate)["fund"])
-		lines.append(Text.say("campaign.effect.donated", {"yen": donate}))
-	var lend := int(choice.get("lend_weeks", 0)) if choice.get("lend_weeks") != null else 0
-	if lend > 0:
-		var member := CampaignStaff.best_free(campaign_staff_hired, today)
-		if not member.is_empty():
-			campaign_staff_hired[campaign_staff_hired.find(member)] = CampaignStaff.lent(member, today, lend)
-			lines.append(Text.say("campaign.effect.lent", {"name": str(_campaign_row(str(member.get("staff_id", ""))).get("name", "")), "date": WeekCalendar.date_label(today + lend * 7)}))
-	if str(choice.get("favor_owed", "")).strip_edges().to_upper() == "Y":
-		var colleague_id := str(scene_colleagues.get(scene_id, ""))
-		campaign_favors.append({"colleague_id": colleague_id, "scene_id": scene_id, "date": today})
-		lines.append(Text.say("campaign.effect.favor", {"name": str(DataDB.get_opponent(colleague_id).get("name", Text.say("campaign.colleague_unknown")))}))
-	if CampaignMoments.is_campaign_card(scene):
-		scene_cooldowns[scene_id] = today
-		if CampaignMoments.is_random(scene):
-			campaign_moments_week += 1
-		if campaign_moment_open == scene_id:
-			campaign_moment_open = ""
-	return lines
-
-
-## A scene's text with {colleague} and {campaign_staffer} filled in: the party member this scene drew, and the staff member a lending choice would lend.
-func fill_scene_text(event_id: String, text: String) -> String:
-	if not text.contains("{"):
-		return text
-	var out := text
-	if out.contains("{colleague}"):
-		var scene := decision_scene_of(event_id)
-		var colleague := DataDB.get_opponent(str(scene_colleagues.get(str(scene.get("scene_id", "")), "")))
-		out = out.replace("{colleague}", str(colleague.get("name", Text.say("campaign.colleague_unknown"))))
-	if out.contains("{campaign_staffer}"):
-		var member := CampaignStaff.best_free(campaign_staff_hired, campaign_today())
-		out = out.replace("{campaign_staffer}", str(_campaign_row(str(member.get("staff_id", ""))).get("name", Text.say("campaign.staffer_unknown"))))
-	return out
-
-
 # --- Selection, polls and Election Day (phase D) ------------------------------------------------------------------------------------------
-
-## The selection result kept for a cycle, or {}.
-func selection_of(cycle_id: String) -> Dictionary:
-	for result: Variant in selection_results:
-		if str((result as Dictionary).get("cycle_id", "")) == cycle_id:
-			return result as Dictionary
-	return {}
-
-
-## The cycle whose selection card is owed (Campaign Open has come and no result is kept), or {}.
-func selection_due() -> Dictionary:
-	var done: Array = selection_results.map(func(r: Dictionary) -> String: return str(r.get("cycle_id", "")))
-	return ElectionCycle.selection_owed(campaign_today(), DataDB.election_cycles, done)
-
-
-## The committee's standing with the player (organization BO32, the Candidate Selection Committee), 0 to 100.
-func committee_standing() -> int:
-	return int(booster_standing.get(str(DataDB.get_rule("campaign_committee_org", "BO32")), 0))
-
-
-## Reads the run and decides: stores {cycle_id, strength, alignment, influence, score, outcome}. A player who is not selected loses the campaign staff
-## (they go home, no firing cost) and the office is closed to them for the cycle (campaign_locked). Returns the result.
-func take_selection(cycle: Dictionary) -> Dictionary:
-	var decided := Selection.decide(election_strength, float(party_alignment()), int(meta.get("Party support", 0)), committee_standing())
-	decided["cycle_id"] = str(cycle["id"])
-	selection_results.append(decided)
-	if str(decided["outcome"]) == Selection.NOT_SELECTED:
-		campaign_staff_hired = CampaignStaff.after_leaving(campaign_staff_hired)
-		campaign_staff_weeks = {}
-		campaign_moment_open = ""
-	return decided
-
-
-## The Election Day owed: {cycle, kind} with kind "not_selected" (game over), "stepped_aside" (the run ends) or "seated"; {} when none is owed.
-func election_due() -> Dictionary:
-	var done: Array = election_results.map(func(r: Dictionary) -> String: return str(r.get("cycle_id", "")))
-	var cycle := ElectionCycle.election_owed(campaign_today(), DataDB.election_cycles, done)
-	if cycle.is_empty():
-		return {}
-	if not bool(cycle["player_runs"]):
-		return {"cycle": cycle, "kind": "stepped_aside"}
-	var selection := selection_of(str(cycle["id"]))
-	if selection.is_empty():
-		selection = take_selection(cycle)   # Election Day came with no card shown (a long jump): the committee decides now
-	return {"cycle": cycle, "kind": "not_selected" if str(selection["outcome"]) == Selection.NOT_SELECTED else "seated"}
-
-
-## Settles an Election Day: records it (a seated player's through ElectionOutcome). Returns the record.
-func settle_election(due: Dictionary) -> Dictionary:
-	var cycle: Dictionary = due["cycle"]
-	var record := {"cycle_id": str(cycle["id"]), "kind": str(due["kind"]), "seated": false}
-	if str(due["kind"]) == "seated":
-		record = ElectionOutcome.resolve(str(cycle["id"]), selection_of(str(cycle["id"])), election_strength)
-		record["kind"] = "seated"
-	election_results.append(record)
-	return record
 
 
 ## A run that ends here (Not Selected or stepping aside): the same close as Resign. The save is deleted and nothing saves until a new run.
 func end_run() -> void:
 	resign_run()
-
-
-## The day the Campaign Office opened (the poll schedule counts from it); today for an older save that has the office open and no day.
-func campaign_office_day() -> int:
-	if not campaign_office_open():
-		return -1
-	if campaign_office_opened_on < 0:
-		campaign_office_opened_on = campaign_today()
-	return campaign_office_opened_on
-
-
-func poll_due() -> bool:
-	return CampaignPolls.due(campaign_today(), campaign_last_poll, campaign_office_day(), DataDB.election_cycles)
-
-
-## Takes the poll that is due: {date, source, low, high, likely, could_be, selected, trend, previous_mid, up, down, final}, kept in the history. The range is
-## seeded by the run and the day; the outlook says what the committee would likely decide, until it has decided.
-func take_poll() -> Dictionary:
-	var today := campaign_today()
-	var info := election_phase()
-	var phase := str(info["phase"])
-	var cycle := ElectionCycle.cycle_ahead(today, DataDB.election_cycles)
-	var final_poll := not cycle.is_empty() and today == CampaignPolls.final_poll_day(int(cycle["day"]))
-	var range_values := CampaignPolls.reading(election_strength, phase, final_poll, run_seed, today)
-	var source := CampaignPolls.source(phase, campaign_poll_late)
-	if phase != ElectionCycle.BUILDING:
-		campaign_poll_late += 1
-	var inputs := {"alignment": party_alignment(), "party_support": int(meta.get("Party support", 0)), "committee_standing": committee_standing()}
-	var outlook := CampaignPolls.outlook(range_values, inputs)
-	var selected := str(selection_of(str(info["cycle_id"])).get("outcome", ""))
-	var parts := election_parts()
-	var movers := CampaignPolls.movers(campaign_poll_parts, parts)
-	var previous_mid := -1.0
-	if not campaign_polls.is_empty():
-		var last_poll: Dictionary = campaign_polls[campaign_polls.size() - 1]
-		previous_mid = (float(last_poll["low"]) + float(last_poll["high"])) / 2.0
-	var poll := {"date": today, "source": source, "low": int(range_values["low"]), "high": int(range_values["high"]), "likely": str(outlook["likely"]),
-		"could_be": str(outlook["could_be"]), "selected": selected, "previous_mid": previous_mid, "up": str(movers["up"]), "down": str(movers["down"]), "final": final_poll}
-	campaign_polls.append(poll)
-	campaign_last_poll = today
-	campaign_poll_parts = parts
-	return poll
 
 
 # --- Political Capital upkeep (P21 phase A, 2026-11-26) -----------------------------------------------------------------------------------
