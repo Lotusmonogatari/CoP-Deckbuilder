@@ -4261,3 +4261,7 @@ Imported the content team's "Winter and Clinic Topics" package (4 topics, 4 leve
 | Ten lines with invented witnesses ("A retiree tells me…", "As a care worker, I see…") | Rewritten to argue from the bill or to attribute the claim to the group |
 
 Left for Cameron: whether to restore "twenty years"; Duplicitous "I hear…" rumor lines kept (they are rumor by design); transitions are generic to the role; the ST15 committee setting for the two hearings (Finance and Government Administration) was not checked in play; Wave 2 topics. Checks: Quick tier, content tests re-run after the fixes.
+
+## 2026-12-23: Wave 1 follow-ups: four drafted people, the witness rule loosened, "twenty years" stays cut (draft)
+
+Cameron: keep "twenty years" cut. The Care and Welfare Council (BO21) and the Taxpayers' Alliance (BO23) had no people, so four were drafted as opponents, names and genders for Cameron to change: OP144 Hisako Ogimura and OP145 Reiji Kanbara (BO21), OP146 Tadashi Mizusawa and OP147 Yukari Hoshizaki (BO23), seated in the Wave 1 rooms where their organizations are asked about. The 22 "Asked By Organization" entries cleared earlier are restored. For the seven whose organization had people but not in that room, an existing member now sits there too: OP103 in ST616, OP122 in ST619, OP142 in ST621, OP136 and OP118 in ST622, OP119 in ST623. Voice guide: vague witnesses (care workers, families, ministry staff) are allowed; a member of a small named pool ("a minister told me") is not; not applied to lines already written. Quick tier.
