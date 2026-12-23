@@ -4477,8 +4477,10 @@ func _show_staff_profile(staff_id: String) -> void:
 		var flavor := UiKit.line(role_flavor)
 		flavor.name = "StaffRoleFlavor"
 		who.add_child(flavor)
-	who.add_child(UiKit.line(Text.say("staff.profile_cost",
-		{"cost": int(candidate.get("hiring_cost_yen", 0))})))
+	# The hiring cost is only a question before the hire (Cameron, 2026-12-23): a hired person's page leaves it out.
+	if not is_hired:
+		who.add_child(UiKit.line(Text.say("staff.profile_cost",
+			{"cost": int(candidate.get("hiring_cost_yen", 0))})))
 	# UiKit.line forces a full-column minimum width; in this narrower column that pushed the buttons off the right edge,
 	# so let these wrap instead.
 	for label: Node in who.get_children():
