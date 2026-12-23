@@ -2990,92 +2990,56 @@ func _player_party_id() -> String:
 
 ## A fresh run: the `start` documents and the player's own party's are found; no Room files.
 func _codex_start() -> void:
-	codex_found = {}
-	room_files = {}
-	for doc_id: String in Codex.found_at_start(DataDB.library_documents, _player_party_id()):
-		codex_found = Codex.with_found(codex_found, doc_id, venue_today())
-
+	RunCodex._codex_start(self)
 
 func _library_document(doc_id: String) -> Dictionary:
-	for doc: Dictionary in DataDB.library_documents:
-		if str(doc.get("doc_id", "")) == doc_id:
-			return doc
-	return {}
-
+	return RunCodex._library_document(self, doc_id)
 
 ## The documents players can see (no placeholders), in the tab's order.
 func codex_documents() -> Array:
-	return Codex.visible(DataDB.library_documents)
-
+	return RunCodex.codex_documents(self)
 
 ## Adds a document to the Codex (found today, unread). True only when it was newly found.
 func codex_find(doc_id: String) -> bool:
-	if _library_document(doc_id).is_empty() or Codex.is_draft(_library_document(doc_id)) or codex_found.has(doc_id):
-		return false
-	codex_found = Codex.with_found(codex_found, doc_id, venue_today())
-	SaveManager.autosave()
-	return true
-
+	return RunCodex.codex_find(self, doc_id)
 
 ## Finds the `law` documents whose bill has the result they name (called when a law is recorded and when the Library opens).
 func codex_sync_laws() -> void:
-	for doc_id: String in Codex.found_by_laws(DataDB.library_documents, law_statuses()):
-		codex_find(doc_id)
-
+	RunCodex.codex_sync_laws(self)
 
 func codex_state(doc_id: String) -> String:
-	return Codex.state_of(codex_found, doc_id)
-
+	return RunCodex.codex_state(self, doc_id)
 
 ## The Room files shown, newest first, and how many of everything is unread (the Codex tab's count).
 func room_file_ids() -> Array[String]:
-	return Codex.room_file_ids(room_files, tips_held())
-
+	return RunCodex.room_file_ids(self)
 
 func codex_unread_count() -> int:
-	return Codex.unread_count(DataDB.library_documents, codex_found, Codex.room_files_unread(room_files, tips_held()))
-
+	return RunCodex.codex_unread_count(self)
 
 ## Reads a document: clears NEW and pays Balance-free Rules `codex_first_read_xp` once. Returns the XP paid (0 when it was read before).
 func codex_read(doc_id: String) -> int:
-	var result := Codex.with_read(codex_found, doc_id)
-	if not bool(result["first"]):
-		return 0
-	codex_found = result["found"]
-	var xp_paid := int(DataDB.get_rule("codex_first_read_xp", 5))
-	_move_xp(xp_paid)
-	SaveManager.autosave()
-	return xp_paid
-
+	return RunCodex.codex_read(self, doc_id)
 
 ## A Library Documents row by ID, or {}.
 func codex_find_row(doc_id: String) -> Dictionary:
-	return _library_document(doc_id)
-
+	return RunCodex.codex_find_row(self, doc_id)
 
 ## A Room file's stored record ({day, level_id, reading, number, total, read}), or {}.
 func room_file(stage_id: String) -> Dictionary:
-	return (room_files.get(stage_id, {}) as Dictionary).duplicate(true) if room_files.has(stage_id) else {}
-
+	return RunCodex.room_file(self, stage_id)
 
 ## Days a Room file stays (its tip's days left), 0 when it has none.
 func room_file_days_left(stage_id: String) -> int:
-	for tip: Variant in tips_held():
-		var held := tip as Dictionary
-		if str(held.get("kind", "")) == RhetoricTips.STAGE and str(held.get("target", "")) == stage_id:
-			return tip_days_left(held)
-	return 0
-
+	return RunCodex.room_file_days_left(self, stage_id)
 
 ## A day number as the plain date, "YY.MM.DD".
 func day_date_text(day: int) -> String:
-	var date := WeekCalendar.civil_from_days(day)
-	return "%02d.%02d.%02d" % [int(date[0]) % 100, int(date[1]), int(date[2])]
-
+	return RunCodex.day_date_text(self, day)
 
 ## Reading a Room file clears its NEW mark (it never pays XP: it is a receipt for the reference desk's hours).
 func room_file_read(stage_id: String) -> void:
-	room_files = Codex.room_file_read(room_files, stage_id)
+	RunCodex.room_file_read(self, stage_id)
 
 
 ## The reference desk's activity row (Kind research), or {}.
