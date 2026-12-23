@@ -6286,7 +6286,6 @@ func _apply_week_decay() -> void:
 	booster_moved_in_period = {}
 
 
-
 ## Neglect (2026-10-16, Cameron): at the end of a level, every organisation
 ## whose standing did not move at all this level (last_booster_change, which
 ## covers answers, visitors, items and laws alike) drifts `neglect_decay`
@@ -8561,56 +8560,27 @@ func _apply_party_tier_lean(bill_id: String, passed: bool) -> void:
 
 ## The Floor Vote bill the level in progress votes on ({} when it has none).
 func level_bill() -> Dictionary:
-	if level_runner == null:
-		return {}
-	return DataDB.get_floor_vote(str(level_runner.level.get("level_id", "")))
-
+	return RunStance.level_bill(self)
 
 ## Records the lean picked on the Level Intro screen. Ignored for a bill with
 ## nobody on either side to hear it.
 func set_bill_lean(bill_id: String, lean: String) -> void:
-	if bill_id.is_empty() or not BillStance.is_lean(lean):
-		return
-	bill_stance = {"bill_id": bill_id, "lean": lean, "cost": {}, "voted": false}
-	# A topic level draws its rooms' opponents again, now leaning toward the side against the player (BattleSetup.reseat_for_stance).
-	if bill_id.begins_with(DataDB.TOPIC_PREFIX) and level_runner != null:
-		BattleSetup.reseat_for_stance(level_runner.level, level_runner.stages)
-	# A whip fight that plays only against the party's line is decided by the lean just taken (Plays If, 2026-12-15).
-	skip_unplayed_stages()
-
+	RunStance.set_bill_lean(self, bill_id, lean)
 
 func stance_lean() -> String:
-	return str(bill_stance.get("lean", ""))
-
+	return RunStance.stance_lean(self)
 
 ## { "supporters": [...], "opponents": [...] } for the stance's bill. Party
 ## Bodies are left out: they follow your party, not the bill's Law Effects.
 func stance_sides() -> Dictionary:
-	if bill_stance.is_empty():
-		return {"supporters": [], "opponents": []}
-	var bill: Dictionary = DataDB.get_subject(str(bill_stance.get("bill_id", "")))
-	return BillStance.sides(bill, DataDB.law_effects, _party_tier_booster_ids())
-
+	return RunStance.stance_sides(self)
 
 func _party_tier_booster_ids() -> Array:
-	var ids: Array = []
-	for booster: Dictionary in DataDB.boosters:
-		if str(booster.get("tier", "")) == "Party":
-			ids.append(str(booster.get("booster_id", "")))
-	return ids
-
+	return RunStance._party_tier_booster_ids(self)
 
 ## The Balance numbers BillStance.vote() reads.
 func stance_config() -> Dictionary:
-	var balance := DataDB.balance
-	return {
-		"vote_delta": int(balance.get("stance_vote_delta", 0)),
-		"abandoned_penalty": int(balance.get("stance_flip_abandoned_penalty", balance.get("stance_vote_delta", 0))),
-		"recovery_percent": int(balance.get("stance_flip_recovery_percent", 0)),
-		"party_away": int(balance.get("stance_flip_party_support_away", 0)),
-		"party_toward": int(balance.get("stance_flip_party_support_toward", 0)),
-	}
-
+	return RunStance.stance_config(self)
 
 ## A stage's booster tally with the rhetoric rule applied: answers that would
 ## please an organization on the side against your lean count for less. A copy;
@@ -8618,157 +8588,63 @@ func stance_config() -> Dictionary:
 ## The organisations whose backing the player owns (each owned modifier's
 ## trigger organisations). Their tastes in rhetoric show on the battle screen.
 func backed_booster_ids() -> Array[String]:
-	var out: Array[String] = []
-	for mod_id: String in owned_modifiers:
-		for booster_id: String in (DataDB.get_modifier(mod_id).get("trigger_booster_ids", []) as Array):
-			if not out.has(booster_id):
-				out.append(booster_id)
-	return out
-
+	return RunStance.backed_booster_ids(self)
 
 func stance_adjust_tally(tally: Dictionary) -> Dictionary:
-	var lean := stance_lean()
-	if lean.is_empty() or tally.is_empty():
-		return tally
-	return BillStance.adjust_tally(tally, BillStance.other_side(stance_sides(), lean),
-		Levers.whole("stance_other_side_please_percent"))
-
+	return RunStance.stance_adjust_tally(self, tally)
 
 func _stance_bill_name() -> String:
-	return str(DataDB.get_subject(str(bill_stance.get("bill_id", ""))).get("bill_name", ""))
-
+	return RunStance._stance_bill_name(self)
 
 ## Winning a Combat stage in a bill level: the side against your lean loses,
 ## your own side gains. What the far side lost is remembered, because a switch
 ## at the vote can win a quarter of it back.
 func _apply_stance_win_drift() -> void:
-	var lean := stance_lean()
-	if lean.is_empty():
-		return
-	var drift := BillStance.win_drift(stance_sides(), lean, Levers.whole("stance_win_drift"))
-	var cost: Dictionary = bill_stance.get("cost", {})
-	for id: String in drift:
-		var delta := int(drift[id])
-		_under_cause(Text.say("record.cause_stance_drift", {"bill": _stance_bill_name()}),
-			func() -> void: _apply_booster_delta(id, delta))
-		if delta < 0:
-			cost[id] = int(cost.get(id, 0)) - delta
-	bill_stance["cost"] = cost
-
+	RunStance._apply_stance_win_drift(self)
 
 ## Your own vote on the stance's bill: moves its supporters and opponents, and
 ## prices a switch (the side you leave loses more, the side you join wins a
 ## little back, Party support moves). Returns BillStance.vote()'s result, or {}
 ## when there is no stance or it was already applied.
 func apply_stance_vote(choice: String) -> Dictionary:
-	if bill_stance.is_empty() or bool(bill_stance.get("voted", false)):
-		return {}
-	bill_stance["voted"] = true
-	var result := preview_stance_vote(choice)
-	var bill: Dictionary = DataDB.floor_votes.get(str(bill_stance.get("bill_id", "")), {})
-	var vote_cause := Text.say("record.cause_stance_switch" if bool(result.get("flip", false))
-		else "record.cause_stance_vote", {"bill": str(bill.get("bill_name", ""))})
-	for id: String in (result["deltas"] as Dictionary):
-		var moved := int((result["deltas"] as Dictionary)[id])
-		_under_cause(vote_cause, func() -> void: _apply_booster_delta(id, moved))
-	var party_delta := int(result["party_delta"])
-	if party_delta != 0:
-		apply_floor_vote_favorability({str(DataDB.player.get("party", "")): party_delta},
-			Text.say("record.cause_stance_switch", {"bill": str(bill.get("bill_name", ""))}))
-	# Kept on the bill's statute entry so Your Record can show what the vote
-	# itself moved, next to what the outcome did (2026-11-04, Cameron).
-	for law: Dictionary in statute_book:
-		if str(law.get("bill_id", "")) == str(bill_stance.get("bill_id", "")):
-			law["vote_effects"] = (result["deltas"] as Dictionary).duplicate()
-	return result
-
+	return RunStance.apply_stance_vote(self, choice)
 
 ## What voting `choice` would do under the current stance, without doing it
 ## (the vote screen's preview and apply_stance_vote() share this). { } with no
 ## stance.
 func preview_stance_vote(choice: String) -> Dictionary:
-	if bill_stance.is_empty():
-		return {}
-	var bill_id := str(bill_stance.get("bill_id", ""))
-	var bill: Dictionary = DataDB.floor_votes.get(bill_id, {})
-	var own := own_party_id()
-	var disposition := ""
-	for position: Dictionary in bill.get("positions", []):
-		if str(position.get("party_id", "")) == own:
-			disposition = str(position.get("disposition", ""))
-	var result := BillStance.vote(stance_sides(), stance_lean(), choice,
-		bill_stance.get("cost", {}), disposition, stance_config())
-	result["bill_id"] = bill_id
-	return result
-
+	return RunStance.preview_stance_vote(self, choice)
 
 ## What winning a Combat stage would do to the stance's stakeholders, for the
 ## Outcome panel. { } with no stance.
 func stance_drift_preview() -> Dictionary:
-	var lean := stance_lean()
-	if lean.is_empty():
-		return {}
-	return BillStance.win_drift(stance_sides(), lean, Levers.whole("stance_win_drift"))
-
+	return RunStance.stance_drift_preview(self)
 
 ## What LawGate reads: { bill_id: { "result", "day" } } for every decided bill (After Law cells on scenes, events and levels).
 func law_facts() -> Dictionary:
-	return StatuteBook.law_facts(statute_book)
-
+	return RunStance.law_facts(self)
 
 ## bill_id -> "passed"/"failed", for Office Notices and the Ticker.
 func law_statuses() -> Dictionary:
-	return StatuteBook.status_map(statute_book)
-
+	return RunStance.law_statuses(self)
 
 ## Applies Law Effects rows: their Effects cell through the same reward path
 ## shop items and visitors use (boosters, segments, modifiers, items), and
 ## their meta and XP columns as rewards, so Your Record shows the change.
 func _apply_law_effect_rows(rows: Array) -> void:
-	for row: Dictionary in rows:
-		var effects: Variant = row.get("effects")
-		if effects is Array:
-			_apply_reward_entries(effects)
-		var deltas := StatuteBook.meta_deltas(row)
-		var bill_id := str(row.get("bill_id", ""))
-		_cause = Text.say("record.cause_law", {"bill": str(
-			DataDB.floor_votes.get(bill_id, {}).get("bill_name", bill_id))})
-		for name: String in deltas:
-			_apply_meta_reward(name, int(deltas[name]))
-		_cause = ""
-		_move_xp(StatuteBook.xp_delta(row))
-		var fund_delta := StatuteBook.campaign_fund_delta(row)
-		if fund_delta > 0:
-			campaign_fund = int(CampaignOffice.fund_after_income(campaign_fund, fund_delta)["fund"])
-		elif fund_delta < 0:
-			campaign_fund = maxi(0, campaign_fund + fund_delta)
-		var staff_delta := StatuteBook.staff_loyalty_delta(row)
-		if staff_delta != 0:
-			_staff_loyalty_change(StatuteBook.staff_loyalty_who(row), staff_delta)
-
+	RunStance._apply_law_effect_rows(self, rows)
 
 ## Every segment favorability change goes through here, clamped 0-100
 ## (segments.json carries no range of its own).
 func _apply_segment_delta(segment_id: String, delta: int) -> void:
-	if delta == 0:
-		return
-	var before := int(segment_favorability.get(segment_id, 50))
-	var after := clampi(before + delta, 0, 100)
-	segment_favorability[segment_id] = after
-	if after != before:
-		last_segment_change[segment_id] = int(last_segment_change.get(segment_id, 0)) + (after - before)
-
+	RunStance._apply_segment_delta(self, segment_id, delta)
 
 ## A target_delta_list entry's delta, resolved to a real number: null is no
 ## magnitude (0), a plain number passes through, and a {"min","max"} range is
 ## rolled — unseeded, the same as every other range roll in the game
 ## (_roll_range() itself, BattleSetup._opponent_count()).
 func _resolve_delta(delta: Variant) -> int:
-	if delta is Dictionary and (delta as Dictionary).has("min"):
-		return _roll_range(delta)
-	if delta == null:
-		return 0
-	return int(delta)
+	return RunStance._resolve_delta(self, delta)
 
 
 ## Clears the level, on the way back to the Office.
