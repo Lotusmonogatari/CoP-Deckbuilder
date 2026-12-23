@@ -1,12 +1,12 @@
 # Code shape report (draft, a report only: nothing was changed)
 
-Made by `tools/code_shape.py`. 293 scripts, 66,568 lines. Files over 1000 lines: 6. Functions over 100 lines: 26. Private functions nothing else mentions: 1.
+Made by `tools/code_shape.py`. 295 scripts, 66,666 lines. Files over 1000 lines: 6. Functions over 100 lines: 26. Private functions nothing else mentions: 1.
 
 ## Files over the size limit
 
 | Lines | File |
 |---|---|
-| 9673 | scripts/autoload/GameState.gd |
+| 9470 | scripts/autoload/GameState.gd |
 | 5685 | scripts/ui/OfficeScreen.gd |
 | 2351 | scripts/autoload/DataDB.gd |
 | 1967 | scripts/rules/BattleEngine.gd |
@@ -28,11 +28,11 @@ Made by `tools/code_shape.py`. 293 scripts, 66,568 lines. Files over 1000 lines:
 | 143 | _show_staff_profile | scripts/ui/OfficeScreen.gd | 4444 |
 | 135 | _ready | scripts/ui/BattleScreen.gd | 151 |
 | 127 | build_stage_for_slot | scripts/BattleSetup.gd | 154 |
-| 123 | apply_event_choice | scripts/autoload/GameState.gd | 5284 |
+| 123 | apply_event_choice | scripts/autoload/GameState.gd | 5198 |
 | 122 | _on_end_turn | scripts/ui/BattleScreen.gd | 1475 |
 | 120 | _open_draft | scripts/ui/OfficeScreen.gd | 5254 |
 | 120 | _build_week_controls | scripts/ui/OfficeScreen.gd | 595 |
-| 115 | finish_stage | scripts/autoload/GameState.gd | 6848 |
+| 115 | finish_stage | scripts/autoload/GameState.gd | 6645 |
 | 114 | popup_rows | scripts/ui/StaffAssignmentsView.gd | 523 |
 | 113 | _draw | scripts/ui/StyleMarks.gd | 32 |
 | 112 | apply | scripts/rules/SpecialEffects.gd | 74 |

@@ -4345,3 +4345,11 @@ Cameron approved `design/proposals/GAMESTATE_SPLIT_PLAN_2026-12-23.md` (start no
 ## 2026-12-23: Party cue lines no longer name their own party
 
 Cameron: parties shouldn't reference their own name. Fourteen Floor Vote Party Positions cue lines named their own party (BI72 six, BI74 six, BI58 one, BI59 one); each is now in the first person ("we", "our caucus") with the same meaning and stance. The 24 draft cue lines for the amended BI71 to BI74 follow the same rule (`design/proposals/AMENDED_PARTY_CUES_BI71_BI74_2026-12-23.md`). Workbook content: exporter "No errors"; no other checks run.
+
+## 2026-12-23: GameState split, phase 2: hosted events and name awareness
+
+| What | Detail |
+|---|---|
+| **New files** | `scripts/run/RunHosted.gd` (walking tour and dinner) and `scripts/run/RunAwareness.gd` (the two awareness meters, gaffe rolls, Blunder! cards). No behavior change. |
+| **GameState** | One-line forwards with the same names for every function a screen, test or tool calls. 9,672 to 9,469 lines. |
+| **Checks** | Quick tier: the matching GUT tests (hosted, awareness, blunders, accusations, gaffe sense), the hosted, accusation card and campaign click tests, the purity test, the compile check. Full gate not run; planned at the end of phase 3. |

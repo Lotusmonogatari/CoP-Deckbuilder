@@ -2369,135 +2369,49 @@ func _apply_time_decays() -> void:
 # ---------------------------------------------------------------------------
 # Name awareness (2026-10-23, Cameron): two meters, district and national.
 
+## Name awareness lives in scripts/run/RunAwareness.gd (moved 2026-12-23); these forward to it.
 ## Both meters back to their starting values (Balance), for a fresh run.
 func reset_awareness() -> void:
-	gaffe_total = 0
-	blunder_count = 0
-	blunder_cards = []
-	accusations_pending = []
-	blunder_rolls = 0
-	accusation_card = {}
-	accusations_open = []
-	claim_history = {}
-	accusation_counter = 0
-	awareness = {
-		"district": clampi(Levers.whole("awareness_start_district"), 0, awareness_max()),
-		"national": clampi(Levers.whole("awareness_start_national"), 0, awareness_max()),
-	}
-	last_awareness_change = {}
-	awareness_streaks = {}
+	RunAwareness.reset(self)
 
 
 func awareness_max() -> int:
-	return maxi(1, Levers.whole("awareness_maximum"))
+	return RunAwareness.maximum()
 
 
 ## Moves one meter ("district" or "national"), clamped to 0 to the maximum.
 func apply_awareness_delta(meter: String, delta: int) -> void:
-	if delta == 0 or not awareness.has(meter):
-		return
-	var before := int(awareness[meter])
-	var after := clampi(before + delta, 0, awareness_max())
-	awareness[meter] = after
-	if after != before:
-		last_awareness_change[meter] = int(last_awareness_change.get(meter, 0)) + (after - before)
+	RunAwareness.apply_delta(self, meter, delta)
 
 
-## Gaffes still on the counter when a stage ends count against BOTH meters, one
-## point each. A player who clears them before the end loses nothing; a stage
-## lost to gaffes costs the stage's whole gaffe limit.
+## Gaffes still on the counter when a stage ends count against BOTH meters (see RunAwareness).
 func apply_awareness_gaffes(gaffes: int, stage_lost: bool = false) -> void:
-	gaffes = Difficulty.awareness_gaffes(gaffes, DataDB.balance_base, difficulty)
-	if gaffes > 0:
-		# Leftover gaffes add up across the whole run (Cameron, 2026-11-02) and, since P21 phase B, every threshold the total passes is a roll (Blunders):
-		# an awareness check every 30, a Blunder! check every 25.
-		var before := gaffe_total
-		gaffe_total += gaffes
-		for step in Blunders.crossed(before, gaffe_total, Levers.whole("awareness_gaffes_per_roll")):
-			if _blunder_roll(Levers.num("awareness_gaffe_roll_chance")):
-				for meter: String in ["district", "national"]:
-					apply_awareness_delta(meter, -Levers.whole("awareness_gaffe_roll_delta"))
-		for step in Blunders.crossed(before, gaffe_total, Levers.whole("blunder_gaffes_per_roll")):
-			if _blunder_roll(Levers.num("blunder_chance")):
-				_queue_blunder()
-	# A stage lost to gaffes is a Blunder! check of its own.
-	if stage_lost and _blunder_roll(Levers.num("blunder_chance")):
-		_queue_blunder()
+	RunAwareness.apply_gaffes(self, gaffes, stage_lost)
 
 
-## One seeded roll against `chance` (the run's seed and a counter that goes up each time, so a reload gives the same results).
-func _blunder_roll(chance: float) -> bool:
-	blunder_rolls += 1
-	return Blunders.draw(run_seed, blunder_rolls) < chance
-
-
-func _queue_blunder() -> void:
-	blunder_count += 1
-	blunder_cards.append({"id": blunder_count})
-
-
-## The Media Spokesperson who could cancel a Blunder! now: the highest tier among those hired with time in their day (not away on delegated work), as
-## {staff_id, name, tier, price} (the price follows the difficulty); {} when there is none.
+## The Media Spokesperson who could cancel a Blunder! now, as {staff_id, name, tier, price}; {} when there is none.
 func blunder_spokesperson() -> Dictionary:
-	staff_ensure_day()
-	var best := {}
-	for member: Dictionary in staff_members():
-		if str(member["role"]) != DataDB.staff_role_for(DataDB.JOB_BLUNDERS) or staff_blocks_left(str(member["staff_id"])) <= 0:
-			continue
-		if best.is_empty() or int(member["tier"]) > int(best["tier"]):
-			best = member
-	if best.is_empty():
-		return {}
-	return {"staff_id": str(best["staff_id"]), "name": str(DataDB.get_staff(str(best["staff_id"])).get("name", "")), "tier": int(best["tier"]),
-		"price": pc_price(Blunders.cancel_price(int(best["tier"])))}
+	return RunAwareness.spokesperson(self)
 
 
 ## What the first waiting Blunder! would cost in each meter now, with the floor applied: {district, national}.
 func blunder_loss_preview() -> Dictionary:
-	return {"district": Blunders.loss(int(awareness.get("district", 0))), "national": Blunders.loss(int(awareness.get("national", 0)))}
+	return RunAwareness.loss_preview(self)
 
 
 ## Why the spokesperson cannot be asked, or "".
 func blunder_cancel_refusal() -> String:
-	var spokesperson := blunder_spokesperson()
-	if spokesperson.is_empty():
-		return Text.say("blunder.no_spokesperson")
-	if xp < int(spokesperson["price"]):
-		return Text.say("blunder.refuse_pc")
-	return ""
+	return RunAwareness.cancel_refusal(self)
 
 
-## Settles the first waiting Blunder!: cancelled (the spokesperson's price in Political Capital, no awareness lost) or taken (District and National awareness
-## fall, never below the floor). Then the accusation roll: a Scandal! or Rumor! is recorded as pending (phase D shows it). Returns {ok, cancelled, spokesperson,
-## lost_district, lost_national, accusation}.
+## Settles the first waiting Blunder!, cancelled or taken (see RunAwareness). Returns {ok, cancelled, spokesperson, lost_district, lost_national, accusation}.
 func resolve_blunder(cancel: bool) -> Dictionary:
-	if blunder_cards.is_empty():
-		return {"ok": false}
-	var spokesperson := blunder_spokesperson()
-	if cancel and (not blunder_cancel_refusal().is_empty()):
-		return {"ok": false}
-	blunder_cards.remove_at(0)
-	var lost := {"district": 0, "national": 0}
-	if cancel:
-		_move_xp(-int(spokesperson["price"]))
-	else:
-		lost = blunder_loss_preview()
-		apply_awareness_delta("district", -int(lost["district"]))
-		apply_awareness_delta("national", -int(lost["national"]))
-	var kind := Blunders.accusation(cancel, Blunders.draw(run_seed, blunder_rolls + 1), Blunders.draw(run_seed, blunder_rolls + 2))
-	blunder_rolls += 2
-	if not kind.is_empty():
-		accusations_pending.append({"kind": kind, "target": "player", "source": "blunder", "cancelled": cancel, "day": campaign_today()})
-	return {"ok": true, "cancelled": cancel, "spokesperson": str(spokesperson.get("name", "")), "lost_district": int(lost["district"]),
-		"lost_national": int(lost["national"]), "accusation": kind}
+	return RunAwareness.resolve_blunder(self, cancel)
 
 
 ## How far the gaffe total is toward its next awareness check and Blunder! check, for the Office: {total, awareness_at, blunder_at, count}.
 func blunder_progress() -> Dictionary:
-	var awareness_per := maxi(1, Levers.whole("awareness_gaffes_per_roll"))
-	var blunder_per := maxi(1, Levers.whole("blunder_gaffes_per_roll"))
-	return {"total": gaffe_total, "awareness_at": (gaffe_total / awareness_per + 1) * awareness_per, "blunder_at": (gaffe_total / blunder_per + 1) * blunder_per,
-		"count": blunder_count}
+	return RunAwareness.progress(self)
 
 
 # ---------------------------------------------------------------------------
