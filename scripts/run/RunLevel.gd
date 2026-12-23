@@ -126,13 +126,7 @@ static func finish_stage(gs: Node, outcome: String, score: int = 0, boosters: Ar
 		return true
 
 	var stage: Variant = gs.level_runner.current_stage()
-	var stage_hours := TimeClock.units_for_stage(stage)
-	gs.week_overtime += WeekCalendar.overflow(gs.calendar, stage_hours, RunCalendar.calendar_config(gs))
-	gs.calendar = WeekCalendar.advance(gs.calendar, stage_hours, RunCalendar.calendar_config(gs))
-	# The same clock step Office time takes, so backings lapse AND promises
-	# that fell due during the stage are broken now, not at the next event
-	# or week end (mechanics audit, 2026-10-31).
-	gs._advance_clock(stage_hours)
+	_pass_stage_hours(gs, stage)
 	_record_stage_type_result(gs, str(stage.get("stage_id", "")), outcome)
 	if outcome == LevelRunner.WON:
 		RunVoteRead._note_vote_read(gs, str(stage.get("stage_id", "")), win_margins)
@@ -177,51 +171,68 @@ static func finish_stage(gs: Node, outcome: String, score: int = 0, boosters: Ar
 	RunCrisis._check_steering_committee(gs)
 
 	if gs.level_runner.is_finished():
-		gs.last_level_outcome = gs.level_runner.outcome()
-		gs.event_roll_due = true
-
-		# Cooldown counts every completion, win or loss (see the comment on
-		# levels_completed_count) — recorded here regardless of which way
-		# last_level_outcome comes out, right where the level as a whole (not
-		# just the stage just played) is known to be over.
-		var patron_level := DataDB.is_runtime_level(level_id)
-		if not level_id.is_empty() and not patron_level:
-			gs.levels_completed_count += 1
-			gs.level_last_completed_at[level_id] = gs.levels_completed_count
-			gs.level_cleared_units[level_id] = gs.time_units
-
-		# The level has concluded, success or failure: each Supplies item's
-		# Purchase Limit starts counting again, and level buffs run out.
-		_conclude_level_items(gs)
-
-		# Laws with an "each level" effect pay out at the end of every level
-		# after the one that passed them, win or loss (Law Effects tab).
-		RunStance._apply_law_effect_rows(gs, StatuteBook.ongoing_effects(
-			gs.statute_book, DataDB.law_effects, gs.levels_completed_count))
-
-		if gs.last_level_outcome == LevelRunner.WON:
-			gs._cause = Text.say("record.cause_level_win")
-			_pay_level_rewards(gs)
-			_apply_level_bonus_win(gs, gs.level_runner.level)
-			gs._cause = ""
-			if not level_id.is_empty() and not patron_level and not DecisionScenes.is_ad_hoc_level_id(level_id):
-				gs.levels_cleared[level_id] = int(gs.levels_cleared.get(level_id, 0)) + 1
-		if patron_level:
-			RunPatron._conclude_patron_level(gs)
-		RunParties.record_absent_vote_if_lost_act(gs)
-
-		# A special level, once played (win or lose), is done until its trigger
-		# comes round again; after an ordinary level, any special level that is
-		# due is forced in next.
-		var finished_trigger := SpecialLevels.trigger_of(DataDB.get_level(level_id))
-		if not finished_trigger.is_empty():
-			gs.special_levels.erase(finished_trigger)
-		elif not RunCrisis.due_special_levels(gs).is_empty():
-			gs.special_forced = true
+		_conclude_level(gs, level_id)
 		SaveManager.autosave(true)
 		return true
 	SaveManager.autosave(true)
 	return false
+
+
+## The hours a stage takes: overtime first, then the calendar, then the clock everything else counts by.
+static func _pass_stage_hours(gs: Node, stage: Dictionary) -> void:
+	var stage_hours := TimeClock.units_for_stage(stage)
+	gs.week_overtime += WeekCalendar.overflow(gs.calendar, stage_hours, RunCalendar.calendar_config(gs))
+	gs.calendar = WeekCalendar.advance(gs.calendar, stage_hours, RunCalendar.calendar_config(gs))
+	# The same clock step Office time takes, so backings lapse AND promises
+	# that fell due during the stage are broken now, not at the next event
+	# or week end (mechanics audit, 2026-10-31).
+	gs._advance_clock(stage_hours)
+
+
+## Everything that happens once, when the last stage of a level is over: its cooldown, its items, the laws that pay each
+## level, the win rewards, and which special level comes next.
+static func _conclude_level(gs: Node, level_id: String) -> void:
+	gs.last_level_outcome = gs.level_runner.outcome()
+	gs.event_roll_due = true
+
+	# Cooldown counts every completion, win or loss (see the comment on
+	# levels_completed_count) — recorded here regardless of which way
+	# last_level_outcome comes out, right where the level as a whole (not
+	# just the stage just played) is known to be over.
+	var patron_level := DataDB.is_runtime_level(level_id)
+	if not level_id.is_empty() and not patron_level:
+		gs.levels_completed_count += 1
+		gs.level_last_completed_at[level_id] = gs.levels_completed_count
+		gs.level_cleared_units[level_id] = gs.time_units
+
+	# The level has concluded, success or failure: each Supplies item's
+	# Purchase Limit starts counting again, and level buffs run out.
+	_conclude_level_items(gs)
+
+	# Laws with an "each level" effect pay out at the end of every level
+	# after the one that passed them, win or loss (Law Effects tab).
+	RunStance._apply_law_effect_rows(gs, StatuteBook.ongoing_effects(
+		gs.statute_book, DataDB.law_effects, gs.levels_completed_count))
+
+	if gs.last_level_outcome == LevelRunner.WON:
+		gs._cause = Text.say("record.cause_level_win")
+		_pay_level_rewards(gs)
+		_apply_level_bonus_win(gs, gs.level_runner.level)
+		gs._cause = ""
+		if not level_id.is_empty() and not patron_level and not DecisionScenes.is_ad_hoc_level_id(level_id):
+			gs.levels_cleared[level_id] = int(gs.levels_cleared.get(level_id, 0)) + 1
+	if patron_level:
+		RunPatron._conclude_patron_level(gs)
+	RunParties.record_absent_vote_if_lost_act(gs)
+
+	# A special level, once played (win or lose), is done until its trigger
+	# comes round again; after an ordinary level, any special level that is
+	# due is forced in next.
+	var finished_trigger := SpecialLevels.trigger_of(DataDB.get_level(level_id))
+	if not finished_trigger.is_empty():
+		gs.special_levels.erase(finished_trigger)
+	elif not RunCrisis.due_special_levels(gs).is_empty():
+		gs.special_forced = true
 
 
 ## Wins/losses for this stage_id, lazily bucketed.

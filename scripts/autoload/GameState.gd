@@ -1001,6 +1001,16 @@ func reset_meta() -> void:
 ## Every crisis trigger back to its rest state, and the lifetime counters
 ## back to zero, for a fresh run.
 func reset_crisis_triggers() -> void:
+	_reset_calendar_and_campaign()
+	_reset_capital_uses_and_polls()
+	_reset_events_and_venues()
+	_reset_promises_and_counters()
+	_reset_bills_and_patrons()
+	DataDB.clear_runtime()
+
+
+## The clock, the week, the dues, awareness and the election campaign (its staff, venues, banners and scenes).
+func _reset_calendar_and_campaign() -> void:
 	town_hall_active = false
 	steering_committee_active = false
 	time_units = 0
@@ -1029,6 +1039,10 @@ func reset_crisis_triggers() -> void:
 	campaign_challenges = []
 	campaign_favors = []
 	van_speech_done = false
+
+
+## What Political Capital has bought so far (its repeat prices and holds), and the selection, poll and election results.
+func _reset_capital_uses_and_polls() -> void:
 	trims_done = 0
 	staff_mentored = {}
 	mentoring_uses = 0
@@ -1050,6 +1064,10 @@ func reset_crisis_triggers() -> void:
 	campaign_poll_late = 0
 	campaign_office_opened_on = -1
 	election_results = []
+
+
+## Events, Decision! scenes, the run's seed, and what the Capitol venues and the Library remember.
+func _reset_events_and_venues() -> void:
 	event_last_at = {}
 	event_fire_log = {}
 	discovered_levels = []
@@ -1073,6 +1091,10 @@ func reset_crisis_triggers() -> void:
 	codex_found = {}
 	room_files = {}
 	held_tips = []
+
+
+## Promises, timed bonuses, special levels, alerts and the lifetime counters.
+func _reset_promises_and_counters() -> void:
 	promises = []
 	promises_broken_unseen = []
 	promise_serial = 0
@@ -1091,6 +1113,10 @@ func reset_crisis_triggers() -> void:
 	lifetime_gaffes = 0
 	stages_lost_to_gaffes = 0
 	gaffe_penalty_applied = false
+
+
+## Bills passed or influenced, the laws on the books, and everything about patron bills and drafts.
+func _reset_bills_and_patrons() -> void:
 	bills_flipped_by_influence = []
 	statute_book = []
 	patron_requests = {}
@@ -1103,7 +1129,6 @@ func reset_crisis_triggers() -> void:
 	last_draft_at = -1
 	bill_assist = BillAssist.empty()
 	patron_news = {}
-	DataDB.clear_runtime()
 
 
 ## Every Staff role back to vacant, every firing forgotten, and recruitment
