@@ -4763,89 +4763,28 @@ func settle_weekly_directive() -> Array[String]:
 ## What the awareness effects take off the base dues (National Awareness at 80
 ## or more). Filled in with the Awareness Effects tab; nothing yet.
 func _dues_reduction() -> int:
-	return AwarenessEffects.dues_reduction(DataDB.awareness_effects, awareness)
-
+	return RunWeekEnd._dues_reduction(self)
 
 ## Starting support a room gets from awareness (State rows), for BattleSetup.
 func awareness_start_bonus(stage_id: String) -> int:
-	return AwarenessEffects.stage_start_bonus(DataDB.awareness_effects, awareness, stage_id)
-
-
-## At each week end, once the dues are settled: standing, XP and coupons the
-## awareness meters earn or cost. Returns lines for the popup (Text rows).
-## What the last week-end name-recognition pass did to standing, for the report to draw by amount: [{"amount", "ids", "line"}].
-var awareness_standing_report: Array = []
-
+	return RunWeekEnd.awareness_start_bonus(self, stage_id)
 
 func _apply_awareness_week_end() -> Array[String]:
-	var lines: Array[String] = []
-	awareness_standing_report = []
-	var result := AwarenessEffects.week_end(DataDB.awareness_effects, awareness, awareness_streaks, _month_key(), awareness_paid_months)
-	awareness_streaks = result["streaks"]
-	for paid: Variant in result["monthly"]:
-		awareness_paid_months[str(paid)] = _month_key()
-	for entry: Dictionary in result["applied"]:
-		var effect: Dictionary = entry["effect"]
-		var amount := int(entry["amount"])
-		match str(effect.get("effect_type", "")):
-			AwarenessEffects.STANDING_CHANGE:
-				var names: Array[String] = []
-				for id: String in _awareness_standing_targets(effect):
-					_under_cause(Text.say("record.cause_awareness"),
-						func() -> void: _apply_booster_delta(id, amount))
-					names.append(str(DataDB.get_booster(id).get("name_en", id)))
-				if not names.is_empty():
-					var standing_line := Text.say("awareness.week_standing",
-						{"names": ", ".join(PackedStringArray(names)), "count": amount})
-					lines.append(standing_line)
-					awareness_standing_report.append({"amount": amount, "ids": _awareness_standing_targets(effect), "line": standing_line})
-			AwarenessEffects.XP_CHANGE:
-				_move_xp(amount)
-				lines.append(Text.say("awareness.week_xp", {"count": amount}))
-			AwarenessEffects.FREE_TRAINING_COUPON:
-				if _give_training_coupons(amount):
-					lines.append(Text.say("awareness.week_coupon"))
-	return lines
-
+	return RunWeekEnd._apply_awareness_week_end(self)
 
 ## The organization ids a STANDING_CHANGE row hits: named ids, or every
 ## organization of a tier ("TIER:National").
 func _awareness_standing_targets(effect: Dictionary) -> Array[String]:
-	var found: Array[String] = []
-	for target: String in AwarenessEffects.targets_of(effect):
-		if target.begins_with("TIER:"):
-			for booster: Dictionary in DataDB.boosters:
-				if str(booster.get("tier", "")) == target.substr(5):
-					found.append(str(booster.get("booster_id", "")))
-		else:
-			found.append(target)
-	return found
-
+	return RunWeekEnd._awareness_standing_targets(self, effect)
 
 ## Adds Training Session Coupons (Rules: training_coupon_item) up to the item's own stack cap.
 func _give_training_coupons(count: int) -> bool:
-	var coupon := str(DataDB.get_rule("training_coupon_item", ""))
-	var item := DataDB.get_shop_item(coupon)
-	if item.is_empty() or count <= 0:
-		return false
-	var cap := int(item.get("stack_cap", 5)) if item.get("stack_cap") != null else 5
-	var before := int(inventory.get(coupon, 0))
-	inventory[coupon] = mini(cap, before + count)
-	return int(inventory[coupon]) > before
-
+	return RunWeekEnd._give_training_coupons(self, count)
 
 ## What the party is owed at this week's end: { week_dues, owed (carried),
 ## total, funds }. Shown above the week button.
 func dues_preview() -> Dictionary:
-	var cfg := PartyDues.settings(DataDB.balance, funds_limit())
-	var week_dues := PartyDues.week_dues(cfg, int(meta.get("Party support", 0)),
-		week_funds_earned, _dues_reduction())
-	# The first weeks of a run owe nothing (Balance "Dues Holiday Weeks"; Campaign Pressure sets it).
-	if Difficulty.dues_holiday(int(calendar.get("week", 0)), Levers.whole("dues_holiday_weeks")):
-		week_dues = 0
-	return {"week_dues": week_dues, "owed": dues_balance, "total": week_dues + dues_balance,
-		"funds": int(meta.get("Funds", 0))}
-
+	return RunWeekEnd.dues_preview(self)
 
 ## What going home will cost and pay (panel P4, 2026-11-17), worked out with the very
 ## functions that settle the week (PartyDues.settle and overdue_penalties and party_backings,
@@ -4858,195 +4797,46 @@ func dues_preview() -> Dictionary:
 ##   penalties: PartyDues.overdue_penalties for what stays owed ({} when nothing is owed)
 ##   withdrawn: names of the party's backings that would be withdrawn
 func week_end_preview() -> Dictionary:
-	var cfg := PartyDues.settings(DataDB.balance, funds_limit())
-	var due := dues_preview()
-	var support := int(meta.get("Party support", 0))
-	var reduction := _dues_reduction()
-	var holiday := Difficulty.dues_holiday(int(calendar.get("week", 0)), Levers.whole("dues_holiday_weeks"))
-	var base_full := PartyDues.base_dues(cfg, support, 0)
-	var base_after := PartyDues.base_dues(cfg, support, reduction)
-	var share := maxi(0, PartyDues.week_dues(cfg, support, week_funds_earned, reduction) - base_after)
-	var settled := PartyDues.settle(int(due["total"]), int(due["funds"]))
-	var penalties := PartyDues.overdue_penalties(cfg, int(settled["owed"]))
-	var withdrawn: Array[String] = []
-	if int(settled["owed"]) > 0:
-		for mod_id: String in PartyDues.party_backings(owned_modifiers, DataDB.modifiers, DataDB.boosters):
-			withdrawn.append(str(DataDB.get_modifier(mod_id).get("name_en", mod_id)))
-	# The confirmed staff day settles before wages and may move Funds.
-	var staff_funds := 0
-	if staff_day_confirmed and not staff_day_pool.is_empty() and not staff_members().is_empty():
-		staff_funds = int((staff_projection()["meta"] as Dictionary).get("Funds", 0))
-	var entries: Array = []
-	for member: Dictionary in staff_members():
-		var id := str(member["staff_id"])
-		entries.append({"staff_id": id, "name": str(DataDB.get_staff(id).get("name", id)), "primary": member["primary"],
-			"loyalty": staff_loyalty_of(id), "wage": staff_wage_of(id), "raised": bool(staff_raise_pay.get(id, false))})
-	# The same functions the week end uses, in the same order (WeekPayments).
-	var payments := WeekPayments.build(int(due["total"]), dues_balance, int(due["funds"]), staff_funds, entries)
-	var wage_result := {"spent": int(payments["wages_paid"]), "missed": payments["unpaid"]}
-	var wages_total := int(payments["wages_total"])
-	var funds_before_wages := int(due["funds"]) - int(settled["paid"]) + staff_funds
-	return {
-		"dues": {"base": 0 if holiday else base_after, "share": 0 if holiday else share, "earned": week_funds_earned,
-			"relief": 0 if holiday else base_full - base_after,
-			"limit": int(cfg["max_per_week"]) if not holiday and PartyDues.is_capped(cfg, support, week_funds_earned) else 0,
-			"week_dues": int(due["week_dues"]), "carried": dues_balance, "total": int(due["total"]),
-			"paid": int(settled["paid"]), "owed": int(settled["owed"]), "holiday": holiday},
-		"staff": {"wages": wages_total, "count": entries.size(), "wages_paid": int(wage_result["spent"]),
-			"wages_missed": (wage_result["missed"] as Array).size(), "funds_before_wages": funds_before_wages},
-		"funds": {"now": int(due["funds"]), "after": funds_before_wages - int(wage_result["spent"])},
-		"short": int(settled["owed"]), "penalties": penalties, "withdrawn": withdrawn,
-		"payments": payments,
-	}
-
+	return RunWeekEnd.week_end_preview(self)
 
 ## Pays the party at the week's end with whatever Funds there are. Anything
 ## unpaid rolls over; an unpaid week costs Party support, withdraws the
 ## party's backings, and applies the scaled overdue penalties.
 ## Returns { week_dues, carried, total, paid, owed, penalized, withdrawn }.
 func _settle_dues() -> Dictionary:
-	var cfg := PartyDues.settings(DataDB.balance, funds_limit())
-	var preview := dues_preview()
-	var settled := PartyDues.settle(int(preview["total"]), int(preview["funds"]))
-	var report := {"week_dues": int(preview["week_dues"]), "carried": dues_balance,
-		"total": int(preview["total"]), "paid": int(settled["paid"]),
-		"owed": int(settled["owed"]), "penalized": false, "withdrawn": []}
-	var cause := Text.say("record.cause_dues")
-	if int(settled["paid"]) > 0:
-		# Paying the party is not "spending Funds" to the Standing Links.
-		_links_suspended = true
-		_under_cause(cause, func() -> void: _apply_meta_reward("Funds", -int(settled["paid"])))
-		_links_suspended = false
-	dues_balance = int(settled["owed"])
-	week_funds_earned = 0
-	if dues_balance <= 0:
-		return report
-
-	var penalties := PartyDues.overdue_penalties(cfg, dues_balance)
-	report["penalized"] = true
-	report["penalties"] = penalties
-	_under_cause(cause, func() -> void:
-		_apply_meta_reward("Party support", -int(penalties["party_support"]))
-		_apply_booster_delta(str(DataDB.get_rule("party_dues_hq_organization", "")), -int(penalties["hq"]))
-		_apply_booster_delta(str(DataDB.get_rule("party_dues_selection_organization", "")), -int(penalties["selection"])))
-	var own_party := str(DataDB.player.get("party", ""))
-	for party: Dictionary in DataDB.parties:
-		var party_name := str(party.get("name", ""))
-		if not party_name.is_empty() and party_name != own_party:
-			_apply_party_delta(party_name, int(penalties["other_parties"]))
-	var withdrawn: Array = []
-	for mod_id: String in PartyDues.party_backings(owned_modifiers, DataDB.modifiers, DataDB.boosters):
-		owned_modifiers.erase(mod_id)
-		modifier_expires.erase(mod_id)
-		withdrawn.append(str(DataDB.get_modifier(mod_id).get("name_en", mod_id)))
-	report["withdrawn"] = withdrawn
-	return report
-
+	return RunWeekEnd._settle_dues(self)
 
 ## Decay at a week's end, in bigger steps (Week Decay Multiplier) because a
 ## week is about two and a half levels. Replaces the per-hour decay interval
 ## (Balance "Decay Interval", now 0).
 func _apply_week_decay() -> void:
-	_decay_scale = maxf(0.0, Levers.num("week_decay_multiplier"))
-	_decaying = true
-	_apply_neglect_decay()
-	_apply_standing_decay()
-	_apply_meta_decay()
-	_decaying = false
-	_decay_scale = 1.0
-	booster_moved_in_period = {}
-
+	RunWeekEnd._apply_week_decay(self)
 
 ## Neglect (2026-10-16, Cameron): at the end of a level, every organisation
 ## whose standing did not move at all this level (last_booster_change, which
 ## covers answers, visitors, items and laws alike) drifts `neglect_decay`
 ## points toward its own starting standing. Standing has to be maintained.
 func _apply_neglect_decay() -> void:
-	var step := int(DataDB.booster_standing.get("neglect_decay", 0))
-	if step <= 0:
-		return
-	step = maxi(1, roundi(step * _decay_scale))
-	var default_start := int(DataDB.booster_standing.get("start", 30))
-	var touched := booster_moved_in_period.keys()
-	for held: Variant in decay_holds:
-		if str(held).begins_with("org:"):
-			touched.append(str(held).substr(4))   # a held organization does not drift either
-	var starts := {}
-	for booster: Dictionary in DataDB.boosters:
-		var own_start: Variant = booster.get("starting_standing")
-		starts[str(booster.get("booster_id"))] = default_start if own_start == null else int(own_start)
-	for booster_id: String in booster_standing.keys():
-		if touched.has(booster_id):
-			continue
-		var now := int(booster_standing[booster_id])
-		var target := BoosterStanding.decayed(now, int(starts.get(booster_id, default_start)), step)
-		if target != now:
-			_links_suspended = true
-			_under_cause(Text.say("record.cause_neglect"),
-				func() -> void: _apply_booster_delta(booster_id, target - now))
-			_links_suspended = false
-
+	RunWeekEnd._apply_neglect_decay(self)
 
 ## Meta values that carry a Decay Percent on the Sanban tab (Reputation and
 ## Constituency support today) settle back toward the protagonist's starting
 ## value by that percent of the distance (at least 1 point) at the end of
 ## every level (2026-10-18, balance audit: they sat at 100 from level 40).
 func _apply_meta_decay() -> void:
-	var starts := BattleSetup.starting_meta_for(DataDB.player)
-	for variable: Dictionary in DataDB.sanban:
-		var percent: Variant = variable.get("decay_percent")
-		if percent == null:
-			continue
-		var name := str(variable.get("name_en", ""))
-		if decay_holds.has("meter:" + name):
-			continue
-		var now := int(meta.get(name, 0))
-		var target := BoosterStanding.decayed_percent(now, int(starts.get(name, now)), float(percent) * _decay_scale)
-		if target != now:
-			_links_suspended = true
-			_cause = Text.say("record.cause_decay")
-			_apply_meta_reward(name, target - now)
-			_cause = ""
-			_links_suspended = false
-
+	RunWeekEnd._apply_meta_decay(self)
 
 ## Every organization settles back toward its starting standing by its own
 ## Decay Percent of the distance (the Boosters tab; blank falls back to
 ## booster_standing.json's decay_percent). Triggers no Standing Links.
 func _apply_standing_decay() -> void:
-	var default_percent := float(DataDB.booster_standing.get("decay_percent", 0))
-	var default_start := int(DataDB.booster_standing.get("start", 30))
-	for booster: Dictionary in DataDB.boosters:
-		var id := str(booster.get("booster_id", ""))
-		if not booster_standing.has(id) or decay_holds.has("org:" + id):
-			continue
-		var own_start: Variant = booster.get("starting_standing")
-		var own_percent: Variant = booster.get("decay_percent")
-		var now := int(booster_standing[id])
-		var target := BoosterStanding.decayed_percent(now,
-			default_start if own_start == null else int(own_start),
-			(default_percent if own_percent == null else float(own_percent)) * _decay_scale)
-		if target != now:
-			_links_suspended = true
-			_under_cause(Text.say("record.cause_decay"),
-				func() -> void: _apply_booster_delta(id, target - now))
-			_links_suspended = false
-
+	RunWeekEnd._apply_standing_decay(self)
 
 ## The five parties the player isn't in, back to where party_standing.json
 ## starts them. The player's own party is never in here — see
 ## party_favorability()'s own comment.
 func reset_party_standing() -> void:
-	party_standing = {}
-	last_party_change = {}
-
-	var start := int(DataDB.party_standing.get("start", 50))
-	var own_party := str(DataDB.player.get("party", ""))
-	for party: Dictionary in DataDB.parties:
-		var name := str(party.get("name", ""))
-		if not name.is_empty() and name != own_party:
-			party_standing[name] = start
-
+	RunWeekEnd.reset_party_standing(self)
 
 ## Every segment back to its own "Initial Favorability %" from the workbook.
 ## Unlike booster_standing, there's no hand-written config file for this —
@@ -5054,13 +4844,13 @@ func reset_party_standing() -> void:
 ## is nothing left for a config file to add. 50 is the fallback only for a
 ## segment row that somehow has no value at all.
 func reset_segment_favorability() -> void:
-	segment_favorability = {}
-	last_segment_change = {}
+	RunWeekEnd.reset_segment_favorability(self)
 
-	for segment: Dictionary in DataDB.segments:
-		var segment_id := str(segment.get("segment_id"))
-		var start: Variant = segment.get("initial_favorability_pct")
-		segment_favorability[segment_id] = int(start) if start != null else 50
+
+## At each week end, once the dues are settled: standing, XP and coupons the
+## awareness meters earn or cost. Returns lines for the popup (Text rows).
+## What the last week-end name-recognition pass did to standing, for the report to draw by amount: [{"amount", "ids", "line"}].
+var awareness_standing_report: Array = []
 
 
 ## The tier of the primary Policy Research Assistant; -1 when none is hired.
