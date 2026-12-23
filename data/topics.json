@@ -581,5 +581,49 @@
     "case_against": "A permit by ancestry sits uneasily with equal treatment, crowds the same shifts and rents that wage-earners already carry, and a new preference touches what is settled for others.",
     "who_gains": "Refiners, shippers and importers, port and factory towns, and shoppers who buy goods the country does not grow.",
     "who_pays": "Wage-earners who compete for the same shifts, the port-town housing budget, and the permit office that must run a second lane."
+  },
+  {
+    "topic_id": "TP54",
+    "name": "Winter Heating Allowance for Seniors",
+    "description": "Seniors on fixed pensions in Asahikawa, Nayoro and Horokanai stretch every oil tank through the frost, and a seasonal heating allowance with a simple form would help them keep the stove lit.",
+    "room": "Town hall",
+    "stakeholders_override": "BO21+; BO06+; BO04+; BO23-",
+    "case_for": "Seniors on fixed pensions should not have to choose between heat and food, and a simple seasonal allowance with a short form eases the strain fast.",
+    "case_against": "An allowance paid every winter costs taxpayers whatever oil costs, may reach households that need it less, and does nothing about old homes that leak heat.",
+    "who_gains": "Seniors on fixed pensions, care workers and small snow towns.",
+    "who_pays": "Taxpayers and the national budget, every winter."
+  },
+  {
+    "topic_id": "TP55",
+    "name": "Fees for Trails, Huts and Rescue",
+    "description": "Hikers use the Daisetsuzan trails while rescue costs fall on the village, so the Assembly weighs a visitor fee for trails, huts, rescue and rangers.",
+    "room": "Lobbyist meeting",
+    "stakeholders_override": "BO30+; BO04+; BO26-; BO11-",
+    "case_for": "Visitors who use trails and huts should help pay for rescue and upkeep, so small villages are not left carrying the cost alone.",
+    "case_against": "A fee keeps out students and modest families, hikers already spend in town, and nothing guarantees the money reaches the trail.",
+    "who_gains": "Hut keepers, rescue volunteers and villages with small budgets.",
+    "who_pays": "Hikers, especially young and modest travelers."
+  },
+  {
+    "topic_id": "TP56",
+    "name": "Greener Winter Resorts",
+    "description": "Public grants would help winter resorts adopt storage ponds, efficient heating and snow-saving practices, tied to environmental standards, so snowmaking and fuel use strain streams less.",
+    "room": "Lobbyist meeting",
+    "stakeholders_override": "BO16+; BO10+; BO30+; BO05-; BO23-",
+    "case_for": "Grants for cleaner technology and better practices let resorts keep winter jobs while easing the strain on streams and fuel.",
+    "case_against": "Grants spend public money on private resorts, and hard limits or standards could cost the jobs they mean to save, when operators could pay for their own upgrades.",
+    "who_gains": "Resort towns and winter workers, and the downstream farms and streams.",
+    "who_pays": "Taxpayers, and resort operators who must meet the environmental standards."
+  },
+  {
+    "topic_id": "TP57",
+    "name": "Weekend and Evening Pediatric Clinic Hours",
+    "description": "Extend pediatric hours on weekends and evenings at town clinics, so families in places like Kitami and Rumoi are not left waiting out a fever.",
+    "room": "Hearing",
+    "stakeholders_override": "BO12+; BO21+; BO04+; BO09-; BO23-",
+    "case_for": "Families should be able to see a pediatrician near home on weekends and evenings instead of waiting out a fever or driving an hour.",
+    "case_against": "Clinic staff are already stretched, weekend pay costs money, and an hours rule could push small clinics to close.",
+    "who_gains": "Parents and young children in small towns.",
+    "who_pays": "Clinics, town budgets and the staff who work the extra shifts."
   }
 ]

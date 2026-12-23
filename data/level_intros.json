@@ -2503,5 +2503,25 @@
     "level_id": "LV196",
     "role": "District Representative",
     "cue_text": "The sponsors are counting votes. Every colleague you convince is one more."
+  },
+  {
+    "level_id": "LV197",
+    "role": "District Representative",
+    "cue_text": "Cold snaps are coming to Asahikawa and Nayoro, and seniors are counting their oil tanks. Hear the town first."
+  },
+  {
+    "level_id": "LV198",
+    "role": "District Representative",
+    "cue_text": "Hikers climb the Daisetsuzan ridge while the village pays the rescue bill. Should visitors share the cost?"
+  },
+  {
+    "level_id": "LV199",
+    "role": "District Representative",
+    "cue_text": "The snow cannons above Furano are drinking the stream, and the old boilers in Jōzankei are eating the budget. Where do we begin?"
+  },
+  {
+    "level_id": "LV200",
+    "role": "District Representative",
+    "cue_text": "Closing bell at five, fever at nine. Clinic hours are the question in front of you, and the towns are watching."
   }
 ]

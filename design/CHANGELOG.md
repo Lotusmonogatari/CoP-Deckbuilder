@@ -4247,3 +4247,17 @@ Cameron's wording: the mentoring pop-up reads "You sat down with {name}. If you 
 ## 2026-12-23: Pep talk costs 2 times more each use (draft)
 
 Cameron asked for the mentoring rule on pep talks, at 2 times. Each pep talk in a run multiplies the next one's Political Capital price by Balance `Pep Talk Cost Multiplier` (2: 60, 120, 240; counted over the whole run, saved as `pep_talk_uses`). Checked: `test_pc_sinks` (9).
+
+## 2026-12-23: Wave 1 topic package imported and improved: TP54 to TP57, LV197 to LV200 (draft)
+
+Imported the content team's "Winter and Clinic Topics" package (4 topics, 4 levels, 12 stages, 144 Player Cues, 72 Opponent Cues, 48 Stage Questions, 16 transition lines, room casts). Assessment and fixes:
+
+| Finding | Fix |
+|---|---|
+| ST614 (first stage, asks for two speakers) had nobody in its transition cast | Added OP103 and OP122 with a line each (TC1484, TC1485; TD4345, TD4346) |
+| Seven speakers (OP39, OP97, OP137, OP140, OP136, OP49, OP93) had only one transition line | Wrote each a second line in the same room (TD4347 to TD4353) |
+| 22 stage questions named an asking organization with nobody from it in the room (Care and Welfare Council and Taxpayers' Alliance have no characters at all) | Cleared Asked By Organization on those 22, so the usual rotation picks the asker |
+| "Twenty years" frozen park budget in six cues (flagged by the team) | Dated figure cut: the budget is "frozen" or "has not moved"; Cameron can restore it |
+| Ten lines with invented witnesses ("A retiree tells me…", "As a care worker, I see…") | Rewritten to argue from the bill or to attribute the claim to the group |
+
+Left for Cameron: whether to restore "twenty years"; Duplicitous "I hear…" rumor lines kept (they are rumor by design); transitions are generic to the role; the ST15 committee setting for the two hearings (Finance and Government Administration) was not checked in play; Wave 2 topics. Checks: Quick tier, content tests re-run after the fixes.
