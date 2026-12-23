@@ -1,6 +1,6 @@
-# Plan: shrinking `scripts/autoload/GameState.gd` (draft, waiting for Cameron's "go")
+# Plan: shrinking `scripts/autoload/GameState.gd` (draft)
 
-**Nothing in this plan has been done.** It is over the 150-line rule, so it is outlined first.
+**Approved by Cameron 2026-12-23** (start now, phase by phase; folder `scripts/run/`; keep the forwarding functions for now, decide later). Phase 0 (baseline) and Phase 1 (the lobbyist trade pilot) are done; see "Progress" at the end.
 
 ## The problem
 
@@ -71,3 +71,12 @@ Smaller files to read and to change, one system per file, tests that point at on
 1. Is a no-behavior-change refactor of this size worth the usage now, or after the content freeze?
 2. Folder name `scripts/run/` (my suggestion) or another?
 3. Should the forwards stay permanently, or be removed in the later step?
+
+## Progress
+
+| Phase | Result |
+|---|---|
+| 0 Baseline | Full gate run 2026-12-23: the click tests and the three text sweeps passed; three unit-test failures from the Wave imports were found and fixed (see CHANGELOG). |
+| 1 Lobbyist trade | Done. `scripts/run/RunTrade.gd` (about 130 lines) holds the logic; `GameState` keeps three one-line forwards (`current_trade`, `conclude_trade_without_deal`, `conclude_trade_deal`), so no screen, test or tool changed. `GameState.gd` went from 9,771 to 9,672 lines. The three private helpers (`_patron_kind`, `_bill_positions`, `_refresh_vote_stage`) were used only inside the section and moved with it. Tests: `test_lobbyist_trade` 23 pass, the trade click test passes, `test_rules_stay_pure` passes, compile check 770 scripts 0 failed. |
+
+**What the pilot showed:** the pattern works, but the saving per section is modest while the forwards stay (about 100 lines for a 164-line section). The big drop comes only when the forwards go (the "later step"). Moved functions reach back into `GameState` for its private helpers (`_apply_booster_delta`, `_apply_meta_reward`, `_move_xp`), so a bigger section pulls those helpers into the move or makes them public first. A rule for later phases: move a helper with the first section that needs it.

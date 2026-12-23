@@ -242,3 +242,4 @@ How the code is organised (autoloads, the rules-versus-screens split, the battle
 - Waves 3 and 4 imported: TP62 to TP70, LV205 to LV217, BI71 to BI74; opponents OP154 to OP159 (2026-12-23, Cameron; branch `claude/clever-goodall-aagrc8`)
 - BI74 wording, character art imported lossy at q90 (pack 585 MB to 306 MB), economy map refreshed, `tools/code_shape.py` and `tools/lint.sh`, GameState split plan (2026-12-23, Cameron; branch `claude/clever-goodall-aagrc8`)
 - A bill's own member-visit pair (ST392/ST393) found by Mode in the data check; LV132 warning gone (2026-12-23, Cameron; branch `claude/clever-goodall-aagrc8`)
+- Wave import test failures fixed; GameState split started with the lobbyist trade in `scripts/run/RunTrade.gd` (2026-12-23, Cameron; branch `claude/clever-goodall-aagrc8`)

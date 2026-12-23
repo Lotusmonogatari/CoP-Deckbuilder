@@ -4327,3 +4327,13 @@ The full gate (`tools/verify.sh`) after the Waves 3 and 4 merge had one failing 
 | **The committee has no taste** (`test_party_bodies`) | Two new questions asked by the committee (S11683, S11796) pushed its Earnest score to the edge (0.25). S11683's Earnest grade changed from S to M, a draft change for Cameron to review. |
 
 Checks: Quick tier. The three failing test files now pass (`test_economy_p17` 11, `test_party_bodies` 16, `test_workbook_visit` 8); export "No errors". Not rerun: the full gate and `tools/content_tests.sh`.
+
+## 2026-12-23: GameState split, phase 1: the lobbyist trade (draft)
+
+Cameron approved `design/proposals/GAMESTATE_SPLIT_PLAN_2026-12-23.md` (start now, phase by phase, folder `scripts/run/`, keep the forwarding functions for now).
+
+| What | Detail |
+|---|---|
+| **New file** | `scripts/run/RunTrade.gd`: the lobbyist trade's logic (current trade, conclude without a deal, conclude a deal, refresh the vote stage). Static functions that take `GameState`. No behavior change. |
+| **GameState** | The section became three one-line forwards with the same names. 9,771 to 9,672 lines. No screen, test or tool changed. |
+| **Checks** | Quick tier: `test_lobbyist_trade` 23, `test_rules_stay_pure`, trade click test, compile check (770 scripts, 0 failed). A wider run is in the merge report. |

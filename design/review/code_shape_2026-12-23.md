@@ -1,14 +1,14 @@
 # Code shape report (draft, a report only: nothing was changed)
 
-Made by `tools/code_shape.py`. 292 scripts, 66,519 lines. Files over 1000 lines: 6. Functions over 100 lines: 26. Private functions nothing else mentions: 1.
+Made by `tools/code_shape.py`. 293 scripts, 66,568 lines. Files over 1000 lines: 6. Functions over 100 lines: 26. Private functions nothing else mentions: 1.
 
 ## Files over the size limit
 
 | Lines | File |
 |---|---|
-| 9771 | scripts/autoload/GameState.gd |
+| 9673 | scripts/autoload/GameState.gd |
 | 5685 | scripts/ui/OfficeScreen.gd |
-| 2335 | scripts/autoload/DataDB.gd |
+| 2351 | scripts/autoload/DataDB.gd |
 | 1967 | scripts/rules/BattleEngine.gd |
 | 1792 | scripts/ui/BattleScreen.gd |
 | 1025 | scripts/BattleSetup.gd |
@@ -17,7 +17,7 @@ Made by `tools/code_shape.py`. 292 scripts, 66,519 lines. Files over 1000 lines:
 
 | Lines | Function | File | At line |
 |---|---|---|---|
-| 302 | _validate | scripts/autoload/DataDB.gd | 1903 |
+| 305 | _validate | scripts/autoload/DataDB.gd | 1916 |
 | 203 | _kin_of | scripts/autoload/DataDB.gd | 283 |
 | 167 | _show_influence_and_preview | scripts/ui/FloorVoteScreen.gd | 220 |
 | 164 | load_all | scripts/autoload/DataDB.gd | 491 |
