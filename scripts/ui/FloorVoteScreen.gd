@@ -218,6 +218,34 @@ func _add_text_veil() -> void:
 ## three actions: Influence Status, Vote Intention Research and Whip Details. The numbers, the engine and every sentence are
 ## today's; only their grouping changed. The vote buttons stay fixed at the foot.
 func _show_influence_and_preview() -> void:
+	var column := _info_column()
+	_clear_info_column(column)
+	var veil := get_node_or_null("Safe/Column/ScrollArea/TextVeil") as Control
+	if veil != null:
+		veil.hide()   # the cards carry their own ground, so the grey veil is not needed
+	var look := OfficeFrameStyles.look()
+
+	_add_bill_card(column, look)
+
+	# --- the three actions in one row, right under the bill (Cameron, 2026-11-20: moved up), then their notes after the projections
+	var notes_card := OfficeFrameStyles.card(look, "")
+	var notes := notes_card.get_node("Column") as VBoxContainer
+	notes.name = "ResearchBlock"
+	_add_action_row(column, notes, look)
+
+	var labels := _vote_words.duplicate()
+	_add_projections(column, look, labels)
+
+	# --- what each vote does to the bill's supporters and opponents, when you lean
+	if not RunStance.stance_lean(GameState).is_empty():
+		_add_stance_card(column, look, labels)
+	# --- the research and whip notes close the body (the one row of actions is up under the bill)
+	if notes.get_child_count() > 0:
+		column.add_child(notes_card)
+
+
+## The column the cards stand in, inside its own scroll box; built the first time it is asked for.
+func _info_column() -> VBoxContainer:
 	var column := find_child("InfoColumn", true, false) as VBoxContainer
 	if column == null:
 		# The text can run longer than the strip it sits in, so it scrolls.
@@ -233,17 +261,21 @@ func _show_influence_and_preview() -> void:
 		column.add_theme_constant_override("separation", 16)
 		scroll.add_child(column)
 		_bill_text.reparent(column, false)
+	return column
+
+
+## Removes the old cards from the column, keeping the bill text.
+func _clear_info_column(column: VBoxContainer) -> void:
 	# The bill text lives inside the bill card; take it out before the old cards go, then put it in the new one.
 	if _bill_text.get_parent() != column:
 		_bill_text.reparent(column, false)
 	for child in column.get_children():
 		if child != _bill_text:
 			child.queue_free()
-	var veil := get_node_or_null("Safe/Column/ScrollArea/TextVeil") as Control
-	if veil != null:
-		veil.hide()   # the cards carry their own ground, so the grey veil is not needed
-	var look := OfficeFrameStyles.look()
 
+
+## The bill card: what the bill does, the rule it must pass by, your influence, and the members already swayed.
+func _add_bill_card(column: VBoxContainer, look: Dictionary) -> void:
 	# --- the bill card
 	var bill_box := _section(column, look, str(engine.bill().get("bill_name", "")))
 	_bill_text.reparent(bill_box, false)
@@ -284,10 +316,9 @@ func _show_influence_and_preview() -> void:
 		against_label.text = Text.say("floor_vote.assist_against", {"count": against})
 		bill_box.add_child(against_label)
 
-	# --- the three actions in one row, right under the bill (Cameron, 2026-11-20: moved up), then their notes after the projections
-	var notes_card := OfficeFrameStyles.card(look, "")
-	var notes := notes_card.get_node("Column") as VBoxContainer
-	notes.name = "ResearchBlock"
+
+## The card with the row of action buttons. What the research and the whip have to say goes into `notes`.
+func _add_action_row(column: VBoxContainer, notes: VBoxContainer, look: Dictionary) -> void:
 	var actions := HBoxContainer.new()
 	actions.name = "ActionRow"
 	actions.add_theme_constant_override("separation", int(OfficeFrameStyles.len_px(8.0)))
@@ -306,12 +337,14 @@ func _show_influence_and_preview() -> void:
 	for button: Node in actions.get_children():
 		_dress_action(button as Button, look)
 
+
+## The Vote Projections card. `labels`: the words for each choice, by choice.
+func _add_projections(column: VBoxContainer, look: Dictionary, labels: Dictionary) -> void:
 	# --- Vote Projections: one bar per choice. Each is a best guess with a black band of seats still in doubt around it (VoteRead,
 	# 2026-12-07): the band narrows with the player's read of the vote (rooms won, the research) and closes only when the vote is
 	# confirmed. Whipped votes are certain, so they are a lighter block outside the band. A white line marks the Aye votes needed.
 	var preview := _section(column, look, Text.say("floor_vote.preview_heading"))
 	preview.name = "VotePreview"
-	var labels := _vote_words.duplicate()
 	var read_points := RunVoteRead.vote_read_points(GameState)
 	var confirmed := RunVoteRead.vote_confirmed(GameState, _whips)
 	var half := VoteRead.half_width(read_points, confirmed, VoteRead.config())
@@ -329,27 +362,7 @@ func _show_influence_and_preview() -> void:
 		var shown := VoteRead.display(trial.get("totals", {}), choice, int(trial.get("whips_applied", 0)), half,
 			RunVoteRead.vote_read_draw(GameState))
 		var kind := VoteProjectionBars.verdict_kind(shown, half, needed)
-		# The choice at the left; the best guess at the right, green when the bill looks to pass and red when it looks to fail
-		# (Cameron, 2026-11-20), neither when it is too close to call. The words say it too, so colour is never the only signal.
-		var head := HBoxContainer.new()
-		head.name = "ProjectionHead"
-		var caption := Label.new()
-		caption.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-		caption.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		caption.text = str(labels[choice])
-		if _whips > 0:
-			caption.text += " " + Text.say("floor_vote.preview_whip",
-				{"cost": int(_whip_numbers(choice)["unit"]) * _whips})
-		head.add_child(caption)
-		var outcome := Label.new()
-		outcome.name = "ProjectionOutcome"
-		outcome.text = VoteProjectionBars.verdict_text(shown, half, needed)
-		outcome.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
-		outcome.set_meta(UiKit.ONE_LINE_META, true)
-		if kind != VoteRead.CLOSE:
-			outcome.add_theme_color_override("font_color", look["up"] if kind == VoteRead.PASSES else look["down"])
-		head.add_child(outcome)
-		preview.add_child(head)
+		preview.add_child(_projection_head(choice, labels, shown, half, needed, kind, look))
 		preview.add_child(VoteProjectionBars.bar(shown, needed))
 	# What the bars mean, once, under them.
 	var key := UiKit.line(Text.say("floor_vote.projection_marker", {"needed": engine.yes_needed_now()}), "SmallLabel")
@@ -360,27 +373,51 @@ func _show_influence_and_preview() -> void:
 	if _whips > 0:
 		preview.add_child(UiKit.line(Text.say("floor_vote.projection_whipped"), "SmallLabel"))
 
-	# --- what each vote does to the bill's supporters and opponents, when you lean
-	if not RunStance.stance_lean(GameState).is_empty():
-		var stance := _section(column, look, Text.say("floor_vote.stance_heading", {
-			"lean": StanceLines.lean_name(RunStance.stance_lean(GameState))}))
-		stance.name = "StancePreview"
-		for choice: String in ["Yes", "No", "Abstain"]:
-			var trial := RunStance.preview_stance_vote(GameState, choice)
-			var chips := StanceLines.chip_entries(trial.get("deltas", {}))
-			var party := int(trial.get("party_delta", 0))
-			var line := Label.new()
-			line.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-			line.text = Text.say("floor_vote.stance_line", {
-				"choice": labels[choice],
-				"changes": StanceLines.describe_changes({}, party) if (party != 0 or chips.is_empty()) else "",
-				"switch": Text.say("floor_vote.stance_switch") if bool(trial.get("flip", false)) else ""})
-			stance.add_child(line)
-			if not chips.is_empty():
-				stance.add_child(OrgChip.row(chips, true, 90.0))
-	# --- the research and whip notes close the body (the one row of actions is up under the bill)
-	if notes.get_child_count() > 0:
-		column.add_child(notes_card)
+
+## The line over one projection bar: the choice (with the cost of any whips) and how the vote looks.
+func _projection_head(choice: String, labels: Dictionary, shown: Dictionary, half: int, needed: int,
+		kind: String, look: Dictionary) -> Control:
+	# The choice at the left; the best guess at the right, green when the bill looks to pass and red when it looks to fail
+	# (Cameron, 2026-11-20), neither when it is too close to call. The words say it too, so colour is never the only signal.
+	var head := HBoxContainer.new()
+	head.name = "ProjectionHead"
+	var caption := Label.new()
+	caption.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	caption.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	caption.text = str(labels[choice])
+	if _whips > 0:
+		caption.text += " " + Text.say("floor_vote.preview_whip",
+			{"cost": int(_whip_numbers(choice)["unit"]) * _whips})
+	head.add_child(caption)
+	var outcome := Label.new()
+	outcome.name = "ProjectionOutcome"
+	outcome.text = VoteProjectionBars.verdict_text(shown, half, needed)
+	outcome.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	outcome.set_meta(UiKit.ONE_LINE_META, true)
+	if kind != VoteRead.CLOSE:
+		outcome.add_theme_color_override("font_color", look["up"] if kind == VoteRead.PASSES else look["down"])
+	head.add_child(outcome)
+	return head
+
+
+## The stance card: what each vote would change, in words and organization chips.
+func _add_stance_card(column: VBoxContainer, look: Dictionary, labels: Dictionary) -> void:
+	var stance := _section(column, look, Text.say("floor_vote.stance_heading", {
+		"lean": StanceLines.lean_name(RunStance.stance_lean(GameState))}))
+	stance.name = "StancePreview"
+	for choice: String in ["Yes", "No", "Abstain"]:
+		var trial := RunStance.preview_stance_vote(GameState, choice)
+		var chips := StanceLines.chip_entries(trial.get("deltas", {}))
+		var party := int(trial.get("party_delta", 0))
+		var line := Label.new()
+		line.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		line.text = Text.say("floor_vote.stance_line", {
+			"choice": labels[choice],
+			"changes": StanceLines.describe_changes({}, party) if (party != 0 or chips.is_empty()) else "",
+			"switch": Text.say("floor_vote.stance_switch") if bool(trial.get("flip", false)) else ""})
+		stance.add_child(line)
+		if not chips.is_empty():
+			stance.add_child(OrgChip.row(chips, true, 90.0))
 
 
 ## A card in the body: the style's own card with an optional heading. Returns the column to fill.

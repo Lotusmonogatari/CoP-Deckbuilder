@@ -528,6 +528,35 @@ static func popup_rows(uid: String, handlers: Dictionary) -> Array[Control]:
 		return out
 	var target := str(entry.get("target_name", ""))
 
+	out.append(_popup_header(entry, task))
+
+	out.append(UiKit.heading(Text.say("assign.popup_context_heading")))
+	out.append(UiKit.line(str(entry.get("context", ""))))
+	out.append(UiKit.heading(Text.say("assign.popup_work_heading")))
+	out.append(UiKit.line(str(task.get("work", ""))))
+	out.append(_popup_time_row(int(task.get("blocks", 1))))
+
+	_add_popup_outcomes(out, task, target)
+
+	# Who can do it.
+	var holder := ""
+	for staff_id: String in GameState.staff_day_plan.keys():
+		if (GameState.staff_day_plan[staff_id] as Array).has(uid):
+			holder = staff_id
+	out.append(UiKit.heading(Text.say("assign.give_heading")))
+	out.append(_popup_staff_frame(uid, holder, handlers))
+
+	# No Assignment: takes the task back and closes the pop-up. With nobody on the task it simply closes (a tester's idea, 2026-12-04);
+	# it is greyed only when the day is locked, since then nothing can be taken back.
+	var none := UiKit.action_button(Text.say("assign.no_assignment"), "", handlers["unassign"].bind(uid), 100.0)
+	none.name = "NoAssignmentButton"
+	none.disabled = GameState.staff_day_confirmed
+	out.append(none)
+	return out
+
+
+## The top of a task pop-up: the task's icon and its title.
+static func _popup_header(entry: Dictionary, task: Dictionary) -> Control:
 	var head := HBoxContainer.new()
 	head.add_theme_constant_override("separation", 16)
 	var art := PlaceholderArt.new()
@@ -538,14 +567,12 @@ static func popup_rows(uid: String, handlers: Dictionary) -> Array[Control]:
 	var title := UiKit.heading(str(entry.get("title", "")))
 	title.custom_minimum_size = Vector2(600, 0)
 	head.add_child(title)
-	out.append(head)
+	return head
 
-	out.append(UiKit.heading(Text.say("assign.popup_context_heading")))
-	out.append(UiKit.line(str(entry.get("context", ""))))
-	out.append(UiKit.heading(Text.say("assign.popup_work_heading")))
-	out.append(UiKit.line(str(task.get("work", ""))))
+
+## The line that says how many hours a task takes.
+static func _popup_time_row(blocks: int) -> Control:
 	# One line: "Time cost" on the left, "3 Hours" on the right (Cameron, 2026-11-16).
-	var blocks := int(task.get("blocks", 1))
 	var time_row := HBoxContainer.new()
 	time_row.name = "TimeRow"
 	time_row.add_theme_constant_override("separation", 8)
@@ -559,8 +586,11 @@ static func popup_rows(uid: String, handlers: Dictionary) -> Array[Control]:
 	time_value.theme_type_variation = "HeaderLabel"
 	time_value.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 	time_row.add_child(time_value)
-	out.append(time_row)
+	return time_row
 
+
+## What a task can bring: its possible results, and what happens if it is left past its due day.
+static func _add_popup_outcomes(out: Array[Control], task: Dictionary, target: String) -> void:
 	out.append(UiKit.heading(Text.say("assign.popup_outcome_heading")))
 	# Three slanted blocks, colour-coded: the positive, neutral and negative
 	# result, with no hint of which staff role earns which (Cameron, 2026-11-16).
@@ -576,12 +606,9 @@ static func popup_rows(uid: String, handlers: Dictionary) -> Array[Control]:
 	if not due.is_empty():
 		out.append(UiKit.line(Text.say("assign.popup_due", {"penalty": effects_text(due, target)})))
 
-	# Who can do it.
-	var holder := ""
-	for staff_id: String in GameState.staff_day_plan.keys():
-		if (GameState.staff_day_plan[staff_id] as Array).has(uid):
-			holder = staff_id
-	out.append(UiKit.heading(Text.say("assign.give_heading")))
+
+## The people a task can be given to; each tile says why when that person cannot take it.
+static func _popup_staff_frame(uid: String, holder: String, handlers: Dictionary) -> Control:
 	# The staff, as pictures in a gold-framed row that scrolls sideways.
 	var strip := HBoxContainer.new()
 	strip.name = "StaffStrip"
@@ -616,15 +643,7 @@ static func popup_rows(uid: String, handlers: Dictionary) -> Array[Control]:
 	frame.add_theme_stylebox_override("panel", frame_style)
 	frame.theme = card_theme()
 	frame.add_child(scroll)
-	out.append(frame)
-
-	# No Assignment: takes the task back and closes the pop-up. With nobody on the task it simply closes (a tester's idea, 2026-12-04);
-	# it is greyed only when the day is locked, since then nothing can be taken back.
-	var none := UiKit.action_button(Text.say("assign.no_assignment"), "", handlers["unassign"].bind(uid), 100.0)
-	none.name = "NoAssignmentButton"
-	none.disabled = GameState.staff_day_confirmed
-	out.append(none)
-	return out
+	return frame
 
 
 ## The size of one staff picture tile in the row.
