@@ -77,6 +77,18 @@ func _ready() -> void:
 	_run.call_deferred()
 
 
+## Deals the opening deck again from `deck_seed`. The game deals it with dice of its own that seed() cannot reach (Ledger._recipe_deck),
+## which is why PLAYTEST_SEED did not repeat before (2026-12-23).
+func _deal_seeded_opening(deck_seed: int) -> void:
+	GameState.deck = Ledger.opening_deck(DataDB.cards, DataDB.balance, deck_seed)
+	var owned: Array[String] = []
+	for card: Dictionary in DataDB.cards:
+		var id := str(card.get("card_id", ""))
+		if str(card.get("tier", "")) == Ledger.OPENING_TIER or GameState.deck.has(id):
+			owned.append(id)
+	GameState.owned_cards = owned
+
+
 func _run() -> void:
 	_random_moves = OS.get_environment("PLAYTEST_RANDOM_MOVES") == "1"
 	_patron_on = OS.get_environment("PLAYTEST_PATRON") != "0"
@@ -90,6 +102,8 @@ func _run() -> void:
 	if not OS.get_environment("PLAYTEST_SEED").is_empty():
 		seed(hash("%s:start" % OS.get_environment("PLAYTEST_SEED")))
 	GameState.start_new_run(_protagonist)
+	if not OS.get_environment("PLAYTEST_SEED").is_empty():
+		_deal_seeded_opening(hash("%s:deck" % OS.get_environment("PLAYTEST_SEED")) & 0xFFFFFF)
 	_log("Starting meta: %s   XP: %d" % [GameState.meta, GameState.xp])
 
 	var sweep := OS.get_environment("PLAYTEST_TRIAL_SWEEP")
@@ -467,7 +481,7 @@ func _unlock_affordable_cards() -> void:
 ## random opening deck was never improved and every run lived or died on its
 ## opening roll.
 func _rebuild_deck() -> void:
-	var deck_size := Ledger.deck_size(DataDB.balance)
+	var deck_size := RunInventory.deck_size(GameState)
 	var ranked: Array = []
 	for card_id: String in GameState.owned_cards:
 		var card := DataDB.get_card(card_id)
@@ -480,15 +494,14 @@ func _rebuild_deck() -> void:
 	for card: Dictionary in ranked:
 		if candidate.size() >= deck_size:
 			break
-		var trial := candidate.duplicate()
-		trial.append(str(card.get("card_id", "")))
-		if Ledger.deck_is_legal(trial, GameState.owned_cards, DataDB.balance):
-			candidate = trial
+		# Only a full deck is legal, so a growing one cannot be checked card by card: until 2026-12-23 that check refused every
+		# first card and the bot never improved its opening deck ("full kit" figures before then are the opening deck's).
+		candidate.append(str(card.get("card_id", "")))
 
 	if candidate.size() == deck_size and candidate != GameState.deck:
 		var refusal := GameState.set_deck(candidate)
 		if not refusal.is_empty():
-			_bug("Ledger.deck_is_legal() approved a deck that GameState.set_deck() then refused: '%s'"
+			_bug("The strongest deck was refused by GameState.set_deck(): '%s'"
 				% refusal)
 		else:
 			_log("  deck rebuilt to the strongest %d owned cards" % candidate.size())
