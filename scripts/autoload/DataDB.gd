@@ -2300,9 +2300,7 @@ func _validate_shop() -> void:
 					% [iid, row["role"], ", ".join(roles)])
 
 
-## A single target_delta_list entry (a Visitor's Reward or Penalty column) —
-## its target must match a known ID prefix (RewardTargets.gd) AND actually
-## exist, or the reward silently does nothing the moment a player earns it.
+## Every protagonist in player.json has an ID, and no two share one.
 func _validate_protagonists() -> void:
 	if protagonists.is_empty():
 		errors.append("player.json has no protagonists")
@@ -2318,6 +2316,9 @@ func _validate_protagonists() -> void:
 			seen.append(player_id)
 
 
+## A single target_delta_list entry (a Visitor's Reward or Penalty column) —
+## its target must match a known ID prefix (RewardTargets.gd) AND actually
+## exist, or the reward silently does nothing the moment a player earns it.
 func _validate_reward_target(owner_id: String, column: String, entry: Dictionary) -> void:
 	# A pool ("BO01|BO02 +1") is checked member by member: every one of them
 	# has to be real, since any one of them can be the one picked.

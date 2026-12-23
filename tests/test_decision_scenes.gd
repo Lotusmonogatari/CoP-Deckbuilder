@@ -12,6 +12,12 @@ func after_each() -> void:
 	GameState.dated_events_done.assign(_dated_before)
 
 
+## The scenes answered here give rewards, open levels and start fights: the next test file gets a fresh run, not what is left of this one.
+func after_all() -> void:
+	GameState.level_runner = null
+	GameState.start_new_run(str(DataDB.protagonists[0]["player_id"]))
+
+
 func _scene(over: Dictionary = {}) -> Dictionary:
 	var base := {"scene_id": "DS99", "event_id": "EV99", "kind": "Mandatory", "office": "Capitol", "speaker": "OP10",
 		"second_speaker": null, "speaker_face": "attacking", "scene_picture": ["DEC_EV99_1", "DEC_EV99_2"]}

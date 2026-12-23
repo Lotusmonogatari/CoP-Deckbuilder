@@ -4406,3 +4406,7 @@ Cameron: parties shouldn't reference their own name. Fourteen Floor Vote Party P
 | **Bugs fixed** | A saved level forgot stages added or changed while it was played (a Town Hall, a lobbyist's trade, an amended vote): it now keeps them. A blank transition reply is no longer spoken as "<null>". Long party lines on the Floor Vote no longer slide under the bill card. The result panel of a lost room in a bill level no longer shows organization changes that only a win pays. |
 | **Code health** | No function is over 100 lines any more. 2,529 seeded fights played identically before and after the battle split. |
 | **Known, not fixed** | `test_decision_scenes.gd` leaves something behind that fails tests in `test_inventory.gd` when both run in one process in that order. |
+
+## 2026-12-23: Open drafts gathered for review (draft)
+
+`design/review/OPEN_DRAFTS_2026-12-23.md` lists what waits for Cameron, with a suggestion for each, and what turned out to be settled; `design/review/AMENDMENT_LINES_BI71_BI74_2026-12-23.md` holds every Amendment Debate line by bill, with its workbook ID. `test_decision_scenes.gd` now leaves a fresh run behind it, so `test_inventory.gd` no longer fails after it. No game rule changed.
