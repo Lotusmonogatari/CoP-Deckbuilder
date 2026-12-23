@@ -4556,82 +4556,37 @@ func _choose_target(entry: Dictionary, chosen_target: String) -> Dictionary:
 # ---------------------------------------------------------------------------
 
 func item_count(item_id: String) -> int:
-	return int(inventory.get(item_id, 0))
-
+	return RunInventory.item_count(self, item_id)
 
 ## The uses left on each held copy of an item, fewest first (Cameron, 2026-11-16).
 ## Kept in step with the count held: a copy with no record (a starting item, a
 ## coupon, a save from before uses) has full uses.
 func item_copies(item_id: String) -> Array[int]:
-	var count := item_count(item_id)
-	if count <= 0:
-		item_uses.erase(item_id)
-		return []
-	var copies := ItemUses.normalize(item_uses.get(item_id), count, ItemUses.full_uses(DataDB.get_shop_item(item_id)))
-	item_uses[item_id] = copies
-	return copies
-
+	return RunInventory.item_copies(self, item_id)
 
 ## Uses left on the copy the next use would spend (0 when none is held).
 func item_uses_left(item_id: String) -> int:
-	return ItemUses.next_left(item_copies(item_id))
-
+	return RunInventory.item_uses_left(self, item_id)
 
 ## Spends one use of an item (the most-used copy first). A copy with no uses left
 ## is thrown away and a line says so in `staff_use_notes`. Returns true when a
 ## copy wore out.
 func _spend_use(item_id: String) -> bool:
-	RunStats.bump(run_stats, "items", item_id)
-	var result := ItemUses.spend(item_copies(item_id))
-	item_uses[item_id] = result["copies"]
-	var worn_out := bool(result["worn_out"])
-	if worn_out:
-		_drop_copy_count(item_id)
-		var full := ItemUses.full_uses(DataDB.get_shop_item(item_id))
-		if full > 1:
-			staff_use_notes.append(Text.say("item.worn_out", {"item": str(DataDB.get_shop_item(item_id).get("name", item_id))}))
-	return worn_out
-
+	return RunInventory._spend_use(self, item_id)
 
 func _drop_copy_count(item_id: String) -> void:
-	var left := item_count(item_id) - 1
-	if left > 0:
-		inventory[item_id] = left
-	else:
-		inventory.erase(item_id)
-		item_uses.erase(item_id)
-
+	RunInventory._drop_copy_count(self, item_id)
 
 ## Adds up to `count` of an item, never past its Stack Cap. Returns how many
 ## actually went in — a visitor's gift beyond the cap is lost, not banked.
 func add_item(item_id: String, count: int = 1) -> int:
-	var item := DataDB.get_shop_item(item_id)
-	var cap := Items.stack_cap(item)
-	var room := count if cap <= 0 else clampi(cap - item_count(item_id), 0, count)
-	if room > 0:
-		item_copies(item_id)   # lock in the uses of the copies already held
-		inventory[item_id] = item_count(item_id) + room
-		item_copies(item_id)   # the new copies start with full uses
-	return room
-
+	return RunInventory.add_item(self, item_id, count)
 
 ## Buys one item from the Supplies shop: the Ledger-style refusal first, then
 ## every non-zero price (XP and/or Funds) is spent and announced, and the item
 ## goes into the inventory. Returns the refusal, or "" when it went through.
 func buy_shop_item(item_id: String) -> String:
-	var item := DataDB.get_shop_item(item_id)
-	var refusal := Items.buy_refusal(item, item_count(item_id),
-		int(shop_bought_this_level.get(item_id, 0)), xp, int(meta.get("Funds", 0)), Text.phrase())
-	if not refusal.is_empty():
-		return refusal
-
-	var price := Items.costs(item)
-	_move_xp(-int(price["XP"]))
-	_move_meta("Funds", -int(price["Funds"]))
-	add_item(item_id, 1)
-	shop_bought_this_level[item_id] = int(shop_bought_this_level.get(item_id, 0)) + 1
-	return ""
-
+	return RunInventory.buy_shop_item(self, item_id)
 
 ## Rhetoric Training (Cameron, 2026-09-27) — where new cards come from.
 ## SH09-SH11 (XP), each naming a "card_tier" in shop.json, and the free
@@ -4654,140 +4609,52 @@ func buy_shop_item(item_id: String) -> String:
 ## Each returns { "ok": bool, "message": String }; an ok offer or pass also
 ## carries { "card_id", "look", "looks" } for the pop-up's "#/3" counter.
 func offer_random_card(item_id: String) -> Dictionary:
-	if not card_draw.is_empty():
-		return _draw_result()
-	var item := DataDB.get_shop_item(item_id)
-	var refusal := card_training_refusal(item_id)
-	if not refusal.is_empty():
-		return {"ok": false, "message": refusal}
-	var choices := _unowned_cards_at_tier(_draw_tier(item))
-	var card_id: String = choices[randi() % choices.size()]
-	# The session takes its hours when it begins; passing on a card or two costs no more.
-	spend_hours(training_hours(int(item.get("card_tier", 0))))
-	card_draw = {"item_id": item_id, "card_id": card_id, "look": 1, "seen": [card_id]}
-	return _draw_result()
-
+	return RunInventory.offer_random_card(self, item_id)
 
 func pass_offered_card() -> Dictionary:
-	if card_draw.is_empty():
-		return {"ok": false, "message": ""}
-	if not can_pass_offered_card():
-		return {"ok": false, "message": ""}
-	var tier := _draw_tier(DataDB.get_shop_item(str(card_draw["item_id"])))
-	var seen: Array = card_draw.get("seen", [])
-	# Something not shown yet in this draw where possible; with fewer unowned
-	# cards left than looks, anything but the card on screen now.
-	var fresh := _unowned_cards_at_tier(tier).filter(func(id: String) -> bool: return not seen.has(id))
-	if fresh.is_empty():
-		fresh = _unowned_cards_at_tier(tier).filter(
-			func(id: String) -> bool: return id != str(card_draw["card_id"]))
-	var card_id: String = fresh[randi() % fresh.size()]
-	card_draw["card_id"] = card_id
-	card_draw["look"] = int(card_draw["look"]) + 1
-	seen.append(card_id)
-	card_draw["seen"] = seen
-	return _draw_result()
-
+	return RunInventory.pass_offered_card(self)
 
 ## True while the card on screen is not the draw's last look, and there is
 ## some other card of that tier to swap it for.
 func can_pass_offered_card() -> bool:
-	if card_draw.is_empty() or int(card_draw["look"]) >= card_training_looks():
-		return false
-	var tier := _draw_tier(DataDB.get_shop_item(str(card_draw["item_id"])))
-	return _unowned_cards_at_tier(tier).size() > 1
-
+	return RunInventory.can_pass_offered_card(self)
 
 ## How many cards one draw may show — rules.json's card_training_looks.
 func card_training_looks() -> int:
-	return maxi(int(DataDB.get_rule("card_training_looks", 3)), 1)
-
+	return RunInventory.card_training_looks(self)
 
 func learn_offered_card() -> Dictionary:
-	if card_draw.is_empty():
-		return {"ok": false, "message": ""}
-	var item_id := str(card_draw["item_id"])
-	var card_id := str(card_draw["card_id"])
-	var item := DataDB.get_shop_item(item_id)
-	var free := _is_free_draw(item)
-	var refusal := "" if free else _card_training_refusal(item)
-	if refusal.is_empty() and not _unowned_cards_at_tier(_draw_tier(item)).has(card_id):
-		refusal = Text.say("shop.no_cards_left_at_tier", {"tier": _draw_tier(item)})
-	if not refusal.is_empty():
-		# Nothing the player did on this screen can cause this (the price was
-		# checked when the draw began), so a draw that can no longer be paid
-		# for is let go rather than left stuck on screen.
-		card_draw = {}
-		return {"ok": false, "message": refusal}
-
-	if not free:
-		var price := Items.costs(item)
-		_move_xp(-int(price["XP"]))
-		_move_meta("Funds", -int(price["Funds"]))
-		shop_bought_this_level[item_id] = int(shop_bought_this_level.get(item_id, 0)) + 1
-	owned_cards.append(card_id)
-	card_draw = {}
-	var card_name := str(DataDB.get_card(card_id).get("name_en", card_id))
-	return {"ok": true, "card_id": card_id,
-		"message": Text.say("shop.card_unlocked", {"name": card_name})}
-
+	return RunInventory.learn_offered_card(self)
 
 func _draw_result() -> Dictionary:
-	return {"ok": true, "message": "", "item_id": str(card_draw["item_id"]),
-		"card_id": str(card_draw["card_id"]), "look": int(card_draw["look"]),
-		"looks": card_training_looks()}
-
+	return RunInventory._draw_result(self)
 
 ## Why a training session cannot be had right now, or "": the item's own
 ## price and stock (Items.buy_refusal), then whether any card of its tier
 ## is left to learn. Shared by the Office's row (to grey its button) and
 ## both steps above.
 func card_training_refusal(item_id: String) -> String:
-	var item := DataDB.get_shop_item(item_id)
-	var refusal := _card_training_refusal(item)
-	# Starting a session takes its hours; reopening a draw already in progress does not (they were taken when it began).
-	if refusal.is_empty() and (card_draw.is_empty() or str(card_draw.get("item_id", "")) != item_id):
-		refusal = _hours_refusal(training_hours(int(item.get("card_tier", 0))))
-	return refusal
-
+	return RunInventory.card_training_refusal(self, item_id)
 
 func _card_training_refusal(item: Dictionary) -> String:
-	var item_id := str(item.get("item_id", ""))
-	var refusal := Items.buy_refusal(item, item_count(item_id),
-		int(shop_bought_this_level.get(item_id, 0)), xp, int(meta.get("Funds", 0)), Text.phrase())
-	if not refusal.is_empty():
-		return refusal
-	var tier := int(item.get("card_tier", 0))
-	if _unowned_cards_at_tier(tier).is_empty():
-		return Text.say("shop.no_cards_left_at_tier", {"tier": tier})
-	return ""
-
+	return RunInventory._card_training_refusal(self, item)
 
 ## The card tier an item draws from: a coupon's Free Card Tier, else a
 ## training session's Card Tier.
 func _draw_tier(item: Dictionary) -> int:
-	var free: Variant = item.get("free_card_tier")
-	return int(free) if free != null else int(item.get("card_tier", 0))
-
+	return RunInventory._draw_tier(self, item)
 
 ## True for a Training Session Coupon: its draw costs nothing (the coupon was
 ## the payment).
 func _is_free_draw(item: Dictionary) -> bool:
-	return item.get("free_card_tier") != null
-
+	return RunInventory._is_free_draw(self, item)
 
 ## Whether a Rhetoric Training draw from this item costs nothing (a coupon), so the offer can say so.
 func draw_is_free(item: Dictionary) -> bool:
-	return _is_free_draw(item)
-
+	return RunInventory.draw_is_free(self, item)
 
 func _unowned_cards_at_tier(tier: int) -> Array[String]:
-	var choices: Array[String] = []
-	for card: Dictionary in DataDB.cards:
-		if int(card.get("tier", -1)) == tier and not owned_cards.has(str(card.get("card_id", ""))):
-			choices.append(str(card.get("card_id", "")))
-	return choices
-
+	return RunInventory._unowned_cards_at_tier(self, tier)
 
 ## A shop item with a "level_tier" (none in the current Shop tab; the code is
 ## kept and tested): the same on-purchase shape as
@@ -4798,32 +4665,7 @@ func _unowned_cards_at_tier(tier: int) -> Array[String]:
 ## open for some other reason (its own unlock cost is 0) is correctly
 ## never offered here.
 func buy_random_level(item_id: String) -> Dictionary:
-	var item := DataDB.get_shop_item(item_id)
-	var refusal := Items.buy_refusal(item, item_count(item_id),
-		int(shop_bought_this_level.get(item_id, 0)), xp, int(meta.get("Funds", 0)), Text.phrase())
-	if not refusal.is_empty():
-		return {"ok": false, "message": refusal}
-
-	var tier := int(item.get("level_tier", 0))
-	var choices: Array[String] = []
-	for level: Dictionary in DataDB.levels:
-		if int(level.get("tier", -1)) == tier and is_level_discovered(level) and not is_event_only(level) and not is_retired(level) and level_is_for_player(level) and level_law_open(level) \
-				and not act_is_settled(level) \
-				and not Ledger.is_level_unlocked(level, levels_unlocked, staff_hired):
-			choices.append(str(level.get("level_id", "")))
-	if choices.is_empty():
-		return {"ok": false, "message": Text.say("shop.no_levels_left_at_tier", {"tier": tier})}
-
-	var price := Items.costs(item)
-	_move_xp(-int(price["XP"]))
-	_move_meta("Funds", -int(price["Funds"]))
-	shop_bought_this_level[item_id] = int(shop_bought_this_level.get(item_id, 0)) + 1
-
-	var level_id: String = choices[randi() % choices.size()]
-	levels_unlocked.append(level_id)
-	var level_name := str(DataDB.get_level(level_id).get("description", level_id))
-	return {"ok": true, "message": Text.say("shop.level_unlocked", {"name": level_name})}
-
+	return RunInventory.buy_random_level(self, item_id)
 
 ## The Staff Training Consultancy Session (SH12): pays, then raises
 ## staff_recruitment_tier by 1 — Ledger.staff_hire_refusal() is where that
@@ -4832,36 +4674,15 @@ func buy_random_level(item_id: String) -> Dictionary:
 ## The highest staff rank any candidate can reach (the Staff tab's own
 ## Highest Tier), so a new tier added to the workbook raises the ceiling.
 func staff_recruitment_max() -> int:
-	var highest := 0
-	for candidate: Dictionary in DataDB.staff:
-		highest = maxi(highest, int(candidate.get("highest_tier", 0)))
-	return highest
-
+	return RunInventory.staff_recruitment_max(self)
 
 ## True once recruitment has reached the top tier: the Staff Training
 ## Consultancy Session leaves the Marketplace (Cameron, 2026-10-31).
 func staff_recruitment_maxed() -> bool:
-	return staff_recruitment_tier >= staff_recruitment_max()
-
+	return RunInventory.staff_recruitment_maxed(self)
 
 func buy_staff_recruitment_tier(item_id: String) -> Dictionary:
-	var item := DataDB.get_shop_item(item_id)
-	var refusal := Items.buy_refusal(item, item_count(item_id),
-		int(shop_bought_this_level.get(item_id, 0)), xp, int(meta.get("Funds", 0)), Text.phrase())
-	if not refusal.is_empty():
-		return {"ok": false, "message": refusal}
-
-	if staff_recruitment_maxed():
-		return {"ok": false, "message": Text.say("shop.recruitment_tier_maxed")}
-
-	var price := Items.costs(item)
-	_move_xp(-int(price["XP"]))
-	_move_meta("Funds", -int(price["Funds"]))
-	shop_bought_this_level[item_id] = int(shop_bought_this_level.get(item_id, 0)) + 1
-
-	staff_recruitment_tier += 1
-	return {"ok": true, "message": Text.say("shop.recruitment_tier_unlocked")}
-
+	return RunInventory.buy_staff_recruitment_tier(self, item_id)
 
 ## The Fund Limit Increase Petition (SH13): pays, then permanently raises how
 ## high Funds can go by the item's own "funds_cap_increase" — repeatable
@@ -4872,80 +4693,31 @@ func buy_staff_recruitment_tier(item_id: String) -> Dictionary:
 ## The Balance levers with the deck size raised by any expansions bought, for
 ## everything that checks or builds the player's own deck.
 func deck_balance() -> Dictionary:
-	var balance := DataDB.balance.duplicate()
-	balance["starter_deck_size"] = Ledger.deck_size(DataDB.balance) + deck_size_bonus
-	return balance
-
+	return RunInventory.deck_balance(self)
 
 ## How many cards the player's deck holds now.
 func deck_size() -> int:
-	return Ledger.deck_size(deck_balance())
-
+	return RunInventory.deck_size(self)
 
 ## True once deck expansions have been bought the most times allowed (Balance
 ## "Deck Expansion: Maximum Purchases"): the item leaves the Marketplace.
 func deck_expansion_maxed() -> bool:
-	return deck_expansions >= Levers.whole("deck_expansion_maximum_purchases")
-
+	return RunInventory.deck_expansion_maxed(self)
 
 ## A deck expansion: pays, then the deck holds `deck_size_increase` more cards
 ## for the rest of the run. Owned cards not yet in the deck fill the new
 ## slots at once, so the deck stays legal; it is refused when there are not
 ## enough of them. Returns { ok, message }.
 func buy_deck_expansion(item_id: String) -> Dictionary:
-	var item := DataDB.get_shop_item(item_id)
-	var refusal := Items.buy_refusal(item, item_count(item_id),
-		int(shop_bought_this_level.get(item_id, 0)), xp, int(meta.get("Funds", 0)), Text.phrase())
-	if not refusal.is_empty():
-		return {"ok": false, "message": refusal}
-	if deck_expansion_maxed():
-		return {"ok": false, "message": Text.say("shop.deck_expansion_maxed")}
-	var increase := maxi(int(item.get("deck_size_increase", 1)), 1)
-	var spare: Array[String] = []
-	for card_id: String in owned_cards:
-		if not deck.has(card_id) and spare.size() < increase:
-			spare.append(card_id)
-	if spare.size() < increase:
-		return {"ok": false, "message": Text.say("shop.deck_no_spare")}
-
-	var price := Items.costs(item)
-	_move_xp(-int(price["XP"]))
-	_move_meta("Funds", -int(price["Funds"]))
-	shop_bought_this_level[item_id] = int(shop_bought_this_level.get(item_id, 0)) + 1
-	deck_size_bonus += increase
-	deck_expansions += 1
-	deck.append_array(spare)
-	return {"ok": true, "message": Text.say("shop.deck_expanded", {"count": deck_size()})}
-
+	return RunInventory.buy_deck_expansion(self, item_id)
 
 ## True once the Funds limit has reached the hard ceiling, so no petition can
 ## raise it further (2026-11-11, Cameron: the Marketplace then stops listing it).
 func funds_cap_maxed() -> bool:
-	var starting_cap := int(DataDB.rules.get("funds_starting_cap", 100000))
-	return starting_cap + funds_cap_bonus >= mini(Levers.whole("funds_petition_ceiling"), _funds_hard_max())
-
+	return RunInventory.funds_cap_maxed(self)
 
 func buy_funds_cap(item_id: String) -> Dictionary:
-	var item := DataDB.get_shop_item(item_id)
-	var refusal := Items.buy_refusal(item, item_count(item_id),
-		int(shop_bought_this_level.get(item_id, 0)), xp, int(meta.get("Funds", 0)), Text.phrase())
-	if not refusal.is_empty():
-		return {"ok": false, "message": refusal}
-
-	if funds_cap_maxed():
-		return {"ok": false, "message": Text.say("shop.funds_cap_maxed")}
-
-	var price := Items.costs(item)
-	_move_xp(-int(price["XP"]))
-	_move_meta("Funds", -int(price["Funds"]))
-	shop_bought_this_level[item_id] = int(shop_bought_this_level.get(item_id, 0)) + 1
-
-	var increase := int(item.get("funds_cap_increase", 0))
-	funds_cap_bonus += increase
-	funds_cap_petitions += 1
-	_sync_petition_price()
-	return {"ok": true, "message": Text.say("shop.funds_cap_increased", {"count": increase})}
-
+	return RunInventory.buy_funds_cap(self, item_id)
 
 ## Uses one item from the Office. Its standing effects (boosters, segments,
 ## modifiers) apply now; its stage effects wait for the next stage, or the
@@ -4961,154 +4733,39 @@ func buy_funds_cap(item_id: String) -> Dictionary:
 ## Why an item that hosts an event cannot be used at the office the player stands in, or "" (the dinner is locked to the
 ## Capitol and the walking tour to the District, by the Hosted Events tab's Location).
 func item_office_refusal(item: Dictionary) -> String:
-	var hosted_id := str(item.get("hosted_event", "")) if item.get("hosted_event") != null else ""
-	if hosted_id.is_empty():
-		return ""
-	var hosted := get_hosted_event(hosted_id)
-	return Items.office_refusal(hosted, office_location, TravelText.place_name(Offices.normalize(hosted.get("location"))), Text.phrase())
-
+	return RunInventory.item_office_refusal(self, item)
 
 func use_item_in_office(item_id: String, chosen_target: String = "") -> Dictionary:
-	var item := DataDB.get_shop_item(item_id)
-	var refusal := Items.use_refusal(item, Items.OFFICE, item_count(item_id), Text.phrase())
-	if refusal.is_empty():
-		refusal = item_office_refusal(item)
-	if not refusal.is_empty():
-		return {"ok": false, "message": refusal}
-	if Items.is_player_choice(item) and chosen_target.is_empty():
-		return {"ok": false, "needs_choice": true}
-
-	# Some Office items take time (the dinner and the walking tour: Shop "Hours"); a coaching coupon's session takes its tier's hours.
-	var hours := _item_hours(item)
-	var hours_refusal := _hours_refusal(hours)
-	if not hours_refusal.is_empty():
-		return {"ok": false, "message": hours_refusal}
-
-	var name := str(item.get("name", item_id))
-	# A dinner or a walking tour starts a hosted event: what comes of it depends
-	# on how the guests react, not on whom you chose (Cameron, 2026-10-23).
-	var hosted_id := str(item.get("hosted_event", "")) if item.get("hosted_event") != null else ""
-	if not hosted_id.is_empty():
-		RunStats.bump(run_stats, "items", item_id)
-		_take_item(item_id)
-		begin_hosted_event(hosted_id, chosen_target, hours)
-		return {"ok": true, "opens_hosted": hosted_id, "org": chosen_target, "message": ""}
-	if _is_free_draw(item):
-		# A Training Session Coupon: a free Rhetoric Training draw. Refused
-		# (coupon kept) while another draw is open or no card of the tier is left.
-		if not card_draw.is_empty():
-			return {"ok": false, "message": Text.say("rhetoric.draw_in_progress")}
-		var choices := _unowned_cards_at_tier(_draw_tier(item))
-		if choices.is_empty():
-			return {"ok": false, "message": Text.say("shop.no_cards_left_at_tier", {"tier": _draw_tier(item)})}
-		RunStats.bump(run_stats, "items", item_id)
-		_take_item(item_id)
-		spend_hours(hours)
-		var card_id: String = choices[randi() % choices.size()]
-		card_draw = {"item_id": item_id, "card_id": card_id, "look": 1, "seen": [card_id]}
-		return {"ok": true, "opens_draw": true,
-			"message": Text.say("rhetoric.coupon_used", {"name": name})}
-
-	_spend_use(item_id)
-	var split := Items.split_grants(item)
-	var cause_before := _cause
-	_cause = Text.say("record.cause_item", {"item": str(item.get("name_en", ""))})
-	var applied := _apply_reward_entries(split["meta"], chosen_target, _staff_bonus_total(item))
-	_cause = cause_before
-	var outcome := _describe_grant_outcomes(applied)
-	# A gathering takes its hours, and hosting an organization can bring up a
-	# bill that was hidden until now (a level's Host Org).
-	var gathering := _after_gathering(hours, chosen_target)
-	if (split["stage"] as Array).is_empty():
-		return {"ok": true, "message": (Text.say("item.used_with_outcome",
-			{"name": name, "outcome": outcome}) if not outcome.is_empty()
-			else Text.say("item.used", {"name": name})) + gathering,
-			"plain": Text.say("item.used", {"name": name}), "effects": _effect_chips(applied),
-			"image": str(item.get("image", "")) if item.get("image") != null else ""}
-
-	var level := Items.duration(item) == Items.DURATION_LEVEL
-	var lasts := Items.duration_units(item)
-	var target := pending_level_bonuses if level else pending_stage_bonuses
-	if lasts > 0:
-		# A timed item runs from now for that many clock units, whichever
-		# stage or level it lands in (take_item_bonuses_for_stage()).
-		target = {}
-	for effect: Dictionary in _resolve_stage_effects(split["stage"]):
-		_add_bonus(target, str(effect["token"]), int(effect["amount"]))
-	if lasts > 0:
-		timed_bonuses.append({"bonuses": target, "expires_at": time_units + lasts})
-	if not outcome.is_empty():
-		return {"ok": true, "message": Text.say(
-			"item.queued_level_with_outcome" if level else "item.queued_with_outcome",
-			{"name": name, "outcome": outcome}),
-			"plain": Text.say("item.queued_level" if level else "item.queued", {"name": name}),
-			"effects": _effect_chips(applied)}
-	return {"ok": true, "message": Text.say(
-		"item.queued_level" if level else "item.queued", {"name": name})}
-
+	return RunInventory.use_item_in_office(self, item_id, chosen_target)
 
 ## Why an item that takes `hours` cannot be used now, as a sentence; "" when it can.
 ## Why an Office item that takes hours (the dinner, the walking tour) cannot be
 ## used right now for lack of time, else blank. The item pop-up shows it on a
 ## disabled Use button (2026-11-12, Cameron).
 func item_hours_refusal(item: Dictionary) -> String:
-	return _hours_refusal(_item_hours(item))
-
+	return RunInventory.item_hours_refusal(self, item)
 
 ## The hours using an item takes: its Shop Hours cell, or for a coaching coupon the hours of its tier's session.
 func _item_hours(item: Dictionary) -> int:
-	if item.get("free_card_tier") != null:
-		return training_hours(int(item.get("free_card_tier", 0)))
-	return int(item.get("hours", 0)) if item.get("hours") != null else 0
-
+	return RunInventory._item_hours(self, item)
 
 ## The hours a Rhetoric Training session of `tier` takes (Balance: Rhetoric Training: Hours Per Tier, times the tier).
 func training_hours(tier: int) -> int:
-	return maxi(0, tier) * Levers.whole("rhetoric_training_hours_per_tier")
-
+	return RunInventory.training_hours(self, tier)
 
 func _hours_refusal(hours: int) -> String:
-	if hours <= 0:
-		return ""
-	# The rule that decides whether a level can be played (WeekCalendar.
-	# level_refusal, Cameron 2026-11-12): a full week refuses, and so does an
-	# item that needs more hours than are left, on a weekday as well as in a
-	# weekend. Items may be used in a weekend, so the weekend flag is "yes".
-	match WeekCalendar.level_refusal(calendar, calendar_config(), hours, true):
-		WeekCalendar.REFUSE_WEEK_OVER:
-			return Text.say("item.refuse_week_over")
-		WeekCalendar.REFUSE_TOO_LONG:
-			return Text.say("item.refuse_hours")
-	return ""
-
+	return RunInventory._hours_refusal(self, hours)
 
 ## What happens after a gathering: its hours pass, and hosting the organization
 ## `chosen_target` may reveal a level. Returns the sentences to add to the
 ## item's message ("" when there is nothing to add).
 func _after_gathering(hours: int, chosen_target: String) -> String:
-	if hours <= 0:
-		return ""
-	spend_hours(hours)
-	var text := " " + Text.say("item.hosted_hours", {"hours": hours, "count": hours})
-	var revealed := reveal_by_hosting(chosen_target)
-	if not revealed.is_empty():
-		text += " " + Text.say("item.hosted_reveal", {"name": revealed})
-	return text
-
+	return RunInventory._after_gathering(self, hours, chosen_target)
 
 ## Hosting `org_id` reveals the first hidden level naming it as its Host Org.
 ## Returns that level's name, or "" when there is none left.
 func reveal_by_hosting(org_id: String) -> String:
-	if org_id.is_empty():
-		return ""
-	for level: Dictionary in DataDB.levels:
-		if str(level.get("host_org", "")) != org_id or is_level_discovered(level):
-			continue
-		var level_id := str(level.get("level_id", ""))
-		discovered_levels.append(level_id)
-		return str(level.get("description", level_id))
-	return ""
-
+	return RunInventory.reveal_by_hosting(self, org_id)
 
 ## Uses one item during a stage. Its stage effects land on the battle now
 ## (BattleEngine.use_item(), which also enforces Uses Per Turn); a level
@@ -5119,122 +4776,22 @@ func reveal_by_hosting(org_id: String) -> String:
 ## `chosen_target` — see use_item_in_office()'s own note; the same
 ## needs_choice contract applies here.
 func use_item_in_stage(item_id: String, engine: BattleEngine, chosen_target: String = "") -> Dictionary:
-	var item := DataDB.get_shop_item(item_id)
-	var refusal := Items.use_refusal(item, Items.STAGE, item_count(item_id), Text.phrase())
-	if not refusal.is_empty():
-		return {"ok": false, "message": refusal}
-	if Items.is_player_choice(item) and chosen_target.is_empty():
-		return {"ok": false, "needs_choice": true}
-
-	var split := Items.split_grants(item)
-	var effects := _resolve_stage_effects(split["stage"])
-	var result := engine.use_item(item_id, effects, Items.uses_per_turn(item))
-	if not result.get("ok", false):
-		return {"ok": false, "message": str(result.get("reason", ""))}
-
-	_spend_use(item_id)
-	var cause_before := _cause
-	_cause = Text.say("record.cause_item", {"item": str(item.get("name_en", ""))})
-	var applied := _apply_reward_entries(split["meta"], chosen_target, _staff_bonus_total(item))
-	_cause = cause_before
-	# A RUMOR effect is a chance (in percent) that using the item starts a Rumor! about the player
-	# (the Bottle of District Sake, Cameron 2026-12-13). Seeded by the run, like every other roll.
-	var rumor_started := false
-	for effect: Dictionary in effects:
-		if str(effect.get("token", "")) == "RUMOR":
-			blunder_rolls += 1
-			rumor_started = Blunders.draw(run_seed, blunder_rolls) * 100.0 < float(effect.get("amount", 0))
-			if rumor_started:
-				accusations_pending.append({"kind": Accusations.RUMOR, "target": Accusations.TARGET_PLAYER, "source": "blunder", "cancelled": false, "day": campaign_today()})
-	var stage_lasts := Items.duration_units(item)
-	if stage_lasts > 0:
-		var carried := {}
-		for effect: Dictionary in effects:
-			_add_bonus(carried, str(effect["token"]), int(effect["amount"]))
-		timed_bonuses.append({"bonuses": carried, "expires_at": time_units + stage_lasts})
-	elif Items.duration(item) == Items.DURATION_LEVEL:
-		for effect: Dictionary in effects:
-			_add_bonus(level_bonuses, str(effect["token"]), int(effect["amount"]))
-	var name := str(item.get("name", item_id))
-	var outcome := _describe_grant_outcomes(applied)
-	var rumor_note := (" " + Text.say("item.rumor_started")) if rumor_started else ""
-	if not outcome.is_empty():
-		return {"ok": true, "message": Text.say("item.used_with_outcome", {"name": name, "outcome": outcome}) + rumor_note,
-			"plain": Text.say("item.used", {"name": name}), "effects": _effect_chips(applied)}
-	return {"ok": true, "message": Text.say("item.used", {"name": name}) + rumor_note}
-
+	return RunInventory.use_item_in_stage(self, item_id, engine, chosen_target)
 
 ## Everything item-driven the next stage starts with: the level's running
 ## buffs plus anything used in the Office for "the next stage", which is
 ## spent by asking. { "ENERGY": 2, ... }.
 func take_item_bonuses_for_stage() -> Dictionary:
-	var bonuses := level_bonuses.duplicate()
-	for token: String in pending_stage_bonuses.keys():
-		_add_bonus(bonuses, token, int(pending_stage_bonuses[token]))
-	pending_stage_bonuses = {}
-	if exhausted:   # an invisible item given to the player and used on every stage of the week
-		_add_bonus(bonuses, "ENERGY", -Levers.whole("exhaustion_energy_lost"))
-	# Timed items still running (the rest are dropped as they run out).
-	var still_running: Array = []
-	for entry: Variant in timed_bonuses:
-		var timed: Dictionary = entry
-		if int(timed.get("expires_at", 0)) <= time_units:
-			continue
-		still_running.append(timed)
-		var carried: Dictionary = timed.get("bonuses", {})
-		for token: String in carried.keys():
-			_add_bonus(bonuses, token, int(carried[token]))
-	timed_bonuses = still_running
-	return bonuses
-
+	return RunInventory.take_item_bonuses_for_stage(self)
 
 ## Why a choice's commitments (Commitments.gd) cannot be paid now, in words,
 ## or "" when they can (2026-10-31).
 func commitment_refusal(list: Array) -> String:
-	if list.is_empty():
-		return ""
-	var cfg := calendar_config()
-	var hours_left := 0 if WeekCalendar.is_full(calendar, cfg) else WeekCalendar.hours_left(calendar, cfg)
-	var why := Commitments.refusal(list, hours_left, int(meta.get("Funds", 0)), inventory)
-	match why:
-		"":
-			return ""
-		Commitments.HOURS:
-			return Text.say("event.refuse_work_hours")
-		Commitments.FUNDS:
-			return Text.say("event.refuse_funds")
-	return Text.say("commit.refuse_item", {"item": str(DataDB.get_shop_item(why).get("name", why))})
-
+	return RunInventory.commitment_refusal(self, list)
 
 ## A choice's text with what it costs, e.g. "Commission a study (30,000円)".
 func commitment_label(text: String, list: Array) -> String:
-	# What is paid the moment the choice is made (hours, Funds, an item) is
-	# headed "Act Now:"; what comes later (a promise, a follow-up) is not, so the
-	# two cannot be mistaken for each other (2026-11-02, Cameron).
-	var now_parts: Array[String] = []
-	var later_parts: Array[String] = []
-	var hours := Commitments.hours(list)
-	if hours > 0:
-		now_parts.append(Text.say("commit.hours", {"count": hours}))
-	var funds := Commitments.funds(list)
-	if funds > 0:
-		now_parts.append(Text.say("commit.funds", {"yen_amount": funds}))
-	for item_id: String in Commitments.items(list):
-		now_parts.append(Text.say("commit.item", {"item": str(DataDB.get_shop_item(item_id).get("name", item_id))}))
-	for entry: Variant in list:
-		if entry is Dictionary and str(entry.get("kind", "")) == "followup":
-			later_parts.append(Text.say("commit.followup"))
-		if Promises.is_promise(entry):
-			var shown := Promises.make(entry, 0, Levers.whole("promise_default_deadline_hours"), "", "", 0)
-			later_parts.append(Text.say("commit.promise", {"what": promise_what(shown), "count": int(shown["due_at"])}))
-	var parts: Array[String] = []
-	if not now_parts.is_empty():
-		parts.append(Text.say("commit.act_now", {"costs": ", ".join(now_parts)}))
-	parts.append_array(later_parts)
-	if parts.is_empty():
-		return text
-	return Text.say("commit.label", {"text": text, "cost": "; ".join(parts)})
-
+	return RunInventory.commitment_label(self, text, list)
 
 ## What to tell the player once a choice's commitments have been paid: the hours
 ## that passed on the spot, then each line pay_commitments() returned (the
@@ -5242,74 +4799,36 @@ func commitment_label(text: String, list: Array) -> String:
 ## all of it, so an hour could pass or a promise be made without a word
 ## (2026-11-02).
 func commitment_note(list: Array, paid_lines: Array[String]) -> String:
-	var lines: Array[String] = []
-	var hours := Commitments.hours(list)
-	if hours > 0:
-		lines.append(Text.say("commit.hours_passed", {"count": hours}))
-	lines.append_array(paid_lines)
-	return "\n".join(lines)
-
+	return RunInventory.commitment_note(self, list, paid_lines)
 
 ## Pays a choice's commitments: the hours pass, the Funds are spent, the items
 ## are handed over. Returns lines for a result screen.
-func pay_commitments(list: Array, source: String = "", fallback_org: String = "",
-		terms: Dictionary = {}, location: String = "") -> Array[String]:
-	var lines: Array[String] = []
-	# A promise is kept at the office of the choice that made it (two offices, 2026-11-20): the choice's own
-	# Location when it sets one, else where the player stands now.
-	var promise_office := Offices.normalize(location) if not location.is_empty() else office_location
-	# A choice that owes more than one thing (hours and Funds) carries its own
-	# kept and broken terms on the first only; the rest use the Balance defaults.
-	var terms_given := false
-	# Hours a choice costs on the spot pass before any promise or follow-up is
-	# dated, so those count from when the choice is done (2026-10-31).
-	var hours := Commitments.hours(list)
-	if hours > 0:
-		spend_hours(hours)
-	# A follow-up from a choice that also made a promise belongs with that
-	# promise: it waits while the promise is open and is dropped if the promise
-	# breaks, so a follow-up never describes a promise kept that was not
-	# (Cameron, 2026-11-09). The group ties them; a choice with no promise
-	# ("follow up later") leaves its follow-up free.
-	var group := ""
-	for entry: Variant in list:
-		if Promises.is_promise(entry):
-			group = "%s#%d" % [source, promise_serial + 1]
-			break
-	for entry: Variant in list:
-		if entry is Dictionary and str(entry.get("kind", "")) == "followup":
-			var scheduled := {"event_id": str(entry.get("event_id", "")),
-				"due_at": time_units + int(entry.get("after", 0))}
-			if not group.is_empty():
-				scheduled["group"] = group
-			scheduled_events.append(scheduled)
-			continue
-		if Promises.is_promise(entry):
-			promise_serial += 1
-			var promise := Promises.make(entry, time_units, Levers.whole("promise_default_deadline_hours"),
-				fallback_org, source, promise_serial, promise_office)
-			# Made while a level is played: its clock starts when the level ends (Cameron, 2026-12-02).
-			if level_clock_started >= 0:
-				promise["in_level"] = true
-			# The choice's own kept/broken effects and kept line, when it has
-			# them (Event Choices, 2026-10-31); otherwise the Balance defaults.
-			for key: String in ["kept", "broken", "kept_text"]:
-				if terms.has(key) and not terms_given:
-					promise[key] = terms[key]
-			terms_given = true
-			if not group.is_empty():
-				promise["group"] = group
-			promises.append(promise)
-			lines.append(Text.say("promise.made", {"what": promise_what(promise), "who": promise_who(promise),
-				"count": int(promise["due_at"]) - time_units}))
-	var funds := Commitments.funds(list)
-	if funds > 0:
-		_under_cause(Text.say("record.cause_commitment"), func() -> void: _apply_meta_reward("Funds", -funds))
-		lines.append(Text.say("event.effect_line", {"name": "Funds", "change": Phrase.meta_amount("Funds", -funds, true)}))
-	for item_id: String in Commitments.items(list):
-		_take_item(item_id)
-		lines.append(Text.say("commit.item_given", {"item": str(DataDB.get_shop_item(item_id).get("name", item_id))}))
-	return lines
+func pay_commitments(list: Array, source: String = "", fallback_org: String = "", terms: Dictionary = {}, location: String = "") -> Array[String]:
+	return RunInventory.pay_commitments(self, list, source, fallback_org, terms, location)
+
+## One whole copy leaves the inventory (handed over, promised, given away): the
+## copy with the fewest uses left, whatever it had left.
+func _take_item(item_id: String) -> void:
+	RunInventory._take_item(self, item_id)
+
+## An item's stage-effect entries as [ { "token", "amount" } ], each pool
+## picked and each range rolled once, here, at the moment of use.
+func _resolve_stage_effects(entries: Array) -> Array:
+	return RunInventory._resolve_stage_effects(self, entries)
+
+## A stage effect written bare ("ENERGY") means +1 — the natural reading,
+## unlike a booster target where a bare ID has no amount to apply.
+func _stage_effect_amount(delta: Variant) -> int:
+	return RunInventory._stage_effect_amount(self, delta)
+
+func _add_bonus(bonuses: Dictionary, token: String, amount: int) -> void:
+	RunInventory._add_bonus(self, bonuses, token, amount)
+
+## The sum of an item's Bonus 1/2/3 rows whose named Staff role is hired at
+## or above that row's Min Tier — 0 where nobody qualifies. Cameron,
+## 2026-09-25: SH01-03 work without the role; having it layers this on top.
+func _staff_bonus_total(item: Dictionary) -> int:
+	return RunInventory._staff_bonus_total(self, item)
 
 
 ## The first organization a reward list raises, or "" (who a promise is owed to
@@ -5323,59 +4842,6 @@ static func _first_pleased_org(rewards: Variant) -> String:
 				if amount > 0:
 					return str(entry["target"])
 	return ""
-
-
-## One whole copy leaves the inventory (handed over, promised, given away): the
-## copy with the fewest uses left, whatever it had left.
-func _take_item(item_id: String) -> void:
-	item_uses[item_id] = ItemUses.remove_copy(item_copies(item_id))
-	_drop_copy_count(item_id)
-
-
-## An item's stage-effect entries as [ { "token", "amount" } ], each pool
-## picked and each range rolled once, here, at the moment of use.
-func _resolve_stage_effects(entries: Array) -> Array:
-	var effects: Array = []
-	for raw: Variant in entries:
-		if not (raw is Dictionary):
-			continue
-		var entry := _choose_target(raw, "")
-		effects.append({
-			"token": str(entry.get("target", "")).to_upper(),
-			"amount": _stage_effect_amount(entry.get("delta")),
-		})
-	return effects
-
-
-## A stage effect written bare ("ENERGY") means +1 — the natural reading,
-## unlike a booster target where a bare ID has no amount to apply.
-func _stage_effect_amount(delta: Variant) -> int:
-	return 1 if delta == null else _resolve_delta(delta)
-
-
-func _add_bonus(bonuses: Dictionary, token: String, amount: int) -> void:
-	if amount == 0:
-		return
-	var key := token.to_upper()
-	bonuses[key] = int(bonuses.get(key, 0)) + amount
-
-
-## The sum of an item's Bonus 1/2/3 rows whose named Staff role is hired at
-## or above that row's Min Tier — 0 where nobody qualifies. Cameron,
-## 2026-09-25: SH01-03 work without the role; having it layers this on top.
-func _staff_bonus_total(item: Dictionary) -> int:
-	var total := 0
-	for row: Dictionary in Items.staff_bonus_rows(item):
-		var hired: Dictionary = staff_hired.get(str(row["role"]), {})
-		if hired.is_empty():
-			continue
-		if int(hired.get("tier", -1)) >= int(row["min_tier"]):
-			var amount := int(row["amount"])
-			# A restless person's boosts count for less (Balance "Staff Loyalty: Restless Boost Percent").
-			if StaffLoyalty.band(staff_loyalty_of(str(hired.get("staff_id", "")))) != StaffLoyalty.BAND_NORMAL:
-				amount = int(amount * Levers.num("staff_loyalty_restless_boost_percent") / 100.0)
-			total += amount
-	return total
 
 
 ## Every booster standing change goes through here: clamped to

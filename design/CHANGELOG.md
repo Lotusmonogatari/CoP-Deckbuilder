@@ -4377,3 +4377,11 @@ Cameron: parties shouldn't reference their own name. Fourteen Floor Vote Party P
 | **New files** | `scripts/run/RunStaffPay.gd`, `RunStaffDay.gd`, `RunDirective.gd`, `RunWeekEnd.gd`, `RunVoteRead.gd`. No behavior change. |
 | **GameState** | 92 functions moved, each with a one-line forward. 8,347 to 7,461 lines. |
 | **Checks** | Quick tier: about 400 matching unit tests and eight click tests, the compile check (784 scripts). Two typing slips from the move were caught by the staff tests and fixed. Full gate not run. |
+
+## 2026-12-23: GameState split, phase 6: the campaign, the Capitol venues, events and the inventory
+
+| What | Detail |
+|---|---|
+| **New files** | `scripts/run/RunCampaign.gd`, `RunCodex.gd`, `RunVenues.gd`, `RunEvents.gd`, `RunInventory.gd`. No behavior change. |
+| **GameState** | 188 functions moved, each with a one-line forward. 7,461 to 5,658 lines (9,771 at the start of the split, 42% smaller). |
+| **Checks** | Quick tier: matching unit tests and nine click tests, the compile check (789 scripts). `verify.sh --quick` passed on the phase 5 merge. **The full gate has not run for phases 4 to 6.** |
