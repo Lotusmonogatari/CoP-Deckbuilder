@@ -3096,67 +3096,25 @@ func room_file_read(stage_id: String) -> void:
 ## The office an event belongs to ("Capitol", "District", "Either"): its Decision Scenes row's Office when it is a scene, else
 ## its own Location cell.
 func event_office(event: Dictionary) -> String:
-	var scene := decision_scene_of(str(event.get("event_id", "")))
-	return Offices.normalize(DecisionScenes.office(scene) if not scene.is_empty() else event.get("location"))
-
+	return RunEvents.event_office(self, event)
 
 ## The Buyable events, in workbook order.
 func buyable_events() -> Array:
-	var found: Array = []
-	for event: Dictionary in DataDB.events:
-		if str(event.get("trigger", "")) == "Buyable" and in_season(event) \
-				and Offices.is_here(event.get("location"), office_location) \
-				and PlaceTokens.has_types(PlaceTokens.names_by_type(DataDB.places, protagonist_id), event.get("needs_place")):
-			found.append(event)
-	return found
-
+	return RunEvents.buyable_events(self)
 
 ## Why this event cannot be arranged right now, as a sentence; "" when it can.
 func event_refusal(event: Dictionary) -> String:
-	match EventEngine.refusal(event, event_context()):
-		EventEngine.REFUSE_WEEK_OVER: return Text.say("event.refuse_week_over")
-		EventEngine.REFUSE_WEEKDAY: return Text.say("event.refuse_weekday")
-		EventEngine.REFUSE_WEEKEND: return Text.say("event.refuse_weekend")
-		EventEngine.REFUSE_HOURS: return Text.say("event.refuse_hours")
-		EventEngine.REFUSE_COOLDOWN: return Text.say("event.refuse_cooldown")
-		EventEngine.REFUSE_FUNDS: return Text.say("event.refuse_funds")
-		EventEngine.REFUSE_XP: return Text.say("event.refuse_xp")
-	return ""
-
+	return RunEvents.event_refusal(self, event)
 
 ## Arranges a bought event: its price is paid now. False (nothing paid) when it
 ## cannot be arranged.
 func start_event(event_id: String) -> bool:
-	var event := get_event(event_id)
-	if event.is_empty() or not event_refusal(event).is_empty():
-		return false
-	var cost_funds := int(event.get("cost_funds", 0)) if event.get("cost_funds") != null else 0
-	var cost_xp := int(event.get("cost_xp", 0)) if event.get("cost_xp") != null else 0
-	_links_suspended = true
-	_under_cause(Text.say("record.cause_event"), func() -> void:
-		if cost_funds > 0:
-			_apply_meta_reward("Funds", -cost_funds))
-	_links_suspended = false
-	if cost_xp > 0:
-		_move_xp(-cost_xp)
-	return true
-
+	return RunEvents.start_event(self, event_id)
 
 ## At the Office after a level or a week end: maybe an event arrives. Returns
 ## its id, or "" for a quiet day. Consumes the roll either way.
 func roll_random_event() -> String:
-	if not event_roll_due:
-		return ""
-	event_roll_due = false
-	# Real-click tests turn random events off (tools/verify.sh) so a chance
-	# pop-up never lands on top of the button they are about to press.
-	if OS.has_environment("COP_NO_RANDOM_EVENTS"):
-		return ""
-	if randf() * 100.0 >= Levers.num("event_random_chance_percent"):
-		return ""
-	var pool := EventEngine.eligible_random(DataDB.events, event_context())
-	return str(EventEngine.pick_weighted(pool, randf()).get("event_id", ""))
-
+	return RunEvents.roll_random_event(self)
 
 ## The player's choice: pays any choice price, rolls and applies every reward,
 ## reveals a level, spends the event's hours and starts its cooldown.
@@ -3164,157 +3122,63 @@ func roll_random_event() -> String:
 ## `lapse` is for an Optional Decision! scene whose window closed unopened: its reserved choice L is applied as the penalty, no
 ## hours pass, no price can refuse it and the player is not asked.
 func apply_event_choice(event_id: String, letter: String, delegate_id: String = "", lapse: bool = false) -> Dictionary:
-	var event := get_event(event_id)
-	var chosen := EventEngine.lapse_choice(DataDB.event_choices, event_id) if lapse else {}
-	if not lapse:
-		for row: Dictionary in EventEngine.choices_for(DataDB.event_choices, event_id):
-			if str(row.get("choice", "")) == letter:
-				chosen = row
-	if event.is_empty() or chosen.is_empty():
-		return {"ok": false}
-	var price := int(chosen.get("funds_cost", 0)) if chosen.get("funds_cost") != null else 0
-	if lapse:
-		price = mini(price, maxi(0, int(meta.get("Funds", 0))))   # a penalty takes what there is
-	# A choice that hands the job to a role needs a named person (Cameron,
-	# 2026-11-16): how well they do it decides the result.
-	var delegate_role := event_delegate_role(chosen)
-	var fit := StaffTasks.STRONG
-	var delegate_blocks := 0
-	if not delegate_role.is_empty():
-		var found := hired_member(delegate_id)
-		if delegate_id.is_empty() or found.is_empty():
-			return {"ok": false}
-		staff_ensure_day()
-		delegate_blocks = event_delegate_blocks(event, chosen)
-		if staff_blocks_left(delegate_id) < delegate_blocks:
-			return {"ok": false}
-		fit = StaffTasks.delegate_fit(delegate_role, str(found["role"]), staff_loyalty_of(delegate_id))
-		if fit == StaffTasks.STRONG:
-			price = 0   # the right person handles it without the spend
-	if price > 0 and int(meta.get("Funds", 0)) < price:
-		return {"ok": false}
-	var commitments := [] if lapse else Commitments.of(chosen)
-	if not commitment_refusal(commitments).is_empty():
-		return {"ok": false}
-
-	var lines: Array[String] = []
-	var cause := Text.say("record.cause_event")
-	if price > 0:
-		_links_suspended = true
-		_under_cause(cause, func() -> void: _apply_meta_reward("Funds", -price))
-		_links_suspended = false
-	var meta_columns := {"funds_delta": "Funds", "constituency_delta": "Constituency support",
-		"reputation_delta": "Reputation", "party_support_delta": "Party support"}
-	for column: String in meta_columns.keys():
-		var rolled := StaffTasks.delegate_gain(_roll_range(chosen.get(column)), fit)
-		if rolled == 0:
-			continue
-		var variable: String = meta_columns[column]
-		_under_cause(cause, func() -> void: _apply_meta_reward(variable, rolled))
-		lines.append(Text.say("event.effect_line", {"name": variable,
-			"change": Phrase.meta_amount(variable, rolled, true)}))
-	var xp_rolled := StaffTasks.delegate_gain(_roll_range(chosen.get("xp_delta")), fit)
-	if xp_rolled != 0:
-		_move_xp(xp_rolled)
-		lines.append(Text.say("event.effect_line", {"name": Text.say("pc.name"), "change": "%+d" % xp_rolled}))
-	for meter: String in ["district", "national"]:
-		var meter_rolled := StaffTasks.delegate_gain(_roll_range(chosen.get(meter + "_delta")), fit)
-		if meter_rolled == 0:
-			continue
-		apply_awareness_delta(meter, meter_rolled)
-		lines.append(Text.say("event.effect_line", {"change": "%+d" % meter_rolled,
-			"name": Text.say("awareness.district") if meter == "district" else Text.say("awareness.national")}))
-
-	# A negative Dues change writes down the balance carried over from an
-	# unpaid week (never below nothing); a positive one is ignored.
-	var dues_rolled := _roll_range(chosen.get("dues_delta"))
-	if dues_rolled < 0 and dues_balance > 0:
-		var cleared := mini(-dues_rolled, dues_balance)
-		dues_balance -= cleared
-		lines.append(Text.say("event.dues_line", {"change": Phrase.meta_amount("Funds", -cleared, true)}))
-
-	var chips: Array = []
-	var rewards: Variant = chosen.get("rewards")
-	if rewards is Array and not (rewards as Array).is_empty():
-		var before := _cause
-		_cause = cause
-		chips = _effect_chips(_apply_reward_entries(_delegated_rewards(rewards as Array, fit)))
-		_cause = before
-
-	var revealed := ""
-	var unlock: Variant = chosen.get("unlocks_level")
-	if unlock != null and not str(unlock).is_empty():
-		var level_id := str(unlock)
-		if not discovered_levels.has(level_id):
-			discovered_levels.append(level_id)
-		revealed = str(DataDB.get_level(level_id).get("description", level_id))
-
-	# The event's own hours pass first, so a promise's deadline or a
-	# follow-up's delay counts from when the event is over (2026-10-31).
-	var pool_family: Variant = chosen.get("task_pool_family")
-	if pool_family != null and not str(pool_family).is_empty():
-		staff_add_pool_change(str(pool_family), int(chosen.get("task_pool_change", 0)),
-			int(chosen.get("task_pool_days", 1)) if chosen.get("task_pool_days") != null else 1, str(event.get("title", "")))
-	var hours := 0 if lapse else EventEngine.hours_of(event)
-	if not delegate_role.is_empty():
-		hours = StaffTasks.delegate_hours(hours)
-		lines.append_array(_apply_delegation(delegate_id, delegate_blocks, fit))
-	spend_hours(hours)
-	lines.append_array(pay_commitments(commitments, str(event.get("title", "")), _first_pleased_org(chosen.get("rewards")),
-		Promises.terms_of(chosen), str(chosen.get("location", "")) if chosen.get("location") != null else ""))
-	hours += Commitments.hours(commitments)
-	event_last_at[event_id] = time_units
-	var fire_entry: Dictionary = event_fire_log.get(event_id, {"count": 0, "last_day": -1})
-	fire_entry["count"] = int(fire_entry.get("count", 0)) + 1
-	fire_entry["last_day"] = WeekCalendar.today_number(calendar, calendar_config())
-	event_fire_log[event_id] = fire_entry
-	if str(event.get("trigger", "")) == "Dated" and not dated_events_done.has(event_id):
-		dated_events_done.append(event_id)
-	# A Decision! scene is remembered with the day it was answered and the choice made, so its follow-ups can count their Delay.
-	var scene := decision_scene_of(event_id)
-	if not scene.is_empty() and not decision_log.has(str(scene.get("scene_id", ""))):
-		decision_log[str(scene.get("scene_id", ""))] = {"day": WeekCalendar.today_number(calendar, calendar_config()), "choice": letter}
-		lines.append_array(_start_scene_activations(scene, letter))
-	if not scene.is_empty():
-		lines.append_array(_campaign_scene_answered(scene, chosen, letter))
-	lines.append_array(_apply_event_links(chosen, delegate_id))
-	check_crisis_triggers()
-	return {"ok": true, "result_text": fill_scene_text(event_id, str(chosen.get("result_text", ""))), "lines": lines,
-		"chips": chips, "revealed": revealed, "hours": hours,
-		"starts_level": event_choice_level(chosen)}
-
+	return RunEvents.apply_event_choice(self, event_id, letter, delegate_id, lapse)
 
 ## What an answered event choice does through its link columns (2026-12-17): lodges its hand-made Rumor! or Scandal!, moves every
 ## hired person's Loyalty (2026-12-17). Returns the lines that tell the player.
 func _apply_event_links(choice: Dictionary, delegate_id: String = "") -> Array[String]:
-	var lines: Array[String] = []
-	var claim_id := EventLinks.accusation_of(choice)
-	if not claim_id.is_empty():
-		queue_hand_made_accusation(claim_id)
-	var loyalty := EventLinks.staff_loyalty_of(choice)
-	if loyalty != 0:
-		lines.append_array(_staff_loyalty_change(EventLinks.staff_loyalty_who_of(choice), loyalty, delegate_id))
-	return lines
-
+	return RunEvents._apply_event_links(self, choice, delegate_id)
 
 ## Moves the Loyalty of the people a Staff Loyalty cell names (everyone hired, one person, a role, or the person sent); the line that tells
 ## the player ("" lines when nobody is reached).
 func _staff_loyalty_change(who: String, change: int, delegate_id: String = "") -> Array[String]:
-	var lines: Array[String] = []
-	var reached := EventLinks.loyalty_targets(who, staff_members(), delegate_id)
-	if reached.is_empty():
-		return lines
-	for id: String in reached:
-		staff_loyalty_add(id, change)
-	var shown := ("+" if change > 0 else "") + str(change)
-	if who.is_empty():
-		lines.append(Text.say("event.link.staff_loyalty", {"change": shown}))
-	else:
-		var names: Array[String] = []
-		for id: String in reached:
-			names.append(str(DataDB.get_staff(id).get("name", id)))
-		lines.append(Text.say("event.link.staff_loyalty_one", {"name": ", ".join(names), "change": shown}))
-	return lines
+	return RunEvents._staff_loyalty_change(self, who, change, delegate_id)
+
+## How many blocks of a person's day a delegated choice takes: its Delegate
+## Blocks cell, else the event's own hours (at least one).
+func event_delegate_blocks(event: Dictionary, choice: Dictionary) -> int:
+	return RunEvents.event_delegate_blocks(self, event, choice)
+
+## Everyone who could take a delegated choice, each { staff_id, name, role, fit,
+## left, refusal } (refusal "" when they can). Opens today's staff day first.
+func event_delegates(event: Dictionary, choice: Dictionary) -> Array[Dictionary]:
+	return RunEvents.event_delegates(self, event, choice)
+
+## Whether anyone on staff could take a delegated choice now: "" or the reason.
+func event_delegate_refusal(event: Dictionary, choice: Dictionary) -> String:
+	return RunEvents.event_delegate_refusal(self, event, choice)
+
+## A choice's reward list with its gains scaled by how the delegate did.
+func _delegated_rewards(entries: Array, fit: String) -> Array:
+	return RunEvents._delegated_rewards(self, entries, fit)
+
+## "Strong fit", "Fair fit" or "Poor fit", in words.
+func _fit_label(fit: String) -> String:
+	return RunEvents._fit_label(self, fit)
+
+## Books a delegation: the person's blocks, a little Loyalty for the right (or
+## wrong) hands, and the lines the result screen adds.
+func _apply_delegation(staff_id: String, blocks: int, fit: String) -> Array[String]:
+	return RunEvents._apply_delegation(self, staff_id, blocks, fit)
+
+## How long a choice commits the player: the event's own hours, plus the
+## whole level it starts, if any (2026-10-31).
+func event_choice_hours(event: Dictionary, choice: Dictionary) -> int:
+	return RunEvents.event_choice_hours(self, event, choice)
+
+## The least and most an event can take, over its choices: [low, high].
+func event_hours_range(event: Dictionary) -> Array[int]:
+	return RunEvents.event_hours_range(self, event)
+
+## "2" or "1–4", for an event's duration.
+func event_hours_text(event: Dictionary) -> String:
+	return RunEvents.event_hours_text(self, event)
+
+## Why a choice that starts a level cannot be taken now, or "": the event and
+## its level must fit the hours left (Cameron, 2026-10-31: "Insufficient Work
+## Hours"), and a weekend needs a level that allows the weekend.
+func event_choice_refusal(event: Dictionary, choice: Dictionary) -> String:
+	return RunEvents.event_choice_refusal(self, event, choice)
 
 
 ## The staff role an event choice hands the job to (its Delegate Role cell), or "".
@@ -3323,96 +3187,9 @@ static func event_delegate_role(choice: Dictionary) -> String:
 	return "" if raw == null else str(raw).strip_edges()
 
 
-## How many blocks of a person's day a delegated choice takes: its Delegate
-## Blocks cell, else the event's own hours (at least one).
-func event_delegate_blocks(event: Dictionary, choice: Dictionary) -> int:
-	var raw: Variant = choice.get("delegate_blocks")
-	return maxi(1, int(raw) if raw != null else EventEngine.hours_of(event))
-
-
 ## Blocks of a person's day not yet used by tasks or delegated work.
 func staff_blocks_left(staff_id: String) -> int:
 	return maxi(0, staff_day_hours(staff_id) - staff_blocks_used(staff_id))
-
-
-## Everyone who could take a delegated choice, each { staff_id, name, role, fit,
-## left, refusal } (refusal "" when they can). Opens today's staff day first.
-func event_delegates(event: Dictionary, choice: Dictionary) -> Array[Dictionary]:
-	staff_ensure_day()
-	var needed := event_delegate_role(choice)
-	var blocks := event_delegate_blocks(event, choice)
-	var out: Array[Dictionary] = []
-	for member: Dictionary in staff_members():
-		var id := str(member["staff_id"])
-		var left := staff_blocks_left(id)
-		out.append({"staff_id": id, "name": str(DataDB.get_staff(id).get("name", id)), "role": str(member["role"]),
-			"fit": StaffTasks.delegate_fit(needed, str(member["role"]), staff_loyalty_of(id)),
-			"left": left, "blocks": blocks, "refusal": "" if left >= blocks else Text.say("event.delegate_person_no_time", {"name": str(DataDB.get_staff(id).get("name", id))})})
-	return out
-
-
-## Whether anyone on staff could take a delegated choice now: "" or the reason.
-func event_delegate_refusal(event: Dictionary, choice: Dictionary) -> String:
-	if staff_members().is_empty():
-		return Text.say("event.refuse_no_staff")
-	for candidate: Dictionary in event_delegates(event, choice):
-		if str(candidate["refusal"]).is_empty():
-			return ""
-	return Text.say("event.delegate_no_time")
-
-
-## A choice's reward list with its gains scaled by how the delegate did.
-func _delegated_rewards(entries: Array, fit: String) -> Array:
-	if fit == StaffTasks.STRONG:
-		return entries
-	var scaled: Array = []
-	for raw: Variant in entries:
-		if not (raw is Dictionary):
-			scaled.append(raw)
-			continue
-		var entry: Dictionary = (raw as Dictionary).duplicate()
-		var delta: Variant = entry.get("delta")
-		if delta is Dictionary and (delta as Dictionary).has("min"):
-			var range_copy: Dictionary = (delta as Dictionary).duplicate()
-			range_copy["min"] = StaffTasks.delegate_gain(int(range_copy["min"]), fit)
-			range_copy["max"] = StaffTasks.delegate_gain(int(range_copy["max"]), fit)
-			entry["delta"] = range_copy
-		elif delta != null and not (delta is String):
-			entry["delta"] = StaffTasks.delegate_gain(int(delta), fit)
-		scaled.append(entry)
-	return scaled
-
-
-## "Strong fit", "Fair fit" or "Poor fit", in words.
-func _fit_label(fit: String) -> String:
-	match fit:
-		StaffTasks.STRONG:
-			return Text.say("assign.fit_strong")
-		StaffTasks.POOR:
-			return Text.say("assign.fit_poor")
-	return Text.say("assign.fit_fair")
-
-
-## Books a delegation: the person's blocks, a little Loyalty for the right (or
-## wrong) hands, and the lines the result screen adds.
-func _apply_delegation(staff_id: String, blocks: int, fit: String) -> Array[String]:
-	staff_day_delegated[staff_id] = int(staff_day_delegated.get(staff_id, 0)) + blocks
-	var change := 0
-	match fit:
-		StaffTasks.STRONG:
-			change = Levers.whole("staff_delegate_loyalty")
-		StaffTasks.POOR:
-			change = -Levers.whole("staff_delegate_loyalty")
-	if change != 0:
-		var cap := Levers.whole("staff_tasks_week_loyalty_cap")
-		staff_week_tasks[staff_id] = clampi(int(staff_week_tasks.get(staff_id, 0)) + change, -cap, cap)
-	var lines: Array[String] = [Text.say("event.delegate_line", {"name": str(DataDB.get_staff(staff_id).get("name", staff_id)),
-		"fit": _fit_label(fit)})]
-	if fit == StaffTasks.FAIR:
-		lines.append(Text.say("event.delegate_fair"))
-	elif fit == StaffTasks.POOR:
-		lines.append(Text.say("event.delegate_poor"))
-	return lines
 
 
 ## The level an event choice starts (its Starts Level cell), or "" (2026-10-31).
@@ -3430,56 +3207,6 @@ static func is_retired(level: Dictionary) -> bool:
 ## it never shows in the Office's list.
 static func is_event_only(level: Dictionary) -> bool:
 	return str(level.get("event_only", "")).strip_edges().to_lower() == "yes"
-
-
-## How long a choice commits the player: the event's own hours, plus the
-## whole level it starts, if any (2026-10-31).
-func event_choice_hours(event: Dictionary, choice: Dictionary) -> int:
-	var hours := EventEngine.hours_of(event) + Commitments.hours(Commitments.of(choice))
-	var level_id := event_choice_level(choice)
-	if not level_id.is_empty():
-		hours += level_hours(DataDB.get_level(level_id))
-	return hours
-
-
-## The least and most an event can take, over its choices: [low, high].
-func event_hours_range(event: Dictionary) -> Array[int]:
-	var low := -1
-	var high := 0
-	for choice: Dictionary in EventEngine.choices_for(DataDB.event_choices, str(event.get("event_id", ""))):
-		var hours := event_choice_hours(event, choice)
-		low = hours if low < 0 else mini(low, hours)
-		high = maxi(high, hours)
-	if low < 0:
-		low = EventEngine.hours_of(event)
-		high = low
-	return [low, high]
-
-
-## "2" or "1–4", for an event's duration.
-func event_hours_text(event: Dictionary) -> String:
-	var span := event_hours_range(event)
-	if span[0] == span[1]:
-		return str(span[0])
-	return Text.say("event.hours_range", {"low": span[0], "high": span[1]})
-
-
-## Why a choice that starts a level cannot be taken now, or "": the event and
-## its level must fit the hours left (Cameron, 2026-10-31: "Insufficient Work
-## Hours"), and a weekend needs a level that allows the weekend.
-func event_choice_refusal(event: Dictionary, choice: Dictionary) -> String:
-	var campaign_why := campaign_choice_refusal(choice)
-	if not campaign_why.is_empty():
-		return campaign_why
-	var level_id := event_choice_level(choice)
-	if level_id.is_empty():
-		return ""
-	var level := DataDB.get_level(level_id)
-	var cfg := calendar_config()
-	if WeekCalendar.is_full(calendar, cfg) or event_choice_hours(event, choice) > WeekCalendar.hours_left(calendar, cfg) \
-			or not level_calendar_refusal(level).is_empty():
-		return Text.say("event.refuse_work_hours")
-	return ""
 
 
 ## Whether a level is offered to this protagonist (the Levels tab's Protagonist column; blank means everyone): the eight
