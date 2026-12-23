@@ -362,16 +362,48 @@ static func assign_refusal(uid: String, staff_id: String, pool: Array, tasks: Ar
 static func evaluate(pool: Array, tasks: Array, plan: Dictionary, members: Array, day: Dictionary) -> Dictionary:
 	var result := {"lines": [], "meta": {}, "xp": 0, "awareness": {"District": 0, "National": 0},
 		"standing": {}, "loyalty": {}, "undone": [], "used": {}, "full_days": {}, "time_off_unused": false}
-	var blocks := int(day.get("blocks", 8))
-	var delegated: Dictionary = day.get("delegated", {})
 	var loyalty_all := 0
 	var totals := {}   # raw sums before the caps, keyed "meta:Reputation", "xp", "aware:District", "stand:BO01"
 	var given := {}    # uid -> true
+	var time_off_in_pool := _offers_time_off(pool, tasks)
+	var time_off_taken := false
+	var left_hours := _unassigned_hours(pool, tasks, plan)
+
+	for member: Dictionary in members:
+		var id := str(member["staff_id"])
+		var work := _do_tasks(member, pool, tasks, plan, day, result, totals, given)
+		loyalty_all += int(work["loyalty_all"])
+		if bool(work["time_off_taken"]):
+			time_off_taken = true
+		var change := int(work["change"])
+		change += _double_best_task(id, day, int(work["best_line"]), str(work["best_target"]), result, totals)
+		change += _day_shape_loyalty(id, pool, tasks, plan, day, left_hours, result)
+		(result["loyalty"] as Dictionary)[id] = change
+
+	# Time off offered but nobody took it: everyone is a little put out.
+	if time_off_in_pool and not time_off_taken and not members.is_empty():
+		result["time_off_unused"] = true
+		loyalty_all -= Levers.whole("staff_tasks_time_off_unused_loyalty")
+	if loyalty_all != 0:
+		for id: String in result["loyalty"].keys():
+			result["loyalty"][id] = int(result["loyalty"][id]) + loyalty_all
+
+	_apply_undone(pool, tasks, given, result, totals)
+	_apply_caps(totals, result)
+	return result
+
+
+## Whether time off is one of today's tasks.
+static func _offers_time_off(pool: Array, tasks: Array) -> bool:
 	var time_off_in_pool := false
 	for entry: Dictionary in pool:
 		if str(task_for(tasks, str(entry.get("task_id", ""))).get("kind", "")) == KIND_TIME_OFF:
 			time_off_in_pool = true
-	var time_off_taken := false
+	return time_off_in_pool
+
+
+## The hours of each task nobody was given.
+static func _unassigned_hours(pool: Array, tasks: Array, plan: Dictionary) -> Array[int]:
 	# Work nobody was given (not time off): a person is only "idle" if some of it
 	# was left that they could have taken (Cameron, 2026-11-16, rubric R5.6).
 	var planned := {}
@@ -383,113 +415,147 @@ static func evaluate(pool: Array, tasks: Array, plan: Dictionary, members: Array
 		var left_task := task_for(tasks, str(entry.get("task_id", "")))
 		if not planned.has(str(entry.get("uid", ""))) and str(left_task.get("kind", "")) != KIND_TIME_OFF:
 			left_hours.append(int(left_task.get("blocks", 1)))
+	return left_hours
 
-	for member: Dictionary in members:
-		var id := str(member["staff_id"])
-		var change := 0
-		var best_pay := 0
-		var best_line := -1
-		var best_target := ""
-		for uid: Variant in plan.get(id, []):
-			var entry := entry_for(pool, str(uid))
-			var task := task_for(tasks, str(entry.get("task_id", "")))
-			if task.is_empty():
-				continue
-			given[str(uid)] = true
-			var fit := effective_fit(task, str(member["role"]), int(member["loyalty"]))
-			# A Reference Set makes the person a strong fit for its family today
-			# (unrest still weakens it, as it does for any strong fit).
-			if str((day.get("strong_family", {}) as Dictionary).get(id, "")) == str(task.get("family", "")) \
-					and str(task.get("kind", "")) != KIND_TIME_OFF:
-				fit = StaffLoyalty.weakened_fit(STRONG, int(member["loyalty"]))
-			var effects: Array[Dictionary] = []
-			var kind := str(task.get("kind", ""))
-			var no_penalty := bool((day.get("no_penalty", {}) as Dictionary).get(id, false))
-			if kind == KIND_TIME_OFF:
-				time_off_taken = true
-				change += Levers.whole("staff_tasks_time_off_loyalty")
-				effects.append({"name": "Loyalty", "amount": Levers.whole("staff_tasks_time_off_loyalty")})
-			elif fit == STRONG:
-				change += Levers.whole("staff_tasks_fit_loyalty")
-				for effect: Dictionary in parse_effects(task.get("strong_reward")):
-					var amount := rank_scaled(int(effect["amount"]), str(effect["name"]), int(member["tier"]))
-					# A Training Voucher makes today's strong-fit gains bigger (a percent, rounded down).
-					var percent := int((day.get("reward_percent", {}) as Dictionary).get(id, 0))
-					if percent > 0 and amount > 0 and not str(effect["name"]).begins_with("Loyalty"):
-						amount = int(floor(amount * percent / 100.0))
-					effects.append({"name": effect["name"], "amount": amount})
-			elif fit == POOR and not no_penalty:
-				change -= Levers.whole("staff_tasks_fit_loyalty")
-				effects = parse_effects(task.get("poor_penalty"))
-			for effect: Dictionary in effects:
-				var name := str(effect["name"])
-				var amount := int(effect["amount"])
-				if name == "Loyalty all":
-					loyalty_all += amount
-				elif name == "Loyalty":
-					pass   # already counted in `change`
-				else:
-					_add(totals, name, amount, str(entry.get("target_id", "")))
-			(result["lines"] as Array).append({"uid": str(uid), "staff_id": id, "fit": fit,
-				"base_fit": fit_of(task, str(member["role"])), "kind": kind, "effects": effects})
-			# Flex-Work: remember this person's best-paying task (the most points gained).
-			var pay := 0
-			for effect: Dictionary in effects:
-				if int(effect["amount"]) > 0 and not str(effect["name"]).begins_with("Loyalty"):
-					pay += int(effect["amount"])
-			if pay > best_pay:
-				best_pay = pay
-				best_line = (result["lines"] as Array).size() - 1
-				best_target = str(entry.get("target_id", ""))
-		# Flex-Work: that task pays double, and the person gains a little Loyalty.
-		var double_map: Dictionary = day.get("double_best", {})
-		var doubled := int(double_map.get(id, 0))
-		if double_map.has(id) and best_line >= 0:
-			for effect: Dictionary in (((result["lines"] as Array)[best_line] as Dictionary)["effects"] as Array):
-				var name := str(effect["name"])
-				if int(effect["amount"]) > 0 and not name.begins_with("Loyalty"):
-					_add(totals, name, int(effect["amount"]), best_target)
-					effect["amount"] = int(effect["amount"]) * 2
-			((result["lines"] as Array)[best_line] as Dictionary)["doubled"] = true
-			change += doubled
-		# The day's shape for this person.
-		var used := blocks_used(id, pool, tasks, plan, delegated)
-		(result["used"] as Dictionary)[id] = used
-		# Coffee and tea add hours to this person's day (the bonus).
-		var day_hours := blocks + int((day.get("bonus", {}) as Dictionary).get(id, 0))
-		var streak := int(((day.get("full_days", {}) as Dictionary).get(id, 0)))
-		if bool((day.get("quiet", {}) as Dictionary).get(id, false)):
-			# A Quiet Desk Pass: no Loyalty change from an idle or overworked day.
-			streak = 0
-		elif used <= 0:
-			# Idle only when some unassigned work would have fitted their day.
-			var could_have := false
-			for hours_left: int in left_hours:
-				if hours_left <= day_hours:
-					could_have = true
-			if could_have:
-				change -= Levers.whole("staff_tasks_idle_loyalty")
-			streak = 0
-		elif used >= day_hours:
-			streak += 1
-			if streak >= Levers.whole("staff_tasks_full_streak_days"):
-				change -= Levers.whole("staff_tasks_full_streak_loyalty")
-		else:
-			streak = 0
-			if used >= int(ceil(day_hours * Levers.num("staff_tasks_healthy_minimum_percent") / 100.0)):
-				change += Levers.whole("staff_tasks_healthy_loyalty")
-		(result["full_days"] as Dictionary)[id] = streak
-		(result["loyalty"] as Dictionary)[id] = change
 
-	# Time off offered but nobody took it: everyone is a little put out.
-	if time_off_in_pool and not time_off_taken and not members.is_empty():
-		result["time_off_unused"] = true
-		loyalty_all -= Levers.whole("staff_tasks_time_off_unused_loyalty")
-	if loyalty_all != 0:
-		for id: String in result["loyalty"].keys():
-			result["loyalty"][id] = int(result["loyalty"][id]) + loyalty_all
+## One person's tasks: adds their lines to `result`, their effects to `totals` and their uids to `given`. Returns
+## { change (their Loyalty), loyalty_all (everyone's), time_off_taken, best_line, best_target (their best-paying task) }.
+static func _do_tasks(member: Dictionary, pool: Array, tasks: Array, plan: Dictionary, day: Dictionary,
+		result: Dictionary, totals: Dictionary, given: Dictionary) -> Dictionary:
+	var id := str(member["staff_id"])
+	var change := 0
+	var loyalty_all := 0
+	var time_off_taken := false
+	var best_pay := 0
+	var best_line := -1
+	var best_target := ""
+	for uid: Variant in plan.get(id, []):
+		var entry := entry_for(pool, str(uid))
+		var task := task_for(tasks, str(entry.get("task_id", "")))
+		if task.is_empty():
+			continue
+		given[str(uid)] = true
+		var fit := _fit_today(task, member, day)
+		var kind := str(task.get("kind", ""))
+		if kind == KIND_TIME_OFF:
+			time_off_taken = true
+		var outcome := _task_outcome(task, kind, fit, member, day)
+		change += int(outcome["change"])
+		var effects: Array[Dictionary] = outcome["effects"]
+		for effect: Dictionary in effects:
+			var name := str(effect["name"])
+			var amount := int(effect["amount"])
+			if name == "Loyalty all":
+				loyalty_all += amount
+			elif name == "Loyalty":
+				pass   # already counted in `change`
+			else:
+				_add(totals, name, amount, str(entry.get("target_id", "")))
+		(result["lines"] as Array).append({"uid": str(uid), "staff_id": id, "fit": fit,
+			"base_fit": fit_of(task, str(member["role"])), "kind": kind, "effects": effects})
+		# Flex-Work: remember this person's best-paying task (the most points gained).
+		var pay := 0
+		for effect: Dictionary in effects:
+			if int(effect["amount"]) > 0 and not str(effect["name"]).begins_with("Loyalty"):
+				pay += int(effect["amount"])
+		if pay > best_pay:
+			best_pay = pay
+			best_line = (result["lines"] as Array).size() - 1
+			best_target = str(entry.get("target_id", ""))
+	return {"change": change, "loyalty_all": loyalty_all, "time_off_taken": time_off_taken,
+		"best_line": best_line, "best_target": best_target}
 
-	# Due tasks nobody took.
+
+## A person's fit for a task today, a Reference Set included.
+static func _fit_today(task: Dictionary, member: Dictionary, day: Dictionary) -> String:
+	var fit := effective_fit(task, str(member["role"]), int(member["loyalty"]))
+	# A Reference Set makes the person a strong fit for its family today
+	# (unrest still weakens it, as it does for any strong fit).
+	if str((day.get("strong_family", {}) as Dictionary).get(str(member["staff_id"]), "")) == str(task.get("family", "")) \
+			and str(task.get("kind", "")) != KIND_TIME_OFF:
+		fit = StaffLoyalty.weakened_fit(STRONG, int(member["loyalty"]))
+	return fit
+
+
+## What one task does at this fit: { change (the person's own Loyalty), effects [{name, amount}] }.
+static func _task_outcome(task: Dictionary, kind: String, fit: String, member: Dictionary, day: Dictionary) -> Dictionary:
+	var id := str(member["staff_id"])
+	var change := 0
+	var effects: Array[Dictionary] = []
+	var no_penalty := bool((day.get("no_penalty", {}) as Dictionary).get(id, false))
+	if kind == KIND_TIME_OFF:
+		change += Levers.whole("staff_tasks_time_off_loyalty")
+		effects.append({"name": "Loyalty", "amount": Levers.whole("staff_tasks_time_off_loyalty")})
+	elif fit == STRONG:
+		change += Levers.whole("staff_tasks_fit_loyalty")
+		for effect: Dictionary in parse_effects(task.get("strong_reward")):
+			var amount := rank_scaled(int(effect["amount"]), str(effect["name"]), int(member["tier"]))
+			# A Training Voucher makes today's strong-fit gains bigger (a percent, rounded down).
+			var percent := int((day.get("reward_percent", {}) as Dictionary).get(id, 0))
+			if percent > 0 and amount > 0 and not str(effect["name"]).begins_with("Loyalty"):
+				amount = int(floor(amount * percent / 100.0))
+			effects.append({"name": effect["name"], "amount": amount})
+	elif fit == POOR and not no_penalty:
+		change -= Levers.whole("staff_tasks_fit_loyalty")
+		effects = parse_effects(task.get("poor_penalty"))
+	return {"change": change, "effects": effects}
+
+
+## Applies the Flex-Work item to one person's day. Returns the Loyalty they gain (0 without the item).
+static func _double_best_task(id: String, day: Dictionary, best_line: int, best_target: String, result: Dictionary, totals: Dictionary) -> int:
+	# Flex-Work: that task pays double, and the person gains a little Loyalty.
+	var double_map: Dictionary = day.get("double_best", {})
+	var doubled := int(double_map.get(id, 0))
+	if double_map.has(id) and best_line >= 0:
+		for effect: Dictionary in (((result["lines"] as Array)[best_line] as Dictionary)["effects"] as Array):
+			var name := str(effect["name"])
+			if int(effect["amount"]) > 0 and not name.begins_with("Loyalty"):
+				_add(totals, name, int(effect["amount"]), best_target)
+				effect["amount"] = int(effect["amount"]) * 2
+		((result["lines"] as Array)[best_line] as Dictionary)["doubled"] = true
+		return doubled
+	return 0
+
+
+## Loyalty from the shape of a person's day (idle, healthy, or full too many days running). Files their hours used and
+## their streak of full days under `result`.
+static func _day_shape_loyalty(id: String, pool: Array, tasks: Array, plan: Dictionary, day: Dictionary,
+		left_hours: Array[int], result: Dictionary) -> int:
+	var change := 0
+	var blocks := int(day.get("blocks", 8))
+	var delegated: Dictionary = day.get("delegated", {})
+	# The day's shape for this person.
+	var used := blocks_used(id, pool, tasks, plan, delegated)
+	(result["used"] as Dictionary)[id] = used
+	# Coffee and tea add hours to this person's day (the bonus).
+	var day_hours := blocks + int((day.get("bonus", {}) as Dictionary).get(id, 0))
+	var streak := int(((day.get("full_days", {}) as Dictionary).get(id, 0)))
+	if bool((day.get("quiet", {}) as Dictionary).get(id, false)):
+		# A Quiet Desk Pass: no Loyalty change from an idle or overworked day.
+		streak = 0
+	elif used <= 0:
+		# Idle only when some unassigned work would have fitted their day.
+		var could_have := false
+		for hours_left: int in left_hours:
+			if hours_left <= day_hours:
+				could_have = true
+		if could_have:
+			change -= Levers.whole("staff_tasks_idle_loyalty")
+		streak = 0
+	elif used >= day_hours:
+		streak += 1
+		if streak >= Levers.whole("staff_tasks_full_streak_days"):
+			change -= Levers.whole("staff_tasks_full_streak_loyalty")
+	else:
+		streak = 0
+		if used >= int(ceil(day_hours * Levers.num("staff_tasks_healthy_minimum_percent") / 100.0)):
+			change += Levers.whole("staff_tasks_healthy_loyalty")
+	(result["full_days"] as Dictionary)[id] = streak
+	return change
+
+
+## Due tasks nobody took: each one's penalty goes into the totals.
+static func _apply_undone(pool: Array, tasks: Array, given: Dictionary, result: Dictionary, totals: Dictionary) -> void:
 	for entry: Dictionary in pool:
 		var task := task_for(tasks, str(entry.get("task_id", "")))
 		var due := parse_effects(task.get("due_penalty"))
@@ -497,9 +563,6 @@ static func evaluate(pool: Array, tasks: Array, plan: Dictionary, members: Array
 			(result["undone"] as Array).append({"uid": str(entry["uid"]), "effects": due})
 			for effect: Dictionary in due:
 				_add(totals, str(effect["name"]), int(effect["amount"]), str(entry.get("target_id", "")))
-
-	_apply_caps(totals, result)
-	return result
 
 
 static func _add(totals: Dictionary, name: String, amount: int, target_id: String) -> void:

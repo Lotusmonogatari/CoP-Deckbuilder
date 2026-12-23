@@ -504,135 +504,9 @@ func load_all(background: bool = false) -> void:
 		var content: Variant = _read_json(file_name)
 		if content == null:
 			continue
-		match file_name:
-			"cards": cards = content
-			"stages": stages = content
-			"suits":
-				suits = content
-				Levers.suit_names = _suit_names(content)
-				Levers.kin_of = _kin_of(content)
-			"segments": segments = content
-			"modifiers": modifiers = content
-			"boosters": boosters = content
-			"opponents": opponents = content
-			"sanban": sanban = content
-			"affinity": affinity = content
-			"art": art = content if content is Dictionary else {}
-			"staff":
-				staff = content
-				var roles := Ledger.staff_roles(staff)
-				Levers.unlock_role = roles[0] if not roles.is_empty() else ""
-			"balance":
-				balance = content
-				Levers.balance = content if content is Dictionary else {}
-			"rules": rules = _flatten_rules(content)
-			"playtest_level": playtest_level = content
-			# 2026-09-22: the workbook's Levels tab exports straight to
-			# levels.json now, as a plain 30-row array — not wrapped the way
-			# the old hand-written file was, so this is a direct assignment
-			# rather than a _list_under() unwrap.
-			"levels": levels = content if content is Array else []
-			"level_opponent_overrides":
-				level_opponent_overrides = _list_under(content, file_name, "overrides")
-			"level_visitor_overrides":
-				level_visitor_overrides = _list_under(content, file_name, "overrides")
-			"player": _load_protagonists(content)
-			"office_notices": office_notices = content if content is Array else []
-			"office_ticker": office_ticker = content if content is Array else []
-			"level_intros": level_intros = content if content is Array else []
-			"level_intro_thoughts": level_intro_thoughts = content if content is Array else []
-			"party_stakeholders": party_stakeholders = content if content is Array else []
-			"standing_links": standing_links = content if content is Array else []
-			"how_to_play": how_to_play = content if content is Array else []
-			"transition_cast": transition_cast = content if content is Array else []
-			"topics": topics = _index_topics(content)
-			"transition_backgrounds": transition_backgrounds = content if content is Array else []
-			"transition_dialogue": transition_dialogue = content if content is Array else []
-			"vote_influence_triggers": vote_influence_triggers = content if content is Array else []
-			"awareness_effects": awareness_effects = content if content is Array else []
-			"events": events = content if content is Array else []
-			"decision_scenes": decision_scenes = content if content is Array else []
-			"event_choices": event_choices = content if content is Array else []
-			"hosted_events": hosted_events = content if content is Array else []
-			"event_options": event_options = content if content is Array else []
-			"organization_tastes": organization_tastes = content if content is Array else []
-			"reaction_lines": reaction_lines = content if content is Array else []
-			"vote_influence_cues": vote_influence_cues = content if content is Array else []
-			"cosmetic_packages": cosmetic_packages = content if content is Array else []
-			"ui_styles": ui_styles = content if content is Array else []
-			"move_flashes": move_flashes = content if content is Array else []
-			"staff_tasks": staff_tasks = content if content is Array else []
-			"staff_roles": staff_roles = content if content is Array else []
-			"staff_task_families": staff_task_families = content if content is Array else []
-			"staff_task_ramp": staff_task_ramp = content if content is Array else []
-			"staff_task_drivers": staff_task_drivers = content if content is Array else []
-			"parties": parties = content if content is Array else []
-			"floor_votes": floor_votes = content if content is Dictionary else {}
+		_store_data_file(file_name, content)
 
-			"strings": strings = _strings_by_key(content)
-			"card_cues": card_cues = _cues_by_card(content)
-			"law_effects": law_effects = content if content is Array else []
-			"bill_components": bill_components = content if content is Array else []
-			"patron_bills": patron_bills = content if content is Array else []
-			"bill_level_templates": bill_level_templates = content if content is Array else []
-			"party_values": party_values = content if content is Array else []
-			"visit_questions": visit_questions = content if content is Array else []
-			"visit_answers": visit_answers = content if content is Array else []
-			"trade_questions": trade_questions = content if content is Array else []
-			"lobbyist_lines": lobbyist_lines = content if content is Array else []
-			"places": places = content if content is Array else []
-			"venues": venues = content if content is Array else []
-			"venue_activities": venue_activities = content if content is Array else []
-			"venue_milestones": venue_milestones = content if content is Array else []
-			"library_documents": library_documents = content if content is Array else []
-			"area_characters":
-				# A row with no Name yet is a placeholder waiting for its character: hidden from the game until named.
-				area_characters = []
-				for person: Variant in (content if content is Array else []):
-					if person is Dictionary and person.get("name") != null and str((person as Dictionary)["name"]) != "":
-						area_characters.append(person)
-				area_character_rows_total = (content as Array).size() if content is Array else 0
-			"venue_choices": venue_choices = content if content is Array else []
-			"stage_events": stage_events = content if content is Array else []
-			"election_cycles": election_cycles = content if content is Array else []
-			"segment_map": segment_map = content if content is Array else []
-			"party_weekly_targets": party_weekly_targets = content if content is Array else []
-			"accusers": accusers = content if content is Array else []
-			"claims": claims = content if content is Array else []
-			"outlets": outlets = content if content is Array else []
-			"campaign_staff": campaign_staff = content if content is Array else []
-			"venue_lines": venue_lines = content if content is Array else []
-			"sounds":
-				sounds = _map_under(content, file_name, "sounds")
-				speech = _map_under(content, file_name, "speech")
-				var listed: Variant = (content as Dictionary).get("playlist", []) if content is Dictionary else []
-				playlist = listed if listed is Array else []
-			"booster_standing": booster_standing = content
-			"party_standing": party_standing = content if content is Dictionary else {}
-			"shop": shop = content
-			"visitors": visitors = content
-			# Cards that exist for the playtest but are not in the workbook
-			# yet. Appended rather than kept apart, so everything downstream —
-			# the card table, the starter deck, every lookup — treats them as
-			# ordinary cards without knowing where they came from. This runs
-			# after "cards" because REQUIRED_FILES is in alphabetical order,
-			# and "cards" is reassigned on every load, so reloading cannot
-			# stack them up twice.
-			"playtest_cards": _add_playtest_cards(_list_under(content, file_name, "cards"))
-
-	# The <null> trap again (BarModel.for_stage()'s own comment): a blank
-	# Stage column exports as JSON null, not [] — real now for the four
-	# opponents who share a name with a protagonist (2026-09-26, Cameron:
-	# blanked on purpose so the dynamic pick never reaches them — see
-	# eligible_opponents()). Normalized once here rather than at every one
-	# of the dozen-plus places an opponent's own "stages" gets read.
-	for opponent: Dictionary in opponents:
-		if not (opponent.get("stages") is Array):
-			opponent["stages"] = []
-
-	# An Area Characters person with no picture yet stays hidden until the picture arrives (Cameron, 2026-12-13).
-	area_characters = area_characters.filter(func(person: Variant) -> bool:
-		return ArtLoader.exists(ArtLoader.character_path(str((person as Dictionary).get("character_id", "")))))
+	_tidy_loaded_rows()
 
 	_apply_default_consumable_cap()
 	balance_base = balance.duplicate(true)
@@ -650,6 +524,148 @@ func load_all(background: bool = false) -> void:
 	else:
 		_heavy_raw = _read_heavy_files(_heavy_errors)
 		_finish_heavy()
+
+
+## Puts one file's content where the game reads it from: the core rules, levels, events, staff and parties here,
+## and the rest in the function below.
+func _store_data_file(file_name: String, content: Variant) -> void:
+	match file_name:
+		"cards": cards = content
+		"stages": stages = content
+		"suits":
+			suits = content
+			Levers.suit_names = _suit_names(content)
+			Levers.kin_of = _kin_of(content)
+		"segments": segments = content
+		"modifiers": modifiers = content
+		"boosters": boosters = content
+		"opponents": opponents = content
+		"sanban": sanban = content
+		"affinity": affinity = content
+		"art": art = content if content is Dictionary else {}
+		"staff":
+			staff = content
+			var roles := Ledger.staff_roles(staff)
+			Levers.unlock_role = roles[0] if not roles.is_empty() else ""
+		"balance":
+			balance = content
+			Levers.balance = content if content is Dictionary else {}
+		"rules": rules = _flatten_rules(content)
+		"playtest_level": playtest_level = content
+		# 2026-09-22: the workbook's Levels tab exports straight to
+		# levels.json now, as a plain 30-row array — not wrapped the way
+		# the old hand-written file was, so this is a direct assignment
+		# rather than a _list_under() unwrap.
+		"levels": levels = content if content is Array else []
+		"level_opponent_overrides":
+			level_opponent_overrides = _list_under(content, file_name, "overrides")
+		"level_visitor_overrides":
+			level_visitor_overrides = _list_under(content, file_name, "overrides")
+		"player": _load_protagonists(content)
+		"office_notices": office_notices = content if content is Array else []
+		"office_ticker": office_ticker = content if content is Array else []
+		"level_intros": level_intros = content if content is Array else []
+		"level_intro_thoughts": level_intro_thoughts = content if content is Array else []
+		"party_stakeholders": party_stakeholders = content if content is Array else []
+		"standing_links": standing_links = content if content is Array else []
+		"how_to_play": how_to_play = content if content is Array else []
+		"transition_cast": transition_cast = content if content is Array else []
+		"topics": topics = _index_topics(content)
+		"transition_backgrounds": transition_backgrounds = content if content is Array else []
+		"transition_dialogue": transition_dialogue = content if content is Array else []
+		"vote_influence_triggers": vote_influence_triggers = content if content is Array else []
+		"awareness_effects": awareness_effects = content if content is Array else []
+		"events": events = content if content is Array else []
+		"decision_scenes": decision_scenes = content if content is Array else []
+		"event_choices": event_choices = content if content is Array else []
+		"hosted_events": hosted_events = content if content is Array else []
+		"event_options": event_options = content if content is Array else []
+		"organization_tastes": organization_tastes = content if content is Array else []
+		"reaction_lines": reaction_lines = content if content is Array else []
+		"vote_influence_cues": vote_influence_cues = content if content is Array else []
+		"cosmetic_packages": cosmetic_packages = content if content is Array else []
+		"ui_styles": ui_styles = content if content is Array else []
+		"move_flashes": move_flashes = content if content is Array else []
+		"staff_tasks": staff_tasks = content if content is Array else []
+		"staff_roles": staff_roles = content if content is Array else []
+		"staff_task_families": staff_task_families = content if content is Array else []
+		"staff_task_ramp": staff_task_ramp = content if content is Array else []
+		"staff_task_drivers": staff_task_drivers = content if content is Array else []
+		"parties": parties = content if content is Array else []
+		"floor_votes": floor_votes = content if content is Dictionary else {}
+		_: _store_bills_places_or_shop_file(file_name, content)
+
+
+## The second half of _store_data_file: wording, bills and laws, visits and trades, places, sounds, standing and the shop.
+func _store_bills_places_or_shop_file(file_name: String, content: Variant) -> void:
+	match file_name:
+		"strings": strings = _strings_by_key(content)
+		"card_cues": card_cues = _cues_by_card(content)
+		"law_effects": law_effects = content if content is Array else []
+		"bill_components": bill_components = content if content is Array else []
+		"patron_bills": patron_bills = content if content is Array else []
+		"bill_level_templates": bill_level_templates = content if content is Array else []
+		"party_values": party_values = content if content is Array else []
+		"visit_questions": visit_questions = content if content is Array else []
+		"visit_answers": visit_answers = content if content is Array else []
+		"trade_questions": trade_questions = content if content is Array else []
+		"lobbyist_lines": lobbyist_lines = content if content is Array else []
+		"places": places = content if content is Array else []
+		"venues": venues = content if content is Array else []
+		"venue_activities": venue_activities = content if content is Array else []
+		"venue_milestones": venue_milestones = content if content is Array else []
+		"library_documents": library_documents = content if content is Array else []
+		"area_characters":
+			# A row with no Name yet is a placeholder waiting for its character: hidden from the game until named.
+			area_characters = []
+			for person: Variant in (content if content is Array else []):
+				if person is Dictionary and person.get("name") != null and str((person as Dictionary)["name"]) != "":
+					area_characters.append(person)
+			area_character_rows_total = (content as Array).size() if content is Array else 0
+		"venue_choices": venue_choices = content if content is Array else []
+		"stage_events": stage_events = content if content is Array else []
+		"election_cycles": election_cycles = content if content is Array else []
+		"segment_map": segment_map = content if content is Array else []
+		"party_weekly_targets": party_weekly_targets = content if content is Array else []
+		"accusers": accusers = content if content is Array else []
+		"claims": claims = content if content is Array else []
+		"outlets": outlets = content if content is Array else []
+		"campaign_staff": campaign_staff = content if content is Array else []
+		"venue_lines": venue_lines = content if content is Array else []
+		"sounds":
+			sounds = _map_under(content, file_name, "sounds")
+			speech = _map_under(content, file_name, "speech")
+			var listed: Variant = (content as Dictionary).get("playlist", []) if content is Dictionary else []
+			playlist = listed if listed is Array else []
+		"booster_standing": booster_standing = content
+		"party_standing": party_standing = content if content is Dictionary else {}
+		"shop": shop = content
+		"visitors": visitors = content
+		# Cards that exist for the playtest but are not in the workbook
+		# yet. Appended rather than kept apart, so everything downstream —
+		# the card table, the starter deck, every lookup — treats them as
+		# ordinary cards without knowing where they came from. This runs
+		# after "cards" because REQUIRED_FILES is in alphabetical order,
+		# and "cards" is reassigned on every load, so reloading cannot
+		# stack them up twice.
+		"playtest_cards": _add_playtest_cards(_list_under(content, file_name, "cards"))
+
+
+## Tidies rows that need every file in place first: blank Stage cells, and people whose picture is not there yet.
+func _tidy_loaded_rows() -> void:
+	# The <null> trap again (BarModel.for_stage()'s own comment): a blank
+	# Stage column exports as JSON null, not [] — real now for the four
+	# opponents who share a name with a protagonist (2026-09-26, Cameron:
+	# blanked on purpose so the dynamic pick never reaches them — see
+	# eligible_opponents()). Normalized once here rather than at every one
+	# of the dozen-plus places an opponent's own "stages" gets read.
+	for opponent: Dictionary in opponents:
+		if not (opponent.get("stages") is Array):
+			opponent["stages"] = []
+
+	# An Area Characters person with no picture yet stays hidden until the picture arrives (Cameron, 2026-12-13).
+	area_characters = area_characters.filter(func(person: Variant) -> bool:
+		return ArtLoader.exists(ArtLoader.character_path(str((person as Dictionary).get("character_id", "")))))
 
 
 func is_loaded() -> bool:
@@ -1924,7 +1940,27 @@ func _validate() -> void:
 	var mod_ids := _values(modifiers, "mod_id")
 	var opp_ids := _values(opponents, "opp_id")
 	_validate_protagonists()
+	_validate_cards_and_affinity(suit_names, stage_ids, segment_names)
+	_validate_stages(suit_names)
+	_validate_modifiers_and_boosters(segment_ids, mod_ids)
+	_validate_parties_and_bills(opp_ids)
+	_validate_opponents(suit_names, stage_ids)
+	_validate_levels(stage_ids, opp_ids)
+	_validate_opponent_overrides(opp_ids)
 
+	# Office Hours (design/proposals/office_hours.md). Every Visitor's stage
+	# eligibility and Reward/Penalty targets, and every Visitor Question's
+	# link back to a real Visitor and a real, answerable set of choices.
+	var visitor_ids := _values(visitors, "visitor_id")
+	_validate_visitor_overrides(visitor_ids)
+	_validate_visitors(stage_ids)
+	_validate_visitor_questions(visitor_ids)
+	_validate_shop()
+	_validate_rules()
+
+
+## Every card's suit and target segment, and every suit and stage in the affinity table, must exist.
+func _validate_cards_and_affinity(suit_names: Array, stage_ids: Array, segment_names: Array) -> void:
 	for card: Dictionary in cards:
 		var cid: String = str(card.get("card_id"))
 		if not suit_names.has(card.get("suit")):
@@ -1940,6 +1976,9 @@ func _validate() -> void:
 			if not stage_ids.has(stage_id):
 				errors.append("affinity.json has a column for '%s', which is not a stage" % stage_id)
 
+
+## Each stage's favored suit must exist, and a battle's audience must add up to 100%.
+func _validate_stages(suit_names: Array) -> void:
 	for stage: Dictionary in stages:
 		var sid: String = str(stage.get("stage_id"))
 		var favored: Variant = stage.get("favored_suit")
@@ -1958,6 +1997,9 @@ func _validate() -> void:
 			if absf(total - 1.0) > 0.001:
 				errors.append("Stage %s audience shares add up to %d%%, not 100%%" % [sid, roundi(total * 100.0)])
 
+
+## A modifier must be triggered by real segments, and an organization must link real modifiers.
+func _validate_modifiers_and_boosters(segment_ids: Array, mod_ids: Array) -> void:
 	# 2026-09-22 workbook: "trigger_segment" was split into trigger_segment_ids
 	# / trigger_booster_ids by the exporter (see tools/export_data.py); only
 	# the segment half is a segments.json cross-reference. A modifier can name
@@ -1976,6 +2018,9 @@ func _validate() -> void:
 			if not mod_ids.has(mod_id):
 				errors.append("Booster %s links '%s', which is not a modifier" % [booster.get("booster_id"), mod_id])
 
+
+## Each party's leader must be a real opponent, and each bill's positions must name real parties.
+func _validate_parties_and_bills(opp_ids: Array) -> void:
 	var party_ids := _values(parties, "party_id")
 	for party: Dictionary in parties:
 		var leader: Variant = party.get("leader_opp_id")
@@ -1989,6 +2034,9 @@ func _validate() -> void:
 			if not party_ids.has(party_id):
 				errors.append("%s's Floor Vote names party '%s', which is not in parties.json" % [bill_id, party_id])
 
+
+## Each opponent's suits and stages must exist, and their list of moves must be playable.
+func _validate_opponents(suit_names: Array, stage_ids: Array) -> void:
 	# 2026-09-22 workbook: element_1/element_2 were renamed suit_1/suit_2, and
 	# a third, suit_3, was added. The intent pattern used to be one JSON blob
 	# column with a hand-written fallback for when it was missing; now it is
@@ -2020,6 +2068,9 @@ func _validate() -> void:
 			for problem: String in IntentRunner.new(pattern).problems():
 				errors.append("Opponent %s's intent pattern: %s" % [oid, problem])
 
+
+## Each level's stage slots must name real stages or bills, with at least one stage and at most one bill.
+func _validate_levels(stage_ids: Array, opp_ids: Array) -> void:
 	# 2026-09-22 workbook: modules.json/committee.json are retired — a
 	# level's stage order is its own stage_1..stage_10 now, and a committee's
 	# roster is opponents eligible for that STxx, the same as any other
@@ -2049,39 +2100,47 @@ func _validate() -> void:
 			if not stage_ids.has(slot_value):
 				errors.append("%s names stage '%s' at slot %d, which does not exist" % [lid, stage_id, slot])
 				continue
-			if str(get_stage(slot_value).get("mode", "")) == "Non-combat":
-				# Office Hours: draws visitors, not opponents — checking
-				# opponents.json here always warned, even once VI01 existed,
-				# because nothing about this stage was ever going to have one.
-				if get_visitors_for_stage(slot_value).is_empty():
-					warnings.append(
-						("%s's stage '%s' (slot %d) has no eligible visitor in visitors.json, "
-						+ "so it cannot open until level_visitor_overrides.json pins one "
-						+ "or the workbook adds one.") % [lid, stage_id, slot])
-			elif _is_member_visit_slot(level, slot, slot_value):
-				# The member-visit pair draws its colleagues from the level's own
-				# Visit Members column, not from the opponent pool (2026-12-18).
-				# Found by the stage's Mode (a Visit stage, or the fight straight after
-				# one), not by the IDs ST260 and ST261, so a bill's own pair such as
-				# ST392 and ST393 is recognised too (2026-12-23).
-				var members_raw: Variant = level.get("visit_members")
-				var members: Array = members_raw if members_raw is Array else []
-				if members.is_empty():
-					warnings.append(("%s uses the member-visit stage '%s' (slot %d) but names no "
-						+ "Visit Members, so any seated member will visit.") % [lid, stage_id, slot])
-				for member: Variant in members:
-					if not opp_ids.has(str(member)):
-						errors.append("%s's Visit Members names '%s', who is not in opponents.json" % [lid, str(member)])
-			elif get_opponents_for_stage(slot_value).is_empty():
-				warnings.append(
-					("%s's stage '%s' (slot %d) has no eligible opponent in opponents.json, "
-					+ "so it cannot be fought until level_opponent_overrides.json pins one "
-					+ "or the workbook adds one.") % [lid, stage_id, slot])
+			_validate_slot_people(level, lid, slot, stage_id, slot_value, opp_ids)
 		if not named_any:
 			errors.append("%s names no stages at all" % lid)
 		if bills_named.size() > 1:
 			errors.append("%s names more than one bill (%s) — a level plays at most one" % [lid, ", ".join(bills_named)])
 
+
+## Whether anyone can turn up in one stage slot of a level: a visitor, a visiting colleague or an opponent.
+func _validate_slot_people(level: Dictionary, lid: String, slot: int, stage_id: Variant, slot_value: String, opp_ids: Array) -> void:
+	if str(get_stage(slot_value).get("mode", "")) == "Non-combat":
+		# Office Hours: draws visitors, not opponents — checking
+		# opponents.json here always warned, even once VI01 existed,
+		# because nothing about this stage was ever going to have one.
+		if get_visitors_for_stage(slot_value).is_empty():
+			warnings.append(
+				("%s's stage '%s' (slot %d) has no eligible visitor in visitors.json, "
+				+ "so it cannot open until level_visitor_overrides.json pins one "
+				+ "or the workbook adds one.") % [lid, stage_id, slot])
+	elif _is_member_visit_slot(level, slot, slot_value):
+		# The member-visit pair draws its colleagues from the level's own
+		# Visit Members column, not from the opponent pool (2026-12-18).
+		# Found by the stage's Mode (a Visit stage, or the fight straight after
+		# one), not by the IDs ST260 and ST261, so a bill's own pair such as
+		# ST392 and ST393 is recognised too (2026-12-23).
+		var members_raw: Variant = level.get("visit_members")
+		var members: Array = members_raw if members_raw is Array else []
+		if members.is_empty():
+			warnings.append(("%s uses the member-visit stage '%s' (slot %d) but names no "
+				+ "Visit Members, so any seated member will visit.") % [lid, stage_id, slot])
+		for member: Variant in members:
+			if not opp_ids.has(str(member)):
+				errors.append("%s's Visit Members names '%s', who is not in opponents.json" % [lid, str(member)])
+	elif get_opponents_for_stage(slot_value).is_empty():
+		warnings.append(
+			("%s's stage '%s' (slot %d) has no eligible opponent in opponents.json, "
+			+ "so it cannot be fought until level_opponent_overrides.json pins one "
+			+ "or the workbook adds one.") % [lid, stage_id, slot])
+
+
+## Each pinned opponent (level_opponent_overrides.json) must name a real level, slot and opponent.
+func _validate_opponent_overrides(opp_ids: Array) -> void:
 	for override_row: Dictionary in level_opponent_overrides:
 		var lid := str(override_row.get("level_id", ""))
 		var slot := int(override_row.get("slot", -1))
@@ -2109,11 +2168,9 @@ func _validate() -> void:
 				+ "eligible for %s, so the game will fall back to the dynamic pick there.")
 				% [opp_id, lid, slot, stage_id, opp_id, stage_id])
 
-	# Office Hours (design/proposals/office_hours.md). Every Visitor's stage
-	# eligibility and Reward/Penalty targets, and every Visitor Question's
-	# link back to a real Visitor and a real, answerable set of choices.
-	var visitor_ids := _values(visitors, "visitor_id")
 
+## Each pinned visitor (level_visitor_overrides.json) must name a real level, slot and visitor.
+func _validate_visitor_overrides(visitor_ids: Array) -> void:
 	for override_row: Dictionary in level_visitor_overrides:
 		var lid := str(override_row.get("level_id", ""))
 		var slot := int(override_row.get("slot", -1))
@@ -2138,6 +2195,9 @@ func _validate() -> void:
 				+ "eligible for %s, so the game will fall back to the dynamic pick there.")
 				% [visitor_id, lid, slot, stage_id, visitor_id, stage_id])
 
+
+## Each visitor's stages, rewards and penalties must exist; one with no questions is a warning.
+func _validate_visitors(stage_ids: Array) -> void:
 	for visitor: Dictionary in visitors:
 		var vid := str(visitor.get("visitor_id"))
 		for stage_id: String in _list_or_empty(visitor.get("stages")):
@@ -2154,6 +2214,9 @@ func _validate() -> void:
 			# which is worth knowing about before it happens at runtime.
 			warnings.append("Visitor %s has no Visitor Questions, so it has nothing to ask if drawn" % vid)
 
+
+## Each visitor question must name real visitors and have four answerable choices.
+func _validate_visitor_questions(visitor_ids: Array) -> void:
 	for question: Dictionary in visitor_questions:
 		var qid := str(question.get("question_id"))
 		var q_vids: Array = question.get("visitor_ids", [])
@@ -2180,6 +2243,9 @@ func _validate() -> void:
 			if str(question.get("choice_%s" % letter.to_lower(), "")).strip_edges().is_empty():
 				errors.append("Visitor Question %s has no Choice %s text" % [qid, letter])
 
+
+## Each shop item's switches, duration, grants and staff bonuses must be readable.
+func _validate_shop() -> void:
 	# The Shop tab's item columns (design/proposals/inventory.md). A typo in
 	# a Yes/No or Duration cell would otherwise quietly read as "No" or
 	# "Stage", so anything unrecognised is reported rather than guessed at.
@@ -2211,8 +2277,6 @@ func _validate() -> void:
 			if not roles.has(row["role"]):
 				errors.append("Shop item %s names Staff role '%s', which is not %s"
 					% [iid, row["role"], ", ".join(roles)])
-
-	_validate_rules()
 
 
 ## A single target_delta_list entry (a Visitor's Reward or Penalty column) —
