@@ -238,6 +238,27 @@ func _ready() -> void:
 	_build_record()
 	_build_cosmetics()
 	_build_how_to_play()
+	_build_staff_panels()
+	_build_draw_and_bill_panels()
+	_build_week_controls()
+
+	_ticker = TickerPresenter.new(_ticker_strip, _ticker_label)
+
+	_build_notices_and_party_labels()
+
+	# The Office's own bed. Silent until there is a file named against
+	# music_office in sounds.json; this is here so that adding one is the
+	# whole job, with nothing to wire up afterwards.
+	Audio.play_music("music_office")
+
+	_build()
+	_attach_portrait_fit()
+
+	_open_on_arrival()
+
+
+## The New Game pop-up, the staff pop-ups and the crisis alert. The order they are added is the order they draw in.
+func _build_staff_panels() -> void:
 	_new_game_panel = Overlay.new()
 	_new_game_panel.name = "NewGamePanel"
 	add_child(_new_game_panel)
@@ -261,6 +282,10 @@ func _ready() -> void:
 	_trigger_alert_panel = Overlay.new()
 	_trigger_alert_panel.name = "TriggerAlertPanel"
 	add_child(_trigger_alert_panel)
+
+
+## The card draw, the resume and due-level choices, and the bill request and draft pop-ups, in drawing order.
+func _build_draw_and_bill_panels() -> void:
 	_card_reveal_panel = Overlay.new()
 	_card_reveal_panel.name = "CardRevealPanel"
 	# Learn it (or Pass, while passes remain) are the only ways on: a draw
@@ -292,10 +317,10 @@ func _ready() -> void:
 	_draft_panel = Overlay.new()
 	_draft_panel.name = "DraftPanel"
 	add_child(_draft_panel)
-	_build_week_controls()
 
-	_ticker = TickerPresenter.new(_ticker_strip, _ticker_label)
 
+## The notices line under the resources and the party's name under the title.
+func _build_notices_and_party_labels() -> void:
 	_notices_label = Label.new()
 	_notices_label.name = "NoticesLabel"
 	_notices_label.theme_type_variation = &"SmallLabel"
@@ -311,12 +336,9 @@ func _ready() -> void:
 	heading.add_child(_title_party)
 	heading.move_child(_title_party, _title.get_index() + 1)
 
-	# The Office's own bed. Silent until there is a file named against
-	# music_office in sounds.json; this is here so that adding one is the
-	# whole job, with nothing to wire up afterwards.
-	Audio.play_music("music_office")
 
-	_build()
+## Lets the portrait give way to the text, and re-fits it whenever the page or its scroll box changes size.
+func _attach_portrait_fit() -> void:
 	# The portrait gives way when the screen is short or the text is big, so the calendar,
 	# dues box and buttons never land on the text or off the bottom (panel P3, 2026-11-17).
 	_portrait_behind = PortraitBehind.attach(self, _portrait, $Safe)
@@ -330,6 +352,9 @@ func _ready() -> void:
 		office_column.resized.connect(_fit_portrait.call_deferred)
 		_fit_portrait.call_deferred()
 
+
+## What the Office opens on: the New Game choice when there is no run yet, else a card draw left on screen.
+func _open_on_arrival() -> void:
 	# No save to come back to: a new player chooses who they are first.
 	if GameState.awaiting_new_game:
 		_resume_new_game = ""
@@ -593,6 +618,21 @@ func _build() -> void:
 # optional, and "Pay Party Dues and Go Home" to end the week.
 
 func _build_week_controls() -> void:
+	_build_calendar_corner()
+	_build_week_buttons()
+	_build_event_panels()
+	_build_week_panels()
+	_build_card_panels()
+	_week_watch = Timer.new()
+	_week_watch.name = "WeekWatch"
+	_week_watch.wait_time = 1.0
+	_week_watch.autostart = true
+	_week_watch.timeout.connect(_watch_tick)
+	add_child(_week_watch)
+
+
+## The calendar square, the dues box and the Promises button, in the space at the foot of the page.
+func _build_calendar_corner() -> void:
 	var spacer := get_node_or_null("Safe/Scroll/Column/VSpacer")
 	if spacer != null:
 		_calendar_square = CalendarSquare.make()
@@ -611,6 +651,9 @@ func _build_week_controls() -> void:
 		_promises_button.pressed.connect(_show_promises)
 		spacer.add_child(_promises_button)
 
+
+## The week button and the Events button, placed just under Start.
+func _build_week_buttons() -> void:
 	_week_button = Button.new()
 	_week_button.name = "WeekButton"
 	_week_button.custom_minimum_size = Vector2(0, 100)
@@ -626,6 +669,9 @@ func _build_week_controls() -> void:
 	_start_button.get_parent().add_child(_events_button)
 	_start_button.get_parent().move_child(_events_button, _start_button.get_index() + 1)
 
+
+## The pop-ups for events, hosted events, gatherings, promises and who goes, in drawing order.
+func _build_event_panels() -> void:
 	_events_panel = Overlay.new()
 	_events_panel.name = "EventsPanel"
 	add_child(_events_panel)
@@ -652,6 +698,9 @@ func _build_week_controls() -> void:
 	_delegate_panel.name = "DelegatePanel"
 	add_child(_delegate_panel)
 
+
+## The pop-ups for ending the week early, the week's payments, the end of the week and the new week.
+func _build_week_panels() -> void:
 	_week_confirm_panel = Overlay.new()
 	_week_confirm_panel.name = "WeekConfirmPanel"
 	add_child(_week_confirm_panel)
@@ -671,6 +720,10 @@ func _build_week_controls() -> void:
 	_new_week_panel.show_back = false
 	_new_week_panel.closed.connect(_on_new_week_closed)
 	add_child(_new_week_panel)
+
+
+## The cards that must be answered: campaign, party directive, blunder, accusation and campaign end.
+func _build_card_panels() -> void:
 	_campaign_card_panel = Overlay.new()
 	_campaign_card_panel.name = "CampaignCardPanel"
 	_campaign_card_panel.dismissable = false
@@ -701,12 +754,6 @@ func _build_week_controls() -> void:
 	_campaign_end_panel.show_back = false
 	_campaign_end_panel.confirmed.connect(_on_campaign_end_confirmed)
 	add_child(_campaign_end_panel)
-	_week_watch = Timer.new()
-	_week_watch.name = "WeekWatch"
-	_week_watch.wait_time = 1.0
-	_week_watch.autostart = true
-	_week_watch.timeout.connect(_watch_tick)
-	add_child(_week_watch)
 
 
 ## The square's two rows, and the one week button that fits today: "End the
@@ -1551,11 +1598,30 @@ func _present_event(event_id: String, arrived: bool, keep_picture: bool = false)
 		return
 	var rows: Array[Control] = []
 	var choices: Array[Control] = []
+	var scene := RunScenes.decision_scene_of(GameState, event_id)
+	var picture := _pick_event_picture(event_id, event, scene, keep_picture)
+	_event_pictures[event_id] = picture
+	var is_dated_or_scene := str(event.get("trigger", "")) == "Dated" or not scene.is_empty()
+	var speakers := RunScenes.event_speakers(GameState, event_id) if is_dated_or_scene else []
+	var stage_set := _add_event_picture(rows, picture, speakers)
+	_add_event_heading(rows, event, speakers, stage_set, is_dated_or_scene, arrived)
+	rows.append(UiKit.line(RunCampaign.fill_scene_text(GameState, event_id, str(event.get("flavor", "")))))
+	_add_event_facts(rows, event_id, event, scene)
+	for choice: Dictionary in EventEngine.choices_for(DataDB.event_choices, event_id):
+		# A choice whose Needs do not hold (no free campaign staff, say) is not offered (P20).
+		if not RunCampaign.choice_visible(GameState, choice):
+			continue
+		choices.append(_event_choice_button(event_id, event, choice, arrived))
+	_add_event_note(rows, event, scene)
+	_open_event_card(event, rows, choices)
+
+
+## The picture an event shows: the one already on screen when it is kept, else one picked from its list.
+func _pick_event_picture(event_id: String, event: Dictionary, scene: Dictionary, keep_picture: bool) -> String:
 	# An Image cell may list several pictures; one is picked each time the event
 	# comes up and kept for its result screen (and when Back returns to it from
 	# a level's briefing).
 	# A Decision! scene's own pictures come first; with none, the event's Image cell (the fallback chain in the scheme).
-	var scene := RunScenes.decision_scene_of(GameState, event_id)
 	var scene_pictures := DecisionScenes.pictures(scene)
 	var picture_cell: Variant = "; ".join(scene_pictures) if not scene_pictures.is_empty() else event.get("image")
 	# With neither, a scene wears its office's shared picture (DEC_PLACE_CAPITOL, DEC_PLACE_DISTRICT) when one is drawn.
@@ -1563,11 +1629,12 @@ func _present_event(event_id: String, arrived: bool, keep_picture: bool = false)
 		var place_picture := "DEC_PLACE_" + DecisionScenes.office(scene).to_upper()
 		if not ArtLoader.background_path(place_picture).is_empty():
 			picture_cell = place_picture
-	var picture := str(_event_pictures.get(event_id, "")) if keep_picture else EventPicture.pick(picture_cell,
+	return str(_event_pictures.get(event_id, "")) if keep_picture else EventPicture.pick(picture_cell,
 		"%s %s" % [event.get("title", ""), event.get("flavor", "")], DataDB.art.get("image_terms", {}))
-	_event_pictures[event_id] = picture
-	var is_dated_or_scene := str(event.get("trigger", "")) == "Dated" or not scene.is_empty()
-	var speakers := RunScenes.event_speakers(GameState, event_id) if is_dated_or_scene else []
+
+
+## Puts the picture in the rows. With speakers it becomes the stage they stand on, which is returned; else null.
+func _add_event_picture(rows: Array[Control], picture: String, speakers: Array) -> Control:
 	# The speakers stand ON the picture, as they do on every other screen (Cameron, 2026-12-13); with no picture they stand alone.
 	var stage_set: Control = null
 	if not picture.is_empty():
@@ -1581,39 +1648,53 @@ func _present_event(event_id: String, arrived: bool, keep_picture: bool = false)
 			backdrop.set_anchors_preset(Control.PRESET_FULL_RECT)
 			stage_set.add_child(backdrop)
 			rows.append(stage_set)
+	return stage_set
+
+
+## The small line over the story: the date, a follow-up, a train or an arrival; and a scene's speakers.
+func _add_event_heading(rows: Array[Control], event: Dictionary, speakers: Array, stage_set: Control,
+		is_dated_or_scene: bool, arrived: bool) -> void:
 	if is_dated_or_scene:
 		if str(event.get("trigger", "")) == "Dated":
 			rows.append(UiKit.line(Text.say("event.heading_dated", {"date": _event_date_label(str(event.get("on_date", "")))}), "SmallLabel"))
 		if not speakers.is_empty():
-			# One speaker stands tall; two stand side by side (the Second Speaker column).
-			var faces := HBoxContainer.new()
-			faces.name = "Speakers"
-			faces.add_theme_constant_override("separation", 12)
-			for speaker: Dictionary in speakers:
-				var face := PlaceholderArt.new()
-				face.name = "Speaker_" + str(speaker.get("id", ""))
-				face.kind = PlaceholderArt.Kind.CHARACTER
-				face.art_id = str(speaker.get("id", ""))
-				face.expression = str(speaker.get("face", "neutral"))
-				face.custom_minimum_size = Vector2(0, Levers.whole("decision_speaker_height_one_speaker") if speakers.size() == 1 else Levers.whole("decision_speaker_height_two_speakers"))
-				face.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-				faces.add_child(face)
-			if stage_set != null:
-				faces.set_anchors_preset(Control.PRESET_FULL_RECT)
-				stage_set.add_child(faces)
-				stage_set.custom_minimum_size.y = maxf(stage_set.custom_minimum_size.y, faces.get_combined_minimum_size().y)
-			else:
-				rows.append(faces)
-			for speaker: Dictionary in speakers:
-				rows.append(UiKit.line(Text.say("event.speaker_line", {
-					"name": str(speaker.get("name", "")), "title": str(speaker.get("title", ""))}), "SmallLabel"))
+			_add_event_speakers(rows, speakers, stage_set)
 	elif str(event.get("trigger", "")) == "Followup":
 		rows.append(UiKit.line(Text.say("event.heading_followup"), "SmallLabel"))
 	elif str(event.get("trigger", "")) == "Train":
 		rows.append(UiKit.line(Text.say("event.heading_train"), "SmallLabel"))
 	elif arrived:
 		rows.append(UiKit.line(Text.say("event.heading_arrives"), "SmallLabel"))
-	rows.append(UiKit.line(RunCampaign.fill_scene_text(GameState, event_id, str(event.get("flavor", "")))))
+
+
+## The speakers' figures, on the picture when there is one, and a line naming each.
+func _add_event_speakers(rows: Array[Control], speakers: Array, stage_set: Control) -> void:
+	# One speaker stands tall; two stand side by side (the Second Speaker column).
+	var faces := HBoxContainer.new()
+	faces.name = "Speakers"
+	faces.add_theme_constant_override("separation", 12)
+	for speaker: Dictionary in speakers:
+		var face := PlaceholderArt.new()
+		face.name = "Speaker_" + str(speaker.get("id", ""))
+		face.kind = PlaceholderArt.Kind.CHARACTER
+		face.art_id = str(speaker.get("id", ""))
+		face.expression = str(speaker.get("face", "neutral"))
+		face.custom_minimum_size = Vector2(0, Levers.whole("decision_speaker_height_one_speaker") if speakers.size() == 1 else Levers.whole("decision_speaker_height_two_speakers"))
+		face.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		faces.add_child(face)
+	if stage_set != null:
+		faces.set_anchors_preset(Control.PRESET_FULL_RECT)
+		stage_set.add_child(faces)
+		stage_set.custom_minimum_size.y = maxf(stage_set.custom_minimum_size.y, faces.get_combined_minimum_size().y)
+	else:
+		rows.append(faces)
+	for speaker: Dictionary in speakers:
+		rows.append(UiKit.line(Text.say("event.speaker_line", {
+			"name": str(speaker.get("name", "")), "title": str(speaker.get("title", ""))}), "SmallLabel"))
+
+
+## The lines under the story: what the whip asks, the organizations that lead the event, and how long it can take.
+func _add_event_facts(rows: Array[Control], event_id: String, event: Dictionary, scene: Dictionary) -> void:
 	# A whip scene says what the whip asks, so a choice worded "with the party" is not a guess (P15, 2026-11-23).
 	if DecisionScenes.is_whip(scene):
 		var asked := RunScenes.whip_line(GameState, scene)
@@ -1634,41 +1715,45 @@ func _present_event(event_id: String, arrived: bool, keep_picture: bool = false)
 	if span[1] > 0:
 		rows.append(UiKit.line(Text.say("event.duration", {"hours": RunEvents.event_hours_text(GameState, event),
 			"count": span[1]}), "SmallLabel"))
-	for choice: Dictionary in EventEngine.choices_for(DataDB.event_choices, event_id):
-		# A choice whose Needs do not hold (no free campaign staff, say) is not offered (P20).
-		if not RunCampaign.choice_visible(GameState, choice):
-			continue
-		var price: Variant = choice.get("funds_cost")
-		var label := RunCampaign.fill_scene_text(GameState, event_id, str(choice.get("choice_text", "")))
-		var refusal := ""
-		if price != null and int(price) > 0:
-			label = Text.say("event.choice_cost", {"text": label, "cost": int(price)})
-			if int(GameState.meta.get("Funds", 0)) < int(price):
-				refusal = Text.say("event.refuse_funds")
-		if refusal.is_empty() and StaffDelegation.blocked(str(choice.get("choice_text", "")),
-				DataDB.rules.get("staff_delegation_phrases", []), GameState.staff_hired):
-			refusal = Text.say("event.refuse_no_staff")
-		var delegating := not GameState.event_delegate_role(choice).is_empty()
-		if refusal.is_empty() and delegating:
-			refusal = RunEvents.event_delegate_refusal(GameState, event, choice)
-		if refusal.is_empty():
-			refusal = RunEvents.event_choice_refusal(GameState, event, choice)
-		# What the choice costs on the spot (hours, Funds, an item), 2026-10-31.
-		var commitments := Commitments.of(choice)
-		label = RunInventory.commitment_label(GameState, label, commitments)
-		if refusal.is_empty():
-			refusal = RunInventory.commitment_refusal(GameState, commitments)
-		var letter := str(choice.get("choice", ""))
-		# A choice that starts a level opens that level's briefing first.
-		var pressed := _on_event_level_choice.bind(event_id, letter, arrived) \
-			if not GameState.event_choice_level(choice).is_empty() else _on_event_choice.bind(event_id, letter, "")
-		# A choice that hands the job to staff asks who goes (Cameron, 2026-11-16).
-		if delegating:
-			pressed = _on_event_delegate.bind(event_id, letter)
-			label = Text.say("event.delegate_label", {"text": label})
-		var button := UiKit.action_button(label, refusal, pressed, 100.0, true)
-		button.name = "EventChoice_" + letter
-		choices.append(button)
+
+
+## One choice as a button: what it costs, why it cannot be taken (if it cannot), and what a press does.
+func _event_choice_button(event_id: String, event: Dictionary, choice: Dictionary, arrived: bool) -> Button:
+	var price: Variant = choice.get("funds_cost")
+	var label := RunCampaign.fill_scene_text(GameState, event_id, str(choice.get("choice_text", "")))
+	var refusal := ""
+	if price != null and int(price) > 0:
+		label = Text.say("event.choice_cost", {"text": label, "cost": int(price)})
+		if int(GameState.meta.get("Funds", 0)) < int(price):
+			refusal = Text.say("event.refuse_funds")
+	if refusal.is_empty() and StaffDelegation.blocked(str(choice.get("choice_text", "")),
+			DataDB.rules.get("staff_delegation_phrases", []), GameState.staff_hired):
+		refusal = Text.say("event.refuse_no_staff")
+	var delegating := not GameState.event_delegate_role(choice).is_empty()
+	if refusal.is_empty() and delegating:
+		refusal = RunEvents.event_delegate_refusal(GameState, event, choice)
+	if refusal.is_empty():
+		refusal = RunEvents.event_choice_refusal(GameState, event, choice)
+	# What the choice costs on the spot (hours, Funds, an item), 2026-10-31.
+	var commitments := Commitments.of(choice)
+	label = RunInventory.commitment_label(GameState, label, commitments)
+	if refusal.is_empty():
+		refusal = RunInventory.commitment_refusal(GameState, commitments)
+	var letter := str(choice.get("choice", ""))
+	# A choice that starts a level opens that level's briefing first.
+	var pressed := _on_event_level_choice.bind(event_id, letter, arrived) \
+		if not GameState.event_choice_level(choice).is_empty() else _on_event_choice.bind(event_id, letter, "")
+	# A choice that hands the job to staff asks who goes (Cameron, 2026-11-16).
+	if delegating:
+		pressed = _on_event_delegate.bind(event_id, letter)
+		label = Text.say("event.delegate_label", {"text": label})
+	var button := UiKit.action_button(label, refusal, pressed, 100.0, true)
+	button.name = "EventChoice_" + letter
+	return button
+
+
+## The closing line of a Decision! card: Mandatory, Optional, or set by the calendar.
+func _add_event_note(rows: Array[Control], event: Dictionary, scene: Dictionary) -> void:
 	# A calendar event is not for sale: nothing on a Decision! card is priced or bought, and it says so.
 	# A scene says whether it is Mandatory or Optional (the Decision Scenes tab's Kind); any other calendar event, that it is
 	# set by the calendar.
@@ -1679,6 +1764,10 @@ func _present_event(event_id: String, arrived: bool, keep_picture: bool = false)
 		rows.append(UiKit.line(scene_note, "SmallLabel"))
 	elif str(event.get("trigger", "")) == "Dated":
 		rows.append(UiKit.line(Text.say("event.decision_note"), "SmallLabel"))
+
+
+## Opens the event card with its tag, title, story and choices.
+func _open_event_card(event: Dictionary, rows: Array[Control], choices: Array[Control]) -> void:
 	var moment_config := {"tag": _event_tag(event), "tag_kind": _event_tag_kind(event), "meta": EventsModel.pop_meta(event),
 		"title": str(event.get("title", "")), "body": rows, "buttons": choices}
 	# A CAMPAIGN MOMENT! wears the campaign skin, with its emblem before the label (P22).
@@ -4445,13 +4534,34 @@ func _show_staff_profile(staff_id: String) -> void:
 	var candidate := DataDB.get_staff(staff_id)
 	if candidate.is_empty():
 		return
-	var role := str(candidate.get("role", ""))
 	var hired: Dictionary = RunStaffHire.hired_member(GameState, staff_id)
 	var is_hired := not hired.is_empty()
 	var current_tier := int(hired.get("tier", 0)) if is_hired else -1
 	var look := OfficeFrameStyles.look()
 	var rows: Array[Control] = []
 
+	rows.append(_staff_identity_card(staff_id, candidate, is_hired, look))
+	if is_hired:
+		rows.append(_staff_loyalty_card(staff_id, look))
+	rows.append(_staff_tiers_card(candidate, current_tier, look))
+	var funds := int(GameState.meta.get("Funds", 0))
+	rows.append(_staff_actions_card(staff_id, candidate, hired, current_tier, funds, look))
+
+	var frame := OfficeScreenFrame.new()
+	frame.setup({
+		"title": str(candidate.get("name", staff_id)),
+		"subtitle": "",
+		"chips": [Text.say("office.funds", {"count": funds})],
+		"rows": rows,
+	})
+	_staff_profile_panel.open_frame(frame, Text.say("ui.back"))
+	# Above the candidates pop-up or the management screen it was opened from.
+	move_child(_staff_profile_panel, get_child_count() - 1)
+
+
+## The staff profile's first card: who this person is.
+func _staff_identity_card(staff_id: String, candidate: Dictionary, is_hired: bool, look: Dictionary) -> Control:
+	var role := str(candidate.get("role", ""))
 	# --- the identity card: the full picture of the person at the left; name, role, flavor and the hiring cost at the right;
 	# a biography line under both when the Staff tab has one (Cameron, 2026-10-28; on the shared frame since P14b).
 	var identity := OfficeFrameStyles.card(look)
@@ -4492,37 +4602,42 @@ func _show_staff_profile(staff_id: String) -> void:
 		var bio := UiKit.line(biography)
 		bio.name = "StaffBiography"
 		identity_column.add_child(bio)
-	rows.append(identity)
+	return identity
 
+
+## The staff profile's Loyalty card, for a hired person only.
+func _staff_loyalty_card(staff_id: String, look: Dictionary) -> Control:
 	# --- Loyalty and pay (a hired person only): the bar, why it moved, and the two things to do about it
-	if is_hired:
-		var loyalty := OfficeFrameStyles.card(look)
-		loyalty.name = "StaffLoyaltyCard"
-		var loyalty_column := loyalty.get_node("Column") as VBoxContainer
-		for row: Control in StaffLoyaltyView.profile_rows(staff_id):
-			loyalty_column.add_child(row)
-		var raise := UiKit.effect_button(Text.say("staff.raise_pay_button"), Text.say("staff.raise_pay_effect",
-			{"yen": StaffLoyalty.wage(RunStaffPay.staff_invested_in(GameState, staff_id), true), "count": Levers.whole("staff_raise_pay_loyalty")}),
-			RunStaffPay.raise_pay_refusal(GameState, staff_id), _on_raise_pay.bind(staff_id))
-		raise.name = "RaisePayButton"
-		loyalty_column.add_child(_dress_profile_button(raise, look))
-		var thank := UiKit.effect_button(Text.say("staff.thank_button"), Text.say("staff.thank_effect",
-			{"hours": Levers.whole("staff_thank_in_public_hours"), "count": Levers.whole("staff_thank_in_public_loyalty")}),
-			RunStaffPay.thank_refusal(GameState, staff_id), _on_thank_staff.bind(staff_id))
-		thank.name = "ThankButton"
-		loyalty_column.add_child(_dress_profile_button(thank, look))
-		# Political Capital sinks (P21 phase E): Mentoring cancels this week's unpaid-wage Loyalty loss; a pep talk gives Loyalty.
-		var mentor := UiKit.effect_button(Text.say("staff.mentoring"), Text.say("staff.mentoring_effect", {"price": RunStaffHire.mentoring_price(GameState)}),
-			RunStaffHire.mentoring_refusal(GameState, staff_id), _on_mentor_staff.bind(staff_id))
-		mentor.name = "MentoringButton"
-		loyalty_column.add_child(_dress_profile_button(mentor, look))
-		var pep := UiKit.effect_button(Text.say("staff.pep_talk"), Text.say("staff.pep_talk_effect",
-			{"price": RunStaffHire.pep_talk_price(GameState), "count": Levers.whole("pep_talk_loyalty")}),
-			RunStaffHire.pep_talk_refusal(GameState, staff_id), _on_pep_talk_staff.bind(staff_id))
-		pep.name = "PepTalkButton"
-		loyalty_column.add_child(_dress_profile_button(pep, look))
-		rows.append(loyalty)
+	var loyalty := OfficeFrameStyles.card(look)
+	loyalty.name = "StaffLoyaltyCard"
+	var loyalty_column := loyalty.get_node("Column") as VBoxContainer
+	for row: Control in StaffLoyaltyView.profile_rows(staff_id):
+		loyalty_column.add_child(row)
+	var raise := UiKit.effect_button(Text.say("staff.raise_pay_button"), Text.say("staff.raise_pay_effect",
+		{"yen": StaffLoyalty.wage(RunStaffPay.staff_invested_in(GameState, staff_id), true), "count": Levers.whole("staff_raise_pay_loyalty")}),
+		RunStaffPay.raise_pay_refusal(GameState, staff_id), _on_raise_pay.bind(staff_id))
+	raise.name = "RaisePayButton"
+	loyalty_column.add_child(_dress_profile_button(raise, look))
+	var thank := UiKit.effect_button(Text.say("staff.thank_button"), Text.say("staff.thank_effect",
+		{"hours": Levers.whole("staff_thank_in_public_hours"), "count": Levers.whole("staff_thank_in_public_loyalty")}),
+		RunStaffPay.thank_refusal(GameState, staff_id), _on_thank_staff.bind(staff_id))
+	thank.name = "ThankButton"
+	loyalty_column.add_child(_dress_profile_button(thank, look))
+	# Political Capital sinks (P21 phase E): Mentoring cancels this week's unpaid-wage Loyalty loss; a pep talk gives Loyalty.
+	var mentor := UiKit.effect_button(Text.say("staff.mentoring"), Text.say("staff.mentoring_effect", {"price": RunStaffHire.mentoring_price(GameState)}),
+		RunStaffHire.mentoring_refusal(GameState, staff_id), _on_mentor_staff.bind(staff_id))
+	mentor.name = "MentoringButton"
+	loyalty_column.add_child(_dress_profile_button(mentor, look))
+	var pep := UiKit.effect_button(Text.say("staff.pep_talk"), Text.say("staff.pep_talk_effect",
+		{"price": RunStaffHire.pep_talk_price(GameState), "count": Levers.whole("pep_talk_loyalty")}),
+		RunStaffHire.pep_talk_refusal(GameState, staff_id), _on_pep_talk_staff.bind(staff_id))
+	pep.name = "PepTalkButton"
+	loyalty_column.add_child(_dress_profile_button(pep, look))
+	return loyalty
 
+
+## The staff profile's rank card: what each tier gives and costs.
+func _staff_tiers_card(candidate: Dictionary, current_tier: int, look: Dictionary) -> Control:
 	# --- the bonuses by rank
 	var tiers := OfficeFrameStyles.card(look, Text.say("staff.tiers_heading"))
 	tiers.name = "StaffTiersCard"
@@ -4536,10 +4651,14 @@ func _show_staff_profile(staff_id: String) -> void:
 		tiers_column.add_child(box)
 	if int(candidate.get("highest_tier", 0)) <= int(candidate.get("starting_tier", 0)):
 		tiers_column.add_child(UiKit.line(Text.say("staff.no_upgrades"), "SmallLabel"))
-	rows.append(tiers)
+	return tiers
 
+
+## The staff profile's last card: the buttons that apply to this person.
+func _staff_actions_card(staff_id: String, candidate: Dictionary, hired: Dictionary, current_tier: int,
+		funds: int, look: Dictionary) -> Control:
+	var is_hired := not hired.is_empty()
 	# --- what can be done: Upgrade, Make primary, then Fire last as a red outline button (Hire for a candidate)
-	var funds := int(GameState.meta.get("Funds", 0))
 	var actions := OfficeFrameStyles.card(look)
 	actions.name = "StaffActionsCard"
 	var actions_column := actions.get_node("Column") as VBoxContainer
@@ -4569,18 +4688,7 @@ func _show_staff_profile(staff_id: String) -> void:
 			_on_profile_hire.bind(staff_id))
 		hire.name = "ProfileHireButton"
 		actions_column.add_child(_dress_profile_button(hire, look))
-	rows.append(actions)
-
-	var frame := OfficeScreenFrame.new()
-	frame.setup({
-		"title": str(candidate.get("name", staff_id)),
-		"subtitle": "",
-		"chips": [Text.say("office.funds", {"count": funds})],
-		"rows": rows,
-	})
-	_staff_profile_panel.open_frame(frame, Text.say("ui.back"))
-	# Above the candidates pop-up or the management screen it was opened from.
-	move_child(_staff_profile_panel, get_child_count() - 1)
+	return actions
 
 
 ## A button of the staff profile, outlined in the card's ink and touch-sized; `danger` draws it in the fall colour (Fire).
@@ -5256,13 +5364,34 @@ func _open_draft(fresh: bool = false) -> void:
 		_draft_ids = []
 		_draft_org = ""
 		_draft_extra_visit = false
-	var by_id := ComposedBill.index(DataDB.bill_components)
 	var look := OfficeFrameStyles.look()
 	var rows: Array[Control] = []
 	rows.append(_ground_line(Text.say("draft.intro", {
 		"xp": Levers.whole("draft_bill_xp_cost"),
 		"funds": Phrase.with_separators(Levers.whole("draft_bill_funds_cost"))}), look))
 
+	rows.append(_draft_bill_card(look))
+	if _draft_ids.size() >= DraftBill.MIN_PARTS:
+		rows.append(_draft_preview_card(look))
+	# Draft it: the button the frame fixes at the foot while the cards scroll (greyed with its reason).
+	var go := UiKit.action_button(Text.say("draft.go"), RunPatron.draft_refusal(GameState, _draft_ids, _draft_extra_visit), _on_draft_go, OfficeFrameStyles.touch_height())
+	go.name = "DraftGoButton"
+	rows.append(_draft_parts_card(look))
+
+	var frame := OfficeScreenFrame.new()
+	frame.setup({
+		"title": Text.say("draft.title"),
+		"subtitle": "",
+		"chips": [Text.say("office.funds", {"count": int(GameState.meta.get("Funds", 0))}), Text.say("office.xp", {"count": GameState.xp})],
+		"rows": rows,
+		"footer": go,
+	})
+	_draft_panel.open_frame(frame, Text.say("ui.back"))
+
+
+## The draft screen's first card: the parts chosen so far.
+func _draft_bill_card(look: Dictionary) -> Control:
+	var by_id := ComposedBill.index(DataDB.bill_components)
 	# --- your bill: the parts chosen, each removable, and the committee the first one decides (P14b, 2026-11-20: cards on the frame)
 	var mine_card := OfficeFrameStyles.card(look, Text.say("draft.parts_heading"))
 	mine_card.name = "DraftBillCard"
@@ -5284,91 +5413,93 @@ func _open_draft(fresh: bool = false) -> void:
 			var hearing := UiKit.line(Text.say("draft.hearing", {"committee": committee}), "SmallLabel")
 			hearing.name = "DraftHearing"
 			mine.add_child(hearing)
-	rows.append(mine_card)
+	return mine_card
 
+
+## The draft screen's preview card. It also turns the extra visit off when the bill has no one left to win over.
+func _draft_preview_card(look: Dictionary) -> Control:
 	# --- if it passes: the vote, what influence it needs, what it does, and the extra visit
-	if _draft_ids.size() >= DraftBill.MIN_PARTS:
-		var preview_card := OfficeFrameStyles.card(look, Text.say("draft.effects_heading"))
-		preview_card.name = "DraftPreviewCard"
-		var preview := preview_card.get_node("Column") as VBoxContainer
-		var bill := DraftBill.bill_for(_draft_ids)
-		preview.add_child(UiKit.line(RequestLines.default_vote_line(bill)))
-		preview.add_child(UiKit.line(Text.say("request.influence_needed"), "SmallLabel"))
-		preview.add_child(_readiness_line(bill))
-		var own := RequestLines.own_party_line(bill, str(DataDB.player.get("party", "")))
-		if not own.is_empty():
-			preview.add_child(UiKit.line(own))
-		var draft_chips: Array = []
-		for effect: Dictionary in (bill.get("effects", []) as Array):
-			var org_id := str(effect.get("target", ""))
-			if DataDB.get_booster(org_id).is_empty():
-				continue
-			draft_chips.append({"id": org_id, "delta": int(effect.get("delta", 0))})
-		if not draft_chips.is_empty():
-			preview.add_child(OrgChip.row(OrgChip.merged(draft_chips), true))
-		# An extra member visit, just before the vote: a second Member Visit and Win Over a Member pair (2026-11-05). Costs hours
-		# and XP; refused, with a reason, when no member is left to win over.
-		var extra_hours := TimeClock.units_for_stage(DataDB.get_stage(MpVisit.VISIT_STAGE)) \
-			+ TimeClock.units_for_stage(DataDB.get_stage(MpVisit.FIGHT_STAGE))
-		var extra_args := {"count": extra_hours, "xp": DraftBill.extra_visit_xp_cost()}
-		var extra_refusal := DraftBill.extra_visit_refusal(_draft_ids)
-		if not extra_refusal.is_empty():
-			_draft_extra_visit = false   # parts changed to a bill with no one left to win over
-		var extra := UiKit.action_button(
-			Text.say("draft.extra_visit_on" if _draft_extra_visit else "draft.extra_visit_off", extra_args),
-			extra_refusal, _draft_toggle_extra_visit, 90.0)
-		extra.name = "DraftExtraVisit"
-		preview.add_child(_dress_profile_button(extra, look))
-		rows.append(preview_card)
-	# Draft it: the button the frame fixes at the foot while the cards scroll (greyed with its reason).
-	var go := UiKit.action_button(Text.say("draft.go"), RunPatron.draft_refusal(GameState, _draft_ids, _draft_extra_visit), _on_draft_go, OfficeFrameStyles.touch_height())
-	go.name = "DraftGoButton"
+	var preview_card := OfficeFrameStyles.card(look, Text.say("draft.effects_heading"))
+	preview_card.name = "DraftPreviewCard"
+	var preview := preview_card.get_node("Column") as VBoxContainer
+	var bill := DraftBill.bill_for(_draft_ids)
+	preview.add_child(UiKit.line(RequestLines.default_vote_line(bill)))
+	preview.add_child(UiKit.line(Text.say("request.influence_needed"), "SmallLabel"))
+	preview.add_child(_readiness_line(bill))
+	var own := RequestLines.own_party_line(bill, str(DataDB.player.get("party", "")))
+	if not own.is_empty():
+		preview.add_child(UiKit.line(own))
+	var draft_chips: Array = []
+	for effect: Dictionary in (bill.get("effects", []) as Array):
+		var org_id := str(effect.get("target", ""))
+		if DataDB.get_booster(org_id).is_empty():
+			continue
+		draft_chips.append({"id": org_id, "delta": int(effect.get("delta", 0))})
+	if not draft_chips.is_empty():
+		preview.add_child(OrgChip.row(OrgChip.merged(draft_chips), true))
+	# An extra member visit, just before the vote: a second Member Visit and Win Over a Member pair (2026-11-05). Costs hours
+	# and XP; refused, with a reason, when no member is left to win over.
+	var extra_hours := TimeClock.units_for_stage(DataDB.get_stage(MpVisit.VISIT_STAGE)) \
+		+ TimeClock.units_for_stage(DataDB.get_stage(MpVisit.FIGHT_STAGE))
+	var extra_args := {"count": extra_hours, "xp": DraftBill.extra_visit_xp_cost()}
+	var extra_refusal := DraftBill.extra_visit_refusal(_draft_ids)
+	if not extra_refusal.is_empty():
+		_draft_extra_visit = false   # parts changed to a bill with no one left to win over
+	var extra := UiKit.action_button(
+		Text.say("draft.extra_visit_on" if _draft_extra_visit else "draft.extra_visit_off", extra_args),
+		extra_refusal, _draft_toggle_extra_visit, 90.0)
+	extra.name = "DraftExtraVisit"
+	preview.add_child(_dress_profile_button(extra, look))
+	return preview_card
 
+
+## The draft screen's last card: where to take parts from.
+func _draft_parts_card(look: Dictionary) -> Control:
 	# --- add a part from: the organizations with their standing, or one organization's parts
 	var parts_card := OfficeFrameStyles.card(look, Text.say("draft.orgs_heading") if _draft_org.is_empty()
 		else str(DataDB.get_booster(_draft_org).get("name_en", _draft_org)))
 	parts_card.name = "DraftPartsCard"
 	var parts := parts_card.get_node("Column") as VBoxContainer
 	if _draft_org.is_empty():
-		var owners := {}
-		for component: Dictionary in DataDB.bill_components:
-			owners[str(component.get("owner", ""))] = true
-		var org_ids: Array = owners.keys()
-		org_ids.sort_custom(func(a: String, b: String) -> bool:
-			return int(GameState.booster_standing.get(a, 0)) > int(GameState.booster_standing.get(b, 0)))
-		for org_id: String in org_ids:
-			var button := UiKit.action_button(Text.say("draft.org_row", {
-				"org": str(DataDB.get_booster(org_id).get("name_en", org_id)),
-				"standing": int(GameState.booster_standing.get(org_id, 0))}), "",
-				_draft_open_org.bind(org_id), 90.0)
-			button.name = "DraftOrg_" + org_id
-			parts.add_child(_with_booster_icon(org_id, _dress_profile_button(button, look)))
+		_add_draft_organizations(parts, look)
 	else:
-		var back := UiKit.action_button(Text.say("draft.back_to_orgs"), "", _draft_open_org.bind(""), 90.0)
-		back.name = "DraftOrgsBack"
-		parts.add_child(_dress_profile_button(back, look))
-		for component: Dictionary in DataDB.bill_components:
-			if str(component.get("owner", "")) != _draft_org:
-				continue
-			var id := str(component.get("component_id", ""))
-			var chosen := _draft_ids.has(id)
-			var part_button := UiKit.action_button(Text.say(
-				"draft.part_chosen" if chosen else "draft.part_row", {
-					"label": str(component.get("short_label", id)), "phrase": str(component.get("phrase", ""))}), "",
-				_draft_toggle.bind(id), 90.0)
-			part_button.name = "DraftPart_" + id
-			parts.add_child(_dress_profile_button(part_button, look))
-	rows.append(parts_card)
+		_add_draft_components(parts, look)
+	return parts_card
 
-	var frame := OfficeScreenFrame.new()
-	frame.setup({
-		"title": Text.say("draft.title"),
-		"subtitle": "",
-		"chips": [Text.say("office.funds", {"count": int(GameState.meta.get("Funds", 0))}), Text.say("office.xp", {"count": GameState.xp})],
-		"rows": rows,
-		"footer": go,
-	})
-	_draft_panel.open_frame(frame, Text.say("ui.back"))
+
+## Every organization that offers bill parts, best standing first.
+func _add_draft_organizations(parts: VBoxContainer, look: Dictionary) -> void:
+	var owners := {}
+	for component: Dictionary in DataDB.bill_components:
+		owners[str(component.get("owner", ""))] = true
+	var org_ids: Array = owners.keys()
+	org_ids.sort_custom(func(a: String, b: String) -> bool:
+		return int(GameState.booster_standing.get(a, 0)) > int(GameState.booster_standing.get(b, 0)))
+	for org_id: String in org_ids:
+		var button := UiKit.action_button(Text.say("draft.org_row", {
+			"org": str(DataDB.get_booster(org_id).get("name_en", org_id)),
+			"standing": int(GameState.booster_standing.get(org_id, 0))}), "",
+			_draft_open_org.bind(org_id), 90.0)
+		button.name = "DraftOrg_" + org_id
+		parts.add_child(_with_booster_icon(org_id, _dress_profile_button(button, look)))
+
+
+## The open organization's parts, under a button back to the list of organizations.
+func _add_draft_components(parts: VBoxContainer, look: Dictionary) -> void:
+	var back := UiKit.action_button(Text.say("draft.back_to_orgs"), "", _draft_open_org.bind(""), 90.0)
+	back.name = "DraftOrgsBack"
+	parts.add_child(_dress_profile_button(back, look))
+	for component: Dictionary in DataDB.bill_components:
+		if str(component.get("owner", "")) != _draft_org:
+			continue
+		var id := str(component.get("component_id", ""))
+		var chosen := _draft_ids.has(id)
+		var part_button := UiKit.action_button(Text.say(
+			"draft.part_chosen" if chosen else "draft.part_row", {
+				"label": str(component.get("short_label", id)), "phrase": str(component.get("phrase", ""))}), "",
+			_draft_toggle.bind(id), 90.0)
+		part_button.name = "DraftPart_" + id
+		parts.add_child(_dress_profile_button(part_button, look))
 
 
 func _draft_open_org(org_id: String) -> void:
