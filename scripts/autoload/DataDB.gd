@@ -1900,6 +1900,19 @@ func get_cards_by_tier(tier: String) -> Array:
 # The same checks tools/export_data.py runs. Kept here as well so a data file
 # that was edited by hand after export still gets caught.
 
+## Whether the stage in `slot` of `level` belongs to a member-visit pair: a stage whose Mode is
+## Visit, or the stage straight after one (the one-on-one fight). Found by Mode, not by Stage ID,
+## the same test BattleSetup uses when the level is played.
+func _is_member_visit_slot(level: Dictionary, slot: int, stage_id: String) -> bool:
+	# A slot can hold a bill ("BI60") or nothing: only a real Stage ID is looked up.
+	if _stages_by_id.has(stage_id) and str(get_stage(stage_id).get("mode", "")) == "Visit":
+		return true
+	if slot < 2:
+		return false
+	var before := str(level.get("stage_%d" % (slot - 1), ""))
+	return _stages_by_id.has(before) and str(get_stage(before).get("mode", "")) == "Visit"
+
+
 func _validate() -> void:
 	if errors.size() > 0:
 		return   # files are missing or unreadable; the rest would be noise
@@ -2045,9 +2058,12 @@ func _validate() -> void:
 						("%s's stage '%s' (slot %d) has no eligible visitor in visitors.json, "
 						+ "so it cannot open until level_visitor_overrides.json pins one "
 						+ "or the workbook adds one.") % [lid, stage_id, slot])
-			elif slot_value == MpVisit.VISIT_STAGE or slot_value == MpVisit.FIGHT_STAGE:
+			elif _is_member_visit_slot(level, slot, slot_value):
 				# The member-visit pair draws its colleagues from the level's own
 				# Visit Members column, not from the opponent pool (2026-12-18).
+				# Found by the stage's Mode (a Visit stage, or the fight straight after
+				# one), not by the IDs ST260 and ST261, so a bill's own pair such as
+				# ST392 and ST393 is recognised too (2026-12-23).
 				var members_raw: Variant = level.get("visit_members")
 				var members: Array = members_raw if members_raw is Array else []
 				if members.is_empty():

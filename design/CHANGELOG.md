@@ -4307,3 +4307,11 @@ Cameron approved lossy import for character art after comparing a face crop at 1
 | **Plan** | `design/proposals/GAMESTATE_SPLIT_PLAN_2026-12-23.md`: shrinking `GameState.gd` (9,771 lines); waiting for Cameron's go. |
 
 Checks: Quick tier. `test_art_scheme`, `test_character_codex`, `test_area_characters`, `tools/test_economy_map.py` pass. Not run: the full gate, a click test with the new art, a real phone. Not done yet: icon size cap, unused-asset audit, size budgets in `texture_report.py`.
+
+## 2026-12-23: Merged to main; a bill's own member-visit pair no longer warns (draft)
+
+| What | Detail |
+|---|---|
+| **Merge** | Waves 3 and 4, BI74 wording, the lossy character art, the new OP106 art (imported lossy at q90 like the rest), the economy map refresh and the lint and code-shape reports are on `main`. |
+| **LV132 warning** | The data check warned that LV132's ST392 and ST393 had "no eligible opponent". They are the Assistance Dogs member-visit pair (BI60), not CPTPP and not story stages. The game already plays them correctly, because it finds a visit pair by the stage's Mode (Visit, and the fight straight after it). Only the data check looked for the IDs ST260 and ST261. It now uses Mode too (`DataDB._is_member_visit_slot`). No column or schema change. New test in `tests/test_visit_stage_validation.gd` (84 member-visit slots checked). |
+| **Checks** | Quick tier: `test_visit_stage_validation` (4 pass, 1 old test is "risky": it asserts nothing, as before), compile check 769 scripts 0 failed, export "No errors". Not run: the full gate. |

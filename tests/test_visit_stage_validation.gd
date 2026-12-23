@@ -71,3 +71,19 @@ func test_a_member_who_does_not_exist_is_an_error() -> void:
 		if line.contains("OP_NOBODY"):
 			found = true
 	assert_true(found, "an unknown member is reported")
+
+
+func test_a_bills_own_visit_pair_is_not_checked_against_the_opponent_pool() -> void:
+	# ST392 and ST393 (a bill's own copy of the pair) are found by Mode, like ST260 and ST261.
+	DataDB._validate()
+	var checked := 0
+	for level: Dictionary in DataDB.levels:
+		for slot in range(1, 11):
+			var stage_id := str(level.get("stage_%d" % slot, ""))
+			if stage_id.is_empty() or not DataDB._is_member_visit_slot(level, slot, stage_id):
+				continue
+			checked += 1
+			for line: String in DataDB.warnings:
+				assert_false(line.contains(str(level.get("level_id"))) and line.contains("'%s'" % stage_id)
+					and line.contains("no eligible opponent"), line)
+	assert_gt(checked, 0, "the workbook has member-visit stages to check")
