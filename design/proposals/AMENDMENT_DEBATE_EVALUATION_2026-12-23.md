@@ -106,3 +106,27 @@ Wins out of 100. Columns are the four protagonists.
 - A trustworthy tuning needs the same decks on every row (a fixed seed per trial), or a human playtest of two or three candidate rooms. I'd stop bot-tuning here.
 
 **Next decision for Cameron:** pick candidate numbers to hand-test (suggestion: player 20 / opponent 45 / 2 opponents, then 3), or ask me to add a fixed-seed option to the playtest bot (a small tool change, well under 150 lines).
+
+## Repeatable room trial (2026-12-23, replaces both trials above)
+
+**The two earlier trials are not usable.** Three faults in the bot, now fixed: the opening deck was dealt with dice the seed could not reach, so the same seed never meant the same fight; the "full card kit" never built a better deck and really used the opening one; and standing, items and Political Capital carried over from one fight to the next. PC03's low scores came from the bot drinking PC03's starting sake (gaffes doubled) in every fight.
+
+`tools/room_trial.gd` now gives every room the same 150 decks, opponents and dice. It repeats exactly. Run on ST668 (BI71's floor debate) with an opening deck and no items. The protagonist makes no difference: PC01, PC02 and PC04 gave identical results. Chance still leaves about 4 points either way.
+
+| Player start / opponent start / opponents | Turns | Won | Reading |
+|---|---|---|---|
+| **25 / 40 / 2** | 10 | **59%** | Today's floor debate: the yardstick |
+| 22 / 42 / 2 | 10 | 48% | A little harder |
+| 20 / 40 / 2 | 10 | 41% | Harder |
+| 20 / 42 / 2 | 10 | 40% | Harder |
+| **20 / 45 / 2** | 10 | **39%** | **Recommended**: clearly harder than the floor debate it lets you skip, still winnable with a starter deck |
+| 15 / 45 / 2 | 10 | 17% | Very hard |
+| 20 / 45 / 2 | 12 | 60% | Two more turns cancel the harder start |
+| 25 / 40 / 3 | 10 | 9% | A third opponent does not fit in ten turns |
+| 20 / 45 / 3 | 10 | 1% | Near impossible |
+| 25 / 40 / 3 | 14 | 47% | Three opponents need about 14 turns |
+| 25 / 45 / 3 | 14 | 45% | Same |
+| 20 / 45 / 3 | 14 | 22% | Very hard |
+| 10 / 60 / 3 (the first spec) | 10 | 0% | Cannot be won |
+
+**What this says:** the player's own start and the number of turns decide the room; the opponent's start matters little. A third opponent only works with about 14 turns, which breaks "shorter than the floor debate". The bot is a plain player, so read the gaps, not the percentages.

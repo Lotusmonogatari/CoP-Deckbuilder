@@ -27,13 +27,13 @@ func _run() -> void:
 		print("ROOM no such stage: ", stage_id)
 		get_tree().quit(1)
 		return
+	var own_turns: Variant = row.get("turn_limit")
 	for spec: String in OS.get_environment("ROOM_TRIAL_ROOMS").split(";", false):
 		var part := spec.split("/")
 		row["player_start"] = int(part[0])
 		row["opp_start"] = int(part[1])
 		row["opponent_count"] = {"min": int(part[2]), "max": int(part[2])}
-		if part.size() > 3:
-			row["turn_limit"] = int(part[3])
+		row["turn_limit"] = int(part[3]) if part.size() > 3 else own_turns
 		var cells: Array[String] = []
 		for kit: String in (KITS if OS.get_environment("ROOM_TRIAL_KITS").is_empty() else Array(OS.get_environment("ROOM_TRIAL_KITS").split(";"))):
 			var won := 0
@@ -51,6 +51,7 @@ func _fight(stage_id: String, kit: String, i: int) -> bool:
 	seed(hash("room:%d" % i))
 	GameState.start_new_run(_protagonist)
 	_deal_seeded_opening(i)
+	GameState.inventory = {}   # no items: the bot drinks PC03's starting sake (gaffes doubled) every fight and talks itself out in two turns
 	if kit != "opening":
 		for card: Dictionary in DataDB.cards:
 			var id := str(card.get("card_id", ""))
