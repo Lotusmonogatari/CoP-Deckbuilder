@@ -280,6 +280,8 @@ func _add_bill_card(column: VBoxContainer, look: Dictionary) -> void:
 	var bill_box := _section(column, look, str(engine.bill().get("bill_name", "")))
 	_bill_text.reparent(bill_box, false)
 	_bill_text.theme_type_variation = &""
+	if bool(engine.bill().get("amended", false)):
+		_add_amended_banner(bill_box, look)
 	var rule := Label.new()
 	rule.name = "VoteRequirement"
 	rule.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
@@ -418,6 +420,18 @@ func _add_stance_card(column: VBoxContainer, look: Dictionary, labels: Dictionar
 		stance.add_child(line)
 		if not chips.is_empty():
 			stance.add_child(OrgChip.row(chips, true, 90.0))
+
+
+## Above the bill's own words, once its amendment has carried: a tag and the amendment, so the player knows which bill is being voted on.
+func _add_amended_banner(bill_box: VBoxContainer, look: Dictionary) -> void:
+	var words := UiKit.line(str(engine.bill().get("amendment_text", "")))
+	words.name = "AmendmentText"
+	words.custom_minimum_size.x = 0.0
+	var lines: Array[Control] = [words]
+	var banner := DecisionBlock.make(look, Text.say("amendment.banner"), lines)
+	banner.name = "AmendedBanner"
+	bill_box.add_child(banner)
+	bill_box.move_child(banner, _bill_text.get_index())
 
 
 ## A card in the body: the style's own card with an optional heading. Returns the column to fill.

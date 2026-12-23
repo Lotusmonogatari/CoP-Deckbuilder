@@ -16,6 +16,7 @@ static func begin_level(gs: Node, runner: LevelRunner) -> void:
 	gs.opponent_lines_said = {}
 	gs.player_lines_said = {}
 	gs.bill_stance = {}
+	gs.bill_amendment = {}
 	gs.bill_assist = BillAssist.empty()
 	gs.mid_stage = false
 	gs.stage_checkpoint = {}
@@ -154,6 +155,7 @@ static func finish_stage(gs: Node, outcome: String, score: int = 0, boosters: Ar
 		RunStance._apply_stance_win_drift(gs)
 
 	gs.level_runner.finish_stage(outcome, score, boosters)
+	RunAmendment.settle(gs, stage, outcome)
 	RunScenes.skip_unplayed_stages(gs)
 
 	# Funding freeze has nothing to insert into the queue, so both its edges
@@ -445,6 +447,7 @@ static func abandon_level(gs: Node) -> void:
 	gs.level_runner = null
 	RunPromises._resume_promise_deadlines(gs)
 	gs.bill_stance = {}
+	gs.bill_amendment = {}
 	gs.level_bonuses = {}
 	gs.shop_bought_this_level = {}
 	RunOffices._arrive_after_level(gs)

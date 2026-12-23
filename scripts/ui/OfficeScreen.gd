@@ -2062,7 +2062,7 @@ func _on_forced_special_go(level: Dictionary) -> void:
 
 func _on_resume_level_chosen() -> void:
 	_resume_choice_panel.close()
-	SceneChange.to(get_tree(), StageRouting.scene_for(GameState.level_runner.current_stage()))
+	SceneChange.to(get_tree(), StageRouting.resume_scene())
 
 
 func _on_abandon_level_chosen() -> void:
@@ -5708,7 +5708,7 @@ func _room_tips(expanded: Dictionary) -> Dictionary:
 ## of one, go straight back into it.
 func _on_start_pressed() -> void:
 	if RunLevel.is_in_level(GameState):
-		SceneChange.to(get_tree(), StageRouting.scene_for(GameState.level_runner.current_stage()))
+		SceneChange.to(get_tree(), StageRouting.resume_scene())
 		return
 	_show_levels()
 

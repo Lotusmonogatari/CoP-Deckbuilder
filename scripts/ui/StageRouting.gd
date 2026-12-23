@@ -42,6 +42,11 @@ static func scene_for(stage: Dictionary) -> String:
 		_: return BATTLE_SCENE
 
 
+## Where a saved level is taken up again: the stage it stopped at, or the offer to amend the bill if that was still unanswered.
+static func resume_scene() -> String:
+	return TRANSITION_SCENE if RunAmendment.offer_due(GameState) else scene_for(GameState.level_runner.current_stage())
+
+
 ## What BattleScreen/VisitorScreen/FloorVoteScreen all call once their own
 ## stage is done and the level isn't over: go to the next stage's screen,
 ## reloading in place when it's the same screen type (the cheap path every
@@ -56,7 +61,8 @@ static func scene_for(stage: Dictionary) -> String:
 static func go_to_next_stage(tree: SceneTree, from_scene_const: String) -> void:
 	var stage := GameState.level_runner.current_stage()
 	# A briefing on where the vote stands (after a won Committee or Caucus) plays on the same screen, before any ordinary transition.
-	if StageTransition.should_show(stage) or RunVoteRead.vote_briefing_due(GameState):
+	# The offer to amend the bill before its floor debate is made there too.
+	if StageTransition.should_show(stage) or RunVoteRead.vote_briefing_due(GameState) or RunAmendment.offer_due(GameState):
 		SceneChange.to(tree, TRANSITION_SCENE)
 		return
 

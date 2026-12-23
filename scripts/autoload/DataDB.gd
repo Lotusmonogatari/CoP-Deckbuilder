@@ -1508,6 +1508,7 @@ func get_bill_player_cue_lines(bill_id: String, suit: String, verb: String, stan
 					found = found.filter(func(line: Dictionary) -> bool:
 						var rooms: Array = line.get("stages", [])
 						return rooms.is_empty() or rooms.has(stage_id))
+					found = own_lines_first(found, stage_id, func(line: Dictionary) -> bool: return not (line.get("stages", []) as Array).is_empty())
 				if not found.is_empty():
 					out.append_array(found)
 					hit = true
@@ -1581,7 +1582,7 @@ func get_bill_opponent_cue_lines(bill_id: String, opp_id: String, suit: String, 
 			var found: Array = _bill_opponent_cues.get(key, [])
 			var sides: Array = _bill_opponent_cue_sides.get(key, [])
 			var rooms: Array = _bill_opponent_cue_stages.get(key, [])
-			var kept: Array[String] = []
+			var kept: Array = []   # [line, tied to this room]
 			for i in found.size():
 				var side := str(sides[i]) if i < sides.size() else MemberStance.NEUTRAL
 				if not (allowed_sides.is_empty() or allowed_sides.has(side)):
@@ -1589,15 +1590,35 @@ func get_bill_opponent_cue_lines(bill_id: String, opp_id: String, suit: String, 
 				# A line tied to rooms is heard only in them; with no room given (a caller that does not know it) every line counts.
 				if not stage_id.is_empty() and i < rooms.size() and not (rooms[i] as Array).is_empty() and not (rooms[i] as Array).has(stage_id):
 					continue
-				kept.append(str(found[i]))
+				kept.append([str(found[i]), i < rooms.size() and not (rooms[i] as Array).is_empty()])
 			if not kept.is_empty():
-				lines.append_array(kept)
+				for entry: Array in own_lines_first(kept, stage_id, func(entry: Array) -> bool: return bool(entry[1])):
+					lines.append(str(entry[0]))
 				break
 	# A same-side speaker also has the shared demanding-ally lines, which fit
 	# any bill.
 	if include_ally and allowed_sides.has(MemberStance.ALLY):
 		lines.append_array(get_ally_opponent_cue_lines(suit, verb))
 	return lines
+
+
+## In a bill's Amendment Debate the argument is about the amendment, so when lines were written for that room only those are heard; the
+## bill's general lines fill in where there are none. Every other room hears both together, as before.
+func own_lines_first(found: Array, stage_id: String, is_own: Callable) -> Array:
+	if not is_amendment_room(stage_id):
+		return found
+	var own := found.filter(is_own)
+	return own if not own.is_empty() else found
+
+
+## True when a bill names this stage as the room its amendment is argued in.
+func is_amendment_room(stage_id: String) -> bool:
+	if stage_id.is_empty():
+		return false
+	for bill: Dictionary in floor_votes.values():
+		if Amendment.room_of(bill) == stage_id:
+			return true
+	return false
 
 
 ## True when the bill has at least one line on this side for this move in this room (the same lookup as get_bill_opponent_cue_lines()).

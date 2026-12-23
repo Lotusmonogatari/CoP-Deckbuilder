@@ -72,16 +72,24 @@ static func take_vote_briefing(gs: Node) -> Dictionary:
 	var bill := _vote_bill(gs)
 	if bill.is_empty():
 		return {}
+	var briefer := vote_briefer(gs)
+	if not briefer.is_empty():
+		briefer["bill"] = bill
+	return briefer
+
+
+## Who briefs the player on a vote, { "presenter": id, "kind" }: the hired Policy Research Assistant, else one of the party whips.
+static func vote_briefer(gs: Node) -> Dictionary:
 	var assistants: Array[Dictionary] = RunStaffHire.staff_in_role(gs, DataDB.staff_role_for(DataDB.JOB_BRIEFS))
 	if not assistants.is_empty():
-		return {"presenter": str(assistants[0].get("staff_id", "")), "kind": StageTransition.BRIEFING_STAFF, "bill": bill}
+		return {"presenter": str(assistants[0].get("staff_id", "")), "kind": StageTransition.BRIEFING_STAFF}
 	var whips: Array[String] = []
 	for person: Dictionary in DataDB.opponents:
 		if str(person.get("role", "")) == "Party Whip's Office":
 			whips.append(str(person.get("opp_id", "")))
 	if whips.is_empty():
 		return {}
-	return {"presenter": whips[randi_range(0, whips.size() - 1)], "kind": StageTransition.BRIEFING_WHIP, "bill": bill}
+	return {"presenter": whips[randi_range(0, whips.size() - 1)], "kind": StageTransition.BRIEFING_WHIP}
 
 
 ## The Read (0 to 100) the player has of this level's Floor Vote.

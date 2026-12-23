@@ -98,6 +98,25 @@ static func describe_changes(deltas: Dictionary, party_delta: int) -> String:
 	return CauseLines.join(parts) if not parts.is_empty() else Text.say("floor_vote.stance_none")
 
 
+## What a lost amendment costs (Amendment.loss()) in words: the organizations, then the parties, the player's own as Party support.
+static func describe_loss(loss: Dictionary) -> String:
+	var parts: Array[String] = []
+	var orgs: Dictionary = loss.get("orgs", {})
+	if not orgs.is_empty():
+		parts.append(describe_changes(orgs, 0))
+	parts.append_array(party_changes(loss.get("parties", {})))
+	return CauseLines.join(parts)
+
+
+## "Butsutou -3" for each party in { party_id: delta }; the player's own party reads as Party support.
+static func party_changes(parties: Dictionary) -> Array[String]:
+	var parts: Array[String] = []
+	for party_id: String in parties:
+		var name := str(DataDB.get_party_by_id(party_id).get("name", party_id))
+		parts.append("%s %+d" % ["Party support" if party_id == RunParties.own_party_id(GameState) else name, int(parties[party_id])])
+	return parts
+
+
 ## Organization changes ({ org_id: delta }) as chip entries, zero changes dropped.
 static func chip_entries(deltas: Dictionary) -> Array:
 	var out: Array = []

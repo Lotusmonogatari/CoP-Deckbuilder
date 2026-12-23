@@ -268,7 +268,7 @@ static func _lean_multiplier(gs: Node, booster: Dictionary) -> float:
 
 
 static func _apply_party_tier_lean(gs: Node, bill_id: String, passed: bool) -> void:
-	var bill: Dictionary = DataDB.floor_votes.get(bill_id, {})
+	var bill := RunAmendment.bill_in_force(gs, DataDB.floor_votes.get(bill_id, {}))
 	var own := own_party_id(gs)
 	var disposition := ""
 	var scale := 1.0

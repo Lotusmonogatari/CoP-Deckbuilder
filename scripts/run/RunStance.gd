@@ -9,7 +9,7 @@ extends RefCounted
 static func level_bill(gs: Node) -> Dictionary:
 	if gs.level_runner == null:
 		return {}
-	return DataDB.get_floor_vote(str(gs.level_runner.level.get("level_id", "")))
+	return RunAmendment.bill_in_force(gs, DataDB.get_floor_vote(str(gs.level_runner.level.get("level_id", ""))))
 
 
 ## Records the lean picked on the Level Intro screen. Ignored for a bill with
@@ -136,7 +136,7 @@ static func preview_stance_vote(gs: Node, choice: String) -> Dictionary:
 	if gs.bill_stance.is_empty():
 		return {}
 	var bill_id := str(gs.bill_stance.get("bill_id", ""))
-	var bill: Dictionary = DataDB.floor_votes.get(bill_id, {})
+	var bill := RunAmendment.bill_in_force(gs, DataDB.floor_votes.get(bill_id, {}))
 	var own: String = RunParties.own_party_id(gs)
 	var disposition := ""
 	for position: Dictionary in bill.get("positions", []):

@@ -204,12 +204,20 @@ func finish_stage(stage_outcome: String, score: int = 0, boosters: Array = []) -
 func skip_unplayed(lean: String, party_line: String) -> int:
 	var skipped := 0
 	while not is_finished() and not current_stage().is_empty() and not PlaysIf.holds(current_stage(), lean, party_line):
-		results[int(current_stage().get("seq", index + 1))] = {"outcome": SKIPPED, "score": 0, "boosters": []}
-		index += 1
+		skip_current()
 		skipped += 1
-		if index >= stages.size():
-			_outcome = WON
 	return skipped
+
+
+## Passes over the stage that is up next, recorded as SKIPPED (Plays If, or a floor debate a carried amendment set aside). A level whose
+## last stage is skipped is won.
+func skip_current() -> void:
+	if is_finished():
+		return
+	results[int(current_stage().get("seq", index + 1))] = {"outcome": SKIPPED, "score": 0, "boosters": []}
+	index += 1
+	if index >= stages.size():
+		_outcome = WON
 
 
 ## Whether losing `stage` ends the level — public (rather than the usual
@@ -433,7 +441,10 @@ func to_dictionary() -> Dictionary:
 ## the player is.
 func snapshot() -> Dictionary:
 	var saved := to_dictionary()
-	saved["level"] = level.duplicate(true)
+	var dealt := level.duplicate(true)
+	# The stages as they stand now, not as they were dealt: one may have been added, reseated or given an amended vote since (2026-12-23).
+	dealt["stages"] = stages.duplicate(true)
+	saved["level"] = dealt
 	return saved
 
 

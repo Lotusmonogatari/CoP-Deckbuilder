@@ -20,6 +20,8 @@ extends Control
 
 ## How far above the screen's foot the briefing card ends: the Continue button's height, its margin and a gap.
 const BRIEFING_CARD_ABOVE_BOTTOM := 190.0
+## The gap between the offer's two buttons (the Column's own spacing).
+const BUTTON_GAP := 20.0
 ## Where the cue band sits on this screen (the briefing and the ordinary transitions), as a share of the screen's height: in the lower third, clear
 ## of the characters (Cameron, 2026-12-07: the character art is the hero; 2026-12-08: ordinary transitions follow).
 const BRIEFING_BAND_CENTRE := 0.82
@@ -46,7 +48,8 @@ var _speaker_rest_x := 0.0
 func _ready() -> void:
 	_stage = GameState.level_runner.current_stage() if RunLevel.is_in_level(GameState) else DataDB.get_stage(stage_id)
 
-	_continue_button.text = Text.say("stage_transition.continue")
+	_offering = not RunVoteRead.vote_briefing_due(GameState) and RunAmendment.offer_due(GameState)
+	_continue_button.text = Text.say("amendment.decline" if _offering else "stage_transition.continue")
 	_continue_button.pressed.connect(_on_continue)
 	ConversationStyles.dress(null, [], _continue_button)
 	_hold_continue()
@@ -70,6 +73,9 @@ func _ready() -> void:
 		if not exchange.is_empty():
 			_start_briefing(given, exchange, rng)
 			return
+	if _offering:
+		_start_offer(rng)
+		return
 	var hired_ids: Array = []
 	# Primaries and extras alike may speak (Cameron, 2026-11-08).
 	for staff_id: String in RunStaffHire.all_hired_staff_ids(GameState):
@@ -138,12 +144,23 @@ func _ready() -> void:
 ## the vote as it can be read now (the black band of doubt is what the player's rooms and research have not yet cleared).
 func _start_briefing(given: Dictionary, exchange: Dictionary, rng: RandomNumberGenerator) -> void:
 	_briefing = true
+	_set_the_room(rng)
+	_add_briefing_card(given["bill"] as Dictionary)
+	_present(str(given["presenter"]), exchange)
+
+
+## Whoever briefs or offers speaks in front of a picture of the coming room.
+func _set_the_room(rng: RandomNumberGenerator) -> void:
 	var background := PoolPicker.pick(DataDB.transition_backgrounds, "stage_id", str(_stage.get("stage_id", "")), rng)
 	_background.kind = PlaceholderArt.Kind.BACKGROUND
 	_background.art_id = str(background.get("background_id", "")) if not str(background.get("background_id", "")).is_empty() \
 		else str(_stage.get("stage_id", ""))
 	_background.show_label = false
-	var speaker := {"character_id": str(given["presenter"]), "character_line": str(exchange["character_line"]),
+
+
+## One person on the player's side says their line and the player answers, in the lower third.
+func _present(presenter: String, exchange: Dictionary) -> void:
+	var speaker := {"character_id": presenter, "character_line": str(exchange["character_line"]),
 		"player_reply": str(exchange["player_reply"]), "line_key": str(exchange["line_key"])}
 	_speakers = [speaker]
 	_remember({"speakers": _speakers})
@@ -151,7 +168,6 @@ func _start_briefing(given: Dictionary, exchange: Dictionary, rng: RandomNumberG
 	_banner.name = "CueBanner"
 	add_child(_banner)
 	_banner.set_centre(BRIEFING_BAND_CENTRE)
-	_add_briefing_card(given["bill"] as Dictionary)
 	await get_tree().process_frame
 	_speaker_rest_x = _speaker_portrait.position.x
 	_speaker_name.custom_minimum_size.x = _speaker_portrait.size.x
@@ -165,6 +181,35 @@ func _start_briefing(given: Dictionary, exchange: Dictionary, rng: RandomNumberG
 		_banner.say(CueBanner.PLAYER, str(DataDB.player.get("name_en", "")), str(speaker["player_reply"]))
 
 
+## The offer to amend the bill before its floor debate (2026-12-23, Cameron): staff put it to the player, and a card says what the amendment
+## does, what it takes and what losing it costs. Two buttons answer it; the one that cannot be pressed says why on the card.
+func _start_offer(rng: RandomNumberGenerator) -> void:
+	_set_the_room(rng)
+	var offer := RunAmendment.offer(GameState)
+	var presenter := RunAmendment.presenter(GameState)
+	var exchange := StageTransition.briefing_exchange(DataDB.transition_dialogue, StageTransition.AMENDMENT,
+		str((offer["bill"] as Dictionary).get("bill_id", "")), _lean(), rng, GameState.transition_memory.get("lines", {}))
+	var accept := Button.new()
+	accept.name = "TableAmendment"
+	accept.custom_minimum_size = _continue_button.custom_minimum_size
+	accept.text = Text.say("amendment.accept", {"hours": int(offer["hours"])})
+	accept.disabled = not str(offer["refusal"]).is_empty()
+	accept.pressed.connect(_on_table)
+	_continue_button.add_sibling(accept)
+	_continue_button.get_parent().move_child(accept, _continue_button.get_index())
+	ConversationStyles.dress(null, [_continue_button], accept)
+	_place_card(AmendmentOfferCard.make(offer), BRIEFING_CARD_ABOVE_BOTTOM + accept.custom_minimum_size.y + BUTTON_GAP)
+	if not exchange.is_empty() and not presenter.is_empty():
+		_present(presenter, exchange)
+
+
+## The player tables the amendment: its debate is next.
+func _on_table() -> void:
+	if RunAmendment.table(GameState):
+		Haptics.confirm()
+		_go_on()
+
+
 ## The card at the top: the house as the parties stand, a best guess, and the black band of doubt.
 func _add_briefing_card(bill: Dictionary) -> void:
 	var rows := VoteProjectionBars.house_rows(bill, false)
@@ -175,13 +220,18 @@ func _add_briefing_card(bill: Dictionary) -> void:
 	var column := card.get_node("Column") as VBoxContainer
 	for row: Control in rows:
 		column.add_child(row)
+	_place_card(card, BRIEFING_CARD_ABOVE_BOTTOM)
+
+
+## Puts a card just above the buttons.
+func _place_card(card: Control, above_bottom: float) -> void:
 	# The characters are the hero of the scene (Cameron, 2026-12-07): the card rests in the lower third, just above Continue, and grows
 	# upward only as far as its words need. The cue band drops to the lower third too (below) and may cover the card for as long as it speaks.
 	card.set_anchors_preset(Control.PRESET_BOTTOM_WIDE)
 	card.grow_vertical = Control.GROW_DIRECTION_BEGIN
 	card.offset_left = 40.0
 	card.offset_right = -40.0
-	card.offset_bottom = -BRIEFING_CARD_ABOVE_BOTTOM
+	card.offset_bottom = -above_bottom
 	card.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(card)
 
@@ -257,6 +307,8 @@ var _slide_tween: Tween
 var _lead_lines := 0
 ## True while this screen is giving the briefing on where the vote stands (2026-12-07) instead of an ordinary transition.
 var _briefing := false
+## True while this screen is putting the offer to amend the bill to the player (2026-12-23).
+var _offering := false
 
 
 func _show_speaker(index: int) -> void:
@@ -338,11 +390,19 @@ func _on_continue() -> void:
 	if not RunLevel.is_in_level(GameState):
 		get_tree().quit()
 		return
-	# After the briefing, the stage's own transition still plays, if it has one.
-	if _briefing and StageTransition.should_show(GameState.level_runner.current_stage()):
+	if _offering:
+		RunAmendment.decline(GameState)
+	_go_on()
+
+
+## On to the coming stage. After a briefing or an offer, the stage's own transition still plays, if it has one, and an offer to amend
+## the bill that is still to be made comes before the debate.
+func _go_on() -> void:
+	var stage := GameState.level_runner.current_stage()
+	if RunAmendment.offer_due(GameState) or ((_briefing or _offering) and StageTransition.should_show(stage)):
 		SceneChange.to(get_tree(), StageRouting.TRANSITION_SCENE)
 		return
-	SceneChange.to(get_tree(), StageRouting.scene_for(GameState.level_runner.current_stage()))
+	SceneChange.to(get_tree(), StageRouting.scene_for(stage))
 
 
 ## The lean taken on the level's bill ("" when this level has none).

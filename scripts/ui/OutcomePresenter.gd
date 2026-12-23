@@ -196,6 +196,7 @@ func _body_for(engine: BattleEngine, stage: Dictionary) -> String:
 		if not cost.is_empty():
 			lines.append("")
 			lines.append(CauseLines.join(cost) + ".")
+		_add_amendment_note(lines, stage, false)
 		return "\n".join(lines)
 
 	# Only where a later stage actually draws on this one. Every stage has a
@@ -220,6 +221,8 @@ func _body_for(engine: BattleEngine, stage: Dictionary) -> String:
 			else:
 				lines.append(Text.say("outcome.vote_flipped", {"party": str(party.get("name", ""))}))
 
+	if state.outcome == "win":
+		_add_amendment_note(lines, stage, true)
 	var changes := _what_it_was_worth(stage, score)
 	if not changes.is_empty():
 		lines.append("")
@@ -231,6 +234,15 @@ func _body_for(engine: BattleEngine, stage: Dictionary) -> String:
 		lines.append(Text.say("outcome.no_rewards"))
 
 	return "\n".join(lines)
+
+
+## After an Amendment Debate, what became of the amendment: the vote it leads to, or the standing it cost and with whom.
+func _add_amendment_note(lines: Array[String], stage: Dictionary, carried: bool) -> void:
+	if not RunAmendment.is_debate(stage):
+		return
+	lines.append("")
+	lines.append(Text.say("amendment.carried") if carried
+		else Text.say("amendment.failed", {"changes": StanceLines.describe_loss(RunAmendment.loss(GameState))}))
 
 
 ## What this stage moved, worked out here rather than read back afterwards.

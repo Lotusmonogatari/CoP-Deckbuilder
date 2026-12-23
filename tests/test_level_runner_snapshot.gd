@@ -37,3 +37,13 @@ func test_a_nonsense_position_is_kept_in_range() -> void:
 	var back := LevelRunner.restored(saved)
 	assert_eq(back.index, 2)
 	assert_eq(back.outcome(), LevelRunner.ONGOING)
+
+func test_a_stage_added_or_changed_during_the_level_is_still_there_after_a_save() -> void:
+	var runner := LevelRunner.new(_level())
+	runner.finish_stage(LevelRunner.WON)
+	runner.insert_stage({"stage_id": "STNEW", "opponents": [{"opp_id": "OP03"}]}, runner.index)
+	(runner.stages[2] as Dictionary)["floor_vote"] = {"amended": true}
+	var back := LevelRunner.restored(runner.snapshot())
+	assert_eq(back.stage_count(), 3)
+	assert_eq(str(back.current_stage().get("stage_id", "")), "STNEW")
+	assert_true(back.stages[2]["floor_vote"]["amended"])

@@ -311,9 +311,13 @@ static func _follows_visit(level_id: String, slot: int) -> bool:
 static func bill_questions_for(bill_id: String, stage_id: String) -> Array:
 	if bill_id.is_empty():
 		return []
-	return DataDB.get_bill_questions(bill_id).filter(func(question: Dictionary) -> bool:
+	var asked := DataDB.get_bill_questions(bill_id).filter(func(question: Dictionary) -> bool:
 		var named: Variant = question.get("stage_ids")
 		return not (named is Array) or (named as Array).is_empty() or (named as Array).has(stage_id))
+	# The Amendment Debate asks about the amendment, when questions were written for it.
+	return DataDB.own_lines_first(asked, stage_id, func(question: Dictionary) -> bool:
+		var named: Variant = question.get("stage_ids")
+		return named is Array and not (named as Array).is_empty())
 
 
 ## The same enrichment, for a stage forced into an ALREADY-RUNNING level by

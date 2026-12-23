@@ -42,6 +42,8 @@ const ANY_OPPONENT := "OPPONENT"
 ## party whip says. They are never cast members, so the ordinary transitions never draw them.
 const BRIEFING_STAFF := "BRIEFING_STAFF"
 const BRIEFING_WHIP := "BRIEFING_WHIP"
+## The same kind of line for the offer to table a bill's amendment (2026-12-23), said by whoever presents it.
+const AMENDMENT := "AMENDMENT"
 
 
 ## One exchange for the briefing: a row of `kind` (BRIEFING_STAFF or BRIEFING_WHIP) that suits the level's bill and the player's lean, drawn at
