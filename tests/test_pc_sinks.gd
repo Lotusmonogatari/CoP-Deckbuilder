@@ -103,6 +103,15 @@ func test_each_mentoring_costs_the_multiplier_times_the_last() -> void:
 	GameState.mentoring_uses = 0
 
 
+func test_each_pep_talk_costs_the_multiplier_times_the_last() -> void:
+	var id := _hire_one()
+	var first := GameState.pep_talk_price()
+	GameState.xp = first * 100
+	assert_eq(GameState.pep_talk(id), "")
+	assert_eq(GameState.pep_talk_price(), first * Levers.whole("pep_talk_cost_multiplier"))
+	GameState.pep_talk_uses = 0
+
+
 func test_a_rush_request_pays_capital_instead_of_hours_once_a_day() -> void:
 	assert_eq(GameState.rush_price(), 60)
 	assert_eq(GameState.rush_refusal(), "")

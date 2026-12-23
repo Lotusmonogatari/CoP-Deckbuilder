@@ -4243,3 +4243,7 @@ Checked at the Quick tier: export, `content_tests` (1,197), click tests `intent_
 ## 2026-12-23: Mentoring costs 5 times more each use; pop-up and EV16 wording (draft)
 
 Cameron's wording: the mentoring pop-up reads "You sat down with {name}. If you miss this week's pay, it will not lower their loyalty or hamper their professional development." Each mentoring session in a run now multiplies the next one's Political Capital price by Balance `Mentoring Cost Multiplier` (5: 100, 500, 2,500 and so on, counted over the whole run, saved as `mentoring_uses`). EV16's choice B reads "Advance payment on future contribution requirements". Pep talk's price is unchanged (not asked). Merged with no checks at Cameron's request; the pc_sinks test (8) passed.
+
+## 2026-12-23: Pep talk costs 2 times more each use (draft)
+
+Cameron asked for the mentoring rule on pep talks, at 2 times. Each pep talk in a run multiplies the next one's Political Capital price by Balance `Pep Talk Cost Multiplier` (2: 60, 120, 240; counted over the whole run, saved as `pep_talk_uses`). Checked: `test_pc_sinks` (9).

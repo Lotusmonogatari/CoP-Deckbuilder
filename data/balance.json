@@ -498,5 +498,6 @@
   "exhaustion_overtime_hours": 1,
   "exhaustion_energy_lost": 1,
   "mentoring_cost_multiplier": 5,
+  "pep_talk_cost_multiplier": 2,
   "xp_tiers": {}
 }
