@@ -4337,3 +4337,7 @@ Cameron approved `design/proposals/GAMESTATE_SPLIT_PLAN_2026-12-23.md` (start no
 | **New file** | `scripts/run/RunTrade.gd`: the lobbyist trade's logic (current trade, conclude without a deal, conclude a deal, refresh the vote stage). Static functions that take `GameState`. No behavior change. |
 | **GameState** | The section became three one-line forwards with the same names. 9,771 to 9,672 lines. No screen, test or tool changed. |
 | **Checks** | Quick tier: `test_lobbyist_trade` 23, `test_rules_stay_pure`, trade click test, compile check (770 scripts, 0 failed). A wider run is in the merge report. |
+
+## 2026-12-23: Playtest bot: PLAYTEST_SEED option (partial)
+
+`PLAYTEST_SEED=word` on a trial sweep seeds the run start, the kit setup, each trial's random draws and who is drawn as opponents, so trial i of every room starts from the same draws. **It does not yet make a sweep exactly repeatable**: with the same seed the win counts still moved (for example 4, 4, 4 of 10 on the full kit, but 10, 9, 10 on the starter kit, and the cards played differ). Some other random source in the battle or the bot's own play is not seeded; it was not found. Use the option to cut noise, not to compare two rooms by small gaps. Tool only; no game code or data changed.

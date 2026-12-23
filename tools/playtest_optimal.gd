@@ -86,6 +86,9 @@ func _run() -> void:
 
 	_log("=== PLAYTEST START (%s / %s) ===" % [
 		"random-move stress" if _random_moves else "Easy greedy", _protagonist])
+	# PLAYTEST_SEED (2026-12-23): fixed before the run starts, so the opening deck and the run's own seed repeat too.
+	if not OS.get_environment("PLAYTEST_SEED").is_empty():
+		seed(hash("%s:start" % OS.get_environment("PLAYTEST_SEED")))
 	GameState.start_new_run(_protagonist)
 	_log("Starting meta: %s   XP: %d" % [GameState.meta, GameState.xp])
 
@@ -143,6 +146,9 @@ func _run() -> void:
 ## tools/balance_audit.py (2026-10-18).
 func _run_trial_sweep(trials: int) -> void:
 	var starter := OS.get_environment("PLAYTEST_TRIAL_KIT") == "starter"
+	var fixed_seed := OS.get_environment("PLAYTEST_SEED")
+	if not fixed_seed.is_empty():
+		seed(hash("%s:setup" % fixed_seed))   # the kit's own random choices (deck, items) repeat too
 	var only_stages: PackedStringArray = PackedStringArray() if OS.get_environment("PLAYTEST_TRIAL_STAGES").is_empty() \
 		else OS.get_environment("PLAYTEST_TRIAL_STAGES").split(";")
 	if not starter:
@@ -167,6 +173,11 @@ func _run_trial_sweep(trials: int) -> void:
 		var cards_before := _cards_played
 		var turns_before := _turns_ended
 		for i in trials:
+			# PLAYTEST_SEED=word (2026-12-23): trial number i draws the same opponents, hands and rolls every run and for every room
+			# that is compared, so a change in one room's numbers is not buried in luck. Unset keeps the old, random trials.
+			if not fixed_seed.is_empty():
+				seed(hash("%s:%d" % [fixed_seed, i]))
+				BattleSetup.seed_people_draws(hash("%s:people:%d" % [fixed_seed, i]) & 0xFFFFFF)   # who is drawn as opponents
 			if not starter:
 				GameState.meta["Funds"] = 100000
 				GameState.meta["Constituency support"] = 80
