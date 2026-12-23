@@ -4286,3 +4286,7 @@ Imported the content team's package: TP62 to TP70 with LV205 to LV213, and the r
 | Press words | TD4453, TD4458, TD4459 and TD4460 said "reporter" in rooms that are not press rooms; now "journalist" |
 
 Left for Cameron: the Ainu topics (TP67 to TP70) and the invented joint board; the BI74 rule name; draft lines above; art for OP144 to OP159 (list in `design/review/op_art_priority_2026-12-23.md`). Checks: Quick tier passed (1,197); the full gate was run next at Cameron's instruction for sensitive scope.
+
+## 2026-12-23: BI74 wording, new character art and the art list (draft)
+
+Cameron: "the old contract rule" in BI74 now reads "current contracting practice" (32 cells in the bill, Library text, ticker and cue tabs; the bill's title still says "Contract Rule"). Four uploaded opponent pictures merged and imported; the opponent art list is refreshed (`design/review/op_art_priority_2026-12-23.md`). The earlier full gate run stopped partway (its process ended with the session), so it still needs a clean run. Quick tier: content tests passed (1,197).
