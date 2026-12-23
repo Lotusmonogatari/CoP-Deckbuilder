@@ -5192,163 +5192,51 @@ func check_crisis_triggers() -> void:
 ## to loses standing and Reputation drops (Balance levers), and the Office says
 ## so next time it opens.
 func _break_overdue_promises() -> void:
-	# Nothing is broken while a level is played: the Office, where promises are kept, cannot be reached until it ends. The clock still
-	# runs, so a promise that fell due during the level breaks the moment it is over (Cameron, 2026-12-02).
-	if level_clock_started >= 0:
-		return
-	for promise: Dictionary in Promises.overdue(promises, time_units):
-		promises.erase(promise)
-		RunStats.note_promise(run_stats, false)
-		_drop_followups_of(promise)
-		var org := str(promise.get("for_org", ""))
-		var cause := Text.say("record.cause_promise_broken")
-		if Promises.has_own(promise, "broken"):
-			_apply_promise_effects(promise["broken"], cause)
-			promises_broken_unseen.append(promise)
-			continue
-		if not org.is_empty():
-			var drop := Levers.whole("promise_broken_standing")
-			_under_cause(cause, func() -> void: _apply_booster_delta(org, drop))
-		var rep := Levers.whole("promise_broken_reputation")
-		if rep != 0:
-			_under_cause(cause, func() -> void: _apply_meta_reward("Reputation", rep))
-		promises_broken_unseen.append(promise)
-
+	RunPromises._break_overdue_promises(self)
 
 ## The level is over: a promise made during it starts its clock now (its due time moves on by the hours since it was made), then any
 ## that fell due while the level was played break.
 func _resume_promise_deadlines() -> void:
-	if level_clock_started < 0:
-		return
-	Promises.start_clocks_after_level(promises, time_units)
-	level_clock_started = -1
-	_break_overdue_promises()
-
+	RunPromises._resume_promise_deadlines(self)
 
 ## A promise's own kept or broken effects (Event Choices' Promise Kept /
 ## Promise Broken): organizations, Sanban values and the awareness meters.
 func _apply_promise_effects(effects: Array, cause: String) -> void:
-	for entry: Variant in effects:
-		if not (entry is Dictionary):
-			continue
-		var target := str(entry.get("target", ""))
-		var delta := int(entry.get("delta", 0))
-		if delta == 0:
-			continue
-		if target.begins_with("BO"):
-			_under_cause(cause, func() -> void: _apply_booster_delta(target, delta))
-		elif target == "District" or target == "National":
-			apply_awareness_delta(target.to_lower(), delta)
-		else:
-			_under_cause(cause, func() -> void: _apply_meta_reward(target, delta))
-
+	RunPromises._apply_promise_effects(self, effects, cause)
 
 ## Who a promise was made to, in words: the organization, else where it came from.
 func promise_who(promise: Dictionary) -> String:
-	var org := str(promise.get("for_org", ""))
-	if not org.is_empty():
-		return str(DataDB.get_booster(org).get("name_en", org))
-	return str(promise.get("source", ""))
-
+	return RunPromises.promise_who(self, promise)
 
 ## What a promise owes, in words.
 func promise_what(promise: Dictionary) -> String:
-	if str(promise.get("kind", "")) == Promises.PROMISE_ITEM:
-		var item_id := str(promise.get("item_id", ""))
-		return Text.say("promise.what_item", {"item": str(DataDB.get_shop_item(item_id).get("name", item_id))})
-	if str(promise.get("kind", "")) == Promises.PROMISE_FUNDS:
-		return Text.say("promise.what_funds", {"yen_amount": int(promise.get("funds", 0))})
-	return Text.say("promise.what_hours", {"count": int(promise.get("hours", 0))})
-
+	return RunPromises.promise_what(self, promise)
 
 ## Why a promise cannot be kept now, in words, or "".
 func promise_keep_refusal(promise: Dictionary) -> String:
-	var cfg := calendar_config()
-	var hours := 0 if WeekCalendar.is_full(calendar, cfg) else WeekCalendar.hours_left(calendar, cfg)
-	match Promises.keep_refusal(promise, inventory, hours, int(meta.get("Funds", 0)), office_location):
-		"office":
-			return Text.say("promises.refuse_elsewhere", {"place": TravelText.place_name(Offices.normalize(promise.get("location")))})
-		"item":
-			var item_id := str(promise.get("item_id", ""))
-			return Text.say("commit.refuse_item", {"item": str(DataDB.get_shop_item(item_id).get("name", item_id))})
-		"hours":
-			return Text.say("event.refuse_work_hours")
-		"funds":
-			return Text.say("event.refuse_funds")
-	return ""
-
+	return RunPromises.promise_keep_refusal(self, promise)
 
 ## Keeps a promise: the item is handed over or the hours spent, and the
 ## organization it was made to gains standing. "" when kept, else the refusal.
 func keep_promise(promise_id: String) -> String:
-	for promise: Dictionary in promises:
-		if str(promise.get("id", "")) != promise_id:
-			continue
-		var why := promise_keep_refusal(promise)
-		if not why.is_empty():
-			return why
-		promises.erase(promise)
-		RunStats.note_promise(run_stats, true)
-		if str(promise.get("kind", "")) == Promises.PROMISE_ITEM:
-			_take_item(str(promise.get("item_id", "")))
-		var org := str(promise.get("for_org", ""))
-		if Promises.has_own(promise, "kept"):
-			_apply_promise_effects(promise["kept"], Text.say("record.cause_promise_kept"))
-		elif not org.is_empty():
-			var gain := Levers.whole("promise_kept_standing")
-			_under_cause(Text.say("record.cause_promise_kept"), func() -> void: _apply_booster_delta(org, gain))
-		if str(promise.get("kind", "")) == Promises.PROMISE_HOURS:
-			spend_hours(int(promise.get("hours", 0)))
-		if str(promise.get("kind", "")) == Promises.PROMISE_FUNDS:
-			var owed := int(promise.get("funds", 0))
-			_under_cause(Text.say("record.cause_commitment"), func() -> void: _apply_meta_reward("Funds", -owed))
-		check_crisis_triggers()
-		return ""
-	return ""
-
+	return RunPromises.keep_promise(self, promise_id)
 
 ## The first scheduled follow-up event that is due now, removed from the
 ## queue, or "" (the Office shows it).
 func take_due_followup() -> String:
-	for entry: Dictionary in scheduled_events:
-		# A follow-up tied to a promise waits while that promise is still open.
-		if _group_promise_open(str(entry.get("group", ""))):
-			continue
-		if time_units >= int(entry.get("due_at", 0)) and not get_event(str(entry.get("event_id", ""))).is_empty():
-			# A follow-up arrives at its own office (two offices, 2026-11-20); away from it, it waits.
-			if not Offices.is_here(get_event(str(entry.get("event_id", ""))).get("location"), office_location):
-				continue
-			scheduled_events.erase(entry)
-			return str(entry.get("event_id", ""))
-	return ""
-
+	return RunPromises.take_due_followup(self)
 
 ## True while a promise made with follow-up group `group` is still open.
 func _group_promise_open(group: String) -> bool:
-	if group.is_empty():
-		return false
-	for promise: Dictionary in promises:
-		if str(promise.get("group", "")) == group:
-			return true
-	return false
-
+	return RunPromises._group_promise_open(self, group)
 
 ## Drops the follow-ups queued with a promise that has just broken.
 func _drop_followups_of(promise: Dictionary) -> void:
-	var group := str(promise.get("group", ""))
-	if group.is_empty():
-		return
-	for entry: Dictionary in scheduled_events.duplicate():
-		if str(entry.get("group", "")) == group:
-			scheduled_events.erase(entry)
-
+	RunPromises._drop_followups_of(self, promise)
 
 ## True when some promise owes this item (the Marketplace marks it).
 func item_is_promised(item_id: String) -> bool:
-	for promise: Dictionary in promises:
-		if str(promise.get("item_id", "")) == item_id:
-			return true
-	return false
+	return RunPromises.item_is_promised(self, item_id)
 
 
 ## The work week is over, finished or ended early on Friday: the weekend starts.
