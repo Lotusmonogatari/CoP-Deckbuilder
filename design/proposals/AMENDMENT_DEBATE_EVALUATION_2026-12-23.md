@@ -76,3 +76,33 @@ Other number notes:
 1. In decision 1, what counts as a "vote": each **whip action** the player spent, each **member won over** (the Convince Your Colleague fight), a **lobbyist flip**, or any of them?
 2. Does the win change the **seat count** that the existing vote uses (for example the amended bill gains seats), or does it change only the **requirement** to pass?
 3. What should the player see on the offer before accepting (cost in hours, the standing at stake, the odds)?
+
+## Cameron's answers to the three questions (2026-12-23)
+
+| Question | Answer |
+|---|---|
+| What counts as one "vote" toward the amended bill's requirement | **Any persuasion event**: a whip, a member won over, a lobbyist flip. |
+| What winning the amendment debate changes | **Per-bill amended positions**: each bill carries its own amended party positions in the workbook. (I had recommended a rule instead; this adds roughly 8 rows per bill and a schema decision, so it needs Cameron's approval at build time.) |
+| Next step | The larger seeded trial first (below). |
+| Name on screen | **Amendment Debate** (offer: "Table an amendment"). |
+
+## Larger trial result (100 runs per cell, full card kit, ST363's room with the numbers changed; reverted afterwards)
+
+Wins out of 100. Columns are the four protagonists.
+
+| Player start / opp start / opponents | PC01 | PC02 | PC03 | PC04 |
+|---|---|---|---|---|
+| 25 / 40 / 2 (the floor debate today) | 23 | 87 | 24 | 72 |
+| 20 / 45 / 3 | 1 | 3 | 8 | 70 |
+| 20 / 40 / 3 | 15 | 12 | 0 | 7 |
+| 15 / 45 / 3 | 22 | 15 | 12 | 2 |
+| 15 / 40 / 3 | 0 | 9 | 10 | 48 |
+| 10 / 40 / 3 | 3 | 13 | 5 | 57 |
+
+**What this says:**
+- The bot's results are **not stable enough to tune with**. The same room swings by 20 or more points between protagonists, and neighboring settings contradict each other (20/45/3 gives PC04 70 but 20/40/3 gives 7). The bot picks a random deck each run, so this measures the bot more than the room.
+- Even the **floor debate that exists today** wins only 23 to 24 of 100 for PC01 and PC03, so the bot is a weak player. The numbers are only good for comparing rooms against that baseline.
+- Three opponents with a start of 40 to 45 and a lower player start win far less often than today's room for three of four protagonists. **Your 60 stays too hard**; the earlier 25-run trial gave 0 to 1 wins.
+- A trustworthy tuning needs the same decks on every row (a fixed seed per trial), or a human playtest of two or three candidate rooms. I'd stop bot-tuning here.
+
+**Next decision for Cameron:** pick candidate numbers to hand-test (suggestion: player 20 / opponent 45 / 2 opponents, then 3), or ask me to add a fixed-seed option to the playtest bot (a small tool change, well under 150 lines).
