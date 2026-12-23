@@ -9,7 +9,7 @@ extends Node
 ## first, third, fifth ...), so it is the same run or one save behind. Either can be loaded from Administration. If one file is ever
 ## damaged or written badly, the other still holds a recent run.
 ##
-##   - after every stage, win or loss (GameState.finish_stage())
+##   - after every stage, win or loss (RunLevel.finish_stage())
 ##   - whenever the Office opens, and after anything bought or changed there
 ##   - whenever a button is pressed (outside a stage), once a run has been started or loaded
 ##     (GameState.run_is_live: never the blank run the game holds at boot, 2026-11-25)

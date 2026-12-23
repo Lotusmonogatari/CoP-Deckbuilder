@@ -124,7 +124,7 @@ func test_buying_spends_the_price_and_adds_one() -> void:
 func test_a_purchase_limit_runs_out_and_resets_when_the_level_concludes() -> void:
 	assert_eq(RunInventory.buy_shop_item(GameState, "SH01"), "")
 	assert_eq(RunInventory.buy_shop_item(GameState, "SH01"), Text.say("shop.out_of_stock"))
-	GameState._conclude_level_items()   # what finish_stage() does as a level ends, won or lost
+	RunLevel._conclude_level_items(GameState)   # what finish_stage() does as a level ends, won or lost
 	assert_eq(RunInventory.buy_shop_item(GameState, "SH01"), "", "a new level, a new stock")
 
 
@@ -280,12 +280,12 @@ func test_a_level_item_used_in_the_office_lasts_every_stage_of_the_next_level() 
 	RunInventory.use_item_in_office(GameState, "SH14")
 	assert_eq(RunInventory.take_item_bonuses_for_stage(GameState), {}, "nothing until the level begins")
 
-	GameState.begin_level(LevelRunner.new({"stages": [{"seq": 1}]}))
+	RunLevel.begin_level(GameState, LevelRunner.new({"stages": [{"seq": 1}]}))
 	assert_eq(RunInventory.take_item_bonuses_for_stage(GameState), {"DRAW": 1})
 	assert_eq(RunInventory.take_item_bonuses_for_stage(GameState), {"DRAW": 1}, "and the stage after")
-	GameState._conclude_level_items()
+	RunLevel._conclude_level_items(GameState)
 	assert_eq(RunInventory.take_item_bonuses_for_stage(GameState), {}, "gone when the level concludes")
-	GameState.end_level()
+	RunLevel.end_level(GameState)
 
 
 func test_an_item_marked_no_for_the_office_is_refused_and_kept() -> void:
@@ -503,7 +503,7 @@ func test_a_candidate_above_the_unlocked_tier_cannot_be_hired() -> void:
 			tier_2_candidate = candidate
 			break
 	assert_false(tier_2_candidate.is_empty(), "the fixture needs a real Tier 2 candidate")
-	assert_ne(GameState.hire_staff(str(tier_2_candidate["staff_id"])), "")
+	assert_ne(RunStaffHire.hire_staff(GameState, str(tier_2_candidate["staff_id"])), "")
 
 
 # ---------------------------------------------------------------------------
@@ -525,7 +525,7 @@ func _funds_row() -> Dictionary:
 ## stop it. Now rules.json's funds_starting_cap (100,000) is where a run
 ## actually starts, each SH13 purchase ratchets it up by its own
 ## funds_cap_increase, and the real sanban max is the one number no amount
-## of purchases can ever cross — see GameState._sanban_row().
+## of purchases can ever cross — see RunMeta._sanban_row().
 func test_buying_a_funds_cap_increase_raises_the_effective_cap() -> void:
 	GameState.funds_cap_bonus = 0
 	var starting_cap := int(DataDB.rules.get("funds_starting_cap", 100000))
@@ -534,7 +534,7 @@ func test_buying_a_funds_cap_increase_raises_the_effective_cap() -> void:
 	# Nothing purchased yet: the effective cap is the starting cap, not the
 	# hard ceiling — the bug itself.
 	GameState.meta["Funds"] = 0
-	GameState._move_meta("Funds", starting_cap + 2000000)
+	RunMeta._move_meta(GameState, "Funds", starting_cap + 2000000)
 	assert_eq(int(GameState.meta["Funds"]), starting_cap,
 		"with nothing purchased, Funds stops at the starting cap")
 
@@ -545,7 +545,7 @@ func test_buying_a_funds_cap_increase_raises_the_effective_cap() -> void:
 	# The raised cap is real: Funds can now go further, but still well
 	# under the hard ceiling.
 	GameState.meta["Funds"] = 0
-	GameState._move_meta("Funds", starting_cap + 2000000)
+	RunMeta._move_meta(GameState, "Funds", starting_cap + 2000000)
 	assert_eq(int(GameState.meta["Funds"]), starting_cap + 100000,
 		"the ceiling itself moved by the purchased amount")
 	assert_lt(int(GameState.meta["Funds"]), hard_max,
@@ -555,7 +555,7 @@ func test_buying_a_funds_cap_increase_raises_the_effective_cap() -> void:
 func test_the_effective_cap_never_exceeds_the_hard_ceiling() -> void:
 	var hard_max := int(_funds_row().get("max", 0))
 	GameState.funds_cap_bonus = hard_max * 10   # absurdly large, on purpose
-	assert_eq(int(GameState._sanban_row("Funds").get("max", 0)), hard_max,
+	assert_eq(int(RunMeta._sanban_row(GameState, "Funds").get("max", 0)), hard_max,
 		"no amount of purchased bonus pushes the effective cap past the real ceiling")
 
 

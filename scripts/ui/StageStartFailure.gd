@@ -59,8 +59,8 @@ static func show_on(screen: Control, reason: String) -> Control:
 
 
 static func _leave(screen: Control) -> void:
-	if not GameState.is_in_level():
+	if not RunLevel.is_in_level(GameState):
 		screen.get_tree().quit()
 		return
-	GameState.end_level()
+	RunLevel.end_level(GameState)
 	SceneChange.to(screen.get_tree(), OFFICE_SCENE)

@@ -48,7 +48,7 @@ func _run() -> void:
 		return
 	runner.index = vote_index
 
-	GameState.begin_level(runner)
+	RunLevel.begin_level(GameState, runner)
 	get_tree().change_scene_to_file(StageRouting.scene_for(runner.current_stage()))
 	await get_tree().process_frame
 	await get_tree().create_timer(0.5).timeout

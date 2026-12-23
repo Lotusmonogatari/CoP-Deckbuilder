@@ -60,7 +60,7 @@ static func codex_read(gs: Node, doc_id: String) -> int:
 		return 0
 	gs.codex_found = result["found"]
 	var xp_paid := int(DataDB.get_rule("codex_first_read_xp", 5))
-	gs._move_xp(xp_paid)
+	RunMeta._move_xp(gs, xp_paid)
 	SaveManager.autosave()
 	return xp_paid
 

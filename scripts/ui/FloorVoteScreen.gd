@@ -103,7 +103,7 @@ func _ready() -> void:
 ## when run on its own — the same two routes VisitorScreen.start_visiting()
 ## offers.
 func start_voting() -> void:
-	if GameState.is_in_level():
+	if RunLevel.is_in_level(GameState):
 		_stage = GameState.level_runner.current_stage()
 	else:
 		var expanded := BattleSetup.expand_level(DataDB.get_level(level_id))
@@ -129,7 +129,7 @@ func start_voting() -> void:
 	if not engine.setup({
 		"bill": _stage.get("floor_vote", {}),
 		"player_party": str(DataDB.player.get("party", "")),
-		"meta": GameState.effective_meta(),
+		"meta": RunParties.effective_meta(GameState),
 		"booster_standing": GameState.booster_standing,
 		"triggers": DataDB.vote_influence_triggers,
 		"default_threshold": Levers.whole("vote_influence_default_threshold"),
@@ -150,7 +150,7 @@ func start_voting() -> void:
 
 	_ready_to_play = true
 	_voted = false
-	GameState.mid_stage = GameState.is_in_level()
+	GameState.mid_stage = RunLevel.is_in_level(GameState)
 	Audio.play_music("music_office")
 
 	_bill_text.text = str(engine.bill().get("bill_description", ""))
@@ -476,7 +476,7 @@ func _whip_numbers(choice: String) -> Dictionary:
 ## The organizations whose goodwill discounts the whip (see VoteWhip).
 func _discount_orgs() -> Array[String]:
 	return VoteWhip.discount_orgs(DataDB.party_stakeholders, DataDB.vote_influence_triggers,
-		GameState.booster_standing, GameState.own_party_id(),
+		GameState.booster_standing, RunParties.own_party_id(GameState),
 		Levers.whole("whip_discount_standing"),
 		int(DataDB.booster_standing.get("start", 30)))
 
@@ -734,12 +734,12 @@ func _on_vote(choice: String) -> void:
 	var whipped := int(result.get("whips_applied", 0))
 	var whip_cost := whipped * int(numbers["unit"])
 	if whipped > 0:
-		GameState.spend_party_support(whip_cost, Text.say("record.cause_whip", {"bill": bill_name}))
+		RunParties.spend_party_support(GameState, whip_cost, Text.say("record.cause_whip", {"bill": bill_name}))
 		_whip_note = Text.say("floor_vote.whip_result", {"count": whipped, "cost": whip_cost})
-	GameState.apply_floor_vote_favorability(result.get("favorability_deltas", {}),
+	RunParties.apply_floor_vote_favorability(GameState, result.get("favorability_deltas", {}),
 		Text.say("record.cause_vote", {"bill": bill_name}))
 	# Into the statute book, applying the bill's own "once" Law Effects.
-	GameState.record_floor_vote(engine.bill(), result, choice)
+	RunParties.record_floor_vote(GameState, engine.bill(), result, choice)
 	var stance_result := RunStance.apply_stance_vote(GameState, choice)
 	var stance_note := ""
 	if not stance_result.is_empty():
@@ -755,10 +755,10 @@ func _on_vote(choice: String) -> void:
 		var line := VoteInfluenceCues.resolve(DataDB.vote_influence_cues, bill_id, direction)
 		_banner.say(CueBanner.PLAYER, "", line)
 		var bonus := FloorVoteEngine.influence_bonus(engine.bill())
-		GameState.apply_floor_vote_influence_bonus(bonus["reputation"], bonus["party_support"],
+		RunParties.apply_floor_vote_influence_bonus(GameState, bonus["reputation"], bonus["party_support"],
 			Text.say("record.cause_influence", {"bill": bill_name}))
-		GameState.record_bill_flip(bill_id)
-		GameState.apply_flip_backing(engine.bill(), result)
+		RunParties.record_bill_flip(GameState, bill_id)
+		RunParties.apply_flip_backing(GameState, engine.bill(), result)
 
 	_show_outcome(result, stance_note)
 
@@ -812,7 +812,7 @@ func _show_outcome(result: Dictionary, stance_note: String = "") -> void:
 	_bar_no.show_segments(_segments_for(result.get("positions", []), "votes_no"))
 	_bar_abstain.show_segments(_segments_for(result.get("positions", []), "votes_abstain"))
 
-	_outcome_close.text = (Text.say("outcome.close") if not GameState.is_in_level()
+	_outcome_close.text = (Text.say("outcome.close") if not RunLevel.is_in_level(GameState)
 		else (Text.say("outcome.back_to_office") if OutcomePresenter.is_last_stage_of_level()
 			else Text.say("outcome.next_stage")))
 
@@ -875,21 +875,21 @@ func _on_outcome_closed() -> void:
 	_messages.clear()
 	_banner.clear()
 
-	if not GameState.is_in_level():
+	if not RunLevel.is_in_level(GameState):
 		get_tree().quit()
 		return
 
 	if not _ready_to_play:
-		GameState.end_level()
+		RunLevel.end_level(GameState)
 		SceneChange.to(get_tree(), OFFICE_SCENE)
 		return
 
 	# A Floor Vote cannot be lost — it is a decision, not a contest — worth
 	# whatever the stage's own win_delta_* fields say, same as Office Hours.
-	var level_over := GameState.finish_stage(LevelRunner.WON)
+	var level_over := RunLevel.finish_stage(GameState, LevelRunner.WON)
 
 	if level_over:
-		GameState.end_level()
+		RunLevel.end_level(GameState)
 		SceneChange.to(get_tree(), OFFICE_SCENE)
 	else:
 		StageRouting.go_to_next_stage(get_tree(), StageRouting.FLOOR_VOTE_SCENE)

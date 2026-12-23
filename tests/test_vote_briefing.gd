@@ -19,7 +19,7 @@ func after_each() -> void:
 
 
 func _bill_level() -> void:
-	GameState.begin_level(LevelRunner.new(BattleSetup.expand_level(DataDB.get_level("LV31"))))
+	RunLevel.begin_level(GameState, LevelRunner.new(BattleSetup.expand_level(DataDB.get_level("LV31"))))
 
 
 func test_a_won_committee_in_a_bill_level_earns_a_briefing() -> void:

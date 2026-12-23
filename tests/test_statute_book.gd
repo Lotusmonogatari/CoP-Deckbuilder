@@ -74,7 +74,7 @@ func test_recording_a_vote_applies_its_once_effects() -> void:
 	]
 	var standing_before := int(GameState.booster_standing.get("BO28", 0))
 	var rep_before := int(GameState.meta.get("Reputation", 0))
-	GameState.record_floor_vote({"bill_id": "BI01"}, _result(true), "Yes")
+	RunParties.record_floor_vote(GameState, {"bill_id": "BI01"}, _result(true), "Yes")
 	assert_eq(GameState.statute_book.size(), 1)
 	assert_eq(int(GameState.booster_standing.get("BO28", 0)), standing_before + 4)
 	assert_eq(int(GameState.meta.get("Reputation", 0)), rep_before + 2,
@@ -89,9 +89,9 @@ func test_a_law_can_add_to_and_take_from_the_campaign_fund() -> void:
 		{"law_id": "LW01", "bill_id": "BI01", "outcome": "Passed", "timing": null, "effects": null, "campaign_fund": 5000},
 		{"law_id": "LW02", "bill_id": "BI02", "outcome": "Passed", "timing": null, "effects": null, "campaign_fund": -999999},
 	]
-	GameState.record_floor_vote({"bill_id": "BI01"}, _result(true), "Yes")
+	RunParties.record_floor_vote(GameState, {"bill_id": "BI01"}, _result(true), "Yes")
 	assert_eq(GameState.campaign_fund, 6000, "a gain goes into the fund")
-	GameState.record_floor_vote({"bill_id": "BI02"}, _result(true), "Yes")
+	RunParties.record_floor_vote(GameState, {"bill_id": "BI02"}, _result(true), "Yes")
 	assert_eq(GameState.campaign_fund, 0, "a loss never takes the fund below zero")
 
 
@@ -99,14 +99,14 @@ func test_a_bill_is_never_recorded_twice() -> void:
 	DataDB.law_effects = [{"law_id": "LW01", "bill_id": "BI01", "outcome": "Passed",
 		"timing": null, "effects": null, "reputation": 2}]
 	var rep_before := int(GameState.meta.get("Reputation", 0))
-	GameState.record_floor_vote({"bill_id": "BI01"}, _result(true), "Yes")
-	GameState.record_floor_vote({"bill_id": "BI01"}, _result(true), "Yes")
+	RunParties.record_floor_vote(GameState, {"bill_id": "BI01"}, _result(true), "Yes")
+	RunParties.record_floor_vote(GameState, {"bill_id": "BI01"}, _result(true), "Yes")
 	assert_eq(GameState.statute_book.size(), 1)
 	assert_eq(int(GameState.meta.get("Reputation", 0)), rep_before + 2)
 
 
 func test_the_book_survives_a_save_and_load() -> void:
-	GameState.record_floor_vote({"bill_id": "BI01"}, _result(false), "No")
+	RunParties.record_floor_vote(GameState, {"bill_id": "BI01"}, _result(false), "No")
 	var saved := GameState.to_save()
 	GameState.start_new_run(str(DataDB.player.get("player_id", "PC02")))
 	assert_eq(GameState.statute_book.size(), 0)
@@ -116,7 +116,7 @@ func test_the_book_survives_a_save_and_load() -> void:
 
 
 func test_a_new_run_clears_the_book() -> void:
-	GameState.record_floor_vote({"bill_id": "BI01"}, _result(true), "Yes")
+	RunParties.record_floor_vote(GameState, {"bill_id": "BI01"}, _result(true), "Yes")
 	GameState.start_new_run(str(DataDB.player.get("player_id", "PC02")))
 	assert_eq(GameState.statute_book.size(), 0)
 
@@ -146,7 +146,7 @@ func test_party_tier_follows_the_players_party_lean() -> void:
 
 func test_party_headquarters_and_faction_answer_to_the_players_party() -> void:
 	# BI01: Frontier Party (PC02's party) is Opposed; Yezo Heritage Party is Supportive.
-	var frontier := GameState.own_party_id()
+	var frontier := RunParties.own_party_id(GameState)
 	var dispo := ""
 	var scale := 1.0
 	for position: Dictionary in DataDB.floor_votes["BI01"]["positions"]:
@@ -154,7 +154,7 @@ func test_party_headquarters_and_faction_answer_to_the_players_party() -> void:
 			dispo = str(position["disposition"])
 			scale = BattleSetup.salience_factor(position)
 	var before := int(GameState.booster_standing.get("BO01", 50))
-	GameState.record_floor_vote(DataDB.get_bill("BI01"), {"passed": true, "totals": {"Yes": 60, "No": 30, "Abstain": 11}}, "Yes")
+	RunParties.record_floor_vote(GameState, DataDB.get_bill("BI01"), {"passed": true, "totals": {"Yes": 60, "No": 30, "Abstain": 11}}, "Yes")
 	var moved := int(GameState.booster_standing.get("BO01", 50)) - before
 	var expected := StatuteBook.party_tier_delta(dispo, true, PartySalience.scaled(int(DataDB.balance.get("law_lean_party_tier_pass_delta", 0)), scale), 1)
 	assert_ne(expected, 0, "the real bill has a stance for this party")

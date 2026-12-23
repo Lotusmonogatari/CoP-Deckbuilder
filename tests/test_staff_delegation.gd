@@ -11,8 +11,8 @@ func before_each() -> void:
 	GameState.meta["Funds"] = 900000
 	GameState.staff_recruitment_tier = 2
 	GameState.calendar["week"] = 9   # past the ramp-up: tasks are delivered
-	assert_eq(GameState.hire_staff("SF04"), "")   # a researcher
-	assert_eq(GameState.hire_staff("SF15"), "")   # a district representative
+	assert_eq(RunStaffHire.hire_staff(GameState, "SF04"), "")   # a researcher
+	assert_eq(RunStaffHire.hire_staff(GameState, "SF15"), "")   # a district representative
 	GameState.staff_loyalty["SF04"] = 60
 	GameState.staff_loyalty["SF15"] = 60
 	GameState.booster_standing["BO23"] = 50
@@ -71,9 +71,9 @@ func test_a_person_about_to_leave_earns_nothing() -> void:
 
 
 func test_it_takes_blocks_from_their_day() -> void:
-	var left := GameState.staff_blocks_left("SF04")
+	var left := RunStaffHire.staff_blocks_left(GameState, "SF04")
 	RunEvents.apply_event_choice(GameState, "EV83", "B", "SF04")
-	assert_eq(GameState.staff_blocks_left("SF04"), left - 1)
+	assert_eq(RunStaffHire.staff_blocks_left(GameState, "SF04"), left - 1)
 
 
 func test_nobody_with_no_blocks_left_can_take_it() -> void:

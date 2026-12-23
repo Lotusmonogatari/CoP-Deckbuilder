@@ -89,12 +89,12 @@ func test_the_players_own_party_reads_the_blend_not_the_raw_number() -> void:
 	GameState.meta["Party support"] = 100
 	for id: String in GameState.booster_standing.keys():
 		GameState.booster_standing[id] = 30
-	var own := GameState.own_party_id()
+	var own := RunParties.own_party_id(GameState)
 	if own.is_empty():
 		pending("no player party loaded in this fixture")
 	else:
-		assert_lt(GameState.party_support_effective(), 100, "low organisations pull a maxed direct number down")
-		assert_eq(GameState.effective_meta()["Party support"], GameState.party_support_effective())
+		assert_lt(RunParties.party_support_effective(GameState), 100, "low organisations pull a maxed direct number down")
+		assert_eq(RunParties.effective_meta(GameState)["Party support"], RunParties.party_support_effective(GameState))
 	GameState.meta = before
 	GameState.booster_standing = standing_before
 
@@ -103,9 +103,9 @@ func test_raising_a_tied_organisation_raises_the_opinion() -> void:
 	var standing_before := GameState.booster_standing.duplicate(true)
 	var party_id := "PT05"   # Keizaijiyuutou: Chamber of Commerce (BO05) is its biggest booster
 	GameState.booster_standing["BO05"] = 30
-	var low := GameState.party_opinion(party_id)
+	var low := RunParties.party_opinion(GameState, party_id)
 	GameState.booster_standing["BO05"] = 90
-	var high := GameState.party_opinion(party_id)
+	var high := RunParties.party_opinion(GameState, party_id)
 	assert_gt(high, low)
 	GameState.booster_standing = standing_before
 
@@ -115,23 +115,23 @@ func test_the_live_change_counts_both_votes_and_organisations() -> void:
 	var change_before := GameState.last_meta_change.duplicate(true)
 	var boost_before := GameState.last_booster_change.duplicate(true)
 	var standing_before := GameState.booster_standing.duplicate(true)
-	if GameState.own_party_id().is_empty():
+	if RunParties.own_party_id(GameState).is_empty():
 		pending("no player party loaded in this fixture")
 		return
 	GameState.last_meta_change = {}
 	GameState.last_booster_change = {}
-	assert_eq(GameState.party_support_change_this_level(), 0, "nothing moved")
+	assert_eq(RunParties.party_support_change_this_level(GameState), 0, "nothing moved")
 	# A vote raised the stored number by 20 this level; blended 50/50 that is +10.
 	GameState.meta["Party support"] = int(GameState.meta["Party support"]) + 20
 	GameState.last_meta_change = {"Party support": 20}
-	assert_eq(GameState.party_support_change_this_level(), 10)
+	assert_eq(RunParties.party_support_change_this_level(GameState), 10)
 	# And an organisation tied to the party rising also counts.
 	GameState.last_meta_change = {}
-	var rows := PartyOpinion.rows_for(DataDB.party_stakeholders, GameState.own_party_id(), GameState.own_party_id())
+	var rows := PartyOpinion.rows_for(DataDB.party_stakeholders, RunParties.own_party_id(GameState), RunParties.own_party_id(GameState))
 	var tied := str(rows[0]["booster_id"])
 	GameState.booster_standing[tied] = int(GameState.booster_standing[tied]) + 20
 	GameState.last_booster_change = {tied: 20}
-	assert_ne(GameState.party_support_change_this_level(), 0)
+	assert_ne(RunParties.party_support_change_this_level(GameState), 0)
 	GameState.meta = meta_before
 	GameState.last_meta_change = change_before
 	GameState.last_booster_change = boost_before

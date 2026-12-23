@@ -15,7 +15,7 @@ static func staff_loyalty_of(gs: Node, staff_id: String) -> int:
 static func staff_invested_in(gs: Node, staff_id: String) -> int:
 	if gs.staff_invested.has(staff_id):
 		return int(gs.staff_invested[staff_id])
-	var found: Dictionary = gs.hired_member(staff_id)
+	var found: Dictionary = RunStaffHire.hired_member(gs, staff_id)
 	return StaffLoyalty.invested_for(DataDB.get_staff(staff_id), int(found.get("tier", 0)))
 
 
@@ -28,7 +28,7 @@ static func staff_wage_of(gs: Node, staff_id: String) -> int:
 static func staff_members(gs: Node) -> Array[Dictionary]:
 	var out: Array[Dictionary] = []
 	for role: String in Ledger.staff_roles(DataDB.staff):
-		var members: Array[Dictionary] = gs.staff_in_role(role)
+		var members: Array[Dictionary] = RunStaffHire.staff_in_role(gs, role)
 		for i in members.size():
 			out.append({"staff_id": str(members[i].get("staff_id", "")), "role": role,
 				"primary": i == 0, "tier": int(members[i].get("tier", 0))})
@@ -46,14 +46,14 @@ static func staff_wage_preview(gs: Node) -> Dictionary:
 
 
 static func staff_loyalty_add(gs: Node, staff_id: String, amount: int) -> void:
-	if not gs.staff_loyalty.has(staff_id) and gs.hired_member(staff_id).is_empty():
+	if not gs.staff_loyalty.has(staff_id) and RunStaffHire.hired_member(gs, staff_id).is_empty():
 		return
 	gs.staff_loyalty[staff_id] = clampi(staff_loyalty_of(gs, staff_id) + amount, 0, 100)
 
 
 ## Why this person cannot have their pay raised this week, or "".
 static func raise_pay_refusal(gs: Node, staff_id: String) -> String:
-	if gs.hired_member(staff_id).is_empty():
+	if RunStaffHire.hired_member(gs, staff_id).is_empty():
 		return Text.say("staff.nobody_hired")
 	if bool(gs.staff_raise_pay.get(staff_id, false)):
 		return Text.say("staff.raise_pay_done")
@@ -72,7 +72,7 @@ static func raise_pay(gs: Node, staff_id: String) -> String:
 
 ## Why the public thank-you is not open now, or "".
 static func thank_refusal(gs: Node, staff_id: String) -> String:
-	if gs.hired_member(staff_id).is_empty():
+	if RunStaffHire.hired_member(gs, staff_id).is_empty():
 		return Text.say("staff.nobody_hired")
 	if bool(gs.staff_thanked.get(staff_id, false)):
 		return Text.say("staff.thank_done")
@@ -80,7 +80,7 @@ static func thank_refusal(gs: Node, staff_id: String) -> String:
 	if int(gs.meta.get("Reputation", 0)) < need:
 		return Text.say("staff.thank_reputation", {"count": need})
 	var hours := Levers.whole("staff_thank_in_public_hours")
-	if hours > WeekCalendar.hours_left(gs.calendar, RunCalendar.calendar_config(gs)) or gs.is_in_level():
+	if hours > WeekCalendar.hours_left(gs.calendar, RunCalendar.calendar_config(gs)) or RunLevel.is_in_level(gs):
 		return Text.say("staff.thank_hours", {"count": hours})
 	return ""
 
@@ -102,19 +102,19 @@ static func thank_in_public(gs: Node, staff_id: String) -> String:
 static func _apply_leaving_penalty(gs: Node, candidate: Dictionary, tier: int, quit: bool) -> Dictionary:
 	var penalty := StaffLoyalty.leaving_penalty(StaffLoyalty.allies(candidate, tier), quit)
 	var standing: Dictionary = penalty["standing"]
-	gs._under_cause(Text.say("record.cause_staff"), func() -> void:
+	RunMeta._under_cause(gs, Text.say("record.cause_staff"), func() -> void:
 		for organization: String in standing.keys():
-			gs._apply_booster_delta(organization, int(standing[organization])))
+			RunMeta._apply_booster_delta(gs, organization, int(standing[organization])))
 	if int(penalty["reputation"]) != 0:
-		gs._under_cause(Text.say("record.cause_staff"),
-			func() -> void: gs._move_meta("Reputation", int(penalty["reputation"])))
+		RunMeta._under_cause(gs, Text.say("record.cause_staff"),
+			func() -> void: RunMeta._move_meta(gs, "Reputation", int(penalty["reputation"])))
 	return penalty
 
 
 ## The person resigns for good: off the list, never hireable again, with the
 ## penalty. Returns what the report shows { name, reputation, allies }.
 static func _staff_leave(gs: Node, staff_id: String) -> Dictionary:
-	var found: Dictionary = gs.hired_member(staff_id)
+	var found: Dictionary = RunStaffHire.hired_member(gs, staff_id)
 	var candidate := DataDB.get_staff(staff_id)
 	if found.is_empty() or candidate.is_empty():
 		return {}
@@ -122,7 +122,7 @@ static func _staff_leave(gs: Node, staff_id: String) -> Dictionary:
 	var names: Array[String] = []
 	for organization: String in (penalty["standing"] as Dictionary).keys():
 		names.append(str(DataDB.get_booster(organization).get("name_en", organization)))
-	gs._remove_staff_record(found)
+	RunStaffHire._remove_staff_record(gs, found)
 	gs.staff_quit[staff_id] = true
 	return {"name": str(candidate.get("name", staff_id)), "reputation": int(penalty["reputation"]), "allies": names}
 
@@ -130,10 +130,10 @@ static func _staff_leave(gs: Node, staff_id: String) -> Dictionary:
 ## One rank lost: the rank's rewards are taken back (the standing they gave),
 ## and it can be bought again at the normal price.
 static func _staff_lose_rank(gs: Node, staff_id: String) -> void:
-	var found: Dictionary = gs.hired_member(staff_id)
+	var found: Dictionary = RunStaffHire.hired_member(gs, staff_id)
 	var candidate := DataDB.get_staff(staff_id)
 	if found.is_empty() or candidate.is_empty():
 		return
 	var tier := int(found.get("tier", 0))
 	RunStaffDay._apply_staff_reward(gs, candidate, tier, -1)
-	gs._set_member_tier(str(found["role"]), staff_id, tier - 1)
+	RunStaffHire._set_member_tier(gs, str(found["role"]), staff_id, tier - 1)

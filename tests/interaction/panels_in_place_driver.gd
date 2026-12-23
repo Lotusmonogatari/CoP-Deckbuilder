@@ -18,7 +18,7 @@ func _run() -> void:
 	GameState.calendar = {"week": 3, "phase": "work", "hours": 0}
 	GameState.office_location = Offices.CAPITOL
 	GameState.meta["Funds"] = 400000
-	GameState.hire_staff("SF04")
+	RunStaffHire.hire_staff(GameState, "SF04")
 	get_tree().change_scene_to_file("res://scenes/office_hours/OfficeScreen.tscn")
 	await get_tree().process_frame
 	await get_tree().create_timer(0.8).timeout

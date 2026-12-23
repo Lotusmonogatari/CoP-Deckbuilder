@@ -57,7 +57,7 @@ func test_hiring_fills_the_role_and_spends_yen() -> void:
 	var role := str(candidate.get("role"))
 	GameState.meta["Funds"] = int(candidate.get("hiring_cost_yen", 0))
 
-	var refusal := GameState.hire_staff("SF02")
+	var refusal := RunStaffHire.hire_staff(GameState, "SF02")
 
 	assert_eq(refusal, "", "should have gone through: %s" % refusal)
 	assert_eq(GameState.staff_hired.get(role, {}).get("staff_id"), "SF02")
@@ -70,11 +70,11 @@ func test_a_role_that_is_already_filled_cannot_be_hired_into_again() -> void:
 	var first := DataDB.get_staff("SF02")
 	var role := str(first.get("role"))
 	GameState.meta["Funds"] = 999999
-	GameState.hire_staff("SF02")
+	RunStaffHire.hire_staff(GameState, "SF02")
 
 	# SF03 is a different candidate for the SAME role (Policy Research
 	# Assistant) — the role, not just SF02, should be what blocks a second hire.
-	var refusal := GameState.hire_staff("SF03")
+	var refusal := RunStaffHire.hire_staff(GameState, "SF03")
 
 	assert_ne(refusal, "", "the role is taken")
 	assert_eq(GameState.staff_hired.get(role, {}).get("staff_id"), "SF02",
@@ -83,7 +83,7 @@ func test_a_role_that_is_already_filled_cannot_be_hired_into_again() -> void:
 
 func test_hiring_without_enough_funds_is_refused_and_spends_nothing() -> void:
 	GameState.meta["Funds"] = 0
-	var refusal := GameState.hire_staff("SF02")
+	var refusal := RunStaffHire.hire_staff(GameState, "SF02")
 
 	assert_ne(refusal, "")
 	assert_true(GameState.staff_hired.is_empty())
@@ -102,7 +102,7 @@ func test_hiring_applies_a_boxx_reward_to_booster_standing() -> void:
 	var before := int(GameState.booster_standing.get(target, 50))
 	GameState.meta["Funds"] = 999999
 
-	GameState.hire_staff("SF02")
+	RunStaffHire.hire_staff(GameState, "SF02")
 
 	assert_eq(int(GameState.booster_standing.get(target)), before + int(reward["delta"]))
 
@@ -140,7 +140,7 @@ func test_segment_favorability_clamps_at_100() -> void:
 	GameState.segment_favorability["SG03"] = 100
 	GameState.meta["Funds"] = 999999
 
-	GameState.hire_staff("SF01")   # +1 to SG03
+	RunStaffHire.hire_staff(GameState, "SF01")   # +1 to SG03
 
 	assert_eq(int(GameState.segment_favorability.get("SG03")), 100, "clamped, not 101")
 
@@ -153,10 +153,10 @@ func test_upgrading_advances_the_tier_and_spends_yen() -> void:
 	var candidate := DataDB.get_staff("SF04")   # starts at 0, reaches 2
 	var role := str(candidate.get("role"))
 	GameState.meta["Funds"] = 999999
-	GameState.hire_staff("SF04")
+	RunStaffHire.hire_staff(GameState, "SF04")
 
 	GameState.meta["Funds"] = int(candidate.get("upgrade_cost_0_to_1_yen", 0))
-	var refusal := GameState.upgrade_staff(role)
+	var refusal := RunStaffHire.upgrade_staff(GameState, role)
 
 	assert_eq(refusal, "", "should have gone through: %s" % refusal)
 	assert_eq(int(GameState.staff_hired[role]["tier"]), 1)
@@ -167,16 +167,16 @@ func test_a_candidate_at_their_highest_tier_cannot_be_upgraded_further() -> void
 	var candidate := DataDB.get_staff("SF05")   # starts and stays at tier 1
 	var role := str(candidate.get("role"))
 	GameState.meta["Funds"] = 999999
-	GameState.hire_staff("SF05")
+	RunStaffHire.hire_staff(GameState, "SF05")
 
-	var refusal := GameState.upgrade_staff(role)
+	var refusal := RunStaffHire.upgrade_staff(GameState, role)
 
 	assert_ne(refusal, "")
 	assert_eq(int(GameState.staff_hired[role]["tier"]), 1, "still at tier 1")
 
 
 func test_upgrading_an_empty_role_is_refused() -> void:
-	var refusal := GameState.upgrade_staff("Media Spokesperson")
+	var refusal := RunStaffHire.upgrade_staff(GameState, "Media Spokesperson")
 	assert_ne(refusal, "")
 
 
@@ -189,10 +189,10 @@ func test_firing_empties_the_role_and_spends_the_severance() -> void:
 	var role := str(candidate.get("role"))
 	var severance := int(candidate.get("firing_cost_yen", 0))
 	GameState.meta["Funds"] = 999999
-	GameState.hire_staff("SF02")
+	RunStaffHire.hire_staff(GameState, "SF02")
 	GameState.meta["Funds"] = severance
 
-	var refusal := GameState.fire_staff(role)
+	var refusal := RunStaffHire.fire_staff(GameState, role)
 
 	assert_eq(refusal, "", "should have gone through: %s" % refusal)
 	assert_true(GameState.staff_hired.get(role, {}).is_empty(), "the role is vacant again")
@@ -201,26 +201,26 @@ func test_firing_empties_the_role_and_spends_the_severance() -> void:
 
 func test_a_fired_candidate_is_remembered_and_never_hireable_again() -> void:
 	GameState.meta["Funds"] = 999999
-	GameState.hire_staff("SF02")
+	RunStaffHire.hire_staff(GameState, "SF02")
 	var role := str(DataDB.get_staff("SF02").get("role"))
 
-	GameState.fire_staff(role)
+	RunStaffHire.fire_staff(GameState, role)
 
 	assert_true(bool(GameState.staff_fired.get("SF02", false)))
-	var refusal := GameState.hire_staff("SF02")
+	var refusal := RunStaffHire.hire_staff(GameState, "SF02")
 	assert_ne(refusal, "", "SF02 was fired and cannot be re-hired")
 	assert_true(GameState.staff_hired.get(role, {}).is_empty())
 
 
 func test_firing_lets_a_different_candidate_fill_the_role_right_away() -> void:
 	GameState.meta["Funds"] = 999999
-	GameState.hire_staff("SF02")
+	RunStaffHire.hire_staff(GameState, "SF02")
 	var role := str(DataDB.get_staff("SF02").get("role"))
-	GameState.fire_staff(role)
+	RunStaffHire.fire_staff(GameState, role)
 
 	# SF03 is a different candidate for the same role (Policy Research
 	# Assistant) — see test_a_role_that_is_already_filled_cannot_be_hired_into_again.
-	var refusal := GameState.hire_staff("SF03")
+	var refusal := RunStaffHire.hire_staff(GameState, "SF03")
 
 	assert_eq(refusal, "", "should have gone through: %s" % refusal)
 	assert_eq(GameState.staff_hired.get(role, {}).get("staff_id"), "SF03")
@@ -235,8 +235,8 @@ func test_firing_does_not_claw_back_the_reward_already_earned() -> void:
 	var before := int(GameState.booster_standing.get(target, 50))
 	var role := str(DataDB.get_staff("SF02").get("role"))
 	GameState.meta["Funds"] = 999999
-	GameState.hire_staff("SF02")
-	GameState.fire_staff(role)
+	RunStaffHire.hire_staff(GameState, "SF02")
+	RunStaffHire.fire_staff(GameState, role)
 
 	# The reward stands; firing only costs standing with the person's allies
 	# (3 per weight, Cameron 2026-11-16), which is a separate, new cost.
@@ -246,7 +246,7 @@ func test_firing_does_not_claw_back_the_reward_already_earned() -> void:
 
 
 func test_firing_an_empty_role_is_refused() -> void:
-	var refusal := GameState.fire_staff("Media Spokesperson")
+	var refusal := RunStaffHire.fire_staff(GameState, "Media Spokesperson")
 	assert_ne(refusal, "")
 
 
@@ -254,10 +254,10 @@ func test_firing_without_enough_funds_is_refused_and_the_hire_stays() -> void:
 	var candidate := DataDB.get_staff("SF02")
 	var role := str(candidate.get("role"))
 	GameState.meta["Funds"] = 999999
-	GameState.hire_staff("SF02")
+	RunStaffHire.hire_staff(GameState, "SF02")
 	GameState.meta["Funds"] = 0
 
-	var refusal := GameState.fire_staff(role)
+	var refusal := RunStaffHire.fire_staff(GameState, role)
 
 	assert_ne(refusal, "")
 	assert_eq(GameState.staff_hired.get(role, {}).get("staff_id"), "SF02",

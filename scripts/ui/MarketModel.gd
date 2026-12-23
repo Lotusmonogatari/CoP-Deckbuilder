@@ -35,7 +35,7 @@ static func row(item: Dictionary, helpers: Dictionary) -> Dictionary:
 		title = Text.say("shop.promised", {"title": title})
 	var bought := int(GameState.shop_bought_this_level.get(item_id, 0))
 	var refusal := Items.buy_refusal(item, RunInventory.item_count(GameState, item_id), bought,
-		GameState.xp, int(GameState.meta.get("Funds", 0)), Text.phrase(), GameState.funds_limit(), RunPatron.funds_cap_item_name(GameState))
+		GameState.xp, int(GameState.meta.get("Funds", 0)), Text.phrase(), RunMeta.funds_limit(GameState), RunPatron.funds_cap_item_name(GameState))
 	if refusal.is_empty() and RunStaffDay.is_staff_slot_item(GameState, item):
 		refusal = RunStaffDay.staff_slot_refusal(GameState, item)
 	return {"item_id": item_id, "name": str(item.get("name", item_id)), "price": price_text, "title": title,
@@ -45,5 +45,5 @@ static func row(item: Dictionary, helpers: Dictionary) -> Dictionary:
 
 ## The two chips on the top bar: Funds against the limit, and XP.
 static func chips() -> Array[String]:
-	return [Text.say("shop.funds_limit", {"yen_funds": int(GameState.meta.get("Funds", 0)), "yen_limit": GameState.funds_limit()}),
+	return [Text.say("shop.funds_limit", {"yen_funds": int(GameState.meta.get("Funds", 0)), "yen_limit": RunMeta.funds_limit(GameState)}),
 		Text.say("office.xp", {"count": GameState.xp})]

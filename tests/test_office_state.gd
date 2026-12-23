@@ -51,7 +51,7 @@ func test_a_trip_is_refused_with_a_reason() -> void:
 	assert_false(RunOffices.travel(GameState))
 	assert_eq(GameState.office_location, Offices.CAPITOL, "nothing changed")
 	GameState.calendar = WeekCalendar.fresh()
-	GameState.begin_level(LevelRunner.new({"level_id": "T", "stages": [{"seq": 1, "stage_id": "ST02", "name_en": "S", "opponents": [{"opp_id": "A"}]}]}))
+	RunLevel.begin_level(GameState, LevelRunner.new({"level_id": "T", "stages": [{"seq": 1, "stage_id": "ST02", "name_en": "S", "opponents": [{"opp_id": "A"}]}]}))
 	assert_eq(RunOffices.travel_refusal(GameState), Text.say("travel.refuse_in_level"))
 
 
@@ -94,7 +94,7 @@ func test_starting_a_mixed_level_charges_its_trips_and_it_ends_where_it_began() 
 	RunOffices.pay_level_travel(GameState, level)
 	assert_eq(_left(), before - 14)
 	assert_eq(GameState.level_travel, {"start": Offices.CAPITOL, "trips": 2})
-	GameState.end_level()
+	RunLevel.end_level(GameState)
 	assert_eq(GameState.office_location, Offices.CAPITOL, "out and back")
 	assert_true(GameState.level_travel.is_empty())
 
@@ -104,14 +104,14 @@ func test_a_one_trip_level_ends_at_the_other_office() -> void:
 	var level := DataDB.get_level("LV12")   # starts in the District, finishes at the Capitol
 	assert_eq(Travel.level_trips(level), 1)
 	RunOffices.pay_level_travel(GameState, level)
-	GameState.end_level()
+	RunLevel.end_level(GameState)
 	assert_eq(GameState.office_location, Offices.CAPITOL)
 
 
 func test_abandoning_a_mixed_level_still_settles_the_office() -> void:
 	GameState.office_location = Offices.DISTRICT
 	RunOffices.pay_level_travel(GameState, DataDB.get_level("LV62"))
-	GameState.abandon_level()
+	RunLevel.abandon_level(GameState)
 	assert_eq(GameState.office_location, Offices.CAPITOL)
 
 

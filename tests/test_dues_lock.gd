@@ -27,9 +27,9 @@ func test_a_party_backing_is_refused_while_dues_are_owed() -> void:
 	assert_false(modifier.is_empty(), "there is a party backing in the data")
 	_enough_for(modifier)
 	GameState.dues_balance = 0
-	assert_eq(GameState.backing_refusal(modifier), "", "nothing owed: it can be taken")
+	assert_eq(RunPurchases.backing_refusal(GameState, modifier), "", "nothing owed: it can be taken")
 	GameState.dues_balance = 50000
-	assert_eq(GameState.backing_refusal(modifier), Text.say("backing.refuse_dues_owed"))
+	assert_eq(RunPurchases.backing_refusal(GameState, modifier), Text.say("backing.refuse_dues_owed"))
 
 
 func test_a_backing_from_another_organization_is_not_locked() -> void:
@@ -41,7 +41,7 @@ func test_a_backing_from_another_organization_is_not_locked() -> void:
 			break
 	_enough_for(other)
 	GameState.dues_balance = 50000
-	assert_ne(GameState.backing_refusal(other), Text.say("backing.refuse_dues_owed"))
+	assert_ne(RunPurchases.backing_refusal(GameState, other), Text.say("backing.refuse_dues_owed"))
 
 
 func test_the_free_party_backing_switches_off_while_dues_are_owed() -> void:
@@ -50,7 +50,7 @@ func test_the_free_party_backing_switches_off_while_dues_are_owed() -> void:
 		GameState.booster_standing[booster_id] = 100   # party_support_effective() blends in the organizations
 	var ids := func() -> Array:
 		var found := []
-		for modifier: Dictionary in GameState._effectively_owned_modifiers():
+		for modifier: Dictionary in RunPurchases._effectively_owned_modifiers(GameState):
 			found.append(str(modifier.get("mod_id")))
 		return found
 	GameState.dues_balance = 0
@@ -62,4 +62,4 @@ func test_the_free_party_backing_switches_off_while_dues_are_owed() -> void:
 func test_the_lock_can_be_turned_off_in_the_workbook() -> void:
 	DataDB.balance["dues_debt_locks_backings"] = 0
 	GameState.dues_balance = 50000
-	assert_false(GameState.dues_debt_locks_backings())
+	assert_false(RunPurchases.dues_debt_locks_backings(GameState))

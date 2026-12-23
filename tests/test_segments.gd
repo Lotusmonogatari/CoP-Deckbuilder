@@ -49,10 +49,10 @@ func test_the_game_reads_standing_and_suit_plays() -> void:
 	for booster: Dictionary in DataDB.boosters:
 		GameState.booster_standing[str(booster["booster_id"])] = 50
 	GameState.suit_plays = {}
-	assert_eq(GameState.credibility_now(), 0, "no cards played in a suit: nothing counts")
+	assert_eq(RunCapital.credibility_now(GameState), 0, "no cards played in a suit: nothing counts")
 	GameState.suit_plays = {"10": {"Divisive": 20, "Appeal": 20, "Earnest": 20, "Emotional": 20, "Data Driven": 20}}
-	assert_eq(GameState.credibility_now(), 50)
-	var rows := GameState.segment_rows()
+	assert_eq(RunCapital.credibility_now(GameState), 50)
+	var rows := RunCapital.segment_rows(GameState)
 	assert_eq(rows.size(), 5)
 	assert_eq(int(rows[0]["favorability"]), 50)
 	assert_eq(str(rows[0]["suit"]), "Divisive")
@@ -61,8 +61,8 @@ func test_the_game_reads_standing_and_suit_plays() -> void:
 
 func test_playing_a_card_notes_its_suit_for_this_week() -> void:
 	var card: Dictionary = DataDB.cards[0]
-	GameState.record_card_played(str(card["card_id"]))
-	GameState.record_card_played(str(card["card_id"]))
+	RunLevel.record_card_played(GameState, str(card["card_id"]))
+	RunLevel.record_card_played(GameState, str(card["card_id"]))
 	assert_eq(int((GameState.suit_plays["10"] as Dictionary)[str(card["suit"])]), 2)
 
 
@@ -70,12 +70,12 @@ func test_spending_credibility_lowers_every_segment_and_is_limited() -> void:
 	for booster: Dictionary in DataDB.boosters:
 		GameState.booster_standing[str(booster["booster_id"])] = 80
 	GameState.suit_plays = {"10": {"Divisive": 20, "Appeal": 20, "Earnest": 20, "Emotional": 20, "Data Driven": 20}}
-	assert_eq(GameState.credibility_now(), 80)
-	assert_eq(GameState.spend_credibility(20), "")
-	assert_eq(GameState.credibility_now(), 60, "falls by the amount spent")
-	assert_ne(GameState.spend_credibility(61), "", "cannot spend more than there is")
-	assert_ne(GameState.spend_credibility(0), "")
-	assert_eq(GameState.credibility_now(), 60, "a refused spend changes nothing")
+	assert_eq(RunCapital.credibility_now(GameState), 80)
+	assert_eq(RunCapital.spend_credibility(GameState, 20), "")
+	assert_eq(RunCapital.credibility_now(GameState), 60, "falls by the amount spent")
+	assert_ne(RunCapital.spend_credibility(GameState, 61), "", "cannot spend more than there is")
+	assert_ne(RunCapital.spend_credibility(GameState, 0), "")
+	assert_eq(RunCapital.credibility_now(GameState), 60, "a refused spend changes nothing")
 
 
 func test_debits_come_back_ten_percent_a_week_rounded_down() -> void:
@@ -84,14 +84,14 @@ func test_debits_come_back_ten_percent_a_week_rounded_down() -> void:
 	assert_eq(Segments.debit_after_week(1), 0, "a small debit reaches nothing")
 	assert_eq(Segments.debit_after_week(0), 0)
 	GameState.segment_debits = {"SG01": 30}
-	GameState._recover_credibility()
+	RunCapital._recover_credibility(GameState)
 	assert_eq(int(GameState.segment_debits["SG01"]), 27)
 
 
 func test_old_suit_plays_are_forgotten_and_the_state_is_saved() -> void:
 	GameState.suit_plays = {"1": {"Earnest": 3}, "9": {"Earnest": 2}}
 	GameState.segment_debits = {"SG02": 7}
-	GameState._recover_credibility()
+	RunCapital._recover_credibility(GameState)
 	assert_false(GameState.suit_plays.has("1"))
 	assert_true(GameState.suit_plays.has("9"))
 	var data := GameState.to_save()

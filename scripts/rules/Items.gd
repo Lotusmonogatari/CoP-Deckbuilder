@@ -88,7 +88,7 @@ static func stack_cap(item: Dictionary) -> int:
 
 
 ## How many may be bought per level. 0 means no limit. The count resets when
-## a level concludes, win or loss (GameState.finish_stage()).
+## a level concludes, win or loss (RunLevel.finish_stage()).
 static func purchase_limit(item: Dictionary) -> int:
 	return _positive_int(item.get("purchase_limit"), 0)
 

@@ -34,10 +34,10 @@ func _run() -> void:
 	GameState.awaiting_new_game = false
 	var package := UiStyles.package_for(UiStyles.BROADCAST, DataDB.cosmetic_packages)
 	GameState.owned_cosmetic_packages.append(str(package["package_id"]))
-	GameState.equip_cosmetic(CosmeticPieces.UI_STYLE, str(package["package_id"]))
+	RunPurchases.equip_cosmetic(GameState, CosmeticPieces.UI_STYLE, str(package["package_id"]))
 	UiStyle.forget()
 	Layout.apply_ui_style()
-	GameState.begin_level(LevelRunner.new(BattleSetup.expand_level(DataDB.get_level("LV04"))))
+	RunLevel.begin_level(GameState, LevelRunner.new(BattleSetup.expand_level(DataDB.get_level("LV04"))))
 	# Drawn in a viewport of the full design size, so pixels are base pixels whatever the window is.
 	_vp = SubViewport.new()
 	_vp.size = Vector2i(1080, 2340)

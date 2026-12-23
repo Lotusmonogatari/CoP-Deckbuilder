@@ -115,12 +115,12 @@ func test_a_hand_made_claim_with_an_accuser_is_always_spoken_by_that_person() ->
 
 func test_answering_with_credibility_clears_it_and_spends_exactly_the_price() -> void:
 	_queue("rumor")
-	var before := GameState.credibility_now()
+	var before := RunCapital.credibility_now(GameState)
 	var rep := int(GameState.meta["Reputation"])
 	var done := RunAccusations.resolve_accusation(GameState, "credibility")
 	assert_true(bool(done["ok"]))
 	assert_eq(str(done["outcome"]), "cleared")
-	assert_eq(before - GameState.credibility_now(), Levers.whole("rumor_answer_credibility"))
+	assert_eq(before - RunCapital.credibility_now(GameState), Levers.whole("rumor_answer_credibility"))
 	assert_eq(int(GameState.meta["Reputation"]), rep, "cleared: no penalty")
 	assert_true(GameState.accusation_card.is_empty())
 	assert_true(GameState.accusations_open.is_empty())
@@ -138,13 +138,13 @@ func test_a_refused_answer_charges_nothing_and_keeps_the_card() -> void:
 
 func test_a_half_answer_pays_half_rounded_up_and_takes_half_the_penalty() -> void:
 	_queue("scandal")
-	var before := GameState.credibility_now()
+	var before := RunCapital.credibility_now(GameState)
 	var rep := int(GameState.meta["Reputation"])
 	var constituency := int(GameState.meta["Constituency support"])
 	var standing := int(GameState.booster_standing["BO07"])
 	var done := RunAccusations.resolve_accusation(GameState, "half_credibility")
 	assert_eq(str(done["outcome"]), "half")
-	assert_eq(before - GameState.credibility_now(), Accusations.half_price(Levers.whole("scandal_answer_credibility")))
+	assert_eq(before - RunCapital.credibility_now(GameState), Accusations.half_price(Levers.whole("scandal_answer_credibility")))
 	var full := Accusations.penalty("scandal")
 	var half := Accusations.half_penalty(full)
 	assert_eq(rep - int(GameState.meta["Reputation"]), mini(rep, int(half["reputation"])))
@@ -245,7 +245,7 @@ func _hire_spokesperson() -> void:
 	GameState.xp = 2000
 	GameState.meta["Funds"] = 1000000
 	GameState.staff_recruitment_tier = 5
-	assert_eq(GameState.hire_staff(str(row["staff_id"])), "")
+	assert_eq(RunStaffHire.hire_staff(GameState, str(row["staff_id"])), "")
 
 
 func test_without_a_media_spokesperson_there_is_no_political_capital_answer() -> void:
@@ -260,7 +260,7 @@ func test_a_spokesperson_answers_for_political_capital_by_their_tier() -> void:
 	_hire_spokesperson()
 	_queue("scandal")
 	var spokesperson := RunAccusations.accusation_spokesperson(GameState, "scandal")
-	assert_eq(int(spokesperson["price"]), GameState.pc_price(Accusations.answer_pc("scandal", int(spokesperson["tier"]))))
+	assert_eq(int(spokesperson["price"]), RunCapital.pc_price(GameState, Accusations.answer_pc("scandal", int(spokesperson["tier"]))))
 	var before := GameState.xp
 	var done := RunAccusations.resolve_accusation(GameState, "pc")
 	assert_eq(str(done["outcome"]), "cleared")
@@ -312,12 +312,12 @@ func test_a_colleagues_card_offers_lending_or_staying_out() -> void:
 func test_lending_costs_credibility_adds_a_favor_and_lifts_the_party_members_segment() -> void:
 	_queue("scandal", "colleague")
 	GameState.segment_debits = {str(DataDB.get_rule("colleague_lend_segment", "")): 30}
-	var before := GameState.credibility_now()
+	var before := RunCapital.credibility_now(GameState)
 	var done := RunAccusations.resolve_accusation(GameState, "lend")
 	assert_eq(str(done["outcome"]), "lent")
 	var cost := Levers.whole("scandal_answer_credibility")
 	var reward := Levers.whole("colleague_lend_reward_scandal")
-	var fell := before - GameState.credibility_now()
+	var fell := before - RunCapital.credibility_now(GameState)
 	assert_between(fell, cost - reward, cost, "credibility fell by the price, less what the segment regained")
 	assert_eq(GameState.campaign_favors.size(), 1, "the colleague now owes a favor")
 	var segment := str(DataDB.get_rule("colleague_lend_segment", ""))

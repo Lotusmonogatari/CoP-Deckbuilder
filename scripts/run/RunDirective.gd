@@ -87,9 +87,9 @@ static func settle_weekly_directive(gs: Node) -> Array[String]:
 	var met := PartyWeeklyTarget.is_met(directive, int(gs.booster_standing.get(str(directive["booster_id"]), 0)))
 	var before: Variant = gs._cause
 	gs._cause = Text.say("record.cause_directive")
-	var applied: Array[Dictionary] = gs._apply_reward_entries((directive["reward"] if met else directive["penalty"]) as Array)
+	var applied: Array[Dictionary] = RunMeta._apply_reward_entries(gs, (directive["reward"] if met else directive["penalty"]) as Array)
 	gs._cause = before
 	lines.append(Text.say("directive.result_met" if met else "directive.result_missed",
 		{"whip": str(view["whip"]), "booster": str(view["booster"]), "moved": "%+d" % int(view["moved"]), "target": "%+d" % int(view["target"]),
-		"effects": gs._describe_grant_outcomes(applied)}))
+		"effects": RunMeta._describe_grant_outcomes(gs, applied)}))
 	return lines

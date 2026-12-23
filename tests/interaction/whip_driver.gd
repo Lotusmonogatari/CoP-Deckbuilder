@@ -20,7 +20,7 @@ func _run() -> void:
 	for i in runner.stage_count():
 		if str(runner.stage_by_seq(i + 1).get("mode", "")) == "Vote":
 			runner.index = i
-	GameState.begin_level(runner)
+	RunLevel.begin_level(GameState, runner)
 	get_tree().change_scene_to_file(StageRouting.scene_for(runner.current_stage()))
 	await get_tree().process_frame
 	await get_tree().create_timer(0.6).timeout

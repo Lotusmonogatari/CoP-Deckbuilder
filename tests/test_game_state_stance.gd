@@ -20,11 +20,11 @@ func after_each() -> void:
 
 
 func _begin_lv31() -> void:
-	GameState.begin_level(LevelRunner.new(BattleSetup.expand_level(DataDB.get_level("LV31"))))
+	RunLevel.begin_level(GameState, LevelRunner.new(BattleSetup.expand_level(DataDB.get_level("LV31"))))
 
 
 func _win_next_stage() -> void:
-	GameState.finish_stage(LevelRunner.WON)
+	RunLevel.finish_stage(GameState, LevelRunner.WON)
 
 
 func test_the_ainu_bill_has_ainu_groups_for_it_and_the_chamber_and_traditional_society_against() -> void:
@@ -56,7 +56,7 @@ func test_a_lost_stage_moves_nobody() -> void:
 	# stance drift only, so the bill's Law Effects are set aside for it.
 	var law_effects_before := DataDB.law_effects
 	DataDB.law_effects = []
-	GameState.finish_stage(LevelRunner.LOST)
+	RunLevel.finish_stage(GameState, LevelRunner.LOST)
 	DataDB.law_effects = law_effects_before
 	# Only a won Combat stage drifts the sides; the lost Town Hall moved
 	# nobody (decay runs on the game clock, and two units have not reached it).
@@ -131,12 +131,12 @@ func test_the_stance_survives_a_save_and_clears_when_the_level_ends() -> void:
 	_win_next_stage()
 	_win_next_stage()
 	var saved := GameState.to_save()
-	GameState.end_level()
+	RunLevel.end_level(GameState)
 	assert_eq(GameState.bill_stance, {})
 	GameState.load_save(saved)
 	assert_eq(RunStance.stance_lean(GameState), "Oppose")
 	assert_eq(int(GameState.bill_stance["cost"]["BO28"]), 2)
-	GameState.abandon_level()
+	RunLevel.abandon_level(GameState)
 	assert_eq(GameState.bill_stance, {})
 
 
@@ -161,7 +161,7 @@ func test_abandoning_a_level_forgets_the_stance_and_costs_nobody_anything() -> v
 	RunStance.set_bill_lean(GameState, "BI01", "Oppose")
 	_win_next_stage()
 	var standing := GameState.booster_standing.duplicate()
-	GameState.abandon_level()
+	RunLevel.abandon_level(GameState)
 	assert_eq(GameState.bill_stance, {})
 	assert_eq(GameState.booster_standing, standing, "abandoning moves no standing")
 
@@ -169,7 +169,7 @@ func test_abandoning_a_level_forgets_the_stance_and_costs_nobody_anything() -> v
 func test_a_vote_after_abandoning_does_nothing() -> void:
 	_begin_lv31()
 	RunStance.set_bill_lean(GameState, "BI01", "Oppose")
-	GameState.abandon_level()
+	RunLevel.abandon_level(GameState)
 	var result := RunStance.apply_stance_vote(GameState, "Yes")
 	assert_true((result.get("deltas", {}) as Dictionary).is_empty())
 
@@ -182,7 +182,7 @@ func test_the_statute_entry_remembers_what_the_vote_moved() -> void:
 	_begin_lv31()
 	RunStance.set_bill_lean(GameState, "BI01", "Oppose")
 	var bill: Dictionary = DataDB.floor_votes["BI01"]
-	GameState.record_floor_vote(bill, {"passed": false, "totals": {"Yes": 45, "No": 48, "Abstain": 8}}, "No")
+	RunParties.record_floor_vote(GameState, bill, {"passed": false, "totals": {"Yes": 45, "No": 48, "Abstain": 8}}, "No")
 	var result := RunStance.apply_stance_vote(GameState, "No")
 	var law: Dictionary = GameState.statute_book[-1]
 	assert_eq(law.get("vote_effects"), result["deltas"], "the law keeps the vote's own moves")

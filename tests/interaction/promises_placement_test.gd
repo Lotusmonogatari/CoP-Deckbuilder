@@ -50,7 +50,7 @@ func _check_style(style: String) -> void:
 	var package := UiStyles.package_for(style, DataDB.cosmetic_packages)
 	if not package.is_empty():
 		GameState.owned_cosmetic_packages.append(str(package["package_id"]))
-		GameState.equip_cosmetic(CosmeticPieces.UI_STYLE, str(package["package_id"]))
+		RunPurchases.equip_cosmetic(GameState, CosmeticPieces.UI_STYLE, str(package["package_id"]))
 	UiStyle.forget()
 	Layout.apply_ui_style()
 	get_tree().change_scene_to_file(OFFICE)

@@ -61,12 +61,12 @@ func _run() -> void:
 		print("  a forced special level opens its panel")
 		await _click(go)
 		await get_tree().create_timer(0.4).timeout
-		if not GameState.is_in_level() or str(GameState.level_runner.level.get("level_id", "")) != "LV83":
+		if not RunLevel.is_in_level(GameState) or str(GameState.level_runner.level.get("level_id", "")) != "LV83":
 			_failures.append("the button did not start the Town Hall special level")
 		else:
 			print("  its button starts the level")
 
-	GameState.abandon_level()
+	RunLevel.abandon_level(GameState)
 	SaveManager.delete_save()
 	print("")
 	if _failures.is_empty():

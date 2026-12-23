@@ -374,8 +374,8 @@ func test_the_real_data_names_ministers_and_committees() -> void:
 
 func _staffed_run() -> void:
 	GameState.calendar["week"] = 9   # past the ramp-up: tasks are delivered
-	assert_eq(GameState.hire_staff("SF15"), "")   # a district representative
-	assert_eq(GameState.hire_staff("SF08"), "")   # a media spokesperson
+	assert_eq(RunStaffHire.hire_staff(GameState, "SF15"), "")   # a district representative
+	assert_eq(RunStaffHire.hire_staff(GameState, "SF08"), "")   # a media spokesperson
 	GameState.booster_standing["BO18"] = 50
 
 

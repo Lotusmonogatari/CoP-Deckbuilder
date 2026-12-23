@@ -3,7 +3,7 @@ extends RefCounted
 ## Dated events, Decision! scenes and the party whip on the run (Events, 2026-10-23, Cameron): which scene is due, its activations and lapses, who speaks,
 ## and the whip lines and locks. Moved out of GameState.gd on 2026-12-23 (phase 4 of design/proposals/GAMESTATE_SPLIT_PLAN_2026-12-23.md). Nothing about how
 ## the game plays changed. The rules are in EventEngine, DecisionScenes, WhipPick and friends (scripts/rules/); every function here takes `gs`, the GameState
-## autoload, which still owns the run's fields. GameState keeps one-line forwards for every function called from elsewhere.
+## autoload, which still owns the run's fields.
 
 
 static func get_event(gs: Node, event_id: String) -> Dictionary:
@@ -52,7 +52,7 @@ static func whip_bill_of(gs: Node, scene: Dictionary) -> Dictionary:
 
 ## What the whip of this scene asks of the player: "Yes" or "No", or "" for a free vote (no line).
 static func whip_line(gs: Node, scene: Dictionary) -> String:
-	return WhipPick.line_for(scene, whip_bill_of(gs, scene), gs.own_party_id())
+	return WhipPick.line_for(scene, whip_bill_of(gs, scene), RunParties.own_party_id(gs))
 
 
 ## Who whips the player in this scene, as an opponent ID: the scene's own Speaker, or, for a scene picked by Party support, the
@@ -65,7 +65,7 @@ static func whip_pick_for(gs: Node, scene: Dictionary) -> String:
 	if not gs.whip_picks.has(scene_id):
 		var bands: Dictionary = DataDB.rules.get("whip_bands", {})
 		var minister := DataDB.get_opponent(str(scene.get("minister", ""))) if scene.get("minister") != null else {}
-		gs.whip_picks[scene_id] = WhipPick.pick(gs.party_support_effective(), bands, DataDB.get_party(str(DataDB.player.get("party", ""))), minister)
+		gs.whip_picks[scene_id] = WhipPick.pick(RunParties.party_support_effective(gs), bands, DataDB.get_party(str(DataDB.player.get("party", ""))), minister)
 	return str(gs.whip_picks[scene_id])
 
 
@@ -79,9 +79,9 @@ static func level_whip(gs: Node, level_id: String) -> Dictionary:
 	var key := "level:%s" % level_id
 	if not gs.whip_picks.has(key):
 		var bands: Dictionary = DataDB.rules.get("whip_bands", {})
-		gs.whip_picks[key] = WhipPick.pick(gs.party_support_effective(), bands, DataDB.get_party(str(DataDB.player.get("party", ""))), {})
+		gs.whip_picks[key] = WhipPick.pick(RunParties.party_support_effective(gs), bands, DataDB.get_party(str(DataDB.player.get("party", ""))), {})
 	return {"opp_id": str(gs.whip_picks[key]), "bill": str(bill.get("bill_id", "")),
-		"line": WhipPick.party_line(bill, gs.own_party_id()), "scene_id": level_id}
+		"line": WhipPick.party_line(bill, RunParties.own_party_id(gs)), "scene_id": level_id}
 
 
 ## Skips the stages ahead whose Plays If condition does not hold (PlaysIf; LevelRunner.skip_unplayed): a whip fight the player
@@ -90,7 +90,7 @@ static func skip_unplayed_stages(gs: Node) -> int:
 	if gs.level_runner == null:
 		return 0
 	var level_id := str(gs.level_runner.level.get("level_id", ""))
-	var line := WhipPick.party_line(DataDB.get_floor_vote(level_id), gs.own_party_id())
+	var line := WhipPick.party_line(DataDB.get_floor_vote(level_id), RunParties.own_party_id(gs))
 	return gs.level_runner.skip_unplayed(RunStance.stance_lean(gs), line)
 
 
@@ -148,7 +148,7 @@ static func _start_scene_activations(gs: Node, scene: Dictionary, letter: String
 					gs.scheduled_events.append({"event_id": id, "due_at": gs.time_units})
 			DecisionScenes.KIND_VENUE:
 				if not gs.venues_opened.has(id):
-					gs.open_venue(id)
+					RunPurchases.open_venue(gs, id)
 					lines.append(Text.say("campaign.effect.venue_opened", {"name": str(RunVenues.venue_row(gs, id).get("name", id))}))
 			DecisionScenes.KIND_CAMPAIGN_STAFF:
 				if not gs.campaign_staff_unlocked.has(id):

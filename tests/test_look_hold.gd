@@ -50,7 +50,7 @@ func test_the_office_changes_to_the_next_owned_look() -> void:
 	GameState.awaiting_new_game = false
 	UiStyle.trying = ""
 	GameState.owned_cosmetic_packages.assign(["CP09", "CP07", "CP08"])
-	GameState.equip_cosmetic(CosmeticPieces.UI_STYLE, "CP09")
+	RunPurchases.equip_cosmetic(GameState, CosmeticPieces.UI_STYLE, "CP09")
 	var office: Control = (load("res://scenes/office_hours/OfficeScreen.tscn") as PackedScene).instantiate()
 	add_child_autofree(office)
 	await get_tree().process_frame
@@ -58,7 +58,7 @@ func test_the_office_changes_to_the_next_owned_look() -> void:
 	var said: String = office.cycle_look()
 	assert_eq(UiStyle.current(), BC, "Living Office goes to Broadcast")
 	assert_eq(said, Text.say("look.changed", {"name": str(DataDB.get_cosmetic_package("CP07").get("name", ""))}))
-	GameState.equip_cosmetic(CosmeticPieces.UI_STYLE, "CP08")
+	RunPurchases.equip_cosmetic(GameState, CosmeticPieces.UI_STYLE, "CP08")
 	office.cycle_look()
 	assert_eq(UiStyle.current(), LO, "Woodblock goes round to Living Office")
 
@@ -69,7 +69,7 @@ func test_with_one_look_the_office_says_so_and_changes_nothing() -> void:
 	GameState.awaiting_new_game = false
 	UiStyle.trying = ""
 	GameState.owned_cosmetic_packages.assign(["CP08"])
-	GameState.equip_cosmetic(CosmeticPieces.UI_STYLE, "CP08")
+	RunPurchases.equip_cosmetic(GameState, CosmeticPieces.UI_STYLE, "CP08")
 	var office: Control = (load("res://scenes/office_hours/OfficeScreen.tscn") as PackedScene).instantiate()
 	add_child_autofree(office)
 	await get_tree().process_frame

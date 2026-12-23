@@ -12,7 +12,7 @@ extends Node
 ## keeps proving something real.
 ##
 ## Proves what the GUT tests (tests/test_cosmetic_pieces.gd,
-## tests/test_cosmetics_game_state.gd) call GameState.buy_cosmetic_package()/
+## tests/test_cosmetics_game_state.gd) call RunPurchases.buy_cosmetic_package()/
 ## equip_cosmetic() directly and never see: the actual Cosmetics button, the
 ## actual Buy button and its price/refusal text, and that the panel
 ## genuinely re-lists the package under "Equip" (not "for sale") the moment

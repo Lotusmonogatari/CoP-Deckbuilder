@@ -13,7 +13,7 @@ func before_each() -> void:
 
 func _hire(ids: Array) -> void:
 	for id: String in ids:
-		assert_eq(GameState.hire_staff(id), "", "hired " + id)
+		assert_eq(RunStaffHire.hire_staff(GameState, id), "", "hired " + id)
 
 
 func _task(id: String, index: int) -> Dictionary:

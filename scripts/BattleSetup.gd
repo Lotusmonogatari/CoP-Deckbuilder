@@ -277,12 +277,12 @@ static func build_stage_for_slot(level_id: String, stage_id: String, slot: int) 
 ## 1 for the first such stage in the level, 2 for the second. A stage added
 ## to a running level (`slot` below 1) counts as the first.
 ## The Nth visit of a level: a sponsored bill's own (drawn when it was built), else the
-## one a workbook level names (GameState.level_visit).
+## one a workbook level names (RunLevel.level_visit).
 static func _visit_of(level_id: String, visit_index: int) -> Dictionary:
 	var own: Variant = DataDB.get_level(level_id).get(PatronLevel.visit_key(visit_index))
 	if own is Dictionary and not (own as Dictionary).is_empty():
 		return own
-	return GameState.level_visit(level_id, visit_index)
+	return RunLevel.level_visit(GameState, level_id, visit_index)
 
 
 static func _visit_index(level_id: String, stage_id: String, slot: int) -> int:
@@ -498,7 +498,7 @@ static func _rng() -> RandomNumberGenerator:
 ## as {"min","max"} or null). No column, or a range that only ever rolls 1,
 ## is the same single-opponent stage every canon row plays today; the roll
 ## itself is unseeded, matching how every other range in the game (a level's
-## bonus_win_range_*, GameState._roll_range()) is already rolled.
+## bonus_win_range_*, RunMeta._roll_range()) is already rolled.
 static func _opponent_count(stage: Dictionary) -> int:
 	var declared: Variant = stage.get("opponent_count")
 	if not (declared is Dictionary) or not (declared as Dictionary).has("min"):

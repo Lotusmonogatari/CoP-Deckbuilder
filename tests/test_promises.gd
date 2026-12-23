@@ -63,11 +63,11 @@ func test_a_promise_falling_due_unkept_is_broken() -> void:
 ## hours pass. A promise due in 10 hours, before a 4-hour level, has 6 left afterwards.
 func test_a_promise_made_before_a_level_keeps_counting_through_it() -> void:
 	RunInventory.pay_commitments(GameState, [ITEM], "A test", "")
-	GameState.begin_level(LevelRunner.new({"level_id": "LV_PR", "stages": [
+	RunLevel.begin_level(GameState, LevelRunner.new({"level_id": "LV_PR", "stages": [
 		{"seq": 1, "stage_id": "ST05", "mode": "Combat", "time_units": 4}]}))
-	GameState.finish_stage(LevelRunner.WON, 0, [], false, 0)
+	RunLevel.finish_stage(GameState, LevelRunner.WON, 0, [], false, 0)
 	assert_eq(GameState.promises.size(), 1, "not broken during the level")
-	GameState.end_level()
+	RunLevel.end_level(GameState)
 	assert_eq(GameState.promises.size(), 1, "still owed when it ends")
 	assert_eq(Promises.hours_left(GameState.promises[0], GameState.time_units), 6, "the level's four hours came off")
 	GameState.spend_hours(7)
@@ -78,52 +78,52 @@ func test_a_promise_made_before_a_level_keeps_counting_through_it() -> void:
 ## A level longer than the promise has left breaks it the moment the level is over (nothing breaks while the level is played).
 func test_a_promise_that_falls_due_during_a_level_breaks_when_it_ends() -> void:
 	RunInventory.pay_commitments(GameState, [ITEM], "A test", "")
-	GameState.begin_level(LevelRunner.new({"level_id": "LV_PR", "stages": [
+	RunLevel.begin_level(GameState, LevelRunner.new({"level_id": "LV_PR", "stages": [
 		{"seq": 1, "stage_id": "ST05", "mode": "Combat", "time_units": 11}]}))
-	GameState.finish_stage(LevelRunner.WON, 0, [], false, 0)
+	RunLevel.finish_stage(GameState, LevelRunner.WON, 0, [], false, 0)
 	assert_eq(GameState.promises.size(), 1, "not broken during the level")
-	GameState.end_level()
+	RunLevel.end_level(GameState)
 	assert_eq(GameState.promises.size(), 0, "broken when it ends")
 	assert_eq(GameState.promises_broken_unseen.size(), 1)
 
 
 ## A promise made during a level starts its clock when the level ends (Cameron, 2026-12-02).
 func test_a_promise_made_during_a_level_counts_from_its_end() -> void:
-	GameState.begin_level(LevelRunner.new({"level_id": "LV_PR", "stages": [
+	RunLevel.begin_level(GameState, LevelRunner.new({"level_id": "LV_PR", "stages": [
 		{"seq": 1, "stage_id": "ST05", "mode": "Combat", "time_units": 6},
 		{"seq": 2, "stage_id": "ST05", "mode": "Combat", "time_units": 20}]}))
-	GameState.finish_stage(LevelRunner.WON, 0, [], false, 0)
+	RunLevel.finish_stage(GameState, LevelRunner.WON, 0, [], false, 0)
 	RunInventory.pay_commitments(GameState, [ITEM], "A test", "")
-	GameState.finish_stage(LevelRunner.WON, 0, [], false, 0)
-	GameState.end_level()
+	RunLevel.finish_stage(GameState, LevelRunner.WON, 0, [], false, 0)
+	RunLevel.end_level(GameState)
 	assert_eq(GameState.promises.size(), 1)
 	assert_eq(Promises.hours_left(GameState.promises[0], GameState.time_units), 10)
 
 
 ## A promise made in one level keeps counting through the next: it started its clock when the first level ended.
 func test_a_promise_made_in_one_level_counts_down_through_the_next() -> void:
-	GameState.begin_level(LevelRunner.new({"level_id": "LV_PR", "stages": [
+	RunLevel.begin_level(GameState, LevelRunner.new({"level_id": "LV_PR", "stages": [
 		{"seq": 1, "stage_id": "ST05", "mode": "Combat", "time_units": 3}]}))
 	RunInventory.pay_commitments(GameState, [ITEM], "A test", "")
-	GameState.finish_stage(LevelRunner.WON, 0, [], false, 0)
-	GameState.end_level()
+	RunLevel.finish_stage(GameState, LevelRunner.WON, 0, [], false, 0)
+	RunLevel.end_level(GameState)
 	assert_eq(Promises.hours_left(GameState.promises[0], GameState.time_units), 10)
-	GameState.begin_level(LevelRunner.new({"level_id": "LV_PR2", "stages": [
+	RunLevel.begin_level(GameState, LevelRunner.new({"level_id": "LV_PR2", "stages": [
 		{"seq": 1, "stage_id": "ST05", "mode": "Combat", "time_units": 5}]}))
-	GameState.finish_stage(LevelRunner.WON, 0, [], false, 0)
-	GameState.end_level()
+	RunLevel.finish_stage(GameState, LevelRunner.WON, 0, [], false, 0)
+	RunLevel.end_level(GameState)
 	assert_eq(Promises.hours_left(GameState.promises[0], GameState.time_units), 5, "the second level's five hours came off")
 
 
 ## An abandoned level lets the deadlines run too, and the level clock is saved.
 func test_abandoning_a_level_clears_its_clock_and_the_hours_count() -> void:
 	RunInventory.pay_commitments(GameState, [ITEM], "A test", "")
-	GameState.begin_level(LevelRunner.new({"level_id": "LV_PR", "stages": [
+	RunLevel.begin_level(GameState, LevelRunner.new({"level_id": "LV_PR", "stages": [
 		{"seq": 1, "stage_id": "ST05", "mode": "Combat", "time_units": 4},
 		{"seq": 2, "stage_id": "ST05", "mode": "Combat", "time_units": 4}]}))
 	assert_true(GameState.to_save().has("level_clock_started"))
-	GameState.finish_stage(LevelRunner.WON, 0, [], false, 0)
-	GameState.abandon_level()
+	RunLevel.finish_stage(GameState, LevelRunner.WON, 0, [], false, 0)
+	RunLevel.abandon_level(GameState)
 	assert_eq(GameState.level_clock_started, -1)
 	assert_eq(Promises.hours_left(GameState.promises[0], GameState.time_units), 6, "the four hours played came off")
 

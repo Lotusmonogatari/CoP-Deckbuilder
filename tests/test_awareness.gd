@@ -51,10 +51,10 @@ func test_no_gaffes_left_costs_nothing() -> void:
 
 
 func test_finishing_a_combat_stage_applies_the_gaffes_it_ended_with() -> void:
-	GameState.begin_level(LevelRunner.new({"level_id": "LV_AW", "stages": [
+	RunLevel.begin_level(GameState, LevelRunner.new({"level_id": "LV_AW", "stages": [
 		{"seq": 1, "stage_id": "ST05", "mode": "Combat", "time_units": 2}]}))
 	# A stage lost to gaffes ends with the whole limit on the counter.
-	GameState.finish_stage(LevelRunner.LOST, 0, [], true, 5)
+	RunLevel.finish_stage(GameState, LevelRunner.LOST, 0, [], true, 5)
 	assert_eq(GameState.gaffe_total, 5, "the gaffes go on the total")
 	assert_eq(int(GameState.awareness["district"]), 20, "5 is under both thresholds")
 	GameState.level_cleared_units.erase("LV_AW")
@@ -62,9 +62,9 @@ func test_finishing_a_combat_stage_applies_the_gaffes_it_ended_with() -> void:
 
 
 func test_a_non_combat_stage_never_costs_awareness() -> void:
-	GameState.begin_level(LevelRunner.new({"level_id": "LV_AW2", "stages": [
+	RunLevel.begin_level(GameState, LevelRunner.new({"level_id": "LV_AW2", "stages": [
 		{"seq": 1, "stage_id": "ST07", "mode": "Non-combat", "time_units": 2}]}))
-	GameState.finish_stage(LevelRunner.WON, 0, [], false, 4)
+	RunLevel.finish_stage(GameState, LevelRunner.WON, 0, [], false, 4)
 	assert_eq(int(GameState.awareness["district"]), 20)
 	GameState.level_cleared_units.erase("LV_AW2")
 	GameState.level_last_completed_at.erase("LV_AW2")
@@ -76,8 +76,8 @@ func test_awareness_is_saved_with_the_run() -> void:
 
 
 func test_winning_a_town_hall_raises_district_awareness() -> void:
-	GameState.begin_level(LevelRunner.new(BattleSetup.expand_level({"level_id": "LVAW3", "stage_1": "ST05"})))
-	GameState.finish_stage(LevelRunner.WON, 0, [], false, 0)
+	RunLevel.begin_level(GameState, LevelRunner.new(BattleSetup.expand_level({"level_id": "LVAW3", "stage_1": "ST05"})))
+	RunLevel.finish_stage(GameState, LevelRunner.WON, 0, [], false, 0)
 	assert_eq(int(GameState.awareness["district"]), 22)
 	assert_eq(int(GameState.awareness["national"]), 10)
 	GameState.level_cleared_units.erase("LVAW3")
@@ -85,8 +85,8 @@ func test_winning_a_town_hall_raises_district_awareness() -> void:
 
 
 func test_losing_a_press_conference_earns_no_national_awareness() -> void:
-	GameState.begin_level(LevelRunner.new(BattleSetup.expand_level({"level_id": "LVAW4", "stage_1": "ST04"})))
-	GameState.finish_stage(LevelRunner.LOST, 0, [], false, 0)
+	RunLevel.begin_level(GameState, LevelRunner.new(BattleSetup.expand_level({"level_id": "LVAW4", "stage_1": "ST04"})))
+	RunLevel.finish_stage(GameState, LevelRunner.LOST, 0, [], false, 0)
 	assert_eq(int(GameState.awareness["national"]), 10)
 	GameState.level_cleared_units.erase("LVAW4")
 	GameState.level_last_completed_at.erase("LVAW4")
@@ -95,6 +95,6 @@ func test_losing_a_press_conference_earns_no_national_awareness() -> void:
 func test_a_flipped_bill_adds_national_awareness() -> void:
 	var before := int(GameState.awareness["national"])
 	GameState.bills_flipped_by_influence.erase("BI99")
-	GameState.record_bill_flip("BI99")
+	RunParties.record_bill_flip(GameState, "BI99")
 	assert_eq(int(GameState.awareness["national"]), before + 3)
 	GameState.bills_flipped_by_influence.erase("BI99")

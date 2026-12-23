@@ -12,7 +12,7 @@ func before_each() -> void:
 	GameState.meta["Party support"] = 55
 	GameState.meta["Funds"] = 5000000   # enough to hire at the workbook's staff prices
 	for id: String in ["SF04", "SF08"]:
-		GameState.hire_staff(id)
+		RunStaffHire.hire_staff(GameState, id)
 
 
 func test_the_total_is_dues_plus_every_wage() -> void:

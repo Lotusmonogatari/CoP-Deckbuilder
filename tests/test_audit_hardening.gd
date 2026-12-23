@@ -82,9 +82,9 @@ func test_a_saved_deck_of_another_size_is_left_alone() -> void:
 
 func test_funds_above_the_current_cap_are_kept() -> void:
 	# A lowered cap must never take back what the player holds (MetaRules.clamp_meta).
-	GameState.meta["Funds"] = GameState.funds_limit() + 1
+	GameState.meta["Funds"] = RunMeta.funds_limit(GameState) + 1
 	GameState.sanitize_loaded_run()
-	assert_eq(int(GameState.meta["Funds"]), GameState.funds_limit() + 1)
+	assert_eq(int(GameState.meta["Funds"]), RunMeta.funds_limit(GameState) + 1)
 
 
 func test_a_text_standing_in_a_save_is_not_loaded() -> void:

@@ -150,11 +150,11 @@ func _on_card_do(activity_id: String) -> void:
 func _pick_rows(look: Dictionary) -> Array[Control]:
 	var rows: Array[Control] = [UiKit.heading(Text.say("desk.pick_heading"))]
 	# A rush request (P21 phase E): the reading without its hours, for Political Capital, once a day.
-	var rush_why := GameState.rush_refusal()
+	var rush_why := RunCapital.rush_refusal(GameState)
 	var rush_button := Button.new()
 	rush_button.name = "RushRequest"
 	rush_button.custom_minimum_size = Vector2(0, OfficeFrameStyles.touch_height())
-	var rush_label := Text.say("venue.rush_on") if _rush else Text.say("venue.rush_request", {"price": GameState.rush_price()})
+	var rush_label := Text.say("venue.rush_on") if _rush else Text.say("venue.rush_request", {"price": RunCapital.rush_price(GameState)})
 	rush_button.text = rush_label if rush_why.is_empty() else "%s · %s" % [rush_label, rush_why]
 	rush_button.disabled = not rush_why.is_empty()
 	OfficeFrameStyles.dress_card_button(rush_button, look, rush_why.is_empty())

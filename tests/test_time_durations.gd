@@ -63,12 +63,12 @@ func test_a_backing_with_duration_units_lapses_and_can_be_bought_again() -> void
 	row["duration_units"] = 8
 	GameState.owned_modifiers.append(mod_id)
 	GameState.modifier_expires[mod_id] = GameState.time_units + 8
-	GameState.begin_level(LevelRunner.new({"level_id": "TEST", "stages": [
+	RunLevel.begin_level(GameState, LevelRunner.new({"level_id": "TEST", "stages": [
 		{"seq": 1, "stage_id": "ST02", "mode": "Combat", "time_units": 7},
 		{"seq": 2, "stage_id": "ST02", "mode": "Combat", "time_units": 1}]}))
-	GameState.finish_stage(LevelRunner.WON)
+	RunLevel.finish_stage(GameState, LevelRunner.WON)
 	assert_true(GameState.owned_modifiers.has(mod_id), "seven units in, still backing you")
-	GameState.finish_stage(LevelRunner.WON)
+	RunLevel.finish_stage(GameState, LevelRunner.WON)
 	assert_false(GameState.owned_modifiers.has(mod_id), "eight units in, it lapses")
 	assert_false(GameState.modifier_expires.has(mod_id))
 	var alerted := false

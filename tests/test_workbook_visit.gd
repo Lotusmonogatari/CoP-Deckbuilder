@@ -36,7 +36,7 @@ func _register(member_id: String) -> void:
 func test_the_named_member_is_visited_and_the_topic_fills_the_questions() -> void:
 	var member: Dictionary = _member()
 	_register(str(member.get("opp_id")))
-	var visit := GameState.level_visit(LEVEL_ID, 1)
+	var visit := RunLevel.level_visit(GameState, LEVEL_ID, 1)
 	assert_false(visit.is_empty(), "a named member gives a visit")
 	assert_eq(str(visit.get("opp_id")), str(member.get("opp_id")))
 	assert_eq((visit.get("questions", []) as Array).size(), Levers.whole("mp_visit_questions"))
@@ -47,8 +47,8 @@ func test_the_named_member_is_visited_and_the_topic_fills_the_questions() -> voi
 
 func test_the_visit_is_kept_so_its_state_is_saved() -> void:
 	_register(str(_member().get("opp_id", "")))
-	GameState.level_visit(LEVEL_ID, 1)["rapport"] = 2
-	assert_eq(int(GameState.level_visit(LEVEL_ID, 1).get("rapport")), 2, "asked again, it is the same visit")
+	RunLevel.level_visit(GameState, LEVEL_ID, 1)["rapport"] = 2
+	assert_eq(int(RunLevel.level_visit(GameState, LEVEL_ID, 1).get("rapport")), 2, "asked again, it is the same visit")
 	assert_true((GameState.level_visits as Dictionary).has(LEVEL_ID), "kept in the saved run state")
 	assert_true(GameState._SAVED_FIELDS.has("level_visits"))
 
@@ -67,20 +67,20 @@ func test_winning_the_fight_wins_the_member_over_once() -> void:
 	var member: Dictionary = _member()
 	_register(str(member.get("opp_id")))
 	var runner := LevelRunner.new(BattleSetup.expand_level(DataDB.get_level(LEVEL_ID)))
-	GameState.begin_level(runner)
-	assert_eq(str(GameState.current_visit().get("opp_id")), str(member.get("opp_id")))
-	GameState._won_over_member()
-	GameState._won_over_member()
+	RunLevel.begin_level(GameState, runner)
+	assert_eq(str(RunLevel.current_visit(GameState).get("opp_id")), str(member.get("opp_id")))
+	RunLevel._won_over_member(GameState)
+	RunLevel._won_over_member(GameState)
 	assert_eq(BillAssist.total(GameState.bill_assist, "won_over"), Levers.whole("mp_visit_seats_won"))
 
 
 func test_no_named_member_means_any_seated_member_visits() -> void:
 	DataDB.register_runtime_level({"level_id": LEVEL_ID, "stage_1": MpVisit.VISIT_STAGE})
-	var visit := GameState.level_visit(LEVEL_ID, 1)
+	var visit := RunLevel.level_visit(GameState, LEVEL_ID, 1)
 	assert_false(visit.is_empty(), "a level naming nobody still gets a visit")
 	assert_false(DataDB.get_opponent(str(visit.get("opp_id", ""))).is_empty(), "the visitor is a real member")
 	assert_false(str(visit.get("party_id", "")).is_empty(), "who belongs to a party")
-	assert_eq(GameState.level_visit(LEVEL_ID, 1).get("opp_id"), visit.get("opp_id"), "and is the same one when asked again")
+	assert_eq(RunLevel.level_visit(GameState, LEVEL_ID, 1).get("opp_id"), visit.get("opp_id"), "and is the same one when asked again")
 
 
 ## BI60's level (2026-12-16) has a visit and a fight of its own, after the Policy Study Session and before the Floor Debate.

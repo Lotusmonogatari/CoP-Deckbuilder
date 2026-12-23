@@ -51,8 +51,8 @@ func test_the_default_pictures_load_by_their_own_asset_ids() -> void:
 
 
 func test_an_equipped_alternative_is_tried_first() -> void:
-	GameState.equip_cosmetic(CosmeticPieces.DINING, "CP03")
-	GameState.equip_cosmetic(CosmeticPieces.TOUR, "CP04")
+	RunPurchases.equip_cosmetic(GameState, CosmeticPieces.DINING, "CP03")
+	RunPurchases.equip_cosmetic(GameState, CosmeticPieces.TOUR, "CP04")
 	assert_eq(ArtLoader._background_variant("DINING"), "ALT")
 	assert_eq(ArtLoader._background_variant("TOUR"), "ALT")
 	assert_eq(ArtLoader._background_variant("OFFICE"), "", "the Office picture is a separate slot")
@@ -61,10 +61,10 @@ func test_an_equipped_alternative_is_tried_first() -> void:
 func test_buying_the_dining_room_costs_yen_and_the_route_costs_xp() -> void:
 	GameState.meta["Funds"] = 60000
 	GameState.xp = 100
-	GameState.buy_cosmetic_package("CP03")
+	RunPurchases.buy_cosmetic_package(GameState, "CP03")
 	assert_eq(int(GameState.meta["Funds"]), 10000)
 	assert_eq(GameState.xp, 100, "the dining room costs no XP")
-	GameState.buy_cosmetic_package("CP04")
+	RunPurchases.buy_cosmetic_package(GameState, "CP04")
 	assert_eq(GameState.xp, 25)
 	assert_eq(int(GameState.meta["Funds"]), 10000, "the route costs no yen")
 	assert_true(GameState.owned_cosmetic_packages.has("CP03") and GameState.owned_cosmetic_packages.has("CP04"))

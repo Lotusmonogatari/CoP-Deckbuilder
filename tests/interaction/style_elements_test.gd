@@ -27,11 +27,11 @@ func _equip(style: String) -> void:
 	GameState.start_new_run("PC02")
 	GameState.awaiting_new_game = false
 	GameState.meta["Funds"] = 12000
-	GameState.hire_staff("SF04")
+	RunStaffHire.hire_staff(GameState, "SF04")
 	var package := UiStyles.package_for(style, DataDB.cosmetic_packages)
 	if not package.is_empty():
 		GameState.owned_cosmetic_packages.append(str(package["package_id"]))
-		GameState.equip_cosmetic(CosmeticPieces.UI_STYLE, str(package["package_id"]))
+		RunPurchases.equip_cosmetic(GameState, CosmeticPieces.UI_STYLE, str(package["package_id"]))
 	UiStyle.forget()
 	Layout.apply_ui_style()
 
@@ -57,7 +57,7 @@ func _run() -> void:
 	# Battle: Woodblock's seal and Broadcast's diagonal.
 	for style: String in [UiStyles.WOODBLOCK, UiStyles.BROADCAST, UiStyles.LIVING_OFFICE]:
 		_equip(style)
-		GameState.begin_level(LevelRunner.new(BattleSetup.expand_level(DataDB.get_level("LV04"))))
+		RunLevel.begin_level(GameState, LevelRunner.new(BattleSetup.expand_level(DataDB.get_level("LV04"))))
 		var battle := await _screen(BATTLE)
 		var seal: Variant = battle.get("_intent_seal")
 		var verb := str(battle.engine.current_intent().get("verb", "none"))
@@ -165,7 +165,7 @@ func _run() -> void:
 		_equip(UiStyles.LIVING_OFFICE)
 		if not package_id.is_empty():
 			GameState.owned_cosmetic_packages.append(package_id)
-			GameState.equip_cosmetic(CosmeticPieces.CALENDAR, package_id)
+			RunPurchases.equip_cosmetic(GameState, CosmeticPieces.CALENDAR, package_id)
 		var office2 := await _screen(OFFICE)
 		var page := office2.find_child("CalendarSquare", true, false) as Control
 		var date := office2.find_child("CalendarDate", true, false) as Label

@@ -117,7 +117,7 @@ func _check_skips_when_nothing_written() -> bool:
 		return false
 	print("  %s (nothing written): Go In skipped straight to %s" % [SKIP_LEVEL_ID, landed.name])
 
-	GameState.end_level()
+	RunLevel.end_level(GameState)
 	get_tree().change_scene_to_file(OFFICE_SCENE)
 	await get_tree().process_frame
 	await get_tree().create_timer(0.5).timeout
@@ -181,7 +181,7 @@ func _check_shows_when_something_is_written() -> bool:
 		return false
 	print("  'Let's go' landed on %s's real first stage" % SHOW_LEVEL_ID)
 
-	GameState.end_level()
+	RunLevel.end_level(GameState)
 	return true
 
 
@@ -189,7 +189,7 @@ func _check_shows_when_something_is_written() -> bool:
 ## bill and says what it does, and "Read the Bill" opens the dossier.
 func _check_bill_card_and_dossier() -> bool:
 	var level_id := "LV66"
-	GameState.begin_level(LevelRunner.new(BattleSetup.expand_level(DataDB.get_level(level_id))))
+	RunLevel.begin_level(GameState, LevelRunner.new(BattleSetup.expand_level(DataDB.get_level(level_id))))
 	get_tree().change_scene_to_file(StageRouting.LEVEL_INTRO_SCENE)
 	await get_tree().process_frame
 	await get_tree().create_timer(0.5).timeout
@@ -216,7 +216,7 @@ func _check_bill_card_and_dossier() -> bool:
 		_failures.append("%s: Read the Bill did not open the dossier" % level_id)
 		return false
 	print("  %s: bill card shown, Read the Bill opened the dossier" % level_id)
-	GameState.end_level()
+	RunLevel.end_level(GameState)
 	return true
 
 

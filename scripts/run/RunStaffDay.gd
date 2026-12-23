@@ -3,7 +3,7 @@ extends RefCounted
 ## The staff's day on the run (Daily staff tasks, Cameron, 2026-11-16): the day's pool and blocks, assigning a member or an item to a task, gifts, the day report,
 ## and the staff slots the player buys. Moved out of GameState.gd on 2026-12-23 (phase 5 of design/proposals/GAMESTATE_SPLIT_PLAN_2026-12-23.md). Nothing about how the game
 ## plays changed. The rules are in StaffTasks, StaffPoolModifiers and friends (scripts/rules/); every function here takes `gs`, the GameState autoload, which still
-## owns the run's fields. GameState keeps one-line forwards for every function called from elsewhere.
+## owns the run's fields.
 
 
 ## The game state the drivers read, as plain numbers (StaffPoolModifiers).
@@ -20,7 +20,7 @@ static func staff_driver_state(gs: Node) -> Dictionary:
 		"reputation": int(gs.meta.get("Reputation", 0)),
 		"constituency_support": int(gs.meta.get("Constituency support", 0)),
 		"party_support": int(gs.meta.get("Party support", 0)),
-		"level_in_progress": 1 if gs.is_in_level() else 0,
+		"level_in_progress": 1 if RunLevel.is_in_level(gs) else 0,
 		"avg_staff_loyalty": -1 if members.is_empty() else int(float(loyalty_sum) / float(members.size())),
 		"weekday": WeekCalendar.weekday_index(gs.calendar, RunCalendar.calendar_config(gs)),
 	}
@@ -214,7 +214,7 @@ static func staff_activity_hours_today(gs: Node) -> int:
 static func staff_rank_hours(gs: Node, staff_id: String) -> int:
 	if gs.staff_day_blocks_total < int(RunCalendar.calendar_config(gs)["workday_hours"]):
 		return 0
-	return maxi(0, int(gs.hired_member(staff_id).get("tier", 0))) * Levers.whole("staff_tasks_hours_per_tier")
+	return maxi(0, int(RunStaffHire.hired_member(gs, staff_id).get("tier", 0))) * Levers.whole("staff_tasks_hours_per_tier")
 
 
 ## What a staff item does (the Shop's Staff Effect columns): { effect, value,
@@ -282,7 +282,7 @@ static func staff_item_refusal(gs: Node, item_id: String, target: String) -> Str
 	var to_office: bool = target == gs.OFFICE_BOX
 	if to_office != (str(info["slot"]) == "Office"):
 		return StaffTasks.REFUSE_ITEM_SLOT
-	if not to_office and gs.hired_member(target).is_empty():
+	if not to_office and RunStaffHire.hired_member(gs, target).is_empty():
 		return StaffTasks.REFUSE_UNKNOWN
 	if staff_item_is_instant(gs, item_id):
 		if gs.staff_day_pool.is_empty():
@@ -417,7 +417,7 @@ static func staff_assign_refusal(gs: Node, uid: String, staff_id: String) -> Str
 static func staff_assign(gs: Node, uid: String, staff_id: String) -> String:
 	if gs.staff_day_confirmed:
 		return StaffTasks.REFUSE_LOCKED
-	if gs.hired_member(staff_id).is_empty():
+	if RunStaffHire.hired_member(gs, staff_id).is_empty():
 		return StaffTasks.REFUSE_UNKNOWN
 	var holder := ""
 	for id: String in gs.staff_day_plan.keys():
@@ -506,12 +506,12 @@ static func _staff_resolve_day(gs: Node) -> void:
 		_staff_eval_members(gs) if confirmed else [], _staff_day_info(gs) if confirmed else {"blocks": gs.staff_day_blocks_total})
 	if (result["lines"] as Array).is_empty() and (result["undone"] as Array).is_empty():
 		return
-	gs._under_cause(Text.say("record.cause_staff"), func() -> void:
+	RunMeta._under_cause(gs, Text.say("record.cause_staff"), func() -> void:
 		for name: String in (result["meta"] as Dictionary).keys():
-			gs._move_meta(name, int(result["meta"][name]))
+			RunMeta._move_meta(gs, name, int(result["meta"][name]))
 		for organization: String in (result["standing"] as Dictionary).keys():
-			gs._apply_booster_delta(organization, int(result["standing"][organization])))
-	gs._move_xp(int(result["xp"]))
+			RunMeta._apply_booster_delta(gs, organization, int(result["standing"][organization])))
+	RunMeta._move_xp(gs, int(result["xp"]))
 	for meter: String in (result["awareness"] as Dictionary).keys():
 		RunAwareness.apply_delta(gs, meter.to_lower(), int(result["awareness"][meter]))
 	var cap := Levers.whole("staff_tasks_week_loyalty_cap")
@@ -550,8 +550,8 @@ static func _settle_staff_week(gs: Node) -> Dictionary:
 	var settled := StaffLoyalty.settle_wages(StaffLoyalty.pay_order(entries), int(gs.meta.get("Funds", 0)))
 	if int(settled["spent"]) > 0:
 		gs._links_suspended = true
-		gs._under_cause(Text.say("record.cause_staff_wages"),
-			func() -> void: gs._move_meta("Funds", -int(settled["spent"])))
+		RunMeta._under_cause(gs, Text.say("record.cause_staff_wages"),
+			func() -> void: RunMeta._move_meta(gs, "Funds", -int(settled["spent"])))
 		gs._links_suspended = false
 	report["paid_total"] = int(settled["spent"])
 
@@ -604,7 +604,7 @@ static func _settle_staff_week(gs: Node) -> Dictionary:
 ## Makes a hired extra the role's primary, the person every scene, notice and
 ## item bonus reads; the old primary becomes an extra. "" when done.
 static func make_primary(gs: Node, staff_id: String) -> String:
-	var found: Dictionary = gs.hired_member(staff_id)
+	var found: Dictionary = RunStaffHire.hired_member(gs, staff_id)
 	if found.is_empty():
 		return Text.say("staff.nobody_hired")
 	if bool(found.get("primary", false)):
@@ -657,9 +657,9 @@ static func buy_staff_slots(gs: Node, item_id: String) -> Dictionary:
 	if not refusal.is_empty():
 		return {"ok": false, "message": refusal}
 	var price := Items.costs(item)
-	gs._move_xp(-int(price["XP"]))
-	gs._move_meta("Funds", -int(price["Funds"]))
-	gs._move_meta("Reputation", -Levers.whole("staff_slots_reputation_cost"))
+	RunMeta._move_xp(gs, -int(price["XP"]))
+	RunMeta._move_meta(gs, "Funds", -int(price["Funds"]))
+	RunMeta._move_meta(gs, "Reputation", -Levers.whole("staff_slots_reputation_cost"))
 	gs.staff_slot_buys += 1
 	return {"ok": true, "message": Text.say("shop.staff_slots_bought")}
 
@@ -679,7 +679,7 @@ static func _apply_staff_reward(gs: Node, candidate: Dictionary, tier: int, sign
 		var target := str((reward as Dictionary).get("target", ""))
 		var delta := int((reward as Dictionary).get("delta", 0)) * sign
 		if target.begins_with("BO"):
-			gs._under_cause(Text.say("record.cause_staff"), func() -> void: gs._apply_booster_delta(target, delta))
+			RunMeta._under_cause(gs, Text.say("record.cause_staff"), func() -> void: RunMeta._apply_booster_delta(gs, target, delta))
 		elif target.begins_with("SG"):
 			RunStance._apply_segment_delta(gs, target, delta)
 		elif target.begins_with("SH") and sign > 0 and delta > 0:

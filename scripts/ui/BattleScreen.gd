@@ -331,19 +331,19 @@ var _stage_item_bonuses: Dictionary = {}
 ## True when GameState holds a save point for exactly this stage.
 func _checkpoint_applies() -> bool:
 	return not GameState.stage_checkpoint.is_empty() \
-		and str(GameState.stage_checkpoint.get("key", "")) == GameState.stage_checkpoint_key()
+		and str(GameState.stage_checkpoint.get("key", "")) == RunLevel.stage_checkpoint_key(GameState)
 
 
 ## Saves the run the moment an opponent is defeated in a stage with several,
 ## so a closed app resumes at the next opponent. A stage with one opponent has
 ## nothing to save: the save from before it covers it.
 func _save_checkpoint() -> void:
-	if engine == null or not GameState.is_in_level():
+	if engine == null or not RunLevel.is_in_level(GameState):
 		return
 	var point := engine.checkpoint()
 	if point.is_empty():
 		return
-	GameState.stage_checkpoint = {"key": GameState.stage_checkpoint_key(),
+	GameState.stage_checkpoint = {"key": RunLevel.stage_checkpoint_key(GameState),
 		"item_bonuses": _stage_item_bonuses.duplicate(), "engine": point}
 	SaveManager.save_checkpoint()
 
@@ -359,14 +359,14 @@ func start_battle() -> void:
 
 	# The app was closed on this stage's result screen: the result was saved
 	# when it was shown, so count it now and move on (2026-11-11, Cameron).
-	if GameState.is_in_level():
-		var saved := GameState.pending_result_for_current_stage()
+	if RunLevel.is_in_level(GameState):
+		var saved := RunLevel.pending_result_for_current_stage(GameState)
 		if not saved.is_empty():
 			_ready_to_play = false
 			_conclude_stage.call_deferred(saved)
 			return
 
-	if GameState.is_in_level():
+	if RunLevel.is_in_level(GameState):
 		var runner := GameState.level_runner
 		# The run's standing, not the starting values: a press conference
 		# earlier in the level has already moved reputation, and the stage
@@ -415,8 +415,8 @@ func start_battle() -> void:
 	# From here until the stage is finished, the only save is the one taken
 	# when an opponent is defeated (_save_checkpoint); otherwise coming back
 	# to a save means coming back to the start of this stage.
-	GameState.mid_stage = GameState.is_in_level()
-	if GameState.is_in_level():
+	GameState.mid_stage = RunLevel.is_in_level(GameState)
+	if RunLevel.is_in_level(GameState):
 		if _checkpoint_applies():
 			engine.restore_checkpoint(GameState.stage_checkpoint.get("engine", {}))
 		else:
@@ -523,7 +523,7 @@ func _refresh() -> void:
 func _show_bill_loss_cue(state: BattleState) -> bool:
 	if _loss_cue_pending:
 		return true
-	if _loss_cue_done or not GameState.is_in_level() or GameState.level_runner == null:
+	if _loss_cue_done or not RunLevel.is_in_level(GameState) or GameState.level_runner == null:
 		return false
 	var kind := BillLossCue.kind(
 		not RunStance.level_bill(GameState).is_empty() and not DataDB.is_runtime_level(
@@ -764,7 +764,7 @@ func _refresh_details(state: BattleState) -> void:
 
 	# Asked, not sniffed. This used to test whether the sentence began with
 	# "Nothing", so rewording that line would have silently hidden the block.
-	if GameState.is_in_level() and GameState.level_runner.anything_carried():
+	if RunLevel.is_in_level(GameState) and GameState.level_runner.anything_carried():
 		after.append("")
 		after.append(GameState.level_runner.describe_carried_buffs(
 			BattleSetup.booster_names(), Text.phrase()))
@@ -1406,7 +1406,7 @@ func _play_card_now(card_id: String, discards: Array) -> void:
 		_messages.say(str(result.get("reason", Text.say("battle.card_refused"))))
 		return
 	Haptics.confirm()
-	GameState.record_card_played(card_id)
+	RunLevel.record_card_played(GameState, card_id)
 
 	_selected_card_id = ""
 	# Announced before the redraw, so anything listening can reach the card
@@ -1606,7 +1606,7 @@ func _build_stage_menu() -> void:
 		column.add_child(rows[index])
 		column.move_child(rows[index], %DetailsClose.get_index())
 	# Abandoning only means something inside a level.
-	rows[0].visible = GameState.is_in_level()
+	rows[0].visible = RunLevel.is_in_level(GameState)
 
 
 func _stage_menu_panel() -> Overlay:
@@ -1632,7 +1632,7 @@ func _ask_abandon() -> void:
 ## The stage is lost on the spot with its ordinary penalties, and that loss
 ## ends the level (LevelRunner.abandoned), whatever the stage's own rule.
 func _abandon_level() -> void:
-	if engine == null or engine.state.is_over() or not GameState.is_in_level():
+	if engine == null or engine.state.is_over() or not RunLevel.is_in_level(GameState):
 		return
 	GameState.level_runner.abandoned = true
 	engine.forfeit()
@@ -1729,12 +1729,12 @@ func _on_outcome_closed() -> void:
 	_messages.clear()
 	_banner.clear()
 
-	if not GameState.is_in_level():
+	if not RunLevel.is_in_level(GameState):
 		get_tree().quit()
 		return
 
 	if not _ready_to_play:
-		GameState.end_level()
+		RunLevel.end_level(GameState)
 		SceneChange.to(get_tree(), OFFICE_SCENE)
 		return
 
@@ -1764,23 +1764,23 @@ func _stage_result_args() -> Dictionary:
 ## Saves the result the moment it is shown, once. Closing the app on the result
 ## screen then comes back to a stage that is already counted (2026-11-11).
 func _record_result_once() -> void:
-	if _result_recorded or not _ready_to_play or not GameState.is_in_level():
+	if _result_recorded or not _ready_to_play or not RunLevel.is_in_level(GameState):
 		return
 	_result_recorded = true
-	GameState.record_pending_stage_result(_stage_result_args())
+	RunLevel.record_pending_stage_result(GameState, _stage_result_args())
 
 
 ## Counts the stage and moves on, from the result panel's button or, after the
 ## app was closed on a result screen, straight from the saved result.
 func _conclude_stage(args: Dictionary) -> void:
-	var level_over := GameState.finish_stage(
+	var level_over := RunLevel.finish_stage(GameState,
 		str(args["outcome"]), int(args["score"]), args["boosters"] as Array,
 		bool(args["gaffe_loss"]), int(args["gaffes"]), args["displeased"] as Array,
 		args["crushed"] as Array, args["opposed"] as Array, args["tally"] as Dictionary, str(args.get("win_kind", "")),
 		args.get("win_margins", []) as Array, bool(args.get("flip_earned", false)))
 
 	if level_over:
-		GameState.end_level()
+		RunLevel.end_level(GameState)
 		SceneChange.to(get_tree(), OFFICE_SCENE)
 	else:
 		# Same scene, next stage — unless it's an Office Hours stage (plays

@@ -37,7 +37,7 @@ func test_a_sponsored_bill_cannot_be_started_from_the_district() -> void:
 	var id := str(DataDB.patron_bills[0].get("patron_bill_id", ""))
 	assert_false(RunPatron.start_patron_level(GameState, id), "refused")
 	assert_eq(GameState.last_level_start_refusal, Text.say("travel.refuse_elsewhere_capitol"))
-	assert_false(GameState.is_in_level(), "no level began")
+	assert_false(RunLevel.is_in_level(GameState), "no level began")
 	assert_eq(str((GameState.patron_requests.get(id, {}) as Dictionary).get("status", "")), "", "the request is untouched")
 
 

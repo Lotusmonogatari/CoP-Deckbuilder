@@ -61,7 +61,7 @@ static func _use_travel_tickets(gs: Node, mode: String, uses: int) -> void:
 		var split := Items.split_grants(item)
 		var cause_before: Variant = gs._cause
 		gs._cause = Text.say("record.cause_item", {"item": str(item.get("name", id))})
-		gs._apply_reward_entries(split["meta"], "", 0)
+		RunMeta._apply_reward_entries(gs, split["meta"], "", 0)
 		gs._cause = cause_before
 
 
@@ -90,7 +90,7 @@ static func travel_refusal(gs: Node, mode: String = Travel.PASS) -> String:
 	if mode != Travel.PASS and travel_tickets(gs, mode) < 1:
 		return Text.say("travel.refuse_no_ticket", {"mode": TravelText.mode_name(mode).to_lower()})
 	var why := Travel.refusal({
-		"in_level": gs.is_in_level(), "weekend": RunCalendar.in_weekend(gs),
+		"in_level": RunLevel.is_in_level(gs), "weekend": RunCalendar.in_weekend(gs),
 		"travel_at_weekend": bool(DataDB.get_rule("travel_at_weekend", false)),
 		"hours_left": RunCalendar.work_hours_left(gs), "trip_hours": hours,
 	})
@@ -197,6 +197,6 @@ static func arrive_for_event(gs: Node, event: Dictionary) -> bool:
 		var xp_cost := DecisionClash.evening_xp_cost(gs.xp, Levers.whole("evening_travel_xp_cap"))
 		gs.last_evening_trip = {"xp": xp_cost, "place": office}
 		if xp_cost > 0:
-			gs._move_xp(-xp_cost)
+			RunMeta._move_xp(gs, -xp_cost)
 	gs.office_location = office
 	return true

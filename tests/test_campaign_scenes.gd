@@ -78,7 +78,7 @@ func test_ds11_choice_b_donates_your_own_funds() -> void:
 
 func test_a_random_scene_is_drawn_once_a_day_and_stays_until_answered() -> void:
 	assert_true(_go_to("building"))
-	GameState.open_venue("VN10")
+	RunPurchases.open_venue(GameState, "VN10")
 	var first := RunCampaign.campaign_moment_due(GameState)
 	assert_ne(first, "", "a scene is drawn")
 	assert_eq(RunCampaign.campaign_moment_due(GameState), first, "asking again gives the same scene")
@@ -98,14 +98,14 @@ func test_a_random_scene_is_drawn_once_a_day_and_stays_until_answered() -> void:
 func test_no_draw_before_the_office_opens_or_in_a_level() -> void:
 	assert_true(_go_to("building"))
 	assert_eq(RunCampaign.campaign_moment_due(GameState), "", "the office is not open")
-	GameState.open_venue("VN10")
+	RunPurchases.open_venue(GameState, "VN10")
 	GameState.level_runner = null
 	assert_ne(RunCampaign.campaign_moment_due(GameState), "")
 
 
 func test_the_same_seed_draws_the_same_scene() -> void:
 	assert_true(_go_to("building"))
-	GameState.open_venue("VN10")
+	RunPurchases.open_venue(GameState, "VN10")
 	var first := RunCampaign.campaign_moment_due(GameState)
 	GameState.campaign_moment_open = ""
 	GameState.campaign_draw_day = -1
@@ -114,7 +114,7 @@ func test_the_same_seed_draws_the_same_scene() -> void:
 
 func test_a_colleague_speaks_is_remembered_and_fills_the_text() -> void:
 	assert_true(_go_to("building"))
-	GameState.open_venue("VN10")
+	RunPurchases.open_venue(GameState, "VN10")
 	GameState.office_location = Offices.CAPITOL
 	GameState.scene_colleagues["DS22"] = _colleague()
 	var party := DataDB.get_party(str(DataDB.player.get("party", "")))
@@ -128,7 +128,7 @@ func test_a_colleague_speaks_is_remembered_and_fills_the_text() -> void:
 
 func test_a_fund_cost_greys_the_choice_and_the_effects_apply() -> void:
 	assert_true(_go_to("building"))
-	GameState.open_venue("VN10")
+	RunPurchases.open_venue(GameState, "VN10")
 	GameState.scene_colleagues["DS22"] = _colleague()
 	var choice := {}
 	for row: Dictionary in EventEngine.choices_for(DataDB.event_choices, "EV131"):
@@ -159,7 +159,7 @@ func test_a_choice_that_needs_free_staff_is_hidden_without_them() -> void:
 
 func test_lending_a_staffer_turns_their_effects_off_for_the_weeks() -> void:
 	assert_true(_go_to("building"))
-	GameState.open_venue("VN10")
+	RunPurchases.open_venue(GameState, "VN10")
 	GameState.scene_colleagues["DS24"] = _colleague()
 	GameState.campaign_staff_hired = [CampaignStaff.hire(DataDB.campaign_staff[0])]
 	var done := RunEvents.apply_event_choice(GameState, "EV133", "B")
@@ -172,7 +172,7 @@ func test_lending_a_staffer_turns_their_effects_off_for_the_weeks() -> void:
 
 func test_the_chain_a_challenge_decides() -> void:
 	assert_true(_go_to("building"))
-	GameState.open_venue("VN10")
+	RunPurchases.open_venue(GameState, "VN10")
 	GameState.xp = 5000
 	var today := RunCampaign.campaign_today(GameState)
 	GameState.decision_log["DS15"] = {"day": today, "choice": "A"}
@@ -190,7 +190,7 @@ func test_the_chain_a_challenge_decides() -> void:
 
 func test_staff_found_by_a_chain_become_available() -> void:
 	assert_true(_go_to("building"))
-	GameState.open_venue("VN10")
+	RunPurchases.open_venue(GameState, "VN10")
 	GameState.decision_log["DS13"] = {"day": RunCampaign.campaign_today(GameState), "choice": "A"}
 	assert_true(bool(RunEvents.apply_event_choice(GameState, "EV123", "A")["ok"]))
 	assert_true(GameState.campaign_staff_unlocked.has("CS02"), "Dan can be hired now")
@@ -219,7 +219,7 @@ func test_the_new_state_survives_a_save() -> void:
 
 func test_a_van_speech_marks_van_speech_done() -> void:
 	assert_true(_go_to("building"))
-	GameState.open_venue("VN10")
+	RunPurchases.open_venue(GameState, "VN10")
 	GameState.xp = 5000
 	GameState.campaign_fund = 5000000
 	GameState.campaign_van_tier = 0

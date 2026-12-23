@@ -111,7 +111,7 @@ func _one_card(card_id: String) -> void:
 	GameState.start_new_run("PC02")
 	GameState.awaiting_new_game = false
 	_apply_style()
-	GameState.begin_level(LevelRunner.new(BattleSetup.expand_level(DataDB.get_level("LV04"))))
+	RunLevel.begin_level(GameState, LevelRunner.new(BattleSetup.expand_level(DataDB.get_level("LV04"))))
 	var vp2 := await _viewport()
 	var battle: Control = (load("res://scenes/battle/BattleScreen.tscn") as PackedScene).instantiate()
 	vp2.add_child(battle)
@@ -136,7 +136,7 @@ func _one_card(card_id: String) -> void:
 		_check(tag + "zoom back", _back_stats(vp2, zoom_back), ref_back)
 	_save(vp2, card_id + "_zoom")
 	vp2.queue_free()
-	GameState.end_level()
+	RunLevel.end_level(GameState)
 
 
 
@@ -147,9 +147,9 @@ func _apply_style() -> void:
 		var id := str(package["package_id"])
 		if not GameState.owned_cosmetic_packages.has(id):
 			GameState.owned_cosmetic_packages.append(id)
-		GameState.equip_cosmetic(CosmeticPieces.UI_STYLE, id)
+		RunPurchases.equip_cosmetic(GameState, CosmeticPieces.UI_STYLE, id)
 	else:
-		GameState.equip_cosmetic(CosmeticPieces.UI_STYLE, "")
+		RunPurchases.equip_cosmetic(GameState, CosmeticPieces.UI_STYLE, "")
 	UiStyle.forget()
 	Layout.apply_ui_style()
 

@@ -137,7 +137,7 @@ func _build_leverage_meter() -> void:
 
 
 func _start() -> void:
-	if not GameState.is_in_level():
+	if not RunLevel.is_in_level(GameState):
 		_fail()
 		return
 	_stage = GameState.level_runner.current_stage()
@@ -421,9 +421,9 @@ func _open_outcome() -> void:
 func _on_outcome_closed() -> void:
 	_banner.clear()
 	_messages.clear()
-	var level_over := GameState.finish_stage(LevelRunner.WON)
+	var level_over := RunLevel.finish_stage(GameState, LevelRunner.WON)
 	if level_over:
-		GameState.end_level()
+		RunLevel.end_level(GameState)
 		SceneChange.to(get_tree(), OFFICE_SCENE)
 	else:
 		StageRouting.go_to_next_stage(get_tree(), StageRouting.TRADE_SCENE)

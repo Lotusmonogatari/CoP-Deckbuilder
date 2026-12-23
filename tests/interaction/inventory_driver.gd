@@ -173,7 +173,7 @@ func _walk() -> void:
 		return
 	print("  used the second Coffee mid-stage; +1 energy now")
 	battle_inventory.close()
-	GameState.end_level()
+	RunLevel.end_level(GameState)
 
 
 ## Gives the player a Host National Booster Dinner, opens it from the Office

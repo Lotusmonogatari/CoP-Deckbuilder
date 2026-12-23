@@ -24,11 +24,11 @@ func before_each() -> void:
 	_body = Label.new()
 	_button = Button.new()
 	_presenter = OutcomePresenter.new(_panel, _title, _headline, _body, _button)
-	GameState.begin_level(LevelRunner.new(DataDB.playtest_level))
+	RunLevel.begin_level(GameState, LevelRunner.new(DataDB.playtest_level))
 
 
 func after_each() -> void:
-	GameState.end_level()
+	RunLevel.end_level(GameState)
 	_panel.free()
 	_title.free()
 	_headline.free()

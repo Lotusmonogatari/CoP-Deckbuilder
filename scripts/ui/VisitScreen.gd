@@ -88,11 +88,11 @@ func _fit_layout() -> void:
 
 
 func _start() -> void:
-	if not GameState.is_in_level():
+	if not RunLevel.is_in_level(GameState):
 		_fail()
 		return
 	_stage = GameState.level_runner.current_stage()
-	_visit = GameState.current_visit()
+	_visit = RunLevel.current_visit(GameState)
 	if _stage.is_empty() or _visit.is_empty():
 		_fail()
 		return
@@ -199,7 +199,7 @@ func _on_choice(letter: String) -> void:
 			_index = 0
 			_show_question()
 		else:
-			GameState.skip_member_visit()
+			RunLevel.skip_member_visit(GameState)
 			_leave_to_next_stage()
 		return
 	if _phase != "questions" or _answered:
@@ -253,9 +253,9 @@ func _on_outcome_closed() -> void:
 	_banner.clear()
 	_messages.clear()
 	# The visit itself cannot be lost; the fight that follows can.
-	var level_over := GameState.finish_stage(LevelRunner.WON)
+	var level_over := RunLevel.finish_stage(GameState, LevelRunner.WON)
 	if level_over:
-		GameState.end_level()
+		RunLevel.end_level(GameState)
 		SceneChange.to(get_tree(), OFFICE_SCENE)
 	else:
 		StageRouting.go_to_next_stage(get_tree(), StageRouting.VISIT_SCENE)

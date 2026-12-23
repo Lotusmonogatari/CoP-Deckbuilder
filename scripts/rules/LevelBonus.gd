@@ -4,7 +4,7 @@ extends RefCounted
 ##
 ## A level that is won also pays its own bonus: a range for each of Constituency support, Funds,
 ## Reputation, XP and Party support (the Levels tab's "Bonus Win Range" columns) and a range of standing
-## for each organization (its "Win ΔBOxx" columns). GameState._apply_level_bonus_win() rolls and pays them.
+## for each organization (its "Win ΔBOxx" columns). RunLevel._apply_level_bonus_win() rolls and pays them.
 ## Until now the briefing showed only each room's own rewards, so none of this was said first (Information
 ## Standard 1). This file is the one place that knows which columns are the bonus, so the preview and
 ## the payout read the same ones and cannot drift apart.

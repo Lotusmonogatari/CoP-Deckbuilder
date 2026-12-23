@@ -22,9 +22,9 @@ func _two_in(role: String) -> Array[String]:
 
 func test_a_role_holds_one_person_until_the_item_is_bought() -> void:
 	var ids := _two_in("Media Spokesperson")
-	assert_eq(GameState.hire_staff(ids[0]), "")
-	assert_ne(GameState.hire_staff(ids[1]), "", "no second place yet")
-	assert_eq(GameState.staff_in_role("Media Spokesperson").size(), 1)
+	assert_eq(RunStaffHire.hire_staff(GameState, ids[0]), "")
+	assert_ne(RunStaffHire.hire_staff(GameState, ids[1]), "", "no second place yet")
+	assert_eq(RunStaffHire.staff_in_role(GameState, "Media Spokesperson").size(), 1)
 
 
 func test_the_item_charges_xp_funds_and_reputation_and_adds_a_place() -> void:
@@ -39,7 +39,7 @@ func test_the_item_charges_xp_funds_and_reputation_and_adds_a_place() -> void:
 	assert_eq(GameState.xp, xp - 150)
 	assert_eq(int(GameState.meta["Funds"]), funds - 300000)
 	assert_eq(int(GameState.meta["Reputation"]), reputation - 15)
-	assert_eq(GameState.staff_slots(), 2)
+	assert_eq(RunStaffHire.staff_slots(GameState), 2)
 
 
 func test_it_is_refused_when_reputation_is_short_and_says_so() -> void:
@@ -47,7 +47,7 @@ func test_it_is_refused_when_reputation_is_short_and_says_so() -> void:
 	var result := RunStaffDay.buy_staff_slots(GameState, "SH35")
 	assert_false(result["ok"])
 	assert_string_contains(str(result["message"]), "Reputation")
-	assert_eq(GameState.staff_slots(), 1)
+	assert_eq(RunStaffHire.staff_slots(GameState), 1)
 	assert_eq(int(GameState.meta["Funds"]), 2000000, "nothing was charged")
 
 
@@ -65,25 +65,25 @@ func test_it_can_be_bought_up_to_the_balance_limit_and_no_more() -> void:
 func test_the_first_hire_is_primary_and_later_ones_are_extras() -> void:
 	RunStaffDay.buy_staff_slots(GameState, "SH35")
 	var ids := _two_in("Media Spokesperson")
-	GameState.hire_staff(ids[0])
-	assert_eq(GameState.hire_staff(ids[1]), "")
+	RunStaffHire.hire_staff(GameState, ids[0])
+	assert_eq(RunStaffHire.hire_staff(GameState, ids[1]), "")
 	assert_eq(str(GameState.staff_hired["Media Spokesperson"]["staff_id"]), ids[0])
-	assert_eq(GameState.staff_in_role("Media Spokesperson").size(), 2)
-	assert_false(bool(GameState.hired_member(ids[1])["primary"]))
-	assert_ne(GameState.hire_staff(ids[2]), "", "the role is full")
+	assert_eq(RunStaffHire.staff_in_role(GameState, "Media Spokesperson").size(), 2)
+	assert_false(bool(RunStaffHire.hired_member(GameState, ids[1])["primary"]))
+	assert_ne(RunStaffHire.hire_staff(GameState, ids[2]), "", "the role is full")
 
 
 func test_an_extra_pays_its_rank_reward_when_hired() -> void:
 	RunStaffDay.buy_staff_slots(GameState, "SH35")
 	var ids := _two_in("Policy Research Assistant")
-	GameState.hire_staff(ids[0])
+	RunStaffHire.hire_staff(GameState, ids[0])
 	var candidate := DataDB.get_staff(ids[1])
 	var rewards: Variant = candidate.get("tier_%d_reward" % int(candidate.get("starting_tier", 0)))
 	var target := ""
 	if rewards is Array and not (rewards as Array).is_empty():
 		target = str((rewards as Array)[0]["target"])
 	var before := int(GameState.booster_standing.get(target, 0))
-	GameState.hire_staff(ids[1])
+	RunStaffHire.hire_staff(GameState, ids[1])
 	if target.begins_with("BO"):
 		assert_ne(int(GameState.booster_standing.get(target, 0)), before, "the extra's reward landed")
 
@@ -91,38 +91,38 @@ func test_an_extra_pays_its_rank_reward_when_hired() -> void:
 func test_make_primary_swaps_who_every_scene_reads() -> void:
 	RunStaffDay.buy_staff_slots(GameState, "SH35")
 	var ids := _two_in("District Representative")
-	GameState.hire_staff(ids[0])
-	GameState.hire_staff(ids[1])
+	RunStaffHire.hire_staff(GameState, ids[0])
+	RunStaffHire.hire_staff(GameState, ids[1])
 	assert_eq(RunStaffDay.make_primary(GameState, ids[1]), "")
 	assert_eq(str(GameState.staff_hired["District Representative"]["staff_id"]), ids[1])
-	assert_true(bool(GameState.hired_member(ids[1])["primary"]))
-	assert_false(bool(GameState.hired_member(ids[0])["primary"]))
+	assert_true(bool(RunStaffHire.hired_member(GameState, ids[1])["primary"]))
+	assert_false(bool(RunStaffHire.hired_member(GameState, ids[0])["primary"]))
 
 
 func test_firing_the_primary_promotes_the_first_extra() -> void:
 	RunStaffDay.buy_staff_slots(GameState, "SH35")
 	var ids := _two_in("Media Spokesperson")
-	GameState.hire_staff(ids[0])
-	GameState.hire_staff(ids[1])
-	assert_eq(GameState.fire_staff_member(ids[0]), "")
+	RunStaffHire.hire_staff(GameState, ids[0])
+	RunStaffHire.hire_staff(GameState, ids[1])
+	assert_eq(RunStaffHire.fire_staff_member(GameState, ids[0]), "")
 	assert_eq(str(GameState.staff_hired["Media Spokesperson"]["staff_id"]), ids[1])
-	assert_eq(GameState.staff_in_role("Media Spokesperson").size(), 1)
-	assert_ne(GameState.hire_staff(ids[0]), "", "a fired candidate never returns")
+	assert_eq(RunStaffHire.staff_in_role(GameState, "Media Spokesperson").size(), 1)
+	assert_ne(RunStaffHire.hire_staff(GameState, ids[0]), "", "a fired candidate never returns")
 
 
 func test_firing_an_extra_leaves_the_primary_alone() -> void:
 	RunStaffDay.buy_staff_slots(GameState, "SH35")
 	var ids := _two_in("Media Spokesperson")
-	GameState.hire_staff(ids[0])
-	GameState.hire_staff(ids[1])
-	assert_eq(GameState.fire_staff_member(ids[1]), "")
+	RunStaffHire.hire_staff(GameState, ids[0])
+	RunStaffHire.hire_staff(GameState, ids[1])
+	assert_eq(RunStaffHire.fire_staff_member(GameState, ids[1]), "")
 	assert_eq(str(GameState.staff_hired["Media Spokesperson"]["staff_id"]), ids[0])
 
 
 func test_an_extra_can_be_upgraded_on_its_own() -> void:
 	RunStaffDay.buy_staff_slots(GameState, "SH35")
 	var ids := _two_in("Media Spokesperson")
-	GameState.hire_staff(ids[0])
+	RunStaffHire.hire_staff(GameState, ids[0])
 	var upgradable := ""
 	for id in ids.slice(1):
 		if int(DataDB.get_staff(id).get("highest_tier", 0)) > int(DataDB.get_staff(id).get("starting_tier", 0)):
@@ -131,31 +131,31 @@ func test_an_extra_can_be_upgraded_on_its_own() -> void:
 	if upgradable.is_empty():
 		pending("no extra with an upgrade in this role")
 		return
-	GameState.hire_staff(upgradable)
-	var before := int(GameState.hired_member(upgradable)["tier"])
-	assert_eq(GameState.upgrade_staff_member(upgradable), "")
-	assert_eq(int(GameState.hired_member(upgradable)["tier"]), before + 1)
+	RunStaffHire.hire_staff(GameState, upgradable)
+	var before := int(RunStaffHire.hired_member(GameState, upgradable)["tier"])
+	assert_eq(RunStaffHire.upgrade_staff_member(GameState, upgradable), "")
+	assert_eq(int(RunStaffHire.hired_member(GameState, upgradable)["tier"]), before + 1)
 
 
 func test_extras_and_slots_survive_a_save_round_trip() -> void:
 	RunStaffDay.buy_staff_slots(GameState, "SH35")
 	var ids := _two_in("Media Spokesperson")
-	GameState.hire_staff(ids[0])
-	GameState.hire_staff(ids[1])
+	RunStaffHire.hire_staff(GameState, ids[0])
+	RunStaffHire.hire_staff(GameState, ids[1])
 	var saved := JSON.to_native(JSON.from_native(GameState.to_save())) as Dictionary
 	GameState.start_new_run("PC01")
 	GameState.load_save(saved)
-	assert_eq(GameState.staff_slots(), 2)
-	assert_eq(GameState.staff_in_role("Media Spokesperson").size(), 2)
+	assert_eq(RunStaffHire.staff_slots(GameState), 2)
+	assert_eq(RunStaffHire.staff_in_role(GameState, "Media Spokesperson").size(), 2)
 	assert_eq(str(GameState.staff_hired["Media Spokesperson"]["staff_id"]), ids[0])
 
 
 func test_every_hired_person_may_speak_in_a_transition() -> void:
 	RunStaffDay.buy_staff_slots(GameState, "SH35")
 	var ids := _two_in("Media Spokesperson")
-	GameState.hire_staff(ids[0])
-	GameState.hire_staff(ids[1])
-	var speaking := GameState.all_hired_staff_ids()
+	RunStaffHire.hire_staff(GameState, ids[0])
+	RunStaffHire.hire_staff(GameState, ids[1])
+	var speaking := RunStaffHire.all_hired_staff_ids(GameState)
 	assert_true(speaking.has(ids[0]))
 	assert_true(speaking.has(ids[1]))
 
@@ -163,8 +163,8 @@ func test_every_hired_person_may_speak_in_a_transition() -> void:
 func test_a_new_run_forgets_extras_and_slots() -> void:
 	RunStaffDay.buy_staff_slots(GameState, "SH35")
 	var ids := _two_in("Media Spokesperson")
-	GameState.hire_staff(ids[0])
-	GameState.hire_staff(ids[1])
+	RunStaffHire.hire_staff(GameState, ids[0])
+	RunStaffHire.hire_staff(GameState, ids[1])
 	GameState.start_new_run("PC01")
-	assert_eq(GameState.staff_slots(), 1)
+	assert_eq(RunStaffHire.staff_slots(GameState), 1)
 	assert_true(GameState.staff_extra.is_empty())

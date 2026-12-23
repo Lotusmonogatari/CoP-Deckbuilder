@@ -40,5 +40,5 @@ func test_answering_the_visit_moves_the_patrons_standing() -> void:
 	assert_true(engine.setup({"visitors": GameState.level_runner.stages[0]["visitors"]}))
 	var before := int(GameState.booster_standing["BO05"])
 	var outcome := engine.answer("A")
-	GameState.apply_visitor_reward_entries(outcome["effects"])
+	RunMeta.apply_visitor_reward_entries(GameState, outcome["effects"])
 	assert_gt(int(GameState.booster_standing["BO05"]), before)

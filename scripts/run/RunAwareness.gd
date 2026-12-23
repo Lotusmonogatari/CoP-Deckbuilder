@@ -4,7 +4,6 @@ extends RefCounted
 ## Moved out of GameState.gd on 2026-12-23 (phase 2 of design/proposals/GAMESTATE_SPLIT_PLAN_2026-12-23.md). Nothing about how the game
 ## plays changed. The pure rules are Blunders and Accusations (scripts/rules/); every function here takes `gs`, the GameState autoload,
 ## because the meters and counters (awareness, gaffe_total, blunder_cards ...) and helpers like _move_xp and staff_blocks_left still live there.
-## GameState keeps one-line forwards with the same names.
 
 
 ## Both meters back to their starting values (Balance), for a fresh run.
@@ -82,14 +81,14 @@ static func spokesperson(gs: Node) -> Dictionary:
 	RunStaffDay.staff_ensure_day(gs)
 	var best := {}
 	for member: Dictionary in RunStaffPay.staff_members(gs):
-		if str(member["role"]) != DataDB.staff_role_for(DataDB.JOB_BLUNDERS) or gs.staff_blocks_left(str(member["staff_id"])) <= 0:
+		if str(member["role"]) != DataDB.staff_role_for(DataDB.JOB_BLUNDERS) or RunStaffHire.staff_blocks_left(gs, str(member["staff_id"])) <= 0:
 			continue
 		if best.is_empty() or int(member["tier"]) > int(best["tier"]):
 			best = member
 	if best.is_empty():
 		return {}
 	return {"staff_id": str(best["staff_id"]), "name": str(DataDB.get_staff(str(best["staff_id"])).get("name", "")), "tier": int(best["tier"]),
-		"price": gs.pc_price(Blunders.cancel_price(int(best["tier"])))}
+		"price": RunCapital.pc_price(gs, Blunders.cancel_price(int(best["tier"])))}
 
 
 ## What the first waiting Blunder! would cost in each meter now, with the floor applied: {district, national}.
@@ -120,7 +119,7 @@ static func resolve_blunder(gs: Node, cancel: bool) -> Dictionary:
 	(gs.blunder_cards as Array).remove_at(0)
 	var lost := {"district": 0, "national": 0}
 	if cancel:
-		gs._move_xp(-int(who["price"]))
+		RunMeta._move_xp(gs, -int(who["price"]))
 	else:
 		lost = loss_preview(gs)
 		apply_delta(gs, "district", -int(lost["district"]))

@@ -56,8 +56,8 @@ static func cards(look: Dictionary, on_hold: Callable, on_bailout: Callable, on_
 	credibility.name = "CredibilityCard"
 	var cred_column := credibility.get_node("Column") as VBoxContainer
 	cred_column.add_child(_small("CredibilityBody", Text.say("credibility.body")))
-	cred_column.add_child(_small("CredibilityValue", Text.say("credibility.value", {"value": GameState.credibility_now()})))
-	for segment: Dictionary in GameState.segment_rows():
+	cred_column.add_child(_small("CredibilityValue", Text.say("credibility.value", {"value": RunCapital.credibility_now(GameState)})))
+	for segment: Dictionary in RunCapital.segment_rows(GameState):
 		var id := str(segment["segment_id"])
 		cred_column.add_child(_small("Segment_" + id, Text.say("segments.line", {"name": str(segment["name"]), "value": int(segment["favorability"])})))
 		cred_column.add_child(_small("SegmentSuit_" + id, "%s · %s" % [Text.say("segments.suit", {"suit": str(segment["suit"])}),
@@ -73,9 +73,9 @@ static func cards(look: Dictionary, on_hold: Callable, on_bailout: Callable, on_
 	for meter: String in GameState.HOLD_METERS:
 		var key := "meter:" + meter
 		column.add_child(_small("MeterLine_" + meter.replace(" ", ""), Text.say("upkeep.meter_line",
-			{"name": _meter_name(meter), "value": _meter_value(meter), "fade": GameState.meter_fade(meter)})))
-		var why := GameState.hold_refusal(key)
-		var label := Text.say("upkeep.held") if GameState.decay_holds.has(key) else Text.say("upkeep.hold_button", {"cost": GameState.hold_price_of(key)})
+			{"name": _meter_name(meter), "value": _meter_value(meter), "fade": RunCapital.meter_fade(GameState, meter)})))
+		var why := RunCapital.hold_refusal(GameState, key)
+		var label := Text.say("upkeep.held") if GameState.decay_holds.has(key) else Text.say("upkeep.hold_button", {"cost": RunCapital.hold_price_of(GameState, key)})
 		column.add_child(_button("Hold_" + meter.replace(" ", ""), label, "" if GameState.decay_holds.has(key) else why, look, on_hold.bind(key)))
 	out.append(shore)
 	var touch := OfficeFrameStyles.card(look, Text.say("upkeep.touch_title"))
@@ -84,25 +84,25 @@ static func cards(look: Dictionary, on_hold: Callable, on_bailout: Callable, on_
 	touch_column.add_child(_small("TouchBlurb", Text.say("upkeep.touch_blurb")))
 	for booster: Dictionary in DataDB.boosters:
 		var id := str(booster.get("booster_id", ""))
-		if GameState.org_fade(id) <= 0 and not GameState.decay_holds.has("org:" + id):
+		if RunCapital.org_fade(GameState, id) <= 0 and not GameState.decay_holds.has("org:" + id):
 			continue
 		var key := "org:" + id
 		touch_column.add_child(_small("OrgLine_" + id, Text.say("upkeep.org_line",
-			{"name": str(booster.get("name_en", id)), "value": int(GameState.booster_standing.get(id, 0)), "fade": GameState.org_fade(id)})))
-		var label := Text.say("upkeep.held") if GameState.decay_holds.has(key) else Text.say("upkeep.hold_button", {"cost": GameState.hold_price_of(key)})
-		touch_column.add_child(_button("HoldOrg_" + id, label, "" if GameState.decay_holds.has(key) else GameState.hold_refusal(key), look, on_hold.bind(key)))
+			{"name": str(booster.get("name_en", id)), "value": int(GameState.booster_standing.get(id, 0)), "fade": RunCapital.org_fade(GameState, id)})))
+		var label := Text.say("upkeep.held") if GameState.decay_holds.has(key) else Text.say("upkeep.hold_button", {"cost": RunCapital.hold_price_of(GameState, key)})
+		touch_column.add_child(_button("HoldOrg_" + id, label, "" if GameState.decay_holds.has(key) else RunCapital.hold_refusal(GameState, key), look, on_hold.bind(key)))
 	out.append(touch)
 	var dues := OfficeFrameStyles.card(look, Text.say("upkeep.dues_title"))
 	dues.name = "DuesReliefCard"
 	var dues_column := dues.get_node("Column") as VBoxContainer
 	dues_column.add_child(_small("BailoutBlurb", Text.say("upkeep.bailout_blurb")))
-	dues_column.add_child(_button("DuesBailout", Text.say("upkeep.bailout_button", {"cost": GameState.bailout_price(), "yen": Levers.whole("dues_bailout_yen")}),
-		GameState.bailout_refusal(), look, on_bailout))
+	dues_column.add_child(_button("DuesBailout", Text.say("upkeep.bailout_button", {"cost": RunCapital.bailout_price(GameState), "yen": Levers.whole("dues_bailout_yen")}),
+		RunCapital.bailout_refusal(GameState), look, on_bailout))
 	dues_column.add_child(_small("CapBlurb", Text.say("upkeep.cap_blurb", {"ceiling": Levers.whole("funds_petition_ceiling")})))
 	dues_column.add_child(_button("CapCallParty", Text.say("upkeep.cap_party_button", {"support": Levers.whole("cap_call_party_support"),
-		"cost": GameState.cap_call_price(GameState.CAP_PARTY), "yen": Levers.whole("cap_call_yen")}), GameState.cap_call_refusal(GameState.CAP_PARTY), look, on_cap.bind(GameState.CAP_PARTY)))
+		"cost": RunCapital.cap_call_price(GameState, GameState.CAP_PARTY), "yen": Levers.whole("cap_call_yen")}), RunCapital.cap_call_refusal(GameState, GameState.CAP_PARTY), look, on_cap.bind(GameState.CAP_PARTY)))
 	dues_column.add_child(_button("CapCallFinance", Text.say("upkeep.cap_finance_button", {"standing": Levers.whole("cap_call_finance_standing"),
-		"cost": GameState.cap_call_price(GameState.CAP_FINANCE), "yen": Levers.whole("cap_call_finance_yen")}), GameState.cap_call_refusal(GameState.CAP_FINANCE), look, on_cap.bind(GameState.CAP_FINANCE)))
+		"cost": RunCapital.cap_call_price(GameState, GameState.CAP_FINANCE), "yen": Levers.whole("cap_call_finance_yen")}), RunCapital.cap_call_refusal(GameState, GameState.CAP_FINANCE), look, on_cap.bind(GameState.CAP_FINANCE)))
 	out.append(dues)
 	# Trim the deck (P21 phase E): remove one card for good, for Political Capital.
 	if on_trim.is_valid():
@@ -111,8 +111,8 @@ static func cards(look: Dictionary, on_hold: Callable, on_bailout: Callable, on_
 		var trim_column := trim.get_node("Column") as VBoxContainer
 		trim_column.add_child(_small("TrimBody", Text.say("trim.body")))
 		for card_id: String in GameState.deck:
-			var why := GameState.trim_refusal(card_id)
-			var label := Text.say("trim.row", {"name": str(DataDB.get_card(card_id).get("name_en", card_id)), "cost": GameState.trim_price()})
+			var why := RunCapital.trim_refusal(GameState, card_id)
+			var label := Text.say("trim.row", {"name": str(DataDB.get_card(card_id).get("name_en", card_id)), "cost": RunCapital.trim_price(GameState)})
 			trim_column.add_child(_button("Trim_" + card_id, label, why, look, on_trim.bind(card_id)))
 		out.append(trim)
 	return out

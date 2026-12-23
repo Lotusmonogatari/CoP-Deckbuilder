@@ -9,7 +9,7 @@ func before_each() -> void:
 	GameState.start_new_run("PC01")
 	GameState.awaiting_new_game = false
 	GameState.office_location = Offices.DISTRICT
-	GameState.open_venue("VN10")
+	RunPurchases.open_venue(GameState, "VN10")
 
 
 func after_each() -> void:

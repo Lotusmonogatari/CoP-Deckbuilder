@@ -19,7 +19,7 @@ func _run() -> void:
 		opponent["title"] = "Chief Political Correspondent of the National Media Group and Spokesperson for the Press Gallery"
 	for attempt in 3:
 		GameState.start_new_run("PC01")
-		GameState.begin_level(LevelRunner.new(BattleSetup.expand_level(DataDB.get_level("LV08"))))
+		RunLevel.begin_level(GameState, LevelRunner.new(BattleSetup.expand_level(DataDB.get_level("LV08"))))
 		var viewport := SubViewport.new()
 		viewport.size = Vector2i(1080, 1920)
 		viewport.disable_3d = true

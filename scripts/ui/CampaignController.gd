@@ -282,7 +282,7 @@ func _on_howto_next() -> void:
 
 ## Shows the phase banner that is due, if there is one and the player is not in a level. True when a banner went up.
 func show_banner_if_due() -> bool:
-	if GameState.is_in_level() or _banner_panel.visible or _banner_layer.visible:
+	if RunLevel.is_in_level(GameState) or _banner_panel.visible or _banner_layer.visible:
 		return false
 	var due := RunCampaign.campaign_banner_due(GameState)
 	if due.is_empty():

@@ -19,7 +19,7 @@ static func intro_lines(bill: Dictionary) -> Array[String]:
 	if not proponent.is_empty():
 		lines.append(Text.say("level_intro.bill_proponent", {
 			"bill": str(bill.get("bill_name", "")), "party": str(proponent.get("name", ""))}))
-	var own := GameState.own_party_id()
+	var own := RunParties.own_party_id(GameState)
 	for position: Dictionary in bill.get("positions", []):
 		if str(position.get("party_id", "")) != own:
 			continue

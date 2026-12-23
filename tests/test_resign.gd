@@ -38,9 +38,9 @@ func test_the_lines_come_from_the_balance_rows() -> void:
 
 
 func test_resigning_ends_the_run_and_stops_saving() -> void:
-	GameState.resign_run()
+	RunLevel.resign_run(GameState)
 	assert_true(GameState.awaiting_new_game, "nothing saves until a new run starts")
-	assert_false(GameState.is_in_level())
+	assert_false(RunLevel.is_in_level(GameState))
 
 
 func test_the_button_is_crimson_with_white_text() -> void:

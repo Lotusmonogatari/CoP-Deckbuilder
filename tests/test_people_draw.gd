@@ -70,8 +70,8 @@ func test_beginning_a_level_counts_everyone_seated() -> void:
 	var saved := GameState.faced_people.duplicate()
 	GameState.faced_people = {}
 	var stage := {"opponents": [{"opp_id": "OPX1"}, {"opp_id": "OPX2"}], "visitors": [{"visitor_id": "VIX1"}]}
-	GameState.record_faced(stage)
-	GameState.record_faced(stage)
+	RunLevel.record_faced(GameState, stage)
+	RunLevel.record_faced(GameState, stage)
 	assert_eq(int(GameState.faced_people["OPX1"]), 2)
 	assert_eq(int(GameState.faced_people["VIX1"]), 2)
 	GameState.faced_people = saved

@@ -560,7 +560,7 @@ func _build() -> void:
 	_management_button.text = Text.say("office.management")
 	_reputation_button.text = Text.say("office.reputation_and_results")
 	_start_button.text = Text.say(
-		"office.resume_level" if GameState.is_in_level() else "office.choose_level")
+		"office.resume_level" if RunLevel.is_in_level(GameState) else "office.choose_level")
 	_report.text = _report_text()
 	_refresh_resources()
 	_refresh_calendar()
@@ -727,7 +727,7 @@ func _refresh_calendar() -> void:
 		_promises_button.text = Text.say("office.promises_none" if none_owed else "office.promises", {"count": GameState.promises.size()})
 	if _week_button == null:
 		return
-	var mid_level := GameState.is_in_level()
+	var mid_level := RunLevel.is_in_level(GameState)
 	if RunCalendar.in_weekend(GameState):
 		_week_button.text = Text.say("office.go_home")
 		_week_button.visible = not mid_level
@@ -787,7 +787,7 @@ func _today() -> int:
 
 
 func _check_new_day() -> void:
-	if _building or _day_seen < 0 or _today() == _day_seen or GameState.is_in_level():
+	if _building or _day_seen < 0 or _today() == _day_seen or RunLevel.is_in_level(GameState):
 		return
 	for child in get_children():
 		if child is Overlay and (child as Overlay).visible:
@@ -799,7 +799,7 @@ func _check_new_day() -> void:
 
 
 func _check_week_over() -> void:
-	if _building or _week_over_panel.visible or GameState.is_in_level() or not RunCalendar.work_week_is_full(GameState):
+	if _building or _week_over_panel.visible or RunLevel.is_in_level(GameState) or not RunCalendar.work_week_is_full(GameState):
 		return
 	for child in get_children():
 		if child is Overlay and child != _week_over_panel and (child as Overlay).visible:
@@ -869,7 +869,7 @@ func _apply_ui_style_veils() -> void:
 
 
 func _show_week_over_if_due() -> void:
-	if GameState.is_in_level() or not RunCalendar.work_week_is_full(GameState):
+	if RunLevel.is_in_level(GameState) or not RunCalendar.work_week_is_full(GameState):
 		return
 	# Cameron (2026-12-03): the pop-up opens straight on the End of Week Payments; the title, the "work week is over" line and the
 	# "if you pay dues and go home" heading are gone (the tag says "Week's end" and the two buttons are the choice).
@@ -958,7 +958,7 @@ func _on_work_weekend() -> void:
 ## The next campaign card that is owed, if any: the Candidate Selection Committee's decision on the day Campaign Open comes, the end of the run
 ## on an Election Day the player was not selected for or does not stand in, and a poll when one is due. True when a card went up.
 func _show_campaign_card_if_due() -> bool:
-	if GameState.is_in_level() or _campaign_card_panel == null:
+	if RunLevel.is_in_level(GameState) or _campaign_card_panel == null:
 		return false
 	var cycle := RunCampaign.selection_due(GameState)
 	if not cycle.is_empty():
@@ -993,7 +993,7 @@ func _show_directive_if_unseen() -> bool:
 	RunDirective.ensure_weekly_directive(GameState)
 	# Real-click tests switch the card off with COP_NO_DIRECTIVE_CARD (some of them turn chance events on, and the card would stand in
 	# front of the scene they are about); directive_card_test turns it on.
-	if GameState.is_in_level() or _directive_panel == null or not RunDirective.weekly_directive_unseen(GameState) or OS.has_environment("COP_NO_DIRECTIVE_CARD"):
+	if RunLevel.is_in_level(GameState) or _directive_panel == null or not RunDirective.weekly_directive_unseen(GameState) or OS.has_environment("COP_NO_DIRECTIVE_CARD"):
 		return false
 	var view := RunDirective.weekly_directive_view(GameState)
 	if RunDirective.weekly_directive_cue_unseen(GameState):
@@ -1038,7 +1038,7 @@ func _on_directive_read() -> void:
 ## The first waiting Blunder! (P21 phase B), as a card: what it costs, and a button to have a Media Spokesperson handle it (with its price in PC and why not,
 ## when it cannot be asked), or to take it. True when a card went up.
 func _show_blunder_if_any() -> bool:
-	if GameState.is_in_level() or _blunder_panel == null or GameState.blunder_cards.is_empty():
+	if RunLevel.is_in_level(GameState) or _blunder_panel == null or GameState.blunder_cards.is_empty():
 		return false
 	var loss := RunAwareness.loss_preview(GameState)
 	var body: Array[Control] = [UiKit.line(Text.say("blunder.body", {"amount": maxi(int(loss["district"]), int(loss["national"]))}))]
@@ -1087,7 +1087,7 @@ func _on_blunder_card_done() -> void:
 ## with its price (a grey button says why it cannot be pressed). True when a card went up.
 func _show_accusation_if_any() -> bool:
 	# Real-click tests switch the card off with COP_NO_ACCUSATION_CARD (a low Reputation queues one at every week's end); only accusation_card_test turns it on.
-	if GameState.is_in_level() or _accusation_panel == null or OS.has_environment("COP_NO_ACCUSATION_CARD") or RunAccusations.accusation_next(GameState).is_empty():
+	if RunLevel.is_in_level(GameState) or _accusation_panel == null or OS.has_environment("COP_NO_ACCUSATION_CARD") or RunAccusations.accusation_next(GameState).is_empty():
 		return false
 	var view := RunAccusations.accusation_view(GameState)
 	var is_rumor := str(view["kind"]) == Accusations.RUMOR
@@ -1283,7 +1283,7 @@ func _on_open_optional(event_id: String) -> void:
 
 ## Optional scenes whose window closed unopened apply their penalty and are told here, once, as one card (phase 4). True when shown.
 func _show_lapses_if_any() -> bool:
-	if GameState.is_in_level() or OS.has_environment("COP_NO_RANDOM_EVENTS"):
+	if RunLevel.is_in_level(GameState) or OS.has_environment("COP_NO_RANDOM_EVENTS"):
 		return false
 	var told := RunScenes.apply_scene_lapses(GameState)
 	if told.is_empty():
@@ -1356,7 +1356,7 @@ func _picture_row(art_id: String) -> Control:
 ## A follow-up a choice scheduled (2026-10-31) arrives first, once its time has
 ## come. True when one was shown.
 func _show_followup_if_due() -> bool:
-	if GameState.is_in_level():
+	if RunLevel.is_in_level(GameState):
 		return false
 	var event_id := RunPromises.take_due_followup(GameState)
 	if event_id.is_empty():
@@ -1368,7 +1368,7 @@ func _show_followup_if_due() -> bool:
 ## A level, stage or vote that an answered Decision! scene started (phase 3): its briefing opens, and Back leaves it waiting for
 ## the next time the Office opens. True when one was shown.
 func _show_activation_if_pending() -> bool:
-	if GameState.is_in_level() or OS.has_environment("COP_NO_RANDOM_EVENTS"):
+	if RunLevel.is_in_level(GameState) or OS.has_environment("COP_NO_RANDOM_EVENTS"):
 		return false
 	var next := RunScenes.next_activation(GameState)
 	if next.is_empty():
@@ -1383,7 +1383,7 @@ func _show_dated_event_if_due() -> bool:
 	# say) must not open it again underneath (tester report, 2026-12-02).
 	if _moved_panel != null and _moved_panel.visible:
 		return true
-	if GameState.is_in_level() or OS.has_environment("COP_NO_RANDOM_EVENTS"):
+	if RunLevel.is_in_level(GameState) or OS.has_environment("COP_NO_RANDOM_EVENTS"):
 		return false
 	var event_id := RunScenes.due_dated_event(GameState)
 	if event_id.is_empty():
@@ -1403,7 +1403,7 @@ func _show_dated_event_if_due() -> bool:
 
 ## A random event may arrive now (never while a choice about the week is pending).
 func _show_random_event_if_due() -> void:
-	if GameState.is_in_level() or RunCalendar.work_week_is_full(GameState):
+	if RunLevel.is_in_level(GameState) or RunCalendar.work_week_is_full(GameState):
 		return
 	var event_id := RunEvents.roll_random_event(GameState)
 	if not event_id.is_empty():
@@ -1796,7 +1796,7 @@ func _dues_report_rows(report: Dictionary) -> Array[Control]:
 
 
 ## A crisis trigger firing or resolving since the last time the player was
-## here (GameState.finish_stage()'s own edge-checks) — one popup, one line
+## here (RunLevel.finish_stage()'s own edge-checks) — one popup, one line
 ## per event, shown once and then forgotten so it can never appear twice.
 ## Promises owed (2026-10-31): each with who it is for, what it owes and when
 ## it falls due, and a Keep button (greyed with the reason when it cannot be
@@ -1910,20 +1910,20 @@ func _show_trigger_alerts_if_any() -> void:
 
 
 ## The app was closed and reopened while a level was still in progress —
-## the only way the Office is ever reached with GameState.is_in_level()
+## the only way the Office is ever reached with RunLevel.is_in_level()
 ## still true, since normal play never returns here until a level actually
 ## concludes (every intermediate stage of a multi-stage level routes
 ## straight to the next one, never back through here). A forced choice,
 ## not the old silent auto-resume (Cameron, 2026-10-04): Resume picks up
 ## exactly where the saved stage left off, the same scene change the Start
 ## button's own "Resume the level" label already led to; Abandon throws
-## the attempt away (GameState.abandon_level()) without recording a win or
+## the attempt away (RunLevel.abandon_level()) without recording a win or
 ## a loss, and the level goes right back to being just another choice in
 ## the Levels panel. Called after _show_trigger_alerts_if_any() so, on the
 ## rare run where both apply, this one ends up the frontmost panel — the
 ## more urgent of the two decisions.
 func _show_resume_choice_if_in_level() -> void:
-	if not GameState.is_in_level():
+	if not RunLevel.is_in_level(GameState):
 		return
 
 	var rows: Array[Control] = []
@@ -1948,9 +1948,9 @@ func _show_resume_choice_if_in_level() -> void:
 ## one panel, one button, and the special level begins. Called last, so it is
 ## the frontmost panel when alerts are showing too.
 func _show_forced_special_if_due() -> void:
-	if GameState.is_in_level():
+	if RunLevel.is_in_level(GameState):
 		return
-	var level := GameState.take_forced_special()
+	var level := RunCrisis.take_forced_special(GameState)
 	if level.is_empty():
 		return
 	var rows: Array[Control] = []
@@ -1977,7 +1977,7 @@ func _on_resume_level_chosen() -> void:
 
 
 func _on_abandon_level_chosen() -> void:
-	GameState.abandon_level()
+	RunLevel.abandon_level(GameState)
 	_resume_choice_panel.close()
 	SaveManager.autosave()
 	_build()
@@ -2491,7 +2491,7 @@ func _adopt_chosen_style() -> void:
 		func(owned: String) -> bool: return UiStyles.style_of(DataDB.get_cosmetic_package(owned)).is_empty()))
 	if not package_id.is_empty():
 		GameState.owned_cosmetic_packages.append(package_id)
-	GameState.equip_cosmetic(CosmeticPieces.UI_STYLE, package_id)
+	RunPurchases.equip_cosmetic(GameState, CosmeticPieces.UI_STYLE, package_id)
 	Layout.apply_ui_style()
 
 
@@ -2811,10 +2811,10 @@ func _show_parties() -> void:
 ## opens its allies and rivals.
 func _party_cards(look: Dictionary) -> Array[Control]:
 	var rows: Array[Control] = [_ground_line(Text.say("party_opinion.blurb"), look)]
-	var own := GameState.own_party_id()
+	var own := RunParties.own_party_id(GameState)
 	for party: Dictionary in DataDB.parties:
 		var party_id := str(party.get("party_id", ""))
-		var detail := GameState.party_opinion_detail(party_id)
+		var detail := RunParties.party_opinion_detail(GameState, party_id)
 		var card := OfficeFrameStyles.card(look)
 		card.name = "PartyCard_" + party_id
 		var box := card.get_node("Column") as VBoxContainer
@@ -2860,7 +2860,7 @@ func _show_party_detail(party_id: String) -> void:
 		if str(row.get("party_id", "")) == party_id:
 			party = row
 	var colour := PartyDisplay.color_for(party)
-	var detail := GameState.party_opinion_detail(party_id)
+	var detail := RunParties.party_opinion_detail(GameState, party_id)
 	var groups := PartyAllies.groups(detail["contributions"])
 	var names := BattleSetup.booster_names()
 	var look := OfficeFrameStyles.look()
@@ -3031,22 +3031,22 @@ func _overview_cards(look: Dictionary) -> Array[Control]:
 
 ## The Upkeep tab's buttons (P21 phase A): each buys, then draws the tab again.
 func _on_upkeep_hold(key: String) -> void:
-	GameState.buy_hold(key)
+	RunCapital.buy_hold(GameState, key)
 	_after_upkeep()
 
 
 func _on_upkeep_bailout() -> void:
-	GameState.buy_bailout()
+	RunCapital.buy_bailout(GameState)
 	_after_upkeep()
 
 
 func _on_upkeep_cap(kind: String) -> void:
-	GameState.buy_cap_call(kind)
+	RunCapital.buy_cap_call(GameState, kind)
 	_after_upkeep()
 
 
 func _on_upkeep_trim(card_id: String) -> void:
-	GameState.trim_deck(card_id)
+	RunCapital.trim_deck(GameState, card_id)
 	_after_upkeep()
 
 
@@ -3288,7 +3288,7 @@ func _build_menus() -> void:
 
 func _resign() -> void:
 	Haptics.confirm()
-	GameState.resign_run()
+	RunLevel.resign_run(GameState)
 	SceneChange.to(get_tree(), StageRouting.RESIGN_SCENE)
 
 
@@ -3552,7 +3552,7 @@ func _cosmetic_package_row(package: Dictionary) -> Control:
 
 
 func _on_buy_cosmetic_package(package_id: String) -> void:
-	var refusal := GameState.buy_cosmetic_package(package_id)
+	var refusal := RunPurchases.buy_cosmetic_package(GameState, package_id)
 	if refusal.is_empty():
 		SaveManager.autosave()
 		_refresh_resources()
@@ -3619,7 +3619,7 @@ func _cosmetics_equip_button(label: String, is_active: bool, slot: String, packa
 
 
 func _on_equip_cosmetic(slot: String, package_id: String) -> void:
-	GameState.equip_cosmetic(slot, package_id)
+	RunPurchases.equip_cosmetic(GameState, slot, package_id)
 	SaveManager.autosave()
 	# PlaceholderArt only re-reads its art on its OWN property setters, and
 	# nothing else here ever re-sets _background's — without this, equipping
@@ -3751,7 +3751,7 @@ func _open_marketplace() -> void:
 
 ## At the Funds limit (or above it) the Market says what the limit does (panel P4, item 3; Cameron's wording).
 func _market_wants_limit_note() -> bool:
-	return int(GameState.meta.get("Funds", 0)) >= GameState.funds_limit()
+	return int(GameState.meta.get("Funds", 0)) >= RunMeta.funds_limit(GameState)
 
 
 func _market_limit_card(look: Dictionary) -> Control:
@@ -3901,7 +3901,7 @@ func _style_swatch(style: String) -> Control:
 
 
 func _on_buy_style(package_id: String) -> void:
-	var refusal := GameState.buy_cosmetic_package(package_id)
+	var refusal := RunPurchases.buy_cosmetic_package(GameState, package_id)
 	if refusal.is_empty():
 		SaveManager.autosave()
 		_refresh_resources()
@@ -3911,7 +3911,7 @@ func _on_buy_style(package_id: String) -> void:
 ## Switches style ("" = Living Office). The look is read as a screen builds, so the Office is
 ## rebuilt from the saved run: nothing in the save changes but the equipped slot.
 func _on_use_style(package_id: String) -> void:
-	GameState.equip_cosmetic(CosmeticPieces.UI_STYLE, package_id)
+	RunPurchases.equip_cosmetic(GameState, CosmeticPieces.UI_STYLE, package_id)
 	SaveManager.autosave()
 	Layout.apply_ui_style()
 	get_tree().reload_current_scene.call_deferred()
@@ -4339,7 +4339,7 @@ func _modifier_row(modifier: Dictionary, names: Dictionary, stage_names: Diction
 	if not ModifierEffects.is_implemented(modifier):
 		box.add_child(UiKit.line(Text.say("office.not_active_yet"), "SmallLabel"))
 
-	var refusal := GameState.backing_refusal(modifier)
+	var refusal := RunPurchases.backing_refusal(GameState, modifier)
 	box.add_child(UiKit.action_button(Text.say("office.take_backing"), refusal,
 		_on_buy_modifier.bind(mod_id)))
 	if not booster.is_empty():
@@ -4374,7 +4374,7 @@ func _cost_line(modifier: Dictionary) -> String:
 
 
 func _on_buy_modifier(mod_id: String) -> void:
-	_after_spending(GameState.buy_modifier(mod_id), _show_backing)
+	_after_spending(RunPurchases.buy_modifier(GameState, mod_id), _show_backing)
 
 
 ## The Recruitment shop: one hired staff member per role, paid from Funds.
@@ -4384,7 +4384,7 @@ func _on_buy_modifier(mod_id: String) -> void:
 ## button, for anyone fired earlier this run (GameState.staff_fired); a
 ## filled role shows who is there, the upgrade to their next tier where one
 ## exists, and a Fire button that asks first (it costs a severance and can't
-## be undone — see GameState.hire_staff()/upgrade_staff()/fire_staff() and
+## be undone — see RunStaffHire.hire_staff()/upgrade_staff()/fire_staff() and
 ## design/proposals/staff_firing.md).
 func _show_staff() -> void:
 	_show_management_tab("staff")
@@ -4394,13 +4394,13 @@ func _show_staff() -> void:
 ## Hiring, upgrading or firing refreshes the tab behind it and puts this pop-up away.
 func _show_staff_candidates(role: String) -> void:
 	var rows: Array[Control] = []
-	rows.append(UiKit.line(Text.say("office.staff_blurb") if GameState.staff_slots() <= 1
-		else Text.say("office.staff_blurb_places", {"places": GameState.staff_slots()})))
+	rows.append(UiKit.line(Text.say("office.staff_blurb") if RunStaffHire.staff_slots(GameState) <= 1
+		else Text.say("office.staff_blurb_places", {"places": RunStaffHire.staff_slots(GameState)})))
 	rows.append(UiKit.line(Text.say("office.funds",
 		{"count": int(GameState.meta.get("Funds", 0))}), "HeaderLabel"))
 	for candidate: Dictionary in DataDB.get_staff_by_role(role):
 		# Someone who resigned never comes back (Cameron, 2026-11-16).
-		if GameState.hired_member(str(candidate.get("staff_id", ""))).is_empty() \
+		if RunStaffHire.hired_member(GameState, str(candidate.get("staff_id", ""))).is_empty() \
 				and not bool(GameState.staff_quit.get(str(candidate.get("staff_id", "")), false)):
 			rows.append(_staff_candidate_row(candidate))
 	_staff_panel.open_card({"tag": Text.say("popup.tag_hire"), "title": role, "body": rows})
@@ -4446,7 +4446,7 @@ func _show_staff_profile(staff_id: String) -> void:
 	if candidate.is_empty():
 		return
 	var role := str(candidate.get("role", ""))
-	var hired: Dictionary = GameState.hired_member(staff_id)
+	var hired: Dictionary = RunStaffHire.hired_member(GameState, staff_id)
 	var is_hired := not hired.is_empty()
 	var current_tier := int(hired.get("tier", 0)) if is_hired else -1
 	var look := OfficeFrameStyles.look()
@@ -4512,13 +4512,13 @@ func _show_staff_profile(staff_id: String) -> void:
 		thank.name = "ThankButton"
 		loyalty_column.add_child(_dress_profile_button(thank, look))
 		# Political Capital sinks (P21 phase E): Mentoring cancels this week's unpaid-wage Loyalty loss; a pep talk gives Loyalty.
-		var mentor := UiKit.effect_button(Text.say("staff.mentoring"), Text.say("staff.mentoring_effect", {"price": GameState.mentoring_price()}),
-			GameState.mentoring_refusal(staff_id), _on_mentor_staff.bind(staff_id))
+		var mentor := UiKit.effect_button(Text.say("staff.mentoring"), Text.say("staff.mentoring_effect", {"price": RunStaffHire.mentoring_price(GameState)}),
+			RunStaffHire.mentoring_refusal(GameState, staff_id), _on_mentor_staff.bind(staff_id))
 		mentor.name = "MentoringButton"
 		loyalty_column.add_child(_dress_profile_button(mentor, look))
 		var pep := UiKit.effect_button(Text.say("staff.pep_talk"), Text.say("staff.pep_talk_effect",
-			{"price": GameState.pep_talk_price(), "count": Levers.whole("pep_talk_loyalty")}),
-			GameState.pep_talk_refusal(staff_id), _on_pep_talk_staff.bind(staff_id))
+			{"price": RunStaffHire.pep_talk_price(GameState), "count": Levers.whole("pep_talk_loyalty")}),
+			RunStaffHire.pep_talk_refusal(GameState, staff_id), _on_pep_talk_staff.bind(staff_id))
 		pep.name = "PepTalkButton"
 		loyalty_column.add_child(_dress_profile_button(pep, look))
 		rows.append(loyalty)
@@ -4765,8 +4765,8 @@ func _on_raise_pay(staff_id: String) -> void:
 
 
 func _on_mentor_staff(staff_id: String) -> void:
-	var at_risk := GameState.staff_wage_at_risk(staff_id)
-	var why := GameState.mentor(staff_id)
+	var at_risk := RunStaffHire.staff_wage_at_risk(GameState, staff_id)
+	var why := RunStaffHire.mentor(GameState, staff_id)
 	_after_spending(why, _show_staff_profile.bind(staff_id))
 	if not why.is_empty():
 		return
@@ -4780,7 +4780,7 @@ func _on_mentor_staff(staff_id: String) -> void:
 
 
 func _on_pep_talk_staff(staff_id: String) -> void:
-	_after_spending(GameState.pep_talk(staff_id), _show_staff_profile.bind(staff_id))
+	_after_spending(RunStaffHire.pep_talk(GameState, staff_id), _show_staff_profile.bind(staff_id))
 
 
 func _on_thank_staff(staff_id: String) -> void:
@@ -4789,23 +4789,23 @@ func _on_thank_staff(staff_id: String) -> void:
 
 func _on_profile_hire(staff_id: String) -> void:
 	_staff_profile_panel.close()
-	_after_spending(GameState.hire_staff(staff_id), _show_staff)
+	_after_spending(RunStaffHire.hire_staff(GameState, staff_id), _show_staff)
 
 
 ## Why this candidate cannot be hired now, in words, or "": the place and the
-## price both count (the slot rule lives in GameState.hire_staff()).
+## price both count (the slot rule lives in RunStaffHire.hire_staff()).
 func _hire_refusal(candidate: Dictionary) -> String:
 	var staff_id := str(candidate.get("staff_id", ""))
-	var members := GameState.staff_in_role(str(candidate.get("role", "")))
-	if members.size() >= GameState.staff_slots():
-		return Text.say("office.staff_slots_full") if GameState.staff_slots() > 1 else Text.say("shop.already_yours")
+	var members := RunStaffHire.staff_in_role(GameState, str(candidate.get("role", "")))
+	if members.size() >= RunStaffHire.staff_slots(GameState):
+		return Text.say("office.staff_slots_full") if RunStaffHire.staff_slots(GameState) > 1 else Text.say("shop.already_yours")
 	return Ledger.staff_hire_refusal(candidate, {}, bool(GameState.staff_fired.get(staff_id, false)),
 		int(GameState.meta.get("Funds", 0)), GameState.staff_recruitment_tier, Text.phrase())
 
 
 func _on_profile_upgrade(staff_id: String) -> void:
 	_staff_profile_panel.close()
-	_after_spending(GameState.upgrade_staff_member(staff_id), _show_staff)
+	_after_spending(RunStaffHire.upgrade_staff_member(GameState, staff_id), _show_staff)
 
 
 func _on_profile_make_primary(staff_id: String) -> void:
@@ -4822,7 +4822,7 @@ func _confirm_fire_staff(staff_id: String, candidate: Dictionary) -> void:
 		"name": candidate.get("name", candidate.get("staff_id", "")),
 		"cost": Ledger.staff_firing_cost(candidate),
 	}))]
-	var allies := StaffLoyalty.allies(candidate, int(GameState.hired_member(staff_id).get("tier", 0)))
+	var allies := StaffLoyalty.allies(candidate, int(RunStaffHire.hired_member(GameState, staff_id).get("tier", 0)))
 	var ally_names: Array[String] = []
 	for organization: String in allies.keys():
 		ally_names.append(str(DataDB.get_booster(organization).get("name_en", organization)))
@@ -4832,7 +4832,7 @@ func _confirm_fire_staff(staff_id: String, candidate: Dictionary) -> void:
 
 
 func _on_fire_staff_confirmed() -> void:
-	_after_spending(GameState.fire_staff_member(_firing_role), _show_staff)
+	_after_spending(RunStaffHire.fire_staff_member(GameState, _firing_role), _show_staff)
 
 
 ## What the level ahead is worth, before committing to it.
@@ -4948,7 +4948,7 @@ func _show_travel(mode: String = "") -> void:
 			rows.append(UiKit.line(Text.say("travel.promise_warning", {"what": RunPromises.promise_what(GameState, promise),
 				"place": TravelText.place_name(GameState.office_location), "count": Promises.hours_left(promise, GameState.time_units)})))
 	# A crisis level waiting at the other office is named, so the trip is not a surprise.
-	for trigger: String in GameState.due_special_levels():
+	for trigger: String in RunCrisis.due_special_levels(GameState):
 		var waiting := SpecialLevels.level_for(trigger, DataDB.levels)
 		if not waiting.is_empty() and Offices.normalize(waiting.get("location")) == destination:
 			rows.append(UiKit.line(Text.say("travel.level_waiting", {
@@ -4984,7 +4984,7 @@ func _show_travel_page() -> void:
 	there.name = "TravelDestinationCard"
 	var column := there.get_node("Column") as VBoxContainer
 	# A crisis level waiting at the other office is named, so the trip is not a surprise.
-	for trigger: String in GameState.due_special_levels():
+	for trigger: String in RunCrisis.due_special_levels(GameState):
 		var waiting := SpecialLevels.level_for(trigger, DataDB.levels)
 		if not waiting.is_empty() and Offices.normalize(waiting.get("location")) == destination:
 			column.add_child(UiKit.line(Text.say("travel.level_waiting", {
@@ -5103,7 +5103,7 @@ func _show_levels() -> void:
 			rows.append(_request_row(patron_id))
 
 	# Special levels that have come due sit above everything else.
-	var due_rows := GameState.due_special_level_rows()
+	var due_rows := RunCrisis.due_special_level_rows(GameState)
 	if not due_rows.is_empty():
 		rows.append(_search_heading(UiKit.heading(Text.say("office.special_levels_heading"))))
 		for special: Dictionary in due_rows:
@@ -5242,7 +5242,7 @@ func _open_request(patron_bill_id: String, replace: String, with_id: String) -> 
 ## (component plan 4.1, 2026-11-03): the same line the Floor Vote screen shows.
 func _readiness_line(bill: Dictionary) -> Control:
 	var line := UiKit.line(RequestLines.readiness_line(bill, DataDB.vote_influence_triggers,
-		GameState.effective_meta(), GameState.booster_standing,
+		RunParties.effective_meta(GameState), GameState.booster_standing,
 		Levers.whole("vote_influence_default_threshold")), "SmallLabel")
 	line.name = "InfluenceReadiness"
 	return line
@@ -5462,7 +5462,7 @@ func _level_row_plain(level: Dictionary) -> Control:
 		place_line = "%s · %s" % [place_line, Text.say("office.level_travel_line", {"count": trip_hours})]
 	box.add_child(UiKit.line(place_line, "SmallLabel"))
 	# A sponsored bill with a deadline says by when it must be moved (2026-12-17).
-	var deadline_day := GameState.level_deadline_day(str(level.get("level_id", "")))
+	var deadline_day := RunLevel.level_deadline_day(GameState, str(level.get("level_id", "")))
 	if deadline_day >= 0:
 		box.add_child(UiKit.line(Text.say("office.level_deadline", {"date": WeekCalendar.date_label(deadline_day)}), "SmallLabel"))
 	# A level with a tipped room says so (P16).
@@ -5519,7 +5519,7 @@ func _level_row_plain(level: Dictionary) -> Control:
 ## Spends XP to unlock a level, then rebuilds the panel so the price and what
 ## is left are current — the same shape as every other purchase here.
 func _on_unlock_level(level_id: String) -> void:
-	_after_spending(GameState.unlock_level(level_id), _show_levels)
+	_after_spending(RunPurchases.unlock_level(GameState, level_id), _show_levels)
 
 
 func _on_level_chosen(level: Dictionary) -> void:
@@ -5576,7 +5576,7 @@ func _room_tips(expanded: Dictionary) -> Dictionary:
 ## Start: choose a level — or, when a saved run stopped between the stages
 ## of one, go straight back into it.
 func _on_start_pressed() -> void:
-	if GameState.is_in_level():
+	if RunLevel.is_in_level(GameState):
 		SceneChange.to(get_tree(), StageRouting.scene_for(GameState.level_runner.current_stage()))
 		return
 	_show_levels()
@@ -5658,7 +5658,7 @@ func _on_start() -> void:
 
 	# The runner is handed over rather than rebuilt, so the level keeps its
 	# place and its carried buffs as the battle screen moves through it.
-	GameState.begin_level(runner)
+	RunLevel.begin_level(GameState, runner)
 
 	# A hired staff member with a written line for this level gets one beat
 	# to say it before the level begins (2026-09-27) — skipped entirely when

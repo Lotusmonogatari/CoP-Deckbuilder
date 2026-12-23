@@ -7,7 +7,7 @@ extends RefCounted
 
 ## Whether the player may step out now: one of VenueRules's reason codes (VenueRules.OPEN when they may).
 static func step_out_state(gs: Node) -> String:
-	return VenueRules.step_out_state(gs.is_in_level(), RunCalendar.work_hours_left(gs))
+	return VenueRules.step_out_state(RunLevel.is_in_level(gs), RunCalendar.work_hours_left(gs))
 
 
 ## Why Step out cannot be used now, as a sentence; "" when it can.
@@ -100,7 +100,7 @@ static func venue_limit(gs: Node) -> int:
 ## What the lines' conditions, dates and seasons read today.
 static func venue_context(gs: Node) -> Dictionary:
 	return {"today": venue_today(gs), "month": gs.current_month(), "seasons": DataDB.rules.get("seasons", {}),
-		"meta": gs.effective_meta(), "laws": RunStance.law_statuses(gs), "staff_hired": gs.staff_hired, "heard": gs.venue_heard_once}
+		"meta": RunParties.effective_meta(gs), "laws": RunStance.law_statuses(gs), "staff_hired": gs.staff_hired, "heard": gs.venue_heard_once}
 
 
 ## How many Text rows each hint kind and suit has, {"stage_suit.earnest": 3, ...}, counted from the Text tab.
@@ -214,9 +214,9 @@ static func venue_visit(gs: Node, venue_id: String) -> Dictionary:
 	var cost := VenueRules.visit_cost(activity)
 	gs.spend_hours(venue_walk_hours(gs, venue_id) + int(cost["hours"]))
 	if int(cost["funds"]) > 0:
-		gs._apply_meta_reward("Funds", -int(cost["funds"]))
+		RunMeta._apply_meta_reward(gs, "Funds", -int(cost["funds"]))
 	if int(cost["xp"]) > 0:
-		gs._move_xp(-int(cost["xp"]))
+		RunMeta._move_xp(gs, -int(cost["xp"]))
 	venue_day(gs, venue_id)
 	return {"ok": true, "reason": ""}
 
@@ -266,7 +266,7 @@ static func desk_rooms(gs: Node) -> Array:
 ## {"ok": false, "reason"} when refused (nothing changes); otherwise {"ok": true, "stage_id", "stage", "level_id", "level", "number",
 ## "total", "suit", "reading": [...], "days": the tip's days}.
 static func do_research(gs: Node, stage_id: String, level_id: String, rush: bool = false) -> Dictionary:
-	var why: String = gs.rush_refusal() if rush else desk_refusal(gs)
+	var why: String = RunCapital.rush_refusal(gs) if rush else desk_refusal(gs)
 	if rush and why.is_empty() and desk_activity(gs).is_empty():
 		why = Text.say("venue.coming_soon")
 	if not why.is_empty():
@@ -283,7 +283,7 @@ static func do_research(gs: Node, stage_id: String, level_id: String, rush: bool
 	var cost := VenueRules.visit_cost(activity)
 	# A rush request (P21 phase E) pays Political Capital instead of the reading's hours; once a day.
 	if rush:
-		gs._move_xp(-gs.rush_price())
+		RunMeta._move_xp(gs, -RunCapital.rush_price(gs))
 		gs.rush_day = venue_today(gs)
 	gs.spend_hours(venue_walk_hours(gs, "VN02") + (0 if rush else int(cost["hours"])))
 	gs.venue_activity_log = VenueActivities.with_use(gs.venue_activity_log, activity_id, venue_today(gs))
@@ -377,13 +377,13 @@ static func do_activity(gs: Node, activity_id: String) -> Dictionary:
 	var cost := VenueRules.visit_cost(activity)
 	gs.spend_hours((0 if str(activity.get("kind", "")) == "office" else venue_walk_hours(gs, str(activity.get("venue_id", "")))) + int(cost["hours"]))
 	if int(cost["funds"]) > 0:
-		gs._apply_meta_reward("Funds", -int(cost["funds"]))
+		RunMeta._apply_meta_reward(gs, "Funds", -int(cost["funds"]))
 	var before := activity_times_done(gs, activity_id)
 	gs.venue_activity_log = VenueActivities.with_use(gs.venue_activity_log, activity_id, venue_today(gs))
 	gs.venue_activity_totals[activity_id] = before + 1
 	var effects: Array[String] = []
 	var either := activity.get("or_xp") != null and activity.get("rewards") is Array and not (activity["rewards"] as Array).is_empty()
-	gs._under_cause(Text.say("record.cause_venue", {"activity": str(activity.get("name", activity_id))}), func() -> void:
+	RunMeta._under_cause(gs, Text.say("record.cause_venue", {"activity": str(activity.get("name", activity_id))}), func() -> void:
 		if either:
 			effects.append_array(_give_either(gs, activity, before))
 		else:
@@ -395,7 +395,7 @@ static func do_activity(gs: Node, activity_id: String) -> Dictionary:
 	# A 1-in-N extra (Catch Up on Paperwork: a standing point with a party organization or Members of Parliament), from a seed of the run, the
 	# day and how many times this has been done, so a reload does not change the luck.
 	if VenueChoices.hits(activity.get("chance"), hash("%d|%d|activity|%s|%d" % [gs.run_seed, venue_today(gs), activity_id, before])):
-		gs._under_cause(Text.say("record.cause_venue", {"activity": str(activity.get("name", activity_id))}), func() -> void:
+		RunMeta._under_cause(gs, Text.say("record.cause_venue", {"activity": str(activity.get("name", activity_id))}), func() -> void:
 			effects.append_array(_give_activity_effects(gs, VenueChoices.settle_pools(activity.get("extra_rewards"),
 				hash("%d|%d|activity-pool|%s|%d" % [gs.run_seed, venue_today(gs), activity_id, before])), null, 0)))
 	var hours_for_staff := VenueActivities.staff_hours(activity, before)
@@ -407,7 +407,7 @@ static func do_activity(gs: Node, activity_id: String) -> Dictionary:
 		var gift_effects: Array[String] = []
 		var gift_funds: Variant = row.get("funds_delta")   # a blank cell is null
 		var funds_amount := int(gift_funds) if gift_funds != null else 0
-		gs._under_cause(Text.say("record.cause_venue", {"activity": str(activity.get("name", activity_id))}), func() -> void:
+		RunMeta._under_cause(gs, Text.say("record.cause_venue", {"activity": str(activity.get("name", activity_id))}), func() -> void:
 			gift_effects.append_array(_give_activity_effects(gs, row.get("rewards"), row.get("district_delta"), funds_amount)))
 		gifts.append({"text": str(row.get("result_text", "")), "effects": gift_effects})
 	SaveManager.autosave()
@@ -488,7 +488,7 @@ static func _give_either(gs: Node, activity: Dictionary, before: int) -> Array[S
 	rng.seed = absi(hash("%d|%d|either|%s|%d" % [gs.run_seed, venue_today(gs), str(activity.get("activity_id", "")), before]))
 	if rng.randi_range(0, 1) == 0:
 		return _give_activity_effects(gs, activity.get("rewards"), activity.get("district_delta"), 0)
-	gs._move_xp(int(activity["or_xp"]))
+	RunMeta._move_xp(gs, int(activity["or_xp"]))
 	return [Text.say("stage.or_xp", {"delta": "%+d" % int(activity["or_xp"])})]
 
 
@@ -498,12 +498,12 @@ static func _give_activity_effects(gs: Node, rewards: Variant, awareness_delta: 
 	if funds_delta != 0:
 		# Said as it landed: a gift that would pass the Funds limit is told as the part that fit.
 		var funds_before := int(gs.meta.get("Funds", 0))
-		gs._apply_meta_reward("Funds", funds_delta)
+		RunMeta._apply_meta_reward(gs, "Funds", funds_delta)
 		var landed := int(gs.meta.get("Funds", 0)) - funds_before
 		if landed > 0:
 			lines.append(Text.say("venue.effect_funds", {"delta": landed}))
 	if rewards is Array and not (rewards as Array).is_empty():
-		gs._apply_reward_entries(rewards as Array)
+		RunMeta._apply_reward_entries(gs, rewards as Array)
 	if awareness_delta != null and int(awareness_delta) != 0:
 		RunAwareness.apply_delta(gs, "district", int(awareness_delta))
 	lines.append_array(activity_reward_lines(gs, rewards, awareness_delta))
@@ -683,7 +683,7 @@ static func do_choice_visit(gs: Node, venue_id: String, seat_id: String, meal_id
 		return visit
 	var effects: Array[String] = []
 	var lunch: Variant = gs.venue_choice_rolls
-	gs._under_cause(Text.say("record.cause_venue", {"activity": str(VenueRules.activity_of(DataDB.venue_activities, venue_id).get("name", venue_id))}),
+	RunMeta._under_cause(gs, Text.say("record.cause_venue", {"activity": str(VenueRules.activity_of(DataDB.venue_activities, venue_id).get("name", venue_id))}),
 		func() -> void:
 			effects.append_array(_apply_choice(gs, seat, "%d|seat" % lunch))
 			effects.append_array(_apply_choice(gs, meal, "%d|meal" % lunch)))
@@ -700,7 +700,7 @@ static func _apply_choice(gs: Node, row: Dictionary, salt: String) -> Array[Stri
 	if row.get("party_opinion") != null and int(row["party_opinion"]) != 0:
 		lines.append(_give_party_opinion(gs, _choice_party_name(gs, row), int(row["party_opinion"])))
 	if row.get("xp") != null and int(row["xp"]) != 0:
-		gs._move_xp(int(row["xp"]))
+		RunMeta._move_xp(gs, int(row["xp"]))
 		lines.append(Text.say("choice.xp", {"delta": "%+d" % int(row["xp"])}))
 	if VenueChoices.hits(row.get("chance"), hash(seed_base + "|roll")):
 		lines.append_array(_give_activity_effects(gs, VenueChoices.settle_pools(row.get("extra_rewards"), hash(seed_base + "|pool")), null, 0))
@@ -727,7 +727,7 @@ static func _names_or(gs: Node, names: Array[String]) -> String:
 
 ## A party's opinion of the player moves by `delta` (the player's own party moves Party support); the line that says so.
 static func _give_party_opinion(gs: Node, party_name: String, delta: int) -> String:
-	gs.apply_floor_vote_favorability({party_name: delta}, gs._cause)
+	RunParties.apply_floor_vote_favorability(gs, {party_name: delta}, gs._cause)
 	return Text.say("choice.opinion", {"party": party_name, "delta": "%+d" % delta})
 
 

@@ -138,7 +138,7 @@ func test_a_win_pays_less_on_harder() -> void:
 	GameState.meta["Funds"] = 0
 	var stage := {"stage_id": "STX", "name_en": "Test", "win_delta_yen": 20000, "win_delta_xp": 100}
 	var xp_before := GameState.xp
-	GameState._apply_stage_rewards(stage, LevelRunner.WON, 0)
+	RunLevel._apply_stage_rewards(GameState, stage, LevelRunner.WON, 0)
 	assert_eq(int(GameState.meta["Funds"]), 17000, "85% of 20,000")
 	assert_eq(GameState.xp - xp_before, 85, "85% of 100 XP")
 

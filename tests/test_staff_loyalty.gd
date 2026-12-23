@@ -21,7 +21,7 @@ func _hire_price(staff_id: String) -> int:
 
 
 func _hire(staff_id: String) -> void:
-	assert_eq(GameState.hire_staff(staff_id), "", "hired " + staff_id)
+	assert_eq(RunStaffHire.hire_staff(GameState, staff_id), "", "hired " + staff_id)
 
 
 # --- rules ----------------------------------------------------------------
@@ -152,17 +152,17 @@ func test_a_person_with_no_loyalty_left_quits_for_good_at_a_cost() -> void:
 	GameState.meta["Reputation"] = 50
 	var report := RunStaffDay._settle_staff_week(GameState)
 	assert_eq((report["quit"] as Array).size(), 1)
-	assert_true(GameState.hired_member("SF01").is_empty(), "off the staff list")
+	assert_true(RunStaffHire.hired_member(GameState, "SF01").is_empty(), "off the staff list")
 	assert_true(bool(GameState.staff_quit["SF01"]))
 	assert_eq(int(GameState.meta["Reputation"]), 35, "Reputation -15")
-	assert_ne(GameState.hire_staff("SF01"), "", "never hireable again")
+	assert_ne(RunStaffHire.hire_staff(GameState, "SF01"), "", "never hireable again")
 
 
 func test_a_lost_rank_takes_its_rewards_back_and_can_be_bought_again() -> void:
 	_hire("SF02")
 	GameState.meta["Funds"] = 1000000
 	GameState.staff_loyalty["SF02"] = 60
-	assert_eq(GameState.upgrade_staff_member("SF02"), "", "rank 1 bought")
+	assert_eq(RunStaffHire.upgrade_staff_member(GameState, "SF02"), "", "rank 1 bought")
 	for ally: String in StaffLoyalty.allies(DataDB.get_staff("SF02"), 1).keys():
 		GameState.booster_standing[ally] = 50   # no affinity either way
 	var standing_before := GameState.booster_standing.duplicate()
@@ -170,11 +170,11 @@ func test_a_lost_rank_takes_its_rewards_back_and_can_be_bought_again() -> void:
 	GameState.meta["Funds"] = 0
 	var report := RunStaffDay._settle_staff_week(GameState)
 	assert_eq(report["rank_lost"], ["Yui Kobayashi"])
-	assert_eq(int(GameState.hired_member("SF02")["tier"]), 0)
+	assert_eq(int(RunStaffHire.hired_member(GameState, "SF02")["tier"]), 0)
 	GameState.staff_loyalty["SF02"] = 60
 	GameState.meta["Funds"] = 1000000
-	assert_eq(GameState.upgrade_staff_member("SF02"), "", "the rank can be bought again")
-	assert_eq(int(GameState.hired_member("SF02")["tier"]), 1)
+	assert_eq(RunStaffHire.upgrade_staff_member(GameState, "SF02"), "", "the rank can be bought again")
+	assert_eq(int(RunStaffHire.hired_member(GameState, "SF02")["tier"]), 1)
 	assert_gt(int(standing_before.size()), 0)
 
 
@@ -183,7 +183,7 @@ func test_upgrades_count_toward_the_wage() -> void:
 	var hire := _hire_price("SF02")
 	assert_eq(RunStaffPay.staff_wage_of(GameState, "SF02"), _wage_for(hire))
 	GameState.staff_loyalty["SF02"] = 60
-	assert_eq(GameState.upgrade_staff_member("SF02"), "")
+	assert_eq(RunStaffHire.upgrade_staff_member(GameState, "SF02"), "")
 	var upgrade := int(DataDB.get_staff("SF02")["upgrade_cost_0_to_1_yen"])
 	assert_eq(RunStaffPay.staff_wage_of(GameState, "SF02"), _wage_for(hire + upgrade), "the hire price plus the upgrade, and the wage a share of it")
 
@@ -191,8 +191,8 @@ func test_upgrades_count_toward_the_wage() -> void:
 func test_a_restless_person_will_not_take_a_promotion() -> void:
 	_hire("SF02")
 	GameState.staff_loyalty["SF02"] = 20
-	assert_ne(GameState.upgrade_staff_member("SF02"), "")
-	assert_eq(int(GameState.hired_member("SF02")["tier"]), 0)
+	assert_ne(RunStaffHire.upgrade_staff_member(GameState, "SF02"), "")
+	assert_eq(int(RunStaffHire.hired_member(GameState, "SF02")["tier"]), 0)
 
 
 func test_raise_pay_costs_more_and_pays_loyalty_once_a_week() -> void:
@@ -207,7 +207,7 @@ func test_firing_costs_no_reputation_but_hits_the_allies() -> void:
 	_hire("SF01")
 	GameState.meta["Reputation"] = 50
 	var before := int(GameState.booster_standing["BO21"])
-	assert_eq(GameState.fire_staff_member("SF01"), "")
+	assert_eq(RunStaffHire.fire_staff_member(GameState, "SF01"), "")
 	assert_eq(int(GameState.meta["Reputation"]), 50)
 	assert_eq(int(GameState.booster_standing["BO21"]), before - 3)
 

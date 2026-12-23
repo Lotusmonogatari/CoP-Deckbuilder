@@ -105,10 +105,10 @@ func test_no_limit_means_no_cap() -> void:
 func test_dues_count_the_funds_earned_above_the_funds_limit() -> void:
 	# A player sitting at the Funds limit who earns 50,000円 still adds 15% of it (7,500円) to the week's dues.
 	GameState.calendar = {"week": 2, "phase": "work", "hours": 8}   # a weekday
-	GameState.meta["Funds"] = int(GameState._sanban_row("Funds").get("max", 100000))   # the Funds limit
+	GameState.meta["Funds"] = int(RunMeta._sanban_row(GameState, "Funds").get("max", 100000))   # the Funds limit
 	GameState.week_funds_earned = 0
 	var banked_before := int(GameState.meta["Funds"])
-	GameState._apply_meta_reward("Funds", 50000)
+	RunMeta._apply_meta_reward(GameState, "Funds", 50000)
 	assert_eq(int(GameState.meta["Funds"]), banked_before, "nothing more can be banked at the limit")
 	assert_eq(GameState.week_funds_earned, 50000, "but all 50,000円 count as earned")
 	var cfg := PartyDues.settings(DataDB.balance)
@@ -119,10 +119,10 @@ func test_a_spend_or_a_weekend_win_does_not_count_as_earned() -> void:
 	GameState.calendar = {"week": 2, "phase": "work", "hours": 8}
 	GameState.week_funds_earned = 0
 	GameState.meta["Funds"] = 50000
-	GameState._apply_meta_reward("Funds", -10000)
+	RunMeta._apply_meta_reward(GameState, "Funds", -10000)
 	assert_eq(GameState.week_funds_earned, 0, "a cost is not earnings")
 	GameState.calendar = {"week": 2, "phase": WeekCalendar.WEEKEND, "hours": 0}
-	GameState._apply_meta_reward("Funds", 20000)
+	RunMeta._apply_meta_reward(GameState, "Funds", 20000)
 	assert_eq(GameState.week_funds_earned, 0, "weekend Funds do not count toward dues")
 
 

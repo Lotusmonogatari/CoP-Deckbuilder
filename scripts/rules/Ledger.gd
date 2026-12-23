@@ -340,7 +340,7 @@ static func staff_firing_cost(candidate: Dictionary) -> int:
 ## Whether the hired candidate in a role can be fired right now. There is no
 ## "nobody's hired" case here — the Fire button only exists on a filled
 ## role's row, so an empty `hired_for_role` is a caller bug, not a refusal a
-## player reads; see GameState.fire_staff().
+## player reads; see RunStaffHire.fire_staff().
 static func staff_fire_refusal(candidate: Dictionary, funds: int,
 		words: Phrase = null) -> String:
 	var say := words if words != null else Phrase.new()

@@ -41,7 +41,7 @@ func _run() -> void:
 	await _click(briefing.find_child("Back", true, false))
 	await get_tree().create_timer(0.3).timeout
 	_expect(GameState.pending_activations.size() == 1, "Back leaves it waiting")
-	_expect(not GameState.is_in_level(), "nothing has begun")
+	_expect(not RunLevel.is_in_level(GameState), "nothing has begun")
 
 	await _open_office()
 	office = get_tree().current_scene
@@ -50,7 +50,7 @@ func _run() -> void:
 	await get_tree().create_timer(0.5).timeout
 	await _click(briefing.find_child("Confirm", true, false))
 	await get_tree().create_timer(0.8).timeout
-	_expect(GameState.is_in_level(), "Go in begins it")
+	_expect(RunLevel.is_in_level(GameState), "Go in begins it")
 	_expect(GameState.pending_activations.is_empty(), "and it no longer waits")
 	_expect(GameState.level_runner != null and str(GameState.level_runner.current_stage().get("mode", "")) == "Vote",
 		"its one stage is a Floor Vote")

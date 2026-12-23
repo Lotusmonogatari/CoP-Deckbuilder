@@ -4,7 +4,7 @@ extends GutTest
 ##
 ## town_hall_triggered, steering_committee_triggered, funding_frozen and
 ## party_support_modifiers ARE wired into the level flow now
-## (GameState.finish_stage(), 2026-09-25) — see test_game_state_meta_tracking.gd
+## (RunLevel.finish_stage(), 2026-09-25) — see test_game_state_meta_tracking.gd
 ## for that wiring's own tests (the edge/hysteresis behavior in particular).
 ## These tests are still what they always were: proof the arithmetic itself
 ## is right, in isolation.

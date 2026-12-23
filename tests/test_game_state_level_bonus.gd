@@ -1,5 +1,5 @@
 extends GutTest
-## GameState._apply_level_bonus_win()'s booster loop: every booster in
+## RunLevel._apply_level_bonus_win()'s booster loop: every booster in
 ## data/boosters.json gets a chance at its own win_delta_boNN column, not a
 ## hardcoded 16 (2026-09-27 simplification — see
 ## design/proposals/code_simplification_plan.md, item B2). GameState is an
@@ -39,7 +39,7 @@ func after_each() -> void:
 func test_a_booster_past_the_old_hardcoded_sixteen_still_gets_its_column() -> void:
 	DataDB.boosters.append({"booster_id": "BO99", "name_en": "Test Booster"})
 	GameState.booster_standing["BO99"] = 50
-	GameState._apply_level_bonus_win({"win_delta_bo99": {"min": 4, "max": 4}})
+	RunLevel._apply_level_bonus_win(GameState, {"win_delta_bo99": {"min": 4, "max": 4}})
 	assert_eq(int(GameState.booster_standing["BO99"]), 54)
 
 
@@ -53,7 +53,7 @@ func test_every_real_booster_gets_its_own_column_read() -> void:
 		level["win_delta_" + booster_id.to_lower()] = {"min": 3, "max": 3}
 		GameState.booster_standing[booster_id] = 50
 
-	GameState._apply_level_bonus_win(level)
+	RunLevel._apply_level_bonus_win(GameState, level)
 
 	for booster: Dictionary in DataDB.boosters:
 		var booster_id := str(booster.get("booster_id", ""))
@@ -67,7 +67,7 @@ func test_a_level_with_no_booster_columns_moves_nothing() -> void:
 	for booster: Dictionary in DataDB.boosters:
 		GameState.booster_standing[str(booster.get("booster_id", ""))] = 50
 
-	GameState._apply_level_bonus_win({})
+	RunLevel._apply_level_bonus_win(GameState, {})
 
 	for booster: Dictionary in DataDB.boosters:
 		assert_eq(int(GameState.booster_standing[str(booster.get("booster_id", ""))]), 50)

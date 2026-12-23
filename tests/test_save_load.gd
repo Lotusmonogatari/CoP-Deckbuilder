@@ -93,7 +93,7 @@ func test_a_level_in_progress_resumes_at_the_same_stage() -> void:
 	_a_run_in_progress()
 	var level := BattleSetup.expand_level(DataDB.levels[0])
 	var runner := LevelRunner.new(level)
-	GameState.begin_level(runner)
+	RunLevel.begin_level(GameState, runner)
 	if runner.stage_count() < 2:
 		pass_test("the first level has one stage; nothing to resume into")
 		return
@@ -102,12 +102,12 @@ func test_a_level_in_progress_resumes_at_the_same_stage() -> void:
 
 	GameState.start_new_run("PC01")
 	SaveManager.load_game(PATH)
-	assert_true(GameState.is_in_level())
+	assert_true(RunLevel.is_in_level(GameState))
 	assert_eq(GameState.level_runner.index, 1)
 	assert_eq(GameState.level_runner.results.keys(), runner.results.keys())
 	assert_eq(GameState.level_runner.current_stage(), runner.current_stage(),
 		"the same opponents as were dealt, not a fresh draw")
-	GameState.end_level()
+	RunLevel.end_level(GameState)
 
 
 func test_no_save_loads_nothing() -> void:

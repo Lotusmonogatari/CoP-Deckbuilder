@@ -37,7 +37,7 @@ func _start_flagship() -> bool:
 		_fail("the Flagship level would not start")
 		return false
 	while str(GameState.level_runner.current_stage().get("stage_id", "")) != MpVisit.VISIT_STAGE:
-		GameState.finish_stage(LevelRunner.WON)
+		RunLevel.finish_stage(GameState, LevelRunner.WON)
 	get_tree().change_scene_to_file(StageRouting.scene_for(GameState.level_runner.current_stage()))
 	await get_tree().process_frame
 	await get_tree().create_timer(0.5).timeout
@@ -61,7 +61,7 @@ func _run() -> void:
 		return
 	print("  opened the visit screen")
 
-	var visit := GameState.current_visit()
+	var visit := RunLevel.current_visit(GameState)
 	var question: Label = screen.get_node("%QuestionLabel")
 	if not str(question.text).contains(str(visit["member_name"])):
 		_fail("the offer does not name the member: '%s'" % question.text)
@@ -134,7 +134,7 @@ func _run() -> void:
 
 	# A second level, this time skipped and without a researcher.
 	GameState.staff_hired.erase("Policy Research Assistant")
-	GameState.abandon_level()
+	RunLevel.abandon_level(GameState)
 	if not await _start_flagship():
 		_finish()
 		return

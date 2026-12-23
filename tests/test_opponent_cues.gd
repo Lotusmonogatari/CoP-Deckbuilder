@@ -186,9 +186,9 @@ func test_for_move_does_not_repeat_and_a_new_level_forgets() -> void:
 	for turn in 5:
 		heard[OpponentCues.for_move(opponent, "attack", "ST02", 1, 0.0)["text"]] = true
 	assert_eq(heard.size(), 5)
-	GameState.begin_level(LevelRunner.new({}))
+	RunLevel.begin_level(GameState, LevelRunner.new({}))
 	assert_true(GameState.opponent_lines_said.is_empty())
-	GameState.end_level()
+	RunLevel.end_level(GameState)
 
 
 func test_blank_cue_cells_are_dropped_not_counted_as_lines() -> void:

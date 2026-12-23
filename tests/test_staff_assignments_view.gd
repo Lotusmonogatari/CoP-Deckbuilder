@@ -9,7 +9,7 @@ func before_each() -> void:
 	GameState.staff_recruitment_tier = 2
 	GameState.calendar["week"] = 9   # past the ramp-up: tasks are delivered
 	for id: String in ["SF04", "SF08", "SF18"]:
-		GameState.hire_staff(id)
+		RunStaffHire.hire_staff(GameState, id)
 	RunStaffDay.staff_ensure_day(GameState)
 	_fix_pool()
 

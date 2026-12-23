@@ -55,7 +55,7 @@ func test_the_election_outcome_stub_seats_a_selected_player_and_records_the_cycl
 
 func test_not_selected_closes_the_office_sends_the_staff_home_and_ends_the_run_on_election_day() -> void:
 	var cycle: Dictionary = _cycles()[0]
-	GameState.open_venue("VN10")
+	RunPurchases.open_venue(GameState, "VN10")
 	GameState.campaign_staff_hired = [CampaignStaff.hire(DataDB.campaign_staff[0])]
 	_go_to_day(int(cycle["open"]))
 	GameState.election_strength = 0.0
@@ -78,7 +78,7 @@ func test_not_selected_closes_the_office_sends_the_staff_home_and_ends_the_run_o
 
 func test_a_selected_player_is_seated_and_the_election_is_settled_once() -> void:
 	var cycle: Dictionary = _cycles()[0]
-	GameState.open_venue("VN10")
+	RunPurchases.open_venue(GameState, "VN10")
 	_go_to_day(int(cycle["open"]))
 	GameState.election_strength = 100.0
 	GameState.meta["Party support"] = 100
@@ -121,7 +121,7 @@ func test_ds25_stepping_aside_is_a_mandatory_scene_on_the_banners_date() -> void
 
 func test_polls_come_every_four_weeks_while_building_then_every_two_and_a_final_one() -> void:
 	var cycle: Dictionary = _cycles()[0]
-	GameState.open_venue("VN10")
+	RunPurchases.open_venue(GameState, "VN10")
 	var opened := RunCampaign.campaign_office_day(GameState)
 	assert_gte(opened, 0)
 	var seen: Array[int] = []
@@ -136,7 +136,7 @@ func test_polls_come_every_four_weeks_while_building_then_every_two_and_a_final_
 
 
 func test_a_poll_is_kept_and_says_where_the_strength_moved() -> void:
-	GameState.open_venue("VN10")
+	RunPurchases.open_venue(GameState, "VN10")
 	var cycle: Dictionary = _cycles()[0]
 	_go_to_day(int(cycle["banners"]) - 30)
 	GameState.election_strength = 40.0
@@ -179,7 +179,7 @@ func _scripted_run(strong: bool) -> Dictionary:
 		guard += 1
 		var today := RunCampaign.campaign_today(GameState)
 		if today >= WeekCalendar.parse_date("18.11.01"):
-			GameState.open_venue("VN10")
+			RunPurchases.open_venue(GameState, "VN10")
 		if strong:
 			GameState.meta["Party support"] = 90
 			GameState.meta["Constituency support"] = 75
@@ -197,7 +197,7 @@ func _scripted_run(strong: bool) -> Dictionary:
 		if RunCampaign.poll_due(GameState):
 			RunCampaign.take_poll(GameState)
 			polls += 1
-		if RunCampaign.campaign_office_open(GameState) and RunCampaign.campaign_locked(GameState).is_empty() and not GameState.is_in_level():
+		if RunCampaign.campaign_office_open(GameState) and RunCampaign.campaign_locked(GameState).is_empty() and not RunLevel.is_in_level(GameState):
 			GameState.xp = 3000
 			GameState.meta["Funds"] = 5000000
 			for id: String in ["CS01", "CS03", "CS05"]:

@@ -29,7 +29,7 @@ func _ready() -> void:
 	_pick_cards()
 	GameState.start_new_run("PC01")
 	var runner := LevelRunner.new(BattleSetup.expand_level(DataDB.get_level("LV01")))
-	GameState.begin_level(runner)
+	RunLevel.begin_level(GameState, runner)
 	_screen = load("res://scenes/battle/BattleScreen.tscn").instantiate()
 	add_child(_screen)
 	await get_tree().process_frame

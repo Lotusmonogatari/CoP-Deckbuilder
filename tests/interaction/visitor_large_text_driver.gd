@@ -18,7 +18,7 @@ func _run() -> void:
 	GameState.start_new_run("PC01")
 	GameState.awaiting_new_game = false
 	var runner := LevelRunner.new(BattleSetup.expand_level(DataDB.get_level("LV11")))
-	GameState.begin_level(runner)
+	RunLevel.begin_level(GameState, runner)
 	get_tree().change_scene_to_file(StageRouting.scene_for(runner.current_stage()))
 	await get_tree().process_frame
 	await get_tree().create_timer(1.0).timeout

@@ -25,10 +25,10 @@ static func _break_overdue_promises(gs: Node) -> void:
 			continue
 		if not org.is_empty():
 			var drop := Levers.whole("promise_broken_standing")
-			gs._under_cause(cause, func() -> void: gs._apply_booster_delta(org, drop))
+			RunMeta._under_cause(gs, cause, func() -> void: RunMeta._apply_booster_delta(gs, org, drop))
 		var rep := Levers.whole("promise_broken_reputation")
 		if rep != 0:
-			gs._under_cause(cause, func() -> void: gs._apply_meta_reward("Reputation", rep))
+			RunMeta._under_cause(gs, cause, func() -> void: RunMeta._apply_meta_reward(gs, "Reputation", rep))
 		gs.promises_broken_unseen.append(promise)
 
 
@@ -53,11 +53,11 @@ static func _apply_promise_effects(gs: Node, effects: Array, cause: String) -> v
 		if delta == 0:
 			continue
 		if target.begins_with("BO"):
-			gs._under_cause(cause, func() -> void: gs._apply_booster_delta(target, delta))
+			RunMeta._under_cause(gs, cause, func() -> void: RunMeta._apply_booster_delta(gs, target, delta))
 		elif target == "District" or target == "National":
 			RunAwareness.apply_delta(gs, target.to_lower(), delta)
 		else:
-			gs._under_cause(cause, func() -> void: gs._apply_meta_reward(target, delta))
+			RunMeta._under_cause(gs, cause, func() -> void: RunMeta._apply_meta_reward(gs, target, delta))
 
 
 ## Who a promise was made to, in words: the organization, else where it came from.
@@ -113,13 +113,13 @@ static func keep_promise(gs: Node, promise_id: String) -> String:
 			_apply_promise_effects(gs, promise["kept"], Text.say("record.cause_promise_kept"))
 		elif not org.is_empty():
 			var gain := Levers.whole("promise_kept_standing")
-			gs._under_cause(Text.say("record.cause_promise_kept"), func() -> void: gs._apply_booster_delta(org, gain))
+			RunMeta._under_cause(gs, Text.say("record.cause_promise_kept"), func() -> void: RunMeta._apply_booster_delta(gs, org, gain))
 		if str(promise.get("kind", "")) == Promises.PROMISE_HOURS:
 			gs.spend_hours(int(promise.get("hours", 0)))
 		if str(promise.get("kind", "")) == Promises.PROMISE_FUNDS:
 			var owed := int(promise.get("funds", 0))
-			gs._under_cause(Text.say("record.cause_commitment"), func() -> void: gs._apply_meta_reward("Funds", -owed))
-		gs.check_crisis_triggers()
+			RunMeta._under_cause(gs, Text.say("record.cause_commitment"), func() -> void: RunMeta._apply_meta_reward(gs, "Funds", -owed))
+		RunCrisis.check_crisis_triggers(gs)
 		return ""
 	return ""
 

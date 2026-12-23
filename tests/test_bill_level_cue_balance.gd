@@ -126,9 +126,9 @@ func test_once_all_are_said_the_one_said_longest_ago_returns() -> void:
 
 func test_a_new_level_forgets_what_the_player_said() -> void:
 	GameState.player_lines_said = {"Old line.": 0}
-	GameState.begin_level(LevelRunner.new({}))
+	RunLevel.begin_level(GameState, LevelRunner.new({}))
 	assert_true(GameState.player_lines_said.is_empty())
-	GameState.end_level()
+	RunLevel.end_level(GameState)
 
 
 # --- B: the shared ally lines are a share of an ally's lines ----------------------------

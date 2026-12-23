@@ -34,7 +34,7 @@ func _multi_opponent_level() -> LevelRunner:
 
 func test_the_run_is_saved_when_a_level_begins() -> void:
 	var runner := _multi_opponent_level()
-	GameState.begin_level(runner)
+	RunLevel.begin_level(GameState, runner)
 	assert_true(FileAccess.file_exists(PATH), "beginning a level writes a save")
 	var saved := SaveManager.read_save(PATH)
 	assert_true(saved.get("level_runner") is Dictionary, "the save holds the level in progress")
@@ -43,8 +43,8 @@ func test_the_run_is_saved_when_a_level_begins() -> void:
 
 func test_a_finished_stage_is_saved_with_the_next_stage_in_place() -> void:
 	var runner := _multi_opponent_level()
-	GameState.begin_level(runner)
-	GameState.finish_stage(LevelRunner.WON)
+	RunLevel.begin_level(GameState, runner)
+	RunLevel.finish_stage(GameState, LevelRunner.WON)
 	var saved := SaveManager.read_save(PATH)
 	if saved.get("level_runner") is Dictionary:
 		assert_eq(int((saved["level_runner"] as Dictionary).get("index", -1)), GameState.level_runner.index)
@@ -52,9 +52,9 @@ func test_a_finished_stage_is_saved_with_the_next_stage_in_place() -> void:
 
 func test_a_defeated_opponent_is_saved_while_the_stage_is_fought() -> void:
 	var runner := _multi_opponent_level()
-	GameState.begin_level(runner)
+	RunLevel.begin_level(GameState, runner)
 	GameState.mid_stage = true   # a stage is being fought: ordinary autosaves are blocked
-	GameState.stage_checkpoint = {"key": GameState.stage_checkpoint_key(), "item_bonuses": {}, "engine": {"opponent_index": 1, "fields": {}}}
+	GameState.stage_checkpoint = {"key": RunLevel.stage_checkpoint_key(GameState), "item_bonuses": {}, "engine": {"opponent_index": 1, "fields": {}}}
 	DirAccess.remove_absolute(PATH)
 	SaveManager.autosave()
 	assert_false(FileAccess.file_exists(PATH), "an ordinary autosave stays blocked mid-stage")
@@ -66,9 +66,9 @@ func test_a_defeated_opponent_is_saved_while_the_stage_is_fought() -> void:
 
 func test_the_result_is_saved_before_its_panel_is_dismissed() -> void:
 	var runner := _multi_opponent_level()
-	GameState.begin_level(runner)
+	RunLevel.begin_level(GameState, runner)
 	GameState.mid_stage = true
 	DirAccess.remove_absolute(PATH)
-	GameState.record_pending_stage_result({"outcome": "win", "score": 7})
+	RunLevel.record_pending_stage_result(GameState, {"outcome": "win", "score": 7})
 	var saved := SaveManager.read_save(PATH)
 	assert_eq(str((saved.get("pending_stage_result", {}) as Dictionary).get("outcome", "")), "win")

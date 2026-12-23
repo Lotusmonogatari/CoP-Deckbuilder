@@ -40,10 +40,10 @@ func _one(style: String) -> void:
 	var package := UiStyles.package_for(style, DataDB.cosmetic_packages)
 	if not package.is_empty():
 		GameState.owned_cosmetic_packages.append(str(package["package_id"]))
-		GameState.equip_cosmetic(CosmeticPieces.UI_STYLE, str(package["package_id"]))
+		RunPurchases.equip_cosmetic(GameState, CosmeticPieces.UI_STYLE, str(package["package_id"]))
 	UiStyle.forget()
 	Layout.apply_ui_style()
-	GameState.begin_level(LevelRunner.new(BattleSetup.expand_level(DataDB.get_level("LV04"))))
+	RunLevel.begin_level(GameState, LevelRunner.new(BattleSetup.expand_level(DataDB.get_level("LV04"))))
 	var vp := SubViewport.new()
 	vp.size = Vector2i(1080, 2340)
 	vp.disable_3d = true

@@ -34,22 +34,22 @@ func test_buying_uses_the_cosmetic_rules_and_a_refusal_says_why() -> void:
 	var package := UiStyles.package_for(UiStyles.BROADCAST, DataDB.cosmetic_packages)
 	var id := str(package["package_id"])
 	GameState.xp = 0
-	var refusal := GameState.buy_cosmetic_package(id)
+	var refusal := RunPurchases.buy_cosmetic_package(GameState, id)
 	assert_ne(refusal, "", "no XP: refused")
 	assert_false(GameState.owned_cosmetic_packages.has(id))
 	GameState.xp = 10
-	assert_eq(GameState.buy_cosmetic_package(id), "")
+	assert_eq(RunPurchases.buy_cosmetic_package(GameState, id), "")
 	assert_true(GameState.owned_cosmetic_packages.has(id))
-	assert_ne(GameState.buy_cosmetic_package(id), "", "a second purchase is refused: already yours")
+	assert_ne(RunPurchases.buy_cosmetic_package(GameState, id), "", "a second purchase is refused: already yours")
 
 
 func test_switching_changes_only_the_equipped_slot() -> void:
 	var woodblock := str(GameState.active_cosmetics[CosmeticPieces.UI_STYLE])
 	var id := str(UiStyles.package_for(UiStyles.BROADCAST, DataDB.cosmetic_packages)["package_id"])
 	GameState.xp = 10
-	GameState.buy_cosmetic_package(id)
+	RunPurchases.buy_cosmetic_package(GameState, id)
 	var before := GameState.to_save().duplicate(true)
-	GameState.equip_cosmetic(CosmeticPieces.UI_STYLE, id)
+	RunPurchases.equip_cosmetic(GameState, CosmeticPieces.UI_STYLE, id)
 	assert_eq(UiStyle.current(), UiStyles.BROADCAST)
 	var after := GameState.to_save().duplicate(true)
 	var changed: Array[String] = []
@@ -59,11 +59,11 @@ func test_switching_changes_only_the_equipped_slot() -> void:
 	assert_eq(changed, ["active_cosmetics"], "only the equipped slot differs")
 	assert_eq(((after["active_cosmetics"]) as Dictionary).get(CosmeticPieces.UI_STYLE), id)
 	# And back to the one picked at the start.
-	GameState.equip_cosmetic(CosmeticPieces.UI_STYLE, woodblock)
+	RunPurchases.equip_cosmetic(GameState, CosmeticPieces.UI_STYLE, woodblock)
 	assert_eq(UiStyle.current(), UiStyles.WOODBLOCK)
 	assert_eq(GameState.to_save().duplicate(true)["active_cosmetics"], before["active_cosmetics"])
 	# With nothing equipped at all the default shows.
-	GameState.equip_cosmetic(CosmeticPieces.UI_STYLE, "")
+	RunPurchases.equip_cosmetic(GameState, CosmeticPieces.UI_STYLE, "")
 	assert_eq(UiStyle.current(), UiStyles.WOODBLOCK)
 
 

@@ -92,14 +92,14 @@ func _run() -> void:
 	accept = get_tree().current_scene.find_child("RequestAcceptButton", true, false) as Button
 	await _click(accept)
 	await get_tree().create_timer(0.6).timeout
-	if not GameState.is_in_level() or str(GameState.patron_runtime.get("patron_bill_id", "")) != "PB071":
+	if not RunLevel.is_in_level(GameState) or str(GameState.patron_runtime.get("patron_bill_id", "")) != "PB071":
 		_failures.append("Accept did not start the patron level")
 	elif get_tree().current_scene.scene_file_path != StageRouting.LEVEL_INTRO_SCENE:
 		_failures.append("Accept did not open the Level Intro")
 	else:
 		print("  Accept starts the level at the Level Intro")
 
-	GameState.abandon_level()
+	RunLevel.abandon_level(GameState)
 	_finish()
 
 

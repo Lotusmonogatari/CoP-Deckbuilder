@@ -11,7 +11,7 @@ extends RefCounted
 ##   Funds (Kaban)                 money
 ##   Party support                 how your own party feels about you
 ##
-## ALL FOUR ARE WIRED NOW (2026-09-25) — GameState.finish_stage() checks
+## ALL FOUR ARE WIRED NOW (2026-09-25) — RunLevel.finish_stage() checks
 ## each one after every stage and acts on it:
 ##
 ##   town_hall_triggered          Jiban ≤ 15 inserts a Town Hall (ST05)

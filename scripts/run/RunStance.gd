@@ -2,8 +2,7 @@ class_name RunStance
 extends RefCounted
 ## A bill level's stance (BillStance, 2026-10-18) and the laws a won vote writes, moved out of GameState.gd on 2026-12-23 (phase 3 of
 ## design/proposals/GAMESTATE_SPLIT_PLAN_2026-12-23.md). Nothing about how the game plays changed. Pure rules stay in BillStance, LawEffects
-## and friends (scripts/rules/); every function here takes `gs`, the GameState autoload, which still owns the run's fields. GameState keeps
-## one-line forwards for every function called from elsewhere.
+## and friends (scripts/rules/); every function here takes `gs`, the GameState autoload, which still owns the run's fields.
 
 
 ## The Floor Vote bill the level in progress votes on ({} when it has none).
@@ -96,8 +95,8 @@ static func _apply_stance_win_drift(gs: Node) -> void:
 	var cost: Dictionary = gs.bill_stance.get("cost", {})
 	for id: String in drift:
 		var delta := int(drift[id])
-		gs._under_cause(Text.say("record.cause_stance_drift", {"bill": _stance_bill_name(gs)}),
-			func() -> void: gs._apply_booster_delta(id, delta))
+		RunMeta._under_cause(gs, Text.say("record.cause_stance_drift", {"bill": _stance_bill_name(gs)}),
+			func() -> void: RunMeta._apply_booster_delta(gs, id, delta))
 		if delta < 0:
 			cost[id] = int(cost.get(id, 0)) - delta
 	gs.bill_stance["cost"] = cost
@@ -117,10 +116,10 @@ static func apply_stance_vote(gs: Node, choice: String) -> Dictionary:
 		else "record.cause_stance_vote", {"bill": str(bill.get("bill_name", ""))})
 	for id: String in (result["deltas"] as Dictionary):
 		var moved := int((result["deltas"] as Dictionary)[id])
-		gs._under_cause(vote_cause, func() -> void: gs._apply_booster_delta(id, moved))
+		RunMeta._under_cause(gs, vote_cause, func() -> void: RunMeta._apply_booster_delta(gs, id, moved))
 	var party_delta := int(result["party_delta"])
 	if party_delta != 0:
-		gs.apply_floor_vote_favorability({str(DataDB.player.get("party", "")): party_delta},
+		RunParties.apply_floor_vote_favorability(gs, {str(DataDB.player.get("party", "")): party_delta},
 			Text.say("record.cause_stance_switch", {"bill": str(bill.get("bill_name", ""))}))
 	# Kept on the bill's statute entry so Your Record can show what the vote
 	# itself moved, next to what the outcome did (2026-11-04, Cameron).
@@ -138,7 +137,7 @@ static func preview_stance_vote(gs: Node, choice: String) -> Dictionary:
 		return {}
 	var bill_id := str(gs.bill_stance.get("bill_id", ""))
 	var bill: Dictionary = DataDB.floor_votes.get(bill_id, {})
-	var own: String = gs.own_party_id()
+	var own: String = RunParties.own_party_id(gs)
 	var disposition := ""
 	for position: Dictionary in bill.get("positions", []):
 		if str(position.get("party_id", "")) == own:
@@ -175,15 +174,15 @@ static func _apply_law_effect_rows(gs: Node, rows: Array) -> void:
 	for row: Dictionary in rows:
 		var effects: Variant = row.get("effects")
 		if effects is Array:
-			gs._apply_reward_entries(effects)
+			RunMeta._apply_reward_entries(gs, effects)
 		var deltas := StatuteBook.meta_deltas(row)
 		var bill_id := str(row.get("bill_id", ""))
 		gs._cause = Text.say("record.cause_law", {"bill": str(
 			DataDB.floor_votes.get(bill_id, {}).get("bill_name", bill_id))})
 		for name: String in deltas:
-			gs._apply_meta_reward(name, int(deltas[name]))
+			RunMeta._apply_meta_reward(gs, name, int(deltas[name]))
 		gs._cause = ""
-		gs._move_xp(StatuteBook.xp_delta(row))
+		RunMeta._move_xp(gs, StatuteBook.xp_delta(row))
 		var fund_delta := StatuteBook.campaign_fund_delta(row)
 		if fund_delta > 0:
 			gs.campaign_fund = int(CampaignOffice.fund_after_income(gs.campaign_fund, fund_delta)["fund"])
@@ -212,7 +211,7 @@ static func _apply_segment_delta(gs: Node, segment_id: String, delta: int) -> vo
 ## (_roll_range() itself, BattleSetup._opponent_count()).
 static func _resolve_delta(gs: Node, delta: Variant) -> int:
 	if delta is Dictionary and (delta as Dictionary).has("min"):
-		return gs._roll_range(delta)
+		return RunMeta._roll_range(gs, delta)
 	if delta == null:
 		return 0
 	return int(delta)

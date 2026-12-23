@@ -32,8 +32,8 @@ func _hire_one_of_each_role() -> Array[String]:
 		if seen.has(role):
 			continue
 		seen[role] = true
-		if GameState.hire_staff(str(candidate.get("staff_id", ""))).is_empty() or true:
-			if not GameState.hired_member(str(candidate.get("staff_id", ""))).is_empty():
+		if RunStaffHire.hire_staff(GameState, str(candidate.get("staff_id", ""))).is_empty() or true:
+			if not RunStaffHire.hired_member(GameState, str(candidate.get("staff_id", ""))).is_empty():
 				ids.append(str(candidate.get("staff_id", "")))
 	return ids
 

@@ -58,10 +58,10 @@ func _run() -> void:
 	await _click(open_button)
 	await get_tree().create_timer(0.6).timeout
 	_expect(panel.visible and RunAccusations.accusation_view(GameState).get("reopened", false), "a tap puts it back on a card")
-	var before := GameState.credibility_now()
+	var before := RunCapital.credibility_now(GameState)
 	await _click(office.find_child("Accusation_credibility", true, false))
 	await get_tree().create_timer(0.5).timeout
-	_expect(GameState.credibility_now() < before, "answering spent credibility")
+	_expect(RunCapital.credibility_now(GameState) < before, "answering spent credibility")
 	_expect(GameState.accusations_open.is_empty(), "and the Rumor! no longer grows")
 	_finish()
 

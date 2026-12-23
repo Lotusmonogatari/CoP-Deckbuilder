@@ -10,7 +10,7 @@ func test_a_short_funds_warning_shown_for_the_first_time_does_not_make_the_box_t
 	GameState.meta["Funds"] = 900000
 	GameState.staff_recruitment_tier = 2
 	for id: String in ["SF04", "SF08", "SF18"]:
-		GameState.hire_staff(id)
+		RunStaffHire.hire_staff(GameState, id)
 	var holder := Control.new()
 	holder.size = Vector2(1080, 2098)
 	add_child_autofree(holder)

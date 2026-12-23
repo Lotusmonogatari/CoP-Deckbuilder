@@ -19,7 +19,7 @@ func _run() -> void:
 	GameState.office_location = Offices.CAPITOL
 	GameState.meta["Funds"] = 400000
 	for id: String in ["SF04", "SF08"]:
-		GameState.hire_staff(id)
+		RunStaffHire.hire_staff(GameState, id)
 	get_tree().change_scene_to_file("res://scenes/office_hours/OfficeScreen.tscn")
 	await get_tree().process_frame
 	await get_tree().create_timer(0.8).timeout

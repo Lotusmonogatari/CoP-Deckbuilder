@@ -42,7 +42,7 @@ func _triple() -> Array:
 
 ## Forgets the draft in progress and refills Funds, so a test can draft again.
 func _start_over() -> void:
-	GameState.abandon_level()
+	RunLevel.abandon_level(GameState)
 	DataDB.clear_runtime()
 	GameState.patron_drafts = {}
 	GameState.patron_requests = {}
@@ -112,10 +112,10 @@ func test_the_current_visit_follows_the_stage_in_progress() -> void:
 	while GameState.level_runner != null and not GameState.level_runner.is_finished():
 		var stage := GameState.level_runner.current_stage()
 		if str(stage.get("stage_id", "")) == MpVisit.VISIT_STAGE:
-			seen.append(str(GameState.current_visit().get("opp_id", "")))
+			seen.append(str(RunLevel.current_visit(GameState).get("opp_id", "")))
 		if str(stage.get("mode", "")) == "Vote":
 			break
-		GameState.finish_stage(LevelRunner.WON)
+		RunLevel.finish_stage(GameState, LevelRunner.WON)
 	assert_eq(seen, [level["visit"]["opp_id"], level["visit_2"]["opp_id"]])
 
 
@@ -123,12 +123,12 @@ func test_winning_both_fights_wins_two_seats_and_declining_the_second_keeps_the_
 	assert_true(RunPatron.start_draft(GameState, _triple(), true))
 	# First fight won, second visit declined.
 	while str(GameState.level_runner.current_stage().get("stage_id", "")) != MpVisit.FIGHT_STAGE:
-		GameState.finish_stage(LevelRunner.WON)
-	GameState.finish_stage(LevelRunner.WON)
+		RunLevel.finish_stage(GameState, LevelRunner.WON)
+	RunLevel.finish_stage(GameState, LevelRunner.WON)
 	assert_eq(BillAssist.total(GameState.bill_assist, "won_over"), 1)
 	while str(GameState.level_runner.current_stage().get("stage_id", "")) != MpVisit.VISIT_STAGE:
-		GameState.finish_stage(LevelRunner.WON)
-	GameState.skip_member_visit()
+		RunLevel.finish_stage(GameState, LevelRunner.WON)
+	RunLevel.skip_member_visit(GameState)
 	assert_eq(str(GameState.level_runner.current_stage().get("mode", "")), "Vote")
 	assert_eq(BillAssist.total(GameState.bill_assist, "won_over"), 1, "the declined visit earned nothing")
 
@@ -137,8 +137,8 @@ func test_both_fights_won_give_two_seats() -> void:
 	assert_true(RunPatron.start_draft(GameState, _triple(), true))
 	for _round in 2:
 		while str(GameState.level_runner.current_stage().get("stage_id", "")) != MpVisit.FIGHT_STAGE:
-			GameState.finish_stage(LevelRunner.WON)
-		GameState.finish_stage(LevelRunner.WON)
+			RunLevel.finish_stage(GameState, LevelRunner.WON)
+		RunLevel.finish_stage(GameState, LevelRunner.WON)
 	assert_eq(BillAssist.total(GameState.bill_assist, "won_over"), 2)
 
 

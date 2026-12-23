@@ -42,7 +42,7 @@ static func campaign_state(gs: Node) -> Dictionary:
 
 ## Why a campaign action cannot be taken now, in words, or "".
 static func campaign_refusal(gs: Node, kind: String) -> String:
-	if gs.is_in_level():
+	if RunLevel.is_in_level(gs):
 		return Text.say("campaign.reason.in_level")
 	var verdict := CampaignOffice.can_act(kind, campaign_state(gs))
 	return "" if bool(verdict["ok"]) else Text.say(str(verdict["reason_key"]))
@@ -59,7 +59,7 @@ static func campaign_act(gs: Node, kind: String, target_org: String = "") -> Dic
 	var result := CampaignOffice.resolve(kind, campaign_state(gs), target_org)
 	gs.spend_hours(int(result["hours"]))
 	if int(result["xp_spent"]) > 0:
-		gs._move_xp(-int(result["xp_spent"]))
+		RunMeta._move_xp(gs, -int(result["xp_spent"]))
 	gs.campaign_capital = CampaignOffice.capital_after_spend(gs.campaign_capital, int(result["xp_spent"]))
 	gs.campaign_fund -= int(result["fund_spent"])
 	var lines: Array[String] = []
@@ -71,7 +71,7 @@ static func campaign_act(gs: Node, kind: String, target_org: String = "") -> Dic
 			lines.append(Text.say("campaign.result.fund_lost", {"yen": int(income["lost"])}))
 	for org: String in (result["standing"] as Dictionary).keys():
 		var delta := int((result["standing"] as Dictionary)[org])
-		gs._under_cause(Text.say("record.cause_campaign"), func() -> void: gs._apply_booster_delta(org, delta))
+		RunMeta._under_cause(gs, Text.say("record.cause_campaign"), func() -> void: RunMeta._apply_booster_delta(gs, org, delta))
 		lines.append(Text.say("campaign.result.standing", {"org": str(DataDB.get_booster(org).get("name_en", org)), "delta": "%+d" % delta}))
 	if int(result["district"]) != 0:
 		RunAwareness.apply_delta(gs, "district", int(result["district"]))
@@ -126,7 +126,7 @@ static func campaign_donate(gs: Node, amount: int) -> String:
 		return Text.say("campaign.donate.choose")
 	if int(gs.meta.get("Funds", 0)) < amount:
 		return Text.say("campaign.reason.no_funds")
-	gs._move_meta("Funds", -amount)
+	RunMeta._move_meta(gs, "Funds", -amount)
 	gs.campaign_fund = int(CampaignOffice.fund_after_income(gs.campaign_fund, amount)["fund"])
 	return ""
 
@@ -250,7 +250,7 @@ static func party_alignment(gs: Node) -> int:
 				if str(composed.get("bill_id", "")) == bill_id:
 					bill = composed
 		bills[bill_id] = bill
-	return PartyAlignment.score(gs.statute_book, bills, gs.own_party_id(), Levers.num("party_salience_reference"))
+	return PartyAlignment.score(gs.statute_book, bills, RunParties.own_party_id(gs), Levers.num("party_salience_reference"))
 
 
 ## The campaign's part of a week's end, after the dues and the staff wages and before the strength step: campaign staff wages from the fund,
@@ -351,7 +351,7 @@ static func campaign_facts(gs: Node) -> Dictionary:
 ## the office, the needs and the cooldowns allow, while the week's budget lasts; it stays the answer until the player has answered it. The draw
 ## uses the run's seed and the day, so a reload draws the same scene. Never in a level, in a weekend, or when its hours would not fit.
 static func campaign_moment_due(gs: Node) -> String:
-	if gs.is_in_level() or OS.has_environment("COP_NO_RANDOM_EVENTS"):
+	if RunLevel.is_in_level(gs) or OS.has_environment("COP_NO_RANDOM_EVENTS"):
 		return ""
 	if not gs.campaign_moment_open.is_empty():
 		return str(DecisionScenes.find(DataDB.decision_scenes, gs.campaign_moment_open).get("event_id", ""))
@@ -460,7 +460,7 @@ static func _campaign_scene_answered(gs: Node, scene: Dictionary, choice: Dictio
 		lines.append(Text.say("campaign.effect.fund", {"change": "+" + WeekPaymentsView.yen(fund_delta - int(income["lost"]))}))
 	var donate := int(choice.get("donate_funds", 0)) if choice.get("donate_funds") != null else 0
 	if donate > 0 and int(gs.meta.get("Funds", 0)) >= donate:
-		gs._move_meta("Funds", -donate)
+		RunMeta._move_meta(gs, "Funds", -donate)
 		gs.campaign_fund = int(CampaignOffice.fund_after_income(gs.campaign_fund, donate)["fund"])
 		lines.append(Text.say("campaign.effect.donated", {"yen": donate}))
 	var lend := int(choice.get("lend_weeks", 0)) if choice.get("lend_weeks") != null else 0

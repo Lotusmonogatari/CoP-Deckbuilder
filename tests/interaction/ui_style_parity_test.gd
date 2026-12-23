@@ -62,17 +62,17 @@ func _texts(screen_name: String, style: String) -> Array:
 	GameState.xp = 500
 	GameState.week_funds_earned = 80000
 	for id: String in ["SF04", "SF08"]:
-		GameState.hire_staff(id)
+		RunStaffHire.hire_staff(GameState, id)
 	var package := UiStyles.package_for(style, DataDB.cosmetic_packages)
 	if not package.is_empty():
 		GameState.owned_cosmetic_packages.append(str(package["package_id"]))
-		GameState.equip_cosmetic(CosmeticPieces.UI_STYLE, str(package["package_id"]))
+		RunPurchases.equip_cosmetic(GameState, CosmeticPieces.UI_STYLE, str(package["package_id"]))
 	UiStyle.forget()
 	Layout.apply_ui_style()
 	seed(77)
 	BattleSetup.seed_people_draws(77)
 	if screen_name == "battle":
-		GameState.begin_level(LevelRunner.new(BattleSetup.expand_level(DataDB.get_level("LV04"))))
+		RunLevel.begin_level(GameState, LevelRunner.new(BattleSetup.expand_level(DataDB.get_level("LV04"))))
 		get_tree().change_scene_to_file(BATTLE)
 	else:
 		get_tree().change_scene_to_file(OFFICE)

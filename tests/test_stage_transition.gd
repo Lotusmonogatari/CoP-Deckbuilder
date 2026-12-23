@@ -468,7 +468,7 @@ func test_reseating_a_stage_moves_the_met_counts() -> void:
 		"opponents": [{"opp_id": "OP03"}]}]})
 	GameState.level_runner = runner
 	GameState.faced_people = {"OP03": 1}
-	GameState.reseat_current_stage([{"opp_id": "OP04"}])
+	RunLevel.reseat_current_stage(GameState, [{"opp_id": "OP04"}])
 	assert_eq(runner.current_stage()["opponents"], [{"opp_id": "OP04"}])
 	assert_eq(int(GameState.faced_people.get("OP03", 0)), 0)
 	assert_eq(int(GameState.faced_people.get("OP04", 0)), 1)

@@ -5,8 +5,7 @@ extends RefCounted
 ## design/proposals/GAMESTATE_SPLIT_PLAN_2026-12-23.md. Nothing about how the game plays changed.
 ##
 ## What it is: the glue between the pure trade rules (LobbyistTrade, in scripts/rules/) and the
-## run's fields. GameState keeps one-line forwarding functions with the same names, so no screen,
-## test or tool changed. Every function here takes `gs`, the GameState autoload, because the run's
+## run's fields. Every function here takes `gs`, the GameState autoload, because the run's
 ## fields (patron_runtime, patron_requests, patron_composed, level_runner) and its own helpers
 ## (add_worked_against, add_won_over, _apply_booster_delta ...) still live there.
 ##
@@ -45,7 +44,7 @@ static func conclude_without_deal(gs: Node, refused: bool) -> Dictionary:
 	var seats := LobbyistTrade.seats_lost(patron_kind(gs), refused, DataDB.balance)
 	var party_id := LobbyistTrade.party_for_org(str(trade.get("org", "")), DataDB.party_stakeholders, bill_positions(gs))
 	if seats > 0 and not party_id.is_empty():
-		gs.add_worked_against(party_id, seats)
+		RunLevel.add_worked_against(gs, party_id, seats)
 	else:
 		seats = 0
 	return {"seats": seats, "party_id": party_id}
@@ -91,7 +90,7 @@ static func conclude_deal(gs: Node, dropped_id: String, rewards: Array, leverage
 	refresh_vote_stage(gs, patron_bill_id)
 
 	for entry: Dictionary in LobbyistTrade.drop_costs(dropped_owner, str(row.get("organization", "")), ally, DataDB.balance):
-		gs._apply_booster_delta(str(entry["target"]), int(entry["delta"]))
+		RunMeta._apply_booster_delta(gs, str(entry["target"]), int(entry["delta"]))
 
 	var gains: Array = []
 	for reward: Variant in rewards:
@@ -99,21 +98,21 @@ static func conclude_deal(gs: Node, dropped_id: String, rewards: Array, leverage
 			LobbyistTrade.DONATION:
 				var funds := Levers.whole("trade_donation_funds")
 				var xp_gain := Levers.whole("trade_donation_xp")
-				gs._apply_meta_reward("Funds", funds)
-				gs._move_xp(xp_gain)
+				RunMeta._apply_meta_reward(gs, "Funds", funds)
+				RunMeta._move_xp(gs, xp_gain)
 				gains.append({"type": LobbyistTrade.DONATION, "funds": funds, "xp": xp_gain})
 			LobbyistTrade.SENTIMENT:
-				gs._apply_booster_delta(org, Levers.whole("trade_sentiment_standing"))
+				RunMeta._apply_booster_delta(gs, org, Levers.whole("trade_sentiment_standing"))
 				gains.append({"type": LobbyistTrade.SENTIMENT, "org": org})
 			LobbyistTrade.PARTY_FAVOR:
 				var party := DataDB.get_party_by_id(favor_party_id)
 				if not party.is_empty():
-					gs.apply_floor_vote_favorability({str(party.get("name", "")): Levers.whole("trade_party_favor")})
+					RunParties.apply_floor_vote_favorability(gs, {str(party.get("name", "")): Levers.whole("trade_party_favor")})
 					gains.append({"type": LobbyistTrade.PARTY_FAVOR, "party": str(party.get("name", ""))})
 			LobbyistTrade.HELP:
 				var seats := Levers.whole("trade_help_seats")
 				if not help_party.is_empty():
-					gs.add_won_over(help_party, seats)
+					RunLevel.add_won_over(gs, help_party, seats)
 					gains.append({"type": LobbyistTrade.HELP, "count": seats})
 	trade["done"] = true
 	trade["deal"] = true

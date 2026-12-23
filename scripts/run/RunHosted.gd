@@ -5,7 +5,7 @@ extends RefCounted
 ##
 ## The pure rules are HostedEvent (scripts/rules/); this is the glue to the run. Every function takes `gs`, the GameState autoload,
 ## because the evening in progress (hosted_session) and the helpers it pays through (_apply_booster_delta, _under_cause, spend_hours,
-## pay_commitments ...) still live there. GameState keeps one-line forwards with the same names for the functions screens call.
+## pay_commitments ...) still live there.
 
 
 static func get_hosted_event(hosted_id: String) -> Dictionary:
@@ -112,11 +112,11 @@ static func finish(gs: Node) -> Dictionary:
 	for guest_org: String in (total["org_deltas"] as Dictionary).keys():
 		var change := int((total["org_deltas"] as Dictionary)[guest_org])
 		if change != 0:
-			gs._under_cause(cause, func() -> void: gs._apply_booster_delta(guest_org, change))
+			RunMeta._under_cause(gs, cause, func() -> void: RunMeta._apply_booster_delta(gs, guest_org, change))
 	var meter := str(get_hosted_event(str(session["hosted_id"])).get("meter", "District")).to_lower()
 	RunAwareness.apply_delta(gs, meter, int(total["awareness"]))
 	if int(total["reputation"]) != 0:
-		gs._under_cause(cause, func() -> void: gs._apply_meta_reward("Reputation", int(total["reputation"])))
+		RunMeta._under_cause(gs, cause, func() -> void: RunMeta._apply_meta_reward(gs, "Reputation", int(total["reputation"])))
 	var hours := int(session.get("hours", 0))
 	gs.spend_hours(hours)
 	# What the picks cost or owe (Event Options' Commitment, 2026-10-31): step

@@ -44,7 +44,7 @@ var _speaker_rest_x := 0.0
 
 
 func _ready() -> void:
-	_stage = GameState.level_runner.current_stage() if GameState.is_in_level() else DataDB.get_stage(stage_id)
+	_stage = GameState.level_runner.current_stage() if RunLevel.is_in_level(GameState) else DataDB.get_stage(stage_id)
 
 	_continue_button.text = Text.say("stage_transition.continue")
 	_continue_button.pressed.connect(_on_continue)
@@ -72,7 +72,7 @@ func _ready() -> void:
 			return
 	var hired_ids: Array = []
 	# Primaries and extras alike may speak (Cameron, 2026-11-08).
-	for staff_id: String in GameState.all_hired_staff_ids():
+	for staff_id: String in RunStaffHire.all_hired_staff_ids(GameState):
 		hired_ids.append(staff_id)
 	# A level about a bill opens with the player's thought more often than the
 	# flat chance (2026-11-02, Balance "Transition: Bill Level Thought Chance").
@@ -190,7 +190,7 @@ func _add_briefing_card(bill: Dictionary) -> void:
 ## seated in it, who may be, and how many seats it has. Empty outside a level
 ## and for a stage with nobody seated (an opponent then cannot speak).
 func _opponent_lock() -> Dictionary:
-	if not GameState.is_in_level():
+	if not RunLevel.is_in_level(GameState):
 		return {}
 	var drawn: Array = []
 	for person: Variant in (_stage.get("opponents", []) as Array):
@@ -212,12 +212,12 @@ func _lock_opponents(result: Dictionary) -> void:
 	if _briefing:
 		return
 	var spoke := StageTransition.opponent_speakers(result.get("speakers", []))
-	if spoke.is_empty() or not GameState.is_in_level():
+	if spoke.is_empty() or not RunLevel.is_in_level(GameState):
 		return
 	var table := {}
 	for person: Variant in DataDB.opponents:
 		table[str((person as Dictionary).get("opp_id", ""))] = person
-	GameState.reseat_current_stage(
+	RunLevel.reseat_current_stage(GameState,
 		StageTransition.lock_opponents(_stage.get("opponents", []) as Array, spoke, table))
 
 
@@ -335,7 +335,7 @@ func _hold_continue() -> void:
 
 func _on_continue() -> void:
 	Haptics.confirm()
-	if not GameState.is_in_level():
+	if not RunLevel.is_in_level(GameState):
 		get_tree().quit()
 		return
 	# After the briefing, the stage's own transition still plays, if it has one.

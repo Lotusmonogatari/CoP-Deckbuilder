@@ -37,7 +37,7 @@ func _ready() -> void:
 
 func _check(level_id: String) -> void:
 	GameState.start_new_run("PC01")
-	GameState.begin_level(LevelRunner.new(BattleSetup.expand_level(DataDB.get_level(level_id))))
+	RunLevel.begin_level(GameState, LevelRunner.new(BattleSetup.expand_level(DataDB.get_level(level_id))))
 	var screen: Node = load("res://scenes/battle/BattleScreen.tscn").instantiate()
 	add_child(screen)
 	await get_tree().process_frame

@@ -729,8 +729,8 @@ func test_pleasing_an_organisation_raises_your_standing_with_it() -> void:
 	var before := int(GameState.booster_standing["BO08"])
 	var bystander_before := int(GameState.booster_standing["BO03"])
 
-	GameState.begin_level(LevelRunner.new(DataDB.playtest_level))
-	GameState.finish_stage("win", 50, ["BO08"])
+	RunLevel.begin_level(GameState, LevelRunner.new(DataDB.playtest_level))
+	RunLevel.finish_stage(GameState, "win", 50, ["BO08"])
 
 	var step := int(DataDB.booster_standing["per_please"])
 	assert_eq(int(GameState.booster_standing["BO08"]), before + step)
@@ -738,7 +738,7 @@ func test_pleasing_an_organisation_raises_your_standing_with_it() -> void:
 	assert_eq(int(GameState.booster_standing["BO03"]), bystander_before,
 		"nobody else was pleased")
 
-	GameState.end_level()
+	RunLevel.end_level(GameState)
 
 
 func test_standing_is_held_between_levels() -> void:
@@ -746,18 +746,18 @@ func test_standing_is_held_between_levels() -> void:
 	# you please in front of the cameras worth anything later.
 	GameState.reset_booster_standing()
 
-	GameState.begin_level(LevelRunner.new(DataDB.playtest_level))
-	GameState.finish_stage("win", 50, ["BO08"])
-	GameState.end_level()
+	RunLevel.begin_level(GameState, LevelRunner.new(DataDB.playtest_level))
+	RunLevel.finish_stage(GameState, "win", 50, ["BO08"])
+	RunLevel.end_level(GameState)
 	var after_one := int(GameState.booster_standing["BO08"])
 
-	GameState.begin_level(LevelRunner.new(DataDB.playtest_level))
+	RunLevel.begin_level(GameState, LevelRunner.new(DataDB.playtest_level))
 	assert_eq(int(GameState.booster_standing["BO08"]), after_one,
 		"a new level does not wipe the slate")
 	assert_true(GameState.last_booster_change.is_empty(),
 		"though what changed last time is no longer news")
 
-	GameState.end_level()
+	RunLevel.end_level(GameState)
 	GameState.reset_booster_standing()
 
 
@@ -765,15 +765,15 @@ func test_standing_cannot_run_past_its_ceiling() -> void:
 	GameState.reset_booster_standing()
 	GameState.booster_standing["BO08"] = int(DataDB.booster_standing["max"])
 
-	GameState.begin_level(LevelRunner.new(DataDB.playtest_level))
-	GameState.finish_stage("win", 50, ["BO08"])
+	RunLevel.begin_level(GameState, LevelRunner.new(DataDB.playtest_level))
+	RunLevel.finish_stage(GameState, "win", 50, ["BO08"])
 
 	assert_eq(int(GameState.booster_standing["BO08"]),
 		int(DataDB.booster_standing["max"]))
 	assert_false(GameState.last_booster_change.has("BO08"),
 		"and nothing is reported as having moved when nothing did")
 
-	GameState.end_level()
+	RunLevel.end_level(GameState)
 	GameState.reset_booster_standing()
 
 
@@ -784,8 +784,8 @@ func test_a_weak_answer_lowers_your_standing_with_the_organisation() -> void:
 	var before := int(GameState.booster_standing["BO08"])
 	var bystander_before := int(GameState.booster_standing["BO03"])
 
-	GameState.begin_level(LevelRunner.new(DataDB.playtest_level))
-	GameState.finish_stage("win", 50, [], false, 0, ["BO08"])
+	RunLevel.begin_level(GameState, LevelRunner.new(DataDB.playtest_level))
+	RunLevel.finish_stage(GameState, "win", 50, [], false, 0, ["BO08"])
 
 	var step := int(DataDB.booster_standing["per_displease"])
 	assert_eq(int(GameState.booster_standing["BO08"]), before - step)
@@ -793,7 +793,7 @@ func test_a_weak_answer_lowers_your_standing_with_the_organisation() -> void:
 	assert_eq(int(GameState.booster_standing["BO03"]), bystander_before,
 		"nobody else was annoyed")
 
-	GameState.end_level()
+	RunLevel.end_level(GameState)
 
 
 func test_pleasing_and_displeasing_the_same_organisation_in_one_stage_nets_out() -> void:
@@ -804,13 +804,13 @@ func test_pleasing_and_displeasing_the_same_organisation_in_one_stage_nets_out()
 	var before := int(GameState.booster_standing["BO08"])
 	var bystander_before := int(GameState.booster_standing["BO03"])
 
-	GameState.begin_level(LevelRunner.new(DataDB.playtest_level))
-	GameState.finish_stage("win", 50, ["BO08"], false, 0, ["BO08"])
+	RunLevel.begin_level(GameState, LevelRunner.new(DataDB.playtest_level))
+	RunLevel.finish_stage(GameState, "win", 50, ["BO08"], false, 0, ["BO08"])
 
 	var net := int(DataDB.booster_standing["per_please"]) - int(DataDB.booster_standing["per_displease"])
 	assert_eq(int(GameState.booster_standing["BO08"]), before + net)
 
-	GameState.end_level()
+	RunLevel.end_level(GameState)
 
 
 func test_an_opposed_organisation_loses_per_opposed_standing() -> void:
@@ -822,14 +822,14 @@ func test_an_opposed_organisation_loses_per_opposed_standing() -> void:
 	GameState.reset_booster_standing()
 	var before := int(GameState.booster_standing["BO03"])
 
-	GameState.begin_level(LevelRunner.new(DataDB.playtest_level))
-	GameState.finish_stage("win", 50, ["BO08"], false, 0, [], [], ["BO03"])
+	RunLevel.begin_level(GameState, LevelRunner.new(DataDB.playtest_level))
+	RunLevel.finish_stage(GameState, "win", 50, ["BO08"], false, 0, [], [], ["BO03"])
 
 	assert_eq(int(GameState.booster_standing["BO03"]),
 		before - int(DataDB.booster_standing["per_opposed"]))
 
 	DataDB.standing_links = links_before
-	GameState.end_level()
+	RunLevel.end_level(GameState)
 
 
 func test_a_weak_answer_never_grants_the_floor_debate_buff_pleasing_does() -> void:
@@ -837,13 +837,13 @@ func test_a_weak_answer_never_grants_the_floor_debate_buff_pleasing_does() -> vo
 	# only the pleased list carries into LevelRunner.carried_buffs() — a
 	# weak answer must never grant that buff.
 	var runner := LevelRunner.new(DataDB.playtest_level)
-	GameState.begin_level(runner)
-	GameState.finish_stage("win", 50, [], false, 0, ["BO08"])
+	RunLevel.begin_level(GameState, runner)
+	RunLevel.finish_stage(GameState, "win", 50, [], false, 0, ["BO08"])
 
 	var carried: Array = runner.carried_buffs()["boosters"]
 	assert_false(carried.has("BO08"), "a weak answer is not a buff")
 
-	GameState.end_level()
+	RunLevel.end_level(GameState)
 	GameState.reset_booster_standing()
 
 
@@ -860,13 +860,13 @@ func test_the_net_change_from_one_stages_questions_is_capped() -> void:
 	var before := int(GameState.booster_standing["BO08"])
 	var bystander_before := int(GameState.booster_standing["BO03"])
 
-	GameState.begin_level(LevelRunner.new(DataDB.playtest_level))
-	GameState.finish_stage("win", 50, ["BO08"])
+	RunLevel.begin_level(GameState, LevelRunner.new(DataDB.playtest_level))
+	RunLevel.finish_stage(GameState, "win", 50, ["BO08"])
 
 	assert_eq(int(GameState.booster_standing["BO08"]), before + 5,
 		"capped at question_swing_cap even though per_please alone would give +20")
 
-	GameState.end_level()
+	RunLevel.end_level(GameState)
 	DataDB.booster_standing = data_before.duplicate(true)
 	GameState.reset_booster_standing()
 
@@ -881,8 +881,8 @@ func test_an_instant_win_costs_the_crushed_opponents_organisation() -> void:
 	var before := int(GameState.booster_standing["BO08"])
 	var bystander_before := int(GameState.booster_standing["BO03"])
 
-	GameState.begin_level(LevelRunner.new(DataDB.playtest_level))
-	GameState.finish_stage("win", 50, [], false, 0, [], ["BO08"])
+	RunLevel.begin_level(GameState, LevelRunner.new(DataDB.playtest_level))
+	RunLevel.finish_stage(GameState, "win", 50, [], false, 0, [], ["BO08"])
 
 	var penalty := int(DataDB.booster_standing["instant_win_penalty"])
 	assert_eq(int(GameState.booster_standing["BO08"]), before - penalty)
@@ -890,7 +890,7 @@ func test_an_instant_win_costs_the_crushed_opponents_organisation() -> void:
 	assert_eq(int(GameState.booster_standing["BO03"]), bystander_before,
 		"nobody else's organisation was crushed")
 
-	GameState.end_level()
+	RunLevel.end_level(GameState)
 	GameState.reset_booster_standing()
 
 

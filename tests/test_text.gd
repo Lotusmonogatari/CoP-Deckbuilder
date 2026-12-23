@@ -169,7 +169,7 @@ func test_a_level_can_sign_off_on_a_loss() -> void:
 		"stages": [TestFixtures.stage({"seq": 1, "opponents": [TestFixtures.opponent()]})],
 	}
 	var runner := LevelRunner.new(level)
-	GameState.begin_level(runner)
+	RunLevel.begin_level(GameState, runner)
 	# Stand at the last stage, which is where a level signs off.
 	runner.index = runner.stage_count() - 1
 
@@ -177,7 +177,7 @@ func test_a_level_can_sign_off_on_a_loss() -> void:
 		str(level.get("loss_text", "")).strip_edges(),
 		"the level's own loss line should be what comes back")
 
-	GameState.end_level()
+	RunLevel.end_level(GameState)
 
 
 func test_the_room_brief_carries_the_stages_real_numbers() -> void:

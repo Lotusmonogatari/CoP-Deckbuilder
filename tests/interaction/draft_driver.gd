@@ -57,7 +57,7 @@ func _run() -> void:
 	var xp_before := GameState.xp
 	await _click(go)
 	await get_tree().create_timer(0.6).timeout
-	if not GameState.is_in_level() or not str(GameState.patron_runtime.get("patron_bill_id", "")).begins_with("PD"):
+	if not RunLevel.is_in_level(GameState) or not str(GameState.patron_runtime.get("patron_bill_id", "")).begins_with("PD"):
 		_failures.append("Draft this bill did not start the level")
 	elif GameState.xp != xp_before - 350:
 		_failures.append("drafting did not cost 350 XP")
@@ -65,7 +65,7 @@ func _run() -> void:
 		_failures.append("drafting did not open the Level Intro")
 	else:
 		print("  Draft this bill pays the cost and starts the level at the Level Intro")
-	GameState.abandon_level()
+	RunLevel.abandon_level(GameState)
 	_finish()
 
 

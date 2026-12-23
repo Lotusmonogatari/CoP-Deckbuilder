@@ -19,10 +19,10 @@ static func awareness_start_bonus(gs: Node, stage_id: String) -> int:
 static func _apply_awareness_week_end(gs: Node) -> Array[String]:
 	var lines: Array[String] = []
 	gs.awareness_standing_report = []
-	var result := AwarenessEffects.week_end(DataDB.awareness_effects, gs.awareness, gs.awareness_streaks, gs._month_key(), gs.awareness_paid_months)
+	var result := AwarenessEffects.week_end(DataDB.awareness_effects, gs.awareness, gs.awareness_streaks, RunCapital._month_key(gs), gs.awareness_paid_months)
 	gs.awareness_streaks = result["streaks"]
 	for paid: Variant in result["monthly"]:
-		gs.awareness_paid_months[str(paid)] = gs._month_key()
+		gs.awareness_paid_months[str(paid)] = RunCapital._month_key(gs)
 	for entry: Dictionary in result["applied"]:
 		var effect: Dictionary = entry["effect"]
 		var amount := int(entry["amount"])
@@ -30,8 +30,8 @@ static func _apply_awareness_week_end(gs: Node) -> Array[String]:
 			AwarenessEffects.STANDING_CHANGE:
 				var names: Array[String] = []
 				for id: String in _awareness_standing_targets(gs, effect):
-					gs._under_cause(Text.say("record.cause_awareness"),
-						func() -> void: gs._apply_booster_delta(id, amount))
+					RunMeta._under_cause(gs, Text.say("record.cause_awareness"),
+						func() -> void: RunMeta._apply_booster_delta(gs, id, amount))
 					names.append(str(DataDB.get_booster(id).get("name_en", id)))
 				if not names.is_empty():
 					var standing_line := Text.say("awareness.week_standing",
@@ -39,7 +39,7 @@ static func _apply_awareness_week_end(gs: Node) -> Array[String]:
 					lines.append(standing_line)
 					gs.awareness_standing_report.append({"amount": amount, "ids": _awareness_standing_targets(gs, effect), "line": standing_line})
 			AwarenessEffects.XP_CHANGE:
-				gs._move_xp(amount)
+				RunMeta._move_xp(gs, amount)
 				lines.append(Text.say("awareness.week_xp", {"count": amount}))
 			AwarenessEffects.FREE_TRAINING_COUPON:
 				if _give_training_coupons(gs, amount):
@@ -76,7 +76,7 @@ static func _give_training_coupons(gs: Node, count: int) -> bool:
 ## What the party is owed at this week's end: { week_dues, owed (carried),
 ## total, funds }. Shown above the week button.
 static func dues_preview(gs: Node) -> Dictionary:
-	var cfg := PartyDues.settings(DataDB.balance, gs.funds_limit())
+	var cfg := PartyDues.settings(DataDB.balance, RunMeta.funds_limit(gs))
 	var week_dues := PartyDues.week_dues(cfg, int(gs.meta.get("Party support", 0)),
 		gs.week_funds_earned, _dues_reduction(gs))
 	# The first weeks of a run owe nothing (Balance "Dues Holiday Weeks"; Campaign Pressure sets it).
@@ -97,7 +97,7 @@ static func dues_preview(gs: Node) -> Dictionary:
 ##   penalties: PartyDues.overdue_penalties for what stays owed ({} when nothing is owed)
 ##   withdrawn: names of the party's backings that would be withdrawn
 static func week_end_preview(gs: Node) -> Dictionary:
-	var cfg := PartyDues.settings(DataDB.balance, gs.funds_limit())
+	var cfg := PartyDues.settings(DataDB.balance, RunMeta.funds_limit(gs))
 	var due := dues_preview(gs)
 	var support := int(gs.meta.get("Party support", 0))
 	var reduction := _dues_reduction(gs)
@@ -144,7 +144,7 @@ static func week_end_preview(gs: Node) -> Dictionary:
 ## party's backings, and applies the scaled overdue penalties.
 ## Returns { week_dues, carried, total, paid, owed, penalized, withdrawn }.
 static func _settle_dues(gs: Node) -> Dictionary:
-	var cfg := PartyDues.settings(DataDB.balance, gs.funds_limit())
+	var cfg := PartyDues.settings(DataDB.balance, RunMeta.funds_limit(gs))
 	var preview := dues_preview(gs)
 	var settled := PartyDues.settle(int(preview["total"]), int(preview["funds"]))
 	var report := {"week_dues": int(preview["week_dues"]), "carried": gs.dues_balance,
@@ -154,7 +154,7 @@ static func _settle_dues(gs: Node) -> Dictionary:
 	if int(settled["paid"]) > 0:
 		# Paying the party is not "spending Funds" to the Standing Links.
 		gs._links_suspended = true
-		gs._under_cause(cause, func() -> void: gs._apply_meta_reward("Funds", -int(settled["paid"])))
+		RunMeta._under_cause(gs, cause, func() -> void: RunMeta._apply_meta_reward(gs, "Funds", -int(settled["paid"])))
 		gs._links_suspended = false
 	gs.dues_balance = int(settled["owed"])
 	gs.week_funds_earned = 0
@@ -164,15 +164,15 @@ static func _settle_dues(gs: Node) -> Dictionary:
 	var penalties := PartyDues.overdue_penalties(cfg, gs.dues_balance)
 	report["penalized"] = true
 	report["penalties"] = penalties
-	gs._under_cause(cause, func() -> void:
-		gs._apply_meta_reward("Party support", -int(penalties["party_support"]))
-		gs._apply_booster_delta(str(DataDB.get_rule("party_dues_hq_organization", "")), -int(penalties["hq"]))
-		gs._apply_booster_delta(str(DataDB.get_rule("party_dues_selection_organization", "")), -int(penalties["selection"])))
+	RunMeta._under_cause(gs, cause, func() -> void:
+		RunMeta._apply_meta_reward(gs, "Party support", -int(penalties["party_support"]))
+		RunMeta._apply_booster_delta(gs, str(DataDB.get_rule("party_dues_hq_organization", "")), -int(penalties["hq"]))
+		RunMeta._apply_booster_delta(gs, str(DataDB.get_rule("party_dues_selection_organization", "")), -int(penalties["selection"])))
 	var own_party := str(DataDB.player.get("party", ""))
 	for party: Dictionary in DataDB.parties:
 		var party_name := str(party.get("name", ""))
 		if not party_name.is_empty() and party_name != own_party:
-			gs._apply_party_delta(party_name, int(penalties["other_parties"]))
+			RunParties._apply_party_delta(gs, party_name, int(penalties["other_parties"]))
 	var withdrawn: Array = []
 	for mod_id: String in PartyDues.party_backings(gs.owned_modifiers, DataDB.modifiers, DataDB.boosters):
 		gs.owned_modifiers.erase(mod_id)
@@ -221,8 +221,8 @@ static func _apply_neglect_decay(gs: Node) -> void:
 		var target := BoosterStanding.decayed(now, int(starts.get(booster_id, default_start)), step)
 		if target != now:
 			gs._links_suspended = true
-			gs._under_cause(Text.say("record.cause_neglect"),
-				func() -> void: gs._apply_booster_delta(booster_id, target - now))
+			RunMeta._under_cause(gs, Text.say("record.cause_neglect"),
+				func() -> void: RunMeta._apply_booster_delta(gs, booster_id, target - now))
 			gs._links_suspended = false
 
 
@@ -244,7 +244,7 @@ static func _apply_meta_decay(gs: Node) -> void:
 		if target != now:
 			gs._links_suspended = true
 			gs._cause = Text.say("record.cause_decay")
-			gs._apply_meta_reward(name, target - now)
+			RunMeta._apply_meta_reward(gs, name, target - now)
 			gs._cause = ""
 			gs._links_suspended = false
 
@@ -267,8 +267,8 @@ static func _apply_standing_decay(gs: Node) -> void:
 			(default_percent if own_percent == null else float(own_percent)) * gs._decay_scale)
 		if target != now:
 			gs._links_suspended = true
-			gs._under_cause(Text.say("record.cause_decay"),
-				func() -> void: gs._apply_booster_delta(id, target - now))
+			RunMeta._under_cause(gs, Text.say("record.cause_decay"),
+				func() -> void: RunMeta._apply_booster_delta(gs, id, target - now))
 			gs._links_suspended = false
 
 

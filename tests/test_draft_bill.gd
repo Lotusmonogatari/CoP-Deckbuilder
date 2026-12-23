@@ -48,7 +48,7 @@ func test_a_mixed_bill_can_be_drafted_and_plays_like_a_sponsored_one() -> void:
 	assert_true(RunPatron.start_draft(GameState, pairs[0]))
 	assert_eq(GameState.xp, xp_before - 350)
 	assert_eq(int(GameState.meta["Funds"]), funds_before - 300000)
-	assert_true(GameState.is_in_level())
+	assert_true(RunLevel.is_in_level(GameState))
 	assert_eq(GameState.patron_requests["PD01"]["status"], PatronRequests.ACCEPTED)
 	var stages := GameState.level_runner.stages
 	assert_eq(str((stages[stages.size() - 1] as Dictionary)["mode"]), "Vote")
@@ -97,13 +97,13 @@ func test_voting_a_drafted_bill_applies_its_effects_and_needs_no_patron() -> voi
 	assert_true(RunPatron.start_draft(GameState, pair))
 	var level_id := str(GameState.patron_runtime["level"]["level_id"])
 	while GameState.level_runner.current_stage().get("mode", "") != "Vote":
-		GameState.finish_stage(LevelRunner.WON)
+		RunLevel.finish_stage(GameState, LevelRunner.WON)
 	var engine := FloorVoteEngine.new()
 	assert_true(engine.setup({"bill": DataDB.get_floor_vote(level_id), "player_party": str(DataDB.player.get("party", "")),
 		"meta": {"Reputation": 100}, "triggers": [{"variable": "Reputation", "enabled": "Yes", "threshold": 1}],
 		"resistance_by_party": {}, "default_resistance": 0}))
 	var result := engine.choose("Yes")
-	GameState.record_floor_vote(engine.bill(), result, "Yes")
+	RunParties.record_floor_vote(GameState, engine.bill(), result, "Yes")
 	assert_eq(GameState.patron_requests["PD01"]["status"],
 		PatronRequests.PASSED if result["passed"] else PatronRequests.FAILED)
 	if bool(result["passed"]):
@@ -113,7 +113,7 @@ func test_voting_a_drafted_bill_applies_its_effects_and_needs_no_patron() -> voi
 func test_abandoning_a_draft_cannot_be_offered_again() -> void:
 	var pair: Array = _pairs(1)[0]
 	assert_true(RunPatron.start_draft(GameState, pair))
-	GameState.abandon_level()
+	RunLevel.abandon_level(GameState)
 	assert_eq(GameState.patron_requests["PD01"]["status"], PatronRequests.LAPSED)
 
 

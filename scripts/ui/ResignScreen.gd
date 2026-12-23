@@ -8,7 +8,7 @@ extends Control
 ## right as if seen from behind the glass. After a hold it fades to black,
 ## stays black for a moment, then the title screen appears. Every timing is a
 ## Balance row ("Resign: ..."). The run and its save are already gone
-## (GameState.resign_run()). Pictures that do not exist yet show a labelled
+## (RunLevel.resign_run()). Pictures that do not exist yet show a labelled
 ## placeholder.
 
 ## Crimson outline and fill with white text (black text read at about 3.6 to 1; white reads at 5.9 to 1), for the Resign and

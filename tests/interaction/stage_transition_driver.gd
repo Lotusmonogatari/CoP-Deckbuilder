@@ -80,7 +80,7 @@ func _check_continue_delay(target: Dictionary) -> void:
 	OS.unset_environment("COP_NO_CONTINUE_DELAY")
 	GameState.start_new_run("PC01")
 	var runner := LevelRunner.new(BattleSetup.expand_level(DataDB.get_level(str(target["level_id"]))))
-	GameState.begin_level(runner)
+	RunLevel.begin_level(GameState, runner)
 	runner.index = int(target["index"])
 	StageRouting.go_to_next_stage(get_tree(), "res://nothing.tscn")
 	await get_tree().process_frame
@@ -98,7 +98,7 @@ func _check_continue_delay(target: Dictionary) -> void:
 	if button.disabled:
 		_failures.append("Continue was still inactive after the %.0f second delay" % delay)
 	OS.set_environment("COP_NO_CONTINUE_DELAY", "1")
-	GameState.end_level()
+	RunLevel.end_level(GameState)
 
 
 func _check(target: Dictionary) -> void:
@@ -111,7 +111,7 @@ func _check(target: Dictionary) -> void:
 			GameState.staff_hired[str(candidate.get("role", ""))] = {
 				"staff_id": str(candidate.get("staff_id", "")), "tier": 0}
 	var runner := LevelRunner.new(BattleSetup.expand_level(DataDB.get_level(str(target["level_id"]))))
-	GameState.begin_level(runner)
+	RunLevel.begin_level(GameState, runner)
 	runner.index = int(target["index"])
 	var label := "%s / %s" % [target["level_id"], target["stage_id"]]
 
@@ -143,7 +143,7 @@ func _check(target: Dictionary) -> void:
 		_failures.append("%s: Continue did not land on the battle (got %s)" % [label, landed.name if landed else "(null)"])
 		return
 	_check_locked(label, spoke, landed)
-	GameState.end_level()
+	RunLevel.end_level(GameState)
 
 
 ## An opponent who spoke in the transition is the opponent in the battle that
@@ -172,7 +172,7 @@ func _check_two_speakers() -> void:
 	GameState.start_new_run("PC01")
 	GameState.staff_hired = {}   # nobody hired, so both speakers are opponents
 	var runner := LevelRunner.new(BattleSetup.expand_level(DataDB.get_level(str(target["level_id"]))))
-	GameState.begin_level(runner)
+	RunLevel.begin_level(GameState, runner)
 	runner.index = int(target["index"])
 	var label := "two speakers, %s / %s" % [target["level_id"], target["stage_id"]]
 	StageRouting.go_to_next_stage(get_tree(), "res://nothing.tscn")
@@ -210,4 +210,4 @@ func _check_two_speakers() -> void:
 		return
 	_check_locked(label, spoke, landed)
 	print("  two speakers: %s then %s, both seated in the battle" % [names[0], names[1]])
-	GameState.end_level()
+	RunLevel.end_level(GameState)

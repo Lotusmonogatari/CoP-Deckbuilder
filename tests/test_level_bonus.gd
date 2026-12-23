@@ -165,7 +165,7 @@ func _pay_and_check(level: Dictionary, bonus: Dictionary, tier: String) -> void:
 		GameState.booster_standing[str(org["id"])] = 50
 		before_standing[str(org["id"])] = 50
 
-	GameState._apply_level_bonus_win(level)
+	RunLevel._apply_level_bonus_win(GameState, level)
 
 	var meta: Dictionary = bonus["meta"]
 	for name: String in ["Constituency support", "Reputation", "Party support", "Funds"]:

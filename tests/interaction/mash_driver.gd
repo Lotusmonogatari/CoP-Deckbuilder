@@ -266,7 +266,7 @@ func _check_double_vote() -> void:
 		return
 
 	runner.index = vote_index
-	GameState.begin_level(runner)
+	RunLevel.begin_level(GameState, runner)
 	get_tree().change_scene_to_file(StageRouting.scene_for(runner.current_stage()))
 	await get_tree().process_frame
 	await get_tree().create_timer(0.5).timeout
@@ -310,8 +310,8 @@ func _check_double_vote() -> void:
 		print("  double-vote: two fast clicks applied favorability exactly once (%.1f)" % actual_delta)
 
 	# Clean up: leave the level so a later phase starts from the Office.
-	if GameState.is_in_level():
-		GameState.end_level()
+	if RunLevel.is_in_level(GameState):
+		RunLevel.end_level(GameState)
 
 
 # ---------------------------------------------------------------------------

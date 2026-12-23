@@ -13,7 +13,7 @@ func before_each() -> void:
 	GameState.meta["Party support"] = 55
 	GameState.meta["Funds"] = 5000000   # enough to hire at the workbook's staff prices
 	for id: String in ["SF04", "SF08"]:
-		GameState.hire_staff(id)
+		RunStaffHire.hire_staff(GameState, id)
 
 
 func _go_and_compare(label: String) -> Dictionary:
@@ -107,11 +107,11 @@ func test_the_marketplace_header_explains_the_limit_at_the_limit() -> void:
 	var office: Control = (load("res://scenes/office_hours/OfficeScreen.tscn") as PackedScene).instantiate()
 	add_child_autofree(office)
 	await get_tree().process_frame
-	GameState.meta["Funds"] = GameState.funds_limit() - 1000
+	GameState.meta["Funds"] = RunMeta.funds_limit(GameState) - 1000
 	office.call("_show_marketplace")
 	await get_tree().process_frame
 	assert_null(office.find_child("MarketLimitNote", true, false), "no note below the limit")
-	GameState.meta["Funds"] = GameState.funds_limit()
+	GameState.meta["Funds"] = RunMeta.funds_limit(GameState)
 	office.call("_show_marketplace")
 	await get_tree().process_frame
 	assert_not_null(office.find_child("MarketLimitNote", true, false), "the note shows at the limit")

@@ -145,15 +145,15 @@ func test_a_choice_with_a_price_needs_the_money() -> void:
 
 func test_a_choice_can_reveal_a_level_that_stays_hidden_until_then() -> void:
 	var level := DataDB.get_level("LV35")
-	assert_false(GameState.is_level_discovered(level), "LV35 needs discovering")
+	assert_false(RunLevel.is_level_discovered(GameState, level), "LV35 needs discovering")
 	var result := RunEvents.apply_event_choice(GameState, "EV17", "A")
 	assert_ne(str(result["revealed"]), "")
-	assert_true(GameState.is_level_discovered(level))
+	assert_true(RunLevel.is_level_discovered(GameState, level))
 	assert_true(GameState.discovered_levels.has("LV35"))
 
 
 func test_ordinary_levels_are_always_discovered() -> void:
-	assert_true(GameState.is_level_discovered(DataDB.get_level("LV01")))
+	assert_true(RunLevel.is_level_discovered(GameState, DataDB.get_level("LV01")))
 
 
 func test_a_quiet_roll_consumes_the_chance() -> void:

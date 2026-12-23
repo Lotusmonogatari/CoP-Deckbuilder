@@ -28,7 +28,7 @@ func _rng(seed_value: int = 1) -> RandomNumberGenerator:
 
 func _hire(ids: Array) -> void:
 	for id: String in ids:
-		assert_eq(GameState.hire_staff(id), "", "hired " + id)
+		assert_eq(RunStaffHire.hire_staff(GameState, id), "", "hired " + id)
 
 
 # --- drivers ------------------------------------------------------------------
@@ -144,7 +144,7 @@ func test_a_person_item_goes_to_a_person_and_an_office_item_to_the_box() -> void
 
 
 func _eval_with(items: Dictionary, task_ids: Array, tier: int = 0, loyalty: int = 60, role: String = R, left_out: Array = []) -> Dictionary:
-	if GameState.hired_member("SF04").is_empty():
+	if RunStaffHire.hired_member(GameState, "SF04").is_empty():
 		_hire(["SF04"])
 	GameState.staff_loyalty["SF04"] = loyalty
 	var pool: Array = []

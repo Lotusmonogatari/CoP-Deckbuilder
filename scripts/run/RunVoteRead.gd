@@ -62,7 +62,7 @@ static func _vote_bill(gs: Node) -> Dictionary:
 
 ## True when a briefing on the vote is waiting to be given (the next screen between two stages gives it).
 static func vote_briefing_due(gs: Node) -> bool:
-	return gs.is_in_level() and bool(gs.vote_read.get("briefing", false)) and not _vote_bill(gs).is_empty()
+	return RunLevel.is_in_level(gs) and bool(gs.vote_read.get("briefing", false)) and not _vote_bill(gs).is_empty()
 
 
 ## Takes the waiting briefing: { "presenter": id, "kind": BRIEFING_STAFF or BRIEFING_WHIP, "bill": the bill } and clears it. The hired Policy
@@ -72,7 +72,7 @@ static func take_vote_briefing(gs: Node) -> Dictionary:
 	var bill := _vote_bill(gs)
 	if bill.is_empty():
 		return {}
-	var assistants: Array[Dictionary] = gs.staff_in_role(DataDB.staff_role_for(DataDB.JOB_BRIEFS))
+	var assistants: Array[Dictionary] = RunStaffHire.staff_in_role(gs, DataDB.staff_role_for(DataDB.JOB_BRIEFS))
 	if not assistants.is_empty():
 		return {"presenter": str(assistants[0].get("staff_id", "")), "kind": StageTransition.BRIEFING_STAFF, "bill": bill}
 	var whips: Array[String] = []
@@ -122,6 +122,6 @@ static func buy_research_briefing(gs: Node) -> bool:
 	if not research_briefing_refusal(gs).is_empty():
 		return false
 	gs.spend_hours(Levers.whole("research_assistant_briefing_hours"))
-	gs._move_xp(-Levers.whole("research_assistant_briefing_xp"))
+	RunMeta._move_xp(gs, -Levers.whole("research_assistant_briefing_xp"))
 	gs.vote_read["research"] = maxi(research_briefing_points(gs), 1)
 	return true

@@ -28,7 +28,7 @@ func _run() -> void:
 	for style: String in UiStyles.ALL:
 		var package := UiStyles.package_for(style, DataDB.cosmetic_packages)
 		GameState.owned_cosmetic_packages.append(str(package["package_id"]))
-	GameState.equip_cosmetic(CosmeticPieces.UI_STYLE, str(UiStyles.package_for(UiStyles.LIVING_OFFICE, DataDB.cosmetic_packages)["package_id"]))
+	RunPurchases.equip_cosmetic(GameState, CosmeticPieces.UI_STYLE, str(UiStyles.package_for(UiStyles.LIVING_OFFICE, DataDB.cosmetic_packages)["package_id"]))
 	UiStyle.forget()
 	Layout.apply_ui_style()
 	get_tree().change_scene_to_file(OFFICE)

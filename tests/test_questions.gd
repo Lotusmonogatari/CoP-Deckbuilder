@@ -122,7 +122,7 @@ func test_a_weak_answer_costs_no_tone_at_all() -> void:
 # A weak answer also annoys the organisation a strong one would have
 # pleased (2026-09-28, Cameron: "link weak answers to a penalty"). This is
 # BattleEngine's own half of the mechanic — which boosters end the stage
-# annoyed; GameState._apply_question_boosters() is what turns that into an
+# annoyed; RunMeta._apply_question_boosters() is what turns that into an
 # actual standing change and enforces the ±5 cap, tested separately in
 # test_real_battle.gd's "Standing with the organisations" section.
 # ---------------------------------------------------------------------------

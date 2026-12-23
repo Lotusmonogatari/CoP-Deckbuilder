@@ -3,7 +3,7 @@ extends RefCounted
 ## Patron Bills on the run (2026-10-19): requests from organizations, the levels they start, drafting, declining, and the backing a patron level can grant.
 ## Moved out of GameState.gd on 2026-12-23 (phase 3 of design/proposals/GAMESTATE_SPLIT_PLAN_2026-12-23.md). Nothing about how the game plays changed.
 ## Pure rules stay in PatronRequests, PatronLevel and friends; every function here takes `gs`, the GameState autoload, which still owns the run's
-## fields (patron_requests, patron_runtime, patron_composed ...). GameState keeps one-line forwards for every function called from elsewhere.
+## fields (patron_requests, patron_runtime, patron_composed ...).
 
 
 ## Patron bills that are due now: standing high enough, not yet asked, a
@@ -65,7 +65,7 @@ static func patron_requests_shown(gs: Node) -> Array:
 ## false, changing nothing, when a level is already running or the bill cannot
 ## be composed. `replace`/`with_id` are an Amend swap, both blank for none.
 static func start_patron_level(gs: Node, patron_bill_id: String, replace: String = "", with_id: String = "") -> bool:
-	if gs.is_in_level():
+	if RunLevel.is_in_level(gs):
 		return false
 	var current := str((gs.patron_requests.get(patron_bill_id, {}) as Dictionary).get("status", ""))
 	if current in [PatronRequests.PASSED, PatronRequests.FAILED, PatronRequests.DECLINED, PatronRequests.LAPSED]:
@@ -89,7 +89,7 @@ static func start_patron_level(gs: Node, patron_bill_id: String, replace: String
 	gs.patron_composed[patron_bill_id] = {"bill": built["bill"], "component_ids": built["component_ids"]}
 	gs.patron_runtime = {"patron_bill_id": patron_bill_id, "level": built["level"]}
 	var runner := LevelRunner.new(BattleSetup.expand_level(built["level"] as Dictionary))
-	gs.begin_level(runner)
+	RunLevel.begin_level(gs, runner)
 	SaveManager.autosave(true)
 	return true
 
@@ -101,7 +101,7 @@ static func decline_patron_bill(gs: Node, patron_bill_id: String) -> void:
 	if row.is_empty():
 		return
 	for entry: Dictionary in PatronRequests.decline_deltas(row, DataDB.balance):
-		gs._apply_booster_delta(str(entry["target"]), int(entry["delta"]))
+		RunMeta._apply_booster_delta(gs, str(entry["target"]), int(entry["delta"]))
 	gs.patron_requests[patron_bill_id] = {"status": PatronRequests.DECLINED, "components": [], "amended": false, "tries": 0}
 	SaveManager.autosave(true)
 
@@ -119,7 +119,7 @@ static func _resolve_patron_vote(gs: Node, patron_bill_id: String, passed: bool)
 	var rivals := PatronRequests.rivals_of(effects, org, ally)
 	var outcome := PatronRequests.outcome(row, ally, rivals, passed, bool(state.get("amended", false)), DataDB.balance)
 	for entry: Dictionary in (outcome["standing"] as Array):
-		gs._apply_booster_delta(str(entry["target"]), int(entry["delta"]))
+		RunMeta._apply_booster_delta(gs, str(entry["target"]), int(entry["delta"]))
 	# What the vote did, for the result pop-up. Not saved: it is only read
 	# right after the vote, on the same screen.
 	gs.last_patron_outcome = {"patron_bill_id": patron_bill_id, "passed": passed,
@@ -129,7 +129,7 @@ static func _resolve_patron_vote(gs: Node, patron_bill_id: String, passed: bool)
 	if passed:
 		RunAwareness.apply_delta(gs, "national", Levers.whole("awareness_passed_own_bill_national"))
 		RunAwareness.apply_delta(gs, "district", Levers.whole("awareness_passed_own_bill_district"))
-		gs._apply_reward_entries(effects)
+		RunMeta._apply_reward_entries(gs, effects)
 		for component_id: Variant in (state.get("components", []) as Array):
 			if not gs.enacted_components.has(component_id):
 				gs.enacted_components.append(component_id)
@@ -152,8 +152,8 @@ static func draft_refusal(gs: Node, ids: Array, extra_visit: bool = false) -> St
 	if not elsewhere.is_empty():
 		return elsewhere
 	return DraftBill.refusal(ids, {"enacted": gs.enacted_components, "xp": gs.xp, "funds": int(gs.meta.get("Funds", 0)),
-		"time_units": gs.time_units, "last_draft_at": gs.last_draft_at, "in_level": gs.is_in_level(),
-		"extra_visit": extra_visit, "funds_limit": gs.funds_limit(), "petition": funds_cap_item_name(gs)})
+		"time_units": gs.time_units, "last_draft_at": gs.last_draft_at, "in_level": RunLevel.is_in_level(gs),
+		"extra_visit": extra_visit, "funds_limit": RunMeta.funds_limit(gs), "petition": funds_cap_item_name(gs)})
 
 
 ## The Marketplace item that raises the Funds limit (the one with a Funds Cap Increase), by name.
@@ -181,8 +181,8 @@ static func start_draft(gs: Node, ids: Array, extra_visit: bool = false) -> bool
 	# visit (a bill with no one left to win over never charges for it).
 	if extra_visit and not (DataDB.get_level(PatronLevel.level_id_for(draft_id)).get("visit_2", {}) as Dictionary).is_empty():
 		xp_cost += DraftBill.extra_visit_xp_cost()
-	gs._move_xp(-xp_cost)
-	gs._move_meta("Funds", -Levers.whole("draft_bill_funds_cost"))
+	RunMeta._move_xp(gs, -xp_cost)
+	RunMeta._move_meta(gs, "Funds", -Levers.whole("draft_bill_funds_cost"))
 	return true
 
 
@@ -228,7 +228,7 @@ static func _conclude_patron_level(gs: Node) -> void:
 	state["tries"] = int(state.get("tries", 0)) + 1
 	if int(state["tries"]) >= Levers.whole("patron_request_tries"):
 		state["status"] = PatronRequests.LAPSED
-		gs._apply_booster_delta(str(PatronLevel.patron_bill(patron_bill_id).get("organization", "")),
+		RunMeta._apply_booster_delta(gs, str(PatronLevel.patron_bill(patron_bill_id).get("organization", "")),
 				-Levers.whole("patron_fail_standing"))
 	else:
 		state["status"] = PatronRequests.WAITING

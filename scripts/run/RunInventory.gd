@@ -76,8 +76,8 @@ static func buy_shop_item(gs: Node, item_id: String) -> String:
 		return refusal
 
 	var price := Items.costs(item)
-	gs._move_xp(-int(price["XP"]))
-	gs._move_meta("Funds", -int(price["Funds"]))
+	RunMeta._move_xp(gs, -int(price["XP"]))
+	RunMeta._move_meta(gs, "Funds", -int(price["Funds"]))
 	add_item(gs, item_id, 1)
 	gs.shop_bought_this_level[item_id] = int(gs.shop_bought_this_level.get(item_id, 0)) + 1
 	return ""
@@ -172,8 +172,8 @@ static func learn_offered_card(gs: Node) -> Dictionary:
 
 	if not free:
 		var price := Items.costs(item)
-		gs._move_xp(-int(price["XP"]))
-		gs._move_meta("Funds", -int(price["Funds"]))
+		RunMeta._move_xp(gs, -int(price["XP"]))
+		RunMeta._move_meta(gs, "Funds", -int(price["Funds"]))
 		gs.shop_bought_this_level[item_id] = int(gs.shop_bought_this_level.get(item_id, 0)) + 1
 	gs.owned_cards.append(card_id)
 	gs.card_draw = {}
@@ -257,16 +257,16 @@ static func buy_random_level(gs: Node, item_id: String) -> Dictionary:
 	var tier := int(item.get("level_tier", 0))
 	var choices: Array[String] = []
 	for level: Dictionary in DataDB.levels:
-		if int(level.get("tier", -1)) == tier and gs.is_level_discovered(level) and not gs.is_event_only(level) and not gs.is_retired(level) and gs.level_is_for_player(level) and gs.level_law_open(level) \
-				and not gs.act_is_settled(level) \
+		if int(level.get("tier", -1)) == tier and RunLevel.is_level_discovered(gs, level) and not gs.is_event_only(level) and not gs.is_retired(level) and RunLevel.level_is_for_player(gs, level) and RunLevel.level_law_open(gs, level) \
+				and not RunParties.act_is_settled(gs, level) \
 				and not Ledger.is_level_unlocked(level, gs.levels_unlocked, gs.staff_hired):
 			choices.append(str(level.get("level_id", "")))
 	if choices.is_empty():
 		return {"ok": false, "message": Text.say("shop.no_levels_left_at_tier", {"tier": tier})}
 
 	var price := Items.costs(item)
-	gs._move_xp(-int(price["XP"]))
-	gs._move_meta("Funds", -int(price["Funds"]))
+	RunMeta._move_xp(gs, -int(price["XP"]))
+	RunMeta._move_meta(gs, "Funds", -int(price["Funds"]))
 	gs.shop_bought_this_level[item_id] = int(gs.shop_bought_this_level.get(item_id, 0)) + 1
 
 	var level_id: String = choices[randi() % choices.size()]
@@ -305,8 +305,8 @@ static func buy_staff_recruitment_tier(gs: Node, item_id: String) -> Dictionary:
 		return {"ok": false, "message": Text.say("shop.recruitment_tier_maxed")}
 
 	var price := Items.costs(item)
-	gs._move_xp(-int(price["XP"]))
-	gs._move_meta("Funds", -int(price["Funds"]))
+	RunMeta._move_xp(gs, -int(price["XP"]))
+	RunMeta._move_meta(gs, "Funds", -int(price["Funds"]))
 	gs.shop_bought_this_level[item_id] = int(gs.shop_bought_this_level.get(item_id, 0)) + 1
 
 	gs.staff_recruitment_tier += 1
@@ -359,8 +359,8 @@ static func buy_deck_expansion(gs: Node, item_id: String) -> Dictionary:
 		return {"ok": false, "message": Text.say("shop.deck_no_spare")}
 
 	var price := Items.costs(item)
-	gs._move_xp(-int(price["XP"]))
-	gs._move_meta("Funds", -int(price["Funds"]))
+	RunMeta._move_xp(gs, -int(price["XP"]))
+	RunMeta._move_meta(gs, "Funds", -int(price["Funds"]))
 	gs.shop_bought_this_level[item_id] = int(gs.shop_bought_this_level.get(item_id, 0)) + 1
 	gs.deck_size_bonus += increase
 	gs.deck_expansions += 1
@@ -372,7 +372,7 @@ static func buy_deck_expansion(gs: Node, item_id: String) -> Dictionary:
 ## raise it further (2026-11-11, Cameron: the Marketplace then stops listing it).
 static func funds_cap_maxed(gs: Node) -> bool:
 	var starting_cap := int(DataDB.rules.get("funds_starting_cap", 100000))
-	return starting_cap + gs.funds_cap_bonus >= mini(Levers.whole("funds_petition_ceiling"), gs._funds_hard_max())
+	return starting_cap + gs.funds_cap_bonus >= mini(Levers.whole("funds_petition_ceiling"), RunMeta._funds_hard_max(gs))
 
 
 static func buy_funds_cap(gs: Node, item_id: String) -> Dictionary:
@@ -386,14 +386,14 @@ static func buy_funds_cap(gs: Node, item_id: String) -> Dictionary:
 		return {"ok": false, "message": Text.say("shop.funds_cap_maxed")}
 
 	var price := Items.costs(item)
-	gs._move_xp(-int(price["XP"]))
-	gs._move_meta("Funds", -int(price["Funds"]))
+	RunMeta._move_xp(gs, -int(price["XP"]))
+	RunMeta._move_meta(gs, "Funds", -int(price["Funds"]))
 	gs.shop_bought_this_level[item_id] = int(gs.shop_bought_this_level.get(item_id, 0)) + 1
 
 	var increase := int(item.get("funds_cap_increase", 0))
 	gs.funds_cap_bonus += increase
 	gs.funds_cap_petitions += 1
-	gs._sync_petition_price()
+	RunCapital._sync_petition_price(gs)
 	return {"ok": true, "message": Text.say("shop.funds_cap_increased", {"count": increase})}
 
 
@@ -463,9 +463,9 @@ static func use_item_in_office(gs: Node, item_id: String, chosen_target: String 
 	var split := Items.split_grants(item)
 	var cause_before: Variant = gs._cause
 	gs._cause = Text.say("record.cause_item", {"item": str(item.get("name_en", ""))})
-	var applied: Array[Dictionary] = gs._apply_reward_entries(split["meta"], chosen_target, _staff_bonus_total(gs, item))
+	var applied: Array[Dictionary] = RunMeta._apply_reward_entries(gs, split["meta"], chosen_target, _staff_bonus_total(gs, item))
 	gs._cause = cause_before
-	var outcome: String = gs._describe_grant_outcomes(applied)
+	var outcome: String = RunMeta._describe_grant_outcomes(gs, applied)
 	# A gathering takes its hours, and hosting an organization can bring up a
 	# bill that was hidden until now (a level's Host Org).
 	var gathering := _after_gathering(gs, hours, chosen_target)
@@ -473,7 +473,7 @@ static func use_item_in_office(gs: Node, item_id: String, chosen_target: String 
 		return {"ok": true, "message": (Text.say("item.used_with_outcome",
 			{"name": name, "outcome": outcome}) if not outcome.is_empty()
 			else Text.say("item.used", {"name": name})) + gathering,
-			"plain": Text.say("item.used", {"name": name}), "effects": gs._effect_chips(applied),
+			"plain": Text.say("item.used", {"name": name}), "effects": RunMeta._effect_chips(gs, applied),
 			"image": str(item.get("image", "")) if item.get("image") != null else ""}
 
 	var level := Items.duration(item) == Items.DURATION_LEVEL
@@ -492,7 +492,7 @@ static func use_item_in_office(gs: Node, item_id: String, chosen_target: String 
 			"item.queued_level_with_outcome" if level else "item.queued_with_outcome",
 			{"name": name, "outcome": outcome}),
 			"plain": Text.say("item.queued_level" if level else "item.queued", {"name": name}),
-			"effects": gs._effect_chips(applied)}
+			"effects": RunMeta._effect_chips(gs, applied)}
 	return {"ok": true, "message": Text.say(
 		"item.queued_level" if level else "item.queued", {"name": name})}
 
@@ -552,7 +552,7 @@ static func reveal_by_hosting(gs: Node, org_id: String) -> String:
 	if org_id.is_empty():
 		return ""
 	for level: Dictionary in DataDB.levels:
-		if str(level.get("host_org", "")) != org_id or gs.is_level_discovered(level):
+		if str(level.get("host_org", "")) != org_id or RunLevel.is_level_discovered(gs, level):
 			continue
 		var level_id := str(level.get("level_id", ""))
 		gs.discovered_levels.append(level_id)
@@ -585,7 +585,7 @@ static func use_item_in_stage(gs: Node, item_id: String, engine: BattleEngine, c
 	_spend_use(gs, item_id)
 	var cause_before: Variant = gs._cause
 	gs._cause = Text.say("record.cause_item", {"item": str(item.get("name_en", ""))})
-	var applied: Array[Dictionary] = gs._apply_reward_entries(split["meta"], chosen_target, _staff_bonus_total(gs, item))
+	var applied: Array[Dictionary] = RunMeta._apply_reward_entries(gs, split["meta"], chosen_target, _staff_bonus_total(gs, item))
 	gs._cause = cause_before
 	# A RUMOR effect is a chance (in percent) that using the item starts a Rumor! about the player
 	# (the Bottle of District Sake, Cameron 2026-12-13). Seeded by the run, like every other roll.
@@ -606,11 +606,11 @@ static func use_item_in_stage(gs: Node, item_id: String, engine: BattleEngine, c
 		for effect: Dictionary in effects:
 			_add_bonus(gs, gs.level_bonuses, str(effect["token"]), int(effect["amount"]))
 	var name := str(item.get("name", item_id))
-	var outcome: String = gs._describe_grant_outcomes(applied)
+	var outcome: String = RunMeta._describe_grant_outcomes(gs, applied)
 	var rumor_note := (" " + Text.say("item.rumor_started")) if rumor_started else ""
 	if not outcome.is_empty():
 		return {"ok": true, "message": Text.say("item.used_with_outcome", {"name": name, "outcome": outcome}) + rumor_note,
-			"plain": Text.say("item.used", {"name": name}), "effects": gs._effect_chips(applied)}
+			"plain": Text.say("item.used", {"name": name}), "effects": RunMeta._effect_chips(gs, applied)}
 	return {"ok": true, "message": Text.say("item.used", {"name": name}) + rumor_note}
 
 
@@ -753,7 +753,7 @@ static func pay_commitments(gs: Node, list: Array, source: String = "", fallback
 				"count": int(promise["due_at"]) - gs.time_units}))
 	var funds := Commitments.funds(list)
 	if funds > 0:
-		gs._under_cause(Text.say("record.cause_commitment"), func() -> void: gs._apply_meta_reward("Funds", -funds))
+		RunMeta._under_cause(gs, Text.say("record.cause_commitment"), func() -> void: RunMeta._apply_meta_reward(gs, "Funds", -funds))
 		lines.append(Text.say("event.effect_line", {"name": "Funds", "change": Phrase.meta_amount("Funds", -funds, true)}))
 	for item_id: String in Commitments.items(list):
 		_take_item(gs, item_id)
@@ -775,7 +775,7 @@ static func _resolve_stage_effects(gs: Node, entries: Array) -> Array:
 	for raw: Variant in entries:
 		if not (raw is Dictionary):
 			continue
-		var entry: Dictionary = gs._choose_target(raw, "")
+		var entry: Dictionary = RunMeta._choose_target(gs, raw, "")
 		effects.append({
 			"token": str(entry.get("target", "")).to_upper(),
 			"amount": _stage_effect_amount(gs, entry.get("delta")),

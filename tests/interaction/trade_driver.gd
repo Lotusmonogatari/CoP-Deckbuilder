@@ -55,7 +55,7 @@ func _start_trade_level() -> bool:
 		_fail("the patron level would not start")
 		return false
 	while str(GameState.level_runner.current_stage().get("stage_id", "")) != LobbyistTrade.TRADE_STAGE:
-		GameState.finish_stage(LevelRunner.WON)
+		RunLevel.finish_stage(GameState, LevelRunner.WON)
 	get_tree().change_scene_to_file(StageRouting.scene_for(GameState.level_runner.current_stage()))
 	await get_tree().process_frame
 	await get_tree().create_timer(0.5).timeout
@@ -170,7 +170,7 @@ func _run() -> void:
 			if str(room.get("stage_type")) != "Floor Debate":
 				_fail("after the deal a %s room came, not the Floor Debate" % room.get("stage_id"))
 			print("  the Floor Debate came before the vote; counting it as won")
-			GameState.finish_stage(LevelRunner.WON)
+			RunLevel.finish_stage(GameState, LevelRunner.WON)
 			StageRouting.go_to_next_stage(get_tree(), "res://nothing.tscn")
 			await get_tree().create_timer(0.5).timeout
 			next = get_tree().current_scene
@@ -181,7 +181,7 @@ func _run() -> void:
 		print("  the vote is on the smaller bill: %s" % str(bill_text.text).left(70))
 
 	# A second level: refuse to meet.
-	GameState.abandon_level()
+	RunLevel.abandon_level(GameState)
 	if not await _start_trade_level():
 		_finish()
 		return

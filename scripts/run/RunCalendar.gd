@@ -135,13 +135,13 @@ static func levels_on_offer(gs: Node) -> Array:
 			continue
 		# An Act that passed, or drew 51 or more Nays, never comes back (2026-12-07); one that failed with fewer returns once its
 		# replay timer is over, like any cooling-down level.
-		if gs.act_is_settled(level):
+		if RunParties.act_is_settled(gs, level):
 			continue
 		# A level still cooling down is off the list until its cooldown is over (Cameron, 2026-11-06).
 		if DataDB.get_rule("level_gating_enabled", false) and Ledger.level_cooldown_remaining(level, gs.time_units, gs.level_cleared_units) > 0:
 			continue
 		# A level only an event can reveal ("Needs Discovery") stays out of sight until then.
-		if not gs.is_level_discovered(level):
+		if not RunLevel.is_level_discovered(gs, level):
 			continue
 		# A seasonal level (its Seasons cell) only shows in its season (2026-10-30).
 		if not gs.in_season(level):
@@ -151,7 +151,7 @@ static func levels_on_offer(gs: Node) -> Array:
 			continue
 		# A level starts only at its own office (Either levels from both; two offices, 2026-11-20), and a protagonist's own levels
 		# (slice 6) are listed only for them.
-		if not RunOffices.level_at_this_office(gs, level) or not gs.level_is_for_player(level) or not gs.level_law_open(level):
+		if not RunOffices.level_at_this_office(gs, level) or not RunLevel.level_is_for_player(gs, level) or not RunLevel.level_law_open(gs, level):
 			continue
 		out.append(level)
 	return out

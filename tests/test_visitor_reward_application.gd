@@ -1,5 +1,5 @@
 extends GutTest
-## GameState.apply_visitor_reward_entries() — resolving and applying the raw
+## RunMeta.apply_visitor_reward_entries() — resolving and applying the raw
 ## target_delta_list OfficeHoursEngine.answer() hands back (Reward on a
 ## correct answer, Penalty on a wrong one). GameState is an autoload, so
 ## these put booster_standing/owned_modifiers back the way they found them,
@@ -45,27 +45,27 @@ func after_each() -> void:
 
 func test_a_fixed_booster_delta_moves_standing_by_exactly_that_amount() -> void:
 	GameState.booster_standing["BO01"] = 50
-	GameState.apply_visitor_reward_entries([{"target": "BO01", "delta": 4}])
+	RunMeta.apply_visitor_reward_entries(GameState, [{"target": "BO01", "delta": 4}])
 	assert_eq(int(GameState.booster_standing["BO01"]), 54)
 
 
 func test_a_negative_booster_delta_is_a_real_penalty() -> void:
 	GameState.booster_standing["BO01"] = 50
-	GameState.apply_visitor_reward_entries([{"target": "BO01", "delta": -6}])
+	RunMeta.apply_visitor_reward_entries(GameState, [{"target": "BO01", "delta": -6}])
 	assert_eq(int(GameState.booster_standing["BO01"]), 44)
 
 
 func test_a_booster_delta_is_clamped_to_the_ceiling() -> void:
 	var high := int(DataDB.booster_standing.get("max", 100))
 	GameState.booster_standing["BO01"] = high - 2
-	GameState.apply_visitor_reward_entries([{"target": "BO01", "delta": 50}])
+	RunMeta.apply_visitor_reward_entries(GameState, [{"target": "BO01", "delta": 50}])
 	assert_eq(int(GameState.booster_standing["BO01"]), high)
 
 
 func test_a_booster_delta_is_clamped_to_the_floor() -> void:
 	var low := int(DataDB.booster_standing.get("min", 0))
 	GameState.booster_standing["BO01"] = low + 2
-	GameState.apply_visitor_reward_entries([{"target": "BO01", "delta": -50}])
+	RunMeta.apply_visitor_reward_entries(GameState, [{"target": "BO01", "delta": -50}])
 	assert_eq(int(GameState.booster_standing["BO01"]), low)
 
 
@@ -73,7 +73,7 @@ func test_a_range_delta_rolls_within_its_own_bounds() -> void:
 	GameState.booster_standing["BO01"] = 50
 	for _i in 20:
 		GameState.booster_standing["BO01"] = 50
-		GameState.apply_visitor_reward_entries([{"target": "BO01", "delta": {"min": 1, "max": 3}}])
+		RunMeta.apply_visitor_reward_entries(GameState, [{"target": "BO01", "delta": {"min": 1, "max": 3}}])
 		assert_between(int(GameState.booster_standing["BO01"]), 51, 53)
 
 
@@ -83,13 +83,13 @@ func test_a_range_delta_rolls_within_its_own_bounds() -> void:
 
 func test_a_modifier_entry_grants_it() -> void:
 	GameState.owned_modifiers.erase("M01")
-	GameState.apply_visitor_reward_entries([{"target": "M01", "delta": null}])
+	RunMeta.apply_visitor_reward_entries(GameState, [{"target": "M01", "delta": null}])
 	assert_true(GameState.owned_modifiers.has("M01"))
 
 
 func test_a_modifier_already_owned_is_not_granted_twice() -> void:
 	GameState.owned_modifiers = ["M01"]
-	GameState.apply_visitor_reward_entries([{"target": "M01", "delta": null}])
+	RunMeta.apply_visitor_reward_entries(GameState, [{"target": "M01", "delta": null}])
 	assert_eq(GameState.owned_modifiers.count("M01"), 1,
 		"answering two visitors who both reward the same modifier should not duplicate it")
 
@@ -101,7 +101,7 @@ func test_a_modifier_already_owned_is_not_granted_twice() -> void:
 func test_a_mixed_list_applies_every_entry() -> void:
 	GameState.booster_standing["BO01"] = 50
 	GameState.owned_modifiers.erase("M01")
-	GameState.apply_visitor_reward_entries([
+	RunMeta.apply_visitor_reward_entries(GameState, [
 		{"target": "BO01", "delta": 2},
 		{"target": "M01", "delta": null},
 	])
@@ -111,7 +111,7 @@ func test_a_mixed_list_applies_every_entry() -> void:
 
 func test_an_unresolvable_target_does_not_crash_the_rest_of_the_list() -> void:
 	GameState.booster_standing["BO01"] = 50
-	GameState.apply_visitor_reward_entries([
+	RunMeta.apply_visitor_reward_entries(GameState, [
 		{"target": "XY99", "delta": 5},
 		{"target": "BO01", "delta": 2},
 	])
@@ -122,7 +122,7 @@ func test_an_unresolvable_target_does_not_crash_the_rest_of_the_list() -> void:
 func test_an_empty_list_does_nothing() -> void:
 	var before := GameState.booster_standing.duplicate(true)
 	var before_owned := GameState.owned_modifiers.duplicate()
-	GameState.apply_visitor_reward_entries([])
+	RunMeta.apply_visitor_reward_entries(GameState, [])
 	assert_eq(GameState.booster_standing, before)
 	assert_eq(GameState.owned_modifiers, before_owned)
 
@@ -135,23 +135,23 @@ func test_an_empty_list_does_nothing() -> void:
 
 func test_a_segment_delta_moves_favorability_by_exactly_that_amount() -> void:
 	GameState.segment_favorability["SG02"] = 50
-	GameState.apply_visitor_reward_entries([{"target": "SG02", "delta": 4}])
+	RunMeta.apply_visitor_reward_entries(GameState, [{"target": "SG02", "delta": 4}])
 	assert_eq(int(GameState.segment_favorability["SG02"]), 54)
 
 
 func test_a_negative_segment_delta_is_a_real_penalty() -> void:
 	GameState.segment_favorability["SG02"] = 50
-	GameState.apply_visitor_reward_entries([{"target": "SG02", "delta": -6}])
+	RunMeta.apply_visitor_reward_entries(GameState, [{"target": "SG02", "delta": -6}])
 	assert_eq(int(GameState.segment_favorability["SG02"]), 44)
 
 
 func test_a_segment_delta_is_clamped_0_to_100() -> void:
 	GameState.segment_favorability["SG02"] = 98
-	GameState.apply_visitor_reward_entries([{"target": "SG02", "delta": 50}])
+	RunMeta.apply_visitor_reward_entries(GameState, [{"target": "SG02", "delta": 50}])
 	assert_eq(int(GameState.segment_favorability["SG02"]), 100)
 
 	GameState.segment_favorability["SG02"] = 2
-	GameState.apply_visitor_reward_entries([{"target": "SG02", "delta": -50}])
+	RunMeta.apply_visitor_reward_entries(GameState, [{"target": "SG02", "delta": -50}])
 	assert_eq(int(GameState.segment_favorability["SG02"]), 0)
 
 
@@ -163,13 +163,13 @@ func test_a_segment_delta_is_clamped_0_to_100() -> void:
 
 func test_a_shop_item_reward_goes_into_the_inventory() -> void:
 	GameState.inventory.erase("SH04")
-	GameState.apply_visitor_reward_entries([{"target": "SH04", "delta": null}])
+	RunMeta.apply_visitor_reward_entries(GameState, [{"target": "SH04", "delta": null}])
 	assert_eq(RunInventory.item_count(GameState, "SH04"), 1)
 
 
 func test_a_shop_item_reward_with_a_delta_gives_that_many() -> void:
 	GameState.inventory.erase("SH04")
-	GameState.apply_visitor_reward_entries([{"target": "SH04", "delta": 3}])
+	RunMeta.apply_visitor_reward_entries(GameState, [{"target": "SH04", "delta": 3}])
 	assert_eq(RunInventory.item_count(GameState, "SH04"), 3)
 
 
@@ -177,20 +177,20 @@ func test_a_shop_item_reward_does_not_apply_its_grants() -> void:
 	# SH04 Coffee grants ENERGY +1 — that belongs to USING it, not getting it.
 	GameState.inventory.erase("SH04")
 	GameState.pending_stage_bonuses = {}
-	GameState.apply_visitor_reward_entries([{"target": "SH04", "delta": null}])
+	RunMeta.apply_visitor_reward_entries(GameState, [{"target": "SH04", "delta": null}])
 	assert_eq(GameState.pending_stage_bonuses, {})
 
 
 func test_a_shop_item_reward_respects_the_stack_cap() -> void:
 	# SH14 (Extra Draw) has a Stack Cap of 2 in the real workbook.
 	GameState.inventory["SH14"] = 1
-	GameState.apply_visitor_reward_entries([{"target": "SH14", "delta": 5}])
+	RunMeta.apply_visitor_reward_entries(GameState, [{"target": "SH14", "delta": 5}])
 	assert_eq(RunInventory.item_count(GameState, "SH14"), 2, "a gift beyond the cap is lost, not banked")
 
 
 func test_a_stage_effect_reward_waits_for_the_next_stage() -> void:
 	GameState.pending_stage_bonuses = {}
-	GameState.apply_visitor_reward_entries([{"target": "ENERGY", "delta": 2}])
+	RunMeta.apply_visitor_reward_entries(GameState, [{"target": "ENERGY", "delta": 2}])
 	assert_eq(int(GameState.pending_stage_bonuses.get("ENERGY", 0)), 2)
 
 
@@ -199,7 +199,7 @@ func test_a_pooled_reward_moves_exactly_one_booster_from_the_pool() -> void:
 		GameState.booster_standing["BO01"] = 50
 		GameState.booster_standing["BO02"] = 50
 		GameState.booster_standing["BO03"] = 50
-		GameState.apply_visitor_reward_entries([{"target_pool": ["BO01", "BO02"], "delta": 4}])
+		RunMeta.apply_visitor_reward_entries(GameState, [{"target_pool": ["BO01", "BO02"], "delta": 4}])
 		var moved := int(GameState.booster_standing["BO01"]) + int(GameState.booster_standing["BO02"]) - 100
 		assert_eq(moved, 4, "exactly one of the pool gained 4")
 		assert_eq(int(GameState.booster_standing["BO03"]), 50, "nothing outside the pool moved")

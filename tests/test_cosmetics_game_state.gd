@@ -47,37 +47,37 @@ func after_each() -> void:
 
 
 func test_buying_a_package_deducts_funds_and_grants_ownership() -> void:
-	var refusal := GameState.buy_cosmetic_package("CPTEST1")
+	var refusal := RunPurchases.buy_cosmetic_package(GameState, "CPTEST1")
 	assert_eq(refusal, "")
 	assert_true(GameState.owned_cosmetic_packages.has("CPTEST1"))
 	assert_eq(int(GameState.meta.get("Funds", 0)), 500)
 
 
 func test_buying_the_same_package_twice_is_refused() -> void:
-	GameState.buy_cosmetic_package("CPTEST1")
-	var refusal := GameState.buy_cosmetic_package("CPTEST1")
+	RunPurchases.buy_cosmetic_package(GameState, "CPTEST1")
+	var refusal := RunPurchases.buy_cosmetic_package(GameState, "CPTEST1")
 	assert_ne(refusal, "")
 	assert_eq(GameState.owned_cosmetic_packages.count("CPTEST1"), 1)
 
 
 func test_buying_when_funds_are_short_changes_nothing() -> void:
 	GameState.meta["Funds"] = 100
-	var refusal := GameState.buy_cosmetic_package("CPTEST1")
+	var refusal := RunPurchases.buy_cosmetic_package(GameState, "CPTEST1")
 	assert_ne(refusal, "")
 	assert_false(GameState.owned_cosmetic_packages.has("CPTEST1"))
 	assert_eq(int(GameState.meta.get("Funds", 0)), 100)
 
 
 func test_equip_sets_the_slot_and_default_clears_it() -> void:
-	GameState.equip_cosmetic(CosmeticPieces.OUTFIT, "CPTEST1")
+	RunPurchases.equip_cosmetic(GameState, CosmeticPieces.OUTFIT, "CPTEST1")
 	assert_eq(str(GameState.active_cosmetics.get(CosmeticPieces.OUTFIT, "")), "CPTEST1")
-	GameState.equip_cosmetic(CosmeticPieces.OUTFIT, "")
+	RunPurchases.equip_cosmetic(GameState, CosmeticPieces.OUTFIT, "")
 	assert_false(GameState.active_cosmetics.has(CosmeticPieces.OUTFIT))
 
 
 func test_slots_are_independent() -> void:
-	GameState.equip_cosmetic(CosmeticPieces.OUTFIT, "CPTEST1")
-	GameState.equip_cosmetic(CosmeticPieces.MUSIC, "CPTEST2")
+	RunPurchases.equip_cosmetic(GameState, CosmeticPieces.OUTFIT, "CPTEST1")
+	RunPurchases.equip_cosmetic(GameState, CosmeticPieces.MUSIC, "CPTEST2")
 	assert_eq(str(GameState.active_cosmetics.get(CosmeticPieces.OUTFIT, "")), "CPTEST1")
 	assert_eq(str(GameState.active_cosmetics.get(CosmeticPieces.MUSIC, "")), "CPTEST2")
 	assert_false(GameState.active_cosmetics.has(CosmeticPieces.BACKGROUND))

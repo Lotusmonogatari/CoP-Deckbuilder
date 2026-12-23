@@ -7,11 +7,11 @@ extends RefCounted
 
 
 static func build() -> Dictionary:
-	var slots := GameState.staff_slots()
+	var slots := RunStaffHire.staff_slots(GameState)
 	var roles: Array = []
 	var hired_total := 0
 	for role: String in Ledger.staff_roles(DataDB.staff):
-		var members := GameState.staff_in_role(role)
+		var members := RunStaffHire.staff_in_role(GameState, role)
 		var people: Array = []
 		for i in members.size():
 			people.append(person(role, members[i], i))

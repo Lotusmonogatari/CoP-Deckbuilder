@@ -75,9 +75,9 @@ func test_the_four_tiles_show_what_your_record_showed() -> void:
 	for tile: Dictionary in tiles:
 		var name := str(tile["name"])
 		var is_party := name == "Party support"
-		var shown: Variant = GameState.party_support_effective() if is_party else GameState.meta.get(name, 0)
+		var shown: Variant = RunParties.party_support_effective(GameState) if is_party else GameState.meta.get(name, 0)
 		assert_eq(tile["value"], Phrase.meta_amount(name, int(shown)), name + ": the number as the old page wrote it")
-		var change := GameState.party_support_change_this_level() if is_party else int(GameState.last_meta_change.get(name, 0))
+		var change := RunParties.party_support_change_this_level(GameState) if is_party else int(GameState.last_meta_change.get(name, 0))
 		assert_eq(int(tile["change"]), change, name + ": the change")
 		assert_eq(tile["change_text"], Phrase.meta_amount(name, change, true) if change != 0 else "", name + ": only the signed number")
 
@@ -98,7 +98,7 @@ func test_every_party_shows_the_opinion_score_the_parties_page_gives() -> void:
 	var parties := ReputationModel.parties()
 	assert_eq(parties.size(), DataDB.parties.size())
 	for party: Dictionary in parties:
-		assert_eq(int(party["score"]), int(GameState.party_opinion_detail(str(party["id"]))["opinion"]))
+		assert_eq(int(party["score"]), int(RunParties.party_opinion_detail(GameState, str(party["id"]))["opinion"]))
 
 
 func test_the_latest_law_has_its_tally_and_your_vote() -> void:

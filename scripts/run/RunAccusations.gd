@@ -121,7 +121,7 @@ static func accusation_spokesperson(gs: Node, kind: String) -> Dictionary:
 	var spokesperson: Dictionary = RunAwareness.spokesperson(gs)
 	if spokesperson.is_empty():
 		return {}
-	return {"name": str(spokesperson["name"]), "tier": int(spokesperson["tier"]), "price": gs.pc_price(Accusations.answer_pc(kind, int(spokesperson["tier"])))}
+	return {"name": str(spokesperson["name"]), "tier": int(spokesperson["tier"]), "price": RunCapital.pc_price(gs, Accusations.answer_pc(kind, int(spokesperson["tier"])))}
 
 
 ## What the card shows and offers: {kind, target, tag, text, outlet, colleague, organization, penalty, options: [{id, cost, price, refusal}], reopened, days_left}.
@@ -135,19 +135,19 @@ static func accusation_view(gs: Node) -> Dictionary:
 	var options: Array = []
 	if str(card["target"]) == Accusations.TARGET_COLLEAGUE:
 		var cost := Accusations.answer_credibility(kind)
-		options.append({"id": "lend", "cost": cost, "refusal": gs.credibility_refusal(cost)})
+		options.append({"id": "lend", "cost": cost, "refusal": RunCapital.credibility_refusal(gs, cost)})
 		options.append({"id": "stay_out", "refusal": ""})
 	else:
 		var full := Accusations.answer_credibility(kind)
 		var reopened := bool(card.get("reopened", false))
-		options.append({"id": "credibility", "cost": full, "refusal": gs.credibility_refusal(full)})
+		options.append({"id": "credibility", "cost": full, "refusal": RunCapital.credibility_refusal(gs, full)})
 		var spokesperson := accusation_spokesperson(gs, kind)
 		if not spokesperson.is_empty():
 			var price := int(spokesperson["price"])
 			options.append({"id": "pc", "price": price, "spokesperson": str(spokesperson["name"]), "refusal": "" if gs.xp >= price else Text.say("blunder.refuse_pc")})
 		if not reopened:
 			var half_cost := Accusations.half_price(full)
-			options.append({"id": "half_credibility", "cost": half_cost, "refusal": gs.credibility_refusal(half_cost)})
+			options.append({"id": "half_credibility", "cost": half_cost, "refusal": RunCapital.credibility_refusal(gs, half_cost)})
 			if not spokesperson.is_empty():
 				var half_pc := Accusations.half_price(int(spokesperson["price"]))
 				options.append({"id": "half_pc", "price": half_pc, "spokesperson": str(spokesperson["name"]), "refusal": "" if gs.xp >= half_pc else Text.say("blunder.refuse_pc")})
@@ -165,13 +165,13 @@ static func accusation_view(gs: Node) -> Dictionary:
 static func _apply_accusation_penalty(gs: Node, org_id: String, penalty: Dictionary) -> Array[String]:
 	var lines: Array[String] = []
 	if int(penalty.get("constituency", 0)) > 0:
-		gs._move_meta("Constituency support", -int(penalty["constituency"]))
+		RunMeta._move_meta(gs, "Constituency support", -int(penalty["constituency"]))
 		lines.append(Text.say("accusation.effect_meta", {"name": "Constituency support", "delta": "-%d" % int(penalty["constituency"])}))
 	if int(penalty.get("reputation", 0)) > 0:
-		gs._move_meta("Reputation", -int(penalty["reputation"]))
+		RunMeta._move_meta(gs, "Reputation", -int(penalty["reputation"]))
 		lines.append(Text.say("accusation.effect_meta", {"name": "Reputation", "delta": "-%d" % int(penalty["reputation"])}))
 	if int(penalty.get("standing", 0)) > 0:
-		gs._apply_booster_delta(org_id, -int(penalty["standing"]))
+		RunMeta._apply_booster_delta(gs, org_id, -int(penalty["standing"]))
 		lines.append(Text.say("accusation.effect_standing", {"name": str(DataDB.get_booster(org_id).get("name_en", org_id)), "delta": "-%d" % int(penalty["standing"])}))
 	# The staff feel it too (2026-12-17): every hired person's Loyalty falls; nothing is said when nobody is hired.
 	if int(penalty.get("staff_loyalty", 0)) > 0 and not RunStaffPay.staff_members(gs).is_empty():
@@ -198,7 +198,7 @@ static func resolve_accusation(gs: Node, option: String) -> Dictionary:
 		match option:
 			"lend":
 				var cost := Accusations.answer_credibility(kind)
-				var why: String = gs.spend_credibility(cost)
+				var why: String = RunCapital.spend_credibility(gs, cost)
 				if not why.is_empty():
 					return {"ok": false, "reason": why}
 				lines.append(Text.say("accusation.effect_credibility", {"delta": "-%d" % cost}))
@@ -240,12 +240,12 @@ static func resolve_accusation(gs: Node, option: String) -> Dictionary:
 			_:
 				outcome = Accusations.STOOD
 		if pay_credibility > 0:
-			var why: String = gs.spend_credibility(pay_credibility)
+			var why: String = RunCapital.spend_credibility(gs, pay_credibility)
 			if not why.is_empty():
 				return {"ok": false, "reason": why}
 			lines.append(Text.say("accusation.effect_credibility", {"delta": "-%d" % pay_credibility}))
 		if pay_pc > 0:
-			gs._move_xp(-pay_pc)
+			RunMeta._move_xp(gs, -pay_pc)
 			lines.append(Text.say("accusation.effect_pc", {"delta": "-%d" % pay_pc}))
 		# A Rumor! reopened from the Office already took its penalty when it was let stand: answering it now only stops it growing.
 		if not reopened:

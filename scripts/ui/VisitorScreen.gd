@@ -124,7 +124,7 @@ func _fit_layout() -> void:
 ## when run on its own — the same two routes BattleScreen.start_battle()
 ## offers.
 func start_visiting() -> void:
-	if GameState.is_in_level():
+	if RunLevel.is_in_level(GameState):
 		_stage = GameState.level_runner.current_stage()
 	else:
 		var expanded := BattleSetup.expand_level(DataDB.get_level(level_id))
@@ -160,7 +160,7 @@ func start_visiting() -> void:
 		return
 
 	_ready_to_play = true
-	GameState.mid_stage = GameState.is_in_level()
+	GameState.mid_stage = RunLevel.is_in_level(GameState)
 	Audio.play_music("music_office")
 	_show_visitor()
 
@@ -261,7 +261,7 @@ func _on_choice(letter: String) -> void:
 	# effect lands the instant it is played rather than at end of turn.
 	var entries: Array = result.get("reward", []) if correct else result.get("penalty", [])
 	if not entries.is_empty():
-		GameState.apply_visitor_reward_entries(entries)
+		RunMeta.apply_visitor_reward_entries(GameState, entries)
 		_show_effect_chips(GameState.last_visitor_effects)
 
 
@@ -311,7 +311,7 @@ func _show_outcome() -> void:
 	# Same three-way label OutcomePresenter's own button uses — reused
 	# directly rather than re-worked out here, since "which stage is last"
 	# is its logic to own, not this screen's to duplicate.
-	_outcome_close.text = (Text.say("outcome.close") if not GameState.is_in_level()
+	_outcome_close.text = (Text.say("outcome.close") if not RunLevel.is_in_level(GameState)
 		else (Text.say("outcome.back_to_office") if OutcomePresenter.is_last_stage_of_level()
 			else Text.say("outcome.next_stage")))
 
@@ -370,22 +370,22 @@ func _on_outcome_closed() -> void:
 	_messages.clear()
 	_banner.clear()
 
-	if not GameState.is_in_level():
+	if not RunLevel.is_in_level(GameState):
 		get_tree().quit()
 		return
 
 	if not _ready_to_play:
-		GameState.end_level()
+		RunLevel.end_level(GameState)
 		SceneChange.to(get_tree(), OFFICE_SCENE)
 		return
 
 	# Office Hours cannot be lost (design/proposals/office_hours.md §4 point
 	# 6) — finishing it is always a win, worth whatever the stage's own
 	# win_delta_* fields say, same as any other stage.
-	var level_over := GameState.finish_stage(LevelRunner.WON)
+	var level_over := RunLevel.finish_stage(GameState, LevelRunner.WON)
 
 	if level_over:
-		GameState.end_level()
+		RunLevel.end_level(GameState)
 		SceneChange.to(get_tree(), OFFICE_SCENE)
 	else:
 		StageRouting.go_to_next_stage(get_tree(), StageRouting.VISITOR_SCENE)

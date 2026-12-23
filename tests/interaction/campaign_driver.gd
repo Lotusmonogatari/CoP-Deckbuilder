@@ -26,7 +26,7 @@ func _run() -> void:
 	GameState.awaiting_new_game = false
 	GameState.office_location = Offices.DISTRICT
 	GameState.dated_events_done = ["EV47"]
-	GameState.open_venue("VN10")
+	RunPurchases.open_venue(GameState, "VN10")
 	GameState.campaign_howto_seen = true
 	GameState.xp = 1000
 	GameState.meta["Funds"] = 200000

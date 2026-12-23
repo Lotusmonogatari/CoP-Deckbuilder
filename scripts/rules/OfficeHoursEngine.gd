@@ -15,7 +15,7 @@ extends RefCounted
 ## and answer() hands back what a Reward/Penalty column named RAW, unresolved
 ## — this class has no DataDB to look a BOxx/Mxx/SHxx target up in, so
 ## resolving a target's real kind and rolling a range delta are the
-## applying code's job (GameState.apply_visitor_reward_entries()), not this
+## applying code's job (RunMeta.apply_visitor_reward_entries()), not this
 ## one's, the same separation BattleEngine keeps for the opponent's move.
 ##
 ## USE

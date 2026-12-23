@@ -18,7 +18,7 @@ func _ready() -> void:
 func _run() -> void:
 	GameState.start_new_run("PC02")
 	GameState.awaiting_new_game = false
-	GameState.begin_level(LevelRunner.new(BattleSetup.expand_level(DataDB.get_level("LV04"))))
+	RunLevel.begin_level(GameState, LevelRunner.new(BattleSetup.expand_level(DataDB.get_level("LV04"))))
 	var vp := SubViewport.new()
 	vp.size = Vector2i(1080, 2340)
 	vp.disable_3d = true
@@ -90,7 +90,7 @@ func _run() -> void:
 	await get_tree().process_frame
 	_expect(banner.is_showing() and banner.current_line() == "Said during the zoom.", "the late line did not show on release")
 
-	GameState.end_level()
+	RunLevel.end_level(GameState)
 	print("")
 	if _failures.is_empty():
 		print("CUE ZOOM TEST: PASS")

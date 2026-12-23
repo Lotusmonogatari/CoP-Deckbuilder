@@ -184,7 +184,7 @@ func _flagship_in_progress() -> void:
 
 func _play_to(stage_id: String) -> void:
 	while str(GameState.level_runner.current_stage().get("stage_id", "")) != stage_id:
-		GameState.finish_stage(LevelRunner.WON)
+		RunLevel.finish_stage(GameState, LevelRunner.WON)
 
 
 func test_skipping_passes_both_stages_with_nothing_earned() -> void:
@@ -192,7 +192,7 @@ func test_skipping_passes_both_stages_with_nothing_earned() -> void:
 	_play_to(MpVisit.VISIT_STAGE)
 	var xp := GameState.xp
 	var units := GameState.time_units
-	GameState.skip_member_visit()
+	RunLevel.skip_member_visit(GameState)
 	assert_eq(str(GameState.level_runner.current_stage()["stage_id"]), "ST04")
 	assert_eq(GameState.xp, xp)
 	assert_eq(GameState.time_units, units)
@@ -201,9 +201,9 @@ func test_skipping_passes_both_stages_with_nothing_earned() -> void:
 
 func test_rapport_sets_how_the_fight_opens() -> void:
 	_flagship_in_progress()
-	GameState.current_visit()["rapport"] = 2
+	RunLevel.current_visit(GameState)["rapport"] = 2
 	assert_eq(PatronLevel.visit_start_bonus(), 10)
-	GameState.current_visit()["rapport"] = -3
+	RunLevel.current_visit(GameState)["rapport"] = -3
 	assert_eq(PatronLevel.visit_start_bonus(), -15)
 	var stage := BattleSetup.build_stage_for_slot("PL_PB052", MpVisit.FIGHT_STAGE, 4)
 	var config := BattleSetup.for_playtest_stage(stage)
@@ -213,24 +213,24 @@ func test_rapport_sets_how_the_fight_opens() -> void:
 func test_winning_the_fight_wins_the_member_over_and_losing_does_not() -> void:
 	_flagship_in_progress()
 	_play_to(MpVisit.FIGHT_STAGE)
-	var party_id := str(GameState.current_visit()["party_id"])
-	GameState.finish_stage(LevelRunner.LOST)
+	var party_id := str(RunLevel.current_visit(GameState)["party_id"])
+	RunLevel.finish_stage(GameState, LevelRunner.LOST)
 	assert_true(BillAssist.is_empty(GameState.bill_assist), "a lost fight costs only the stage")
-	assert_true(GameState.is_in_level(), "and does not end the level")
+	assert_true(RunLevel.is_in_level(GameState), "and does not end the level")
 	DataDB.clear_runtime()
-	GameState.abandon_level()
+	RunLevel.abandon_level(GameState)
 	_flagship_in_progress()
 	_play_to(MpVisit.FIGHT_STAGE)
-	party_id = str(GameState.current_visit()["party_id"])
-	GameState.finish_stage(LevelRunner.WON)
+	party_id = str(RunLevel.current_visit(GameState)["party_id"])
+	RunLevel.finish_stage(GameState, LevelRunner.WON)
 	assert_eq(int(GameState.bill_assist["won_over"][party_id]), 1)
-	assert_true(bool(GameState.current_visit()["won"]))
+	assert_true(bool(RunLevel.current_visit(GameState)["won"]))
 
 
 func test_a_won_member_is_a_seat_in_the_vote_and_a_story_afterwards() -> void:
 	_flagship_in_progress()
 	_play_to(MpVisit.FIGHT_STAGE)
-	GameState.finish_stage(LevelRunner.WON)
+	RunLevel.finish_stage(GameState, LevelRunner.WON)
 	_play_to("ST23")
 	var level_id := str(GameState.patron_runtime["level"]["level_id"])
 	var bill := DataDB.get_floor_vote(level_id)
@@ -239,19 +239,19 @@ func test_a_won_member_is_a_seat_in_the_vote_and_a_story_afterwards() -> void:
 	var helped := FloorVoteEngine.new()
 	helped.setup({"bill": bill.duplicate(true), "player_party": str(DataDB.player.get("party", "")), "assist": GameState.bill_assist})
 	assert_eq(helped.choose("Yes")["totals"]["Yes"], int(plain.choose("Yes")["totals"]["Yes"]) + 1)
-	GameState.record_floor_vote(bill, helped.choose("Yes"), "Yes")
+	RunParties.record_floor_vote(GameState, bill, helped.choose("Yes"), "Yes")
 	assert_true(GameState.active_news().has("visit_success"))
 
 
 func test_the_visit_survives_save_and_load() -> void:
 	_flagship_in_progress()
 	_play_to(MpVisit.VISIT_STAGE)
-	var before := GameState.current_visit().duplicate(true)
+	var before := RunLevel.current_visit(GameState).duplicate(true)
 	var saved := GameState.to_save()
 	DataDB.clear_runtime()
 	GameState.load_save(saved)
-	assert_eq(GameState.current_visit()["opp_id"], before["opp_id"])
-	assert_eq((GameState.current_visit()["questions"] as Array).size(), 3)
+	assert_eq(RunLevel.current_visit(GameState)["opp_id"], before["opp_id"])
+	assert_eq((RunLevel.current_visit(GameState)["questions"] as Array).size(), 3)
 	assert_eq(str(GameState.level_runner.current_stage()["stage_id"]), MpVisit.VISIT_STAGE)
 
 

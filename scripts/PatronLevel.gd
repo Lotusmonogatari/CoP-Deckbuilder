@@ -340,7 +340,7 @@ static func build_trade(template: Dictionary, row: Dictionary, bill: Dictionary,
 ## Starting support the one-on-one fight gives the player from the visit's
 ## rapport (0 when no visit is in progress).
 static func visit_start_bonus() -> int:
-	var visit := GameState.current_visit()
+	var visit := RunLevel.current_visit(GameState)
 	return MpVisit.start_bonus(int(visit.get("rapport", 0)), Levers.whole("mp_visit_rapport_start_per_point"))
 
 

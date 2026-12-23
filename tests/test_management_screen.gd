@@ -27,7 +27,7 @@ func _hire_some() -> int:
 	for i in roles.size():
 		var candidates := DataDB.get_staff_by_role(str(roles[i]))
 		for j in (2 if i == 0 else 1):
-			if j < candidates.size() and GameState.hire_staff(str(candidates[j].get("staff_id", ""))) == "":
+			if j < candidates.size() and RunStaffHire.hire_staff(GameState, str(candidates[j].get("staff_id", ""))) == "":
 				hired += 1
 	return hired
 
@@ -47,13 +47,13 @@ func test_the_staff_count_equals_the_people_listed() -> void:
 		listed += (role["people"] as Array).size()
 	assert_eq(listed, hired)
 	assert_eq(int(model["hired_total"]), listed)
-	assert_eq(model["staff_count"], Text.say("office.staff_count_of", {"count": listed, "total": model["roles"].size() * GameState.staff_slots()}))
+	assert_eq(model["staff_count"], Text.say("office.staff_count_of", {"count": listed, "total": model["roles"].size() * RunStaffHire.staff_slots(GameState)}))
 
 
 func test_open_places_are_the_places_not_filled() -> void:
 	_hire_some()
 	for role: Dictionary in StaffRosterModel.build()["roles"]:
-		assert_eq(int(role["open"]), GameState.staff_slots() - (role["people"] as Array).size(), str(role["role"]))
+		assert_eq(int(role["open"]), RunStaffHire.staff_slots(GameState) - (role["people"] as Array).size(), str(role["role"]))
 
 
 func test_a_person_shows_what_the_old_row_showed_and_a_tag_by_place() -> void:
@@ -63,7 +63,7 @@ func test_a_person_shows_what_the_old_row_showed_and_a_tag_by_place() -> void:
 	assert_eq(people.size(), 2, "two places filled in the first role")
 	var staff_id := str(people[0]["staff_id"])
 	var candidate := DataDB.get_staff(staff_id)
-	var hired := GameState.hired_member(staff_id)
+	var hired := RunStaffHire.hired_member(GameState, staff_id)
 	assert_eq(people[0]["line"], Text.say("office.staff_hired", {"name": candidate.get("name", staff_id), "tier": int(hired.get("tier", 0)),
 		"highest": int(candidate.get("highest_tier", 0))}), "name and rank, as the old row wrote them")
 	assert_eq(people[0]["summary"], StaffLoyaltyView.summary(staff_id), "Loyalty word and wage")

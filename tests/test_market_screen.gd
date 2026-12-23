@@ -110,7 +110,7 @@ func test_the_screen_keeps_its_three_tabs_under_their_old_names_in_every_style()
 
 func test_the_chips_are_funds_against_the_limit_and_xp() -> void:
 	var chips := MarketModel.chips()
-	assert_eq(chips[0], Text.say("shop.funds_limit", {"yen_funds": int(GameState.meta.get("Funds", 0)), "yen_limit": GameState.funds_limit()}))
+	assert_eq(chips[0], Text.say("shop.funds_limit", {"yen_funds": int(GameState.meta.get("Funds", 0)), "yen_limit": RunMeta.funds_limit(GameState)}))
 	assert_eq(chips[1], Text.say("office.xp", {"count": GameState.xp}))
 
 
@@ -120,7 +120,7 @@ func test_the_funds_limit_note_shows_only_at_the_limit() -> void:
 	GameState.meta["Funds"] = 0
 	office._show_marketplace()
 	assert_null(office.find_child("MarketLimitNote", true, false), "no note below the limit")
-	GameState.meta["Funds"] = GameState.funds_limit()
+	GameState.meta["Funds"] = RunMeta.funds_limit(GameState)
 	office._show_marketplace()
 	assert_not_null(office.find_child("MarketLimitNote", true, false), "the note shows at the limit")
 

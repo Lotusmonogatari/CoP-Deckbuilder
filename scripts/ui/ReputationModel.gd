@@ -28,8 +28,8 @@ static func tiles() -> Array:
 	for variable: Dictionary in DataDB.sanban:
 		var name := str(variable.get("name_en", ""))
 		var is_party := name == "Party support"
-		var shown: Variant = GameState.party_support_effective() if is_party else GameState.meta.get(name, 0)
-		var change := GameState.party_support_change_this_level() if is_party else int(GameState.last_meta_change.get(name, 0))
+		var shown: Variant = RunParties.party_support_effective(GameState) if is_party else GameState.meta.get(name, 0)
+		var change := RunParties.party_support_change_this_level(GameState) if is_party else int(GameState.last_meta_change.get(name, 0))
 		out.append({"name": name, "value": Phrase.meta_amount(name, int(shown)), "change": change,
 			"change_text": Phrase.meta_amount(name, change, true) if change != 0 else "",
 			"node": "MetaChange_" + name.replace(" ", "_")})
@@ -54,11 +54,11 @@ static func moves() -> Array:
 ## Each party with the opinion score it holds of the player, in its own colour; the player's own party is marked.
 static func parties() -> Array:
 	var out: Array = []
-	var own := GameState.own_party_id()
+	var own := RunParties.own_party_id(GameState)
 	for party: Dictionary in DataDB.parties:
 		var id := str(party.get("party_id", ""))
 		out.append({"id": id, "name": str(party.get("name", id)), "colour": PartyDisplay.color_for(party),
-			"score": int(GameState.party_opinion_detail(id)["opinion"]), "own": id == own})
+			"score": int(RunParties.party_opinion_detail(GameState, id)["opinion"]), "own": id == own})
 	return out
 
 

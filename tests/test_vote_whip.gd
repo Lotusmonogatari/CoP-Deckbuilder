@@ -78,9 +78,9 @@ func test_spending_party_support_respects_the_floor() -> void:
 	var saved := GameState.to_save()
 	GameState.start_new_run("PC01")
 	GameState.meta["Party support"] = 55
-	assert_false(GameState.spend_party_support(30, "x"), "that would leave 25, under the floor of 30")
+	assert_false(RunParties.spend_party_support(GameState, 30, "x"), "that would leave 25, under the floor of 30")
 	assert_eq(int(GameState.meta["Party support"]), 55, "nothing was spent")
-	assert_true(GameState.spend_party_support(20, "whipping a vote"))
+	assert_true(RunParties.spend_party_support(GameState, 20, "whipping a vote"))
 	assert_eq(int(GameState.meta["Party support"]), 35)
 	GameState.load_save(saved)
 

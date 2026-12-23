@@ -73,8 +73,8 @@ func test_a_new_run_starts_with_nothing_counted() -> void:
 func test_a_played_card_counts_its_suit() -> void:
 	_fresh_run()
 	var card: Dictionary = DataDB.cards[0]
-	GameState.record_card_played(str(card["card_id"]))
-	GameState.record_card_played(str(card["card_id"]))
+	RunLevel.record_card_played(GameState, str(card["card_id"]))
+	RunLevel.record_card_played(GameState, str(card["card_id"]))
 	assert_eq(GameState.run_stats["suits"], {str(card["suit"]): 2})
 
 
@@ -126,12 +126,12 @@ func test_using_an_item_counts_it() -> void:
 
 func test_a_stage_win_counts_how_it_was_won() -> void:
 	_fresh_run()
-	GameState.begin_level(LevelRunner.new({"level_id": "LV_RS", "stages": [
+	RunLevel.begin_level(GameState, LevelRunner.new({"level_id": "LV_RS", "stages": [
 		{"seq": 1, "stage_id": "ST05", "mode": "Combat", "time_units": 2},
 		{"seq": 2, "stage_id": "ST05", "mode": "Combat", "time_units": 2}]}))
-	GameState.finish_stage(LevelRunner.WON, 10, [], false, 0, [], [], [], {}, RunStats.KIND_ZERO)
+	RunLevel.finish_stage(GameState, LevelRunner.WON, 10, [], false, 0, [], [], [], {}, RunStats.KIND_ZERO)
 	assert_eq(GameState.run_stats["wins"], {"threshold": 0, "zero": 1, "other": 0})
-	GameState.finish_stage(LevelRunner.LOST, 0)
+	RunLevel.finish_stage(GameState, LevelRunner.LOST, 0)
 	assert_eq(RunStats.total(GameState.run_stats["wins"]), 1, "a loss counts as no win")
 	GameState.level_cleared_units.erase("LV_RS")
 	GameState.level_last_completed_at.erase("LV_RS")

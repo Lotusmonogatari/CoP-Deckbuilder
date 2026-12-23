@@ -9,7 +9,7 @@ extends Node
 ## Run it with:
 ##     xvfb-run .tools/godot --path . tests/interaction/office_hours_test.tscn
 ##
-## Begins the level directly (GameState.begin_level()) rather than clicking
+## Begins the level directly (RunLevel.begin_level()) rather than clicking
 ## through the Levels picker first — loop_driver.gd already proves that
 ## picker works; this proves what opens once you are in.
 
@@ -28,7 +28,7 @@ func _run() -> void:
 		_finish()
 		return
 
-	GameState.begin_level(runner)
+	RunLevel.begin_level(GameState, runner)
 	get_tree().change_scene_to_file(StageRouting.scene_for(runner.current_stage()))
 	await get_tree().process_frame
 	await get_tree().create_timer(0.5).timeout

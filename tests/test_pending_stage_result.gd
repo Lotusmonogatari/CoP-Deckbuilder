@@ -15,11 +15,11 @@ func before_each() -> void:
 			{"seq": 2, "stage_id": "ST03", "name_en": "Second", "opponents": [{"opp_id": "B"}]},
 		],
 	})
-	GameState.begin_level(runner)
+	RunLevel.begin_level(GameState, runner)
 
 
 func after_each() -> void:
-	GameState.end_level()
+	RunLevel.end_level(GameState)
 	GameState.load_save(_saved_run)
 	GameState.mid_stage = false
 
@@ -30,12 +30,12 @@ func _args(outcome: String) -> Dictionary:
 
 
 func test_a_recorded_result_belongs_to_the_stage_it_was_recorded_for() -> void:
-	GameState.record_pending_stage_result(_args("loss"))
-	assert_eq(str(GameState.pending_result_for_current_stage()["outcome"]), "loss")
+	RunLevel.record_pending_stage_result(GameState, _args("loss"))
+	assert_eq(str(RunLevel.pending_result_for_current_stage(GameState)["outcome"]), "loss")
 
 
 func test_it_is_saved_with_the_run_and_comes_back() -> void:
-	GameState.record_pending_stage_result(_args("loss"))
+	RunLevel.record_pending_stage_result(GameState, _args("loss"))
 	var saved := GameState.to_save()
 	GameState.pending_stage_result = {}
 	GameState.load_save(saved)
@@ -43,14 +43,14 @@ func test_it_is_saved_with_the_run_and_comes_back() -> void:
 
 
 func test_counting_the_stage_clears_it() -> void:
-	GameState.record_pending_stage_result(_args("loss"))
-	GameState.finish_stage(LevelRunner.LOST)
+	RunLevel.record_pending_stage_result(GameState, _args("loss"))
+	RunLevel.finish_stage(GameState, LevelRunner.LOST)
 	assert_true(GameState.pending_stage_result.is_empty())
 
 
 func test_a_result_for_another_stage_is_discarded() -> void:
-	GameState.record_pending_stage_result(_args("loss"))
-	GameState.finish_stage(LevelRunner.WON)
+	RunLevel.record_pending_stage_result(GameState, _args("loss"))
+	RunLevel.finish_stage(GameState, LevelRunner.WON)
 	GameState.pending_stage_result = {"key": "OTHER:0:ST99", "outcome": "loss"}
-	assert_true(GameState.pending_result_for_current_stage().is_empty())
+	assert_true(RunLevel.pending_result_for_current_stage(GameState).is_empty())
 	assert_true(GameState.pending_stage_result.is_empty())

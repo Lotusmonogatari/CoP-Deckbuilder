@@ -41,7 +41,7 @@ extends RefCounted
 ##                          (M32 prices at 0 everywhere, so Ledger.
 ##                          is_for_sale() always refuses it). The freeze
 ##                          itself is enforced directly in
-##                          GameState._apply_stage_rewards(), checked live
+##                          RunLevel._apply_stage_rewards(), checked live
 ##                          off MetaRules.party_support_modifiers() — this
 ##                          type exists so the mechanic has a name and a
 ##                          description in the Backing panel like every
@@ -55,7 +55,7 @@ const GAFFE_LIMIT_BONUS := "GAFFE_LIMIT_BONUS"
 const FUNDS_INCOME_FREEZE := "FUNDS_INCOME_FREEZE"
 ## Target PartySupport, value a flat amount: paid at the vote when the
 ## player's influence turns a bill their own party backs from failing to
-## passing (GameState.apply_flip_backing()).
+## passing (RunParties.apply_flip_backing()).
 const PARTY_BILL_FLIP_BONUS := "PARTY_BILL_FLIP_BONUS"
 
 const KNOWN_TYPES := [

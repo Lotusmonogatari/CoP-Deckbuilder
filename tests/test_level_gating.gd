@@ -103,7 +103,7 @@ func test_cooldown_counts_down_as_the_game_clock_moves() -> void:
 
 
 # ---------------------------------------------------------------------------
-# GameState.unlock_level
+# RunPurchases.unlock_level
 # ---------------------------------------------------------------------------
 
 func test_unlocking_a_level_spends_xp_and_records_it() -> void:
@@ -111,7 +111,7 @@ func test_unlocking_a_level_spends_xp_and_records_it() -> void:
 	assert_false(level.is_empty(), "fixture assumes LV01 exists in levels.json")
 	GameState.xp = 999999
 
-	var refusal := GameState.unlock_level("LV01")
+	var refusal := RunPurchases.unlock_level(GameState, "LV01")
 
 	assert_eq(refusal, "", "should have gone through: %s" % refusal)
 	assert_true(GameState.levels_unlocked.has("LV01"))
@@ -131,7 +131,7 @@ func test_unlocking_without_enough_xp_is_refused_and_spends_nothing() -> void:
 		return
 
 	GameState.xp = 0
-	var refusal := GameState.unlock_level("LV30")
+	var refusal := RunPurchases.unlock_level(GameState, "LV30")
 
 	assert_ne(refusal, "")
 	assert_false(GameState.levels_unlocked.has("LV30"))

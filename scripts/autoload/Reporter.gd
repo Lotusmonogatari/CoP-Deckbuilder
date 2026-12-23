@@ -395,7 +395,7 @@ func _run_facts() -> Dictionary:
 		run[str(key)] = GameState.meta[key]
 	run["XP"] = GameState.xp
 	run["Open promises"] = GameState.promises.size()
-	if GameState.is_in_level():
+	if RunLevel.is_in_level(GameState):
 		var runner := GameState.level_runner
 		run["Level"] = str(runner.level.get("level_id", ""))
 		run["Stage"] = "%d of %d (%s)" % [runner.index + 1, runner.stage_count(), str(runner.current_stage().get("stage_id", ""))]

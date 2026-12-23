@@ -32,19 +32,19 @@ func _vote(choice: String = "Yes") -> Dictionary:
 		"default_resistance": 0,
 	}))
 	var result := engine.choose(choice)
-	GameState.record_floor_vote(engine.bill(), result, choice)
+	RunParties.record_floor_vote(GameState, engine.bill(), result, choice)
 	return result
 
 
 func _play_to_the_vote() -> void:
 	# Every stage before the vote, won.
 	while GameState.level_runner.current_stage().get("mode", "") != "Vote":
-		GameState.finish_stage(LevelRunner.WON)
+		RunLevel.finish_stage(GameState, LevelRunner.WON)
 
 
 func test_accepting_builds_a_short_level_that_is_not_in_the_levels_list() -> void:
 	assert_true(RunPatron.start_patron_level(GameState, "PB051"))
-	assert_true(GameState.is_in_level())
+	assert_true(RunLevel.is_in_level(GameState))
 	var stages := GameState.level_runner.stages
 	assert_true(stages.size() in [4, 5, 6, 7], "a Favor: meeting, hearing, an optional member visit (two stages), an optional lobbyist trade, the floor debate, the vote")
 	assert_eq(str(stages[0]["stage_id"]), "ST263")
@@ -133,8 +133,8 @@ func test_passing_the_vote_pays_the_patron_and_makes_the_components_law() -> voi
 	_play_to_the_vote()
 	var result := _vote("Yes")
 	assert_true(result["passed"], "a full-strength player carries it")
-	GameState.finish_stage(LevelRunner.WON)
-	assert_false(GameState.is_in_level())
+	RunLevel.finish_stage(GameState, LevelRunner.WON)
+	assert_false(RunLevel.is_in_level(GameState))
 	assert_eq(GameState.patron_requests["PB051"]["status"], PatronRequests.PASSED)
 	assert_gt(int(GameState.booster_standing["BO05"]), before)
 	assert_true(GameState.enacted_components.has("CB051"))
@@ -169,8 +169,8 @@ func test_a_failed_vote_costs_the_patron_and_leaves_the_components_open() -> voi
 	engine.setup({"bill": DataDB.get_floor_vote(level_id), "player_party": str(DataDB.player.get("party", ""))})
 	var result := engine.choose("Yes")
 	assert_false(result["passed"], "no influence, no pass")
-	GameState.record_floor_vote(engine.bill(), result, "Yes")
-	GameState.finish_stage(LevelRunner.WON)
+	RunParties.record_floor_vote(GameState, engine.bill(), result, "Yes")
+	RunLevel.finish_stage(GameState, LevelRunner.WON)
 	assert_eq(GameState.patron_requests["PB051"]["status"], PatronRequests.FAILED)
 	assert_lt(int(GameState.booster_standing["BO05"]), before)
 	assert_true(GameState.enacted_components.is_empty())
@@ -186,7 +186,7 @@ func test_a_flagship_follows_a_resolved_favor_and_pays_its_ally() -> void:
 	assert_true(GameState.level_runner.stages.size() in [6, 7, 8, 9])
 	_play_to_the_vote()
 	assert_true(_vote("Yes")["passed"])
-	GameState.finish_stage(LevelRunner.WON)
+	RunLevel.finish_stage(GameState, LevelRunner.WON)
 	assert_gt(int(GameState.booster_standing["BO24"]), ally_before)
 	assert_true(GameState.owned_modifiers.has("M20"), "the patron's backing is free for a while")
 	assert_true(GameState.modifier_expires.has("M20"))
@@ -201,7 +201,7 @@ func test_option_a_swaps_a_component_that_is_already_law() -> void:
 
 func test_amend_swaps_one_component_and_scales_the_reward() -> void:
 	assert_false(RunPatron.start_patron_level(GameState, "PB051", "CB051", "CB053"), "a Flagship component is not a legal swap")
-	assert_false(GameState.is_in_level())
+	assert_false(RunLevel.is_in_level(GameState))
 	assert_false(DataDB.is_runtime_level("PL_PB051"), "a refused start registers nothing")
 	assert_true(RunPatron.start_patron_level(GameState, "PB051", "CB052", "CB055"))
 	assert_eq(GameState.patron_requests["PB051"]["components"], ["CB051", "CB055"])
@@ -209,7 +209,7 @@ func test_amend_swaps_one_component_and_scales_the_reward() -> void:
 	var before := int(GameState.booster_standing["BO05"])
 	_play_to_the_vote()
 	assert_true(_vote("Yes")["passed"])
-	GameState.finish_stage(LevelRunner.WON)
+	RunLevel.finish_stage(GameState, LevelRunner.WON)
 	var gained := int(GameState.booster_standing["BO05"]) - before
 	assert_lt(gained, int(DataDB.balance["patron_favor_pass_standing"]) + 3, "amended rewards are scaled")
 
@@ -225,12 +225,12 @@ func test_declining_costs_standing_and_closes_the_request() -> void:
 
 func test_losing_a_stage_returns_the_request_once_then_lapses_it() -> void:
 	assert_true(RunPatron.start_patron_level(GameState, "PB051"))
-	GameState.finish_stage(LevelRunner.LOST)
-	assert_false(GameState.is_in_level())
+	RunLevel.finish_stage(GameState, LevelRunner.LOST)
+	assert_false(RunLevel.is_in_level(GameState))
 	assert_eq(GameState.patron_requests["PB051"]["status"], PatronRequests.WAITING)
 	assert_true(RunPatron.start_patron_level(GameState, "PB051"), "it can be taken up again")
 	var before := int(GameState.booster_standing["BO05"])
-	GameState.finish_stage(LevelRunner.LOST)
+	RunLevel.finish_stage(GameState, LevelRunner.LOST)
 	assert_eq(GameState.patron_requests["PB051"]["status"], PatronRequests.LAPSED)
 	assert_lt(int(GameState.booster_standing["BO05"]), before)
 	assert_false(RunPatron.start_patron_level(GameState, "PB051"))
@@ -238,7 +238,7 @@ func test_losing_a_stage_returns_the_request_once_then_lapses_it() -> void:
 
 func test_abandoning_leaves_the_request_open() -> void:
 	RunPatron.start_patron_level(GameState, "PB051")
-	GameState.abandon_level()
+	RunLevel.abandon_level(GameState)
 	assert_eq(GameState.patron_requests["PB051"]["status"], PatronRequests.OPEN)
 	assert_true(GameState.patron_runtime.is_empty())
 	assert_true(RunPatron.start_patron_level(GameState, "PB051"))
@@ -246,17 +246,17 @@ func test_abandoning_leaves_the_request_open() -> void:
 
 func test_a_level_in_progress_survives_save_and_load() -> void:
 	RunPatron.start_patron_level(GameState, "PB051")
-	GameState.finish_stage(LevelRunner.WON)
+	RunLevel.finish_stage(GameState, LevelRunner.WON)
 	var saved := GameState.to_save()
 	DataDB.clear_runtime()
 	assert_false(DataDB.is_runtime_level("PL_PB051"))
 	GameState.load_save(saved)
-	assert_true(GameState.is_in_level())
+	assert_true(RunLevel.is_in_level(GameState))
 	assert_true(DataDB.is_runtime_level("PL_PB051"))
 	assert_eq(str(GameState.level_runner.current_stage()["stage_id"]), "ST16")
 	_play_to_the_vote()
 	assert_true(_vote("Yes")["passed"])
-	GameState.finish_stage(LevelRunner.WON)
+	RunLevel.finish_stage(GameState, LevelRunner.WON)
 	assert_eq(GameState.patron_requests["PB051"]["status"], PatronRequests.PASSED)
 
 
@@ -264,7 +264,7 @@ func test_the_statute_book_still_names_the_bill_after_a_reload() -> void:
 	RunPatron.start_patron_level(GameState, "PB051")
 	_play_to_the_vote()
 	_vote("Yes")
-	GameState.finish_stage(LevelRunner.WON)
+	RunLevel.finish_stage(GameState, LevelRunner.WON)
 	var saved := GameState.to_save()
 	DataDB.clear_runtime()
 	GameState.load_save(saved)
@@ -401,7 +401,7 @@ func test_a_patron_level_must_end_within_the_work_week() -> void:
 	GameState.calendar = WeekCalendar.advance(WeekCalendar.fresh(), 39, RunCalendar.calendar_config(GameState))
 	assert_false(RunPatron.start_patron_level(GameState, "PB051"))
 	assert_ne(GameState.last_level_start_refusal, "")
-	assert_false(GameState.is_in_level())
+	assert_false(RunLevel.is_in_level(GameState))
 	GameState.calendar = WeekCalendar.fresh()
 	assert_true(RunPatron.start_patron_level(GameState, "PB051"))
 	assert_eq(GameState.last_level_start_refusal, "")

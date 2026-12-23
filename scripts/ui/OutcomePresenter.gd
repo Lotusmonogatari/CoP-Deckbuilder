@@ -158,7 +158,7 @@ func _body_for(engine: BattleEngine, stage: Dictionary) -> String:
 	var state := engine.state
 	var lines: Array[String] = [state.outcome_reason]
 
-	if not GameState.is_in_level():
+	if not RunLevel.is_in_level(GameState):
 		return "\n".join(lines)
 
 	var score := state.player_score()
@@ -214,7 +214,7 @@ func _body_for(engine: BattleEngine, stage: Dictionary) -> String:
 		if not state.flip_earned:
 			lines.append(Text.say("outcome.vote_not_flipped"))
 		else:
-			var party := DataDB.get_party_by_id(GameState.lobbyist_flip_party())
+			var party := DataDB.get_party_by_id(RunParties.lobbyist_flip_party(GameState))
 			if party.is_empty():
 				lines.append(Text.say("outcome.vote_no_one_to_flip"))
 			else:
@@ -241,13 +241,13 @@ func _body_for(engine: BattleEngine, stage: Dictionary) -> String:
 ## moved twice reports once.
 func _what_it_was_worth(stage: Dictionary, score: int, side: String = "win") -> Array[String]:
 	var moved := {}
-	# Funds' own bonus-adjusted max (GameState.sanban_rows_with_bonuses(), not
+	# Funds' own bonus-adjusted max (RunMeta.sanban_rows_with_bonuses(), not
 	# DataDB.sanban raw) — this panel recomputes the same deltas GameState is
 	# about to apply for real, purely to show them; reading DataDB.sanban
 	# straight would clamp Funds against the flat workbook max and show a
 	# smaller "+N Funds" than what actually lands once the player has paid
 	# to raise the cap (SH13) — bug found 2026-09-30, Cameron.
-	var sanban_rows := GameState.sanban_rows_with_bonuses()
+	var sanban_rows := RunMeta.sanban_rows_with_bonuses(GameState)
 	var flat := (MetaRules.apply_win_deltas(GameState.meta, stage, sanban_rows) if side == "win"
 		else MetaRules.apply_loss_deltas(GameState.meta, stage, sanban_rows))
 
@@ -272,7 +272,7 @@ func _what_it_was_worth(stage: Dictionary, score: int, side: String = "win") -> 
 
 ## How this level signs off, in its own words or in none.
 static func sign_off(key: String) -> String:
-	if not GameState.is_in_level():
+	if not RunLevel.is_in_level(GameState):
 		return ""
 
 	var level: Dictionary = GameState.level_runner.level
@@ -291,7 +291,7 @@ static func sign_off(key: String) -> String:
 ## The runner has not advanced yet when this is asked, so "current" is still
 ## the stage that just finished.
 static func is_last_stage_of_level() -> bool:
-	if not GameState.is_in_level():
+	if not RunLevel.is_in_level(GameState):
 		return false
 	var runner := GameState.level_runner
 	return runner.index + 1 >= runner.stage_count()
@@ -299,7 +299,7 @@ static func is_last_stage_of_level() -> bool:
 
 ## What pressing the button after a stage actually does.
 static func next_step_label(state: BattleState) -> String:
-	if not GameState.is_in_level():
+	if not RunLevel.is_in_level(GameState):
 		return Text.say("outcome.close")
 	# A loss usually ends the level, but not every stage's threshold is a
 	# stop sign — a press conference or a media ambush running out of turns
@@ -354,7 +354,7 @@ func _build_booster_icons(engine: BattleEngine, stage: Dictionary = {}) -> void:
 	for child in _boosters_box.get_children():
 		child.queue_free()
 	_boosters_box.hide()
-	if not GameState.is_in_level():
+	if not RunLevel.is_in_level(GameState):
 		return
 	var changes := booster_changes(engine)
 	if str(stage.get("mode", "")) == "Combat":

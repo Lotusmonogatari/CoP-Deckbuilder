@@ -65,12 +65,12 @@ func test_finishing_each_stage_of_a_level_moves_the_clock_by_that_stages_cost() 
 			{"seq": 3, "stage_id": "ST03", "mode": "Combat", "time_units": 0},
 		],
 	})
-	GameState.begin_level(runner)
-	GameState.finish_stage(LevelRunner.WON)
+	RunLevel.begin_level(GameState, runner)
+	RunLevel.finish_stage(GameState, LevelRunner.WON)
 	assert_eq(GameState.time_units, 2)
-	GameState.finish_stage(LevelRunner.WON)
+	RunLevel.finish_stage(GameState, LevelRunner.WON)
 	assert_eq(GameState.time_units, 3)
-	GameState.finish_stage(LevelRunner.WON)
+	RunLevel.finish_stage(GameState, LevelRunner.WON)
 	assert_eq(GameState.time_units, 3)
 
 
@@ -104,10 +104,10 @@ func test_decay_waits_for_the_decay_interval() -> void:
 	var interval := int(DataDB.balance.get("decay_interval", 6))
 	_two_organizations()
 	GameState.time_units += interval - 1
-	GameState._apply_time_decays()
+	RunMeta._apply_time_decays(GameState)
 	assert_eq(int(GameState.booster_standing["BO05"]), 50, "one unit short of the interval")
 	GameState.time_units += 1
-	GameState._apply_time_decays()
+	RunMeta._apply_time_decays(GameState)
 	assert_lt(int(GameState.booster_standing["BO05"]), 50, "the interval has passed")
 	assert_gt(int(GameState.booster_standing["BO09"]), 10)
 
@@ -117,7 +117,7 @@ func test_decay_catches_up_one_tick_per_interval_and_clears_the_moved_list() -> 
 	_two_organizations()
 	GameState.booster_moved_in_period = {"BO09": true}
 	GameState.time_units += interval * 2
-	GameState._apply_time_decays()
+	RunMeta._apply_time_decays(GameState)
 	assert_eq(GameState.last_decay_at, GameState.time_units)
 	assert_true(GameState.booster_moved_in_period.is_empty())
 
@@ -145,10 +145,10 @@ func test_a_cooldown_is_measured_in_clock_units() -> void:
 
 
 func test_finishing_a_level_records_the_clock_it_finished_at() -> void:
-	GameState.begin_level(LevelRunner.new({"level_id": "LV_REC", "stages": [
+	RunLevel.begin_level(GameState, LevelRunner.new({"level_id": "LV_REC", "stages": [
 		{"seq": 1, "stage_id": "ST05", "mode": "Combat", "time_units": 4}]}))
 	var before := GameState.time_units
-	GameState.finish_stage(LevelRunner.WON)
+	RunLevel.finish_stage(GameState, LevelRunner.WON)
 	# the id is not a real level, but the record is keyed by the runner's level id
 	assert_eq(int(GameState.level_cleared_units.get("LV_REC", -1)), before + 4)
 	GameState.level_cleared_units.erase("LV_REC")
@@ -177,9 +177,9 @@ func test_going_home_moves_to_the_next_monday_and_counts_skipped_hours() -> void
 
 func test_a_finished_stage_uses_up_calendar_hours() -> void:
 	GameState.calendar = WeekCalendar.fresh()
-	GameState.begin_level(LevelRunner.new({"level_id": "LV_CAL", "stages": [
+	RunLevel.begin_level(GameState, LevelRunner.new({"level_id": "LV_CAL", "stages": [
 		{"seq": 1, "stage_id": "ST05", "mode": "Combat", "time_units": 4}]}))
-	GameState.finish_stage(LevelRunner.WON)
+	RunLevel.finish_stage(GameState, LevelRunner.WON)
 	assert_eq(int(GameState.calendar["hours"]), 4)
 	GameState.level_cleared_units.erase("LV_CAL")
 	GameState.level_last_completed_at.erase("LV_CAL")

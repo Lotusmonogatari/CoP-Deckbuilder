@@ -8,8 +8,8 @@ func before_each() -> void:
 	GameState.meta["Funds"] = 2000000
 	GameState.staff_recruitment_tier = 2
 	GameState.calendar["week"] = 9   # past the ramp-up: tasks are delivered
-	GameState.hire_staff("SF04")
-	GameState.hire_staff("SF15")
+	RunStaffHire.hire_staff(GameState, "SF04")
+	RunStaffHire.hire_staff(GameState, "SF15")
 	GameState.inventory = {"SH04": 2, "SH15": 1}
 	RunStaffDay.staff_ensure_day(GameState)
 	_fix_pool()
@@ -151,26 +151,26 @@ func _fix_pool() -> void:
 # --- the day's hours by rank (Cameron, 2026-11-16) -------------------------------
 
 func test_a_persons_day_is_eight_nine_or_ten_hours_by_rank() -> void:
-	GameState.hire_staff("SF04")   # hired at Tier 0
+	RunStaffHire.hire_staff(GameState, "SF04")   # hired at Tier 0
 	RunStaffDay.staff_ensure_day(GameState)
 	assert_eq(RunStaffDay.staff_day_hours(GameState, "SF04"), 8, "Tier 0")
 	GameState.staff_loyalty["SF04"] = 60
-	assert_eq(GameState.upgrade_staff_member("SF04"), "")
+	assert_eq(RunStaffHire.upgrade_staff_member(GameState, "SF04"), "")
 	assert_eq(RunStaffDay.staff_day_hours(GameState, "SF04"), 9, "Tier 1")
-	assert_eq(GameState.upgrade_staff_member("SF04"), "")
+	assert_eq(RunStaffHire.upgrade_staff_member(GameState, "SF04"), "")
 	assert_eq(RunStaffDay.staff_day_hours(GameState, "SF04"), 10, "Tier 2")
 
 
 func test_a_person_hired_above_tier_zero_starts_with_the_longer_day() -> void:
-	assert_eq(GameState.hire_staff("SF12"), "")   # a media spokesperson who starts at Tier 1
+	assert_eq(RunStaffHire.hire_staff(GameState, "SF12"), "")   # a media spokesperson who starts at Tier 1
 	RunStaffDay.staff_ensure_day(GameState)
 	assert_eq(RunStaffDay.staff_day_hours(GameState, "SF12"), 9)
 
 
 func test_the_rank_hours_stack_with_an_item() -> void:
-	GameState.hire_staff("SF04")
+	RunStaffHire.hire_staff(GameState, "SF04")
 	GameState.staff_loyalty["SF04"] = 60
-	GameState.upgrade_staff_member("SF04")
+	RunStaffHire.upgrade_staff_member(GameState, "SF04")
 	GameState.inventory = {"SH04": 1, "SH15": 1}
 	RunStaffDay.staff_ensure_day(GameState)
 	RunStaffDay.staff_assign_item(GameState, "SH04", "SF04")
@@ -179,17 +179,17 @@ func test_the_rank_hours_stack_with_an_item() -> void:
 
 
 func test_a_longer_day_holds_a_longer_plan_and_counts_as_full_only_at_its_length() -> void:
-	GameState.hire_staff("SF04")
+	RunStaffHire.hire_staff(GameState, "SF04")
 	GameState.staff_loyalty["SF04"] = 60
-	GameState.upgrade_staff_member("SF04")
+	RunStaffHire.upgrade_staff_member(GameState, "SF04")
 	var info := RunStaffDay._staff_day_info(GameState)
 	assert_eq(int(info["bonus"]["SF04"]), 1)
 
 
 func test_a_weekend_day_has_no_rank_bonus() -> void:
-	GameState.hire_staff("SF04")
+	RunStaffHire.hire_staff(GameState, "SF04")
 	GameState.staff_loyalty["SF04"] = 60
-	GameState.upgrade_staff_member("SF04")
+	RunStaffHire.upgrade_staff_member(GameState, "SF04")
 	GameState.staff_day_blocks_total = 4   # a weekend day
 	assert_eq(RunStaffDay.staff_day_hours(GameState, "SF04"), 4)
 

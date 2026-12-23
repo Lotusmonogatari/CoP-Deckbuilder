@@ -29,9 +29,9 @@ func test_a_level_is_offered_only_to_its_protagonist() -> void:
 	for id: String in LEVELS:
 		for pid: String in ["PC04", "PC02", "PC03", "PC01"]:
 			GameState.protagonist_id = pid
-			assert_eq(GameState.level_is_for_player(DataDB.get_level(id)), pid == LEVELS[id][0], "%s for %s" % [id, pid])
+			assert_eq(RunLevel.level_is_for_player(GameState, DataDB.get_level(id)), pid == LEVELS[id][0], "%s for %s" % [id, pid])
 	GameState.protagonist_id = "PC04"
-	assert_true(GameState.level_is_for_player(DataDB.get_level("LV01")), "an ordinary level is for everyone")
+	assert_true(RunLevel.level_is_for_player(GameState, DataDB.get_level("LV01")), "an ordinary level is for everyone")
 
 
 func test_a_district_level_reads_in_its_own_places() -> void:

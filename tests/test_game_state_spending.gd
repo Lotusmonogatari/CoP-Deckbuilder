@@ -34,14 +34,14 @@ func _note(name: String, value: int, delta: int) -> void:
 	_seen.append({"name": name, "value": value, "delta": delta})
 
 
-## The EFFECTIVE Funds row — GameState._sanban_row(), not the raw
+## The EFFECTIVE Funds row — RunMeta._sanban_row(), not the raw
 ## DataDB.sanban row. Since the 2026-10-04 Funds cap redesign, the two are
 ## different by default: DataDB.sanban's own "max" (1,000,000) is the hard
 ## ceiling no amount of purchases can cross, but a fresh run's real,
 ## currently-enforced cap is rules.json's lower funds_starting_cap
 ## (100,000) — the number _move_meta() actually clamps against.
 func _funds_row() -> Dictionary:
-	return GameState._sanban_row("Funds")
+	return RunMeta._sanban_row(GameState, "Funds")
 
 
 # ---------------------------------------------------------------------------
@@ -51,7 +51,7 @@ func _funds_row() -> Dictionary:
 func test_funds_cannot_be_pushed_past_the_ceiling() -> void:
 	var ceiling := int(_funds_row().get("max", 999))
 	GameState.meta["Funds"] = ceiling - 5
-	GameState._move_meta("Funds", 1000)
+	RunMeta._move_meta(GameState, "Funds", 1000)
 
 	assert_eq(int(GameState.meta["Funds"]), ceiling,
 		"the maximum in sanban.json is the maximum")
@@ -60,7 +60,7 @@ func test_funds_cannot_be_pushed_past_the_ceiling() -> void:
 func test_funds_cannot_be_pushed_below_the_floor() -> void:
 	var floor_value := int(_funds_row().get("min", 0))
 	GameState.meta["Funds"] = floor_value + 5
-	GameState._move_meta("Funds", -1000)
+	RunMeta._move_meta(GameState, "Funds", -1000)
 
 	assert_eq(int(GameState.meta["Funds"]), floor_value,
 		"the minimum in sanban.json is the minimum")
@@ -72,7 +72,7 @@ func test_what_is_announced_is_what_actually_moved() -> void:
 	var ceiling := int(_funds_row().get("max", 999))
 	GameState.meta["Funds"] = ceiling - 3
 	_seen = []
-	GameState._move_meta("Funds", 50)
+	RunMeta._move_meta(GameState, "Funds", 50)
 
 	assert_eq(_seen.size(), 1, "one move, one announcement")
 	assert_eq(_seen[0]["delta"], 3, "only three of the fifty fitted")
@@ -83,7 +83,7 @@ func test_a_move_that_changes_nothing_announces_nothing() -> void:
 	var ceiling := int(_funds_row().get("max", 999))
 	GameState.meta["Funds"] = ceiling
 	_seen = []
-	GameState._move_meta("Funds", 10)
+	RunMeta._move_meta(GameState, "Funds", 10)
 
 	assert_eq(_seen.size(), 0, "already at the ceiling: nothing moved, nothing to say")
 
@@ -109,7 +109,7 @@ func test_buying_backing_announces_the_spend() -> void:
 		"with the money and the standing, something should be for sale")
 
 	_seen = []
-	var refusal := GameState.buy_modifier(str(modifier.get("mod_id", "")))
+	var refusal := RunPurchases.buy_modifier(GameState, str(modifier.get("mod_id", "")))
 
 	assert_eq(refusal, "", "it should have gone through: %s" % refusal)
 	assert_eq(_seen.size(), 1, "spending Funds should say so")

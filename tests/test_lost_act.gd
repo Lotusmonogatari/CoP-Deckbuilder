@@ -11,20 +11,20 @@ func before_each() -> void:
 
 
 func after_each() -> void:
-	GameState.end_level()
+	RunLevel.end_level(GameState)
 	GameState.load_save(_saved_run)
 	GameState.mid_stage = false
 
 
 func _begin_act(level_id: String) -> void:
-	GameState.begin_level(LevelRunner.new(BattleSetup.expand_level(DataDB.get_level(level_id))))
+	RunLevel.begin_level(GameState, LevelRunner.new(BattleSetup.expand_level(DataDB.get_level(level_id))))
 
 
 ## Loses stage after stage until one whose loss ends the level does (the first
 ## stages of an Act are often ones the player can lose and carry on from).
 func _lose_until_the_level_ends() -> void:
 	for _i in 12:
-		if GameState.finish_stage(LevelRunner.LOST):
+		if RunLevel.finish_stage(GameState, LevelRunner.LOST):
 			return
 	fail_test("the level never ended")
 
@@ -70,7 +70,7 @@ func test_an_abandoned_act_gets_the_same_entry() -> void:
 func test_a_won_act_is_not_recorded_as_absent() -> void:
 	_begin_act("LV33")
 	var bill_id := str(RunStance.level_bill(GameState).get("bill_id", ""))
-	GameState.finish_stage(LevelRunner.WON)
+	RunLevel.finish_stage(GameState, LevelRunner.WON)
 	assert_false(StatuteBook.is_absent(GameState.statute_book, bill_id))
 
 
@@ -88,10 +88,10 @@ func test_a_real_vote_replaces_an_absent_entry_but_not_a_real_one() -> void:
 	absent_law["abstain"] = 31
 	var bill := BattleSetup.enriched_floor_vote(source)
 	var result := {"totals": {"Yes": 60, "No": 30, "Abstain": 11}, "passed": true}
-	GameState.record_floor_vote(bill, result, "Yes")
+	RunParties.record_floor_vote(GameState, bill, result, "Yes")
 	assert_false(StatuteBook.is_absent(GameState.statute_book, bill_id), "the real vote took its place")
 	var count := GameState.statute_book.size()
-	GameState.record_floor_vote(bill, result, "No")
+	RunParties.record_floor_vote(GameState, bill, result, "No")
 	assert_eq(GameState.statute_book.size(), count, "a real entry stays final")
 
 
@@ -124,7 +124,7 @@ func _vote_on_the_act(level_id: String, choice: String, result: Dictionary) -> D
 	_begin_act(level_id)
 	var level := DataDB.get_level(level_id)
 	var bill := BattleSetup.enriched_floor_vote(RunStance.level_bill(GameState))
-	GameState.record_floor_vote(bill, result, choice)
+	RunParties.record_floor_vote(GameState, bill, result, choice)
 	return level
 
 
@@ -132,21 +132,21 @@ func test_an_act_that_passed_never_comes_back_whatever_the_player_voted() -> voi
 	for choice in ["Yes", "No", "Abstain"]:
 		GameState.statute_book = []
 		var level := _vote_on_the_act("LV35", choice, PASSES)
-		assert_true(GameState.act_is_settled(level), choice)
+		assert_true(RunParties.act_is_settled(GameState, level), choice)
 
 
 func test_an_act_rejected_by_51_or_more_nays_never_comes_back_whatever_the_player_voted() -> void:
 	for choice in ["Yes", "No", "Abstain"]:
 		GameState.statute_book = []
 		var level := _vote_on_the_act("LV35", choice, FAILS_REJECTED)
-		assert_true(GameState.act_is_settled(level), choice)
+		assert_true(RunParties.act_is_settled(GameState, level), choice)
 
 
 func test_an_act_that_failed_with_under_51_nays_comes_back_whatever_the_player_voted() -> void:
 	for choice in ["Yes", "No", "Abstain"]:
 		GameState.statute_book = []
 		var level := _vote_on_the_act("LV35", choice, FAILS_NARROWLY)
-		assert_false(GameState.act_is_settled(level), choice)
+		assert_false(RunParties.act_is_settled(GameState, level), choice)
 		assert_true(StatuteBook.is_replaceable(GameState.statute_book, str(RunStance.level_bill(GameState)["bill_id"])), choice)
 
 
@@ -159,18 +159,18 @@ func test_an_act_the_player_was_absent_for_follows_the_same_rule() -> void:
 	law["yes"] = 40
 	law["no"] = 30
 	law["abstain"] = 31
-	assert_false(GameState.act_is_settled(level), "failed with 30 Nays")
+	assert_false(RunParties.act_is_settled(GameState, level), "failed with 30 Nays")
 	law["no"] = 52
 	law["abstain"] = 9
-	assert_true(GameState.act_is_settled(level), "failed with 52 Nays")
+	assert_true(RunParties.act_is_settled(GameState, level), "failed with 52 Nays")
 
 
 func test_a_later_vote_replaces_a_narrow_failure_but_a_law_is_final() -> void:
 	var level := _vote_on_the_act("LV37", "Abstain", FAILS_NARROWLY)
 	var bill_id := str(RunStance.level_bill(GameState)["bill_id"])
 	var bill := BattleSetup.enriched_floor_vote(RunStance.level_bill(GameState))
-	GameState.record_floor_vote(bill, PASSES, "Yes")
+	RunParties.record_floor_vote(GameState, bill, PASSES, "Yes")
 	assert_true(StatuteBook.player_took_a_side(GameState.statute_book, bill_id), "the Aye replaced the abstention")
-	GameState.record_floor_vote(bill, FAILS_REJECTED, "No")
+	RunParties.record_floor_vote(GameState, bill, FAILS_REJECTED, "No")
 	assert_eq(str(GameState.statute_book[GameState.statute_book.size() - 1]["player_vote"]), "Yes", "and stays")
-	assert_true(GameState.act_is_settled(level))
+	assert_true(RunParties.act_is_settled(GameState, level))

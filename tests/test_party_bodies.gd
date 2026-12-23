@@ -54,9 +54,9 @@ func test_the_committee_follows_reputation_voters_and_headquarters() -> void:
 	]
 	GameState.booster_standing["BO32"] = 15
 	GameState._cause = "test"
-	GameState._record_meta_change({"Reputation": 8})   # 2.0 points
+	RunMeta._record_meta_change(GameState, {"Reputation": 8})   # 2.0 points
 	assert_eq(int(GameState.booster_standing["BO32"]), 17)
-	GameState._apply_booster_delta("BO18", 4)           # 1.0 point
+	RunMeta._apply_booster_delta(GameState, "BO18", 4)           # 1.0 point
 	assert_eq(int(GameState.booster_standing["BO32"]), 18)
 	GameState._cause = ""
 
@@ -66,14 +66,14 @@ func test_a_followed_change_does_not_start_another_link() -> void:
 		{"source": "BO01", "target": "BO32", "weight": 1.0},
 		{"source": "BO32", "target": "BO31", "weight": 1.0},
 	]
-	GameState._apply_booster_delta("BO01", 4)
+	RunMeta._apply_booster_delta(GameState, "BO01", 4)
 	assert_eq(int(GameState.booster_standing["BO32"]), 54)
 	assert_eq(int(GameState.booster_standing["BO31"]), 50, "one hop only")
 
 
 func test_a_rivalry_moves_the_rival_the_other_way_and_says_why() -> void:
 	DataDB.standing_links = [{"source": "BO01", "target": "BO02", "weight": -0.5}]
-	GameState._apply_booster_delta("BO01", 6)
+	RunMeta._apply_booster_delta(GameState, "BO01", 6)
 	assert_eq(int(GameState.booster_standing["BO02"]), 47)
 	var cause: String = GameState.last_booster_cause["BO02"][0]["cause"]
 	assert_string_contains(cause, "rivalry")
@@ -107,21 +107,21 @@ func test_a_stage_backing_can_name_several_rooms() -> void:
 func test_the_flip_backing_pays_only_for_a_party_backed_bill_turned_to_pass() -> void:
 	GameState.owned_modifiers = ["M48"]
 	GameState.booster_standing["BO32"] = 50
-	var own := GameState.own_party_id()
+	var own := RunParties.own_party_id(GameState)
 	var backed := {"bill_name": "X", "positions": [{"party_id": own, "disposition": "Supportive"}]}
 	var opposed := {"bill_name": "X", "positions": [{"party_id": own, "disposition": "Opposed"}]}
 	var turned := {"outcome_flipped_by_influence": true, "passed": true}
 	GameState.meta["Party support"] = 40
-	assert_eq(GameState.apply_flip_backing(backed, turned), 5)
+	assert_eq(RunParties.apply_flip_backing(GameState, backed, turned), 5)
 	assert_eq(int(GameState.meta["Party support"]), 45)
-	assert_eq(GameState.apply_flip_backing(opposed, turned), 0, "not a bill the party backs")
-	assert_eq(GameState.apply_flip_backing(backed, {"outcome_flipped_by_influence": true, "passed": false}), 0, "flipped to fail")
-	assert_eq(GameState.apply_flip_backing(backed, {"outcome_flipped_by_influence": false, "passed": true}), 0, "no flip")
+	assert_eq(RunParties.apply_flip_backing(GameState, opposed, turned), 0, "not a bill the party backs")
+	assert_eq(RunParties.apply_flip_backing(GameState, backed, {"outcome_flipped_by_influence": true, "passed": false}), 0, "flipped to fail")
+	assert_eq(RunParties.apply_flip_backing(GameState, backed, {"outcome_flipped_by_influence": false, "passed": true}), 0, "no flip")
 	GameState.booster_standing["BO32"] = 5
-	assert_eq(GameState.apply_flip_backing(backed, turned), 0, "the committee no longer holds")
+	assert_eq(RunParties.apply_flip_backing(GameState, backed, turned), 0, "the committee no longer holds")
 	GameState.owned_modifiers = []
 	GameState.booster_standing["BO32"] = 50
-	assert_eq(GameState.apply_flip_backing(backed, turned), 0, "not owned")
+	assert_eq(RunParties.apply_flip_backing(GameState, backed, turned), 0, "not owned")
 
 
 func test_the_taste_phrases_are_in_player_language() -> void:

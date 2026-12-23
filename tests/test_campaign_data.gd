@@ -62,20 +62,20 @@ func test_the_map_does_not_list_the_campaign_office_until_a_scene_opens_it() -> 
 
 func test_a_scene_opens_the_venue_for_the_run() -> void:
 	GameState.office_location = Offices.DISTRICT
-	assert_false(GameState.venue_is_open("VN10"))
+	assert_false(RunPurchases.venue_is_open(GameState, "VN10"))
 	assert_false(RunVenues.venues_here(GameState).any(func(v: Dictionary) -> bool: return str(v["venue_id"]) == "VN10"))
-	GameState.open_venue("VN10")
-	GameState.open_venue("VN10")
+	RunPurchases.open_venue(GameState, "VN10")
+	RunPurchases.open_venue(GameState, "VN10")
 	assert_eq(GameState.venues_opened, ["VN10"], "opening twice changes nothing")
-	assert_true(GameState.venue_is_open("VN10"))
-	assert_true(GameState.venue_is_open("VN09"), "a venue with no scene lock is always open")
+	assert_true(RunPurchases.venue_is_open(GameState, "VN10"))
+	assert_true(RunPurchases.venue_is_open(GameState, "VN09"), "a venue with no scene lock is always open")
 	assert_true(RunVenues.venues_here(GameState).any(func(v: Dictionary) -> bool: return str(v["venue_id"]) == "VN10"))
 
 
 func test_the_campaign_ledgers_and_opened_venues_are_saved_and_reset_by_a_new_run() -> void:
 	GameState.campaign_fund = 2500000
 	GameState.campaign_capital = 320
-	GameState.open_venue("VN10")
+	RunPurchases.open_venue(GameState, "VN10")
 	var saved := GameState.to_save()
 	assert_eq([saved["campaign_fund"], saved["campaign_capital"], saved["venues_opened"]], [2500000, 320, ["VN10"]])
 	GameState.start_new_run("PC01")

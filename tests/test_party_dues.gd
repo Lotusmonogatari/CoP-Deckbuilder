@@ -134,12 +134,12 @@ func test_the_carried_balance_is_added_next_week() -> void:
 
 
 func test_weekday_funds_count_toward_dues_and_weekend_funds_do_not() -> void:
-	GameState._record_meta_change({"Funds": 1000})
+	RunMeta._record_meta_change(GameState, {"Funds": 1000})
 	assert_eq(GameState.week_funds_earned, 1000)
 	GameState.calendar = {"week": 0, "phase": "weekend", "hours": 0}
-	GameState._record_meta_change({"Funds": 5000})
+	RunMeta._record_meta_change(GameState, {"Funds": 5000})
 	assert_eq(GameState.week_funds_earned, 1000)
-	GameState._record_meta_change({"Funds": -3000})
+	RunMeta._record_meta_change(GameState, {"Funds": -3000})
 	assert_eq(GameState.week_funds_earned, 1000, "spending is not earning")
 
 

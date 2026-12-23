@@ -15,9 +15,9 @@ func _equip(style: String) -> void:
 		var id := str(package["package_id"])
 		if not GameState.owned_cosmetic_packages.has(id):
 			GameState.owned_cosmetic_packages.append(id)
-		GameState.equip_cosmetic(CosmeticPieces.UI_STYLE, id)
+		RunPurchases.equip_cosmetic(GameState, CosmeticPieces.UI_STYLE, id)
 	else:
-		GameState.equip_cosmetic(CosmeticPieces.UI_STYLE, "")
+		RunPurchases.equip_cosmetic(GameState, CosmeticPieces.UI_STYLE, "")
 	UiStyle.forget()
 	Layout.apply_ui_style()
 

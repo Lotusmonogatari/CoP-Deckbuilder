@@ -109,7 +109,7 @@ func test_a_media_spokesperson_cancels_for_the_price_of_their_tier() -> void:
 	GameState.xp = 1000
 	GameState.meta["Funds"] = 1000000
 	GameState.staff_recruitment_tier = 5
-	assert_eq(GameState.hire_staff(str(spokesperson_row["staff_id"])), "")
+	assert_eq(RunStaffHire.hire_staff(GameState, str(spokesperson_row["staff_id"])), "")
 	var who := RunAwareness.spokesperson(GameState)
 	assert_false(who.is_empty())
 	assert_eq(int(who["price"]), Blunders.cancel_price(int(who["tier"])))
@@ -128,7 +128,7 @@ func test_cancel_is_refused_without_the_capital() -> void:
 	GameState.meta["Funds"] = 1000000
 	GameState.xp = 5000
 	GameState.staff_recruitment_tier = 5
-	assert_eq(GameState.hire_staff(str(row["staff_id"])), "")
+	assert_eq(RunStaffHire.hire_staff(GameState, str(row["staff_id"])), "")
 	GameState.xp = 10
 	GameState.blunder_cards = [{"id": 1}]
 	assert_eq(RunAwareness.cancel_refusal(GameState), Text.say("blunder.refuse_pc"))

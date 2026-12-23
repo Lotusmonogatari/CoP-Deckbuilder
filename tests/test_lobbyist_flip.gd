@@ -218,7 +218,7 @@ func _start_flip_level() -> String:
 		for slot in range(1, 11):
 			var stage_id := str(level.get("stage_%d" % slot, ""))
 			if not stage_id.is_empty() and LobbyistFlip.is_flip_stage(_stage_row(stage_id)):
-				GameState.begin_level(LevelRunner.new(BattleSetup.expand_level(level)))
+				RunLevel.begin_level(GameState, LevelRunner.new(BattleSetup.expand_level(level)))
 				return str(level.get("level_id", ""))
 	return ""
 
@@ -226,7 +226,7 @@ func _start_flip_level() -> String:
 func test_the_flip_party_comes_from_the_levels_own_bill() -> void:
 	var level_id := _start_flip_level()
 	assert_ne(level_id, "")
-	var party_id := GameState.lobbyist_flip_party()
+	var party_id := RunParties.lobbyist_flip_party(GameState)
 	assert_ne(party_id, "", "a bill with seats outside the player's pick has a party to take a vote from")
 	var bill := RunStance.level_bill(GameState)
 	var ids: Array = []
@@ -238,5 +238,5 @@ func test_the_flip_party_comes_from_the_levels_own_bill() -> void:
 func test_a_flip_adds_one_won_over_seat() -> void:
 	_start_flip_level()
 	var before := BillAssist.total(GameState.bill_assist, "won_over")
-	GameState._apply_lobbyist_flip()
+	RunParties._apply_lobbyist_flip(GameState)
 	assert_eq(BillAssist.total(GameState.bill_assist, "won_over"), before + Levers.whole("lobbyist_flip_seats"))

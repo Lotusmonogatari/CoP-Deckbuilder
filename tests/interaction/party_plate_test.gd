@@ -66,7 +66,7 @@ func _run() -> void:
 	GameState.awaiting_new_game = false
 	UiStyle.trying = UiStyles.LIVING_OFFICE
 	Layout.apply_ui_style()
-	GameState.begin_level(LevelRunner.new(BattleSetup.expand_level(DataDB.get_level("LV04"))))
+	RunLevel.begin_level(GameState, LevelRunner.new(BattleSetup.expand_level(DataDB.get_level("LV04"))))
 	var vp2 := _viewport()
 	var battle: Control = (load("res://scenes/battle/BattleScreen.tscn") as PackedScene).instantiate()
 	vp2.add_child(battle)

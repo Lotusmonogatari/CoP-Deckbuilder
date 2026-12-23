@@ -59,20 +59,20 @@ func _prepare(screen_name: String) -> void:
 	GameState.start_new_run("PC01")
 	match screen_name.trim_suffix("(large text)"):
 		"Battle":
-			GameState.begin_level(LevelRunner.new(BattleSetup.expand_level(DataDB.get_level("LV08"))))
+			RunLevel.begin_level(GameState, LevelRunner.new(BattleSetup.expand_level(DataDB.get_level("LV08"))))
 		"FloorVote":
 			var runner := LevelRunner.new(BattleSetup.expand_level(DataDB.get_level("LV31")))
-			GameState.begin_level(runner)
+			RunLevel.begin_level(GameState, runner)
 			runner.index = runner.stages.size() - 1
 		"Visitor":
 			var runner := LevelRunner.new(BattleSetup.expand_level(DataDB.get_level("LV02")))
-			GameState.begin_level(runner)
+			RunLevel.begin_level(GameState, runner)
 			for i in runner.stages.size():
 				runner.index = i
 				if str(runner.current_stage().get("mode", "")) == "Non-combat":
 					return
 		"LevelIntro":
-			GameState.begin_level(LevelRunner.new(BattleSetup.expand_level(DataDB.get_level("LV31"))))
+			RunLevel.begin_level(GameState, LevelRunner.new(BattleSetup.expand_level(DataDB.get_level("LV31"))))
 
 
 func _check(screen_name: String, path: String, size: Vector2i, shots: String) -> void:

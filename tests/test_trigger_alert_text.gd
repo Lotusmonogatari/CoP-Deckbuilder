@@ -13,7 +13,10 @@ func test_every_alert_key_has_a_text_row() -> void:
 
 
 func test_every_alert_gamestate_raises_is_in_the_table() -> void:
-	var source := FileAccess.get_file_as_string("res://scripts/autoload/GameState.gd")
+	var source := ""   # the alerts are raised by the run scripts (they left GameState.gd in the 2026-12-23 split)
+	for file: String in DirAccess.get_files_at("res://scripts/run"):
+		if file.ends_with(".gd"):
+			source += FileAccess.get_file_as_string("res://scripts/run/" + file)
 	var pattern := RegEx.new()
 	pattern.compile('"kind": "([a-z_]+)", "edge": "([a-z]+)"')
 	var found := 0

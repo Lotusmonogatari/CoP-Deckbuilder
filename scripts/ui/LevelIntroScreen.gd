@@ -108,7 +108,7 @@ func _ready() -> void:
 	ConversationStyles.dress(_name_label, [_support_button, _oppose_button], _continue_button)
 
 	var lid := str(GameState.level_runner.level.get("level_id", "")) \
-		if GameState.is_in_level() else level_id
+		if RunLevel.is_in_level(GameState) else level_id
 	_cues = LevelIntroCues.resolve(DataDB.level_intros, lid, GameState.staff_hired, DataDB.staff)
 	# What the level is for speaks first (2026-11-04, Cameron): from the staff
 	# member in the level's Purpose Speaker role, the first hired staff member,
@@ -275,7 +275,7 @@ func _on_lean_chosen(lean: String) -> void:
 	var magnitude := Levers.whole("lean_party_support_delta")
 	var delta := BillLean.party_support_delta(own_position, lean, magnitude)
 	if delta != 0:
-		GameState.apply_floor_vote_favorability({own_party_name: delta},
+		RunParties.apply_floor_vote_favorability(GameState, {own_party_name: delta},
 			Text.say("record.cause_lean", {"bill": str(_bill.get("bill_name", ""))}))
 
 	_lean_row.visible = false
@@ -291,7 +291,7 @@ func _on_lean_chosen(lean: String) -> void:
 
 func _on_continue() -> void:
 	Haptics.confirm()
-	if not GameState.is_in_level():
+	if not RunLevel.is_in_level(GameState):
 		get_tree().quit()
 		return
 	SceneChange.to(get_tree(), StageRouting.scene_for(GameState.level_runner.current_stage()))

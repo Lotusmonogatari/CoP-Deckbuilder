@@ -111,7 +111,7 @@ func test_the_minister_of_agriculture_whips_every_player_by_name() -> void:
 
 func test_a_party_with_no_line_is_never_whipped_and_the_scene_is_marked_done() -> void:
 	var bill: Dictionary = DataDB.floor_votes["BI52"]
-	var own := GameState.own_party_id()
+	var own := RunParties.own_party_id(GameState)
 	var saved := ""
 	for position: Dictionary in bill["positions"]:
 		if str(position["party_id"]) == own:

@@ -140,23 +140,23 @@ func test_the_real_ticker_has_a_line_for_each_story() -> void:
 func test_a_patron_vote_turns_the_assist_into_news_and_spends_it() -> void:
 	GameState.booster_standing["BO05"] = 55
 	assert_true(RunPatron.start_patron_level(GameState, "PB051"))
-	GameState.add_won_over("PT04", 1)
-	GameState.add_worked_against("PT02", 1)
+	RunLevel.add_won_over(GameState, "PT04", 1)
+	RunLevel.add_worked_against(GameState, "PT02", 1)
 	while GameState.level_runner.current_stage().get("mode", "") != "Vote":
-		GameState.finish_stage(LevelRunner.WON)
+		RunLevel.finish_stage(GameState, LevelRunner.WON)
 	var level_id := str(GameState.patron_runtime["level"]["level_id"])
 	var engine := FloorVoteEngine.new()
 	assert_true(engine.setup({"bill": DataDB.get_floor_vote(level_id), "player_party": str(DataDB.player.get("party", "")),
 			"assist": GameState.bill_assist}))
 	var result := engine.choose("Yes")
-	GameState.record_floor_vote(engine.bill(), result, "Yes")
+	RunParties.record_floor_vote(GameState, engine.bill(), result, "Yes")
 	assert_true(GameState.active_news().has("visit_success"))
 	assert_true(GameState.active_news().has("lobbyist_work"))
 	assert_true(BillAssist.is_empty(GameState.bill_assist), "spent with the vote")
 
 
 func test_the_assist_and_the_news_survive_a_save() -> void:
-	GameState.add_won_over("PT04", 2)
+	RunLevel.add_won_over(GameState, "PT04", 2)
 	GameState.record_news("lobbyist_work")
 	var saved := GameState.to_save()
 	GameState.start_new_run("PC01")

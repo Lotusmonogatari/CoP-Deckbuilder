@@ -57,7 +57,7 @@ func _run() -> void:
 	_expect(briefing.visible, "the choice opens the briefing again")
 	await _click(briefing.find_child("Confirm", true, false))
 	await get_tree().create_timer(0.8).timeout
-	_expect(GameState.is_in_level(), "Go in starts the level")
+	_expect(RunLevel.is_in_level(GameState), "Go in starts the level")
 	_expect(WeekCalendar.hours_left(GameState.calendar, RunCalendar.calendar_config(GameState)) < hours_before
 		or EventEngine.hours_of(event) == 0, "and the event's hours are spent")
 	_finish()

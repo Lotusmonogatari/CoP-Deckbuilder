@@ -27,8 +27,8 @@ func _run() -> void:
 	GameState.whip_locks = {}
 	var scene := DecisionScenes.find(DataDB.decision_scenes, "DS07")
 	var picked := RunScenes.whip_pick_for(GameState, scene)
-	var role := WhipPick.role_for(GameState.party_support_effective(), DataDB.rules.get("whip_bands", {}))
-	print("  Party support %d -> the %s band -> %s" % [GameState.party_support_effective(), role, picked])
+	var role := WhipPick.role_for(RunParties.party_support_effective(GameState), DataDB.rules.get("whip_bands", {}))
+	print("  Party support %d -> the %s band -> %s" % [RunParties.party_support_effective(GameState), role, picked])
 	_expect(not picked.is_empty(), "the party support picks a whip")
 	var line := RunScenes.whip_line(GameState, scene)
 	_expect(not line.is_empty(), "the player's party has a line on the final bill")
@@ -47,7 +47,7 @@ func _run() -> void:
 	_expect(briefing.visible, "Continue opens the fight's briefing")
 	await _click(briefing.find_child("Confirm", true, false))
 	await get_tree().create_timer(0.9).timeout
-	_expect(GameState.is_in_level(), "Go in begins the fight")
+	_expect(RunLevel.is_in_level(GameState), "Go in begins the fight")
 	var screen := get_tree().current_scene
 	_expect(screen.get("engine") != null, "the battle screen is up")
 	if screen.get("engine") == null:
@@ -78,7 +78,7 @@ func _run() -> void:
 	# The final vote, with the lock.
 	DataDB.register_runtime_level(DecisionScenes.ad_hoc_level("vote", "BI52", "Joining the CPTPP", "Capitol"))
 	var runner := LevelRunner.new(BattleSetup.expand_level(DataDB.get_level("DSL_vote_BI52")))
-	GameState.begin_level(runner)
+	RunLevel.begin_level(GameState, runner)
 	get_tree().change_scene_to_file(StageRouting.scene_for(runner.current_stage()))
 	await get_tree().process_frame
 	await get_tree().create_timer(0.7).timeout

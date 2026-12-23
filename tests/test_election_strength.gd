@@ -82,8 +82,8 @@ func test_a_week_end_in_the_game_moves_the_stock() -> void:
 
 func test_earned_xp_is_still_counted_but_no_longer_feeds_election_strength() -> void:
 	var before := GameState.xp_earned_total
-	GameState._move_xp(100)
-	GameState._move_xp(-40)
+	RunMeta._move_xp(GameState, 100)
+	RunMeta._move_xp(GameState, -40)
 	assert_eq(GameState.xp_earned_total, before + 100, "the lifetime total is still kept (and saved)")
 	GameState.xp -= 60
 	assert_false(GameState.election_inputs().has("xp_earned"), "strength reads campaign capital now")

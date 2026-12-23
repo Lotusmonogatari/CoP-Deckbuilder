@@ -53,7 +53,7 @@ static func profile_rows(staff_id: String) -> Array[Control]:
 	rows.append(bar(loyalty))
 	# Whether this week's wage will be late, and what mentoring does about it (a tester's report, 2026-12-23: no sign of late pay).
 	var mentored := bool(GameState.staff_mentored.get(staff_id, false))
-	if GameState.staff_wage_at_risk(staff_id):
+	if RunStaffHire.staff_wage_at_risk(GameState, staff_id):
 		rows.append(UiKit.line(Text.say("staff.wage_at_risk_mentored" if mentored else "staff.wage_at_risk",
 			{"count": Levers.whole("staff_loyalty_missed_penalty")})))
 	elif mentored:

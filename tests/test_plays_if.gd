@@ -151,12 +151,12 @@ func test_a_real_bill_level_with_the_whip_stage_runs_end_to_end() -> void:
 	var level := {}
 	for candidate: Dictionary in DataDB.levels:
 		var bill := DataDB.get_floor_vote(str(candidate["level_id"]))
-		if not bill.is_empty() and not WhipPick.party_line(bill, GameState.own_party_id()).is_empty():
+		if not bill.is_empty() and not WhipPick.party_line(bill, RunParties.own_party_id(GameState)).is_empty():
 			level = candidate.duplicate(true)
 			break
 	assert_false(level.is_empty(), "a bill level where the player's party has a line")
 	var level_id := str(level["level_id"])
-	var line := WhipPick.party_line(DataDB.get_floor_vote(level_id), GameState.own_party_id())
+	var line := WhipPick.party_line(DataDB.get_floor_vote(level_id), RunParties.own_party_id(GameState))
 	# The level's first stage is replaced by the whip fight, the rest follow; the stage row gets the condition for this test.
 	var row := DataDB.get_stage("ST290")
 	var had: Variant = row.get("plays_if")

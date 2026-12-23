@@ -159,9 +159,9 @@ func _start_trade_level() -> String:
 		# A level may now carry the member visit (half of two-part levels): decline it,
 		# which passes its two stages with nothing earned, so these tests see the trade alone.
 		if str(GameState.level_runner.current_stage().get("stage_id", "")) == MpVisit.VISIT_STAGE:
-			GameState.skip_member_visit()
+			RunLevel.skip_member_visit(GameState)
 		else:
-			GameState.finish_stage(LevelRunner.WON)
+			RunLevel.finish_stage(GameState, LevelRunner.WON)
 	return id
 
 
@@ -272,13 +272,13 @@ func test_a_flagship_trade_costs_one_seat_without_agreement() -> void:
 
 func test_a_lobbyist_story_runs_after_the_vote_when_they_worked_against_you() -> void:
 	var id := _start_trade_level()
-	GameState.add_worked_against("PT05", 1)
+	RunLevel.add_worked_against(GameState, "PT05", 1)
 	while GameState.level_runner.current_stage().get("mode", "") != "Vote":
-		GameState.finish_stage(LevelRunner.WON)
+		RunLevel.finish_stage(GameState, LevelRunner.WON)
 	var level_id := str(GameState.patron_runtime["level"]["level_id"])
 	var engine := FloorVoteEngine.new()
 	engine.setup({"bill": DataDB.get_floor_vote(level_id), "player_party": str(DataDB.player.get("party", "")), "assist": GameState.bill_assist})
-	GameState.record_floor_vote(engine.bill(), engine.choose("Yes"), "Yes")
+	RunParties.record_floor_vote(GameState, engine.bill(), engine.choose("Yes"), "Yes")
 	assert_true(GameState.active_news().has("lobbyist_work"))
 	assert_true(id != "")
 

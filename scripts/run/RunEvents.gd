@@ -45,12 +45,12 @@ static func start_event(gs: Node, event_id: String) -> bool:
 	var cost_funds := int(event.get("cost_funds", 0)) if event.get("cost_funds") != null else 0
 	var cost_xp := int(event.get("cost_xp", 0)) if event.get("cost_xp") != null else 0
 	gs._links_suspended = true
-	gs._under_cause(Text.say("record.cause_event"), func() -> void:
+	RunMeta._under_cause(gs, Text.say("record.cause_event"), func() -> void:
 		if cost_funds > 0:
-			gs._apply_meta_reward("Funds", -cost_funds))
+			RunMeta._apply_meta_reward(gs, "Funds", -cost_funds))
 	gs._links_suspended = false
 	if cost_xp > 0:
-		gs._move_xp(-cost_xp)
+		RunMeta._move_xp(gs, -cost_xp)
 	return true
 
 
@@ -93,12 +93,12 @@ static func apply_event_choice(gs: Node, event_id: String, letter: String, deleg
 	var fit := StaffTasks.STRONG
 	var delegate_blocks := 0
 	if not delegate_role.is_empty():
-		var found: Dictionary = gs.hired_member(delegate_id)
+		var found: Dictionary = RunStaffHire.hired_member(gs, delegate_id)
 		if delegate_id.is_empty() or found.is_empty():
 			return {"ok": false}
 		RunStaffDay.staff_ensure_day(gs)
 		delegate_blocks = event_delegate_blocks(gs, event, chosen)
-		if gs.staff_blocks_left(delegate_id) < delegate_blocks:
+		if RunStaffHire.staff_blocks_left(gs, delegate_id) < delegate_blocks:
 			return {"ok": false}
 		fit = StaffTasks.delegate_fit(delegate_role, str(found["role"]), RunStaffPay.staff_loyalty_of(gs, delegate_id))
 		if fit == StaffTasks.STRONG:
@@ -113,24 +113,24 @@ static func apply_event_choice(gs: Node, event_id: String, letter: String, deleg
 	var cause := Text.say("record.cause_event")
 	if price > 0:
 		gs._links_suspended = true
-		gs._under_cause(cause, func() -> void: gs._apply_meta_reward("Funds", -price))
+		RunMeta._under_cause(gs, cause, func() -> void: RunMeta._apply_meta_reward(gs, "Funds", -price))
 		gs._links_suspended = false
 	var meta_columns := {"funds_delta": "Funds", "constituency_delta": "Constituency support",
 		"reputation_delta": "Reputation", "party_support_delta": "Party support"}
 	for column: String in meta_columns.keys():
-		var rolled := StaffTasks.delegate_gain(gs._roll_range(chosen.get(column)), fit)
+		var rolled := StaffTasks.delegate_gain(RunMeta._roll_range(gs, chosen.get(column)), fit)
 		if rolled == 0:
 			continue
 		var variable: String = meta_columns[column]
-		gs._under_cause(cause, func() -> void: gs._apply_meta_reward(variable, rolled))
+		RunMeta._under_cause(gs, cause, func() -> void: RunMeta._apply_meta_reward(gs, variable, rolled))
 		lines.append(Text.say("event.effect_line", {"name": variable,
 			"change": Phrase.meta_amount(variable, rolled, true)}))
-	var xp_rolled := StaffTasks.delegate_gain(gs._roll_range(chosen.get("xp_delta")), fit)
+	var xp_rolled := StaffTasks.delegate_gain(RunMeta._roll_range(gs, chosen.get("xp_delta")), fit)
 	if xp_rolled != 0:
-		gs._move_xp(xp_rolled)
+		RunMeta._move_xp(gs, xp_rolled)
 		lines.append(Text.say("event.effect_line", {"name": Text.say("pc.name"), "change": "%+d" % xp_rolled}))
 	for meter: String in ["district", "national"]:
-		var meter_rolled := StaffTasks.delegate_gain(gs._roll_range(chosen.get(meter + "_delta")), fit)
+		var meter_rolled := StaffTasks.delegate_gain(RunMeta._roll_range(gs, chosen.get(meter + "_delta")), fit)
 		if meter_rolled == 0:
 			continue
 		RunAwareness.apply_delta(gs, meter, meter_rolled)
@@ -139,7 +139,7 @@ static func apply_event_choice(gs: Node, event_id: String, letter: String, deleg
 
 	# A negative Dues change writes down the balance carried over from an
 	# unpaid week (never below nothing); a positive one is ignored.
-	var dues_rolled: int = gs._roll_range(chosen.get("dues_delta"))
+	var dues_rolled: int = RunMeta._roll_range(gs, chosen.get("dues_delta"))
 	if dues_rolled < 0 and gs.dues_balance > 0:
 		var cleared := mini(-dues_rolled, gs.dues_balance)
 		gs.dues_balance -= cleared
@@ -150,7 +150,7 @@ static func apply_event_choice(gs: Node, event_id: String, letter: String, deleg
 	if rewards is Array and not (rewards as Array).is_empty():
 		var before: Variant = gs._cause
 		gs._cause = cause
-		chips = gs._effect_chips(gs._apply_reward_entries(_delegated_rewards(gs, rewards as Array, fit)))
+		chips = RunMeta._effect_chips(gs, RunMeta._apply_reward_entries(gs, _delegated_rewards(gs, rewards as Array, fit)))
 		gs._cause = before
 
 	var revealed := ""
@@ -190,7 +190,7 @@ static func apply_event_choice(gs: Node, event_id: String, letter: String, deleg
 	if not scene.is_empty():
 		lines.append_array(RunCampaign._campaign_scene_answered(gs, scene, chosen, letter))
 	lines.append_array(_apply_event_links(gs, chosen, delegate_id))
-	gs.check_crisis_triggers()
+	RunCrisis.check_crisis_triggers(gs)
 	return {"ok": true, "result_text": RunCampaign.fill_scene_text(gs, event_id, str(chosen.get("result_text", ""))), "lines": lines,
 		"chips": chips, "revealed": revealed, "hours": hours,
 		"starts_level": gs.event_choice_level(chosen)}
@@ -245,7 +245,7 @@ static func event_delegates(gs: Node, event: Dictionary, choice: Dictionary) -> 
 	var out: Array[Dictionary] = []
 	for member: Dictionary in RunStaffPay.staff_members(gs):
 		var id := str(member["staff_id"])
-		var left: int = gs.staff_blocks_left(id)
+		var left: int = RunStaffHire.staff_blocks_left(gs, id)
 		out.append({"staff_id": id, "name": str(DataDB.get_staff(id).get("name", id)), "role": str(member["role"]),
 			"fit": StaffTasks.delegate_fit(needed, str(member["role"]), RunStaffPay.staff_loyalty_of(gs, id)),
 			"left": left, "blocks": blocks, "refusal": "" if left >= blocks else Text.say("event.delegate_person_no_time", {"name": str(DataDB.get_staff(id).get("name", id))})})
