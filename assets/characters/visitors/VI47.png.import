@@ -15,9 +15,9 @@ dest_files=["res://.godot/imported/VI47.png-96a49f940d0ab8a0d2690a7f1c58221c.cte
 
 [params]
 
-compress/mode=0
+compress/mode=1
 compress/high_quality=false
-compress/lossy_quality=0.7
+compress/lossy_quality=0.9
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0
 compress/hdr_compression=1

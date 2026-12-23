@@ -1,0 +1,4 @@
+# OPTIONAL report-only lint tools (added 2026-12-23 with Cameron's go). Not needed by the game, the exporter or tools/verify.sh,
+# which is why they are kept out of requirements.txt. Install with: pip install -r tools/requirements-lint.txt
+gdtoolkit>=4.0     # gdlint: style and naming checks for the GDScript in scripts/ (tools/lint.sh)
+ruff>=0.5          # fast checker for the Python in tools/ and tests/ (tools/lint.sh)

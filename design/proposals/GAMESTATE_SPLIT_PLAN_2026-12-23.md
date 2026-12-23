@@ -1,0 +1,73 @@
+# Plan: shrinking `scripts/autoload/GameState.gd` (draft, waiting for Cameron's "go")
+
+**Nothing in this plan has been done.** It is over the 150-line rule, so it is outlined first.
+
+## The problem
+
+`GameState.gd` is **9,771 lines and 604 functions** (project rule: small files; gdlint's limit is 1,000). It is the run's single owner of state, which is right for an autoload, but it also holds the *logic* of 19 different systems. The pure rules already live in `scripts/rules/`; what is left in `GameState` is the glue that reads and writes the run's fields. That makes every change to staff, venues, events or the campaign touch the same huge file.
+
+## Where the lines are (from the file's own section banners)
+
+| Lines | Section | About |
+|---|---|---|
+| 1 to 378 | header, fields | state the run holds |
+| 379 to 736 | Crisis triggers | 358 |
+| 737 to 1183 | Saving | 447 |
+| 1184 to 1485 | Spending | 302 |
+| 1486 to 1623 | Staff wages and Loyalty | 138 |
+| 1624 to 2368 | Daily staff tasks | 745 |
+| 2369 to 2502 | Name awareness | 134 |
+| 2503 to 2833 | Rumor! and Scandal! | 331 |
+| 2837 to 3915 | The campaign | 1,079 |
+| 3916 to 4289 | Events | 374 |
+| 4290 to 5622 | Capitol venues | 1,333 |
+| 5623 to 5772 | Hosted events | 150 |
+| 5773 to 6201 | The week calendar | 429 |
+| 6202 to 6957 | The party whip's Directive | 756 |
+| 6958 to 7626 | Crisis triggers, lifetime tracking | 669 |
+| 7627 to 8760 | The inventory | 1,134 |
+| 8761 to 9030 | A bill level's stance | 270 |
+| 9031 to 9402 | Patron Bills | 372 |
+| 9403 to 9566 | The lobbyist trade | 164 |
+| 9567 to 9770 | Two offices | 204 |
+
+## The approach (no behavior change)
+
+1. Keep `GameState` as the one owner of the run's **fields** and of the save list (`_SAVED_FIELDS`), so saving, loading and every `GameState.something` call in screens and tests keep working.
+2. Move each section's **function bodies** into its own small script under `scripts/run/` (new folder), e.g. `RunVenues.gd`, `RunInventory.gd`, `RunCampaign.gd`. Each takes the run state as an argument; none is an autoload.
+3. Leave a **one-line forwarding function** in `GameState` for every public function that moves, so **no call site changes** in the first pass. `GameState` shrinks to fields, save, and forwards (an estimated 2,500 to 3,000 lines).
+4. A later, separate step can point screens at the new scripts directly and delete the forwards.
+
+## Phases (one section per phase, smallest first)
+
+| Phase | Section | Why this order |
+|---|---|---|
+| 0 | Safety net | Run the full gate once for a green baseline; note which tests cover each section (`tools/affected.py`) |
+| 1 | Lobbyist trade (164) | Small and self-contained; a pilot to prove the pattern |
+| 2 | Hosted events, Name awareness | Small |
+| 3 | Bill stance, Patron Bills, Two offices | Medium |
+| 4 | Events, Week calendar, Rumor! and Scandal! | Medium, more coupled to the week |
+| 5 | Staff (wages, daily tasks), Directive | Large, heavily tested |
+| 6 | Capitol venues, The campaign, The inventory | Largest; last |
+
+Each phase: move the section, run the tests that cover it (Quick tier), commit, and report. The full gate runs at the end of phases 0, 3 and 6.
+
+## Risks to decide on
+
+| Risk | Handling |
+|---|---|
+| A moved function reads a field by a name that a test sets directly | The forwards keep the same public names; the tests are the net |
+| Hidden callers by string (`call("name")`, signals in scenes) | `tools/code_shape.py` and a grep of `.tscn` files before each move |
+| Save compatibility | Fields and `_SAVED_FIELDS` do not move, so saves are unaffected |
+| Merge conflicts with content work | Content work touches the workbook, not these scripts |
+| Time and usage | Phases are independent; stop after any one |
+
+## What it buys
+
+Smaller files to read and to change, one system per file, tests that point at one script, and a starting point for the same treatment of `OfficeScreen.gd` (5,685 lines). It does not change what the game does.
+
+## Open questions for Cameron
+
+1. Is a no-behavior-change refactor of this size worth the usage now, or after the content freeze?
+2. Folder name `scripts/run/` (my suggestion) or another?
+3. Should the forwards stay permanently, or be removed in the later step?

@@ -4290,3 +4290,20 @@ Left for Cameron: the Ainu topics (TP67 to TP70) and the invented joint board; t
 ## 2026-12-23: BI74 wording, new character art and the art list (draft)
 
 Cameron: "the old contract rule" in BI74 now reads "current contracting practice" (32 cells in the bill, Library text, ticker and cue tabs; the bill's title still says "Contract Rule"). Four uploaded opponent pictures merged and imported; the opponent art list is refreshed (`design/review/op_art_priority_2026-12-23.md`). The earlier full gate run stopped partway (its process ended with the session), so it still needs a clean run. Quick tier: content tests passed (1,197).
+
+## 2026-12-23: Character art imported lossy (q90), economy map refreshed, lint reports, two plans (draft)
+
+Cameron approved lossy import for character art after comparing a face crop at 100% (PNG source, q95, q90) and the two lowest-scoring portraits of a 150-file sample.
+
+| What | Detail |
+|---|---|
+| **Character art** | 933 `.import` files under `assets/characters/` changed from lossless (`compress/mode=0`, quality 0.7) to lossy at quality 0.9 (`compress/mode=1`). 92 files were already lossy at 0.9. No PNG was touched, so the change is reversible (set the mode back to 0). Cutout edges are unchanged (alpha difference 0 in the sample); median picture quality 40.8 dB, lowest 35.7 dB. |
+| **Size (measured with a data-pack export, not a phone build)** | Whole pack 585 MB to 306 MB. Nothing about pixel sizes changed. |
+| **Economy map** | `design/economy/` regenerated (it was out of date, which failed the gate's economy check); `tools/test_economy_map.py` passes. |
+| **`tools/code_shape.py`** | Report only: 6 files over 1,000 lines, 26 functions over 100 lines, 1 private function nothing mentions. Output in `design/review/code_shape_2026-12-23.md`. |
+| **`tools/lint.sh`** | Report only. `gdlint` (4,462 notes, mostly line length and member order; 10 unused arguments, 4 unused variables) and `ruff` on the Python tools. Optional packages in `tools/requirements-lint.txt`, kept out of `requirements.txt` so nothing else installs them. Not part of the gate. |
+| **Godot's own GDScript warnings** | Tried and dropped: they do not print in a headless run, only in the editor, so they cannot feed a report here. `project.godot` is unchanged. |
+| **Reference copy of four Godot skills** | `design/reference/awesome-gamedev-skills/` (Apache-2.0, unmodified, with `NOTICE`); deliberately not in `.claude/skills/`, which would load them into every session. |
+| **Plan** | `design/proposals/GAMESTATE_SPLIT_PLAN_2026-12-23.md`: shrinking `GameState.gd` (9,771 lines); waiting for Cameron's go. |
+
+Checks: Quick tier. `test_art_scheme`, `test_character_codex`, `test_area_characters`, `tools/test_economy_map.py` pass. Not run: the full gate, a click test with the new art, a real phone. Not done yet: icon size cap, unused-asset audit, size budgets in `texture_report.py`.

@@ -240,3 +240,4 @@ How the code is organised (autoloads, the rules-versus-screens split, the battle
 - Mentoring and pep talks cost more each use; Wave 1 topic package imported and improved: TP54 to TP57, LV197 to LV200 (2026-12-23, Cameron; branch `claude/clever-goodall-aagrc8`)
 - Wave 2 topic package imported: TP58 to TP61, LV201 to LV204; six accusers became opponents OP148 to OP153 (2026-12-23, Cameron; branch `claude/clever-goodall-aagrc8`)
 - Waves 3 and 4 imported: TP62 to TP70, LV205 to LV217, BI71 to BI74; opponents OP154 to OP159 (2026-12-23, Cameron; branch `claude/clever-goodall-aagrc8`)
+- BI74 wording, character art imported lossy at q90 (pack 585 MB to 306 MB), economy map refreshed, `tools/code_shape.py` and `tools/lint.sh`, GameState split plan (2026-12-23, Cameron; branch `claude/clever-goodall-aagrc8`)
