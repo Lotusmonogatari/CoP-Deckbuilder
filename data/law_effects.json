@@ -5104,6 +5104,10 @@
       {
         "target": "BO26",
         "delta": -3
+      },
+      {
+        "target": "BO23",
+        "delta": -3
       }
     ],
     "constituency_support": null,
@@ -5136,6 +5140,10 @@
       },
       {
         "target": "BO26",
+        "delta": 3
+      },
+      {
+        "target": "BO23",
         "delta": 3
       }
     ],

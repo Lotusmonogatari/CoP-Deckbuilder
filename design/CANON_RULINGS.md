@@ -223,3 +223,8 @@ Cameron approved items 1 to 5 of the BI53 to BI68 Canon Questions workbook ("1-5
 ## 13. Nanbu Myōtangaki Collective (Cameron, 2026-12-18)
 
 - Myōtangaki is about **persimmons**: the Nanbu Myōtangaki Collective (owner Fey Ishigani, VI197) grows and sells persimmons. VI197's questions now say so.
+
+## 14. The passenger ferry topic (Cameron, 2026-12-23)
+
+- The island in the ferry topic (TP44, LV185) is **Kunashiri Island**, in Chishima prefecture. It is not one of BI61's islands (Rishiri and Rebun).
+- Open: lines in BI09 (OC6086, OC6092, PL4600, PL4601, PL4609) already speak of a ferry to Kunashiri, while TP44's lines say there is no regular crossing. Cameron to say which is right.

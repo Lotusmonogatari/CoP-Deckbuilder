@@ -1,15 +1,12 @@
 # Open drafts for Cameron (2026-12-23)
 
-**Summary:** 12 items need you, and 5 from the old list turned out to be settled. Items 1 to 4 are quick; 5 to 8 need a read; 9 to 12 can wait.
+**Summary:** 9 items need you. Items 3 and 9 are quick; 5 to 8 need a read; 10 to 12 can wait. You answered 1, 2, 3 and 4 on 2026-12-23 (below); 3 left one follow-up.
 
 ## Needs your answer
 
 | # | Item | What it is today | I'd suggest |
 |---|---|---|---|
-| 1 | BI74's title | "Regulation Ending the Hospital Cleaning Contract Rule". You changed the wording inside to "current contracting practice", but not the title. | "Regulation on Direct Hiring of Hospital Cleaners" |
-| 2 | BI71 and the Taxpayers' Alliance | Listed as an opponent, and the note says taxpayer groups react, but passing or failing the bill never moves it. | Give it the same ±3 as the Consumer Advocacy Network |
-| 3 | The ferry's island (TP44, LV185) | Only "the northern island". Rishiri and Rebun have their own ferry bill (BI61). | Leave it unnamed |
-| 4 | Library placeholders LD01 and LD03 | "Placeholder text.", hidden from players. The real platforms and histories exist. | Delete both |
+| 3 | Is there already a ferry to Kunashiri? | You named Kunashiri as the ferry topic's island. BI09's lines already mention a ferry there ("The ferry to Kunashiri is the islands' lifeline! I'm voting to keep it running!"), but the topic says islanders wait for whatever boat comes. | An irregular boat runs today and the topic is about a dependable one: no lines need to change |
 | 5 | Ainu co-management (TP67, LV210) | Invents a joint board shared by Ainu communities and the ministry; 20 rows of lines mention it. TP68 to TP70 (rangers, craft label, reporters) invent smaller programs. | Read TP67 first, then keep or change it |
 | 6 | Gaps in the amendments (BI71 to BI74) | They never say which visits, which towns, who publishes costs, or what the report must find. Opponents press on this. | Leave the gaps: they are honest weak points to argue about |
 | 7 | BI74's amendment lines | They assume the hospital pay scale still applies when a hospital chooses direct hiring. | Confirm |
@@ -36,6 +33,15 @@
 |---|---|
 | EV153 | "The Chamber of Commerce has called the idea overdue, and reporters outside the hall want your answer, and your party wants to meet right after." |
 | EV154 | "If you say no, they will find another voice, and the port towns, the Chamber of Commerce and the Consumer Advocacy Network will notice." |
+
+## Answered on 2026-12-23
+
+| # | Item | Your answer |
+|---|---|---|
+| 1 | BI74's title | "Regulation on Direct Hiring of Hospital Cleaners" |
+| 2 | BI71 and the Taxpayers' Alliance | −3 if the bill passes, +3 if it fails |
+| 3 | The ferry's island | Kunashiri Island |
+| 4 | Library placeholders LD01 and LD03 | Kept, still hidden |
 
 ## Already settled
 

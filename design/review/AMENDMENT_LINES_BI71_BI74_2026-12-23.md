@@ -748,7 +748,7 @@ Side: For and Against argue about the bill, Ally is a demanding friend. Every li
 |  |  |  | Has the member heard that I want this trial to fail? How flattering, when the committee will be the one writing the report. |
 |  |  |  | I have only the warmest wishes for the regulation. That is why I would like it kept somewhere small, where we can all watch over it. |
 
-## BI74: Regulation Ending the Hospital Cleaning Contract Rule
+## BI74: Regulation on Direct Hiring of Hospital Cleaners
 
 **The amendment:** The amendment makes direct hiring an option for each public hospital, writes training and isolation warnings into every cleaning contract, and requires costs to be published before the phase-in.
 

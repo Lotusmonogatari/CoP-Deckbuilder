@@ -4410,3 +4410,5 @@ Cameron: parties shouldn't reference their own name. Fourteen Floor Vote Party P
 ## 2026-12-23: Open drafts gathered for review (draft)
 
 `design/review/OPEN_DRAFTS_2026-12-23.md` lists what waits for Cameron, with a suggestion for each, and what turned out to be settled; `design/review/AMENDMENT_LINES_BI71_BI74_2026-12-23.md` holds every Amendment Debate line by bill, with its workbook ID. `test_decision_scenes.gd` now leaves a fresh run behind it, so `test_inventory.gd` no longer fails after it. No game rule changed.
+
+Cameron's first answers, applied the same day: BI74 is now the "Regulation on Direct Hiring of Hospital Cleaners" (its level, two rooms and Library title too); the Taxpayers' Alliance moves with BI71's result (−3 passed, +3 failed; LW144, LW145); the ferry topic's island is Kunashiri (TP44, LV185); LD01 and LD03 stay.

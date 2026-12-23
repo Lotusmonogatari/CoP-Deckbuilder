@@ -474,8 +474,8 @@
   },
   {
     "topic_id": "TP44",
-    "name": "A Passenger Ferry to the Northern Island",
-    "description": "Whether the state should fund a regular passenger ferry to the northern island.",
+    "name": "A Passenger Ferry to Kunashiri Island",
+    "description": "Whether the state should fund a regular passenger ferry to Kunashiri Island.",
     "room": "Hearing",
     "stakeholders_override": "BO04+; BO07+; BO22-; BO23-",
     "case_for": "A regular ferry ties the island to the mainland for work, care and trade.",
