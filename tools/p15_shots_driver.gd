@@ -30,20 +30,20 @@ func _run() -> void:
 		var next := RunScenes.next_activation(GameState)
 		var runner := LevelRunner.new(BattleSetup.expand_level(next["level"] as Dictionary))
 		RunScenes.finish_activation(GameState, str((next["level"] as Dictionary)["level_id"]))
-		GameState.begin_level(runner)
+		RunLevel.begin_level(GameState, runner)
 		get_tree().change_scene_to_file(StageRouting.scene_for(runner.current_stage()))
 		await get_tree().create_timer(1.2).timeout
 		await _shot("%s_whip_stage_first_turn" % style)
-		GameState.abandon_level()
+		RunLevel.abandon_level(GameState)
 		_fresh_state()
 		GameState.whip_locks = {"BI52": [{"choice": "Yes", "by": "OP133", "scene_id": "DS07"}]}
 		DataDB.register_runtime_level(DecisionScenes.ad_hoc_level("vote", "BI52", "Joining the CPTPP", "Capitol"))
 		var vote_runner := LevelRunner.new(BattleSetup.expand_level(DataDB.get_level("DSL_vote_BI52")))
-		GameState.begin_level(vote_runner)
+		RunLevel.begin_level(GameState, vote_runner)
 		get_tree().change_scene_to_file(StageRouting.scene_for(vote_runner.current_stage()))
 		await get_tree().create_timer(1.0).timeout
 		await _shot("%s_floor_vote_locked" % style)
-		GameState.abandon_level()
+		RunLevel.abandon_level(GameState)
 	SaveManager.delete_save()
 	get_tree().quit(0)
 

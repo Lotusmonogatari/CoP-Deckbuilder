@@ -116,7 +116,7 @@ func _fresh_run(awaiting: bool = false) -> void:
 	GameState.calendar["hours"] = 5
 	GameState.time_units = 4 * 40 * 6
 	for id: String in ["SF04", "SF08"]:
-		GameState.hire_staff(id)
+		RunStaffHire.hire_staff(GameState, id)
 	GameState.staff_loyalty["SF04"] = 62
 	GameState.booster_standing["BO03"] = 50
 	GameState.inventory = {"SH04": 2, "SH37": 1, "SH38": 1}
@@ -125,7 +125,7 @@ func _fresh_run(awaiting: bool = false) -> void:
 	var package := UiStyles.package_for(style, DataDB.cosmetic_packages)
 	if not package.is_empty():
 		GameState.owned_cosmetic_packages.append(str(package["package_id"]))
-		GameState.equip_cosmetic(CosmeticPieces.UI_STYLE, str(package["package_id"]))
+		RunPurchases.equip_cosmetic(GameState, CosmeticPieces.UI_STYLE, str(package["package_id"]))
 	UiStyle.forget()
 	Layout.apply_ui_style()
 	GameState.promises.append({"id": "P1", "kind": Promises.PROMISE_ITEM, "item_id": "SH04", "for_org": "BO10",
@@ -170,7 +170,7 @@ func _close_all(root: Node) -> void:
 ## One campaign screen in a skin: the Rules switch is set, the Campaign Office opened (and the Banners date's calendar), then the screen shown.
 func _campaign_screen(office: Node, skin: String, which: String) -> void:
 	DataDB.rules["campaign_skin"] = skin
-	GameState.open_venue("VN10")
+	RunPurchases.open_venue(GameState, "VN10")
 	GameState.office_location = Offices.DISTRICT
 	GameState.campaign_howto_seen = true
 	GameState.campaign_fund = 1200000
@@ -403,7 +403,7 @@ func _sweep_shape(size: Vector2i) -> void:
 	await _check("F01_week_end_popup", scene)
 	_fresh_run()
 	GameState.meta["Constituency support"] = 15
-	GameState.check_crisis_triggers()
+	RunCrisis.check_crisis_triggers(GameState)
 	for id: String in GameState.special_levels.keys():
 		GameState.special_levels[id] = {"armed_at": -100000}
 	GameState.special_forced = true
@@ -415,11 +415,11 @@ func _sweep_shape(size: Vector2i) -> void:
 	scene = await _load(StageRouting.LEVEL_INTRO_SCENE, size)
 	await _settle(0.8)
 	await _check("C01_level_intro_purpose", scene)
-	GameState.finish_stage(LevelRunner.WON)
+	RunLevel.finish_stage(GameState, LevelRunner.WON)
 	scene = await _load(StageRouting.TRANSITION_SCENE, size)
 	await _settle(1.0)
 	await _check("C05_stage_transition", scene)
-	GameState.end_level()
+	RunLevel.end_level(GameState)
 	_fresh_run()
 	_begin("LV66")
 	scene = await _load(StageRouting.LEVEL_INTRO_SCENE, size)
@@ -430,7 +430,7 @@ func _sweep_shape(size: Vector2i) -> void:
 		read.pressed.emit()
 		await _settle(0.3)
 		await _check("C03_read_the_bill", scene)
-	GameState.end_level()
+	RunLevel.end_level(GameState)
 	# --- rooms
 	_fresh_run()
 	_begin("LV04")
@@ -455,7 +455,7 @@ func _sweep_shape(size: Vector2i) -> void:
 	battle._play_card_now(str(battle.engine.state.hand[0]), [])
 	await _settle(1.2)
 	await _check("D10_loss_result", battle)
-	GameState.end_level()
+	RunLevel.end_level(GameState)
 	for pair: Array in [["E01_press_conference", "LV05"], ["E03_tv_debate", "LV91"], ["E05_office_hours", "LV86"]]:
 		_fresh_run()
 		_begin(str(pair[1]))
@@ -463,7 +463,7 @@ func _sweep_shape(size: Vector2i) -> void:
 		scene = await _load(scene_path, size)
 		await _settle(0.6)
 		await _check(str(pair[0]), scene)
-		GameState.end_level()
+		RunLevel.end_level(GameState)
 	_fresh_run()
 	GameState.booster_standing["BO03"] = 70
 	RunPatron.arm_patron_requests(GameState)
@@ -473,7 +473,7 @@ func _sweep_shape(size: Vector2i) -> void:
 		var got_visit := false
 		var got_trade := false
 		var guard := 0
-		while GameState.is_in_level() and guard < 14 and not (got_visit and got_trade):
+		while RunLevel.is_in_level(GameState) and guard < 14 and not (got_visit and got_trade):
 			guard += 1
 			var scene_path2 := StageRouting.scene_for(GameState.level_runner.current_stage())
 			if scene_path2 == StageRouting.VISIT_SCENE and not got_visit:
@@ -484,23 +484,23 @@ func _sweep_shape(size: Vector2i) -> void:
 				scene = await _load(scene_path2, size)
 				await _check("E08_lobbyist_trade", scene)
 				got_trade = true
-			GameState.finish_stage(LevelRunner.WON)
-		GameState.end_level()
+			RunLevel.finish_stage(GameState, LevelRunner.WON)
+		RunLevel.end_level(GameState)
 	_fresh_run()
 	_begin("LV66")
 	while str(GameState.level_runner.current_stage().get("mode", "")) != "Vote":
-		GameState.finish_stage(LevelRunner.WON)
+		RunLevel.finish_stage(GameState, LevelRunner.WON)
 	var vote := await _load(StageRouting.FLOOR_VOTE_SCENE, size)
 	await _settle(0.6)
 	await _check("E09_floor_vote_before", vote)
 	vote._on_vote("Yes")
 	await _settle(1.0)
 	await _check("E10_floor_vote_result", vote)
-	GameState.end_level()
+	RunLevel.end_level(GameState)
 
 
 func _begin(level_id: String) -> void:
-	GameState.begin_level(LevelRunner.new(BattleSetup.expand_level(DataDB.get_level(level_id))))
+	RunLevel.begin_level(GameState, LevelRunner.new(BattleSetup.expand_level(DataDB.get_level(level_id))))
 
 
 func _intro_to_lean(screen: Node) -> void:

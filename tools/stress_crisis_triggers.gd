@@ -1,5 +1,5 @@
 extends Node
-## Fuzzes GameState.finish_stage()'s crisis-trigger wiring: hundreds of
+## Fuzzes RunLevel.finish_stage()'s crisis-trigger wiring: hundreds of
 ## stage completions with randomized outcomes and meta swings, checking
 ## invariants after every single call rather than a few hand-picked
 ## scenarios. Prints PASS/FAIL and exits with a matching code, so it can be
@@ -52,7 +52,7 @@ func _run() -> void:
 		var jiban_before := int(GameState.meta["Constituency support"])
 		var party_before := int(GameState.meta["Party support"])
 
-		GameState.finish_stage(outcome, randi_range(0, 100), [], gaffe_caused, gaffes)
+		RunLevel.finish_stage(GameState, outcome, randi_range(0, 100), [], gaffe_caused, gaffes)
 
 		_check_invariants(i, jiban_before, party_before)
 
@@ -72,7 +72,7 @@ func _begin_level() -> void:
 			"opponents": [{"opp_id": "A"}],
 			"win_delta_yen": randi_range(-1000, 5000),
 		})
-	GameState.begin_level(LevelRunner.new({"level_id": "STRESS", "stages": stages}))
+	RunLevel.begin_level(GameState, LevelRunner.new({"level_id": "STRESS", "stages": stages}))
 
 
 func _check_invariants(i: int, jiban_before: int, party_before: int) -> void:

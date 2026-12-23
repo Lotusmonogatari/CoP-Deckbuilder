@@ -192,15 +192,15 @@ func _case_draw_loop() -> void:
 
 func _case_meta_overflow() -> void:
 	var before := GameState.meta.duplicate()
-	GameState._apply_meta_reward("Funds", 1000000000000)
+	RunMeta._apply_meta_reward(GameState, "Funds", 1000000000000)
 	var funds_high := int(GameState.meta["Funds"])
-	GameState._apply_meta_reward("Funds", -1000000000000)
+	RunMeta._apply_meta_reward(GameState, "Funds", -1000000000000)
 	var funds_low := int(GameState.meta["Funds"])
-	GameState._apply_meta_reward("Reputation", 99999)
+	RunMeta._apply_meta_reward(GameState, "Reputation", 99999)
 	var rep_high := int(GameState.meta["Reputation"])
-	GameState._apply_meta_reward("Reputation", -99999)
+	RunMeta._apply_meta_reward(GameState, "Reputation", -99999)
 	var rep_low := int(GameState.meta["Reputation"])
-	GameState._apply_meta_reward("Constituency support", 2147483647)
+	RunMeta._apply_meta_reward(GameState, "Constituency support", 2147483647)
 	var con := int(GameState.meta["Constituency support"])
 	_say("Funds +1e12 -> %d, -1e12 -> %d; Reputation +99999 -> %d, -99999 -> %d; Constituency +INT_MAX -> %d (was %s)" % [
 		funds_high, funds_low, rep_high, rep_low, con, before])
@@ -208,7 +208,7 @@ func _case_meta_overflow() -> void:
 
 func _case_funds_over_cap() -> void:
 	GameState.meta["Funds"] = 5000000   # above the 1,000,000 hard ceiling, set directly
-	GameState._apply_meta_reward("Funds", 1)
+	RunMeta._apply_meta_reward(GameState, "Funds", 1)
 	_say("Funds set to 5,000,000 directly, then +1 -> %d (hard ceiling in the Sanban tab: 1,000,000)" % int(GameState.meta["Funds"]))
 
 
@@ -224,11 +224,11 @@ func _case_lever_missing() -> void:
 func _case_crisis_simultaneous() -> void:
 	GameState.meta["Constituency support"] = 10
 	GameState.meta["Party support"] = 0
-	GameState.check_crisis_triggers()
+	RunCrisis.check_crisis_triggers(GameState)
 	var alerts := []
 	for a: Dictionary in GameState.pending_trigger_alerts:
 		alerts.append(str(a.get("kind")))
-	GameState.check_crisis_triggers()   # a second check must not fire again
+	RunCrisis.check_crisis_triggers(GameState)   # a second check must not fire again
 	var again := GameState.pending_trigger_alerts.size()
 	_say("alerts after first check: %s; total after second check: %d; special levels armed: %s" % [alerts, again, GameState.special_levels])
 

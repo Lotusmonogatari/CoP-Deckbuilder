@@ -124,7 +124,7 @@ func _venue(office: Node, which: String) -> Overlay:
 			# The Campaign Office (P20 phase B, 2026-11-26): its tabs, the letters picker, a result card, the Donate card and the four banners.
 			GameState.office_location = Offices.DISTRICT
 			office._apply_office_look()
-			GameState.open_venue("VN10")
+			RunPurchases.open_venue(GameState, "VN10")
 			GameState.meta["Funds"] = 600000
 			GameState.xp = 2000
 			GameState.campaign_fund = 1200000
@@ -332,15 +332,15 @@ func _run() -> void:
 		"newweek":
 			# The report that opens a new week, drawn from a staffed run with the dues unpaid so the attention block shows.
 			GameState.calendar = {"week": 9, "phase": "work", "hours": 40}
-			GameState.hire_staff("SF15")
+			RunStaffHire.hire_staff(GameState, "SF15")
 			GameState.meta["Funds"] = 0
 			office._go_home()
 			menu = office._new_week_panel
 		"weekend", "dayreport":
 			# The two end-of-period screens (2026-12-20): the End of Week card, and the staff's day report. Both draw from a staffed run.
 			GameState.calendar = {"week": 9, "phase": "work", "hours": 0}
-			GameState.hire_staff("SF15")
-			GameState.hire_staff("SF08")
+			RunStaffHire.hire_staff(GameState, "SF15")
+			RunStaffHire.hire_staff(GameState, "SF08")
 			GameState.booster_standing["BO18"] = 50
 			if parts[0] == "weekend":
 				GameState.calendar["hours"] = 40
@@ -436,7 +436,7 @@ func _popup(office: Node, kind: String) -> Overlay:
 			return office._campaign_card_panel
 		"moment", "momentstaff":
 			# A CAMPAIGN MOMENT! (P20 phase C): a colleague asks for money (EV131), or for a campaign staffer (EV132, with one hired).
-			GameState.open_venue("VN10")
+			RunPurchases.open_venue(GameState, "VN10")
 			GameState.campaign_fund = 400000
 			var party := DataDB.get_party(str(DataDB.player.get("party", "")))
 			GameState.scene_colleagues["DS22"] = CampaignMoments.pick_colleague(DataDB.opponents, party, 0.3)
@@ -452,7 +452,7 @@ func _popup(office: Node, kind: String) -> Overlay:
 					id = str(event.get("event_id", ""))
 					break
 			if kind == "moved":
-				GameState.hire_staff(str(DataDB.staff[0].get("staff_id", "")))
+				RunStaffHire.hire_staff(GameState, str(DataDB.staff[0].get("staff_id", "")))
 				GameState.office_location = Offices.CAPITOL
 				office._show_moved_card(id)
 				return office._moved_panel
@@ -515,7 +515,7 @@ func _popup(office: Node, kind: String) -> Overlay:
 			# popup:assigntask: a task icon's popup with the row of staff pictures to give it to (2026-12-03)
 			GameState.staff_recruitment_tier = 2
 			for staff_id: String in ["SF04", "SF08", "SF01"]:
-				GameState.hire_staff(staff_id)
+				RunStaffHire.hire_staff(GameState, staff_id)
 			GameState.calendar["week"] = 9
 			office._show_staff_assignments()
 			office._on_task_tapped(str(GameState.staff_day_pool[0]["uid"]))
@@ -537,7 +537,7 @@ func _popup(office: Node, kind: String) -> Overlay:
 			office._show_trigger_alerts_if_any()
 			return office.get_node("TriggerAlertPanel")
 		"resume":
-			GameState.begin_level(LevelRunner.new(BattleSetup.expand_level(DataDB.levels[0])))
+			RunLevel.begin_level(GameState, LevelRunner.new(BattleSetup.expand_level(DataDB.levels[0])))
 			office._show_resume_choice_if_in_level()
 			return office.get_node("ResumeChoicePanel")
 		"cosmetics":
@@ -649,6 +649,6 @@ func _seed_staff() -> void:
 	for i in roles.size():
 		var candidates := DataDB.get_staff_by_role(str(roles[i]))
 		if i < 3 and candidates.size() > 0:
-			GameState.hire_staff(str(candidates[0].get("staff_id", "")))
+			RunStaffHire.hire_staff(GameState, str(candidates[0].get("staff_id", "")))
 		if i == 0 and candidates.size() > 1:
-			GameState.hire_staff(str(candidates[1].get("staff_id", "")))
+			RunStaffHire.hire_staff(GameState, str(candidates[1].get("staff_id", "")))

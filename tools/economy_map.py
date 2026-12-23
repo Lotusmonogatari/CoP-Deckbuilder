@@ -316,7 +316,7 @@ def data_pass(model: dict, balance: dict) -> list:
                  "Amount": amount_text("per level won, range midpoint", st, stock, "levels that pay it"), "Inputs": "win_rate[+]; unlocked_levels[+]",
                  "Timing": "level", "Control": "passive", "Typical per week (h-eq)": weekly,
                  "Difficulty": win_pay if stock in ("funds", "xp") else "-",
-                 "Source": f"data/levels.json {column}; LevelBonus.preview, GameState._apply_level_bonus_win"})
+                 "Source": f"data/levels.json {column}; LevelBonus.preview, RunLevel._apply_level_bonus_win"})
     org_cols = [c for c in levels[0] if c.startswith("win_delta_bo")]
     mids = []
     for lv in levels:
@@ -347,13 +347,13 @@ def data_pass(model: dict, balance: dict) -> list:
                      "Difficulty": price if stock == "funds" else "-", "Source": f"data/shop.json {column}; GameState.buy_item"})
     r.add(**{"Mechanic type": "office", "Mechanic": "Marketplace purchase", "Stock": "items", "Class": "converter",
              "Amount": "GAINS an item: a stage bonus (energy, draw, gaffe cap, tier standing), a staff item, a coupon or a one-use gift",
-             "Inputs": "funds[+]; xp[+]", "Timing": "once", "Control": "chosen", "Source": "data/shop.json grants, staff_effect; GameState.use_item_in_stage",
+             "Inputs": "funds[+]; xp[+]", "Timing": "once", "Control": "chosen", "Source": "data/shop.json grants, staff_effect; RunInventory.use_item_in_stage",
              "Caps and limits": "stack_cap per item (default_consumable_stack_cap)"})
     caps = [num(i.get("funds_cap_increase")) for i in shop if num(i.get("funds_cap_increase"))]
     if caps:
         r.add(**{"Mechanic type": "office", "Mechanic": "Funds cap petition", "Stock": "funds", "Class": "multiplier",
                  "Amount": f"raises the Funds cap by {fmt(caps[0])}円 per purchase (SH13); the cap starts at funds_starting_cap",
-                 "Inputs": "xp[+]", "Timing": "once", "Control": "chosen", "Source": "data/shop.json funds_cap_increase; GameState.buy_funds_cap",
+                 "Inputs": "xp[+]", "Timing": "once", "Control": "chosen", "Source": "data/shop.json funds_cap_increase; RunInventory.buy_funds_cap",
                  "Caps and limits": "sanban Funds max 1,000,000円"})
 
     # Events.
@@ -386,7 +386,7 @@ def data_pass(model: dict, balance: dict) -> list:
     if st:
         r.add(**{"Mechanic type": "event", "Mechanic": "Event choice cost", "Stock": "funds", "Class": "sink",
                  "Amount": amount_text("per choice,", st, "funds"), "Timing": "once", "Control": "chosen",
-                 "Typical per week (h-eq)": -heq("funds", st[0] * uses * 0.25), "Source": "data/event_choices.json funds_cost; GameState.commitment_label"})
+                 "Typical per week (h-eq)": -heq("funds", st[0] * uses * 0.25), "Source": "data/event_choices.json funds_cost; RunInventory.commitment_label"})
     deltas = [delta_of(e.get("delta")) for c in choices for e in (c.get("rewards") or []) if target_stock(e.get("target", "")) == "org_standing"]
     deltas = [d for d in deltas if d is not None]
     st = stats(deltas)
@@ -399,7 +399,7 @@ def data_pass(model: dict, balance: dict) -> list:
     promises = sum(1 for c in choices if c.get("commitment"))
     r.add(**{"Mechanic type": "event", "Mechanic": "Promise kept or broken", "Stock": "org_standing", "Class": "faucet",
              "Amount": f"{promises} choices make a promise; kept pays promise_kept_standing, broken costs promise_broken_standing and promise_broken_reputation",
-             "Timing": "once", "Control": "chosen", "Source": "data/event_choices.json commitment; GameState.keep_promise, _break_overdue_promises"})
+             "Timing": "once", "Control": "chosen", "Source": "data/event_choices.json commitment; RunPromises.keep_promise, _break_overdue_promises"})
 
     # Venues.
     venues = load("venue_activities")
@@ -413,7 +413,7 @@ def data_pass(model: dict, balance: dict) -> list:
                      "Amount": amount_text("per use,", st, stock), "Timing": "day", "Control": "chosen",
                      "Typical per week (h-eq)": sign * heq(stock, st[0] * uses * 0.25),
                      "Caps and limits": f"per_day and per_week limits; about {uses:g} uses a week and a quarter of them paying this are DRAFT",
-                     "Source": f"data/venue_activities.json {column}; GameState.do_activity"})
+                     "Source": f"data/venue_activities.json {column}; RunVenues.do_activity"})
     st = stats([num(a.get("hours")) for a in venues if num(a.get("hours"))])
     if st:
         r.add(**{"Mechanic type": "venue", "Mechanic": "Venue activity", "Stock": "hours", "Class": "converter",
@@ -440,7 +440,7 @@ def data_pass(model: dict, balance: dict) -> list:
     if hire:
         r.add(**{"Mechanic type": "office", "Mechanic": "Hire staff", "Stock": "funds", "Class": "converter",
                  "Amount": "SPENDS " + amount_text("per hire,", hire, "funds"), "Timing": "once", "Control": "chosen",
-                 "Caps and limits": "staff slots (staff_slots_reputation_cost, staff_slots_maximum_purchases)", "Source": "data/staff.json hiring_cost_yen; GameState.hire_staff"})
+                 "Caps and limits": "staff slots (staff_slots_reputation_cost, staff_slots_maximum_purchases)", "Source": "data/staff.json hiring_cost_yen; RunStaffHire.hire_staff"})
         r.add(**{"Mechanic type": "office", "Mechanic": "Hire staff", "Stock": "staff", "Class": "converter",
                  "Amount": "GAINS a staff member: a Tier 0 reward, daily task work and Loyalty", "Inputs": "funds[+]", "Timing": "once",
                  "Control": "chosen", "Source": "data/staff.json tier_0_reward"})
@@ -452,7 +452,7 @@ def data_pass(model: dict, balance: dict) -> list:
                      "Timing": "once", "Control": "chosen", "Source": f"data/staff.json {column}"})
     r.add(**{"Mechanic type": "office", "Mechanic": "Staff upgrade", "Stock": "staff", "Class": "converter",
              "Amount": "GAINS a higher Staff Rank: a larger Tier reward, more task blocks and bonus", "Inputs": "funds[+]", "Timing": "once",
-             "Control": "chosen", "Source": "data/staff.json upgrade_cost_*; GameState.upgrade_staff_member"})
+             "Control": "chosen", "Source": "data/staff.json upgrade_cost_*; RunStaffHire.upgrade_staff_member"})
     tier_rewards = [delta_of(e.get("delta")) for s in staff for k in ("tier_0_reward", "tier_1_reward", "tier_2_reward") for e in (s.get(k) or [])
                     if isinstance(e, dict) and target_stock(e.get("target", "")) == "org_standing"]
     st = stats([d for d in tier_rewards if d is not None])
@@ -480,7 +480,7 @@ def data_pass(model: dict, balance: dict) -> list:
         if st:
             r.add(**{"Mechanic type": "office", "Mechanic": "Backing purchase", "Stock": stock, "Class": "converter",
                      "Amount": "SPENDS " + amount_text("per backing,", st, stock, "backings that cost it"), "Timing": "once", "Control": "chosen",
-                     "Caps and limits": "needs organization standing (required_standing 60); timed backings lapse", "Source": f"data/modifiers.json {column}; GameState.buy_modifier"})
+                     "Caps and limits": "needs organization standing (required_standing 60); timed backings lapse", "Source": f"data/modifiers.json {column}; RunPurchases.buy_modifier"})
     r.add(**{"Mechanic type": "office", "Mechanic": "Backing purchase", "Stock": "backings", "Class": "converter",
              "Amount": "GAINS a backing: a stage-start or card effect whose trigger organizations like the player",
              "Inputs": "reputation[+]; constituency[+]; funds[+]; org_standing[g: org_standing >= 60 | high | +]", "Timing": "once", "Control": "chosen",

@@ -74,7 +74,7 @@ func _run() -> void:
 	await get_tree().create_timer(0.5).timeout
 	_measure("Office > draft a bill")
 	# Battle (and its Details panel), a dilemma room, the Level Intro and its stance row.
-	GameState.begin_level(LevelRunner.new(BattleSetup.expand_level(DataDB.get_level("LV01"))))
+	RunLevel.begin_level(GameState, LevelRunner.new(BattleSetup.expand_level(DataDB.get_level("LV01"))))
 	await _go(StageRouting.BATTLE_SCENE)
 	await get_tree().create_timer(0.8).timeout
 	_measure("Battle")
@@ -86,8 +86,8 @@ func _run() -> void:
 	GameState.level_runner.finish_stage(LevelRunner.WON)
 	await _go(StageRouting.VISITOR_SCENE)
 	_measure("Office Hours (a dilemma)")
-	GameState.end_level()
-	GameState.begin_level(LevelRunner.new(BattleSetup.expand_level(DataDB.get_level("LV66"))))
+	RunLevel.end_level(GameState)
+	RunLevel.begin_level(GameState, LevelRunner.new(BattleSetup.expand_level(DataDB.get_level("LV66"))))
 	await _go(StageRouting.LEVEL_INTRO_SCENE)
 	_measure("Level Intro (first line)")
 	var screen := get_tree().current_scene
@@ -99,10 +99,10 @@ func _run() -> void:
 		await get_tree().process_frame
 	await get_tree().create_timer(0.3).timeout
 	_measure("Level Intro (stance)")
-	GameState.end_level()
-	GameState.begin_level(LevelRunner.new(BattleSetup.expand_level(DataDB.get_level("LV66"))))
+	RunLevel.end_level(GameState)
+	RunLevel.begin_level(GameState, LevelRunner.new(BattleSetup.expand_level(DataDB.get_level("LV66"))))
 	while str(GameState.level_runner.current_stage().get("mode", "")) != "Vote":
-		GameState.finish_stage(LevelRunner.WON)
+		RunLevel.finish_stage(GameState, LevelRunner.WON)
 	await _go(StageRouting.FLOOR_VOTE_SCENE)
 	await get_tree().create_timer(0.8).timeout
 	_measure("Floor Vote")
@@ -110,7 +110,7 @@ func _run() -> void:
 	vote.call("_on_vote", "Yes")
 	await get_tree().create_timer(0.8).timeout
 	_measure("Floor Vote result")
-	GameState.end_level()
+	RunLevel.end_level(GameState)
 	var out := OS.get_environment("AUDIT_OUT")
 	if out.is_empty():
 		out = "res://design/review/mc2t_targets.json"

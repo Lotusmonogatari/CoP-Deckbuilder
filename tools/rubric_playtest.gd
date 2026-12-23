@@ -102,7 +102,7 @@ func _new_run(player_id: String) -> void:
 
 
 func _own_party_id() -> String:
-	return GameState.own_party_id()
+	return RunParties.own_party_id(GameState)
 
 
 ## The player at full strength: every number the influence gate can read at
@@ -192,13 +192,13 @@ func _vote(bill: Dictionary, choice: String, meta: Dictionary, standing: Diction
 ## A level that can be finished without playing it: stages scored WON in turn.
 func _complete_level(level_id: String) -> void:
 	var runner := LevelRunner.new(BattleSetup.expand_level(DataDB.get_level(level_id)))
-	GameState.begin_level(runner)
+	RunLevel.begin_level(GameState, runner)
 	var guard := 0
-	while GameState.is_in_level() and guard < 20:
+	while RunLevel.is_in_level(GameState) and guard < 20:
 		guard += 1
-		if GameState.finish_stage(LevelRunner.WON):
+		if RunLevel.finish_stage(GameState, LevelRunner.WON):
 			break
-	GameState.end_level()
+	RunLevel.end_level(GameState)
 
 
 ## The Floor Vote levels, in order, as filler "levels" to complete.
@@ -247,7 +247,7 @@ func _section_a_new_game() -> void:
 
 		for party: Dictionary in DataDB.parties:
 			if VoteInfluence.gate_passed(DataDB.vote_influence_triggers,
-					GameState.effective_meta(), GameState.booster_standing,
+					RunParties.effective_meta(GameState), GameState.booster_standing,
 					int(DataDB.balance.get("vote_influence_default_threshold", 85)),
 					str(party.get("party_id", ""))):
 				gate_shut = false
@@ -286,20 +286,20 @@ func _b1_buying_backing() -> void:
 	GameState.meta["Funds"] = 500000
 	GameState.meta["Reputation"] = 100
 	GameState.meta["Constituency support"] = 100
-	var cold := GameState.buy_modifier("M05")
+	var cold := RunPurchases.buy_modifier(GameState, "M05")
 	var cold_refused := not cold.is_empty() and not GameState.owned_modifiers.has("M05")
 
 	GameState.booster_standing[booster] = needed - 1
-	var one_short := not GameState.buy_modifier("M05").is_empty()
+	var one_short := not RunPurchases.buy_modifier(GameState, "M05").is_empty()
 	GameState.booster_standing[booster] = needed
 	var before := GameState.meta.duplicate()
-	var accepted := GameState.buy_modifier("M05").is_empty() and GameState.owned_modifiers.has("M05")
+	var accepted := RunPurchases.buy_modifier(GameState, "M05").is_empty() and GameState.owned_modifiers.has("M05")
 	var costs := Ledger.modifier_costs(mod)
 	var cost_ok := true
 	for name: String in costs.keys():
 		if int(GameState.meta[name]) != int(before[name]) - int(costs[name]):
 			cost_ok = false
-	var twice := not GameState.buy_modifier("M05").is_empty()
+	var twice := not RunPurchases.buy_modifier(GameState, "M05").is_empty()
 	_check("B1", CRITICAL, cold_refused and one_short and accepted and cost_ok and twice,
 		"Backing is refused below the required standing, bought at it, charged the workbook cost, and not sold twice",
 		"M05 via %s needs %d (starts %d); costs %s" % [booster, needed,
@@ -376,7 +376,7 @@ func _b3_win_payouts() -> void:
 			var funds_before := int(GameState.meta["Funds"])
 			var jiban_before := int(GameState.meta["Constituency support"])
 			var xp_before := GameState.xp
-			GameState._pay_level_rewards()
+			RunLevel._pay_level_rewards(GameState)
 			var value := int(round(float(modifier.get("effect_value", 0))))
 			# An organisation-triggered backing pays only while that
 			# organisation's standing is at or above its number; an
@@ -429,35 +429,35 @@ func _b5_standing_moves() -> void:
 
 	_new_run(_protagonists[0])
 	var base := int(GameState.booster_standing["BO08"])
-	GameState.begin_level(LevelRunner.new(BattleSetup.expand_level(DataDB.get_level(_vote_level_ids()[0]))))
-	GameState.finish_stage(LevelRunner.WON, 0, ["BO08"], false, 0, ["BO09"], ["BO10"], ["BO11"])
+	RunLevel.begin_level(GameState, LevelRunner.new(BattleSetup.expand_level(DataDB.get_level(_vote_level_ids()[0]))))
+	RunLevel.finish_stage(GameState, LevelRunner.WON, 0, ["BO08"], false, 0, ["BO09"], ["BO10"], ["BO11"])
 	var got_pleased := int(GameState.booster_standing["BO08"]) - base
 	ok = ok and got_pleased == mini(step_please, cap)
 	lines.append("pleased %+d" % got_pleased)
 	ok = ok and int(GameState.last_booster_change.get("BO08", 0)) == got_pleased
-	GameState.end_level()
+	RunLevel.end_level(GameState)
 
 	_new_run(_protagonists[0])
 	var b9 := int(GameState.booster_standing["BO09"])
 	var b10 := int(GameState.booster_standing["BO10"])
 	var b11 := int(GameState.booster_standing["BO11"])
-	GameState.begin_level(LevelRunner.new(BattleSetup.expand_level(DataDB.get_level(_vote_level_ids()[0]))))
-	GameState.finish_stage(LevelRunner.WON, 0, [], false, 0, ["BO09"], ["BO10"], ["BO11"])
+	RunLevel.begin_level(GameState, LevelRunner.new(BattleSetup.expand_level(DataDB.get_level(_vote_level_ids()[0]))))
+	RunLevel.finish_stage(GameState, LevelRunner.WON, 0, [], false, 0, ["BO09"], ["BO10"], ["BO11"])
 	ok = ok and int(GameState.booster_standing["BO09"]) - b9 == -step_annoy
 	ok = ok and int(GameState.booster_standing["BO11"]) - b11 == -step_oppose
 	ok = ok and int(GameState.booster_standing["BO10"]) - b10 == -crush
 	lines.append("annoyed %+d, set back %+d, argued out %+d" % [
 		int(GameState.booster_standing["BO09"]) - b9, int(GameState.booster_standing["BO11"]) - b11,
 		int(GameState.booster_standing["BO10"]) - b10])
-	GameState.end_level()
+	RunLevel.end_level(GameState)
 
 	# Clamped to 0..100 and capped per stage.
 	_new_run(_protagonists[0])
 	GameState.booster_standing["BO08"] = 98
-	GameState.begin_level(LevelRunner.new(BattleSetup.expand_level(DataDB.get_level(_vote_level_ids()[0]))))
-	GameState.finish_stage(LevelRunner.WON, 0, ["BO08", "BO08"])
+	RunLevel.begin_level(GameState, LevelRunner.new(BattleSetup.expand_level(DataDB.get_level(_vote_level_ids()[0]))))
+	RunLevel.finish_stage(GameState, LevelRunner.WON, 0, ["BO08", "BO08"])
 	ok = ok and int(GameState.booster_standing["BO08"]) == 100
-	GameState.end_level()
+	RunLevel.end_level(GameState)
 	_check("B5", MAJOR, ok,
 		"Question results move organisation standing by the workbook amounts (please / annoy / set back / argue out), capped and clamped, and Your Record shows the change",
 		", ".join(lines))
@@ -470,11 +470,11 @@ func _b6_real_battle_pleasing() -> void:
 	var stage := DataDB.get_stage("ST04")
 	var level := {"level_id": "RUBRIC", "stage_1": "ST04"}
 	var runner := LevelRunner.new(BattleSetup.expand_level(level))
-	GameState.begin_level(runner)
+	RunLevel.begin_level(GameState, runner)
 	var config := BattleSetup.for_playtest_stage(runner.current_stage(), {}, GameState.meta)
 	if config.is_empty():
 		_note("B6", "Real press conference answered with real cards", "could not build the stage config")
-		GameState.end_level()
+		RunLevel.end_level(GameState)
 		return
 	config["seed"] = 4242
 	var engine := BattleEngine.new()
@@ -495,14 +495,14 @@ func _b6_real_battle_pleasing() -> void:
 		engine.end_turn()
 	var pleased := engine.pleased_boosters()
 	var before := GameState.booster_standing.duplicate()
-	GameState.finish_stage(LevelRunner.WON if engine.state.outcome == "win" else LevelRunner.LOST,
+	RunLevel.finish_stage(GameState, LevelRunner.WON if engine.state.outcome == "win" else LevelRunner.LOST,
 		0, pleased, false, 0, engine.displeased_boosters(), engine.crushed_opponent_boosters(),
 		engine.opposed_boosters())
 	var moved := 0
 	for booster_id: String in GameState.booster_standing.keys():
 		if int(GameState.booster_standing[booster_id]) != int(before[booster_id]):
 			moved += 1
-	GameState.end_level()
+	RunLevel.end_level(GameState)
 	_check("B6", MAJOR, pleased.is_empty() or moved > 0,
 		"A real %s fought with real cards: every organisation it pleased or annoyed has its standing changed afterwards" % str(stage.get("name_en", "ST04")),
 		"%d turns, outcome %s, pleased %s, annoyed %s, %d standings moved" % [turns, engine.state.outcome,
@@ -519,9 +519,9 @@ func _b7_party_backing() -> void:
 		GameState.meta["Party support"] = stored
 		for booster_id: String in GameState.booster_standing.keys():
 			GameState.booster_standing[booster_id] = 100 if stored == 100 else 0
-		var effective := GameState.party_support_effective()
+		var effective := RunParties.party_support_effective(GameState)
 		var ids: Array = []
-		for modifier: Dictionary in GameState._effectively_owned_modifiers():
+		for modifier: Dictionary in RunPurchases._effectively_owned_modifiers(GameState):
 			ids.append(str(modifier.get("mod_id")))
 		var threshold := int(DataDB.balance.get("party_support_allied_buff", 75))
 		if stored == 100:
@@ -570,7 +570,7 @@ func _c1_baseline() -> void:
 	var lv31_line := ""
 	for player_id in _protagonists:
 		_new_run(player_id)
-		var meta := GameState.effective_meta()
+		var meta := RunParties.effective_meta(GameState)
 		for bill: Dictionary in _bills():
 			for choice in BUCKETS:
 				var result := _vote(bill, choice, meta, GameState.booster_standing)
@@ -626,13 +626,13 @@ func _c2_gate_is_and() -> void:
 			GameState.meta[variable] = threshold - 1
 		else:
 			GameState.booster_standing[variable] = threshold - 1
-		var result := _vote(bill, "Yes", GameState.effective_meta(), GameState.booster_standing)
+		var result := _vote(bill, "Yes", RunParties.effective_meta(GameState), GameState.booster_standing)
 		var picked_up := bool(result["influence_gate_passed"])
 		detail.append("%s %d -> %s" % [variable, threshold - 1, "OPEN" if picked_up else "shut"])
 		if picked_up:
 			all_shut = false
 	_max_out_player()
-	var open := bool(_vote(bill, "Yes", GameState.effective_meta(), GameState.booster_standing)["influence_gate_passed"])
+	var open := bool(_vote(bill, "Yes", RunParties.effective_meta(GameState), GameState.booster_standing)["influence_gate_passed"])
 	_check("C2", CRITICAL, all_shut and open and unscoped.size() > 0,
 		"The gate is an AND: one unscoped requirement one point short keeps it shut; everything met opens it",
 		"%s; all met -> %s" % ["; ".join(detail), "open" if open else "SHUT"])
@@ -664,7 +664,7 @@ func _c3_scoped_gates() -> void:
 				GameState.meta[variable] = value
 			else:
 				GameState.booster_standing[variable] = value
-		var result := _vote(bill, "Yes", GameState.effective_meta(), GameState.booster_standing)
+		var result := _vote(bill, "Yes", RunParties.effective_meta(GameState), GameState.booster_standing)
 		var engine: FloorVoteEngine = result["engine"]
 		# Seats that moved, party by party, against the workbook's own split.
 		var moved_parties: Array[String] = []
@@ -704,7 +704,7 @@ func _c4_full_strength_flips() -> void:
 			for choice in ["Yes", "No"]:
 				_max_out_player()
 				var base := _vote(bill, choice, {}, {})
-				var strong := _vote(bill, choice, GameState.effective_meta(), GameState.booster_standing)
+				var strong := _vote(bill, choice, RunParties.effective_meta(GameState), GameState.booster_standing)
 				var base_passed: bool = FloorVoteEngine.bill_passes(base["totals"])
 				var strong_passed: bool = FloorVoteEngine.bill_passes(strong["totals"])
 				var flagged := bool(strong["outcome_flipped_by_influence"])
@@ -754,7 +754,7 @@ func _c5_own_party_vote() -> void:
 	for bill: Dictionary in _bills():
 		_max_out_player()
 		var choice := _own_majority(bill)
-		var result := _vote(bill, choice, GameState.effective_meta(), GameState.booster_standing)
+		var result := _vote(bill, choice, RunParties.effective_meta(GameState), GameState.booster_standing)
 		var engine: FloorVoteEngine = result["engine"]
 		for position: Dictionary in engine.positions():
 			if str(position["party_name"]) != str(DataDB.player.get("party", "")):
@@ -809,11 +809,11 @@ func _c7_reachability() -> void:
 func _c8_influence_bonus() -> void:
 	_new_run(_protagonists[0])
 	var meta_before := GameState.meta.duplicate()
-	GameState.apply_floor_vote_influence_bonus(0, 0)
+	RunParties.apply_floor_vote_influence_bonus(GameState, 0, 0)
 	var blank_ok := GameState.meta == meta_before
 	GameState.meta["Reputation"] = 50
 	GameState.meta["Party support"] = 50
-	GameState.apply_floor_vote_influence_bonus(3, 2)
+	RunParties.apply_floor_vote_influence_bonus(GameState, 3, 2)
 	_check("C8", MINOR, blank_ok and int(GameState.meta["Reputation"]) == 53 and int(GameState.meta["Party support"]) == 52,
 		"The influence bonus columns do nothing when blank and apply exactly their numbers when filled",
 		"+3 Reputation / +2 Party support applied once")
@@ -836,7 +836,7 @@ func _section_c_real_click() -> void:
 		var bill := _named(DataDB.get_floor_vote(level_id))
 		for choice in ["Yes", "No"]:
 			var base := _vote(bill, choice, {}, {})
-			var strong := _vote(bill, choice, GameState.effective_meta(), GameState.booster_standing)
+			var strong := _vote(bill, choice, RunParties.effective_meta(GameState), GameState.booster_standing)
 			if bool(strong["outcome_flipped_by_influence"]):
 				chosen_bill = bill
 				chosen_level = level_id
@@ -852,7 +852,7 @@ func _section_c_real_click() -> void:
 	for i in runner.stage_count():
 		if str(runner.stage_by_seq(i + 1).get("mode", "")) == "Vote":
 			runner.index = i
-	GameState.begin_level(runner)
+	RunLevel.begin_level(GameState, runner)
 	get_tree().change_scene_to_file(StageRouting.scene_for(runner.current_stage()))
 	await get_tree().process_frame
 	await get_tree().create_timer(0.5).timeout
@@ -882,7 +882,7 @@ func _section_c_real_click() -> void:
 		VoteInfluenceCues.FLIPPED_TO_PASS if bool(entry.get("passed", false)) else VoteInfluenceCues.FLIPPED_TO_FAIL)
 	_note("C6b", "Flip cutscene line for %s" % bill_id,
 		"'%s'" % cue if not cue.is_empty() else "no cue row written for this bill yet (Vote Influence Cues tab)")
-	GameState.end_level()
+	RunLevel.end_level(GameState)
 
 
 func _click(control: Control) -> void:
@@ -952,11 +952,11 @@ func _d1_once_effects() -> void:
 			# Party-tier organisations follow the player's party lean (2026-10-13).
 			var own_dispo := ""
 			for position: Dictionary in bill.get("positions", []):
-				if str(position.get("party_id", "")) == GameState.own_party_id():
+				if str(position.get("party_id", "")) == RunParties.own_party_id(GameState):
 					own_dispo = str(position.get("disposition", ""))
 			var lean_scale := 1.0
 			for position: Dictionary in bill.get("positions", []):
-				if str(position.get("party_id", "")) == GameState.own_party_id():
+				if str(position.get("party_id", "")) == RunParties.own_party_id(GameState):
 					lean_scale = BattleSetup.salience_factor(position)
 			var lean := StatuteBook.party_tier_delta(own_dispo, passed,
 				PartySalience.scaled(int(DataDB.balance.get("law_lean_party_tier_pass_delta", 0)), lean_scale),
@@ -965,7 +965,7 @@ func _d1_once_effects() -> void:
 				if str(booster.get("tier", "")) == "Party":
 					var bid := str(booster["booster_id"])
 					want["boosters"][bid] = int(want["boosters"].get(bid, 0)) + lean
-			GameState.record_floor_vote(bill, {"totals": {"Yes": 60 if passed else 30, "No": 30 if passed else 60, "Abstain": 11},
+			RunParties.record_floor_vote(GameState, bill, {"totals": {"Yes": 60 if passed else 30, "No": 30 if passed else 60, "Abstain": 11},
 				"passed": passed}, "Yes")
 			cases += 1
 			for booster_id: String in GameState.booster_standing.keys():
@@ -1011,15 +1011,15 @@ func _d2_each_level() -> void:
 			seed(31415)
 			# The level that holds the vote.
 			var runner := LevelRunner.new(BattleSetup.expand_level(DataDB.get_level(vote_levels[0])))
-			GameState.begin_level(runner)
+			RunLevel.begin_level(GameState, runner)
 			if with_law:
-				GameState.record_floor_vote(DataDB.get_bill(bill_id),
+				RunParties.record_floor_vote(GameState, DataDB.get_bill(bill_id),
 					{"totals": {"Yes": 60 if passed else 30, "No": 30 if passed else 60, "Abstain": 11}, "passed": passed}, "Yes")
 			var funds_after_vote_level := 0
-			while GameState.is_in_level():
-				if GameState.finish_stage(LevelRunner.WON):
+			while RunLevel.is_in_level(GameState):
+				if RunLevel.finish_stage(GameState, LevelRunner.WON):
 					break
-			GameState.end_level()
+			RunLevel.end_level(GameState)
 			funds_after_vote_level = int(GameState.meta["Funds"])
 			var series: Array[int] = [funds_after_vote_level]
 			for i in 3:
@@ -1055,12 +1055,12 @@ func _d2_each_level() -> void:
 	_new_run(_protagonists[0])
 	GameState.meta["Funds"] = 20000
 	var level_ids := _vote_level_ids()
-	GameState.begin_level(LevelRunner.new(BattleSetup.expand_level(DataDB.get_level(level_ids[0]))))
-	GameState.record_floor_vote(DataDB.get_bill(once_only), {"totals": {"Yes": 60, "No": 30, "Abstain": 11}, "passed": true}, "Yes")
-	while GameState.is_in_level():
-		if GameState.finish_stage(LevelRunner.WON):
+	RunLevel.begin_level(GameState, LevelRunner.new(BattleSetup.expand_level(DataDB.get_level(level_ids[0]))))
+	RunParties.record_floor_vote(GameState, DataDB.get_bill(once_only), {"totals": {"Yes": 60, "No": 30, "Abstain": 11}, "passed": true}, "Yes")
+	while RunLevel.is_in_level(GameState):
+		if RunLevel.finish_stage(GameState, LevelRunner.WON):
 			break
-	GameState.end_level()
+	RunLevel.end_level(GameState)
 	var funds_before := int(GameState.meta["Funds"])
 	var standing_before := GameState.booster_standing.duplicate()
 	seed(99)
@@ -1078,10 +1078,10 @@ func _d4_no_double_apply() -> void:
 	_new_run(_protagonists[0])
 	var bill := DataDB.get_bill("BI01")
 	var result := {"totals": {"Yes": 60, "No": 30, "Abstain": 11}, "passed": true}
-	GameState.record_floor_vote(bill, result, "Yes")
+	RunParties.record_floor_vote(GameState, bill, result, "Yes")
 	var after_first := GameState.booster_standing.duplicate()
 	var meta_first := GameState.meta.duplicate()
-	GameState.record_floor_vote(bill, result, "Yes")
+	RunParties.record_floor_vote(GameState, bill, result, "Yes")
 	_check("D4", CRITICAL, GameState.booster_standing == after_first and GameState.meta == meta_first
 			and GameState.statute_book.size() == 1,
 		"Recording the same bill a second time changes nothing and adds no second entry",
@@ -1096,13 +1096,13 @@ func _d5_save_reload() -> void:
 		GameState.meta["Funds"] = 20000
 		GameState.funds_cap_bonus = 900000
 		seed(2718)
-		GameState.begin_level(LevelRunner.new(BattleSetup.expand_level(DataDB.get_level(levels[0]))))
-		GameState.record_floor_vote(DataDB.get_bill("BI14"),
+		RunLevel.begin_level(GameState, LevelRunner.new(BattleSetup.expand_level(DataDB.get_level(levels[0]))))
+		RunParties.record_floor_vote(GameState, DataDB.get_bill("BI14"),
 			{"totals": {"Yes": 60, "No": 30, "Abstain": 11}, "passed": true}, "Yes")
-		while GameState.is_in_level():
-			if GameState.finish_stage(LevelRunner.WON):
+		while RunLevel.is_in_level(GameState):
+			if RunLevel.finish_stage(GameState, LevelRunner.WON):
 				break
-		GameState.end_level()
+		RunLevel.end_level(GameState)
 		if resume:
 			SaveManager.save_game(SCRATCH_SAVE)
 			_new_run(_protagonists[2])
@@ -1121,9 +1121,9 @@ func _d5_save_reload() -> void:
 
 func _d6_new_game_clears() -> void:
 	_new_run(_protagonists[0])
-	GameState.record_floor_vote(DataDB.get_bill("BI14"),
+	RunParties.record_floor_vote(GameState, DataDB.get_bill("BI14"),
 		{"totals": {"Yes": 60, "No": 30, "Abstain": 11}, "passed": true}, "Yes")
-	GameState.record_bill_flip("BI14")
+	RunParties.record_bill_flip(GameState, "BI14")
 	var had := GameState.statute_book.size() == 1
 	_new_run(_protagonists[1])
 	_check("D6", MAJOR, had and GameState.statute_book.is_empty() and RunStance.law_statuses(GameState).is_empty()
@@ -1137,7 +1137,7 @@ func _d7_law_conditions() -> void:
 	var row := {"condition_type": "law", "condition_target": "BI14", "condition_op": "passed"}
 	var failed_row := {"condition_type": "law", "condition_target": "BI14", "condition_op": "failed"}
 	var before := OfficeNotices.condition_met(row, {}, GameState.meta, RunStance.law_statuses(GameState))
-	GameState.record_floor_vote(DataDB.get_bill("BI14"),
+	RunParties.record_floor_vote(GameState, DataDB.get_bill("BI14"),
 		{"totals": {"Yes": 60, "No": 30, "Abstain": 11}, "passed": true}, "Yes")
 	var after_pass := OfficeNotices.condition_met(row, {}, GameState.meta, RunStance.law_statuses(GameState))
 	var wrong_op := OfficeNotices.condition_met(failed_row, {}, GameState.meta, RunStance.law_statuses(GameState))

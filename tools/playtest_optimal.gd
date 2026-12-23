@@ -124,7 +124,7 @@ func _run() -> void:
 		# the forcing rule over a whole run.
 		_play_patron_requests()
 
-		var forced := GameState.take_forced_special()
+		var forced := RunCrisis.take_forced_special(GameState)
 		var level_id := str(forced.get("level_id", "")) if not forced.is_empty() else _choose_level()
 		if level_id.is_empty():
 			_log("No playable level found (all locked/on cooldown and unaffordable). Stopping.")
@@ -185,14 +185,14 @@ func _run_trial_sweep(trials: int) -> void:
 				_buy_items()
 			var expanded := BattleSetup.expand_level({"level_id": "LVTRIAL", "stage_1": stage_id})
 			var runner := LevelRunner.new(expanded)
-			GameState.begin_level(runner)
+			RunLevel.begin_level(GameState, runner)
 			_level_items_used.clear()
 			var before := _wins
 			_play_battle_stage(runner.current_stage())
 			if _wins > before:
 				won += 1
-			if GameState.is_in_level():
-				GameState.end_level()
+			if RunLevel.is_in_level(GameState):
+				RunLevel.end_level(GameState)
 		_log("SWEEP stage=%s won=%d of=%d cards=%.1f turns=%.1f" % [stage_id, won, trials,
 			float(_cards_played - cards_before) / trials, float(_turns_ended - turns_before) / trials])
 	_log("CARD_TALLY %s" % [_card_tally])
@@ -274,15 +274,15 @@ func _run_card_trial(trials: int) -> void:
 				seed(hash("%s:%d" % [stage_id, i]))   # the same fights for every deck
 				var expanded := BattleSetup.expand_level({"level_id": "LVTRIAL", "stage_1": str(stage_id)})
 				var runner := LevelRunner.new(expanded)
-				GameState.begin_level(runner)
+				RunLevel.begin_level(GameState, runner)
 				var before := _wins
 				_play_battle_stage(runner.current_stage())
 				fights += 1
 				if _wins > before:
 					won += 1
 					stage_won += 1
-				if GameState.is_in_level():
-					GameState.end_level()
+				if RunLevel.is_in_level(GameState):
+					RunLevel.end_level(GameState)
 			by_stage.append("%s:%d" % [stage_id, stage_won])
 		_log("CARDTRIAL card=%s won=%d of=%d played=%d discard_plays=%d stages=%s" % [entry[0], won, fights,
 			int(_card_tally.get(str(entry[0]), 0)) - plays_before, _discard_plays - discards_before, ",".join(by_stage)])
@@ -367,7 +367,7 @@ func _run_visit_trial(trials: int) -> void:
 			if not RunPatron.start_patron_level(GameState, patron_bill):
 				_bug("could not start %s for the visit trial" % patron_bill)
 				return
-			var visit := GameState.current_visit()
+			var visit := RunLevel.current_visit(GameState)
 			if visit.is_empty():
 				_bug("%s has no member visit" % patron_bill)
 				return
@@ -381,7 +381,7 @@ func _run_visit_trial(trials: int) -> void:
 			_play_battle_stage(runner.current_stage())
 			if _wins > before:
 				won += 1
-			GameState.abandon_level()
+			RunLevel.abandon_level(GameState)
 			GameState.patron_runtime = {}
 		_log("VISIT TRIAL rapport %+d: %d / %d won (%d%%)" % [rapport, won, trials, int(100.0 * won / maxi(trials, 1))])
 	_report()
@@ -403,7 +403,7 @@ func _run_trial_fights(stage_id: String, trials: int, with_items: bool = false) 
 			_buy_items()
 		var expanded := BattleSetup.expand_level({"level_id": "LVTRIAL", "stage_1": stage_id})
 		var runner := LevelRunner.new(expanded)
-		GameState.begin_level(runner)
+		RunLevel.begin_level(GameState, runner)
 		_level_items_used.clear()
 		var before := _wins
 		_play_battle_stage(runner.current_stage())
@@ -516,7 +516,7 @@ func _unlock_next_level_if_affordable() -> void:
 		if cost <= 0:
 			continue   # always open, nothing to spend
 		if cost <= GameState.xp:
-			var refusal := GameState.unlock_level(level_id)
+			var refusal := RunPurchases.unlock_level(GameState, level_id)
 			if refusal.is_empty():
 				_log("  unlocked level %s for %d XP" % [level_id, cost])
 			else:
@@ -538,7 +538,7 @@ func _hire_cheap_staff() -> void:
 		var funds := int(GameState.meta.get("Funds", 0))
 		var cost := int(cheapest.get("hiring_cost_yen", 0))
 		if cost > 0 and funds - cost >= FUNDS_BUFFER:
-			var refusal := GameState.hire_staff(str(cheapest.get("staff_id", "")))
+			var refusal := RunStaffHire.hire_staff(GameState, str(cheapest.get("staff_id", "")))
 			if refusal.is_empty():
 				_log("  hired %s (%s) for %d Yen" % [cheapest.get("name"), role, cost])
 
@@ -615,7 +615,7 @@ func _buy_backing() -> void:
 			continue
 		if GameState.owned_modifiers.has(mod_id):
 			continue
-		var refusal := GameState.buy_modifier(mod_id)
+		var refusal := RunPurchases.buy_modifier(GameState, mod_id)
 		if refusal.is_empty():
 			bought += 1
 			_backing_bought += 1
@@ -734,16 +734,16 @@ func _play_level(level_id: String) -> void:
 		return
 
 	_log("--- Level %s (%s), %d stage(s) ---" % [level_id, level.get("name_en", ""), runner.stage_count()])
-	GameState.begin_level(runner)
+	RunLevel.begin_level(GameState, runner)
 	_play_current_level(level_id)
 
 
-## Plays the level GameState.begin_level() just began, stage by stage.
+## Plays the level RunLevel.begin_level() just began, stage by stage.
 func _play_current_level(level_id: String) -> void:
 	_level_items_used.clear()
 
 	var guard := 0
-	while GameState.is_in_level() and guard < 20:
+	while RunLevel.is_in_level(GameState) and guard < 20:
 		guard += 1
 		_stages_played += 1
 		if _stages_played > MAX_STAGES:
@@ -833,10 +833,10 @@ func _play_battle_stage(stage: Dictionary) -> void:
 		_patron["visit_fights"] += 1   # every one-on-one reached, won or lost (2026-11-03)
 	if stage_id == MpVisit.FIGHT_STAGE and state.outcome == "win":
 		_patron["visit_wins"] += 1   # the one-on-one with the member was won (this counter was never filled before 2026-11-02)
-	var level_over := GameState.finish_stage(
+	var level_over := RunLevel.finish_stage(GameState,
 		state.outcome, state.player_score(), engine.pleased_boosters(), gaffe_caused_loss, _awareness_gaffes(state.gaffe))
 	if level_over:
-		GameState.end_level()
+		RunLevel.end_level(GameState)
 
 
 func _play_visitor_stage(stage: Dictionary) -> void:
@@ -863,7 +863,7 @@ func _play_visitor_stage(stage: Dictionary) -> void:
 					best_net = net
 					best = letter
 		var result := engine.answer(best)
-		GameState.apply_visitor_reward_entries(result.get("effects", []))
+		RunMeta.apply_visitor_reward_entries(GameState, result.get("effects", []))
 		engine.advance()
 
 	if guard >= 20:
@@ -871,13 +871,13 @@ func _play_visitor_stage(stage: Dictionary) -> void:
 
 	_log("  %s: visitor room complete (%d visitors)" % [stage_id, engine.visitor_count()])
 	_wins += 1   # per VisitorScreen.gd: always scored WON
-	var level_over := GameState.finish_stage(LevelRunner.WON)
+	var level_over := RunLevel.finish_stage(GameState, LevelRunner.WON)
 	if level_over:
-		GameState.end_level()
+		RunLevel.end_level(GameState)
 
 
 ## Used only when setup() itself failed — GameState still needs to be told
-## the stage is over or the level would hang GameState.is_in_level() forever.
+## the stage is over or the level would hang RunLevel.is_in_level() forever.
 ## National Assembly Floor Voting (ST23, §7.7): no cards, one choice. Before
 ## 2026-09-28 this driver had no branch for "Vote" mode at all — every one
 ## of the 30 real Floor Vote levels (LV31-60) fell into _play_battle_stage()
@@ -901,7 +901,7 @@ func _play_vote_stage(stage: Dictionary) -> void:
 			if party.get("vote_resistance") != null:
 				resistance[str(party.get("name", ""))] = int(party["vote_resistance"])
 		vote_config.merge({
-			"meta": GameState.effective_meta(), "booster_standing": GameState.booster_standing,
+			"meta": RunParties.effective_meta(GameState), "booster_standing": GameState.booster_standing,
 			"triggers": DataDB.vote_influence_triggers,
 			"default_threshold": int(DataDB.balance.get("vote_influence_default_threshold", 85)),
 			"resistance_by_party": resistance,
@@ -924,8 +924,8 @@ func _play_vote_stage(stage: Dictionary) -> void:
 		_patron["help_seats"] += BillAssist.total(GameState.bill_assist, "won_over")
 		_patron["worked_against"] += BillAssist.total(GameState.bill_assist, "worked_against")
 	var result := engine.choose(choice)
-	GameState.apply_floor_vote_favorability(result.get("favorability_deltas", {}))
-	GameState.record_floor_vote(engine.bill(), result, choice)
+	RunParties.apply_floor_vote_favorability(GameState, result.get("favorability_deltas", {}))
+	RunParties.record_floor_vote(GameState, engine.bill(), result, choice)
 
 	_log("  %s: voted %s on '%s' (%s) — Yes %d / No %d / Abstain %d" % [
 		stage_id, choice, engine.bill().get("bill_name", "?"),
@@ -934,9 +934,9 @@ func _play_vote_stage(stage: Dictionary) -> void:
 
 	# Cannot be lost (§7.7) — always scored WON, same as VisitorScreen.gd.
 	_wins += 1
-	var level_over := GameState.finish_stage(LevelRunner.WON)
+	var level_over := RunLevel.finish_stage(GameState, LevelRunner.WON)
 	if level_over:
-		GameState.end_level()
+		RunLevel.end_level(GameState)
 
 
 ## Accepts every patron request that is due (no Amend) and plays its level.
@@ -958,7 +958,7 @@ func _play_patron_requests() -> void:
 		if candidates.is_empty():
 			return
 		var id := str(candidates[0])
-		if GameState.is_in_level():
+		if RunLevel.is_in_level(GameState):
 			return
 		if not RunPatron.start_patron_level(GameState, id):
 			_bug("a due patron bill (%s) could not be started: %s" % [id, GameState.last_level_start_refusal])
@@ -979,7 +979,7 @@ func _play_patron_requests() -> void:
 
 ## The member visit: take it, give the best answer each time, move on.
 func _play_visit_stage(stage: Dictionary) -> void:
-	var visit := GameState.current_visit()
+	var visit := RunLevel.current_visit(GameState)
 	if visit.is_empty():
 		_bug("a Visit stage has no member to visit")
 		_force_end_stage(LevelRunner.WON)
@@ -995,9 +995,9 @@ func _play_visit_stage(stage: Dictionary) -> void:
 			int(DataDB.balance.get("mp_visit_strong_points", 1)), int(DataDB.balance.get("mp_visit_medium_points", 0)),
 			int(DataDB.balance.get("mp_visit_weak_points", -1)))
 	_log("  %s: visited %s, rapport %+d" % [stage.get("stage_id", ""), visit.get("member_name", ""), int(visit["rapport"])])
-	var level_over := GameState.finish_stage(LevelRunner.WON)
+	var level_over := RunLevel.finish_stage(GameState, LevelRunner.WON)
 	if level_over:
-		GameState.end_level()
+		RunLevel.end_level(GameState)
 
 
 ## The lobbyist trade: drop what they asked for (or the first safe component),
@@ -1033,15 +1033,15 @@ func _play_trade_stage(stage: Dictionary) -> void:
 		_log("  %s: traded away %s for %s (leverage %d)" % [stage.get("stage_id", ""), dropped, chosen, leverage])
 		if not bool(deal.get("ok", false)):
 			_bug("the bot's trade was refused by GameState.conclude_trade_deal()")
-	var level_over := GameState.finish_stage(LevelRunner.WON)
+	var level_over := RunLevel.finish_stage(GameState, LevelRunner.WON)
 	if level_over:
-		GameState.end_level()
+		RunLevel.end_level(GameState)
 
 
 func _force_end_stage(outcome: String) -> void:
-	var level_over := GameState.finish_stage(outcome)
+	var level_over := RunLevel.finish_stage(GameState, outcome)
 	if level_over:
-		GameState.end_level()
+		RunLevel.end_level(GameState)
 
 
 ## Play cards until nothing left is worth playing this turn: highest
@@ -1364,7 +1364,7 @@ func _trace_party_bodies(level_id: String) -> void:
 		parts.append("%s=%d%s" % [id, now, why])
 	var line := "party bodies after %s: %s | HQ=%d Faction=%d own-party opinion=%d" % [
 		level_id, "  ".join(parts), int(GameState.booster_standing.get("BO01", 0)),
-		int(GameState.booster_standing.get("BO02", 0)), GameState.party_support_effective()]
+		int(GameState.booster_standing.get("BO02", 0)), RunParties.party_support_effective(GameState)]
 	_party_trace.append(line)
 	_log("  " + line)
 
@@ -1378,7 +1378,7 @@ func _trace_econ(level_id: String) -> void:
 	_log("ECON level=%s attempt=%d xp=%d funds=%d jiban=%d rep=%d party=%d party_eff=%d cards=%d backing=%d items=%d standings=%s" % [
 		level_id, _level_attempts, GameState.xp, int(GameState.meta.get("Funds", 0)),
 		int(GameState.meta.get("Constituency support", 0)), int(GameState.meta.get("Reputation", 0)),
-		int(GameState.meta.get("Party support", 0)), GameState.party_support_effective(),
+		int(GameState.meta.get("Party support", 0)), RunParties.party_support_effective(GameState),
 		GameState.owned_cards.size(), GameState.owned_modifiers.size(), _items_bought,
 		",".join(standings)])
 

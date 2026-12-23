@@ -28,7 +28,7 @@ func _new_run(week: int, staffed: bool) -> void:
 	GameState.calendar["week"] = week
 	if staffed:
 		for id: String in _staff_ids:
-			GameState.hire_staff(id)
+			RunStaffHire.hire_staff(GameState, id)
 	_refresh_funds()
 
 
@@ -91,7 +91,7 @@ func _is_time_off(entry: Dictionary) -> bool:
 
 
 func _room(member: Dictionary) -> int:
-	return GameState.staff_blocks_left(str(member["staff_id"]))
+	return RunStaffHire.staff_blocks_left(GameState, str(member["staff_id"]))
 
 
 # ---------------------------------------------------------------------------
@@ -276,7 +276,7 @@ func _play(policy: String, week: int, visits: int, level_hours: Array = [], staf
 			var week_report := GameState.go_home()
 			var loyalty_now := {}
 			for id: String in _staff_ids:
-				loyalty_now[id] = RunStaffPay.staff_loyalty_of(GameState, id) if not GameState.hired_member(id).is_empty() else -1
+				loyalty_now[id] = RunStaffPay.staff_loyalty_of(GameState, id) if not RunStaffHire.hired_member(GameState, id).is_empty() else -1
 			(stats["log"] as Array).append("  parts of the week's Loyalty change (%s): %s" % [_staff_ids[0], str(GameState.staff_last_week.get(_staff_ids[0], {}))])
 			(stats["log"] as Array).append("  week end: Loyalty %s; wages paid %d; quit %s" % [str(loyalty_now),
 				int((week_report.get("staff", {}) as Dictionary).get("paid_total", 0)), str((week_report.get("staff", {}) as Dictionary).get("quit", []))])

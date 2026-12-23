@@ -86,7 +86,7 @@ func _build_state(kind: String) -> void:
 	GameState.xp = 1000000 if high else 0
 
 	# Meta at the ceiling (or the floor).
-	for row: Dictionary in GameState.sanban_rows_with_bonuses():
+	for row: Dictionary in RunMeta.sanban_rows_with_bonuses(GameState):
 		var variable := str(row.get("name_en", ""))
 		if variable.is_empty() or not GameState.meta.has(variable):
 			continue
@@ -126,7 +126,7 @@ func _build_state(kind: String) -> void:
 	for bill: Dictionary in DataDB.floor_votes.values():
 		var result := {"passed": true, "totals": {"Yes": 60, "No": 30, "Abstain": 11},
 			"outcome_flipped_by_influence": false}
-		GameState.record_floor_vote(bill, result, "Yes")
+		RunParties.record_floor_vote(GameState, bill, result, "Yes")
 		GameState.bills_flipped_by_influence.append(str(bill.get("bill_id", "")))
 
 	if kind == "crisis":
@@ -196,10 +196,10 @@ func _stage_a_save_and_derived(kind: String) -> void:
 	started = Time.get_ticks_usec()
 	for i in 200:
 		for party: Dictionary in DataDB.parties:
-			GameState.party_opinion_detail(str(party.get("party_id", "")))
+			RunParties.party_opinion_detail(GameState, str(party.get("party_id", "")))
 	timings["party_opinion_detail_all_six_us"] = int((Time.get_ticks_usec() - started) / 200.0)
 	out["derived"] = timings
-	var effective := GameState.party_support_effective()
+	var effective := RunParties.party_support_effective(GameState)
 	if effective < 0 or effective > 100:
 		_problem(kind, "A", "party_support_effective() = %d is outside 0..100" % effective)
 	_report[kind]["A"] = out
@@ -219,12 +219,12 @@ func _stage_b_fights(kind: String) -> void:
 		var stage_id := str(stage_row.get("stage_id", ""))
 		var expanded := BattleSetup.expand_level({"level_id": "LVSTRESS", "stage_1": stage_id})
 		var runner := LevelRunner.new(expanded)
-		GameState.begin_level(runner)
+		RunLevel.begin_level(GameState, runner)
 		var config := BattleSetup.for_playtest_stage(
 			runner.current_stage(), runner.carried_buffs(), GameState.meta)
 		if config.is_empty():
 			_problem(kind, "B", "%s: empty battle config" % stage_id)
-			GameState.end_level()
+			RunLevel.end_level(GameState)
 			continue
 		config["item_bonuses"] = RunInventory.take_item_bonuses_for_stage(GameState)
 		var seed_value := randi()
@@ -236,7 +236,7 @@ func _stage_b_fights(kind: String) -> void:
 		if not engine.setup(config):
 			out["setup_failures"] += 1
 			_problem(kind, "B", "%s: setup failed: %s" % [repro, engine.setup_problems])
-			GameState.end_level()
+			RunLevel.end_level(GameState)
 			continue
 		_expected_total = engine.state.deck.size() + engine.state.hand.size() + engine.state.discard.size()
 		_invariants(engine, repro, "setup")
@@ -272,13 +272,13 @@ func _stage_b_fights(kind: String) -> void:
 			out["wins"] += 1
 		elif st.outcome == "loss":
 			out["losses"] += 1
-		var level_over := GameState.finish_stage(st.outcome, st.player_score(),
+		var level_over := RunLevel.finish_stage(GameState, st.outcome, st.player_score(),
 			engine.pleased_boosters(), st.outcome == "loss" and st.gaffe >= st.gaffe_limit,
 			st.gaffe, engine.displeased_boosters(), engine.crushed_opponent_boosters(),
 			engine.opposed_boosters())
 		_meta_in_range(kind, "after %s" % stage_id)
 		if level_over or GameState.level_runner != null:
-			GameState.end_level()
+			RunLevel.end_level(GameState)
 		# A fight changes the state; put the extremes back for the next room.
 		_restore_extremes(kind)
 	out["slow"] = slow
@@ -351,7 +351,7 @@ func _stage_c_votes(kind: String) -> void:
 	var party_name := str(DataDB.player.get("party", ""))
 	# The fights before this one change the meta; judge the gate on the extreme.
 	if kind == "max" or kind == "stacked":
-		for row: Dictionary in GameState.sanban_rows_with_bonuses():
+		for row: Dictionary in RunMeta.sanban_rows_with_bonuses(GameState):
 			var variable := str(row.get("name_en", ""))
 			if GameState.meta.has(variable):
 				GameState.meta[variable] = int(row.get("max", 100))
@@ -368,7 +368,7 @@ func _stage_c_votes(kind: String) -> void:
 			var engine := FloorVoteEngine.new()
 			var ok := engine.setup({
 				"bill": bill, "player_party": party_name,
-				"meta": GameState.effective_meta(), "booster_standing": GameState.booster_standing,
+				"meta": RunParties.effective_meta(GameState), "booster_standing": GameState.booster_standing,
 				"triggers": DataDB.vote_influence_triggers,
 				"default_threshold": int(DataDB.balance.get("vote_influence_default_threshold", 85)),
 				"resistance_by_party": {}, "default_resistance": 0})
@@ -404,16 +404,16 @@ func _stage_d_meta_hammer(kind: String) -> void:
 	for round_index in 400:
 		var outcome := LevelRunner.WON if round_index % 3 != 0 else LevelRunner.LOST
 		var expanded := BattleSetup.expand_level({"level_id": "LVSTRESS", "stage_1": "ST02", "stage_2": "ST04"})
-		GameState.begin_level(LevelRunner.new(expanded))
+		RunLevel.begin_level(GameState, LevelRunner.new(expanded))
 		for i in 2:
 			if GameState.level_runner == null or GameState.level_runner.is_finished():
 				break
-			GameState.finish_stage(outcome, randi_range(0, 100),
+			RunLevel.finish_stage(GameState, outcome, randi_range(0, 100),
 				GameState.booster_standing.keys().slice(0, 12), randf() < 0.2, randi_range(0, 9),
 				GameState.booster_standing.keys().slice(12, 24), [],
 				GameState.booster_standing.keys().slice(24, 30))
 		if GameState.level_runner != null:
-			GameState.end_level()
+			RunLevel.end_level(GameState)
 		out["rounds"] += 1
 		if round_index % 25 == 0:
 			_meta_in_range(kind, "hammer round %d" % round_index)
@@ -426,7 +426,7 @@ func _stage_d_meta_hammer(kind: String) -> void:
 
 
 func _meta_in_range(kind: String, moment: String) -> void:
-	for row: Dictionary in GameState.sanban_rows_with_bonuses():
+	for row: Dictionary in RunMeta.sanban_rows_with_bonuses(GameState):
 		var variable := str(row.get("name_en", ""))
 		if variable.is_empty() or not GameState.meta.has(variable):
 			continue
@@ -484,7 +484,7 @@ func _stage_e_screens(kind: String) -> void:
 
 	# A real battle screen in a real level with the state in play.
 	var expanded := BattleSetup.expand_level({"level_id": "LVSTRESS", "stage_1": "ST05"})
-	GameState.begin_level(LevelRunner.new(expanded))
+	RunLevel.begin_level(GameState, LevelRunner.new(expanded))
 	var screen := (load(BATTLE) as PackedScene).instantiate()
 	started = Time.get_ticks_usec()
 	get_tree().root.add_child(screen)
@@ -521,7 +521,7 @@ func _stage_e_screens(kind: String) -> void:
 			_problem(kind, "E", "battle refresh peaked at %.0f ms" % out["refresh_max_ms"])
 	screen.queue_free()
 	await get_tree().process_frame
-	GameState.end_level()
+	RunLevel.end_level(GameState)
 	_report[kind]["E"] = out
 
 
@@ -564,14 +564,14 @@ func _stage_f_leaks() -> void:
 func _load_free(path: String, kind: String) -> void:
 	if kind == "battle":
 		var expanded := BattleSetup.expand_level({"level_id": "LVSTRESS", "stage_1": "ST02"})
-		GameState.begin_level(LevelRunner.new(expanded))
+		RunLevel.begin_level(GameState, LevelRunner.new(expanded))
 	var node := (load(path) as PackedScene).instantiate()
 	get_tree().root.add_child(node)
 	await get_tree().process_frame
 	node.queue_free()
 	await get_tree().process_frame
 	if kind == "battle":
-		GameState.end_level()
+		RunLevel.end_level(GameState)
 
 
 # ---------------------------------------------------------------------------

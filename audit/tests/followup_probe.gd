@@ -71,7 +71,7 @@ func _inv18_crisis_edges() -> void:
 	var steps := []
 	var set_con := func(value: int) -> void:
 		GameState.meta["Constituency support"] = value
-		GameState.check_crisis_triggers()
+		RunCrisis.check_crisis_triggers(GameState)
 	var kinds := func() -> Array:
 		var found := []
 		for alert: Dictionary in GameState.pending_trigger_alerts:
@@ -95,7 +95,7 @@ func _inv18_crisis_edges() -> void:
 		"expected": "entered 2, left 1"}
 	GameState.pending_trigger_alerts.clear()
 	GameState.meta["Constituency support"] = 20
-	GameState.check_crisis_triggers()
+	RunCrisis.check_crisis_triggers(GameState)
 
 
 ## INV-19: an Aye or Nay is final; an absent or abstained entry may be replaced;
@@ -117,19 +117,19 @@ func _inv19_acts() -> void:
 		var enriched := BattleSetup.enriched_floor_vote(bill)
 		var engine := FloorVoteEngine.new()
 		engine.setup({"bill": enriched, "player_party": str(DataDB.player.get("party", "")),
-			"meta": GameState.effective_meta(), "booster_standing": GameState.booster_standing,
+			"meta": RunParties.effective_meta(GameState), "booster_standing": GameState.booster_standing,
 			"triggers": DataDB.vote_influence_triggers, "default_threshold": 85, "default_resistance": 85,
 			"supermajority_percent": 67, "assist": GameState.bill_assist})
-		GameState.record_floor_vote(enriched, engine.choose(choice), choice, absent)
-	states.append(["before any vote", GameState.act_is_settled(level), GameState.statute_book.size()])
+		RunParties.record_floor_vote(GameState, enriched, engine.choose(choice), choice, absent)
+	states.append(["before any vote", RunParties.act_is_settled(GameState, level), GameState.statute_book.size()])
 	vote.call("Abstain", true)
-	states.append(["absent", GameState.act_is_settled(level), GameState.statute_book.size()])
+	states.append(["absent", RunParties.act_is_settled(GameState, level), GameState.statute_book.size()])
 	vote.call("Abstain", false)
-	states.append(["abstain (replaces the absent entry)", GameState.act_is_settled(level), GameState.statute_book.size()])
+	states.append(["abstain (replaces the absent entry)", RunParties.act_is_settled(GameState, level), GameState.statute_book.size()])
 	vote.call("Yes", false)
-	states.append(["Aye (replaces the abstain)", GameState.act_is_settled(level), GameState.statute_book.size()])
+	states.append(["Aye (replaces the abstain)", RunParties.act_is_settled(GameState, level), GameState.statute_book.size()])
 	vote.call("No", false)
-	states.append(["Nay after an Aye (must be ignored)", GameState.act_is_settled(level), GameState.statute_book.size()])
+	states.append(["Nay after an Aye (must be ignored)", RunParties.act_is_settled(GameState, level), GameState.statute_book.size()])
 	var kept := ""
 	for law: Dictionary in GameState.statute_book:
 		if str(law.get("bill_id", "")) == bill_id:
@@ -169,12 +169,12 @@ func _inv24_pending_result_and_seating() -> void:
 			level_id = str(row.get("level_id", ""))
 			break
 	var runner := LevelRunner.new(BattleSetup.expand_level(DataDB.get_level(level_id)))
-	GameState.begin_level(runner)
+	RunLevel.begin_level(GameState, runner)
 	var before: Array = []
 	for opponent: Variant in GameState.level_runner.current_stage().get("opponents", []):
 		before.append(str((opponent as Dictionary).get("opp_id", "")))
-	GameState.record_pending_stage_result({"outcome": "loss", "score": 12, "boosters": [], "gaffe_caused_loss": true, "leftover_gaffes": 3})
-	var key_before := GameState.stage_checkpoint_key()
+	RunLevel.record_pending_stage_result(GameState, {"outcome": "loss", "score": 12, "boosters": [], "gaffe_caused_loss": true, "leftover_gaffes": 3})
+	var key_before := RunLevel.stage_checkpoint_key(GameState)
 	var path := "user://audit_followup_save.json"
 	SaveManager.save_game(path)
 	GameState.xp += 999   # disturb, then load
@@ -185,13 +185,13 @@ func _inv24_pending_result_and_seating() -> void:
 	if GameState.level_runner != null:
 		for opponent: Variant in GameState.level_runner.current_stage().get("opponents", []):
 			after.append(str((opponent as Dictionary).get("opp_id", "")))
-	var result := GameState.pending_result_for_current_stage()
-	_out["INV-24b"] = {"level": level_id, "loaded": loaded, "key_before": key_before, "key_after": GameState.stage_checkpoint_key(),
+	var result := RunLevel.pending_result_for_current_stage(GameState)
+	_out["INV-24b"] = {"level": level_id, "loaded": loaded, "key_before": key_before, "key_after": RunLevel.stage_checkpoint_key(GameState),
 		"pending_result_after_load": result.get("outcome", "(none)"), "score": result.get("score", -1),
 		"opponents_before": before, "opponents_after": after, "same_opponents": before == after}
 	# A kill and relaunch: the same file read into a fresh state.
 	SaveManager.delete_save(path)
-	GameState.abandon_level()
+	RunLevel.abandon_level(GameState)
 
 
 ## A worst case, not a measurement of a real run: every list filled to its

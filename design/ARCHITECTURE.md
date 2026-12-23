@@ -19,7 +19,7 @@ Game_Workbook.xlsx ──export_data.py──► data/*.json ──► DataDB �
 | `DataDB` | Loads and validates every data file; hands out rows by ID; prints a readable error report at boot |
 | `EventBus` | A noticeboard: a signal exists only if something emits it. Eight today: `card_played`, `turn_started`, `turn_ended`, `intent_revealed`, `gaffe_changed` (only when the meter moves; carries direction), `battle_ended`, `meta_changed`, `xp_changed` |
 | `Text` | Looks up every sentence from `data/strings.json` (the Text tab) and fills its placeholders |
-| `GameState` | The run: numbers, standing, holdings, calendar, promises, laws; applies stage and level rewards; the crisis triggers; the saved-fields list |
+| `GameState` | The run's **fields** and the saved-fields list; starting, saving, loading and resetting a run; the clock. What a run *does* (rewards, levels, staff, venues, campaign ...) is in `scripts/run/` (section 3a) |
 | `SaveManager` | One slot at `user://savegame.json`, plus one manual backup; when it saves is in `GAME_SYSTEMS.md` section 2 |
 | `Audio` | Listens to `EventBus` and plays whatever `data/sounds.json` names. Four buses (Music, Effects, Speech, Interface) set by the five Sound sliders (`Layout.volume_level`, `VolumeMath`). It plays the background-music `playlist` of `sounds.json` (`MusicPlaylist`); no effect or voice files exist yet, so those are silent, and a missing file logs one quiet line |
 | `Layout` | Keeps every full-screen container ("Safe" for screens, "Margin" for panels) inside the device's safe area |
@@ -36,6 +36,23 @@ Game_Workbook.xlsx ──export_data.py──► data/*.json ──► DataDB �
 | `assets/` | Pictures, fonts, icons, shaders, how-to-play images, `assets/audio/` (`music/` holds the playlist, `songs/` the in-story songs). Art loads by ID with fallbacks (section 6) |
 | `tests/` | About 140 GUT scripts (about 1,750 tests) for the rules and data; `tests/interaction/` holds about 30 real-click tests run under a virtual display |
 | `tools/` | The exporter, workbook tools, verification, audits, bots and playtest runners, the theme and scene builders |
+
+## 3a. The run scripts (`scripts/run/`, 2026-12-23)
+
+`GameState.gd` was 9,771 lines and is now about 1,500: it keeps the run's fields, and each part of the run has its own file of static functions. Every one takes `gs`, the `GameState` autoload, first: `RunVenues.venue_visit(GameState, id)` from a screen, `RunVenues.venue_visit(gs, id)` from another run script. A new function goes in the file for its subject, never back into `GameState`. A new saved field still goes in `GameState` and its `_SAVED_FIELDS` list.
+
+| File | Holds |
+|---|---|
+| `RunMeta` | The four meta numbers, Political Capital and organization standing: every reward, penalty, link and cap |
+| `RunLevel`, `RunCrisis` | A level from start to close and each stage's result; the Town Hall, Steering Committee and funding freeze |
+| `RunParties`, `RunVoteRead`, `RunStance` | Party opinion and the record of votes; reading a vote; a bill's stance and the laws it writes |
+| `RunPurchases`, `RunInventory`, `RunCapital` | Looks, levels, venues and backings; items, cards and deck; what Political Capital buys and how it fades |
+| `RunStaffHire`, `RunStaffPay`, `RunStaffDay` | Hiring and mentoring; wages and Loyalty; the day's tasks |
+| `RunCalendar`, `RunWeekEnd`, `RunPromises`, `RunDirective` | The week, its end, promises, the whip's Directive |
+| `RunScenes`, `RunEvents`, `RunHosted`, `RunAccusations`, `RunAwareness` | Dated events and Decision! scenes; bought and arriving events; hosted events; Rumor! and Scandal!; name awareness |
+| `RunOffices`, `RunVenues`, `RunCodex`, `RunCampaign`, `RunPatron`, `RunTrade` | The two offices; Capitol venues; the Library; the campaign; patron bills; the lobbyist trade |
+
+A field read through `gs` has no known type to the compiler: write `var x: int = gs.x`, not `var x := gs.x`, and never assign a plain `[]` to a typed-array field.
 
 ## 4. Rules versus screens
 
@@ -126,7 +143,7 @@ Layout that makes a screen fit: the Office front page and the Level Intro sit in
 
 **Screens ask while they build.** A style shows on the next screen; a battle in progress keeps its look. `SupportBar` draws seats (`SeatsMeter`) in Living Office for a room of people and a continuous arc for a count that is not a head count (press tone, percentages); other styles keep the `SlantBar` with its gold lines. `BaseImage` plates and the Office's veils take the style's plate colour.
 
-**The hand** (all styles) is the real `CardView` row, overlapped by `HandPresenter._fit_overlap` so every card of a hand of 3 to 6 shows; the selected card rises. **End of Week Payments:** `WeekPayments.build` (pure) is called by `GameState.week_end_preview()`; `DuesBox` and `WeekPaymentsView` draw it.
+**The hand** (all styles) is the real `CardView` row, overlapped by `HandPresenter._fit_overlap` so every card of a hand of 3 to 6 shows; the selected card rises. **End of Week Payments:** `WeekPayments.build` (pure) is called by `RunWeekEnd.week_end_preview()`; `DuesBox` and `WeekPaymentsView` draw it.
 
 **Tests.** `test_ui_styles`, `test_ui_style_switch`, `test_seats_meter`, `test_week_payments`; real-screen: `hand_visible_test`, `broadcast_gold_lines_test`, `ui_style_parity_test`, and `card_faces_test`, which now repeats its run for each style.
 
@@ -136,7 +153,7 @@ Layout that makes a screen fit: the Office front page and the Level Intro sit in
 
 **Review additions (P9).** `StyleMarks` draws the small marks a style adds (folder, chevron, seal, gold diagonal, dotted leader) so they carry no words; `OfficeScreen._dress_docket` dresses the Start button in every style; `DuesBox` is a tray in Living Office; `LevelFolder.style_tier_heading` and `style_draft_button` dress the Levels list; `HandPresenter._raise` and `_settle` lift a touched card (and the tilt is re-applied after each container sort). Labels that lie over an icon (the organization marks) must set their own empty `normal` stylebox, or a style's label plaque will cover the icon.
 
-**Last five (P9).** `StyleMarks` gained CURL (the calendar page's corner), TAIL (the narration bubble's tail), WAVES (`add_wave_band`), FRAME (`add_print_frame`) and CUTINS (Broadcast's two shots). `CalendarSquare._make_page` builds the Living Office page-a-day; it reads `GameState.calendar_date_text()` and `calendar_weekday_text()`, which already follow the Era and Ainu calendar styles, so a new calendar style needs no change there. The narration bubble's ink comes from a Theme on the bubble (so lines added later inherit it). A panel stretches every child to fill it, so a mark that belongs in a corner draws itself in that corner of a full-size overlay.
+**Last five (P9).** `StyleMarks` gained CURL (the calendar page's corner), TAIL (the narration bubble's tail), WAVES (`add_wave_band`), FRAME (`add_print_frame`) and CUTINS (Broadcast's two shots). `CalendarSquare._make_page` builds the Living Office page-a-day; it reads `RunCalendar.calendar_date_text()` and `calendar_weekday_text()`, which already follow the Era and Ainu calendar styles, so a new calendar style needs no change there. The narration bubble's ink comes from a Theme on the bubble (so lines added later inherit it). A panel stretches every child to fill it, so a mark that belongs in a corner draws itself in that corner of a full-size overlay.
 
 **The level briefing (P12, 2026-11-19).** `LevelBriefing.build()` (pure, `scripts/rules/`) gathers everything the briefing shows into one plain dictionary (hours, the week's numbers, totals, the level bonus, and one entry per shown room with its kind, start hour, rewards and loss cost); a test checks it against a record of what the old briefing showed on all 114 levels (`tests/fixtures/level_briefing_golden.json`). `LevelBriefingPanel` (an `Overlay` that fills the screen: back row fixed at the top, the scroll box in the middle, Back and Go in fixed at the foot) hands the dictionary to `LevelBriefingView`, which builds the cards, tiles, organization rows and the timeline, and asks `LevelBriefingStyles` how each is drawn in Woodblock, Living Office and Broadcast (the `brief_*` colour tokens of the UI Styles tab, and the badge, button and card shapes). `BriefingPlate` draws the small shapes a style needs (the seal, ring and slanted chip). Pitfalls met: a scroll box gives its child the box's width only when that child has `SIZE_EXPAND_FILL`; a Label with `autowrap` off sets the width of the whole panel, so every line that can be long wraps (the level-bonus marker did not, and pushed Large text off the screen); a container resets a child's rotation, so the tilted hours seal sits in a plain holder.
 

@@ -47,7 +47,7 @@ func _memory() -> Dictionary:
 
 func _open_battle() -> void:
 	var runner := LevelRunner.new(BattleSetup.expand_level(DataDB.get_level("LV08")))
-	GameState.begin_level(runner)
+	RunLevel.begin_level(GameState, runner)
 	get_tree().change_scene_to_file(StageRouting.scene_for(runner.current_stage()))
 	await _settle(40)
 

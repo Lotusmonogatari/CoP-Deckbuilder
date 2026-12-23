@@ -1137,7 +1137,7 @@ SHEETS = {
             ("Starting Standing", "starting_standing", "int"),
             # Party-tier organizations only (2026-10-18): how hard this body
             # reacts when a bill goes for or against the player's party.
-            # Blank = 1.0 (GameState._apply_party_tier_lean()).
+            # Blank = 1.0 (RunParties._apply_party_tier_lean()).
             ("Party Lean Multiplier", "party_lean_multiplier", "num"),
             # 2026-10-18: every organization's own settling-back rate, a
             # percent of its distance from its starting standing per level.

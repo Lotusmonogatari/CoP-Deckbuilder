@@ -195,19 +195,19 @@ func _run() -> void:
 		if _still >= 6:
 			_stalls += 1
 			var where := ""
-			if GameState.is_in_level():
+			if RunLevel.is_in_level(GameState):
 				var runner := GameState.level_runner
 				var ids: Array = []
 				for st: Variant in runner.stages:
 					ids.append(str((st as Dictionary).get("stage_id", "?")))
 				where = " runner index=%d stages=%s level=%s" % [runner.index, ids, runner.level.get("level_id", "?")]
 			_bug("clock stalled for %d iterations at week %d: calendar %s, strategy %s, full=%s, in_level=%s%s" % [
-				_still, _weeks, GameState.calendar, _name, RunCalendar.work_week_is_full(GameState), GameState.is_in_level(), where])
+				_still, _weeks, GameState.calendar, _name, RunCalendar.work_week_is_full(GameState), RunLevel.is_in_level(GameState), where])
 			_still = 0
 			_end_week()
 			continue
 		_office_visit()
-		var forced := GameState.take_forced_special()
+		var forced := RunCrisis.take_forced_special(GameState)
 		_play_patron_requests()
 		var level_id := str(forced.get("level_id", "")) if not forced.is_empty() else _choose_level()
 		if level_id.is_empty():
@@ -289,7 +289,7 @@ func _awareness_gaffes(leftover: int) -> int:
 ## Drafts a bill when the game allows it and plays the level through. "easy"
 ## looks for a first part whose hearing committee the bot usually wins.
 func _try_draft() -> bool:
-	if GameState.is_in_level() or RunCalendar.work_week_is_full(GameState) or RunCalendar.in_weekend(GameState):
+	if RunLevel.is_in_level(GameState) or RunCalendar.work_week_is_full(GameState) or RunCalendar.in_weekend(GameState):
 		return false
 	var ids: Array = []
 	for component: Dictionary in DataDB.bill_components:
@@ -346,7 +346,7 @@ func _try_draft() -> bool:
 ## for the parties a sway would need), against the player's standing now.
 func _ready_to_carry(pick: Array) -> bool:
 	var bill := DraftBill.bill_for(pick)
-	var status := VoteInfluence.status(DataDB.vote_influence_triggers, GameState.effective_meta(),
+	var status := VoteInfluence.status(DataDB.vote_influence_triggers, RunParties.effective_meta(GameState),
 		GameState.booster_standing, int(DataDB.balance.get("vote_influence_default_threshold", 85)),
 		RequestLines.parties_outside_yes(bill))
 	return bool(status.get("ready", false))
@@ -401,7 +401,7 @@ func _choose_level() -> String:
 			continue
 		if Ledger.level_is_hidden(level, GameState.level_last_completed_at):
 			continue
-		if not GameState.is_level_discovered(level) or not GameState.in_season(level):
+		if not RunLevel.is_level_discovered(GameState, level) or not GameState.in_season(level):
 			continue
 		if not Ledger.is_level_unlocked(level, GameState.levels_unlocked, GameState.staff_hired):
 			continue
@@ -409,7 +409,7 @@ func _choose_level() -> String:
 			continue
 		if not _calendar_ok(level):
 			continue
-		if _offices and not GameState.level_is_for_player(level):
+		if _offices and not RunLevel.level_is_for_player(GameState, level):
 			continue
 		candidates.append(level)
 	if _office_policy == "ranked":
@@ -611,13 +611,13 @@ func _end_week() -> void:
 				if SpecialLevels.is_special(level) or GameState.is_event_only(level) \
 						or Ledger.level_is_hidden(level, GameState.level_last_completed_at):
 					continue
-				if not GameState.is_level_discovered(level) or not GameState.in_season(level):
+				if not RunLevel.is_level_discovered(GameState, level) or not GameState.in_season(level):
 					continue
 				if not Ledger.is_level_unlocked(level, GameState.levels_unlocked, GameState.staff_hired):
 					continue
 				if Ledger.level_cooldown_remaining(level, GameState.time_units, GameState.level_cleared_units) > 0:
 					continue
-				if _offices and (not GameState.level_is_for_player(level) or not RunOffices.level_at_this_office(GameState, level)):
+				if _offices and (not RunLevel.level_is_for_player(GameState, level) or not RunOffices.level_at_this_office(GameState, level)):
 					continue
 				if _calendar_ok(level):
 					weekend_levels.append(level)
@@ -695,13 +695,13 @@ func _play_visitor_stage(stage: Dictionary) -> void:
 				RunInventory.pay_commitments(GameState, commitments, str(engine.current_visitor().get("name_en", "")),
 					GameState._first_pleased_org(question.get("effects_" + letter.to_lower())))
 		var result := engine.answer(letter)
-		GameState.apply_visitor_reward_entries(result.get("effects", []))
+		RunMeta.apply_visitor_reward_entries(GameState, result.get("effects", []))
 		engine.advance()
 	_log("  %s: visitor room complete (%d visitors)" % [stage_id, engine.visitor_count()])
 	_wins += 1
-	var level_over := GameState.finish_stage(LevelRunner.WON)
+	var level_over := RunLevel.finish_stage(GameState, LevelRunner.WON)
 	if level_over:
-		GameState.end_level()
+		RunLevel.end_level(GameState)
 
 
 ## The letter to answer with under the strategy's visitor policy. A choice that
@@ -914,7 +914,7 @@ func _finish() -> void:
 		"levels_cleared": GameState.level_last_completed_at.size(),
 		"levels_by_tier": _levels_played_by_tier,
 		"owned_cards": GameState.owned_cards.size(), "deck": GameState.deck,
-		"leftover_gaffes": _leftover_total, "combat_stages_ended": _leftover_stages, "caps_bought": _caps_bought, "funds_cap": int(GameState._sanban_row("Funds").get("max", 0)),
+		"leftover_gaffes": _leftover_total, "combat_stages_ended": _leftover_stages, "caps_bought": _caps_bought, "funds_cap": int(RunMeta._sanban_row(GameState, "Funds").get("max", 0)),
 		"backing_owned": GameState.owned_modifiers.size(), "backing_bought": _backing_bought,
 		"items_bought": _items_bought, "items_used": _items_used,
 		"staff": GameState.staff_hired.size(),

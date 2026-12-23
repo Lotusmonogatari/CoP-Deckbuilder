@@ -136,10 +136,10 @@ func _run() -> void:
 	for petitions in [0, 1, 2]:
 		GameState.funds_cap_bonus = petitions * 100000
 		GameState.meta["Funds"] = 1000000   # clamped by the cap
-		GameState._move_meta("Funds", 0)
-		GameState.meta["Funds"] = mini(int(GameState.meta["Funds"]), int(GameState._sanban_row("Funds").get("max", 0)))
+		RunMeta._move_meta(GameState, "Funds", 0)
+		GameState.meta["Funds"] = mini(int(GameState.meta["Funds"]), int(RunMeta._sanban_row(GameState, "Funds").get("max", 0)))
 		print("- Funds cap petitions bought: %d, cap %d, Funds %d -> draft refusal: '%s'" % [petitions,
-			int(GameState._sanban_row("Funds").get("max", 0)), int(GameState.meta["Funds"]), RunPatron.draft_refusal(GameState, first)])
+			int(RunMeta._sanban_row(GameState, "Funds").get("max", 0)), int(GameState.meta["Funds"]), RunPatron.draft_refusal(GameState, first)])
 
 	# 4. Which rooms does each kind of custom bill really get?
 	print("\n## Negotiation rooms actually built\n")

@@ -212,9 +212,9 @@ func _try_funds_cap() -> void:
 	# proven directly against the real effective cap (2026-10-04 redesign:
 	# min(funds_starting_cap + funds_cap_bonus, the sanban hard ceiling),
 	# not the raw sanban max alone) via a real _move_meta.
-	var expected_cap := int(GameState._sanban_row("Funds").get("max", 0))
+	var expected_cap := int(RunMeta._sanban_row(GameState, "Funds").get("max", 0))
 	GameState.meta["Funds"] = 0
-	GameState._move_meta("Funds", expected_cap + 999999)
+	RunMeta._move_meta(GameState, "Funds", expected_cap + 999999)
 	if int(GameState.meta["Funds"]) != expected_cap:
 		_fail("Funds cap: clamped to %d, expected the effective cap = %d"
 			% [int(GameState.meta["Funds"]), expected_cap])
