@@ -3606,34 +3606,113 @@ func in_season(row: Dictionary) -> bool:
 
 
 func get_event(event_id: String) -> Dictionary:
-	for event: Dictionary in DataDB.events:
-		if str(event.get("event_id", "")) == event_id:
-			return event
-	return {}
-
+	return RunScenes.get_event(self, event_id)
 
 ## The dated event due today, as an Event ID; "" when none is. It stays due
 ## until the player has made its choice.
 func due_dated_event() -> String:
-	var today := WeekCalendar.today_number(calendar, calendar_config())
-	# An Optional scene's event is opened from the Events screen, never by itself.
-	var held_back: Array[String] = dated_events_done.duplicate()
-	for scene: Dictionary in DataDB.decision_scenes:
-		if DecisionScenes.is_optional(scene):
-			held_back.append(str(scene.get("event_id", "")))
-	var due := EventEngine.due_dated(DataDB.events, today, held_back, law_facts())
-	if not due.is_empty():
-		return str(due[0].get("event_id", ""))
-	# A Decision! follow-up whose Delay has run out comes next (Mandatory: it opens by itself). One waits while what its earlier
-	# scene started (a whip fight, a vote) has not been played yet, and a whip scene for a party with no line never opens (P15).
-	for scene: Dictionary in DecisionScenes.due_follow_ups(DataDB.decision_scenes, decision_log, today, challenge_outcomes(), law_facts()):
-		if _scene_waits_for_activation(str(scene.get("follows", ""))):
-			continue
-		if DecisionScenes.whip_is_banded(scene) and whip_line(scene).is_empty():
-			decision_log[str(scene.get("scene_id", ""))] = {"day": today, "choice": WHIP_SKIPPED_LETTER}
-			continue
-		return str(scene.get("event_id", ""))
-	return campaign_moment_due()
+	return RunScenes.due_dated_event(self)
+
+## True while a scene's answer has started a level, stage or vote the player has not played yet.
+func _scene_waits_for_activation(scene_id: String) -> bool:
+	return RunScenes._scene_waits_for_activation(self, scene_id)
+
+## The Floor Vote bill a whip scene is about, as its data row; {} when the scene is not a whip scene.
+func whip_bill_of(scene: Dictionary) -> Dictionary:
+	return RunScenes.whip_bill_of(self, scene)
+
+## What the whip of this scene asks of the player: "Yes" or "No", or "" for a free vote (no line).
+func whip_line(scene: Dictionary) -> String:
+	return RunScenes.whip_line(self, scene)
+
+## Who whips the player in this scene, as an opponent ID: the scene's own Speaker, or, for a scene picked by Party support, the
+## party's whip for the band (WhipPick). Fixed the first time it is asked, so the card, the stage and a reload agree.
+func whip_pick_for(scene: Dictionary) -> String:
+	return RunScenes.whip_pick_for(self, scene)
+
+## The whip fight a level holds in a Plays If stage (2026-12-15): who whips the player (picked by Party support the first time it
+## is asked, then fixed for the level, as for a whip scene), the bill and what the party asks ("Yes" or "No"). {} when the level
+## has no bill. `level_id` doubles as the scene id in `whip_picks` and in the lock.
+func level_whip(level_id: String) -> Dictionary:
+	return RunScenes.level_whip(self, level_id)
+
+## Skips the stages ahead whose Plays If condition does not hold (PlaysIf; LevelRunner.skip_unplayed): a whip fight the player
+## is not walking into. Called when a level begins, when a lean is picked and after every stage. Returns how many were skipped.
+func skip_unplayed_stages() -> int:
+	return RunScenes.skip_unplayed_stages(self)
+
+## The opponent a whip fights as: the pick, with the player's own party written on a Party Whip's Office row (their party cell is
+## blank so one row serves every party), so the cue lines "the party backs / opposes joining" read the player's party's line.
+func whip_opponent(opp_id: String) -> Dictionary:
+	return RunScenes.whip_opponent(self, opp_id)
+
+## What the player may press on a Floor Vote for this bill: WhipPick.resolve over the locks lost whip fights put on it.
+func vote_lock(bill_id: String) -> Dictionary:
+	return RunScenes.vote_lock(self, bill_id)
+
+## A whip stage has ended: losing it locks the bill's vote to what the whip asked (the level carries "whip"). Returns the lock
+## state after, {} when the stage was not a whip fight or was won.
+func _record_whip_result(level: Dictionary, outcome: String, stage: Dictionary = {}) -> Dictionary:
+	return RunScenes._record_whip_result(self, level, outcome, stage)
+
+## What answering a scene with choice `letter` starts (Activates column, phase 3): an unlock and a queued event happen at once;
+## a level, stage or vote waits in pending_activations for the Office to offer. Returns the lines that tell the player.
+func _start_scene_activations(scene: Dictionary, letter: String) -> Array[String]:
+	return RunScenes._start_scene_activations(self, scene, letter)
+
+## Puts a scene's Activates cell back as it was (a test changes it on the loaded data and undoes it here).
+func scene_decision_scene_restore(event_id: String, activates: Variant) -> void:
+	RunScenes.scene_decision_scene_restore(self, event_id, activates)
+
+func _activation_pending(kind: String, id: String) -> bool:
+	return RunScenes._activation_pending(self, kind, id)
+
+## What the briefing and the notice call an activation: the level's description, the stage's name or the bill's name.
+func activation_name(kind: String, id: String) -> String:
+	return RunScenes.activation_name(self, kind, id)
+
+## The first level a scene has started and the player has not yet played, as {"kind", "id", "scene_id", "level"}; {} when none.
+## A stage or vote becomes a one-stage level here (registered so the briefing and the level runner can find it by its ID).
+func next_activation() -> Dictionary:
+	return RunScenes.next_activation(self)
+
+## The level has begun: its activation is no longer pending, and a one-stage level is remembered for a mid-level save.
+func finish_activation(level_id: String) -> void:
+	RunScenes.finish_activation(self, level_id)
+
+## The Optional scenes that can be opened today, as [{scene, event, days_left, refusal}]: refusal is "" when the player stands at
+## the scene's office, else why not.
+func optional_scenes_open() -> Array:
+	return RunScenes.optional_scenes_open(self)
+
+## Whether an Optional scene's event can be opened now; "" when it can, else why not.
+func optional_scene_refusal(event_id: String) -> String:
+	return RunScenes.optional_scene_refusal(self, event_id)
+
+## Optional scenes whose window closed unopened apply their lapse penalty (the reserved choice L) and are remembered as lapsed.
+## Returns what happened, one entry each: {event_id, result_text, lines}, for the Office to tell the player.
+func apply_scene_lapses() -> Array:
+	return RunScenes.apply_scene_lapses(self)
+
+## The opponent row an event is about, or {}: the Decision Scenes tab's Speaker when the event is a scene (and that speaker is
+## an opponent), else the event's Speaker Title.
+func event_speaker(event_id: String) -> Dictionary:
+	return RunScenes.event_speaker(self, event_id)
+
+## The Decision Scenes row that holds this event, or {} when it is not a scene (2026-11-21).
+func decision_scene_of(event_id: String) -> Dictionary:
+	return RunScenes.decision_scene_of(self, event_id)
+
+## True once an event has been answered for good: a Decision! scene that is in the decision log, or a Dated event that is done.
+## The Office asks before it shows an event a second time (a tester's report, 2026-12-02: a stale MOVED FOR YOU card re-opened
+## an answered scene).
+func event_is_answered(event_id: String) -> bool:
+	return RunScenes.event_is_answered(self, event_id)
+
+## The people on a Decision! card, first speaker then second: {id, name, title, face}. Each id may be an opponent, a staff
+## member or a visitor (the Decision Scenes tab's Speaker columns). With no scene, the event's own speaker (a title lookup), if any.
+func event_speakers(event_id: String) -> Array:
+	return RunScenes.event_speakers(self, event_id)
 
 
 ## The reserved choice letter a whip scene is remembered under when the player's party has no line on its bill: the scene never
@@ -3641,308 +3720,10 @@ func due_dated_event() -> String:
 const WHIP_SKIPPED_LETTER := "S"
 
 
-## True while a scene's answer has started a level, stage or vote the player has not played yet.
-func _scene_waits_for_activation(scene_id: String) -> bool:
-	for entry: Dictionary in pending_activations:
-		if str(entry.get("scene_id", "")) == scene_id:
-			return true
-	return false
-
-
 # --- Whip scenes (P15, 2026-11-23) -------------------------------------------------------------------------------------------
-
-## The Floor Vote bill a whip scene is about, as its data row; {} when the scene is not a whip scene.
-func whip_bill_of(scene: Dictionary) -> Dictionary:
-	return DataDB.floor_votes.get(DecisionScenes.whip_bill(scene), {}) if DecisionScenes.is_whip(scene) else {}
-
-
-## What the whip of this scene asks of the player: "Yes" or "No", or "" for a free vote (no line).
-func whip_line(scene: Dictionary) -> String:
-	return WhipPick.line_for(scene, whip_bill_of(scene), own_party_id())
-
-
-## Who whips the player in this scene, as an opponent ID: the scene's own Speaker, or, for a scene picked by Party support, the
-## party's whip for the band (WhipPick). Fixed the first time it is asked, so the card, the stage and a reload agree.
-func whip_pick_for(scene: Dictionary) -> String:
-	var speakers := DecisionScenes.speaker_ids(scene)
-	if not speakers.is_empty():
-		return speakers[0]
-	var scene_id := str(scene.get("scene_id", ""))
-	if not whip_picks.has(scene_id):
-		var bands: Dictionary = DataDB.rules.get("whip_bands", {})
-		var minister := DataDB.get_opponent(str(scene.get("minister", ""))) if scene.get("minister") != null else {}
-		whip_picks[scene_id] = WhipPick.pick(party_support_effective(), bands, DataDB.get_party(str(DataDB.player.get("party", ""))), minister)
-	return str(whip_picks[scene_id])
-
-
-## The whip fight a level holds in a Plays If stage (2026-12-15): who whips the player (picked by Party support the first time it
-## is asked, then fixed for the level, as for a whip scene), the bill and what the party asks ("Yes" or "No"). {} when the level
-## has no bill. `level_id` doubles as the scene id in `whip_picks` and in the lock.
-func level_whip(level_id: String) -> Dictionary:
-	var bill := DataDB.get_floor_vote(level_id)
-	if bill.is_empty():
-		return {}
-	var key := "level:%s" % level_id
-	if not whip_picks.has(key):
-		var bands: Dictionary = DataDB.rules.get("whip_bands", {})
-		whip_picks[key] = WhipPick.pick(party_support_effective(), bands, DataDB.get_party(str(DataDB.player.get("party", ""))), {})
-	return {"opp_id": str(whip_picks[key]), "bill": str(bill.get("bill_id", "")),
-		"line": WhipPick.party_line(bill, own_party_id()), "scene_id": level_id}
-
-
-## Skips the stages ahead whose Plays If condition does not hold (PlaysIf; LevelRunner.skip_unplayed): a whip fight the player
-## is not walking into. Called when a level begins, when a lean is picked and after every stage. Returns how many were skipped.
-func skip_unplayed_stages() -> int:
-	if level_runner == null:
-		return 0
-	var level_id := str(level_runner.level.get("level_id", ""))
-	var line := WhipPick.party_line(DataDB.get_floor_vote(level_id), own_party_id())
-	return level_runner.skip_unplayed(stance_lean(), line)
-
-
-## The opponent a whip fights as: the pick, with the player's own party written on a Party Whip's Office row (their party cell is
-## blank so one row serves every party), so the cue lines "the party backs / opposes joining" read the player's party's line.
-func whip_opponent(opp_id: String) -> Dictionary:
-	var opponent := DataDB.get_opponent(opp_id).duplicate(true)
-	if opponent.is_empty():
-		return opponent
-	var written: Variant = opponent.get("party")
-	if written == null or str(written).strip_edges().is_empty():
-		var party := DataDB.get_party(str(DataDB.player.get("party", "")))
-		opponent["party"] = str(party.get("name", ""))
-		opponent["party_acronym"] = str(party.get("short_name", ""))
-	return opponent
-
-
-## What the player may press on a Floor Vote for this bill: WhipPick.resolve over the locks lost whip fights put on it.
-func vote_lock(bill_id: String) -> Dictionary:
-	return WhipPick.resolve(whip_locks.get(bill_id, []))
-
-
-## A whip stage has ended: losing it locks the bill's vote to what the whip asked (the level carries "whip"). Returns the lock
-## state after, {} when the stage was not a whip fight or was won.
-func _record_whip_result(level: Dictionary, outcome: String, stage: Dictionary = {}) -> Dictionary:
-	# A whip fight inside a level (a Plays If stage) carries its own whip; a whip scene's one-stage level carries it on the level.
-	var whip: Variant = stage.get("whip") if stage.get("whip") is Dictionary else level.get("whip")
-	if not (whip is Dictionary) or outcome != LevelRunner.LOST:
-		return {}
-	var bill_id := str((whip as Dictionary).get("bill", ""))
-	var lock := {"choice": str((whip as Dictionary).get("line", "")), "by": str((whip as Dictionary).get("opp_id", "")),
-		"scene_id": str((whip as Dictionary).get("scene_id", ""))}
-	whip_locks[bill_id] = WhipPick.with_lock(whip_locks.get(bill_id, []), lock)
-	var state := vote_lock(bill_id)
-	pending_trigger_alerts.append({"kind": "whip_lost", "edge": "abstain" if str(state["state"]) == "abstain" else "entered",
-		"name": str(DataDB.get_opponent(str(lock["by"])).get("name", "")), "bill": str(DataDB.get_bill(bill_id).get("bill_name", bill_id)),
-		"vote": Text.say("whip.aye" if str(lock["choice"]) == WhipPick.YES else "whip.nay")})
-	return state
-
-
-## What answering a scene with choice `letter` starts (Activates column, phase 3): an unlock and a queued event happen at once;
-## a level, stage or vote waits in pending_activations for the Office to offer. Returns the lines that tell the player.
-func _start_scene_activations(scene: Dictionary, letter: String) -> Array[String]:
-	var lines: Array[String] = []
-	for entry: Dictionary in DecisionScenes.activations_for(scene, letter):
-		var kind := str(entry["kind"])
-		var id := str(entry["id"])
-		match kind:
-			DecisionScenes.KIND_UNLOCK:
-				if not discovered_levels.has(id):
-					discovered_levels.append(id)
-					lines.append(Text.say("event.level_revealed", {"name": str(DataDB.get_level(id).get("description", id))}))
-			DecisionScenes.KIND_EVENT:
-				if not get_event(id).is_empty():
-					scheduled_events.append({"event_id": id, "due_at": time_units})
-			DecisionScenes.KIND_VENUE:
-				if not venues_opened.has(id):
-					open_venue(id)
-					lines.append(Text.say("campaign.effect.venue_opened", {"name": str(venue_row(id).get("name", id))}))
-			DecisionScenes.KIND_CAMPAIGN_STAFF:
-				if not campaign_staff_unlocked.has(id):
-					campaign_staff_unlocked.append(id)
-					lines.append(Text.say("campaign.effect.staff_found", {"name": str(_campaign_row(id).get("name", id))}))
-			DecisionScenes.KIND_ACCUSATION:
-				queue_hand_made_accusation(id)
-			DecisionScenes.KIND_CHALLENGE:
-				var spec := CampaignMoments.parse_challenge(id)
-				if not spec.is_empty():
-					campaign_challenges.append(CampaignMoments.start_challenge(str(scene.get("scene_id", "")), spec, campaign_today()))
-			_:
-				if DecisionScenes.LEVEL_KINDS.has(kind) and not _activation_pending(kind, id):
-					var started := {"kind": kind, "id": id, "scene_id": str(scene.get("scene_id", ""))}
-					# A whip scene's stage is the fight with its whip: who it is and what they asked go with it.
-					if kind == DecisionScenes.KIND_STAGE and DecisionScenes.is_whip(scene):
-						started["whip"] = {"opp_id": whip_pick_for(scene), "bill": DecisionScenes.whip_bill(scene),
-							"line": whip_line(scene), "scene_id": str(scene.get("scene_id", ""))}
-					pending_activations.append(started)
-					lines.append(Text.say("decision.activation_ready", {"name": activation_name(kind, id)}))
-	return lines
-
-
-## Puts a scene's Activates cell back as it was (a test changes it on the loaded data and undoes it here).
-func scene_decision_scene_restore(event_id: String, activates: Variant) -> void:
-	decision_scene_of(event_id)["activates"] = activates
-
-
-func _activation_pending(kind: String, id: String) -> bool:
-	for entry: Dictionary in pending_activations:
-		if str(entry.get("kind")) == kind and str(entry.get("id")) == id:
-			return true
-	return false
-
-
-## What the briefing and the notice call an activation: the level's description, the stage's name or the bill's name.
-func activation_name(kind: String, id: String) -> String:
-	match kind:
-		DecisionScenes.KIND_LEVEL:
-			return str(DataDB.get_level(id).get("description", id))
-		DecisionScenes.KIND_STAGE:
-			return str(DataDB.get_stage(id).get("name_en", id))
-		_:
-			return str(DataDB.get_bill(id).get("bill_name", id))
-
-
-## The first level a scene has started and the player has not yet played, as {"kind", "id", "scene_id", "level"}; {} when none.
-## A stage or vote becomes a one-stage level here (registered so the briefing and the level runner can find it by its ID).
-func next_activation() -> Dictionary:
-	for entry: Dictionary in pending_activations:
-		var kind := str(entry.get("kind", ""))
-		var id := str(entry.get("id", ""))
-		var scene := DecisionScenes.find(DataDB.decision_scenes, str(entry.get("scene_id", "")))
-		var level := {}
-		if kind == DecisionScenes.KIND_LEVEL:
-			level = DataDB.get_level(id)
-		else:
-			level = DecisionScenes.ad_hoc_level(kind, id, activation_name(kind, id), DecisionScenes.office(scene))
-			var whip: Variant = entry.get("whip")
-			if whip is Dictionary:
-				level["whip"] = whip
-				level["opponent_pin"] = str((whip as Dictionary).get("opp_id", ""))
-				level["whip_bill"] = str((whip as Dictionary).get("bill", ""))
-			DataDB.register_runtime_level(level)
-		if not level.is_empty():
-			return {"kind": kind, "id": id, "scene_id": str(entry.get("scene_id", "")), "level": level}
-	return {}
-
-
-## The level has begun: its activation is no longer pending, and a one-stage level is remembered for a mid-level save.
-func finish_activation(level_id: String) -> void:
-	for entry: Dictionary in pending_activations.duplicate():
-		var kind := str(entry.get("kind", ""))
-		var id := str(entry.get("id", ""))
-		var made := DecisionScenes.AD_HOC_PREFIX + kind + "_" + id
-		if (kind == DecisionScenes.KIND_LEVEL and id == level_id) or made == level_id:
-			pending_activations.erase(entry)
-			if made == level_id:
-				scene_runtime = {"level": DataDB.get_level(level_id)}
 
 
 # --- Optional scenes (phase 4) ---------------------------------------------------------------------------------------------------
-
-## The Optional scenes that can be opened today, as [{scene, event, days_left, refusal}]: refusal is "" when the player stands at
-## the scene's office, else why not.
-func optional_scenes_open() -> Array:
-	var today := WeekCalendar.today_number(calendar, calendar_config())
-	var out: Array = []
-	for scene: Dictionary in DecisionScenes.open_now(DataDB.decision_scenes, decision_log, today):
-		var event := get_event(str(scene.get("event_id", "")))
-		if event.is_empty():
-			continue
-		var office := Offices.normalize(DecisionScenes.office(scene))
-		var refusal := ""
-		if office != Offices.EITHER and office != office_location:
-			refusal = Text.say("event.optional_elsewhere", {"place": TravelText.place_name(office)})
-		out.append({"scene": scene, "event": event, "days_left": DecisionScenes.days_left(scene, decision_log, today), "refusal": refusal})
-	return out
-
-
-## Whether an Optional scene's event can be opened now; "" when it can, else why not.
-func optional_scene_refusal(event_id: String) -> String:
-	for entry: Dictionary in optional_scenes_open():
-		if str((entry["event"] as Dictionary).get("event_id", "")) == event_id:
-			return str(entry["refusal"])
-	return Text.say("event.optional_closed")
-
-
-## Optional scenes whose window closed unopened apply their lapse penalty (the reserved choice L) and are remembered as lapsed.
-## Returns what happened, one entry each: {event_id, result_text, lines}, for the Office to tell the player.
-func apply_scene_lapses() -> Array:
-	var today := WeekCalendar.today_number(calendar, calendar_config())
-	var told: Array = []
-	for scene: Dictionary in DecisionScenes.lapsed(DataDB.decision_scenes, decision_log, today):
-		var event_id := str(scene.get("event_id", ""))
-		var result := apply_event_choice(event_id, DecisionScenes.LAPSE_LETTER, "", true)
-		# A scene with no penalty row still lapses (and is remembered), so it is not checked again every day.
-		if not decision_log.has(str(scene.get("scene_id", ""))):
-			decision_log[str(scene.get("scene_id", ""))] = {"day": today, "choice": DecisionScenes.LAPSE_LETTER}
-		if bool(result.get("ok", false)):
-			told.append({"event_id": event_id, "result_text": str(result.get("result_text", "")), "lines": result.get("lines", [])})
-	return told
-
-
-## The opponent row an event is about, or {}: the Decision Scenes tab's Speaker when the event is a scene (and that speaker is
-## an opponent), else the event's Speaker Title.
-func event_speaker(event_id: String) -> Dictionary:
-	var scene := decision_scene_of(event_id)
-	# A whip scene with no Speaker is spoken by the whip the player's Party support picks (P15).
-	if DecisionScenes.whip_is_banded(scene):
-		return whip_opponent(whip_pick_for(scene))
-	for id: String in DecisionScenes.speaker_ids(scene):
-		if DecisionScenes.person_kind(id) == "opponent":
-			return DataDB.get_opponent(id)
-	var title: Variant = get_event(event_id).get("speaker_title")
-	return EventEngine.speaker(DataDB.opponents, "" if title == null else str(title))
-
-
-## The Decision Scenes row that holds this event, or {} when it is not a scene (2026-11-21).
-func decision_scene_of(event_id: String) -> Dictionary:
-	return DecisionScenes.of_event(DataDB.decision_scenes, event_id)
-
-
-## True once an event has been answered for good: a Decision! scene that is in the decision log, or a Dated event that is done.
-## The Office asks before it shows an event a second time (a tester's report, 2026-12-02: a stale MOVED FOR YOU card re-opened
-## an answered scene).
-func event_is_answered(event_id: String) -> bool:
-	var scene := decision_scene_of(event_id)
-	if not scene.is_empty():
-		return decision_log.has(str(scene.get("scene_id", "")))
-	return str(get_event(event_id).get("trigger", "")) == "Dated" and dated_events_done.has(event_id)
-
-
-## The people on a Decision! card, first speaker then second: {id, name, title, face}. Each id may be an opponent, a staff
-## member or a visitor (the Decision Scenes tab's Speaker columns). With no scene, the event's own speaker (a title lookup), if any.
-func event_speakers(event_id: String) -> Array:
-	var scene := decision_scene_of(event_id)
-	var out: Array = []
-	if scene.is_empty():
-		var lone := event_speaker(event_id)
-		if not lone.is_empty():
-			out.append({"id": str(lone.get("opp_id", "")), "name": str(lone.get("name", "")),
-				"title": OpponentDisplay.title_for(lone), "face": "neutral"})
-		return out
-	var ids := DecisionScenes.speaker_ids(scene)
-	# A whip scene with no Speaker is spoken by the whip the player's Party support picks (P15).
-	if DecisionScenes.whip_is_banded(scene):
-		ids = [whip_pick_for(scene)]
-	for id: String in ids:
-		# The colleague speaker is the party member this scene drew; a campaign staff member speaks from the Campaign Staff tab (P20).
-		if id == CampaignMoments.COLLEAGUE:
-			var colleague := DataDB.get_opponent(str(scene_colleagues.get(str(scene.get("scene_id", "")), "")))
-			out.append({"id": str(colleague.get("opp_id", "")), "name": str(colleague.get("name", Text.say("campaign.colleague_unknown"))),
-				"title": OpponentDisplay.title_for(colleague) if not colleague.is_empty() else "", "face": DecisionScenes.face(scene)})
-			continue
-		if DecisionScenes.person_kind(id) == "campaign_staff":
-			var member := _campaign_row(id)
-			out.append({"id": id, "name": str(member.get("name", id)), "title": CampaignViews.role_name(str(member.get("role", ""))), "face": DecisionScenes.face(scene)})
-			continue
-		var kind := DecisionScenes.person_kind(id)
-		var opponent := DataDB.get_opponent(id) if kind == "opponent" else {}
-		var staff := DataDB.get_staff(id) if kind == "staff" else {}
-		var visitor := DataDB.get_visitor(id) if kind == "visitor" else {}
-		var name := str(opponent.get("name", staff.get("name", visitor.get("name_en", ""))))
-		var title := OpponentDisplay.title_for(opponent) if not opponent.is_empty() \
-			else str(staff.get("role", visitor.get("title", "")))
-		out.append({"id": id, "name": name, "title": title, "face": DecisionScenes.face(scene)})
-	return out
 
 
 # ---------------------------------------------------------------------------
