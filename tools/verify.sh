@@ -2,7 +2,7 @@
 # Checks the whole project in one go. Run this before committing.
 #
 #   tools/verify.sh           everything: the gate before a merge (about 15 to 18 minutes on a 4-core machine, 2026-11-23)
-#   tools/verify.sh --quick   data, boot and unit tests only (about 3 to 4 minutes)
+#   tools/verify.sh --quick   data, boot and unit tests only (about 5 minutes; the unit tests are dealt over UNIT_JOBS processes)
 #   tools/click_test.sh NAME  just the real-click tests you name (12 to 36 seconds each), for working on one area
 #   JOBS=2 tools/verify.sh    how many real-click tests run at once (default: the number of cores, at most 4)
 #   tools/verify.sh --rerun-failed   a click test that fails is run once more on its own, with nothing else running; if it
@@ -149,8 +149,27 @@ if [ "$QUICK" -eq 0 ]; then
 fi
 
 step "3/4  Running the unit tests"
-"$GODOT" --headless --path . -s addons/gut/gut_cmdln.gd \
-    -gdir=res://tests -ginclude_subdirs -gexit || fail "one or more tests did not pass."
+# The test files are dealt over UNIT_JOBS processes (2026-12-23: one process took about ten minutes), each with its own user data folder so
+# saves cannot collide. Every file still runs, and the count of files run is checked against the count on disk. UNIT_JOBS=1 is the old way.
+UNIT_JOBS="${UNIT_JOBS:-3}"
+find tests -name 'test_*.gd' | sort > "$WORK/unit_files.txt"
+unit_pids=()
+for ((shard = 0; shard < UNIT_JOBS; shard++)); do
+  dir="$WORK/units_$shard"; mkdir -p "$dir"
+  files="$(awk -v n="$UNIT_JOBS" -v s="$shard" 'NR % n == s {print "res://" $0}' "$WORK/unit_files.txt" | paste -sd, -)"
+  [ -z "$files" ] && continue
+  XDG_DATA_HOME="$dir" "$GODOT" --headless --path . -s addons/gut/gut_cmdln.gd -gtest="$files" -gexit > "$dir/log.txt" 2>&1 &
+  unit_pids+=("$!")
+done
+unit_bad=0
+for pid in "${unit_pids[@]}"; do wait "$pid" || unit_bad=1; done
+sed -s 's/\x1b\[[0-9;]*m//g' "$WORK"/units_*/log.txt > "$WORK/units.txt"
+grep -B0 -A3 '\[Failed\]' "$WORK/units.txt" | head -80
+awk '/^Scripts +[0-9]/ {s += $2} /^Tests +[0-9]/ {t += $2} /^Passing Tests/ {p += $3} /^Failing Tests/ {f += $3}
+     END {printf "  %d test files, %d tests, %d passed, %d failed\n", s, t, p, f}' "$WORK/units.txt"
+unit_ran="$(awk '/^Scripts +[0-9]/ {s += $2} END {print s + 0}' "$WORK/units.txt")"
+[ "$unit_ran" -eq "$(wc -l < "$WORK/unit_files.txt")" ] || fail "only $unit_ran of $(wc -l < "$WORK/unit_files.txt") unit test files ran."
+[ "$unit_bad" -eq 0 ] || fail "one or more tests did not pass."
 
 if [ -n "$click_pid" ]; then
   step "4/4  Clicking every button that has to be clickable"
