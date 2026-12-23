@@ -4315,3 +4315,15 @@ Checks: Quick tier. `test_art_scheme`, `test_character_codex`, `test_area_charac
 | **Merge** | Waves 3 and 4, BI74 wording, the lossy character art, the new OP106 art (imported lossy at q90 like the rest), the economy map refresh and the lint and code-shape reports are on `main`. |
 | **LV132 warning** | The data check warned that LV132's ST392 and ST393 had "no eligible opponent". They are the Assistance Dogs member-visit pair (BI60), not CPTPP and not story stages. The game already plays them correctly, because it finds a visit pair by the stage's Mode (Visit, and the fight straight after it). Only the data check looked for the IDs ST260 and ST261. It now uses Mode too (`DataDB._is_member_visit_slot`). No column or schema change. New test in `tests/test_visit_stage_validation.gd` (84 member-visit slots checked). |
 | **Checks** | Quick tier: `test_visit_stage_validation` (4 pass, 1 old test is "risky": it asserts nothing, as before), compile check 769 scripts 0 failed, export "No errors". Not run: the full gate. |
+
+## 2026-12-23: Full-gate failures from the wave imports fixed (draft)
+
+The full gate (`tools/verify.sh`) after the Waves 3 and 4 merge had one failing check group (three unit tests). The click tests and the text sweeps in all three styles passed.
+
+| Failure | Fix |
+|---|---|
+| **XP bonus rule** (`test_economy_p17`) | 13 topic levels (LV197, LV198, LV199, LV201, LV202, LV203, LV205, LV206, LV207, LV209 to LV212) carried the package's flat 14 (tier 1) or 40 (tier 2). Set to the rule's 10% or 25% of the rooms' XP: 10 to 15 for tier 1, 26 or 38 for tier 2. |
+| **M47 covers Town Hall and Caucus rooms** (`test_party_bodies`) | 17 new rooms added to M47's Effect Target: ST614, ST618, ST621, ST624, ST626, ST630, ST633, ST637, ST639, ST642, ST644, ST649, ST650, ST654, ST657, ST660, ST664. |
+| **The committee has no taste** (`test_party_bodies`) | Two new questions asked by the committee (S11683, S11796) pushed its Earnest score to the edge (0.25). S11683's Earnest grade changed from S to M, a draft change for Cameron to review. |
+
+Checks: Quick tier. The three failing test files now pass (`test_economy_p17` 11, `test_party_bodies` 16, `test_workbook_visit` 8); export "No errors". Not rerun: the full gate and `tools/content_tests.sh`.
