@@ -5738,5 +5738,333 @@
         "salience": 65
       }
     ]
+  },
+  "BI71": {
+    "bill_id": "BI71",
+    "bill_name": "Regulation on Video Visits for Children",
+    "bill_description": "The Regulation on Video Visits for Children lets licensed clinics hold video follow-up and minor-illness visits with a nurse or parent beside the child, under a Ministry standard and a yearly review.",
+    "favorability_delta_supportive": 3,
+    "favorability_delta_opposed": -2,
+    "favorability_delta_neutral": 0,
+    "influence_bonus_reputation": null,
+    "influence_bonus_party_support": null,
+    "vote_requirement": null,
+    "proponent_party": "PT06",
+    "stakeholders_override": "BO21+; BO12+; BO30+; BO26-; BO23-",
+    "who_gains": "Families far from a pediatrician, village clinics and nurses gain a tablet-and-link option, and children with a minor illness are seen sooner and closer to home.",
+    "who_pays": "Clinics that buy tablets and links carry the equipment cost unless a town helps, and the Ministry of Government Administration pays for writing the standard.",
+    "case_for": "Section one lets a licensed clinic hold video visits for follow-up care and minor illness, while section two keeps first exams, injuries and emergencies in person.",
+    "case_against": "A screen cannot listen to a chest, small clinics may lack the nurse section two requires, and the equipment bill lands on clinics and towns.",
+    "main_risk": "A missed diagnosis through a poor link or a thin nurse station, with an in-person visit that section four promises but a small clinic cannot staff.",
+    "middle_ground": "Pass section one with a narrower list of visits, publish the section three standard before clinics buy, and let the Committee on Government Administration set the review date.",
+    "decision_scene": null,
+    "positions": [
+      {
+        "bill_id": "BI71",
+        "party_id": "PT01",
+        "votes_yes": 12,
+        "votes_no": 4,
+        "votes_abstain": 3,
+        "disposition": "Supportive",
+        "cue_text": "Follow-up care by link seems sensible, with a nurse beside the child.",
+        "salience": 55
+      },
+      {
+        "bill_id": "BI71",
+        "party_id": "PT02",
+        "votes_yes": 3,
+        "votes_no": 9,
+        "votes_abstain": 2,
+        "disposition": "Opposed",
+        "cue_text": "Cautious here: show the standard and the cost before we move.",
+        "salience": 50
+      },
+      {
+        "bill_id": "BI71",
+        "party_id": "PT03",
+        "votes_yes": 10,
+        "votes_no": 11,
+        "votes_abstain": 6,
+        "disposition": "Neutral",
+        "cue_text": "Split on this one; tell us who pays for the tablets.",
+        "salience": 45
+      },
+      {
+        "bill_id": "BI71",
+        "party_id": "PT04",
+        "votes_yes": 2,
+        "votes_no": 2,
+        "votes_abstain": 1,
+        "disposition": "Neutral",
+        "cue_text": "We want to hear the clinics before we commit.",
+        "salience": 60
+      },
+      {
+        "bill_id": "BI71",
+        "party_id": "PT05",
+        "votes_yes": 9,
+        "votes_no": 12,
+        "votes_abstain": 4,
+        "disposition": "Neutral",
+        "cue_text": "Equipment costs on small clinics worry us; the budget needs answers.",
+        "salience": 35
+      },
+      {
+        "bill_id": "BI71",
+        "party_id": "PT06",
+        "votes_yes": 10,
+        "votes_no": 0,
+        "votes_abstain": 1,
+        "disposition": "Supportive",
+        "cue_text": "Our members stand ready: a link beats a long bus ride.",
+        "salience": 70
+      }
+    ]
+  },
+  "BI72": {
+    "bill_id": "BI72",
+    "bill_name": "Regulation on Seasonal Work Visas for Inns and Hotels",
+    "bill_description": "Inns, hotels and ryokan in listed resort and onsen towns could sponsor foreign workers for one season of cleaning, kitchen and front desk work, with a local posting first and no road to residency.",
+    "favorability_delta_supportive": 3,
+    "favorability_delta_opposed": -2,
+    "favorability_delta_neutral": 0,
+    "influence_bonus_reputation": null,
+    "influence_bonus_party_support": null,
+    "vote_requirement": null,
+    "proponent_party": "PT05",
+    "stakeholders_override": "BO25+; BO05+; BO24+; BO09-; BO15-",
+    "who_gains": "Inns, hotels and ryokan short of staff in busy months gain a full season roster, while resort towns and their guests gain open dining halls and clean beds.",
+    "who_pays": "Local seasonal workers who compete for shifts bear the pressure, employers carry the lodging costs, and the Ministry of Foreign Affairs bears the cost of processing.",
+    "case_for": "A narrow, one-season visa lets Furano slope owners and onsen ryokan fill cleaning, kitchen and front desk posts after a local posting fails, without any road to residency.",
+    "case_against": "Sponsored workers compete with local seasonal workers for the same shifts, and higher wages and better contracts could fill the season roster without any visa.",
+    "main_risk": "The local posting could become a formality, letting sponsored hires quietly replace local seasonal workers and hold wages down.",
+    "middle_ground": "Require inns to publish wage offers, days posted and local applicant counts, and keep the list of towns short until the Committee on Foreign Affairs has read its first yearly report.",
+    "decision_scene": null,
+    "positions": [
+      {
+        "bill_id": "BI72",
+        "party_id": "PT01",
+        "votes_yes": 8,
+        "votes_no": 8,
+        "votes_abstain": 3,
+        "disposition": "Neutral",
+        "cue_text": "Butsutou members are split; show us how local shifts stay protected.",
+        "salience": 40
+      },
+      {
+        "bill_id": "BI72",
+        "party_id": "PT02",
+        "votes_yes": 1,
+        "votes_no": 12,
+        "votes_abstain": 1,
+        "disposition": "Opposed",
+        "cue_text": "Yezo Heritage doubts a visa should open the onsen towns' doors.",
+        "salience": 75
+      },
+      {
+        "bill_id": "BI72",
+        "party_id": "PT03",
+        "votes_yes": 14,
+        "votes_no": 8,
+        "votes_abstain": 5,
+        "disposition": "Neutral",
+        "cue_text": "Frontier members lean yes, if inns post locally first and pay fairly.",
+        "salience": 45
+      },
+      {
+        "bill_id": "BI72",
+        "party_id": "PT04",
+        "votes_yes": 3,
+        "votes_no": 1,
+        "votes_abstain": 1,
+        "disposition": "Supportive",
+        "cue_text": "Five Point Independents lean yes on a narrow, one-season rule.",
+        "salience": 50
+      },
+      {
+        "bill_id": "BI72",
+        "party_id": "PT05",
+        "votes_yes": 21,
+        "votes_no": 2,
+        "votes_abstain": 2,
+        "disposition": "Supportive",
+        "cue_text": "Keizaijiyuutou stands firmly behind the inns and the resort towns.",
+        "salience": 60
+      },
+      {
+        "bill_id": "BI72",
+        "party_id": "PT06",
+        "votes_yes": 7,
+        "votes_no": 3,
+        "votes_abstain": 1,
+        "disposition": "Supportive",
+        "cue_text": "Country Initiative members favor it, mindful of local shifts in the villages.",
+        "salience": 35
+      }
+    ]
+  },
+  "BI73": {
+    "bill_id": "BI73",
+    "bill_name": "Regulation on Health Coverage for Seasonal Inn and Hotel Staff",
+    "bill_description": "A regulation that gives full-season inn and hotel staff health coverage through the off-season, with the cost split between employers and the national health fund.",
+    "favorability_delta_supportive": 3,
+    "favorability_delta_opposed": -2,
+    "favorability_delta_neutral": 0,
+    "influence_bonus_reputation": null,
+    "influence_bonus_party_support": null,
+    "vote_requirement": null,
+    "proponent_party": "PT03",
+    "stakeholders_override": "BO09+; BO25+; BO21+; BO05-; BO23-",
+    "who_gains": "Seasonal inn and hotel staff and their families, small inns that can join a pool of inns, and clinics in resort towns.",
+    "who_pays": "Employers, the national health fund, and the taxpayers who fill it.",
+    "case_for": "Staff who work a full season on a season contract should not lose their clinic card the day the lifts close, and a pool of inns lets small owners share the premium.",
+    "case_against": "A new premium lands on small inns during months with no guests, and it draws on a national health fund that all taxpayers support.",
+    "main_risk": "Small inns could struggle with the premium in the off-season, and the fund could be asked to carry more than the regulation admits.",
+    "middle_ground": "Try the cover in a few resort towns first, publish the premium for each size of inn, and let the Committee on Government Administration report before the rule widens.",
+    "decision_scene": null,
+    "positions": [
+      {
+        "bill_id": "BI73",
+        "party_id": "PT01",
+        "votes_yes": 12,
+        "votes_no": 4,
+        "votes_abstain": 3,
+        "disposition": "Supportive",
+        "cue_text": "Workers need cover after the season ends. We lean yes.",
+        "salience": 65
+      },
+      {
+        "bill_id": "BI73",
+        "party_id": "PT02",
+        "votes_yes": 2,
+        "votes_no": 9,
+        "votes_abstain": 3,
+        "disposition": "Opposed",
+        "cue_text": "Small inns cannot carry this premium. We are wary.",
+        "salience": 40
+      },
+      {
+        "bill_id": "BI73",
+        "party_id": "PT03",
+        "votes_yes": 12,
+        "votes_no": 9,
+        "votes_abstain": 6,
+        "disposition": "Neutral",
+        "cue_text": "Our own regulation, though members worry about cost.",
+        "salience": 50
+      },
+      {
+        "bill_id": "BI73",
+        "party_id": "PT04",
+        "votes_yes": 1,
+        "votes_no": 3,
+        "votes_abstain": 1,
+        "disposition": "Opposed",
+        "cue_text": "Cost to inns is unclear. We hold back.",
+        "salience": 55
+      },
+      {
+        "bill_id": "BI73",
+        "party_id": "PT05",
+        "votes_yes": 7,
+        "votes_no": 14,
+        "votes_abstain": 4,
+        "disposition": "Neutral",
+        "cue_text": "Employers pay twice here. We lean no.",
+        "salience": 60
+      },
+      {
+        "bill_id": "BI73",
+        "party_id": "PT06",
+        "votes_yes": 10,
+        "votes_no": 0,
+        "votes_abstain": 1,
+        "disposition": "Supportive",
+        "cue_text": "Resort towns need this. We stand firmly behind it.",
+        "salience": 35
+      }
+    ]
+  },
+  "BI74": {
+    "bill_id": "BI74",
+    "bill_name": "Regulation Ending the Hospital Cleaning Contract Rule",
+    "bill_description": "The regulation ends the old contract rule so public hospitals hire their cleaners directly, on the hospital's own pay scale and with infection-ward training.",
+    "favorability_delta_supportive": 3,
+    "favorability_delta_opposed": -2,
+    "favorability_delta_neutral": 0,
+    "influence_bonus_reputation": null,
+    "influence_bonus_party_support": null,
+    "vote_requirement": null,
+    "proponent_party": "PT01",
+    "stakeholders_override": "BO09+; BO21+; BO12+; BO23-; BO05-",
+    "who_gains": "Hospital cleaners, patients on infection wards, hospital staff and nurses, who get a steady crew with fair pay and training.",
+    "who_pays": "Hospital budgets and taxpayers carry the pay scale and training, and contract cleaning companies lose their hospital work.",
+    "case_for": "Cleaners who work infection wards deserve steady posts, the same pay as staff for the same shift and training before an isolation sign goes up.",
+    "case_against": "Direct hiring creates a permanent public payroll with no stated cost, ends flexible outbreak crews and could be answered by better contract terms.",
+    "main_risk": "Hospitals may be unable to fund or fill the new posts in time, leaving ward corridors short of cleaners during an outbreak.",
+    "middle_ground": "Keep direct hiring as an option for each hospital, write training and isolation warnings into every contract, and require costs to be published before the phase-in.",
+    "decision_scene": null,
+    "positions": [
+      {
+        "bill_id": "BI74",
+        "party_id": "PT01",
+        "votes_yes": 14,
+        "votes_no": 2,
+        "votes_abstain": 3,
+        "disposition": "Supportive",
+        "cue_text": "Butsutou backs the cleaners; a steady hospital post is plain decency.",
+        "salience": 70
+      },
+      {
+        "bill_id": "BI74",
+        "party_id": "PT02",
+        "votes_yes": 3,
+        "votes_no": 8,
+        "votes_abstain": 3,
+        "disposition": "Neutral",
+        "cue_text": "Heritage members want costs counted before hospitals take on a payroll.",
+        "salience": 45
+      },
+      {
+        "bill_id": "BI74",
+        "party_id": "PT03",
+        "votes_yes": 12,
+        "votes_no": 9,
+        "votes_abstain": 6,
+        "disposition": "Neutral",
+        "cue_text": "Frontier members split between pay fairness and the hospital budget.",
+        "salience": 50
+      },
+      {
+        "bill_id": "BI74",
+        "party_id": "PT04",
+        "votes_yes": 2,
+        "votes_no": 2,
+        "votes_abstain": 1,
+        "disposition": "Neutral",
+        "cue_text": "Independents want proof of cost and safety before they commit.",
+        "salience": 60
+      },
+      {
+        "bill_id": "BI74",
+        "party_id": "PT05",
+        "votes_yes": 5,
+        "votes_no": 17,
+        "votes_abstain": 3,
+        "disposition": "Opposed",
+        "cue_text": "Keizaijiyuutou sees a public payroll the contractors could serve cheaper.",
+        "salience": 55
+      },
+      {
+        "bill_id": "BI74",
+        "party_id": "PT06",
+        "votes_yes": 11,
+        "votes_no": 0,
+        "votes_abstain": 0,
+        "disposition": "Supportive",
+        "cue_text": "Country Initiative members stand ready to back hospital cleaners.",
+        "salience": 40
+      }
+    ]
   }
 }

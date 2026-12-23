@@ -618,5 +618,85 @@
     "bill_id": "BI70",
     "outcome_direction": "Flipped to Fail",
     "cue_text": "The housing sentence was too short for the undecided."
+  },
+  {
+    "bill_id": "BI71",
+    "outcome_direction": "Flipped to Pass",
+    "cue_text": "Enough members would trust a nurse and a thermometer beside the child."
+  },
+  {
+    "bill_id": "BI71",
+    "outcome_direction": "Flipped to Pass",
+    "cue_text": "Enough members would back a closer follow-up slot for far villages."
+  },
+  {
+    "bill_id": "BI71",
+    "outcome_direction": "Flipped to Fail",
+    "cue_text": "Enough members doubted that a screen can replace a stethoscope."
+  },
+  {
+    "bill_id": "BI71",
+    "outcome_direction": "Flipped to Fail",
+    "cue_text": "Enough members feared the equipment bill would land on small clinics."
+  },
+  {
+    "bill_id": "BI72",
+    "outcome_direction": "Flipped to Pass",
+    "cue_text": "Enough members trusted the local posting rule in section two."
+  },
+  {
+    "bill_id": "BI72",
+    "outcome_direction": "Flipped to Pass",
+    "cue_text": "Enough members saw that each permit ends with the season."
+  },
+  {
+    "bill_id": "BI72",
+    "outcome_direction": "Flipped to Fail",
+    "cue_text": "Enough members doubted the local posting would be real."
+  },
+  {
+    "bill_id": "BI72",
+    "outcome_direction": "Flipped to Fail",
+    "cue_text": "Enough members feared sponsored hires would crowd out local shifts."
+  },
+  {
+    "bill_id": "BI73",
+    "outcome_direction": "Flipped to Pass",
+    "cue_text": "Enough members would back cover for staff who keep inns running."
+  },
+  {
+    "bill_id": "BI73",
+    "outcome_direction": "Flipped to Pass",
+    "cue_text": "Enough members trusted the pool of inns to ease the premium."
+  },
+  {
+    "bill_id": "BI73",
+    "outcome_direction": "Flipped to Fail",
+    "cue_text": "Enough members doubted that small inns could carry the premium."
+  },
+  {
+    "bill_id": "BI73",
+    "outcome_direction": "Flipped to Fail",
+    "cue_text": "Enough members balked at drawing more from the national health fund."
+  },
+  {
+    "bill_id": "BI74",
+    "outcome_direction": "Flipped to Pass",
+    "cue_text": "Enough members would favor steady posts for the cleaners on their wards."
+  },
+  {
+    "bill_id": "BI74",
+    "outcome_direction": "Flipped to Pass",
+    "cue_text": "Enough members would trust the phase-in and yearly review to contain costs."
+  },
+  {
+    "bill_id": "BI74",
+    "outcome_direction": "Flipped to Fail",
+    "cue_text": "Enough members doubted the hospitals could afford a permanent payroll."
+  },
+  {
+    "bill_id": "BI74",
+    "outcome_direction": "Flipped to Fail",
+    "cue_text": "Enough members preferred fixing training inside contracts to ending the old rule."
   }
 ]

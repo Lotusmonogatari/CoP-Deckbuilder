@@ -5082,5 +5082,293 @@
     "staff_loyalty": null,
     "staff_loyalty_who": null,
     "note": "Draft 26.12.21: port towns and merchants disappointed; traditionalists and labor relieved."
+  },
+  {
+    "law_id": "LW144",
+    "bill_id": "BI71",
+    "outcome": "Passed",
+    "timing": "Once",
+    "effects": [
+      {
+        "target": "BO21",
+        "delta": 1
+      },
+      {
+        "target": "BO12",
+        "delta": 1
+      },
+      {
+        "target": "BO30",
+        "delta": 1
+      },
+      {
+        "target": "BO26",
+        "delta": -1
+      }
+    ],
+    "constituency_support": null,
+    "reputation": null,
+    "funds": null,
+    "party_support": null,
+    "xp": null,
+    "campaign_fund": null,
+    "staff_loyalty": null,
+    "staff_loyalty_who": null,
+    "note": "Draft 26.12.23: Village clinics, rural families and care workers are pleased, while consumer advocates and taxpayer groups fear thin staffing and a hidden equipment bill."
+  },
+  {
+    "law_id": "LW145",
+    "bill_id": "BI71",
+    "outcome": "Failed",
+    "timing": "Once",
+    "effects": [
+      {
+        "target": "BO21",
+        "delta": -1
+      },
+      {
+        "target": "BO12",
+        "delta": -1
+      },
+      {
+        "target": "BO30",
+        "delta": -1
+      },
+      {
+        "target": "BO26",
+        "delta": 1
+      }
+    ],
+    "constituency_support": null,
+    "reputation": null,
+    "funds": null,
+    "party_support": null,
+    "xp": null,
+    "campaign_fund": null,
+    "staff_loyalty": null,
+    "staff_loyalty_who": null,
+    "note": "Draft 26.12.23: Consumer advocates and taxpayer groups are relieved, while rural families, village clinics and care workers are let down."
+  },
+  {
+    "law_id": "LW146",
+    "bill_id": "BI72",
+    "outcome": "Passed",
+    "timing": "Once",
+    "effects": [
+      {
+        "target": "BO25",
+        "delta": 1
+      },
+      {
+        "target": "BO05",
+        "delta": 1
+      },
+      {
+        "target": "BO24",
+        "delta": 1
+      },
+      {
+        "target": "BO09",
+        "delta": -1
+      },
+      {
+        "target": "BO15",
+        "delta": -1
+      }
+    ],
+    "constituency_support": null,
+    "reputation": null,
+    "funds": null,
+    "party_support": null,
+    "xp": null,
+    "campaign_fund": null,
+    "staff_loyalty": null,
+    "staff_loyalty_who": null,
+    "note": "Draft 26.12.23: Inn owners and the Chamber are pleased, while local wage earners and traditional-minded residents feel let down."
+  },
+  {
+    "law_id": "LW147",
+    "bill_id": "BI72",
+    "outcome": "Failed",
+    "timing": "Once",
+    "effects": [
+      {
+        "target": "BO25",
+        "delta": -1
+      },
+      {
+        "target": "BO05",
+        "delta": -1
+      },
+      {
+        "target": "BO24",
+        "delta": -1
+      },
+      {
+        "target": "BO09",
+        "delta": 1
+      },
+      {
+        "target": "BO15",
+        "delta": 1
+      }
+    ],
+    "constituency_support": null,
+    "reputation": null,
+    "funds": null,
+    "party_support": null,
+    "xp": null,
+    "campaign_fund": null,
+    "staff_loyalty": null,
+    "staff_loyalty_who": null,
+    "note": "Draft 26.12.23: Local workers and traditional-minded residents are relieved, while small inn owners and the Chamber feel let down."
+  },
+  {
+    "law_id": "LW148",
+    "bill_id": "BI73",
+    "outcome": "Passed",
+    "timing": "Once",
+    "effects": [
+      {
+        "target": "BO09",
+        "delta": 1
+      },
+      {
+        "target": "BO25",
+        "delta": 1
+      },
+      {
+        "target": "BO21",
+        "delta": 1
+      },
+      {
+        "target": "BO05",
+        "delta": -1
+      },
+      {
+        "target": "BO23",
+        "delta": -1
+      }
+    ],
+    "constituency_support": null,
+    "reputation": null,
+    "funds": null,
+    "party_support": null,
+    "xp": null,
+    "campaign_fund": null,
+    "staff_loyalty": null,
+    "staff_loyalty_who": null,
+    "note": "Draft 26.12.23: Labor, care and small-inn groups are pleased, while employer and taxpayer groups worry about the premium."
+  },
+  {
+    "law_id": "LW149",
+    "bill_id": "BI73",
+    "outcome": "Failed",
+    "timing": "Once",
+    "effects": [
+      {
+        "target": "BO09",
+        "delta": -1
+      },
+      {
+        "target": "BO25",
+        "delta": -1
+      },
+      {
+        "target": "BO21",
+        "delta": -1
+      },
+      {
+        "target": "BO05",
+        "delta": 1
+      },
+      {
+        "target": "BO23",
+        "delta": 1
+      }
+    ],
+    "constituency_support": null,
+    "reputation": null,
+    "funds": null,
+    "party_support": null,
+    "xp": null,
+    "campaign_fund": null,
+    "staff_loyalty": null,
+    "staff_loyalty_who": null,
+    "note": "Draft 26.12.23: Labor, care and small-inn groups are let down, while employer and taxpayer groups welcome the relief."
+  },
+  {
+    "law_id": "LW150",
+    "bill_id": "BI74",
+    "outcome": "Passed",
+    "timing": "Once",
+    "effects": [
+      {
+        "target": "BO09",
+        "delta": 1
+      },
+      {
+        "target": "BO21",
+        "delta": 1
+      },
+      {
+        "target": "BO12",
+        "delta": 1
+      },
+      {
+        "target": "BO23",
+        "delta": -1
+      },
+      {
+        "target": "BO05",
+        "delta": -1
+      }
+    ],
+    "constituency_support": null,
+    "reputation": null,
+    "funds": null,
+    "party_support": null,
+    "xp": null,
+    "campaign_fund": null,
+    "staff_loyalty": null,
+    "staff_loyalty_who": null,
+    "note": "Draft 26.12.23: Hospital cleaners, families and care advocates are pleased, while contractors and taxpayer groups warn about the cost."
+  },
+  {
+    "law_id": "LW151",
+    "bill_id": "BI74",
+    "outcome": "Failed",
+    "timing": "Once",
+    "effects": [
+      {
+        "target": "BO09",
+        "delta": -1
+      },
+      {
+        "target": "BO21",
+        "delta": -1
+      },
+      {
+        "target": "BO12",
+        "delta": -1
+      },
+      {
+        "target": "BO23",
+        "delta": 1
+      },
+      {
+        "target": "BO05",
+        "delta": 1
+      }
+    ],
+    "constituency_support": null,
+    "reputation": null,
+    "funds": null,
+    "party_support": null,
+    "xp": null,
+    "campaign_fund": null,
+    "staff_loyalty": null,
+    "staff_loyalty_who": null,
+    "note": "Draft 26.12.23: Contractors and taxpayer groups are relieved, while cleaners and care advocates are let down."
   }
 ]

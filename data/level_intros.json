@@ -2543,5 +2543,110 @@
     "level_id": "LV204",
     "role": "District Representative",
     "cue_text": "Muroran's lathes and Otaru's kilns need hands, and the masters are growing old. Hear the benches before you speak."
+  },
+  {
+    "level_id": "LV205",
+    "role": "District Representative",
+    "cue_text": "The rice stands ready at Iwamizawa and the combines wait beside the barns. Hear the farms first, then the wage earners."
+  },
+  {
+    "level_id": "LV206",
+    "role": "District Representative",
+    "cue_text": "Thaw is near on the Tokachi plain, and parents and children are eyeing the same title deed. Hear the farm families first."
+  },
+  {
+    "level_id": "LV207",
+    "role": "District Representative",
+    "cue_text": "Milk crates and bid sheets are on the table in Nakashibetsu and Eniwa. Hear the town before you choose."
+  },
+  {
+    "level_id": "LV208",
+    "role": "District Representative",
+    "cue_text": "The sorting line is loud in Memuro, and the cull bin is full. Hear the growers before you speak."
+  },
+  {
+    "level_id": "LV209",
+    "role": "District Representative",
+    "cue_text": "Snow is piling on the icy hills of Otaru and Abashiri, and families are watching the school bell. Hear the town first."
+  },
+  {
+    "level_id": "LV210",
+    "role": "District Representative",
+    "cue_text": "The range belongs to everyone, and the question is who decides how to keep it. Hear the hall before you choose."
+  },
+  {
+    "level_id": "LV211",
+    "role": "District Representative",
+    "cue_text": "The fog is lifting over the Lake Mashu lookout, and the whole district wants to know who will wear the ranger hat."
+  },
+  {
+    "level_id": "LV212",
+    "role": "District Representative",
+    "cue_text": "The craft fair hall is full of price tags and magnifiers, and nobody agrees on what counts as genuine. Hear the makers first."
+  },
+  {
+    "level_id": "LV213",
+    "role": "District Representative",
+    "cue_text": "The studio light is on and the microphone is warm, but the newsroom desk lacks trained speakers. Hear the case first."
+  },
+  {
+    "level_id": "LV214",
+    "role": "Policy Research Assistant",
+    "cue_text": "Families in the far villages wait on bus timetables while pediatric chairs sit empty. Hear the clinics first, then the cautious."
+  },
+  {
+    "level_id": "LV214",
+    "role": "Media Spokesperson",
+    "cue_text": "Reporters will ask whether a screen can examine a child. Have your answer ready."
+  },
+  {
+    "level_id": "LV214",
+    "role": "District Representative",
+    "cue_text": "Families in the district drive an hour for a ten-minute checkup. Hear what the clinics need."
+  },
+  {
+    "level_id": "LV215",
+    "role": "Policy Research Assistant",
+    "cue_text": "The inns are short of hands, and the towns want their own workers hired first. Hear both sides before you vote."
+  },
+  {
+    "level_id": "LV215",
+    "role": "Media Spokesperson",
+    "cue_text": "Every paper in the resort towns wants to know who will make the beds. Choose your words."
+  },
+  {
+    "level_id": "LV215",
+    "role": "District Representative",
+    "cue_text": "Innkeepers in the district have empty shifts and full bookings. Hear them before you speak."
+  },
+  {
+    "level_id": "LV216",
+    "role": "Policy Research Assistant",
+    "cue_text": "The lifts are quiet and the clinic cards are gone. Walk the resort towns with me and hear from the staff and the innkeepers."
+  },
+  {
+    "level_id": "LV216",
+    "role": "Media Spokesperson",
+    "cue_text": "The press will ask who pays when the season ends and the clinic card runs out. Know the cost."
+  },
+  {
+    "level_id": "LV216",
+    "role": "District Representative",
+    "cue_text": "Seasonal staff in the district go home from the inn with a pay slip and no health card. Listen first."
+  },
+  {
+    "level_id": "LV217",
+    "role": "Policy Research Assistant",
+    "cue_text": "Cleaners push mop carts down the ward corridor while the contract renewal clock ticks. Hear the hospitals, then the budget."
+  },
+  {
+    "level_id": "LV217",
+    "role": "Media Spokesperson",
+    "cue_text": "Reporters will ask why the cleaners wear different badges than the nurses. Be ready to answer."
+  },
+  {
+    "level_id": "LV217",
+    "role": "District Representative",
+    "cue_text": "Hospital cleaners in the district sign a new contract every season. Hear their side before the floor does."
   }
 ]

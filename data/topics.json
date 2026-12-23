@@ -669,5 +669,104 @@
     "case_against": "Stipends spend public money on private workshops, may attract people who leave once paid, and automation or the trade itself could pay for training.",
     "who_gains": "Apprentices, aging masters and workshops, and towns that keep their trades.",
     "who_pays": "Taxpayers, and workshops that must match or supervise."
+  },
+  {
+    "topic_id": "TP62",
+    "name": "Shared Harvest Crews and Farm-Stay Workers",
+    "description": "Rice and potato farms around Iwamizawa and Pippu have machines ready and no hands, and a shared harvest crew plus a rule-bound farm-stay program would put people in the field.",
+    "room": "Lobbyist meeting",
+    "stakeholders_override": "BO10+; BO30+; BO04+; BO09-; BO23-",
+    "case_for": "A trained shared crew and a farm-stay program with written rules put hands in the field at harvest without every farm hiring alone.",
+    "case_against": "Crews paid from public money can undercut local wages, farm-stay can blur into cheap labor, and each farm should find its own workers.",
+    "who_gains": "Farms short of hands, newcomers and students who want a season in the country, and villages like Pippu.",
+    "who_pays": "The prefecture and its taxpayers, plus the farms that host workers."
+  },
+  {
+    "topic_id": "TP63",
+    "name": "Farm Succession Grants and Farmland Tax Relief",
+    "description": "Families on the Tokachi plain struggle to hand a farm to a child, and a successor grant, lighter farmland tax and a small retirement envelope are proposed to ease the handover.",
+    "room": "Hearing",
+    "stakeholders_override": "BO10+; BO30+; BO18+; BO23-; BO05-",
+    "case_for": "A successor grant and lighter farmland tax on a handover keep a family farm working instead of sold off, and a small retirement fund lets the older farmer step aside.",
+    "case_against": "Tax relief and grants for farm families cost the budget every year, favor those who own land to begin with, and a loan against the farm is the ordinary route.",
+    "who_gains": "Young successors, aging farmers and farm towns around Obihiro.",
+    "who_pays": "Taxpayers, and the budget that gives up farmland tax."
+  },
+  {
+    "topic_id": "TP64",
+    "name": "Local Food for School Lunches and Public Kitchens",
+    "description": "Schools and public kitchens in Nakashibetsu and Eniwa buy by lowest bid, so milk, rice and vegetables from farms ten minutes away lose to a big supplier, and a local-purchase rule with a price allowance would change that.",
+    "room": "Town hall",
+    "stakeholders_override": "BO10+; BO12+; BO30+; BO23-; BO26-",
+    "case_for": "When prices are close, public kitchens should buy from the farm down the road, so lunch money stays in town and children eat what grows nearby.",
+    "case_against": "A local-purchase rule with a price allowance raises the cost of every lunch, shuts out cheaper bidders, and the lowest bid protects the budget.",
+    "who_gains": "Nearby farms and creameries, school kitchens and the children who eat from the tray.",
+    "who_pays": "Taxpayers and parents if costs rise, and the lowest-bid suppliers who lose contracts."
+  },
+  {
+    "topic_id": "TP65",
+    "name": "Paying Farmers to Dispose of Surplus",
+    "description": "When a crooked potato crop cannot be sold, growers around Memuro and Shari face a heap at the field edge, and a public payment to dispose of the surplus would carry the loss.",
+    "room": "Policy study",
+    "stakeholders_override": "BO10+; BO30+; BO26-; BO23-",
+    "case_for": "When a crop cannot be sold, a payment to dispose of it keeps the grower solvent and keeps rotting produce out of the field and the stream.",
+    "case_against": "Paying to throw food away rewards overplanting, strains the budget, and discards what shoppers could buy.",
+    "who_gains": "Growers with unsellable crops, truckers who haul the cull, and farm towns with fewer rotting heaps.",
+    "who_pays": "Taxpayers, and shoppers who lose cheap odd-shaped produce."
+  },
+  {
+    "topic_id": "TP66",
+    "name": "Snow-Day Rules and Winter Courier Tires",
+    "description": "When it snows hard, school stays open while some children cannot reach it and the ward wants motorcycles off the road, so Otaru and Abashiri weigh district snow-day rules and studded tires for couriers on the worst days.",
+    "room": "Town hall",
+    "stakeholders_override": "BO12+; BO25+; BO14+; BO26-; BO23-",
+    "case_for": "A snow-day rule set by district and a safe tire rule for couriers keep children home when the road is bad and keep groceries moving to elders and shops.",
+    "case_against": "District rules make a patchwork, studded tires tear up the road, and a courier on ice is a risk the town does not need.",
+    "who_gains": "Children and parents on bad-weather days, plus shops and elders who need deliveries.",
+    "who_pays": "Road budgets and districts that must set rules, and couriers who must buy tires."
+  },
+  {
+    "topic_id": "TP67",
+    "name": "Ainu Co-Management of the Range",
+    "description": "Elders and townspeople of the Akan and Daisetsuzan range want a seat on a joint board with the ministry, while others would keep management with the ministry and ask the Ainu council for advice.",
+    "room": "Hearing",
+    "stakeholders_override": "BO28+; BO29+; BO30+; BO15-; BO23-",
+    "case_for": "People who have lived with the forest know it best, and a joint board gives them a seat and the range better care.",
+    "case_against": "A seat for one group on a public board raises questions of equal treatment and the constitution, and the ministry answers to everyone as it is.",
+    "who_gains": "Ainu communities, the range and the towns that depend on it.",
+    "who_pays": "The ministry's budget and its sole authority."
+  },
+  {
+    "topic_id": "TP68",
+    "name": "Ainu Guides as Park Rangers",
+    "description": "Guides who know the Lake Mashu lookout and the Akan trails would be hired as paid park rangers with training, so visitors meet them first and the paths gain people who know them.",
+    "room": "Lobbyist meeting",
+    "stakeholders_override": "BO28+; BO29+; BO30+; BO15-; BO23-",
+    "case_for": "Hiring guides who know the trails as paid rangers puts local knowledge to work and gives the people of the district real posts.",
+    "case_against": "Posts reserved for one group raise equal-treatment questions, since ranger hiring should be open to every applicant, and every post costs money.",
+    "who_gains": "Guides who become rangers, visitors at the desk and on the paths, and the parks themselves.",
+    "who_pays": "Taxpayers and the ministry's hiring budget, season after season."
+  },
+  {
+    "topic_id": "TP69",
+    "name": "Certified Label for Ainu-Made Crafts",
+    "description": "Ainu carvers and embroiderers want their work marked as genuine because fakes undercut them, and a certified label with an inspected register would let a buyer tell the real thing.",
+    "room": "Lobbyist meeting",
+    "stakeholders_override": "BO28+; BO29+; BO13+; BO26+; BO23-",
+    "case_for": "A certified label tells a buyer the work is genuine and keeps the makers' price from being undercut by fakes.",
+    "case_against": "A certificate needs an office and inspectors, favors one group's goods, and the market and ordinary labels might do the job.",
+    "who_gains": "Makers of genuine work, honest shops and buyers.",
+    "who_pays": "The certifying office and the makers who must register."
+  },
+  {
+    "topic_id": "TP70",
+    "name": "Training Ainu-Speaking Reporters",
+    "description": "One Ainu-language news bulletin airs each week from a regional radio studio, and public support could train Ainu-speaking reporters so the newsroom is built by speakers of the language.",
+    "room": "Press conference",
+    "stakeholders_override": "BO28+; BO29+; BO08+; BO23-; BO15-",
+    "case_for": "News made by speakers of the language is better news, and training reporters first builds the newsroom the language needs.",
+    "case_against": "Training a handful of reporters for a small audience spends public money, and broadcasters could train their own staff.",
+    "who_gains": "Ainu-speaking trainees, listeners and the newsroom.",
+    "who_pays": "Taxpayers and the broadcaster's training budget."
   }
 ]
