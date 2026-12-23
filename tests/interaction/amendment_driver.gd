@@ -44,8 +44,8 @@ func _check_carried() -> void:
 		return
 	var screen := get_tree().current_scene
 	var card := screen.find_child("AmendmentCard", true, false) as Control
-	var shown := (screen.find_child("AmendmentText", true, false) as Label).text
-	_expect(shown == Amendment.text_of(_bill), "the card does not say what the amendment does")
+	var shown := (screen.find_child("AmendmentParties", true, false) as Label).text
+	_expect(shown == CauseLines.join(StanceLines.party_changes(RunAmendment.reaction(GameState)["parties"])), "the card does not say how the parties react")
 	var table := screen.find_child("TableAmendment", true, false) as Button
 	_expect(card.get_global_rect().end.y <= table.get_global_rect().position.y, "the card covers the buttons")
 	_expect(card.get_global_rect().position.y > get_viewport().get_visible_rect().size.y * 0.5, "the card climbs over the characters")
@@ -90,7 +90,7 @@ func _check_failed() -> void:
 		return
 	await _finish("loss")
 	await _shot("6_failed")
-	_expect(_outcome_text().contains(StanceLines.describe_loss(RunAmendment.loss(GameState))), "the result does not say what losing cost")
+	_expect(_outcome_text().contains(Text.say("amendment.failed")), "the result does not say the amendment failed")
 	await _click(get_tree().current_scene.get_node("%OutcomeClose"))
 	await _through_transition()
 	await _reach(BATTLE, "a failed amendment should lead to the floor debate")

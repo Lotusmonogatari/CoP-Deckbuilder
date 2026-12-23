@@ -1,7 +1,7 @@
 class_name Amendment
 extends RefCounted
 ## The Amendment Debate's rules (2026-12-23, Cameron): before a bill's floor debate the player may table the amendment written for the
-## bill. Carry it and the chamber votes on the amended bill with no floor debate; lose it and the bill's supporters are annoyed, its opponents grateful, and the floor
+## bill. Carry it and the chamber votes on the amended bill with no floor debate; lose it and the floor
 ## debate goes ahead on the bill as it was. This file answers the questions about a bill and a stage; RunAmendment does it on the run.
 ##
 ## The amendment is data: Floor Vote Bills holds its sentence and its room, Floor Vote Party Positions where each party then stands.
@@ -60,10 +60,10 @@ static func amended(bill: Dictionary) -> Dictionary:
 	return out
 
 
-## What a lost amendment does to standing, as { "orgs": {id: change}, "parties": {party id: change} } (Cameron, 2026-12-23): the bill's
+## The one-time reaction to tabling, as { "orgs": {id: change}, "parties": {party id: change} } (Cameron, 2026-12-23): the bill's
 ## supporters (`sides`, from BillStance.sides(), and the Supportive parties) lose `points`, because the player held the bill up and might
 ## have spoiled it; its opponents gain them, because the player tried. A Neutral party has taken no side, so nothing moves.
-static func loss(bill: Dictionary, sides: Dictionary, points: int) -> Dictionary:
+static func reaction(bill: Dictionary, sides: Dictionary, points: int) -> Dictionary:
 	var orgs := {}
 	var parties := {}
 	for org_id: Variant in sides.get("supporters", []):

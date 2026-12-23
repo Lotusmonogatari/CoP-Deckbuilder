@@ -76,23 +76,32 @@ func test_carrying_it_skips_the_floor_debate_and_amends_the_vote() -> void:
 		assert_false(DataDB.get_floor_vote(entry[0]).has("amended"), "the bill in the data is untouched")
 
 
-func test_losing_it_moves_standing_and_the_floor_debate_goes_ahead() -> void:
+func test_tabling_it_draws_one_reaction_from_both_sides_whatever_becomes_of_it() -> void:
+	var points := Levers.whole("amendment_reaction")
+	for entry: Array in _levels():
+		_to_the_floor_debate(entry[0], entry[1])
+		var change := RunAmendment.reaction(GameState)
+		var sides := BillStance.sides(entry[1], DataDB.law_effects)
+		var standing: Dictionary = GameState.booster_standing.duplicate()
+		var parties: Dictionary = GameState.party_standing.duplicate()
+		RunAmendment.table(GameState)
+		assert_gt((change["orgs"] as Dictionary).size(), 0)
+		for org_id: String in change["orgs"]:
+			assert_eq(int(GameState.booster_standing[org_id]), int(standing[org_id]) + (-points if (sides["supporters"] as Array).has(org_id) else points), "%s %s" % [entry[0], org_id])
+		for party_id: String in change["parties"]:
+			var name := str(DataDB.get_party_by_id(party_id)["name"])
+			if party_id != RunParties.own_party_id(GameState):
+				assert_eq(int(GameState.party_standing[name]), int(parties.get(name, 50)) + int(change["parties"][party_id]), "%s %s" % [entry[0], name])
+		standing = GameState.booster_standing.duplicate()
+		RunLevel.finish_stage(GameState, LevelRunner.LOST)
+		assert_eq(GameState.booster_standing, standing, "%s: losing it costs nothing more" % entry[0])
+
+
+func test_losing_it_sends_the_floor_debate_ahead_on_the_original_bill() -> void:
 	for entry: Array in _levels():
 		_to_the_floor_debate(entry[0], entry[1])
 		RunAmendment.table(GameState)
-		var cost := RunAmendment.loss(GameState)
-		var standing: Dictionary = GameState.booster_standing.duplicate()
-		var parties: Dictionary = GameState.party_standing.duplicate()
 		RunLevel.finish_stage(GameState, LevelRunner.LOST)
-		var points := Levers.whole("amendment_loss_standing")
-		var sides := BillStance.sides(entry[1], DataDB.law_effects)
-		assert_gt((cost["orgs"] as Dictionary).size(), 0)
-		for org_id: String in cost["orgs"]:
-			assert_eq(int(GameState.booster_standing[org_id]), int(standing[org_id]) + (-points if (sides["supporters"] as Array).has(org_id) else points), "%s %s" % [entry[0], org_id])
-		for party_id: String in cost["parties"]:
-			var name := str(DataDB.get_party_by_id(party_id)["name"])
-			if party_id != RunParties.own_party_id(GameState):
-				assert_eq(int(GameState.party_standing[name]), int(parties.get(name, 50)) + int(cost["parties"][party_id]), "%s %s" % [entry[0], name])
 		assert_true(Amendment.is_floor_debate(GameState.level_runner.current_stage(), entry[1]))
 		assert_false(RunAmendment.offer_due(GameState), "no second offer")
 		assert_eq(_votes(RunStance.level_bill(GameState), "votes_yes"), _votes(entry[1], "votes_yes"), "the vote is on the bill as it was")
@@ -214,4 +223,4 @@ func test_the_result_panel_shows_only_what_the_result_moves() -> void:
 	assert_eq(OutcomePresenter.bill_changes(floor_debate, "win"), RunStance.stance_drift_preview(GameState))
 	assert_eq(OutcomePresenter.bill_changes(floor_debate, "loss"), {}, "a lost room moves nobody on the bill")
 	RunAmendment.table(GameState)
-	assert_eq(OutcomePresenter.bill_changes(GameState.level_runner.current_stage(), "loss"), RunAmendment.loss(GameState)["orgs"])
+	assert_eq(OutcomePresenter.bill_changes(GameState.level_runner.current_stage(), "loss"), {}, "the reaction came when it was tabled")

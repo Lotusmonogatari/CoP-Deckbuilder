@@ -98,17 +98,6 @@ static func describe_changes(deltas: Dictionary, party_delta: int) -> String:
 	return CauseLines.join(parts) if not parts.is_empty() else Text.say("floor_vote.stance_none")
 
 
-## What a lost amendment does to standing (Amendment.loss()) in words: the organizations, then the parties, the player's own as Party support.
-static func describe_loss(loss: Dictionary) -> String:
-	var parts: Array[String] = []
-	var names := BattleSetup.booster_names()
-	var orgs: Dictionary = loss.get("orgs", {})
-	for org_id: String in orgs:
-		parts.append("%s %+d" % [str(names.get(org_id, org_id)), int(orgs[org_id])])
-	parts.append_array(party_changes(loss.get("parties", {})))
-	return CauseLines.join(parts)
-
-
 ## "Butsutou -3" for each party in { party_id: delta }; the player's own party reads as Party support.
 static func party_changes(parties: Dictionary) -> Array[String]:
 	var parts: Array[String] = []

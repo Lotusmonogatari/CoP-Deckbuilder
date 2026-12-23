@@ -1,7 +1,7 @@
 class_name AmendmentOfferCard
 extends RefCounted
-## The card on the offer to amend a bill (2026-12-23): what the amendment does, what tabling and carrying it lead to, and what losing it
-## does to standing, with whom. Draws what RunAmendment.offer() hands it; it decides nothing.
+## The card on the offer to amend a bill (2026-12-23, worded by Cameron): feelings soften from here on, and how each organization and
+## party reacts to the tabling. Draws what RunAmendment.offer() hands it; it decides nothing.
 
 const CHIP := 84.0
 
@@ -11,15 +11,13 @@ static func make(offer: Dictionary) -> PanelContainer:
 	var card := OfficeFrameStyles.card(look, Text.say("amendment.heading"))
 	card.name = "AmendmentCard"
 	var column := card.get_node("Column") as VBoxContainer
-	column.add_child(_words(str(offer.get("text", "")), "AmendmentText"))
-	column.add_child(_words(Text.say("amendment.tabled", {"points": Levers.whole("amendment_tabled_organization_move"),
-		"usual": Levers.whole("stance_vote_delta")}), "AmendmentTabled", &"SmallLabel"))
-	column.add_child(_words(Text.say("amendment.win", {"vote": Levers.whole("amendment_carried_organization_move"),
-		"law": Levers.whole("amendment_law_effect")}), "AmendmentWin", &"SmallLabel"))
-	var loss: Dictionary = offer.get("loss", {})
-	column.add_child(_words(Text.say("amendment.lose", {"points": Levers.whole("amendment_loss_standing")}), "AmendmentLose", &"SmallLabel"))
-	column.add_child(OrgChip.row(StanceLines.chip_entries(loss.get("orgs", {})), true, CHIP))
-	column.add_child(_words(CauseLines.join(StanceLines.party_changes(loss.get("parties", {}))), "AmendmentParties", &"SmallLabel"))
+	var reaction: Dictionary = offer.get("reaction", {})
+	column.add_child(_words(Text.say("amendment.reaction"), "AmendmentReaction"))
+	column.add_child(OrgChip.row(StanceLines.chip_entries(reaction.get("orgs", {})), true, CHIP))
+	var parties := StanceLines.party_changes(reaction.get("parties", {}))
+	if not parties.is_empty():
+		column.add_child(_words(Text.say("amendment.parties"), "AmendmentPartiesHead"))
+		column.add_child(_words(CauseLines.join(parties), "AmendmentParties"))
 	var why := _refusal(offer)
 	if not why.is_empty():
 		var note := _words(why, "AmendmentRefusal")

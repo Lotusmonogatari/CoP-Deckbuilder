@@ -113,7 +113,7 @@ Balance and Rules rows whose key is named in no catalog row's Amount, Caps, Inpu
 335 levers in 78 groups (by the first word of the key):
 
 - **accusation** (1): `accusation_triggers`
-- **amendment** (4): `amendment_carried_organization_move`, `amendment_law_effect`, `amendment_loss_standing`, `amendment_tabled_organization_move`
+- **amendment** (4): `amendment_carried_organization_move`, `amendment_law_effect`, `amendment_reaction`, `amendment_tabled_organization_move`
 - **audience** (1): `audience_scale_largest_bonus`
 - **audio** (1): `audio_default_volume`
 - **awareness** (2): `awareness_gaffe_roll_delta`, `awareness_maximum`

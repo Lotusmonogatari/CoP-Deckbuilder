@@ -1,6 +1,6 @@
 class_name RunAmendment
 extends RefCounted
-## The Amendment Debate on the run (2026-12-23, Cameron): when the offer is made, tabling it, and what carrying or losing it does.
+## The Amendment Debate on the run (2026-12-23, Cameron): when the offer is made, what tabling it does to standing, and what carrying it does to the vote.
 ## The rules are in Amendment (scripts/rules/); every function here takes `gs`, the GameState autoload, which owns the run's fields.
 ## `gs.bill_amendment` is { "bill_id", "state" } for the level in progress, {} until the offer is answered: one offer a level.
 
@@ -26,7 +26,7 @@ static func offer_due(gs: Node) -> bool:
 	return Amendment.is_floor_debate(gs.level_runner.current_stage(), bill) and not _vote_stage(gs).is_empty()
 
 
-## Everything the offer shows: { "bill", "text", "hours", "refusal" (Amendment's word, "" when it can be tabled), "free_hours", "loss" }.
+## Everything the offer shows: { "bill", "text", "hours", "refusal" (Amendment's word, "" when it can be tabled), "free_hours", "reaction" }.
 static func offer(gs: Node) -> Dictionary:
 	var bill := _bill(gs)
 	if bill.is_empty():
@@ -35,7 +35,7 @@ static func offer(gs: Node) -> Dictionary:
 	var free := maxi(0, RunCalendar.work_hours_left(gs) - _hours_ahead(gs))
 	var locked := str(RunScenes.vote_lock(gs, str(bill.get("bill_id", ""))).get("state", "free")) != "free"
 	return {"bill": bill, "text": Amendment.text_of(bill), "hours": hours, "free_hours": free,
-		"refusal": Amendment.refusal(locked, hours, free), "loss": loss(gs)}
+		"refusal": Amendment.refusal(locked, hours, free), "reaction": reaction(gs)}
 
 
 ## The player goes straight to the floor debate.
@@ -43,7 +43,7 @@ static func decline(gs: Node) -> void:
 	_answer(gs, Amendment.DECLINED)
 
 
-## The player tables it: the bill's Amendment Debate becomes the next stage. False (and nothing changes) when it cannot be tabled.
+## The player tables it: both sides react, once, and the bill's Amendment Debate becomes the next stage. False (and nothing changes) when it cannot be tabled.
 static func table(gs: Node) -> bool:
 	if not offer_due(gs) or not str(offer(gs).get("refusal", "")).is_empty():
 		return false
@@ -54,6 +54,7 @@ static func table(gs: Node) -> bool:
 	stage["amends"] = str(bill.get("bill_id", ""))
 	gs.level_runner.insert_stage(stage, gs.level_runner.index)
 	RunLevel.record_faced(gs, stage)
+	_react(gs)
 	_answer(gs, Amendment.TABLED)
 	return true
 
@@ -64,12 +65,11 @@ static func is_debate(stage: Dictionary) -> bool:
 
 
 ## Called as a stage ends, once the runner has moved on. A carried amendment sets the floor debate aside and puts the amended bill before
-## the chamber; a failed one costs standing. A debate that ended undecided is played again, so nothing is settled yet.
+## the chamber; after a failed one the floor debate and the original vote follow. A debate that ended undecided is played again, so nothing is settled yet.
 static func settle(gs: Node, stage: Dictionary, outcome: String) -> void:
 	if not is_debate(stage) or outcome not in [LevelRunner.WON, LevelRunner.LOST]:
 		return
 	if outcome == LevelRunner.LOST:
-		_charge_loss(gs)
 		gs.bill_amendment["state"] = Amendment.FAILED
 		return
 	gs.bill_amendment["state"] = Amendment.CARRIED
@@ -100,11 +100,11 @@ static func law_size(amended: bool) -> int:
 	return Levers.whole("amendment_law_effect") if amended else StatuteBook.FULL_SIZE
 
 
-## What losing the debate does to standing: { "orgs": {id: change}, "parties": {party id: change} }.
-static func loss(gs: Node) -> Dictionary:
+## What tabling the amendment does to standing: { "orgs": {id: change}, "parties": {party id: change} }.
+static func reaction(gs: Node) -> Dictionary:
 	var bill := _bill(gs)
-	return Amendment.loss(bill, BillStance.sides(bill, DataDB.law_effects, RunStance._party_tier_booster_ids(gs)),
-		Levers.whole("amendment_loss_standing"))
+	return Amendment.reaction(bill, BillStance.sides(bill, DataDB.law_effects, RunStance._party_tier_booster_ids(gs)),
+		Levers.whole("amendment_reaction"))
 
 
 ## Who presents the offer: the hired Policy Research Assistant, else anyone on staff, else a party whip.
@@ -139,16 +139,16 @@ static func _vote_stage(gs: Node) -> Dictionary:
 
 
 ## Moves the standing, exactly as the offer said it would: allied and rival organizations do not follow along.
-static func _charge_loss(gs: Node) -> void:
-	var cost := loss(gs)
+static func _react(gs: Node) -> void:
+	var change := reaction(gs)
 	var cause := Text.say("record.cause_amendment", {"bill": str(_bill(gs).get("bill_name", ""))})
 	var linked: bool = gs._links_suspended
 	gs._links_suspended = true
 	RunMeta._under_cause(gs, cause, func() -> void:
-		for org_id: String in cost["orgs"]:
-			RunMeta._apply_booster_delta(gs, org_id, int(cost["orgs"][org_id])))
+		for org_id: String in change["orgs"]:
+			RunMeta._apply_booster_delta(gs, org_id, int(change["orgs"][org_id])))
 	gs._links_suspended = linked
 	var parties := {}
-	for party_id: String in cost["parties"]:
-		parties[str(DataDB.get_party_by_id(party_id).get("name", ""))] = int(cost["parties"][party_id])
+	for party_id: String in change["parties"]:
+		parties[str(DataDB.get_party_by_id(party_id).get("name", ""))] = int(change["parties"][party_id])
 	RunParties.apply_floor_vote_favorability(gs, parties, cause)

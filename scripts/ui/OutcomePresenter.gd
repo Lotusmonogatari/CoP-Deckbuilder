@@ -236,13 +236,13 @@ func _body_for(engine: BattleEngine, stage: Dictionary) -> String:
 	return "\n".join(lines)
 
 
-## After an Amendment Debate, what became of the amendment: the vote it leads to, or the standing it cost and with whom.
+## After an Amendment Debate, what became of the amendment and what it leads to.
 func _add_amendment_note(lines: Array[String], stage: Dictionary, carried: bool) -> void:
 	if not RunAmendment.is_debate(stage):
 		return
 	lines.append("")
 	lines.append(Text.say("amendment.carried") if carried
-		else Text.say("amendment.failed", {"changes": StanceLines.describe_loss(RunAmendment.loss(GameState))}))
+		else Text.say("amendment.failed"))
 
 
 ## What this stage moved, worked out here rather than read back afterwards.
@@ -357,16 +357,12 @@ static func with_drift(changes: Array[Dictionary], drift: Dictionary) -> Array[D
 	return out
 
 
-## What the stage's result does to the organizations on the level's bill: a won room's drift, a lost Amendment Debate's thanks and blame,
-## and nothing for any other loss (the icons once showed a lost room the drift only a win pays, 2026-12-23).
+## What the stage's result does to the organizations on the level's bill: a won room's drift, and nothing for a loss (the icons once
+## showed a lost room the drift only a win pays, 2026-12-23).
 static func bill_changes(stage: Dictionary, outcome: String) -> Dictionary:
-	if str(stage.get("mode", "")) != "Combat":
+	if outcome != "win" or str(stage.get("mode", "")) != "Combat":
 		return {}
-	if outcome == "win":
-		return RunStance.stance_drift_preview(GameState)
-	if outcome == "loss" and RunAmendment.is_debate(stage):
-		return RunAmendment.loss(GameState)["orgs"]
-	return {}
+	return RunStance.stance_drift_preview(GameState)
 
 
 ## One icon per organisation the stage touched. Tapping an icon shows its name

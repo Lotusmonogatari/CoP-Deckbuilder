@@ -49,12 +49,12 @@ func test_why_it_cannot_be_tabled() -> void:
 	assert_eq(Amendment.refusal(true, 2, 0), Amendment.LOCKED, "the whip's hold is the reason that matters")
 
 
-func test_a_loss_annoys_the_supporters_and_is_thanked_by_the_opponents() -> void:
+func test_tabling_annoys_the_supporters_and_is_thanked_by_the_opponents() -> void:
 	var bill := _bill()
 	(bill["positions"] as Array).append({"party_id": "PT03", "disposition": "Supportive"})
-	var loss := Amendment.loss(bill, {"supporters": ["BO1"], "opponents": ["BO2", "BO3"]}, 3)
-	assert_eq(loss["orgs"], {"BO1": -3, "BO2": 3, "BO3": 3})
-	assert_eq(loss["parties"], {"PT01": 3, "PT03": -3}, "a Neutral party has taken no side")
+	var change := Amendment.reaction(bill, {"supporters": ["BO1"], "opponents": ["BO2", "BO3"]}, 3)
+	assert_eq(change["orgs"], {"BO1": -3, "BO2": 3, "BO3": 3})
+	assert_eq(change["parties"], {"PT01": 3, "PT03": -3}, "a Neutral party has taken no side")
 
 
 func test_an_amendment_softens_what_organizations_feel() -> void:
