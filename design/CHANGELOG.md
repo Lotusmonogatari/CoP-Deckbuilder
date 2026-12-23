@@ -4369,3 +4369,11 @@ Cameron: parties shouldn't reference their own name. Fourteen Floor Vote Party P
 | **New files** | `scripts/run/RunAccusations.gd` (Rumor! and Scandal!), `RunScenes.gd` (dated events, Decision! scenes, the whip), `RunCalendar.gd` (the week calendar and levels on offer), `RunPromises.gd` (promises and follow-ups). No behavior change. |
 | **GameState** | 67 functions moved, each with a one-line forward. 9,061 to 8,347 lines. Level start and finish, the clock, the Directive, decay and vote reading stay for now. |
 | **Checks** | Quick tier: matching unit tests and nine click tests, the compile check. One real bug (a wrongly typed variable in the helper's output) was caught by `test_accusation_run` and fixed. Full gate not run. |
+
+## 2026-12-23: GameState split, phase 5: staff, the Directive, the week's end, vote reading
+
+| What | Detail |
+|---|---|
+| **New files** | `scripts/run/RunStaffPay.gd`, `RunStaffDay.gd`, `RunDirective.gd`, `RunWeekEnd.gd`, `RunVoteRead.gd`. No behavior change. |
+| **GameState** | 92 functions moved, each with a one-line forward. 8,347 to 7,461 lines. |
+| **Checks** | Quick tier: about 400 matching unit tests and eight click tests, the compile check (784 scripts). Two typing slips from the move were caught by the staff tests and fixed. Full gate not run. |

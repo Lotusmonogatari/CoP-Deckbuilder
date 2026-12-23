@@ -4856,123 +4856,62 @@ var awareness_standing_report: Array = []
 ## The tier of the primary Policy Research Assistant; -1 when none is hired.
 ## (Extra staff do not count: the primary is the one every scene reads.)
 func research_tier() -> int:
-	var primary: Dictionary = staff_hired.get(DataDB.staff_role_for(DataDB.JOB_BRIEFS), {})
-	return int(primary.get("tier", 0)) if not primary.is_empty() else -1
-
+	return RunVoteRead.research_tier(self)
 
 ## Read the Vote Intention Research adds at the assistant's tier (VoteRead: 20, 25 or 30).
 func research_briefing_points() -> int:
-	return VoteRead.research_points(research_tier(), VoteRead.config())
-
+	return RunVoteRead.research_briefing_points(self)
 
 ## A fresh reading for a new level: nothing won, nothing researched, and a new hidden draw.
 func reset_vote_read() -> void:
-	vote_read = {"stages": {}, "research": 0, "draw": randi_range(-100, 100)}
-
+	RunVoteRead.reset_vote_read(self)
 
 ## The hidden draw behind the best guess (-100 to 100). An old save, or a screen opened before any level began, makes it now, once.
 func vote_read_draw() -> int:
-	if not vote_read.has("draw"):
-		vote_read["draw"] = randi_range(-100, 100)
-	return int(vote_read["draw"])
-
+	return RunVoteRead.vote_read_draw(self)
 
 ## What winning `stage_id` adds to the Read (a Committee, Caucus or Floor Debate; the stage's own Stage Type), from the margins recorded in the
 ## battle. A stage played again keeps the better of its two results.
 func _note_vote_read(stage_id: String, win_margins: Array) -> void:
-	var kind := str(DataDB.get_stage(stage_id).get("stage_type", ""))
-	var points := VoteRead.stage_points(kind, win_margins, VoteRead.config())
-	if points <= 0:
-		return
-	if not vote_read.has("stages"):
-		vote_read["stages"] = {}
-	var stages: Dictionary = vote_read["stages"]
-	stages[stage_id] = maxi(int(stages.get(stage_id, 0)), points)
-	# A won Committee or Caucus in a level that ends in a vote is followed by a briefing on where the vote stands.
-	if VoteRead.earns_a_briefing(kind) and _level_has_a_vote():
-		vote_read["briefing"] = true
-
+	RunVoteRead._note_vote_read(self, stage_id, win_margins)
 
 ## True when the level in progress has a Floor Vote stage.
 func _level_has_a_vote() -> bool:
-	return not _vote_bill().is_empty()
-
+	return RunVoteRead._level_has_a_vote(self)
 
 ## The bill of the level's Floor Vote stage ({} when the level has none): the stage's own floor_vote dictionary, with its party positions.
 func _vote_bill() -> Dictionary:
-	if level_runner == null:
-		return {}
-	for stage: Dictionary in level_runner.stages:
-		if str(stage.get("mode", "")) == "Vote" and stage.get("floor_vote") is Dictionary:
-			return stage["floor_vote"] as Dictionary
-	return {}
-
+	return RunVoteRead._vote_bill(self)
 
 ## True when a briefing on the vote is waiting to be given (the next screen between two stages gives it).
 func vote_briefing_due() -> bool:
-	return is_in_level() and bool(vote_read.get("briefing", false)) and not _vote_bill().is_empty()
-
+	return RunVoteRead.vote_briefing_due(self)
 
 ## Takes the waiting briefing: { "presenter": id, "kind": BRIEFING_STAFF or BRIEFING_WHIP, "bill": the bill } and clears it. The hired Policy
 ## Research Assistant gives it; with none hired, one of the party whips does.
 func take_vote_briefing() -> Dictionary:
-	vote_read["briefing"] = false
-	var bill := _vote_bill()
-	if bill.is_empty():
-		return {}
-	var assistants := staff_in_role(DataDB.staff_role_for(DataDB.JOB_BRIEFS))
-	if not assistants.is_empty():
-		return {"presenter": str(assistants[0].get("staff_id", "")), "kind": StageTransition.BRIEFING_STAFF, "bill": bill}
-	var whips: Array[String] = []
-	for person: Dictionary in DataDB.opponents:
-		if str(person.get("role", "")) == "Party Whip's Office":
-			whips.append(str(person.get("opp_id", "")))
-	if whips.is_empty():
-		return {}
-	return {"presenter": whips[randi_range(0, whips.size() - 1)], "kind": StageTransition.BRIEFING_WHIP, "bill": bill}
-
+	return RunVoteRead.take_vote_briefing(self)
 
 ## The Read (0 to 100) the player has of this level's Floor Vote.
 func vote_read_points() -> int:
-	return VoteRead.read(vote_read.get("stages", {}) as Dictionary, int(vote_read.get("research", 0)))
-
+	return RunVoteRead.vote_read_points(self)
 
 ## True once the Vote Intention Research has been commissioned for this level.
 func vote_research_done() -> bool:
-	return int(vote_read.get("research", 0)) > 0
-
+	return RunVoteRead.vote_research_done(self)
 
 ## True when nothing is left in doubt: research done, the top staff tier, and `whips` whipped votes (the Floor Vote screen's own count).
 func vote_confirmed(whips: int) -> bool:
-	return VoteRead.is_confirmed(vote_research_done(), research_tier(), whips, VoteRead.config())
-
+	return RunVoteRead.vote_confirmed(self, whips)
 
 ## Why a Research Briefing cannot be bought now, as a sentence; "" when it can.
 func research_briefing_refusal() -> String:
-	if research_tier() < 0:
-		return Text.say("floor_vote.research_no_assistant")
-	if vote_research_done():
-		return Text.say("floor_vote.research_done")
-	if vote_read_points() >= 100:
-		return Text.say("floor_vote.research_nothing_left")
-	var hours_refusal := _hours_refusal(Levers.whole("research_assistant_briefing_hours"))
-	if not hours_refusal.is_empty():
-		return hours_refusal
-	var cost := Levers.whole("research_assistant_briefing_xp")
-	if xp < cost:
-		return Text.say("floor_vote.research_no_xp", {"xp": cost})
-	return ""
-
+	return RunVoteRead.research_briefing_refusal(self)
 
 ## Buys the briefing: hours and XP are paid, and the Unknown share shrinks by
 ## the tier's points. Returns false (and charges nothing) when refused.
 func buy_research_briefing() -> bool:
-	if not research_briefing_refusal().is_empty():
-		return false
-	spend_hours(Levers.whole("research_assistant_briefing_hours"))
-	_move_xp(-Levers.whole("research_assistant_briefing_xp"))
-	vote_read["research"] = maxi(research_briefing_points(), 1)
-	return true
+	return RunVoteRead.buy_research_briefing(self)
 
 
 ## Called by the Office when the player starts a level.
