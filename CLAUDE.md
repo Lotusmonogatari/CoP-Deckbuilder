@@ -239,3 +239,4 @@ How the code is organised (autoloads, the rules-versus-screens split, the battle
 - BI70 An Act to Enhance Nikkei Ties imported: TP53, LV194 to LV196, ST603 to ST613, EV153 and EV154, DS34 and DS35 (2026-12-21, Cameron; branch `claude/clever-goodall-aagrc8`)
 - Mentoring and pep talks cost more each use; Wave 1 topic package imported and improved: TP54 to TP57, LV197 to LV200 (2026-12-23, Cameron; branch `claude/clever-goodall-aagrc8`)
 - Wave 2 topic package imported: TP58 to TP61, LV201 to LV204; six accusers became opponents OP148 to OP153 (2026-12-23, Cameron; branch `claude/clever-goodall-aagrc8`)
+- Waves 3 and 4 imported: TP62 to TP70, LV205 to LV217, BI71 to BI74; opponents OP154 to OP159 (2026-12-23, Cameron; branch `claude/clever-goodall-aagrc8`)
