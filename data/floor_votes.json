@@ -18,6 +18,8 @@
     "main_risk": "Disputes over ancestral land claims.",
     "middle_ground": "A language-school fund with no land process.",
     "decision_scene": null,
+    "amendment_text": null,
+    "amendment_stage": null,
     "positions": [
       {
         "bill_id": "BI01",
@@ -100,6 +102,8 @@
     "main_risk": "Overproduction paid for by the treasury.",
     "middle_ground": "A temporary support fund for bad years.",
     "decision_scene": null,
+    "amendment_text": null,
+    "amendment_stage": null,
     "positions": [
       {
         "bill_id": "BI02",
@@ -182,6 +186,8 @@
     "main_risk": "A race to the bottom on labor protections.",
     "middle_ground": "A single pilot zone with a review.",
     "decision_scene": null,
+    "amendment_text": null,
+    "amendment_stage": null,
     "positions": [
       {
         "bill_id": "BI03",
@@ -264,6 +270,8 @@
     "main_risk": "Cost overruns on tunnels and track.",
     "middle_ground": "Freight upgrades first, with passengers in a second step.",
     "decision_scene": null,
+    "amendment_text": null,
+    "amendment_stage": null,
     "positions": [
       {
         "bill_id": "BI04",
@@ -346,6 +354,8 @@
     "main_risk": "Escalating tension with Russia.",
     "middle_ground": "Shared patrols with allies.",
     "decision_scene": null,
+    "amendment_text": null,
+    "amendment_stage": null,
     "positions": [
       {
         "bill_id": "BI05",
@@ -428,6 +438,8 @@
     "main_risk": "Exploitation of workers and strained housing.",
     "middle_ground": "A smaller visa quota for seasonal work only.",
     "decision_scene": null,
+    "amendment_text": null,
+    "amendment_stage": null,
     "positions": [
       {
         "bill_id": "BI06",
@@ -510,6 +522,8 @@
     "main_risk": "Projects delayed by local objections.",
     "middle_ground": "Backup generators for hospitals first.",
     "decision_scene": null,
+    "amendment_text": null,
+    "amendment_stage": null,
     "positions": [
       {
         "bill_id": "BI07",
@@ -592,6 +606,8 @@
     "main_risk": "Weaker spending in poorer households.",
     "middle_ground": "A tax on the largest incomes.",
     "decision_scene": null,
+    "amendment_text": null,
+    "amendment_stage": null,
     "positions": [
       {
         "bill_id": "BI08",
@@ -674,6 +690,8 @@
     "main_risk": "Gaps between rich and poor prefectures.",
     "middle_ground": "Devolving one budget line as a trial.",
     "decision_scene": null,
+    "amendment_text": null,
+    "amendment_stage": null,
     "positions": [
       {
         "bill_id": "BI09",
@@ -756,6 +774,8 @@
     "main_risk": "Qualified candidates passed over.",
     "middle_ground": "Voluntary party targets with public reports.",
     "decision_scene": null,
+    "amendment_text": null,
+    "amendment_stage": null,
     "positions": [
       {
         "bill_id": "BI10",
@@ -838,6 +858,8 @@
     "main_risk": "A commission with no power to settle anything.",
     "middle_ground": "A yearly meeting with no standing body.",
     "decision_scene": null,
+    "amendment_text": null,
+    "amendment_stage": null,
     "positions": [
       {
         "bill_id": "BI11",
@@ -920,6 +942,8 @@
     "main_risk": "An unelected body choosing judges.",
     "middle_ground": "Public hearings on Cabinet nominees.",
     "decision_scene": null,
+    "amendment_text": null,
+    "amendment_stage": null,
     "positions": [
       {
         "bill_id": "BI12",
@@ -1002,6 +1026,8 @@
     "main_risk": "Favoring some faiths over others.",
     "middle_ground": "Grants for building safety only.",
     "decision_scene": null,
+    "amendment_text": null,
+    "amendment_stage": null,
     "positions": [
       {
         "bill_id": "BI13",
@@ -1084,6 +1110,8 @@
     "main_risk": "Pork spending that buys votes.",
     "middle_ground": "Grants allocated by an independent panel.",
     "decision_scene": null,
+    "amendment_text": null,
+    "amendment_stage": null,
     "positions": [
       {
         "bill_id": "BI14",
@@ -1166,6 +1194,8 @@
     "main_risk": "Subsidies for firms that would come anyway.",
     "middle_ground": "Grants for small tech firms only.",
     "decision_scene": null,
+    "amendment_text": null,
+    "amendment_stage": null,
     "positions": [
       {
         "bill_id": "BI15",
@@ -1248,6 +1278,8 @@
     "main_risk": "Wiretaps used against ordinary protest.",
     "middle_ground": "Wiretaps only with a court order each time.",
     "decision_scene": null,
+    "amendment_text": null,
+    "amendment_stage": null,
     "positions": [
       {
         "bill_id": "BI16",
@@ -1330,6 +1362,8 @@
     "main_risk": "A split in public opinion.",
     "middle_ground": "Letting each town decide for itself.",
     "decision_scene": null,
+    "amendment_text": null,
+    "amendment_stage": null,
     "positions": [
       {
         "bill_id": "BI17",
@@ -1412,6 +1446,8 @@
     "main_risk": "Power held past the end of the crisis.",
     "middle_ground": "Emergency powers needing an Assembly vote.",
     "decision_scene": null,
+    "amendment_text": null,
+    "amendment_stage": null,
     "positions": [
       {
         "bill_id": "BI18",
@@ -1494,6 +1530,8 @@
     "main_risk": "Being drawn into a foreign conflict.",
     "middle_ground": "Observer status at exercises.",
     "decision_scene": null,
+    "amendment_text": null,
+    "amendment_stage": null,
     "positions": [
       {
         "bill_id": "BI19",
@@ -1576,6 +1614,8 @@
     "main_risk": "Foreign dairy undercutting local farms.",
     "middle_ground": "Phasing tariffs down over a long period.",
     "decision_scene": null,
+    "amendment_text": null,
+    "amendment_stage": null,
     "positions": [
       {
         "bill_id": "BI20",
@@ -1658,6 +1698,8 @@
     "main_risk": "Scaring off honest investment.",
     "middle_ground": "A registry of foreign owners without review.",
     "decision_scene": null,
+    "amendment_text": null,
+    "amendment_stage": null,
     "positions": [
       {
         "bill_id": "BI21",
@@ -1740,6 +1782,8 @@
     "main_risk": "Overcrowded resorts and strained services.",
     "middle_ground": "Visa waivers for group tours only.",
     "decision_scene": null,
+    "amendment_text": null,
+    "amendment_stage": null,
     "positions": [
       {
         "bill_id": "BI22",
@@ -1822,6 +1866,8 @@
     "main_risk": "Weakening our claim to the islands.",
     "middle_ground": "A fishing agreement without tourism.",
     "decision_scene": null,
+    "amendment_text": null,
+    "amendment_stage": null,
     "positions": [
       {
         "bill_id": "BI23",
@@ -1904,6 +1950,8 @@
     "main_risk": "An accident after a quake.",
     "middle_ground": "A restart only after an outside safety review.",
     "decision_scene": null,
+    "amendment_text": null,
+    "amendment_stage": null,
     "positions": [
       {
         "bill_id": "BI24",
@@ -1986,6 +2034,8 @@
     "main_risk": "Gambling addiction and organized crime.",
     "middle_ground": "A resort with no casino floor.",
     "decision_scene": null,
+    "amendment_text": null,
+    "amendment_stage": null,
     "positions": [
       {
         "bill_id": "BI25",
@@ -2068,6 +2118,8 @@
     "main_risk": "Exams that miss real-world skill.",
     "middle_ground": "Exams for senior posts only.",
     "decision_scene": null,
+    "amendment_text": null,
+    "amendment_stage": null,
     "positions": [
       {
         "bill_id": "BI26",
@@ -2150,6 +2202,8 @@
     "main_risk": "Closed shops and fewer jobs in poor towns.",
     "middle_ground": "A lower rate in the poorest towns for a few years.",
     "decision_scene": null,
+    "amendment_text": null,
+    "amendment_stage": null,
     "positions": [
       {
         "bill_id": "BI27",
@@ -2232,6 +2286,8 @@
     "main_risk": "An unelected commission with too much say.",
     "middle_ground": "Public hearings on redistricting.",
     "decision_scene": null,
+    "amendment_text": null,
+    "amendment_stage": null,
     "positions": [
       {
         "bill_id": "BI28",
@@ -2314,6 +2370,8 @@
     "main_risk": "The state teaching one view of virtue.",
     "middle_ground": "An optional ethics elective.",
     "decision_scene": null,
+    "amendment_text": null,
+    "amendment_stage": null,
     "positions": [
       {
         "bill_id": "BI29",
@@ -2396,6 +2454,8 @@
     "main_risk": "A backlash that harms community ties.",
     "middle_ground": "Advisory seats on town councils.",
     "decision_scene": null,
+    "amendment_text": null,
+    "amendment_stage": null,
     "positions": [
       {
         "bill_id": "BI30",
@@ -2478,6 +2538,8 @@
     "main_risk": "Lost jobs in forest towns.",
     "middle_ground": "A few core reserves with managed use around them.",
     "decision_scene": null,
+    "amendment_text": null,
+    "amendment_stage": null,
     "positions": [
       {
         "bill_id": "BI31",
@@ -2560,6 +2622,8 @@
     "main_risk": "Small hospitals with too few doctors.",
     "middle_ground": "Mobile clinics only.",
     "decision_scene": null,
+    "amendment_text": null,
+    "amendment_stage": null,
     "positions": [
       {
         "bill_id": "BI32",
@@ -2642,6 +2706,8 @@
     "main_risk": "A data breach exposing everyone's records.",
     "middle_ground": "Separate cards with a single sign-in.",
     "decision_scene": null,
+    "amendment_text": null,
+    "amendment_stage": null,
     "positions": [
       {
         "bill_id": "BI33",
@@ -2724,6 +2790,8 @@
     "main_risk": "A broadcaster answerable to no one.",
     "middle_ground": "A fixed budget but a ministerial appointee.",
     "decision_scene": null,
+    "amendment_text": null,
+    "amendment_stage": null,
     "positions": [
       {
         "bill_id": "BI34",
@@ -2806,6 +2874,8 @@
     "main_risk": "Money moving to groups outside the rules.",
     "middle_ground": "Publication without caps.",
     "decision_scene": null,
+    "amendment_text": null,
+    "amendment_stage": null,
     "positions": [
       {
         "bill_id": "BI35",
@@ -2888,6 +2958,8 @@
     "main_risk": "Cuts to services to pay for the tax cut.",
     "middle_ground": "A cut for small firms only.",
     "decision_scene": null,
+    "amendment_text": null,
+    "amendment_stage": null,
     "positions": [
       {
         "bill_id": "BI36",
@@ -2970,6 +3042,8 @@
     "main_risk": "Higher costs in cold, spread-out towns.",
     "middle_ground": "A carbon price with exemptions for fuel in cold regions.",
     "decision_scene": null,
+    "amendment_text": null,
+    "amendment_stage": null,
     "positions": [
       {
         "bill_id": "BI37",
@@ -3052,6 +3126,8 @@
     "main_risk": "Quotas concentrated in a few large boats.",
     "middle_ground": "Quotas that cannot be traded.",
     "decision_scene": null,
+    "amendment_text": null,
+    "amendment_stage": null,
     "positions": [
       {
         "bill_id": "BI38",
@@ -3134,6 +3210,8 @@
     "main_risk": "Waste on a closed circle of contractors.",
     "middle_ground": "Short contracts with open bidding.",
     "decision_scene": null,
+    "amendment_text": null,
+    "amendment_stage": null,
     "positions": [
       {
         "bill_id": "BI39",
@@ -3216,6 +3294,8 @@
     "main_risk": "A commission that pushes a hidden agenda.",
     "middle_ground": "A temporary commission with one report.",
     "decision_scene": null,
+    "amendment_text": null,
+    "amendment_stage": null,
     "positions": [
       {
         "bill_id": "BI40",
@@ -3298,6 +3378,8 @@
     "main_risk": "Data shared without limits.",
     "middle_ground": "A trial at one port.",
     "decision_scene": null,
+    "amendment_text": null,
+    "amendment_stage": null,
     "positions": [
       {
         "bill_id": "BI41",
@@ -3380,6 +3462,8 @@
     "main_risk": "Damage to fisheries and sacred sites.",
     "middle_ground": "Fishing only, no mining.",
     "decision_scene": null,
+    "amendment_text": null,
+    "amendment_stage": null,
     "positions": [
       {
         "bill_id": "BI42",
@@ -3462,6 +3546,8 @@
     "main_risk": "Dependence on one big trading partner.",
     "middle_ground": "Phased tariff cuts on non-sensitive goods.",
     "decision_scene": null,
+    "amendment_text": null,
+    "amendment_stage": null,
     "positions": [
       {
         "bill_id": "BI43",
@@ -3544,6 +3630,8 @@
     "main_risk": "Grants for farms that cannot survive.",
     "middle_ground": "Mentoring programs with no grants.",
     "decision_scene": null,
+    "amendment_text": null,
+    "amendment_stage": null,
     "positions": [
       {
         "bill_id": "BI44",
@@ -3626,6 +3714,8 @@
     "main_risk": "Funds spent on the wrong things.",
     "middle_ground": "Matching grants tied to results.",
     "decision_scene": null,
+    "amendment_text": null,
+    "amendment_stage": null,
     "positions": [
       {
         "bill_id": "BI45",
@@ -3708,6 +3798,8 @@
     "main_risk": "Red tape and disputes at small firms.",
     "middle_ground": "Guidance and mediation ahead of penalties.",
     "decision_scene": null,
+    "amendment_text": null,
+    "amendment_stage": null,
     "positions": [
       {
         "bill_id": "BI46",
@@ -3790,6 +3882,8 @@
     "main_risk": "Staff shortages at small firms.",
     "middle_ground": "Leave for parents, with childcare as a second step.",
     "decision_scene": null,
+    "amendment_text": null,
+    "amendment_stage": null,
     "positions": [
       {
         "bill_id": "BI47",
@@ -3872,6 +3966,8 @@
     "main_risk": "Tracking innocent people.",
     "middle_ground": "Cameras without facial recognition.",
     "decision_scene": null,
+    "amendment_text": null,
+    "amendment_stage": null,
     "positions": [
       {
         "bill_id": "BI48",
@@ -3954,6 +4050,8 @@
     "main_risk": "Far-away offices and lost local voices.",
     "middle_ground": "Voluntary sharing of services between towns.",
     "decision_scene": null,
+    "amendment_text": null,
+    "amendment_stage": null,
     "positions": [
       {
         "bill_id": "BI49",
@@ -4036,6 +4134,8 @@
     "main_risk": "Leaders chosen by loud, small factions.",
     "middle_ground": "A ballot of party delegates.",
     "decision_scene": null,
+    "amendment_text": null,
+    "amendment_stage": null,
     "positions": [
       {
         "bill_id": "BI50",
@@ -4118,6 +4218,8 @@
     "main_risk": null,
     "middle_ground": null,
     "decision_scene": "DS08",
+    "amendment_text": null,
+    "amendment_stage": null,
     "positions": [
       {
         "bill_id": "BI51",
@@ -4200,6 +4302,8 @@
     "main_risk": null,
     "middle_ground": null,
     "decision_scene": "DS09",
+    "amendment_text": null,
+    "amendment_stage": null,
     "positions": [
       {
         "bill_id": "BI52",
@@ -4282,6 +4386,8 @@
     "main_risk": "Foreign boats landing cheap uni and dumping it on the Hokkaidō market.",
     "middle_ground": "An origin certificate at landing and a three-year sunset clause.",
     "decision_scene": null,
+    "amendment_text": null,
+    "amendment_stage": null,
     "positions": [
       {
         "bill_id": "BI53",
@@ -4364,6 +4470,8 @@
     "main_risk": "A breach exposing internal talks, officials who stop writing things down, and a rollout that outruns its budget.",
     "middle_ground": "A five-year phase-in with retraining for older staff and an annual outside audit.",
     "decision_scene": null,
+    "amendment_text": null,
+    "amendment_stage": null,
     "positions": [
       {
         "bill_id": "BI54",
@@ -4446,6 +4554,8 @@
     "main_risk": "Large operators crowd out local firms, remote towns get worse pickup and longer routes, and promised savings never reach residents.",
     "middle_ground": "Towns may opt out if they meet a published service standard.",
     "decision_scene": null,
+    "amendment_text": null,
+    "amendment_stage": null,
     "positions": [
       {
         "bill_id": "BI55",
@@ -4528,6 +4638,8 @@
     "main_risk": "Too few trained instructors and a bill the towns cannot pay, with nationalist overtones that divide communities.",
     "middle_ground": "Central training and certification for instructors and coaches, for schools that choose to use their existing authority to offer the courses.",
     "decision_scene": null,
+    "amendment_text": null,
+    "amendment_stage": null,
     "positions": [
       {
         "bill_id": "BI56",
@@ -4610,6 +4722,8 @@
     "main_risk": "Mega towers rise in towns that never asked for them, and permit decisions at the Ministry of Construction and Development become a fight no mayor can settle.",
     "middle_ground": "Zoning goals backed by fiscal incentives and permit priority for municipalities that need national approvals, in place of hard minimums.",
     "decision_scene": null,
+    "amendment_text": null,
+    "amendment_stage": null,
     "positions": [
       {
         "bill_id": "BI57",
@@ -4692,6 +4806,8 @@
     "main_risk": "The Labor Federation treats passage as a stab in the back, and the loss of the register leaves workshops in Tsugaru and Nibutani with no protection against cheap imports.",
     "middle_ground": "Keep the court-ordered airport screening, end the length and diameter mandate, and replace the register with a voluntary seal and an apprenticeship fund.",
     "decision_scene": null,
+    "amendment_text": null,
+    "amendment_stage": null,
     "positions": [
       {
         "bill_id": "BI58",
@@ -4774,6 +4890,8 @@
     "main_risk": "The Labor Federation treats passage as an abandonment of its drivers, and the Urban Neighborhood Alliance fears more small trucks contesting the road between port and city.",
     "middle_ground": "Restore the old crash tests, keep the permit class, phase the large rigs out slowly, and fund retraining and a city-by-city crash audit.",
     "decision_scene": null,
+    "amendment_text": null,
+    "amendment_stage": null,
     "positions": [
       {
         "bill_id": "BI59",
@@ -4856,6 +4974,8 @@
     "main_risk": "Small business and the Taxpayers' Alliance treat passage as an unfunded mandate, and one misuse scandal or one fined shop in the first year lands on the sponsors.",
     "middle_ground": "Widen eligibility in phases, give shops a one-year grace period and a free guidebook, cap the license fee, fund the inspectors first, and review after one year.",
     "decision_scene": null,
+    "amendment_text": null,
+    "amendment_stage": null,
     "positions": [
       {
         "bill_id": "BI60",
@@ -4938,6 +5058,8 @@
     "main_risk": "A route that stays half empty despite the subsidy becomes a permanent bill, and urban members will call it the first of many.",
     "middle_ground": "Guarantee winter sailings first, review each route every three years against ridership, and let the islands co-fund a fuel reserve.",
     "decision_scene": null,
+    "amendment_text": null,
+    "amendment_stage": null,
     "positions": [
       {
         "bill_id": "BI61",
@@ -5020,6 +5142,8 @@
     "main_risk": "One bad runoff season and the fishers blame the sponsors for the ruin of the coast, while the Ainu Center asks why the ministry could not say no.",
     "middle_ground": "Allow drainage on the degraded margin only, fund buffer strips along every ditch, and review each parcel's runoff after two seasons.",
     "decision_scene": null,
+    "amendment_text": null,
+    "amendment_stage": null,
     "positions": [
       {
         "bill_id": "BI62",
@@ -5102,6 +5226,8 @@
     "main_risk": "One long detention of a major carrier and the Chamber of Commerce blames the sponsors for every lost contract at the terminal.",
     "middle_ground": "Inspect by risk score instead of every vessel, cap detention at two days, and pay shippers from the port fund.",
     "decision_scene": null,
+    "amendment_text": null,
+    "amendment_stage": null,
     "positions": [
       {
         "bill_id": "BI63",
@@ -5184,6 +5310,8 @@
     "main_risk": "One labor dispute at a leased terminal and the sponsors own every stalled ship, every layoff and every question about who really controls the port.",
     "middle_ground": "Shorten the lease to fifteen years, keep workers for five, and keep a ministry seat on the operator's security board.",
     "decision_scene": null,
+    "amendment_text": null,
+    "amendment_stage": null,
     "positions": [
       {
         "bill_id": "BI64",
@@ -5266,6 +5394,8 @@
     "main_risk": "One corporation that buys, strips and sells within ten years makes the sponsors the face of every empty field.",
     "middle_ground": "Cap ownership by area, require local hiring, and give the cooperative first refusal on any sale.",
     "decision_scene": null,
+    "amendment_text": null,
+    "amendment_stage": null,
     "positions": [
       {
         "bill_id": "BI65",
@@ -5348,6 +5478,8 @@
     "main_risk": "One missed buyout payment and the sponsors own a port with no operator and no revenue, while the Chamber of Commerce says it warned them.",
     "middle_ground": "Buy out the operators over ten years, keep two private berths for competition, and publish the fee schedule every year.",
     "decision_scene": null,
+    "amendment_text": null,
+    "amendment_stage": null,
     "positions": [
       {
         "bill_id": "BI66",
@@ -5430,6 +5562,8 @@
     "main_risk": "One overrun at a single breakwater and the sponsors answer for every cost in the bay.",
     "middle_ground": "Fund rescue boats and lights first, hold the breakwaters until an audit, and publish the harbor list every year.",
     "decision_scene": null,
+    "amendment_text": null,
+    "amendment_stage": null,
     "positions": [
       {
         "bill_id": "BI67",
@@ -5512,6 +5646,8 @@
     "main_risk": "One broker who cheats a crew of pickers and the sponsors answer for every complaint in the prefecture.",
     "middle_ground": "Cap permits at the posted vacancy count, inspect housing before arrival, and review the visa after two seasons.",
     "decision_scene": null,
+    "amendment_text": null,
+    "amendment_stage": null,
     "positions": [
       {
         "bill_id": "BI68",
@@ -5594,6 +5730,8 @@
     "main_risk": "The first big storm washes the sand away and towns have paid before they see results.",
     "middle_ground": "A pilot in a few willing towns first, with the Ministry of the Environment reviewing each plan and a ceiling on the towns' share.",
     "decision_scene": null,
+    "amendment_text": null,
+    "amendment_stage": null,
     "positions": [
       {
         "bill_id": "BI69",
@@ -5676,6 +5814,8 @@
     "main_risk": "Rents in the port towns rise faster than the housing line, and the ancestry link is challenged in court.",
     "middle_ground": "A pilot in two port towns first, a housing budget in the act, and a yearly report on wages by sector.",
     "decision_scene": null,
+    "amendment_text": null,
+    "amendment_stage": null,
     "positions": [
       {
         "bill_id": "BI70",
@@ -5758,6 +5898,8 @@
     "main_risk": "A missed diagnosis through a poor link or a thin nurse station, with an in-person visit that section four promises but a small clinic cannot staff.",
     "middle_ground": "Pass section one with a narrower list of visits, publish the section three standard before clinics buy, and let the Committee on Government Administration set the review date.",
     "decision_scene": null,
+    "amendment_text": "Pass section one with a narrower list of visits, publish the section three standard before clinics buy, and let the Committee on Government Administration set the review date.",
+    "amendment_stage": "ST681",
     "positions": [
       {
         "bill_id": "BI71",
@@ -5767,7 +5909,12 @@
         "votes_abstain": 3,
         "disposition": "Supportive",
         "cue_text": "Follow-up care by link seems sensible, with a nurse beside the child.",
-        "salience": 55
+        "salience": 55,
+        "amended_yes": 11,
+        "amended_no": 4,
+        "amended_abstain": 4,
+        "amended_disposition": "Supportive",
+        "amended_cue_text": "A shorter list of visits, with a nurse beside the child. We back it."
       },
       {
         "bill_id": "BI71",
@@ -5777,7 +5924,12 @@
         "votes_abstain": 2,
         "disposition": "Opposed",
         "cue_text": "Cautious here: show the standard and the cost before we move.",
-        "salience": 50
+        "salience": 50,
+        "amended_yes": 4,
+        "amended_no": 6,
+        "amended_abstain": 4,
+        "amended_disposition": "Neutral",
+        "amended_cue_text": "With the standard published before clinics buy, we are willing to listen."
       },
       {
         "bill_id": "BI71",
@@ -5787,7 +5939,12 @@
         "votes_abstain": 6,
         "disposition": "Neutral",
         "cue_text": "Split on this one; tell us who pays for the tablets.",
-        "salience": 45
+        "salience": 45,
+        "amended_yes": 12,
+        "amended_no": 8,
+        "amended_abstain": 7,
+        "amended_disposition": "Supportive",
+        "amended_cue_text": "A narrower list, and the Committee sets the review date. We say yes."
       },
       {
         "bill_id": "BI71",
@@ -5797,7 +5954,12 @@
         "votes_abstain": 1,
         "disposition": "Neutral",
         "cue_text": "We want to hear the clinics before we commit.",
-        "salience": 60
+        "salience": 60,
+        "amended_yes": 2,
+        "amended_no": 1,
+        "amended_abstain": 2,
+        "amended_disposition": "Neutral",
+        "amended_cue_text": "We still want the clinics heard, but the shorter list helps."
       },
       {
         "bill_id": "BI71",
@@ -5807,7 +5969,12 @@
         "votes_abstain": 4,
         "disposition": "Neutral",
         "cue_text": "Equipment costs on small clinics worry us; the budget needs answers.",
-        "salience": 35
+        "salience": 35,
+        "amended_yes": 11,
+        "amended_no": 11,
+        "amended_abstain": 3,
+        "amended_disposition": "Neutral",
+        "amended_cue_text": "We welcome the published standard; the clinics’ equipment bill is still open."
       },
       {
         "bill_id": "BI71",
@@ -5817,7 +5984,12 @@
         "votes_abstain": 1,
         "disposition": "Supportive",
         "cue_text": "Our members stand ready: a link beats a long bus ride.",
-        "salience": 70
+        "salience": 70,
+        "amended_yes": 9,
+        "amended_no": 0,
+        "amended_abstain": 2,
+        "amended_disposition": "Supportive",
+        "amended_cue_text": "Our members hold firm: a shorter list is still a link over a long bus ride."
       }
     ]
   },
@@ -5840,6 +6012,8 @@
     "main_risk": "The local posting could become a formality, letting sponsored hires quietly replace local seasonal workers and hold wages down.",
     "middle_ground": "Require inns to publish wage offers, days posted and local applicant counts, and keep the list of towns short until the Committee on Foreign Affairs has read its first yearly report.",
     "decision_scene": null,
+    "amendment_text": "Require inns to publish wage offers, days posted and local applicant counts, and keep the list of towns short until the Committee on Foreign Affairs has read its first yearly report.",
+    "amendment_stage": "ST682",
     "positions": [
       {
         "bill_id": "BI72",
@@ -5849,7 +6023,12 @@
         "votes_abstain": 3,
         "disposition": "Neutral",
         "cue_text": "We are split; show us how local shifts stay protected.",
-        "salience": 40
+        "salience": 40,
+        "amended_yes": 10,
+        "amended_no": 2,
+        "amended_abstain": 7,
+        "amended_disposition": "Supportive",
+        "amended_cue_text": "With wage offers and local applicants published, we can lean yes."
       },
       {
         "bill_id": "BI72",
@@ -5859,7 +6038,12 @@
         "votes_abstain": 1,
         "disposition": "Opposed",
         "cue_text": "We doubt a visa should open the onsen towns' doors.",
-        "salience": 75
+        "salience": 75,
+        "amended_yes": 2,
+        "amended_no": 10,
+        "amended_abstain": 2,
+        "amended_disposition": "Opposed",
+        "amended_cue_text": "We still doubt a visa belongs in the onsen towns, however short the list."
       },
       {
         "bill_id": "BI72",
@@ -5869,7 +6053,12 @@
         "votes_abstain": 5,
         "disposition": "Neutral",
         "cue_text": "We lean yes, if inns post locally first and pay fairly.",
-        "salience": 45
+        "salience": 45,
+        "amended_yes": 15,
+        "amended_no": 6,
+        "amended_abstain": 6,
+        "amended_disposition": "Supportive",
+        "amended_cue_text": "Inns post locally first and the numbers are public. We say yes."
       },
       {
         "bill_id": "BI72",
@@ -5879,7 +6068,12 @@
         "votes_abstain": 1,
         "disposition": "Supportive",
         "cue_text": "We lean yes on a narrow, one-season rule.",
-        "salience": 50
+        "salience": 50,
+        "amended_yes": 2,
+        "amended_no": 1,
+        "amended_abstain": 2,
+        "amended_disposition": "Supportive",
+        "amended_cue_text": "A short list of towns suits a narrow, one-season rule. Our yes stands."
       },
       {
         "bill_id": "BI72",
@@ -5889,7 +6083,12 @@
         "votes_abstain": 2,
         "disposition": "Supportive",
         "cue_text": "We stand firmly behind the inns and the resort towns.",
-        "salience": 60
+        "salience": 60,
+        "amended_yes": 18,
+        "amended_no": 2,
+        "amended_abstain": 5,
+        "amended_disposition": "Supportive",
+        "amended_cue_text": "We accept the published numbers and stay behind the inns and the resort towns."
       },
       {
         "bill_id": "BI72",
@@ -5899,7 +6098,12 @@
         "votes_abstain": 1,
         "disposition": "Supportive",
         "cue_text": "We favor it, mindful of local shifts in the villages.",
-        "salience": 35
+        "salience": 35,
+        "amended_yes": 5,
+        "amended_no": 3,
+        "amended_abstain": 3,
+        "amended_disposition": "Supportive",
+        "amended_cue_text": "Our members stay with it, glad the villages’ local shifts are counted in the open."
       }
     ]
   },
@@ -5922,6 +6126,8 @@
     "main_risk": "Small inns could struggle with the premium in the off-season, and the fund could be asked to carry more than the regulation admits.",
     "middle_ground": "Try the cover in a few resort towns first, publish the premium for each size of inn, and let the Committee on Government Administration report before the rule widens.",
     "decision_scene": null,
+    "amendment_text": "Try the cover in a few resort towns first, publish the premium for each size of inn, and let the Committee on Government Administration report before the rule widens.",
+    "amendment_stage": "ST683",
     "positions": [
       {
         "bill_id": "BI73",
@@ -5931,7 +6137,12 @@
         "votes_abstain": 3,
         "disposition": "Supportive",
         "cue_text": "Workers need cover after the season ends. We lean yes.",
-        "salience": 65
+        "salience": 65,
+        "amended_yes": 11,
+        "amended_no": 4,
+        "amended_abstain": 4,
+        "amended_disposition": "Supportive",
+        "amended_cue_text": "Cover after the season, tried first where the need is plain. We stay with it."
       },
       {
         "bill_id": "BI73",
@@ -5941,7 +6152,12 @@
         "votes_abstain": 3,
         "disposition": "Opposed",
         "cue_text": "Small inns cannot carry this premium. We are wary.",
-        "salience": 40
+        "salience": 40,
+        "amended_yes": 3,
+        "amended_no": 11,
+        "amended_abstain": 0,
+        "amended_disposition": "Opposed",
+        "amended_cue_text": "A trial does not shrink the small inns’ premium. We are still wary."
       },
       {
         "bill_id": "BI73",
@@ -5951,7 +6167,12 @@
         "votes_abstain": 6,
         "disposition": "Neutral",
         "cue_text": "Our own regulation, though members worry about cost.",
-        "salience": 50
+        "salience": 50,
+        "amended_yes": 14,
+        "amended_no": 7,
+        "amended_abstain": 6,
+        "amended_disposition": "Supportive",
+        "amended_cue_text": "This is our own regulation, and with the premium published for each size of inn we back it."
       },
       {
         "bill_id": "BI73",
@@ -5961,7 +6182,12 @@
         "votes_abstain": 1,
         "disposition": "Opposed",
         "cue_text": "Cost to inns is unclear. We hold back.",
-        "salience": 55
+        "salience": 55,
+        "amended_yes": 1,
+        "amended_no": 2,
+        "amended_abstain": 2,
+        "amended_disposition": "Neutral",
+        "amended_cue_text": "We are off no for now; we will wait for the Committee’s report before it widens."
       },
       {
         "bill_id": "BI73",
@@ -5971,7 +6197,12 @@
         "votes_abstain": 4,
         "disposition": "Neutral",
         "cue_text": "Employers pay twice here. We lean no.",
-        "salience": 60
+        "salience": 60,
+        "amended_yes": 9,
+        "amended_no": 10,
+        "amended_abstain": 6,
+        "amended_disposition": "Neutral",
+        "amended_cue_text": "The risk for employers is smaller, but the fund still carries the cost."
       },
       {
         "bill_id": "BI73",
@@ -5981,7 +6212,12 @@
         "votes_abstain": 1,
         "disposition": "Supportive",
         "cue_text": "Resort towns need this. We stand firmly behind it.",
-        "salience": 35
+        "salience": 35,
+        "amended_yes": 9,
+        "amended_no": 0,
+        "amended_abstain": 2,
+        "amended_disposition": "Supportive",
+        "amended_cue_text": "Our members stay firm: the resort towns go first, and that is where the need is."
       }
     ]
   },
@@ -6004,6 +6240,8 @@
     "main_risk": "Hospitals may be unable to fund or fill the new posts in time, leaving ward corridors short of cleaners during an outbreak.",
     "middle_ground": "Keep direct hiring as an option for each hospital, write training and isolation warnings into every contract, and require costs to be published before the phase-in.",
     "decision_scene": null,
+    "amendment_text": "Keep direct hiring as an option for each hospital, write training and isolation warnings into every contract, and require costs to be published before the phase-in.",
+    "amendment_stage": "ST684",
     "positions": [
       {
         "bill_id": "BI74",
@@ -6013,7 +6251,12 @@
         "votes_abstain": 3,
         "disposition": "Supportive",
         "cue_text": "We back the cleaners; a steady hospital post is plain decency.",
-        "salience": 70
+        "salience": 70,
+        "amended_yes": 13,
+        "amended_no": 2,
+        "amended_abstain": 4,
+        "amended_disposition": "Supportive",
+        "amended_cue_text": "We hold to the cleaners, and direct hiring stays an option for every hospital."
       },
       {
         "bill_id": "BI74",
@@ -6023,7 +6266,12 @@
         "votes_abstain": 3,
         "disposition": "Neutral",
         "cue_text": "We want costs counted before hospitals take on a payroll.",
-        "salience": 45
+        "salience": 45,
+        "amended_yes": 4,
+        "amended_no": 6,
+        "amended_abstain": 4,
+        "amended_disposition": "Neutral",
+        "amended_cue_text": "We are glad to see costs published before any phase-in begins."
       },
       {
         "bill_id": "BI74",
@@ -6033,7 +6281,12 @@
         "votes_abstain": 6,
         "disposition": "Neutral",
         "cue_text": "We are split between pay fairness and the hospital budget.",
-        "salience": 50
+        "salience": 50,
+        "amended_yes": 14,
+        "amended_no": 6,
+        "amended_abstain": 7,
+        "amended_disposition": "Supportive",
+        "amended_cue_text": "Pay fairness stays, and each hospital counts its own budget. We say yes."
       },
       {
         "bill_id": "BI74",
@@ -6043,7 +6296,12 @@
         "votes_abstain": 1,
         "disposition": "Neutral",
         "cue_text": "We want proof of cost and safety before we commit.",
-        "salience": 60
+        "salience": 60,
+        "amended_yes": 2,
+        "amended_no": 1,
+        "amended_abstain": 2,
+        "amended_disposition": "Neutral",
+        "amended_cue_text": "We want the published costs in hand and the contract warnings in force."
       },
       {
         "bill_id": "BI74",
@@ -6053,7 +6311,12 @@
         "votes_abstain": 3,
         "disposition": "Opposed",
         "cue_text": "We see a public payroll the contractors could serve cheaper.",
-        "salience": 55
+        "salience": 55,
+        "amended_yes": 7,
+        "amended_no": 12,
+        "amended_abstain": 6,
+        "amended_disposition": "Neutral",
+        "amended_cue_text": "We ease: contractors keep a place where a hospital prefers them."
       },
       {
         "bill_id": "BI74",
@@ -6063,7 +6326,12 @@
         "votes_abstain": 0,
         "disposition": "Supportive",
         "cue_text": "We stand ready to back hospital cleaners.",
-        "salience": 40
+        "salience": 40,
+        "amended_yes": 10,
+        "amended_no": 0,
+        "amended_abstain": 1,
+        "amended_disposition": "Supportive",
+        "amended_cue_text": "Our members stay ready to back cleaners, with training written into the contract."
       }
     ]
   }

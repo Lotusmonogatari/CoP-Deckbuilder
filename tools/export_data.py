@@ -1242,9 +1242,14 @@ SHEETS = {
             # P15 (2026-11-23, Cameron): the Decision! scene whose Vote Bill this is. The scene's Vote Bill and this cell name each
             # other (the exporter checks both), so a story vote is described in one place and linked from the other.
             ("Decision Scene", "decision_scene", "str"),
+            # The Amendment Debate (2026-12-23, Cameron): what the player may table before the bill's floor debate, in one sentence, and the
+            # room it is argued in. Both blank = no amendment. The parties' amended votes are on Floor Vote Party Positions.
+            ("Amendment Text", "amendment_text", "str"),
+            ("Amendment Stage", "amendment_stage", "str"),
         ],
         "optional": ["Proponent Party", "Stakeholders Override", "Who Gains", "Who Pays",
-                     "Case For", "Case Against", "Main Risk", "Middle Ground", "Decision Scene"],
+                     "Case For", "Case Against", "Main Risk", "Middle Ground", "Decision Scene",
+                     "Amendment Text", "Amendment Stage"],
     },
     # Six rows per bill above (one per party) — folded into that bill's own
     # "positions" list by fold_floor_votes() below, the same
@@ -1264,7 +1269,14 @@ SHEETS = {
             # Optional (2026-10-14): how much the bill matters to this party,
             # from party issue salience. Blank = no scaling.
             ("Salience", "salience", "int"),
+            # Where the party stands once the bill's amendment has carried (2026-12-23). Blank = the bill has no amendment.
+            ("Amended Yes", "amended_yes", "int"),
+            ("Amended No", "amended_no", "int"),
+            ("Amended Abstain", "amended_abstain", "int"),
+            ("Amended Disposition", "amended_disposition", "str"),
+            ("Amended Cue Text", "amended_cue_text", "str"),
         ],
+        "optional": ["Amended Yes", "Amended No", "Amended Abstain", "Amended Disposition", "Amended Cue Text"],
     },
     # The Floor Vote influence swing's own gate (2026-09-28, §7.7): which
     # meta values or booster standings count as "trigger variables", each
@@ -3786,14 +3798,14 @@ def validate(data, report):
             report.error("Transition Dialogue", f"{tdid} names opponent '{character_id}', which is not in the Opponents tab")
         elif kind == "staff" and character_id not in staff_ids:
             report.error("Transition Dialogue", f"{tdid} names staff '{character_id}', which is not in the Staff tab")
-        elif kind is None and character_id not in ("PLAYER", "BRIEFING_STAFF", "BRIEFING_WHIP"):
+        elif kind is None and character_id not in ("PLAYER", "BRIEFING_STAFF", "BRIEFING_WHIP", "AMENDMENT"):
             # PLAYER = the protagonist's own internal thought, shown when no
             # staff or opponent is available to speak (2026-10-14).
             # BRIEFING_STAFF / BRIEFING_WHIP = what the hired Policy Research Assistant, or a party whip, says when the vote projection is
             # shown in the middle of a bill level (2026-12-07).
             report.error(
                 "Transition Dialogue",
-                f"{tdid} has Character ID '{character_id}' — expected an OPxx opponent, an SFxx staff ID, PLAYER, BRIEFING_STAFF or BRIEFING_WHIP",
+                f"{tdid} has Character ID '{character_id}' — expected an OPxx opponent, an SFxx staff ID, PLAYER, BRIEFING_STAFF, BRIEFING_WHIP or AMENDMENT",
             )
 
     # --- vote_influence_triggers -------------------------------------------
@@ -5648,6 +5660,49 @@ def fold_player(data, report):
     data["player"] = {"protagonists": protagonists}
 
 
+AMENDED_KEYS = ("amended_yes", "amended_no", "amended_abstain", "amended_disposition", "amended_cue_text")
+BILL_DISPOSITIONS = ("Supportive", "Neutral", "Opposed")
+
+
+def check_amendments(by_bill, seats, data, report):
+    """A bill's amendment (2026-12-23) is offered only when it is whole: its sentence, its room, and an amended position for every
+    party that has a position on the bill, each adding up to that party's seats. Anything half-written is an error, so the game never
+    offers an amendment it cannot vote on."""
+    stages = {str(s.get("stage_id")): s for s in data.get("stages", []) if isinstance(s, dict)}
+    rooms = {}
+    for bill_id, bill in by_bill.items():
+        text, room = (str(bill.get(k) or "").strip() for k in ("amendment_text", "amendment_stage"))
+        filled = [p for p in bill["positions"] if any(p.get(k) is not None for k in AMENDED_KEYS)]
+        if not text and not room and not filled:
+            continue
+        if not text or not room:
+            report.error("Floor Vote Bills", f"{bill_id} has an amendment but its "
+                         f"{'Amendment Text' if not text else 'Amendment Stage'} is blank")
+        if room:
+            stage = stages.get(room)
+            if stage is None:
+                report.error("Floor Vote Bills", f"{bill_id} Amendment Stage '{room}' is not a stage")
+            elif stage.get("mode") != "Combat":
+                report.error("Floor Vote Bills", f"{bill_id} Amendment Stage '{room}' must be a Combat room")
+            if room in rooms:
+                report.error("Floor Vote Bills", f"{bill_id} and {rooms[room]} share the Amendment Stage '{room}'")
+            rooms[room] = bill_id
+        for position in bill["positions"]:
+            party_id = str(position.get("party_id"))
+            blank = [k for k in AMENDED_KEYS if position.get(k) is None or str(position.get(k)).strip() == ""]
+            if blank:
+                report.error("Floor Vote Party Positions",
+                             f"{bill_id} {party_id}: the bill has an amendment but {', '.join(blank)} is blank")
+                continue
+            split = sum(int(position[k]) for k in AMENDED_KEYS[:3])
+            if seats.get(party_id) is not None and split != int(seats[party_id]):
+                report.error("Floor Vote Party Positions", f"{bill_id} {party_id}: Amended Yes+No+Abstain is {split} "
+                             f"but the party holds {int(seats[party_id])} seats")
+            if position["amended_disposition"] not in BILL_DISPOSITIONS:
+                report.error("Floor Vote Party Positions", f"{bill_id} {party_id}: Amended Disposition "
+                             f"'{position['amended_disposition']}' must be one of: {', '.join(BILL_DISPOSITIONS)}")
+
+
 def fold_floor_votes(data, report):
     """Folds Floor Vote Bills + Floor Vote Party Positions into
     data/floor_votes.json, keyed by bill_id (BIxx) — {"BI01": {bill
@@ -5680,6 +5735,10 @@ def fold_floor_votes(data, report):
                 f"names bill '{bill_id}', which has no row in Floor Vote Bills",
             )
             continue
+        # Most bills have no amendment: their blank amended cells are left out of the file rather than written as nulls.
+        for key in AMENDED_KEYS:
+            if position.get(key) is None:
+                position.pop(key, None)
         by_bill[bill_id]["positions"].append(position)
 
     # A bill's seat splits must add up to each party's real seat count (and so
@@ -5697,6 +5756,8 @@ def fold_floor_votes(data, report):
                     "Floor Vote Party Positions",
                     f"{bill_id} {party_id}: Yes+No+Abstain is {split} but the party "
                     f"holds {int(seats[party_id])} seats")
+
+    check_amendments(by_bill, seats, data, report)
 
     # Proponent Party and Stakeholders Override (2026-10-18).
     party_ids = {str(p.get("party_id")) for p in data.get("parties", []) if isinstance(p, dict)}

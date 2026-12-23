@@ -499,5 +499,6 @@
   "exhaustion_energy_lost": 1,
   "mentoring_cost_multiplier": 5,
   "pep_talk_cost_multiplier": 2,
+  "amendment_loss_standing": 3,
   "xp_tiers": {}
 }
