@@ -677,6 +677,8 @@ const _CARD_WIDTH := 150.0
 ## lowest and the two middle ones highest, the shape a hemicycle's own back
 ## benches are usually diagrammed in.
 const _ARC_HEIGHT := 110.0
+## The space kept under the longest party line.
+const PARTY_ROW_GAP := 12.0
 
 
 ## One card per party, positioned along a semicircular arc rather than a
@@ -736,6 +738,20 @@ func _show_parties(positions: Array) -> void:
 		name_label.add_theme_stylebox_override("normal", ConversationStyles.words_plate())
 		cue_label.add_theme_stylebox_override("normal", ConversationStyles.words_plate())
 		cue_label.text = str(position.get("cue_text", ""))
+	_fit_party_row.call_deferred()
+
+
+## The row is as tall as its longest party line needs, so the bill card below never covers one (2026-12-23); never shorter than the scene's
+## own height.
+func _fit_party_row() -> void:
+	await get_tree().process_frame   # wrapped labels know their height only once they have been laid out
+	if not is_inside_tree():
+		return
+	var tallest := _party_row.custom_minimum_size.y
+	for card: Control in _party_row.get_children():
+		if card.visible:
+			tallest = maxf(tallest, card.position.y + card.get_combined_minimum_size().y + PARTY_ROW_GAP)
+	_party_row.custom_minimum_size.y = tallest
 
 
 ## A party whose leader has no portrait yet shows a colour disc holding the first kanji of its Japanese name, with the English

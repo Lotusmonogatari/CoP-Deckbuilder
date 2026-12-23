@@ -58,7 +58,8 @@ static func briefing_exchange(rows: Array, kind: String, bill_id: String, lean: 
 		return not heard.has(line_key(kind, str(row.get("character_line_en", "")))))
 	var choices: Array = fresh if not fresh.is_empty() else mine
 	var row: Dictionary = choices[rng.randi_range(0, choices.size() - 1)]
-	return {"character_line": str(row.get("character_line_en", "")), "player_reply": str(row.get("player_reply_en", "")),
+	var reply: Variant = row.get("player_reply_en")   # a blank cell is JSON null: a line the player answers another way
+	return {"character_line": str(row.get("character_line_en", "")), "player_reply": "" if reply == null else str(reply),
 		"line_key": line_key(kind, str(row.get("character_line_en", "")))}
 
 

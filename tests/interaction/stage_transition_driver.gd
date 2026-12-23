@@ -114,6 +114,9 @@ func _check(target: Dictionary) -> void:
 	RunLevel.begin_level(GameState, runner)
 	runner.index = int(target["index"])
 	var label := "%s / %s" % [target["level_id"], target["stage_id"]]
+	# A bill's offer to table an amendment comes first and has its own test (amendment_test); answer it, to reach the ordinary transition.
+	if RunAmendment.offer_due(GameState):
+		RunAmendment.decline(GameState)
 
 	StageRouting.go_to_next_stage(get_tree(), "res://nothing.tscn")
 	await get_tree().process_frame

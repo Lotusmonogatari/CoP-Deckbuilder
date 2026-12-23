@@ -61,7 +61,7 @@
   "amendment.failed": "The amendment fails. The floor debate goes ahead on the original bill. Standing lost: {changes}.",
   "amendment.heading": "Table an amendment?",
   "amendment.locked": "The whip holds your vote on this bill, so you cannot table an amendment.",
-  "amendment.lose": "If it fails: −{points} standing with each of these, and the floor debate follows.",
+  "amendment.lose": "If it fails: you lose {points} standing with each of these, and the floor debate follows.",
   "amendment.no_hours": "Not enough work hours left this week: this needs {hours}, and only {left} are free.",
   "amendment.win": "If it carries: the chamber votes on the amended bill, with no floor debate.",
   "assign.blocks_line": "{used} of {total} hours of their day used",

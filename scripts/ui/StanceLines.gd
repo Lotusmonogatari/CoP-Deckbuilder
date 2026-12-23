@@ -101,9 +101,10 @@ static func describe_changes(deltas: Dictionary, party_delta: int) -> String:
 ## What a lost amendment costs (Amendment.loss()) in words: the organizations, then the parties, the player's own as Party support.
 static func describe_loss(loss: Dictionary) -> String:
 	var parts: Array[String] = []
+	var names := BattleSetup.booster_names()
 	var orgs: Dictionary = loss.get("orgs", {})
-	if not orgs.is_empty():
-		parts.append(describe_changes(orgs, 0))
+	for org_id: String in orgs:
+		parts.append("%s %+d" % [str(names.get(org_id, org_id)), int(orgs[org_id])])
 	parts.append_array(party_changes(loss.get("parties", {})))
 	return CauseLines.join(parts)
 
