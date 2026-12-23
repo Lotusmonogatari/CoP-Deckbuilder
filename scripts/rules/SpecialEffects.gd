@@ -14,7 +14,7 @@ extends RefCounted
 ## the exporter says so in its report.
 ##
 ## ADDING A NEW ONE
-## Add a case to `apply()` below, then tell Cameron the key to put in the
+## Add a case to `_apply_named()` below, then tell Cameron the key to put in the
 ## workbook. Keys read as sentences on purpose: a threshold that never varies
 ## (60, 50%) lives in the key, and the part he may want to tune lives in
 ## `special_value`.
@@ -87,18 +87,29 @@ static func apply(key: Variant, value: Variant, effect: Dictionary, context: Dic
 	var amount := 0 if value == null else int(value)
 	var share := float(context.get("segment_share", 0.0))
 
-	# The whole ge_10 .. ge_100 family in one place: the threshold is the
-	# number on the end of the key, not a value column, so C04 (>= 30%) and
-	# C09 (>= 50%) are the same effect at two different marks rather than
-	# two effects to maintain.
 	if special_key.begins_with(TARGET_SEGMENT_BONUS_PREFIX):
-		var threshold := int(special_key.substr(TARGET_SEGMENT_BONUS_PREFIX.length()))
-		if share >= threshold / 100.0:
-			result["self_plus"] = int(result.get("self_plus", 0)) + amount
-			result["flags"]["special_triggered"] = true
-			result["flags"]["special_bonus"] = amount
-		return result
+		_add_target_segment_bonus(special_key, amount, share, result)
+	else:
+		_apply_named(special_key, amount, share, result, context)
+	return result
 
+
+## The whole ge_10 .. ge_100 family in one place: the threshold is the
+## number on the end of the key, not a value column, so C04 (>= 30%) and
+## C09 (>= 50%) are the same effect at two different marks rather than
+## two effects to maintain.
+## Changes `result` in place.
+static func _add_target_segment_bonus(special_key: String, amount: int, share: float, result: Dictionary) -> void:
+	var threshold := int(special_key.substr(TARGET_SEGMENT_BONUS_PREFIX.length()))
+	if share >= threshold / 100.0:
+		result["self_plus"] = int(result.get("self_plus", 0)) + amount
+		result["flags"]["special_triggered"] = true
+		result["flags"]["special_bonus"] = amount
+
+
+## Every other effect, one case per key. Changes `result` in place.
+static func _apply_named(special_key: String, amount: int, share: float, result: Dictionary,
+		context: Dictionary) -> void:
 	match special_key:
 		"bonus_if_kanban_ge_60":
 			# "Gain N; +M more if Kanban (Reputation) >= 60." Not used by any
@@ -180,5 +191,3 @@ static func apply(key: Variant, value: Variant, effect: Dictionary, context: Dic
 			# on the next card played and it does not survive the turn.
 			result["flags"]["next_card_discount"] = amount
 			result["flags"]["special_triggered"] = true
-
-	return result

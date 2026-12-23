@@ -167,82 +167,128 @@ static func build_stage_for_slot(level_id: String, stage_id: String, slot: int) 
 	# and fight stages of its own (BI60, 2026-12-16) as well as the shared ST260 and ST261.
 	stage["member_fight"] = str(stage.get("mode", "")) == "Combat" and _follows_visit(level_id, slot)
 
-	if str(stage.get("mode", "")) == "Vote":
-		# National Assembly Floor Voting (ST23): not a battle and not a
-		# visitor room — a single Yes/No/Abstain choice against one bill,
-		# generic and reusable exactly like a combat stage, except what's
-		# specific to THIS level is a bill (Floor Vote Bills/Party Positions,
-		# floor_votes.json) rather than an opponent. FloorVoteEngine has no
-		# DataDB of its own, so party_id -> party name is resolved here, the
-		# same separation BattleEngine/CardResolver already keep.
-		stage["opponents"] = []
-		stage["visitors"] = []
-		stage["floor_vote"] = enriched_floor_vote(DataDB.get_floor_vote(level_id))
-		stage["question_pool_size"] = 0
-		return stage
-	elif str(stage.get("mode", "")) == "Trade":
-		# A lobbyist's trade (influence building step C): the lobbyist and the
-		# questions were drawn when the patron level was built.
-		stage["opponents"] = []
-		stage["visitors"] = []
-		stage["trade"] = (DataDB.get_level(level_id).get("trade", {}) as Dictionary).duplicate(true)
-		stage["question_pool_size"] = 0
-		return stage
-	elif str(stage.get("mode", "")) == "Visit":
-		# A member visit (influence building, 2026-10-19): the member and the
-		# questions were drawn when the patron level was built (PatronLevel).
-		stage["opponents"] = []
-		stage["visitors"] = []
-		var visit_index := _visit_index(level_id, stage_id, slot)
-		stage["visit_index"] = visit_index
-		stage["visit"] = _visit_of(level_id, visit_index).duplicate(true)
-		stage["question_pool_size"] = 0
-		return stage
-	elif str(stage.get("mode", "")) == "Non-combat":
-		# Office Hours (and the Steering Committee check-in, ST22): not a
-		# battle, so no opponent at all — a drawn pool of visitors instead,
-		# each with its own drawn question already attached, resolved once
-		# here the same way a combat stage's opponent(s) and question pool
-		# are.
-		stage["opponents"] = []
-		var drawn_visitors: Array = []
-		if stage_id == PatronVisit.STAGE:
-			# The sponsoring organization's representative, built with the
-			# level (PatronVisit), each entry with its question attached.
-			var patron_visit: Dictionary = DataDB.get_level(level_id).get("patron_visit", {})
-			drawn_visitors = (patron_visit.get("visitors", []) as Array).duplicate(true)
-		else:
-			for visitor: Dictionary in _visitors_for(level_id, stage_id, slot, _opponent_count(stage)):
-				var with_question := visitor.duplicate(true)
-				with_question["question"] = _question_for_visitor(str(visitor.get("visitor_id", "")), level_id)
-				drawn_visitors.append(with_question)
-		stage["visitors"] = drawn_visitors
+	match str(stage.get("mode", "")):
+		"Vote":
+			_fill_vote_stage(stage, level_id)
+			return stage
+		"Trade":
+			_fill_trade_stage(stage, level_id)
+			return stage
+		"Visit":
+			_fill_visit_stage(stage, level_id, stage_id, slot)
+			return stage
+		"Non-combat":
+			_fill_visitor_stage(stage, level_id, stage_id, slot)
+		_:
+			_fill_combat_stage(stage, level_id, stage_id, slot)
+
+	_add_bill_and_pool_size(stage, level_id, stage_id)
+	return stage
+
+
+## National Assembly Floor Voting (ST23): not a battle and not a
+## visitor room — a single Yes/No/Abstain choice against one bill,
+## generic and reusable exactly like a combat stage, except what's
+## specific to THIS level is a bill (Floor Vote Bills/Party Positions,
+## floor_votes.json) rather than an opponent. FloorVoteEngine has no
+## DataDB of its own, so party_id -> party name is resolved here, the
+## same separation BattleEngine/CardResolver already keep.
+static func _fill_vote_stage(stage: Dictionary, level_id: String) -> void:
+	stage["opponents"] = []
+	stage["visitors"] = []
+	stage["floor_vote"] = enriched_floor_vote(DataDB.get_floor_vote(level_id))
+	stage["question_pool_size"] = 0
+
+
+## A lobbyist's trade (influence building step C): the lobbyist and the
+## questions were drawn when the patron level was built.
+static func _fill_trade_stage(stage: Dictionary, level_id: String) -> void:
+	stage["opponents"] = []
+	stage["visitors"] = []
+	stage["trade"] = (DataDB.get_level(level_id).get("trade", {}) as Dictionary).duplicate(true)
+	stage["question_pool_size"] = 0
+
+
+## A member visit (influence building, 2026-10-19): the member and the
+## questions were drawn when the patron level was built (PatronLevel).
+static func _fill_visit_stage(stage: Dictionary, level_id: String, stage_id: String, slot: int) -> void:
+	stage["opponents"] = []
+	stage["visitors"] = []
+	var visit_index := _visit_index(level_id, stage_id, slot)
+	stage["visit_index"] = visit_index
+	stage["visit"] = _visit_of(level_id, visit_index).duplicate(true)
+	stage["question_pool_size"] = 0
+
+
+## Office Hours (and the Steering Committee check-in, ST22): not a
+## battle, so no opponent at all — a drawn pool of visitors instead,
+## each with its own drawn question already attached, resolved once
+## here the same way a combat stage's opponent(s) and question pool
+## are.
+static func _fill_visitor_stage(stage: Dictionary, level_id: String, stage_id: String, slot: int) -> void:
+	stage["opponents"] = []
+	var drawn_visitors: Array = []
+	if stage_id == PatronVisit.STAGE:
+		# The sponsoring organization's representative, built with the
+		# level (PatronVisit), each entry with its question attached.
+		var patron_visit: Dictionary = DataDB.get_level(level_id).get("patron_visit", {})
+		drawn_visitors = (patron_visit.get("visitors", []) as Array).duplicate(true)
 	else:
-		# A committee stage (ST01, ST09-ST18) is an ordinary Combat stage
-		# like any other here — sequence_mode "reset" and a real
-		# opponent_count are what make it draw several opponents from its
-		# eligible pool and fight them one at a time, not a special branch.
-		stage["opponents"] = _opponents_for(level_id, stage_id, slot, _opponent_count(stage))
-		stage["visitors"] = []
-		# A whip fight inside a level (Plays If = lean_against_party, 2026-12-15) is against the party's whip, not a room draw;
-		# the fight carries who and what was asked, so losing it locks the vote (RunScenes._record_whip_result).
-		if PlaysIf.condition(stage) == PlaysIf.LEAN_AGAINST_PARTY:
-			var whip := RunScenes.level_whip(GameState, level_id)
-			var fighter := RunScenes.whip_opponent(GameState, str(whip.get("opp_id", ""))) if not whip.is_empty() else {}
-			if not fighter.is_empty():
-				stage["opponents"] = [fighter]
-				stage["whip"] = whip
-		if bool(stage.get("member_fight", false)):
-			# The one-on-one fight is against the member who visited.
-			var visit_index := _visit_index(level_id, stage_id, slot)
-			stage["visit_index"] = visit_index
-			var visit: Dictionary = _visit_of(level_id, visit_index)
-			var member := DataDB.get_opponent(str(visit.get("opp_id", ""))) if not visit.is_empty() else {}
-			stage["opponents"] = [member] if not member.is_empty() else []
-			# "Convince <the member>" (Cameron, 2026-11-05); the Stages tab's own
-			# name, "Convince Your Colleague", stays when no member is known.
-			if not member.is_empty():
-				stage["name_en"] = Text.say("stage.convince_member", {"name": str(member.get("name", member.get("name_en", "")))})
+		for visitor: Dictionary in _visitors_for(level_id, stage_id, slot, _opponent_count(stage)):
+			var with_question := visitor.duplicate(true)
+			with_question["question"] = _question_for_visitor(str(visitor.get("visitor_id", "")), level_id)
+			drawn_visitors.append(with_question)
+	stage["visitors"] = drawn_visitors
+
+
+## Seats whoever is argued with in a Combat stage: the room's own draw, the
+## party's whip, or the member who just visited.
+static func _fill_combat_stage(stage: Dictionary, level_id: String, stage_id: String, slot: int) -> void:
+	# A committee stage (ST01, ST09-ST18) is an ordinary Combat stage
+	# like any other here — sequence_mode "reset" and a real
+	# opponent_count are what make it draw several opponents from its
+	# eligible pool and fight them one at a time, not a special branch.
+	stage["opponents"] = _opponents_for(level_id, stage_id, slot, _opponent_count(stage))
+	stage["visitors"] = []
+	if PlaysIf.condition(stage) == PlaysIf.LEAN_AGAINST_PARTY:
+		_seat_whip(stage, level_id)
+	if bool(stage.get("member_fight", false)):
+		_seat_visiting_member(stage, level_id, stage_id, slot)
+
+
+## A whip fight inside a level (Plays If = lean_against_party, 2026-12-15) is against the party's whip, not a room draw;
+## the fight carries who and what was asked, so losing it locks the vote (RunScenes._record_whip_result).
+static func _seat_whip(stage: Dictionary, level_id: String) -> void:
+	var whip := RunScenes.level_whip(GameState, level_id)
+	var fighter := RunScenes.whip_opponent(GameState, str(whip.get("opp_id", ""))) if not whip.is_empty() else {}
+	if not fighter.is_empty():
+		stage["opponents"] = [fighter]
+		stage["whip"] = whip
+
+
+## The one-on-one fight is against the member who visited.
+static func _seat_visiting_member(stage: Dictionary, level_id: String, stage_id: String, slot: int) -> void:
+	var visit_index := _visit_index(level_id, stage_id, slot)
+	stage["visit_index"] = visit_index
+	var visit: Dictionary = _visit_of(level_id, visit_index)
+	var member := DataDB.get_opponent(str(visit.get("opp_id", ""))) if not visit.is_empty() else {}
+	stage["opponents"] = [member] if not member.is_empty() else []
+	# "Convince <the member>" (Cameron, 2026-11-05); the Stages tab's own
+	# name, "Convince Your Colleague", stays when no member is known.
+	if not member.is_empty():
+		stage["name_en"] = Text.say("stage.convince_member", {"name": str(member.get("name", member.get("name_en", "")))})
+
+
+## Marks the stage with the bill it is about, and counts the questions it could ask.
+static func _add_bill_and_pool_size(stage: Dictionary, level_id: String, stage_id: String) -> void:
+	# A level about a bill (2026-10-18) carries the bill's ID on its Combat
+	# stages, so the questions and lines written about that bill reach them.
+	var bill_id := str(DataDB.get_level_subject(level_id).get("bill_id", ""))   # a bill, or a topic (TPxx)
+	# A whip fight is about the bill the whip asks about, so the lines written for that bill reach it.
+	if bill_id.is_empty():
+		bill_id = str(DataDB.get_level(level_id).get("whip_bill", ""))
+	if not bill_id.is_empty():
+		stage["bill_id"] = bill_id
 
 	# LevelRunner.problems() needs to know whether a stage has anything to
 	# push back with — opponents, or questions — before it can be played,
@@ -259,18 +305,8 @@ static func build_stage_for_slot(level_id: String, stage_id: String, slot: int) 
 	# pool's size (20) there made the press conference deal 20 questions
 	# against its 5-turn clock — "Question 6 of 20" on screen, then a loss
 	# on time with the questions nowhere near done.
-	# A level about a bill (2026-10-18) carries the bill's ID on its Combat
-	# stages, so the questions and lines written about that bill reach them.
-	var bill_id := str(DataDB.get_level_subject(level_id).get("bill_id", ""))   # a bill, or a topic (TPxx)
-	# A whip fight is about the bill the whip asks about, so the lines written for that bill reach it.
-	if bill_id.is_empty():
-		bill_id = str(DataDB.get_level(level_id).get("whip_bill", ""))
-	if not bill_id.is_empty():
-		stage["bill_id"] = bill_id
 	stage["question_pool_size"] = (DataDB.questions.get(_question_pool_name(stage, stage_id), []).size()
 		+ DataDB.get_stage_questions(stage_id).size() + bill_questions_for(bill_id, stage_id).size())
-
-	return stage
 
 
 ## Which member visit a Member Visit or Win Over a Member stage belongs to:
