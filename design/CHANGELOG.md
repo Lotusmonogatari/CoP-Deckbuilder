@@ -4341,3 +4341,7 @@ Cameron approved `design/proposals/GAMESTATE_SPLIT_PLAN_2026-12-23.md` (start no
 ## 2026-12-23: Playtest bot: PLAYTEST_SEED option (partial)
 
 `PLAYTEST_SEED=word` on a trial sweep seeds the run start, the kit setup, each trial's random draws and who is drawn as opponents, so trial i of every room starts from the same draws. **It does not yet make a sweep exactly repeatable**: with the same seed the win counts still moved (for example 4, 4, 4 of 10 on the full kit, but 10, 9, 10 on the starter kit, and the cards played differ). Some other random source in the battle or the bot's own play is not seeded; it was not found. Use the option to cut noise, not to compare two rooms by small gaps. Tool only; no game code or data changed.
+
+## 2026-12-23: Party cue lines no longer name their own party
+
+Cameron: parties shouldn't reference their own name. Fourteen Floor Vote Party Positions cue lines named their own party (BI72 six, BI74 six, BI58 one, BI59 one); each is now in the first person ("we", "our caucus") with the same meaning and stance. The 24 draft cue lines for the amended BI71 to BI74 follow the same rule (`design/proposals/AMENDED_PARTY_CUES_BI71_BI74_2026-12-23.md`). Workbook content: exporter "No errors"; no other checks run.
