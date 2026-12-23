@@ -154,6 +154,32 @@ func _ready() -> void:
 	_background.kind = PlaceholderArt.Kind.BACKGROUND
 	_background.show_label = false
 
+	_dress_the_table()
+	_build_hand()
+	_messages = MessagePresenter.new(%Notice, get_tree())
+	_outcome = OutcomePresenter.new(
+		%OutcomePanel, %OutcomeTitle, %OutcomeHeadline, %OutcomeReason, %OutcomeClose,
+		%OutcomeBoosters)
+
+	_end_turn_button.pressed.connect(_on_end_turn)
+	_build_finish_meeting_button()
+	_details_button.pressed.connect(_toggle_details)
+	%DetailsClose.pressed.connect(func() -> void: _details_panel.hide())
+	_build_stage_menu()
+	%ZoomClose.pressed.connect(func() -> void: _card_zoom.hide())
+	%ZoomPlay.pressed.connect(_play_selected)
+	%OutcomeClose.pressed.connect(_on_outcome_closed)
+
+	_build_details_rows()
+	_prepare_panels()
+	_build_inventory()
+	_build_banner()
+	start_battle()
+
+
+## The two sides and the screen's trim: the opponent's portrait and chips, your
+## party's colour on the bar, the printed marks and your own portrait.
+func _dress_the_table() -> void:
 	_speaker = OpponentPresenter.new(
 		%Portrait, %OpponentName, %IntentLabel, %GuardLabel, %OpponentGuardLabel,
 		%UpcomingIntentLabel)
@@ -168,6 +194,11 @@ func _ready() -> void:
 	StyleMarks.add_print_frame($Safe/Column/OpponentRow/ArtBox as Control)
 	_add_gold_diagonal()
 	_player_portrait = PlayerPortraitPresenter.new(%PlayerPortrait)
+
+
+## The hand of cards and what it listens for, with the listening strip and the
+## bar for picking discards.
+func _build_hand() -> void:
 	_hand = HandPresenter.new(%HandRow)
 	# A card plays when its middle reaches the bottom of the battle bar (2026-11-19, Cameron).
 	_hand.play_line = _support_bar.bottom_y
@@ -179,12 +210,10 @@ func _ready() -> void:
 	_hand.card_released.connect(_on_card_released)
 	_build_listening()
 	_build_pick_bar()
-	_messages = MessagePresenter.new(%Notice, get_tree())
-	_outcome = OutcomePresenter.new(
-		%OutcomePanel, %OutcomeTitle, %OutcomeHeadline, %OutcomeReason, %OutcomeClose,
-		%OutcomeBoosters)
 
-	_end_turn_button.pressed.connect(_on_end_turn)
+
+## The hidden "finish the meeting" button, placed above End turn.
+func _build_finish_meeting_button() -> void:
 	_finish_meeting_button = Button.new()
 	_finish_meeting_button.name = "FinishMeetingButton"
 	_finish_meeting_button.custom_minimum_size = Vector2(0, 110)
@@ -193,13 +222,11 @@ func _ready() -> void:
 	_finish_meeting_button.pressed.connect(_on_finish_meeting)
 	_end_turn_button.get_parent().add_child(_finish_meeting_button)
 	_end_turn_button.get_parent().move_child(_finish_meeting_button, _end_turn_button.get_index())
-	_details_button.pressed.connect(_toggle_details)
-	%DetailsClose.pressed.connect(func() -> void: _details_panel.hide())
-	_build_stage_menu()
-	%ZoomClose.pressed.connect(func() -> void: _card_zoom.hide())
-	%ZoomPlay.pressed.connect(_play_selected)
-	%OutcomeClose.pressed.connect(_on_outcome_closed)
 
+
+## The Details panel's own rows: you, the opponent, the text after them, and
+## the room rules behind their Show button.
+func _build_details_rows() -> void:
 	var details_column := _details_text.get_parent()
 
 	_you_row = HBoxContainer.new()
@@ -247,6 +274,10 @@ func _ready() -> void:
 	details_column.move_child(_rules_toggle, _details_text_after.get_index() + 1)
 	details_column.move_child(_rules_text, _rules_toggle.get_index() + 1)
 
+
+## The full-screen panels start hidden, above the cards, with their backing
+## picture and drag scrolling.
+func _prepare_panels() -> void:
 	_details_panel.hide()
 	_card_zoom.hide()
 	# The scrolling-screen picture behind the two full-screen panels (2026-11-13).
@@ -263,7 +294,9 @@ func _ready() -> void:
 	# brightness above the card (a tester's screenshot, 2026-12-07). It now dims the whole screen evenly, so it takes no soft edge.
 	%OutcomePanel.hide()
 
-	_build_inventory()
+
+## The cue banner, which steps aside while a full-screen panel is open.
+func _build_banner() -> void:
 	_banner = CueBanner.new()
 	_banner.name = "CueBanner"
 	add_child(_banner)
@@ -276,7 +309,6 @@ func _ready() -> void:
 	for covering: Control in [_card_zoom, _details_panel, _inventory]:
 		covering.visibility_changed.connect(func() -> void:
 			_banner.set_suppressed(_card_zoom.visible or _details_panel.visible or _inventory.visible))
-	start_battle()
 
 
 ## The Inventory button beside Details, and the panel it opens — the same
@@ -1498,16 +1530,46 @@ func _on_end_turn() -> void:
 
 	var asks_questions := _stage_asks_questions()
 
-	# The pass penalty has always worked; nothing ever said so, which is why
-	# a playtest read it as having stopped after the first time. It never
-	# compounds — every quiet turn costs the same one energy.
-	#
-	# This is the PLAYER's own consequence, not anything the opponent said —
-	# it used to ride along inside their banner under their name tag, which
-	# read as if Emi were telling you off for your own silence. It belongs
-	# with the quiet notices (a refused card, "no stage to play") instead —
-	# %RoomNotice in a question-asking room, the ordinary %Notice queue
-	# everywhere else.
+	var lines := _turn_notices(result, asks_questions)
+
+	var opponent_result: Dictionary = result.get("opponent", {})
+	_player_portrait.react_to_opponent(opponent_result)
+	# The opponent's own picture takes the face of the move they just made (not the one they will make next).
+	_speaker.act(engine, str(acting_opponent.get("opp_id", "")), opponent_result)
+
+	# What they SAY, from the workbook's Opponent Cues tab.
+	var move_cue := OpponentCues.for_move(
+		acting_opponent, str(opponent_result.get("verb", "")),
+		str(_stage.get("stage_id", "")), engine.state.turn, -1.0, -1.0, _bill_id())
+	var has_cue := not str(move_cue["text"]).is_empty()
+
+	var bout: Dictionary = result.get("bout_won", {})
+	lines.append_array(_narrate_turn(opponent_result, bout, speaker, not has_cue or is_press))
+	_say_opponent_turn(acting_opponent, speaker, move_cue, lines, asks_questions)
+
+	if not engine.state.is_over():
+		EventBus.turn_started.emit(engine.state.turn)
+		EventBus.intent_revealed.emit(engine.current_intent())
+		if not bout.is_empty():
+			_save_checkpoint()
+		_announce_next_opponent(bout)
+		_announce_question()
+
+
+## The turn's news that is not the opponent's doing: a pass and what it cost,
+## and the line rising. Returns the sentences to show with the opponent's move.
+##
+## The pass penalty has always worked; nothing ever said so, which is why
+## a playtest read it as having stopped after the first time. It never
+## compounds — every quiet turn costs the same one energy.
+##
+## This is the PLAYER's own consequence, not anything the opponent said —
+## it used to ride along inside their banner under their name tag, which
+## read as if Emi were telling you off for your own silence. It belongs
+## with the quiet notices (a refused card, "no stage to play") instead —
+## %RoomNotice in a question-asking room, the ordinary %Notice queue
+## everywhere else.
+func _turn_notices(result: Dictionary, asks_questions: bool) -> Array[String]:
 	var lines: Array[String] = []
 	if bool(result.get("passed", false)) and not engine.state.is_over():
 		var passed_text := (Text.say("battle.declined") if engine.is_press_conference()
@@ -1522,27 +1584,23 @@ func _on_end_turn() -> void:
 	if rise > 0 and not engine.state.is_over():
 		lines.append(Text.say("battle.threshold_rises",
 			{"rise": rise, "threshold": int(result.get("threshold", 0))}))
+	return lines
 
-	var opponent_result: Dictionary = result.get("opponent", {})
-	_player_portrait.react_to_opponent(opponent_result)
-	# The opponent's own picture takes the face of the move they just made (not the one they will make next).
-	_speaker.act(engine, str(acting_opponent.get("opp_id", "")), opponent_result)
 
-	# What they SAY, from the workbook's Opponent Cues tab.
-	var move_cue := OpponentCues.for_move(
-		acting_opponent, str(opponent_result.get("verb", "")),
-		str(_stage.get("stage_id", "")), engine.state.turn, -1.0, -1.0, _bill_id())
-	var has_cue := not str(move_cue["text"]).is_empty()
-
-	# What the opponent did, narrated ("Them: 3 support won over.") — ONLY
-	# when they have no written line for it. Showing both put the same move
-	# on screen twice, once clean and once as "Them: ..." (Cameron,
-	# 2026-09-27); the written cue is the one that stays.
-	# A press conference keeps both: a reporter's line never says what it
-	# did to the tone, so the move rides underneath it as the banner's
-	# detail, the same way a card's cue carries what the card did
-	# (2026-11-04, Cameron: attacks landed with nothing on screen).
-	if not has_cue or is_press:
+## What the opponent's turn did, in narration: the move itself when
+## `narrate_move` is true, and a debater it finished.
+##
+## What the opponent did, narrated ("Them: 3 support won over.") — ONLY
+## when they have no written line for it. Showing both put the same move
+## on screen twice, once clean and once as "Them: ..." (Cameron,
+## 2026-09-27); the written cue is the one that stays.
+## A press conference keeps both: a reporter's line never says what it
+## did to the tone, so the move rides underneath it as the banner's
+## detail, the same way a card's cue carries what the card did
+## (2026-11-04, Cameron: attacks landed with nothing on screen).
+func _narrate_turn(opponent_result: Dictionary, bout: Dictionary, speaker: String, narrate_move: bool) -> Array[String]:
+	var lines: Array[String] = []
+	if narrate_move:
 		var said := BattleNarration.opponent_move(
 			opponent_result, _stage, engine.state, speaker)
 		if not said.is_empty():
@@ -1550,13 +1608,19 @@ func _on_end_turn() -> void:
 
 	# A debater finished by the clock or by their own attack, rather than by
 	# a card — the same news, from the other end of the turn.
-	var bout: Dictionary = result.get("bout_won", {})
 	if not bout.is_empty():
 		var finished_line := BattleNarration.player_move(
 			{"bout_won": bout}, _stage, engine.state, speaker)
 		if not finished_line.is_empty():
 			lines.append(finished_line)
+	return lines
 
+
+## Puts the opponent's line on the cue banner and in their voice, with the
+## turn's other news under it (or in the room notice, where questions are asked).
+func _say_opponent_turn(acting_opponent: Dictionary, speaker: String, move_cue: Dictionary,
+		lines: Array[String], asks_questions: bool) -> void:
+	var has_cue := not str(move_cue["text"]).is_empty()
 	if asks_questions:
 		# The CueBanner here is ONLY ever the question or the opponent's own
 		# cue (Cameron, 2026-09-26) — never narration, and never restating
@@ -1576,14 +1640,6 @@ func _on_end_turn() -> void:
 			Audio.say(str(acting_opponent.get("opp_id", "")), str(move_cue["line_id"]))
 		elif not lines.is_empty():
 			_banner.say(CueBanner.OPPONENT, speaker, "\n".join(lines))
-
-	if not engine.state.is_over():
-		EventBus.turn_started.emit(engine.state.turn)
-		EventBus.intent_revealed.emit(engine.current_intent())
-		if not (bout as Dictionary).is_empty():
-			_save_checkpoint()
-		_announce_next_opponent(bout)
-		_announce_question()
 
 
 # ---------------------------------------------------------------------------

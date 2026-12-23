@@ -149,16 +149,7 @@ func setup(config: Dictionary) -> bool:
 		setup_problems.append("no stage was given")
 		return false
 
-	# A fight must be able to end (audit E-01, 2026-11-16): a blank win
-	# threshold or bar size used to leave a room that could neither be won nor
-	# lost by the turn limit. The exporter now refuses such a row too; this
-	# keeps a hand-edited or stale data file from starting one.
-	for ending_field: String in ["win_threshold", "bar_max"]:
-		# Only a key that is PRESENT and blank (that is what an empty workbook
-		# cell exports as); a stage dictionary that leaves the key out, as the
-		# small test fixtures do, keeps the engine's own defaults.
-		if _stage.has(ending_field) and _stage[ending_field] == null:
-			setup_problems.append("the stage has no %s" % ending_field)
+	_check_ending_fields()
 	if not setup_problems.is_empty():
 		return false
 
@@ -170,6 +161,47 @@ func setup(config: Dictionary) -> bool:
 	state.win_mode = str(_stage.get("win_mode", "threshold"))
 	state.flip_pct = SafeNum.to_int(_stage.get("flip_vote_pct"), 0)
 	state.draw_mode = str(_stage.get("draw_mode", "refill"))
+	_setup_questions(config)
+	_setup_limits(config)
+
+	# Items used before this stage began — a Coffee from the Office, or a
+	# level buff still running (RunInventory.take_item_bonuses_for_stage()).
+	# { "ENERGY": 1, "DRAW": 2, ... }; applied before energy is handed out
+	# and the opening hand is dealt, so both already include them.
+	var item_bonuses: Dictionary = config.get("item_bonuses", {})
+	for token: String in item_bonuses.keys():
+		_apply_item_bonus(token, int(item_bonuses[token]), false)
+
+	_setup_opponent(config)
+	_setup_board(config)
+	_setup_deck(config)
+
+	if not setup_problems.is_empty():
+		return false
+
+	_deal_opening_energy(int(item_bonuses.get("ENERGY", 0)))
+	_draw_up_to_hand_size()
+	return true
+
+
+## Notes a problem for each number that ends a fight (the win threshold, the
+## bar's size) which the stage row leaves blank.
+func _check_ending_fields() -> void:
+	# A fight must be able to end (audit E-01, 2026-11-16): a blank win
+	# threshold or bar size used to leave a room that could neither be won nor
+	# lost by the turn limit. The exporter now refuses such a row too; this
+	# keeps a hand-edited or stale data file from starting one.
+	for ending_field: String in ["win_threshold", "bar_max"]:
+		# Only a key that is PRESENT and blank (that is what an empty workbook
+		# cell exports as); a stage dictionary that leaves the key out, as the
+		# small test fixtures do, keeps the engine's own defaults.
+		if _stage.has(ending_field) and _stage[ending_field] == null:
+			setup_problems.append("the stage has no %s" % ending_field)
+
+
+## Lines up the questions this room will ask, and how much a strong or weak
+## answer to one is worth.
+func _setup_questions(config: Dictionary) -> void:
 	_questions = _stage.get("questions", [])
 	if _questions.is_empty():
 		_questions = _draw_questions(config.get("question_pool", []),
@@ -184,6 +216,10 @@ func setup(config: Dictionary) -> bool:
 	_question_strong_multiplier = float(config.get("question_strong_multiplier", 1.0))
 	_question_weak_multiplier = float(config.get("question_weak_multiplier", 1.0))
 
+
+## Sets the hand size, the gaffe limit, where the gaffe meter starts and how
+## much guard can be banked.
+func _setup_limits(config: Dictionary) -> void:
 	# A press conference deals a bigger opening hand and then nothing more,
 	# so "opening_hand" wins over the ordinary hand size where both exist.
 	#
@@ -201,21 +237,10 @@ func setup(config: Dictionary) -> bool:
 	state.gaffe_sense = int(config.get("gaffe_sense", 0))
 	state.guard_cap = int(_rules.get("guard_cap", 5))
 
-	# Items used before this stage began — a Coffee from the Office, or a
-	# level buff still running (RunInventory.take_item_bonuses_for_stage()).
-	# { "ENERGY": 1, "DRAW": 2, ... }; applied before energy is handed out
-	# and the opening hand is dealt, so both already include them.
-	var item_bonuses: Dictionary = config.get("item_bonuses", {})
-	for token: String in item_bonuses.keys():
-		_apply_item_bonus(token, int(item_bonuses[token]), false)
 
-	_setup_opponent(config)
-	_setup_board(config)
-	_setup_deck(config)
-
-	if not setup_problems.is_empty():
-		return false
-
+## Hands out the energy turn 1 begins with. `item_energy` is what an item used
+## before the stage adds to it.
+func _deal_opening_energy(item_energy: int) -> void:
 	# Turn 1 begins: energy in, cards out.
 	#
 	# A pool stage hands out its whole allowance now and never tops it up,
@@ -225,14 +250,11 @@ func setup(config: Dictionary) -> bool:
 		var pool: Variant = _stage.get("energy_pool")
 		# An item's ENERGY already raised energy_per_turn above; a stage with
 		# its own pool size needs the same bonus added to the pool instead.
-		state.energy = maxi(int(pool) + int(item_bonuses.get("ENERGY", 0)), 1) if pool != null \
+		state.energy = maxi(int(pool) + item_energy, 1) if pool != null \
 			else state.energy_per_turn
 	else:
 		state.energy = state.energy_per_turn
 	state.energy_max = state.energy
-
-	_draw_up_to_hand_size()
-	return true
 
 
 func _setup_opponent(config: Dictionary) -> void:
@@ -366,24 +388,9 @@ func play_card(card_id: String, discard_ids: Array = []) -> Dictionary:
 	if card.is_empty():
 		return _refused("there is no card with the ID '%s'" % card_id)
 
-	# A card that makes you discard (2026-10-21): the discards are chosen by the
-	# player and must come from the rest of the hand.
-	var needed := discard_required(card)
-	if needed > 0:
-		var block := play_block(card)
-		if not block.is_empty():
-			return _refused("this card cannot be played now (%s)" % block)
-		var rest: Array = state.hand.duplicate()
-		rest.erase(card_id)
-		if discard_ids.size() != needed:
-			return _refused("this card needs %d other cards to discard" % needed)
-		for chosen: Variant in discard_ids:
-			var at := rest.find(chosen)
-			if at < 0:
-				return _refused("a card to discard is not in hand")
-			rest.remove_at(at)
-	elif not discard_ids.is_empty():
-		return _refused("this card does not discard anything")
+	var refusal := _discard_refusal(card_id, card, discard_ids)
+	if not refusal.is_empty():
+		return _refused(refusal)
 
 	# A discount left behind by an earlier card this turn. Never below zero:
 	# a card cannot pay you to play it.
@@ -391,15 +398,7 @@ func play_card(card_id: String, discard_ids: Array = []) -> Dictionary:
 	if cost > state.energy:
 		return _refused("not enough time left this turn")
 
-	var context := {
-		"affinity": affinity_for(card) * question_multiplier_for(card),
-		"segment_share": CardResolver.segment_share(card, _stage),
-		"kanban": int(_meta.get("Reputation", 50)),
-		"opponent_gaffe": state.opponent_gaffe,
-		"next_card_bonus": state.next_card_bonus,
-	}
-	context.merge(_standing_context(), true)
-	var effect := CardResolver.resolve(card, context)
+	var effect := CardResolver.resolve(card, _card_context(card))
 
 	# Paying for it, and taking it out of hand.
 	state.energy -= cost
@@ -418,14 +417,7 @@ func play_card(card_id: String, discard_ids: Array = []) -> Dictionary:
 	# back the very card they just played.
 	state.discard.append(card_id)
 
-	# Side effects the card leaves behind for later in the turn.
-	var flags: Dictionary = effect.get("flags", {})
-	if flags.has("next_card_bonus"):
-		state.next_card_bonus = int(flags["next_card_bonus"])
-	if flags.has("next_card_discount"):
-		state.next_card_discount = int(flags["next_card_discount"])
-	if flags.get("reveal_next_intent", false):
-		state.next_intent_revealed = true
+	_keep_card_flags(effect.get("flags", {}))
 
 	var question_answer := {}
 	if not _questions.is_empty() and not active_question().is_empty():
@@ -454,13 +446,69 @@ func play_card(card_id: String, discard_ids: Array = []) -> Dictionary:
 		result["discarded"] = discard_ids.duplicate()
 	if not question_answer.is_empty():
 		result["question_answer"] = question_answer
-	if state.opponent_index != was_facing:
-		result["bout_won"] = {
-			"finished": str(beaten.get("name", "")),
-			"next": str(current_opponent().get("name", "")),
-			"remaining": state.opponent_count - state.opponent_index,
-		}
+	var bout_won := _bout_won_since(was_facing, beaten)
+	if not bout_won.is_empty():
+		result["bout_won"] = bout_won
 	return result
+
+
+## Why the chosen discards do not fit this card, or "" when they do.
+func _discard_refusal(card_id: String, card: Dictionary, discard_ids: Array) -> String:
+	# A card that makes you discard (2026-10-21): the discards are chosen by the
+	# player and must come from the rest of the hand.
+	var needed := discard_required(card)
+	if needed > 0:
+		var block := play_block(card)
+		if not block.is_empty():
+			return "this card cannot be played now (%s)" % block
+		var rest: Array = state.hand.duplicate()
+		rest.erase(card_id)
+		if discard_ids.size() != needed:
+			return "this card needs %d other cards to discard" % needed
+		for chosen: Variant in discard_ids:
+			var at := rest.find(chosen)
+			if at < 0:
+				return "a card to discard is not in hand"
+			rest.remove_at(at)
+	elif not discard_ids.is_empty():
+		return "this card does not discard anything"
+	return ""
+
+
+## The situation a card is resolved in: the room, the audience, the meters and
+## any bonus carried over from the card before it.
+func _card_context(card: Dictionary) -> Dictionary:
+	var context := {
+		"affinity": affinity_for(card) * question_multiplier_for(card),
+		"segment_share": CardResolver.segment_share(card, _stage),
+		"kanban": int(_meta.get("Reputation", 50)),
+		"opponent_gaffe": state.opponent_gaffe,
+		"next_card_bonus": state.next_card_bonus,
+	}
+	context.merge(_standing_context(), true)
+	return context
+
+
+## Side effects the card leaves behind for later in the turn.
+func _keep_card_flags(flags: Dictionary) -> void:
+	if flags.has("next_card_bonus"):
+		state.next_card_bonus = int(flags["next_card_bonus"])
+	if flags.has("next_card_discount"):
+		state.next_card_discount = int(flags["next_card_discount"])
+	if flags.get("reveal_next_intent", false):
+		state.next_intent_revealed = true
+
+
+## The news that a debater was finished: who, who is next and how many remain.
+## Empty when the player still faces the same opponent (`was_facing`).
+func _bout_won_since(was_facing: int, beaten: Dictionary) -> Dictionary:
+	if state.opponent_index == was_facing:
+		return {}
+	return {
+		"finished": str(beaten.get("name", "")),
+		"next": str(current_opponent().get("name", "")),
+		"remaining": state.opponent_count - state.opponent_index,
+	}
 
 
 ## Applies a resolved card's numbers, in the order the brief sets out:
@@ -584,15 +632,7 @@ func end_turn() -> Dictionary:
 	if passed:
 		_pass_penalty()
 
-	# Step 4: the rest of the hand goes, unless the switch says otherwise.
-	#
-	# A hand you cannot replace is the exception. In a press conference you
-	# are dealt six cards and draw no more, so throwing the rest away at the
-	# end of a turn would end the conference with questions still coming.
-	if bool(_rules.get("discard_hand_end_of_turn", true)) and state.draw_mode != "none":
-		for card_id: String in state.hand:
-			state.discard.append(card_id)
-		state.hand.clear()
+	_discard_rest_of_hand()
 
 	# Step 5: the opponent acts — if there is one. In a press conference the
 	# reporters' questions are the opposition and nobody takes a turn, so
@@ -606,26 +646,14 @@ func end_turn() -> Dictionary:
 	# Guard is NOT cleared here. It is a bank now: it stays until something
 	# takes it, so a quiet turn spent guarding is still worth something when
 	# the attack finally comes.
-	# A question left unanswered when the turn ends is a question declined.
-	# Passing is not the only way to duck one now that a turn can hold more
-	# cards than it holds questions.
-	if not _questions.is_empty() and not passed:
-		var unanswered := _questions_per_turn() - state.questions_answered_this_turn
-		for _i in maxi(unanswered, 0):
-			if current_question().is_empty():
-				break
-			_decline_question()
+	if not passed:
+		_decline_unanswered_questions()
 
 	# A lobbyist's interest cools while you talk, whatever you said.
 	if _affinity_decay() > 0 and state.bar != null and not state.is_over():
 		state.bar.player_loses(_affinity_decay())
 
-	state.next_card_bonus = 0
-	state.next_card_discount = 0
-	state.next_intent_revealed = false
-	state.cards_played_this_turn = 0
-	state.items_used_this_turn = {}
-	state.questions_answered_this_turn = 0
+	_clear_turn_counters()
 
 	# Step 6: check, advance, redraw.
 	var was_facing := state.opponent_index
@@ -636,38 +664,14 @@ func end_turn() -> Dictionary:
 	var threshold_rise := 0
 	if not state.is_over():
 		threshold_rise = _raise_threshold()
-	var bout_won := {}
-	if state.opponent_index != was_facing:
-		bout_won = {
-			"finished": str(beaten.get("name", "")),
-			"next": str(current_opponent().get("name", "")),
-			"remaining": state.opponent_count - state.opponent_index,
-		}
+	var bout_won := _bout_won_since(was_facing, beaten)
 
 	# A committee bout won at the end of a turn has already been reset to
 	# turn 1 with a full energy and a fresh hand: counting on from there
 	# would start the next opponent on turn 2 (and a pass would dock them).
 	var fresh_bout := state.opponent_index != was_facing and _sequence_mode == "reset"
 	if not state.is_over() and not fresh_bout:
-		state.turn += 1
-		# A pool stage is never topped up: what is left is what is left, and
-		# running out means the turns you have left are empty ones.
-		if state.energy_mode != "pool":
-			var allowance := state.energy_per_turn
-			if state.energy_surge_turns > 0:
-				allowance += 1
-				state.energy_surge_turns -= 1
-			if passed:
-				allowance -= _pass_cost()
-			state.energy = maxi(allowance, 0)
-			# The pips (BattleScreen._refresh_energy) are drawn from energy_max,
-			# so an Extra Energy item has to raise it too, or the new energy
-			# fills a row still three wide (2026-10-17 playtest).
-			state.energy_max = maxi(state.energy_per_turn, state.energy)
-		# In a press conference what you were dealt is what you have. A card
-		# that says "draw" still works; the turn itself gives you nothing.
-		if state.draw_mode != "none":
-			_draw_up_to_hand_size()
+		_start_next_turn(passed)
 
 	return {
 		"ok": true,
@@ -680,6 +684,66 @@ func end_turn() -> Dictionary:
 		"threshold_rise": threshold_rise,
 		"threshold": state.bar.threshold if state.bar != null else 0,
 	}
+
+
+## Step 4: the rest of the hand goes, unless the switch says otherwise.
+##
+## A hand you cannot replace is the exception. In a press conference you
+## are dealt six cards and draw no more, so throwing the rest away at the
+## end of a turn would end the conference with questions still coming.
+func _discard_rest_of_hand() -> void:
+	if bool(_rules.get("discard_hand_end_of_turn", true)) and state.draw_mode != "none":
+		for card_id: String in state.hand:
+			state.discard.append(card_id)
+		state.hand.clear()
+
+
+## A question left unanswered when the turn ends is a question declined.
+## Passing is not the only way to duck one now that a turn can hold more
+## cards than it holds questions.
+func _decline_unanswered_questions() -> void:
+	if _questions.is_empty():
+		return
+	var unanswered := _questions_per_turn() - state.questions_answered_this_turn
+	for _i in maxi(unanswered, 0):
+		if current_question().is_empty():
+			break
+		_decline_question()
+
+
+## Forgets what only lasted this turn: carried bonuses, the peek at the next
+## move, and the counts of cards, items and answers.
+func _clear_turn_counters() -> void:
+	state.next_card_bonus = 0
+	state.next_card_discount = 0
+	state.next_intent_revealed = false
+	state.cards_played_this_turn = 0
+	state.items_used_this_turn = {}
+	state.questions_answered_this_turn = 0
+
+
+## Moves the clock on, hands out the new turn's energy (less the cost of a
+## pass) and refills the hand.
+func _start_next_turn(passed: bool) -> void:
+	state.turn += 1
+	# A pool stage is never topped up: what is left is what is left, and
+	# running out means the turns you have left are empty ones.
+	if state.energy_mode != "pool":
+		var allowance := state.energy_per_turn
+		if state.energy_surge_turns > 0:
+			allowance += 1
+			state.energy_surge_turns -= 1
+		if passed:
+			allowance -= _pass_cost()
+		state.energy = maxi(allowance, 0)
+		# The pips (BattleScreen._refresh_energy) are drawn from energy_max,
+		# so an Extra Energy item has to raise it too, or the new energy
+		# fills a row still three wide (2026-10-17 playtest).
+		state.energy_max = maxi(state.energy_per_turn, state.energy)
+	# In a press conference what you were dealt is what you have. A card
+	# that says "draw" still works; the turn itself gives you nothing.
+	if state.draw_mode != "none":
+		_draw_up_to_hand_size()
 
 
 ## Raises a survival stage's line by a whole number from its Threshold Rise
@@ -896,135 +960,14 @@ func _check_outcome(end_of_turn: bool = false) -> void:
 		_finish("loss", _words.say("outcome.reason.gaffe_limit"))
 		return
 
-	# A press conference ends when the reporters run out of questions, or
-	# when the player runs out of anything to answer with. Either way it is
-	# over rather than lost: what it produces is the organisations pleased
-	# along the way.
-	#
-	# This is bar_model "Single" specifically (is_press_conference()), not
-	# "any room with a question pool" — 2026-09-25 fix. ST19/ST20/ST21
-	# (Media Ambush, Lobbyist Meeting, Policy Study) also draw from a
-	# question pool, but they are real Shared_pool-bar rooms with a real
-	# support threshold; treating "ran out of questions" as an automatic win
-	# for them let a room end the moment its questions were used up, at
-	# whatever the bar happened to read — reported as ST21 "ending at 8"
-	# instead of its actual win_threshold. Only a stage whose own bar_model
-	# is genuinely tone-only (no threshold to race toward) ends this way.
-	if is_press_conference():
-		# The last question is answered by the first card of its turn, but the
-		# turn itself is still the player's: the rest of the hand and energy
-		# can keep raising the tone until they end it (2026-10-16, Cameron: it
-		# closed on the first card of turn 6 of 6 with energy left). The close
-		# therefore waits for the end of the turn, unless nothing is left to
-		# play, in which case there is nothing to wait for.
-		var no_questions_left := questions_remaining() <= 0
-		if no_questions_left and end_of_turn:
-			_close_conference()
-			return
-		# An empty hand is the end of it. In a conference that never draws, a
-		# card once played is gone for good, so the discard is not counted.
-		# In one that refills each turn (the real ST04), the discard is
-		# reshuffled into the deck when the next hand is drawn, so it counts
-		# (2026-10-10: it ended at question 4 of 6 with a full discard pile).
-		var can_still_answer := not state.hand.is_empty()
-		if state.draw_mode != "none":
-			can_still_answer = (can_still_answer or not state.deck.is_empty()
-				or not state.discard.is_empty())
-		if not can_still_answer:
-			# Everything was answered and nothing is left to say: an ordinary
-			# close, not "ran out of cards" with questions unanswered.
-			_close_conference(not no_questions_left)
-			return
-
-	# Three stages have no threshold to cross.
-	#
-	# A survival stage is staying alive rather than winning: the win
-	# comes from lasting the full distance.
-	#
-	# A scored stage has no threshold at all. Ending it the moment some
-	# total was passed would cut short the very thing the player is
-	# trying to do, which is get as high as they can in the turns they
-	# have. Both are settled in _check_turn_limit below.
-	#
-	# A press conference runs until the reporters are done. Walking out
-	# early because the tone happened to be good would skip the questions
-	# still to come, and the answers are the whole point of the stage.
-	#
-	# 2026-09-25: this used to read "and _questions.is_empty()", which
-	# denied a threshold to ANY room with a question pool — including
-	# ST19/20/21, whose bar is an ordinary Shared_pool with a real
-	# win_threshold and whose questions are flavor on top of it, not the
-	# win condition. Only the true press-tone room (bar_model Single, see
-	# is_press_conference() above) should run out the question pool
-	# instead of checking a threshold.
-	var has_threshold := (state.bar.model != BarModel.Model.SURVIVAL
-		and state.win_mode != "score"
-		and state.bar.model != BarModel.Model.SINGLE)
-
-	if has_threshold and state.bar.player_has_won():
-		# A lobbyist room that plays on (Flip Vote At, 2026-12-19): the threshold is won, but the meeting is not over. It ends at the
-		# clock or when the player finishes it, and what counts is how high the bar stands then. A gaffe-out above still loses.
-		if state.flip_pct > 0:
-			state.flip_threshold_met = true
-			return
-		# Where a stage lines several people up, the threshold is what it
-		# takes to finish THE PERSON IN FRONT OF YOU, not the stage. In a
-		# committee the next member of the panel is waiting; on the floor
-		# the next debater rises and the house divides again.
-		if _sequence_mode != "single" and has_more_opponents():
-			_advance_to_next_opponent()
-			return
-		_finish("win", _victory_reason())
-		state.win_kind = RunStats.KIND_THRESHOLD
+	if is_press_conference() and _press_conference_closed(end_of_turn):
 		return
 
-	# Arguing an opponent's own support down to nothing ends them too, even
-	# short of the threshold — there is nobody left across the table to be
-	# won further over. Checked for every room with a real threshold to
-	# race toward (has_threshold, above), not just sequence_mode
-	# "continuous" as this used to read: that mode was built for the floor
-	# debate but no real stage ever actually uses it (stages.json's own
-	# sequence_mode column is "single" or "reset" everywhere), so the rule
-	# was a dead seam until 2026-09-29 (Cameron) generalized it. The
-	# threshold check above runs first, so a turn that both crosses the
-	# threshold AND empties the opponent is still an ordinary win, never
-	# this one. has_more_opponents()/_advance_to_next_opponent() already
-	# generalize correctly across every sequence_mode: a single-opponent
-	# room has no "more", so this becomes an outright win the same as any
-	# other one-opponent room; a committee's own bouts advance the same
-	# way a threshold win already does.
-	if has_threshold and state.bar.opponent <= 0:
-		_register_crushed_opponent()
-		if has_more_opponents():
-			_advance_to_next_opponent()
-			return
-		_finish("win", _words.say("outcome.reason.all_argued_out"))
-		state.win_kind = RunStats.KIND_ZERO
+	# Each of these says whether it settled the battle or this bout.
+	if _has_threshold() and _threshold_settled():
 		return
-	# The mirror image of the rule above: the player's own support argued
-	# down to nothing ends the whole stage in a loss outright, not just the
-	# current bout — unlike an opponent reaching 0, there's no "next
-	# opponent" for the player to recover with (2026-10-01, Cameron).
-	# Checked after the player's own threshold win and the opponent's own
-	# empty-out above, so a turn that also wins outright is still a win.
-	if has_threshold and state.bar.player <= 0:
-		_finish("loss", _words.say("outcome.reason.player_argued_out"))
+	if _scored_bar_settled():
 		return
-	# A scored room has no threshold, but the two ends of its bar still count
-	# (2026-10-10, Cameron): filling it to the maximum ends this opponent as a
-	# win (the whole stage if they are the last), and emptying it ends the
-	# stage as a loss. No real stage is scored today; the draft types are.
-	if (state.win_mode == "score" and state.bar != null
-			and state.bar.model != BarModel.Model.SINGLE):
-		if state.bar.player >= state.bar.maximum:
-			if has_more_opponents():
-				_advance_to_next_opponent()
-				return
-			_finish("win", _victory_reason())
-			return
-		if state.bar.player <= 0:
-			_finish("loss", _words.say("outcome.reason.player_argued_out"))
-			return
 	if bool(_rules.get("opponent_can_win_by_threshold", false)) and state.bar.opponent_has_won():
 		_finish("loss", _words.say("outcome.reason.opponent_first"))
 		return
@@ -1037,6 +980,154 @@ func _check_outcome(end_of_turn: bool = false) -> void:
 
 	if end_of_turn:
 		_check_turn_limit()
+
+
+## Closes a press conference when it has run its course, and says whether it did.
+##
+## A press conference ends when the reporters run out of questions, or
+## when the player runs out of anything to answer with. Either way it is
+## over rather than lost: what it produces is the organisations pleased
+## along the way.
+##
+## This is bar_model "Single" specifically (is_press_conference()), not
+## "any room with a question pool" — 2026-09-25 fix. ST19/ST20/ST21
+## (Media Ambush, Lobbyist Meeting, Policy Study) also draw from a
+## question pool, but they are real Shared_pool-bar rooms with a real
+## support threshold; treating "ran out of questions" as an automatic win
+## for them let a room end the moment its questions were used up, at
+## whatever the bar happened to read — reported as ST21 "ending at 8"
+## instead of its actual win_threshold. Only a stage whose own bar_model
+## is genuinely tone-only (no threshold to race toward) ends this way.
+func _press_conference_closed(end_of_turn: bool) -> bool:
+	# The last question is answered by the first card of its turn, but the
+	# turn itself is still the player's: the rest of the hand and energy
+	# can keep raising the tone until they end it (2026-10-16, Cameron: it
+	# closed on the first card of turn 6 of 6 with energy left). The close
+	# therefore waits for the end of the turn, unless nothing is left to
+	# play, in which case there is nothing to wait for.
+	var no_questions_left := questions_remaining() <= 0
+	if no_questions_left and end_of_turn:
+		_close_conference()
+		return true
+	# An empty hand is the end of it. In a conference that never draws, a
+	# card once played is gone for good, so the discard is not counted.
+	# In one that refills each turn (the real ST04), the discard is
+	# reshuffled into the deck when the next hand is drawn, so it counts
+	# (2026-10-10: it ended at question 4 of 6 with a full discard pile).
+	var can_still_answer := not state.hand.is_empty()
+	if state.draw_mode != "none":
+		can_still_answer = (can_still_answer or not state.deck.is_empty()
+			or not state.discard.is_empty())
+	if not can_still_answer:
+		# Everything was answered and nothing is left to say: an ordinary
+		# close, not "ran out of cards" with questions unanswered.
+		_close_conference(not no_questions_left)
+		return true
+	return false
+
+
+## Whether this stage has a threshold to race toward.
+##
+## Three stages have no threshold to cross.
+##
+## A survival stage is staying alive rather than winning: the win
+## comes from lasting the full distance.
+##
+## A scored stage has no threshold at all. Ending it the moment some
+## total was passed would cut short the very thing the player is
+## trying to do, which is get as high as they can in the turns they
+## have. Both are settled in _check_turn_limit below.
+##
+## A press conference runs until the reporters are done. Walking out
+## early because the tone happened to be good would skip the questions
+## still to come, and the answers are the whole point of the stage.
+##
+## 2026-09-25: this used to read "and _questions.is_empty()", which
+## denied a threshold to ANY room with a question pool — including
+## ST19/20/21, whose bar is an ordinary Shared_pool with a real
+## win_threshold and whose questions are flavor on top of it, not the
+## win condition. Only the true press-tone room (bar_model Single, see
+## is_press_conference() above) should run out the question pool
+## instead of checking a threshold.
+func _has_threshold() -> bool:
+	return (state.bar.model != BarModel.Model.SURVIVAL
+		and state.win_mode != "score"
+		and state.bar.model != BarModel.Model.SINGLE)
+
+
+## Settles a threshold room whose bar has been won, or emptied on either side.
+## Returns true when it did, so nothing further is checked.
+func _threshold_settled() -> bool:
+	if state.bar.player_has_won():
+		# A lobbyist room that plays on (Flip Vote At, 2026-12-19): the threshold is won, but the meeting is not over. It ends at the
+		# clock or when the player finishes it, and what counts is how high the bar stands then. A gaffe-out above still loses.
+		if state.flip_pct > 0:
+			state.flip_threshold_met = true
+			return true
+		# Where a stage lines several people up, the threshold is what it
+		# takes to finish THE PERSON IN FRONT OF YOU, not the stage. In a
+		# committee the next member of the panel is waiting; on the floor
+		# the next debater rises and the house divides again.
+		if _sequence_mode != "single" and has_more_opponents():
+			_advance_to_next_opponent()
+			return true
+		_finish("win", _victory_reason())
+		state.win_kind = RunStats.KIND_THRESHOLD
+		return true
+
+	# Arguing an opponent's own support down to nothing ends them too, even
+	# short of the threshold — there is nobody left across the table to be
+	# won further over. Checked for every room with a real threshold to
+	# race toward (_has_threshold()), not just sequence_mode
+	# "continuous" as this used to read: that mode was built for the floor
+	# debate but no real stage ever actually uses it (stages.json's own
+	# sequence_mode column is "single" or "reset" everywhere), so the rule
+	# was a dead seam until 2026-09-29 (Cameron) generalized it. The
+	# threshold check above runs first, so a turn that both crosses the
+	# threshold AND empties the opponent is still an ordinary win, never
+	# this one. has_more_opponents()/_advance_to_next_opponent() already
+	# generalize correctly across every sequence_mode: a single-opponent
+	# room has no "more", so this becomes an outright win the same as any
+	# other one-opponent room; a committee's own bouts advance the same
+	# way a threshold win already does.
+	if state.bar.opponent <= 0:
+		_register_crushed_opponent()
+		if has_more_opponents():
+			_advance_to_next_opponent()
+			return true
+		_finish("win", _words.say("outcome.reason.all_argued_out"))
+		state.win_kind = RunStats.KIND_ZERO
+		return true
+	# The mirror image of the rule above: the player's own support argued
+	# down to nothing ends the whole stage in a loss outright, not just the
+	# current bout — unlike an opponent reaching 0, there's no "next
+	# opponent" for the player to recover with (2026-10-01, Cameron).
+	# Checked after the player's own threshold win and the opponent's own
+	# empty-out above, so a turn that also wins outright is still a win.
+	if state.bar.player <= 0:
+		_finish("loss", _words.say("outcome.reason.player_argued_out"))
+		return true
+	return false
+
+
+## A scored room has no threshold, but the two ends of its bar still count
+## (2026-10-10, Cameron): filling it to the maximum ends this opponent as a
+## win (the whole stage if they are the last), and emptying it ends the
+## stage as a loss. No real stage is scored today; the draft types are.
+## Returns true when either end settled it.
+func _scored_bar_settled() -> bool:
+	if (state.win_mode == "score" and state.bar != null
+			and state.bar.model != BarModel.Model.SINGLE):
+		if state.bar.player >= state.bar.maximum:
+			if has_more_opponents():
+				_advance_to_next_opponent()
+				return true
+			_finish("win", _victory_reason())
+			return true
+		if state.bar.player <= 0:
+			_finish("loss", _words.say("outcome.reason.player_argued_out"))
+			return true
+	return false
 
 
 func _check_turn_limit() -> void:
