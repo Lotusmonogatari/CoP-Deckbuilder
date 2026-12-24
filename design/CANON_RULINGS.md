@@ -292,3 +292,5 @@ Everything a topic describes is a **proposal members argue about**. None of it h
 The content team's package reports these as Cameron's answers: all 25 topics stay; the local characters debate; the party ranges on the five bars stay as drafted; real disputes may be named, but no real person, party, company or political label.
 
 **Still open, for Cameron:** the terms of every proposal and the provision numbers speakers cite; what the present arrangement on the bases gives Yezo; the figures spoken in debate (40 protected names, 40 towns without a branch, 30 cut nets, the counts of auditors and inspectors); the towns named as having lost a branch or wanting a plant; the events told in moments and scenes; and the Japanese names of the twenty sites and five people.
+
+**Wording (Cameron, 2026-12-24):** never "base towns". Say "communities that host US military bases", and never assume that the player's own district hosts one.

@@ -3,6 +3,9 @@ extends Node
 ## Trips abroad on the Office screen (2026-12-24, Cameron): the card that asks before a flight, there and home, and the flight itself.
 ## The Office owns one and hands it what it needs; the rules and the state are RunTrips'. Every sentence is a Text row.
 
+## What the station screen calls a city's flights among its ways of going: this and the region's id.
+const WAY := "fly_"
+
 var _panel: Overlay
 ## The week's payments, as the End of Week card lists them: a Callable returning Array[Control].
 var _payment_rows: Callable
@@ -40,8 +43,7 @@ func ask_out(region_id: String) -> void:
 	if not refusal.is_empty():
 		body.append(_line("TripRefusal", refusal, true))
 	body.append(_line("TripTicket", Text.say("trip.plan_ticket", {"ticket": str(RunTrips.ticket_item(row).get("name", "")), "count": RunTrips.tickets_held(GameState, row)})))
-	body.append(_line("TripThere", Text.say("trip.plan_there", {"city": city, "date": WeekCalendar.date_label(RunTrips.landing_day(GameState)),
-		"count": Levers.whole("trip_flight_hours")})))
+	body.append(_line("TripThere", _there_line(city)))
 	body.append(_line("TripBack", Text.say("trip.plan_back", {"date": WeekCalendar.date_label(RunTrips.return_day(GameState))})))
 	body.append(_line("TripHome", Text.say("trip.plan_home")))
 	for warning: String in RunTrips.warnings(GameState):
@@ -73,8 +75,7 @@ func ask_home() -> void:
 	_open(Text.say("trip.home_title"), body, Text.say("trip.home_go"), refusal.is_empty())
 
 
-## A card with the flights of a region: the ticket, its price, and the button that opens the card above. For the International page and
-## the station.
+## A card about the flights to a region, for the International page: when they leave and from where, the ticket and its price.
 func flights_card(look: Dictionary, region_id: String) -> Control:
 	var row := RunTrips.region(region_id)
 	var ticket := RunTrips.ticket_item(row)
@@ -86,38 +87,70 @@ func flights_card(look: Dictionary, region_id: String) -> Control:
 	column.add_child(_line("FlightsTicket", Text.say("trip.flights_ticket" if on_sale else "trip.flights_later", {
 		"ticket": str(ticket.get("name", "")), "yen": int(ticket.get("cost_yen", 0)), "count": RunTrips.tickets_held(GameState, row),
 		"date": WeekCalendar.date_label(RunTrips.sold_from(row))}), false, "SmallLabel"))
-	var button := Button.new()
-	button.name = "PlanTrip"
-	button.text = Text.say("trip.plan_button")
-	button.custom_minimum_size = Vector2(0, OfficeFrameStyles.touch_height())
-	OfficeFrameStyles.dress_card_button(button, look, true)
-	button.pressed.connect(ask_out.bind(region_id))
-	column.add_child(button)
 	return card
 
 
-## The flights the station lists: every city whose ticket the player holds.
-func station_cards(look: Dictionary) -> Array[Control]:
-	var cards: Array[Control] = []
+## The Flights card at Sapporo Super Station (Cameron, 2026-12-24): one button for each city, greyed without its ticket, and under the one
+## pressed the plane that is pulled along the track, exactly as a car or a train is. `hooks` and `open_way` are the station screen's own.
+func station_card(look: Dictionary, hooks: Dictionary, open_way: String) -> Control:
+	var card := OfficeFrameStyles.card(look, Text.say("trip.station_heading"))
+	card.name = "FlightsCard"
+	var column := card.get_node("Column") as VBoxContainer
+	column.add_child(_line("FlightsRule", Text.say("trip.flights_rule"), false, "SmallLabel"))
 	for row: Dictionary in RunTrips.active_regions():
-		if RunTrips.tickets_held(GameState, row) > 0:
-			cards.append(flights_card(look, str(row["region_id"])))
-	return cards
+		var held := RunTrips.tickets_held(GameState, row)
+		var way := WAY + str(row["region_id"])
+		column.add_child(StationViews.way_button(look, way, Text.say("travel.mode_button_owned", {"mode": str(row["city"]),
+			"count": Levers.whole("trip_flight_hours"), "owned": held}), Travel.PLANE, held > 0, hooks, open_way))
+		if held > 0 and way == open_way:
+			column.add_child(_flight_area(look, row))
+	return card
 
 
-## The End of Week card's extra ways on: one button for each city whose ticket the player holds.
-func week_buttons(close: Callable) -> Array[Control]:
+## What opens under a city's button: when the player lands and is back, what they would miss and what leaving costs, and the plane.
+func _flight_area(look: Dictionary, row: Dictionary) -> Control:
+	var region_id := str(row["region_id"])
+	var city := str(row["city"])
+	var refusal := RunTrips.fly_refusal(GameState, region_id)
+	var card := OfficeFrameStyles.card(look, Text.say("travel.destination", {"place": city}))
+	card.name = "FlightArea"
+	var column := card.get_node("Column") as VBoxContainer
+	column.add_child(_line("TripThere", _there_line(city), false, "SmallLabel"))
+	column.add_child(_line("TripBack", Text.say("trip.plan_back", {"date": WeekCalendar.date_label(RunTrips.return_day(GameState))}), false, "SmallLabel"))
+	for warning: String in RunTrips.warnings(GameState):
+		column.add_child(_line("TripWarning", warning, true, "SmallLabel"))
+	var preview := RunWeekEnd.week_end_preview(GameState)
+	column.add_child(_line("TripPayments", Text.say("trip.area_payments", {
+		"yen": int(preview["dues"]["total"]) + int(preview["staff"]["wages"])}), false, "SmallLabel"))
+	var strip := TravelStrip.new()
+	strip.name = "FlightStrip"
+	strip.vehicle = Travel.PLANE
+	strip.text = refusal if not refusal.is_empty() else Text.say("travel.button", {"place": city, "count": Levers.whole("trip_flight_hours"),
+		"mode": TravelText.mode_name(Travel.PLANE)})
+	strip.disabled = not refusal.is_empty()
+	strip.tapped.connect(ask_out.bind(region_id))
+	strip.committed.connect(func() -> void:
+		_region_id = region_id
+		_fly())
+	column.add_child(strip)
+	return card
+
+
+static func _there_line(city: String) -> String:
+	return Text.say("trip.plan_there", {"city": city, "date": WeekCalendar.date_label(RunTrips.landing_day(GameState)), "count": Levers.whole("trip_flight_hours")})
+
+
+## The End of Week card's extra way on, for a player who holds a plane ticket: start the weekend at the station, where the flights leave.
+func week_buttons(to_station: Callable) -> Array[Control]:
 	var buttons: Array[Control] = []
-	for row: Dictionary in RunTrips.active_regions():
-		if RunTrips.tickets_held(GameState, row) > 0:
-			var button := Button.new()
-			button.name = "Fly_" + str(row["region_id"])
-			button.custom_minimum_size = Vector2(0, 110)
-			button.text = Text.say("trip.week_button", {"city": str(row["city"])})
-			button.pressed.connect(func() -> void:
-				close.call()
-				ask_out(str(row["region_id"])))
-			buttons.append(button)
+	if RunTrips.active_regions().any(func(row: Dictionary) -> bool: return RunTrips.tickets_held(GameState, row) > 0):
+		var button := Button.new()
+		button.name = "FlightsButton"
+		button.custom_minimum_size = Vector2(0, 110)
+		button.text = Text.say("trip.week_button")
+		TravelText.dress_mode_icon(button, Travel.PLANE, 70.0)
+		button.pressed.connect(to_station)
+		buttons.append(button)
 	return buttons
 
 

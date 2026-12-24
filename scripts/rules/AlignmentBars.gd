@@ -2,9 +2,10 @@ class_name AlignmentBars
 extends RefCounted
 ## How close Yezo stands to another country, 0 to 100 (2026-12-24, Cameron): the rules of an alignment bar.
 ##
-## A bar rests at its Start until the player first lands in a region that feeds it. From then on, at each week's end, it pays
-## the player's party and the organizations whose range it stood in all week, then drifts by a small seeded step, and every few weeks a
-## piece of international news (a "moment") moves it too. Winning a room on a topic moves it to the side the player argued.
+## Every active bar runs from day one, from its Start (Cameron, 2026-12-24): at each week's end it drifts by a small seeded step, and every
+## few weeks a piece of international news (a "moment") moves one of them, the countries taking turns. Winning a room on a topic moves it
+## to the side the player argued. Once the player has been to the country, it also pays their party and the organizations whose range it
+## stood in all week.
 ##
 ## Pure and UI-free: callers pass the workbook's rows in and keep the values themselves (scripts/run/RunBars.gd).
 
@@ -89,6 +90,14 @@ static func paid_goals(goals: Array, bar_id: String, party_id: String, value: in
 ## True when a week's end brings a moment: every `every` weeks after the bar opened (never when `every` is 0).
 static func moment_due(weeks_open: int, every: int) -> bool:
 	return every > 0 and weeks_open > 0 and weeks_open % every == 0
+
+
+## The bar whose turn it is for the news at the end of the run's `week` (counted from 0): one bar every `every` weeks, in the order of
+## `bar_ids`, the first one picked by the run's seed. "" in the weeks between.
+static func news_turn(bar_ids: Array, week: int, every: int, run_seed: int) -> String:
+	if bar_ids.is_empty() or not moment_due(week + 1, every):
+		return ""
+	return str(bar_ids[posmod(run_seed + (week + 1) / every - 1, bar_ids.size())])
 
 
 ## The moments that may happen now. `seen` is { moment_id: the week it last happened }; `month` and `seasons` decide a seasonal one.

@@ -29,9 +29,9 @@ func _region_of(bar_id: String) -> String:
 	return ""
 
 
-func _open() -> String:
+func _visit() -> String:
 	var bar_id := str(_active_bar()["bar_id"])
-	RunBars.open_for_region(GameState, _region_of(bar_id))
+	RunBars.visit_region(GameState, _region_of(bar_id))
 	return bar_id
 
 
@@ -59,26 +59,39 @@ func test_a_bar_never_leaves_its_ends() -> void:
 	assert_eq(AlignmentBars.moved(bar, int(bar["min"]) + 1, -50), int(bar["min"]))
 
 
-func test_before_the_first_landing_the_bar_rests_and_pays_nothing() -> void:
-	var bar := _active_bar()
-	for week in 5:
-		assert_eq(RunBars.settle_week(GameState), [] as Array[Dictionary])
+func test_every_bar_moves_from_day_one_and_pays_nothing_before_the_first_visit() -> void:
+	var moved := {}
+	for week in 12:
+		var reports := RunBars.settle_week(GameState)
+		assert_eq(reports.size(), RunBars.running_ids().size(), "one report for each bar")
+		for report: Dictionary in reports:
+			assert_false(bool(report["visited"]))
+			assert_eq(int(report["party"]) + int(report["funds"]) + (report["organizations"] as Dictionary).size(), 0, "no pay before a visit")
+			if int(report["drift"]) != 0:
+				moved[str(report["bar_id"])] = true
 		GameState.calendar["week"] = int(GameState.calendar["week"]) + 1
-	assert_eq(RunBars.value_of(GameState, str(bar["bar_id"])), AlignmentBars.start_of(bar))
-	assert_eq(RunBars.move(GameState, str(bar["bar_id"]), 5, RunBars.WHY_TOPIC), 0, "nothing moves it either")
+	assert_eq(moved.size(), RunBars.running_ids().size(), "every bar drifts")
+	var bar_id := str(_active_bar()["bar_id"])
+	assert_eq(RunBars.move(GameState, bar_id, 1 if RunBars.value_of(GameState, bar_id) < 50 else -1, RunBars.WHY_TOPIC) != 0, true, "and a won room moves it")
 
 
-func test_landing_opens_only_active_bars_and_only_once() -> void:
-	var bar_id := _open()
-	assert_true(RunBars.is_open(GameState, bar_id))
-	assert_eq(RunBars.open_for_region(GameState, _region_of(bar_id)), [] as Array[String])
+func test_a_first_visit_counts_once_and_only_for_active_bars() -> void:
+	var bar_id := str(_active_bar()["bar_id"])
+	assert_true(RunBars.is_running(bar_id))
+	assert_false(RunBars.is_visited(GameState, bar_id))
+	RunBars.move(GameState, bar_id, 3, RunBars.WHY_TOPIC)
+	assert_false(RunBars.is_visited(GameState, bar_id), "moving is not visiting")
+	assert_eq(RunBars.visit_region(GameState, _region_of(bar_id)), [bar_id] as Array[String])
+	assert_true(RunBars.is_visited(GameState, bar_id))
+	assert_eq(RunBars.value_of(GameState, bar_id), AlignmentBars.start_of(_active_bar()) + 3, "the visit keeps what moved it before")
+	assert_eq(RunBars.visit_region(GameState, _region_of(bar_id)), [] as Array[String])
 	for link: Dictionary in DataDB.region_bars:
 		if not AlignmentBars.is_active(AlignmentBars.find(DataDB.bars, str(link["bar_id"]))):
-			assert_eq(RunBars.open_for_region(GameState, str(link["region_id"])), [] as Array[String])
+			assert_eq(RunBars.visit_region(GameState, str(link["region_id"])), [] as Array[String])
 
 
-func test_an_open_bar_pays_the_players_party_only_in_its_range() -> void:
-	var bar_id := _open()
+func test_a_visited_bar_pays_the_players_party_only_in_its_range() -> void:
+	var bar_id := _visit()
 	var own := RunParties.own_party_id(GameState)
 	for goal: Dictionary in DataDB.bar_goals:
 		if str(goal["bar_id"]) != bar_id or str(goal["kind"]) != AlignmentBars.PARTY:
@@ -99,34 +112,38 @@ func _goal_of(bar_id: String, who: String) -> Dictionary:
 
 
 func test_the_week_pays_for_where_the_bar_stood_before_it_drifts() -> void:
-	var bar_id := _open()
+	var bar_id := _visit()
 	var goal := _goal_of(bar_id, RunParties.own_party_id(GameState))
 	GameState.alignment_bars[bar_id]["value"] = int(goal["max"])   # any upward drift would leave the range
 	GameState.meta["Party support"] = 40
-	var report: Dictionary = RunBars.settle_week(GameState)[0]
+	var report: Dictionary = RunBars.settle_week(GameState).filter(func(r: Dictionary) -> bool: return str(r["bar_id"]) == bar_id)[0]
 	assert_eq(int(report["party"]), int(goal["party_support"]))
 	assert_eq(int(GameState.meta["Party support"]), 40 + int(goal["party_support"]))
 	assert_eq(int(report["after"]), clampi(int(goal["max"]) + int(report["drift"]) + int(report["moment_change"]), 0, 100))
 
 
 func test_an_organization_gains_while_the_bar_stands_in_its_range() -> void:
-	var bar_id := _open()
+	var bar_id := _visit()
 	for goal: Dictionary in DataDB.bar_goals:
 		if str(goal["bar_id"]) == bar_id and str(goal["kind"]) == AlignmentBars.ORGANIZATION:
 			var pay: Dictionary = RunBars.weekly_pay(GameState, bar_id, int(goal["min"]))["organizations"]
 			assert_true(pay.has(str(goal["who"])), str(goal["who"]))
 
 
-func test_a_moment_comes_every_third_week_and_is_in_the_news() -> void:
-	var bar_id := _open()
+func test_one_country_has_news_every_third_week_and_they_take_turns() -> void:
 	var every := Levers.whole("bar_moment_every_weeks")
-	for week in every * 4:
-		var report: Dictionary = RunBars.settle_week(GameState)[0]
-		assert_eq(str(report["moment"]) != "", (week + 1) % every == 0, "week %d" % week)
-		if str(report["moment"]) != "":
+	var turns: Array = []
+	for week in every * RunBars.running_ids().size():
+		var news: Array = RunBars.settle_week(GameState).filter(func(report: Dictionary) -> bool: return str(report["moment"]) != "")
+		assert_eq(news.size(), 1 if (week + 1) % every == 0 else 0, "week %d" % week)
+		for report: Dictionary in news:
+			turns.append(str(report["bar_id"]))
 			assert_true(GameState.ticker_facts().has("news:" + str(report["moment"])))
 		GameState.calendar["week"] = int(GameState.calendar["week"]) + 1
-	assert_eq(GameState.bar_moments_seen.size(), 4, "no moment repeats inside its cooldown")
+	turns.sort()
+	var every_bar: Array = Array(RunBars.running_ids())
+	every_bar.sort()
+	assert_eq(turns, every_bar, "each country once before any comes again")
 
 
 func test_every_moment_has_a_line_on_the_ticker() -> void:
@@ -155,7 +172,7 @@ func test_a_won_room_moves_the_bar_to_the_side_the_player_argued() -> void:
 
 
 func test_the_bar_remembers_what_moved_it_and_survives_a_save() -> void:
-	var bar_id := _open()
+	var bar_id := _visit()
 	RunBars.move(GameState, bar_id, 3, RunBars.WHY_TOPIC, "TP01")
 	RunBars.move(GameState, bar_id, -1, RunBars.WHY_DRIFT)
 	var written: Dictionary = JSON.parse_string(JSON.stringify(GameState.to_save()))

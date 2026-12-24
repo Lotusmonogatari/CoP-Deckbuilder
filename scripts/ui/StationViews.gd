@@ -29,27 +29,30 @@ static func is_yours(mode: String) -> bool:
 ## One button for a way of going: its name and hours (and how many tickets are left), the mode's picture beside it, greyed when none are
 ## left. The way whose areas are open is drawn as the filled, chosen button. A way that is not the protagonist's is not listed at all.
 static func mode_button(look: Dictionary, mode: String, hooks: Dictionary, open_mode: String) -> Button:
+	if mode == Travel.PASS:
+		return way_button(look, mode, Text.say("travel.mode_button", {"mode": TravelText.mode_name(mode), "count": RunOffices.trip_hours(GameState, mode)}),
+			mode, true, hooks, open_mode)
+	var held := RunOffices.travel_tickets(GameState, mode)
+	return way_button(look, mode, Text.say("travel.mode_button_owned", {"mode": TravelText.mode_name(mode),
+		"count": RunOffices.trip_hours(GameState, mode), "owned": held}), mode, held > 0, hooks, open_mode)
+
+
+## The button itself, for a way of going or a flight abroad: `way` is what opens under it, `icon_mode` whose picture it wears.
+static func way_button(look: Dictionary, way: String, words: String, icon_mode: String, usable: bool, hooks: Dictionary, open_way: String) -> Button:
 	var button := Button.new()
-	button.name = "TravelMode_" + mode
+	button.name = "TravelMode_" + way
 	button.custom_minimum_size = Vector2(0, OfficeFrameStyles.touch_height())
 	button.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	button.clip_text = false
-	var usable := true
-	if mode == Travel.PASS:
-		button.text = Text.say("travel.mode_button", {"mode": TravelText.mode_name(mode), "count": RunOffices.trip_hours(GameState, mode)})
-	else:
-		var held := RunOffices.travel_tickets(GameState, mode)
-		button.text = Text.say("travel.mode_button_owned", {"mode": TravelText.mode_name(mode),
-			"count": RunOffices.trip_hours(GameState, mode), "owned": held})
-		usable = held > 0
+	button.text = words
 	button.disabled = not usable
-	if mode == open_mode and usable:
+	if way == open_way and usable:
 		OfficeFrameStyles.dress_tab(button, look, true)
 	else:
 		OfficeFrameStyles.dress_card_button(button, look, usable)
-	TravelText.dress_mode_icon(button, mode, 90.0)
+	TravelText.dress_mode_icon(button, icon_mode, 90.0)
 	if usable:
-		button.pressed.connect((hooks["open"] as Callable).bind(mode))
+		button.pressed.connect((hooks["open"] as Callable).bind(way))
 	return button
 
 

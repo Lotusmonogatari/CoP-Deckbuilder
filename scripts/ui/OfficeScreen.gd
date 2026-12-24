@@ -235,7 +235,7 @@ func _ready() -> void:
 	# Trips leave from the stations (2026-11-24): the station screens draw the strip and the ways to go and call the trip back here.
 	_venues.setup(self, find_child("InventoryButton", true, false) as Button, _show_rhetoric_training, _refresh_resources, {
 		"mode": _travel_mode_for_strip, "set_mode": _set_strip_mode, "confirm": _show_travel, "go": _start_trip,
-		"flights": func(look: Dictionary) -> Array[Control]: return _trips.station_cards(look)})
+		"flights": func(look: Dictionary, hooks: Dictionary, open_way: String) -> Control: return _trips.station_card(look, hooks, open_way)})
 	_trips = TripController.new()
 	_trips.setup(self, _week_cost_rows, _play_flight, _on_landed, _on_waited)
 	_build_menus()
@@ -950,9 +950,9 @@ func _show_week_over_if_due() -> void:
 	home.text = Text.say("office.go_home")
 	home.pressed.connect(_go_home)
 	# The pop-up card (P14, 2026-11-20): the payments scroll, the two ways on stay at the foot; going home is the filled one. A plane
-	# ticket in hand adds the flight (2026-12-24).
+	# ticket in hand adds the way to the station, where the flights leave (2026-12-24).
 	var foot: Array[Control] = [weekend]
-	foot.append_array(_trips.week_buttons(_week_over_panel.close))
+	foot.append_array(_trips.week_buttons(_on_weekend_flight))
 	foot.append(home)
 	_week_over_panel.open_card({"tag": Text.say("popup.tag_week_end"), "body": rows,
 		"buttons": foot, "primary": foot.size() - 1})
@@ -1015,6 +1015,15 @@ func _on_work_weekend() -> void:
 	GameState.end_work_week()
 	SaveManager.autosave()
 	_build()
+
+
+## The weekend starts at the station, for a flight. Anything that comes up by itself first is answered first.
+func _on_weekend_flight() -> void:
+	_on_work_weekend()
+	for child in get_children():
+		if child is Overlay and (child as Overlay).visible:
+			return
+	_venues.open_flights()
 
 
 ## The next campaign card that is owed, if any: the Candidate Selection Committee's decision on the day Campaign Open comes, the end of the run

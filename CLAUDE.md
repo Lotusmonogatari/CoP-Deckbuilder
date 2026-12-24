@@ -269,3 +269,4 @@ How the code is organised (autoloads, the rules-versus-screens split, the battle
 - Tokyo trips on weekends, Ayane Kirihara and the Japan topics approved, catch-up document for the content team (documents only) (2026-12-24, Cameron; branch `claude/clever-goodall-aagrc8`)
 - The Japan–Yezo bar, the International page and trips to Tokyo: weekend flights, four sites, the gift hall; Cafeteria and Gardens milestones now given (2026-12-24, Cameron; branch `claude/clever-goodall-aagrc8`)
 - Five more cities: Washington, D.C., Lima, Rome, Beijing and Singapore with 15 levels, their trip stories, sites and gifts; Japanese names of Area Characters restored (2026-12-24, Cameron; branch `claude/clever-goodall-aagrc8`)
+- Alignment bars move from day one, one country in the news every three weeks, flights from Sapporo Super Station with the plane on its track, "base towns" reworded (2026-12-24, Cameron; branch `claude/clever-goodall-aagrc8`)

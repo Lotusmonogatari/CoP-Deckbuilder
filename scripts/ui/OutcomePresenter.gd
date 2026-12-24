@@ -280,7 +280,7 @@ func _what_it_was_worth(stage: Dictionary, score: int, side: String = "win") -> 
 	if side == "win":
 		var bars := RunBars.stage_effects(GameState, stage)
 		for bar_id: String in bars:
-			if RunBars.is_open(GameState, bar_id):
+			if RunBars.is_running(bar_id):
 				changes.append(RunBars.change_line(bar_id, int(bars[bar_id])))
 
 	var xp := MetaRules.stage_delta(stage, side + "_delta_xp")

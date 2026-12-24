@@ -43,9 +43,9 @@ static func bar_card(look: Dictionary, bar: Dictionary) -> Control:
 	var column := card.get_node("Column") as VBoxContainer
 	var goal: Dictionary = bar["goal"]
 	var badge := "bars.not_visited"
-	if bool(bar["open"]):
+	if bool(bar["visited"]):
 		badge = "bars.in_range" if bool(bar["in_range"]) else "bars.out_of_range"
-	if not bool(bar["open"]) or not goal.is_empty():
+	if not bool(bar["visited"]) or not goal.is_empty():
 		var chip := _chip(look, Text.say(badge))
 		chip.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
 		column.add_child(chip)
@@ -65,10 +65,10 @@ static func bar_card(look: Dictionary, bar: Dictionary) -> Control:
 	column.add_child(AlignmentMeter.make(look, bar))
 	if not goal.is_empty():
 		_add_line(card, Text.say("bars.party_wants", {"min": int(goal["min"]), "max": int(goal["max"])}))
-		if bool(bar["open"]) and int(bar["need"]) != 0:
+		if int(bar["need"]) != 0:
 			_add_line(card, Text.say("bars.need_rise" if int(bar["need"]) > 0 else "bars.need_fall", {"count": absi(int(bar["need"]))}))
-	if not bool(bar["open"]):
-		_add_line(card, Text.say("bars.at_rest", {"value": int(bar["value"]), "city": str(bar["city"])}), true)
+	if not bool(bar["visited"]):
+		_add_line(card, Text.say("bars.at_rest", {"city": str(bar["city"])}), true)
 	return card
 
 
@@ -80,7 +80,7 @@ static func _payout_card(look: Dictionary) -> Control:
 	var total := {"party": 0, "funds": 0, "organizations": {}}
 	for bar_id: String in InternationalModel.bar_ids():
 		var bar := InternationalModel.bar(bar_id)
-		if not bool(bar["open"]) or not bool(bar["in_range"]):
+		if not bool(bar["visited"]) or not bool(bar["in_range"]):
 			continue
 		in_range += 1
 		total["party"] += int(bar["pay"]["party"])
@@ -117,7 +117,7 @@ static func _bands_card(look: Dictionary, bar: Dictionary) -> Control:
 	card.name = "BarBands"
 	for band: Dictionary in bar["bands"]:
 		card.get_node("Column").add_child(_pair(str(band["band"]), Text.say("bars.range", {"min": int(band["min"]), "max": int(band["max"])}),
-			look, bool(bar["open"]) and str(band["band"]) == str(bar["band"])))
+			look, str(band["band"]) == str(bar["band"])))
 	return card
 
 

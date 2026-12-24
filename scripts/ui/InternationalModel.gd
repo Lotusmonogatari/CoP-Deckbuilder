@@ -5,14 +5,10 @@ extends RefCounted
 
 ## The active bars, in the workbook's order. A country prepared for later is not shown.
 static func bar_ids() -> Array[String]:
-	var ids: Array[String] = []
-	for bar: Dictionary in DataDB.bars:
-		if AlignmentBars.is_active(bar):
-			ids.append(str(bar["bar_id"]))
-	return ids
+	return RunBars.running_ids()
 
 
-## Everything about one bar: { bar_id, name, country, city, value, band, open, bands, goal, in_range, need, pay, drift, history, goals }.
+## Everything about one bar: { bar_id, name, country, city, value, band, visited, bands, goal, in_range, need, pay, drift, history, goals }.
 ## `goal` is the player's own party's row ({} when it wants nothing); `need` the points to its range (0 inside it, below 0 when the bar
 ## stands too high); `pay` what the bar pays each week inside the range.
 static func bar(bar_id: String) -> Dictionary:
@@ -23,7 +19,7 @@ static func bar(bar_id: String) -> Dictionary:
 	var history := RunBars.history_of(gs, bar_id)
 	return {
 		"bar_id": bar_id, "name": str(row.get("name", "")), "country": str(row.get("country", "")), "city": city_of(bar_id),
-		"min": int(row.get("min", 0)), "max": int(row.get("max", 100)), "value": value, "band": RunBars.band_of(gs, bar_id), "open": RunBars.is_open(gs, bar_id),
+		"min": int(row.get("min", 0)), "max": int(row.get("max", 100)), "value": value, "band": RunBars.band_of(gs, bar_id), "visited": RunBars.is_visited(gs, bar_id),
 		"bands": AlignmentBars.bands_of(DataDB.bar_bands, row), "goal": goal, "in_range": not goal.is_empty() and AlignmentBars.in_range(goal, value),
 		"need": need(goal, value), "pay": goal_pay(goal), "history": history,
 	}
@@ -75,7 +71,7 @@ static func _name_of(id: String, kind: String) -> String:
 	return id
 
 
-## The region whose landing starts this bar ("" when none does).
+## The region whose first visit makes this bar pay ("" when none does).
 static func region_of(bar_id: String) -> String:
 	for row: Dictionary in DataDB.region_bars:
 		if str(row.get("bar_id", "")) == bar_id:
@@ -105,7 +101,7 @@ static func latest_moment(bar_id: String) -> Dictionary:
 	return {}
 
 
-## The city whose landing opens this bar.
+## The city whose first visit makes this bar pay.
 static func city_of(bar_id: String) -> String:
 	for link: Dictionary in DataDB.region_bars:
 		if str(link["bar_id"]) == bar_id:

@@ -610,6 +610,16 @@ func _redraw_station() -> void:
 		show_venue(_station_venue)
 
 
+## Opens Sapporo Super Station from the End of Week card, for a player with a plane ticket.
+func open_flights() -> void:
+	for venue: Dictionary in DataDB.venues:
+		if str(venue.get("zone", "")) != VenueRules.ZONE_DISTRICT \
+				and str(VenueRules.activity_of(DataDB.venue_activities, str(venue["venue_id"])).get("kind", "")) == "travel":
+			_station_mode = ""
+			show_venue(str(venue["venue_id"]))
+			return
+
+
 ## Going to a place (the Go button, or To the tracks): counts a move, and on the N-th a line is overheard first (OverheardLines); Continue then
 ## opens the place. The place's screen is drawn only after the line, so the move is not lost if the player leaves.
 func _go_to(venue_id: String, screen: String) -> void:
@@ -669,7 +679,7 @@ func _show_station(venue: Dictionary, activity: Dictionary) -> void:
 		rows.append(tracks_card)
 	rows.append(StationViews.departures_card(look, str(activity.get("name", "")), hooks, _station_mode, at_district))
 	if _trip_hooks.has("flights") and not at_district:   # flights leave from Sapporo only
-		rows.append_array((_trip_hooks["flights"] as Callable).call(look))
+		rows.append((_trip_hooks["flights"] as Callable).call(look, hooks, _station_mode))
 	var frame := OfficeScreenFrame.new()
 	frame.setup({"title": str(venue.get("name", venue_id)), "subtitle": UiKit.jp(venue), "chips": _chips(), "rows": rows})
 	_venue_panel.open_frame(frame, Text.say("venue.screen_back"))

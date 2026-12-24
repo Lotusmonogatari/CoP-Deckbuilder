@@ -53,7 +53,7 @@ func test_a_flight_uses_the_weekend_and_lands_on_monday_with_a_full_week() -> vo
 	assert_eq(RunCalendar.work_hours_left(GameState), WeekCalendar.pool_hours(WeekCalendar.WORK, RunCalendar.calendar_config(GameState)))
 	assert_eq(RunTrips.tickets_held(GameState, _region), 0, "one ticket, handed over once")
 	for bar_id: String in AlignmentBars.bars_of_region(DataDB.region_bars, DataDB.bars, str(_region["region_id"])):
-		assert_true(RunBars.is_open(GameState, bar_id), "the first landing starts the bar")
+		assert_true(RunBars.is_visited(GameState, bar_id), "from the first landing on, the bar pays")
 
 
 func test_the_player_can_always_get_home() -> void:
@@ -275,15 +275,12 @@ func test_a_choice_on_a_trip_moves_the_bar_and_is_remembered() -> void:
 		if not (choice.get("bar_effects") is Array):
 			continue
 		var bar_id := str((choice["bar_effects"] as Array)[0]["target"])
-		if not RunBars.is_open(GameState, bar_id):
-			assert_true(RunBars.on_event_choice(GameState, choice).is_empty(), "a bar that has not begun stays where it is")
-			continue
 		var before := RunBars.value_of(GameState, bar_id)
 		assert_eq(RunBars.on_event_choice(GameState, choice).size(), 1)
 		assert_eq(RunBars.value_of(GameState, bar_id) - before, int((choice["bar_effects"] as Array)[0]["delta"]))
 		assert_ne(str(InternationalModel.history_line(RunBars.history_of(GameState, bar_id)[0])["text"]), "", "the page names what moved it")
 		return
-	fail_test("no choice moved the open bar")
+	fail_test("no choice moves a bar")
 
 
 func test_a_level_abroad_says_what_it_does_to_the_bar() -> void:

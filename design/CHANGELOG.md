@@ -4599,3 +4599,11 @@ The content team's five-regions package, assessed, fixed and imported. The file,
 - **Pictures still to draw:** an Office backdrop and four sites for each city, the five characters, 20 gifts.
 
 Tests: `test_trips.gd`, `test_names_with_the.gd`, and the click test `trip`, which now flies to a second city and plays its story.
+
+## Bars from day one, flights from the station, and no more "base towns" (2026-12-24, Cameron)
+
+- **Alignment bars** move from the first day of a run, visited or not. This replaces the rule that a bar rested until the first landing. A country still pays only after the first visit, and one country has news every three weeks, taking turns (both Cameron's answers). The new week's report gives a card to each country the player has been to or that is in the news, and one shared card, a line each, to the others.
+- **Flights** leave from Sapporo Super Station: a Flights card with a button for each city, the plane icon and the plane on its track, as the private car works. The End of Week card's button leads to the station, and the International page tells about the flights but no longer starts one.
+- **Wording:** 14 lines that said "base towns" now speak of communities that host US military bases, and two more in the same scene no longer assume the player's district hosts one. All in `tools/workbook/archive/day_one_bars_2026-12-24.py`; Claude's drafts.
+
+Tests: `test_alignment_bars.gd`, `test_trips.gd`, and the click tests `trip` (one flight tapped, one pulled), `international` and `travel`.

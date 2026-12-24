@@ -3,7 +3,7 @@ extends Control
 ## An alignment bar drawn (2026-12-24, from Cameron's mock-up): the bands as shaded blocks with the current one in the accent, a mark
 ## where the bar stands, and under it a line across the range the player's party wants. Draws what it is given; decides nothing.
 
-## { min, max, value, bands: [ { min, max } ], goal: { min, max } or {}, open }
+## { min, max, value, bands: [ { min, max } ], goal: { min, max } or {} }
 var data: Dictionary = {}
 var look: Dictionary = {}
 
@@ -28,10 +28,9 @@ func _draw() -> void:
 	var height := OfficeFrameStyles.len_px(15.0)
 	var ink: Color = look["ink"]
 	var strong: Color = look["hot"] if look["wood"] else look["accent"]
-	var is_open := bool(data["open"])
 	for i in (data["bands"] as Array).size():
 		var band: Dictionary = data["bands"][i]
-		var here := is_open and AlignmentBars.in_range(band, int(data["value"]))
+		var here := AlignmentBars.in_range(band, int(data["value"]))
 		var block := Rect2(_x(int(band["min"])), top, _x(int(band["max"]) + 1) - _x(int(band["min"])), height)
 		draw_rect(block, strong if here else Color(ink, 0.12 if i % 2 == 0 else 0.22))
 		draw_rect(block, Color(ink, 0.55), false, 2.0)
@@ -44,7 +43,7 @@ func _draw() -> void:
 	var centre := (_x(int(data["value"])) + _x(int(data["value"]) + 1)) / 2.0
 	var mark := Rect2(clampf(centre - width / 2.0, 0.0, size.x - width), 0.0, width, height + top * 2.0)
 	draw_rect(mark.grow(3.0), look["card"])
-	draw_rect(mark, ink if is_open else look["muted"])
+	draw_rect(mark, ink)
 
 
 ## Where a value starts along the bar, in pixels.

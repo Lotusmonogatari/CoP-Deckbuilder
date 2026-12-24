@@ -575,12 +575,12 @@ static func activity_reward_lines(gs: Node, rewards: Variant, awareness_delta: V
 	return lines
 
 
-## What an activity does to the alignment bars that have begun to move (its Bar Effects cell, 2026-12-24): {bar_id: points}.
+## What an activity does to the alignment bars (its Bar Effects cell, 2026-12-24): {bar_id: points}.
 static func _bar_effects(gs: Node, activity: Dictionary) -> Dictionary:
 	var out := {}
 	if activity.get("bar_effects") is Array:
 		for entry: Dictionary in activity["bar_effects"]:
-			if RunBars.is_open(gs, str(entry["target"])):
+			if RunBars.is_running(str(entry["target"])):
 				out[str(entry["target"])] = int(entry["delta"])
 	return out
 

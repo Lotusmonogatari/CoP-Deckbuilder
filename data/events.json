@@ -4541,7 +4541,7 @@
   {
     "event_id": "EV200",
     "title": "Your Badge, in Two Colors",
-    "flavor": "You land in Washington, D.C. on Monday with a stiff neck and a folder. Megan Alvarado is waiting at the gate with coffee, a visitor badge and a schedule that starts in forty minutes. She asks how you would like to be introduced: as a friend of the alliance, as a voice for the base towns, or simply by name.",
+    "flavor": "You land in Washington, D.C. on Monday with a stiff neck and a folder. Megan Alvarado is waiting at the gate with coffee, a visitor badge and a schedule that starts in forty minutes. She asks how you would like to be introduced: as a friend of the alliance, as a voice for communities that host US military bases, or simply by name.",
     "trigger": "Followup",
     "available": "Weekday",
     "hours": 1,

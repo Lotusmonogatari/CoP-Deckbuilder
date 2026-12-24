@@ -169,8 +169,8 @@ static func warnings(gs: Node) -> Array[String]:
 	return out
 
 
-## Flies to `region_id`: the ticket is handed over, the week settles, and the player lands on Monday. The first landing starts the bars
-## that city feeds. Returns what GameState.go_home returns, with "trip" (the words for the new week's report); {} when it is refused.
+## Flies to `region_id`: the ticket is handed over, the week settles, and the player lands on Monday. From the first landing on, the
+## bars that city feeds pay. Returns what GameState.go_home returns, with "trip" (the words for the new week's report); {} when it is refused.
 static func fly_out(gs: Node, region_id: String) -> Dictionary:
 	if not fly_refusal(gs, region_id).is_empty():
 		return {}
@@ -179,7 +179,7 @@ static func fly_out(gs: Node, region_id: String) -> Dictionary:
 	var result: Dictionary = gs.go_home()
 	gs.office_location = Offices.normalize(row["zone"])
 	var lines: Array[String] = [Text.say("trip.landed", {"city": str(row["city"]), "date": WeekCalendar.date_label(_today(gs))})]
-	for bar_id: String in RunBars.open_for_region(gs, region_id):
+	for bar_id: String in RunBars.visit_region(gs, region_id):
 		lines.append(Text.say("trip.bar_opened", {"bar": str(AlignmentBars.find(DataDB.bars, bar_id).get("name", ""))}))
 	result["trip"] = lines
 	return result

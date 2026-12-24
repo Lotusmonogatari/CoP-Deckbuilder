@@ -1,6 +1,6 @@
 class_name TripDriver
 extends Node
-## A whole trip abroad with real clicks (2026-12-24): the End of Week card's flight, the week there (the map, a place, its shop) and the
+## A whole trip abroad with real clicks (2026-12-24): the End of Week card's way to the station, the plane there, the week there (the map, a place, its shop) and the
 ## flight home from the week's own button. Flown to the first city and then to a city whose story opens on landing: its scene is answered
 ## there, and the flight home offers the wait for each part of the story still to come.
 
@@ -14,11 +14,11 @@ func _ready() -> void:
 
 
 func _run() -> void:
-	await _trip(RunTrips.active_regions()[0])
+	await _trip(RunTrips.active_regions()[0], false)
 	for region: Dictionary in RunTrips.active_regions():
 		if not DecisionScenes.landing_scene(DataDB.decision_scenes, {}, str(region["zone"])).is_empty():
 			OS.unset_environment("COP_NO_RANDOM_EVENTS")   # it also holds back the scenes that open by themselves, and this trip is about one
-			await _trip(region)
+			await _trip(region, true)
 			break
 	print("")
 	if _failures.is_empty():
@@ -30,7 +30,25 @@ func _run() -> void:
 		get_tree().quit(1)
 
 
-func _trip(region: Dictionary) -> void:
+## The plane pulled along its track and let go at the far end, as a finger does.
+func _pull(strip: TravelStrip) -> void:
+	if strip == null:
+		_failures.append("could not find the plane to pull")
+		return
+	var from := Vector2(TravelStrip.MARGIN + 40.0, strip.size.y * 0.5)
+	var to := from + Vector2(0.95 * strip.track_length(), 0.0)
+	for step: Array in [[from, true], [to, null], [to, false]]:
+		var event: InputEventMouse = InputEventMouseMotion.new() if step[1] == null else InputEventMouseButton.new()
+		if event is InputEventMouseButton:
+			(event as InputEventMouseButton).button_index = MOUSE_BUTTON_LEFT
+			(event as InputEventMouseButton).pressed = step[1]
+		event.position = step[0]
+		strip._gui_input(event)
+	await UiWait.pause(get_tree(), 1.2)
+
+
+## One trip; `drag` pulls the plane, otherwise it is tapped and the card confirmed.
+func _trip(region: Dictionary, drag: bool) -> void:
 	GameState.meta["Funds"] = int(DataDB.rules["funds_starting_cap"])   # the second trip pays its own week's dues and a gift too
 	var cfg := RunCalendar.calendar_config(GameState)
 	# The last hour of the first week whose weekend a flight can be taken on.
@@ -44,10 +62,15 @@ func _trip(region: Dictionary) -> void:
 	await get_tree().process_frame
 	await UiWait.pause(get_tree(), 0.8)
 	var office := get_tree().current_scene
-	await _click(_visible(office, "Fly_" + str(region["region_id"])), "the flight on the End of Week card")
+	await _click(_visible(office, "FlightsButton"), "the way to the station on the End of Week card")
+	await _click(_visible(office, "TravelMode_" + TripController.WAY + str(region["region_id"])), "the city's flight at the station")
 	if _visible(office, "TripThere") == null:
-		_failures.append("the card does not say when the player lands")
-	await _confirm(office, "TripPanel")
+		_failures.append("the station does not say when the player lands")
+	if drag:
+		await _pull(_visible(office, "FlightStrip") as TravelStrip)
+	else:
+		await _click(_visible(office, "FlightStrip"), "the plane")
+		await _confirm(office, "TripPanel")
 	if GameState.office_location != str(region["zone"]):
 		_failures.append("boarding did not take the player there")
 	await _click(_visible(office, "NewWeekGo"), "the new week report's button")

@@ -602,13 +602,13 @@ Optional **Event Choices** columns (Cameron, 2026-12-17; rules in `scripts/rules
 
 **Six bars and six cities** (the Bars and Regions tabs): Japan (Tokyo), the USA (Washington, D.C.), Peru (Lima), Italy (Rome), China (Beijing) and Singapore. Every rule below is the same for each; the Tokyo names are the example.
 
-**The bar.** Japan–Yezo Alignment runs from 0 to 100 (Bars tab) in five named ranges (Bar Bands). It rests at its Start, pays nobody and does not move until the player first lands in Tokyo. After that:
+**The bar.** Japan–Yezo Alignment runs from 0 to 100 (Bars tab) in five named ranges (Bar Bands). It starts at its Start and moves from day one, visited or not; it pays nobody until the player has first landed in Tokyo (Cameron, 2026-12-24):
 
 | What | When | Where it is set |
 |---|---|---|
 | Drift, a few points either way | Every week's end | Bars: Drift Min, Drift Max |
-| International news | Every 3 weeks from the first landing | Balance `Bar: Moment Every Weeks`; Bar Moments |
-| Pay: Party support, Funds and standing, while the bar is in the player's party's range | Every week's end, before the week's drift | Bar Goals |
+| International news | One country every 3 weeks, taking turns, so each has news about every 18 weeks; the run's seed picks who is first (`AlignmentBars.news_turn`) | Balance `Bar: Moment Every Weeks`; Bar Moments |
+| Pay: Party support, Funds and standing, while the bar is in the player's party's range, once the player has been to the country | Every week's end, before the week's drift | Bar Goals |
 | Winning a room on a topic, by the side the player took | At the win | Stages: Bar Effects (Support), Bar Effects (Oppose). The level's briefing says the total for each side before it is played, and the win report says what moved |
 | An answer in a trip's story | When it is given | Event Choices: Bar Effects |
 | An activity abroad (the register and the tea, +1 each) | When it is done, once a week each (Cameron) | Venue Activities: Bar Effects, Per Week |
@@ -619,7 +619,7 @@ The **International page** (Reputation, Overview) shows the number, what each pa
 
 | Rule | |
 |---|---|
-| Leaving | From the Capitol only, on the weekend only, with that city's ticket (120,000円 for Tokyo, 200,000 to 300,000円 for the others; every one is above the starting Funds limit on purpose, so buying one needs the Funds Cap Increase Petition first; Cameron), sold from 18.11.12 (Regions: Tickets From). It needs 4 weekend hours (Balance `Trip: Flight Hours`) and uses up the rest |
+| Leaving | From Sapporo Super Station only, on the weekend only: its Flights card lists every city, and under the one pressed a plane is pulled along the track like a car or a train (a tap asks first). The End of Week card leads there when the player holds a ticket. It takes that city's ticket (120,000円 for Tokyo, 200,000 to 300,000円 for the others; every one is above the starting Funds limit on purpose, so buying one needs the Funds Cap Increase Petition first; Cameron), sold from 18.11.12 (Regions: Tickets From). It needs 4 weekend hours (Balance `Trip: Flight Hours`) and uses up the rest |
 | The week's end | Dues, wages, decay and the bar settle as usual before landing |
 | There | Monday, with a full work week. The staff keep working at home |
 | Coming home | The next weekend, which that flight uses up; Monday at the Capitol. The way home is offered all week, and hours left unused pass |

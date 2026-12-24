@@ -26,11 +26,10 @@ func _run() -> void:
 		_failures.append("Open did not show what each party wants")
 	if _visible(office, "AlignmentMeter") == null:
 		_failures.append("the country's page draws no bar")
-	RunBars.open_for_region(GameState, str(DataDB.region_bars[0]["region_id"]))
 	office.call("_show_international", "all")
 	await UiWait.pause(get_tree(), 0.5)
 	if _visible(office, "BarValue") == null:
-		_failures.append("the bar shows no number after the first trip")
+		_failures.append("the bar shows no number")
 	print("")
 	if _failures.is_empty():
 		print("INTERNATIONAL TEST: PASS")

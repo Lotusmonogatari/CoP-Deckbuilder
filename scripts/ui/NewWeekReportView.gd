@@ -72,8 +72,15 @@ static func frame(result: Dictionary, staff_week: Dictionary, staff_bills: Array
 	else:
 		changed.free()
 
+	# A country the player has been to, or one in the news, has its own card; the others share one, a line each.
+	var others: Array = []
 	for report: Dictionary in result.get("bars", []):
-		rows.append(_bar_card(report, look))
+		if bool(report["visited"]) or int(report["moment_change"]) != 0:
+			rows.append(_bar_card(report, look))
+		else:
+			others.append(report)
+	if not others.is_empty():
+		rows.append(_other_bars_card(others, look))
 	rows.append_array(StaffWeekReportView.rows(staff_week, staff_bills, look))
 	var screen := OfficeScreenFrame.new()
 	screen.setup({"title": Text.say("office.new_week_title"), "subtitle": "", "chips": [], "rows": rows, "footer": go})
@@ -115,6 +122,17 @@ static func _standing_blocks(entries: Array, wording: Callable = _by_name_recogn
 		block.add_child(icons)
 		out.append(block)
 	return out
+
+
+## The bars that only drifted, in countries the player has not been to: where each stands and by how much it moved.
+static func _other_bars_card(reports: Array, look: Dictionary) -> Control:
+	var card := OfficeFrameStyles.card(look, Text.say("newweek.bars_elsewhere"))
+	card.name = "WeekBarsElsewhere"
+	for report: Dictionary in reports:
+		var change := int(report["after"]) - int(report["before"])
+		card.get_node("Column").add_child(UiKit.line(Text.say("newweek.bar_line" if change != 0 else "newweek.bar_line_still", {
+			"bar": str(AlignmentBars.find(DataDB.bars, str(report["bar_id"])).get("name", "")), "value": int(report["after"]), "change": "%+d" % change})))
+	return card
 
 
 ## An alignment bar's week (RunBars.settle_week): where it stands now, what moved it, and what it paid.
