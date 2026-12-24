@@ -20,8 +20,8 @@ extends Control
 ## Bill lean (2026-10-01): once every staff cue has shown, a level that
 ## names a Floor Vote bill (DataDB.get_floor_vote()) shows the player's own
 ## internal thought about the level (if one is written) as one more banner
-## line, then two buttons — "Lean Support"/"Lean Oppose" — each showing the
-## player's own party leader's portrait. The Continue button stays disabled
+## line, then the bill, the six party leaders by their parties' positions, and
+## two buttons — "Lean Support"/"Lean Oppose" — each under the player's own figure. The Continue button stays disabled
 ## until a lean is picked, so the choice always happens; picking one applies
 ## a Party support delta (BillLean.gd) via the same GameState path a real
 ## Floor Vote's own favorability uses, then the screen proceeds normally.
@@ -56,8 +56,10 @@ var _dossier: Overlay = null
 ## page scrolls only if it is still too tall (panel P3, 2026-11-17).
 const PORTRAIT_SLOT_FLOOR := 200.0
 ## The size of each full figure on a topic level's side pick (base 1080 x 2340).
-const TOPIC_FIGURE_WIDTH := 480.0
-const TOPIC_FIGURE_HEIGHT := 900.0
+const TOPIC_FIGURE := Vector2(480, 900)
+## On a bill the party leaders share the screen, so the player's figures are smaller.
+const BILL_FIGURE := Vector2(400, 620)
+const FIGURE_FLOOR := 300.0
 var _portrait_behind: PortraitBehind
 
 
@@ -83,6 +85,8 @@ func _ready() -> void:
 		DragScroll.attach(intro_scroll)
 		intro_scroll.resized.connect(_fit_portrait.call_deferred)
 		intro_column.minimum_size_changed.connect(_fit_portrait.call_deferred)
+		intro_scroll.resized.connect(_fit_player_figures.call_deferred)
+		intro_column.minimum_size_changed.connect(_fit_player_figures.call_deferred)
 		_fit_portrait.call_deferred()
 	_background.kind = PlaceholderArt.Kind.BACKGROUND
 	_background.art_id = "OFFICE"
@@ -201,59 +205,49 @@ func _show_lean_choice() -> void:
 		_add_read_button()
 		return
 	_show_bill_card()
-	var note := StanceLines.intro_lines(_bill)
-	# What a lean is worth, from the Balance tab (2026-11-04, Cameron).
-	# A topic has no vote to cast or switch, so its stakes are the win drift alone.
-	if bool(_bill.get("is_topic", false)):
-		note.append(Text.say("level_intro.stakes_topic", {"win": Levers.whole("stance_win_drift")}))
-	else:
-		note.append(Text.say("level_intro.stakes", {
-			"win": Levers.whole("stance_win_drift"),
-			"vote": Levers.whole("stance_vote_delta"),
-			"switch": Levers.whole("stance_flip_abandoned_penalty")}))
-	_stance_note().text = "\n".join(note)
-	_stance_note().visible = not _stance_note().text.is_empty()
-	var own_party := DataDB.get_party(str(DataDB.player.get("party", "")))
-	# A topic has no party line to stand on, so the choice is made by the player's own full-size figure (Cameron, 2026-12-20): gaining for
-	# Support, attacking for Oppose, as in a fight. The speaker's neutral picture steps aside; the art is the hero of the screen.
-	if bool(_bill.get("is_topic", false)):
-		_show_topic_figures()
+	_show_party_leaders()
+	_show_player_figures()
+
+
+## Every party's leader, drawn by where the party stands (Cameron, 2026-12-24). A topic has no party positions, so it shows none.
+func _show_party_leaders() -> void:
+	var strip := PartyLeaderStrip.build(_bill, RunParties.own_party_id(GameState))
+	if strip == null:
 		return
-	var leader_id := str(own_party.get("leader_opp_id", ""))
-	_support_portrait.art_id = leader_id
-	_support_portrait.expression = "neutral"
-	_oppose_portrait.art_id = leader_id
-	_oppose_portrait.expression = "neutral"
-	# The leader's portrait where there is one; else the party's colour disc with the first kanji of its Japanese name.
-	for portrait: Control in [_support_portrait, _oppose_portrait]:
-		var existing := portrait.get_parent().get_node_or_null("Disc")
-		if existing != null:
-			existing.free()
-		portrait.visible = true
-		if not PartyDiscView.has_portrait(leader_id):
-			portrait.visible = false
-			var disc := PartyDiscView.build(own_party, 160.0)
-			portrait.get_parent().add_child(disc)
-			portrait.get_parent().move_child(disc, 0)
-	_lean_row.visible = true
+	var column := _lean_row.get_parent()
+	column.add_child(strip)
+	column.move_child(strip, column.get_node("BillCardPanel").get_index() + 1)
 
 
-## The side pick of a topic level: the player's full figure over each button, gaining over Support and attacking over Oppose.
-func _show_topic_figures() -> void:
+## The side pick: the player's own figure over each button, gaining over Support and attacking over Oppose (Cameron, 2026-12-20 for topics,
+## 2026-12-24 for bills). The speaker's neutral picture steps aside.
+func _show_player_figures() -> void:
 	_portrait.visible = false
 	_name_label.visible = false
 	var player_id := str(DataDB.player.get("player_id", ""))
-	var figures := [[_support_portrait, ArtLoader.GAINING], [_oppose_portrait, ArtLoader.ATTACKING]]
-	for pair: Array in figures:
+	for pair: Array in [[_support_portrait, ArtLoader.GAINING], [_oppose_portrait, ArtLoader.ATTACKING]]:
 		var figure: PlaceholderArt = pair[0]
-		var disc := figure.get_parent().get_node_or_null("Disc")
-		if disc != null:
-			disc.free()
 		figure.art_id = player_id
 		figure.expression = str(pair[1])
-		figure.custom_minimum_size = Vector2(TOPIC_FIGURE_WIDTH, TOPIC_FIGURE_HEIGHT)
-		figure.visible = true
+		figure.custom_minimum_size = TOPIC_FIGURE if bool(_bill.get("is_topic", false)) else BILL_FIGURE
 	_lean_row.visible = true
+	_continue_button.visible = false   # nothing to go on to until a side is picked
+	_fit_player_figures.call_deferred()
+
+
+## The figures give way when the bill's card and the leaders leave less room (many organizations, a larger text size), so both buttons stay
+## on the screen without scrolling.
+func _fit_player_figures() -> void:
+	var scroll := get_node_or_null("Safe/Scroll") as ScrollContainer
+	var column := get_node_or_null("Safe/Scroll/Column") as Control
+	if scroll == null or column == null or not _lean_row.visible:
+		return
+	var full := TOPIC_FIGURE if bool(_bill.get("is_topic", false)) else BILL_FIGURE
+	var others := column.get_combined_minimum_size().y - _support_portrait.custom_minimum_size.y
+	var height := clampf(floorf(scroll.size.y - others), FIGURE_FLOOR, full.y)
+	if absf(height - _support_portrait.custom_minimum_size.y) > 1.0:
+		_support_portrait.custom_minimum_size.y = height
+		_oppose_portrait.custom_minimum_size.y = height
 
 
 func _on_lean_chosen(lean: String) -> void:
@@ -279,6 +273,9 @@ func _on_lean_chosen(lean: String) -> void:
 			Text.say("record.cause_lean", {"bill": str(_bill.get("bill_name", ""))}))
 
 	_lean_row.visible = false
+	var strip := find_child("PartyLeaderStrip", true, false)
+	if strip != null:
+		strip.free()
 	# The stance chips below replace the card's For it / Against it rows.
 	var sides := find_child("BillSides", true, false)
 	if sides != null:
@@ -286,6 +283,7 @@ func _on_lean_chosen(lean: String) -> void:
 	_stance_note().text = StanceLines.stance_line()
 	_stance_note().visible = not _stance_note().text.is_empty()
 	_show_stance_chips()
+	_continue_button.visible = true
 	_continue_button.disabled = false
 
 
@@ -315,9 +313,7 @@ func _show_stance_chips() -> void:
 	parent.move_child(box, _stance_note().get_index() + 1)
 
 
-## The label above the lean boxes: whose bill it is and where the player's
-## party stands, then (once a lean is picked) the stance and who is with and
-## against the player. Built on first use.
+## The label with the stance, once a lean is picked. Built on first use.
 func _stance_note() -> Label:
 	var note := _lean_row.get_parent().get_node_or_null("StanceNote") as Label
 	if note == null:

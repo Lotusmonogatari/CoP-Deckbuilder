@@ -17,6 +17,8 @@
     "effect_value": 10.0,
     "duration_units": null,
     "required_standing": null,
+    "second_effect_target": null,
+    "second_effect_value": null,
     "trigger_segment_ids": [
       "SG03"
     ],
@@ -40,6 +42,8 @@
     "effect_value": 1500.0,
     "duration_units": null,
     "required_standing": null,
+    "second_effect_target": null,
+    "second_effect_value": null,
     "trigger_segment_ids": [
       "SG04"
     ],
@@ -63,6 +67,8 @@
     "effect_value": 5.0,
     "duration_units": null,
     "required_standing": null,
+    "second_effect_target": null,
+    "second_effect_value": null,
     "trigger_segment_ids": [
       "SG01"
     ],
@@ -86,6 +92,8 @@
     "effect_value": 10.0,
     "duration_units": null,
     "required_standing": null,
+    "second_effect_target": null,
+    "second_effect_value": null,
     "trigger_segment_ids": [
       "SG01"
     ],
@@ -109,6 +117,8 @@
     "effect_value": 8000.0,
     "duration_units": null,
     "required_standing": null,
+    "second_effect_target": null,
+    "second_effect_value": null,
     "trigger_segment_ids": [],
     "trigger_booster_ids": [
       "BO10"
@@ -132,6 +142,8 @@
     "effect_value": 45.0,
     "duration_units": null,
     "required_standing": null,
+    "second_effect_target": null,
+    "second_effect_value": null,
     "trigger_segment_ids": [],
     "trigger_booster_ids": [
       "BO09"
@@ -155,6 +167,8 @@
     "effect_value": 1.0,
     "duration_units": null,
     "required_standing": 45,
+    "second_effect_target": null,
+    "second_effect_value": null,
     "trigger_segment_ids": [],
     "trigger_booster_ids": [
       "BO08"
@@ -178,6 +192,8 @@
     "effect_value": 10.0,
     "duration_units": null,
     "required_standing": 50,
+    "second_effect_target": null,
+    "second_effect_value": null,
     "trigger_segment_ids": [],
     "trigger_booster_ids": [
       "BO02"
@@ -201,6 +217,8 @@
     "effect_value": 5.0,
     "duration_units": null,
     "required_standing": null,
+    "second_effect_target": null,
+    "second_effect_value": null,
     "trigger_segment_ids": [
       "SG02"
     ],
@@ -224,6 +242,8 @@
     "effect_value": 2.0,
     "duration_units": null,
     "required_standing": null,
+    "second_effect_target": null,
+    "second_effect_value": null,
     "trigger_segment_ids": [],
     "trigger_booster_ids": [
       "BO01"
@@ -247,6 +267,8 @@
     "effect_value": 10.0,
     "duration_units": null,
     "required_standing": 50,
+    "second_effect_target": null,
+    "second_effect_value": null,
     "trigger_segment_ids": [],
     "trigger_booster_ids": [
       "BO04"
@@ -270,6 +292,8 @@
     "effect_value": 1.0,
     "duration_units": null,
     "required_standing": null,
+    "second_effect_target": null,
+    "second_effect_value": null,
     "trigger_segment_ids": [
       "SG03"
     ],
@@ -293,6 +317,8 @@
     "effect_value": 15000.0,
     "duration_units": null,
     "required_standing": null,
+    "second_effect_target": null,
+    "second_effect_value": null,
     "trigger_segment_ids": [],
     "trigger_booster_ids": [
       "BO07"
@@ -307,15 +333,17 @@
       "BO01"
     ],
     "trigger_min_pct": 30.0,
-    "effect": "ST08 Party Steering Committee starts with +15 Support.",
+    "effect": "Every fight with a whip starts with +15 Resolve.",
     "reputation_cost": 10,
     "jiban_cost": 10,
     "funds_cost": 0,
     "effect_type": "STAGE_START_BONUS",
-    "effect_target": "TYPE:Party Steering Committee",
+    "effect_target": "TYPE:Whip Meeting",
     "effect_value": 15.0,
     "duration_units": null,
     "required_standing": 45,
+    "second_effect_target": null,
+    "second_effect_value": null,
     "trigger_segment_ids": [],
     "trigger_booster_ids": [
       "BO01"
@@ -339,6 +367,8 @@
     "effect_value": 3.0,
     "duration_units": null,
     "required_standing": null,
+    "second_effect_target": null,
+    "second_effect_value": null,
     "trigger_segment_ids": [],
     "trigger_booster_ids": [
       "BO02"
@@ -362,6 +392,8 @@
     "effect_value": 2.0,
     "duration_units": null,
     "required_standing": null,
+    "second_effect_target": null,
+    "second_effect_value": null,
     "trigger_segment_ids": [],
     "trigger_booster_ids": [
       "BO03"
@@ -385,6 +417,8 @@
     "effect_value": 10.0,
     "duration_units": null,
     "required_standing": 50,
+    "second_effect_target": null,
+    "second_effect_value": null,
     "trigger_segment_ids": [],
     "trigger_booster_ids": [
       "BO04"
@@ -408,6 +442,8 @@
     "effect_value": 20000.0,
     "duration_units": null,
     "required_standing": null,
+    "second_effect_target": null,
+    "second_effect_value": null,
     "trigger_segment_ids": [],
     "trigger_booster_ids": [
       "BO05"
@@ -431,6 +467,8 @@
     "effect_value": 1.0,
     "duration_units": null,
     "required_standing": 45,
+    "second_effect_target": null,
+    "second_effect_value": null,
     "trigger_segment_ids": [],
     "trigger_booster_ids": [
       "BO06"
@@ -454,6 +492,8 @@
     "effect_value": 10.0,
     "duration_units": null,
     "required_standing": 45,
+    "second_effect_target": null,
+    "second_effect_value": null,
     "trigger_segment_ids": [],
     "trigger_booster_ids": [
       "BO07"
@@ -477,6 +517,8 @@
     "effect_value": 10.0,
     "duration_units": null,
     "required_standing": 50,
+    "second_effect_target": null,
+    "second_effect_value": null,
     "trigger_segment_ids": [],
     "trigger_booster_ids": [
       "BO08"
@@ -500,6 +542,8 @@
     "effect_value": 10.0,
     "duration_units": null,
     "required_standing": 50,
+    "second_effect_target": null,
+    "second_effect_value": null,
     "trigger_segment_ids": [],
     "trigger_booster_ids": [
       "BO09"
@@ -523,6 +567,8 @@
     "effect_value": 15.0,
     "duration_units": null,
     "required_standing": 45,
+    "second_effect_target": null,
+    "second_effect_value": null,
     "trigger_segment_ids": [],
     "trigger_booster_ids": [
       "BO10"
@@ -546,6 +592,8 @@
     "effect_value": 1.0,
     "duration_units": null,
     "required_standing": 50,
+    "second_effect_target": null,
+    "second_effect_value": null,
     "trigger_segment_ids": [],
     "trigger_booster_ids": [
       "BO11"
@@ -569,6 +617,8 @@
     "effect_value": 10.0,
     "duration_units": null,
     "required_standing": 50,
+    "second_effect_target": null,
+    "second_effect_value": null,
     "trigger_segment_ids": [],
     "trigger_booster_ids": [
       "BO12"
@@ -592,6 +642,8 @@
     "effect_value": 12000.0,
     "duration_units": null,
     "required_standing": null,
+    "second_effect_target": null,
+    "second_effect_value": null,
     "trigger_segment_ids": [],
     "trigger_booster_ids": [
       "BO13"
@@ -615,6 +667,8 @@
     "effect_value": 10.0,
     "duration_units": null,
     "required_standing": 45,
+    "second_effect_target": null,
+    "second_effect_value": null,
     "trigger_segment_ids": [],
     "trigger_booster_ids": [
       "BO14"
@@ -629,15 +683,17 @@
       "BO15"
     ],
     "trigger_min_pct": 20.0,
-    "effect": "ST18 Committee of the Cabinet starts with +15 Consensus.",
+    "effect": "Funds +10,000円 and +15 PC after successful completion of a level.",
     "reputation_cost": 10,
     "jiban_cost": 10,
     "funds_cost": 0,
-    "effect_type": "STAGE_START_BONUS",
-    "effect_target": "TYPE:Cabinet Committee",
+    "effect_type": "RESOURCE_BONUS_ON_WIN",
+    "effect_target": "XP",
     "effect_value": 15.0,
     "duration_units": null,
     "required_standing": 45,
+    "second_effect_target": "Yen",
+    "second_effect_value": 10000.0,
     "trigger_segment_ids": [],
     "trigger_booster_ids": [
       "BO15"
@@ -661,6 +717,8 @@
     "effect_value": 10.0,
     "duration_units": null,
     "required_standing": 50,
+    "second_effect_target": null,
+    "second_effect_value": null,
     "trigger_segment_ids": [],
     "trigger_booster_ids": [
       "BO16"
@@ -684,6 +742,8 @@
     "effect_value": 1.0,
     "duration_units": null,
     "required_standing": 50,
+    "second_effect_target": null,
+    "second_effect_value": null,
     "trigger_segment_ids": [],
     "trigger_booster_ids": [
       "BO19"
@@ -707,6 +767,8 @@
     "effect_value": 2.0,
     "duration_units": null,
     "required_standing": null,
+    "second_effect_target": null,
+    "second_effect_value": null,
     "trigger_segment_ids": [],
     "trigger_booster_ids": [
       "BO20"
@@ -730,6 +792,8 @@
     "effect_value": 10.0,
     "duration_units": null,
     "required_standing": 50,
+    "second_effect_target": null,
+    "second_effect_value": null,
     "trigger_segment_ids": [],
     "trigger_booster_ids": [
       "BO21"
@@ -753,6 +817,8 @@
     "effect_value": 15.0,
     "duration_units": null,
     "required_standing": 45,
+    "second_effect_target": null,
+    "second_effect_value": null,
     "trigger_segment_ids": [],
     "trigger_booster_ids": [
       "BO22"
@@ -776,6 +842,8 @@
     "effect_value": 15.0,
     "duration_units": null,
     "required_standing": 45,
+    "second_effect_target": null,
+    "second_effect_value": null,
     "trigger_segment_ids": [],
     "trigger_booster_ids": [
       "BO23"
@@ -799,6 +867,8 @@
     "effect_value": 25000.0,
     "duration_units": null,
     "required_standing": null,
+    "second_effect_target": null,
+    "second_effect_value": null,
     "trigger_segment_ids": [],
     "trigger_booster_ids": [
       "BO24"
@@ -822,6 +892,8 @@
     "effect_value": 1.0,
     "duration_units": null,
     "required_standing": 50,
+    "second_effect_target": null,
+    "second_effect_value": null,
     "trigger_segment_ids": [],
     "trigger_booster_ids": [
       "BO25"
@@ -845,6 +917,8 @@
     "effect_value": 1.0,
     "duration_units": null,
     "required_standing": 50,
+    "second_effect_target": null,
+    "second_effect_value": null,
     "trigger_segment_ids": [],
     "trigger_booster_ids": [
       "BO26"
@@ -868,6 +942,8 @@
     "effect_value": 10.0,
     "duration_units": null,
     "required_standing": 50,
+    "second_effect_target": null,
+    "second_effect_value": null,
     "trigger_segment_ids": [],
     "trigger_booster_ids": [
       "BO27"
@@ -891,6 +967,8 @@
     "effect_value": 15.0,
     "duration_units": null,
     "required_standing": 45,
+    "second_effect_target": null,
+    "second_effect_value": null,
     "trigger_segment_ids": [],
     "trigger_booster_ids": [
       "BO28"
@@ -914,6 +992,8 @@
     "effect_value": 30.0,
     "duration_units": null,
     "required_standing": null,
+    "second_effect_target": null,
+    "second_effect_value": null,
     "trigger_segment_ids": [],
     "trigger_booster_ids": [
       "BO29"
@@ -937,6 +1017,8 @@
     "effect_value": 1.0,
     "duration_units": null,
     "required_standing": 45,
+    "second_effect_target": null,
+    "second_effect_value": null,
     "trigger_segment_ids": [],
     "trigger_booster_ids": [
       "BO30"
@@ -960,6 +1042,8 @@
     "effect_value": 1.0,
     "duration_units": null,
     "required_standing": 50,
+    "second_effect_target": null,
+    "second_effect_value": null,
     "trigger_segment_ids": [],
     "trigger_booster_ids": [
       "BO17"
@@ -983,6 +1067,8 @@
     "effect_value": 3.0,
     "duration_units": null,
     "required_standing": null,
+    "second_effect_target": null,
+    "second_effect_value": null,
     "trigger_segment_ids": [],
     "trigger_booster_ids": [
       "BO18"
@@ -1006,6 +1092,8 @@
     "effect_value": 5.0,
     "duration_units": null,
     "required_standing": 45,
+    "second_effect_target": null,
+    "second_effect_value": null,
     "trigger_segment_ids": [],
     "trigger_booster_ids": [
       "BO31"
@@ -1029,6 +1117,8 @@
     "effect_value": 5.0,
     "duration_units": null,
     "required_standing": 45,
+    "second_effect_target": null,
+    "second_effect_value": null,
     "trigger_segment_ids": [],
     "trigger_booster_ids": [
       "BO32"
@@ -1052,6 +1142,8 @@
     "effect_value": 1.0,
     "duration_units": null,
     "required_standing": 45,
+    "second_effect_target": null,
+    "second_effect_value": null,
     "trigger_segment_ids": [],
     "trigger_booster_ids": [
       "BO07"
@@ -1075,6 +1167,8 @@
     "effect_value": 12000.0,
     "duration_units": null,
     "required_standing": 45,
+    "second_effect_target": null,
+    "second_effect_value": null,
     "trigger_segment_ids": [],
     "trigger_booster_ids": [
       "BO23"
@@ -1098,6 +1192,8 @@
     "effect_value": 1.0,
     "duration_units": null,
     "required_standing": 45,
+    "second_effect_target": null,
+    "second_effect_value": null,
     "trigger_segment_ids": [],
     "trigger_booster_ids": [
       "BO30"
@@ -1121,6 +1217,8 @@
     "effect_value": 1.0,
     "duration_units": null,
     "required_standing": 45,
+    "second_effect_target": null,
+    "second_effect_value": null,
     "trigger_segment_ids": [],
     "trigger_booster_ids": [
       "BO06"
@@ -1144,6 +1242,8 @@
     "effect_value": 1.0,
     "duration_units": null,
     "required_standing": 45,
+    "second_effect_target": null,
+    "second_effect_value": null,
     "trigger_segment_ids": [],
     "trigger_booster_ids": [
       "BO14"
@@ -1167,6 +1267,8 @@
     "effect_value": 25.0,
     "duration_units": null,
     "required_standing": 45,
+    "second_effect_target": null,
+    "second_effect_value": null,
     "trigger_segment_ids": [],
     "trigger_booster_ids": [
       "BO22"
@@ -1190,6 +1292,8 @@
     "effect_value": 1.0,
     "duration_units": null,
     "required_standing": 45,
+    "second_effect_target": null,
+    "second_effect_value": null,
     "trigger_segment_ids": [],
     "trigger_booster_ids": [
       "BO15"
@@ -1213,6 +1317,8 @@
     "effect_value": 20.0,
     "duration_units": null,
     "required_standing": 45,
+    "second_effect_target": null,
+    "second_effect_value": null,
     "trigger_segment_ids": [],
     "trigger_booster_ids": [
       "BO28"

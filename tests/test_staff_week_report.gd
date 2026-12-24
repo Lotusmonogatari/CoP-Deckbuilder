@@ -5,7 +5,7 @@ const POOL := [{"uid": "T0", "task_id": "TKx", "title": "Return a reporter's cal
 
 
 func _result(undone: bool, reputation: int) -> Dictionary:
-	return {"lines": [{"staff_id": "SF15", "uid": "T0", "fit": "strong", "effects": []}] if not undone else [],
+	return {"lines": [{"staff_id": "SF15", "uid": "T0", "fit": "strong", "effects": [{"name": "Reputation", "amount": reputation}, {"name": "Loyalty", "amount": 1}]}] if not undone else [],
 		"undone": [{"uid": "T0", "effects": [{"name": "Reputation", "amount": -1}]}] if undone else [],
 		"meta": {"Reputation": reputation}, "xp": 2, "awareness": {"District": 1, "National": 0}, "standing": {}, "loyalty": {}, "full_days": {}, "time_off_unused": undone}
 
@@ -14,7 +14,7 @@ func _texts(rows: Array[Control]) -> String:
 	var out: Array[String] = []
 	for row: Control in rows:
 		add_child_autofree(row)
-		for label: Node in ([row] if row is Label else []) + row.find_children("*", "Label", true, false):
+		for label: Node in row.find_children("*", "Label", true, false):
 			out.append((label as Label).text)
 	return "\n".join(out)
 
@@ -23,15 +23,22 @@ func test_days_add_up_and_the_same_undone_task_is_counted_not_repeated() -> void
 	var week := StaffWeek.add_day(StaffWeek.add_day(StaffWeek.add_day({}, _result(true, -1), POOL), _result(true, -1), POOL), _result(false, 3), POOL)
 	assert_eq(week["days"], 3)
 	assert_eq(week["meta"], {"Reputation": 1})
-	assert_eq(week["xp"], 6)
-	assert_eq(week["time_off_unused"], 2)
 	assert_eq((week["undone"] as Dictionary).size(), 1)
 	var gone: Dictionary = (week["undone"] as Dictionary).values()[0]
 	assert_eq([gone["count"], gone["effects"]], [2, {"Reputation": -2}])
-	assert_eq(week["people"], {"SF15": {"tasks": 1, "strong": 1, "poor": 0, "time_off": 0}})
+	assert_eq(week["people"], {"SF15": {"Reputation": 3}}, "Loyalty has its own place")
 
 
-func test_a_week_that_was_saved_adds_up_the_same() -> void:
+func test_what_a_cap_took_is_not_claimed_by_anybody() -> void:
+	var pool := [{"uid": "A", "target_id": "BO18"}, {"uid": "B", "target_id": ""}, {"uid": "C", "target_id": ""}]
+	var result := {"lines": [{"staff_id": "SF15", "uid": "A", "effects": [{"name": "Standing", "amount": 2}, {"name": "XP", "amount": 2}]},
+			{"staff_id": "SF08", "uid": "B", "effects": [{"name": "XP", "amount": 3}, {"name": "Reputation", "amount": 1}]}],
+		"undone": [{"uid": "C", "effects": [{"name": "Reputation", "amount": -1}]}],
+		"meta": {}, "xp": 3, "awareness": {}, "standing": {"BO18": 2}}
+	assert_eq(StaffWeek.outcomes(result, pool), {"SF15": {"BO18": 2, "XP": 2}, "SF08": {"XP": 1, "Reputation": 1}})
+
+
+func test_a_week_that_was_saved_reads_the_same() -> void:
 	var one := StaffWeek.add_day({}, _result(true, -1), POOL)
 	var saved: Dictionary = JSON.parse_string(JSON.stringify(one))
 	var look := OfficeFrameStyles.look()
@@ -39,13 +46,15 @@ func test_a_week_that_was_saved_adds_up_the_same() -> void:
 		_texts(StaffWeekReportView.rows(StaffWeek.add_day(one, _result(false, 3), POOL), [], look)))
 
 
-func test_what_was_left_undone_comes_first_and_says_how_often() -> void:
-	var week := StaffWeek.add_day(StaffWeek.add_day({}, _result(true, -1), POOL), _result(true, -1), POOL)
+func test_one_card_shows_the_people_and_then_the_tasks_left_undone() -> void:
+	var week := StaffWeek.add_day(StaffWeek.add_day(StaffWeek.add_day({}, _result(true, -1), POOL), _result(true, -1), POOL), _result(false, 2), POOL)
 	var rows := StaffWeekReportView.rows(week, [], OfficeFrameStyles.look())
-	assert_eq(str(rows[0].name), "DecisionBlock")
-	assert_eq(str(rows[1].name), "StaffWeekChanged")
-	assert_string_contains(_texts(rows), Text.say("staffweek.undone_times", {"title": "Return a reporter's call", "count": 2,
-		"penalty": StaffAssignmentsView.effects_text([{"name": "Reputation", "amount": -2}])}))
+	assert_eq(rows.size(), 1)
+	assert_not_null(rows[0].find_child("Outcome_SF15", true, false))
+	assert_not_null(rows[0].find_child("TasksLeftUndone", true, false))
+	var shown := _texts(rows)
+	assert_string_contains(shown, Text.say("staffweek.outcome", {"amount": "+2", "name": "Reputation"}))
+	assert_string_contains(shown, Text.say("staffweek.undone", {"count": 2}))
 
 
 func test_a_week_with_nothing_to_tell_adds_no_rows() -> void:

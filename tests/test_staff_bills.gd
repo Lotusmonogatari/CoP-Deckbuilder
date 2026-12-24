@@ -22,7 +22,7 @@ func _find_a_bill_with_a_friend() -> void:
 		var sides := BillStance.sides(bill, DataDB.law_effects, RunStance._party_tier_booster_ids(GameState))
 		for person: Dictionary in DataDB.staff:
 			var id := str(person["staff_id"])
-			var close := RunStaffBills.organizations_of(GameState, id)
+			var close := RunStaffBills.organizations_of(id)
 			if close.size() == 1 and (sides["supporters"] as Array).has(close[0]) and int(person["starting_tier"]) == 0:
 				_bill = str(bill["bill_id"])
 				_friend = id
@@ -107,7 +107,7 @@ func test_the_week_notes_are_saved_told_once_and_gone_in_a_new_run() -> void:
 func test_the_profile_line_names_every_organization_and_is_blank_for_nobody() -> void:
 	for person: Dictionary in DataDB.staff:
 		var line := StaffLoyaltyView.close_to_line(str(person["staff_id"]))
-		var close := RunStaffBills.organizations_of(GameState, str(person["staff_id"]))
+		var close := RunStaffBills.organizations_of(str(person["staff_id"]))
 		assert_eq(line.is_empty(), close.is_empty(), str(person["staff_id"]))
 		for id: String in close:
 			assert_string_contains(line, str(DataDB.get_booster(id)["name_en"]))

@@ -1,6 +1,6 @@
 class_name RunStaffBills
 extends RefCounted
-## Bills move the staff (2026-12-24, Cameron). Each hired person is close to the organizations on their profile (the ones the ranks they hold
+## Bills move the staff (2026-12-24, Cameron). Each hired person is close to the organizations on their profile (the ones their ranks
 ## reward). Taking a side on a bill moves their Loyalty twice: when the player picks a lean, and when the player casts the final vote.
 ## Every organization of theirs on the player's side adds the person's Bill Loyalty number for the rank they hold (Staff tab, one column a
 ## rank); every one on the other side takes it away. An abstention takes no side, so it moves nobody.
@@ -11,13 +11,11 @@ const VOTE := "vote"
 const LAW := "law"
 
 
-## The organizations this person is close to at the rank they hold (a candidate: at the rank they start at).
-static func organizations_of(gs: Node, staff_id: String) -> Array[String]:
-	var candidate := DataDB.get_staff(staff_id)
-	var held: Dictionary = RunStaffHire.hired_member(gs, staff_id)
-	var tier := int((held if not held.is_empty() else {"tier": candidate.get("starting_tier", 0)}).get("tier", 0))
+## The organizations this person is close to: every one on their profile, at whatever rank it is listed (Cameron, 2026-12-24). The rank they
+## hold decides only how much they mind.
+static func organizations_of(staff_id: String) -> Array[String]:
 	var out: Array[String] = []
-	for id: String in StaffLoyalty.allies(candidate, tier).keys():
+	for id: String in StaffLoyalty.allies(DataDB.get_staff(staff_id), 2).keys():
 		out.append(id)
 	return out
 
@@ -28,7 +26,7 @@ static func shifts(gs: Node, sides: Dictionary, lean: String) -> Dictionary:
 	for member: Dictionary in RunStaffPay.staff_members(gs):
 		var id := str(member["staff_id"])
 		var size: Variant = DataDB.get_staff(id).get("bill_loyalty_tier_%d" % int(member["tier"]))
-		var change := StaffLoyalty.bill_shift(organizations_of(gs, id), BillStance.my_side(sides, lean), BillStance.other_side(sides, lean),
+		var change := StaffLoyalty.bill_shift(organizations_of(id), BillStance.my_side(sides, lean), BillStance.other_side(sides, lean),
 			int(size) if size != null else 0)
 		if change != 0:
 			out[id] = change

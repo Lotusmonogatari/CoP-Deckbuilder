@@ -1117,8 +1117,11 @@ SHEETS = {
             ("Duration Units", "duration_units", "int"),
             # 2026-10-23: standing needed to buy this backing (blank = the flat 60).
             ("Required Standing", "required_standing", "int"),
+            # 2026-12-24 (Cameron, M30): a second thing a RESOURCE_BONUS_ON_WIN backing pays, by the same target words.
+            ("Second Effect Target", "second_effect_target", "str"),
+            ("Second Effect Value", "second_effect_value", "num"),
             ],
-        "optional": ["Duration Units"],
+        "optional": ["Duration Units", "Second Effect Target", "Second Effect Value"],
     },
     "Boosters": {
         "out": "boosters.json",
@@ -3364,6 +3367,12 @@ def validate(data, report):
                     )
         if mod["effect_type"] == "PARTY_BILL_FLIP_BONUS" and mod["effect_target"] != "PartySupport":
             report.error("modifiers", f"{mid} (PARTY_BILL_FLIP_BONUS) must target PartySupport")
+        if (mod.get("second_effect_target") is None) != (mod.get("second_effect_value") is None):
+            report.error("modifiers", f"{mid} needs both Second Effect Target and Second Effect Value, or neither")
+        if mod.get("second_effect_target") and (mod["effect_type"] != "RESOURCE_BONUS_ON_WIN"
+                                                or mod["second_effect_target"] not in ("XP", "Yen", "Jiban", "PartySupport")
+                                                or mod["second_effect_target"] == mod["effect_target"]):
+            report.error("modifiers", f"{mid}: a Second Effect Target is XP, Yen, Jiban or PartySupport, on a RESOURCE_BONUS_ON_WIN backing, and not the first one again")
         if mod["effect_type"] == "RESOURCE_BONUS_ON_WIN":
             if mod["effect_target"] not in ("XP", "Yen", "Jiban", "PartySupport"):
                 report.error(
@@ -4308,7 +4317,7 @@ def check_text_keys(data, report):
     # A placeholder the row uses but does not declare is a warning, because
     # the Placeholders column is what tells Cameron what he may move around.
     for row in rows:
-        used = set(re.findall(r"\{(\w+)\}", str(row.get("english", ""))))
+        used = set(re.findall(r"\{(?:[Tt]he )?(\w+)\}", str(row.get("english", ""))))   # {the bill} asks for the bill with "the"
         declared = {p.strip() for p in str(row.get("placeholders") or "").split(",") if p.strip()}
         for name in sorted(used - declared):
             report.warn("Text tab",

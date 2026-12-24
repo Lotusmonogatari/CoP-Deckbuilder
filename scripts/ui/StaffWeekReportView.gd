@@ -1,10 +1,8 @@
 class_name StaffWeekReportView
 extends RefCounted
 ## The staff's part of the new week's report (Cameron, 2026-12-24; it replaced the daily report of 2026-12-20). In this order:
-##   1. What was left undone all week and what it cost, with a pointer to the cure (only when something was).
-##   2. What the staff's work changed, in total.
-##   3. What each person did, one line each.
-##   4. How the week's bills moved their Loyalty, and why.
+##   1. Staff Assignment Outcomes: each person's picture with what their work brought, then the tasks left undone and their cost.
+##   2. How the week's bills moved their Loyalty, and why.
 ## Draws what StaffWeek and RunStaffBills kept; decides nothing.
 
 
@@ -12,60 +10,92 @@ extends RefCounted
 static func rows(week: Dictionary, bills: Array, look: Dictionary) -> Array[Control]:
 	var out: Array[Control] = []
 	if int(week.get("days", 0)) > 0:
-		_add_undone(out, week, look)
-		_add_changed(out, week, look)
-		_add_people(out, week, look)
+		_add_outcomes(out, week, look)
 	_add_bills(out, bills, look)
 	return out
 
 
-static func _add_undone(out: Array[Control], week: Dictionary, look: Dictionary) -> void:
-	var attention: Array[Control] = []
+const FIGURE := Vector2(250, 360)
+
+
+## "Staff Assignment Outcomes": everyone who worked in a sideways strip, what their work brought under each, then the tasks nobody took.
+static func _add_outcomes(out: Array[Control], week: Dictionary, look: Dictionary) -> void:
+	var people: Dictionary = week["people"]
+	var undone := 0
+	var cost := {}
 	for gone: Dictionary in (week["undone"] as Dictionary).values():
-		var cost := StaffAssignmentsView.effects_text(StaffWeek.effect_list(gone["effects"]), str(gone["target_name"]))
-		if int(gone["count"]) > 1:
-			attention.append(UiKit.line(Text.say("staffweek.undone_times", {"title": str(gone["title"]), "count": int(gone["count"]), "penalty": cost})))
-		else:
-			attention.append(UiKit.line(Text.say("assign.proj_undone", {"title": str(gone["title"]), "penalty": cost})))
-	if int(week["time_off_unused"]) > 0:
-		attention.append(UiKit.line(Text.say("staffweek.time_off_unused",
-			{"count": int(week["time_off_unused"]), "loss": int(week["time_off_unused"]) * Levers.whole("staff_tasks_time_off_unused_loyalty")})))
-	if attention.is_empty():
+		undone += int(gone["count"])
+		var penalty := StaffAssignmentsView.effects_text(StaffWeek.effect_list(gone["effects"]), str(gone["target_name"]))
+		cost[str(gone["title"])] = penalty
+	if people.is_empty() and undone == 0:
 		return
-	attention.append(UiKit.line(Text.say("dayreport.attention_hint"), "SmallLabel"))
-	out.append(DecisionBlock.make(look, Text.say("staffweek.undone_heading"), attention, PopupCardStyles.ALARM))
-
-
-static func _add_changed(out: Array[Control], week: Dictionary, look: Dictionary) -> void:
-	var changed := OfficeFrameStyles.card(look, Text.say("staffweek.changed_heading"))
-	changed.name = "StaffWeekChanged"
-	# Loyalty, the undone tasks and time off have lines of their own above and below.
-	var totals := {"meta": _without_zeroes(week["meta"]), "xp": int(week["xp"]), "awareness": week["awareness"],
-		"standing": _without_zeroes(week["standing"]), "undone": [], "time_off_unused": false}
-	for line: String in StaffAssignmentsView.projection_lines(totals, []):
-		changed.get_node("Column").add_child(UiKit.line(line))
-	out.append(changed)
-
-
-static func _add_people(out: Array[Control], week: Dictionary, look: Dictionary) -> void:
-	if (week["people"] as Dictionary).is_empty():
-		return
-	var card := OfficeFrameStyles.card(look, Text.say("dayreport.tasks_heading"))
-	card.name = "StaffWeekPeople"
-	for id: String in (week["people"] as Dictionary).keys():
-		var person: Dictionary = week["people"][id]
-		var did: Array[String] = []   # only what happened: no "0 days off"
-		if int(person["tasks"]) > 0:
-			did.append(Text.say("staffweek.did_tasks", {"count": int(person["tasks"])}))
-		if int(person["strong"]) > 0:
-			did.append(Text.say("staffweek.did_strong", {"count": int(person["strong"])}))
-		if int(person["poor"]) > 0:
-			did.append(Text.say("staffweek.did_poor", {"count": int(person["poor"])}))
-		if int(person["time_off"]) > 0:
-			did.append(Text.say("staffweek.did_time_off", {"count": int(person["time_off"])}))
-		card.get_node("Column").add_child(UiKit.line(Text.say("staffweek.person", {"name": str(DataDB.get_staff(id).get("name", id)),
-			"did": ", ".join(PackedStringArray(did))})))
+	var card := OfficeFrameStyles.card(look, Text.say("staffweek.outcomes_heading"))
+	card.name = "StaffWeekOutcomes"
+	var column := card.get_node("Column") as VBoxContainer
+	if not people.is_empty():
+		var strip := HBoxContainer.new()
+		strip.name = "StaffStrip"
+		strip.add_theme_constant_override("separation", 20)
+		for id: String in people.keys():
+			strip.add_child(_person(id, people[id], look))
+		var scroll := ScrollContainer.new()
+		scroll.name = "StaffScroll"
+		scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_SHOW_NEVER
+		scroll.vertical_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+		scroll.add_child(strip)
+		DragScroll.attach(scroll, false)
+		column.add_child(scroll)
+	if undone > 0:
+		var note := UiKit.line(Text.say("staffweek.undone", {"count": undone}), "HeaderLabel")
+		note.name = "TasksLeftUndone"
+		column.add_child(note)
+		for title: String in cost.keys():
+			column.add_child(UiKit.line(Text.say("staffweek.undone_cost", {"title": title, "penalty": cost[title]}), "SmallLabel"))
 	out.append(card)
+
+
+static func _person(staff_id: String, outcome: Dictionary, look: Dictionary) -> Control:
+	var tile := VBoxContainer.new()
+	tile.name = "Outcome_" + staff_id
+	tile.custom_minimum_size.x = FIGURE.x
+	tile.add_theme_constant_override("separation", 6)
+	var picture := PlaceholderArt.new()
+	picture.kind = PlaceholderArt.Kind.CHARACTER
+	picture.art_id = staff_id
+	picture.custom_minimum_size = FIGURE
+	picture.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	tile.add_child(picture)
+	var lines: Array[String] = [str(DataDB.get_staff(staff_id).get("name", staff_id))]
+	lines.append_array(outcome_lines(outcome))
+	for i in lines.size():
+		var label := Label.new()
+		label.text = lines[i]
+		label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		label.custom_minimum_size.x = FIGURE.x
+		label.add_theme_color_override("font_color", look["ink"])
+		if i > 0:
+			label.theme_type_variation = "SmallLabel"
+		tile.add_child(label)
+	return tile
+
+
+## "+2 District awareness", one line for each thing the week's work changed; one line saying so when it changed nothing.
+static func outcome_lines(outcome: Dictionary) -> Array[String]:
+	var out: Array[String] = []
+	for key: String in outcome.keys():
+		var amount := int(outcome[key])
+		if amount == 0:
+			continue
+		var organization := DataDB.get_booster(key) if key.begins_with("BO") else {}
+		if not organization.is_empty():
+			out.append(Text.say("staffweek.outcome_standing", {"amount": "%+d" % amount, "organization": str(organization["name_en"])}))
+		else:
+			out.append(Text.say("staffweek.outcome", {"amount": "%+d" % amount if key != "Funds" else Phrase.meta_amount(key, amount, true),
+				"name": Text.say("assign.name_xp") if key == "XP" else key}))
+	if out.is_empty():
+		out.append(Text.say("staffweek.outcome_none"))
+	return out
 
 
 ## One line a person: the total, and under it each bill moment that made it.
@@ -100,11 +130,3 @@ static func _why(note: Dictionary) -> String:
 		RunStaffBills.VOTE:
 			return Text.say("staffweek.bill_vote", words)
 	return Text.say("staffweek.bill_law", words)
-
-
-static func _without_zeroes(amounts: Dictionary) -> Dictionary:
-	var out := {}
-	for name: String in amounts.keys():
-		if int(amounts[name]) != 0:
-			out[name] = int(amounts[name])
-	return out

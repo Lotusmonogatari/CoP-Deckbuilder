@@ -4,7 +4,7 @@ extends RefCounted
 ## Each settled day hands in StaffTasks.evaluate's result and its pool; the week keeps only totals:
 ##   { days, meta: {name: n}, xp, awareness: {meter: n}, standing: {organization: n},
 ##     undone: { "title|target": { title, target_name, count, effects: {name: n} } }, time_off_unused,
-##     people: { staff_id: { tasks, strong, poor, time_off } } }
+##     people: { staff_id: { what it changed: amount } } }   (see outcomes())
 ## Pure and UI-free. A saved week comes back from JSON with whole numbers as floats, so every read goes through int().
 
 
@@ -28,18 +28,64 @@ static func add_day(week: Dictionary, result: Dictionary, pool: Array) -> Dictio
 	out["undone"] = undone
 
 	var people: Dictionary = (week.get("people", {}) as Dictionary).duplicate(true)
-	for line: Dictionary in result.get("lines", []):
-		var person: Dictionary = people.get(str(line["staff_id"]), {"tasks": 0, "strong": 0, "poor": 0, "time_off": 0})
-		if str(line.get("kind", "")) == StaffTasks.KIND_TIME_OFF:
-			person["time_off"] = int(person["time_off"]) + 1
-		else:
-			person["tasks"] = int(person["tasks"]) + 1
-			var fit := str(line.get("fit", ""))
-			if person.has(fit):
-				person[fit] = int(person[fit]) + 1
-		people[str(line["staff_id"])] = person
+	var today := outcomes(result, pool)
+	for id: String in today.keys():
+		people[id] = _summed(people.get(id, {}), today[id])
 	out["people"] = people
 	return out
+
+
+## What each person's work brought today: { staff_id: { "Reputation": 1, "XP": 2, "District awareness": 2, "BO18": 1 } }. A day's gains are
+## held under caps (StaffTasks._apply_caps), so what the caps took is taken off the last people who brought it, and the parts always add up to
+## what really changed. Loyalty is not here: the week's end works it out and the profile explains it.
+static func outcomes(result: Dictionary, pool: Array) -> Dictionary:
+	var out := {}
+	var sums := {}
+	var order: Array = []   # [staff_id, key] in the order the work was done
+	for line: Dictionary in result.get("lines", []):
+		var id := str(line["staff_id"])
+		var mine: Dictionary = out.get(id, {})
+		for effect: Dictionary in line.get("effects", []):
+			var key := _key(effect, str(StaffTasks.entry_for(pool, str(line["uid"])).get("target_id", "")))
+			if key.is_empty():
+				continue
+			mine[key] = int(mine.get(key, 0)) + int(effect["amount"])
+			sums[key] = int(sums.get(key, 0)) + int(effect["amount"])
+			order.append([id, key])
+		out[id] = mine
+	for gone: Dictionary in result.get("undone", []):
+		for effect: Dictionary in gone["effects"]:
+			var key := _key(effect, str(StaffTasks.entry_for(pool, str(gone["uid"])).get("target_id", "")))
+			sums[key] = int(sums.get(key, 0)) + int(effect["amount"])
+	order.reverse()
+	for step: Array in order:
+		var over := int(sums[step[1]]) - _really(result, step[1])
+		var had := int((out[step[0]] as Dictionary).get(step[1], 0))
+		if over == 0 or signi(over) != signi(had):
+			continue
+		var cut := signi(over) * mini(absi(over), absi(had))
+		out[step[0]][step[1]] = had - cut
+		sums[step[1]] = int(sums[step[1]]) - cut
+	return out
+
+
+## The organization's ID for a standing effect, nothing for a Loyalty one, else the effect's own name.
+static func _key(effect: Dictionary, target_id: String) -> String:
+	var name := str(effect["name"])
+	if name.begins_with("Loyalty"):
+		return ""
+	return target_id if name == "Standing" else name
+
+
+## What the day changed for one key, after the caps.
+static func _really(result: Dictionary, key: String) -> int:
+	if key == "XP":
+		return int(result.get("xp", 0))
+	for meter: String in ["District", "National"]:
+		if key == meter + " awareness":
+			return int((result.get("awareness", {}) as Dictionary).get(meter, 0))
+	var standing: Dictionary = result.get("standing", {})
+	return int(standing.get(key, 0)) if standing.has(key) else int((result.get("meta", {}) as Dictionary).get(key, 0))
 
 
 ## { name: amount } as the [{ name, amount }] list the task screens read.

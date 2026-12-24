@@ -11,26 +11,6 @@ static func lean_name(lean: String) -> String:
 	return Text.say("stance.support" if lean == BillStance.SUPPORT else "stance.oppose")
 
 
-## The two lines the Level Intro screen shows before the lean choice: whose
-## bill it is, and where the player's own party stands on it.
-static func intro_lines(bill: Dictionary) -> Array[String]:
-	var lines: Array[String] = []
-	var proponent := DataDB.get_party_by_id(str(bill.get("proponent_party", "")))
-	if not proponent.is_empty():
-		lines.append(Text.say("level_intro.bill_proponent", {
-			"bill": str(bill.get("bill_name", "")), "party": str(proponent.get("name", ""))}))
-	var own := RunParties.own_party_id(GameState)
-	for position: Dictionary in bill.get("positions", []):
-		if str(position.get("party_id", "")) != own:
-			continue
-		var key := "level_intro.party_neutral"
-		match str(position.get("disposition", "")):
-			"Supportive": key = "level_intro.party_supports"
-			"Opposed": key = "level_intro.party_opposes"
-		lines.append(Text.say(key, {"party": str(DataDB.player.get("party", ""))}))
-	return lines
-
-
 ## "Your stance: Oppose. With you: ... Against you: ..." for the bill in the
 ## run's current stance.
 static func stance_line() -> String:

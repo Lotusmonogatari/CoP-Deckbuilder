@@ -85,11 +85,42 @@ func _fill(template: String, values: Dictionary, key: String) -> String:
 	var filled := template
 	for name: String in values.keys():
 		filled = filled.replace("{%s}" % name, _shown(name, values[name]))
+		if filled.contains("{the %s}" % name):
+			filled = filled.replace("{the %s}" % name, with_the(_shown(name, values[name])))
+		if filled.contains("{The %s}" % name):
+			filled = filled.replace("{The %s}" % name, with_the(_shown(name, values[name]), true))
 
 	if filled.contains("{"):
 		_warn_once("%s:unfilled" % key,
 			"Phrase: '%s' still has a placeholder with no value: %s" % [key, filled])
 	return filled
+
+
+## "THE" (2026-12-24, Cameron). A row writes {the bill} or {The party} where a sentence needs "the" before a name: "your vote on {the bill}"
+## reads "your vote on the Ainu Heritage and Language Act". A comma list gets one for each name. Names that never take it ("Butsutou",
+## "Joining the CPTPP") are the Text row `grammar.names_without_the`, separated by semicolons; "Repeal *" covers every name that starts so.
+const WITHOUT_THE_KEY := "grammar.names_without_the"
+
+## More names that take no "the", added by the game (the titles of the topics, which read like headlines).
+var more_without_the: Array[String] = []
+
+
+func with_the(names: String, capital: bool = false) -> String:
+	var out: Array[String] = []
+	for name: String in names.split(", "):
+		var plain := name.is_empty() or name.to_lower().begins_with("the ") or _goes_without_the(name)
+		out.append(name if plain else ("The " if capital and out.is_empty() else "the ") + name)
+	return ", ".join(PackedStringArray(out))
+
+
+func _goes_without_the(name: String) -> bool:
+	if more_without_the.has(name):
+		return true
+	for entry: String in str(_lines.get(WITHOUT_THE_KEY, "")).split(";"):
+		var wanted := entry.strip_edges()
+		if wanted == name or (wanted.ends_with("*") and name.begins_with(wanted.trim_suffix("*"))):
+			return true
+	return false
 
 
 ## Money-sized numbers read with thousands separators ("1,000,000 Yen"). Only

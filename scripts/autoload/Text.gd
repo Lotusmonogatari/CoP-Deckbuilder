@@ -30,6 +30,8 @@ var _phrase: Phrase = null
 
 func _ready() -> void:
 	_phrase = Phrase.new(DataDB.strings)
+	for topic: Dictionary in DataDB.topics.values():
+		_phrase.more_without_the.append(str(topic.get("bill_name", topic.get("name", ""))))
 
 
 ## The line for a key, with its placeholders filled in.

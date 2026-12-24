@@ -199,6 +199,9 @@ static func level_win_resource_bonus(owned: Array, resource: String) -> int:
 	for modifier: Dictionary in owned:
 		if type_of(modifier) == RESOURCE_BONUS_ON_WIN and target_of(modifier) == target:
 			total += int(round(value_of(modifier)))
+		# A backing may pay a second thing on a win (M30: PC and Funds, 2026-12-24).
+		if type_of(modifier) == RESOURCE_BONUS_ON_WIN and str(modifier.get("second_effect_target", "")) == target:
+			total += int(round(float(modifier.get("second_effect_value", 0) if modifier.get("second_effect_value") != null else 0.0)))
 	return total
 
 

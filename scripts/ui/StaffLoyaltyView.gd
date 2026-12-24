@@ -86,7 +86,7 @@ static func profile_rows(staff_id: String) -> Array[Control]:
 ## "[Staff] is close to ..." (Cameron's words, 2026-12-24): whose side moves this person's Loyalty. Empty for somebody close to nobody.
 static func close_to_line(staff_id: String) -> String:
 	var names: Array[String] = []
-	for id: String in RunStaffBills.organizations_of(GameState, staff_id):
+	for id: String in RunStaffBills.organizations_of(staff_id):
 		names.append(str(DataDB.get_booster(id).get("name_en", id)))
 	if names.is_empty():
 		return ""
