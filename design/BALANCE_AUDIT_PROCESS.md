@@ -37,6 +37,7 @@ Output: `design/BALANCE_AUDIT.md` (tables and a ranked flag list) and `design/BA
 
 ## Reading the result honestly
 
+* **The "full kit" in these sweeps plays below its strength (2026-12-24).** The bot picks its deck blind to the room and takes too many gaffe cards. For what a grown collection can really do, use `tools/room_trial.gd` with the "fitted" kits; results in `design/review/ROOM_DIFFICULTY_2026-12-24.md`.
 * The bot is not a person. It plays quickly, never misreads a card, and builds the strongest deck by its own measure. Treat win rates as **relative** (room against room, kit against kit), not as the rate a person will see. A person is expected to do better than the starter-kit bot on rooms that reward reading the table, and worse on rooms that reward speed.
 * Card play counts show what a *deck builder* keeps choosing, not what people enjoy.
 * The static model and the sweeps cross-check each other: when they agree (they do today, correlation about -0.9), the table can be used to retune a room without simulating.

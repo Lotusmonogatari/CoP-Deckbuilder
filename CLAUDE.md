@@ -251,3 +251,4 @@ How the code is organised (autoloads, the rules-versus-screens split, the battle
 - Playtest bot repeats from a seed, `tools/room_trial.gd` compares rooms fairly, faster unit tests in the gate, Amendment Debate numbers and build outline (proposals only) (2026-12-23, Cameron; branch `claude/clever-goodall-aagrc8`)
 - Amendment Debate built for BI71 to BI74 (table an amendment before the floor debate), saved levels keep stages changed mid-level, no function over 100 lines (2026-12-23, Cameron; branch `claude/clever-goodall-aagrc8`)
 - Amendment reactions: ±3 once when tabled, softer feelings after, law effects ±3 or ±1 when amended; the card in Cameron's words; open drafts gathered in `design/review/OPEN_DRAFTS_2026-12-23.md` (2026-12-23, Cameron; branch `claude/clever-goodall-aagrc8`)
+- Card-safety test (no card lost, same dice same fight), and how hard every room is: `design/review/ROOM_DIFFICULTY_2026-12-24.md` (2026-12-24; branch `claude/clever-goodall-aagrc8`)

@@ -4412,3 +4412,13 @@ Cameron: parties shouldn't reference their own name. Fourteen Floor Vote Party P
 `design/review/OPEN_DRAFTS_2026-12-23.md` lists what waits for Cameron, with a suggestion for each, and what turned out to be settled; `design/review/AMENDMENT_LINES_BI71_BI74_2026-12-23.md` holds every Amendment Debate line by bill, with its workbook ID. `test_decision_scenes.gd` now leaves a fresh run behind it, so `test_inventory.gd` no longer fails after it. No game rule changed.
 
 Cameron's first answers, applied the same day: BI74 is now the "Regulation on Direct Hiring of Hospital Cleaners" (its level, two rooms and Library title too); the Taxpayers' Alliance moves with BI71's result (−3 passed, +3 failed; LW144, LW145); the ferry topic's island is Kunashiri (TP44, LV185); LD01 and LD03 stay.
+
+## 2026-12-24: Card-safety test, and how hard every room is
+
+| What | Detail |
+|---|---|
+| **`tests/test_card_safety.gd`** | About 10,000 random plays with all 70 cards in one room of every shape: no card is ever lost, doubled or invented, the meters stay in bounds, every fight ends, and the same dice always give the same fight. It found no fault. Two deliberate faults put into the engine were both caught, then taken out. |
+| **`tools/room_trial.gd`** | Can now play any list of rooms with their own numbers (`ROOM_TRIAL_STAGES`), say how fights were lost, and build a deck chosen for the room ("fitted", "plus8_fitted"). |
+| **Findings** | `design/review/ROOM_DIFFICULTY_2026-12-24.md`: the opening deck wins 72% on average; about eight extra cards end the challenge in most rooms; six TV debates punish the player for playing the room's favored suit; LV128 is the hardest level. |
+| **Correction** | The "about 13% with a larger deck" quoted for the Amendment Debate was the bot choosing badly, not the room. |
+| **Not changed** | No game rule, number or text. |

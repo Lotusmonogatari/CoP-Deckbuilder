@@ -130,3 +130,5 @@ Wins out of 100. Columns are the four protagonists.
 | 10 / 60 / 3 (the first spec) | 10 | 0% | Cannot be won |
 
 **What this says:** the player's own start and the number of turns decide the room; the opponent's start matters little. A third opponent only works with about 14 turns, which breaks "shorter than the floor debate". The bot is a plain player, so read the gaps, not the percentages.
+
+**Correction (2026-12-24):** larger decks do not do worse here. The "about 13%" quoted for them came from the bot choosing risky cards blind to the room. With a deck chosen for the room, the bot wins 90% with eight extra cards and about every time with the full collection (`design/review/ROOM_DIFFICULTY_2026-12-24.md`).
