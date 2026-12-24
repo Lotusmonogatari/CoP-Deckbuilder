@@ -65,3 +65,8 @@ func test_the_use_button_is_greyed_with_the_reason_at_the_wrong_office() -> void
 	assert_ne(panel._refusal(id, tour), "", "the Use button has a reason")
 	GameState.office_location = Offices.DISTRICT
 	assert_eq(panel._refusal(id, tour), "", "no reason in the District")
+
+
+## The next test file starts at the Capitol again.
+func after_all() -> void:
+	GameState.office_location = Offices.CAPITOL
