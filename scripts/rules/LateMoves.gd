@@ -44,10 +44,9 @@ static func rate_of(person: Dictionary, word: String) -> float:
 	return 1.0 if raw == null else maxf(float(raw), 0.0)
 
 
-## What the level briefing says about `stages` (a level's rooms, their people seated): the most each move can gain in any of them, and
-## whether these people attack more often than usual. {} when every opponent makes their usual moves.
-static func brief(stages: Array, balance: Dictionary) -> Dictionary:
-	var out := {"attack": 0, "gain": 0, "guard": 0, "attacks_more": false}
+## True when anyone in `stages` (a level's rooms, their people seated) makes stronger or more frequent attacks than usual there: the level
+## briefing then warns the player.
+static func any_stronger(stages: Array, balance: Dictionary) -> bool:
 	for stage: Dictionary in stages:
 		var tier := SafeNum.to_int(stage.get("moves_tier"), 0)
 		var share := share_of(stage, balance)
@@ -55,10 +54,11 @@ static func brief(stages: Array, balance: Dictionary) -> Dictionary:
 			continue
 		for person: Dictionary in (stage.get("opponents", []) as Array):
 			for word: String in ["attack", "gain", "guard"]:
-				out[word] = maxi(int(out[word]), bonus_of(person, tier, word, share).y)
+				if bonus_of(person, tier, word, share).y > 0:
+					return true
 			if rate_of(person, "attack") > maxf(rate_of(person, "gain"), rate_of(person, "guard")):
-				out["attacks_more"] = true
-	return {} if out["attack"] + out["gain"] + out["guard"] == 0 and not out["attacks_more"] else out
+				return true
+	return false
 
 
 ## The share of the bonus a room takes, from its row and the Balance numbers.

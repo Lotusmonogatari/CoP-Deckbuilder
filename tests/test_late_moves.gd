@@ -81,13 +81,22 @@ func test_the_fight_uses_the_stronger_moves_and_the_data_is_left_alone() -> void
 		assert_eq(DataDB.get_opponent(str(usual[i]["opp_id"]))["intent_pattern"], usual[i]["intent_pattern"], "the loaded person is unchanged")
 
 
-func test_the_briefing_says_it_only_where_it_is_true() -> void:
+func test_the_briefing_warns_only_where_it_is_true() -> void:
+	var warned := 0
 	for level: Dictionary in DataDB.levels:
-		var expanded := BattleSetup.expand_level(level)
-		var view := LevelBriefing.build(expanded, Difficulty.STANDARD, DataDB.balance_base, {"purpose": {}})
-		var said := LevelBriefingView.late_moves_text(view["late_moves"])
+		var view := LevelBriefing.build(BattleSetup.expand_level(level), Difficulty.STANDARD, DataDB.balance_base, {"purpose": {}})
 		if int(level["tier"]) == 0:
-			assert_eq(said, "", str(level["level_id"]))
-	var moves := {"attack": 5, "gain": 0, "guard": 2, "attacks_more": true}
-	assert_eq(LevelBriefingView.late_moves_text(moves), "%s %s" % [Text.say("briefing.late_moves", {"list": "%s, %s" % [
-		Text.say("briefing.late_moves_attack", {"count": 5}), Text.say("briefing.late_moves_guard", {"count": 2})]}), Text.say("briefing.late_moves_often")])
+			assert_false(view["late_moves"], str(level["level_id"]))
+		elif view["late_moves"]:
+			warned += 1
+	assert_gt(warned, 0, "some higher-tier level warns the player")
+
+
+func test_the_warning_follows_the_columns() -> void:
+	var room := {"moves_tier": 2, "bar_model": "Shared_pool", "stage_type": null, "opponents": [_person()]}
+	assert_true(LateMoves.any_stronger([room], _balance(50, 50, 0)))
+	room["opponents"] = [{}]
+	assert_false(LateMoves.any_stronger([room], _balance(50, 50, 0)), "blank columns: their usual moves")
+	room["opponents"] = [_person()]
+	room["bar_model"] = "Survival"
+	assert_false(LateMoves.any_stronger([room], _balance(50, 50, 0)), "a room that takes none of the bonus")

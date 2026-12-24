@@ -4435,7 +4435,7 @@ Cameron's first answers, applied the same day: BI74 is now the "Regulation on Di
 | **What it does** | In a Tier 1 or Tier 2 level the bonus is added to the person's own range and the moves come up 6 attacks, 4 gains, 3 guards in every 13. One move a turn, as before. |
 | **Unchanged** | Tier 0 levels, TV and radio debates, whip fights, member fights, the two crisis levels, pay. |
 | **Balance tab** | "Late Level Moves": press rooms 50%, caucuses 50%, TV and radio debates 0% of the bonus. |
-| **Briefing** | A Tier 1 or 2 level says "Seasoned opponents: Attack up to +5, Gain up to +5, Guard up to +2. They attack more often." (draft Text rows `briefing.late_moves...`) |
+| **Briefing** | A Tier 1 or 2 level whose opponents are stronger warns the player in Cameron's words (Text row `briefing.late_moves`); the sizes show on the move display in the fight. |
 | **Checks in the data** | The exporter refuses a bonus below 0 or back to front, a rate below 0, and a person left with no move to make. |
 | **Tool** | `tools/room_trial.gd` takes `ROOM_TRIAL_TIER`. |
 
