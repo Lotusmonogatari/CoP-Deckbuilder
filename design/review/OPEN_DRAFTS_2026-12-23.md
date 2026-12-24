@@ -1,6 +1,6 @@
 # Open drafts for Cameron (2026-12-23)
 
-**Summary:** every item is answered except one: item 8, the Amendment Debate lines, where Cameron rewrote two sample lines and the other 790 remain drafts.
+**Summary:** every item is answered. Nothing here is open.
 
 ## Answered on 2026-12-24
 
@@ -10,7 +10,7 @@
 | 5 | Ainu topics (TP67 to TP70) | Kept. TP70 now says a full hour twice a week, hosted by elderly Ainu speakers; its lines were reworded |
 | 6 | Gaps in the amendments | Left as they are |
 | 7 | BI74's pay scale | It still applies |
-| 8 | Amendment Debate lines | Two lines in his own words: "Let us move forward. Each day delayed is care denied!" and "They will ask what you are cutting. Tell them first what stays whole, starting with the nurses." |
+| 8 | Amendment Debate lines | Two lines in his own words: "Let us move forward. Each day delayed is care denied!" and "They will ask what you are cutting. Tell them first what stays whole, starting with the nurses." The other 790 are not to be shortened to match; they stay as written |
 | 9 | Rokkasho | The facility exists |
 | 10 | Twelve names | Approved |
 | 11 | Theme to organization mapping | Accepted as it is |

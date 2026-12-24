@@ -1,6 +1,6 @@
 # What each numbered provision says (the fifteen city debates)
 
-*2026-12-24, for Cameron to approve. Gathered from the lines already in the game. **No two lines disagree.** Only provisions that a speaker cites by number, or describes plainly, are listed; nothing was added.*
+*Approved by Cameron, 2026-12-24. Gathered from the lines already in the game. **No two lines disagree.** Only provisions that a speaker cites by number, or describes plainly, are listed; nothing was added.*
 
 | Topic | Provision | What the lines say |
 |---|---|---|

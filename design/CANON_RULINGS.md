@@ -301,7 +301,7 @@ The content team's package reports these as Cameron's answers: all 25 topics sta
 | Bank branches | About forty towns in Yezo have no branch. **No real town is named** as having lost its bank |
 | Boats without names | They enter Yezo's waters off Nemuro and Kushiro and cut about thirty nets a season. China once identified one owner and paid |
 | The Ethics Office | That it lacks staff is a **critic's claim** made in debate, not a fact |
-| Provision numbers | Speakers keep citing them. The list to approve: `design/review/PROVISIONS_FIVE_CITIES_2026-12-24.md` |
+| Provision numbers | Speakers keep citing them. What each number means is approved: `design/review/PROVISIONS_FIVE_CITIES_2026-12-24.md` |
 | Figures inside the proposals | Kept: 40 protected names, 400 chip jobs, 200 graduates, 40 more investigators |
 | Trip stories and news | All stay, including the odd contract in the coalition's own ministry, the Tomakomai offers, the base truck, the spill in Peru and the lender in Sapporo |
 | Japanese names | The five city characters and all twenty sites are approved |
