@@ -52,6 +52,7 @@ static func entry(bill: Dictionary, result: Dictionary, choice: String,
 		"enacted_at": enacted_at,
 		"enacted_day": enacted_day,
 		"absent": absent,
+		"parties": LawRecord.party_votes(result.get("positions", [])),   # the Library's record draws the vote as it stood (2026-12-24)
 	}
 	if bool(bill.get("amended", false)):
 		law["amended"] = true   # its Law Effects on organizations are smaller, for as long as they last

@@ -3113,7 +3113,7 @@ func _overview_cards(look: Dictionary) -> Array[Control]:
 		rows.append(ReputationView.resign_card(look, ResignScreen.button(_resign), Text.say("resign.hold_hint")))
 	var handlers := {"meta_factors": _show_meta_factors, "standing_factors": _show_standing_factors,
 		"open_law": _show_law, "tab": _show_reputation}
-	var model := ReputationModel.overview({"vote_word": _vote_word, "pressure_name": _pressure_name(GameState.difficulty)})
+	var model := ReputationModel.overview({"vote_word": VoteWords.vote_word, "pressure_name": _pressure_name(GameState.difficulty)})
 	rows.append_array(ReputationView.overview_cards(model, handlers))
 	return rows
 
@@ -3165,7 +3165,7 @@ func _law_cards(look: Dictionary) -> Array[Control]:
 			var button := UiKit.action_button(Text.say(_law_row_key(law), {
 					"name": DataDB.floor_votes.get(law_id, {}).get("bill_name", law_id),
 					"yes": law.get("yes", 0), "no": law.get("no", 0), "abstain": law.get("abstain", 0),
-					"vote": _vote_word(str(law.get("player_vote", ""))),
+					"vote": VoteWords.vote_word(str(law.get("player_vote", ""))),
 				}), "", _show_law.bind(law), 100.0)
 			button.name = "Law_" + law_id
 			OfficeFrameStyles.dress_card_button(button, look)
@@ -3245,7 +3245,7 @@ func _show_law(law: Dictionary) -> void:
 	rows.append(UiKit.line(Text.say("record.law_tally", {
 		"yes": totals["Yes"], "no": totals["No"], "abstain": totals["Abstain"]})))
 	rows.append(UiKit.line(Text.say("record.law_voted",
-		{"vote": _vote_word(str(law.get("player_vote", "")))})))
+		{"vote": VoteWords.vote_word(str(law.get("player_vote", "")))})))
 	if bool(law.get("flipped_by_influence", false)):
 		rows.append(UiKit.line(Text.say("record.law_flipped")))
 
@@ -3302,18 +3302,6 @@ func _law_effect_chips(bill_id: String, passed: bool, timing: String, amended: b
 func _effect_line(name: String, delta: int) -> String:
 	var shown := Phrase.meta_amount(name, delta, true)
 	return Text.say("record.effect_line", {"name": Text.say("pc.name") if name == "XP" else name, "delta": shown})
-
-
-## How the player voted, in Your Record's own words. Spelled out key by key
-## so the exporter's "does anything ask for this key" check can see each one.
-func _vote_word(vote: String) -> String:
-	match vote:
-		"Yes":
-			return Text.say("office.record_vote_yes")
-		"No":
-			return Text.say("office.record_vote_no")
-		_:
-			return Text.say("office.record_vote_abstain")
 
 
 ## The How to Play panel (HowToPlayPanel.gd, shared with the title screen).

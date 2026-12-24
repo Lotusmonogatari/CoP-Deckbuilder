@@ -254,7 +254,7 @@ func _codex_rows(look: Dictionary) -> Array[Control]:
 	_codex_search.query_changed.connect(_on_codex_query)
 	rows.append(_codex_search)
 	var room_ids := RunCodex.room_file_ids(GameState)
-	var categories := Codex.categories(DataDB.library_documents, not room_ids.is_empty())
+	var categories := Codex.categories(RunCodex.documents(GameState), not room_ids.is_empty())
 	if categories.is_empty():
 		rows.append(UiKit.line(Text.say("codex.empty")))
 		return rows
@@ -267,7 +267,7 @@ func _codex_rows(look: Dictionary) -> Array[Control]:
 			continue
 		# Only what has been found is listed (Cameron, 2026-12-07); a category with nothing found yet is left out, and its heading counts
 		# what is there, never how many are missing.
-		var found_docs: Array = Codex.in_category(DataDB.library_documents, category).filter(_is_found)
+		var found_docs: Array = Codex.in_category(RunCodex.documents(GameState), category).filter(_is_found)
 		if found_docs.is_empty():
 			continue
 		rows.append(_search_heading(CodexViews.category_heading(_category_name(category), Text.say("codex.count_found", {"found": found_docs.size()}))))
@@ -312,6 +312,7 @@ func _category_name(category: String) -> String:
 		"history": return Text.say("codex.category_history")
 		"minister_profile": return Text.say("codex.category_minister_profile")
 		"law": return Text.say("codex.category_law")
+		"failed_bill": return Text.say("codex.category_failed_bill")
 		"record": return Text.say("codex.category_record")
 		"organization": return Text.say("codex.category_organization")
 	return category
@@ -342,7 +343,7 @@ func _doc_row(doc: Dictionary) -> Dictionary:
 # --- The reader ----------------------------------------------------------------------------------------------------------------------
 
 func _on_open_doc(doc_id: String) -> void:
-	_reader_entries = Codex.reading_order(DataDB.library_documents, RunCodex.room_file_ids(GameState), _is_found)
+	_reader_entries = Codex.reading_order(RunCodex.documents(GameState), RunCodex.room_file_ids(GameState), _is_found)
 	_show_reader(doc_id)
 
 
@@ -417,6 +418,16 @@ func _document_doc(doc_id: String) -> Dictionary:
 	var poster := CodexVideo.poster(_video_of(doc_id))
 	if poster != null:
 		result["extra"] = poster
+	# A law's page carries the record of its vote (2026-12-24); a page the Library makes itself sums the bill up above it.
+	var law := LawRecord.entry_for(doc, GameState.statute_book)
+	if not law.is_empty() and poster == null:
+		var bill: Dictionary = DataDB.floor_votes.get(str(law["bill_id"]), {})
+		if bool(law.get("amended", false)):
+			bill = Amendment.amended(bill)
+		if bool(doc.get("made", false)):
+			result["kicker"] = _category_name(str(doc["category"]))
+			result["paragraphs"] = LawRecordView.summary(bill)
+		result["extra"] = LawRecordView.build(law, bill)
 	return result
 
 

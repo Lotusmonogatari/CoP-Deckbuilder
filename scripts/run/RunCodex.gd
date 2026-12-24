@@ -13,8 +13,13 @@ static func _codex_start(gs: Node) -> void:
 		gs.codex_found = Codex.with_found(gs.codex_found, doc_id, RunVenues.venue_today(gs))
 
 
+## Every document there is in this run: the Library Documents tab's, then a page for each decided bill the tab says nothing about (LawRecord).
+static func documents(gs: Node) -> Array:
+	return DataDB.library_documents + LawRecord.documents(gs.statute_book, DataDB.library_documents, DataDB.floor_votes)
+
+
 static func _library_document(gs: Node, doc_id: String) -> Dictionary:
-	for doc: Dictionary in DataDB.library_documents:
+	for doc: Dictionary in documents(gs):
 		if str(doc.get("doc_id", "")) == doc_id:
 			return doc
 	return {}
@@ -22,7 +27,7 @@ static func _library_document(gs: Node, doc_id: String) -> Dictionary:
 
 ## The documents players can see (no placeholders), in the tab's order.
 static func codex_documents(gs: Node) -> Array:
-	return Codex.visible(DataDB.library_documents)
+	return Codex.visible(documents(gs))
 
 
 ## Adds a document to the Codex (found today, unread). True only when it was newly found.
@@ -36,7 +41,7 @@ static func codex_find(gs: Node, doc_id: String) -> bool:
 
 ## Finds the `law` documents whose bill has the result they name (called when a law is recorded and when the Library opens).
 static func codex_sync_laws(gs: Node) -> void:
-	for doc_id: String in Codex.found_by_laws(DataDB.library_documents, RunStance.law_statuses(gs)):
+	for doc_id: String in Codex.found_by_laws(documents(gs), RunStance.law_statuses(gs)):
 		codex_find(gs, doc_id)
 
 
@@ -50,7 +55,7 @@ static func room_file_ids(gs: Node) -> Array[String]:
 
 
 static func codex_unread_count(gs: Node) -> int:
-	return Codex.unread_count(DataDB.library_documents, gs.codex_found, Codex.room_files_unread(gs.room_files, RunVenues.tips_held(gs)))
+	return Codex.unread_count(documents(gs), gs.codex_found, Codex.room_files_unread(gs.room_files, RunVenues.tips_held(gs)))
 
 
 ## Reads a document: clears NEW and pays Balance-free Rules `codex_first_read_xp` once. Returns the XP paid (0 when it was read before).

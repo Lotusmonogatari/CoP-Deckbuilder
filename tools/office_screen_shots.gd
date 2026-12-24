@@ -71,6 +71,21 @@ func _venue(office: Node, which: String) -> Overlay:
 			office._venues.show_venue("VN02")
 			office._venues._library._on_tab("codex")
 			return office.get_node("VenuePanel")
+		"lawrecord", "lawrecordfailed":   # a decided bill's page in the Library (2026-12-24)
+			GameState.office_location = Offices.CAPITOL
+			var bill := BattleSetup.enriched_floor_vote(DataDB.floor_votes["BI01"])
+			var engine := FloorVoteEngine.new()
+			engine.setup({"bill": bill, "player_party": str(DataDB.player.get("party", ""))})
+			var result := engine.choose("Yes")
+			if which == "lawrecordfailed":
+				result["passed"] = false
+			RunParties.record_floor_vote(GameState, bill, result, "Absent" if which == "lawrecordfailed" else "Yes", which == "lawrecordfailed")
+			office._venues.show_venue("VN02")
+			office._venues._library._on_tab("codex")
+			for doc: Dictionary in RunCodex.codex_documents(GameState):
+				if not LawRecord.entry_for(doc, GameState.statute_book).is_empty():
+					office._venues._library._on_open_doc(str(doc["doc_id"]))
+			return office.get_node("CodexReaderPanel")
 		"shrine", "shotengai", "library", "shrinedone", "coachvenue":
 			# Costed activities (2026-11-24): the shrine's, the shotengai's and the Library's screens, and a result card.
 			GameState.office_location = Offices.CAPITOL if which in ["library", "coachvenue"] else Offices.DISTRICT
@@ -394,6 +409,8 @@ func _run() -> void:
 	await get_tree().create_timer(0.5).timeout
 	if bottom and menu != null:
 		var scroll := menu.find_child("FrameScroll", true, false) as ScrollContainer
+		if scroll == null:   # a plain pop-up (the Library's reader) has one unnamed scroll
+			scroll = menu.find_children("*", "ScrollContainer", true, false)[0]
 		scroll.scroll_vertical = 100000
 		await get_tree().create_timer(0.3).timeout
 	# FLASH_BUTTON=<node name> (or "first"): light that button with the gold press confirmation and capture it 0.2 s into the fade.
