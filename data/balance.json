@@ -519,5 +519,6 @@
   "lean_topic_party_support_delta": 1,
   "bar_moment_every_weeks": 3,
   "bar_history_kept": 40,
+  "bar_history_shown": 12,
   "xp_tiers": {}
 }

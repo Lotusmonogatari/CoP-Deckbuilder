@@ -3132,7 +3132,27 @@ func _overview_cards(look: Dictionary) -> Array[Control]:
 		"open_law": _show_law, "tab": _show_reputation}
 	var model := ReputationModel.overview({"vote_word": VoteWords.vote_word, "pressure_name": _pressure_name(GameState.difficulty)})
 	rows.append_array(ReputationView.overview_cards(model, handlers))
+	if not InternationalModel.bar_ids().is_empty():
+		rows.insert(rows.size() - 2, InternationalView.link_card(look, _show_international))
 	return rows
+
+
+## The International page (2026-12-24, Cameron): one tab for every country together and one for each country. Opens from Reputation.
+func _show_international(tab: String = "all") -> void:
+	var look := OfficeFrameStyles.look()
+	var tabs: Array = [{"id": "all", "text": Text.say("bars.tab_all")}]
+	for bar_id: String in InternationalModel.bar_ids():
+		tabs.append({"id": bar_id, "text": str(InternationalModel.bar(bar_id)["country"])})
+	var frame := OfficeScreenFrame.new()
+	frame.setup({
+		"title": Text.say("bars.title"),
+		"subtitle": Text.say("office.subtitle_jp_international"),
+		"chips": [Text.say("office.funds", {"count": int(GameState.meta.get("Funds", 0))}), RunCalendar.calendar_date_text(GameState)],
+		"tabs": tabs, "active_tab": tab,
+		"rows": InternationalView.overview_cards(look, _show_international) if tab == "all" else InternationalView.detail_cards(look, tab),
+	})
+	frame.tab_chosen.connect(_show_international)
+	_reputation_menu.open_frame(frame, Text.say("ui.back_office"))
 
 
 ## The Upkeep tab's buttons (P21 phase A): each buys, then draws the tab again.

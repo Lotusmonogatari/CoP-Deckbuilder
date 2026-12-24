@@ -75,7 +75,7 @@ static func frame(result: Dictionary, staff_week: Dictionary, staff_bills: Array
 
 ## One block for each amount (largest drop first): the words "standing with these organizations changes by -5" and the organizations' icons
 ## in a wrapping row, the name on each icon's tooltip. An organization named by two effects of the same amount shows once.
-static func _standing_blocks(entries: Array) -> Array[Control]:
+static func _standing_blocks(entries: Array, wording: Callable = _by_name_recognition) -> Array[Control]:
 	var by_amount := {}
 	for entry: Dictionary in entries:
 		var amount := int(entry["amount"])
@@ -91,7 +91,7 @@ static func _standing_blocks(entries: Array) -> Array[Control]:
 		var block := VBoxContainer.new()
 		block.name = "StandingBlock_%d" % amount
 		block.add_theme_constant_override("separation", int(OfficeFrameStyles.len_px(6.0)))
-		block.add_child(UiKit.line(Text.say("newweek.standing_block", {"count": "%+d" % amount})))
+		block.add_child(UiKit.line(wording.call("%+d" % amount)))
 		var icons := HFlowContainer.new()
 		icons.name = "StandingIcons"
 		icons.add_theme_constant_override("h_separation", int(OfficeFrameStyles.len_px(8.0)))
@@ -127,9 +127,13 @@ static func _bar_card(report: Dictionary, look: Dictionary) -> Control:
 	var paid: Array = []
 	for id: String in report["organizations"]:
 		paid.append({"amount": int(report["organizations"][id]), "ids": [id]})
-	for block: Control in _standing_blocks(paid):
+	for block: Control in _standing_blocks(paid, func(count: String) -> String: return Text.say("newweek.bar_standing", {"count": count})):
 		column.add_child(block)
 	return card
+
+
+static func _by_name_recognition(count: String) -> String:
+	return Text.say("newweek.standing_block", {"count": count})
 
 
 static func moment_title(moment_id: String) -> String:
