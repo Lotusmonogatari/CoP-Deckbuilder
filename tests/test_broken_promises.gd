@@ -118,3 +118,11 @@ func test_the_donation_is_a_round_amount_anywhere_in_its_range() -> void:
 func test_the_scene_never_arrives_at_random_or_for_sale() -> void:
 	for event: Dictionary in EventEngine.eligible_random(DataDB.events, GameState.event_context()) + RunEvents.buyable_events(GameState):
 		assert_false(RunBrokenPromises.is_scene(event), str(event["event_id"]))
+
+
+func test_only_the_donation_ends_the_matter() -> void:
+	for how: String in [Promises.LATE, Promises.EXPIRED]:
+		RunBrokenPromises.schedule(GameState, RunPromises.promise_vote(GameState, BILL, "Yes", ORG, "Dinner"), how)
+		for row: Dictionary in EventEngine.choices_for(DataDB.event_choices, _scene()):
+			var donates := Commitments.of(row).any(func(entry: Dictionary) -> bool: return str(entry["kind"]) == Commitments.DONATION)
+			assert_ne(EventLinks.accusation_of(row).is_empty(), not donates, "%s %s" % [row["event_id"], row["choice"]])

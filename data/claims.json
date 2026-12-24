@@ -971,5 +971,17 @@
     "source": "Hand-made",
     "note": "Claude's draft 2026-12-24; fired by EV158. Accuser blank: the person in the scene says it.",
     "accuser": null
+  },
+  {
+    "claim_id": "H14",
+    "kind": "Rumor!",
+    "claim_en": "{accuser_full} says people are repeating that {player} broke a promise to {group} and offered them an apology and nothing else.",
+    "fits": [
+      "any"
+    ],
+    "target": "Player",
+    "source": "Hand-made",
+    "note": "Claude's draft 2026-12-24; fired by EV155 and EV156 choice B. Accuser blank: the person in the scene says it.",
+    "accuser": null
   }
 ]
