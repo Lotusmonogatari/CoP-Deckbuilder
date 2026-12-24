@@ -5,6 +5,8 @@ extends RefCounted
 ## says so, then the sponsor, the supporters, the opponents and the undecided. Display only; DataDB's parties and the bill's own positions.
 
 const FIGURE := Vector2(320, 480)
+## Extra width for the words under the figure.
+const PLATE_ROOM := 40.0
 
 
 ## The strip for a bill or a topic, or null for one nobody has a position on.
@@ -19,6 +21,7 @@ static func build(bill: Dictionary, own_party_id: String) -> Control:
 		row.add_child(_tile(entry))
 	var scroll := ScrollContainer.new()
 	scroll.name = "PartyLeaderStrip"
+	scroll.set_meta("swipe_strip", true)   # swiped sideways on purpose: the next leader shows at the edge (tools/text_sweep.gd)
 	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_SHOW_NEVER
 	scroll.vertical_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	scroll.add_child(row)
@@ -66,7 +69,9 @@ static func _tile(entry: Dictionary) -> Control:
 	var leader := str(party.get("leader_opp_id", ""))
 	var tile := VBoxContainer.new()
 	tile.name = "Leader_" + str(party.get("party_id", ""))
-	tile.custom_minimum_size.x = FIGURE.x
+	# Wider with larger text, so a party's name does not break into one word a line.
+	var wide := FIGURE.x * maxf(1.0, TextScale.factor(Layout.text_size_setting, DataDB.balance)) + PLATE_ROOM
+	tile.custom_minimum_size.x = wide
 	tile.add_theme_constant_override("separation", 8)
 	if PartyDiscView.has_portrait(leader):
 		var figure := PlaceholderArt.new()
@@ -87,7 +92,7 @@ static func _tile(entry: Dictionary) -> Control:
 	words.text = position_text(entry)
 	words.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	words.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	words.custom_minimum_size.x = FIGURE.x
+	words.custom_minimum_size.x = wide
 	words.size_flags_vertical = Control.SIZE_EXPAND_FILL   # every plate in the strip is as tall as the tallest
 	words.add_theme_stylebox_override("normal", LevelBriefingStyles.card_box(look))
 	words.add_theme_color_override("font_color", look["ink"])

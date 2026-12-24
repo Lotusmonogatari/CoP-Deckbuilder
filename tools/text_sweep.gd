@@ -661,7 +661,7 @@ func _text_of(c: Control) -> String:
 
 func _words(c: Control) -> int:
 	var count := 0
-	for w in _text_of(c).strip_edges().split(" ", false):
+	for w in _text_of(c).replace("\n", " ").strip_edges().split(" ", false):
 		if not w.strip_edges().is_empty():
 			count += 1
 	return maxi(count, 1)
