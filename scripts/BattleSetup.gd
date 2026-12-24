@@ -900,7 +900,7 @@ static func for_playtest_stage(stage: Dictionary, buffs: Dictionary = {},
 ## a friendly beat reporter does nothing in a caucus with no press in it.
 ## MetaRules.active_modifiers decides that, off the stage's own mix. Which of
 ## the three stage-scoped effect types actually apply is then narrowed again
-## by stage ID, inside ModifierEffects.battle_start_bonus().
+## by the room's type, committee or ID, inside ModifierEffects.battle_start_bonus().
 static func backing_bonus(stage: Dictionary) -> Dictionary:
 	var owned: Array = []
 	for mod_id: String in GameState.owned_modifiers:
@@ -912,9 +912,9 @@ static func backing_bonus(stage: Dictionary) -> Dictionary:
 	if not owned.is_empty():
 		var active := MetaRules.active_modifiers(owned, with_audience(stage), "Player", GameState.booster_standing)
 		if not active.is_empty():
-			bonus = ModifierEffects.battle_start_bonus(active, str(stage.get("stage_id", "")))
+			bonus = ModifierEffects.battle_start_bonus(active, stage)
 	# Name awareness (Awareness Effects tab): a well-known player starts some rooms ahead.
-	bonus["start_support"] += RunWeekEnd.awareness_start_bonus(GameState, str(stage.get("stage_id", "")))
+	bonus["start_support"] += RunWeekEnd.awareness_start_bonus(GameState, stage)
 	return bonus
 
 

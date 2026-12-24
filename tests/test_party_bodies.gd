@@ -92,15 +92,13 @@ func test_neglect_decay_does_not_trigger_links() -> void:
 
 func test_a_stage_backing_can_name_several_rooms() -> void:
 	var modifier := DataDB.get_modifier("M47")
-	assert_true(ModifierEffects.targets_of(modifier).has("ST05"))
-	assert_true(ModifierEffects.targets_of(modifier).has("ST03"))
-	assert_eq(ModifierEffects.battle_start_bonus([modifier], "ST03")["start_support"], 5)
-	assert_eq(ModifierEffects.battle_start_bonus([modifier], "ST05")["start_support"], 5)
-	assert_eq(ModifierEffects.battle_start_bonus([modifier], "ST02")["start_support"], 0)
+	assert_eq(ModifierEffects.battle_start_bonus([modifier], DataDB.get_stage("ST03"))["start_support"], 5)
+	assert_eq(ModifierEffects.battle_start_bonus([modifier], DataDB.get_stage("ST05"))["start_support"], 5)
+	assert_eq(ModifierEffects.battle_start_bonus([modifier], DataDB.get_stage("ST02"))["start_support"], 0)
 	for stage: Dictionary in DataDB.stages:
 		var name := str(stage.get("name_en", ""))
 		if name.contains("Town Hall") or name.contains("Caucus"):
-			assert_true(ModifierEffects.targets_of(modifier).has(str(stage["stage_id"])),
+			assert_true(RoomTargets.covers(ModifierEffects.targets_of(modifier), stage),
 				"%s is covered" % stage["stage_id"])
 
 

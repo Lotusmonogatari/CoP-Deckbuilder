@@ -62,14 +62,14 @@ func test_national_80_takes_50000_off_the_dues() -> void:
 func test_national_65_starts_press_ambush_and_tv_rooms_five_ahead() -> void:
 	var high := {"national": 65, "district": 0}
 	for stage_id: String in ["ST04", "ST06", "ST19"]:
-		assert_eq(AwarenessEffects.stage_start_bonus(_effects, high, stage_id), 5, stage_id)
-	assert_eq(AwarenessEffects.stage_start_bonus(_effects, high, "ST02"), 0, "not a floor debate")
-	assert_eq(AwarenessEffects.stage_start_bonus(_effects, {"national": 64, "district": 0}, "ST04"), 0)
+		assert_eq(AwarenessEffects.stage_start_bonus(_effects, high, DataDB.get_stage(stage_id)), 5, stage_id)
+	assert_eq(AwarenessEffects.stage_start_bonus(_effects, high, DataDB.get_stage("ST02")), 0, "not a floor debate")
+	assert_eq(AwarenessEffects.stage_start_bonus(_effects, {"national": 64, "district": 0}, DataDB.get_stage("ST04")), 0)
 
 
 func test_district_65_starts_town_halls_five_ahead() -> void:
-	assert_eq(AwarenessEffects.stage_start_bonus(_effects, {"national": 0, "district": 65}, "ST05"), 5)
-	assert_eq(AwarenessEffects.stage_start_bonus(_effects, {"national": 0, "district": 64}, "ST05"), 0)
+	assert_eq(AwarenessEffects.stage_start_bonus(_effects, {"national": 0, "district": 65}, DataDB.get_stage("ST05")), 5)
+	assert_eq(AwarenessEffects.stage_start_bonus(_effects, {"national": 0, "district": 64}, DataDB.get_stage("ST05")), 0)
 
 
 ## A row's own threshold from the Awareness Effects tab (the numbers are

@@ -592,12 +592,16 @@ func _frequency_of_stage(stage_id: String) -> int:
 ## A rough worth for a modifier, used only to decide which to buy first.
 func _backing_worth(modifier: Dictionary) -> float:
 	var value := float(modifier.get("effect_value", 0))
-	var target := str(modifier.get("effect_target", ""))
+	# The generic room each covered family is built from, not the sum of its copies (a bigger family is not a better backing).
+	var most := 0
+	for stage: Dictionary in DataDB.stages:
+		if RoomTargets.covers(ModifierEffects.targets_of(modifier), stage):
+			most = maxi(most, _frequency_of_stage(str(stage.get("stage_id", ""))))
 	match str(modifier.get("effect_type", "")):
 		"STAGE_START_BONUS":
-			return value * float(_frequency_of_stage(target))
+			return value * float(most)
 		"HAND_SIZE_BONUS", "GAFFE_LIMIT_BONUS":
-			return 8.0 * float(_frequency_of_stage(target))
+			return 8.0 * float(most)
 		"RESOURCE_BONUS_ON_WIN":
 			return 2.0
 	return 0.5

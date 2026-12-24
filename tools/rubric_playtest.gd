@@ -328,7 +328,10 @@ func _b2_battle_modifiers() -> void:
 		if not [ModifierEffects.STAGE_START_BONUS, ModifierEffects.HAND_SIZE_BONUS,
 				ModifierEffects.GAFFE_LIMIT_BONUS].has(type):
 			continue
-		var stage := DataDB.get_stage(ModifierEffects.target_of(modifier))
+		var stage := {}
+		for row: Dictionary in DataDB.stages:
+			if stage.is_empty() and RoomTargets.covers(ModifierEffects.targets_of(modifier), row):
+				stage = row
 		if stage.is_empty():
 			continue
 		var mod_id := str(modifier["mod_id"])

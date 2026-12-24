@@ -46,13 +46,13 @@ func test_a_value_that_is_not_set_is_worth_nothing() -> void:
 
 func test_stage_start_bonus_raises_where_you_start() -> void:
 	var active := [_mod("M01", "STAGE_START_BONUS", "ST02", 3.0)]
-	var bonus := ModifierEffects.battle_start_bonus(active, "ST02")
+	var bonus := ModifierEffects.battle_start_bonus(active, {"stage_id": "ST02"})
 	assert_eq(bonus["start_support"], 3)
 
 
 func test_stage_start_bonus_ignores_a_different_stage() -> void:
 	var active := [_mod("M01", "STAGE_START_BONUS", "ST04", 3.0)]
-	var bonus := ModifierEffects.battle_start_bonus(active, "ST02")
+	var bonus := ModifierEffects.battle_start_bonus(active, {"stage_id": "ST02"})
 	assert_eq(bonus["start_support"], 0)
 
 
@@ -61,22 +61,22 @@ func test_two_backers_stack() -> void:
 		_mod("M01", "STAGE_START_BONUS", "ST02", 3.0),
 		_mod("M02", "STAGE_START_BONUS", "ST02", 4.0),
 	]
-	var bonus := ModifierEffects.battle_start_bonus(active, "ST02")
+	var bonus := ModifierEffects.battle_start_bonus(active, {"stage_id": "ST02"})
 	assert_eq(bonus["start_support"], 7)
 
 
 func test_hand_size_bonus() -> void:
 	var active := [_mod("M01", "HAND_SIZE_BONUS", "ST04", 2.0)]
-	assert_eq(ModifierEffects.battle_start_bonus(active, "ST04")["hand_size_bonus"], 2)
+	assert_eq(ModifierEffects.battle_start_bonus(active, {"stage_id": "ST04"})["hand_size_bonus"], 2)
 
 
 func test_gaffe_limit_bonus() -> void:
 	var active := [_mod("M01", "GAFFE_LIMIT_BONUS", "ST01", 1.0)]
-	assert_eq(ModifierEffects.battle_start_bonus(active, "ST01")["gaffe_limit_bonus"], 1)
+	assert_eq(ModifierEffects.battle_start_bonus(active, {"stage_id": "ST01"})["gaffe_limit_bonus"], 1)
 
 
 func test_nothing_owned_changes_nothing() -> void:
-	var bonus := ModifierEffects.battle_start_bonus([], "ST02")
+	var bonus := ModifierEffects.battle_start_bonus([], {"stage_id": "ST02"})
 	assert_eq(bonus["start_support"], 0)
 	assert_eq(bonus["hand_size_bonus"], 0)
 	assert_eq(bonus["gaffe_limit_bonus"], 0)

@@ -31,7 +31,7 @@ static func is_met(effect: Dictionary, awareness: Dictionary) -> bool:
 	return value >= threshold if str(effect.get("condition", "")) == "At least" else value <= threshold
 
 
-## The stage ids or organization ids a row's Target cell names.
+## What a row's Target cell names: rooms (RoomTargets) or organization ids.
 static func targets_of(effect: Dictionary) -> Array[String]:
 	var found: Array[String] = []
 	for part: String in str(effect.get("target", "")).split(";"):
@@ -52,11 +52,11 @@ static func dues_reduction(effects: Array, awareness: Dictionary) -> int:
 
 
 ## Starting support added to a stage by State rows that are met and name it.
-static func stage_start_bonus(effects: Array, awareness: Dictionary, stage_id: String) -> int:
+static func stage_start_bonus(effects: Array, awareness: Dictionary, stage: Dictionary) -> int:
 	var total := 0
 	for effect: Dictionary in effects:
 		if str(effect.get("effect_type", "")) == STAGE_START_BONUS and str(effect.get("timing", "")) == "State" \
-				and is_met(effect, awareness) and targets_of(effect).has(stage_id):
+				and is_met(effect, awareness) and RoomTargets.covers(targets_of(effect), stage):
 			total += int(effect.get("value", 0))
 	return total
 

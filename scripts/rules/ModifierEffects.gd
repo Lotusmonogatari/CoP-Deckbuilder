@@ -80,9 +80,8 @@ static func value_of(modifier: Dictionary) -> float:
 	return 0.0 if value == null else float(value)
 
 
-## The stages a stage-scoped modifier names: one STxx, or several separated
-## by semicolons ("ST03; ST05"), so one backing can cover a whole family of
-## rooms (2026-10-18).
+## The rooms a stage-scoped modifier names, separated by semicolons: "TYPE:Town Hall", "COMMITTEE:Finance"
+## or a single STxx (RoomTargets reads them).
 static func targets_of(modifier: Dictionary) -> Array[String]:
 	var out: Array[String] = []
 	for part: String in str(modifier.get("effect_target", "")).split(";"):
@@ -161,14 +160,14 @@ static func plain_stage_names(text: String, stage_names: Dictionary) -> String:
 ## What the owned, active modifiers add to a stage before its first turn.
 ##
 ## `active` is already filtered to modifiers whose trigger condition is met
-## in this stage's room (MetaRules.active_modifiers). `stage_id` narrows the
+## in this stage's room (MetaRules.active_modifiers). `stage` (its row) narrows the
 ## three stage-scoped types to the ones actually aimed at this stage — a
 ## STAGE_START_BONUS written for ST04 does nothing in ST02.
-static func battle_start_bonus(active: Array, stage_id: String) -> Dictionary:
+static func battle_start_bonus(active: Array, stage: Dictionary) -> Dictionary:
 	var bonus := {"start_support": 0, "hand_size_bonus": 0, "gaffe_limit_bonus": 0}
 
 	for modifier: Dictionary in active:
-		if not targets_of(modifier).has(stage_id):
+		if not RoomTargets.covers(targets_of(modifier), stage):
 			continue
 		var value := int(round(value_of(modifier)))
 		match type_of(modifier):

@@ -12,8 +12,8 @@ static func _dues_reduction(gs: Node) -> int:
 
 
 ## Starting support a room gets from awareness (State rows), for BattleSetup.
-static func awareness_start_bonus(gs: Node, stage_id: String) -> int:
-	return AwarenessEffects.stage_start_bonus(DataDB.awareness_effects, gs.awareness, stage_id)
+static func awareness_start_bonus(gs: Node, stage: Dictionary) -> int:
+	return AwarenessEffects.stage_start_bonus(DataDB.awareness_effects, gs.awareness, stage)
 
 
 static func _apply_awareness_week_end(gs: Node) -> Array[String]:

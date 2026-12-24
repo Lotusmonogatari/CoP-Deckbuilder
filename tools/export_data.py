@@ -941,7 +941,7 @@ SHEETS = {
             "Bar Model", "Energy Mode", "Energy Pool", "Sequence Mode",
             "Opponent Count", "Question Pool", "Reputation Affects Start",
             "Reveal In Briefing", "Loss Ends Level",
-            "Show Transition", "Transition Speaker Count", "Own Party Only", "Stage Type", "Plays If", "Flip Vote At (% of bar)",
+            "Show Transition", "Transition Speaker Count", "Own Party Only", "Stage Type", "Committee", "Plays If", "Flip Vote At (% of bar)",
         ],
         "columns": [
             ("Stage ID", "stage_id", "id"),
@@ -1029,9 +1029,11 @@ SHEETS = {
             # when it has none of its own (a Town Hall about one bill uses
             # ST05's). Blank = its own ID only.
             ("Background ID", "background_id", "str"),
-            # 2026-12-07 (Cameron): which kind of room this is for the vote reading a bill level builds up
-            # (Committee, Caucus or Floor Debate; blank = none). A win in one of these adds to the Read.
+            # Which kind of room this is (2026-12-07; every battle room since 2026-12-24). The vote reading counts Committee, Caucus
+            # and Floor Debate; backings and awareness effects name a type (TYPE:Town Hall) instead of listing rooms.
             ("Stage Type", "stage_type", "str"),
+            # 2026-12-24: which committee a Committee room is (Finance, Agriculture ...), for backings that belong to one (COMMITTEE:Finance).
+            ("Committee", "committee", "str"),
             # 2026-12-15 (Cameron): blank = always plays; `lean_against_party` = plays only when the player's lean on the level's bill
             # opposes their party's line (a whip fight inside a bill level). PlaysIf.gd; the exporter checks the word.
             ("Plays If", "plays_if", "str"),
@@ -3083,6 +3085,23 @@ def read_lists(sheet, report):
 # naming an opponent who isn't in the roster — these are the mistakes that are
 # invisible in a spreadsheet and fatal in a game.
 
+def room_target_known(target, stages):
+    """True when a bonus's target names a room: a stage ID, or a TYPE: / COMMITTEE: that at least one stage carries (RoomTargets.gd)."""
+    for prefix, column in (("TYPE:", "stage_type"), ("COMMITTEE:", "committee")):
+        if target.startswith(prefix):
+            wanted = target[len(prefix):].strip()
+            return bool(wanted) and any(str(s.get(column) or "").strip() == wanted for s in stages)
+    return any(s["stage_id"] == target for s in stages)
+
+
+def near_duplicate_words(words):
+    """Pairs of words so alike that one is probably a typing slip of the other ("Town Hall", "Town Halls")."""
+    import difflib
+    words = sorted(words)
+    return [(a, b) for i, a in enumerate(words) for b in words[i + 1:]
+            if difflib.SequenceMatcher(None, a.lower(), b.lower()).ratio() >= 0.88]
+
+
 def ids_from(records, key):
     return {r[key] for r in records if r.get(key)}
 
@@ -3330,11 +3349,11 @@ def validate(data, report):
         if mod["effect_type"] in ("STAGE_START_BONUS", "HAND_SIZE_BONUS", "GAFFE_LIMIT_BONUS"):
             # One stage, or several separated by semicolons (2026-10-18).
             for one_target in [t.strip() for t in str(mod["effect_target"] or "").split(";")]:
-                if one_target not in stage_ids:
+                if not room_target_known(one_target, data["stages"]):
                     report.error(
                         "modifiers",
                         f"{mid} ({mod['effect_type']}) targets '{one_target}', "
-                        "which is not a stage in the Stages tab",
+                        "which is not a stage, a TYPE: or a COMMITTEE: in the Stages tab",
                     )
         if mod["effect_type"] == "PARTY_BILL_FLIP_BONUS" and mod["effect_target"] != "PartySupport":
             report.error("modifiers", f"{mid} (PARTY_BILL_FLIP_BONUS) must target PartySupport")
@@ -3882,8 +3901,8 @@ def validate(data, report):
         if row.get("once_per") not in (None, "week", "month"):
             report.error("Awareness Effects", f"{eid} has Once Per '{row['once_per']}' — expected week, month or blank")
         for target in [t.strip() for t in str(row.get("target") or "").split(";") if t.strip()]:
-            if row["effect_type"] == "STAGE_START_BONUS" and target not in stage_ids:
-                report.error("Awareness Effects", f"{eid} targets stage '{target}', which is not in the Stages tab")
+            if row["effect_type"] == "STAGE_START_BONUS" and not room_target_known(target, data["stages"]):
+                report.error("Awareness Effects", f"{eid} targets '{target}', which is not a stage, a TYPE: or a COMMITTEE: in the Stages tab")
             if row["effect_type"] == "STANDING_CHANGE" and target not in booster_ids and not target.startswith("TIER:"):
                 report.error("Awareness Effects", f"{eid} targets '{target}', which is not a booster_id or TIER:<tier>")
 
@@ -4193,6 +4212,9 @@ def check_rooms(data, report):
     if art_path.exists():
         prefix = str(json.loads(art_path.read_text(encoding="utf-8")).get("outdoor_background_prefix", ""))
     bg_dir = REPO_ROOT / "assets" / "backgrounds"
+    for column, label in (("stage_type", "Stage Type"), ("committee", "Committee")):
+        for one, other in near_duplicate_words({str(s.get(column) or "").strip() for s in stages} - {""}):
+            report.error("Stages", f"{label} has both '{one}' and '{other}': if they are the same kind of room, spell them the same way")
     for stage in stages:
         sid = stage["stage_id"]
         if stage.get("mode") == "Non-combat" and sid not in exempt:
@@ -4203,8 +4225,10 @@ def check_rooms(data, report):
             elif seated[sid] < seats:
                 report.warn("Stages", f"{sid} seats {seats} visitors but only {seated[sid]} list it")
         kind = str(stage.get("stage_type") or "").strip()
-        if kind and kind not in ("Committee", "Caucus", "Floor Debate"):
-            report.error("Stages", f"{sid} Stage Type '{kind}' must be Committee, Caucus, Floor Debate or blank")
+        if stage.get("mode") == "Combat" and not kind:
+            report.error("Stages", f"{sid} is a battle room with no Stage Type: use the same word as the generic room it was built from")
+        if kind == "Committee" and not str(stage.get("committee") or "").strip():
+            report.error("Stages", f"{sid} is a Committee room with no Committee (which one it is: Finance, Agriculture ...)")
         plays_if = str(stage.get("plays_if") or "").strip().lower()
         if plays_if and plays_if not in PLAYS_IF_WORDS:
             report.error("Stages", f"{sid} Plays If '{plays_if}' must be one of: {', '.join(PLAYS_IF_WORDS)}, or blank")

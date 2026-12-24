@@ -26,10 +26,11 @@ func _debate_before_the_vote() -> Dictionary:
 	return out
 
 
-func test_stage_type_is_a_known_kind_or_blank() -> void:
+func test_only_the_three_reading_rooms_add_to_the_read() -> void:
+	# Every battle room has a Stage Type since 2026-12-24; the vote reading still counts only these three.
 	for stage: Dictionary in DataDB.stages:
 		var kind := str(stage.get("stage_type") if stage.get("stage_type") != null else "")
-		assert_true(kind.is_empty() or KINDS.has(kind), "%s has the Stage Type '%s'" % [stage["stage_id"], kind])
+		assert_eq(VoteRead.stage_points(kind, [1.0], VoteRead.config()) > 0, KINDS.has(kind), "%s, a '%s'" % [stage["stage_id"], kind])
 
 
 func test_every_bill_level_ends_in_a_floor_debate_before_the_vote() -> void:
