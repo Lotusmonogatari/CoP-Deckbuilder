@@ -114,3 +114,13 @@ The awareness bonuses their plan leans on have fallen behind the content. **Dist
 | 5 | Promise Kept cards? | Hold until D has been played |
 | 6 | Update the awareness room lists? | Yes |
 | 7 | Should Reputation be easier to raise, or its high mark lower? | Look at it separately; do not add a perk yet |
+
+## Cameron's answers (2026-12-24)
+
+| # | Answer |
+|---|---|
+| 1, 2 | A general rule for every bill, at the lean and at the vote, sized by the Staff tab (built the same day) |
+| 3 | Kept by the player's own vote. Never reaching the vote is an abstention, and an abstention breaks it |
+| 5 | Held; his card design is in `PROMISES_AND_LAW_RECORDS_OUTLINE_2026-12-24.md` |
+| 6 | Yes, and by room type so it never falls behind again (built the same day) |
+| 7 | Deferred |

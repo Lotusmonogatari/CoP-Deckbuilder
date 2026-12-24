@@ -591,3 +591,10 @@ In a level locked to a protagonist, the other protagonists are also drawn into i
 ## Topic levels (2026-12-20, Cameron)
 
 A non-bill level can be about a **topic** (wildlife, a service, an industry). Add a row to the **Topics** tab (TP01, TP02…): name, description, room, **Stakeholders Override** (`BOxx+; BOxx-`, both sides, existing organizations only), case for and against, who gains and pays. Put the topic's id in the level's **Topic** column; a level may not hold both a bill and a topic. The player picks a side on the level intro (required); lines scoped with the TP id in a Bill ID column (and Support/Oppose Stance) follow the pick; opponents come more often from the other side (Balance `Topic: Opposing Draw Percent`). Give each opponent who should appear the stage in their Stages cell, from both sides. A won stage moves standing by the win drift only; no vote follows. **Retired = Yes** hides a level but keeps its row. Question themes need a Question Themes row. Transition lines for a cast member must have no Bill ID (the cast test counts only stage-scoped lines).
+
+## Dates and staff numbers (2026-12-24, Cameron)
+
+| Where | What to fill |
+|---|---|
+| **Activation Duration** on Events and Levels | `YY.MM.DD to YY.MM.DD`, both days included; blank = always. It works for every Trigger. For a follow-up Decision! scene, fill it on the scene's Events row: the scene waits for the first day and is lost after the last. A first Decision! scene keeps its own Opens and Closes. |
+| **Bill Loyalty Tier 0 / 1 / 2** on Staff | How far one bill moment (the lean, or the vote) moves this person's Loyalty for each organization of theirs it touches, at the rank they hold. A whole number; 0 = laws never move them. |

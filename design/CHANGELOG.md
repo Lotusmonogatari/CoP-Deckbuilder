@@ -4466,3 +4466,17 @@ The rates alone barely change how often a fight is won: more attacks mean fewer 
 | **Assessment** | `design/proposals/FEEDBACK_LOOPS_ASSESSMENT_2026-12-24.md` checks the content team's two papers against the code: laws moving staff Loyalty first, then the hosted-event hands; drop "Prepared" as written; close "Scout the room". |
 | **Measured** | In 12 bot runs Reputation never passed 57 and Funds never passed 100,000円, so perks at their high marks would never fire. |
 | **Found** | The awareness starting bonuses cover 16 of 81 Town Hall rooms and 35 of 87 press, TV and radio rooms: newer rooms were never added. Waiting for Cameron. |
+
+## Bonuses by room type, bills and staff Loyalty, the staff's week, dates everywhere (2026-12-24, Cameron)
+
+| Part | What changed |
+|---|---|
+| Art | Motoharu Zenke (OP107) and Chiyo Hatakenaka (OP119): twelve pictures, cropped to the figure and imported like the rest. |
+| Room types | Stage Type filled for all 339 battle rooms that had none; new **Committee** column for the 125 committee rooms. 29 backings and 2 awareness effects now name a type or a committee instead of a list. The export stops on a battle room without a type, a target nobody matches, and two types spelled almost alike. |
+| Reach | Rooms in play each bonus covers, before and after: Town Hall backings 7 to 81, Policy Study 7 to 89, Lobbyist 8 to 54, press 16 to 58, TV and radio debates 4 to 25, Caucus 31 to 56, Floor Debate 51 to 75, National Awareness 40 to 96, District Awareness 16 to 81. **The backings are therefore stronger than they were; how much easier rooms get was not measured.** M16 (Party Headquarters) and M30 (Traditionalist Bloc Support) cover no room in play, before or after. |
+| Staff and bills | Three Staff columns, **Bill Loyalty Tier 0, 1, 2** (1, 2, 3), read by the rank the person holds. Loyalty moves at the lean and at the vote. The profile line is Cameron's wording; the lean screen names the staff on each side. |
+| Staff's week | The daily report pop-up is gone; the new week's report carries the whole week and the Loyalty changes from bills. |
+| Dates | Activation Duration works for Train, Dated, Buyable and Followup events too, and on Levels (a new optional column, empty for now). |
+| Outline | `design/proposals/PROMISES_AND_LAW_RECORDS_OUTLINE_2026-12-24.md`: law records, dinner promises, broken promises, tour hands. Nothing built. The Promise Kept card is held, with its design written down. |
+
+Checks (Quick tier, with every unit test): 3,449 unit tests, none failed, 2 that check nothing; 12 click tests ok; compile check 815 scripts; export and formulas clean; the week report looked at in two styles, the profile and lean screen in one. Not run: the full gate's other click tests and the text sweep.
