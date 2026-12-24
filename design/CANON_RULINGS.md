@@ -244,3 +244,14 @@ Do not write "the state" for the government of Yezo. Write **"the national gover
 - **BI08, amended:** a **smaller** consumption tax increase with a tax on the largest incomes beside it (not in its place). No rate is named.
 - **BI62:** Butsutou **opposes** draining the Sarobetsu wetland, 2 Aye, 14 Nay, 3 abstaining. The bill now fails on its own (47 Ayes; it passed with 54). Its amended seats (6 / 9 / 4) are Claude's draft.
 - **BI63:** Yezo Heritage Party **supports** inspecting foreign ships, 9 Aye, 4 Nay, 1 abstaining. The bill still fails on its own (49 Ayes). Its amended seats (8 / 3 / 3) are Claude's draft.
+
+## 18. Party positions on topics (Cameron, 2026-12-24)
+
+Cameron answered the 20 guesses that took a side. Sixteen stand as drafted: Country Initiative on TP02, TP22, TP39 and TP58 (Opposed), TP38 and TP61 (Supportive); Five Point Independents on TP04, TP06, TP20 and TP23 (Supportive), TP45 (Opposed); Yezo Heritage Party on TP14 (Opposed) and TP34 (Supportive); Frontier Party on TP39 (Supportive); Keizaijiyuutou on TP47 (Supportive) and TP63 (Opposed). Four changed:
+
+| Topic | Party | Position | Why |
+|---|---|---|---|
+| TP02 Open Play in Neighborhood Parks | Butsutou | Supportive | It stays friendly to families; local communities can discuss and settle any specific issues among themselves. |
+| TP41 Who Pays for Harbor Dredging | Butsutou | Neutral | No reason given. |
+| TP42 Limits on Students' Part-Time Work | Yezo Heritage Party | Opposed | It wants unlimited hours in traditional crafts, agriculture, fisheries and the like, and a carve-out for Ainu students in Ainu businesses or shops. |
+| TP62 Shared Harvest Crews and Farm-Stay Workers | Five Point Independents | Neutral | No reason given. |

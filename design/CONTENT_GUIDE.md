@@ -456,7 +456,7 @@ A hosted event's last step (the promises) is a pool, not a fixed list. **Event O
 
 **An answer that promises a vote (2026-12-24).** In Visitor Questions, a Commitment cell may read `Promise Vote Aye for BO##` or `Promise Vote Nay for BO##`. The bill is the row's own **Bill ID** (exactly one), or write it: `Promise Vote Aye on BI## for BO##`. Leave its Promise Kept Text blank: the vote itself is the result. Choose an organization the bill really helps or hurts, and one that this answer pleases.
 
-**Party positions on a topic (2026-12-24).** Topics columns J to O, one per party: `Supportive`, `Neutral` or `Opposed`. Fill all six or none. Column P, "Check (Claude)", names the positions that were guesses; it is not exported.
+**Party positions on a topic (2026-12-24).** Topics columns J to O, one per party: `Supportive`, `Neutral` or `Opposed`. Fill all six or none. Column P, "Check (Claude)", names the positions that are still guesses; it is not exported.
 
 **A light amendment (2026-12-24).** To give a bill an Amendment Debate: (1) Floor Vote Bills: Amendment Text (one sentence beginning "The amendment") and Amendment Stage; (2) Party Positions J to N for all six parties, each adding up to its seats; (3) a copy of the bill's Floor Debate row in Stages (14 turns, 3 opponents, 25 to 40); (4) in that room: 12 Opponent Cue rows (six suits, attack and gain, a line for and a line against), 36 Player Cue rows, 8 Stage Questions, and Transition Dialogue rows, one of them from `AMENDMENT` (the staff member's offer). When the room runs out of lines, the bill's own fill in. Opponents argue the amended text; a member who was against the bill may still be against it.
 

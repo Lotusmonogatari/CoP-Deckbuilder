@@ -86,7 +86,7 @@
     "positions": [
       {
         "party_id": "PT01",
-        "disposition": "Opposed"
+        "disposition": "Supportive"
       },
       {
         "party_id": "PT02",
@@ -1492,7 +1492,7 @@
     "positions": [
       {
         "party_id": "PT01",
-        "disposition": "Supportive"
+        "disposition": "Neutral"
       },
       {
         "party_id": "PT02",
@@ -1533,7 +1533,7 @@
       },
       {
         "party_id": "PT02",
-        "disposition": "Supportive"
+        "disposition": "Opposed"
       },
       {
         "party_id": "PT03",
@@ -2281,7 +2281,7 @@
       },
       {
         "party_id": "PT04",
-        "disposition": "Supportive"
+        "disposition": "Neutral"
       },
       {
         "party_id": "PT05",

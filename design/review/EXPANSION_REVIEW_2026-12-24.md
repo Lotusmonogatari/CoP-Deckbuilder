@@ -9,7 +9,7 @@ Everything here is a Claude draft. Edit it in the workbook at the places named b
 | Amended bills that change from fail to pass, or pass to fail | none of 68 | Floor Vote Party Positions, columns J to N |
 | Bills with a large swing inside one party (6 votes or more) | 26 | the same |
 | Amendment sentences that leave something open | 54 | Floor Vote Bills, column S |
-| Party positions on topics | 70 topics × 6 parties; 28 are guesses | Topics, columns J to O |
+| Party positions on topics | 70 topics × 6 parties; 8 are guesses | Topics, columns J to O |
 | Tensions inside a party | 56: 10 high, 32 medium, 14 low | whichever tab the note names |
 
 **One bill did change sides, on your ruling and not through an amendment:** BI62 passed on its own with 54 Ayes. With Butsutou at 2 / 14 / 3 it now has 47 and fails unless the player wins votes.
@@ -152,16 +152,16 @@ The lines either avoid the point or have opponents ask it. Where the table says 
 
 ## 3. Where each party stands on each topic
 
-S = Supportive, N = Neutral, O = Opposed. A star marks a guess.
+S = Supportive, N = Neutral, O = Opposed. A star marks a guess; every guess that took a side was settled by Cameron on 2026-12-24 (`CANON_RULINGS.md` section 18), so only Neutral ones are left.
 
 | Topic | Butsutou | Yezo Heritage Party | Frontier Party | Five Point Independents | Keizaijiyuutou | Country Initiative |
 |---|---|---|---|---|---|---|
 | TP01 A Regulated Bear Cull Near Towns | O | N | S | S | N* | S |
-| TP02 Open Play in Neighborhood Parks | O* | N | S | N | S | O* |
+| TP02 Open Play in Neighborhood Parks | S | N | S | N | S | O |
 | TP03 Buying Domestic Timber First | N | S | S | S | O | S |
-| TP04 Public Support for Yezo's Video Game Makers | N | O | N | S* | S | O |
+| TP04 Public Support for Yezo's Video Game Makers | N | O | N | S | S | O |
 | TP05 Compensation and Control for Farm Wildlife Damage | N | S | S | S | O | N |
-| TP06 Exploring a Fast-Track Permit System | O | O | N | S* | S | S |
+| TP06 Exploring a Fast-Track Permit System | O | O | N | S | S | S |
 | TP07 Succession and Exports for the Apple Orchards | S | S | S | S | N | O |
 | TP08 Port Expansion Beside a Coastal Town | O | O | N | N | S | S |
 | TP09 Public Support for the Ski Industry | O | N | S | S | N | N* |
@@ -169,16 +169,16 @@ S = Supportive, N = Neutral, O = Opposed. A star marks a guess.
 | TP11 Shopping-Street Markets Against Big Stores | S | S | S | S | O | S |
 | TP12 Rent Help for Students | S | N | S | N* | O | O |
 | TP13 Free School Lunches | S | S | S | S | O | N |
-| TP14 Tax Relief for Small Sake Breweries | N | O* | S | N | S | S |
+| TP14 Tax Relief for Small Sake Breweries | N | O | S | N | S | S |
 | TP15 Support for Domestic Car Manufacturing | O | N | O | O | O | S |
 | TP16 Funding the Old Festival or Modernizing It | S | N | S | N | O | N |
 | TP17 Publishing the Assembly's Data in Open Form | S | N | S | S | O | O |
 | TP18 Remote-Work Support for Rural Towns | N | S | S | S | O | O |
 | TP19 Closing the Shopping Street to Cars | S | N | N | N | O | O |
-| TP20 Moving Town Office Filing Online | N | O | O | S* | S | N |
+| TP20 Moving Town Office Filing Online | N | O | O | S | S | N |
 | TP21 Paying Student Interns | S | S | N | N | O | O |
-| TP22 A Shared Park for Seniors and Children | S | S | S | N | N* | O* |
-| TP23 Late-Night Shop Hours | O | N | N | S* | S | S |
+| TP22 A Shared Park for Seniors and Children | S | S | S | N | N* | O |
+| TP23 Late-Night Shop Hours | O | N | N | S | S | S |
 | TP24 A Toll to Drive in the Metro Core | S | N | O | O | O | O |
 | TP25 Preserving Old Wooden Townhouses | S | S | N | N | O | S |
 | TP26 Faster Building Permit Approvals | O | O | N | N* | S | S |
@@ -189,20 +189,20 @@ S = Supportive, N = Neutral, O = Opposed. A star marks a guess.
 | TP31 A Cross-Party Package for Seafood Processing | S | S | S | S | O | N |
 | TP32 Commuter Rail Fares and Timetables | S | N | S | S | O | O |
 | TP33 Fishery Management: Habitat Versus Overuse | S | S | N | N | O | O |
-| TP34 A Subsidy for Domestic Film Production | N* | S* | N | S | N | O |
+| TP34 A Subsidy for Domestic Film Production | N* | S | N | S | N | O |
 | TP35 Siting a Semiconductor Plant | O | O | O | N | S | S |
 | TP36 Stray Dogs and Cats in Town | S | N | N | N | N* | O |
 | TP37 Incentives for Health-Device Makers | S | O | N | N | S | N |
-| TP38 Layoffs at an Electronics Plant | S | S | N | S | O | S* |
-| TP39 Licensing Live-Music Venues | O | N | S* | S | S | O* |
+| TP38 Layoffs at an Electronics Plant | S | S | N | S | O | S |
+| TP39 Licensing Live-Music Venues | O | N | S | S | S | O |
 | TP40 Gasoline Prices | O | N | S | S | N | S |
-| TP41 Who Pays for Harbor Dredging | S* | S | S | S | O | N |
-| TP42 Limits on Students' Part-Time Work | S | S* | N | N | O | O |
+| TP41 Who Pays for Harbor Dredging | N | S | S | S | O | N |
+| TP42 Limits on Students' Part-Time Work | S | O | N | N | O | O |
 | TP43 Keeping the Sōya Rail Line Running | S | S | S | S | O | O |
 | TP44 A Passenger Ferry to Kunashiri Island | N | S | S | S | O | N |
-| TP45 Carbon Storage Under the Harbor | O | O | N | O* | S | S |
+| TP45 Carbon Storage Under the Harbor | O | O | N | O | S | S |
 | TP46 A Casino Resort by the Lake | O | O | N | S | S | S |
-| TP47 Offshore Wind in Ishikari Bay | S | N | N | S | S* | O |
+| TP47 Offshore Wind in Ishikari Bay | S | N | N | S | S | O |
 | TP48 A Rail Tunnel Under Teine | S | N | N | S | O | O |
 | TP49 The Rokkasho Nuclear Fuel Question | O | O | N | N | S | S |
 | TP50 The Bluefin Tuna Quota | O | N | S | S | S | S |
@@ -213,12 +213,12 @@ S = Supportive, N = Neutral, O = Opposed. A star marks a guess.
 | TP55 Fees for Trails, Huts and Rescue | S | S | S | S | N | O |
 | TP56 Greener Winter Resorts | S | S | S | S | O | O |
 | TP57 Weekend and Evening Pediatric Clinic Hours | S | S | S | S | O | S |
-| TP58 Station Shuttle and Resident Parking Permits | S | N | N | S | O | O* |
+| TP58 Station Shuttle and Resident Parking Permits | S | N | N | S | O | O |
 | TP59 Pay for Early Childhood Staff | S | S | S | S | O | N |
 | TP60 Teacher Overtime Pay and Retired Tutors | S | N | S | N | O | N |
-| TP61 Stipends for Craft and Trade Apprentices | S | S | N | S | O | S* |
-| TP62 Shared Harvest Crews and Farm-Stay Workers | N | S | S | S* | O | O |
-| TP63 Farm Succession Grants and Farmland Tax Relief | S | S | S | S | O* | N |
+| TP61 Stipends for Craft and Trade Apprentices | S | S | N | S | O | S |
+| TP62 Shared Harvest Crews and Farm-Stay Workers | N | S | S | N | O | O |
+| TP63 Farm Succession Grants and Farmland Tax Relief | S | S | S | S | O | N |
 | TP64 Local Food for School Lunches and Public Kitchens | S | S | S | S | O | N |
 | TP65 Paying Farmers to Dispose of Surplus | N | S | S | N | O | O |
 | TP66 Snow-Day Rules and Winter Courier Tires | N | S | S | S | O | N |
@@ -232,32 +232,12 @@ S = Supportive, N = Neutral, O = Opposed. A star marks a guess.
 | Topic | Party | Stance | Why |
 |---|---|---|---|
 | TP01 | Keizaijiyuutou | Neutral | Opposed BI31, but Rural Focus is negative and the permits cost taxpayers. |
-| TP02 | Butsutou | Opposed | Regulation is positive and elder care mattered on BI08; quiet hours are a mild rule. |
-| TP02 | Country Initiative | Opposed | Traditional Values rank high and favor elders' quiet, though Regulation is negative and BI47 supported families. |
-| TP04 | Five Point Independents | Supportive | Post-Industrialism and Clientelism are positive and BI45 was supported; BI15 was only Neutral. |
-| TP06 | Five Point Independents | Supportive | Clientelism is the leading value and a member heads the Construction ministry; BI57 opposition pulls back. |
 | TP09 | Country Initiative | Neutral | Federal Spending is negative, yet BI72 and BI73 both supported resort towns. |
 | TP12 | Five Point Independents | Neutral | BI45 was supported for regional universities; rent aid follows campuses, not its towns. |
-| TP14 | Yezo Heritage Party | Opposed | BI53's zero rate for one product was opposed over lost revenue; Agrarianism pulls the other way. |
-| TP20 | Five Point Independents | Supportive | Supported BI54, and savings stay with the towns; BI33 was only Neutral. |
 | TP22 | Keizaijiyuutou | Neutral | No strong value is touched beyond the redesign cost. |
-| TP22 | Country Initiative | Opposed | Traditional Values favor quiet for elders, and Federal Spending is against a redesign. |
-| TP23 | Five Point Independents | Supportive | Economic Liberalization and visitor trade, as on BI22; Regulation pulls gently back. |
 | TP26 | Five Point Independents | Neutral | BI57 was opposed and Regulation is positive, but Economic Liberalization helps and a member heads Construction. |
 | TP34 | Butsutou | Neutral | BI15 was Neutral; Post-Industrialism is mildly positive but other needs rank higher. |
-| TP34 | Yezo Heritage Party | Supportive | Localism, Ethnic Pluralism and spending favor home stories; BI34 asked who would tell them. |
 | TP36 | Keizaijiyuutou | Neutral | A small local cost; neither Regulation nor Economic Liberalization settles it. |
-| TP38 | Country Initiative | Supportive | Industrialism, as on BI39, outweighs its strong dislike of Federal Spending. |
-| TP39 | Frontier Party | Supportive | Liberal Rights and Civil Liberties outweigh a mild liking for Regulation; no close bill. |
-| TP39 | Country Initiative | Opposed | Traditional Values lead and BI29 prized discipline; negative Regulation pulls the other way. |
-| TP41 | Butsutou | Supportive | BI66 and BI67 supported public harbors; Environmentalism is uneasy about digging. |
-| TP42 | Yezo Heritage Party | Supportive | BI27 supported workers' conditions; Regulation is only faintly positive. |
-| TP45 | Five Point Independents | Opposed | Localism sides with harbor neighbors, as BI67 did with crews; BI24 was Neutral on local risk. |
-| TP47 | Keizaijiyuutou | Supportive | Post-Industrialism and private investment appeal; BI07 was opposed over public direction, not wind. |
-| TP58 | Country Initiative | Opposed | Federal Spending and Regulation are negative; drivers lose as in BI37. |
-| TP61 | Country Initiative | Supportive | Traditional Values and BI58's artisans outweigh negative Federal Spending. |
-| TP62 | Five Point Independents | Supportive | Clientelism favors farm villages and BI06 was supported; BI68 opposition concerned missing terms. |
-| TP63 | Keizaijiyuutou | Opposed | BI44 was Neutral, but BI65 would let capital in, and this adds more spending. |
 | TP70 | Frontier Party | Neutral | BI01 was opposed as a town mandate; this is national money, and Minority Rights are positive. |
 
 ## 4. Coherence across all bills and topics
@@ -306,27 +286,27 @@ S = Supportive, N = Neutral, O = Opposed. A star marks a guess.
 | Yezo Heritage Party | BI35, BI50 | Sponsors the donation transparency bill but is only Neutral, with more Nays than Ayes. It backs open leadership ballots, and Leadership Interest is negative. | Supportive on BI35, with its small-donor worry as the condition. |
 | Keizaijiyuutou | BI49, BI09 | Sponsors the merger of small towns to save money, then is only Neutral and speaks up for local ties, although Localism and Rural Focus are both negative. | Supportive on BI49, as when it called three budgets wasteful on BI09. |
 | Frontier Party | BI70, TP53 | Marked Neutral on the Nikkei permit although Nays outnumber Ayes about three to one. TP53 repeats that bill, so I kept it Neutral. | If the seats are right, both should be Opposed. |
-| Five Point Independents | BI03, TP06 | Marked Neutral on the investment zones, but four of its five members vote Nay. I still read paid fast-track permits as Supportive, as a guess. | Opposed on BI03 would argue for Neutral on TP06. |
+| Five Point Independents | BI03, TP06 | Marked Neutral on the investment zones, but four of its five members vote Nay. I still read paid fast-track permits as Supportive, as a guess. | **Settled: TP06 is Supportive.** Opposed on BI03 would argue for Neutral on TP06. |
 | Butsutou | BI32, BI08, BI71, TP57 | Raises taxes for elder care and backs video visits for children, but stays Neutral on rural hospitals over funding. | Supportive on BI32, or a line that blames its negative Rural Focus. |
 | Butsutou | BI20, BI02, BI52 | Guards farmers with price support, then approves cheaper European dairy and the CPTPP. Agrarianism is a top value and Economic Liberalization is negative. | Have the BI20 line promise something to dairy farmers. |
 | Yezo Heritage Party | BI73, BI27 | Raises the minimum wage for every employer, but says small inns cannot carry a health premium. | Neutral on BI73, or a line that separates wages from premiums. |
-| Yezo Heritage Party | BI53, TP14 | Opposes tax relief for uni divers though Rural Focus and Agrarianism are its top values. I marked sake tax relief Opposed to match, with low confidence. | If BI53 is only about town budgets, move TP14 to Neutral. |
+| Yezo Heritage Party | BI53, TP14 | Opposes tax relief for uni divers though Rural Focus and Agrarianism are its top values. I marked sake tax relief Opposed to match, with low confidence. | **Settled: TP14 is Opposed.** If BI53 is only about town budgets, move TP14 to Neutral. |
 | Five Point Independents | BI18 | Marked Neutral by your ruling with a four to one split, but four Yes votes sit under a line saying no one person should hold that power. | Keep the ruling and reword the line to sound like a reluctant yes. |
 | Five Point Independents | BI41, BI11 | Sponsors a shared strait commission for ferries and fish, then sees no gain in quicker customs on the same crossing. | Neutral on BI41, or name a harbor job that quicker customs would cost. |
 | Frontier Party | BI30, BI06, BI68 | Asks foreign workers to staff the harvest but denies long-term residents a local vote. Minority Rights and Democratic Norms are both strongly positive. | Neutral on BI30, since its own members split seven to eleven. |
 | Keizaijiyuutou | BI08, BI61, BI02 | Federal Spending is slightly positive with top priority, but it opposes nearly every spending bill outside research and industry. I read most spending topics as Opposed. | Check the Federal Spending value; a small negative would match its votes. |
-| Keizaijiyuutou | BI44, BI65, BI02, TP63, TP07 | Neutral on farm succession grants, though it opposed farm payments. TP63 repeats BI44 and adds a retirement fund, so I marked it Opposed as a guess. | If BI44 is the rule, TP63 should be Neutral with no party opposed. |
+| Keizaijiyuutou | BI44, BI65, BI02, TP63, TP07 | Neutral on farm succession grants, though it opposed farm payments. TP63 repeats BI44 and adds a retirement fund, so I marked it Opposed as a guess. | **Settled: TP63 is Opposed.** If BI44 is the rule, TP63 should be Neutral with no party opposed. |
 
 ### Low
 
 | Party | Where | The tension | One way to settle it |
 |---|---|---|---|
-| Keizaijiyuutou | BI07, TP47 | Opposed local wind and grid funding, but I read offshore wind as Supportive because the topic names firms and jobs and no public money. | Move TP47 to Neutral if the turbines would be publicly funded. |
+| Keizaijiyuutou | BI07, TP47 | Opposed local wind and grid funding, but I read offshore wind as Supportive because the topic names firms and jobs and no public money. | **Settled: TP47 is Supportive.** Move TP47 to Neutral if the turbines would be publicly funded. |
 | Keizaijiyuutou | BI15, TP04, TP34, TP37 | Tax incentives for technology firms are its own bill, so I read game and device makers as Supportive but film only as Neutral. | Make film Supportive if you want one rule for creative industries. |
 | Country Initiative | BI61, BI23, BI05, TP44 | Opposes ferry subsidies, yet Chishima must stay tied to the country. I marked the Kunashiri ferry Neutral. | Choose whether the flag or the budget comes first for this party. |
 | Country Initiative | BI67, BI04, BI61, TP30, TP31, TP41 | Sponsors harbor grants but refuses rail and ferry money, so bridges, seafood plants and dredging all come out Neutral. | One ruling on coastal public works would settle all three. |
-| Country Initiative | BI58, TP61, TP11 | Defends approved artisans and shopping streets while disliking Regulation and Federal Spending. I marked apprentice stipends Supportive as a guess. | Move TP61 to Neutral if craft protection should never cost public money. |
-| Five Point Independents | BI57, BI03, TP06, TP26 | Rejects national rules on building, yet a member heads the ministry exploring paid permits. I read that topic as Supportive and permit deadlines as Neutral. | Say whether the minister speaks for the party on permits. |
+| Country Initiative | BI58, TP61, TP11 | Defends approved artisans and shopping streets while disliking Regulation and Federal Spending. I marked apprentice stipends Supportive as a guess. | **Settled: TP61 is Supportive.** Move TP61 to Neutral if craft protection should never cost public money. |
+| Five Point Independents | BI57, BI03, TP06, TP26 | Rejects national rules on building, yet a member heads the ministry exploring paid permits. I read that topic as Supportive and permit deadlines as Neutral. | **Settled: TP06 is Supportive.** Say whether the minister speaks for the party on permits. |
 | Yezo Heritage Party | BI31, BI62, BI22, TP01, TP09 | Protects the wetland but only Neutral on wilderness; Environmentalism and Rural Focus pull it apart, so bears and ski resorts also came out Neutral. | A ruling on conservation against local use would firm up three topics. |
 | Yezo Heritage Party | BI37, TP24, TP40 | Supports the carbon levy, but a rural party paying tolls and fuel tax looks odd. Both driving topics came out Neutral. | Opposed on both topics would mean rethinking BI37. |
 | Frontier Party | BI37, BI07, TP56 | Environmentalism is slightly negative with top priority, yet it backs clean power. I read green resort grants as Supportive on rural grounds. | Lower that priority, or keep TP56 as rural spending only. |
