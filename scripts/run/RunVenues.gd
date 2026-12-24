@@ -202,8 +202,9 @@ static func venue_visit_refusal(gs: Node, venue_id: String) -> String:
 		"hours": return Text.say("venue.refuse_hours_weekend" if RunCalendar.in_weekend(gs) else "venue.refuse_hours")
 		"funds": return Text.say("venue.refuse_funds")
 		"xp": return Text.say("venue.refuse_xp")
-	if activity_left_today(gs, str(activity.get("activity_id", ""))) == 0:
-		return Text.say("venue.refuse_limit")
+	var limit := _limit_refusal(gs, str(activity.get("activity_id", "")))
+	if not limit.is_empty():
+		return limit
 	var dealt := venue_day_peek(gs, venue_id)
 	if VenueRules.deals_lines(activity) and not dealt.is_empty() and bool(dealt["dry"]):
 		return Text.say("venue.come_back")
@@ -365,6 +366,18 @@ static func activity_left_today(gs: Node, activity_id: String) -> int:
 	return VenueActivities.left_today(venue_activity(gs, activity_id), gs.venue_activity_log, venue_today(gs))
 
 
+## Times still allowed this week; -1 when there is no weekly limit.
+static func activity_left_this_week(gs: Node, activity_id: String) -> int:
+	return VenueActivities.left_this_week(venue_activity(gs, activity_id), gs.venue_activity_log, venue_today(gs))
+
+
+## Why the activity's own limits stop it now (this week's, then today's); "" when they do not.
+static func _limit_refusal(gs: Node, activity_id: String) -> String:
+	if activity_left_this_week(gs, activity_id) == 0:
+		return Text.say("venue.refuse_week_limit")
+	return Text.say("venue.refuse_limit") if activity_left_today(gs, activity_id) == 0 else ""
+
+
 ## Why an activity cannot be done now, as a sentence; "" when it can.
 static func activity_refusal(gs: Node, activity_id: String) -> String:
 	var activity := venue_activity(gs, activity_id)
@@ -380,8 +393,9 @@ static func activity_refusal(gs: Node, activity_id: String) -> String:
 		VenueRules.WEEK_FULL: return Text.say("venue.no_hours_weekend" if RunCalendar.in_weekend(gs) else "venue.refuse_week_full")
 	if str(activity.get("kind", "")) == "perform" and stage_performers(gs, venue_id).is_empty():
 		return Text.say("stage.no_performer")
-	if activity_left_today(gs, activity_id) == 0:
-		return Text.say("venue.refuse_limit")
+	var limit := _limit_refusal(gs, activity_id)
+	if not limit.is_empty():
+		return limit
 	if str(activity.get("kind", "")) == "learn":
 		var lesson := int(activity.get("condition_value", 1)) if activity.get("condition_value") != null else 1
 		if activity_times_done(gs, activity_id) > 0:

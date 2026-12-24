@@ -4581,6 +4581,7 @@ Steps 1 and 2 of `design/proposals/ALIGNMENT_BARS_TOKYO_OUTLINE_2026-12-24.md`. 
 - **Trips:** tickets, the flight from the End of Week card, the International page or Sapporo Super Station, a full week in Tokyo, the flight home, and nothing from home reaching the player there.
 - **Tokyo:** four sites with 8 activities, 100 lines and 12 milestones, Ayane Kirihara as a person met there, and a gift hall with eight gifts.
 - **Changed from the package:** the Tokyo ticket no longer says "two hours of sky" (the flight takes 4 hours), and line VL1411 follows the new MO031.
+- **Cameron's answers:** the ticket stays at 120,000円; the register and the tea move the bar once a week each, so the Per Week column of Venue Activities now works.
 - **Fixed:** the milestones of the Cafeteria and the Gardens were never given, because those visits were not counted.
 - **Not yet in:** the Tokyo levels, Ayane as an opponent and visitor, the invitations and trip stories. Pictures still to draw: `OFFICE_TOKYO`, `TOKYO_PARLIAMENT`, `TOKYO_CORRESPONDENTS`, `TOKYO_CAUCUS`, `TOKYO_STATION`, Ayane, the ticket and the eight gifts (the ticket borrows the plane ticket's icon).
 

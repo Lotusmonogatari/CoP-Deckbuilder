@@ -33,6 +33,9 @@ static func card(look: Dictionary, activity: Dictionary, on_do: Callable, on_ope
 		var left := RunVenues.activity_left_today(GameState, id)
 		if left >= 0:
 			column.add_child(_line("ActLeft", Text.say("venue.act_left", {"count": left, "limit": int(activity.get("per_day", 0))})))
+		var left_week := RunVenues.activity_left_this_week(GameState, id)
+		if left_week >= 0:
+			column.add_child(_line("ActLeftWeek", Text.say("venue.act_left_week", {"count": left_week, "limit": int(activity.get("per_week", 0))})))
 		if VenueActivities.has_milestones(DataDB.venue_milestones, id):
 			column.add_child(_line("ActTimes", Text.say("venue.act_times", {"count": RunVenues.activity_times_done(GameState, id)})))
 	var visit := VenueRules.deals_lines(activity)   # a chat or a watch beside other activities (the Tokyo sites): a visit, then its lines

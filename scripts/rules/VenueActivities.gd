@@ -40,10 +40,32 @@ static func left_today(activity: Dictionary, log: Dictionary, today: int) -> int
 	return maxi(0, int(raw) - uses_today(log, str(activity.get("activity_id", "")), today))
 
 
-## The log with one more use today recorded (a new day starts again at 1).
+## The Monday of the week a day number belongs to (its weekend included).
+static func monday_of(day: int) -> int:
+	return day - posmod(day + 3, 7)
+
+
+## How many times the activity was done in the week of `today`.
+static func uses_this_week(log: Dictionary, activity_id: String, today: int) -> int:
+	var entry: Variant = log.get(activity_id)
+	if entry is Dictionary and int((entry as Dictionary).get("week", -1)) == monday_of(today):
+		return int((entry as Dictionary).get("week_count", 0))
+	return 0
+
+
+## Times still allowed this week (the Per Week column); -1 when the activity has no weekly limit.
+static func left_this_week(activity: Dictionary, log: Dictionary, today: int) -> int:
+	var raw: Variant = activity.get("per_week")
+	if raw == null or int(raw) <= 0:
+		return -1
+	return maxi(0, int(raw) - uses_this_week(log, str(activity.get("activity_id", "")), today))
+
+
+## The log with one more use recorded (a new day and a new week start again at 1).
 static func with_use(log: Dictionary, activity_id: String, today: int) -> Dictionary:
 	var next := log.duplicate(true)
-	next[activity_id] = {"day": today, "count": uses_today(log, activity_id, today) + 1}
+	next[activity_id] = {"day": today, "count": uses_today(log, activity_id, today) + 1,
+		"week": monday_of(today), "week_count": uses_this_week(log, activity_id, today) + 1}
 	return next
 
 

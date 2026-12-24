@@ -133,7 +133,7 @@ func test_a_week_abroad_has_enough_to_do_every_day() -> void:
 	for venue: Dictionary in RunVenues.venues_here(GameState):
 		for activity: Dictionary in RunVenues.venue_activities_of(GameState, str(venue["venue_id"])):
 			assert_true(VenueRules.is_built(activity), str(activity["activity_id"]))
-			by_day += int(activity.get("hours", 0)) * int(activity.get("per_day", 0))
+			by_day += int(activity["hours"]) * (int(activity["per_day"]) if activity.get("per_day") != null else 0)
 	assert_gte(by_day, int(RunCalendar.calendar_config(GameState)["workday_hours"]))
 
 
@@ -182,6 +182,21 @@ func test_an_activity_moves_its_bar() -> void:
 		RunMeta._apply_meta_reward(GameState, "Funds", int(activity.get("funds", 0)))
 		assert_true(bool(RunVenues.do_activity(GameState, str(activity["activity_id"]))["ok"]))
 		assert_eq(RunBars.value_of(GameState, str(entry["target"])), before + int(entry["delta"]))
+
+
+func test_what_moves_a_bar_is_limited_by_the_week() -> void:
+	_fly()
+	for activity: Dictionary in DataDB.venue_activities:
+		if not activity.get("bar_effects") is Array:
+			continue
+		var id := str(activity["activity_id"])
+		assert_gt(int(activity.get("per_week") if activity.get("per_week") != null else 0), 0, id + " has a weekly limit")
+		for _i in int(activity["per_week"]):
+			GameState.venue_activity_log = VenueActivities.with_use(GameState.venue_activity_log, id, RunVenues.venue_today(GameState))
+		GameState.spend_hours(int(RunCalendar.calendar_config(GameState)["workday_hours"]))
+		assert_eq(RunVenues.activity_refusal(GameState, id), Text.say("venue.refuse_week_limit"), "the next day is the same week")
+		GameState.calendar = {"week": int(GameState.calendar["week"]) + 1, "phase": WeekCalendar.WORK, "hours": 0}
+		assert_eq(RunVenues.activity_left_this_week(GameState, id), int(activity["per_week"]), "a new week starts again")
 
 
 func test_a_trip_survives_saving() -> void:
