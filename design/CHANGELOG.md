@@ -4480,3 +4480,20 @@ The rates alone barely change how often a fight is won: more attacks mean fewer 
 | Outline | `design/proposals/PROMISES_AND_LAW_RECORDS_OUTLINE_2026-12-24.md`: law records, dinner promises, broken promises, tour hands. Nothing built. The Promise Kept card is held, with its design written down. |
 
 Checks (Quick tier, with every unit test): 3,449 unit tests, none failed, 2 that check nothing; 12 click tests ok; compile check 815 scripts; export and formulas clean; the week report looked at in two styles, the profile and lean screen in one. Not run: the full gate's other click tests and the text sweep.
+
+## Stance screen, week report, law records, promised votes and broken promises (2026-12-24, Cameron)
+
+| Part | What changed |
+|---|---|
+| Stance screen | Party leaders in a sideways row by position (attacking, gaining, neutral), position under each; the two leans below with the player's picture. The stakes and party-position text is gone. |
+| Week report | One block, "Staff Assignment Outcomes", with a sideways row of staff and what each brought in, then the tasks left undone. |
+| Staff profiles | Show every organization a person is close to, at any rank (Marcus Vickers: three). Each moves Loyalty when a bill touches it. |
+| "The" | About 45 sentences put "the" back before names; `{the bill}` does it from now on. |
+| Backings | M16 covers every whip meeting; M30 pays +10,000円 and +15 PC per level won. This replaces the note above that they cover no room. |
+| Library | A record page for every bill passed or failed, with the vote bars as they stood. |
+| Dinner | The promise is a vote on a bill on offer, with Read the Bill above the choices. The vote keeps or breaks it; it costs triple when the campaign season opens first. |
+| Tour | The promise answers one of three local topics; 12 new answers across six topics (drafts). |
+| Broken promises | Four events (EV155 to EV158), three claims (H11 to H13), all drafts. A visit to the Office, or a press conference and an accusation. |
+| Columns | Hosted Events: Promise About. Event Options: Topic. Modifiers: Second Effect Target and Value. Events: four new Triggers. |
+
+Found: eight written law articles (LD170 to LD177) are hidden because their Note begins "Draft"; the made record page stands in for them.

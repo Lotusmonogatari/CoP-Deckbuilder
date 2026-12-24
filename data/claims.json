@@ -935,5 +935,41 @@
     "source": "Blunder!",
     "note": "Claude's draft 2026-12-18; written for AC66's organization (BO10 tastes: rural, protect, humble); Cameron to approve and revise",
     "accuser": null
+  },
+  {
+    "claim_id": "H11",
+    "kind": "Rumor!",
+    "claim_en": "{accuser_full} says people are repeating that {player} made {group} a promise, broke it, and then told them it was never made.",
+    "fits": [
+      "any"
+    ],
+    "target": "Player",
+    "source": "Hand-made",
+    "note": "Claude's draft 2026-12-24; fired by EV155 and EV156 choice C. Accuser blank: the person in the scene says it.",
+    "accuser": null
+  },
+  {
+    "claim_id": "H12",
+    "kind": "Scandal!",
+    "claim_en": "{accuser_full} alleges that {player} promised {group} a vote and then cast it the other way, and has notes of the promise to set beside the public record.",
+    "fits": [
+      "any"
+    ],
+    "target": "Player",
+    "source": "Hand-made",
+    "note": "Claude's draft 2026-12-24; fired by EV157. Accuser blank: the person in the scene says it.",
+    "accuser": null
+  },
+  {
+    "claim_id": "H13",
+    "kind": "Rumor!",
+    "claim_en": "{accuser_full} says people are asking why {player} promised {group} a vote and was nowhere in the count when it was called.",
+    "fits": [
+      "any"
+    ],
+    "target": "Player",
+    "source": "Hand-made",
+    "note": "Claude's draft 2026-12-24; fired by EV158. Accuser blank: the person in the scene says it.",
+    "accuser": null
   }
 ]

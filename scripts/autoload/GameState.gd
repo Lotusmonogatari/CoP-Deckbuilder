@@ -551,6 +551,9 @@ var last_level_start_refusal := ""
 ## Follow-up events a choice scheduled (2026-10-31): [{event_id, due_at}], each
 ## shown at the first Office visit on or after its time.
 var scheduled_events: Array = []
+
+## The broken promise the event on the Office's card is about (RunBrokenPromises): {org, person, accuser_id, occasion, what}.
+var promise_scene: Dictionary = {}
 var event_roll_due := false
 
 ## A dinner or walking tour in progress (HostedEvent.gd): { hosted_id, org, roster,
@@ -778,7 +781,7 @@ const _SAVED_FIELDS := [
 	"bill_stance", "bill_amendment", "weekly_directive",
 	"patron_requests", "enacted_components", "patron_runtime", "level_visits", "patron_composed", "patron_armed",
 	"bill_assist", "patron_news", "patron_drafts", "draft_counter", "last_draft_at",
-	"promises", "promises_broken_unseen", "promise_serial", "scheduled_events",
+	"promises", "promises_broken_unseen", "promise_serial", "scheduled_events", "promise_scene",
 	"level_clock_started", "pending_trigger_alerts", "office_location", "level_travel",
 ]
 
@@ -1110,6 +1113,7 @@ func _reset_promises_and_counters() -> void:
 	promise_serial = 0
 	level_clock_started = -1
 	scheduled_events = []
+	promise_scene = {}
 	event_roll_due = false
 	last_decay_at = 0
 	booster_moved_in_period = {}

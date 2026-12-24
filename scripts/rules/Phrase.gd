@@ -81,6 +81,11 @@ func _template_for(key: String, values: Dictionary) -> String:
 ## A placeholder with nothing to put in it is LEFT ON SCREEN rather than
 ## blanked, because "You start {count} ahead" is a visible bug somebody will
 ## report, and "You start  ahead" is one nobody notices.
+## Fills a sentence that is a workbook cell of its own (an event's text), with the same slots as a Text row, `{the name}` included.
+func fill_text(template: String, values: Dictionary) -> String:
+	return _fill(template, values, "a workbook cell")
+
+
 func _fill(template: String, values: Dictionary, key: String) -> String:
 	var filled := template
 	for name: String in values.keys():

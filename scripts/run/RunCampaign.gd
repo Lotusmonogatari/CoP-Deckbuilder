@@ -486,7 +486,7 @@ static func _campaign_scene_answered(gs: Node, scene: Dictionary, choice: Dictio
 static func fill_scene_text(gs: Node, event_id: String, text: String) -> String:
 	if not text.contains("{"):
 		return text
-	var out := text
+	var out := RunBrokenPromises.fill(gs, event_id, text)
 	if out.contains("{colleague}"):
 		var scene: Dictionary = RunScenes.decision_scene_of(gs, event_id)
 		var colleague := DataDB.get_opponent(str(gs.scene_colleagues.get(str(scene.get("scene_id", "")), "")))

@@ -746,6 +746,10 @@ static func pay_commitments(gs: Node, list: Array, source: String = "", fallback
 				if terms.has(key) and not terms_given:
 					promise[key] = terms[key]
 			terms_given = true
+			# Who it was promised to, and at which evening: the scene that follows a broken promise shows them.
+			for key: String in ["person", "hosted_id"]:
+				if terms.has(key):
+					promise[key] = terms[key]
 			if not group.is_empty():
 				promise["group"] = group
 			gs.promises.append(promise)

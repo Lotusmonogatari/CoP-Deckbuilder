@@ -1,6 +1,6 @@
 # Promises, broken promises and law records: outline (2026-12-24)
 
-**Nothing here is built.** It turns Cameron's answers of 2026-12-24 into four builds, each waiting for "go". Wording and numbers are drafts.
+**All four builds are done (2026-12-24)**; `design/GAME_SYSTEMS.md` (its last section) says how they work. The Promise Kept card is still held. Cameron's answers: a dinner promise expires when the campaign season officially starts, at a triple penalty; the person who was promised comes to the Office and criticizes the player; a broken vote is attacked at a press conference and becomes an accusation. What follows is the outline as it was approved.
 
 ## Summary
 

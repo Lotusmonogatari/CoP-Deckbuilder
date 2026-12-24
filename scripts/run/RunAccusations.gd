@@ -14,13 +14,16 @@ static func _pool_row(gs: Node, rows: Array, key: String, id: String) -> Diction
 
 ## Queues a hand-made accusation (a Claims row with Source Hand-made): an event choice or a Decision! scene starts it with `accusation:H01` in Activates.
 ## Its Kind and Target come from the row. False when there is no such row.
-static func queue_hand_made_accusation(gs: Node, claim_id: String) -> bool:
+## `accuser_id` names who says it when the row's own Accuser is blank (the person at a broken promise's press conference).
+static func queue_hand_made_accusation(gs: Node, claim_id: String, accuser_id: String = "") -> bool:
 	var claim := _pool_row(gs, DataDB.claims, "claim_id", claim_id)
 	if claim.is_empty() or str(claim.get("source", "")) != Accusations.SOURCE_HAND:
 		return false
 	var kind := Accusations.RUMOR if str(claim.get("kind", "")) == str(Accusations.KIND_WORD[Accusations.RUMOR]) else Accusations.SCANDAL
 	var target := Accusations.TARGET_COLLEAGUE if str(claim.get("target", "")) == "Colleague" else Accusations.TARGET_PLAYER
 	var entry := {"kind": kind, "target": target, "source": "hand", "claim_id": claim_id, "day": RunCampaign.campaign_today(gs)}
+	if not accuser_id.is_empty():
+		entry["accuser_id"] = accuser_id
 	# A claim with an Accuser (a Claims column, 2026-12-15) is always spoken by that person; the draw only fills in who the cell leaves blank.
 	if claim.get("accuser") != null and not str(claim.get("accuser")).strip_edges().is_empty():
 		entry["accuser_id"] = str(claim.get("accuser")).strip_edges()

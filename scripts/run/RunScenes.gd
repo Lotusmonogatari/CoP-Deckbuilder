@@ -305,6 +305,8 @@ static func event_is_answered(gs: Node, event_id: String) -> bool:
 ## The people on a Decision! card, first speaker then second: {id, name, title, face}. Each id may be an opponent, a staff
 ## member or a visitor (the Decision Scenes tab's Speaker columns). With no scene, the event's own speaker (a title lookup), if any.
 static func event_speakers(gs: Node, event_id: String) -> Array:
+	if RunBrokenPromises.is_scene(get_event(gs, event_id)):
+		return RunBrokenPromises.speakers(gs)
 	var scene := decision_scene_of(gs, event_id)
 	var out: Array = []
 	if scene.is_empty():

@@ -36,6 +36,7 @@ static func _break_promise(gs: Node, promise: Dictionary, how: String, announce:
 			RunMeta._under_cause(gs, cause, func() -> void: RunMeta._apply_booster_delta(gs, org, int(price["standing"])))
 		if int(price["reputation"]) != 0:
 			RunMeta._under_cause(gs, cause, func() -> void: RunMeta._apply_meta_reward(gs, "Reputation", int(price["reputation"])))
+	RunBrokenPromises.schedule(gs, promise, how)
 	if announce:
 		gs.promises_broken_unseen.append(promise)
 
@@ -208,6 +209,8 @@ static func take_due_followup(gs: Node) -> String:
 			if not Offices.is_here(RunScenes.get_event(gs, str(entry.get("event_id", ""))).get("location"), gs.office_location):
 				continue
 			gs.scheduled_events.erase(entry)
+			if entry.has("promise"):
+				gs.promise_scene = entry["promise"]
 			return str(entry.get("event_id", ""))
 	return ""
 

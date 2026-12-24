@@ -12,6 +12,8 @@ const CARD_MARGIN := 40.0
 const MIN_BODY := 160.0
 
 var _look: Dictionary
+## How many more times the card measures itself (its second pass sees the first one's wrapping).
+var _fit_passes := 0
 var _scroll: ScrollContainer
 var _body: VBoxContainer
 var _foot: Container
@@ -130,19 +132,30 @@ func lend(button: Button, primary: bool) -> void:
 ## The body takes the height its content needs, up to most of the screen: a container does not size a scroll area to its
 ## content, so without this the card would collapse to its header and foot.
 func _fit() -> void:
-	if not is_inside_tree():
+	_fit_passes = 2
+	_fit_next_frame()
+
+
+## Waits by a one-time signal, not an await: a card closed within the frame simply drops it (an await would come back to a card that is gone).
+func _fit_next_frame() -> void:
+	if is_inside_tree() and not get_tree().process_frame.is_connected(_fit_pass):
+		get_tree().process_frame.connect(_fit_pass, CONNECT_ONE_SHOT)
+
+
+func _fit_pass() -> void:
+	if not is_inside_tree() or _scroll == null:
 		return
-	for pass_number in 2:
-		await get_tree().process_frame
-		if not is_inside_tree() or _scroll == null:
-			return
-		# What the rest of the card takes (tag, title, buttons, padding) comes off the screen first, so a tall foot at Large text
-		# on a short screen still fits: the story scrolls, the choices never leave the screen (text sweep, 2026-11-20).
-		_scroll.custom_minimum_size.y = 0.0
-		var chrome := get_combined_minimum_size().y
-		var room := get_viewport_rect().size.y - 2.0 * CARD_MARGIN - chrome
-		_scroll.custom_minimum_size.y = minf(_body.get_combined_minimum_size().y, maxf(room, MIN_BODY))
-	_comfort_fit()
+	# What the rest of the card takes (tag, title, buttons, padding) comes off the screen first, so a tall foot at Large text
+	# on a short screen still fits: the story scrolls, the choices never leave the screen (text sweep, 2026-11-20).
+	_scroll.custom_minimum_size.y = 0.0
+	var chrome := get_combined_minimum_size().y
+	var room := get_viewport_rect().size.y - 2.0 * CARD_MARGIN - chrome
+	_scroll.custom_minimum_size.y = minf(_body.get_combined_minimum_size().y, maxf(room, MIN_BODY))
+	_fit_passes -= 1
+	if _fit_passes > 0:
+		_fit_next_frame()
+	else:
+		_comfort_fit()
 
 
 ## A card that uses well under the room it has raises its body text in steps and keeps the largest that fits without scrolling (ComfortFit).

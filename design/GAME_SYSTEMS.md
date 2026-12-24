@@ -149,7 +149,7 @@ The Sanban tab's "low/high threshold consequence" notes (for example "LV10 canno
 | **Unlocked levels** | Spend XP; many early levels are free | Which levels can be played | Price depends on the researcher's rank |
 | **Laws** (Legislative Work) | Floor votes | Each law's effects pay once, and some pay again at the end of every later level | Permanent |
 | **Cosmetic packages** (9) | Funds or XP | An outfit, an Office background, music, a calendar style, a UI style (Yezo Office, Broadcast, Woodblock) | Decorative only; one equipped per slot. **UI styles** (P9, 2026-11-17; changed 2026-11-21): all three are packages priced in the workbook (1 XP each). The style picked on the New Game screen is owned free; the other two are bought in the Marketplace. Until a pick exists (the New Game screens, the loading screen, a run or save with no pick) the Rules tab's `default_ui_style` shows, **Woodblock**, and a run or save with no pick is given it free (`GameState.grant_default_ui_style`). Yezo Office is the old Living Office, renamed. A style changes look and arrangement only; no rule, number or Text row depends on it, and the card fronts and backs are the same in every style. The choice is saved with the run in `active_cosmetics["ui_style"]` |
-| **Promises** | Choices that promise an item or hours later | Owed from the Promises panel; kept ones earn standing | Deadline 48 hours by default (scaled by pressure); a promise made in a level starts counting when the level ends, and the clock runs through every level |
+| **Promises** | Choices that promise an item or hours later | Owed from the Promises panel; kept ones earn standing | Deadline 48 hours by default (scaled by pressure); a promise made in a level starts counting when the level ends, and the clock runs through every level. A **promised vote** has no hours: the vote settles it (2026-12-24, end of this file) |
 
 ## 5. Where the player chooses
 
@@ -323,6 +323,7 @@ Everything below lives in the autoload `GameState`. **Saved** means it is in `_S
 | `staff_hired`, `staff_fired`, `staff_recruitment_tier` | Who is hired at what rank; who was fired; how many recruitment tiers are open | yes |
 | `owned_cosmetic_packages`, `active_cosmetics` | Bought packages; the one equipped per slot | yes |
 | `promises`, `promises_broken_unseen`, `promise_serial` | Owed promises; broken ones the Office has not yet announced; id counter | yes |
+| `promise_scene` | The broken promise that the event card on screen is about: organization, person, occasion, words | yes |
 
 **Staff and items (2026-11-16)**
 
@@ -524,7 +525,7 @@ Step out and a 1-hour venue activity use the hours of the phase the player is in
 | Area | Rule now |
 |---|---|
 | Percentage rooms | Every room whose Bar value is Percentage is a **100-point** bar (the exporter refuses another Bar max), so "35%" is 35 points and a "Gain 5" card moves it 5%. The 33 rooms that were 50 points were changed to 100 by raising Bar max only, so they are easier (see "Units on the bar", section 7). |
-| Hosted events | The last step (the promises) is a pool: **8 of the event's promise rows are offered at random** (Balance `Hosted: Promises Shown`), always with "Promise only to keep listening". The District Walking Tour has 14 promises, the Dinner 9. |
+| Hosted events | The last step (the promises) is a pool: **8 of the event's promise rows are offered at random** (Balance `Hosted: Promises Shown`), always with "Promise only to keep listening". The District Walking Tour has 14 promises, the Dinner 9. **Since 2026-12-24 this pool is the fallback**: the Dinner promises a vote on a bill and the Tour an answer to a local topic (end of this file). |
 | Venue milestones | A milestone's text and reward come on **their own card** after the person's card or the activity's result; Catch Up on Paperwork now tells its milestones too. |
 | The Office buttons | In Woodblock and Broadcast, End the Work Week, Step out and Catch Up on Paperwork are tiles in the same grid as the other buttons; the Promises tile stays, greyed "none owed", when nothing is owed. The calendar square keeps its weekday row. |
 | The Events screen | Carries the party whip's Directive for the week: the whip, the direction, the goal and "Current change: +N", the live movement of that organization's standing. |
@@ -575,3 +576,15 @@ Optional **Event Choices** columns (Cameron, 2026-12-17; rules in `scripts/rules
 - **The staff's work is told once a week.** Days still settle one by one (and still count at once), but the daily pop-up is gone: `StaffWeek` adds the days up and the new week's report shows what was left undone, what changed, what each person did, and how the week's bills (and any law with a Staff Loyalty cell) moved Loyalty.
 - **Bonuses find rooms by type** (`RoomTargets`). A backing's Effect Target or an awareness effect's Target is `TYPE:Town Hall`, `COMMITTEE:Finance` or a stage ID. Every battle room has a **Stage Type**, and a Committee room its **Committee**.
 - **Dates** (`DateWindow`). Activation Duration (`YY.MM.DD to YY.MM.DD`) now holds for events of every Trigger, for a follow-up Decision! scene (on its event's row) and for levels. Before its window a follow-up waits; after it, it never comes.
+
+## Promises about bills and topics, broken promises, law records, the stance screen (2026-12-24, Cameron)
+
+- **The dinner's promise is a vote.** The last step offers up to 3 bills on offer (`RunHosted.subjects`; the first is one a guest has a stake in), then the bill with **Read the Bill**, who is for and against it, and Aye or Nay. Guests whose organization is on that side are pleased, those on the other side are not. It is owed to the pleased organization on that side. With no bill on offer the older promises come back.
+- **The player's own vote settles it** (`RunPromises.vote_cast`, called by `RunParties.record_floor_vote`, and by `record_absent_vote_if_lost_act` when the vote was never reached). As promised: kept (+2 standing). The other way, abstaining or missing the vote: broken (-5 standing, -2 Reputation). It has no hour deadline, but it **runs out the day the next campaign season opens** (`campaign_open_date`), at three times the price (Balance `Promise: Expired Multiplier`). The Promises list, the stance screen, the vote screen and the vote's result all say so.
+- **The tour's promise answers a local topic.** Event Options' **Topic** column groups promises by topic; the last step offers 3 topics, then the topic's page and its answers. Still one hour within 48.
+- **A broken promise is answered** (`RunBrokenPromises`). Events with one of four Triggers: **Promise Late** and **Promise Expired** bring the person who was promised to the Office (4 hours later); **Promise Voted Against** and **Promise Not Voted** are a press conference by the organization's spokesperson (1 hour later), and every choice there lodges an accusation from the same person. A promise made to no organization is not answered.
+- **Law records** (`LawRecord`, `LawRecordView`). The Library has a page for every bill decided in the run: what it does, the case for and against, the result with the three vote bars as they stood by party, and how it was received. A bill whose vote was missed shows the player among the abstentions. An older save has totals only.
+- **The stance screen** (`PartyLeaderStrip`) shows the party leaders in a sideways row, attacking when their party opposes the bill, gaining when it supports or sponsors it, neutral when undecided, with the position under each; below are the two lean choices, each with the player's own picture.
+- **The week report** has one block, **Staff Assignment Outcomes**: the people in a sideways row, what each brought in, then the tasks left undone and what they cost.
+- **"The" before names.** A Text row writes `{the bill}` or `{The party}` where a name needs "the"; the names that take none are in the row `grammar.names_without_the`.
+- **Two backings.** M16 covers every Whip Meeting; M30 pays +10,000円 and +15 PC when a level is won (a backing may have a **Second Effect**).

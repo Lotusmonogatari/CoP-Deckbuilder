@@ -3932,8 +3932,13 @@ def validate(data, report):
     for row in data.get("events", []):
         eid = row["event_id"]
         event_ids.add(eid)
-        if row["trigger"] not in ("Buyable", "Random", "Dated", "Followup", "Train", "Campaign"):
-            report.error("Events", f"{eid} has Trigger '{row['trigger']}' — expected Buyable, Random, Dated, Followup, Train or Campaign")
+        if row["trigger"] not in ("Buyable", "Random", "Dated", "Followup", "Train", "Campaign", *PROMISE_TRIGGERS):
+            report.error("Events", f"{eid} has Trigger '{row['trigger']}' — expected Buyable, Random, Dated, Followup, Train, Campaign or {', '.join(PROMISE_TRIGGERS)}")
+        # A broken promise's scene is filled from the promise (RunBrokenPromises.fill); no other event has these words to give.
+        texts = [str(row.get("flavor") or "")] + [str(c.get(k) or "") for c in data.get("event_choices", []) if c["event_id"] == eid for k in ("choice_text", "result_text")]
+        slots = {m for t in texts for m in re.findall(r"\{(?:[Tt]he )?([a-z_]+)\}", t)}
+        for slot in sorted(slots & PROMISE_SLOTS if row["trigger"] not in PROMISE_TRIGGERS else slots - PROMISE_SLOTS):
+            report.error("Events", f"{eid} uses {{{slot}}}, which an event with Trigger '{row['trigger']}' cannot fill")
         if row["trigger"] == "Dated":
             ok_date = False
             try:
@@ -5027,6 +5032,9 @@ def check_election_cycles(data, report):
 ACCUSER_GENDERS = ("Male", "Female")   # blank reads they/their/them
 CLAIM_KINDS = ("Rumor!", "Scandal!")
 CLAIM_TARGETS = ("Player", "Colleague", "Either")
+# The events that answer a broken promise (2026-12-24, Cameron), and the words they may use.
+PROMISE_TRIGGERS = ("Promise Late", "Promise Expired", "Promise Voted Against", "Promise Not Voted")
+PROMISE_SLOTS = {"person", "organization", "promise", "occasion"}
 CLAIM_SOURCES = ("Blunder!", "Hand-made")
 # The accuser's pronouns (they, their, them, themself, and the capitalized They, Their, Them) follow the Gender column (2026-12-13).
 CLAIM_SLOTS = {"player", "accuser", "accuser_title", "group", "accuser_full", "outlet", "colleague",
@@ -5657,6 +5665,9 @@ def check_followups(data, report):
             elif str(event.get("trigger")) != "Followup":
                 report.error(where, f"Followup names {entry.get('event_id')}, whose Trigger is not Followup")
     scene_events = {str(s.get("event_id")) for s in data.get("decision_scenes", [])}
+    for trigger in PROMISE_TRIGGERS:
+        if data.get("events") and not any(e.get("trigger") == trigger for e in events.values()):
+            report.warn("Events", f"no event has Trigger '{trigger}', so that broken promise has no scene")
     for event_id, event in events.items():
         if str(event.get("trigger")) == "Followup" and event_id not in named and event_id not in scene_events:
             report.warn("Events", f"{event_id} is a Followup event that no choice schedules")

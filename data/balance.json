@@ -509,5 +509,7 @@
   "hosted_event_promise_subjects_shown": 3,
   "hosted_event_vote_promise_reaction": 2,
   "promise_expired_multiplier": 3,
+  "promise_visit_scene_delay": 4,
+  "promise_press_scene_delay": 1,
   "xp_tiers": {}
 }

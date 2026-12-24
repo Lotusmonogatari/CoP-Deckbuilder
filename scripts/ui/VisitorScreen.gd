@@ -242,10 +242,12 @@ func _on_choice(letter: String) -> void:
 	var question := engine.current_question()
 	var kept_text: Variant = question.get("promise_kept_text_" + letter.to_lower())
 	var commitments := Commitments.of(question, "commitment_" + letter.to_lower())
+	var visitor_here := engine.current_visitor()
 	var paid := RunInventory.pay_commitments(GameState, commitments,
 		str(engine.current_visitor().get("name_en", "")),
 		GameState._first_pleased_org(question.get("effects_" + letter.to_lower())),
-		{"kept_text": str(kept_text)} if kept_text != null and not str(kept_text).is_empty() else {})
+		{"person": {"id": str(visitor_here.get("visitor_id", "")), "name": str(visitor_here.get("name_en", "")), "title": str(visitor_here.get("title", ""))}}.merged(
+			{"kept_text": str(kept_text)} if kept_text != null and not str(kept_text).is_empty() else {}))
 	_show_commit_note(RunInventory.commitment_note(GameState, commitments, paid))
 	var result := engine.answer(letter)
 	var correct := bool(result.get("correct", false))

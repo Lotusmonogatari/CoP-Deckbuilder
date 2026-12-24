@@ -370,3 +370,9 @@ Cameron approved removing superseded papers (and, later that day, the unreferenc
 | Candidate | Why |
 |---|---|
 | `StaffAssignmentsView.report_rows` and Text rows `assign.report_*`, `dayreport.changed_heading`, `dayreport.change_line`, `dayreport.cause` | The staff's work is now told once, in the new week's report (`StaffWeekReportView`). Only an old test still calls `report_rows`. Not deleted; for Cameron's say-so. |
+
+## The stance screen's old text (2026-12-24)
+
+| Candidate | Why |
+|---|---|
+| Text rows `level_intro.bill_proponent`, `level_intro.party_*`, `level_intro.stakes`, `level_intro.stakes_topic` | The leaders' row now says each party's position, and the text about each stage won was removed at Cameron's request; nothing asks for them |

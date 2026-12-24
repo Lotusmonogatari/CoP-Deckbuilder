@@ -1568,6 +1568,8 @@ func _moved_speaker() -> Dictionary:
 
 ## The kind tag of an event's pop-up card: DECISION! for the calendar's own events, SOMETHING COMES UP for the rest.
 func _event_tag(event: Dictionary) -> String:
+	if RunBrokenPromises.is_scene(event):
+		return Text.say("popup.tag_broken")
 	if _is_campaign_moment(event):
 		return Text.say("campaign.card_label")
 	return Text.say("popup.tag_decision" if _is_decision(event) else "popup.tag_scenario")
@@ -1580,6 +1582,8 @@ func _is_campaign_moment(event: Dictionary) -> bool:
 
 ## Red for a calendar event (the spec's alarm colour), the accent for the rest.
 func _event_tag_kind(event: Dictionary) -> String:
+	if RunBrokenPromises.is_scene(event):
+		return PopupCardStyles.ALARM
 	if _is_campaign_moment(event):
 		return PopupCardStyles.GOOD
 	return PopupCardStyles.ALARM if _is_decision(event) else PopupCardStyles.ACCENT
@@ -1602,7 +1606,7 @@ func _present_event(event_id: String, arrived: bool, keep_picture: bool = false)
 	var picture := _pick_event_picture(event_id, event, scene, keep_picture)
 	_event_pictures[event_id] = picture
 	var is_dated_or_scene := str(event.get("trigger", "")) == "Dated" or not scene.is_empty()
-	var speakers := RunScenes.event_speakers(GameState, event_id) if is_dated_or_scene else []
+	var speakers := RunScenes.event_speakers(GameState, event_id) if is_dated_or_scene or RunBrokenPromises.is_scene(event) else []
 	var stage_set := _add_event_picture(rows, picture, speakers)
 	_add_event_heading(rows, event, speakers, stage_set, is_dated_or_scene, arrived)
 	rows.append(UiKit.line(RunCampaign.fill_scene_text(GameState, event_id, str(event.get("flavor", "")))))
@@ -1654,7 +1658,9 @@ func _add_event_picture(rows: Array[Control], picture: String, speakers: Array) 
 ## The small line over the story: the date, a follow-up, a train or an arrival; and a scene's speakers.
 func _add_event_heading(rows: Array[Control], event: Dictionary, speakers: Array, stage_set: Control,
 		is_dated_or_scene: bool, arrived: bool) -> void:
-	if is_dated_or_scene:
+	if RunBrokenPromises.is_scene(event):
+		_add_event_speakers(rows, speakers, stage_set)
+	elif is_dated_or_scene:
 		if str(event.get("trigger", "")) == "Dated":
 			rows.append(UiKit.line(Text.say("event.heading_dated", {"date": _event_date_label(str(event.get("on_date", "")))}), "SmallLabel"))
 		if not speakers.is_empty():
@@ -1703,7 +1709,7 @@ func _add_event_facts(rows: Array[Control], event_id: String, event: Dictionary,
 				"vote": Text.say("whip.aye" if asked == WhipPick.YES else "whip.nay"),
 				"bill": str(RunScenes.whip_bill_of(GameState, scene).get("bill_name", ""))}), "SmallLabel"))
 	# The organizations that lead the event, with their icons (Lead Organizations column; at most two).
-	for lead_id: String in EventLeads.of(event):
+	for lead_id: String in ([str(GameState.promise_scene.get("org", ""))] if RunBrokenPromises.is_scene(event) else EventLeads.of(event)):
 		var lead_name := str(DataDB.get_booster(lead_id).get("name_en", ""))
 		if not lead_name.is_empty():
 			var lead_row := _with_booster_icon(lead_id, UiKit.line(lead_name))

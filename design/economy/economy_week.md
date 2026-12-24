@@ -110,7 +110,7 @@ The dues limit (`dues_limit_cap_percent` of the Funds cap: 90,000円 at the star
 
 Balance and Rules rows whose key is named in no catalog row's Amount, Caps, Inputs, Source or Difficulty (a warning, not a failure). 81 presentation levers (images, scrolling, cue timing, colours and the like) are left out of this list.
 
-338 levers in 79 groups (by the first word of the key):
+343 levers in 79 groups (by the first word of the key):
 
 - **accusation** (1): `accusation_triggers`
 - **amendment** (4): `amendment_carried_organization_move`, `amendment_law_effect`, `amendment_reaction`, `amendment_tabled_organization_move`
@@ -141,7 +141,7 @@ Balance and Rules rows whose key is named in no catalog row's Amount, Caps, Inpu
 - **exhaustion** (2): `exhaustion_energy_lost`, `exhaustion_overtime_hours`
 - **guard** (1): `guard_cap`
 - **hand** (1): `hand_card_overlap_percent`
-- **hosted** (10): `hosted_awareness_divisor`, `hosted_awareness_max`, `hosted_awareness_min`, `hosted_bad_evening_net`, `hosted_event_own_organization_guest_percent`, `hosted_good_evening_net`, `hosted_org_standing_cap`, `hosted_patron_weight`, `hosted_promises_shown`, `hosted_roster_size`
+- **hosted** (12): `hosted_awareness_divisor`, `hosted_awareness_max`, `hosted_awareness_min`, `hosted_bad_evening_net`, `hosted_event_own_organization_guest_percent`, `hosted_event_promise_subjects_shown`, `hosted_event_vote_promise_reaction`, `hosted_good_evening_net`, `hosted_org_standing_cap`, `hosted_patron_weight`, `hosted_promises_shown`, `hosted_roster_size`
 - **keep** (1): `keep_in_touch_step_xp`
 - **late** (3): `late_level_moves_caucus_percent`, `late_level_moves_press_room_percent`, `late_level_moves_survival_room_percent`
 - **law** (2): `law_lean_party_tier_fail_delta`, `law_lean_party_tier_pass_delta`
@@ -158,7 +158,7 @@ Balance and Rules rows whose key is named in no catalog row's Amount, Caps, Inpu
 - **pep** (1): `pep_talk_cost_multiplier`
 - **poll** (6): `poll_every_weeks_building`, `poll_every_weeks_late`, `poll_margin_building`, `poll_margin_campaign`, `poll_margin_final`, `poll_margin_mustering`
 - **press** (3): `press_flash_seconds`, `press_flash_strength`, `press_answer_timer`
-- **promise** (1): `promise_default_deadline_hours`
+- **promise** (4): `promise_default_deadline_hours`, `promise_expired_multiplier`, `promise_press_scene_delay`, `promise_visit_scene_delay`
 - **questions** (1): `questions_own_share_percent`
 - **report** (7): `report_action_log_length`, `report_enabled`, `report_hold_fingers`, `report_hold_seconds`, `report_layout_watch`, `report_max_paste_characters`, `report_max_saved`
 - **research** (2): `research_assistant_briefing_hours`, `research_assistant_briefing_xp`

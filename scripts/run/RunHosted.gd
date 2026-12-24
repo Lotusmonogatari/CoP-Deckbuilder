@@ -193,9 +193,10 @@ static func finish(gs: Node) -> Dictionary:
 	gs.spend_hours(hours)
 	# What the picks cost or owe (Event Options' Commitment, 2026-10-31): step
 	# 3's promise is owed to the guest organization the evening pleased most.
+	var owed_to := HostedEvent.most_pleased(total["org_deltas"], org)
 	var lines: Array = RunInventory.pay_commitments(gs, commitments(session),
 		str(get_hosted_event(str(session["hosted_id"])).get("title", "")),
-		HostedEvent.most_pleased(total["org_deltas"], org), promise_terms(session))
+		owed_to, promise_terms(session).merged(_made_with(session, owed_to)))
 	if session.has("vote_promise"):
 		lines.append(_make_vote_promise(gs, session, total["org_deltas"], org))
 	var revealed: Variant = RunInventory.reveal_by_hosting(gs, org)
@@ -215,8 +216,18 @@ static func _make_vote_promise(gs: Node, session: Dictionary, deltas: Dictionary
 	if owed_to.is_empty():
 		owed_to = HostedEvent.most_pleased(deltas, host_org)
 	var promise := RunPromises.promise_vote(gs, str(wanted["bill_id"]), str(wanted["vote"]), owed_to, str(get_hosted_event(str(session["hosted_id"])).get("title", "")))
-	promise["hosted_id"] = str(session["hosted_id"])
+	promise.merge(_made_with(session, owed_to), true)
 	return Text.say("promise.made_vote", {"who": RunPromises.promise_who(gs, promise), "what": RunPromises.promise_what(gs, promise)})
+
+
+## Where a promise was made and the guest it was made to (the first from that organization), kept on the promise.
+static func _made_with(session: Dictionary, org: String) -> Dictionary:
+	var made := {"hosted_id": str(session["hosted_id"])}
+	for guest: Dictionary in session.get("roster", []):
+		if str(guest.get("org", "")) == org:
+			made["person"] = {"id": str(guest.get("id", "")), "name": str(guest.get("name", "")), "title": str(guest.get("title", ""))}
+			break
+	return made
 
 
 ## The kept line of whichever picked option makes the evening's promise.
