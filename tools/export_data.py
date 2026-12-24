@@ -2084,16 +2084,19 @@ SHEETS = {
             # Higher-tier levels (2026-12-24, Cameron): a range added to the
             # person's own range for that move in a Tier 1 or Tier 2 level
             # (blank or 0 adds nothing), and how often each move comes up
-            # against the others there (blank is 1). LateMoves.gd.
+            # against the others in that tier (blank is 1). LateMoves.gd.
             ("Tier 1 Attack Bonus", "tier_1_attack_bonus", "range"),
             ("Tier 1 Gain Bonus", "tier_1_gain_bonus", "range"),
             ("Tier 1 Guard Bonus", "tier_1_guard_bonus", "range"),
             ("Tier 2 Attack Bonus", "tier_2_attack_bonus", "range"),
             ("Tier 2 Gain Bonus", "tier_2_gain_bonus", "range"),
             ("Tier 2 Guard Bonus", "tier_2_guard_bonus", "range"),
-            ("Attack Rate", "attack_rate", "num"),
-            ("Gain Rate", "gain_rate", "num"),
-            ("Guard Rate", "guard_rate", "num"),
+            ("Tier 1 Attack Rate", "tier_1_attack_rate", "num"),
+            ("Tier 1 Gain Rate", "tier_1_gain_rate", "num"),
+            ("Tier 1 Guard Rate", "tier_1_guard_rate", "num"),
+            ("Tier 2 Attack Rate", "tier_2_attack_rate", "num"),
+            ("Tier 2 Gain Rate", "tier_2_gain_rate", "num"),
+            ("Tier 2 Guard Rate", "tier_2_guard_rate", "num"),
         ],
     },
     # Levels replace what used to be called "Modules" — Cameron's term for a
@@ -3350,12 +3353,12 @@ def validate(data, report):
                 bonus = opp.get(f"tier_{tier}_{word}_bonus")
                 if bonus and (bonus["min"] < 0 or bonus["max"] < bonus["min"]):
                     report.error("opponents", f"{opp['opp_id']} Tier {tier} {word.capitalize()} Bonus must be a range from 0 up, smallest first")
-        rates = [opp.get(f"{word}_rate") for word in ("attack", "gain", "guard")]
-        if any(rate is not None and rate < 0 for rate in rates):
-            report.error("opponents", f"{opp['opp_id']} has a move rate below 0")
-        own = [opp.get(f"intent_{word}_range") for word in ("attack", "gain", "block")]
-        if any(own) and not any(o and (r is None or r > 0) for o, r in zip(own, rates)):
-            report.error("opponents", f"{opp['opp_id']} would never move in a higher-tier level: every move they make has a rate of 0")
+            rates = [opp.get(f"tier_{tier}_{word}_rate") for word in ("attack", "gain", "guard")]
+            if any(rate is not None and rate < 0 for rate in rates):
+                report.error("opponents", f"{opp['opp_id']} has a Tier {tier} move rate below 0")
+            own = [opp.get(f"intent_{word}_range") for word in ("attack", "gain", "block")]
+            if any(own) and not any(o and (r is None or r > 0) for o, r in zip(own, rates)):
+                report.error("opponents", f"{opp['opp_id']} would never move in a Tier {tier} level: every move they make has a rate of 0")
 
     # --- boosters ----------------------------------------------------------
     for booster in data["boosters"]:

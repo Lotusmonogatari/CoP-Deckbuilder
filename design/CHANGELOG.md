@@ -4449,3 +4449,11 @@ Fights won in 100, average of eleven kinds of room, PC02, a deck chosen for the 
 | Tier 2, Political Pressure Harder | 37 | 56 | 71 | 85 |
 
 The rates alone barely change how often a fight is won: more attacks mean fewer gains. The bonuses do the work. The press conference is the hardest room in Tier 2 (37 / 40 / 45 / 55).
+
+## 2026-12-24: Move rates for each tier, and a Tier 1 warning
+
+| What | Detail |
+|---|---|
+| **Opponents tab** | The three Rate columns became six. **Tier 2** keeps Attack 3, Gain 2, Guard 1.5. **Tier 1** is Attack 1.5, Gain 3, Guard 2: 3 attacks, 6 gains and 4 guards in every 13 moves. The bonuses are unchanged. |
+| **Briefing** | Tier 1 and Tier 2 levels each have their own warning, in Cameron's words (`briefing.late_moves_tier_1`, `briefing.late_moves_tier_2`). |
+| **Measured, Tier 1** | Fights won in 100, average of eleven kinds of room: 69 / 84 / 90 / 96 (starting cards / +4 / +8 / +16), against 67 / 83 / 89 / 95 with the old rates. The Tier 1 press conference is easier (74 / 78 / 77 / 77, was 49 / 51 / 60 / 63), because fewer attacks reach the player there. |

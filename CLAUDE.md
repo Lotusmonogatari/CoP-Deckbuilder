@@ -254,3 +254,4 @@ How the code is organised (autoloads, the rules-versus-screens split, the battle
 - Card-safety test (no card lost, same dice same fight), and how hard every room is: `design/review/ROOM_DIFFICULTY_2026-12-24.md` (2026-12-24; branch `claude/clever-goodall-aagrc8`)
 - Harder late levels: an outline with measured numbers (proposal only); the TV debates and LV128 stay as they are (2026-12-24, Cameron; branch `claude/clever-goodall-aagrc8`)
 - Harder late levels built: Tier 1 and Tier 2 bonuses and move rates in nine Opponents-tab columns (2026-12-24, Cameron; branch `claude/clever-goodall-aagrc8`)
+- Separate Tier 1 and Tier 2 move rates (Tier 1 opponents mostly gain, Tier 2 mostly attack) and a briefing warning for each tier (2026-12-24, Cameron; branch `claude/clever-goodall-aagrc8`)

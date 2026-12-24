@@ -168,15 +168,20 @@ static func _title_row(view: Dictionary, look: Dictionary) -> Control:
 			LevelBriefingStyles.SIZE_SMALL + 1.0, look["on_ground_muted"], false)
 		travel.name = "TravelIncluded"
 		text.add_child(travel)
-	# A higher-tier level warns that its opponents push harder before the player goes in (LateMoves, 2026-12-24; Cameron's wording).
+	# A higher-tier level warns that its opponents push harder before the player goes in (LateMoves, 2026-12-24; Cameron's wording, one
+	# for each tier).
 	if bool(view.get("late_moves", false)):
-		var line := _label(Text.say("briefing.late_moves"), LevelBriefingStyles.SIZE_SMALL + 1.0, look["on_ground_muted"], false)
+		var line := _label(late_moves_text(int(view.get("tier", 0))), LevelBriefingStyles.SIZE_SMALL + 1.0, look["on_ground_muted"], false)
 		line.name = "LateMoves"
 		text.add_child(line)
 	var badge := LevelBriefingStyles.hours_badge(look, int(view.get("hours", 0)), bool(view.get("hours_up_to", false)))
 	badge.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
 	row.add_child(badge)
 	return row
+
+
+static func late_moves_text(tier: int) -> String:
+	return Text.say("briefing.late_moves_tier_1") if tier == 1 else Text.say("briefing.late_moves_tier_2")
 
 
 ## "Travel by": one button for each way to pay for a mixed level's trips (the rail pass, a paid ticket, this

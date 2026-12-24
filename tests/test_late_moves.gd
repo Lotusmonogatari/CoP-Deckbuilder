@@ -6,7 +6,7 @@ const USUAL := [["attack", 1, 3], ["gain", 2, 4], ["block", 0, 2]]
 
 func _person(over: Dictionary = {}) -> Dictionary:
 	var person := {"tier_1_attack_bonus": {"min": 1, "max": 3}, "tier_2_attack_bonus": {"min": 3, "max": 5}, "tier_2_gain_bonus": {"min": 2, "max": 2},
-		"tier_2_guard_bonus": null, "attack_rate": null, "gain_rate": null, "guard_rate": null}
+		"tier_2_guard_bonus": null, "tier_1_attack_rate": null}
 	person.merge(over, true)
 	return person
 
@@ -20,7 +20,7 @@ func _balance(press: int, caucus: int, survival: int) -> Dictionary:
 
 
 func test_a_tier_0_level_changes_nothing() -> void:
-	assert_eq(LateMoves.pattern(USUAL, _person({"attack_rate": 3.0}), 0, 100), USUAL)
+	assert_eq(LateMoves.pattern(USUAL, _person({"tier_1_attack_rate": 3.0, "tier_2_attack_rate": 3.0}), 0, 100), USUAL)
 
 
 func test_each_tier_adds_its_own_range() -> void:
@@ -30,21 +30,29 @@ func test_each_tier_adds_its_own_range() -> void:
 
 func test_a_room_may_take_half_or_none() -> void:
 	assert_eq(LateMoves.pattern(USUAL, _person(), 2, 50)[0], ["attack", 2, 6], "half of 3 to 5 is 1 to 3")
-	assert_eq(LateMoves.pattern(USUAL, _person({"attack_rate": 3.0}), 2, 0), USUAL, "none leaves the rates alone too")
+	assert_eq(LateMoves.pattern(USUAL, _person({"tier_2_attack_rate": 3.0}), 2, 0), USUAL, "none leaves the rates alone too")
 
 
 func test_the_rates_say_how_often_each_move_comes() -> void:
-	var cycle := LateMoves.pattern(USUAL, _person({"attack_rate": 3.0, "gain_rate": 2.0, "guard_rate": 1.5}), 2, 100)
+	var cycle := LateMoves.pattern(USUAL, _person({"tier_2_attack_rate": 3.0, "tier_2_gain_rate": 2.0, "tier_2_guard_rate": 1.5}), 2, 100)
 	assert_eq([_count(cycle, "attack"), _count(cycle, "gain"), _count(cycle, "block")], [6, 4, 3])
 	for i in cycle.size():
 		var three: Array = [cycle[i], cycle[(i + 1) % cycle.size()], cycle[(i + 2) % cycle.size()]]
 		assert_lt(_count(three, "attack"), 3, "attacks are spread out, never three in a row")
 
 
+func test_each_tier_has_its_own_rates() -> void:
+	var person := _person({"tier_1_attack_rate": 1.0, "tier_1_gain_rate": 3.0, "tier_1_guard_rate": 2.0, "tier_2_attack_rate": 2.0})
+	var first := LateMoves.pattern(USUAL, person, 1, 100)
+	assert_eq([_count(first, "attack"), _count(first, "gain"), _count(first, "block")], [1, 3, 2])
+	var second := LateMoves.pattern(USUAL, person, 2, 100)
+	assert_eq([_count(second, "attack"), _count(second, "gain"), _count(second, "block")], [2, 1, 1])
+
+
 func test_a_move_they_never_make_stays_never() -> void:
-	var cycle := LateMoves.pattern([["attack", 1, 2]], _person({"attack_rate": 3.0, "gain_rate": 2.0}), 2, 100)
+	var cycle := LateMoves.pattern([["attack", 1, 2]], _person({"tier_2_attack_rate": 3.0, "tier_2_gain_rate": 2.0}), 2, 100)
 	assert_eq(cycle, [["attack", 4, 7]])
-	assert_eq(_count(LateMoves.pattern(USUAL, _person({"guard_rate": 0.0}), 1, 100), "block"), 0, "a rate of 0 is never")
+	assert_eq(_count(LateMoves.pattern(USUAL, _person({"tier_1_guard_rate": 0.0}), 1, 100), "block"), 0, "a rate of 0 is never")
 
 
 func test_which_rooms_take_a_share() -> void:
@@ -90,6 +98,12 @@ func test_the_briefing_warns_only_where_it_is_true() -> void:
 		elif view["late_moves"]:
 			warned += 1
 	assert_gt(warned, 0, "some higher-tier level warns the player")
+
+
+func test_each_tier_has_its_own_warning() -> void:
+	assert_eq(LevelBriefingView.late_moves_text(1), Text.say("briefing.late_moves_tier_1"))
+	assert_eq(LevelBriefingView.late_moves_text(2), Text.say("briefing.late_moves_tier_2"))
+	assert_ne(LevelBriefingView.late_moves_text(1), LevelBriefingView.late_moves_text(2))
 
 
 func test_the_warning_follows_the_columns() -> void:

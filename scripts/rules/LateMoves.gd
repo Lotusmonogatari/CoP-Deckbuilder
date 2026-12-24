@@ -5,8 +5,8 @@ class_name LateMoves
 ##
 ##   Tier 1 / Tier 2  Attack, Gain and Guard Bonus   a range ADDED to that person's own range for the move. Own Attack 1-3 with a
 ##                                                   Tier 2 Attack Bonus of 3-5 attacks for 4 to 8 in a Tier 2 level.
-##   Attack, Gain and Guard Rate                     how often each move comes up, against the others. 3, 2 and 1.5 means six Attacks and
-##                                                   four Gains to every three Guards, spread evenly through the cycle.
+##   Tier 1 / Tier 2  Attack, Gain and Guard Rate    how often each move comes up in that tier, against the others. 3, 2 and 1.5 means six
+##                                                   Attacks and four Gains to every three Guards, spread evenly through the cycle.
 ##
 ## A Tier 0 level uses neither. An opponent still makes one move a turn, and a move the person never makes (their own range is blank or 0)
 ## stays never. Some rooms take only a share of the bonus (Balance: Late Level Moves), because they are tight already; a share of 0 leaves the
@@ -25,7 +25,7 @@ static func pattern(usual: Array, person: Dictionary, tier: int, share_percent: 
 	for move: Array in usual:
 		var bonus := bonus_of(person, tier, _column_word(str(move[0])), share_percent)
 		moves.append([move[0], int(move[1]) + bonus.x, int(move[-1]) + bonus.y])
-		rates.append(rate_of(person, _column_word(str(move[0]))))
+		rates.append(rate_of(person, tier, _column_word(str(move[0]))))
 	return _spread(moves, rates)
 
 
@@ -39,12 +39,12 @@ static func bonus_of(person: Dictionary, tier: int, word: String, share_percent:
 
 
 ## How often a move comes up against the others. A blank cell is 1.
-static func rate_of(person: Dictionary, word: String) -> float:
-	var raw: Variant = person.get("%s_rate" % word)
+static func rate_of(person: Dictionary, tier: int, word: String) -> float:
+	var raw: Variant = person.get("tier_%d_%s_rate" % [tier, word])
 	return 1.0 if raw == null else maxf(float(raw), 0.0)
 
 
-## True when anyone in `stages` (a level's rooms, their people seated) makes stronger or more frequent attacks than usual there: the level
+## True when anyone in `stages` (a level's rooms, their people seated) makes stronger moves there, or attacks or gains more often than they guard: the level
 ## briefing then warns the player.
 static func any_stronger(stages: Array, balance: Dictionary) -> bool:
 	for stage: Dictionary in stages:
@@ -56,7 +56,7 @@ static func any_stronger(stages: Array, balance: Dictionary) -> bool:
 			for word: String in ["attack", "gain", "guard"]:
 				if bonus_of(person, tier, word, share).y > 0:
 					return true
-			if rate_of(person, "attack") > maxf(rate_of(person, "gain"), rate_of(person, "guard")):
+			if maxf(rate_of(person, tier, "attack"), rate_of(person, tier, "gain")) > rate_of(person, tier, "guard"):
 				return true
 	return false
 

@@ -94,9 +94,12 @@
     },
     "tier_2_gain_bonus": null,
     "tier_2_guard_bonus": null,
-    "attack_rate": 3.0,
-    "gain_rate": null,
-    "guard_rate": null
+    "tier_1_attack_rate": 1.5,
+    "tier_1_gain_rate": null,
+    "tier_1_guard_rate": null,
+    "tier_2_attack_rate": 3.0,
+    "tier_2_gain_rate": null,
+    "tier_2_guard_rate": null
   },
   {
     "opp_id": "OP67",
@@ -251,9 +254,12 @@
       "min": 0,
       "max": 2
     },
-    "attack_rate": 3.0,
-    "gain_rate": 2.0,
-    "guard_rate": 1.5
+    "tier_1_attack_rate": 1.5,
+    "tier_1_gain_rate": 3.0,
+    "tier_1_guard_rate": 2.0,
+    "tier_2_attack_rate": 3.0,
+    "tier_2_gain_rate": 2.0,
+    "tier_2_guard_rate": 1.5
   },
   {
     "opp_id": "OP80",
@@ -364,9 +370,12 @@
       "min": 0,
       "max": 2
     },
-    "attack_rate": 3.0,
-    "gain_rate": 2.0,
-    "guard_rate": 1.5
+    "tier_1_attack_rate": 1.5,
+    "tier_1_gain_rate": 3.0,
+    "tier_1_guard_rate": 2.0,
+    "tier_2_attack_rate": 3.0,
+    "tier_2_gain_rate": 2.0,
+    "tier_2_guard_rate": 1.5
   },
   {
     "opp_id": "OP83",
@@ -537,9 +546,12 @@
       "min": 0,
       "max": 2
     },
-    "attack_rate": 3.0,
-    "gain_rate": 2.0,
-    "guard_rate": 1.5
+    "tier_1_attack_rate": 1.5,
+    "tier_1_gain_rate": 3.0,
+    "tier_1_guard_rate": 2.0,
+    "tier_2_attack_rate": 3.0,
+    "tier_2_gain_rate": 2.0,
+    "tier_2_guard_rate": 1.5
   },
   {
     "opp_id": "OP29",
@@ -632,9 +644,12 @@
       "min": 0,
       "max": 2
     },
-    "attack_rate": 3.0,
-    "gain_rate": 2.0,
-    "guard_rate": 1.5
+    "tier_1_attack_rate": 1.5,
+    "tier_1_gain_rate": 3.0,
+    "tier_1_guard_rate": 2.0,
+    "tier_2_attack_rate": 3.0,
+    "tier_2_gain_rate": 2.0,
+    "tier_2_guard_rate": 1.5
   },
   {
     "opp_id": "OP36",
@@ -735,9 +750,12 @@
       "min": 0,
       "max": 2
     },
-    "attack_rate": 3.0,
-    "gain_rate": 2.0,
-    "guard_rate": 1.5
+    "tier_1_attack_rate": 1.5,
+    "tier_1_gain_rate": 3.0,
+    "tier_1_guard_rate": 2.0,
+    "tier_2_attack_rate": 3.0,
+    "tier_2_gain_rate": 2.0,
+    "tier_2_guard_rate": 1.5
   },
   {
     "opp_id": "OP91",
@@ -887,9 +905,12 @@
       "min": 0,
       "max": 2
     },
-    "attack_rate": 3.0,
-    "gain_rate": 2.0,
-    "guard_rate": 1.5
+    "tier_1_attack_rate": 1.5,
+    "tier_1_gain_rate": 3.0,
+    "tier_1_guard_rate": 2.0,
+    "tier_2_attack_rate": 3.0,
+    "tier_2_gain_rate": 2.0,
+    "tier_2_guard_rate": 1.5
   },
   {
     "opp_id": "OP47",
@@ -986,9 +1007,12 @@
       "min": 0,
       "max": 2
     },
-    "attack_rate": 3.0,
-    "gain_rate": 2.0,
-    "guard_rate": 1.5
+    "tier_1_attack_rate": 1.5,
+    "tier_1_gain_rate": 3.0,
+    "tier_1_guard_rate": 2.0,
+    "tier_2_attack_rate": 3.0,
+    "tier_2_gain_rate": 2.0,
+    "tier_2_guard_rate": 1.5
   },
   {
     "opp_id": "OP82",
@@ -1064,9 +1088,12 @@
       "min": 0,
       "max": 2
     },
-    "attack_rate": 3.0,
-    "gain_rate": 2.0,
-    "guard_rate": 1.5
+    "tier_1_attack_rate": 1.5,
+    "tier_1_gain_rate": 3.0,
+    "tier_1_guard_rate": 2.0,
+    "tier_2_attack_rate": 3.0,
+    "tier_2_gain_rate": 2.0,
+    "tier_2_guard_rate": 1.5
   },
   {
     "opp_id": "OP78",
@@ -1218,9 +1245,12 @@
       "max": 5
     },
     "tier_2_guard_bonus": null,
-    "attack_rate": 3.0,
-    "gain_rate": 2.0,
-    "guard_rate": null
+    "tier_1_attack_rate": 1.5,
+    "tier_1_gain_rate": 3.0,
+    "tier_1_guard_rate": null,
+    "tier_2_attack_rate": 3.0,
+    "tier_2_gain_rate": 2.0,
+    "tier_2_guard_rate": null
   },
   {
     "opp_id": "OP33",
@@ -1371,9 +1401,12 @@
       "min": 0,
       "max": 2
     },
-    "attack_rate": 3.0,
-    "gain_rate": 2.0,
-    "guard_rate": 1.5
+    "tier_1_attack_rate": 1.5,
+    "tier_1_gain_rate": 3.0,
+    "tier_1_guard_rate": 2.0,
+    "tier_2_attack_rate": 3.0,
+    "tier_2_gain_rate": 2.0,
+    "tier_2_guard_rate": 1.5
   },
   {
     "opp_id": "OP57",
@@ -1437,9 +1470,12 @@
       "min": 0,
       "max": 2
     },
-    "attack_rate": 3.0,
-    "gain_rate": 2.0,
-    "guard_rate": 1.5
+    "tier_1_attack_rate": 1.5,
+    "tier_1_gain_rate": 3.0,
+    "tier_1_guard_rate": 2.0,
+    "tier_2_attack_rate": 3.0,
+    "tier_2_gain_rate": 2.0,
+    "tier_2_guard_rate": 1.5
   },
   {
     "opp_id": "OP103",
@@ -1612,9 +1648,12 @@
       "min": 0,
       "max": 2
     },
-    "attack_rate": 3.0,
-    "gain_rate": 2.0,
-    "guard_rate": 1.5
+    "tier_1_attack_rate": 1.5,
+    "tier_1_gain_rate": 3.0,
+    "tier_1_guard_rate": 2.0,
+    "tier_2_attack_rate": 3.0,
+    "tier_2_gain_rate": 2.0,
+    "tier_2_guard_rate": 1.5
   },
   {
     "opp_id": "OP104",
@@ -1757,9 +1796,12 @@
       "min": 0,
       "max": 2
     },
-    "attack_rate": 3.0,
-    "gain_rate": 2.0,
-    "guard_rate": 1.5
+    "tier_1_attack_rate": 1.5,
+    "tier_1_gain_rate": 3.0,
+    "tier_1_guard_rate": 2.0,
+    "tier_2_attack_rate": 3.0,
+    "tier_2_gain_rate": 2.0,
+    "tier_2_guard_rate": 1.5
   },
   {
     "opp_id": "OP105",
@@ -1920,9 +1962,12 @@
       "min": 0,
       "max": 2
     },
-    "attack_rate": 3.0,
-    "gain_rate": 2.0,
-    "guard_rate": 1.5
+    "tier_1_attack_rate": 1.5,
+    "tier_1_gain_rate": 3.0,
+    "tier_1_guard_rate": 2.0,
+    "tier_2_attack_rate": 3.0,
+    "tier_2_gain_rate": 2.0,
+    "tier_2_guard_rate": 1.5
   },
   {
     "opp_id": "OP106",
@@ -2055,9 +2100,12 @@
       "min": 0,
       "max": 2
     },
-    "attack_rate": 3.0,
-    "gain_rate": 2.0,
-    "guard_rate": 1.5
+    "tier_1_attack_rate": 1.5,
+    "tier_1_gain_rate": 3.0,
+    "tier_1_guard_rate": 2.0,
+    "tier_2_attack_rate": 3.0,
+    "tier_2_gain_rate": 2.0,
+    "tier_2_guard_rate": 1.5
   },
   {
     "opp_id": "OP107",
@@ -2190,9 +2238,12 @@
       "min": 0,
       "max": 2
     },
-    "attack_rate": 3.0,
-    "gain_rate": 2.0,
-    "guard_rate": 1.5
+    "tier_1_attack_rate": 1.5,
+    "tier_1_gain_rate": 3.0,
+    "tier_1_guard_rate": 2.0,
+    "tier_2_attack_rate": 3.0,
+    "tier_2_gain_rate": 2.0,
+    "tier_2_guard_rate": 1.5
   },
   {
     "opp_id": "OP108",
@@ -2325,9 +2376,12 @@
       "min": 0,
       "max": 2
     },
-    "attack_rate": 3.0,
-    "gain_rate": 2.0,
-    "guard_rate": 1.5
+    "tier_1_attack_rate": 1.5,
+    "tier_1_gain_rate": 3.0,
+    "tier_1_guard_rate": 2.0,
+    "tier_2_attack_rate": 3.0,
+    "tier_2_gain_rate": 2.0,
+    "tier_2_guard_rate": 1.5
   },
   {
     "opp_id": "OP109",
@@ -2483,9 +2537,12 @@
       "min": 0,
       "max": 2
     },
-    "attack_rate": 3.0,
-    "gain_rate": 2.0,
-    "guard_rate": 1.5
+    "tier_1_attack_rate": 1.5,
+    "tier_1_gain_rate": 3.0,
+    "tier_1_guard_rate": 2.0,
+    "tier_2_attack_rate": 3.0,
+    "tier_2_gain_rate": 2.0,
+    "tier_2_guard_rate": 1.5
   },
   {
     "opp_id": "OP14",
@@ -2548,9 +2605,12 @@
       "min": 0,
       "max": 2
     },
-    "attack_rate": 3.0,
-    "gain_rate": 2.0,
-    "guard_rate": 1.5
+    "tier_1_attack_rate": 1.5,
+    "tier_1_gain_rate": 3.0,
+    "tier_1_guard_rate": 2.0,
+    "tier_2_attack_rate": 3.0,
+    "tier_2_gain_rate": 2.0,
+    "tier_2_guard_rate": 1.5
   },
   {
     "opp_id": "OP34",
@@ -2611,9 +2671,12 @@
       "min": 0,
       "max": 2
     },
-    "attack_rate": 3.0,
-    "gain_rate": 2.0,
-    "guard_rate": 1.5
+    "tier_1_attack_rate": 1.5,
+    "tier_1_gain_rate": 3.0,
+    "tier_1_guard_rate": 2.0,
+    "tier_2_attack_rate": 3.0,
+    "tier_2_gain_rate": 2.0,
+    "tier_2_guard_rate": 1.5
   },
   {
     "opp_id": "OP60",
@@ -2674,9 +2737,12 @@
       "min": 0,
       "max": 2
     },
-    "attack_rate": 3.0,
-    "gain_rate": 2.0,
-    "guard_rate": 1.5
+    "tier_1_attack_rate": 1.5,
+    "tier_1_gain_rate": 3.0,
+    "tier_1_guard_rate": 2.0,
+    "tier_2_attack_rate": 3.0,
+    "tier_2_gain_rate": 2.0,
+    "tier_2_guard_rate": 1.5
   },
   {
     "opp_id": "OP65",
@@ -2737,9 +2803,12 @@
       "min": 0,
       "max": 2
     },
-    "attack_rate": 3.0,
-    "gain_rate": 2.0,
-    "guard_rate": 1.5
+    "tier_1_attack_rate": 1.5,
+    "tier_1_gain_rate": 3.0,
+    "tier_1_guard_rate": 2.0,
+    "tier_2_attack_rate": 3.0,
+    "tier_2_gain_rate": 2.0,
+    "tier_2_guard_rate": 1.5
   },
   {
     "opp_id": "OP69",
@@ -2800,9 +2869,12 @@
       "min": 0,
       "max": 2
     },
-    "attack_rate": 3.0,
-    "gain_rate": 2.0,
-    "guard_rate": 1.5
+    "tier_1_attack_rate": 1.5,
+    "tier_1_gain_rate": 3.0,
+    "tier_1_guard_rate": 2.0,
+    "tier_2_attack_rate": 3.0,
+    "tier_2_gain_rate": 2.0,
+    "tier_2_guard_rate": 1.5
   },
   {
     "opp_id": "OP99",
@@ -2863,9 +2935,12 @@
       "min": 0,
       "max": 2
     },
-    "attack_rate": 3.0,
-    "gain_rate": 2.0,
-    "guard_rate": 1.5
+    "tier_1_attack_rate": 1.5,
+    "tier_1_gain_rate": 3.0,
+    "tier_1_guard_rate": 2.0,
+    "tier_2_attack_rate": 3.0,
+    "tier_2_gain_rate": 2.0,
+    "tier_2_guard_rate": 1.5
   },
   {
     "opp_id": "OP45",
@@ -2927,9 +3002,12 @@
       "min": 0,
       "max": 2
     },
-    "attack_rate": 3.0,
-    "gain_rate": 2.0,
-    "guard_rate": 1.5
+    "tier_1_attack_rate": 1.5,
+    "tier_1_gain_rate": 3.0,
+    "tier_1_guard_rate": 2.0,
+    "tier_2_attack_rate": 3.0,
+    "tier_2_gain_rate": 2.0,
+    "tier_2_guard_rate": 1.5
   },
   {
     "opp_id": "OP50",
@@ -2992,9 +3070,12 @@
       "min": 0,
       "max": 2
     },
-    "attack_rate": 3.0,
-    "gain_rate": 2.0,
-    "guard_rate": 1.5
+    "tier_1_attack_rate": 1.5,
+    "tier_1_gain_rate": 3.0,
+    "tier_1_guard_rate": 2.0,
+    "tier_2_attack_rate": 3.0,
+    "tier_2_gain_rate": 2.0,
+    "tier_2_guard_rate": 1.5
   },
   {
     "opp_id": "OP09",
@@ -3113,9 +3194,12 @@
       "min": 0,
       "max": 2
     },
-    "attack_rate": 3.0,
-    "gain_rate": 2.0,
-    "guard_rate": 1.5
+    "tier_1_attack_rate": 1.5,
+    "tier_1_gain_rate": 3.0,
+    "tier_1_guard_rate": 2.0,
+    "tier_2_attack_rate": 3.0,
+    "tier_2_gain_rate": 2.0,
+    "tier_2_guard_rate": 1.5
   },
   {
     "opp_id": "OP85",
@@ -3230,9 +3314,12 @@
       "min": 0,
       "max": 2
     },
-    "attack_rate": 3.0,
-    "gain_rate": 2.0,
-    "guard_rate": 1.5
+    "tier_1_attack_rate": 1.5,
+    "tier_1_gain_rate": 3.0,
+    "tier_1_guard_rate": 2.0,
+    "tier_2_attack_rate": 3.0,
+    "tier_2_gain_rate": 2.0,
+    "tier_2_guard_rate": 1.5
   },
   {
     "opp_id": "OP81",
@@ -3344,9 +3431,12 @@
       "min": 0,
       "max": 2
     },
-    "attack_rate": 3.0,
-    "gain_rate": 2.0,
-    "guard_rate": 1.5
+    "tier_1_attack_rate": 1.5,
+    "tier_1_gain_rate": 3.0,
+    "tier_1_guard_rate": 2.0,
+    "tier_2_attack_rate": 3.0,
+    "tier_2_gain_rate": 2.0,
+    "tier_2_guard_rate": 1.5
   },
   {
     "opp_id": "OP17",
@@ -3478,9 +3568,12 @@
       "min": 0,
       "max": 2
     },
-    "attack_rate": 3.0,
-    "gain_rate": 2.0,
-    "guard_rate": 1.5
+    "tier_1_attack_rate": 1.5,
+    "tier_1_gain_rate": 3.0,
+    "tier_1_guard_rate": 2.0,
+    "tier_2_attack_rate": 3.0,
+    "tier_2_gain_rate": 2.0,
+    "tier_2_guard_rate": 1.5
   },
   {
     "opp_id": "OP23",
@@ -3558,9 +3651,12 @@
       "min": 0,
       "max": 2
     },
-    "attack_rate": 3.0,
-    "gain_rate": 2.0,
-    "guard_rate": 1.5
+    "tier_1_attack_rate": 1.5,
+    "tier_1_gain_rate": 3.0,
+    "tier_1_guard_rate": 2.0,
+    "tier_2_attack_rate": 3.0,
+    "tier_2_gain_rate": 2.0,
+    "tier_2_guard_rate": 1.5
   },
   {
     "opp_id": "OP24",
@@ -3640,9 +3736,12 @@
       "min": 0,
       "max": 2
     },
-    "attack_rate": 3.0,
-    "gain_rate": 2.0,
-    "guard_rate": 1.5
+    "tier_1_attack_rate": 1.5,
+    "tier_1_gain_rate": 3.0,
+    "tier_1_guard_rate": 2.0,
+    "tier_2_attack_rate": 3.0,
+    "tier_2_gain_rate": 2.0,
+    "tier_2_guard_rate": 1.5
   },
   {
     "opp_id": "OP37",
@@ -3718,9 +3817,12 @@
       "min": 0,
       "max": 2
     },
-    "attack_rate": 3.0,
-    "gain_rate": 2.0,
-    "guard_rate": 1.5
+    "tier_1_attack_rate": 1.5,
+    "tier_1_gain_rate": 3.0,
+    "tier_1_guard_rate": 2.0,
+    "tier_2_attack_rate": 3.0,
+    "tier_2_gain_rate": 2.0,
+    "tier_2_guard_rate": 1.5
   },
   {
     "opp_id": "OP64",
@@ -3799,9 +3901,12 @@
       "min": 0,
       "max": 2
     },
-    "attack_rate": 3.0,
-    "gain_rate": 2.0,
-    "guard_rate": 1.5
+    "tier_1_attack_rate": 1.5,
+    "tier_1_gain_rate": 3.0,
+    "tier_1_guard_rate": 2.0,
+    "tier_2_attack_rate": 3.0,
+    "tier_2_gain_rate": 2.0,
+    "tier_2_guard_rate": 1.5
   },
   {
     "opp_id": "OP75",
@@ -3880,9 +3985,12 @@
       "min": 0,
       "max": 2
     },
-    "attack_rate": 3.0,
-    "gain_rate": 2.0,
-    "guard_rate": 1.5
+    "tier_1_attack_rate": 1.5,
+    "tier_1_gain_rate": 3.0,
+    "tier_1_guard_rate": 2.0,
+    "tier_2_attack_rate": 3.0,
+    "tier_2_gain_rate": 2.0,
+    "tier_2_guard_rate": 1.5
   },
   {
     "opp_id": "OP92",
@@ -3960,9 +4068,12 @@
       "min": 0,
       "max": 2
     },
-    "attack_rate": 3.0,
-    "gain_rate": 2.0,
-    "guard_rate": 1.5
+    "tier_1_attack_rate": 1.5,
+    "tier_1_gain_rate": 3.0,
+    "tier_1_guard_rate": 2.0,
+    "tier_2_attack_rate": 3.0,
+    "tier_2_gain_rate": 2.0,
+    "tier_2_guard_rate": 1.5
   },
   {
     "opp_id": "OP01",
@@ -4110,9 +4221,12 @@
       "min": 0,
       "max": 2
     },
-    "attack_rate": 3.0,
-    "gain_rate": 2.0,
-    "guard_rate": 1.5
+    "tier_1_attack_rate": 1.5,
+    "tier_1_gain_rate": 3.0,
+    "tier_1_guard_rate": 2.0,
+    "tier_2_attack_rate": 3.0,
+    "tier_2_gain_rate": 2.0,
+    "tier_2_guard_rate": 1.5
   },
   {
     "opp_id": "OP51",
@@ -4242,9 +4356,12 @@
       "min": 0,
       "max": 2
     },
-    "attack_rate": 3.0,
-    "gain_rate": 2.0,
-    "guard_rate": 1.5
+    "tier_1_attack_rate": 1.5,
+    "tier_1_gain_rate": 3.0,
+    "tier_1_guard_rate": 2.0,
+    "tier_2_attack_rate": 3.0,
+    "tier_2_gain_rate": 2.0,
+    "tier_2_guard_rate": 1.5
   },
   {
     "opp_id": "OP30",
@@ -4379,9 +4496,12 @@
       "min": 0,
       "max": 2
     },
-    "attack_rate": 3.0,
-    "gain_rate": 2.0,
-    "guard_rate": 1.5
+    "tier_1_attack_rate": 1.5,
+    "tier_1_gain_rate": 3.0,
+    "tier_1_guard_rate": 2.0,
+    "tier_2_attack_rate": 3.0,
+    "tier_2_gain_rate": 2.0,
+    "tier_2_guard_rate": 1.5
   },
   {
     "opp_id": "OP42",
@@ -4511,9 +4631,12 @@
       "min": 0,
       "max": 2
     },
-    "attack_rate": 3.0,
-    "gain_rate": 2.0,
-    "guard_rate": 1.5
+    "tier_1_attack_rate": 1.5,
+    "tier_1_gain_rate": 3.0,
+    "tier_1_guard_rate": 2.0,
+    "tier_2_attack_rate": 3.0,
+    "tier_2_gain_rate": 2.0,
+    "tier_2_guard_rate": 1.5
   },
   {
     "opp_id": "OP71",
@@ -4641,9 +4764,12 @@
       "min": 0,
       "max": 2
     },
-    "attack_rate": 3.0,
-    "gain_rate": 2.0,
-    "guard_rate": 1.5
+    "tier_1_attack_rate": 1.5,
+    "tier_1_gain_rate": 3.0,
+    "tier_1_guard_rate": 2.0,
+    "tier_2_attack_rate": 3.0,
+    "tier_2_gain_rate": 2.0,
+    "tier_2_guard_rate": 1.5
   },
   {
     "opp_id": "OP54",
@@ -4706,9 +4832,12 @@
       "min": 0,
       "max": 2
     },
-    "attack_rate": 3.0,
-    "gain_rate": 2.0,
-    "guard_rate": 1.5
+    "tier_1_attack_rate": 1.5,
+    "tier_1_gain_rate": 3.0,
+    "tier_1_guard_rate": 2.0,
+    "tier_2_attack_rate": 3.0,
+    "tier_2_gain_rate": 2.0,
+    "tier_2_guard_rate": 1.5
   },
   {
     "opp_id": "OP63",
@@ -4771,9 +4900,12 @@
       "min": 0,
       "max": 2
     },
-    "attack_rate": 3.0,
-    "gain_rate": 2.0,
-    "guard_rate": 1.5
+    "tier_1_attack_rate": 1.5,
+    "tier_1_gain_rate": 3.0,
+    "tier_1_guard_rate": 2.0,
+    "tier_2_attack_rate": 3.0,
+    "tier_2_gain_rate": 2.0,
+    "tier_2_guard_rate": 1.5
   },
   {
     "opp_id": "OP73",
@@ -4836,9 +4968,12 @@
       "min": 0,
       "max": 2
     },
-    "attack_rate": 3.0,
-    "gain_rate": 2.0,
-    "guard_rate": 1.5
+    "tier_1_attack_rate": 1.5,
+    "tier_1_gain_rate": 3.0,
+    "tier_1_guard_rate": 2.0,
+    "tier_2_attack_rate": 3.0,
+    "tier_2_gain_rate": 2.0,
+    "tier_2_guard_rate": 1.5
   },
   {
     "opp_id": "OP21",
@@ -4955,9 +5090,12 @@
       "min": 0,
       "max": 2
     },
-    "attack_rate": 3.0,
-    "gain_rate": 2.0,
-    "guard_rate": 1.5
+    "tier_1_attack_rate": 1.5,
+    "tier_1_gain_rate": 3.0,
+    "tier_1_guard_rate": 2.0,
+    "tier_2_attack_rate": 3.0,
+    "tier_2_gain_rate": 2.0,
+    "tier_2_guard_rate": 1.5
   },
   {
     "opp_id": "OP52",
@@ -5074,9 +5212,12 @@
       "min": 0,
       "max": 2
     },
-    "attack_rate": 3.0,
-    "gain_rate": 2.0,
-    "guard_rate": 1.5
+    "tier_1_attack_rate": 1.5,
+    "tier_1_gain_rate": 3.0,
+    "tier_1_guard_rate": 2.0,
+    "tier_2_attack_rate": 3.0,
+    "tier_2_gain_rate": 2.0,
+    "tier_2_guard_rate": 1.5
   },
   {
     "opp_id": "OP66",
@@ -5193,9 +5334,12 @@
       "min": 0,
       "max": 2
     },
-    "attack_rate": 3.0,
-    "gain_rate": 2.0,
-    "guard_rate": 1.5
+    "tier_1_attack_rate": 1.5,
+    "tier_1_gain_rate": 3.0,
+    "tier_1_guard_rate": 2.0,
+    "tier_2_attack_rate": 3.0,
+    "tier_2_gain_rate": 2.0,
+    "tier_2_guard_rate": 1.5
   },
   {
     "opp_id": "OP48",
@@ -5259,9 +5403,12 @@
       "min": 0,
       "max": 2
     },
-    "attack_rate": 3.0,
-    "gain_rate": 2.0,
-    "guard_rate": 1.5
+    "tier_1_attack_rate": 1.5,
+    "tier_1_gain_rate": 3.0,
+    "tier_1_guard_rate": 2.0,
+    "tier_2_attack_rate": 3.0,
+    "tier_2_gain_rate": 2.0,
+    "tier_2_guard_rate": 1.5
   },
   {
     "opp_id": "OP76",
@@ -5325,9 +5472,12 @@
       "min": 0,
       "max": 2
     },
-    "attack_rate": 3.0,
-    "gain_rate": 2.0,
-    "guard_rate": 1.5
+    "tier_1_attack_rate": 1.5,
+    "tier_1_gain_rate": 3.0,
+    "tier_1_guard_rate": 2.0,
+    "tier_2_attack_rate": 3.0,
+    "tier_2_gain_rate": 2.0,
+    "tier_2_guard_rate": 1.5
   },
   {
     "opp_id": "OP88",
@@ -5392,9 +5542,12 @@
       "min": 0,
       "max": 2
     },
-    "attack_rate": 3.0,
-    "gain_rate": 2.0,
-    "guard_rate": 1.5
+    "tier_1_attack_rate": 1.5,
+    "tier_1_gain_rate": 3.0,
+    "tier_1_guard_rate": 2.0,
+    "tier_2_attack_rate": 3.0,
+    "tier_2_gain_rate": 2.0,
+    "tier_2_guard_rate": 1.5
   },
   {
     "opp_id": "OP04",
@@ -5454,9 +5607,12 @@
       "max": 5
     },
     "tier_2_guard_bonus": null,
-    "attack_rate": 3.0,
-    "gain_rate": 2.0,
-    "guard_rate": null
+    "tier_1_attack_rate": 1.5,
+    "tier_1_gain_rate": 3.0,
+    "tier_1_guard_rate": null,
+    "tier_2_attack_rate": 3.0,
+    "tier_2_gain_rate": 2.0,
+    "tier_2_guard_rate": null
   },
   {
     "opp_id": "OP31",
@@ -5575,9 +5731,12 @@
       "min": 0,
       "max": 2
     },
-    "attack_rate": 3.0,
-    "gain_rate": 2.0,
-    "guard_rate": 1.5
+    "tier_1_attack_rate": 1.5,
+    "tier_1_gain_rate": 3.0,
+    "tier_1_guard_rate": 2.0,
+    "tier_2_attack_rate": 3.0,
+    "tier_2_gain_rate": 2.0,
+    "tier_2_guard_rate": 1.5
   },
   {
     "opp_id": "OP58",
@@ -5698,9 +5857,12 @@
       "min": 0,
       "max": 2
     },
-    "attack_rate": 3.0,
-    "gain_rate": 2.0,
-    "guard_rate": 1.5
+    "tier_1_attack_rate": 1.5,
+    "tier_1_gain_rate": 3.0,
+    "tier_1_guard_rate": 2.0,
+    "tier_2_attack_rate": 3.0,
+    "tier_2_gain_rate": 2.0,
+    "tier_2_guard_rate": 1.5
   },
   {
     "opp_id": "OP90",
@@ -5819,9 +5981,12 @@
       "min": 0,
       "max": 2
     },
-    "attack_rate": 3.0,
-    "gain_rate": 2.0,
-    "guard_rate": 1.5
+    "tier_1_attack_rate": 1.5,
+    "tier_1_gain_rate": 3.0,
+    "tier_1_guard_rate": 2.0,
+    "tier_2_attack_rate": 3.0,
+    "tier_2_gain_rate": 2.0,
+    "tier_2_guard_rate": 1.5
   },
   {
     "opp_id": "OP11",
@@ -5938,9 +6103,12 @@
       "min": 0,
       "max": 2
     },
-    "attack_rate": 3.0,
-    "gain_rate": 2.0,
-    "guard_rate": 1.5
+    "tier_1_attack_rate": 1.5,
+    "tier_1_gain_rate": 3.0,
+    "tier_1_guard_rate": 2.0,
+    "tier_2_attack_rate": 3.0,
+    "tier_2_gain_rate": 2.0,
+    "tier_2_guard_rate": 1.5
   },
   {
     "opp_id": "OP12",
@@ -6059,9 +6227,12 @@
       "min": 0,
       "max": 2
     },
-    "attack_rate": 3.0,
-    "gain_rate": 2.0,
-    "guard_rate": 1.5
+    "tier_1_attack_rate": 1.5,
+    "tier_1_gain_rate": 3.0,
+    "tier_1_guard_rate": 2.0,
+    "tier_2_attack_rate": 3.0,
+    "tier_2_gain_rate": 2.0,
+    "tier_2_guard_rate": 1.5
   },
   {
     "opp_id": "OP25",
@@ -6129,9 +6300,12 @@
       "min": 0,
       "max": 2
     },
-    "attack_rate": 3.0,
-    "gain_rate": 2.0,
-    "guard_rate": 1.5
+    "tier_1_attack_rate": 1.5,
+    "tier_1_gain_rate": 3.0,
+    "tier_1_guard_rate": 2.0,
+    "tier_2_attack_rate": 3.0,
+    "tier_2_gain_rate": 2.0,
+    "tier_2_guard_rate": 1.5
   },
   {
     "opp_id": "OP70",
@@ -6200,9 +6374,12 @@
       "min": 0,
       "max": 2
     },
-    "attack_rate": 3.0,
-    "gain_rate": 2.0,
-    "guard_rate": 1.5
+    "tier_1_attack_rate": 1.5,
+    "tier_1_gain_rate": 3.0,
+    "tier_1_guard_rate": 2.0,
+    "tier_2_attack_rate": 3.0,
+    "tier_2_gain_rate": 2.0,
+    "tier_2_guard_rate": 1.5
   },
   {
     "opp_id": "OP74",
@@ -6273,9 +6450,12 @@
       "min": 0,
       "max": 2
     },
-    "attack_rate": 3.0,
-    "gain_rate": 2.0,
-    "guard_rate": 1.5
+    "tier_1_attack_rate": 1.5,
+    "tier_1_gain_rate": 3.0,
+    "tier_1_guard_rate": 2.0,
+    "tier_2_attack_rate": 3.0,
+    "tier_2_gain_rate": 2.0,
+    "tier_2_guard_rate": 1.5
   },
   {
     "opp_id": "OP79",
@@ -6349,9 +6529,12 @@
       "min": 0,
       "max": 2
     },
-    "attack_rate": 3.0,
-    "gain_rate": 2.0,
-    "guard_rate": 1.5
+    "tier_1_attack_rate": 1.5,
+    "tier_1_gain_rate": 3.0,
+    "tier_1_guard_rate": 2.0,
+    "tier_2_attack_rate": 3.0,
+    "tier_2_gain_rate": 2.0,
+    "tier_2_guard_rate": 1.5
   },
   {
     "opp_id": "OP84",
@@ -6422,9 +6605,12 @@
       "min": 0,
       "max": 2
     },
-    "attack_rate": 3.0,
-    "gain_rate": 2.0,
-    "guard_rate": 1.5
+    "tier_1_attack_rate": 1.5,
+    "tier_1_gain_rate": 3.0,
+    "tier_1_guard_rate": 2.0,
+    "tier_2_attack_rate": 3.0,
+    "tier_2_gain_rate": 2.0,
+    "tier_2_guard_rate": 1.5
   },
   {
     "opp_id": "OP94",
@@ -6495,9 +6681,12 @@
       "min": 0,
       "max": 2
     },
-    "attack_rate": 3.0,
-    "gain_rate": 2.0,
-    "guard_rate": 1.5
+    "tier_1_attack_rate": 1.5,
+    "tier_1_gain_rate": 3.0,
+    "tier_1_guard_rate": 2.0,
+    "tier_2_attack_rate": 3.0,
+    "tier_2_gain_rate": 2.0,
+    "tier_2_guard_rate": 1.5
   },
   {
     "opp_id": "OP98",
@@ -6572,9 +6761,12 @@
       "min": 0,
       "max": 2
     },
-    "attack_rate": 3.0,
-    "gain_rate": 2.0,
-    "guard_rate": 1.5
+    "tier_1_attack_rate": 1.5,
+    "tier_1_gain_rate": 3.0,
+    "tier_1_guard_rate": 2.0,
+    "tier_2_attack_rate": 3.0,
+    "tier_2_gain_rate": 2.0,
+    "tier_2_guard_rate": 1.5
   },
   {
     "opp_id": "OP06",
@@ -6625,9 +6817,12 @@
       "min": 0,
       "max": 2
     },
-    "attack_rate": 3.0,
-    "gain_rate": 2.0,
-    "guard_rate": 1.5
+    "tier_1_attack_rate": 1.5,
+    "tier_1_gain_rate": 3.0,
+    "tier_1_guard_rate": 2.0,
+    "tier_2_attack_rate": 3.0,
+    "tier_2_gain_rate": 2.0,
+    "tier_2_guard_rate": 1.5
   },
   {
     "opp_id": "OP43",
@@ -6756,9 +6951,12 @@
       "min": 0,
       "max": 2
     },
-    "attack_rate": 3.0,
-    "gain_rate": 2.0,
-    "guard_rate": 1.5
+    "tier_1_attack_rate": 1.5,
+    "tier_1_gain_rate": 3.0,
+    "tier_1_guard_rate": 2.0,
+    "tier_2_attack_rate": 3.0,
+    "tier_2_gain_rate": 2.0,
+    "tier_2_guard_rate": 1.5
   },
   {
     "opp_id": "OP46",
@@ -6876,9 +7074,12 @@
       "min": 0,
       "max": 2
     },
-    "attack_rate": 3.0,
-    "gain_rate": 2.0,
-    "guard_rate": 1.5
+    "tier_1_attack_rate": 1.5,
+    "tier_1_gain_rate": 3.0,
+    "tier_1_guard_rate": 2.0,
+    "tier_2_attack_rate": 3.0,
+    "tier_2_gain_rate": 2.0,
+    "tier_2_guard_rate": 1.5
   },
   {
     "opp_id": "OP20",
@@ -6951,9 +7152,12 @@
       "min": 0,
       "max": 2
     },
-    "attack_rate": 3.0,
-    "gain_rate": 2.0,
-    "guard_rate": 1.5
+    "tier_1_attack_rate": 1.5,
+    "tier_1_gain_rate": 3.0,
+    "tier_1_guard_rate": 2.0,
+    "tier_2_attack_rate": 3.0,
+    "tier_2_gain_rate": 2.0,
+    "tier_2_guard_rate": 1.5
   },
   {
     "opp_id": "OP44",
@@ -7027,9 +7231,12 @@
       "min": 0,
       "max": 2
     },
-    "attack_rate": 3.0,
-    "gain_rate": 2.0,
-    "guard_rate": 1.5
+    "tier_1_attack_rate": 1.5,
+    "tier_1_gain_rate": 3.0,
+    "tier_1_guard_rate": 2.0,
+    "tier_2_attack_rate": 3.0,
+    "tier_2_gain_rate": 2.0,
+    "tier_2_guard_rate": 1.5
   },
   {
     "opp_id": "OP55",
@@ -7101,9 +7308,12 @@
       "min": 0,
       "max": 2
     },
-    "attack_rate": 3.0,
-    "gain_rate": 2.0,
-    "guard_rate": 1.5
+    "tier_1_attack_rate": 1.5,
+    "tier_1_gain_rate": 3.0,
+    "tier_1_guard_rate": 2.0,
+    "tier_2_attack_rate": 3.0,
+    "tier_2_gain_rate": 2.0,
+    "tier_2_guard_rate": 1.5
   },
   {
     "opp_id": "OP61",
@@ -7175,9 +7385,12 @@
       "min": 0,
       "max": 2
     },
-    "attack_rate": 3.0,
-    "gain_rate": 2.0,
-    "guard_rate": 1.5
+    "tier_1_attack_rate": 1.5,
+    "tier_1_gain_rate": 3.0,
+    "tier_1_guard_rate": 2.0,
+    "tier_2_attack_rate": 3.0,
+    "tier_2_gain_rate": 2.0,
+    "tier_2_guard_rate": 1.5
   },
   {
     "opp_id": "OP89",
@@ -7249,9 +7462,12 @@
       "min": 0,
       "max": 2
     },
-    "attack_rate": 3.0,
-    "gain_rate": 2.0,
-    "guard_rate": 1.5
+    "tier_1_attack_rate": 1.5,
+    "tier_1_gain_rate": 3.0,
+    "tier_1_guard_rate": 2.0,
+    "tier_2_attack_rate": 3.0,
+    "tier_2_gain_rate": 2.0,
+    "tier_2_guard_rate": 1.5
   },
   {
     "opp_id": "OP95",
@@ -7322,9 +7538,12 @@
       "min": 0,
       "max": 2
     },
-    "attack_rate": 3.0,
-    "gain_rate": 2.0,
-    "guard_rate": 1.5
+    "tier_1_attack_rate": 1.5,
+    "tier_1_gain_rate": 3.0,
+    "tier_1_guard_rate": 2.0,
+    "tier_2_attack_rate": 3.0,
+    "tier_2_gain_rate": 2.0,
+    "tier_2_guard_rate": 1.5
   },
   {
     "opp_id": "OP38",
@@ -7395,9 +7614,12 @@
       "min": 0,
       "max": 2
     },
-    "attack_rate": 3.0,
-    "gain_rate": 2.0,
-    "guard_rate": 1.5
+    "tier_1_attack_rate": 1.5,
+    "tier_1_gain_rate": 3.0,
+    "tier_1_guard_rate": 2.0,
+    "tier_2_attack_rate": 3.0,
+    "tier_2_gain_rate": 2.0,
+    "tier_2_guard_rate": 1.5
   },
   {
     "opp_id": "OP72",
@@ -7473,9 +7695,12 @@
       "min": 0,
       "max": 2
     },
-    "attack_rate": 3.0,
-    "gain_rate": 2.0,
-    "guard_rate": 1.5
+    "tier_1_attack_rate": 1.5,
+    "tier_1_gain_rate": 3.0,
+    "tier_1_guard_rate": 2.0,
+    "tier_2_attack_rate": 3.0,
+    "tier_2_gain_rate": 2.0,
+    "tier_2_guard_rate": 1.5
   },
   {
     "opp_id": "OP56",
@@ -7545,9 +7770,12 @@
       "min": 0,
       "max": 2
     },
-    "attack_rate": 3.0,
-    "gain_rate": 2.0,
-    "guard_rate": 1.5
+    "tier_1_attack_rate": 1.5,
+    "tier_1_gain_rate": 3.0,
+    "tier_1_guard_rate": 2.0,
+    "tier_2_attack_rate": 3.0,
+    "tier_2_gain_rate": 2.0,
+    "tier_2_guard_rate": 1.5
   },
   {
     "opp_id": "OP18",
@@ -7669,9 +7897,12 @@
       "min": 0,
       "max": 2
     },
-    "attack_rate": 3.0,
-    "gain_rate": 2.0,
-    "guard_rate": 1.5
+    "tier_1_attack_rate": 1.5,
+    "tier_1_gain_rate": 3.0,
+    "tier_1_guard_rate": 2.0,
+    "tier_2_attack_rate": 3.0,
+    "tier_2_gain_rate": 2.0,
+    "tier_2_guard_rate": 1.5
   },
   {
     "opp_id": "OP59",
@@ -7792,9 +8023,12 @@
       "min": 0,
       "max": 2
     },
-    "attack_rate": 3.0,
-    "gain_rate": 2.0,
-    "guard_rate": 1.5
+    "tier_1_attack_rate": 1.5,
+    "tier_1_gain_rate": 3.0,
+    "tier_1_guard_rate": 2.0,
+    "tier_2_attack_rate": 3.0,
+    "tier_2_gain_rate": 2.0,
+    "tier_2_guard_rate": 1.5
   },
   {
     "opp_id": "OP19",
@@ -7894,9 +8128,12 @@
       "min": 0,
       "max": 2
     },
-    "attack_rate": 3.0,
-    "gain_rate": 2.0,
-    "guard_rate": 1.5
+    "tier_1_attack_rate": 1.5,
+    "tier_1_gain_rate": 3.0,
+    "tier_1_guard_rate": 2.0,
+    "tier_2_attack_rate": 3.0,
+    "tier_2_gain_rate": 2.0,
+    "tier_2_guard_rate": 1.5
   },
   {
     "opp_id": "OP68",
@@ -7996,9 +8233,12 @@
       "min": 0,
       "max": 2
     },
-    "attack_rate": 3.0,
-    "gain_rate": 2.0,
-    "guard_rate": 1.5
+    "tier_1_attack_rate": 1.5,
+    "tier_1_gain_rate": 3.0,
+    "tier_1_guard_rate": 2.0,
+    "tier_2_attack_rate": 3.0,
+    "tier_2_gain_rate": 2.0,
+    "tier_2_guard_rate": 1.5
   },
   {
     "opp_id": "OP13",
@@ -8147,9 +8387,12 @@
       "min": 0,
       "max": 2
     },
-    "attack_rate": 3.0,
-    "gain_rate": 2.0,
-    "guard_rate": 1.5
+    "tier_1_attack_rate": 1.5,
+    "tier_1_gain_rate": 3.0,
+    "tier_1_guard_rate": 2.0,
+    "tier_2_attack_rate": 3.0,
+    "tier_2_gain_rate": 2.0,
+    "tier_2_guard_rate": 1.5
   },
   {
     "opp_id": "OP101",
@@ -8282,9 +8525,12 @@
       "max": 5
     },
     "tier_2_guard_bonus": null,
-    "attack_rate": 3.0,
-    "gain_rate": 2.0,
-    "guard_rate": null
+    "tier_1_attack_rate": 1.5,
+    "tier_1_gain_rate": 3.0,
+    "tier_1_guard_rate": null,
+    "tier_2_attack_rate": 3.0,
+    "tier_2_gain_rate": 2.0,
+    "tier_2_guard_rate": null
   },
   {
     "opp_id": "OP77",
@@ -8430,9 +8676,12 @@
       "min": 0,
       "max": 2
     },
-    "attack_rate": 3.0,
-    "gain_rate": 2.0,
-    "guard_rate": 1.5
+    "tier_1_attack_rate": 1.5,
+    "tier_1_gain_rate": 3.0,
+    "tier_1_guard_rate": 2.0,
+    "tier_2_attack_rate": 3.0,
+    "tier_2_gain_rate": 2.0,
+    "tier_2_guard_rate": 1.5
   },
   {
     "opp_id": "OP62",
@@ -8587,9 +8836,12 @@
       "min": 0,
       "max": 2
     },
-    "attack_rate": 3.0,
-    "gain_rate": 2.0,
-    "guard_rate": 1.5
+    "tier_1_attack_rate": 1.5,
+    "tier_1_gain_rate": 3.0,
+    "tier_1_guard_rate": 2.0,
+    "tier_2_attack_rate": 3.0,
+    "tier_2_gain_rate": 2.0,
+    "tier_2_guard_rate": 1.5
   },
   {
     "opp_id": "OP05",
@@ -8674,9 +8926,12 @@
       "min": 0,
       "max": 2
     },
-    "attack_rate": 3.0,
-    "gain_rate": 2.0,
-    "guard_rate": 1.5
+    "tier_1_attack_rate": 1.5,
+    "tier_1_gain_rate": 3.0,
+    "tier_1_guard_rate": 2.0,
+    "tier_2_attack_rate": 3.0,
+    "tier_2_gain_rate": 2.0,
+    "tier_2_guard_rate": 1.5
   },
   {
     "opp_id": "OP32",
@@ -8754,9 +9009,12 @@
       "min": 0,
       "max": 2
     },
-    "attack_rate": 3.0,
-    "gain_rate": 2.0,
-    "guard_rate": 1.5
+    "tier_1_attack_rate": 1.5,
+    "tier_1_gain_rate": 3.0,
+    "tier_1_guard_rate": 2.0,
+    "tier_2_attack_rate": 3.0,
+    "tier_2_gain_rate": 2.0,
+    "tier_2_guard_rate": 1.5
   },
   {
     "opp_id": "OP39",
@@ -8833,9 +9091,12 @@
       "min": 0,
       "max": 2
     },
-    "attack_rate": 3.0,
-    "gain_rate": 2.0,
-    "guard_rate": 1.5
+    "tier_1_attack_rate": 1.5,
+    "tier_1_gain_rate": 3.0,
+    "tier_1_guard_rate": 2.0,
+    "tier_2_attack_rate": 3.0,
+    "tier_2_gain_rate": 2.0,
+    "tier_2_guard_rate": 1.5
   },
   {
     "opp_id": "OP41",
@@ -8920,9 +9181,12 @@
       "min": 0,
       "max": 2
     },
-    "attack_rate": 3.0,
-    "gain_rate": 2.0,
-    "guard_rate": 1.5
+    "tier_1_attack_rate": 1.5,
+    "tier_1_gain_rate": 3.0,
+    "tier_1_guard_rate": 2.0,
+    "tier_2_attack_rate": 3.0,
+    "tier_2_gain_rate": 2.0,
+    "tier_2_guard_rate": 1.5
   },
   {
     "opp_id": "OP97",
@@ -9003,9 +9267,12 @@
       "min": 0,
       "max": 2
     },
-    "attack_rate": 3.0,
-    "gain_rate": 2.0,
-    "guard_rate": 1.5
+    "tier_1_attack_rate": 1.5,
+    "tier_1_gain_rate": 3.0,
+    "tier_1_guard_rate": 2.0,
+    "tier_2_attack_rate": 3.0,
+    "tier_2_gain_rate": 2.0,
+    "tier_2_guard_rate": 1.5
   },
   {
     "opp_id": "OP03",
@@ -9143,9 +9410,12 @@
       "min": 0,
       "max": 2
     },
-    "attack_rate": 3.0,
-    "gain_rate": 2.0,
-    "guard_rate": 1.5
+    "tier_1_attack_rate": 1.5,
+    "tier_1_gain_rate": 3.0,
+    "tier_1_guard_rate": 2.0,
+    "tier_2_attack_rate": 3.0,
+    "tier_2_gain_rate": 2.0,
+    "tier_2_guard_rate": 1.5
   },
   {
     "opp_id": "OP07",
@@ -9282,9 +9552,12 @@
       "min": 0,
       "max": 2
     },
-    "attack_rate": 3.0,
-    "gain_rate": 2.0,
-    "guard_rate": 1.5
+    "tier_1_attack_rate": 1.5,
+    "tier_1_gain_rate": 3.0,
+    "tier_1_guard_rate": 2.0,
+    "tier_2_attack_rate": 3.0,
+    "tier_2_gain_rate": 2.0,
+    "tier_2_guard_rate": 1.5
   },
   {
     "opp_id": "OP49",
@@ -9368,9 +9641,12 @@
       "min": 0,
       "max": 2
     },
-    "attack_rate": 3.0,
-    "gain_rate": 2.0,
-    "guard_rate": 1.5
+    "tier_1_attack_rate": 1.5,
+    "tier_1_gain_rate": 3.0,
+    "tier_1_guard_rate": 2.0,
+    "tier_2_attack_rate": 3.0,
+    "tier_2_gain_rate": 2.0,
+    "tier_2_guard_rate": 1.5
   },
   {
     "opp_id": "OP53",
@@ -9461,9 +9737,12 @@
       "min": 0,
       "max": 2
     },
-    "attack_rate": 3.0,
-    "gain_rate": 2.0,
-    "guard_rate": 1.5
+    "tier_1_attack_rate": 1.5,
+    "tier_1_gain_rate": 3.0,
+    "tier_1_guard_rate": 2.0,
+    "tier_2_attack_rate": 3.0,
+    "tier_2_gain_rate": 2.0,
+    "tier_2_guard_rate": 1.5
   },
   {
     "opp_id": "OP86",
@@ -9553,9 +9832,12 @@
       "min": 0,
       "max": 2
     },
-    "attack_rate": 3.0,
-    "gain_rate": 2.0,
-    "guard_rate": 1.5
+    "tier_1_attack_rate": 1.5,
+    "tier_1_gain_rate": 3.0,
+    "tier_1_guard_rate": 2.0,
+    "tier_2_attack_rate": 3.0,
+    "tier_2_gain_rate": 2.0,
+    "tier_2_guard_rate": 1.5
   },
   {
     "opp_id": "OP93",
@@ -9640,9 +9922,12 @@
       "min": 0,
       "max": 2
     },
-    "attack_rate": 3.0,
-    "gain_rate": 2.0,
-    "guard_rate": 1.5
+    "tier_1_attack_rate": 1.5,
+    "tier_1_gain_rate": 3.0,
+    "tier_1_guard_rate": 2.0,
+    "tier_2_attack_rate": 3.0,
+    "tier_2_gain_rate": 2.0,
+    "tier_2_guard_rate": 1.5
   },
   {
     "opp_id": "OP96",
@@ -9731,9 +10016,12 @@
       "min": 0,
       "max": 2
     },
-    "attack_rate": 3.0,
-    "gain_rate": 2.0,
-    "guard_rate": 1.5
+    "tier_1_attack_rate": 1.5,
+    "tier_1_gain_rate": 3.0,
+    "tier_1_guard_rate": 2.0,
+    "tier_2_attack_rate": 3.0,
+    "tier_2_gain_rate": 2.0,
+    "tier_2_guard_rate": 1.5
   },
   {
     "opp_id": "OP08",
@@ -9817,9 +10105,12 @@
       "min": 0,
       "max": 2
     },
-    "attack_rate": 3.0,
-    "gain_rate": 2.0,
-    "guard_rate": 1.5
+    "tier_1_attack_rate": 1.5,
+    "tier_1_gain_rate": 3.0,
+    "tier_1_guard_rate": 2.0,
+    "tier_2_attack_rate": 3.0,
+    "tier_2_gain_rate": 2.0,
+    "tier_2_guard_rate": 1.5
   },
   {
     "opp_id": "OP28",
@@ -9963,9 +10254,12 @@
       "min": 0,
       "max": 2
     },
-    "attack_rate": 3.0,
-    "gain_rate": 2.0,
-    "guard_rate": 1.5
+    "tier_1_attack_rate": 1.5,
+    "tier_1_gain_rate": 3.0,
+    "tier_1_guard_rate": 2.0,
+    "tier_2_attack_rate": 3.0,
+    "tier_2_gain_rate": 2.0,
+    "tier_2_guard_rate": 1.5
   },
   {
     "opp_id": "OP02",
@@ -10059,9 +10353,12 @@
       "min": 0,
       "max": 2
     },
-    "attack_rate": 3.0,
-    "gain_rate": 2.0,
-    "guard_rate": 1.5
+    "tier_1_attack_rate": 1.5,
+    "tier_1_gain_rate": 3.0,
+    "tier_1_guard_rate": 2.0,
+    "tier_2_attack_rate": 3.0,
+    "tier_2_gain_rate": 2.0,
+    "tier_2_guard_rate": 1.5
   },
   {
     "opp_id": "OP26",
@@ -10159,9 +10456,12 @@
       "min": 0,
       "max": 2
     },
-    "attack_rate": 3.0,
-    "gain_rate": 2.0,
-    "guard_rate": 1.5
+    "tier_1_attack_rate": 1.5,
+    "tier_1_gain_rate": 3.0,
+    "tier_1_guard_rate": 2.0,
+    "tier_2_attack_rate": 3.0,
+    "tier_2_gain_rate": 2.0,
+    "tier_2_guard_rate": 1.5
   },
   {
     "opp_id": "OP100",
@@ -10299,9 +10599,12 @@
       "min": 0,
       "max": 2
     },
-    "attack_rate": 3.0,
-    "gain_rate": 2.0,
-    "guard_rate": 1.5
+    "tier_1_attack_rate": 1.5,
+    "tier_1_gain_rate": 3.0,
+    "tier_1_guard_rate": 2.0,
+    "tier_2_attack_rate": 3.0,
+    "tier_2_gain_rate": 2.0,
+    "tier_2_guard_rate": 1.5
   },
   {
     "opp_id": "OP16",
@@ -10435,9 +10738,12 @@
       "min": 0,
       "max": 2
     },
-    "attack_rate": 3.0,
-    "gain_rate": 2.0,
-    "guard_rate": 1.5
+    "tier_1_attack_rate": 1.5,
+    "tier_1_gain_rate": 3.0,
+    "tier_1_guard_rate": 2.0,
+    "tier_2_attack_rate": 3.0,
+    "tier_2_gain_rate": 2.0,
+    "tier_2_guard_rate": 1.5
   },
   {
     "opp_id": "OP87",
@@ -10575,9 +10881,12 @@
       "min": 0,
       "max": 2
     },
-    "attack_rate": 3.0,
-    "gain_rate": 2.0,
-    "guard_rate": 1.5
+    "tier_1_attack_rate": 1.5,
+    "tier_1_gain_rate": 3.0,
+    "tier_1_guard_rate": 2.0,
+    "tier_2_attack_rate": 3.0,
+    "tier_2_gain_rate": 2.0,
+    "tier_2_guard_rate": 1.5
   },
   {
     "opp_id": "OP111",
@@ -10683,9 +10992,12 @@
     },
     "tier_2_gain_bonus": null,
     "tier_2_guard_bonus": null,
-    "attack_rate": 3.0,
-    "gain_rate": null,
-    "guard_rate": null
+    "tier_1_attack_rate": 1.5,
+    "tier_1_gain_rate": null,
+    "tier_1_guard_rate": null,
+    "tier_2_attack_rate": 3.0,
+    "tier_2_gain_rate": null,
+    "tier_2_guard_rate": null
   },
   {
     "opp_id": "OP112",
@@ -10775,9 +11087,12 @@
     },
     "tier_2_gain_bonus": null,
     "tier_2_guard_bonus": null,
-    "attack_rate": 3.0,
-    "gain_rate": null,
-    "guard_rate": null
+    "tier_1_attack_rate": 1.5,
+    "tier_1_gain_rate": null,
+    "tier_1_guard_rate": null,
+    "tier_2_attack_rate": 3.0,
+    "tier_2_gain_rate": null,
+    "tier_2_guard_rate": null
   },
   {
     "opp_id": "OP113",
@@ -10863,9 +11178,12 @@
     },
     "tier_2_gain_bonus": null,
     "tier_2_guard_bonus": null,
-    "attack_rate": 3.0,
-    "gain_rate": null,
-    "guard_rate": null
+    "tier_1_attack_rate": 1.5,
+    "tier_1_gain_rate": null,
+    "tier_1_guard_rate": null,
+    "tier_2_attack_rate": 3.0,
+    "tier_2_gain_rate": null,
+    "tier_2_guard_rate": null
   },
   {
     "opp_id": "OP114",
@@ -10967,9 +11285,12 @@
     },
     "tier_2_gain_bonus": null,
     "tier_2_guard_bonus": null,
-    "attack_rate": 3.0,
-    "gain_rate": null,
-    "guard_rate": null
+    "tier_1_attack_rate": 1.5,
+    "tier_1_gain_rate": null,
+    "tier_1_guard_rate": null,
+    "tier_2_attack_rate": 3.0,
+    "tier_2_gain_rate": null,
+    "tier_2_guard_rate": null
   },
   {
     "opp_id": "OP115",
@@ -11071,9 +11392,12 @@
     },
     "tier_2_gain_bonus": null,
     "tier_2_guard_bonus": null,
-    "attack_rate": 3.0,
-    "gain_rate": null,
-    "guard_rate": null
+    "tier_1_attack_rate": 1.5,
+    "tier_1_gain_rate": null,
+    "tier_1_guard_rate": null,
+    "tier_2_attack_rate": 3.0,
+    "tier_2_gain_rate": null,
+    "tier_2_guard_rate": null
   },
   {
     "opp_id": "OP116",
@@ -11161,9 +11485,12 @@
     },
     "tier_2_gain_bonus": null,
     "tier_2_guard_bonus": null,
-    "attack_rate": 3.0,
-    "gain_rate": null,
-    "guard_rate": null
+    "tier_1_attack_rate": 1.5,
+    "tier_1_gain_rate": null,
+    "tier_1_guard_rate": null,
+    "tier_2_attack_rate": 3.0,
+    "tier_2_gain_rate": null,
+    "tier_2_guard_rate": null
   },
   {
     "opp_id": "OP117",
@@ -11247,9 +11574,12 @@
     },
     "tier_2_gain_bonus": null,
     "tier_2_guard_bonus": null,
-    "attack_rate": 3.0,
-    "gain_rate": null,
-    "guard_rate": null
+    "tier_1_attack_rate": 1.5,
+    "tier_1_gain_rate": null,
+    "tier_1_guard_rate": null,
+    "tier_2_attack_rate": 3.0,
+    "tier_2_gain_rate": null,
+    "tier_2_guard_rate": null
   },
   {
     "opp_id": "OP118",
@@ -11431,9 +11761,12 @@
       "min": 0,
       "max": 2
     },
-    "attack_rate": 3.0,
-    "gain_rate": 2.0,
-    "guard_rate": 1.5
+    "tier_1_attack_rate": 1.5,
+    "tier_1_gain_rate": 3.0,
+    "tier_1_guard_rate": 2.0,
+    "tier_2_attack_rate": 3.0,
+    "tier_2_gain_rate": 2.0,
+    "tier_2_guard_rate": 1.5
   },
   {
     "opp_id": "OP119",
@@ -11562,9 +11895,12 @@
       "min": 0,
       "max": 2
     },
-    "attack_rate": 3.0,
-    "gain_rate": 2.0,
-    "guard_rate": 1.5
+    "tier_1_attack_rate": 1.5,
+    "tier_1_gain_rate": 3.0,
+    "tier_1_guard_rate": 2.0,
+    "tier_2_attack_rate": 3.0,
+    "tier_2_gain_rate": 2.0,
+    "tier_2_guard_rate": 1.5
   },
   {
     "opp_id": "OP120",
@@ -11752,9 +12088,12 @@
       "min": 0,
       "max": 2
     },
-    "attack_rate": 3.0,
-    "gain_rate": 2.0,
-    "guard_rate": 1.5
+    "tier_1_attack_rate": 1.5,
+    "tier_1_gain_rate": 3.0,
+    "tier_1_guard_rate": 2.0,
+    "tier_2_attack_rate": 3.0,
+    "tier_2_gain_rate": 2.0,
+    "tier_2_guard_rate": 1.5
   },
   {
     "opp_id": "OP121",
@@ -11873,9 +12212,12 @@
       "min": 0,
       "max": 2
     },
-    "attack_rate": 3.0,
-    "gain_rate": 2.0,
-    "guard_rate": 1.5
+    "tier_1_attack_rate": 1.5,
+    "tier_1_gain_rate": 3.0,
+    "tier_1_guard_rate": 2.0,
+    "tier_2_attack_rate": 3.0,
+    "tier_2_gain_rate": 2.0,
+    "tier_2_guard_rate": 1.5
   },
   {
     "opp_id": "OP122",
@@ -12028,9 +12370,12 @@
       "min": 0,
       "max": 2
     },
-    "attack_rate": 3.0,
-    "gain_rate": 2.0,
-    "guard_rate": 1.5
+    "tier_1_attack_rate": 1.5,
+    "tier_1_gain_rate": 3.0,
+    "tier_1_guard_rate": 2.0,
+    "tier_2_attack_rate": 3.0,
+    "tier_2_gain_rate": 2.0,
+    "tier_2_guard_rate": 1.5
   },
   {
     "opp_id": "OP123",
@@ -12238,9 +12583,12 @@
       "min": 0,
       "max": 2
     },
-    "attack_rate": 3.0,
-    "gain_rate": 2.0,
-    "guard_rate": 1.5
+    "tier_1_attack_rate": 1.5,
+    "tier_1_gain_rate": 3.0,
+    "tier_1_guard_rate": 2.0,
+    "tier_2_attack_rate": 3.0,
+    "tier_2_gain_rate": 2.0,
+    "tier_2_guard_rate": 1.5
   },
   {
     "opp_id": "OP124",
@@ -12407,9 +12755,12 @@
       "min": 0,
       "max": 2
     },
-    "attack_rate": 3.0,
-    "gain_rate": 2.0,
-    "guard_rate": 1.5
+    "tier_1_attack_rate": 1.5,
+    "tier_1_gain_rate": 3.0,
+    "tier_1_guard_rate": 2.0,
+    "tier_2_attack_rate": 3.0,
+    "tier_2_gain_rate": 2.0,
+    "tier_2_guard_rate": 1.5
   },
   {
     "opp_id": "OP125",
@@ -12526,9 +12877,12 @@
       "min": 0,
       "max": 2
     },
-    "attack_rate": 3.0,
-    "gain_rate": 2.0,
-    "guard_rate": 1.5
+    "tier_1_attack_rate": 1.5,
+    "tier_1_gain_rate": 3.0,
+    "tier_1_guard_rate": 2.0,
+    "tier_2_attack_rate": 3.0,
+    "tier_2_gain_rate": 2.0,
+    "tier_2_guard_rate": 1.5
   },
   {
     "opp_id": "OP15",
@@ -12676,9 +13030,12 @@
       "min": 0,
       "max": 2
     },
-    "attack_rate": 3.0,
-    "gain_rate": 2.0,
-    "guard_rate": 1.5
+    "tier_1_attack_rate": 1.5,
+    "tier_1_gain_rate": 3.0,
+    "tier_1_guard_rate": 2.0,
+    "tier_2_attack_rate": 3.0,
+    "tier_2_gain_rate": 2.0,
+    "tier_2_guard_rate": 1.5
   },
   {
     "opp_id": "OP22",
@@ -12729,9 +13086,12 @@
       "min": 0,
       "max": 2
     },
-    "attack_rate": 3.0,
-    "gain_rate": 2.0,
-    "guard_rate": 1.5
+    "tier_1_attack_rate": 1.5,
+    "tier_1_gain_rate": 3.0,
+    "tier_1_guard_rate": 2.0,
+    "tier_2_attack_rate": 3.0,
+    "tier_2_gain_rate": 2.0,
+    "tier_2_guard_rate": 1.5
   },
   {
     "opp_id": "OP35",
@@ -12782,9 +13142,12 @@
       "min": 0,
       "max": 2
     },
-    "attack_rate": 3.0,
-    "gain_rate": 2.0,
-    "guard_rate": 1.5
+    "tier_1_attack_rate": 1.5,
+    "tier_1_gain_rate": 3.0,
+    "tier_1_guard_rate": 2.0,
+    "tier_2_attack_rate": 3.0,
+    "tier_2_gain_rate": 2.0,
+    "tier_2_guard_rate": 1.5
   },
   {
     "opp_id": "OP40",
@@ -12835,9 +13198,12 @@
       "min": 0,
       "max": 2
     },
-    "attack_rate": 3.0,
-    "gain_rate": 2.0,
-    "guard_rate": 1.5
+    "tier_1_attack_rate": 1.5,
+    "tier_1_gain_rate": 3.0,
+    "tier_1_guard_rate": 2.0,
+    "tier_2_attack_rate": 3.0,
+    "tier_2_gain_rate": 2.0,
+    "tier_2_guard_rate": 1.5
   },
   {
     "opp_id": "OP27",
@@ -12935,9 +13301,12 @@
       "min": 0,
       "max": 2
     },
-    "attack_rate": 3.0,
-    "gain_rate": 2.0,
-    "guard_rate": 1.5
+    "tier_1_attack_rate": 1.5,
+    "tier_1_gain_rate": 3.0,
+    "tier_1_guard_rate": 2.0,
+    "tier_2_attack_rate": 3.0,
+    "tier_2_gain_rate": 2.0,
+    "tier_2_guard_rate": 1.5
   },
   {
     "opp_id": "OP102",
@@ -13074,9 +13443,12 @@
       "min": 0,
       "max": 2
     },
-    "attack_rate": 3.0,
-    "gain_rate": 2.0,
-    "guard_rate": 1.5
+    "tier_1_attack_rate": 1.5,
+    "tier_1_gain_rate": 3.0,
+    "tier_1_guard_rate": 2.0,
+    "tier_2_attack_rate": 3.0,
+    "tier_2_gain_rate": 2.0,
+    "tier_2_guard_rate": 1.5
   },
   {
     "opp_id": "OP10",
@@ -13206,9 +13578,12 @@
       "min": 0,
       "max": 2
     },
-    "attack_rate": 3.0,
-    "gain_rate": 2.0,
-    "guard_rate": 1.5
+    "tier_1_attack_rate": 1.5,
+    "tier_1_gain_rate": 3.0,
+    "tier_1_guard_rate": 2.0,
+    "tier_2_attack_rate": 3.0,
+    "tier_2_gain_rate": 2.0,
+    "tier_2_guard_rate": 1.5
   },
   {
     "opp_id": "OP126",
@@ -13279,9 +13654,12 @@
       "min": 0,
       "max": 2
     },
-    "attack_rate": 3.0,
-    "gain_rate": 2.0,
-    "guard_rate": 1.5
+    "tier_1_attack_rate": 1.5,
+    "tier_1_gain_rate": 3.0,
+    "tier_1_guard_rate": 2.0,
+    "tier_2_attack_rate": 3.0,
+    "tier_2_gain_rate": 2.0,
+    "tier_2_guard_rate": 1.5
   },
   {
     "opp_id": "OP127",
@@ -13345,9 +13723,12 @@
       "min": 0,
       "max": 2
     },
-    "attack_rate": 3.0,
-    "gain_rate": 2.0,
-    "guard_rate": 1.5
+    "tier_1_attack_rate": 1.5,
+    "tier_1_gain_rate": 3.0,
+    "tier_1_guard_rate": 2.0,
+    "tier_2_attack_rate": 3.0,
+    "tier_2_gain_rate": 2.0,
+    "tier_2_guard_rate": 1.5
   },
   {
     "opp_id": "OP128",
@@ -13409,9 +13790,12 @@
       "min": 0,
       "max": 2
     },
-    "attack_rate": 3.0,
-    "gain_rate": 2.0,
-    "guard_rate": 1.5
+    "tier_1_attack_rate": 1.5,
+    "tier_1_gain_rate": 3.0,
+    "tier_1_guard_rate": 2.0,
+    "tier_2_attack_rate": 3.0,
+    "tier_2_gain_rate": 2.0,
+    "tier_2_guard_rate": 1.5
   },
   {
     "opp_id": "OP129",
@@ -13477,9 +13861,12 @@
       "min": 0,
       "max": 2
     },
-    "attack_rate": 3.0,
-    "gain_rate": 2.0,
-    "guard_rate": 1.5
+    "tier_1_attack_rate": 1.5,
+    "tier_1_gain_rate": 3.0,
+    "tier_1_guard_rate": 2.0,
+    "tier_2_attack_rate": 3.0,
+    "tier_2_gain_rate": 2.0,
+    "tier_2_guard_rate": 1.5
   },
   {
     "opp_id": "OP130",
@@ -13540,9 +13927,12 @@
       "min": 0,
       "max": 2
     },
-    "attack_rate": 3.0,
-    "gain_rate": 2.0,
-    "guard_rate": 1.5
+    "tier_1_attack_rate": 1.5,
+    "tier_1_gain_rate": 3.0,
+    "tier_1_guard_rate": 2.0,
+    "tier_2_attack_rate": 3.0,
+    "tier_2_gain_rate": 2.0,
+    "tier_2_guard_rate": 1.5
   },
   {
     "opp_id": "OP131",
@@ -13603,9 +13993,12 @@
       "min": 0,
       "max": 2
     },
-    "attack_rate": 3.0,
-    "gain_rate": 2.0,
-    "guard_rate": 1.5
+    "tier_1_attack_rate": 1.5,
+    "tier_1_gain_rate": 3.0,
+    "tier_1_guard_rate": 2.0,
+    "tier_2_attack_rate": 3.0,
+    "tier_2_gain_rate": 2.0,
+    "tier_2_guard_rate": 1.5
   },
   {
     "opp_id": "OP132",
@@ -13653,9 +14046,12 @@
       "min": 0,
       "max": 2
     },
-    "attack_rate": 3.0,
-    "gain_rate": null,
-    "guard_rate": 1.5
+    "tier_1_attack_rate": 1.5,
+    "tier_1_gain_rate": null,
+    "tier_1_guard_rate": 2.0,
+    "tier_2_attack_rate": 3.0,
+    "tier_2_gain_rate": null,
+    "tier_2_guard_rate": 1.5
   },
   {
     "opp_id": "OP133",
@@ -13703,9 +14099,12 @@
       "min": 0,
       "max": 2
     },
-    "attack_rate": 3.0,
-    "gain_rate": null,
-    "guard_rate": 1.5
+    "tier_1_attack_rate": 1.5,
+    "tier_1_gain_rate": null,
+    "tier_1_guard_rate": 2.0,
+    "tier_2_attack_rate": 3.0,
+    "tier_2_gain_rate": null,
+    "tier_2_guard_rate": 1.5
   },
   {
     "opp_id": "OP134",
@@ -13753,9 +14152,12 @@
       "min": 0,
       "max": 2
     },
-    "attack_rate": 3.0,
-    "gain_rate": null,
-    "guard_rate": 1.5
+    "tier_1_attack_rate": 1.5,
+    "tier_1_gain_rate": null,
+    "tier_1_guard_rate": 2.0,
+    "tier_2_attack_rate": 3.0,
+    "tier_2_gain_rate": null,
+    "tier_2_guard_rate": 1.5
   },
   {
     "opp_id": "OP135",
@@ -13832,9 +14234,12 @@
       "min": 0,
       "max": 2
     },
-    "attack_rate": 3.0,
-    "gain_rate": 2.0,
-    "guard_rate": 1.5
+    "tier_1_attack_rate": 1.5,
+    "tier_1_gain_rate": 3.0,
+    "tier_1_guard_rate": 2.0,
+    "tier_2_attack_rate": 3.0,
+    "tier_2_gain_rate": 2.0,
+    "tier_2_guard_rate": 1.5
   },
   {
     "opp_id": "OP136",
@@ -13940,9 +14345,12 @@
       "min": 0,
       "max": 2
     },
-    "attack_rate": 3.0,
-    "gain_rate": 2.0,
-    "guard_rate": 1.5
+    "tier_1_attack_rate": 1.5,
+    "tier_1_gain_rate": 3.0,
+    "tier_1_guard_rate": 2.0,
+    "tier_2_attack_rate": 3.0,
+    "tier_2_gain_rate": 2.0,
+    "tier_2_guard_rate": 1.5
   },
   {
     "opp_id": "OP137",
@@ -14039,9 +14447,12 @@
       "min": 0,
       "max": 2
     },
-    "attack_rate": 3.0,
-    "gain_rate": 2.0,
-    "guard_rate": 1.5
+    "tier_1_attack_rate": 1.5,
+    "tier_1_gain_rate": 3.0,
+    "tier_1_guard_rate": 2.0,
+    "tier_2_attack_rate": 3.0,
+    "tier_2_gain_rate": 2.0,
+    "tier_2_guard_rate": 1.5
   },
   {
     "opp_id": "OP138",
@@ -14114,9 +14525,12 @@
       "min": 0,
       "max": 2
     },
-    "attack_rate": 3.0,
-    "gain_rate": 2.0,
-    "guard_rate": 1.5
+    "tier_1_attack_rate": 1.5,
+    "tier_1_gain_rate": 3.0,
+    "tier_1_guard_rate": 2.0,
+    "tier_2_attack_rate": 3.0,
+    "tier_2_gain_rate": 2.0,
+    "tier_2_guard_rate": 1.5
   },
   {
     "opp_id": "OP139",
@@ -14187,9 +14601,12 @@
       "min": 0,
       "max": 2
     },
-    "attack_rate": 3.0,
-    "gain_rate": 2.0,
-    "guard_rate": 1.5
+    "tier_1_attack_rate": 1.5,
+    "tier_1_gain_rate": 3.0,
+    "tier_1_guard_rate": 2.0,
+    "tier_2_attack_rate": 3.0,
+    "tier_2_gain_rate": 2.0,
+    "tier_2_guard_rate": 1.5
   },
   {
     "opp_id": "OP140",
@@ -14315,9 +14732,12 @@
       "min": 0,
       "max": 2
     },
-    "attack_rate": 3.0,
-    "gain_rate": 2.0,
-    "guard_rate": 1.5
+    "tier_1_attack_rate": 1.5,
+    "tier_1_gain_rate": 3.0,
+    "tier_1_guard_rate": 2.0,
+    "tier_2_attack_rate": 3.0,
+    "tier_2_gain_rate": 2.0,
+    "tier_2_guard_rate": 1.5
   },
   {
     "opp_id": "OP141",
@@ -14441,9 +14861,12 @@
       "min": 0,
       "max": 2
     },
-    "attack_rate": 3.0,
-    "gain_rate": 2.0,
-    "guard_rate": 1.5
+    "tier_1_attack_rate": 1.5,
+    "tier_1_gain_rate": 3.0,
+    "tier_1_guard_rate": 2.0,
+    "tier_2_attack_rate": 3.0,
+    "tier_2_gain_rate": 2.0,
+    "tier_2_guard_rate": 1.5
   },
   {
     "opp_id": "OP142",
@@ -14542,9 +14965,12 @@
       "min": 0,
       "max": 2
     },
-    "attack_rate": 3.0,
-    "gain_rate": 2.0,
-    "guard_rate": 1.5
+    "tier_1_attack_rate": 1.5,
+    "tier_1_gain_rate": 3.0,
+    "tier_1_guard_rate": 2.0,
+    "tier_2_attack_rate": 3.0,
+    "tier_2_gain_rate": 2.0,
+    "tier_2_guard_rate": 1.5
   },
   {
     "opp_id": "OP143",
@@ -14645,9 +15071,12 @@
       "min": 0,
       "max": 2
     },
-    "attack_rate": 3.0,
-    "gain_rate": 2.0,
-    "guard_rate": 1.5
+    "tier_1_attack_rate": 1.5,
+    "tier_1_gain_rate": 3.0,
+    "tier_1_guard_rate": 2.0,
+    "tier_2_attack_rate": 3.0,
+    "tier_2_gain_rate": 2.0,
+    "tier_2_guard_rate": 1.5
   },
   {
     "opp_id": "OP144",
@@ -14710,9 +15139,12 @@
       "min": 0,
       "max": 2
     },
-    "attack_rate": 3.0,
-    "gain_rate": 2.0,
-    "guard_rate": 1.5
+    "tier_1_attack_rate": 1.5,
+    "tier_1_gain_rate": 3.0,
+    "tier_1_guard_rate": 2.0,
+    "tier_2_attack_rate": 3.0,
+    "tier_2_gain_rate": 2.0,
+    "tier_2_guard_rate": 1.5
   },
   {
     "opp_id": "OP145",
@@ -14773,9 +15205,12 @@
       "min": 0,
       "max": 2
     },
-    "attack_rate": 3.0,
-    "gain_rate": 2.0,
-    "guard_rate": 1.5
+    "tier_1_attack_rate": 1.5,
+    "tier_1_gain_rate": 3.0,
+    "tier_1_guard_rate": 2.0,
+    "tier_2_attack_rate": 3.0,
+    "tier_2_gain_rate": 2.0,
+    "tier_2_guard_rate": 1.5
   },
   {
     "opp_id": "OP146",
@@ -14861,9 +15296,12 @@
       "min": 0,
       "max": 2
     },
-    "attack_rate": 3.0,
-    "gain_rate": 2.0,
-    "guard_rate": 1.5
+    "tier_1_attack_rate": 1.5,
+    "tier_1_gain_rate": 3.0,
+    "tier_1_guard_rate": 2.0,
+    "tier_2_attack_rate": 3.0,
+    "tier_2_gain_rate": 2.0,
+    "tier_2_guard_rate": 1.5
   },
   {
     "opp_id": "OP147",
@@ -14938,9 +15376,12 @@
       "min": 0,
       "max": 2
     },
-    "attack_rate": 3.0,
-    "gain_rate": 2.0,
-    "guard_rate": 1.5
+    "tier_1_attack_rate": 1.5,
+    "tier_1_gain_rate": 3.0,
+    "tier_1_guard_rate": 2.0,
+    "tier_2_attack_rate": 3.0,
+    "tier_2_gain_rate": 2.0,
+    "tier_2_guard_rate": 1.5
   },
   {
     "opp_id": "OP148",
@@ -14998,9 +15439,12 @@
       "min": 0,
       "max": 2
     },
-    "attack_rate": 3.0,
-    "gain_rate": 2.0,
-    "guard_rate": 1.5
+    "tier_1_attack_rate": 1.5,
+    "tier_1_gain_rate": 3.0,
+    "tier_1_guard_rate": 2.0,
+    "tier_2_attack_rate": 3.0,
+    "tier_2_gain_rate": 2.0,
+    "tier_2_guard_rate": 1.5
   },
   {
     "opp_id": "OP149",
@@ -15057,9 +15501,12 @@
       "min": 0,
       "max": 2
     },
-    "attack_rate": 3.0,
-    "gain_rate": 2.0,
-    "guard_rate": 1.5
+    "tier_1_attack_rate": 1.5,
+    "tier_1_gain_rate": 3.0,
+    "tier_1_guard_rate": 2.0,
+    "tier_2_attack_rate": 3.0,
+    "tier_2_gain_rate": 2.0,
+    "tier_2_guard_rate": 1.5
   },
   {
     "opp_id": "OP150",
@@ -15116,9 +15563,12 @@
       "min": 0,
       "max": 2
     },
-    "attack_rate": 3.0,
-    "gain_rate": 2.0,
-    "guard_rate": 1.5
+    "tier_1_attack_rate": 1.5,
+    "tier_1_gain_rate": 3.0,
+    "tier_1_guard_rate": 2.0,
+    "tier_2_attack_rate": 3.0,
+    "tier_2_gain_rate": 2.0,
+    "tier_2_guard_rate": 1.5
   },
   {
     "opp_id": "OP151",
@@ -15174,9 +15624,12 @@
       "min": 0,
       "max": 2
     },
-    "attack_rate": 3.0,
-    "gain_rate": 2.0,
-    "guard_rate": 1.5
+    "tier_1_attack_rate": 1.5,
+    "tier_1_gain_rate": 3.0,
+    "tier_1_guard_rate": 2.0,
+    "tier_2_attack_rate": 3.0,
+    "tier_2_gain_rate": 2.0,
+    "tier_2_guard_rate": 1.5
   },
   {
     "opp_id": "OP152",
@@ -15236,9 +15689,12 @@
       "min": 0,
       "max": 2
     },
-    "attack_rate": 3.0,
-    "gain_rate": 2.0,
-    "guard_rate": 1.5
+    "tier_1_attack_rate": 1.5,
+    "tier_1_gain_rate": 3.0,
+    "tier_1_guard_rate": 2.0,
+    "tier_2_attack_rate": 3.0,
+    "tier_2_gain_rate": 2.0,
+    "tier_2_guard_rate": 1.5
   },
   {
     "opp_id": "OP153",
@@ -15295,9 +15751,12 @@
       "min": 0,
       "max": 2
     },
-    "attack_rate": 3.0,
-    "gain_rate": 2.0,
-    "guard_rate": 1.5
+    "tier_1_attack_rate": 1.5,
+    "tier_1_gain_rate": 3.0,
+    "tier_1_guard_rate": 2.0,
+    "tier_2_attack_rate": 3.0,
+    "tier_2_gain_rate": 2.0,
+    "tier_2_guard_rate": 1.5
   },
   {
     "opp_id": "OP154",
@@ -15361,9 +15820,12 @@
       "min": 0,
       "max": 2
     },
-    "attack_rate": 3.0,
-    "gain_rate": 2.0,
-    "guard_rate": 1.5
+    "tier_1_attack_rate": 1.5,
+    "tier_1_gain_rate": 3.0,
+    "tier_1_guard_rate": 2.0,
+    "tier_2_attack_rate": 3.0,
+    "tier_2_gain_rate": 2.0,
+    "tier_2_guard_rate": 1.5
   },
   {
     "opp_id": "OP155",
@@ -15427,9 +15889,12 @@
       "min": 0,
       "max": 2
     },
-    "attack_rate": 3.0,
-    "gain_rate": 2.0,
-    "guard_rate": 1.5
+    "tier_1_attack_rate": 1.5,
+    "tier_1_gain_rate": 3.0,
+    "tier_1_guard_rate": 2.0,
+    "tier_2_attack_rate": 3.0,
+    "tier_2_gain_rate": 2.0,
+    "tier_2_guard_rate": 1.5
   },
   {
     "opp_id": "OP156",
@@ -15493,9 +15958,12 @@
       "min": 0,
       "max": 2
     },
-    "attack_rate": 3.0,
-    "gain_rate": 2.0,
-    "guard_rate": 1.5
+    "tier_1_attack_rate": 1.5,
+    "tier_1_gain_rate": 3.0,
+    "tier_1_guard_rate": 2.0,
+    "tier_2_attack_rate": 3.0,
+    "tier_2_gain_rate": 2.0,
+    "tier_2_guard_rate": 1.5
   },
   {
     "opp_id": "OP157",
@@ -15559,9 +16027,12 @@
       "min": 0,
       "max": 2
     },
-    "attack_rate": 3.0,
-    "gain_rate": 2.0,
-    "guard_rate": 1.5
+    "tier_1_attack_rate": 1.5,
+    "tier_1_gain_rate": 3.0,
+    "tier_1_guard_rate": 2.0,
+    "tier_2_attack_rate": 3.0,
+    "tier_2_gain_rate": 2.0,
+    "tier_2_guard_rate": 1.5
   },
   {
     "opp_id": "OP158",
@@ -15616,9 +16087,12 @@
       "min": 0,
       "max": 2
     },
-    "attack_rate": 3.0,
-    "gain_rate": 2.0,
-    "guard_rate": 1.5
+    "tier_1_attack_rate": 1.5,
+    "tier_1_gain_rate": 3.0,
+    "tier_1_guard_rate": 2.0,
+    "tier_2_attack_rate": 3.0,
+    "tier_2_gain_rate": 2.0,
+    "tier_2_guard_rate": 1.5
   },
   {
     "opp_id": "OP159",
@@ -15673,8 +16147,11 @@
       "min": 0,
       "max": 2
     },
-    "attack_rate": 3.0,
-    "gain_rate": 2.0,
-    "guard_rate": 1.5
+    "tier_1_attack_rate": 1.5,
+    "tier_1_gain_rate": 3.0,
+    "tier_1_guard_rate": 2.0,
+    "tier_2_attack_rate": 3.0,
+    "tier_2_gain_rate": 2.0,
+    "tier_2_guard_rate": 1.5
   }
 ]
