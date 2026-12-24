@@ -2555,10 +2555,10 @@
   {
     "topic_id": "TP70",
     "name": "Training Ainu-Speaking Reporters",
-    "description": "One Ainu-language news bulletin airs each week from a regional radio studio, and public support could train Ainu-speaking reporters so the newsroom is built by speakers of the language.",
+    "description": "An Ainu-language radio program airs for a full hour twice a week, hosted by elderly speakers of the language. Public support could train younger Ainu-speaking reporters to gather the news and one day take over the hour.",
     "room": "Press conference",
     "stakeholders_override": "BO28+; BO29+; BO08+; BO23-; BO15-",
-    "case_for": "News made by speakers of the language is better news, and training reporters first builds the newsroom the language needs.",
+    "case_for": "The hosts cannot carry the program forever, and reporters who speak the language would keep it on the air and bring it news of its own.",
     "case_against": "Training a handful of reporters for a small audience spends public money, and broadcasters could train their own staff.",
     "who_gains": "Ainu-speaking trainees, listeners and the newsroom.",
     "who_pays": "Taxpayers and the broadcaster's training budget.",
@@ -3040,7 +3040,7 @@
     "room": "Policy study",
     "stakeholders_override": "BO23+; BO26+; BO08+; BO02-; BO03-; BO17-",
     "case_for": "An office that reports to a minister cannot easily investigate a minister, and an independent bureau would remove that awkwardness for both of them.",
-    "case_against": "A bureau that needs nobody's permission also answers to nobody, and Yezo already has an Ethics Office that has never been given enough staff.",
+    "case_against": "A bureau that needs nobody's permission also answers to nobody, and its critics say that more staff for the Ethics Office would do the same work.",
     "who_gains": "Voters, honest officials and firms that lose contracts to better-connected rivals.",
     "who_pays": "Members and officials under investigation, and the Ministry of Ethics and Prosecution, which would lose its lead.",
     "positions": [

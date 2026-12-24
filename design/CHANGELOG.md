@@ -4629,3 +4629,18 @@ All new wording is Claude's draft. Scripts: `tools/workbook/archive/city_second_
 ## Forty-two people for the cities abroad (2026-12-24, Cameron)
 
 Seven new Area Characters for each city, Tokyo too (VEN16 to VEN57), so each has eight. Names, Japanese names, titles and looks are Claude's drafts for Cameron to approve; nobody shares a name with anyone already in the game. A person with no picture stays hidden from players, so nothing shows until the art exists. They speak the overheard lines already written. Script: `tools/workbook/archive/city_people_2026-12-24.py`.
+
+## Canon of the five cities and the open drafts settled (2026-12-24, Cameron)
+
+Cameron answered twenty popup questions; the answers are in `design/CANON_RULINGS.md` sections 14, 21 and 22. What changed in the game (129 cells, `tools/workbook/archive/cameron_rulings_2026-12-24.py`):
+
+| Change | Where |
+|---|---|
+| Ainu-language radio is a full hour twice a week, hosted by elderly speakers. The topic is now about training younger reporters to join and follow them | TP70, LV213, about 60 debate lines, 5 room questions, VQ780 |
+| No real town is named as having lost its bank | TP109, 7 lines |
+| A thin Ethics Office is what critics say, not a fact | TP108's Case Against |
+| Two Amendment Debate lines in Cameron's words | OC12321, OC12324 |
+| EV153 in two sentences | Events |
+| The 42 people in the cities marked approved | Area Characters |
+
+New papers: the content team's request for the next three batches (`design/proposals/CONTENT_TEAM_REQUEST_2026-12-24.md`) and the list of what each numbered provision says (`design/review/PROVISIONS_FIVE_CITIES_2026-12-24.md`).

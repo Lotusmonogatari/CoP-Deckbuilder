@@ -37,6 +37,8 @@ The IDs of everything that waits stay reserved. `tools/workbook/archive/five_reg
 
 ## For the next package
 
+**The full list is now `design/proposals/CONTENT_TEAM_REQUEST_2026-12-24.md`.**
+
 | # | Send |
 |---|---|
 | 1 | Lines for the 10 extreme topics and the 10 bills, as planned |
@@ -57,4 +59,4 @@ The IDs of everything that waits stay reserved. `tools/workbook/archive/five_reg
 | Beijing | VEN44 to VEN50 | VN27; VN28; VN29; VN30 | |
 | Singapore | VEN51 to VEN57 | VN31; VN32; VN33; VN34 | |
 
-All 42 are on the Area Characters tab as Claude's drafts, waiting for Cameron's approval: name, Japanese name, romaji, title, gender, and in the Note column how they look, for the artist. Each stays hidden from players until their picture exists. No new lines are needed: each city's overheard lines are already written for "somebody at this place", so the new people take them over at once.
+All 42 are on the Area Characters tab approved by Cameron on 2026-12-24: name, Japanese name, romaji, title, gender, and in the Note column how they look, for the artist. Each stays hidden from players until their picture exists. No new lines are needed: each city's overheard lines are already written for "somebody at this place", so the new people take them over at once.

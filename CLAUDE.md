@@ -108,7 +108,6 @@ The meta numbers, stage rewards, crisis triggers (Town Hall, Steering Committee,
 **Unresolved: ask, don't guess.**
 
 - **Party post titles:** which real-world post titles Yezo's parties use (`opponents.json`'s Title column overrides Role for display).
-- **The Theme → organization mapping** (Question Themes tab) is a draft Claude wrote for Cameron to correct.
 - **What an Election Day does to a selected player:** Election Strength is wired (P20, built from Cameron's "Election and campaign: final guidance"): it feeds the Candidate Selection score (strength 50%, alignment 25%, influence 25%), the polls and the Campaign Office. `ElectionOutcome` is a stub that seats every selected player; Cameron's decided direction (a district seat can be lost on low strength, the safety net falls back to a list seat, results feed party and personal success through thresholds) has **no numbers yet**: ask before adding them.
 - **Audio:** the plan and brief exist (`design/proposals/AUDIO_PLAN_2026-10-26.md`). The background-music files are in (`assets/audio/music/`, the playlist in `data/sounds.json`); effects, button sounds and voice lines have no files yet.
 
@@ -273,3 +272,4 @@ How the code is organised (autoloads, the rules-versus-screens split, the battle
 - Cities open two weeks apart, two gifts each, and the city's own character leads every room there but the press (2026-12-24, Cameron; branch `claude/clever-goodall-aagrc8`)
 - New faces on a second trip: nine visitors for each city's Office Hours, 100 more watching lines, the least-met fill a room out, how many people a city needs (2026-12-24, Cameron; branch `claude/clever-goodall-aagrc8`)
 - Seven new Area Characters for each city abroad, drafted for Cameron's approval and hidden until their pictures exist: VEN16 to VEN57 (2026-12-24, Cameron; branch `claude/clever-goodall-aagrc8`)
+- Canon of the five cities and the older open drafts settled in popups: Ainu radio twice a week, no real town without a bank, the 42 people and twelve names approved; the content team's request for the next three batches (2026-12-24, Cameron; branch `claude/clever-goodall-aagrc8`)

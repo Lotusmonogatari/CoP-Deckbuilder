@@ -1,20 +1,21 @@
 # Open drafts for Cameron (2026-12-23)
 
-**Summary:** 9 items need you. Items 3 and 9 are quick; 5 to 8 need a read; 10 to 12 can wait. You answered 1, 2, 3 and 4 on 2026-12-23 (below); 3 left one follow-up.
+**Summary:** every item is answered except one: item 8, the Amendment Debate lines, where Cameron rewrote two sample lines and the other 790 remain drafts.
 
-## Needs your answer
+## Answered on 2026-12-24
 
-| # | Item | What it is today | I'd suggest |
-|---|---|---|---|
-| 3 | Is there already a ferry to Kunashiri? | You named Kunashiri as the ferry topic's island. BI09's lines already mention a ferry there ("The ferry to Kunashiri is the islands' lifeline! I'm voting to keep it running!"), but the topic says islanders wait for whatever boat comes. | An irregular boat runs today and the topic is about a dependable one: no lines need to change |
-| 5 | Ainu co-management (TP67, LV210) | Invents a joint board shared by Ainu communities and the ministry; 20 rows of lines mention it. TP68 to TP70 (rangers, craft label, reporters) invent smaller programs. | Read TP67 first, then keep or change it |
-| 6 | Gaps in the amendments (BI71 to BI74) | They never say which visits, which towns, who publishes costs, or what the report must find. Opponents press on this. | Leave the gaps: they are honest weak points to argue about |
-| 7 | BI74's amendment lines | They assume the hospital pay scale still applies when a hospital chooses direct hiring. | Confirm |
-| 8 | Amendment Debate lines | 32 questions, 792 spoken lines and 28 transitions, all in `AMENDMENT_LINES_BI71_BI74_2026-12-23.md` | Read one bill, then tell me what to change in all four |
-| 9 | Rokkasho (TP49, LV190) | The town is in your canon rulings; the nuclear fuel facility is not. | Confirm the facility exists in Yezo |
-| 10 | Twelve names I drafted | Listed below | Keep or rename |
-| 11 | Theme to organization mapping | Which organizations care about which question themes: my draft | A separate sitting |
-| 12 | One question's Earnest grade (S11683, parking permit stickers) | I lowered Earnest from strong to middling so the Candidate Selection Committee keeps no taste of its own | Keep |
+| # | Item | Cameron's answer |
+|---|---|---|
+| 3 | Kunashiri | A boat runs today without a dependable timetable; no lines change |
+| 5 | Ainu topics (TP67 to TP70) | Kept. TP70 now says a full hour twice a week, hosted by elderly Ainu speakers; its lines were reworded |
+| 6 | Gaps in the amendments | Left as they are |
+| 7 | BI74's pay scale | It still applies |
+| 8 | Amendment Debate lines | Two lines in his own words: "Let us move forward. Each day delayed is care denied!" and "They will ask what you are cutting. Tell them first what stays whole, starting with the nurses." |
+| 9 | Rokkasho | The facility exists |
+| 10 | Twelve names | Approved |
+| 11 | Theme to organization mapping | Accepted as it is |
+| 12 | S11683's Earnest grade | Kept |
+| | EV153 and EV154 | Kept; EV153 tidied into two sentences |
 
 ## The twelve names (item 10)
 

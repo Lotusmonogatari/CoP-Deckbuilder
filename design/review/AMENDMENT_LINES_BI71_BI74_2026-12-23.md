@@ -57,7 +57,7 @@ Side: For and Against argue about the bill, Ally is a demanding friend. Every li
 |  |  | For | Follow-up care and minor illness belong together in section one, because the same family makes both trips. |
 |  |  | Against | A shorter list of video visits adds no nurse to any clinic. My objection to section two stands, and I ask members to hold to theirs. |
 |  |  | Against | I would support money for a pediatrician who visits the villages. This amendment offers a document, a date and a shorter list. |
-|  |  | Ally | They will ask what you are cutting. Tell them first what stays whole, starting with the nurse or parent in section two. |
+|  |  | Ally | They will ask what you are cutting. Tell them first what stays whole, starting with the nurses. |
 | OC12322 | Earnest, block | For | Section five already brings this regulation back after a trial period and every year after. What does a date set by the committee add to that? |
 |  |  | For | Section two has already taken out first exams, injuries and emergencies. That is the narrowing, and it was done with care. |
 |  |  | Against | I grant that a standard published early is an improvement. My objection was to the screen itself, and the amendment leaves the screen in place. |
@@ -69,7 +69,7 @@ Side: For and Against argue about the bill, Ally is a demanding friend. Every li
 |  |  | Against | It breaks my heart to hear this called a remedy! The village asked for care, and we are arguing over the order of the paperwork! |
 |  |  | Ally | Do not let them make you the villain of this! You are asking for clear rules before a sick child is ever put on a call! |
 | OC12324 | Emotional, gain | For | Families far from a pediatrician were promised follow-up care close to home, and I am pleading with you to give them all of it! |
-|  |  | For | Let the village clinics start! How can I tell them not yet? |
+|  |  | For | Let us move forward. Each day delayed is care denied! |
 |  |  | Against | I want a child to be seen by a doctor in the same building, and nothing in this amendment even speaks of it! |
 |  |  | Against | Refuse this, please, and start again with the clinics that have no nurse to spare! |
 |  |  | Ally | Speak to the parent who will hold that tablet! Tell them the rules will be written down before they are asked to trust it! |

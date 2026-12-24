@@ -227,7 +227,7 @@ Cameron approved items 1 to 5 of the BI53 to BI68 Canon Questions workbook ("1-5
 ## 14. The passenger ferry topic (Cameron, 2026-12-23)
 
 - The island in the ferry topic (TP44, LV185) is **Kunashiri Island**, in Chishima prefecture. It is not one of BI61's islands (Rishiri and Rebun).
-- Open: lines in BI09 (OC6086, OC6092, PL4600, PL4601, PL4609) already speak of a ferry to Kunashiri, while TP44's lines say there is no regular crossing. Cameron to say which is right.
+- **A boat runs to Kunashiri today, without a dependable timetable (Cameron, 2026-12-24).** The topic is about making it regular, so BI09's lines about "the ferry to Kunashiri" and the topic's lines both stand.
 
 ## 15. What to call the government (Cameron, 2026-12-24)
 
@@ -291,10 +291,36 @@ Everything a topic describes is a **proposal members argue about**. None of it h
 
 The content team's package reports these as Cameron's answers: all 25 topics stay; the local characters debate; the party ranges on the five bars stay as drafted; real disputes may be named, but no real person, party, company or political label.
 
-**Still open, for Cameron:** the terms of every proposal and the provision numbers speakers cite; what the present arrangement on the bases gives Yezo; the figures spoken in debate (40 protected names, 40 towns without a branch, 30 cut nets, the counts of auditors and inspectors); the towns named as having lost a branch or wanting a plant; the events told in moments and scenes; and the Japanese names of the twenty sites and five people.
+**Confirmed by Cameron, 2026-12-24 (popup answers):**
+
+| Subject | Ruling |
+|---|---|
+| US bases today | Yezo pays a share of their upkeep; its courts cannot try off-duty offenses by US personnel; there is no limit on night flights; nobody keeps a record of late flights |
+| Chips today | The plants in Chitose and Tomakomai make ordinary chips, many sold to China. No plant in Yezo can make advanced chips without tools the USA controls |
+| Muroran and Eniwa | Muroran has a copper refinery that buys Peruvian ore; the rare earths finishing plant there is a proposal. Eniwa has small makers of medical devices |
+| Bank branches | About forty towns in Yezo have no branch. **No real town is named** as having lost its bank |
+| Boats without names | They enter Yezo's waters off Nemuro and Kushiro and cut about thirty nets a season. China once identified one owner and paid |
+| The Ethics Office | That it lacks staff is a **critic's claim** made in debate, not a fact |
+| Provision numbers | Speakers keep citing them. The list to approve: `design/review/PROVISIONS_FIVE_CITIES_2026-12-24.md` |
+| Figures inside the proposals | Kept: 40 protected names, 400 chip jobs, 200 graduates, 40 more investigators |
+| Trip stories and news | All stay, including the odd contract in the coalition's own ministry, the Tomakomai offers, the base truck, the spill in Peru and the lender in Sapporo |
+| Japanese names | The five city characters and all twenty sites are approved |
 
 **Rulings (Cameron, 2026-12-24):** the cities open two weeks apart in this order: Tokyo, Washington, Lima, Singapore, Rome, Beijing. Each city has two gifts. The city's own character is the main one in every room there except the press rooms.
 
-**Open, for Cameron:** the names, titles and looks of the 42 new people in the cities (Area Characters tab, VEN16 to VEN57; Claude's drafts).
+**Approved (Cameron, 2026-12-24):** the names, titles and looks of the 42 new people in the cities (Area Characters tab, VEN16 to VEN57).
 
 **Wording (Cameron, 2026-12-24):** never "base towns". Say "communities that host US military bases", and never assume that the player's own district hosts one.
+
+## 22. Older open drafts settled (Cameron, 2026-12-24)
+
+| Subject | Ruling |
+|---|---|
+| Ainu co-management (TP67) | Stays, as a proposal. No joint board exists today |
+| Ainu rangers and craft label (TP68, TP69) | Approved |
+| Ainu-language radio (TP70) | **A full hour twice a week, hosted by elderly Ainu speakers.** The topic is about training younger reporters to join and follow them |
+| Rokkasho (TP49) | The nuclear fuel facility exists; it is over budget and still debated |
+| Amendments to BI71 to BI74 | Their gaps stay: they are honest weak points to argue about |
+| BI74, amended | A hospital that chooses direct hiring still pays on the hospital's pay scale |
+| Twelve organization members (OP136 to OP147) | Names approved |
+| Question Themes | The mapping of themes to organizations is accepted as it is |

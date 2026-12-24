@@ -2,6 +2,8 @@
 
 *2026-12-24. For the team that wrote `CoP_Japan_Alignment_Content_Package.xlsx`. Send it together with `Game_Workbook.xlsx` from the same day.*
 
+**What to send next is now in `CONTENT_TEAM_REQUEST_2026-12-24.md`, with new ID ranges. Sections 1, 3 and 5.1 here still stand.**
+
 ## Executive summary
 
 | | |
