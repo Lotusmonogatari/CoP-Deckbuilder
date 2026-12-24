@@ -264,3 +264,25 @@ Cameron answered the 20 guesses that took a side. Sixteen stand as drafted: Coun
 | BI58 as amended | The rule on Yezo-sourced materials ends with the repeal. |
 | Butsutou on TP67 and TP70 | Neutral, because it wants the terms agreed with the Ainu community first. |
 | Country Initiative on TP54 | Stays Opposed: the payment has no test of need and no limit. |
+
+## 20. Japan–Yezo alignment and the Tokyo trips (Cameron, 2026-12-24)
+
+Everything a topic describes is a **proposal members argue about**. None of it has happened in Yezo.
+
+| Subject | Ruling |
+|---|---|
+| Ayane Kirihara (桐原彩音), Senior Liaison, Government of Japan | Approved: name, characters and post. She is also an opponent in the Tokyo debates. She never says what she thinks of unification; she may press either side on facts and on Japan's interests. |
+| TP71 Unification with Japan | By a vote of both peoples on the same day, after a joint convention where Yezo holds half the seats. The Ainu reserved seats are the main objection. |
+| TP72 Unified Court of Appeals | Equal seats from both supreme courts, cross-strait cases only, constitutional questions stay with Yezo's supreme court, a five-year trial. |
+| TP73 Japanese requirements and multilingual counters | The matched promise and a small school pilot stand. **No exact figures** ("four percent of the week"). |
+| TP77 One cargo tag | The tag and a proposed cold-cargo pilot through Hakodate stand. **No past trial.** |
+| TP78 Shared rescue pennant | As written: under each country's flag, pooled patrols and fish surveys, rescue desks in Hakodate and Aomori, no right to board. |
+| TP79 A seat on yen policy | As written: a voting seat, matched bank rules, shared inspections. |
+| TP74, TP75, TP76 (Kenshin); TP80, TP81, TP82 (Arata); TP83, TP84, TP85 (Jyurou) | Approved for the later build. |
+| TP86, TP87 (the extremes) | Approved. **No past trial** (the "one in nine" lines go). |
+| BI75 Strategic Disentanglement Act | Proposed by Keizaijiyuutou. Starts at 45 Aye, 43 Nay, 13 abstaining. |
+| BI76 Strategic Conformity Act | Proposed by Country Initiative. Starts at **43 Aye, 46 Nay, 12 abstaining**: the Frontier Party is Neutral and splits 13 / 8 / 6; the other parties stay as drafted. |
+| Moment MO031 | The Tokyo speech is **critical of how Yezo is handling the northern islands** at that time. (Yezo holds all the islands.) |
+| Moments between governments | The leaders' walk in Ōdōri Park, the Aomori squid boats held in Iwate and the patrol lights near Ōma all stay. |
+| Tokyo sites | Japanese Parliament, Japan–Yezo Correspondents Headquarters (日エゾ記者本部), Bilateral Alignment Caucus (両国協調議員連盟), Tokyo Station. |
+| Tokyo gifts | All eight, at the drafted prices. |

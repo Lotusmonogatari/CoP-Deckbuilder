@@ -4564,3 +4564,11 @@ Each of the 635 ally lines marked for one side now has a counterpart for the oth
 ## Alignment bars and the Tokyo trips: outline (2026-12-24, Cameron)
 
 Proposal only, nothing built. Cameron's spec, mock-up and content package for the international alignment bars were assessed against the code, and his four rulings recorded: an extreme's unlock starts only when its bill passes; a country pays the party only after the first visit; one international moment every three weeks; Tokyo is 4 hours each way, with the delegations moved to 18.11.19 and 19.02.18. `design/proposals/ALIGNMENT_BARS_TOKYO_OUTLINE_2026-12-24.md` outlines steps 1 to 3.
+
+## Tokyo trips on weekends, content approvals and the team's catch-up (2026-12-24, Cameron)
+
+Documents only.
+
+- **Flights:** out on a weekend from Sapporo, a full work week in Tokyo from Monday, home the next weekend. Each flight uses up its weekend. A bought ticket works at any time, so a declined seat is never lost. The build outline follows this rule.
+- **Approved:** Ayane Kirihara (also as an opponent in the Tokyo debates; she never gives her view on unification), all 17 topics, both bills, the four sites and the eight gifts. Changed: no exact figures in TP73, no past trials in TP77, TP86 and TP87, BI76 starts at 43 Aye, 46 Nay, 12 abstaining, and moment MO031 is now critical of how Yezo handles the northern islands. Recorded in `design/CANON_RULINGS.md` section 20.
+- **For the content team:** `design/proposals/CONTENT_TEAM_CATCHUP_2026-12-24.md` covers the rulings, the voice, ID blocks and columns, and the scenes and events each trip still needs.

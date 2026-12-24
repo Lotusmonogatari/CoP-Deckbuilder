@@ -1,6 +1,6 @@
 # Alignment bars and the Tokyo trips: build outline (steps 1 to 3)
 
-**Status: waiting for Cameron's "go". Nothing here is built.** Sources: Cameron's spec, mock-up and content package of 2026-12-24, and his four rulings the same day.
+**Status: Cameron approved parts 1 and 2 on 2026-12-24, with flights on the weekend (section 3).** Sources: his spec, mock-up and content package of 2026-12-24, and his rulings the same day. The content approvals are in `design/CANON_RULINGS.md` section 20.
 
 ## Summary
 
@@ -10,7 +10,7 @@
 | New code | About 1,250 lines, plus about 450 lines of tests, in three parts that each work on their own |
 | Workbook | Seven new tabs, a few new columns, and the first part of the content package |
 | Not in this build | The other three committee trips, the two extremes with their bills, and the other five countries |
-| Needs approval | The new tabs and columns, the size of the code, and the three choices in section 6 |
+| Approved | The new tabs and columns, the size of the code, and the three choices in section 6 |
 
 ## 1. Cameron's rulings (2026-12-24)
 
@@ -19,15 +19,17 @@
 | Extremes | Drift can carry the bar to an extreme, but only passing the bill turns the unlock on | Reaching an extreme offers the topic and the bill. The drift freeze and the weekly 15,000円 start when the bill passes. (Step 5, later.) |
 | Party payment | Only after the first visit | A country pays nothing until the player has landed there once |
 | International moments | Once every three weeks | One moment every third week, drawn from the run's seed so the same run repeats |
-| Trip length | 4 hours each way | 8 hours for the round trip |
+| Trip length | 4 hours each way, on a weekend; each flight uses up its whole weekend | Fly out on a weekend, land on Monday, work the week in Tokyo, fly home the next weekend |
 | Delegation dates | About two weeks later | Freshman: 18.11.05 becomes Monday 18.11.19. Committee: 19.02.06 becomes Monday 19.02.18 |
 
-**Why Monday 19.02.18 and not Wednesday 19.02.20:** a Wednesday leaves 24 work hours. The trip needs 23 to 25, so one protagonist could not finish it.
+The invitation must be answered before the weekend flight, so it opens the Monday before the landing.
 
-| Trip | Flights | Rooms | Total of the 40-hour week |
-|---|---|---|---|
-| Freshman (everyone) | 8 | 14 | 22 |
-| Committee: Kenshin / Haru / Arata / Jyurou | 8 | 15 / 16 / 15 / 17 | 23 / 24 / 23 / 25 |
+| Trip | Invitation | Flight | Lands | Home |
+|---|---|---|---|---|
+| Freshman (everyone) | Monday 18.11.12 | Weekend of 18.11.17 | Monday 18.11.19 | Monday 18.11.26 |
+| Committee | Monday 19.02.11 | Weekend of 19.02.16 | Monday 19.02.18 | Monday 19.02.25 |
+
+The flights no longer cost any of the 40 work hours. The rooms take 14 hours (freshman) or 15 to 17 (committee), so more than half the week in Tokyo is free for the four sites.
 
 ## 2. Part 1: the bar and the International page
 
@@ -47,7 +49,7 @@
 
 - The five other countries are left off until they have content. A "Plan trip" button that can never be pressed would only frustrate.
 - The Extremes box waits for step 5, for the same reason.
-- "Plan trip" states the price, the 8 hours and what the trip can change before the player agrees.
+- "Plan trip" states the price, the two weekends and what the trip can change before the player agrees.
 
 ## 3. Part 2: traveling to Tokyo
 
@@ -56,17 +58,30 @@ The game knows two places, the Capitol and the District, and treats "travel" as 
 | Piece | What it does | Lines, about |
 |---|---|---|
 | A place abroad | Tokyo as a location. "Either" goes on meaning Capitol or District, so home events, visitors and levels do not appear in Tokyo | 90 |
-| The trip | Uses a ticket, charges the hours, lands in Tokyo, comes home | 110 |
+| The trip | Uses a ticket, uses up the weekend, lands in Tokyo on Monday, comes home the next weekend | 110 |
 | Tokyo screen | The Step out map with the four Tokyo places, each listing its own levels | 130 |
 | Gift hall | Buys the eight gifts, which staff then like or dislike as they do any gift | 60 |
 | Exporter and checks | Region columns, "Tokyo" as a Location, several levels unlocked by one choice | 60 |
 
-**Rules of a trip**
+**Rules of a trip (Cameron, 2026-12-24)**
 
-- A trip leaves from the Capitol only, during the work week, and only with 8 hours left. Otherwise the button says why.
-- All 8 hours are charged on boarding, so the flight home is always free and nobody is stranded. Charging each way separately would let a player skip the return cost by waiting for the week's end.
-- The week's end brings the player home, as does a scene they must attend.
-- One ticket is one round trip.
+| Step | Rule |
+|---|---|
+| Leaving | Only from Sapporo, only on the weekend, with a ticket. The flight takes 4 hours and the rest of the weekend goes with it |
+| Settling the week | The week closes as usual before the plane lands: dues, wages, decay and the bar's weekly step |
+| In Tokyo | A full 40-hour work week, starting Monday. The staff keep working at home |
+| Coming home | Always the next weekend. The flight is charged on return and uses up that weekend. The week closes as usual, and the player is back in Sapporo on Monday |
+| Ticket | One ticket is one round trip, so nobody can be stranded |
+
+**Details Claude chose, for Cameron to change**
+
+| Case | Rule |
+|---|---|
+| The player worked part of the weekend | They may still fly with at least 4 weekend hours left |
+| The player is at the District office | The button says the flight leaves from Sapporo |
+| A scene the player must attend falls in the Tokyo week | The button is greyed and says they are needed at home that week. No such scene falls in either delegation's week |
+| First day tickets are sold | Monday 18.11.12, with the freshman invitation |
+| The invitation was accepted but the player did not fly that weekend | They keep the ticket and may fly on any later weekend |
 
 ## 4. Part 3: content
 
@@ -77,6 +92,8 @@ The game knows two places, the Capitol and the District, and treats "travel" as 
 | Places | The four Tokyo sites with activities, lines and milestones; Ayane Kirihara |
 | News | The 40 moments, with their ticker and overheard lines |
 | Tickets | The Tokyo ticket and the eight gifts |
+| Trip stories | Decision! scenes and events before, during and after both trips. The package has two invitations and one follow-up, so most of this is still to be written (`design/proposals/CONTENT_TEAM_CATCHUP_2026-12-24.md`, section 5) |
+| Ayane Kirihara as an opponent | Her own lines in the delegation debates |
 
 **Corrected on the way in**
 
@@ -101,15 +118,13 @@ One year, with the rulings above, 6,000 simulated runs a row:
 - Friction stays far easier to reach than Conformity. The unlock now needs a passed bill, so this matters less. The bands are data and can be changed after play.
 - A run lasts about nine years. Over that time drift slowly washes out the effect of two early trips, so later trips have a purpose.
 
-## 6. Choices for Cameron
+## 6. Cameron's answers
 
-| # | Question | Recommendation |
+| # | Question | Answer |
 |---|---|---|
-| 1 | Do organizations also wait for the first visit before their weekly +1? | Yes, the same rule for everyone |
-| 2 | Does the bar move before the first visit? | No. It rests at 50 until the player lands, so nobody arrives to a value they never saw change |
-| 3 | If the player declines the freshman seat, can they go later? | Yes, with a bought ticket: the three freshman levels open on the first landing |
-
-Canon still to approve, before Part 3 goes in: Ayane Kirihara; the invented features and figures in the topics; and moment MO031, a speech in Tokyo about the northern islands.
+| 1 | Do organizations also wait for the first visit before their weekly +1? | Yes |
+| 2 | Does the bar move before the first visit? | No. It rests at 50 until the player first lands |
+| 3 | Can a player who declined the seat go later? | Yes, at any time, with a bought ticket. The first landing opens the three freshman levels; a landing on or after 19.02.18 opens the player's committee levels too |
 
 ## 7. Order of work and checks
 
