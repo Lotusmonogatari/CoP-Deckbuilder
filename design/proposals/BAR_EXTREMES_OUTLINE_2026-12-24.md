@@ -6,7 +6,7 @@
 
 | Question | Answer |
 |---|---|
-| What the player gets | When a country's bar falls to Friction or rises to Conformity, a folder lands on the desk. Taking it up opens a topic and a bill. Passing the bill stops that bar's weekly drift and starts a circle of backers who give 15,000円 in Funds and 15,000円 for the campaign every week |
+| What the player gets | When a country's bar falls to Friction or rises to Conformity, a folder lands on the desk. Taking it up opens a topic and a bill. Passing the bill stops that bar's weekly drift and starts a **donor group**, businesses that gain from the law and give 15,000円 in Funds and 15,000円 for the campaign every week |
 | What drift alone does | It brings the folder. Nothing else (Cameron's ruling) |
 | How often | About one bar in six reaches an extreme in the first year if the player does nothing; the first comes around week 33 to 36 (mid-May 2019) in a typical run |
 | New code | About 580 lines, plus about 330 lines of tests |
@@ -22,6 +22,7 @@
 | The unlock | "Drift can reach the unlock threshold but player action, passing the bill, has to activate it" |
 | Bars | They move from day one. They pay only after the first visit |
 | Where it happens | The topics and bills are played in Yezo, not abroad |
+| The name | **Donor Group** (Cameron, 2026-12-24), in place of the package's "Circle": "Home Suppliers Donor Group" |
 | Japan's pair | TP86, TP87, BI75 and BI76 are approved, with their counts |
 
 ## 2. What the player sees
@@ -34,7 +35,7 @@
 | 4. The topic | A normal topic level on either side. Winning its rooms moves the bar as the other topics about countries do |
 | 5. The bill | A normal bill level with its floor vote. The briefing and the vote screen say what passing does: the bar's move, the end of the weekly drift, and the weekly money |
 | 6. After the vote | The result screen says what happened. A scene follows a few days later, one for a passed bill and one for a failed bill |
-| 7. From then on | The country's page shows "No weekly drift" with the law's name. The new-week card lists the circle's payment |
+| 7. From then on | The country's page shows "No weekly drift" with the law's name. The new-week card lists the donor group's payment |
 
 **The two levels are bought as others are**: 60 to 120 XP for the topic and up to 50 for the bill, depending on the Policy Research Assistant. The folder opens them; it does not pay for them.
 
@@ -49,7 +50,7 @@
 | The bill passes | The bar moves 5 points further toward its extreme (the package's number), then stops drifting |
 | "Stops drifting" | Only the small weekly step stops. Topics, scenes, activities abroad and international news still move the bar |
 | The bill fails | The bar moves 2 points back. The usual rule applies: with fewer than 51 Nays the bill can be tried again after six months; with 51 or more it is finished |
-| The bill is amended | It counts as passed. The bar's move shrinks the way the other effects of an amended law do; the drift still stops and the circle still pays |
+| The bill is amended | It counts as passed. The bar's move shrinks the way the other effects of an amended law do; the drift still stops and the donor group still pays |
 | Funds limit | The weekly 15,000円 obeys the Funds limit, like all income |
 | Older saves | A bar already at an extreme gets its folder at the next week's end |
 
@@ -57,12 +58,12 @@
 
 | Piece | What it does | Where | Lines, about |
 |---|---|---|---|
-| Rules | Which extreme a bar has entered, which folder is next, whether a bar's drift is stopped, what the circles pay | `scripts/rules/BarExtremes.gd` (new, pure) | 100 |
+| Rules | Which extreme a bar has entered, which folder is next, whether a bar's drift is stopped, what the donor groups pay | `scripts/rules/BarExtremes.gd` (new, pure) | 100 |
 | The run's side | Notes the crossing, holds the line of folders, reads the passed laws, pays each week, saves | `scripts/run/RunExtremes.gd` (new) | 150 |
-| Week's end | The drift step is skipped for a stopped bar; circles are paid | `RunBars.settle_week` | 20 |
+| Week's end | The drift step is skipped for a stopped bar; donor groups pay | `RunBars.settle_week` | 20 |
 | The folder | The scene opens by itself; one answer can open two levels (today it can open only one) | `RunScenes.gd`, `RunEvents.gd` | 45 |
 | Laws move bars | A Bar Effects column on Law Effects, with the smaller move for an amended law | `RunStance.gd`, `StatuteBook.gd` | 25 |
-| International page | The warning, the "No weekly drift" line, the circle, and a card showing each country's two extremes | `InternationalModel.gd`, `InternationalView.gd` | 100 |
+| International page | The warning, the "No weekly drift" line, the donor group, and a card showing each country's two extremes | `InternationalModel.gd`, `InternationalView.gd` | 100 |
 | Other screens | The briefing, the vote screen, the vote result and the new-week card | their presenters | 50 |
 | Exporter | The new tab and columns, and checks: every topic, bill, scene and level exists, and the range matches Bar Bands | `tools/export_data.py` | 90 |
 | **Total** | | | **580** |
@@ -79,11 +80,11 @@ Two parts need no new code: the "bill passed" and "bill failed" scenes use the A
 | Event ID | the folder scene |
 | Topic ID, Bill ID | TP86, BI75 |
 | Standing Name | Own Course (what the stopped drift is called) |
-| Circle Name | the circle that pays |
+| Donor Group Name | Second Supplier Donor Group (the group that pays) |
 | Weekly Funds, Weekly Campaign Fund | 15,000 and 15,000 |
 | Active | No until that country's content is in |
 
-**One change from the package.** It lists these as 24 rows in the Modifiers tab (M57 to M80). That tab holds **backings**, which a player picks for a level and pays for. These cannot be picked, cost nothing and are always on, so in that tab they would show up as backings no one can use. I would keep every name and number but put them in the new tab.
+**One change from the package.** It lists these as 24 rows in the Modifiers tab (M57 to M80). That tab holds **backings**, which a player picks for a level and pays for. These cannot be picked, cost nothing and are always on, so in that tab they would show up as backings no one can use. I would keep every name (with "Donor Group" for "Circle") and every number, but put them in the new tab.
 
 **Small repairs when the content is imported:** "base towns" in the USA folder (EV206) becomes "communities that host US military bases", and the Japan package's room numbers move up, as already planned.
 
@@ -103,8 +104,8 @@ In one run of ten the first extreme comes by week 15; in nine of ten, by about w
 
 | What to watch | Size | My view |
 |---|---|---|
-| One circle | 15,000円 a week, about 7% of what a standard week of levels earns (224,000円) | Fine |
-| Six circles | 90,000円 a week, about 40% | Only late in a long run, after six bills. Fine, but the number is in the workbook if it is too much |
+| One donor group | 15,000円 a week, about 7% of what a standard week of levels earns (224,000円) | Fine |
+| Six donor groups | 90,000円 a week, about 40% | Only late in a long run, after six bills. Fine, but the number is in the workbook if it is too much |
 | Friction is easier than Conformity | Friction starts 20 points away from the middle, Conformity 40 | Conformity then has to be earned, which suits it. No change |
 | **Japan's bar stopped at Friction** | The Yezo Heritage Party and Keizaijiyuutou want Japan at 0 to 30. A Keizaijiyuutou player who passes BI75 would collect the party's reward nearly every week: 5 Party support, 5 points with each of two organizations, and 5,000円 | The one real risk. See question 6 |
 
@@ -112,9 +113,9 @@ In one run of ten the first extreme comes by week 15; in nine of ten, by about w
 
 | # | Question | Recommendation |
 |---|---|---|
-| 1 | Can a folder come before the player has visited the country? The package says no; your later ruling started the bars on day one | **Yes.** The bar is on the page from day one, so the folder should follow it. The circle's money comes from the law at home, so it does not wait for a visit either |
-| 2 | Must the player have voted Aye? A bill can pass with the player voting Nay, or after a lost level | **Split it.** The law stops the drift however the player voted. The circle pays only a player who voted Aye |
-| 3 | Can both extremes of the same country happen in one run? | **Yes, but the later law replaces the earlier one**, so a country never has two circles |
+| 1 | Can a folder come before the player has visited the country? The package says no; your later ruling started the bars on day one | **Yes.** The bar is on the page from day one, so the folder should follow it. The donor group's money comes from the law at home, so it does not wait for a visit either |
+| 2 | Must the player have voted Aye? A bill can pass with the player voting Nay, or after a lost level | **Split it.** The law stops the drift however the player voted. The donor group pays only a player who voted Aye |
+| 3 | Can both extremes of the same country happen in one run? | **Yes, but the later law replaces the earlier one**, so a country never has two donor groups |
 | 4 | Do the levels stay if the bar drifts back? | **Yes, for the rest of the run** |
 | 5 | Is one folder a week right when several bars arrive together? | **Yes** |
 | 6 | What about Japan's bar stopped at Friction, paying 5 points a week for years? | **While Japan's drift is stopped, its party reward falls to the size of the other countries' (1 point and 1,000円).** The other choice is to leave it and watch it in play |
