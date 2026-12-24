@@ -237,3 +237,10 @@ Do not write "the state" for the government of Yezo. Write **"the national gover
 
 - **Country Initiative (PT06)** opposes public spending, with an exception: **care, family and harbor spending**. Its support for BI32, BI47, BI67, BI71, BI73 and BI74 stands on that. (BI45, university research funding, is not plainly covered: open.)
 - **Keizaijiyuutou (PT05)** opposes wiretaps (BI16) because they are **intrusive**; facial-recognition cameras (BI48) and emergency decrees (BI18) are **passive**, so it can back those.
+
+## 17. Two amendments and two votes (Cameron, 2026-12-24)
+
+- **BI01, amended:** Ainu stays co-official in willing municipalities; only the ancestral land claims process goes.
+- **BI08, amended:** a **smaller** consumption tax increase with a tax on the largest incomes beside it (not in its place). No rate is named.
+- **BI62:** Butsutou **opposes** draining the Sarobetsu wetland, 2 Aye, 14 Nay, 3 abstaining. The bill now fails on its own (47 Ayes; it passed with 54). Its amended seats (6 / 9 / 4) are Claude's draft.
+- **BI63:** Yezo Heritage Party **supports** inspecting foreign ships, 9 Aye, 4 Nay, 1 abstaining. The bill still fails on its own (49 Ayes). Its amended seats (8 / 3 / 3) are Claude's draft.

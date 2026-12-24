@@ -698,5 +698,10 @@
     "bill_id": "BI74",
     "outcome_direction": "Flipped to Fail",
     "cue_text": "Enough members preferred fixing training inside contracts to ending the old rule."
+  },
+  {
+    "bill_id": "BI62",
+    "outcome_direction": "Flipped to Pass",
+    "cue_text": "Enough members decided the dairy farms had waited long enough for pasture that the drainage votes finally came together."
   }
 ]

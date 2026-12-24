@@ -8,9 +8,11 @@ Everything here is a Claude draft. Edit it in the workbook at the places named b
 |---|---|---|
 | Amended bills that change from fail to pass, or pass to fail | none of 68 | Floor Vote Party Positions, columns J to N |
 | Bills with a large swing inside one party (6 votes or more) | 26 | the same |
-| Amendment sentences that leave something open | 55 | Floor Vote Bills, column S |
+| Amendment sentences that leave something open | 54 | Floor Vote Bills, column S |
 | Party positions on topics | 70 topics × 6 parties; 28 are guesses | Topics, columns J to O |
 | Tensions inside a party | 56: 10 high, 32 medium, 14 low | whichever tab the note names |
+
+**One bill did change sides, on your ruling and not through an amendment:** BI62 passed on its own with 54 Ayes. With Butsutou at 2 / 14 / 3 it now has 47 and fails unless the player wins votes.
 
 ## 1. The amended vote, bill by bill
 
@@ -77,8 +79,8 @@ Votes are Aye / Nay / Abstain; 51 Ayes pass. "Large swing" shows a party before 
 | BI59 Repeal the 1988 Vehicle Revised Safety Act | 52 | 52/17/32 | passes, as before |  |
 | BI60 Approving a Regulation to Expand Eligibility for Assistance Dogs Licenses | 54 | 52/19/30 | passes, as before |  |
 | BI61 Rishiri and Rebun Island Lifeline Act | 47 | 49/38/14 | fails, as before |  |
-| BI62 Sarobetsu Wetland Reclamation Act | 54 | 51/34/16 | passes, as before |  |
-| BI63 Port Security and Foreign Vessel Inspection Act | 46 | 49/37/15 | fails, as before |  |
+| BI62 Sarobetsu Wetland Reclamation Act | 47 | 48/34/19 | fails, as before |  |
+| BI63 Port Security and Foreign Vessel Inspection Act | 49 | 50/34/17 | fails, as before |  |
 | BI64 Foreign Port Operator Lease Act | 54 | 53/35/13 | passes, as before |  |
 | BI65 Corporate Farmland Ownership Act | 47 | 49/39/13 | fails, as before |  |
 | BI66 Port Operations Public Corporation Act | 54 | 52/33/16 | passes, as before |  |
@@ -93,14 +95,13 @@ The lines either avoid the point or have opponents ask it. Where the table says 
 
 | Bill | The amendment | Open point |
 |---|---|---|
-| BI01 | The amendment keeps the fund for Ainu language schools and takes the claims process for ancestral land out of the Act. | Does Ainu keep co-official status? The lines avoid it. |
 | BI02 | The amendment replaces the standing price floor for rice and dairy with a temporary support fund that pays farmers in bad years. | What is a "bad year", and when does the fund end? |
 | BI03 | The amendment replaces the investment zones around Sapporo, Tomakomai and Hakodate with a single pilot zone, and requires a review of how it worked. | Which region gets the pilot zone? |
 | BI04 | The amendment pays for the freight upgrades between Aomori and Hakodate first and leaves the faster passenger timetable to Sapporo for a second step. | No date for the second step. |
 | BI05 | The amendment has allies share the patrols around the Chishima islands, so that Yezo's coast guard does not answer the Russian exercises alone. | Are shared patrols instead of, or beside, the new vessels? Written as beside our own coast guard, no ally named. |
 | BI06 | The amendment cuts the visa quota and limits the new visas to seasonal work. | How small is the quota? Construction is read as left out. |
 | BI07 | The amendment puts backup generators for hospitals first, ahead of the grid interconnection and the local wind and geothermal projects. | No date for the second step. |
-| BI08 | The amendment pays for pensions and elder care with a tax on the largest incomes in place of the higher consumption tax. | The tax on the largest incomes replaces the increase, so the title "Consumption Tax Rate Act" no longer fits. |
+| BI08 | The amendment makes the consumption tax increase smaller and adds a tax on the largest incomes, with both paying for pensions and elder care. | How much smaller is the increase? No rate is named. |
 | BI09 | The amendment gives the Hokkaidō, Aomori and Chishima assemblies control of one budget line as a trial, instead of full revenue and budget authority. | Which budget line? None is named. |
 | BI10 | The amendment drops the legal duty to seek equal numbers of men and women as candidates, lets each party set its own voluntary target, and has the results reported to the public. | Are the public reports compulsory? |
 | BI12 | The amendment leaves Supreme Court nominations with the Cabinet and puts each nominee through a public hearing, in place of the independent appointments commission. | The hearing carries no vote; opponents use that. |
@@ -261,7 +262,7 @@ S = Supportive, N = Neutral, O = Opposed. A star marks a guess.
 
 ## 4. Coherence across all bills and topics
 
-**Ruled already (Cameron, 2026-12-24):** Keizaijiyuutou on wiretaps, cameras and decrees is no issue; Country Initiative makes an exception for care, family and harbor spending. Both are marked below. Nothing in the bills was changed for this review.
+**Ruled already (Cameron, 2026-12-24):** Keizaijiyuutou on wiretaps, cameras and decrees is no issue; Country Initiative makes an exception for care, family and harbor spending. Butsutou opposes draining the Sarobetsu wetland (BI62: 2 / 14 / 3), and Yezo Heritage Party supports inspecting foreign ships (BI63: 9 / 4 / 1). All four are marked below.
 
 
 ### High
@@ -271,9 +272,9 @@ S = Supportive, N = Neutral, O = Opposed. A star marks a guess.
 | Keizaijiyuutou | BI16, BI48, BI18 | Opposes wiretap powers because liberty cannot survive vague laws, then backs facial-recognition cameras and thirty days of rule by decree. Civil Liberties, Democratic Norms and Judicial Independence are all positive. | **Ruled: no issue** (wiretaps are intrusive, the others passive). |
 | Country Initiative | BI72, BI06, BI70 | Supports foreign workers for inns, seven to three, after unanimous Nays on the skilled worker and Nikkei permits. Immigration is its strongest dislike. | Neutral or Opposed on BI72; or a line resting on the one-season, no-residency limit. |
 | Country Initiative | BI32, BI45, BI47, BI71, BI73, BI74, BI67, BI07, BI02 | Supports seven bills that add public or mandated cost, though Federal Spending and Taxation are among its strongest dislikes and it calls BI07 and BI02 waste or dependency. | **Ruled: care, family and harbor spending is its exception.** BI45 (university research) is still open. |
-| Yezo Heritage Party | BI63, BI21, BI64, BI16 | Opposes inspecting foreign ships because a port should not shut out guests, yet screens foreign port buyers, refuses foreign operators and backs wiretaps against coastal smugglers. | Supportive or Neutral on BI63, or a line about harm to local boats. |
+| Yezo Heritage Party | BI63, BI21, BI64, BI16 | Opposes inspecting foreign ships because a port should not shut out guests, yet screens foreign port buyers, refuses foreign operators and backs wiretaps against coastal smugglers. | **Ruled: Supportive on BI63.** Done. |
 | Yezo Heritage Party | BI52, BI20 | Leads the CPTPP approval while Agrarianism ranks at the top, Globalism is negative, and the European deal was refused because cheap dairy hurts farms. | Keep it as government duty, but let its line admit what farm members fear. |
-| Butsutou | BI62, BI31, BI37, BI69 | Only Neutral on draining Sarobetsu wetland for pasture, although Environmentalism is a top value and it sponsors wilderness, carbon and living shoreline bills. | Opposed on BI62, or a line that weighs Agrarianism openly against the wetland. |
+| Butsutou | BI62, BI31, BI37, BI69 | Only Neutral on draining Sarobetsu wetland for pasture, although Environmentalism is a top value and it sponsors wilderness, carbon and living shoreline bills. | **Ruled: Opposed on BI62.** Done. |
 | Yezo Heritage Party | BI71, BI32, TP57 | Wants every village within reach of a doctor, but opposes video visits that shorten the same journey for children. TP57 clinic hours I read as Supportive. | Neutral on BI71, or a line about villages without a signal. |
 | Keizaijiyuutou | BI39, TP15, TP38 | Backs subsidies and guaranteed orders for shipyards, although it prizes Economic Liberalization and open markets. I read it as Opposed to the same help for car makers and an electronics plant. | Decide whether defense is the exception; if not, BI39 fits Neutral better. |
 | Frontier Party | BI71, BI32, TP57 | Sponsors rural hospitals and Rural Focus is a top value, but splits on video visits for children far from a clinic. | Supportive on BI71, or a line about who pays in small towns, which it nearly has. |
