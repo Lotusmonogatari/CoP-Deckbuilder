@@ -21,6 +21,10 @@ static func place_name(office: String) -> String:
 	if Offices.normalize(office) == Offices.DISTRICT:
 		var town := RunOffices.district_office_name(GameState)
 		return town if not town.is_empty() else Text.say("travel.district_plain")
+	if Offices.is_abroad(office):
+		return office
+	if Offices.normalize(office) == Offices.EITHER:
+		return Text.say("trip.place_home")   # said on a trip: something met at either office at home
 	return Text.say("travel.place_capitol")
 
 
@@ -31,6 +35,8 @@ static func here_line() -> String:
 		if town.is_empty():
 			return Text.say("travel.here_district_plain")
 		return Text.say("travel.here_district", {"place": town})
+	if RunTrips.is_abroad(GameState):
+		return Text.say("trip.here", {"city": str(RunTrips.region_here(GameState).get("city", ""))})
 	return Text.say("travel.here_capitol")
 
 
@@ -48,6 +54,8 @@ static func dress_mode_icon(button: Button, mode: String, height: float) -> void
 
 ## The word on a level's badge: where it starts. Empty for Either (nothing to say).
 static func level_badge(tag: Variant) -> String:
+	if Offices.is_abroad(tag):
+		return str(tag)
 	match Offices.normalize(tag):
 		Offices.CAPITOL:
 			return Text.say("briefing.location_capitol")

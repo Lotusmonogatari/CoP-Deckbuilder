@@ -21,6 +21,8 @@ static func step_out_refusal(gs: Node) -> String:
 
 ## The Office's own activity (Kind office: Catch Up on Paperwork), or {}.
 static func office_activity(gs: Node) -> Dictionary:
+	if RunTrips.is_abroad(gs):   # the player's own desk is at home
+		return {}
 	for activity: Dictionary in DataDB.venue_activities:
 		if str(activity.get("kind", "")) == "office":
 			return activity
@@ -72,7 +74,8 @@ static func venue_row(gs: Node, venue_id: String) -> Dictionary:
 ## office), in Order, with a District venue's town and picture filled in.
 static func venues_here(gs: Node) -> Array:
 	var found: Array = []
-	for venue: Dictionary in VenueRules.venues_at(DataDB.venues, gs.office_location == Offices.CAPITOL, gs.venues_opened):
+	for venue: Dictionary in VenueRules.venues_at(DataDB.venues, gs.office_location == Offices.CAPITOL, gs.venues_opened,
+			gs.office_location if RunTrips.is_abroad(gs) else ""):
 		found.append(_venue_for_office(gs, venue))
 	return found
 
@@ -199,6 +202,8 @@ static func venue_visit_refusal(gs: Node, venue_id: String) -> String:
 		"hours": return Text.say("venue.refuse_hours_weekend" if RunCalendar.in_weekend(gs) else "venue.refuse_hours")
 		"funds": return Text.say("venue.refuse_funds")
 		"xp": return Text.say("venue.refuse_xp")
+	if activity_left_today(gs, str(activity.get("activity_id", ""))) == 0:
+		return Text.say("venue.refuse_limit")
 	var dealt := venue_day_peek(gs, venue_id)
 	if VenueRules.deals_lines(activity) and not dealt.is_empty() and bool(dealt["dry"]):
 		return Text.say("venue.come_back")
@@ -218,7 +223,31 @@ static func venue_visit(gs: Node, venue_id: String) -> Dictionary:
 	if int(cost["xp"]) > 0:
 		RunMeta._move_xp(gs, -int(cost["xp"]))
 	venue_day(gs, venue_id)
-	return {"ok": true, "reason": ""}
+	var gifts := _count_use(gs, activity)
+	return {"ok": true, "reason": "", "gifts": gifts}
+
+
+## Counts one use of an activity (today's and the run's) and hands out any milestone the count reaches: [{"text", "effects": [lines]}].
+## Shared by every kind that has milestones (Cameron, 2026-11-29): a visit that deals lines used not to be counted, so the milestones
+## of the Cafeteria and the Gardens never came (2026-12-24).
+static func _count_use(gs: Node, activity: Dictionary) -> Array:
+	var activity_id := str(activity.get("activity_id", ""))
+	var before := activity_times_done(gs, activity_id)
+	gs.venue_activity_log = VenueActivities.with_use(gs.venue_activity_log, activity_id, venue_today(gs))
+	gs.venue_activity_totals[activity_id] = before + 1
+	return _milestone_gifts(gs, activity, before)
+
+
+static func _milestone_gifts(gs: Node, activity: Dictionary, before: int) -> Array:
+	var gifts: Array = []
+	for row: Dictionary in VenueActivities.milestones_crossed(DataDB.venue_milestones, str(activity.get("activity_id", "")), before, before + 1):
+		var gift_effects: Array[String] = []
+		var gift_funds: Variant = row.get("funds_delta")   # a blank cell is null
+		var funds_amount := int(gift_funds) if gift_funds != null else 0
+		RunMeta._under_cause(gs, Text.say("record.cause_venue", {"activity": str(activity.get("name", ""))}), func() -> void:
+			gift_effects.append_array(_give_activity_effects(gs, row.get("rewards"), row.get("district_delta"), funds_amount)))
+		gifts.append({"text": str(row.get("result_text", "")), "effects": gift_effects})
+	return gifts
 
 
 ## The player's party ID ("" when the protagonist has none), for an own_party document.
@@ -388,6 +417,10 @@ static func do_activity(gs: Node, activity_id: String) -> Dictionary:
 			effects.append_array(_give_either(gs, activity, before))
 		else:
 			effects.append_array(_give_activity_effects(gs, activity.get("rewards"), activity.get("district_delta"), 0)))
+	for bar_id: String in _bar_effects(gs, activity):
+		var moved := RunBars.move(gs, bar_id, int(_bar_effects(gs, activity)[bar_id]), RunBars.WHY_VENUE, activity_id)
+		if moved != 0:
+			effects.append(_bar_line(bar_id, moved))
 	var heard := {}
 	match str(activity.get("kind", "")):
 		"listen": heard = _stage_listen(gs, str(activity.get("venue_id", "")), activity_id, before)
@@ -402,14 +435,7 @@ static func do_activity(gs: Node, activity_id: String) -> Dictionary:
 	if hours_for_staff > 0:
 		gs.staff_activity_hours = {"day": venue_today(gs), "hours": RunStaffDay.staff_activity_hours_today(gs) + hours_for_staff}
 		effects.append(Text.say("venue.effect_staff_hours", {"delta": "%+d" % hours_for_staff}))
-	var gifts: Array = []
-	for row: Dictionary in VenueActivities.milestones_crossed(DataDB.venue_milestones, activity_id, before, before + 1):
-		var gift_effects: Array[String] = []
-		var gift_funds: Variant = row.get("funds_delta")   # a blank cell is null
-		var funds_amount := int(gift_funds) if gift_funds != null else 0
-		RunMeta._under_cause(gs, Text.say("record.cause_venue", {"activity": str(activity.get("name", activity_id))}), func() -> void:
-			gift_effects.append_array(_give_activity_effects(gs, row.get("rewards"), row.get("district_delta"), funds_amount)))
-		gifts.append({"text": str(row.get("result_text", "")), "effects": gift_effects})
+	var gifts := _milestone_gifts(gs, activity, before)
 	SaveManager.autosave()
 	return {"ok": true, "text": str(activity.get("result_text", "")), "effects": effects, "gifts": gifts, "heard": heard}
 
@@ -535,6 +561,20 @@ static func activity_reward_lines(gs: Node, rewards: Variant, awareness_delta: V
 	return lines
 
 
+## What an activity does to the alignment bars that have begun to move (its Bar Effects cell, 2026-12-24): {bar_id: points}.
+static func _bar_effects(gs: Node, activity: Dictionary) -> Dictionary:
+	var out := {}
+	if activity.get("bar_effects") is Array:
+		for entry: Dictionary in activity["bar_effects"]:
+			if RunBars.is_open(gs, str(entry["target"])):
+				out[str(entry["target"])] = int(entry["delta"])
+	return out
+
+
+static func _bar_line(bar_id: String, points: int) -> String:
+	return Text.say("venue.effect_standing", {"name": str(AlignmentBars.find(DataDB.bars, bar_id).get("name", bar_id)), "delta": "%+d" % points})
+
+
 ## What an activity will give if done now, as lines (its rewards, awareness and staff hours, the bonus included once earned).
 static func activity_gives_lines(gs: Node, activity: Dictionary) -> Array[String]:
 	var lines := activity_reward_lines(gs, activity.get("rewards"), activity.get("district_delta"))
@@ -544,6 +584,8 @@ static func activity_gives_lines(gs: Node, activity: Dictionary) -> Array[String
 		# Rewards or XP, one drawn: told as one line before it is done ("Gives one of: A and B, or XP +50").
 		var first := lines[0] if lines.size() == 1 else Text.say("stage.and_two", {"a": lines[0], "b": lines[1]})
 		return [Text.say("stage.gives_one_of", {"first": first, "second": Text.say("stage.or_xp", {"delta": "%+d" % int(activity["or_xp"])})})]
+	for bar_id: String in _bar_effects(gs, activity):
+		lines.append(_bar_line(bar_id, int(_bar_effects(gs, activity)[bar_id])))
 	var staff := VenueActivities.staff_hours(activity, activity_times_done(gs, str(activity.get("activity_id", ""))))
 	if staff > 0:
 		lines.append(Text.say("venue.effect_staff_hours", {"delta": "%+d" % staff}))
@@ -689,7 +731,7 @@ static func do_choice_visit(gs: Node, venue_id: String, seat_id: String, meal_id
 			effects.append_array(_apply_choice(gs, meal, "%d|meal" % lunch)))
 	gs.venue_choice_rolls += 1
 	SaveManager.autosave()
-	return {"ok": true, "seat": choice_name(gs, seat), "meal": choice_name(gs, meal), "effects": effects}
+	return {"ok": true, "seat": choice_name(gs, seat), "meal": choice_name(gs, meal), "effects": effects, "gifts": visit["gifts"]}
 
 
 ## One choice's sure reward and, if its chance comes up, its extra: the lines that say what landed.

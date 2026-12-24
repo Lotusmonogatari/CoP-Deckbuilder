@@ -4572,3 +4572,16 @@ Documents only.
 - **Flights:** out on a weekend from Sapporo, a full work week in Tokyo from Monday, home the next weekend. Each flight uses up its weekend. A bought ticket works at any time, so a declined seat is never lost. The build outline follows this rule.
 - **Approved:** Ayane Kirihara (also as an opponent in the Tokyo debates; she never gives her view on unification), all 17 topics, both bills, the four sites and the eight gifts. Changed: no exact figures in TP73, no past trials in TP77, TP86 and TP87, BI76 starts at 43 Aye, 46 Nay, 12 abstaining, and moment MO031 is now critical of how Yezo handles the northern islands. Recorded in `design/CANON_RULINGS.md` section 20.
 - **For the content team:** `design/proposals/CONTENT_TEAM_CATCHUP_2026-12-24.md` covers the rulings, the voice, ID blocks and columns, and the scenes and events each trip still needs.
+
+## The Japan–Yezo bar, the International page and trips to Tokyo (2026-12-24, Cameron)
+
+Steps 1 and 2 of `design/proposals/ALIGNMENT_BARS_TOKYO_OUTLINE_2026-12-24.md`. How they work: `design/GAME_SYSTEMS.md`, "Alignment bars and trips abroad".
+
+- **Bars:** six new tabs, weekly drift and pay, one piece of international news every three weeks (40 moments with ticker and overheard lines), a card in the new week's report and the International page.
+- **Trips:** tickets, the flight from the End of Week card, the International page or Sapporo Super Station, a full week in Tokyo, the flight home, and nothing from home reaching the player there.
+- **Tokyo:** four sites with 8 activities, 100 lines and 12 milestones, Ayane Kirihara as a person met there, and a gift hall with eight gifts.
+- **Changed from the package:** the Tokyo ticket no longer says "two hours of sky" (the flight takes 4 hours), and line VL1411 follows the new MO031.
+- **Fixed:** the milestones of the Cafeteria and the Gardens were never given, because those visits were not counted.
+- **Not yet in:** the Tokyo levels, Ayane as an opponent and visitor, the invitations and trip stories. Pictures still to draw: `OFFICE_TOKYO`, `TOKYO_PARLIAMENT`, `TOKYO_CORRESPONDENTS`, `TOKYO_CAUCUS`, `TOKYO_STATION`, Ayane, the ticket and the eight gifts (the ticket borrows the plane ticket's icon).
+
+Tests: `test_alignment_bars.gd`, `test_trips.gd`, and the click tests `international` and `trip`. The new wording is Claude's draft.

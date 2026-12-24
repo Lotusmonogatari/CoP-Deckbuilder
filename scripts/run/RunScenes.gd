@@ -23,12 +23,13 @@ static func due_dated_event(gs: Node) -> String:
 		if DecisionScenes.is_optional(scene):
 			held_back.append(str(scene.get("event_id", "")))
 	var due := EventEngine.due_dated(DataDB.events, today, held_back, RunStance.law_facts(gs))
-	if not due.is_empty():
-		return str(due[0].get("event_id", ""))
+	for event: Dictionary in due:
+		if RunTrips.can_reach(gs, RunEvents.event_office(gs, event)):   # on a trip, home waits; at home, a scene abroad waits
+			return str(event.get("event_id", ""))
 	# A Decision! follow-up whose Delay has run out comes next (Mandatory: it opens by itself). One waits while what its earlier
 	# scene started (a whip fight, a vote) has not been played yet, and a whip scene for a party with no line never opens (P15).
 	for scene: Dictionary in DecisionScenes.due_follow_ups(DataDB.decision_scenes, gs.decision_log, today, RunCampaign.challenge_outcomes(gs), RunStance.law_facts(gs)):
-		if _scene_waits_for_activation(gs, str(scene.get("follows", ""))):
+		if _scene_waits_for_activation(gs, str(scene.get("follows", ""))) or not RunTrips.can_reach(gs, DecisionScenes.office(scene)):
 			continue
 		if not DateWindow.open_on(get_event(gs, str(scene.get("event_id", ""))).get("activation_duration"), today):
 			continue   # before its window it waits; after it, it never comes
@@ -36,7 +37,7 @@ static func due_dated_event(gs: Node) -> String:
 			gs.decision_log[str(scene.get("scene_id", ""))] = {"day": today, "choice": gs.WHIP_SKIPPED_LETTER}
 			continue
 		return str(scene.get("event_id", ""))
-	return RunCampaign.campaign_moment_due(gs)
+	return "" if RunTrips.is_abroad(gs) else RunCampaign.campaign_moment_due(gs)
 
 
 ## True while a scene's answer has started a level, stage or vote the player has not played yet.
@@ -215,7 +216,7 @@ static func next_activation(gs: Node) -> Dictionary:
 				level["opponent_pin"] = str((whip as Dictionary).get("opp_id", ""))
 				level["whip_bill"] = str((whip as Dictionary).get("bill", ""))
 			DataDB.register_runtime_level(level)
-		if not level.is_empty():
+		if not level.is_empty() and RunTrips.can_reach(gs, level.get("location")):   # on a trip, what a scene at home started waits
 			return {"kind": kind, "id": id, "scene_id": str(entry.get("scene_id", "")), "level": level}
 	return {}
 
@@ -237,7 +238,7 @@ static func finish_activation(gs: Node, level_id: String) -> void:
 static func optional_scenes_open(gs: Node) -> Array:
 	var today := WeekCalendar.today_number(gs.calendar, RunCalendar.calendar_config(gs))
 	var out: Array = []
-	for scene: Dictionary in DecisionScenes.open_now(DataDB.decision_scenes, gs.decision_log, today):
+	for scene: Dictionary in DecisionScenes.open_now(RunTrips.scenes_in_reach(gs), gs.decision_log, today):
 		var event := get_event(gs, str(scene.get("event_id", "")))
 		if event.is_empty():
 			continue
@@ -263,6 +264,8 @@ static func apply_scene_lapses(gs: Node) -> Array:
 	var today := WeekCalendar.today_number(gs.calendar, RunCalendar.calendar_config(gs))
 	var told: Array = []
 	for scene: Dictionary in DecisionScenes.lapsed(DataDB.decision_scenes, gs.decision_log, today):
+		if Offices.is_abroad(DecisionScenes.office(scene)) and not RunTrips.can_reach(gs, DecisionScenes.office(scene)):
+			continue   # a scene abroad the player was not there for costs them nothing
 		var event_id := str(scene.get("event_id", ""))
 		var result: Dictionary = RunEvents.apply_event_choice(gs, event_id, DecisionScenes.LAPSE_LETTER, "", true)
 		# A scene with no penalty row still lapses (and is remembered), so it is not checked again every day.

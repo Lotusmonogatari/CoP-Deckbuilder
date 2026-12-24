@@ -23,7 +23,8 @@
     "result_text": null,
     "chance": null,
     "extra_rewards": null,
-    "or_xp": null
+    "or_xp": null,
+    "bar_effects": null
   },
   {
     "activity_id": "VA02",
@@ -49,7 +50,8 @@
     "result_text": null,
     "chance": null,
     "extra_rewards": null,
-    "or_xp": null
+    "or_xp": null,
+    "bar_effects": null
   },
   {
     "activity_id": "VA03",
@@ -75,7 +77,8 @@
     "result_text": null,
     "chance": null,
     "extra_rewards": null,
-    "or_xp": null
+    "or_xp": null,
+    "bar_effects": null
   },
   {
     "activity_id": "VA04",
@@ -101,7 +104,8 @@
     "result_text": null,
     "chance": null,
     "extra_rewards": null,
-    "or_xp": null
+    "or_xp": null,
+    "bar_effects": null
   },
   {
     "activity_id": "VA05",
@@ -127,7 +131,8 @@
     "result_text": null,
     "chance": null,
     "extra_rewards": null,
-    "or_xp": null
+    "or_xp": null,
+    "bar_effects": null
   },
   {
     "activity_id": "VA06",
@@ -153,7 +158,8 @@
     "result_text": null,
     "chance": null,
     "extra_rewards": null,
-    "or_xp": null
+    "or_xp": null,
+    "bar_effects": null
   },
   {
     "activity_id": "VA07",
@@ -179,7 +185,8 @@
     "result_text": null,
     "chance": null,
     "extra_rewards": null,
-    "or_xp": null
+    "or_xp": null,
+    "bar_effects": null
   },
   {
     "activity_id": "VA08",
@@ -218,7 +225,8 @@
     "result_text": "You sweep the path no one else sweeps, rinse the stone basin and clear the leaves that no one else comes to clear.",
     "chance": null,
     "extra_rewards": null,
-    "or_xp": null
+    "or_xp": null,
+    "bar_effects": null
   },
   {
     "activity_id": "VA09",
@@ -244,7 +252,8 @@
     "result_text": "You hand out flyers outside the shops. Some people stop to read them, and some stop to talk.",
     "chance": null,
     "extra_rewards": null,
-    "or_xp": null
+    "or_xp": null,
+    "bar_effects": null
   },
   {
     "activity_id": "VA10",
@@ -283,7 +292,8 @@
     "result_text": "You find the saisenbako half hidden by weeds, drop 1,000円 in, bow twice, clap twice and bow once.",
     "chance": null,
     "extra_rewards": null,
-    "or_xp": null
+    "or_xp": null,
+    "bar_effects": null
   },
   {
     "activity_id": "VA11",
@@ -309,7 +319,8 @@
     "result_text": "You walk the long path out to the old hall and bow your head. No one else is here, and the whole forest is quiet.",
     "chance": null,
     "extra_rewards": null,
-    "or_xp": null
+    "or_xp": null,
+    "bar_effects": null
   },
   {
     "activity_id": "VA12",
@@ -344,7 +355,8 @@
     "result_text": "You speak through a megaphone from the corner of the street. Some listen. Some wave you away, and a few shops close their doors.",
     "chance": null,
     "extra_rewards": null,
-    "or_xp": null
+    "or_xp": null,
+    "bar_effects": null
   },
   {
     "activity_id": "VA13",
@@ -375,7 +387,8 @@
     "result_text": "You treat your kōenkai members to a meal. The talk goes on long after the dishes are cleared.",
     "chance": null,
     "extra_rewards": null,
-    "or_xp": null
+    "or_xp": null,
+    "bar_effects": null
   },
   {
     "activity_id": "VA14",
@@ -406,7 +419,8 @@
     "result_text": "You find a quiet corner of the Library and sleep. You wake rested.",
     "chance": null,
     "extra_rewards": null,
-    "or_xp": null
+    "or_xp": null,
+    "bar_effects": null
   },
   {
     "activity_id": "VA15",
@@ -432,7 +446,8 @@
     "result_text": "You read about how to run an office well. Your staff will get more done today.",
     "chance": null,
     "extra_rewards": null,
-    "or_xp": null
+    "or_xp": null,
+    "bar_effects": null
   },
   {
     "activity_id": "VA16",
@@ -463,7 +478,8 @@
     "result_text": "You practice your talking points aloud until each one comes out clean. Tomorrow's slips will be fewer.",
     "chance": null,
     "extra_rewards": null,
-    "or_xp": null
+    "or_xp": null,
+    "bar_effects": null
   },
   {
     "activity_id": "VA17",
@@ -494,7 +510,8 @@
     "result_text": "You work on the pauses between your sentences. You will have more room to make your points.",
     "chance": null,
     "extra_rewards": null,
-    "or_xp": null
+    "or_xp": null,
+    "bar_effects": null
   },
   {
     "activity_id": "VA18",
@@ -520,7 +537,8 @@
     "result_text": null,
     "chance": null,
     "extra_rewards": null,
-    "or_xp": null
+    "or_xp": null,
+    "bar_effects": null
   },
   {
     "activity_id": "VA19",
@@ -557,7 +575,8 @@
         "delta": 1
       }
     ],
-    "or_xp": null
+    "or_xp": null,
+    "bar_effects": null
   },
   {
     "activity_id": "VA20",
@@ -592,7 +611,8 @@
     "result_text": null,
     "chance": null,
     "extra_rewards": null,
-    "or_xp": 50
+    "or_xp": 50,
+    "bar_effects": null
   },
   {
     "activity_id": "CM01",
@@ -618,7 +638,8 @@
     "result_text": null,
     "chance": null,
     "extra_rewards": null,
-    "or_xp": null
+    "or_xp": null,
+    "bar_effects": null
   },
   {
     "activity_id": "CM02",
@@ -644,7 +665,8 @@
     "result_text": null,
     "chance": null,
     "extra_rewards": null,
-    "or_xp": null
+    "or_xp": null,
+    "bar_effects": null
   },
   {
     "activity_id": "CM03",
@@ -670,7 +692,8 @@
     "result_text": null,
     "chance": null,
     "extra_rewards": null,
-    "or_xp": null
+    "or_xp": null,
+    "bar_effects": null
   },
   {
     "activity_id": "CM04",
@@ -696,7 +719,8 @@
     "result_text": null,
     "chance": null,
     "extra_rewards": null,
-    "or_xp": null
+    "or_xp": null,
+    "bar_effects": null
   },
   {
     "activity_id": "VA21",
@@ -722,7 +746,8 @@
     "result_text": "The Speech Coach has you read old speeches aloud and stop at the sentence that went wrong. From now on you will feel it before it leaves your mouth.",
     "chance": null,
     "extra_rewards": null,
-    "or_xp": null
+    "or_xp": null,
+    "bar_effects": null
   },
   {
     "activity_id": "VA22",
@@ -748,6 +773,252 @@
     "result_text": "The Speech Coach drills you on the close calls, the sentence one step short of a slip. You will see those coming too.",
     "chance": null,
     "extra_rewards": null,
-    "or_xp": null
+    "or_xp": null,
+    "bar_effects": null
+  },
+  {
+    "activity_id": "VA23",
+    "venue_id": "VN11",
+    "kind": "watch",
+    "name": "Sit in the visitors' gallery",
+    "icon": "ACT_WATCH",
+    "pool": "tokyo_parliament",
+    "hours": 1,
+    "funds": 0,
+    "xp": null,
+    "per_day": 2,
+    "per_week": null,
+    "condition_type": null,
+    "condition_target": null,
+    "condition_op": null,
+    "condition_value": null,
+    "rewards": null,
+    "district_delta": null,
+    "staff_hours": null,
+    "bonus_after_uses": null,
+    "bonus_staff_hours": null,
+    "result_text": null,
+    "chance": null,
+    "extra_rewards": null,
+    "or_xp": null,
+    "bar_effects": null
+  },
+  {
+    "activity_id": "VA24",
+    "venue_id": "VN11",
+    "kind": "act",
+    "name": "Sign the visitors' register",
+    "icon": "ACT_PAPERWORK",
+    "pool": null,
+    "hours": 1,
+    "funds": 0,
+    "xp": null,
+    "per_day": 1,
+    "per_week": null,
+    "condition_type": null,
+    "condition_target": null,
+    "condition_op": null,
+    "condition_value": null,
+    "rewards": [
+      {
+        "target": "BO17",
+        "delta": 1
+      }
+    ],
+    "district_delta": null,
+    "staff_hours": null,
+    "bonus_after_uses": null,
+    "bonus_staff_hours": null,
+    "result_text": "You sign below a schoolchild and above an ambassador. The clerk blots all three names with the same care.",
+    "chance": null,
+    "extra_rewards": null,
+    "or_xp": null,
+    "bar_effects": [
+      {
+        "target": "BR01",
+        "delta": 1
+      }
+    ]
+  },
+  {
+    "activity_id": "VA25",
+    "venue_id": "VN12",
+    "kind": "chat",
+    "name": "Coffee with the correspondents",
+    "icon": "ACT_EAT",
+    "pool": "tokyo_press",
+    "hours": 1,
+    "funds": 0,
+    "xp": null,
+    "per_day": 2,
+    "per_week": null,
+    "condition_type": null,
+    "condition_target": null,
+    "condition_op": null,
+    "condition_value": null,
+    "rewards": null,
+    "district_delta": null,
+    "staff_hours": null,
+    "bonus_after_uses": null,
+    "bonus_staff_hours": null,
+    "result_text": null,
+    "chance": null,
+    "extra_rewards": null,
+    "or_xp": null,
+    "bar_effects": null
+  },
+  {
+    "activity_id": "VA26",
+    "venue_id": "VN12",
+    "kind": "act",
+    "name": "Read the wire together",
+    "icon": "ACT_READ",
+    "pool": null,
+    "hours": 1,
+    "funds": 0,
+    "xp": null,
+    "per_day": 1,
+    "per_week": null,
+    "condition_type": null,
+    "condition_target": null,
+    "condition_op": null,
+    "condition_value": null,
+    "rewards": [
+      {
+        "target": "BO08",
+        "delta": 2
+      }
+    ],
+    "district_delta": null,
+    "staff_hours": null,
+    "bonus_after_uses": null,
+    "bonus_staff_hours": null,
+    "result_text": "You read the wire with reporters from both countries. The same sentence makes one of them laugh and the other one reach for a pencil.",
+    "chance": null,
+    "extra_rewards": null,
+    "or_xp": null,
+    "bar_effects": null
+  },
+  {
+    "activity_id": "VA27",
+    "venue_id": "VN13",
+    "kind": "chat",
+    "name": "Take a seat at the long table",
+    "icon": "ACT_EAT",
+    "pool": "tokyo_caucus",
+    "hours": 1,
+    "funds": 0,
+    "xp": null,
+    "per_day": 2,
+    "per_week": null,
+    "condition_type": null,
+    "condition_target": null,
+    "condition_op": null,
+    "condition_value": null,
+    "rewards": null,
+    "district_delta": null,
+    "staff_hours": null,
+    "bonus_after_uses": null,
+    "bonus_staff_hours": null,
+    "result_text": null,
+    "chance": null,
+    "extra_rewards": null,
+    "or_xp": null,
+    "bar_effects": null
+  },
+  {
+    "activity_id": "VA28",
+    "venue_id": "VN13",
+    "kind": "act",
+    "name": "Pour the tea",
+    "icon": "ACT_EAT",
+    "pool": null,
+    "hours": 1,
+    "funds": 2000,
+    "xp": null,
+    "per_day": 1,
+    "per_week": null,
+    "condition_type": null,
+    "condition_target": null,
+    "condition_op": null,
+    "condition_value": null,
+    "rewards": [
+      {
+        "target": "BO17",
+        "delta": 1
+      },
+      {
+        "target": "BO15",
+        "delta": 1
+      }
+    ],
+    "district_delta": null,
+    "staff_hours": null,
+    "bonus_after_uses": null,
+    "bonus_staff_hours": null,
+    "result_text": "You pour for the whole table, hosts first. By the third cup two people who were not speaking are arguing about cakes.",
+    "chance": null,
+    "extra_rewards": null,
+    "or_xp": null,
+    "bar_effects": [
+      {
+        "target": "BR01",
+        "delta": 1
+      }
+    ]
+  },
+  {
+    "activity_id": "VA29",
+    "venue_id": "VN14",
+    "kind": "watch",
+    "name": "People Watching",
+    "icon": "ACT_WATCH",
+    "pool": "tokyo_station",
+    "hours": 1,
+    "funds": 0,
+    "xp": null,
+    "per_day": 3,
+    "per_week": null,
+    "condition_type": null,
+    "condition_target": null,
+    "condition_op": null,
+    "condition_value": null,
+    "rewards": null,
+    "district_delta": null,
+    "staff_hours": null,
+    "bonus_after_uses": null,
+    "bonus_staff_hours": null,
+    "result_text": null,
+    "chance": null,
+    "extra_rewards": null,
+    "or_xp": null,
+    "bar_effects": null
+  },
+  {
+    "activity_id": "VA30",
+    "venue_id": "VN14",
+    "kind": "shop",
+    "name": "Browse the gift hall",
+    "icon": "ACT_SHOTENGAI",
+    "pool": null,
+    "hours": 1,
+    "funds": 0,
+    "xp": null,
+    "per_day": 2,
+    "per_week": null,
+    "condition_type": null,
+    "condition_target": null,
+    "condition_op": null,
+    "condition_value": null,
+    "rewards": null,
+    "district_delta": null,
+    "staff_hours": null,
+    "bonus_after_uses": null,
+    "bonus_staff_hours": null,
+    "result_text": "You walk the gift hall twice. Everything is wrapped better than anything you own.",
+    "chance": null,
+    "extra_rewards": null,
+    "or_xp": null,
+    "bar_effects": null
   }
 ]

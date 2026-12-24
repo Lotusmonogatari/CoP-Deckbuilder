@@ -49,7 +49,7 @@ static func coming() -> Array:
 			optional_events.append(str(scene.get("event_id", "")))
 	var skip: Array[String] = GameState.dated_events_done.duplicate()
 	skip.append_array(optional_events)
-	for event: Dictionary in EventEngine.upcoming_dated(DataDB.events, today, Levers.whole("events_coming_up_days"), skip):
+	for event: Dictionary in EventEngine.upcoming_dated(DataDB.events.filter(func(e: Dictionary) -> bool: return RunTrips.can_reach(GameState, RunEvents.event_office(GameState, e))), today, Levers.whole("events_coming_up_days"), skip):
 		var when := WeekCalendar.parse_date(str(event.get("on_date", "")))
 		var tag := RunEvents.event_office(GameState, event)
 		var line := ""
@@ -61,7 +61,7 @@ static func coming() -> Array:
 				"hours": RunEvents.event_hours_text(GameState, event)}),
 			"flavor": "" if flavor == null else str(flavor), "moves": line})
 	# Follow-up scenes whose earlier scene is answered and whose Delay is still running (Decision! scenes, phase 2).
-	for scene: Dictionary in DecisionScenes.upcoming_follow_ups(DataDB.decision_scenes, GameState.decision_log, today, Levers.whole("events_coming_up_days")):
+	for scene: Dictionary in DecisionScenes.upcoming_follow_ups(RunTrips.scenes_in_reach(GameState), GameState.decision_log, today, Levers.whole("events_coming_up_days")):
 		var event := RunScenes.get_event(GameState, str(scene.get("event_id", "")))
 		if event.is_empty():
 			continue
@@ -74,7 +74,7 @@ static func coming() -> Array:
 			"moves": Text.say("event.decision_moves_you", {"place": TravelText.place_name(tag)}) \
 				if tag != Offices.normalize(GameState.office_location) and tag != Offices.EITHER else ""})
 	# Optional scenes whose window opens soon (phase 4): when they open, and that they never move you.
-	for scene: Dictionary in DecisionScenes.optional_upcoming(DataDB.decision_scenes, GameState.decision_log, today, Levers.whole("events_coming_up_days")):
+	for scene: Dictionary in DecisionScenes.optional_upcoming(RunTrips.scenes_in_reach(GameState), GameState.decision_log, today, Levers.whole("events_coming_up_days")):
 		var event := RunScenes.get_event(GameState, str(scene.get("event_id", "")))
 		if event.is_empty():
 			continue

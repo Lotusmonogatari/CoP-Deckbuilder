@@ -126,6 +126,8 @@ static func level_at_this_office(gs: Node, level: Dictionary) -> bool:
 static func level_office_refusal(gs: Node, level: Dictionary) -> String:
 	if level_at_this_office(gs, level):
 		return ""
+	if RunTrips.is_abroad(gs) or Offices.is_abroad(level.get("location")):
+		return Text.say("trip.refuse_level", {"place": TravelText.place_name(Offices.normalize(level.get("location")))})
 	if Offices.normalize(level.get("location")) == Offices.CAPITOL:
 		return Text.say("travel.refuse_elsewhere_capitol")
 	return Text.say("travel.refuse_elsewhere_district")

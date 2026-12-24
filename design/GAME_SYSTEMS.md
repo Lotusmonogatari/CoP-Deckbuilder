@@ -305,6 +305,7 @@ Everything below lives in the autoload `GameState`. **Saved** means it is in `_S
 | `calendar` | `{week, phase (work or weekend), hours}` | yes |
 | `level_clock_started` | Clock when the current level began (−1 between levels); nothing is broken while it is set (a promise made in the level starts its clock when the level ends) | yes |
 | `office_location` | Where the player stands: Capitol or District (section 3.1). Its own field, because `WeekCalendar.normalized()` would drop it from `calendar`; a save without it loads at the Capitol | yes |
+| `alignment_bars`, `bar_moments_seen` | Each bar that has started: its value, the week it started and what moved it; and when each piece of news last came | yes |
 | `level_travel` | While a level with built-in trips is in progress: `{start, trips}`, so the level ends at the right office | yes |
 | `week_funds_earned`, `dues_balance` | Funds earned Monday to Friday this week; unpaid dues carried | yes |
 | `event_last_at`, `dated_events_done`, `scheduled_events`, `event_roll_due` | When events last happened, dated events played, follow-ups scheduled, whether a random event may arrive | yes (`event_roll_due` no) |
@@ -596,3 +597,32 @@ Optional **Event Choices** columns (Cameron, 2026-12-17; rules in `scripts/rules
 - **Texts know how a law passed (2026-12-24).** A law's result has four words: `passed` (either way), `amended`, `unamended`, `failed` (`LawGate`). The Library shows one article for a law, the one for the version that passed; the ticker and the overheard lines have a second line where the first would be wrong for an amended law. A scene, an event or a level can also ask how the player voted (`BI58 unamended aye`): the Labor Federation's two scandals (EV139, EV140) come only when the bill passed as written and the player voted Aye.
 - **Party members argue their party's reasons (2026-12-24).** On a topic, a member says their own party's line for that move first, each once a level, then the topic's other lines. A party in favor attacks only a player who is not in favor, and the other way round; an undecided party presses either side. Gains and blocks are heard by anyone. A line for a move is an Opponent Cues row with the Party ID in Opponent ID (`OpponentCues._party_line`).
 - **An event's hours** are shown once, in the card's top line. Only a choice with hours of its own ("Act Now") repeats them.
+
+## Alignment bars and trips abroad (2026-12-24, Cameron)
+
+**The bar.** Japan–Yezo Alignment runs from 0 to 100 (Bars tab) in five named ranges (Bar Bands). It rests at its Start, pays nobody and does not move until the player first lands in Tokyo. After that:
+
+| What | When | Where it is set |
+|---|---|---|
+| Drift, a few points either way | Every week's end | Bars: Drift Min, Drift Max |
+| International news | Every 3 weeks from the first landing | Balance `Bar: Moment Every Weeks`; Bar Moments |
+| Pay: Party support, Funds and standing, while the bar is in the player's party's range | Every week's end, before the week's drift | Bar Goals |
+| Winning a room on a topic, by the side the player took | At the win | Stages: Bar Effects (Support), Bar Effects (Oppose); no row uses them yet |
+| An activity abroad | When it is done | Venue Activities: Bar Effects |
+
+The **International page** (Reputation, Overview) shows the number, what each party and organization wants, the latest news and what moved it.
+
+**Trips** (`RunTrips`; the Regions tab lists the cities, and only Active ones can be visited):
+
+| Rule | |
+|---|---|
+| Leaving | From the Capitol only, on the weekend only, with that city's ticket (120,000円 for Tokyo, sold from Regions: Tickets From, 18.11.12). It needs 4 weekend hours (Balance `Trip: Flight Hours`) and uses up the rest |
+| The week's end | Dues, wages, decay and the bar settle as usual before landing |
+| There | Monday, with a full work week. The staff keep working at home |
+| Coming home | The next weekend, which that flight uses up; Monday at the Capitol. The way home is offered all week, and hours left unused pass |
+| Refused when | A dated event, a Decision! that opens by itself or an Election Day at home falls in the week away. The card also lists promises that fall due and optional scenes that close |
+| What reaches the player there | Only what is tagged with that city (Location on levels and events, Zone on venues). Either means the two offices at home. A scene tagged with a city never opens at home and never costs anything if the player was not there. News is told everywhere |
+
+**The four Tokyo sites** (VN11 to VN14) work like the venues at home. The gift hall at Tokyo Station (activity Kind `shop`) sells the eight gifts, which are sold nowhere else.
+
+**Fixed with it:** a visit that deals lines (the Cafeteria, the Gardens) is now counted, so its milestones are given. They never were before.

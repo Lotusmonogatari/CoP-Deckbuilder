@@ -9,6 +9,7 @@ extends RefCounted
 const WHY_DRIFT := "drift"
 const WHY_MOMENT := "moment"
 const WHY_TOPIC := "topic"
+const WHY_VENUE := "venue"
 
 
 ## True once the player has landed somewhere that feeds this bar.

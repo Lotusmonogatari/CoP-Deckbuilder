@@ -12,7 +12,7 @@ const KIND := "act"
 
 static func is_act(activity: Dictionary) -> bool:
 	# A costed activity listed on its venue's screen: an act, and the Sapporo Stage's Sit and Listen and Watch the Performance.
-	return str(activity.get("kind", "")) in [KIND, "listen", "perform", "learn"]
+	return str(activity.get("kind", "")) in [KIND, "listen", "perform", "learn", "shop"]
 
 
 ## Every activity row of a venue, in the workbook's order.

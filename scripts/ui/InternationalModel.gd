@@ -75,11 +75,20 @@ static func _name_of(id: String, kind: String) -> String:
 	return id
 
 
+## The region whose landing starts this bar ("" when none does).
+static func region_of(bar_id: String) -> String:
+	for row: Dictionary in DataDB.region_bars:
+		if str(row.get("bar_id", "")) == bar_id:
+			return str(row.get("region_id", ""))
+	return ""
+
+
 ## One past change as a sentence's parts: { text, change }.
 static func history_line(entry: Dictionary) -> Dictionary:
 	var reason := Text.say("bars.why_drift")
 	match str(entry["why"]):
 		RunBars.WHY_MOMENT: reason = NewWeekReportView.moment_title(str(entry["id"]))
+		RunBars.WHY_VENUE: reason = str(RunVenues.venue_activity(GameState, str(entry["id"])).get("name", ""))
 		RunBars.WHY_TOPIC: reason = Text.say("bars.why_topic", {"topic": str(DataDB.get_subject(str(entry["id"])).get("bill_name", ""))})
 	return {"text": reason, "change": int(entry["change"]), "value": int(entry["value"])}
 

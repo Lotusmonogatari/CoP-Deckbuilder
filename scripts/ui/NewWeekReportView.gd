@@ -14,6 +14,13 @@ static func frame(result: Dictionary, staff_week: Dictionary, staff_bills: Array
 	date.add_theme_color_override("font_color", look["on_ground_muted"])
 	rows.append(date)
 
+	if not (result.get("trip", []) as Array).is_empty():
+		var trip := OfficeFrameStyles.card(look, Text.say("trip.report_heading"))
+		trip.name = "WeekTrip"
+		for line: String in result["trip"]:
+			trip.get_node("Column").add_child(UiKit.line(line))
+		rows.append(trip)
+
 	var dues: Dictionary = result.get("dues", {})
 	var attention: Array[Control] = []
 	if not dues.is_empty() and int(dues.get("total", 0)) > 0:

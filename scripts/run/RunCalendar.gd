@@ -175,7 +175,7 @@ static func level_calendar_refusal(gs: Node, level: Dictionary, mode: String = T
 ## which day it would run into; "" when it clears them all.
 static func decision_clash_refusal(gs: Node, level_hours: int) -> String:
 	var cfg := calendar_config(gs)
-	var clash := DecisionClash.mandatory_clash(DataDB.decision_scenes, gs.decision_log, gs.calendar, cfg, level_hours)
+	var clash := DecisionClash.mandatory_clash(RunTrips.scenes_in_reach(gs), gs.decision_log, gs.calendar, cfg, level_hours)
 	if clash.is_empty():
 		return ""
 	return Text.say("calendar.refuse_decision", {"day": EventsModel.weekday_name(int(clash["day"]))})
@@ -184,7 +184,7 @@ static func decision_clash_refusal(gs: Node, level_hours: int) -> String:
 ## An unanswered Optional Decision! whose window a level of this length would outlast, as {"title", "closes"}; {} when it fits
 ## them all. The Office asks the player before starting the level (they may still choose to).
 static func optional_decision_clash(gs: Node, level_hours: int) -> Dictionary:
-	var clash := DecisionClash.optional_clash(DataDB.decision_scenes, gs.decision_log, gs.calendar, calendar_config(gs), level_hours)
+	var clash := DecisionClash.optional_clash(RunTrips.scenes_in_reach(gs), gs.decision_log, gs.calendar, calendar_config(gs), level_hours)
 	if clash.is_empty():
 		return {}
 	var event: Dictionary = RunScenes.get_event(gs, str((clash["scene"] as Dictionary).get("event_id", "")))

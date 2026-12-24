@@ -1490,5 +1490,191 @@
     "rewards": null,
     "district_delta": null,
     "funds_delta": 10000
+  },
+  {
+    "venue_id": "VN11",
+    "milestone_id": "VM93",
+    "activity_id": "VA23",
+    "count": 1,
+    "result_text": "An usher slips you a program marked for regular visitors. You have been here once.",
+    "rewards": [
+      {
+        "target": "BO17",
+        "delta": 1
+      }
+    ],
+    "district_delta": null,
+    "funds_delta": null
+  },
+  {
+    "venue_id": "VN11",
+    "milestone_id": "VM94",
+    "activity_id": "VA23",
+    "count": 5,
+    "result_text": "A class from Wakkanai waves from across the gallery. Their teacher has told them who you are, and mostly right.",
+    "rewards": [
+      {
+        "target": "BO11",
+        "delta": 3
+      },
+      {
+        "target": "BO18",
+        "delta": 1
+      }
+    ],
+    "district_delta": 2,
+    "funds_delta": null
+  },
+  {
+    "venue_id": "VN11",
+    "milestone_id": "VM95",
+    "activity_id": "VA24",
+    "count": 4,
+    "result_text": "The clerk slides the register over to show you your own signature, improving.",
+    "rewards": null,
+    "district_delta": null,
+    "funds_delta": null
+  },
+  {
+    "venue_id": "VN12",
+    "milestone_id": "VM96",
+    "activity_id": "VA25",
+    "count": 1,
+    "result_text": "A correspondent buys your coffee and writes it down as a gift.",
+    "rewards": [
+      {
+        "target": "BO08",
+        "delta": 1
+      }
+    ],
+    "district_delta": null,
+    "funds_delta": null
+  },
+  {
+    "venue_id": "VN12",
+    "milestone_id": "VM97",
+    "activity_id": "VA25",
+    "count": 5,
+    "result_text": "Your mug has a hook on the wall. It says guest, in marker, crossed out.",
+    "rewards": [
+      {
+        "target": "BO08",
+        "delta": 4
+      }
+    ],
+    "district_delta": null,
+    "funds_delta": null
+  },
+  {
+    "venue_id": "VN12",
+    "milestone_id": "VM98",
+    "activity_id": "VA26",
+    "count": 4,
+    "result_text": "A columnist complains that you read the wire faster than the desk.",
+    "rewards": [
+      {
+        "target": "BO08",
+        "delta": -1
+      }
+    ],
+    "district_delta": null,
+    "funds_delta": null
+  },
+  {
+    "venue_id": "VN13",
+    "milestone_id": "VM99",
+    "activity_id": "VA27",
+    "count": 1,
+    "result_text": "A member from the host side saves you the seat with the good view and the bad chair.",
+    "rewards": [
+      {
+        "target": "BO17",
+        "delta": 1
+      }
+    ],
+    "district_delta": null,
+    "funds_delta": null
+  },
+  {
+    "venue_id": "VN13",
+    "milestone_id": "VM100",
+    "activity_id": "VA27",
+    "count": 5,
+    "result_text": "The minutes list you under regulars. You were not consulted.",
+    "rewards": [
+      {
+        "target": "BO17",
+        "delta": 3
+      },
+      {
+        "target": "BO01",
+        "delta": 1
+      }
+    ],
+    "district_delta": null,
+    "funds_delta": null
+  },
+  {
+    "venue_id": "VN13",
+    "milestone_id": "VM101",
+    "activity_id": "VA28",
+    "count": 5,
+    "result_text": "The pot is handed to you before you sit down. The hosts have stopped correcting your wrists.",
+    "rewards": [
+      {
+        "target": "BO15",
+        "delta": 3
+      },
+      {
+        "target": "BO20",
+        "delta": 1
+      }
+    ],
+    "district_delta": null,
+    "funds_delta": null
+  },
+  {
+    "venue_id": "VN14",
+    "milestone_id": "VM102",
+    "activity_id": "VA29",
+    "count": 1,
+    "result_text": "You find a coin on the platform. You hand it in, and a week of paperwork follows.",
+    "rewards": null,
+    "district_delta": null,
+    "funds_delta": null
+  },
+  {
+    "venue_id": "VN14",
+    "milestone_id": "VM103",
+    "activity_id": "VA29",
+    "count": 8,
+    "result_text": "A station attendant from Muroran recognizes your voice and walks you to the right exit, talking about home.",
+    "rewards": [
+      {
+        "target": "BO09",
+        "delta": 2
+      },
+      {
+        "target": "BO14",
+        "delta": 2
+      }
+    ],
+    "district_delta": null,
+    "funds_delta": null
+  },
+  {
+    "venue_id": "VN14",
+    "milestone_id": "VM104",
+    "activity_id": "VA29",
+    "count": 16,
+    "result_text": "A vendor presses a bag of roasted chestnuts on you and refuses the money until you accept the change.",
+    "rewards": [
+      {
+        "target": "BO25",
+        "delta": 3
+      }
+    ],
+    "district_delta": null,
+    "funds_delta": 2000
   }
 ]

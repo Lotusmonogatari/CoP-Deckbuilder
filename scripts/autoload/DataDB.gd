@@ -641,7 +641,9 @@ func _store_bills_places_or_shop_file(file_name: String, content: Variant) -> vo
 		"trade_questions": trade_questions = content if content is Array else []
 		"lobbyist_lines": lobbyist_lines = content if content is Array else []
 		"places": places = content if content is Array else []
-		"regions": regions = content if content is Array else []
+		"regions":
+			regions = content if content is Array else []
+			Offices.abroad.assign(regions.map(func(row: Dictionary) -> String: return str(row.get("zone", ""))))
 		"bars": bars = content if content is Array else []
 		"region_bars": region_bars = content if content is Array else []
 		"bar_bands": bar_bands = content if content is Array else []

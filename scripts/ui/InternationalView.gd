@@ -16,9 +16,13 @@ static func overview_cards(look: Dictionary, open_bar: Callable) -> Array[Contro
 
 
 ## One country's own tab: the bar, what each range is called, who wants what, and what moved it.
-static func detail_cards(look: Dictionary, bar_id: String) -> Array[Control]:
+## `flights` is called with `look` and draws the card that plans a trip there.
+static func detail_cards(look: Dictionary, bar_id: String, flights: Callable = Callable()) -> Array[Control]:
 	var bar := InternationalModel.bar(bar_id)
-	var rows: Array[Control] = [bar_card(look, bar), _bands_card(look, bar)]
+	var rows: Array[Control] = [bar_card(look, bar)]
+	if flights.is_valid() and not RunTrips.is_abroad(GameState):
+		rows.append(flights.call(look))
+	rows.append(_bands_card(look, bar))
 	rows.append(_wishes_card(look, "BarParties", Text.say("bars.parties_heading"), InternationalModel.wishes(bar_id, AlignmentBars.PARTY)))
 	rows.append(_wishes_card(look, "BarOrganizations", Text.say("bars.organizations_heading"), InternationalModel.wishes(bar_id, AlignmentBars.ORGANIZATION)))
 	var latest := InternationalModel.latest_moment(bar_id)

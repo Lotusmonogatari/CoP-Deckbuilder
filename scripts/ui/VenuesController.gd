@@ -24,6 +24,8 @@ var _tracks_panel: Overlay
 ## What was just done at a venue (a costed activity's result card), over the venue's screen.
 var _result_panel: Overlay
 var _result_venue := ""
+## What a shop abroad sells (the gift hall), over the venue's screen.
+var _goods_panel: Overlay
 ## The Library's two tabs and the Codex reader (P18).
 var _library: LibraryController
 ## The Campaign Office (P20): its screens, the Donate card and the phase banners.
@@ -59,6 +61,7 @@ func setup(office: Control, after_button: Button, open_coach_page: Callable, on_
 	_paperwork_panel.confirmed.connect(_paperwork_confirmed)
 	_result_panel = _panel("VenueResultPanel")
 	_result_panel.closed.connect(_on_result_closed)
+	_goods_panel = _panel("GoodsPanel")
 	_library = LibraryController.new()
 	_library.setup(office, self, _venue_panel, _chips)
 	_campaign = CampaignController.new()
@@ -173,6 +176,8 @@ func _on_meal(meal_id: String, venue_id: String, seat_id: String) -> void:
 	_current_venue = venue_id
 	_result_venue = ""
 	_after_result = _hear.bind(venue_id)
+	if not (done["gifts"] as Array).is_empty():
+		_after_result = _show_milestones.bind((done["gifts"] as Array).duplicate(), _hear.bind(venue_id))
 	var body: Array[Control] = [UiKit.line(Text.say("choice.result_seat", {"seat": str(done["seat"])})), UiKit.line(Text.say("choice.result_meal", {"meal": str(done["meal"])}))]
 	var effects: Array = done["effects"]
 	if effects.is_empty():
@@ -244,6 +249,8 @@ func _zone_heading(zone: String) -> String:
 	match zone:
 		"Capital Area": return Text.say("venue.zone_capital_area")
 		"District": return Text.say("venue.zone_district", {"office": RunOffices.district_office_name(GameState)})
+	if Offices.is_abroad(zone):
+		return Text.say("trip.zone", {"city": str(RunTrips.region_here(GameState).get("city", zone))})
 	return Text.say("venue.zone_capitol_building")
 
 
@@ -408,6 +415,7 @@ func _on_activity(venue_id: String) -> void:
 	refresh_button()
 	_venue_panel.close()
 	_current_venue = venue_id
+	_pending_gifts = (visit["gifts"] as Array).duplicate()   # a milestone is told after the first line
 	_hear(venue_id)
 
 
@@ -483,6 +491,9 @@ func _on_do_activity(activity_id: String) -> void:
 			"unlocked": "", "last": true, "where": ""}, true, Text.say("stage.back"), extra)
 		return
 	_result_venue = venue_id
+	if str(activity.get("kind", "")) == "shop":   # the browsing is told first, then what is for sale
+		_result_venue = ""
+		_after_result = _show_goods.bind(venue_id)
 	var body: Array[Control] = [UiKit.line(str(done["text"]))]
 	for line: String in done["effects"]:
 		body.append(UiKit.line(line, "SmallLabel"))
@@ -491,6 +502,32 @@ func _on_do_activity(activity_id: String) -> void:
 		_after_result = _show_milestones.bind((done["gifts"] as Array).duplicate(), show_venue.bind(venue_id))
 	_result_panel.open_card({"tag": Text.say("venue.tag_done"), "meta": str(activity.get("name", "")), "body": body}, "",
 		Text.say("venue.back_to", {"venue": str(RunVenues.venue_row(GameState, venue_id).get("name", ""))}))
+
+
+## What a shop abroad sells (the gift hall, 2026-12-24): the Market's own item cards. Leaving it goes back to the place.
+func _show_goods(venue_id: String) -> void:
+	var look := OfficeFrameStyles.look()
+	var rows: Array[Control] = [UiKit.line(Text.say("trip.goods_hint"))]
+	for item: Dictionary in RunTrips.goods_here(GameState):
+		var held := RunInventory.item_count(GameState, str(item["item_id"]))
+		var card := MarketView.item_card(look, MarketModel.row(item, {"price_text": _yen_price}), _on_buy_goods.bind(venue_id))
+		if held > 0:
+			card.get_node("Column").add_child(UiKit.line(Text.say("trip.goods_held", {"count": held}), "SmallLabel"))
+		rows.append(card)
+	var frame := OfficeScreenFrame.new()
+	frame.setup({"title": str(RunVenues.venue_row(GameState, venue_id).get("name", "")), "subtitle": "", "chips": MarketModel.chips(), "rows": rows})
+	_goods_panel.open_frame(frame, Text.say("ui.back"))   # keeps its scroll place when drawn again
+
+
+func _yen_price(item: Dictionary) -> String:
+	return Text.say("shop.item_price_yen", {"count": int(Items.costs(item)["Funds"])})
+
+
+func _on_buy_goods(item_id: String, venue_id: String) -> void:
+	RunInventory.buy_shop_item(GameState, item_id)
+	SaveManager.autosave()
+	_on_spent.call()
+	_show_goods(venue_id)
 
 
 ## Milestones reached by the last activity and not yet told (the Stage's listen and perform kinds, whose person's card comes first).
@@ -631,6 +668,8 @@ func _show_station(venue: Dictionary, activity: Dictionary) -> void:
 		(tracks_card.get_node("Column") as VBoxContainer).add_child(tracks)
 		rows.append(tracks_card)
 	rows.append(StationViews.departures_card(look, str(activity.get("name", "")), hooks, _station_mode, at_district))
+	if _trip_hooks.has("flights") and not at_district:   # flights leave from Sapporo only
+		rows.append_array((_trip_hooks["flights"] as Callable).call(look))
 	var frame := OfficeScreenFrame.new()
 	frame.setup({"title": str(venue.get("name", venue_id)), "subtitle": UiKit.jp(venue), "chips": _chips(), "rows": rows})
 	_venue_panel.open_frame(frame, Text.say("venue.screen_back"))
@@ -657,7 +696,7 @@ func close_all() -> void:
 	_after_result = Callable()
 	_result_venue = ""   # a trip leaves; the venue screen is not drawn again behind it
 	_library.close_all()
-	for panel: Overlay in [_result_panel, _tracks_panel, _line_panel, _venue_panel, _map_panel, _tips_panel]:
+	for panel: Overlay in [_result_panel, _goods_panel, _tracks_panel, _line_panel, _venue_panel, _map_panel, _tips_panel]:
 		if panel != null and panel.visible:
 			panel.close()
 

@@ -236,7 +236,7 @@ static func use_refusal(item: Dictionary, context: String, held: int,
 ## the office it belongs to, for the sentence. Pure.
 static func office_refusal(hosted: Dictionary, here: String, place: String, words: Phrase = null) -> String:
 	var where := Offices.normalize(hosted.get("location"))
-	if hosted.is_empty() or where == Offices.EITHER or where == Offices.normalize(here):
+	if hosted.is_empty() or Offices.is_here(where, here):
 		return ""
 	var say := words if words != null else Phrase.new()
 	return say.say("item.refused.hosted_office", {"place": place})

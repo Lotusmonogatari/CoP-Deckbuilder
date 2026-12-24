@@ -157,7 +157,7 @@ SHEETS = {
     # to; a bar is one country's meter; Region Bars says which bars a landing in a region opens. Rows whose Active cell does not start
     # with Yes are prepared for later and never reach the player. Checked by check_alignment_bars().
     "Regions": {
-        "out": "regions.json", "key": "region_id", "id_pattern": r"^RG\d+$", "optional_sheet": True, "optional": ["Note"],
+        "out": "regions.json", "key": "region_id", "id_pattern": r"^RG\d+$", "optional_sheet": True, "optional": ["Note", "Tickets From"],
         "columns": [
             ("Region ID", "region_id", "id"),
             ("City", "city", "str"),
@@ -166,6 +166,7 @@ SHEETS = {
             ("Ticket Item ID", "ticket_item", "str"),
             ("Zone", "zone", "str"),
             ("Active", "active", "str"),
+            ("Tickets From", "tickets_from", "str"),   # the first day the city's tickets are sold, YY.MM.DD
         ],
     },
     "Bars": {
@@ -1738,7 +1739,7 @@ SHEETS = {
         "optional_sheet": True,
         "optional": ["Per Day", "Per Week", "Condition Type", "Condition Target", "Condition Op", "Condition Value",
                      "Rewards", "District Awareness Δ", "Staff Hours", "Bonus After Uses", "Bonus Staff Hours", "Result Text", "Chance",
-                     "Extra Rewards", "Or XP"],
+                     "Extra Rewards", "Or XP", "Bar Effects"],
         "columns": [
             ("Activity ID", "activity_id", "id"),
             ("Venue ID", "venue_id", "str"),
@@ -1766,6 +1767,7 @@ SHEETS = {
             ("Chance", "chance", "int"),
             ("Extra Rewards", "extra_rewards", "target_delta_list"),
             ("Or XP", "or_xp", "int"),
+            ("Bar Effects", "bar_effects", "target_delta_list"),   # 2026-12-24: "BR01 +1", what doing it adds to an alignment bar
         ],
     },
     "Venue Choices": {
@@ -2380,7 +2382,7 @@ SHEETS = {
                      "Level Tier", "Unlocks Recruitment Tier", "Funds Cap Increase",
                      "In Marketplace (Yes/No)", "Inventory (Personal/Office)", "Deck Size Increase", "Staff Hours",
                      "Staff Effect", "Staff Value", "Staff Target", "Staff Slot", "Staff Days", "Uses",
-                     "Travel Mode", "Offered For", "Cost Step XP"],
+                     "Travel Mode", "Offered For", "Cost Step XP", "Region ID"],
         "columns": [
             ("Item ID", "item_id", "id"),
             ("Item Name", "name", "str"),
@@ -2502,6 +2504,7 @@ SHEETS = {
             # 2026-11-20 (two offices, slice 4): an item that pays for a way to travel (ticket, car or plane) and the
             # protagonists it is sold to (blank = all).
             ("Travel Mode", "travel_mode", "str"),
+            ("Region ID", "region_id", "str"),   # 2026-12-24: sold only in this region, or (the region's ticket) for it
             ("Offered For", "offered_for", "id_list"),
             # P21 (2026-11-26): the Political Capital added to the price each time the item is bought (the Funds Cap Increase Petition: 100, 150, 200 ...).
             ("Cost Step XP", "cost_step_xp", "int"),
@@ -3307,6 +3310,21 @@ def check_alignment_bars(data, report):
     for row in data.get("region_bars", []):
         if row.get("region_id") not in regions or row.get("bar_id") not in bars:
             report.error("Region Bars", f"{row.get('region_id')} / {row.get('bar_id')}: both must exist in Regions and Bars")
+    shop = {i.get("item_id"): i for i in data.get("shop", [])}
+    for region in data.get("regions", []):
+        where = f"Regions {region.get('region_id')}"
+        ticket = shop.get(region.get("ticket_item"))
+        if ticket is None or ticket.get("travel_mode") != "region" or ticket.get("region_id") != region.get("region_id"):
+            report.error(where, f"Ticket Item ID {region.get('ticket_item')!r} must be a Shop row with Travel Mode region and this Region ID")
+        if region.get("tickets_from") and not _real_date(region["tickets_from"]):
+            report.error(where, f"Tickets From {region['tickets_from']!r} is not a real YY.MM.DD date")
+    for item in shop.values():
+        if item.get("region_id") and item["region_id"] not in regions:
+            report.error(f"Shop {item.get('item_id')}", f"Region ID {item['region_id']!r} is not in the Regions tab")
+    for activity in data.get("venue_activities", []):
+        for effect in activity.get("bar_effects") or []:
+            if effect.get("target") not in bars:
+                report.error(f"Venue Activities {activity.get('activity_id')}", f"Bar Effects names '{effect.get('target')}', which is not in the Bars tab")
     known = {"Party": {p.get("party_id") for p in data.get("parties", [])}, "Booster": {b.get("booster_id") for b in data.get("boosters", [])}}
     seen = set()
     for goal in data.get("bar_goals", []):
@@ -5099,7 +5117,7 @@ def check_whip_and_vote_scenes(data, report, by_id, roots):
 
 
 VENUE_KINDS = ("chat", "read", "watch", "train", "show", "travel", "act", "research", "office", "listen", "perform", "learn",
-               "campaign_fundraise", "campaign_letters", "campaign_mailings", "campaign_van")
+               "campaign_fundraise", "campaign_letters", "campaign_mailings", "campaign_van", "shop")
 # The pseudo-venue of an activity done at the player's own office (Catch Up on Paperwork): no Venues row.
 OFFICE_VENUE = "OFFICE"
 CHOICE_STEPS = ("seat", "meal")
@@ -5623,12 +5641,15 @@ def check_venues(data, report):
     season_table = (data.get("rules") or {}).get("seasons")
     season_table = season_table.get("value") if isinstance(season_table, dict) and "value" in season_table else season_table
     seasons = set(season_table.keys()) if isinstance(season_table, dict) else set()
+    cities = {str(r.get("zone")) for r in data.get("regions", [])}   # a place abroad (2026-12-24)
+    # A venue abroad brings its own pools with it: any pool one of its activities names.
+    pools_abroad = {str(a["pool"]) for a in activities if a.get("pool") and (venues.get(str(a.get("venue_id"))) or {}).get("zone") in cities}
     for venue in venues.values():
         where = f"Venues {venue.get('venue_id')}"
         if venue.get("overheard_every") is not None and int(venue["overheard_every"]) < 0:
             report.error(where, "Overheard Every must be 0 (never), 1 or more, or blank (the Balance default)")
-        if venue.get("zone") not in VENUE_ZONES:
-            report.error(where, f"Zone is {venue.get('zone')!r}; it must be Capitol Building, Capital Area or District")
+        if venue.get("zone") not in VENUE_ZONES and venue.get("zone") not in cities:
+            report.error(where, f"Zone is {venue.get('zone')!r}; it must be Capitol Building, Capital Area, District or a Zone of the Regions tab")
         if venue.get("order") is None:
             report.error(where, "Order is blank")
         if venue.get("unlock") and str(venue["unlock"]) != "scene":
@@ -5648,7 +5669,7 @@ def check_venues(data, report):
             report.error(where, f"Kind {activity.get('kind')!r} must be one of {', '.join(VENUE_KINDS)}")
         if activity.get("pool"):
             activity_pools.add(str(activity["pool"]))
-            if str(activity["pool"]) not in VENUE_POOLS:
+            if str(activity["pool"]) not in VENUE_POOLS and str(activity["pool"]) not in pools_abroad:
                 report.error(where, f"Pool {activity['pool']!r} must be one of {', '.join(VENUE_POOLS)}")
     milestones = data.get("venue_milestones", [])
     for activity in activities:
@@ -5684,7 +5705,7 @@ def check_venues(data, report):
         where = f"Venue Lines {line.get('line_id')}"
         if str(line.get("pool")) == OVERHEARD_POOL:
             check_overheard_line(line, where, venues, activities, area_characters, report)
-        elif str(line.get("pool")) not in VENUE_POOLS:
+        elif str(line.get("pool")) not in VENUE_POOLS and str(line.get("pool")) not in pools_abroad:
             report.error(where, f"Pool {line.get('pool')!r} must be one of {', '.join(VENUE_POOLS + (OVERHEARD_POOL,))}")
         elif line.get("where"):
             report.warn(where, "Where is only used by overheard lines (Pool 'overheard'); it is ignored here")
@@ -5756,14 +5777,15 @@ def check_venues(data, report):
 def check_offices(data, report):
     """Two offices (2026-11-20): every Location cell is Capitol, District, Either or blank; Travel Trips is 0, 1
     or 2 and only on a level that has a real office; a protagonist's travel hours are Balance rows."""
+    cities = {str(r.get("zone")) for r in data.get("regions", [])}
     for table, key in (("levels", "level_id"), ("events", "event_id"), ("bill_level_templates", "template_id"),
                        ("office_notices", "notice_id"), ("office_ticker", "ticker_id"), ("visitors", "visitor_id"),
                        ("hosted_events", "hosted_id")):
         for row in data.get(table, []):
             where = f"{table} {row.get(key)}"
             value = row.get("location")
-            if value not in (None, "") and value not in OFFICES:
-                report.error(where, f"Location is {value!r}; it must be Capitol, District or Either (or blank)")
+            if value not in (None, "") and value not in OFFICES and value not in cities:
+                report.error(where, f"Location is {value!r}; it must be Capitol, District, Either (or blank) or a Zone of the Regions tab")
     for row in data.get("levels", []):
         trips = row.get("travel_trips")
         if trips in (None, 0):
@@ -5774,8 +5796,8 @@ def check_offices(data, report):
             report.error(f"levels {row.get('level_id')}", "has Travel Trips but is not a Capitol or District level")
     for item in data.get("shop", []):
         mode = item.get("travel_mode")
-        if mode not in (None, "", "ticket", "car", "plane"):
-            report.error(f"Shop {item.get('item_id')}", f"Travel Mode is {mode!r}; it must be ticket, car or plane")
+        if mode not in (None, "", "ticket", "car", "plane", "region"):
+            report.error(f"Shop {item.get('item_id')}", f"Travel Mode is {mode!r}; it must be ticket, car, plane or region")
     balance = data.get("balance", {})
     for protagonist in data.get("player", {}).get("protagonists", []):
         pid = str(protagonist.get("player_id", "")).lower()

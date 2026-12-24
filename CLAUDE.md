@@ -267,3 +267,4 @@ How the code is organised (autoloads, the rules-versus-screens split, the battle
 - Matching ally lines for the other side: 635 drafts, 585 Ally Against and 50 Ally For (2026-12-24, Cameron; branch `claude/clever-goodall-aagrc8`)
 - Alignment bars and the Tokyo trips: the package assessed, four rulings, outline of steps 1 to 3 (proposal only) (2026-12-24, Cameron; branch `claude/clever-goodall-aagrc8`)
 - Tokyo trips on weekends, Ayane Kirihara and the Japan topics approved, catch-up document for the content team (documents only) (2026-12-24, Cameron; branch `claude/clever-goodall-aagrc8`)
+- The Japan–Yezo bar, the International page and trips to Tokyo: weekend flights, four sites, the gift hall; Cafeteria and Gardens milestones now given (2026-12-24, Cameron; branch `claude/clever-goodall-aagrc8`)

@@ -138,5 +138,61 @@
     "open_days": "Any",
     "unlock": "scene",
     "overheard_every": null
+  },
+  {
+    "venue_id": "VN11",
+    "name": "Japanese Parliament",
+    "name_jp": "日本の国会",
+    "romaji": "Nihon no Kokkai",
+    "zone": "Tokyo",
+    "order": 11,
+    "icon": "VEN_JP_PARLIAMENT",
+    "background": "TOKYO_PARLIAMENT",
+    "blurb": "Red carpet, quiet shoes and a clock everyone obeys.",
+    "open_days": "Any",
+    "unlock": null,
+    "overheard_every": null
+  },
+  {
+    "venue_id": "VN12",
+    "name": "Japan–Yezo Correspondents Headquarters",
+    "name_jp": "日エゾ記者本部",
+    "romaji": "Nichi-Ezo Kisha Honbu",
+    "zone": "Tokyo",
+    "order": 12,
+    "icon": "VEN_JP_PRESS",
+    "background": "TOKYO_CORRESPONDENTS",
+    "blurb": "Two press corps, one coffee machine, no secrets.",
+    "open_days": "Any",
+    "unlock": null,
+    "overheard_every": null
+  },
+  {
+    "venue_id": "VN13",
+    "name": "Bilateral Alignment Caucus",
+    "name_jp": "両国協調議員連盟",
+    "romaji": "Ryōkoku Kyōchō Giin Renmei",
+    "zone": "Tokyo",
+    "order": 13,
+    "icon": "VEN_JP_CAUCUS",
+    "background": "TOKYO_CAUCUS",
+    "blurb": "A long table where both countries sit on the same side.",
+    "open_days": "Any",
+    "unlock": null,
+    "overheard_every": null
+  },
+  {
+    "venue_id": "VN14",
+    "name": "Tokyo Station",
+    "name_jp": "東京駅",
+    "romaji": "Tōkyō Eki",
+    "zone": "Tokyo",
+    "order": 14,
+    "icon": "VEN_STATION",
+    "background": "TOKYO_STATION",
+    "blurb": "Red brick, white trains and a gift for everyone you forgot.",
+    "open_days": "Any",
+    "unlock": null,
+    "overheard_every": null
   }
 ]

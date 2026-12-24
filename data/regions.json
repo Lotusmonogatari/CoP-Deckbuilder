@@ -6,7 +6,8 @@
     "government": "Government of Japan",
     "ticket_item": "SH51",
     "zone": "Tokyo",
-    "active": "Yes"
+    "active": "Yes",
+    "tickets_from": "18.11.12"
   },
   {
     "region_id": "RG02",
@@ -15,7 +16,8 @@
     "government": "Government of the USA",
     "ticket_item": "SH52",
     "zone": "Washington, D.C.",
-    "active": "No (prepared)"
+    "active": "No (prepared)",
+    "tickets_from": null
   },
   {
     "region_id": "RG03",
@@ -24,7 +26,8 @@
     "government": "Government of Peru",
     "ticket_item": "SH53",
     "zone": "Lima",
-    "active": "No (prepared)"
+    "active": "No (prepared)",
+    "tickets_from": null
   },
   {
     "region_id": "RG04",
@@ -33,7 +36,8 @@
     "government": "Government of Italy",
     "ticket_item": "SH54",
     "zone": "Rome",
-    "active": "No (prepared)"
+    "active": "No (prepared)",
+    "tickets_from": null
   },
   {
     "region_id": "RG05",
@@ -42,7 +46,8 @@
     "government": "Government of China",
     "ticket_item": "SH55",
     "zone": "Beijing",
-    "active": "No (prepared)"
+    "active": "No (prepared)",
+    "tickets_from": null
   },
   {
     "region_id": "RG06",
@@ -51,6 +56,7 @@
     "government": "Government of Singapore",
     "ticket_item": "SH56",
     "zone": "Singapore",
-    "active": "No (prepared)"
+    "active": "No (prepared)",
+    "tickets_from": null
   }
 ]

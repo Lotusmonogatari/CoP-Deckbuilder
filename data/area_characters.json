@@ -3082,5 +3082,17 @@
     "days": "Tues",
     "months": "6-4",
     "gender": null
+  },
+  {
+    "character_id": "VEN10",
+    "name": "Ayane Kirihara",
+    "name_jp": null,
+    "romaji": "Kirihara Ayane",
+    "title": "Senior Liaison, Government of Japan",
+    "site": "VN11; VN12; VN13; VN14",
+    "note": "Draft 2026-12-24. Same person as OP160 and VI199.",
+    "days": null,
+    "months": null,
+    "gender": "F"
   }
 ]

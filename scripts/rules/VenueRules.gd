@@ -13,7 +13,7 @@ const WEEK_FULL := "week_full"     # no work hours left this week
 
 ## The activity kinds built so far (P16 phase 1). A venue whose activity is another kind shows as "Coming soon".
 const BUILT_KINDS: Array[String] = ["chat", "watch", "train", "travel", "act", "read", "research", "office", "listen", "perform", "learn",
-	"campaign_fundraise", "campaign_letters", "campaign_mailings", "campaign_van"]
+	"campaign_fundraise", "campaign_letters", "campaign_mailings", "campaign_van", "shop"]
 ## The kinds that deal daily lines.
 const LINE_KINDS: Array[String] = ["chat", "watch"]
 
@@ -107,8 +107,8 @@ const UNLOCK_SCENE := "scene"
 
 
 ## The venues the map lists at an office (the District's own places there, the Capitol's at the Capitol), in Order. A venue whose Unlock is
-## `scene` is listed only once its ID is in `opened` (the run's opened venues).
-static func venues_at(venues: Array, at_capitol: bool, opened: Array = []) -> Array:
+## `scene` is listed only once its ID is in `opened` (the run's opened venues). With `city` (a trip, 2026-12-24) only that city's places.
+static func venues_at(venues: Array, at_capitol: bool, opened: Array = [], city: String = "") -> Array:
 	var found: Array = []
 	for venue: Variant in venues:
 		if not (venue is Dictionary):
@@ -116,7 +116,11 @@ static func venues_at(venues: Array, at_capitol: bool, opened: Array = []) -> Ar
 		var unlock: Variant = (venue as Dictionary).get("unlock")
 		if unlock != null and str(unlock) == UNLOCK_SCENE and not opened.has(str((venue as Dictionary).get("venue_id", ""))):
 			continue
-		if (str((venue as Dictionary).get("zone", "")) == ZONE_DISTRICT) != at_capitol:
+		var zone := str((venue as Dictionary).get("zone", ""))
+		if not city.is_empty() or Offices.is_abroad(zone):
+			if zone == city:
+				found.append(venue)
+		elif (zone == ZONE_DISTRICT) != at_capitol:
 			found.append(venue)
 	found.sort_custom(func(a: Dictionary, b: Dictionary) -> bool: return int(a.get("order", 0)) < int(b.get("order", 0)))
 	return found

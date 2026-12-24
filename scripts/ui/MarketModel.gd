@@ -15,7 +15,7 @@ static func items(tab: String, helpers: Dictionary) -> Array:
 		# Card sessions live in Rhetoric Training, not here; an item marked "In Marketplace: No" (the Training Session
 		# Coupon) is only ever given.
 		if item.get("card_tier") == null and str(item.get("in_marketplace", "")).strip_edges().to_lower() != "no" \
-				and RunOffices.item_offered(GameState, item) \
+				and RunOffices.item_offered(GameState, item) and RunTrips.market_sells(GameState, item) \
 				and Items.inventory_tab(item) == tab \
 				and not (Items.is_yes(item.get("unlocks_recruitment_tier")) and RunInventory.staff_recruitment_maxed(GameState)) \
 				and not (item.get("deck_size_increase") != null and RunInventory.deck_expansion_maxed(GameState)) \

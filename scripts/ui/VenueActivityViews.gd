@@ -35,7 +35,8 @@ static func card(look: Dictionary, activity: Dictionary, on_do: Callable, on_ope
 			column.add_child(_line("ActLeft", Text.say("venue.act_left", {"count": left, "limit": int(activity.get("per_day", 0))})))
 		if VenueActivities.has_milestones(DataDB.venue_milestones, id):
 			column.add_child(_line("ActTimes", Text.say("venue.act_times", {"count": RunVenues.activity_times_done(GameState, id)})))
-	var why := RunVenues.activity_refusal(GameState, id)
+	var visit := VenueRules.deals_lines(activity)   # a chat or a watch beside other activities (the Tokyo sites): a visit, then its lines
+	var why := RunVenues.venue_visit_refusal(GameState, str(activity.get("venue_id", ""))) if visit else RunVenues.activity_refusal(GameState, id)
 	var button := Button.new()
 	button.name = "Activity_" + id
 	button.custom_minimum_size = Vector2(0, OfficeFrameStyles.touch_height())
@@ -43,7 +44,7 @@ static func card(look: Dictionary, activity: Dictionary, on_do: Callable, on_ope
 	button.disabled = not why.is_empty()
 	OfficeFrameStyles.dress_card_button(button, look, why.is_empty())
 	if why.is_empty():
-		button.pressed.connect(on_do.bind(id))
+		button.pressed.connect(on_open.bind(str(activity.get("venue_id", ""))) if visit else on_do.bind(id))
 	column.add_child(button)
 	return card
 

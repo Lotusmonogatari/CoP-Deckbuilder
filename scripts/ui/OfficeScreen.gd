@@ -151,6 +151,7 @@ var _market_drawn_tab := ""
 var _gathering_panel: Overlay
 var _hosted_panel: HostedEventPanel
 var _week_confirm_panel: Overlay
+var _trips: TripController   # trips abroad (2026-12-24)
 var _week_over_panel: Overlay
 ## The End of Week Payments breakdown a tap on the Office box opens (P9, 2026-11-17).
 var _payments_panel: Overlay
@@ -233,7 +234,10 @@ func _ready() -> void:
 	_venues = VenuesController.new()
 	# Trips leave from the stations (2026-11-24): the station screens draw the strip and the ways to go and call the trip back here.
 	_venues.setup(self, find_child("InventoryButton", true, false) as Button, _show_rhetoric_training, _refresh_resources, {
-		"mode": _travel_mode_for_strip, "set_mode": _set_strip_mode, "confirm": _show_travel, "go": _start_trip})
+		"mode": _travel_mode_for_strip, "set_mode": _set_strip_mode, "confirm": _show_travel, "go": _start_trip,
+		"flights": func(look: Dictionary) -> Array[Control]: return _trips.station_cards(look)})
+	_trips = TripController.new()
+	_trips.setup(self, _week_cost_rows, _play_flight, _on_landed)
 	_build_menus()
 	_build_record()
 	_build_cosmetics()
@@ -774,7 +778,10 @@ func _refresh_calendar() -> void:
 	if _week_button == null:
 		return
 	var mid_level := RunLevel.is_in_level(GameState)
-	if RunCalendar.in_weekend(GameState):
+	if RunTrips.is_abroad(GameState):   # the way home is open all week, so nobody is ever stuck
+		_week_button.text = Text.say("trip.home_button")
+		_week_button.visible = not mid_level
+	elif RunCalendar.in_weekend(GameState):
 		_week_button.text = Text.say("office.go_home")
 		_week_button.visible = not mid_level
 	elif RunCalendar.work_week_is_full(GameState):
@@ -792,6 +799,9 @@ func _refresh_calendar() -> void:
 
 
 func _on_week_button_pressed() -> void:
+	if RunTrips.is_abroad(GameState):
+		_trips.ask_home()
+		return
 	if RunCalendar.in_weekend(GameState):
 		_go_home()
 		return
@@ -917,6 +927,9 @@ func _apply_ui_style_veils() -> void:
 func _show_week_over_if_due() -> void:
 	if RunLevel.is_in_level(GameState) or not RunCalendar.work_week_is_full(GameState):
 		return
+	if RunTrips.is_abroad(GameState):   # the only way on from a trip is the flight home
+		_trips.ask_home()
+		return
 	# Cameron (2026-12-03): the pop-up opens straight on the End of Week Payments; the title, the "work week is over" line and the
 	# "if you pay dues and go home" heading are gone (the tag says "Week's end" and the two buttons are the choice).
 	# The bill first, then (Cameron, 2026-12-20) a block of its own for what is still open, then the two choices at the foot.
@@ -936,10 +949,13 @@ func _show_week_over_if_due() -> void:
 	home.custom_minimum_size = Vector2(0, 110)
 	home.text = Text.say("office.go_home")
 	home.pressed.connect(_go_home)
-	# The pop-up card (P14, 2026-11-20): the payments scroll, the two ways on stay at the foot; going home is the filled one.
-	var foot: Array[Control] = [weekend, home]
+	# The pop-up card (P14, 2026-11-20): the payments scroll, the two ways on stay at the foot; going home is the filled one. A plane
+	# ticket in hand adds the flight (2026-12-24).
+	var foot: Array[Control] = [weekend]
+	foot.append_array(_trips.week_buttons(_week_over_panel.close))
+	foot.append(home)
 	_week_over_panel.open_card({"tag": Text.say("popup.tag_week_end"), "body": rows,
-		"buttons": foot, "primary": 1})
+		"buttons": foot, "primary": foot.size() - 1})
 
 
 ## What "Pay Party Dues and Go Home" will cost and pay, before the player chooses (Information
@@ -1244,7 +1260,25 @@ func _go_home() -> void:
 	Haptics.confirm()
 	_week_over_panel.close()
 	_week_confirm_panel.close()
-	var result := GameState.go_home()
+	_open_new_week(GameState.go_home())
+
+
+## A flight: the card covers the Office, and the player is there when it fades.
+func _play_flight(words: String, on_midpoint: Callable) -> void:
+	move_child(_travel_card, get_child_count() - 1)
+	_travel_card.play(words, on_midpoint)
+
+
+## The plane has landed, there or at home: every page it may have been booked from closes, and the new week's report opens on the place.
+func _on_landed(result: Dictionary) -> void:
+	_venues.close_all()
+	_reputation_menu.close()
+	_apply_office_look()
+	_open_new_week(result)
+
+
+## The new week's report, over the Office drawn again.
+func _open_new_week(result: Dictionary) -> void:
 	SaveManager.autosave()
 	_week_report_open = true
 	_build()
@@ -2134,7 +2168,7 @@ func _refresh_notices() -> void:
 func _last_level_report() -> String:
 	var outcome: Variant = GameState.last_level_outcome
 	if outcome == null or str(outcome).is_empty():
-		return Text.say("office.report.none")
+		return "" if RunTrips.is_abroad(GameState) else Text.say("office.report.none")   # the line is about the Assembly's halls
 
 	match str(outcome):
 		LevelRunner.WON:
@@ -3149,7 +3183,7 @@ func _show_international(tab: String = "all") -> void:
 		"subtitle": Text.say("office.subtitle_jp_international"),
 		"chips": [Text.say("office.funds", {"count": int(GameState.meta.get("Funds", 0))}), RunCalendar.calendar_date_text(GameState)],
 		"tabs": tabs, "active_tab": tab,
-		"rows": InternationalView.overview_cards(look, _show_international) if tab == "all" else InternationalView.detail_cards(look, tab),
+		"rows": InternationalView.overview_cards(look, _show_international) if tab == "all" else InternationalView.detail_cards(look, tab, _trips.flights_card.bind(InternationalModel.region_of(tab))),
 	})
 	frame.tab_chosen.connect(_show_international)
 	_reputation_menu.open_frame(frame, Text.say("ui.back_office"))
@@ -4996,6 +5030,9 @@ func _apply_office_look() -> void:
 	if GameState.office_location == Offices.DISTRICT:
 		_background.art_id = "DISTRICT_OFFICE_%s" % GameState.protagonist_id
 		_background.show_label = true
+	elif RunTrips.is_abroad(GameState):
+		_background.art_id = "OFFICE_" + str(RunTrips.region_here(GameState).get("city", "")).to_upper().replace(" ", "_").replace(",", "").replace(".", "")
+		_background.show_label = true
 	else:
 		_background.art_id = "OFFICE"
 		_background.show_label = false
@@ -5243,6 +5280,8 @@ func _show_levels() -> void:
 			by_tier[tier] = []
 		by_tier[tier].append(level)
 
+	if by_tier.is_empty() and RunTrips.is_abroad(GameState):
+		rows.append(UiKit.line(Text.say("trip.no_levels", {"city": str(RunTrips.region_here(GameState).get("city", ""))})))
 	var tiers: Array = by_tier.keys()
 	tiers.sort()
 	for tier: int in tiers:
