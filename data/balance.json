@@ -517,5 +517,7 @@
   "promise_donation_standing": 5,
   "visitor_vote_question_chance": 60,
   "lean_topic_party_support_delta": 1,
+  "bar_moment_every_weeks": 3,
+  "bar_history_kept": 40,
   "xp_tiers": {}
 }

@@ -65,6 +65,8 @@ static func frame(result: Dictionary, staff_week: Dictionary, staff_bills: Array
 	else:
 		changed.free()
 
+	for report: Dictionary in result.get("bars", []):
+		rows.append(_bar_card(report, look))
 	rows.append_array(StaffWeekReportView.rows(staff_week, staff_bills, look))
 	var screen := OfficeScreenFrame.new()
 	screen.setup({"title": Text.say("office.new_week_title"), "subtitle": "", "chips": [], "rows": rows, "footer": go})
@@ -106,3 +108,32 @@ static func _standing_blocks(entries: Array) -> Array[Control]:
 		block.add_child(icons)
 		out.append(block)
 	return out
+
+
+## An alignment bar's week (RunBars.settle_week): where it stands now, what moved it, and what it paid.
+static func _bar_card(report: Dictionary, look: Dictionary) -> Control:
+	var bar := AlignmentBars.find(DataDB.bars, str(report["bar_id"]))
+	var after := int(report["after"])
+	var card := OfficeFrameStyles.card(look, Text.say("newweek.bar_heading", {"bar": str(bar.get("name", "")), "value": after,
+		"band": AlignmentBars.band_at(DataDB.bar_bands, bar, after)}))
+	card.name = "WeekBar_" + str(report["bar_id"])
+	var column := card.get_node("Column") as VBoxContainer
+	var drift := int(report["drift"])
+	column.add_child(UiKit.line(Text.say("newweek.bar_still") if drift == 0 else Text.say("newweek.bar_drift", {"change": "%+d" % drift})))
+	if int(report["moment_change"]) != 0:
+		column.add_child(UiKit.line(Text.say("newweek.bar_moment", {"title": moment_title(str(report["moment"])), "change": "%+d" % int(report["moment_change"])})))
+	if int(report["party"]) != 0 or int(report["funds"]) != 0:
+		column.add_child(UiKit.line(Text.say("newweek.bar_paid", {"party": "%+d" % int(report["party"]), "funds": int(report["funds"])})))
+	var paid: Array = []
+	for id: String in report["organizations"]:
+		paid.append({"amount": int(report["organizations"][id]), "ids": [id]})
+	for block: Control in _standing_blocks(paid):
+		column.add_child(block)
+	return card
+
+
+static func moment_title(moment_id: String) -> String:
+	for moment: Dictionary in DataDB.bar_moments:
+		if str(moment.get("moment_id", "")) == moment_id:
+			return str(moment.get("title", ""))
+	return ""

@@ -1,0 +1,463 @@
+[
+  {
+    "moment_id": "MO001",
+    "bar_id": "BR01",
+    "title": "The ferry adds a sailing",
+    "delta": 3,
+    "seasons": null,
+    "only_in_band": null,
+    "once": null,
+    "weight": 1,
+    "cooldown_weeks": 12
+  },
+  {
+    "moment_id": "MO002",
+    "bar_id": "BR01",
+    "title": "Blankets go north",
+    "delta": 4,
+    "seasons": [
+      "Winter"
+    ],
+    "only_in_band": null,
+    "once": null,
+    "weight": 1,
+    "cooldown_weeks": 12
+  },
+  {
+    "moment_id": "MO003",
+    "bar_id": "BR01",
+    "title": "Student exchange fills",
+    "delta": 2,
+    "seasons": null,
+    "only_in_band": null,
+    "once": null,
+    "weight": 1,
+    "cooldown_weeks": 12
+  },
+  {
+    "moment_id": "MO004",
+    "bar_id": "BR01",
+    "title": "Joint rescue at sea",
+    "delta": 3,
+    "seasons": null,
+    "only_in_band": null,
+    "once": null,
+    "weight": 1,
+    "cooldown_weeks": 12
+  },
+  {
+    "moment_id": "MO005",
+    "bar_id": "BR01",
+    "title": "A shared weather desk",
+    "delta": 2,
+    "seasons": null,
+    "only_in_band": null,
+    "once": null,
+    "weight": 1,
+    "cooldown_weeks": 12
+  },
+  {
+    "moment_id": "MO006",
+    "bar_id": "BR01",
+    "title": "A New Year greeting",
+    "delta": 5,
+    "seasons": null,
+    "only_in_band": null,
+    "once": "Y",
+    "weight": 1,
+    "cooldown_weeks": null
+  },
+  {
+    "moment_id": "MO007",
+    "bar_id": "BR01",
+    "title": "Licenses for nurses under review",
+    "delta": 3,
+    "seasons": null,
+    "only_in_band": null,
+    "once": null,
+    "weight": 1,
+    "cooldown_weeks": 12
+  },
+  {
+    "moment_id": "MO008",
+    "bar_id": "BR01",
+    "title": "Baseball by the strait",
+    "delta": 2,
+    "seasons": [
+      "Spring",
+      "Summer"
+    ],
+    "only_in_band": null,
+    "once": null,
+    "weight": 1,
+    "cooldown_weeks": 12
+  },
+  {
+    "moment_id": "MO009",
+    "bar_id": "BR01",
+    "title": "A sister harbor",
+    "delta": 4,
+    "seasons": null,
+    "only_in_band": null,
+    "once": null,
+    "weight": 1,
+    "cooldown_weeks": 12
+  },
+  {
+    "moment_id": "MO010",
+    "bar_id": "BR01",
+    "title": "The cherry front crosses",
+    "delta": 3,
+    "seasons": [
+      "Spring"
+    ],
+    "only_in_band": null,
+    "once": null,
+    "weight": 1,
+    "cooldown_weeks": 12
+  },
+  {
+    "moment_id": "MO011",
+    "bar_id": "BR01",
+    "title": "A song in two accents",
+    "delta": 2,
+    "seasons": null,
+    "only_in_band": null,
+    "once": null,
+    "weight": 1,
+    "cooldown_weeks": 12
+  },
+  {
+    "moment_id": "MO012",
+    "bar_id": "BR01",
+    "title": "Payment cards accepted",
+    "delta": 4,
+    "seasons": null,
+    "only_in_band": null,
+    "once": null,
+    "weight": 1,
+    "cooldown_weeks": 12
+  },
+  {
+    "moment_id": "MO013",
+    "bar_id": "BR01",
+    "title": "The orchard loan",
+    "delta": 3,
+    "seasons": [
+      "Autumn"
+    ],
+    "only_in_band": null,
+    "once": null,
+    "weight": 1,
+    "cooldown_weeks": 12
+  },
+  {
+    "moment_id": "MO014",
+    "bar_id": "BR01",
+    "title": "An apology arrives",
+    "delta": 2,
+    "seasons": null,
+    "only_in_band": "Friction",
+    "once": null,
+    "weight": 1,
+    "cooldown_weeks": 12
+  },
+  {
+    "moment_id": "MO015",
+    "bar_id": "BR01",
+    "title": "Leaders walk in the snow",
+    "delta": 6,
+    "seasons": null,
+    "only_in_band": null,
+    "once": "Y",
+    "weight": 1,
+    "cooldown_weeks": null
+  },
+  {
+    "moment_id": "MO016",
+    "bar_id": "BR01",
+    "title": "Clinic by video",
+    "delta": 3,
+    "seasons": null,
+    "only_in_band": null,
+    "once": null,
+    "weight": 1,
+    "cooldown_weeks": 12
+  },
+  {
+    "moment_id": "MO017",
+    "bar_id": "BR01",
+    "title": "The library lends",
+    "delta": 2,
+    "seasons": null,
+    "only_in_band": null,
+    "once": null,
+    "weight": 1,
+    "cooldown_weeks": 12
+  },
+  {
+    "moment_id": "MO018",
+    "bar_id": "BR01",
+    "title": "Quake drill together",
+    "delta": 4,
+    "seasons": [
+      "Autumn"
+    ],
+    "only_in_band": null,
+    "once": null,
+    "weight": 1,
+    "cooldown_weeks": 12
+  },
+  {
+    "moment_id": "MO019",
+    "bar_id": "BR01",
+    "title": "Uni for the holidays",
+    "delta": 3,
+    "seasons": [
+      "Winter"
+    ],
+    "only_in_band": null,
+    "once": null,
+    "weight": 1,
+    "cooldown_weeks": 12
+  },
+  {
+    "moment_id": "MO020",
+    "bar_id": "BR01",
+    "title": "Grid help in a cold snap",
+    "delta": 5,
+    "seasons": [
+      "Winter"
+    ],
+    "only_in_band": null,
+    "once": null,
+    "weight": 1,
+    "cooldown_weeks": 12
+  },
+  {
+    "moment_id": "MO021",
+    "bar_id": "BR01",
+    "title": "A remark about provinces",
+    "delta": -3,
+    "seasons": null,
+    "only_in_band": null,
+    "once": null,
+    "weight": 1,
+    "cooldown_weeks": 12
+  },
+  {
+    "moment_id": "MO022",
+    "bar_id": "BR01",
+    "title": "Squid boats seized",
+    "delta": -4,
+    "seasons": null,
+    "only_in_band": null,
+    "once": null,
+    "weight": 1,
+    "cooldown_weeks": 12
+  },
+  {
+    "moment_id": "MO023",
+    "bar_id": "BR01",
+    "title": "The textbook map",
+    "delta": -2,
+    "seasons": null,
+    "only_in_band": null,
+    "once": null,
+    "weight": 1,
+    "cooldown_weeks": 12
+  },
+  {
+    "moment_id": "MO024",
+    "bar_id": "BR01",
+    "title": "Apple inspections tighten",
+    "delta": -3,
+    "seasons": [
+      "Autumn"
+    ],
+    "only_in_band": null,
+    "once": null,
+    "weight": 1,
+    "cooldown_weeks": 12
+  },
+  {
+    "moment_id": "MO025",
+    "bar_id": "BR01",
+    "title": "Talks break off",
+    "delta": -5,
+    "seasons": null,
+    "only_in_band": null,
+    "once": "Y",
+    "weight": 1,
+    "cooldown_weeks": null
+  },
+  {
+    "moment_id": "MO026",
+    "bar_id": "BR01",
+    "title": "The accent sketch",
+    "delta": -2,
+    "seasons": null,
+    "only_in_band": null,
+    "once": null,
+    "weight": 1,
+    "cooldown_weeks": 12
+  },
+  {
+    "moment_id": "MO027",
+    "bar_id": "BR01",
+    "title": "Visa line grows",
+    "delta": -3,
+    "seasons": null,
+    "only_in_band": null,
+    "once": null,
+    "weight": 1,
+    "cooldown_weeks": 12
+  },
+  {
+    "moment_id": "MO028",
+    "bar_id": "BR01",
+    "title": "The shrine gate quarrel",
+    "delta": -4,
+    "seasons": null,
+    "only_in_band": null,
+    "once": null,
+    "weight": 1,
+    "cooldown_weeks": 12
+  },
+  {
+    "moment_id": "MO029",
+    "bar_id": "BR01",
+    "title": "Patrol lights at night",
+    "delta": -3,
+    "seasons": null,
+    "only_in_band": null,
+    "once": null,
+    "weight": 1,
+    "cooldown_weeks": 12
+  },
+  {
+    "moment_id": "MO030",
+    "bar_id": "BR01",
+    "title": "Butter on the wrong shelf",
+    "delta": -2,
+    "seasons": null,
+    "only_in_band": null,
+    "once": null,
+    "weight": 1,
+    "cooldown_weeks": 12
+  },
+  {
+    "moment_id": "MO031",
+    "bar_id": "BR01",
+    "title": "The islands and a speech",
+    "delta": -6,
+    "seasons": null,
+    "only_in_band": null,
+    "once": "Y",
+    "weight": 1,
+    "cooldown_weeks": null
+  },
+  {
+    "moment_id": "MO032",
+    "bar_id": "BR01",
+    "title": "Ferry fuel dispute",
+    "delta": -3,
+    "seasons": null,
+    "only_in_band": null,
+    "once": null,
+    "weight": 1,
+    "cooldown_weeks": 12
+  },
+  {
+    "moment_id": "MO033",
+    "bar_id": "BR01",
+    "title": "A baseball protest",
+    "delta": -2,
+    "seasons": [
+      "Summer"
+    ],
+    "only_in_band": null,
+    "once": null,
+    "weight": 1,
+    "cooldown_weeks": 12
+  },
+  {
+    "moment_id": "MO034",
+    "bar_id": "BR01",
+    "title": "Student sent home",
+    "delta": -4,
+    "seasons": null,
+    "only_in_band": null,
+    "once": null,
+    "weight": 1,
+    "cooldown_weeks": 12
+  },
+  {
+    "moment_id": "MO035",
+    "bar_id": "BR01",
+    "title": "Bank transfer freeze",
+    "delta": -3,
+    "seasons": null,
+    "only_in_band": null,
+    "once": null,
+    "weight": 1,
+    "cooldown_weeks": 12
+  },
+  {
+    "moment_id": "MO036",
+    "bar_id": "BR01",
+    "title": "Snow festival snub",
+    "delta": -2,
+    "seasons": [
+      "Winter"
+    ],
+    "only_in_band": null,
+    "once": null,
+    "weight": 1,
+    "cooldown_weeks": 12
+  },
+  {
+    "moment_id": "MO037",
+    "bar_id": "BR01",
+    "title": "Old maps, new anger",
+    "delta": -5,
+    "seasons": null,
+    "only_in_band": null,
+    "once": "Y",
+    "weight": 1,
+    "cooldown_weeks": null
+  },
+  {
+    "moment_id": "MO038",
+    "bar_id": "BR01",
+    "title": "Rail parts delayed",
+    "delta": -3,
+    "seasons": null,
+    "only_in_band": null,
+    "once": null,
+    "weight": 1,
+    "cooldown_weeks": 12
+  },
+  {
+    "moment_id": "MO039",
+    "bar_id": "BR01",
+    "title": "The anthem mix-up",
+    "delta": -2,
+    "seasons": null,
+    "only_in_band": null,
+    "once": null,
+    "weight": 1,
+    "cooldown_weeks": 12
+  },
+  {
+    "moment_id": "MO040",
+    "bar_id": "BR01",
+    "title": "A donor's dinner",
+    "delta": -4,
+    "seasons": null,
+    "only_in_band": "Cooperation",
+    "once": null,
+    "weight": 1,
+    "cooldown_weeks": 12
+  }
+]

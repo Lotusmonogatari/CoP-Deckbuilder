@@ -153,6 +153,84 @@ SHEETS = {
             ("Country Initiative (PT06)", "party_PT06", "str"),
         ],
     },
+    # Alignment bars (2026-12-24, Cameron): how close Yezo stands to another country, 0 to 100. A region is a city the player can fly
+    # to; a bar is one country's meter; Region Bars says which bars a landing in a region opens. Rows whose Active cell does not start
+    # with Yes are prepared for later and never reach the player. Checked by check_alignment_bars().
+    "Regions": {
+        "out": "regions.json", "key": "region_id", "id_pattern": r"^RG\d+$", "optional_sheet": True, "optional": ["Note"],
+        "columns": [
+            ("Region ID", "region_id", "id"),
+            ("City", "city", "str"),
+            ("Country (short name)", "country", "str"),
+            ("Government name in text", "government", "str"),
+            ("Ticket Item ID", "ticket_item", "str"),
+            ("Zone", "zone", "str"),
+            ("Active", "active", "str"),
+        ],
+    },
+    "Bars": {
+        "out": "bars.json", "key": "bar_id", "id_pattern": r"^BR\d+$", "optional_sheet": True,
+        "columns": [
+            ("Bar ID", "bar_id", "id"),
+            ("Bar Name", "name", "str"),
+            ("Country", "country", "str"),
+            ("Start", "start", "int"),
+            ("Min", "min", "int"),
+            ("Max", "max", "int"),
+            ("Drift Min", "drift_min", "int"),
+            ("Drift Max", "drift_max", "int"),
+            ("Band Set ID", "band_set", "str"),
+            ("Active", "active", "str"),
+        ],
+    },
+    "Region Bars": {
+        "out": "region_bars.json", "key": "region_id", "optional_sheet": True, "optional": ["Note"],
+        "columns": [
+            ("Region ID", "region_id", "id"),
+            ("Bar ID", "bar_id", "str"),
+        ],
+    },
+    "Bar Bands": {
+        "out": "bar_bands.json", "key": "band_set", "optional_sheet": True,
+        "columns": [
+            ("Band Set ID", "band_set", "id"),
+            ("Band", "band", "str"),
+            ("Min", "min", "int"),
+            ("Max", "max", "int"),
+        ],
+    },
+    # What each party and organization wants of a bar, and what it pays each week the bar stands there. Kind is Party or Booster. A
+    # party's row pays only the players of that party.
+    "Bar Goals": {
+        "out": "bar_goals.json", "key": "bar_id", "optional_sheet": True, "optional": ["Name (reference only)", "Status"],
+        "columns": [
+            ("Bar ID", "bar_id", "id"),
+            ("Kind", "kind", "str"),
+            ("ID", "who", "str"),
+            ("Min", "min", "int"),
+            ("Max", "max", "int"),
+            ("Party support", "party_support", "int"),
+            ("Rewards", "rewards", "target_delta_list"),
+            ("Funds", "funds", "int"),
+        ],
+    },
+    # News between two countries that moves a bar. While a moment is in the news, the ticker and overheard lines whose condition is
+    # `news` with the moment's ID may be shown.
+    "Bar Moments": {
+        "out": "bar_moments.json", "key": "moment_id", "id_pattern": r"^MO\d+$", "optional_sheet": True,
+        "optional": ["Seasons", "Only In Band", "Once", "Weight", "Cooldown Weeks", "Note"],
+        "columns": [
+            ("Moment ID", "moment_id", "id"),
+            ("Bar ID", "bar_id", "str"),
+            ("Title", "title", "str"),
+            ("Delta", "delta", "int"),
+            ("Seasons", "seasons", "id_list"),
+            ("Only In Band", "only_in_band", "str"),
+            ("Once", "once", "str"),
+            ("Weight", "weight", "int"),
+            ("Cooldown Weeks", "cooldown_weeks", "int"),
+        ],
+    },
     # Who the player can be (2026-09-26 pull — was data/player.json, written
     # by hand, until now). Reshaped below (fold_player()) into
     # {"protagonists": [...]}: the four meta columns fold into one
@@ -949,7 +1027,7 @@ SHEETS = {
             "Bar Model", "Energy Mode", "Energy Pool", "Sequence Mode",
             "Opponent Count", "Question Pool", "Reputation Affects Start",
             "Reveal In Briefing", "Loss Ends Level",
-            "Show Transition", "Transition Speaker Count", "Own Party Only", "Stage Type", "Committee", "Plays If", "Flip Vote At (% of bar)",
+            "Show Transition", "Transition Speaker Count", "Own Party Only", "Stage Type", "Committee", "Bar Effects (Support)", "Bar Effects (Oppose)", "Plays If", "Flip Vote At (% of bar)",
         ],
         "columns": [
             ("Stage ID", "stage_id", "id"),
@@ -1042,6 +1120,9 @@ SHEETS = {
             ("Stage Type", "stage_type", "str"),
             # 2026-12-24: which committee a Committee room is (Finance, Agriculture ...), for backings that belong to one (COMMITTEE:Finance).
             ("Committee", "committee", "str"),
+            # What winning this room does to an alignment bar, for a player who argued for or against its topic ("BR01 +4").
+            ("Bar Effects (Support)", "bar_effects_support", "target_delta_list"),
+            ("Bar Effects (Oppose)", "bar_effects_oppose", "target_delta_list"),
             # 2026-12-15 (Cameron): blank = always plays; `lean_against_party` = plays only when the player's lean on the level's bill
             # opposes their party's line (a whip fight inside a bill level). PlaysIf.gd; the exporter checks the word.
             ("Plays If", "plays_if", "str"),
@@ -3191,6 +3272,70 @@ def check_topics(data, report, topic_ids):
             report.error("Levels", f"{lid} has Retired '{level.get('retired')}': it must be Yes, No or blank")
 
 
+def news_stories(data):
+    """What a ticker, notice or venue line with the condition `news` may name: a story about the player's bills, or an international moment."""
+    return {"visit_success", "lobbyist_work"} | {m.get("moment_id") for m in data.get("bar_moments", [])}
+
+
+def check_alignment_bars(data, report):
+    """The alignment bars (2026-12-24, Cameron): bands cover every number from a bar's Min to its Max exactly once, goals and moments
+    name things that exist, and an active bar can be opened by a landing somewhere."""
+    bars = {b.get("bar_id"): b for b in data.get("bars", [])}
+    regions = {r.get("region_id") for r in data.get("regions", [])}
+    bands = {}
+    for band in data.get("bar_bands", []):
+        bands.setdefault(band.get("band_set"), []).append(band)
+    for bid, bar in bars.items():
+        cells = [bar.get(k) for k in ("start", "min", "max", "drift_min", "drift_max")]
+        if None in cells:
+            report.error("Bars", f"{bid} needs a number in Start, Min, Max, Drift Min and Drift Max")
+            continue
+        start, low, high, drift_low, drift_high = cells
+        if not low <= start <= high or drift_low > drift_high:
+            report.error("Bars", f"{bid}: Start must lie between Min and Max, and Drift Min must not be above Drift Max")
+        expected = low
+        for band in sorted(bands.get(bar.get("band_set"), []), key=lambda b: b.get("min") or 0):
+            if band.get("min") != expected or band.get("max") is None or band["max"] < band["min"]:
+                report.error("Bar Bands", f"{bar.get('band_set')} {band.get('band')} should start at {expected}: bands may not leave a gap or overlap")
+                break
+            expected = band["max"] + 1
+        else:
+            if expected != high + 1:
+                report.error("Bar Bands", f"{bar.get('band_set')} must end at {high}, the Max of {bid}")
+        if str(bar.get("active") or "").lower().startswith("yes") and not any(r.get("bar_id") == bid for r in data.get("region_bars", [])):
+            report.error("Region Bars", f"{bid} is active, but no region opens it")
+    for row in data.get("region_bars", []):
+        if row.get("region_id") not in regions or row.get("bar_id") not in bars:
+            report.error("Region Bars", f"{row.get('region_id')} / {row.get('bar_id')}: both must exist in Regions and Bars")
+    known = {"Party": {p.get("party_id") for p in data.get("parties", [])}, "Booster": {b.get("booster_id") for b in data.get("boosters", [])}}
+    seen = set()
+    for goal in data.get("bar_goals", []):
+        name = f"{goal.get('bar_id')} {goal.get('who')}"
+        bar = bars.get(goal.get("bar_id"), {})
+        if not bar or goal.get("who") not in known.get(goal.get("kind"), set()):
+            report.error("Bar Goals", f"{name}: the bar must exist, Kind must be Party or Booster, and the ID must exist")
+            continue
+        if goal.get("min") is None or goal.get("max") is None or not (bar.get("min") or 0) <= goal["min"] <= goal["max"] <= (bar.get("max") or 100):
+            report.error("Bar Goals", f"{name}: Min and Max must be a range inside the bar")
+        for reward in goal.get("rewards") or []:
+            if reward.get("target") not in known["Booster"]:
+                report.error("Bar Goals", f"{name}: Rewards may only name organizations (BOxx), not '{reward.get('target')}'")
+        if name in seen:
+            report.error("Bar Goals", f"{name} is listed twice")
+        seen.add(name)
+    for moment in data.get("bar_moments", []):
+        mid = moment.get("moment_id")
+        bar = bars.get(moment.get("bar_id"))
+        if not bar or not moment.get("delta"):
+            report.error("Bar Moments", f"{mid} needs an existing Bar ID and a Delta that is not 0")
+            continue
+        only = moment.get("only_in_band")
+        if only and only not in {b.get("band") for b in bands.get(bar.get("band_set"), [])}:
+            report.error("Bar Moments", f"{mid}: Only In Band '{only}' is not one of the bar's bands")
+        if not any(t.get("condition_type") == "news" and t.get("condition_target") == mid for t in data.get("office_ticker", [])):
+            report.error("Bar Moments", f"{mid} has no ticker line (condition_type news, condition_target {mid}), so the player would never learn why the bar moved")
+
+
 def validate(data, report):
     suits = ids_from(data["suits"], "element")
     # Kin Suit (Suits tab): each suit's kin must be another real suit, and the
@@ -3210,6 +3355,7 @@ def validate(data, report):
     topic_ids = {t.get("topic_id") for t in data.get("topics", []) if t.get("topic_id")}
     bill_ids_all |= topic_ids
     check_topics(data, report, topic_ids)
+    check_alignment_bars(data, report)
     segment_names = {r["name_en"] for r in data["segments"] if r.get("name_en")}
     segment_ids = ids_from(data["segments"], "segment_id")
     card_ids = ids_from(data["cards"], "card_id")
@@ -3612,9 +3758,9 @@ def validate(data, report):
 
     for table in ("office_notices", "office_ticker"):
         for row in data.get(table, []):
-            if row.get("condition_type") == "news" and row.get("condition_target") not in ("visit_success", "lobbyist_work"):
+            if row.get("condition_type") == "news" and row.get("condition_target") not in news_stories(data):
                 report.error(table, f"{row.get('notice_id') or row.get('ticker_id')} names news story "
-                             f"'{row.get('condition_target')}'; it must be visit_success or lobbyist_work")
+                             f"'{row.get('condition_target')}'; it must be visit_success, lobbyist_work or a Moment ID")
 
     # --- player cues (2026-10-12) -------------------------------------------
     # Verb blank = the line fits whatever the card did.
@@ -4963,7 +5109,7 @@ VENUE_HINT_KINDS = ("stage_suit", "opponent_suit")
 VENUE_POOLS = ("cafeteria", "gardens", "dry")
 # Lines drawn when the player goes to a place (2026-11-25): their Where column names the places; they are no activity's pool.
 OVERHEARD_POOL = "overheard"
-VENUE_CONDITIONS = ("meta", "law", "staff_role", "party", "seen", "always")
+VENUE_CONDITIONS = ("meta", "law", "staff_role", "party", "seen", "news", "always")
 # The playable characters: never a speaker in a venue line (P16).
 PROTAGONIST_OPPONENTS = ("OP06", "OP22", "OP35", "OP40")
 
@@ -5586,6 +5732,8 @@ def check_venues(data, report):
                 report.error(where, f"After Law {line['after_law']!r} must be 'BIxx' and one of {', '.join(LAW_WORDS)}, with a real bill")
         if line.get("condition_type") and line["condition_type"] not in VENUE_CONDITIONS:
             report.error(where, f"Condition Type {line['condition_type']!r} must be one of {', '.join(VENUE_CONDITIONS)}")
+        if line.get("condition_type") == "news" and line.get("condition_target") not in news_stories(data):
+            report.error(where, f"names news story '{line.get('condition_target')}'; it must be visit_success, lobbyist_work or a Moment ID")
         if hint:
             if hint not in VENUE_HINT_KINDS:
                 report.error(where, f"Hint Kind {hint!r} must be stage_suit or opponent_suit")

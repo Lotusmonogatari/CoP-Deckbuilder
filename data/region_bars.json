@@ -1,0 +1,26 @@
+[
+  {
+    "region_id": "RG01",
+    "bar_id": "BR01"
+  },
+  {
+    "region_id": "RG02",
+    "bar_id": "BR02"
+  },
+  {
+    "region_id": "RG03",
+    "bar_id": "BR03"
+  },
+  {
+    "region_id": "RG04",
+    "bar_id": "BR04"
+  },
+  {
+    "region_id": "RG05",
+    "bar_id": "BR05"
+  },
+  {
+    "region_id": "RG06",
+    "bar_id": "BR06"
+  }
+]

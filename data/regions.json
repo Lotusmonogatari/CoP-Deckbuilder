@@ -1,0 +1,56 @@
+[
+  {
+    "region_id": "RG01",
+    "city": "Tokyo",
+    "country": "Japan",
+    "government": "Government of Japan",
+    "ticket_item": "SH51",
+    "zone": "Tokyo",
+    "active": "Yes"
+  },
+  {
+    "region_id": "RG02",
+    "city": "Washington, D.C.",
+    "country": "USA",
+    "government": "Government of the USA",
+    "ticket_item": "SH52",
+    "zone": "Washington, D.C.",
+    "active": "No (prepared)"
+  },
+  {
+    "region_id": "RG03",
+    "city": "Lima",
+    "country": "Peru",
+    "government": "Government of Peru",
+    "ticket_item": "SH53",
+    "zone": "Lima",
+    "active": "No (prepared)"
+  },
+  {
+    "region_id": "RG04",
+    "city": "Rome",
+    "country": "Italy",
+    "government": "Government of Italy",
+    "ticket_item": "SH54",
+    "zone": "Rome",
+    "active": "No (prepared)"
+  },
+  {
+    "region_id": "RG05",
+    "city": "Beijing",
+    "country": "China",
+    "government": "Government of China",
+    "ticket_item": "SH55",
+    "zone": "Beijing",
+    "active": "No (prepared)"
+  },
+  {
+    "region_id": "RG06",
+    "city": "Singapore",
+    "country": "Singapore",
+    "government": "Government of Singapore",
+    "ticket_item": "SH56",
+    "zone": "Singapore",
+    "active": "No (prepared)"
+  }
+]

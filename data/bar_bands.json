@@ -1,0 +1,32 @@
+[
+  {
+    "band_set": "BS01",
+    "band": "Friction",
+    "min": 0,
+    "max": 30
+  },
+  {
+    "band_set": "BS01",
+    "band": "Stasis",
+    "min": 31,
+    "max": 55
+  },
+  {
+    "band_set": "BS01",
+    "band": "Coordination",
+    "min": 56,
+    "max": 70
+  },
+  {
+    "band_set": "BS01",
+    "band": "Cooperation",
+    "min": 71,
+    "max": 89
+  },
+  {
+    "band_set": "BS01",
+    "band": "Conformity",
+    "min": 90,
+    "max": 100
+  }
+]

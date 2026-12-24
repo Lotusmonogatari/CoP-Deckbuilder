@@ -1,0 +1,74 @@
+[
+  {
+    "bar_id": "BR01",
+    "name": "Japan–Yezo Alignment",
+    "country": "Japan",
+    "start": 50,
+    "min": 0,
+    "max": 100,
+    "drift_min": -3,
+    "drift_max": 3,
+    "band_set": "BS01",
+    "active": "Yes"
+  },
+  {
+    "bar_id": "BR02",
+    "name": "USA–Yezo Alignment",
+    "country": "USA",
+    "start": 50,
+    "min": 0,
+    "max": 100,
+    "drift_min": -3,
+    "drift_max": 3,
+    "band_set": "BS01",
+    "active": "No (prepared)"
+  },
+  {
+    "bar_id": "BR03",
+    "name": "Peru–Yezo Alignment",
+    "country": "Peru",
+    "start": 50,
+    "min": 0,
+    "max": 100,
+    "drift_min": -3,
+    "drift_max": 3,
+    "band_set": "BS01",
+    "active": "No (prepared)"
+  },
+  {
+    "bar_id": "BR04",
+    "name": "Italy–Yezo Alignment",
+    "country": "Italy",
+    "start": 50,
+    "min": 0,
+    "max": 100,
+    "drift_min": -3,
+    "drift_max": 3,
+    "band_set": "BS01",
+    "active": "No (prepared)"
+  },
+  {
+    "bar_id": "BR05",
+    "name": "China–Yezo Alignment",
+    "country": "China",
+    "start": 50,
+    "min": 0,
+    "max": 100,
+    "drift_min": -3,
+    "drift_max": 3,
+    "band_set": "BS01",
+    "active": "No (prepared)"
+  },
+  {
+    "bar_id": "BR06",
+    "name": "Singapore–Yezo Alignment",
+    "country": "Singapore",
+    "start": 50,
+    "min": 0,
+    "max": 100,
+    "drift_min": -3,
+    "drift_max": 3,
+    "band_set": "BS01",
+    "active": "No (prepared)"
+  }
+]

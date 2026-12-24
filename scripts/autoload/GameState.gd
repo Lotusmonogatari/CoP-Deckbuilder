@@ -450,6 +450,9 @@ var calendar: Dictionary = WeekCalendar.fresh()
 ## field, not part of `calendar` (WeekCalendar.normalized() would drop it on load). A save without it loads at
 ## the Capitol.
 var office_location: String = Offices.CAPITOL
+## The alignment bars the player has opened by landing abroad, and the week each international moment last happened (RunBars).
+var alignment_bars: Dictionary = {}
+var bar_moments_seen: Dictionary = {}
 ## While a level with built-in trips is in progress: { "start": office, "trips": n }. The trips' hours were spent
 ## when the level began; the player ends at the other office after an odd number of trips.
 var level_travel: Dictionary = {}
@@ -782,7 +785,7 @@ const _SAVED_FIELDS := [
 	"patron_requests", "enacted_components", "patron_runtime", "level_visits", "patron_composed", "patron_armed",
 	"bill_assist", "patron_news", "patron_drafts", "draft_counter", "last_draft_at",
 	"promises", "promises_broken_unseen", "promise_serial", "scheduled_events", "promise_scene",
-	"level_clock_started", "pending_trigger_alerts", "office_location", "level_travel",
+	"level_clock_started", "pending_trigger_alerts", "office_location", "level_travel", "alignment_bars", "bar_moments_seen",
 ]
 
 
@@ -1032,6 +1035,8 @@ func _reset_calendar_and_campaign() -> void:
 	dues_balance = 0
 	RunAwareness.reset(self)
 	weekly_directive = {}
+	alignment_bars = {}
+	bar_moments_seen = {}
 	election_strength = 0.0
 	xp_earned_total = 0
 	campaign_fund = 0
@@ -1508,6 +1513,7 @@ func go_home() -> Dictionary:
 	RunStaffDay.staff_day_sync(self, true)   # the day being left counts if it was confirmed
 	var staff_report := RunStaffDay._settle_staff_week(self)
 	var awareness_lines := RunWeekEnd._apply_awareness_week_end(self)
+	var bar_reports := RunBars.settle_week(self)   # paid for where each bar stood all week, before the week's decay
 	var campaign_lines := RunCampaign._settle_campaign_week(self)
 	_update_election_strength()
 	var day_before := RunCampaign.campaign_today(self)
@@ -1526,7 +1532,7 @@ func go_home() -> Dictionary:
 	# Exhaustion: a week that ran over makes the next week's stages start with less energy; a week that did not clears it.
 	exhausted = week_overtime >= Levers.whole("exhaustion_overtime_hours")
 	week_overtime = 0
-	return {"date": RunCalendar.calendar_date_text(self), "exhausted": exhausted, "dues": dues, "awareness": awareness_lines, "staff": staff_report, "campaign": campaign_lines, "decay": decay_lines, "directive": directive_lines,
+	return {"date": RunCalendar.calendar_date_text(self), "exhausted": exhausted, "dues": dues, "awareness": awareness_lines, "staff": staff_report, "campaign": campaign_lines, "decay": decay_lines, "directive": directive_lines, "bars": bar_reports,
 		"awareness_standing": awareness_standing_report.duplicate(true)}
 
 

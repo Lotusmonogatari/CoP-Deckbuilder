@@ -100,7 +100,7 @@ static func venue_limit(gs: Node) -> int:
 ## What the lines' conditions, dates and seasons read today.
 static func venue_context(gs: Node) -> Dictionary:
 	return {"today": venue_today(gs), "month": gs.current_month(), "seasons": DataDB.rules.get("seasons", {}),
-		"meta": RunParties.effective_meta(gs), "laws": RunStance.law_statuses(gs), "staff_hired": gs.staff_hired, "heard": gs.venue_heard_once}
+		"meta": RunParties.effective_meta(gs), "laws": gs.ticker_facts(), "staff_hired": gs.staff_hired, "heard": gs.venue_heard_once}
 
 
 ## How many Text rows each hint kind and suit has, {"stage_suit.earnest": 3, ...}, counted from the Text tab.

@@ -153,6 +153,8 @@ static func finish_stage(gs: Node, outcome: String, score: int = 0, boosters: Ar
 	RunMeta._apply_instant_win_penalties(gs, crushed_boosters)
 	if outcome == LevelRunner.WON and str(stage.get("mode", "")) == "Combat":
 		RunStance._apply_stance_win_drift(gs)
+	if outcome == LevelRunner.WON:
+		RunBars.on_stage_won(gs, stage)
 
 	gs.level_runner.finish_stage(outcome, score, boosters)
 	RunAmendment.settle(gs, stage, outcome)

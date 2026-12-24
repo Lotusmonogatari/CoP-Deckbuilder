@@ -43,7 +43,7 @@ const REQUIRED_FILES := [
 	"sounds", "staff", "strings",
 	"segments", "stages", "suits", "vote_influence_triggers", "vote_influence_cues", "awareness_effects", "events", "decision_scenes", "event_choices", "hosted_events", "event_options", "organization_tastes", "reaction_lines",
 	"cosmetic_packages", "ui_styles", "move_flashes", "staff_tasks", "staff_roles", "staff_task_families", "staff_task_ramp", "staff_task_drivers", "transition_cast", "transition_backgrounds", "transition_dialogue",
-	"topics",
+	"topics", "regions", "bars", "region_bars", "bar_bands", "bar_goals", "bar_moments",
 ]
 
 # --- Raw loaded content ----------------------------------------------------
@@ -230,6 +230,14 @@ var floor_votes: Dictionary = {}
 ## (bill_id, bill_name, bill_description, stakeholders_override, case_for ...) so the lean pick, the stance sides and the scoping of
 ## cues, questions and transition lines treat a topic like a bill, with no Floor Vote. Its party positions say only Supportive, Neutral or Opposed (2026-12-24).
 var topics: Dictionary = {}
+## The alignment bars (2026-12-24): cities the player can fly to, each country's bar, which city feeds which bar, the named bands,
+## what parties and organizations want of a bar, and the news that moves one. Read by AlignmentBars and RunBars.
+var regions: Array = []
+var bars: Array = []
+var region_bars: Array = []
+var bar_bands: Array = []
+var bar_goals: Array = []
+var bar_moments: Array = []
 ## The ID prefix of a topic (TP01). A bill is BI##; a stance, a cue or a question names either.
 const TOPIC_PREFIX := "TP"
 
@@ -633,6 +641,12 @@ func _store_bills_places_or_shop_file(file_name: String, content: Variant) -> vo
 		"trade_questions": trade_questions = content if content is Array else []
 		"lobbyist_lines": lobbyist_lines = content if content is Array else []
 		"places": places = content if content is Array else []
+		"regions": regions = content if content is Array else []
+		"bars": bars = content if content is Array else []
+		"region_bars": region_bars = content if content is Array else []
+		"bar_bands": bar_bands = content if content is Array else []
+		"bar_goals": bar_goals = content if content is Array else []
+		"bar_moments": bar_moments = content if content is Array else []
 		"venues": venues = content if content is Array else []
 		"venue_activities": venue_activities = content if content is Array else []
 		"venue_milestones": venue_milestones = content if content is Array else []

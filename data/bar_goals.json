@@ -1,0 +1,1301 @@
+[
+  {
+    "bar_id": "BR01",
+    "kind": "Party",
+    "who": "PT01",
+    "min": 71,
+    "max": 89,
+    "party_support": 5,
+    "rewards": [
+      {
+        "target": "BO01",
+        "delta": 5
+      },
+      {
+        "target": "BO31",
+        "delta": 5
+      }
+    ],
+    "funds": 5000
+  },
+  {
+    "bar_id": "BR01",
+    "kind": "Party",
+    "who": "PT02",
+    "min": 0,
+    "max": 30,
+    "party_support": 5,
+    "rewards": [
+      {
+        "target": "BO01",
+        "delta": 5
+      },
+      {
+        "target": "BO31",
+        "delta": 5
+      }
+    ],
+    "funds": 5000
+  },
+  {
+    "bar_id": "BR01",
+    "kind": "Party",
+    "who": "PT03",
+    "min": 31,
+    "max": 55,
+    "party_support": 2,
+    "rewards": [
+      {
+        "target": "BO01",
+        "delta": 2
+      },
+      {
+        "target": "BO31",
+        "delta": 2
+      }
+    ],
+    "funds": 5000
+  },
+  {
+    "bar_id": "BR01",
+    "kind": "Party",
+    "who": "PT04",
+    "min": 56,
+    "max": 70,
+    "party_support": 5,
+    "rewards": [
+      {
+        "target": "BO01",
+        "delta": 5
+      },
+      {
+        "target": "BO31",
+        "delta": 5
+      }
+    ],
+    "funds": 5000
+  },
+  {
+    "bar_id": "BR01",
+    "kind": "Party",
+    "who": "PT05",
+    "min": 0,
+    "max": 30,
+    "party_support": 5,
+    "rewards": [
+      {
+        "target": "BO01",
+        "delta": 5
+      },
+      {
+        "target": "BO31",
+        "delta": 5
+      }
+    ],
+    "funds": 5000
+  },
+  {
+    "bar_id": "BR01",
+    "kind": "Party",
+    "who": "PT06",
+    "min": 71,
+    "max": 89,
+    "party_support": 5,
+    "rewards": [
+      {
+        "target": "BO01",
+        "delta": 5
+      },
+      {
+        "target": "BO31",
+        "delta": 5
+      }
+    ],
+    "funds": 5000
+  },
+  {
+    "bar_id": "BR02",
+    "kind": "Party",
+    "who": "PT01",
+    "min": 56,
+    "max": 70,
+    "party_support": 1,
+    "rewards": [
+      {
+        "target": "BO01",
+        "delta": 1
+      },
+      {
+        "target": "BO31",
+        "delta": 1
+      }
+    ],
+    "funds": 1000
+  },
+  {
+    "bar_id": "BR02",
+    "kind": "Party",
+    "who": "PT02",
+    "min": 31,
+    "max": 55,
+    "party_support": 1,
+    "rewards": [
+      {
+        "target": "BO01",
+        "delta": 1
+      },
+      {
+        "target": "BO31",
+        "delta": 1
+      }
+    ],
+    "funds": 1000
+  },
+  {
+    "bar_id": "BR02",
+    "kind": "Party",
+    "who": "PT03",
+    "min": 56,
+    "max": 70,
+    "party_support": 1,
+    "rewards": [
+      {
+        "target": "BO01",
+        "delta": 1
+      },
+      {
+        "target": "BO31",
+        "delta": 1
+      }
+    ],
+    "funds": 1000
+  },
+  {
+    "bar_id": "BR02",
+    "kind": "Party",
+    "who": "PT04",
+    "min": 31,
+    "max": 55,
+    "party_support": 1,
+    "rewards": [
+      {
+        "target": "BO01",
+        "delta": 1
+      },
+      {
+        "target": "BO31",
+        "delta": 1
+      }
+    ],
+    "funds": 1000
+  },
+  {
+    "bar_id": "BR02",
+    "kind": "Party",
+    "who": "PT05",
+    "min": 71,
+    "max": 89,
+    "party_support": 1,
+    "rewards": [
+      {
+        "target": "BO01",
+        "delta": 1
+      },
+      {
+        "target": "BO31",
+        "delta": 1
+      }
+    ],
+    "funds": 1000
+  },
+  {
+    "bar_id": "BR02",
+    "kind": "Party",
+    "who": "PT06",
+    "min": 31,
+    "max": 55,
+    "party_support": 1,
+    "rewards": [
+      {
+        "target": "BO01",
+        "delta": 1
+      },
+      {
+        "target": "BO31",
+        "delta": 1
+      }
+    ],
+    "funds": 1000
+  },
+  {
+    "bar_id": "BR03",
+    "kind": "Party",
+    "who": "PT01",
+    "min": 56,
+    "max": 70,
+    "party_support": 1,
+    "rewards": [
+      {
+        "target": "BO01",
+        "delta": 1
+      },
+      {
+        "target": "BO31",
+        "delta": 1
+      }
+    ],
+    "funds": 1000
+  },
+  {
+    "bar_id": "BR03",
+    "kind": "Party",
+    "who": "PT02",
+    "min": 31,
+    "max": 55,
+    "party_support": 1,
+    "rewards": [
+      {
+        "target": "BO01",
+        "delta": 1
+      },
+      {
+        "target": "BO31",
+        "delta": 1
+      }
+    ],
+    "funds": 1000
+  },
+  {
+    "bar_id": "BR03",
+    "kind": "Party",
+    "who": "PT03",
+    "min": 56,
+    "max": 70,
+    "party_support": 1,
+    "rewards": [
+      {
+        "target": "BO01",
+        "delta": 1
+      },
+      {
+        "target": "BO31",
+        "delta": 1
+      }
+    ],
+    "funds": 1000
+  },
+  {
+    "bar_id": "BR03",
+    "kind": "Party",
+    "who": "PT04",
+    "min": 56,
+    "max": 70,
+    "party_support": 1,
+    "rewards": [
+      {
+        "target": "BO01",
+        "delta": 1
+      },
+      {
+        "target": "BO31",
+        "delta": 1
+      }
+    ],
+    "funds": 1000
+  },
+  {
+    "bar_id": "BR03",
+    "kind": "Party",
+    "who": "PT05",
+    "min": 56,
+    "max": 70,
+    "party_support": 1,
+    "rewards": [
+      {
+        "target": "BO01",
+        "delta": 1
+      },
+      {
+        "target": "BO31",
+        "delta": 1
+      }
+    ],
+    "funds": 1000
+  },
+  {
+    "bar_id": "BR03",
+    "kind": "Party",
+    "who": "PT06",
+    "min": 31,
+    "max": 55,
+    "party_support": 1,
+    "rewards": [
+      {
+        "target": "BO01",
+        "delta": 1
+      },
+      {
+        "target": "BO31",
+        "delta": 1
+      }
+    ],
+    "funds": 1000
+  },
+  {
+    "bar_id": "BR04",
+    "kind": "Party",
+    "who": "PT01",
+    "min": 56,
+    "max": 70,
+    "party_support": 1,
+    "rewards": [
+      {
+        "target": "BO01",
+        "delta": 1
+      },
+      {
+        "target": "BO31",
+        "delta": 1
+      }
+    ],
+    "funds": 1000
+  },
+  {
+    "bar_id": "BR04",
+    "kind": "Party",
+    "who": "PT02",
+    "min": 31,
+    "max": 55,
+    "party_support": 1,
+    "rewards": [
+      {
+        "target": "BO01",
+        "delta": 1
+      },
+      {
+        "target": "BO31",
+        "delta": 1
+      }
+    ],
+    "funds": 1000
+  },
+  {
+    "bar_id": "BR04",
+    "kind": "Party",
+    "who": "PT03",
+    "min": 56,
+    "max": 70,
+    "party_support": 1,
+    "rewards": [
+      {
+        "target": "BO01",
+        "delta": 1
+      },
+      {
+        "target": "BO31",
+        "delta": 1
+      }
+    ],
+    "funds": 1000
+  },
+  {
+    "bar_id": "BR04",
+    "kind": "Party",
+    "who": "PT04",
+    "min": 31,
+    "max": 55,
+    "party_support": 1,
+    "rewards": [
+      {
+        "target": "BO01",
+        "delta": 1
+      },
+      {
+        "target": "BO31",
+        "delta": 1
+      }
+    ],
+    "funds": 1000
+  },
+  {
+    "bar_id": "BR04",
+    "kind": "Party",
+    "who": "PT05",
+    "min": 71,
+    "max": 89,
+    "party_support": 1,
+    "rewards": [
+      {
+        "target": "BO01",
+        "delta": 1
+      },
+      {
+        "target": "BO31",
+        "delta": 1
+      }
+    ],
+    "funds": 1000
+  },
+  {
+    "bar_id": "BR04",
+    "kind": "Party",
+    "who": "PT06",
+    "min": 31,
+    "max": 55,
+    "party_support": 1,
+    "rewards": [
+      {
+        "target": "BO01",
+        "delta": 1
+      },
+      {
+        "target": "BO31",
+        "delta": 1
+      }
+    ],
+    "funds": 1000
+  },
+  {
+    "bar_id": "BR05",
+    "kind": "Party",
+    "who": "PT01",
+    "min": 31,
+    "max": 55,
+    "party_support": 1,
+    "rewards": [
+      {
+        "target": "BO01",
+        "delta": 1
+      },
+      {
+        "target": "BO31",
+        "delta": 1
+      }
+    ],
+    "funds": 1000
+  },
+  {
+    "bar_id": "BR05",
+    "kind": "Party",
+    "who": "PT02",
+    "min": 31,
+    "max": 55,
+    "party_support": 1,
+    "rewards": [
+      {
+        "target": "BO01",
+        "delta": 1
+      },
+      {
+        "target": "BO31",
+        "delta": 1
+      }
+    ],
+    "funds": 1000
+  },
+  {
+    "bar_id": "BR05",
+    "kind": "Party",
+    "who": "PT03",
+    "min": 31,
+    "max": 55,
+    "party_support": 1,
+    "rewards": [
+      {
+        "target": "BO01",
+        "delta": 1
+      },
+      {
+        "target": "BO31",
+        "delta": 1
+      }
+    ],
+    "funds": 1000
+  },
+  {
+    "bar_id": "BR05",
+    "kind": "Party",
+    "who": "PT04",
+    "min": 31,
+    "max": 55,
+    "party_support": 1,
+    "rewards": [
+      {
+        "target": "BO01",
+        "delta": 1
+      },
+      {
+        "target": "BO31",
+        "delta": 1
+      }
+    ],
+    "funds": 1000
+  },
+  {
+    "bar_id": "BR05",
+    "kind": "Party",
+    "who": "PT05",
+    "min": 0,
+    "max": 30,
+    "party_support": 1,
+    "rewards": [
+      {
+        "target": "BO01",
+        "delta": 1
+      },
+      {
+        "target": "BO31",
+        "delta": 1
+      }
+    ],
+    "funds": 1000
+  },
+  {
+    "bar_id": "BR05",
+    "kind": "Party",
+    "who": "PT06",
+    "min": 0,
+    "max": 30,
+    "party_support": 1,
+    "rewards": [
+      {
+        "target": "BO01",
+        "delta": 1
+      },
+      {
+        "target": "BO31",
+        "delta": 1
+      }
+    ],
+    "funds": 1000
+  },
+  {
+    "bar_id": "BR06",
+    "kind": "Party",
+    "who": "PT01",
+    "min": 56,
+    "max": 70,
+    "party_support": 1,
+    "rewards": [
+      {
+        "target": "BO01",
+        "delta": 1
+      },
+      {
+        "target": "BO31",
+        "delta": 1
+      }
+    ],
+    "funds": 1000
+  },
+  {
+    "bar_id": "BR06",
+    "kind": "Party",
+    "who": "PT02",
+    "min": 31,
+    "max": 55,
+    "party_support": 1,
+    "rewards": [
+      {
+        "target": "BO01",
+        "delta": 1
+      },
+      {
+        "target": "BO31",
+        "delta": 1
+      }
+    ],
+    "funds": 1000
+  },
+  {
+    "bar_id": "BR06",
+    "kind": "Party",
+    "who": "PT03",
+    "min": 56,
+    "max": 70,
+    "party_support": 1,
+    "rewards": [
+      {
+        "target": "BO01",
+        "delta": 1
+      },
+      {
+        "target": "BO31",
+        "delta": 1
+      }
+    ],
+    "funds": 1000
+  },
+  {
+    "bar_id": "BR06",
+    "kind": "Party",
+    "who": "PT04",
+    "min": 56,
+    "max": 70,
+    "party_support": 1,
+    "rewards": [
+      {
+        "target": "BO01",
+        "delta": 1
+      },
+      {
+        "target": "BO31",
+        "delta": 1
+      }
+    ],
+    "funds": 1000
+  },
+  {
+    "bar_id": "BR06",
+    "kind": "Party",
+    "who": "PT05",
+    "min": 71,
+    "max": 89,
+    "party_support": 1,
+    "rewards": [
+      {
+        "target": "BO01",
+        "delta": 1
+      },
+      {
+        "target": "BO31",
+        "delta": 1
+      }
+    ],
+    "funds": 1000
+  },
+  {
+    "bar_id": "BR06",
+    "kind": "Party",
+    "who": "PT06",
+    "min": 31,
+    "max": 55,
+    "party_support": 1,
+    "rewards": [
+      {
+        "target": "BO01",
+        "delta": 1
+      },
+      {
+        "target": "BO31",
+        "delta": 1
+      }
+    ],
+    "funds": 1000
+  },
+  {
+    "bar_id": "BR01",
+    "kind": "Booster",
+    "who": "BO05",
+    "min": 56,
+    "max": 89,
+    "party_support": null,
+    "rewards": [
+      {
+        "target": "BO05",
+        "delta": 1
+      }
+    ],
+    "funds": null
+  },
+  {
+    "bar_id": "BR02",
+    "kind": "Booster",
+    "who": "BO05",
+    "min": 56,
+    "max": 89,
+    "party_support": null,
+    "rewards": [
+      {
+        "target": "BO05",
+        "delta": 1
+      }
+    ],
+    "funds": null
+  },
+  {
+    "bar_id": "BR03",
+    "kind": "Booster",
+    "who": "BO05",
+    "min": 56,
+    "max": 89,
+    "party_support": null,
+    "rewards": [
+      {
+        "target": "BO05",
+        "delta": 1
+      }
+    ],
+    "funds": null
+  },
+  {
+    "bar_id": "BR04",
+    "kind": "Booster",
+    "who": "BO05",
+    "min": 56,
+    "max": 89,
+    "party_support": null,
+    "rewards": [
+      {
+        "target": "BO05",
+        "delta": 1
+      }
+    ],
+    "funds": null
+  },
+  {
+    "bar_id": "BR05",
+    "kind": "Booster",
+    "who": "BO05",
+    "min": 56,
+    "max": 89,
+    "party_support": null,
+    "rewards": [
+      {
+        "target": "BO05",
+        "delta": 1
+      }
+    ],
+    "funds": null
+  },
+  {
+    "bar_id": "BR06",
+    "kind": "Booster",
+    "who": "BO05",
+    "min": 56,
+    "max": 89,
+    "party_support": null,
+    "rewards": [
+      {
+        "target": "BO05",
+        "delta": 1
+      }
+    ],
+    "funds": null
+  },
+  {
+    "bar_id": "BR01",
+    "kind": "Booster",
+    "who": "BO24",
+    "min": 56,
+    "max": 89,
+    "party_support": null,
+    "rewards": [
+      {
+        "target": "BO24",
+        "delta": 1
+      }
+    ],
+    "funds": null
+  },
+  {
+    "bar_id": "BR02",
+    "kind": "Booster",
+    "who": "BO24",
+    "min": 56,
+    "max": 89,
+    "party_support": null,
+    "rewards": [
+      {
+        "target": "BO24",
+        "delta": 1
+      }
+    ],
+    "funds": null
+  },
+  {
+    "bar_id": "BR03",
+    "kind": "Booster",
+    "who": "BO24",
+    "min": 56,
+    "max": 70,
+    "party_support": null,
+    "rewards": [
+      {
+        "target": "BO24",
+        "delta": 1
+      }
+    ],
+    "funds": null
+  },
+  {
+    "bar_id": "BR04",
+    "kind": "Booster",
+    "who": "BO24",
+    "min": 56,
+    "max": 89,
+    "party_support": null,
+    "rewards": [
+      {
+        "target": "BO24",
+        "delta": 1
+      }
+    ],
+    "funds": null
+  },
+  {
+    "bar_id": "BR05",
+    "kind": "Booster",
+    "who": "BO24",
+    "min": 56,
+    "max": 70,
+    "party_support": null,
+    "rewards": [
+      {
+        "target": "BO24",
+        "delta": 1
+      }
+    ],
+    "funds": null
+  },
+  {
+    "bar_id": "BR06",
+    "kind": "Booster",
+    "who": "BO24",
+    "min": 56,
+    "max": 89,
+    "party_support": null,
+    "rewards": [
+      {
+        "target": "BO24",
+        "delta": 1
+      }
+    ],
+    "funds": null
+  },
+  {
+    "bar_id": "BR01",
+    "kind": "Booster",
+    "who": "BO16",
+    "min": 56,
+    "max": 89,
+    "party_support": null,
+    "rewards": [
+      {
+        "target": "BO16",
+        "delta": 1
+      }
+    ],
+    "funds": null
+  },
+  {
+    "bar_id": "BR02",
+    "kind": "Booster",
+    "who": "BO16",
+    "min": 56,
+    "max": 89,
+    "party_support": null,
+    "rewards": [
+      {
+        "target": "BO16",
+        "delta": 1
+      }
+    ],
+    "funds": null
+  },
+  {
+    "bar_id": "BR04",
+    "kind": "Booster",
+    "who": "BO16",
+    "min": 56,
+    "max": 89,
+    "party_support": null,
+    "rewards": [
+      {
+        "target": "BO16",
+        "delta": 1
+      }
+    ],
+    "funds": null
+  },
+  {
+    "bar_id": "BR06",
+    "kind": "Booster",
+    "who": "BO16",
+    "min": 71,
+    "max": 89,
+    "party_support": null,
+    "rewards": [
+      {
+        "target": "BO16",
+        "delta": 1
+      }
+    ],
+    "funds": null
+  },
+  {
+    "bar_id": "BR01",
+    "kind": "Booster",
+    "who": "BO08",
+    "min": 56,
+    "max": 89,
+    "party_support": null,
+    "rewards": [
+      {
+        "target": "BO08",
+        "delta": 1
+      }
+    ],
+    "funds": null
+  },
+  {
+    "bar_id": "BR02",
+    "kind": "Booster",
+    "who": "BO08",
+    "min": 56,
+    "max": 89,
+    "party_support": null,
+    "rewards": [
+      {
+        "target": "BO08",
+        "delta": 1
+      }
+    ],
+    "funds": null
+  },
+  {
+    "bar_id": "BR01",
+    "kind": "Booster",
+    "who": "BO10",
+    "min": 0,
+    "max": 55,
+    "party_support": null,
+    "rewards": [
+      {
+        "target": "BO10",
+        "delta": 1
+      }
+    ],
+    "funds": null
+  },
+  {
+    "bar_id": "BR02",
+    "kind": "Booster",
+    "who": "BO10",
+    "min": 0,
+    "max": 55,
+    "party_support": null,
+    "rewards": [
+      {
+        "target": "BO10",
+        "delta": 1
+      }
+    ],
+    "funds": null
+  },
+  {
+    "bar_id": "BR03",
+    "kind": "Booster",
+    "who": "BO10",
+    "min": 0,
+    "max": 55,
+    "party_support": null,
+    "rewards": [
+      {
+        "target": "BO10",
+        "delta": 1
+      }
+    ],
+    "funds": null
+  },
+  {
+    "bar_id": "BR04",
+    "kind": "Booster",
+    "who": "BO10",
+    "min": 0,
+    "max": 55,
+    "party_support": null,
+    "rewards": [
+      {
+        "target": "BO10",
+        "delta": 1
+      }
+    ],
+    "funds": null
+  },
+  {
+    "bar_id": "BR05",
+    "kind": "Booster",
+    "who": "BO10",
+    "min": 0,
+    "max": 55,
+    "party_support": null,
+    "rewards": [
+      {
+        "target": "BO10",
+        "delta": 1
+      }
+    ],
+    "funds": null
+  },
+  {
+    "bar_id": "BR06",
+    "kind": "Booster",
+    "who": "BO10",
+    "min": 0,
+    "max": 55,
+    "party_support": null,
+    "rewards": [
+      {
+        "target": "BO10",
+        "delta": 1
+      }
+    ],
+    "funds": null
+  },
+  {
+    "bar_id": "BR01",
+    "kind": "Booster",
+    "who": "BO07",
+    "min": 90,
+    "max": 100,
+    "party_support": null,
+    "rewards": [
+      {
+        "target": "BO07",
+        "delta": 1
+      }
+    ],
+    "funds": null
+  },
+  {
+    "bar_id": "BR03",
+    "kind": "Booster",
+    "who": "BO07",
+    "min": 60,
+    "max": 89,
+    "party_support": null,
+    "rewards": [
+      {
+        "target": "BO07",
+        "delta": 1
+      }
+    ],
+    "funds": null
+  },
+  {
+    "bar_id": "BR05",
+    "kind": "Booster",
+    "who": "BO07",
+    "min": 0,
+    "max": 40,
+    "party_support": null,
+    "rewards": [
+      {
+        "target": "BO07",
+        "delta": 1
+      }
+    ],
+    "funds": null
+  },
+  {
+    "bar_id": "BR01",
+    "kind": "Booster",
+    "who": "BO15",
+    "min": 80,
+    "max": 100,
+    "party_support": null,
+    "rewards": [
+      {
+        "target": "BO15",
+        "delta": 1
+      }
+    ],
+    "funds": null
+  },
+  {
+    "bar_id": "BR02",
+    "kind": "Booster",
+    "who": "BO15",
+    "min": 30,
+    "max": 60,
+    "party_support": null,
+    "rewards": [
+      {
+        "target": "BO15",
+        "delta": 1
+      }
+    ],
+    "funds": null
+  },
+  {
+    "bar_id": "BR05",
+    "kind": "Booster",
+    "who": "BO15",
+    "min": 0,
+    "max": 30,
+    "party_support": null,
+    "rewards": [
+      {
+        "target": "BO15",
+        "delta": 1
+      }
+    ],
+    "funds": null
+  },
+  {
+    "bar_id": "BR01",
+    "kind": "Booster",
+    "who": "BO28",
+    "min": 0,
+    "max": 55,
+    "party_support": null,
+    "rewards": [
+      {
+        "target": "BO28",
+        "delta": 1
+      }
+    ],
+    "funds": null
+  },
+  {
+    "bar_id": "BR01",
+    "kind": "Booster",
+    "who": "BO29",
+    "min": 0,
+    "max": 55,
+    "party_support": null,
+    "rewards": [
+      {
+        "target": "BO29",
+        "delta": 1
+      }
+    ],
+    "funds": null
+  },
+  {
+    "bar_id": "BR01",
+    "kind": "Booster",
+    "who": "BO22",
+    "min": 80,
+    "max": 100,
+    "party_support": null,
+    "rewards": [
+      {
+        "target": "BO22",
+        "delta": 1
+      }
+    ],
+    "funds": null
+  },
+  {
+    "bar_id": "BR02",
+    "kind": "Booster",
+    "who": "BO22",
+    "min": 56,
+    "max": 70,
+    "party_support": null,
+    "rewards": [
+      {
+        "target": "BO22",
+        "delta": 1
+      }
+    ],
+    "funds": null
+  },
+  {
+    "bar_id": "BR05",
+    "kind": "Booster",
+    "who": "BO22",
+    "min": 0,
+    "max": 30,
+    "party_support": null,
+    "rewards": [
+      {
+        "target": "BO22",
+        "delta": 1
+      }
+    ],
+    "funds": null
+  },
+  {
+    "bar_id": "BR01",
+    "kind": "Booster",
+    "who": "BO09",
+    "min": 40,
+    "max": 60,
+    "party_support": null,
+    "rewards": [
+      {
+        "target": "BO09",
+        "delta": 1
+      }
+    ],
+    "funds": null
+  },
+  {
+    "bar_id": "BR02",
+    "kind": "Booster",
+    "who": "BO09",
+    "min": 0,
+    "max": 30,
+    "party_support": null,
+    "rewards": [
+      {
+        "target": "BO09",
+        "delta": 1
+      }
+    ],
+    "funds": null
+  },
+  {
+    "bar_id": "BR03",
+    "kind": "Booster",
+    "who": "BO09",
+    "min": 40,
+    "max": 60,
+    "party_support": null,
+    "rewards": [
+      {
+        "target": "BO09",
+        "delta": 1
+      }
+    ],
+    "funds": null
+  },
+  {
+    "bar_id": "BR04",
+    "kind": "Booster",
+    "who": "BO09",
+    "min": 40,
+    "max": 60,
+    "party_support": null,
+    "rewards": [
+      {
+        "target": "BO09",
+        "delta": 1
+      }
+    ],
+    "funds": null
+  },
+  {
+    "bar_id": "BR05",
+    "kind": "Booster",
+    "who": "BO09",
+    "min": 60,
+    "max": 75,
+    "party_support": null,
+    "rewards": [
+      {
+        "target": "BO09",
+        "delta": 1
+      }
+    ],
+    "funds": null
+  },
+  {
+    "bar_id": "BR06",
+    "kind": "Booster",
+    "who": "BO09",
+    "min": 0,
+    "max": 30,
+    "party_support": null,
+    "rewards": [
+      {
+        "target": "BO09",
+        "delta": 1
+      }
+    ],
+    "funds": null
+  }
+]
