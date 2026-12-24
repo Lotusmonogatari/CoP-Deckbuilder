@@ -482,5 +482,38 @@
     "screenshot": null,
     "caption": null,
     "video": null
+  },
+  {
+    "entry_id": "HT45",
+    "order": 178.1,
+    "group": "Bills and Parties",
+    "heading_en": "Amending a bill",
+    "heading_jp": null,
+    "body_en": "Before a bill's floor debate you may table an amendment to it, once in each level and for some of your work hours. Carry the Amendment Debate and the Assembly votes on the amended bill with no floor debate; lose it and the original bill goes ahead. The bill's supporters resent the delay and its opponents welcome it, but an amended law pleases and angers organizations less than the original would.",
+    "screenshot": null,
+    "caption": null,
+    "video": null
+  },
+  {
+    "entry_id": "HT46",
+    "order": 178.2,
+    "group": "Bills and Parties",
+    "heading_en": "Promising your vote",
+    "heading_jp": null,
+    "body_en": "A visitor or a dinner guest may ask how you will vote on a bill, and some answers promise that vote to an organization. Vote as you promised and the organization thinks better of you and gives you a Word Kept card, an item to use in a later debate. Vote the other way, abstain or never bring the bill to a vote, and you lose standing and Reputation and may face an accusation.",
+    "screenshot": null,
+    "caption": null,
+    "video": null
+  },
+  {
+    "entry_id": "HT47",
+    "order": 178.3,
+    "group": "Bills and Parties",
+    "heading_en": "Where parties stand on a topic",
+    "heading_jp": null,
+    "body_en": "Some levels argue a public topic instead of a bill, and before you choose a side each party's leader is shown with the party's position on it. A side your own party shares helps your Party support, and a side it opposes hurts it. Party members argue their own party's reasons in study sessions, hearings and TV debates.",
+    "screenshot": null,
+    "caption": null,
+    "video": null
   }
 ]

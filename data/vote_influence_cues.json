@@ -703,5 +703,15 @@
     "bill_id": "BI62",
     "outcome_direction": "Flipped to Pass",
     "cue_text": "Enough members decided the dairy farms had waited long enough for pasture that the drainage votes finally came together."
+  },
+  {
+    "bill_id": "BI51",
+    "outcome_direction": "Flipped to Pass",
+    "cue_text": "Enough members agreed that the Prime Minister should be free to decline the pact if Australia signs first."
+  },
+  {
+    "bill_id": "BI52",
+    "outcome_direction": "Flipped to Fail",
+    "cue_text": "Farms and fisheries made their case, and enough members voted to keep Yezo out of the CPTPP."
   }
 ]

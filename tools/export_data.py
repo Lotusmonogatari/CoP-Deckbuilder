@@ -3507,9 +3507,11 @@ def validate(data, report):
     # lean_down was removed as a game mechanic (2026-09-24, IntentRunner.gd)
     # — a Verb outside these three is either a typo or a stale reference to it.
     valid_verbs = {"attack", "gain", "block"}
+    # A Party ID in the Opponent ID cell (2026-12-24): what any member of that party says on that topic or bill, in any style.
+    party_ids_known = {str(party.get("party_id")) for party in data.get("parties", [])}
     for cue in data.get("opponent_cues", []):
         cue_id = cue["cue_id"]
-        if cue["suit"] not in suits:
+        if cue["suit"] not in suits and not (cue["suit"] is None and set(cue["opponent_ids"] or []) & party_ids_known):
             report.error(
                 "opponent_cues",
                 f"{cue_id} has suit '{cue['suit']}', which is not in the Suits tab",
@@ -3520,10 +3522,10 @@ def validate(data, report):
                 f"{cue_id} has verb '{cue['verb']}', which must be attack, gain, or block",
             )
         for opp_id in cue["opponent_ids"] or []:
-            if opp_id not in opp_ids:
+            if opp_id not in opp_ids and opp_id not in party_ids_known:
                 report.error(
                     "opponent_cues",
-                    f"{cue_id} names opponent '{opp_id}', which is not in the Opponents tab",
+                    f"{cue_id} names opponent '{opp_id}', which is not in the Opponents tab (nor a Party ID)",
                 )
         if not any(cue.get(f"cue_{i}") for i in range(1, 6)):
             report.warn("opponent_cues", f"{cue_id} has no cue lines written")
@@ -3602,9 +3604,9 @@ def validate(data, report):
                 if bill_ids_known and row.get("condition_target") not in bill_ids_known:
                     report.error(table, f"{row.get('notice_id') or row.get('ticker_id')} names bill "
                                  f"'{row.get('condition_target')}', which is not in Floor Vote Bills")
-                if str(row.get("condition_op") or "").strip().lower() not in ("passed", "failed"):
+                if str(row.get("condition_op") or "").strip().lower() not in LAW_WORDS:
                     report.error(table, f"{row.get('notice_id') or row.get('ticker_id')}: a law "
-                                 "condition's condition_op must be passed or failed")
+                                 "condition's condition_op must be one of " + ", ".join(LAW_WORDS))
 
     for table in ("office_notices", "office_ticker"):
         for row in data.get(table, []):
@@ -4143,6 +4145,13 @@ def validate(data, report):
     for item in data["shop"]:
         if item["cost_xp"] is None and item["cost_yen"] is None:
             report.warn("shop", f"{item['item_id']} has no XP or Yen cost set")
+        # A Card ID in Grants puts a one-use card into the hand (Word Kept, 2026-12-24).
+        for grant in item.get("grants") or []:
+            target = str(grant.get("target") or "")
+            if re.fullmatch(r"C\d+", target):
+                card = next((c for c in data["cards"] if c["card_id"] == target), None)
+                if card is None or card.get("special") != "one_use":
+                    report.error("shop", f"{item['item_id']} Grants card '{target}', which must be a Cards row with Special one_use")
 
     # --- sanban ------------------------------------------------------------
     for variable in data["sanban"]:
@@ -4627,6 +4636,10 @@ def check_protagonists_as_colleagues(data, report):
                 report.error(f"Levels {level.get('level_id')}", f"{uses[0]}, but {pc} plays this level ({why}); name a protagonist only in a level that leaves them out")
 
 
+# What a law condition may ask for (LawGate.gd): "passed" is either way it passed, "amended" with its amendment, "unamended" as written.
+LAW_WORDS = ("passed", "failed", "amended", "unamended")
+
+
 def check_law_gates(data, report):
     """After Law (Version C, 2026-12-15): `BIxx passed` or `BIxx failed` on a Decision! scene, an event or a level."""
     bills = {str(k) for k in data.get("floor_votes", {})}
@@ -4636,8 +4649,8 @@ def check_law_gates(data, report):
             if not cell:
                 continue
             parts = str(cell).split()
-            if len(parts) != 2 or parts[0] not in bills or parts[1] not in ("passed", "failed"):
-                report.error(f"{label} {row.get(key)}", f"After Law {cell!r} must be 'BIxx passed' or 'BIxx failed' with a real bill")
+            if len(parts) != 2 or parts[0] not in bills or parts[1] not in LAW_WORDS:
+                report.error(f"{label} {row.get(key)}", f"After Law {cell!r} must be 'BIxx' and one of {', '.join(LAW_WORDS)}, with a real bill")
 
 
 def check_decision_scenes(data, report):
@@ -4987,9 +5000,9 @@ def check_library_documents(data, report):
         if doc.get("unlock") == "line" and str(doc.get("doc_id")) not in named:
             report.error(where, "Unlock is line but no venue line's Unlocks Doc names this document")
         if doc.get("unlock") == "law":
-            match = re.fullmatch(r"(BI\d+) (passed|failed)", str(doc.get("unlock_value") or ""))
+            match = re.fullmatch(r"(BI\d+) (passed|failed|amended)", str(doc.get("unlock_value") or ""))
             if not match:
-                report.error(where, f"Unlock Value {doc.get('unlock_value')!r} must be 'BIxx passed' or 'BIxx failed'")
+                report.error(where, f"Unlock Value {doc.get('unlock_value')!r} must be 'BIxx passed', 'BIxx amended' or 'BIxx failed'")
             elif match.group(1) not in bills:
                 report.error(where, f"Unlock Value names bill {match.group(1)}, which is not a Floor Vote bill")
         if doc.get("unlock") == "own_party" and str(doc.get("party") or "") not in parties:
@@ -5566,8 +5579,8 @@ def check_venues(data, report):
                 report.error(where, f"Seasons names '{season}', which is not one of the Rules tab's seasons")
         if line.get("after_law"):
             parts = str(line["after_law"]).split()
-            if len(parts) != 2 or parts[0] not in bills or parts[1] not in ("passed", "failed"):
-                report.error(where, f"After Law {line['after_law']!r} must be 'BIxx passed' or 'BIxx failed' with a real bill")
+            if len(parts) != 2 or parts[0] not in bills or parts[1] not in LAW_WORDS:
+                report.error(where, f"After Law {line['after_law']!r} must be 'BIxx' and one of {', '.join(LAW_WORDS)}, with a real bill")
         if line.get("condition_type") and line["condition_type"] not in VENUE_CONDITIONS:
             report.error(where, f"Condition Type {line['condition_type']!r} must be one of {', '.join(VENUE_CONDITIONS)}")
         if hint:

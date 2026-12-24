@@ -4524,3 +4524,18 @@ Found: eight written law articles (LD170 to LD177) are hidden because their Note
 | 6. Dates | Seasons and Activation Duration on the Levels tab are ready for Cameron, with header notes. No dates filled. |
 
 All text is Claude's draft. `design/review/EXPANSION_REVIEW_2026-12-24.md` has the amended votes with the large swings, the open points in the amendment sentences, the party positions with the guesses marked, and 56 tensions inside parties. Rulings recorded in `CANON_RULINGS.md` sections 16 and 17: BI01 and BI08 amendments reworded (about 40 lines), Butsutou opposes BI62, which now fails on its own with 47 Ayes, and Yezo Heritage Party supports BI63. Section 18: the 20 guessed topic positions that took a side are settled, four of them changed (TP02, TP41, TP42, TP62). Balance: `Visitor: Vote Question Chance`, `Lean: Topic Party Support Delta`.
+
+## Follow-up content after the expansion (2026-12-24, Cameron)
+
+| Part | What changed |
+|---|---|
+| 1. Amended laws | A second Library article for the 72 bills with an amendment, 35 ticker lines and 6 overheard lines for the amended version. Conditions on a law now take `passed`, `amended`, `unamended` or `failed`. TK106 was about the wrong bill (it plays for BI32 and described BI31) and was rewritten. |
+| 2. How to Play | Amending a bill, Promising your vote, Where parties stand on a topic (HT45 to HT47). |
+| 3. Vote requests | One visitor question for each of BI71 to BI74 (VQ1445 to VQ1448). |
+| 4. Vote swings | The missing lines for BI51 (Flipped to Pass) and BI52 (Flipped to Fail). |
+| 5. Party voices | 1,026 lines (OC rows): every party that argues a topic has its own attack, gain and block on it. |
+| 6. Tour answers | 66 answers for the last 22 topics (TC154 on): all 70 can come up. |
+| 7. Kept votes | The Word Kept card and item (C71 to C76, SH45 to SH50). |
+| 8. Broken promises | Six more scenes (EV171 to EV176), two each for the three vote kinds, five in all for each. |
+
+All text is Claude's draft; `design/review/FOLLOW_UP_REVIEW_2026-12-24.md` lists what to look at. Rulings are in `CANON_RULINGS.md` section 19. New tests: `test_word_kept.gd`, `test_party_voices.gd`, and three in `test_law_gate.gd`.

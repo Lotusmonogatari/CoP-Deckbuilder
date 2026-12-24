@@ -255,3 +255,12 @@ Cameron answered the 20 guesses that took a side. Sixteen stand as drafted: Coun
 | TP41 Who Pays for Harbor Dredging | Butsutou | Neutral | No reason given. |
 | TP42 Limits on Students' Part-Time Work | Yezo Heritage Party | Opposed | It wants unlimited hours in traditional crafts, agriculture, fisheries and the like, and a carve-out for Ainu students in Ainu businesses or shops. |
 | TP62 Shared Harvest Crews and Farm-Stay Workers | Five Point Independents | Neutral | No reason given. |
+
+## 19. Two amended laws and two party positions (Cameron, 2026-12-24)
+
+| What | Ruling |
+|---|---|
+| BI06 as amended | A worker may bring family only after five years, and the amendment is for seasonal work only. |
+| BI58 as amended | The rule on Yezo-sourced materials ends with the repeal. |
+| Butsutou on TP67 and TP70 | Neutral, because it wants the terms agreed with the Ainu community first. |
+| Country Initiative on TP54 | Stays Opposed: the payment has no test of need and no limit. |

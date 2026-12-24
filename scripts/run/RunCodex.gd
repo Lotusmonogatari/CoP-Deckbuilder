@@ -15,7 +15,7 @@ static func _codex_start(gs: Node) -> void:
 
 ## Every document there is in this run: the Library Documents tab's, then a page for each decided bill the tab says nothing about (LawRecord).
 static func documents(gs: Node) -> Array:
-	return DataDB.library_documents + LawRecord.documents(gs.statute_book, DataDB.library_documents, DataDB.floor_votes)
+	return Codex.as_voted(DataDB.library_documents, RunStance.law_statuses(gs)) + LawRecord.documents(gs.statute_book, DataDB.library_documents, DataDB.floor_votes)
 
 
 static func _library_document(gs: Node, doc_id: String) -> Dictionary:

@@ -59,12 +59,13 @@ static func entry(bill: Dictionary, result: Dictionary, choice: String,
 	return law
 
 
-## bill_id -> PASSED / FAILED, for every bill in the book. What Office
+## bill_id -> PASSED / LawGate.AMENDED / FAILED, for every bill in the book (read it with LawGate.fits). What Office
 ## Notices and the Ticker's "law" condition reads.
 static func status_map(book: Array) -> Dictionary:
 	var statuses := {}
 	for law: Dictionary in book:
-		statuses[str(law.get("bill_id", ""))] = PASSED if bool(law.get("passed", false)) else FAILED
+		var passed := LawGate.AMENDED if bool(law.get("amended", false)) else PASSED
+		statuses[str(law.get("bill_id", ""))] = passed if bool(law.get("passed", false)) else FAILED
 	return statuses
 
 
@@ -73,7 +74,7 @@ static func law_facts(book: Array) -> Dictionary:
 	var facts := {}
 	for law: Dictionary in book:
 		facts[str(law.get("bill_id", ""))] = {"result": PASSED if bool(law.get("passed", false)) else FAILED,
-			"day": int(law.get("enacted_day", -1))}
+			"amended": bool(law.get("amended", false)), "day": int(law.get("enacted_day", -1))}
 	return facts
 
 

@@ -50,7 +50,12 @@ const KNOWN_KEYS := [
 	"bonus_if_behind",
 	"discount_next_card_this_turn",
 	"scale_per_20_target_segment",
+	ONE_USE,
 ]
+
+## A card that is gone once it is played, and that no deck, collection or shop holds: an item puts it into the hand (Word Kept, 2026-12-24,
+## Cameron). DataDB keeps these apart from the other cards (`one_use_cards`).
+const ONE_USE := "one_use"
 
 ## The most the audience scale can add or take away (2026-10-21) is the
 ## Balance lever "Audience scale: Largest bonus": at 20% a step, a room that
@@ -111,6 +116,10 @@ static func _add_target_segment_bonus(special_key: String, amount: int, share: f
 static func _apply_named(special_key: String, amount: int, share: float, result: Dictionary,
 		context: Dictionary) -> void:
 	match special_key:
+		ONE_USE:
+			# Plays as its plain numbers; the battle engine drops it instead of discarding it.
+			result["flags"]["special_triggered"] = true
+
 		"bonus_if_kanban_ge_60":
 			# "Gain N; +M more if Kanban (Reputation) >= 60." Not used by any
 			# card today (C04 moved to the target-segment family above), kept

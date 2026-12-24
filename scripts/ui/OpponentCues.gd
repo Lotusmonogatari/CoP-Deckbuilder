@@ -77,6 +77,9 @@ static func for_move(opponent: Dictionary, verb: String, stage_id: String, turn:
 		if undecided:
 			allowed = MemberStance.with_undecided(allowed, true,
 				DataDB.has_bill_opponent_side_lines(bill_id, opp_id, bill_suit, verb, MemberStance.UNDECIDED, stage_id))
+		var party_line := _party_line(opponent, bill_id, bill, verb, allowed, undecided, split_percent, _index_for(opp_id, verb, stage_id, turn))
+		if not party_line.is_empty():
+			return {"text": party_line, "line_id": "%s_%s_party" % [opp_id, verb]}
 		var about_bill: Array[String] = DataDB.get_bill_opponent_cue_lines(bill_id, opp_id, bill_suit, verb, allowed, false, stage_id, GameState.opponent_lines_said)
 		var no_own_lines := about_bill.is_empty()
 		var leader_line := MemberStance.leader_line(opponent, bill, DataDB.parties)
@@ -117,6 +120,20 @@ static func for_move(opponent: Dictionary, verb: String, stage_id: String, turn:
 		"text": lines[which],
 		"line_id": "%s_%s_%d" % [opp_id, verb, which + 1],
 	}
+
+
+## What this member's party says on the subject, in its own words, while it has a line for the move not yet said this level (2026-12-24,
+## Cameron); "" otherwise. An attack is only for a player on the other side; a gain or a block states the party's position to anyone.
+static func _party_line(opponent: Dictionary, subject_id: String, subject: Dictionary, verb: String, allowed: Array[String],
+		undecided: bool, split_percent: int, seed: int) -> String:
+	var party := MemberStance._party_of(opponent, DataDB.parties)
+	if party.is_empty() or (verb == "attack" and allowed.has(MemberStance.ALLY)):
+		return ""
+	var side := MemberStance.UNDECIDED if undecided else MemberStance.argued_side(opponent, subject, DataDB.parties, {}, split_percent)
+	var said: Dictionary = GameState.opponent_lines_said
+	var lines := DataDB.get_party_cue_lines(subject_id, str(party.get("party_id", "")), verb, side) \
+		.filter(func(line: String) -> bool: return not said.has(line))
+	return "" if lines.is_empty() else str(lines[pick_unused(lines, said, seed)])
 
 
 ## The player's own side on this bill (MemberStance.player_side_for()), or ""

@@ -41,8 +41,7 @@ static func entry_for(doc: Dictionary, book: Array) -> Dictionary:
 	if str(doc.get("unlock", "")) != "law":
 		return {}
 	for law: Dictionary in book:
-		var result := StatuteBook.PASSED if bool(law.get("passed", false)) else StatuteBook.FAILED
-		if str(doc.get("unlock_value", "")).strip_edges() == "%s %s" % [str(law.get("bill_id", "")), result]:
+		if LawGate.met(doc.get("unlock_value"), StatuteBook.law_facts([law])) and not LawGate.parse(doc.get("unlock_value")).is_empty():
 			return law
 	return {}
 

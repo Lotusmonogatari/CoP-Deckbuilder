@@ -34,7 +34,7 @@ static func line_ok(line: Dictionary, ctx: Dictionary) -> bool:
 	var law: Variant = line.get("after_law")
 	if law != null and not str(law).strip_edges().is_empty():
 		var parts := str(law).strip_edges().split(" ", false)
-		if parts.size() != 2 or str((ctx.get("laws", {}) as Dictionary).get(parts[0], "")) != parts[1]:
+		if parts.size() != 2 or not LawGate.fits(parts[1], str((ctx.get("laws", {}) as Dictionary).get(parts[0], ""))):
 			return false
 	if str(line.get("once", "")).strip_edges().to_upper() == "Y" and (ctx.get("heard", {}) as Dictionary).has(str(line.get("line_id", ""))):
 		return false

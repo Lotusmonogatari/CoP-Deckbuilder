@@ -518,6 +518,8 @@ static func _special_parts(effect: Dictionary, card_row: Dictionary) -> Array[St
 		"pierce_guard":
 			if bool(effect.get("opp_minus_counts", true)):
 				out.append(Text.say("card.special_pierce", {"count": amount}))
+		SpecialEffects.ONE_USE:
+			out.append(Text.say("card.special_one_use"))
 	return out
 
 

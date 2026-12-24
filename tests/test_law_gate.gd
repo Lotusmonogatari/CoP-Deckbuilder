@@ -69,3 +69,38 @@ func test_an_event_waits_for_its_law() -> void:
 	var today := WeekCalendar.parse_date("19.02.01")
 	assert_true(EventEngine.due_dated([dated], today, []).is_empty())
 	assert_eq(EventEngine.due_dated([dated], today, [], _facts("failed")).size(), 1)
+
+
+func test_a_law_can_be_asked_for_with_its_amendment_or_without() -> void:
+	var amended := {"BI58": {"result": "passed", "amended": true, "day": PASSED_DAY}}
+	assert_true(LawGate.met("BI58 amended", amended) and LawGate.met("BI58 passed", amended))
+	assert_false(LawGate.met("BI58 unamended", amended) or LawGate.met("BI58 failed", amended))
+	assert_true(LawGate.met("BI58 unamended", _facts()) and LawGate.met("BI58 passed", _facts()))
+	assert_false(LawGate.met("BI58 amended", _facts()))
+	var law := {"bill_id": "BI58", "passed": true, "amended": true}
+	assert_eq(StatuteBook.status_map([law]), {"BI58": LawGate.AMENDED})
+	assert_eq(StatuteBook.status_map([{"bill_id": "BI58", "passed": false, "amended": true}]), {"BI58": LawGate.FAILED})
+
+
+## Every article, ticker line and overheard line written for one version of a law has its counterpart, so neither version is silent.
+func test_every_text_for_an_amended_law_has_one_for_the_law_as_written() -> void:
+	for table: Array in [DataDB.office_ticker.filter(func(r: Dictionary) -> bool: return str(r.get("condition_type", "")) == "law") \
+				.map(func(r: Dictionary) -> String: return "%s %s" % [r["condition_target"], r["condition_op"]]),
+			DataDB.venue_lines.filter(func(r: Dictionary) -> bool: return r.get("after_law") != null) \
+				.map(func(r: Dictionary) -> String: return str(r["after_law"]))]:
+		for cell: String in table:
+			if cell.ends_with(" " + LawGate.AMENDED):
+				assert_true(table.has(cell.replace(LawGate.AMENDED, LawGate.UNAMENDED)), cell)
+			if cell.ends_with(" " + LawGate.UNAMENDED):
+				assert_true(table.has(cell.replace(LawGate.UNAMENDED, LawGate.AMENDED)), cell)
+
+
+func test_the_library_has_one_article_for_a_law_the_one_for_how_it_passed() -> void:
+	var docs := [{"doc_id": "A", "unlock": "law", "unlock_value": "BI58 passed"}, {"doc_id": "B", "unlock": "law", "unlock_value": "BI58 amended"},
+		{"doc_id": "C", "unlock": "law", "unlock_value": "BI57 passed"}, {"doc_id": "D", "unlock": "start", "unlock_value": null}]
+	var ids := func(statuses: Dictionary) -> Array: return Codex.as_voted(docs, statuses).map(func(d: Dictionary) -> String: return d["doc_id"])
+	assert_eq(ids.call({}), ["A", "C", "D"], "undecided: the article to come, once")
+	assert_eq(ids.call({"BI58": LawGate.PASSED}), ["A", "C", "D"])
+	assert_eq(ids.call({"BI58": LawGate.AMENDED}), ["B", "C", "D"])
+	assert_eq(Codex.found_by_laws(Codex.as_voted(docs, {"BI58": LawGate.AMENDED}), {"BI58": LawGate.AMENDED}), ["B"] as Array[String])
+	assert_false(LawRecord.entry_for(docs[1], [{"bill_id": "BI58", "passed": true, "amended": true}]).is_empty(), "with the record under it")

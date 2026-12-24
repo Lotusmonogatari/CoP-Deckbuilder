@@ -104,6 +104,21 @@ static func found_at_start(docs: Array, party_id: String) -> Array[String]:
 	return out
 
 
+## The documents with one article for each law (2026-12-24, Cameron): a bill can have a second one, "<bill> amended", which stands in for its
+## "<bill> passed" one once the law has passed with its amendment, and is not in the Library at all until then.
+static func as_voted(docs: Array, statuses: Dictionary) -> Array:
+	var rewritten := {}
+	for doc: Dictionary in docs:
+		var value := str(doc.get("unlock_value", "")).strip_edges()
+		if str(doc.get("unlock", "")) == "law" and value.ends_with(" " + LawGate.AMENDED):
+			rewritten[value.get_slice(" ", 0)] = true
+	return docs.filter(func(doc: Dictionary) -> bool:
+		var parts := str(doc.get("unlock_value", "")).strip_edges().split(" ")
+		if str(doc.get("unlock", "")) != "law" or parts.size() != 2 or not rewritten.has(parts[0]) or parts[1] == LawGate.FAILED:
+			return true
+		return (parts[1] == LawGate.AMENDED) == (str(statuses.get(parts[0], "")) == LawGate.AMENDED))
+
+
 ## The `law` documents a law result finds: those whose Unlock Value is "<bill> passed" or "<bill> failed" and whose bill has that
 ## result in `statuses` ({bill_id: "passed" or "failed"}).
 static func found_by_laws(docs: Array, statuses: Dictionary) -> Array[String]:
@@ -113,7 +128,7 @@ static func found_by_laws(docs: Array, statuses: Dictionary) -> Array[String]:
 		if str(row.get("unlock", "")) != "law":
 			continue
 		var parts := str(row.get("unlock_value", "")).strip_edges().split(" ")
-		if parts.size() == 2 and str(statuses.get(parts[0], "")) == parts[1]:
+		if parts.size() == 2 and LawGate.fits(parts[1], str(statuses.get(parts[0], ""))):
 			out.append(str(row.get("doc_id", "")))
 	return out
 

@@ -4254,5 +4254,1471 @@
     ],
     "promise_kept_text": "You ask for a learners' program on local radio, and your guests are sent the broadcast time.",
     "topic": "TP70"
+  },
+  {
+    "hosted_id": "HE01",
+    "step": 3,
+    "slot": null,
+    "option_id": "TC154",
+    "choice_text": "Hold public hearings on the faster permit idea",
+    "tags": [
+      "reform",
+      "modern",
+      "neighborhood"
+    ],
+    "flavor": "Residents would need to be free to come, so the block chair asks for an evening date. A contractor whose permit has been pending since spring asks for an early one.",
+    "commitment": [
+      {
+        "kind": "promise_hours",
+        "amount": 1,
+        "within": 48
+      }
+    ],
+    "promise_kept_text": "You ask for public hearings on the faster permits and send your guests the dates, evenings included.",
+    "topic": "TP06"
+  },
+  {
+    "hosted_id": "HE01",
+    "step": 3,
+    "slot": null,
+    "option_id": "TC155",
+    "choice_text": "Refuse to sell faster permits to developers",
+    "tags": [
+      "protect",
+      "humble",
+      "neighborhood"
+    ],
+    "flavor": "A couple adding a bedroom for a parent have been in the queue for months, and they thank you warmly. The builder next to them looks at the ground.",
+    "commitment": [
+      {
+        "kind": "promise_hours",
+        "amount": 1,
+        "within": 48
+      }
+    ],
+    "promise_kept_text": "You put forward a ban on paid priority for permits and send your guests the clause.",
+    "topic": "TP06"
+  },
+  {
+    "hosted_id": "HE01",
+    "step": 3,
+    "slot": null,
+    "option_id": "TC156",
+    "choice_text": "Publish the waiting time for every building permit",
+    "tags": [
+      "reform",
+      "media",
+      "humble"
+    ],
+    "flavor": "The guests compare how long they have waited, for a garage, a shop sign and a second floor. The shop sign took the longest.",
+    "commitment": [
+      {
+        "kind": "promise_hours",
+        "amount": 1,
+        "within": 48
+      }
+    ],
+    "promise_kept_text": "You propose a public record of permit waiting times, and your guests receive the first page.",
+    "topic": "TP06"
+  },
+  {
+    "hosted_id": "HE01",
+    "step": 3,
+    "slot": null,
+    "option_id": "TC157",
+    "choice_text": "Expand the port and hire from the town",
+    "tags": [
+      "industry",
+      "labor",
+      "trade_open",
+      "spending"
+    ],
+    "flavor": "How many of the jobs would go to residents is the first thing you are asked. A young dockhand wants the training to be held here, and not in the city.",
+    "commitment": [
+      {
+        "kind": "promise_hours",
+        "amount": 1,
+        "within": 48
+      }
+    ],
+    "promise_kept_text": "You put forward the port expansion with local hiring written in and send your guests the hiring clause.",
+    "topic": "TP08"
+  },
+  {
+    "hosted_id": "HE01",
+    "step": 3,
+    "slot": null,
+    "option_id": "TC158",
+    "choice_text": "Keep the new wharves off the fishing shore",
+    "tags": [
+      "fishing",
+      "protect",
+      "local",
+      "neighborhood"
+    ],
+    "flavor": "The fishers have been standing with their arms folded, and now one of them offers you a strip of dried squid. A shipping clerk says the big ships already wait offshore for a berth.",
+    "commitment": [
+      {
+        "kind": "promise_hours",
+        "amount": 1,
+        "within": 48
+      }
+    ],
+    "promise_kept_text": "You propose a protected fishing shore beside the port and send your guests the boundary, cove by cove.",
+    "topic": "TP08"
+  },
+  {
+    "hosted_id": "HE01",
+    "step": 3,
+    "slot": null,
+    "option_id": "TC159",
+    "choice_text": "Limit night trucks on the port road",
+    "tags": [
+      "neighborhood",
+      "humble",
+      "family"
+    ],
+    "flavor": "A truck goes by while you are saying it, and you have to begin again. The guest whose bedroom faces the road tells you what time the last one passes.",
+    "commitment": [
+      {
+        "kind": "promise_hours",
+        "amount": 1,
+        "within": 48
+      }
+    ],
+    "promise_kept_text": "You ask for a night limit on port trucks and mail each guest the hours.",
+    "topic": "TP08"
+  },
+  {
+    "hosted_id": "HE01",
+    "step": 3,
+    "slot": null,
+    "option_id": "TC160",
+    "choice_text": "Buy Yezo-built cars for the public fleet",
+    "tags": [
+      "industry",
+      "factory",
+      "labor",
+      "spending"
+    ],
+    "flavor": "Ward offices and clinics are added up aloud, with a worker from the parts plant keeping the total. It comes to more cars than the group expected.",
+    "commitment": [
+      {
+        "kind": "promise_hours",
+        "amount": 1,
+        "within": 48
+      }
+    ],
+    "promise_kept_text": "You propose Yezo-built cars for public offices and send your guests the number due for replacement.",
+    "topic": "TP15"
+  },
+  {
+    "hosted_id": "HE01",
+    "step": 3,
+    "slot": null,
+    "option_id": "TC161",
+    "choice_text": "Refuse public subsidies to the car makers",
+    "tags": [
+      "tax_cut",
+      "finance",
+      "reform"
+    ],
+    "flavor": "A taxi driver agrees, having paid for three cars with no help from anyone. The plant worker beside the driver asks what the town would do without the second shift.",
+    "commitment": [
+      {
+        "kind": "promise_hours",
+        "amount": 1,
+        "within": 48
+      }
+    ],
+    "promise_kept_text": "You oppose car subsidies in committee and give your guests the text of your remarks.",
+    "topic": "TP15"
+  },
+  {
+    "hosted_id": "HE01",
+    "step": 3,
+    "slot": null,
+    "option_id": "TC162",
+    "choice_text": "Train car plant workers on electric models",
+    "tags": [
+      "factory",
+      "labor",
+      "tech",
+      "spending"
+    ],
+    "flavor": "You can hear an engine going wrong, says a mechanic near retirement, but how would you hear a battery? A younger colleague has already bought the textbook.",
+    "commitment": [
+      {
+        "kind": "promise_hours",
+        "amount": 1,
+        "within": 48
+      }
+    ],
+    "promise_kept_text": "You ask for training places for car plant workers, and your guests get the outline of the first course.",
+    "topic": "TP15"
+  },
+  {
+    "hosted_id": "HE01",
+    "step": 3,
+    "slot": null,
+    "option_id": "TC163",
+    "choice_text": "Publish every Assembly vote in a searchable list",
+    "tags": [
+      "reform",
+      "media",
+      "tech"
+    ],
+    "flavor": "Would that include yours, a high school student asks. You say yes, and the student makes a note of it.",
+    "commitment": [
+      {
+        "kind": "promise_hours",
+        "amount": 1,
+        "within": 48
+      }
+    ],
+    "promise_kept_text": "You propose a searchable list of Assembly votes and send your guests a sample with your own votes in it.",
+    "topic": "TP17"
+  },
+  {
+    "hosted_id": "HE01",
+    "step": 3,
+    "slot": null,
+    "option_id": "TC164",
+    "choice_text": "Hold back raw data until it is checked",
+    "tags": [
+      "humble",
+      "protect"
+    ],
+    "flavor": "An accountant in the group has seen one wrong column spoil a whole report and is with you. A local reporter asks who would do the checking, and how long it would take.",
+    "commitment": [
+      {
+        "kind": "promise_hours",
+        "amount": 1,
+        "within": 48
+      }
+    ],
+    "promise_kept_text": "You ask that no Assembly data go out unchecked, and your guests receive your reasons on one sheet.",
+    "topic": "TP17"
+  },
+  {
+    "hosted_id": "HE01",
+    "step": 3,
+    "slot": null,
+    "option_id": "TC165",
+    "choice_text": "Put the Assembly's spending records in every library",
+    "tags": [
+      "local",
+      "reform",
+      "humble"
+    ],
+    "flavor": "The librarian in the group has a shelf in mind already, and a chair to put next to it. An older guest who does not use a computer asks for large type.",
+    "commitment": [
+      {
+        "kind": "promise_hours",
+        "amount": 1,
+        "within": 48
+      }
+    ],
+    "promise_kept_text": "You request printed spending records for the libraries and tell your guests which shelf to look on.",
+    "topic": "TP17"
+  },
+  {
+    "hosted_id": "HE01",
+    "step": 3,
+    "slot": null,
+    "option_id": "TC166",
+    "choice_text": "Let residents file town office forms online",
+    "tags": [
+      "modern",
+      "tech",
+      "reform"
+    ],
+    "flavor": "The last form took half a day and two buses, according to a parent carrying a sleeping baby. The town clerk would be glad of a shorter line, too.",
+    "commitment": [
+      {
+        "kind": "promise_hours",
+        "amount": 1,
+        "within": 48
+      }
+    ],
+    "promise_kept_text": "You put forward online filing for town offices and send your guests the first three forms to move.",
+    "topic": "TP20"
+  },
+  {
+    "hosted_id": "HE01",
+    "step": 3,
+    "slot": null,
+    "option_id": "TC167",
+    "choice_text": "Keep paper forms and a clerk at the counter",
+    "tags": [
+      "traditional",
+      "humble",
+      "welfare",
+      "neighborhood"
+    ],
+    "flavor": "An older guest takes your hand and keeps hold of it for several steps. The clerk at this town's counter, you learn, also reads the small print aloud.",
+    "commitment": [
+      {
+        "kind": "promise_hours",
+        "amount": 1,
+        "within": 48
+      }
+    ],
+    "promise_kept_text": "You propose a guarantee of paper forms and counter service, and your guests see the notice for the door.",
+    "topic": "TP20"
+  },
+  {
+    "hosted_id": "HE01",
+    "step": 3,
+    "slot": null,
+    "option_id": "TC168",
+    "choice_text": "Teach residents online filing at the community center",
+    "tags": [
+      "youth",
+      "neighborhood",
+      "humble"
+    ],
+    "flavor": "Two students offer to do the teaching on Saturdays. The oldest guest accepts, on the condition that they speak slowly.",
+    "commitment": [
+      {
+        "kind": "promise_hours",
+        "amount": 1,
+        "within": 48
+      }
+    ],
+    "promise_kept_text": "You ask for filing lessons at the community center and send your guests the Saturday timetable.",
+    "topic": "TP20"
+  },
+  {
+    "hosted_id": "HE01",
+    "step": 3,
+    "slot": null,
+    "option_id": "TC169",
+    "choice_text": "Pay student interns at least the minimum wage",
+    "tags": [
+      "youth",
+      "labor",
+      "reform"
+    ],
+    "flavor": "A student in a borrowed suit walks up to the front of the group to hear the rest. The print shop owner asks about a firm that has time to teach and no money to pay.",
+    "commitment": [
+      {
+        "kind": "promise_hours",
+        "amount": 1,
+        "within": 48
+      }
+    ],
+    "promise_kept_text": "You propose a minimum wage for student interns and send your guests the page that defines an intern.",
+    "topic": "TP21"
+  },
+  {
+    "hosted_id": "HE01",
+    "step": 3,
+    "slot": null,
+    "option_id": "TC170",
+    "choice_text": "Let small firms keep offering unpaid places",
+    "tags": [
+      "small_business",
+      "finance",
+      "humble"
+    ],
+    "flavor": "One intern learned to cut glass at the picture framer's and now has a shop, which the framer tells you with pride. The students ask what the intern lived on.",
+    "commitment": [
+      {
+        "kind": "promise_hours",
+        "amount": 1,
+        "within": 48
+      }
+    ],
+    "promise_kept_text": "You speak for leaving intern terms to small firms and send your guests a written summary.",
+    "topic": "TP21"
+  },
+  {
+    "hosted_id": "HE01",
+    "step": 3,
+    "slot": null,
+    "option_id": "TC171",
+    "choice_text": "Have employers cover interns' fares and lunches",
+    "tags": [
+      "youth",
+      "humble",
+      "reform"
+    ],
+    "flavor": "The students are already discussing the lunches. An office manager in the group works out a month of both and finds the sum smaller than expected.",
+    "commitment": [
+      {
+        "kind": "promise_hours",
+        "amount": 1,
+        "within": 48
+      }
+    ],
+    "promise_kept_text": "You put forward a rule on interns' fares and lunches, and your guests see the monthly cost per firm.",
+    "topic": "TP21"
+  },
+  {
+    "hosted_id": "HE01",
+    "step": 3,
+    "slot": null,
+    "option_id": "TC172",
+    "choice_text": "Charge a toll to drive downtown at rush hour",
+    "tags": [
+      "modern",
+      "reform",
+      "neighborhood"
+    ],
+    "flavor": "A bus driver on a day off shakes your hand. The florist, who makes deliveries downtown from morning to evening, asks if every trip would be charged.",
+    "commitment": [
+      {
+        "kind": "promise_hours",
+        "amount": 1,
+        "within": 48
+      }
+    ],
+    "promise_kept_text": "You propose a rush-hour toll for the metro core and send your guests the map of where it begins.",
+    "topic": "TP24"
+  },
+  {
+    "hosted_id": "HE01",
+    "step": 3,
+    "slot": null,
+    "option_id": "TC173",
+    "choice_text": "Keep the downtown streets free of tolls",
+    "tags": [
+      "small_business",
+      "humble",
+      "shōtengai"
+    ],
+    "flavor": "The shoe repairer has customers who drive in from the farms, and is relieved for them. A resident of the block runs a finger along a windowsill and shows you the soot.",
+    "commitment": [
+      {
+        "kind": "promise_hours",
+        "amount": 1,
+        "within": 48
+      }
+    ],
+    "promise_kept_text": "You argue against a downtown toll in committee, and your guests get a copy of your questions.",
+    "topic": "TP24"
+  },
+  {
+    "hosted_id": "HE01",
+    "step": 3,
+    "slot": null,
+    "option_id": "TC174",
+    "choice_text": "Run more buses before charging any driver",
+    "tags": [
+      "spending",
+      "local",
+      "welfare"
+    ],
+    "flavor": "The group checks the timetable at the stop where it is standing. A cleaner who finishes at eight shows you the gap after seven.",
+    "commitment": [
+      {
+        "kind": "promise_hours",
+        "amount": 1,
+        "within": 48
+      }
+    ],
+    "promise_kept_text": "You ask for extra evening buses to the metro core and send your guests the new departure times.",
+    "topic": "TP24"
+  },
+  {
+    "hosted_id": "HE01",
+    "step": 3,
+    "slot": null,
+    "option_id": "TC175",
+    "choice_text": "Put a firm deadline on building permit decisions",
+    "tags": [
+      "modern",
+      "reform",
+      "industry"
+    ],
+    "flavor": "Nobody in the roofer's crew worked for most of June, waiting on one signature. Two guests who live beside a building site ask who would check the plans in that time.",
+    "commitment": [
+      {
+        "kind": "promise_hours",
+        "amount": 1,
+        "within": 48
+      }
+    ],
+    "promise_kept_text": "You propose a deadline for permit decisions and send your guests the calendar a clerk would follow.",
+    "topic": "TP26"
+  },
+  {
+    "hosted_id": "HE01",
+    "step": 3,
+    "slot": null,
+    "option_id": "TC176",
+    "choice_text": "Keep the full safety review for new buildings",
+    "tags": [
+      "protect",
+      "neighborhood",
+      "family"
+    ],
+    "flavor": "A guest with a new home hands you a photograph of the crack above the kitchen window. The builder in the group asks to see it again, closer.",
+    "commitment": [
+      {
+        "kind": "promise_hours",
+        "amount": 1,
+        "within": 48
+      }
+    ],
+    "promise_kept_text": "You speak up for the full safety review and send your guests the inspector's checklist.",
+    "topic": "TP26"
+  },
+  {
+    "hosted_id": "HE01",
+    "step": 3,
+    "slot": null,
+    "option_id": "TC177",
+    "choice_text": "Hire more inspectors to shorten the permit queue",
+    "tags": [
+      "spending",
+      "labor",
+      "local"
+    ],
+    "flavor": "Builders and neighbors both like the sound of it. A retired permit clerk says there are four desks in that office, and that two of them are empty.",
+    "commitment": [
+      {
+        "kind": "promise_hours",
+        "amount": 1,
+        "within": 48
+      }
+    ],
+    "promise_kept_text": "You ask for money to hire building inspectors, and your guests are told which posts would be filled.",
+    "topic": "TP26"
+  },
+  {
+    "hosted_id": "HE01",
+    "step": 3,
+    "slot": null,
+    "option_id": "TC178",
+    "choice_text": "Rebuild the old bridge before it has to close",
+    "tags": [
+      "rural",
+      "spending",
+      "protect",
+      "local"
+    ],
+    "flavor": "An ambulance driver tells the group how far around it is by the next crossing. The guests look at the rust under the railing while the driver is talking.",
+    "commitment": [
+      {
+        "kind": "promise_hours",
+        "amount": 1,
+        "within": 48
+      }
+    ],
+    "promise_kept_text": "You put forward money to rebuild the old bridge and send your guests the engineer's report.",
+    "topic": "TP30"
+  },
+  {
+    "hosted_id": "HE01",
+    "step": 3,
+    "slot": null,
+    "option_id": "TC179",
+    "choice_text": "Close the least-used bridges and save the money",
+    "tags": [
+      "finance",
+      "tax_cut",
+      "reform"
+    ],
+    "flavor": "Which bridges do you mean, asks a farmer with fields on both banks. The guest who keeps the town's accounts names two, and the farmer uses one of them.",
+    "commitment": [
+      {
+        "kind": "promise_hours",
+        "amount": 1,
+        "within": 48
+      }
+    ],
+    "promise_kept_text": "You propose closing the least-used bridges and send your guests the traffic counts for each one.",
+    "topic": "TP30"
+  },
+  {
+    "hosted_id": "HE01",
+    "step": 3,
+    "slot": null,
+    "option_id": "TC180",
+    "choice_text": "Post each bridge's inspection date on its railing",
+    "tags": [
+      "reform",
+      "humble",
+      "local"
+    ],
+    "flavor": "The children in the group search this railing and find a maker's plate, worn smooth. Their teacher would like the date put low enough for them to read.",
+    "commitment": [
+      {
+        "kind": "promise_hours",
+        "amount": 1,
+        "within": 48
+      }
+    ],
+    "promise_kept_text": "You ask for inspection dates on every bridge, and your guests get a photograph of the first plate.",
+    "topic": "TP30"
+  },
+  {
+    "hosted_id": "HE01",
+    "step": 3,
+    "slot": null,
+    "option_id": "TC181",
+    "choice_text": "Lend money to modernize the seafood plants",
+    "tags": [
+      "seafood",
+      "industry",
+      "spending",
+      "modern"
+    ],
+    "flavor": "The freezer at the plant is older than most of the crew, a line worker tells you. The taxpayers in the group want to know when the loan would be paid back.",
+    "commitment": [
+      {
+        "kind": "promise_hours",
+        "amount": 1,
+        "within": 48
+      }
+    ],
+    "promise_kept_text": "You propose loans for the seafood plants and send your guests the repayment terms.",
+    "topic": "TP31"
+  },
+  {
+    "hosted_id": "HE01",
+    "step": 3,
+    "slot": null,
+    "option_id": "TC182",
+    "choice_text": "Let the seafood plants borrow from the banks",
+    "tags": [
+      "finance",
+      "humble"
+    ],
+    "flavor": "A shopper who watches the price of fish is pleased. The plant manager says the bank has been asked, and tells you how the meeting went.",
+    "commitment": [
+      {
+        "kind": "promise_hours",
+        "amount": 1,
+        "within": 48
+      }
+    ],
+    "promise_kept_text": "You set out the argument for private loans to the seafood plants, and your guests are mailed a copy.",
+    "topic": "TP31"
+  },
+  {
+    "hosted_id": "HE01",
+    "step": 3,
+    "slot": null,
+    "option_id": "TC183",
+    "choice_text": "Fund training for new workers at fish plants",
+    "tags": [
+      "seafood",
+      "labor",
+      "youth",
+      "spending"
+    ],
+    "flavor": "With a rolled-up tour map for a knife, a filleter shows the younger guests how to hold the blade. One of them asks how long it takes to get fast.",
+    "commitment": [
+      {
+        "kind": "promise_hours",
+        "amount": 1,
+        "within": 48
+      }
+    ],
+    "promise_kept_text": "You put forward paid training at the fish plants and send your guests the course outline and its start date.",
+    "topic": "TP31"
+  },
+  {
+    "hosted_id": "HE01",
+    "step": 3,
+    "slot": null,
+    "option_id": "TC184",
+    "choice_text": "Hold down commuter rail fares for workers",
+    "tags": [
+      "spending",
+      "labor",
+      "family",
+      "welfare"
+    ],
+    "flavor": "Commuter passes come out of wallets, and the guests compare what they paid this year and last. An office cleaner has kept every old one.",
+    "commitment": [
+      {
+        "kind": "promise_hours",
+        "amount": 1,
+        "within": 48
+      }
+    ],
+    "promise_kept_text": "You propose holding commuter rail fares where they are and send your guests the cost to the budget.",
+    "topic": "TP32"
+  },
+  {
+    "hosted_id": "HE01",
+    "step": 3,
+    "slot": null,
+    "option_id": "TC185",
+    "choice_text": "Set rail fares to cover the running cost",
+    "tags": [
+      "finance",
+      "tax_cut",
+      "reform"
+    ],
+    "flavor": "That is only fair, says a guest who drives to work. Two nurses who take the first train ask how much it would add to a month.",
+    "commitment": [
+      {
+        "kind": "promise_hours",
+        "amount": 1,
+        "within": 48
+      }
+    ],
+    "promise_kept_text": "You call for fares that cover the cost of the trains and hand your guests the fare table.",
+    "topic": "TP32"
+  },
+  {
+    "hosted_id": "HE01",
+    "step": 3,
+    "slot": null,
+    "option_id": "TC186",
+    "choice_text": "Add a late train after the evening shift",
+    "tags": [
+      "labor",
+      "local",
+      "spending"
+    ],
+    "flavor": "The last train leaves while the pans are still being washed, a cook says. The station attendant in the group knows the cook by sight, running.",
+    "commitment": [
+      {
+        "kind": "promise_hours",
+        "amount": 1,
+        "within": 48
+      }
+    ],
+    "promise_kept_text": "You ask for a later last train and send your guests the timetable as it would be printed.",
+    "topic": "TP32"
+  },
+  {
+    "hosted_id": "HE01",
+    "step": 3,
+    "slot": null,
+    "option_id": "TC187",
+    "choice_text": "Bring the semiconductor plant and its jobs here",
+    "tags": [
+      "tech",
+      "industry",
+      "labor",
+      "modern"
+    ],
+    "flavor": "A technician who moved away for work and came back shakes your hand. The dairy farmer behind you asks how much water a plant like that uses.",
+    "commitment": [
+      {
+        "kind": "promise_hours",
+        "amount": 1,
+        "within": 48
+      }
+    ],
+    "promise_kept_text": "You support siting the plant near the town and send your guests the hiring forecast.",
+    "topic": "TP35"
+  },
+  {
+    "hosted_id": "HE01",
+    "step": 3,
+    "slot": null,
+    "option_id": "TC188",
+    "choice_text": "Keep the semiconductor plant off the farmland",
+    "tags": [
+      "farm",
+      "protect",
+      "rural"
+    ],
+    "flavor": "The onion growers stop at the edge of a field, and one of them crumbles some of the soil for you to see. A student asks where the jobs would go in that case.",
+    "commitment": [
+      {
+        "kind": "promise_hours",
+        "amount": 1,
+        "within": 48
+      }
+    ],
+    "promise_kept_text": "You propose closing good farmland to the plant and send your guests the soil map.",
+    "topic": "TP35"
+  },
+  {
+    "hosted_id": "HE01",
+    "step": 3,
+    "slot": null,
+    "option_id": "TC189",
+    "choice_text": "Check the water supply before choosing a site",
+    "tags": [
+      "reform",
+      "local",
+      "farm"
+    ],
+    "flavor": "The water in the wells was lower last summer, and a well digger can show you the mark. An engineer on the walk asks to come along.",
+    "commitment": [
+      {
+        "kind": "promise_hours",
+        "amount": 1,
+        "within": 48
+      }
+    ],
+    "promise_kept_text": "You ask for a water study ahead of any decision on the site, and your guests see what it will measure.",
+    "topic": "TP35"
+  },
+  {
+    "hosted_id": "HE01",
+    "step": 3,
+    "slot": null,
+    "option_id": "TC190",
+    "choice_text": "Lower the gasoline tax for every driver",
+    "tags": [
+      "tax_cut",
+      "rural",
+      "humble"
+    ],
+    "flavor": "The courier's sum, done on a receipt, goes around the group. A road worker hands it back and asks what would pay for the asphalt.",
+    "commitment": [
+      {
+        "kind": "promise_hours",
+        "amount": 1,
+        "within": 48
+      }
+    ],
+    "promise_kept_text": "You propose a lower gasoline tax and send your guests the price per liter, before and after.",
+    "topic": "TP40"
+  },
+  {
+    "hosted_id": "HE01",
+    "step": 3,
+    "slot": null,
+    "option_id": "TC191",
+    "choice_text": "Keep the gasoline tax for roads and buses",
+    "tags": [
+      "finance",
+      "local",
+      "humble"
+    ],
+    "flavor": "The bus riders are all for it. A guest who drives an hour to the nearest clinic is not, and describes the road to you.",
+    "commitment": [
+      {
+        "kind": "promise_hours",
+        "amount": 1,
+        "within": 48
+      }
+    ],
+    "promise_kept_text": "You speak for keeping the gasoline tax and send your guests an account of where the money goes.",
+    "topic": "TP40"
+  },
+  {
+    "hosted_id": "HE01",
+    "step": 3,
+    "slot": null,
+    "option_id": "TC192",
+    "choice_text": "Give rural households a yearly fuel rebate",
+    "tags": [
+      "rural",
+      "spending",
+      "welfare",
+      "family"
+    ],
+    "flavor": "The guests spend the next block on how a household would prove that it is rural. One of them, from a hill farm, invites the rest to come and see.",
+    "commitment": [
+      {
+        "kind": "promise_hours",
+        "amount": 1,
+        "within": 48
+      }
+    ],
+    "promise_kept_text": "You put forward a fuel rebate for rural households, and your guests receive the form to claim it.",
+    "topic": "TP40"
+  },
+  {
+    "hosted_id": "HE01",
+    "step": 3,
+    "slot": null,
+    "option_id": "TC193",
+    "choice_text": "Pay for harbor dredging from the national budget",
+    "tags": [
+      "fishing",
+      "spending",
+      "local"
+    ],
+    "flavor": "Twice last month a boat touched bottom within sight of the dock, says its skipper. The harbor clerk has both dates in a notebook.",
+    "commitment": [
+      {
+        "kind": "promise_hours",
+        "amount": 1,
+        "within": 48
+      }
+    ],
+    "promise_kept_text": "You propose national money for dredging the harbor and send your guests the depth chart.",
+    "topic": "TP41"
+  },
+  {
+    "hosted_id": "HE01",
+    "step": 3,
+    "slot": null,
+    "option_id": "TC194",
+    "choice_text": "Charge shipping firms for dredging the harbor",
+    "tags": [
+      "finance",
+      "reform",
+      "humble"
+    ],
+    "flavor": "The owners of small boats like this, and so do the taxpayers. A shipping agent says the fishing boats use the same channel.",
+    "commitment": [
+      {
+        "kind": "promise_hours",
+        "amount": 1,
+        "within": 48
+      }
+    ],
+    "promise_kept_text": "You put forward a dredging fee for shipping firms and send your guests the rate by size of ship.",
+    "topic": "TP41"
+  },
+  {
+    "hosted_id": "HE01",
+    "step": 3,
+    "slot": null,
+    "option_id": "TC195",
+    "choice_text": "Use clean dredged sand on the town beach",
+    "tags": [
+      "local",
+      "tourism",
+      "family"
+    ],
+    "flavor": "The beach used to be twice as wide, and the parents in the group remember it that way. A shell collector asks to see the sand first.",
+    "commitment": [
+      {
+        "kind": "promise_hours",
+        "amount": 1,
+        "within": 48
+      }
+    ],
+    "promise_kept_text": "You ask for clean dredged sand to go to the town beach, and your guests are shown the test results.",
+    "topic": "TP41"
+  },
+  {
+    "hosted_id": "HE01",
+    "step": 3,
+    "slot": null,
+    "option_id": "TC196",
+    "choice_text": "Keep the Sōya line running all year",
+    "tags": [
+      "rural",
+      "spending",
+      "protect",
+      "local"
+    ],
+    "flavor": "A guest whose child rides that line to school asks you to repeat it for the people at the back. They heard you, and they clap.",
+    "commitment": [
+      {
+        "kind": "promise_hours",
+        "amount": 1,
+        "within": 48
+      }
+    ],
+    "promise_kept_text": "You put forward money to keep the Sōya line open and send your guests the winter timetable.",
+    "topic": "TP43"
+  },
+  {
+    "hosted_id": "HE01",
+    "step": 3,
+    "slot": null,
+    "option_id": "TC197",
+    "choice_text": "Replace the Sōya line with frequent buses",
+    "tags": [
+      "finance",
+      "reform",
+      "modern"
+    ],
+    "flavor": "It can be done, a bus driver in the group says, although the road shuts in heavy snow. The guests ask what happens on those days.",
+    "commitment": [
+      {
+        "kind": "promise_hours",
+        "amount": 1,
+        "within": 48
+      }
+    ],
+    "promise_kept_text": "You propose a bus service in place of the Sōya line and send your guests the stops and the savings.",
+    "topic": "TP43"
+  },
+  {
+    "hosted_id": "HE01",
+    "step": 3,
+    "slot": null,
+    "option_id": "TC198",
+    "choice_text": "Sell a visitors' ticket for the Sōya line",
+    "tags": [
+      "tourism",
+      "rural",
+      "local"
+    ],
+    "flavor": "A retired conductor tells the group which seats have the best view. An innkeeper offers to put a night's stay on the same ticket.",
+    "commitment": [
+      {
+        "kind": "promise_hours",
+        "amount": 1,
+        "within": 48
+      }
+    ],
+    "promise_kept_text": "You ask for a visitors' ticket on the Sōya line, and your guests see the printed sample.",
+    "topic": "TP43"
+  },
+  {
+    "hosted_id": "HE01",
+    "step": 3,
+    "slot": null,
+    "option_id": "TC199",
+    "choice_text": "Pay for a regular ferry to Kunashiri",
+    "tags": [
+      "spending",
+      "rural",
+      "fishing",
+      "local"
+    ],
+    "flavor": "What about the winter sailings, asks a guest with grandparents on the island. A deckhand explains the ice, and most of the group moves closer to listen.",
+    "commitment": [
+      {
+        "kind": "promise_hours",
+        "amount": 1,
+        "within": 48
+      }
+    ],
+    "promise_kept_text": "You put forward funding for a regular Kunashiri ferry and send your guests the proposed sailing days.",
+    "topic": "TP44"
+  },
+  {
+    "hosted_id": "HE01",
+    "step": 3,
+    "slot": null,
+    "option_id": "TC200",
+    "choice_text": "Settle the security questions before funding a ferry",
+    "tags": [
+      "security",
+      "finance",
+      "veterans"
+    ],
+    "flavor": "A veteran on the walk says that is the right order to do it in. A nurse asks how long the island's patients would have to wait for an answer.",
+    "commitment": [
+      {
+        "kind": "promise_hours",
+        "amount": 1,
+        "within": 48
+      }
+    ],
+    "promise_kept_text": "You ask for a security and cost review of the Kunashiri ferry, and your guests get its terms in writing.",
+    "topic": "TP44"
+  },
+  {
+    "hosted_id": "HE01",
+    "step": 3,
+    "slot": null,
+    "option_id": "TC201",
+    "choice_text": "Ask Kunashiri residents which sailing days they need",
+    "tags": [
+      "local",
+      "humble",
+      "reform"
+    ],
+    "flavor": "The guests try to guess, and suggest clinic days and school holidays. A fisher who knows the island expects the weather to decide most of it.",
+    "commitment": [
+      {
+        "kind": "promise_hours",
+        "amount": 1,
+        "within": 48
+      }
+    ],
+    "promise_kept_text": "You propose a survey of Kunashiri residents and send your guests the questions before it is mailed.",
+    "topic": "TP44"
+  },
+  {
+    "hosted_id": "HE01",
+    "step": 3,
+    "slot": null,
+    "option_id": "TC202",
+    "choice_text": "Build the rail tunnel under Teine",
+    "tags": [
+      "spending",
+      "modern",
+      "industry"
+    ],
+    "flavor": "By the time one commuter in the group gets home, the children are asleep. A homeowner near the route asks how deep the tunnel would be.",
+    "commitment": [
+      {
+        "kind": "promise_hours",
+        "amount": 1,
+        "within": 48
+      }
+    ],
+    "promise_kept_text": "You put forward the Teine tunnel and send your guests the route, with the depth written at each block.",
+    "topic": "TP48"
+  },
+  {
+    "hosted_id": "HE01",
+    "step": 3,
+    "slot": null,
+    "option_id": "TC203",
+    "choice_text": "Stop the tunnel plan under Teine's homes",
+    "tags": [
+      "neighborhood",
+      "protect",
+      "tax_cut"
+    ],
+    "flavor": "A resident brings out a teacup and sets it on the wall to show how it rattles when a truck passes. One of the commuters bends down to watch it.",
+    "commitment": [
+      {
+        "kind": "promise_hours",
+        "amount": 1,
+        "within": 48
+      }
+    ],
+    "promise_kept_text": "You put the case against the Teine tunnel in writing and send your guests the objections, street by street.",
+    "topic": "TP48"
+  },
+  {
+    "hosted_id": "HE01",
+    "step": 3,
+    "slot": null,
+    "option_id": "TC204",
+    "choice_text": "Run express trains on the present Teine line",
+    "tags": [
+      "reform",
+      "local",
+      "finance"
+    ],
+    "flavor": "Which stations an express should skip is argued over for some time. A rail worker in the group explains where one train could pass another.",
+    "commitment": [
+      {
+        "kind": "promise_hours",
+        "amount": 1,
+        "within": 48
+      }
+    ],
+    "promise_kept_text": "You ask for express trains on the existing track, and your guests learn which stops each would make.",
+    "topic": "TP48"
+  },
+  {
+    "hosted_id": "HE01",
+    "step": 3,
+    "slot": null,
+    "option_id": "TC205",
+    "choice_text": "Keep the fuel facility and its skilled staff",
+    "tags": [
+      "industry",
+      "tech",
+      "labor"
+    ],
+    "flavor": "It takes years to train one operator, an engineer tells the group. A parent asks how the neighbors would be warned if anything went wrong.",
+    "commitment": [
+      {
+        "kind": "promise_hours",
+        "amount": 1,
+        "within": 48
+      }
+    ],
+    "promise_kept_text": "You argue for keeping the fuel facility open and send your guests the staffing and safety figures.",
+    "topic": "TP49"
+  },
+  {
+    "hosted_id": "HE01",
+    "step": 3,
+    "slot": null,
+    "option_id": "TC206",
+    "choice_text": "Set a closing date for the fuel facility",
+    "tags": [
+      "protect",
+      "neighborhood",
+      "family",
+      "reform"
+    ],
+    "flavor": "Several guests thank you at once. An electrician with relatives on the payroll waits until they have finished and asks what the staff would be told.",
+    "commitment": [
+      {
+        "kind": "promise_hours",
+        "amount": 1,
+        "within": 48
+      }
+    ],
+    "promise_kept_text": "You propose a date for winding down the fuel facility and send your guests the steps in order.",
+    "topic": "TP49"
+  },
+  {
+    "hosted_id": "HE01",
+    "step": 3,
+    "slot": null,
+    "option_id": "TC207",
+    "choice_text": "Publish the fuel facility's full cost and safety record",
+    "tags": [
+      "reform",
+      "media",
+      "humble"
+    ],
+    "flavor": "The owner of a laundry, who has the electricity bill to pay, would like to read it. An engineer in the group offers to explain the abbreviations.",
+    "commitment": [
+      {
+        "kind": "promise_hours",
+        "amount": 1,
+        "within": 48
+      }
+    ],
+    "promise_kept_text": "You ask for the facility's costs and safety checks to be made public, and your guests receive your letter.",
+    "topic": "TP49"
+  },
+  {
+    "hosted_id": "HE01",
+    "step": 3,
+    "slot": null,
+    "option_id": "TC208",
+    "choice_text": "Speed up work permits for Nikkei workers",
+    "tags": [
+      "foreign",
+      "labor",
+      "trade_open",
+      "reform"
+    ],
+    "flavor": "There are posts at the harbor yard that nobody has applied for, and a manager on the walk can list them. A Nikkei guest asks whether a spouse could work as well.",
+    "commitment": [
+      {
+        "kind": "promise_hours",
+        "amount": 1,
+        "within": 48
+      }
+    ],
+    "promise_kept_text": "You put forward faster permits for Nikkei workers and send your guests the steps for applying.",
+    "topic": "TP53"
+  },
+  {
+    "hosted_id": "HE01",
+    "step": 3,
+    "slot": null,
+    "option_id": "TC209",
+    "choice_text": "Give every applicant the same work permit rules",
+    "tags": [
+      "humble",
+      "labor"
+    ],
+    "flavor": "A dockworker says the crew has been asking for that. A food importer with two unfilled posts had been hoping for a quicker way.",
+    "commitment": [
+      {
+        "kind": "promise_hours",
+        "amount": 1,
+        "within": 48
+      }
+    ],
+    "promise_kept_text": "You propose one set of permit rules for all applicants, and your guests get the text in three languages.",
+    "topic": "TP53"
+  },
+  {
+    "hosted_id": "HE01",
+    "step": 3,
+    "slot": null,
+    "option_id": "TC210",
+    "choice_text": "Build housing for all workers near the harbor",
+    "tags": [
+      "labor",
+      "spending",
+      "welfare",
+      "neighborhood"
+    ],
+    "flavor": "The guests who live near the harbor compare their rents. The newest arrival among them pays the most, and has the smallest place.",
+    "commitment": [
+      {
+        "kind": "promise_hours",
+        "amount": 1,
+        "within": 48
+      }
+    ],
+    "promise_kept_text": "You ask for workers' housing near the harbor, open to all, and send your guests the rents to be charged.",
+    "topic": "TP53"
+  },
+  {
+    "hosted_id": "HE01",
+    "step": 3,
+    "slot": null,
+    "option_id": "TC211",
+    "choice_text": "Give resorts grants for cleaner snowmaking",
+    "tags": [
+      "tourism",
+      "spending",
+      "modern"
+    ],
+    "flavor": "Snowmaking means carrying fuel to the pumps in the dark, as one operator describes it. A farmer from downstream has come to hear about the water, and takes out a pencil.",
+    "commitment": [
+      {
+        "kind": "promise_hours",
+        "amount": 1,
+        "within": 48
+      }
+    ],
+    "promise_kept_text": "You propose grants for cleaner snowmaking and send your guests the standards a resort must meet.",
+    "topic": "TP56"
+  },
+  {
+    "hosted_id": "HE01",
+    "step": 3,
+    "slot": null,
+    "option_id": "TC212",
+    "choice_text": "Have resorts pay for their own green upgrades",
+    "tags": [
+      "finance",
+      "tax_cut",
+      "humble"
+    ],
+    "flavor": "A baker says nobody helped with the new oven, which uses half the gas. A lift attendant worries that the money would come out of wages.",
+    "commitment": [
+      {
+        "kind": "promise_hours",
+        "amount": 1,
+        "within": 48
+      }
+    ],
+    "promise_kept_text": "You argue that resorts should fund their own upgrades and send your guests the figures you used.",
+    "topic": "TP56"
+  },
+  {
+    "hosted_id": "HE01",
+    "step": 3,
+    "slot": null,
+    "option_id": "TC213",
+    "choice_text": "Measure the streams below the ski slopes",
+    "tags": [
+      "rural",
+      "farm",
+      "local",
+      "protect"
+    ],
+    "flavor": "In January a certain flat rock used to be under water, and an angler in the group can take you to it. A resort worker offers to help read the gauge.",
+    "commitment": [
+      {
+        "kind": "promise_hours",
+        "amount": 1,
+        "within": 48
+      }
+    ],
+    "promise_kept_text": "You ask for water gauges below the ski slopes and share the first month of readings with your guests.",
+    "topic": "TP56"
+  },
+  {
+    "hosted_id": "HE01",
+    "step": 3,
+    "slot": null,
+    "option_id": "TC214",
+    "choice_text": "Pay teachers for the overtime they record",
+    "tags": [
+      "labor",
+      "spending",
+      "family"
+    ],
+    "flavor": "A teacher on the walk moves a bag of workbooks from one shoulder to the other. A parent asks how late the teacher stays up with them.",
+    "commitment": [
+      {
+        "kind": "promise_hours",
+        "amount": 1,
+        "within": 48
+      }
+    ],
+    "promise_kept_text": "You put forward overtime pay for teachers and send your guests the sheet for recording the hours.",
+    "topic": "TP60"
+  },
+  {
+    "hosted_id": "HE01",
+    "step": 3,
+    "slot": null,
+    "option_id": "TC215",
+    "choice_text": "Cut teachers' paperwork before paying any overtime",
+    "tags": [
+      "reform",
+      "finance",
+      "humble"
+    ],
+    "flavor": "The reports due by Friday take a vice principal some time to list. The guests who mind the school budget suggest two that could go.",
+    "commitment": [
+      {
+        "kind": "promise_hours",
+        "amount": 1,
+        "within": 48
+      }
+    ],
+    "promise_kept_text": "You propose fewer school reports and send your guests the titles that would be dropped.",
+    "topic": "TP60"
+  },
+  {
+    "hosted_id": "HE01",
+    "step": 3,
+    "slot": null,
+    "option_id": "TC216",
+    "choice_text": "Give retired teachers part-time posts as tutors",
+    "tags": [
+      "family",
+      "youth",
+      "spending"
+    ],
+    "flavor": "Two afternoons a week would be about right, in the view of a retired math teacher. A pupil walking with a parent asks, quietly, if that includes fractions.",
+    "commitment": [
+      {
+        "kind": "promise_hours",
+        "amount": 1,
+        "within": 48
+      }
+    ],
+    "promise_kept_text": "You ask for tutoring posts for retired teachers, and your guests see the notice, background check included.",
+    "topic": "TP60"
+  },
+  {
+    "hosted_id": "HE01",
+    "step": 3,
+    "slot": null,
+    "option_id": "TC217",
+    "choice_text": "Give Ainu representatives seats on a joint board",
+    "tags": [
+      "heritage",
+      "reform",
+      "rural",
+      "spending"
+    ],
+    "flavor": "An Ainu guest thanks you and asks how the members would be chosen. A shopkeeper from a town below the range has the same question.",
+    "commitment": [
+      {
+        "kind": "promise_hours",
+        "amount": 1,
+        "within": 48
+      }
+    ],
+    "promise_kept_text": "You put forward a joint board for the range and send your guests the draft, seat by seat.",
+    "topic": "TP67"
+  },
+  {
+    "hosted_id": "HE01",
+    "step": 3,
+    "slot": null,
+    "option_id": "TC218",
+    "choice_text": "Keep the range under the ministry's management",
+    "tags": [
+      "humble",
+      "finance"
+    ],
+    "flavor": "One body should answer for the range, says a guest who used to work in a public office. An Ainu guest asks who would be required to reply to the council's advice.",
+    "commitment": [
+      {
+        "kind": "promise_hours",
+        "amount": 1,
+        "within": 48
+      }
+    ],
+    "promise_kept_text": "You speak for keeping the ministry in charge of the range and send your guests your full statement.",
+    "topic": "TP67"
+  },
+  {
+    "hosted_id": "HE01",
+    "step": 3,
+    "slot": null,
+    "option_id": "TC219",
+    "choice_text": "Publish the ministry's replies to Ainu council advice",
+    "tags": [
+      "reform",
+      "heritage",
+      "local"
+    ],
+    "flavor": "A guest from the range says a reply with the reasons in it would help. The others discuss how many days the ministry should have.",
+    "commitment": [
+      {
+        "kind": "promise_hours",
+        "amount": 1,
+        "within": 48
+      }
+    ],
+    "promise_kept_text": "You ask that the ministry answer the Ainu council in writing, and your guests receive the proposed rule.",
+    "topic": "TP67"
   }
 ]

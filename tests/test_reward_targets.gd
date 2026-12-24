@@ -47,7 +47,13 @@ func test_something_with_no_digits_is_unknown() -> void:
 
 func test_an_unrelated_prefix_is_unknown() -> void:
 	assert_eq(RewardTargets.kind_of("ST04"), RewardTargets.UNKNOWN)
-	assert_eq(RewardTargets.kind_of("C11"), RewardTargets.UNKNOWN)
+	assert_eq(RewardTargets.kind_of("TC11"), RewardTargets.UNKNOWN)
+	assert_eq(RewardTargets.kind_of("CA"), RewardTargets.UNKNOWN)
+
+
+## Word Kept (2026-12-24): an item can name the card it puts into the hand.
+func test_a_card_id_is_a_card() -> void:
+	assert_eq(RewardTargets.kind_of("C11"), RewardTargets.CARD)
 
 
 func test_whitespace_around_the_id_does_not_matter() -> void:

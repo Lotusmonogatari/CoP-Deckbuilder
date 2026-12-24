@@ -21,6 +21,8 @@ const SHOP_ITEM := "shop_item"
 const SEGMENT := "segment"
 const STAGE_EFFECT := "stage_effect"
 const BOOSTER_TIER := "booster_tier"
+## A one-use card an item puts into the hand mid-stage, by its Card ID (2026-12-24): a stage effect in all but its name.
+const CARD := "card"
 const UNKNOWN := ""
 
 ## A booster tier group, written "TIER:Party"/"TIER:Constituency"/
@@ -65,6 +67,8 @@ static func kind_of(target_id: String) -> String:
 		return SHOP_ITEM
 	if id.begins_with("SG") and _digits_after(id, 2):
 		return SEGMENT
+	if id.begins_with("C") and _digits_after(id, 1):
+		return CARD
 	if id.begins_with("M") and _digits_after(id, 1):
 		return MODIFIER
 	return UNKNOWN

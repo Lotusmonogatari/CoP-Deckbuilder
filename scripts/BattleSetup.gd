@@ -1029,7 +1029,7 @@ static func starter_deck() -> Array[String]:
 ## Every card, keyed by ID, for the engine to look up as they are played.
 static func card_table() -> Dictionary:
 	var table := {}
-	for card: Dictionary in DataDB.cards:
+	for card: Dictionary in DataDB.cards + DataDB.one_use_cards:
 		table[str(card.get("card_id"))] = card
 	return table
 

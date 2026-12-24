@@ -460,6 +460,12 @@ A hosted event's last step (the promises) is a pool, not a fixed list. **Event O
 
 **A light amendment (2026-12-24).** To give a bill an Amendment Debate: (1) Floor Vote Bills: Amendment Text (one sentence beginning "The amendment") and Amendment Stage; (2) Party Positions J to N for all six parties, each adding up to its seats; (3) a copy of the bill's Floor Debate row in Stages (14 turns, 3 opponents, 25 to 40); (4) in that room: 12 Opponent Cue rows (six suits, attack and gain, a line for and a line against), 36 Player Cue rows, 8 Stage Questions, and Transition Dialogue rows, one of them from `AMENDMENT` (the staff member's offer). When the room runs out of lines, the bill's own fill in. Opponents argue the amended text; a member who was against the bill may still be against it.
 
+**A text for an amended law (2026-12-24).** After Law (events, levels, Decision! scenes, Venue Lines), the ticker's condition_op and a Library document's Unlock Value take four words: `passed` (with or without the amendment), `amended`, `unamended` and `failed`. A line that is true either way stays `passed`. If the amendment makes it wrong, change it to `unamended` and add a second row with `amended`. A Library article is simpler: leave the first as `BI12 passed` and add one with `BI12 amended`; the game shows the one that fits.
+
+**A party's own words on a topic (2026-12-24).** Opponent Cues: Party ID in **Opponent ID** (`PT03`), the topic in **Bill ID**, Suit blank, one row per verb (attack, gain, block), Cue 1, and Cue 1 Side matching the party's position (Supportive `For`, Opposed `Against`, Neutral `Undecided`). Attacks argue from the proposal; gains say what "we" want. An undecided party says what is still missing. The speaker never names their own party. If a party's position changes, its lines must be rewritten: `tests/test_party_voices.gd` fails until they are.
+
+**A one-use card (2026-12-24).** A Cards row with Special `one_use` (no Tier, no XP) is given only by an item: write its Card ID in the Shop row's Grants (`C71 +1`), Use In Stage Yes, In Marketplace No.
+
 **Dates on a level (2026-12-24).** Levels columns **Seasons** and **Activation Duration** (`YY.MM.DD to YY.MM.DD`) are ready to fill; both have a note on the header. Blank means always.
 
 ## Scenes for a broken promise (2026-12-24)

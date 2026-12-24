@@ -49,6 +49,8 @@ const REQUIRED_FILES := [
 # --- Raw loaded content ----------------------------------------------------
 # Lists of dictionaries, exactly as they appear in the JSON files.
 var cards: Array = []
+## Cards no deck, collection or shop holds: an item puts one into the hand (SpecialEffects.ONE_USE).
+var one_use_cards: Array = []
 var stages: Array = []
 var suits: Array = []
 var segments: Array = []
@@ -547,7 +549,10 @@ func load_all(background: bool = false) -> void:
 ## and the rest in the function below.
 func _store_data_file(file_name: String, content: Variant) -> void:
 	match file_name:
-		"cards": cards = content
+		"cards":
+			var rows: Array = content if content is Array else []
+			cards = rows.filter(func(card: Dictionary) -> bool: return str(card.get("special", "")) != SpecialEffects.ONE_USE)
+			one_use_cards = rows.filter(func(card: Dictionary) -> bool: return str(card.get("special", "")) == SpecialEffects.ONE_USE)
 		"stages": stages = content
 		"suits":
 			suits = content
@@ -1025,7 +1030,7 @@ func _flatten_rules(raw: Variant) -> Dictionary:
 
 
 func _build_lookups() -> void:
-	_cards_by_id = _index(cards, "card_id")
+	_cards_by_id = _index(cards + one_use_cards, "card_id")
 	_cosmetic_packages_by_id = _index(cosmetic_packages, "package_id")
 	_stages_by_id = _index(stages, "stage_id")
 	_opponents_by_id = _index(opponents, "opp_id")
@@ -1643,6 +1648,19 @@ func is_amendment_room(stage_id: String) -> bool:
 	return false
 
 
+## What the members of a party say on a topic or a bill, in their party's own words (2026-12-24, Cameron): the Opponent Cues rows with that
+## Party ID in the Opponent ID cell, for this move and this side.
+func get_party_cue_lines(subject_id: String, party_id: String, verb: String, side: String) -> Array[String]:
+	ensure_heavy()
+	var key := "%s|%s|%s" % [subject_id, party_id, verb]
+	var sides: Array = _bill_opponent_cue_sides.get(key, [])
+	var lines: Array[String] = []
+	for i in sides.size():
+		if str(sides[i]) == side:
+			lines.append(str(_bill_opponent_cues[key][i]))
+	return lines
+
+
 ## True when the bill has at least one line on this side for this move in this room (the same lookup as get_bill_opponent_cue_lines()).
 func has_bill_opponent_side_lines(bill_id: String, opp_id: String, suit: String, verb: String, side: String, stage_id: String = "") -> bool:
 	return not get_bill_opponent_cue_lines(bill_id, opp_id, suit, verb, [side], false, stage_id).is_empty()
@@ -2004,7 +2022,7 @@ func _validate() -> void:
 
 ## Every card's suit and target segment, and every suit and stage in the affinity table, must exist.
 func _validate_cards_and_affinity(suit_names: Array, stage_ids: Array, segment_names: Array) -> void:
-	for card: Dictionary in cards:
+	for card: Dictionary in cards + one_use_cards:
 		var cid: String = str(card.get("card_id"))
 		if not suit_names.has(card.get("suit")):
 			errors.append("Card %s has suit '%s', which is not in suits.json" % [cid, card.get("suit")])
@@ -2370,6 +2388,8 @@ func _validate_reward_target(owner_id: String, column: String, entry: Dictionary
 			record = get_segment(target_id)
 		RewardTargets.STAGE_EFFECT:
 			return   # one of a closed list; recognising it is the whole check
+		RewardTargets.CARD:
+			record = get_card(target_id)
 		RewardTargets.BOOSTER_TIER:
 			var tier_name := target_id.substr(RewardTargets.TIER_PREFIX.length())
 			if not ["Party", "Constituency", "National", RewardTargets.TIER_ALL].has(tier_name):

@@ -415,7 +415,9 @@ func play_card(card_id: String, discard_ids: Array = []) -> Dictionary:
 	# Into the discard pile only AFTER its effects have resolved. Otherwise a
 	# card that draws could empty the deck, reshuffle, and deal the player
 	# back the very card they just played.
-	state.discard.append(card_id)
+	# A one-use card goes nowhere: it is gone.
+	if str(card.get("special", "")) != SpecialEffects.ONE_USE:
+		state.discard.append(card_id)
 
 	_keep_card_flags(effect.get("flags", {}))
 
@@ -2049,6 +2051,11 @@ func _apply_item_bonus(token: String, amount: int, now: bool) -> void:
 				state.energy_surge_turns += amount - 1
 			else:
 				state.energy_surge_turns += amount
+		_:
+			# A Card ID: that card goes straight into the hand (Word Kept).
+			if now and _cards.has(token):
+				for _copy in amount:
+					state.hand.append(token)
 
 
 ## "Turn 3 of 8" for the header.

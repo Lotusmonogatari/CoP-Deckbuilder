@@ -112,7 +112,7 @@ static func split_grants(item: Dictionary) -> Dictionary:
 		for entry: Variant in grants:
 			if not (entry is Dictionary):
 				continue
-			if RewardTargets.kind_of(RewardTargets.first_target(entry)) == RewardTargets.STAGE_EFFECT:
+			if [RewardTargets.STAGE_EFFECT, RewardTargets.CARD].has(RewardTargets.kind_of(RewardTargets.first_target(entry))):
 				stage.append(entry)
 			else:
 				meta.append(entry)

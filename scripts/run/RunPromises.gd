@@ -81,6 +81,7 @@ static func vote_cast(gs: Node, bill_id: String, choice: String, missed: bool = 
 		if how.is_empty():
 			gs.promises.erase(promise)
 			_reward_kept(gs, promise)
+			RunWordKept.give(gs, promise)
 		else:
 			_break_promise(gs, promise, how, missed)
 	gs.last_promise_line = "\n".join(lines)
@@ -98,7 +99,12 @@ static func vote_preview(gs: Node, bill_id: String, choice: String) -> String:
 static func _vote_effect_line(gs: Node, promise: Dictionary, how: String) -> String:
 	var who := promise_who(gs, promise)
 	if how.is_empty():
-		return Text.say("promises.vote_kept", {"who": who, "standing": "%+d" % Levers.whole("promise_kept_standing")})
+		var words := {"who": who, "standing": "%+d" % Levers.whole("promise_kept_standing")}
+		var item := RunWordKept.item_for(gs, promise)
+		if item.is_empty():
+			return Text.say("promises.vote_kept", words)
+		words["item"] = str(DataDB.get_shop_item(item).get("name", item))
+		return Text.say("promises.vote_kept_card", words)
 	var price := broken_price(how)
 	return Text.say("promises.vote_broken", {"who": who, "standing": "%+d" % int(price["standing"]), "reputation": "%+d" % int(price["reputation"])})
 
