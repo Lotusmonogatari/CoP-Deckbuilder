@@ -4560,3 +4560,7 @@ Four ally lines (TP42, TP43, TP45, TP46) belonged to another topic or named the 
 ## Matching ally lines for the other side (2026-12-24, Cameron)
 
 Each of the 635 ally lines marked for one side now has a counterpart for the other: 585 new **Ally Against** lines and 50 new **Ally For** lines, on the 70 topics and BI70 to BI74 (Opponent Cues OC14234 to OC14868). Each keeps the style and move of the line it answers and argues from the topic's own case for or case against. All are Claude's drafts: `design/review/ALLY_LINES_ADDED_2026-12-24.csv` lists them beside the lines they answer.
+
+## Alignment bars and the Tokyo trips: outline (2026-12-24, Cameron)
+
+Proposal only, nothing built. Cameron's spec, mock-up and content package for the international alignment bars were assessed against the code, and his four rulings recorded: an extreme's unlock starts only when its bill passes; a country pays the party only after the first visit; one international moment every three weeks; Tokyo is 4 hours each way, with the delegations moved to 18.11.19 and 19.02.18. `design/proposals/ALIGNMENT_BARS_TOKYO_OUTLINE_2026-12-24.md` outlines steps 1 to 3.

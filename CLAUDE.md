@@ -265,3 +265,4 @@ How the code is organised (autoloads, the rules-versus-screens split, the battle
 - Topic lines on the wrong side (TP64) or wrong about Yezo Heritage Party (TP69, TP70) fixed; the Labor Federation scandals only after the original law and the player's own Aye (2026-12-24, Cameron; branch `claude/clever-goodall-aagrc8`)
 - Ally lines marked by side: Ally For and Ally Against on 635 lines, so advice fits the side the player took; four misplaced ally lines reworded (2026-12-24, Cameron; branch `claude/clever-goodall-aagrc8`)
 - Matching ally lines for the other side: 635 drafts, 585 Ally Against and 50 Ally For (2026-12-24, Cameron; branch `claude/clever-goodall-aagrc8`)
+- Alignment bars and the Tokyo trips: the package assessed, four rulings, outline of steps 1 to 3 (proposal only) (2026-12-24, Cameron; branch `claude/clever-goodall-aagrc8`)
