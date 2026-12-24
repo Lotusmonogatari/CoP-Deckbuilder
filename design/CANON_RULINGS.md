@@ -295,4 +295,6 @@ The content team's package reports these as Cameron's answers: all 25 topics sta
 
 **Rulings (Cameron, 2026-12-24):** the cities open two weeks apart in this order: Tokyo, Washington, Lima, Singapore, Rome, Beijing. Each city has two gifts. The city's own character is the main one in every room there except the press rooms.
 
+**Open, for Cameron:** the names, titles and looks of the 42 new people in the cities (Area Characters tab, VEN16 to VEN57; Claude's drafts).
+
 **Wording (Cameron, 2026-12-24):** never "base towns". Say "communities that host US military bases", and never assume that the player's own district hosts one.

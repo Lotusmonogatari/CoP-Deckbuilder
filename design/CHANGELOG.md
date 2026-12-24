@@ -4625,3 +4625,7 @@ Tests: `test_trips.gd`, `test_stage_transition.gd`. The workbook changes: `tools
 - **The guide:** how many people a city needs and how to write them (`design/CONTENT_GUIDE.md`, "A city abroad"). The seven new Area Characters for each city are asked for in `design/proposals/five_regions_2026-12-24/README.md`, with their IDs reserved (VEN16 to VEN57).
 
 All new wording is Claude's draft. Scripts: `tools/workbook/archive/city_second_visits_2026-12-24.py`, `city_visitors_2026-12-24.py`. Tests: `test_trips.gd`, `test_offices_content.gd`.
+
+## Forty-two people for the cities abroad (2026-12-24, Cameron)
+
+Seven new Area Characters for each city, Tokyo too (VEN16 to VEN57), so each has eight. Names, Japanese names, titles and looks are Claude's drafts for Cameron to approve; nobody shares a name with anyone already in the game. A person with no picture stays hidden from players, so nothing shows until the art exists. They speak the overheard lines already written. Script: `tools/workbook/archive/city_people_2026-12-24.py`.
