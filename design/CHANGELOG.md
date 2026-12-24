@@ -4511,3 +4511,16 @@ Found: eight written law articles (LD170 to LD177) are hidden because their Note
 ## Expansion plan (2026-12-24, proposal only)
 
 `design/proposals/EXPANSION_PLAN_2026-12-24.md`: how far each recent piece reaches, and six waves to take the rest to all content (broken-promise scenes, tour topics, promised votes from visitors, party positions on topics, amendments for more bills, dates). Nothing built; five decisions wait for Cameron.
+
+## Expansion waves 1 to 6 (2026-12-24, Cameron)
+
+| Wave | What changed |
+|---|---|
+| 1. Broken promises | 12 more scenes (EV159 to EV170): seven in all for late work, three for each other kind, none repeated until all are seen. Eight event and visitor promises that named nobody now name the organization they are owed to, so breaking them is answered. Denying a promise is a Scandal!. |
+| 2. Tour topics | 126 new answers for 42 topics (three each): 48 of the 70 topics can now come up on the tour. The other 22 have no tour answers yet. |
+| 3. Promised votes | Visitors ask for a vote on the bill of the level. 51 older answers and 22 "Will you stand behind ...?" answers became promised votes, and 31 new questions were written. Several people can hold a promise on one bill; the one vote settles them all. |
+| 4. Parties on topics | Each party stands somewhere on each of the 70 topics. The leaders show it, unattached members argue it, and picking a side moves Party support by 1. |
+| 5. Amendments | 68 bills (BI01 to BI50, BI53 to BI70) have a light Amendment Debate (rooms ST685 to ST752), amended seats and party lines. No bill changes between passing and failing. |
+| 6. Dates | Seasons and Activation Duration on the Levels tab are ready for Cameron, with header notes. No dates filled. |
+
+All text is Claude's draft. `design/review/EXPANSION_REVIEW_2026-12-24.md` has the amended votes with the large swings, the open points in the amendment sentences, the party positions with the guesses marked, and 56 tensions inside parties. Rulings recorded in `CANON_RULINGS.md` section 16. Balance: `Visitor: Vote Question Chance`, `Lean: Topic Party Support Delta`.

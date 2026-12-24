@@ -232,3 +232,8 @@ Cameron approved items 1 to 5 of the BI53 to BI68 Canon Questions workbook ("1-5
 ## 15. What to call the government (Cameron, 2026-12-24)
 
 Do not write "the state" for the government of Yezo. Write **"the national government"** or **"the government of Yezo"** ("the government" on a second mention; "government-paid", "a national fund"). It stays only where it means something else: "head of state", "symbol of the state", "separation of religion and state", "a police state", "a state of mind". The export warns about it.
+
+## 16. Two party positions that look inconsistent and are not (Cameron, 2026-12-24)
+
+- **Country Initiative (PT06)** opposes public spending, with an exception: **care, family and harbor spending**. Its support for BI32, BI47, BI67, BI71, BI73 and BI74 stands on that. (BI45, university research funding, is not plainly covered: open.)
+- **Keizaijiyuutou (PT05)** opposes wiretaps (BI16) because they are **intrusive**; facial-recognition cameras (BI48) and emergency decrees (BI18) are **passive**, so it can back those.

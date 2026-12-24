@@ -64,7 +64,7 @@ You are the sole programmer on a solo-developer mobile game. The designer (Camer
 
 ## 6. Data contract
 
-`design/Game_Workbook.xlsx` is exported by `tools/export_data.py` into `data/*.json`; the exporter maps each tab (some outputs are objects or nested structures) and validates cross-references, wording and ID ranges. `DataDB` loads every file, validates it again, and prints a readable error report. The current snapshot (2026-12-23): 217 levels, 681 stages, 32 organizations, 53 backings, 70 cards, 159 opponents, 6 parties, 74 floor-vote bills (BI01 to BI74), 221 visitors (1,413 visitor questions), 146 events, 44 shop items, 24 staff, 64 staff tasks, 180 bill components, 9 cosmetic packages, 34 Decision! scenes, 253 Area Characters, 92 venue milestones, 177 Library documents, 151 Law Effects rows, about 2,000 Text rows, and tens of thousands of cue and transition lines (`design/NEW_CHAT_STARTUP.md` keeps the current counts).
+`design/Game_Workbook.xlsx` is exported by `tools/export_data.py` into `data/*.json`; the exporter maps each tab (some outputs are objects or nested structures) and validates cross-references, wording and ID ranges. `DataDB` loads every file, validates it again, and prints a readable error report. The current snapshot (2026-12-24): 217 levels, 749 stages, 32 organizations, 53 backings, 70 cards, 159 opponents, 6 parties, 74 floor-vote bills (BI01 to BI74), 221 visitors (1,444 visitor questions), 162 events, 44 shop items, 24 staff, 64 staff tasks, 180 bill components, 9 cosmetic packages, 34 Decision! scenes, 253 Area Characters, 92 venue milestones, 177 Library documents, 151 Law Effects rows, about 2,000 Text rows, and tens of thousands of cue and transition lines (`design/NEW_CHAT_STARTUP.md` keeps the current counts).
 
 | Group | Files (`data/`) |
 |---|---|
@@ -260,3 +260,4 @@ How the code is organised (autoloads, the rules-versus-screens split, the battle
 - Stance screen with party leaders, Staff Assignment Outcomes, "the" before names, law records in the Library, dinner promises as votes, tour promises as topics, scenes for broken promises (2026-12-24, Cameron; branch `claude/clever-goodall-aagrc8`)
 - "The national government" instead of "the state", donations for broken promises, event hours shown once, LD170 to LD177 shown (2026-12-24, Cameron; branch `claude/clever-goodall-aagrc8`)
 - Expansion plan: six waves to take the recent work to all content (proposal only) (2026-12-24, Cameron; branch `claude/clever-goodall-aagrc8`)
+- Expansion waves 1 to 6: 12 broken-promise scenes, tour answers for 48 topics, visitors who ask for a vote, party positions on 70 topics, light amendments for 68 bills, date columns ready (2026-12-24, Cameron; branch `claude/clever-goodall-aagrc8`)
