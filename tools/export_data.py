@@ -3531,9 +3531,11 @@ def validate(data, report):
             report.warn("opponent_cues", f"{cue_id} has no cue lines written")
         for i in range(1, 6):
             side = cue.get(f"cue_{i}_side")
-            if side not in (None, "", "For", "Against", "Ally", "Undecided"):
+            if side not in (None, "", "For", "Against", "Ally", "Ally For", "Ally Against", "Undecided"):
                 report.error("opponent_cues",
-                             f"{cue_id} Cue {i} Side is '{side}': it must be For, Against, Ally, Undecided or blank")
+                             f"{cue_id} Cue {i} Side is '{side}': it must be For, Against, Ally, Ally For, Ally Against, Undecided or blank")
+            elif side in ("Ally For", "Ally Against") and not cue.get("bill_ids"):
+                report.error("opponent_cues", f"{cue_id} Cue {i} Side is '{side}', which needs a Bill ID: with none, an ally's line is shared by every bill")
         for sid in cue.get("stage_ids") or []:
             if sid not in stage_ids:
                 report.error("opponent_cues",

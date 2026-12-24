@@ -7,6 +7,7 @@ extends RefCounted
 ## or blank = Neutral). An opponent may always say Neutral lines. Facing a
 ## player on the other side of the bill (or with no lean), they add their
 ## argued side's lines; facing a player on their own side, they add Ally lines
+## (plain ones, and those marked for that side: Ally For or Ally Against)
 ## instead (sides()). Their argued side is:
 ##   - a party leader: their party's own position (Supportive = For,
 ##     Opposed = Against, Neutral = none);
@@ -25,9 +26,15 @@ const AGAINST := "Against"
 const NEUTRAL := "Neutral"
 ## A demanding ally's line: pushes a player who is on the speaker's own side.
 const ALLY := "Ally"
+## An ally's line that fits only one side (2026-12-24, Cameron): "Paint the locked clinic door" is no help to a player arguing against the
+## clinic hours. A plain Ally line fits either side.
+const ALLY_FOR := "Ally For"
+const ALLY_AGAINST := "Ally Against"
 ## An undecided member's line (2026-12-08, Cameron): bargaining, a divided district, demands for the missing figure. Said by members whose party
 ## is Neutral on the bill and by members whose own roll comes out Abstain (is_undecided()).
 const UNDECIDED := "Undecided"
+## Every value a Side cell may hold (blank = NEUTRAL).
+const SIDES := [FOR, AGAINST, ALLY, ALLY_FOR, ALLY_AGAINST, UNDECIDED]
 
 
 ## The sides this opponent may argue on this bill: always NEUTRAL, plus FOR or
@@ -47,7 +54,11 @@ static func sides(opponent: Dictionary, bill: Dictionary, parties: Array,
 	var argued := argued_side(opponent, bill, parties, stakeholder_sides, split_percent)
 	if argued.is_empty():
 		return out
-	out.append(ALLY if argued == player_side else argued)
+	if argued != player_side:
+		out.append(argued)
+		return out
+	out.append(ALLY)
+	out.append(ALLY_FOR if argued == FOR else ALLY_AGAINST)
 	return out
 
 

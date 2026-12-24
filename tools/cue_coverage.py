@@ -78,6 +78,8 @@ class World:
                 if not row.get(f"cue_{i}"):
                     continue
                 side = row.get(f"cue_{i}_side") or NEUTRAL
+                if side.startswith(ALLY):   # Ally For and Ally Against count as an ally's line
+                    side = ALLY
                 for scope in scopes:
                     self.have[(scope, row["suit"], row["verb"])][side] += 1
         self.seatable = collections.defaultdict(list)

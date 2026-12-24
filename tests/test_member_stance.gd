@@ -31,8 +31,8 @@ func test_the_players_own_side_decides_argued_or_ally_lines() -> void:
 	var blue := {"opp_id": "OP06", "party": "Blue"}
 	assert_eq(MemberStance.sides(red, bill, PARTIES, {}, 30, "Against"), ["Neutral", "For"])
 	assert_eq(MemberStance.sides(blue, bill, PARTIES, {}, 30, "For"), ["Neutral", "Against"])
-	assert_eq(MemberStance.sides(red, bill, PARTIES, {}, 30, "For"), ["Neutral", "Ally"])
-	assert_eq(MemberStance.sides(blue, bill, PARTIES, {}, 30, "Against"), ["Neutral", "Ally"])
+	assert_eq(MemberStance.sides(red, bill, PARTIES, {}, 30, "For"), ["Neutral", "Ally", "Ally For"])
+	assert_eq(MemberStance.sides(blue, bill, PARTIES, {}, 30, "Against"), ["Neutral", "Ally", "Ally Against"])
 	assert_eq(MemberStance.player_side_for("Support"), "For")
 	assert_eq(MemberStance.player_side_for("Oppose"), "Against")
 	assert_eq(MemberStance.player_side_for(""), "")
@@ -119,10 +119,44 @@ func test_no_one_in_a_bill_room_contradicts_their_side() -> void:
 								var side := str(side_of.get("%s|%s" % [bill_id, line], "Neutral"))
 								var wrong: bool = side == opposite.get(argued, "") \
 									or (argued.is_empty() and side != "Neutral") \
-									or (ally and side not in ["Neutral", "Ally"]) \
-									or (not ally and side == "Ally")
+									or (ally and side not in ["Neutral", "Ally", "Ally " + argued]) \
+									or (not ally and side.begins_with("Ally"))
 								if wrong:
 									bad.append("%s %s (%s, player %s) says %s line: %s"
 										% [bill_id, opponent["opp_id"], argued, player_side, side, line])
 	assert_gt(checked, 1000, "the audit looked at real lines")
 	assert_eq(bad.slice(0, 5), [] as Array[String])
+
+
+## An ally's advice fits the player's side (2026-12-24, Cameron): on every topic, whichever side the player took, no line marked for the other
+## side is offered, and the ally always has something to say.
+func test_an_ally_never_advises_the_other_side_of_a_topic() -> void:
+	var saved := GameState.to_save()
+	GameState.start_new_run("PC01")
+	var marked := {}
+	for row: Dictionary in DataDB.opponent_cues:
+		for i in range(1, 6):
+			var side := str(row.get("cue_%d_side" % i, ""))
+			if side == MemberStance.ALLY_FOR or side == MemberStance.ALLY_AGAINST:
+				for subject: String in row["bill_ids"]:
+					marked["%s|%s" % [subject, row["cue_%d" % i]]] = side
+	assert_false(marked.is_empty())
+	var allies := 0
+	for topic_id: String in DataDB.topics:
+		for lean: String in ["Support", "Oppose"]:
+			GameState.bill_stance = {"bill_id": topic_id, "lean": lean}
+			GameState.opponent_lines_said = {}
+			var player_side := MemberStance.player_side_for(lean)
+			var other := MemberStance.ALLY_AGAINST if player_side == MemberStance.FOR else MemberStance.ALLY_FOR
+			for party: Dictionary in DataDB.parties:
+				var leader := DataDB.get_opponent(str(party.get("leader_opp_id", "")))
+				if leader.is_empty() or MemberStance.argued_side(leader, DataDB.topics[topic_id], DataDB.parties, {}, 30) != player_side:
+					continue
+				allies += 1
+				for verb: String in ["attack", "gain", "block"]:
+					for turn in range(1, 5):
+						var text := str(OpponentCues.for_move(leader, verb, "", turn, turn / 5.0, 0.5, topic_id)["text"])
+						assert_false(text.is_empty(), "%s %s %s" % [topic_id, lean, verb])
+						assert_ne(str(marked.get("%s|%s" % [topic_id, text], "")), other, "%s %s: %s" % [topic_id, lean, text])
+	assert_gt(allies, 0)
+	GameState.load_save(saved)
