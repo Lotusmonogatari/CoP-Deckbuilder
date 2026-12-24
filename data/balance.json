@@ -515,5 +515,7 @@
   "promise_donation_highest": 350000,
   "promise_donation_step": 50000,
   "promise_donation_standing": 5,
+  "visitor_vote_question_chance": 60,
+  "lean_topic_party_support_delta": 1,
   "xp_tiers": {}
 }

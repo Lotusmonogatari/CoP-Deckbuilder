@@ -8,7 +8,33 @@
     "case_for": "Bears at the edge of town are a danger now; a regulated cull is the quickest way to protect residents.",
     "case_against": "A cull is cruel and short-lived; fences, patrols and food management fix the cause.",
     "who_gains": "Residents near the forest edge; farmers; mayors who want a clear tool.",
-    "who_pays": "Wildlife groups; taxpayers who fund the permits; the bears."
+    "who_pays": "Wildlife groups; taxpayers who fund the permits; the bears.",
+    "positions": [
+      {
+        "party_id": "PT01",
+        "disposition": "Opposed"
+      },
+      {
+        "party_id": "PT02",
+        "disposition": "Neutral"
+      },
+      {
+        "party_id": "PT03",
+        "disposition": "Supportive"
+      },
+      {
+        "party_id": "PT04",
+        "disposition": "Supportive"
+      },
+      {
+        "party_id": "PT05",
+        "disposition": "Neutral"
+      },
+      {
+        "party_id": "PT06",
+        "disposition": "Supportive"
+      }
+    ]
   },
   {
     "topic_id": "TP06",
@@ -19,7 +45,33 @@
     "case_for": "The ministry says the idea is one of many it is weighing. Exploring it in the open, with communities at the table, costs nothing and may speed honest building.",
     "case_against": "Letting developers pay for speed puts permits up for sale. The idea should be condemned now, before it becomes policy.",
     "who_gains": "Builders who wait months for permits; towns that want housing built.",
-    "who_pays": "Ordinary applicants who wait behind those who pay; neighbors with no seat at the table."
+    "who_pays": "Ordinary applicants who wait behind those who pay; neighbors with no seat at the table.",
+    "positions": [
+      {
+        "party_id": "PT01",
+        "disposition": "Opposed"
+      },
+      {
+        "party_id": "PT02",
+        "disposition": "Opposed"
+      },
+      {
+        "party_id": "PT03",
+        "disposition": "Neutral"
+      },
+      {
+        "party_id": "PT04",
+        "disposition": "Supportive"
+      },
+      {
+        "party_id": "PT05",
+        "disposition": "Supportive"
+      },
+      {
+        "party_id": "PT06",
+        "disposition": "Supportive"
+      }
+    ]
   },
   {
     "topic_id": "TP02",
@@ -30,7 +82,33 @@
     "case_for": "Parks are the one place children can play near home; posted quiet hours would push them indoors.",
     "case_against": "Seniors who live beside a park need rest, and quiet hours are a modest, fair limit.",
     "who_gains": "Families with young children; students who use parks to meet.",
-    "who_pays": "Nearby seniors, who lose their quiet afternoons."
+    "who_pays": "Nearby seniors, who lose their quiet afternoons.",
+    "positions": [
+      {
+        "party_id": "PT01",
+        "disposition": "Opposed"
+      },
+      {
+        "party_id": "PT02",
+        "disposition": "Neutral"
+      },
+      {
+        "party_id": "PT03",
+        "disposition": "Supportive"
+      },
+      {
+        "party_id": "PT04",
+        "disposition": "Neutral"
+      },
+      {
+        "party_id": "PT05",
+        "disposition": "Supportive"
+      },
+      {
+        "party_id": "PT06",
+        "disposition": "Opposed"
+      }
+    ]
   },
   {
     "topic_id": "TP03",
@@ -41,7 +119,33 @@
     "case_for": "Buying local timber keeps mills, forest jobs and rural towns alive.",
     "case_against": "Preferring domestic timber raises building costs for everyone and shuts out cheaper supply.",
     "who_gains": "Forest towns, mills and loggers.",
-    "who_pays": "Builders and buyers who pay more for lumber."
+    "who_pays": "Builders and buyers who pay more for lumber.",
+    "positions": [
+      {
+        "party_id": "PT01",
+        "disposition": "Neutral"
+      },
+      {
+        "party_id": "PT02",
+        "disposition": "Supportive"
+      },
+      {
+        "party_id": "PT03",
+        "disposition": "Supportive"
+      },
+      {
+        "party_id": "PT04",
+        "disposition": "Supportive"
+      },
+      {
+        "party_id": "PT05",
+        "disposition": "Opposed"
+      },
+      {
+        "party_id": "PT06",
+        "disposition": "Supportive"
+      }
+    ]
   },
   {
     "topic_id": "TP04",
@@ -52,7 +156,33 @@
     "case_for": "Games are a growing export and a first job for young creators; public support helps studios stay in Yezo.",
     "case_against": "Public money for a private industry is a gamble, and the studios that need it least ask for it first.",
     "who_gains": "Studios, young developers and students.",
-    "who_pays": "Taxpayers who fund the support."
+    "who_pays": "Taxpayers who fund the support.",
+    "positions": [
+      {
+        "party_id": "PT01",
+        "disposition": "Neutral"
+      },
+      {
+        "party_id": "PT02",
+        "disposition": "Opposed"
+      },
+      {
+        "party_id": "PT03",
+        "disposition": "Neutral"
+      },
+      {
+        "party_id": "PT04",
+        "disposition": "Supportive"
+      },
+      {
+        "party_id": "PT05",
+        "disposition": "Supportive"
+      },
+      {
+        "party_id": "PT06",
+        "disposition": "Opposed"
+      }
+    ]
   },
   {
     "topic_id": "TP05",
@@ -63,7 +193,33 @@
     "case_for": "Farmers lose crops every season; they need prompt compensation and the right to manage the animals that eat them.",
     "case_against": "Wider culls and payouts treat wildlife as a pest and put the cost on the public.",
     "who_gains": "Farm households.",
-    "who_pays": "Taxpayers and wildlife."
+    "who_pays": "Taxpayers and wildlife.",
+    "positions": [
+      {
+        "party_id": "PT01",
+        "disposition": "Neutral"
+      },
+      {
+        "party_id": "PT02",
+        "disposition": "Supportive"
+      },
+      {
+        "party_id": "PT03",
+        "disposition": "Supportive"
+      },
+      {
+        "party_id": "PT04",
+        "disposition": "Supportive"
+      },
+      {
+        "party_id": "PT05",
+        "disposition": "Opposed"
+      },
+      {
+        "party_id": "PT06",
+        "disposition": "Neutral"
+      }
+    ]
   },
   {
     "topic_id": "TP07",
@@ -74,7 +230,33 @@
     "case_for": "Orchards are aging out; support for successors and export markets keeps a signature crop alive.",
     "case_against": "Subsidies to growers raise taxes and may not change who takes over a farm.",
     "who_gains": "Orchard families and rural towns.",
-    "who_pays": "Taxpayers and shoppers who pay for the support."
+    "who_pays": "Taxpayers and shoppers who pay for the support.",
+    "positions": [
+      {
+        "party_id": "PT01",
+        "disposition": "Supportive"
+      },
+      {
+        "party_id": "PT02",
+        "disposition": "Supportive"
+      },
+      {
+        "party_id": "PT03",
+        "disposition": "Supportive"
+      },
+      {
+        "party_id": "PT04",
+        "disposition": "Supportive"
+      },
+      {
+        "party_id": "PT05",
+        "disposition": "Neutral"
+      },
+      {
+        "party_id": "PT06",
+        "disposition": "Opposed"
+      }
+    ]
   },
   {
     "topic_id": "TP08",
@@ -85,7 +267,33 @@
     "case_for": "A bigger port brings ships, trade and jobs that the whole region needs.",
     "case_against": "The expansion crowds out fishing, noise and traffic fall on the town, and the coastline is changed for good.",
     "who_gains": "Shippers, port workers and the businesses that serve them.",
-    "who_pays": "Fishers and neighbors who live beside the port."
+    "who_pays": "Fishers and neighbors who live beside the port.",
+    "positions": [
+      {
+        "party_id": "PT01",
+        "disposition": "Opposed"
+      },
+      {
+        "party_id": "PT02",
+        "disposition": "Opposed"
+      },
+      {
+        "party_id": "PT03",
+        "disposition": "Neutral"
+      },
+      {
+        "party_id": "PT04",
+        "disposition": "Neutral"
+      },
+      {
+        "party_id": "PT05",
+        "disposition": "Supportive"
+      },
+      {
+        "party_id": "PT06",
+        "disposition": "Supportive"
+      }
+    ]
   },
   {
     "topic_id": "TP09",
@@ -96,7 +304,33 @@
     "case_for": "Skiing fills inns and shops through the winter; upgrades keep resorts competitive.",
     "case_against": "Resorts are private businesses and a warming climate makes the support a poor long-term bet.",
     "who_gains": "Resort towns, inns and seasonal workers.",
-    "who_pays": "Taxpayers and the climate."
+    "who_pays": "Taxpayers and the climate.",
+    "positions": [
+      {
+        "party_id": "PT01",
+        "disposition": "Opposed"
+      },
+      {
+        "party_id": "PT02",
+        "disposition": "Neutral"
+      },
+      {
+        "party_id": "PT03",
+        "disposition": "Supportive"
+      },
+      {
+        "party_id": "PT04",
+        "disposition": "Supportive"
+      },
+      {
+        "party_id": "PT05",
+        "disposition": "Neutral"
+      },
+      {
+        "party_id": "PT06",
+        "disposition": "Neutral"
+      }
+    ]
   },
   {
     "topic_id": "TP10",
@@ -107,7 +341,33 @@
     "case_for": "Inns built the springs' reputation and their water rights should stay with them.",
     "case_against": "The springs are a shared resource; wells that run dry hurt neighbors and farms.",
     "who_gains": "Established inns and their workers.",
-    "who_pays": "Neighbors and farmers who share the water table."
+    "who_pays": "Neighbors and farmers who share the water table.",
+    "positions": [
+      {
+        "party_id": "PT01",
+        "disposition": "Opposed"
+      },
+      {
+        "party_id": "PT02",
+        "disposition": "Opposed"
+      },
+      {
+        "party_id": "PT03",
+        "disposition": "Opposed"
+      },
+      {
+        "party_id": "PT04",
+        "disposition": "Neutral"
+      },
+      {
+        "party_id": "PT05",
+        "disposition": "Supportive"
+      },
+      {
+        "party_id": "PT06",
+        "disposition": "Supportive"
+      }
+    ]
   },
   {
     "topic_id": "TP11",
@@ -118,7 +378,33 @@
     "case_for": "Old shopping streets give a town its life; limits on big stores keep small merchants in business.",
     "case_against": "Limits raise prices and protect owners from competition that shoppers benefit from.",
     "who_gains": "Small merchants and the streets around them.",
-    "who_pays": "Shoppers who pay more and big retailers."
+    "who_pays": "Shoppers who pay more and big retailers.",
+    "positions": [
+      {
+        "party_id": "PT01",
+        "disposition": "Supportive"
+      },
+      {
+        "party_id": "PT02",
+        "disposition": "Supportive"
+      },
+      {
+        "party_id": "PT03",
+        "disposition": "Supportive"
+      },
+      {
+        "party_id": "PT04",
+        "disposition": "Supportive"
+      },
+      {
+        "party_id": "PT05",
+        "disposition": "Opposed"
+      },
+      {
+        "party_id": "PT06",
+        "disposition": "Supportive"
+      }
+    ]
   },
   {
     "topic_id": "TP12",
@@ -129,7 +415,33 @@
     "case_for": "Rents near campuses have outrun student budgets; public help keeps study within reach.",
     "case_against": "Rent aid mostly lifts rents and public housing is expensive; the market and landlords should respond.",
     "who_gains": "Students and families with a student at university.",
-    "who_pays": "Taxpayers and landlords who face limits."
+    "who_pays": "Taxpayers and landlords who face limits.",
+    "positions": [
+      {
+        "party_id": "PT01",
+        "disposition": "Supportive"
+      },
+      {
+        "party_id": "PT02",
+        "disposition": "Neutral"
+      },
+      {
+        "party_id": "PT03",
+        "disposition": "Supportive"
+      },
+      {
+        "party_id": "PT04",
+        "disposition": "Neutral"
+      },
+      {
+        "party_id": "PT05",
+        "disposition": "Opposed"
+      },
+      {
+        "party_id": "PT06",
+        "disposition": "Opposed"
+      }
+    ]
   },
   {
     "topic_id": "TP13",
@@ -140,7 +452,33 @@
     "case_for": "A free lunch ends hunger at school and removes any stigma for children who need help.",
     "case_against": "Universal lunches cost the public a great deal and spend on families that can pay.",
     "who_gains": "Children, parents and school staff.",
-    "who_pays": "Taxpayers and town budgets that share the cost."
+    "who_pays": "Taxpayers and town budgets that share the cost.",
+    "positions": [
+      {
+        "party_id": "PT01",
+        "disposition": "Supportive"
+      },
+      {
+        "party_id": "PT02",
+        "disposition": "Supportive"
+      },
+      {
+        "party_id": "PT03",
+        "disposition": "Supportive"
+      },
+      {
+        "party_id": "PT04",
+        "disposition": "Supportive"
+      },
+      {
+        "party_id": "PT05",
+        "disposition": "Opposed"
+      },
+      {
+        "party_id": "PT06",
+        "disposition": "Neutral"
+      }
+    ]
   },
   {
     "topic_id": "TP14",
@@ -151,7 +489,33 @@
     "case_for": "Small breweries carry a craft tradition and local rice markets; tax relief keeps them going.",
     "case_against": "A tax break for one trade is unfair to others and costs revenue.",
     "who_gains": "Brewers and the farmers who sell them rice.",
-    "who_pays": "Taxpayers and other trades that receive no break."
+    "who_pays": "Taxpayers and other trades that receive no break.",
+    "positions": [
+      {
+        "party_id": "PT01",
+        "disposition": "Neutral"
+      },
+      {
+        "party_id": "PT02",
+        "disposition": "Opposed"
+      },
+      {
+        "party_id": "PT03",
+        "disposition": "Supportive"
+      },
+      {
+        "party_id": "PT04",
+        "disposition": "Neutral"
+      },
+      {
+        "party_id": "PT05",
+        "disposition": "Supportive"
+      },
+      {
+        "party_id": "PT06",
+        "disposition": "Supportive"
+      }
+    ]
   },
   {
     "topic_id": "TP15",
@@ -162,7 +526,33 @@
     "case_for": "Car plants employ thousands; support keeps skills and supply chains in Yezo.",
     "case_against": "Subsidies keep an old industry alive at consumers' expense and slow the move to better products.",
     "who_gains": "Plant workers, parts makers and the towns around the plants.",
-    "who_pays": "Car buyers and taxpayers."
+    "who_pays": "Car buyers and taxpayers.",
+    "positions": [
+      {
+        "party_id": "PT01",
+        "disposition": "Opposed"
+      },
+      {
+        "party_id": "PT02",
+        "disposition": "Neutral"
+      },
+      {
+        "party_id": "PT03",
+        "disposition": "Opposed"
+      },
+      {
+        "party_id": "PT04",
+        "disposition": "Opposed"
+      },
+      {
+        "party_id": "PT05",
+        "disposition": "Opposed"
+      },
+      {
+        "party_id": "PT06",
+        "disposition": "Supportive"
+      }
+    ]
   },
   {
     "topic_id": "TP16",
@@ -173,7 +563,33 @@
     "case_for": "The festival carries a community's identity; public money keeps it as it has always been.",
     "case_against": "The festival must change to survive, and public money should not freeze it.",
     "who_gains": "Shrines, festival groups and the families who carry the floats.",
-    "who_pays": "Taxpayers and the festival's newer participants who want change."
+    "who_pays": "Taxpayers and the festival's newer participants who want change.",
+    "positions": [
+      {
+        "party_id": "PT01",
+        "disposition": "Supportive"
+      },
+      {
+        "party_id": "PT02",
+        "disposition": "Neutral"
+      },
+      {
+        "party_id": "PT03",
+        "disposition": "Supportive"
+      },
+      {
+        "party_id": "PT04",
+        "disposition": "Neutral"
+      },
+      {
+        "party_id": "PT05",
+        "disposition": "Opposed"
+      },
+      {
+        "party_id": "PT06",
+        "disposition": "Neutral"
+      }
+    ]
   },
   {
     "topic_id": "TP17",
@@ -184,7 +600,33 @@
     "case_for": "Open data lets voters and reporters see how members vote and spend, and holds everyone to account.",
     "case_against": "Raw data can be misread and used against members, and it costs the Assembly staff time to clean and publish.",
     "who_gains": "Voters, reporters and researchers.",
-    "who_pays": "Members who prefer less scrutiny; the Assembly's staff time."
+    "who_pays": "Members who prefer less scrutiny; the Assembly's staff time.",
+    "positions": [
+      {
+        "party_id": "PT01",
+        "disposition": "Supportive"
+      },
+      {
+        "party_id": "PT02",
+        "disposition": "Neutral"
+      },
+      {
+        "party_id": "PT03",
+        "disposition": "Supportive"
+      },
+      {
+        "party_id": "PT04",
+        "disposition": "Supportive"
+      },
+      {
+        "party_id": "PT05",
+        "disposition": "Opposed"
+      },
+      {
+        "party_id": "PT06",
+        "disposition": "Opposed"
+      }
+    ]
   },
   {
     "topic_id": "TP18",
@@ -195,7 +637,33 @@
     "case_for": "Remote workers bring income and young families to shrinking towns.",
     "case_against": "Subsidies attract few workers and the money would do more good in schools, clinics and buses.",
     "who_gains": "Rural towns and people who can work from anywhere.",
-    "who_pays": "Taxpayers and the commuter and city businesses that lose out."
+    "who_pays": "Taxpayers and the commuter and city businesses that lose out.",
+    "positions": [
+      {
+        "party_id": "PT01",
+        "disposition": "Neutral"
+      },
+      {
+        "party_id": "PT02",
+        "disposition": "Supportive"
+      },
+      {
+        "party_id": "PT03",
+        "disposition": "Supportive"
+      },
+      {
+        "party_id": "PT04",
+        "disposition": "Supportive"
+      },
+      {
+        "party_id": "PT05",
+        "disposition": "Opposed"
+      },
+      {
+        "party_id": "PT06",
+        "disposition": "Opposed"
+      }
+    ]
   },
   {
     "topic_id": "TP19",
@@ -206,7 +674,33 @@
     "case_for": "Walkers spend more and linger; a car-free street makes the town center a place people want to be.",
     "case_against": "Closing the street cuts deliveries and customers who drive, and pushes traffic into side streets.",
     "who_gains": "Shops that depend on foot traffic; residents who want quiet.",
-    "who_pays": "Drivers, delivery firms and merchants who rely on cars."
+    "who_pays": "Drivers, delivery firms and merchants who rely on cars.",
+    "positions": [
+      {
+        "party_id": "PT01",
+        "disposition": "Supportive"
+      },
+      {
+        "party_id": "PT02",
+        "disposition": "Neutral"
+      },
+      {
+        "party_id": "PT03",
+        "disposition": "Neutral"
+      },
+      {
+        "party_id": "PT04",
+        "disposition": "Neutral"
+      },
+      {
+        "party_id": "PT05",
+        "disposition": "Opposed"
+      },
+      {
+        "party_id": "PT06",
+        "disposition": "Opposed"
+      }
+    ]
   },
   {
     "topic_id": "TP20",
@@ -217,7 +711,33 @@
     "case_for": "Digital filing is faster and cheaper; towns can serve more people with fewer staff.",
     "case_against": "Many residents, especially older ones, rely on paper and counter service; going online leaves them behind.",
     "who_gains": "Residents who like convenience; town budgets.",
-    "who_pays": "Residents who cannot use the system; the town clerks."
+    "who_pays": "Residents who cannot use the system; the town clerks.",
+    "positions": [
+      {
+        "party_id": "PT01",
+        "disposition": "Neutral"
+      },
+      {
+        "party_id": "PT02",
+        "disposition": "Opposed"
+      },
+      {
+        "party_id": "PT03",
+        "disposition": "Opposed"
+      },
+      {
+        "party_id": "PT04",
+        "disposition": "Supportive"
+      },
+      {
+        "party_id": "PT05",
+        "disposition": "Supportive"
+      },
+      {
+        "party_id": "PT06",
+        "disposition": "Neutral"
+      }
+    ]
   },
   {
     "topic_id": "TP21",
@@ -228,7 +748,33 @@
     "case_for": "Unpaid internships favor families who can afford to work for nothing; pay opens careers to everyone.",
     "case_against": "Small firms cannot afford to pay interns and will offer fewer places, leaving students with nothing.",
     "who_gains": "Students and families who cannot support unpaid work.",
-    "who_pays": "Small employers who may offer fewer internships."
+    "who_pays": "Small employers who may offer fewer internships.",
+    "positions": [
+      {
+        "party_id": "PT01",
+        "disposition": "Supportive"
+      },
+      {
+        "party_id": "PT02",
+        "disposition": "Supportive"
+      },
+      {
+        "party_id": "PT03",
+        "disposition": "Neutral"
+      },
+      {
+        "party_id": "PT04",
+        "disposition": "Neutral"
+      },
+      {
+        "party_id": "PT05",
+        "disposition": "Opposed"
+      },
+      {
+        "party_id": "PT06",
+        "disposition": "Opposed"
+      }
+    ]
   },
   {
     "topic_id": "TP22",
@@ -239,7 +785,33 @@
     "case_for": "A shared park brings generations together and makes one good park out of two thin ones.",
     "case_against": "Seniors need quiet and children need space; mixing them costs more in fixes than separate areas would.",
     "who_gains": "Families, children and older residents who want company.",
-    "who_pays": "Neighbors who want quiet; taxpayers who pay for redesign."
+    "who_pays": "Neighbors who want quiet; taxpayers who pay for redesign.",
+    "positions": [
+      {
+        "party_id": "PT01",
+        "disposition": "Supportive"
+      },
+      {
+        "party_id": "PT02",
+        "disposition": "Supportive"
+      },
+      {
+        "party_id": "PT03",
+        "disposition": "Supportive"
+      },
+      {
+        "party_id": "PT04",
+        "disposition": "Neutral"
+      },
+      {
+        "party_id": "PT05",
+        "disposition": "Neutral"
+      },
+      {
+        "party_id": "PT06",
+        "disposition": "Opposed"
+      }
+    ]
   },
   {
     "topic_id": "TP23",
@@ -250,7 +822,33 @@
     "case_for": "Late hours bring customers and jobs, and students and night workers have no other time to shop.",
     "case_against": "Late hours mean worse jobs for staff and noise for neighbors.",
     "who_gains": "Shop owners, students and night workers.",
-    "who_pays": "Neighbors and shop workers who do the late shifts."
+    "who_pays": "Neighbors and shop workers who do the late shifts.",
+    "positions": [
+      {
+        "party_id": "PT01",
+        "disposition": "Opposed"
+      },
+      {
+        "party_id": "PT02",
+        "disposition": "Neutral"
+      },
+      {
+        "party_id": "PT03",
+        "disposition": "Neutral"
+      },
+      {
+        "party_id": "PT04",
+        "disposition": "Supportive"
+      },
+      {
+        "party_id": "PT05",
+        "disposition": "Supportive"
+      },
+      {
+        "party_id": "PT06",
+        "disposition": "Supportive"
+      }
+    ]
   },
   {
     "topic_id": "TP24",
@@ -261,7 +859,33 @@
     "case_for": "A toll clears the roads, speeds buses and pays for transit.",
     "case_against": "A toll taxes shoppers and workers who have no other way to travel, and hurts the shops it drives away.",
     "who_gains": "Commuters on trains and buses; residents of the core.",
-    "who_pays": "Drivers and shops that rely on car customers."
+    "who_pays": "Drivers and shops that rely on car customers.",
+    "positions": [
+      {
+        "party_id": "PT01",
+        "disposition": "Supportive"
+      },
+      {
+        "party_id": "PT02",
+        "disposition": "Neutral"
+      },
+      {
+        "party_id": "PT03",
+        "disposition": "Opposed"
+      },
+      {
+        "party_id": "PT04",
+        "disposition": "Opposed"
+      },
+      {
+        "party_id": "PT05",
+        "disposition": "Opposed"
+      },
+      {
+        "party_id": "PT06",
+        "disposition": "Opposed"
+      }
+    ]
   },
   {
     "topic_id": "TP25",
@@ -272,7 +896,33 @@
     "case_for": "The townhouses hold the town's memory; once torn down they cannot return.",
     "case_against": "Protecting old buildings blocks new homes and shops and leaves owners with costly repairs.",
     "who_gains": "Neighbors, temples and those who value the town's character.",
-    "who_pays": "Owners who want to build or sell; builders and firms."
+    "who_pays": "Owners who want to build or sell; builders and firms.",
+    "positions": [
+      {
+        "party_id": "PT01",
+        "disposition": "Supportive"
+      },
+      {
+        "party_id": "PT02",
+        "disposition": "Supportive"
+      },
+      {
+        "party_id": "PT03",
+        "disposition": "Neutral"
+      },
+      {
+        "party_id": "PT04",
+        "disposition": "Neutral"
+      },
+      {
+        "party_id": "PT05",
+        "disposition": "Opposed"
+      },
+      {
+        "party_id": "PT06",
+        "disposition": "Supportive"
+      }
+    ]
   },
   {
     "topic_id": "TP26",
@@ -283,7 +933,33 @@
     "case_for": "Slow permits raise costs and delay homes; a deadline makes approvals fair and predictable.",
     "case_against": "A short deadline cuts corners on safety and leaves neighbors with no time to object.",
     "who_gains": "Builders, firms and applicants waiting on a decision.",
-    "who_pays": "Neighbors and buyers who rely on careful review."
+    "who_pays": "Neighbors and buyers who rely on careful review.",
+    "positions": [
+      {
+        "party_id": "PT01",
+        "disposition": "Opposed"
+      },
+      {
+        "party_id": "PT02",
+        "disposition": "Opposed"
+      },
+      {
+        "party_id": "PT03",
+        "disposition": "Neutral"
+      },
+      {
+        "party_id": "PT04",
+        "disposition": "Neutral"
+      },
+      {
+        "party_id": "PT05",
+        "disposition": "Supportive"
+      },
+      {
+        "party_id": "PT06",
+        "disposition": "Supportive"
+      }
+    ]
   },
   {
     "topic_id": "TP27",
@@ -294,7 +970,33 @@
     "case_for": "Heavy snow is a burden no small town can carry alone; sharing spreads the risk.",
     "case_against": "Sharing rewards towns that plan poorly and sends city taxes to pay for rural roads.",
     "who_gains": "Snowy towns and their mayors.",
-    "who_pays": "Taxpayers and city residents who would pay."
+    "who_pays": "Taxpayers and city residents who would pay.",
+    "positions": [
+      {
+        "party_id": "PT01",
+        "disposition": "Neutral"
+      },
+      {
+        "party_id": "PT02",
+        "disposition": "Supportive"
+      },
+      {
+        "party_id": "PT03",
+        "disposition": "Supportive"
+      },
+      {
+        "party_id": "PT04",
+        "disposition": "Supportive"
+      },
+      {
+        "party_id": "PT05",
+        "disposition": "Opposed"
+      },
+      {
+        "party_id": "PT06",
+        "disposition": "Opposed"
+      }
+    ]
   },
   {
     "topic_id": "TP28",
@@ -305,7 +1007,33 @@
     "case_for": "Forestry towns are losing their young people, and training gives them a living at home.",
     "case_against": "Young workers should be free to choose their own work, and the public should not subsidize a trade that is shrinking.",
     "who_gains": "Forestry towns and the young people who stay.",
-    "who_pays": "Students who want other paths; taxpayers."
+    "who_pays": "Students who want other paths; taxpayers.",
+    "positions": [
+      {
+        "party_id": "PT01",
+        "disposition": "Neutral"
+      },
+      {
+        "party_id": "PT02",
+        "disposition": "Supportive"
+      },
+      {
+        "party_id": "PT03",
+        "disposition": "Supportive"
+      },
+      {
+        "party_id": "PT04",
+        "disposition": "Supportive"
+      },
+      {
+        "party_id": "PT05",
+        "disposition": "Opposed"
+      },
+      {
+        "party_id": "PT06",
+        "disposition": "Neutral"
+      }
+    ]
   },
   {
     "topic_id": "TP29",
@@ -316,7 +1044,33 @@
     "case_for": "Family noodle shops hold neighborhoods together, and without protection the chains will take their place.",
     "case_against": "Protecting some shops raises prices and keeps chains and newcomers out.",
     "who_gains": "Family shops and the neighbors who eat there.",
-    "who_pays": "Customers who pay higher prices; chains and newer firms."
+    "who_pays": "Customers who pay higher prices; chains and newer firms.",
+    "positions": [
+      {
+        "party_id": "PT01",
+        "disposition": "Supportive"
+      },
+      {
+        "party_id": "PT02",
+        "disposition": "Supportive"
+      },
+      {
+        "party_id": "PT03",
+        "disposition": "Supportive"
+      },
+      {
+        "party_id": "PT04",
+        "disposition": "Supportive"
+      },
+      {
+        "party_id": "PT05",
+        "disposition": "Opposed"
+      },
+      {
+        "party_id": "PT06",
+        "disposition": "Supportive"
+      }
+    ]
   },
   {
     "topic_id": "TP30",
@@ -327,7 +1081,33 @@
     "case_for": "A bridge is a lifeline, and closing it cuts a town off from its work and its hospital.",
     "case_against": "Rebuilding every old bridge costs more than the national government can afford; the least-used should close.",
     "who_gains": "Towns and commuters who cross the bridge every day.",
-    "who_pays": "Taxpayers and rural towns that fear a long wait for repairs."
+    "who_pays": "Taxpayers and rural towns that fear a long wait for repairs.",
+    "positions": [
+      {
+        "party_id": "PT01",
+        "disposition": "Supportive"
+      },
+      {
+        "party_id": "PT02",
+        "disposition": "Supportive"
+      },
+      {
+        "party_id": "PT03",
+        "disposition": "Supportive"
+      },
+      {
+        "party_id": "PT04",
+        "disposition": "Supportive"
+      },
+      {
+        "party_id": "PT05",
+        "disposition": "Opposed"
+      },
+      {
+        "party_id": "PT06",
+        "disposition": "Neutral"
+      }
+    ]
   },
   {
     "topic_id": "TP31",
@@ -338,7 +1118,33 @@
     "case_for": "Seafood plants employ whole coast towns, and a package gives them a way through the lean years.",
     "case_against": "A package favors one industry, and its cost falls on taxpayers and on shoppers who pay more for fish.",
     "who_gains": "Coast towns, fishers and the workers in the plants.",
-    "who_pays": "Taxpayers and shoppers."
+    "who_pays": "Taxpayers and shoppers.",
+    "positions": [
+      {
+        "party_id": "PT01",
+        "disposition": "Supportive"
+      },
+      {
+        "party_id": "PT02",
+        "disposition": "Supportive"
+      },
+      {
+        "party_id": "PT03",
+        "disposition": "Supportive"
+      },
+      {
+        "party_id": "PT04",
+        "disposition": "Supportive"
+      },
+      {
+        "party_id": "PT05",
+        "disposition": "Opposed"
+      },
+      {
+        "party_id": "PT06",
+        "disposition": "Neutral"
+      }
+    ]
   },
   {
     "topic_id": "TP32",
@@ -349,7 +1155,33 @@
     "case_for": "Cheap, frequent trains keep workers moving and cars off the road.",
     "case_against": "Holding fares down means taxpayers cover the loss, and more trains empty out when the riders are few.",
     "who_gains": "Commuters and the families who depend on trains.",
-    "who_pays": "Taxpayers and firms that pay the bill."
+    "who_pays": "Taxpayers and firms that pay the bill.",
+    "positions": [
+      {
+        "party_id": "PT01",
+        "disposition": "Supportive"
+      },
+      {
+        "party_id": "PT02",
+        "disposition": "Neutral"
+      },
+      {
+        "party_id": "PT03",
+        "disposition": "Supportive"
+      },
+      {
+        "party_id": "PT04",
+        "disposition": "Supportive"
+      },
+      {
+        "party_id": "PT05",
+        "disposition": "Opposed"
+      },
+      {
+        "party_id": "PT06",
+        "disposition": "Opposed"
+      }
+    ]
   },
   {
     "topic_id": "TP33",
@@ -360,7 +1192,33 @@
     "case_for": "Healthy fishing grounds are what the fleet depends on; limits now protect the catch for later.",
     "case_against": "Strict limits cost fishers their living now, on science that remains uncertain.",
     "who_gains": "Fishers and coast towns that rely on the grounds.",
-    "who_pays": "Processors and buyers who need steady supply; consumers who pay more."
+    "who_pays": "Processors and buyers who need steady supply; consumers who pay more.",
+    "positions": [
+      {
+        "party_id": "PT01",
+        "disposition": "Supportive"
+      },
+      {
+        "party_id": "PT02",
+        "disposition": "Supportive"
+      },
+      {
+        "party_id": "PT03",
+        "disposition": "Neutral"
+      },
+      {
+        "party_id": "PT04",
+        "disposition": "Neutral"
+      },
+      {
+        "party_id": "PT05",
+        "disposition": "Opposed"
+      },
+      {
+        "party_id": "PT06",
+        "disposition": "Opposed"
+      }
+    ]
   },
   {
     "topic_id": "TP34",
@@ -371,7 +1229,33 @@
     "case_for": "Film brings tourism, jobs and the country's stories to a world audience.",
     "case_against": "Subsidies pay for films that private money would not back, and few earn their cost back.",
     "who_gains": "Filmmakers, crews and the towns that host a shoot.",
-    "who_pays": "Taxpayers and viewers who pay for films they do not watch."
+    "who_pays": "Taxpayers and viewers who pay for films they do not watch.",
+    "positions": [
+      {
+        "party_id": "PT01",
+        "disposition": "Neutral"
+      },
+      {
+        "party_id": "PT02",
+        "disposition": "Supportive"
+      },
+      {
+        "party_id": "PT03",
+        "disposition": "Neutral"
+      },
+      {
+        "party_id": "PT04",
+        "disposition": "Supportive"
+      },
+      {
+        "party_id": "PT05",
+        "disposition": "Neutral"
+      },
+      {
+        "party_id": "PT06",
+        "disposition": "Opposed"
+      }
+    ]
   },
   {
     "topic_id": "TP35",
@@ -382,7 +1266,33 @@
     "case_for": "A plant brings jobs, tax revenue and a place in a strategic industry.",
     "case_against": "The plant would take farmland and strain water and roads, and neighbors would carry the burden.",
     "who_gains": "Firms, workers and the region that wants the jobs.",
-    "who_pays": "Farmers and neighbors who live beside the site."
+    "who_pays": "Farmers and neighbors who live beside the site.",
+    "positions": [
+      {
+        "party_id": "PT01",
+        "disposition": "Opposed"
+      },
+      {
+        "party_id": "PT02",
+        "disposition": "Opposed"
+      },
+      {
+        "party_id": "PT03",
+        "disposition": "Opposed"
+      },
+      {
+        "party_id": "PT04",
+        "disposition": "Neutral"
+      },
+      {
+        "party_id": "PT05",
+        "disposition": "Supportive"
+      },
+      {
+        "party_id": "PT06",
+        "disposition": "Supportive"
+      }
+    ]
   },
   {
     "topic_id": "TP36",
@@ -393,7 +1303,33 @@
     "case_for": "Strays are a safety and health problem, and a program is cheaper than the damage they do.",
     "case_against": "The program is costly and the town has more urgent needs; neighbors and shelters already manage.",
     "who_gains": "Neighbors and families who worry about strays.",
-    "who_pays": "Taxpayers and town budgets."
+    "who_pays": "Taxpayers and town budgets.",
+    "positions": [
+      {
+        "party_id": "PT01",
+        "disposition": "Supportive"
+      },
+      {
+        "party_id": "PT02",
+        "disposition": "Neutral"
+      },
+      {
+        "party_id": "PT03",
+        "disposition": "Neutral"
+      },
+      {
+        "party_id": "PT04",
+        "disposition": "Neutral"
+      },
+      {
+        "party_id": "PT05",
+        "disposition": "Neutral"
+      },
+      {
+        "party_id": "PT06",
+        "disposition": "Opposed"
+      }
+    ]
   },
   {
     "topic_id": "TP37",
@@ -404,7 +1340,33 @@
     "case_for": "Home health devices help care workers and patients, and Yezo should make them.",
     "case_against": "Incentives favor a few firms and push up costs for the patients who need the devices.",
     "who_gains": "Device makers, patients and the care workers who use the devices.",
-    "who_pays": "Taxpayers and patients who pay the prices."
+    "who_pays": "Taxpayers and patients who pay the prices.",
+    "positions": [
+      {
+        "party_id": "PT01",
+        "disposition": "Supportive"
+      },
+      {
+        "party_id": "PT02",
+        "disposition": "Opposed"
+      },
+      {
+        "party_id": "PT03",
+        "disposition": "Neutral"
+      },
+      {
+        "party_id": "PT04",
+        "disposition": "Neutral"
+      },
+      {
+        "party_id": "PT05",
+        "disposition": "Supportive"
+      },
+      {
+        "party_id": "PT06",
+        "disposition": "Neutral"
+      }
+    ]
   },
   {
     "topic_id": "TP38",
@@ -415,7 +1377,33 @@
     "case_for": "A plant closing empties a town, and a rescue buys time to find a new owner.",
     "case_against": "A rescue props up a firm that failed and leaves taxpayers with the bill; help should go to the workers.",
     "who_gains": "Plant workers and the town around the plant.",
-    "who_pays": "Taxpayers and the firm's creditors."
+    "who_pays": "Taxpayers and the firm's creditors.",
+    "positions": [
+      {
+        "party_id": "PT01",
+        "disposition": "Supportive"
+      },
+      {
+        "party_id": "PT02",
+        "disposition": "Supportive"
+      },
+      {
+        "party_id": "PT03",
+        "disposition": "Neutral"
+      },
+      {
+        "party_id": "PT04",
+        "disposition": "Supportive"
+      },
+      {
+        "party_id": "PT05",
+        "disposition": "Opposed"
+      },
+      {
+        "party_id": "PT06",
+        "disposition": "Supportive"
+      }
+    ]
   },
   {
     "topic_id": "TP39",
@@ -426,7 +1414,33 @@
     "case_for": "Small venues are where musicians start, and the license rules treat them like large clubs.",
     "case_against": "Venues are noisy and crowded late at night, and the rules protect neighbors and safety.",
     "who_gains": "Musicians, students and the fans of small venues.",
-    "who_pays": "Neighbors and the owners who follow the current rules."
+    "who_pays": "Neighbors and the owners who follow the current rules.",
+    "positions": [
+      {
+        "party_id": "PT01",
+        "disposition": "Opposed"
+      },
+      {
+        "party_id": "PT02",
+        "disposition": "Neutral"
+      },
+      {
+        "party_id": "PT03",
+        "disposition": "Supportive"
+      },
+      {
+        "party_id": "PT04",
+        "disposition": "Supportive"
+      },
+      {
+        "party_id": "PT05",
+        "disposition": "Supportive"
+      },
+      {
+        "party_id": "PT06",
+        "disposition": "Opposed"
+      }
+    ]
   },
   {
     "topic_id": "TP40",
@@ -437,7 +1451,33 @@
     "case_for": "Drivers in rural areas have no other way to travel, and a price cap protects their budget.",
     "case_against": "Holding prices down costs the national government revenue, encourages driving and helps drivers who can afford more.",
     "who_gains": "Drivers, households and delivery workers.",
-    "who_pays": "Taxpayers and the budget that pays for roads and transit."
+    "who_pays": "Taxpayers and the budget that pays for roads and transit.",
+    "positions": [
+      {
+        "party_id": "PT01",
+        "disposition": "Opposed"
+      },
+      {
+        "party_id": "PT02",
+        "disposition": "Neutral"
+      },
+      {
+        "party_id": "PT03",
+        "disposition": "Supportive"
+      },
+      {
+        "party_id": "PT04",
+        "disposition": "Supportive"
+      },
+      {
+        "party_id": "PT05",
+        "disposition": "Neutral"
+      },
+      {
+        "party_id": "PT06",
+        "disposition": "Supportive"
+      }
+    ]
   },
   {
     "topic_id": "TP41",
@@ -448,7 +1488,33 @@
     "case_for": "A silted harbor stops boats and trade, and the cost is too high for a small town.",
     "case_against": "Dredging mostly serves the shipping firms and the cost should fall on them, not the public.",
     "who_gains": "Fishers, harbor towns and their mayors.",
-    "who_pays": "Taxpayers and shoppers."
+    "who_pays": "Taxpayers and shoppers.",
+    "positions": [
+      {
+        "party_id": "PT01",
+        "disposition": "Supportive"
+      },
+      {
+        "party_id": "PT02",
+        "disposition": "Supportive"
+      },
+      {
+        "party_id": "PT03",
+        "disposition": "Supportive"
+      },
+      {
+        "party_id": "PT04",
+        "disposition": "Supportive"
+      },
+      {
+        "party_id": "PT05",
+        "disposition": "Opposed"
+      },
+      {
+        "party_id": "PT06",
+        "disposition": "Neutral"
+      }
+    ]
   },
   {
     "topic_id": "TP42",
@@ -459,7 +1525,33 @@
     "case_for": "Long shifts cut into study and health; a limit protects students from being used as cheap labor.",
     "case_against": "Many students need every hour to pay for school, and employers need their help.",
     "who_gains": "Students who work and the unions that speak for them.",
-    "who_pays": "Small shops and firms that rely on student shifts."
+    "who_pays": "Small shops and firms that rely on student shifts.",
+    "positions": [
+      {
+        "party_id": "PT01",
+        "disposition": "Supportive"
+      },
+      {
+        "party_id": "PT02",
+        "disposition": "Supportive"
+      },
+      {
+        "party_id": "PT03",
+        "disposition": "Neutral"
+      },
+      {
+        "party_id": "PT04",
+        "disposition": "Neutral"
+      },
+      {
+        "party_id": "PT05",
+        "disposition": "Opposed"
+      },
+      {
+        "party_id": "PT06",
+        "disposition": "Opposed"
+      }
+    ]
   },
   {
     "topic_id": "TP43",
@@ -470,7 +1562,33 @@
     "case_for": "The line is a lifeline for towns in the far north; closing it takes away what is left of their connection.",
     "case_against": "The line loses money every year and buses can do the job at a fraction of the cost.",
     "who_gains": "Northern towns and those who ride the line.",
-    "who_pays": "Taxpayers who pay the loss."
+    "who_pays": "Taxpayers who pay the loss.",
+    "positions": [
+      {
+        "party_id": "PT01",
+        "disposition": "Supportive"
+      },
+      {
+        "party_id": "PT02",
+        "disposition": "Supportive"
+      },
+      {
+        "party_id": "PT03",
+        "disposition": "Supportive"
+      },
+      {
+        "party_id": "PT04",
+        "disposition": "Supportive"
+      },
+      {
+        "party_id": "PT05",
+        "disposition": "Opposed"
+      },
+      {
+        "party_id": "PT06",
+        "disposition": "Opposed"
+      }
+    ]
   },
   {
     "topic_id": "TP44",
@@ -481,7 +1599,33 @@
     "case_for": "A regular ferry ties the island to the mainland for work, care and trade.",
     "case_against": "A ferry is costly and carries few riders, and an island link is a matter of security as well as money.",
     "who_gains": "Island and port towns, and the fishers who sail the route.",
-    "who_pays": "Taxpayers and those who raise security concerns."
+    "who_pays": "Taxpayers and those who raise security concerns.",
+    "positions": [
+      {
+        "party_id": "PT01",
+        "disposition": "Neutral"
+      },
+      {
+        "party_id": "PT02",
+        "disposition": "Supportive"
+      },
+      {
+        "party_id": "PT03",
+        "disposition": "Supportive"
+      },
+      {
+        "party_id": "PT04",
+        "disposition": "Supportive"
+      },
+      {
+        "party_id": "PT05",
+        "disposition": "Opposed"
+      },
+      {
+        "party_id": "PT06",
+        "disposition": "Neutral"
+      }
+    ]
   },
   {
     "topic_id": "TP45",
@@ -492,7 +1636,33 @@
     "case_for": "Storage keeps industry running and cuts emissions, and the rock under the harbor is suited to it.",
     "case_against": "Storage under a fishing harbor risks leaks that fall on fishers and neighbors, and delays real cuts.",
     "who_gains": "Industrial firms and those who want lower emissions.",
-    "who_pays": "Fishers and neighbors beside the harbor."
+    "who_pays": "Fishers and neighbors beside the harbor.",
+    "positions": [
+      {
+        "party_id": "PT01",
+        "disposition": "Opposed"
+      },
+      {
+        "party_id": "PT02",
+        "disposition": "Opposed"
+      },
+      {
+        "party_id": "PT03",
+        "disposition": "Neutral"
+      },
+      {
+        "party_id": "PT04",
+        "disposition": "Opposed"
+      },
+      {
+        "party_id": "PT05",
+        "disposition": "Supportive"
+      },
+      {
+        "party_id": "PT06",
+        "disposition": "Supportive"
+      }
+    ]
   },
   {
     "topic_id": "TP46",
@@ -503,7 +1673,33 @@
     "case_for": "A resort brings visitors, jobs and tax revenue to a lakeside town in decline.",
     "case_against": "A casino brings crowds, debt and crime, and the lake belongs to the neighbors, not an investor.",
     "who_gains": "Business owners and workers who want the jobs.",
-    "who_pays": "Neighbors, temples and families who fear the harm."
+    "who_pays": "Neighbors, temples and families who fear the harm.",
+    "positions": [
+      {
+        "party_id": "PT01",
+        "disposition": "Opposed"
+      },
+      {
+        "party_id": "PT02",
+        "disposition": "Opposed"
+      },
+      {
+        "party_id": "PT03",
+        "disposition": "Neutral"
+      },
+      {
+        "party_id": "PT04",
+        "disposition": "Supportive"
+      },
+      {
+        "party_id": "PT05",
+        "disposition": "Supportive"
+      },
+      {
+        "party_id": "PT06",
+        "disposition": "Supportive"
+      }
+    ]
   },
   {
     "topic_id": "TP47",
@@ -514,7 +1710,33 @@
     "case_for": "Wind gives clean power and jobs, and the bay is windy and close to demand.",
     "case_against": "Turbines will disrupt the fishing grounds and the view, and the benefits go to distant firms.",
     "who_gains": "Firms and workers who want clean energy jobs.",
-    "who_pays": "Fishers and coast neighbors."
+    "who_pays": "Fishers and coast neighbors.",
+    "positions": [
+      {
+        "party_id": "PT01",
+        "disposition": "Supportive"
+      },
+      {
+        "party_id": "PT02",
+        "disposition": "Neutral"
+      },
+      {
+        "party_id": "PT03",
+        "disposition": "Neutral"
+      },
+      {
+        "party_id": "PT04",
+        "disposition": "Supportive"
+      },
+      {
+        "party_id": "PT05",
+        "disposition": "Supportive"
+      },
+      {
+        "party_id": "PT06",
+        "disposition": "Opposed"
+      }
+    ]
   },
   {
     "topic_id": "TP48",
@@ -525,7 +1747,33 @@
     "case_for": "A tunnel would cut the trip and open the western towns to the city.",
     "case_against": "The tunnel is the costliest option, and neighbors above it will live with years of digging.",
     "who_gains": "Commuters and the towns along the line.",
-    "who_pays": "Taxpayers and neighbors above the tunnel."
+    "who_pays": "Taxpayers and neighbors above the tunnel.",
+    "positions": [
+      {
+        "party_id": "PT01",
+        "disposition": "Supportive"
+      },
+      {
+        "party_id": "PT02",
+        "disposition": "Neutral"
+      },
+      {
+        "party_id": "PT03",
+        "disposition": "Neutral"
+      },
+      {
+        "party_id": "PT04",
+        "disposition": "Supportive"
+      },
+      {
+        "party_id": "PT05",
+        "disposition": "Opposed"
+      },
+      {
+        "party_id": "PT06",
+        "disposition": "Opposed"
+      }
+    ]
   },
   {
     "topic_id": "TP49",
@@ -536,7 +1784,33 @@
     "case_for": "The facility holds energy and technical capacity that would be hard to rebuild.",
     "case_against": "The facility has cost far more than planned and the risk falls on neighbors and the public.",
     "who_gains": "Energy firms and members who value the capacity.",
-    "who_pays": "Consumers and neighbors who carry the risk and cost."
+    "who_pays": "Consumers and neighbors who carry the risk and cost.",
+    "positions": [
+      {
+        "party_id": "PT01",
+        "disposition": "Opposed"
+      },
+      {
+        "party_id": "PT02",
+        "disposition": "Opposed"
+      },
+      {
+        "party_id": "PT03",
+        "disposition": "Neutral"
+      },
+      {
+        "party_id": "PT04",
+        "disposition": "Neutral"
+      },
+      {
+        "party_id": "PT05",
+        "disposition": "Supportive"
+      },
+      {
+        "party_id": "PT06",
+        "disposition": "Supportive"
+      }
+    ]
   },
   {
     "topic_id": "TP50",
@@ -547,7 +1821,33 @@
     "case_for": "Fishers have followed the rules and the stock has recovered; the quota should reflect that.",
     "case_against": "The stock is still fragile, and a higher quota risks the next collapse and the price of every fish.",
     "who_gains": "Fishers and coast towns.",
-    "who_pays": "Those who want a strict quota and the buyers who pay higher prices."
+    "who_pays": "Those who want a strict quota and the buyers who pay higher prices.",
+    "positions": [
+      {
+        "party_id": "PT01",
+        "disposition": "Opposed"
+      },
+      {
+        "party_id": "PT02",
+        "disposition": "Neutral"
+      },
+      {
+        "party_id": "PT03",
+        "disposition": "Supportive"
+      },
+      {
+        "party_id": "PT04",
+        "disposition": "Supportive"
+      },
+      {
+        "party_id": "PT05",
+        "disposition": "Supportive"
+      },
+      {
+        "party_id": "PT06",
+        "disposition": "Supportive"
+      }
+    ]
   },
   {
     "topic_id": "TP51",
@@ -558,7 +1858,33 @@
     "case_for": "Farms and resorts cannot hire without housing, and workers should not sleep in vans.",
     "case_against": "Housing for seasonal workers is the employers' cost, and neighbors should not carry the strain on their streets.",
     "who_gains": "Seasonal workers and the farms that need them.",
-    "who_pays": "Neighbors and taxpayers."
+    "who_pays": "Neighbors and taxpayers.",
+    "positions": [
+      {
+        "party_id": "PT01",
+        "disposition": "Supportive"
+      },
+      {
+        "party_id": "PT02",
+        "disposition": "Neutral"
+      },
+      {
+        "party_id": "PT03",
+        "disposition": "Supportive"
+      },
+      {
+        "party_id": "PT04",
+        "disposition": "Supportive"
+      },
+      {
+        "party_id": "PT05",
+        "disposition": "Opposed"
+      },
+      {
+        "party_id": "PT06",
+        "disposition": "Opposed"
+      }
+    ]
   },
   {
     "topic_id": "TP52",
@@ -569,7 +1895,33 @@
     "case_for": "Preparing costs less than recovering, and small towns cannot afford it alone.",
     "case_against": "A large program spends today's money on a risk that may not arrive, and towns know their own needs.",
     "who_gains": "Mayors, care workers and families who live with the risk.",
-    "who_pays": "Taxpayers and firms that pay for the program."
+    "who_pays": "Taxpayers and firms that pay for the program.",
+    "positions": [
+      {
+        "party_id": "PT01",
+        "disposition": "Supportive"
+      },
+      {
+        "party_id": "PT02",
+        "disposition": "Supportive"
+      },
+      {
+        "party_id": "PT03",
+        "disposition": "Supportive"
+      },
+      {
+        "party_id": "PT04",
+        "disposition": "Supportive"
+      },
+      {
+        "party_id": "PT05",
+        "disposition": "Opposed"
+      },
+      {
+        "party_id": "PT06",
+        "disposition": "Opposed"
+      }
+    ]
   },
   {
     "topic_id": "TP53",
@@ -580,7 +1932,33 @@
     "case_for": "Refineries, harbor yards and food importers cannot fill their posted openings, and workers who share the language and ties to Yezo can start quickly.",
     "case_against": "A permit by ancestry sits uneasily with equal treatment, crowds the same shifts and rents that wage-earners already carry, and a new preference touches what is settled for others.",
     "who_gains": "Refiners, shippers and importers, port and factory towns, and shoppers who buy goods the country does not grow.",
-    "who_pays": "Wage-earners who compete for the same shifts, the port-town housing budget, and the permit office that must run a second lane."
+    "who_pays": "Wage-earners who compete for the same shifts, the port-town housing budget, and the permit office that must run a second lane.",
+    "positions": [
+      {
+        "party_id": "PT01",
+        "disposition": "Supportive"
+      },
+      {
+        "party_id": "PT02",
+        "disposition": "Opposed"
+      },
+      {
+        "party_id": "PT03",
+        "disposition": "Neutral"
+      },
+      {
+        "party_id": "PT04",
+        "disposition": "Supportive"
+      },
+      {
+        "party_id": "PT05",
+        "disposition": "Supportive"
+      },
+      {
+        "party_id": "PT06",
+        "disposition": "Opposed"
+      }
+    ]
   },
   {
     "topic_id": "TP54",
@@ -591,7 +1969,33 @@
     "case_for": "Seniors on fixed pensions should not have to choose between heat and food, and a simple seasonal allowance with a short form eases the strain fast.",
     "case_against": "An allowance paid every winter costs taxpayers whatever oil costs, may reach households that need it less, and does nothing about old homes that leak heat.",
     "who_gains": "Seniors on fixed pensions, care workers and small snow towns.",
-    "who_pays": "Taxpayers and the national budget, every winter."
+    "who_pays": "Taxpayers and the national budget, every winter.",
+    "positions": [
+      {
+        "party_id": "PT01",
+        "disposition": "Supportive"
+      },
+      {
+        "party_id": "PT02",
+        "disposition": "Supportive"
+      },
+      {
+        "party_id": "PT03",
+        "disposition": "Supportive"
+      },
+      {
+        "party_id": "PT04",
+        "disposition": "Supportive"
+      },
+      {
+        "party_id": "PT05",
+        "disposition": "Opposed"
+      },
+      {
+        "party_id": "PT06",
+        "disposition": "Opposed"
+      }
+    ]
   },
   {
     "topic_id": "TP55",
@@ -602,7 +2006,33 @@
     "case_for": "Visitors who use trails and huts should help pay for rescue and upkeep, so small villages are not left carrying the cost alone.",
     "case_against": "A fee keeps out students and modest families, hikers already spend in town, and nothing guarantees the money reaches the trail.",
     "who_gains": "Hut keepers, rescue volunteers and villages with small budgets.",
-    "who_pays": "Hikers, especially young and modest travelers."
+    "who_pays": "Hikers, especially young and modest travelers.",
+    "positions": [
+      {
+        "party_id": "PT01",
+        "disposition": "Supportive"
+      },
+      {
+        "party_id": "PT02",
+        "disposition": "Supportive"
+      },
+      {
+        "party_id": "PT03",
+        "disposition": "Supportive"
+      },
+      {
+        "party_id": "PT04",
+        "disposition": "Supportive"
+      },
+      {
+        "party_id": "PT05",
+        "disposition": "Neutral"
+      },
+      {
+        "party_id": "PT06",
+        "disposition": "Opposed"
+      }
+    ]
   },
   {
     "topic_id": "TP56",
@@ -613,7 +2043,33 @@
     "case_for": "Grants for cleaner technology and better practices let resorts keep winter jobs while easing the strain on streams and fuel.",
     "case_against": "Grants spend public money on private resorts, and hard limits or standards could cost the jobs they mean to save, when operators could pay for their own upgrades.",
     "who_gains": "Resort towns and winter workers, and the downstream farms and streams.",
-    "who_pays": "Taxpayers, and resort operators who must meet the environmental standards."
+    "who_pays": "Taxpayers, and resort operators who must meet the environmental standards.",
+    "positions": [
+      {
+        "party_id": "PT01",
+        "disposition": "Supportive"
+      },
+      {
+        "party_id": "PT02",
+        "disposition": "Supportive"
+      },
+      {
+        "party_id": "PT03",
+        "disposition": "Supportive"
+      },
+      {
+        "party_id": "PT04",
+        "disposition": "Supportive"
+      },
+      {
+        "party_id": "PT05",
+        "disposition": "Opposed"
+      },
+      {
+        "party_id": "PT06",
+        "disposition": "Opposed"
+      }
+    ]
   },
   {
     "topic_id": "TP57",
@@ -624,7 +2080,33 @@
     "case_for": "Families should be able to see a pediatrician near home on weekends and evenings instead of waiting out a fever or driving an hour.",
     "case_against": "Clinic staff are already stretched, weekend pay costs money, and an hours rule could push small clinics to close.",
     "who_gains": "Parents and young children in small towns.",
-    "who_pays": "Clinics, town budgets and the staff who work the extra shifts."
+    "who_pays": "Clinics, town budgets and the staff who work the extra shifts.",
+    "positions": [
+      {
+        "party_id": "PT01",
+        "disposition": "Supportive"
+      },
+      {
+        "party_id": "PT02",
+        "disposition": "Supportive"
+      },
+      {
+        "party_id": "PT03",
+        "disposition": "Supportive"
+      },
+      {
+        "party_id": "PT04",
+        "disposition": "Supportive"
+      },
+      {
+        "party_id": "PT05",
+        "disposition": "Opposed"
+      },
+      {
+        "party_id": "PT06",
+        "disposition": "Supportive"
+      }
+    ]
   },
   {
     "topic_id": "TP58",
@@ -635,7 +2117,33 @@
     "case_for": "Shoppers can ride in from the station while residents get their own streets back on market days, so stalls keep customers and neighbors keep driveways.",
     "case_against": "A shuttle costs money every market day, permits make neighbors into gatekeepers, and drivers will simply park farther out.",
     "who_gains": "Market stall owners, residents of the side streets and commuters.",
-    "who_pays": "The town budget and drivers who lose free parking."
+    "who_pays": "The town budget and drivers who lose free parking.",
+    "positions": [
+      {
+        "party_id": "PT01",
+        "disposition": "Supportive"
+      },
+      {
+        "party_id": "PT02",
+        "disposition": "Neutral"
+      },
+      {
+        "party_id": "PT03",
+        "disposition": "Neutral"
+      },
+      {
+        "party_id": "PT04",
+        "disposition": "Supportive"
+      },
+      {
+        "party_id": "PT05",
+        "disposition": "Opposed"
+      },
+      {
+        "party_id": "PT06",
+        "disposition": "Opposed"
+      }
+    ]
   },
   {
     "topic_id": "TP59",
@@ -646,7 +2154,33 @@
     "case_for": "People who look after small children all day should earn at least what a store clerk earns, or the best ones will keep leaving.",
     "case_against": "A public wage supplement adds a cost that grows every year, may not reach the staff who need it, and could push families' fees up.",
     "who_gains": "Kindergarten and nursery staff, and families who want steady caregivers at the pickup bell.",
-    "who_pays": "Taxpayers and the town budget, and possibly parents through fees."
+    "who_pays": "Taxpayers and the town budget, and possibly parents through fees.",
+    "positions": [
+      {
+        "party_id": "PT01",
+        "disposition": "Supportive"
+      },
+      {
+        "party_id": "PT02",
+        "disposition": "Supportive"
+      },
+      {
+        "party_id": "PT03",
+        "disposition": "Supportive"
+      },
+      {
+        "party_id": "PT04",
+        "disposition": "Supportive"
+      },
+      {
+        "party_id": "PT05",
+        "disposition": "Opposed"
+      },
+      {
+        "party_id": "PT06",
+        "disposition": "Neutral"
+      }
+    ]
   },
   {
     "topic_id": "TP60",
@@ -657,7 +2191,33 @@
     "case_for": "Teachers should be paid for the hours they work, and retired teachers can carry some of the load as part-time tutors so classrooms are not stretched thin.",
     "case_against": "Paid overtime for every hour could become a large open-ended bill, background checks for tutors exist for children's safety, and schools could simply reduce the load.",
     "who_gains": "Teachers, pupils who fall behind and retired teachers who want to help.",
-    "who_pays": "Taxpayers through the education budget and local school boards."
+    "who_pays": "Taxpayers through the education budget and local school boards.",
+    "positions": [
+      {
+        "party_id": "PT01",
+        "disposition": "Supportive"
+      },
+      {
+        "party_id": "PT02",
+        "disposition": "Neutral"
+      },
+      {
+        "party_id": "PT03",
+        "disposition": "Supportive"
+      },
+      {
+        "party_id": "PT04",
+        "disposition": "Neutral"
+      },
+      {
+        "party_id": "PT05",
+        "disposition": "Opposed"
+      },
+      {
+        "party_id": "PT06",
+        "disposition": "Neutral"
+      }
+    ]
   },
   {
     "topic_id": "TP61",
@@ -668,7 +2228,33 @@
     "case_for": "Apprentices who cannot live on a workshop wage give up, and a stipend keeps crafts and trades from dying with their last masters.",
     "case_against": "Stipends spend public money on private workshops, may attract people who leave once paid, and automation or the trade itself could pay for training.",
     "who_gains": "Apprentices, aging masters and workshops, and towns that keep their trades.",
-    "who_pays": "Taxpayers, and workshops that must match or supervise."
+    "who_pays": "Taxpayers, and workshops that must match or supervise.",
+    "positions": [
+      {
+        "party_id": "PT01",
+        "disposition": "Supportive"
+      },
+      {
+        "party_id": "PT02",
+        "disposition": "Supportive"
+      },
+      {
+        "party_id": "PT03",
+        "disposition": "Neutral"
+      },
+      {
+        "party_id": "PT04",
+        "disposition": "Supportive"
+      },
+      {
+        "party_id": "PT05",
+        "disposition": "Opposed"
+      },
+      {
+        "party_id": "PT06",
+        "disposition": "Supportive"
+      }
+    ]
   },
   {
     "topic_id": "TP62",
@@ -679,7 +2265,33 @@
     "case_for": "A trained shared crew and a farm-stay program with written rules put hands in the field at harvest without every farm hiring alone.",
     "case_against": "Crews paid from public money can undercut local wages, farm-stay can blur into cheap labor, and each farm should find its own workers.",
     "who_gains": "Farms short of hands, newcomers and students who want a season in the country, and villages like Pippu.",
-    "who_pays": "The prefecture and its taxpayers, plus the farms that host workers."
+    "who_pays": "The prefecture and its taxpayers, plus the farms that host workers.",
+    "positions": [
+      {
+        "party_id": "PT01",
+        "disposition": "Neutral"
+      },
+      {
+        "party_id": "PT02",
+        "disposition": "Supportive"
+      },
+      {
+        "party_id": "PT03",
+        "disposition": "Supportive"
+      },
+      {
+        "party_id": "PT04",
+        "disposition": "Supportive"
+      },
+      {
+        "party_id": "PT05",
+        "disposition": "Opposed"
+      },
+      {
+        "party_id": "PT06",
+        "disposition": "Opposed"
+      }
+    ]
   },
   {
     "topic_id": "TP63",
@@ -690,7 +2302,33 @@
     "case_for": "A successor grant and lighter farmland tax on a handover keep a family farm working instead of sold off, and a small retirement fund lets the older farmer step aside.",
     "case_against": "Tax relief and grants for farm families cost the budget every year, favor those who own land to begin with, and a loan against the farm is the ordinary route.",
     "who_gains": "Young successors, aging farmers and farm towns around Obihiro.",
-    "who_pays": "Taxpayers, and the budget that gives up farmland tax."
+    "who_pays": "Taxpayers, and the budget that gives up farmland tax.",
+    "positions": [
+      {
+        "party_id": "PT01",
+        "disposition": "Supportive"
+      },
+      {
+        "party_id": "PT02",
+        "disposition": "Supportive"
+      },
+      {
+        "party_id": "PT03",
+        "disposition": "Supportive"
+      },
+      {
+        "party_id": "PT04",
+        "disposition": "Supportive"
+      },
+      {
+        "party_id": "PT05",
+        "disposition": "Opposed"
+      },
+      {
+        "party_id": "PT06",
+        "disposition": "Neutral"
+      }
+    ]
   },
   {
     "topic_id": "TP64",
@@ -701,7 +2339,33 @@
     "case_for": "When prices are close, public kitchens should buy from the farm down the road, so lunch money stays in town and children eat what grows nearby.",
     "case_against": "A local-purchase rule with a price allowance raises the cost of every lunch, shuts out cheaper bidders, and the lowest bid protects the budget.",
     "who_gains": "Nearby farms and creameries, school kitchens and the children who eat from the tray.",
-    "who_pays": "Taxpayers and parents if costs rise, and the lowest-bid suppliers who lose contracts."
+    "who_pays": "Taxpayers and parents if costs rise, and the lowest-bid suppliers who lose contracts.",
+    "positions": [
+      {
+        "party_id": "PT01",
+        "disposition": "Supportive"
+      },
+      {
+        "party_id": "PT02",
+        "disposition": "Supportive"
+      },
+      {
+        "party_id": "PT03",
+        "disposition": "Supportive"
+      },
+      {
+        "party_id": "PT04",
+        "disposition": "Supportive"
+      },
+      {
+        "party_id": "PT05",
+        "disposition": "Opposed"
+      },
+      {
+        "party_id": "PT06",
+        "disposition": "Neutral"
+      }
+    ]
   },
   {
     "topic_id": "TP65",
@@ -712,7 +2376,33 @@
     "case_for": "When a crop cannot be sold, a payment to dispose of it keeps the grower solvent and keeps rotting produce out of the field and the stream.",
     "case_against": "Paying to throw food away rewards overplanting, strains the budget, and discards what shoppers could buy.",
     "who_gains": "Growers with unsellable crops, truckers who haul the cull, and farm towns with fewer rotting heaps.",
-    "who_pays": "Taxpayers, and shoppers who lose cheap odd-shaped produce."
+    "who_pays": "Taxpayers, and shoppers who lose cheap odd-shaped produce.",
+    "positions": [
+      {
+        "party_id": "PT01",
+        "disposition": "Neutral"
+      },
+      {
+        "party_id": "PT02",
+        "disposition": "Supportive"
+      },
+      {
+        "party_id": "PT03",
+        "disposition": "Supportive"
+      },
+      {
+        "party_id": "PT04",
+        "disposition": "Neutral"
+      },
+      {
+        "party_id": "PT05",
+        "disposition": "Opposed"
+      },
+      {
+        "party_id": "PT06",
+        "disposition": "Opposed"
+      }
+    ]
   },
   {
     "topic_id": "TP66",
@@ -723,7 +2413,33 @@
     "case_for": "A snow-day rule set by district and a safe tire rule for couriers keep children home when the road is bad and keep groceries moving to elders and shops.",
     "case_against": "District rules make a patchwork, studded tires tear up the road, and a courier on ice is a risk the town does not need.",
     "who_gains": "Children and parents on bad-weather days, plus shops and elders who need deliveries.",
-    "who_pays": "Road budgets and districts that must set rules, and couriers who must buy tires."
+    "who_pays": "Road budgets and districts that must set rules, and couriers who must buy tires.",
+    "positions": [
+      {
+        "party_id": "PT01",
+        "disposition": "Neutral"
+      },
+      {
+        "party_id": "PT02",
+        "disposition": "Supportive"
+      },
+      {
+        "party_id": "PT03",
+        "disposition": "Supportive"
+      },
+      {
+        "party_id": "PT04",
+        "disposition": "Supportive"
+      },
+      {
+        "party_id": "PT05",
+        "disposition": "Opposed"
+      },
+      {
+        "party_id": "PT06",
+        "disposition": "Neutral"
+      }
+    ]
   },
   {
     "topic_id": "TP67",
@@ -734,7 +2450,33 @@
     "case_for": "People who have lived with the forest know it best, and a joint board gives them a seat and the range better care.",
     "case_against": "A seat for one group on a public board raises questions of equal treatment and the constitution, and the ministry answers to everyone as it is.",
     "who_gains": "Ainu communities, the range and the towns that depend on it.",
-    "who_pays": "The ministry's budget and its sole authority."
+    "who_pays": "The ministry's budget and its sole authority.",
+    "positions": [
+      {
+        "party_id": "PT01",
+        "disposition": "Neutral"
+      },
+      {
+        "party_id": "PT02",
+        "disposition": "Supportive"
+      },
+      {
+        "party_id": "PT03",
+        "disposition": "Neutral"
+      },
+      {
+        "party_id": "PT04",
+        "disposition": "Opposed"
+      },
+      {
+        "party_id": "PT05",
+        "disposition": "Opposed"
+      },
+      {
+        "party_id": "PT06",
+        "disposition": "Opposed"
+      }
+    ]
   },
   {
     "topic_id": "TP68",
@@ -745,7 +2487,33 @@
     "case_for": "Hiring guides who know the trails as paid rangers puts local knowledge to work and gives the people of the district real posts.",
     "case_against": "Posts reserved for one group raise equal-treatment questions, since ranger hiring should be open to every applicant, and every post costs money.",
     "who_gains": "Guides who become rangers, visitors at the desk and on the paths, and the parks themselves.",
-    "who_pays": "Taxpayers and the ministry's hiring budget, season after season."
+    "who_pays": "Taxpayers and the ministry's hiring budget, season after season.",
+    "positions": [
+      {
+        "party_id": "PT01",
+        "disposition": "Supportive"
+      },
+      {
+        "party_id": "PT02",
+        "disposition": "Supportive"
+      },
+      {
+        "party_id": "PT03",
+        "disposition": "Neutral"
+      },
+      {
+        "party_id": "PT04",
+        "disposition": "Neutral"
+      },
+      {
+        "party_id": "PT05",
+        "disposition": "Opposed"
+      },
+      {
+        "party_id": "PT06",
+        "disposition": "Opposed"
+      }
+    ]
   },
   {
     "topic_id": "TP69",
@@ -756,7 +2524,33 @@
     "case_for": "A certified label tells a buyer the work is genuine and keeps the makers' price from being undercut by fakes.",
     "case_against": "A certificate needs an office and inspectors, favors one group's goods, and the market and ordinary labels might do the job.",
     "who_gains": "Makers of genuine work, honest shops and buyers.",
-    "who_pays": "The certifying office and the makers who must register."
+    "who_pays": "The certifying office and the makers who must register.",
+    "positions": [
+      {
+        "party_id": "PT01",
+        "disposition": "Supportive"
+      },
+      {
+        "party_id": "PT02",
+        "disposition": "Supportive"
+      },
+      {
+        "party_id": "PT03",
+        "disposition": "Neutral"
+      },
+      {
+        "party_id": "PT04",
+        "disposition": "Neutral"
+      },
+      {
+        "party_id": "PT05",
+        "disposition": "Opposed"
+      },
+      {
+        "party_id": "PT06",
+        "disposition": "Neutral"
+      }
+    ]
   },
   {
     "topic_id": "TP70",
@@ -767,6 +2561,32 @@
     "case_for": "News made by speakers of the language is better news, and training reporters first builds the newsroom the language needs.",
     "case_against": "Training a handful of reporters for a small audience spends public money, and broadcasters could train their own staff.",
     "who_gains": "Ainu-speaking trainees, listeners and the newsroom.",
-    "who_pays": "Taxpayers and the broadcaster's training budget."
+    "who_pays": "Taxpayers and the broadcaster's training budget.",
+    "positions": [
+      {
+        "party_id": "PT01",
+        "disposition": "Neutral"
+      },
+      {
+        "party_id": "PT02",
+        "disposition": "Supportive"
+      },
+      {
+        "party_id": "PT03",
+        "disposition": "Neutral"
+      },
+      {
+        "party_id": "PT04",
+        "disposition": "Opposed"
+      },
+      {
+        "party_id": "PT05",
+        "disposition": "Opposed"
+      },
+      {
+        "party_id": "PT06",
+        "disposition": "Opposed"
+      }
+    ]
   }
 ]

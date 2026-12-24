@@ -938,8 +938,8 @@
   },
   {
     "claim_id": "H11",
-    "kind": "Rumor!",
-    "claim_en": "{accuser_full} says people are repeating that {player} made {group} a promise, broke it, and then told them it was never made.",
+    "kind": "Scandal!",
+    "claim_en": "{accuser_full} alleges that {player} made {group} a promise, broke it, and then told them to their faces that it was never made.",
     "fits": [
       "any"
     ],
