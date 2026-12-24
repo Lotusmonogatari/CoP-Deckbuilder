@@ -45,7 +45,8 @@ The side comes from the Topics tab. The reason is mine, because nothing in the w
 | TP64 | **Fixed.** Four lines moved to the other side (OC12126, OC12127, OC12130, OC12138) and one in OC12138 reworded. |
 | TP44 | The BI09 lines do not settle whether a Kunashiri ferry already runs. The new lines ask for a regular one. |
 | EV139 and EV140 | **Fixed.** The scandals now come only when the bill passes as written and the player voted Aye. |
-| Allies on TP64, TP69 and TP70 | Open: about two thirds of the 54 lines a member on the player's own side can say assume the player supports the proposal. Other topics were not read for this. |
+| Lines from members on the player's own side | Open. All 1,278 on the 70 topics were read, and 408 on bills. On topics, 535 fit only a player who supports the proposal, 43 only one who opposes it, 700 either. On BI70 to BI74, 50 fit only a supporter, 7 only an opponent, 33 either; the other bill lines are fine. In simulated topic levels, 46% of those played against the proposal had at least one line for the wrong side (6% of those played for it). Every line and its side: `ALLY_LINES_2026-12-24.csv`. |
+| TP42, TP43, TP45, TP46 | Open: one ally line in each looks as if it belongs to another topic or names the wrong person (see the notes in the same list). |
 
 ## 3. Amended articles to check
 
