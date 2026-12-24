@@ -4556,3 +4556,7 @@ Two new tests in `test_law_gate.gd`. The new wording is Claude's draft.
 A member on the player's own side says Ally lines, and most of those written for a topic assumed the player supports it. All 1,278 on the 70 topics and 408 on bills were read. On the topics and BI70 to BI74, 585 lines are now marked **Ally For** and 50 **Ally Against** in the Side columns of Opponent Cues, and are heard only by a player on that side. A plain Ally line still fits either. Where no line of the topic's own fits, the shared ally lines speak, so nobody falls silent.
 
 Four ally lines (TP42, TP43, TP45, TP46) belonged to another topic or named the wrong person and were reworded; the new wording is Claude's draft. Code: `MemberStance.sides`, `MemberStance.SIDES`, the exporter's Side check and `tools/cue_coverage.py`. New test in `test_member_stance.gd`. The list with each line's side as read: `design/review/ALLY_LINES_2026-12-24.csv`.
+
+## Matching ally lines for the other side (2026-12-24, Cameron)
+
+Each of the 635 ally lines marked for one side now has a counterpart for the other: 585 new **Ally Against** lines and 50 new **Ally For** lines, on the 70 topics and BI70 to BI74 (Opponent Cues OC14234 to OC14868). Each keeps the style and move of the line it answers and argues from the topic's own case for or case against. All are Claude's drafts: `design/review/ALLY_LINES_ADDED_2026-12-24.csv` lists them beside the lines they answer.
