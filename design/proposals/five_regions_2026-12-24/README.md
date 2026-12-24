@@ -32,7 +32,6 @@ The IDs of everything that waits stay reserved. `tools/workbook/archive/five_reg
 | OC15864 "a foreign ministry" became "another government" | Ministries are named the way the canon names them |
 | MO098 "licence" became "license" | American spelling |
 | Condition `moment` became `news`; Unlock `trip` and Region ID left out of Venues | How the game already says the same thing |
-
 | Two gifts for each city (Cameron): SH65, SH66, SH70, SH72, SH73, SH75, SH78, SH79, SH82, SH84 cut, and Tokyo's SH58, SH60 to SH64 | They are in this folder's workbook and in git history |
 | The local character now has the first seat in every room that is not a press room (Cameron) | They had no seat in nine of them. Their 405 lines there are Claude's drafts |
 
@@ -41,8 +40,21 @@ The IDs of everything that waits stay reserved. `tools/workbook/archive/five_reg
 | # | Send |
 |---|---|
 | 1 | Lines for the 10 extreme topics and the 10 bills, as planned |
-| 2 | Two or three more home visitors with a question for each Office Hours room (ST796, ST810, ST832, ST850, ST868): each has five visitors for five seats, so a second visit meets the same people |
+| 2 | **Seven new Area Characters for each city, Tokyo too** (table below). The Office Hours rooms now have nine people each, so no more visitors are needed there |
 | 3 | Promise Kept texts whenever a choice makes a promise |
 | 4 | The local character in Room Cast, with lines, for every room that is not a press room; and way-in lines for a press room from its reporters only. The local characters' lines before ST793, ST814 and ST848 are never heard, since only people who sit in a room speak before it |
 | 5 | At least one activity for every site |
 | 6 | Never a protagonist (OP06, OP22, OP35, OP40) on a Room Cast |
+
+### The new Area Characters (Cameron's target, 2026-12-24: eight people in each city, so one trip never shows them all)
+
+| City | IDs | Site | Pictures |
+|---|---|---|---|
+| Tokyo | VEN16 to VEN22 | VN11; VN12; VN13; VN14 | `assets/characters/area/VEN16.png` and so on, one for each person |
+| Washington, D.C. | VEN23 to VEN29 | VN15; VN16; VN17; VN18 | |
+| Lima | VEN30 to VEN36 | VN19; VN20; VN21; VN22 | |
+| Rome | VEN37 to VEN43 | VN23; VN24; VN25; VN26 | |
+| Beijing | VEN44 to VEN50 | VN27; VN28; VN29; VN30 | |
+| Singapore | VEN51 to VEN57 | VN31; VN32; VN33; VN34 | |
+
+For each person: Character ID, name in English, Japanese name and romaji, title, gender (M, F or G), Site, and a line on how they look for the artist. Leave Days and Months blank. No new lines are needed: each city's overheard lines are already written for "somebody at this place", so the new people take them over at once. The lines are heard at every kind of place, so give roles that could be met at a legislature, a press hall, a friendship hall and a station or market alike (a courier, a tour guide, a photographer, a student).

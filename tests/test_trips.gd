@@ -340,6 +340,36 @@ func test_the_citys_own_character_leads_every_room_but_the_press() -> void:
 	assert_gt(checked, 0)
 
 
+## Going back to a city brings new faces: the second Office Hours there seats nobody from the first but the city's own character
+## (2026-12-24, Cameron).
+func test_a_second_trip_brings_new_visitors() -> void:
+	for region: Dictionary in RunTrips.active_regions():
+		for level: Dictionary in DataDB.levels:
+			if str(level.get("location", "")) != str(region["zone"]):
+				continue
+			GameState.office_location = str(region["zone"])
+			# Half of the room's people are old acquaintances from home, which must not cost them their chair on the second trip.
+			GameState.faced_people = {}
+			for index in range(0, DataDB.visitors.size(), 2):
+				GameState.faced_people[str(DataDB.visitors[index]["visitor_id"])] = 3
+			var met: Array[String] = []
+			var topic_asked := 0
+			for trip in 2:
+				for stage: Dictionary in BattleSetup.expand_level(level)["stages"]:
+					if str(stage["mode"]) != "Non-combat":
+						continue
+					for visitor: Dictionary in (stage["visitors"] as Array):
+						var who := str(visitor["name_en"])
+						assert_true(visitor["question"].get("bill_ids") is Array, "%s asks about the level's topic" % who)
+						topic_asked += 1
+						if who != str(_host_of(region)["name"]):
+							assert_false(met.has(who), "%s was already here last time (%s)" % [who, level["level_id"]])
+							met.append(who)
+						var id := str(visitor["visitor_id"])
+						GameState.faced_people[id] = int(GameState.faced_people.get(id, 0)) + 1
+			assert_eq(met.is_empty(), topic_asked == 0)
+
+
 ## Each city's borrowed office has one plain file name, which its trip scenes use too.
 func test_a_citys_office_picture_is_a_plain_file_name() -> void:
 	var names := {}

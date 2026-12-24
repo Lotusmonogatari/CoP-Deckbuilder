@@ -169,3 +169,23 @@ func test_a_room_is_filled_out_when_few_visitors_belong_to_the_office() -> void:
 	var drawn := BattleSetup.prefer_here(pool, 10)
 	assert_eq(drawn.size(), 10, "filled out to the number wanted")
 	assert_eq(drawn[0]["visitor_id"], "V0", "the one that belongs here is in it")
+
+
+## The people who fill a room out are the ones met least often, so a second trip to a city seats new visitors while there are any
+## (2026-12-24, Cameron).
+func test_the_people_who_fill_a_room_out_are_those_met_least() -> void:
+	var pool: Array = [{"visitor_id": "HOST", "location": "Capitol"}]
+	for i in 8:
+		pool.append({"visitor_id": "V%d" % i, "location": "District"})
+	GameState.office_location = Offices.CAPITOL
+	var before: Dictionary = GameState.faced_people
+	for met: Array in [["V0", "V1", "V2", "V3"], ["V4", "V5", "V6", "V7"]]:
+		GameState.faced_people = {"HOST": 1}
+		for id: String in met:
+			GameState.faced_people[id] = 1
+		for attempt in 20:
+			var ids := BattleSetup.prefer_here(pool, 5).map(func(v: Dictionary) -> String: return str(v["visitor_id"]))
+			assert_eq(ids.size(), 5)
+			for id: String in met:
+				assert_false(ids.has(id), "%s was here last time and four others were not" % id)
+	GameState.faced_people = before

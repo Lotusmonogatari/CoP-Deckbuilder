@@ -661,7 +661,7 @@ static func eligible_visitors(stage_id: String) -> Array:
 ## The visitors this office's room draws from (two offices, 2026-11-20): constituents come to the District, fellow
 ## members and party people to the Capitol, and an Either visitor to both. If `count` visitors are wanted and fewer
 ## belong here, the room is filled out with the others, so a room never seats fewer people than it always has.
-static func prefer_here(eligible: Array, count: int) -> Array:
+static func prefer_here(eligible: Array, count: int, met: Dictionary = GameState.faced_people) -> Array:
 	var here: Array = eligible.filter(func(visitor: Dictionary) -> bool:
 		return Offices.is_here(visitor.get("location"), GameState.office_location))
 	if here.size() >= count:
@@ -669,15 +669,9 @@ static func prefer_here(eligible: Array, count: int) -> Array:
 	var others: Array = eligible.filter(func(visitor: Dictionary) -> bool:
 		return not Offices.is_here(visitor.get("location"), GameState.office_location))
 	# The filler is drawn at random, not lowest ID first (Cameron, 2026-12-14), so a room with few people of its own office
-	# lets every eligible visitor from the other office take a turn.
-	var rng := _rng()
-	var shuffled: Array = others.duplicate()
-	for i in range(shuffled.size() - 1, 0, -1):
-		var j := rng.randi_range(0, i)
-		var swap: Variant = shuffled[i]
-		shuffled[i] = shuffled[j]
-		shuffled[j] = swap
-	return here + shuffled.slice(0, count - here.size())
+	# lets every eligible visitor from the other office take a turn; those met least often come first (2026-12-24, Cameron), so a
+	# second trip to a city brings new faces while there are any.
+	return here + PeopleDraw.pick(others, "visitor_id", met, count - here.size(), [], _rng())
 
 
 ## The hand-written pin for one level+slot from
@@ -725,15 +719,17 @@ static func salience_factor(position: Dictionary) -> float:
 ## opponents, per office_hours.md §1.3).
 static func _visitors_for(level_id: String, stage_id: String, slot: int, count: int) -> Array:
 	var everyone := eligible_visitors(stage_id)
-	var eligible := prefer_here(everyone, maxi(count, 1) + 1)
+	var subject := str(DataDB.get_level_subject(level_id).get("bill_id", ""))
+	var met := _met_about(subject, everyone)
+	var eligible := prefer_here(everyone, maxi(count, 1) + 1, met)
 	var pinned := _resolve_visitor_pin(level_id, stage_id, slot)
 	if pinned.is_empty():
-		pinned = _visitor_with_a_question_on(str(DataDB.get_level_subject(level_id).get("bill_id", "")), everyone)
+		pinned = _visitor_with_a_question_on(subject, everyone)
 
 	if count <= 1:
 		if not pinned.is_empty():
 			return [pinned]
-		return PeopleDraw.pick(eligible, "visitor_id", GameState.faced_people, 1, [], _rng())
+		return PeopleDraw.pick(eligible, "visitor_id", met, 1, [], _rng())
 
 	var chosen: Array = []
 	if not pinned.is_empty():
@@ -741,10 +737,28 @@ static func _visitors_for(level_id: String, stage_id: String, slot: int, count: 
 
 	# Same lean-toward-the-unmet draw as opponents (PeopleDraw).
 	var excluded: Array = [str(pinned.get("visitor_id", ""))] if not pinned.is_empty() else []
-	chosen.append_array(PeopleDraw.pick(eligible, "visitor_id", GameState.faced_people,
+	chosen.append_array(PeopleDraw.pick(eligible, "visitor_id", met,
 		count - chosen.size(), excluded, _rng()))
 
 	return chosen
+
+
+## How often each visitor has been met, for the draw. Someone who has already asked about this bill or topic counts as met more than
+## anybody who has not (2026-12-24, Cameron): otherwise a face known well from home would lose its chair to one from the last trip.
+static func _met_about(bill_id: String, visitors: Array) -> Dictionary:
+	if bill_id.is_empty():
+		return GameState.faced_people
+	var met := GameState.faced_people.duplicate()
+	var most := 0
+	for count: Variant in met.values():
+		most = maxi(most, int(count))
+	for visitor: Dictionary in visitors:
+		var id := str(visitor.get("visitor_id", ""))
+		var asked: Array = GameState.visitor_questions_asked.get(id, [])
+		if not asked.is_empty() and DataDB.get_questions_for_visitor(id, bill_id).any(func(question: Dictionary) -> bool:
+				return question.get("bill_ids") is Array and (question["bill_ids"] as Array).has(bill_id) and asked.has(str(question["question_id"]))):
+			met[id] = int(met.get(id, 0)) + most + 1
+	return met
 
 
 ## A visitor who has come about the level's bill (a Visitor Questions row names both) takes the first seat in its Office Hours, the one met

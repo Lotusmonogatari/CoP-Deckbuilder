@@ -4616,3 +4616,12 @@ Tests: `test_alignment_bars.gd`, `test_trips.gd`, and the click tests `trip` (on
 - **Pictures:** one drawing of each local character now serves for the debates, the Office Hours and the places in the city, and a city's office picture also stands behind its trip scenes. `design/ART_CHECKLIST.md` lists the file names.
 
 Tests: `test_trips.gd`, `test_stage_transition.gd`. The workbook changes: `tools/workbook/archive/city_leads_2026-12-24.py`.
+
+## New faces on a second trip (2026-12-24, Cameron)
+
+- **Fixed:** when a room has too few people of its own office, the seats are filled by those the player has met least. They were drawn blind, so a second trip to a city could seat the same visitors again. Someone who has already asked about the room's bill or topic now waits until everyone else has, however well the others are known from elsewhere. Both apply at home too.
+- **Office Hours abroad:** nine people for each of the five rooms instead of five. The twenty who joined are people from Yezo already in the game, each with a question on the room's topic. Each city's own character has a second question.
+- **Watching lines:** ten more for each gallery and street of the five cities (100). They had 6 or 7, all heard in the first hour.
+- **The guide:** how many people a city needs and how to write them (`design/CONTENT_GUIDE.md`, "A city abroad"). The seven new Area Characters for each city are asked for in `design/proposals/five_regions_2026-12-24/README.md`, with their IDs reserved (VEN16 to VEN57).
+
+All new wording is Claude's draft. Scripts: `tools/workbook/archive/city_second_visits_2026-12-24.py`, `city_visitors_2026-12-24.py`. Tests: `test_trips.gd`, `test_offices_content.gd`.

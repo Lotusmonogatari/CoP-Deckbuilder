@@ -626,9 +626,24 @@ A non-bill level can be about a **topic** (wildlife, a service, an industry). Ad
 |---|---|
 | Level | Location is the city's Zone; Needs Discovery `No` (the ticket is the key); no Visit Members unless a room is a member visit |
 | What moves the bar | On **Stages** only: `BR02 +1` in Bar Effects (Support), `BR02 -1` in Bar Effects (Oppose). The briefing adds up the rooms. **Event Choices** and **Venue Activities** have a Bar Effects column too |
-| Office Hours in a topic level | Visitor Questions with the topic in the Bill ID column; the same visitor needs that room in their Stage ID cell. Write for more visitors than the room seats, or a second play meets the same people |
+| Office Hours in a topic level | Visitor Questions with the topic in the Bill ID column; the same visitor needs that room in their Stage ID cell. Nine people for a five-seat room (below) |
 | Place | Zone is the city; at least one activity, or the map shows it as Coming soon. One place in each city has an activity of Kind `shop` |
 | Gift | Two for each city. Shop: Region ID is the city's region (`RG02`), which is also what keeps it out of the Market at home |
 | The city's own character | Leads every room that is not a press room: the room in their Stage cell (Opponents, and Visitors for Office Hours), a pin for the first seat in `data/level_opponent_overrides.json` (or `level_visitor_overrides.json`), and lines of their own for that room, five for each of their three styles and three moves. They are never in a press room, so write them no way-in lines there |
 | News | Condition Type `news`, target the moment's ID |
 | A promise made abroad | Keep its scene's Office at `Capitol` if the player must keep it at home, and always write its Promise Kept Text |
+
+**How many people a city needs (Cameron, 2026-12-24).** One trip should never show everyone. A trip is one week: about 32 hours are left after the trip's story and one level, a level cannot be repeated in the same week, and somebody is overheard about every six moves between places.
+
+| Who | Each city | Why |
+|---|---|---|
+| Office Hours visitors, for a room with five seats | **9**, the city's own character among them (6 at the very least) | The character always has the first chair. Nine people give four new faces on the first trip and four more on the second. For another room: twice the seats, less one |
+| Area Characters | **8**, the city's own character among them (6 at the very least) | Even a player who spends every free hour going from place to place meets all eight in fewer than 1 trip in 10,000. With six it is about 1 in 40 |
+| Questions for the city's own character | **2** or more on that room's topic | They come every time, and should not ask the same thing twice |
+| Watching lines for each gallery and street | **16** or more | The player hears up to 8 in one hour. With 6 or 7 they heard all of them on the first day |
+
+| Rule for these people | |
+|---|---|
+| Visitors | People from Yezo who are already in the game are best: they need a question on the topic and that room in their Stage cell, and no new picture. Leave their Location at a home office. If any are tagged with the city, tag all of them: the city's own people are seated before the others |
+| Area Characters | Site: all four of the city's places. They speak only in overheard lines whose Speaker is `area`. Do not name them on a watching line: the player hears those every day, and would soon have met everyone |
+| Names | Every new person's name, role and Japanese name is a proposal for Cameron to approve |
