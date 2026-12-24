@@ -83,6 +83,20 @@ static func profile_rows(staff_id: String) -> Array[Control]:
 	return rows
 
 
+## "[Staff] is close to ..." (Cameron's words, 2026-12-24): whose side moves this person's Loyalty. Empty for somebody close to nobody.
+static func close_to_line(staff_id: String) -> String:
+	var names: Array[String] = []
+	for id: String in RunStaffBills.organizations_of(GameState, staff_id):
+		names.append(str(DataDB.get_booster(id).get("name_en", id)))
+	if names.is_empty():
+		return ""
+	var person := str(DataDB.get_staff(staff_id).get("name", staff_id))
+	if names.size() == 1:
+		return Text.say("staff.close_to_one", {"name": person, "organization": names[0]})
+	var last: String = names.pop_back()
+	return Text.say("staff.close_to_many", {"name": person, "organizations": ", ".join(PackedStringArray(names)), "last": last})
+
+
 ## Item names for a list of item ids ("none" when empty).
 static func _item_names(ids: Array) -> String:
 	var names: Array[String] = []

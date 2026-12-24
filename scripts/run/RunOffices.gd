@@ -73,7 +73,7 @@ static func roll_travel_encounter(gs: Node, mode: String) -> String:
 	var one_in := Levers.whole("travel_encounter_one_in")
 	if one_in <= 0 or randi_range(1, one_in) != 1:
 		return ""
-	var pool := EventEngine.train_events(DataDB.events)
+	var pool := EventEngine.train_events(DataDB.events, WeekCalendar.today_number(gs.calendar, RunCalendar.calendar_config(gs)))
 	return str(EventEngine.pick_weighted(pool, randf()).get("event_id", ""))
 
 

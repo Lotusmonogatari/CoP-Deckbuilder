@@ -342,6 +342,8 @@ func _run() -> void:
 			RunStaffHire.hire_staff(GameState, "SF15")
 			RunStaffHire.hire_staff(GameState, "SF08")
 			GameState.booster_standing["BO18"] = 50
+			if parts[0] == "dayreport":
+				_seed_staff()
 			if parts[0] == "weekend":
 				GameState.calendar["hours"] = 40
 				office._show_week_over_if_due()
@@ -352,8 +354,13 @@ func _run() -> void:
 					RunStaffDay.staff_assign(GameState, str(GameState.staff_day_pool[index]["uid"]), "SF15" if index != 1 else "SF08")
 				RunStaffDay.staff_confirm_day(GameState)
 				GameState.spend_hours(8)
-				office._maybe_show_staff_report()
-				menu = office._staff_report_panel
+				# The staff's week, with how a bill moved them (2026-12-24): it opens with the new week's report.
+				for bill: Dictionary in DataDB.floor_votes.values():
+					if GameState.staff_week_bills.size() < 3:
+						RunStance.set_bill_lean(GameState, str(bill["bill_id"]), BillStance.SUPPORT)
+						RunStance.apply_stance_vote(GameState, "Yes")
+				office._go_home()
+				menu = office._new_week_panel
 		"music":
 			Layout.music_off = [MusicPlaylist.files(DataDB.playlist)[1]]
 			office._music_tracks.open()

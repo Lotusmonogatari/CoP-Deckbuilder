@@ -459,7 +459,7 @@ func test_a_confirmed_day_is_applied_when_the_next_day_begins() -> void:
 	GameState.spend_hours(8)
 	RunStaffDay.staff_day_sync(GameState)
 	assert_eq(int(GameState.meta["Constituency support"]), before + promised, "what the screen projected is what happens")
-	assert_false(GameState.staff_report_pending.is_empty(), "a report waits for the screen")
+	assert_false(GameState.staff_week_work.is_empty(), "it waits for the week's report")
 	assert_eq(GameState.staff_day_key, -1, "the day is over")
 
 
@@ -472,7 +472,7 @@ func test_a_day_skipped_by_a_long_level_goes_out_of_effect() -> void:
 	GameState.spend_hours(24)   # three days at once
 	RunStaffDay.staff_day_sync(GameState)
 	assert_eq(GameState.meta, before, "no rewards or penalties")
-	assert_true(GameState.staff_report_pending.is_empty())
+	assert_true(GameState.staff_week_work.is_empty())
 	assert_eq(GameState.staff_day_key, -1)
 
 
@@ -498,7 +498,7 @@ func test_a_player_with_no_staff_still_pays_the_due_tasks() -> void:
 	GameState.spend_hours(8)
 	RunStaffDay.staff_day_sync(GameState)
 	assert_eq(int(GameState.meta["Constituency support"]), before - 1, "no one did the casework")
-	assert_false(GameState.staff_report_pending.is_empty(), "and the player is told")
+	assert_false(GameState.staff_week_work.is_empty(), "and the player is told")
 
 
 func test_a_day_with_nothing_due_says_nothing() -> void:
@@ -507,7 +507,7 @@ func test_a_day_with_nothing_due_says_nothing() -> void:
 	GameState.staff_day_pool = _pool(["TK10"])   # no Due task
 	GameState.spend_hours(8)
 	RunStaffDay.staff_day_sync(GameState)
-	assert_true(GameState.staff_report_pending.is_empty())
+	assert_true(GameState.staff_week_work.is_empty())
 
 
 func _uid_of(task_id: String) -> String:

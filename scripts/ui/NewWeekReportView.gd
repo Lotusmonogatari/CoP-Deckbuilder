@@ -2,11 +2,11 @@ class_name NewWeekReportView
 extends RefCounted
 ## The report that opens a new week (Cameron, 2026-12-20), on the shared Office frame, in the same order as the other end-of-period
 ## screens: "Needs your attention" first (dues still owed, the penalty and withdrawn backings, unpaid or lost staff), then the whip's
-## directive result, then what else changed, then the staff's last day. Draws what GameState.go_home reported; decides nothing.
+## directive result, then what else changed, then the staff's week (their work, and how the week's bills moved their Loyalty). Draws what GameState.go_home reported; decides nothing.
 
 
-## `result` is what GameState.go_home returned; `staff_report` the staff's day report (or {}); `go` the Button at the foot.
-static func frame(result: Dictionary, staff_report: Dictionary, go: Button) -> OfficeScreenFrame:
+## `result` is what GameState.go_home returned; `staff_week` the staff's week (or {}) and `staff_bills` how bills moved them; `go` the Button at the foot.
+static func frame(result: Dictionary, staff_week: Dictionary, staff_bills: Array, go: Button) -> OfficeScreenFrame:
 	var look := OfficeFrameStyles.look()
 	var rows: Array[Control] = []
 	var date := UiKit.line(Text.say("office.new_week_body", {"date": str(result.get("date", ""))}), "SmallLabel")
@@ -65,7 +65,7 @@ static func frame(result: Dictionary, staff_report: Dictionary, go: Button) -> O
 	else:
 		changed.free()
 
-	rows.append_array(StaffDayReportView.rows(staff_report, look))
+	rows.append_array(StaffWeekReportView.rows(staff_week, staff_bills, look))
 	var screen := OfficeScreenFrame.new()
 	screen.setup({"title": Text.say("office.new_week_title"), "subtitle": "", "chips": [], "rows": rows, "footer": go})
 	return screen

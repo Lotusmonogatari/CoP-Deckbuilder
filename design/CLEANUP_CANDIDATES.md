@@ -364,3 +364,9 @@ TD3095 to TD3394 were Claude's 12-07 drafts of the staff briefings before each F
 Cameron approved removing superseded papers (and, later that day, the unreferenced `ICON_ART_PROMPT.md` and `ICON_PROMPT_AUDIENCE.md`): finished plans and prompts in `design/proposals/`, the 2026-10-18 balance audit, the 2026-11-20 chat prompt, `design/archive/` and the two older Content Expansion Templates. Still open: 23 old remote branches (`feature/*`, `fix/*`, `docs/*`, `claude/focused-rubin-dz896z`) are far behind `main` and their work is already in it; deleting them needs Cameron's say-so. `ICON_PROMPT.md` and `ICON_GENERATION_BRIEF.md` were removed too (2026-12-16, Cameron).
 
 - **Text rows `travel.moved_line_research`, `travel.moved_line_media`, `travel.moved_line_district`** (2026-12-19): the lines now live in the Staff Roles tab's Moved Line column, so nothing asks for these rows. Safe to remove if Cameron agrees.
+
+## The daily staff report (2026-12-24)
+
+| Candidate | Why |
+|---|---|
+| `StaffAssignmentsView.report_rows` and Text rows `assign.report_*`, `dayreport.changed_heading`, `dayreport.change_line`, `dayreport.cause` | The staff's work is now told once, in the new week's report (`StaffWeekReportView`). Only an old test still calls `report_rows`. Not deleted; for Cameron's say-so. |

@@ -609,7 +609,6 @@ func _build() -> void:
 			_venues.show_campaign_banner_if_due()
 	_install_room_objects()
 	_building = false
-	_maybe_show_staff_report.call_deferred()
 
 
 # ---------------------------------------------------------------------------
@@ -1256,7 +1255,8 @@ func _go_home() -> void:
 	go.name = "NewWeekGo"
 	go.text = Text.say("office.new_week_go")
 	go.pressed.connect(_new_week_panel.close)
-	_new_week_panel.open_frame(NewWeekReportView.frame(result, RunStaffDay.take_staff_report(GameState), go), Text.say("ui.back"))
+	_new_week_panel.open_frame(NewWeekReportView.frame(result, RunStaffDay.take_staff_report(GameState),
+		RunStaffBills.take_week(GameState), go), Text.say("ui.back"))
 
 
 # ---------------------------------------------------------------------------
@@ -4602,6 +4602,11 @@ func _staff_identity_card(staff_id: String, candidate: Dictionary, is_hired: boo
 		var bio := UiKit.line(biography)
 		bio.name = "StaffBiography"
 		identity_column.add_child(bio)
+	var close_to := StaffLoyaltyView.close_to_line(staff_id)
+	if not close_to.is_empty():
+		var friends := UiKit.line(close_to)
+		friends.name = "StaffCloseTo"
+		identity_column.add_child(friends)
 	return identity
 
 
@@ -4854,18 +4859,6 @@ func _on_confirm_day() -> void:
 		GameState.staff_gift_notes = []
 		GameState.staff_gift_scenes = []
 		_staff_report_panel.open_card({"tag": Text.say("assign.gift_title"), "body": body}, "", Text.say("assign.close"))
-
-
-## The day just ended, once, when the Office is free to show it.
-func _maybe_show_staff_report() -> void:
-	RunStaffDay.staff_day_sync(GameState)
-	if GameState.staff_report_pending.is_empty():
-		return
-	for child in get_children():
-		if child is Overlay and (child as Overlay).visible:
-			return
-	_staff_report_panel.open_frame(StaffDayReportView.frame(RunStaffDay.take_staff_report(GameState)), Text.say("ui.back"))
-	SaveManager.autosave()
 
 
 func _on_raise_pay(staff_id: String) -> void:

@@ -84,6 +84,11 @@ static func is_lean(lean: String) -> bool:
 	return lean == SUPPORT or lean == OPPOSE
 
 
+## The side a final vote takes: a Yes stands with the bill's supporters, a No with its opponents, anything else with nobody ("").
+static func side_of_vote(choice: String) -> String:
+	return SUPPORT if choice == "Yes" else (OPPOSE if choice == "No" else "")
+
+
 ## The organizations on the player's own side for this lean.
 static func my_side(side_ids: Dictionary, lean: String) -> Array:
 	if lean == SUPPORT:

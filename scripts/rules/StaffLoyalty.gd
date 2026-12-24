@@ -104,6 +104,18 @@ static func affinity(ally_weights: Dictionary, standing: Dictionary) -> int:
 	return roundi((average - Levers.num("staff_loyalty_affinity_pivot")) / points * Levers.num("staff_loyalty_affinity_step"))
 
 
+## What taking a side on a bill does to one person's Loyalty (2026-12-24): `size` for each organization of theirs on the player's side, less
+## `size` for each on the other side.
+static func bill_shift(organizations: Array[String], my_side: Array, other_side: Array, size: int) -> int:
+	var total := 0
+	for organization: String in organizations:
+		if my_side.has(organization):
+			total += size
+		elif other_side.has(organization):
+			total -= size
+	return total
+
+
 ## +1 every few weeks with the office, up to a total. Called once a week with
 ## the number of weeks the person has now worked.
 static func tenure_gain(weeks_worked: int) -> int:

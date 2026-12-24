@@ -376,11 +376,30 @@ func _show_bill_card() -> void:
 		var chips := OrgChip.side_row(group[0], bool(group[1]))
 		chips.alignment = FlowContainer.ALIGNMENT_CENTER
 		box.add_child(chips)
+		_add_staff_on_side(box, sides, BillStance.SUPPORT if bool(group[1]) else BillStance.OPPOSE)
 	if box.get_child_count() > 0:
 		card.add_child(box)   # inside the bill card, under what it does
 	else:
 		box.free()
 	_add_read_button()
+
+
+## Under a side's organizations: the hired staff who would think better of you for taking it (RunStaffBills), by name. Bills only.
+func _add_staff_on_side(box: VBoxContainer, sides: Dictionary, lean: String) -> void:
+	if bool(_bill.get("is_topic", false)):
+		return
+	var names: Array[String] = []
+	var shifts := RunStaffBills.shifts(GameState, sides, lean)
+	for id: String in shifts.keys():
+		if int(shifts[id]) > 0:
+			names.append(str(DataDB.get_staff(id).get("name", id)))
+	if names.is_empty():
+		return
+	var line := UiKit.line(Text.say("level_intro.staff_on_side", {"names": ", ".join(PackedStringArray(names))}), "SmallLabel")
+	line.name = "StaffOnSide"
+	line.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	line.custom_minimum_size.x = 0.0
+	box.add_child(line)
 
 
 func _add_read_button() -> void:

@@ -106,18 +106,9 @@ static func _repeat_ok(event: Dictionary, ctx: Dictionary) -> bool:
 	return true
 
 
-## Activation Duration, "YY.MM.DD to YY.MM.DD": the event may arrive only on days inside it (blank = always).
+## The event's Activation Duration cell holds today (DateWindow).
 static func _active_today(event: Dictionary, ctx: Dictionary) -> bool:
-	var raw: Variant = event.get("activation_duration")
-	if raw == null or not ctx.has("today"):
-		return true
-	var parts := str(raw).split(" to ")
-	if parts.size() != 2:
-		return true
-	var first := WeekCalendar.parse_date(parts[0].strip_edges())
-	var last := WeekCalendar.parse_date(parts[1].strip_edges())
-	var today := int(ctx["today"])
-	return (first < 0 or today >= first) and (last < 0 or today <= last)
+	return DateWindow.open_on(event.get("activation_duration"), int(ctx.get("today", -1)))
 
 
 ## Why a bought event cannot be arranged now, as a code, or "" when it can.
@@ -193,10 +184,11 @@ static func _has_places(event: Dictionary, place_types: Array) -> bool:
 
 
 ## The encounters that can happen on a trip (two offices, slice 4, 2026-11-20): the events whose Trigger is Train.
-static func train_events(events: Array) -> Array:
+static func train_events(events: Array, today: int = -1) -> Array:
 	var found: Array = []
 	for event: Dictionary in events:
-		if str(event.get("trigger", "")) == "Train" and int(event.get("weight", 0) if event.get("weight") != null else 0) > 0:
+		if str(event.get("trigger", "")) == "Train" and int(event.get("weight", 0) if event.get("weight") != null else 0) > 0 \
+				and DateWindow.open_on(event.get("activation_duration"), today):
 			found.append(event)
 	return found
 
@@ -208,7 +200,8 @@ static func train_events(events: Array) -> Array:
 static func due_dated(events: Array, today: int, done: Array, laws: Dictionary = {}) -> Array:
 	var found: Array = []
 	for event: Dictionary in events:
-		if str(event.get("trigger", "")) != "Dated" or done.has(str(event.get("event_id", ""))) or not LawGate.met(event.get("after_law"), laws):
+		if str(event.get("trigger", "")) != "Dated" or done.has(str(event.get("event_id", ""))) or not LawGate.met(event.get("after_law"), laws) \
+				or not DateWindow.open_on(event.get("activation_duration"), today):   # a dated event missed until its window closed is gone
 			continue
 		var when := WeekCalendar.parse_date(str(event.get("on_date", "")))
 		if when >= 0 and when <= today:

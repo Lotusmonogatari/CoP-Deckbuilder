@@ -30,6 +30,8 @@ static func due_dated_event(gs: Node) -> String:
 	for scene: Dictionary in DecisionScenes.due_follow_ups(DataDB.decision_scenes, gs.decision_log, today, RunCampaign.challenge_outcomes(gs), RunStance.law_facts(gs)):
 		if _scene_waits_for_activation(gs, str(scene.get("follows", ""))):
 			continue
+		if not DateWindow.open_on(get_event(gs, str(scene.get("event_id", ""))).get("activation_duration"), today):
+			continue   # before its window it waits; after it, it never comes
 		if DecisionScenes.whip_is_banded(scene) and whip_line(gs, scene).is_empty():
 			gs.decision_log[str(scene.get("scene_id", ""))] = {"day": today, "choice": gs.WHIP_SKIPPED_LETTER}
 			continue

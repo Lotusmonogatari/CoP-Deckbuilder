@@ -2213,8 +2213,10 @@ SHEETS = {
             # 2026-12-20 (Cameron): the Topic (TPxx) a non-bill level is about, and Retired = Yes to keep a level's row but never offer it.
             ("Topic", "topic", "str"),
             ("Retired", "retired", "str"),
+            # 2026-12-24 (Cameron): "YY.MM.DD to YY.MM.DD": the level is offered only on those days (blank = always). The same cell as on Events.
+            ("Activation Duration", "activation_duration", "str"),
         ],
-        "optional": ["Seasons", "Event Only (Yes/No)", "Level Purpose", "Purpose Speaker", "Location", "Travel Trips", "Protagonist", "After Law", "Visit Members", "Visit Topic", "Topic", "Retired"],
+        "optional": ["Seasons", "Event Only (Yes/No)", "Level Purpose", "Purpose Speaker", "Location", "Travel Trips", "Protagonist", "After Law", "Visit Members", "Visit Topic", "Topic", "Retired", "Activation Duration"],
     },
     # 3 roles (Policy Research Assistant, Media Spokesperson, District
     # Representative) x 7 starting/upgrade tier configs each. The Reward
@@ -2250,9 +2252,14 @@ SHEETS = {
             ("Gift Like Loyalty", "gift_like_loyalty", "int"),
             ("Gift Neutral Loyalty", "gift_neutral_loyalty", "int"),
             ("Gift Dislike Loyalty", "gift_dislike_loyalty", "int"),
+            # 2026-12-24 (Cameron): how far taking a side on a bill moves this person's Loyalty for each organization of theirs it touches,
+            # by the rank they hold (Tier 0, 1, 2). Up with your side, down with the other.
+            ("Bill Loyalty Tier 0", "bill_loyalty_tier_0", "int"),
+            ("Bill Loyalty Tier 1", "bill_loyalty_tier_1", "int"),
+            ("Bill Loyalty Tier 2", "bill_loyalty_tier_2", "int"),
         ],
         "optional": ["Biography", "Role Flavor Text", "Gift Likes", "Gift Dislikes", "Gift Like Loyalty",
-                     "Gift Neutral Loyalty", "Gift Dislike Loyalty"],
+                     "Gift Neutral Loyalty", "Gift Dislike Loyalty", "Bill Loyalty Tier 0", "Bill Loyalty Tier 1", "Bill Loyalty Tier 2"],
     },
     # Bonus Condition 1/2 are free text in three shapes (a staff-tier gate,
     # an unlock gate, a stacking-buff rule) plus literal "N/A" — not a fixed
@@ -3942,19 +3949,14 @@ def validate(data, report):
             except ValueError:
                 report.error("Events", f"{eid} has Is Repeatable '{repeat}' — expected No or a whole number of repeats (1 or more)")
         if row.get("activation_duration"):
-            span = str(row["activation_duration"]).split(" to ")
-            try:
-                if len(span) != 2:
-                    raise ValueError
-                first, last = (datetime.date(2000 + int(p.split(".")[0]), int(p.split(".")[1]), int(p.split(".")[2])) for p in (x.strip() for x in span))
-                if first > last:
-                    report.error("Events", f"{eid} has an Activation Duration that ends before it starts")
-            except (ValueError, IndexError):
-                report.error("Events", f"{eid} has Activation Duration '{row['activation_duration']}' — expected 'YY.MM.DD to YY.MM.DD'")
+            check_date_window(row["activation_duration"], "Events", eid, report)
         if row.get("repeat_gap_weeks") is not None and row["repeat_gap_weeks"] < 1:
             report.error("Events", f"{eid} has a Repeat Duration Gap below 1 week")
     letters_seen = {}
     level_ids_here = {lv["level_id"] for lv in data["levels"]}
+    for lv in data["levels"]:
+        if lv.get("activation_duration"):
+            check_date_window(lv["activation_duration"], "Levels", lv["level_id"], report)
     staff_roles = {str(r.get("role")) for r in data.get("staff", [])}
     for row in data.get("event_choices", []):
         eid = row["event_id"]
@@ -4470,6 +4472,15 @@ PLAYS_IF_WORDS = ("lean_against_party",)
 CAMPAIGN_ROLES = ("Campaign Organizer", "Campaign Fundraiser", "Campaign Van Announcer")
 CAMPAIGN_AVAILABLE = ("office", "chain")
 SCENE_FACES = ("neutral", "attacking", "gaining")
+
+
+def check_date_window(cell, where, who, report):
+    """An Activation Duration cell: two real dates, "YY.MM.DD to YY.MM.DD", the first not after the last (DateWindow.gd reads it)."""
+    span = [part.strip() for part in str(cell).split(" to ")]
+    if len(span) != 2 or not all(_real_date(part) for part in span):
+        report.error(where, f"{who} has Activation Duration '{cell}' — expected 'YY.MM.DD to YY.MM.DD'")
+    elif [int(n) for n in span[0].split(".")] > [int(n) for n in span[1].split(".")]:
+        report.error(where, f"{who} has an Activation Duration that ends before it starts")
 
 
 def _real_date(text):

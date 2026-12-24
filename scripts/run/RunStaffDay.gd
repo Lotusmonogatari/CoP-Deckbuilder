@@ -495,13 +495,11 @@ static func staff_confirm_day(gs: Node) -> String:
 
 
 ## Applies a confirmed day: meta, XP, awareness and standing from the tasks,
-## and Loyalty into the week's task bucket. Leaves a report for the screen.
+## and Loyalty into the week's task bucket. Adds the day to the week the new week's report shows.
 static func _staff_resolve_day(gs: Node) -> void:
 	# A day that was not confirmed (or has no staff) is judged as if nothing was
 	# given out: only the Due tasks nobody took cost anything.
 	var confirmed: Variant = gs.staff_day_confirmed and not RunStaffPay.staff_members(gs).is_empty()
-	var before_meta: Variant = gs.meta.duplicate()
-	var before_xp: Variant = gs.xp
 	var result := StaffTasks.evaluate(gs.staff_day_pool, DataDB.staff_tasks, gs.staff_day_plan if confirmed else {},
 		_staff_eval_members(gs) if confirmed else [], _staff_day_info(gs) if confirmed else {"blocks": gs.staff_day_blocks_total})
 	if (result["lines"] as Array).is_empty() and (result["undone"] as Array).is_empty():
@@ -519,15 +517,13 @@ static func _staff_resolve_day(gs: Node) -> void:
 		gs.staff_week_tasks[id] = clampi(int(gs.staff_week_tasks.get(id, 0)) + int(result["loyalty"][id]), -cap, cap)
 	for id: String in (result["full_days"] as Dictionary).keys():
 		gs.staff_full_days[id] = int(result["full_days"][id])
-	gs.staff_report_pending = {"date": WeekCalendar.date_label(gs.staff_day_key), "result": result,
-		"pool": gs.staff_day_pool.duplicate(true), "before_meta": before_meta, "before_xp": before_xp,
-		"after_meta": gs.meta.duplicate(), "after_xp": gs.xp}
+	gs.staff_week_work = StaffWeek.add_day(gs.staff_week_work, result, gs.staff_day_pool)
 
 
-## The last day's result, once: the Office shows it and it is forgotten.
+## The staff's week so far, once: the new week's report shows it and it starts again.
 static func take_staff_report(gs: Node) -> Dictionary:
-	var report: Dictionary = gs.staff_report_pending
-	gs.staff_report_pending = {}
+	var report: Dictionary = gs.staff_week_work
+	gs.staff_week_work = {}
 	return report
 
 

@@ -18,6 +18,7 @@ static func set_bill_lean(gs: Node, bill_id: String, lean: String) -> void:
 	if bill_id.is_empty() or not BillStance.is_lean(lean):
 		return
 	gs.bill_stance = {"bill_id": bill_id, "lean": lean, "cost": {}, "voted": false}
+	RunStaffBills.on_lean(gs, bill_id, lean)
 	# A topic level draws its rooms' opponents again, now leaning toward the side against the player (BattleSetup.reseat_for_stance).
 	if bill_id.begins_with(DataDB.TOPIC_PREFIX) and gs.level_runner != null:
 		BattleSetup.reseat_for_stance(gs.level_runner.level, gs.level_runner.stages)
@@ -129,6 +130,7 @@ static func apply_stance_vote(gs: Node, choice: String) -> Dictionary:
 	if party_delta != 0:
 		RunParties.apply_floor_vote_favorability(gs, {str(DataDB.player.get("party", "")): party_delta},
 			Text.say("record.cause_stance_switch", {"bill": str(bill.get("bill_name", ""))}))
+	RunStaffBills.on_vote(gs, str(gs.bill_stance.get("bill_id", "")), choice)
 	# Kept on the bill's statute entry so Your Record can show what the vote
 	# itself moved, next to what the outcome did (2026-11-04, Cameron).
 	for law: Dictionary in gs.statute_book:
@@ -198,7 +200,7 @@ static func _apply_law_effect_rows(gs: Node, rows: Array) -> void:
 			gs.campaign_fund = maxi(0, gs.campaign_fund + fund_delta)
 		var staff_delta := StatuteBook.staff_loyalty_delta(row)
 		if staff_delta != 0:
-			RunEvents._staff_loyalty_change(gs, StatuteBook.staff_loyalty_who(row), staff_delta)
+			RunStaffBills.on_law(gs, bill_id, StatuteBook.staff_loyalty_who(row), staff_delta)
 
 
 ## Every segment favorability change goes through here, clamped 0-100

@@ -15,8 +15,9 @@ static func event_office(gs: Node, event: Dictionary) -> String:
 ## The Buyable events, in workbook order.
 static func buyable_events(gs: Node) -> Array:
 	var found: Array = []
+	var today := WeekCalendar.today_number(gs.calendar, RunCalendar.calendar_config(gs))
 	for event: Dictionary in DataDB.events:
-		if str(event.get("trigger", "")) == "Buyable" and gs.in_season(event) \
+		if str(event.get("trigger", "")) == "Buyable" and gs.in_season(event) and DateWindow.open_on(event.get("activation_duration"), today) \
 				and Offices.is_here(event.get("location"), gs.office_location) \
 				and PlaceTokens.has_types(PlaceTokens.names_by_type(DataDB.places, gs.protagonist_id), event.get("needs_place")):
 			found.append(event)
