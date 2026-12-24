@@ -7,7 +7,7 @@ extends RefCounted
 const FIGURE := Vector2(320, 480)
 
 
-## The strip for a bill, or null for one nobody has a position on (a topic).
+## The strip for a bill or a topic, or null for one nobody has a position on.
 static func build(bill: Dictionary, own_party_id: String) -> Control:
 	var entries := order(bill, own_party_id)
 	if entries.is_empty():
@@ -42,7 +42,8 @@ static func order(bill: Dictionary, own_party_id: String) -> Array[Dictionary]:
 		elif str(position.get("disposition", "")) == "Opposed":
 			stance = "opposes"
 		var own := party_id == own_party_id
-		(groups["own" if own else stance] as Array).append({"party": party, "stance": stance, "own": own})
+		(groups["own" if own else stance] as Array).append(
+			{"party": party, "stance": stance, "own": own, "topic": bool(bill.get("is_topic", false))})
 	var out: Array[Dictionary] = []
 	for group: String in groups.keys():
 		for entry: Dictionary in groups[group]:
@@ -101,9 +102,9 @@ static func position_text(entry: Dictionary) -> String:
 		"sponsor":
 			line = Text.say("level_intro.leader_sponsors")
 		"supports":
-			line = Text.say("level_intro.leader_supports")
+			line = Text.say("level_intro.leader_supports_topic") if bool(entry["topic"]) else Text.say("level_intro.leader_supports")
 		"opposes":
-			line = Text.say("level_intro.leader_opposes")
+			line = Text.say("level_intro.leader_opposes_topic") if bool(entry["topic"]) else Text.say("level_intro.leader_opposes")
 		_:
 			line = Text.say("level_intro.leader_undecided")
 	return "%s\n%s" % [Text.say("level_intro.leader_own", words) if bool(entry["own"]) else Text.say("level_intro.leader_party", words), line]

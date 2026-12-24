@@ -126,3 +126,13 @@ func test_only_the_donation_ends_the_matter() -> void:
 		for row: Dictionary in EventEngine.choices_for(DataDB.event_choices, _scene()):
 			var donates := Commitments.of(row).any(func(entry: Dictionary) -> bool: return str(entry["kind"]) == Commitments.DONATION)
 			assert_ne(EventLinks.accusation_of(row).is_empty(), not donates, "%s %s" % [row["event_id"], row["choice"]])
+
+
+func test_no_scene_comes_back_until_every_other_of_its_kind_has_been_seen() -> void:
+	for how: String in RunBrokenPromises.TRIGGERS:
+		var kinds := DataDB.events.filter(func(event: Dictionary) -> bool: return str(event.get("trigger", "")) == RunBrokenPromises.TRIGGERS[how]).size()
+		var seen := {}
+		for i in kinds:
+			RunBrokenPromises.schedule(GameState, RunPromises.promise_vote(GameState, BILL, "Yes", ORG, "Dinner"), how)
+			seen[str((GameState.scheduled_events.back() as Dictionary)["event_id"])] = true
+		assert_eq(seen.size(), kinds, how)

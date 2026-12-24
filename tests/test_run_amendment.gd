@@ -161,10 +161,34 @@ func test_the_debate_hears_its_own_lines_and_other_rooms_never_do() -> void:
 		for suit: Dictionary in DataDB.suits:
 			var name := str(suit["element"])
 			for verb: String in ["attack", "gain", "block"]:
+				var own := _own_opponent_lines(room, bill_id, name, verb)
 				var here := DataDB.get_bill_opponent_cue_lines(bill_id, "", name, verb, [], false, room)
 				var there := DataDB.get_bill_opponent_cue_lines(bill_id, "", name, verb, [], false, debate)
-				for line: String in here:
+				for line: String in own:
 					assert_false(there.has(line), "%s %s %s is heard in both rooms" % [bill_id, name, verb])
+				if own.is_empty():
+					continue
+				own.sort()
+				here.sort()
+				assert_eq(here, own, "%s %s %s: its own lines come first" % [bill_id, name, verb])
+				# Once they have all been said, whatever else was written for the bill joins them, so nobody repeats a line too soon.
+				var said := {}
+				for line: String in own:
+					said[line] = said.size()
+				var later := DataDB.get_bill_opponent_cue_lines(bill_id, "", name, verb, [], false, room, said)
+				assert_gte(later.size(), here.size())
+
+
+## The lines written for this room alone, for a style and a move.
+func _own_opponent_lines(room: String, bill_id: String, suit: String, verb: String) -> Array[String]:
+	var out: Array[String] = []
+	for row: Dictionary in DataDB.opponent_cues:
+		if str(row.get("suit")) == suit and str(row.get("verb")) == verb and row.get("opponent_ids") == null \
+				and row.get("bill_ids") is Array and (row["bill_ids"] as Array).has(bill_id) and row.get("stage_ids") is Array and (row["stage_ids"] as Array).has(room):
+			for i in range(1, 6):
+				if row.get("cue_%d" % i) != null:
+					out.append(str(row["cue_%d" % i]))
+	return out
 
 
 ## The level's sizes: [what a won room moves, what a vote with the lean moves].
@@ -224,3 +248,10 @@ func test_the_result_panel_shows_only_what_the_result_moves() -> void:
 	assert_eq(OutcomePresenter.bill_changes(floor_debate, "loss"), {}, "a lost room moves nobody on the bill")
 	RunAmendment.table(GameState)
 	assert_eq(OutcomePresenter.bill_changes(GameState.level_runner.current_stage(), "loss"), {}, "the reaction came when it was tabled")
+
+
+func test_amendment_rooms_do_not_change_what_an_organization_likes() -> void:
+	var rooms := DataDB.floor_votes.values().map(func(bill: Dictionary) -> String: return str(bill.get("amendment_stage", "")))
+	for question: Dictionary in DataDB.taste_questions()["stage"]:
+		var asked_in: Array = question.get("stage_ids", [])
+		assert_true(asked_in.is_empty() or asked_in.any(func(id: String) -> bool: return not rooms.has(id)), str(question["id"]))

@@ -116,3 +116,61 @@ func test_the_tour_offers_local_topics_each_with_answers_that_promise_something(
 		for row: Dictionary in answers:
 			assert_false(Commitments.of(row).is_empty(), str(row["option_id"]))
 			assert_false(str(row.get("promise_kept_text", "")).is_empty(), str(row["option_id"]))
+
+
+# --- a visitor's or an event's choice that promises a vote (`Promise Vote Aye`, 2026-12-24) ---
+
+func _word(vote: String, org: String = ORG) -> Dictionary:
+	return {"kind": Promises.PROMISE_VOTE, "vote": vote, "bill_id": BILL, "for": org}
+
+
+func test_a_choice_can_promise_a_vote_and_says_so_first() -> void:
+	var label := RunInventory.commitment_label(GameState, "You have my word.", [_word("Yes")])
+	assert_string_contains(label, VoteWords.vote_word("Yes"))
+	assert_eq(RunInventory.commitment_refusal(GameState, [_word("Yes")]), "", "giving one's word costs nothing now")
+	var lines := RunInventory.pay_commitments(GameState, [_word("Yes")], "A visitor", "", {"person": {"id": "VI01", "name": "A visitor", "title": ""}})
+	var promise := RunPromises.vote_promise(GameState, BILL)
+	assert_eq([promise["vote"], promise["for_org"], promise["person"]["name"]], ["Yes", ORG, "A visitor"])
+	assert_string_contains(lines[0], "%+d" % Levers.whole("promise_broken_standing"), "the line says what breaking it costs")
+
+
+func test_two_promises_on_one_bill_are_each_kept_or_broken_by_the_same_vote() -> void:
+	var other := "BO05"
+	RunInventory.pay_commitments(GameState, [_word("Yes"), _word("No", other)], "A visitor")
+	assert_eq(RunPromises.vote_preview(GameState, BILL, "Yes").split("\n").size(), 2)
+	var before := [int(GameState.booster_standing[ORG]), int(GameState.booster_standing[other])]
+	RunPromises.vote_cast(GameState, BILL, "Yes")
+	assert_true(GameState.promises.is_empty())
+	assert_gt(int(GameState.booster_standing[ORG]), before[0])
+	assert_lt(int(GameState.booster_standing[other]), before[1])
+	assert_eq(GameState.last_promise_line.split("\n").size(), 2)
+
+
+func test_every_promised_vote_in_the_workbook_is_about_a_real_bill_and_owed_to_somebody() -> void:
+	var found := 0
+	for question: Dictionary in DataDB.visitor_questions:
+		for letter in ["a", "b", "c", "d"]:
+			for entry: Dictionary in Commitments.of(question, "commitment_" + letter):
+				if Promises.is_vote(entry):
+					found += 1
+					var where := "%s %s" % [question["question_id"], letter]
+					assert_true(DataDB.floor_votes.has(str(entry.get("bill_id", ""))), where)
+					assert_true(entry.has("for") or not GameState._first_pleased_org(question.get("effects_" + letter)).is_empty(), where)
+	assert_gt(found, 0)
+
+
+func test_whoever_came_about_the_bill_takes_the_first_seat() -> void:
+	var tried := 0
+	for level: Dictionary in DataDB.levels:
+		var bill_id := str(DataDB.get_floor_vote(str(level["level_id"])).get("bill_id", ""))
+		if bill_id.is_empty() or level.get("retired") == "Yes":
+			continue
+		for slot in range(1, 11):
+			var stage := DataDB.get_stage(str(level["stage_%d" % slot])) if str(level.get("stage_%d" % slot)).begins_with("ST") else {}
+			if stage.get("mode") != "Non-combat" or BattleSetup._visitor_with_a_question_on(bill_id, BattleSetup.eligible_visitors(str(stage["stage_id"]))).is_empty():
+				continue
+			tried += 1
+			var first: Dictionary = BattleSetup._visitors_for(str(level["level_id"]), str(stage["stage_id"]), slot, 2)[0]
+			assert_true(DataDB.get_questions_for_visitor(str(first["visitor_id"]), bill_id).any(func(question: Dictionary) -> bool:
+				return question.get("bill_ids") is Array and (question["bill_ids"] as Array).has(bill_id)), "%s, %s" % [level["level_id"], stage["stage_id"]])
+	assert_gt(tried, 0)

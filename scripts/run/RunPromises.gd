@@ -49,12 +49,16 @@ static func broken_price(how: String) -> Dictionary:
 
 # --- promises about a vote (2026-12-24, Cameron) ---
 
-## The open promise about this bill, or {}.
+## The open promises about this bill. There can be several, and they can ask for opposite votes: one from a dinner, one from a visitor.
+static func vote_promises(gs: Node, bill_id: String) -> Array:
+	return gs.promises.filter(func(promise: Dictionary) -> bool:
+		return Promises.is_vote(promise) and str(promise.get("bill_id", "")) == bill_id)
+
+
+## The first open promise about this bill, or {}.
 static func vote_promise(gs: Node, bill_id: String) -> Dictionary:
-	for promise: Dictionary in gs.promises:
-		if Promises.is_vote(promise) and str(promise.get("bill_id", "")) == bill_id:
-			return promise
-	return {}
+	var open := vote_promises(gs, bill_id)
+	return {} if open.is_empty() else open[0]
 
 
 ## Promises `org` the player's vote on a bill. It runs out on the day the next campaign season opens.
@@ -70,30 +74,32 @@ static func promise_vote(gs: Node, bill_id: String, vote: String, org: String, s
 ## broken on the spot. The line that tells the player waits in gs.last_promise_line for the vote's result; a missed vote is told at the Office.
 static func vote_cast(gs: Node, bill_id: String, choice: String, missed: bool = false) -> void:
 	gs.last_promise_line = ""
-	var promise := vote_promise(gs, bill_id)
-	if promise.is_empty():
-		return
-	var how := Promises.vote_breaks(promise, choice)
+	var lines: Array[String] = []
+	for promise: Dictionary in vote_promises(gs, bill_id):
+		var how := Promises.vote_breaks(promise, choice)
+		lines.append(_vote_effect_line(gs, promise, how))
+		if how.is_empty():
+			gs.promises.erase(promise)
+			_reward_kept(gs, promise)
+		else:
+			_break_promise(gs, promise, how, missed)
+	gs.last_promise_line = "\n".join(lines)
+
+
+## What voting `choice` would do to the open promises about this bill, a line for each, for the vote screen; "" when there are none.
+static func vote_preview(gs: Node, bill_id: String, choice: String) -> String:
+	var lines: Array[String] = []
+	for promise: Dictionary in vote_promises(gs, bill_id):
+		lines.append(_vote_effect_line(gs, promise, Promises.vote_breaks(promise, choice)))
+	return "\n".join(lines)
+
+
+## "Keeps your promise to ..." or "Breaks your promise to ...", with what it brings or costs. `how` is "" for a promise kept.
+static func _vote_effect_line(gs: Node, promise: Dictionary, how: String) -> String:
 	var who := promise_who(gs, promise)
 	if how.is_empty():
-		gs.promises.erase(promise)
-		_reward_kept(gs, promise)
-		gs.last_promise_line = Text.say("promises.vote_kept", {"who": who, "standing": "%+d" % Levers.whole("promise_kept_standing")})
-		return
-	_break_promise(gs, promise, how, missed)
-	var price := broken_price(how)
-	gs.last_promise_line = Text.say("promises.vote_broken", {"who": who, "standing": "%+d" % int(price["standing"]), "reputation": "%+d" % int(price["reputation"])})
-
-
-## What voting `choice` would do to an open promise about this bill, for the vote screen; "" when there is none.
-static func vote_preview(gs: Node, bill_id: String, choice: String) -> String:
-	var promise := vote_promise(gs, bill_id)
-	if promise.is_empty():
-		return ""
-	var who := promise_who(gs, promise)
-	if Promises.vote_breaks(promise, choice).is_empty():
 		return Text.say("promises.vote_kept", {"who": who, "standing": "%+d" % Levers.whole("promise_kept_standing")})
-	var price := broken_price(Promises.VOTED_AGAINST)
+	var price := broken_price(how)
 	return Text.say("promises.vote_broken", {"who": who, "standing": "%+d" % int(price["standing"]), "reputation": "%+d" % int(price["reputation"])})
 
 

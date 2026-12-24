@@ -28,8 +28,9 @@ static func make_vote(bill_id: String, vote: String, now: int, expires_day: int,
 		"due_at": now, "for_org": org, "source": source, "location": Offices.EITHER}
 
 
-static func is_vote(promise: Dictionary) -> bool:
-	return str(promise.get("kind", "")) == PROMISE_VOTE
+## True for a promise about a vote, and for the commitment entry that makes one ({kind, vote, bill_id, for}: `Promise Vote Aye`).
+static func is_vote(promise: Variant) -> bool:
+	return promise is Dictionary and str(promise.get("kind", "")) == PROMISE_VOTE
 
 
 ## What a vote (or no vote at all: anything but "Yes" and "No") does to a promise about it: "" (kept), VOTED_AGAINST or DID_NOT_VOTE.

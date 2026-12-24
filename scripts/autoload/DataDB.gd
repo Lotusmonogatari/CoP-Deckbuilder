@@ -226,7 +226,7 @@ var floor_votes: Dictionary = {}
 
 ## Topics (Topics tab, TP##, 2026-12-20): a non-bill level's subject. Each is kept in the shape of a bill row
 ## (bill_id, bill_name, bill_description, stakeholders_override, case_for ...) so the lean pick, the stance sides and the scoping of
-## cues, questions and transition lines treat a topic like a bill, with no Floor Vote and no party positions.
+## cues, questions and transition lines treat a topic like a bill, with no Floor Vote. Its party positions say only Supportive, Neutral or Opposed (2026-12-24).
 var topics: Dictionary = {}
 ## The ID prefix of a topic (TP01). A bill is BI##; a stance, a cue or a question names either.
 const TOPIC_PREFIX := "TP"
@@ -243,7 +243,8 @@ static func _index_topics(rows: Variant) -> Dictionary:
 		if topic_id.is_empty():
 			continue
 		var subject := {"bill_id": topic_id, "bill_name": (row as Dictionary).get("name"),
-			"bill_description": (row as Dictionary).get("description"), "positions": [], "is_topic": true}
+			"bill_description": (row as Dictionary).get("description"), "is_topic": true,
+			"positions": _list_or_empty((row as Dictionary).get("positions"))}   # where each party stands (2026-12-24); no seats, as nobody votes
 		for field: String in ["case_for", "case_against", "who_gains", "who_pays", "stakeholders_override", "room"]:
 			subject[field] = (row as Dictionary).get(field)
 		out[topic_id] = subject
@@ -254,6 +255,20 @@ static func _index_topics(rows: Variant) -> Dictionary:
 func get_level_topic(level_id: String) -> Dictionary:
 	var raw: Variant = get_level(level_id).get("topic")
 	return topics.get(str(raw).strip_edges(), {}) if raw != null else {}
+
+
+## The room questions an organization's liked styles are read from (BoosterSuitTendency): all but those asked only in an Amendment Debate.
+## There are hundreds of those, and counting them would quietly change what ten organizations like (2026-12-24).
+func taste_questions() -> Dictionary:
+	if not _taste_questions.is_empty():
+		return _taste_questions
+	var rooms := floor_votes.values().map(func(bill: Dictionary) -> String: return str(bill.get("amendment_stage", "")))
+	for pool: String in questions:
+		_taste_questions[pool] = (questions[pool] as Array).filter(func(question: Dictionary) -> bool:
+			var asked_in: Variant = question.get("stage_ids")
+			return not asked_in is Array or (asked_in as Array).is_empty() \
+				or not (asked_in as Array).all(func(stage_id: Variant) -> bool: return rooms.has(str(stage_id))))
+	return _taste_questions
 
 
 ## What a level is about: its Floor Vote bill, else its Topic, else {}. The lean pick, the stance and the scoping of lines read this.
@@ -383,12 +398,14 @@ var lobbyist_lines: Array = []   ## Lobbyist Lines tab: an organization's own Pr
 ## The questions each kind of room can ask, by stage type, from the five
 ## question tabs. A stage draws from the pool for its type rather than
 ## naming its own, so a new question is one row in the workbook.
+var _taste_questions := {}
 var questions: Dictionary:
 	get:
 		ensure_heavy()
 		return _questions
 	set(value):
 		ensure_heavy()
+		_taste_questions = {}
 		_questions = value
 var _questions: Dictionary = {}
 
@@ -1486,7 +1503,7 @@ func get_player_cue_lines(suit: String, verb: String, stage_id: String = "") -> 
 ## rows that name the bill (2026-10-18). Most specific first: this verb and
 ## this stance, this verb any stance, any verb this stance, any verb any
 ## stance. Empty when nothing is written for the bill.
-func get_bill_player_cue_lines(bill_id: String, suit: String, verb: String, stance: String, stage_id: String = "") -> Array:
+func get_bill_player_cue_lines(bill_id: String, suit: String, verb: String, stance: String, stage_id: String = "", said: Dictionary = {}) -> Array:
 	ensure_heavy()
 	var verbs: Array[String] = []
 	if not verb.is_empty():
@@ -1508,7 +1525,8 @@ func get_bill_player_cue_lines(bill_id: String, suit: String, verb: String, stan
 					found = found.filter(func(line: Dictionary) -> bool:
 						var rooms: Array = line.get("stages", [])
 						return rooms.is_empty() or rooms.has(stage_id))
-					found = own_lines_first(found, stage_id, func(line: Dictionary) -> bool: return not (line.get("stages", []) as Array).is_empty())
+					found = own_lines_first(found, stage_id, func(line: Dictionary) -> bool: return not (line.get("stages", []) as Array).is_empty(),
+						func(line: Dictionary) -> bool: return said.has(str(line.get("text", ""))))
 				if not found.is_empty():
 					out.append_array(found)
 					hit = true
@@ -1571,18 +1589,20 @@ func get_reply_player_cue_lines(reply_kind: String, suit: String, stance: String
 ## empty keeps every line. Within each scope, the opponent's own lines come
 ## first, then the style's, whichever has a line on an allowed side.
 func get_bill_opponent_cue_lines(bill_id: String, opp_id: String, suit: String, verb: String,
-		allowed_sides: Array = [], include_ally: bool = true, stage_id: String = "") -> Array[String]:
+		allowed_sides: Array = [], include_ally: bool = true, stage_id: String = "", said: Dictionary = {}) -> Array[String]:
 	ensure_heavy()
 	var lines: Array[String] = []
+	var amending := is_amendment_room(stage_id)
 	for scope: String in content_keys(bill_id):
+		var kept: Array = []   # [line, tied to this room]
 		for who in [opp_id, suit]:
-			if str(who).is_empty():
+			# The first of the two with a line speaks alone, except in an Amendment Debate, whose own lines are filed by style.
+			if str(who).is_empty() or (not kept.is_empty() and not amending):
 				continue
 			var key := "%s|%s|%s" % [scope, who, verb]
 			var found: Array = _bill_opponent_cues.get(key, [])
 			var sides: Array = _bill_opponent_cue_sides.get(key, [])
 			var rooms: Array = _bill_opponent_cue_stages.get(key, [])
-			var kept: Array = []   # [line, tied to this room]
 			for i in found.size():
 				var side := str(sides[i]) if i < sides.size() else MemberStance.NEUTRAL
 				if not (allowed_sides.is_empty() or allowed_sides.has(side)):
@@ -1591,10 +1611,9 @@ func get_bill_opponent_cue_lines(bill_id: String, opp_id: String, suit: String, 
 				if not stage_id.is_empty() and i < rooms.size() and not (rooms[i] as Array).is_empty() and not (rooms[i] as Array).has(stage_id):
 					continue
 				kept.append([str(found[i]), i < rooms.size() and not (rooms[i] as Array).is_empty()])
-			if not kept.is_empty():
-				for entry: Array in own_lines_first(kept, stage_id, func(entry: Array) -> bool: return bool(entry[1])):
-					lines.append(str(entry[0]))
-				break
+		for entry: Array in own_lines_first(kept, stage_id, func(entry: Array) -> bool: return bool(entry[1]),
+				func(entry: Array) -> bool: return said.has(entry[0])):
+			lines.append(str(entry[0]))
 	# A same-side speaker also has the shared demanding-ally lines, which fit
 	# any bill.
 	if include_ally and allowed_sides.has(MemberStance.ALLY):
@@ -1602,13 +1621,16 @@ func get_bill_opponent_cue_lines(bill_id: String, opp_id: String, suit: String, 
 	return lines
 
 
-## In a bill's Amendment Debate the argument is about the amendment, so when lines were written for that room only those are heard; the
-## bill's general lines fill in where there are none. Every other room hears both together, as before.
-func own_lines_first(found: Array, stage_id: String, is_own: Callable) -> Array:
+## In a bill's Amendment Debate the argument is about the amendment, so the lines written for that room are heard first; the bill's general
+## lines fill in where there are none, and once they have all been said (`is_said`, 2026-12-24: a light amendment has one or two for a move).
+## Every other room hears both together, as before.
+func own_lines_first(found: Array, stage_id: String, is_own: Callable, is_said: Callable = Callable()) -> Array:
 	if not is_amendment_room(stage_id):
 		return found
 	var own := found.filter(is_own)
-	return own if not own.is_empty() else found
+	if own.is_empty() or (is_said.is_valid() and own.size() < found.size() and own.all(is_said)):
+		return found
+	return own
 
 
 ## True when a bill names this stage as the room its amendment is argued in.

@@ -17,8 +17,8 @@ func test_the_picture_follows_the_position() -> void:
 	assert_eq(PartyLeaderStrip.expression_for("undecided"), ArtLoader.NEUTRAL)
 
 
-func test_a_topic_has_no_strip() -> void:
-	assert_null(PartyLeaderStrip.build(DataDB.topics.values()[0], "PT03"))
+func test_a_subject_nobody_has_a_position_on_has_no_strip() -> void:
+	assert_null(PartyLeaderStrip.build({"bill_id": "TP900", "is_topic": true, "positions": []}, "PT03"))
 
 
 func test_two_backings_changed_on_cameron_s_word() -> void:

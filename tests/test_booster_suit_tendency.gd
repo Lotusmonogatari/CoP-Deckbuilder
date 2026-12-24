@@ -37,7 +37,7 @@ func test_the_real_data_gives_every_suit_a_line_or_none_without_crashing() -> vo
 	var suits: Array = []
 	for row in DataDB.suits:
 		suits.append(str(row["element"]))
-	var lines := BoosterSuitTendency.lines(DataDB.questions, suits, BattleSetup.booster_names())
+	var lines := BoosterSuitTendency.lines(DataDB.taste_questions(), suits, BattleSetup.booster_names())
 	assert_gt(lines.size(), 0)
 	for line in lines:
 		assert_false(line.contains("BO"), "organisations are named, not shown as IDs: " + line)

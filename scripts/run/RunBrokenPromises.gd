@@ -18,7 +18,7 @@ static func schedule(gs: Node, promise: Dictionary, how: String) -> void:
 	var org := str(promise.get("for_org", ""))
 	if org.is_empty():
 		return
-	var events := DataDB.events.filter(func(event: Dictionary) -> bool: return str(event.get("trigger", "")) == TRIGGERS[how])
+	var events := _least_seen(gs, DataDB.events.filter(func(event: Dictionary) -> bool: return str(event.get("trigger", "")) == TRIGGERS[how]))
 	if events.is_empty():
 		return
 	var serial := int(str(promise.get("id", "P0")).trim_prefix("P"))
@@ -34,6 +34,16 @@ static func schedule(gs: Node, promise: Dictionary, how: String) -> void:
 		"due_at": gs.time_units + Levers.whole("promise_press_scene_delay" if press else "promise_visit_scene_delay"),
 		"promise": {"org": org, "person": person, "accuser_id": str(accuser.get("accuser_id", "")), "occasion": _occasion(promise),
 			"what": RunPromises.promise_what(gs, promise), "donation": _draw_donation(gs, serial)}})
+
+
+## The scenes met least often this run, counting those already on their way: none comes back until every other has been seen.
+static func _least_seen(gs: Node, events: Array) -> Array:
+	var seen := func(event: Dictionary) -> int:
+		var id := str(event.get("event_id", ""))
+		return int((gs.event_fire_log.get(id, {}) as Dictionary).get("count", 0)) \
+			+ gs.scheduled_events.filter(func(entry: Dictionary) -> bool: return str(entry.get("event_id", "")) == id).size()
+	var fewest: Variant = events.map(seen).min()
+	return events.filter(func(event: Dictionary) -> bool: return seen.call(event) == fewest)
 
 
 ## The donation asked for, drawn once when the scene is queued, so closing and opening the card never changes it.

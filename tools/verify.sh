@@ -94,6 +94,7 @@ python3 tools/test_venue_exporter.py > /dev/null || fail "the venue exporter che
 python3 tools/test_amendment_exporter.py > /dev/null || fail "the amendment exporter checks (tools/test_amendment_exporter.py) did not pass."
 # The economy map (P19, 2026-11-25): the four outputs in design/economy/ must match a fresh run, so a change to Balance, the shop, events,
 # staff or stage pay cannot leave the map stale. Fix: python3 tools/economy_map.py, then commit the result.
+python3 tools/test_promise_exporter.py > /dev/null || fail "the promise exporter checks (tools/test_promise_exporter.py) did not pass."
 python3 tools/test_campaign_exporter.py > /dev/null || fail "the campaign exporter checks (tools/test_campaign_exporter.py) did not pass."
 python3 tools/test_accusation_exporter.py > /dev/null || fail "the accusation exporter checks (tools/test_accusation_exporter.py) did not pass."
 python3 tools/test_gate_tools.py > /dev/null || fail "the gate-helper checks (tools/test_gate_tools.py) did not pass."

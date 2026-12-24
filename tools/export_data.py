@@ -132,7 +132,9 @@ SHEETS = {
         "key": "topic_id",
         "id_pattern": r"^TP\d+$",
         "optional_sheet": True,
-        "optional": ["Case For", "Case Against", "Who Gains", "Who Pays"],
+        # The six party columns (2026-12-24): where each party stands on the topic, folded into "positions" by fold_topic_positions().
+        "optional": ["Case For", "Case Against", "Who Gains", "Who Pays", "Butsutou (PT01)", "Yezo Heritage Party (PT02)", "Frontier Party (PT03)",
+                     "Five Point Independents (PT04)", "Keizaijiyuutou (PT05)", "Country Initiative (PT06)"],
         "columns": [
             ("Topic ID", "topic_id", "id"),
             ("Topic Name", "name", "str"),
@@ -143,6 +145,12 @@ SHEETS = {
             ("Case Against", "case_against", "str"),
             ("Who Gains", "who_gains", "str"),
             ("Who Pays", "who_pays", "str"),
+            ("Butsutou (PT01)", "party_PT01", "str"),
+            ("Yezo Heritage Party (PT02)", "party_PT02", "str"),
+            ("Frontier Party (PT03)", "party_PT03", "str"),
+            ("Five Point Independents (PT04)", "party_PT04", "str"),
+            ("Keizaijiyuutou (PT05)", "party_PT05", "str"),
+            ("Country Initiative (PT06)", "party_PT06", "str"),
         ],
     },
     # Who the player can be (2026-09-26 pull — was data/player.json, written
@@ -2800,8 +2808,18 @@ def coerce(value, kind, where, report):
                     entry["for"] = match.group(6).upper()
                 found.append(entry)
                 continue
-            report.error(where, f"commitment {part!r} is not 'Hours N', 'Funds N', 'Item SHxx' "
-                         "or 'Promise Item SHxx|Hours N|Funds N [within H] [for BOxx]'")
+            # 2026-12-24: the player's word on a bill, kept or broken by the vote. A visitor question's own Bill ID fills in a missing "on".
+            match = re.match(r"^Promise\s+Vote\s+(Aye|Nay)(?:\s+on\s+(BI\d+))?(?:\s+for\s+(BO\d+))?$", part, re.IGNORECASE)
+            if match:
+                entry = {"kind": "promise_vote", "vote": "Yes" if match.group(1).lower() == "aye" else "No"}
+                if match.group(2):
+                    entry["bill_id"] = match.group(2).upper()
+                if match.group(3):
+                    entry["for"] = match.group(3).upper()
+                found.append(entry)
+                continue
+            report.error(where, f"commitment {part!r} is not 'Hours N', 'Funds N', 'Item SHxx', "
+                         "'Promise Item SHxx|Hours N|Funds N [within H] [for BOxx]' or 'Promise Vote Aye|Nay [on BIxx] [for BOxx]'")
         return found
 
     if kind == "promise_effects":
@@ -3123,6 +3141,20 @@ def near_duplicate_words(words):
 
 def ids_from(records, key):
     return {r[key] for r in records if r.get(key)}
+
+
+def fold_topic_positions(data, report):
+    """Folds a topic's six party columns (2026-12-24) into "positions", the shape a bill's own have: [{"party_id", "disposition"}]. All
+    six or none: the stance screen shows every party's leader."""
+    for topic in data.get("topics", []):
+        found = {k[len("party_"):]: topic.pop(k) for k in [k for k in topic if k.startswith("party_")]}
+        filled = {k: str(v).strip() for k, v in found.items() if v}
+        for party_id, stance in filled.items():
+            if stance not in BILL_DISPOSITIONS:
+                report.error("Topics", f"{topic.get('topic_id')} {party_id} is '{stance}': it must be one of {', '.join(BILL_DISPOSITIONS)}")
+        if filled and len(filled) < len(found):
+            report.error("Topics", f"{topic.get('topic_id')} says where some parties stand but not {', '.join(sorted(set(found) - set(filled)))}")
+        topic["positions"] = [{"party_id": party_id, "disposition": stance} for party_id, stance in sorted(filled.items())]
 
 
 def check_topics(data, report, topic_ids):
@@ -5618,9 +5650,28 @@ def check_commitments(data, report):
         for entry in (row.get("promise_kept") or []) + (row.get("promise_broken") or []):
             if str(entry["target"]).startswith("BO") and entry["target"] not in booster_ids:
                 report.error(where, f"promise effect names {entry['target']}, which is not in the Boosters tab")
-    # 2026-10-31 (Cameron): every promise says what keeping it looks like.
+    # 2026-12-24: a promised vote names its bill: the cell's own "on BIxx", else the one Bill ID of the visitor question it stands on.
+    bill_ids = set(data.get("floor_votes") or {})
+    def vote_promise_check(where, commitment, row_bills):
+        for entry in commitment or []:
+            if entry.get("kind") != "promise_vote":
+                continue
+            if not entry.get("bill_id") and len(row_bills) == 1:
+                entry["bill_id"] = row_bills[0]
+            if entry.get("bill_id") not in bill_ids:
+                report.error(where, "promises a vote but names no bill: write 'Promise Vote Aye on BIxx', or give the row exactly one Bill ID")
+            if entry.get("for") and entry["for"] not in booster_ids:
+                report.error(where, f"promises a vote to {entry['for']}, which is not in the Boosters tab")
+    for row in data.get("event_choices", []):
+        vote_promise_check(f"Event Choices {row.get('event_id')} {row.get('choice')}", row.get("commitment"), [])
+    for row in data.get("event_options", []):
+        vote_promise_check(f"Event Options {row.get('option_id')}", row.get("commitment"), [])
+    for row in data.get("visitor_questions", []):
+        for c in "abcd":
+            vote_promise_check(f"Visitor Questions {row.get('question_id')} {c.upper()}", row.get("commitment_" + c), row.get("bill_ids") or [])
+    # 2026-10-31 (Cameron): every promise says what keeping it looks like. A promised vote is kept on the Floor Vote screen, which says so itself.
     def promise_text_check(where, commitment, text):
-        promised = any(str(e.get("kind", "")).startswith("promise") for e in commitment or [])
+        promised = any(str(e.get("kind", "")).startswith("promise") and e.get("kind") != "promise_vote" for e in commitment or [])
         if promised and not text:
             report.warn(where, "makes a promise but has no Promise Kept Text")
         if text and not promised:
@@ -6934,6 +6985,7 @@ def main():
     fold_area_visitors(data, report)
     fold_questions(data, report)
     fold_floor_votes(data, report)
+    fold_topic_positions(data, report)
     fold_event_text(data, report)
     validate(data, report)
     check_rooms(data, report)

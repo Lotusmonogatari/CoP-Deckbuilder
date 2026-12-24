@@ -677,6 +677,8 @@ static func commitment_label(gs: Node, text: String, list: Array) -> String:
 		if Promises.is_promise(entry):
 			var shown := Promises.make(entry, 0, Levers.whole("promise_default_deadline_hours"), "", "", 0)
 			later_parts.append(Text.say("commit.promise", {"what": RunPromises.promise_what(gs, shown), "count": int(shown["due_at"])}))
+		if Promises.is_vote(entry):
+			later_parts.append(Text.say("commit.promise_vote", {"what": RunPromises.promise_what(gs, entry)}))
 	var parts: Array[String] = []
 	if not now_parts.is_empty():
 		parts.append(Text.say("commit.act_now", {"costs": ", ".join(now_parts)}))
@@ -733,6 +735,9 @@ static func pay_commitments(gs: Node, list: Array, source: String = "", fallback
 				scheduled["group"] = group
 			gs.scheduled_events.append(scheduled)
 			continue
+		if Promises.is_vote(entry):
+			lines.append(_promise_a_vote(gs, entry, source, fallback_org, terms))
+			continue
 		if Promises.is_promise(entry):
 			gs.promise_serial += 1
 			var promise := Promises.make(entry, gs.time_units, Levers.whole("promise_default_deadline_hours"),
@@ -763,6 +768,19 @@ static func pay_commitments(gs: Node, list: Array, source: String = "", fallback
 		_take_item(gs, item_id)
 		lines.append(Text.say("commit.item_given", {"item": str(DataDB.get_shop_item(item_id).get("name", item_id))}))
 	return lines
+
+
+## A choice that gives the player's word on a bill (`Promise Vote Aye`, 2026-12-24): the vote itself keeps or breaks it. Returns the line
+## that says so, with what keeping and breaking it means.
+static func _promise_a_vote(gs: Node, entry: Dictionary, source: String, fallback_org: String, terms: Dictionary) -> String:
+	var org := str(entry["for"]) if entry.get("for") != null else fallback_org
+	var promise := RunPromises.promise_vote(gs, str(entry.get("bill_id", "")), str(entry.get("vote", "")), org, source)
+	if terms.has("person"):
+		promise["person"] = terms["person"]
+	var price := RunPromises.broken_price(Promises.VOTED_AGAINST)
+	return Text.say("promise.made_vote", {"who": RunPromises.promise_who(gs, promise), "what": RunPromises.promise_what(gs, promise)}) + " " \
+		+ Text.say("hosted.vote_terms", {"kept": "%+d" % Levers.whole("promise_kept_standing"), "standing": "%+d" % int(price["standing"]),
+			"reputation": "%+d" % int(price["reputation"])})
 
 
 ## One whole copy leaves the inventory (handed over, promised, given away): the

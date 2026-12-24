@@ -1287,7 +1287,7 @@ func _tastes_for(ids: Array) -> Dictionary:
 	for booster_id: String in ids:
 		if not backed.has(booster_id):
 			continue
-		var taste := BoosterSuitTendency.taste_of(DataDB.questions, booster_id, suits)
+		var taste := BoosterSuitTendency.taste_of(DataDB.taste_questions(), booster_id, suits)
 		var likes: Array = taste["likes"]
 		var dislikes: Array = taste["dislikes"]
 		if likes.is_empty() and dislikes.is_empty():

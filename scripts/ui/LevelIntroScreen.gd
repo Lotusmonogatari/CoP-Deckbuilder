@@ -207,7 +207,7 @@ func _show_lean_choice() -> void:
 	_show_player_figures()
 
 
-## Every party's leader, drawn by where the party stands (Cameron, 2026-12-24). A topic has no party positions, so it shows none.
+## Every party's leader, drawn by where the party stands on the bill or the topic (Cameron, 2026-12-24).
 func _show_party_leaders() -> void:
 	var strip := PartyLeaderStrip.build(_bill, RunParties.own_party_id(GameState))
 	if strip == null:
@@ -248,6 +248,14 @@ func _fit_player_figures() -> void:
 		_oppose_portrait.custom_minimum_size.y = height
 
 
+## What the pick does to Party support. A topic has no vote, so standing with or against the party on one counts for half of what a bill's
+## does (Cameron, 2026-12-24).
+static func lean_delta(subject: Dictionary, own_position: Dictionary, lean: String) -> int:
+	var magnitude := Levers.whole("lean_topic_party_support_delta") if bool(subject.get("is_topic", false)) \
+		else Levers.whole("lean_party_support_delta")
+	return BillLean.party_support_delta(own_position, lean, magnitude)
+
+
 func _on_lean_chosen(lean: String) -> void:
 	if _lean_resolved:
 		return
@@ -264,8 +272,7 @@ func _on_lean_chosen(lean: String) -> void:
 
 	RunStance.set_bill_lean(GameState, str(_bill.get("bill_id", "")), lean)
 
-	var magnitude := Levers.whole("lean_party_support_delta")
-	var delta := BillLean.party_support_delta(own_position, lean, magnitude)
+	var delta := lean_delta(_bill, own_position, lean)
 	if delta != 0:
 		RunParties.apply_floor_vote_favorability(GameState, {own_party_name: delta},
 			Text.say("record.cause_lean", {"bill": str(_bill.get("bill_name", ""))}))
@@ -353,8 +360,7 @@ func _show_bill_card() -> void:
 		line.custom_minimum_size.x = 0.0
 		card.add_child(line)
 	title.custom_minimum_size.x = 0.0
-	var promise := RunPromises.vote_promise(GameState, str(_bill.get("bill_id", "")))
-	if not promise.is_empty():
+	for promise: Dictionary in RunPromises.vote_promises(GameState, str(_bill.get("bill_id", ""))):
 		var reminder := UiKit.line(Text.say("promises.vote_reminder", {"who": RunPromises.promise_who(GameState, promise),
 			"vote": VoteWords.vote_word(str(promise["vote"]))}), "SmallLabel")
 		reminder.name = "PromiseReminder"

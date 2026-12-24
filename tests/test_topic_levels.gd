@@ -77,3 +77,29 @@ func test_preference_never_beats_fewer_faced() -> void:
 func test_opposing_people_empty_outside_a_topic() -> void:
 	GameState.bill_stance = {}
 	assert_eq(BattleSetup._opposing_people([{"opp_id": "A", "affiliation": "BO01"}]), [])
+
+
+func test_every_party_stands_somewhere_on_every_topic() -> void:
+	for topic: Dictionary in DataDB.topics.values():
+		assert_eq((topic["positions"] as Array).size(), DataDB.parties.size(), str(topic["bill_id"]))
+		var strip := PartyLeaderStrip.build(topic, "PT01")
+		assert_not_null(strip, str(topic["bill_id"]))
+		if strip != null:
+			strip.free()
+
+
+func test_a_member_argues_where_their_party_stands_on_the_topic() -> void:
+	var party: Dictionary = DataDB.parties[0]
+	var member := {"opp_id": "OP900", "party": party["name"], "affiliation": "BO17"}
+	for pair: Array in [["Supportive", MemberStance.FOR], ["Opposed", MemberStance.AGAINST], ["Neutral", ""]]:
+		var topic := {"bill_id": "TP900", "positions": [{"party_id": party["party_id"], "disposition": pair[0]}]}
+		assert_eq(MemberStance.argued_side(member, topic, DataDB.parties, {}, 25), pair[1], pair[0])
+
+
+func test_a_topic_moves_party_support_by_its_own_number() -> void:
+	var intro: GDScript = load("res://scripts/ui/LevelIntroScreen.gd")
+	var backs := {"disposition": "Supportive"}
+	var on_topic := int(DataDB.balance.get("lean_topic_party_support_delta"))
+	assert_eq(intro.lean_delta({"is_topic": true}, backs, BillLean.SUPPORT), on_topic)
+	assert_eq(intro.lean_delta({"is_topic": true}, backs, BillLean.OPPOSE), -on_topic)
+	assert_eq(intro.lean_delta({}, backs, BillLean.SUPPORT), int(DataDB.balance.get("lean_party_support_delta")))

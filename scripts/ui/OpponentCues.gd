@@ -77,7 +77,7 @@ static func for_move(opponent: Dictionary, verb: String, stage_id: String, turn:
 		if undecided:
 			allowed = MemberStance.with_undecided(allowed, true,
 				DataDB.has_bill_opponent_side_lines(bill_id, opp_id, bill_suit, verb, MemberStance.UNDECIDED, stage_id))
-		var about_bill: Array[String] = DataDB.get_bill_opponent_cue_lines(bill_id, opp_id, bill_suit, verb, allowed, false, stage_id)
+		var about_bill: Array[String] = DataDB.get_bill_opponent_cue_lines(bill_id, opp_id, bill_suit, verb, allowed, false, stage_id, GameState.opponent_lines_said)
 		var no_own_lines := about_bill.is_empty()
 		var leader_line := MemberStance.leader_line(opponent, bill, DataDB.parties)
 		if not leader_line.is_empty():

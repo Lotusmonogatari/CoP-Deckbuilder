@@ -722,8 +722,11 @@ static func salience_factor(position: Dictionary) -> float:
 ## parallel column just to mean the same thing for visitors instead of
 ## opponents, per office_hours.md §1.3).
 static func _visitors_for(level_id: String, stage_id: String, slot: int, count: int) -> Array:
-	var eligible := prefer_here(eligible_visitors(stage_id), maxi(count, 1) + 1)
+	var everyone := eligible_visitors(stage_id)
+	var eligible := prefer_here(everyone, maxi(count, 1) + 1)
 	var pinned := _resolve_visitor_pin(level_id, stage_id, slot)
+	if pinned.is_empty():
+		pinned = _visitor_with_a_question_on(str(DataDB.get_floor_vote(level_id).get("bill_id", "")), everyone)
 
 	if count <= 1:
 		if not pinned.is_empty():
@@ -740,6 +743,18 @@ static func _visitors_for(level_id: String, stage_id: String, slot: int, count: 
 		count - chosen.size(), excluded, _rng()))
 
 	return chosen
+
+
+## A visitor who has come about the level's bill (a Visitor Questions row names both) takes the first seat in its Office Hours, the one met
+## least often first (2026-12-24); {} when nobody has. Without this one visitor among seventy would bring the bill's own question.
+static func _visitor_with_a_question_on(bill_id: String, eligible: Array) -> Dictionary:
+	if bill_id.is_empty():
+		return {}
+	var asking := eligible.filter(func(visitor: Dictionary) -> bool:
+		return DataDB.get_questions_for_visitor(str(visitor.get("visitor_id", "")), bill_id).any(func(question: Dictionary) -> bool:
+			return question.get("bill_ids") is Array and (question["bill_ids"] as Array).has(bill_id)))
+	var drawn := PeopleDraw.pick(asking, "visitor_id", GameState.faced_people, 1, [], _rng())
+	return {} if drawn.is_empty() else drawn[0]
 
 
 ## Which one of a visitor's several possible questions this exchange asks —
@@ -760,6 +775,12 @@ static func _question_for_visitor(visitor_id: String, level_id: String = "") -> 
 		return scope is Array and (scope as Array).has(bill_id))
 	if not bill_id.is_empty() and not about_bill.is_empty():
 		questions = about_bill
+		# Among those, one that asks for the player's vote (an answer promises it) comes up more often (2026-12-24).
+		var asks_for_vote: Array = questions.filter(func(question: Dictionary) -> bool:
+			return ["a", "b", "c", "d"].any(func(letter: String) -> bool:
+				return Commitments.of(question, "commitment_" + letter).any(Promises.is_vote)))
+		if not asks_for_vote.is_empty() and _rng().randf() * 100.0 < Levers.num("visitor_vote_question_chance"):
+			questions = asks_for_vote
 	# A question with a Seasons cell is only asked in those seasons' months (Cameron, 2026-11-22); if none is in season, any is.
 	var in_season: Array = questions.filter(func(question: Dictionary) -> bool: return GameState.in_season(question))
 	if not in_season.is_empty():
