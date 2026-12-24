@@ -8,19 +8,20 @@ stands in for every expression.
 | Kind | Drawn |
 |---|---|
 | Protagonists | 24 / 28 |
-| Opponents | 218 / 715 |
+| Opponents | 355 / 820 |
 | Staff | 120 / 120 |
-| Visitors | 985 / 1100 |
-| Card art | 70 / 70 |
+| Visitors | 990 / 1130 |
+| Card art | 70 / 76 |
 | Backgrounds | 52 / 52 |
-| Area characters (open-world people: VEN = one venue, CA = Capital Area, CB = Capitol interior, DI = District) | 257 / 257 |
+| Area characters (open-world people: VEN = one venue, CA = Capital Area, CB = Capitol interior, DI = District) | 257 / 263 |
 | Organisation icons | 32 / 32 |
 | Audience icons (Boosters panel) | 5 / 5 |
-| Shop item icons | 40 / 40 |
+| Shop item icons | 40 / 58 |
 | Cosmetic package icons | 9 / 9 |
-| Venue backgrounds | 19 / 20 |
-| Venue activity icons | 25 / 26 |
-| Decision scenes with a picture to show | 6 / 32 |
+| Venue backgrounds | 19 / 44 |
+| Offices abroad | 0 / 6 |
+| Venue activity icons | 52 / 59 |
+| Decision scenes with a picture to show | 38 / 64 |
 
 ## Protagonists — `assets/characters/protagonists/`
 
@@ -41,19 +42,19 @@ stands in for every expression.
 | OP83 | Teinei Macmillan | ✓ | ✓ | ✓ | ✓ | ✓ |
 | OP29 | Imekanu Resu | ☐ | ☐ | ☐ | ☐ | ☐ |
 | OP36 | Kakuei Sato | ☐ | ☐ | ☐ | ☐ | ☐ |
-| OP91 | Utemaru Naizen | ☐ | ☐ | ☐ | ☐ | ☐ |
+| OP91 | Utemaru Naizen | ✓ | ✓ | ✓ | ✓ | ✓ |
 | OP47 | Kitahime Haibi | ☐ | ☐ | ☐ | ☐ | ☐ |
 | OP82 | Tama Tsujikono | ☐ | ☐ | ☐ | ☐ | ☐ |
-| OP78 | Siatuy Sanota | ☐ | ☐ | ☐ | ☐ | ☐ |
+| OP78 | Siatuy Sanota | ✓ | ✓ | ✓ | ✓ | ✓ |
 | OP33 | Juba Kasumu | ✓ | ✓ | ✓ | ✓ | ✓ |
 | OP57 | Masanori Shizugata | ☐ | ☐ | ☐ | ☐ | ☐ |
-| OP103 | Daichi Moribe | ☐ | ☐ | ☐ | ☐ | ☐ |
-| OP104 | Haruna Sekiguchi | ✓ | ☐ | ☐ | ☐ | ☐ |
-| OP105 | Ryusei Tobata | ☐ | ☐ | ☐ | ☐ | ☐ |
-| OP106 | Kanae Isurugi | ☐ | ☐ | ☐ | ☐ | ☐ |
-| OP107 | Motoharu Zenke | ☐ | ☐ | ☐ | ☐ | ☐ |
+| OP103 | Daichi Moribe | ✓ | ✓ | ✓ | ✓ | ✓ |
+| OP104 | Haruna Sekiguchi | ✓ | ✓ | ✓ | ✓ | ✓ |
+| OP105 | Ryusei Tobata | ✓ | ✓ | ✓ | ✓ | ✓ |
+| OP106 | Kanae Isurugi | ✓ | ✓ | ✓ | ✓ | ✓ |
+| OP107 | Motoharu Zenke | ✓ | ✓ | ✓ | ✓ | ✓ |
 | OP108 | Sachiko Endou | ✓ | ✓ | ✓ | ✓ | ✓ |
-| OP109 | Renji Kobata | ☐ | ☐ | ☐ | ☐ | ☐ |
+| OP109 | Renji Kobata | ✓ | ✓ | ✓ | ✓ | ✓ |
 | OP14 | Donald Shibata | ☐ | ☐ | ☐ | ☐ | ☐ |
 | OP34 | Tae-jun Jung | ☐ | ☐ | ☐ | ☐ | ☐ |
 | OP60 | Migimura Okamuradonzai | ✓ | ✓ | ✓ | ✓ | ✓ |
@@ -81,16 +82,16 @@ stands in for every expression.
 | OP63 | Namgung Ryung | ☐ | ☐ | ☐ | ☐ | ☐ |
 | OP73 | Lee-min Seong | ☐ | ☐ | ☐ | ☐ | ☐ |
 | OP21 | Hee-seop Han | ✓ | ✓ | ✓ | ✓ | ✓ |
-| OP52 | Koyki Kurasno | ☐ | ☐ | ☐ | ☐ | ☐ |
+| OP52 | Koyki Kurasno | ✓ | ✓ | ✓ | ✓ | ✓ |
 | OP66 | Nonaka Yoshie | ☐ | ☐ | ☐ | ☐ | ☐ |
 | OP48 | Kiyabu Waritai | ☐ | ☐ | ☐ | ☐ | ☐ |
 | OP76 | Shiba Momoe | ☐ | ☐ | ☐ | ☐ | ☐ |
 | OP88 | Tsukuhito Keri | ☐ | ☐ | ☐ | ☐ | ☐ |
 | OP04 | Aoi Oba | ☐ | ☐ | ☐ | ☐ | ☐ |
-| OP31 | Iwao Nagamine | ☐ | ☐ | ☐ | ☐ | ☐ |
+| OP31 | Iwao Nagamine | ✓ | ✓ | ✓ | ✓ | ✓ |
 | OP58 | Masato Maruyama | ☐ | ☐ | ☐ | ☐ | ☐ |
 | OP90 | Tsutomu Hirano | ☐ | ☐ | ☐ | ☐ | ☐ |
-| OP11 | Barclay Brigham | ☐ | ☐ | ☐ | ☐ | ☐ |
+| OP11 | Barclay Brigham | ✓ | ✓ | ✓ | ✓ | ✓ |
 | OP12 | Chi Zoku | ✓ | ✓ | ✓ | ✓ | ✓ |
 | OP25 | Hikari Suimoto | ☐ | ☐ | ☐ | ☐ | ☐ |
 | OP70 | Poiya Kanu | ✓ | ✓ | ✓ | ✓ | ✓ |
@@ -101,7 +102,7 @@ stands in for every expression.
 | OP98 | Yoshida Cho | ☐ | ☐ | ☐ | ☐ | ☐ |
 | OP06 | Arata Ran | ✓ | ✓ | ✓ | ✓ | ✓ |
 | OP43 | Kimiko Chinen | ✓ | ✓ | ✓ | ✓ | ✓ |
-| OP46 | Kisar Masayoshi | ☐ | ☐ | ☐ | ☐ | ☐ |
+| OP46 | Kisar Masayoshi | ✓ | ✓ | ✓ | ✓ | ✓ |
 | OP20 | Gorou Kon | ✓ | ✓ | ✓ | ✓ | ✓ |
 | OP44 | Kina Kewtum | ☐ | ☐ | ☐ | ☐ | ☐ |
 | OP55 | Lyosha Morozov | ☐ | ☐ | ☐ | ☐ | ☐ |
@@ -113,7 +114,7 @@ stands in for every expression.
 | OP56 | Mao Saeki | ☐ | ☐ | ☐ | ☐ | ☐ |
 | OP18 | Gavin Ronaldson | ☐ | ☐ | ☐ | ☐ | ☐ |
 | OP59 | Masayoshi Sera | ☐ | ☐ | ☐ | ☐ | ☐ |
-| OP19 | Goko Morino | ☐ | ☐ | ☐ | ☐ | ☐ |
+| OP19 | Goko Morino | ✓ | ✓ | ✓ | ✓ | ✓ |
 | OP68 | Okita Shiori | ☐ | ☐ | ☐ | ☐ | ☐ |
 | OP13 | Cyril Slater | ✓ | ✓ | ✓ | ✓ | ✓ |
 | OP101 | Yuriko Mayeda | ✓ | ✓ | ✓ | ✓ | ✓ |
@@ -135,9 +136,9 @@ stands in for every expression.
 | OP28 | Iida Eri | ✓ | ✓ | ✓ | ✓ | ✓ |
 | OP02 | Amaya Matsumae | ✓ | ✓ | ✓ | ✓ | ✓ |
 | OP26 | Hyun-jae Hyeong | ☐ | ☐ | ☐ | ☐ | ☐ |
-| OP100 | Yuki Kasukasa | ☐ | ☐ | ☐ | ☐ | ☐ |
+| OP100 | Yuki Kasukasa | ✓ | ✓ | ✓ | ✓ | ✓ |
 | OP16 | Eiji Fujioka | ☐ | ☐ | ☐ | ☐ | ☐ |
-| OP87 | Tomio Katayama | ☐ | ☐ | ☐ | ☐ | ☐ |
+| OP87 | Tomio Katayama | ✓ | ✓ | ✓ | ✓ | ✓ |
 | OP111 | Reiko Habutae | ✓ | ✓ | ✓ | ✓ | ✓ |
 | OP112 | Julian Beckett | ☐ | ☐ | ☐ | ☐ | ☐ |
 | OP113 | Miyu Katsuranagi | ☐ | ☐ | ☐ | ☐ | ☐ |
@@ -145,20 +146,20 @@ stands in for every expression.
 | OP115 | Aoba Shindou | ✓ | ✓ | ✓ | ✓ | ✓ |
 | OP116 | Torao Kishibe | ☐ | ☐ | ☐ | ☐ | ☐ |
 | OP117 | Nanase Orikuchi | ☐ | ☐ | ☐ | ☐ | ☐ |
-| OP118 | Fumihiko Takashiro | ☐ | ☐ | ☐ | ☐ | ☐ |
-| OP119 | Chiyo Hatakenaka | ☐ | ☐ | ☐ | ☐ | ☐ |
-| OP120 | Genzou Amamiya | ☐ | ☐ | ☐ | ☐ | ☐ |
+| OP118 | Fumihiko Takashiro | ✓ | ✓ | ✓ | ✓ | ✓ |
+| OP119 | Chiyo Hatakenaka | ✓ | ✓ | ✓ | ✓ | ✓ |
+| OP120 | Genzou Amamiya | ✓ | ✓ | ✓ | ✓ | ✓ |
 | OP121 | Umiko Sagawatari | ☐ | ☐ | ☐ | ☐ | ☐ |
-| OP122 | Norio Machimura | ☐ | ☐ | ☐ | ☐ | ☐ |
+| OP122 | Norio Machimura | ✓ | ✓ | ✓ | ✓ | ✓ |
 | OP123 | Yuzuki Handa | ✓ | ✓ | ✓ | ✓ | ✓ |
-| OP124 | Kotarou Shishikura | ☐ | ☐ | ☐ | ☐ | ☐ |
+| OP124 | Kotarou Shishikura | ✓ | ✓ | ✓ | ✓ | ✓ |
 | OP125 | Reona Tatebayashi | ☐ | ☐ | ☐ | ☐ | ☐ |
 | OP15 | Edward Grinner | ✓ | ✓ | ✓ | ✓ | ✓ |
 | OP22 | Haru Yashi | ✓ | ✓ | ✓ | ✓ | ✓ |
 | OP35 | Jyurou Nishihara | ✓ | ✓ | ✓ | ✓ | ✓ |
 | OP40 | Kenshin Sako | ✓ | ✓ | ✓ | ✓ | ✓ |
-| OP27 | Ichizaki Namu | ☐ | ☐ | ☐ | ☐ | ☐ |
-| OP102 | Emi Katsuragawa | ✓ | ☐ | ☐ | ☐ | ☐ |
+| OP27 | Ichizaki Namu | ✓ | ✓ | ✓ | ✓ | ✓ |
+| OP102 | Emi Katsuragawa | ✓ | ✓ | ✓ | ✓ | ✓ |
 | OP10 | Aki Rono | ✓ | ✓ | ✓ | ✓ | ✓ |
 | OP126 | Hinata Kusakabe | ☐ | ☐ | ☐ | ☐ | ☐ |
 | OP127 | Sota Arakawa | ☐ | ☐ | ☐ | ☐ | ☐ |
@@ -169,15 +170,36 @@ stands in for every expression.
 | OP132 | Tomoe Sakamoto | ☐ | ☐ | ☐ | ☐ | ☐ |
 | OP133 | Isamu Takaoka | ✓ | ✓ | ✓ | ✓ | ✓ |
 | OP134 | Nobuko Ezaki | ✓ | ✓ | ✓ | ✓ | ✓ |
-| OP135 | Umi Sorazami | ✓ | ☐ | ☐ | ☐ | ☐ |
+| OP135 | Umi Sorazami | ✓ | ✓ | ✓ | ✓ | ✓ |
 | OP136 | Tsuyoshi Nakahara | ☐ | ☐ | ☐ | ☐ | ☐ |
 | OP137 | Satomi Akaishi | ☐ | ☐ | ☐ | ☐ | ☐ |
 | OP138 | Naoki Hamasaki | ☐ | ☐ | ☐ | ☐ | ☐ |
 | OP139 | Mayumi Okuda | ☐ | ☐ | ☐ | ☐ | ☐ |
-| OP140 | Eriko Tsunoda | ☐ | ☐ | ☐ | ☐ | ☐ |
+| OP140 | Eriko Tsunoda | ✓ | ✓ | ✓ | ✓ | ✓ |
 | OP141 | Ryo Sakaguchi | ☐ | ☐ | ☐ | ☐ | ☐ |
 | OP142 | Kenji Inamura | ☐ | ☐ | ☐ | ☐ | ☐ |
 | OP143 | Aiko Fujikawa | ☐ | ☐ | ☐ | ☐ | ☐ |
+| OP144 | Hisako Ogimura | ✓ | ✓ | ✓ | ✓ | ✓ |
+| OP145 | Reiji Kanbara | ✓ | ✓ | ✓ | ✓ | ✓ |
+| OP146 | Tadashi Mizusawa | ✓ | ✓ | ✓ | ✓ | ✓ |
+| OP147 | Yukari Hoshizaki | ✓ | ✓ | ✓ | ✓ | ✓ |
+| OP148 | Sōjirō Urushibara | ☐ | ☐ | ☐ | ☐ | ☐ |
+| OP149 | Kana Higuchi | ☐ | ☐ | ☐ | ☐ | ☐ |
+| OP150 | Shun Takemura | ☐ | ☐ | ☐ | ☐ | ☐ |
+| OP151 | Yuka Hattori | ☐ | ☐ | ☐ | ☐ | ☐ |
+| OP152 | Kunihiko Ōzeki | ☐ | ☐ | ☐ | ☐ | ☐ |
+| OP153 | Masae Yoshinaga | ☐ | ☐ | ☐ | ☐ | ☐ |
+| OP154 | Kanto Ishigami | ☐ | ☐ | ☐ | ☐ | ☐ |
+| OP155 | Wakka Okumura | ☐ | ☐ | ☐ | ☐ | ☐ |
+| OP156 | Kina Ishimori | ☐ | ☐ | ☐ | ☐ | ☐ |
+| OP157 | Pewre Hiraga | ☐ | ☐ | ☐ | ☐ | ☐ |
+| OP158 | Kiyotaka Mizushiro | ☐ | ☐ | ☐ | ☐ | ☐ |
+| OP159 | Marcus Hsu | ☐ | ☐ | ☐ | ☐ | ☐ |
+| OP161 | Megan Alvarado | ☐ | ☐ | ☐ | ☐ | ☐ |
+| OP162 | Diego Huamán Salazar | ☐ | ☐ | ☐ | ☐ | ☐ |
+| OP163 | Giulia Ferrante | ☐ | ☐ | ☐ | ☐ | ☐ |
+| OP164 | Lin Yuxuan | ☐ | ☐ | ☐ | ☐ | ☐ |
+| OP165 | Adeline Teo | ☐ | ☐ | ☐ | ☐ | ☐ |
 
 ## Staff — `assets/characters/staff/`
 
@@ -432,6 +454,12 @@ stands in for every expression.
 | AC66 | Chimi Suga | ☐ | ☐ | ☐ | ☐ | ☐ |
 | VI196 | Kanzu Otsunomi | ◆ | ◆ | ◆ | ◆ | ◆ |
 | VI197 | Fey Ishigani | ◆ | ◆ | ◆ | ◆ | ◆ |
+| VI198 | Daichi Moribe | ◆ | ◆ | ◆ | ◆ | ◆ |
+| VI200 | Megan Alvarado | ☐ | ☐ | ☐ | ☐ | ☐ |
+| VI201 | Diego Huamán Salazar | ☐ | ☐ | ☐ | ☐ | ☐ |
+| VI202 | Giulia Ferrante | ☐ | ☐ | ☐ | ☐ | ☐ |
+| VI203 | Lin Yuxuan | ☐ | ☐ | ☐ | ☐ | ☐ |
+| VI204 | Adeline Teo | ☐ | ☐ | ☐ | ☐ | ☐ |
 
 ## Card art — `assets/cards/art/`
 
@@ -507,6 +535,12 @@ stands in for every expression.
 | C66.png | No Quarter | ✓ |
 | C68.png | Words from the Soul | ✓ |
 | C70.png | Back-Room Bargain | ✓ |
+| C71.png | Word Kept | ☐ |
+| C72.png | Word Kept | ☐ |
+| C73.png | Word Kept | ☐ |
+| C74.png | Word Kept | ☐ |
+| C75.png | Word Kept | ☐ |
+| C76.png | Word Kept | ☐ |
 
 ## Backgrounds — `assets/backgrounds/`
 
@@ -826,6 +860,12 @@ stands in for every expression.
 | VEN07.png | Matsy Nakamura (VN01) | ✓ |
 | VEN08.png | Fuyudzuru Fujiwara (VN05) | ✓ |
 | VEN09.png | Ciarán Doyle (VN05) | ✓ |
+| VEN10.png | Ayane Kirihara (VN11; VN12; VN13; VN14) | ☐ |
+| VEN11.png | Megan Alvarado (VN15; VN16; VN17; VN18) | ☐ |
+| VEN12.png | Diego Huamán Salazar (VN19; VN20; VN21; VN22) | ☐ |
+| VEN13.png | Giulia Ferrante (VN23; VN24; VN25; VN26) | ☐ |
+| VEN14.png | Lin Yuxuan (VN27; VN28; VN29; VN30) | ☐ |
+| VEN15.png | Adeline Teo (VN31; VN32; VN33; VN34) | ☐ |
 
 ## Organisation icons — `assets/icons/`
 
@@ -918,6 +958,24 @@ stands in for every expression.
 | PAID_TRAIN_TICKET.png | Paid Train Ticket | ✓ |
 | PRIVATE_CAR_TRIP.png | Private Car Trip | ✓ |
 | PLANE_TICKET.png | Plane Ticket | ✓ |
+| SH45.png | Word Kept (Earnest) | ☐ |
+| SH46.png | Word Kept (Emotional) | ☐ |
+| SH47.png | Word Kept (Appeal) | ☐ |
+| SH48.png | Word Kept (Data Driven) | ☐ |
+| SH49.png | Word Kept (Divisive) | ☐ |
+| SH50.png | Word Kept (Duplicitous) | ☐ |
+| SH57.png | Edo Kiriko Glass | ☐ |
+| SH59.png | Ningyō-yaki | ☐ |
+| SH67.png | Cherry Blossom Mug | ☐ |
+| SH68.png | Brass Desk Eagle | ☐ |
+| SH69.png | Alpaca Scarf | ☐ |
+| SH71.png | Purple Corn Mix | ☐ |
+| SH74.png | Moka Pot | ☐ |
+| SH76.png | Lemon Pastilles | ☐ |
+| SH77.png | Tin of Jasmine Tea | ☐ |
+| SH80.png | Cloisonné Bird Box | ☐ |
+| SH81.png | Kaya Jam Jar | ☐ |
+| SH83.png | Orchid Brooch | ☐ |
 
 ## Cosmetic package icons — `assets/icons/`
 
@@ -957,6 +1015,41 @@ stands in for every expression.
 | AREA_SHOTENGAI_PC03.png | Local Shōtengai (PC03) | ✓ |
 | AREA_SHOTENGAI_PC04.png | Local Shōtengai (PC04) | ✓ |
 | AREA_CAMPAIGN_OFFICE.png | Campaign Office | ☐ |
+| TOKYO_PARLIAMENT.png | Japanese Parliament | ☐ |
+| TOKYO_CORRESPONDENTS.png | Japan–Yezo Correspondents Headquarters | ☐ |
+| TOKYO_CAUCUS.png | Bilateral Alignment Caucus | ☐ |
+| TOKYO_STATION.png | Tokyo Station | ☐ |
+| WASHINGTON_A.png | Capitol Hill Hearing Hall | ☐ |
+| WASHINGTON_B.png | Foreign Correspondents Briefing Hall | ☐ |
+| WASHINGTON_C.png | Yezo–USA Alliance Caucus | ☐ |
+| WASHINGTON_D.png | Union Station | ☐ |
+| LIMA_A.png | Congress of Peru | ☐ |
+| LIMA_B.png | Pacific Correspondents House | ☐ |
+| LIMA_C.png | Yezo–Peru Nikkei Friendship Hall | ☐ |
+| LIMA_D.png | Surquillo Market | ☐ |
+| ROME_A.png | Italian Parliament | ☐ |
+| ROME_B.png | Foreign Press Hall | ☐ |
+| ROME_C.png | Yezo–Italy Friendship Table | ☐ |
+| ROME_D.png | Termini Station | ☐ |
+| BEIJING_A.png | Government Conference Center | ☐ |
+| BEIJING_B.png | International Press Center | ☐ |
+| BEIJING_C.png | Yezo–China Trade Friendship Hall | ☐ |
+| BEIJING_D.png | Wangfujing Street | ☐ |
+| SINGAPORE_A.png | Parliament of Singapore | ☐ |
+| SINGAPORE_B.png | Regional Broadcast House | ☐ |
+| SINGAPORE_C.png | Yezo–Singapore Clean Government Forum | ☐ |
+| SINGAPORE_D.png | Chinatown Hawker Center | ☐ |
+
+## Offices abroad — `assets/backgrounds/`
+
+| File | For | Drawn |
+|---|---|---|
+| OFFICE_TOKYO.png | The office in Tokyo | ☐ |
+| OFFICE_WASHINGTON_DC.png | The office in Washington, D.C. | ☐ |
+| OFFICE_LIMA.png | The office in Lima | ☐ |
+| OFFICE_ROME.png | The office in Rome | ☐ |
+| OFFICE_BEIJING.png | The office in Beijing | ☐ |
+| OFFICE_SINGAPORE.png | The office in Singapore | ☐ |
 
 ## Venue activity icons — `assets/icons/`
 
@@ -988,6 +1081,39 @@ stands in for every expression.
 | ACT_CAMPAIGN_VAN.png | Campaign van speech | ✓ |
 | ACT_TRAIN.png | Learn to hear a slip coming | ✓ |
 | ACT_TRAIN.png | Learn to feel a slip at the edge | ✓ |
+| ACT_WATCH.png | Sit in the visitors' gallery | ✓ |
+| ACT_PAPERWORK.png | Sign the visitors' register | ☐ |
+| ACT_EAT.png | Coffee with the correspondents | ✓ |
+| ACT_READ.png | Read the wire together | ✓ |
+| ACT_EAT.png | Take a seat at the long table | ✓ |
+| ACT_EAT.png | Pour the tea | ✓ |
+| ACT_WATCH.png | People Watching | ✓ |
+| ACT_SHOTENGAI.png | Browse the gift hall | ✓ |
+| ACT_WATCH.png | Watch a hearing | ✓ |
+| ACT_EAT.png | Bring a pie to the caucus | ✓ |
+| ACT_WATCH.png | People Watching | ✓ |
+| ACT_SHOP.png | Browse the station shops | ☐ |
+| ACT_WATCH.png | Sit in the public gallery | ✓ |
+| ACT_EAT.png | Help cook for the hall | ✓ |
+| ACT_WATCH.png | People Watching | ✓ |
+| ACT_SHOP.png | Browse the market stalls | ☐ |
+| ACT_WATCH.png | Watch a debate | ✓ |
+| ACT_EAT.png | Help lay the table | ✓ |
+| ACT_WATCH.png | People Watching | ✓ |
+| ACT_SHOP.png | Browse the station arcade | ☐ |
+| ACT_WATCH.png | Sit in on a plenary | ✓ |
+| ACT_EAT.png | Join the tea service | ✓ |
+| ACT_WATCH.png | People Watching | ✓ |
+| ACT_SHOP.png | Browse the tea shops | ☐ |
+| ACT_WATCH.png | Watch question time | ✓ |
+| ACT_EAT.png | Read the open minutes | ✓ |
+| ACT_WATCH.png | People Watching | ✓ |
+| ACT_SHOP.png | Shop for things that survive the flight | ☐ |
+| ACT_READ.png | Take questions on a folding chair | ✓ |
+| ACT_EAT.png | Have a coffee in the courtyard | ✓ |
+| ACT_EAT.png | Stand at the espresso counter | ✓ |
+| ACT_READ.png | Attend the afternoon briefing | ✓ |
+| ACT_READ.png | Record a short interview | ✓ |
 
 ## Decision scenes
 
@@ -1000,8 +1126,8 @@ stands in for every expression.
 | DS05 (Mandatory) | EV114 | none named | DEC_PLACE_CAPITOL ☐ | OP29 ☐ |
 | DS06 (Mandatory) | EV115 | none named | DEC_PLACE_CAPITOL ☐ | OP29 ☐ |
 | DS07 (Mandatory) | EV116 | none named | DEC_PLACE_CAPITOL ☐ | none |
-| DS08 (Mandatory) | EV117 | none named | DEC_PLACE_CAPITOL ☐ | OP27 ☐ |
-| DS09 (Mandatory) | EV118 | none named | DEC_PLACE_CAPITOL ☐ | OP27 ☐ |
+| DS08 (Mandatory) | EV117 | none named | DEC_PLACE_CAPITOL ☐ | OP27 ✓ |
+| DS09 (Mandatory) | EV118 | none named | DEC_PLACE_CAPITOL ☐ | OP27 ✓ |
 | DS10 (Optional) | EV119 | none named | DEC_PLACE_DISTRICT ☐ | VI98 ✓ |
 | DS11 (Mandatory) | EV120 | none named | DEC_PLACE_DISTRICT ☐ | none |
 | DS12 (Random) | EV121 | none named | DEC_PLACE_DISTRICT ☐ | CS02 ☐ |
@@ -1025,3 +1151,35 @@ stands in for every expression.
 | DS31 (Optional) | EV149 | none named | DEC_PLACE_DISTRICT ☐ | OP135 ✓ |
 | DS32 (Mandatory) | EV150 | none named | DEC_PLACE_DISTRICT ☐ | OP135 ✓ |
 | DS33 (Mandatory) | EV151 | none named | DEC_PLACE_DISTRICT ☐ | OP135 ✓ |
+| DS34 (Optional) | EV153 | none named | DEC_PLACE_CAPITOL ☐ | OP82 ☐ |
+| DS35 (Mandatory) | EV154 | none named | DEC_PLACE_CAPITOL ☐ | OP80 ✓ |
+| DS60 (Mandatory) | EV200 | none named | OFFICE_WASHINGTON_DC ☐ | OP161 ☐ |
+| DS61 (Mandatory) | EV201 | none named | OFFICE_WASHINGTON_DC ☐ | OP161 ☐ |
+| DS62 (Mandatory) | EV202 | none named | OFFICE_WASHINGTON_DC ☐ | OP161 ☐ |
+| DS63 (Mandatory) | EV203 | none named | DEC_PLACE_CAPITOL ☐ | none |
+| DS64 (Mandatory) | EV204 | none named | DEC_PLACE_CAPITOL ☐ | none |
+| DS65 (Mandatory) | EV205 | none named | DEC_PLACE_CAPITOL ☐ | none |
+| DS66 (Mandatory) | EV208 | none named | OFFICE_LIMA ☐ | OP162 ☐ |
+| DS67 (Mandatory) | EV209 | none named | OFFICE_LIMA ☐ | OP162 ☐ |
+| DS68 (Mandatory) | EV210 | none named | OFFICE_LIMA ☐ | OP162 ☐ |
+| DS69 (Mandatory) | EV211 | none named | DEC_PLACE_CAPITOL ☐ | none |
+| DS70 (Mandatory) | EV212 | none named | DEC_PLACE_CAPITOL ☐ | none |
+| DS71 (Mandatory) | EV213 | none named | DEC_PLACE_CAPITOL ☐ | none |
+| DS72 (Mandatory) | EV216 | none named | OFFICE_ROME ☐ | OP163 ☐ |
+| DS73 (Mandatory) | EV217 | none named | OFFICE_ROME ☐ | OP163 ☐ |
+| DS74 (Mandatory) | EV218 | none named | OFFICE_ROME ☐ | OP163 ☐ |
+| DS75 (Mandatory) | EV219 | none named | DEC_PLACE_CAPITOL ☐ | none |
+| DS76 (Mandatory) | EV220 | none named | DEC_PLACE_CAPITOL ☐ | none |
+| DS77 (Mandatory) | EV221 | none named | DEC_PLACE_CAPITOL ☐ | none |
+| DS78 (Mandatory) | EV224 | none named | OFFICE_BEIJING ☐ | OP164 ☐ |
+| DS79 (Mandatory) | EV225 | none named | OFFICE_BEIJING ☐ | OP164 ☐ |
+| DS80 (Mandatory) | EV226 | none named | OFFICE_BEIJING ☐ | OP164 ☐ |
+| DS81 (Mandatory) | EV227 | none named | DEC_PLACE_CAPITOL ☐ | none |
+| DS82 (Mandatory) | EV228 | none named | DEC_PLACE_CAPITOL ☐ | none |
+| DS83 (Mandatory) | EV229 | none named | DEC_PLACE_CAPITOL ☐ | none |
+| DS84 (Mandatory) | EV232 | none named | OFFICE_SINGAPORE ☐ | OP165 ☐ |
+| DS85 (Mandatory) | EV233 | none named | OFFICE_SINGAPORE ☐ | OP165 ☐ |
+| DS86 (Mandatory) | EV234 | none named | OFFICE_SINGAPORE ☐ | OP165 ☐ |
+| DS87 (Mandatory) | EV235 | none named | DEC_PLACE_CAPITOL ☐ | none |
+| DS88 (Mandatory) | EV236 | none named | DEC_PLACE_CAPITOL ☐ | none |
+| DS89 (Mandatory) | EV237 | none named | DEC_PLACE_CAPITOL ☐ | none |

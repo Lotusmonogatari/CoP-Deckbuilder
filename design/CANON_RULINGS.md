@@ -285,12 +285,14 @@ Everything a topic describes is a **proposal members argue about**. None of it h
 | Moment MO031 | The Tokyo speech is **critical of how Yezo is handling the northern islands** at that time. (Yezo holds all the islands.) |
 | Moments between governments | The leaders' walk in Ōdōri Park, the Aomori squid boats held in Iwate and the patrol lights near Ōma all stay. |
 | Tokyo sites | Japanese Parliament, Japan–Yezo Correspondents Headquarters (日エゾ記者本部), Bilateral Alignment Caucus (両国協調議員連盟), Tokyo Station. |
-| Tokyo gifts | All eight, at the drafted prices. |
+| Tokyo gifts | All eight were approved at the drafted prices; cut later the same day to two for each city (section 21). |
 
 ## 21. The five regions (2026-12-24)
 
 The content team's package reports these as Cameron's answers: all 25 topics stay; the local characters debate; the party ranges on the five bars stay as drafted; real disputes may be named, but no real person, party, company or political label.
 
 **Still open, for Cameron:** the terms of every proposal and the provision numbers speakers cite; what the present arrangement on the bases gives Yezo; the figures spoken in debate (40 protected names, 40 towns without a branch, 30 cut nets, the counts of auditors and inspectors); the towns named as having lost a branch or wanting a plant; the events told in moments and scenes; and the Japanese names of the twenty sites and five people.
+
+**Rulings (Cameron, 2026-12-24):** the cities open two weeks apart in this order: Tokyo, Washington, Lima, Singapore, Rome, Beijing. Each city has two gifts. The city's own character is the main one in every room there except the press rooms.
 
 **Wording (Cameron, 2026-12-24):** never "base towns". Say "communities that host US military bases", and never assume that the player's own district hosts one.

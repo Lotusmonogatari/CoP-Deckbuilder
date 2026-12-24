@@ -15,9 +15,17 @@ static func region(region_id: String) -> Dictionary:
 	return {}
 
 
-## The regions that can be visited today (Regions tab, Active = Yes).
+## The regions that can be visited today (Regions tab, Active = Yes), in the order their tickets go on sale (2026-12-24, Cameron).
 static func active_regions() -> Array:
-	return DataDB.regions.filter(func(row: Dictionary) -> bool: return str(row.get("active", "")).strip_edges().to_lower() == "yes")
+	var open := DataDB.regions.filter(func(row: Dictionary) -> bool: return str(row.get("active", "")).strip_edges().to_lower() == "yes")
+	open.sort_custom(func(a: Dictionary, b: Dictionary) -> bool:
+		return [sold_from(a), str(a["region_id"])] < [sold_from(b), str(b["region_id"])])
+	return open
+
+
+## The background file of the borrowed office in a city abroad: OFFICE_TOKYO, OFFICE_WASHINGTON_DC.
+static func office_picture(zone: String) -> String:
+	return "OFFICE_" + zone.to_upper().replace(",", "").replace(".", "").replace(" ", "_")
 
 
 static func is_abroad(gs: Node) -> bool:

@@ -196,6 +196,31 @@
       "level_id": "LV125",
       "slot": 1,
       "visitor_id": "VI02"
+    },
+    {
+      "level_id": "LV239",
+      "slot": 1,
+      "visitor_id": "VI200"
+    },
+    {
+      "level_id": "LV244",
+      "slot": 1,
+      "visitor_id": "VI201"
+    },
+    {
+      "level_id": "LV253",
+      "slot": 1,
+      "visitor_id": "VI202"
+    },
+    {
+      "level_id": "LV260",
+      "slot": 1,
+      "visitor_id": "VI203"
+    },
+    {
+      "level_id": "LV267",
+      "slot": 1,
+      "visitor_id": "VI204"
     }
   ]
 }

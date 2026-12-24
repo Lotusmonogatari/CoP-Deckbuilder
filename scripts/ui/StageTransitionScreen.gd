@@ -253,7 +253,7 @@ func _opponent_lock() -> Dictionary:
 	for id: String in drawn:
 		if not eligible.has(id):
 			eligible.append(id)
-	return {"drawn": drawn, "eligible": eligible, "seats": drawn.size()}
+	return {"drawn": drawn, "eligible": eligible, "seats": drawn.size(), "lead": str(_stage.get("lead_id", ""))}
 
 
 ## An opponent who spoke is the opponent in the stage that follows: seat the

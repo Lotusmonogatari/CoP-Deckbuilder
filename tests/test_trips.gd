@@ -303,3 +303,58 @@ func test_every_place_abroad_has_something_to_do() -> void:
 			if str(venue.get("zone", "")) == str(region["zone"]):
 				assert_true(DataDB.venue_activities.any(func(activity: Dictionary) -> bool:
 					return str(activity.get("venue_id", "")) == str(venue["venue_id"])), "%s has something to do" % venue["venue_id"])
+
+
+## The cities open one after another, and every list of them follows that order (2026-12-24, Cameron).
+func test_cities_open_one_at_a_time_in_the_order_they_are_listed() -> void:
+	var before := -1
+	for region: Dictionary in RunTrips.active_regions():
+		assert_gt(RunTrips.sold_from(region), before, "%s opens after the city listed before it" % region["city"])
+		before = RunTrips.sold_from(region)
+
+
+## The city's own character (who meets the player on landing) has the first seat in every room there that is not a press room, and in its
+## Office Hours; a press room is asked by reporters (2026-12-24, Cameron). Holds before and after a side is picked.
+func test_the_citys_own_character_leads_every_room_but_the_press() -> void:
+	var checked := 0
+	for region: Dictionary in RunTrips.active_regions():
+		var host := _host_of(region)
+		for level: Dictionary in DataDB.levels:
+			if str(level.get("location", "")) != str(region["zone"]):
+				continue
+			for lean: String in ["", "Support", "Oppose"]:
+				GameState.bill_stance = {"bill_id": str(level.get("topic", "")), "lean": lean}
+				for stage: Dictionary in BattleSetup.expand_level(level)["stages"]:
+					var label := "%s %s" % [level["level_id"], stage["stage_id"]]
+					if str(stage["mode"]) == "Non-combat":
+						assert_eq(str(stage["visitors"][0]["name_en"]), str(host["name"]), label)
+					elif str(stage["stage_type"]) == "Press Conference":
+						assert_eq(str(stage["opponents"][0]["role"]), "Journalist", label)
+					else:
+						assert_eq(str(stage["opponents"][0]["opp_id"]), str(host["opp_id"]), label)
+						assert_eq(str(stage["lead_id"]), str(host["opp_id"]), label)
+						for verb: String in ["attack", "gain", "block"]:
+							assert_false(DataDB.get_bill_opponent_cue_lines(str(level["topic"]), str(host["opp_id"]), str(host["suit_1"]),
+								verb, [MemberStance.NEUTRAL], false, str(stage["stage_id"])).is_empty(), "%s has a line of their own to %s" % [label, verb])
+					checked += 1
+	assert_gt(checked, 0)
+
+
+## Each city's borrowed office has one plain file name, which its trip scenes use too.
+func test_a_citys_office_picture_is_a_plain_file_name() -> void:
+	var names := {}
+	for region: Dictionary in RunTrips.active_regions():
+		var picture := RunTrips.office_picture(str(region["zone"]))
+		assert_not_null(RegEx.create_from_string("^OFFICE_[A-Z_]+$").search(picture), picture)
+		names[picture] = true
+	assert_eq(names.size(), RunTrips.active_regions().size())
+
+
+## Who greets the player in this city: the speaker of its landing scene.
+func _host_of(region: Dictionary) -> Dictionary:
+	for scene: Dictionary in DataDB.decision_scenes:
+		if Offices.normalize(DecisionScenes.office(scene)) == str(region["zone"]):
+			var who := DataDB.get_opponent(str(scene.get("speaker", "")))
+			if not who.is_empty():
+				return who
+	return {}

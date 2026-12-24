@@ -628,6 +628,7 @@ A non-bill level can be about a **topic** (wildlife, a service, an industry). Ad
 | What moves the bar | On **Stages** only: `BR02 +1` in Bar Effects (Support), `BR02 -1` in Bar Effects (Oppose). The briefing adds up the rooms. **Event Choices** and **Venue Activities** have a Bar Effects column too |
 | Office Hours in a topic level | Visitor Questions with the topic in the Bill ID column; the same visitor needs that room in their Stage ID cell. Write for more visitors than the room seats, or a second play meets the same people |
 | Place | Zone is the city; at least one activity, or the map shows it as Coming soon. One place in each city has an activity of Kind `shop` |
-| Gift | Shop: Region ID is the city's region (`RG02`), which is also what keeps it out of the Market at home |
+| Gift | Two for each city. Shop: Region ID is the city's region (`RG02`), which is also what keeps it out of the Market at home |
+| The city's own character | Leads every room that is not a press room: the room in their Stage cell (Opponents, and Visitors for Office Hours), a pin for the first seat in `data/level_opponent_overrides.json` (or `level_visitor_overrides.json`), and lines of their own for that room, five for each of their three styles and three moves. They are never in a press room, so write them no way-in lines there |
 | News | Condition Type `news`, target the moment's ID |
 | A promise made abroad | Keep its scene's Office at `Capitol` if the player must keep it at home, and always write its Promise Kept Text |

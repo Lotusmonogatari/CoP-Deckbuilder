@@ -4607,3 +4607,12 @@ Tests: `test_trips.gd`, `test_names_with_the.gd`, and the click test `trip`, whi
 - **Wording:** 14 lines that said "base towns" now speak of communities that host US military bases, and two more in the same scene no longer assume the player's district hosts one. All in `tools/workbook/archive/day_one_bars_2026-12-24.py`; Claude's drafts.
 
 Tests: `test_alignment_bars.gd`, `test_trips.gd`, and the click tests `trip` (one flight tapped, one pulled), `international` and `travel`.
+
+## Cities open one by one, two gifts each, and the city's own character leads its rooms (2026-12-24, Cameron)
+
+- **Tickets** go on sale two weeks apart: Tokyo 18.11.12, Washington 18.11.26, Lima 18.12.10, Singapore 18.12.24, Rome 19.01.07, Beijing 19.01.21. The Flights card lists the cities in that order.
+- **Gifts:** two for each city, one to keep and one to use up. Sixteen shop rows were cut, six of them Tokyo's; a saved game that held one simply loses it.
+- **The city's own character** has the first seat in all 22 rooms with opponents that are not press rooms, speaks first on the way in, and comes first in the five Office Hours. They had no seat in nine of those rooms and were drawn by chance in the rest. For the nine rooms they have 405 new lines (Claude's drafts), and in six of them two people speak on the way in again.
+- **Pictures:** one drawing of each local character now serves for the debates, the Office Hours and the places in the city, and a city's office picture also stands behind its trip scenes. `design/ART_CHECKLIST.md` lists the file names.
+
+Tests: `test_trips.gd`, `test_stage_transition.gd`. The workbook changes: `tools/workbook/archive/city_leads_2026-12-24.py`.

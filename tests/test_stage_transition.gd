@@ -420,6 +420,16 @@ func test_a_speaker_already_drawn_for_the_stage_is_preferred() -> void:
 		assert_eq(picked[0]["character_id"], "OP04", "the drawn opponent speaks, so nobody is swapped in")
 
 
+func test_the_lead_of_a_room_speaks_before_any_other_opponent() -> void:
+	var room := _opponent_room()
+	var lock := {"drawn": ["OP04", "OP03", "OP05"], "eligible": ["OP03", "OP04", "OP05"], "seats": 3, "lead": "OP04"}
+	for seed_value in range(1, 31):
+		var picked := StageTransition.pick_speakers(room[0], room[1], "ST02", 2, _rng(seed_value),
+			null, "", "", [], -1, {"speaker": "OP04"}, lock)
+		assert_eq(picked[0]["character_id"], "OP04", "even right after the room where they spoke last")
+		assert_eq(picked.size(), 2)
+
+
 func test_with_nobody_drawn_an_eligible_cast_opponent_may_still_speak() -> void:
 	# A swap-in: the stage had somebody else (or an empty draw), the speaker is locked in.
 	var room := _opponent_room()

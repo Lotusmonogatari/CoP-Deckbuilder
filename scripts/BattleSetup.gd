@@ -249,6 +249,8 @@ static func _fill_combat_stage(stage: Dictionary, level_id: String, stage_id: St
 	# opponent_count are what make it draw several opponents from its
 	# eligible pool and fight them one at a time, not a special branch.
 	stage["opponents"] = _opponents_for(level_id, stage_id, slot, _opponent_count(stage))
+	# Whoever the level pins to this room leads it: they also speak first on the way in (StageTransition.pick_speakers()'s lock).
+	stage["lead_id"] = str(_resolve_pin(level_id, stage_id, slot).get("opp_id", ""))
 	stage["visitors"] = []
 	if PlaysIf.condition(stage) == PlaysIf.LEAN_AGAINST_PARTY:
 		_seat_whip(stage, level_id)

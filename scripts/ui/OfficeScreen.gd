@@ -1679,7 +1679,9 @@ func _pick_event_picture(event_id: String, event: Dictionary, scene: Dictionary,
 	var picture_cell: Variant = "; ".join(scene_pictures) if not scene_pictures.is_empty() else event.get("image")
 	# With neither, a scene wears its office's shared picture (DEC_PLACE_CAPITOL, DEC_PLACE_DISTRICT) when one is drawn.
 	if not scene.is_empty() and EventPicture.options(picture_cell).is_empty():
-		var place_picture := "DEC_PLACE_" + DecisionScenes.office(scene).to_upper()
+		# A scene in a city abroad wears that city's office (OFFICE_TOKYO), so one picture serves both.
+		var office := DecisionScenes.office(scene)
+		var place_picture := RunTrips.office_picture(office) if Offices.is_abroad(office) else "DEC_PLACE_" + office.to_upper()
 		if not ArtLoader.background_path(place_picture).is_empty():
 			picture_cell = place_picture
 	return str(_event_pictures.get(event_id, "")) if keep_picture else EventPicture.pick(picture_cell,
@@ -5048,7 +5050,7 @@ func _apply_office_look() -> void:
 		_background.art_id = "DISTRICT_OFFICE_%s" % GameState.protagonist_id
 		_background.show_label = true
 	elif RunTrips.is_abroad(GameState):
-		_background.art_id = "OFFICE_" + str(RunTrips.region_here(GameState).get("city", "")).to_upper().replace(" ", "_").replace(",", "").replace(".", "")
+		_background.art_id = RunTrips.office_picture(str(RunTrips.region_here(GameState).get("zone", "")))
 		_background.show_label = true
 	else:
 		_background.art_id = "OFFICE"

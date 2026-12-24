@@ -173,6 +173,9 @@ def main():
         if str(v.get("venue_id")) in travel_venues and v.get("zone") != "District":
             venue_pictures.append((str(v["background"]) + "_TRACKS", str(v["name"]) + " (the tracks)"))
     flat("Venue backgrounds", "background", venue_pictures)
+    # The borrowed office in each city abroad (RunTrips.office_picture()): behind the Office there, and behind that city's trip scenes.
+    cities = {str(r["zone"]): "OFFICE_" + str(r["zone"]).upper().replace(",", "").replace(".", "").replace(" ", "_") for r in load("regions")}
+    flat("Offices abroad", "background", [(picture, "The office in " + zone) for zone, picture in cities.items()])
     flat("Venue activity icons", "icon", [(str(a["icon"]), str(a["name"])) for a in load("venue_activities") if a.get("icon")])
 
     # Decision! scenes (2026-11-21): one row each with its own picture(s), the shared picture for its office (the fallback when it
@@ -186,7 +189,7 @@ def main():
     for scene in scenes:
         own = [p for p in (scene.get("scene_picture") or [])]
         own_cell = ", ".join(f"{p} {'✓' if drawn('background', p + '.png') else '☐'}" for p in own) or "none named"
-        place = "DEC_PLACE_" + str(scene.get("office") or "").upper()
+        place = cities.get(str(scene.get("office")), "DEC_PLACE_" + str(scene.get("office") or "").upper())
         place_cell = f"{place} {'✓' if drawn('background', place + '.png') else '☐'}"
         speakers = []
         for who in (scene.get("speaker"), scene.get("second_speaker")):

@@ -619,7 +619,7 @@ The **International page** (Reputation, Overview) shows the number, what each pa
 
 | Rule | |
 |---|---|
-| Leaving | From Sapporo Super Station only, on the weekend only: its Flights card lists every city, and under the one pressed a plane is pulled along the track like a car or a train (a tap asks first). The End of Week card leads there when the player holds a ticket. It takes that city's ticket (120,000円 for Tokyo, 200,000 to 300,000円 for the others; every one is above the starting Funds limit on purpose, so buying one needs the Funds Cap Increase Petition first; Cameron), sold from 18.11.12 (Regions: Tickets From). It needs 4 weekend hours (Balance `Trip: Flight Hours`) and uses up the rest |
+| Leaving | From Sapporo Super Station only, on the weekend only: its Flights card lists every city, and under the one pressed a plane is pulled along the track like a car or a train (a tap asks first). The End of Week card leads there when the player holds a ticket. It takes that city's ticket (120,000円 for Tokyo, 200,000 to 300,000円 for the others; every one is above the starting Funds limit on purpose, so buying one needs the Funds Cap Increase Petition first; Cameron), on sale one city at a time, two weeks apart (Regions: Tickets From): Tokyo 18.11.12, Washington 18.11.26, Lima 18.12.10, Singapore 18.12.24, Rome 19.01.07, Beijing 19.01.21; the Flights card lists them in that order and names the date of one that is not open yet. It needs 4 weekend hours (Balance `Trip: Flight Hours`) and uses up the rest |
 | The week's end | Dues, wages, decay and the bar settle as usual before landing |
 | There | Monday, with a full work week. The staff keep working at home |
 | Coming home | The next weekend, which that flight uses up; Monday at the Capitol. The way home is offered all week, and hours left unused pass |
@@ -628,8 +628,8 @@ The **International page** (Reputation, Overview) shows the number, what each pa
 
 **A trip's story** (every city but Tokyo, whose scenes are not written yet). One scene opens by itself on the first landing in the city; others follow on the Wednesday and the Friday, on the Monday at home (one of two, by the answer on Friday) and three weeks later. It is told once a run. If the player asks to fly home while a scene still waits, the card leads to that scene first and lets the hours pass (`RunTrips.waiting_here`), so leaving early never skips it.
 
-**Each city's levels** (three topics each, played only there) need no discovery: the ticket is the key.
+**Each city's levels** (three topics each, played only there) need no discovery: the ticket is the key. The city's own character leads them (Cameron): they have the first seat in every room that is not a press room, whichever side the player takes, they speak first on the way in, and they come first in its Office Hours. The other seats are drawn as usual, and press rooms belong to the reporters. The seats are pinned in `data/level_opponent_overrides.json` and `data/level_visitor_overrides.json`.
 
-**The sites** (VN11 to VN34, four in each city) work like the venues at home. One in each city (activity Kind `shop`) sells that city's gifts, which are sold nowhere else.
+**The sites** (VN11 to VN34, four in each city) work like the venues at home. One in each city (activity Kind `shop`) sells that city's two gifts, which are sold nowhere else.
 
 **Fixed with it:** a visit that deals lines (the Cafeteria, the Gardens) is now counted, so its milestones are given. They never were before.

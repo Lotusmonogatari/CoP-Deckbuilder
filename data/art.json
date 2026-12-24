@@ -99,7 +99,12 @@
   "character_aliases": {
     "OP132": "VI29",
     "OP133": "VI175",
-    "OP134": "VI176"
+    "OP134": "VI176",
+    "VI200": "OP161", "VEN11": "OP161",
+    "VI201": "OP162", "VEN12": "OP162",
+    "VI202": "OP163", "VEN13": "OP163",
+    "VI203": "OP164", "VEN14": "OP164",
+    "VI204": "OP165", "VEN15": "OP165"
   },
   "character_prefixes": {
     "PC": "protagonist",

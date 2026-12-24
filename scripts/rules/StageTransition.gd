@@ -103,7 +103,8 @@ static func character_kind(character_id: String) -> String:
 ## be seated in it], "seats": how many opponents it has}. An opponent speaks only
 ## if eligible for that stage, never more of them than it has seats, and one
 ## already drawn is preferred to one who would have to be swapped in
-## (lock_opponents()). Empty (the default) leaves the draw as it was.
+## (lock_opponents()). "lead" (2026-12-24) is the person pinned to the room's
+## first seat: no other opponent speaks before them. Empty (the default) leaves the draw as it was.
 static func pick_speakers(cast_rows: Array, dialogue_rows: Array, stage_id: String,
 		count: int, rng: RandomNumberGenerator, hired_staff_ids: Variant = null,
 		bill_id: String = "", lean: String = "", component_ids: Array = [],
@@ -151,6 +152,12 @@ static func pick_speakers(cast_rows: Array, dialogue_rows: Array, stage_id: Stri
 				return character_kind(str(row.get("character_id", ""))) == "opponent")
 			if has_drawn_opponent:
 				pool = already
+			# The room's lead (a pinned opponent) speaks before any other opponent, so they are also the first one met in the room.
+			var lead := pool.filter(func(row: Dictionary) -> bool:
+				return character_kind(str(row.get("character_id", ""))) != "opponent" \
+					or str(row.get("character_id", "")) == str(lock.get("lead", "")))
+			if lead.any(func(row: Dictionary) -> bool: return character_kind(str(row.get("character_id", ""))) == "opponent"):
+				pool = lead
 		# Not the person who spoke last time, if anybody else will do.
 		var fresh := pool.filter(func(row: Dictionary) -> bool:
 			return str(row.get("character_id", "")) != last_speaker)

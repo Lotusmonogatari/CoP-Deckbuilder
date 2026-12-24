@@ -36,13 +36,125 @@
     "§7.5), so an override here just pins one of those opponents the same as",
     "it would for any other Combat stage.",
     "",
-    "Nothing is in here yet. Every level currently uses the dynamic pick."
+    "The pinned person has the first seat and speaks first on the way in.",
+    "2026-12-24, Cameron: in a city abroad the local character leads every room",
+    "that is not a press room (LV237 to LV267 below)."
   ],
   "overrides": [
     {
       "level_id": "LV100",
       "slot": 1,
       "opp_id": "OP121"
+    },
+    {
+      "level_id": "LV237",
+      "slot": 1,
+      "opp_id": "OP161"
+    },
+    {
+      "level_id": "LV238",
+      "slot": 1,
+      "opp_id": "OP161"
+    },
+    {
+      "level_id": "LV238",
+      "slot": 2,
+      "opp_id": "OP161"
+    },
+    {
+      "level_id": "LV239",
+      "slot": 2,
+      "opp_id": "OP161"
+    },
+    {
+      "level_id": "LV244",
+      "slot": 2,
+      "opp_id": "OP162"
+    },
+    {
+      "level_id": "LV245",
+      "slot": 1,
+      "opp_id": "OP162"
+    },
+    {
+      "level_id": "LV245",
+      "slot": 2,
+      "opp_id": "OP162"
+    },
+    {
+      "level_id": "LV246",
+      "slot": 2,
+      "opp_id": "OP162"
+    },
+    {
+      "level_id": "LV251",
+      "slot": 1,
+      "opp_id": "OP163"
+    },
+    {
+      "level_id": "LV251",
+      "slot": 2,
+      "opp_id": "OP163"
+    },
+    {
+      "level_id": "LV252",
+      "slot": 1,
+      "opp_id": "OP163"
+    },
+    {
+      "level_id": "LV252",
+      "slot": 2,
+      "opp_id": "OP163"
+    },
+    {
+      "level_id": "LV253",
+      "slot": 2,
+      "opp_id": "OP163"
+    },
+    {
+      "level_id": "LV258",
+      "slot": 1,
+      "opp_id": "OP164"
+    },
+    {
+      "level_id": "LV258",
+      "slot": 2,
+      "opp_id": "OP164"
+    },
+    {
+      "level_id": "LV259",
+      "slot": 2,
+      "opp_id": "OP164"
+    },
+    {
+      "level_id": "LV260",
+      "slot": 2,
+      "opp_id": "OP164"
+    },
+    {
+      "level_id": "LV265",
+      "slot": 1,
+      "opp_id": "OP165"
+    },
+    {
+      "level_id": "LV265",
+      "slot": 2,
+      "opp_id": "OP165"
+    },
+    {
+      "level_id": "LV266",
+      "slot": 1,
+      "opp_id": "OP165"
+    },
+    {
+      "level_id": "LV266",
+      "slot": 2,
+      "opp_id": "OP165"
+    },
+    {
+      "level_id": "LV267",
+      "slot": 2,
+      "opp_id": "OP165"
     }
   ]
 }
