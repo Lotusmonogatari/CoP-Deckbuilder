@@ -1,6 +1,6 @@
 # Harder late levels: outline for approval (2026-12-24)
 
-**Status: proposal. Nothing is built.** Cameron asked for this outline after `design/review/ROOM_DIFFICULTY_2026-12-24.md`.
+**Status: built 2026-12-24** with Cameron's additions: the numbers live in Opponents-tab columns, as ranges, and attacks, gains and guards come up at rates of 3, 2 and 1.5. See `design/CHANGELOG.md` for the measured result; the text below is the outline as approved. Cameron asked for this outline after `design/review/ROOM_DIFFICULTY_2026-12-24.md`.
 
 ## In short
 

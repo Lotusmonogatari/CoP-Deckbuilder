@@ -168,10 +168,33 @@ static func _title_row(view: Dictionary, look: Dictionary) -> Control:
 			LevelBriefingStyles.SIZE_SMALL + 1.0, look["on_ground_muted"], false)
 		travel.name = "TravelIncluded"
 		text.add_child(travel)
+	# A higher-tier level says how much harder its opponents push before the player goes in (Information Standard 1; LateMoves, 2026-12-24).
+	var seasoned := late_moves_text(view.get("late_moves", {}))
+	if not seasoned.is_empty():
+		var line := _label(seasoned, LevelBriefingStyles.SIZE_SMALL + 1.0, look["on_ground_muted"], false)
+		line.name = "LateMoves"
+		text.add_child(line)
 	var badge := LevelBriefingStyles.hours_badge(look, int(view.get("hours", 0)), bool(view.get("hours_up_to", false)))
 	badge.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
 	row.add_child(badge)
 	return row
+
+
+## "Seasoned opponents: Attack up to +5, Gain up to +5. They attack more often." from LateMoves.brief(), or "" when there is nothing to say.
+static func late_moves_text(moves: Dictionary) -> String:
+	if moves.is_empty():
+		return ""
+	var parts: Array[String] = []
+	if int(moves["attack"]) > 0:
+		parts.append(Text.say("briefing.late_moves_attack", {"count": int(moves["attack"])}))
+	if int(moves["gain"]) > 0:
+		parts.append(Text.say("briefing.late_moves_gain", {"count": int(moves["gain"])}))
+	if int(moves["guard"]) > 0:
+		parts.append(Text.say("briefing.late_moves_guard", {"count": int(moves["guard"])}))
+	var said := Text.say("briefing.late_moves", {"list": ", ".join(parts)}) if not parts.is_empty() else ""
+	if bool(moves["attacks_more"]):
+		said = (said + " " + Text.say("briefing.late_moves_often")).strip_edges()
+	return said
 
 
 ## "Travel by": one button for each way to pay for a mixed level's trips (the rail pass, a paid ticket, this

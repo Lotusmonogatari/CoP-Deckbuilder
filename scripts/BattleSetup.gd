@@ -254,6 +254,30 @@ static func _fill_combat_stage(stage: Dictionary, level_id: String, stage_id: St
 		_seat_whip(stage, level_id)
 	if bool(stage.get("member_fight", false)):
 		_seat_visiting_member(stage, level_id, stage_id, slot)
+	stage["moves_tier"] = _moves_tier(stage, DataDB.get_level(level_id))
+
+
+## Which tier's stronger moves the room's opponents make (LateMoves, 2026-12-24): the level's own tier, but 0 (their usual moves) in a whip
+## fight, a one-on-one with a member who visited, and a level a crisis forces on the player.
+static func _moves_tier(stage: Dictionary, level: Dictionary) -> int:
+	if PlaysIf.condition(stage) == PlaysIf.LEAN_AGAINST_PARTY or bool(stage.get("member_fight", false)) or SpecialLevels.is_special(level):
+		return 0
+	return SafeNum.to_int(level.get("tier"), 0)
+
+
+## The room's opponents with the moves they make in a level of this tier. Worked out when the fight is set up rather than when they are seated,
+## because a transition or a side pick may seat other people after the level began.
+static func _with_late_moves(stage: Dictionary) -> Array:
+	var opponents: Array = stage.get("opponents", [])
+	var tier := SafeNum.to_int(stage.get("moves_tier"), 0)
+	if tier <= 0:
+		return opponents
+	var share := LateMoves.share_of(stage, DataDB.balance)
+	return opponents.map(func(person: Dictionary) -> Dictionary:
+		var out := person.duplicate()
+		if person.get("intent_pattern") is Array:
+			out["intent_pattern"] = LateMoves.pattern(person["intent_pattern"], person, tier, share)
+		return out)
 
 
 ## A whip fight inside a level (Plays If = lean_against_party, 2026-12-15) is against the party's whip, not a room draw;
@@ -806,7 +830,7 @@ static func for_playtest_stage(stage: Dictionary, buffs: Dictionary = {},
 	if meta.is_empty():
 		meta = starting_meta()
 
-	var opponents: Array = stage.get("opponents", [])
+	var opponents := _with_late_moves(stage)
 	var stage_id := str(stage.get("stage_id", ""))
 	var bonus := backing_bonus(stage)
 

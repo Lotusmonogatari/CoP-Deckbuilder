@@ -253,3 +253,4 @@ How the code is organised (autoloads, the rules-versus-screens split, the battle
 - Amendment reactions: ±3 once when tabled, softer feelings after, law effects ±3 or ±1 when amended; the card in Cameron's words; open drafts gathered in `design/review/OPEN_DRAFTS_2026-12-23.md` (2026-12-23, Cameron; branch `claude/clever-goodall-aagrc8`)
 - Card-safety test (no card lost, same dice same fight), and how hard every room is: `design/review/ROOM_DIFFICULTY_2026-12-24.md` (2026-12-24; branch `claude/clever-goodall-aagrc8`)
 - Harder late levels: an outline with measured numbers (proposal only); the TV debates and LV128 stay as they are (2026-12-24, Cameron; branch `claude/clever-goodall-aagrc8`)
+- Harder late levels built: Tier 1 and Tier 2 bonuses and move rates in nine Opponents-tab columns (2026-12-24, Cameron; branch `claude/clever-goodall-aagrc8`)

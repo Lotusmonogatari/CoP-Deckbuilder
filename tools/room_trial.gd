@@ -14,6 +14,8 @@ extends "res://tools/playtest_optimal.gd"
 
 ## AS WRITTEN: ROOM_TRIAL_STAGES="ST05;ST21;ST02" plays each room with its own numbers instead, and says why fights were lost: the gaffe
 ## meter filled, or time (or the room's own line) ran out. Leave ROOM_TRIAL_STAGE and ROOM_TRIAL_ROOMS out.
+##
+## ROOM_TRIAL_TIER=2 plays every fight as in a Tier 2 level (the Opponents tab's bonuses and move rates); blank is Tier 0.
 
 const KITS := ["opening", "middle", "strong"]
 
@@ -98,7 +100,9 @@ func _fight(stage_id: String, kit: String, i: int) -> bool:
 	var runner := LevelRunner.new(BattleSetup.expand_level({"level_id": "LVTRIAL", "stage_1": stage_id}))
 	RunLevel.begin_level(GameState, runner)
 	var before := _wins
-	_play_battle_stage(runner.current_stage())
+	var stage := runner.current_stage()
+	stage["moves_tier"] = int(OS.get_environment("ROOM_TRIAL_TIER"))   # blank is 0: the opponents' usual moves
+	_play_battle_stage(stage)
 	if RunLevel.is_in_level(GameState):
 		RunLevel.end_level(GameState)
 	return _wins > before

@@ -2088,6 +2088,10 @@ func _validate_opponents(suit_names: Array, stage_ids: Array) -> void:
 			# fallback would at least let the battle start.
 			for problem: String in IntentRunner.new(pattern).problems():
 				errors.append("Opponent %s's intent pattern: %s" % [oid, problem])
+			# The same person in a Tier 1 or Tier 2 level (LateMoves): the bonuses and rates must leave them something to do.
+			for tier in [1, 2]:
+				for problem: String in IntentRunner.new(LateMoves.pattern(pattern, opp, tier, 100)).problems():
+					errors.append("Opponent %s's moves in a Tier %d level: %s" % [oid, tier, problem])
 
 
 ## Each level's stage slots must name real stages or bills, with at least one stage and at most one bill.

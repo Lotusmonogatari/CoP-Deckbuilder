@@ -4426,3 +4426,26 @@ Cameron's first answers, applied the same day: BI74 is now the "Regulation on Di
 ## 2026-12-24: Harder late levels, outline only (proposal)
 
 `design/proposals/HARDER_LATE_LEVELS_2026-12-24.md`: opponents in Tier 1 and Tier 2 levels would make stronger moves (+2 and +4). Measured, not built; waiting for Cameron. His other answers the same day: the three TV debates (LV65, LV75, LV80) and LV128 stay as they are.
+
+## 2026-12-24: Harder late levels built
+
+| What | Detail |
+|---|---|
+| **Opponents tab** | Nine new columns, filled for all 159 people (draft values): Tier 1 bonus Attack `1-3`, Gain `1-3`, Guard `0-1`; Tier 2 bonus Attack `3-5`, Gain `3-5`, Guard `0-2`; rates Attack 3, Gain 2, Guard 1.5. A move the person never makes is left blank. |
+| **What it does** | In a Tier 1 or Tier 2 level the bonus is added to the person's own range and the moves come up 6 attacks, 4 gains, 3 guards in every 13. One move a turn, as before. |
+| **Unchanged** | Tier 0 levels, TV and radio debates, whip fights, member fights, the two crisis levels, pay. |
+| **Balance tab** | "Late Level Moves": press rooms 50%, caucuses 50%, TV and radio debates 0% of the bonus. |
+| **Briefing** | A Tier 1 or 2 level says "Seasoned opponents: Attack up to +5, Gain up to +5, Guard up to +2. They attack more often." (draft Text rows `briefing.late_moves...`) |
+| **Checks in the data** | The exporter refuses a bonus below 0 or back to front, a rate below 0, and a person left with no move to make. |
+| **Tool** | `tools/room_trial.gd` takes `ROOM_TRIAL_TIER`. |
+
+Fights won in 100, average of eleven kinds of room, PC02, a deck chosen for the room (starting cards / +4 / +8 / +16 cards):
+
+| | Start | +4 | +8 | +16 |
+|---|---|---|---|---|
+| Tier 0 (and every level before) | 77 | 88 | 94 | 98 |
+| Tier 1 | 67 | 83 | 89 | 95 |
+| Tier 2 | 51 | 69 | 80 | 91 |
+| Tier 2, Political Pressure Harder | 37 | 56 | 71 | 85 |
+
+The rates alone barely change how often a fight is won: more attacks mean fewer gains. The bonuses do the work. The press conference is the hardest room in Tier 2 (37 / 40 / 45 / 55).

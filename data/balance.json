@@ -503,5 +503,8 @@
   "amendment_tabled_organization_move": 1,
   "amendment_carried_organization_move": 0,
   "amendment_law_effect": 1,
+  "late_level_moves_press_room_percent": 50,
+  "late_level_moves_caucus_percent": 50,
+  "late_level_moves_survival_room_percent": 0,
   "xp_tiers": {}
 }
