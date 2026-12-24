@@ -262,3 +262,4 @@ How the code is organised (autoloads, the rules-versus-screens split, the battle
 - Expansion plan: six waves to take the recent work to all content (proposal only) (2026-12-24, Cameron; branch `claude/clever-goodall-aagrc8`)
 - Expansion waves 1 to 6: 12 broken-promise scenes, tour answers for 48 topics, visitors who ask for a vote, party positions on 70 topics, light amendments for 68 bills, date columns ready (2026-12-24, Cameron; branch `claude/clever-goodall-aagrc8`)
 - Follow-up content: texts for amended laws, party voices on topics, the Word Kept card for a kept vote, tour answers for all 70 topics, 6 more broken-promise scenes (2026-12-24, Cameron; branch `claude/clever-goodall-aagrc8`)
+- Topic lines on the wrong side (TP64) or wrong about Yezo Heritage Party (TP69, TP70) fixed; the Labor Federation scandals only after the original law and the player's own Aye (2026-12-24, Cameron; branch `claude/clever-goodall-aagrc8`)

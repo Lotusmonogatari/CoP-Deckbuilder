@@ -4539,3 +4539,14 @@ All text is Claude's draft. `design/review/EXPANSION_REVIEW_2026-12-24.md` has t
 | 8. Broken promises | Six more scenes (EV171 to EV176), two each for the three vote kinds, five in all for each. |
 
 All text is Claude's draft; `design/review/FOLLOW_UP_REVIEW_2026-12-24.md` lists what to look at. Rulings are in `CANON_RULINGS.md` section 19. New tests: `test_word_kept.gd`, `test_party_voices.gd`, and three in `test_law_gate.gd`.
+
+## Topic lines on the wrong side, and two scandals (2026-12-24, Cameron)
+
+| What | Change |
+|---|---|
+| TP64 | Four opponent lines moved to the side they argue for; one reworded. |
+| TP69, TP70 | Nine lines said Yezo Heritage Party sees help for the Ainu as a threat, against its Library page and its position on both topics. Reworded to argue from the proposal, with the two lines that leaned on them. One TP70 line that argued for the other side reworded. |
+| EV139, EV140 | The Labor Federation's scandals come only when BI58 or BI59 passes as written (an amended law costs the Federation 1 standing, not 15 or 10) and the player voted Aye. Before, a player who voted Nay was accused of voting for repeal. |
+| After Law | May end with `aye` or `nay`, on scenes, events and levels (`LawGate.VOTES`). |
+
+Two new tests in `test_law_gate.gd`. The new wording is Claude's draft.

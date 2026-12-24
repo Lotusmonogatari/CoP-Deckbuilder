@@ -37,14 +37,15 @@ The side comes from the Topics tab. The reason is mine, because nothing in the w
 | TP52 Disaster-Preparedness Funding | Country Initiative (Opposed) | Order in an emergency depends on clear command. We would strengthen the services we already have before creating another program. |  |
 | TP15 Support for Domestic Car Manufacturing | Country Initiative (Supportive) | We support the purchasing preference above all, because it directs money the government already spends toward jobs for our own citizens. |  |
 
-## 2. Older text that may be wrong (not changed)
+## 2. Older text that was wrong, or may be
 
 | Where | What |
 |---|---|
-| TP69 and TP70, lines against | They call "Yezo Heritage Party nationalists" the other side, though that party supports both. |
-| TP64 | Some older lines look filed on the wrong side of the topic. |
+| TP69 and TP70, lines against | **Fixed.** Nine lines, six of them the player's, said Yezo Heritage Party sees help for the Ainu as a threat. Reworded to argue from the proposal, with two lines that leaned on them (OC12224, OC12226, OC12242, PL11460, PL11462, PL11478, PL11480, PL11498, PL11514). OC12231 argued for the other side and was reworded. |
+| TP64 | **Fixed.** Four lines moved to the other side (OC12126, OC12127, OC12130, OC12138) and one in OC12138 reworded. |
 | TP44 | The BI09 lines do not settle whether a Kunashiri ferry already runs. The new lines ask for a regular one. |
-| EV139 and EV140 | The scandals after BI58 and BI59 pass also come after the amended versions. They still make sense. Writing `unamended` in After Law would limit them to the original law. |
+| EV139 and EV140 | **Fixed.** The scandals now come only when the bill passes as written and the player voted Aye. |
+| Allies on TP64, TP69 and TP70 | Open: about two thirds of the 54 lines a member on the player's own side can say assume the player supports the proposal. Other topics were not read for this. |
 
 ## 3. Amended articles to check
 

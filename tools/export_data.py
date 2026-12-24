@@ -4641,7 +4641,7 @@ LAW_WORDS = ("passed", "failed", "amended", "unamended")
 
 
 def check_law_gates(data, report):
-    """After Law (Version C, 2026-12-15): `BIxx passed` or `BIxx failed` on a Decision! scene, an event or a level."""
+    """After Law (Version C, 2026-12-15): `BIxx passed` (LAW_WORDS), with an optional `aye` or `nay`, on a Decision! scene, an event or a level."""
     bills = {str(k) for k in data.get("floor_votes", {})}
     for table, key, label in (("decision_scenes", "scene_id", "Decision Scenes"), ("events", "event_id", "Events"), ("levels", "level_id", "Levels")):
         for row in data.get(table, []):
@@ -4649,8 +4649,9 @@ def check_law_gates(data, report):
             if not cell:
                 continue
             parts = str(cell).split()
-            if len(parts) != 2 or parts[0] not in bills or parts[1] not in LAW_WORDS:
-                report.error(f"{label} {row.get(key)}", f"After Law {cell!r} must be 'BIxx' and one of {', '.join(LAW_WORDS)}, with a real bill")
+            if len(parts) not in (2, 3) or parts[0] not in bills or parts[1] not in LAW_WORDS or parts[2:] not in ([], ["aye"], ["nay"]):
+                report.error(f"{label} {row.get(key)}", f"After Law {cell!r} must be 'BIxx' and one of {', '.join(LAW_WORDS)}, with a real bill, "
+                             "and may end with 'aye' or 'nay' (only when the player voted that way)")
 
 
 def check_decision_scenes(data, report):

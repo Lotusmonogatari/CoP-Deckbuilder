@@ -868,7 +868,7 @@
     "delay": 0,
     "follow_if": null,
     "activates": "accusation:H07",
-    "notes": "Draft 2026-12-15: scandal follow-up, once, only on passage. Comes after the BI58 vote through After Law; accuser AC17 is set in Claims.",
+    "notes": "Draft 2026-12-15: scandal follow-up, once, only on passage. Comes after the BI58 vote through After Law; accuser AC17 is set in Claims. From 2026-12-24 (Cameron) only when the bill passes without its amendment and the player voted Aye.",
     "whip_bill": null,
     "whip_line": null,
     "minister": null,
@@ -882,7 +882,7 @@
     "cooldown_weeks": null,
     "phase": null,
     "needs": null,
-    "after_law": "BI58 passed"
+    "after_law": "BI58 unamended aye"
   },
   {
     "scene_id": "DS29",
@@ -899,7 +899,7 @@
     "delay": 0,
     "follow_if": null,
     "activates": "accusation:H08",
-    "notes": "Draft 2026-12-15: scandal follow-up, once, right after BI59 passes (After Law). No vote-start scene needed.",
+    "notes": "Draft 2026-12-15: scandal follow-up, once, right after BI59 passes (After Law). No vote-start scene needed. From 2026-12-24 (Cameron) only when the bill passes without its amendment and the player voted Aye.",
     "whip_bill": null,
     "whip_line": null,
     "minister": null,
@@ -913,7 +913,7 @@
     "cooldown_weeks": null,
     "phase": null,
     "needs": null,
-    "after_law": "BI59 passed"
+    "after_law": "BI59 unamended aye"
   },
   {
     "scene_id": "DS30",

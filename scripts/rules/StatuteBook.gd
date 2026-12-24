@@ -74,7 +74,7 @@ static func law_facts(book: Array) -> Dictionary:
 	var facts := {}
 	for law: Dictionary in book:
 		facts[str(law.get("bill_id", ""))] = {"result": PASSED if bool(law.get("passed", false)) else FAILED,
-			"amended": bool(law.get("amended", false)), "day": int(law.get("enacted_day", -1))}
+			"amended": bool(law.get("amended", false)), "vote": str(law.get("player_vote", "")), "day": int(law.get("enacted_day", -1))}
 	return facts
 
 

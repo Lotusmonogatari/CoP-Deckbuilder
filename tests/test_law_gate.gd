@@ -104,3 +104,32 @@ func test_the_library_has_one_article_for_a_law_the_one_for_how_it_passed() -> v
 	assert_eq(ids.call({"BI58": LawGate.AMENDED}), ["B", "C", "D"])
 	assert_eq(Codex.found_by_laws(Codex.as_voted(docs, {"BI58": LawGate.AMENDED}), {"BI58": LawGate.AMENDED}), ["B"] as Array[String])
 	assert_false(LawRecord.entry_for(docs[1], [{"bill_id": "BI58", "passed": true, "amended": true}]).is_empty(), "with the record under it")
+
+
+## The Labor Federation's scandals (2026-12-24, Cameron): "you voted for repeal" is said only to a player who did.
+func test_a_law_can_be_asked_for_with_the_players_own_vote() -> void:
+	assert_eq(LawGate.parse("BI58 unamended aye"), {"bill": "BI58", "result": "unamended", "vote": "Yes"})
+	assert_true(LawGate.parse("BI58 passed maybe").is_empty())
+	assert_true(LawGate.parse("BI58 passed aye nay").is_empty())
+	for vote: String in ["Yes", "No", "Abstain", ""]:
+		var facts := {"BI58": {"result": "passed", "vote": vote, "day": PASSED_DAY}}
+		assert_eq(LawGate.met("BI58 passed aye", facts), vote == "Yes", vote)
+		assert_eq(LawGate.met("BI58 passed nay", facts), vote == "No", vote)
+		assert_true(LawGate.met("BI58 passed", facts), vote)
+	assert_eq(str(StatuteBook.law_facts([{"bill_id": "BI58", "passed": true, "player_vote": "Yes"}])["BI58"]["vote"]), "Yes")
+
+
+## Every scene that lodges an accusation about "the others who voted" with the player waits for the player's own Aye, and for the law as written.
+func test_a_scandal_over_a_vote_comes_only_after_that_vote() -> void:
+	var checked := 0
+	for scene: Dictionary in DataDB.decision_scenes:
+		if not DecisionScenes.has_after_law(scene) or not str(scene.get("activates", "")).begins_with("accusation:"):
+			continue
+		checked += 1
+		var bill := str(LawGate.parse(scene["after_law"])["bill"])
+		for vote: String in ["Yes", "No", "Abstain"]:
+			for amended: bool in [false, true]:
+				var law := {"bill_id": bill, "passed": true, "player_vote": vote, "amended": amended, "enacted_day": PASSED_DAY}
+				var due := DecisionScenes.due_day(scene, {}, {}, StatuteBook.law_facts([law]))
+				assert_eq(due >= 0, vote == "Yes" and not amended, "%s %s amended=%s" % [scene["scene_id"], vote, amended])
+	assert_gt(checked, 0)
