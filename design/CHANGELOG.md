@@ -4586,3 +4586,16 @@ Steps 1 and 2 of `design/proposals/ALIGNMENT_BARS_TOKYO_OUTLINE_2026-12-24.md`. 
 - **Not yet in:** the Tokyo levels, Ayane as an opponent and visitor, the invitations and trip stories. Pictures still to draw: `OFFICE_TOKYO`, `TOKYO_PARLIAMENT`, `TOKYO_CORRESPONDENTS`, `TOKYO_CAUCUS`, `TOKYO_STATION`, Ayane, the ticket and the eight gifts (the ticket borrows the plane ticket's icon).
 
 Tests: `test_alignment_bars.gd`, `test_trips.gd`, and the click tests `international` and `trip`. The new wording is Claude's draft.
+
+## Five more cities: Washington, D.C., Lima, Rome, Beijing and Singapore (2026-12-24)
+
+The content team's five-regions package, assessed, fixed and imported. The file, what was changed on the way in and what waits: `design/proposals/five_regions_2026-12-24/README.md`. How it works: `design/GAME_SYSTEMS.md`, "Alignment bars and trips abroad". All of it is draft wording for Cameron.
+
+- **In the game:** 15 topics with 15 levels and 30 rooms, 30 trip scenes, 20 sites, 20 gifts, five local characters, 60 pieces of international news, five more bars with their pay by party.
+- **Waiting:** the 10 extreme topics and the 10 bills (BI77 to BI86). They have no lines yet, and the game cannot yet start something when a bar reaches an extreme.
+- **New in the game:** a scene that opens on the first landing in a city; the fly-home card leads to a scene that still waits; answers and won rooms move a bar, and the briefing and win report say so; Office Hours in a topic level asks that topic's own questions.
+- **Default for Cameron to confirm:** tickets to the five cities are sold from 18.11.12, like Tokyo's.
+- **Fixed with it:** everybody on the Area Characters tab had lost their Japanese name since 2026-12-18 (a column title in the workbook had been overwritten); a sentence that ends in "Washington, D.C." no longer ends in two periods; one test left the player at the District office for the test after it.
+- **Pictures still to draw:** an Office backdrop and four sites for each city, the five characters, 20 gifts.
+
+Tests: `test_trips.gd`, `test_names_with_the.gd`, and the click test `trip`, which now flies to a second city and plays its story.

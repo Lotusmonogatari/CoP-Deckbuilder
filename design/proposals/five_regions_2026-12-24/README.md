@@ -1,0 +1,46 @@
+# Five regions: the package, what is in the game and what waits
+
+*2026-12-24. `CoP_Five_Regions_Content_Package.xlsx` is the content team's file, kept as it was sent.*
+
+## Summary
+
+| Part | State |
+|---|---|
+| The 15 trip topics (TP88 to TP90, TP93 to TP95, TP98 to TP100, TP103 to TP105, TP108 to TP110) with their levels, rooms and lines | **In the game** |
+| 30 trip scenes, 20 sites, 20 gifts, 5 local characters, 60 moments | **In the game** |
+| The 10 extreme topics (TP91, TP92, TP96, TP97, TP101, TP102, TP106, TP107, TP111, TP112) with levels, rooms and 10 scenes | **Waiting**: no lines yet, and the game cannot yet start something when a bar reaches an extreme |
+| The 10 bills (BI77 to BI86) with their laws, documents, cues, ticker lines and modifiers M61 to M80 | **Waiting**: the same two reasons |
+
+The IDs of everything that waits stay reserved. `tools/workbook/archive/five_regions_2026-12-24.py` shows exactly what was taken and what was changed.
+
+## Changed on the way in
+
+| Item | Why |
+|---|---|
+| The 15 levels need no discovery | Nothing in the package would ever reveal them. The ticket is the key |
+| Arata Ran (OP06) out of ST828, Kenshin (OP22) out of ST847 | The four protagonists are never seated in a room any protagonist can enter |
+| Visit Members and Visit Topic left blank on the 15 levels | Neither of their two rooms is a member visit |
+| Each level's own bar point added to its last room | One column (on Stages) holds everything a bar gets from a level. The totals are unchanged |
+| The 15 home visitors with a topic question can now come to that room | The package gave them questions but not the room |
+| EV237 "Two weeks later" became "Three weeks later" | It comes when the other four letters do |
+| EV209, first choice | Its promise is kept at the Capitol, not in Lima |
+| Five Promise Kept texts added (EV205, EV209, EV221, EV229, EV237) | They were missing. Claude's drafts |
+| OC15690 "a rich man's plumbing" became "a rich owner's plumbing" | Unnamed people have no gender |
+| The five press halls (VN16, VN20, VN24, VN28, VN32) got one activity each (VA51 to VA55) | They had overheard lines but nothing to do, so the map showed them as Coming soon. Claude's drafts |
+| Twelve Office Hours answers now cost somebody 1 (one costs 2) | Every answer that pleases somebody has to cost something |
+| XP bonuses of the 15 levels set to a tenth of their rooms' XP | The rule for tier 1 levels |
+| Two speakers before a room only where both also sit in it | Six rooms asked for two |
+| OC15864 "a foreign ministry" became "another government" | Ministries are named the way the canon names them |
+| MO098 "licence" became "license" | American spelling |
+| Condition `moment` became `news`; Unlock `trip` and Region ID left out of Venues | How the game already says the same thing |
+
+## For the next package
+
+| # | Send |
+|---|---|
+| 1 | Lines for the 10 extreme topics and the 10 bills, as planned |
+| 2 | Two or three more home visitors with a question for each Office Hours room (ST796, ST810, ST832, ST850, ST868): each has five visitors for five seats, so a second visit meets the same people |
+| 3 | Promise Kept texts whenever a choice makes a promise |
+| 4 | The local character in Room Cast for every room they speak before. In twelve rooms they are in Transition Cast only, and since only people who sit in a room speak before it, those lines are never heard (ST793, ST794, ST795, ST797, ST812, ST814, ST829, ST830, ST846, ST848, ST864, ST866) |
+| 5 | At least one activity for every site |
+| 6 | Never a protagonist (OP06, OP22, OP35, OP40) on a Room Cast |

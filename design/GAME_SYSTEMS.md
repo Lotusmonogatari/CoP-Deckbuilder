@@ -600,6 +600,8 @@ Optional **Event Choices** columns (Cameron, 2026-12-17; rules in `scripts/rules
 
 ## Alignment bars and trips abroad (2026-12-24, Cameron)
 
+**Six bars and six cities** (the Bars and Regions tabs): Japan (Tokyo), the USA (Washington, D.C.), Peru (Lima), Italy (Rome), China (Beijing) and Singapore. Every rule below is the same for each; the Tokyo names are the example.
+
 **The bar.** Japan–Yezo Alignment runs from 0 to 100 (Bars tab) in five named ranges (Bar Bands). It rests at its Start, pays nobody and does not move until the player first lands in Tokyo. After that:
 
 | What | When | Where it is set |
@@ -607,7 +609,8 @@ Optional **Event Choices** columns (Cameron, 2026-12-17; rules in `scripts/rules
 | Drift, a few points either way | Every week's end | Bars: Drift Min, Drift Max |
 | International news | Every 3 weeks from the first landing | Balance `Bar: Moment Every Weeks`; Bar Moments |
 | Pay: Party support, Funds and standing, while the bar is in the player's party's range | Every week's end, before the week's drift | Bar Goals |
-| Winning a room on a topic, by the side the player took | At the win | Stages: Bar Effects (Support), Bar Effects (Oppose); no row uses them yet |
+| Winning a room on a topic, by the side the player took | At the win | Stages: Bar Effects (Support), Bar Effects (Oppose). The level's briefing says the total for each side before it is played, and the win report says what moved |
+| An answer in a trip's story | When it is given | Event Choices: Bar Effects |
 | An activity abroad (the register and the tea, +1 each) | When it is done, once a week each (Cameron) | Venue Activities: Bar Effects, Per Week |
 
 The **International page** (Reputation, Overview) shows the number, what each party and organization wants, the latest news and what moved it.
@@ -616,13 +619,17 @@ The **International page** (Reputation, Overview) shows the number, what each pa
 
 | Rule | |
 |---|---|
-| Leaving | From the Capitol only, on the weekend only, with that city's ticket (120,000円 for Tokyo, above the starting Funds limit on purpose, so buying one needs the Funds Cap Increase Petition first; Cameron), sold from 18.11.12 (Regions: Tickets From). It needs 4 weekend hours (Balance `Trip: Flight Hours`) and uses up the rest |
+| Leaving | From the Capitol only, on the weekend only, with that city's ticket (120,000円 for Tokyo, 200,000 to 300,000円 for the others; every one is above the starting Funds limit on purpose, so buying one needs the Funds Cap Increase Petition first; Cameron), sold from 18.11.12 (Regions: Tickets From). It needs 4 weekend hours (Balance `Trip: Flight Hours`) and uses up the rest |
 | The week's end | Dues, wages, decay and the bar settle as usual before landing |
 | There | Monday, with a full work week. The staff keep working at home |
 | Coming home | The next weekend, which that flight uses up; Monday at the Capitol. The way home is offered all week, and hours left unused pass |
 | Refused when | A dated event, a Decision! that opens by itself or an Election Day at home falls in the week away. The card also lists promises that fall due and optional scenes that close |
 | What reaches the player there | Only what is tagged with that city (Location on levels and events, Zone on venues). Either means the two offices at home. A scene tagged with a city never opens at home and never costs anything if the player was not there. News is told everywhere |
 
-**The four Tokyo sites** (VN11 to VN14) work like the venues at home. The gift hall at Tokyo Station (activity Kind `shop`) sells the eight gifts, which are sold nowhere else.
+**A trip's story** (every city but Tokyo, whose scenes are not written yet). One scene opens by itself on the first landing in the city; others follow on the Wednesday and the Friday, on the Monday at home (one of two, by the answer on Friday) and three weeks later. It is told once a run. If the player asks to fly home while a scene still waits, the card leads to that scene first and lets the hours pass (`RunTrips.waiting_here`), so leaving early never skips it.
+
+**Each city's levels** (three topics each, played only there) need no discovery: the ticket is the key.
+
+**The sites** (VN11 to VN34, four in each city) work like the venues at home. One in each city (activity Kind `shop`) sells that city's gifts, which are sold nowhere else.
 
 **Fixed with it:** a visit that deals lines (the Cafeteria, the Gardens) is now counted, so its milestones are given. They never were before.
