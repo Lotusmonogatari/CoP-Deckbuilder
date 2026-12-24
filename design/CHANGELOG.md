@@ -4507,3 +4507,7 @@ Found: eight written law articles (LD170 to LD177) are hidden because their Note
 | Events | The "Duration" line is gone from every event card. The hours stay at the top right; "Act Now" costs stay on their buttons. |
 | Library | LD170 to LD177 (laws BI61 to BI68) are no longer drafts and appear when their bill passes. |
 | Accusations | Confirmed: voting against a promise is a Scandal!, a missed vote a Rumor! |
+
+## Expansion plan (2026-12-24, proposal only)
+
+`design/proposals/EXPANSION_PLAN_2026-12-24.md`: how far each recent piece reaches, and six waves to take the rest to all content (broken-promise scenes, tour topics, promised votes from visitors, party positions on topics, amendments for more bills, dates). Nothing built; five decisions wait for Cameron.
