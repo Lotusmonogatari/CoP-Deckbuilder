@@ -1905,6 +1905,10 @@ func _show_promises() -> void:
 		var inside := VBoxContainer.new()
 		inside.add_theme_constant_override("separation", int(OfficeFrameStyles.len_px(6.0)))
 		tile.add_child(inside)
+		if Promises.is_vote(promise):
+			_fill_vote_promise(inside, promise)
+			rows.append(tile)
+			continue
 		var hours_left := Promises.hours_left(promise, GameState.time_units)
 		var due := UiKit.line(Text.say("promises.row", {"what": RunPromises.promise_what(GameState, promise),
 			"who": RunPromises.promise_who(GameState, promise), "count": hours_left}))
@@ -1924,6 +1928,18 @@ func _show_promises() -> void:
 		inside.add_child(keep)
 		rows.append(tile)
 	_promises_panel.open_card({"tag": Text.say("popup.tag_promises"), "title": Text.say("promises.title"), "body": rows})
+
+
+## A promise about a vote (2026-12-24): nothing to press but the bill itself; the line says what keeps it, when it runs out and at what price.
+func _fill_vote_promise(inside: VBoxContainer, promise: Dictionary) -> void:
+	var bill: Dictionary = DataDB.floor_votes.get(str(promise.get("bill_id", "")), {})
+	var lines: Array[String] = [Text.say("promises.row_vote", {"what": RunPromises.promise_what(GameState, promise), "who": RunPromises.promise_who(GameState, promise)}),
+		HostedEventPanel.vote_terms(int(promise.get("expires_day", -1)))]
+	for i in lines.size():
+		var line := UiKit.line(lines[i], "" if i == 0 else "SmallLabel")
+		line.custom_minimum_size.x = 0.0
+		inside.add_child(line)
+	inside.add_child(BillDossierView.card_button(self, bill))
 
 
 func _on_keep_promise(promise_id: String) -> void:

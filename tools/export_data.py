@@ -1833,8 +1833,11 @@ SHEETS = {
             # 2026-11-21 (Cameron): where it can be hosted: Capitol, District or Either (blank means Either). The dinner is the
             # Capitol's and the walking tour the District's; the item that starts it is refused at the other office.
             ("Location", "location", "str"),
+            # 2026-12-24 (Cameron): what the last step's promise is about: Bill (a vote on a bill on offer) or Topic (a local topic and
+            # one of its solutions). Blank = the step's options as written.
+            ("Promise About", "promise_about", "str"),
         ],
-        "optional": ["Location"],
+        "optional": ["Location", "Promise About"],
     },
     "Event Options": {
         "out": "event_options.json",
@@ -1852,8 +1855,10 @@ SHEETS = {
             ("Commitment", "commitment", "commitment_list"),
             # 2026-10-31: the line shown when this pick's promise is kept.
             ("Promise Kept Text", "promise_kept_text", "str"),
+            # 2026-12-24 (Cameron): the Topics row this promise answers; the tour offers a topic's promises together.
+            ("Topic", "topic", "str"),
         ],
-        "optional": ["Commitment", "Promise Kept Text"],
+        "optional": ["Commitment", "Promise Kept Text", "Topic"],
     },
     "Organization Tastes": {
         "out": "organization_tastes.json",
@@ -4023,6 +4028,20 @@ def validate(data, report):
             report.error("Hosted Events", f"{hid} names item '{row['item_id']}', which is not in the Shop tab")
         if row["meter"] not in ("District", "National"):
             report.error("Hosted Events", f"{hid} has Awareness Meter '{row['meter']}' — expected District or National")
+        if row.get("promise_about") not in (None, "Bill", "Topic"):
+            report.error("Hosted Events", f"{hid} has Promise About '{row['promise_about']}' — expected Bill, Topic or blank")
+    topic_ids = {str(t.get("topic_id")) for t in data.get("topics", [])}
+    by_topic = {}
+    for row in data.get("event_options", []):
+        if row.get("topic") is not None:
+            by_topic.setdefault((row["hosted_id"], row["topic"]), []).append(row["option_id"])
+            if row["topic"] not in topic_ids:
+                report.error("Event Options", f"{row['option_id']} names topic '{row['topic']}', which is not in the Topics tab")
+            if not row.get("commitment"):
+                report.error("Event Options", f"{row['option_id']} answers a topic but promises nothing (Commitment is blank)")
+    for (hid, topic), options in by_topic.items():
+        if len(options) < 2:
+            report.error("Event Options", f"{hid} has only one promise for topic {topic}; a topic needs at least two to choose between")
     option_steps = {}
     for row in data.get("event_options", []):
         if row["hosted_id"] not in hosted_ids:

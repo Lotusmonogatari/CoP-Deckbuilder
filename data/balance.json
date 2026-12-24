@@ -506,5 +506,8 @@
   "late_level_moves_press_room_percent": 50,
   "late_level_moves_caucus_percent": 50,
   "late_level_moves_survival_room_percent": 0,
+  "hosted_event_promise_subjects_shown": 3,
+  "hosted_event_vote_promise_reaction": 2,
+  "promise_expired_multiplier": 3,
   "xp_tiers": {}
 }

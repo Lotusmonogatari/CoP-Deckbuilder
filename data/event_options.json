@@ -13,7 +13,8 @@
     ],
     "flavor": "You walk under the old gate, and nobody talks for a little while. The caretaker rings the small bell for your guests, and a guest from the Shrine Association bows before stepping through.",
     "commitment": null,
-    "promise_kept_text": null
+    "promise_kept_text": null,
+    "topic": null
   },
   {
     "hosted_id": "HE01",
@@ -29,7 +30,8 @@
     ],
     "flavor": "Boots in the mud, and a basket of apples handed down the line. The farmer's grandchild counts the guests twice and comes up one short.",
     "commitment": null,
-    "promise_kept_text": null
+    "promise_kept_text": null,
+    "topic": null
   },
   {
     "hosted_id": "HE01",
@@ -45,7 +47,8 @@
     ],
     "flavor": "Noise, hard hats, and a floor supervisor who knows every machine by name. A guest from the Labor Federation stops to read the safety board, all of it.",
     "commitment": null,
-    "promise_kept_text": null
+    "promise_kept_text": null,
+    "topic": null
   },
   {
     "hosted_id": "HE01",
@@ -61,7 +64,8 @@
     ],
     "flavor": "Shop owners step out to wave as the group passes. The croquette shop hands everyone a croquette, and the Small Business Owners' Association secretary pays for them before you can.",
     "commitment": null,
-    "promise_kept_text": null
+    "promise_kept_text": null,
+    "topic": null
   },
   {
     "hosted_id": "HE01",
@@ -77,7 +81,8 @@
     ],
     "flavor": "Washing on the balconies, children on bicycles, and a block chair waiting at the corner. The chair has a list about the bin collection and reads all of it aloud.",
     "commitment": null,
-    "promise_kept_text": null
+    "promise_kept_text": null,
+    "topic": null
   },
   {
     "hosted_id": "HE01",
@@ -93,7 +98,8 @@
     ],
     "flavor": "Gulls, ice, and a tall stack of crates. A guest from the Fisheries Cooperative points out which boats went out that morning and which stayed tied up.",
     "commitment": null,
-    "promise_kept_text": null
+    "promise_kept_text": null,
+    "topic": null
   },
   {
     "hosted_id": "HE01",
@@ -108,7 +114,8 @@
     ],
     "flavor": "You say the word 'price' more often than anyone expected. The guest from the agricultural cooperative starts writing figures on the back of the tour map.",
     "commitment": null,
-    "promise_kept_text": null
+    "promise_kept_text": null,
+    "topic": null
   },
   {
     "hosted_id": "HE01",
@@ -123,7 +130,8 @@
     ],
     "flavor": "A shop owner among the guests takes out a receipt to show you. The rent is circled, and the date of the next increase is underlined.",
     "commitment": null,
-    "promise_kept_text": null
+    "promise_kept_text": null,
+    "topic": null
   },
   {
     "hosted_id": "HE01",
@@ -138,7 +146,8 @@
     ],
     "flavor": "You talk about visitors, and who actually benefits from them. An innkeeper walking beside you names the three months the rooms sit empty.",
     "commitment": null,
-    "promise_kept_text": null
+    "promise_kept_text": null,
+    "topic": null
   },
   {
     "hosted_id": "HE01",
@@ -153,7 +162,8 @@
     ],
     "flavor": "You talk about what is worth keeping. The group slows down in front of the oldest building on the street, and nobody says it is in the way.",
     "commitment": null,
-    "promise_kept_text": null
+    "promise_kept_text": null,
+    "topic": null
   },
   {
     "hosted_id": "HE01",
@@ -168,7 +178,8 @@
     ],
     "flavor": "You talk about shifts, and the people who work them. A guest from the Labor Federation falls into step with you for the rest of the walk.",
     "commitment": null,
-    "promise_kept_text": null
+    "promise_kept_text": null,
+    "topic": null
   },
   {
     "hosted_id": "HE01",
@@ -184,7 +195,8 @@
     ],
     "flavor": "Half the group asks how the new firms would hire, and half checks the time. A guest from the Innovation Society hands you a card before the next corner.",
     "commitment": null,
-    "promise_kept_text": null
+    "promise_kept_text": null,
+    "topic": null
   },
   {
     "hosted_id": "HE01",
@@ -199,7 +211,8 @@
     ],
     "flavor": "Two guests start comparing daycare waiting lists. By the end of the street they have swapped phone numbers and the name of a good pediatrician.",
     "commitment": null,
-    "promise_kept_text": null
+    "promise_kept_text": null,
+    "topic": null
   },
   {
     "hosted_id": "HE01",
@@ -213,7 +226,8 @@
     ],
     "flavor": "You talk about the debts that never get paid. A guest from the Taxpayers' Alliance nods at every number, and asks for the source of the third one.",
     "commitment": null,
-    "promise_kept_text": null
+    "promise_kept_text": null,
+    "topic": null
   },
   {
     "hosted_id": "HE01",
@@ -234,7 +248,8 @@
         "within": 48
       }
     ],
-    "promise_kept_text": "You submit a proposal to cut taxes on local business and send your guests a copy."
+    "promise_kept_text": "You submit a proposal to cut taxes on local business and send your guests a copy.",
+    "topic": null
   },
   {
     "hosted_id": "HE01",
@@ -255,7 +270,8 @@
         "within": 48
       }
     ],
-    "promise_kept_text": "You raise a crypto-yen in a finance briefing. The officials take notes, mostly of the silence."
+    "promise_kept_text": "You raise a crypto-yen in a finance briefing. The officials take notes, mostly of the silence.",
+    "topic": null
   },
   {
     "hosted_id": "HE01",
@@ -276,7 +292,8 @@
         "within": 48
       }
     ],
-    "promise_kept_text": "You set out your case against Yezo's alliances in a short paper. It is read carefully, and not kindly."
+    "promise_kept_text": "You set out your case against Yezo's alliances in a short paper. It is read carefully, and not kindly.",
+    "topic": null
   },
   {
     "hosted_id": "HE01",
@@ -297,7 +314,8 @@
         "within": 48
       }
     ],
-    "promise_kept_text": "You speak for more trade agreements at a committee hearing and send your guests the record."
+    "promise_kept_text": "You speak for more trade agreements at a committee hearing and send your guests the record.",
+    "topic": null
   },
   {
     "hosted_id": "HE01",
@@ -318,7 +336,8 @@
         "within": 48
       }
     ],
-    "promise_kept_text": "You put forward funding for shrine and festival restoration and send your guests the proposal."
+    "promise_kept_text": "You put forward funding for shrine and festival restoration and send your guests the proposal.",
+    "topic": "TP16"
   },
   {
     "hosted_id": "HE01",
@@ -339,7 +358,8 @@
         "within": 48
       }
     ],
-    "promise_kept_text": "You introduce a measure to protect local farmland from sale and send your guests a copy."
+    "promise_kept_text": "You introduce a measure to protect local farmland from sale and send your guests a copy.",
+    "topic": "TP63"
   },
   {
     "hosted_id": "HE01",
@@ -360,7 +380,8 @@
         "within": 48
       }
     ],
-    "promise_kept_text": "You propose a modest increase in the minimum wage and send your guests the figures."
+    "promise_kept_text": "You propose a modest increase in the minimum wage and send your guests the figures.",
+    "topic": null
   },
   {
     "hosted_id": "HE01",
@@ -382,7 +403,8 @@
         "within": 48
       }
     ],
-    "promise_kept_text": "You put forward funding for rural broadband and send your guests the first map of where it would go."
+    "promise_kept_text": "You put forward funding for rural broadband and send your guests the first map of where it would go.",
+    "topic": "TP18"
   },
   {
     "hosted_id": "HE02",
@@ -397,7 +419,8 @@
     ],
     "flavor": "Hakodate scallops in butter, with a little salt. The guest from the Fisheries Cooperative asks the server which boat they came from.",
     "commitment": null,
-    "promise_kept_text": null
+    "promise_kept_text": null,
+    "topic": null
   },
   {
     "hosted_id": "HE02",
@@ -412,7 +435,8 @@
     ],
     "flavor": "Tuna sashimi, sliced thick and laid on ice. A guest from the Traditional Society takes the first piece and nods to the chef.",
     "commitment": null,
-    "promise_kept_text": null
+    "promise_kept_text": null,
+    "topic": null
   },
   {
     "hosted_id": "HE02",
@@ -427,7 +451,8 @@
     ],
     "flavor": "Australian beef steak, well cooked, from the other side of the world. The guest from the agricultural cooperative cuts it and asks about the tariff.",
     "commitment": null,
-    "promise_kept_text": null
+    "promise_kept_text": null,
+    "topic": null
   },
   {
     "hosted_id": "HE02",
@@ -442,7 +467,8 @@
     ],
     "flavor": "Local pork cutlet with miso: crisp, plain, filling. Two guests ask for the name of the farm, and the server has it ready.",
     "commitment": null,
-    "promise_kept_text": null
+    "promise_kept_text": null,
+    "topic": null
   },
   {
     "hosted_id": "HE02",
@@ -457,7 +483,8 @@
     ],
     "flavor": "The orchard's sweetness, braised into the vegetables. A guest from Aomori says it is how a grandparent used to make it, with more apple.",
     "commitment": null,
-    "promise_kept_text": null
+    "promise_kept_text": null,
+    "topic": null
   },
   {
     "hosted_id": "HE02",
@@ -472,7 +499,8 @@
     ],
     "flavor": "French wine, a good vintage with a label that is hard to read. The guest from the Chamber of Commerce reads it aloud anyway, carefully.",
     "commitment": null,
-    "promise_kept_text": null
+    "promise_kept_text": null,
+    "topic": null
   },
   {
     "hosted_id": "HE02",
@@ -487,7 +515,8 @@
     ],
     "flavor": "Local sake in a masu cup, a gentle pour. A guest taps the cup's edge and names the brewery from the first sip.",
     "commitment": null,
-    "promise_kept_text": null
+    "promise_kept_text": null,
+    "topic": null
   },
   {
     "hosted_id": "HE02",
@@ -503,7 +532,8 @@
     ],
     "flavor": "Aomori apple juice, cold and clear, exactly what the orchard grows. The guests who are driving home ask for a second glass.",
     "commitment": null,
-    "promise_kept_text": null
+    "promise_kept_text": null,
+    "topic": null
   },
   {
     "hosted_id": "HE02",
@@ -518,7 +548,8 @@
     ],
     "flavor": "Hokkaidō craft beer, with the brewer's name on the glass. A younger guest photographs the label before drinking.",
     "commitment": null,
-    "promise_kept_text": null
+    "promise_kept_text": null,
+    "topic": null
   },
   {
     "hosted_id": "HE02",
@@ -532,7 +563,8 @@
     ],
     "flavor": "Barley tea, refilled without asking. Nobody has ever been offended by barley tea, and nobody is tonight.",
     "commitment": null,
-    "promise_kept_text": null
+    "promise_kept_text": null,
+    "topic": null
   },
   {
     "hosted_id": "HE02",
@@ -547,7 +579,8 @@
     ],
     "flavor": "Pickled vegetables in small dishes, crunch and salt. A guest from the market stalls guesses the pickler's street on the second bite.",
     "commitment": null,
-    "promise_kept_text": null
+    "promise_kept_text": null,
+    "topic": null
   },
   {
     "hosted_id": "HE02",
@@ -562,7 +595,8 @@
     ],
     "flavor": "An imported cheese board: three cheeses and a very small knife. The guest from the dairy cooperative tries each one and says nothing.",
     "commitment": null,
-    "promise_kept_text": null
+    "promise_kept_text": null,
+    "topic": null
   },
   {
     "hosted_id": "HE02",
@@ -577,7 +611,8 @@
     ],
     "flavor": "Seaweed and cucumber salad, cold and sharp. The kombu producer at the table asks where the seaweed was dried.",
     "commitment": null,
-    "promise_kept_text": null
+    "promise_kept_text": null,
+    "topic": null
   },
   {
     "hosted_id": "HE02",
@@ -592,7 +627,8 @@
     ],
     "flavor": "Fresh tofu from local soybeans, soft and simple. A guest from the farm cooperative names the valley the beans grew in.",
     "commitment": null,
-    "promise_kept_text": null
+    "promise_kept_text": null,
+    "topic": null
   },
   {
     "hosted_id": "HE02",
@@ -607,7 +643,8 @@
     ],
     "flavor": "Potato salad, from potatoes grown two valleys over. The grower among the guests takes a second spoonful and does not say which field.",
     "commitment": null,
-    "promise_kept_text": null
+    "promise_kept_text": null,
+    "topic": null
   },
   {
     "hosted_id": "HE02",
@@ -622,7 +659,8 @@
     ],
     "flavor": "A few guests lean forward over their plates. The dairy farmer at the end of the table puts down the chopsticks to count on both hands.",
     "commitment": null,
-    "promise_kept_text": null
+    "promise_kept_text": null,
+    "topic": null
   },
   {
     "hosted_id": "HE02",
@@ -637,7 +675,8 @@
     ],
     "flavor": "A few knives are set down. The shop owner beside you takes out a phone and shows you the month's sales.",
     "commitment": null,
-    "promise_kept_text": null
+    "promise_kept_text": null,
+    "topic": null
   },
   {
     "hosted_id": "HE02",
@@ -652,7 +691,8 @@
     ],
     "flavor": "You talk about the empty rooms in the off season. The innkeeper at the table says the number of empty rooms, and it is most of them.",
     "commitment": null,
-    "promise_kept_text": null
+    "promise_kept_text": null,
+    "topic": null
   },
   {
     "hosted_id": "HE02",
@@ -667,7 +707,8 @@
     ],
     "flavor": "You talk about what is worth keeping. A guest from the Shrine Association lifts a teacup toward the old scroll on the wall.",
     "commitment": null,
-    "promise_kept_text": null
+    "promise_kept_text": null,
+    "topic": null
   },
   {
     "hosted_id": "HE02",
@@ -682,7 +723,8 @@
     ],
     "flavor": "A guest takes out a pen and writes on the back of the menu. It is a list of shift hours, and one of them is a double.",
     "commitment": null,
-    "promise_kept_text": null
+    "promise_kept_text": null,
+    "topic": null
   },
   {
     "hosted_id": "HE02",
@@ -698,7 +740,8 @@
     ],
     "flavor": "Phones come out of pockets, in a good way. A founder at the table shows you a demo, and the soup goes cold.",
     "commitment": null,
-    "promise_kept_text": null
+    "promise_kept_text": null,
+    "topic": null
   },
   {
     "hosted_id": "HE02",
@@ -713,7 +756,8 @@
     ],
     "flavor": "A guest mentions an elderly parent, and the table goes quiet. The care worker among the guests passes a card down the table without a word.",
     "commitment": null,
-    "promise_kept_text": null
+    "promise_kept_text": null,
+    "topic": null
   },
   {
     "hosted_id": "HE02",
@@ -727,7 +771,8 @@
     ],
     "flavor": "A guest from the Taxpayers' Alliance quietly finishes a glass. Then the guest asks what the dinner cost, and laughs before you can answer.",
     "commitment": null,
-    "promise_kept_text": null
+    "promise_kept_text": null,
+    "topic": null
   },
   {
     "hosted_id": "HE02",
@@ -748,7 +793,8 @@
         "within": 48
       }
     ],
-    "promise_kept_text": "You submit a proposal to cut taxes on business and send your guests a copy."
+    "promise_kept_text": "You submit a proposal to cut taxes on business and send your guests a copy.",
+    "topic": null
   },
   {
     "hosted_id": "HE02",
@@ -769,7 +815,8 @@
         "within": 48
       }
     ],
-    "promise_kept_text": "You raise a crypto-yen in a finance briefing. The officials take notes, mostly of the silence."
+    "promise_kept_text": "You raise a crypto-yen in a finance briefing. The officials take notes, mostly of the silence.",
+    "topic": null
   },
   {
     "hosted_id": "HE02",
@@ -790,7 +837,8 @@
         "within": 48
       }
     ],
-    "promise_kept_text": "You set out your case against Yezo's alliances in a short paper. It is read carefully, and not kindly."
+    "promise_kept_text": "You set out your case against Yezo's alliances in a short paper. It is read carefully, and not kindly.",
+    "topic": null
   },
   {
     "hosted_id": "HE02",
@@ -811,7 +859,8 @@
         "within": 48
       }
     ],
-    "promise_kept_text": "You speak for more trade agreements at a committee hearing and send your guests the record."
+    "promise_kept_text": "You speak for more trade agreements at a committee hearing and send your guests the record.",
+    "topic": null
   },
   {
     "hosted_id": "HE02",
@@ -832,7 +881,8 @@
         "within": 48
       }
     ],
-    "promise_kept_text": "You put forward funding for shrine and festival restoration and send your guests the proposal."
+    "promise_kept_text": "You put forward funding for shrine and festival restoration and send your guests the proposal.",
+    "topic": null
   },
   {
     "hosted_id": "HE02",
@@ -853,7 +903,8 @@
         "within": 48
       }
     ],
-    "promise_kept_text": "You introduce a measure to protect local farmland from sale and send your guests a copy."
+    "promise_kept_text": "You introduce a measure to protect local farmland from sale and send your guests a copy.",
+    "topic": null
   },
   {
     "hosted_id": "HE02",
@@ -874,7 +925,8 @@
         "within": 48
       }
     ],
-    "promise_kept_text": "You propose a modest increase in the minimum wage and send your guests the figures."
+    "promise_kept_text": "You propose a modest increase in the minimum wage and send your guests the figures.",
+    "topic": null
   },
   {
     "hosted_id": "HE02",
@@ -896,7 +948,8 @@
         "within": 48
       }
     ],
-    "promise_kept_text": "You put forward funding for rural broadband and send your guests the first map of where it would go."
+    "promise_kept_text": "You put forward funding for rural broadband and send your guests the first map of where it would go.",
+    "topic": null
   },
   {
     "hosted_id": "HE01",
@@ -910,7 +963,8 @@
     ],
     "flavor": "You talk about what the public is allowed to read. A guest from the press pulls out a notebook and asks whether that last part was on the record.",
     "commitment": null,
-    "promise_kept_text": null
+    "promise_kept_text": null,
+    "topic": null
   },
   {
     "hosted_id": "HE01",
@@ -925,7 +979,8 @@
     ],
     "flavor": "An older guest stands a little straighter. At the next corner the guest points out where the old coastal battery stood, and who served in it.",
     "commitment": null,
-    "promise_kept_text": null
+    "promise_kept_text": null,
+    "topic": null
   },
   {
     "hosted_id": "HE02",
@@ -939,7 +994,8 @@
     ],
     "flavor": "A guest asks whether this is on the record. You say no, and the guest from the newspaper puts the notebook face down beside the plate.",
     "commitment": null,
-    "promise_kept_text": null
+    "promise_kept_text": null,
+    "topic": null
   },
   {
     "hosted_id": "HE02",
@@ -954,7 +1010,8 @@
     ],
     "flavor": "An older guest sets down their chopsticks. The guest tells the table about a winter on a patrol boat, and nobody interrupts.",
     "commitment": null,
-    "promise_kept_text": null
+    "promise_kept_text": null,
+    "topic": null
   },
   {
     "hosted_id": "HE01",
@@ -965,7 +1022,8 @@
     "tags": null,
     "flavor": "Nobody objects. Nobody is impressed, either, and the walk ends a little early.",
     "commitment": null,
-    "promise_kept_text": null
+    "promise_kept_text": null,
+    "topic": null
   },
   {
     "hosted_id": "HE02",
@@ -976,7 +1034,8 @@
     "tags": null,
     "flavor": "The tea goes around. Nobody writes anything down, and the guests leave in pairs.",
     "commitment": null,
-    "promise_kept_text": null
+    "promise_kept_text": null,
+    "topic": null
   },
   {
     "hosted_id": "HE01",
@@ -997,7 +1056,8 @@
         "within": 48
       }
     ],
-    "promise_kept_text": "You file a request for a bus stop on the old shopping street and send your guests the plan."
+    "promise_kept_text": "You file a request for a bus stop on the old shopping street and send your guests the plan.",
+    "topic": null
   },
   {
     "hosted_id": "HE01",
@@ -1019,7 +1079,8 @@
         "within": 48
       }
     ],
-    "promise_kept_text": "You press the prefecture to reinforce the river bank before the spring melt and send your guests the survey."
+    "promise_kept_text": "You press the prefecture to reinforce the river bank before the spring melt and send your guests the survey.",
+    "topic": "TP52"
   },
   {
     "hosted_id": "HE01",
@@ -1041,7 +1102,8 @@
         "within": 48
       }
     ],
-    "promise_kept_text": "You ask for a crossing guard on the school road and send your guests the request."
+    "promise_kept_text": "You ask for a crossing guard on the school road and send your guests the request.",
+    "topic": null
   },
   {
     "hosted_id": "HE01",
@@ -1063,7 +1125,8 @@
         "within": 48
       }
     ],
-    "promise_kept_text": "You put forward a plan to clear the back streets of snow first and send your guests a copy."
+    "promise_kept_text": "You put forward a plan to clear the back streets of snow first and send your guests a copy.",
+    "topic": "TP27"
   },
   {
     "hosted_id": "HE01",
@@ -1085,7 +1148,8 @@
         "within": 48
       }
     ],
-    "promise_kept_text": "You ask for funds to repair the old shopping street's roofs and send your guests the estimate."
+    "promise_kept_text": "You ask for funds to repair the old shopping street's roofs and send your guests the estimate.",
+    "topic": "TP11"
   },
   {
     "hosted_id": "HE01",
@@ -1107,6 +1171,271 @@
         "within": 48
       }
     ],
-    "promise_kept_text": "You press for money to rebuild the fish market's loading dock and send your guests the quote."
+    "promise_kept_text": "You press for money to rebuild the fish market's loading dock and send your guests the quote.",
+    "topic": null
+  },
+  {
+    "hosted_id": "HE01",
+    "step": 3,
+    "slot": null,
+    "option_id": "TC16",
+    "choice_text": "Limit the size of stores near the station",
+    "tags": [
+      "small_business",
+      "protect",
+      "local"
+    ],
+    "flavor": "A shop owner asks how large is too large. You point at the old cinema, and three guests start measuring it by eye.",
+    "commitment": [
+      {
+        "kind": "promise_hours",
+        "amount": 1,
+        "within": 48
+      }
+    ],
+    "promise_kept_text": "You put forward a limit on store size near the station and send your guests the draft.",
+    "topic": "TP11"
+  },
+  {
+    "hosted_id": "HE01",
+    "step": 3,
+    "slot": null,
+    "option_id": "TC17",
+    "choice_text": "Offer the empty shop fronts to new shopkeepers",
+    "tags": [
+      "youth",
+      "small_business",
+      "neighborhood"
+    ],
+    "flavor": "You count six closed shutters between here and the corner. A guest knows who holds the keys to four of them.",
+    "commitment": [
+      {
+        "kind": "promise_hours",
+        "amount": 1,
+        "within": 48
+      }
+    ],
+    "promise_kept_text": "You propose cheap leases on the empty shop fronts and send your guests the list of addresses.",
+    "topic": "TP11"
+  },
+  {
+    "hosted_id": "HE01",
+    "step": 3,
+    "slot": null,
+    "option_id": "TC18",
+    "choice_text": "Pay for crowd safety and first aid at the festival",
+    "tags": [
+      "welfare",
+      "modern",
+      "spending"
+    ],
+    "flavor": "A guest who has carried the shrine for years says the last fall was on the stone steps. Everyone looks at the steps.",
+    "commitment": [
+      {
+        "kind": "promise_hours",
+        "amount": 1,
+        "within": 48
+      }
+    ],
+    "promise_kept_text": "You ask for money for crowd safety and first aid at the festival and send your guests the plan.",
+    "topic": "TP16"
+  },
+  {
+    "hosted_id": "HE01",
+    "step": 3,
+    "slot": null,
+    "option_id": "TC19",
+    "choice_text": "Let the festival take sponsors for its new stage",
+    "tags": [
+      "modern",
+      "finance",
+      "reform"
+    ],
+    "flavor": "One guest pictures a banner over the shrine gate and says nothing. Another asks how many lanterns a sponsor would pay for.",
+    "commitment": [
+      {
+        "kind": "promise_hours",
+        "amount": 1,
+        "within": 48
+      }
+    ],
+    "promise_kept_text": "You draft rules that let the festival take sponsors and send your guests a copy.",
+    "topic": "TP16"
+  },
+  {
+    "hosted_id": "HE01",
+    "step": 3,
+    "slot": null,
+    "option_id": "TC20",
+    "choice_text": "Turn the closed school into a shared office",
+    "tags": [
+      "rural",
+      "reform",
+      "local"
+    ],
+    "flavor": "The school clock stopped at ten past three. A guest says the roof is sound and the heating is not.",
+    "commitment": [
+      {
+        "kind": "promise_hours",
+        "amount": 1,
+        "within": 48
+      }
+    ],
+    "promise_kept_text": "You ask for the closed school to be opened as a shared office and send your guests the floor plan.",
+    "topic": "TP18"
+  },
+  {
+    "hosted_id": "HE01",
+    "step": 3,
+    "slot": null,
+    "option_id": "TC21",
+    "choice_text": "Offer moving grants to families who settle here",
+    "tags": [
+      "family",
+      "rural",
+      "spending"
+    ],
+    "flavor": "A guest says a family looked at a house on this road in spring. They liked the house and could not pay for the move.",
+    "commitment": [
+      {
+        "kind": "promise_hours",
+        "amount": 1,
+        "within": 48
+      }
+    ],
+    "promise_kept_text": "You propose moving grants for families who settle here and send your guests the figures.",
+    "topic": "TP18"
+  },
+  {
+    "hosted_id": "HE01",
+    "step": 3,
+    "slot": null,
+    "option_id": "TC22",
+    "choice_text": "Share one fleet of plows with the next town",
+    "tags": [
+      "reform",
+      "neighborhood",
+      "finance"
+    ],
+    "flavor": "Two guests agree it would save money. They do not agree on which town the plows would reach first.",
+    "commitment": [
+      {
+        "kind": "promise_hours",
+        "amount": 1,
+        "within": 48
+      }
+    ],
+    "promise_kept_text": "You draft an agreement to share plows with the next town and send your guests the route map.",
+    "topic": "TP27"
+  },
+  {
+    "hosted_id": "HE01",
+    "step": 3,
+    "slot": null,
+    "option_id": "TC23",
+    "choice_text": "Pay farmers to clear the roads between fields",
+    "tags": [
+      "farm",
+      "rural",
+      "spending"
+    ],
+    "flavor": "A farmer in the group already clears the road past the shrine and has never sent anyone a bill.",
+    "commitment": [
+      {
+        "kind": "promise_hours",
+        "amount": 1,
+        "within": 48
+      }
+    ],
+    "promise_kept_text": "You propose paying farmers to clear the roads between fields and send your guests the rates.",
+    "topic": "TP27"
+  },
+  {
+    "hosted_id": "HE01",
+    "step": 3,
+    "slot": null,
+    "option_id": "TC24",
+    "choice_text": "Stock the school gym with blankets and stoves",
+    "tags": [
+      "family",
+      "welfare",
+      "local"
+    ],
+    "flavor": "A guest slept in that gym through a blackout one winter and remembers the floor. You write down the number of blankets.",
+    "commitment": [
+      {
+        "kind": "promise_hours",
+        "amount": 1,
+        "within": 48
+      }
+    ],
+    "promise_kept_text": "You ask for blankets and stoves in the school gym and send your guests the order.",
+    "topic": "TP52"
+  },
+  {
+    "hosted_id": "HE01",
+    "step": 3,
+    "slot": null,
+    "option_id": "TC25",
+    "choice_text": "Train volunteers to check on every block",
+    "tags": [
+      "neighborhood",
+      "humble",
+      "local"
+    ],
+    "flavor": "A block chair says people already do this and would like a radio. Someone else says they would like a map.",
+    "commitment": [
+      {
+        "kind": "promise_hours",
+        "amount": 1,
+        "within": 48
+      }
+    ],
+    "promise_kept_text": "You set out a plan to train block volunteers and send your guests the first dates.",
+    "topic": "TP52"
+  },
+  {
+    "hosted_id": "HE01",
+    "step": 3,
+    "slot": null,
+    "option_id": "TC26",
+    "choice_text": "Lower the land tax when a farm is handed on",
+    "tags": [
+      "farm",
+      "tax_cut",
+      "family"
+    ],
+    "flavor": "A guest says the tax letter came the same week as the funeral. Nobody walks for a moment.",
+    "commitment": [
+      {
+        "kind": "promise_hours",
+        "amount": 1,
+        "within": 48
+      }
+    ],
+    "promise_kept_text": "You propose a lower land tax when a farm is handed on and send your guests the draft.",
+    "topic": "TP63"
+  },
+  {
+    "hosted_id": "HE01",
+    "step": 3,
+    "slot": null,
+    "option_id": "TC27",
+    "choice_text": "Set up a small pension for farmers who step aside",
+    "tags": [
+      "farm",
+      "welfare",
+      "spending"
+    ],
+    "flavor": "An older guest laughs and says stepping aside is easy to say. Then the guest asks how much, and from when.",
+    "commitment": [
+      {
+        "kind": "promise_hours",
+        "amount": 1,
+        "within": 48
+      }
+    ],
+    "promise_kept_text": "You put forward a small pension for farmers who step aside and send your guests the sums.",
+    "topic": "TP63"
   }
 ]

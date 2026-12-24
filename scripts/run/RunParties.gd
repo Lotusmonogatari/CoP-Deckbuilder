@@ -210,6 +210,8 @@ static func record_absent_vote_if_lost_act(gs: Node) -> void:
 	if DataDB.is_runtime_level(level_id):
 		return
 	var source := RunStance.level_bill(gs)
+	# A promise about the vote is broken by never reaching it, as by abstaining (Cameron, 2026-12-24).
+	RunPromises.vote_cast(gs, str(source.get("bill_id", "")), "Absent", true)
 	if source.is_empty() or StatuteBook.has_bill(gs.statute_book, str(source.get("bill_id", ""))):
 		return
 	var bill := BattleSetup.enriched_floor_vote(source)
@@ -235,9 +237,12 @@ static func record_absent_vote_if_lost_act(gs: Node) -> void:
 ## Called from FloorVoteScreen._on_vote() (and the playtest bot).
 static func record_floor_vote(gs: Node, bill: Dictionary, result: Dictionary, choice: String, absent: bool = false) -> void:
 	gs.last_patron_outcome = {}
+	gs.last_promise_line = ""
 	var bill_id := str(bill.get("bill_id", ""))
 	if bill_id.is_empty():
 		return
+	if not absent:
+		RunPromises.vote_cast(gs, bill_id, choice)
 	if StatuteBook.has_bill(gs.statute_book, bill_id):
 		# Only a failed bill with fewer than 51 Nays can be voted on again
 		# (it came back after its replay timer, 2026-12-07); a law, or a bill the

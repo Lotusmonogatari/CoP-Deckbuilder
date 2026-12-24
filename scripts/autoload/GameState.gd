@@ -633,6 +633,9 @@ var level_visits: Dictionary = {}
 ## chip row. Not saved.
 var last_visitor_effects: Array = []
 var last_patron_outcome: Dictionary = {}
+
+## What the vote just cast did to a promise about it, in words ("" when none was made). Read by the vote's result screen.
+var last_promise_line := ""
 ## Draft a Bill (2026-10-19): the player's own bills as runtime patron rows
 ## ({id: row}), how many have been drafted, and the clock when the last was
 ## (-1 for never). Saved.

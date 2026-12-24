@@ -12,6 +12,38 @@ const PROMISE_HOURS := "promise_hours"
 ## Funds owed later (2026-11-07): `Promise Funds N within H for BOxx`.
 const PROMISE_FUNDS := "promise_funds"
 
+## A promise to vote a certain way on a bill (2026-12-24, Cameron), made at a dinner. The player's own vote keeps or breaks it; it runs out
+## on the day the next campaign season opens (`expires_day`), never by the hour.
+const PROMISE_VOTE := "promise_vote"
+
+## How a promise was broken: what the scene that follows accuses the player of.
+const LATE := "late"
+const VOTED_AGAINST := "against"
+const DID_NOT_VOTE := "abstained"
+const EXPIRED := "expired"
+
+
+static func make_vote(bill_id: String, vote: String, now: int, expires_day: int, org: String, source: String, serial: int) -> Dictionary:
+	return {"id": "P%d" % serial, "kind": PROMISE_VOTE, "bill_id": bill_id, "vote": vote, "expires_day": expires_day, "made_at": now,
+		"due_at": now, "for_org": org, "source": source, "location": Offices.EITHER}
+
+
+static func is_vote(promise: Dictionary) -> bool:
+	return str(promise.get("kind", "")) == PROMISE_VOTE
+
+
+## What a vote (or no vote at all: anything but "Yes" and "No") does to a promise about it: "" (kept), VOTED_AGAINST or DID_NOT_VOTE.
+static func vote_breaks(promise: Dictionary, choice: String) -> String:
+	if choice == str(promise.get("vote", "")):
+		return ""
+	return VOTED_AGAINST if choice in ["Yes", "No"] else DID_NOT_VOTE
+
+
+## The vote promises that have run out by `today`.
+static func expired(promises: Array, today: int) -> Array:
+	return promises.filter(func(p: Variant) -> bool:
+		return p is Dictionary and is_vote(p) and int(p.get("expires_day", -1)) >= 0 and today >= int(p["expires_day"]))
+
 
 static func is_promise(entry: Variant) -> bool:
 	return entry is Dictionary and str(entry.get("kind", "")) in [PROMISE_ITEM, PROMISE_HOURS, PROMISE_FUNDS]
@@ -80,7 +112,7 @@ static func hours_left(promise: Dictionary, now: int) -> int:
 
 ## The promises that have fallen due unkept by `now`.
 static func overdue(promises: Array, now: int) -> Array:
-	return promises.filter(func(p: Variant) -> bool: return p is Dictionary and now > int(p.get("due_at", 0)))
+	return promises.filter(func(p: Variant) -> bool: return p is Dictionary and not is_vote(p) and now > int(p.get("due_at", 0)))
 
 
 ## Why a promise cannot be kept right now: "" (it can), "office" (it is kept at the other office), "item" (not held),

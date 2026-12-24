@@ -14,22 +14,97 @@ static func _break_overdue_promises(gs: Node) -> void:
 	if gs.level_clock_started >= 0:
 		return
 	for promise: Dictionary in Promises.overdue(gs.promises, gs.time_units):
-		gs.promises.erase(promise)
-		RunStats.note_promise(gs.run_stats, false)
-		_drop_followups_of(gs, promise)
+		_break_promise(gs, promise, Promises.LATE)
+	# A promise about a vote that never came runs out when the campaign season opens, at several times the price (Cameron, 2026-12-24).
+	for promise: Dictionary in Promises.expired(gs.promises, RunCampaign.campaign_today(gs)):
+		_break_promise(gs, promise, Promises.EXPIRED)
+
+
+## A promise is broken: it costs standing with whoever it was made to, and Reputation. `how` is one of Promises' four ways. With `announce`
+## off the caller has already told the player (the vote's own result does).
+static func _break_promise(gs: Node, promise: Dictionary, how: String, announce: bool = true) -> void:
+	gs.promises.erase(promise)
+	RunStats.note_promise(gs.run_stats, false)
+	_drop_followups_of(gs, promise)
+	var cause := Text.say("record.cause_promise_broken")
+	if Promises.has_own(promise, "broken"):
+		_apply_promise_effects(gs, promise["broken"], cause)
+	else:
+		var price := broken_price(how)
 		var org := str(promise.get("for_org", ""))
-		var cause := Text.say("record.cause_promise_broken")
-		if Promises.has_own(promise, "broken"):
-			_apply_promise_effects(gs, promise["broken"], cause)
-			gs.promises_broken_unseen.append(promise)
-			continue
 		if not org.is_empty():
-			var drop := Levers.whole("promise_broken_standing")
-			RunMeta._under_cause(gs, cause, func() -> void: RunMeta._apply_booster_delta(gs, org, drop))
-		var rep := Levers.whole("promise_broken_reputation")
-		if rep != 0:
-			RunMeta._under_cause(gs, cause, func() -> void: RunMeta._apply_meta_reward(gs, "Reputation", rep))
+			RunMeta._under_cause(gs, cause, func() -> void: RunMeta._apply_booster_delta(gs, org, int(price["standing"])))
+		if int(price["reputation"]) != 0:
+			RunMeta._under_cause(gs, cause, func() -> void: RunMeta._apply_meta_reward(gs, "Reputation", int(price["reputation"])))
+	if announce:
 		gs.promises_broken_unseen.append(promise)
+
+
+## What breaking a promise costs: { "standing", "reputation" }, both negative.
+static func broken_price(how: String) -> Dictionary:
+	var times := Levers.whole("promise_expired_multiplier") if how == Promises.EXPIRED else 1
+	return {"standing": Levers.whole("promise_broken_standing") * times, "reputation": Levers.whole("promise_broken_reputation") * times}
+
+
+# --- promises about a vote (2026-12-24, Cameron) ---
+
+## The open promise about this bill, or {}.
+static func vote_promise(gs: Node, bill_id: String) -> Dictionary:
+	for promise: Dictionary in gs.promises:
+		if Promises.is_vote(promise) and str(promise.get("bill_id", "")) == bill_id:
+			return promise
+	return {}
+
+
+## Promises `org` the player's vote on a bill. It runs out on the day the next campaign season opens.
+static func promise_vote(gs: Node, bill_id: String, vote: String, org: String, source: String) -> Dictionary:
+	gs.promise_serial += 1
+	var promise := Promises.make_vote(bill_id, vote, gs.time_units, ElectionCycle.next_open(RunCampaign.campaign_today(gs), DataDB.election_cycles),
+		org, source, gs.promise_serial)
+	gs.promises.append(promise)
+	return promise
+
+
+## The player voted on a bill, or the vote passed without them (`choice` is then anything but Yes and No): a promise about it is kept or
+## broken on the spot. The line that tells the player waits in gs.last_promise_line for the vote's result; a missed vote is told at the Office.
+static func vote_cast(gs: Node, bill_id: String, choice: String, missed: bool = false) -> void:
+	gs.last_promise_line = ""
+	var promise := vote_promise(gs, bill_id)
+	if promise.is_empty():
+		return
+	var how := Promises.vote_breaks(promise, choice)
+	var who := promise_who(gs, promise)
+	if how.is_empty():
+		gs.promises.erase(promise)
+		_reward_kept(gs, promise)
+		gs.last_promise_line = Text.say("promises.vote_kept", {"who": who, "standing": "%+d" % Levers.whole("promise_kept_standing")})
+		return
+	_break_promise(gs, promise, how, missed)
+	var price := broken_price(how)
+	gs.last_promise_line = Text.say("promises.vote_broken", {"who": who, "standing": "%+d" % int(price["standing"]), "reputation": "%+d" % int(price["reputation"])})
+
+
+## What voting `choice` would do to an open promise about this bill, for the vote screen; "" when there is none.
+static func vote_preview(gs: Node, bill_id: String, choice: String) -> String:
+	var promise := vote_promise(gs, bill_id)
+	if promise.is_empty():
+		return ""
+	var who := promise_who(gs, promise)
+	if Promises.vote_breaks(promise, choice).is_empty():
+		return Text.say("promises.vote_kept", {"who": who, "standing": "%+d" % Levers.whole("promise_kept_standing")})
+	var price := broken_price(Promises.VOTED_AGAINST)
+	return Text.say("promises.vote_broken", {"who": who, "standing": "%+d" % int(price["standing"]), "reputation": "%+d" % int(price["reputation"])})
+
+
+## The standing (or the promise's own effects) a kept promise brings.
+static func _reward_kept(gs: Node, promise: Dictionary) -> void:
+	RunStats.note_promise(gs.run_stats, true)
+	var org := str(promise.get("for_org", ""))
+	if Promises.has_own(promise, "kept"):
+		_apply_promise_effects(gs, promise["kept"], Text.say("record.cause_promise_kept"))
+	elif not org.is_empty():
+		var gain := Levers.whole("promise_kept_standing")
+		RunMeta._under_cause(gs, Text.say("record.cause_promise_kept"), func() -> void: RunMeta._apply_booster_delta(gs, org, gain))
 
 
 ## The level is over: a promise made during it starts its clock now (its due time moves on by the hours since it was made), then any
@@ -64,12 +139,15 @@ static func _apply_promise_effects(gs: Node, effects: Array, cause: String) -> v
 static func promise_who(gs: Node, promise: Dictionary) -> String:
 	var org := str(promise.get("for_org", ""))
 	if not org.is_empty():
-		return str(DataDB.get_booster(org).get("name_en", org))
+		return Text.phrase().with_the(str(DataDB.get_booster(org).get("name_en", org)))
 	return str(promise.get("source", ""))
 
 
 ## What a promise owes, in words.
 static func promise_what(gs: Node, promise: Dictionary) -> String:
+	if Promises.is_vote(promise):
+		return Text.say("promise.what_vote", {"vote": VoteWords.vote_word(str(promise.get("vote", ""))),
+			"bill": str(DataDB.floor_votes.get(str(promise.get("bill_id", "")), {}).get("bill_name", ""))})
 	if str(promise.get("kind", "")) == Promises.PROMISE_ITEM:
 		var item_id := str(promise.get("item_id", ""))
 		return Text.say("promise.what_item", {"item": str(DataDB.get_shop_item(item_id).get("name", item_id))})
@@ -105,15 +183,9 @@ static func keep_promise(gs: Node, promise_id: String) -> String:
 		if not why.is_empty():
 			return why
 		gs.promises.erase(promise)
-		RunStats.note_promise(gs.run_stats, true)
 		if str(promise.get("kind", "")) == Promises.PROMISE_ITEM:
 			RunInventory._take_item(gs, str(promise.get("item_id", "")))
-		var org := str(promise.get("for_org", ""))
-		if Promises.has_own(promise, "kept"):
-			_apply_promise_effects(gs, promise["kept"], Text.say("record.cause_promise_kept"))
-		elif not org.is_empty():
-			var gain := Levers.whole("promise_kept_standing")
-			RunMeta._under_cause(gs, Text.say("record.cause_promise_kept"), func() -> void: RunMeta._apply_booster_delta(gs, org, gain))
+		_reward_kept(gs, promise)
 		if str(promise.get("kind", "")) == Promises.PROMISE_HOURS:
 			gs.spend_hours(int(promise.get("hours", 0)))
 		if str(promise.get("kind", "")) == Promises.PROMISE_FUNDS:

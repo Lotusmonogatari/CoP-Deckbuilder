@@ -238,6 +238,16 @@ static func score_step(roster: Array, tastes: Array, tag_lists: Array) -> Array:
 	return found
 
 
+## The guests' reactions to a promised vote (2026-12-24): `points` up for a guest whose organization is on that side of the bill, down for one
+## on the other side, nothing for the rest.
+static func score_sides(roster: Array, with: Array, against: Array, points: int) -> Array:
+	var found: Array = []
+	for guest: Dictionary in roster:
+		var org := str(guest.get("org", ""))
+		found.append({"guest": guest, "reaction": points if with.has(org) else (-points if against.has(org) else 0)})
+	return found
+
+
 ## The evening in total, from every step's scored reactions:
 ## { org_deltas: { org: change }, net, awareness, reputation }.
 ## Who a hosted evening's promise is owed to (2026-10-31): the guest

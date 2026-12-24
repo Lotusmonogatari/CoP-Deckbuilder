@@ -47,8 +47,6 @@ var _bill: Dictionary = {}
 var _thought_text := ""
 var _lean_shown := false
 var _lean_resolved := false
-## The "Read the bill" page (2026-11-04, Cameron), built on first use.
-var _dossier: Overlay = null
 
 
 ## The portrait keeps its drawn size (PortraitBehind): when the screen is short or the text is
@@ -355,6 +353,15 @@ func _show_bill_card() -> void:
 		line.custom_minimum_size.x = 0.0
 		card.add_child(line)
 	title.custom_minimum_size.x = 0.0
+	var promise := RunPromises.vote_promise(GameState, str(_bill.get("bill_id", "")))
+	if not promise.is_empty():
+		var reminder := UiKit.line(Text.say("promises.vote_reminder", {"who": RunPromises.promise_who(GameState, promise),
+			"vote": VoteWords.vote_word(str(promise["vote"]))}), "SmallLabel")
+		reminder.name = "PromiseReminder"
+		reminder.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		reminder.custom_minimum_size.x = 0.0
+		reminder.add_theme_color_override("font_color", look["down"])
+		card.add_child(reminder)
 	panel.get_node("Column").add_child(card)
 	column.add_child(panel)
 	column.move_child(panel, _stance_note().get_index())
@@ -402,63 +409,7 @@ func _add_read_button() -> void:
 	var column := _lean_row.get_parent()
 	if column.get_node_or_null("ReadBill") != null or BillDossier.sections(_bill).is_empty():
 		return
-	var button := Button.new()
-	button.name = "ReadBill"
-	button.text = Text.say("level_intro.read_topic" if bool(_bill.get("is_topic", false)) else "level_intro.read_bill")
-	button.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
-	button.pressed.connect(_open_dossier)
+	var button := BillDossierView.button(self, _bill)
 	ConversationStyles.dress_button(button, OfficeFrameStyles.look(), false)
 	column.add_child(button)
 	column.move_child(button, _lean_row.get_index())
-
-
-func _open_dossier() -> void:
-	if _dossier == null:
-		_dossier = Overlay.new()
-		_dossier.name = "BillDossier"
-		add_child(_dossier)
-	var rows: Array[Control] = []
-	for section: Dictionary in BillDossier.sections(_bill):
-		rows.append(UiKit.heading(_dossier_heading(str(section["field"]))))
-		rows.append(UiKit.line(str(section["text"])))
-	var leans := BillDossier.party_leans(_bill, DataDB.parties)
-	var lean_lines: Array[String] = []
-	for disposition: String in ["Supportive", "Opposed", "Neutral"]:
-		var names: Array = leans[disposition]
-		if names.is_empty():
-			continue
-		var joined := ", ".join(PackedStringArray(names))
-		match disposition:
-			"Supportive": lean_lines.append(Text.say("dossier.supportive", {"parties": joined}))
-			"Opposed": lean_lines.append(Text.say("dossier.opposed", {"parties": joined}))
-			_: lean_lines.append(Text.say("dossier.neutral", {"parties": joined}))
-	if not lean_lines.is_empty():
-		rows.append(UiKit.heading(Text.say("dossier.parties")))
-		for line: String in lean_lines:
-			rows.append(UiKit.line(line))
-	rows.append_array(_vote_projection_rows())
-	_dossier.open(str(_bill.get("bill_name", "")), rows)
-
-
-## The vote as the player can read it right now (VoteRead, 2026-12-07): the house as the parties stand, a best guess with the black band of
-## doubt, no verdict. At the start of a level the read is empty, so the band is at its widest; the player sees it narrow as rooms are won.
-func _vote_projection_rows() -> Array[Control]:
-	var out: Array[Control] = []
-	var rows := VoteProjectionBars.house_rows(_bill, true)
-	if rows.is_empty():
-		return out
-	out.append(UiKit.heading(Text.say("dossier.vote_heading")))
-	out.append_array(rows)
-	return out
-
-
-## Each section's heading, key by key so the exporter can see every one.
-func _dossier_heading(field: String) -> String:
-	match field:
-		"bill_description": return Text.say("dossier.what")
-		"who_gains": return Text.say("dossier.who_gains")
-		"who_pays": return Text.say("dossier.who_pays")
-		"case_for": return Text.say("dossier.case_for")
-		"case_against": return Text.say("dossier.case_against")
-		"main_risk": return Text.say("dossier.main_risk")
-		_: return Text.say("dossier.middle_ground")

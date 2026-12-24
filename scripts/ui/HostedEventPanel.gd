@@ -7,14 +7,19 @@ extends Overlay
 ## Lines tabs.
 ##
 ## Screen order: what to do (a walking route, or a three-part menu: one pick
-## per slot), the guests' reactions; a policy topic, reactions; a modest
-## promise, reactions; then the evening in total.
+## per slot), the guests' reactions; a policy topic, reactions; a promise,
+## reactions; then the evening in total. The promise is made in two halves
+## (2026-12-24, Cameron): which bill (dinner) or local topic (tour), with its
+## page to read, and then how the player will vote or what they will do.
 
 var _hosted: Dictionary = {}
 var _step := 1
 var _slots: Array[String] = []
 var _slot_index := 0
 var _picked: Array = []
+## The bill or topic the promise is about ({} until one is picked), and the vote promised on it ("" for a topic's solution).
+var _subject: Dictionary = {}
+var _vote := ""
 
 
 func _init() -> void:
@@ -37,6 +42,8 @@ func _begin_step() -> void:
 	_slots = HostedEvent.slots_for(DataDB.event_options, str(_hosted["hosted_id"]), _step)
 	_slot_index = 0
 	_picked = []
+	_subject = {}
+	_vote = ""
 	_show_pick()
 
 
@@ -60,6 +67,10 @@ func _picture() -> Control:
 
 
 func _show_pick() -> void:
+	# The last step is a promise about a bill or a local topic, when there is one to promise about (2026-12-24).
+	if _step == _steps() and not RunHosted.subjects(GameState).is_empty():
+		_show_subjects()
+		return
 	var rows: Array[Control] = [_picture()]
 	if _step == 1 and _slot_index == 0:
 		rows.append(UiKit.line(str(_hosted.get("intro", ""))))
@@ -79,21 +90,87 @@ func _show_pick() -> void:
 		rows.append(UiKit.heading(Text.say("hosted.pick_slot", {"slot": slot.to_lower()})))
 	var options: Array[Control] = []
 	var choices: Array = _drawn_options(slot)
-	# When every promise on the screen is the same one, it is said once above the buttons, not on each of them (a tester's note, 2026-11-30).
+	options = _option_buttons(choices, rows)
+	# The options are a two-column grid at the foot of the card (P14, 2026-11-20).
+	open_card({"tag": _step_tag(), "meta": "", "title": str(_hosted.get("title", "")), "body": rows, "buttons": options, "grid": true})
+
+
+## The buttons for these options. When every promise on the screen is the same one, it is said once above the buttons (added to `rows`), not on
+## each of them (a tester's note, 2026-11-30).
+func _option_buttons(choices: Array, rows: Array[Control]) -> Array[Control]:
+	var out: Array[Control] = []
 	var shared := _shared_promise(choices)
 	if not shared.is_empty():
 		var note := UiKit.line(Text.say("hosted.promise_note", {"time": _hours_phrase(int(shared["amount"])), "within": _hours_phrase(int(shared["within"]))}), "SmallLabel")
 		note.name = "PromiseNote"
 		rows.append(note)
 	for option: Dictionary in choices:
-		var button := Button.new()
-		button.name = "HostedOption_" + str(option.get("option_id", ""))
-		button.custom_minimum_size = Vector2(0, 100)
-		button.text = str(option.get("choice_text", "")) if not shared.is_empty() else RunInventory.commitment_label(GameState, str(option.get("choice_text", "")), Commitments.of(option))
-		button.pressed.connect(_on_pick.bind(str(option.get("option_id", ""))))
-		options.append(button)
-	# The options are a two-column grid at the foot of the card (P14, 2026-11-20).
-	open_card({"tag": _step_tag(), "meta": "", "title": str(_hosted.get("title", "")), "body": rows, "buttons": options, "grid": true})
+		var words := str(option.get("choice_text", ""))
+		out.append(_choice_button("HostedOption_" + str(option.get("option_id", "")), words if not shared.is_empty()
+			else RunInventory.commitment_label(GameState, words, Commitments.of(option)), _on_pick.bind(str(option.get("option_id", "")))))
+	return out
+
+
+func _choice_button(node_name: String, text: String, pressed: Callable) -> Button:
+	var button := Button.new()
+	button.name = node_name
+	button.custom_minimum_size = Vector2(0, 100)
+	button.text = text
+	button.pressed.connect(pressed)
+	return button
+
+
+## The promise, first half: which bill or topic, or none of them.
+func _show_subjects() -> void:
+	_subject = {}
+	var rows: Array[Control] = [_picture(), UiKit.heading(str(_hosted.get("prompt_%d" % _step, "")))]
+	var buttons: Array[Control] = []
+	for subject: Dictionary in RunHosted.subjects(GameState):
+		buttons.append(_choice_button("HostedSubject_" + str(subject.get("bill_id", "")), str(subject.get("bill_name", "")), _show_subject.bind(subject)))
+	buttons.append_array(_option_buttons(RunHosted.quiet_options(GameState, _step), rows))
+	open_card({"tag": _step_tag(), "meta": "", "title": str(_hosted.get("title", "")), "body": rows, "buttons": buttons, "grid": true})
+
+
+## The promise, second half: the bill or topic with the page to read, who is for and against it, and what can be promised.
+func _show_subject(subject: Dictionary) -> void:
+	_subject = subject
+	var about_bill := not bool(subject.get("is_topic", false))
+	var rows: Array[Control] = [_picture(), UiKit.heading(str(subject.get("bill_name", "")))]
+	var what: Variant = subject.get("bill_description")
+	if what != null and not str(what).is_empty():
+		rows.append(UiKit.line(str(what)))
+	rows.append(BillDossierView.card_button(get_parent(), subject))
+	var sides := BillStance.sides(subject, DataDB.law_effects, RunStance._party_tier_booster_ids(GameState))
+	rows.append_array(StanceLines.org_group("level_intro.for_it", sides["supporters"], true))
+	rows.append_array(StanceLines.org_group("level_intro.against_it", sides["opponents"], false))
+	var buttons: Array[Control] = []
+	if about_bill:
+		var note := UiKit.line(vote_terms(ElectionCycle.next_open(RunCampaign.campaign_today(GameState), DataDB.election_cycles)), "SmallLabel")
+		note.name = "PromiseNote"
+		rows.append(note)
+		buttons.append(_choice_button("HostedVote_Yes", Text.say("hosted.promise_aye"), _on_vote_promise.bind("Yes")))
+		buttons.append(_choice_button("HostedVote_No", Text.say("hosted.promise_nay"), _on_vote_promise.bind("No")))
+	else:
+		buttons = _option_buttons(RunHosted.solutions(GameState, str(subject.get("bill_id", ""))), rows)
+	buttons.append(_choice_button("HostedOtherSubject", Text.say("hosted.other_bill") if about_bill else Text.say("hosted.other_topic"), _show_subjects))
+	open_card({"tag": _step_tag(), "meta": "", "title": str(_hosted.get("title", "")), "body": rows, "buttons": buttons, "grid": true})
+
+
+## What a promised vote binds the player to: what keeping and breaking it does, and the day it runs out.
+static func vote_terms(expires_day: int) -> String:
+	var price := RunPromises.broken_price(Promises.VOTED_AGAINST)
+	var words := {"kept": "%+d" % Levers.whole("promise_kept_standing"), "standing": "%+d" % int(price["standing"]), "reputation": "%+d" % int(price["reputation"])}
+	var line := Text.say("hosted.vote_terms", words)
+	if expires_day >= 0:
+		var late := RunPromises.broken_price(Promises.EXPIRED)
+		line += " " + Text.say("hosted.vote_terms_expiry", {"date": RunCodex.day_date_text(GameState, expires_day), "standing": "%+d" % int(late["standing"]),
+			"reputation": "%+d" % int(late["reputation"])})
+	return line
+
+
+func _on_vote_promise(vote: String) -> void:
+	_vote = vote
+	_show_reactions()
 
 
 ## The step's options as offered: a step with more promises than it shows draws some of them, once, so going back and forth keeps the same set.
@@ -144,8 +221,12 @@ func _show_reactions() -> void:
 			var flavor := str(option.get("flavor", "")) if option.get("flavor") != null else ""
 			if not flavor.is_empty():
 				rows.append(UiKit.line(flavor, "SmallLabel"))
+	if not _vote.is_empty():
+		rows.append(UiKit.line(Text.say("hosted.vote_said", {"vote": VoteWords.vote_word(_vote), "bill": str(_subject.get("bill_name", ""))}), "SmallLabel"))
 	rows.append(UiKit.heading(Text.say("hosted.reactions_heading")))
-	for entry: Dictionary in RunHosted.record_step(GameState, _step, _picked):
+	var reactions := RunHosted.record_step(GameState, _step, _picked) if _vote.is_empty() \
+		else RunHosted.record_vote_promise(GameState, _step, str(_subject.get("bill_id", "")), _vote)
+	for entry: Dictionary in reactions:
 		rows.append(UiKit.line(str(entry["line"])))
 	var next := Button.new()
 	next.name = "HostedNextButton"

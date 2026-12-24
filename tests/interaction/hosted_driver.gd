@@ -66,12 +66,38 @@ func _dinner() -> void:
 	# Step 2 and 3: one pick each, each followed by reactions.
 	_expect(await _pick_first(panel), "a topic is offered")
 	_expect(await _next(panel), "reactions after the topic")
-	_expect(await _pick_first(panel), "a promise is offered")
+	# The promise (2026-12-24): a bill on offer, its page to read, then how the player will vote.
+	var bill := _first_with_prefix(panel, "HostedSubject_")
+	_expect(bill != null, "a bill to promise about is offered")
+	if bill == null:
+		return
+	_save_shot("hosted_subjects")
+	bill.pressed.emit()
+	await _frames()
+	_save_shot("hosted_subject")
+	var read := panel.find_child("ReadBill", true, false) as Button
+	_expect(read != null, "the bill can be read before anything is promised")
+	if read != null:
+		read.pressed.emit()
+		await _frames()
+		var page := screen.find_child("BillDossier", true, false) as Overlay
+		_expect(page != null and page.visible, "Read the Bill opens its page")
+		_save_shot("hosted_dossier")
+		if page != null:
+			page.close()
+			await _frames()
+	var vote := panel.find_child("HostedVote_Yes", true, false) as Button
+	_expect(vote != null, "a vote can be promised")
+	if vote == null:
+		return
+	vote.pressed.emit()
+	await _frames()
 	_expect(await _next(panel), "reactions after the promise lead to the result")
 	var done := panel.find_child("HostedDoneButton", true, false) as Button
 	_expect(done != null, "the result has a Continue button")
 	_save_shot("hosted_result")
 	_expect(GameState.hosted_session.is_empty(), "the evening ended")
+	_expect(GameState.promises.size() == 1 and Promises.is_vote(GameState.promises[0]), "the vote is promised")
 	_expect(int(GameState.calendar["hours"]) == 4, "it took 4 hours, got %d" % int(GameState.calendar["hours"]))
 	if done != null:
 		done.pressed.emit()

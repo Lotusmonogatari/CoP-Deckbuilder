@@ -173,3 +173,11 @@ static func election_owed(date: int, cycles: Array, done: Array) -> Dictionary:
 		if date >= int(cycle["day"]) and not done.has(str(cycle["id"])):
 			return cycle
 	return {}
+
+
+## The first Campaign Open after `date`, as a day number: when a promise about a vote runs out (2026-12-24). -1 when no campaign lies ahead.
+static func next_open(date: int, cycles: Array) -> int:
+	for cycle: Dictionary in normalized(cycles):
+		if int(cycle["open"]) > date:
+			return int(cycle["open"])
+	return -1

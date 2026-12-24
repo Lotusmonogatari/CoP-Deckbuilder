@@ -418,6 +418,12 @@ func _add_stance_card(column: VBoxContainer, look: Dictionary, labels: Dictionar
 			"changes": StanceLines.describe_changes({}, party) if (party != 0 or chips.is_empty()) else "",
 			"switch": Text.say("floor_vote.stance_switch") if bool(trial.get("flip", false)) else ""})
 		stance.add_child(line)
+		var promised := RunPromises.vote_preview(GameState, str(engine.bill().get("bill_id", "")), choice)
+		if not promised.is_empty():
+			var promise_line := UiKit.line(promised, "SmallLabel")
+			promise_line.name = "PromisePreview_" + choice
+			promise_line.custom_minimum_size.x = 0.0
+			stance.add_child(promise_line)
 		if not chips.is_empty():
 			stance.add_child(OrgChip.row(chips, true, 90.0))
 
@@ -868,6 +874,8 @@ func _show_outcome(result: Dictionary, stance_note: String = "") -> void:
 		_outcome_body.text += "\n" + stance_note
 	if not _whip_note.is_empty():
 		_outcome_body.text += "\n" + _whip_note
+	if not GameState.last_promise_line.is_empty():
+		_outcome_body.text += "\n" + GameState.last_promise_line
 	for line: String in RequestLines.outcome_lines(GameState.last_patron_outcome):
 		_outcome_body.text += "\n" + line
 

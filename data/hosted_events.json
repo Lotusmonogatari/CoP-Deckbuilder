@@ -9,7 +9,8 @@
     "prompt_1": "Where do you take them?",
     "prompt_2": "Along the way the conversation turns to policy. What do you talk about?",
     "prompt_3": "At the end of the walk someone asks what you will do about it. What do you promise?",
-    "location": "District"
+    "location": "District",
+    "promise_about": "Topic"
   },
   {
     "hosted_id": "HE02",
@@ -21,6 +22,7 @@
     "prompt_1": "Choose the menu.",
     "prompt_2": "Over dinner the talk turns to policy. What do you bring up?",
     "prompt_3": "Over tea someone asks what you will do about it. What do you promise?",
-    "location": "Capitol"
+    "location": "Capitol",
+    "promise_about": "Bill"
   }
 ]
