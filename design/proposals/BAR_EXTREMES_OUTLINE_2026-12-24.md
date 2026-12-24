@@ -22,7 +22,7 @@
 | The unlock | "Drift can reach the unlock threshold but player action, passing the bill, has to activate it" |
 | Bars | They move from day one. They pay only after the first visit |
 | Where it happens | The topics and bills are played in Yezo, not abroad |
-| The name | **Donor Group** (Cameron, 2026-12-24), in place of the package's "Circle": "Home Suppliers Donor Group" |
+| The name | **Donor Group** (Cameron, 2026-12-24), in place of the package's "Circle". The twelve names are in section 5 |
 | Japan's pair | TP86, TP87, BI75 and BI76 are approved, with their counts |
 
 ## 2. What the player sees
@@ -80,11 +80,28 @@ Two parts need no new code: the "bill passed" and "bill failed" scenes use the A
 | Event ID | the folder scene |
 | Topic ID, Bill ID | TP86, BI75 |
 | Standing Name | Own Course (what the stopped drift is called) |
-| Donor Group Name | Second Supplier Donor Group (the group that pays) |
+| Donor Group Name | Yezo Workshops Donor Group (the group that pays) |
 | Weekly Funds, Weekly Campaign Fund | 15,000 and 15,000 |
 | Active | No until that country's content is in |
 
-**One change from the package.** It lists these as 24 rows in the Modifiers tab (M57 to M80). That tab holds **backings**, which a player picks for a level and pays for. These cannot be picked, cost nothing and are always on, so in that tab they would show up as backings no one can use. I would keep every name (with "Donor Group" for "Circle") and every number, but put them in the new tab.
+**The twelve donor groups (Cameron, 2026-12-24).** These replace the package's names. Their full Japanese names are still to be drafted.
+
+| Country | Extreme | Bill | Name in the package | **Name** | Japanese word in it |
+|---|---|---|---|---|---|
+| Japan | Friction | BI75 | Second Supplier Circle | **Yezo Workshops Donor Group** |  |
+| Japan | Conformity | BI76 | Shared Standards Circle | **United Archipelago Donor Group** |  |
+| USA | Friction | BI77 | Home Suppliers Circle | **Defense Suppliers Donor Group** |  |
+| USA | Conformity | BI78 | Exporters Circle | **Nichibei Trade Donor Group** | 日米 |
+| Peru | Friction | BI79 | Recyclers Circle | **Yezo Kinzoku Collective Donor Group** |  |
+| Peru | Conformity | BI80 | Pacific Friends Circle | **Pacific Rim Donor Group** |  |
+| Italy | Friction | BI81 | Small Makers Circle | **Gōnō Donor Group** | 豪農 |
+| Italy | Conformity | BI82 | European Trade Circle | **Wayō Collective Donor Group** | 和洋 |
+| China | Friction | BI83 | New Suppliers Circle | **Jiritsu Donor Group** | 自立 |
+| China | Conformity | BI84 | Continental Traders Circle | **Kitamaebune Donor Group** | 北前船 |
+| Singapore | Friction | BI85 | Home Records Circle | **Kōtta Hori Donor Group** | 凍った堀 |
+| Singapore | Conformity | BI86 | Open Contracts Circle | **Clean Government Donor Group** |  |
+
+**One change from the package.** It lists these as 24 rows in the Modifiers tab (M57 to M80). That tab holds **backings**, which a player picks for a level and pays for. These cannot be picked, cost nothing and are always on, so in that tab they would show up as backings no one can use. I would keep the names of the stopped drifts and every number, use the new donor group names, and put them in the new tab.
 
 **Small repairs when the content is imported:** "base towns" in the USA folder (EV206) becomes "communities that host US military bases", and the Japan package's room numbers move up, as already planned.
 

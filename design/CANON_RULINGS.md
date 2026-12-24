@@ -324,3 +324,22 @@ The content team's package reports these as Cameron's answers: all 25 topics sta
 | BI74, amended | A hospital that chooses direct hiring still pays on the hospital's pay scale |
 | Twelve organization members (OP136 to OP147) | Names approved |
 | Question Themes | The mapping of themes to organizations is accepted as it is |
+
+## 23. The twelve donor groups (Cameron, 2026-12-24)
+
+A donor group is a group of businesses that gains from a law passed when an alignment bar stood at an extreme, and gives money every week. Cameron chose each name in popups.
+
+| Country | Extreme | Bill | Name in the package | **Name** | Japanese word in it |
+|---|---|---|---|---|---|
+| Japan | Friction | BI75 | Second Supplier Circle | **Yezo Workshops Donor Group** |  |
+| Japan | Conformity | BI76 | Shared Standards Circle | **United Archipelago Donor Group** |  |
+| USA | Friction | BI77 | Home Suppliers Circle | **Defense Suppliers Donor Group** |  |
+| USA | Conformity | BI78 | Exporters Circle | **Nichibei Trade Donor Group** | 日米 |
+| Peru | Friction | BI79 | Recyclers Circle | **Yezo Kinzoku Collective Donor Group** |  |
+| Peru | Conformity | BI80 | Pacific Friends Circle | **Pacific Rim Donor Group** |  |
+| Italy | Friction | BI81 | Small Makers Circle | **Gōnō Donor Group** | 豪農 |
+| Italy | Conformity | BI82 | European Trade Circle | **Wayō Collective Donor Group** | 和洋 |
+| China | Friction | BI83 | New Suppliers Circle | **Jiritsu Donor Group** | 自立 |
+| China | Conformity | BI84 | Continental Traders Circle | **Kitamaebune Donor Group** | 北前船 |
+| Singapore | Friction | BI85 | Home Records Circle | **Kōtta Hori Donor Group** | 凍った堀 |
+| Singapore | Conformity | BI86 | Open Contracts Circle | **Clean Government Donor Group** |  |
