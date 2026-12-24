@@ -228,3 +228,7 @@ Cameron approved items 1 to 5 of the BI53 to BI68 Canon Questions workbook ("1-5
 
 - The island in the ferry topic (TP44, LV185) is **Kunashiri Island**, in Chishima prefecture. It is not one of BI61's islands (Rishiri and Rebun).
 - Open: lines in BI09 (OC6086, OC6092, PL4600, PL4601, PL4609) already speak of a ferry to Kunashiri, while TP44's lines say there is no regular crossing. Cameron to say which is right.
+
+## 15. What to call the government (Cameron, 2026-12-24)
+
+Do not write "the state" for the government of Yezo. Write **"the national government"** or **"the government of Yezo"** ("the government" on a second mention; "government-paid", "a national fund"). It stays only where it means something else: "head of state", "symbol of the state", "separation of religion and state", "a police state", "a state of mind". The export warns about it.

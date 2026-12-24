@@ -511,5 +511,9 @@
   "promise_expired_multiplier": 3,
   "promise_visit_scene_delay": 4,
   "promise_press_scene_delay": 1,
+  "promise_donation_lowest": 100000,
+  "promise_donation_highest": 350000,
+  "promise_donation_step": 50000,
+  "promise_donation_standing": 5,
   "xp_tiers": {}
 }

@@ -39,6 +39,11 @@ static func vote_breaks(promise: Dictionary, choice: String) -> String:
 	return VOTED_AGAINST if choice in ["Yes", "No"] else DID_NOT_VOTE
 
 
+## An amount between `low` and `high` in whole steps of `step`, picked by `roll` (0 up to but not including 1): what a donation costs.
+static func donation(low: int, high: int, step: int, roll: float) -> int:
+	return low + step * int(roll * (floori(float(high - low) / step) + 1))
+
+
 ## The vote promises that have run out by `today`.
 static func expired(promises: Array, today: int) -> Array:
 	return promises.filter(func(p: Variant) -> bool:

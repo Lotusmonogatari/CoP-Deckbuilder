@@ -71,13 +71,48 @@ func test_a_broken_vote_goes_to_the_press_and_the_same_person_lodges_the_accusat
 		assert_eq(str(card.get("org_id", "")), ORG)
 
 
-func test_a_promise_renewed_in_the_scene_is_owed_to_the_same_organization() -> void:
+## The scene for a late promise, with its donation set, and the choice that asks for it.
+func _donation_choice(amount: int) -> Dictionary:
 	RunBrokenPromises.schedule(GameState, RunPromises.promise_vote(GameState, BILL, "Yes", ORG, "Dinner"), Promises.LATE)
 	GameState.promises = []
 	var event_id := _scene()
-	RunEvents.apply_event_choice(GameState, event_id, "A")
-	assert_eq(GameState.promises.size(), 1)
-	assert_eq(str(GameState.promises[0]["for_org"]), ORG)
+	GameState.promise_scene["donation"] = amount
+	for row: Dictionary in EventEngine.choices_for(DataDB.event_choices, event_id):
+		if Commitments.of(row).any(func(entry: Dictionary) -> bool: return str(entry["kind"]) == Commitments.DONATION):
+			return row
+	return {}
+
+
+func test_a_donation_takes_the_funds_and_wins_back_standing() -> void:
+	var row := _donation_choice(150000)
+	GameState.meta["Funds"] = 150000
+	GameState.booster_standing[ORG] = 40
+	var result := RunEvents.apply_event_choice(GameState, str(row["event_id"]), str(row["choice"]))
+	assert_true(bool(result["ok"]))
+	assert_eq(int(GameState.meta["Funds"]), 0)
+	assert_eq(int(GameState.booster_standing[ORG]), 40 + Levers.whole("promise_donation_standing"))
+	assert_true(GameState.promises.is_empty(), "a broken promise is not answered with another one")
+
+
+func test_a_donation_the_player_cannot_afford_is_refused_and_says_why() -> void:
+	var row := _donation_choice(150000)
+	GameState.meta["Funds"] = 149999
+	assert_eq(RunInventory.commitment_refusal(GameState, RunBrokenPromises.commitments(GameState, row)), Text.say("event.refuse_funds"))
+	assert_false(bool(RunEvents.apply_event_choice(GameState, str(row["event_id"]), str(row["choice"]))["ok"]))
+	assert_eq(int(GameState.meta["Funds"]), 149999)
+
+
+func test_the_donation_is_a_round_amount_anywhere_in_its_range() -> void:
+	assert_eq(Promises.donation(100, 350, 50, 0.0), 100)
+	assert_eq(Promises.donation(100, 350, 50, 0.999), 350)
+	var low := Levers.whole("promise_donation_lowest")
+	var seen := {}
+	for serial in 200:
+		var amount := RunBrokenPromises._draw_donation(GameState, serial)
+		assert_between(amount, low, Levers.whole("promise_donation_highest"))
+		assert_eq((amount - low) % Levers.whole("promise_donation_step"), 0)
+		seen[amount] = true
+	assert_gt(seen.size(), 3)
 
 
 func test_the_scene_never_arrives_at_random_or_for_sale() -> void:

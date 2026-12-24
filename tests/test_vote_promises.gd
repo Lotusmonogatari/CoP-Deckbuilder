@@ -16,6 +16,7 @@ func before_each() -> void:
 
 
 func after_each() -> void:
+	GameState.hosted_session = {}
 	GameState.load_save(_saved)
 
 
@@ -60,6 +61,13 @@ func test_it_never_falls_due_by_the_hour_and_runs_out_when_the_campaign_opens() 
 	RunPromises._break_overdue_promises(GameState)
 	assert_true(GameState.promises.is_empty())
 	assert_eq(int(GameState.booster_standing[ORG]), 50 + Levers.whole("promise_broken_standing") * Levers.whole("promise_expired_multiplier"))
+
+
+func test_a_new_game_forgets_an_unfinished_evening() -> void:
+	RunHosted.begin(GameState, "HE02", "BO05", 4)
+	GameState.last_promise_line = "x"
+	GameState.start_new_run("PC01")
+	assert_true(GameState.hosted_session.is_empty() and GameState.last_promise_line.is_empty())
 
 
 func test_it_survives_a_save() -> void:

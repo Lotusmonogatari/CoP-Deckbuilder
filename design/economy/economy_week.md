@@ -110,7 +110,7 @@ The dues limit (`dues_limit_cap_percent` of the Funds cap: 90,000円 at the star
 
 Balance and Rules rows whose key is named in no catalog row's Amount, Caps, Inputs, Source or Difficulty (a warning, not a failure). 81 presentation levers (images, scrolling, cue timing, colours and the like) are left out of this list.
 
-343 levers in 79 groups (by the first word of the key):
+347 levers in 79 groups (by the first word of the key):
 
 - **accusation** (1): `accusation_triggers`
 - **amendment** (4): `amendment_carried_organization_move`, `amendment_law_effect`, `amendment_reaction`, `amendment_tabled_organization_move`
@@ -158,7 +158,7 @@ Balance and Rules rows whose key is named in no catalog row's Amount, Caps, Inpu
 - **pep** (1): `pep_talk_cost_multiplier`
 - **poll** (6): `poll_every_weeks_building`, `poll_every_weeks_late`, `poll_margin_building`, `poll_margin_campaign`, `poll_margin_final`, `poll_margin_mustering`
 - **press** (3): `press_flash_seconds`, `press_flash_strength`, `press_answer_timer`
-- **promise** (4): `promise_default_deadline_hours`, `promise_expired_multiplier`, `promise_press_scene_delay`, `promise_visit_scene_delay`
+- **promise** (8): `promise_default_deadline_hours`, `promise_donation_highest`, `promise_donation_lowest`, `promise_donation_standing`, `promise_donation_step`, `promise_expired_multiplier`, `promise_press_scene_delay`, `promise_visit_scene_delay`
 - **questions** (1): `questions_own_share_percent`
 - **report** (7): `report_action_log_length`, `report_enabled`, `report_hold_fingers`, `report_hold_seconds`, `report_layout_watch`, `report_max_paste_characters`, `report_max_saved`
 - **research** (2): `research_assistant_briefing_hours`, `research_assistant_briefing_xp`

@@ -2367,7 +2367,7 @@
     "who_pays": "Students and teachers with other views",
     "case_for": "It gives every child a shared grounding in civic duty and the country's heritage.",
     "case_against": "It teaches obedience instead of thought.",
-    "main_risk": "The state teaching one view of virtue.",
+    "main_risk": "The national government teaching one view of virtue.",
     "middle_ground": "An optional ethics elective.",
     "decision_scene": null,
     "amendment_text": null,
@@ -3858,7 +3858,7 @@
         "votes_no": 8,
         "votes_abstain": 0,
         "disposition": "Opposed",
-        "cue_text": "Employers, not the state, should decide.",
+        "cue_text": "Employers, not the national government, should decide.",
         "salience": 43
       }
     ]
@@ -4465,7 +4465,7 @@
     "stakeholders_override": null,
     "who_gains": "Reporters, citizens who file records requests and reform-minded members",
     "who_pays": "Taxpayers and older civil servants",
-    "case_for": "It opens government decisions to oversight and moves the state off failing paper.",
+    "case_for": "It opens government decisions to oversight and moves the ministries off failing paper.",
     "case_against": "It costs a great deal, displaces older staff and puts sensitive files within reach of hackers.",
     "main_risk": "A breach exposing internal talks, officials who stop writing things down, and a rollout that outruns its budget.",
     "middle_ground": "A five-year phase-in with retraining for older staff and an annual outside audit.",
@@ -5126,7 +5126,7 @@
   "BI62": {
     "bill_id": "BI62",
     "bill_name": "Sarobetsu Wetland Reclamation Act",
-    "bill_description": "Allows dairy farms to drain defined parcels of the Sarobetsu wetland for pasture, with a state fund for ditches and fences. The ministry reviews each parcel against a drainage standard and may not refuse one that meets it. The Keizaijiyuutou sponsors it.",
+    "bill_description": "Allows dairy farms to drain defined parcels of the Sarobetsu wetland for pasture, with a national fund for ditches and fences. The ministry reviews each parcel against a drainage standard and may not refuse one that meets it. The Keizaijiyuutou sponsors it.",
     "favorability_delta_supportive": 3,
     "favorability_delta_opposed": -2,
     "favorability_delta_neutral": 0,

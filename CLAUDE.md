@@ -258,3 +258,4 @@ How the code is organised (autoloads, the rules-versus-screens split, the battle
 - Full gate passed; the content team's feedback-loop and hosted-event papers assessed against the code (proposal only) (2026-12-24, Cameron; branch `claude/clever-goodall-aagrc8`)
 - Bonuses find rooms by type, bills move staff Loyalty at the lean and the vote, the staff's work told once a week, dates on every event and on levels; outline for promises and law records (2026-12-24, Cameron; branch `claude/clever-goodall-aagrc8`)
 - Stance screen with party leaders, Staff Assignment Outcomes, "the" before names, law records in the Library, dinner promises as votes, tour promises as topics, scenes for broken promises (2026-12-24, Cameron; branch `claude/clever-goodall-aagrc8`)
+- "The national government" instead of "the state", donations for broken promises, event hours shown once, LD170 to LD177 shown (2026-12-24, Cameron; branch `claude/clever-goodall-aagrc8`)

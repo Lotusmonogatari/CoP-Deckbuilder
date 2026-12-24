@@ -2765,6 +2765,10 @@ def coerce(value, kind, where, report):
             if match:
                 found.append({"kind": match.group(1).lower(), "amount": int(match.group(2))})
                 continue
+            # 2026-12-24: a donation to the organization a promise was broken to; the game draws the amount (Balance, Promise: Donation ...).
+            if part.lower() == "donation":
+                found.append({"kind": "donation"})
+                continue
             match = re.match(r"^Item\s+(SH\d+)$", part, re.IGNORECASE)
             if match:
                 found.append({"kind": "item", "item_id": match.group(1).upper()})
@@ -3937,6 +3941,8 @@ def validate(data, report):
         # A broken promise's scene is filled from the promise (RunBrokenPromises.fill); no other event has these words to give.
         texts = [str(row.get("flavor") or "")] + [str(c.get(k) or "") for c in data.get("event_choices", []) if c["event_id"] == eid for k in ("choice_text", "result_text")]
         slots = {m for t in texts for m in re.findall(r"\{(?:[Tt]he )?([a-z_]+)\}", t)}
+        if row["trigger"] not in PROMISE_TRIGGERS and any(e.get("kind") == "donation" for c in data.get("event_choices", []) if c["event_id"] == eid for e in c.get("commitment") or []):
+            report.error("Events", f"{eid} has a Donation, which only a broken promise's scene can ask for")
         for slot in sorted(slots & PROMISE_SLOTS if row["trigger"] not in PROMISE_TRIGGERS else slots - PROMISE_SLOTS):
             report.error("Events", f"{eid} uses {{{slot}}}, which an event with Trigger '{row['trigger']}' cannot fill")
         if row["trigger"] == "Dated":
@@ -5645,6 +5651,27 @@ def check_commitments(data, report):
             report.error(f"Visitor Questions {row.get('question_id')}", "every choice has a Commitment; keep one that costs nothing")
 
 
+# "The state" for the government is not the game's wording (Cameron, 2026-12-24): "the national government" or "the government of Yezo".
+THE_STATE = re.compile(r"\bthe state\b|\bstate[- ](?:paid|run|owned|written|funded|money|control|insurance)\b", re.IGNORECASE)
+THE_STATE_ALLOWED = re.compile(r"symbol of the state", re.IGNORECASE)
+
+
+def check_the_state(data, report):
+    """Warns on every line that calls the government "the state"."""
+    def walk(value, where):
+        if isinstance(value, dict):
+            name = next((str(v) for k, v in value.items() if k.endswith("_id") and v), where[1])
+            for key, inner in value.items():
+                walk(inner, (where[0], name))
+        elif isinstance(value, list):
+            for inner in value:
+                walk(inner, where)
+        elif isinstance(value, str) and "tate" in value and THE_STATE.search(THE_STATE_ALLOWED.sub("", value)):
+            report.warn(where[0], f"{where[1]} says \"the state\"; write \"the national government\" or \"the government of Yezo\": {value[:90]}")
+    for group, rows in data.items():
+        walk(rows, (group, ""))
+
+
 def check_followups(data, report):
     """A Followup commitment names a real event whose Trigger is Followup, and a
     Followup event is only ever reached that way."""
@@ -6936,6 +6963,7 @@ def main():
     check_library_documents(data, report)
     check_places(data, report)
     check_followups(data, report)
+    check_the_state(data, report)
     check_text_keys(data, report)
     check_standing_names(data, report)
     check_move_flashes(data, report)

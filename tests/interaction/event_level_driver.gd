@@ -40,8 +40,7 @@ func _run() -> void:
 	await get_tree().process_frame
 	var panel := office.get_node("EventPanel") as Overlay
 	var text := _texts(panel)
-	_expect(text.contains(Text.say("event.duration", {"hours": RunEvents.event_hours_text(GameState, event),
-		"count": RunEvents.event_hours_range(GameState, event)[1]})), "the event shows its duration range")
+	_expect(text.count(EventsModel.pop_meta(event)) == 1, "the event shows its duration range, once, in its top line")
 
 	await _click(panel.find_child("EventChoice_" + letter, true, false))
 	var briefing := office.get_node("%BriefingPanel") as Overlay

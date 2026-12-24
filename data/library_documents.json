@@ -336,7 +336,7 @@
     "title": "Yaerou Hall",
     "title_jp": null,
     "kicker": "HISTORY",
-    "body": "Yaerou Hall, where the National Assembly sits in full session, was not built for a parliament. Governor MacArthur had it designed during the occupation to carry the authority of the occupying power. When Yezo took up its own government, the new state converted the hall into the Assembly's plenary chamber.\n\nThe hall bears the name of the first Minister of the National Assembly. In the first Assembly the Speaker and the President were separate offices; Nozaki Yaerou of the Liberal Party was the first to hold both, from 1955 to 1957 (昭和30年 to 32年).\n\nThe name came back to the office half a century later. Ashiron Yaerou, also of the Liberal Party, served as Minister of the National Assembly from 2009 to 2012, under Prime Minister Naridane Hosokawa.\n\nMembers argue over what the building means. For some it is a reminder of the occupation; for others, proof that the country made a foreign hall its own.",
+    "body": "Yaerou Hall, where the National Assembly sits in full session, was not built for a parliament. Governor MacArthur had it designed during the occupation to carry the authority of the occupying power. When Yezo began to govern itself, the new government converted the hall into the Assembly's plenary chamber.\n\nThe hall bears the name of the first Minister of the National Assembly. In the first Assembly the Speaker and the President were separate offices; Nozaki Yaerou of the Liberal Party was the first to hold both, from 1955 to 1957 (昭和30年 to 32年).\n\nThe name came back to the office half a century later. Ashiron Yaerou, also of the Liberal Party, served as Minister of the National Assembly from 2009 to 2012, under Prime Minister Naridane Hosokawa.\n\nMembers argue over what the building means. For some it is a reminder of the occupation; for others, proof that the country made a foreign hall its own.",
     "party": null,
     "unlock": "line",
     "unlock_value": null,
@@ -1116,7 +1116,7 @@
     "title": "The Moral Education Curriculum Act",
     "title_jp": null,
     "kicker": "LAW",
-    "body": "The Moral Education Curriculum Act makes graded ethics classes compulsory in schools, covering filial duty, civic virtue, and national heritage.\n\nThe Country Initiative proposed it. Supporters said it gives every child a shared grounding in civic duty and the country's heritage. Opponents warned that it teaches obedience instead of thought.\n\nSchools and families who want a shared moral base stand to gain the most, and students and teachers with other views give up the most. The risk critics raise most often: the state teaching one view of virtue.",
+    "body": "The Moral Education Curriculum Act makes graded ethics classes compulsory in schools, covering filial duty, civic virtue, and national heritage.\n\nThe Country Initiative proposed it. Supporters said it gives every child a shared grounding in civic duty and the country's heritage. Opponents warned that it teaches obedience instead of thought.\n\nSchools and families who want a shared moral base stand to gain the most, and students and teachers with other views give up the most. The risk critics raise most often: the national government teaching one view of virtue.",
     "party": null,
     "unlock": "law",
     "unlock_value": "BI29 passed",
@@ -1836,7 +1836,7 @@
     "title": "Chamber of Commerce",
     "title_jp": "商工会議所",
     "kicker": "ORGANIZATION · 商工会議所",
-    "body": "The Chamber is older than the state. Its roots are in the Hakodate chamber of the 1890s, and under the occupation, with American advisers, the city chambers were joined in a national federation. In the free-market years the big employers took the lead: Yezo Paper, Northern Motors and the power companies now set its course.\n\nIt is closest to Keizaijiyuutou and at odds with the Butsutou. It distrusts protection, closed markets and organized labor.\n\nIt wants a lower corporate tax, simpler business licensing, special economic zones and faster customs at Yezo's ports.\n\nPresident: Yasunori Kitabayashi. Spokesperson: Rie Dunbar.",
+    "body": "The Chamber is older than the country. Its roots are in the Hakodate chamber of the 1890s, and under the occupation, with American advisers, the city chambers were joined in a national federation. In the free-market years the big employers took the lead: Yezo Paper, Northern Motors and the power companies now set its course.\n\nIt is closest to Keizaijiyuutou and at odds with the Butsutou. It distrusts protection, closed markets and organized labor.\n\nIt wants a lower corporate tax, simpler business licensing, special economic zones and faster customs at Yezo's ports.\n\nPresident: Yasunori Kitabayashi. Spokesperson: Rie Dunbar.",
     "party": null,
     "unlock": "line",
     "unlock_value": null,
@@ -1971,7 +1971,7 @@
     "title": "Veterans' Association",
     "title_jp": "退役軍人会",
     "kicker": "ORGANIZATION · 退役軍人会",
-    "body": "Veterans of the Second World War founded the Association at Asahikawa in 1946, before the state. Veterans of Yezo's Army, Navy and Air Force joined later, and its members include veterans of deployments alongside United States forces.\n\nIt leans to Keizaijiyuutou and the Country Initiative, and distrusts isolation and reforms to veterans' benefits.\n\nIt wants higher veterans' pensions, wider medical care, hiring preference in public jobs and mental health care for veterans.\n\nChair: Yoshio Kamata. Secretary: Harold Price.",
+    "body": "Veterans of the Second World War founded the Association at Asahikawa in 1946, before Yezo had its own government. Veterans of Yezo's Army, Navy and Air Force joined later, and its members include veterans of deployments alongside United States forces.\n\nIt leans to Keizaijiyuutou and the Country Initiative, and distrusts isolation and reforms to veterans' benefits.\n\nIt wants higher veterans' pensions, wider medical care, hiring preference in public jobs and mental health care for veterans.\n\nChair: Yoshio Kamata. Secretary: Harold Price.",
     "party": null,
     "unlock": "line",
     "unlock_value": null,
@@ -2546,7 +2546,7 @@
     "unlock": "law",
     "unlock_value": "BI61 passed",
     "hint": "Opens once the lifeline act passes.",
-    "note": "Draft 2026-12-15 (law document; Japanese title left for Cameron).",
+    "note": "Law document, 2026-12-15 (Japanese title left for Cameron). Shown since 2026-12-24.",
     "video": null
   },
   {
@@ -2556,12 +2556,12 @@
     "title": "Sarobetsu Wetland Reclamation Act",
     "title_jp": null,
     "kicker": "LAW",
-    "body": "The law allows dairy farms to drain defined parcels of the Sarobetsu wetland for pasture, with a state fund for ditches and fences. The ministry reviews each parcel against a drainage standard and may not refuse a parcel that meets it.\n\nThe Keizaijiyuutou sponsored it. Keizaijiyuutou supported it. Yezo Heritage Party opposed it. Butsutou, Frontier Party, Five Point Independents and Country Initiative stayed split.",
+    "body": "The law allows dairy farms to drain defined parcels of the Sarobetsu wetland for pasture, with a national fund for ditches and fences. The ministry reviews each parcel against a drainage standard and may not refuse a parcel that meets it.\n\nThe Keizaijiyuutou sponsored it. Keizaijiyuutou supported it. Yezo Heritage Party opposed it. Butsutou, Frontier Party, Five Point Independents and Country Initiative stayed split.",
     "party": null,
     "unlock": "law",
     "unlock_value": "BI62 passed",
     "hint": "Opens once the reclamation act passes.",
-    "note": "Draft 2026-12-15 (law document; Japanese title left for Cameron).",
+    "note": "Law document, 2026-12-15 (Japanese title left for Cameron). Shown since 2026-12-24.",
     "video": null
   },
   {
@@ -2576,7 +2576,7 @@
     "unlock": "law",
     "unlock_value": "BI63 passed",
     "hint": "Opens once the inspection act passes.",
-    "note": "Draft 2026-12-15 (law document; Japanese title left for Cameron).",
+    "note": "Law document, 2026-12-15 (Japanese title left for Cameron). Shown since 2026-12-24.",
     "video": null
   },
   {
@@ -2591,7 +2591,7 @@
     "unlock": "law",
     "unlock_value": "BI64 passed",
     "hint": "Opens once the lease act passes.",
-    "note": "Draft 2026-12-15 (law document; Japanese title left for Cameron).",
+    "note": "Law document, 2026-12-15 (Japanese title left for Cameron). Shown since 2026-12-24.",
     "video": null
   },
   {
@@ -2606,7 +2606,7 @@
     "unlock": "law",
     "unlock_value": "BI65 passed",
     "hint": "Opens once the farmland act passes.",
-    "note": "Draft 2026-12-15 (law document; Japanese title left for Cameron).",
+    "note": "Law document, 2026-12-15 (Japanese title left for Cameron). Shown since 2026-12-24.",
     "video": null
   },
   {
@@ -2621,7 +2621,7 @@
     "unlock": "law",
     "unlock_value": "BI66 passed",
     "hint": "Opens once the public corporation act passes.",
-    "note": "Draft 2026-12-15 (law document; Japanese title left for Cameron).",
+    "note": "Law document, 2026-12-15 (Japanese title left for Cameron). Shown since 2026-12-24.",
     "video": null
   },
   {
@@ -2636,7 +2636,7 @@
     "unlock": "law",
     "unlock_value": "BI67 passed",
     "hint": "Opens once the harbor safety act passes.",
-    "note": "Draft 2026-12-15 (law document; Japanese title left for Cameron).",
+    "note": "Law document, 2026-12-15 (Japanese title left for Cameron). Shown since 2026-12-24.",
     "video": null
   },
   {
@@ -2651,7 +2651,7 @@
     "unlock": "law",
     "unlock_value": "BI68 passed",
     "hint": "Opens once the harvest visa act passes.",
-    "note": "Draft 2026-12-15 (law document; Japanese title left for Cameron).",
+    "note": "Law document, 2026-12-15 (Japanese title left for Cameron). Shown since 2026-12-24.",
     "video": null
   },
   {

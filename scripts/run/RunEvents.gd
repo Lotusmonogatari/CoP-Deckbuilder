@@ -99,7 +99,7 @@ static func apply_event_choice(gs: Node, event_id: String, letter: String, deleg
 			price = 0   # the right person handles it without the spend
 	if price > 0 and int(gs.meta.get("Funds", 0)) < price:
 		return {"ok": false}
-	var commitments := [] if lapse else Commitments.of(chosen)
+	var commitments := [] if lapse else RunBrokenPromises.commitments(gs, chosen)
 	if not RunInventory.commitment_refusal(gs, commitments).is_empty():
 		return {"ok": false}
 
@@ -212,11 +212,11 @@ static func _settle_choice_dues(gs: Node, chosen: Dictionary) -> Array[String]:
 ## Applies a choice's Rewards cell, scaled by how the delegate did. Returns the chips the result screen shows.
 static func _apply_choice_rewards(gs: Node, chosen: Dictionary, fit: String, cause: String) -> Array:
 	var chips: Array = []
-	var rewards: Variant = chosen.get("rewards")
-	if rewards is Array and not (rewards as Array).is_empty():
+	var rewards := RunBrokenPromises.rewards(gs, chosen)
+	if not rewards.is_empty():
 		var before: Variant = gs._cause
 		gs._cause = cause
-		chips = RunMeta._effect_chips(gs, RunMeta._apply_reward_entries(gs, _delegated_rewards(gs, rewards as Array, fit)))
+		chips = RunMeta._effect_chips(gs, RunMeta._apply_reward_entries(gs, _delegated_rewards(gs, rewards, fit)))
 		gs._cause = before
 	return chips
 

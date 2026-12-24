@@ -4497,3 +4497,13 @@ Checks (Quick tier, with every unit test): 3,449 unit tests, none failed, 2 that
 | Columns | Hosted Events: Promise About. Event Options: Topic. Modifiers: Second Effect Target and Value. Events: four new Triggers. |
 
 Found: eight written law articles (LD170 to LD177) are hidden because their Note begins "Draft"; the made record page stands in for them.
+
+## "The national government", donations for broken promises, hours said once, eight law articles shown (2026-12-24, Cameron)
+
+| Part | What changed |
+|---|---|
+| Wording | "The state" is now "the national government" (or "the government", "government-paid", "a national fund") in about 250 lines: 152 cues, 58 stage questions, 14 topics, 13 visitor lines and others. The ruling is in `CANON_RULINGS.md` section 15, and the export warns if it comes back. |
+| Broken promise | "Promise two hours instead" is gone from EV155 and EV156. In its place: a donation of 100,000円 to 350,000円, greyed out without the Funds; it wins back 5 standing (draft). |
+| Events | The "Duration" line is gone from every event card. The hours stay at the top right; "Act Now" costs stay on their buttons. |
+| Library | LD170 to LD177 (laws BI61 to BI68) are no longer drafts and appear when their bill passes. |
+| Accusations | Confirmed: voting against a promise is a Scandal!, a missed vote a Rumor! |

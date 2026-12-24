@@ -11,6 +11,8 @@ extends RefCounted
 const HOURS := "hours"
 const FUNDS := "funds"
 const ITEM := "item"
+## A donation to the organization a promise was broken to: `Donation`, with no amount in the cell. RunBrokenPromises turns it into Funds.
+const DONATION := "donation"
 
 
 ## The commitment list on a row, or [] (a blank cell is JSON null).

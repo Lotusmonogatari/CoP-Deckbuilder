@@ -134,7 +134,7 @@
   {
     "topic_id": "TP13",
     "name": "Free School Lunches",
-    "description": "Whether every school should serve a free lunch funded by the state, or whether lunches should stay a family cost with help only for those in need.",
+    "description": "Whether every school should serve a free lunch funded by the national government, or whether lunches should stay a family cost with help only for those in need.",
     "room": "Town hall",
     "stakeholders_override": "BO12+; BO21+; BO23-; BO04-",
     "case_for": "A free lunch ends hunger at school and removes any stigma for children who need help.",
@@ -288,7 +288,7 @@
   {
     "topic_id": "TP27",
     "name": "Sharing Snow-Removal Budgets Between Towns",
-    "description": "Whether snowy towns should share a snow-removal budget with the state, or each pay for their own roads.",
+    "description": "Whether snowy towns should share a snow-removal budget with the national government, or each pay for their own roads.",
     "room": "Policy study",
     "stakeholders_override": "BO04+; BO30+; BO23-; BO27-",
     "case_for": "Heavy snow is a burden no small town can carry alone; sharing spreads the risk.",
@@ -325,7 +325,7 @@
     "room": "Hearing",
     "stakeholders_override": "BO04+; BO14+; BO23-; BO30-",
     "case_for": "A bridge is a lifeline, and closing it cuts a town off from its work and its hospital.",
-    "case_against": "Rebuilding every old bridge costs more than the state can afford; the least-used should close.",
+    "case_against": "Rebuilding every old bridge costs more than the national government can afford; the least-used should close.",
     "who_gains": "Towns and commuters who cross the bridge every day.",
     "who_pays": "Taxpayers and rural towns that fear a long wait for repairs."
   },
@@ -365,7 +365,7 @@
   {
     "topic_id": "TP34",
     "name": "A Subsidy for Domestic Film Production",
-    "description": "Whether the state should subsidize film made in Yezo, or leave film to private money.",
+    "description": "Whether the national government should subsidize film made in Yezo, or leave film to private money.",
     "room": "Lobbyist meeting",
     "stakeholders_override": "BO13+; BO16+; BO23-; BO26-",
     "case_for": "Film brings tourism, jobs and the country's stories to a world audience.",
@@ -398,7 +398,7 @@
   {
     "topic_id": "TP37",
     "name": "Incentives for Health-Device Makers",
-    "description": "Whether the state should offer incentives to firms that make health devices in Yezo.",
+    "description": "Whether the national government should offer incentives to firms that make health devices in Yezo.",
     "room": "Lobbyist meeting",
     "stakeholders_override": "BO16+; BO21+; BO23-; BO26-",
     "case_for": "Home health devices help care workers and patients, and Yezo should make them.",
@@ -409,7 +409,7 @@
   {
     "topic_id": "TP38",
     "name": "Layoffs at an Electronics Plant",
-    "description": "Whether the state should help a plant avoid layoffs with a rescue package, or let the firm adjust and support the workers who lose jobs.",
+    "description": "Whether the national government should help a plant avoid layoffs with a rescue package, or let the firm adjust and support the workers who lose jobs.",
     "room": "Town hall",
     "stakeholders_override": "BO09+; BO04+; BO05-; BO23-",
     "case_for": "A plant closing empties a town, and a rescue buys time to find a new owner.",
@@ -431,18 +431,18 @@
   {
     "topic_id": "TP40",
     "name": "Gasoline Prices",
-    "description": "Whether the state should cap or reduce the gasoline tax to ease prices at the pump.",
+    "description": "Whether the national government should cap or reduce the gasoline tax to ease prices at the pump.",
     "room": "Press conference",
     "stakeholders_override": "BO26+; BO14+; BO05-; BO23-",
     "case_for": "Drivers in rural areas have no other way to travel, and a price cap protects their budget.",
-    "case_against": "Holding prices down costs the state revenue, encourages driving and helps drivers who can afford more.",
+    "case_against": "Holding prices down costs the national government revenue, encourages driving and helps drivers who can afford more.",
     "who_gains": "Drivers, households and delivery workers.",
     "who_pays": "Taxpayers and the budget that pays for roads and transit."
   },
   {
     "topic_id": "TP41",
     "name": "Who Pays for Harbor Dredging",
-    "description": "Whether the state should pay for dredging the harbor, or the towns and shipping firms that use it.",
+    "description": "Whether the national government should pay for dredging the harbor, or the towns and shipping firms that use it.",
     "room": "Hearing",
     "stakeholders_override": "BO07+; BO04+; BO23-; BO26-",
     "case_for": "A silted harbor stops boats and trade, and the cost is too high for a small town.",
@@ -464,7 +464,7 @@
   {
     "topic_id": "TP43",
     "name": "Keeping the Sōya Rail Line Running",
-    "description": "Whether the state should keep the loss-making Sōya line running, or close it and replace it with buses.",
+    "description": "Whether the national government should keep the loss-making Sōya line running, or close it and replace it with buses.",
     "room": "Hearing",
     "stakeholders_override": "BO04+; BO14+; BO23-; BO05-",
     "case_for": "The line is a lifeline for towns in the far north; closing it takes away what is left of their connection.",
@@ -475,7 +475,7 @@
   {
     "topic_id": "TP44",
     "name": "A Passenger Ferry to Kunashiri Island",
-    "description": "Whether the state should fund a regular passenger ferry to Kunashiri Island.",
+    "description": "Whether the national government should fund a regular passenger ferry to Kunashiri Island.",
     "room": "Hearing",
     "stakeholders_override": "BO04+; BO07+; BO22-; BO23-",
     "case_for": "A regular ferry ties the island to the mainland for work, care and trade.",
@@ -519,7 +519,7 @@
   {
     "topic_id": "TP48",
     "name": "A Rail Tunnel Under Teine",
-    "description": "Whether the state should build a rail tunnel under Teine to speed the line to the city.",
+    "description": "Whether the national government should build a rail tunnel under Teine to speed the line to the city.",
     "room": "Hearing",
     "stakeholders_override": "BO14+; BO04+; BO23-; BO06-",
     "case_for": "A tunnel would cut the trip and open the western towns to the city.",
@@ -552,7 +552,7 @@
   {
     "topic_id": "TP51",
     "name": "Housing for Seasonal Workers",
-    "description": "Whether the state should fund housing for seasonal farm and resort workers, or leave it to the employers and the market.",
+    "description": "Whether the national government should fund housing for seasonal farm and resort workers, or leave it to the employers and the market.",
     "room": "Town hall",
     "stakeholders_override": "BO10+; BO09+; BO06-; BO23-",
     "case_for": "Farms and resorts cannot hire without housing, and workers should not sleep in vans.",
@@ -563,7 +563,7 @@
   {
     "topic_id": "TP52",
     "name": "Disaster-Preparedness Funding",
-    "description": "Whether the state should fund a large preparedness program for earthquakes, snow and floods, or leave it to the towns.",
+    "description": "Whether the national government should fund a large preparedness program for earthquakes, snow and floods, or leave it to the towns.",
     "room": "Hearing",
     "stakeholders_override": "BO04+; BO21+; BO23-; BO05-",
     "case_for": "Preparing costs less than recovering, and small towns cannot afford it alone.",

@@ -33,7 +33,28 @@ static func schedule(gs: Node, promise: Dictionary, how: String) -> void:
 	gs.scheduled_events.append({"event_id": str(event["event_id"]),
 		"due_at": gs.time_units + Levers.whole("promise_press_scene_delay" if press else "promise_visit_scene_delay"),
 		"promise": {"org": org, "person": person, "accuser_id": str(accuser.get("accuser_id", "")), "occasion": _occasion(promise),
-			"what": RunPromises.promise_what(gs, promise)}})
+			"what": RunPromises.promise_what(gs, promise), "donation": _draw_donation(gs, serial)}})
+
+
+## The donation asked for, drawn once when the scene is queued, so closing and opening the card never changes it.
+static func _draw_donation(gs: Node, serial: int) -> int:
+	return Promises.donation(Levers.whole("promise_donation_lowest"), Levers.whole("promise_donation_highest"), Levers.whole("promise_donation_step"),
+		Accusations.draw(gs.run_seed, serial, "donation"))
+
+
+## A choice's commitments, with a Donation as the Funds it costs in this scene.
+static func commitments(gs: Node, choice: Dictionary) -> Array:
+	return Commitments.of(choice).map(func(entry: Dictionary) -> Dictionary:
+		return {"kind": Commitments.FUNDS, "amount": int(gs.promise_scene.get("donation", Levers.whole("promise_donation_lowest")))} \
+			if str(entry.get("kind", "")) == Commitments.DONATION else entry)
+
+
+## A choice's rewards, with the standing a Donation wins back with the organization.
+static func rewards(gs: Node, choice: Dictionary) -> Array:
+	var found: Array = (choice["rewards"] as Array).duplicate() if choice.get("rewards") is Array else []
+	if Commitments.of(choice).any(func(entry: Dictionary) -> bool: return str(entry.get("kind", "")) == Commitments.DONATION):
+		found.append({"target": str(gs.promise_scene.get("org", "")), "delta": Levers.whole("promise_donation_standing")})
+	return found
 
 
 ## Where the promise was made, in words.

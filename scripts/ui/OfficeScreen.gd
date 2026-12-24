@@ -1699,7 +1699,8 @@ func _add_event_speakers(rows: Array[Control], speakers: Array, stage_set: Contr
 			"name": str(speaker.get("name", "")), "title": str(speaker.get("title", ""))}), "SmallLabel"))
 
 
-## The lines under the story: what the whip asks, the organizations that lead the event, and how long it can take.
+## The lines under the story: what the whip asks, and the organizations that lead the event. How long it takes is on the
+## card's top line only (Cameron, 2026-12-24); a choice that costs hours of its own says so on its button.
 func _add_event_facts(rows: Array[Control], event_id: String, event: Dictionary, scene: Dictionary) -> void:
 	# A whip scene says what the whip asks, so a choice worded "with the party" is not a guess (P15, 2026-11-23).
 	if DecisionScenes.is_whip(scene):
@@ -1715,12 +1716,6 @@ func _add_event_facts(rows: Array[Control], event_id: String, event: Dictionary,
 			var lead_row := _with_booster_icon(lead_id, UiKit.line(lead_name))
 			lead_row.name = "EventLead_" + lead_id
 			rows.append(lead_row)
-	# How long it can take, from the quickest choice to the longest (a choice
-	# that starts a level adds that level's hours), 2026-10-31.
-	var span := RunEvents.event_hours_range(GameState, event)
-	if span[1] > 0:
-		rows.append(UiKit.line(Text.say("event.duration", {"hours": RunEvents.event_hours_text(GameState, event),
-			"count": span[1]}), "SmallLabel"))
 
 
 ## One choice as a button: what it costs, why it cannot be taken (if it cannot), and what a press does.
@@ -1741,7 +1736,7 @@ func _event_choice_button(event_id: String, event: Dictionary, choice: Dictionar
 	if refusal.is_empty():
 		refusal = RunEvents.event_choice_refusal(GameState, event, choice)
 	# What the choice costs on the spot (hours, Funds, an item), 2026-10-31.
-	var commitments := Commitments.of(choice)
+	var commitments := RunBrokenPromises.commitments(GameState, choice)
 	label = RunInventory.commitment_label(GameState, label, commitments)
 	if refusal.is_empty():
 		refusal = RunInventory.commitment_refusal(GameState, commitments)

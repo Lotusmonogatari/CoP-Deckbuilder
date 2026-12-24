@@ -1114,6 +1114,8 @@ func _reset_promises_and_counters() -> void:
 	level_clock_started = -1
 	scheduled_events = []
 	promise_scene = {}
+	last_promise_line = ""
+	hosted_session = {}
 	event_roll_due = false
 	last_decay_at = 0
 	booster_moved_in_period = {}

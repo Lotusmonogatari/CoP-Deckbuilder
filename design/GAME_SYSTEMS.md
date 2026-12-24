@@ -588,3 +588,6 @@ Optional **Event Choices** columns (Cameron, 2026-12-17; rules in `scripts/rules
 - **The week report** has one block, **Staff Assignment Outcomes**: the people in a sideways row, what each brought in, then the tasks left undone and what they cost.
 - **"The" before names.** A Text row writes `{the bill}` or `{The party}` where a name needs "the"; the names that take none are in the row `grammar.names_without_the`.
 - **Two backings.** M16 covers every Whip Meeting; M30 pays +10,000円 and +15 PC when a level is won (a backing may have a **Second Effect**).
+
+- **Making up for a broken promise** costs a **donation** to the organization, 100,000円 to 350,000円 in steps of 50,000円, drawn once for each scene and greyed out without the Funds; it wins back 5 standing (`RunBrokenPromises.commitments`, `rewards`).
+- **An event's hours** are shown once, in the card's top line. Only a choice with hours of its own ("Act Now") repeats them.

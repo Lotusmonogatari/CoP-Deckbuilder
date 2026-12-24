@@ -376,3 +376,4 @@ Cameron approved removing superseded papers (and, later that day, the unreferenc
 | Candidate | Why |
 |---|---|
 | Text rows `level_intro.bill_proponent`, `level_intro.party_*`, `level_intro.stakes`, `level_intro.stakes_topic` | The leaders' row now says each party's position, and the text about each stage won was removed at Cameron's request; nothing asks for them |
+| Text rows `event.duration`, `event.duration.one` | An event's hours are now shown only in the card's top line (Cameron, 2026-12-24); nothing asks for them |
