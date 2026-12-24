@@ -1,7 +1,8 @@
 class_name TripDriver
 extends Node
 ## A whole trip abroad with real clicks (2026-12-24): the End of Week card's flight, the week there (the map, a place, its shop) and the
-## flight home from the week's own button.
+## flight home from the week's own button. Flown to the first city and then to a city whose story opens on landing: its scene is answered
+## there, and the flight home offers the wait for each part of the story still to come.
 
 const OFFICE_SCENE := "res://scenes/office_hours/OfficeScreen.tscn"
 
@@ -13,7 +14,24 @@ func _ready() -> void:
 
 
 func _run() -> void:
-	var region: Dictionary = RunTrips.active_regions()[0]
+	await _trip(RunTrips.active_regions()[0])
+	for region: Dictionary in RunTrips.active_regions():
+		if not DecisionScenes.landing_scene(DataDB.decision_scenes, {}, str(region["zone"])).is_empty():
+			OS.unset_environment("COP_NO_RANDOM_EVENTS")   # it also holds back the scenes that open by themselves, and this trip is about one
+			await _trip(region)
+			break
+	print("")
+	if _failures.is_empty():
+		print("TRIP TEST: PASS")
+		get_tree().quit(0)
+	else:
+		for failure in _failures:
+			print("  FAILED: " + failure)
+		get_tree().quit(1)
+
+
+func _trip(region: Dictionary) -> void:
+	GameState.meta["Funds"] = int(DataDB.rules["funds_starting_cap"])   # the second trip pays its own week's dues and a gift too
 	var cfg := RunCalendar.calendar_config(GameState)
 	# The last hour of the first week whose weekend a flight can be taken on.
 	while RunTrips.landing_day(GameState) <= RunTrips.sold_from(region):
@@ -33,10 +51,20 @@ func _run() -> void:
 	if GameState.office_location != str(region["zone"]):
 		_failures.append("boarding did not take the player there")
 	await _click(_visible(office, "NewWeekGo"), "the new week report's button")
+	var scene := DecisionScenes.landing_scene(DataDB.decision_scenes, {}, str(region["zone"]))
+	if not scene.is_empty():
+		await _click(_visible(office, "EventChoice_A"), "an answer to the city's story")
+		await _click(_visible(office, "EventContinueButton"), "the story's Continue")
+		if not GameState.decision_log.has(str(scene["scene_id"])):
+			_failures.append("the story's answer was not taken")
+	for child in office.get_children():   # a note such as "Party support has recovered" may come first
+		if child is Overlay and (child as Overlay).visible:
+			(child as Overlay).close()
+			await UiWait.pause(get_tree(), 0.6)
 	await _click(_visible(office, "StepOutButton"), "Step out")
 	var shop: Dictionary = {}
 	for activity: Dictionary in DataDB.venue_activities:
-		if str(activity.get("kind", "")) == "shop":
+		if str(activity.get("kind", "")) == "shop" and str(RunVenues.venue_row(GameState, str(activity["venue_id"])).get("zone", "")) == str(region["zone"]):
 			shop = activity
 	await _click(_visible(office, "Venue_" + str(shop["venue_id"])), "the place with a shop")
 	await _click(_visible(office, "Activity_" + str(shop["activity_id"])), "the shop's button")
@@ -50,24 +78,32 @@ func _run() -> void:
 	office.get_node("VenuesController").call("close_all")
 	await UiWait.pause(get_tree(), 0.6)
 	await _click(_visible(office, "WeekButton"), "the way home")
+	# Each part of the story that still waits comes before the flight.
+	for part in 5:
+		var goes_on := RunTrips.waiting_here(GameState)
+		if goes_on.is_empty():
+			break
+		var days := GameState.calendar.duplicate()
+		await _confirm(office, "TripPanel")   # its button is the wait for the story's next part
+		if GameState.calendar == days or RunTrips.waiting_here(GameState) == goes_on:
+			_failures.append("waiting did not bring the story's next part")
+		await _click(_visible(office, "EventChoice_A"), "an answer to the next part")
+		await _click(_visible(office, "EventContinueButton"), "the next part's Continue")
+		await _click(_visible(office, "WeekButton"), "the way home, again")
 	await _confirm(office, "TripPanel")
 	if GameState.office_location != Offices.CAPITOL:
 		_failures.append("the flight home did not land at the Capitol")
-	print("")
-	if _failures.is_empty():
-		print("TRIP TEST: PASS")
-		get_tree().quit(0)
-	else:
-		for failure in _failures:
-			print("  FAILED: " + failure)
-		get_tree().quit(1)
 
 
 func _confirm(office: Node, panel_name: String) -> void:
 	var panel := office.find_child(panel_name, true, false) as Overlay
 	var button: Button = null
+	var words := [Text.say("trip.go"), Text.say("trip.home_go")]
+	var waiting := RunTrips.waiting_here(GameState)
+	if not waiting.is_empty():
+		words.append(Text.say("trip.home_wait", {"date": WeekCalendar.date_label(int(waiting["day"]))}))
 	for node: Node in panel.find_children("*", "Button", true, false):
-		if (node as Button).is_visible_in_tree() and (node as Button).text in [Text.say("trip.go"), Text.say("trip.home_go")]:
+		if (node as Button).is_visible_in_tree() and (node as Button).text in words:
 			button = node
 	await _click(button, "the confirm button of " + panel_name)
 	await UiWait.pause(get_tree(), 0.6)

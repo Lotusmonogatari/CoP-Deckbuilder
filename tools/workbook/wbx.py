@@ -182,6 +182,32 @@ class WB:
             else: self.set_cell(name,r,col,v,**kw)
         return r
 
+    def append_rows(self,name,rows,keycol='A'):
+        """Many new rows at the end of ONE sheet in a single pass (seconds, not the minutes append_row takes for hundreds):
+        rows = [{col: value}, ...], plain values only. Each cell takes the look of the cell above it in the last filled row.
+        Returns the first new row number."""
+        if not rows: return None
+        last=self.last_data_row(name,keycol); p=self.sheet[name]; x=self.files[p].decode()
+        found=re.search(r'<row r="%d"[^>]*?(?:/>|>(.*?)</row>)'%last,x,re.S) if last>1 else None
+        style={}
+        for c in CELL.finditer(found.group(1) or '') if found else []:
+            m=re.search(r' s="\d+"',c.group(0).split('>',1)[0]); style[c.group(1)]=m.group(0) if m else ''
+        built=[]
+        for n,values in enumerate(rows,last+1):
+            built.append(f'<row r="{n}">'+''.join(self.cellxml(f'{c}{n}',values[c],style.get(c,'')) for c in sorted(values,key=col2n))+'</row>')
+        end=last+len(rows)
+        # Empty formatted rows below the data give way to the new ones; anything further down stays where it is.
+        x=re.sub(r'<row r="(\d+)"[^>]*?(?:/>|>.*?</row>)',lambda m:'' if last<int(m.group(1))<=end else m.group(0),x,flags=re.S)
+        at=next((m.start() for m in re.finditer(r'<row r="(\d+)"',x) if int(m.group(1))>end),None)
+        if at is None: at=x.index('</sheetData>')
+        x=x[:at]+''.join(built)+x[at:]
+        dm=re.search(r'<dimension ref="A1:([A-Z]+)(\d+)"/>',x)
+        if dm:
+            wide=max([col2n(dm.group(1))]+[col2n(c) for r in rows for c in r])
+            x=x.replace(dm.group(0),f'<dimension ref="A1:{n2col(wide)}{max(int(dm.group(2)),end)}"/>')
+        self.files[p]=x.encode()
+        return last+1
+
     def delete_row(self,name,rownum):
         """Removes one row and moves every row below it up by one (2026-10-28).
         Refuses a sheet that has formulas, merged cells, conditional formats,

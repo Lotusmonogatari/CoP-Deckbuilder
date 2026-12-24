@@ -247,7 +247,7 @@ static func _log_event_fired(gs: Node, event: Dictionary, event_id: String) -> v
 ## What an answered event choice does through its link columns (2026-12-17): lodges its hand-made Rumor! or Scandal!, moves every
 ## hired person's Loyalty (2026-12-17). Returns the lines that tell the player.
 static func _apply_event_links(gs: Node, choice: Dictionary, delegate_id: String = "", accuser_id: String = "") -> Array[String]:
-	var lines: Array[String] = []
+	var lines: Array[String] = RunBars.on_event_choice(gs, choice)
 	var claim_id := EventLinks.accusation_of(choice)
 	if not claim_id.is_empty():
 		RunAccusations.queue_hand_made_accusation(gs, claim_id, accuser_id)

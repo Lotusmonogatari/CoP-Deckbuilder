@@ -459,5 +459,683 @@
     "once": null,
     "weight": 1,
     "cooldown_weeks": 12
+  },
+  {
+    "moment_id": "MO041",
+    "bar_id": "BR02",
+    "title": "Host towns share a snowplow",
+    "delta": 3,
+    "seasons": [
+      "Winter"
+    ],
+    "only_in_band": null,
+    "once": null,
+    "weight": 1,
+    "cooldown_weeks": 12
+  },
+  {
+    "moment_id": "MO042",
+    "bar_id": "BR02",
+    "title": "Scholars exchange",
+    "delta": 4,
+    "seasons": null,
+    "only_in_band": null,
+    "once": null,
+    "weight": 1,
+    "cooldown_weeks": 12
+  },
+  {
+    "moment_id": "MO043",
+    "bar_id": "BR02",
+    "title": "A chip line opens",
+    "delta": 3,
+    "seasons": null,
+    "only_in_band": null,
+    "once": null,
+    "weight": 1,
+    "cooldown_weeks": 12
+  },
+  {
+    "moment_id": "MO044",
+    "bar_id": "BR02",
+    "title": "A joint rescue drill",
+    "delta": 5,
+    "seasons": null,
+    "only_in_band": null,
+    "once": "Y",
+    "weight": 1,
+    "cooldown_weeks": null
+  },
+  {
+    "moment_id": "MO045",
+    "bar_id": "BR02",
+    "title": "The medicine shipment",
+    "delta": 2,
+    "seasons": null,
+    "only_in_band": null,
+    "once": null,
+    "weight": 1,
+    "cooldown_weeks": 12
+  },
+  {
+    "moment_id": "MO046",
+    "bar_id": "BR02",
+    "title": "Jazz at the festival",
+    "delta": 2,
+    "seasons": [
+      "Summer"
+    ],
+    "only_in_band": null,
+    "once": null,
+    "weight": 1,
+    "cooldown_weeks": 12
+  },
+  {
+    "moment_id": "MO047",
+    "bar_id": "BR02",
+    "title": "Night flights",
+    "delta": -4,
+    "seasons": null,
+    "only_in_band": null,
+    "once": null,
+    "weight": 1,
+    "cooldown_weeks": 12
+  },
+  {
+    "moment_id": "MO048",
+    "bar_id": "BR02",
+    "title": "Steel duties",
+    "delta": -3,
+    "seasons": null,
+    "only_in_band": null,
+    "once": null,
+    "weight": 1,
+    "cooldown_weeks": 12
+  },
+  {
+    "moment_id": "MO049",
+    "bar_id": "BR02",
+    "title": "A crash on the coast road",
+    "delta": -5,
+    "seasons": null,
+    "only_in_band": null,
+    "once": "Y",
+    "weight": 1,
+    "cooldown_weeks": null
+  },
+  {
+    "moment_id": "MO050",
+    "bar_id": "BR02",
+    "title": "Export license delays",
+    "delta": -2,
+    "seasons": null,
+    "only_in_band": null,
+    "once": null,
+    "weight": 1,
+    "cooldown_weeks": 12
+  },
+  {
+    "moment_id": "MO051",
+    "bar_id": "BR02",
+    "title": "A remark about islands",
+    "delta": -3,
+    "seasons": null,
+    "only_in_band": null,
+    "once": null,
+    "weight": 1,
+    "cooldown_weeks": 12
+  },
+  {
+    "moment_id": "MO052",
+    "bar_id": "BR02",
+    "title": "Dollar jitters",
+    "delta": -2,
+    "seasons": null,
+    "only_in_band": null,
+    "once": null,
+    "weight": 1,
+    "cooldown_weeks": 12
+  },
+  {
+    "moment_id": "MO053",
+    "bar_id": "BR03",
+    "title": "Copper on time",
+    "delta": 3,
+    "seasons": null,
+    "only_in_band": null,
+    "once": null,
+    "weight": 1,
+    "cooldown_weeks": 12
+  },
+  {
+    "moment_id": "MO054",
+    "bar_id": "BR03",
+    "title": "A potato exchange",
+    "delta": 2,
+    "seasons": null,
+    "only_in_band": null,
+    "once": null,
+    "weight": 1,
+    "cooldown_weeks": 12
+  },
+  {
+    "moment_id": "MO055",
+    "bar_id": "BR03",
+    "title": "Consent in the valley",
+    "delta": 4,
+    "seasons": null,
+    "only_in_band": null,
+    "once": null,
+    "weight": 1,
+    "cooldown_weeks": 12
+  },
+  {
+    "moment_id": "MO056",
+    "bar_id": "BR03",
+    "title": "A football friendly",
+    "delta": 2,
+    "seasons": [
+      "Summer"
+    ],
+    "only_in_band": null,
+    "once": null,
+    "weight": 1,
+    "cooldown_weeks": 12
+  },
+  {
+    "moment_id": "MO057",
+    "bar_id": "BR03",
+    "title": "Anchovy scientists",
+    "delta": 3,
+    "seasons": null,
+    "only_in_band": null,
+    "once": null,
+    "weight": 1,
+    "cooldown_weeks": 12
+  },
+  {
+    "moment_id": "MO058",
+    "bar_id": "BR03",
+    "title": "Nikkei centenary",
+    "delta": 5,
+    "seasons": null,
+    "only_in_band": null,
+    "once": "Y",
+    "weight": 1,
+    "cooldown_weeks": null
+  },
+  {
+    "moment_id": "MO059",
+    "bar_id": "BR03",
+    "title": "A blocked road",
+    "delta": -3,
+    "seasons": null,
+    "only_in_band": null,
+    "once": null,
+    "weight": 1,
+    "cooldown_weeks": 12
+  },
+  {
+    "moment_id": "MO060",
+    "bar_id": "BR03",
+    "title": "The missing notebook",
+    "delta": -4,
+    "seasons": null,
+    "only_in_band": null,
+    "once": null,
+    "weight": 1,
+    "cooldown_weeks": 12
+  },
+  {
+    "moment_id": "MO061",
+    "bar_id": "BR03",
+    "title": "Avocado inspection",
+    "delta": -2,
+    "seasons": null,
+    "only_in_band": null,
+    "once": null,
+    "weight": 1,
+    "cooldown_weeks": 12
+  },
+  {
+    "moment_id": "MO062",
+    "bar_id": "BR03",
+    "title": "Anchovy season closed",
+    "delta": -3,
+    "seasons": [
+      "Autumn",
+      "Winter"
+    ],
+    "only_in_band": null,
+    "once": null,
+    "weight": 1,
+    "cooldown_weeks": 12
+  },
+  {
+    "moment_id": "MO063",
+    "bar_id": "BR03",
+    "title": "A spill upriver",
+    "delta": -5,
+    "seasons": null,
+    "only_in_band": null,
+    "once": "Y",
+    "weight": 1,
+    "cooldown_weeks": null
+  },
+  {
+    "moment_id": "MO064",
+    "bar_id": "BR03",
+    "title": "Permits delayed",
+    "delta": -2,
+    "seasons": null,
+    "only_in_band": null,
+    "once": null,
+    "weight": 1,
+    "cooldown_weeks": 12
+  },
+  {
+    "moment_id": "MO065",
+    "bar_id": "BR04",
+    "title": "Uni in Rome",
+    "delta": 3,
+    "seasons": null,
+    "only_in_band": null,
+    "once": null,
+    "weight": 1,
+    "cooldown_weeks": 12
+  },
+  {
+    "moment_id": "MO066",
+    "bar_id": "BR04",
+    "title": "Choir from Assisi",
+    "delta": 2,
+    "seasons": [
+      "Winter"
+    ],
+    "only_in_band": null,
+    "once": null,
+    "weight": 1,
+    "cooldown_weeks": 12
+  },
+  {
+    "moment_id": "MO067",
+    "bar_id": "BR04",
+    "title": "A villa opens its gates",
+    "delta": 4,
+    "seasons": null,
+    "only_in_band": null,
+    "once": null,
+    "weight": 1,
+    "cooldown_weeks": 12
+  },
+  {
+    "moment_id": "MO068",
+    "bar_id": "BR04",
+    "title": "Engineers trade places",
+    "delta": 3,
+    "seasons": null,
+    "only_in_band": null,
+    "once": null,
+    "weight": 1,
+    "cooldown_weeks": 12
+  },
+  {
+    "moment_id": "MO069",
+    "bar_id": "BR04",
+    "title": "The bell of Hakodate",
+    "delta": 2,
+    "seasons": null,
+    "only_in_band": null,
+    "once": null,
+    "weight": 1,
+    "cooldown_weeks": 12
+  },
+  {
+    "moment_id": "MO070",
+    "bar_id": "BR04",
+    "title": "A shared exhibition",
+    "delta": 5,
+    "seasons": null,
+    "only_in_band": null,
+    "once": "Y",
+    "weight": 1,
+    "cooldown_weeks": null
+  },
+  {
+    "moment_id": "MO071",
+    "bar_id": "BR04",
+    "title": "The parmesan letter",
+    "delta": -3,
+    "seasons": null,
+    "only_in_band": null,
+    "once": null,
+    "weight": 1,
+    "cooldown_weeks": 12
+  },
+  {
+    "moment_id": "MO072",
+    "bar_id": "BR04",
+    "title": "A strike at the gate",
+    "delta": -2,
+    "seasons": null,
+    "only_in_band": null,
+    "once": null,
+    "weight": 1,
+    "cooldown_weeks": 12
+  },
+  {
+    "moment_id": "MO073",
+    "bar_id": "BR04",
+    "title": "Data ruling",
+    "delta": -4,
+    "seasons": null,
+    "only_in_band": null,
+    "once": null,
+    "weight": 1,
+    "cooldown_weeks": 12
+  },
+  {
+    "moment_id": "MO074",
+    "bar_id": "BR04",
+    "title": "The fashion remark",
+    "delta": -2,
+    "seasons": null,
+    "only_in_band": null,
+    "once": null,
+    "weight": 1,
+    "cooldown_weeks": 12
+  },
+  {
+    "moment_id": "MO075",
+    "bar_id": "BR04",
+    "title": "A chip partner withdraws",
+    "delta": -5,
+    "seasons": null,
+    "only_in_band": null,
+    "once": "Y",
+    "weight": 1,
+    "cooldown_weeks": null
+  },
+  {
+    "moment_id": "MO076",
+    "bar_id": "BR04",
+    "title": "Fashion of the forged label",
+    "delta": -3,
+    "seasons": null,
+    "only_in_band": null,
+    "once": null,
+    "weight": 1,
+    "cooldown_weeks": 12
+  },
+  {
+    "moment_id": "MO077",
+    "bar_id": "BR05",
+    "title": "The scallop order",
+    "delta": 3,
+    "seasons": null,
+    "only_in_band": null,
+    "once": null,
+    "weight": 1,
+    "cooldown_weeks": 12
+  },
+  {
+    "moment_id": "MO078",
+    "bar_id": "BR05",
+    "title": "Panda at the zoo",
+    "delta": 2,
+    "seasons": null,
+    "only_in_band": null,
+    "once": null,
+    "weight": 1,
+    "cooldown_weeks": 12
+  },
+  {
+    "moment_id": "MO079",
+    "bar_id": "BR05",
+    "title": "A boat is named",
+    "delta": 4,
+    "seasons": null,
+    "only_in_band": null,
+    "once": null,
+    "weight": 1,
+    "cooldown_weeks": 12
+  },
+  {
+    "moment_id": "MO080",
+    "bar_id": "BR05",
+    "title": "Students and snow",
+    "delta": 2,
+    "seasons": [
+      "Winter"
+    ],
+    "only_in_band": null,
+    "once": null,
+    "weight": 1,
+    "cooldown_weeks": 12
+  },
+  {
+    "moment_id": "MO081",
+    "bar_id": "BR05",
+    "title": "Metals arrive early",
+    "delta": 3,
+    "seasons": null,
+    "only_in_band": null,
+    "once": null,
+    "weight": 1,
+    "cooldown_weeks": 12
+  },
+  {
+    "moment_id": "MO082",
+    "bar_id": "BR05",
+    "title": "The hotline rings",
+    "delta": 5,
+    "seasons": null,
+    "only_in_band": null,
+    "once": "Y",
+    "weight": 1,
+    "cooldown_weeks": null
+  },
+  {
+    "moment_id": "MO083",
+    "bar_id": "BR05",
+    "title": "The shadow fleet returns",
+    "delta": -4,
+    "seasons": null,
+    "only_in_band": null,
+    "once": null,
+    "weight": 1,
+    "cooldown_weeks": 12
+  },
+  {
+    "moment_id": "MO084",
+    "bar_id": "BR05",
+    "title": "Seafood is held",
+    "delta": -3,
+    "seasons": null,
+    "only_in_band": null,
+    "once": null,
+    "weight": 1,
+    "cooldown_weeks": 12
+  },
+  {
+    "moment_id": "MO085",
+    "bar_id": "BR05",
+    "title": "A chip plant loses a customer",
+    "delta": -5,
+    "seasons": null,
+    "only_in_band": null,
+    "once": "Y",
+    "weight": 1,
+    "cooldown_weeks": null
+  },
+  {
+    "moment_id": "MO086",
+    "bar_id": "BR05",
+    "title": "The map in the atlas",
+    "delta": -2,
+    "seasons": null,
+    "only_in_band": null,
+    "once": null,
+    "weight": 1,
+    "cooldown_weeks": 12
+  },
+  {
+    "moment_id": "MO087",
+    "bar_id": "BR05",
+    "title": "Ore prices jump",
+    "delta": -3,
+    "seasons": null,
+    "only_in_band": null,
+    "once": null,
+    "weight": 1,
+    "cooldown_weeks": 12
+  },
+  {
+    "moment_id": "MO088",
+    "bar_id": "BR05",
+    "title": "A tea ceremony refused",
+    "delta": -2,
+    "seasons": null,
+    "only_in_band": "Friction",
+    "once": null,
+    "weight": 1,
+    "cooldown_weeks": 12
+  },
+  {
+    "moment_id": "MO089",
+    "bar_id": "BR06",
+    "title": "A direct flight",
+    "delta": 3,
+    "seasons": [
+      "Winter"
+    ],
+    "only_in_band": null,
+    "once": null,
+    "weight": 1,
+    "cooldown_weeks": 12
+  },
+  {
+    "moment_id": "MO090",
+    "bar_id": "BR06",
+    "title": "The orchid and the lavender",
+    "delta": 2,
+    "seasons": [
+      "Spring",
+      "Summer"
+    ],
+    "only_in_band": null,
+    "once": null,
+    "weight": 1,
+    "cooldown_weeks": 12
+  },
+  {
+    "moment_id": "MO091",
+    "bar_id": "BR06",
+    "title": "Clinic scanner approved",
+    "delta": 4,
+    "seasons": null,
+    "only_in_band": null,
+    "once": null,
+    "weight": 1,
+    "cooldown_weeks": 12
+  },
+  {
+    "moment_id": "MO092",
+    "bar_id": "BR06",
+    "title": "A clean audit",
+    "delta": 3,
+    "seasons": null,
+    "only_in_band": null,
+    "once": null,
+    "weight": 1,
+    "cooldown_weeks": 12
+  },
+  {
+    "moment_id": "MO093",
+    "bar_id": "BR06",
+    "title": "Scallops in the south",
+    "delta": 2,
+    "seasons": null,
+    "only_in_band": null,
+    "once": null,
+    "weight": 1,
+    "cooldown_weeks": 12
+  },
+  {
+    "moment_id": "MO094",
+    "bar_id": "BR06",
+    "title": "A bank saves a town",
+    "delta": 5,
+    "seasons": null,
+    "only_in_band": null,
+    "once": "Y",
+    "weight": 1,
+    "cooldown_weeks": null
+  },
+  {
+    "moment_id": "MO095",
+    "bar_id": "BR06",
+    "title": "Insurance delay",
+    "delta": -3,
+    "seasons": null,
+    "only_in_band": null,
+    "once": null,
+    "weight": 1,
+    "cooldown_weeks": 12
+  },
+  {
+    "moment_id": "MO096",
+    "bar_id": "BR06",
+    "title": "A data leak",
+    "delta": -4,
+    "seasons": null,
+    "only_in_band": null,
+    "once": null,
+    "weight": 1,
+    "cooldown_weeks": 12
+  },
+  {
+    "moment_id": "MO097",
+    "bar_id": "BR06",
+    "title": "Snow crab ruling",
+    "delta": -2,
+    "seasons": null,
+    "only_in_band": null,
+    "once": null,
+    "weight": 1,
+    "cooldown_weeks": 12
+  },
+  {
+    "moment_id": "MO098",
+    "bar_id": "BR06",
+    "title": "A license withdrawn",
+    "delta": -5,
+    "seasons": null,
+    "only_in_band": null,
+    "once": "Y",
+    "weight": 1,
+    "cooldown_weeks": null
+  },
+  {
+    "moment_id": "MO099",
+    "bar_id": "BR06",
+    "title": "Lectured on punctuality",
+    "delta": -2,
+    "seasons": null,
+    "only_in_band": null,
+    "once": null,
+    "weight": 1,
+    "cooldown_weeks": 12
+  },
+  {
+    "moment_id": "MO100",
+    "bar_id": "BR06",
+    "title": "Data center dispute",
+    "delta": -3,
+    "seasons": null,
+    "only_in_band": "Friction",
+    "once": null,
+    "weight": 1,
+    "cooldown_weeks": 12
   }
 ]

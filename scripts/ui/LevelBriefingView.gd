@@ -174,6 +174,11 @@ static func _title_row(view: Dictionary, look: Dictionary) -> Control:
 		var line := _label(late_moves_text(int(view.get("tier", 0))), LevelBriefingStyles.SIZE_SMALL + 1.0, look["on_ground_muted"], false)
 		line.name = "LateMoves"
 		text.add_child(line)
+	# What a level about another country does to its alignment bar, for either side (2026-12-24).
+	for words: String in view.get("bar_lines", []):
+		var bar_line := _label(words, LevelBriefingStyles.SIZE_SMALL + 1.0, look["on_ground_muted"], false)
+		bar_line.name = "BarLine"
+		text.add_child(bar_line)
 	var badge := LevelBriefingStyles.hours_badge(look, int(view.get("hours", 0)), bool(view.get("hours_up_to", false)))
 	badge.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
 	row.add_child(badge)

@@ -2588,5 +2588,560 @@
         "disposition": "Opposed"
       }
     ]
+  },
+  {
+    "topic_id": "TP88",
+    "name": "Host Terms for American Bases",
+    "description": "Whether Yezo should sign new host terms for the American bases on its soil, such as Misawa, paying a larger share of their upkeep in return for Yezo's courts trying off-duty offenses and a limit on night flights.",
+    "room": "Hearing",
+    "stakeholders_override": "BO22+; BO24+; BO05+; BO15-; BO06-; BO04-",
+    "case_for": "Yezo already lives beside the bases, and the new terms would give its courts and its sleeping towns a say that the present arrangement does not.",
+    "case_against": "Yezo would pay more to host another country's forces, and the right to try an offense in its own courts should not have to be bought.",
+    "who_gains": "Base towns that want quiet nights and local trials, veterans, and firms that supply the bases.",
+    "who_pays": "Taxpayers who fund the larger share, and members who want fewer bases and not better terms.",
+    "positions": [
+      {
+        "party_id": "PT01",
+        "disposition": "Neutral"
+      },
+      {
+        "party_id": "PT02",
+        "disposition": "Opposed"
+      },
+      {
+        "party_id": "PT03",
+        "disposition": "Supportive"
+      },
+      {
+        "party_id": "PT04",
+        "disposition": "Opposed"
+      },
+      {
+        "party_id": "PT05",
+        "disposition": "Supportive"
+      },
+      {
+        "party_id": "PT06",
+        "disposition": "Opposed"
+      }
+    ]
+  },
+  {
+    "topic_id": "TP89",
+    "name": "A Chip Pact with the USA",
+    "description": "Whether Yezo's chip makers should join a supply pact with the USA, gaining American design software and tools for advanced fabrication in return for refusing to sell advanced chips and equipment to China.",
+    "room": "Policy study",
+    "stakeholders_override": "BO16+; BO05+; BO24+; BO09-; BO23-",
+    "case_for": "No plant in Yezo can make advanced chips without tools that the USA controls, and a pact would make a yearly permission a standing right.",
+    "case_against": "The pact would close Yezo's largest neighboring market to its own factories and place Yezo inside a rivalry between the USA and China that it did not choose.",
+    "who_gains": "Fabrication plants, engineers, universities and lenders who need certainty about tools.",
+    "who_pays": "Suppliers with customers in China, and workers on the lines that serve them.",
+    "positions": [
+      {
+        "party_id": "PT01",
+        "disposition": "Neutral"
+      },
+      {
+        "party_id": "PT02",
+        "disposition": "Neutral"
+      },
+      {
+        "party_id": "PT03",
+        "disposition": "Supportive"
+      },
+      {
+        "party_id": "PT04",
+        "disposition": "Neutral"
+      },
+      {
+        "party_id": "PT05",
+        "disposition": "Supportive"
+      },
+      {
+        "party_id": "PT06",
+        "disposition": "Opposed"
+      }
+    ]
+  },
+  {
+    "topic_id": "TP90",
+    "name": "Accepting American Approval of Medicines",
+    "description": "Whether a medicine or medical device approved in the USA should be sold in Yezo after a short review by the Department of Health, or should pass Yezo's full approval as it does now.",
+    "room": "Office Hours",
+    "stakeholders_override": "BO21+; BO12+; BO05+; BO26-; BO16-",
+    "case_for": "A patient in Kushiro should not wait years for a medicine that patients in Ohio can already buy, when a short review could check the label and the supply.",
+    "case_against": "Approval is the one moment when Yezo can say no, and the USA's reviewers do not answer to Yezo's patients when a product fails.",
+    "who_gains": "Patients with rare conditions, hospitals, and makers who sell in both countries.",
+    "who_pays": "The Department of Health's own reviewers, local makers and anyone harmed by a mistake made elsewhere.",
+    "positions": [
+      {
+        "party_id": "PT01",
+        "disposition": "Supportive"
+      },
+      {
+        "party_id": "PT02",
+        "disposition": "Neutral"
+      },
+      {
+        "party_id": "PT03",
+        "disposition": "Supportive"
+      },
+      {
+        "party_id": "PT04",
+        "disposition": "Opposed"
+      },
+      {
+        "party_id": "PT05",
+        "disposition": "Supportive"
+      },
+      {
+        "party_id": "PT06",
+        "disposition": "Opposed"
+      }
+    ]
+  },
+  {
+    "topic_id": "TP93",
+    "name": "Copper from Peru for Yezo's Refineries",
+    "description": "Whether Yezo should sign long contracts for Peruvian copper that pay more to mines with the consent of nearby communities and clean water, or let its refineries buy wherever the price is lowest.",
+    "room": "Office Hours",
+    "stakeholders_override": "BO05+; BO09+; BO24+; BO16-; BO23-",
+    "case_for": "Yezo's refineries will need far more copper for wires and motors, and a contract that rewards consent would keep the ore moving when other mines are stopped by protest.",
+    "case_against": "The refineries compete on price, and a premium for consent would be paid by Yezo's workers unless there is proof that it reaches the valley.",
+    "who_gains": "Refinery workers, communities near well-run mines, and lenders who dislike blocked roads.",
+    "who_pays": "Refineries and buyers of wire, who would pay the premium.",
+    "positions": [
+      {
+        "party_id": "PT01",
+        "disposition": "Supportive"
+      },
+      {
+        "party_id": "PT02",
+        "disposition": "Supportive"
+      },
+      {
+        "party_id": "PT03",
+        "disposition": "Neutral"
+      },
+      {
+        "party_id": "PT04",
+        "disposition": "Supportive"
+      },
+      {
+        "party_id": "PT05",
+        "disposition": "Neutral"
+      },
+      {
+        "party_id": "PT06",
+        "disposition": "Opposed"
+      }
+    ]
+  },
+  {
+    "topic_id": "TP94",
+    "name": "A Pacific Route Without China",
+    "description": "Whether Yezo should pay for three years to open a direct shipping line between Tomakomai and Callao, or go on sending cargo through large ports that are run by firms from China.",
+    "room": "Policy study",
+    "stakeholders_override": "BO05+; BO07+; BO26+; BO23-; BO24-",
+    "case_for": "A direct line would carry copper north and Yezo's machinery south without waiting for space in a port that another government can influence.",
+    "case_against": "The large ports are cheap because they are large, and a small line would run half empty on public money.",
+    "who_gains": "Shippers, dockworkers in Tomakomai, and food importers who lose cargo to delay.",
+    "who_pays": "Taxpayers who fund the line, and firms with contracts at the larger ports.",
+    "positions": [
+      {
+        "party_id": "PT01",
+        "disposition": "Neutral"
+      },
+      {
+        "party_id": "PT02",
+        "disposition": "Neutral"
+      },
+      {
+        "party_id": "PT03",
+        "disposition": "Supportive"
+      },
+      {
+        "party_id": "PT04",
+        "disposition": "Neutral"
+      },
+      {
+        "party_id": "PT05",
+        "disposition": "Opposed"
+      },
+      {
+        "party_id": "PT06",
+        "disposition": "Supportive"
+      }
+    ]
+  },
+  {
+    "topic_id": "TP95",
+    "name": "Open Books for Mining Contracts",
+    "description": "Whether firms from Yezo should publish every payment they make to officials, agents and communities abroad, starting with mining in Peru, or report them only to the Ministry of Ethics and Prosecution.",
+    "room": "Press conference",
+    "stakeholders_override": "BO23+; BO26+; BO08+; BO05-; BO02-",
+    "case_for": "An agent's fee that nobody may ask about is how an honest contract becomes a dishonest one, and publication would protect the firms that do not pay.",
+    "case_against": "Rivals would read every price Yezo's firms had agreed, and a report to the ministry already lets a prosecutor ask the question.",
+    "who_gains": "Honest firms, communities that never saw the money, and reporters.",
+    "who_pays": "Firms with confidential prices, and the agents who arrange their meetings.",
+    "positions": [
+      {
+        "party_id": "PT01",
+        "disposition": "Supportive"
+      },
+      {
+        "party_id": "PT02",
+        "disposition": "Supportive"
+      },
+      {
+        "party_id": "PT03",
+        "disposition": "Neutral"
+      },
+      {
+        "party_id": "PT04",
+        "disposition": "Supportive"
+      },
+      {
+        "party_id": "PT05",
+        "disposition": "Opposed"
+      },
+      {
+        "party_id": "PT06",
+        "disposition": "Neutral"
+      }
+    ]
+  },
+  {
+    "topic_id": "TP98",
+    "name": "Protected Names for Food",
+    "description": "Whether Yezo and Italy should protect each other's place names on food, so that only cheese from Parma and uni from Hokkaidō may carry those names, or leave labels to ordinary consumer law.",
+    "room": "Hearing",
+    "stakeholders_override": "BO10+; BO13+; BO25+; BO26-; BO05-",
+    "case_for": "A name that took a valley three centuries to earn should not be printed on a packet by a factory that has never seen the valley.",
+    "case_against": "Shoppers already know the names as kinds of food, and makers in Yezo would have to rename products that they have sold honestly for years.",
+    "who_gains": "Dairies, orchards, fishing harbors and craft makers with a place to name.",
+    "who_pays": "Food factories that use a foreign name, and shoppers who pay for the relabeling.",
+    "positions": [
+      {
+        "party_id": "PT01",
+        "disposition": "Supportive"
+      },
+      {
+        "party_id": "PT02",
+        "disposition": "Supportive"
+      },
+      {
+        "party_id": "PT03",
+        "disposition": "Supportive"
+      },
+      {
+        "party_id": "PT04",
+        "disposition": "Supportive"
+      },
+      {
+        "party_id": "PT05",
+        "disposition": "Opposed"
+      },
+      {
+        "party_id": "PT06",
+        "disposition": "Neutral"
+      }
+    ]
+  },
+  {
+    "topic_id": "TP99",
+    "name": "Seized Property for Public Use",
+    "description": "Whether Yezo should follow Italy in giving houses, land and shops seized from organized crime to schools, clinics and cooperatives, or sell them and return the money to the treasury.",
+    "room": "Policy study",
+    "stakeholders_override": "BO21+; BO23+; BO06+; BO24-; BO05-",
+    "case_for": "A clinic in a house that a crime boss once owned tells a street who is in charge now, and an auction only tells it the price.",
+    "case_against": "The government of Yezo would become the landlord of hundreds of awkward buildings, and an auction pays victims sooner.",
+    "who_gains": "Neighborhoods, clinics, schools and cooperatives that need a building.",
+    "who_pays": "The treasury, which loses the sale, and owners who must prove that a property is honestly theirs.",
+    "positions": [
+      {
+        "party_id": "PT01",
+        "disposition": "Supportive"
+      },
+      {
+        "party_id": "PT02",
+        "disposition": "Supportive"
+      },
+      {
+        "party_id": "PT03",
+        "disposition": "Supportive"
+      },
+      {
+        "party_id": "PT04",
+        "disposition": "Supportive"
+      },
+      {
+        "party_id": "PT05",
+        "disposition": "Opposed"
+      },
+      {
+        "party_id": "PT06",
+        "disposition": "Neutral"
+      }
+    ]
+  },
+  {
+    "topic_id": "TP100",
+    "name": "A Power-Chip Line with Catania",
+    "description": "Whether Yezo should pay part of the cost of a joint line with engineers in Catania to make power chips for trains, cars and wind turbines, or leave the investment to private firms.",
+    "room": "Office Hours",
+    "stakeholders_override": "BO16+; BO09+; BO05+; BO23-; BO26-",
+    "case_for": "Power chips need patience more than size, and a shared line with Catania would give Yezo a part of the trade that neither the USA nor China controls.",
+    "case_against": "Public money would carry the risk while private partners keep the designs, and a line that needs a subsidy to open may need one to stay open.",
+    "who_gains": "Engineers, the plant towns, rail and wind firms, and universities on both sides.",
+    "who_pays": "Taxpayers who carry the risk, and rival firms that receive nothing.",
+    "positions": [
+      {
+        "party_id": "PT01",
+        "disposition": "Supportive"
+      },
+      {
+        "party_id": "PT02",
+        "disposition": "Neutral"
+      },
+      {
+        "party_id": "PT03",
+        "disposition": "Supportive"
+      },
+      {
+        "party_id": "PT04",
+        "disposition": "Neutral"
+      },
+      {
+        "party_id": "PT05",
+        "disposition": "Supportive"
+      },
+      {
+        "party_id": "PT06",
+        "disposition": "Neutral"
+      }
+    ]
+  },
+  {
+    "topic_id": "TP103",
+    "name": "A Rare Earths Contract with China",
+    "description": "Whether Yezo should sign a ten-year contract for processed rare earths from China, with a finishing plant built in Muroran, or pay more to gather supplies from several countries.",
+    "room": "Policy study",
+    "stakeholders_override": "BO05+; BO16+; BO09+; BO22-; BO15-",
+    "case_for": "Magnets, motors and wind turbines all need these metals, and China processes most of them, so a long contract would keep Yezo's factories running at a known price.",
+    "case_against": "A single supplier with a ten-year hold on Yezo's motors could set its terms in any quarrel, and a finishing plant does not change who owns the ore.",
+    "who_gains": "Motor makers, the port and furnaces of Muroran, and buyers who want a steady price.",
+    "who_pays": "Firms trying to open other sources, and planners who worry about a sudden stop.",
+    "positions": [
+      {
+        "party_id": "PT01",
+        "disposition": "Neutral"
+      },
+      {
+        "party_id": "PT02",
+        "disposition": "Opposed"
+      },
+      {
+        "party_id": "PT03",
+        "disposition": "Neutral"
+      },
+      {
+        "party_id": "PT04",
+        "disposition": "Opposed"
+      },
+      {
+        "party_id": "PT05",
+        "disposition": "Supportive"
+      },
+      {
+        "party_id": "PT06",
+        "disposition": "Opposed"
+      }
+    ]
+  },
+  {
+    "topic_id": "TP104",
+    "name": "Selling Everyday Chips to China",
+    "description": "Whether Yezo's plants should go on selling ordinary chips for cars, meters and washing machines to China, while the USA presses its partners to stop, or should withdraw from that market.",
+    "room": "Press conference",
+    "stakeholders_override": "BO05+; BO09+; BO24+; BO22-; BO16-",
+    "case_for": "An ordinary chip in a washing machine threatens nobody, and the lines in Chitose and Tomakomai run on orders from China.",
+    "case_against": "Ordinary chips also guide drones and radios, and Yezo risks losing American tools for the sake of its lowest-priced product.",
+    "who_gains": "Workers on the older lines, freight firms and lenders who financed the plants.",
+    "who_pays": "Plants that depend on American tools, and forces that worry about where the chips go.",
+    "positions": [
+      {
+        "party_id": "PT01",
+        "disposition": "Supportive"
+      },
+      {
+        "party_id": "PT02",
+        "disposition": "Neutral"
+      },
+      {
+        "party_id": "PT03",
+        "disposition": "Neutral"
+      },
+      {
+        "party_id": "PT04",
+        "disposition": "Supportive"
+      },
+      {
+        "party_id": "PT05",
+        "disposition": "Neutral"
+      },
+      {
+        "party_id": "PT06",
+        "disposition": "Opposed"
+      }
+    ]
+  },
+  {
+    "topic_id": "TP105",
+    "name": "One Register for Fishing Fleets",
+    "description": "Whether Yezo and China should share one register of fishing vessels and a hotline between their patrols, or whether Yezo should patrol its waters alone and seize boats that hide their names.",
+    "room": "Office Hours",
+    "stakeholders_override": "BO07+; BO22+; BO26+; BO15-; BO23-",
+    "case_for": "A boat that must show its name, owner and position to both countries can be called home by either one, and that would do more than a chase.",
+    "case_against": "The boats that cause the harm are the ones that hide, and a shared register would tell them where Yezo's patrols are looking.",
+    "who_gains": "Harbors that lose catch and nets, the Coast Guard, and honest crews from both countries.",
+    "who_pays": "Owners of unregistered boats, and members who want seizures and not telephone calls.",
+    "positions": [
+      {
+        "party_id": "PT01",
+        "disposition": "Supportive"
+      },
+      {
+        "party_id": "PT02",
+        "disposition": "Opposed"
+      },
+      {
+        "party_id": "PT03",
+        "disposition": "Supportive"
+      },
+      {
+        "party_id": "PT04",
+        "disposition": "Supportive"
+      },
+      {
+        "party_id": "PT05",
+        "disposition": "Neutral"
+      },
+      {
+        "party_id": "PT06",
+        "disposition": "Opposed"
+      }
+    ]
+  },
+  {
+    "topic_id": "TP108",
+    "name": "An Independent Bureau for Clean Government",
+    "description": "Whether Yezo should create a corruption bureau modeled on Singapore's, able to investigate ministers and members without permission, or strengthen the Ethics Office inside the Ministry of Ethics and Prosecution.",
+    "room": "Policy study",
+    "stakeholders_override": "BO23+; BO26+; BO08+; BO02-; BO03-; BO17-",
+    "case_for": "An office that reports to a minister cannot easily investigate a minister, and an independent bureau would remove that awkwardness for both of them.",
+    "case_against": "A bureau that needs nobody's permission also answers to nobody, and Yezo already has an Ethics Office that has never been given enough staff.",
+    "who_gains": "Voters, honest officials and firms that lose contracts to better-connected rivals.",
+    "who_pays": "Members and officials under investigation, and the Ministry of Ethics and Prosecution, which would lose its lead.",
+    "positions": [
+      {
+        "party_id": "PT01",
+        "disposition": "Neutral"
+      },
+      {
+        "party_id": "PT02",
+        "disposition": "Neutral"
+      },
+      {
+        "party_id": "PT03",
+        "disposition": "Opposed"
+      },
+      {
+        "party_id": "PT04",
+        "disposition": "Supportive"
+      },
+      {
+        "party_id": "PT05",
+        "disposition": "Supportive"
+      },
+      {
+        "party_id": "PT06",
+        "disposition": "Opposed"
+      }
+    ]
+  },
+  {
+    "topic_id": "TP109",
+    "name": "One Rulebook for Digital Banks",
+    "description": "Whether a digital bank licensed in Singapore should be allowed to serve customers in Yezo under one shared rulebook, or should need a full license from the Banking Supervision Bureau.",
+    "room": "TV debate",
+    "stakeholders_override": "BO24+; BO16+; BO26+; BO25-; BO10-",
+    "case_for": "Towns that have lost their last bank branch could open an account by telephone, under rules that Singapore already enforces strictly.",
+    "case_against": "A bank with no counter in Yezo has nobody to face when a customer's savings vanish, and it would draw deposits away from the lenders that serve farms.",
+    "who_gains": "Customers far from a branch, small firms that need quick credit, and the technology sector.",
+    "who_pays": "Local lenders, farm credit, and older customers who bank at a counter.",
+    "positions": [
+      {
+        "party_id": "PT01",
+        "disposition": "Neutral"
+      },
+      {
+        "party_id": "PT02",
+        "disposition": "Opposed"
+      },
+      {
+        "party_id": "PT03",
+        "disposition": "Neutral"
+      },
+      {
+        "party_id": "PT04",
+        "disposition": "Supportive"
+      },
+      {
+        "party_id": "PT05",
+        "disposition": "Supportive"
+      },
+      {
+        "party_id": "PT06",
+        "disposition": "Opposed"
+      }
+    ]
+  },
+  {
+    "topic_id": "TP110",
+    "name": "Making Medical Devices for Two Markets",
+    "description": "Whether Yezo and Singapore should approve medical devices together, so that a pump or scanner made in Yezo can be sold in both countries after one inspection, with public loans for clean factories in Yezo.",
+    "room": "Office Hours",
+    "stakeholders_override": "BO21+; BO16+; BO05+; BO09+; BO23-; BO06-",
+    "case_for": "A small maker in Eniwa cannot afford two inspections, and one shared approval would let Yezo build the machines that its hospitals now import.",
+    "case_against": "Public loans for clean factories would favor a few firms, and a shared approval ties Yezo's hospitals to an inspector they cannot summon.",
+    "who_gains": "Device makers, hospitals, engineers and towns that would host the plants.",
+    "who_pays": "Taxpayers who back the loans, and neighbors of the new factories.",
+    "positions": [
+      {
+        "party_id": "PT01",
+        "disposition": "Supportive"
+      },
+      {
+        "party_id": "PT02",
+        "disposition": "Neutral"
+      },
+      {
+        "party_id": "PT03",
+        "disposition": "Supportive"
+      },
+      {
+        "party_id": "PT04",
+        "disposition": "Supportive"
+      },
+      {
+        "party_id": "PT05",
+        "disposition": "Neutral"
+      },
+      {
+        "party_id": "PT06",
+        "disposition": "Neutral"
+      }
+    ]
   }
 ]

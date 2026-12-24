@@ -726,7 +726,7 @@ static func _visitors_for(level_id: String, stage_id: String, slot: int, count: 
 	var eligible := prefer_here(everyone, maxi(count, 1) + 1)
 	var pinned := _resolve_visitor_pin(level_id, stage_id, slot)
 	if pinned.is_empty():
-		pinned = _visitor_with_a_question_on(str(DataDB.get_floor_vote(level_id).get("bill_id", "")), everyone)
+		pinned = _visitor_with_a_question_on(str(DataDB.get_level_subject(level_id).get("bill_id", "")), everyone)
 
 	if count <= 1:
 		if not pinned.is_empty():
@@ -765,7 +765,7 @@ static func _visitor_with_a_question_on(bill_id: String, eligible: Array) -> Dic
 ## does not crash over it, the same way a committee with an empty roster
 ## does not crash — OfficeHoursEngine reports the real problem instead).
 static func _question_for_visitor(visitor_id: String, level_id: String = "") -> Dictionary:
-	var bill_id := str(DataDB.get_floor_vote(level_id).get("bill_id", ""))
+	var bill_id := str(DataDB.get_level_subject(level_id).get("bill_id", ""))   # a bill, or a topic (2026-12-24)
 	var questions := DataDB.get_questions_for_visitor(visitor_id, bill_id)
 	if questions.is_empty():
 		return {}

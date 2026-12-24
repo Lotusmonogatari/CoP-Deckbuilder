@@ -237,7 +237,7 @@ func _ready() -> void:
 		"mode": _travel_mode_for_strip, "set_mode": _set_strip_mode, "confirm": _show_travel, "go": _start_trip,
 		"flights": func(look: Dictionary) -> Array[Control]: return _trips.station_cards(look)})
 	_trips = TripController.new()
-	_trips.setup(self, _week_cost_rows, _play_flight, _on_landed)
+	_trips.setup(self, _week_cost_rows, _play_flight, _on_landed, _on_waited)
 	_build_menus()
 	_build_record()
 	_build_cosmetics()
@@ -1277,6 +1277,12 @@ func _on_landed(result: Dictionary) -> void:
 	_open_new_week(result)
 
 
+## The hours passed up to a scene that was waiting in the city: the Office is drawn again, and the scene opens.
+func _on_waited() -> void:
+	SaveManager.autosave()
+	_build()
+
+
 ## The new week's report, over the Office drawn again.
 func _open_new_week(result: Dictionary) -> void:
 	SaveManager.autosave()
@@ -1794,6 +1800,8 @@ func _add_event_note(rows: Array[Control], event: Dictionary, scene: Dictionary)
 	# set by the calendar.
 	if not scene.is_empty():
 		var scene_note := Text.say("event.scene_note_mandatory") if DecisionScenes.is_mandatory(scene) else Text.say("event.scene_note_optional")
+		if Offices.is_abroad(DecisionScenes.office(scene)):
+			scene_note = Text.say("event.scene_note_abroad", {"place": TravelText.place_name(DecisionScenes.office(scene))})   # it waits for a trip there
 		if CampaignMoments.is_random(scene):
 			scene_note = Text.say("campaign.moment_note")   # a Random Campaign Moment! comes on its own, not on a date
 		rows.append(UiKit.line(scene_note, "SmallLabel"))
@@ -5746,6 +5754,7 @@ func _show_briefing() -> void:
 		"travel_mode": _travel_mode,
 		"travel_options": RunOffices.level_travel_options(GameState, _chosen_level),
 		"room_tips": _room_tips(expanded),
+		"bar_lines": InternationalModel.briefing_lines(expanded),
 	}
 	_briefing_panel.open_brief(LevelBriefing.build(expanded, GameState.difficulty, DataDB.balance_base, context))
 

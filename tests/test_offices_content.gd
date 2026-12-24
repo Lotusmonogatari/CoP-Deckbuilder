@@ -29,24 +29,32 @@ func _context(office: String) -> Dictionary:
 
 func test_the_events_are_tagged() -> void:
 	var counts := {"Capitol": 0, "District": 0, "Either": 0}
+	var abroad := 0
 	for event: Dictionary in DataDB.events:
-		counts[Offices.normalize(event.get("location"))] += 1
 		assert_true(event.get("location") != null, "%s has a Location" % event["event_id"])
+		if Offices.is_abroad(event.get("location")):
+			abroad += 1
+			continue
+		counts[Offices.normalize(event.get("location"))] += 1
 	# Content grows, so no tally is pinned: every office must have events, and the three tallies must cover every event.
 	assert_gt(counts["Capitol"], 0, "Capitol has events")
 	assert_gt(counts["District"], 0, "District has events")
 	assert_gt(counts["Either"], 0, "some events work in both offices")
-	assert_eq(counts["Capitol"] + counts["District"] + counts["Either"], DataDB.events.size(), "every event is tagged with one office")
+	assert_eq(counts["Capitol"] + counts["District"] + counts["Either"] + abroad, DataDB.events.size(), "every event is tagged with one office")
 	for n in range(95, 105):
 		assert_eq(Offices.normalize(RunScenes.get_event(GameState, "EV%d" % n).get("location")), Offices.CAPITOL, "EV%d is a Capitol event" % n)
 
 
 func test_the_visitors_and_notices_are_tagged() -> void:
 	var visitors := {"Capitol": 0, "District": 0, "Either": 0}
+	var abroad := 0
 	for visitor: Dictionary in DataDB.visitors:
+		if Offices.is_abroad(visitor.get("location")):
+			abroad += 1
+			continue
 		visitors[Offices.normalize(visitor.get("location"))] += 1
 	# No tally is pinned (Cameron, 2026-11-29): every visitor is tagged with exactly one office, and both offices have visitors.
-	assert_eq(visitors["Capitol"] + visitors["District"] + visitors["Either"], DataDB.visitors.size(), "every visitor is tagged with one office")
+	assert_eq(visitors["Capitol"] + visitors["District"] + visitors["Either"] + abroad, DataDB.visitors.size(), "every visitor is tagged with one office")
 	assert_gt(visitors["Capitol"], 0, "the Capitol office has visitors")
 	assert_gt(visitors["District"], 0, "the District office has visitors")
 	var greeting: Dictionary = {}

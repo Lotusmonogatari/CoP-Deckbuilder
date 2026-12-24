@@ -1676,5 +1676,163 @@
     ],
     "district_delta": null,
     "funds_delta": 2000
+  },
+  {
+    "venue_id": "VN15",
+    "milestone_id": "VM105",
+    "activity_id": "VA31",
+    "count": 1,
+    "result_text": "An usher teaches you the trick to the heavy door. You push where it says pull.",
+    "rewards": [
+      {
+        "target": "BO17",
+        "delta": 1
+      }
+    ],
+    "district_delta": null,
+    "funds_delta": null
+  },
+  {
+    "venue_id": "VN18",
+    "milestone_id": "VM106",
+    "activity_id": "VA33",
+    "count": 5,
+    "result_text": "A shoeshine vendor recognizes the pin and asks after the snow. The shine is free, and the forecast is not.",
+    "rewards": [
+      {
+        "target": "BO09",
+        "delta": 1
+      },
+      {
+        "target": "BO25",
+        "delta": 1
+      }
+    ],
+    "district_delta": null,
+    "funds_delta": null
+  },
+  {
+    "venue_id": "VN19",
+    "milestone_id": "VM107",
+    "activity_id": "VA35",
+    "count": 1,
+    "result_text": "A guard lets you stand where the light is best. The guard was a photographer once.",
+    "rewards": [
+      {
+        "target": "BO17",
+        "delta": 1
+      }
+    ],
+    "district_delta": null,
+    "funds_delta": null
+  },
+  {
+    "venue_id": "VN22",
+    "milestone_id": "VM108",
+    "activity_id": "VA37",
+    "count": 5,
+    "result_text": "The potato seller has picked out one that looks like you. You are told that it is a compliment.",
+    "rewards": [
+      {
+        "target": "BO10",
+        "delta": 2
+      }
+    ],
+    "district_delta": null,
+    "funds_delta": null
+  },
+  {
+    "venue_id": "VN23",
+    "milestone_id": "VM109",
+    "activity_id": "VA39",
+    "count": 1,
+    "result_text": "An usher tells you which seat has the best view of the shouting.",
+    "rewards": [
+      {
+        "target": "BO17",
+        "delta": 1
+      }
+    ],
+    "district_delta": null,
+    "funds_delta": null
+  },
+  {
+    "venue_id": "VN26",
+    "milestone_id": "VM110",
+    "activity_id": "VA41",
+    "count": 5,
+    "result_text": "The barista slides a coffee toward you before you have spoken, and then spends nine minutes telling you about a nephew.",
+    "rewards": [
+      {
+        "target": "BO25",
+        "delta": 2
+      }
+    ],
+    "district_delta": null,
+    "funds_delta": null
+  },
+  {
+    "venue_id": "VN27",
+    "milestone_id": "VM111",
+    "activity_id": "VA43",
+    "count": 1,
+    "result_text": "A clerk gives you a new pencil. The old one had been noted.",
+    "rewards": [
+      {
+        "target": "BO17",
+        "delta": 1
+      }
+    ],
+    "district_delta": null,
+    "funds_delta": null
+  },
+  {
+    "venue_id": "VN30",
+    "milestone_id": "VM112",
+    "activity_id": "VA45",
+    "count": 5,
+    "result_text": "The tea seller has set aside a tin with your name on it, spelled in a way that you rather prefer.",
+    "rewards": [
+      {
+        "target": "BO25",
+        "delta": 1
+      },
+      {
+        "target": "BO26",
+        "delta": 1
+      }
+    ],
+    "district_delta": null,
+    "funds_delta": null
+  },
+  {
+    "venue_id": "VN31",
+    "milestone_id": "VM113",
+    "activity_id": "VA47",
+    "count": 1,
+    "result_text": "A clerk corrects the time on your watch, gently, by four minutes.",
+    "rewards": [
+      {
+        "target": "BO17",
+        "delta": 1
+      }
+    ],
+    "district_delta": null,
+    "funds_delta": null
+  },
+  {
+    "venue_id": "VN34",
+    "milestone_id": "VM114",
+    "activity_id": "VA49",
+    "count": 5,
+    "result_text": "The noodle cook starts your order when you come through the door. You had been thinking of trying something else.",
+    "rewards": [
+      {
+        "target": "BO25",
+        "delta": 2
+      }
+    ],
+    "district_delta": null,
+    "funds_delta": null
   }
 ]

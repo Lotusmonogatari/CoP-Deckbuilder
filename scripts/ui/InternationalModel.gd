@@ -89,6 +89,7 @@ static func history_line(entry: Dictionary) -> Dictionary:
 	match str(entry["why"]):
 		RunBars.WHY_MOMENT: reason = NewWeekReportView.moment_title(str(entry["id"]))
 		RunBars.WHY_VENUE: reason = str(RunVenues.venue_activity(GameState, str(entry["id"])).get("name", ""))
+		RunBars.WHY_EVENT: reason = str(RunScenes.get_event(GameState, str(entry["id"])).get("title", ""))
 		RunBars.WHY_TOPIC: reason = Text.say("bars.why_topic", {"topic": str(DataDB.get_subject(str(entry["id"])).get("bill_name", ""))})
 	return {"text": reason, "change": int(entry["change"]), "value": int(entry["value"])}
 
@@ -112,3 +113,14 @@ static func city_of(bar_id: String) -> String:
 				if str(region["region_id"]) == str(link["region_id"]):
 					return str(region["city"])
 	return ""
+
+
+## The briefing's lines for a level about another country: how far winning every room moves its bar, for each side.
+static func briefing_lines(level: Dictionary) -> Array[String]:
+	var lines: Array[String] = []
+	var for_it := RunBars.level_effects(GameState, level, "Support")
+	var against := RunBars.level_effects(GameState, level, "Oppose")
+	for bar_id: String in for_it:
+		lines.append(Text.say("briefing.bar_effect", {"bar": str(AlignmentBars.find(DataDB.bars, bar_id).get("name", bar_id)),
+			"support": "%+d" % int(for_it[bar_id]), "oppose": "%+d" % int(against.get(bar_id, 0))}))
+	return lines

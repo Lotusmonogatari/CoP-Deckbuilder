@@ -4,7 +4,7 @@ extends GutTest
 ## team was asked to write the topic cues per side.
 
 var _saved_rows: Array
-const TOPIC := "TP99"
+const TOPIC := "TP_TEST"   # never a real topic, so only the rows added here answer
 
 
 func before_each() -> void:

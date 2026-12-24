@@ -89,6 +89,9 @@ func fill_text(template: String, values: Dictionary) -> String:
 func _fill(template: String, values: Dictionary, key: String) -> String:
 	var filled := template
 	for name: String in values.keys():
+		# A name that ends in a period ("Washington, D.C.") closes its sentence by itself.
+		if _shown(name, values[name]).ends_with(".") and not _shown(name, values[name]).ends_with(".."):
+			filled = filled.replace("{%s}." % name, "{%s}" % name)
 		filled = filled.replace("{%s}" % name, _shown(name, values[name]))
 		if filled.contains("{the %s}" % name):
 			filled = filled.replace("{the %s}" % name, with_the(_shown(name, values[name])))

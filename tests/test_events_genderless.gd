@@ -11,18 +11,42 @@ const CAMERON_ALLOWED_LINES := ["VL044"]
 const FORBIDDEN := "\\b(he|she|his|him|himself|herself|her|hers|man|men|woman|women|boy|girl|gentleman|lady|madam|wife|husband|grandson|granddaughter|grandmother|grandfather)\\b"
 
 
+## The words a trip's story may use for the city's own liaison, who is named in it: { event_id: the forbidden list without that person's
+## pronouns }. The other people in the story are unnamed, so every other gendered word still fails.
+func _stories_about_a_liaison() -> Dictionary:
+	var out := {}
+	for landing: Dictionary in DataDB.decision_scenes:
+		if not DecisionScenes.is_landing(landing):
+			continue
+		var liaison := DataDB.get_opponent(str(landing.get("speaker", "")))
+		var own := "(she|her|hers|herself)" if str(liaison.get("gender", "")) == "F" else "(he|his|him|himself)"
+		var left := RegEx.create_from_string("\\b%s\\b" % own)
+		var words := Array(FORBIDDEN.trim_prefix("\\b(").trim_suffix(")\\b").split("|")).filter(func(word: String) -> bool: return left.search(word) == null)
+		var rule := RegEx.create_from_string("(?i)\\b(%s)\\b" % "|".join(words))
+		for scene: Dictionary in DataDB.decision_scenes:
+			var top := scene
+			while DecisionScenes.is_follow_up(top):
+				top = DecisionScenes.find(DataDB.decision_scenes, str(top["follows"]))
+			if top == landing:
+				out[str(scene["event_id"])] = rule
+	return out
+
+
 func test_event_text_about_unnamed_people_has_no_gendered_words() -> void:
-	var rx := RegEx.create_from_string("(?i)" + FORBIDDEN)
+	var every := RegEx.create_from_string("(?i)" + FORBIDDEN)
+	var stories := _stories_about_a_liaison()
 	var bad: Array[String] = []
 	for table: Array in [DataDB.events, DataDB.event_choices, DataDB.event_options]:
 		for row: Dictionary in table:
 			var event_id := str(row.get("event_id", ""))
 			if NAMED.has(event_id):
 				continue
+			var rx: RegEx = stories.get(event_id, every)
 			for field: String in ["title", "flavor", "choice_text", "result_text", "promise_kept_text", "decline_text"]:
 				var text: Variant = row.get(field)
 				if text != null and rx.search(str(text)) != null:
 					bad.append("%s %s: %s" % [event_id, field, str(text).left(70)])
+	var rx := every
 	# The same rule for the Office notices and the venue lines (the people in them are not named either).
 	for row: Dictionary in DataDB.office_notices:
 		if rx.search(str(row.get("text_en", ""))) != null:

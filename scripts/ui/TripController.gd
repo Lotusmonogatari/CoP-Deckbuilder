@@ -10,15 +10,18 @@ var _payment_rows: Callable
 var _play: Callable
 ## Called with what the settled week reported, once the player has landed.
 var _landed: Callable
+## Called when the player chose to go on to a scene that waits in the city instead of flying home.
+var _waited: Callable
 ## The region the card is about; "" for the flight home.
 var _region_id := ""
 
 
-func setup(office: Control, payment_rows: Callable, play: Callable, landed: Callable) -> void:
+func setup(office: Control, payment_rows: Callable, play: Callable, landed: Callable, waited: Callable) -> void:
 	name = "TripController"
 	_payment_rows = payment_rows
 	_play = play
 	_landed = landed
+	_waited = waited
 	office.add_child(self)
 	_panel = Overlay.new()
 	_panel.name = "TripPanel"
@@ -55,6 +58,13 @@ func ask_home() -> void:
 	var body: Array[Control] = []
 	if not refusal.is_empty():
 		body.append(_line("TripRefusal", refusal, true))
+	# Someone still expects the player here: the card leads there first, so a trip's story is never skipped by leaving early.
+	var waiting := RunTrips.waiting_here(GameState)
+	if refusal.is_empty() and not waiting.is_empty():
+		var date := WeekCalendar.date_label(int(waiting["day"]))
+		body.append(_line("TripWaiting", Text.say("trip.home_waiting", {"title": str(waiting["title"]), "date": date}), true))
+		_open(Text.say("trip.home_title"), body, Text.say("trip.home_wait", {"date": date}), true)
+		return
 	var left := 0 if RunCalendar.in_weekend(GameState) else RunCalendar.work_hours_left(GameState)
 	if left > 0:
 		body.append(_line("TripUnused", Text.say("trip.home_unused", {"count": left}), true))
@@ -119,6 +129,10 @@ func _open(title: String, body: Array[Control], confirm: String, allowed: bool) 
 func _fly() -> void:
 	var out := not _region_id.is_empty()
 	if not (RunTrips.fly_refusal(GameState, _region_id) if out else RunTrips.home_refusal(GameState)).is_empty():
+		return
+	if not out and not RunTrips.waiting_here(GameState).is_empty():
+		RunTrips.go_on_to_waiting(GameState)
+		_waited.call()
 		return
 	var words := Text.say("trip.flying", {"city": str(RunTrips.region(_region_id).get("city", ""))}) if out else Text.say("trip.flying_home")
 	_play.call(words, func() -> void:

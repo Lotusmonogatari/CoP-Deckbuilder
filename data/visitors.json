@@ -251,7 +251,9 @@
       "ST371",
       "ST669",
       "ST673",
-      "ST677"
+      "ST677",
+      "ST810",
+      "ST832"
     ],
     "reward": [
       {
@@ -747,7 +749,8 @@
       "ST275",
       "ST276",
       "ST281",
-      "ST282"
+      "ST282",
+      "ST868"
     ],
     "reward": [
       {
@@ -1390,7 +1393,8 @@
       "ST275",
       "ST276",
       "ST281",
-      "ST282"
+      "ST282",
+      "ST832"
     ],
     "reward": [
       {
@@ -2211,7 +2215,8 @@
     "title": "Village Doctor",
     "stages": [
       "ST102",
-      "ST665"
+      "ST665",
+      "ST868"
     ],
     "reward": [
       {
@@ -2246,7 +2251,8 @@
     "romaji": "Kuramoto Nao",
     "title": "Software Engineer",
     "stages": [
-      "ST103"
+      "ST103",
+      "ST832"
     ],
     "reward": [
       {
@@ -2351,7 +2357,8 @@
     "romaji": "Tachibana Ryo",
     "title": "Factory Owner",
     "stages": [
-      "ST106"
+      "ST106",
+      "ST810"
     ],
     "reward": [
       {
@@ -2424,7 +2431,8 @@
     "stages": [
       "ST108",
       "ST342",
-      "ST404"
+      "ST404",
+      "ST850"
     ],
     "reward": [
       {
@@ -2526,7 +2534,8 @@
     "romaji": "Kitahara Yuna",
     "title": "Customs Officer",
     "stages": [
-      "ST111"
+      "ST111",
+      "ST850"
     ],
     "reward": [
       {
@@ -2773,7 +2782,8 @@
     "romaji": "Aoyagi Mitsuru",
     "title": "Station Master",
     "stages": [
-      "ST118"
+      "ST118",
+      "ST832"
     ],
     "reward": [
       {
@@ -2951,7 +2961,8 @@
     "title": "Coastal Care Chief",
     "stages": [
       "ST153",
-      "ST665"
+      "ST665",
+      "ST796"
     ],
     "reward": [
       {
@@ -4093,7 +4104,8 @@
       "ST265",
       "ST266",
       "ST279",
-      "ST280"
+      "ST280",
+      "ST810"
     ],
     "reward": [
       {
@@ -4563,7 +4575,8 @@
     "title": "Salmon Fisher",
     "stages": [
       "ST265",
-      "ST419"
+      "ST419",
+      "ST850"
     ],
     "reward": [
       {
@@ -5334,7 +5347,8 @@
     "stages": [
       "ST267",
       "ST277",
-      "ST278"
+      "ST278",
+      "ST796"
     ],
     "reward": [
       {
@@ -5537,7 +5551,9 @@
       "ST283",
       "ST284",
       "ST665",
-      "ST677"
+      "ST677",
+      "ST796",
+      "ST868"
     ],
     "reward": [
       {
@@ -6436,7 +6452,8 @@
       "ST287",
       "ST288",
       "ST424",
-      "ST435"
+      "ST435",
+      "ST850"
     ],
     "reward": [
       {
@@ -6847,7 +6864,8 @@
       "ST280",
       "ST283",
       "ST284",
-      "ST285"
+      "ST285",
+      "ST810"
     ],
     "reward": [
       {
@@ -6966,7 +6984,8 @@
     "stages": [
       "ST268",
       "ST283",
-      "ST284"
+      "ST284",
+      "ST796"
     ],
     "reward": [
       {
@@ -8429,7 +8448,7 @@
   {
     "visitor_id": "DI39",
     "name_en": "Kana Higuchi",
-    "name_jp": null,
+    "name_jp": "樋口佳奈",
     "romaji": "Higuchi Kana",
     "title": "Secretary, Yezo Artisans Guild",
     "stages": [
@@ -8503,7 +8522,7 @@
   {
     "visitor_id": "DI42",
     "name_en": "Tadao and Fumiko Nishida",
-    "name_jp": null,
+    "name_jp": "西田忠雄・文子",
     "romaji": "Nishida Tadao and Fumiko",
     "title": "Retirees",
     "stages": [
@@ -8575,7 +8594,7 @@
   {
     "visitor_id": "DI43",
     "name_en": "Emily Carter",
-    "name_jp": null,
+    "name_jp": "エミリー・カーター",
     "romaji": "Emirī Kātā",
     "title": "Tourist",
     "stages": [
@@ -8645,7 +8664,7 @@
   {
     "visitor_id": "DI45",
     "name_en": "Rera Kawakami",
-    "name_jp": null,
+    "name_jp": "川上レラ",
     "romaji": "Kawakami Rera",
     "title": "Apprentice, Ainu Wood Carving Studio",
     "stages": [
@@ -8715,7 +8734,7 @@
   {
     "visitor_id": "DI46",
     "name_en": "Mizuki Noguchi",
-    "name_jp": null,
+    "name_jp": "野口瑞希",
     "romaji": "Noguchi Mizuki",
     "title": "Sign Holder, Yakiniku Kitaguma",
     "stages": [
@@ -8784,7 +8803,7 @@
   {
     "visitor_id": "DI47",
     "name_en": "Daigo Hasegawa",
-    "name_jp": null,
+    "name_jp": "長谷川大吾",
     "romaji": "Hasegawa Daigo",
     "title": "Sign Holder, Yakiniku Kitaguma",
     "stages": [
@@ -8853,7 +8872,7 @@
   {
     "visitor_id": "DI49",
     "name_en": "Tomio Ishida",
-    "name_jp": null,
+    "name_jp": "石田富雄",
     "romaji": "Ishida Tomio",
     "title": "Owner, Ishida Tofu Shop",
     "stages": [
@@ -8923,7 +8942,7 @@
   {
     "visitor_id": "DI50",
     "name_en": "Sachiko Wakabayashi",
-    "name_jp": null,
+    "name_jp": "若林幸子",
     "romaji": "Wakabayashi Sachiko",
     "title": "Owner, Wakabayashi Dry Goods",
     "stages": [
@@ -8993,7 +9012,7 @@
   {
     "visitor_id": "DI66",
     "name_en": "Hinako Kondo",
-    "name_jp": null,
+    "name_jp": "近藤陽菜子",
     "romaji": "Kondo Hinako",
     "title": "Student, Teine High School",
     "stages": [
@@ -9063,7 +9082,7 @@
   {
     "visitor_id": "DI72",
     "name_en": "Kaito Hirota",
-    "name_jp": null,
+    "name_jp": "広田海斗",
     "romaji": "Hirota Kaito",
     "title": "Student, Teine High School",
     "stages": [
@@ -9133,7 +9152,7 @@
   {
     "visitor_id": "DI73",
     "name_en": "Chinatsu Abe",
-    "name_jp": null,
+    "name_jp": "阿部千夏",
     "romaji": "Abe Chinatsu",
     "title": "Reporter, Sapporo Broadcasting Center",
     "stages": [
@@ -9203,7 +9222,7 @@
   {
     "visitor_id": "DI74",
     "name_en": "Toshie Baba",
-    "name_jp": null,
+    "name_jp": "馬場トシ江",
     "romaji": "Baba Toshie",
     "title": "Unemployed",
     "stages": [
@@ -9269,7 +9288,7 @@
   {
     "visitor_id": "DI76",
     "name_en": "Saburo Kajiwara",
-    "name_jp": null,
+    "name_jp": "梶原三郎",
     "romaji": "Kajiwara Saburo",
     "title": "Unemployed",
     "stages": [
@@ -9335,7 +9354,7 @@
   {
     "visitor_id": "CA50",
     "name_en": "Natsuki Kawamura",
-    "name_jp": null,
+    "name_jp": "川村夏希",
     "romaji": "Kawamura Natsuki",
     "title": "Personal Trainer",
     "stages": [
@@ -9405,7 +9424,7 @@
   {
     "visitor_id": "CA51",
     "name_en": "Dai Kurosu",
-    "name_jp": null,
+    "name_jp": "黒須大",
     "romaji": "Kurosu Dai",
     "title": "Fitness Influencer",
     "stages": [
@@ -9475,7 +9494,7 @@
   {
     "visitor_id": "CA52",
     "name_en": "Niamh Gallagher",
-    "name_jp": null,
+    "name_jp": "ニーヴ・ギャラガー",
     "romaji": "Nīvu Gyaragā",
     "title": "Tourist",
     "stages": [
@@ -9544,7 +9563,7 @@
   {
     "visitor_id": "CA60",
     "name_en": "Shu Amano",
-    "name_jp": null,
+    "name_jp": "天野周",
     "romaji": "Amano Shu",
     "title": "Lifestyle Blogger",
     "stages": [
@@ -9614,7 +9633,7 @@
   {
     "visitor_id": "CA74",
     "name_en": "Jackson Rowe",
-    "name_jp": null,
+    "name_jp": "ジャクソン・ロウ",
     "romaji": "Jakuson Rō",
     "title": "Creator, Fr33dom Win$ BlockCoin$",
     "stages": [
@@ -9680,7 +9699,7 @@
   {
     "visitor_id": "CA79",
     "name_en": "Erina Sawada",
-    "name_jp": null,
+    "name_jp": "澤田恵里奈",
     "romaji": "Sawada Erina",
     "title": "Clinical Researcher",
     "stages": [
@@ -9750,7 +9769,7 @@
   {
     "visitor_id": "CA80",
     "name_en": "Naoyuki Nomura",
-    "name_jp": null,
+    "name_jp": "野村直之",
     "romaji": "Nomura Naoyuki",
     "title": "Clinical Researcher",
     "stages": [
@@ -9820,7 +9839,7 @@
   {
     "visitor_id": "CA88",
     "name_en": "Katsumi and Tatsuo Yamauchi",
-    "name_jp": null,
+    "name_jp": "山内勝美・辰男",
     "romaji": "Yamauchi Katsumi and Tatsuo",
     "title": "Recent Retirees",
     "stages": [
@@ -9888,7 +9907,7 @@
   {
     "visitor_id": "CA91",
     "name_en": "Genzō Kurokawa",
-    "name_jp": null,
+    "name_jp": "黒川源三",
     "romaji": "Kurokawa Genzō",
     "title": "Chair, Our Traditional Society",
     "stages": [
@@ -10090,7 +10109,8 @@
       "ST371",
       "ST119",
       "ST181",
-      "ST267"
+      "ST267",
+      "ST868"
     ],
     "reward": [
       {
@@ -10109,5 +10129,125 @@
     ],
     "location": "Either",
     "gender": "M"
+  },
+  {
+    "visitor_id": "VI200",
+    "name_en": "Megan Alvarado",
+    "name_jp": "ミーガン・アルバラード",
+    "romaji": "Mīgan Arubarādo",
+    "title": "Senior Liaison, Government of the USA",
+    "stages": [
+      "ST796"
+    ],
+    "reward": [
+      {
+        "target": "BO17",
+        "delta": 1
+      }
+    ],
+    "penalty": [
+      {
+        "target": "BO17",
+        "delta": -1
+      }
+    ],
+    "location": "Washington, D.C.",
+    "gender": "F"
+  },
+  {
+    "visitor_id": "VI201",
+    "name_en": "Diego Huamán Salazar",
+    "name_jp": "ディエゴ・ワマン・サラサール",
+    "romaji": "Diego Waman Sarasāru",
+    "title": "Senior Liaison, Government of Peru",
+    "stages": [
+      "ST810"
+    ],
+    "reward": [
+      {
+        "target": "BO17",
+        "delta": 1
+      }
+    ],
+    "penalty": [
+      {
+        "target": "BO17",
+        "delta": -1
+      }
+    ],
+    "location": "Lima",
+    "gender": "M"
+  },
+  {
+    "visitor_id": "VI202",
+    "name_en": "Giulia Ferrante",
+    "name_jp": "ジュリア・フェッランテ",
+    "romaji": "Juria Ferrante",
+    "title": "Senior Liaison, Government of Italy",
+    "stages": [
+      "ST832"
+    ],
+    "reward": [
+      {
+        "target": "BO17",
+        "delta": 1
+      }
+    ],
+    "penalty": [
+      {
+        "target": "BO17",
+        "delta": -1
+      }
+    ],
+    "location": "Rome",
+    "gender": "F"
+  },
+  {
+    "visitor_id": "VI203",
+    "name_en": "Lin Yuxuan",
+    "name_jp": "林宇軒",
+    "romaji": "Lin Yuxuan (Mandarin); Rin Uken (Japanese reading)",
+    "title": "Senior Liaison, Government of China",
+    "stages": [
+      "ST850"
+    ],
+    "reward": [
+      {
+        "target": "BO17",
+        "delta": 1
+      }
+    ],
+    "penalty": [
+      {
+        "target": "BO17",
+        "delta": -1
+      }
+    ],
+    "location": "Beijing",
+    "gender": "M"
+  },
+  {
+    "visitor_id": "VI204",
+    "name_en": "Adeline Teo",
+    "name_jp": "アデリン・テオ",
+    "romaji": "Aderin Teo",
+    "title": "Senior Liaison, Government of Singapore",
+    "stages": [
+      "ST868"
+    ],
+    "reward": [
+      {
+        "target": "BO17",
+        "delta": 1
+      }
+    ],
+    "penalty": [
+      {
+        "target": "BO17",
+        "delta": -1
+      }
+    ],
+    "location": "Singapore",
+    "gender": "F"
   }
 ]

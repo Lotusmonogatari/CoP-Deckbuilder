@@ -2648,5 +2648,80 @@
     "level_id": "LV217",
     "role": "District Representative",
     "cue_text": "Hospital cleaners in the district sign a new contract every season. Hear their side before the floor does."
+  },
+  {
+    "level_id": "LV237",
+    "role": "Policy Research Assistant",
+    "cue_text": "The people of Misawa will ask about the noise first. Answer that before the treaty."
+  },
+  {
+    "level_id": "LV238",
+    "role": "Policy Research Assistant",
+    "cue_text": "Every question will really be about China. Say so early and calmly."
+  },
+  {
+    "level_id": "LV239",
+    "role": "Policy Research Assistant",
+    "cue_text": "Listen to the patients before the makers. They will be sitting in the same row."
+  },
+  {
+    "level_id": "LV244",
+    "role": "Policy Research Assistant",
+    "cue_text": "One visitor has brought a bottle of river water. Do not drink it, and do not ignore it."
+  },
+  {
+    "level_id": "LV245",
+    "role": "Policy Research Assistant",
+    "cue_text": "Have the sailing time ready, in days. It is the only number they will repeat."
+  },
+  {
+    "level_id": "LV246",
+    "role": "Policy Research Assistant",
+    "cue_text": "Every reporter here has seen a page of that notebook, or knows a person who has."
+  },
+  {
+    "level_id": "LV251",
+    "role": "Policy Research Assistant",
+    "cue_text": "Taste everything before you speak. They will be watching your face."
+  },
+  {
+    "level_id": "LV252",
+    "role": "Policy Research Assistant",
+    "cue_text": "Ask who cuts the grass. It is the question that decides whether these places last."
+  },
+  {
+    "level_id": "LV253",
+    "role": "Policy Research Assistant",
+    "cue_text": "They will draw on the tablecloth. Keep the tablecloth."
+  },
+  {
+    "level_id": "LV258",
+    "role": "Policy Research Assistant",
+    "cue_text": "Ask who pays if a shipment is late. The answer is on the last page."
+  },
+  {
+    "level_id": "LV259",
+    "role": "Policy Research Assistant",
+    "cue_text": "Hold up the washing machine part. It will be the only thing in the hall that anyone understands."
+  },
+  {
+    "level_id": "LV260",
+    "role": "Policy Research Assistant",
+    "cue_text": "They will say shadow fleet. Ask them which harbor and which month."
+  },
+  {
+    "level_id": "LV265",
+    "role": "Policy Research Assistant",
+    "cue_text": "Do not promise that you have nothing to hide. Promise that you would open the door."
+  },
+  {
+    "level_id": "LV266",
+    "role": "Policy Research Assistant",
+    "cue_text": "Ask what a customer does when the telephone breaks. Then ask about when the branch closes."
+  },
+  {
+    "level_id": "LV267",
+    "role": "Policy Research Assistant",
+    "cue_text": "Ask to see the pump. They have carried it a long way."
   }
 ]

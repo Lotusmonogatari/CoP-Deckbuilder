@@ -88,6 +88,21 @@ static func has_after_law(scene: Dictionary) -> bool:
 	return not LawGate.parse(scene.get("after_law")).is_empty()
 
 
+## True for a scene that opens on the day the player lands abroad (2026-12-24): its Office is a city of the Regions tab, and it names no
+## day, no earlier scene and no law. The player chooses the week by flying, so the landing is its day.
+static func is_landing(scene: Dictionary) -> bool:
+	return Offices.is_abroad(office(scene)) and not is_follow_up(scene) and not has_after_law(scene) and scene.get("opens") == null
+
+
+## The landing scene of `city` that has not been answered yet, or {}.
+static func landing_scene(scenes: Array, log: Dictionary, city: String) -> Dictionary:
+	for scene: Variant in scenes:
+		if scene is Dictionary and is_landing(scene as Dictionary) and office(scene as Dictionary) == city \
+				and not log.has(str((scene as Dictionary).get("scene_id", ""))):
+			return scene as Dictionary
+	return {}
+
+
 ## The scene IDs an earlier scene's choice has to be one of, for a follow-up to come; [] means any choice.
 static func follow_if(scene: Dictionary) -> Array[String]:
 	var out: Array[String] = []

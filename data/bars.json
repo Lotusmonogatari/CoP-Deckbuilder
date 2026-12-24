@@ -21,7 +21,7 @@
     "drift_min": -3,
     "drift_max": 3,
     "band_set": "BS01",
-    "active": "No (prepared)"
+    "active": "Yes"
   },
   {
     "bar_id": "BR03",
@@ -33,7 +33,7 @@
     "drift_min": -3,
     "drift_max": 3,
     "band_set": "BS01",
-    "active": "No (prepared)"
+    "active": "Yes"
   },
   {
     "bar_id": "BR04",
@@ -45,7 +45,7 @@
     "drift_min": -3,
     "drift_max": 3,
     "band_set": "BS01",
-    "active": "No (prepared)"
+    "active": "Yes"
   },
   {
     "bar_id": "BR05",
@@ -57,7 +57,7 @@
     "drift_min": -3,
     "drift_max": 3,
     "band_set": "BS01",
-    "active": "No (prepared)"
+    "active": "Yes"
   },
   {
     "bar_id": "BR06",
@@ -69,6 +69,6 @@
     "drift_min": -3,
     "drift_max": 3,
     "band_set": "BS01",
-    "active": "No (prepared)"
+    "active": "Yes"
   }
 ]

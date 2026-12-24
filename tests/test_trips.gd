@@ -151,8 +151,9 @@ func test_the_market_sells_the_ticket_from_its_day_and_never_the_gifts() -> void
 		assert_false(RunTrips.market_sells(GameState, item), str(item["item_id"]))
 		assert_ne(str(item["item_id"]), str(ticket["item_id"]))
 	for item: Dictionary in DataDB.shop:
-		if item.get("travel_mode") == "region" and str(item["item_id"]) != str(ticket["item_id"]):
-			assert_false(RunTrips.market_sells(GameState, item), "no flights there yet: " + str(item["item_id"]))
+		if item.get("travel_mode") == "region":
+			assert_eq(RunTrips.market_sells(GameState, item), RunTrips.tickets_on_sale(GameState, RunTrips.region(str(item["region_id"]))),
+				"on sale only for a city with flights, from its day: " + str(item["item_id"]))
 
 
 func test_a_visit_counts_toward_its_milestones() -> void:
@@ -162,7 +163,10 @@ func test_a_visit_counts_toward_its_milestones() -> void:
 		var first := DataDB.venue_milestones.filter(func(m: Dictionary) -> bool: return str(m["activity_id"]) == str(activity["activity_id"]) and int(m["count"]) == 1)
 		if first.is_empty():
 			continue
-		if Offices.is_abroad(RunVenues.venue_row(GameState, str(activity["venue_id"])).get("zone")):
+		var zone := str(RunVenues.venue_row(GameState, str(activity["venue_id"])).get("zone"))
+		if Offices.is_abroad(zone):
+			_region = RunTrips.active_regions().filter(func(row: Dictionary) -> bool: return str(row["zone"]) == zone)[0]
+			GameState.start_new_run(str(DataDB.protagonists[0]["player_id"]))
 			_fly()
 		else:
 			GameState.start_new_run(str(DataDB.protagonists[0]["player_id"]))
@@ -205,3 +209,100 @@ func test_a_trip_survives_saving() -> void:
 	GameState.start_new_run(str(DataDB.protagonists[0]["player_id"]))
 	GameState.load_save(saved)
 	assert_eq(GameState.office_location, str(_region["zone"]))
+
+
+# --- Scenes on a trip (2026-12-24): one meets the player on the first landing, the rest follow it, there and at home. ----------------
+
+## A city whose trip has a story, and its first scene.
+func _story() -> Dictionary:
+	for row: Dictionary in RunTrips.active_regions():
+		var scene := DecisionScenes.landing_scene(DataDB.decision_scenes, {}, str(row["zone"]))
+		if not scene.is_empty():
+			return {"region": row, "scene": scene}
+	return {}
+
+
+func _land_in_story() -> Dictionary:
+	var story := _story()
+	_region = story["region"]
+	_fly()
+	return story["scene"]
+
+
+func _answer(event_id: String) -> void:
+	assert_true(bool(RunEvents.apply_event_choice(GameState, event_id, "A")["ok"]), event_id)
+
+
+func test_a_scene_meets_the_player_on_the_first_landing_only() -> void:
+	var scene := _land_in_story()
+	assert_eq(RunScenes.due_dated_event(GameState), str(scene["event_id"]), "it opens on the day of the landing")
+	_answer(str(scene["event_id"]))
+	assert_ne(RunScenes.due_dated_event(GameState), str(scene["event_id"]))
+	GameState.office_location = Offices.CAPITOL
+	GameState.office_location = str(_region["zone"])
+	assert_ne(RunScenes.due_dated_event(GameState), str(scene["event_id"]), "and never again on a later visit")
+
+
+func test_a_landing_scene_never_opens_at_home() -> void:
+	_story()
+	var home := RunScenes.due_dated_event(GameState)
+	for scene: Dictionary in DataDB.decision_scenes:
+		if DecisionScenes.is_landing(scene):
+			assert_ne(home, str(scene["event_id"]))
+
+
+func test_the_way_home_leads_past_every_scene_that_waits_in_the_city() -> void:
+	var first := _land_in_story()
+	_answer(str(first["event_id"]))
+	var met := 0
+	while not RunTrips.waiting_here(GameState).is_empty() and met < 10:
+		RunTrips.go_on_to_waiting(GameState)
+		var due := RunScenes.due_dated_event(GameState)
+		assert_ne(due, "", "the scene opens once its day has come")
+		assert_false(RunCalendar.in_weekend(GameState))
+		_answer(due)
+		met += 1
+	assert_gt(met, 0, "the story goes on during the week")
+	RunTrips.fly_home(GameState)
+	var home := RunScenes.due_dated_event(GameState)
+	assert_ne(home, "", "and it is waiting on the Monday at home")
+	assert_eq(Offices.normalize(DecisionScenes.office(DecisionScenes.of_event(DataDB.decision_scenes, home))), Offices.CAPITOL)
+
+
+func test_a_choice_on_a_trip_moves_the_bar_and_is_remembered() -> void:
+	_land_in_story()
+	for choice: Dictionary in DataDB.event_choices:
+		if not (choice.get("bar_effects") is Array):
+			continue
+		var bar_id := str((choice["bar_effects"] as Array)[0]["target"])
+		if not RunBars.is_open(GameState, bar_id):
+			assert_true(RunBars.on_event_choice(GameState, choice).is_empty(), "a bar that has not begun stays where it is")
+			continue
+		var before := RunBars.value_of(GameState, bar_id)
+		assert_eq(RunBars.on_event_choice(GameState, choice).size(), 1)
+		assert_eq(RunBars.value_of(GameState, bar_id) - before, int((choice["bar_effects"] as Array)[0]["delta"]))
+		assert_ne(str(InternationalModel.history_line(RunBars.history_of(GameState, bar_id)[0])["text"]), "", "the page names what moved it")
+		return
+	fail_test("no choice moved the open bar")
+
+
+func test_a_level_abroad_says_what_it_does_to_the_bar() -> void:
+	_land_in_story()
+	var found := 0
+	for level: Dictionary in DataDB.levels:
+		if str(level.get("location", "")) != str(_region["zone"]):
+			continue
+		found += 1
+		var expanded := BattleSetup.expand_level(level)
+		assert_eq(InternationalModel.briefing_lines(expanded).size(), 1, str(level["level_id"]))
+		assert_true(RunLevel.is_level_discovered(GameState, level), "%s can be found: nothing else would reveal it" % level["level_id"])
+	assert_gt(found, 0)
+
+
+## A place on the map of a city the player can fly to always has something to do: none is greyed out as Coming soon.
+func test_every_place_abroad_has_something_to_do() -> void:
+	for region: Dictionary in RunTrips.active_regions():
+		for venue: Dictionary in DataDB.venues:
+			if str(venue.get("zone", "")) == str(region["zone"]):
+				assert_true(DataDB.venue_activities.any(func(activity: Dictionary) -> bool:
+					return str(activity.get("venue_id", "")) == str(venue["venue_id"])), "%s has something to do" % venue["venue_id"])

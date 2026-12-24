@@ -56,15 +56,20 @@ func test_a_mixed_levels_trips_add_their_hours() -> void:
 func test_the_levels_are_tagged_and_the_trips_make_sense() -> void:
 	var counts := {"Capitol": 0, "District": 0, "Either": 0}
 	var with_trips := 0
+	var abroad := 0
 	for level: Dictionary in DataDB.levels:
 		var office := Offices.normalize(level.get("location"))
+		if Offices.is_abroad(office):
+			abroad += 1
+			assert_eq(Travel.level_trips(level), 0, "%s is played abroad: the flight is the trip" % level["level_id"])
+			continue
 		counts[office] += 1
 		var trips := Travel.level_trips(level)
 		if trips > 0:
 			with_trips += 1
 			assert_ne(office, Offices.EITHER, "%s has trips but no office" % level["level_id"])
 	# Each import adds levels, so the test states the rule, not the totals (2026-12-15).
-	assert_eq(int(counts["Capitol"]) + int(counts["District"]) + int(counts["Either"]), DataDB.levels.size(), "every level has exactly one office tag")
+	assert_eq(int(counts["Capitol"]) + int(counts["District"]) + int(counts["Either"]) + abroad, DataDB.levels.size(), "every level has exactly one office tag")
 	assert_gt(int(counts["Capitol"]), int(counts["District"]), "most levels are at the Capitol")
 	assert_gt(int(counts["District"]), 0, "some levels are in the District")
 	assert_gt(int(counts["Either"]), 0, "some levels can start from either office")

@@ -26,6 +26,10 @@ static func due_dated_event(gs: Node) -> String:
 	for event: Dictionary in due:
 		if RunTrips.can_reach(gs, RunEvents.event_office(gs, event)):   # on a trip, home waits; at home, a scene abroad waits
 			return str(event.get("event_id", ""))
+	# The scene that meets the player on the first landing in a city (2026-12-24).
+	var landing := DecisionScenes.landing_scene(DataDB.decision_scenes, gs.decision_log, gs.office_location)
+	if not landing.is_empty():
+		return str(landing.get("event_id", ""))
 	# A Decision! follow-up whose Delay has run out comes next (Mandatory: it opens by itself). One waits while what its earlier
 	# scene started (a whip fight, a vote) has not been played yet, and a whip scene for a party with no line never opens (P15).
 	for scene: Dictionary in DecisionScenes.due_follow_ups(DataDB.decision_scenes, gs.decision_log, today, RunCampaign.challenge_outcomes(gs), RunStance.law_facts(gs)):

@@ -1524,12 +1524,13 @@ SHEETS = {
             ("Accusation", "accusation", "str"),
             ("Staff Loyalty", "staff_loyalty", "int"),
             ("Staff Loyalty Who", "staff_loyalty_who", "str"),
+            ("Bar Effects", "bar_effects", "target_delta_list"),   # 2026-12-24: "BR02 +1", what the choice does to an alignment bar
         ],
         "optional": ["Starts Level", "Commitment", "Promise Kept", "Promise Broken", "Promise Kept Text",
                      "Delegate Role", "Delegate Hours",
                      "Task Pool Family", "Task Pool Change", "Task Pool Days", "Location",
                      "Campaign Fund Delta", "Donate Funds", "Lend Campaign Staff Weeks", "Favor Owed", "Needs",
-                     "Accusation", "Staff Loyalty", "Staff Loyalty Who"],
+                     "Accusation", "Staff Loyalty", "Staff Loyalty Who", "Bar Effects"],
     },
     # Decision scenes (2026-11-21, Cameron): the calendar's own DECISION! moments. A scene names the event that holds its title,
     # flavor, choices and effects, says whether it is Mandatory (opens by itself and moves you) or Optional (opened from the Events
@@ -3325,6 +3326,12 @@ def check_alignment_bars(data, report):
         for effect in activity.get("bar_effects") or []:
             if effect.get("target") not in bars:
                 report.error(f"Venue Activities {activity.get('activity_id')}", f"Bar Effects names '{effect.get('target')}', which is not in the Bars tab")
+    for table, columns, name in (("event_choices", ("bar_effects",), "Event Choices"), ("stages", ("bar_effects_support", "bar_effects_oppose"), "Stages")):
+        for row in data.get(table, []):
+            for column in columns:
+                for effect in row.get(column) or []:
+                    if effect.get("target") not in bars:
+                        report.error(f"{name} {row.get('event_id') or row.get('stage_id')}", f"Bar Effects names '{effect.get('target')}', which is not in the Bars tab")
     known = {"Party": {p.get("party_id") for p in data.get("parties", [])}, "Booster": {b.get("booster_id") for b in data.get("boosters", [])}}
     seen = set()
     for goal in data.get("bar_goals", []):
@@ -4829,6 +4836,8 @@ def check_decision_scenes(data, report):
     people = {str(o.get("opp_id")) for o in data.get("opponents", [])} | {str(s.get("staff_id")) for s in data.get("staff", [])} \
         | {str(v.get("visitor_id")) for v in data.get("visitors", [])} | campaign_staff | {"colleague"}
     bg_dir = REPO_ROOT / "assets" / "backgrounds"
+    cities = {str(r.get("zone")) for r in data.get("regions", [])}
+    landings = {}   # city -> the scene that opens on the first landing there (2026-12-24)
     seen_ids, seen_events = set(), set()
     for scene in data.get("decision_scenes", []):
         sid = str(scene.get("scene_id"))
@@ -4867,6 +4876,15 @@ def check_decision_scenes(data, report):
                     report.error(where, "A follow-up has no Opens; its day comes from Delay (days after the earlier scene is answered)")
                 if scene.get("delay") is not None and scene["delay"] < 0:
                     report.error(where, "Delay cannot be negative")
+            elif scene.get("office") in cities and not scene.get("opens"):
+                # A scene abroad with no day of its own opens when the player first lands there: they choose the week by flying.
+                if str(event.get("trigger")) != "Followup":
+                    report.error(where, f"Event {eid} has Trigger '{event.get('trigger')}'; a scene that opens on landing needs a Followup event")
+                if scene.get("kind") != "Mandatory":
+                    report.error(where, "A scene that opens on landing must be Mandatory")
+                if scene["office"] in landings:
+                    report.error(where, f"{landings[scene['office']]} already opens on landing in {scene['office']}; one scene meets the player there")
+                landings[scene["office"]] = sid
             elif str(event.get("trigger")) != "Dated":
                 report.error(where, f"Event {eid} has Trigger '{event.get('trigger')}'; a first scene's event must be Dated")
             elif str(event.get("on_date") or "") != str(scene.get("opens") or ""):
@@ -4875,7 +4893,8 @@ def check_decision_scenes(data, report):
             report.error(where, f"Kind is {scene.get('kind')!r}; it must be Mandatory, Optional or Random")
         if scene.get("follows") and not scene.get("delay") and scene.get("delay") != 0:
             report.warn(where, "A follow-up with no Delay comes due the day the earlier scene is answered")
-        if not scene.get("follows") and not scene.get("after_law") and scene.get("kind") != "Random" and not _real_date(scene.get("opens")):
+        if not scene.get("follows") and not scene.get("after_law") and scene.get("kind") != "Random" and sid not in landings.values() \
+                and not _real_date(scene.get("opens")):
             report.error(where, f"Opens {scene.get('opens')!r} is not a real YY.MM.DD date")
         # P20 columns: the card, the Random draw (Weight, Weight Late, Repeat, Cooldown Weeks), the phases it may appear in and what it needs.
         if scene.get("card") not in (None, "") and scene["card"] not in SCENE_CARDS:
@@ -4905,8 +4924,8 @@ def check_decision_scenes(data, report):
                 report.error(where, "Closes is before Opens")
         elif scene.get("closes"):
             report.warn(where, "Closes is only used by Optional scenes")
-        if scene.get("office") not in ("Capitol", "District"):
-            report.error(where, f"Office is {scene.get('office')!r}; it must be Capitol or District")
+        if scene.get("office") not in ("Capitol", "District") and scene.get("office") not in cities:
+            report.error(where, f"Office is {scene.get('office')!r}; it must be Capitol, District or a Zone of the Regions tab")
         elif event is not None and event.get("location") not in (None, "", "Either", scene.get("office")):
             report.error(where, f"Office is {scene.get('office')!r} but Event {eid}'s Location is {event.get('location')!r}; they must match")
         for column in ("speaker", "second_speaker"):
@@ -5966,8 +5985,8 @@ def check_inventory_tabs(data, report):
 
 
 def check_visitor_question_bills(data, report):
-    """A Visitor Questions Bill ID must be a bill in Floor Vote Bills (the question is then asked only in that bill's level)."""
-    bills = set((data.get("floor_votes") or {}).keys())
+    """A Visitor Questions Bill ID must be a bill in Floor Vote Bills or a topic (the question is then asked only in that level)."""
+    bills = set((data.get("floor_votes") or {}).keys()) | {t.get("topic_id") for t in data.get("topics", [])}
     for row in data.get("visitor_questions", []):
         for bid in row.get("bill_ids") or []:
             if bills and bid not in bills:

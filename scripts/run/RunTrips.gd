@@ -185,6 +185,23 @@ static func fly_out(gs: Node, region_id: String) -> Dictionary:
 	return result
 
 
+## The scene that still waits for the player in this city before the flight home: {"title", "day"}, the earliest; {} when none does.
+static func waiting_here(gs: Node) -> Dictionary:
+	if not is_abroad(gs) or RunCalendar.in_weekend(gs):
+		return {}
+	for entry: Dictionary in DecisionClash.mandatory_ahead(scenes_in_reach(gs), gs.decision_log, _today(gs)):
+		if DecisionClash.hours_until_day(gs.calendar, RunCalendar.calendar_config(gs), int(entry["day"])) > 0:
+			return {"title": str(RunScenes.get_event(gs, str((entry["scene"] as Dictionary).get("event_id", ""))).get("title", "")), "day": int(entry["day"])}
+	return {}
+
+
+## Lets the hours pass until the scene of waiting_here, which then opens as any due scene does.
+static func go_on_to_waiting(gs: Node) -> void:
+	var waiting := waiting_here(gs)
+	if not waiting.is_empty():
+		gs.spend_hours(DecisionClash.hours_until_day(gs.calendar, RunCalendar.calendar_config(gs), int(waiting["day"])))
+
+
 ## Why the player cannot fly home now; "" when they can. Only a level in progress stops them, so the way home is always open.
 static func home_refusal(gs: Node) -> String:
 	return Text.say("travel.refuse_in_level") if RunLevel.is_in_level(gs) else REFUSE_NONE

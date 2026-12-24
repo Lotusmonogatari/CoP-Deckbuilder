@@ -25,7 +25,7 @@ new_row = w.copy_row("Stages", "ST05", {"A": "ST272", "Stage (EN)": "Town Hall o
 w.save()
 ```
 
-`copy_row(name, from_key, overrides)` appends a copy of the row whose key is `from_key` and returns its row number. Numbers stay numbers (`w.rows()` gives text, so a hand copy would turn them into text), formula cells become their plain values (the Stages tab's Segment check and Favored suit are formulas on older rows, and hand-copied shared formulas make Excel ask to repair the file), `overrides` takes a column letter or the header text from row 1 (None blanks a cell), and a new key is required. `typed_row(name, row)` reads a row with real types. `python3 tools/workbook/selftest.py` covers both. A new Combat stage still needs its Affinity column; `design/CONTENT_GUIDE.md` section 4.4 has the full recipe.
+`copy_row(name, from_key, overrides)` appends a copy of the row whose key is `from_key` and returns its row number. Numbers stay numbers (`w.rows()` gives text, so a hand copy would turn them into text), formula cells become their plain values (the Stages tab's Segment check and Favored suit are formulas on older rows, and hand-copied shared formulas make Excel ask to repair the file), `overrides` takes a column letter or the header text from row 1 (None blanks a cell), and a new key is required. `append_rows(name, rows)` adds many rows in one pass (each a dictionary by column letter or header text): use it for a package, where thousands of `append_row` calls take many minutes. `typed_row(name, row)` reads a row with real types. `python3 tools/workbook/selftest.py` covers both. A new Combat stage still needs its Affinity column; `design/CONTENT_GUIDE.md` section 4.4 has the full recipe.
 
 ## After every edit
 

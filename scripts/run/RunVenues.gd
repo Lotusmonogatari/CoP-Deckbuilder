@@ -434,7 +434,7 @@ static func do_activity(gs: Node, activity_id: String) -> Dictionary:
 	for bar_id: String in _bar_effects(gs, activity):
 		var moved := RunBars.move(gs, bar_id, int(_bar_effects(gs, activity)[bar_id]), RunBars.WHY_VENUE, activity_id)
 		if moved != 0:
-			effects.append(_bar_line(bar_id, moved))
+			effects.append(RunBars.change_line(bar_id, moved))
 	var heard := {}
 	match str(activity.get("kind", "")):
 		"listen": heard = _stage_listen(gs, str(activity.get("venue_id", "")), activity_id, before)
@@ -585,10 +585,6 @@ static func _bar_effects(gs: Node, activity: Dictionary) -> Dictionary:
 	return out
 
 
-static func _bar_line(bar_id: String, points: int) -> String:
-	return Text.say("venue.effect_standing", {"name": str(AlignmentBars.find(DataDB.bars, bar_id).get("name", bar_id)), "delta": "%+d" % points})
-
-
 ## What an activity will give if done now, as lines (its rewards, awareness and staff hours, the bonus included once earned).
 static func activity_gives_lines(gs: Node, activity: Dictionary) -> Array[String]:
 	var lines := activity_reward_lines(gs, activity.get("rewards"), activity.get("district_delta"))
@@ -599,7 +595,7 @@ static func activity_gives_lines(gs: Node, activity: Dictionary) -> Array[String
 		var first := lines[0] if lines.size() == 1 else Text.say("stage.and_two", {"a": lines[0], "b": lines[1]})
 		return [Text.say("stage.gives_one_of", {"first": first, "second": Text.say("stage.or_xp", {"delta": "%+d" % int(activity["or_xp"])})})]
 	for bar_id: String in _bar_effects(gs, activity):
-		lines.append(_bar_line(bar_id, int(_bar_effects(gs, activity)[bar_id])))
+		lines.append(RunBars.change_line(bar_id, int(_bar_effects(gs, activity)[bar_id])))
 	var staff := VenueActivities.staff_hours(activity, activity_times_done(gs, str(activity.get("activity_id", ""))))
 	if staff > 0:
 		lines.append(Text.say("venue.effect_staff_hours", {"delta": "%+d" % staff}))

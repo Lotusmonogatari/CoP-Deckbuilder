@@ -26,3 +26,11 @@ func test_a_topics_title_reads_as_a_headline() -> void:
 	var title := str((DataDB.topics.values()[0] as Dictionary)["bill_name"])
 	assert_string_ends_with(Text.say("record.cause_stance_drift", {"bill": title}), " " + title)
 	assert_false(Text.say("record.cause_stance_drift", {"bill": title}).contains("the " + title))
+
+
+## "You are in {place}." with Washington, D.C. ends on one period, not two (2026-12-24).
+func test_a_name_that_ends_in_a_period_closes_its_sentence() -> void:
+	var phrase := Phrase.new({})
+	assert_eq(phrase.fill_text("You are in {place}.", {"place": "Washington, D.C."}), "You are in Washington, D.C.")
+	assert_eq(phrase.fill_text("You are in {place}. It is late.", {"place": "Washington, D.C."}), "You are in Washington, D.C. It is late.")
+	assert_eq(phrase.fill_text("You are in {place}.", {"place": "Rome"}), "You are in Rome.")

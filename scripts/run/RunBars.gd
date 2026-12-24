@@ -10,6 +10,7 @@ const WHY_DRIFT := "drift"
 const WHY_MOMENT := "moment"
 const WHY_TOPIC := "topic"
 const WHY_VENUE := "venue"
+const WHY_EVENT := "event"
 
 
 ## True once the player has landed somewhere that feeds this bar.
@@ -103,6 +104,32 @@ static func on_stage_won(gs: Node, stage: Dictionary) -> Dictionary:
 ## What winning `stage` would do to the bars now, for the side the player holds: {} when it moves none.
 static func stage_effects(gs: Node, stage: Dictionary) -> Dictionary:
 	return AlignmentBars.stage_effects(stage, RunStance.stance_lean(gs))
+
+
+## What winning every room of `level` would do to the open bars for a player on `side`: { bar_id: points }.
+static func level_effects(gs: Node, level: Dictionary, side: String) -> Dictionary:
+	var sum := {}
+	for stage: Dictionary in level.get("stages", []):
+		var effects := AlignmentBars.stage_effects(stage, side)
+		for bar_id: String in effects:
+			if is_open(gs, bar_id):
+				sum[bar_id] = int(sum.get(bar_id, 0)) + int(effects[bar_id])
+	return sum
+
+
+## A choice's Bar Effects cell (Event Choices, 2026-12-24) moves the open bars. Returns what really moved, as lines.
+static func on_event_choice(gs: Node, choice: Dictionary) -> Array[String]:
+	var lines: Array[String] = []
+	for entry: Dictionary in (choice["bar_effects"] if choice.get("bar_effects") is Array else []):
+		var moved := move(gs, str(entry["target"]), int(entry["delta"]), WHY_EVENT, str(choice.get("event_id", "")))
+		if moved != 0:
+			lines.append(change_line(str(entry["target"]), moved))
+	return lines
+
+
+## "Peru–Yezo Alignment +2".
+static func change_line(bar_id: String, points: int) -> String:
+	return Text.say("venue.effect_standing", {"name": str(AlignmentBars.find(DataDB.bars, bar_id).get("name", bar_id)), "delta": "%+d" % points})
 
 
 static func _pay(gs: Node, bar: Dictionary) -> Dictionary:

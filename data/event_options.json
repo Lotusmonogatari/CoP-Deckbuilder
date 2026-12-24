@@ -5720,5 +5720,995 @@
     ],
     "promise_kept_text": "You ask that the ministry answer the Ainu council in writing, and your guests receive the proposed rule.",
     "topic": "TP67"
+  },
+  {
+    "hosted_id": "HE01",
+    "step": 3,
+    "slot": null,
+    "option_id": "TC220",
+    "choice_text": "Hold the first flight-hours review in Misawa",
+    "tags": [
+      "security",
+      "local",
+      "protect"
+    ],
+    "flavor": "A guest who grew up by the runway stops walking for the first time that afternoon. Two others ask when the train leaves.",
+    "commitment": [
+      {
+        "kind": "promise_hours",
+        "amount": 1,
+        "within": 48
+      }
+    ],
+    "promise_kept_text": "You arrange for the first review of flight hours to be held in Misawa, in the evening, with the windows open. The mayors speak before the ministries do. By nine o'clock an engine has made the argument for them, and the clerk writes down the time. You send your guests the page with the time on it.",
+    "topic": "TP88"
+  },
+  {
+    "hosted_id": "HE01",
+    "step": 3,
+    "slot": null,
+    "option_id": "TC221",
+    "choice_text": "Ask for the unused land behind the fence",
+    "tags": [
+      "farm",
+      "protect",
+      "heritage"
+    ],
+    "flavor": "An old farmer in the group says nothing and draws a rectangle in the gravel with one shoe.",
+    "commitment": [
+      {
+        "kind": "promise_hours",
+        "amount": 1,
+        "within": 48
+      }
+    ],
+    "promise_kept_text": "You write to the Ministry of War and ask which land inside the fence is no longer used. The first answer is that the question is unusual. The second is a map. You take it to the farmer who drew in the gravel, and together you find the rectangle.",
+    "topic": "TP88"
+  },
+  {
+    "hosted_id": "HE01",
+    "step": 3,
+    "slot": null,
+    "option_id": "TC222",
+    "choice_text": "Ask for a ceiling on what Yezo pays",
+    "tags": [
+      "spending",
+      "foreign",
+      "local"
+    ],
+    "flavor": "A shopkeeper asks how much, and then asks how much next year. A retired clerk in the group nods at the second question.",
+    "commitment": [
+      {
+        "kind": "promise_hours",
+        "amount": 1,
+        "within": 48
+      }
+    ],
+    "promise_kept_text": "You write to the Ministry of Finance and ask for the payment in each year of the agreement, with a limit on the last of them. The figures arrive on a single sheet. You mail copies to your guests, and the shopkeeper tapes one beside the register, next to the price of eggs.",
+    "topic": "TP88"
+  },
+  {
+    "hosted_id": "HE01",
+    "step": 3,
+    "slot": null,
+    "option_id": "TC223",
+    "choice_text": "Bring the plant's suppliers and engineers to one table",
+    "tags": [
+      "industry",
+      "factory",
+      "small_business"
+    ],
+    "flavor": "Two of your guests exchange business cards on the sidewalk. They work four streets apart, one for a plant and one for its supplier, and have never met.",
+    "commitment": [
+      {
+        "kind": "promise_hours",
+        "amount": 1,
+        "within": 48
+      }
+    ],
+    "promise_kept_text": "You invite six suppliers and six engineers to a meeting hall in Chitose and leave them with a pot of coffee. The engineers explain what they need, and the suppliers explain who buys from them. By the second pot, one supplier has a new customer and one engineer has a new worry. You write down both.",
+    "topic": "TP89"
+  },
+  {
+    "hosted_id": "HE01",
+    "step": 3,
+    "slot": null,
+    "option_id": "TC224",
+    "choice_text": "Ask to see the list of restricted customers",
+    "tags": [
+      "foreign",
+      "reform",
+      "trade_open"
+    ],
+    "flavor": "A student in the group asks who is on the list. Everybody looks at you, and you find that you would like to know as well.",
+    "commitment": [
+      {
+        "kind": "promise_hours",
+        "amount": 1,
+        "within": 48
+      }
+    ],
+    "promise_kept_text": "You write to the Ministry of Foreign Affairs and ask for the list, the reasons and the name of the office that keeps it. The reply encloses the reasons and the name. It says that the list is under review. You send the reply to the student, who underlines the word review and sends it back.",
+    "topic": "TP89"
+  },
+  {
+    "hosted_id": "HE01",
+    "step": 3,
+    "slot": null,
+    "option_id": "TC225",
+    "choice_text": "Ask for training places for local graduates",
+    "tags": [
+      "youth",
+      "tech",
+      "rural"
+    ],
+    "flavor": "A teacher in the group knows three graduates who have packed for Tokyo, and says their names one at a time.",
+    "commitment": [
+      {
+        "kind": "promise_hours",
+        "amount": 1,
+        "within": 48
+      }
+    ],
+    "promise_kept_text": "You ask the universities to hold a share of the training places for graduates from your district. The letter that comes back offers four. The teacher has three names, and spends an evening deciding whom to telephone about the fourth.",
+    "topic": "TP89"
+  },
+  {
+    "hosted_id": "HE01",
+    "step": 3,
+    "slot": null,
+    "option_id": "TC226",
+    "choice_text": "Set a published date for one delayed medicine",
+    "tags": [
+      "welfare",
+      "family",
+      "reform"
+    ],
+    "flavor": "A nurse in the group writes one word on the back of the tour map and hands it to you. It is the name of a medicine.",
+    "commitment": [
+      {
+        "kind": "promise_hours",
+        "amount": 1,
+        "within": 48
+      }
+    ],
+    "promise_kept_text": "You read the word to the Department of Health and ask for a date. There is a pause on the line, and then a second official, and then a date. You mail it to the nurse on the back of the same map. A month later, the map is pinned beside the medicine cabinet with the date circled twice.",
+    "topic": "TP90"
+  },
+  {
+    "hosted_id": "HE01",
+    "step": 3,
+    "slot": null,
+    "option_id": "TC227",
+    "choice_text": "Ask for more reviewers at the Department of Health",
+    "tags": [
+      "welfare",
+      "labor",
+      "spending"
+    ],
+    "flavor": "A guest who used to work at the Department describes a desk there, with a stack of files taller than the lamp. The others slow down to listen.",
+    "commitment": [
+      {
+        "kind": "promise_hours",
+        "amount": 1,
+        "within": 48
+      }
+    ],
+    "promise_kept_text": "You ask the Department how many desks are empty, and you ask again when the answer is an essay. The number, when it arrives, is seven. You bring it to the Committee on Finance with a photograph of the lamp and the files. Four posts are advertised within the month, and the lamp is moved to a taller table.",
+    "topic": "TP90"
+  },
+  {
+    "hosted_id": "HE01",
+    "step": 3,
+    "slot": null,
+    "option_id": "TC228",
+    "choice_text": "Ask who pays when a product fails",
+    "tags": [
+      "protect",
+      "security",
+      "family"
+    ],
+    "flavor": "Your guests agree about the medicines and fall silent about the mistakes. A pharmacist in the group is the one who brings it up.",
+    "commitment": [
+      {
+        "kind": "promise_hours",
+        "amount": 1,
+        "within": 48
+      }
+    ],
+    "promise_kept_text": "You ask the Department of Health, in writing, who would pay when a product accepted from abroad fails. The answer is two pages of courtesy and one line that says the question is open. You send the pharmacist that line, and it is quoted at the next committee hearing.",
+    "topic": "TP90"
+  },
+  {
+    "hosted_id": "HE01",
+    "step": 3,
+    "slot": null,
+    "option_id": "TC229",
+    "choice_text": "Follow one payment to the valley",
+    "tags": [
+      "foreign",
+      "reform",
+      "spending"
+    ],
+    "flavor": "A bookkeeper in the group offers to draw the route that the money would take. It has nine arrows by the end of the block.",
+    "commitment": [
+      {
+        "kind": "promise_hours",
+        "amount": 1,
+        "within": 48
+      }
+    ],
+    "promise_kept_text": "You ask a refinery to show you one payment, from its desk to the riverbank. It passes through nine hands, and eight of them have signed. You write to the ninth. Your guests receive the drawing, with the reply pinned beside the last arrow.",
+    "topic": "TP93"
+  },
+  {
+    "hosted_id": "HE01",
+    "step": 3,
+    "slot": null,
+    "option_id": "TC230",
+    "choice_text": "Ask Muroran what the refinery can afford",
+    "tags": [
+      "labor",
+      "industry",
+      "local"
+    ],
+    "flavor": "A crane operator in the group says that people are always asking the refinery for its opinion and never the crane.",
+    "commitment": [
+      {
+        "kind": "promise_hours",
+        "amount": 1,
+        "within": 48
+      }
+    ],
+    "promise_kept_text": "You spend a shift at the refinery and ask each person the same question. The answers run from nothing to a little, for clean water. You add them up. The sum is larger than you had expected, and you send your guests the page.",
+    "topic": "TP93"
+  },
+  {
+    "hosted_id": "HE01",
+    "step": 3,
+    "slot": null,
+    "option_id": "TC231",
+    "choice_text": "Ask what is in our own rivers below a refinery",
+    "tags": [
+      "protect",
+      "local",
+      "neighborhood"
+    ],
+    "flavor": "A guest asks if you have looked in the stream behind the refinery at home. You have to say that you have not.",
+    "commitment": [
+      {
+        "kind": "promise_hours",
+        "amount": 1,
+        "within": 48
+      }
+    ],
+    "promise_kept_text": "You ask the Ministry of the Environment for the tests on every river below a refinery in Yezo. Two of them are clean, and one has not been tested in four years. It is tested that week. You send your guests all three pages.",
+    "topic": "TP93"
+  },
+  {
+    "hosted_id": "HE01",
+    "step": 3,
+    "slot": null,
+    "option_id": "TC232",
+    "choice_text": "Find a crate from this district for the first ship",
+    "tags": [
+      "trade_open",
+      "farm",
+      "small_business"
+    ],
+    "flavor": "Your guests begin to list what the district could send to Peru. By the third corner a neighbor's pickles are on the list.",
+    "commitment": [
+      {
+        "kind": "promise_hours",
+        "amount": 1,
+        "within": 48
+      }
+    ],
+    "promise_kept_text": "You collect a single crate from the district: pickles, a carved bear, two jars of honey and a tractor belt. You ask what it would cost to send. The answer is long. You send your guests the answer, and the crate goes on the next ship that will have it.",
+    "topic": "TP94"
+  },
+  {
+    "hosted_id": "HE01",
+    "step": 3,
+    "slot": null,
+    "option_id": "TC233",
+    "choice_text": "Ask for repairs to the harbor before the ship",
+    "tags": [
+      "industry",
+      "labor",
+      "spending"
+    ],
+    "flavor": "A retired crane operator in the group says the crane at Tomakomai is older than the crane operator, and has complained more.",
+    "commitment": [
+      {
+        "kind": "promise_hours",
+        "amount": 1,
+        "within": 48
+      }
+    ],
+    "promise_kept_text": "You go up in the crane with the crew on duty. It groans. You bring a recording of the groan to the Committee on Construction and Development, and play it. Your guests receive the date of the repair and, on request, the recording.",
+    "topic": "TP94"
+  },
+  {
+    "hosted_id": "HE01",
+    "step": 3,
+    "slot": null,
+    "option_id": "TC234",
+    "choice_text": "Ask how full each sailing would have to be",
+    "tags": [
+      "finance",
+      "reform",
+      "trade_open"
+    ],
+    "flavor": "A guest who runs a bus company says that everyone asks about the route and that nobody asks about the seats.",
+    "commitment": [
+      {
+        "kind": "promise_hours",
+        "amount": 1,
+        "within": 48
+      }
+    ],
+    "promise_kept_text": "You ask the ministry for one figure: how full the ship must be to pay for itself. The figure takes three weeks to arrive. You send it to your guests on a card, with a small drawing of a ship, shaded up to the line.",
+    "topic": "TP94"
+  },
+  {
+    "hosted_id": "HE01",
+    "step": 3,
+    "slot": null,
+    "option_id": "TC235",
+    "choice_text": "Ask one honest firm to go first",
+    "tags": [
+      "reform",
+      "trade_open",
+      "small_business"
+    ],
+    "flavor": "A guest who sells pumps abroad once lost a contract over a dinner, and it was not even a good dinner.",
+    "commitment": [
+      {
+        "kind": "promise_hours",
+        "amount": 1,
+        "within": 48
+      }
+    ],
+    "promise_kept_text": "You ask three firms if they would publish a year of payments abroad. One says yes before you have finished. Its page has forty lines, and the largest is for a truck. You send your guests the page, and the other two firms ask how it was done.",
+    "topic": "TP95"
+  },
+  {
+    "hosted_id": "HE01",
+    "step": 3,
+    "slot": null,
+    "option_id": "TC236",
+    "choice_text": "Ask for auditors who travel",
+    "tags": [
+      "security",
+      "reform",
+      "foreign"
+    ],
+    "flavor": "A guest who used to audit fish markets says that the only useful visit is one that nobody expects.",
+    "commitment": [
+      {
+        "kind": "promise_hours",
+        "amount": 1,
+        "within": 48
+      }
+    ],
+    "promise_kept_text": "You ask the Ministry of Ethics and Prosecution how many of its auditors have ever been to a mine. The answer is one, on holiday. You bring the answer to the committee. Two are sent the following month, and they do not telephone ahead.",
+    "topic": "TP95"
+  },
+  {
+    "hosted_id": "HE01",
+    "step": 3,
+    "slot": null,
+    "option_id": "TC237",
+    "choice_text": "Ask what was promised to the valley",
+    "tags": [
+      "foreign",
+      "welfare",
+      "humble"
+    ],
+    "flavor": "Your guests want to know about the clinic. It is the only part of the story that anyone remembers.",
+    "commitment": [
+      {
+        "kind": "promise_hours",
+        "amount": 1,
+        "within": 48
+      }
+    ],
+    "promise_kept_text": "You write to the mayor of the valley and ask what was promised. The mayor sends a drawing of a clinic with eight beds and a tree. You show it to the firm. The firm did not know about the tree, and it begins to ask who did.",
+    "topic": "TP95"
+  },
+  {
+    "hosted_id": "HE01",
+    "step": 3,
+    "slot": null,
+    "option_id": "TC238",
+    "choice_text": "Help a dairy choose its new name",
+    "tags": [
+      "farm",
+      "small_business",
+      "heritage"
+    ],
+    "flavor": "A guest suggests naming the cheese after the wind. Another suggests naming it after the guest.",
+    "commitment": [
+      {
+        "kind": "promise_hours",
+        "amount": 1,
+        "within": 48
+      }
+    ],
+    "promise_kept_text": "You take the list of suggestions to the dairy, with a loaf of bread. The family reads all of them aloud. They keep the wind. The first wheel with the new name goes to your guests, cut into very fair pieces.",
+    "topic": "TP98"
+  },
+  {
+    "hosted_id": "HE01",
+    "step": 3,
+    "slot": null,
+    "option_id": "TC239",
+    "choice_text": "Go after the false uni",
+    "tags": [
+      "seafood",
+      "protect",
+      "reform"
+    ],
+    "flavor": "A guest from the harbor rolls a tin over and over in one hand, looking for the sea.",
+    "commitment": [
+      {
+        "kind": "promise_hours",
+        "amount": 1,
+        "within": 48
+      }
+    ],
+    "promise_kept_text": "You ask the Fisheries Agency where that tin was packed. It takes a month and three countries. The answer is a warehouse beside a car wash. You send your guests the photograph, and a jar of the real thing.",
+    "topic": "TP98"
+  },
+  {
+    "hosted_id": "HE01",
+    "step": 3,
+    "slot": null,
+    "option_id": "TC240",
+    "choice_text": "Ask shoppers what the names mean to them",
+    "tags": [
+      "local",
+      "neighborhood",
+      "humble"
+    ],
+    "flavor": "Your guests are divided about the word and united about the cheese.",
+    "commitment": [
+      {
+        "kind": "promise_hours",
+        "amount": 1,
+        "within": 48
+      }
+    ],
+    "promise_kept_text": "You stand outside a grocery store for an afternoon with two plates and a question. By five you have three hundred answers and no cheese. You send your guests the result. The word meant dinner to nearly everyone.",
+    "topic": "TP98"
+  },
+  {
+    "hosted_id": "HE01",
+    "step": 3,
+    "slot": null,
+    "option_id": "TC241",
+    "choice_text": "Ask one town what it wants behind the gate",
+    "tags": [
+      "local",
+      "neighborhood",
+      "welfare"
+    ],
+    "flavor": "A guest who used to cross the street to avoid a certain wall says that a laundromat would do very well.",
+    "commitment": [
+      {
+        "kind": "promise_hours",
+        "amount": 1,
+        "within": 48
+      }
+    ],
+    "promise_kept_text": "You sit with the neighbors on folding chairs in front of the gate. They would like a clinic, a laundromat and a bench. You write to the ministry with the list. The answer takes a month, and it includes the key.",
+    "topic": "TP99"
+  },
+  {
+    "hosted_id": "HE01",
+    "step": 3,
+    "slot": null,
+    "option_id": "TC242",
+    "choice_text": "Ask that the victims be paid first",
+    "tags": [
+      "protect",
+      "family",
+      "reform"
+    ],
+    "flavor": "A guest lost a shop to the boss who built that wall. The others let the guest walk in front.",
+    "commitment": [
+      {
+        "kind": "promise_hours",
+        "amount": 1,
+        "within": 48
+      }
+    ],
+    "promise_kept_text": "You ask the Ministry of Ethics and Prosecution for the date of each payment. There are thirty-one names and nine dates. You read out the other twenty-two in committee. Your guest receives a letter in the spring, and it has a date in it.",
+    "topic": "TP99"
+  },
+  {
+    "hosted_id": "HE01",
+    "step": 3,
+    "slot": null,
+    "option_id": "TC243",
+    "choice_text": "Ask to see the list of empty houses",
+    "tags": [
+      "reform",
+      "rural",
+      "small_business"
+    ],
+    "flavor": "Your guests wonder how many there are. A mail carrier among them begins to count on both hands.",
+    "commitment": [
+      {
+        "kind": "promise_hours",
+        "amount": 1,
+        "within": 48
+      }
+    ],
+    "promise_kept_text": "You ask for the list, and it arrives in a very thin envelope. You take the mail carrier along to check it. You find two more. Your guests receive the corrected list, with the mail carrier's initials beside the additions.",
+    "topic": "TP99"
+  },
+  {
+    "hosted_id": "HE01",
+    "step": 3,
+    "slot": null,
+    "option_id": "TC244",
+    "choice_text": "Ask the railway what its trains need",
+    "tags": [
+      "industry",
+      "tech",
+      "labor"
+    ],
+    "flavor": "A guest who drives trains says that the lights go out for one second near Asahikawa, always at the same bend.",
+    "commitment": [
+      {
+        "kind": "promise_hours",
+        "amount": 1,
+        "within": 48
+      }
+    ],
+    "promise_kept_text": "You ride in the cab as far as the bend, and the lights go out. The driver says there, as if introducing a relative. You ask for the part. It comes from nine thousand kilometers away. You send your guests its photograph, and its replacement date.",
+    "topic": "TP100"
+  },
+  {
+    "hosted_id": "HE01",
+    "step": 3,
+    "slot": null,
+    "option_id": "TC245",
+    "choice_text": "Ask to read the whole contract",
+    "tags": [
+      "reform",
+      "spending",
+      "foreign"
+    ],
+    "flavor": "A guest who sells insurance says that everyone reads the first page and that all of the news is in the nineteenth.",
+    "commitment": [
+      {
+        "kind": "promise_hours",
+        "amount": 1,
+        "within": 48
+      }
+    ],
+    "promise_kept_text": "You ask for the contract and read all of it, over two evenings. Page nineteen concerns a penalty, and it runs in one direction only. You write to Catania. The reply is three lines long, and the penalty runs in both.",
+    "topic": "TP100"
+  },
+  {
+    "hosted_id": "HE01",
+    "step": 3,
+    "slot": null,
+    "option_id": "TC246",
+    "choice_text": "Ask for a joint school of engineers",
+    "tags": [
+      "youth",
+      "tech",
+      "foreign"
+    ],
+    "flavor": "A student in the group asks if the school would be in Italy or in Yezo. The older guests all answer at once, differently.",
+    "commitment": [
+      {
+        "kind": "promise_hours",
+        "amount": 1,
+        "within": 48
+      }
+    ],
+    "promise_kept_text": "You ask both ministries for twenty places in Chitose and twenty in Catania. They offer twelve and twelve. You send the student the form, and in the autumn you receive a postcard of a volcano, with a circuit drawn on the back.",
+    "topic": "TP100"
+  },
+  {
+    "hosted_id": "HE01",
+    "step": 3,
+    "slot": null,
+    "option_id": "TC247",
+    "choice_text": "Ask Muroran what it wants in the contract",
+    "tags": [
+      "labor",
+      "local",
+      "industry"
+    ],
+    "flavor": "A guest who worked the furnaces describes the sound they made at four in the morning. Nobody interrupts.",
+    "commitment": [
+      {
+        "kind": "promise_hours",
+        "amount": 1,
+        "within": 48
+      }
+    ],
+    "promise_kept_text": "You spend an evening in a union hall in Muroran with the contract on the table and a pencil beside it. The workers write in the margins. By the end there is a reserve, a training school and a request for a better canteen, and you send your guests a copy with the coffee rings on it.",
+    "topic": "TP103"
+  },
+  {
+    "hosted_id": "HE01",
+    "step": 3,
+    "slot": null,
+    "option_id": "TC248",
+    "choice_text": "Ask three countries for a price",
+    "tags": [
+      "trade_open",
+      "finance",
+      "foreign"
+    ],
+    "flavor": "A guest who buys for a small workshop says that one price is a rumor and three prices are a market.",
+    "commitment": [
+      {
+        "kind": "promise_hours",
+        "amount": 1,
+        "within": 48
+      }
+    ],
+    "promise_kept_text": "You ask the Ministry of Foreign Affairs to write to three governments with the same question. Two answer within the month. You set the prices out on one page and mail it to your guests, with a space left at the bottom for the third.",
+    "topic": "TP103"
+  },
+  {
+    "hosted_id": "HE01",
+    "step": 3,
+    "slot": null,
+    "option_id": "TC249",
+    "choice_text": "Ask for a plan to recover metal from old motors",
+    "tags": [
+      "reform",
+      "small_business",
+      "heritage"
+    ],
+    "flavor": "A repair shop owner in the group opens a jacket to show a magnet pulled from a washing machine. It takes two people to remove it from the railing.",
+    "commitment": [
+      {
+        "kind": "promise_hours",
+        "amount": 1,
+        "within": 48
+      }
+    ],
+    "promise_kept_text": "You ask the Ministry of Construction and Development what becomes of Yezo's old motors. The answer is a yard outside Tomakomai. You go and look, and you send your guests a photograph of the pile, with a person beside it for scale.",
+    "topic": "TP103"
+  },
+  {
+    "hosted_id": "HE01",
+    "step": 3,
+    "slot": null,
+    "option_id": "TC250",
+    "choice_text": "Visit the night shift before the vote",
+    "tags": [
+      "labor",
+      "factory",
+      "family"
+    ],
+    "flavor": "A guest whose child works the night shift asks if you have ever seen the plant at three in the morning.",
+    "commitment": [
+      {
+        "kind": "promise_hours",
+        "amount": 1,
+        "within": 48
+      }
+    ],
+    "promise_kept_text": "You go to the plant at three in the morning with a flask of coffee. The line is louder than you had expected, and the people are kinder. You send your guests a note on what each of them makes, and which of them would like to learn the new machines.",
+    "topic": "TP104"
+  },
+  {
+    "hosted_id": "HE01",
+    "step": 3,
+    "slot": null,
+    "option_id": "TC251",
+    "choice_text": "Ask for a yearly check on every buyer",
+    "tags": [
+      "security",
+      "reform",
+      "trade_open"
+    ],
+    "flavor": "Your guests agree that a form is a form. A retired customs officer among them smiles for some time.",
+    "commitment": [
+      {
+        "kind": "promise_hours",
+        "amount": 1,
+        "within": 48
+      }
+    ],
+    "promise_kept_text": "You ask the Ministry of Foreign Affairs how a buyer is checked. The answer is a form. You ask who reads the form, and the answer takes longer. By the end of the month one inspector has been promised, and you send your guests the name of the office.",
+    "topic": "TP104"
+  },
+  {
+    "hosted_id": "HE01",
+    "step": 3,
+    "slot": null,
+    "option_id": "TC252",
+    "choice_text": "Look for new customers for the older line",
+    "tags": [
+      "industry",
+      "small_business",
+      "foreign"
+    ],
+    "flavor": "A guest who repairs tractors says the co-ops have waited a year for a part that looks very like this one.",
+    "commitment": [
+      {
+        "kind": "promise_hours",
+        "amount": 1,
+        "within": 48
+      }
+    ],
+    "promise_kept_text": "You put the tractor co-ops and the plant on the same telephone call. For a while they describe the same part in two languages. By the end there is an order for two thousand, and the guest with the tractor receives the first.",
+    "topic": "TP104"
+  },
+  {
+    "hosted_id": "HE01",
+    "step": 3,
+    "slot": null,
+    "option_id": "TC253",
+    "choice_text": "Bring the captains of two shores together",
+    "tags": [
+      "fishing",
+      "foreign",
+      "humble"
+    ],
+    "flavor": "A retired captain says that you can know a crew by its knots, whatever was painted on the boat.",
+    "commitment": [
+      {
+        "kind": "promise_hours",
+        "amount": 1,
+        "within": 48
+      }
+    ],
+    "promise_kept_text": "You write to a fishing cooperative near Dalian and to the one in Nemuro. Four captains agree to meet, with an interpreter who is not needed for the parts about weather. You send your guests a photograph of eight hands and a chart.",
+    "topic": "TP105"
+  },
+  {
+    "hosted_id": "HE01",
+    "step": 3,
+    "slot": null,
+    "option_id": "TC254",
+    "choice_text": "Ask for a fund to replace cut nets",
+    "tags": [
+      "fishing",
+      "welfare",
+      "family"
+    ],
+    "flavor": "A guest from the harbor explains what a net costs. The group walks on without speaking for a block.",
+    "commitment": [
+      {
+        "kind": "promise_hours",
+        "amount": 1,
+        "within": 48
+      }
+    ],
+    "promise_kept_text": "You bring a cut net to the Committee on Agriculture and leave it on the table through the whole hearing. It smells of the sea. By the close, a fund has been proposed, and the clerk has asked you, politely, to take the net home.",
+    "topic": "TP105"
+  },
+  {
+    "hosted_id": "HE01",
+    "step": 3,
+    "slot": null,
+    "option_id": "TC255",
+    "choice_text": "Ask for faster answers from the patrols",
+    "tags": [
+      "security",
+      "seafood",
+      "local"
+    ],
+    "flavor": "A guest asks how long it takes a patrol to arrive. Nobody knows, one of them guesses, and nobody likes the guess.",
+    "commitment": [
+      {
+        "kind": "promise_hours",
+        "amount": 1,
+        "within": 48
+      }
+    ],
+    "promise_kept_text": "You ask the Coast Guard for the time between a report and a patrol, harbor by harbor. The officer who answers is glad to be asked. You send your guests the table, with Nemuro circled and a date beside it.",
+    "topic": "TP105"
+  },
+  {
+    "hosted_id": "HE01",
+    "step": 3,
+    "slot": null,
+    "option_id": "TC256",
+    "choice_text": "Publish your own expenses first",
+    "tags": [
+      "reform",
+      "humble",
+      "spending"
+    ],
+    "flavor": "A guest asks what you spent on lunch in Singapore. The others stop walking to hear the answer.",
+    "commitment": [
+      {
+        "kind": "promise_hours",
+        "amount": 1,
+        "within": 48
+      }
+    ],
+    "promise_kept_text": "You post a full year of expenses on the wall outside your office, including the crab. People stop to read it. Two of your guests come by, and one of them finds an error of forty yen in your favor. You correct it in red.",
+    "topic": "TP108"
+  },
+  {
+    "hosted_id": "HE01",
+    "step": 3,
+    "slot": null,
+    "option_id": "TC257",
+    "choice_text": "Ask for more investigators at the Ethics Office",
+    "tags": [
+      "labor",
+      "reform",
+      "spending"
+    ],
+    "flavor": "A guest who once wrote to the Ethics Office received a very kind letter, eleven months later.",
+    "commitment": [
+      {
+        "kind": "promise_hours",
+        "amount": 1,
+        "within": 48
+      }
+    ],
+    "promise_kept_text": "You ask the Ministry of Ethics and Prosecution how many people read the letters. The answer is three. You bring the number to the Committee on Finance, and four more desks are found. Your guest writes a second letter, to see.",
+    "topic": "TP108"
+  },
+  {
+    "hosted_id": "HE01",
+    "step": 3,
+    "slot": null,
+    "option_id": "TC258",
+    "choice_text": "Ask to see one public contract from start to finish",
+    "tags": [
+      "local",
+      "spending",
+      "neighborhood"
+    ],
+    "flavor": "Your guests choose a footbridge that everybody uses and nobody admires. They would like to know what it cost.",
+    "commitment": [
+      {
+        "kind": "promise_hours",
+        "amount": 1,
+        "within": 48
+      }
+    ],
+    "promise_kept_text": "You ask for the footbridge's papers. There are six signatures, three prices and one bridge. You send your guests a copy with the arithmetic done, and a note on which of the signatures has agreed to meet them on the bridge.",
+    "topic": "TP108"
+  },
+  {
+    "hosted_id": "HE01",
+    "step": 3,
+    "slot": null,
+    "option_id": "TC259",
+    "choice_text": "Ask for a counter once a week in the town hall",
+    "tags": [
+      "local",
+      "neighborhood",
+      "finance"
+    ],
+    "flavor": "An older guest would not know what to do with a password, and knows exactly what to do with a line.",
+    "commitment": [
+      {
+        "kind": "promise_hours",
+        "amount": 1,
+        "within": 48
+      }
+    ],
+    "promise_kept_text": "You ask the Banking Supervision Bureau and the post office to share one folding table. On the first Wednesday, eleven people come. Nine of them have questions, and two have come to see the table. You send your guests the hours.",
+    "topic": "TP109"
+  },
+  {
+    "hosted_id": "HE01",
+    "step": 3,
+    "slot": null,
+    "option_id": "TC260",
+    "choice_text": "Ask for a help desk that a person answers",
+    "tags": [
+      "welfare",
+      "tech",
+      "security"
+    ],
+    "flavor": "A guest dials a bank to show you what happens. The group listens to the music for four blocks.",
+    "commitment": [
+      {
+        "kind": "promise_hours",
+        "amount": 1,
+        "within": 48
+      }
+    ],
+    "promise_kept_text": "You write to the ministry and ask that any digital bank answer in person, in Yezo, within ten minutes. The reply suggests twenty. You settle on twelve, and your guest dials to test it, and is asked how the weather is.",
+    "topic": "TP109"
+  },
+  {
+    "hosted_id": "HE01",
+    "step": 3,
+    "slot": null,
+    "option_id": "TC261",
+    "choice_text": "Ask the co-op lenders what they need",
+    "tags": [
+      "farm",
+      "small_business",
+      "rural"
+    ],
+    "flavor": "A farmer in the group says that the co-op is slow, and that it has never once been wrong about those fields.",
+    "commitment": [
+      {
+        "kind": "promise_hours",
+        "amount": 1,
+        "within": 48
+      }
+    ],
+    "promise_kept_text": "You sit down with three co-op lenders and ask what they would need to offer the same service. The list is short: one program, one engineer and a telephone line that works in the snow. You send your guests the list and the name of the engineer.",
+    "topic": "TP109"
+  },
+  {
+    "hosted_id": "HE01",
+    "step": 3,
+    "slot": null,
+    "option_id": "TC262",
+    "choice_text": "Send the first machines to village clinics",
+    "tags": [
+      "welfare",
+      "rural",
+      "tech"
+    ],
+    "flavor": "A nurse in the group describes the sound of a pump that is about to stop. It is done so well that the group stands closer together.",
+    "commitment": [
+      {
+        "kind": "promise_hours",
+        "amount": 1,
+        "within": 48
+      }
+    ],
+    "promise_kept_text": "You ask the Department of Health for a list of the oldest machines in Yezo, and it is a long one. You visit the clinic at the top. The pump is older than the doctor. You send your guests its photograph, and the date on which it will retire.",
+    "topic": "TP110"
+  },
+  {
+    "hosted_id": "HE01",
+    "step": 3,
+    "slot": null,
+    "option_id": "TC263",
+    "choice_text": "Ask for more inspectors at the Department of Health",
+    "tags": [
+      "labor",
+      "security",
+      "spending"
+    ],
+    "flavor": "A guest who repairs elevators would never ride in one that had been inspected in a hurry.",
+    "commitment": [
+      {
+        "kind": "promise_hours",
+        "amount": 1,
+        "within": 48
+      }
+    ],
+    "promise_kept_text": "You ask for the number of inspectors and the number of devices, and you divide one by the other in front of the Committee on Finance. The answer is an uncomfortable number of minutes. Six posts are found, and your guest is asked to give a talk.",
+    "topic": "TP110"
+  },
+  {
+    "hosted_id": "HE01",
+    "step": 3,
+    "slot": null,
+    "option_id": "TC264",
+    "choice_text": "Ask the neighbors where a factory should go",
+    "tags": [
+      "local",
+      "farm",
+      "industry"
+    ],
+    "flavor": "A farmer in the group shows you the best soil in the district and then, in the other direction, an old mill.",
+    "commitment": [
+      {
+        "kind": "promise_hours",
+        "amount": 1,
+        "within": 48
+      }
+    ],
+    "promise_kept_text": "You walk the two sites with the farmer, the mayor and a surveyor. The mill has a road, a roof of sorts and a cat. The field has potatoes. You write down which of them the neighbors prefer, and send your guests the note with a potato.",
+    "topic": "TP110"
   }
 ]
