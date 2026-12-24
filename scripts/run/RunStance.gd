@@ -169,12 +169,12 @@ static func stance_drift_preview(gs: Node) -> Dictionary:
 
 ## What LawGate reads: { bill_id: { "result", "day" } } for every decided bill (After Law cells on scenes, events and levels).
 static func law_facts(gs: Node) -> Dictionary:
-	return StatuteBook.law_facts(gs.statute_book)
+	return StatuteBook.law_facts(StatuteBook.standing(gs.statute_book))
 
 
 ## bill_id -> "passed"/"failed", for Office Notices and the Ticker.
 static func law_statuses(gs: Node) -> Dictionary:
-	return StatuteBook.status_map(gs.statute_book)
+	return StatuteBook.status_map(StatuteBook.standing(gs.statute_book))
 
 
 ## Applies Law Effects rows: their Effects cell through the same reward path
@@ -185,6 +185,11 @@ static func _apply_law_effect_rows(gs: Node, rows: Array) -> void:
 		var effects: Variant = row.get("effects")
 		if effects is Array:
 			RunMeta._apply_reward_entries(gs, effects)
+		for change: Variant in (row["bar_effects"] if row.get("bar_effects") is Array else []):
+			var bar_id := str((change as Dictionary).get("target", ""))
+			var moved := RunBars.move(gs, bar_id, SafeNum.to_int((change as Dictionary).get("delta")), RunBars.WHY_LAW, str(row.get("bill_id", "")))
+			if moved != 0:
+				gs.last_law_lines.append(RunBars.change_line(bar_id, moved))
 		var deltas := StatuteBook.meta_deltas(row)
 		var bill_id := str(row.get("bill_id", ""))
 		gs._cause = Text.say("record.cause_law", {"bill": str(

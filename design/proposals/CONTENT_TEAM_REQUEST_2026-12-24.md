@@ -53,7 +53,9 @@ Each scene is one Events row, one Decision Scenes row and three choices (four at
 
 ## Batch 2: the extremes
 
-An extreme is offered when a bar falls to Friction or rises to Conformity. Reaching it opens the topic and the bill; **only passing the bill** changes anything for good.
+An extreme is offered when a bar falls to Friction or rises to Conformity. Reaching it opens the topic and the bill; **only passing the bill** changes anything.
+
+*Updated the same day: the game's side is built, the "Circles" are now **donor groups** with Cameron's names (`design/CANON_RULINGS.md` section 23), and each law needs an **emergency motion** (table 2D).*
 
 ### 2A. Japan first (TP86, TP87, BI75, BI76)
 
@@ -120,6 +122,35 @@ Every bill needs a room of its own for this. Your package names the study sessio
 | BI75 | BI76 | BI77 | BI78 | BI79 | BI80 | BI81 | BI82 | BI83 | BI84 | BI85 | BI86 |
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | ST882 | ST883 | ST884 | ST885 | ST886 | ST887 | ST888 | ST889 | ST890 | ST891 | ST892 | ST893 |
+
+### 2D. The emergency motion (one for each of the twelve laws)
+
+When the bar comes back to 50 while an extreme law is in force, the national government tables an emergency motion to overturn it. There is no floor debate. **It always passes, with few Nays and few abstentions.** The announcement should give the real reason this law is being overturned: relations have calmed, and the law no longer fits them.
+
+| # | For each law | Exactly how much |
+|---|---|---|
+| 1 | The Prime Minister's announcement (Aki Rono, OP10) | 1 scene, 3 choices. Events Trigger `Bar Extreme`; the Decision Scenes row is Mandatory, Office Capitol, with Opens, Follows and After Law blank |
+| 2 | The whip | 1 scene, 3 choices. Trigger `Followup`; Follows the announcement, Delay 1; Speaker blank (the game picks the whip by Party support); Whip Bill is the motion; Activates `stage:ST290@B,C`. A gives the whip your word; B and C push back, which starts the fight that can lock the vote |
+| 3 | The vote | 1 scene, 1 or 2 choices. Trigger `Followup`; Follows the announcement, Delay 2; Speaker OP27; Vote Bill is the motion |
+| 4 | The motion | 1 Floor Vote Bills row: name and description. Its Decision Scene is the vote scene |
+| 5 | The parties | 6 Floor Vote Party Positions rows with a cue text each. **81 Aye or more of 101**: the workbook check refuses fewer |
+| 6 | Law Effects | 1 row, Passed: which organizations are pleased and which are let down. Leave Bar Effects blank |
+
+That is 36 scenes, 12 motions and 72 party rows in all. The scenes for EV47 and EV111 to EV118 (the CPTPP votes) are the pattern to copy.
+
+| Law | BI75 | BI76 | BI77 | BI78 | BI79 | BI80 | BI81 | BI82 | BI83 | BI84 | BI85 | BI86 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Motion | BI87 | BI88 | BI89 | BI90 | BI91 | BI92 | BI93 | BI94 | BI95 | BI96 | BI97 | BI98 |
+
+| Tab | Numbers for the motions |
+|---|---|
+| Events (EV) | EV330 to EV369 |
+| Decision Scenes (DS) | DS180 to DS219 |
+| Law Effects (LW) | LW176 to LW187 |
+
+**The folder scenes you already sent** (EV157, EV158, EV206 and so on) also need a Decision Scenes row each: Mandatory, Office Capitol, Opens and Follows blank, and Activates `unlock:LVxxx@A; unlock:LVyyy@A` for the topic level and the bill level. Leave Unlocks Level blank. The way-back scene Follows the folder, Delay 21 to 28, Follow If `B; C`, with the same Activates.
+
+**The scenes for a passed or a failed bill** use After Law (`BI75 passed`, `BI75 failed`), Delay 2 to 5.
 
 **Reword in your package:** "base towns" in TP91, BI77 (Who Gains, party lines, vote influence cues) and EV206. See the rulings below.
 

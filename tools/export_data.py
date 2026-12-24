@@ -232,6 +232,25 @@ SHEETS = {
             ("Cooldown Weeks", "cooldown_weeks", "int"),
         ],
     },
+    # What waits at each end of a bar (2026-12-24, Cameron): the topic, the bill and the folder scene that brings them, the donor group a passed
+    # bill earns, and the emergency motion that overturns the law once the bar is back at Overturned At. Checked by check_bar_extremes().
+    "Bar Extremes": {
+        "out": "bar_extremes.json", "key": "bar_id", "optional_sheet": True, "optional": ["Note"],
+        "columns": [
+            ("Bar ID", "bar_id", "id"),
+            ("Band", "band", "str"),
+            ("Topic ID", "topic_id", "str"),
+            ("Bill ID", "bill_id", "str"),
+            ("Folder Event ID", "folder_event_id", "str"),
+            ("Donor Group", "donor_group", "str"),
+            ("Weekly Funds", "weekly_funds", "int"),
+            ("Weekly Campaign Fund", "weekly_campaign_fund", "int"),
+            ("Overturned At", "overturned_at", "int"),
+            ("Overturn Bill ID", "overturn_bill_id", "str"),
+            ("Overturn Event ID", "overturn_event_id", "str"),
+            ("Active", "active", "str"),
+        ],
+    },
     # Who the player can be (2026-09-26 pull — was data/player.json, written
     # by hand, until now). Reshaped below (fold_player()) into
     # {"protagonists": [...]}: the four meta columns fold into one
@@ -542,6 +561,7 @@ SHEETS = {
             ("Campaign fund", "campaign_fund", "num"),   # optional: what a law adds to (or takes from) the campaign fund, in 円
             ("Staff Loyalty", "staff_loyalty", "num"),   # optional (2026-12-17): what a law adds to (or takes from) every hired person's Loyalty
             ("Staff Loyalty Who", "staff_loyalty_who", "str"),   # optional: one staff ID or role instead of everyone
+            ("Bar Effects", "bar_effects", "target_delta_list"),   # 2026-12-24: "BR01 -5", what the result does to an alignment bar (Timing Once)
             ("Note", "note", "str"),
         ],
     },
@@ -3281,6 +3301,74 @@ def news_stories(data):
     return {"visit_success", "lobbyist_work"} | {m.get("moment_id") for m in data.get("bar_moments", [])}
 
 
+# The trigger of an event that a bar at an extreme opens (the Bar Extremes tab says which).
+BAR_EXTREME_TRIGGER = "Bar Extreme"
+# An emergency motion always carries, with few Nays and abstentions (Cameron, 2026-12-24): at least this many of the 101 members vote Aye.
+EMERGENCY_MOTION_AYES = 81
+
+
+def check_bar_extremes(data, report):
+    """The Bar Extremes tab (2026-12-24, Cameron): every row names a real bar and band; a row switched on also needs everything it opens."""
+    bars = {b.get("bar_id"): b for b in data.get("bars", [])}
+    bands = {(b.get("band_set"), b.get("band")): b for b in data.get("bar_bands", [])}
+    events = {e.get("event_id"): e for e in data.get("events", [])}
+    scenes = {s.get("event_id"): s for s in data.get("decision_scenes", [])}
+    bills = data.get("floor_votes") or {}
+    topics = {t.get("topic_id") for t in data.get("topics", [])}
+    children = {}
+    for scene in data.get("decision_scenes", []):
+        children.setdefault(scene.get("follows"), []).append(scene)
+    named, seen = set(), set()
+    for row in data.get("bar_extremes", []):
+        where = f"Bar Extremes {row.get('bar_id')} {row.get('band')}"
+        band = bands.get((bars.get(row.get("bar_id"), {}).get("band_set"), row.get("band")))
+        if band is None:
+            report.error(where, "Bar ID and Band must be a bar and one of its bands")
+            continue
+        if where in seen:
+            report.error(where, "is listed twice")
+        seen.add(where)
+        if None in (row.get("weekly_funds"), row.get("weekly_campaign_fund"), row.get("overturned_at")) or not row.get("donor_group"):
+            report.error(where, "needs a Donor Group, Weekly Funds, Weekly Campaign Fund and Overturned At")
+        elif band["min"] <= row["overturned_at"] <= band["max"]:
+            report.error(where, "Overturned At lies inside the band, so the law would end where it began")
+        if not str(row.get("active") or "").lower().startswith("yes"):
+            continue
+        if row.get("topic_id") not in topics:
+            report.error(where, f"Topic {row.get('topic_id')!r} is not in the Topics tab")
+        for column in ("bill_id", "overturn_bill_id"):
+            if row.get(column) not in bills:
+                report.error(where, f"{column.replace('_', ' ').title()} {row.get(column)!r} is not in Floor Vote Bills")
+        wanted = [lv for lv in data.get("levels", []) if lv.get("topic") == row.get("topic_id") or row.get("bill_id") in [lv.get(f"stage_{n}") for n in range(1, 11)]]
+        if len(wanted) != 2:
+            report.error(where, f"needs one level for the topic and one for the bill; it has {len(wanted)}")
+        for level in wanted:
+            if str(level.get("needs_discovery") or "").lower() != "yes":
+                report.error(where, f"{level['level_id']} must have Needs Discovery Yes: only the folder opens it")
+        for column in ("folder_event_id", "overturn_event_id"):
+            eid = row.get(column)
+            if events.get(eid, {}).get("trigger") != BAR_EXTREME_TRIGGER or eid not in scenes:
+                report.error(where, f"{column.replace('_', ' ').title()} {eid!r} must be an event with Trigger {BAR_EXTREME_TRIGGER} and a row in Decision Scenes")
+            named.add(eid)
+        opened = str(scenes.get(row.get("folder_event_id"), {}).get("activates") or "")
+        for level in wanted:
+            if f"unlock:{level['level_id']}" not in opened:
+                report.error(where, f"the folder's Decision Scenes row must unlock {level['level_id']} in Activates")
+        chain = [scenes.get(row.get("overturn_event_id"), {})]
+        for scene in chain:
+            chain += children.get(scene.get("scene_id"), []) if scene else []
+        if not any(s.get("vote_bill") == row.get("overturn_bill_id") for s in chain):
+            report.error(where, f"no scene that follows {row.get('overturn_event_id')} holds the vote on {row.get('overturn_bill_id')} (Vote Bill)")
+        if not any(s.get("whip_bill") == row.get("overturn_bill_id") for s in chain):
+            report.error(where, f"no scene that follows {row.get('overturn_event_id')} is the whip's on {row.get('overturn_bill_id')} (Whip Bill)")
+        ayes = sum(p.get("votes_yes") or 0 for p in bills.get(row.get("overturn_bill_id"), {}).get("positions", []))
+        if ayes < EMERGENCY_MOTION_AYES:
+            report.error(where, f"{row.get('overturn_bill_id')} starts at {ayes} Aye; an emergency motion always carries, so it needs {EMERGENCY_MOTION_AYES} or more")
+    for eid, event in events.items():
+        if event.get("trigger") == BAR_EXTREME_TRIGGER and eid not in named:
+            report.warn(f"Events {eid}", f"has Trigger {BAR_EXTREME_TRIGGER}, but no active row of Bar Extremes names it, so it never comes")
+
+
 def check_alignment_bars(data, report):
     """The alignment bars (2026-12-24, Cameron): bands cover every number from a bar's Min to its Max exactly once, goals and moments
     name things that exist, and an active bar can be opened by a landing somewhere."""
@@ -3326,12 +3414,12 @@ def check_alignment_bars(data, report):
         for effect in activity.get("bar_effects") or []:
             if effect.get("target") not in bars:
                 report.error(f"Venue Activities {activity.get('activity_id')}", f"Bar Effects names '{effect.get('target')}', which is not in the Bars tab")
-    for table, columns, name in (("event_choices", ("bar_effects",), "Event Choices"), ("stages", ("bar_effects_support", "bar_effects_oppose"), "Stages")):
+    for table, columns, name in (("event_choices", ("bar_effects",), "Event Choices"), ("law_effects", ("bar_effects",), "Law Effects"), ("stages", ("bar_effects_support", "bar_effects_oppose"), "Stages")):
         for row in data.get(table, []):
             for column in columns:
                 for effect in row.get(column) or []:
                     if effect.get("target") not in bars:
-                        report.error(f"{name} {row.get('event_id') or row.get('stage_id')}", f"Bar Effects names '{effect.get('target')}', which is not in the Bars tab")
+                        report.error(f"{name} {row.get('event_id') or row.get('stage_id') or row.get('law_id')}", f"Bar Effects names '{effect.get('target')}', which is not in the Bars tab")
     known = {"Party": {p.get("party_id") for p in data.get("parties", [])}, "Booster": {b.get("booster_id") for b in data.get("boosters", [])}}
     seen = set()
     for goal in data.get("bar_goals", []):
@@ -3381,6 +3469,7 @@ def validate(data, report):
     bill_ids_all |= topic_ids
     check_topics(data, report, topic_ids)
     check_alignment_bars(data, report)
+    check_bar_extremes(data, report)
     segment_names = {r["name_en"] for r in data["segments"] if r.get("name_en")}
     segment_ids = ids_from(data["segments"], "segment_id")
     card_ids = ids_from(data["cards"], "card_id")
@@ -4143,8 +4232,8 @@ def validate(data, report):
     for row in data.get("events", []):
         eid = row["event_id"]
         event_ids.add(eid)
-        if row["trigger"] not in ("Buyable", "Random", "Dated", "Followup", "Train", "Campaign", *PROMISE_TRIGGERS):
-            report.error("Events", f"{eid} has Trigger '{row['trigger']}' — expected Buyable, Random, Dated, Followup, Train, Campaign or {', '.join(PROMISE_TRIGGERS)}")
+        if row["trigger"] not in ("Buyable", "Random", "Dated", "Followup", "Train", "Campaign", BAR_EXTREME_TRIGGER, *PROMISE_TRIGGERS):
+            report.error("Events", f"{eid} has Trigger '{row['trigger']}' — expected Buyable, Random, Dated, Followup, Train, Campaign, {BAR_EXTREME_TRIGGER} or {', '.join(PROMISE_TRIGGERS)}")
         # A broken promise's scene is filled from the promise (RunBrokenPromises.fill); no other event has these words to give.
         texts = [str(row.get("flavor") or "")] + [str(c.get(k) or "") for c in data.get("event_choices", []) if c["event_id"] == eid for k in ("choice_text", "result_text")]
         slots = {m for t in texts for m in re.findall(r"\{(?:[Tt]he )?([a-z_]+)\}", t)}
@@ -4837,6 +4926,7 @@ def check_decision_scenes(data, report):
         | {str(v.get("visitor_id")) for v in data.get("visitors", [])} | campaign_staff | {"colleague"}
     bg_dir = REPO_ROOT / "assets" / "backgrounds"
     cities = {str(r.get("zone")) for r in data.get("regions", [])}
+    at_extremes = set()   # the scenes a bar at an extreme opens
     landings = {}   # city -> the scene that opens on the first landing there (2026-12-24)
     seen_ids, seen_events = set(), set()
     for scene in data.get("decision_scenes", []):
@@ -4860,6 +4950,11 @@ def check_decision_scenes(data, report):
                     report.error(where, "A Random scene is a first scene with no Opens; it is drawn by Weight")
             elif str(event.get("trigger")) == "Campaign":
                 report.error(where, f"Event {eid} has Trigger Campaign, which only a Random scene may use")
+            elif str(event.get("trigger")) == BAR_EXTREME_TRIGGER:
+                # A folder or the announcement of an emergency motion: the bar decides its day (the Bar Extremes tab names it).
+                if scene.get("opens") or scene.get("follows") or scene.get("after_law") or scene.get("kind") != "Mandatory":
+                    report.error(where, f"Event {eid} has Trigger {BAR_EXTREME_TRIGGER}: its scene is Mandatory, with no Opens, Follows or After Law")
+                at_extremes.add(sid)
             elif scene.get("after_law"):
                 if str(event.get("trigger")) != "Followup":
                     report.error(where, f"Event {eid} has Trigger '{event.get('trigger')}'; a scene that waits on a law needs a Followup event")
@@ -4893,7 +4988,7 @@ def check_decision_scenes(data, report):
             report.error(where, f"Kind is {scene.get('kind')!r}; it must be Mandatory, Optional or Random")
         if scene.get("follows") and not scene.get("delay") and scene.get("delay") != 0:
             report.warn(where, "A follow-up with no Delay comes due the day the earlier scene is answered")
-        if not scene.get("follows") and not scene.get("after_law") and scene.get("kind") != "Random" and sid not in landings.values() \
+        if not scene.get("follows") and not scene.get("after_law") and scene.get("kind") != "Random" and sid not in landings.values() and sid not in at_extremes \
                 and not _real_date(scene.get("opens")):
             report.error(where, f"Opens {scene.get('opens')!r} is not a real YY.MM.DD date")
         # P20 columns: the card, the Random draw (Weight, Weight Late, Repeat, Cooldown Weeks), the phases it may appear in and what it needs.

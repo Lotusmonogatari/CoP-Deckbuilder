@@ -110,14 +110,14 @@ The dues limit (`dues_limit_cap_percent` of the Funds cap: 90,000円 at the star
 
 Balance and Rules rows whose key is named in no catalog row's Amount, Caps, Inputs, Source or Difficulty (a warning, not a failure). 81 presentation levers (images, scrolling, cue timing, colours and the like) are left out of this list.
 
-353 levers in 83 groups (by the first word of the key):
+355 levers in 83 groups (by the first word of the key):
 
 - **accusation** (1): `accusation_triggers`
 - **amendment** (4): `amendment_carried_organization_move`, `amendment_law_effect`, `amendment_reaction`, `amendment_tabled_organization_move`
 - **audience** (1): `audience_scale_largest_bonus`
 - **audio** (1): `audio_default_volume`
 - **awareness** (2): `awareness_gaffe_roll_delta`, `awareness_maximum`
-- **bar** (3): `bar_history_kept`, `bar_history_shown`, `bar_moment_every_weeks`
+- **bar** (5): `bar_extreme_warning_points`, `bar_folder_gap_weeks`, `bar_history_kept`, `bar_history_shown`, `bar_moment_every_weeks`
 - **bill** (3): `bill_position_lean_threshold`, `bill_question_share_percent`, `bill_vote_stage`
 - **blunder** (3): `blunder_cancel_xp_tier_1`, `blunder_cancel_xp_tier_2`, `blunder_cancelled_chance_factor`
 - **brief** (2): `brief_standard_energy`, `brief_standard_hand`

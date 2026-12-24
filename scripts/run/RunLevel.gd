@@ -216,7 +216,7 @@ static func _conclude_level(gs: Node, level_id: String) -> void:
 	# Laws with an "each level" effect pay out at the end of every level
 	# after the one that passed them, win or loss (Law Effects tab).
 	RunStance._apply_law_effect_rows(gs, StatuteBook.ongoing_effects(
-		gs.statute_book, DataDB.law_effects, gs.levels_completed_count, RunAmendment.law_size(true)))
+		StatuteBook.standing(gs.statute_book), DataDB.law_effects, gs.levels_completed_count, RunAmendment.law_size(true)))
 
 	if gs.last_level_outcome == LevelRunner.WON:
 		gs._cause = Text.say("record.cause_level_win")

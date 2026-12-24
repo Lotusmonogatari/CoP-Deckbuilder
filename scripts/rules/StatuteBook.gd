@@ -104,8 +104,30 @@ static func player_took_a_side(book: Array, bill_id: String) -> bool:
 static func is_closed(book: Array, bill_id: String) -> bool:
 	for law: Dictionary in book:
 		if str(law.get("bill_id", "")) == bill_id:
-			return bool(law.get("passed", false)) or _rejected_outright(law)
+			return (bool(law.get("passed", false)) and not is_overturned(law)) or _rejected_outright(law)
 	return false
+
+
+## True for a law that passed and was overturned by a later vote (2026-12-24, Cameron). It stays in the book as history, but no longer
+## has any effect, and its bill may be put to the house again.
+static func is_overturned(law: Dictionary) -> bool:
+	return law.has("overturned_day")
+
+
+## The laws in force: passed, and not overturned since.
+static func in_force(book: Array) -> Array:
+	return book.filter(func(law: Dictionary) -> bool: return bool(law.get("passed", false)) and not is_overturned(law))
+
+
+## The book as conditions read it: every decided bill, less the laws overturned since.
+static func standing(book: Array) -> Array:
+	return book.filter(func(law: Dictionary) -> bool: return not is_overturned(law))
+
+
+static func overturn(book: Array, bill_id: String, day: int) -> void:
+	for law: Dictionary in book:
+		if str(law.get("bill_id", "")) == bill_id and bool(law.get("passed", false)):
+			law["overturned_day"] = day
 
 
 ## True when the Nay votes alone reach a majority of the whole house (51 of 101).
@@ -166,7 +188,16 @@ static func effects_for(law_effects: Array, bill_id: String, passed: bool,
 	return found
 
 
-## A copy of a row whose organizations move by at most `org_size`, in the same direction.
+## What a bill's result does to the alignment bars (the Bar Effects column, 2026-12-24): [ { "target", "delta" } ].
+static func bar_effects(law_effects: Array, bill_id: String, passed: bool, org_size: int = FULL_SIZE) -> Array:
+	var found: Array = []
+	for row: Dictionary in effects_for(law_effects, bill_id, passed, ONCE, org_size):
+		if row.get("bar_effects") is Array:
+			found.append_array(row["bar_effects"])
+	return found
+
+
+## A copy of a row whose organizations and alignment bars move by at most `org_size`, in the same direction.
 static func _shrunk(row: Dictionary, org_size: int) -> Dictionary:
 	var out := row.duplicate(true)
 	var entries: Variant = out.get("effects")
@@ -180,6 +211,8 @@ static func _shrunk(row: Dictionary, org_size: int) -> Dictionary:
 					delta[end] = clampi(int(delta.get(end, 0)), -org_size, org_size)
 			elif delta != null:
 				entry["delta"] = clampi(int(delta), -org_size, org_size)
+	for entry: Dictionary in (out["bar_effects"] if out.get("bar_effects") is Array else []):
+		entry["delta"] = clampi(SafeNum.to_int(entry.get("delta")), -org_size, org_size)
 	return out
 
 

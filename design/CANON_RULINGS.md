@@ -343,3 +343,5 @@ A donor group is a group of businesses that gains from a law passed when an alig
 | China | Conformity | BI84 | Continental Traders Circle | **Kitamaebune Donor Group** | 北前船 |
 | Singapore | Friction | BI85 | Home Records Circle | **Kōtta Hori Donor Group** | 凍った堀 |
 | Singapore | Conformity | BI86 | Open Contracts Circle | **Clean Government Donor Group** |  |
+
+**The emergency motion.** When a bar comes back to 50 while its extreme law is in force, the government tables an emergency motion to overturn the law. The Prime Minister announces it, the whip works the member, and the house votes with no floor debate. It always passes, with few Nays and abstentions. Donor groups are shown by name only, with no English explanation.

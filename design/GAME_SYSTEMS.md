@@ -615,6 +615,21 @@ Optional **Event Choices** columns (Cameron, 2026-12-17; rules in `scripts/rules
 
 The **International page** (Reputation, Overview) shows the number, what each party and organization wants, the latest news and what moved it.
 
+**The extremes** (`BarExtremes`, `RunExtremes`; the Bar Extremes tab has one row for each end of each bar; Cameron, 2026-12-24). **All twelve rows are switched off until their content is in.**
+
+| Step | Rule |
+|---|---|
+| A bar enters Friction or Conformity | A folder waits for the player: a Mandatory scene at the Capitol, one a week if several wait, never while they are abroad. The first visit is not needed. Drift or the player may have moved the bar. Nothing else changes |
+| Taking it up | The topic level and the bill level open (Activates on the folder's scene) and stay open if the bar drifts back |
+| Leaving it closed | Its way-back scene follows. After that the folder returns when the bar next enters the extreme, at least 8 weeks after the last one (Balance `Bar: Folder Gap Weeks`) |
+| The bill passes | The bar moves by the Law Effects row's **Bar Effects** (at most the amended size if the bill was amended) and stops drifting. Rooms, answers, activities abroad and news still move it. This holds however the player voted |
+| The donor group | Pays its Weekly Funds and Weekly Campaign Fund (15,000円 each) every week's end, only to a player who voted Aye. No visit is needed |
+| The bill fails | The bar moves by the Failed row. The usual rule decides whether the bill can be tried again |
+| The bar comes back to Overturned At (50) while the law stands | The Prime Minister's announcement opens an emergency motion; the whip and the vote follow, with no floor debate. A bar already past 50 when the bill passed must first go back to the extreme's side. Standing with organizations sways nobody on a motion (`RunExtremes.is_motion`), and the exporter refuses one that starts below 81 Aye |
+| The motion passes | The law is overturned (`overturned_day` in the statute book; the Library keeps its page and says so). The drift returns, the donor group stops, and conditions such as `BI75 passed` no longer hold. The country's general levels lose their cooldown. The two extreme levels are hidden until the next folder, and the whole story can happen again |
+
+The International page warns within 5 points of an extreme (`Bar: Extreme Warning Points`), and each country's page has an "At the extremes" card. The briefing and the vote screen say what the vote does before it is held; the result and the new week's report say what it did.
+
 **Trips** (`RunTrips`; the Regions tab lists the cities, and only Active ones can be visited):
 
 | Rule | |

@@ -22,6 +22,8 @@ static func build(law: Dictionary, bill: Dictionary) -> Control:
 	_line(column, Text.say("record.law_marker_passed" if passed else "record.law_marker_failed"), 20.0, "ink", "Result", true)
 	if int(law.get("enacted_day", -1)) >= 0:
 		_line(column, Text.say("law_record.decided", {"date": RunCodex.day_date_text(GameState, int(law["enacted_day"]))}), 12.0, "muted", "Decided")
+	if StatuteBook.is_overturned(law):
+		_line(column, Text.say("law_record.overturned", {"date": RunCodex.day_date_text(GameState, int(law["overturned_day"]))}), 14.0, "ink", "Overturned", true)
 	var totals := [int(law.get("yes", 0)), int(law.get("no", 0)), int(law.get("abstain", 0))]
 	if int(law.get("yes_needed", 0)) > 0:
 		_line(column, Text.say("floor_vote.req_line", {"requirement": VoteWords.requirement_label(str(law.get("requirement", ""))),

@@ -131,7 +131,7 @@ func start_voting() -> void:
 		"player_party": str(DataDB.player.get("party", "")),
 		"meta": RunParties.effective_meta(GameState),
 		"booster_standing": GameState.booster_standing,
-		"triggers": DataDB.vote_influence_triggers,
+		"triggers": [] if RunExtremes.is_motion(str((_stage.get("floor_vote", {}) as Dictionary).get("bill_id", ""))) else DataDB.vote_influence_triggers,
 		"default_threshold": Levers.whole("vote_influence_default_threshold"),
 		"resistance_by_party": _resistance_by_party(),
 		"default_resistance": Levers.whole("vote_swing_resistance_default"),
@@ -293,6 +293,12 @@ func _add_bill_card(column: VBoxContainer, look: Dictionary) -> void:
 		"requirement": VoteWords.requirement_label(engine.requirement()),
 		"needed": engine.yes_needed_now(), "house": house})
 	bill_box.add_child(rule)
+	# What the result does to an alignment bar, said before the vote (2026-12-24).
+	for words: String in RunExtremes.stakes(str(engine.bill().get("bill_id", "")), bool(engine.bill().get("amended", false))):
+		var stake := Label.new()
+		stake.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		stake.text = words
+		bill_box.add_child(stake)
 	# Whether the influence gate is open lives in one line; the pop-up behind its button is built fresh on each press, so it
 	# always shows the standing right now.
 	var influence_line := Label.new()
@@ -876,6 +882,8 @@ func _show_outcome(result: Dictionary, stance_note: String = "") -> void:
 		_outcome_body.text += "\n" + _whip_note
 	if not GameState.last_promise_line.is_empty():
 		_outcome_body.text += "\n" + GameState.last_promise_line
+	for line: String in GameState.last_law_lines:
+		_outcome_body.text += "\n" + line
 	for line: String in RequestLines.outcome_lines(GameState.last_patron_outcome):
 		_outcome_body.text += "\n" + line
 

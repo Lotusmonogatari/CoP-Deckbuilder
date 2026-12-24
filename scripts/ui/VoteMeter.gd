@@ -36,6 +36,17 @@ func show_totals(aye: int, nay: int, abstain: int, needed: int) -> void:
 	queue_redraw()
 
 
+## Where each count is centred: over its own block, but MIN_GAP from its neighbours and inside `width`, so the counts of two small blocks at
+## the bar's end stand side by side instead of on top of each other (2026-12-24).
+static func spread(centres: Array[float], width: float) -> Array[float]:
+	var out := centres.duplicate()
+	for i in out.size():
+		out[i] = maxf(out[i], MIN_GAP / 2.0 if i == 0 else out[i - 1] + MIN_GAP)
+	for i in range(out.size() - 1, -1, -1):
+		out[i] = minf(out[i], width - MIN_GAP / 2.0 if i == out.size() - 1 else out[i + 1] - MIN_GAP)
+	return out
+
+
 func _draw() -> void:
 	var house := _aye + _nay + _abstain
 	if house <= 0 or size.x <= 0.0:
@@ -59,10 +70,7 @@ func _draw() -> void:
 	var bar := Rect2(0, bar_top, size.x, BAR_HEIGHT)
 	SlantBar.draw_parts(self, bar, parts, BORDER)
 	# Counts sit over their own block, nudged apart only if they would collide.
-	for i in range(1, centres.size()):
-		centres[i] = maxf(centres[i], centres[i - 1] + MIN_GAP)
-	for i in range(centres.size() - 2, -1, -1):
-		centres[i] = minf(centres[i], centres[i + 1] - MIN_GAP)
+	centres = spread(centres, size.x)
 	var font := get_theme_default_font()
 	for i in blocks.size():
 		var left: float = clampf(centres[i] - MIN_GAP / 2.0, 0.0, size.x - MIN_GAP)

@@ -1,6 +1,22 @@
 # When a bar reaches an extreme: build outline
 
-**Status: proposal of 2026-12-24, waiting for Cameron's "go". Nothing is built.** This is the "step 5" that `ALIGNMENT_BARS_TOKYO_OUTLINE_2026-12-24.md` left for later. Sources: the Bar Extremes, Modifiers, Law Effects and Events tabs of the two content packages, Cameron's rulings, and the code as it stands.
+**Status: Cameron said go on 2026-12-24, with the changes in "Cameron's answers" below. Built the same day and switched off until the content is in.** This is the "step 5" that `ALIGNMENT_BARS_TOKYO_OUTLINE_2026-12-24.md` left for later. Where the sections below differ from the answers, the answers hold; `design/GAME_SYSTEMS.md` says how it works now.
+
+## Cameron's answers (2026-12-24)
+
+| # | Question | Answer |
+|---|---|---|
+| 1 | A folder before the first visit | Yes |
+| 2 | The player's vote | The law stops the drift however the player voted. The donor group pays only a player who voted Aye: a Nay, an abstention or a missed vote earns nothing |
+| 3 | When the bar comes back to 50 while an extreme law is in force | The government tables an emergency motion to overturn it: the Prime Minister's announcement, a whip who can lock the player in, then the vote, with no floor debate. It always passes, with few Nays and abstentions |
+| 4 | After the overturning | The country's general levels are available again. The two extreme levels are held back until the bar reaches the extreme again |
+| 5 | Folders | One a week |
+| 6 | Japan's bar stopped at Friction | Leave the party's reward as it is |
+| 7 | Where the names and numbers go | The new Bar Extremes tab |
+| | Names | Donor groups, by name only, with no English explanation. The stopped drift has no name of its own on screen |
+| | Emergency motions | One set of scenes for each of the twelve laws |
+
+Because a bar has to pass 50 on its way from one extreme to the other, the first law is always overturned before the second can come. No separate rule for "the later law replaces the earlier one" was needed.
 
 ## Summary
 

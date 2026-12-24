@@ -15,7 +15,7 @@ static func _codex_start(gs: Node) -> void:
 
 ## Every document there is in this run: the Library Documents tab's, then a page for each decided bill the tab says nothing about (LawRecord).
 static func documents(gs: Node) -> Array:
-	return Codex.as_voted(DataDB.library_documents, RunStance.law_statuses(gs)) + LawRecord.documents(gs.statute_book, DataDB.library_documents, DataDB.floor_votes)
+	return Codex.as_voted(DataDB.library_documents, StatuteBook.status_map(gs.statute_book)) + LawRecord.documents(gs.statute_book, DataDB.library_documents, DataDB.floor_votes)
 
 
 static func _library_document(gs: Node, doc_id: String) -> Dictionary:
@@ -41,7 +41,7 @@ static func codex_find(gs: Node, doc_id: String) -> bool:
 
 ## Finds the `law` documents whose bill has the result they name (called when a law is recorded and when the Library opens).
 static func codex_sync_laws(gs: Node) -> void:
-	for doc_id: String in Codex.found_by_laws(documents(gs), RunStance.law_statuses(gs)):
+	for doc_id: String in Codex.found_by_laws(documents(gs), StatuteBook.status_map(gs.statute_book)):
 		codex_find(gs, doc_id)
 
 

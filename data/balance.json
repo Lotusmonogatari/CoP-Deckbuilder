@@ -521,5 +521,7 @@
   "bar_history_kept": 40,
   "bar_history_shown": 12,
   "trip_flight_hours": 4,
+  "bar_extreme_warning_points": 5,
+  "bar_folder_gap_weeks": 8,
   "xp_tiers": {}
 }

@@ -123,20 +123,22 @@ static func children_of(scenes: Array, scene_id: String) -> Array:
 	return out
 
 
-## How many follow-ups hang under `scene_id`, down every branch. A loop is cut off rather than followed forever.
+## How many follow-ups hang under `scene_id`, down every branch.
 static func descendant_count(scenes: Array, scene_id: String) -> int:
-	var seen := {scene_id: true}
-	var queue: Array = [scene_id]
-	var count := 0
-	while not queue.is_empty():
-		var next := str(queue.pop_front())
-		for child: Dictionary in children_of(scenes, next):
+	return family(scenes, scene_id).size() - 1
+
+
+## `scene_id` and every scene that follows it, down every branch. A loop is cut off rather than followed forever.
+static func family(scenes: Array, scene_id: String) -> Array[String]:
+	var found: Array[String] = [scene_id]
+	var next := 0
+	while next < found.size():
+		for child: Dictionary in children_of(scenes, found[next]):
 			var id := str(child.get("scene_id", ""))
-			if not seen.has(id):
-				seen[id] = true
-				count += 1
-				queue.append(id)
-	return count
+			if not found.has(id):
+				found.append(id)
+		next += 1
+	return found
 
 
 ## The day a follow-up comes due: the day its earlier scene was answered plus its Delay; -1 when it cannot come (the earlier

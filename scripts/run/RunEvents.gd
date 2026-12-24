@@ -136,6 +136,7 @@ static func apply_event_choice(gs: Node, event_id: String, letter: String, deleg
 	if not scene.is_empty() and not gs.decision_log.has(str(scene.get("scene_id", ""))):
 		gs.decision_log[str(scene.get("scene_id", ""))] = {"day": WeekCalendar.today_number(gs.calendar, RunCalendar.calendar_config(gs)), "choice": letter}
 		lines.append_array(RunScenes._start_scene_activations(gs, scene, letter))
+	RunExtremes.scene_answered(gs, event_id)
 	if not scene.is_empty():
 		lines.append_array(RunCampaign._campaign_scene_answered(gs, scene, chosen, letter))
 	lines.append_array(_apply_event_links(gs, chosen, delegate_id, str(gs.promise_scene.get("accuser_id", "")) if RunBrokenPromises.is_scene(event) else ""))

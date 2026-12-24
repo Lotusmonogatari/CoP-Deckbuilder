@@ -12,6 +12,7 @@ const WHY_MOMENT := "moment"
 const WHY_TOPIC := "topic"
 const WHY_VENUE := "venue"
 const WHY_EVENT := "event"
+const WHY_LAW := "law"
 
 
 const NOT_VISITED := -1
@@ -41,6 +42,16 @@ static func _entry(gs: Node, bar_id: String) -> Dictionary:
 	if not gs.alignment_bars.has(bar_id):
 		gs.alignment_bars[bar_id] = {"value": value_of(gs, bar_id), "opened": NOT_VISITED, "history": []}
 	return gs.alignment_bars[bar_id]
+
+
+## The city whose first visit makes this bar pay ("" when no region feeds it).
+static func city_of(bar_id: String) -> String:
+	for link: Dictionary in DataDB.region_bars:
+		if str(link["bar_id"]) == bar_id:
+			for region: Dictionary in DataDB.regions:
+				if str(region["region_id"]) == str(link["region_id"]):
+					return str(region["city"])
+	return ""
 
 
 ## Where the bar stands.
@@ -84,12 +95,14 @@ static func move(gs: Node, bar_id: String, delta: int, why: String, id: String =
 		history.append({"week": _week(gs), "value": after, "change": after - before, "why": why, "id": id})
 		while history.size() > Levers.whole("bar_history_kept"):
 			history.pop_front()
+		RunExtremes.on_moved(gs, bar_id, before, after)
 	return after - before
 
 
 ## A week ends. Each bar pays for where it stood all week if the player has been there, then drifts; every few weeks one country, in turn,
 ## has news. Returns one report for each bar, for the new week's cards:
-##   { "bar_id", "visited", "before", "after", "drift", "moment" (its id or ""), "moment_change", "party" (points), "funds", "organizations" [ids] }
+##   { "bar_id", "visited", "before", "after", "drift", "moment" (its id or ""), "moment_change", "party" (points), "funds", "organizations" [ids],
+##     "drift_stopped" (a law holds it), "donors" (RunExtremes.pay_donors) }
 static func settle_week(gs: Node) -> Array[Dictionary]:
 	var reports: Array[Dictionary] = []
 	var news := AlignmentBars.news_turn(running_ids(), _week(gs), Levers.whole("bar_moment_every_weeks"), gs.run_seed)
@@ -97,10 +110,13 @@ static func settle_week(gs: Node) -> Array[Dictionary]:
 		var bar := AlignmentBars.find(DataDB.bars, bar_id)
 		var report := {"bar_id": bar_id, "visited": is_visited(gs, bar_id), "before": value_of(gs, bar_id)}
 		report.merge(_pay(gs, bar))
-		report["drift"] = move(gs, bar_id, AlignmentBars.drift(bar, gs.run_seed, _week(gs)), WHY_DRIFT)
+		report["donors"] = RunExtremes.pay_donors(gs, bar_id)
+		report["drift_stopped"] = RunExtremes.drift_stopped(gs, bar_id)
+		report["drift"] = 0 if report["drift_stopped"] else move(gs, bar_id, AlignmentBars.drift(bar, gs.run_seed, _week(gs)), WHY_DRIFT)
 		report.merge(_play_moment(gs, bar) if bar_id == news else {"moment": "", "moment_change": 0})
 		report["after"] = value_of(gs, bar_id)
 		reports.append(report)
+	RunExtremes.catch_up(gs)
 	return reports
 
 

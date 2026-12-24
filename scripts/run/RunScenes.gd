@@ -41,6 +41,10 @@ static func due_dated_event(gs: Node) -> String:
 			gs.decision_log[str(scene.get("scene_id", ""))] = {"day": today, "choice": gs.WHIP_SKIPPED_LETTER}
 			continue
 		return str(scene.get("event_id", ""))
+	# A folder from a bar at an extreme, or the motion that overturns its law (2026-12-24).
+	var extreme := RunExtremes.due_event(gs)
+	if not extreme.is_empty():
+		return extreme
 	return "" if RunTrips.is_abroad(gs) else RunCampaign.campaign_moment_due(gs)
 
 

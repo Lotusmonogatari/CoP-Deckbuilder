@@ -4644,3 +4644,16 @@ Cameron answered twenty popup questions; the answers are in `design/CANON_RULING
 | The 42 people in the cities marked approved | Area Characters |
 
 New papers: the content team's request for the next three batches (`design/proposals/CONTENT_TEAM_REQUEST_2026-12-24.md`) and the list of what each numbered provision says (`design/review/PROVISIONS_FIVE_CITIES_2026-12-24.md`).
+
+## The bars' extremes: folders, donor groups and emergency motions (2026-12-24, Cameron)
+
+Built from `design/proposals/BAR_EXTREMES_OUTLINE_2026-12-24.md` and Cameron's answers in it. **Nothing shows in the game yet:** the twelve rows of the new Bar Extremes tab are switched off until the content team's batch 2 is in.
+
+- **A bar at Friction or Conformity brings a folder.** Taking it up opens a topic level and a bill level. Passing the bill stops the bar's weekly drift, and a donor group pays 15,000円 in Funds and 15,000円 for the campaign each week to a player who voted Aye.
+- **Back at 50, the government overturns the law** by an emergency motion: announcement, whip, vote. The country's general levels can be played again at once; the extreme ones wait for the next folder.
+- **Said on screen:** the International page (a warning near an extreme, "At the extremes", "It no longer drifts from week to week"), the briefing, the vote screen before and after, the new week's report, and the Library's page of an overturned law.
+- **Workbook:** the Bar Extremes tab, the Bar Effects column on Law Effects, the event Trigger `Bar Extreme`, two Balance rows, 26 sentences (Claude's drafts). Script: `tools/workbook/archive/bar_extremes_2026-12-24.py`.
+- **Fixed with it:** on a vote's result, the Nay and Abstain counts printed on top of each other when both were small.
+- **Content team:** table 2D of `design/proposals/CONTENT_TEAM_REQUEST_2026-12-24.md` asks for the twelve motions (36 scenes, 12 motions, 72 party rows).
+
+Tests: `test_bar_extremes.gd`, `test_vote_meter.gd`, the click test `bar_extremes_test` (they use a made-up country, `tests/bar_extreme_country.gd`).

@@ -23,6 +23,9 @@ static func detail_cards(look: Dictionary, bar_id: String, flights: Callable = C
 	if flights.is_valid() and not RunTrips.is_abroad(GameState):
 		rows.append(flights.call(look))
 	rows.append(_bands_card(look, bar))
+	var extremes := InternationalModel.extremes(bar_id)
+	if not extremes.is_empty():
+		rows.append(_extremes_card(look, extremes))
 	rows.append(_wishes_card(look, "BarParties", Text.say("bars.parties_heading"), InternationalModel.wishes(bar_id, AlignmentBars.PARTY)))
 	rows.append(_wishes_card(look, "BarOrganizations", Text.say("bars.organizations_heading"), InternationalModel.wishes(bar_id, AlignmentBars.ORGANIZATION)))
 	var latest := InternationalModel.latest_moment(bar_id)
@@ -42,6 +45,7 @@ static func bar_card(look: Dictionary, bar: Dictionary) -> Control:
 	card.name = "Bar_" + str(bar["bar_id"])
 	var column := card.get_node("Column") as VBoxContainer
 	var goal: Dictionary = bar["goal"]
+	var stopped := RunExtremes.drift_stopped(GameState, str(bar["bar_id"]))
 	var badge := "bars.not_visited"
 	if bool(bar["visited"]):
 		badge = "bars.in_range" if bool(bar["in_range"]) else "bars.out_of_range"
@@ -68,7 +72,23 @@ static func bar_card(look: Dictionary, bar: Dictionary) -> Control:
 		if int(bar["need"]) != 0:
 			_add_line(card, Text.say("bars.need_rise" if int(bar["need"]) > 0 else "bars.need_fall", {"count": absi(int(bar["need"]))}))
 	if not bool(bar["visited"]):
-		_add_line(card, Text.say("bars.at_rest", {"city": str(bar["city"])}), true)
+		_add_line(card, Text.say("bars.visit_pays" if stopped else "bars.at_rest", {"city": str(bar["city"])}), true)
+	if stopped:
+		_add_line(card, Text.say("bars.no_drift"), true)
+	var near := InternationalModel.near_extreme(str(bar["bar_id"]))
+	if not near.is_empty():
+		_add_line(card, Text.say("bars.near_extreme", {"band": str(near["band"]), "count": int(near["points"])}))
+	return card
+
+
+## What waits at each end of the bar: the question and the bill it brings, whether they are open, or what the law passed there does.
+static func _extremes_card(look: Dictionary, extremes: Array[Dictionary]) -> Control:
+	var card := OfficeFrameStyles.card(look, Text.say("bars.extremes_heading"))
+	card.name = "BarExtremes"
+	for extreme: Dictionary in extremes:
+		card.get_node("Column").add_child(_pair(str(extreme["band"]), Text.say("bars.range", {"min": int(extreme["min"]), "max": int(extreme["max"])}), look, false))
+		for line: String in extreme["lines"]:
+			_add_line(card, line, true)
 	return card
 
 

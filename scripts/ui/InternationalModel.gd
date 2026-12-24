@@ -18,7 +18,7 @@ static func bar(bar_id: String) -> Dictionary:
 	var goal := party_goal(bar_id)
 	var history := RunBars.history_of(gs, bar_id)
 	return {
-		"bar_id": bar_id, "name": str(row.get("name", "")), "country": str(row.get("country", "")), "city": city_of(bar_id),
+		"bar_id": bar_id, "name": str(row.get("name", "")), "country": str(row.get("country", "")), "city": RunBars.city_of(bar_id),
 		"min": int(row.get("min", 0)), "max": int(row.get("max", 100)), "value": value, "band": RunBars.band_of(gs, bar_id), "visited": RunBars.is_visited(gs, bar_id),
 		"bands": AlignmentBars.bands_of(DataDB.bar_bands, row), "goal": goal, "in_range": not goal.is_empty() and AlignmentBars.in_range(goal, value),
 		"need": need(goal, value), "pay": goal_pay(goal), "history": history,
@@ -86,6 +86,7 @@ static func history_line(entry: Dictionary) -> Dictionary:
 		RunBars.WHY_MOMENT: reason = NewWeekReportView.moment_title(str(entry["id"]))
 		RunBars.WHY_VENUE: reason = str(RunVenues.venue_activity(GameState, str(entry["id"])).get("name", ""))
 		RunBars.WHY_EVENT: reason = str(RunScenes.get_event(GameState, str(entry["id"])).get("title", ""))
+		RunBars.WHY_LAW: reason = Text.say("bars.why_law", {"bill": str(DataDB.get_bill(str(entry["id"])).get("bill_name", ""))})
 		RunBars.WHY_TOPIC: reason = Text.say("bars.why_topic", {"topic": str(DataDB.get_subject(str(entry["id"])).get("bill_name", ""))})
 	return {"text": reason, "change": int(entry["change"]), "value": int(entry["value"])}
 
@@ -101,16 +102,6 @@ static func latest_moment(bar_id: String) -> Dictionary:
 	return {}
 
 
-## The city whose first visit makes this bar pay.
-static func city_of(bar_id: String) -> String:
-	for link: Dictionary in DataDB.region_bars:
-		if str(link["bar_id"]) == bar_id:
-			for region: Dictionary in DataDB.regions:
-				if str(region["region_id"]) == str(link["region_id"]):
-					return str(region["city"])
-	return ""
-
-
 ## The briefing's lines for a level about another country: how far winning every room moves its bar, for each side.
 static func briefing_lines(level: Dictionary) -> Array[String]:
 	var lines: Array[String] = []
@@ -119,4 +110,44 @@ static func briefing_lines(level: Dictionary) -> Array[String]:
 	for bar_id: String in for_it:
 		lines.append(Text.say("briefing.bar_effect", {"bar": str(AlignmentBars.find(DataDB.bars, bar_id).get("name", bar_id)),
 			"support": "%+d" % int(for_it[bar_id]), "oppose": "%+d" % int(against.get(bar_id, 0))}))
+	var bill := DataDB.get_floor_vote(str(level.get("level_id", "")))
+	if not bill.is_empty():
+		lines.append_array(RunExtremes.stakes(str(bill["bill_id"])))
 	return lines
+
+
+## What waits at each end of a bar, lowest first: [ { "band", "min", "max", "lines": [sentences], "in_force" } ]. [] while its content is not in.
+static func extremes(bar_id: String) -> Array[Dictionary]:
+	var out: Array[Dictionary] = []
+	for row: Dictionary in RunExtremes.rows_of(bar_id):
+		var band := RunExtremes.band_of(row)
+		out.append({"band": str(row["band"]), "min": int(band["min"]), "max": int(band["max"]), "lines": _extreme_lines(row, band),
+			"in_force": BarExtremes.in_force(row, GameState.statute_book)})
+	out.sort_custom(func(a: Dictionary, b: Dictionary) -> bool: return int(a["min"]) < int(b["min"]))
+	return out
+
+
+static func _extreme_lines(row: Dictionary, band: Dictionary) -> Array[String]:
+	var words := {"topic": str(DataDB.get_subject(str(row["topic_id"])).get("bill_name", "")), "bill": RunExtremes.bill_name(row)}
+	if BarExtremes.in_force(row, GameState.statute_book):
+		var lines: Array[String] = [Text.say("bars.extreme_law", words)]
+		if BarExtremes.donors_pay(row, GameState.statute_book):
+			lines.append(Text.say("bars.extreme_donors", RunExtremes.donor_words(row)))
+		lines.append(Text.say("bars.extreme_motion_waiting" if RunExtremes.is_waiting(GameState, row, BarExtremes.OVERTURN) else "bars.extreme_overturn",
+			{"value": SafeNum.to_int(row.get("overturned_at"))}))
+		return lines
+	if RunExtremes.is_taken(GameState, row):
+		return [Text.say("bars.extreme_open", words)]
+	if RunExtremes.is_waiting(GameState, row, BarExtremes.FOLDER):
+		return [Text.say("bars.extreme_waiting", words)]
+	return [Text.say("bars.extreme_opens", words)]
+
+
+## The extreme this bar is close to and has not dealt with yet: { "band", "points" }, or {} when none is within the warning distance.
+static func near_extreme(bar_id: String) -> Dictionary:
+	for row: Dictionary in RunExtremes.rows_of(bar_id):
+		var points := BarExtremes.points_away(RunExtremes.band_of(row), RunBars.value_of(GameState, bar_id))
+		if points > 0 and points <= Levers.whole("bar_extreme_warning_points") and not RunExtremes.is_taken(GameState, row) \
+				and not BarExtremes.in_force(row, GameState.statute_book):
+			return {"band": str(row["band"]), "points": points}
+	return {}

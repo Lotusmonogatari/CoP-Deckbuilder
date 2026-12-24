@@ -81,6 +81,9 @@ static func frame(result: Dictionary, staff_week: Dictionary, staff_bills: Array
 			others.append(report)
 	if not others.is_empty():
 		rows.append(_other_bars_card(others, look))
+	var donors := _donors_card(result.get("bars", []), look)
+	if donors != null:
+		rows.append(donors)
 	rows.append_array(StaffWeekReportView.rows(staff_week, staff_bills, look))
 	var screen := OfficeScreenFrame.new()
 	screen.setup({"title": Text.say("office.new_week_title"), "subtitle": "", "chips": [], "rows": rows, "footer": go})
@@ -124,6 +127,21 @@ static func _standing_blocks(entries: Array, wording: Callable = _by_name_recogn
 	return out
 
 
+## What the donor groups gave this week (RunExtremes.pay_donors), or null when none did.
+static func _donors_card(reports: Array, look: Dictionary) -> Control:
+	var lines: Array[String] = []
+	for report: Dictionary in reports:
+		for donor: Dictionary in report.get("donors", []):
+			lines.append(Text.say("newweek.donor_line", {"group": str(donor["name"]), "funds": int(donor["funds"]), "yen_campaign": int(donor["campaign"])}))
+	if lines.is_empty():
+		return null
+	var card := OfficeFrameStyles.card(look, Text.say("newweek.donor_heading"))
+	card.name = "WeekDonors"
+	for line: String in lines:
+		card.get_node("Column").add_child(UiKit.line(line))
+	return card
+
+
 ## The bars that only drifted, in countries the player has not been to: where each stands and by how much it moved.
 static func _other_bars_card(reports: Array, look: Dictionary) -> Control:
 	var card := OfficeFrameStyles.card(look, Text.say("newweek.bars_elsewhere"))
@@ -144,7 +162,7 @@ static func _bar_card(report: Dictionary, look: Dictionary) -> Control:
 	card.name = "WeekBar_" + str(report["bar_id"])
 	var column := card.get_node("Column") as VBoxContainer
 	var drift := int(report["drift"])
-	column.add_child(UiKit.line(Text.say("newweek.bar_still") if drift == 0 else Text.say("newweek.bar_drift", {"change": "%+d" % drift})))
+	column.add_child(UiKit.line(Text.say("bars.no_drift") if bool(report.get("drift_stopped", false)) else Text.say("newweek.bar_still") if drift == 0 else Text.say("newweek.bar_drift", {"change": "%+d" % drift})))
 	if int(report["moment_change"]) != 0:
 		column.add_child(UiKit.line(Text.say("newweek.bar_moment", {"title": moment_title(str(report["moment"])), "change": "%+d" % int(report["moment_change"])})))
 	if int(report["party"]) != 0 or int(report["funds"]) != 0:

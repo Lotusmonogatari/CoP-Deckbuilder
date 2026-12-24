@@ -238,6 +238,7 @@ static func record_absent_vote_if_lost_act(gs: Node) -> void:
 static func record_floor_vote(gs: Node, bill: Dictionary, result: Dictionary, choice: String, absent: bool = false) -> void:
 	gs.last_patron_outcome = {}
 	gs.last_promise_line = ""
+	gs.last_law_lines.clear()
 	var bill_id := str(bill.get("bill_id", ""))
 	if bill_id.is_empty():
 		return
@@ -259,6 +260,7 @@ static func record_floor_vote(gs: Node, bill: Dictionary, result: Dictionary, ch
 	RunStance._apply_law_effect_rows(gs, StatuteBook.effects_for(
 		DataDB.law_effects, bill_id, bool(law["passed"]), StatuteBook.ONCE, RunAmendment.law_size(bool(law.get("amended", false)))))
 	_apply_party_tier_lean(gs, bill_id, bool(law["passed"]))
+	gs.last_law_lines.append_array(RunExtremes.on_law_decided(gs, bill_id, bool(law["passed"])))
 	if gs.patron_requests.has(bill_id):
 		RunPatron._resolve_patron_vote(gs, bill_id, bool(law["passed"]))
 

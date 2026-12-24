@@ -453,6 +453,8 @@ var office_location: String = Offices.CAPITOL
 ## The alignment bars the player has opened by landing abroad, and the week each international moment last happened (RunBars).
 var alignment_bars: Dictionary = {}
 var bar_moments_seen: Dictionary = {}
+## What waits at the bars' extremes (2026-12-24, Cameron; RunExtremes has its shape).
+var bar_extremes: Dictionary = {}
 ## While a level with built-in trips is in progress: { "start": office, "trips": n }. The trips' hours were spent
 ## when the level began; the player ends at the other office after an odd number of trips.
 var level_travel: Dictionary = {}
@@ -642,6 +644,8 @@ var last_patron_outcome: Dictionary = {}
 
 ## What the vote just cast did to a promise about it, in words ("" when none was made). Read by the vote's result screen.
 var last_promise_line := ""
+## What the bill just decided did to the alignment bars and the donor groups, for the vote's result.
+var last_law_lines: Array[String] = []
 ## Draft a Bill (2026-10-19): the player's own bills as runtime patron rows
 ## ({id: row}), how many have been drafted, and the clock when the last was
 ## (-1 for never). Saved.
@@ -785,7 +789,7 @@ const _SAVED_FIELDS := [
 	"patron_requests", "enacted_components", "patron_runtime", "level_visits", "patron_composed", "patron_armed",
 	"bill_assist", "patron_news", "patron_drafts", "draft_counter", "last_draft_at",
 	"promises", "promises_broken_unseen", "promise_serial", "scheduled_events", "promise_scene",
-	"level_clock_started", "pending_trigger_alerts", "office_location", "level_travel", "alignment_bars", "bar_moments_seen",
+	"level_clock_started", "pending_trigger_alerts", "office_location", "level_travel", "alignment_bars", "bar_moments_seen", "bar_extremes",
 ]
 
 
@@ -1037,6 +1041,7 @@ func _reset_calendar_and_campaign() -> void:
 	weekly_directive = {}
 	alignment_bars = {}
 	bar_moments_seen = {}
+	bar_extremes = {}
 	election_strength = 0.0
 	xp_earned_total = 0
 	campaign_fund = 0
@@ -1120,6 +1125,7 @@ func _reset_promises_and_counters() -> void:
 	scheduled_events = []
 	promise_scene = {}
 	last_promise_line = ""
+	last_law_lines = []
 	hosted_session = {}
 	event_roll_due = false
 	last_decay_at = 0
