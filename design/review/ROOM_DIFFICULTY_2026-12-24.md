@@ -27,6 +27,16 @@ Fights won out of 100, PC02, no items, backings or staff. "Best pick" means the 
 | Media Ambush (ST19) | 75 | 84 | 96 | 98 | 99 | 100 | 100 |
 | Amendment Debate (ST681) | 45 | 59 | 64 | 90 | 92 | 97 | 100 |
 
+A run gets there slowly: in four bot runs, eight extra cards came around the 40th to 60th level. Higher-tier levels are hardly harder than the first ones: the dealt deck wins 73% of fights in Tier 0, 73% in Tier 1 and 70% in Tier 2.
+
+## Cameron's answers (2026-12-24)
+
+| Question | Answer |
+|---|---|
+| Later game too easy | Outline harder late levels: `design/proposals/HARDER_LATE_LEVELS_2026-12-24.md` |
+| TV debates in LV65, LV75, LV80 | Leave them |
+| LV128 | Intended, leave it |
+
 ## By kind of room
 
 Every room in a level that can still be played, 40 fights each, PC02.

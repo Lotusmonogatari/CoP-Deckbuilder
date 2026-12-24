@@ -4422,3 +4422,7 @@ Cameron's first answers, applied the same day: BI74 is now the "Regulation on Di
 | **Findings** | `design/review/ROOM_DIFFICULTY_2026-12-24.md`: the opening deck wins 72% on average; about eight extra cards end the challenge in most rooms; six TV debates punish the player for playing the room's favored suit; LV128 is the hardest level. |
 | **Correction** | The "about 13% with a larger deck" quoted for the Amendment Debate was the bot choosing badly, not the room. |
 | **Not changed** | No game rule, number or text. |
+
+## 2026-12-24: Harder late levels, outline only (proposal)
+
+`design/proposals/HARDER_LATE_LEVELS_2026-12-24.md`: opponents in Tier 1 and Tier 2 levels would make stronger moves (+2 and +4). Measured, not built; waiting for Cameron. His other answers the same day: the three TV debates (LV65, LV75, LV80) and LV128 stay as they are.
