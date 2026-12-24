@@ -4457,3 +4457,12 @@ The rates alone barely change how often a fight is won: more attacks mean fewer 
 | **Opponents tab** | The three Rate columns became six. **Tier 2** keeps Attack 3, Gain 2, Guard 1.5. **Tier 1** is Attack 1.5, Gain 3, Guard 2: 3 attacks, 6 gains and 4 guards in every 13 moves. The bonuses are unchanged. |
 | **Briefing** | Tier 1 and Tier 2 levels each have their own warning, in Cameron's words (`briefing.late_moves_tier_1`, `briefing.late_moves_tier_2`). |
 | **Measured, Tier 1** | Fights won in 100, average of eleven kinds of room: 69 / 84 / 90 / 96 (starting cards / +4 / +8 / +16), against 67 / 83 / 89 / 95 with the old rates. The Tier 1 press conference is easier (74 / 78 / 77 / 77, was 49 / 51 / 60 / 63), because fewer attacks reach the player there. |
+
+## 2026-12-24: Full gate passed; the feedback-loop proposals assessed (nothing built)
+
+| What | Detail |
+|---|---|
+| **Full gate** | Passed on the merged work (harder late levels, tier move rates, Amendment Debate, GameState split): 3,432 unit tests with none failed, every click test, and the text sweep in three styles. |
+| **Assessment** | `design/proposals/FEEDBACK_LOOPS_ASSESSMENT_2026-12-24.md` checks the content team's two papers against the code: laws moving staff Loyalty first, then the hosted-event hands; drop "Prepared" as written; close "Scout the room". |
+| **Measured** | In 12 bot runs Reputation never passed 57 and Funds never passed 100,000円, so perks at their high marks would never fire. |
+| **Found** | The awareness starting bonuses cover 16 of 81 Town Hall rooms and 35 of 87 press, TV and radio rooms: newer rooms were never added. Waiting for Cameron. |

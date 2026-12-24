@@ -255,3 +255,4 @@ How the code is organised (autoloads, the rules-versus-screens split, the battle
 - Harder late levels: an outline with measured numbers (proposal only); the TV debates and LV128 stay as they are (2026-12-24, Cameron; branch `claude/clever-goodall-aagrc8`)
 - Harder late levels built: Tier 1 and Tier 2 bonuses and move rates in nine Opponents-tab columns (2026-12-24, Cameron; branch `claude/clever-goodall-aagrc8`)
 - Separate Tier 1 and Tier 2 move rates (Tier 1 opponents mostly gain, Tier 2 mostly attack) and a briefing warning for each tier (2026-12-24, Cameron; branch `claude/clever-goodall-aagrc8`)
+- Full gate passed; the content team's feedback-loop and hosted-event papers assessed against the code (proposal only) (2026-12-24, Cameron; branch `claude/clever-goodall-aagrc8`)
