@@ -4487,7 +4487,7 @@ Checks (Quick tier, with every unit test): 3,449 unit tests, none failed, 2 that
 |---|---|
 | Stance screen | Party leaders in a sideways row by position (attacking, gaining, neutral), position under each; the two leans below with the player's picture. The stakes and party-position text is gone. |
 | Week report | One block, "Staff Assignment Outcomes", with a sideways row of staff and what each brought in, then the tasks left undone. |
-| Staff profiles | Show every organization a person is close to, at any rank (Marcus Vickers: three). Each moves Loyalty when a bill touches it. |
+| Staff profiles | Show every organization a person is close to, at any rank (Marcus O'Connor: three). Each moves Loyalty when a bill touches it. |
 | "The" | About 45 sentences put "the" back before names; `{the bill}` does it from now on. |
 | Backings | M16 covers every whip meeting; M30 pays +10,000円 and +15 PC per level won. This replaces the note above that they cover no room. |
 | Library | A record page for every bill passed or failed, with the vote bars as they stood. |
