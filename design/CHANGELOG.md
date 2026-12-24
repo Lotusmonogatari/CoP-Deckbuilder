@@ -4443,7 +4443,7 @@ Fights won in 100, average of eleven kinds of room, PC02, a deck chosen for the 
 
 | | Start | +4 | +8 | +16 |
 |---|---|---|---|---|
-| Tier 0 (and every level before) | 77 | 88 | 94 | 98 |
+| Tier 0 (and every level before) | 77 | 89 | 95 | 98 |
 | Tier 1 | 67 | 83 | 89 | 95 |
 | Tier 2 | 51 | 69 | 80 | 91 |
 | Tier 2, Political Pressure Harder | 37 | 56 | 71 | 85 |
