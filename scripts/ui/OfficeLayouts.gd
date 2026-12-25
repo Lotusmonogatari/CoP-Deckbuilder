@@ -19,12 +19,12 @@ const GRID_NAME := "StyleTiles"
 ## every button that is unlocked stays on the screen, greyed with its reason when it cannot be used (Promises too). Cameron chose this from four
 ## layouts, 2026-11-30. Living Office keeps its own arrangement.
 static func shows_all() -> bool:
-	return UiStyle.current() != UiStyles.LIVING_OFFICE
+	return UiStyle.look_id() != UiStyles.LIVING_OFFICE
 
 
 ## `buttons`: events, promises, staff, marketplace, results, admin, start.
 static func install(office: Control, buttons: Dictionary) -> void:
-	var style := UiStyle.current()
+	var style := UiStyle.look_id()
 	if style == UiStyles.LIVING_OFFICE or office.has_node(GRID_NAME):
 		return
 	var start: Button = buttons["start"]
@@ -147,6 +147,10 @@ static func _into(button: Button, parent: Control, style: String) -> void:
 
 ## The style's own button plate: a gold-edged navy plate in Broadcast, an indigo-topped paper plaque in Woodblock.
 static func _dress_as_tile(button: Button, style: String) -> void:
+	if CityLooks.is_city(style):
+		CityLook.dress_card(button, button.get_index(), 10.0)
+		button.add_theme_font_override("font", CityLook.font("strong"))
+		return
 	var plate := UiStyle.plate_colour()
 	var box := StyleBoxFlat.new()
 	if style == UiStyles.BROADCAST:
@@ -173,7 +177,7 @@ static func _dress_as_tile(button: Button, style: String) -> void:
 ## The buttons under the tiles (Step out, Catch Up on Paperwork, End the Work Week) are drawn with the style's plate too. They kept the
 ## player's party-colour outline, which is the old button look (Cameron, 2026-11-30). Living Office keeps its own arrangement.
 static func dress_lower_buttons(office: Node) -> void:
-	var style := UiStyle.current()
+	var style := UiStyle.look_id()
 	if style == UiStyles.LIVING_OFFICE:
 		return
 	for button_name: String in ["StepOutButton", "PaperworkButton", "WeekButton"]:
@@ -183,6 +187,9 @@ static func dress_lower_buttons(office: Node) -> void:
 
 
 static func _style_start(start: Button, style: String) -> void:
+	if CityLooks.is_city(style):
+		CityLook.dress_button(start, true, 22.0)
+		return
 	var box := StyleBoxFlat.new()
 	var ink: Color
 	if style == UiStyles.BROADCAST:

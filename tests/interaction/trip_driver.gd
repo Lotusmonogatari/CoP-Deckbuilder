@@ -73,6 +73,12 @@ func _trip(region: Dictionary, drag: bool) -> void:
 		await _confirm(office, "TripPanel")
 	if GameState.office_location != str(region["zone"]):
 		_failures.append("boarding did not take the player there")
+	# A city with a look of its own builds the Office again as the plane lands (2026-12-25).
+	await UiWait.pause(get_tree(), 0.8)
+	office = get_tree().current_scene
+	var has_look := not CityLooks.look_of(region).is_empty()
+	if has_look != CityLook.active():
+		_failures.append("the city's look is not what its Regions row says")
 	await _click(_visible(office, "NewWeekGo"), "the new week report's button")
 	var scene := RunScenes.landing_scene(GameState, str(region["zone"])) if drag else {}   # held back on the first trip
 	if not scene.is_empty():
@@ -81,10 +87,14 @@ func _trip(region: Dictionary, drag: bool) -> void:
 		if not GameState.decision_log.has(str(scene["scene_id"])):
 			_failures.append("the story's answer was not taken")
 	for child in office.get_children():   # a note such as "Party support has recovered" may come first
-		if child is Overlay and (child as Overlay).visible:
+		if child is Overlay and (child as Overlay).visible and child.name != "VenueMapPanel":
 			(child as Overlay).close()
 			await UiWait.pause(get_tree(), 0.6)
-	await _click(_visible(office, "StepOutButton"), "Step out")
+	if has_look:
+		if _visible(office, "CityLevelsButton") == null:
+			_failures.append("the city map is not what the player lands on")
+	else:
+		await _click(_visible(office, "StepOutButton"), "Step out")
 	var shop: Dictionary = {}
 	for activity: Dictionary in DataDB.venue_activities:
 		if str(activity.get("kind", "")) == "shop" and str(RunVenues.venue_row(GameState, str(activity["venue_id"])).get("zone", "")) == str(region["zone"]):
@@ -101,7 +111,10 @@ func _trip(region: Dictionary, drag: bool) -> void:
 		_failures.append("the gift was not bought")
 	office.get_node("VenuesController").call("close_all")
 	await UiWait.pause(get_tree(), 0.6)
-	await _click(_visible(office, "WeekButton"), "the way home")
+	if has_look:   # closed to the Office page, the map opens again from there, with its own way home
+		await _click(_visible(office, "StepOutButton"), "Step out, back to the city map")
+	var way_home := "CityFlyHomeButton" if has_look else "WeekButton"
+	await _click(_visible(office, way_home), "the way home")
 	# Each part of the story that still waits comes before the flight.
 	for part in 5:
 		var goes_on := RunTrips.waiting_here(GameState)
@@ -113,8 +126,11 @@ func _trip(region: Dictionary, drag: bool) -> void:
 			_failures.append("waiting did not bring the story's next part")
 		await _click(_visible(office, "EventChoice_A"), "an answer to the next part")
 		await _click(_visible(office, "EventContinueButton"), "the next part's Continue")
-		await _click(_visible(office, "WeekButton"), "the way home, again")
+		await _click(_visible(office, way_home), "the way home, again")
 	await _confirm(office, "TripPanel")
+	await UiWait.pause(get_tree(), 0.8)
+	if CityLook.active():
+		_failures.append("the city's look did not come off at home")
 	if GameState.office_location != Offices.CAPITOL:
 		_failures.append("the flight home did not land at the Capitol")
 

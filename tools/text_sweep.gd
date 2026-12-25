@@ -126,6 +126,10 @@ func _fresh_run(awaiting: bool = false) -> void:
 	if not package.is_empty():
 		GameState.owned_cosmetic_packages.append(str(package["package_id"]))
 		RunPurchases.equip_cosmetic(GameState, CosmeticPieces.UI_STYLE, str(package["package_id"]))
+	# SWEEP_STYLE=city_tokyo puts the player in the city that wears that look, so every screen is swept in it (2026-12-25).
+	for region: Dictionary in RunTrips.active_regions():
+		if CityLooks.is_city(style) and CityLooks.look_of(region) == style:
+			GameState.office_location = str(region["zone"])
 	UiStyle.forget()
 	Layout.apply_ui_style()
 	GameState.promises.append({"id": "P1", "kind": Promises.PROMISE_ITEM, "item_id": "SH04", "for_org": "BO10",

@@ -33,12 +33,16 @@ static func fit(screen: Control, name_label: Label, portrait: Control,
 		fit_to_content: bool = false, shrink_only: bool = false) -> void:
 	if not screen.is_inside_tree():
 		return
+	if CityLook.active():
+		CityLook.dress_room(screen, background)
 	var header := screen.get_node("Safe/Column/Header") as Control
 	var column := screen.get_node("Safe/Column") as VBoxContainer
 	var gap := float(column.get_theme_constant("separation"))
 	var top := screen.get_global_rect().position.y
 	var screen_height := screen.get_viewport_rect().size.y
 	var row_top := header.get_global_rect().end.y - top + gap
+	if CityLook.active():
+		row_top += CityLook.PLATE_ROOM * 2.0   # both plates reach past their words
 	# The window's bottom edge comes from its own anchor, not a measured
 	# rectangle, so it is right even before the first layout pass has run.
 	# The window's own anchor is remembered the first time, so a window shrunk for a tall question grows back when the room does.
@@ -64,6 +68,9 @@ static func fit(screen: Control, name_label: Label, portrait: Control,
 	if details.get_parent() != screen:
 		details.reparent(screen, false)
 	details.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	if CityLook.active():
+		CityLook.back_plate(header)
+		CityLook.back_plate(details)
 	# The plate sits under the spoken-line layer, not over it (tester report, 2026-12-19: "name plate appears through the screen layer").
 	if banner != null and banner.get_parent() == screen and details.get_index() > banner.get_index():
 		screen.move_child(details, banner.get_index())

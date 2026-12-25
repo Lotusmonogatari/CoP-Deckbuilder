@@ -39,6 +39,20 @@ static func top_bar(view: Dictionary, look: Dictionary, on_back: Callable) -> Co
 	back.add_theme_stylebox_override("normal", StyleBoxEmpty.new())
 	back.add_theme_color_override("font_color", look["on_ground"])
 	back.pressed.connect(on_back)
+	if CityLook.active():
+		# Over the room's picture: a lit pill, and the day, hours and Funds as on every other page there.
+		back.flat = false
+		back.text = "‹ " + back.text
+		back.alignment = HORIZONTAL_ALIGNMENT_CENTER
+		CityLook.dress_button(back, false, 14.0)
+		row.add_child(back)
+		var gap := Control.new()
+		gap.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		row.add_child(gap)
+		var pill := CityViews.status_pill(CityViews.status_chips())
+		pill.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		row.add_child(pill)
+		return row
 	# A left-pointing chevron: the shared chevron points right, so it is flipped inside a plain holder (a container
 	# resets a child's scale and rotation).
 	var chevron := StyleMarks.make(StyleMarks.Kind.CHEVRON, look["on_ground"], Vector2(LevelBriefingStyles.len_px(22.0), LevelBriefingStyles.len_px(40.0)))
@@ -182,6 +196,12 @@ static func _title_row(view: Dictionary, look: Dictionary) -> Control:
 	var badge := LevelBriefingStyles.hours_badge(look, int(view.get("hours", 0)), bool(view.get("hours_up_to", false)))
 	badge.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
 	row.add_child(badge)
+	if LevelBriefingStyles.in_city(look):
+		var card := PanelContainer.new()   # a city's title stands in a lit frame
+		card.name = "TitleCard"
+		card.add_theme_stylebox_override("panel", CityLook.frame_box(0, 14.0))
+		card.add_child(row)
+		return card
 	return row
 
 
@@ -290,7 +310,7 @@ static func _week(view: Dictionary, look: Dictionary) -> Control:
 static func _totals_card(view: Dictionary, look: Dictionary) -> Control:
 	var card := PanelContainer.new()
 	card.name = "TotalsCard"
-	card.add_theme_stylebox_override("panel", LevelBriefingStyles.card_box(look))
+	card.add_theme_stylebox_override("panel", LevelBriefingStyles.facts_box(look))
 	var column := VBoxContainer.new()
 	column.add_theme_constant_override("separation", int(LevelBriefingStyles.len_px(6.0)))
 	card.add_child(column)
@@ -376,7 +396,7 @@ static func _orgs_card(view: Dictionary, look: Dictionary) -> Control:
 		return null
 	var card := PanelContainer.new()
 	card.name = "OrgsCard"
-	card.add_theme_stylebox_override("panel", LevelBriefingStyles.card_box(look))
+	card.add_theme_stylebox_override("panel", LevelBriefingStyles.facts_box(look))
 	var column := VBoxContainer.new()
 	column.add_theme_constant_override("separation", int(LevelBriefingStyles.len_px(4.0)))
 	card.add_child(column)

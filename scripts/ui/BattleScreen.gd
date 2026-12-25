@@ -174,7 +174,14 @@ func _ready() -> void:
 	_prepare_panels()
 	_build_inventory()
 	_build_banner()
+	if CityLook.active():
+		_city = CityBattle.new()
+		_city.setup(self)
 	start_battle()
+
+
+## The mock-ups' arrangement while the player is in a city abroad, or null (2026-12-25).
+var _city: CityBattle = null
 
 
 ## The two sides and the screen's trim: the opponent's portrait and chips, your
@@ -338,6 +345,8 @@ func _build_inventory() -> void:
 ## so the bar never sits over it. The picture pans, so the whole of it can
 ## still be seen. Everything below is the plain panel.
 func _fit_background() -> void:
+	if _city != null:
+		return   # the city's arrangement places the picture itself
 	var column := get_node_or_null("Safe/Column")
 	if column == null:
 		return
@@ -520,6 +529,8 @@ func _refresh() -> void:
 
 	_refresh_energy(state)
 	_refresh_gaffe(state)
+	if _city != null:
+		_city.refresh(engine, _stage_asks_questions())
 	_hand.show_state(engine)
 	if not _pick_card_id.is_empty():
 		_hand.set_picks(_pick_card_id, _picks)
@@ -683,6 +694,9 @@ func _refresh_energy(state: BattleState) -> void:
 	# whole pool in a caucus. Reading energy_per_turn here would draw three
 	# pips for a five-point pool and quietly lie about what is left.
 	var wanted := maxi(state.energy_max, 1)
+	if _city != null:
+		CityBattle.fill_energy(_energy_row, state.energy, wanted)
+		return
 
 	# Pips are kept rather than rebuilt: they are cheap, but a pip that
 	# survives a refresh is a pip that can be animated when it is spent.
@@ -971,6 +985,8 @@ func _style_status_plaques() -> void:
 ## gold rule and a gold slanted End Turn. Woodblock: cartouches with a red offset shadow and an indigo
 ## plank. The words are the same in every style.
 func _style_chrome() -> void:
+	if CityLook.active():
+		return   # CityBattle dresses these
 	var style := UiStyle.current()
 	var plate := UiStyle.plate_colour()
 	for label: Label in [_stage_name, _turn_label]:
@@ -1071,6 +1087,8 @@ func _style_guard_chip(label: Label) -> void:
 	box.content_margin_right = 22.0
 	box.content_margin_top = 6.0
 	box.content_margin_bottom = 6.0
+	if CityLook.active():
+		box = CityLook.quiet_box(5.0)
 	label.add_theme_stylebox_override("normal", box)
 	label.autowrap_mode = TextServer.AUTOWRAP_OFF
 	label.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
@@ -1087,6 +1105,14 @@ func _style_intent_tag(label: Label) -> void:
 	_intent_box.content_margin_right = 28.0
 	_intent_box.content_margin_top = 6.0
 	_intent_box.content_margin_bottom = 6.0
+	if CityLook.active():   # the party's colour as everywhere, with the city's lit edge round it
+		var lit := CityLook.frame_box(1)
+		_intent_box.border_color = lit.border_color
+		_intent_box.set_border_width_all(lit.border_width_top)
+		_intent_box.shadow_color = lit.shadow_color
+		_intent_box.shadow_size = lit.shadow_size
+		_intent_box.content_margin_top = 12.0
+		_intent_box.content_margin_bottom = 12.0
 	label.add_theme_stylebox_override("normal", _intent_box)
 	label.add_theme_constant_override("outline_size", 0)
 	label.autowrap_mode = TextServer.AUTOWRAP_OFF
@@ -1159,7 +1185,7 @@ func _show_zoom_note(effect_text: String, cost: int) -> void:
 	style.bg_color = fill
 	style.set_corner_radius_all(14)
 	style.set_content_margin_all(16)
-	_zoom_note.add_theme_stylebox_override("panel", style)
+	_zoom_note.add_theme_stylebox_override("panel", CityLook.frame_box(0, 12.0) if CityLook.active() else style)
 	var heading := _zoom_note.get_node("NoteColumn/NoteHeading") as Label
 	var line := _zoom_note.get_node("NoteColumn/NoteLine") as Label
 	heading.text = Text.say("zoom.note_heading")

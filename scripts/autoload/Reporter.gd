@@ -376,7 +376,7 @@ func gather_facts() -> Dictionary:
 		"screen": "%dx%d (window %dx%d)" % [int(window.x), int(window.y), DisplayServer.window_get_size().x, DisplayServer.window_get_size().y],
 		"safe": "left %d, top %d, right %d, bottom %d" % [int(Layout.insets["left"]), int(Layout.insets["top"]), int(Layout.insets["right"]), int(Layout.insets["bottom"])],
 		"scene": "%s (%s)" % [scene.name, scene.scene_file_path] if scene != null else "",
-		"style": UiStyle.current(),
+		"style": UiStyle.look_id(),
 		"text_size": Layout.text_size_setting,
 		"run": _run_facts(),
 	}

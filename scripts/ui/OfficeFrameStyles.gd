@@ -168,6 +168,16 @@ static func chip(look: Dictionary, text: String) -> Control:
 		pad.add_child(label)
 		holder.add_child(pad)
 		return holder
+	if LevelBriefingStyles.in_city(look):
+		# A status is read, not pressed: a quiet pill, so it never looks like one of the lit buttons.
+		var quiet := CityLook.quiet_box(4.0)
+		quiet.set_corner_radius_all(int(len_px(14.0)))
+		quiet.content_margin_left = len_px(12.0)
+		quiet.content_margin_right = len_px(12.0)
+		label.add_theme_color_override("font_color", CityLook.colour("label"))
+		holder.add_theme_stylebox_override("panel", quiet)
+		holder.add_child(label)
+		return holder
 	var box := StyleBoxFlat.new()
 	box.content_margin_left = len_px(10.0)
 	box.content_margin_right = len_px(10.0)
@@ -195,6 +205,9 @@ static func dress_tab(button: Button, look: Dictionary, chosen: bool) -> void:
 ## Dresses a button that sits INSIDE a card: an outline in the card's own ink (the briefing's secondary button is inked
 ## for the room, which is cream on cream in Living Office).
 static func dress_card_button(button: Button, look: Dictionary, enabled: bool = true) -> void:
+	if LevelBriefingStyles.in_city(look):
+		CityLook.dress_button(button, false, LevelBriefingStyles.SIZE_BUTTON)
+		return
 	var ink: Color = look["ink"] if enabled else look["muted"]
 	for state: String in _BACK_COLOURS:
 		button.add_theme_color_override(state, ink)
@@ -216,9 +229,11 @@ static func dress_back(button: Button, look: Dictionary) -> void:
 	for state: String in _BACK_COLOURS:
 		button.add_theme_color_override(state, look["on_ground"])
 	button.add_theme_font_size_override("font_size", px(LevelBriefingStyles.SIZE_BUTTON))
-	var empty := StyleBoxEmpty.new()
+	var empty: StyleBox = StyleBoxEmpty.new()
 	empty.content_margin_left = len_px(4.0)
 	empty.content_margin_right = len_px(12.0)
+	if LevelBriefingStyles.in_city(look):
+		empty = CityLook.button_box(false)   # a lit button like every other
 	for state: String in _STATES:
 		button.add_theme_stylebox_override(state, empty)
 	button.alignment = HORIZONTAL_ALIGNMENT_LEFT
@@ -237,6 +252,8 @@ static func undress_back(button: Button) -> void:
 	button.remove_theme_font_size_override("font_size")
 	for state: String in _STATES:
 		button.remove_theme_stylebox_override(state)
+	button.remove_theme_stylebox_override("hover_pressed")   # the two a city's look adds
+	button.remove_theme_font_override("font")
 	button.alignment = HORIZONTAL_ALIGNMENT_CENTER
 	button.size_flags_horizontal = Control.SIZE_FILL
 	button.custom_minimum_size = Vector2(0.0, 110.0)

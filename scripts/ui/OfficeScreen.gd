@@ -235,7 +235,8 @@ func _ready() -> void:
 	# Trips leave from the stations (2026-11-24): the station screens draw the strip and the ways to go and call the trip back here.
 	_venues.setup(self, find_child("InventoryButton", true, false) as Button, _show_rhetoric_training, _refresh_resources, {
 		"mode": _travel_mode_for_strip, "set_mode": _set_strip_mode, "confirm": _show_travel, "go": _start_trip,
-		"flights": func(look: Dictionary, hooks: Dictionary, open_way: String) -> Control: return _trips.station_card(look, hooks, open_way)})
+		"flights": func(look: Dictionary, hooks: Dictionary, open_way: String) -> Control: return _trips.station_card(look, hooks, open_way),
+		"levels": _show_levels, "fly_home": func() -> void: _trips.ask_home()})
 	_trips = TripController.new()
 	_trips.setup(self, _week_cost_rows, _play_flight, _on_landed, _on_waited)
 	_build_menus()
@@ -249,16 +250,24 @@ func _ready() -> void:
 	_ticker = TickerPresenter.new(_ticker_strip, _ticker_label)
 
 	_build_notices_and_party_labels()
+	_venues.seat_map_under(_levels_panel)   # in a city the map is the ground every other page opens over
 
 	# The Office's own bed. Silent until there is a file named against
 	# music_office in sounds.json; this is here so that adding one is the
 	# whole job, with nothing to wire up afterwards.
 	Audio.play_music("music_office")
 
+	var landed := _landed
+	_landed = {}
+	_week_report_open = not landed.is_empty()
 	_build()
 	_attach_portrait_fit()
 
 	_open_on_arrival()
+	if not landed.is_empty():
+		move_child(_travel_card, get_child_count() - 1)
+		_travel_card.arrive()
+		_show_new_week(landed)
 
 
 ## The New Game pop-up, the staff pop-ups and the crisis alert. The order they are added is the order they draw in.
@@ -452,8 +461,8 @@ func _process(delta: float) -> void:
 ## Living Office: the menu's five destinations become pins in the room (RoomObjects). The Start
 ## button becomes the paper docket card. Does nothing in the other styles.
 func _install_room_objects() -> void:
-	if UiStyle.current() != UiStyles.LIVING_OFFICE:
-		# Broadcast and Woodblock arrange the same buttons as tiles (OfficeLayouts).
+	if UiStyle.look_id() != UiStyles.LIVING_OFFICE:
+		# Broadcast, Woodblock and a city abroad arrange the same buttons as tiles (OfficeLayouts).
 		OfficeLayouts.install(self, {"start": _start_button, "events": _events_button, "promises": _promises_button,
 			"staff": _management_button, "marketplace": find_child("InventoryButton", true, false) as Button,
 			"results": _reputation_button, "admin": find_child("AdministrationButton", true, false) as Button,
@@ -488,7 +497,7 @@ func _dress_docket() -> void:
 	if _start_button.has_node("DocketHours"):
 		(_start_button.get_node("DocketHours") as Label).text = RunCalendar.hours_left_line(GameState)
 		return
-	var style := UiStyle.current()
+	var style := UiStyle.look_id()
 	_start_button.custom_minimum_size.y = 160.0
 	for state: String in ["normal", "hover", "pressed", "focus", "disabled"]:
 		var box := _start_button.get_theme_stylebox(state)
@@ -513,6 +522,7 @@ func _dress_docket() -> void:
 	match style:
 		UiStyles.LIVING_OFFICE: ink = UiStyle.colour("ink_on_paper", Color(0.17, 0.11, 0.07))
 		UiStyles.BROADCAST: ink = UiStyle.colour("ground", Color(0.04, 0.07, 0.12))
+		_ when CityLooks.is_city(style): ink = CityLook.button_ink(true)
 		_: ink = UiStyle.colour("paper", Color(0.97, 0.94, 0.88))
 	sub.add_theme_color_override("font_color", ink)
 	_start_button.add_child(sub)
@@ -527,6 +537,8 @@ func _dress_docket() -> void:
 			icon.offset_bottom = 42.0
 			_start_button.add_child(icon)
 			_add_chevron(UiStyle.colour("ink_on_paper", Color(0.17, 0.11, 0.07)))
+		_ when CityLooks.is_city(style):
+			_add_chevron(CityLook.button_ink(true))
 		UiStyles.BROADCAST:
 			_add_chevron(UiStyle.colour("ground", Color(0.04, 0.07, 0.12)))
 		UiStyles.WOODBLOCK:
@@ -612,7 +624,15 @@ func _build() -> void:
 		if not _week_report_open and _venues != null:
 			_venues.show_campaign_banner_if_due()
 	_install_room_objects()
+	if _city_map_due and CityLook.active() and not RunLevel.is_in_level(GameState):
+		_city_map_due = false
+		_venues.show_map()
 	_building = false
+
+
+## In a city the player lands on the map, and comes back to it from every room (2026-12-25, Cameron): it opens once each time the Office is
+## built from nothing, under whatever else is due. Its own way back leads to the Office page.
+var _city_map_due := true
 
 
 # ---------------------------------------------------------------------------
@@ -846,7 +866,7 @@ func _check_new_day() -> void:
 	if _building or _day_seen < 0 or _today() == _day_seen or RunLevel.is_in_level(GameState):
 		return
 	for child in get_children():
-		if child is Overlay and (child as Overlay).visible:
+		if child is Overlay and (child as Overlay).visible and not _venues.is_standing_page(child):
 			return
 	_day_seen = _today()
 	_refresh_calendar()
@@ -858,7 +878,7 @@ func _check_week_over() -> void:
 	if _building or _week_over_panel.visible or RunLevel.is_in_level(GameState) or not RunCalendar.work_week_is_full(GameState):
 		return
 	for child in get_children():
-		if child is Overlay and child != _week_over_panel and (child as Overlay).visible:
+		if child is Overlay and child != _week_over_panel and (child as Overlay).visible and not _venues.is_standing_page(child):
 			return
 	_refresh_calendar()
 	_show_week_over_if_due()
@@ -869,9 +889,14 @@ func _check_week_over() -> void:
 ## plate colour (P9, 2026-11-17), so the text on them keeps its contrast in every style.
 func _apply_ui_style_veils() -> void:
 	var plate := UiStyle.plate_colour()
-	var style := UiStyle.current()
+	var style := UiStyle.look_id()
 	var heading: Control = $Safe/Scroll/Column/HeadingBackdropMargin/HeadingBackdrop
 	var narration: Control = $Safe/Scroll/Column/TextBackdropMargin/TextBackdrop
+	if CityLooks.is_city(style):
+		heading.add_theme_stylebox_override("panel", CityLook.quiet_box(12.0))
+		narration.add_theme_stylebox_override("panel", CityLook.frame_box(0, 14.0))
+		CityLook.glow(_title)
+		return
 	for node: Control in [heading, narration]:
 		var veil := node.get_theme_stylebox("panel").duplicate() as StyleBoxFlat
 		# A light (Woodblock) plate over a dark picture needs more body than a dark one.
@@ -1021,7 +1046,7 @@ func _on_work_weekend() -> void:
 func _on_weekend_flight() -> void:
 	_on_work_weekend()
 	for child in get_children():
-		if child is Overlay and (child as Overlay).visible:
+		if child is Overlay and (child as Overlay).visible and not _venues.is_standing_page(child):
 			return
 	_venues.open_flights()
 
@@ -1282,8 +1307,20 @@ func _play_flight(words: String, on_midpoint: Callable) -> void:
 func _on_landed(result: Dictionary) -> void:
 	_venues.close_all()
 	_reputation_menu.close()
+	if UiStyle.look_changed():
+		# A city's look goes on when the plane lands there and comes off when it lands at home (2026-12-25): like a style from the
+		# Marketplace it is read as a screen builds, so the Office is built again and the report opens on it.
+		SaveManager.autosave()
+		_landed = result
+		Layout.apply_ui_style()
+		get_tree().reload_current_scene.call_deferred()
+		return
 	_apply_office_look()
 	_open_new_week(result)
+
+
+## The week's result a landing hands to the Office built again in the new look.
+static var _landed: Dictionary = {}
 
 
 ## The hours passed up to a scene that was waiting in the city: the Office is drawn again, and the scene opens.
@@ -1297,6 +1334,10 @@ func _open_new_week(result: Dictionary) -> void:
 	SaveManager.autosave()
 	_week_report_open = true
 	_build()
+	_show_new_week(result)
+
+
+func _show_new_week(result: Dictionary) -> void:
 	# On the shared frame (Cameron, 2026-12-20): attention first, then the directive, what changed and the staff's day. The Go button
 	# at the foot closes it the way the pop-up's own button did. The fade lines (Political Capital, Party support, the awareness
 	# meters) are not shown (Cameron, 2026-12-03); result["decay"] still carries them.
@@ -1682,6 +1723,8 @@ func _pick_event_picture(event_id: String, event: Dictionary, scene: Dictionary,
 		# A scene in a city abroad wears that city's office (OFFICE_TOKYO), so one picture serves both.
 		var office := DecisionScenes.office(scene)
 		var place_picture := RunTrips.office_picture(office) if Offices.is_abroad(office) else "DEC_PLACE_" + office.to_upper()
+		if CityLook.active() and ArtLoader.background_path(place_picture).is_empty():
+			place_picture = CityLook.text("art", "window")   # the city through a window, until its office is drawn
 		if not ArtLoader.background_path(place_picture).is_empty():
 			picture_cell = place_picture
 	return str(_event_pictures.get(event_id, "")) if keep_picture else EventPicture.pick(picture_cell,
@@ -1801,6 +1844,7 @@ func _event_choice_button(event_id: String, event: Dictionary, choice: Dictionar
 		label = Text.say("event.delegate_label", {"text": label})
 	var button := UiKit.action_button(label, refusal, pressed, 100.0, true)
 	button.name = "EventChoice_" + letter
+	button.set_meta(CityLook.LETTER_META, letter)
 	return button
 
 
@@ -2620,7 +2664,7 @@ func _style_package(style: String) -> Dictionary:
 ## The style this New Game screen is showing (and the new run will start in): one being tried, else the
 ## one already equipped.
 func _chosen_style() -> String:
-	return UiStyle.current()
+	return UiStyle.chosen()
 
 
 
@@ -2628,7 +2672,7 @@ func _chosen_style() -> String:
 ## A theme picked on the New Game screen: try it at once. The look is read as a screen builds, so the
 ## Office is rebuilt in the new style and this screen reopened where it was.
 func _on_theme_picked(style: String, first_run: bool) -> void:
-	if style == UiStyle.current():
+	if style == UiStyle.chosen():
 		_show_new_game.call_deferred(first_run)
 		return
 	UiStyle.trying = style
@@ -2644,7 +2688,7 @@ func _adopt_chosen_style() -> void:
 	var style: String = UiStyle.trying
 	UiStyle.trying = ""
 	if style.is_empty():
-		style = UiStyle.current()
+		style = UiStyle.chosen()
 	var package_id := str(_style_package(style).get("package_id", ""))
 	GameState.owned_cosmetic_packages.assign(GameState.owned_cosmetic_packages.filter(
 		func(owned: String) -> bool: return UiStyles.style_of(DataDB.get_cosmetic_package(owned)).is_empty()))
@@ -2854,13 +2898,17 @@ func _on_protagonist_chosen(player_id: String) -> void:
 	_new_game_panel.close()
 	var pressure := _pending_pressure
 	_pending_pressure = Difficulty.STANDARD
-	var chosen_style := UiStyle.current()
+	var chosen_style := UiStyle.chosen()
+	var from_city := CityLook.active()   # the new run opens at home: the city's look goes with the old one
 	if not GameState.start_new_run(player_id, pressure):
 		UiStyle.trying = ""
 		return
 	UiStyle.trying = chosen_style
 	_adopt_chosen_style()
 	SaveManager.autosave()
+	if from_city:
+		get_tree().reload_current_scene.call_deferred()
+		return
 	_build()
 	# The new run starts at the Capitol: the picture behind the Office must follow it (a tester's report, 2026-11-25: a new run
 	# after one left at the District office still showed that District office, even for another protagonist).
@@ -2886,7 +2934,7 @@ func _on_first_run_closed() -> void:
 	_new_game_panel.closed.disconnect(_on_first_run_closed)
 	Layout.set_outline_override(Color(0, 0, 0, 0), false)
 	if GameState.awaiting_new_game:
-		var chosen_style := UiStyle.current()
+		var chosen_style := UiStyle.chosen()
 		GameState.start_new_run(str(DataDB.player.get("player_id", "")))
 		UiStyle.trying = chosen_style
 		_adopt_chosen_style()
@@ -3985,7 +4033,11 @@ const STYLES_TAB := "Styles"
 func _style_cards(look: Dictionary) -> Array[Control]:
 	var rows: Array[Control] = []
 	rows.append(_ground_line(Text.say("shop.styles_blurb"), look))
-	var in_use := UiStyle.current()
+	if CityLook.active():
+		var locked := _ground_line(Text.say("city.look_locked", {"city": str(RunTrips.region_here(GameState).get("city", ""))}), look)
+		locked.name = "CityLookNote"
+		rows.append(locked)
+	var in_use := UiStyle.equipped()
 	for style: String in UiStyles.ALL:
 		var package := UiStyles.package_for(style, DataDB.cosmetic_packages)
 		var package_id := str(package.get("package_id", ""))
@@ -4089,8 +4141,10 @@ func _on_use_style(package_id: String) -> void:
 func cycle_look() -> String:
 	if GameState.awaiting_new_game or not UiStyle.trying.is_empty():
 		return Text.say("look.office_only")
+	if CityLook.active():
+		return Text.say("city.look_locked", {"city": str(RunTrips.region_here(GameState).get("city", ""))})
 	var owned := UiStyles.owned_styles(GameState.owned_cosmetic_packages, DataDB.get_cosmetic_package)
-	var next := UiStyles.next_style(UiStyle.current(), owned)
+	var next := UiStyles.next_style(UiStyle.equipped(), owned)
 	if next.is_empty():
 		return Text.say("look.only_one")
 	var package := _style_package(next)
@@ -5050,7 +5104,10 @@ func _apply_office_look() -> void:
 		_background.art_id = "DISTRICT_OFFICE_%s" % GameState.protagonist_id
 		_background.show_label = true
 	elif RunTrips.is_abroad(GameState):
-		_background.art_id = RunTrips.office_picture(str(RunTrips.region_here(GameState).get("zone", "")))
+		var region := RunTrips.region_here(GameState)
+		_background.art_id = RunTrips.office_picture(str(region.get("zone", "")))
+		if CityLook.active() and ArtLoader.background_path(_background.art_id).is_empty():
+			_background.art_id = CityLooks.office_picture(region)   # the room its callers are met in, until the office itself is drawn
 		_background.show_label = true
 	else:
 		_background.art_id = "OFFICE"
@@ -5248,8 +5305,9 @@ func _level_refusal(level: Dictionary) -> String:
 func _show_levels() -> void:
 	var rows: Array[Control] = []
 	rows.append(UiKit.line(Text.say("office.levels_blurb")))
-	# The hours left, at the top of the list (all styles; P9 review).
-	rows.append(UiKit.line(RunCalendar.hours_left_line(GameState), "HeaderLabel"))
+	# The hours left, at the top of the list (all styles; P9 review). A city's page says them in its top bar.
+	if not CityLook.active():
+		rows.append(UiKit.line(RunCalendar.hours_left_line(GameState), "HeaderLabel"))
 	# The rhetoric tips the player holds (P16, 2026-11-23): a button with their count opens the Tips you hold pop-up.
 	var tips_button := Button.new()
 	tips_button.name = "TipsButton"
@@ -5319,7 +5377,14 @@ func _show_levels() -> void:
 		for level: Dictionary in battles:
 			rows.append(_level_row_found(level))
 
-	_levels_panel.open(Text.say("office.levels_title"), rows)
+	if CityLook.active():
+		CityViews.light_levels(rows)
+		var frame := OfficeScreenFrame.new()
+		frame.setup({"title": Text.say("city.levels_title", {"city": str(RunTrips.region_here(GameState).get("city", ""))}),
+			"title_px": 32.0, "chips": CityViews.status_chips(), "rows": rows})
+		_levels_panel.open_frame(frame, Text.say("city.map_back") if _venues.map_is_open() else Text.say("ui.back_office"))
+	else:
+		_levels_panel.open(Text.say("office.levels_title"), rows)
 	if level_search.get_parent() != null:
 		level_search.bind([level_search.get_parent()])
 
@@ -5667,7 +5732,8 @@ func _level_row_plain(level: Dictionary) -> Control:
 	var trip_hours := RunOffices.level_trip_hours(GameState, level)
 	if trip_hours > 0:
 		place_line = "%s · %s" % [place_line, Text.say("office.level_travel_line", {"count": trip_hours})]
-	box.add_child(UiKit.line(place_line, "SmallLabel"))
+	if not CityLook.active() or trip_hours > 0:   # a city's list holds only its own levels, under its name
+		box.add_child(UiKit.line(place_line, "SmallLabel"))
 	# A sponsored bill with a deadline says by when it must be moved (2026-12-17).
 	var deadline_day := RunLevel.level_deadline_day(GameState, str(level.get("level_id", "")))
 	if deadline_day >= 0:

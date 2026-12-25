@@ -31,8 +31,15 @@ const JP_ACCENT_ALPHA := 0.55
 const ANTAKA_LINE_AT_34 := 40.0
 
 
+## A font of a city's look, by the name its UI Styles row gives (tools/build_city_fonts.py cuts them).
+static func city_font(style: String, role: String, idx: Dictionary) -> String:
+	return "res://assets/fonts/city/%s.ttf" % UiStyles.token(idx, style, "font", role)
+
+
 ## The display and body font files each style names.
-static func font_paths(style: String) -> Dictionary:
+static func font_paths(style: String, idx: Dictionary = {}) -> Dictionary:
+	if CityLooks.is_city(style):
+		return {"display": city_font(style, "display", idx), "body": city_font(style, "body", idx)}
 	match style:
 		UiStyles.BROADCAST:
 			return {"display": BARLOW, "body": NOTO}
@@ -72,6 +79,8 @@ static func face(path: String) -> Font:
 
 ## The fill, border and radius of an ordinary button in this style, per state.
 static func button_box(style: String, state: String, idx: Dictionary) -> StyleBoxFlat:
+	if CityLooks.is_city(style):
+		return CityLook.plain_button_box(state)
 	var fill := UiStyles.plate_colour(idx, style)
 	match state:
 		"hover", "hover_pressed":
@@ -97,7 +106,7 @@ static func button_box(style: String, state: String, idx: Dictionary) -> StyleBo
 
 static func build(style: String, idx: Dictionary) -> Theme:
 	var theme := Theme.new()
-	var paths := font_paths(style)
+	var paths := font_paths(style, idx)
 	var display := face(paths["display"])
 	var body := face(paths["body"])
 	theme.default_font = body
@@ -108,6 +117,11 @@ static func build(style: String, idx: Dictionary) -> Theme:
 	for type_name: String in DISPLAY_TYPES:
 		theme.set_type_variation(type_name, "Label")
 		theme.set_font("font", type_name, display)
+	if CityLooks.is_city(style):
+		# A city's title face is for its big names only; headings and cues take the body face's heavier cut (the mock-ups).
+		var strong := face(city_font(style, "strong", idx))
+		for type_name: String in ["HeaderLabel", "CueBanner", "CueSpeaker"]:
+			theme.set_font("font", type_name, strong)
 	for type_name: String in ["Label", "SmallLabel", "TitleLabel", "HeaderLabel"]:
 		theme.set_color("font_color", type_name, ink)
 	theme.set_color("font_color", "JapaneseAccent", Color(ink.r, ink.g, ink.b, JP_ACCENT_ALPHA))

@@ -32,6 +32,10 @@ static func look() -> Dictionary:
 		"broadcast": style == UiStyles.BROADCAST}
 	for name: String in ["ground", "on_ground", "on_ground_muted", "card", "ink", "muted", "tile", "accent", "on_accent", "hot"]:
 		look[name] = UiStyle.colour("brief_" + name, Color.MAGENTA)
+	# Abroad every screen wears the city's look (2026-12-25): the boxes below ask CityLook. `turn` counts the lit frames a screen has drawn,
+	# so their two colours take turns down the page.
+	look["city"] = UiStyle.city()
+	look["turn"] = 0
 	# A campaign skin (P22) also sets the display face, the capitals and tracking of its titles, the numerals and the other skin colours.
 	look["skin"] = UiStyle.scope
 	look["caps"] = UiStyle.scoped_token("type", "title_case") == "upper"
@@ -60,8 +64,30 @@ static func title_text(look: Dictionary, text: String) -> String:
 	return text.to_upper() if look["broadcast"] or bool(look.get("caps", false)) else text
 
 
-## A card (the totals card, the organizations card, a room's block).
+static func in_city(look: Dictionary) -> bool:
+	return not str(look.get("city", "")).is_empty()
+
+
+## The ground behind a whole page: the style's flat colour, or the city's picture abroad.
+static func ground_box(look: Dictionary) -> StyleBox:
+	if in_city(look):
+		return CityLook.ground_box()
+	var ground := StyleBoxFlat.new()
+	ground.bg_color = look["ground"]
+	return ground
+
+
+## A card that only informs (the totals card, the organizations card). Abroad it is a quiet panel, so the lit frames are left to what
+## the player can choose or press.
+static func facts_box(look: Dictionary) -> StyleBoxFlat:
+	return CityLook.quiet_box(10.0) if in_city(look) else card_box(look)
+
+
+## A card (a room's block, a place, an activity, a pop-up).
 static func card_box(look: Dictionary) -> StyleBoxFlat:
+	if in_city(look):
+		look["turn"] = int(look["turn"]) + 1
+		return CityLook.frame_box(int(look["turn"]) - 1, 12.0)
 	var box := StyleBoxFlat.new()
 	box.bg_color = look["card"]
 	box.set_content_margin_all(len_px(10.0))
@@ -87,6 +113,8 @@ static func card_box(look: Dictionary) -> StyleBoxFlat:
 
 ## A tile inside the totals card, or a chip on a room's block.
 static func tile_box(look: Dictionary, margin: float = 7.0) -> StyleBoxFlat:
+	if in_city(look):
+		return CityLook.quiet_box(margin)
 	var box := StyleBoxFlat.new()
 	box.bg_color = look["tile"]
 	box.set_content_margin_all(len_px(margin))
@@ -117,6 +145,8 @@ static func number_box(look: Dictionary) -> StyleBoxFlat:
 
 ## A secondary button (Back): an outline in the style's edge colour.
 static func secondary_box(look: Dictionary) -> StyleBoxFlat:
+	if in_city(look):
+		return CityLook.button_box(false)
 	var box := StyleBoxFlat.new()
 	box.bg_color = Color(0, 0, 0, 0)
 	box.set_border_width_all(int(len_px(2.0 if look["wood"] else 1.0)))
@@ -128,6 +158,8 @@ static func secondary_box(look: Dictionary) -> StyleBoxFlat:
 
 ## The primary button's fill (Go in): indigo plank, amber pill, gold bar. `enabled` false greys it.
 static func primary_box(look: Dictionary, enabled: bool) -> StyleBoxFlat:
+	if in_city(look):
+		return CityLook.button_box(true, enabled)
 	var box := StyleBoxFlat.new()
 	box.bg_color = look["accent"] if enabled else Color(look["on_ground_muted"].r, look["on_ground_muted"].g, look["on_ground_muted"].b, 0.35)
 	if look["living"]:
@@ -137,6 +169,8 @@ static func primary_box(look: Dictionary, enabled: bool) -> StyleBoxFlat:
 
 ## The ink on the primary button.
 static func primary_ink(look: Dictionary, enabled: bool) -> Color:
+	if in_city(look):
+		return CityLook.button_ink(true, enabled)
 	return look["on_accent"] if enabled else look["on_ground"]
 
 

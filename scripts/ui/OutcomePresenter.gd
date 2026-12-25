@@ -44,6 +44,8 @@ func show_outcome(engine: BattleEngine, stage: Dictionary) -> void:
 	var state := engine.state
 
 	_title.text = _title_for(engine, stage)
+	if CityLook.active():
+		CityLook.glow(_title)
 
 	# "Carried" on its own is a word, not an ending. The last stage of a
 	# level should read like the end of something.

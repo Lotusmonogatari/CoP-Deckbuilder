@@ -39,7 +39,7 @@ static func _upgraded() -> bool:
 ## Moves `pins` ({ key: Button }) onto a layer over the Office. Safe to call again: it does nothing
 ## once the layer exists. Returns the layer, or null when this is not the Living Office style.
 static func install(office: Control, pins: Dictionary) -> Control:
-	if UiStyle.current() != UiStyles.LIVING_OFFICE:
+	if UiStyle.look_id() != UiStyles.LIVING_OFFICE:
 		return null
 	if office.has_node(LAYER_NAME):
 		return office.get_node(LAYER_NAME)

@@ -299,7 +299,24 @@ func _on_step_timeout() -> void:
 ## look changes: the same timing, the same words, tap to skip. Called for every line, so a switch of
 ## style never leaves the other look behind.
 func _skin_for_style(side: int) -> void:
-	if UiStyle.current() == UiStyles.LIVING_OFFICE:
+	if CityLook.active():
+		# A city's cue is a lit frame on its dark ground, blue for the player's side and pink for the other.
+		var lit := CityLook.frame_box(1 if side == Side.OPPONENT else 0)
+		_band_box.bg_color = lit.bg_color
+		_band_box.border_color = lit.border_color
+		_band_box.set_border_width_all(lit.border_width_top)
+		_band_box.set_corner_radius_all(lit.corner_radius_top_left)
+		_band_box.shadow_color = lit.shadow_color
+		_band_box.shadow_size = lit.shadow_size
+		_band_box.skew = Vector2.ZERO
+		_line.add_theme_color_override("font_color", CityLook.colour("ink_on_dark"))
+		_line.add_theme_font_size_override("font_size", LevelBriefingStyles.px(17.0))   # the mock-ups' spoken line, so both faces stay clear
+		_detail.add_theme_font_size_override("font_size", LevelBriefingStyles.px(13.5))
+		_speaker.add_theme_font_size_override("font_size", LevelBriefingStyles.px(13.5))
+		_line.add_theme_constant_override("outline_size", 0)
+		_detail.add_theme_color_override("font_color", CityLook.colour("ink_quiet"))
+		return
+	if UiStyle.look_id() == UiStyles.LIVING_OFFICE:
 		_band_box.bg_color = UiStyle.colour("paper", Color(1, 0.97, 0.92))
 		_band_box.border_width_top = 0
 		_band_box.border_width_bottom = 0

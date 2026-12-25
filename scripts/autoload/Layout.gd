@@ -353,7 +353,13 @@ func _build_button_outlines() -> void:
 	theme.add_type(COMPACT_CANCEL_VARIATION)
 	theme.set_type_variation(COMPACT_CANCEL_VARIATION, CANCEL_VARIATION)
 	_party_styles.clear()
-	var style := UiStyle.current()
+	var style := UiStyle.look_id()
+	if CityLooks.is_city(style):
+		# A city's buttons carry its own lit edge, never the party's outline (2026-12-25).
+		for state: String in BUTTON_STATES:
+			for kind: String in ["Button", CANCEL_VARIATION, COMPACT_CANCEL_VARIATION]:
+				theme.set_stylebox(state, kind, UiStyleTheme.button_box(style, state, UiStyle.idx()))
+		return
 	for state: String in BUTTON_STATES:
 		# The button's fill comes from the UI style; only the outline is the party's.
 		var source: StyleBox = UiStyleTheme.button_box(style, state, UiStyle.idx())

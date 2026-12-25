@@ -20,12 +20,36 @@ static var scope := ""
 static var scope_accent := Color(0, 0, 0, 0)
 
 
-## The id of the style in use: "living_office", "broadcast" or "woodblock".
+## The id of the style whose SHAPES are in use: "living_office", "broadcast" or "woodblock". Abroad that is Living Office's, with the
+## city's own colours, fonts and pictures over them (look_id, CityLook).
 static func current() -> String:
 	if not scope.is_empty():
 		return UiStyles.WOODBLOCK
 	if not trying.is_empty():
 		return trying
+	return equipped() if city().is_empty() else UiStyles.LIVING_OFFICE
+
+
+## The look a city abroad puts over everything while the player is there (2026-12-25, Cameron), or "" at home.
+static func city() -> String:
+	if not scope.is_empty() or not trying.is_empty() or not Offices.is_abroad(GameState.office_location):
+		return ""
+	return CityLooks.look_of(RunTrips.region_here(GameState))
+
+
+## The style the tokens, fonts and theme are read from: the city's look abroad, else the style in use.
+static func look_id() -> String:
+	var here := city()
+	return here if not here.is_empty() else current()
+
+
+## The style picked for the run: one being tried on the New Game screen, else the player's own.
+static func chosen() -> String:
+	return trying if not trying.is_empty() else equipped()
+
+
+## The player's own style, whatever they are looking at: it comes back when they land at home.
+static func equipped() -> String:
 	var package_id := str(GameState.active_cosmetics.get(CosmeticPieces.UI_STYLE, ""))
 	if package_id.is_empty():
 		return default_style()
@@ -50,13 +74,13 @@ static func colour(name: String, fallback: Color = Color.MAGENTA, style: String 
 		if scope_accent.a > 0.0 and CampaignSkin.accent_family(idx(), scope).has(name):
 			return scope_accent
 		return UiStyles.colour(idx(), scope, name, fallback)
-	return UiStyles.colour(idx(), style if not style.is_empty() else current(), name, fallback)
+	return UiStyles.colour(idx(), style if not style.is_empty() else look_id(), name, fallback)
 
 
 static func number(group: String, name: String, fallback: float = 0.0, style: String = "") -> float:
 	if style.is_empty() and not scope.is_empty():
 		return UiStyles.number(idx(), scope, group, name, fallback)
-	return UiStyles.number(idx(), style if not style.is_empty() else current(), group, name, fallback)
+	return UiStyles.number(idx(), style if not style.is_empty() else look_id(), group, name, fallback)
 
 
 ## One token of the skin being built (any group), or `fallback`.
@@ -76,21 +100,26 @@ static func end_scope() -> void:
 
 
 static func plate_colour() -> Color:
-	return UiStyles.plate_colour(idx(), current())
+	return UiStyles.plate_colour(idx(), look_id())
 
 
 static func plate_ink() -> Color:
-	return UiStyles.plate_ink(idx(), current())
+	return UiStyles.plate_ink(idx(), look_id())
 
 
 static func ground_colour() -> Color:
-	return UiStyles.ground_colour(idx(), current())
+	return UiStyles.ground_colour(idx(), look_id())
+
+
+## True when the look now called for is not the one the theme wears (the player has just flown in or out of a city with a look of its own).
+static func look_changed() -> bool:
+	return look_id() != _applied
 
 
 ## Merges the active style's overlay into the project theme. Cheap when the
 ## style has not changed. Returns true when something was applied.
 static func sync() -> bool:
-	var style := current()
+	var style := look_id()
 	if style == _applied:
 		return false
 	var theme := ThemeDB.get_project_theme()

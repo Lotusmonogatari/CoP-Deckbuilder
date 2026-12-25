@@ -48,8 +48,28 @@ static func card(look: Dictionary, activity: Dictionary, on_do: Callable, on_ope
 	OfficeFrameStyles.dress_card_button(button, look, why.is_empty())
 	if why.is_empty():
 		button.pressed.connect(on_open.bind(str(activity.get("venue_id", ""))) if visit else on_do.bind(id))
-	column.add_child(button)
+	if LevelBriefingStyles.in_city(look) and why.is_empty():
+		_beside(card, column, button, look)
+	else:
+		column.add_child(button)
 	return card
+
+
+## A city's card: its words on the left and a filled button on the right, in the colour of the card's frame.
+static func _beside(card: PanelContainer, column: VBoxContainer, button: Button, look: Dictionary) -> void:
+	var row := HBoxContainer.new()
+	row.name = "Row"
+	row.add_theme_constant_override("separation", int(OfficeFrameStyles.len_px(12.0)))
+	card.remove_child(column)
+	column.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	column.add_theme_constant_override("separation", int(OfficeFrameStyles.len_px(3.0)))
+	row.add_child(column)
+	row.add_child(button)
+	card.add_child(row)
+	CityLook.dress_filled(button, int(look["turn"]) - 1)
+	button.autowrap_mode = TextServer.AUTOWRAP_OFF
+	button.set_meta(UiKit.ONE_LINE_META, true)
+	button.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 
 
 ## "2 h · 15,000円", or "" for an activity that is free.

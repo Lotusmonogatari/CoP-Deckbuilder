@@ -42,8 +42,9 @@ func _connect() -> void:
 
 ## The bar's look: a faint gold track and a gold grabber, brighter when held.
 func _style() -> void:
+	var gold := CityLook.colour("accent") if CityLook.active() else GOLD   # a city's own light
 	var track := StyleBoxFlat.new()
-	track.bg_color = Color(GOLD.r, GOLD.g, GOLD.b, 0.16)
+	track.bg_color = Color(gold.r, gold.g, gold.b, 0.16)
 	track.set_corner_radius_all(int(HEIGHT / 2))
 	track.content_margin_top = HEIGHT / 2.0
 	track.content_margin_bottom = HEIGHT / 2.0
@@ -51,7 +52,7 @@ func _style() -> void:
 	add_theme_stylebox_override("scroll_focus", track)
 	for state: Array in [["grabber", 0.85], ["grabber_highlight", 1.0], ["grabber_pressed", 1.0]]:
 		var grabber := StyleBoxFlat.new()
-		grabber.bg_color = Color(GOLD.r, GOLD.g, GOLD.b, float(state[1]))
+		grabber.bg_color = Color(gold.r, gold.g, gold.b, float(state[1]))
 		grabber.set_corner_radius_all(int(HEIGHT / 2))
 		# Never shorter than a fingertip, however long the hand.
 		grabber.content_margin_left = HEIGHT

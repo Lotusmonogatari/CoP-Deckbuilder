@@ -35,6 +35,17 @@ func _init() -> void:
 	add_child(_words)
 
 
+## The card is already down (the screen under it was built again on landing): it fades away.
+func arrive() -> void:
+	if OS.has_environment("COP_NO_TRAVEL_FADE"):
+		return
+	visible = true
+	modulate.a = 1.0
+	_tween = create_tween()
+	_tween.tween_property(self, "modulate:a", 0.0, FADE)
+	_tween.tween_callback(hide)
+
+
 ## Fades out to the card, calls `on_midpoint` (the trip itself) behind it, then fades back. Tests skip the fades:
 ## COP_NO_TRAVEL_FADE takes the trip at once.
 func play(words: String, on_midpoint: Callable) -> void:

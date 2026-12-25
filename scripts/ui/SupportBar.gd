@@ -164,6 +164,9 @@ func _ready() -> void:
 	# Every style draws the semicircle now (Cameron, 2026-11-18); each dresses it in its own look.
 	_living = not Engine.is_editor_hint()
 	_look = UiStyle.current() if _living else UiStyles.LIVING_OFFICE
+	if _living and CityLook.active():
+		_setup_city()
+		return
 	var short_screen := not Engine.is_editor_hint() and get_viewport() != null \
 		and get_viewport().get_visible_rect().size.y < SHORT_SCREEN
 	_living_height = LIVING_HEIGHT_SHORT if short_screen else LIVING_HEIGHT
@@ -188,10 +191,90 @@ func _ready() -> void:
 	_refresh()
 
 
+# --- A city abroad (2026-12-25, Cameron's mock-ups) -----------------------------------------------------------------------------------
+# The same numbers on one straight bar: the shares and the figure to reach on a line above it, a flag where the threshold stands.
+
+const CITY_BAR := 24.0
+const CITY_FLAG := 9.0
+var _city := false
+var _city_top := 0.0
+
+
+func _setup_city() -> void:
+	_city = true
+	for label: Label in [_caption, _readout]:
+		label.set_anchors_preset(Control.PRESET_TOP_WIDE)
+		label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		label.add_theme_font_size_override("font_size", LevelBriefingStyles.px(12.5))
+		label.add_theme_font_override("font", CityLook.font("strong"))
+		label.add_theme_color_override("font_color", CityLook.colour("ink_on_dark"))
+		label.add_theme_stylebox_override("normal", StyleBoxEmpty.new())
+	_caption.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	_readout.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
+	resized.connect(_fit_city)
+	_refresh()
+
+
+## Both lines side by side when they fit, else the figure to reach under the shares.
+func _fit_city() -> void:
+	if not _city or size.x <= 0.0:
+		return
+	var line := _line_width(_readout) + _line_width(_caption) + LevelBriefingStyles.len_px(14.0)
+	var row := _readout.get_line_height() + 2.0
+	var beside := line <= size.x
+	_readout.offset_top = 0.0
+	_readout.offset_bottom = row
+	_caption.offset_top = 0.0 if beside else row
+	_caption.offset_bottom = _caption.offset_top + row
+	_city_top = _caption.offset_bottom + LevelBriefingStyles.len_px(CITY_FLAG)
+	custom_minimum_size.y = _city_top + LevelBriefingStyles.len_px(CITY_BAR + 3.0)
+	queue_redraw()
+
+
+static func _line_width(label: Label) -> float:
+	return label.get_theme_font("font").get_string_size(label.text, HORIZONTAL_ALIGNMENT_LEFT, -1.0, label.get_theme_font_size("font_size")).x
+
+
+func _draw_city(width: float) -> void:
+	var bar := Rect2(0.0, _city_top, width, LevelBriefingStyles.len_px(CITY_BAR))
+	_city_pill(bar, UiStyle.colour("bar_undecided"), UiStyle.colour("quiet_edge"))
+	var inner := bar.grow(-LevelBriefingStyles.len_px(1.0))
+	var whole := float(maxi(maximum, 1))
+	var mine := clampf(player / whole, 0.0, 1.0) * inner.size.x
+	_city_pill(Rect2(inner.position, Vector2(mine, inner.size.y)), UiStyle.colour("bar_player"))
+	if two_sided:
+		var theirs := clampf(opponent / whole, 0.0, 1.0) * inner.size.x
+		_city_pill(Rect2(Vector2(inner.end.x - theirs, inner.position.y), Vector2(theirs, inner.size.y)), UiStyle.colour("bar_opponent"))
+	if not has_threshold:
+		return
+	var at := inner.position.x + inner.size.x * clampf(threshold / whole, 0.0, 1.0)
+	var line := LevelBriefingStyles.len_px(3.0)
+	var ink := UiStyle.colour("ink_on_dark")
+	var top := bar.position.y - LevelBriefingStyles.len_px(CITY_FLAG)
+	draw_rect(Rect2(at - line / 2.0, top, line, bar.end.y + LevelBriefingStyles.len_px(3.0) - top), ink)
+	draw_colored_polygon(PackedVector2Array([Vector2(at, top), Vector2(at, top + LevelBriefingStyles.len_px(8.0)),
+		Vector2(at - LevelBriefingStyles.len_px(9.0), top + LevelBriefingStyles.len_px(4.0))]), ink)
+
+
+func _city_pill(rect: Rect2, fill: Color, edge: Color = Color(0, 0, 0, 0)) -> void:
+	if rect.size.x < 1.0:
+		return
+	var box := StyleBoxFlat.new()
+	box.bg_color = fill
+	box.set_corner_radius_all(int(rect.size.y / 2.0))
+	box.anti_aliasing = true
+	if edge.a > 0.0:
+		box.border_color = edge
+		box.set_border_width_all(int(LevelBriefingStyles.len_px(1.0)))
+	draw_style_box(box, rect)
+
+
 ## Takes the numbers straight off a running battle.
 ## The screen y of the bottom of the drawn bar, the arc's feet (2026-11-19, Cameron). A card dragged up plays
 ## when its middle reaches this line (CardView.play_line).
 func bottom_y() -> float:
+	if _city:
+		return get_global_rect().position.y + _city_top + LevelBriefingStyles.len_px(CITY_BAR)
 	return get_global_rect().position.y + (_living_height if _living else HEIGHT)
 
 
@@ -222,13 +305,15 @@ func _refresh() -> void:
 		# threshold ends ONE debater and the next rises, so a player told
 		# "55 seats to win" reasonably expects the stage to be over.
 		var key := "bar.to_win" if threshold_wins_stage else "bar.to_advance"
-		_caption.text = caption_text(_amount(threshold), unit, Text.say(key),
+		_caption.text = _amount(threshold) + " " + Text.say(key) if _city else caption_text(_amount(threshold), unit, Text.say(key),
 			not as_percent and not BarModel.draws_as_seats(model_kind, as_percent))
 	elif as_percent:
 		_caption.text = Text.say("bar.take_the_room")
 	else:
 		_caption.text = Text.say("bar.raise_as_high", {"unit": unit.to_lower()})
 
+	if _city:
+		_fit_city.call_deferred()
 	if not two_sided:
 		_readout.text = Text.say("bar.one_sided",
 			{"unit": unit, "count": player, "total": maximum})
@@ -277,6 +362,9 @@ func _other_side() -> String:
 func _draw() -> void:
 	var width := size.x
 	if width <= 0.0:
+		return
+	if _city:
+		_draw_city(width)
 		return
 	if _living:
 		_draw_living(width)

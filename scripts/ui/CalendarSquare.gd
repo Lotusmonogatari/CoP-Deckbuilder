@@ -17,7 +17,7 @@ const COMPACT_HEIGHT := 126.0
 
 ## The square, empty; refresh() fills it from the run.
 static func make() -> PanelContainer:
-	if UiStyle.current() == UiStyles.LIVING_OFFICE:
+	if UiStyle.look_id() == UiStyles.LIVING_OFFICE:
 		return _make_page()
 	var square := PanelContainer.new()
 	square.name = "CalendarSquare"
@@ -31,7 +31,7 @@ static func make() -> PanelContainer:
 	box.set_border_width_all(EDGE_WIDTH)
 	box.set_corner_radius_all(10)
 	box.set_content_margin_all(14)
-	square.add_theme_stylebox_override("panel", box)
+	square.add_theme_stylebox_override("panel", CityLook.quiet_box(8.0) if CityLook.active() else box)
 	var rows := VBoxContainer.new()
 	rows.name = "Rows"
 	rows.alignment = BoxContainer.ALIGNMENT_CENTER

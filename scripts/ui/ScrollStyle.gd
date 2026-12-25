@@ -12,7 +12,7 @@ static func colour(short_name: String) -> Color:
 
 ## A scroll token's text ("" when the style leaves it blank).
 static func text(token: String, fallback: String = "") -> String:
-	return UiStyles.token(UiStyle.idx(), UiStyle.current(), "scroll", token, fallback)
+	return UiStyles.token(UiStyle.idx(), UiStyle.look_id(), "scroll", token, fallback)
 
 
 static func yes(token: String) -> bool:

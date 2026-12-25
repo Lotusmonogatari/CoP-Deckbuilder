@@ -137,6 +137,13 @@ static func _dress(chip: Button, delta: int, preview: bool, size: float, numbere
 	mark.add_theme_color_override("font_outline_color", Color.BLACK)
 	mark.add_theme_constant_override("outline_size", 8)
 	chip.add_child(mark)
+	if CityLook.active() and not preview:
+		# The theme's button is a wide lit pill in a city: its margins would squeeze the icon to nothing.
+		var plain := StyleBoxFlat.new()
+		plain.bg_color = Color(0, 0, 0, 0)
+		plain.set_content_margin_all(4.0)
+		for state in ["normal", "hover", "pressed", "focus"]:
+			chip.add_theme_stylebox_override(state, plain)
 	if preview:
 		var border := StyleBoxFlat.new()
 		border.bg_color = Color(0, 0, 0, 0)

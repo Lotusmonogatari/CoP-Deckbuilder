@@ -32,6 +32,10 @@ static func style_tier_heading(label: Label) -> Label:
 			box.corner_radius_top_left = 18
 			box.corner_radius_top_right = 18
 			ink = UiStyle.colour("ink_on_paper", Color(0.17, 0.11, 0.07))
+	if CityLook.active():
+		label.add_theme_stylebox_override("normal", StyleBoxEmpty.new())
+		label.add_theme_color_override("font_color", CityLook.colour("label"))
+		return label
 	label.add_theme_stylebox_override("normal", box)
 	label.add_theme_color_override("font_color", ink)
 	# A tab's width, not the full line: the shared wrapping pass turns wrapping back on, so give it room.
@@ -83,6 +87,8 @@ static func style_draft_button(button: Button) -> void:
 ## chip (Broadcast) or a print card with a framed picture and a red seal (Woodblock). The row's own
 ## children (name, hours, button) are the same in every style; only the dressing differs.
 static func wrap_for_style(row: Control, level: Dictionary) -> Control:
+	if CityLook.active():
+		return CityViews.level_card(row, level, _picture(level))
 	match UiStyle.current():
 		UiStyles.BROADCAST:
 			return _schedule_row(row, level)

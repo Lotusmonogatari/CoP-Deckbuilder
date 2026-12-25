@@ -36,7 +36,7 @@ static func make(on_tap: Callable = Callable()) -> PanelContainer:
 	box.set_border_width_all(CalendarSquare.EDGE_WIDTH)
 	box.set_corner_radius_all(10)
 	box.set_content_margin_all(14)
-	square.add_theme_stylebox_override("panel", box)
+	square.add_theme_stylebox_override("panel", CityLook.quiet_box(8.0) if CityLook.active() else box)
 	var rows := VBoxContainer.new()
 	rows.name = "Rows"
 	rows.alignment = BoxContainer.ALIGNMENT_CENTER
@@ -45,7 +45,7 @@ static func make(on_tap: Callable = Callable()) -> PanelContainer:
 	rows.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	# Living Office draws this as a bottom tray (P9 review): the Funds on hand on the left and the
 	# End of Week Payments on the right. The other styles stack everything in one column.
-	var tray := UiStyle.current() == UiStyles.LIVING_OFFICE
+	var tray := UiStyle.look_id() == UiStyles.LIVING_OFFICE
 	var funds_holder: Control = rows
 	if tray:
 		square.custom_minimum_size = TRAY_SIZE

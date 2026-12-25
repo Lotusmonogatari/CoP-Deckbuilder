@@ -22,6 +22,16 @@ static func dress(name_label: Label, choices: Array, way_on: Button) -> void:
 
 ## One button: filled, outlined, and drawn from its own state (so a button that becomes disabled later still looks it).
 static func dress_button(button: Button, look: Dictionary, primary: bool) -> void:
+	if LevelBriefingStyles.in_city(look):
+		if primary:
+			CityLook.dress_button(button, true, LevelBriefingStyles.SIZE_BUTTON)
+		else:
+			look["turn"] = int(look["turn"]) + 1
+			var name := str(button.name)
+			if name.length() == 7 and name.begins_with("Choice"):
+				button.set_meta(CityLook.LETTER_META, name.right(1))   # ChoiceA to ChoiceD: an answer wears its letter
+			CityLook.dress_answer(button, int(look["turn"]) - 1, LevelBriefingStyles.SIZE_BUTTON - 1.0)
+		return
 	var fill: Color = look["accent"] if primary else look["card"]
 	var ink: Color = look["on_accent"] if primary else look["ink"]
 	var muted: Color = look["muted"]
@@ -58,7 +68,7 @@ static func _box(look: Dictionary, fill: Color, edge: Color) -> StyleBoxFlat:
 static func _plate_the_name(label: Label, look: Dictionary) -> void:
 	if label == null:
 		return
-	label.add_theme_stylebox_override("normal", LevelBriefingStyles.card_box(look))
+	label.add_theme_stylebox_override("normal", LevelBriefingStyles.facts_box(look))
 	label.add_theme_color_override("font_color", look["ink"])
 
 

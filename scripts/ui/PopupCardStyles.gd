@@ -38,6 +38,8 @@ static func tag_colours(look: Dictionary, kind: String) -> Array[Color]:
 ## The tag itself: a small chip (a slanted plate in Broadcast) holding the words.
 static func tag(look: Dictionary, text: String, kind: String) -> Control:
 	var colours := tag_colours(look, kind)
+	if LevelBriefingStyles.in_city(look) and kind == ACCENT:
+		colours = [CityLook.colour("intent"), CityLook.colour("intent_ink")] as Array[Color]
 	var holder := PanelContainer.new()
 	holder.name = "PopupTag"
 	holder.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -71,6 +73,9 @@ static func tag(look: Dictionary, text: String, kind: String) -> Control:
 	box.content_margin_bottom = OfficeFrameStyles.len_px(4.0)
 	if look["living"]:
 		box.set_corner_radius_all(int(OfficeFrameStyles.len_px(14.0)))
+	if LevelBriefingStyles.in_city(look) and kind == ACCENT:
+		box.border_color = CityLook.colour("line_b")
+		box.set_border_width_all(int(OfficeFrameStyles.len_px(2.0)))
 	holder.add_theme_stylebox_override("panel", box)
 	holder.add_child(label)
 	return holder
@@ -80,6 +85,8 @@ static func tag(look: Dictionary, text: String, kind: String) -> Control:
 static func dress_foot_button(button: Button, look: Dictionary, primary: bool) -> void:
 	if primary:
 		LevelBriefingStyles.dress_button(button, look, true, not button.disabled)
+	elif LevelBriefingStyles.in_city(look) and button.has_meta(CityLook.LETTER_META):
+		CityLook.dress_answer(button, "ABCDEF".find(str(button.get_meta(CityLook.LETTER_META))), 13.5)
 	else:
 		OfficeFrameStyles.dress_card_button(button, look, not button.disabled)
 	button.custom_minimum_size.y = maxf(button.custom_minimum_size.y, OfficeFrameStyles.touch_height())
@@ -92,6 +99,8 @@ static func undress(button: Button) -> void:
 	button.remove_theme_font_size_override("font_size")
 	for state: String in _STATES:
 		button.remove_theme_stylebox_override(state)
+	button.remove_theme_stylebox_override("hover_pressed")   # the two a city's look adds
+	button.remove_theme_font_override("font")
 	for child: Node in button.get_children():
 		if child.name == "SlantPlate":
 			button.remove_child(child)

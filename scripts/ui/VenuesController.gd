@@ -121,8 +121,16 @@ func _refresh_map_chips() -> void:
 	if _map_panel == null:
 		return
 	var frame := _map_panel.current_frame()
-	if frame != null:
-		frame.set_chips(_chips())
+	if frame == null:
+		return
+	if CityLook.active() and _map_panel.visible and str(frame.get_meta("bars", "")) != _bars_now():
+		_show_city_map.call_deferred()   # an alignment bar on the map has moved
+		return
+	frame.set_chips(_chips())
+
+
+func _bars_now() -> String:
+	return ",".join(RunBars.running_ids().map(func(id: String) -> String: return str(RunBars.value_of(GameState, id))))
 
 
 func _refresh_paperwork() -> void:
@@ -226,6 +234,9 @@ func _paperwork_confirmed() -> void:
 # --- The place map -----------------------------------------------------------------------------------------------------------------
 
 func show_map() -> void:
+	if CityLook.active():
+		_show_city_map()
+		return
 	if not RunVenues.step_out_refusal(GameState).is_empty():
 		return
 	var look := OfficeFrameStyles.look()
@@ -245,6 +256,50 @@ func show_map() -> void:
 	_map_panel.open_frame(frame, Text.say("ui.back_office"))
 
 
+## The city map (2026-12-25): where a visit is lived from. It is there from landing to the flight home, whatever hours are left; its way back
+## leads to the Office page, with all of today's buttons.
+func _show_city_map() -> void:
+	var region := RunTrips.region_here(GameState)
+	var frame := OfficeScreenFrame.new()
+	frame.setup({"title": str(region.get("city", "")), "subtitle": CityLook.text("art", "sign"), "title_px": 58.0, "ground": "map", "chips": _chips(),
+		"rows": CityViews.map_rows(region, RunVenues.venues_here(GameState), _go_to),
+		"foot": CityViews.map_foot(func() -> void: (_trip_hooks["levels"] as Callable).call(), func() -> void: (_trip_hooks["fly_home"] as Callable).call())})
+	frame.set_meta("bars", _bars_now())
+	_map_panel.open_frame(frame, Text.say("ui.back_office"))
+
+
+## True for the city map: it is a page the player stands on, not a pop-up in the way of what is due.
+func is_standing_page(panel: Node) -> bool:
+	return panel == _map_panel and CityLook.active()
+
+
+func map_is_open() -> bool:
+	return _map_panel != null and _map_panel.visible
+
+
+## Under the Levels list and everything that opens over it (the city map only: elsewhere Step out is opened from the Office itself).
+func seat_map_under(panel: Node) -> void:
+	if CityLook.active() and _map_panel.get_index() > panel.get_index():
+		_office.move_child(_map_panel, panel.get_index())
+
+
+## What a page in a city adds to its frame: the place's picture across the top and a button back to the map under the thumb.
+func _city_page(config: Dictionary, picture: String) -> Dictionary:
+	if not CityLook.active():
+		return config
+	config["banner"] = picture
+	config["title_px"] = 34.0
+	var back := CityViews.foot_button("CityBackToMap", Text.say("city.back_to_map"), false)
+	back.pressed.connect(func() -> void: _venue_panel.close())
+	config["foot"] = back
+	return config
+
+
+## The words of the way back from a place: to the map, in a city.
+func _place_back() -> String:
+	return Text.say("city.map_back") if CityLook.active() else Text.say("venue.screen_back")
+
+
 func _zone_heading(zone: String) -> String:
 	match zone:
 		"Capital Area": return Text.say("venue.zone_capital_area")
@@ -255,6 +310,8 @@ func _zone_heading(zone: String) -> String:
 
 
 func _chips() -> Array:
+	if CityLook.active():
+		return CityViews.status_chips()
 	return [TravelText.level_badge(GameState.office_location), RunCalendar.hours_left_line(GameState)]
 
 
@@ -366,9 +423,12 @@ func show_venue(venue_id: String) -> void:
 		counter.custom_minimum_size.x = 0.0
 		column.add_child(counter)
 	rows.append(card)
+	if CityLook.active():
+		rows.erase(picture)
+		picture.free()
 	var frame := OfficeScreenFrame.new()
-	frame.setup({"title": str(venue.get("name", venue_id)), "subtitle": UiKit.jp(venue), "chips": _chips(), "rows": rows})
-	_venue_panel.open_frame(frame, Text.say("venue.screen_back"))
+	frame.setup(_city_page({"title": str(venue.get("name", venue_id)), "subtitle": UiKit.jp(venue), "chips": _chips(), "rows": rows}, _venue_picture_id(venue)))
+	_venue_panel.open_frame(frame, _place_back())
 
 
 ## The phase banner that is due, if any (the Office asks when it opens and after the new week's report). True when one went up.
@@ -426,13 +486,15 @@ func _on_activity(venue_id: String) -> void:
 func _show_activities(venue: Dictionary) -> void:
 	var venue_id := str(venue.get("venue_id", ""))
 	var look := OfficeFrameStyles.look()
-	var rows: Array[Control] = [_picture(_venue_picture_id(venue), 460), UiKit.line(str(venue.get("blurb", "")))]
+	var rows: Array[Control] = [UiKit.line(str(venue.get("blurb", "")))]
+	if not CityLook.active():
+		rows.push_front(_picture(_venue_picture_id(venue), 460))
 	rows.append_array(_stage_rows(venue_id))
 	for activity: Dictionary in RunVenues.venue_activities_of(GameState, venue_id):
 		rows.append(VenueActivityViews.card(look, activity, _on_do_activity, _on_activity))
 	var frame := OfficeScreenFrame.new()
-	frame.setup({"title": str(venue.get("name", venue_id)), "subtitle": UiKit.jp(venue), "chips": _chips(), "rows": rows})
-	_venue_panel.open_frame(frame, Text.say("venue.screen_back"))
+	frame.setup(_city_page({"title": str(venue.get("name", venue_id)), "subtitle": UiKit.jp(venue), "chips": _chips(), "rows": rows}, _venue_picture_id(venue)))
+	_venue_panel.open_frame(frame, _place_back())
 
 
 ## The Stage's header: the events on today (name and blurb) and who is on stage; "Nothing is on today" when neither. Other venues add nothing.
@@ -515,7 +577,13 @@ func _show_goods(venue_id: String) -> void:
 			card.get_node("Column").add_child(UiKit.line(Text.say("trip.goods_held", {"count": held}), "SmallLabel"))
 		rows.append(card)
 	var frame := OfficeScreenFrame.new()
-	frame.setup({"title": str(RunVenues.venue_row(GameState, venue_id).get("name", "")), "subtitle": "", "chips": MarketModel.chips(), "rows": rows})
+	var venue := RunVenues.venue_row(GameState, venue_id)
+	var config := {"title": str(venue.get("name", "")), "subtitle": "", "chips": MarketModel.chips(), "rows": rows}
+	if CityLook.active():
+		config["banner"] = _venue_picture_id(venue)
+		config["title_px"] = 34.0
+		config["subtitle"] = UiKit.jp(venue)
+	frame.setup(config)
 	_goods_panel.open_frame(frame, Text.say("ui.back"))   # keeps its scroll place when drawn again
 
 

@@ -93,6 +93,9 @@ static func token(idx: Dictionary, style: String, group: String, name: String, f
 	# A campaign skin (P22) lists only what it changes; anything else is Woodblock's.
 	if style.begins_with("campaign_"):
 		return token(idx, WOODBLOCK, group, name, fallback)
+	# A city's look (2026-12-25) works the same way over Living Office, whose rounded shapes the city screens share.
+	if CityLooks.is_city(style):
+		return token(idx, LIVING_OFFICE, group, name, fallback)
 	return fallback
 
 

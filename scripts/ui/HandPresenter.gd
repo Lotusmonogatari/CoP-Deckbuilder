@@ -193,7 +193,7 @@ func _fan(_count: int) -> void:
 
 func _apply_tilts() -> void:
 	var count := _row.get_child_count()
-	var fanned := UiStyle.current() == UiStyles.LIVING_OFFICE and count >= 2
+	var fanned := UiStyle.look_id() == UiStyles.LIVING_OFFICE and count >= 2
 	if _scroll != null:
 		# A tilted or raised card may reach past the scroll box: let it show rather than be clipped. Cards
 		# scrolled past the row's edge then run on to the screen's edge, which reads as "more this way".

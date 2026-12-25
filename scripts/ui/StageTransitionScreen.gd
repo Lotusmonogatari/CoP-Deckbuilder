@@ -102,6 +102,7 @@ func _ready() -> void:
 	_background.art_id = str(result.get("background_id", "")) if not str(result.get("background_id", "")).is_empty() \
 		else str(_stage.get("stage_id", ""))
 	_background.show_label = false
+	_dress_city()
 
 	_speakers = result["speakers"]
 	_banner = CueBanner.new()
@@ -156,6 +157,15 @@ func _set_the_room(rng: RandomNumberGenerator) -> void:
 	_background.art_id = str(background.get("background_id", "")) if not str(background.get("background_id", "")).is_empty() \
 		else str(_stage.get("stage_id", ""))
 	_background.show_label = false
+	_dress_city()
+
+
+## Abroad the coming room itself is the picture, across the top, with the city's ground under it (2026-12-25).
+func _dress_city() -> void:
+	if not CityLook.active():
+		return
+	_background.art_id = str(_stage.get("stage_id", ""))
+	CityLook.fit_room(self, _background)
 
 
 ## One person on the player's side says their line and the player answers, in the lower third.

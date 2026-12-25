@@ -31,13 +31,12 @@ func _build() -> void:
 func open_brief(view: Dictionary) -> void:
 	_build()
 	var look := LevelBriefingStyles.look()
-	var ground := StyleBoxFlat.new()
-	ground.bg_color = look["ground"]
-	add_theme_stylebox_override("panel", ground)
+	add_theme_stylebox_override("panel", LevelBriefingStyles.ground_box(look))
 
 	for child in _root.get_children():
 		_root.remove_child(child)
 		child.queue_free()
+	var banner := _city_banner(view)
 
 	var top := MarginContainer.new()
 	top.name = "TopMargin"
@@ -46,6 +45,12 @@ func open_brief(view: Dictionary) -> void:
 	top.add_theme_constant_override("margin_top", 24)
 	top.add_child(LevelBriefingView.top_bar(view, look, close))
 	_root.add_child(top)
+	if banner > 0.0:
+		var gap := Control.new()
+		gap.name = "BannerGap"
+		gap.custom_minimum_size.y = banner - 24.0 - LevelBriefingStyles.len_px(70.0)
+		gap.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		_root.add_child(gap)
 
 	_scroll = ScrollContainer.new()
 	_scroll.name = "Scroll"
@@ -69,6 +74,34 @@ func open_brief(view: Dictionary) -> void:
 	_back = bar.find_child("Back", true, false) as Button
 	_confirm = bar.find_child("Confirm", true, false) as Button
 	show()
+
+
+## In a city the first room's picture lies across the top, and the title's card over its foot (2026-12-25). Returns the picture's height, 0
+## at home or when there is none.
+func _city_banner(view: Dictionary) -> float:
+	var old := get_node_or_null("BriefingBanner")
+	if old != null:
+		remove_child(old)
+		old.queue_free()
+	var rooms: Array = view.get("rooms", [])
+	var picture := CityLook.room_picture(str((rooms[0] as Dictionary).get("stage_id", ""))) if not rooms.is_empty() else ""
+	if picture.is_empty():
+		return 0.0
+	var holder := Control.new()
+	holder.name = "BriefingBanner"
+	holder.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(holder)
+	move_child(holder, 0)
+	var height := LevelBriefingStyles.len_px(150.0)
+	var art := PlaceholderArt.new()
+	art.name = "RoomPicture"
+	art.kind = PlaceholderArt.Kind.BACKGROUND
+	art.art_id = picture
+	art.show_label = false
+	art.set_anchors_preset(Control.PRESET_TOP_WIDE)
+	art.offset_bottom = height
+	holder.add_child(art)
+	return height
 
 
 ## The whole panel counts as its content: there is no dimmed surround to tap, so a tap never "outside" closes it.

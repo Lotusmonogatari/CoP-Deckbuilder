@@ -89,6 +89,9 @@ func _ready() -> void:
 	_background.kind = PlaceholderArt.Kind.BACKGROUND
 	_background.art_id = "OFFICE"
 	_background.show_label = false
+	if CityLook.active():
+		_background.art_id = CityLooks.office_picture(RunTrips.region_here(GameState))
+		CityLook.fit_room(self, _background)
 
 	_portrait.kind = PlaceholderArt.Kind.CHARACTER
 	_portrait.expression = "neutral"
@@ -96,6 +99,8 @@ func _ready() -> void:
 	_banner = CueBanner.new()
 	_banner.name = "CueBanner"
 	add_child(_banner)
+	if CityLook.active():
+		_banner.set_centre(0.76)   # under the room's picture
 
 	_continue_button.text = Text.say("level_intro.continue")
 	_continue_button.pressed.connect(_on_continue)

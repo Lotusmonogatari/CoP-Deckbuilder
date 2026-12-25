@@ -102,6 +102,10 @@ static func background(stage_id: String) -> Texture2D:
 ## itself uses, rather than only ever checking the plain file.
 static func background_path(stage_id: String) -> String:
 	var candidates: Array[String] = []
+	# Abroad a stage is held in one of the city's own three rooms (2026-12-25, the Regions tab's pictures).
+	var city_room := CityLook.room_picture(stage_id)
+	if not city_room.is_empty():
+		candidates.append(folder("background") + city_room + ".png")
 	# At the District office the shared Lobbyist, Policy Study and Media Ambush rooms show their District picture for this
 	# protagonist (Cameron, 2026-11-20); a picture not drawn yet falls through to the usual one below.
 	var district := _district_picture(stage_id)

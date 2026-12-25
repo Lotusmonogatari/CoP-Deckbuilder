@@ -14,6 +14,6 @@ static func wrap(inner: Control) -> PanelContainer:
 	box.bg_color = PLATE
 	box.set_corner_radius_all(12)
 	box.set_content_margin_all(10)
-	plate.add_theme_stylebox_override("panel", box)
+	plate.add_theme_stylebox_override("panel", CityLook.quiet_box(8.0) if CityLook.active() else box)
 	plate.add_child(inner)
 	return plate

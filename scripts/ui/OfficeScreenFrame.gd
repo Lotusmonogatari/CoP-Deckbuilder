@@ -39,14 +39,22 @@ var _subtitle_label: Label
 ##   active_tab String, the id of the chosen tab
 ##   rows       Array of Control, the cards in the scrolling column
 ##   footer     a Button for the fixed footer, or null
+## A city's pages (2026-12-25) may also give:
+##   ground     String, the UI Styles picture behind the page instead of the plain ground ("map")
+##   banner     String, the id of a picture across the top of the page, under the top bar
+##   title_px   float, the title's size in the mock-ups' pixels
+##   foot       a Control for the fixed footer that is dressed already
 func setup(config: Dictionary) -> void:
 	_identity = make_identity(str(config.get("title", "")), str(config.get("active_tab", "")))
 	_look = OfficeFrameStyles.look()
 	name = "OfficeScreenFrame"
 	theme = OfficeFrameStyles.frame_theme()
-	var ground := StyleBoxFlat.new()
-	ground.bg_color = _look["ground"]
-	add_theme_stylebox_override("panel", ground)
+	var ground := str(config.get("ground", ""))
+	add_theme_stylebox_override("panel", LevelBriefingStyles.ground_box(_look) if ground.is_empty() else CityLook.ground_box(ground))
+	var banner := str(config.get("banner", ""))
+	if not banner.is_empty():
+		_add_banner(banner)
+	_title_px = float(config.get("title_px", OfficeFrameStyles.title_size(_look)))
 
 	var margin := MarginContainer.new()
 	margin.name = "FrameMargin"
@@ -60,6 +68,13 @@ func setup(config: Dictionary) -> void:
 	margin.add_child(column)
 
 	column.add_child(_build_top_bar(config.get("chips", [])))
+	if not banner.is_empty():
+		# The page's words start where the picture ends.
+		var gap := Control.new()
+		gap.name = "BannerGap"
+		gap.custom_minimum_size.y = _banner_height() - OfficeFrameStyles.touch_height() - 40.0
+		gap.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		column.add_child(gap)
 	column.add_child(_build_title(str(config.get("title", "")), str(config.get("subtitle", ""))))
 	var tabs: Array = config.get("tabs", [])
 	if not tabs.is_empty():
@@ -71,13 +86,15 @@ func setup(config: Dictionary) -> void:
 	_scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	# Drags and wheels still scroll it; no bar is drawn beside the cards (the mockups have none).
 	_scroll.vertical_scroll_mode = ScrollContainer.SCROLL_MODE_SHOW_NEVER
-	column.add_child(_scroll)
+	var glow := CityLook.px("glow_px", CityLook.GLOW) * 1.6 if LevelBriefingStyles.in_city(_look) else 0.0
+	column.add_child(_scroll if glow <= 0.0 else _with_margin(_scroll, "GlowRoom", -glow, 0.0))
 	DragScroll.attach(_scroll)
 	_body = VBoxContainer.new()
 	_body.name = "FrameBody"
 	_body.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_body.add_theme_constant_override("separation", int(OfficeFrameStyles.len_px(10.0)))
-	_scroll.add_child(_body)
+	# A scroll box cuts off what leaves it, and a lit frame's glow does: the box reaches past the column and its cards stand in by as much.
+	_scroll.add_child(_body if glow <= 0.0 else _with_margin(_body, "GlowInset", glow, glow))
 	for row: Control in config.get("rows", []):
 		_add_row(row)
 	_scroll.get_v_scroll_bar().value_changed.connect(_on_scroll_value_changed)
@@ -87,11 +104,27 @@ func setup(config: Dictionary) -> void:
 	_footer_slot.name = "FrameFooter"
 	column.add_child(_footer_slot)
 	var footer: Variant = config.get("footer")
+	if config.get("foot") is Control:
+		_footer_slot.add_child(config["foot"] as Control)
 	if footer is Button:
 		(footer as Button).set_meta(SIGNATURE_META, signature(footer as Node))
 		LevelBriefingStyles.dress_button(footer as Button, _look, true, not (footer as Button).disabled)
 		(footer as Button).custom_minimum_size.y = maxf((footer as Button).custom_minimum_size.y, OfficeFrameStyles.touch_height())
 		_footer_slot.add_child(footer as Button)
+
+
+static func _with_margin(content: Control, node_name: String, sides: float, ends: float) -> MarginContainer:
+	var holder := MarginContainer.new()
+	holder.name = node_name
+	holder.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	holder.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	holder.size_flags_vertical = content.size_flags_vertical
+	for side: String in ["left", "right"]:
+		holder.add_theme_constant_override("margin_" + side, int(sides))
+	for end: String in ["top", "bottom"]:
+		holder.add_theme_constant_override("margin_" + end, int(ends))
+	holder.add_child(content)
+	return holder
 
 
 ## The old panels' rows ask for a fixed 760 px line (UiKit.LINE_WIDTH), which does not fit beside an icon and a button
@@ -169,8 +202,7 @@ func set_chips(chips: Array) -> void:
 	for child: Node in _chips.get_children():
 		_chips.remove_child(child)
 		child.queue_free()
-	for text: Variant in chips:
-		_chips.add_child(OfficeFrameStyles.chip(_look, str(text)))
+	_fill_chips(chips)
 
 
 ## Brings the column up to date with `new_rows` (the rows the screen would be drawn with now), changing only what differs
@@ -366,8 +398,7 @@ func _build_top_bar(chips: Array) -> Control:
 	_chips.add_theme_constant_override("v_separation", int(OfficeFrameStyles.len_px(6.0)))
 	_chips.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_chips.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	for text: Variant in chips:
-		_chips.add_child(OfficeFrameStyles.chip(_look, str(text)))
+	_fill_chips(chips)
 	var large := TextScale.factor(Layout.text_size_setting, DataDB.balance) > 1.05
 	if large:
 		var stacked := VBoxContainer.new()
@@ -384,23 +415,57 @@ func _build_top_bar(chips: Array) -> Control:
 	return bar
 
 
+func _fill_chips(chips: Array) -> void:
+	if LevelBriefingStyles.in_city(_look) and chips.size() > 1:
+		_chips.add_child(CityViews.status_pill(chips))   # one pill, as the mock-ups draw it
+		return
+	for text: Variant in chips:
+		_chips.add_child(OfficeFrameStyles.chip(_look, str(text)))
+
+
+## How tall a banner is: its share of the screen, less at the Large text size, where the words need the room.
+func _banner_height() -> float:
+	var tall := get_viewport_rect().size.y if is_inside_tree() else float(ProjectSettings.get_setting("display/window/size/viewport_height"))
+	return tall * (0.27 if TextScale.factor(Layout.text_size_setting, DataDB.balance) > 1.05 else 0.36)
+
+
+func _add_banner(picture_id: String) -> void:
+	var holder := Control.new()
+	holder.name = "FrameBanner"
+	holder.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(holder)
+	var picture := PlaceholderArt.new()
+	picture.name = "VenuePicture"
+	picture.kind = PlaceholderArt.Kind.BACKGROUND
+	picture.art_id = picture_id
+	picture.set_anchors_preset(Control.PRESET_TOP_WIDE)
+	picture.offset_bottom = _banner_height()
+	holder.add_child(picture)
+
+
+var _title_px := 0.0
+
+
 func _build_title(title: String, subtitle: String) -> Control:
 	# A flow row: the Japanese subtitle sits beside the title when it fits and drops under it when it does not.
-	var row := HFlowContainer.new()
+	var row: Container = HFlowContainer.new() if not LevelBriefingStyles.in_city(_look) else VBoxContainer.new()   # a city's sign hangs under its name
 	row.name = "FrameTitleRow"
 	row.add_theme_constant_override("h_separation", int(OfficeFrameStyles.len_px(10.0)))
 	row.add_theme_constant_override("v_separation", 0)
+	row.add_theme_constant_override("separation", 0)
 	_title_label = Label.new()
 	_title_label.name = "FrameTitle"
 	_title_label.text = LevelBriefingStyles.title_text(_look, title)
 	_title_label.theme_type_variation = "HeaderLabel"
 	# One line (a title is short); a wrapping label in a flow row would shrink to a letter wide.
 	_title_label.autowrap_mode = TextServer.AUTOWRAP_OFF
-	_title_label.add_theme_font_size_override("font_size", OfficeFrameStyles.px(OfficeFrameStyles.title_size(_look)))
+	_title_label.add_theme_font_size_override("font_size", OfficeFrameStyles.px(_title_px))
 	_title_label.add_theme_color_override("font_color", _look["on_ground"])
 	_title_label.add_theme_stylebox_override("normal", StyleBoxEmpty.new())
 	if _look.get("display_font") != null:
 		_title_label.add_theme_font_override("font", _look["display_font"])   # a campaign skin's display face (P22)
+	if LevelBriefingStyles.in_city(_look):
+		CityLook.glow(_title_label)
 	row.add_child(_title_label)
 	_subtitle_label = Label.new()
 	_subtitle_label.name = "FrameSubtitle"
@@ -412,6 +477,9 @@ func _build_title(title: String, subtitle: String) -> Control:
 	_subtitle_label.add_theme_color_override("font_color", _look["on_ground_muted"])
 	_subtitle_label.add_theme_stylebox_override("normal", StyleBoxEmpty.new())
 	row.add_child(_subtitle_label)
+	if LevelBriefingStyles.in_city(_look):
+		_subtitle_label.add_theme_font_size_override("font_size", OfficeFrameStyles.px(15.0))
+		CityLook.glow(_subtitle_label, "sign", "sign", "sign_glow")
 	_fit_title.call_deferred()
 	return row
 
