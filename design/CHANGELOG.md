@@ -4759,3 +4759,23 @@ From `CoP_Library_and_Stage.xlsx` (`tools/workbook/archive/library_stage_import_
 | SE01 | "The Season Opens", 18.10.01 to 18.10.03, with Ume Oho |
 
 All wording is Claude's draft. The two pages use only facts already in the Library. Script: `tools/workbook/archive/winter_crane_and_placeholders_2026-12-25.py`.
+
+## Tokyo wears its own look (2026-12-25, Cameron)
+
+From the mock-ups "City looks abroad". During a visit the city's look replaces the player's own style on every screen, and the player's style comes back when they land in Sapporo. Tokyo is built first, for Cameron to review; the other five cities keep the player's own style until theirs are built.
+
+| Part | What it does |
+|---|---|
+| City map | Where a visit is lived from: the player lands on it and comes back to it from every room. The alignment bar, the four places as neon signs, Choose a Level and Fly Home. "‹ Office" opens the Office page with all of today's buttons |
+| Places, gifts, levels, level preview, landing scene, new week, Fly Home, results | The same facts and buttons in Tokyo's colors, fonts and lit frames |
+| Battle | The mock-up's layout: the room across the top, the question, a straight support bar with a flag, energy lamps, the hand, and Inventory, Details and End Turn side by side |
+| Battle figures | The Rules row `city_battle_figures`: `chest_up` (the mock-up) or `full` (whole figures), to compare |
+| Rooms | Three pictures (hall, TV studio, night office) for every room there, chosen by the kind of room. Drawn from the mock-ups; a painted file with the same name replaces one |
+| Fonts | Tilt Neon, Zen Kaku Gothic New and Zen Maru Gothic (all free for commercial use). Their long vowels (ō, ū and the others) are built from each font's own letters by `tools/build_city_fonts.py` |
+| Appearance and the two-finger look change | Say that the city's look is on until the player is home |
+
+**New columns:** Regions: Look, Hall Picture, Media Picture, Caucus Picture. **New rows:** about 80 `city_tokyo` rows in UI Styles, one Rules switch, seven Text rows (drafts). No rule, number, card or party color changed.
+
+**Picture files a painted version can replace** (`assets/backgrounds/`): `CITY_TOKYO_HALL.png`, `CITY_TOKYO_MEDIA.png`, `CITY_TOKYO_CAUCUS.png` (the three rooms), `CITY_TOKYO_SKYLINE.png` (the window), `CITY_TOKYO_MAP.png`, `CITY_TOKYO_GROUND.png` (behind every page) and `TOKYO_STATION.png`.
+
+**Differences from the mock-ups:** the ways back keep their words ("‹ Office", "‹ Map") instead of a bare arrow; the station does not show a free overheard line, because People Watching costs an hour for one; the menu stays inside Details; the opponent's move keeps their party's color.

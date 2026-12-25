@@ -399,3 +399,14 @@ A donor group is a group of businesses that gains from a law passed when an alig
 | Ainu subjects | Approved: the sturgeon as master of the Ishikari River (the shrine's page), the Ainu-language radio hour live, and upopo singing |
 | Sapporo Stage | The first 12 months only. A yearly festival needs a row for each year |
 | Japanese names of the districts, places and Stage events | The content team's; for Cameron to check |
+
+## 27. The look of the cities abroad (Cameron, 2026-12-25)
+
+| Subject | Ruling |
+|---|---|
+| During a visit | The city's look fully replaces the player's own style, on every screen. The player's style comes back in Sapporo |
+| What it never changes | Card fronts and backs, rules, numbers, wording, party colors, which facts a screen shows |
+| Home base | The city map |
+| Signs | Large Japanese or Chinese signs are allowed in the cities only (a place's own name beside its English one) |
+| Pictures | The mock-ups' drawings are used now; a painted file with the same name replaces one later |
+| Battle figures | Two layouts are compared, chest-up and full |

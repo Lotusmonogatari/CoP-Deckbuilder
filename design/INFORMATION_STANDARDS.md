@@ -136,6 +136,8 @@
 
 | **Pop-ups say what kind they are** (P14, 2026-11-20): every Office pop-up is a card with a kind tag (DECISION! for a calendar event, SOMETHING COMES UP, YOUR EVENT n OF 3, WEEK'S END, PROMISES, PROMISE BROKEN, LEVEL IN PROGRESS, STAGE WON or LOST). A Decision! card is never priced or bought. A held Continue says "Hold for 2 seconds". | `PopupCard`, `tests/test_group1_popups.gd` |
 
+**Signs in the cities abroad (2026-12-25, Cameron):** a place's own name in Japanese or Chinese may stand large on its sign on the city map and under the city's name, always with the English name on the same card.
+
 **One deliberate exception to "Japanese only beside English":** the Characters list (Administration) labels a person the player has not met yet with **誰ですか。** alone, Cameron's own wording (Text row `characters.unmet_name`).
 
 ## 6. Wording is data
