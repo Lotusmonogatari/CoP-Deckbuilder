@@ -5131,7 +5131,7 @@ def check_decision_scenes(data, report):
                 report.warn(f"Decision Scenes {root}", f"Max Follow-Ups is {approved}; the usual limit of {MAX_SCENE_FOLLOW_UPS} still applies")
             allowed = max(MAX_SCENE_FOLLOW_UPS, approved)
         # A shared first scene (the committee invitation) counts the follow-ups that one player can see.
-        count = max(sum(1 for m in members if p in (by_id[m].get("protagonist") or [p])) for p in protagonists)
+        count = max(sum(1 for m in members if p in (by_id[m].get("protagonist") or [p])) for p in protagonists or [""])
         if count > allowed:
             report.error(f"Decision Scenes {root}", f"has {count} follow-ups in all; at most {allowed} are allowed"
                          + ("" if approved is not None else " (Cameron may approve more with the Max Follow-Ups cell)"))

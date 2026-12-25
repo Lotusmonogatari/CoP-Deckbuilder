@@ -4679,3 +4679,7 @@ Six files of the content team, with the parts of the Japan and five-region packa
 ## Twenty pictures for the city people (2026-12-25, Cameron)
 
 VEN10 to VEN29: the six hosts, and everyone for Tokyo and Washington. The people hidden until they had a picture now show there. The hosts' opponent and visitor versions (OP160 to OP165, VI199 to VI204) use the same picture in every mood until their own are drawn (`data/art.json`, `character_aliases`). Four people changed to match their picture (`design/CANON_RULINGS.md` section 24; `tools/workbook/archive/city_people_pictures_2026-12-25.py`). Still to draw: VEN30 to VEN57.
+
+## Full gate on the Tokyo trips, the extremes and the pictures (2026-12-25, Cameron)
+
+The unit tests, the click tests and the text sweep passed. Three data-step checks failed and were fixed: the exporter's follow-up count stopped with an error when no protagonists were loaded (only its own self-test does that), and the tables in `design/economy/` were older than the import, which failed two checks. No game file changed; every check in the data step was rerun and passed.
