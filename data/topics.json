@@ -3994,5 +3994,153 @@
         "disposition": "Opposed"
       }
     ]
+  },
+  {
+    "topic_id": "TP106",
+    "name": "Strategic Disentanglement from China",
+    "description": "With alignment at Friction, whether Yezo should cut its dependence on China in metals, ports and payments under a fixed schedule, or lower the temperature and keep trading.",
+    "room": "Hearing",
+    "stakeholders_override": "BO22+; BO15+; BO09+; BO13+; BO05-; BO26-; BO25-",
+    "case_for": "A country that can stop Yezo's factories by closing a gate already has a vote in Yezo's Assembly, whether or not it uses it.",
+    "case_against": "China is the largest neighboring market, and leaving it on a schedule would raise prices at home and punish exporters for a quarrel between governments.",
+    "who_gains": "Workshops that compete with imports, other suppliers and planners at the Ministry of War.",
+    "who_pays": "Shoppers, exporters, and small shops that stock goods from China.",
+    "positions": [
+      {
+        "party_id": "PT01",
+        "disposition": "Neutral"
+      },
+      {
+        "party_id": "PT02",
+        "disposition": "Supportive"
+      },
+      {
+        "party_id": "PT03",
+        "disposition": "Supportive"
+      },
+      {
+        "party_id": "PT04",
+        "disposition": "Neutral"
+      },
+      {
+        "party_id": "PT05",
+        "disposition": "Supportive"
+      },
+      {
+        "party_id": "PT06",
+        "disposition": "Supportive"
+      }
+    ]
+  },
+  {
+    "topic_id": "TP107",
+    "name": "Strategic Conformity with China",
+    "description": "With alignment at Conformity, whether Yezo should join China's port, payment and technical systems as a full partner, or keep the trade and leave the systems alone.",
+    "room": "Hearing",
+    "stakeholders_override": "BO05+; BO26+; BO25+; BO09-; BO22-; BO15-; BO07-",
+    "case_for": "Goods, payments and paperwork between the two countries would move in one system, and Yezo's exporters would reach the largest neighboring market in a day.",
+    "case_against": "A system that carries every payment and container can also watch them and stop them, and Yezo would not hold the switch.",
+    "who_gains": "Exporters, importers, shoppers and port operators.",
+    "who_pays": "Home makers, the armed forces, and anyone whose business depends on privacy.",
+    "positions": [
+      {
+        "party_id": "PT01",
+        "disposition": "Neutral"
+      },
+      {
+        "party_id": "PT02",
+        "disposition": "Opposed"
+      },
+      {
+        "party_id": "PT03",
+        "disposition": "Opposed"
+      },
+      {
+        "party_id": "PT04",
+        "disposition": "Opposed"
+      },
+      {
+        "party_id": "PT05",
+        "disposition": "Neutral"
+      },
+      {
+        "party_id": "PT06",
+        "disposition": "Opposed"
+      }
+    ]
+  },
+  {
+    "topic_id": "TP111",
+    "name": "Strategic Disentanglement from Singapore",
+    "description": "With alignment at Friction, whether Yezo should bring its data, shipping insurance and trading accounts home from Singapore, or mend the partnership and leave them where they are.",
+    "room": "Hearing",
+    "stakeholders_override": "BO15+; BO10+; BO25+; BO24-; BO16-; BO05-",
+    "case_for": "Yezo's cargo is insured, its data stored and its trades settled in one city far to the south, and a quarrel there can hold up a harbor here.",
+    "case_against": "Singapore does that work because it does it well, and building the same offices at home would cost years and customers.",
+    "who_gains": "Home insurers, data centers in cold towns, and local lenders.",
+    "who_pays": "Exporters, lenders and technology firms that settle abroad.",
+    "positions": [
+      {
+        "party_id": "PT01",
+        "disposition": "Opposed"
+      },
+      {
+        "party_id": "PT02",
+        "disposition": "Supportive"
+      },
+      {
+        "party_id": "PT03",
+        "disposition": "Neutral"
+      },
+      {
+        "party_id": "PT04",
+        "disposition": "Neutral"
+      },
+      {
+        "party_id": "PT05",
+        "disposition": "Opposed"
+      },
+      {
+        "party_id": "PT06",
+        "disposition": "Supportive"
+      }
+    ]
+  },
+  {
+    "topic_id": "TP112",
+    "name": "Strategic Conformity with Singapore",
+    "description": "With alignment at Conformity, whether Yezo should adopt Singapore's rules on finance, data and public service by default, or borrow the good ones and vote on each.",
+    "room": "Hearing",
+    "stakeholders_override": "BO24+; BO05+; BO16+; BO23+; BO15-; BO06-; BO09-",
+    "case_for": "Singapore's rules are short, clear and enforced, and adopting them together would give Yezo in a year what it has not managed in ten.",
+    "case_against": "Rules made for one dense city do not fit three prefectures of snow, villages and fishing harbors, however neatly they are printed.",
+    "who_gains": "Lenders, technology firms and members who want strict public service rules.",
+    "who_pays": "Unions, neighborhood groups and offices that write Yezo's own rules.",
+    "positions": [
+      {
+        "party_id": "PT01",
+        "disposition": "Supportive"
+      },
+      {
+        "party_id": "PT02",
+        "disposition": "Opposed"
+      },
+      {
+        "party_id": "PT03",
+        "disposition": "Neutral"
+      },
+      {
+        "party_id": "PT04",
+        "disposition": "Neutral"
+      },
+      {
+        "party_id": "PT05",
+        "disposition": "Supportive"
+      },
+      {
+        "party_id": "PT06",
+        "disposition": "Opposed"
+      }
+    ]
   }
 ]

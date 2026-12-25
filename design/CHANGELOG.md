@@ -4687,3 +4687,19 @@ The unit tests, the click tests and the text sweep passed. Three data-step check
 ## Lin Yuxuan's Japanese name is 林雨萱 (2026-12-25, Cameron)
 
 Changed on the Visitors and Area Characters tabs, because 宇軒 is usually a man's name. The reading (Rin Uken) stays the same. The Japanese font was cut again to hold 萱.
+
+## The extremes switched on, the emergency motions, and what comes after a law (2026-12-25, Cameron)
+
+Five new files of the content team, in the later copies Cameron sent as a zip the same day (`tools/workbook/archive/china_singapore_motions_echoes_2026-12-25.py`).
+
+| Part | What came in |
+|---|---|
+| China and Singapore | TP106, TP107, TP111, TP112; BI83 to BI86 with an Amendment Debate each (ST890 to ST893); LV261 to LV264 and LV268 to LV271; their folders (DS176 to DS179) and results |
+| Emergency motions | BI87 to BI98, each with an announcement, a whip and a vote (EV330 to EV365). **All twelve rows of Bar Extremes are on.** The announcement opens from the bar, so its After Law cell is blank |
+| After a law | 470 events, 32 Decision! scenes, 1,013 ticker lines and 1,220 hallway lines for BI01 to BI98. 32 older ticker lines now say `unamended`, because those bills have a line of their own for the amended law |
+| Around a topic | 448 ticker lines and 448 hallway lines |
+| Lines already in the game | Speaker Namu's four results (EV309, EV311, EV312), a few visitor and opponent lines, and the team's own sixteen floor-debate questions (S13200 to S13215) in place of Claude's drafts |
+
+**New rule: the talk of the day** (`scripts/rules/DailyTalk.gd`, `scripts/run/RunTalk.gd`). Five open topics and five undecided bills a day have their lines play (Balance: Talk: Topics per Day, Talk: Bills per Day). The words `topic` and `pending` are new conditions for ticker and hallway lines only.
+
+The exporter no longer counts a follow-up as a price when it looks for a choice that costs nothing. Changed in the files: Yū Teo's and Lin Yuxuan's names and pronouns, and one line about new candidates (EV464) that named their gender. TP06's lines never play, because its level (LV143) only opens from an event. New tests: `test_daily_talk.gd`, and `test_bar_extreme_rows.gd`, which plays every extreme from its folder to the motion.

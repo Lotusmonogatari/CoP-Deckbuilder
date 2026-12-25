@@ -26,5 +26,13 @@ func test_every_new_bill_level_seats_its_own_visitor_first() -> void:
 
 func test_a_bills_own_visitor_only_comes_to_that_bills_office_hours() -> void:
 	var own := DataDB.get_visitor("VI40")
-	assert_eq(own["stages"], ["ST101"])
+	var asks_about: Array = []      # another bill may send for them, when they have a question about it (2026-12-25)
+	for question: Dictionary in DataDB.visitor_questions:
+		if (question["visitor_ids"] as Array).has("VI40"):
+			asks_about.append_array(question["bill_ids"] if question["bill_ids"] is Array else [""])
+	for stage_id: String in own["stages"]:
+		for level: Dictionary in DataDB.levels:
+			var parts := range(1, 11).map(func(n: int) -> String: return str(level.get("stage_%d" % n, "")))
+			if parts.has(stage_id):
+				assert_true(parts.any(func(part: String) -> bool: return asks_about.has(part)), "%s, where they have a question" % level["level_id"])
 	assert_true(DataDB.get_visitor("VI01")["stages"].has("ST101"), "general visitors also come")

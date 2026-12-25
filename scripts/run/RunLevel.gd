@@ -515,6 +515,8 @@ static func level_is_for_player(gs: Node, level: Dictionary) -> bool:
 ## False while a level's After Law cell asks for a law result the statute book does not hold (Version C, 2026-12-15), and outside the dates
 ## of its Activation Duration cell (2026-12-24).
 static func level_law_open(gs: Node, level: Dictionary) -> bool:
+	if level.get("after_law") == null and level.get("activation_duration") == null:
+		return true   # nearly every level: nothing to look up
 	return LawGate.met(level.get("after_law"), RunStance.law_facts(gs)) \
 		and DateWindow.open_on(level.get("activation_duration"), WeekCalendar.today_number(gs.calendar, RunCalendar.calendar_config(gs)))
 

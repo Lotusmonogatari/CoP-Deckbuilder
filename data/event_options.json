@@ -8228,5 +8228,269 @@
     ],
     "promise_kept_text": "You ask one large shop what it knows about you. It sends nine pages. You ask for the European page on data, which is one, and you send your guests both.",
     "topic": "TP102"
+  },
+  {
+    "hosted_id": "HE01",
+    "step": 3,
+    "slot": null,
+    "option_id": "TC314",
+    "choice_text": "Print the list of what comes from one country",
+    "tags": [
+      "reform",
+      "security",
+      "industry"
+    ],
+    "flavor": "A nurse in the group reads the back of a pump, then of a lamp, then of a chair. It's the same three words each time.",
+    "commitment": [
+      {
+        "kind": "promise_hours",
+        "amount": 1,
+        "within": 48
+      }
+    ],
+    "promise_kept_text": "You ask the ministries for everything that Yezo buys from one country alone. The list begins with motors for ambulances. You send your guests the first page, and the nurse asks for the second.",
+    "topic": "TP106"
+  },
+  {
+    "hosted_id": "HE01",
+    "step": 3,
+    "slot": null,
+    "option_id": "TC315",
+    "choice_text": "Keep the hotline open",
+    "tags": [
+      "security",
+      "humble",
+      "fishing"
+    ],
+    "flavor": "A retired sailor in the group says that the worst sound at sea is a radio that nobody answers.",
+    "commitment": [
+      {
+        "kind": "promise_hours",
+        "amount": 1,
+        "within": 48
+      }
+    ],
+    "promise_kept_text": "You ask to sit beside the hotline for an hour. It rings once. A tired voice asks about the weather, and the officer tells it. You write to your guests that it works.",
+    "topic": "TP106"
+  },
+  {
+    "hosted_id": "HE01",
+    "step": 3,
+    "slot": null,
+    "option_id": "TC316",
+    "choice_text": "Find a second buyer for the scallops",
+    "tags": [
+      "fishing",
+      "seafood",
+      "trade_open"
+    ],
+    "flavor": "A scallop grower in the group says that one good customer is a blessing on every day but one.",
+    "commitment": [
+      {
+        "kind": "promise_hours",
+        "amount": 1,
+        "within": 48
+      }
+    ],
+    "promise_kept_text": "You ask the Fisheries Cooperative and the Chamber of Commerce to name five cities that would like our scallops. They name six. You send your guests the list, with an order from the third.",
+    "topic": "TP106"
+  },
+  {
+    "hosted_id": "HE01",
+    "step": 3,
+    "slot": null,
+    "option_id": "TC317",
+    "choice_text": "Shorten our own customs form",
+    "tags": [
+      "small_business",
+      "trade_open",
+      "reform"
+    ],
+    "flavor": "An exporter in the group signs a name six times on a napkin, faster each time. The last one is only a line.",
+    "commitment": [
+      {
+        "kind": "promise_hours",
+        "amount": 1,
+        "within": 48
+      }
+    ],
+    "promise_kept_text": "You ask the customs office which of the six signatures ever stopped a crate. One did. It was looking for insects. You ask that the other five be dropped, and you send your guests the answer.",
+    "topic": "TP107"
+  },
+  {
+    "hosted_id": "HE01",
+    "step": 3,
+    "slot": null,
+    "option_id": "TC318",
+    "choice_text": "Ask to see the switch",
+    "tags": [
+      "security",
+      "tech",
+      "protect"
+    ],
+    "flavor": "An engineer in the group says that a switch nobody has tried is a decoration.",
+    "commitment": [
+      {
+        "kind": "promise_hours",
+        "amount": 1,
+        "within": 48
+      }
+    ],
+    "promise_kept_text": "You ask to see the switch that would take Yezo's ports out of the system. You are shown a drawing of it. You ask for the date when it will be more than a drawing, and send your guests both.",
+    "topic": "TP107"
+  },
+  {
+    "hosted_id": "HE01",
+    "step": 3,
+    "slot": null,
+    "option_id": "TC319",
+    "choice_text": "Let exporters keep yuan accounts",
+    "tags": [
+      "trade_open",
+      "finance",
+      "small_business"
+    ],
+    "flavor": "A scallop grower in the group is paid in one coin, pays in another, and keeps the difference in a jar marked bank.",
+    "commitment": [
+      {
+        "kind": "promise_hours",
+        "amount": 1,
+        "within": 48
+      }
+    ],
+    "promise_kept_text": "You ask one bank to open yuan accounts for ten firms that export. It takes them three weeks and one long lunch. You send your guests the fee, before and after.",
+    "topic": "TP107"
+  },
+  {
+    "hosted_id": "HE01",
+    "step": 3,
+    "slot": null,
+    "option_id": "TC320",
+    "choice_text": "Keep a second copy of the hospital files at home",
+    "tags": [
+      "welfare",
+      "tech",
+      "security"
+    ],
+    "flavor": "A nurse in the group counts nine seconds aloud on the pavement. It's a good deal longer than anybody expected.",
+    "commitment": [
+      {
+        "kind": "promise_hours",
+        "amount": 1,
+        "within": 48
+      }
+    ],
+    "promise_kept_text": "You ask the Department of Health what a second copy would cost. The answer's the price of two school buses. You send your guests the figure, and the nurse sends you a drawing of a bus.",
+    "topic": "TP111"
+  },
+  {
+    "hosted_id": "HE01",
+    "step": 3,
+    "slot": null,
+    "option_id": "TC321",
+    "choice_text": "Put the first data center in a cold town",
+    "tags": [
+      "rural",
+      "tech",
+      "spending"
+    ],
+    "flavor": "A guest from Nayoro says that the old school has the best roof in town, and nobody under it.",
+    "commitment": [
+      {
+        "kind": "promise_hours",
+        "amount": 1,
+        "within": 48
+      }
+    ],
+    "promise_kept_text": "You ask three cold towns what they could offer. One sends a map, one sends a power bill and one sends a jar of pickles with a key taped to the lid. You send your guests the list.",
+    "topic": "TP111"
+  },
+  {
+    "hosted_id": "HE01",
+    "step": 3,
+    "slot": null,
+    "option_id": "TC322",
+    "choice_text": "Ask for a stronger contract with Singapore",
+    "tags": [
+      "finance",
+      "trade_open",
+      "reform"
+    ],
+    "flavor": "A retired clerk in the group reads contracts for pleasure, and says that the best ones have a clause about being sorry.",
+    "commitment": [
+      {
+        "kind": "promise_hours",
+        "amount": 1,
+        "within": 48
+      }
+    ],
+    "promise_kept_text": "You ask for a penalty for every second that a hospital waits. Yū Teo replies the same day. The answer's yes, and there are two questions about how you count.",
+    "topic": "TP111"
+  },
+  {
+    "hosted_id": "HE01",
+    "step": 3,
+    "slot": null,
+    "option_id": "TC323",
+    "choice_text": "Print each rule on one page",
+    "tags": [
+      "reform",
+      "humble",
+      "local"
+    ],
+    "flavor": "A guest reads aloud the sign outside a town office. It's eleven lines long, and it says that the office is closed.",
+    "commitment": [
+      {
+        "kind": "promise_hours",
+        "amount": 1,
+        "within": 48
+      }
+    ],
+    "promise_kept_text": "You ask one town office to rewrite its longest rule on one page. It takes three clerks a week. The new page has a picture. You send it to your guests, and two of them understand it.",
+    "topic": "TP112"
+  },
+  {
+    "hosted_id": "HE01",
+    "step": 3,
+    "slot": null,
+    "option_id": "TC324",
+    "choice_text": "Begin with public contracts",
+    "tags": [
+      "reform",
+      "small_business",
+      "spending"
+    ],
+    "flavor": "A builder in the group has bid for nine jobs in this town, and has been thanked nine times.",
+    "commitment": [
+      {
+        "kind": "promise_hours",
+        "amount": 1,
+        "within": 48
+      }
+    ],
+    "promise_kept_text": "You ask how many bids each public contract in your district received last year. The commonest number's one. You send your guests the list, and the builder bids for a tenth.",
+    "topic": "TP112"
+  },
+  {
+    "hosted_id": "HE01",
+    "step": 3,
+    "slot": null,
+    "option_id": "TC325",
+    "choice_text": "Let the villages choose what to keep",
+    "tags": [
+      "rural",
+      "local",
+      "heritage"
+    ],
+    "flavor": "A clerk from the hills says that the best rule in the office isn't written down. It's to put the kettle on first.",
+    "commitment": [
+      {
+        "kind": "promise_hours",
+        "amount": 1,
+        "within": 48
+      }
+    ],
+    "promise_kept_text": "You ask ten villages which of their own rules they'd never give up. Nine send you a rule, and one sends you a recipe. You take all ten to the committee, and send your guests the recipe.",
+    "topic": "TP112"
   }
 ]

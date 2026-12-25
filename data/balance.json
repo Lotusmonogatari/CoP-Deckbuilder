@@ -523,5 +523,7 @@
   "trip_flight_hours": 4,
   "bar_extreme_warning_points": 5,
   "bar_folder_gap_weeks": 8,
+  "talk_topics_per_day": 5,
+  "talk_bills_per_day": 5,
   "xp_tiers": {}
 }

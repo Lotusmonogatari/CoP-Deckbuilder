@@ -1624,5 +1624,6 @@ func ticker_facts() -> Dictionary:
 	var cfg := RunCalendar.calendar_config(self)
 	facts["today"] = WeekCalendar.today_number(calendar, cfg)
 	facts["weekday"] = WeekCalendar.weekday_index(calendar, cfg)
+	RunTalk.add_facts(self, facts, int(facts["today"]))   # today's topics and undecided bills (2026-12-25)
 	facts["office"] = office_location   # a notice or a line can belong to one office (2026-11-20)
 	return facts

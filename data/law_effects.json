@@ -6345,5 +6345,981 @@
       }
     ],
     "note": "Draft 2026-12-24"
+  },
+  {
+    "law_id": "LW168",
+    "bill_id": "BI83",
+    "outcome": "Passed",
+    "timing": "Once",
+    "effects": [
+      {
+        "target": "BO22",
+        "delta": 2
+      },
+      {
+        "target": "BO09",
+        "delta": 1
+      },
+      {
+        "target": "BO13",
+        "delta": 1
+      },
+      {
+        "target": "BO15",
+        "delta": 1
+      },
+      {
+        "target": "BO05",
+        "delta": -2
+      },
+      {
+        "target": "BO26",
+        "delta": -2
+      },
+      {
+        "target": "BO25",
+        "delta": -1
+      }
+    ],
+    "constituency_support": null,
+    "reputation": null,
+    "funds": null,
+    "party_support": null,
+    "xp": null,
+    "campaign_fund": null,
+    "staff_loyalty": null,
+    "staff_loyalty_who": null,
+    "bar_effects": [
+      {
+        "target": "BR05",
+        "delta": -5
+      }
+    ],
+    "note": "Draft 2026-12-24"
+  },
+  {
+    "law_id": "LW169",
+    "bill_id": "BI83",
+    "outcome": "Failed",
+    "timing": "Once",
+    "effects": [
+      {
+        "target": "BO22",
+        "delta": -1
+      },
+      {
+        "target": "BO09",
+        "delta": -1
+      },
+      {
+        "target": "BO13",
+        "delta": -1
+      },
+      {
+        "target": "BO15",
+        "delta": -1
+      },
+      {
+        "target": "BO05",
+        "delta": 1
+      },
+      {
+        "target": "BO26",
+        "delta": 1
+      },
+      {
+        "target": "BO25",
+        "delta": 1
+      }
+    ],
+    "constituency_support": null,
+    "reputation": null,
+    "funds": null,
+    "party_support": null,
+    "xp": null,
+    "campaign_fund": null,
+    "staff_loyalty": null,
+    "staff_loyalty_who": null,
+    "bar_effects": [
+      {
+        "target": "BR05",
+        "delta": 2
+      }
+    ],
+    "note": "Draft 2026-12-24"
+  },
+  {
+    "law_id": "LW170",
+    "bill_id": "BI84",
+    "outcome": "Passed",
+    "timing": "Once",
+    "effects": [
+      {
+        "target": "BO05",
+        "delta": 2
+      },
+      {
+        "target": "BO26",
+        "delta": 1
+      },
+      {
+        "target": "BO25",
+        "delta": 2
+      },
+      {
+        "target": "BO22",
+        "delta": -2
+      },
+      {
+        "target": "BO15",
+        "delta": -2
+      },
+      {
+        "target": "BO09",
+        "delta": -2
+      },
+      {
+        "target": "BO07",
+        "delta": -1
+      }
+    ],
+    "constituency_support": null,
+    "reputation": null,
+    "funds": null,
+    "party_support": null,
+    "xp": null,
+    "campaign_fund": null,
+    "staff_loyalty": null,
+    "staff_loyalty_who": null,
+    "bar_effects": [
+      {
+        "target": "BR05",
+        "delta": 5
+      }
+    ],
+    "note": "Draft 2026-12-24"
+  },
+  {
+    "law_id": "LW171",
+    "bill_id": "BI84",
+    "outcome": "Failed",
+    "timing": "Once",
+    "effects": [
+      {
+        "target": "BO05",
+        "delta": -1
+      },
+      {
+        "target": "BO26",
+        "delta": -1
+      },
+      {
+        "target": "BO25",
+        "delta": -1
+      },
+      {
+        "target": "BO22",
+        "delta": 1
+      },
+      {
+        "target": "BO15",
+        "delta": 1
+      },
+      {
+        "target": "BO09",
+        "delta": 1
+      },
+      {
+        "target": "BO07",
+        "delta": 1
+      }
+    ],
+    "constituency_support": null,
+    "reputation": null,
+    "funds": null,
+    "party_support": null,
+    "xp": null,
+    "campaign_fund": null,
+    "staff_loyalty": null,
+    "staff_loyalty_who": null,
+    "bar_effects": [
+      {
+        "target": "BR05",
+        "delta": -2
+      }
+    ],
+    "note": "Draft 2026-12-24"
+  },
+  {
+    "law_id": "LW172",
+    "bill_id": "BI85",
+    "outcome": "Passed",
+    "timing": "Once",
+    "effects": [
+      {
+        "target": "BO15",
+        "delta": 1
+      },
+      {
+        "target": "BO10",
+        "delta": 1
+      },
+      {
+        "target": "BO25",
+        "delta": 1
+      },
+      {
+        "target": "BO30",
+        "delta": 2
+      },
+      {
+        "target": "BO24",
+        "delta": -2
+      },
+      {
+        "target": "BO16",
+        "delta": -1
+      },
+      {
+        "target": "BO05",
+        "delta": -2
+      }
+    ],
+    "constituency_support": null,
+    "reputation": null,
+    "funds": null,
+    "party_support": null,
+    "xp": null,
+    "campaign_fund": null,
+    "staff_loyalty": null,
+    "staff_loyalty_who": null,
+    "bar_effects": [
+      {
+        "target": "BR06",
+        "delta": -5
+      }
+    ],
+    "note": "Draft 2026-12-24"
+  },
+  {
+    "law_id": "LW173",
+    "bill_id": "BI85",
+    "outcome": "Failed",
+    "timing": "Once",
+    "effects": [
+      {
+        "target": "BO15",
+        "delta": -1
+      },
+      {
+        "target": "BO10",
+        "delta": -1
+      },
+      {
+        "target": "BO25",
+        "delta": -1
+      },
+      {
+        "target": "BO30",
+        "delta": -1
+      },
+      {
+        "target": "BO24",
+        "delta": 1
+      },
+      {
+        "target": "BO16",
+        "delta": 1
+      },
+      {
+        "target": "BO05",
+        "delta": 1
+      }
+    ],
+    "constituency_support": null,
+    "reputation": null,
+    "funds": null,
+    "party_support": null,
+    "xp": null,
+    "campaign_fund": null,
+    "staff_loyalty": null,
+    "staff_loyalty_who": null,
+    "bar_effects": [
+      {
+        "target": "BR06",
+        "delta": 2
+      }
+    ],
+    "note": "Draft 2026-12-24"
+  },
+  {
+    "law_id": "LW174",
+    "bill_id": "BI86",
+    "outcome": "Passed",
+    "timing": "Once",
+    "effects": [
+      {
+        "target": "BO24",
+        "delta": 2
+      },
+      {
+        "target": "BO05",
+        "delta": 1
+      },
+      {
+        "target": "BO16",
+        "delta": 1
+      },
+      {
+        "target": "BO23",
+        "delta": 2
+      },
+      {
+        "target": "BO15",
+        "delta": -2
+      },
+      {
+        "target": "BO06",
+        "delta": -1
+      },
+      {
+        "target": "BO09",
+        "delta": -2
+      }
+    ],
+    "constituency_support": null,
+    "reputation": null,
+    "funds": null,
+    "party_support": null,
+    "xp": null,
+    "campaign_fund": null,
+    "staff_loyalty": null,
+    "staff_loyalty_who": null,
+    "bar_effects": [
+      {
+        "target": "BR06",
+        "delta": 5
+      }
+    ],
+    "note": "Draft 2026-12-24"
+  },
+  {
+    "law_id": "LW175",
+    "bill_id": "BI86",
+    "outcome": "Failed",
+    "timing": "Once",
+    "effects": [
+      {
+        "target": "BO24",
+        "delta": -1
+      },
+      {
+        "target": "BO05",
+        "delta": -1
+      },
+      {
+        "target": "BO16",
+        "delta": -1
+      },
+      {
+        "target": "BO23",
+        "delta": -1
+      },
+      {
+        "target": "BO15",
+        "delta": 1
+      },
+      {
+        "target": "BO06",
+        "delta": 1
+      },
+      {
+        "target": "BO09",
+        "delta": 1
+      }
+    ],
+    "constituency_support": null,
+    "reputation": null,
+    "funds": null,
+    "party_support": null,
+    "xp": null,
+    "campaign_fund": null,
+    "staff_loyalty": null,
+    "staff_loyalty_who": null,
+    "bar_effects": [
+      {
+        "target": "BR06",
+        "delta": -2
+      }
+    ],
+    "note": "Draft 2026-12-24"
+  },
+  {
+    "law_id": "LW176",
+    "bill_id": "BI87",
+    "outcome": "Passed",
+    "timing": "Once",
+    "effects": [
+      {
+        "target": "BO05",
+        "delta": 1
+      },
+      {
+        "target": "BO24",
+        "delta": 1
+      },
+      {
+        "target": "BO22",
+        "delta": 1
+      },
+      {
+        "target": "BO07",
+        "delta": 1
+      },
+      {
+        "target": "BO10",
+        "delta": -1
+      },
+      {
+        "target": "BO09",
+        "delta": -1
+      },
+      {
+        "target": "BO28",
+        "delta": -1
+      }
+    ],
+    "constituency_support": null,
+    "reputation": null,
+    "funds": null,
+    "party_support": null,
+    "xp": null,
+    "campaign_fund": null,
+    "staff_loyalty": null,
+    "staff_loyalty_who": null,
+    "bar_effects": [
+      {
+        "target": "BR01",
+        "delta": 3
+      }
+    ],
+    "note": "Strategic Disentanglement Act ends: those it hurt breathe easier, and those it helped lose it. 2026-12-24"
+  },
+  {
+    "law_id": "LW177",
+    "bill_id": "BI88",
+    "outcome": "Passed",
+    "timing": "Once",
+    "effects": [
+      {
+        "target": "BO28",
+        "delta": 1
+      },
+      {
+        "target": "BO29",
+        "delta": 1
+      },
+      {
+        "target": "BO10",
+        "delta": 1
+      },
+      {
+        "target": "BO05",
+        "delta": -1
+      },
+      {
+        "target": "BO15",
+        "delta": -1
+      },
+      {
+        "target": "BO22",
+        "delta": -1
+      }
+    ],
+    "constituency_support": null,
+    "reputation": null,
+    "funds": null,
+    "party_support": null,
+    "xp": null,
+    "campaign_fund": null,
+    "staff_loyalty": null,
+    "staff_loyalty_who": null,
+    "bar_effects": [
+      {
+        "target": "BR01",
+        "delta": -3
+      }
+    ],
+    "note": "Strategic Conformity Act ends: those it hurt breathe easier, and those it helped lose it. 2026-12-24"
+  },
+  {
+    "law_id": "LW178",
+    "bill_id": "BI89",
+    "outcome": "Passed",
+    "timing": "Once",
+    "effects": [
+      {
+        "target": "BO22",
+        "delta": 1
+      },
+      {
+        "target": "BO24",
+        "delta": 1
+      },
+      {
+        "target": "BO05",
+        "delta": 1
+      },
+      {
+        "target": "BO06",
+        "delta": -1
+      },
+      {
+        "target": "BO15",
+        "delta": -1
+      },
+      {
+        "target": "BO09",
+        "delta": -1
+      }
+    ],
+    "constituency_support": null,
+    "reputation": null,
+    "funds": null,
+    "party_support": null,
+    "xp": null,
+    "campaign_fund": null,
+    "staff_loyalty": null,
+    "staff_loyalty_who": null,
+    "bar_effects": [
+      {
+        "target": "BR02",
+        "delta": 3
+      }
+    ],
+    "note": "Base Drawdown and Supplier Choice Act ends: those it hurt breathe easier, and those it helped lose it. 2026-12-24"
+  },
+  {
+    "law_id": "LW179",
+    "bill_id": "BI90",
+    "outcome": "Passed",
+    "timing": "Once",
+    "effects": [
+      {
+        "target": "BO26",
+        "delta": 1
+      },
+      {
+        "target": "BO15",
+        "delta": 1
+      },
+      {
+        "target": "BO09",
+        "delta": 1
+      },
+      {
+        "target": "BO05",
+        "delta": -1
+      },
+      {
+        "target": "BO24",
+        "delta": -1
+      },
+      {
+        "target": "BO16",
+        "delta": -1
+      }
+    ],
+    "constituency_support": null,
+    "reputation": null,
+    "funds": null,
+    "party_support": null,
+    "xp": null,
+    "campaign_fund": null,
+    "staff_loyalty": null,
+    "staff_loyalty_who": null,
+    "bar_effects": [
+      {
+        "target": "BR02",
+        "delta": -3
+      }
+    ],
+    "note": "Yezo–USA Common Standards Act ends: those it hurt breathe easier, and those it helped lose it. 2026-12-24"
+  },
+  {
+    "law_id": "LW180",
+    "bill_id": "BI91",
+    "outcome": "Passed",
+    "timing": "Once",
+    "effects": [
+      {
+        "target": "BO05",
+        "delta": 1
+      },
+      {
+        "target": "BO09",
+        "delta": 1
+      },
+      {
+        "target": "BO27",
+        "delta": 1
+      },
+      {
+        "target": "BO23",
+        "delta": -1
+      },
+      {
+        "target": "BO10",
+        "delta": -1
+      },
+      {
+        "target": "BO15",
+        "delta": -1
+      }
+    ],
+    "constituency_support": null,
+    "reputation": null,
+    "funds": null,
+    "party_support": null,
+    "xp": null,
+    "campaign_fund": null,
+    "staff_loyalty": null,
+    "staff_loyalty_who": null,
+    "bar_effects": [
+      {
+        "target": "BR03",
+        "delta": 3
+      }
+    ],
+    "note": "Refinery Supply Diversification Act ends: those it hurt breathe easier, and those it helped lose it. 2026-12-24"
+  },
+  {
+    "law_id": "LW181",
+    "bill_id": "BI92",
+    "outcome": "Passed",
+    "timing": "Once",
+    "effects": [
+      {
+        "target": "BO10",
+        "delta": 1
+      },
+      {
+        "target": "BO23",
+        "delta": 1
+      },
+      {
+        "target": "BO15",
+        "delta": 1
+      },
+      {
+        "target": "BO05",
+        "delta": -1
+      },
+      {
+        "target": "BO27",
+        "delta": -1
+      },
+      {
+        "target": "BO16",
+        "delta": -1
+      }
+    ],
+    "constituency_support": null,
+    "reputation": null,
+    "funds": null,
+    "party_support": null,
+    "xp": null,
+    "campaign_fund": null,
+    "staff_loyalty": null,
+    "staff_loyalty_who": null,
+    "bar_effects": [
+      {
+        "target": "BR03",
+        "delta": -3
+      }
+    ],
+    "note": "Yezo–Peru Pacific Partnership Act ends: those it hurt breathe easier, and those it helped lose it. 2026-12-24"
+  },
+  {
+    "law_id": "LW182",
+    "bill_id": "BI93",
+    "outcome": "Passed",
+    "timing": "Once",
+    "effects": [
+      {
+        "target": "BO05",
+        "delta": 1
+      },
+      {
+        "target": "BO26",
+        "delta": 1
+      },
+      {
+        "target": "BO16",
+        "delta": 1
+      },
+      {
+        "target": "BO15",
+        "delta": -1
+      },
+      {
+        "target": "BO25",
+        "delta": -1
+      },
+      {
+        "target": "BO06",
+        "delta": -1
+      }
+    ],
+    "constituency_support": null,
+    "reputation": null,
+    "funds": null,
+    "party_support": null,
+    "xp": null,
+    "campaign_fund": null,
+    "staff_loyalty": null,
+    "staff_loyalty_who": null,
+    "bar_effects": [
+      {
+        "target": "BR04",
+        "delta": 3
+      }
+    ],
+    "note": "European Rules Independence Act ends: those it hurt breathe easier, and those it helped lose it. 2026-12-24"
+  },
+  {
+    "law_id": "LW183",
+    "bill_id": "BI94",
+    "outcome": "Passed",
+    "timing": "Once",
+    "effects": [
+      {
+        "target": "BO15",
+        "delta": 1
+      },
+      {
+        "target": "BO25",
+        "delta": 1
+      },
+      {
+        "target": "BO23",
+        "delta": 1
+      },
+      {
+        "target": "BO05",
+        "delta": -1
+      },
+      {
+        "target": "BO26",
+        "delta": -1
+      },
+      {
+        "target": "BO16",
+        "delta": -1
+      }
+    ],
+    "constituency_support": null,
+    "reputation": null,
+    "funds": null,
+    "party_support": null,
+    "xp": null,
+    "campaign_fund": null,
+    "staff_loyalty": null,
+    "staff_loyalty_who": null,
+    "bar_effects": [
+      {
+        "target": "BR04",
+        "delta": -3
+      }
+    ],
+    "note": "Yezo–Italy European Standards Act ends: those it hurt breathe easier, and those it helped lose it. 2026-12-24"
+  },
+  {
+    "law_id": "LW184",
+    "bill_id": "BI95",
+    "outcome": "Passed",
+    "timing": "Once",
+    "effects": [
+      {
+        "target": "BO05",
+        "delta": 1
+      },
+      {
+        "target": "BO26",
+        "delta": 1
+      },
+      {
+        "target": "BO25",
+        "delta": 1
+      },
+      {
+        "target": "BO22",
+        "delta": -1
+      },
+      {
+        "target": "BO09",
+        "delta": -1
+      },
+      {
+        "target": "BO13",
+        "delta": -1
+      }
+    ],
+    "constituency_support": null,
+    "reputation": null,
+    "funds": null,
+    "party_support": null,
+    "xp": null,
+    "campaign_fund": null,
+    "staff_loyalty": null,
+    "staff_loyalty_who": null,
+    "bar_effects": [
+      {
+        "target": "BR05",
+        "delta": 3
+      }
+    ],
+    "note": "China Exposure Reduction Act ends: those it hurt breathe easier, and those it helped lose it. 2026-12-24"
+  },
+  {
+    "law_id": "LW185",
+    "bill_id": "BI96",
+    "outcome": "Passed",
+    "timing": "Once",
+    "effects": [
+      {
+        "target": "BO22",
+        "delta": 1
+      },
+      {
+        "target": "BO15",
+        "delta": 1
+      },
+      {
+        "target": "BO09",
+        "delta": 1
+      },
+      {
+        "target": "BO05",
+        "delta": -1
+      },
+      {
+        "target": "BO25",
+        "delta": -1
+      },
+      {
+        "target": "BO26",
+        "delta": -1
+      }
+    ],
+    "constituency_support": null,
+    "reputation": null,
+    "funds": null,
+    "party_support": null,
+    "xp": null,
+    "campaign_fund": null,
+    "staff_loyalty": null,
+    "staff_loyalty_who": null,
+    "bar_effects": [
+      {
+        "target": "BR05",
+        "delta": -3
+      }
+    ],
+    "note": "Yezo–China Integrated Trade Act ends: those it hurt breathe easier, and those it helped lose it. 2026-12-24"
+  },
+  {
+    "law_id": "LW186",
+    "bill_id": "BI97",
+    "outcome": "Passed",
+    "timing": "Once",
+    "effects": [
+      {
+        "target": "BO24",
+        "delta": 1
+      },
+      {
+        "target": "BO16",
+        "delta": 1
+      },
+      {
+        "target": "BO05",
+        "delta": 1
+      },
+      {
+        "target": "BO15",
+        "delta": -1
+      },
+      {
+        "target": "BO30",
+        "delta": -1
+      },
+      {
+        "target": "BO25",
+        "delta": -1
+      }
+    ],
+    "constituency_support": null,
+    "reputation": null,
+    "funds": null,
+    "party_support": null,
+    "xp": null,
+    "campaign_fund": null,
+    "staff_loyalty": null,
+    "staff_loyalty_who": null,
+    "bar_effects": [
+      {
+        "target": "BR06",
+        "delta": 3
+      }
+    ],
+    "note": "Domestic Digital Services Act ends: those it hurt breathe easier, and those it helped lose it. 2026-12-24"
+  },
+  {
+    "law_id": "LW187",
+    "bill_id": "BI98",
+    "outcome": "Passed",
+    "timing": "Once",
+    "effects": [
+      {
+        "target": "BO15",
+        "delta": 1
+      },
+      {
+        "target": "BO06",
+        "delta": 1
+      },
+      {
+        "target": "BO09",
+        "delta": 1
+      },
+      {
+        "target": "BO24",
+        "delta": -1
+      },
+      {
+        "target": "BO23",
+        "delta": -1
+      },
+      {
+        "target": "BO16",
+        "delta": -1
+      }
+    ],
+    "constituency_support": null,
+    "reputation": null,
+    "funds": null,
+    "party_support": null,
+    "xp": null,
+    "campaign_fund": null,
+    "staff_loyalty": null,
+    "staff_loyalty_who": null,
+    "bar_effects": [
+      {
+        "target": "BR06",
+        "delta": -3
+      }
+    ],
+    "note": "Yezo–Singapore Common Rules Act ends: those it hurt breathe easier, and those it helped lose it. 2026-12-24"
   }
 ]

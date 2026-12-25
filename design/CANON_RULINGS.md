@@ -358,8 +358,29 @@ A donor group is a group of businesses that gains from a law passed when an alig
 | BI82, amended | Exempts workshops with **fewer than five employees** |
 | European rules (BI81) | Yezo follows about eleven hundred of them, and the Assembly voted on none |
 | Wording | **"Craftspeople"**, not "makers". A named trade keeps its name: a jam maker, a pump maker |
-| Manners | Minister Naizen is quiet and patient. Minister Resu is loud and warm. Speaker Namu is quick with a pencil and strict about time |
+| Manners | Minister Naizen is quiet and patient. Minister Resu is loud and warm. Speaker Namu is decisive and intentional (changed the same day; before, quick with a pencil and strict about time) |
 
 **Facts approved.** *USA:* a crate waits nine days between two inspections at Tomakomai; the two countries' forms share 31 of 40 questions; the Assembly passes about 90 laws a year; government software comes from one American company; the stove rule was written after a fire; the USA borrowed a Yezo laboratory's 1998 roof-ice standard; there is a bakery by a base gate near Misawa; a farmer logs flights and the Ministry of War says it has no record. *Peru:* more than half of Yezo's copper ore comes from Peru; the Muroran refinery employs about 900 and once had nine days of ore left; a third of old copper wire goes to landfill; about 300 heated greenhouses stand in eleven towns, Mukawa and Biratori among them; the squid catch per boat has fallen for six years; a clinic's nursing post has been empty for two winters; a company staked a mine near a village before asking; there is a shop called Lima in Hakodate. *Italy:* four craftspeople in five sell only at home, and about 400 firms export; the food form has eleven pages, six of which apply to nothing in Yezo; sixty people a year are hurt on unguarded machines; eleven inspectors cover nine thousand workshops; no rule stops anyone from selling a customer's address or a patient's file; a worker in Kushiro was hurt on a press; a driver works fourteen hours a day. *Committee trips:* Wakkanai harbor police released a suspect before the report was typed; a youth center needs a boiler; there are eleven cross-strait cases by Japan's count and four by Yezo's; four towns in Japan refused a released person; Japan's co-ops have feed for nineteen days; Japan's last dam guarantee was used in full; an apple grower in Itayanagi sells to Tokyo; a radio host in Noheji asks who has met Jyurou.
 
 **The city people follow their pictures (Cameron, 2026-12-25).** Lin Yuxuan (China) is a **woman**, written **林雨萱** in Japanese. Singapore's liaison is a man, **Yū Teo** (ユウ・テオ), and no longer Adeline Teo. In Tokyo, the gallery regular is a man, **Nobuo Tadokoro** (田所信夫), and Mitsuko Iwasa is now **Mitsuo Iwasa** (岩佐光夫), a tea delivery driver.
+
+## 25. China's and Singapore's extremes, the emergency motions and the echoes (Cameron, 2026-12-25)
+
+| Subject | Ruling |
+|---|---|
+| BI83, China Exposure Reduction Act | **No figure** for the "set share"; opponents may press on it |
+| BI84 and BI85 | Both fail as written and as amended (37 and 44 Aye), as intended |
+| BI86, amended | Also drops the rule that applies unless the Assembly objects |
+| Emergency motions | **Prime Minister Rono moves all twelve**, for the Yezo Heritage Party. Nothing already built is torn down: contracts run out, licenses stay good, the Muroran recycling plant and the cold-town data centers stay open. When BI92 passes, the two joint offices with Peru close |
+| Country Initiative on the motions | Mostly Nay on ending the six laws that stepped back from a country; Aye on ending those that moved closer, except with Japan, where it is mostly Nay on both |
+| Large follow-ups | All stand: emergency powers in a storm (BI18), a harmless two-day stop at Tomari (BI24), the Tomakomai casino in a temporary hall (BI25), a day without the national sign-in (BI33). Each belongs only to a game where that bill had that result |
+| Relatives and past jobs of Area Characters | Those named in their lines are canon |
+| Topics | A topic's lines play only while its level is open to the player |
+
+**China.** Fifty days of rare earths in stock, sixty to replace a supplier; nineteen port cranes run on one Chinese maker's software and one password; nine in ten ambulance motors, two in five port payments and a third of the seafood depend on China; four port leases are held by firms controlled from China; four plants with 11,000 jobs use American tools; a crate takes six signatures and nine days; the ports once ran by hand for eleven hours in a storm.
+
+**Singapore.** Thirty-one of forty agencies keep their files there; twelve faults in six years, one of them made public; three of the last nineteen public computer systems opened on time; a court order takes sixty days to reach a file there; public contracts draw one and a half bids on average; a building permit takes 9 days in Sapporo, 30 in Aomori and 51 in Wakkanai; the contract rules fill 400 pages; two gifts to officials were declared last year.
+
+**The motions.** Rono has a bad knee and is on friendly terms with the Japanese minister; Rono and the Government of China exchanged fourteen letters about scallops; the harbormaster of Tomakomai makes haskap jam; one clerk runs the joint office with Peru in Sapporo.
+
+**Yezo today.** The constitution has a stray comma; party leaders are chosen by a few elders in a side room; minimum pay differs across the strait; universities need the ministry's approval to buy equipment; Kunashiri has a lighthouse keeper; the hosts of the Ainu radio hour joke about their age.

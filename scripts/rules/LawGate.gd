@@ -10,6 +10,9 @@ const FAILED := "failed"
 ## A law that passed with its amendment (2026-12-24, Cameron), and one that passed as it was written. "passed" means either.
 const AMENDED := "amended"
 const UNAMENDED := "unamended"
+## An open bill with no result yet (2026-12-25, Cameron). Only the day's talk uses it (DailyTalk): ticker lines and hallway lines, never a
+## scene, an event or a level, so it is not one of WORDS.
+const PENDING := "pending"
 const WORDS := [PASSED, FAILED, AMENDED, UNAMENDED]
 ## An optional third word: only when the player voted that way (2026-12-24, Cameron), as in `BI58 unamended aye`. Word -> the vote as the
 ## statute book keeps it. A player who abstained or missed the vote fits neither.
@@ -23,6 +26,7 @@ static func fits(word: String, status: String) -> bool:
 		UNAMENDED: return status == PASSED
 		AMENDED: return status == AMENDED
 		FAILED: return status == FAILED
+		PENDING: return status == PENDING
 	return false
 
 

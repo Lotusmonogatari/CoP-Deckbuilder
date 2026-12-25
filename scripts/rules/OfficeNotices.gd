@@ -55,6 +55,9 @@ static func condition_met(row: Dictionary, staff_hired: Dictionary, meta: Dictio
 			# A line about the player's own sponsored legislation (2026-10-19).
 			# GameState.ticker_facts() adds "news:<key>" for each story running.
 			return laws.has("news:%s" % str(row.get("condition_target", "")))
+		"topic":
+			# A line about a topic that is the talk of the day (2026-12-25; RunTalk.add_facts).
+			return laws.has("topic:%s" % str(row.get("condition_target", "")))
 		"always":
 			return true
 		_:

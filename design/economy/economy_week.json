@@ -8,17 +8,17 @@
     "support_step": 15
   },
   "early": {
-    "dues": 83672,
-    "forced_funds": 91672,
+    "dues": 83461,
+    "forced_funds": 91461,
     "invested": [
       40000,
       40000
     ],
     "party_support": 40,
-    "share": 0.4083749109052031,
+    "share": 0.4100049047528638,
     "wages": 8000
   },
-  "funds_earned": 224480,
+  "funds_earned": 223073,
   "standard": {
     "dues": 90000,
     "forced_funds": 129000,
@@ -28,7 +28,7 @@
       130000
     ],
     "party_support": 70,
-    "share": 0.5746614397719173,
+    "share": 0.5782861844187077,
     "wages": 39000
   },
   "wage_percent": 10.0

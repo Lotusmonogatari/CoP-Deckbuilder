@@ -873,5 +873,85 @@
     "bill_id": "BI82",
     "outcome_direction": "Flipped to Fail",
     "cue_text": "The innkeepers wrote by hand, and they wrote well."
+  },
+  {
+    "bill_id": "BI83",
+    "outcome_direction": "Flipped to Pass",
+    "cue_text": "Enough members preferred a slow cost to a sudden one."
+  },
+  {
+    "bill_id": "BI83",
+    "outcome_direction": "Flipped to Pass",
+    "cue_text": "The lease clause persuaded members who had doubts about everything else."
+  },
+  {
+    "bill_id": "BI83",
+    "outcome_direction": "Flipped to Fail",
+    "cue_text": "Enough members read the list of prices and closed the folder."
+  },
+  {
+    "bill_id": "BI83",
+    "outcome_direction": "Flipped to Fail",
+    "cue_text": "Exporters asked who would buy the scallops, and nobody had an answer."
+  },
+  {
+    "bill_id": "BI84",
+    "outcome_direction": "Flipped to Pass",
+    "cue_text": "Enough members decided that a customs form is not a surrender."
+  },
+  {
+    "bill_id": "BI84",
+    "outcome_direction": "Flipped to Pass",
+    "cue_text": "Shopkeepers wrote to their members, and the letters were short and polite."
+  },
+  {
+    "bill_id": "BI84",
+    "outcome_direction": "Flipped to Fail",
+    "cue_text": "Enough members asked who held the switch, and the silence was long."
+  },
+  {
+    "bill_id": "BI84",
+    "outcome_direction": "Flipped to Fail",
+    "cue_text": "The plants warned about their tools, and the plants were believed."
+  },
+  {
+    "bill_id": "BI85",
+    "outcome_direction": "Flipped to Pass",
+    "cue_text": "Enough members had a cold town with an empty school."
+  },
+  {
+    "bill_id": "BI85",
+    "outcome_direction": "Flipped to Pass",
+    "cue_text": "The clause on public data persuaded members who skipped the rest."
+  },
+  {
+    "bill_id": "BI85",
+    "outcome_direction": "Flipped to Fail",
+    "cue_text": "Enough members asked who insures the boat in the meantime."
+  },
+  {
+    "bill_id": "BI85",
+    "outcome_direction": "Flipped to Fail",
+    "cue_text": "Lenders brought one chart, and it pointed down."
+  },
+  {
+    "bill_id": "BI86",
+    "outcome_direction": "Flipped to Pass",
+    "cue_text": "Enough members wanted the bureau and accepted the rest."
+  },
+  {
+    "bill_id": "BI86",
+    "outcome_direction": "Flipped to Pass",
+    "cue_text": "Bidders who had lost for years sat in the gallery and said nothing."
+  },
+  {
+    "bill_id": "BI86",
+    "outcome_direction": "Flipped to Fail",
+    "cue_text": "Enough members pictured the rulebook arriving in their own village."
+  },
+  {
+    "bill_id": "BI86",
+    "outcome_direction": "Flipped to Fail",
+    "cue_text": "The unions found the clause on shift work, and read it aloud."
   }
 ]

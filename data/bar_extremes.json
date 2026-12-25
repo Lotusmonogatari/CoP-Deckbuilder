@@ -10,8 +10,8 @@
     "weekly_campaign_fund": 15000,
     "overturned_at": 50,
     "overturn_bill_id": "BI87",
-    "overturn_event_id": null,
-    "active": "No (the emergency motion is to come)"
+    "overturn_event_id": "EV330",
+    "active": "Yes"
   },
   {
     "bar_id": "BR01",
@@ -24,8 +24,8 @@
     "weekly_campaign_fund": 15000,
     "overturned_at": 50,
     "overturn_bill_id": "BI88",
-    "overturn_event_id": null,
-    "active": "No (the emergency motion is to come)"
+    "overturn_event_id": "EV333",
+    "active": "Yes"
   },
   {
     "bar_id": "BR02",
@@ -38,8 +38,8 @@
     "weekly_campaign_fund": 15000,
     "overturned_at": 50,
     "overturn_bill_id": "BI89",
-    "overturn_event_id": null,
-    "active": "No (the emergency motion is to come)"
+    "overturn_event_id": "EV336",
+    "active": "Yes"
   },
   {
     "bar_id": "BR02",
@@ -52,8 +52,8 @@
     "weekly_campaign_fund": 15000,
     "overturned_at": 50,
     "overturn_bill_id": "BI90",
-    "overturn_event_id": null,
-    "active": "No (the emergency motion is to come)"
+    "overturn_event_id": "EV339",
+    "active": "Yes"
   },
   {
     "bar_id": "BR03",
@@ -66,8 +66,8 @@
     "weekly_campaign_fund": 15000,
     "overturned_at": 50,
     "overturn_bill_id": "BI91",
-    "overturn_event_id": null,
-    "active": "No (the emergency motion is to come)"
+    "overturn_event_id": "EV342",
+    "active": "Yes"
   },
   {
     "bar_id": "BR03",
@@ -80,8 +80,8 @@
     "weekly_campaign_fund": 15000,
     "overturned_at": 50,
     "overturn_bill_id": "BI92",
-    "overturn_event_id": null,
-    "active": "No (the emergency motion is to come)"
+    "overturn_event_id": "EV345",
+    "active": "Yes"
   },
   {
     "bar_id": "BR04",
@@ -94,8 +94,8 @@
     "weekly_campaign_fund": 15000,
     "overturned_at": 50,
     "overturn_bill_id": "BI93",
-    "overturn_event_id": null,
-    "active": "No (the emergency motion is to come)"
+    "overturn_event_id": "EV348",
+    "active": "Yes"
   },
   {
     "bar_id": "BR04",
@@ -108,8 +108,8 @@
     "weekly_campaign_fund": 15000,
     "overturned_at": 50,
     "overturn_bill_id": "BI94",
-    "overturn_event_id": null,
-    "active": "No (the emergency motion is to come)"
+    "overturn_event_id": "EV351",
+    "active": "Yes"
   },
   {
     "bar_id": "BR05",
@@ -122,8 +122,8 @@
     "weekly_campaign_fund": 15000,
     "overturned_at": 50,
     "overturn_bill_id": "BI95",
-    "overturn_event_id": null,
-    "active": "No (content to come)"
+    "overturn_event_id": "EV354",
+    "active": "Yes"
   },
   {
     "bar_id": "BR05",
@@ -136,8 +136,8 @@
     "weekly_campaign_fund": 15000,
     "overturned_at": 50,
     "overturn_bill_id": "BI96",
-    "overturn_event_id": null,
-    "active": "No (content to come)"
+    "overturn_event_id": "EV357",
+    "active": "Yes"
   },
   {
     "bar_id": "BR06",
@@ -150,8 +150,8 @@
     "weekly_campaign_fund": 15000,
     "overturned_at": 50,
     "overturn_bill_id": "BI97",
-    "overturn_event_id": null,
-    "active": "No (content to come)"
+    "overturn_event_id": "EV360",
+    "active": "Yes"
   },
   {
     "bar_id": "BR06",
@@ -164,7 +164,7 @@
     "weekly_campaign_fund": 15000,
     "overturned_at": 50,
     "overturn_bill_id": "BI98",
-    "overturn_event_id": null,
-    "active": "No (content to come)"
+    "overturn_event_id": "EV363",
+    "active": "Yes"
   }
 ]

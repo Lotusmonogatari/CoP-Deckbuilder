@@ -1,6 +1,6 @@
 extends GutTest
 ## What happens at the ends of an alignment bar (2026-12-24, Cameron): the folder, the law that stops the drift, the donor group, and the
-## emergency motion that overturns the law. The Bar Extremes tab is switched off until its content is in, so these tests bring a country of
+## emergency motion that overturns the law. test_bar_extreme_rows.gd plays the real rows; these tests bring a country of
 ## their own: made-up scenes around a real topic level and a real bill level.
 
 const FOLDER := BarExtremeCountry.FOLDER

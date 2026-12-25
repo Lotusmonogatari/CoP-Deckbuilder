@@ -1,6 +1,6 @@
 class_name BarExtremeCountry
 extends RefCounted
-## A made-up country at its low extreme, for the tests of the Bar Extremes tab (whose rows are switched off until their content is in): a
+## A made-up country at its low extreme, for the tests of the Bar Extremes tab (its own rows are played through in test_bar_extreme_rows.gd): a
 ## folder with a way back, a real topic level and a real bill level, what the bill does to the bar, and an emergency motion with its whip.
 
 const FOLDER := "EV_TEST_FOLDER"

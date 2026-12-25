@@ -2878,5 +2878,45 @@
     "level_id": "LV257",
     "role": "Policy Research Assistant",
     "cue_text": "Praise the workshops before you regulate them."
+  },
+  {
+    "level_id": "LV261",
+    "role": "Policy Research Assistant",
+    "cue_text": "Ask what is in the container before you say where it should come from."
+  },
+  {
+    "level_id": "LV262",
+    "role": "Policy Research Assistant",
+    "cue_text": "A reporter will ask who can read their receipts. Have a one-word answer and then a longer one."
+  },
+  {
+    "level_id": "LV263",
+    "role": "Policy Research Assistant",
+    "cue_text": "One vote decides it. Everyone in the building knows whose."
+  },
+  {
+    "level_id": "LV264",
+    "role": "Policy Research Assistant",
+    "cue_text": "Begin with the customs form. Nobody has ever loved the customs form."
+  },
+  {
+    "level_id": "LV268",
+    "role": "Policy Research Assistant",
+    "cue_text": "Explain what a data center looks like. Several of them think it is a library."
+  },
+  {
+    "level_id": "LV269",
+    "role": "Policy Research Assistant",
+    "cue_text": "A reporter will ask about chewing gum. Smile, and go back to banks."
+  },
+  {
+    "level_id": "LV270",
+    "role": "Policy Research Assistant",
+    "cue_text": "Name a town and a building. Data is hard to picture, and a building is not."
+  },
+  {
+    "level_id": "LV271",
+    "role": "Policy Research Assistant",
+    "cue_text": "The bureau is popular and the bank rules are not. Know which one you are being asked about."
   }
 ]

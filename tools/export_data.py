@@ -3868,12 +3868,15 @@ def validate(data, report):
                 if bill_ids_known and row.get("condition_target") not in bill_ids_known:
                     report.error(table, f"{row.get('notice_id') or row.get('ticker_id')} names bill "
                                  f"'{row.get('condition_target')}', which is not in Floor Vote Bills")
-                if str(row.get("condition_op") or "").strip().lower() not in LAW_WORDS:
+                if str(row.get("condition_op") or "").strip().lower() not in LAW_LINE_WORDS:
                     report.error(table, f"{row.get('notice_id') or row.get('ticker_id')}: a law "
-                                 "condition's condition_op must be one of " + ", ".join(LAW_WORDS))
+                                 "condition's condition_op must be one of " + ", ".join(LAW_LINE_WORDS))
 
+    topic_ids = {t.get("topic_id") for t in data.get("topics", [])}
     for table in ("office_notices", "office_ticker"):
         for row in data.get(table, []):
+            if row.get("condition_type") == "topic" and row.get("condition_target") not in topic_ids:
+                report.error(table, f"{row.get('notice_id') or row.get('ticker_id')} names the topic {row.get('condition_target')!r}, which is not in the Topics tab")
             if row.get("condition_type") == "news" and row.get("condition_target") not in news_stories(data):
                 report.error(table, f"{row.get('notice_id') or row.get('ticker_id')} names news story "
                              f"'{row.get('condition_target')}'; it must be visit_success, lobbyist_work or a Moment ID")
@@ -4904,6 +4907,8 @@ def check_protagonists_as_colleagues(data, report):
 
 # What a law condition may ask for (LawGate.gd): "passed" is either way it passed, "amended" with its amendment, "unamended" as written.
 LAW_WORDS = ("passed", "failed", "amended", "unamended")
+# Ticker lines and venue lines may also ask for an open bill with no result yet (2026-12-25; RunTalk.gd).
+LAW_LINE_WORDS = LAW_WORDS + ("pending",)
 
 
 def check_law_gates(data, report):
@@ -5255,7 +5260,7 @@ VENUE_HINT_KINDS = ("stage_suit", "opponent_suit")
 VENUE_POOLS = ("cafeteria", "gardens", "dry")
 # Lines drawn when the player goes to a place (2026-11-25): their Where column names the places; they are no activity's pool.
 OVERHEARD_POOL = "overheard"
-VENUE_CONDITIONS = ("meta", "law", "staff_role", "party", "seen", "news", "always")
+VENUE_CONDITIONS = ("meta", "law", "staff_role", "party", "seen", "news", "topic", "always")
 # The playable characters: never a speaker in a venue line (P16).
 PROTAGONIST_OPPONENTS = ("OP06", "OP22", "OP35", "OP40")
 
@@ -5764,6 +5769,7 @@ def check_venues(data, report):
     area_characters = {str(c.get("character_id")): c for c in data.get("area_characters", [])}
     area_ids = set(area_characters) | {"area"}   # 'area' = someone from the venue's zone pool (P: Area Characters, 2026-11-25)
     bills = {str(k) for k in data.get("floor_votes", {})}
+    topic_ids = {t.get("topic_id") for t in data.get("topics", [])}
     stages = {str(s.get("stage_id")): s for s in data.get("stages", [])}
     opponent_ids = {str(o.get("opp_id")) for o in data.get("opponents", [])}
     season_table = (data.get("rules") or {}).get("seasons")
@@ -5877,10 +5883,12 @@ def check_venues(data, report):
                 report.error(where, f"Seasons names '{season}', which is not one of the Rules tab's seasons")
         if line.get("after_law"):
             parts = str(line["after_law"]).split()
-            if len(parts) != 2 or parts[0] not in bills or parts[1] not in LAW_WORDS:
-                report.error(where, f"After Law {line['after_law']!r} must be 'BIxx' and one of {', '.join(LAW_WORDS)}, with a real bill")
+            if len(parts) != 2 or parts[0] not in bills or parts[1] not in LAW_LINE_WORDS:
+                report.error(where, f"After Law {line['after_law']!r} must be 'BIxx' and one of {', '.join(LAW_LINE_WORDS)}, with a real bill")
         if line.get("condition_type") and line["condition_type"] not in VENUE_CONDITIONS:
             report.error(where, f"Condition Type {line['condition_type']!r} must be one of {', '.join(VENUE_CONDITIONS)}")
+        if line.get("condition_type") == "topic" and line.get("condition_target") not in topic_ids:
+            report.error(where, f"names the topic {line.get('condition_target')!r}, which is not in the Topics tab")
         if line.get("condition_type") == "news" and line.get("condition_target") not in news_stories(data):
             report.error(where, f"names news story '{line.get('condition_target')}'; it must be visit_success, lobbyist_work or a Moment ID")
         if hint:
@@ -6004,7 +6012,8 @@ def check_commitments(data, report):
                 report.error(f"Event Options {row.get('option_id')} Commitment",
                              f"{entry.get('item_id')} is not a Shop item")
     for event_id, lists in by_event.items():
-        if lists and all(lists):
+        # A follow-up is a later visit, not a price (2026-12-25).
+        if lists and all(any(entry.get("kind") != "followup" for entry in one) for one in lists):
             report.error(f"Event Choices {event_id}", "every choice has a Commitment; keep one that costs nothing")
     for row in data.get("visitor_questions", []):
         lists = [row.get("commitment_" + c) or [] for c in "abcd"]
