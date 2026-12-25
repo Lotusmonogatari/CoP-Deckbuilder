@@ -71,7 +71,7 @@ Long runs exceed a tool call's two-minute limit: start them with `nohup ... &` a
 2. The importer fixes known package defects every time (ticker `passed`/`failed` operator column, floor-debate room Time Units 2 and Loss Ends Level No, a blank Decision Scene cell, a Question Themes row per bill, and 36 bill-wide Player Cue rows per bill). Read `design/CONTENT_GUIDE.md` rules 21 to 33 before reviewing one.
 3. Gating: tier 2 must gate half its bill levels (`test_gated_levels`); a gated level needs a `Host Org` (hosting reveals one hidden level at a time; BO05 reveals exactly two, BO08 none) or an event choice that unlocks it.
 4. Member visits come from the Levels tab's Visit Members and Visit Topic columns.
-5. Bill-wide Player Cues: 36 rows per bill, 180 lines; Appeal opens "Friends,", "!" only in Emotional lines, no digits, 20 words at most, none of the banned words (the full list is in `tests/test_bill_player_cues.gd`). BI61 to BI68 have fresh lines written from each bill's own facts; BI53 to BI60 still carry the package's seeded lines.
+5. Bill-wide Player Cues: 36 rows per bill, 180 lines; most Appeal lines open "Friends,", not all; "!" only in Emotional lines, no digits, 20 words at most, none of the banned words (the full list is in `tests/test_bill_player_cues.gd`). BI61 to BI68 have fresh lines written from each bill's own facts; BI53 to BI60 still carry the package's seeded lines.
 6. Run `python3 tools/export_data.py`, `python3 tools/bill_voice_audit.py <bill>` and `tools/content_tests.sh`. Canon questions go to Cameron in a Canon Questions workbook, and his answers are recorded in `design/CANON_RULINGS.md`.
 
 ## 6. Things that bite

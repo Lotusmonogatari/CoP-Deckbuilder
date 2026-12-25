@@ -5265,8 +5265,8 @@ VENUE_CONDITIONS = ("meta", "law", "staff_role", "party", "seen", "news", "topic
 PROTAGONIST_OPPONENTS = ("OP06", "OP22", "OP35", "OP40")
 
 
-# Law, record and organization joined on 2026-12-07 under Cameron's canon rulings (a Text row codex.category_<name> gives each its heading).
-LIBRARY_CATEGORIES = ("party_platform", "ne3", "songs", "history", "minister_profile", "law", "record", "organization")
+# Law, record and organization joined on 2026-12-07 (and place on 2026-12-25) under Cameron's canon rulings (a Text row codex.category_<name> gives each its heading).
+LIBRARY_CATEGORIES = ("party_platform", "ne3", "songs", "history", "minister_profile", "law", "record", "organization", "place")
 LIBRARY_UNLOCKS = ("start", "own_party", "line", "law")
 
 

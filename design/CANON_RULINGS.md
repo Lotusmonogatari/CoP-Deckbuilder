@@ -53,7 +53,7 @@
 
 | Topic | Ruling | How the game follows it |
 |---|---|---|
-| Categories | Laws, Organizations, Places and Records join Party platforms, Histories, Minister profiles and ね3 (the `ne3` category: "No member or song data yet."). Each needs a `codex.category_*` Text row. | Law, Record and Organization are live (three Text rows, the exporter's category list, `LibraryController._category_name`). **Places is not built yet.** |
+| Categories | Laws, Organizations, Places and Records join Party platforms, Histories, Minister profiles and ね3 (the `ne3` category: "No member or song data yet."). Each needs a `codex.category_*` Text row. | Law, Record and Organization are live (three Text rows, the exporter's category list, `LibraryController._category_name`). **Places is built (2026-12-25)** and shows once its first page is found. |
 | Law documents | One per bill, for passed bills only, found when the bill passes (`BIxx passed`). | LD47 to LD96, one per bill BI01 to BI50. |
 | Organization profiles | Built from Cameron's per-organization rulings (section 7), officers and patron bills. | LD120 to LD144, each found through a venue line. |
 | District documents | Written now and found through Capital Area lines, so every protagonist can read all four. | Not written yet. |
@@ -139,7 +139,7 @@ Cameron's answers to the per-organization questions. Officers and wants come fro
 | Unconfirmed Master Doc items | Ask item by item before use (partition details beyond LD20, the five blocs, party archetypes, Ainu history, economic sectors). |
 | Sapporo Daily | Treated as a national paper in the publishers' association; confirm. |
 | Kushiro food recall | Stays in the staff bio only, with no date and no tie to the Consumer Advocacy Network; confirm. |
-| Places category | Named in section 5 but not built; waits for the place documents. |
+| Places category | Built 2026-12-25 (Category `place`); waits for the place documents. |
 | District documents | To be written and found through Capital Area lines. |
 | Budō ban | When the occupation-era ban on mandated budō in schools ended is not ruled; BI56 does not state a year. |
 | Moral education ban | When the occupation-era ban on moral education ended is not ruled; BI29 does not state a year. |

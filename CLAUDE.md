@@ -279,3 +279,4 @@ How the code is organised (autoloads, the rules-versus-screens split, the battle
 - Lin Yuxuan's Japanese name is 林雨萱 (2026-12-25, Cameron; branch `claude/clever-goodall-aagrc8`)
 - China and Singapore, the twelve emergency motions, and all extremes switched on; events, news and hallway lines after every law and around every topic; the talk of the day (2026-12-25, Cameron; branch `claude/clever-goodall-aagrc8`)
 - Library milestones paid, triggers for the rumors H02 to H05, a cleanup pass (31 Text rows, unused code, old pictures), EV464 and the TP06 lines (2026-12-25, Cameron; branch `claude/clever-goodall-aagrc8`)
+- The Library's Places section (empty until its pages are written) and the "Friends," wording in the voice guides (2026-12-25, Cameron; branch `claude/clever-goodall-aagrc8`)

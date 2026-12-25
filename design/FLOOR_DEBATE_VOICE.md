@@ -20,12 +20,12 @@ Matches CoP_Voice_and_Tone_Guide_v1.1_2026-12-08.docx. Supersedes Batches R, S a
 |-------------|---------------------------------------------------------|---------------------------------------------------------------------|
 | Earnest     | The plain case for the record, pressed with a follow-up | A local fact, a section number, one or two questions                |
 | Emotional   | Last-ditch appeal; the only suit with “!”               | “Tell the \[person\] that…!”, the gallery                           |
-| Appeal      | Across the floor; every line opens “Friends,”           | The deal, the undecided, proposals as questions                     |
+| Appeal      | Across the floor; most lines open “Friends,”, not all    | The deal, the undecided, proposals as questions                     |
 | Data Driven | Second- and third-order effects, concrete thing named   | Ministry figures, the study, the missing table                      |
 | Divisive    | Verbal pressure                                         | The roll call, the next election, conscience                        |
 | Duplicitous | Insinuation as hearsay                                  | “I hear…”, “I’m told…”, the vacant building, the dinner invitations |
 
-Interim (awaiting Cameron): Appeal uses option A; Data Driven uses options A and C. Medium confidence.
+Resolved (Cameron, 2026-12-17): Appeal opens “Friends,” or “Friends and colleagues,” on most lines, not all, and ends on an offer or a bridge. Data Driven argues over the figures, how results are measured and how the data is presented.
 
 ## Leader suits
 
@@ -86,3 +86,4 @@ Transition lines about 18 words, no digits; staff replies two to six words, neve
 | 2026-12-08 | v1.0 guide: ellipsis ban, 85% limit, fresh frames, expanded banned list                                                                            |
 | 2026-12-08 | v1.1: Cameron’s clarifications (gendered, points, room, anyone, card titles), canon government names, Transition Dialogue speakers, Undecided live |
 | 2026-12-14 | Whips are transition speakers only, never floor-debate opponents (Cameron's ruling); canon body names and American spelling are checked by `test_canon_names` and the content guide's package checklist |
+| 2026-12-25 | “Friends,” opens most Appeal lines, not all; the interim note is replaced by the 2026-12-17 ruling |

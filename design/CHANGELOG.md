@@ -4723,3 +4723,8 @@ The exporter no longer counts a follow-up as a price when it looks for a choice 
 | H05 Rumor! | The district office's sign-in book shows no visit in weeks | A week that ends with Constituency support under 10 (Rules; the 10 is Claude's default) |
 
 **Cleanup.** 31 Text rows, seven unused functions, three unused values and 21 MB of old pictures are gone; what was kept, and why, is at the end of `design/CLEANUP_CANDIDATES.md`. Script: `tools/workbook/archive/rumor_triggers_and_cleanup_2026-12-25.py`.
+
+## The Library's Places section, and "Friends," in the guides (2026-12-25, Cameron)
+
+- **Places.** The Library accepts pages with Category `place` and shows them under their own heading (Text `codex.category_place`). There are no pages yet, so players see no change: a heading appears only once a page is found. How to write one: `design/CONTENT_GUIDE.md`, after "Library Documents".
+- **"Friends,".** `VOICE_AND_TONE_GUIDE.md`, `FLOOR_DEBATE_VOICE.md` and `NEW_CHAT_STARTUP.md` still said every Appeal line opens "Friends,". They now follow the 2026-12-17 ruling: most lines, not all. No line in the game changed.

@@ -405,7 +405,22 @@ The exporter checks every cell and says what to fix. A scene fires once: answeri
 
 The Capitol venues (Venues, Venue Activities, Venue Lines tabs) deal gossip, people watching and rhetoric tips. The full spec is `design/proposals/CAPITOL_VENUES_SPEC_2026-11-23.md`.
 
-**Library Documents (P18, 2026-11-24).** The Library's Codex reads the **Library Documents** tab (IDs `LD01`...): Category (`party_platform`, `ne3`, `history`, `minister_profile`, and from 2026-12-07 `law`, `record` and `organization`, each a Codex heading; `place` is planned, not built; the heading is a Text row `codex.category_<id>`; a row with neither a Body nor an Unlock yet is an unfinished profile and stays hidden until both are filled in), Order, Title and Title JP, Kicker (the small line over the title), Body (paragraphs split by a blank line), Party (a party ID, for `own_party`), Unlock (`start`, `own_party`, `line`, `law`), Unlock Value (for `law`: `BI12 passed` or `BI12 failed`), Hint (shown while sealed) and Note. A `line` document must be named by a Venue Lines row's `Unlocks Doc`, and every `Unlocks Doc` must name a real document; the exporter checks both, and that a `law` bill and an `own_party` party exist. **A Note that begins `DRAFT` hides the row from players** (the exporter warns so none is forgotten): the tab ships with one such placeholder per category, LD01 to LD03, until the lore is written in the entities sheet. Room files are not rows: the reference desk makes them.
+**Library Documents (P18, 2026-11-24).** The Library's Codex reads the **Library Documents** tab (IDs `LD01`...): Category (`party_platform`, `ne3`, `history`, `minister_profile`, and from 2026-12-07 `law`, `record` and `organization`, and from 2026-12-25 `place`, each a Codex heading; the heading is a Text row `codex.category_<id>`; a row with neither a Body nor an Unlock yet is an unfinished profile and stays hidden until both are filled in), Order, Title and Title JP, Kicker (the small line over the title), Body (paragraphs split by a blank line), Party (a party ID, for `own_party`), Unlock (`start`, `own_party`, `line`, `law`), Unlock Value (for `law`: `BI12 passed` or `BI12 failed`), Hint (shown while sealed) and Note. A `line` document must be named by a Venue Lines row's `Unlocks Doc`, and every `Unlocks Doc` must name a real document; the exporter checks both, and that a `law` bill and an `own_party` party exist. **A Note that begins `DRAFT` hides the row from players** (the exporter warns so none is forgotten): the tab ships with one such placeholder per category, LD01 to LD03, until the lore is written in the entities sheet. Room files are not rows: the reference desk makes them.
+
+**Writing a place page (2026-12-25).** One Library Documents row per place, plus the line that leads to it. The Places heading shows once the player has found a page.
+
+| Cell | What to write |
+|---|---|
+| Doc ID | The next free number: LD302 on 2026-12-25 |
+| Category | `place` |
+| Order | 1 for the first page, then counting up; the four districts first |
+| Title, Title JP | The place's name as the Places tab writes it, and its Japanese name |
+| Kicker | `PLACE · ` and the Japanese name |
+| Body | Two to four short paragraphs, split by a blank line. Geography, nature, landmarks and festival dates may be real; anything about Yezo's own history needs Cameron's ruling (`CANON_RULINGS.md` section 1). No real people, companies or politics |
+| Unlock | `line`. Unlock Value and Party stay blank |
+| Hint | Where the line is heard, such as "Heard at the Sapporo Super Station." |
+| Note | `DRAFT` hides the page until Cameron approves it |
+| Venue Lines | One line whose Unlocks Doc is the page's ID. **District pages are found through Capital Area lines** (Cameron's ruling), so every protagonist can read all four |
 
 **Area Characters (2026-11-25).** The **Area Characters** tab holds the people met in passing around the venues. Character ID `VEN##` (named venues: Site is required, venue IDs separated by semicolons, such as `VN04; VN06`), `CA##` (Capital Area), `CB##` (Capitol interior) or `DI##` (District); Name, Name JP, Romaji, Title and Note. A zone person leaves Site blank to appear anywhere in their zone, or fills it to narrow them. In Venue Lines, a Speaker may be one of these IDs, or `area` to take someone from the venue's pool. Write these lines as **overheard in passing**: one short remark, no one answering. Their picture is `assets/characters/area/<ID>.png`.
 

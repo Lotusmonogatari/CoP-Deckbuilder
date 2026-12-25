@@ -19,7 +19,7 @@ This version adds five rules learned while writing the 47 remaining regular bill
 
 - **Expanded banned list.** Adds turn, someone/somebody, house, bench, threshold, gendered words, and digits in transition lines.
 
-- **Interim voice decisions.** Records the working answers for Appeal (option A) and Data Driven (options A and C).
+- **Interim voice decisions.** Records the answers for Appeal and Data Driven, both resolved by Cameron on 2026-12-17.
 
 # 1. Scope
 
@@ -165,7 +165,7 @@ The suit decides the tactic. Flavor-cue register and floor tactic are the same v
 |-------------|----------------------------|------------------------------------------------------------------|-------------------------------------------------------------------------------------------------------|
 | Earnest     | Plain, accountable, steady | The plain case for the record, pressed with a follow-up question | A concrete local fact, a section number, “Does the member...?”, one or two questions per line         |
 | Emotional   | Raw, heartfelt             | Last-ditch appeal; the only suit with “!”                        | “Tell the \[person\] that...!”, the gallery, the person named                                         |
-| Appeal      | Warm, collegial            | Across the floor to both sides and the undecided                 | Every line opens “Friends,”; proposals often become questions; the deal                               |
+| Appeal      | Warm, collegial            | Across the floor to both sides and the undecided                 | Opens “Friends,” or “Friends and colleagues,” on most lines, not all; proposals often become questions; the deal |
 | Data Driven | Cool, evidentiary          | Second- and third-order effects with the concrete thing named    | Ministry figures, the study, the missing table, “Why isn’t that on page one?”                         |
 | Divisive    | Cutting, separating        | Verbal pressure                                                  | The roll call, the next election, conscience, “Members who vote Nay can explain...”                   |
 | Duplicitous | Slippery, winking          | Insinuation, usually as hearsay                                  | “I hear...”, “I’m told...”, the vacant building in the district, the dinner invitations, “at leisure” |
@@ -197,9 +197,9 @@ The suit decides the tactic. Flavor-cue register and floor tactic are the same v
 |------------|-------------------------|----------|--------------------------------------------------|
 | OP91       | Butsutou                | Earnest  | Temples, generations, “visited before voting”    |
 | OP10       | YHP                     | Divisive | Ancestors, conscience, “Members who vote Nay...” |
-| OP27       | FP (unnamed)            | Appeal   | “Friends,”; farm towns, the inaka                |
+| OP27       | FP (unnamed)            | Appeal   | “Friends,” on most lines, not all; farm towns, the inaka |
 | OP80       | Five Point Independents | Earnest  | Regional towns, holding ministries to account    |
-| OP83       | KJT (unnamed)           | Appeal   | “Friends,”; business and investors               |
+| OP83       | KJT (unnamed)           | Appeal   | “Friends,” on most lines, not all; business and investors |
 | OP67       | CI (unnamed)            | Earnest  | Nation, order, “My party”                        |
 
 ## Transition Dialogue before each Floor Debate (1.1)
@@ -310,3 +310,4 @@ Status: paused at Cameron’s direction. Full spec in generic-floor-debate-spec.
 | 2026-12-14 | BI53 to BI56 assessment | Government names now cite `CANON_RULINGS.md` section 6 (the old `government-structure.md` does not exist). Check canon bodies and American spelling before delivery. Whips speak transitions only. |
 | 2026-12-17 | Cameron's eight sample lines | Draft 1.2: new section 2A (how Cameron writes, what to avoid), Appeal and Data Driven resolved, question share about half, uneven line length, staff and transition tone. The audit tools still check the 1.1 rules. |
 | 2026-12-17 | Non-combat answers | Draft 1.2: new section 2B. Events warmer and more human, flavor, choice and result as one conversation, visitor replies respond rather than restate and give a reason, accusers and outlets by manner. |
+| 2026-12-25 | "Friends," wording | The suits table and the two party leaders (OP27, OP83) still said every Appeal line opens “Friends,”. They now follow the 2026-12-17 ruling: most lines, not all. |

@@ -325,6 +325,7 @@ func _category_name(category: String) -> String:
 		"failed_bill": return Text.say("codex.category_failed_bill")
 		"record": return Text.say("codex.category_record")
 		"organization": return Text.say("codex.category_organization")
+		"place": return Text.say("codex.category_place")
 	return category
 
 

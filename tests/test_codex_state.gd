@@ -132,6 +132,27 @@ func test_the_desk_costs_two_hours_once_a_day_and_adds_a_tip_and_a_room_file() -
 	assert_eq(RunVenues.tips_held(GameState).filter(func(t: Dictionary) -> bool: return str(t["target"]) == str(room["stage_id"])).size(), 1, "the tip is refreshed, not doubled")
 
 
+func test_a_place_page_is_found_by_a_line_and_listed_under_its_own_heading() -> void:
+	var library := LibraryController.new()
+	autofree(library)
+	assert_eq(library._category_name("place"), Text.say("codex.category_place"))
+	var page := {"doc_id": "LD96", "category": "place", "order": 1, "title": "A cape", "unlock": "line", "note": null}
+	DataDB.library_documents = DataDB.library_documents + [page]
+	var headings := func() -> Array:
+		return Codex.categories(RunCodex.documents(GameState), false).filter(func(c: String) -> bool:
+			return Codex.in_category(RunCodex.documents(GameState), c).any(library._is_found))
+	assert_false(headings.call().has("place"), "no heading before a page is found")
+	assert_true(RunCodex.codex_find(GameState, "LD96"))
+	assert_true(headings.call().has("place"))
+
+
+func test_every_category_in_the_workbook_has_a_heading() -> void:
+	var library := LibraryController.new()
+	autofree(library)
+	for doc: Dictionary in _real_documents:
+		assert_ne(library._category_name(str(doc["category"])), str(doc["category"]), "%s has a heading" % doc["doc_id"])
+
+
 func test_the_reference_desk_pays_its_milestones() -> void:
 	var gifts := DataDB.venue_milestones.filter(func(m: Dictionary) -> bool: return str(m["activity_id"]) == "VA18")
 	assert_gt(gifts.size(), 0)
