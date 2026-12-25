@@ -3790,7 +3790,7 @@
     "second_speaker": null,
     "speaker_face": null,
     "scene_picture": null,
-    "follows": "DS114",
+    "follows": "DS170",
     "delay": 21,
     "follow_if": [
       "B",
@@ -3889,7 +3889,7 @@
     "second_speaker": null,
     "speaker_face": null,
     "scene_picture": null,
-    "follows": "DS115",
+    "follows": "DS171",
     "delay": 21,
     "follow_if": [
       "B",
@@ -3988,7 +3988,7 @@
     "second_speaker": null,
     "speaker_face": null,
     "scene_picture": null,
-    "follows": "DS116",
+    "follows": "DS172",
     "delay": 21,
     "follow_if": [
       "B",
@@ -4087,7 +4087,7 @@
     "second_speaker": null,
     "speaker_face": null,
     "scene_picture": null,
-    "follows": "DS117",
+    "follows": "DS173",
     "delay": 21,
     "follow_if": [
       "B",
@@ -4186,7 +4186,7 @@
     "second_speaker": null,
     "speaker_face": null,
     "scene_picture": null,
-    "follows": "DS118",
+    "follows": "DS174",
     "delay": 21,
     "follow_if": [
       "B",
@@ -4285,7 +4285,7 @@
     "second_speaker": null,
     "speaker_face": null,
     "scene_picture": null,
-    "follows": "DS119",
+    "follows": "DS175",
     "delay": 21,
     "follow_if": [
       "B",
@@ -4438,7 +4438,7 @@
     "protagonist": null
   },
   {
-    "scene_id": "DS114",
+    "scene_id": "DS170",
     "event_id": "EV206",
     "kind": "Mandatory",
     "opens": null,
@@ -4470,7 +4470,7 @@
     "protagonist": null
   },
   {
-    "scene_id": "DS115",
+    "scene_id": "DS171",
     "event_id": "EV207",
     "kind": "Mandatory",
     "opens": null,
@@ -4502,7 +4502,7 @@
     "protagonist": null
   },
   {
-    "scene_id": "DS116",
+    "scene_id": "DS172",
     "event_id": "EV214",
     "kind": "Mandatory",
     "opens": null,
@@ -4534,7 +4534,7 @@
     "protagonist": null
   },
   {
-    "scene_id": "DS117",
+    "scene_id": "DS173",
     "event_id": "EV215",
     "kind": "Mandatory",
     "opens": null,
@@ -4566,7 +4566,7 @@
     "protagonist": null
   },
   {
-    "scene_id": "DS118",
+    "scene_id": "DS174",
     "event_id": "EV222",
     "kind": "Mandatory",
     "opens": null,
@@ -4598,7 +4598,7 @@
     "protagonist": null
   },
   {
-    "scene_id": "DS119",
+    "scene_id": "DS175",
     "event_id": "EV223",
     "kind": "Mandatory",
     "opens": null,

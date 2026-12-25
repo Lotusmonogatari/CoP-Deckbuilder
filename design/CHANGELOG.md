@@ -4657,3 +4657,21 @@ Built from `design/proposals/BAR_EXTREMES_OUTLINE_2026-12-24.md` and Cameron's a
 - **Content team:** table 2D of `design/proposals/CONTENT_TEAM_REQUEST_2026-12-24.md` asks for the twelve motions (36 scenes, 12 motions, 72 party rows).
 
 Tests: `test_bar_extremes.gd`, `test_vote_meter.gd`, the click test `bar_extremes_test` (they use a made-up country, `tests/bar_extreme_country.gd`).
+
+## Tokyo's two trips and the extremes of Japan, the USA, Peru and Italy (2026-12-25, Cameron)
+
+Six files of the content team, with the parts of the Japan and five-region packages they build on. Scripts: `tools/workbook/archive/tokyo_and_extremes_2026-12-25.py` and `tokyo_and_extremes_answers_2026-12-25.py`.
+
+| Part | In the game |
+|---|---|
+| **Freshman trip** (invitation 18.11.12) | LV218 to LV220, nine scenes, for everyone |
+| **Committee trip** (invitation 19.02.11) | Three levels and eight scenes for each protagonist: LV221 to LV232 |
+| **Ayane Kirihara** | OP160 as an opponent and VI199 as a visitor. She has the first seat in every Tokyo room but the press |
+| **The extremes** of four countries | TP86, TP87, TP91, TP92, TP96, TP97, TP101, TP102, BI75 to BI82 with their amendment rooms, the folders, and what follows. **Switched off** until the emergency motions arrive |
+
+- **New column:** Protagonist on Decision Scenes (blank means everyone). A city may have two arrivals if they are for different people or different days.
+- **An event that gives an item says so** on its result card ("Tokyo Plane Ticket added to your inventory").
+- **Drafted by Claude:** 16 floor-debate questions (S13200 to S13215), which the packages left out, and shorter forms of six player lines.
+- **Changed in the packages:** 15 Office Hours answers that pleased two organizations at no cost please one; ten question themes, so that the party's activists and Steering Committee keep the taste Cameron gave them; EV263's first choice no longer promises a vote that nothing would record; the first name on each bill's two-name visit list (Lyosha Morozov in all eight) gave way to the second.
+- **Cameron's rulings:** `design/CANON_RULINGS.md` section 24, among them "craftspeople" and not "makers".
+- **Still missing:** `design/proposals/CONTENT_TEAM_MISSING_2026-12-25.md`.

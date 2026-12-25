@@ -7948,7 +7948,7 @@
     "step": 3,
     "slot": null,
     "option_id": "TC301",
-    "choice_text": "Give small makers help before any deadline",
+    "choice_text": "Give craftspeople help before any deadline",
     "tags": [
       "small_business",
       "labor",
@@ -8124,7 +8124,7 @@
     "step": 3,
     "slot": null,
     "option_id": "TC309",
-    "choice_text": "Send a helper to every small maker",
+    "choice_text": "Send a helper to every small workshop",
     "tags": [
       "small_business",
       "spending",

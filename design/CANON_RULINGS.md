@@ -345,3 +345,19 @@ A donor group is a group of businesses that gains from a law passed when an alig
 | Singapore | Conformity | BI86 | Open Contracts Circle | **Clean Government Donor Group** |  |
 
 **The emergency motion.** When a bar comes back to 50 while its extreme law is in force, the government tables an emergency motion to overturn the law. The Prime Minister announces it, the whip works the member, and the house votes with no floor debate. It always passes, with few Nays and abstentions. Donor groups are shown by name only, with no English explanation.
+
+## 24. Tokyo's two trips and the four countries' extremes (Cameron, 2026-12-25)
+
+| Subject | Ruling |
+|---|---|
+| A common food market (TP80) | Country Initiative is **Supportive** |
+| Floor time (TP83) | Five Point Independents are **Supportive**: they support the open debate process |
+| Figures in the laws | **None** for the dollar limit (BI77), the ore limit (BI79), the ferry fund (BI75) or the workshop fund (BI82) |
+| The arms supplier (BI77) | Stays unnamed |
+| BI80, amended | The months kept out of free trade are **December to April**, when Yezo's greenhouses harvest |
+| BI82, amended | Exempts workshops with **fewer than five employees** |
+| European rules (BI81) | Yezo follows about eleven hundred of them, and the Assembly voted on none |
+| Wording | **"Craftspeople"**, not "makers". A named trade keeps its name: a jam maker, a pump maker |
+| Manners | Minister Naizen is quiet and patient. Minister Resu is loud and warm. Speaker Namu is quick with a pencil and strict about time |
+
+**Facts approved.** *USA:* a crate waits nine days between two inspections at Tomakomai; the two countries' forms share 31 of 40 questions; the Assembly passes about 90 laws a year; government software comes from one American company; the stove rule was written after a fire; the USA borrowed a Yezo laboratory's 1998 roof-ice standard; there is a bakery by a base gate near Misawa; a farmer logs flights and the Ministry of War says it has no record. *Peru:* more than half of Yezo's copper ore comes from Peru; the Muroran refinery employs about 900 and once had nine days of ore left; a third of old copper wire goes to landfill; about 300 heated greenhouses stand in eleven towns, Mukawa and Biratori among them; the squid catch per boat has fallen for six years; a clinic's nursing post has been empty for two winters; a company staked a mine near a village before asking; there is a shop called Lima in Hakodate. *Italy:* four craftspeople in five sell only at home, and about 400 firms export; the food form has eleven pages, six of which apply to nothing in Yezo; sixty people a year are hurt on unguarded machines; eleven inspectors cover nine thousand workshops; no rule stops anyone from selling a customer's address or a patient's file; a worker in Kushiro was hurt on a press; a driver works fourteen hours a day. *Committee trips:* Wakkanai harbor police released a suspect before the report was typed; a youth center needs a boiler; there are eleven cross-strait cases by Japan's count and four by Yezo's; four towns in Japan refused a released person; Japan's co-ops have feed for nineteen days; Japan's last dam guarantee was used in full; an apple grower in Itayanagi sells to Tokyo; a radio host in Noheji asks who has met Jyurou.

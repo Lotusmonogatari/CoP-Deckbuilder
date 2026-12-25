@@ -3819,7 +3819,7 @@
     "case_for": "Most of Yezo's exporters already build to American standards, and adopting them once would open the market without a second inspection.",
     "case_against": "American rules are written for America's courts, farms and firms, and a country of Yezo's size would live with every change and vote on none.",
     "who_gains": "Exporters, lenders, chip makers and forces that train together.",
-    "who_pays": "Small makers who must retool, consumer groups and anyone protected by a stricter Yezo rule.",
+    "who_pays": "Craftspeople who must retool, consumer groups and anyone protected by a stricter Yezo rule.",
     "positions": [
       {
         "party_id": "PT01",
@@ -3927,10 +3927,10 @@
     "description": "With alignment at Friction, whether Yezo should step back from European rules on food, data and machinery that it follows for Italy's sake, or repair the friendship and keep them.",
     "room": "Hearing",
     "stakeholders_override": "BO15+; BO25+; BO05-; BO16-; BO13-",
-    "case_for": "Yezo's makers follow European rules on labels, data and machine guards that nobody in Yezo ever voted for, and most of what they make is sold at home.",
-    "case_against": "Those rules opened a market that pays well for quality, and Yezo's makers would lose it for the pleasure of a shorter form.",
-    "who_gains": "Small makers who sell only at home, and offices that write Yezo's own rules.",
-    "who_pays": "Exporters to Europe, craft makers and engineers on shared projects.",
+    "case_for": "Yezo's craftspeople follow European rules on labels, data and machine guards that nobody in Yezo ever voted for, and most of what they make is sold at home.",
+    "case_against": "Those rules opened a market that pays well for quality, and Yezo's craftspeople would lose it for the pleasure of a shorter form.",
+    "who_gains": "Craftspeople who sell only at home, and offices that write Yezo's own rules.",
+    "who_pays": "Exporters to Europe, craftspeople and engineers on shared projects.",
     "positions": [
       {
         "party_id": "PT01",
