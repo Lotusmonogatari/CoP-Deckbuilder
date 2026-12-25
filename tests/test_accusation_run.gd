@@ -216,6 +216,37 @@ func test_an_unanswered_rumor_grows_into_a_scandal_with_the_same_accuser() -> vo
 	assert_true(bool(card["grew"]))
 
 
+func test_a_hand_made_rumor_grows_into_the_scandal_the_rule_names() -> void:
+	assert_eq(Accusations.grows_into("H01:Reputation<5; H01>H02", "H01"), "H02")
+	assert_eq(Accusations.grows_into("H01:Reputation<5; H01>H02", "H06"), "")
+	assert_eq(Accusations.grows_into("", ""), "")
+	var next := Accusations.grows_into(str(DataDB.get_rule("accusation_triggers", "")), "H01")
+	assert_eq(next, "H02", "the workbook's own rule")
+	GameState.accusations_open = [{"id": "AQ1", "kind": Accusations.RUMOR, "target": Accusations.TARGET_PLAYER, "claim_id": "H01", "accuser_id": "", "org_id": "",
+		"outcome": Accusations.STOOD, "grow_at": RunCampaign.campaign_today(GameState)}]
+	RunAccusations._grow_open_rumors(GameState)
+	assert_eq(str(GameState.accusations_pending[0]["claim_id"]), next)
+	assert_true(GameState.accusations_open.is_empty())
+
+
+func test_every_hand_made_claim_is_fired_by_something() -> void:
+	var fired := str(DataDB.get_rule("accusation_triggers", ""))
+	for choice: Dictionary in DataDB.event_choices:
+		fired += " " + EventLinks.accusation_of(choice)
+	for scene: Dictionary in DataDB.decision_scenes:
+		fired += " " + str(scene.get("activates", ""))
+	for claim: Dictionary in _saved["claims"]:
+		if str(claim.get("source", "")) == Accusations.SOURCE_HAND:
+			assert_true(fired.contains(str(claim["claim_id"])), "%s has a trigger" % claim["claim_id"])
+
+
+func test_low_constituency_support_queues_the_empty_sign_in_book() -> void:
+	var triggers := Accusations.parse_triggers(str(DataDB.get_rule("accusation_triggers", ""))).filter(func(t: Dictionary) -> bool: return t["claim_id"] == "H05")
+	assert_eq(triggers.size(), 1)
+	assert_true(GameState.meta.has(str(triggers[0]["meter"])), "the meter is one the run keeps")
+	assert_eq(Accusations.due_triggers(triggers, {str(triggers[0]["meter"]): int(triggers[0]["below"]) - 1}, {}, 100), ["H05"] as Array[String])
+
+
 func test_an_answered_rumor_never_grows() -> void:
 	_queue("rumor")
 	RunAccusations.resolve_accusation(GameState, "stand")

@@ -230,7 +230,7 @@ static func venue_visit(gs: Node, venue_id: String) -> Dictionary:
 
 ## Counts one use of an activity (today's and the run's) and hands out any milestone the count reaches: [{"text", "effects": [lines]}].
 ## Shared by every kind that has milestones (Cameron, 2026-11-29): a visit that deals lines used not to be counted, so the milestones
-## of the Cafeteria and the Gardens never came (2026-12-24).
+## of the Cafeteria and the Gardens never came (2026-12-24), and neither did the Library's two activities' (2026-12-25).
 static func _count_use(gs: Node, activity: Dictionary) -> Array:
 	var activity_id := str(activity.get("activity_id", ""))
 	var before := activity_times_done(gs, activity_id)
@@ -316,8 +316,7 @@ static func do_research(gs: Node, stage_id: String, level_id: String, rush: bool
 		RunMeta._move_xp(gs, -RunCapital.rush_price(gs))
 		gs.rush_day = venue_today(gs)
 	gs.spend_hours(venue_walk_hours(gs, "VN02") + (0 if rush else int(cost["hours"])))
-	gs.venue_activity_log = VenueActivities.with_use(gs.venue_activity_log, activity_id, venue_today(gs))
-	gs.venue_activity_totals[activity_id] = activity_times_done(gs, activity_id) + 1
+	var gifts := _count_use(gs, activity)
 	var suit := str(DataDB.get_stage(stage_id).get("favored_suit", ""))
 	var reading := Codex.reading(stage_id, DataDB.affinity)
 	var today := venue_today(gs)
@@ -329,8 +328,19 @@ static func do_research(gs: Node, stage_id: String, level_id: String, rush: bool
 	tips_held(gs)   # drops what the 10-tip limit pushed out, and its Room file
 	SaveManager.autosave()
 	var result := room.duplicate()
-	result.merge({"ok": true, "suit": suit, "reading": reading, "days": int(DataDB.get_rule("tips_days", 14))})
+	result.merge({"ok": true, "suit": suit, "reading": reading, "days": int(DataDB.get_rule("tips_days", 14)), "gifts": gifts})
 	return result
+
+
+## Counts Browse the Shelves (the venue's Kind `read` activity) when the Codex is opened from its card, and returns the milestones that reached.
+## It costs nothing and has no daily limit, so only the first time each day counts: its milestones reward days of reading, not taps (2026-12-25).
+static func browse_shelves(gs: Node, activity_id: String) -> Array:
+	var activity := venue_activity(gs, activity_id)
+	if activity.is_empty() or VenueActivities.uses_today(gs.venue_activity_log, activity_id, venue_today(gs)) > 0:
+		return []
+	var gifts := _count_use(gs, activity)
+	SaveManager.autosave()
+	return gifts
 
 
 ## A venue activity row by ID, or {}.

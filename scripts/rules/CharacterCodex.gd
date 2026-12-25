@@ -116,11 +116,6 @@ static func party_color(party: String, parties: Array) -> Color:
 	return PartyDisplay.color_for(_party_row(parties, party))
 
 
-## Dark text on a light button and light text on a dark one.
-static func text_color_for(background: Color) -> Color:
-	return Color(0.08, 0.08, 0.08) if background.get_luminance() > 0.45 else Color(1, 1, 1)
-
-
 static func _balance_color(balance: Dictionary, which: String) -> Color:
 	var fallback: Array = FALLBACK[which]
 	return Color(

@@ -141,16 +141,6 @@ func stage_count() -> int:
 	return stages.size()
 
 
-## "Stage 2 of 4", for the header. The wording is handed in, like every
-## other sentence the rules say.
-func progress_caption(words: Phrase = null) -> String:
-	var say := words if words != null else Phrase.new()
-	return say.say("caption.stage", {
-		"number": mini(index + 1, stages.size()),
-		"total": stages.size(),
-	})
-
-
 func is_finished() -> bool:
 	return _outcome != ONGOING
 
@@ -507,37 +497,3 @@ static func rewards_are_unset(stage: Dictionary) -> bool:
 	if MetaRules.stage_delta(stage, "win_delta_xp") != 0:
 		return false
 	return not stage.has("tone_effects")
-
-
-## What a stage produces that is not a flat reward — described, not forecast.
-##
-## Cameron asked the briefing for STATIC values only: a press conference's
-## worth depends on the tone it closes on and a caucus's on its score, so
-## those are named as variable rather than given a number that would be a
-## guess.
-static func variable_rewards(stage: Dictionary, words: Phrase = null) -> Array[String]:
-	var say := words if words != null else Phrase.new()
-	var lines: Array[String] = []
-	var effects: Dictionary = stage.get("tone_effects", {})
-
-	var per_variable: Dictionary = effects.get("meta", {})
-	for name: String in per_variable.keys():
-		var per := int(per_variable[name])
-		if per > 0:
-			lines.append(say.say("reward.by_finish", {
-				"name": name,
-				"baseline": int(effects.get("baseline", 50)),
-				"per": per,
-			}))
-
-	var per_support := int(effects.get("support_per_points", 0))
-	if per_support > 0:
-		lines.append(say.say("reward.head_start", {
-			"per": per_support,
-			"baseline": int(effects.get("baseline", 50)),
-		}))
-
-	if _asks_questions(stage):
-		lines.append(say.say("reward.standing"))
-
-	return lines

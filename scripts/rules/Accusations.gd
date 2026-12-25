@@ -215,6 +215,15 @@ static func parse_triggers(text: String) -> Array[Dictionary]:
 	return out
 
 
+## The hand-made Scandal! a hand-made Rumor! grows into ("H01>H02" in the same Rules row), or "" when the pool is to pick one.
+static func grows_into(text: String, claim_id: String) -> String:
+	for piece: String in text.split(";"):
+		var clean := piece.strip_edges()
+		if clean.contains(">") and not claim_id.is_empty() and clean.get_slice(">", 0).strip_edges() == claim_id:
+			return clean.get_slice(">", 1).strip_edges()
+	return ""
+
+
 ## The claims whose meter is under its number now, and that were not lodged in the repeat window, in the order the triggers are written.
 ## `meta` is the run's meters; `history` is {claim_id: day lodged}.
 static func due_triggers(triggers: Array, meta: Dictionary, history: Dictionary, today: int) -> Array[String]:

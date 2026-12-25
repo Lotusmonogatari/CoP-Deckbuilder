@@ -1,5 +1,7 @@
 # P14 part one: the pop-up card, the conversation screens, the Floor Vote and the stage outcome (draft for Cameron, 2026-11-20)
 
+*The pictures (`img/`) were removed on 2026-12-25; they are in git history.*
+
 Branch `panel/p14-remaining-screens`. Presentation only: no rule, number, ID or canon changed. Pictures (540 x 1170, the real game in all three styles) are in `img/`.
 
 ## 1. Executive summary

@@ -132,6 +132,36 @@ func test_the_desk_costs_two_hours_once_a_day_and_adds_a_tip_and_a_room_file() -
 	assert_eq(RunVenues.tips_held(GameState).filter(func(t: Dictionary) -> bool: return str(t["target"]) == str(room["stage_id"])).size(), 1, "the tip is refreshed, not doubled")
 
 
+func test_the_reference_desk_pays_its_milestones() -> void:
+	var gifts := DataDB.venue_milestones.filter(func(m: Dictionary) -> bool: return str(m["activity_id"]) == "VA18")
+	assert_gt(gifts.size(), 0)
+	for gift: Dictionary in gifts:
+		GameState.venue_activity_log = {}
+		GameState.venue_activity_totals["VA18"] = int(gift["count"]) - 1
+		GameState.calendar = {"week": 2, "phase": "work", "hours": 0}
+		var room: Dictionary = RunVenues.desk_rooms(GameState)[0]
+		var target := str(gift["rewards"][0]["target"])
+		GameState.booster_standing[target] = 50
+		var done := RunVenues.do_research(GameState, str(room["stage_id"]), str(room["level_id"]))
+		assert_eq((done["gifts"] as Array).map(func(g: Dictionary) -> String: return g["text"]), [str(gift["result_text"])], str(gift["milestone_id"]))
+		assert_ne(int(GameState.booster_standing[target]), 50, "%s moves %s" % [gift["milestone_id"], target])
+
+
+func test_browsing_the_shelves_counts_once_a_day_and_pays_its_milestones() -> void:
+	var rows := DataDB.venue_milestones.filter(func(m: Dictionary) -> bool: return str(m["activity_id"]) == "VA02")
+	assert_gt(rows.size(), 0)
+	assert_eq(RunVenues.browse_shelves(GameState, "VA02"), [], "the first visit reaches nothing")
+	RunVenues.browse_shelves(GameState, "VA02")
+	assert_eq(RunVenues.activity_times_done(GameState, "VA02"), 1, "tapping it again the same day is the same visit")
+	for gift: Dictionary in rows:
+		GameState.venue_activity_log = {}   # a new day
+		GameState.venue_activity_totals["VA02"] = int(gift["count"]) - 1
+		var told := RunVenues.browse_shelves(GameState, "VA02")
+		assert_eq(told.size(), 1, str(gift["milestone_id"]))
+		assert_eq(str(told[0]["text"]), str(gift["result_text"]))
+		assert_gt((told[0]["effects"] as Array).size(), 0)
+
+
 func test_the_desk_is_greyed_with_its_reason_when_the_hours_are_short() -> void:
 	GameState.calendar = {"week": 2, "phase": "work", "hours": 39}
 	assert_eq(RunVenues.desk_refusal(GameState), Text.say("venue.refuse_hours"))

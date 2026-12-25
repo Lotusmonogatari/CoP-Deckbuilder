@@ -178,8 +178,15 @@ func _activities(office: Node) -> void:
 	_expect(RunCalendar.work_hours_left(GameState) == hours_before_desk - 2, "the desk took two hours")
 	await _click(library.find_child("DeskBack", true, false))   # the reading's way back to the desk
 	await get_tree().create_timer(0.3).timeout
+	var third: Dictionary = DataDB.venue_milestones.filter(func(m: Dictionary) -> bool: return str(m["activity_id"]) == "VA02")[0]
+	GameState.venue_activity_totals["VA02"] = int(third["count"]) - 1
 	await _click(library.find_child("Activity_VA02", true, false))   # Browse the Shelves opens the Codex
-	await get_tree().create_timer(0.3).timeout
+	await get_tree().create_timer(0.5).timeout
+	var told := office.get_node("VenueResultPanel") as Overlay
+	_expect(told.visible and _texts(told).contains(str(third["result_text"])), "the shelves' milestone is told on its own card")
+	await _click(told.find_child("Back", true, false))
+	await get_tree().create_timer(0.5).timeout
+	_expect(not told.visible and library.visible, "and the Codex is still open under it")
 	var file_button := library.find_child("RoomFile_" + room_id, true, false) as Button
 	var listed_docs := library.find_children("Doc_*", "Button", true, false).size()
 	var expected_docs := 0

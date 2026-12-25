@@ -377,3 +377,31 @@ Cameron approved removing superseded papers (and, later that day, the unreferenc
 |---|---|
 | Text rows `level_intro.bill_proponent`, `level_intro.party_*`, `level_intro.stakes`, `level_intro.stakes_topic` | The leaders' row now says each party's position, and the text about each stage won was removed at Cameron's request; nothing asks for them |
 | Text rows `event.duration`, `event.duration.one` | An event's hours are now shown only in the card's top line (Cameron, 2026-12-24); nothing asks for them |
+
+## Cleanup pass (2026-12-25, Cameron: "Review cleanup candidates to ensure nothing depends on those and then delete them if safe")
+
+**Removed (still in git history).** Each was checked against scripts, scenes, tools and tests, and for keys built at runtime.
+
+| What | Detail |
+|---|---|
+| 31 Text rows | The old daily staff report (`assign.report_*`, `dayreport.changed_heading`, `change_line`, `cause`), the Codex tabs (`codex.tab_desk`, `tab_codex`, `not_found`, `desk.done_today`), the old stance screen (`level_intro.bill_proponent`, `party_*`, `stakes`, `stakes_topic`), `event.duration` (and `.one`), `floor_vote.research_passive`, `travel.moved_line_*` (3), `office.week_cost_relief`, `staff.week_paid`, `caption.stage`, `reward.by_finish`, `reward.head_start`, `reward.standing`. The list is `tools/workbook/archive/cleanup_keys_2026-12-25.txt` |
+| Code only old tests called | `StaffAssignmentsView.report_rows`; `VoteProjection.split`, `narrowed_range`, `by_tier`; `LevelRunner.progress_caption` and `variable_rewards`; `CharacterCodex.text_color_for`; the sealed branch of `LibraryController._doc_row` |
+| Values nothing read | `GameState.vote_unknown_percent` and `vote_briefed` (an old save that has them still loads), the `special_bonus` flag in `SpecialEffects` |
+| Pictures | `design/review/p14_remaining_screens_2026-11-20/img/` (21 MB): evidence for screens merged in November |
+
+**Kept, because something depends on it:**
+
+| What | Why |
+|---|---|
+| `segment_favorability` | The run still writes and saves it, and the economy tools track it |
+| `xp_earned_total` | The playtest bot reads it |
+| `SaveManager.LEGACY_MANUAL_PATH` | It brings an old manual save over |
+| `GameState.buy_random_level` with Shop `level_tier`, and the Shop effects no item uses now | They work as soon as a workbook row asks for them |
+| `_apply_time_decays` and `decay_interval` | A switch in the Balance tab (0 is off) |
+| `LevelRunner.loss_penalties` | The briefing carries it in its data |
+| `Ledger.can_*` | Their tests are the only cover for the rules under them |
+| Workbook columns no script reads | They hold Cameron's own notes and the content team's files are laid out on them; removing a column changes the workbook's schema and needs its own go |
+| LD01, LD03, `design/proposals/img/`, the audio plan, the ideas not built, the 17 papers the code cites | Kept by earlier decisions |
+| 23 old remote branches | Not files or rows: ask Cameron separately |
+
+**New candidates (nothing deleted):** Text rows `assign.office_has_it`, `assign.outcome_nothing`, `dayreport.attention_hint`, `dayreport.tasks_heading`, `staff.mentoring_body`, `stage.tag_listen`, `stage.tag_perform`, `trim.done`; the sealed look in `CodexViews.closed_scroll` with `codex.sealed`.

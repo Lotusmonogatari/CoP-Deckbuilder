@@ -312,7 +312,7 @@ static func reopen_rumor(gs: Node) -> bool:
 	return true
 
 
-## At a week's end: the hand-made claims whose meter is under its number (Rules accusation_triggers, temporary) are queued, unless one is already waiting
+## At a week's end: the hand-made claims whose meter is under its number (Rules accusation_triggers) are queued, unless one is already waiting
 ## or open.
 static func _fire_accusation_triggers(gs: Node) -> void:
 	var triggers := Accusations.parse_triggers(str(DataDB.get_rule("accusation_triggers", "")))
@@ -324,12 +324,14 @@ static func _fire_accusation_triggers(gs: Node) -> void:
 			queue_hand_made_accusation(gs, claim_id)
 
 
-## At a week's end: every open Rumor! whose day has come becomes a Scandal! (same accuser and organization), waiting for its card.
+## At a week's end: every open Rumor! whose day has come becomes a Scandal! (same accuser and organization), waiting for its card. A hand-made
+## Rumor! may name the Scandal! it grows into (Rules accusation_triggers, "H01>H02"); any other draws one from the pool.
 static func _grow_open_rumors(gs: Node) -> void:
 	var today: int = RunCampaign.campaign_today(gs)
 	for entry: Variant in gs.accusations_open.duplicate():
 		var open_entry := entry as Dictionary
 		if Accusations.grows(open_entry, today):
 			gs.accusations_open.erase(entry)
-			gs.accusations_pending.append({"kind": Accusations.SCANDAL, "target": Accusations.TARGET_PLAYER, "source": "growth", "day": today,
+			var next_claim := Accusations.grows_into(str(DataDB.get_rule("accusation_triggers", "")), str(open_entry.get("claim_id", "")))
+			gs.accusations_pending.append({"kind": Accusations.SCANDAL, "target": Accusations.TARGET_PLAYER, "source": "growth", "day": today, "claim_id": next_claim,
 				"accuser_id": str(open_entry.get("accuser_id", "")), "org_id": str(open_entry.get("org_id", "")), "grew": true})

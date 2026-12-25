@@ -547,6 +547,11 @@ func _show_milestones(gifts: Array, then: Callable) -> void:
 	_result_panel.open_card({"tag": Text.say("venue.tag_milestone"), "body": body}, "", Text.say("event.continue"))
 
 
+## The Library's milestones (its page stays open under the card, so nothing is drawn again when it closes).
+func show_milestones_over(gifts: Array) -> void:
+	_show_milestones(gifts, Callable())
+
+
 ## The person's card is closed: any milestone is told after it. Deferred, so a confirm (which closes first and then confirms) has had its say.
 func _on_line_closed() -> void:
 	_clear_scene()

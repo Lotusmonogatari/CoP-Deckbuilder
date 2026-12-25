@@ -540,9 +540,9 @@
     "notes": "P21 phase D (2026-11-29). Segment Map tab."
   },
   "accusation_triggers": {
-    "value": "H01:Reputation<5; H06:Reputation<5",
-    "options": "claim ID:meter<number, separated by semicolons",
+    "value": "H01:Reputation<5; H06:Reputation<5; H05:Constituency support<10; H01>H02",
+    "options": "claim ID:meter<number, or Rumor ID>Scandal ID (an unanswered Rumor! grows into that Scandal!), separated by semicolons",
     "question": "Which hand-made Rumor! or Scandal! claims fire by themselves when a meter is under a number at a week's end?",
-    "notes": "TEMPORARY (Cameron, 2026-11-29): until events and Decision! scenes fire the hand-made claims. A claim fires again only after claim_repeat_weeks."
+    "notes": "H01 and H06 by Reputation (Cameron, 2026-11-29). H05 by Constituency support and H01>H02 added 2026-12-25; the number 10 is Claude's default, for Cameron to change. A claim fires again only after claim_repeat_weeks."
   }
 }

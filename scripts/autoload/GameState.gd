@@ -28,16 +28,6 @@ var run_is_live := false
 ## one, from the stage boundary, is the one to come back to.
 var mid_stage := false
 
-## The share of the house the Floor Vote screen hides as Unknown (draft
-## 2026-11-08). Drawn between two Balance numbers when a level begins and
-## each time a stage ends, so it is fixed before the vote screen is built and
-## cannot change by reopening it. 0 = not drawn yet (the screen draws it).
-var vote_unknown_percent := 0
-
-## True once the player has bought a Research Briefing for this vote (once
-## per vote); reset whenever the share is drawn.
-var vote_briefed := false
-
 ## How well the player can read the Floor Vote of the level they are in (VoteRead, 2026-12-07): { "stages": { stage id: Read points earned by
 ## winning it }, "research": Read points from the Vote Intention Research (0 = not commissioned), "draw": the hidden -100 to 100 draw that decides
 ## how far off the best guess is }. Starts fresh with each level; "draw" is made the first time it is asked for and then saved, so it cannot be
@@ -725,8 +715,6 @@ func start_new_run(player_id: String, pressure: String = "standard") -> bool:
 	exhausted = false
 	staff_day_blocks_total = 8
 	staff_day_max = 0
-	vote_unknown_percent = 0
-	vote_briefed = false
 	vote_read = {}
 	bill_stance = {}
 	bill_amendment = {}
@@ -779,7 +767,7 @@ const _SAVED_FIELDS := [
 	"owned_cosmetic_packages", "active_cosmetics",
 	"inventory", "item_uses", "shop_bought_this_level", "card_draw",
 	"pending_stage_bonuses", "pending_level_bonuses", "level_bonuses", "week_overtime", "exhausted",
-	"booster_standing", "segment_favorability", "party_standing", "staff_hired", "staff_extra", "staff_slot_buys", "staff_fired", "staff_loyalty", "staff_invested", "staff_weeks", "staff_quit", "staff_raise_pay", "staff_thanked", "staff_item_gifts", "staff_week_tasks", "staff_last_week", "staff_day_key", "staff_day_blocks_total", "staff_day_pool", "staff_day_plan", "staff_day_confirmed", "staff_day_delegated", "staff_full_days", "staff_week_work", "staff_week_bills", "staff_bill_leans", "staff_day_items", "staff_pool_mods", "staff_office_items", "staff_day_reasons", "staff_day_max", "staff_day_adds", "staff_day_shuffles", "staff_taste_known", "vote_unknown_percent", "vote_briefed", "vote_read",
+	"booster_standing", "segment_favorability", "party_standing", "staff_hired", "staff_extra", "staff_slot_buys", "staff_fired", "staff_loyalty", "staff_invested", "staff_weeks", "staff_quit", "staff_raise_pay", "staff_thanked", "staff_item_gifts", "staff_week_tasks", "staff_last_week", "staff_day_key", "staff_day_blocks_total", "staff_day_pool", "staff_day_plan", "staff_day_confirmed", "staff_day_delegated", "staff_full_days", "staff_week_work", "staff_week_bills", "staff_bill_leans", "staff_day_items", "staff_pool_mods", "staff_office_items", "staff_day_reasons", "staff_day_max", "staff_day_adds", "staff_day_shuffles", "staff_taste_known", "vote_read",
 	"levels_unlocked", "levels_completed_count", "level_last_completed_at", "levels_cleared", "level_cleared_units", "timed_bonuses", "modifier_expires", "last_decay_at", "booster_moved_in_period",
 	"staff_recruitment_tier", "funds_cap_bonus", "deck_size_bonus", "deck_expansions",
 	"town_hall_active", "steering_committee_active", "funding_frozen_active", "time_units", "calendar", "week_funds_earned", "dues_balance", "awareness", "awareness_streaks", "election_strength", "xp_earned_total", "campaign_fund", "campaign_capital", "venues_opened", "campaign_staff_hired", "campaign_staff_unlocked", "campaign_van_tier", "campaign_actions_week", "campaign_staff_weeks", "campaign_howto_seen", "campaign_banners_shown", "campaign_moments_week", "campaign_moment_open", "campaign_draw_day", "scene_cooldowns", "scene_colleagues", "campaign_challenges", "campaign_favors", "van_speech_done", "trims_done", "staff_mentored", "mentoring_uses", "pep_talk_uses", "staff_pepped", "rush_day", "suit_plays", "segment_debits", "decay_holds", "hold_streaks", "cap_calls_done", "awareness_paid_months", "funds_cap_petitions", "selection_results", "campaign_polls", "campaign_last_poll", "campaign_poll_parts", "campaign_poll_late", "campaign_office_opened_on", "election_results", "event_last_at", "event_fire_log", "discovered_levels", "dated_events_done", "decision_log", "pending_activations", "scene_runtime", "whip_picks", "whip_locks", "run_seed", "venue_days", "venue_heard_once", "venue_activity_log", "venue_activity_totals", "staff_activity_hours", "overheard_moves", "overheard_fired", "overheard_recent", "venue_choice_rolls", "codex_found", "room_files", "held_tips", "special_levels", "special_forced",

@@ -116,33 +116,15 @@ func test_nothing_moves_once_the_level_is_over() -> void:
 ## Stand-in wording, so these tests check the COUNTING rather than Cameron's
 ## phrasing. The real sentences are pinned once, in test_text.gd.
 const RUNNER_WORDS := {
-	"caption.stage": "{number}/{total}",
 	"carried.went_well": "{name} well +{count}",
 	"carried.went_badly": "{name} badly -{count}",
 	"carried.pleased": "pleased {names}",
 	"carried.nothing": "nothing carried",
-	"reward.by_finish": "{name} above {baseline}, 1 per {per}",
-	"reward.head_start": "head start 1 per {per} above {baseline}",
-	"reward.standing": "standing",
 }
 
 
 func _words() -> Phrase:
 	return Phrase.new(RUNNER_WORDS)
-
-
-func test_the_progress_caption_reads_correctly() -> void:
-	var runner := _runner()
-	assert_eq(runner.progress_caption(_words()), "1/3")
-	runner.finish_stage(LevelRunner.WON)
-	assert_eq(runner.progress_caption(_words()), "2/3")
-
-
-func test_the_caption_does_not_overrun_at_the_end() -> void:
-	var runner := _runner()
-	for _index in 3:
-		runner.finish_stage(LevelRunner.WON)
-	assert_eq(runner.progress_caption(_words()), "3/3", "not '4/3'")
 
 
 # ---------------------------------------------------------------------------
@@ -395,21 +377,6 @@ func test_a_stage_with_any_number_set_is_not_unset() -> void:
 	assert_false(LevelRunner.rewards_are_unset({"win_delta_xp": 20}))
 	assert_false(LevelRunner.rewards_are_unset({"tone_effects": {"baseline": 50}}),
 		"a stage whose worth depends on its score is not an empty one")
-
-
-func test_a_variable_reward_is_described_rather_than_forecast() -> void:
-	# Cameron asked the briefing for static values. What a press conference
-	# is worth depends on the tone it closes on, so a number here would be a
-	# guess presented as a promise.
-	var lines := LevelRunner.variable_rewards({
-		"tone_effects": {"baseline": 50, "support_per_points": 10,
-			"meta": {"Reputation": 5}},
-	}, _words())
-	var joined := "\n".join(lines)
-
-	assert_string_contains(joined, "Reputation")
-	assert_string_contains(joined, "1 per 5")
-	assert_string_contains(joined, "head start")
 
 
 func test_the_real_playtest_stages_have_reward_slots_waiting() -> void:

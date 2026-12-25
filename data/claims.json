@@ -764,7 +764,7 @@
     ],
     "target": "Player",
     "source": "Hand-made",
-    "note": "Claude's draft 2026-11-29; fired by an event choice or a Decision! scene",
+    "note": "Claude's draft 2026-11-29; H01 left unanswered grows into this (Rules accusation_triggers, H01>H02)",
     "accuser": null
   },
   {
@@ -776,7 +776,7 @@
     ],
     "target": "Colleague",
     "source": "Hand-made",
-    "note": "Claude's draft 2026-11-29; fired by an event choice or a Decision! scene",
+    "note": "Claude's draft 2026-11-29; fired by EV116 choices B and C",
     "accuser": null
   },
   {
@@ -788,7 +788,7 @@
     ],
     "target": "Colleague",
     "source": "Hand-made",
-    "note": "Claude's draft 2026-11-29; fired by an event choice or a Decision! scene",
+    "note": "Claude's draft 2026-11-29; fired by EV46 choices A and B (the member who went to the dinner)",
     "accuser": null
   },
   {
@@ -801,7 +801,7 @@
     ],
     "target": "Player",
     "source": "Hand-made",
-    "note": "Claude's draft 2026-11-29; fired by an event choice or a Decision! scene",
+    "note": "Claude's draft 2026-11-29; fired at a week's end when Constituency support is low (Rules accusation_triggers)",
     "accuser": null
   },
   {

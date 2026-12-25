@@ -173,15 +173,6 @@ func test_confirm_is_greyed_with_a_reason_until_something_is_given_out() -> void
 	_free(rows)
 
 
-func test_the_report_reads_what_each_person_did() -> void:
-	var uid := str(GameState.staff_day_pool[1]["uid"])
-	RunStaffDay.staff_assign(GameState, uid, "SF04")
-	var report := {"result": RunStaffDay.staff_projection(GameState), "pool": GameState.staff_day_pool.duplicate(true), "date": ""}
-	var rows := StaffAssignmentsView.report_rows(report)
-	assert_gt(rows.size(), 2)
-	_free(rows)
-
-
 ## A fixed day for tests that need particular tasks: eight known tasks (TK17 is time off).
 func _fix_pool() -> void:
 	var ids := ["TK17", "TK11", "TK10", "TK04", "TK05", "TK14", "TK06", "TK01"]

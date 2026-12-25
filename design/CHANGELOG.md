@@ -4708,3 +4708,18 @@ The exporter no longer counts a follow-up as a price when it looks for a choice 
 
 - **EV464** ("The Last Line of the List", after the Candidate Gender Parity Act) has the team's own first sentence back: "There are three new women on your party's list". The genderless-text test allows that one word in that one event.
 - **TP06** (the fast-track permits): its four news lines and four hallway lines join the talk of the day once the event "The Minister's Remark Reaches the Press" (EV152) has come, whatever the player answered. Before it, nobody knows of the idea. The rule holds for any event-only level with a topic (`RunTalk.is_out`).
+
+## Library milestones, rumor triggers and a cleanup pass (2026-12-25, Cameron)
+
+**Library milestones.** The nine milestones of Browse the Shelves (VM36 to VM40) and Ask the Reference Desk (VM85 to VM88) were never given: the desk counted its uses without looking for a milestone, and the shelves were not counted at all. Both pay now, on the milestone card. **Browse the Shelves counts once a day**, because it is free and has no limit; uses of the desk before today are counted, but a milestone already passed is not paid later.
+
+**Rumors and scandals nothing fired.** Every hand-made claim has a trigger now, and a test checks it:
+
+| Claim | What it says | What fires it |
+|---|---|---|
+| H02 Scandal! | A message shows the player knew of the leak | The Rumor! H01 (the leaked vote count) left unanswered for two weeks grows into it. New form in the Rules row `accusation_triggers`: `H01>H02` |
+| H03 Rumor! | A colleague rolls their eyes at the party line | EV116 "The Whip Counts Heads", choices B and C |
+| H04 Scandal! | A colleague's donation box at a party dinner | EV46 "An Invitation to the Party Fundraiser", choices A and B |
+| H05 Rumor! | The district office's sign-in book shows no visit in weeks | A week that ends with Constituency support under 10 (Rules; the 10 is Claude's default) |
+
+**Cleanup.** 31 Text rows, seven unused functions, three unused values and 21 MB of old pictures are gone; what was kept, and why, is at the end of `design/CLEANUP_CANDIDATES.md`. Script: `tools/workbook/archive/rumor_triggers_and_cleanup_2026-12-25.py`.

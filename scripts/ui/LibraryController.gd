@@ -142,9 +142,18 @@ func _on_card_do(activity_id: String) -> void:
 			_mode = MODE_PICK
 			_draw()
 		"read":
+			var gifts := RunVenues.browse_shelves(GameState, activity_id)
 			_on_tab(TAB_CODEX)
+			_tell_milestones(gifts)
 		_:
 			_venues.call("do_activity", activity_id)
+
+
+## A milestone the visit reached, on its own card over the page; the top bar is drawn again for what it gave.
+func _tell_milestones(gifts: Array) -> void:
+	if not gifts.is_empty():
+		_venues.call("show_milestones_over", gifts)
+		_draw()
 
 
 func _pick_rows(look: Dictionary) -> Array[Control]:
@@ -204,6 +213,7 @@ func _on_pick(stage_id: String, level_id: String) -> void:
 	_result = done
 	_mode = MODE_RESULT
 	_draw()
+	_tell_milestones(done["gifts"])
 
 
 ## The reading: one card with the tag, what it cost, the room and the six rows, then the tip box.
@@ -329,8 +339,6 @@ func _room_file_row(stage_id: String) -> Dictionary:
 func _doc_row(doc: Dictionary) -> Dictionary:
 	var id := str(doc["doc_id"])
 	var state := RunCodex.codex_state(GameState, id)
-	if state == "sealed":
-		return {"id": id, "node": "Doc_" + id, "title": Text.say("codex.not_found"), "line": str(doc.get("hint", "")), "state": "sealed"}
 	var line := ""
 	match str(doc.get("unlock", "")):
 		"start": line = Text.say("codex.from_start")

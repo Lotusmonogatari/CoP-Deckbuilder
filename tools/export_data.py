@@ -5441,15 +5441,21 @@ def check_accusation_pool(data, report):
             report.error("Claims", f"{cid} text uses {{colleague}} but its Target is '{row.get('target')}'")
         if not text:
             report.warn("Claims", f"{cid} has no Claim (EN) yet: it is not drawn until it has text")
-    # Rules accusation_triggers (temporary, 2026-11-29): "H01:Reputation<5; H06:Reputation<5", each a Hand-made claim and one of the four meters.
+    # Rules accusation_triggers (temporary, 2026-11-29): "H01:Reputation<5; H01>H02", each a Hand-made claim and one of the four meters.
     hand = {str(c.get("claim_id")) for c in data.get("claims", []) if c.get("source") == "Hand-made"}
     metas = {str(r.get("name_en")) for r in data.get("sanban", [])} if isinstance(data.get("sanban"), list) else set()
     trigger_row = (data.get("rules") or {}).get("accusation_triggers")
     trigger_cell = str((trigger_row.get("value") if isinstance(trigger_row, dict) else trigger_row) or "")
     for piece in [p_.strip() for p_ in trigger_cell.split(";") if p_.strip()]:
         m = re.fullmatch(r"([A-Z]\d+):([A-Za-z ]+)<(\d+)", piece)
+        growth = re.fullmatch(r"([A-Z]\d+)\s*>\s*([A-Z]\d+)", piece)
+        if growth:   # an unanswered hand-made Rumor! grows into this hand-made Scandal! (2026-12-25)
+            for cid, kind in ((growth.group(1), "Rumor!"), (growth.group(2), "Scandal!")):
+                if not any(c.get("claim_id") == cid and c.get("source") == "Hand-made" and c.get("kind") == kind and c.get("target") == "Player" for c in data.get("claims", [])):
+                    report.error("Rules accusation_triggers", f"'{piece}': {cid} is not a Hand-made {kind} about the player")
+            continue
         if not m:
-            report.error("Rules accusation_triggers", f"'{piece}' is not claim ID:meter<number")
+            report.error("Rules accusation_triggers", f"'{piece}' is not claim ID:meter<number or Rumor ID>Scandal ID")
         elif m.group(1) not in hand:
             report.error("Rules accusation_triggers", f"{m.group(1)} is not a Claims row with Source Hand-made")
         elif metas and m.group(2).strip() not in metas:

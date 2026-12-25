@@ -109,7 +109,6 @@ static func _add_target_segment_bonus(special_key: String, amount: int, share: f
 	if share >= threshold / 100.0:
 		result["self_plus"] = int(result.get("self_plus", 0)) + amount
 		result["flags"]["special_triggered"] = true
-		result["flags"]["special_bonus"] = amount
 
 
 ## Every other effect, one case per key. Changes `result` in place.
@@ -132,7 +131,6 @@ static func _apply_named(special_key: String, amount: int, share: float, result:
 		"double_if_target_segment_ge_50":
 			# C06: "Gain 4; doubled if Constituents >= 50%."
 			if share >= Levers.num("special_effects_audience_majority_share"):
-				result["flags"]["special_bonus"] = int(result.get("self_plus", 0))
 				result["self_plus"] = int(result.get("self_plus", 0)) * 2
 				result["flags"]["special_triggered"] = true
 
@@ -169,7 +167,6 @@ static func _apply_named(special_key: String, amount: int, share: float, result:
 			if int(context.get("self_gaffe", 0)) == 0:
 				result["self_plus"] = int(result.get("self_plus", 0)) + amount
 				result["flags"]["special_triggered"] = true
-				result["flags"]["special_bonus"] = amount
 
 		"bonus_if_behind":
 			# C33, C53: "+N more if you trail the opponent in support."
@@ -180,7 +177,6 @@ static func _apply_named(special_key: String, amount: int, share: float, result:
 			if int(context.get("player_support", 0)) < int(context.get("opponent_support", 0)):
 				result["self_plus"] = int(result.get("self_plus", 0)) + amount
 				result["flags"]["special_triggered"] = true
-				result["flags"]["special_bonus"] = amount
 
 		"scale_per_20_target_segment":
 			# "+N more to gain for every 20% of the audience (up to +5)."
@@ -192,7 +188,6 @@ static func _apply_named(special_key: String, amount: int, share: float, result:
 			if bonus != 0:
 				result["self_plus"] = int(result.get("self_plus", 0)) + bonus
 				result["flags"]["special_triggered"] = true
-				result["flags"]["special_bonus"] = bonus
 
 		"discount_next_card_this_turn":
 			# C36: "Your next card this turn costs 1 less."

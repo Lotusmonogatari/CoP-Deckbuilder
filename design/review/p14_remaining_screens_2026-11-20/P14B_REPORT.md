@@ -1,5 +1,7 @@
 # P14b: the remaining screens (draft for Cameron, 2026-11-20)
 
+*The pictures (`img/`) were removed on 2026-12-25; they are in git history.*
+
 Branch `panel/p14b-remaining-screens` (from `main` at the merged part one, `ec5f855`). Presentation only: no rule, number, ID or canon changed. Pictures (540 x 1170) are in `img/`: `floor_vote_cards_*`, `B14_staff_assignments_*`, `B13_staff_profile_*`, `B06_deck_*`, `card_offer_*`, `item_sheet_*`, `c3_*` (Travel, party, draft, law, promises), `c4_*` (Appearance, Characters, How to Play, New Game), `c5_level_intro_*`.
 
 ## 1. Executive summary
