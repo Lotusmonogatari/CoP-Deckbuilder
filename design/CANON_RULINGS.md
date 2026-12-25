@@ -384,3 +384,18 @@ A donor group is a group of businesses that gains from a law passed when an alig
 **The motions.** Rono has a bad knee and is on friendly terms with the Japanese minister; Rono and the Government of China exchanged fourteen letters about scallops; the harbormaster of Tomakomai makes haskap jam; one clerk runs the joint office with Peru in Sapporo.
 
 **Yezo today.** The constitution has a stray comma; party leaders are chosen by a few elders in a side room; minimum pay differs across the strait; universities need the ministry's approval to buy equipment; Kunashiri has a lighthouse keeper; the hosts of the Ainu radio hour joke about their age.
+
+## 26. Library pages, places and the Sapporo Stage (Cameron, 2026-12-25)
+
+| Subject | Ruling |
+|---|---|
+| Emergency motions (BI87 to BI98) | Each has a Library page that says which law it ended. No vote influence cues, because a flip cannot happen. Whip lines are optional; the general lines serve |
+| BI51 and BI52 | Each has a law page. LD28 stays as the history of the CPTPP |
+| Place pages | The four districts and 20 landmarks are open in the game. District pages are found through Capital Area lines |
+| Lake Towada | The border between Yezo and Japan crosses the lake |
+| Ishikari Bay New Port | Much of the heating in Sapporo depends on the Yezo Gas terminal there |
+| The Winter Crane (VEN08) | Is a dancer |
+| Akahime (VEN05), Zenbō (VEN04), the Celtic Collective (VEN09) | Musicians. **Not approved:** that Akahime sings, that Zenbō sings, that the Collective plays fiddles |
+| Ainu subjects | Approved: the sturgeon as master of the Ishikari River (the shrine's page), the Ainu-language radio hour live, and upopo singing |
+| Sapporo Stage | The first 12 months only. A yearly festival needs a row for each year |
+| Japanese names of the districts, places and Stage events | The content team's; for Cameron to check |

@@ -72,7 +72,7 @@ Cameron wrote one line for each of eight situations on the coastal shoreline bil
 - **Argue from the bill first.** Lines argue from the bill, the opponents' claims and the player's position. **Invented past (Cameron, 2026-12-17):** a member's own past within the working of this bill (a question put to the Ministry, a meeting in committee) is acceptable, as long as it creates no permanent lore flag (no new named person, place history, vote or event that other content would have to honor). Do not use one skeleton across bills: "I asked my members to ... They came back ready to ..." is retired.
 - **Vague witnesses are allowed (Cameron, 2026-12-23).** A line may point to unnamed people in a large group ("care workers say", "families tell me", "ministry staff", "people outside government"). It may not point to someone from a small, named pool, such as "a minister told me": there are only a handful and each has a name, so the line would be an error. Claude flags any line that might cross that edge for Cameron as it goes. This is not applied retroactively: lines already written stay as they are unless Cameron asks.
 - **Length is uneven on purpose.** About 4 to 30 words; no fixed target. This replaces "about 20 words" in section 1.
-- **Questions: roughly half of the lines, not a hard rule.**
+- **Questions: roughly half of the lines, not a hard rule.** This is for new attack lines; gains and blocks suit statements, and old lines are not rewritten for it (Cameron, 2026-12-25).
 - **Names for people on the other side:** the proponents, the opponents, the sponsors, the member.
 
 ## How often (Cameron, 2026-12-17)
@@ -176,7 +176,7 @@ The suit decides the tactic. Flavor-cue register and floor tactic are the same v
 |-------------------|---------------------------------------------------------------------------------------|--------------------------|
 | Appeal voice      | **Resolved 2026-12-17 (Cameron):** keep “Friends,” (or “Friends and colleagues,”) as the opener, but not on every line; ends on an offer or a bridge | High |
 | Data Driven voice | **Resolved 2026-12-17 (Cameron):** the discussion of stats, metrics, result measurement and how data is being presented | High |
-| Question share    | Roughly half of the lines are questions; not a hard rule (Cameron, 2026-12-17) | High |
+| Question share    | Roughly half of new attack lines are questions; not a hard rule. Gains and blocks suit statements; old lines stay (Cameron, 2026-12-17 and 2026-12-25) | High |
 | Exclamation marks | **Resolved 2026-12-17 (Cameron):** Emotional may use “!”; no other suit | High |
 
 # 4. Stances and speakers

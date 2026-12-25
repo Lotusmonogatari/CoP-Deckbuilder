@@ -27,7 +27,7 @@ func test_every_decided_bill_has_exactly_one_page_with_its_record() -> void:
 		_vote(bill_id, "Yes")
 	for law: Dictionary in GameState.statute_book:
 		var pages := RunCodex.codex_documents(GameState).filter(func(doc: Dictionary) -> bool:
-			return LawRecord.entry_for(doc, GameState.statute_book).get("bill_id", "") == law["bill_id"])
+			return LawRecord.record_for(doc, RunCodex.documents(GameState), GameState.statute_book).get("bill_id", "") == law["bill_id"])
 		assert_eq(pages.size(), 1, str(law["bill_id"]))
 		assert_ne(RunCodex.codex_state(GameState, str(pages[0]["doc_id"])), "sealed", str(law["bill_id"]))
 

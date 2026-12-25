@@ -46,6 +46,18 @@ static func entry_for(doc: Dictionary, book: Array) -> Dictionary:
 	return {}
 
 
+## The entry whose record a page shows. A result can have a law page and a history page (the CPTPP motion, 2026-12-25): the record then goes
+## under the law page only, so the same vote is not told twice. `docs` is the whole Library.
+static func record_for(doc: Dictionary, docs: Array, book: Array) -> Dictionary:
+	if str(doc.get("category", "")) != CATEGORY_PASSED:
+		for other: Variant in Codex.visible(docs):
+			var page := other as Dictionary
+			if str(page.get("category", "")) == CATEGORY_PASSED and str(page.get("unlock", "")) == "law" \
+					and str(page.get("unlock_value", "")).strip_edges() == str(doc.get("unlock_value", "")).strip_edges():
+				return {}
+	return entry_for(doc, book)
+
+
 ## The vote by party as it stood, small enough to save: { party_id: [Aye, Nay, Abstain] }.
 static func party_votes(positions: Array) -> Dictionary:
 	var out := {}

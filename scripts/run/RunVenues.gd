@@ -513,7 +513,8 @@ static func _stage_listen(gs: Node, venue_id: String, activity_id: String, befor
 		hash(seed_text), func(line: Dictionary) -> bool: return _line_speaker_about(gs, line))
 	if line.is_empty():
 		return {"speaker": "", "text": Text.say("stage.nobody_said")}
-	return {"speaker": _venue_speaker(gs, line.get("speaker"), venue_id, "listen|%d|%d" % [venue_today(gs), before]), "text": str(line.get("text", ""))}
+	return {"speaker": _venue_speaker(gs, line.get("speaker"), venue_id, "listen|%d|%d" % [venue_today(gs), before]), "text": str(line.get("text", "")),
+		"unlocked": _line_heard(gs, line)}
 
 
 ## Watch the Performance: who is on stage (drawn if several) and one of their lines; "" when they have none.
@@ -529,7 +530,7 @@ static func _stage_perform(gs: Node, venue_id: String, activity_id: String, befo
 		return AreaCharacters.speakers_of(str(line.get("speaker", "")) if line.get("speaker") != null else "").has(id)
 	var line := OverheardLines.pick(DataDB.venue_lines, venue_row(gs, venue_id), "", venue_context(gs), [], int(DataDB.get_balance("overheard_specific_boost", 5)),
 		hash("%d|%d|perform-line|%s|%d" % [gs.run_seed, venue_today(gs), activity_id, before]), own)
-	return {"speaker": id, "text": str(line.get("text", "")) if not line.is_empty() else ""}
+	return {"speaker": id, "text": str(line.get("text", "")) if not line.is_empty() else "", "unlocked": _line_heard(gs, line)}
 
 
 ## An activity with both Rewards and Or XP gives one of them, drawn from a seed: its rewards, or its XP.
@@ -628,8 +629,6 @@ static func venue_hear_next(gs: Node, venue_id: String) -> Dictionary:
 			"text": str(dry.get("text", Text.say("venue.nothing_new"))), "hint": {}, "last": true, "where": str(activity.get("pool", ""))}
 	var row := VenueLines.find(DataDB.venue_lines, str(next["line_id"]))
 	entry["heard"] = heard + 1
-	if str(row.get("once", "")).strip_edges().to_upper() == "Y":
-		gs.venue_heard_once[str(row.get("line_id", ""))] = true
 	var hint: Dictionary = next.get("hint", {})
 	var text := str(row.get("text", ""))
 	if not hint.is_empty():
@@ -637,16 +636,24 @@ static func venue_hear_next(gs: Node, venue_id: String) -> Dictionary:
 		gs.held_tips = RhetoricTips.add(gs.held_tips, RhetoricTips.make(hint, str(activity.get("pool", "")), venue_today(gs)),
 			int(DataDB.get_rule("tips_max_held", 10)))
 	var raw_speaker: Variant = row.get("speaker")
-	# A line may add a document to the Codex (its Unlocks Doc, P18): the title is told once, under the line.
-	var unlocked_title := ""
-	var unlocks: Variant = row.get("unlocks_doc")
-	if unlocks != null and not str(unlocks).strip_edges().is_empty() and RunCodex.codex_find(gs, str(unlocks)):
-		unlocked_title = str(RunCodex._library_document(gs, str(unlocks)).get("title", ""))
+	var unlocked_title := _line_heard(gs, row)
 	return {"ok": true, "number": heard + 1, "limit": venue_limit(gs), "kind": "hint" if not hint.is_empty() else str(row.get("topic", "")),
 		"speaker": _venue_speaker(gs, raw_speaker, venue_id, str(row.get("line_id", ""))), "text": text, "hint": hint, "unlocked": unlocked_title,
 		# After the last dealt line the dry line follows (Keep listening stays live for it); with no dry line, this one is the last.
 		"last": VenueLines.next_dealt(entry["dealt"] as Array, heard + 1, venue_limit(gs)).is_empty() \
 			and VenueLines.dry_line(DataDB.venue_lines, venue_context(gs), 0).is_empty(), "where": str(activity.get("pool", ""))}
+
+
+## Every way of hearing a line comes here (a venue's own set, a line overheard on the way in, Sit and Listen, a performer's line). A line marked
+## Once is kept from coming back, and a line may add a document to the Library (its Unlocks Doc, P18): returns that document's title, told
+## once under the line, or "" when the line opens nothing or the page was found before. Until 2026-12-25 only a venue's own set opened pages.
+static func _line_heard(gs: Node, line: Dictionary) -> String:
+	if str(line.get("once", "")).strip_edges().to_upper() == "Y":
+		gs.venue_heard_once[str(line.get("line_id", ""))] = true
+	var unlocks: Variant = line.get("unlocks_doc")
+	if unlocks == null or str(unlocks).strip_edges().is_empty() or not RunCodex.codex_find(gs, str(unlocks)):
+		return ""
+	return str(RunCodex._library_document(gs, str(unlocks)).get("title", ""))
 
 
 ## True when the venue's visit starts with a choice of seat and meal (it has Venue Choices seat rows).
@@ -829,7 +836,7 @@ static func _give_choice_tip(gs: Node, kind: String, party_name: String, seed_va
 
 
 ## Counts a move to a place (`screen` is "" or "tracks") and, when a line is due, returns it: {"line": the row, "speaker": the speaker ID or "",
-## "text"}; {} when no line comes up. The wait is the Balance pace (or the place's own) with its wobble, seeded by the run and the number of
+## "text", "unlocked": the title of a Library page it opened, or ""}; {} when no line comes up. The wait is the Balance pace (or the place's own) with its wobble, seeded by the run and the number of
 ## lines so far, so a reload never changes it. A place with no fitting line keeps counting until one fits.
 static func overheard_on_move(gs: Node, venue_id: String, screen: String = "") -> Dictionary:
 	var venue := venue_row(gs, venue_id)
@@ -847,10 +854,9 @@ static func overheard_on_move(gs: Node, venue_id: String, screen: String = "") -
 	gs.overheard_moves = 0
 	gs.overheard_fired += 1
 	gs.overheard_recent = OverheardLines.with_recent(gs.overheard_recent, str(line.get("line_id", "")), int(DataDB.get_balance("overheard_no_repeat", 4)))
-	if str(line.get("once", "")).strip_edges().to_upper() == "Y":
-		gs.venue_heard_once[str(line.get("line_id", ""))] = true
 	var raw_speaker: Variant = line.get("speaker")
-	return {"line": line, "speaker": _venue_speaker(gs, raw_speaker, venue_id, "overheard|%d" % gs.overheard_fired), "text": str(line.get("text", ""))}
+	return {"line": line, "speaker": _venue_speaker(gs, raw_speaker, venue_id, "overheard|%d" % gs.overheard_fired), "text": str(line.get("text", "")),
+		"unlocked": _line_heard(gs, line)}
 
 
 ## A venue line's speaker ID: the row's own, or, for the word `area`, someone from the venue's pool (its zone's people plus the VEN people

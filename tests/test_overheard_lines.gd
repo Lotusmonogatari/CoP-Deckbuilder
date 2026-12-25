@@ -137,6 +137,20 @@ func test_a_line_comes_up_on_the_nth_move_and_the_count_starts_again() -> void:
 	assert_true(RunVenues.overheard_on_move(GameState, "VN01").is_empty())
 
 
+func test_an_overheard_line_opens_its_library_page_once() -> void:
+	# Until 2026-12-25 only lines heard at the Cafeteria and the Gardens opened a page, so the pages that only an overheard line opens were lost.
+	var pages := DataDB.library_documents.filter(func(doc: Dictionary) -> bool: return str(doc.get("unlock", "")) == "line" and not Codex.is_draft(doc))
+	assert_false(pages.is_empty(), "the workbook has pages that a line opens")
+	if pages.is_empty():
+		return
+	var page: Dictionary = pages[0]
+	_run_with([_line("a", "Capitol Building", {"unlocks_doc": page["doc_id"]})], 1, 0)
+	var first := RunVenues.overheard_on_move(GameState, "VN01")
+	assert_eq(str(first["unlocked"]), str(page["title"]), "the page's title is told under the line")
+	assert_true(GameState.codex_found.has(str(page["doc_id"])), "the page is in the Library")
+	assert_eq(str(RunVenues.overheard_on_move(GameState, "VN01")["unlocked"]), "", "a page found before is not told again")
+
+
 func test_a_place_with_no_fitting_line_keeps_counting_until_one_fits() -> void:
 	_run_with([_line("a", "Capital Area")], 2, 0)
 	for _move in range(5):

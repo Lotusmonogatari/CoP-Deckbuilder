@@ -4728,3 +4728,22 @@ The exporter no longer counts a follow-up as a price when it looks for a choice 
 
 - **Places.** The Library accepts pages with Category `place` and shows them under their own heading (Text `codex.category_place`). There are no pages yet, so players see no change: a heading appears only once a page is found. How to write one: `design/CONTENT_GUIDE.md`, after "Library Documents".
 - **"Friends,".** `VOICE_AND_TONE_GUIDE.md`, `FLOOR_DEBATE_VOICE.md` and `NEW_CHAT_STARTUP.md` still said every Appeal line opens "Friends,". They now follow the 2026-12-17 ruling: most lines, not all. No line in the game changed.
+
+## Library pages, places and the first year of the Sapporo Stage (2026-12-25, Cameron)
+
+From `CoP_Library_and_Stage.xlsx` (`tools/workbook/archive/library_stage_import_2026-12-25.py`). Rulings: `design/CANON_RULINGS.md` section 26.
+
+| Part | What came in |
+|---|---|
+| Law pages | The twelve emergency motions (LD302 to LD313), the CPTPP amendment and the CPTPP motion (LD314, LD315) |
+| Places | Four districts and 20 landmarks (LD316 to LD339), each opened by one overheard line (VL3478 to VL3501) |
+| Sapporo Stage | 41 events from 18.10.05 to 19.09.24 (SE02 to SE42) |
+
+**Fixed on the way**
+
+- **Overheard lines never opened a Library page.** Only lines heard at the Cafeteria and the Gardens did, so 42 pages already in the game could not be found (Yaerou Hall, the profiles of ministers, the lists of past ministers, the old parties), and none of the new places could. Every way of hearing a line now goes through one function (`RunVenues._line_heard`), Sit and Listen at the Stage included.
+- A line marked Once and heard at Sit and Listen no longer comes back.
+- LD01 and LD03 ("Placeholder text.") had lost their DRAFT note in a merge on 2026-12-09 and showed to players. They are hidden again.
+- When a result has a law page and a history page (the CPTPP motion), the record of the vote shows under the law page only.
+- A performer with no line of their own (the Winter Crane) no longer shows an empty pair of quotation marks.
+- Changed in the content: SE27 is read on 19.05.01 itself, so its new era "began" at midnight; Ume Oho's line about the Winter Crane's performance (VL1054) is heard in winter only.

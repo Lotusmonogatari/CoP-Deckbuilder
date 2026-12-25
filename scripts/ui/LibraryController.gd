@@ -428,7 +428,7 @@ func _document_doc(doc_id: String) -> Dictionary:
 	if poster != null:
 		result["extra"] = poster
 	# A law's page carries the record of its vote (2026-12-24); a page the Library makes itself sums the bill up above it.
-	var law := LawRecord.entry_for(doc, GameState.statute_book)
+	var law := LawRecord.record_for(doc, RunCodex.documents(GameState), GameState.statute_book)
 	if not law.is_empty() and poster == null:
 		var bill: Dictionary = DataDB.floor_votes.get(str(law["bill_id"]), {})
 		if bool(law.get("amended", false)):

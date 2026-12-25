@@ -101,6 +101,20 @@ func test_sit_and_listen_takes_an_hour_three_times_a_day_and_draws_a_line() -> v
 	assert_true(bool(RunVenues.venue_activity(GameState, "VA05").get("per_day") == 3))
 
 
+func test_sit_and_listen_opens_a_page_and_keeps_a_once_line_from_coming_back() -> void:
+	_fresh_run()
+	var real_lines: Array = DataDB.venue_lines
+	var pages := DataDB.library_documents.filter(func(doc: Dictionary) -> bool: return str(doc.get("unlock", "")) == "line" and not Codex.is_draft(doc))
+	var page: Dictionary = pages[0]
+	DataDB.venue_lines = [{"line_id": "VLT", "pool": "overheard", "where": "VN05", "speaker": null, "text": "A line.", "once": "Y", "unlocks_doc": page["doc_id"]}]
+	var first := RunVenues._stage_listen(GameState, "VN05", "VA05", 0)
+	var second := RunVenues._stage_listen(GameState, "VN05", "VA05", 1)
+	DataDB.venue_lines = real_lines
+	assert_eq(str(first["unlocked"]), str(page["title"]), "the page's title is told")
+	assert_true(GameState.codex_found.has(str(page["doc_id"])), "the page is in the Library")
+	assert_eq(str(second["text"]), Text.say("stage.nobody_said"), "a line marked Once is not heard twice")
+
+
 func test_sit_and_listen_never_picks_a_performer_who_is_not_about() -> void:
 	_fresh_run()
 	DataDB.stage_events = []

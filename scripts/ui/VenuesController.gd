@@ -488,7 +488,7 @@ func _on_do_activity(activity_id: String) -> void:
 		# person's card is gone (a tester's note, 2026-11-30), not in the person's card.
 		_pending_gifts = (done["gifts"] as Array).duplicate()
 		_show_heard(venue_id, {"ok": true, "kind": "overheard", "speaker": str(heard.get("speaker", "")), "text": str(heard.get("text", "")), "hint": {},
-			"unlocked": "", "last": true, "where": ""}, true, Text.say("stage.back"), extra)
+			"unlocked": str(heard.get("unlocked", "")), "last": true, "where": ""}, true, Text.say("stage.back"), extra)
 		return
 	_result_venue = venue_id
 	if str(activity.get("kind", "")) == "shop":   # the browsing is told first, then what is for sale
@@ -636,7 +636,7 @@ func _go_to(venue_id: String, screen: String) -> void:
 		return
 	_continue_to = {"venue": venue_id, "screen": screen}
 	_show_heard(venue_id, {"ok": true, "kind": "overheard", "speaker": str(heard["speaker"]), "text": str(heard["text"]), "hint": {},
-		"unlocked": "", "last": true, "where": ""}, true)
+		"unlocked": str(heard["unlocked"]), "last": true, "where": ""}, true)
 
 
 func _enter_place(venue_id: String, screen: String) -> void:
@@ -741,7 +741,9 @@ func _show_heard(venue_id: String, heard: Dictionary, overheard: bool = false, c
 	var has_figure := not speaker.is_empty() and speaker != CampaignMoments.COLLEAGUE and not ArtLoader.character_path(speaker).is_empty()
 	var body: Array[Control] = []
 	# No automatic "You overhear ..." lead (Cameron, 2026-11-23): a line that wants it says so in its own words.
-	body.append(VenueViews.speaker_row(str(heard["text"]), speaker, "", not has_figure, not has_figure))
+	# A performer with no line of their own (the Winter Crane dances) stands there without an empty pair of quotation marks.
+	if not str(heard["text"]).is_empty():
+		body.append(VenueViews.speaker_row(str(heard["text"]), speaker, "", not has_figure, not has_figure))
 	var hint: Dictionary = heard.get("hint", {})
 	if not hint.is_empty():
 		body.append(VenueViews.tip_box(hint, pool))
