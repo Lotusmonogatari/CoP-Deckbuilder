@@ -544,5 +544,18 @@
     "options": "claim ID:meter<number, or Rumor ID>Scandal ID (an unanswered Rumor! grows into that Scandal!), separated by semicolons",
     "question": "Which hand-made Rumor! or Scandal! claims fire by themselves when a meter is under a number at a week's end?",
     "notes": "H01 and H06 by Reputation (Cameron, 2026-11-29). H05 by Constituency support and H01>H02 added 2026-12-25; the number 10 is Claude's default, for Cameron to change. A claim fires again only after claim_repeat_weeks."
+  },
+  "city_battle_figures": {
+    "value": "chest_up",
+    "options": [
+      "chest_up",
+      "full"
+    ],
+    "question": "In a battle abroad, how are the two people drawn over the city's room?",
+    "means": {
+      "chest_up": "Large, from the chest up, with the speech box over their lower half (the mockup).",
+      "full": "Whole figures, head to foot, standing in the room."
+    },
+    "notes": "City looks abroad (2026-12-25). Cameron wants to try both with the real character art."
   }
 }

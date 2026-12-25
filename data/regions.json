@@ -7,7 +7,11 @@
     "ticket_item": "SH51",
     "zone": "Tokyo",
     "active": "Yes",
-    "tickets_from": "18.11.12"
+    "tickets_from": "18.11.12",
+    "look": "city_tokyo",
+    "hall_picture": "CITY_TOKYO_HALL",
+    "media_picture": "CITY_TOKYO_MEDIA",
+    "caucus_picture": "CITY_TOKYO_CAUCUS"
   },
   {
     "region_id": "RG02",
@@ -17,7 +21,11 @@
     "ticket_item": "SH52",
     "zone": "Washington, D.C.",
     "active": "Yes",
-    "tickets_from": "18.11.26"
+    "tickets_from": "18.11.26",
+    "look": null,
+    "hall_picture": null,
+    "media_picture": null,
+    "caucus_picture": null
   },
   {
     "region_id": "RG03",
@@ -27,7 +35,11 @@
     "ticket_item": "SH53",
     "zone": "Lima",
     "active": "Yes",
-    "tickets_from": "18.12.10"
+    "tickets_from": "18.12.10",
+    "look": null,
+    "hall_picture": null,
+    "media_picture": null,
+    "caucus_picture": null
   },
   {
     "region_id": "RG04",
@@ -37,7 +49,11 @@
     "ticket_item": "SH54",
     "zone": "Rome",
     "active": "Yes",
-    "tickets_from": "19.01.07"
+    "tickets_from": "19.01.07",
+    "look": null,
+    "hall_picture": null,
+    "media_picture": null,
+    "caucus_picture": null
   },
   {
     "region_id": "RG05",
@@ -47,7 +63,11 @@
     "ticket_item": "SH55",
     "zone": "Beijing",
     "active": "Yes",
-    "tickets_from": "19.01.21"
+    "tickets_from": "19.01.21",
+    "look": null,
+    "hall_picture": null,
+    "media_picture": null,
+    "caucus_picture": null
   },
   {
     "region_id": "RG06",
@@ -57,6 +77,10 @@
     "ticket_item": "SH56",
     "zone": "Singapore",
     "active": "Yes",
-    "tickets_from": "18.12.24"
+    "tickets_from": "18.12.24",
+    "look": null,
+    "hall_picture": null,
+    "media_picture": null,
+    "caucus_picture": null
   }
 ]

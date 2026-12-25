@@ -157,7 +157,7 @@ SHEETS = {
     # to; a bar is one country's meter; Region Bars says which bars a landing in a region opens. Rows whose Active cell does not start
     # with Yes are prepared for later and never reach the player. Checked by check_alignment_bars().
     "Regions": {
-        "out": "regions.json", "key": "region_id", "id_pattern": r"^RG\d+$", "optional_sheet": True, "optional": ["Note", "Tickets From"],
+        "out": "regions.json", "key": "region_id", "id_pattern": r"^RG\d+$", "optional_sheet": True, "optional": ["Note", "Tickets From", "Look", "Hall Picture", "Media Picture", "Caucus Picture"],
         "columns": [
             ("Region ID", "region_id", "id"),
             ("City", "city", "str"),
@@ -167,6 +167,12 @@ SHEETS = {
             ("Zone", "zone", "str"),
             ("Active", "active", "str"),
             ("Tickets From", "tickets_from", "str"),   # the first day the city's tickets are sold, YY.MM.DD
+            # The city's own look (2026-12-25, Cameron): a style in the UI Styles tab that replaces the player's while they are there, and the
+            # three pictures every room in that city is held in. Blank keeps the player's own look and the usual rooms.
+            ("Look", "look", "str"),
+            ("Hall Picture", "hall_picture", "str"),
+            ("Media Picture", "media_picture", "str"),
+            ("Caucus Picture", "caucus_picture", "str"),
         ],
     },
     "Bars": {
@@ -6744,12 +6750,45 @@ def fold_questions(data, report):
     data.pop("question_themes", None)
 
 
+# What a city's look must say for itself (2026-12-25); anything else it leaves out is Living Office's.
+CITY_TOKENS = {
+    "colour": ["ground", "panel", "ink_on_dark", "paper", "ink_on_paper", "ink_quiet", "brief_ground", "brief_on_ground", "brief_on_ground_muted", "brief_card", "brief_ink",
+               "brief_muted", "brief_tile", "brief_accent", "brief_on_accent", "brief_hot", "frame_up", "frame_down", "line_a", "glow_a", "fill_a", "line_b", "glow_b", "fill_b",
+               "quiet_fill", "quiet_edge", "label", "label_b", "title", "title_glow", "sign", "sign_glow", "button", "button_ink", "button_glow", "button_two", "button_two_ink",
+               "energy_on", "energy_off", "bar_player", "bar_undecided", "bar_opponent", "intent", "intent_ink"],
+    "font": ["display", "body", "strong", "sign"], "shape": ["frame", "energy", "line_px", "glow_px"], "art": ["ground", "map", "window", "sign"]}
+
+
+def check_city_looks(data, report, city_styles):
+    """Every look a region names carries the tokens the city screens draw with, its fonts are in assets/fonts/city, and its rooms are named."""
+    for region in data.get("regions", []):
+        look = region.get("look")
+        if not look:
+            continue
+        where = f"Regions {region.get('region_id')}"
+        if not str(look).startswith("city_"):
+            report.error(where, f"Look '{look}' must start with city_ (the game reads what it leaves out from Living Office)")
+        for column in ("hall_picture", "media_picture", "caucus_picture"):
+            if not region.get(column):
+                report.error(where, f"has a Look but no {column.replace('_', ' ').title()}")
+        rows = {(str(r.get("group")), str(r.get("token"))): str(r.get("value") or "") for r in data.get("ui_styles", []) if r.get("style") == look}
+        for group, tokens in CITY_TOKENS.items():
+            for token in tokens:
+                if (group, token) not in rows:
+                    report.error("UI Styles", f"{look} lacks the {group} token '{token}'")
+        for (group, token), value in rows.items():
+            if group == "font" and not (REPO_ROOT / "assets/fonts/city" / f"{value}.ttf").exists():
+                report.error("UI Styles", f"{look}: the font '{value}' ({token}) has no file in assets/fonts/city")
+
+
 def check_ui_styles(data, report):
     """UI Styles (2026-11-17): known styles, colours that are hex, one row per token,
     and every UI Style a package names must be a style with tokens."""
     # The two campaign skins (P22, 2026-11-26) are styles with tokens but never a choice: no package carries them and the player cannot pick them.
     campaign_styles = {"campaign_samurai", "campaign_gladiator"}
-    styles = {"living_office", "broadcast", "woodblock", "shared"} | campaign_styles
+    # A city's look (2026-12-25) is named by a row of the Regions tab, and like a campaign skin it is never a package.
+    city_styles = {str(r.get("look")) for r in data.get("regions", []) if r.get("look")}
+    styles = {"living_office", "broadcast", "woodblock", "shared"} | campaign_styles | city_styles
     seen = set()
     for row in data.get("ui_styles", []):
         tid = row.get("token_id")
@@ -6764,7 +6803,7 @@ def check_ui_styles(data, report):
             report.error("UI Styles", f"{tid}: colour '{value}' must be #RRGGBB or 'party colour'")
     for package in data.get("cosmetic_packages", []):
         style = package.get("ui_style")
-        if style not in (None, "") and style not in styles - {"shared"} - campaign_styles:
+        if style not in (None, "") and style not in styles - {"shared"} - campaign_styles - city_styles:
             report.error("Cosmetic Packages", f"{package.get('package_id')}: UI Style '{style}' must be living_office, broadcast or woodblock")
     # Each campaign skin carries every token of the design spec (P22): colours are #RRGGBB, the party family names real colour tokens.
     required = {
@@ -6782,13 +6821,14 @@ def check_ui_styles(data, report):
         for token in carried_tokens.get(("party", "accent_family"), "").split(";"):
             if token and ("colour", token) not in carried_tokens:
                 report.error("UI Styles", f"{campaign}: the party accent family names '{token}', which is not one of its colour tokens")
+    check_city_looks(data, report, city_styles)
     # Every style is a package now (2026-11-21): the default is the Rules tab's default_ui_style, and each style has exactly one.
     carried = [str(p.get("ui_style")) for p in data.get("cosmetic_packages", []) if p.get("ui_style")]
-    for style in sorted(styles - {"shared"} - campaign_styles):
+    for style in sorted(styles - {"shared"} - campaign_styles - city_styles):
         if carried.count(style) != 1:
             report.error("Cosmetic Packages", f"UI style '{style}' must be carried by exactly one package; it is carried by {carried.count(style)}")
     default_style = (data.get("rules") or {}).get("default_ui_style")
-    if default_style not in styles - {"shared"} - campaign_styles:
+    if default_style not in styles - {"shared"} - campaign_styles - city_styles:
         report.error("Rules", f"default_ui_style '{default_style}' must be living_office, broadcast or woodblock")
 
 
