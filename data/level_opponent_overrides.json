@@ -155,6 +155,116 @@
       "level_id": "LV267",
       "slot": 2,
       "opp_id": "OP165"
+    },
+    {
+      "level_id": "LV218",
+      "slot": 1,
+      "opp_id": "OP160"
+    },
+    {
+      "level_id": "LV218",
+      "slot": 2,
+      "opp_id": "OP160"
+    },
+    {
+      "level_id": "LV219",
+      "slot": 1,
+      "opp_id": "OP160"
+    },
+    {
+      "level_id": "LV219",
+      "slot": 2,
+      "opp_id": "OP99"
+    },
+    {
+      "level_id": "LV221",
+      "slot": 1,
+      "opp_id": "OP160"
+    },
+    {
+      "level_id": "LV221",
+      "slot": 2,
+      "opp_id": "OP81"
+    },
+    {
+      "level_id": "LV222",
+      "slot": 2,
+      "opp_id": "OP160"
+    },
+    {
+      "level_id": "LV223",
+      "slot": 2,
+      "opp_id": "OP160"
+    },
+    {
+      "level_id": "LV224",
+      "slot": 1,
+      "opp_id": "OP160"
+    },
+    {
+      "level_id": "LV224",
+      "slot": 2,
+      "opp_id": "OP55"
+    },
+    {
+      "level_id": "LV225",
+      "slot": 1,
+      "opp_id": "OP160"
+    },
+    {
+      "level_id": "LV226",
+      "slot": 1,
+      "opp_id": "OP160"
+    },
+    {
+      "level_id": "LV226",
+      "slot": 2,
+      "opp_id": "OP160"
+    },
+    {
+      "level_id": "LV227",
+      "slot": 1,
+      "opp_id": "OP160"
+    },
+    {
+      "level_id": "LV228",
+      "slot": 2,
+      "opp_id": "OP160"
+    },
+    {
+      "level_id": "LV229",
+      "slot": 1,
+      "opp_id": "OP160"
+    },
+    {
+      "level_id": "LV229",
+      "slot": 2,
+      "opp_id": "OP94"
+    },
+    {
+      "level_id": "LV230",
+      "slot": 1,
+      "opp_id": "OP160"
+    },
+    {
+      "level_id": "LV230",
+      "slot": 2,
+      "opp_id": "OP160"
+    },
+    {
+      "level_id": "LV231",
+      "slot": 2,
+      "opp_id": "OP160"
+    },
+    {
+      "level_id": "LV232",
+      "slot": 1,
+      "opp_id": "OP160"
+    },
+    {
+      "level_id": "LV232",
+      "slot": 2,
+      "opp_id": "OP31"
     }
   ]
 }

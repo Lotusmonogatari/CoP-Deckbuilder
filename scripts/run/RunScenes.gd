@@ -13,6 +13,20 @@ static func get_event(gs: Node, event_id: String) -> Dictionary:
 	return {}
 
 
+## The Decision! scenes of the player's own protagonist: every row but those another protagonist's trips own (the Protagonist column, 2026-12-25).
+static func scenes(gs: Node) -> Array:
+	return DataDB.decision_scenes.filter(func(scene: Dictionary) -> bool: return DecisionScenes.is_for(scene, gs.protagonist_id))
+
+
+## The scene that would meet the player on landing in `city` today, or {}: theirs, not answered yet, and inside its event's dates.
+static func landing_scene(gs: Node, city: String) -> Dictionary:
+	var today := WeekCalendar.today_number(gs.calendar, RunCalendar.calendar_config(gs))
+	for scene: Dictionary in DecisionScenes.landing_scenes(scenes(gs), gs.decision_log, city):
+		if DateWindow.open_on(get_event(gs, str(scene.get("event_id", ""))).get("activation_duration"), today):
+			return scene
+	return {}
+
+
 ## The dated event due today, as an Event ID; "" when none is. It stays due
 ## until the player has made its choice.
 static func due_dated_event(gs: Node) -> String:
@@ -27,12 +41,12 @@ static func due_dated_event(gs: Node) -> String:
 		if RunTrips.can_reach(gs, RunEvents.event_office(gs, event)):   # on a trip, home waits; at home, a scene abroad waits
 			return str(event.get("event_id", ""))
 	# The scene that meets the player on the first landing in a city (2026-12-24).
-	var landing := DecisionScenes.landing_scene(DataDB.decision_scenes, gs.decision_log, gs.office_location)
+	var landing := landing_scene(gs, gs.office_location)
 	if not landing.is_empty():
 		return str(landing.get("event_id", ""))
 	# A Decision! follow-up whose Delay has run out comes next (Mandatory: it opens by itself). One waits while what its earlier
 	# scene started (a whip fight, a vote) has not been played yet, and a whip scene for a party with no line never opens (P15).
-	for scene: Dictionary in DecisionScenes.due_follow_ups(DataDB.decision_scenes, gs.decision_log, today, RunCampaign.challenge_outcomes(gs), RunStance.law_facts(gs)):
+	for scene: Dictionary in DecisionScenes.due_follow_ups(scenes(gs), gs.decision_log, today, RunCampaign.challenge_outcomes(gs), RunStance.law_facts(gs)):
 		if _scene_waits_for_activation(gs, str(scene.get("follows", ""))) or not RunTrips.can_reach(gs, DecisionScenes.office(scene)):
 			continue
 		if not DateWindow.open_on(get_event(gs, str(scene.get("event_id", ""))).get("activation_duration"), today):
@@ -151,7 +165,8 @@ static func _start_scene_activations(gs: Node, scene: Dictionary, letter: String
 		var id := str(entry["id"])
 		match kind:
 			DecisionScenes.KIND_UNLOCK:
-				if not gs.discovered_levels.has(id):
+				# One invitation may open each protagonist's own levels: only the player's are opened, and named.
+				if not gs.discovered_levels.has(id) and RunLevel.level_is_for_player(gs, DataDB.get_level(id)):
 					gs.discovered_levels.append(id)
 					lines.append(Text.say("event.level_revealed", {"name": str(DataDB.get_level(id).get("description", id))}))
 			DecisionScenes.KIND_EVENT:
@@ -271,7 +286,7 @@ static func optional_scene_refusal(gs: Node, event_id: String) -> String:
 static func apply_scene_lapses(gs: Node) -> Array:
 	var today := WeekCalendar.today_number(gs.calendar, RunCalendar.calendar_config(gs))
 	var told: Array = []
-	for scene: Dictionary in DecisionScenes.lapsed(DataDB.decision_scenes, gs.decision_log, today):
+	for scene: Dictionary in DecisionScenes.lapsed(scenes(gs), gs.decision_log, today):
 		if Offices.is_abroad(DecisionScenes.office(scene)) and not RunTrips.can_reach(gs, DecisionScenes.office(scene)):
 			continue   # a scene abroad the player was not there for costs them nothing
 		var event_id := str(scene.get("event_id", ""))

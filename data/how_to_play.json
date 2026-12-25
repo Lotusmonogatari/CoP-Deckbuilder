@@ -515,5 +515,38 @@
     "screenshot": null,
     "caption": null,
     "video": null
+  },
+  {
+    "entry_id": "HT48",
+    "order": 195.0,
+    "group": "International",
+    "heading_en": "International alignment",
+    "heading_jp": null,
+    "body_en": "Each country has a bar from 0 to 100. It drifts a little every week, jumps with the news and moves with what you say and do there. Tap a bar to see why it moved.",
+    "screenshot": null,
+    "caption": null,
+    "video": null
+  },
+  {
+    "entry_id": "HT49",
+    "order": 196.0,
+    "group": "International",
+    "heading_en": "What your party wants",
+    "heading_jp": null,
+    "body_en": "Your party would like each bar to sit in a certain range. Once you have visited that country, headquarters sends thanks and Funds at the end of each week in which it does. Organizations have ranges of their own, and some of them disagree with your party.",
+    "screenshot": null,
+    "caption": null,
+    "video": null
+  },
+  {
+    "entry_id": "HT50",
+    "order": 197.0,
+    "group": "International",
+    "heading_en": "Traveling abroad",
+    "heading_jp": null,
+    "body_en": "Your freshman delegation and your committee each pay for one ticket to Tokyo. After that you buy your own, and tickets to five more cities go on sale over the first winter. Flights leave on the weekend, each trip takes one full week, and what you say and do there moves that country's bar.",
+    "screenshot": null,
+    "caption": null,
+    "video": null
   }
 ]

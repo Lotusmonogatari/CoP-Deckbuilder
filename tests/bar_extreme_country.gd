@@ -18,12 +18,18 @@ static func keep() -> Dictionary:
 	for table: String in DATA:
 		kept[table] = DataDB.get(table)
 		DataDB.set(table, DataDB.get(table).duplicate(true))
+	# get_level() hands out the loaded rows and not these copies, so what build() gates is remembered and undone (2026-12-25).
+	kept["gates"] = {}
+	for level: Dictionary in kept["levels"]:
+		kept["gates"][str(level["level_id"])] = level.get("needs_discovery")
 	return kept
 
 
 static func put_back(kept: Dictionary) -> void:
 	for table: String in DATA:
 		DataDB.set(table, kept[table])
+	for id: String in kept["gates"]:
+		DataDB.get_level(id)["needs_discovery"] = kept["gates"][id]
 
 
 ## Returns { "bar", "bill", "topic_level", "bill_level" }.

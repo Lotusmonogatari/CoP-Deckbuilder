@@ -5529,5 +5529,821 @@
     "staff_loyalty_who": null,
     "bar_effects": null,
     "note": "Draft 26.12.23: Contractors and taxpayer groups are relieved, while cleaners and care advocates are let down."
+  },
+  {
+    "law_id": "LW152",
+    "bill_id": "BI75",
+    "outcome": "Passed",
+    "timing": "Once",
+    "effects": [
+      {
+        "target": "BO10",
+        "delta": 2
+      },
+      {
+        "target": "BO09",
+        "delta": 2
+      },
+      {
+        "target": "BO28",
+        "delta": 2
+      },
+      {
+        "target": "BO29",
+        "delta": 1
+      },
+      {
+        "target": "BO05",
+        "delta": -2
+      },
+      {
+        "target": "BO24",
+        "delta": -2
+      },
+      {
+        "target": "BO22",
+        "delta": -2
+      },
+      {
+        "target": "BO15",
+        "delta": -1
+      },
+      {
+        "target": "BO07",
+        "delta": -1
+      }
+    ],
+    "constituency_support": null,
+    "reputation": null,
+    "funds": null,
+    "party_support": null,
+    "xp": null,
+    "campaign_fund": null,
+    "staff_loyalty": null,
+    "staff_loyalty_who": null,
+    "bar_effects": [
+      {
+        "target": "BR01",
+        "delta": -5
+      }
+    ],
+    "note": "Draft 2026-12-24: Growers, labor and the Ainu organizations are pleased, while traders, lenders and veterans who value the tie with Japan are let down."
+  },
+  {
+    "law_id": "LW153",
+    "bill_id": "BI75",
+    "outcome": "Failed",
+    "timing": "Once",
+    "effects": [
+      {
+        "target": "BO10",
+        "delta": -1
+      },
+      {
+        "target": "BO09",
+        "delta": -1
+      },
+      {
+        "target": "BO28",
+        "delta": -1
+      },
+      {
+        "target": "BO29",
+        "delta": -1
+      },
+      {
+        "target": "BO05",
+        "delta": 1
+      },
+      {
+        "target": "BO24",
+        "delta": 1
+      },
+      {
+        "target": "BO22",
+        "delta": 1
+      },
+      {
+        "target": "BO15",
+        "delta": 1
+      },
+      {
+        "target": "BO07",
+        "delta": 1
+      }
+    ],
+    "constituency_support": null,
+    "reputation": null,
+    "funds": null,
+    "party_support": null,
+    "xp": null,
+    "campaign_fund": null,
+    "staff_loyalty": null,
+    "staff_loyalty_who": null,
+    "bar_effects": [
+      {
+        "target": "BR01",
+        "delta": 2
+      }
+    ],
+    "note": "Draft 2026-12-24: Traders, lenders and veterans are relieved, while growers, labor and the Ainu organizations wanted more distance."
+  },
+  {
+    "law_id": "LW154",
+    "bill_id": "BI76",
+    "outcome": "Passed",
+    "timing": "Once",
+    "effects": [
+      {
+        "target": "BO05",
+        "delta": 2
+      },
+      {
+        "target": "BO24",
+        "delta": 1
+      },
+      {
+        "target": "BO15",
+        "delta": 2
+      },
+      {
+        "target": "BO22",
+        "delta": 2
+      },
+      {
+        "target": "BO07",
+        "delta": 2
+      },
+      {
+        "target": "BO28",
+        "delta": -2
+      },
+      {
+        "target": "BO29",
+        "delta": -2
+      },
+      {
+        "target": "BO10",
+        "delta": -2
+      }
+    ],
+    "constituency_support": null,
+    "reputation": null,
+    "funds": null,
+    "party_support": null,
+    "xp": null,
+    "campaign_fund": null,
+    "staff_loyalty": null,
+    "staff_loyalty_who": null,
+    "bar_effects": [
+      {
+        "target": "BR01",
+        "delta": 5
+      }
+    ],
+    "note": "Draft 2026-12-24: Traders, traditionalists, veterans and the fisheries are pleased, while the Ainu organizations and growers fear Yezo is being edited away."
+  },
+  {
+    "law_id": "LW155",
+    "bill_id": "BI76",
+    "outcome": "Failed",
+    "timing": "Once",
+    "effects": [
+      {
+        "target": "BO05",
+        "delta": -1
+      },
+      {
+        "target": "BO24",
+        "delta": -1
+      },
+      {
+        "target": "BO15",
+        "delta": -1
+      },
+      {
+        "target": "BO22",
+        "delta": -1
+      },
+      {
+        "target": "BO07",
+        "delta": -1
+      },
+      {
+        "target": "BO28",
+        "delta": 1
+      },
+      {
+        "target": "BO29",
+        "delta": 1
+      },
+      {
+        "target": "BO10",
+        "delta": 1
+      }
+    ],
+    "constituency_support": null,
+    "reputation": null,
+    "funds": null,
+    "party_support": null,
+    "xp": null,
+    "campaign_fund": null,
+    "staff_loyalty": null,
+    "staff_loyalty_who": null,
+    "bar_effects": [
+      {
+        "target": "BR01",
+        "delta": -2
+      }
+    ],
+    "note": "Draft 2026-12-24: The Ainu organizations and growers are relieved, while traders, traditionalists and veterans are let down."
+  },
+  {
+    "law_id": "LW156",
+    "bill_id": "BI77",
+    "outcome": "Passed",
+    "timing": "Once",
+    "effects": [
+      {
+        "target": "BO15",
+        "delta": 2
+      },
+      {
+        "target": "BO06",
+        "delta": 2
+      },
+      {
+        "target": "BO09",
+        "delta": 1
+      },
+      {
+        "target": "BO22",
+        "delta": -2
+      },
+      {
+        "target": "BO24",
+        "delta": -2
+      },
+      {
+        "target": "BO05",
+        "delta": -2
+      }
+    ],
+    "constituency_support": null,
+    "reputation": null,
+    "funds": null,
+    "party_support": null,
+    "xp": null,
+    "campaign_fund": null,
+    "staff_loyalty": null,
+    "staff_loyalty_who": null,
+    "bar_effects": [
+      {
+        "target": "BR02",
+        "delta": -5
+      }
+    ],
+    "note": "Draft 2026-12-24"
+  },
+  {
+    "law_id": "LW157",
+    "bill_id": "BI77",
+    "outcome": "Failed",
+    "timing": "Once",
+    "effects": [
+      {
+        "target": "BO15",
+        "delta": -1
+      },
+      {
+        "target": "BO06",
+        "delta": -1
+      },
+      {
+        "target": "BO09",
+        "delta": -1
+      },
+      {
+        "target": "BO22",
+        "delta": 1
+      },
+      {
+        "target": "BO24",
+        "delta": 1
+      },
+      {
+        "target": "BO05",
+        "delta": 1
+      }
+    ],
+    "constituency_support": null,
+    "reputation": null,
+    "funds": null,
+    "party_support": null,
+    "xp": null,
+    "campaign_fund": null,
+    "staff_loyalty": null,
+    "staff_loyalty_who": null,
+    "bar_effects": [
+      {
+        "target": "BR02",
+        "delta": 2
+      }
+    ],
+    "note": "Draft 2026-12-24"
+  },
+  {
+    "law_id": "LW158",
+    "bill_id": "BI78",
+    "outcome": "Passed",
+    "timing": "Once",
+    "effects": [
+      {
+        "target": "BO05",
+        "delta": 2
+      },
+      {
+        "target": "BO24",
+        "delta": 2
+      },
+      {
+        "target": "BO22",
+        "delta": 1
+      },
+      {
+        "target": "BO16",
+        "delta": 1
+      },
+      {
+        "target": "BO15",
+        "delta": -2
+      },
+      {
+        "target": "BO26",
+        "delta": -2
+      },
+      {
+        "target": "BO09",
+        "delta": -1
+      }
+    ],
+    "constituency_support": null,
+    "reputation": null,
+    "funds": null,
+    "party_support": null,
+    "xp": null,
+    "campaign_fund": null,
+    "staff_loyalty": null,
+    "staff_loyalty_who": null,
+    "bar_effects": [
+      {
+        "target": "BR02",
+        "delta": 5
+      }
+    ],
+    "note": "Draft 2026-12-24"
+  },
+  {
+    "law_id": "LW159",
+    "bill_id": "BI78",
+    "outcome": "Failed",
+    "timing": "Once",
+    "effects": [
+      {
+        "target": "BO05",
+        "delta": -1
+      },
+      {
+        "target": "BO24",
+        "delta": -1
+      },
+      {
+        "target": "BO22",
+        "delta": -1
+      },
+      {
+        "target": "BO16",
+        "delta": -1
+      },
+      {
+        "target": "BO15",
+        "delta": 1
+      },
+      {
+        "target": "BO26",
+        "delta": 1
+      },
+      {
+        "target": "BO09",
+        "delta": 1
+      }
+    ],
+    "constituency_support": null,
+    "reputation": null,
+    "funds": null,
+    "party_support": null,
+    "xp": null,
+    "campaign_fund": null,
+    "staff_loyalty": null,
+    "staff_loyalty_who": null,
+    "bar_effects": [
+      {
+        "target": "BR02",
+        "delta": -2
+      }
+    ],
+    "note": "Draft 2026-12-24"
+  },
+  {
+    "law_id": "LW160",
+    "bill_id": "BI79",
+    "outcome": "Passed",
+    "timing": "Once",
+    "effects": [
+      {
+        "target": "BO23",
+        "delta": 1
+      },
+      {
+        "target": "BO15",
+        "delta": 1
+      },
+      {
+        "target": "BO10",
+        "delta": 2
+      },
+      {
+        "target": "BO09",
+        "delta": -1
+      },
+      {
+        "target": "BO05",
+        "delta": -2
+      },
+      {
+        "target": "BO27",
+        "delta": -2
+      }
+    ],
+    "constituency_support": null,
+    "reputation": null,
+    "funds": null,
+    "party_support": null,
+    "xp": null,
+    "campaign_fund": null,
+    "staff_loyalty": null,
+    "staff_loyalty_who": null,
+    "bar_effects": [
+      {
+        "target": "BR03",
+        "delta": -5
+      }
+    ],
+    "note": "Draft 2026-12-24"
+  },
+  {
+    "law_id": "LW161",
+    "bill_id": "BI79",
+    "outcome": "Failed",
+    "timing": "Once",
+    "effects": [
+      {
+        "target": "BO23",
+        "delta": -1
+      },
+      {
+        "target": "BO15",
+        "delta": -1
+      },
+      {
+        "target": "BO10",
+        "delta": -1
+      },
+      {
+        "target": "BO09",
+        "delta": 1
+      },
+      {
+        "target": "BO05",
+        "delta": 1
+      },
+      {
+        "target": "BO27",
+        "delta": 1
+      }
+    ],
+    "constituency_support": null,
+    "reputation": null,
+    "funds": null,
+    "party_support": null,
+    "xp": null,
+    "campaign_fund": null,
+    "staff_loyalty": null,
+    "staff_loyalty_who": null,
+    "bar_effects": [
+      {
+        "target": "BR03",
+        "delta": 2
+      }
+    ],
+    "note": "Draft 2026-12-24"
+  },
+  {
+    "law_id": "LW162",
+    "bill_id": "BI80",
+    "outcome": "Passed",
+    "timing": "Once",
+    "effects": [
+      {
+        "target": "BO05",
+        "delta": 2
+      },
+      {
+        "target": "BO09",
+        "delta": 1
+      },
+      {
+        "target": "BO27",
+        "delta": 2
+      },
+      {
+        "target": "BO16",
+        "delta": 1
+      },
+      {
+        "target": "BO10",
+        "delta": -2
+      },
+      {
+        "target": "BO23",
+        "delta": -1
+      },
+      {
+        "target": "BO15",
+        "delta": -1
+      }
+    ],
+    "constituency_support": null,
+    "reputation": null,
+    "funds": null,
+    "party_support": null,
+    "xp": null,
+    "campaign_fund": null,
+    "staff_loyalty": null,
+    "staff_loyalty_who": null,
+    "bar_effects": [
+      {
+        "target": "BR03",
+        "delta": 5
+      }
+    ],
+    "note": "Draft 2026-12-24"
+  },
+  {
+    "law_id": "LW163",
+    "bill_id": "BI80",
+    "outcome": "Failed",
+    "timing": "Once",
+    "effects": [
+      {
+        "target": "BO05",
+        "delta": -1
+      },
+      {
+        "target": "BO09",
+        "delta": -1
+      },
+      {
+        "target": "BO27",
+        "delta": -1
+      },
+      {
+        "target": "BO16",
+        "delta": -1
+      },
+      {
+        "target": "BO10",
+        "delta": 1
+      },
+      {
+        "target": "BO23",
+        "delta": 1
+      },
+      {
+        "target": "BO15",
+        "delta": 1
+      }
+    ],
+    "constituency_support": null,
+    "reputation": null,
+    "funds": null,
+    "party_support": null,
+    "xp": null,
+    "campaign_fund": null,
+    "staff_loyalty": null,
+    "staff_loyalty_who": null,
+    "bar_effects": [
+      {
+        "target": "BR03",
+        "delta": -2
+      }
+    ],
+    "note": "Draft 2026-12-24"
+  },
+  {
+    "law_id": "LW164",
+    "bill_id": "BI81",
+    "outcome": "Passed",
+    "timing": "Once",
+    "effects": [
+      {
+        "target": "BO15",
+        "delta": 2
+      },
+      {
+        "target": "BO25",
+        "delta": 2
+      },
+      {
+        "target": "BO06",
+        "delta": 1
+      },
+      {
+        "target": "BO05",
+        "delta": -2
+      },
+      {
+        "target": "BO16",
+        "delta": -1
+      },
+      {
+        "target": "BO26",
+        "delta": -2
+      }
+    ],
+    "constituency_support": null,
+    "reputation": null,
+    "funds": null,
+    "party_support": null,
+    "xp": null,
+    "campaign_fund": null,
+    "staff_loyalty": null,
+    "staff_loyalty_who": null,
+    "bar_effects": [
+      {
+        "target": "BR04",
+        "delta": -5
+      }
+    ],
+    "note": "Draft 2026-12-24"
+  },
+  {
+    "law_id": "LW165",
+    "bill_id": "BI81",
+    "outcome": "Failed",
+    "timing": "Once",
+    "effects": [
+      {
+        "target": "BO15",
+        "delta": -1
+      },
+      {
+        "target": "BO25",
+        "delta": -1
+      },
+      {
+        "target": "BO06",
+        "delta": -1
+      },
+      {
+        "target": "BO05",
+        "delta": 1
+      },
+      {
+        "target": "BO16",
+        "delta": 1
+      },
+      {
+        "target": "BO26",
+        "delta": 1
+      }
+    ],
+    "constituency_support": null,
+    "reputation": null,
+    "funds": null,
+    "party_support": null,
+    "xp": null,
+    "campaign_fund": null,
+    "staff_loyalty": null,
+    "staff_loyalty_who": null,
+    "bar_effects": [
+      {
+        "target": "BR04",
+        "delta": 2
+      }
+    ],
+    "note": "Draft 2026-12-24"
+  },
+  {
+    "law_id": "LW166",
+    "bill_id": "BI82",
+    "outcome": "Passed",
+    "timing": "Once",
+    "effects": [
+      {
+        "target": "BO05",
+        "delta": 2
+      },
+      {
+        "target": "BO26",
+        "delta": 2
+      },
+      {
+        "target": "BO16",
+        "delta": 1
+      },
+      {
+        "target": "BO21",
+        "delta": 1
+      },
+      {
+        "target": "BO15",
+        "delta": -2
+      },
+      {
+        "target": "BO25",
+        "delta": -2
+      },
+      {
+        "target": "BO23",
+        "delta": -1
+      }
+    ],
+    "constituency_support": null,
+    "reputation": null,
+    "funds": null,
+    "party_support": null,
+    "xp": null,
+    "campaign_fund": null,
+    "staff_loyalty": null,
+    "staff_loyalty_who": null,
+    "bar_effects": [
+      {
+        "target": "BR04",
+        "delta": 5
+      }
+    ],
+    "note": "Draft 2026-12-24"
+  },
+  {
+    "law_id": "LW167",
+    "bill_id": "BI82",
+    "outcome": "Failed",
+    "timing": "Once",
+    "effects": [
+      {
+        "target": "BO05",
+        "delta": -1
+      },
+      {
+        "target": "BO26",
+        "delta": -1
+      },
+      {
+        "target": "BO16",
+        "delta": -1
+      },
+      {
+        "target": "BO21",
+        "delta": -1
+      },
+      {
+        "target": "BO15",
+        "delta": 1
+      },
+      {
+        "target": "BO25",
+        "delta": 1
+      },
+      {
+        "target": "BO23",
+        "delta": 1
+      }
+    ],
+    "constituency_support": null,
+    "reputation": null,
+    "funds": null,
+    "party_support": null,
+    "xp": null,
+    "campaign_fund": null,
+    "staff_loyalty": null,
+    "staff_loyalty_who": null,
+    "bar_effects": [
+      {
+        "target": "BR04",
+        "delta": -2
+      }
+    ],
+    "note": "Draft 2026-12-24"
   }
 ]

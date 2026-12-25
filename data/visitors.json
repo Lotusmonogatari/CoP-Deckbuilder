@@ -43,7 +43,8 @@
       "ST276",
       "ST281",
       "ST282",
-      "ST342"
+      "ST342",
+      "ST761"
     ],
     "reward": [
       {
@@ -113,7 +114,8 @@
       "ST282",
       "ST342",
       "ST409",
-      "ST850"
+      "ST850",
+      "ST765"
     ],
     "reward": [
       {
@@ -254,7 +256,8 @@
       "ST673",
       "ST677",
       "ST810",
-      "ST832"
+      "ST832",
+      "ST761"
     ],
     "reward": [
       {
@@ -326,7 +329,8 @@
       "ST276",
       "ST281",
       "ST282",
-      "ST399"
+      "ST399",
+      "ST770"
     ],
     "reward": [
       {
@@ -537,7 +541,8 @@
       "ST275",
       "ST276",
       "ST281",
-      "ST282"
+      "ST282",
+      "ST838"
     ],
     "reward": [
       {
@@ -608,7 +613,8 @@
       "ST275",
       "ST276",
       "ST281",
-      "ST282"
+      "ST282",
+      "ST802"
     ],
     "reward": [
       {
@@ -751,7 +757,8 @@
       "ST276",
       "ST281",
       "ST282",
-      "ST868"
+      "ST868",
+      "ST806"
     ],
     "reward": [
       {
@@ -898,7 +905,8 @@
       "ST342",
       "ST360",
       "ST371",
-      "ST419"
+      "ST419",
+      "ST806"
     ],
     "reward": [
       {
@@ -1323,7 +1331,8 @@
       "ST281",
       "ST282",
       "ST342",
-      "ST394"
+      "ST394",
+      "ST765"
     ],
     "reward": [
       {
@@ -1395,7 +1404,9 @@
       "ST276",
       "ST281",
       "ST282",
-      "ST832"
+      "ST832",
+      "ST756",
+      "ST820"
     ],
     "reward": [
       {
@@ -2254,7 +2265,8 @@
     "title": "Software Engineer",
     "stages": [
       "ST103",
-      "ST832"
+      "ST832",
+      "ST802"
     ],
     "reward": [
       {
@@ -2360,7 +2372,9 @@
     "title": "Factory Owner",
     "stages": [
       "ST106",
-      "ST810"
+      "ST810",
+      "ST784",
+      "ST806"
     ],
     "reward": [
       {
@@ -2396,7 +2410,8 @@
     "title": "Greenhouse Grower",
     "stages": [
       "ST107",
-      "ST414"
+      "ST414",
+      "ST824"
     ],
     "reward": [
       {
@@ -2434,7 +2449,8 @@
       "ST108",
       "ST342",
       "ST404",
-      "ST850"
+      "ST850",
+      "ST770"
     ],
     "reward": [
       {
@@ -2465,7 +2481,8 @@
     "romaji": "Funakoshi Hideo",
     "title": "Shipyard Welder",
     "stages": [
-      "ST109"
+      "ST109",
+      "ST784"
     ],
     "reward": [
       {
@@ -2537,7 +2554,8 @@
     "title": "Customs Officer",
     "stages": [
       "ST111",
-      "ST850"
+      "ST850",
+      "ST806"
     ],
     "reward": [
       {
@@ -2611,7 +2629,8 @@
       "ST113",
       "ST409",
       "ST608",
-      "ST810"
+      "ST810",
+      "ST788"
     ],
     "reward": [
       {
@@ -2683,7 +2702,8 @@
     "title": "Research Lab Director",
     "stages": [
       "ST115",
-      "ST832"
+      "ST832",
+      "ST806"
     ],
     "reward": [
       {
@@ -2720,7 +2740,8 @@
     "stages": [
       "ST116",
       "ST404",
-      "ST810"
+      "ST810",
+      "ST820"
     ],
     "reward": [
       {
@@ -2756,7 +2777,8 @@
     "title": "New Father",
     "stages": [
       "ST117",
-      "ST665"
+      "ST665",
+      "ST802"
     ],
     "reward": [
       {
@@ -2930,7 +2952,8 @@
     "romaji": "Masanori Atanemat",
     "title": "Turnip Cooperative Advisor",
     "stages": [
-      "ST145"
+      "ST145",
+      "ST770"
     ],
     "reward": [
       {
@@ -3105,7 +3128,8 @@
     "title": "Veterans' Association Representative",
     "stages": [
       "ST193",
-      "ST386"
+      "ST386",
+      "ST802"
     ],
     "reward": [
       {
@@ -3177,7 +3201,9 @@
     "stages": [
       "ST227",
       "ST435",
-      "ST850"
+      "ST850",
+      "ST765",
+      "ST784"
     ],
     "reward": [
       {
@@ -3216,7 +3242,8 @@
       "ST351",
       "ST608",
       "ST669",
-      "ST810"
+      "ST810",
+      "ST765"
     ],
     "reward": [
       {
@@ -3252,7 +3279,8 @@
     "title": "Our Traditional Society Spokesman",
     "stages": [
       "ST253",
-      "ST608"
+      "ST608",
+      "ST784"
     ],
     "reward": [
       {
@@ -3537,7 +3565,9 @@
       "ST275",
       "ST276",
       "ST281",
-      "ST282"
+      "ST282",
+      "ST788",
+      "ST838"
     ],
     "reward": [
       {
@@ -3896,7 +3926,9 @@
       "ST275",
       "ST276",
       "ST281",
-      "ST282"
+      "ST282",
+      "ST756",
+      "ST788"
     ],
     "reward": [
       {
@@ -4041,7 +4073,8 @@
       "ST265",
       "ST266",
       "ST279",
-      "ST280"
+      "ST280",
+      "ST820"
     ],
     "reward": [
       {
@@ -4078,7 +4111,8 @@
       "ST279",
       "ST280",
       "ST351",
-      "ST360"
+      "ST360",
+      "ST761"
     ],
     "reward": [
       {
@@ -4114,7 +4148,9 @@
       "ST266",
       "ST279",
       "ST280",
-      "ST810"
+      "ST810",
+      "ST788",
+      "ST824"
     ],
     "reward": [
       {
@@ -4216,7 +4252,8 @@
       "ST266",
       "ST279",
       "ST280",
-      "ST669"
+      "ST669",
+      "ST784"
     ],
     "reward": [
       {
@@ -4251,7 +4288,8 @@
       "ST265",
       "ST266",
       "ST279",
-      "ST280"
+      "ST280",
+      "ST838"
     ],
     "reward": [
       {
@@ -4357,7 +4395,9 @@
       "ST265",
       "ST266",
       "ST279",
-      "ST280"
+      "ST280",
+      "ST765",
+      "ST770"
     ],
     "reward": [
       {
@@ -4393,7 +4433,8 @@
       "ST266",
       "ST279",
       "ST280",
-      "ST360"
+      "ST360",
+      "ST820"
     ],
     "reward": [
       {
@@ -4428,7 +4469,8 @@
       "ST265",
       "ST266",
       "ST279",
-      "ST280"
+      "ST280",
+      "ST838"
     ],
     "reward": [
       {
@@ -4521,7 +4563,8 @@
     "romaji": "Hayashi Chiyo",
     "title": "Potato Grower",
     "stages": [
-      "ST265"
+      "ST265",
+      "ST770"
     ],
     "reward": [
       {
@@ -4552,7 +4595,8 @@
     "romaji": "Endo Genji",
     "title": "Sake Brewer",
     "stages": [
-      "ST265"
+      "ST265",
+      "ST838"
     ],
     "reward": [
       {
@@ -4585,7 +4629,8 @@
     "stages": [
       "ST265",
       "ST419",
-      "ST850"
+      "ST850",
+      "ST824"
     ],
     "reward": [
       {
@@ -4612,7 +4657,8 @@
     "romaji": "Yoshida Emi",
     "title": "School Lunch Dietitian",
     "stages": [
-      "ST265"
+      "ST265",
+      "ST806"
     ],
     "reward": [
       {
@@ -4674,7 +4720,8 @@
     "romaji": "Nomura Sachiko",
     "title": "Farmers' Market Manager",
     "stages": [
-      "ST265"
+      "ST265",
+      "ST824"
     ],
     "reward": [
       {
@@ -4736,7 +4783,9 @@
     "romaji": "Hasegawa Ryo",
     "title": "Ice Sculptor",
     "stages": [
-      "ST266"
+      "ST266",
+      "ST788",
+      "ST842"
     ],
     "reward": [
       {
@@ -4795,7 +4844,9 @@
     "title": "Village Nurse",
     "stages": [
       "ST266",
-      "ST665"
+      "ST665",
+      "ST756",
+      "ST788"
     ],
     "reward": [
       {
@@ -4827,7 +4878,8 @@
     "title": "Ice Fishing Guide",
     "stages": [
       "ST266",
-      "ST673"
+      "ST673",
+      "ST824"
     ],
     "reward": [
       {
@@ -4858,7 +4910,8 @@
     "romaji": "Fukuda Kunio",
     "title": "Rural Bus Driver",
     "stages": [
-      "ST266"
+      "ST266",
+      "ST761"
     ],
     "reward": [
       {
@@ -4922,7 +4975,8 @@
     "romaji": "Kato Isamu",
     "title": "Hotel Heating Manager",
     "stages": [
-      "ST266"
+      "ST266",
+      "ST842"
     ],
     "reward": [
       {
@@ -4990,7 +5044,9 @@
       "ST277",
       "ST278",
       "ST360",
-      "ST387"
+      "ST387",
+      "ST761",
+      "ST788"
     ],
     "reward": [
       {
@@ -5056,7 +5112,8 @@
     "stages": [
       "ST267",
       "ST277",
-      "ST278"
+      "ST278",
+      "ST802"
     ],
     "reward": [
       {
@@ -5122,7 +5179,8 @@
     "stages": [
       "ST267",
       "ST277",
-      "ST278"
+      "ST278",
+      "ST842"
     ],
     "reward": [
       {
@@ -5156,7 +5214,8 @@
       "ST267",
       "ST277",
       "ST278",
-      "ST387"
+      "ST387",
+      "ST820"
     ],
     "reward": [
       {
@@ -5223,7 +5282,8 @@
       "ST267",
       "ST277",
       "ST278",
-      "ST387"
+      "ST387",
+      "ST838"
     ],
     "reward": [
       {
@@ -5257,7 +5317,8 @@
       "ST267",
       "ST277",
       "ST278",
-      "ST832"
+      "ST832",
+      "ST820"
     ],
     "reward": [
       {
@@ -5324,7 +5385,8 @@
       "ST267",
       "ST277",
       "ST278",
-      "ST387"
+      "ST387",
+      "ST802"
     ],
     "reward": [
       {
@@ -5358,7 +5420,8 @@
       "ST267",
       "ST277",
       "ST278",
-      "ST796"
+      "ST796",
+      "ST784"
     ],
     "reward": [
       {
@@ -5393,7 +5456,9 @@
       "ST277",
       "ST278",
       "ST371",
-      "ST868"
+      "ST868",
+      "ST788",
+      "ST802"
     ],
     "reward": [
       {
@@ -5427,7 +5492,8 @@
       "ST267",
       "ST277",
       "ST278",
-      "ST387"
+      "ST387",
+      "ST820"
     ],
     "reward": [
       {
@@ -5462,7 +5528,8 @@
       "ST283",
       "ST284",
       "ST677",
-      "ST868"
+      "ST868",
+      "ST784"
     ],
     "reward": [
       {
@@ -5495,7 +5562,8 @@
     "stages": [
       "ST268",
       "ST283",
-      "ST284"
+      "ST284",
+      "ST765"
     ],
     "reward": [
       {
@@ -5565,7 +5633,8 @@
       "ST665",
       "ST677",
       "ST796",
-      "ST868"
+      "ST868",
+      "ST824"
     ],
     "reward": [
       {
@@ -5600,7 +5669,8 @@
       "ST283",
       "ST284",
       "ST673",
-      "ST677"
+      "ST677",
+      "ST842"
     ],
     "reward": [
       {
@@ -5666,7 +5736,8 @@
     "stages": [
       "ST268",
       "ST283",
-      "ST284"
+      "ST284",
+      "ST761"
     ],
     "reward": [
       {
@@ -5734,7 +5805,8 @@
       "ST268",
       "ST283",
       "ST284",
-      "ST868"
+      "ST868",
+      "ST842"
     ],
     "reward": [
       {
@@ -5768,7 +5840,8 @@
       "ST268",
       "ST283",
       "ST284",
-      "ST677"
+      "ST677",
+      "ST820"
     ],
     "reward": [
       {
@@ -5935,7 +6008,8 @@
     "stages": [
       "ST269",
       "ST285",
-      "ST286"
+      "ST286",
+      "ST756"
     ],
     "reward": [
       {
@@ -6001,7 +6075,8 @@
     "stages": [
       "ST269",
       "ST285",
-      "ST286"
+      "ST286",
+      "ST806"
     ],
     "reward": [
       {
@@ -6232,7 +6307,8 @@
     "stages": [
       "ST269",
       "ST285",
-      "ST286"
+      "ST286",
+      "ST756"
     ],
     "reward": [
       {
@@ -6266,7 +6342,9 @@
       "ST269",
       "ST285",
       "ST286",
-      "ST351"
+      "ST351",
+      "ST756",
+      "ST824"
     ],
     "reward": [
       {
@@ -6365,7 +6443,8 @@
     "stages": [
       "ST269",
       "ST285",
-      "ST286"
+      "ST286",
+      "ST842"
     ],
     "reward": [
       {
@@ -6432,7 +6511,8 @@
     "stages": [
       "ST270",
       "ST287",
-      "ST288"
+      "ST288",
+      "ST802"
     ],
     "reward": [
       {
@@ -6468,7 +6548,8 @@
       "ST288",
       "ST424",
       "ST435",
-      "ST850"
+      "ST850",
+      "ST784"
     ],
     "reward": [
       {
@@ -6501,7 +6582,8 @@
     "stages": [
       "ST270",
       "ST287",
-      "ST288"
+      "ST288",
+      "ST842"
     ],
     "reward": [
       {
@@ -6534,7 +6616,8 @@
     "stages": [
       "ST270",
       "ST287",
-      "ST288"
+      "ST288",
+      "ST838"
     ],
     "reward": [
       {
@@ -6567,7 +6650,8 @@
     "stages": [
       "ST270",
       "ST287",
-      "ST288"
+      "ST288",
+      "ST770"
     ],
     "reward": [
       {
@@ -6635,7 +6719,8 @@
       "ST287",
       "ST288",
       "ST435",
-      "ST850"
+      "ST850",
+      "ST765"
     ],
     "reward": [
       {
@@ -6668,7 +6753,8 @@
     "stages": [
       "ST270",
       "ST287",
-      "ST288"
+      "ST288",
+      "ST770"
     ],
     "reward": [
       {
@@ -6768,7 +6854,8 @@
     "stages": [
       "ST270",
       "ST287",
-      "ST288"
+      "ST288",
+      "ST838"
     ],
     "reward": [
       {
@@ -6801,7 +6888,8 @@
     "stages": [
       "ST270",
       "ST287",
-      "ST288"
+      "ST288",
+      "ST824"
     ],
     "reward": [
       {
@@ -7135,7 +7223,8 @@
     "stages": [
       "ST270",
       "ST287",
-      "ST288"
+      "ST288",
+      "ST842"
     ],
     "reward": [
       {
@@ -7411,7 +7500,8 @@
       "ST276",
       "ST281",
       "ST282",
-      "ST360"
+      "ST360",
+      "ST806"
     ],
     "reward": [
       {
@@ -7482,7 +7572,8 @@
       "ST351",
       "ST665",
       "ST673",
-      "ST677"
+      "ST677",
+      "ST761"
     ],
     "reward": [
       {
@@ -7963,7 +8054,8 @@
       "ST276",
       "ST281",
       "ST282",
-      "ST365"
+      "ST365",
+      "ST756"
     ],
     "reward": [
       {
@@ -8034,7 +8126,8 @@
       "ST342",
       "ST435",
       "ST608",
-      "ST810"
+      "ST810",
+      "ST765"
     ],
     "reward": [
       {
@@ -8102,7 +8195,8 @@
       "ST276",
       "ST281",
       "ST282",
-      "ST351"
+      "ST351",
+      "ST756"
     ],
     "reward": [
       {
@@ -8239,7 +8333,8 @@
       "ST281",
       "ST282",
       "ST342",
-      "ST435"
+      "ST435",
+      "ST770"
     ],
     "reward": [
       {
@@ -8441,7 +8536,8 @@
       "ST276",
       "ST281",
       "ST282",
-      "ST371"
+      "ST371",
+      "ST761"
     ],
     "reward": [
       {
@@ -10268,6 +10364,33 @@
       }
     ],
     "location": "Singapore",
+    "gender": "F"
+  },
+  {
+    "visitor_id": "VI199",
+    "name_en": "Ayane Kirihara",
+    "name_jp": "桐原彩音",
+    "romaji": "Kirihara Ayane",
+    "title": "Senior Liaison, Government of Japan",
+    "stages": [
+      "ST756",
+      "ST761",
+      "ST765",
+      "ST770"
+    ],
+    "reward": [
+      {
+        "target": "BO17",
+        "delta": 1
+      }
+    ],
+    "penalty": [
+      {
+        "target": "BO17",
+        "delta": -1
+      }
+    ],
+    "location": "Tokyo",
     "gender": "F"
   }
 ]

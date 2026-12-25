@@ -137,7 +137,7 @@ static func tip_targets(gs: Node) -> Dictionary:
 		stage_rows[str(stage_id)] = DataDB.get_stage(str(stage_id))
 	var extra: Array = []
 	var today := venue_today(gs)
-	for scene: Dictionary in DataDB.decision_scenes:
+	for scene: Dictionary in RunScenes.scenes(gs):
 		if gs.decision_log.has(str(scene.get("scene_id", ""))):
 			continue
 		for id: String in DecisionScenes.speaker_ids(scene):

@@ -529,7 +529,7 @@ static func is_level_discovered(gs: Node, level: Dictionary) -> bool:
 
 ## The day a sponsored level's deadline falls, or -1 (see DecisionScenes.level_deadline).
 static func level_deadline_day(gs: Node, level_id: String) -> int:
-	return DecisionScenes.level_deadline(DataDB.decision_scenes, gs.decision_log, level_id, RunCampaign.challenge_outcomes(gs))
+	return DecisionScenes.level_deadline(RunScenes.scenes(gs), gs.decision_log, level_id, RunCampaign.challenge_outcomes(gs))
 
 
 ## The visit in progress, or {} (the dictionary is the level's own, so changes

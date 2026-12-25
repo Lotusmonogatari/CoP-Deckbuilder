@@ -16,7 +16,7 @@ func _ready() -> void:
 func _run() -> void:
 	await _trip(RunTrips.active_regions()[0], false)
 	for region: Dictionary in RunTrips.active_regions():
-		if not DecisionScenes.landing_scene(DataDB.decision_scenes, {}, str(region["zone"])).is_empty():
+		if not RunScenes.landing_scene(GameState, str(region["zone"])).is_empty():
 			OS.unset_environment("COP_NO_RANDOM_EVENTS")   # it also holds back the scenes that open by themselves, and this trip is about one
 			await _trip(region, true)
 			break
@@ -74,7 +74,7 @@ func _trip(region: Dictionary, drag: bool) -> void:
 	if GameState.office_location != str(region["zone"]):
 		_failures.append("boarding did not take the player there")
 	await _click(_visible(office, "NewWeekGo"), "the new week report's button")
-	var scene := DecisionScenes.landing_scene(DataDB.decision_scenes, {}, str(region["zone"]))
+	var scene := RunScenes.landing_scene(GameState, str(region["zone"])) if drag else {}   # held back on the first trip
 	if not scene.is_empty():
 		await _click(_visible(office, "EventChoice_A"), "an answer to the city's story")
 		await _click(_visible(office, "EventContinueButton"), "the story's Continue")

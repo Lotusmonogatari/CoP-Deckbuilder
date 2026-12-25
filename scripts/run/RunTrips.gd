@@ -49,7 +49,7 @@ static func can_reach(gs: Node, tag: Variant) -> bool:
 
 ## The Decision! scenes that can open where the player is.
 static func scenes_in_reach(gs: Node) -> Array:
-	return DataDB.decision_scenes.filter(func(scene: Dictionary) -> bool: return can_reach(gs, DecisionScenes.office(scene)))
+	return RunScenes.scenes(gs).filter(func(scene: Dictionary) -> bool: return can_reach(gs, DecisionScenes.office(scene)))
 
 
 # --- Tickets ------------------------------------------------------------------------------------------------------------------------
@@ -117,7 +117,7 @@ static func needed_at_home(gs: Node) -> Dictionary:
 		if not Offices.is_abroad(RunEvents.event_office(gs, event)) and LawGate.met(event.get("after_law"), laws) \
 				and (scene.is_empty() or DecisionScenes.is_mandatory(scene)):
 			found.append({"title": str(event.get("title", "")), "day": WeekCalendar.parse_date(str(event.get("on_date", "")))})
-	for entry: Dictionary in DecisionClash.mandatory_ahead(DataDB.decision_scenes, gs.decision_log, first):
+	for entry: Dictionary in DecisionClash.mandatory_ahead(RunScenes.scenes(gs), gs.decision_log, first):
 		var scene: Dictionary = entry["scene"]
 		if int(entry["day"]) <= last and DecisionScenes.is_follow_up(scene) and not Offices.is_abroad(DecisionScenes.office(scene)) \
 				and LawGate.met(RunScenes.get_event(gs, str(scene.get("event_id", ""))).get("after_law"), laws) \
@@ -167,7 +167,7 @@ static func warnings(gs: Node) -> Array[String]:
 	for promise: Dictionary in gs.promises:
 		if not Promises.is_vote(promise) and Promises.hours_left(promise, gs.time_units) < away:
 			out.append(Text.say("trip.promise_warning", {"what": RunPromises.promise_what(gs, promise)}))
-	for scene: Dictionary in DataDB.decision_scenes:
+	for scene: Dictionary in RunScenes.scenes(gs):
 		if gs.decision_log.has(str(scene.get("scene_id", ""))) or not DecisionScenes.is_optional(scene) or Offices.is_abroad(DecisionScenes.office(scene)):
 			continue
 		var span: Array = DecisionScenes.window(scene, gs.decision_log)

@@ -28,10 +28,13 @@ const TIER_ZERO_GATED_ON_PURPOSE := ["LV127"]
 
 func _bill_levels_by_tier() -> Dictionary:
 	var by_tier := {}
+	# The laws of a bar's extremes are opened by their folder, so they are not part of the half (2026-12-25).
+	var of_extremes := DataDB.bar_extremes.map(func(row: Dictionary) -> String: return str(row["bill_id"]))
 	for level: Dictionary in DataDB.levels:
 		var has_bill := false
 		for slot in range(1, 11):
-			if str(level.get("stage_%d" % slot, "")).begins_with("BI"):
+			var cell := str(level.get("stage_%d" % slot, ""))
+			if cell.begins_with("BI") and not of_extremes.has(cell):
 				has_bill = true
 		if has_bill:
 			var tier := int(level.get("tier", 0))
@@ -60,6 +63,10 @@ func test_every_gated_level_can_be_reached() -> void:
 	for row: Dictionary in DataDB.event_choices:
 		if row.get("unlocks_level") != null:
 			by_event[str(row["unlocks_level"])] = true
+	for scene: Dictionary in DataDB.decision_scenes:   # an invitation or a folder opens several (Activates unlock:LVxx)
+		for entry: Dictionary in DecisionScenes.parse_activates(scene.get("activates")):
+			if str(entry["kind"]) == DecisionScenes.KIND_UNLOCK:
+				by_event[str(entry["id"])] = true
 	for level: Dictionary in DataDB.levels:
 		if str(level.get("needs_discovery", "")) != "Yes":
 			continue

@@ -114,7 +114,8 @@ func test_nothing_from_home_reaches_the_player_abroad() -> void:
 		assert_eq(str(venue["zone"]), zone)
 	assert_false(RunVenues.venues_here(GameState).is_empty(), "there are places to go")
 	assert_true(RunVenues.office_activity(GameState).is_empty(), "the desk is at home")
-	assert_eq(RunScenes.due_dated_event(GameState), "")
+	var due := RunScenes.get_event(GameState, RunScenes.due_dated_event(GameState))
+	assert_true(due.is_empty() or str(due["location"]) == zone, "only the city's own story may open")
 	assert_false(Offices.is_here(Offices.EITHER, zone))
 	assert_false(Offices.is_here(null, zone))
 	assert_true(Offices.is_told_at(null, zone), "the news is still told")
@@ -216,7 +217,7 @@ func test_a_trip_survives_saving() -> void:
 ## A city whose trip has a story, and its first scene.
 func _story() -> Dictionary:
 	for row: Dictionary in RunTrips.active_regions():
-		var scene := DecisionScenes.landing_scene(DataDB.decision_scenes, {}, str(row["zone"]))
+		var scene := RunScenes.landing_scene(GameState, str(row["zone"]))
 		if not scene.is_empty():
 			return {"region": row, "scene": scene}
 	return {}
@@ -328,6 +329,8 @@ func test_the_citys_own_character_leads_every_room_but_the_press() -> void:
 					var label := "%s %s" % [level["level_id"], stage["stage_id"]]
 					if str(stage["mode"]) == "Non-combat":
 						assert_eq(str(stage["visitors"][0]["name_en"]), str(host["name"]), label)
+					elif str(stage["stage_type"]) == "Colleague Meeting":
+						assert_ne(str(stage["opponents"][0]["opp_id"]), str(host["opp_id"]), label + " is a talk with a colleague")
 					elif str(stage["stage_type"]) == "Press Conference":
 						assert_eq(str(stage["opponents"][0]["role"]), "Journalist", label)
 					else:
@@ -388,3 +391,45 @@ func _host_of(region: Dictionary) -> Dictionary:
 			if not who.is_empty():
 				return who
 	return {}
+
+
+# --- Whose story it is (2026-12-25): the Protagonist column, and two arrivals in one city. ---------------------------------------------
+
+func test_a_scene_marked_for_a_protagonist_never_reaches_another() -> void:
+	var marked := DataDB.decision_scenes.filter(func(row: Dictionary) -> bool: return not (row.get("protagonist") as Array if row.get("protagonist") is Array else []).is_empty())
+	assert_false(marked.is_empty(), "some scenes belong to one protagonist")
+	for person: Dictionary in DataDB.protagonists:
+		GameState.start_new_run(str(person["player_id"]))
+		var mine := RunScenes.scenes(GameState)
+		for scene: Dictionary in marked:
+			assert_eq(mine.has(scene), (scene["protagonist"] as Array).has(str(person["player_id"])), "%s for %s" % [scene["scene_id"], person["player_id"]])
+
+
+## Every protagonist is met by one scene in a city, whatever the day: the freshman's arrival gives way to the committee's.
+func test_one_arrival_waits_for_each_protagonist_on_any_day() -> void:
+	for person: Dictionary in DataDB.protagonists:
+		GameState.start_new_run(str(person["player_id"]))
+		for region: Dictionary in RunTrips.active_regions():
+			var met := {}
+			for landing: Dictionary in DecisionScenes.landing_scenes(RunScenes.scenes(GameState), {}, str(region["zone"])):
+				var days: Variant = RunScenes.get_event(GameState, str(landing["event_id"])).get("activation_duration")
+				for week in range(0, 60):
+					var day := WeekCalendar.parse_date("18.11.12") + week * 7
+					if DateWindow.open_on(days, day):
+						assert_false(met.has(day), "%s: two scenes meet %s on day %d" % [region["zone"], person["player_id"], day])
+						met[day] = true
+
+
+## The committee's invitation names every protagonist's levels; each player gets their own three and hears of no others.
+func test_an_invitation_opens_only_the_players_own_levels() -> void:
+	for person: Dictionary in DataDB.protagonists:
+		GameState.start_new_run(str(person["player_id"]))
+		for scene: Dictionary in RunScenes.scenes(GameState):
+			var named: Array = DecisionScenes.parse_activates(scene.get("activates")).filter(func(entry: Dictionary) -> bool:
+				return str(entry["kind"]) == DecisionScenes.KIND_UNLOCK and DataDB.get_level(str(entry["id"])).get("protagonist") is Array)
+			if named.is_empty():
+				continue
+			assert_true(bool(RunEvents.apply_event_choice(GameState, str(scene["event_id"]), "A")["ok"]), str(scene["event_id"]))
+			for entry: Dictionary in named:
+				var level := DataDB.get_level(str(entry["id"]))
+				assert_eq(GameState.discovered_levels.has(str(entry["id"])), RunLevel.level_is_for_player(GameState, level), "%s and %s" % [entry["id"], person["player_id"]])

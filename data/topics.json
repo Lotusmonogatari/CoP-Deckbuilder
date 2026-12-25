@@ -3143,5 +3143,856 @@
         "disposition": "Neutral"
       }
     ]
+  },
+  {
+    "topic_id": "TP71",
+    "name": "A Stance on Unification with Japan",
+    "description": "Whether Yezo should favor unification with Japan by a vote of both peoples, or remain its own country beside a close neighbor.",
+    "room": "Delegation debate",
+    "stakeholders_override": "BO15+; BO22+; BO07+; BO28-; BO29-; BO10-",
+    "case_for": "Two peoples share a language, families and a strait, and a careful union approved by both would end a border neither of them drew.",
+    "case_against": "Yezo built its own constitution, Assembly and Ainu guarantees, and a larger parliament in Tokyo would outvote all three.",
+    "who_gains": "Families on both shores; cross-strait firms; parties that want closer ties.",
+    "who_pays": "Yezo's Assembly, the Ainu reserved seats and anyone whose rights rest on Yezo's own constitution.",
+    "positions": [
+      {
+        "party_id": "PT01",
+        "disposition": "Supportive"
+      },
+      {
+        "party_id": "PT02",
+        "disposition": "Opposed"
+      },
+      {
+        "party_id": "PT03",
+        "disposition": "Neutral"
+      },
+      {
+        "party_id": "PT04",
+        "disposition": "Neutral"
+      },
+      {
+        "party_id": "PT05",
+        "disposition": "Opposed"
+      },
+      {
+        "party_id": "PT06",
+        "disposition": "Supportive"
+      }
+    ]
+  },
+  {
+    "topic_id": "TP72",
+    "name": "One Unified Court of Appeals",
+    "description": "Whether Yezo and Japan should create one Unified Court of Appeals, seated with members of both supreme courts, for cases that cross the strait.",
+    "room": "Policy study",
+    "stakeholders_override": "BO05+; BO12+; BO24+; BO15+; BO28-; BO29-; BO23-",
+    "case_for": "Families, ships and contracts that cross the strait can receive two verdicts, and one shared bench of equals would give them a single answer.",
+    "case_against": "Yezo's constitution gives the last word to Yezo's own supreme court, and a treaty on enforcing judgments could fix most delays without a new bench.",
+    "who_gains": "Split families, ferry crews and firms with cases on both shores; the judges who would sit together.",
+    "who_pays": "Yezo's supreme court, which gives up the last word in some cases; both treasuries, for a second registry.",
+    "positions": [
+      {
+        "party_id": "PT01",
+        "disposition": "Supportive"
+      },
+      {
+        "party_id": "PT02",
+        "disposition": "Opposed"
+      },
+      {
+        "party_id": "PT03",
+        "disposition": "Neutral"
+      },
+      {
+        "party_id": "PT04",
+        "disposition": "Opposed"
+      },
+      {
+        "party_id": "PT05",
+        "disposition": "Neutral"
+      },
+      {
+        "party_id": "PT06",
+        "disposition": "Supportive"
+      }
+    ]
+  },
+  {
+    "topic_id": "TP73",
+    "name": "Japanese Requirements and Multilingual Counters",
+    "description": "Whether Yezo should raise Japanese requirements in its schools while Japan adds more languages at its public counters, or whether each country should leave the other's languages alone.",
+    "room": "Office Hours",
+    "stakeholders_override": "BO05+; BO11+; BO15+; BO08+; BO29-; BO28-; BO12-",
+    "case_for": "A matched promise would open jobs in Japan to Yezo's graduates and make Japan's offices readable to the people they serve.",
+    "case_against": "Yezo's three official languages are equal, school hours are finite, and a requirement written to please a neighbor would cost rural pupils and Ainu lessons first.",
+    "who_gains": "Graduates seeking work in Japan; Yezo residents using Japan's offices; language teachers.",
+    "who_pays": "Pupils with a longer day; schools short of teachers; anyone whose lesson is moved to make space.",
+    "positions": [
+      {
+        "party_id": "PT01",
+        "disposition": "Supportive"
+      },
+      {
+        "party_id": "PT02",
+        "disposition": "Opposed"
+      },
+      {
+        "party_id": "PT03",
+        "disposition": "Neutral"
+      },
+      {
+        "party_id": "PT04",
+        "disposition": "Opposed"
+      },
+      {
+        "party_id": "PT05",
+        "disposition": "Supportive"
+      },
+      {
+        "party_id": "PT06",
+        "disposition": "Supportive"
+      }
+    ]
+  },
+  {
+    "topic_id": "TP74",
+    "name": "One Detention Standard for Cross-Strait Cases",
+    "description": "Whether Yezo should adopt a common detention standard with Japan for cross-strait cases, accepting a longer hold before charge in return for recording and a lawyer present, or keep its own short clock.",
+    "room": "Committee delegation",
+    "stakeholders_override": "BO15+; BO25+; BO07+; BO16-; BO11-; BO21-",
+    "case_for": "Cases that cross the strait collapse when two sets of rules meet, and one standard with a judge, a recording and a lawyer would protect victims and suspects alike.",
+    "case_against": "Holding a person for a long time without a charge invites false confessions, and better staffing would speed cases without lengthening the cell.",
+    "who_gains": "Harbor police, prosecutors with cross-strait cases and victims of smuggling and violence.",
+    "who_pays": "Suspects held longer before charge, their families and the defenders who must reach them.",
+    "positions": [
+      {
+        "party_id": "PT01",
+        "disposition": "Opposed"
+      },
+      {
+        "party_id": "PT02",
+        "disposition": "Opposed"
+      },
+      {
+        "party_id": "PT03",
+        "disposition": "Neutral"
+      },
+      {
+        "party_id": "PT04",
+        "disposition": "Opposed"
+      },
+      {
+        "party_id": "PT05",
+        "disposition": "Neutral"
+      },
+      {
+        "party_id": "PT06",
+        "disposition": "Supportive"
+      }
+    ]
+  },
+  {
+    "topic_id": "TP75",
+    "name": "A Shared Register of Political Donations",
+    "description": "Whether Yezo and Japan should keep one shared register of political donations with the same form and deadline, or whether Yezo should tighten its own rules and keep donor names at home.",
+    "room": "Press conference",
+    "stakeholders_override": "BO26+; BO23+; BO08+; BO03-; BO02-; BO05-",
+    "case_for": "Money crosses the strait and disclosure does not, so one form with one deadline would close the gap between two registers.",
+    "case_against": "Donors gave their names to Yezo's law and no other, and a ban on foreign gifts with more auditors at home would do the job without a shared list.",
+    "who_gains": "Voters, investigators and members with clean books.",
+    "who_pays": "Donors who value privacy, party clerks and anyone with a late filing.",
+    "positions": [
+      {
+        "party_id": "PT01",
+        "disposition": "Supportive"
+      },
+      {
+        "party_id": "PT02",
+        "disposition": "Opposed"
+      },
+      {
+        "party_id": "PT03",
+        "disposition": "Neutral"
+      },
+      {
+        "party_id": "PT04",
+        "disposition": "Supportive"
+      },
+      {
+        "party_id": "PT05",
+        "disposition": "Opposed"
+      },
+      {
+        "party_id": "PT06",
+        "disposition": "Supportive"
+      }
+    ]
+  },
+  {
+    "topic_id": "TP76",
+    "name": "From Prison to Community Across the Strait",
+    "description": "Whether Yezo and Japan should recognize each other's parole so a released person can live near family with work and housing arranged, or whether each country should first staff and house its own.",
+    "room": "Office Hours",
+    "stakeholders_override": "BO21+; BO09+; BO19+; BO06-; BO04-; BO23-",
+    "case_for": "People who leave prison to a family, a bed and a job are less likely to return, and for some of them all three are across the strait.",
+    "case_against": "Yezo is short of beds and parole officers for its own released prisoners, and small towns and victims would carry the risk of a plan nobody has staffed.",
+    "who_gains": "Released people with family across the strait, their children and employers short of workers.",
+    "who_pays": "Small towns, parole offices and victims who must be notified and protected.",
+    "positions": [
+      {
+        "party_id": "PT01",
+        "disposition": "Supportive"
+      },
+      {
+        "party_id": "PT02",
+        "disposition": "Neutral"
+      },
+      {
+        "party_id": "PT03",
+        "disposition": "Opposed"
+      },
+      {
+        "party_id": "PT04",
+        "disposition": "Neutral"
+      },
+      {
+        "party_id": "PT05",
+        "disposition": "Supportive"
+      },
+      {
+        "party_id": "PT06",
+        "disposition": "Supportive"
+      }
+    ]
+  },
+  {
+    "topic_id": "TP77",
+    "name": "One Cargo Tag for Two Transport Systems",
+    "description": "Whether Yezo should adopt one cargo tag and matching rail, truck and port systems with Japan, or build its own open system that any partner can connect to.",
+    "room": "Committee delegation",
+    "stakeholders_override": "BO05+; BO07+; BO25+; BO24+; BO09-; BO23-; BO15-",
+    "case_for": "Goods crossing the strait are scanned and retyped by systems that cannot talk to each other, and one tag would cut delay, spoilage and error.",
+    "case_against": "Matching one neighbor's systems gives that neighbor a hand on the controls, while an open standard and better piers would help Yezo's trade everywhere.",
+    "who_gains": "Truckers, small shippers, cold storage and shops waiting on deliveries.",
+    "who_pays": "Port operators who must keep pace with upgrades, and dock crews who must learn a second system.",
+    "positions": [
+      {
+        "party_id": "PT01",
+        "disposition": "Supportive"
+      },
+      {
+        "party_id": "PT02",
+        "disposition": "Opposed"
+      },
+      {
+        "party_id": "PT03",
+        "disposition": "Supportive"
+      },
+      {
+        "party_id": "PT04",
+        "disposition": "Neutral"
+      },
+      {
+        "party_id": "PT05",
+        "disposition": "Opposed"
+      },
+      {
+        "party_id": "PT06",
+        "disposition": "Supportive"
+      }
+    ]
+  },
+  {
+    "topic_id": "TP78",
+    "name": "A Shared Pennant in the Strait",
+    "description": "Whether Yezo and Japan should fly a shared rescue pennant in the strait and pool patrols and fish surveys, or answer distress calls together and keep everything else apart.",
+    "room": "Policy study",
+    "stakeholders_override": "BO16+; BO09+; BO05+; BO07-; BO15-; BO22-",
+    "case_for": "The nearest ship should answer a call, and one honest count of the fish would serve the harbors on both shores better than two that disagree.",
+    "case_against": "Yezo's waters and catch rules belong to Yezo's law and its harbor co-ops, and more cutters would save more crews than a shared pennant.",
+    "who_gains": "Crews in distress, fish scientists and harbors that need a trusted stock count.",
+    "who_pays": "Harbor co-ops that set their own catch rules, and a Coast Guard that would answer to two logs.",
+    "positions": [
+      {
+        "party_id": "PT01",
+        "disposition": "Supportive"
+      },
+      {
+        "party_id": "PT02",
+        "disposition": "Opposed"
+      },
+      {
+        "party_id": "PT03",
+        "disposition": "Neutral"
+      },
+      {
+        "party_id": "PT04",
+        "disposition": "Supportive"
+      },
+      {
+        "party_id": "PT05",
+        "disposition": "Neutral"
+      },
+      {
+        "party_id": "PT06",
+        "disposition": "Supportive"
+      }
+    ]
+  },
+  {
+    "topic_id": "TP79",
+    "name": "A Seat at the Yen Table",
+    "description": "Whether Yezo, which uses both the yen and the dollar, should seek a voting seat on yen policy and match its bank rules to Japan's, or keep balancing the two currencies under its own rulebook.",
+    "room": "TV debate",
+    "stakeholders_override": "BO24+; BO05+; BO26+; BO10-; BO23-; BO25-",
+    "case_for": "Yezo lives with decisions about the yen that it has no part in, and a seat with shared bank inspections would give early warning and a voice.",
+    "case_against": "Yezo is steady because it leans on neither currency, and matching Japan's bank rules would import Japan's trouble along with its advice.",
+    "who_gains": "Yen wage earners, shops, cross-strait banks and inspectors.",
+    "who_pays": "Small farm lenders, dollar account holders and the Banking Supervision Bureau's independence.",
+    "positions": [
+      {
+        "party_id": "PT01",
+        "disposition": "Supportive"
+      },
+      {
+        "party_id": "PT02",
+        "disposition": "Opposed"
+      },
+      {
+        "party_id": "PT03",
+        "disposition": "Neutral"
+      },
+      {
+        "party_id": "PT04",
+        "disposition": "Supportive"
+      },
+      {
+        "party_id": "PT05",
+        "disposition": "Opposed"
+      },
+      {
+        "party_id": "PT06",
+        "disposition": "Supportive"
+      }
+    ]
+  },
+  {
+    "topic_id": "TP80",
+    "name": "A Common Market for Food",
+    "description": "Whether Yezo and Japan should open their food markets to each other with one grade and one inspection, crop by crop, or whether Yezo should keep its own gate and build up its farms first.",
+    "room": "Committee delegation",
+    "stakeholders_override": "BO05+; BO26+; BO13+; BO10-; BO30-; BO15-",
+    "case_for": "A crop inspected twice is a week older and no safer, and one grade would let small growers sell together to buyers across Japan.",
+    "case_against": "Most of Yezo's farms sell close to home, and a flood of cheaper produce in harvest week would close them before any review could help.",
+    "who_gains": "Dairy, bean and root crop growers with something to ship; shoppers and cooks on both shores.",
+    "who_pays": "Small orchards and growers who sell locally, and cooperatives that lose their hold on price.",
+    "positions": [
+      {
+        "party_id": "PT01",
+        "disposition": "Neutral"
+      },
+      {
+        "party_id": "PT02",
+        "disposition": "Opposed"
+      },
+      {
+        "party_id": "PT03",
+        "disposition": "Neutral"
+      },
+      {
+        "party_id": "PT04",
+        "disposition": "Opposed"
+      },
+      {
+        "party_id": "PT05",
+        "disposition": "Supportive"
+      },
+      {
+        "party_id": "PT06",
+        "disposition": "Supportive"
+      }
+    ]
+  },
+  {
+    "topic_id": "TP81",
+    "name": "One Reserve for Farms and Fisheries",
+    "description": "Whether farm and fishing cooperatives in Yezo and Japan should share one reserve of seed, feed, ice and machines, or whether Yezo should fill and keep its own.",
+    "room": "Office Hours",
+    "stakeholders_override": "BO07+; BO30+; BO16+; BO10-; BO23-",
+    "case_for": "Bad harvests rarely strike both shores in the same season, and a pool run by the cooperatives would give each side more safety for less stock.",
+    "case_against": "Yezo's cooperatives built their reserves with their members' dues, and feed promised to a neighbor may not be there when the ferry stops.",
+    "who_gains": "Farms and ports hit by a bad season, and cooperatives with idle machines.",
+    "who_pays": "Cooperatives with full stores, and remote farms far from any shared depot.",
+    "positions": [
+      {
+        "party_id": "PT01",
+        "disposition": "Supportive"
+      },
+      {
+        "party_id": "PT02",
+        "disposition": "Opposed"
+      },
+      {
+        "party_id": "PT03",
+        "disposition": "Supportive"
+      },
+      {
+        "party_id": "PT04",
+        "disposition": "Neutral"
+      },
+      {
+        "party_id": "PT05",
+        "disposition": "Opposed"
+      },
+      {
+        "party_id": "PT06",
+        "disposition": "Supportive"
+      }
+    ]
+  },
+  {
+    "topic_id": "TP82",
+    "name": "Who Carries the Risk for Rural Water",
+    "description": "Whether public money should guarantee the first losses on rural reservoirs so private lenders from Yezo and Japan will help build them, or whether the government should fund repairs and cooperative loans on its own.",
+    "room": "Policy study",
+    "stakeholders_override": "BO24+; BO05+; BO30+; BO10-; BO23-; BO09-",
+    "case_for": "Farm valleys lose their snowmelt every spring because no lender will take the first risk, and a capped public guarantee would get reservoirs built.",
+    "case_against": "A guarantee gives lenders the profit and the public the losses, and public works or cooperative loans would keep the water and its price in local hands.",
+    "who_gains": "Valleys short of summer water, engineers, builders and lenders.",
+    "who_pays": "Taxpayers if a project fails, and farmers if the price of water climbs.",
+    "positions": [
+      {
+        "party_id": "PT01",
+        "disposition": "Opposed"
+      },
+      {
+        "party_id": "PT02",
+        "disposition": "Neutral"
+      },
+      {
+        "party_id": "PT03",
+        "disposition": "Supportive"
+      },
+      {
+        "party_id": "PT04",
+        "disposition": "Opposed"
+      },
+      {
+        "party_id": "PT05",
+        "disposition": "Supportive"
+      },
+      {
+        "party_id": "PT06",
+        "disposition": "Opposed"
+      }
+    ]
+  },
+  {
+    "topic_id": "TP83",
+    "name": "Floor Time for Parties Outside the Government",
+    "description": "Whether Yezo's Assembly should give parties outside the government a fixed share of floor time under a formula matched with the Japanese Parliament's, or leave the clock to the Speaker.",
+    "room": "Committee delegation",
+    "stakeholders_override": "BO08+; BO11+; BO16+; BO01-; BO23-",
+    "case_for": "Voters of small parties pay for the same microphone, and a printed formula would end the bargaining for minutes.",
+    "case_against": "The Speaker can judge what a debate needs, and small parties change more law in committee than on the floor.",
+    "who_gains": "Small and opposition parties and the towns that elect them.",
+    "who_pays": "Governing parties, whose replies would shorten, and a Speaker who would lose discretion.",
+    "positions": [
+      {
+        "party_id": "PT01",
+        "disposition": "Neutral"
+      },
+      {
+        "party_id": "PT02",
+        "disposition": "Opposed"
+      },
+      {
+        "party_id": "PT03",
+        "disposition": "Opposed"
+      },
+      {
+        "party_id": "PT04",
+        "disposition": "Supportive"
+      },
+      {
+        "party_id": "PT05",
+        "disposition": "Supportive"
+      },
+      {
+        "party_id": "PT06",
+        "disposition": "Supportive"
+      }
+    ]
+  },
+  {
+    "topic_id": "TP84",
+    "name": "Rail Passes, Expenses and One Honest Page",
+    "description": "Whether members of Yezo's Assembly and the Japanese Parliament should publish expenses and perks such as free rail passes in one shared format, or whether Yezo should cap and audit its own.",
+    "room": "Press conference",
+    "stakeholders_override": "BO23+; BO26+; BO08+; BO17-; BO01-",
+    "case_for": "A perk that helps the work can be explained in a line, and one plain page for both chambers would end the suspicion that surrounds the rest.",
+    "case_against": "Yezo's own auditors can do this with a cap and random checks, while printed routes risk safety and punish members from distant districts.",
+    "who_gains": "Voters, honest members and auditors who lack a purpose field.",
+    "who_pays": "Members from distant districts who will look costly, and aides who will fill in the log.",
+    "positions": [
+      {
+        "party_id": "PT01",
+        "disposition": "Supportive"
+      },
+      {
+        "party_id": "PT02",
+        "disposition": "Neutral"
+      },
+      {
+        "party_id": "PT03",
+        "disposition": "Opposed"
+      },
+      {
+        "party_id": "PT04",
+        "disposition": "Supportive"
+      },
+      {
+        "party_id": "PT05",
+        "disposition": "Opposed"
+      },
+      {
+        "party_id": "PT06",
+        "disposition": "Supportive"
+      }
+    ]
+  },
+  {
+    "topic_id": "TP85",
+    "name": "Rallies, Rites and the Member's Pin",
+    "description": "Whether members of both chambers should follow one code on joining rallies, parades and religious ceremonies while on duty, barring pledges to another power, or whether disclosure and voters should judge.",
+    "room": "Committee delegation",
+    "stakeholders_override": "BO08+; BO16+; BO27+; BO15-; BO20-; BO06-",
+    "case_for": "A member on duty carries the public's name, and a short code that allows festivals and bars oaths to another power would keep that name from being borrowed.",
+    "case_against": "Nobody can rule fairly on what a bow means, and voters can judge a disclosed appearance without a list of approved ceremonies.",
+    "who_gains": "Voters who want one loyalty from their members, and hosts of ceremonies who dislike being used.",
+    "who_pays": "Members whose faith or district customs sit near the line, and festivals that may lose a guest.",
+    "positions": [
+      {
+        "party_id": "PT01",
+        "disposition": "Supportive"
+      },
+      {
+        "party_id": "PT02",
+        "disposition": "Opposed"
+      },
+      {
+        "party_id": "PT03",
+        "disposition": "Neutral"
+      },
+      {
+        "party_id": "PT04",
+        "disposition": "Opposed"
+      },
+      {
+        "party_id": "PT05",
+        "disposition": "Supportive"
+      },
+      {
+        "party_id": "PT06",
+        "disposition": "Opposed"
+      }
+    ]
+  },
+  {
+    "topic_id": "TP86",
+    "name": "Strategic Disentanglement",
+    "description": "With alignment at Friction, whether Yezo should plan its strategic disentanglement from Japan by finding second suppliers and bringing key systems home, or repair the relationship first.",
+    "room": "Hearing",
+    "stakeholders_override": "BO10+; BO28+; BO29+; BO09+; BO05-; BO24-; BO22-; BO15-",
+    "case_for": "Yezo's grid, payments and ferries lean on one neighbor, and a country that can stand on its own is safer and easier to like.",
+    "case_against": "Japan is Yezo's nearest and most reliable partner, and leaving a good supplier over a cold season would cost border towns their trade and families their ease.",
+    "who_gains": "Home workshops, new trading partners and planners who worry about winter.",
+    "who_pays": "Border towns, ratepayers who would fund second suppliers and firms with cross-strait customers.",
+    "positions": [
+      {
+        "party_id": "PT01",
+        "disposition": "Opposed"
+      },
+      {
+        "party_id": "PT02",
+        "disposition": "Supportive"
+      },
+      {
+        "party_id": "PT03",
+        "disposition": "Neutral"
+      },
+      {
+        "party_id": "PT04",
+        "disposition": "Neutral"
+      },
+      {
+        "party_id": "PT05",
+        "disposition": "Supportive"
+      },
+      {
+        "party_id": "PT06",
+        "disposition": "Opposed"
+      }
+    ]
+  },
+  {
+    "topic_id": "TP87",
+    "name": "Strategic Conformity",
+    "description": "With alignment at Conformity, whether Yezo should adopt strategic conformity by matching Japan's rules unless there is a reason to differ, or keep writing its own.",
+    "room": "Hearing",
+    "stakeholders_override": "BO05+; BO15+; BO22+; BO07+; BO28-; BO29-; BO10-",
+    "case_for": "Yezo and Japan agree on most rules, and matching the dull ones would free workers, licenses and goods while rights, languages and reserved seats stay outside.",
+    "case_against": "A default to copy moves the burden from the rule to the objector, and a country that stops writing its own rules forgets how.",
+    "who_gains": "Licensed workers, exporters and anyone who fills out the same form twice.",
+    "who_pays": "Yezo's own drafting offices, local customs written into rules and anyone who relies on Yezo being different.",
+    "positions": [
+      {
+        "party_id": "PT01",
+        "disposition": "Supportive"
+      },
+      {
+        "party_id": "PT02",
+        "disposition": "Opposed"
+      },
+      {
+        "party_id": "PT03",
+        "disposition": "Neutral"
+      },
+      {
+        "party_id": "PT04",
+        "disposition": "Supportive"
+      },
+      {
+        "party_id": "PT05",
+        "disposition": "Opposed"
+      },
+      {
+        "party_id": "PT06",
+        "disposition": "Supportive"
+      }
+    ]
+  },
+  {
+    "topic_id": "TP91",
+    "name": "Strategic Disentanglement from the USA",
+    "description": "With alignment at Friction, whether Yezo should ask the USA to reduce its bases in stages and widen its choice of currencies, software and arms, or repair the alliance first.",
+    "room": "Hearing",
+    "stakeholders_override": "BO15+; BO06+; BO09+; BO05-; BO24-; BO22-",
+    "case_for": "Yezo's defense, its dollar accounts and its software all depend on decisions made in Washington, and a country that cannot say no has not really agreed.",
+    "case_against": "The bases and the dollar have kept Yezo steady beside larger neighbors, and leaving them during a quarrel would cost more than the quarrel.",
+    "who_gains": "Communities that host US military bases and want land returned, home suppliers and members who want a neutral Yezo.",
+    "who_pays": "Veterans, lenders who work in dollars, and workers employed at the bases.",
+    "positions": [
+      {
+        "party_id": "PT01",
+        "disposition": "Neutral"
+      },
+      {
+        "party_id": "PT02",
+        "disposition": "Supportive"
+      },
+      {
+        "party_id": "PT03",
+        "disposition": "Opposed"
+      },
+      {
+        "party_id": "PT04",
+        "disposition": "Neutral"
+      },
+      {
+        "party_id": "PT05",
+        "disposition": "Opposed"
+      },
+      {
+        "party_id": "PT06",
+        "disposition": "Supportive"
+      }
+    ]
+  },
+  {
+    "topic_id": "TP92",
+    "name": "Strategic Conformity with the USA",
+    "description": "With alignment at Conformity, whether Yezo should adopt American standards for goods, finance and security by default, or keep writing its own beside a close ally.",
+    "room": "Hearing",
+    "stakeholders_override": "BO05+; BO24+; BO22+; BO16+; BO15-; BO09-; BO26-",
+    "case_for": "Most of Yezo's exporters already build to American standards, and adopting them once would open the market without a second inspection.",
+    "case_against": "American rules are written for America's courts, farms and firms, and a country of Yezo's size would live with every change and vote on none.",
+    "who_gains": "Exporters, lenders, chip makers and forces that train together.",
+    "who_pays": "Small makers who must retool, consumer groups and anyone protected by a stricter Yezo rule.",
+    "positions": [
+      {
+        "party_id": "PT01",
+        "disposition": "Opposed"
+      },
+      {
+        "party_id": "PT02",
+        "disposition": "Opposed"
+      },
+      {
+        "party_id": "PT03",
+        "disposition": "Neutral"
+      },
+      {
+        "party_id": "PT04",
+        "disposition": "Opposed"
+      },
+      {
+        "party_id": "PT05",
+        "disposition": "Supportive"
+      },
+      {
+        "party_id": "PT06",
+        "disposition": "Opposed"
+      }
+    ]
+  },
+  {
+    "topic_id": "TP96",
+    "name": "Strategic Disentanglement from Peru",
+    "description": "With alignment at Friction, whether Yezo should end its reliance on Peruvian copper and food imports by recycling metal at home and buying elsewhere, or repair the relationship.",
+    "room": "Hearing",
+    "stakeholders_override": "BO23+; BO15+; BO09-; BO05-; BO27-",
+    "case_for": "Two blocked roads in the Andes can close a refinery in Yezo, and old wire from Yezo's own buildings could replace part of that ore.",
+    "case_against": "No recycling plant replaces a mountain, and the families that came to Yezo from Peru would read the change as a remark about them.",
+    "who_gains": "Recyclers, scrap dealers and other copper sellers.",
+    "who_pays": "Refinery workers, food importers and Nikkei families with ties to both countries.",
+    "positions": [
+      {
+        "party_id": "PT01",
+        "disposition": "Opposed"
+      },
+      {
+        "party_id": "PT02",
+        "disposition": "Neutral"
+      },
+      {
+        "party_id": "PT03",
+        "disposition": "Neutral"
+      },
+      {
+        "party_id": "PT04",
+        "disposition": "Neutral"
+      },
+      {
+        "party_id": "PT05",
+        "disposition": "Opposed"
+      },
+      {
+        "party_id": "PT06",
+        "disposition": "Supportive"
+      }
+    ]
+  },
+  {
+    "topic_id": "TP97",
+    "name": "Strategic Conformity with Peru",
+    "description": "With alignment at Conformity, whether Yezo and Peru should join their mining, fishing and work permit rules as one Pacific partnership, or stay close under separate rules.",
+    "room": "Hearing",
+    "stakeholders_override": "BO05+; BO09+; BO27+; BO16+; BO10-; BO23-; BO15-",
+    "case_for": "Two Pacific countries of similar needs could set fair rules for copper, fish and workers together and stop waiting for larger neighbors to set them.",
+    "case_against": "The two countries are an ocean apart and governed very differently, and Yezo's farmers would meet Peru's harvest in every shop.",
+    "who_gains": "Refineries, food importers, Nikkei families and fishing scientists.",
+    "who_pays": "Farmers who compete with imports, and taxpayers who fund a joint office.",
+    "positions": [
+      {
+        "party_id": "PT01",
+        "disposition": "Supportive"
+      },
+      {
+        "party_id": "PT02",
+        "disposition": "Opposed"
+      },
+      {
+        "party_id": "PT03",
+        "disposition": "Neutral"
+      },
+      {
+        "party_id": "PT04",
+        "disposition": "Supportive"
+      },
+      {
+        "party_id": "PT05",
+        "disposition": "Supportive"
+      },
+      {
+        "party_id": "PT06",
+        "disposition": "Opposed"
+      }
+    ]
+  },
+  {
+    "topic_id": "TP101",
+    "name": "Strategic Disentanglement from Italy",
+    "description": "With alignment at Friction, whether Yezo should step back from European rules on food, data and machinery that it follows for Italy's sake, or repair the friendship and keep them.",
+    "room": "Hearing",
+    "stakeholders_override": "BO15+; BO25+; BO05-; BO16-; BO13-",
+    "case_for": "Yezo's makers follow European rules on labels, data and machine guards that nobody in Yezo ever voted for, and most of what they make is sold at home.",
+    "case_against": "Those rules opened a market that pays well for quality, and Yezo's makers would lose it for the pleasure of a shorter form.",
+    "who_gains": "Small makers who sell only at home, and offices that write Yezo's own rules.",
+    "who_pays": "Exporters to Europe, craft makers and engineers on shared projects.",
+    "positions": [
+      {
+        "party_id": "PT01",
+        "disposition": "Opposed"
+      },
+      {
+        "party_id": "PT02",
+        "disposition": "Supportive"
+      },
+      {
+        "party_id": "PT03",
+        "disposition": "Neutral"
+      },
+      {
+        "party_id": "PT04",
+        "disposition": "Supportive"
+      },
+      {
+        "party_id": "PT05",
+        "disposition": "Opposed"
+      },
+      {
+        "party_id": "PT06",
+        "disposition": "Supportive"
+      }
+    ]
+  },
+  {
+    "topic_id": "TP102",
+    "name": "Strategic Conformity with Italy",
+    "description": "With alignment at Conformity, whether Yezo should adopt the European rules that Italy follows on food, data, work and machinery as its own, or choose among them one at a time.",
+    "room": "Hearing",
+    "stakeholders_override": "BO05+; BO26+; BO16+; BO21+; BO15-; BO25-; BO23-",
+    "case_for": "European rules protect the shopper, the worker and the patient, and adopting them together would open a rich market and raise standards at home.",
+    "case_against": "The rules run to thousands of pages, change without asking Yezo, and would fall hardest on workshops with three employees.",
+    "who_gains": "Shoppers, workers, patients and exporters to Europe.",
+    "who_pays": "Small workshops, and the offices that would have to enforce it all.",
+    "positions": [
+      {
+        "party_id": "PT01",
+        "disposition": "Neutral"
+      },
+      {
+        "party_id": "PT02",
+        "disposition": "Opposed"
+      },
+      {
+        "party_id": "PT03",
+        "disposition": "Opposed"
+      },
+      {
+        "party_id": "PT04",
+        "disposition": "Opposed"
+      },
+      {
+        "party_id": "PT05",
+        "disposition": "Supportive"
+      },
+      {
+        "party_id": "PT06",
+        "disposition": "Opposed"
+      }
+    ]
   }
 ]

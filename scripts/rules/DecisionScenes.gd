@@ -94,13 +94,18 @@ static func is_landing(scene: Dictionary) -> bool:
 	return Offices.is_abroad(office(scene)) and not is_follow_up(scene) and not has_after_law(scene) and scene.get("opens") == null
 
 
-## The landing scene of `city` that has not been answered yet, or {}.
-static func landing_scene(scenes: Array, log: Dictionary, city: String) -> Dictionary:
-	for scene: Variant in scenes:
-		if scene is Dictionary and is_landing(scene as Dictionary) and office(scene as Dictionary) == city \
-				and not log.has(str((scene as Dictionary).get("scene_id", ""))):
-			return scene as Dictionary
-	return {}
+## The landing scenes of `city` that have not been answered yet, in the tab's order. A city has one, or one for each period (its event's
+## Activation Duration) and protagonist: Tokyo's freshman trip and its committee trips.
+static func landing_scenes(scenes: Array, log: Dictionary, city: String) -> Array:
+	return scenes.filter(func(scene: Variant) -> bool:
+		return scene is Dictionary and is_landing(scene as Dictionary) and office(scene as Dictionary) == city \
+			and not log.has(str((scene as Dictionary).get("scene_id", ""))))
+
+
+## Whether a scene belongs to this protagonist (its Protagonist cell; blank means everyone; 2026-12-25).
+static func is_for(scene: Dictionary, protagonist_id: String) -> bool:
+	var who: Variant = scene.get("protagonist")
+	return not (who is Array) or (who as Array).is_empty() or (who as Array).has(protagonist_id)
 
 
 ## The scene IDs an earlier scene's choice has to be one of, for a follow-up to come; [] means any choice.

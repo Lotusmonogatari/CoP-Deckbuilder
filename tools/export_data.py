@@ -1598,8 +1598,10 @@ SHEETS = {
             # 2026-12-15 (Version C): "BI58 passed" or "BI58 failed": a Mandatory scene with no Opens and no Follows that comes Delay days
             # after the law was decided (the bill's own result, so a bill level's vote can start a Scandal! or a follow-up).
             ("After Law", "after_law", "str"),
+            # 2026-12-25 (Cameron): the protagonists (PC01 to PC04) whose story the scene belongs to; blank means everyone's.
+            ("Protagonist", "protagonist", "id_list"),
         ],
-        "optional": ["Whip Bill", "Whip Line", "Minister", "Vote Bill", "Max Follow-Ups", "Must End By",
+        "optional": ["Protagonist", "Whip Bill", "Whip Line", "Minister", "Vote Bill", "Max Follow-Ups", "Must End By",
                      "Card", "Weight", "Weight Late", "Repeat", "Cooldown Weeks", "Phase", "Needs", "After Law"],
     },
     # P20 (2026-11-26, Cameron): the election cycles. Banners < Campaign Open < Election Day (YY.MM.DD). Exactly one cycle may have Player Runs N,
@@ -4310,6 +4312,8 @@ def validate(data, report):
     # the dinner, a Constituency one via the walking tour) does. One with
     # neither could never be played, so it is an error.
     revealed_by_event = {row["unlocks_level"] for row in data.get("event_choices", []) if row.get("unlocks_level")}
+    for scene in data.get("decision_scenes", []):   # a scene may open several (Activates unlock:LVxx)
+        revealed_by_event.update(re.findall(r"unlock:(LV\d+)", str(scene.get("activates") or "")))
     tier_of = {b["booster_id"]: b.get("tier") for b in data["boosters"]}
     for lv in data["levels"]:
         lid = lv["level_id"]
@@ -4927,7 +4931,8 @@ def check_decision_scenes(data, report):
     bg_dir = REPO_ROOT / "assets" / "backgrounds"
     cities = {str(r.get("zone")) for r in data.get("regions", [])}
     at_extremes = set()   # the scenes a bar at an extreme opens
-    landings = {}   # city -> the scene that opens on the first landing there (2026-12-24)
+    landings = {}   # scene -> (city, protagonists, days) of the scenes that open on a landing (2026-12-24)
+    protagonists = [str(p.get("player_id")) for p in data.get("player", {}).get("protagonists", [])]
     seen_ids, seen_events = set(), set()
     for scene in data.get("decision_scenes", []):
         sid = str(scene.get("scene_id"))
@@ -4977,18 +4982,25 @@ def check_decision_scenes(data, report):
                     report.error(where, f"Event {eid} has Trigger '{event.get('trigger')}'; a scene that opens on landing needs a Followup event")
                 if scene.get("kind") != "Mandatory":
                     report.error(where, "A scene that opens on landing must be Mandatory")
-                if scene["office"] in landings:
-                    report.error(where, f"{landings[scene['office']]} already opens on landing in {scene['office']}; one scene meets the player there")
-                landings[scene["office"]] = sid
+                # One scene meets the player on a landing: two for the same city must be for different protagonists or different days.
+                first, _, last = str(event.get("activation_duration") or "00.01.01 to 99.12.31").partition(" to ")
+                mine = set(scene.get("protagonist") or protagonists)
+                for other, (city, theirs, start, end) in landings.items():
+                    if city == scene["office"] and mine & theirs and first <= end and start <= last:
+                        report.error(where, f"{other} already opens on landing in {city} for the same protagonist on the same days; one scene meets the player there")
+                landings[sid] = (scene["office"], mine, first, last)
             elif str(event.get("trigger")) != "Dated":
                 report.error(where, f"Event {eid} has Trigger '{event.get('trigger')}'; a first scene's event must be Dated")
             elif str(event.get("on_date") or "") != str(scene.get("opens") or ""):
                 report.error(where, f"Opens is {scene.get('opens')!r} but Event {eid}'s On Date is {event.get('on_date')!r}; they must match")
+        for who in scene.get("protagonist") or []:
+            if who not in protagonists:
+                report.error(where, f"Protagonist {who!r} is not one of {', '.join(protagonists)}")
         if scene.get("kind") not in SCENE_KINDS:
             report.error(where, f"Kind is {scene.get('kind')!r}; it must be Mandatory, Optional or Random")
         if scene.get("follows") and not scene.get("delay") and scene.get("delay") != 0:
             report.warn(where, "A follow-up with no Delay comes due the day the earlier scene is answered")
-        if not scene.get("follows") and not scene.get("after_law") and scene.get("kind") != "Random" and sid not in landings.values() and sid not in at_extremes \
+        if not scene.get("follows") and not scene.get("after_law") and scene.get("kind") != "Random" and sid not in landings and sid not in at_extremes \
                 and not _real_date(scene.get("opens")):
             report.error(where, f"Opens {scene.get('opens')!r} is not a real YY.MM.DD date")
         # P20 columns: the card, the Random draw (Weight, Weight Late, Repeat, Cooldown Weeks), the phases it may appear in and what it needs.
@@ -5118,8 +5130,10 @@ def check_decision_scenes(data, report):
             if approved < MAX_SCENE_FOLLOW_UPS:
                 report.warn(f"Decision Scenes {root}", f"Max Follow-Ups is {approved}; the usual limit of {MAX_SCENE_FOLLOW_UPS} still applies")
             allowed = max(MAX_SCENE_FOLLOW_UPS, approved)
-        if len(members) > allowed:
-            report.error(f"Decision Scenes {root}", f"has {len(members)} follow-ups in all; at most {allowed} are allowed"
+        # A shared first scene (the committee invitation) counts the follow-ups that one player can see.
+        count = max(sum(1 for m in members if p in (by_id[m].get("protagonist") or [p])) for p in protagonists)
+        if count > allowed:
+            report.error(f"Decision Scenes {root}", f"has {count} follow-ups in all; at most {allowed} are allowed"
                          + ("" if approved is not None else " (Cameron may approve more with the Max Follow-Ups cell)"))
     check_whip_and_vote_scenes(data, report, by_id, roots)
 

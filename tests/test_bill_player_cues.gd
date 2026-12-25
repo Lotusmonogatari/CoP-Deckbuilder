@@ -6,8 +6,12 @@ extends GutTest
 
 func _lines(bill: String, suit: String, stance: String) -> Array:
 	var out: Array = []
-	for line: Dictionary in DataDB.get_bill_player_cue_lines(bill, suit, "", stance):
-		out.append(str(line["text"]))
+	# Most bills write lines for any move; the laws of the USA's, Peru's and Italy's extremes write them move by move (2026-12-25).
+	for verb: String in ["", "attack", "gain", "block"]:
+		if verb.is_empty() or DataDB.bar_extremes.any(func(row: Dictionary) -> bool: return str(row["bill_id"]) == bill):
+			for line: Dictionary in DataDB.get_bill_player_cue_lines(bill, suit, verb, stance):
+				if verb.is_empty() or (not out.has(str(line["text"])) and (line.get("stages", []) as Array).is_empty()):
+					out.append(str(line["text"]))
 	return out
 
 

@@ -1238,5 +1238,25 @@
     "condition_value": null,
     "text_en": "{staff} is declining an invitation from a Chūbu car magazine to review the newest electric model.",
     "location": "Capitol"
+  },
+  {
+    "notice_id": "ON125",
+    "slot": "staff_greeting",
+    "condition_type": "staff_role",
+    "condition_target": "District Representative",
+    "condition_op": "hired",
+    "condition_value": null,
+    "text_en": "A letter from the Bilateral Alignment Caucus asks {staff} whether you take sugar.",
+    "location": "Capitol"
+  },
+  {
+    "notice_id": "ON126",
+    "slot": "staff_greeting",
+    "condition_type": "staff_role",
+    "condition_target": "District Representative",
+    "condition_op": "hired",
+    "condition_value": null,
+    "text_en": "{staff} has hung a second clock on the wall and labeled it Tokyo. Both clocks agree.",
+    "location": "Capitol"
   }
 ]

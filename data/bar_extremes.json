@@ -4,28 +4,28 @@
     "band": "Friction",
     "topic_id": "TP86",
     "bill_id": "BI75",
-    "folder_event_id": "EV157",
+    "folder_event_id": "EV195",
     "donor_group": "Yezo Workshops Donor Group",
     "weekly_funds": 15000,
     "weekly_campaign_fund": 15000,
     "overturned_at": 50,
     "overturn_bill_id": "BI87",
     "overturn_event_id": null,
-    "active": "No (content to come)"
+    "active": "No (the emergency motion is to come)"
   },
   {
     "bar_id": "BR01",
     "band": "Conformity",
     "topic_id": "TP87",
     "bill_id": "BI76",
-    "folder_event_id": "EV158",
+    "folder_event_id": "EV196",
     "donor_group": "United Archipelago Donor Group",
     "weekly_funds": 15000,
     "weekly_campaign_fund": 15000,
     "overturned_at": 50,
     "overturn_bill_id": "BI88",
     "overturn_event_id": null,
-    "active": "No (content to come)"
+    "active": "No (the emergency motion is to come)"
   },
   {
     "bar_id": "BR02",
@@ -39,7 +39,7 @@
     "overturned_at": 50,
     "overturn_bill_id": "BI89",
     "overturn_event_id": null,
-    "active": "No (content to come)"
+    "active": "No (the emergency motion is to come)"
   },
   {
     "bar_id": "BR02",
@@ -53,7 +53,7 @@
     "overturned_at": 50,
     "overturn_bill_id": "BI90",
     "overturn_event_id": null,
-    "active": "No (content to come)"
+    "active": "No (the emergency motion is to come)"
   },
   {
     "bar_id": "BR03",
@@ -67,7 +67,7 @@
     "overturned_at": 50,
     "overturn_bill_id": "BI91",
     "overturn_event_id": null,
-    "active": "No (content to come)"
+    "active": "No (the emergency motion is to come)"
   },
   {
     "bar_id": "BR03",
@@ -81,7 +81,7 @@
     "overturned_at": 50,
     "overturn_bill_id": "BI92",
     "overturn_event_id": null,
-    "active": "No (content to come)"
+    "active": "No (the emergency motion is to come)"
   },
   {
     "bar_id": "BR04",
@@ -95,7 +95,7 @@
     "overturned_at": 50,
     "overturn_bill_id": "BI93",
     "overturn_event_id": null,
-    "active": "No (content to come)"
+    "active": "No (the emergency motion is to come)"
   },
   {
     "bar_id": "BR04",
@@ -109,7 +109,7 @@
     "overturned_at": 50,
     "overturn_bill_id": "BI94",
     "overturn_event_id": null,
-    "active": "No (content to come)"
+    "active": "No (the emergency motion is to come)"
   },
   {
     "bar_id": "BR05",

@@ -9,7 +9,8 @@ func test_she_is_in_kimikos_district_and_rooms() -> void:
 	assert_eq(str(harue.get("name_jp")), "小林春江")
 	assert_eq(str(harue.get("name_jp")).substr(0, 2), str(DataDB.get_visitor("VI143").get("name_jp")).substr(0, 2), "the same family-name kanji as VI143")
 	assert_eq(str(harue.get("location")), "District")
-	assert_eq(harue.get("stages"), kimiko.get("stages"), "she turns up where her sister does")
+	var shared := (harue["stages"] as Array).filter(func(stage: String) -> bool: return (kimiko["stages"] as Array).has(stage))
+	assert_false(shared.is_empty(), "she turns up where her sister does")
 	assert_true(FileAccess.file_exists("res://assets/characters/visitors/VI174.png"))
 
 
