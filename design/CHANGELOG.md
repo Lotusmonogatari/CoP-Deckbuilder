@@ -4747,3 +4747,15 @@ From `CoP_Library_and_Stage.xlsx` (`tools/workbook/archive/library_stage_import_
 - When a result has a law page and a history page (the CPTPP motion), the record of the vote shows under the law page only.
 - A performer with no line of their own (the Winter Crane) no longer shows an empty pair of quotation marks.
 - Changed in the content: SE27 is read on 19.05.01 itself, so its new era "began" at midnight; Ume Oho's line about the Winter Crane's performance (VL1054) is heard in winter only.
+
+## The Winter Crane speaks, and the last placeholders are written (2026-12-25, Cameron)
+
+| Part | Change |
+|---|---|
+| SE16 | "The Long White Night" is 冬の鶴「長き雪の夜」 (a long night of snow) in Japanese; 白夜 means the midnight sun |
+| The Winter Crane (VEN08) | A man (Gender M), with seven lines of his own (VL3502 to VL3508), heard on his days at the Sapporo Stage |
+| LD01 | "The Parties of the National Assembly": the six parties, their seats and who governs. Found from the start |
+| LD03 | "Yezo by the Years": a short timeline from 1945 to September 2018. Found from the start |
+| SE01 | "The Season Opens", 18.10.01 to 18.10.03, with Ume Oho |
+
+All wording is Claude's draft. The two pages use only facts already in the Library. Script: `tools/workbook/archive/winter_crane_and_placeholders_2026-12-25.py`.

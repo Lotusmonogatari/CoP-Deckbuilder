@@ -394,7 +394,7 @@ A donor group is a group of businesses that gains from a law passed when an alig
 | Place pages | The four districts and 20 landmarks are open in the game. District pages are found through Capital Area lines |
 | Lake Towada | The border between Yezo and Japan crosses the lake |
 | Ishikari Bay New Port | Much of the heating in Sapporo depends on the Yezo Gas terminal there |
-| The Winter Crane (VEN08) | Is a dancer |
+| The Winter Crane (VEN08, Fuyudzuru Fujiwara) | Is a dancer, and a man |
 | Akahime (VEN05), Zenbō (VEN04), the Celtic Collective (VEN09) | Musicians. **Not approved:** that Akahime sings, that Zenbō sings, that the Collective plays fiddles |
 | Ainu subjects | Approved: the sturgeon as master of the Ishikari River (the shrine's page), the Ainu-language radio hour live, and upopo singing |
 | Sapporo Stage | The first 12 months only. A yearly festival needs a row for each year |

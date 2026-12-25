@@ -741,7 +741,7 @@ func _show_heard(venue_id: String, heard: Dictionary, overheard: bool = false, c
 	var has_figure := not speaker.is_empty() and speaker != CampaignMoments.COLLEAGUE and not ArtLoader.character_path(speaker).is_empty()
 	var body: Array[Control] = []
 	# No automatic "You overhear ..." lead (Cameron, 2026-11-23): a line that wants it says so in its own words.
-	# A performer with no line of their own (the Winter Crane dances) stands there without an empty pair of quotation marks.
+	# A performer with no line of their own stands there without an empty pair of quotation marks.
 	if not str(heard["text"]).is_empty():
 		body.append(VenueViews.speaker_row(str(heard["text"]), speaker, "", not has_figure, not has_figure))
 	var hint: Dictionary = heard.get("hint", {})
