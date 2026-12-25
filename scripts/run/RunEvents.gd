@@ -111,7 +111,7 @@ static func apply_event_choice(gs: Node, event_id: String, letter: String, deleg
 		gs._links_suspended = false
 	lines.append_array(_apply_choice_numbers(gs, chosen, fit, cause))
 	lines.append_array(_settle_choice_dues(gs, chosen))
-	var chips := _apply_choice_rewards(gs, chosen, fit, cause)
+	var chips := _apply_choice_rewards(gs, chosen, fit, cause, lines)
 	var revealed := _reveal_choice_level(gs, chosen)
 
 	# The event's own hours pass first, so a promise's deadline or a
@@ -210,14 +210,19 @@ static func _settle_choice_dues(gs: Node, chosen: Dictionary) -> Array[String]:
 	return lines
 
 
-## Applies a choice's Rewards cell, scaled by how the delegate did. Returns the chips the result screen shows.
-static func _apply_choice_rewards(gs: Node, chosen: Dictionary, fit: String, cause: String) -> Array:
+## Applies a choice's Rewards cell, scaled by how the delegate did. Returns the chips the result screen shows; an item
+## (a plane ticket, 2026-12-25) is named in `lines`.
+static func _apply_choice_rewards(gs: Node, chosen: Dictionary, fit: String, cause: String, lines: Array[String]) -> Array:
 	var chips: Array = []
 	var rewards := RunBrokenPromises.rewards(gs, chosen)
 	if not rewards.is_empty():
 		var before: Variant = gs._cause
 		gs._cause = cause
-		chips = RunMeta._effect_chips(gs, RunMeta._apply_reward_entries(gs, _delegated_rewards(gs, rewards, fit)))
+		var given := RunMeta._apply_reward_entries(gs, _delegated_rewards(gs, rewards, fit))
+		chips = RunMeta._effect_chips(gs, given)
+		for entry: Dictionary in given:
+			if str(entry["kind"]) == RewardTargets.SHOP_ITEM:
+				lines.append(Text.say("shop.item_bought", {"name": str(DataDB.get_shop_item(str(entry["id"])).get("name", ""))}))
 		gs._cause = before
 	return chips
 

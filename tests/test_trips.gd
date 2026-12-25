@@ -420,6 +420,22 @@ func test_one_arrival_waits_for_each_protagonist_on_any_day() -> void:
 						met[day] = true
 
 
+## Accepting a trip puts its ticket in the inventory, and the result says so.
+func test_an_invitation_that_gives_a_ticket_says_so() -> void:
+	var tickets := DataDB.regions.map(func(row: Dictionary) -> String: return str(row["ticket_item"]))
+	var checked := 0
+	for choice: Dictionary in DataDB.event_choices:
+		for entry: Variant in (choice["rewards"] as Array if choice.get("rewards") is Array else []):
+			var item := str((entry as Dictionary).get("target", ""))
+			if tickets.has(item):
+				GameState.start_new_run(str(DataDB.protagonists[0]["player_id"]))
+				var result := RunEvents.apply_event_choice(GameState, str(choice["event_id"]), str(choice["choice"]))
+				assert_eq(RunInventory.item_count(GameState, item), 1)
+				assert_true((result["lines"] as Array).has(Text.say("shop.item_bought", {"name": str(DataDB.get_shop_item(item)["name"])})), str(choice["event_id"]))
+				checked += 1
+	assert_gt(checked, 0)
+
+
 ## The committee's invitation names every protagonist's levels; each player gets their own three and hears of no others.
 func test_an_invitation_opens_only_the_players_own_levels() -> void:
 	for person: Dictionary in DataDB.protagonists:

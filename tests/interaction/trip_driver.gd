@@ -94,9 +94,10 @@ func _trip(region: Dictionary, drag: bool) -> void:
 	(office.find_child("VenueResultPanel", true, false) as Overlay).close()
 	await UiWait.pause(get_tree(), 0.6)
 	var goods: Dictionary = RunTrips.goods_here(GameState)[0]
+	var held := RunInventory.item_count(GameState, str(goods["item_id"]))   # the second trip may be to the same city
 	var card := _visible(office, "Supply_" + str(goods["item_id"]))
 	await _click(_visible(card, "Buy") if card != null else null, "a gift's Buy button")
-	if RunInventory.item_count(GameState, str(goods["item_id"])) != 1:
+	if RunInventory.item_count(GameState, str(goods["item_id"])) != held + 1:
 		_failures.append("the gift was not bought")
 	office.get_node("VenuesController").call("close_all")
 	await UiWait.pause(get_tree(), 0.6)
