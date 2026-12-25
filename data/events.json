@@ -5165,7 +5165,7 @@
   {
     "event_id": "EV232",
     "title": "Four Minutes Early",
-    "flavor": "You land in Singapore on Monday in a coat that you regret at once. Adeline Teo has a taxi waiting and a printed list of what Yezo promised on the last visit. There are nine items, and four have been crossed out. She asks, pleasantly, about the other five.",
+    "flavor": "You land in Singapore on Monday in a coat that you regret at once. Yū Teo has a taxi waiting and a printed list of what Yezo promised on the last visit. There are nine items, and four have been crossed out. He asks, pleasantly, about the other five.",
     "trigger": "Followup",
     "available": "Weekday",
     "hours": 1,
@@ -5217,7 +5217,7 @@
   {
     "event_id": "EV234",
     "title": "A Statement with Dates",
-    "flavor": "On Friday the joint statement comes with a table. Every promise has a date beside it and a name beside the date, and three of the names are yours. Adeline Teo says that this is simply how it is done here, and offers you a pen that has been tested.",
+    "flavor": "On Friday the joint statement comes with a table. Every promise has a date beside it and a name beside the date, and three of the names are yours. Yū Teo says that this is simply how it is done here, and offers you a pen that has been tested.",
     "trigger": "Followup",
     "available": "Weekday",
     "hours": 1,

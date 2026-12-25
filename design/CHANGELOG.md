@@ -4675,3 +4675,7 @@ Six files of the content team, with the parts of the Japan and five-region packa
 - **Changed in the packages:** 15 Office Hours answers that pleased two organizations at no cost please one; ten question themes, so that the party's activists and Steering Committee keep the taste Cameron gave them; EV263's first choice no longer promises a vote that nothing would record; the first name on each bill's two-name visit list (Lyosha Morozov in all eight) gave way to the second.
 - **Cameron's rulings:** `design/CANON_RULINGS.md` section 24, among them "craftspeople" and not "makers".
 - **Still missing:** `design/proposals/CONTENT_TEAM_MISSING_2026-12-25.md`.
+
+## Twenty pictures for the city people (2026-12-25, Cameron)
+
+VEN10 to VEN29: the six hosts, and everyone for Tokyo and Washington. The people hidden until they had a picture now show there. The hosts' opponent and visitor versions (OP160 to OP165, VI199 to VI204) use the same picture in every mood until their own are drawn (`data/art.json`, `character_aliases`). Four people changed to match their picture (`design/CANON_RULINGS.md` section 24; `tools/workbook/archive/city_people_pictures_2026-12-25.py`). Still to draw: VEN30 to VEN57.

@@ -3141,31 +3141,31 @@
     "note": "Draft 2026-12-24. Same person as OP164 and VI203.",
     "days": null,
     "months": null,
-    "gender": "M"
+    "gender": "F"
   },
   {
     "character_id": "VEN15",
-    "name": "Adeline Teo",
-    "name_jp": "アデリン・テオ",
-    "romaji": "Aderin Teo",
+    "name": "Yū Teo",
+    "name_jp": "ユウ・テオ",
+    "romaji": "Yū Teo",
     "title": "Senior Liaison, Government of Singapore",
     "site": "VN31; VN32; VN33; VN34",
     "note": "Draft 2026-12-24. Same person as OP165 and VI204.",
     "days": null,
     "months": null,
-    "gender": "F"
+    "gender": "M"
   },
   {
     "character_id": "VEN16",
-    "name": "Nobue Tadokoro",
-    "name_jp": "田所信枝",
-    "romaji": "Tadokoro Nobue",
+    "name": "Nobuo Tadokoro",
+    "name_jp": "田所信夫",
+    "romaji": "Tadokoro Nobuo",
     "title": "Gallery Regular",
     "site": "VN11; VN12; VN13; VN14",
-    "note": "Approved by Cameron 2026-12-24. Look: Seventies, neat gray bob, plum cardigan, a visitor badge on a worn ribbon and a cushion under one arm",
+    "note": "Name and picture: Cameron, 2026-12-25. Look: seventies, stern, sunglasses, a flowered shirt",
     "days": null,
     "months": null,
-    "gender": "F"
+    "gender": "M"
   },
   {
     "character_id": "VEN17",
@@ -3205,15 +3205,15 @@
   },
   {
     "character_id": "VEN20",
-    "name": "Mitsuko Iwasa",
-    "name_jp": "岩佐光子",
-    "romaji": "Iwasa Mitsuko",
-    "title": "Tea Caterer",
+    "name": "Mitsuo Iwasa",
+    "name_jp": "岩佐光夫",
+    "romaji": "Iwasa Mitsuo",
+    "title": "Tea Delivery Driver",
     "site": "VN11; VN12; VN13; VN14",
-    "note": "Approved by Cameron 2026-12-24. Look: Sixties, white apron over a dark kimono jacket, sleeves tied back, a lacquer tray",
+    "note": "Name and picture: Cameron, 2026-12-25. Look: a young man in a cap, carrying cases of bottled tea",
     "days": null,
     "months": null,
-    "gender": "F"
+    "gender": "M"
   },
   {
     "character_id": "VEN21",

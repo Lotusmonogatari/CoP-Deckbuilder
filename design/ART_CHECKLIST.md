@@ -8,12 +8,12 @@ stands in for every expression.
 | Kind | Drawn |
 |---|---|
 | Protagonists | 24 / 28 |
-| Opponents | 355 / 820 |
+| Opponents | 355 / 825 |
 | Staff | 120 / 120 |
-| Visitors | 990 / 1130 |
+| Visitors | 990 / 1135 |
 | Card art | 70 / 76 |
 | Backgrounds | 52 / 52 |
-| Area characters (open-world people: VEN = one venue, CA = Capital Area, CB = Capitol interior, DI = District) | 257 / 305 |
+| Area characters (open-world people: VEN = one venue, CA = Capital Area, CB = Capitol interior, DI = District) | 277 / 305 |
 | Organisation icons | 32 / 32 |
 | Audience icons (Boosters panel) | 5 / 5 |
 | Shop item icons | 40 / 58 |
@@ -21,7 +21,7 @@ stands in for every expression.
 | Venue backgrounds | 19 / 44 |
 | Offices abroad | 0 / 6 |
 | Venue activity icons | 52 / 59 |
-| Decision scenes with a picture to show | 38 / 64 |
+| Decision scenes with a picture to show | 112 / 138 |
 
 ## Protagonists — `assets/characters/protagonists/`
 
@@ -199,7 +199,8 @@ stands in for every expression.
 | OP162 | Diego Huamán Salazar | ☐ | ☐ | ☐ | ☐ | ☐ |
 | OP163 | Giulia Ferrante | ☐ | ☐ | ☐ | ☐ | ☐ |
 | OP164 | Lin Yuxuan | ☐ | ☐ | ☐ | ☐ | ☐ |
-| OP165 | Adeline Teo | ☐ | ☐ | ☐ | ☐ | ☐ |
+| OP165 | Yū Teo | ☐ | ☐ | ☐ | ☐ | ☐ |
+| OP160 | Ayane Kirihara | ☐ | ☐ | ☐ | ☐ | ☐ |
 
 ## Staff — `assets/characters/staff/`
 
@@ -459,7 +460,8 @@ stands in for every expression.
 | VI201 | Diego Huamán Salazar | ☐ | ☐ | ☐ | ☐ | ☐ |
 | VI202 | Giulia Ferrante | ☐ | ☐ | ☐ | ☐ | ☐ |
 | VI203 | Lin Yuxuan | ☐ | ☐ | ☐ | ☐ | ☐ |
-| VI204 | Adeline Teo | ☐ | ☐ | ☐ | ☐ | ☐ |
+| VI204 | Yū Teo | ☐ | ☐ | ☐ | ☐ | ☐ |
+| VI199 | Ayane Kirihara | ☐ | ☐ | ☐ | ☐ | ☐ |
 
 ## Card art — `assets/cards/art/`
 
@@ -860,26 +862,26 @@ stands in for every expression.
 | VEN07.png | Matsy Nakamura (VN01) | ✓ |
 | VEN08.png | Fuyudzuru Fujiwara (VN05) | ✓ |
 | VEN09.png | Ciarán Doyle (VN05) | ✓ |
-| VEN10.png | Ayane Kirihara (VN11; VN12; VN13; VN14) | ☐ |
-| VEN11.png | Megan Alvarado (VN15; VN16; VN17; VN18) | ☐ |
-| VEN12.png | Diego Huamán Salazar (VN19; VN20; VN21; VN22) | ☐ |
-| VEN13.png | Giulia Ferrante (VN23; VN24; VN25; VN26) | ☐ |
-| VEN14.png | Lin Yuxuan (VN27; VN28; VN29; VN30) | ☐ |
-| VEN15.png | Adeline Teo (VN31; VN32; VN33; VN34) | ☐ |
-| VEN16.png | Nobue Tadokoro (VN11; VN12; VN13; VN14) | ☐ |
-| VEN17.png | Keisuke Hatano (VN11; VN12; VN13; VN14) | ☐ |
-| VEN18.png | Riho Ninomiya (VN11; VN12; VN13; VN14) | ☐ |
-| VEN19.png | Kanji Utsugi (VN11; VN12; VN13; VN14) | ☐ |
-| VEN20.png | Mitsuko Iwasa (VN11; VN12; VN13; VN14) | ☐ |
-| VEN21.png | Kazuma Orihara (VN11; VN12; VN13; VN14) | ☐ |
-| VEN22.png | Chinami Kurihara (VN11; VN12; VN13; VN14) | ☐ |
-| VEN23.png | Dorothy Pennington (VN15; VN16; VN17; VN18) | ☐ |
-| VEN24.png | Terrence Oakley (VN15; VN16; VN17; VN18) | ☐ |
-| VEN25.png | Priya Venkataraman (VN15; VN16; VN17; VN18) | ☐ |
-| VEN26.png | Elmer Lindgren (VN15; VN16; VN17; VN18) | ☐ |
-| VEN27.png | Yolanda Whitaker (VN15; VN16; VN17; VN18) | ☐ |
-| VEN28.png | Caleb Thornbury (VN15; VN16; VN17; VN18) | ☐ |
-| VEN29.png | Josephine Baptiste (VN15; VN16; VN17; VN18) | ☐ |
+| VEN10.png | Ayane Kirihara (VN11; VN12; VN13; VN14) | ✓ |
+| VEN11.png | Megan Alvarado (VN15; VN16; VN17; VN18) | ✓ |
+| VEN12.png | Diego Huamán Salazar (VN19; VN20; VN21; VN22) | ✓ |
+| VEN13.png | Giulia Ferrante (VN23; VN24; VN25; VN26) | ✓ |
+| VEN14.png | Lin Yuxuan (VN27; VN28; VN29; VN30) | ✓ |
+| VEN15.png | Yū Teo (VN31; VN32; VN33; VN34) | ✓ |
+| VEN16.png | Nobuo Tadokoro (VN11; VN12; VN13; VN14) | ✓ |
+| VEN17.png | Keisuke Hatano (VN11; VN12; VN13; VN14) | ✓ |
+| VEN18.png | Riho Ninomiya (VN11; VN12; VN13; VN14) | ✓ |
+| VEN19.png | Kanji Utsugi (VN11; VN12; VN13; VN14) | ✓ |
+| VEN20.png | Mitsuo Iwasa (VN11; VN12; VN13; VN14) | ✓ |
+| VEN21.png | Kazuma Orihara (VN11; VN12; VN13; VN14) | ✓ |
+| VEN22.png | Chinami Kurihara (VN11; VN12; VN13; VN14) | ✓ |
+| VEN23.png | Dorothy Pennington (VN15; VN16; VN17; VN18) | ✓ |
+| VEN24.png | Terrence Oakley (VN15; VN16; VN17; VN18) | ✓ |
+| VEN25.png | Priya Venkataraman (VN15; VN16; VN17; VN18) | ✓ |
+| VEN26.png | Elmer Lindgren (VN15; VN16; VN17; VN18) | ✓ |
+| VEN27.png | Yolanda Whitaker (VN15; VN16; VN17; VN18) | ✓ |
+| VEN28.png | Caleb Thornbury (VN15; VN16; VN17; VN18) | ✓ |
+| VEN29.png | Josephine Baptiste (VN15; VN16; VN17; VN18) | ✓ |
 | VEN30.png | Rosa Quispe Mamani (VN19; VN20; VN21; VN22) | ☐ |
 | VEN31.png | Ernesto Villanueva Tello (VN19; VN20; VN21; VN22) | ☐ |
 | VEN32.png | Carmela Higa Rojas (VN19; VN20; VN21; VN22) | ☐ |
@@ -1225,3 +1227,77 @@ stands in for every expression.
 | DS87 (Mandatory) | EV235 | none named | DEC_PLACE_CAPITOL ☐ | none |
 | DS88 (Mandatory) | EV236 | none named | DEC_PLACE_CAPITOL ☐ | none |
 | DS89 (Mandatory) | EV237 | none named | DEC_PLACE_CAPITOL ☐ | none |
+| DS36 (Mandatory) | EV177 | none named | DEC_PLACE_CAPITOL ☐ | none |
+| DS37 (Optional) | EV178 | none named | DEC_PLACE_CAPITOL ☐ | none |
+| DS38 (Mandatory) | EV179 | none named | OFFICE_TOKYO ☐ | OP160 ☐ |
+| DS39 (Mandatory) | EV180 | none named | OFFICE_TOKYO ☐ | OP160 ☐ |
+| DS40 (Mandatory) | EV181 | none named | OFFICE_TOKYO ☐ | OP160 ☐ |
+| DS41 (Mandatory) | EV182 | none named | DEC_PLACE_CAPITOL ☐ | none |
+| DS42 (Mandatory) | EV183 | none named | DEC_PLACE_CAPITOL ☐ | none |
+| DS43 (Mandatory) | EV184 | none named | DEC_PLACE_CAPITOL ☐ | none |
+| DS44 (Mandatory) | EV185 | none named | DEC_PLACE_CAPITOL ☐ | none |
+| DS45 (Mandatory) | EV186 | none named | DEC_PLACE_CAPITOL ☐ | none |
+| DS46 (Optional) | EV187 | none named | DEC_PLACE_CAPITOL ☐ | none |
+| DS47 (Mandatory) | EV188 | none named | OFFICE_TOKYO ☐ | OP160 ☐ |
+| DS48 (Mandatory) | EV189 | none named | OFFICE_TOKYO ☐ | OP160 ☐ |
+| DS49 (Mandatory) | EV190 | none named | OFFICE_TOKYO ☐ | OP160 ☐ |
+| DS50 (Mandatory) | EV191 | none named | DEC_PLACE_CAPITOL ☐ | none |
+| DS51 (Mandatory) | EV192 | none named | DEC_PLACE_CAPITOL ☐ | none |
+| DS52 (Mandatory) | EV193 | none named | DEC_PLACE_CAPITOL ☐ | none |
+| DS53 (Mandatory) | EV194 | none named | DEC_PLACE_CAPITOL ☐ | none |
+| DS90 (Mandatory) | EV240 | none named | DEC_PLACE_CAPITOL ☐ | none |
+| DS91 (Mandatory) | EV241 | none named | DEC_PLACE_CAPITOL ☐ | none |
+| DS92 (Mandatory) | EV242 | none named | DEC_PLACE_CAPITOL ☐ | none |
+| DS93 (Mandatory) | EV243 | none named | DEC_PLACE_CAPITOL ☐ | none |
+| DS94 (Mandatory) | EV244 | none named | DEC_PLACE_CAPITOL ☐ | none |
+| DS95 (Mandatory) | EV245 | none named | DEC_PLACE_CAPITOL ☐ | none |
+| DS140 (Optional) | EV290 | none named | DEC_PLACE_CAPITOL ☐ | none |
+| DS141 (Mandatory) | EV291 | none named | OFFICE_TOKYO ☐ | OP160 ☐ |
+| DS142 (Mandatory) | EV292 | none named | OFFICE_TOKYO ☐ | OP160 ☐ |
+| DS143 (Mandatory) | EV293 | none named | OFFICE_TOKYO ☐ | OP160 ☐ |
+| DS144 (Mandatory) | EV294 | none named | DEC_PLACE_CAPITOL ☐ | none |
+| DS145 (Mandatory) | EV295 | none named | DEC_PLACE_CAPITOL ☐ | none |
+| DS146 (Mandatory) | EV296 | none named | DEC_PLACE_CAPITOL ☐ | none |
+| DS147 (Mandatory) | EV297 | none named | DEC_PLACE_CAPITOL ☐ | none |
+| DS148 (Optional) | EV298 | none named | DEC_PLACE_CAPITOL ☐ | none |
+| DS149 (Mandatory) | EV299 | none named | OFFICE_TOKYO ☐ | OP160 ☐ |
+| DS150 (Mandatory) | EV300 | none named | OFFICE_TOKYO ☐ | OP160 ☐ |
+| DS151 (Mandatory) | EV301 | none named | OFFICE_TOKYO ☐ | OP160 ☐ |
+| DS152 (Mandatory) | EV302 | none named | DEC_PLACE_CAPITOL ☐ | none |
+| DS153 (Mandatory) | EV303 | none named | DEC_PLACE_CAPITOL ☐ | none |
+| DS154 (Mandatory) | EV304 | none named | DEC_PLACE_CAPITOL ☐ | none |
+| DS155 (Mandatory) | EV305 | none named | DEC_PLACE_CAPITOL ☐ | none |
+| DS156 (Optional) | EV306 | none named | DEC_PLACE_CAPITOL ☐ | none |
+| DS157 (Mandatory) | EV307 | none named | OFFICE_TOKYO ☐ | OP160 ☐ |
+| DS158 (Mandatory) | EV308 | none named | OFFICE_TOKYO ☐ | OP160 ☐ |
+| DS159 (Mandatory) | EV309 | none named | OFFICE_TOKYO ☐ | OP160 ☐ |
+| DS160 (Mandatory) | EV310 | none named | DEC_PLACE_CAPITOL ☐ | none |
+| DS161 (Mandatory) | EV311 | none named | DEC_PLACE_CAPITOL ☐ | none |
+| DS162 (Mandatory) | EV312 | none named | DEC_PLACE_CAPITOL ☐ | none |
+| DS163 (Mandatory) | EV313 | none named | DEC_PLACE_CAPITOL ☐ | none |
+| DS96 (Mandatory) | EV246 | none named | DEC_PLACE_CAPITOL ☐ | none |
+| DS97 (Mandatory) | EV247 | none named | DEC_PLACE_CAPITOL ☐ | none |
+| DS98 (Mandatory) | EV248 | none named | DEC_PLACE_CAPITOL ☐ | none |
+| DS99 (Mandatory) | EV249 | none named | DEC_PLACE_CAPITOL ☐ | none |
+| DS100 (Mandatory) | EV250 | none named | DEC_PLACE_CAPITOL ☐ | none |
+| DS101 (Mandatory) | EV251 | none named | DEC_PLACE_CAPITOL ☐ | none |
+| DS102 (Mandatory) | EV252 | none named | DEC_PLACE_CAPITOL ☐ | none |
+| DS103 (Mandatory) | EV253 | none named | DEC_PLACE_CAPITOL ☐ | none |
+| DS104 (Mandatory) | EV254 | none named | DEC_PLACE_CAPITOL ☐ | none |
+| DS105 (Mandatory) | EV255 | none named | DEC_PLACE_CAPITOL ☐ | none |
+| DS106 (Mandatory) | EV256 | none named | DEC_PLACE_CAPITOL ☐ | none |
+| DS107 (Mandatory) | EV257 | none named | DEC_PLACE_CAPITOL ☐ | none |
+| DS108 (Mandatory) | EV258 | none named | DEC_PLACE_CAPITOL ☐ | none |
+| DS109 (Mandatory) | EV259 | none named | DEC_PLACE_CAPITOL ☐ | none |
+| DS110 (Mandatory) | EV260 | none named | DEC_PLACE_CAPITOL ☐ | none |
+| DS111 (Mandatory) | EV261 | none named | DEC_PLACE_CAPITOL ☐ | none |
+| DS112 (Mandatory) | EV262 | none named | DEC_PLACE_CAPITOL ☐ | none |
+| DS113 (Mandatory) | EV263 | none named | DEC_PLACE_CAPITOL ☐ | none |
+| DS54 (Mandatory) | EV195 | none named | DEC_PLACE_CAPITOL ☐ | none |
+| DS55 (Mandatory) | EV196 | none named | DEC_PLACE_CAPITOL ☐ | none |
+| DS170 (Mandatory) | EV206 | none named | DEC_PLACE_CAPITOL ☐ | none |
+| DS171 (Mandatory) | EV207 | none named | DEC_PLACE_CAPITOL ☐ | none |
+| DS172 (Mandatory) | EV214 | none named | DEC_PLACE_CAPITOL ☐ | none |
+| DS173 (Mandatory) | EV215 | none named | DEC_PLACE_CAPITOL ☐ | none |
+| DS174 (Mandatory) | EV222 | none named | DEC_PLACE_CAPITOL ☐ | none |
+| DS175 (Mandatory) | EV223 | none named | DEC_PLACE_CAPITOL ☐ | none |
