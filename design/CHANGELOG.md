@@ -4683,3 +4683,7 @@ VEN10 to VEN29: the six hosts, and everyone for Tokyo and Washington. The people
 ## Full gate on the Tokyo trips, the extremes and the pictures (2026-12-25, Cameron)
 
 The unit tests, the click tests and the text sweep passed. Three data-step checks failed and were fixed: the exporter's follow-up count stopped with an error when no protagonists were loaded (only its own self-test does that), and the tables in `design/economy/` were older than the import, which failed two checks. No game file changed; every check in the data step was rerun and passed.
+
+## Lin Yuxuan's Japanese name is 林雨萱 (2026-12-25, Cameron)
+
+Changed on the Visitors and Area Characters tabs, because 宇軒 is usually a man's name. The reading (Rin Uken) stays the same. The Japanese font was cut again to hold 萱.

@@ -276,3 +276,4 @@ How the code is organised (autoloads, the rules-versus-screens split, the battle
 - The bars' extremes: a folder at Friction or Conformity, a law that stops the drift, donor groups, and an emergency motion back at 50; switched off until the content is in (2026-12-24, Cameron; branch `claude/clever-goodall-aagrc8`)
 - Tokyo's freshman and committee trips and the extremes of Japan, the USA, Peru and Italy (still switched off), a Protagonist column on Decision Scenes, "craftspeople" and not "makers" (2026-12-25, Cameron; branch `claude/clever-goodall-aagrc8`)
 - Pictures for 20 city people (VEN10 to VEN29); the six hosts use theirs as opponents and visitors too; Yū Teo, Nobuo Tadokoro and Mitsuo Iwasa renamed, Lin Yuxuan is a woman (2026-12-25, Cameron; branch `claude/clever-goodall-aagrc8`)
+- Lin Yuxuan's Japanese name is 林雨萱 (2026-12-25, Cameron; branch `claude/clever-goodall-aagrc8`)
