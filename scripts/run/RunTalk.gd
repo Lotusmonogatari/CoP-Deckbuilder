@@ -13,11 +13,17 @@ static func is_open(gs: Node, level: Dictionary) -> bool:
 		and RunLevel.is_level_discovered(gs, level) and RunLevel.level_is_for_player(gs, level) and RunLevel.level_law_open(gs, level)
 
 
-## The topics of the open levels.
+## True once the event that starts an event-only level has come, whatever the player answered: the news is out (the minister's remark, TP06).
+static func is_out(gs: Node, level: Dictionary) -> bool:
+	return gs.is_event_only(level) and not gs.is_retired(level) and DataDB.event_choices.any(func(choice: Dictionary) -> bool:
+		return gs.event_choice_level(choice) == str(level["level_id"]) and gs.event_last_at.has(str(choice["event_id"])))
+
+
+## The topics of the open levels, and of the event-only levels whose event has come.
 static func open_topics(gs: Node) -> Array[String]:
 	var found: Array[String] = []
 	for level: Dictionary in DataDB.levels:
-		if level.get("topic") != null and is_open(gs, level):
+		if level.get("topic") != null and (is_open(gs, level) or is_out(gs, level)):
 			found.append(str(level["topic"]))
 	return found
 

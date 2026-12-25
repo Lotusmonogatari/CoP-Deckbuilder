@@ -1,5 +1,7 @@
 # What the content team still needs to send (2026-12-25)
 
+**Update, later the same day: everything in this list has arrived and is in the game.** All twelve extremes are switched on. The notes in section 3 still apply to new files. The original request follows.
+
 **Summary.** The six files are in the game: both Tokyo trips, and the extremes of Japan, the USA, Peru and Italy. The extremes stay switched off until their **emergency motions** arrive, because a law passed at an extreme has to be able to end. Three things are missing.
 
 | # | Missing | How much | Where it is described |

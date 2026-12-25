@@ -8,6 +8,8 @@ const NAMED := ["EV74", "EV81", "EV114", "EV115"]
 ## Venue lines Cameron wrote with a gendered word on purpose (2026-12-06: "Anything I edit can be allowed; the gates are for Claude's edits"). Add a
 ## line here when Cameron's own wording trips this check; Claude's own lines still follow the rule.
 const CAMERON_ALLOWED_LINES := ["VL044"]
+## The same for event text, word by word: the bill behind EV464 is about women in politics (2026-12-25, "Revert the ev464 to be about women").
+const CAMERON_ALLOWED_WORDS := {"EV464": ["women"]}
 const FORBIDDEN := "\\b(he|she|his|him|himself|herself|her|hers|man|men|woman|women|boy|girl|gentleman|lady|madam|wife|husband|grandson|granddaughter|grandmother|grandfather)\\b"
 
 
@@ -20,7 +22,7 @@ func _rule_for(event_id: String, texts: Dictionary) -> RegEx:
 	while not scene.is_empty() and DecisionScenes.is_follow_up(scene[0]):
 		scene = [DecisionScenes.find(DataDB.decision_scenes, str(scene[0]["follows"]))]
 		story += " " + str(texts.get(str(scene[0].get("event_id", "")), ""))
-	var allowed: Array = []
+	var allowed: Array = (CAMERON_ALLOWED_WORDS.get(event_id, []) as Array).duplicate()
 	for person: Dictionary in _people():
 		if (person["called"] as Array).any(func(name: String) -> bool: return story.contains(name)):
 			allowed.append_array(person["words"])

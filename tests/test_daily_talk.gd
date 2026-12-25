@@ -54,6 +54,30 @@ func test_a_hidden_level_is_not_talked_about() -> void:
 		assert_has(RunTalk.open_topics(GameState), str(level["topic"]))
 
 
+func test_an_event_only_topic_is_talked_about_once_its_event_has_come() -> void:
+	var checked := 0
+	for level: Dictionary in DataDB.levels:
+		if level.get("topic") == null or not GameState.is_event_only(level) or GameState.is_retired(level):
+			continue
+		var topic := str(level["topic"])
+		var starts: Array = DataDB.event_choices.filter(func(c: Dictionary) -> bool: return GameState.event_choice_level(c) == str(level["level_id"]))
+		assert_gt(starts.size(), 0, "%s has an event" % level["level_id"])
+		assert_does_not_have(RunTalk.open_topics(GameState), topic, "nobody knows yet")
+		var event_id := str(starts[0]["event_id"])
+		var answers: Array = EventEngine.choices_for(DataDB.event_choices, event_id)
+		var quiet: Array = answers.filter(func(c: Dictionary) -> bool: return GameState.event_choice_level(c).is_empty())
+		GameState.meta["Funds"] = 500000
+		RunEvents.apply_event_choice(GameState, event_id, str((quiet if not quiet.is_empty() else answers)[0]["choice"]))
+		assert_has(RunTalk.open_topics(GameState), topic, "out, even when the player said nothing")
+		var heard := false
+		for day in 120:
+			GameState.calendar["week"] = day
+			heard = heard or GameState.ticker_facts().has("topic:" + topic)
+		assert_true(heard, "%s has its day" % topic)
+		checked += 1
+	assert_gt(checked, 0)
+
+
 func test_a_bill_is_pending_only_until_its_vote() -> void:
 	var bill_id: String = RunTalk.open_bills(GameState)[0]
 	GameState.statute_book.append(StatuteBook.entry(DataDB.get_bill(bill_id), {"passed": true, "totals": {}}, "Yes", "", 0))

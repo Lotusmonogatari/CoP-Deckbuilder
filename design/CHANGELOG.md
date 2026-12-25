@@ -4702,4 +4702,9 @@ Five new files of the content team, in the later copies Cameron sent as a zip th
 
 **New rule: the talk of the day** (`scripts/rules/DailyTalk.gd`, `scripts/run/RunTalk.gd`). Five open topics and five undecided bills a day have their lines play (Balance: Talk: Topics per Day, Talk: Bills per Day). The words `topic` and `pending` are new conditions for ticker and hallway lines only.
 
-The exporter no longer counts a follow-up as a price when it looks for a choice that costs nothing. Changed in the files: Yū Teo's and Lin Yuxuan's names and pronouns, and one line about new candidates (EV464) that named their gender. TP06's lines never play, because its level (LV143) only opens from an event. New tests: `test_daily_talk.gd`, and `test_bar_extreme_rows.gd`, which plays every extreme from its folder to the motion.
+The exporter no longer counts a follow-up as a price when it looks for a choice that costs nothing. Changed in the files: Yū Teo's and Lin Yuxuan's names and pronouns. New tests: `test_daily_talk.gd`, and `test_bar_extreme_rows.gd`, which plays every extreme from its folder to the motion.
+
+## EV464 about women again, and the lines of TP06 play (2026-12-25, Cameron)
+
+- **EV464** ("The Last Line of the List", after the Candidate Gender Parity Act) has the team's own first sentence back: "There are three new women on your party's list". The genderless-text test allows that one word in that one event.
+- **TP06** (the fast-track permits): its four news lines and four hallway lines join the talk of the day once the event "The Minister's Remark Reaches the Press" (EV152) has come, whatever the player answered. Before it, nobody knows of the idea. The rule holds for any event-only level with a topic (`RunTalk.is_out`).

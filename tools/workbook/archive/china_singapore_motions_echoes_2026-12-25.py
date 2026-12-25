@@ -33,8 +33,6 @@ def rows(package, tab):
 
 # Yū Teo's name and sex, and Lin Yuxuan's, follow the pictures (Cameron, 2026-12-25); the files were written before.
 PEOPLE = [("Adeline Teo", "Yū Teo"), ("Adeline", "Yū"), ("tonnes", "tons"), ("tonne", "ton"),
-          ("There are three new women on your party's list, and a candidate of long standing has been moved down to its last line. The candidate has",
-           "Three candidates have joined your party's list under the new Act, and one of long standing has been moved down to its last line. That candidate has"),
           ("which of his own six signatures he would keep", "which of her own six signatures she would keep"),
           ("He answers by return. He would keep two", "She answers by return. She would keep two"),
           ("At that price, she writes, they", "At that price, he writes, they"), ("which rules she would change", "which rules he would change"),

@@ -21,7 +21,7 @@ stands in for every expression.
 | Venue backgrounds | 19 / 44 |
 | Offices abroad | 0 / 6 |
 | Venue activity icons | 52 / 59 |
-| Decision scenes with a picture to show | 112 / 138 |
+| Decision scenes with a picture to show | 184 / 222 |
 
 ## Protagonists — `assets/characters/protagonists/`
 
@@ -1301,3 +1301,87 @@ stands in for every expression.
 | DS173 (Mandatory) | EV215 | none named | DEC_PLACE_CAPITOL ☐ | none |
 | DS174 (Mandatory) | EV222 | none named | DEC_PLACE_CAPITOL ☐ | none |
 | DS175 (Mandatory) | EV223 | none named | DEC_PLACE_CAPITOL ☐ | none |
+| DS114 (Mandatory) | EV264 | none named | DEC_PLACE_CAPITOL ☐ | none |
+| DS115 (Mandatory) | EV265 | none named | DEC_PLACE_CAPITOL ☐ | none |
+| DS116 (Mandatory) | EV266 | none named | DEC_PLACE_CAPITOL ☐ | none |
+| DS117 (Mandatory) | EV267 | none named | DEC_PLACE_CAPITOL ☐ | none |
+| DS118 (Mandatory) | EV268 | none named | DEC_PLACE_CAPITOL ☐ | none |
+| DS119 (Mandatory) | EV269 | none named | DEC_PLACE_CAPITOL ☐ | none |
+| DS120 (Mandatory) | EV270 | none named | DEC_PLACE_CAPITOL ☐ | none |
+| DS121 (Mandatory) | EV271 | none named | DEC_PLACE_CAPITOL ☐ | none |
+| DS122 (Mandatory) | EV272 | none named | DEC_PLACE_CAPITOL ☐ | none |
+| DS123 (Mandatory) | EV273 | none named | DEC_PLACE_CAPITOL ☐ | none |
+| DS124 (Mandatory) | EV274 | none named | DEC_PLACE_CAPITOL ☐ | none |
+| DS125 (Mandatory) | EV275 | none named | DEC_PLACE_CAPITOL ☐ | none |
+| DS180 (Mandatory) | EV330 | none named | DEC_PLACE_CAPITOL ☐ | OP10 ✓ |
+| DS181 (Mandatory) | EV331 | none named | DEC_PLACE_CAPITOL ☐ | none |
+| DS182 (Mandatory) | EV332 | none named | DEC_PLACE_CAPITOL ☐ | OP27 ✓ |
+| DS183 (Mandatory) | EV333 | none named | DEC_PLACE_CAPITOL ☐ | OP10 ✓ |
+| DS184 (Mandatory) | EV334 | none named | DEC_PLACE_CAPITOL ☐ | none |
+| DS185 (Mandatory) | EV335 | none named | DEC_PLACE_CAPITOL ☐ | OP27 ✓ |
+| DS186 (Mandatory) | EV336 | none named | DEC_PLACE_CAPITOL ☐ | OP10 ✓ |
+| DS187 (Mandatory) | EV337 | none named | DEC_PLACE_CAPITOL ☐ | none |
+| DS188 (Mandatory) | EV338 | none named | DEC_PLACE_CAPITOL ☐ | OP27 ✓ |
+| DS189 (Mandatory) | EV339 | none named | DEC_PLACE_CAPITOL ☐ | OP10 ✓ |
+| DS190 (Mandatory) | EV340 | none named | DEC_PLACE_CAPITOL ☐ | none |
+| DS191 (Mandatory) | EV341 | none named | DEC_PLACE_CAPITOL ☐ | OP27 ✓ |
+| DS192 (Mandatory) | EV342 | none named | DEC_PLACE_CAPITOL ☐ | OP10 ✓ |
+| DS193 (Mandatory) | EV343 | none named | DEC_PLACE_CAPITOL ☐ | none |
+| DS194 (Mandatory) | EV344 | none named | DEC_PLACE_CAPITOL ☐ | OP27 ✓ |
+| DS195 (Mandatory) | EV345 | none named | DEC_PLACE_CAPITOL ☐ | OP10 ✓ |
+| DS196 (Mandatory) | EV346 | none named | DEC_PLACE_CAPITOL ☐ | none |
+| DS197 (Mandatory) | EV347 | none named | DEC_PLACE_CAPITOL ☐ | OP27 ✓ |
+| DS198 (Mandatory) | EV348 | none named | DEC_PLACE_CAPITOL ☐ | OP10 ✓ |
+| DS199 (Mandatory) | EV349 | none named | DEC_PLACE_CAPITOL ☐ | none |
+| DS200 (Mandatory) | EV350 | none named | DEC_PLACE_CAPITOL ☐ | OP27 ✓ |
+| DS201 (Mandatory) | EV351 | none named | DEC_PLACE_CAPITOL ☐ | OP10 ✓ |
+| DS202 (Mandatory) | EV352 | none named | DEC_PLACE_CAPITOL ☐ | none |
+| DS203 (Mandatory) | EV353 | none named | DEC_PLACE_CAPITOL ☐ | OP27 ✓ |
+| DS204 (Mandatory) | EV354 | none named | DEC_PLACE_CAPITOL ☐ | OP10 ✓ |
+| DS205 (Mandatory) | EV355 | none named | DEC_PLACE_CAPITOL ☐ | none |
+| DS206 (Mandatory) | EV356 | none named | DEC_PLACE_CAPITOL ☐ | OP27 ✓ |
+| DS207 (Mandatory) | EV357 | none named | DEC_PLACE_CAPITOL ☐ | OP10 ✓ |
+| DS208 (Mandatory) | EV358 | none named | DEC_PLACE_CAPITOL ☐ | none |
+| DS209 (Mandatory) | EV359 | none named | DEC_PLACE_CAPITOL ☐ | OP27 ✓ |
+| DS210 (Mandatory) | EV360 | none named | DEC_PLACE_CAPITOL ☐ | OP10 ✓ |
+| DS211 (Mandatory) | EV361 | none named | DEC_PLACE_CAPITOL ☐ | none |
+| DS212 (Mandatory) | EV362 | none named | DEC_PLACE_CAPITOL ☐ | OP27 ✓ |
+| DS213 (Mandatory) | EV363 | none named | DEC_PLACE_CAPITOL ☐ | OP10 ✓ |
+| DS214 (Mandatory) | EV364 | none named | DEC_PLACE_CAPITOL ☐ | none |
+| DS215 (Mandatory) | EV365 | none named | DEC_PLACE_CAPITOL ☐ | OP27 ✓ |
+| DS220 (Mandatory) | EV418 | none named | DEC_PLACE_CAPITOL ☐ | none |
+| DS221 (Mandatory) | EV421 | none named | DEC_PLACE_CAPITOL ☐ | none |
+| DS222 (Mandatory) | EV424 | none named | DEC_PLACE_CAPITOL ☐ | none |
+| DS223 (Mandatory) | EV433 | none named | DEC_PLACE_CAPITOL ☐ | none |
+| DS224 (Mandatory) | EV436 | none named | DEC_PLACE_CAPITOL ☐ | none |
+| DS225 (Mandatory) | EV439 | none named | DEC_PLACE_CAPITOL ☐ | none |
+| DS226 (Mandatory) | EV448 | none named | DEC_PLACE_CAPITOL ☐ | none |
+| DS227 (Mandatory) | EV451 | none named | DEC_PLACE_CAPITOL ☐ | none |
+| DS228 (Mandatory) | EV454 | none named | DEC_PLACE_CAPITOL ☐ | none |
+| DS229 (Mandatory) | EV497 | none named | DEC_PLACE_CAPITOL ☐ | none |
+| DS230 (Mandatory) | EV500 | none named | DEC_PLACE_CAPITOL ☐ | none |
+| DS231 (Mandatory) | EV503 | none named | DEC_PLACE_CAPITOL ☐ | none |
+| DS232 (Mandatory) | EV512 | none named | DEC_PLACE_CAPITOL ☐ | none |
+| DS233 (Mandatory) | EV515 | none named | DEC_PLACE_CAPITOL ☐ | none |
+| DS234 (Mandatory) | EV518 | none named | DEC_PLACE_CAPITOL ☐ | none |
+| DS235 (Mandatory) | EV551 | none named | DEC_PLACE_CAPITOL ☐ | none |
+| DS236 (Mandatory) | EV554 | none named | DEC_PLACE_CAPITOL ☐ | none |
+| DS237 (Mandatory) | EV557 | none named | DEC_PLACE_CAPITOL ☐ | none |
+| DS238 (Mandatory) | EV560 | none named | DEC_PLACE_CAPITOL ☐ | none |
+| DS239 (Mandatory) | EV563 | none named | DEC_PLACE_CAPITOL ☐ | none |
+| DS240 (Mandatory) | EV566 | none named | DEC_PLACE_CAPITOL ☐ | none |
+| DS241 (Mandatory) | EV611 | none named | DEC_PLACE_CAPITOL ☐ | none |
+| DS242 (Mandatory) | EV614 | none named | DEC_PLACE_CAPITOL ☐ | none |
+| DS243 (Mandatory) | EV617 | none named | DEC_PLACE_CAPITOL ☐ | none |
+| DS244 (Mandatory) | EV638 | none named | DEC_PLACE_CAPITOL ☐ | none |
+| DS245 (Mandatory) | EV641 | none named | DEC_PLACE_CAPITOL ☐ | none |
+| DS246 (Mandatory) | EV644 | none named | DEC_PLACE_CAPITOL ☐ | none |
+| DS247 (Mandatory) | EV713 | none named | DEC_PLACE_CAPITOL ☐ | none |
+| DS248 (Mandatory) | EV716 | none named | DEC_PLACE_CAPITOL ☐ | none |
+| DS249 (Mandatory) | EV719 | none named | DEC_PLACE_CAPITOL ☐ | none |
+| DS250 (Mandatory) | EV732 | none named | DEC_PLACE_CAPITOL ☐ | none |
+| DS251 (Mandatory) | EV735 | none named | DEC_PLACE_CAPITOL ☐ | none |
+| DS176 (Mandatory) | EV230 | none named | DEC_PLACE_CAPITOL ☐ | none |
+| DS177 (Mandatory) | EV231 | none named | DEC_PLACE_CAPITOL ☐ | none |
+| DS178 (Mandatory) | EV238 | none named | DEC_PLACE_CAPITOL ☐ | none |
+| DS179 (Mandatory) | EV239 | none named | DEC_PLACE_CAPITOL ☐ | none |
