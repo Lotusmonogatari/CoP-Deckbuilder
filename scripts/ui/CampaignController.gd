@@ -20,6 +20,7 @@ var _banner_panel: Overlay
 ## The skinned phase banner (P22): a full-screen layer; _banner_panel is the plain card used when the skin is off.
 var _banner_layer: CampaignBannerLayer
 var _howto_panel: Overlay
+var _street: StreetController
 var _tab := TAB_ACTIONS
 ## True while the letters' organization list is showing in place of the action cards.
 var _picking := false
@@ -52,6 +53,10 @@ func setup(office: Control, venues: Node, venue_panel: Overlay, chips: Callable,
 	_banner_layer.hide()
 	_banner_layer.confirmed.connect(_on_banner_next)
 	office.add_child(_banner_layer)
+	_street = StreetController.new()
+	add_child(_street)
+	_street.setup(office, chips, on_spent)
+	_street.closed.connect(_draw)
 	_howto_panel = _panel(office, "CampaignHowToPanel", false)
 	_howto_panel.confirmed.connect(_on_howto_next)
 
@@ -98,7 +103,7 @@ func _draw() -> void:
 	var rows: Array[Control] = []
 	match _tab:
 		TAB_AREAS:
-			rows = StreetViews.area_rows(look)
+			rows = StreetViews.area_rows(look, _street.open_stand)
 		TAB_STAFF:
 			rows = _staff_rows(look)
 		TAB_VAN:

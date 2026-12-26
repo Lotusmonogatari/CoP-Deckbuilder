@@ -144,7 +144,7 @@ static func area_name(area_id: String) -> String:
 
 
 ## One area: its name, its warmth in words and on a bar.
-static func area_card(look: Dictionary, area: Dictionary) -> PanelContainer:
+static func area_card(look: Dictionary, area: Dictionary, on_stand: Callable = Callable()) -> PanelContainer:
 	var id := str(area["area_id"])
 	var warmth := RunStreet.warmth(GameState, id)
 	var band := AreaWarmth.band(warmth)
@@ -153,19 +153,26 @@ static func area_card(look: Dictionary, area: Dictionary) -> PanelContainer:
 	var column := card.get_node("Column") as VBoxContainer
 	column.add_child(_line(Text.say("areas.row", {"band": band_name(band), "warmth": roundi(warmth)}), "AreaWarmth"))
 	column.add_child(bar(look, warmth, band_color(band), "AreaBar"))
+	if on_stand.is_valid():
+		var why := RunOuting.refusal(GameState, RunOuting.STAND)
+		var stand := StreetParts.button(look, "Stand_" + id, Text.say("street.stand_button") if why.is_empty() else why, on_stand.bind(id))
+		stand.disabled = not why.is_empty()
+		OfficeFrameStyles.dress_card_button(stand, look, why.is_empty())
+		column.add_child(stand)
 	return card
 
 
 ## The Areas tab: the forecast (during the campaign), then the six areas.
-static func area_rows(look: Dictionary) -> Array[Control]:
+static func area_rows(look: Dictionary, on_stand: Callable = Callable()) -> Array[Control]:
 	var campaigning := RunStreet.campaigning(GameState)
 	var rows: Array[Control] = [UiKit.heading(Text.say("areas.title")), _line(Text.say("areas.intro_campaign") if campaigning else Text.say("areas.intro_quiet"))]
 	var forecast := forecast_card(look)
 	if forecast != null:
 		rows.append(forecast)
+	rows.append(_line(Text.say("street.intro")))
 	rows.append(race_card(look))
 	for area: Dictionary in RunStreet.areas(GameState):
-		rows.insert(rows.size() - 1, area_card(look, area))   # the race comes last
+		rows.insert(rows.size() - 1, area_card(look, area, on_stand))   # the race comes last
 	return rows
 
 

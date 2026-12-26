@@ -20,6 +20,38 @@ func _go_to(phase: String) -> void:
 			return
 
 
+## Streetside Speech by real clicks: choose, pack, answer every question, pack up (2026-12-26).
+func _take_a_stand(office: Node, area_id: String) -> void:
+	var venue := office.get_node("VenuePanel") as Overlay
+	await _click(venue.find_child("AreasTab", true, false))
+	await _press(venue.find_child("Stand_" + area_id, true, false))
+	var panel := office.get_node("StreetPanel") as Overlay
+	_expect(panel.visible and panel.find_child("Sites", true, false) != null, "the stand's page shows the six sites")
+	var hours := RunCalendar.work_hours_left(GameState)
+	await _click(panel.find_child("StreetGo", true, false))
+	_expect(panel.find_child("PackLimits", true, false) != null, "Pack leads to the box")
+	await _click(panel.find_child("StreetGo", true, false))
+	var screen := office.find_child("StreetSpeechScreen", true, false)
+	_expect(screen != null, "the speech starts")
+	_expect(RunCalendar.work_hours_left(GameState) < hours, "the hours are charged on leaving")
+	for turn in 8:
+		if office.find_child("StreetSpeechScreen", true, false) == null:
+			break
+		var action := screen.find_child("Action", true, false) as Button
+		_expect(action.disabled, "nothing can be played before a card is picked")
+		await _click(screen.find_child("StreetCard_0", true, false))
+		_expect(not action.disabled, "a picked card can be played")
+		await _click(action)
+		await get_tree().create_timer(0.6).timeout
+		await _click(action)
+		await get_tree().create_timer(0.6).timeout
+	_expect(panel.visible and panel.find_child("SumCard", true, false) != null, "the end page tells how it went")
+	await _click(panel.find_child("Back", true, false))
+	venue = office.get_node("VenuePanel") as Overlay
+	var again := venue.find_child("Stand_" + area_id, true, false) as Button
+	_expect(again != null and again.disabled, "one stand a day")
+
+
 func _run() -> void:
 	DataDB.balance["overheard_every"] = 0
 	GameState.start_new_run("PC01")
@@ -127,6 +159,7 @@ func _run() -> void:
 	await _press(venue.find_child("AreaPick_" + first_area, true, false))
 	_expect(RunStreet.warmth(GameState, first_area) > warmth, "the chosen area is warmer")
 	await _click((office.get_node("CampaignResultPanel") as Overlay).find_child("Back", true, false))
+	await _take_a_stand(office, first_area)
 	# Election night: the six areas report, then the result; a lost seat ends the run.
 	GameState.selection_results = [{"cycle_id": "EC01", "score": 65, "outcome": "smd", "strength": 5.0, "alignment": 50.0, "influence": 10.0}]
 	GameState.election_strength = 5.0

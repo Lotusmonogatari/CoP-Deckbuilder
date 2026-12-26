@@ -52,7 +52,11 @@
     "travel_mode": null,
     "region_id": null,
     "offered_for": null,
-    "cost_step_xp": null
+    "cost_step_xp": null,
+    "gift_tags": null,
+    "campaign_price": null,
+    "pack_size": null,
+    "street_use": null
   },
   {
     "item_id": "SH02",
@@ -107,7 +111,11 @@
     "travel_mode": null,
     "region_id": null,
     "offered_for": null,
-    "cost_step_xp": null
+    "cost_step_xp": null,
+    "gift_tags": null,
+    "campaign_price": null,
+    "pack_size": null,
+    "street_use": null
   },
   {
     "item_id": "SH03",
@@ -162,7 +170,11 @@
     "travel_mode": null,
     "region_id": null,
     "offered_for": null,
-    "cost_step_xp": null
+    "cost_step_xp": null,
+    "gift_tags": null,
+    "campaign_price": null,
+    "pack_size": null,
+    "street_use": null
   },
   {
     "item_id": "SH04",
@@ -217,7 +229,11 @@
     "travel_mode": null,
     "region_id": null,
     "offered_for": null,
-    "cost_step_xp": null
+    "cost_step_xp": null,
+    "gift_tags": null,
+    "campaign_price": null,
+    "pack_size": null,
+    "street_use": null
   },
   {
     "item_id": "SH05",
@@ -272,7 +288,11 @@
     "travel_mode": null,
     "region_id": null,
     "offered_for": null,
-    "cost_step_xp": null
+    "cost_step_xp": null,
+    "gift_tags": null,
+    "campaign_price": null,
+    "pack_size": null,
+    "street_use": null
   },
   {
     "item_id": "SH06",
@@ -327,7 +347,11 @@
     "travel_mode": null,
     "region_id": null,
     "offered_for": null,
-    "cost_step_xp": null
+    "cost_step_xp": null,
+    "gift_tags": null,
+    "campaign_price": null,
+    "pack_size": null,
+    "street_use": null
   },
   {
     "item_id": "SH07",
@@ -382,7 +406,11 @@
     "travel_mode": null,
     "region_id": null,
     "offered_for": null,
-    "cost_step_xp": null
+    "cost_step_xp": null,
+    "gift_tags": null,
+    "campaign_price": null,
+    "pack_size": null,
+    "street_use": null
   },
   {
     "item_id": "SH08",
@@ -437,7 +465,11 @@
     "travel_mode": null,
     "region_id": null,
     "offered_for": null,
-    "cost_step_xp": null
+    "cost_step_xp": null,
+    "gift_tags": null,
+    "campaign_price": null,
+    "pack_size": null,
+    "street_use": null
   },
   {
     "item_id": "SH09",
@@ -487,7 +519,11 @@
     "travel_mode": null,
     "region_id": null,
     "offered_for": null,
-    "cost_step_xp": null
+    "cost_step_xp": null,
+    "gift_tags": null,
+    "campaign_price": null,
+    "pack_size": null,
+    "street_use": null
   },
   {
     "item_id": "SH10",
@@ -537,7 +573,11 @@
     "travel_mode": null,
     "region_id": null,
     "offered_for": null,
-    "cost_step_xp": null
+    "cost_step_xp": null,
+    "gift_tags": null,
+    "campaign_price": null,
+    "pack_size": null,
+    "street_use": null
   },
   {
     "item_id": "SH11",
@@ -587,7 +627,11 @@
     "travel_mode": null,
     "region_id": null,
     "offered_for": null,
-    "cost_step_xp": null
+    "cost_step_xp": null,
+    "gift_tags": null,
+    "campaign_price": null,
+    "pack_size": null,
+    "street_use": null
   },
   {
     "item_id": "SH12",
@@ -637,7 +681,11 @@
     "travel_mode": null,
     "region_id": null,
     "offered_for": null,
-    "cost_step_xp": null
+    "cost_step_xp": null,
+    "gift_tags": null,
+    "campaign_price": null,
+    "pack_size": null,
+    "street_use": null
   },
   {
     "item_id": "SH13",
@@ -687,7 +735,11 @@
     "travel_mode": null,
     "region_id": null,
     "offered_for": null,
-    "cost_step_xp": 50
+    "cost_step_xp": 50,
+    "gift_tags": null,
+    "campaign_price": null,
+    "pack_size": null,
+    "street_use": null
   },
   {
     "item_id": "SH14",
@@ -742,7 +794,11 @@
     "travel_mode": null,
     "region_id": null,
     "offered_for": null,
-    "cost_step_xp": null
+    "cost_step_xp": null,
+    "gift_tags": null,
+    "campaign_price": null,
+    "pack_size": null,
+    "street_use": null
   },
   {
     "item_id": "SH15",
@@ -797,7 +853,11 @@
     "travel_mode": null,
     "region_id": null,
     "offered_for": null,
-    "cost_step_xp": null
+    "cost_step_xp": null,
+    "gift_tags": null,
+    "campaign_price": null,
+    "pack_size": null,
+    "street_use": null
   },
   {
     "item_id": "SH16",
@@ -852,7 +912,11 @@
     "travel_mode": null,
     "region_id": null,
     "offered_for": null,
-    "cost_step_xp": null
+    "cost_step_xp": null,
+    "gift_tags": null,
+    "campaign_price": null,
+    "pack_size": null,
+    "street_use": null
   },
   {
     "item_id": "SH17",
@@ -907,7 +971,11 @@
     "travel_mode": null,
     "region_id": null,
     "offered_for": null,
-    "cost_step_xp": null
+    "cost_step_xp": null,
+    "gift_tags": null,
+    "campaign_price": null,
+    "pack_size": null,
+    "street_use": null
   },
   {
     "item_id": "SH18",
@@ -962,7 +1030,11 @@
     "travel_mode": null,
     "region_id": null,
     "offered_for": null,
-    "cost_step_xp": null
+    "cost_step_xp": null,
+    "gift_tags": null,
+    "campaign_price": null,
+    "pack_size": null,
+    "street_use": null
   },
   {
     "item_id": "SH19",
@@ -1017,7 +1089,11 @@
     "travel_mode": null,
     "region_id": null,
     "offered_for": null,
-    "cost_step_xp": null
+    "cost_step_xp": null,
+    "gift_tags": null,
+    "campaign_price": null,
+    "pack_size": null,
+    "street_use": null
   },
   {
     "item_id": "SH20",
@@ -1072,7 +1148,11 @@
     "travel_mode": null,
     "region_id": null,
     "offered_for": null,
-    "cost_step_xp": null
+    "cost_step_xp": null,
+    "gift_tags": null,
+    "campaign_price": null,
+    "pack_size": null,
+    "street_use": null
   },
   {
     "item_id": "SH21",
@@ -1122,7 +1202,11 @@
     "travel_mode": null,
     "region_id": null,
     "offered_for": null,
-    "cost_step_xp": null
+    "cost_step_xp": null,
+    "gift_tags": null,
+    "campaign_price": null,
+    "pack_size": null,
+    "street_use": null
   },
   {
     "item_id": "SH22",
@@ -1177,7 +1261,11 @@
     "travel_mode": null,
     "region_id": null,
     "offered_for": null,
-    "cost_step_xp": null
+    "cost_step_xp": null,
+    "gift_tags": null,
+    "campaign_price": null,
+    "pack_size": null,
+    "street_use": null
   },
   {
     "item_id": "SH23",
@@ -1232,7 +1320,11 @@
     "travel_mode": null,
     "region_id": null,
     "offered_for": null,
-    "cost_step_xp": null
+    "cost_step_xp": null,
+    "gift_tags": null,
+    "campaign_price": null,
+    "pack_size": null,
+    "street_use": null
   },
   {
     "item_id": "SH24",
@@ -1287,7 +1379,11 @@
     "travel_mode": null,
     "region_id": null,
     "offered_for": null,
-    "cost_step_xp": null
+    "cost_step_xp": null,
+    "gift_tags": null,
+    "campaign_price": null,
+    "pack_size": null,
+    "street_use": null
   },
   {
     "item_id": "SH25",
@@ -1337,7 +1433,14 @@
     "travel_mode": null,
     "region_id": null,
     "offered_for": null,
-    "cost_step_xp": null
+    "cost_step_xp": null,
+    "gift_tags": [
+      "farm",
+      "juice"
+    ],
+    "campaign_price": null,
+    "pack_size": null,
+    "street_use": null
   },
   {
     "item_id": "SH26",
@@ -1387,7 +1490,15 @@
     "travel_mode": null,
     "region_id": null,
     "offered_for": null,
-    "cost_step_xp": null
+    "cost_step_xp": null,
+    "gift_tags": [
+      "traditional",
+      "heritage",
+      "luxury"
+    ],
+    "campaign_price": null,
+    "pack_size": null,
+    "street_use": null
   },
   {
     "item_id": "SH27",
@@ -1437,7 +1548,14 @@
     "travel_mode": null,
     "region_id": null,
     "offered_for": null,
-    "cost_step_xp": null
+    "cost_step_xp": null,
+    "gift_tags": [
+      "seafood",
+      "tourism"
+    ],
+    "campaign_price": null,
+    "pack_size": null,
+    "street_use": null
   },
   {
     "item_id": "SH28",
@@ -1487,7 +1605,14 @@
     "travel_mode": null,
     "region_id": null,
     "offered_for": null,
-    "cost_step_xp": null
+    "cost_step_xp": null,
+    "gift_tags": [
+      "fishing",
+      "rural"
+    ],
+    "campaign_price": null,
+    "pack_size": null,
+    "street_use": null
   },
   {
     "item_id": "SH29",
@@ -1537,7 +1662,14 @@
     "travel_mode": null,
     "region_id": null,
     "offered_for": null,
-    "cost_step_xp": null
+    "cost_step_xp": null,
+    "gift_tags": [
+      "farm",
+      "youth"
+    ],
+    "campaign_price": null,
+    "pack_size": null,
+    "street_use": null
   },
   {
     "item_id": "SH30",
@@ -1587,7 +1719,14 @@
     "travel_mode": null,
     "region_id": null,
     "offered_for": null,
-    "cost_step_xp": null
+    "cost_step_xp": null,
+    "gift_tags": [
+      "family",
+      "tourism"
+    ],
+    "campaign_price": null,
+    "pack_size": null,
+    "street_use": null
   },
   {
     "item_id": "SH31",
@@ -1637,7 +1776,14 @@
     "travel_mode": null,
     "region_id": null,
     "offered_for": null,
-    "cost_step_xp": null
+    "cost_step_xp": null,
+    "gift_tags": [
+      "traditional",
+      "neighborhood"
+    ],
+    "campaign_price": null,
+    "pack_size": null,
+    "street_use": null
   },
   {
     "item_id": "SH32",
@@ -1700,7 +1846,14 @@
     "travel_mode": null,
     "region_id": null,
     "offered_for": null,
-    "cost_step_xp": null
+    "cost_step_xp": null,
+    "gift_tags": [
+      "sake",
+      "heritage"
+    ],
+    "campaign_price": null,
+    "pack_size": null,
+    "street_use": null
   },
   {
     "item_id": "SH33",
@@ -1750,7 +1903,14 @@
     "travel_mode": null,
     "region_id": null,
     "offered_for": null,
-    "cost_step_xp": null
+    "cost_step_xp": null,
+    "gift_tags": [
+      "labor",
+      "small_business"
+    ],
+    "campaign_price": null,
+    "pack_size": null,
+    "street_use": null
   },
   {
     "item_id": "SH34",
@@ -1800,7 +1960,11 @@
     "travel_mode": null,
     "region_id": null,
     "offered_for": null,
-    "cost_step_xp": null
+    "cost_step_xp": null,
+    "gift_tags": null,
+    "campaign_price": null,
+    "pack_size": null,
+    "street_use": null
   },
   {
     "item_id": "SH35",
@@ -1850,7 +2014,11 @@
     "travel_mode": null,
     "region_id": null,
     "offered_for": null,
-    "cost_step_xp": null
+    "cost_step_xp": null,
+    "gift_tags": null,
+    "campaign_price": null,
+    "pack_size": null,
+    "street_use": null
   },
   {
     "item_id": "SH36",
@@ -1900,7 +2068,11 @@
     "travel_mode": null,
     "region_id": null,
     "offered_for": null,
-    "cost_step_xp": null
+    "cost_step_xp": null,
+    "gift_tags": null,
+    "campaign_price": null,
+    "pack_size": null,
+    "street_use": null
   },
   {
     "item_id": "SH37",
@@ -1950,7 +2122,11 @@
     "travel_mode": null,
     "region_id": null,
     "offered_for": null,
-    "cost_step_xp": null
+    "cost_step_xp": null,
+    "gift_tags": null,
+    "campaign_price": null,
+    "pack_size": null,
+    "street_use": null
   },
   {
     "item_id": "SH38",
@@ -2000,7 +2176,11 @@
     "travel_mode": null,
     "region_id": null,
     "offered_for": null,
-    "cost_step_xp": null
+    "cost_step_xp": null,
+    "gift_tags": null,
+    "campaign_price": null,
+    "pack_size": null,
+    "street_use": null
   },
   {
     "item_id": "SH39",
@@ -2050,7 +2230,11 @@
     "travel_mode": null,
     "region_id": null,
     "offered_for": null,
-    "cost_step_xp": null
+    "cost_step_xp": null,
+    "gift_tags": null,
+    "campaign_price": null,
+    "pack_size": null,
+    "street_use": null
   },
   {
     "item_id": "SH40",
@@ -2100,7 +2284,11 @@
     "travel_mode": null,
     "region_id": null,
     "offered_for": null,
-    "cost_step_xp": null
+    "cost_step_xp": null,
+    "gift_tags": null,
+    "campaign_price": null,
+    "pack_size": null,
+    "street_use": null
   },
   {
     "item_id": "SH41",
@@ -2150,7 +2338,11 @@
     "travel_mode": null,
     "region_id": null,
     "offered_for": null,
-    "cost_step_xp": null
+    "cost_step_xp": null,
+    "gift_tags": null,
+    "campaign_price": null,
+    "pack_size": null,
+    "street_use": null
   },
   {
     "item_id": "SH42",
@@ -2205,7 +2397,11 @@
     "travel_mode": "ticket",
     "region_id": null,
     "offered_for": null,
-    "cost_step_xp": null
+    "cost_step_xp": null,
+    "gift_tags": null,
+    "campaign_price": null,
+    "pack_size": null,
+    "street_use": null
   },
   {
     "item_id": "SH43",
@@ -2259,7 +2455,11 @@
       "PC02",
       "PC03"
     ],
-    "cost_step_xp": null
+    "cost_step_xp": null,
+    "gift_tags": null,
+    "campaign_price": null,
+    "pack_size": null,
+    "street_use": null
   },
   {
     "item_id": "SH44",
@@ -2311,12 +2511,16 @@
     "offered_for": [
       "PC04"
     ],
-    "cost_step_xp": null
+    "cost_step_xp": null,
+    "gift_tags": null,
+    "campaign_price": null,
+    "pack_size": null,
+    "street_use": null
   },
   {
     "item_id": "SH45",
     "name": "Word Kept (Earnest)",
-    "description": "Given for keeping a promised vote. Use it in a debate to put a Earnest card in your hand: cost 0, Gain 3, Guard 3, Draw 1, Gaffe −1. The card is gone once you play it or when the debate ends.",
+    "description": "Given for keeping a promised vote. Use it in a debate to put an Earnest card in your hand: cost 0, Gain 3, Guard 3, Draw 1, Gaffe −1. The card is gone once you play it or when the debate ends.",
     "cost_xp": 0,
     "cost_yen": null,
     "bonus_condition_1": null,
@@ -2366,12 +2570,16 @@
     "travel_mode": null,
     "region_id": null,
     "offered_for": null,
-    "cost_step_xp": null
+    "cost_step_xp": null,
+    "gift_tags": null,
+    "campaign_price": null,
+    "pack_size": null,
+    "street_use": null
   },
   {
     "item_id": "SH46",
     "name": "Word Kept (Emotional)",
-    "description": "Given for keeping a promised vote. Use it in a debate to put a Emotional card in your hand: cost 0, Gain 3, Guard 3, Draw 1, Gaffe −1. The card is gone once you play it or when the debate ends.",
+    "description": "Given for keeping a promised vote. Use it in a debate to put an Emotional card in your hand: cost 0, Gain 3, Guard 3, Draw 1, Gaffe −1. The card is gone once you play it or when the debate ends.",
     "cost_xp": 0,
     "cost_yen": null,
     "bonus_condition_1": null,
@@ -2421,12 +2629,16 @@
     "travel_mode": null,
     "region_id": null,
     "offered_for": null,
-    "cost_step_xp": null
+    "cost_step_xp": null,
+    "gift_tags": null,
+    "campaign_price": null,
+    "pack_size": null,
+    "street_use": null
   },
   {
     "item_id": "SH47",
     "name": "Word Kept (Appeal)",
-    "description": "Given for keeping a promised vote. Use it in a debate to put a Appeal card in your hand: cost 0, Gain 3, Guard 3, Draw 1, Gaffe −1. The card is gone once you play it or when the debate ends.",
+    "description": "Given for keeping a promised vote. Use it in a debate to put an Appeal card in your hand: cost 0, Gain 3, Guard 3, Draw 1, Gaffe −1. The card is gone once you play it or when the debate ends.",
     "cost_xp": 0,
     "cost_yen": null,
     "bonus_condition_1": null,
@@ -2476,7 +2688,11 @@
     "travel_mode": null,
     "region_id": null,
     "offered_for": null,
-    "cost_step_xp": null
+    "cost_step_xp": null,
+    "gift_tags": null,
+    "campaign_price": null,
+    "pack_size": null,
+    "street_use": null
   },
   {
     "item_id": "SH48",
@@ -2531,7 +2747,11 @@
     "travel_mode": null,
     "region_id": null,
     "offered_for": null,
-    "cost_step_xp": null
+    "cost_step_xp": null,
+    "gift_tags": null,
+    "campaign_price": null,
+    "pack_size": null,
+    "street_use": null
   },
   {
     "item_id": "SH49",
@@ -2586,7 +2806,11 @@
     "travel_mode": null,
     "region_id": null,
     "offered_for": null,
-    "cost_step_xp": null
+    "cost_step_xp": null,
+    "gift_tags": null,
+    "campaign_price": null,
+    "pack_size": null,
+    "street_use": null
   },
   {
     "item_id": "SH50",
@@ -2641,7 +2865,11 @@
     "travel_mode": null,
     "region_id": null,
     "offered_for": null,
-    "cost_step_xp": null
+    "cost_step_xp": null,
+    "gift_tags": null,
+    "campaign_price": null,
+    "pack_size": null,
+    "street_use": null
   },
   {
     "item_id": "SH51",
@@ -2691,7 +2919,11 @@
     "travel_mode": "region",
     "region_id": "RG01",
     "offered_for": null,
-    "cost_step_xp": null
+    "cost_step_xp": null,
+    "gift_tags": null,
+    "campaign_price": null,
+    "pack_size": null,
+    "street_use": null
   },
   {
     "item_id": "SH52",
@@ -2741,7 +2973,11 @@
     "travel_mode": "region",
     "region_id": "RG02",
     "offered_for": null,
-    "cost_step_xp": null
+    "cost_step_xp": null,
+    "gift_tags": null,
+    "campaign_price": null,
+    "pack_size": null,
+    "street_use": null
   },
   {
     "item_id": "SH53",
@@ -2791,7 +3027,11 @@
     "travel_mode": "region",
     "region_id": "RG03",
     "offered_for": null,
-    "cost_step_xp": null
+    "cost_step_xp": null,
+    "gift_tags": null,
+    "campaign_price": null,
+    "pack_size": null,
+    "street_use": null
   },
   {
     "item_id": "SH54",
@@ -2841,7 +3081,11 @@
     "travel_mode": "region",
     "region_id": "RG04",
     "offered_for": null,
-    "cost_step_xp": null
+    "cost_step_xp": null,
+    "gift_tags": null,
+    "campaign_price": null,
+    "pack_size": null,
+    "street_use": null
   },
   {
     "item_id": "SH55",
@@ -2891,7 +3135,11 @@
     "travel_mode": "region",
     "region_id": "RG05",
     "offered_for": null,
-    "cost_step_xp": null
+    "cost_step_xp": null,
+    "gift_tags": null,
+    "campaign_price": null,
+    "pack_size": null,
+    "street_use": null
   },
   {
     "item_id": "SH56",
@@ -2941,7 +3189,11 @@
     "travel_mode": "region",
     "region_id": "RG06",
     "offered_for": null,
-    "cost_step_xp": null
+    "cost_step_xp": null,
+    "gift_tags": null,
+    "campaign_price": null,
+    "pack_size": null,
+    "street_use": null
   },
   {
     "item_id": "SH57",
@@ -2991,7 +3243,14 @@
     "travel_mode": null,
     "region_id": "RG01",
     "offered_for": null,
-    "cost_step_xp": null
+    "cost_step_xp": null,
+    "gift_tags": [
+      "luxury",
+      "heritage"
+    ],
+    "campaign_price": null,
+    "pack_size": null,
+    "street_use": null
   },
   {
     "item_id": "SH59",
@@ -3041,7 +3300,14 @@
     "travel_mode": null,
     "region_id": "RG01",
     "offered_for": null,
-    "cost_step_xp": null
+    "cost_step_xp": null,
+    "gift_tags": [
+      "family",
+      "shrine"
+    ],
+    "campaign_price": null,
+    "pack_size": null,
+    "street_use": null
   },
   {
     "item_id": "SH67",
@@ -3091,7 +3357,14 @@
     "travel_mode": null,
     "region_id": "RG02",
     "offered_for": null,
-    "cost_step_xp": null
+    "cost_step_xp": null,
+    "gift_tags": [
+      "tourism",
+      "modern"
+    ],
+    "campaign_price": null,
+    "pack_size": null,
+    "street_use": null
   },
   {
     "item_id": "SH68",
@@ -3141,7 +3414,14 @@
     "travel_mode": null,
     "region_id": "RG02",
     "offered_for": null,
-    "cost_step_xp": null
+    "cost_step_xp": null,
+    "gift_tags": [
+      "security",
+      "finance"
+    ],
+    "campaign_price": null,
+    "pack_size": null,
+    "street_use": null
   },
   {
     "item_id": "SH69",
@@ -3191,7 +3471,14 @@
     "travel_mode": null,
     "region_id": "RG03",
     "offered_for": null,
-    "cost_step_xp": null
+    "cost_step_xp": null,
+    "gift_tags": [
+      "luxury",
+      "trade_open"
+    ],
+    "campaign_price": null,
+    "pack_size": null,
+    "street_use": null
   },
   {
     "item_id": "SH71",
@@ -3241,7 +3528,14 @@
     "travel_mode": null,
     "region_id": "RG03",
     "offered_for": null,
-    "cost_step_xp": null
+    "cost_step_xp": null,
+    "gift_tags": [
+      "juice",
+      "youth"
+    ],
+    "campaign_price": null,
+    "pack_size": null,
+    "street_use": null
   },
   {
     "item_id": "SH74",
@@ -3291,7 +3585,14 @@
     "travel_mode": null,
     "region_id": "RG04",
     "offered_for": null,
-    "cost_step_xp": null
+    "cost_step_xp": null,
+    "gift_tags": [
+      "modern",
+      "industry"
+    ],
+    "campaign_price": null,
+    "pack_size": null,
+    "street_use": null
   },
   {
     "item_id": "SH76",
@@ -3341,7 +3642,14 @@
     "travel_mode": null,
     "region_id": "RG04",
     "offered_for": null,
-    "cost_step_xp": null
+    "cost_step_xp": null,
+    "gift_tags": [
+      "welfare",
+      "media"
+    ],
+    "campaign_price": null,
+    "pack_size": null,
+    "street_use": null
   },
   {
     "item_id": "SH77",
@@ -3391,7 +3699,14 @@
     "travel_mode": null,
     "region_id": "RG05",
     "offered_for": null,
-    "cost_step_xp": null
+    "cost_step_xp": null,
+    "gift_tags": [
+      "traditional",
+      "tourism"
+    ],
+    "campaign_price": null,
+    "pack_size": null,
+    "street_use": null
   },
   {
     "item_id": "SH80",
@@ -3441,7 +3756,15 @@
     "travel_mode": null,
     "region_id": "RG05",
     "offered_for": null,
-    "cost_step_xp": null
+    "cost_step_xp": null,
+    "gift_tags": [
+      "luxury",
+      "finance",
+      "heritage"
+    ],
+    "campaign_price": null,
+    "pack_size": null,
+    "street_use": null
   },
   {
     "item_id": "SH81",
@@ -3491,7 +3814,14 @@
     "travel_mode": null,
     "region_id": "RG06",
     "offered_for": null,
-    "cost_step_xp": null
+    "cost_step_xp": null,
+    "gift_tags": [
+      "family",
+      "trade_open"
+    ],
+    "campaign_price": null,
+    "pack_size": null,
+    "street_use": null
   },
   {
     "item_id": "SH83",
@@ -3541,6 +3871,175 @@
     "travel_mode": null,
     "region_id": "RG06",
     "offered_for": null,
-    "cost_step_xp": null
+    "cost_step_xp": null,
+    "gift_tags": [
+      "luxury",
+      "modern"
+    ],
+    "campaign_price": null,
+    "pack_size": null,
+    "street_use": null
+  },
+  {
+    "item_id": "SH84",
+    "name": "Campaign Tissues",
+    "description": "Ten packets with your name on them. Nobody minds a tissue.",
+    "cost_xp": null,
+    "cost_yen": null,
+    "bonus_condition_1": null,
+    "bonus_condition_2": null,
+    "grants": null,
+    "icon": "CAMPAIGN_TISSUES",
+    "use_in_office": "No",
+    "use_in_stage": "No",
+    "duration": null,
+    "duration_units": null,
+    "hours": null,
+    "image": null,
+    "hosted_event": null,
+    "uses_per_turn": null,
+    "stack_cap": 30,
+    "purchase_limit": null,
+    "player_choice": null,
+    "bonus_1_role": null,
+    "bonus_1_min_tier": null,
+    "bonus_1_amount": null,
+    "bonus_2_role": null,
+    "bonus_2_min_tier": null,
+    "bonus_2_amount": null,
+    "bonus_3_role": null,
+    "bonus_3_min_tier": null,
+    "bonus_3_amount": null,
+    "card_tier": null,
+    "level_tier": null,
+    "unlocks_recruitment_tier": null,
+    "funds_cap_increase": null,
+    "deck_size_increase": null,
+    "free_card_tier": null,
+    "in_marketplace": "No",
+    "inventory": "Office",
+    "staff_hours": null,
+    "staff_effect": null,
+    "staff_value": null,
+    "staff_target": null,
+    "staff_slot": null,
+    "staff_days": null,
+    "uses": null,
+    "travel_mode": null,
+    "region_id": null,
+    "offered_for": null,
+    "cost_step_xp": null,
+    "gift_tags": null,
+    "campaign_price": 5000,
+    "pack_size": 10,
+    "street_use": "tissues"
+  },
+  {
+    "item_id": "SH85",
+    "name": "Campaign Posters",
+    "description": "Five posters of your face, for windows that will have it.",
+    "cost_xp": null,
+    "cost_yen": null,
+    "bonus_condition_1": null,
+    "bonus_condition_2": null,
+    "grants": null,
+    "icon": "CAMPAIGN_POSTERS",
+    "use_in_office": "No",
+    "use_in_stage": "No",
+    "duration": null,
+    "duration_units": null,
+    "hours": null,
+    "image": null,
+    "hosted_event": null,
+    "uses_per_turn": null,
+    "stack_cap": 15,
+    "purchase_limit": null,
+    "player_choice": null,
+    "bonus_1_role": null,
+    "bonus_1_min_tier": null,
+    "bonus_1_amount": null,
+    "bonus_2_role": null,
+    "bonus_2_min_tier": null,
+    "bonus_2_amount": null,
+    "bonus_3_role": null,
+    "bonus_3_min_tier": null,
+    "bonus_3_amount": null,
+    "card_tier": null,
+    "level_tier": null,
+    "unlocks_recruitment_tier": null,
+    "funds_cap_increase": null,
+    "deck_size_increase": null,
+    "free_card_tier": null,
+    "in_marketplace": "No",
+    "inventory": "Office",
+    "staff_hours": null,
+    "staff_effect": null,
+    "staff_value": null,
+    "staff_target": null,
+    "staff_slot": null,
+    "staff_days": null,
+    "uses": null,
+    "travel_mode": null,
+    "region_id": null,
+    "offered_for": null,
+    "cost_step_xp": null,
+    "gift_tags": null,
+    "campaign_price": 10000,
+    "pack_size": 5,
+    "street_use": "posters"
+  },
+  {
+    "item_id": "SH86",
+    "name": "Hand Warmers",
+    "description": "Ten small packets of heat. In February they are the most honest thing a politician can hand over.",
+    "cost_xp": null,
+    "cost_yen": null,
+    "bonus_condition_1": null,
+    "bonus_condition_2": null,
+    "grants": null,
+    "icon": "CAMPAIGN_HAND_WARMERS",
+    "use_in_office": "No",
+    "use_in_stage": "No",
+    "duration": null,
+    "duration_units": null,
+    "hours": null,
+    "image": null,
+    "hosted_event": null,
+    "uses_per_turn": null,
+    "stack_cap": 30,
+    "purchase_limit": null,
+    "player_choice": null,
+    "bonus_1_role": null,
+    "bonus_1_min_tier": null,
+    "bonus_1_amount": null,
+    "bonus_2_role": null,
+    "bonus_2_min_tier": null,
+    "bonus_2_amount": null,
+    "bonus_3_role": null,
+    "bonus_3_min_tier": null,
+    "bonus_3_amount": null,
+    "card_tier": null,
+    "level_tier": null,
+    "unlocks_recruitment_tier": null,
+    "funds_cap_increase": null,
+    "deck_size_increase": null,
+    "free_card_tier": null,
+    "in_marketplace": "No",
+    "inventory": "Office",
+    "staff_hours": null,
+    "staff_effect": null,
+    "staff_value": null,
+    "staff_target": null,
+    "staff_slot": null,
+    "staff_days": null,
+    "uses": null,
+    "travel_mode": null,
+    "region_id": null,
+    "offered_for": null,
+    "cost_step_xp": null,
+    "gift_tags": null,
+    "campaign_price": 8000,
+    "pack_size": 10,
+    "street_use": "warmers"
   }
 ]

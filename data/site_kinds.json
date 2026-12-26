@@ -1,0 +1,142 @@
+[
+  {
+    "kind": "Harbor",
+    "picture": "OUT_HARBOR_1; OUT_HARBOR_2",
+    "winter_picture": null
+  },
+  {
+    "kind": "Coastal Walkway",
+    "picture": "OUT_COAST_BATTERY",
+    "winter_picture": null
+  },
+  {
+    "kind": "Ramen Shop",
+    "picture": "OUT_STREET_1",
+    "winter_picture": "OUT_VILLAGE_ROAD_SNOW_2"
+  },
+  {
+    "kind": "Clinic",
+    "picture": "OUT_NEIGHBORHOOD_1",
+    "winter_picture": "OUT_NEIGHBORHOOD_WINTER_3"
+  },
+  {
+    "kind": "Artisanal Workshop",
+    "picture": "OUT_NEIGHBORHOOD_3",
+    "winter_picture": "OUT_NEIGHBORHOOD_WINTER_1"
+  },
+  {
+    "kind": "Sentō",
+    "picture": "OUT_NEIGHBORHOOD_4",
+    "winter_picture": "OUT_NEIGHBORHOOD_WINTER_1"
+  },
+  {
+    "kind": "Shōtengai",
+    "picture": "AREA_SHOTENGAI_{PC}",
+    "winter_picture": null
+  },
+  {
+    "kind": "Rail Station",
+    "picture": "AREA_SUPER_STATION",
+    "winter_picture": null
+  },
+  {
+    "kind": "Kabuki Theatre",
+    "picture": "OUT_FESTIVAL_2_REGULAR",
+    "winter_picture": "OUT_FESTIVAL_2_WINTER"
+  },
+  {
+    "kind": "Taiyaki Shop",
+    "picture": "OUT_STREET_3",
+    "winter_picture": "OUT_VILLAGE_ROAD_SNOW_2"
+  },
+  {
+    "kind": "Bicycle Parking",
+    "picture": "OUT_NEIGHBORHOOD_2",
+    "winter_picture": "OUT_NEIGHBORHOOD_WINTER_3"
+  },
+  {
+    "kind": "Hospital",
+    "picture": "OUT_NEIGHBORHOOD_1",
+    "winter_picture": "OUT_NEIGHBORHOOD_WINTER_3"
+  },
+  {
+    "kind": "Campaign Office",
+    "picture": "OUT_NEIGHBORHOOD_5",
+    "winter_picture": "OUT_NEIGHBORHOOD_WINTER_2"
+  },
+  {
+    "kind": "Shopping Center",
+    "picture": "OUT_STREET_2",
+    "winter_picture": null
+  },
+  {
+    "kind": "Office Block",
+    "picture": "AREA_SUPER_STATION",
+    "winter_picture": null
+  },
+  {
+    "kind": "Day Care",
+    "picture": "OUT_NEIGHBORHOOD_5",
+    "winter_picture": "OUT_NEIGHBORHOOD_WINTER_2"
+  },
+  {
+    "kind": "Tech Shop",
+    "picture": "OUT_STREET_1",
+    "winter_picture": "OUT_VILLAGE_ROAD_SNOW_1"
+  },
+  {
+    "kind": "Elementary School",
+    "picture": "OUT_NEIGHBORHOOD_1",
+    "winter_picture": "OUT_NEIGHBORHOOD_WINTER_3"
+  },
+  {
+    "kind": "Local Park",
+    "picture": "OUT_LAKESIDE_2_MORNING",
+    "winter_picture": "OUT_NEIGHBORHOOD_WINTER_2"
+  },
+  {
+    "kind": "High School",
+    "picture": "OUT_NEIGHBORHOOD_1",
+    "winter_picture": "OUT_NEIGHBORHOOD_WINTER_3"
+  },
+  {
+    "kind": "Shrine",
+    "picture": "AREA_SHRINE_{PC}",
+    "winter_picture": null
+  },
+  {
+    "kind": "Baseball Field",
+    "picture": "OUT_FESTIVAL_1",
+    "winter_picture": "OUT_NEIGHBORHOOD_WINTER_2"
+  },
+  {
+    "kind": "Language School",
+    "picture": "OUT_STREET_2",
+    "winter_picture": "OUT_VILLAGE_ROAD_SNOW_1"
+  },
+  {
+    "kind": "News Station",
+    "picture": "AREA_SUPER_STATION",
+    "winter_picture": null
+  },
+  {
+    "kind": "Veterans Hall",
+    "picture": "OUT_SCHOOL_2",
+    "winter_picture": null
+  },
+  {
+    "kind": "Community Hall",
+    "picture": "OUT_SCHOOL_2",
+    "winter_picture": null
+  },
+  {
+    "kind": "Soccer Field",
+    "picture": "OUT_FESTIVAL_1",
+    "winter_picture": "OUT_NEIGHBORHOOD_WINTER_2"
+  },
+  {
+    "kind": "Hockey Rink",
+    "picture": "OUT_SCHOOL_2",
+    "winter_picture": null
+  }
+]

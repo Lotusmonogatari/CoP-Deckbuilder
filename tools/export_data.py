@@ -1722,6 +1722,14 @@ SHEETS = {
             ("Best Times", "best_times", "list"), ("Shelter", "shelter", "str"),
         ],
     },
+    "Site Kinds": {
+        "out": "site_kinds.json", "key": "kind", "optional_sheet": True, "optional": ["Winter Picture", "Note"],
+        "columns": [("Kind", "kind", "id"), ("Picture", "picture", "str"), ("Winter Picture", "winter_picture", "str")],
+    },
+    "Street Questions": {
+        "out": "street_questions.json", "key": "question_id", "optional_sheet": True, "optional": ["Organization", "Note"],
+        "columns": [("Question ID", "question_id", "id"), ("Organization", "organization", "str")],
+    },
     "Times of Day": {
         "out": "times_of_day.json", "key": "time_id", "optional_sheet": True, "optional": ["Lowest Staff Tier"],
         "columns": [
@@ -2462,7 +2470,7 @@ SHEETS = {
                      "Level Tier", "Unlocks Recruitment Tier", "Funds Cap Increase",
                      "In Marketplace (Yes/No)", "Inventory (Personal/Office)", "Deck Size Increase", "Staff Hours",
                      "Staff Effect", "Staff Value", "Staff Target", "Staff Slot", "Staff Days", "Uses",
-                     "Travel Mode", "Offered For", "Cost Step XP", "Region ID"],
+                     "Travel Mode", "Offered For", "Cost Step XP", "Region ID", "Gift Tags", "Campaign Price", "Pack Size", "Street Use"],
         "columns": [
             ("Item ID", "item_id", "id"),
             ("Item Name", "name", "str"),
@@ -2588,6 +2596,12 @@ SHEETS = {
             ("Offered For", "offered_for", "id_list"),
             # P21 (2026-11-26): the Political Capital added to the price each time the item is bought (the Funds Cap Increase Petition: 100, 150, 200 ...).
             ("Cost Step XP", "cost_step_xp", "int"),
+            # The street campaign (2026-12-26): the taste words a gift answers to, and the three things the campaign fund buys for the van
+            # and the crate (Street Use tissues, posters or warmers; Campaign Price buys Pack Size of them).
+            ("Gift Tags", "gift_tags", "list"),
+            ("Campaign Price", "campaign_price", "int"),
+            ("Pack Size", "pack_size", "int"),
+            ("Street Use", "street_use", "str"),
         ],
     },
     # 2026-09-25: replaces the old 2-choice/raw-delta sketch (CLAUDE.md's
@@ -5486,6 +5500,16 @@ def check_street_campaign(data, report):
                 report.error(where, f"Best Times names '{time}', which is not in Times of Day")
         if site.get("shelter") not in ("Open", "Sheltered"):
             report.error(where, "Shelter must be Open or Sheltered")
+    kinds = {str(k.get("kind")) for k in data.get("site_kinds") or []}
+    for site in sites:
+        if site.get("kind") not in kinds:
+            report.error(f"Drive Sites {site.get('site_id')}", f"Kind '{site.get('kind')}' is not in Site Kinds")
+    asked = {str(q.get("id")) for pool in (data.get("questions") or {}).values() if isinstance(pool, list) for q in pool}
+    for row in data.get("street_questions") or []:
+        if asked and row.get("question_id") not in asked:
+            report.error("Street Questions", f"{row.get('question_id')} is not a question in the workbook")
+        if row.get("organization") and row["organization"] not in orgs:
+            report.error("Street Questions", f"{row.get('question_id')} names {row['organization']}, which is not an organization")
     weathers = {str(w.get("name")) for w in data.get("weather_effects") or []}
     ids = {str(w.get("weather_id")) for w in data.get("weather_effects") or []}
     chances = {}

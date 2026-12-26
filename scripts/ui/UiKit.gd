@@ -66,7 +66,9 @@ static func wrap_all(root: Node) -> void:
 			var button := node as Button
 			if button.autowrap_mode == TextServer.AUTOWRAP_OFF:
 				button.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	# The row itself, when it is a bare label or button.
+	# The row itself, when it is a bare label or button (one that must stay on one line says so too).
+	if root.has_meta(ONE_LINE_META):
+		return
 	if root is Label and (root as Label).autowrap_mode == TextServer.AUTOWRAP_OFF:
 		(root as Label).autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	elif root is Button and (root as Button).autowrap_mode == TextServer.AUTOWRAP_OFF:
