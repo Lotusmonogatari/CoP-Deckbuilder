@@ -147,7 +147,7 @@ How the code is organised (autoloads, the rules-versus-screens split, the battle
 
 ## 14. Working notes that still apply
 
-- **Workbook edits.** Never save `design/Game_Workbook.xlsx` with openpyxl (it corrupts values and wipes formula caches). Edit raw XML with `tools/workbook/wbx.py` (`tools/workbook/README.md`). After every edit run `python3 tools/export_data.py` (it must say "No errors"); `--accept-wording` refreshes `tests/wording_snapshot.json` when Text rows change on purpose.
+- **Workbook edits.** Never save `design/Game_Workbook.xlsx` with openpyxl (it corrupts values and wipes formula caches). Edit raw XML with `tools/workbook/wbx.py` (`tools/workbook/README.md`). After every edit run `python3 tools/export_data.py` (it must say "No errors"); `--accept-wording` refreshes `tests/wording_snapshot.json` when Text rows change on purpose. **Merge an uploaded workbook by ID, never by row number**: Cameron may have sorted a tab (2026-12-26).
 - **Python tools (2026-11-29).** The tools need the packages in `tools/requirements.txt`; `tools/setup_tools.sh` installs them (and Godot), and `tools/verify.sh` and `tools/subset_font.py` install a missing one themselves, so a fresh session never depends on a hand install. After new names add characters, `python3 tools/subset_font.py` re-cuts the Japanese font (`tests/test_font_coverage.gd` says when).
 - **Check tiers (Cameron, 2026-12-13; replaces "full gate before every merge", because full runs spent too much of the weekly usage limit).** Pick the tier by the size of the change, say which tier you used in the merge report, and say plainly what was not checked.
 
@@ -288,3 +288,4 @@ How the code is organised (autoloads, the rules-versus-screens split, the battle
 - 270 older character pictures cropped to the figure with every pose kept to scale, and a Look (age, clothes, items held) for every drawn character from the picture; 73 mismatches listed in `design/review/ART_FLAGS_2026-12-26.md` (2026-12-26, Cameron; branch `claude/clever-goodall-aagrc8`)
 - The 73 flagged pictures checked again one by one: 62 stand, 3 can be read either way, 8 taken off; eight descriptions corrected (2026-12-26, Cameron; branch `claude/clever-goodall-aagrc8`)
 - CB19 and CB33, and VI190 and VI191, had each other's picture: swapped, with their descriptions; CB37 cleaned and a new VEN54 (2026-12-26, Cameron; branch `claude/clever-goodall-aagrc8`)
+- Area Character genders that slipped to other people in the 2026-12-17 merge put back (34 rows, 16 of them blank for Cameron); merge workbooks by ID, never by row (2026-12-26, Cameron; branch `claude/clever-goodall-aagrc8`)

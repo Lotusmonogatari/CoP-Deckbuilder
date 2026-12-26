@@ -537,7 +537,7 @@
     "note": "old man, fashion",
     "days": "Mon; Tues; Thurs; Sat",
     "months": "8-12",
-    "gender": null
+    "gender": "M"
   },
   {
     "character_id": "CA48",
@@ -657,7 +657,7 @@
     "note": "elderly couple, one in wheelchair",
     "days": null,
     "months": null,
-    "gender": null
+    "gender": "G"
   },
   {
     "character_id": "CA58",
@@ -1029,7 +1029,7 @@
     "note": "older couple",
     "days": null,
     "months": null,
-    "gender": null
+    "gender": "G"
   },
   {
     "character_id": "CA89",
@@ -1605,7 +1605,7 @@
     "note": "older man, business casual with motif of islands",
     "days": null,
     "months": null,
-    "gender": "G"
+    "gender": null
   },
   {
     "character_id": "CB46",
@@ -1617,7 +1617,7 @@
     "note": "Look: Twenties, long curly auburn braid, orange coat with a rose corsage, black turtleneck dress, black heels, writing in a notepad with a wary glance",
     "days": "Mon; Tues; Wed; Thurs; Fri",
     "months": null,
-    "gender": "G"
+    "gender": null
   },
   {
     "character_id": "CB47",
@@ -1665,7 +1665,7 @@
     "note": "old man, hunchback, with a walking cane",
     "days": null,
     "months": null,
-    "gender": null
+    "gender": "M"
   },
   {
     "character_id": "CB51",
@@ -1725,7 +1725,7 @@
     "note": "Look: Sixties, slicked back white hair, white goatee, glasses, blue and orange patterned vest, white shirt with rolled sleeves, dark tie and trousers, arms crossed, scowling",
     "days": null,
     "months": null,
-    "gender": "G"
+    "gender": null
   },
   {
     "character_id": "CB56",
@@ -1737,7 +1737,7 @@
     "note": "holding a vinyl record and over-ear headphones",
     "days": null,
     "months": null,
-    "gender": "G"
+    "gender": null
   },
   {
     "character_id": "CB57",
@@ -1761,7 +1761,7 @@
     "note": "Look: Thirties, tousled brown hair, light stubble, loose gray suit over a black and tan striped shirt, gray shoes, hands in pockets, weary look",
     "days": "Tues; Wed; Thurs",
     "months": null,
-    "gender": "G"
+    "gender": null
   },
   {
     "character_id": "CB59",
@@ -1773,7 +1773,7 @@
     "note": "AC42",
     "days": null,
     "months": null,
-    "gender": "G"
+    "gender": null
   },
   {
     "character_id": "CB60",
@@ -1893,7 +1893,7 @@
     "note": "AC37",
     "days": "Mon; Tues; Wed; Thurs",
     "months": null,
-    "gender": "F"
+    "gender": null
   },
   {
     "character_id": "CB70",
@@ -1905,7 +1905,7 @@
     "note": "Look: Late twenties, cropped black hair, broad-shouldered, white shirt with rolled sleeves, silver chain, black suspenders and trousers, black boots, clipboard under one arm, stern",
     "days": "Mon; Tues; Wed; Thurs; Fri",
     "months": null,
-    "gender": "F"
+    "gender": "M"
   },
   {
     "character_id": "CB71",
@@ -1989,7 +1989,7 @@
     "note": "Look: Twenties, short golden blond bob, open green shirt over a white lace trimmed top, dark jeans, black flats, orange shoulder bag and handbag, small smile",
     "days": null,
     "months": null,
-    "gender": "M"
+    "gender": "F"
   },
   {
     "character_id": "DI07",
@@ -2025,7 +2025,7 @@
     "note": "Look: Twenties, short bright orange hair, gold hoop earrings, mustard sleeveless jumpsuit with a tied waist, dark sneakers, black shoulder bag, playful smile",
     "days": null,
     "months": null,
-    "gender": "M"
+    "gender": "F"
   },
   {
     "character_id": "DI10",
@@ -2049,7 +2049,7 @@
     "note": "Look: Twenties, curly red bob, hoop earrings, oversized dark jacket, cream hoodie, navy cargo trousers, sneakers, holding a crumpled street map, calm look",
     "days": null,
     "months": null,
-    "gender": "M"
+    "gender": "F"
   },
   {
     "character_id": "DI12",
@@ -2097,7 +2097,7 @@
     "note": "Look: Teens, long blue black hair, cream baseball uniform with black and gold trim over dark sleeves, sneakers, resting a dark bat on the ground",
     "days": "Fri",
     "months": "4-10",
-    "gender": null
+    "gender": "F"
   },
   {
     "character_id": "DI16",
@@ -2145,7 +2145,7 @@
     "note": "Look: Teens, very long black hair, green cap, cream baseball uniform reading 'NohejiHS' over green sleeves, gripping a black bat over one shoulder, slight smile",
     "days": "Fri",
     "months": "4-10",
-    "gender": "G"
+    "gender": null
   },
   {
     "character_id": "DI20",
@@ -2169,7 +2169,7 @@
     "note": "Look: Early twenties, long black hair, patterned cap, large hoop earrings, bead necklaces, teal jacket with patterned trim, baggy dark trousers, sneakers, hands in pockets",
     "days": null,
     "months": null,
-    "gender": "G"
+    "gender": null
   },
   {
     "character_id": "DI22",
@@ -2421,7 +2421,7 @@
     "note": "elderly couple, one in wheelchair",
     "days": null,
     "months": null,
-    "gender": null
+    "gender": "G"
   },
   {
     "character_id": "DI43",
@@ -2517,7 +2517,7 @@
     "note": "old female shopowner",
     "days": "Mon; Tues; Thurs; Fri; Sat",
     "months": null,
-    "gender": "G"
+    "gender": null
   },
   {
     "character_id": "DI51",
@@ -2577,7 +2577,7 @@
     "note": "elderly couple, one in wheelchair",
     "days": null,
     "months": null,
-    "gender": null
+    "gender": "G"
   },
   {
     "character_id": "DI56",
@@ -2685,7 +2685,7 @@
     "note": "woman",
     "days": null,
     "months": null,
-    "gender": "M"
+    "gender": null
   },
   {
     "character_id": "DI65",
@@ -2709,7 +2709,7 @@
     "note": "high school girl",
     "days": "Mon; Tues; Wed; Thurs; Fri",
     "months": null,
-    "gender": null
+    "gender": "F"
   },
   {
     "character_id": "DI67",
@@ -2781,7 +2781,7 @@
     "note": "high school boy",
     "days": "Mon; Tues; Wed; Thurs; Fri",
     "months": null,
-    "gender": null
+    "gender": "M"
   },
   {
     "character_id": "DI73",
@@ -2841,7 +2841,7 @@
     "note": "father and son with groceries",
     "days": null,
     "months": null,
-    "gender": null
+    "gender": "G"
   },
   {
     "character_id": "DI78",
@@ -2853,7 +2853,7 @@
     "note": "mother and son with groceries",
     "days": null,
     "months": null,
-    "gender": null
+    "gender": "G"
   },
   {
     "character_id": "DI79",
@@ -2865,7 +2865,7 @@
     "note": "high school boy",
     "days": "Mon; Tues; Wed; Thurs; Fri",
     "months": null,
-    "gender": null
+    "gender": "M"
   },
   {
     "character_id": "DI80",
@@ -2877,7 +2877,7 @@
     "note": "mother with baby",
     "days": null,
     "months": null,
-    "gender": null
+    "gender": "G"
   },
   {
     "character_id": "DI81",
@@ -2889,7 +2889,7 @@
     "note": "high school girl",
     "days": "Mon; Tues; Wed; Thurs; Fri",
     "months": null,
-    "gender": null
+    "gender": "F"
   },
   {
     "character_id": "DI82",
@@ -2913,7 +2913,7 @@
     "note": "AC05",
     "days": "Fri; Sat; Sun",
     "months": null,
-    "gender": "G"
+    "gender": null
   },
   {
     "character_id": "DI84",
@@ -2925,7 +2925,7 @@
     "note": "Holding a telescope",
     "days": "Mon; Tues",
     "months": "5-7; 11-12",
-    "gender": "G"
+    "gender": null
   },
   {
     "character_id": "DI85",
@@ -2937,7 +2937,7 @@
     "note": "Holding a telescope",
     "days": "Mon; Tues",
     "months": "5-7",
-    "gender": "G"
+    "gender": null
   },
   {
     "character_id": "DI86",
@@ -2949,7 +2949,7 @@
     "note": "Holding a telescope",
     "days": "Wed",
     "months": "5-8",
-    "gender": "G"
+    "gender": null
   },
   {
     "character_id": "DI87",
@@ -2997,7 +2997,7 @@
     "note": "Look: Twenties, blond hair under a black and gold uniform cap, scratched cheeks, a black uniform with gold cuff stripes, gripping a handheld radio, teeth clenched with worry",
     "days": null,
     "months": null,
-    "gender": "G"
+    "gender": null
   },
   {
     "character_id": "VEN03",
