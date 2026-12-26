@@ -144,7 +144,7 @@ static func area_name(area_id: String) -> String:
 
 
 ## One area: its name, its warmth in words and on a bar.
-static func area_card(look: Dictionary, area: Dictionary, on_stand: Callable = Callable()) -> PanelContainer:
+static func area_card(look: Dictionary, area: Dictionary, on_stand: Callable = Callable(), on_drive: Callable = Callable()) -> PanelContainer:
 	var id := str(area["area_id"])
 	var warmth := RunStreet.warmth(GameState, id)
 	var band := AreaWarmth.band(warmth)
@@ -159,20 +159,30 @@ static func area_card(look: Dictionary, area: Dictionary, on_stand: Callable = C
 		stand.disabled = not why.is_empty()
 		OfficeFrameStyles.dress_card_button(stand, look, why.is_empty())
 		column.add_child(stand)
+	if on_drive.is_valid():
+		var no := RunDrive.refusal(GameState, id)
+		var hours := RunDrive.hours_of(id)
+		var words := {"hours": hours, "sites": RunDrive.route(GameState, id).size()}
+		var drive := StreetParts.button(look, "Drive_" + id, (Text.say("drive.button_one", words) if hours == 1 else Text.say("drive.button", words)) if no.is_empty() else no, on_drive.bind(id))
+		drive.disabled = not no.is_empty()
+		OfficeFrameStyles.dress_card_button(drive, look, no.is_empty())
+		column.add_child(drive)
 	return card
 
 
 ## The Areas tab: the forecast (during the campaign), then the six areas.
-static func area_rows(look: Dictionary, on_stand: Callable = Callable()) -> Array[Control]:
+static func area_rows(look: Dictionary, on_stand: Callable = Callable(), on_drive: Callable = Callable()) -> Array[Control]:
 	var campaigning := RunStreet.campaigning(GameState)
 	var rows: Array[Control] = [UiKit.heading(Text.say("areas.title")), _line(Text.say("areas.intro_campaign") if campaigning else Text.say("areas.intro_quiet"))]
 	var forecast := forecast_card(look)
 	if forecast != null:
 		rows.append(forecast)
 	rows.append(_line(Text.say("street.intro")))
+	if campaigning:
+		rows.append(_line(Text.say("drive.intro")))
 	rows.append(race_card(look))
 	for area: Dictionary in RunStreet.areas(GameState):
-		rows.insert(rows.size() - 1, area_card(look, area, on_stand))   # the race comes last
+		rows.insert(rows.size() - 1, area_card(look, area, on_stand, on_drive if campaigning else Callable()))   # the race comes last
 	return rows
 
 

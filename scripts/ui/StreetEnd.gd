@@ -6,7 +6,9 @@ extends RefCounted
 
 static func rows(look: Dictionary, record: Dictionary) -> Array[Control]:
 	var out: Array[Control] = [_sum_card(look, record), _lines_card(look, "Well", Text.say("street.end.well"), well(record)),
-		_lines_card(look, "Badly", Text.say("street.end.badly"), badly(record)), _lines_card(look, "Next", Text.say("street.end.next"), [next_time(record)])]
+		_lines_card(look, "Badly", Text.say("street.end.badly"), badly(record)), _lines_card(look, "Next", Text.say("street.end.next"), [StreetDrivePage.next_time(record) if record.has("stops") else next_time(record)])]
+	if record.has("stops"):
+		out.append(StreetDrivePage.stops_card(look, record))
 	if not (record.get("answers", []) as Array).is_empty():
 		out.append(_answers_card(look, record))
 	if not (record.get("gifts", []) as Array).is_empty():
@@ -67,6 +69,9 @@ static func badly(record: Dictionary) -> Array[String]:
 		out.append(Text.say("street.end.left", {"count": int(record["left"])}))
 	if _count_gifts(record, StreetGifts.DISLIKED) > 0:
 		out.append(Text.say("street.end.disliked", {"count": _count_gifts(record, StreetGifts.DISLIKED)}))
+	for stop: Dictionary in record.get("stops", []):
+		if bool(stop["limit_reached"]):
+			out.append(Text.say("drive.end.loud", {"site": str(RunStreet.site(str(stop["site"]))["name"])}))
 	if out.is_empty():
 		out.append(Text.say("street.end.nothing_badly"))
 	return out

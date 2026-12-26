@@ -37,6 +37,8 @@ static func build(actions: Dictionary) -> Dictionary:
 			SettingsRows.on_off_word(Layout.image_scroll_enabled), _flip.bind(Layout.toggle_image_scroll, redraw)),
 		_row("ImagePanButton", Text.say("admin.label_image_pan"),
 			SettingsRows.on_off_word(Layout.image_pan_enabled), _flip.bind(Layout.toggle_image_pan, redraw)),
+		_row("StreetSlowButton", Text.say("admin.label_street_slow"),
+			SettingsRows.on_off_word(Layout.street_slow_enabled), _flip.bind(Layout.toggle_street_slow, redraw)),
 	]
 	# The five sound sliders (2026-12-01). A row with a "slider" is drawn as a slider, not a button; moving it sets its bus at
 	# once through Layout, which saves it. Each label is its own literal Text key.

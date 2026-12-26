@@ -587,5 +587,11 @@
   "street_walker_percent": 25,
   "street_organizer_orgs_per_rank": 2,
   "street_questions_remembered": 40,
+  "drive_sites_per_hour": 2,
+  "drive_first_van_hours": 2,
+  "drive_seconds_per_visitor": 5,
+  "drive_honk_seconds": 2,
+  "drive_megaphone_noise": 1,
+  "drive_quiet_limit": 3,
   "xp_tiers": {}
 }

@@ -500,5 +500,13 @@
     "ticket": "PAID_TRAIN_TICKET",
     "car": "PRIVATE_CAR_TRIP",
     "plane": "PLANE_TICKET"
+  },
+  "van_facing": {
+    "_README": "Which way each campaign van in assets/campaign/ is painted driving (2026-12-26). The van drives off that way in Senkyokā Drive; it is never turned round, because the writing on its side would read backward. A van not listed faces right.",
+    "PC01_VAN_1": "left",
+    "PC01_VAN_3": "left",
+    "PC02_VAN_1": "left",
+    "PC03_VAN_3": "left",
+    "PC04_VAN_1": "left"
   }
 }

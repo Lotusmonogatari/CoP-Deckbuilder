@@ -24,6 +24,8 @@ var text_size_setting := TextScale.NORMAL
 var image_scroll_enabled := true
 ## Haptic buzz on confirming buttons (2026-11-11). Saved with the other settings.
 var haptics_enabled := true
+## More time on the street (2026-12-26): doubles every countdown of the drive and the pavement, for slower hands.
+var street_slow_enabled := false
 var image_pan_enabled := true
 ## How fast lists scroll, 1 (the original speed) to 5 (2026-11-13). Saved with the other settings.
 var scroll_speed_level := ScrollSpeed.SLOWEST
@@ -232,6 +234,17 @@ func toggle_haptics() -> bool:
 	return haptics_enabled
 
 
+func toggle_street_slow() -> bool:
+	street_slow_enabled = not street_slow_enabled
+	_save_settings()
+	return street_slow_enabled
+
+
+## How much longer the street games' clocks run: 2 with the setting, else 1.
+func street_slower() -> float:
+	return 2.0 if street_slow_enabled else 1.0
+
+
 ## Moves Scroll speed to the next level (5 wraps to 1) and remembers it.
 func cycle_scroll_speed() -> int:
 	scroll_speed_level = ScrollSpeed.next(scroll_speed_level)
@@ -318,6 +331,8 @@ func _load_settings() -> void:
 		image_pan_enabled = parsed["image_pan"]
 	if parsed.get("haptics") is bool:
 		haptics_enabled = parsed["haptics"]
+	if parsed.get("street_slow") is bool:
+		street_slow_enabled = parsed["street_slow"]
 	scroll_speed_level = ScrollSpeed.clean(parsed.get("scroll_speed"))
 	var saved_volumes: Variant = parsed.get("volumes")
 	if saved_volumes is Dictionary:
@@ -336,7 +351,7 @@ func _save_settings() -> void:
 	if file != null:
 		file.store_string(JSON.stringify({"text_size": text_size_setting,
 			"image_scroll": image_scroll_enabled, "image_pan": image_pan_enabled,
-			"haptics": haptics_enabled, "scroll_speed": scroll_speed_level, "volumes": volume_levels,
+			"haptics": haptics_enabled, "street_slow": street_slow_enabled, "scroll_speed": scroll_speed_level, "volumes": volume_levels,
 			"music_off": music_off}))
 
 

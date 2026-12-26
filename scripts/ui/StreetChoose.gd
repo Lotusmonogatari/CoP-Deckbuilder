@@ -209,7 +209,7 @@ static func _pack_card(look: Dictionary, gs: Node, area_id: String, box: Diction
 	shown.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	line.add_child(shown)
 	line.add_child(_step_button(look, "More_" + id, "+", RunOuting.room_for(gs, id, box) > 0, on_change.bind(id, 1)))
-	if not str(item.get("street_use") if item.get("street_use") != null else "").is_empty():
+	if not StreetGifts.use_of(item).is_empty():
 		var why := RunOuting.supply_refusal(gs, item)
 		var buy := StreetParts.button(look, "Buy_" + id, Text.say("street.pack.buy", {"count": int(item["pack_size"]), "yen": int(item["campaign_price"])}) if why.is_empty() else why, on_buy.bind(id))
 		buy.disabled = not why.is_empty()
@@ -228,7 +228,7 @@ static func _step_button(look: Dictionary, node_name: String, sign: String, enab
 
 ## Who in the area would like it, among the groups the player knows; or that the area has had it.
 static func _taste_line(gs: Node, area_id: String, item: Dictionary) -> String:
-	match str(item.get("street_use") if item.get("street_use") != null else ""):
+	match StreetGifts.use_of(item):
 		StreetGifts.TISSUES: return Text.say("street.pack.tissues")
 		StreetGifts.WARMERS: return Text.say("street.pack.warmers")
 		StreetGifts.POSTERS: return Text.say("street.pack.posters")

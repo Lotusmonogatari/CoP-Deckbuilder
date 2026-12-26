@@ -158,22 +158,13 @@ func _ask() -> void:
 	_picked_item = ""
 	var asker := _game.asker
 	asker["known"] = true   # they have just said who they are
-	_who.text = _describe(asker)
+	_who.text = StreetWords.about(asker)
 	_said.text = str(_game.question.get("text", ""))
 	_place_people(false)
 	_refresh()
 	_draw_hand()
 	_show_moves({})
 	_say_hint()
-
-
-## "Gen Tsukamoto, Fisherman · Fisheries Cooperative, prefers Earnest".
-func _describe(person: Dictionary) -> String:
-	var line := Text.say("street.person", {"name": str(person["name"]), "title": str(person["title"])})
-	var org := str(person["org"])
-	if not org.is_empty() and bool(person["known"]):
-		line += "\n" + Text.say("street.prefers", {"organization": str(DataDB.get_booster(org).get("name_en", "")), "suit": str(person["suit"])})
-	return line
 
 
 func _refresh() -> void:
@@ -360,7 +351,7 @@ func _show_tastes() -> void:
 
 func _on_person(view: StreetPersonView) -> void:
 	if not _answered or _picked_item.is_empty():
-		_says.text = _describe(view.person)
+		_says.text = StreetWords.about(view.person)
 		return
 	if not _game.can_give(str(view.person["id"])):
 		_says.text = Text.say("street.speech.front_only")

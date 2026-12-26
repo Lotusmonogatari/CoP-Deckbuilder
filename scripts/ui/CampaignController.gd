@@ -103,7 +103,7 @@ func _draw() -> void:
 	var rows: Array[Control] = []
 	match _tab:
 		TAB_AREAS:
-			rows = StreetViews.area_rows(look, _street.open_stand)
+			rows = StreetViews.area_rows(look, _street.open_stand, _street.open_drive)
 		TAB_STAFF:
 			rows = _staff_rows(look)
 		TAB_VAN:

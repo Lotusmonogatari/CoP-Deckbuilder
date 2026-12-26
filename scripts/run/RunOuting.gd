@@ -104,7 +104,7 @@ static func role_tier(gs: Node, role: String, ids: Variant = null) -> int:
 
 ## Tissues, posters and Hand Warmers: the things the campaign fund buys.
 static func supplies() -> Array:
-	return DataDB.shop.filter(func(i: Dictionary) -> bool: return not str(i.get("street_use") if i.get("street_use") != null else "").is_empty())
+	return DataDB.shop.filter(func(i: Dictionary) -> bool: return not StreetGifts.use_of(i).is_empty())
 
 
 static func supply_refusal(gs: Node, item: Dictionary) -> String:

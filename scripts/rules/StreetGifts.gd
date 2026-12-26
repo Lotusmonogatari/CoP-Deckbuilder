@@ -12,9 +12,14 @@ const POSTERS := "posters"
 const WARMERS := "warmers"
 
 
+## The item's Street Use ("tissues", "posters", "warmers"), or "" for anything else (a blank cell is a null).
+static func use_of(item: Dictionary) -> String:
+	return str(item["street_use"]) if item.get("street_use") != null else ""
+
+
 ## `item`: a Shop row. `tastes`: the organization's {likes, dislikes} ({} for a person with none). `standing`: the organization's, or -1 for none.
 static func reaction(item: Dictionary, tastes: Dictionary, standing: int, area_has_had_it: bool) -> String:
-	match str(item.get("street_use", "")):
+	match use_of(item):
 		TISSUES, WARMERS:
 			return FINE
 		POSTERS:
@@ -33,7 +38,7 @@ static func reaction(item: Dictionary, tastes: Dictionary, standing: int, area_h
 
 ## The Warmth a reaction is worth in this weather.
 static func warmth(item: Dictionary, reaction_id: String, weather: Dictionary, sheltered: bool) -> int:
-	if str(item.get("street_use", "")) == WARMERS:
+	if use_of(item) == WARMERS:
 		return Levers.whole("street_warmers_cold") if str(weather.get("cold", "")) == "Y" and not sheltered else Levers.whole("street_warmers_mild")
 	match reaction_id:
 		LIKED: return Levers.whole("street_warmth_liked") + (0 if sheltered else int(weather.get("liked_bonus", 0)))
@@ -63,7 +68,7 @@ static func load_limits(van_tier: int, fundraiser_tier: int) -> Dictionary:
 static func room_for(item: Dictionary, box: Dictionary, limits: Dictionary, owned: int, items: Dictionary) -> int:
 	var id := str(item.get("item_id", ""))
 	var held := int(box.get(id, 0))
-	var use := str(item.get("street_use", ""))
+	var use := use_of(item)
 	if not use.is_empty():
 		return maxi(0, mini(owned, int(limits.get(use, 0))) - held)
 	var gifts := 0

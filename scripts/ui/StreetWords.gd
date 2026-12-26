@@ -40,33 +40,54 @@ static func reply(suit: String, liked: bool, n: int) -> String:
 	return lines[absi(n) % lines.size()] if not lines.is_empty() else ""
 
 
+## "Gen Tsukamoto, Fisherman", and under it "Fisheries Cooperative · prefers Earnest" once the player knows the group.
+static func about(person: Dictionary) -> String:
+	var line := Text.say("street.person", {"name": str(person["name"]), "title": str(person["title"])})
+	var org := str(person["org"])
+	if not org.is_empty() and bool(person["known"]):
+		line += "\n" + Text.say("street.prefers", {"organization": str(DataDB.get_booster(org).get("name_en", "")), "suit": str(person["suit"])})
+	return line
+
+
+## The megaphone's tile: like an item's, with nothing to run out.
+static func tool_tile(look: Dictionary, node_name: String, icon_id: String, enabled: bool) -> Button:
+	var tile := _tile(look, icon_id, false, enabled)
+	tile.name = node_name
+	return tile
+
+
 ## A tile of the box: the item's icon and how many are left.
 static func item_tile(look: Dictionary, item_id: String, count: int, chosen: bool, enabled: bool) -> Button:
 	var item := DataDB.get_shop_item(item_id)
-	var tile := Button.new()
+	var tile := _tile(look, str(item.get("icon", "")), chosen, enabled)
 	tile.name = "Item_" + item_id
-	tile.custom_minimum_size = Vector2(156, 156)
-	tile.focus_mode = Control.FOCUS_NONE
-	tile.disabled = not enabled
 	tile.tooltip_text = str(item.get("name", ""))
-	var box := StreetParts.flat_box(look["accent"] if chosen else look["card"], look["hot"] if chosen else look["ink"], 2.5 if chosen else 1.5, 3.0)
-	for state: String in ["normal", "hover", "pressed", "disabled", "focus"]:
-		tile.add_theme_stylebox_override(state, box)
-	var icon := PlaceholderArt.new()
-	icon.name = "Icon"
-	icon.kind = PlaceholderArt.Kind.ICON
-	icon.art_id = str(item.get("icon", ""))
-	icon.show_label = false
-	icon.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	icon.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT, Control.PRESET_MODE_MINSIZE, 12)
-	icon.modulate.a = 1.0 if enabled else 0.55
-	tile.add_child(icon)
 	var left := StreetParts.label(str(count), 11.0, Color.WHITE, "Count")
 	left.add_theme_stylebox_override("normal", StreetParts.flat_box(look["hot"], look["hot"], 1.0, 2.0))
 	left.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_RIGHT)
 	left.grow_horizontal = Control.GROW_DIRECTION_BEGIN
 	left.grow_vertical = Control.GROW_DIRECTION_BEGIN
 	tile.add_child(left)
+	return tile
+
+
+static func _tile(look: Dictionary, icon_id: String, chosen: bool, enabled: bool) -> Button:
+	var tile := Button.new()
+	tile.custom_minimum_size = Vector2(156, 156)
+	tile.focus_mode = Control.FOCUS_NONE
+	tile.disabled = not enabled
+	var box := StreetParts.flat_box(look["accent"] if chosen else look["card"], look["hot"] if chosen else look["ink"], 2.5 if chosen else 1.5, 3.0)
+	for state: String in ["normal", "hover", "pressed", "disabled", "focus"]:
+		tile.add_theme_stylebox_override(state, box)
+	var icon := PlaceholderArt.new()
+	icon.name = "Icon"
+	icon.kind = PlaceholderArt.Kind.ICON
+	icon.art_id = icon_id
+	icon.show_label = false
+	icon.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	icon.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT, Control.PRESET_MODE_MINSIZE, 12)
+	icon.modulate.a = 1.0 if enabled else 0.55
+	tile.add_child(icon)
 	return tile
 
 
@@ -84,6 +105,13 @@ static func show_taste(view: StreetPersonView, reaction: String) -> void:
 		StreetGifts.LIKED: view.show_word(reaction_name(reaction), Color(0.16, 0.42, 0.20))
 		StreetGifts.DISLIKED: view.show_word(reaction_name(reaction), Color(0.62, 0.14, 0.11))
 		_: view.show_word(reaction_name(reaction), Color(0.45, 0.40, 0.30))
+
+
+## After something was given: the word and what it was worth, "Likes +3".
+static func show_verdict(view: StreetPersonView, reaction: String, warmth: int) -> void:
+	show_taste(view, reaction)
+	view.show_word("%s %s" % [reaction_name(reaction), StreetViews.signed(warmth)], Color(0.16, 0.42, 0.20) if reaction == StreetGifts.LIKED
+		else (Color(0.62, 0.14, 0.11) if reaction == StreetGifts.DISLIKED else Color(0.45, 0.40, 0.30)))
 
 
 ## "Tsukamoto likes the Moka Pot: Warmth +3. Fisheries Cooperative +2."

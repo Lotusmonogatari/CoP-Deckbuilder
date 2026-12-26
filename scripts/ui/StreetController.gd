@@ -16,6 +16,8 @@ var _time_id := ""
 var _staff: Array[String] = []
 var _box: Dictionary = {}
 var _packing := false
+## RunOuting.STAND or RunOuting.DRIVE: which outing the pages are for.
+var _mode := RunOuting.STAND
 var _ending := false
 
 
@@ -32,7 +34,17 @@ func setup(office: Control, chips: Callable, on_spent: Callable) -> void:
 	_panel.closed.connect(_on_back)
 
 
+func open_drive(area_id: String) -> void:
+	_mode = RunOuting.DRIVE
+	_area_id = area_id
+	_box = RunOuting.last_box(GameState)
+	_packing = false
+	_ending = false
+	_draw()
+
+
 func open_stand(area_id: String) -> void:
+	_mode = RunOuting.STAND
 	_area_id = area_id
 	_site_id = str((RunStreet.area(area_id)["sites"] as Array)[0])
 	_time_id = ""
@@ -62,23 +74,43 @@ func _pick_open_time() -> void:
 func _draw() -> void:
 	CampaignLook.begin()
 	var look := CampaignViews.look()
-	var site := RunStreet.site(_site_id)
 	var rows: Array[Control] = []
 	if _packing:
 		rows = StreetChoose.pack_rows(look, GameState, _area_id, _box, _on_box, _on_buy)
+	elif _mode == RunOuting.DRIVE:
+		rows = StreetDrivePage.rows(look, GameState, _area_id)
 	else:
-		rows = StreetChoose.where_rows(look, RunStreet.area(_area_id), _site_id, _on_site)
-		rows.append(StreetParts.wrapped(StreetChoose.site_note(GameState, site), 11.5, look["on_ground"], "SiteNote"))
-		rows.append_array(StreetChoose.when_rows(look, GameState, site, _time_id, _on_time))
-		rows.append_array(StreetChoose.who_rows(look, GameState, _time_id, _staff, _on_staff))
-	var why := RunOuting.refusal(GameState, RunOuting.STAND, int(RunOuting.time_row(_time_id).get("hours", 0))) if not _time_id.is_empty() else Text.say("street.reason.no_time")
-	var go := StreetParts.button(look, "StreetGo", (Text.say("street.speech.start") if _packing else Text.say("street.choose.pack")) if why.is_empty() else why, _on_go)
+		rows = _stand_rows(look)
+	var why := _refusal()
+	var go := StreetParts.button(look, "StreetGo", (_go_word() if _packing else Text.say("street.choose.pack")) if why.is_empty() else why, _on_go)
 	go.disabled = not why.is_empty()
 	OfficeFrameStyles.dress_card_button(go, look, why.is_empty())
+	var title := Text.say("street.choose.title") if _mode == RunOuting.STAND else StreetViews.area_name(_area_id)
 	var frame := OfficeScreenFrame.new()
-	frame.setup({"title": Text.say("street.pack.title") if _packing else Text.say("street.choose.title"), "subtitle": "", "chips": _chips.call(), "rows": rows, "foot": go})
+	frame.setup({"title": Text.say("street.pack.title") if _packing else title, "subtitle": "", "chips": _chips.call(), "rows": rows, "foot": go})
 	_panel.open_frame(frame, Text.say("ui.back"))
 	CampaignLook.end()
+
+
+func _stand_rows(look: Dictionary) -> Array[Control]:
+	var site := RunStreet.site(_site_id)
+	var rows := StreetChoose.where_rows(look, RunStreet.area(_area_id), _site_id, _on_site)
+	rows.append(StreetParts.wrapped(StreetChoose.site_note(GameState, site), 11.5, look["on_ground"], "SiteNote"))
+	rows.append_array(StreetChoose.when_rows(look, GameState, site, _time_id, _on_time))
+	rows.append_array(StreetChoose.who_rows(look, GameState, _time_id, _staff, _on_staff))
+	return rows
+
+
+func _refusal() -> String:
+	if _mode == RunOuting.DRIVE:
+		return RunDrive.refusal(GameState, _area_id)
+	if _time_id.is_empty():
+		return Text.say("street.reason.no_time")
+	return RunOuting.refusal(GameState, RunOuting.STAND, int(RunOuting.time_row(_time_id).get("hours", 0)))
+
+
+func _go_word() -> String:
+	return Text.say("drive.start") if _mode == RunOuting.DRIVE else Text.say("street.speech.start")
 
 
 func _on_site(site_id: String) -> void:
@@ -130,14 +162,33 @@ func _on_go() -> void:
 		_packing = true
 		_draw()
 		return
-	var set_off := RunStand.begin_speech(GameState, _site_id, _time_id, _staff, _box)
 	CampaignLook.begin()
+	if _mode == RunOuting.DRIVE:
+		_start_drive()
+	else:
+		_start_speech()
+	CampaignLook.end()
+
+
+func _start_speech() -> void:
+	var set_off := RunStand.begin_speech(GameState, _site_id, _time_id, _staff, _box)
 	var screen := StreetSpeechScreen.new()
+	_show_game(screen)
+	screen.setup(set_off["game"], set_off["outing"])
+	screen.finished.connect(func(game: StreetSpeech) -> void: _on_finished(RunStand.finish_speech(GameState, game, set_off["outing"])))
+
+
+func _start_drive() -> void:
+	var set_off := RunDrive.begin(GameState, _area_id, _box, Layout.street_slower())
+	var screen := StreetDriveScreen.new()
+	_show_game(screen)
+	screen.setup(set_off["game"], set_off["outing"])
+	screen.finished.connect(func(game: StreetDrive) -> void: _on_finished(RunDrive.finish(GameState, game, set_off["outing"])))
+
+
+func _show_game(screen: Control) -> void:
 	screen.z_index = 100
 	_office.add_child(screen)
-	screen.setup(set_off["game"], set_off["outing"])
-	CampaignLook.end()
-	screen.finished.connect(func(game: StreetSpeech) -> void: _on_finished(RunStand.finish_speech(GameState, game, set_off["outing"])))
 	_screen = screen
 
 
