@@ -46,11 +46,12 @@ func test_election_owed_lists_each_election_day_once() -> void:
 	assert_eq(str(ElectionCycle.election_owed(int(first["day"]) + 1100, DataDB.election_cycles, ["EC01"])["id"]), "EC02")
 
 
-func test_the_election_outcome_stub_seats_a_selected_player_and_records_the_cycle() -> void:
-	var record := ElectionOutcome.resolve("EC01", {"outcome": Selection.SMD}, 61.0)
+func test_the_election_outcome_seats_a_player_ahead_and_records_the_cycle() -> void:
+	var rivals: Array = [{"id": "RV01", "strength": 60.0, "last": 0.0}]
+	var record := ElectionOutcome.resolve("EC01", {"outcome": Selection.SMD}, 61.0, 0, rivals)
 	assert_true(bool(record["seated"]))
 	assert_eq(str(record["cycle_id"]), "EC01")
-	assert_false(bool(ElectionOutcome.resolve("EC01", {"outcome": Selection.NOT_SELECTED}, 5.0)["seated"]))
+	assert_false(bool(ElectionOutcome.resolve("EC01", {"outcome": Selection.NOT_SELECTED}, 5.0, 0, rivals)["seated"]))
 
 
 func test_not_selected_closes_the_office_sends_the_staff_home_and_ends_the_run_on_election_day() -> void:
@@ -87,7 +88,7 @@ func test_a_selected_player_is_seated_and_the_election_is_settled_once() -> void
 	assert_ne(str(result["outcome"]), Selection.NOT_SELECTED)
 	_go_to_day(int(cycle["day"]))
 	var due := RunCampaign.election_due(GameState)
-	assert_eq(str(due["kind"]), "seated")
+	assert_eq(str(due["kind"]), "candidate")
 	var record := RunCampaign.settle_election(GameState, due)
 	assert_true(bool(record["seated"]))
 	assert_eq(RunCampaign.election_due(GameState), {}, "settled once")
@@ -192,7 +193,7 @@ func _scripted_run(strong: bool) -> Dictionary:
 		if not owed.is_empty():
 			selection = RunCampaign.take_selection(GameState, owed)
 		var election_due := RunCampaign.election_due(GameState)
-		if not election_due.is_empty() and str(election_due["kind"]) == "seated":
+		if not election_due.is_empty() and str(election_due["kind"]) == "candidate":
 			election = RunCampaign.settle_election(GameState, election_due)
 		if RunCampaign.poll_due(GameState):
 			RunCampaign.take_poll(GameState)
@@ -231,8 +232,10 @@ func test_a_steady_scripted_run_reaches_sengoku_no_hi() -> void:
 	_describe("steady", run)
 
 
-func test_a_strong_scripted_run_is_selected_and_seated() -> void:
+func test_a_strong_scripted_run_is_selected_and_counted() -> void:
 	var run := _scripted_run(true)
 	_describe("strong", run)
 	assert_ne(str((run["selection"] as Dictionary).get("outcome", "")), Selection.NOT_SELECTED, "a player with strong standing is selected")
-	assert_true(bool((run["election"] as Dictionary).get("seated", false)), "and seated on Sengoku no Hi")
+	# The seat is no longer given (The Count, 2026-12-26): it follows the player's place among the six.
+	var election: Dictionary = run["election"]
+	assert_eq(str(election["seat"]) == ElectionOutcome.DISTRICT, int(election["place"]) == 1, "the district goes to first place only")

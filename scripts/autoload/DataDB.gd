@@ -35,6 +35,7 @@ const REQUIRED_FILES := [
 	"affinity", "art", "balance", "booster_standing", "boosters", "cards",
 	"bill_components", "bill_level_templates", "patron_bills", "party_values",
 	"visit_questions", "visit_answers", "trade_questions", "lobbyist_lines", "places", "venues", "venue_activities", "venue_milestones", "library_documents", "area_characters", "stage_events", "election_cycles", "segment_map", "party_weekly_targets", "accusers", "claims", "outlets", "campaign_staff", "venue_choices", "venue_lines",
+	"rivals", "drive_areas", "drive_sites", "times_of_day", "weather_seasons", "weather_effects",
 	"floor_votes", "how_to_play", "law_effects", "level_intro_thoughts", "level_intros", "level_opponent_overrides",
 	"level_visitor_overrides", "levels",
 	"modifiers", "opponent_cues", "opponents", "parties", "party_standing", "party_stakeholders", "standing_links",
@@ -388,6 +389,13 @@ var venue_choices: Array = []
 var stage_events: Array = []
 ## The election calendar and the campaign staff pool (P20, 2026-11-26).
 var election_cycles: Array = []
+## The street campaign (2026-12-26): the rival candidates, the districts' areas and sites, and the hours and weather a street outing meets.
+var rivals: Array = []
+var drive_areas: Array = []
+var drive_sites: Array = []
+var times_of_day: Array = []
+var weather_seasons: Array = []
+var weather_effects: Array = []
 ## Which organizations make each segment and the suit that moves it (P21 phase C).
 var segment_map: Array = []
 
@@ -666,6 +674,12 @@ func _store_bills_places_or_shop_file(file_name: String, content: Variant) -> vo
 		"venue_choices": venue_choices = content if content is Array else []
 		"stage_events": stage_events = content if content is Array else []
 		"election_cycles": election_cycles = content if content is Array else []
+		"rivals": rivals = content if content is Array else []
+		"drive_areas": drive_areas = content if content is Array else []
+		"drive_sites": drive_sites = content if content is Array else []
+		"times_of_day": times_of_day = content if content is Array else []
+		"weather_seasons": weather_seasons = content if content is Array else []
+		"weather_effects": weather_effects = content if content is Array else []
 		"segment_map": segment_map = content if content is Array else []
 		"party_weekly_targets": party_weekly_targets = content if content is Array else []
 		"accusers": accusers = content if content is Array else []

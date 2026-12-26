@@ -41,6 +41,8 @@ static func selection_config(result: Dictionary) -> Dictionary:
 		var stamp := CampaignSkinParts.stamp(skin, stamp_word, "" if outcome == Selection.NOT_SELECTED else outcome_text(outcome))
 		stamp.name = "SelectionOutcome"
 		body.append(stamp)
+	if outcome == Selection.SMD:
+		body.append(_line(Text.say("selection.no_net_note"), true))
 	body.append(_line(Text.say("selection.not_selected_note") if outcome == Selection.NOT_SELECTED else Text.say("selection.selected_note"), true))
 	var config := {"tag": Text.say("selection.tag"), "tag_kind": PopupCardStyles.ALARM if outcome == Selection.NOT_SELECTED else PopupCardStyles.GOOD,
 		"title": Text.say("selection.title"), "body": body, "meta": WeekCalendar.date_label(RunCampaign.campaign_today(GameState))}
@@ -101,6 +103,10 @@ static func poll_config(poll: Dictionary) -> Dictionary:
 		body.append(_line(Text.say("poll.outlook_likely", {"outcome": outcome_text(str(poll["likely"]))})))
 		if not str(poll.get("could_be", "")).is_empty():
 			body.append(_line(Text.say("poll.outlook_could", {"outcome": outcome_text(str(poll["could_be"]))}), true))
+	var rival := RunRivals.row(str(poll.get("rival", "")))
+	if not rival.is_empty():
+		var values := {"name": str(rival["name"]), "party": str(rival["party"])}
+		body.append(_line(Text.say("poll.closest_ahead", values) if float(poll["rival_strength"]) > GameState.election_strength else Text.say("poll.closest_behind", values)))
 	var mid := (float(poll["low"]) + float(poll["high"])) / 2.0
 	var previous := float(poll.get("previous_mid", -1.0))
 	if previous < 0.0:
@@ -126,8 +132,10 @@ static func poll_config(poll: Dictionary) -> Dictionary:
 	return config
 
 
-## The end of the run: "not_selected" (a game over) or "stepped_aside".
+## The end of the run: "not_selected" or "lost" (a game over), or "stepped_aside".
 static func end_config(kind: String) -> Dictionary:
+	if kind == "lost":
+		return {"tag": Text.say("game_over.tag"), "tag_kind": PopupCardStyles.ALARM, "title": Text.say("game_over.lost.title"), "body": [_line(Text.say("game_over.lost.body"))]}
 	var title := Text.say("game_over.not_selected.title") if kind == "not_selected" else Text.say("run_end.stepped_aside.title")
 	var words := Text.say("game_over.not_selected.body") if kind == "not_selected" else Text.say("run_end.stepped_aside.body")
 	return {"tag": Text.say("game_over.tag"), "tag_kind": PopupCardStyles.ALARM, "title": title, "body": [_line(words)]}

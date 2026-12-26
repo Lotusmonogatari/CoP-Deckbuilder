@@ -50,7 +50,8 @@ static func campaign_refusal(gs: Node, kind: String) -> String:
 
 ## Takes a campaign action: {ok, reason, result, lines}. `target_org` is the organization the letters go to. The hours, the Political Capital,
 ## the campaign fund, standing and awareness all move here, once.
-static func campaign_act(gs: Node, kind: String, target_org: String = "") -> Dictionary:
+## During the campaign `area_id` is the area the action warms (the coldest one when none is named).
+static func campaign_act(gs: Node, kind: String, target_org: String = "", area_id: String = "") -> Dictionary:
 	var why := campaign_refusal(gs, kind)
 	if why.is_empty() and kind == CampaignOffice.LETTERS and target_org.is_empty():
 		why = Text.say("campaign.reason.pick_org")
@@ -81,11 +82,25 @@ static func campaign_act(gs: Node, kind: String, target_org: String = "") -> Dic
 		lines.append(Text.say("campaign.result.national", {"delta": "%+d" % int(result["national"])}))
 	if int(result["capital_gained"]) > 0:
 		lines.append(Text.say("campaign.result.capital", {"count": int(result["capital_gained"])}))
+	if RunStreet.campaigning(gs):
+		var warmed := area_id if not area_id.is_empty() else RunStreet.coldest(gs)
+		var moved := RunStreet.warm(gs, warmed, area_warmth_of(kind), RunStreet.CAUSE_ACTION)
+		lines.append(Text.say("campaign.result.area", {"area": StreetViews.area_name(warmed), "delta": "%+d" % roundi(moved),
+			"band": StreetViews.band_name(AreaWarmth.band(RunStreet.warmth(gs, warmed)))}))
 	gs.campaign_actions_week += 1
 	if kind == CampaignOffice.VAN:
 		gs.van_speech_done = true
 	_count_challenges(gs, kind)
 	return {"ok": true, "reason": "", "result": result, "lines": lines}
+
+
+## The Area Warmth an action gives one area during the campaign.
+static func area_warmth_of(kind: String) -> float:
+	match kind:
+		CampaignOffice.FUNDRAISE: return Levers.num("campaign_area_warmth_fundraise")
+		CampaignOffice.LETTERS: return Levers.num("campaign_area_warmth_letters")
+		CampaignOffice.MAILINGS: return Levers.num("campaign_area_warmth_mailings")
+	return Levers.num("campaign_area_warmth_van")
 
 
 ## What an action would do right now, before it is taken (the same numbers campaign_act applies): CampaignOffice.resolve's Dictionary.
@@ -529,8 +544,12 @@ static func take_selection(gs: Node, cycle: Dictionary) -> Dictionary:
 	return decided
 
 
-## The Election Day owed: {cycle, kind} with kind "not_selected" (game over), "stepped_aside" (the run ends) or "seated"; {} when none is owed.
+## The Election Day owed: {cycle, kind} with kind "not_selected" (game over), "stepped_aside" (the run ends), "candidate"
+## (The Count decides) or "lost" (the seat was lost on the night: game over); {} when none is owed.
 static func election_due(gs: Node) -> Dictionary:
+	for past: Variant in gs.election_results:
+		if str((past as Dictionary).get("kind", "")) == "lost":
+			return {"cycle": {"id": str((past as Dictionary).get("cycle_id", ""))}, "kind": "lost"}   # the seat is gone: the run is over
 	var done: Array = gs.election_results.map(func(r: Dictionary) -> String: return str(r.get("cycle_id", "")))
 	var cycle := ElectionCycle.election_owed(campaign_today(gs), DataDB.election_cycles, done)
 	if cycle.is_empty():
@@ -540,16 +559,16 @@ static func election_due(gs: Node) -> Dictionary:
 	var selection := selection_of(gs, str(cycle["id"]))
 	if selection.is_empty():
 		selection = take_selection(gs, cycle)   # Election Day came with no card shown (a long jump): the committee decides now
-	return {"cycle": cycle, "kind": "not_selected" if str(selection["outcome"]) == Selection.NOT_SELECTED else "seated"}
+	return {"cycle": cycle, "kind": "not_selected" if str(selection["outcome"]) == Selection.NOT_SELECTED else "candidate"}
 
 
-## Settles an Election Day: records it (a seated player's through ElectionOutcome). Returns the record.
+## Settles an Election Day: records it (a candidate's through The Count, with kind "seated" or "lost"). Returns the record.
 static func settle_election(gs: Node, due: Dictionary) -> Dictionary:
 	var cycle: Dictionary = due["cycle"]
 	var record := {"cycle_id": str(cycle["id"]), "kind": str(due["kind"]), "seated": false}
-	if str(due["kind"]) == "seated":
-		record = ElectionOutcome.resolve(str(cycle["id"]), selection_of(gs, str(cycle["id"])), gs.election_strength)
-		record["kind"] = "seated"
+	if str(due["kind"]) == "candidate":
+		record = RunStreet.count(gs, cycle, int(cycle["day"]))
+		record["kind"] = "seated" if bool(record["seated"]) else "lost"
 	gs.election_results.append(record)
 	return record
 
@@ -589,7 +608,9 @@ static func take_poll(gs: Node) -> Dictionary:
 		var last_poll: Dictionary = gs.campaign_polls[gs.campaign_polls.size() - 1]
 		previous_mid = (float(last_poll["low"]) + float(last_poll["high"])) / 2.0
 	var poll := {"date": today, "source": source, "low": int(range_values["low"]), "high": int(range_values["high"]), "likely": str(outlook["likely"]),
-		"could_be": str(outlook["could_be"]), "selected": selected, "previous_mid": previous_mid, "up": str(movers["up"]), "down": str(movers["down"]), "final": final_poll}
+		"could_be": str(outlook["could_be"]), "selected": selected, "previous_mid": previous_mid, "up": str(movers["up"]), "down": str(movers["down"]), "final": final_poll,
+		"rival": str(RivalStrength.closest(RunRivals.standing(gs), gs.election_strength).get("id", "")),
+		"rival_strength": float(RivalStrength.closest(RunRivals.standing(gs), gs.election_strength).get("strength", 0.0))}
 	gs.campaign_polls.append(poll)
 	gs.campaign_last_poll = today
 	gs.campaign_poll_parts = parts

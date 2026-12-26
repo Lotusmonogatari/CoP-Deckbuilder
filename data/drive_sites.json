@@ -1,0 +1,2305 @@
+[
+  {
+    "site_id": "DR001",
+    "name": "Port of Wakkanai",
+    "kind": "Harbor",
+    "area_id": "AR01",
+    "noise_limit": 8,
+    "visitors": 5,
+    "regulars": [
+      "BO07",
+      "BO09"
+    ],
+    "best_times": [
+      "Morning commute"
+    ],
+    "shelter": "Open"
+  },
+  {
+    "site_id": "DR002",
+    "name": "Coastal Walkway",
+    "kind": "Coastal Walkway",
+    "area_id": "AR01",
+    "noise_limit": 5,
+    "visitors": 3,
+    "regulars": [
+      "BO07",
+      "BO26"
+    ],
+    "best_times": [
+      "Morning commute"
+    ],
+    "shelter": "Open"
+  },
+  {
+    "site_id": "DR003",
+    "name": "Ramen Shop",
+    "kind": "Ramen Shop",
+    "area_id": "AR01",
+    "noise_limit": 5,
+    "visitors": 4,
+    "regulars": [
+      "BO25",
+      "BO09"
+    ],
+    "best_times": [
+      "Lunch rush",
+      "After dark"
+    ],
+    "shelter": "Open"
+  },
+  {
+    "site_id": "DR004",
+    "name": "Clinic",
+    "kind": "Clinic",
+    "area_id": "AR01",
+    "noise_limit": 2,
+    "visitors": 3,
+    "regulars": [
+      "BO21"
+    ],
+    "best_times": [
+      "Lunch rush"
+    ],
+    "shelter": "Sheltered"
+  },
+  {
+    "site_id": "DR005",
+    "name": "Artisanal Workshop",
+    "kind": "Artisanal Workshop",
+    "area_id": "AR01",
+    "noise_limit": 4,
+    "visitors": 3,
+    "regulars": [
+      "BO13"
+    ],
+    "best_times": [
+      "Lunch rush"
+    ],
+    "shelter": "Open"
+  },
+  {
+    "site_id": "DR006",
+    "name": "Sentō",
+    "kind": "Sentō",
+    "area_id": "AR01",
+    "noise_limit": 4,
+    "visitors": 4,
+    "regulars": [
+      "BO06",
+      "BO21"
+    ],
+    "best_times": [
+      "After dark"
+    ],
+    "shelter": "Sheltered"
+  },
+  {
+    "site_id": "DR007",
+    "name": "Wakkanai Central Shōtengai",
+    "kind": "Shōtengai",
+    "area_id": "AR02",
+    "noise_limit": 7,
+    "visitors": 6,
+    "regulars": [
+      "BO25",
+      "BO05"
+    ],
+    "best_times": [
+      "Rush hour"
+    ],
+    "shelter": "Sheltered"
+  },
+  {
+    "site_id": "DR008",
+    "name": "Wakkanai Station",
+    "kind": "Rail Station",
+    "area_id": "AR02",
+    "noise_limit": 9,
+    "visitors": 6,
+    "regulars": [
+      "BO14"
+    ],
+    "best_times": [
+      "Morning commute",
+      "Rush hour"
+    ],
+    "shelter": "Sheltered"
+  },
+  {
+    "site_id": "DR009",
+    "name": "Kabuki Theatre",
+    "kind": "Kabuki Theatre",
+    "area_id": "AR02",
+    "noise_limit": 3,
+    "visitors": 4,
+    "regulars": [
+      "BO15",
+      "BO13"
+    ],
+    "best_times": [
+      "After dark"
+    ],
+    "shelter": "Sheltered"
+  },
+  {
+    "site_id": "DR010",
+    "name": "Taiyaki Shop",
+    "kind": "Taiyaki Shop",
+    "area_id": "AR02",
+    "noise_limit": 5,
+    "visitors": 3,
+    "regulars": [
+      "BO25",
+      "BO12"
+    ],
+    "best_times": [
+      "Rush hour"
+    ],
+    "shelter": "Open"
+  },
+  {
+    "site_id": "DR011",
+    "name": "Bicycle Parking",
+    "kind": "Bicycle Parking",
+    "area_id": "AR02",
+    "noise_limit": 6,
+    "visitors": 3,
+    "regulars": [
+      "BO14",
+      "BO11"
+    ],
+    "best_times": [
+      "Morning commute",
+      "Rush hour"
+    ],
+    "shelter": "Open"
+  },
+  {
+    "site_id": "DR012",
+    "name": "Wakkanai City Hospital",
+    "kind": "Hospital",
+    "area_id": "AR02",
+    "noise_limit": 2,
+    "visitors": 4,
+    "regulars": [
+      "BO21"
+    ],
+    "best_times": [
+      "Lunch rush"
+    ],
+    "shelter": "Sheltered"
+  },
+  {
+    "site_id": "DR013",
+    "name": "Campaign Office",
+    "kind": "Campaign Office",
+    "area_id": "AR03",
+    "noise_limit": 7,
+    "visitors": 4,
+    "regulars": [
+      "BO03",
+      "BO06"
+    ],
+    "best_times": [
+      "Lunch rush"
+    ],
+    "shelter": "Open"
+  },
+  {
+    "site_id": "DR014",
+    "name": "Shopping Center",
+    "kind": "Shopping Center",
+    "area_id": "AR03",
+    "noise_limit": 6,
+    "visitors": 6,
+    "regulars": [
+      "BO25",
+      "BO05",
+      "BO12"
+    ],
+    "best_times": [
+      "Lunch rush",
+      "Rush hour"
+    ],
+    "shelter": "Sheltered"
+  },
+  {
+    "site_id": "DR015",
+    "name": "Office Block",
+    "kind": "Office Block",
+    "area_id": "AR03",
+    "noise_limit": 5,
+    "visitors": 5,
+    "regulars": [
+      "BO05",
+      "BO09",
+      "BO16"
+    ],
+    "best_times": [
+      "Lunch rush"
+    ],
+    "shelter": "Sheltered"
+  },
+  {
+    "site_id": "DR016",
+    "name": "Day Care",
+    "kind": "Day Care",
+    "area_id": "AR03",
+    "noise_limit": 2,
+    "visitors": 3,
+    "regulars": [
+      "BO12",
+      "BO21"
+    ],
+    "best_times": [
+      "Morning commute"
+    ],
+    "shelter": "Open"
+  },
+  {
+    "site_id": "DR017",
+    "name": "Tech Shop",
+    "kind": "Tech Shop",
+    "area_id": "AR03",
+    "noise_limit": 5,
+    "visitors": 3,
+    "regulars": [
+      "BO16",
+      "BO27"
+    ],
+    "best_times": [
+      "Lunch rush"
+    ],
+    "shelter": "Open"
+  },
+  {
+    "site_id": "DR018",
+    "name": "Elementary School",
+    "kind": "Elementary School",
+    "area_id": "AR03",
+    "noise_limit": 3,
+    "visitors": 5,
+    "regulars": [
+      "BO12",
+      "BO06"
+    ],
+    "best_times": [
+      "Morning commute"
+    ],
+    "shelter": "Open"
+  },
+  {
+    "site_id": "DR019",
+    "name": "Wakkanai Park",
+    "kind": "Local Park",
+    "area_id": "AR04",
+    "noise_limit": 5,
+    "visitors": 4,
+    "regulars": [
+      "BO12",
+      "BO06"
+    ],
+    "best_times": [
+      "Lunch rush"
+    ],
+    "shelter": "Open"
+  },
+  {
+    "site_id": "DR020",
+    "name": "Sōya Regional High School",
+    "kind": "High School",
+    "area_id": "AR04",
+    "noise_limit": 4,
+    "visitors": 5,
+    "regulars": [
+      "BO11",
+      "BO12"
+    ],
+    "best_times": [
+      "Morning commute"
+    ],
+    "shelter": "Open"
+  },
+  {
+    "site_id": "DR021",
+    "name": "Hokumon Shrine",
+    "kind": "Shrine",
+    "area_id": "AR04",
+    "noise_limit": 3,
+    "visitors": 3,
+    "regulars": [
+      "BO20",
+      "BO15"
+    ],
+    "best_times": [
+      "Morning commute"
+    ],
+    "shelter": "Open"
+  },
+  {
+    "site_id": "DR022",
+    "name": "Baseball Field",
+    "kind": "Baseball Field",
+    "area_id": "AR04",
+    "noise_limit": 8,
+    "visitors": 5,
+    "regulars": [
+      "BO11",
+      "BO06"
+    ],
+    "best_times": [
+      "Rush hour"
+    ],
+    "shelter": "Open"
+  },
+  {
+    "site_id": "DR023",
+    "name": "Language School",
+    "kind": "Language School",
+    "area_id": "AR04",
+    "noise_limit": 3,
+    "visitors": 3,
+    "regulars": [
+      "BO11",
+      "BO29"
+    ],
+    "best_times": [
+      "Rush hour"
+    ],
+    "shelter": "Open"
+  },
+  {
+    "site_id": "DR024",
+    "name": "News Station",
+    "kind": "News Station",
+    "area_id": "AR04",
+    "noise_limit": 4,
+    "visitors": 3,
+    "regulars": [
+      "BO08"
+    ],
+    "best_times": [
+      "After dark"
+    ],
+    "shelter": "Open"
+  },
+  {
+    "site_id": "DR025",
+    "name": "Harbor",
+    "kind": "Harbor",
+    "area_id": "AR05",
+    "noise_limit": 8,
+    "visitors": 5,
+    "regulars": [
+      "BO07",
+      "BO09"
+    ],
+    "best_times": [
+      "Morning commute"
+    ],
+    "shelter": "Open"
+  },
+  {
+    "site_id": "DR026",
+    "name": "Coastal Walkway",
+    "kind": "Coastal Walkway",
+    "area_id": "AR05",
+    "noise_limit": 5,
+    "visitors": 3,
+    "regulars": [
+      "BO07",
+      "BO26"
+    ],
+    "best_times": [
+      "Morning commute"
+    ],
+    "shelter": "Open"
+  },
+  {
+    "site_id": "DR027",
+    "name": "Veterans Hall",
+    "kind": "Veterans Hall",
+    "area_id": "AR05",
+    "noise_limit": 4,
+    "visitors": 3,
+    "regulars": [
+      "BO22"
+    ],
+    "best_times": [
+      "Lunch rush"
+    ],
+    "shelter": "Sheltered"
+  },
+  {
+    "site_id": "DR028",
+    "name": "Elementary School",
+    "kind": "Elementary School",
+    "area_id": "AR05",
+    "noise_limit": 3,
+    "visitors": 5,
+    "regulars": [
+      "BO12",
+      "BO06"
+    ],
+    "best_times": [
+      "Morning commute"
+    ],
+    "shelter": "Open"
+  },
+  {
+    "site_id": "DR029",
+    "name": "Community Hall",
+    "kind": "Community Hall",
+    "area_id": "AR05",
+    "noise_limit": 4,
+    "visitors": 5,
+    "regulars": [
+      "BO06",
+      "BO30"
+    ],
+    "best_times": [
+      "Lunch rush"
+    ],
+    "shelter": "Sheltered"
+  },
+  {
+    "site_id": "DR030",
+    "name": "Ramen Shop",
+    "kind": "Ramen Shop",
+    "area_id": "AR05",
+    "noise_limit": 5,
+    "visitors": 4,
+    "regulars": [
+      "BO25",
+      "BO09"
+    ],
+    "best_times": [
+      "Lunch rush",
+      "After dark"
+    ],
+    "shelter": "Open"
+  },
+  {
+    "site_id": "DR031",
+    "name": "Soccer Field",
+    "kind": "Soccer Field",
+    "area_id": "AR06",
+    "noise_limit": 7,
+    "visitors": 5,
+    "regulars": [
+      "BO11",
+      "BO12"
+    ],
+    "best_times": [
+      "Rush hour"
+    ],
+    "shelter": "Open"
+  },
+  {
+    "site_id": "DR032",
+    "name": "Hockey Rink",
+    "kind": "Hockey Rink",
+    "area_id": "AR06",
+    "noise_limit": 9,
+    "visitors": 5,
+    "regulars": [
+      "BO11",
+      "BO06"
+    ],
+    "best_times": [
+      "After dark"
+    ],
+    "shelter": "Sheltered"
+  },
+  {
+    "site_id": "DR033",
+    "name": "Community Hall",
+    "kind": "Community Hall",
+    "area_id": "AR06",
+    "noise_limit": 4,
+    "visitors": 5,
+    "regulars": [
+      "BO06",
+      "BO30"
+    ],
+    "best_times": [
+      "Lunch rush"
+    ],
+    "shelter": "Sheltered"
+  },
+  {
+    "site_id": "DR034",
+    "name": "Clinic",
+    "kind": "Clinic",
+    "area_id": "AR06",
+    "noise_limit": 2,
+    "visitors": 3,
+    "regulars": [
+      "BO21"
+    ],
+    "best_times": [
+      "Lunch rush"
+    ],
+    "shelter": "Sheltered"
+  },
+  {
+    "site_id": "DR035",
+    "name": "Rail Station",
+    "kind": "Rail Station",
+    "area_id": "AR06",
+    "noise_limit": 9,
+    "visitors": 6,
+    "regulars": [
+      "BO14"
+    ],
+    "best_times": [
+      "Morning commute",
+      "Rush hour"
+    ],
+    "shelter": "Sheltered"
+  },
+  {
+    "site_id": "DR036",
+    "name": "Sentō",
+    "kind": "Sentō",
+    "area_id": "AR06",
+    "noise_limit": 4,
+    "visitors": 4,
+    "regulars": [
+      "BO06",
+      "BO21"
+    ],
+    "best_times": [
+      "After dark"
+    ],
+    "shelter": "Sheltered"
+  },
+  {
+    "site_id": "DR037",
+    "name": "Campaign Office",
+    "kind": "Campaign Office",
+    "area_id": "AR07",
+    "noise_limit": 7,
+    "visitors": 4,
+    "regulars": [
+      "BO03",
+      "BO06"
+    ],
+    "best_times": [
+      "Lunch rush"
+    ],
+    "shelter": "Open"
+  },
+  {
+    "site_id": "DR038",
+    "name": "Shopping Center",
+    "kind": "Shopping Center",
+    "area_id": "AR07",
+    "noise_limit": 6,
+    "visitors": 6,
+    "regulars": [
+      "BO25",
+      "BO05",
+      "BO12"
+    ],
+    "best_times": [
+      "Lunch rush",
+      "Rush hour"
+    ],
+    "shelter": "Sheltered"
+  },
+  {
+    "site_id": "DR039",
+    "name": "Office Block",
+    "kind": "Office Block",
+    "area_id": "AR07",
+    "noise_limit": 5,
+    "visitors": 5,
+    "regulars": [
+      "BO05",
+      "BO09",
+      "BO16"
+    ],
+    "best_times": [
+      "Lunch rush"
+    ],
+    "shelter": "Sheltered"
+  },
+  {
+    "site_id": "DR040",
+    "name": "Day Care",
+    "kind": "Day Care",
+    "area_id": "AR07",
+    "noise_limit": 2,
+    "visitors": 3,
+    "regulars": [
+      "BO12",
+      "BO21"
+    ],
+    "best_times": [
+      "Morning commute"
+    ],
+    "shelter": "Open"
+  },
+  {
+    "site_id": "DR041",
+    "name": "Tech Shop",
+    "kind": "Tech Shop",
+    "area_id": "AR07",
+    "noise_limit": 5,
+    "visitors": 3,
+    "regulars": [
+      "BO16",
+      "BO27"
+    ],
+    "best_times": [
+      "Lunch rush"
+    ],
+    "shelter": "Open"
+  },
+  {
+    "site_id": "DR042",
+    "name": "Local Park",
+    "kind": "Local Park",
+    "area_id": "AR07",
+    "noise_limit": 5,
+    "visitors": 4,
+    "regulars": [
+      "BO12",
+      "BO06"
+    ],
+    "best_times": [
+      "Lunch rush"
+    ],
+    "shelter": "Open"
+  },
+  {
+    "site_id": "DR043",
+    "name": "Tomakomai Station",
+    "kind": "Rail Station",
+    "area_id": "AR08",
+    "noise_limit": 9,
+    "visitors": 6,
+    "regulars": [
+      "BO14"
+    ],
+    "best_times": [
+      "Morning commute",
+      "Rush hour"
+    ],
+    "shelter": "Sheltered"
+  },
+  {
+    "site_id": "DR044",
+    "name": "Bicycle Parking",
+    "kind": "Bicycle Parking",
+    "area_id": "AR08",
+    "noise_limit": 6,
+    "visitors": 3,
+    "regulars": [
+      "BO14",
+      "BO11"
+    ],
+    "best_times": [
+      "Morning commute",
+      "Rush hour"
+    ],
+    "shelter": "Open"
+  },
+  {
+    "site_id": "DR045",
+    "name": "Shōtengai",
+    "kind": "Shōtengai",
+    "area_id": "AR08",
+    "noise_limit": 7,
+    "visitors": 6,
+    "regulars": [
+      "BO25",
+      "BO05"
+    ],
+    "best_times": [
+      "Rush hour"
+    ],
+    "shelter": "Sheltered"
+  },
+  {
+    "site_id": "DR046",
+    "name": "Kabuki Theatre",
+    "kind": "Kabuki Theatre",
+    "area_id": "AR08",
+    "noise_limit": 3,
+    "visitors": 4,
+    "regulars": [
+      "BO15",
+      "BO13"
+    ],
+    "best_times": [
+      "After dark"
+    ],
+    "shelter": "Sheltered"
+  },
+  {
+    "site_id": "DR047",
+    "name": "Language School",
+    "kind": "Language School",
+    "area_id": "AR08",
+    "noise_limit": 3,
+    "visitors": 3,
+    "regulars": [
+      "BO11",
+      "BO29"
+    ],
+    "best_times": [
+      "Rush hour"
+    ],
+    "shelter": "Open"
+  },
+  {
+    "site_id": "DR048",
+    "name": "News Station",
+    "kind": "News Station",
+    "area_id": "AR08",
+    "noise_limit": 4,
+    "visitors": 3,
+    "regulars": [
+      "BO08"
+    ],
+    "best_times": [
+      "After dark"
+    ],
+    "shelter": "Open"
+  },
+  {
+    "site_id": "DR049",
+    "name": "The West Port fishing harbor",
+    "kind": "Harbor",
+    "area_id": "AR09",
+    "noise_limit": 8,
+    "visitors": 5,
+    "regulars": [
+      "BO07",
+      "BO09"
+    ],
+    "best_times": [
+      "Morning commute"
+    ],
+    "shelter": "Open"
+  },
+  {
+    "site_id": "DR050",
+    "name": "Ramen Shop",
+    "kind": "Ramen Shop",
+    "area_id": "AR09",
+    "noise_limit": 5,
+    "visitors": 4,
+    "regulars": [
+      "BO25",
+      "BO09"
+    ],
+    "best_times": [
+      "Lunch rush",
+      "After dark"
+    ],
+    "shelter": "Open"
+  },
+  {
+    "site_id": "DR051",
+    "name": "Sentō",
+    "kind": "Sentō",
+    "area_id": "AR09",
+    "noise_limit": 4,
+    "visitors": 4,
+    "regulars": [
+      "BO06",
+      "BO21"
+    ],
+    "best_times": [
+      "After dark"
+    ],
+    "shelter": "Sheltered"
+  },
+  {
+    "site_id": "DR052",
+    "name": "Clinic",
+    "kind": "Clinic",
+    "area_id": "AR09",
+    "noise_limit": 2,
+    "visitors": 3,
+    "regulars": [
+      "BO21"
+    ],
+    "best_times": [
+      "Lunch rush"
+    ],
+    "shelter": "Sheltered"
+  },
+  {
+    "site_id": "DR053",
+    "name": "Veterans Hall",
+    "kind": "Veterans Hall",
+    "area_id": "AR09",
+    "noise_limit": 4,
+    "visitors": 3,
+    "regulars": [
+      "BO22"
+    ],
+    "best_times": [
+      "Lunch rush"
+    ],
+    "shelter": "Sheltered"
+  },
+  {
+    "site_id": "DR054",
+    "name": "Artisanal Workshop",
+    "kind": "Artisanal Workshop",
+    "area_id": "AR09",
+    "noise_limit": 4,
+    "visitors": 3,
+    "regulars": [
+      "BO13"
+    ],
+    "best_times": [
+      "Lunch rush"
+    ],
+    "shelter": "Open"
+  },
+  {
+    "site_id": "DR055",
+    "name": "Midorigaoka Park",
+    "kind": "Local Park",
+    "area_id": "AR10",
+    "noise_limit": 5,
+    "visitors": 4,
+    "regulars": [
+      "BO12",
+      "BO06"
+    ],
+    "best_times": [
+      "Lunch rush"
+    ],
+    "shelter": "Open"
+  },
+  {
+    "site_id": "DR056",
+    "name": "Hockey Rink",
+    "kind": "Hockey Rink",
+    "area_id": "AR10",
+    "noise_limit": 9,
+    "visitors": 5,
+    "regulars": [
+      "BO11",
+      "BO06"
+    ],
+    "best_times": [
+      "After dark"
+    ],
+    "shelter": "Sheltered"
+  },
+  {
+    "site_id": "DR057",
+    "name": "Baseball Field",
+    "kind": "Baseball Field",
+    "area_id": "AR10",
+    "noise_limit": 8,
+    "visitors": 5,
+    "regulars": [
+      "BO11",
+      "BO06"
+    ],
+    "best_times": [
+      "Rush hour"
+    ],
+    "shelter": "Open"
+  },
+  {
+    "site_id": "DR058",
+    "name": "Tomakomai City Hospital",
+    "kind": "Hospital",
+    "area_id": "AR10",
+    "noise_limit": 2,
+    "visitors": 4,
+    "regulars": [
+      "BO21"
+    ],
+    "best_times": [
+      "Lunch rush"
+    ],
+    "shelter": "Sheltered"
+  },
+  {
+    "site_id": "DR059",
+    "name": "Tomakomai Harbor High School",
+    "kind": "High School",
+    "area_id": "AR10",
+    "noise_limit": 4,
+    "visitors": 5,
+    "regulars": [
+      "BO11",
+      "BO12"
+    ],
+    "best_times": [
+      "Morning commute"
+    ],
+    "shelter": "Open"
+  },
+  {
+    "site_id": "DR060",
+    "name": "Tomakomai Community Hall",
+    "kind": "Community Hall",
+    "area_id": "AR10",
+    "noise_limit": 4,
+    "visitors": 5,
+    "regulars": [
+      "BO06",
+      "BO30"
+    ],
+    "best_times": [
+      "Lunch rush"
+    ],
+    "shelter": "Sheltered"
+  },
+  {
+    "site_id": "DR061",
+    "name": "Tarumae Shrine",
+    "kind": "Shrine",
+    "area_id": "AR11",
+    "noise_limit": 3,
+    "visitors": 3,
+    "regulars": [
+      "BO20",
+      "BO15"
+    ],
+    "best_times": [
+      "Morning commute"
+    ],
+    "shelter": "Open"
+  },
+  {
+    "site_id": "DR062",
+    "name": "Artisanal Workshop",
+    "kind": "Artisanal Workshop",
+    "area_id": "AR11",
+    "noise_limit": 4,
+    "visitors": 3,
+    "regulars": [
+      "BO13"
+    ],
+    "best_times": [
+      "Lunch rush"
+    ],
+    "shelter": "Open"
+  },
+  {
+    "site_id": "DR063",
+    "name": "Community Hall",
+    "kind": "Community Hall",
+    "area_id": "AR11",
+    "noise_limit": 4,
+    "visitors": 5,
+    "regulars": [
+      "BO06",
+      "BO30"
+    ],
+    "best_times": [
+      "Lunch rush"
+    ],
+    "shelter": "Sheltered"
+  },
+  {
+    "site_id": "DR064",
+    "name": "Elementary School",
+    "kind": "Elementary School",
+    "area_id": "AR11",
+    "noise_limit": 3,
+    "visitors": 5,
+    "regulars": [
+      "BO12",
+      "BO06"
+    ],
+    "best_times": [
+      "Morning commute"
+    ],
+    "shelter": "Open"
+  },
+  {
+    "site_id": "DR065",
+    "name": "Sentō",
+    "kind": "Sentō",
+    "area_id": "AR11",
+    "noise_limit": 4,
+    "visitors": 4,
+    "regulars": [
+      "BO06",
+      "BO21"
+    ],
+    "best_times": [
+      "After dark"
+    ],
+    "shelter": "Sheltered"
+  },
+  {
+    "site_id": "DR066",
+    "name": "Taiyaki Shop",
+    "kind": "Taiyaki Shop",
+    "area_id": "AR11",
+    "noise_limit": 5,
+    "visitors": 3,
+    "regulars": [
+      "BO25",
+      "BO12"
+    ],
+    "best_times": [
+      "Rush hour"
+    ],
+    "shelter": "Open"
+  },
+  {
+    "site_id": "DR067",
+    "name": "Coastal Walkway",
+    "kind": "Coastal Walkway",
+    "area_id": "AR12",
+    "noise_limit": 5,
+    "visitors": 3,
+    "regulars": [
+      "BO07",
+      "BO26"
+    ],
+    "best_times": [
+      "Morning commute"
+    ],
+    "shelter": "Open"
+  },
+  {
+    "site_id": "DR068",
+    "name": "Soccer Field",
+    "kind": "Soccer Field",
+    "area_id": "AR12",
+    "noise_limit": 7,
+    "visitors": 5,
+    "regulars": [
+      "BO11",
+      "BO12"
+    ],
+    "best_times": [
+      "Rush hour"
+    ],
+    "shelter": "Open"
+  },
+  {
+    "site_id": "DR069",
+    "name": "Harbor",
+    "kind": "Harbor",
+    "area_id": "AR12",
+    "noise_limit": 8,
+    "visitors": 5,
+    "regulars": [
+      "BO07",
+      "BO09"
+    ],
+    "best_times": [
+      "Morning commute"
+    ],
+    "shelter": "Open"
+  },
+  {
+    "site_id": "DR070",
+    "name": "Day Care",
+    "kind": "Day Care",
+    "area_id": "AR12",
+    "noise_limit": 2,
+    "visitors": 3,
+    "regulars": [
+      "BO12",
+      "BO21"
+    ],
+    "best_times": [
+      "Morning commute"
+    ],
+    "shelter": "Open"
+  },
+  {
+    "site_id": "DR071",
+    "name": "Elementary School",
+    "kind": "Elementary School",
+    "area_id": "AR12",
+    "noise_limit": 3,
+    "visitors": 5,
+    "regulars": [
+      "BO12",
+      "BO06"
+    ],
+    "best_times": [
+      "Morning commute"
+    ],
+    "shelter": "Open"
+  },
+  {
+    "site_id": "DR072",
+    "name": "Ramen Shop",
+    "kind": "Ramen Shop",
+    "area_id": "AR12",
+    "noise_limit": 5,
+    "visitors": 4,
+    "regulars": [
+      "BO25",
+      "BO09"
+    ],
+    "best_times": [
+      "Lunch rush",
+      "After dark"
+    ],
+    "shelter": "Open"
+  },
+  {
+    "site_id": "DR073",
+    "name": "Teine Station",
+    "kind": "Rail Station",
+    "area_id": "AR13",
+    "noise_limit": 9,
+    "visitors": 6,
+    "regulars": [
+      "BO14"
+    ],
+    "best_times": [
+      "Morning commute",
+      "Rush hour"
+    ],
+    "shelter": "Sheltered"
+  },
+  {
+    "site_id": "DR074",
+    "name": "Campaign Office",
+    "kind": "Campaign Office",
+    "area_id": "AR13",
+    "noise_limit": 7,
+    "visitors": 4,
+    "regulars": [
+      "BO03",
+      "BO06"
+    ],
+    "best_times": [
+      "Lunch rush"
+    ],
+    "shelter": "Open"
+  },
+  {
+    "site_id": "DR075",
+    "name": "Shopping Center",
+    "kind": "Shopping Center",
+    "area_id": "AR13",
+    "noise_limit": 6,
+    "visitors": 6,
+    "regulars": [
+      "BO25",
+      "BO05",
+      "BO12"
+    ],
+    "best_times": [
+      "Lunch rush",
+      "Rush hour"
+    ],
+    "shelter": "Sheltered"
+  },
+  {
+    "site_id": "DR076",
+    "name": "Language School",
+    "kind": "Language School",
+    "area_id": "AR13",
+    "noise_limit": 3,
+    "visitors": 3,
+    "regulars": [
+      "BO11",
+      "BO29"
+    ],
+    "best_times": [
+      "Rush hour"
+    ],
+    "shelter": "Open"
+  },
+  {
+    "site_id": "DR077",
+    "name": "Ramen Shop",
+    "kind": "Ramen Shop",
+    "area_id": "AR13",
+    "noise_limit": 5,
+    "visitors": 4,
+    "regulars": [
+      "BO25",
+      "BO09"
+    ],
+    "best_times": [
+      "Lunch rush",
+      "After dark"
+    ],
+    "shelter": "Open"
+  },
+  {
+    "site_id": "DR078",
+    "name": "Bicycle Parking",
+    "kind": "Bicycle Parking",
+    "area_id": "AR13",
+    "noise_limit": 6,
+    "visitors": 3,
+    "regulars": [
+      "BO14",
+      "BO11"
+    ],
+    "best_times": [
+      "Morning commute",
+      "Rush hour"
+    ],
+    "shelter": "Open"
+  },
+  {
+    "site_id": "DR079",
+    "name": "Teine Hillside High School",
+    "kind": "High School",
+    "area_id": "AR14",
+    "noise_limit": 4,
+    "visitors": 5,
+    "regulars": [
+      "BO11",
+      "BO12"
+    ],
+    "best_times": [
+      "Morning commute"
+    ],
+    "shelter": "Open"
+  },
+  {
+    "site_id": "DR080",
+    "name": "Hockey Rink",
+    "kind": "Hockey Rink",
+    "area_id": "AR14",
+    "noise_limit": 9,
+    "visitors": 5,
+    "regulars": [
+      "BO11",
+      "BO06"
+    ],
+    "best_times": [
+      "After dark"
+    ],
+    "shelter": "Sheltered"
+  },
+  {
+    "site_id": "DR081",
+    "name": "Tech Shop",
+    "kind": "Tech Shop",
+    "area_id": "AR14",
+    "noise_limit": 5,
+    "visitors": 3,
+    "regulars": [
+      "BO16",
+      "BO27"
+    ],
+    "best_times": [
+      "Lunch rush"
+    ],
+    "shelter": "Open"
+  },
+  {
+    "site_id": "DR082",
+    "name": "Teine General Hospital",
+    "kind": "Hospital",
+    "area_id": "AR14",
+    "noise_limit": 2,
+    "visitors": 4,
+    "regulars": [
+      "BO21"
+    ],
+    "best_times": [
+      "Lunch rush"
+    ],
+    "shelter": "Sheltered"
+  },
+  {
+    "site_id": "DR083",
+    "name": "Local Park",
+    "kind": "Local Park",
+    "area_id": "AR14",
+    "noise_limit": 5,
+    "visitors": 4,
+    "regulars": [
+      "BO12",
+      "BO06"
+    ],
+    "best_times": [
+      "Lunch rush"
+    ],
+    "shelter": "Open"
+  },
+  {
+    "site_id": "DR084",
+    "name": "Elementary School",
+    "kind": "Elementary School",
+    "area_id": "AR14",
+    "noise_limit": 3,
+    "visitors": 5,
+    "regulars": [
+      "BO12",
+      "BO06"
+    ],
+    "best_times": [
+      "Morning commute"
+    ],
+    "shelter": "Open"
+  },
+  {
+    "site_id": "DR085",
+    "name": "Maeda Forest Park",
+    "kind": "Local Park",
+    "area_id": "AR15",
+    "noise_limit": 5,
+    "visitors": 4,
+    "regulars": [
+      "BO12",
+      "BO06"
+    ],
+    "best_times": [
+      "Lunch rush"
+    ],
+    "shelter": "Open"
+  },
+  {
+    "site_id": "DR086",
+    "name": "Soccer Field",
+    "kind": "Soccer Field",
+    "area_id": "AR15",
+    "noise_limit": 7,
+    "visitors": 5,
+    "regulars": [
+      "BO11",
+      "BO12"
+    ],
+    "best_times": [
+      "Rush hour"
+    ],
+    "shelter": "Open"
+  },
+  {
+    "site_id": "DR087",
+    "name": "Baseball Field",
+    "kind": "Baseball Field",
+    "area_id": "AR15",
+    "noise_limit": 8,
+    "visitors": 5,
+    "regulars": [
+      "BO11",
+      "BO06"
+    ],
+    "best_times": [
+      "Rush hour"
+    ],
+    "shelter": "Open"
+  },
+  {
+    "site_id": "DR088",
+    "name": "Day Care",
+    "kind": "Day Care",
+    "area_id": "AR15",
+    "noise_limit": 2,
+    "visitors": 3,
+    "regulars": [
+      "BO12",
+      "BO21"
+    ],
+    "best_times": [
+      "Morning commute"
+    ],
+    "shelter": "Open"
+  },
+  {
+    "site_id": "DR089",
+    "name": "Teine Community Hall",
+    "kind": "Community Hall",
+    "area_id": "AR15",
+    "noise_limit": 4,
+    "visitors": 5,
+    "regulars": [
+      "BO06",
+      "BO30"
+    ],
+    "best_times": [
+      "Lunch rush"
+    ],
+    "shelter": "Sheltered"
+  },
+  {
+    "site_id": "DR090",
+    "name": "Shrine",
+    "kind": "Shrine",
+    "area_id": "AR15",
+    "noise_limit": 3,
+    "visitors": 3,
+    "regulars": [
+      "BO20",
+      "BO15"
+    ],
+    "best_times": [
+      "Morning commute"
+    ],
+    "shelter": "Open"
+  },
+  {
+    "site_id": "DR091",
+    "name": "Coastal Walkway",
+    "kind": "Coastal Walkway",
+    "area_id": "AR16",
+    "noise_limit": 5,
+    "visitors": 3,
+    "regulars": [
+      "BO07",
+      "BO26"
+    ],
+    "best_times": [
+      "Morning commute"
+    ],
+    "shelter": "Open"
+  },
+  {
+    "site_id": "DR092",
+    "name": "Zenibako Station",
+    "kind": "Rail Station",
+    "area_id": "AR16",
+    "noise_limit": 9,
+    "visitors": 6,
+    "regulars": [
+      "BO14"
+    ],
+    "best_times": [
+      "Morning commute",
+      "Rush hour"
+    ],
+    "shelter": "Sheltered"
+  },
+  {
+    "site_id": "DR093",
+    "name": "Taiyaki Shop",
+    "kind": "Taiyaki Shop",
+    "area_id": "AR16",
+    "noise_limit": 5,
+    "visitors": 3,
+    "regulars": [
+      "BO25",
+      "BO12"
+    ],
+    "best_times": [
+      "Rush hour"
+    ],
+    "shelter": "Open"
+  },
+  {
+    "site_id": "DR094",
+    "name": "Clinic",
+    "kind": "Clinic",
+    "area_id": "AR16",
+    "noise_limit": 2,
+    "visitors": 3,
+    "regulars": [
+      "BO21"
+    ],
+    "best_times": [
+      "Lunch rush"
+    ],
+    "shelter": "Sheltered"
+  },
+  {
+    "site_id": "DR095",
+    "name": "Sentō",
+    "kind": "Sentō",
+    "area_id": "AR16",
+    "noise_limit": 4,
+    "visitors": 4,
+    "regulars": [
+      "BO06",
+      "BO21"
+    ],
+    "best_times": [
+      "After dark"
+    ],
+    "shelter": "Sheltered"
+  },
+  {
+    "site_id": "DR096",
+    "name": "Veterans Hall",
+    "kind": "Veterans Hall",
+    "area_id": "AR16",
+    "noise_limit": 4,
+    "visitors": 3,
+    "regulars": [
+      "BO22"
+    ],
+    "best_times": [
+      "Lunch rush"
+    ],
+    "shelter": "Sheltered"
+  },
+  {
+    "site_id": "DR097",
+    "name": "The Ishikari river-mouth fishing port",
+    "kind": "Harbor",
+    "area_id": "AR17",
+    "noise_limit": 8,
+    "visitors": 5,
+    "regulars": [
+      "BO07",
+      "BO09"
+    ],
+    "best_times": [
+      "Morning commute"
+    ],
+    "shelter": "Open"
+  },
+  {
+    "site_id": "DR098",
+    "name": "Benten historic street",
+    "kind": "Shōtengai",
+    "area_id": "AR17",
+    "noise_limit": 7,
+    "visitors": 6,
+    "regulars": [
+      "BO25",
+      "BO05"
+    ],
+    "best_times": [
+      "Rush hour"
+    ],
+    "shelter": "Sheltered"
+  },
+  {
+    "site_id": "DR099",
+    "name": "Ishikari Benten Shrine",
+    "kind": "Shrine",
+    "area_id": "AR17",
+    "noise_limit": 3,
+    "visitors": 3,
+    "regulars": [
+      "BO20",
+      "BO15"
+    ],
+    "best_times": [
+      "Morning commute"
+    ],
+    "shelter": "Open"
+  },
+  {
+    "site_id": "DR100",
+    "name": "Kabuki Theatre",
+    "kind": "Kabuki Theatre",
+    "area_id": "AR17",
+    "noise_limit": 3,
+    "visitors": 4,
+    "regulars": [
+      "BO15",
+      "BO13"
+    ],
+    "best_times": [
+      "After dark"
+    ],
+    "shelter": "Sheltered"
+  },
+  {
+    "site_id": "DR101",
+    "name": "Elementary School",
+    "kind": "Elementary School",
+    "area_id": "AR17",
+    "noise_limit": 3,
+    "visitors": 5,
+    "regulars": [
+      "BO12",
+      "BO06"
+    ],
+    "best_times": [
+      "Morning commute"
+    ],
+    "shelter": "Open"
+  },
+  {
+    "site_id": "DR102",
+    "name": "Ramen Shop",
+    "kind": "Ramen Shop",
+    "area_id": "AR17",
+    "noise_limit": 5,
+    "visitors": 4,
+    "regulars": [
+      "BO25",
+      "BO09"
+    ],
+    "best_times": [
+      "Lunch rush",
+      "After dark"
+    ],
+    "shelter": "Open"
+  },
+  {
+    "site_id": "DR103",
+    "name": "Ishikari Bay New Port",
+    "kind": "Harbor",
+    "area_id": "AR18",
+    "noise_limit": 8,
+    "visitors": 5,
+    "regulars": [
+      "BO07",
+      "BO09"
+    ],
+    "best_times": [
+      "Morning commute"
+    ],
+    "shelter": "Open"
+  },
+  {
+    "site_id": "DR104",
+    "name": "Office Block",
+    "kind": "Office Block",
+    "area_id": "AR18",
+    "noise_limit": 5,
+    "visitors": 5,
+    "regulars": [
+      "BO05",
+      "BO09",
+      "BO16"
+    ],
+    "best_times": [
+      "Lunch rush"
+    ],
+    "shelter": "Sheltered"
+  },
+  {
+    "site_id": "DR105",
+    "name": "News Station",
+    "kind": "News Station",
+    "area_id": "AR18",
+    "noise_limit": 4,
+    "visitors": 3,
+    "regulars": [
+      "BO08"
+    ],
+    "best_times": [
+      "After dark"
+    ],
+    "shelter": "Open"
+  },
+  {
+    "site_id": "DR106",
+    "name": "Clinic",
+    "kind": "Clinic",
+    "area_id": "AR18",
+    "noise_limit": 2,
+    "visitors": 3,
+    "regulars": [
+      "BO21"
+    ],
+    "best_times": [
+      "Lunch rush"
+    ],
+    "shelter": "Sheltered"
+  },
+  {
+    "site_id": "DR107",
+    "name": "Tech Shop",
+    "kind": "Tech Shop",
+    "area_id": "AR18",
+    "noise_limit": 5,
+    "visitors": 3,
+    "regulars": [
+      "BO16",
+      "BO27"
+    ],
+    "best_times": [
+      "Lunch rush"
+    ],
+    "shelter": "Open"
+  },
+  {
+    "site_id": "DR108",
+    "name": "Artisanal Workshop",
+    "kind": "Artisanal Workshop",
+    "area_id": "AR18",
+    "noise_limit": 4,
+    "visitors": 3,
+    "regulars": [
+      "BO13"
+    ],
+    "best_times": [
+      "Lunch rush"
+    ],
+    "shelter": "Open"
+  },
+  {
+    "site_id": "DR109",
+    "name": "Campaign Office",
+    "kind": "Campaign Office",
+    "area_id": "AR19",
+    "noise_limit": 7,
+    "visitors": 4,
+    "regulars": [
+      "BO03",
+      "BO06"
+    ],
+    "best_times": [
+      "Lunch rush"
+    ],
+    "shelter": "Open"
+  },
+  {
+    "site_id": "DR110",
+    "name": "Noheji Station",
+    "kind": "Rail Station",
+    "area_id": "AR19",
+    "noise_limit": 9,
+    "visitors": 6,
+    "regulars": [
+      "BO14"
+    ],
+    "best_times": [
+      "Morning commute",
+      "Rush hour"
+    ],
+    "shelter": "Sheltered"
+  },
+  {
+    "site_id": "DR111",
+    "name": "Noheji",
+    "kind": "Harbor",
+    "area_id": "AR19",
+    "noise_limit": 8,
+    "visitors": 5,
+    "regulars": [
+      "BO07",
+      "BO09"
+    ],
+    "best_times": [
+      "Morning commute"
+    ],
+    "shelter": "Open"
+  },
+  {
+    "site_id": "DR112",
+    "name": "Day Care",
+    "kind": "Day Care",
+    "area_id": "AR19",
+    "noise_limit": 2,
+    "visitors": 3,
+    "regulars": [
+      "BO12",
+      "BO21"
+    ],
+    "best_times": [
+      "Morning commute"
+    ],
+    "shelter": "Open"
+  },
+  {
+    "site_id": "DR113",
+    "name": "Shōtengai",
+    "kind": "Shōtengai",
+    "area_id": "AR19",
+    "noise_limit": 7,
+    "visitors": 6,
+    "regulars": [
+      "BO25",
+      "BO05"
+    ],
+    "best_times": [
+      "Rush hour"
+    ],
+    "shelter": "Sheltered"
+  },
+  {
+    "site_id": "DR114",
+    "name": "Coastal Walkway",
+    "kind": "Coastal Walkway",
+    "area_id": "AR19",
+    "noise_limit": 5,
+    "visitors": 3,
+    "regulars": [
+      "BO07",
+      "BO26"
+    ],
+    "best_times": [
+      "Morning commute"
+    ],
+    "shelter": "Open"
+  },
+  {
+    "site_id": "DR115",
+    "name": "Mutsu General Hospital",
+    "kind": "Hospital",
+    "area_id": "AR20",
+    "noise_limit": 2,
+    "visitors": 4,
+    "regulars": [
+      "BO21"
+    ],
+    "best_times": [
+      "Lunch rush"
+    ],
+    "shelter": "Sheltered"
+  },
+  {
+    "site_id": "DR116",
+    "name": "Shopping Center",
+    "kind": "Shopping Center",
+    "area_id": "AR20",
+    "noise_limit": 6,
+    "visitors": 6,
+    "regulars": [
+      "BO25",
+      "BO05",
+      "BO12"
+    ],
+    "best_times": [
+      "Lunch rush",
+      "Rush hour"
+    ],
+    "shelter": "Sheltered"
+  },
+  {
+    "site_id": "DR117",
+    "name": "Mutsu Community Hall",
+    "kind": "Community Hall",
+    "area_id": "AR20",
+    "noise_limit": 4,
+    "visitors": 5,
+    "regulars": [
+      "BO06",
+      "BO30"
+    ],
+    "best_times": [
+      "Lunch rush"
+    ],
+    "shelter": "Sheltered"
+  },
+  {
+    "site_id": "DR118",
+    "name": "Hockey Rink",
+    "kind": "Hockey Rink",
+    "area_id": "AR20",
+    "noise_limit": 9,
+    "visitors": 5,
+    "regulars": [
+      "BO11",
+      "BO06"
+    ],
+    "best_times": [
+      "After dark"
+    ],
+    "shelter": "Sheltered"
+  },
+  {
+    "site_id": "DR119",
+    "name": "Mutsu Bayside Park",
+    "kind": "Local Park",
+    "area_id": "AR20",
+    "noise_limit": 5,
+    "visitors": 4,
+    "regulars": [
+      "BO12",
+      "BO06"
+    ],
+    "best_times": [
+      "Lunch rush"
+    ],
+    "shelter": "Open"
+  },
+  {
+    "site_id": "DR120",
+    "name": "Veterans Hall",
+    "kind": "Veterans Hall",
+    "area_id": "AR20",
+    "noise_limit": 4,
+    "visitors": 3,
+    "regulars": [
+      "BO22"
+    ],
+    "best_times": [
+      "Lunch rush"
+    ],
+    "shelter": "Sheltered"
+  },
+  {
+    "site_id": "DR121",
+    "name": "Ōma port",
+    "kind": "Harbor",
+    "area_id": "AR21",
+    "noise_limit": 8,
+    "visitors": 5,
+    "regulars": [
+      "BO07",
+      "BO09"
+    ],
+    "best_times": [
+      "Morning commute"
+    ],
+    "shelter": "Open"
+  },
+  {
+    "site_id": "DR122",
+    "name": "Coastal Walkway",
+    "kind": "Coastal Walkway",
+    "area_id": "AR21",
+    "noise_limit": 5,
+    "visitors": 3,
+    "regulars": [
+      "BO07",
+      "BO26"
+    ],
+    "best_times": [
+      "Morning commute"
+    ],
+    "shelter": "Open"
+  },
+  {
+    "site_id": "DR123",
+    "name": "Ramen Shop",
+    "kind": "Ramen Shop",
+    "area_id": "AR21",
+    "noise_limit": 5,
+    "visitors": 4,
+    "regulars": [
+      "BO25",
+      "BO09"
+    ],
+    "best_times": [
+      "Lunch rush",
+      "After dark"
+    ],
+    "shelter": "Open"
+  },
+  {
+    "site_id": "DR124",
+    "name": "Elementary School",
+    "kind": "Elementary School",
+    "area_id": "AR21",
+    "noise_limit": 3,
+    "visitors": 5,
+    "regulars": [
+      "BO12",
+      "BO06"
+    ],
+    "best_times": [
+      "Morning commute"
+    ],
+    "shelter": "Open"
+  },
+  {
+    "site_id": "DR125",
+    "name": "Artisanal Workshop",
+    "kind": "Artisanal Workshop",
+    "area_id": "AR21",
+    "noise_limit": 4,
+    "visitors": 3,
+    "regulars": [
+      "BO13"
+    ],
+    "best_times": [
+      "Lunch rush"
+    ],
+    "shelter": "Open"
+  },
+  {
+    "site_id": "DR126",
+    "name": "Sentō",
+    "kind": "Sentō",
+    "area_id": "AR21",
+    "noise_limit": 4,
+    "visitors": 4,
+    "regulars": [
+      "BO06",
+      "BO21"
+    ],
+    "best_times": [
+      "After dark"
+    ],
+    "shelter": "Sheltered"
+  },
+  {
+    "site_id": "DR127",
+    "name": "Office Block",
+    "kind": "Office Block",
+    "area_id": "AR22",
+    "noise_limit": 5,
+    "visitors": 5,
+    "regulars": [
+      "BO05",
+      "BO09",
+      "BO16"
+    ],
+    "best_times": [
+      "Lunch rush"
+    ],
+    "shelter": "Sheltered"
+  },
+  {
+    "site_id": "DR128",
+    "name": "Community Hall",
+    "kind": "Community Hall",
+    "area_id": "AR22",
+    "noise_limit": 4,
+    "visitors": 5,
+    "regulars": [
+      "BO06",
+      "BO30"
+    ],
+    "best_times": [
+      "Lunch rush"
+    ],
+    "shelter": "Sheltered"
+  },
+  {
+    "site_id": "DR129",
+    "name": "Clinic",
+    "kind": "Clinic",
+    "area_id": "AR22",
+    "noise_limit": 2,
+    "visitors": 3,
+    "regulars": [
+      "BO21"
+    ],
+    "best_times": [
+      "Lunch rush"
+    ],
+    "shelter": "Sheltered"
+  },
+  {
+    "site_id": "DR130",
+    "name": "Tech Shop",
+    "kind": "Tech Shop",
+    "area_id": "AR22",
+    "noise_limit": 5,
+    "visitors": 3,
+    "regulars": [
+      "BO16",
+      "BO27"
+    ],
+    "best_times": [
+      "Lunch rush"
+    ],
+    "shelter": "Open"
+  },
+  {
+    "site_id": "DR131",
+    "name": "Soccer Field",
+    "kind": "Soccer Field",
+    "area_id": "AR22",
+    "noise_limit": 7,
+    "visitors": 5,
+    "regulars": [
+      "BO11",
+      "BO12"
+    ],
+    "best_times": [
+      "Rush hour"
+    ],
+    "shelter": "Open"
+  },
+  {
+    "site_id": "DR132",
+    "name": "News Station",
+    "kind": "News Station",
+    "area_id": "AR22",
+    "noise_limit": 4,
+    "visitors": 3,
+    "regulars": [
+      "BO08"
+    ],
+    "best_times": [
+      "After dark"
+    ],
+    "shelter": "Open"
+  },
+  {
+    "site_id": "DR133",
+    "name": "Shōtengai",
+    "kind": "Shōtengai",
+    "area_id": "AR23",
+    "noise_limit": 7,
+    "visitors": 6,
+    "regulars": [
+      "BO25",
+      "BO05"
+    ],
+    "best_times": [
+      "Rush hour"
+    ],
+    "shelter": "Sheltered"
+  },
+  {
+    "site_id": "DR134",
+    "name": "Kabuki Theatre",
+    "kind": "Kabuki Theatre",
+    "area_id": "AR23",
+    "noise_limit": 3,
+    "visitors": 4,
+    "regulars": [
+      "BO15",
+      "BO13"
+    ],
+    "best_times": [
+      "After dark"
+    ],
+    "shelter": "Sheltered"
+  },
+  {
+    "site_id": "DR135",
+    "name": "Taiyaki Shop",
+    "kind": "Taiyaki Shop",
+    "area_id": "AR23",
+    "noise_limit": 5,
+    "visitors": 3,
+    "regulars": [
+      "BO25",
+      "BO12"
+    ],
+    "best_times": [
+      "Rush hour"
+    ],
+    "shelter": "Open"
+  },
+  {
+    "site_id": "DR136",
+    "name": "Shrine",
+    "kind": "Shrine",
+    "area_id": "AR23",
+    "noise_limit": 3,
+    "visitors": 3,
+    "regulars": [
+      "BO20",
+      "BO15"
+    ],
+    "best_times": [
+      "Morning commute"
+    ],
+    "shelter": "Open"
+  },
+  {
+    "site_id": "DR137",
+    "name": "High School",
+    "kind": "High School",
+    "area_id": "AR23",
+    "noise_limit": 4,
+    "visitors": 5,
+    "regulars": [
+      "BO11",
+      "BO12"
+    ],
+    "best_times": [
+      "Morning commute"
+    ],
+    "shelter": "Open"
+  },
+  {
+    "site_id": "DR138",
+    "name": "Baseball Field",
+    "kind": "Baseball Field",
+    "area_id": "AR23",
+    "noise_limit": 8,
+    "visitors": 5,
+    "regulars": [
+      "BO11",
+      "BO06"
+    ],
+    "best_times": [
+      "Rush hour"
+    ],
+    "shelter": "Open"
+  },
+  {
+    "site_id": "DR139",
+    "name": "Shichinohe-Towada Station",
+    "kind": "Rail Station",
+    "area_id": "AR24",
+    "noise_limit": 9,
+    "visitors": 6,
+    "regulars": [
+      "BO14"
+    ],
+    "best_times": [
+      "Morning commute",
+      "Rush hour"
+    ],
+    "shelter": "Sheltered"
+  },
+  {
+    "site_id": "DR140",
+    "name": "Bicycle Parking",
+    "kind": "Bicycle Parking",
+    "area_id": "AR24",
+    "noise_limit": 6,
+    "visitors": 3,
+    "regulars": [
+      "BO14",
+      "BO11"
+    ],
+    "best_times": [
+      "Morning commute",
+      "Rush hour"
+    ],
+    "shelter": "Open"
+  },
+  {
+    "site_id": "DR141",
+    "name": "Language School",
+    "kind": "Language School",
+    "area_id": "AR24",
+    "noise_limit": 3,
+    "visitors": 3,
+    "regulars": [
+      "BO11",
+      "BO29"
+    ],
+    "best_times": [
+      "Rush hour"
+    ],
+    "shelter": "Open"
+  },
+  {
+    "site_id": "DR142",
+    "name": "Local Park",
+    "kind": "Local Park",
+    "area_id": "AR24",
+    "noise_limit": 5,
+    "visitors": 4,
+    "regulars": [
+      "BO12",
+      "BO06"
+    ],
+    "best_times": [
+      "Lunch rush"
+    ],
+    "shelter": "Open"
+  },
+  {
+    "site_id": "DR143",
+    "name": "High School",
+    "kind": "High School",
+    "area_id": "AR24",
+    "noise_limit": 4,
+    "visitors": 5,
+    "regulars": [
+      "BO11",
+      "BO12"
+    ],
+    "best_times": [
+      "Morning commute"
+    ],
+    "shelter": "Open"
+  },
+  {
+    "site_id": "DR144",
+    "name": "Clinic",
+    "kind": "Clinic",
+    "area_id": "AR24",
+    "noise_limit": 2,
+    "visitors": 3,
+    "regulars": [
+      "BO21"
+    ],
+    "best_times": [
+      "Lunch rush"
+    ],
+    "shelter": "Sheltered"
+  }
+]

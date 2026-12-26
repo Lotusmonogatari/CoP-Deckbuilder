@@ -1695,6 +1695,57 @@ SHEETS = {
             ("Organizations", "organizations", "id_list"),
         ],
     },
+    # The street campaign (2026-12-26, Cameron). Rivals: the five people who contest each protagonist's seat, whose strength rises and falls all
+    # term (RivalStrength). Drive Areas and Drive Sites: the districts' areas and the places in them, outside the ordinary levels (his ruling).
+    # Times of Day and the two weather tabs: the hour and the sky a street outing meets. Checked by check_street_campaign().
+    "Rivals": {
+        "out": "rivals.json", "key": "rival_id", "id_pattern": r"^RV\d+$", "optional_sheet": True, "optional": ["Party ID", "Name (JP)", "Note"],
+        "columns": [
+            ("Rival ID", "rival_id", "id"), ("Name", "name", "str"), ("Name (JP)", "name_jp", "str"), ("Gender", "gender", "str"),
+            ("Party", "party", "str"), ("Party ID", "party_id", "str"), ("Protagonist", "protagonist", "str"),
+            ("Usual Strength", "usual", "int"), ("Lowest", "lowest", "int"), ("Highest", "highest", "int"),
+            ("About", "about", "str"), ("Concedes", "concedes", "str"), ("Wins", "wins", "str"),
+        ],
+    },
+    "Drive Areas": {
+        "out": "drive_areas.json", "key": "area_id", "id_pattern": r"^AR\d+$", "optional_sheet": True, "optional": ["Note"],
+        "columns": [
+            ("Area ID", "area_id", "id"), ("Area", "name", "str"), ("Protagonist", "protagonist", "str"), ("Drive Hours", "hours", "int"),
+            ("Sites", "sites", "list"), ("Visitor Pool", "pool", "list"), ("Starting Warmth", "starting_warmth", "int"),
+        ],
+    },
+    "Drive Sites": {
+        "out": "drive_sites.json", "key": "site_id", "id_pattern": r"^DR\d+$", "optional_sheet": True, "optional": ["Note"],
+        "columns": [
+            ("Site ID", "site_id", "id"), ("Name on the Sign", "name", "str"), ("Kind", "kind", "str"), ("Area ID", "area_id", "str"),
+            ("Noise Limit", "noise_limit", "int"), ("Visitors", "visitors", "int"), ("Regulars", "regulars", "list"),
+            ("Best Times", "best_times", "list"), ("Shelter", "shelter", "str"),
+        ],
+    },
+    "Times of Day": {
+        "out": "times_of_day.json", "key": "time_id", "optional_sheet": True, "optional": ["Lowest Staff Tier"],
+        "columns": [
+            ("Time ID", "time_id", "id"), ("Time", "name", "str"), ("Clock", "clock", "str"), ("Lowest Staff Tier", "staff_tier", "int"),
+            ("Pavement Seconds", "pavement_seconds", "float"), ("New Person Seconds", "arrival_seconds", "float"), ("Patience Seconds", "patience_seconds", "float"),
+            ("One In Asks", "one_in_asks", "int"), ("Speech Questions", "speech_questions", "int"), ("Speech Start Crowd", "speech_start", "int"),
+            ("Speech New People", "speech_new", "int"), ("Hours", "hours", "int"),
+        ],
+    },
+    "Weather by Season": {
+        "out": "weather_seasons.json", "key": "row_id", "id_pattern": r"^WX\d+$", "optional_sheet": True,
+        "columns": [
+            ("Row ID", "row_id", "id"), ("Season", "season", "str"), ("Months", "months", "list"), ("Weather", "weather", "str"), ("Chance", "chance", "int"),
+        ],
+    },
+    "Weather Effects": {
+        "out": "weather_effects.json", "key": "weather_id", "optional_sheet": True, "optional": ["At Lunch", "After Dark", "After Dark Months", "Hides Groups", "Cold"],
+        "columns": [
+            ("Weather ID", "weather_id", "id"), ("Weather", "name", "str"), ("Open Crowd", "open_crowd", "int"), ("Sheltered Crowd", "sheltered_crowd", "int"),
+            ("Open Patience", "open_patience", "int"), ("Leave Back Row", "leave_back", "int"), ("At Lunch", "at_lunch", "str"),
+            ("After Dark", "after_dark", "str"), ("After Dark Months", "after_dark_months", "list"), ("Liked Gift Bonus", "liked_bonus", "int"),
+            ("Hides Groups", "hides_groups", "str"), ("Cold", "cold", "str"),
+        ],
+    },
     "Election Cycles": {
         "out": "election_cycles.json",
         "key": "cycle_id",
@@ -5386,6 +5437,71 @@ def check_election_cycles(data, report):
         report.error(f"Election Cycles {stepping_aside[0].get('cycle_id')}", "The cycle with Player Runs N must be the last one")
 
 
+def check_street_campaign(data, report):
+    """The street campaign's tabs (2026-12-26): every ID named exists, each protagonist has five rivals and six areas (two of each length),
+    a site is used by the area it names, times and weather are known, and each season's chances add up to 100."""
+    listed = data.get("player") or []
+    listed = listed.get("protagonists", list(listed.values())) if isinstance(listed, dict) else listed
+    protagonists = {str(p.get("player_id")) for p in listed if isinstance(p, dict) and p.get("player_id")}
+    parties = {str(p.get("party_id")) for p in data.get("parties", [])}
+    people = {str(v.get("visitor_id")) for v in data.get("visitors", [])} | {str(a.get("character_id")) for a in data.get("area_characters", [])}
+    orgs = {str(b.get("booster_id")) for b in data.get("boosters", [])}
+    rivals, areas, sites = data.get("rivals") or [], data.get("drive_areas") or [], data.get("drive_sites") or []
+    if not rivals and not areas:
+        return
+    for who in sorted(protagonists):
+        if sum(r.get("protagonist") == who for r in rivals) != 5:
+            report.error("Rivals", f"{who} needs exactly five rivals (a list seat is the top three of six)")
+        lengths = sorted(a.get("hours") or 0 for a in areas if a.get("protagonist") == who)
+        if lengths != [1, 1, 2, 2, 3, 3]:
+            report.error("Drive Areas", f"{who} needs six areas, two each of 1, 2 and 3 hours; found {lengths}")
+    for row in rivals:
+        where = f"Rivals {row.get('rival_id')}"
+        if row.get("party_id") and row["party_id"] not in parties:
+            report.error(where, f"Party ID {row['party_id']} is not in the Parties tab")
+        if row.get("gender") not in ("M", "F", "G"):
+            report.error(where, "Gender must be M, F or G")
+        if not (row.get("lowest") or 0) <= (row.get("usual") or 0) <= (row.get("highest") or 0) <= 100:
+            report.error(where, "Lowest, Usual Strength and Highest must be in that order, at most 100")
+    by_id = {str(s.get("site_id")): s for s in sites}
+    times = {str(t.get("name")) for t in data.get("times_of_day") or []}
+    for area in areas:
+        where = f"Drive Areas {area.get('area_id')}"
+        own = area.get("sites") or []
+        if len(own) < 2 * (area.get("hours") or 0):
+            report.error(where, "has fewer sites than its drive needs (two an hour)")
+        for site in own:
+            if str(by_id.get(site, {}).get("area_id")) != str(area.get("area_id")):
+                report.error(where, f"lists {site}, which is missing or belongs to another area")
+        for person in area.get("pool") or []:
+            if person not in people:
+                report.error(where, f"Visitor Pool names {person}, which is not in Visitors or Area Characters")
+    for site in sites:
+        where = f"Drive Sites {site.get('site_id')}"
+        for org in site.get("regulars") or []:
+            if org not in orgs:
+                report.error(where, f"Regulars names {org}, which is not an organization")
+        for time in site.get("best_times") or []:
+            if time not in times:
+                report.error(where, f"Best Times names '{time}', which is not in Times of Day")
+        if site.get("shelter") not in ("Open", "Sheltered"):
+            report.error(where, "Shelter must be Open or Sheltered")
+    weathers = {str(w.get("name")) for w in data.get("weather_effects") or []}
+    ids = {str(w.get("weather_id")) for w in data.get("weather_effects") or []}
+    chances = {}
+    for row in data.get("weather_seasons") or []:
+        chances[row.get("season")] = chances.get(row.get("season"), 0) + (row.get("chance") or 0)
+        if row.get("weather") not in weathers:
+            report.error(f"Weather by Season {row.get('row_id')}", f"'{row.get('weather')}' is not in Weather Effects")
+    for season, total in chances.items():
+        if total != 100:
+            report.error("Weather by Season", f"{season}'s chances add up to {total}, not 100")
+    for row in data.get("weather_effects") or []:
+        for column in ("at_lunch", "after_dark"):
+            if row.get(column) and row[column] not in ids:
+                report.error(f"Weather Effects {row.get('weather_id')}", f"names '{row[column]}', which is not a Weather ID")
+
+
 ACCUSER_GENDERS = ("Male", "Female")   # blank reads they/their/them
 CLAIM_KINDS = ("Rumor!", "Scandal!")
 CLAIM_TARGETS = ("Player", "Colleague", "Either")
@@ -7415,6 +7531,7 @@ def main():
     check_area_characters(data, report)
     check_stage_events(data, report)
     check_election_cycles(data, report)
+    check_street_campaign(data, report)
     check_campaign_staff(data, report)
     check_segment_map(data, report)
     check_party_weekly_targets(data, report)

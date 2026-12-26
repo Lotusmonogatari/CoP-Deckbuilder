@@ -108,7 +108,7 @@ The meta numbers, stage rewards, crisis triggers (Town Hall, Steering Committee,
 **Unresolved: ask, don't guess.**
 
 - **Party post titles:** which real-world post titles Yezo's parties use (`opponents.json`'s Title column overrides Role for display).
-- **What an Election Day does to a selected player:** Election Strength is wired (P20, built from Cameron's "Election and campaign: final guidance"): it feeds the Candidate Selection score (strength 50%, alignment 25%, influence 25%), the polls and the Campaign Office. `ElectionOutcome` is a stub that seats every selected player; Cameron's decided direction (a district seat can be lost on low strength, the safety net falls back to a list seat, results feed party and personal success through thresholds) has **no numbers yet**: ask before adding them.
+- **What an election does to the parties:** The Count (2026-12-26) decides the player's own seat against five rivals (`ElectionOutcome`, `design/GAME_SYSTEMS.md`). Whether results also move the parties' seats in the Assembly has **no ruling yet**: ask before adding it.
 - **Audio:** the plan and brief exist (`design/proposals/AUDIO_PLAN_2026-10-26.md`). The background-music files are in (`assets/audio/music/`, the playlist in `data/sounds.json`); effects, button sounds and voice lines have no files yet.
 
 ## 10. Information standards (the short version)

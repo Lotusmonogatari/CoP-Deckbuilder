@@ -1,0 +1,58 @@
+[
+  {
+    "time_id": "morning",
+    "name": "Morning commute",
+    "clock": "7 to 9",
+    "staff_tier": 1,
+    "pavement_seconds": 75.0,
+    "arrival_seconds": 3.0,
+    "patience_seconds": 8.0,
+    "one_in_asks": 7,
+    "speech_questions": 5,
+    "speech_start": 7,
+    "speech_new": 2,
+    "hours": 2
+  },
+  {
+    "time_id": "lunch",
+    "name": "Lunch rush",
+    "clock": "12 to 1",
+    "staff_tier": 0,
+    "pavement_seconds": 60.0,
+    "arrival_seconds": 4.0,
+    "patience_seconds": 10.0,
+    "one_in_asks": 4,
+    "speech_questions": 4,
+    "speech_start": 6,
+    "speech_new": 2,
+    "hours": 1
+  },
+  {
+    "time_id": "rush",
+    "name": "Rush hour",
+    "clock": "5 to 7",
+    "staff_tier": 2,
+    "pavement_seconds": 90.0,
+    "arrival_seconds": 2.5,
+    "patience_seconds": 9.0,
+    "one_in_asks": 5,
+    "speech_questions": 6,
+    "speech_start": 8,
+    "speech_new": 3,
+    "hours": 2
+  },
+  {
+    "time_id": "dark",
+    "name": "After dark",
+    "clock": "7 to 8",
+    "staff_tier": null,
+    "pavement_seconds": 75.0,
+    "arrival_seconds": 8.0,
+    "patience_seconds": 16.0,
+    "one_in_asks": 2,
+    "speech_questions": 5,
+    "speech_start": 4,
+    "speech_new": 1,
+    "hours": 1
+  }
+]

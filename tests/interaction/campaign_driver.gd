@@ -111,6 +111,35 @@ func _run() -> void:
 	await _click(selection_card.find_child("Confirm", true, false))
 	await get_tree().create_timer(0.5).timeout
 	_expect(not selection_card.visible, "Continue closes it and the Office goes on")
+	# During the campaign an action asks which area it is for, and the area warms (2026-12-26).
+	await _click(office.find_child("StepOutButton", true, false))
+	map = office.get_node("VenueMapPanel") as Overlay
+	await _press(map.find_child("Venue_VN10", true, false))
+	venue = office.get_node("VenuePanel") as Overlay
+	await _click(venue.find_child("AreasTab", true, false))
+	_expect(venue.find_child("RaceCard", true, false) != null, "the race card shows the six candidates")
+	_expect(venue.find_child("ForecastCard", true, false) != null, "the Areas tab opens with the forecast")
+	var first_area := str(RunStreet.areas(GameState)[0]["area_id"])
+	var warmth := RunStreet.warmth(GameState, first_area)
+	await _click(venue.find_child("ActionsTab", true, false))
+	GameState.xp = 1000
+	await _press(venue.find_child("Do_campaign_mailings", true, false))
+	await _press(venue.find_child("AreaPick_" + first_area, true, false))
+	_expect(RunStreet.warmth(GameState, first_area) > warmth, "the chosen area is warmer")
+	await _click((office.get_node("CampaignResultPanel") as Overlay).find_child("Back", true, false))
+	# Election night: the six areas report, then the result; a lost seat ends the run.
+	GameState.selection_results = [{"cycle_id": "EC01", "score": 65, "outcome": "smd", "strength": 5.0, "alignment": 50.0, "influence": 10.0}]
+	GameState.election_strength = 5.0
+	_go_to_day(int(cycle["day"]))
+	GameState.campaign_banners_shown.append("EC01:election_day")
+	await _open_office()
+	office = get_tree().current_scene
+	var night := office.get_node("CampaignCardPanel") as Overlay
+	_expect(night.visible and night.find_child("CountResult", true, false) != null, "The Count shows on Sengoku no Hi")
+	await _click(night.find_child("Confirm", true, false))
+	await get_tree().create_timer(0.5).timeout
+	_expect((office.get_node("CampaignEndPanel") as Overlay).visible, "the seat is lost, so the run ends")
+	GameState.election_results = []
 	# Election Day with no ballot place: the end of the run.
 	GameState.selection_results = [{"cycle_id": "EC01", "score": 10, "outcome": "not_selected", "strength": 5.0, "alignment": 50.0, "influence": 10.0}]
 	_go_to_day(int(cycle["day"]))

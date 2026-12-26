@@ -1,11 +1,12 @@
 class_name CampaignController
 extends Node
-## The Campaign Office screen and what goes with it (P20 phase B, 2026-11-26, Cameron): three tabs (Actions, Staff, the Van), the letters'
+## The Campaign Office screen and what goes with it (P20 phase B, 2026-11-26, Cameron): four tabs (Actions, Areas, Staff, the Van), the letters'
 ## organization picker, the result card, the Donate card at the District office, the first-visit How to pages and the phase banners.
 ## VenuesController hands the Campaign Office (venue VN10) to this; the rules are CampaignOffice, CampaignStaff and ElectionCycle, the run's
 ## side is GameState. Every sentence is a Text row.
 
 const TAB_ACTIONS := "actions"
+const TAB_AREAS := "areas"
 const TAB_STAFF := "staff"
 const TAB_VAN := "van"
 
@@ -22,6 +23,9 @@ var _howto_panel: Overlay
 var _tab := TAB_ACTIONS
 ## True while the letters' organization list is showing in place of the action cards.
 var _picking := false
+## The action whose area is being chosen (during the campaign each action warms one area), and the organization its letters go to.
+var _area_for := ""
+var _area_org := ""
 var _banner_pages: Array = []
 var _banner_index := 0
 var _banner_key := ""
@@ -72,6 +76,7 @@ static func draws(venue_id: String) -> bool:
 func open(tab: String = TAB_ACTIONS) -> void:
 	_tab = tab
 	_picking = false
+	_area_for = ""
 	if not GameState.campaign_howto_seen:
 		_show_howto()
 		return
@@ -92,12 +97,18 @@ func _draw() -> void:
 	var venue := RunVenues.venue_row(GameState, GameState.CAMPAIGN_VENUE)
 	var rows: Array[Control] = []
 	match _tab:
+		TAB_AREAS:
+			rows = StreetViews.area_rows(look)
 		TAB_STAFF:
 			rows = _staff_rows(look)
 		TAB_VAN:
 			rows = [CampaignViews.van_card(look, _on_buy_van)]
 		_:
-			rows = _picker_rows(look) if _picking else _action_rows(look)
+			rows = _action_rows(look)
+			if _picking:
+				rows = _picker_rows(look)
+			elif not _area_for.is_empty():
+				rows = _area_picker_rows(look)
 	# The skinned Campaign Office has a phase bar under the tabs (P22): the first row of every tab.
 	var bar := CampaignViews.phase_bar(look)
 	if bar != null:
@@ -106,6 +117,7 @@ func _draw() -> void:
 	frame.setup({
 		"title": str(venue.get("name", Text.say("campaign.office.name"))), "subtitle": UiKit.jp(venue), "chips": _chips.call(),
 		"tabs": [{"id": TAB_ACTIONS, "node": "ActionsTab", "text": Text.say("campaign.tab.actions")},
+			{"id": TAB_AREAS, "node": "AreasTab", "text": Text.say("campaign.tab.areas")},
 			{"id": TAB_STAFF, "node": "StaffTab", "text": Text.say("campaign.tab.staff")},
 			{"id": TAB_VAN, "node": "VanTab", "text": Text.say("campaign.tab.van")}],
 		"active_tab": _tab, "rows": rows,
@@ -118,6 +130,7 @@ func _draw() -> void:
 func _on_tab(tab_id: String) -> void:
 	_tab = tab_id
 	_picking = false
+	_area_for = ""
 	_draw()
 
 
@@ -142,19 +155,47 @@ func _picker_rows(look: Dictionary) -> Array[Control]:
 	for booster: Dictionary in DataDB.boosters:
 		var id := str(booster.get("booster_id", ""))
 		rows.append(CampaignViews.org_row(look, booster, int(GameState.booster_standing.get(id, 0)), _on_org_picked))
-	var back := Button.new()
-	back.name = "LettersBack"
-	back.custom_minimum_size = Vector2(0, OfficeFrameStyles.touch_height())
-	back.text = Text.say("ui.back")
-	OfficeFrameStyles.dress_card_button(back, look, true)
-	back.pressed.connect(_on_picker_back)
-	rows.append(back)
+	rows.append(_back_button(look, "LettersBack"))
 	return rows
 
 
 func _on_picker_back() -> void:
 	_picking = false
+	_area_for = ""
 	_draw()
+
+
+## The six areas, to choose which one an action is for (only during the campaign).
+func _area_picker_rows(look: Dictionary) -> Array[Control]:
+	var rows := StreetViews.area_picker(look, _on_area_picked)
+	rows.append(_back_button(look, "AreaPickBack"))
+	return rows
+
+
+func _back_button(look: Dictionary, node_name: String) -> Button:
+	var back := Button.new()
+	back.name = node_name
+	back.custom_minimum_size = Vector2(0, OfficeFrameStyles.touch_height())
+	back.text = Text.say("ui.back")
+	OfficeFrameStyles.dress_card_button(back, look, true)
+	back.pressed.connect(_on_picker_back)
+	return back
+
+
+func _on_area_picked(area_id: String) -> void:
+	var kind := _area_for
+	_area_for = ""
+	_do(kind, _area_org, area_id)
+
+
+## During the campaign the area is asked first; at any other time the action is done at once.
+func _ask_area_or_do(kind: String, org_id: String) -> void:
+	if RunStreet.campaigning(GameState):
+		_area_for = kind
+		_area_org = org_id
+		_draw()
+		return
+	_do(kind, org_id)
 
 
 func _on_action(kind: String) -> void:
@@ -162,17 +203,17 @@ func _on_action(kind: String) -> void:
 		_picking = true
 		_draw()
 		return
-	_do(kind, "")
+	_ask_area_or_do(kind, "")
 
 
 func _on_org_picked(org_id: String) -> void:
 	_picking = false
-	_do(CampaignOffice.LETTERS, org_id)
+	_ask_area_or_do(CampaignOffice.LETTERS, org_id)
 
 
 ## Takes the action and shows what it did; the result card's close brings the office back.
-func _do(kind: String, org_id: String) -> void:
-	var done := RunCampaign.campaign_act(GameState, kind, org_id)
+func _do(kind: String, org_id: String, area_id: String = "") -> void:
+	var done := RunCampaign.campaign_act(GameState, kind, org_id, area_id)
 	if not bool(done["ok"]):
 		_draw()
 		return

@@ -1,0 +1,157 @@
+[
+  {
+    "row_id": "WX01",
+    "season": "Spring",
+    "months": [
+      "4",
+      "5"
+    ],
+    "weather": "Clear",
+    "chance": 45
+  },
+  {
+    "row_id": "WX02",
+    "season": "Spring",
+    "months": [
+      "4",
+      "5"
+    ],
+    "weather": "Cloudy",
+    "chance": 30
+  },
+  {
+    "row_id": "WX03",
+    "season": "Spring",
+    "months": [
+      "4",
+      "5"
+    ],
+    "weather": "Rain",
+    "chance": 25
+  },
+  {
+    "row_id": "WX04",
+    "season": "Summer",
+    "months": [
+      "6",
+      "7",
+      "8"
+    ],
+    "weather": "Clear",
+    "chance": 45
+  },
+  {
+    "row_id": "WX05",
+    "season": "Summer",
+    "months": [
+      "6",
+      "7",
+      "8"
+    ],
+    "weather": "Sea fog",
+    "chance": 25
+  },
+  {
+    "row_id": "WX06",
+    "season": "Summer",
+    "months": [
+      "6",
+      "7",
+      "8"
+    ],
+    "weather": "Rain",
+    "chance": 30
+  },
+  {
+    "row_id": "WX07",
+    "season": "Autumn",
+    "months": [
+      "9",
+      "10",
+      "11"
+    ],
+    "weather": "Clear",
+    "chance": 35
+  },
+  {
+    "row_id": "WX08",
+    "season": "Autumn",
+    "months": [
+      "9",
+      "10",
+      "11"
+    ],
+    "weather": "Cloudy",
+    "chance": 25
+  },
+  {
+    "row_id": "WX09",
+    "season": "Autumn",
+    "months": [
+      "9",
+      "10",
+      "11"
+    ],
+    "weather": "Rain",
+    "chance": 25
+  },
+  {
+    "row_id": "WX10",
+    "season": "Autumn",
+    "months": [
+      "9",
+      "10",
+      "11"
+    ],
+    "weather": "Snow",
+    "chance": 15
+  },
+  {
+    "row_id": "WX11",
+    "season": "Winter",
+    "months": [
+      "12",
+      "1",
+      "2",
+      "3"
+    ],
+    "weather": "Snow",
+    "chance": 45
+  },
+  {
+    "row_id": "WX12",
+    "season": "Winter",
+    "months": [
+      "12",
+      "1",
+      "2",
+      "3"
+    ],
+    "weather": "Clear and bitter",
+    "chance": 25
+  },
+  {
+    "row_id": "WX13",
+    "season": "Winter",
+    "months": [
+      "12",
+      "1",
+      "2",
+      "3"
+    ],
+    "weather": "Cloudy",
+    "chance": 20
+  },
+  {
+    "row_id": "WX14",
+    "season": "Winter",
+    "months": [
+      "12",
+      "1",
+      "2",
+      "3"
+    ],
+    "weather": "Blizzard",
+    "chance": 10
+  }
+]

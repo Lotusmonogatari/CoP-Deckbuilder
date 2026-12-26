@@ -4886,3 +4886,11 @@ The other five cities of "City looks abroad", built like Tokyo: the same facts, 
 - **The safety net** is earned at a committee score of 70, was 75 (Balance, Selection Threshold Safety Net).
 - **The strategy bot** can work the Campaign Office (`PLAYTEST_CAMPAIGN=1`) and reports what the committee would decide. 165 weeks end the day before the first Campaign Open.
 - **Outline, nothing built:** `design/proposals/CAMPAIGN_BUILD_OUTLINE_2026-12-26.md`, with Cameron's eight rulings. Hand It Out is now Senkyokā Drive.
+
+## The race and The Count: five rivals, six areas, and an Election Day that can be lost (2026-12-26, Cameron)
+
+- **Rivals.** Twenty people in a new Rivals tab, five for each protagonist, from the parties Cameron named. Names, strengths and words are Claude's drafts. They rise and fall all term, and their order with the player shows on the Reputation page and in the Campaign Office.
+- **Areas.** The content team's 24 areas and 144 sites are in two tabs of their own. Each area has a warmth that cools a little every day of the campaign; the four Campaign Office actions now ask which area they are for.
+- **The Count.** On Sengoku no Hi the six areas report one by one with their reasons, and strength plus Momentum is measured against the rivals. A district lost without the safety net ends the run.
+- **Prices.** The van costs 200,000 yen (was 500,000), and 2,500,000 yen in the campaign fund earns its full 10 points of strength (was 25,000,000).
+- **Art.** Word Kept cards and icons, two office pictures each for the Capitol and the District (a scene wears either), and two activity icons.

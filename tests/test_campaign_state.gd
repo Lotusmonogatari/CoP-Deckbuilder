@@ -105,12 +105,12 @@ func test_a_donation_past_the_fund_ceiling_loses_the_overflow() -> void:
 
 func test_the_van_is_bought_then_upgraded_from_the_fund() -> void:
 	assert_true(_go_to("building"))
-	assert_eq(RunCampaign.campaign_van_next_cost(GameState), 500000)
+	assert_eq(RunCampaign.campaign_van_next_cost(GameState), Levers.whole("campaign_van_tier_0_cost"))
 	assert_ne(RunCampaign.campaign_buy_van(GameState), "", "no fund yet")
 	GameState.campaign_fund = 5000000
 	assert_eq(RunCampaign.campaign_buy_van(GameState), "")
 	assert_eq(GameState.campaign_van_tier, 0)
-	assert_eq(GameState.campaign_fund, 4500000)
+	assert_eq(GameState.campaign_fund, 5000000 - Levers.whole("campaign_van_tier_0_cost"))
 	assert_eq(RunCampaign.campaign_buy_van(GameState), "")
 	assert_eq(RunCampaign.campaign_buy_van(GameState), "")
 	assert_eq(GameState.campaign_van_tier, 2)

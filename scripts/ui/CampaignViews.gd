@@ -181,6 +181,8 @@ static func preview_lines(kind: String, result: Dictionary) -> Array[String]:
 					names.append(str(DataDB.get_booster(str(org)).get("name_en", org)))
 			lines.append(Text.say("campaign.preview.van", {"district": "%+d" % int(result["district"]), "penalty": "%+d" % penalty,
 				"orgs": ", ".join(PackedStringArray(names))}))
+	if RunStreet.campaigning(GameState):
+		lines.append(Text.say("campaign.preview.area", {"delta": "%+d" % roundi(RunCampaign.area_warmth_of(kind))}))
 	return lines
 
 

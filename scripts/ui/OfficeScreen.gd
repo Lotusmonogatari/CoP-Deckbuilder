@@ -1085,9 +1085,15 @@ func _show_campaign_card_if_due() -> bool:
 		return true
 	var due := RunCampaign.election_due(GameState)
 	if not due.is_empty():
-		if str(due["kind"]) == "seated":
-			RunCampaign.settle_election(GameState, due)   # a seated player's Election Day shows nothing more yet (ElectionOutcome is a stub)
+		if str(due["kind"]) == "candidate":
+			var record := RunCampaign.settle_election(GameState, due)   # The Count: the six areas report, then the result (2026-12-26)
 			SaveManager.autosave()
+			CampaignLook.begin()
+			var night := StreetViews.count_config(CampaignViews.look(), record)
+			_campaign_card_panel.open_card(night, Text.say("event.continue"))
+			CampaignLook.end()
+			StreetViews.reveal(night, self)
+			return true
 		else:
 			_campaign_end_panel.open_card(CampaignCards.end_config(str(due["kind"])), Text.say("resign.to_title"))
 			return true
@@ -3234,6 +3240,7 @@ func _election_cards(look: Dictionary) -> Array[Control]:
 		rows.add_child(line)
 		rows.add_child(_colour_bar(share, colour))
 	var cards: Array[Control] = [card]
+	cards.append(StreetViews.race_card(look))   # the five rivals and the player in order (2026-12-26, Cameron), all term long
 	if RunCampaign.campaign_office_open(GameState):
 		cards.append(CampaignViews.status_card(look))
 	return cards
