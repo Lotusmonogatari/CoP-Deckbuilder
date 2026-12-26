@@ -31,6 +31,7 @@ static func begin_level(gs: Node, runner: LevelRunner) -> void:
 	gs.level_bonuses = gs.pending_level_bonuses.duplicate()
 	gs.pending_level_bonuses = {}
 
+	RunHall.on_begin(gs, runner.level)
 	for stage: Variant in runner.stages:
 		record_faced(gs, stage)
 	# A save at the start of the level (2026-11-16, Cameron: save at stage
@@ -198,6 +199,7 @@ static func _pass_stage_hours(gs: Node, stage: Dictionary) -> void:
 static func _conclude_level(gs: Node, level_id: String) -> void:
 	gs.last_level_outcome = gs.level_runner.outcome()
 	gs.event_roll_due = true
+	RunHall.on_end(gs, gs.level_runner.level, gs.last_level_outcome == LevelRunner.WON)
 
 	# Cooldown counts every completion, win or loss (see the comment on
 	# levels_completed_count) — recorded here regardless of which way

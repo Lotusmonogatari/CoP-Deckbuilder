@@ -59,6 +59,10 @@ static func resume_scene() -> String:
 ## of screen I already am" from "it's a different one" without duplicating
 ## that comparison at every call site.
 static func go_to_next_stage(tree: SceneTree, from_scene_const: String) -> void:
+	# The campaign opened while a bill was on its way: the Assembly closes and the level waits for the election (2026-12-26).
+	if RunLastCall.set_aside_if_due(GameState):
+		SceneChange.to(tree, OFFICE_SCENE)
+		return
 	var stage := GameState.level_runner.current_stage()
 	# A briefing on where the vote stands (after a won Committee or Caucus) plays on the same screen, before any ordinary transition.
 	# The offer to amend the bill before its floor debate is made there too.

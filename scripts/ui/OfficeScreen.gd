@@ -5377,6 +5377,9 @@ func _show_levels() -> void:
 		LevelFolder.style_draft_button(draft_button)
 		rows.append(draft_button)
 
+	# Last Call, a hall an organization holds, and what the campaign set aside (2026-12-26).
+	rows.append_array(_venues.campaign_level_rows(func() -> void: SceneChange.to(get_tree(), StageRouting.resume_scene())))
+
 	# Organizations asking the player to carry a bill sit first (patron step 4).
 	var shown := RunPatron.patron_requests_shown(GameState) if bills_here else []
 	if not shown.is_empty():
@@ -5838,6 +5841,11 @@ func _on_unlock_level(level_id: String) -> void:
 	_after_spending(RunPurchases.unlock_level(GameState, level_id), _show_levels)
 
 
+## A level begun from somewhere other than the list (an organization's hall): straight to its briefing.
+func open_level_briefing(level: Dictionary) -> void:
+	_on_level_chosen(level)
+
+
 func _on_level_chosen(level: Dictionary) -> void:
 	_chosen_level = level
 	_travel_mode = Travel.PASS
@@ -5874,7 +5882,7 @@ func _show_briefing() -> void:
 		"travel_mode": _travel_mode,
 		"travel_options": RunOffices.level_travel_options(GameState, _chosen_level),
 		"room_tips": _room_tips(expanded),
-		"bar_lines": InternationalModel.briefing_lines(expanded),
+		"bar_lines": InternationalModel.briefing_lines(expanded) + (CampaignNotices.terms_lines(RunHall.terms(GameState, str(_chosen_level["hall"]["host"]))) if _chosen_level.has("hall") else [] as Array[String]),
 	}
 	_briefing_panel.open_brief(LevelBriefing.build(expanded, GameState.difficulty, DataDB.balance_base, context))
 

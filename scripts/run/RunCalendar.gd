@@ -125,13 +125,17 @@ static func level_hours(gs: Node, level: Dictionary) -> int:
 ## Levels list so the rhetoric tips can read the same list): not special levels (listed above the rest, once due), not a One-Time level
 ## already completed, not an Act already voted on, not a level cooling down, not one an event has yet to reveal, not out of season,
 ## not Event Only, and only levels that start at this office and are for this protagonist.
-static func levels_on_offer(gs: Node) -> Array:
+## `any_office` true lists both offices' levels (the Last Call list).
+static func levels_on_offer(gs: Node, any_office: bool = false) -> Array:
 	var out: Array = []
 	for level: Dictionary in DataDB.levels:
 		if SpecialLevels.is_special(level):
 			continue
 		# A One-Time level already completed, win or loss, disappears outright.
 		if Ledger.level_is_hidden(level, gs.level_last_completed_at):
+			continue
+		# A level the campaign set aside waits in its own place at the top of the list, not here (2026-12-26).
+		if RunLastCall.aside(gs).has(str(level.get("level_id", ""))):
 			continue
 		# An Act that passed, or drew 51 or more Nays, never comes back (2026-12-07); one that failed with fewer returns once its
 		# replay timer is over, like any cooling-down level.
@@ -151,7 +155,7 @@ static func levels_on_offer(gs: Node) -> Array:
 			continue
 		# A level starts only at its own office (Either levels from both; two offices, 2026-11-20), and a protagonist's own levels
 		# (slice 6) are listed only for them.
-		if not RunOffices.level_at_this_office(gs, level) or not RunLevel.level_is_for_player(gs, level) or not RunLevel.level_law_open(gs, level):
+		if not (any_office or RunOffices.level_at_this_office(gs, level)) or not RunLevel.level_is_for_player(gs, level) or not RunLevel.level_law_open(gs, level):
 			continue
 		out.append(level)
 	return out
@@ -160,6 +164,9 @@ static func levels_on_offer(gs: Node) -> Array:
 ## Why this level cannot be started on the calendar right now, as a sentence;
 ## "" when it can.
 static func level_calendar_refusal(gs: Node, level: Dictionary, mode: String = Travel.PASS) -> String:
+	var frozen := RunLastCall.refusal(gs, level)   # the Assembly is closed while the player campaigns
+	if not frozen.is_empty():
+		return frozen
 	var weekend_ok := str(level.get("weekend_ok", "")).strip_edges().to_lower() == "yes"
 	match WeekCalendar.level_refusal(gs.calendar, calendar_config(gs), RunOffices.level_total_hours(gs, level, mode), weekend_ok):
 		WeekCalendar.REFUSE_WEEK_OVER:
@@ -195,6 +202,9 @@ static func optional_decision_clash(gs: Node, level_hours: int) -> Dictionary:
 ## over, or the level would not end within it. "" when it can. (The weekend is
 ## not checked here; those levels have never asked for a weekend flag.)
 static func work_week_level_refusal(gs: Node, level: Dictionary) -> String:
+	var frozen := RunLastCall.refusal(gs, level)
+	if not frozen.is_empty():
+		return frozen
 	var cfg := calendar_config(gs)
 	if in_weekend(gs):
 		return ""

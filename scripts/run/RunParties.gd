@@ -256,6 +256,7 @@ static func record_floor_vote(gs: Node, bill: Dictionary, result: Dictionary, ch
 		level_id = str(gs.level_runner.level.get("level_id", ""))
 	var law := StatuteBook.entry(bill, result, choice, level_id, gs.levels_completed_count, absent, RunCampaign.campaign_today(gs))
 	gs.statute_book.append(law)
+	RunLastCall.on_law(gs, law)
 	RunCodex.codex_sync_laws(gs)
 	RunStance._apply_law_effect_rows(gs, StatuteBook.effects_for(
 		DataDB.law_effects, bill_id, bool(law["passed"]), StatuteBook.ONCE, RunAmendment.law_size(bool(law.get("amended", false)))))

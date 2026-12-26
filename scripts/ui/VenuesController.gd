@@ -436,6 +436,18 @@ func show_campaign_banner_if_due() -> bool:
 	return _campaign != null and _campaign.show_banner_if_due()
 
 
+## The campaign's rows for the top of the level list (2026-12-26): Last Call, an organization's invitation, and the levels set aside.
+func campaign_level_rows(on_resumed: Callable) -> Array[Control]:
+	var rows: Array[Control] = []
+	if _campaign == null:
+		return rows
+	for button: Button in [_campaign.notices.last_call_button(), _campaign.notices.hall_button()]:
+		if button != null:
+			rows.append(button)
+	rows.append_array(_campaign.notices.aside_rows(on_resumed))
+	return rows
+
+
 ## The tab the Library opens on when show_venue draws it next (the Codex after a document is read in the line pop-up).
 var _library_tab := LibraryController.TAB_DESK
 

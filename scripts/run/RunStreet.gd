@@ -52,7 +52,9 @@ static func open_cycle(gs: Node, cycle: Dictionary) -> void:
 	var stored := _part(gs, "saved")
 	for entry: Dictionary in areas(gs):
 		var id := str(entry["area_id"])
-		gs.street["warmth"][id] = {"value": clampf(float(entry.get("starting_warmth", 0)) + float(stored.get(id, 0)), 0.0, 100.0), "day": int(cycle["open"])}
+		gs.street["warmth"][id] = {"value": clampf(float(entry.get("starting_warmth", 0)) + float(stored.get(id, 0)) + RunHall.head_start(gs, id), 0.0, 100.0), "day": int(cycle["open"])}
+	for id: String in RunHall.spend_head_starts(gs):
+		note(gs, id, CAUSE_HALL)
 	gs.street["saved"] = {}
 
 
@@ -67,7 +69,7 @@ static func _ready_for_today(gs: Node) -> bool:
 static func warmth(gs: Node, area_id: String, on_day: int = -1) -> float:
 	var kept: Dictionary = (_part(gs, "warmth") as Dictionary).get(area_id, {})
 	if (on_day < 0 and not _ready_for_today(gs)) or (kept.is_empty() and not campaigning(gs)):
-		return clampf(float(area(area_id).get("starting_warmth", 0)) + float(_part(gs, "saved").get(area_id, 0)), 0.0, 100.0)
+		return clampf(float(area(area_id).get("starting_warmth", 0)) + float(_part(gs, "saved").get(area_id, 0)) + RunHall.head_start(gs, area_id), 0.0, 100.0)
 	kept = gs.street["warmth"].get(area_id, {"value": 0.0, "day": 0})
 	return AreaWarmth.now(float(kept["value"]), int(kept["day"]), on_day if on_day >= 0 else RunCampaign.campaign_today(gs))
 

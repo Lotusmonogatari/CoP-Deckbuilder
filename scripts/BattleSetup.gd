@@ -257,6 +257,8 @@ static func _fill_combat_stage(stage: Dictionary, level_id: String, stage_id: St
 	if bool(stage.get("member_fight", false)):
 		_seat_visiting_member(stage, level_id, stage_id, slot)
 	stage["moves_tier"] = _moves_tier(stage, DataDB.get_level(level_id))
+	if DataDB.get_level(level_id).has("hall"):
+		RunHall.dress(stage, DataDB.get_level(level_id)["hall"])   # a hall an organization hosts (2026-12-26)
 
 
 ## Which tier's stronger moves the room's opponents make (LateMoves, 2026-12-24): the level's own tier, but 0 (their usual moves) in a whip

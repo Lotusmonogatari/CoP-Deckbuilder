@@ -21,6 +21,7 @@ var _banner_panel: Overlay
 var _banner_layer: CampaignBannerLayer
 var _howto_panel: Overlay
 var _street: StreetController
+var notices: CampaignNotices
 var _tab := TAB_ACTIONS
 ## True while the letters' organization list is showing in place of the action cards.
 var _picking := false
@@ -57,6 +58,9 @@ func setup(office: Control, venues: Node, venue_panel: Overlay, chips: Callable,
 	add_child(_street)
 	_street.setup(office, chips, on_spent)
 	_street.closed.connect(_draw)
+	notices = CampaignNotices.new()
+	add_child(notices)
+	notices.setup(office, chips, func(level: Dictionary) -> void: office.call("open_level_briefing", level))
 	_howto_panel = _panel(office, "CampaignHowToPanel", false)
 	_howto_panel.confirmed.connect(_on_howto_next)
 
@@ -332,7 +336,7 @@ func show_banner_if_due() -> bool:
 		return false
 	var due := RunCampaign.campaign_banner_due(GameState)
 	if due.is_empty():
-		return false
+		return notices.show_due()
 	_banner_pages = due["pages"]
 	_banner_key = str(due["key"])
 	_banner_cycle = str(due["cycle_id"])
@@ -366,3 +370,4 @@ func _on_banner_next() -> void:
 		return
 	RunCampaign.campaign_banner_shown(GameState, _banner_key)
 	SaveManager.autosave()
+	notices.show_due.call_deferred()
