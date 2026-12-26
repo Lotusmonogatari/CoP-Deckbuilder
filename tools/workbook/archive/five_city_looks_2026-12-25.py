@@ -56,7 +56,7 @@ C['city_beijing']=('RG05','BEIJING',[
   label_ground='#FFE3A3',energy_on='#D8311F',energy_off='#EDC25A',seat_undecided='#0A2542',bar_player='#EDC25A',bar_mark_a='#FFF6DC',bar_opponent='#17695A',bar_mark_b='#BFE0D2',bar_undecided='#0A2542',bar_edge='#EDC25A',
   intent='#7A1512',intent_ink='#FFF3DC',intent_edge='#EDC25A',goal_ring='#FFFFFF')),
 ('font',dict(display='NotoSerifSC-Black',heading='NotoSerifSC-Bold',body='ZenKakuGothicNew-Medium',strong='ZenKakuGothicNew-Bold',sign='NotoSerifSC-Black')),('radius_px',dict(panel='3',button='6',chip='3',pill='6')),
-('shape',dict(place='studs',place_px='84',energy='lantern',bar='studs',sides='1',line_px='2',quiet_line_px='2',glow_px='0',lip_px='-4',lip_seasons='Winter, Spring',button_line_px='2',
+('shape',dict(place='studs',place_px='84',energy='lantern',bar='studs',sides='1',line_px='2',quiet_line_px='2',glow_px='0',lip_px='-4',lip_seasons='Winter',button_line_px='2',
   letter_radius_px='15',intent_radius_px='6',quiet_opacity='1',map_title_px='32',map_title_drop_px='69',place_name_px='15.5',map_title_align='center',map_sign='beside',title_shadow_x='0',title_shadow_y='2',map_top_px='190',map_bottom_px='160',ground_bottom_px='60')),
 ('art',dict(sign='北京')),
 ])

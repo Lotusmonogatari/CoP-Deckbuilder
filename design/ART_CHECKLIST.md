@@ -18,7 +18,7 @@ stands in for every expression.
 | Audience icons (Boosters panel) | 5 / 5 |
 | Shop item icons | 40 / 58 |
 | Cosmetic package icons | 9 / 9 |
-| Venue backgrounds | 19 / 44 |
+| Venue backgrounds | 25 / 44 |
 | Offices abroad | 0 / 6 |
 | Venue activity icons | 52 / 59 |
 | Decision scenes with a picture to show | 184 / 222 |
@@ -1062,27 +1062,27 @@ stands in for every expression.
 | TOKYO_PARLIAMENT.png | Japanese Parliament | ☐ |
 | TOKYO_CORRESPONDENTS.png | Japan–Yezo Correspondents Headquarters | ☐ |
 | TOKYO_CAUCUS.png | Bilateral Alignment Caucus | ☐ |
-| TOKYO_STATION.png | Tokyo Station | ☐ |
+| TOKYO_STATION.png | Tokyo Station | ✓ |
 | WASHINGTON_A.png | Capitol Hill Hearing Hall | ☐ |
 | WASHINGTON_B.png | Foreign Correspondents Briefing Hall | ☐ |
 | WASHINGTON_C.png | Yezo–USA Alliance Caucus | ☐ |
-| WASHINGTON_D.png | Union Station | ☐ |
+| WASHINGTON_D.png | Union Station | ✓ |
 | LIMA_A.png | Congress of Peru | ☐ |
 | LIMA_B.png | Pacific Correspondents House | ☐ |
 | LIMA_C.png | Yezo–Peru Nikkei Friendship Hall | ☐ |
-| LIMA_D.png | Surquillo Market | ☐ |
+| LIMA_D.png | Surquillo Market | ✓ |
 | ROME_A.png | Italian Parliament | ☐ |
 | ROME_B.png | Foreign Press Hall | ☐ |
 | ROME_C.png | Yezo–Italy Friendship Table | ☐ |
-| ROME_D.png | Termini Station | ☐ |
+| ROME_D.png | Termini Station | ✓ |
 | BEIJING_A.png | Government Conference Center | ☐ |
 | BEIJING_B.png | International Press Center | ☐ |
 | BEIJING_C.png | Yezo–China Trade Friendship Hall | ☐ |
-| BEIJING_D.png | Wangfujing Street | ☐ |
+| BEIJING_D.png | Wangfujing Street | ✓ |
 | SINGAPORE_A.png | Parliament of Singapore | ☐ |
 | SINGAPORE_B.png | Regional Broadcast House | ☐ |
 | SINGAPORE_C.png | Yezo–Singapore Clean Government Forum | ☐ |
-| SINGAPORE_D.png | Chinatown Hawker Center | ☐ |
+| SINGAPORE_D.png | Chinatown Hawker Center | ✓ |
 
 ## Offices abroad — `assets/backgrounds/`
 

@@ -4795,7 +4795,7 @@ The other five cities of "City looks abroad", built like Tokyo: the same facts, 
 | Part | Change |
 |---|---|
 | Battles | The close-up (chest up) in every city: the Rules row `city_battle_figures` stays `chest_up` (Cameron) |
-| Beijing's seasons | No snow in summer or fall (Cameron): green hills and leaves in summer, golden hills, persimmons and ginkgo leaves in autumn, and no snow on the frames. Snow in winter and spring |
+| Beijing's seasons | Snow in winter only (Cameron): blossoms, falling petals and fresh green hills in spring, green hills and leaves in summer, golden hills, persimmons and ginkgo leaves in autumn, and no snow on the frames |
 | Passing messages | Abroad a line such as "this card does not discard anything" stands on a small panel, so it reads over a daylight picture |
 | Press conferences | The icons of the people listening have their room again when a question is shown (they were cut in Tokyo too) |
 | Long names | Take two lines before they shrink |
@@ -4810,7 +4810,7 @@ The other five cities of "City looks abroad", built like Tokyo: the same facts, 
 | `CITY_<CITY>_SKYLINE` | The view on the Office page and the landing |
 | `CITY_<CITY>_MAP`, `_GROUND` | The city map; what lies behind every other page |
 | `<CITY>_D` | The gift hall or street |
-| `CITY_BEIJING_…_SUMMER`, `CITY_BEIJING_…_AUTUMN`, `BEIJING_D_SUMMER`, `BEIJING_D_AUTUMN` | Beijing without snow: media room, caucus room, skyline, map, ground and street. A `_SPRING` file would end the snow in spring the same way |
+| `CITY_BEIJING_…` and `BEIJING_D` with `_SPRING`, `_SUMMER` or `_AUTUMN` at the end | Beijing without snow: media room, caucus room, skyline, map, ground and street |
 
 **Fonts** (all free for commercial use, licenses beside them): Cinzel, Shippori Mincho B1, Playfair Display SC, Bungee, Noto Serif SC and Righteous, with their long vowels added by `tools/build_city_fonts.py`. Playfair Display SC and Righteous reserve their names, so our changed copies are called City Engraved and City Shophouse.
 
