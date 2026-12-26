@@ -4837,3 +4837,8 @@ The other five cities of "City looks abroad", built like Tokyo: the same facts, 
 - Every picture on the list was opened by itself at full size and compared with its row, and the drawing faults were looked at close up in the original file. **62 stand, 3 can be read either way (OP124, AC14, AC64), and 8 had nothing wrong** (AC18, AC42, SF24, CS01, VI66, VI117, VEN36, VI65). `design/review/ART_FLAGS_2026-12-26.md` is rewritten to match.
 - **Added:** a second possible brand mark (three stripes on AC23's shoes) and garbled words on VEN23's name badge.
 - **Eight descriptions corrected** in the workbook: DI06, VI58, VI106, VI117, VI120, VI180, CA08, VEN23.
+
+## CB19 and CB33 have the right pictures (2026-12-26, Cameron)
+
+- **Naoko Yamazaki (CB19) and Masato Okada (CB33) had each other's picture.** Cameron confirmed it; the two files and their descriptions are swapped.
+- VEN54's gray shape is the apron tie, not a fault: taken off the list of drawing faults (the drawn age stays on it).
