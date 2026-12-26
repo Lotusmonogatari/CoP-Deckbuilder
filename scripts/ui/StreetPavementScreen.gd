@@ -337,7 +337,7 @@ func _deal_cards() -> void:
 	var cards: Array = _game.asking["cards"]
 	for id: String in cards:
 		var card := StreetCard.new()
-		card.setup(DataDB.get_card(id), 240.0, false)
+		card.setup(DataDB.get_card(id), 215.0, false)
 		card.name = "StreetCard_%d" % cards.find(id)
 		card.pressed.connect(_on_card.bind(card))
 		_tray.add_child(card)

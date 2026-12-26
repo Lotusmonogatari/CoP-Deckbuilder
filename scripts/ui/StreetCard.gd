@@ -6,6 +6,8 @@ extends Button
 const ASPECT := 1429.0 / 2000.0
 ## The room under the card for its suit and its gaffe.
 const UNDER := 96.0
+## The same where only the suit is said.
+const UNDER_SUIT := 56.0
 
 var card_id := ""
 var _chosen_box: Panel
@@ -18,7 +20,8 @@ func setup(card: Dictionary, wide: float, with_gaffe: bool = true) -> void:
 	name = "StreetCard_" + card_id
 	focus_mode = Control.FOCUS_NONE
 	var tall := wide / ASPECT
-	custom_minimum_size = Vector2(wide, tall + UNDER)
+	var below := UNDER if with_gaffe else UNDER_SUIT
+	custom_minimum_size = Vector2(wide, tall + below)
 	size = custom_minimum_size
 	_face = Control.new()
 	_face.name = "Face"
@@ -63,7 +66,7 @@ func setup(card: Dictionary, wide: float, with_gaffe: bool = true) -> void:
 	under.name = "Under"
 	under.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	under.position.y = tall + 6.0
-	under.size = Vector2(wide, UNDER)
+	under.size = Vector2(wide, below)
 	under.add_theme_constant_override("separation", 0)
 	add_child(under)
 	var ink: Color = OfficeFrameStyles.look()["on_ground"]
