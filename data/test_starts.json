@@ -1,0 +1,45 @@
+{
+  "_README": [
+    "Test starts: places to begin a run from, for trying late parts of the game without playing three years to reach them.",
+    "Written by hand; export_data.py never overwrites it. The New Game screen shows the row of test starts in TEST BUILDS ONLY",
+    "(running from the Godot editor); a build for players never shows it. scripts/run/RunTestStart.gd reads this file.",
+    "",
+    "Every number here only describes a pretend player. Nothing in it changes a rule. Cameron may change any of them.",
+    "  date              the morning the run opens on (YY.MM.DD, a weekday)",
+    "  office            Capitol or District",
+    "  meta              the four numbers, by their names in the workbook",
+    "  pc                Political Capital",
+    "  awareness         district and national",
+    "  standing          standing with every organization; standing_with: exceptions by ID (BO32 is the Candidate Selection Committee)",
+    "  strength          campaign strength",
+    "  votes             how many bills the player has voted on, always the way their party leans",
+    "  cards             how many cards they own, cheapest tier first",
+    "  fund, capital     the campaign fund (yen) and campaign capital",
+    "  van               -1 none, 0 to 2 the van's tier",
+    "  campaign_staff    campaign staff ID and tier",
+    "  items             item ID and how many"
+  ],
+  "starts": [
+    {
+      "id": "behind", "label": "Election, behind", "date": "21.11.30", "office": "District",
+      "meta": {"Constituency support": 45, "Reputation": 40, "Funds": 60000, "Party support": 60},
+      "pc": 600, "awareness": {"district": 40, "national": 30}, "standing": 42, "standing_with": {"BO32": 40},
+      "strength": 38, "votes": 6, "cards": 30, "fund": 300000, "capital": 300, "van": 0,
+      "campaign_staff": {"CS01": 0}, "items": {"SH25": 1, "SH27": 1}
+    },
+    {
+      "id": "close", "label": "Election, close", "date": "21.11.30", "office": "District",
+      "meta": {"Constituency support": 65, "Reputation": 60, "Funds": 90000, "Party support": 75},
+      "pc": 1500, "awareness": {"district": 65, "national": 50}, "standing": 55, "standing_with": {"BO32": 60},
+      "strength": 52, "votes": 14, "cards": 45, "fund": 1500000, "capital": 1200, "van": 1,
+      "campaign_staff": {"CS01": 1, "CS03": 1}, "items": {"SH25": 2, "SH27": 2, "SH30": 2, "SH31": 1}
+    },
+    {
+      "id": "ahead", "label": "Election, ahead", "date": "21.11.30", "office": "District",
+      "meta": {"Constituency support": 85, "Reputation": 80, "Funds": 100000, "Party support": 90},
+      "pc": 3000, "awareness": {"district": 85, "national": 80}, "standing": 70, "standing_with": {"BO32": 80},
+      "strength": 72, "votes": 25, "cards": 70, "fund": 6000000, "capital": 2500, "van": 2,
+      "campaign_staff": {"CS02": 2, "CS03": 1, "CS05": 1}, "items": {"SH25": 3, "SH27": 3, "SH30": 3, "SH31": 3, "SH59": 2}
+    }
+  ]
+}

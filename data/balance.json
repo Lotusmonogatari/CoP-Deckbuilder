@@ -390,7 +390,7 @@
   "selection_weight_influence": 25,
   "selection_threshold_list": 40,
   "selection_threshold_smd": 60,
-  "selection_threshold_safety_net": 75,
+  "selection_threshold_safety_net": 70,
   "campaign_moments_per_week_building": 1,
   "campaign_moments_per_week_late": 2,
   "poll_every_weeks_building": 4,

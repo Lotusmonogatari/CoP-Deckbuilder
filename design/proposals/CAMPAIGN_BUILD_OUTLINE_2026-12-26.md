@@ -1,0 +1,110 @@
+# The campaign and the street: build outline
+
+2026-12-26 · written by Claude · **a draft for Cameron; nothing in phases 1 to 6 is built until he says go.** Sources: the content team's five campaign proposals, the drive note (then called Hand It Out), the street games package, and Cameron's answers of 2026-12-26.
+
+## Executive summary
+
+| Phase | What the player gets | Size | Needs from Cameron first |
+|---|---|---|---|
+| 0. Test start and measurement | Nothing (a tool for us) | Done | |
+| 1. The Count, with rivals | Rivals who rise and fall all through the term, and an Election Day that can be lost | Medium | The three questions below |
+| 2. Hours, weather and Streetside Speech | A street game open all year, played with the player's own deck | Large | A look at the first screen |
+| 3. Senkyokā Drive | Six areas to drive in each district, with a clock and honking | Large | The playable page "round two" |
+| 4. Hitting the Pavement | The fast street game, open all year | Medium, after phase 3 | |
+| 5. Last Call, and The Host Remembers | The bills to finish before the freeze; hosts who recall the player's laws | Medium | |
+| 6. Pledges and the debate | Promises quoted back in a debate and judged three years later | Medium | |
+
+Phase 2 does not wait for phase 1; either can go first.
+
+## Rulings (Cameron, 2026-12-26)
+
+| # | Question | Ruling |
+|---|---|---|
+| 1 | What warms an area before the drive exists? | The four Campaign Office actions, each aimed at one area |
+| 2 | Arata Ran and Jyurou Nishihara, who hold proportional block seats | The committee can pick them for a single-member district too |
+| 3 | Rivals | A bank of rivals who ebb and flow in strength, so the player has a measure to stand against, in proportional blocks as well |
+| 4 | The safety net | Easier: a committee score of 70, was 75 (done) |
+| 5 | Which street game? | Both, open all year. They do not wait for the campaign |
+| 6 | Weekends | The drives vary in length, and a couple in each district are short enough for a weekend day |
+| 7 | Areas and sites | In two workbook tabs of their own, outside the ordinary list of levels |
+| 8 | Name | Hand It Out is now **Senkyokā Drive** |
+
+The fourteen rulings of 2026-12-25 in the content team's document stand (losing the seat ends the run without the net, never money, the freeze at Campaign Open, and the rest).
+
+## Phase 1: The Count, with rivals
+
+**The rival bank.** A new tab, Rivals: name, party, the protagonist whose district or block they contest, and three numbers (lowest, usual and highest strength).
+
+| Part | Draft rule |
+|---|---|
+| Size | Five rivals for each protagonist, 20 in all, from the other parties |
+| Ebb and flow | Each week a rival's strength moves up to 2 points, pulled gently back toward their usual strength. Seeded by the run, so a reload changes nothing |
+| Pushes | A law the rival's party fought and lost costs them 1; one it won gives 1. During mustering the moves are up to 3 |
+| Where it shows | The Reputation page and the Campaign Office: the player and the five rivals in order, with an arrow for this week's move. Polls name the closest rival |
+
+**Election Day** then measures the player against people instead of a fixed line:
+
+| Standing for | Seated when |
+|---|---|
+| The district | Campaign strength + Momentum is at least the strongest rival's |
+| The district with the safety net | The same; otherwise the block's list, below |
+| The list | The player finishes in the top three of the six |
+
+This replaces the fixed lines of 55 and 40 in the content team's draft. The forecast shows the order every day, with no hidden roll.
+
+**Momentum** (−15 to +15) comes from the six areas: Cold −1, Cool 0, Warm +1, Hot +2. The debate adds up to 3 when phase 6 arrives. Until the drive exists, each Campaign Office action taken during the campaign warms the area the player chooses:
+
+| Action | Area Warmth (draft) |
+|---|---|
+| Fundraising calls | +2 |
+| Outreach letters | +6 |
+| Mailings | +8 |
+| Van speech | +12 |
+
+An area starts at 25, and the areas not visited cool by 1 a day. Phases 2 to 4 add their own, larger, amounts.
+
+**Count night:** the six areas report one at a time, each with its reason, then the result. A lost seat without the net ends the run, as Not Selected does today.
+
+**Build:** two pure rule files (rivals, the count), about 25 Text rows, the Rivals and Areas tabs, a panel for the standings, the count screen, and tests. About 500 lines.
+
+## Phase 2: hours, weather and Streetside Speech
+
+- Four times of day, weather by season and hour, and shelter, as the package drafts them. The run and the date fix the weather.
+- The street question is answered with a card from the player's deck; the crowd steps closer or back. Arrows show who would move.
+- **Open all year** from the day the Campaign Office opens. Between elections an outing gives awareness, standing and suit practice, and stores 1 Area Warmth (at most 10 an area) for the next campaign.
+- **During the campaign it is the day's speech**, at 1 or 2 hours. The heckler fight and its 12 cards are not built.
+- **To fix while building:** pleasing the asker and pleasing the crowd pay about the same in the team's own test. Suggested: the crowd's moves pay a little more late in the speech, and the asker's answer more early.
+
+## Phase 3: Senkyokā Drive
+
+| Drives in each district | Sites | Hours | Open |
+|---|---|---|---|
+| Four long areas | Six (a tier 0 van reaches four) | 2 | Weekdays |
+| Two short areas | Three | 1 | Weekdays and weekends |
+
+- A weekend day has 4 hours, so a short drive and a speech both fit.
+- The countdown and the honking follow the drive note. A setting in Administration doubles the countdown.
+- The draft areas, sites and people were checked against the workbook of 2026-12-26: every ID is free and every person, gift and site matches.
+
+## Phases 4 to 6
+
+- **Hitting the Pavement** reuses the drive's box and people, and phase 2's hours and weather.
+- **Last Call** first shows the list; the freeze arrives with it once phases 2 and 3 give the campaign something to do.
+- **The Host Remembers** is offered every few months from 2019. Halls stay 10 turns.
+- **Favors** are already spent in the game, to answer accusations, so a favor used on the road is one fewer there.
+
+## Three questions before phase 1
+
+| # | Question | Recommendation |
+|---|---|---|
+| 1 | Who are the 20 rivals? Names and parties are canon | New people named by Cameron. "Candidate A" to "Candidate E" until then |
+| 2 | Do the seat rules above (beat the strongest rival; top three of six for the list) replace 55 and 40? | Yes |
+| 3 | Short drives at 1 hour and long ones at 2? | Yes. The draft had every drive at 1 hour |
+
+## Art
+
+| Phase | Needed |
+|---|---|
+| 1 | 20 rival portraits, at leisure. A colored party card stands in |
+| 2 | One crate seen from behind, optional; Hand Warmers icon |
+| 3 | Three item icons and two cars. Site landmarks are drawn in code |

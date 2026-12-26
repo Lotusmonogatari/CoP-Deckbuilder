@@ -2723,6 +2723,8 @@ func _adopt_chosen_style() -> void:
 ## Who is picked on the New Game screen ("" = the first champion). Static, so it survives the restyle that reloads the Office
 ## when a theme is tried on this screen.
 static var _new_game_pick := ""
+## The test start picked on the New Game screen ("" = day one). Test builds only (RunTestStart).
+static var _test_start_pick := ""
 
 
 ## The New Game screen as the mock-up has it (P14b, 2026-11-21, Cameron: "use the mock up version"): the four champions as a
@@ -2757,6 +2759,12 @@ func _show_new_game(first_run: bool) -> void:
 		_pending_pressure, _on_pressure_picked.bind(first_run), look))
 	column.add_child(_switch_row("ThemeStrip", Text.say("new_game.theme_heading"), styles,
 		_chosen_style(), _on_theme_picked.bind(first_run), look))
+	if RunTestStart.offered():   # test builds only: begin at a later date (data/test_starts.json, 2026-12-26)
+		var starts: Array = [["", Text.say("new_game.test_start_none")]]
+		for start: Dictionary in RunTestStart.rows():
+			starts.append([str(start.get("id", "")), str(start.get("label", ""))])
+		column.add_child(_switch_row("TestStartStrip", Text.say("new_game.test_start_heading"), starts,
+			_test_start_pick, _on_test_start_picked.bind(first_run), look))
 	rows.append(switches)
 
 	var play := UiKit.action_button(Text.say("new_game.choose", {"name": picked.get("name_en", picked_id)}), "",
@@ -2770,6 +2778,11 @@ func _show_new_game(first_run: bool) -> void:
 		_new_game_panel.closed.connect(_on_first_run_closed)
 	if not first_run and not _new_game_panel.closed.is_connected(_on_new_game_dismissed):
 		_new_game_panel.closed.connect(_on_new_game_dismissed)
+
+
+func _on_test_start_picked(start_id: String, first_run: bool) -> void:
+	_test_start_pick = start_id
+	_show_new_game.call_deferred(first_run)
 
 
 ## The champion on show: the one tapped, else the first in the data.
@@ -2917,11 +2930,15 @@ func _on_protagonist_chosen(player_id: String) -> void:
 	_new_game_panel.close()
 	var pressure := _pending_pressure
 	_pending_pressure = Difficulty.STANDARD
+	var test_start := RunTestStart.row(_test_start_pick) if RunTestStart.offered() else {}
+	_test_start_pick = ""
 	var chosen_style := UiStyle.chosen()
 	var from_city := CityLook.active()   # the new run opens at home: the city's look goes with the old one
 	if not GameState.start_new_run(player_id, pressure):
 		UiStyle.trying = ""
 		return
+	if not test_start.is_empty():
+		RunTestStart.apply(GameState, test_start)
 	UiStyle.trying = chosen_style
 	_adopt_chosen_style()
 	SaveManager.autosave()

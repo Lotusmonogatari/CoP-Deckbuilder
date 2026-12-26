@@ -6,14 +6,14 @@ Read from the data and the folders on disk. The opponents are in `op_art_priorit
 
 | Section | What | Files | What the player sees today |
 |---|---|---|---|
-| 1 | The places in the six cities | 18 | The city's own drawing of a hall, media room or caucus room (since 2026-12-26) |
+| 1 | ~~The places in the six cities~~ | Done | Cameron's 18 paintings, in the game since 2026-12-26 |
 | 2 | Word Kept cards | 6 | The temporary card picture |
 | 3 | Word Kept icons in the inventory | 6 | A colored square |
 | 4 | Gift icons from the six cities | 12 | A colored square |
 | 5 | Shared pictures for Decision! scenes | 2 | 38 scenes have people on a plain page |
 | 6 | Activity icons | 2 | No icon of its own |
 | 7 | The "defeated" face of the four protagonists | 4 | Their "damaged" face |
-| | **Needed** | **50** | |
+| | **Needed** | **32** | |
 | 8 | Pictures for events that have none | up to 64 | The event shows without a picture |
 | 9 | Painted versions of the city drawings | 42, and 18 for Beijing's seasons | The drawings from the mock-ups |
 | | **Would be nice** | **up to 124** | |
@@ -24,7 +24,7 @@ PNG files. A file with the right name in the right folder appears in the game by
 
 ## 1. The places in the six cities
 
-Folder `assets/backgrounds/`, landscape, about 1560 x 1320, no people. They show at the top of a place's page and as its picture.
+**All 18 are in (Cameron, 2026-12-26).** They show on the city map's cards, at the top of a place's page and behind the people overheard there. The battle rooms are other files (section 9).
 
 | File | Place |
 |---|---|

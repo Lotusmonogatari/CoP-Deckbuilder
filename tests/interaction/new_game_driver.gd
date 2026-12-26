@@ -118,6 +118,19 @@ func _walk() -> void:
 		return
 	print("  New game asks first, then starts a fresh run")
 
+	# A test start (test builds only, 2026-12-26): picked on the same screen, the run opens on its date.
+	var starts := RunTestStart.rows()
+	var start: Dictionary = starts[0]
+	office.call("_show_new_game", false)
+	await get_tree().create_timer(0.5).timeout
+	await _click(panel.find_child("TestStartStrip_" + str(start["id"]), true, false) as Control)
+	if not await _choose(panel, "PC02"):
+		return
+	if RunCampaign.campaign_today(GameState) != WeekCalendar.parse_date(str(start["date"])):
+		_failures.append("the test start did not open the run on its date")
+		return
+	print("  a test start opens the run on its date")
+
 
 func _choose(panel: Overlay, player_id: String) -> bool:
 	await get_tree().create_timer(0.2).timeout

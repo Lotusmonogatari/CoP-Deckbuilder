@@ -1648,6 +1648,8 @@
   "new_game.pressure_heading": "Political Pressure",
   "new_game.starting_stats": "Starting numbers:",
   "new_game.stat_line": "{name}: {value}",
+  "new_game.test_start_heading": "Test start",
+  "new_game.test_start_none": "Day one",
   "new_game.theme_heading": "Theme",
   "new_game.title": "Choose your champion",
   "newweek.bar_drift": "Relations drifted by {change} this week.",

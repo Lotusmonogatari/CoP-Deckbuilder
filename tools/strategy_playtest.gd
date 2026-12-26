@@ -36,6 +36,9 @@ extends "res://tools/playtest_optimal.gd"
 ##              proposed rule, not a game change)
 ##   balance    Balance levers to override in memory for this run
 ##   random_cards   play random cards (a stress mode, expected to lose)
+## PLAYTEST_CAMPAIGN=1 (any strategy) also opens the Campaign Office on its own date (Rules campaign_office_open_date) and uses it: it
+## donates spare Funds, buys the van and takes the week's campaign actions (2026-12-26). The result's "selection" is what the
+## Candidate Selection Committee would decide on the last day played; 165 weeks end on the day before the first Campaign Open.
 ## Nothing here changes a rule; it only chooses among the choices a player has.
 
 const STRATEGIES := {
@@ -244,6 +247,45 @@ func _office_visit() -> void:
 		_keep_promises()
 	if str(_s["events"]) != "none":
 		_handle_events()
+	if OS.get_environment("PLAYTEST_CAMPAIGN") == "1":
+		_work_the_campaign()
+
+
+var _campaign_actions := {}
+var _campaign_week := -1
+
+## The Campaign Office as a steady player uses it: spare Funds into the campaign fund, the van when it can be paid for, then the week's
+## actions in the order mailings, the van speech, letters to the weakest district organization, fundraising calls.
+func _work_the_campaign() -> void:
+	var opens := WeekCalendar.parse_date(str(DataDB.get_rule("campaign_office_open_date", "")))
+	if not RunCampaign.campaign_office_open(GameState):
+		if opens < 0 or RunCampaign.campaign_today(GameState) < opens:
+			return
+		RunPurchases.open_venue(GameState, GameState.CAMPAIGN_VENUE)
+	# Once a week the campaign brings the player home, as long as there is Political Capital to spend there.
+	if GameState.office_location != Offices.DISTRICT and _campaign_week != _weeks and RunOffices.travel_refusal(GameState).is_empty() \
+			and GameState.xp >= CampaignOffice.xp_cost(CampaignOffice.LETTERS):
+		_take_trip()
+	if GameState.office_location != Offices.DISTRICT:
+		return
+	_campaign_week = _weeks
+	var spare := int(GameState.meta.get("Funds", 0)) - maxi(50000, int(float(RunWeekEnd.dues_preview(GameState)["total"]) * 1.2))
+	if spare >= 10000:
+		RunCampaign.campaign_donate(GameState, spare / 10000 * 10000)
+	RunCampaign.campaign_buy_van(GameState)
+	for kind: String in [CampaignOffice.MAILINGS, CampaignOffice.VAN, CampaignOffice.LETTERS, CampaignOffice.FUNDRAISE]:
+		if RunCampaign.campaign_refusal(GameState, kind).is_empty():
+			if bool(RunCampaign.campaign_act(GameState, kind, _weakest_district_org()).get("ok", false)):
+				_campaign_actions[kind] = int(_campaign_actions.get(kind, 0)) + 1
+
+
+func _weakest_district_org() -> String:
+	var found := ""
+	for booster: Dictionary in DataDB.boosters:
+		var id := str(booster.get("booster_id", ""))
+		if str(booster.get("tier", "")) == "Constituency" and (found.is_empty() or int(GameState.booster_standing.get(id, 0)) < int(GameState.booster_standing.get(found, 0))):
+			found = id
+	return found
 
 
 ## The Funds-cap petition (SH13): 100 XP for 100,000 more, up to the hard ceiling.
@@ -908,6 +950,10 @@ func _finish() -> void:
 		"dist": snap["dist"], "nat": snap["nat"], "dues_owed": GameState.dues_balance,
 		"weeks_overdue": _weeks_overdue, "laws": laws, "orgs_on_side": _orgs_on_side(),
 		"election_parts": GameState.election_parts(),
+		"campaign_actions": _campaign_actions, "campaign_fund": GameState.campaign_fund, "campaign_capital": GameState.campaign_capital,
+		"van": GameState.campaign_van_tier, "committee_standing": RunCampaign.committee_standing(GameState), "date": GameState.current_date_text() if GameState.has_method("current_date_text") else "",
+		"selection": Selection.decide(GameState.election_strength, float(RunCampaign.party_alignment(GameState)),
+			int(GameState.meta.get("Party support", 0)), RunCampaign.committee_standing(GameState)),
 		"level_attempts": _level_attempts, "stages": _stages_played, "wins": _wins, "losses": _losses,
 		"weekend_levels": _weekend_levels,
 		"offices": _offices, "office_policy": _office_policy, "trips": _trips, "trip_hours": _trip_hours, "mixed_levels": _mixed_levels,

@@ -4878,3 +4878,11 @@ The other five cities of "City looks abroad", built like Tokyo: the same facts, 
 
 - New pictures from Cameron for AC17, DI18 and AC23 (no brand marks on the shoes), CA19 (函館市 reads correctly) and VI45 (a whole cane tip). DI18, AC23, CA19 and VI45 cropped like the others; AC17 already fills its file.
 - DI18's description now says black cleats. No art flag is left to fix; VEN23 and AC28 wait for a later quality pass.
+
+## Pictures of the 18 places abroad, test starts, and the campaign's build outline (2026-12-26, Cameron)
+
+- **Pictures:** Cameron's paintings of the three places in each of the six cities are in, compressed like the other backgrounds. They show on the city map, at the top of the place's page and behind the people overheard there; the battle rooms are separate files and did not change.
+- **Test starts:** the New Game screen has a fourth row, **in test builds only**: Day one, Election behind, close or ahead. Each opens the run on the morning of the first Campaign Open (21.11.30) with a pretend player's numbers, votes, van and staff, and closes what the skipped years would have settled. The rows are `data/test_starts.json` (hand-written); the code is `scripts/run/RunTestStart.gd`; tests in `tests/test_test_starts.gd` and the New Game click test.
+- **The safety net** is earned at a committee score of 70, was 75 (Balance, Selection Threshold Safety Net).
+- **The strategy bot** can work the Campaign Office (`PLAYTEST_CAMPAIGN=1`) and reports what the committee would decide. 165 weeks end the day before the first Campaign Open.
+- **Outline, nothing built:** `design/proposals/CAMPAIGN_BUILD_OUTLINE_2026-12-26.md`, with Cameron's eight rulings. Hand It Out is now Senkyokā Drive.

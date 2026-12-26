@@ -75,7 +75,7 @@ You are the sole programmer on a solo-developer mobile game. The designer (Camer
 | Bills and laws | `floor_votes` (bills and party positions), `law_effects`, `vote_influence_cues`, `bill_components`, `patron_bills`, `bill_level_templates`, `visit_questions`, `visit_answers`, `trade_questions`, `lobbyist_lines` |
 | Week and events | `events`, `decision_scenes`, `event_choices`, `event_options`, `hosted_events`, `reaction_lines`, `shop` (items), `cosmetic_packages`, `office_notices`, `office_ticker`, `transition_cast`, `transition_backgrounds`, `transition_dialogue` |
 | Text and presentation | `strings` (**every sentence**), `how_to_play`, `lists`, `art`, `sounds` |
-| Hand-written (the exporter never overwrites) | `art`, `sounds`, `staff_names`, `level_opponent_overrides`, `level_visitor_overrides`, `playtest_level`, `playtest_cards`; each carries its own `_README`. (`rules`, `booster_standing` and `party_standing` moved into workbook tabs on 2026-11-16: the exporter writes them) |
+| Hand-written (the exporter never overwrites) | `art`, `sounds`, `staff_names`, `level_opponent_overrides`, `level_visitor_overrides`, `playtest_level`, `playtest_cards`, `test_starts` (where a test build can begin a run); each carries its own `_README`. (`rules`, `booster_standing` and `party_standing` moved into workbook tabs on 2026-11-16: the exporter writes them) |
 
 **Data rules**
 
@@ -291,3 +291,4 @@ How the code is organised (autoloads, the rules-versus-screens split, the battle
 - Area Character genders that slipped to other people in the 2026-12-17 merge put back (34 rows, 16 of them blank for Cameron); merge workbooks by ID, never by row (2026-12-26, Cameron; branch `claude/clever-goodall-aagrc8`)
 - SF08 renamed Nesakyu Suzuki, 16 genders given by Cameron (and VI191 with DI21), new VEN19 (2026-12-26, Cameron; branch `claude/clever-goodall-aagrc8`)
 - Written ages follow the pictures: SF20 and SF21 have younger biographies; Cameron ruled on every art flag and fixed the last five pictures and gave 12 more genders; VI32 stays the Party Elder (2026-12-26, Cameron; branch `claude/clever-goodall-aagrc8`)
+- Pictures of the 18 places abroad, test starts at the first Campaign Open (test builds only), the safety net at 70, and the build outline for the campaign, the street games and Senkyokā Drive (2026-12-26, Cameron; branch `claude/clever-goodall-aagrc8`)

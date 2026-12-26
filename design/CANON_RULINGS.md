@@ -428,3 +428,11 @@ A donor group is a group of businesses that gains from a law passed when an alig
 | Money in Yezo | Yen and US dollars are both in use |
 | VI44, Katsu Mizuhara | Is a pastor who also keeps the campaign's money |
 | Ages | When a picture and a written age clearly differ, the picture decides |
+
+## 29. Elections and the street campaign (Cameron, 2026-12-26)
+
+| Topic | Ruling |
+|---|---|
+| Proportional block members | Arata Ran and Jyurou Nishihara hold proportional block seats, and the committee can still select them for a single-member district |
+| Rivals | A bank of rivals rises and falls in strength during the term, in districts and in proportional blocks. Their names and parties are not ruled yet |
+| Senkyokā Drive | The name of the campaign van's drive through the district (it was called Hand It Out) |
