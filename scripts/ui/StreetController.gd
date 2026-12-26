@@ -18,6 +18,10 @@ var _box: Dictionary = {}
 var _packing := false
 ## RunOuting.STAND or RunOuting.DRIVE: which outing the pages are for.
 var _mode := RunOuting.STAND
+## Which game a stand plays: SPEECH or PAVEMENT.
+const SPEECH := "speech"
+const PAVEMENT := "pavement"
+var _game_kind := SPEECH
 var _ending := false
 
 
@@ -94,7 +98,8 @@ func _draw() -> void:
 
 func _stand_rows(look: Dictionary) -> Array[Control]:
 	var site := RunStreet.site(_site_id)
-	var rows := StreetChoose.where_rows(look, RunStreet.area(_area_id), _site_id, _on_site)
+	var rows := StreetChoose.game_rows(look, _game_kind, _on_game)
+	rows.append_array(StreetChoose.where_rows(look, RunStreet.area(_area_id), _site_id, _on_site))
 	rows.append(StreetParts.wrapped(StreetChoose.site_note(GameState, site), 11.5, look["on_ground"], "SiteNote"))
 	rows.append_array(StreetChoose.when_rows(look, GameState, site, _time_id, _on_time))
 	rows.append_array(StreetChoose.who_rows(look, GameState, _time_id, _staff, _on_staff))
@@ -110,7 +115,12 @@ func _refusal() -> String:
 
 
 func _go_word() -> String:
-	return Text.say("drive.start") if _mode == RunOuting.DRIVE else Text.say("street.speech.start")
+	return Text.say("drive.start") if _mode == RunOuting.DRIVE else (Text.say("street.speech.start") if _game_kind == SPEECH else Text.say("pavement.start"))
+
+
+func _on_game(kind: String) -> void:
+	_game_kind = kind
+	_draw()
 
 
 func _on_site(site_id: String) -> void:
@@ -165,8 +175,10 @@ func _on_go() -> void:
 	CampaignLook.begin()
 	if _mode == RunOuting.DRIVE:
 		_start_drive()
-	else:
+	elif _game_kind == SPEECH:
 		_start_speech()
+	else:
+		_start_pavement()
 	CampaignLook.end()
 
 
@@ -176,6 +188,14 @@ func _start_speech() -> void:
 	_show_game(screen)
 	screen.setup(set_off["game"], set_off["outing"])
 	screen.finished.connect(func(game: StreetSpeech) -> void: _on_finished(RunStand.finish_speech(GameState, game, set_off["outing"])))
+
+
+func _start_pavement() -> void:
+	var set_off := RunStand.begin_pavement(GameState, _site_id, _time_id, _staff, _box, Layout.street_slower())
+	var screen := StreetPavementScreen.new()
+	_show_game(screen)
+	screen.setup(set_off["game"], set_off["outing"])
+	screen.finished.connect(func(game: StreetPavement) -> void: _on_finished(RunStand.finish_pavement(GameState, game, set_off["outing"])))
 
 
 func _start_drive() -> void:

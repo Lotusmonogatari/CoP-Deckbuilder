@@ -593,5 +593,11 @@
   "drive_honk_seconds": 2,
   "drive_megaphone_noise": 1,
   "drive_quiet_limit": 3,
+  "pavement_staff_seconds": 9,
+  "pavement_cards": 3,
+  "pavement_group_match": 2,
+  "pavement_group_kin": 1,
+  "pavement_extra_walk_offs": 2,
+  "pavement_least_crowd_percent": 60,
   "xp_tiers": {}
 }

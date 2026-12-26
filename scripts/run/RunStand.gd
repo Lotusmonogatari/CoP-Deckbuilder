@@ -69,3 +69,58 @@ static func finish_speech(gs: Node, game: StreetSpeech, outing: Dictionary) -> D
 	outing["front"] = (game.rows[StreetSpeech.FRONT] as Array).size()
 	outing["middle"] = (game.rows[StreetSpeech.MIDDLE] as Array).size()
 	return RunOuting.settle(gs, outing, RunStreet.CAUSE_STAND)
+
+
+# --- Hitting the Pavement ---------------------------------------------------------------------------------------------------------------
+
+## Sets off for Hitting the Pavement: {outing, game}. The hours are charged here.
+static func begin_pavement(gs: Node, site_id: String, time_id: String, staff: Array[String], box: Dictionary, slower: float) -> Dictionary:
+	var site := RunStreet.site(site_id)
+	var row := RunOuting.time_row(time_id)
+	var share := maxf(Levers.num("pavement_least_crowd_percent"), RunOuting.crowd_percent(gs, site, time_id)) / 100.0
+	var outing := RunOuting.begin(gs, RunOuting.STAND, str(site["area_id"]), time_id, int(row["hours"]), staff, box)
+	outing["site"] = site_id
+	var open := not RunOuting.sheltered(site)
+	var organizer := RunOuting.role_tier(gs, RunOuting.ROLE_ORGANIZER, staff) >= 0
+	outing["fog"] = open and str(outing["weather"].get("hides_groups") if outing["weather"].get("hides_groups") != null else "") == "Y"
+	var rng := RandomNumberGenerator.new()
+	rng.seed = int(outing["seed"])
+	# A smaller crowd comes more slowly; the open street's weather shortens everyone's patience.
+	var arrival := float(row["arrival_seconds"]) / share
+	var patience := float(row["patience_seconds"]) * (1.0 + (float(outing["weather"].get("open_patience", 0)) / 100.0 if open else 0.0))
+	var cards := {}
+	for id: String in gs.deck:
+		cards[id] = DataDB.get_card(id)
+	var game := StreetPavement.new()
+	game.setup({"people": RunOuting.people_for(gs, str(site["area_id"]), site, ceili(float(row["pavement_seconds"]) / arrival) + 1, rng, [], organizer),
+		"seconds": row["pavement_seconds"], "arrival": arrival, "patience": patience, "one_in": row["one_in_asks"], "limit": gaffe_limit(site) + Levers.whole("pavement_extra_walk_offs"),
+		"staff": staff.size(), "announcer": RunOuting.role_tier(gs, RunOuting.ROLE_ANNOUNCER, staff) >= 0, "slower": slower, "seed": outing["seed"], "deck": gs.deck, "cards": cards,
+		"ask": func(person: Dictionary) -> Dictionary: return RunOuting.question_for(outing, person, rng)})
+	return {"outing": outing, "game": game}
+
+
+## Gives something from the box to whoever stands at a place: {} when it cannot be, else RunOuting.hand_over's result.
+static func give_at(gs: Node, game: StreetPavement, outing: Dictionary, at: int, item_id: String) -> Dictionary:
+	if int(outing["box"].get(item_id, 0)) <= 0 or (game.places[at] as Dictionary).is_empty() or game.has_question(at) or game.over:
+		return {}
+	var out := RunOuting.hand_over(gs, outing, game.places[at]["person"], item_id, RunOuting.sheltered(RunStreet.site(str(outing["site"]))))
+	game.give(at, int(out["warmth"]))
+	return out
+
+
+static func answer_at(gs: Node, game: StreetPavement, card_id: String) -> Dictionary:
+	var out := game.answer(card_id)
+	if not out.is_empty():
+		RunLevel.record_card_played(gs, card_id)
+	return out
+
+
+static func finish_pavement(gs: Node, game: StreetPavement, outing: Dictionary) -> Dictionary:
+	outing["warmth"] = game.finish()
+	outing["heard"] = game.met.size() if str(outing["time"]) != "dark" else 0
+	outing["met"] = game.met.values().map(func(p: Dictionary) -> String: return str(p["org"]))
+	outing["answers"] = game.answers
+	outing["moved_along"] = game.moved_along
+	outing["walked_off"] = game.walked_off
+	outing["stopped"] = game.stopped
+	return RunOuting.settle(gs, outing, RunStreet.CAUSE_STAND)

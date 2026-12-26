@@ -31,6 +31,27 @@ static func ink_on(look: Dictionary, chosen: bool) -> Color:
 	return look["on_accent"] if chosen else look["ink"]
 
 
+## Which of the two games to play at the stand, side by side, each with what it is in a line.
+static func game_rows(look: Dictionary, picked: String, on_pick: Callable) -> Array[Control]:
+	var row := HBoxContainer.new()
+	row.name = "Games"
+	row.add_theme_constant_override("separation", 16)
+	for game: Array in [["speech", Text.say("street.speech.name"), Text.say("street.speech.about")], ["pavement", Text.say("street.pavement.name"), Text.say("street.pavement.about")]]:
+		var chosen := str(game[0]) == picked
+		var tile := _tile(look, "Game_" + str(game[0]), chosen, true, on_pick.bind(str(game[0])))
+		tile.custom_minimum_size = Vector2(0, 236)
+		tile.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		row.add_child(tile)
+		var column := VBoxContainer.new()
+		column.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		column.alignment = BoxContainer.ALIGNMENT_CENTER
+		tile.add_child(column)
+		column.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT, Control.PRESET_MODE_MINSIZE, 16)
+		column.add_child(StreetParts.wrapped(str(game[1]), 13.5, ink_on(look, chosen), "GameName"))
+		column.add_child(StreetParts.wrapped(str(game[2]), 10.5, ink_on(look, chosen), "GameAbout"))
+	return [row]
+
+
 ## How big a crowd to expect, in a word.
 static func crowd_word(gs: Node, site: Dictionary, time_id: String) -> String:
 	if RunOuting.crowd_percent(gs, site, time_id) <= 0:

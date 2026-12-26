@@ -52,6 +52,74 @@ func _take_a_stand(office: Node, area_id: String) -> void:
 	_expect(again != null and again.disabled, "one stand a day")
 
 
+## Senkyokā Drive by real clicks: the route, the box, a tissue for someone, the megaphone, on to the end (2026-12-26).
+func _take_a_drive(office: Node) -> void:
+	GameState.campaign_van_tier = 0
+	RunInventory.add_item(GameState, "SH84", 10)
+	GameState.street.erase("box")
+	var short := RunStreet.areas(GameState).filter(func(a: Dictionary) -> bool: return int(a["hours"]) == 1)
+	var area := str(short[0]["area_id"])
+	var venue := office.get_node("VenuePanel") as Overlay
+	await _click(venue.find_child("ActionsTab", true, false))
+	await _click(venue.find_child("AreasTab", true, false))
+	await _press(venue.find_child("Drive_" + area, true, false))
+	var panel := office.get_node("StreetPanel") as Overlay
+	_expect(panel.visible and panel.find_child("RouteCard", true, false) != null, "the drive's page shows today's stops")
+	await _click(panel.find_child("StreetGo", true, false))
+	await _click(panel.find_child("StreetGo", true, false))
+	var screen := office.find_child("StreetDriveScreen", true, false)
+	_expect(screen != null, "the van sets off")
+	var warmth := RunStreet.warmth(GameState, area)
+	for stop in 6:
+		if office.find_child("StreetDriveScreen", true, false) == null:
+			break
+		await _click(screen.find_child("Item_SH84", true, false))
+		for view: StreetPersonView in (screen.get("_views") as Dictionary).values():
+			await _click(view)
+			break
+		await _click(screen.find_child("Megaphone", true, false))
+		await _click(screen.find_child("DriveOn", true, false))
+		await get_tree().create_timer(1.1).timeout
+	_expect(panel.visible and panel.find_child("StopsCard", true, false) != null, "the end page goes stop by stop")
+	_expect(RunStreet.warmth(GameState, area) > warmth, "the area is warmer")
+	await _click(panel.find_child("Back", true, false))
+	_expect((venue.find_child("Drive_" + area, true, false) as Button).disabled, "one drive a day")
+
+
+## Hitting the Pavement by real clicks: choose the other game, hand a tissue to whoever stops, pack up (2026-12-26).
+func _hit_the_pavement(office: Node, area_id: String) -> void:
+	GameState.street.erase("last_stand")
+	var venue := office.get_node("VenuePanel") as Overlay
+	await _click(venue.find_child("ActionsTab", true, false))
+	await _click(venue.find_child("AreasTab", true, false))
+	await _press(venue.find_child("Stand_" + area_id, true, false))
+	var panel := office.get_node("StreetPanel") as Overlay
+	await _click(panel.find_child("Game_pavement", true, false))
+	await _click(panel.find_child("StreetGo", true, false))
+	await _click(panel.find_child("StreetGo", true, false))
+	var screen := office.find_child("StreetPavementScreen", true, false)
+	_expect(screen != null, "the crate goes down")
+	await get_tree().create_timer(1.0).timeout
+	var game: StreetPavement = screen.get("_game")
+	var views: Array = screen.get("_views")
+	for at in 4:
+		if views[at] == null:
+			continue
+		if game.has_question(at):
+			await _click(views[at])
+			await _click(screen.find_child("StreetCard_0", true, false))
+			await _click(screen.find_child("Action", true, false))
+			_expect(game.answers.size() == 1, "the question is answered")
+		else:
+			await _click(screen.find_child("Item_SH84", true, false))
+			await _click(views[at])
+			_expect(game.warmth > 0, "a tissue is always welcome")
+		break
+	await _click(screen.find_child("PackUp", true, false))
+	_expect(panel.visible and panel.find_child("SumCard", true, false) != null, "the end page tells how it went")
+	await _click(panel.find_child("Back", true, false))
+
+
 func _run() -> void:
 	DataDB.balance["overheard_every"] = 0
 	GameState.start_new_run("PC01")
@@ -160,6 +228,8 @@ func _run() -> void:
 	_expect(RunStreet.warmth(GameState, first_area) > warmth, "the chosen area is warmer")
 	await _click((office.get_node("CampaignResultPanel") as Overlay).find_child("Back", true, false))
 	await _take_a_stand(office, first_area)
+	await _take_a_drive(office)
+	await _hit_the_pavement(office, first_area)
 	# Election night: the six areas report, then the result; a lost seat ends the run.
 	GameState.selection_results = [{"cycle_id": "EC01", "score": 65, "outcome": "smd", "strength": 5.0, "alignment": 50.0, "influence": 10.0}]
 	GameState.election_strength = 5.0

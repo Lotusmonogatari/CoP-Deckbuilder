@@ -12,7 +12,8 @@ var _chosen_box: Panel
 var _face: Control
 
 
-func setup(card: Dictionary, wide: float) -> void:
+## `with_gaffe` false hides the gaffe where it does not count (the pavement).
+func setup(card: Dictionary, wide: float, with_gaffe: bool = true) -> void:
 	card_id = str(card.get("card_id", ""))
 	name = "StreetCard_" + card_id
 	focus_mode = Control.FOCUS_NONE
@@ -68,7 +69,7 @@ func setup(card: Dictionary, wide: float) -> void:
 	var ink: Color = OfficeFrameStyles.look()["on_ground"]
 	under.add_child(_centered(StreetParts.label(suit, 10.5, ink, "CardSuit")))
 	var gaffe := int(card.get("gaffe", 0) if card.get("gaffe") != null else 0)
-	if gaffe > 0:
+	if gaffe > 0 and with_gaffe:
 		under.add_child(_centered(StreetParts.label(Text.say("street.card.gaffe", {"count": gaffe}), 9.5, Color(0.70, 0.16, 0.12), "GaffeMark")))
 
 

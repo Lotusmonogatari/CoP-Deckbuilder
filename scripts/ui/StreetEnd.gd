@@ -21,7 +21,7 @@ static func _sum_card(look: Dictionary, record: Dictionary) -> Control:
 	card.name = "SumCard"
 	var column := card.get_node("Column")
 	var moved := roundi(float(record["area_moved"]))
-	var words := {"warmth": StreetViews.signed(int(record["warmth"])), "moved": StreetViews.signed(moved), "band": StreetViews.band_name(str(record["area_band"]))}
+	var words := {"before": StreetViews.band_name(str(record["area_band_before"])), "warmth": StreetViews.signed(int(record["warmth"])), "moved": StreetViews.signed(moved), "band": StreetViews.band_name(str(record["area_band"]))}
 	column.add_child(StreetParts.wrapped(Text.say("street.end.stored", words) if bool(record["stored"]) else Text.say("street.end.sum", words), 13.0, look["ink"], "WarmthSum"))
 	if str(record["area_band"]) != str(record["area_band_before"]):
 		column.add_child(StreetParts.wrapped(Text.say("street.end.band", words), 13.0, look["hot"], "BandStamp"))
@@ -52,6 +52,8 @@ static func well(record: Dictionary) -> Array[String]:
 		out.append(Text.say("street.end.strong_answers", {"count": _count_answers(record, StreetSpeech.STRONG)}))
 	if int(record.get("front", 0)) > 0:
 		out.append(Text.say("street.end.front", {"count": int(record["front"])}))
+	if record.has("stopped") and int(record["stopped"]) > int(record["walked_off"]):
+		out.append(Text.say("pavement.end.served", {"count": int(record["stopped"]) - int(record["walked_off"])}))
 	if _count_gifts(record, StreetGifts.LIKED) > 0:
 		out.append(Text.say("street.end.liked", {"count": _count_gifts(record, StreetGifts.LIKED)}))
 	if out.is_empty():
@@ -65,6 +67,8 @@ static func badly(record: Dictionary) -> Array[String]:
 		out.append(Text.say("street.pavement.moved_along"))
 	if _count_answers(record, StreetSpeech.WEAK) > 0:
 		out.append(Text.say("street.end.weak_answers", {"count": _count_answers(record, StreetSpeech.WEAK)}))
+	if int(record.get("walked_off", 0)) > 0:
+		out.append(Text.say("pavement.end.walked_off", {"count": int(record["walked_off"])}))
 	if int(record.get("left", 0)) > 0:
 		out.append(Text.say("street.end.left", {"count": int(record["left"])}))
 	if _count_gifts(record, StreetGifts.DISLIKED) > 0:
@@ -79,6 +83,10 @@ static func badly(record: Dictionary) -> Array[String]:
 
 ## One piece of advice, the most useful first: a suit the crowd prefers that was never played, a gift for next time, then the weather's lesson.
 static func next_time(record: Dictionary) -> String:
+	if int(record.get("walked_off", 0)) > 0 and (record.get("box", {}) as Dictionary).is_empty():
+		return Text.say("drive.end.tip_box")
+	if bool(record.get("moved_along", false)) and record.has("walked_off"):
+		return Text.say("pavement.end.tip_fast")
 	var played := (record.get("answers", []) as Array).map(func(a: Dictionary) -> String: return str(a["suit"]))
 	var wanted := {}
 	for org: Variant in record.get("met", []):

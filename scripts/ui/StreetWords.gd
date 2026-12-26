@@ -61,6 +61,12 @@ static func item_tile(look: Dictionary, item_id: String, count: int, chosen: boo
 	var item := DataDB.get_shop_item(item_id)
 	var tile := _tile(look, str(item.get("icon", "")), chosen, enabled)
 	tile.name = "Item_" + item_id
+	if not ResourceLoader.exists("%s%s.png" % [ArtLoader.folder("icon"), str(item.get("icon", ""))]):
+		# Its picture is not drawn yet, so the tile says what it is.
+		var words := StreetParts.wrapped(str(item.get("name", "")), 7.0, Color.WHITE, "ItemWords")
+		words.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		words.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT, Control.PRESET_MODE_MINSIZE, 14)
+		tile.add_child(words)
 	tile.tooltip_text = str(item.get("name", ""))
 	var left := StreetParts.label(str(count), 11.0, Color.WHITE, "Count")
 	left.add_theme_stylebox_override("normal", StreetParts.flat_box(look["hot"], look["hot"], 1.0, 2.0))
