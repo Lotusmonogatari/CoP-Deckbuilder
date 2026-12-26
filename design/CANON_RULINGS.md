@@ -418,6 +418,12 @@ A donor group is a group of businesses that gains from a law passed when an alig
 | SF08, Media Spokesperson | Is Nesakyu Suzuki (鈴木ねさきゅ, the first name in hiragana). Aoi Suzuki (鈴木葵) is CA06, the hospitality clerk, and another person |
 | Men | CB45 Sione Maivia, CB55 Teppei Māhoe, CB58 Jun Kishimoto, CB59 Ken Ogiwara, CB69 Jikai Doi, DI83 Shigeo Tabuchi, DI85 Soranari Chiba, DI86 Mitsumi Oda, VEN02 Marcus Yutonosona |
 | Women | CB46 Sumika Ueno, CB56 Raku Fukui, DI19 Usapte Kamei, DI21 Konrusan Mizushima (also VI191), DI50 Sachiko Wakabayashi, DI64 Noriko Sugita, DI84 Amami Sataka |
+| Women (names are right) | VI41 Tomoya Harada, VI52 Kenji Aizawa, VI60 Sannyoaino Masanori, CB05 Takumi Hamada, CB38 Yuma Kuwabara, DI08 Haruo Takagi |
+| Men (names are right) | VI32 Yoshiko Tanabe (the Party Elder), VI58 Fumiko Daidoji, VI78 Yui Machida, VI116 Mayumi Hayashi, CB53 Shoko Mizuguchi, DI26 Akari Toda |
+| They | DI02 Fuyuka Miyazaki |
+| VEN17, Keisuke Hatano | Is a wine reporter |
+| VEN28, Caleb Thornbury | Is an international student from Australia |
+| OP79 Sikanna Sapanipa, OP69 Pirkaike Tsuki | Wear the mouth tattoo of Ainu women |
 | VI190 | The spelling is Meridith Tanner |
 | Money in Yezo | Yen and US dollars are both in use |
 | VI44, Katsu Mizuhara | Is a pastor who also keeps the campaign's money |

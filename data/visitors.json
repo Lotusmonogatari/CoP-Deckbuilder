@@ -1927,7 +1927,7 @@
     "name_en": "Yoshiko Tanabe",
     "name_jp": "田辺良子",
     "romaji": "Tanabe Yoshiko",
-    "title": "Youth Wing Officer",
+    "title": "Party Elder",
     "stages": [
       "ST22"
     ],
@@ -1955,7 +1955,7 @@
       }
     ],
     "location": "Capitol",
-    "gender": null
+    "gender": "M"
   },
   {
     "visitor_id": "VI33",
@@ -2262,7 +2262,7 @@
       }
     ],
     "location": "District",
-    "gender": null
+    "gender": "F"
   },
   {
     "visitor_id": "VI42",
@@ -2666,7 +2666,7 @@
       }
     ],
     "location": "District",
-    "gender": null
+    "gender": "F"
   },
   {
     "visitor_id": "VI53",
@@ -2884,7 +2884,7 @@
       }
     ],
     "location": "District",
-    "gender": null
+    "gender": "M"
   },
   {
     "visitor_id": "VI59",
@@ -2955,7 +2955,7 @@
       }
     ],
     "location": "District",
-    "gender": null
+    "gender": "F"
   },
   {
     "visitor_id": "VI61",
@@ -3894,7 +3894,7 @@
       }
     ],
     "location": "District",
-    "gender": null
+    "gender": "M"
   },
   {
     "visitor_id": "VI79",
@@ -5257,7 +5257,7 @@
       }
     ],
     "location": "District",
-    "gender": null
+    "gender": "M"
   },
   {
     "visitor_id": "VI117",

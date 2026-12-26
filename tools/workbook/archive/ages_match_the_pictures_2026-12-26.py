@@ -1,18 +1,11 @@
-"""Three people whose words made them much older than their picture (Cameron, 2026-12-26: match the written age to the image).
-Drafts for Cameron. Matched by ID and header; refuses when the old text is not what it expects."""
+"""Two people whose words made them much older than their picture (Cameron, 2026-12-26: match the written age to the image).
+Both approved by Cameron. (VI32 was changed too, then put back the same day.) Matched by ID and header; refuses when the old text is not what it expects."""
 import sys
 
 sys.path.insert(0, "tools/workbook")
 from wbx import WB  # noqa: E402
 
 CHANGES = [
-    ("Visitors", "VI32", "Role", "Party Elder", "Youth Wing Officer"),
-    ("Visitor Questions", "VQ71", "Question text", "I've seen a dozen leaders come and go. What lasts?",
-     "The older members have seen a dozen leaders come and go. What lasts?"),
-    ("Visitor Questions", "VQ71", "Reaction - Right", "Pats your hand.", "Nods slowly."),
-    ("Visitor Questions", "VQ757", "Response B", "The young interviewing the old. Lovely.",
-     "The young interviewing the old. I would like to be in that room."),
-    ("Visitor Questions", "VQ758", "Reaction A", "Pats your hand, smiling.", "Smiles."),
     ("Staff", "SF20", "Biography",
      "Haruka managed three mayoral campaigns in Otaru and won all three; the Kōenkai treasurer calls her before every fundraiser.",
      "Haruka went straight from school into a mayoral campaign in Otaru and helped win it; the Kōenkai treasurer calls her before every fundraiser."),

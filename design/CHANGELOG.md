@@ -4865,3 +4865,11 @@ The other five cities of "City looks abroad", built like Tokyo: the same facts, 
 - **Reworded, as drafts:** VI32 Yoshiko Tanabe is a Youth Wing Officer, not a Party Elder, with four lines changed (VQ71, VQ757, VQ758); the biographies of SF20 Haruka Kamikawa and SF21 Ari Inamu no longer need ten or more years of work. Script: `tools/workbook/archive/ages_match_the_pictures_2026-12-26.py`. The nine city people already described the picture. The gray-haired elders stay.
 - **Art flags:** `design/review/ART_FLAGS_2026-12-26.md` is rewritten: 4 to fix, 6 small faults, 8 to confirm, 13 names against the picture. Seven earlier flags are withdrawn (DI15, DI20, VI131, AC21, OP118, VI28, VI44).
 - **Canon:** yen and US dollars are both in use in Yezo; VI44 is a pastor (`design/CANON_RULINGS.md` section 28).
+
+## Every art flag ruled on, and 12 more genders (2026-12-26, Cameron)
+
+- **Genders:** VI41, VI52, VI60, CB05, CB38 and DI08 are women; VI32, VI58, VI78, VI116, CB53 and DI26 are men; DI02 stays they. Their history was traced back to the first row and the first picture: no name and no picture was ever swapped.
+- **VI32 is the Party Elder again,** with the original lines. Cameron gave him that title on 2026-11-10 together with this picture; "Youth Wing Officer" (the section above) is withdrawn.
+- **VEN17** is titled Wine Reporter (it said Wire Reporter). **OP79's** description says mouth tattoo, not mask.
+- SF20's and SF21's biographies are approved.
+- **Art flags:** 5 left to fix, 2 for a later quality pass, and a list of settled ones that must not be flagged again (`design/review/ART_FLAGS_2026-12-26.md`).
