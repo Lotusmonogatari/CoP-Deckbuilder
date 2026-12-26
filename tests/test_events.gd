@@ -13,6 +13,11 @@ var _dues_before := 0
 var _dated_before: Array = []
 
 
+## A fresh run first: an alignment bar left at an extreme by an earlier test file makes its folder the event that is due (2026-12-26).
+func before_all() -> void:
+	GameState.start_new_run(str(DataDB.protagonists[0]["player_id"]))
+
+
 func before_each() -> void:
 	_meta_before = GameState.meta.duplicate()
 	_xp_before = GameState.xp
