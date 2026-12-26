@@ -287,4 +287,4 @@ How the code is organised (autoloads, the rules-versus-screens split, the battle
 - The last 28 city people have pictures, the 18 places abroad show their city's room drawings, OP149 and OP151 borrow DI39 and CB61, and Tokyo's long titles glow on every line (2026-12-26, Cameron; branch `claude/clever-goodall-aagrc8`)
 - 270 older character pictures cropped to the figure with every pose kept to scale, and a Look (age, clothes, items held) for every drawn character from the picture; 73 mismatches listed in `design/review/ART_FLAGS_2026-12-26.md` (2026-12-26, Cameron; branch `claude/clever-goodall-aagrc8`)
 - The 73 flagged pictures checked again one by one: 62 stand, 3 can be read either way, 8 taken off; eight descriptions corrected (2026-12-26, Cameron; branch `claude/clever-goodall-aagrc8`)
-- CB19 and CB33 had each other's picture: swapped, with their descriptions (2026-12-26, Cameron; branch `claude/clever-goodall-aagrc8`)
+- CB19 and CB33, and VI190 and VI191, had each other's picture: swapped, with their descriptions; CB37 cleaned and a new VEN54 (2026-12-26, Cameron; branch `claude/clever-goodall-aagrc8`)

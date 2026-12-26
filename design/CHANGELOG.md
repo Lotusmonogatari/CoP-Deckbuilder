@@ -4838,7 +4838,9 @@ The other five cities of "City looks abroad", built like Tokyo: the same facts, 
 - **Added:** a second possible brand mark (three stripes on AC23's shoes) and garbled words on VEN23's name badge.
 - **Eight descriptions corrected** in the workbook: DI06, VI58, VI106, VI117, VI120, VI180, CA08, VEN23.
 
-## CB19 and CB33 have the right pictures (2026-12-26, Cameron)
+## Two pairs of people have the right pictures (2026-12-26, Cameron)
 
 - **Naoko Yamazaki (CB19) and Masato Okada (CB33) had each other's picture.** Cameron confirmed it; the two files and their descriptions are swapped.
-- VEN54's gray shape is the apron tie, not a fault: taken off the list of drawing faults (the drawn age stays on it).
+- **Meridith Tanner (VI190) and Konrusan Mizushima (VI191) too:** Meridith has the dog, Konrusan the cap, as on DI23 and DI21. Swapped the same way.
+- **CB37:** the stray line on the briefcase is gone; nothing else in the picture changed.
+- **VEN54:** Cameron's new picture (silver watch, gray wrist wrap, no gray shape by the apron tie), cropped like the others, with the description to match.
