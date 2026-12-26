@@ -4873,3 +4873,8 @@ The other five cities of "City looks abroad", built like Tokyo: the same facts, 
 - **VEN17** is titled Wine Reporter (it said Wire Reporter). **OP79's** description says mouth tattoo, not mask.
 - SF20's and SF21's biographies are approved.
 - **Art flags:** 5 left to fix, 2 for a later quality pass, and a list of settled ones that must not be flagged again (`design/review/ART_FLAGS_2026-12-26.md`).
+
+## The last five flagged pictures are fixed (2026-12-26, Cameron)
+
+- New pictures from Cameron for AC17, DI18 and AC23 (no brand marks on the shoes), CA19 (函館市 reads correctly) and VI45 (a whole cane tip). DI18, AC23, CA19 and VI45 cropped like the others; AC17 already fills its file.
+- DI18's description now says black cleats. No art flag is left to fix; VEN23 and AC28 wait for a later quality pass.
