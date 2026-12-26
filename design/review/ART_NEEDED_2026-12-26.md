@@ -7,13 +7,13 @@ Read from the data and the folders on disk. The opponents are in `op_art_priorit
 | Section | What | Files | What the player sees today |
 |---|---|---|---|
 | 1 | ~~The places in the six cities~~ | Done | Cameron's 18 paintings, in the game since 2026-12-26 |
-| 2 | Word Kept cards | 6 | The temporary card picture |
-| 3 | Word Kept icons in the inventory | 6 | A colored square |
+| 2 | ~~Word Kept cards~~ | Done | In the game since 2026-12-26 |
+| 3 | ~~Word Kept icons in the inventory~~ | Done | In the game since 2026-12-26 |
 | 4 | Gift icons from the six cities | 12 | A colored square |
-| 5 | Shared pictures for Decision! scenes | 2 | 38 scenes have people on a plain page |
-| 6 | Activity icons | 2 | No icon of its own |
+| 5 | ~~Shared pictures for Decision! scenes~~ | Done | Cameron drew two for each office; a scene wears either |
+| 6 | ~~Activity icons~~ | Done | In the game since 2026-12-26 |
 | 7 | The "defeated" face of the four protagonists | 4 | Their "damaged" face |
-| | **Needed** | **32** | |
+| | **Needed** | **16** | |
 | 8 | Pictures for events that have none | up to 64 | The event shows without a picture |
 | 9 | Painted versions of the city drawings | 42, and 18 for Beijing's seasons | The drawings from the mock-ups |
 | | **Would be nice** | **up to 124** | |
@@ -47,7 +47,7 @@ PNG files. A file with the right name in the right folder appears in the game by
 | SINGAPORE_B.png | Regional Broadcast House |
 | SINGAPORE_C.png | Yezo–Singapore Clean Government Forum |
 
-## 2. Word Kept cards
+## 2. Word Kept cards (done)
 
 Folder `assets/cards/art/`, 1024 x 768 (4:3), a scene. The card a player gets for keeping a promised vote, one for each suit.
 
@@ -60,7 +60,7 @@ Folder `assets/cards/art/`, 1024 x 768 (4:3), a scene. The card a player gets fo
 | C75.png | Divisive |
 | C76.png | Duplicitous |
 
-## 3. Word Kept icons
+## 3. Word Kept icons (done)
 
 Folder `assets/icons/`, square, 1024 x 1024, transparent. One idea in the six suit colors would do.
 
@@ -92,7 +92,7 @@ Folder `assets/icons/`, square, 1024 x 1024, transparent.
 | SH81.png | Kaya Jam Jar | Singapore | Coconut and egg jam, green and faintly mysterious. Excellent on toast and in negotiations. |
 | SH83.png | Orchid Brooch | Singapore | A real orchid sealed in gold. It will outlast several cabinets. |
 
-## 5. Shared pictures for Decision! scenes
+## 5. Shared pictures for Decision! scenes (done)
 
 Folder `assets/backgrounds/`, landscape, about 1344 x 896, no people. Used when a scene names no picture of its own.
 
@@ -101,7 +101,7 @@ Folder `assets/backgrounds/`, landscape, about 1344 x 896, no people. Used when 
 | DEC_PLACE_CAPITOL.png | A room or corridor in the Capitol | 23 |
 | DEC_PLACE_DISTRICT.png | The District office | 15 |
 
-## 6. Activity icons
+## 6. Activity icons (done)
 
 Folder `assets/icons/`, square, 1024 x 1024, transparent.
 

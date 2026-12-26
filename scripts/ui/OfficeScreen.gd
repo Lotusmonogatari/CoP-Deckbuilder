@@ -1737,14 +1737,14 @@ func _pick_event_picture(event_id: String, event: Dictionary, scene: Dictionary,
 	# A Decision! scene's own pictures come first; with none, the event's Image cell (the fallback chain in the scheme).
 	var scene_pictures := DecisionScenes.pictures(scene)
 	var picture_cell: Variant = "; ".join(scene_pictures) if not scene_pictures.is_empty() else event.get("image")
-	# With neither, a scene wears its office's shared picture (DEC_PLACE_CAPITOL, DEC_PLACE_DISTRICT) when one is drawn.
+	# With neither, a scene wears one of its office's shared pictures (DEC_PLACE_CAPITOL_1, _2 ...) when any is drawn.
 	if not scene.is_empty() and EventPicture.options(picture_cell).is_empty():
 		# A scene in a city abroad wears that city's office (OFFICE_TOKYO), so one picture serves both.
 		var office := DecisionScenes.office(scene)
-		var place_picture := RunTrips.office_picture(office) if Offices.is_abroad(office) else "DEC_PLACE_" + office.to_upper()
+		var place_picture := RunTrips.office_picture(office) if Offices.is_abroad(office) else "; ".join(ArtLoader.shared_office_pictures(office))
 		if CityLook.active() and ArtLoader.background_path(place_picture).is_empty():
 			place_picture = CityLook.art("window")   # the city through a window, until its office is drawn
-		if not ArtLoader.background_path(place_picture).is_empty():
+		if place_picture.contains(";") or not ArtLoader.background_path(place_picture).is_empty():
 			picture_cell = place_picture
 	return str(_event_pictures.get(event_id, "")) if keep_picture else EventPicture.pick(picture_cell,
 		"%s %s" % [event.get("title", ""), event.get("flavor", "")], DataDB.art.get("image_terms", {}))

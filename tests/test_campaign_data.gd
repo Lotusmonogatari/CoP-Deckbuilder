@@ -26,7 +26,7 @@ func test_every_new_balance_row_is_there_and_the_old_experience_target_is_gone()
 	for key: String in NEW_BALANCE:
 		assert_true(DataDB.balance.has(key), key)
 	assert_false(DataDB.balance.has("election_experience_target"), "replaced by the capital target")
-	assert_eq(float(DataDB.balance["election_war_chest_target"]), 25000000.0)
+	assert_true(float(DataDB.balance["election_war_chest_target"]) <= float(DataDB.balance["election_war_chest_limit"]), "the full points can be reached under the fund's ceiling")
 	assert_eq(float(DataDB.balance["selection_weight_strength"]) + float(DataDB.balance["selection_weight_alignment"]) + float(DataDB.balance["selection_weight_influence"]), 100.0)
 
 

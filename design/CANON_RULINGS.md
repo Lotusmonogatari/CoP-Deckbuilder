@@ -434,5 +434,18 @@ A donor group is a group of businesses that gains from a law passed when an alig
 | Topic | Ruling |
 |---|---|
 | Proportional block members | Arata Ran and Jyurou Nishihara hold proportional block seats, and the committee can still select them for a single-member district |
-| Rivals | A bank of rivals rises and falls in strength during the term, in districts and in proportional blocks. Their names and parties are not ruled yet |
+| Rivals | A bank of rivals rises and falls in strength during the term, in districts and in proportional blocks. Five for each protagonist. Cameron named the parties (below); Claude drafts the names |
 | Senkyokā Drive | The name of the campaign van's drive through the district (it was called Hand It Out) |
+| Drive length | Each site is half an hour, and a drive rounds up to a whole hour: 1 hour is 2 sites, 2 hours is 4, 3 hours is 6. Each district has two areas of each length |
+| Seats | The district is won by beating the strongest rival. A list seat needs a place in the top three of the six. These replace the fixed lines of 55 and 40 |
+| Defunct parties | A few candidates still put the name of a party without seats to theirs: usually weak, rarely a threat |
+| Pledges | The party names one; the player picks up to two more from bills not yet passed |
+| The freeze | During the 12 campaign days no level built around a bill can start |
+| The debate | Midway through the campaign, against the strongest rival of the day |
+
+| Protagonist | The five rivals' parties |
+|---|---|
+| Kenshin Sako | Butsutou, Yezo Heritage Party, Keizaijiyuutou, Country Initiative, Liberal Democratic Monarchist Prosperity Party |
+| Haru Yashi | Yezo Heritage Party, Keizaijiyuutou, Country Initiative, Socialist Party, People's Democratic Hope Party |
+| Arata Ran | Frontier Party, Country Initiative, Butsutou, Yezo Heritage Party, Historical Revivalists |
+| Jyurou Nishihara | Butsutou, Frontier Party, Keizaijiyuutou, Yezo Heritage Party, Global Fraternity Association |

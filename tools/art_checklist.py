@@ -181,6 +181,12 @@ def main():
     # Decision! scenes (2026-11-21): one row each with its own picture(s), the shared picture for its office (the fallback when it
     # has none of its own) and its speakers' portraits. A scene with no picture of its own and no shared picture shows the event's
     # Image cell, then a labelled placeholder.
+    def shared(office, usual):
+        # An office may have several shared pictures (DEC_PLACE_CAPITOL_1, _2): the first drawn one stands for them.
+        if office in cities:
+            return cities[office]
+        return next((usual + s for s in ("", "_1", "_2") if drawn("background", usual + s + ".png")), usual)
+
     scenes = load("decision_scenes")
     scene_section = ["## Decision scenes", "",
                      "| Scene | Event | Own picture(s) | Shared office picture | Speakers |", "|---|---|---|---|---|"]
@@ -189,7 +195,7 @@ def main():
     for scene in scenes:
         own = [p for p in (scene.get("scene_picture") or [])]
         own_cell = ", ".join(f"{p} {'✓' if drawn('background', p + '.png') else '☐'}" for p in own) or "none named"
-        place = cities.get(str(scene.get("office")), "DEC_PLACE_" + str(scene.get("office") or "").upper())
+        place = shared(str(scene.get("office")), "DEC_PLACE_" + str(scene.get("office") or "").upper())
         place_cell = f"{place} {'✓' if drawn('background', place + '.png') else '☐'}"
         speakers = []
         for who in (scene.get("speaker"), scene.get("second_speaker")):

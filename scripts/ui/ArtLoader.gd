@@ -96,6 +96,17 @@ static func background(stage_id: String) -> Texture2D:
 	return _load(background_path(stage_id), stage_id)
 
 
+## The drawn pictures a Decision! scene may wear when it names none of its own: DEC_PLACE_CAPITOL, and _1, _2 and so on
+## (Cameron drew two for each office, 2026-12-26). One is picked each time.
+static func shared_office_pictures(office: String) -> PackedStringArray:
+	var found := PackedStringArray()
+	var base := "DEC_PLACE_" + office.to_upper()
+	for suffix: String in ["", "_1", "_2", "_3", "_4"]:
+		if ResourceLoader.exists(folder("background") + base + suffix + ".png"):
+			found.append(base + suffix)
+	return found
+
+
 ## The file background() actually resolves to, or "" for none — split out
 ## the same reason character_path() is, so PlaceholderArt's "is this a
 ## placeholder?" check sees the same cosmetic-aware answer background()

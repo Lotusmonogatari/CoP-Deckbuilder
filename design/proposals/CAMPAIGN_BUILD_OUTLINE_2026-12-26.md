@@ -1,6 +1,6 @@
 # The campaign and the street: build outline
 
-2026-12-26 · written by Claude · **a draft for Cameron; nothing in phases 1 to 6 is built until he says go.** Sources: the content team's five campaign proposals, the drive note (then called Hand It Out), the street games package, and Cameron's answers of 2026-12-26.
+2026-12-26 · written by Claude · **a draft for Cameron; Cameron said go for all phases on 2026-12-26.** Sources: the content team's five campaign proposals, the drive note (then called Hand It Out), the street games package, and Cameron's answers of 2026-12-26.
 
 ## Executive summary
 
@@ -49,8 +49,8 @@ Four simulated runs of 165 weeks (`tools/strategy_playtest.gd`, `PLAYTEST_CAMPAI
 
 | Suggested number (Cameron's to decide) | Now | Suggested |
 |---|---|---|
-| Campaign fund for the full 10 points (Election War Chest Target) | 25,000,000 | 2,500,000 |
-| The van (Campaign Van Tier 0 Cost) | 500,000 | 200,000 |
+| Campaign fund for the full 10 points (Election War Chest Target) | 2,500,000 (was 25,000,000) | Done |
+| The van (Campaign Van Tier 0 Cost) | 200,000 (was 500,000) | Done |
 | The two upgrades | 1,500,000 and 3,000,000 | Decide when the drive can be played |
 
 ## Phase 1: The Count, with rivals
@@ -99,12 +99,15 @@ An area starts at 25, and the areas not visited cool by 1 a day. Phases 2 to 4 a
 
 ## Phase 3: Senkyokā Drive
 
-| Drives in each district | Sites | Hours | Open |
+| Areas in each district | Hours | Sites in a drive | Van needed |
 |---|---|---|---|
-| Four long areas | Six (a tier 0 van reaches four) | 2 | Weekdays |
-| Two short areas | Three | 1 | Weekdays and weekends |
+| Two short | 1 | 2 | Any |
+| Two medium | 2 | 4 | Any |
+| Two long | 3 | 6 | Tier 1 or 2 |
 
+- Each area keeps the team's six sites. A short drive visits two of them, the ones not seen for longest, so a second visit is a new street.
 - A weekend day has 4 hours, so a short drive and a speech both fit.
+- One drive and one stand a day during the campaign; one stand a day, and no drives, the rest of the year.
 - The countdown and the honking follow the drive note. A setting in Administration doubles the countdown.
 - The draft areas, sites and people were checked against the workbook of 2026-12-26: every ID is free and every person, gift and site matches.
 
@@ -115,13 +118,19 @@ An area starts at 25, and the areas not visited cool by 1 a day. Phases 2 to 4 a
 - **The Host Remembers** is offered every few months from 2019. Halls stay 10 turns.
 - **Favors** are already spent in the game, to answer accusations, so a favor used on the road is one fewer there.
 
-## Three questions before phase 1
+## Answered (Cameron, 2026-12-26)
 
-| # | Question | Recommendation |
+| # | Question | Answer |
 |---|---|---|
-| 1 | Who are the 20 rivals? Names and parties are canon | New people named by Cameron. "Candidate A" to "Candidate E" until then |
-| 2 | Do the seat rules above (beat the strongest rival; top three of six for the list) replace 55 and 40? | Yes |
-| 3 | Short drives at 1 hour and long ones at 2? | Yes. The draft had every drive at 1 hour |
+| 1 | Who are the 20 rivals? | He named the parties; Claude drafts the names |
+| 2 | Do the seat rules above replace 55 and 40? | Yes |
+| 3 | How long is a drive? | Half an hour a site, rounded up: 2, 4 or 6 sites for 1, 2 or 3 hours |
+| 4 | The van's tier | Which drives it can do, and how much it carries |
+| 5 | Small and defunct parties | Usually 30 to 40, rarely as high as 55 |
+| 6 | Pledges | The party names one, the player picks up to two from bills not yet passed |
+| 7 | The freeze | Levels built around a bill close; the rest stay open |
+| 8 | The debate | Against the strongest rival that day; a clear win costs that rival strength |
+| 9 | Arrows in Streetside Speech | For groups the staff know or the player has met; a question mark for the others |
 
 ## Art
 
