@@ -239,7 +239,7 @@ func show_debate() -> void:
 	var found := RunDebate.material(GameState)
 	if str(found["kind"]) != "none":
 		body.append(UiKit.line(_material_text(found), "SmallLabel"))
-	body.append(UiKit.line(Text.say("debate.terms_result"), "SmallLabel"))
+	body.append(UiKit.line(Text.say("debate.terms_result", {"count": Levers.whole("debate_no_show_momentum")}), "SmallLabel"))
 	_after = func() -> void: _on_begin_hall.call(RunDebate.level(GameState))
 	CampaignLook.begin()
 	_card.open_card({"tag": Text.say("debate.tag"), "title": Text.say("debate.level_name", words), "body": body}, Text.say("debate.go"), Text.say("hall.later"))

@@ -253,6 +253,8 @@ static func count_config(look: Dictionary, record: Dictionary) -> Dictionary:
 	sum.set_meta("count_step", true)
 	if int(record.get("extra", 0)) != 0:
 		sum.add_child(_line(Text.say("count.extra", {"points": signed(int(record["extra"]))})))
+	if int(record.get("no_show", 0)) != 0:
+		sum.add_child(_line(Text.say("count.no_show", {"points": signed(int(record["no_show"]))})))
 	sum.add_child(_line(Text.say("count.sum", _sum_values(record))))
 	var ordered: Array = record["order"]
 	for i in ordered.size():

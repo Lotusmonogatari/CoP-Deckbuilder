@@ -2,7 +2,7 @@ class_name RunDebate
 extends RefCounted
 ## The campaign's one debate (Say It to Their Face, 2026-12-26, Cameron): from the middle day of the campaign, in the TV Debate room, against whoever is
 ## the strongest rival that day. A moderator names a suit each turn; the rival opens with something from the player's own record. It gives Momentum from
-## -3 to +3, and a clear win costs the rival some strength. Staying away changes nothing.
+## -3 to +3, and a clear win costs the rival some strength. Staying away after the invitation costs a little on Election Day.
 ## `gs.street.debate` keeps {cycle, rival, suits, told, held, margin, turns_left, result}.
 
 const STAGE := "ST06"
@@ -31,6 +31,15 @@ static func is_on(gs: Node) -> bool:
 		debate.clear()
 		debate.merge({"cycle": str(cycle["id"]), "rival": strongest(gs), "told": false, "held": false})
 	return not bool(debate["held"]) and not str(debate["rival"]).is_empty()
+
+
+## The Momentum an empty chair costs on Election Day (0 or below): the player was invited and never went. Somebody who was never told loses nothing.
+static func no_show(gs: Node, cycle: Dictionary, on_day: int = -1) -> int:
+	var debate := _part(gs)
+	var day := on_day if on_day >= 0 else RunCampaign.campaign_today(gs)
+	if day < int(cycle["day"]) or str(debate.get("cycle", "")) != str(cycle["id"]) or not bool(debate["told"]) or bool(debate["held"]):
+		return 0
+	return -Levers.whole("debate_no_show_momentum")
 
 
 static func strongest(gs: Node) -> String:

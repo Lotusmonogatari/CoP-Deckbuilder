@@ -136,3 +136,15 @@ func test_the_result_moves_momentum_and_a_big_win_costs_the_rival() -> void:
 	assert_almost_eq(float(GameState.rivals["strength"][rival]), float(RunRivals.row(rival)["usual"]) - Levers.num("debate_rival_loss"), 0.01)
 	assert_false(RunDebate.is_on(GameState), "one debate a campaign")
 	assert_true(bool(RunDebate.take_result(GameState)["big"]))
+
+
+func test_an_empty_chair_costs_momentum_only_when_the_player_was_invited() -> void:
+	_open_debate()
+	var cycle := ElectionCycle.normalized(DataDB.election_cycles)[0] as Dictionary
+	var night := int(cycle["day"])
+	assert_eq(int(RunStreet.count(GameState, cycle, night)["no_show"]), 0, "nobody told the player")
+	GameState.street["debate"]["told"] = true
+	assert_eq(int(RunStreet.count(GameState, cycle)["no_show"]), 0, "there is still time to go")
+	assert_eq(int(RunStreet.count(GameState, cycle, night)["no_show"]), -Levers.whole("debate_no_show_momentum"))
+	GameState.street["debate"]["held"] = true
+	assert_eq(int(RunStreet.count(GameState, cycle, night)["no_show"]), 0, "and somebody who went pays nothing for it")

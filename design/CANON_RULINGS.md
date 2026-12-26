@@ -442,6 +442,8 @@ A donor group is a group of businesses that gains from a law passed when an alig
 | Pledges | The party names one; the player picks up to two more from bills not yet passed |
 | The freeze | During the 12 campaign days no level built around a bill can start |
 | The debate | Midway through the campaign, against the strongest rival of the day |
+| Staying away from the debate | Costs 1 Momentum on Election Day |
+| Van upgrades | 600,000円 and 1,200,000円 |
 
 | Protagonist | The five rivals' parties |
 |---|---|

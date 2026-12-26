@@ -109,10 +109,11 @@ The dues limit (`dues_limit_cap_percent` of the Funds cap: 90,000円 at the star
 
 Balance and Rules rows whose key is named in no catalog row's Amount, Caps, Inputs, Source or Difficulty (a warning, not a failure). 81 presentation levers (images, scrolling, cue timing, colours and the like) are left out of this list.
 
-358 levers in 85 groups (by the first word of the key):
+471 levers in 98 groups (by the first word of the key):
 
 - **accusation** (1): `accusation_triggers`
 - **amendment** (4): `amendment_carried_organization_move`, `amendment_law_effect`, `amendment_reaction`, `amendment_tabled_organization_move`
+- **area** (4): `area_warmth_cool`, `area_warmth_cooling`, `area_warmth_hot`, `area_warmth_warm`
 - **audience** (1): `audience_scale_largest_bonus`
 - **audio** (1): `audio_default_volume`
 - **awareness** (2): `awareness_gaffe_roll_delta`, `awareness_maximum`
@@ -121,35 +122,41 @@ Balance and Rules rows whose key is named in no catalog row's Amount, Caps, Inpu
 - **blunder** (3): `blunder_cancel_xp_tier_1`, `blunder_cancel_xp_tier_2`, `blunder_cancelled_chance_factor`
 - **brief** (2): `brief_standard_energy`, `brief_standard_hand`
 - **calendar** (1): `calendar_eras`
-- **campaign** (21): `campaign_announcer_district_bonus`, `campaign_announcer_voters_bonus`, `campaign_fundraise_yield`, `campaign_fundraiser_multiplier_tier_0`, `campaign_fundraiser_multiplier_tier_1`, `campaign_fundraiser_multiplier_tier_2`, `campaign_moments_per_week_late`, `campaign_organizer_letters_bonus`, `campaign_organizer_mailings_national`, `campaign_staff_hire_capital`, `campaign_staff_hire_yen`, `campaign_van_tier_0_cost`, `campaign_van_tier_1_cost`, `campaign_van_tier_2_cost`, `campaign_banner_parties`, `campaign_banner_spare_party`, `campaign_committee_org`, `campaign_office_open_date`, `campaign_skin`, `campaign_van_speech_penalty_orgs`, `campaign_van_voters_org`
+- **campaign** (25): `campaign_announcer_district_bonus`, `campaign_announcer_voters_bonus`, `campaign_area_warmth_fundraise`, `campaign_area_warmth_letters`, `campaign_area_warmth_mailings`, `campaign_area_warmth_van`, `campaign_fundraise_yield`, `campaign_fundraiser_multiplier_tier_0`, `campaign_fundraiser_multiplier_tier_1`, `campaign_fundraiser_multiplier_tier_2`, `campaign_moments_per_week_late`, `campaign_organizer_letters_bonus`, `campaign_organizer_mailings_national`, `campaign_staff_hire_capital`, `campaign_staff_hire_yen`, `campaign_van_tier_0_cost`, `campaign_van_tier_1_cost`, `campaign_van_tier_2_cost`, `campaign_banner_parties`, `campaign_banner_spare_party`, `campaign_committee_org`, `campaign_office_open_date`, `campaign_skin`, `campaign_van_speech_penalty_orgs`, `campaign_van_voters_org`
 - **cap** (9): `cap_call_finance_min_standing`, `cap_call_finance_standing`, `cap_call_finance_xp`, `cap_call_finance_yen`, `cap_call_min_support`, `cap_call_party_support`, `cap_call_xp`, `cap_call_yen`, `cap_call_finance_org`
 - **card** (2): `card_sound_low_max`, `card_sound_mid_max`
 - **city** (1): `city_battle_figures`
 - **claim** (1): `claim_repeat_weeks`
 - **colleague** (2): `colleague_lend_reward_scandal`, `colleague_lend_segment`
+- **count** (1): `count_list_places`
 - **credibility** (1): `credibility_debit_recovery_percent`
 - **custom** (1): `custom_law_scale_percent`
+- **debate** (19): `debate_big_margin`, `debate_clear_margin`, `debate_ignored_rise`, `debate_line_rise_high`, `debate_line_rise_low`, `debate_no_show_momentum`, `debate_player_start`, `debate_rival_attack_high`, `debate_rival_attack_low`, `debate_rival_gain_high`, `debate_rival_gain_low`, `debate_rival_guard_high`, `debate_rival_guard_low`, `debate_rival_loss`, `debate_rival_strength_step`, `debate_rival_weakest`, `debate_suit_bonus`, `debate_turns`, `debate_moderator_suits`
 - **decay** (1): `decay_interval`
 - **decision** (2): `decision_speaker_height_one_speaker`, `decision_speaker_height_two_speakers`
 - **default** (2): `default_intent_pattern`, `default_ui_style`
 - **difficulty** (14): `difficulty_harder_dues_holiday_weeks`, `difficulty_harder_election_fall_per_week`, `difficulty_harder_election_gain_per_week_mustering`, `difficulty_harder_gaffe_limit`, `difficulty_harder_opponent_start`, `difficulty_harder_promise_broken_standing`, `difficulty_harder_promise_deadline_percent`, `difficulty_relaxed_dues_holiday_weeks`, `difficulty_relaxed_election_fall_per_week`, `difficulty_relaxed_election_gain_per_week_mustering`, `difficulty_relaxed_gaffe_limit`, `difficulty_relaxed_opponent_start`, `difficulty_relaxed_promise_broken_standing`, `difficulty_relaxed_promise_deadline_percent`
 - **discard** (1): `discard_hand_end_of_turn`
 - **draft** (1): `draft_bill_extra_visit_xp_cost`
+- **drive** (6): `drive_first_van_hours`, `drive_honk_seconds`, `drive_megaphone_noise`, `drive_quiet_limit`, `drive_seconds_per_visitor`, `drive_sites_per_hour`
 - **election** (10): `election_max_constituency_support`, `election_max_district_awareness`, `election_max_experience`, `election_max_national_awareness`, `election_max_organizations`, `election_max_party_backing`, `election_max_record`, `election_max_war_chest`, `election_organization_standing`, `election_overdue_party_share_factor`
 - **evening** (1): `evening_travel_xp_cap`
 - **event** (1): `event_default_cooldown_hours`
 - **events** (1): `events_coming_up_days`
 - **exhaustion** (2): `exhaustion_energy_lost`, `exhaustion_overtime_hours`
 - **guard** (1): `guard_cap`
+- **hall** (12): `hall_area_warmth`, `hall_every_days`, `hall_first_after_days`, `hall_hostile_moves`, `hall_hostile_pay_percent`, `hall_laws_recalled`, `hall_mustering_every_days`, `hall_open_days`, `hall_player_start`, `hall_support_most`, `hall_support_per_law`, `hall_turns`
 - **hand** (1): `hand_card_overlap_percent`
 - **hosted** (12): `hosted_awareness_divisor`, `hosted_awareness_max`, `hosted_awareness_min`, `hosted_bad_evening_net`, `hosted_event_own_organization_guest_percent`, `hosted_event_promise_subjects_shown`, `hosted_event_vote_promise_reaction`, `hosted_good_evening_net`, `hosted_org_standing_cap`, `hosted_patron_weight`, `hosted_promises_shown`, `hosted_roster_size`
 - **keep** (1): `keep_in_touch_step_xp`
+- **last** (4): `last_call_bills`, `last_call_bills_shown`, `last_call_kept_percent`, `last_call_warning_days`
 - **late** (3): `late_level_moves_caucus_percent`, `late_level_moves_press_room_percent`, `late_level_moves_survival_room_percent`
 - **law** (2): `law_lean_party_tier_fail_delta`, `law_lean_party_tier_pass_delta`
 - **lean** (1): `lean_topic_party_support_delta`
 - **lobbyist** (1): `lobbyist_flip_seats`
 - **look** (2): `look_hold_fingers`, `look_hold_seconds`
 - **mentoring** (1): `mentoring_cost_multiplier`
+- **momentum** (5): `momentum_cold`, `momentum_cool`, `momentum_hot`, `momentum_limit`, `momentum_warm`
 - **mp** (8): `mp_visit_briefing_staff_rank`, `mp_visit_committee_member_percent`, `mp_visit_medium_points`, `mp_visit_questions`, `mp_visit_rapport_start_per_point`, `mp_visit_seats_won`, `mp_visit_strong_points`, `mp_visit_weak_points`
 - **open** (1): `open_card_collection`
 - **opponent** (2): `opponent_can_win_by_threshold`, `opponent_engine`
@@ -157,7 +164,10 @@ Balance and Rules rows whose key is named in no catalog row's Amount, Caps, Inpu
 - **party** (2): `party_dues_hq_organization`, `party_dues_selection_organization`
 - **pass** (1): `pass_energy_penalty`
 - **patron** (32): `patron_ally_fail_standing`, `patron_ally_pass_standing`, `patron_amend_reward_percent`, `patron_default_margin`, `patron_default_yes_floor`, `patron_fail_standing`, `patron_favor_decline_cost`, `patron_favor_pass_standing`, `patron_favor_rival_penalty`, `patron_favor_threshold`, `patron_flagship_decline_cost`, `patron_flagship_default_yes_floor`, `patron_flagship_discount_after_failed_favor`, `patron_flagship_pass_standing`, `patron_flagship_rival_penalty`, `patron_flagship_threshold`, `patron_free_backing_units`, `patron_request_tries`, `patron_requests_waiting_at_once`, `patron_rival_fail_standing`, `patron_visit_friend_a`, `patron_visit_friend_b`, `patron_visit_friend_c`, `patron_visit_friend_d`, `patron_visit_patron_a`, `patron_visit_patron_b`, `patron_visit_patron_c`, `patron_visit_patron_d`, `patron_visit_rival_a`, `patron_visit_rival_b`, `patron_visit_rival_c`, `patron_visit_rival_d`
+- **pavement** (6): `pavement_cards`, `pavement_extra_walk_offs`, `pavement_group_kin`, `pavement_group_match`, `pavement_least_crowd_percent`, `pavement_staff_seconds`
 - **pep** (1): `pep_talk_cost_multiplier`
+- **pledge** (3): `pledge_broken_momentum`, `pledge_kept_momentum`, `pledge_warmth_per_room`
+- **pledges** (1): `pledges_by_player`
 - **poll** (6): `poll_every_weeks_building`, `poll_every_weeks_late`, `poll_margin_building`, `poll_margin_campaign`, `poll_margin_final`, `poll_margin_mustering`
 - **press** (3): `press_flash_seconds`, `press_flash_strength`, `press_answer_timer`
 - **promise** (8): `promise_default_deadline_hours`, `promise_donation_highest`, `promise_donation_lowest`, `promise_donation_standing`, `promise_donation_step`, `promise_expired_multiplier`, `promise_press_scene_delay`, `promise_visit_scene_delay`
@@ -166,6 +176,7 @@ Balance and Rules rows whose key is named in no catalog row's Amount, Caps, Inpu
 - **research** (2): `research_assistant_briefing_hours`, `research_assistant_briefing_xp`
 - **resign** (4): `resign_confirm_hold_seconds`, `resign_constituency_support_below`, `resign_party_support_below`, `resign_reputation_below`
 - **rhetoric** (1): `rhetoric_training_hours_per_tier`
+- **rival** (8): `rival_law_push`, `rival_move_limit`, `rival_move_limit_late`, `rival_noise`, `rival_pull`, `rival_tide`, `rival_tide_weeks_longest`, `rival_tide_weeks_shortest`
 - **rooms** (1): `rooms_without_visitors`
 - **rumor** (3): `rumor_answer_xp_tier_1`, `rumor_answer_xp_tier_2`, `rumor_penalty_staff_loyalty`
 - **scandal** (5): `scandal_answer_credibility`, `scandal_answer_xp_tier_0`, `scandal_answer_xp_tier_1`, `scandal_answer_xp_tier_2`, `scandal_penalty_staff_loyalty`
@@ -173,10 +184,12 @@ Balance and Rules rows whose key is named in no catalog row's Amount, Caps, Inpu
 - **segment** (2): `segment_suit_use_target`, `segment_suit_use_weeks`
 - **selection** (6): `selection_threshold_list`, `selection_threshold_safety_net`, `selection_threshold_smd`, `selection_weight_alignment`, `selection_weight_influence`, `selection_weight_strength`
 - **special** (3): `special_effects_audience_majority_share`, `special_effects_audience_step_share`, `special_level_delay`
+- **speech** (9): `speech_early_bonus`, `speech_end_front`, `speech_end_middle`, `speech_front_places`, `speech_gifts`, `speech_hand`, `speech_late_closer_for_one`, `speech_leave_warmth`, `speech_row_places`
 - **staff** (49): `staff_delegate_fair_gain_percent`, `staff_delegate_hours_percent`, `staff_delegate_loyalty`, `staff_fire_ally_standing`, `staff_gift_dislike_loyalty`, `staff_gift_like_loyalty`, `staff_gift_neutral_loyalty`, `staff_loyalty_affinity_pivot`, `staff_loyalty_affinity_points_step`, `staff_loyalty_affinity_step`, `staff_loyalty_after_rank_loss`, `staff_loyalty_devoted_from`, `staff_loyalty_quit_at`, `staff_loyalty_rank_loss_below`, `staff_loyalty_rank_pride`, `staff_loyalty_restless_below`, `staff_loyalty_restless_boost_percent`, `staff_loyalty_tenure_cap`, `staff_loyalty_tenure_weeks_per_point`, `staff_loyalty_weekly_gain_cap`, `staff_loyalty_weekly_loss_cap`, `staff_office_box_slots`, `staff_quit_ally_standing`, `staff_quit_reputation`, `staff_raise_pay_loyalty`, `staff_severance_share`, `staff_slots_item_number`, `staff_tasks_cap_awareness`, `staff_tasks_cap_funds`, `staff_tasks_cap_meta`, `staff_tasks_cap_standing`, `staff_tasks_cap_xp`, `staff_tasks_fit_loyalty`, `staff_tasks_full_streak_days`, `staff_tasks_full_streak_loyalty`, `staff_tasks_healthy_loyalty`, `staff_tasks_healthy_minimum_percent`, `staff_tasks_hours_per_tier`, `staff_tasks_idle_loyalty`, `staff_tasks_rank_bonus_percent`, `staff_tasks_time_off_loyalty`, `staff_tasks_time_off_unused_loyalty`, `staff_tasks_week_loyalty_cap`, `staff_thank_in_public_hours`, `staff_thank_in_public_loyalty`, `staff_thank_in_public_minimum_reputation`, `staff_delegation_phrases`, `staff_task_committee_marker`, `staff_task_official_prefixes`
 - **stage** (1): `stage_title_scale`
 - **stance** (6): `stance_flip_abandoned_penalty`, `stance_flip_party_support_away`, `stance_flip_party_support_toward`, `stance_flip_recovery_percent`, `stance_other_side_please_percent`, `stance_win_drift`
 - **start** (1): `start_office`
+- **street** (31): `street_area_gain_divisor`, `street_area_gain_max`, `street_area_gain_min`, `street_awareness_max`, `street_dear_gift_yen`, `street_grade_medium`, `street_grade_strong`, `street_grade_weak`, `street_heard_per_awareness`, `street_load_gifts_on_foot`, `street_load_gifts_per_fundraiser`, `street_load_gifts_per_tier`, `street_load_kinds_on_foot`, `street_load_posters_on_foot`, `street_load_posters_per_tier`, `street_load_tissues_on_foot`, `street_load_tissues_per_tier`, `street_offpeak_percent`, `street_offseason_max`, `street_offseason_warmth`, `street_organizer_orgs_per_rank`, `street_poster_disliked_below`, `street_poster_liked_from`, `street_questions_remembered`, `street_standing_cap`, `street_walker_percent`, `street_warmers_cold`, `street_warmers_mild`, `street_warmth_disliked`, `street_warmth_fine`, `street_warmth_liked`
 - **supermajority** (1): `supermajority_percent_of_house`
 - **talk** (2): `talk_bills_per_day`, `talk_topics_per_day`
 - **text** (1): `text_fit_minimum_font_size`

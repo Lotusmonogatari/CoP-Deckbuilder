@@ -121,18 +121,20 @@ static func extra_momentum(gs: Node) -> int:
 	return int(gs.street.get("extra", 0))
 
 
-static func momentum(gs: Node, on_day: int = -1) -> int:
-	return AreaWarmth.momentum(areas(gs).map(func(a: Dictionary) -> float: return warmth(gs, str(a["area_id"]), on_day)), extra_momentum(gs))
+static func momentum(gs: Node, on_day: int = -1, no_show: int = 0) -> int:
+	return AreaWarmth.momentum(areas(gs).map(func(a: Dictionary) -> float: return warmth(gs, str(a["area_id"]), on_day)), extra_momentum(gs) + no_show)
 
 
 ## What Election Day would decide if it were today (or on `on_day`): the ElectionOutcome record, with the areas as they report on the night.
 static func count(gs: Node, cycle: Dictionary, on_day: int = -1) -> Dictionary:
 	open_cycle(gs, cycle)
-	var record := ElectionOutcome.resolve(str(cycle["id"]), RunCampaign.selection_of(gs, str(cycle["id"])), gs.election_strength, momentum(gs, on_day), RunRivals.standing(gs))
+	var no_show := RunDebate.no_show(gs, cycle, on_day)
+	var record := ElectionOutcome.resolve(str(cycle["id"]), RunCampaign.selection_of(gs, str(cycle["id"])), gs.election_strength, momentum(gs, on_day, no_show), RunRivals.standing(gs))
 	record["areas"] = areas(gs).map(func(a: Dictionary) -> Dictionary:
 		var id := str(a["area_id"])
 		var band := AreaWarmth.band(warmth(gs, id, on_day))
 		var why := main_cause(gs, id)
 		return {"id": id, "band": band, "points": AreaWarmth.points(band), "cause": str(why["cause"]), "times": int(why["times"])})
 	record["extra"] = extra_momentum(gs)
+	record["no_show"] = no_show
 	return record

@@ -374,8 +374,8 @@
   "campaign_van_speech_district": 2,
   "campaign_van_speech_penalty": 2,
   "campaign_van_tier_0_cost": 200000,
-  "campaign_van_tier_1_cost": 1500000,
-  "campaign_van_tier_2_cost": 3000000,
+  "campaign_van_tier_1_cost": 600000,
+  "campaign_van_tier_2_cost": 1200000,
   "campaign_staff_hire_capital": 150,
   "campaign_staff_hire_yen": 300000,
   "campaign_fundraiser_multiplier_tier_0": 2,
@@ -636,5 +636,6 @@
   "debate_rival_gain_high": 8,
   "debate_rival_guard_low": 1,
   "debate_rival_guard_high": 3,
+  "debate_no_show_momentum": 1,
   "xp_tiers": {}
 }

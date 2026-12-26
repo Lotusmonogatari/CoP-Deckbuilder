@@ -4913,6 +4913,7 @@ The other five cities of "City looks abroad", built like Tokyo: the same facts, 
 
 - **Pledges:** the party names a bill and the player may add two; each warms an area, and all are judged at the next election (+1 kept, -2 broken).
 - **The debate:** one evening from the middle of the campaign against the strongest rival, five turns, with a moderator who names a suit each turn. Worth -3 to +3 Momentum; a clear win costs the rival 3 strength.
+- **An empty chair costs 1 Momentum** on Election Day, and the invitation says so. **Van upgrades** cost 600,000円 and 1,200,000円 (were 1,500,000円 and 3,000,000円). Both are Cameron's answers.
 - **Rivals tab:** three suit columns, which decide the card art and lines of a rival in the debate. The twenty rivals have no portraits yet.
 - **How to Play** has six new pages about the campaign, and the Election Strength page says what it decides.
 - **Rule for the debate:** the moderator asks only for Earnest, Emotional, Appeal or Data Driven, and only for suits in the player's deck (Rules tab, `debate_moderator_suits`).
