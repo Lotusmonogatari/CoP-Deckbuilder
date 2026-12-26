@@ -32,3 +32,7 @@ addons/gut/temp/
 # Created locally when a background sub-agent runs in an isolated worktree;
 # never repo content.
 .claude/
+
+# The two largest full fonts of the city looks: tools/build_city_fonts.py fetches them when they are missing.
+tools/fonts/city/ShipporiMinchoB1-*.full.ttf
+tools/fonts/city/NotoSerifSC.full.ttf

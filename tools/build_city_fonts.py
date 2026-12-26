@@ -9,12 +9,15 @@ A city's look brings its own title and text fonts. Two things are done to each b
     also keeps the characters of the cities' Japanese and Chinese place names).
 Whatever a font still lacks falls back to the game's existing fonts (UiStyleTheme.face).
 
-All are under the SIL Open Font License (assets/fonts/city/OFL-*.txt); none of these reserves its name.
-The full fonts live in tools/fonts/city/ (not shipped).
+All are under the SIL Open Font License (assets/fonts/city/OFL-*.txt), which allows commercial use. Two of them reserve their names
+(Playfair Display, Righteous): a changed copy may not carry the name, so theirs are cut under names of our own (RENAMED).
+The full fonts live in tools/fonts/city/ (not shipped); one that is not there is fetched from Google Fonts' own repository. The two
+largest are not kept in Git (.gitignore).
 
     python3 tools/build_city_fonts.py
 """
 import json
+import urllib.request
 from pathlib import Path
 
 from fontTools import subset
@@ -81,6 +84,45 @@ def add_long_vowels(font: TTFont) -> list:
     return added
 
 
+SOURCE = "https://raw.githubusercontent.com/google/fonts/main/ofl/"
+# What is cut: the shipped name, the full font it comes from, where that is fetched from, its weight, whether it draws signs too, and
+# the family name it ships under when its own is reserved.
+CUTS = [
+    ("ZenKakuGothicNew-Medium", "ZenKakuGothicNew-Medium", "zenkakugothicnew/ZenKakuGothicNew-Medium.ttf", None, False, None),
+    ("ZenKakuGothicNew-Bold", "ZenKakuGothicNew-Bold", "zenkakugothicnew/ZenKakuGothicNew-Bold.ttf", None, False, None),
+    ("ZenMaruGothic-Bold", "ZenMaruGothic-Bold", "zenmarugothic/ZenMaruGothic-Bold.ttf", None, True, None),
+    ("TiltNeon", "TiltNeon", "tiltneon/TiltNeon%5BXROT,YROT%5D.ttf", None, False, None),
+    ("ShipporiMinchoB1-Medium", "ShipporiMinchoB1-Medium", "shipporiminchob1/ShipporiMinchoB1-Medium.ttf", None, False, None),
+    ("ShipporiMinchoB1-Bold", "ShipporiMinchoB1-Bold", "shipporiminchob1/ShipporiMinchoB1-Bold.ttf", None, False, None),
+    ("Cinzel-Bold", "Cinzel", "cinzel/Cinzel%5Bwght%5D.ttf", {"wght": 700}, False, None),
+    ("CityEngraved-Black", "PlayfairDisplaySC-Black", "playfairdisplaysc/PlayfairDisplaySC-Black.ttf", None, False, "City Engraved"),
+    ("Bungee", "Bungee", "bungee/Bungee-Regular.ttf", None, False, None),
+    ("NotoSerifSC-Black", "NotoSerifSC", "notoserifsc/NotoSerifSC%5Bwght%5D.ttf", {"wght": 900}, True, None),
+    ("NotoSerifSC-Bold", "NotoSerifSC", "notoserifsc/NotoSerifSC%5Bwght%5D.ttf", {"wght": 700}, False, None),
+    ("CityShophouse", "Righteous", "righteous/Righteous-Regular.ttf", None, False, "City Shophouse"),
+]
+
+
+def full_font(name: str, address: str) -> TTFont:
+    path = FULL / (name + ".full.ttf")
+    if not path.exists():
+        print("fetching", name)
+        path.write_bytes(urllib.request.urlopen(SOURCE + address, timeout=120).read())
+    return TTFont(path)
+
+
+def rename(font: TTFont, family: str) -> None:
+    """Takes a reserved name off a changed font (the licence asks for it); the copyright line and the licence stay."""
+    file_name = family.replace(" ", "")
+    for record in list(font["name"].names):
+        if record.nameID in (1, 4, 16):
+            record.string = family
+        elif record.nameID in (3, 6):
+            record.string = file_name
+        elif record.nameID in (7, 17, 18, 21, 22):
+            font["name"].names.remove(record)
+
+
 def sign_characters() -> str:
     """The Japanese and Chinese on the cities' signs: every place and city name abroad."""
     out = set()
@@ -89,14 +131,21 @@ def sign_characters() -> str:
     for venue in json.loads((ROOT / "data/venues.json").read_text(encoding="utf-8")):
         if venue.get("zone") in zones:
             out.update(venue.get("name_jp") or "")
-    for row in regions:
-        out.update(row.get("city_sign") or "")
+    for row in json.loads((ROOT / "data/ui_styles.json").read_text(encoding="utf-8")):
+        if str(row.get("style", "")).startswith("city_") and row.get("token") == "sign" and row.get("group") == "art":
+            out.update(row.get("value") or "")
     return "".join(sorted(out))
+
+
+# A font of small capitals whose joined "fi" is still a small letter ("BRIEfiNG HALL"): it is cut without its joined letters.
+NO_JOINED_LETTERS = ["CityEngraved-Black"]
 
 
 def cut(font: TTFont, text: str, out: Path) -> None:
     options = subset.Options()
     options.layout_features = ["kern", "liga", "mark", "mkmk", "ccmp", "palt"]
+    if out.stem in NO_JOINED_LETTERS:
+        options.layout_features.remove("liga")
     options.hinting = False
     options.notdef_outline = True
     options.name_IDs = [0, 1, 2, 3, 4, 5, 6, 13, 14]
@@ -109,14 +158,21 @@ def cut(font: TTFont, text: str, out: Path) -> None:
 
 def main() -> None:
     signs = sign_characters()
-    for name, text in [("ZenKakuGothicNew-Medium", LATIN), ("ZenKakuGothicNew-Bold", LATIN), ("ZenMaruGothic-Bold", LATIN + signs), ("TiltNeon", LATIN)]:
-        font = TTFont(FULL / (name + ".full.ttf"))
+    for out_name, full_name, address, weight, has_signs, family in CUTS:
+        font = full_font(full_name, address)
+        text = LATIN + (signs if has_signs else "")
         if "fvar" in font:
-            font = instancer.instantiateVariableFont(font, {axis.axisTag: axis.defaultValue for axis in font["fvar"].axes})
+            # Only the letters that ship are worth instancing: a whole Chinese font takes minutes.
+            smaller = subset.Subsetter(subset.Options(layout_features=["*"], notdef_outline=True))
+            smaller.populate(text=text)
+            smaller.subset(font)
+            font = instancer.instantiateVariableFont(font, {axis.axisTag: (weight or {}).get(axis.axisTag, axis.defaultValue) for axis in font["fvar"].axes})
         added = add_long_vowels(font)
-        out = OUT / (name + ".ttf")
+        if family:
+            rename(font, family)
+        out = OUT / (out_name + ".ttf")
         cut(font, text, out)
-        print("%-26s %4d KB   long vowels drawn: %s" % (out.name, out.stat().st_size // 1024, "".join(added) or "already had them"))
+        print("%-28s %4d KB   long vowels drawn: %s" % (out.name, out.stat().st_size // 1024, "".join(added) or "already had them"))
 
 
 if __name__ == "__main__":
