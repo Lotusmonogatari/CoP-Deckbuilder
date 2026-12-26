@@ -309,8 +309,10 @@ static func _apply_stage_rewards(gs: Node, stage: Dictionary, outcome: String, s
 	# 2026-09-22 workbook: xp_reward was renamed win_delta_xp.
 	if outcome == LevelRunner.WON or outcome == LevelRunner.LOST:
 		var side := "win" if outcome == LevelRunner.WON else "loss"
-		gs._cause = Text.say("record.cause_stage_win" if side == "win" else "record.cause_stage_loss",
-			{"stage": str(stage.get("name_en", ""))})
+		var named := {"stage": str(stage.get("name_en", ""))}
+		gs._cause = Text.say("record.cause_stage_win", named) if side == "win" else Text.say("record.cause_stage_loss", named)
+		if LevelBriefing.kind_of(stage) != LevelBriefing.KIND_DEBATE:
+			gs._cause = Text.say("record.cause_meeting", named)
 		var paid_stage := stage
 		# Campaign Pressure: a win pays more or less Funds and XP.
 		if side == "win" and gs.difficulty != Difficulty.STANDARD:

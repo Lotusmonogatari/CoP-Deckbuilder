@@ -202,7 +202,7 @@ func test_practising_talking_points_costs_an_hour_and_10000_yen_and_adds_to_the_
 	assert_eq(RunCalendar.work_hours_left(GameState), 39)
 	assert_eq(int(GameState.meta["Funds"]), 40000, "10,000円 spent")
 	assert_eq(int(GameState.pending_stage_bonuses.get("GAFFE_CAP", 0)), 1, "+1 to the gaffe limit for the next stage")
-	assert_eq(done["effects"], ["Gaffe limit in your next stage +1"])
+	assert_eq(done["effects"], [Text.say("venue.effect_gaffe_limit", {"delta": "+1"})])
 	assert_false(bool(RunVenues.do_activity(GameState, "VA16")["ok"]), "once a day")
 
 
@@ -214,7 +214,7 @@ func test_working_on_speech_timing_costs_20000_yen_and_an_hour_and_adds_a_turn_t
 	assert_eq(RunCalendar.work_hours_left(GameState), 39)
 	assert_eq(int(GameState.meta["Funds"]), 30000, "20,000円 spent")
 	assert_eq(int(GameState.pending_stage_bonuses.get("TURNS", 0)), 1, "+1 turn for the next stage")
-	assert_eq(done["effects"], ["Turns in your next stage +1"])
+	assert_eq(done["effects"], [Text.say("venue.effect_turns", {"delta": "+1"})])
 	GameState.meta["Funds"] = 19999
 	_next_day()
 	assert_eq(RunVenues.activity_refusal(GameState, "VA17"), Text.say("venue.refuse_funds"), "too little Funds is refused with the reason")

@@ -1495,6 +1495,7 @@ func _play_card_now(card_id: String, discards: Array) -> void:
 		card_id, str(_stage.get("stage_id", "")), engine.state.turn, applied,
 		_bill_id(), _lean(), str(engine.turn_question().get("reply_kind", "")), str(engine.turn_question().get("theme", "")),
 		GameState.player_lines_said)
+	cue["text"] = _for_this_room(str(cue["text"]))
 	var did := BattleNarration.player_move(
 		result, _stage, engine.state, acting_opponent_name)
 	var me := str(DataDB.player.get("name_en", ""))
@@ -1572,6 +1573,7 @@ func _on_end_turn() -> void:
 	var move_cue := OpponentCues.for_move(
 		acting_opponent, str(opponent_result.get("verb", "")),
 		str(_stage.get("stage_id", "")), engine.state.turn, -1.0, -1.0, _bill_id())
+	move_cue["text"] = _for_this_room(str(move_cue["text"]))
 	var has_cue := not str(move_cue["text"]).is_empty()
 
 	var bout: Dictionary = result.get("bout_won", {})
@@ -1585,6 +1587,11 @@ func _on_end_turn() -> void:
 			_save_checkpoint()
 		_announce_next_opponent(bout)
 		_announce_question()
+
+
+## A line written for a crowd, as it is said in a small room (PrivateWording; 2026-12-26, Cameron).
+func _for_this_room(line: String) -> String:
+	return PrivateWording.fit(line, DataDB.private_wordings) if PrivateWording.is_private(_stage, str(DataDB.get_rule("private_room_types", ""))) else line
 
 
 ## The turn's news that is not the opponent's doing: a pass and what it cost,

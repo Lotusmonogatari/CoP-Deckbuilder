@@ -19,9 +19,9 @@ func test_no_row_says_win_all() -> void:
 	for key: String in _briefing_rows():
 		var text: String = str(_briefing_rows()[key]).to_lower()
 		assert_false(text.contains("win all"), "%s says 'win all': %s" % [key, text])
-		assert_false(text.contains("whole level"), "%s says 'whole level': %s" % [key, text])
+		assert_false(text.contains("whole gauntlet"), "%s says 'whole gauntlet': %s" % [key, text])
 
 
 func test_the_bonus_is_paid_when_you_win_the_level() -> void:
 	var say := Text.say("briefing.how_it_pays").to_lower()
-	assert_true(say.contains("win the level"), "how it pays: " + say)
+	assert_true(say.contains("win the gauntlet"), "how it pays: " + say)

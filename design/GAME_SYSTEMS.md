@@ -16,8 +16,9 @@ The player never sees internal names. Documents and code use these pairs:
 | Backing | modifier (`Mxx`) | A purchasable boost an organization offers once its standing is high enough |
 | Legislative Work | the statute book (`StatuteBook.gd`, `statute_book`) | Every bill voted on and what it did |
 | Aye / Nay / Abstain | Yes / No / Abstain (engine) | |
-| Level | module in old docs | An ordered chain of stages |
-| Stage / room | `STxx` | One screen's worth of play |
+| Gauntlet; Expedition in a city abroad | level (`LVxx`), module in old docs | An ordered chain of stages |
+| Arena (a card fight), Meeting (Office Hours, visit, trade), Vote | stage, room (`STxx`) | One screen's worth of play. `LevelBriefing.stops_of` counts them; a small room (Rules `private_room_types`) has no crowd, so lines said there go through the Private Wordings tab (`PrivateWording.gd`) |
+| Gravitas | influence (`floor_vote.influence_*`) | The power to sway other parties in a Floor Vote |
 | Hours | game calendar hours (`calendar`), and the hidden clock `time_units` | See section 3 |
 | Training Session | Rhetoric Training, `card_tier` shop items | The only way new cards arrive. A session takes **one hour per tier** (Balance `Rhetoric Training: Hours Per Tier`), taken when it begins and refused with a reason when the week has no time; a coupon session takes the hours too |
 | Political Pressure | `difficulty`: relaxed / standard / harder | Chosen at New Game |

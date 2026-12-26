@@ -107,8 +107,11 @@ static func bottom_bar(view: Dictionary, look: Dictionary, on_back: Callable, on
 	var go := Button.new()
 	go.name = "Confirm"
 	var hours := int(view.get("hours", 0))
-	var go_text := Text.say("briefing.go_in_hours_up_to", {"count": hours}) if bool(view.get("hours_up_to", false)) \
-		else Text.say("briefing.go_in_hours", {"count": hours})
+	var go_text := ""
+	if bool(view.get("opens_with_arena", false)):
+		go_text = Text.say("briefing.enter_hours_up_to", {"count": hours}) if bool(view.get("hours_up_to", false)) else Text.say("briefing.enter_hours", {"count": hours})
+	else:
+		go_text = Text.say("briefing.go_in_hours_up_to", {"count": hours}) if bool(view.get("hours_up_to", false)) else Text.say("briefing.go_in_hours", {"count": hours})
 	go.text = go_text if can_go else refusal
 	go.disabled = not can_go
 	go.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -173,8 +176,7 @@ static func _title_row(view: Dictionary, look: Dictionary) -> Control:
 		# Barlow Condensed's line is tall for a title that wraps.
 		title.add_theme_constant_override("line_spacing", -int(LevelBriefingStyles.len_px(5.0)))
 	text.add_child(title)
-	var rooms := int(view.get("room_count", 0))
-	var meta := _label(Text.say("briefing.meta", {"tier": int(view.get("tier", 0)), "count": rooms}),
+	var meta := _label(Text.say("briefing.meta", {"tier": int(view.get("tier", 0)), "stops": stops_line(view.get("stops", {}))}),
 		LevelBriefingStyles.SIZE_SMALL + 1.0, muted, false)
 	meta.name = "Meta"
 	text.add_child(meta)
@@ -308,6 +310,18 @@ static func _week(view: Dictionary, look: Dictionary) -> Control:
 
 
 # --- the totals card ------------------------------------------------------------------------
+
+## "4 arenas, 1 meeting, 1 vote", leaving out what there is none of.
+static func stops_line(stops: Dictionary) -> String:
+	var parts: Array[String] = []
+	if int(stops.get("arenas", 0)) > 0:
+		parts.append(Text.say("briefing.count_arenas", {"count": int(stops["arenas"])}))
+	if int(stops.get("meetings", 0)) > 0:
+		parts.append(Text.say("briefing.count_meetings", {"count": int(stops["meetings"])}))
+	if int(stops.get("votes", 0)) > 0:
+		parts.append(Text.say("briefing.count_votes", {"count": int(stops["votes"])}))
+	return ", ".join(parts)
+
 
 ## "If you win every room": one tile for each of the meters the rooms or the bonus pay, a big total with the bonus in small
 ## type, and the note about when rooms and the bonus pay. A level with no rewards set says so instead.

@@ -75,7 +75,7 @@ You are the sole programmer on a solo-developer mobile game. The designer (Camer
 | The campaign (2026-12-26) | `election_cycles`, `rivals` (five for each protagonist), `drive_areas`, `drive_sites`, `site_kinds`, `street_questions`, `times_of_day`, `weather_seasons`, `weather_effects` |
 | Bills and laws | `floor_votes` (bills and party positions), `law_effects`, `vote_influence_cues`, `bill_components`, `patron_bills`, `bill_level_templates`, `visit_questions`, `visit_answers`, `trade_questions`, `lobbyist_lines` |
 | Week and events | `events`, `decision_scenes`, `event_choices`, `event_options`, `hosted_events`, `reaction_lines`, `shop` (items), `cosmetic_packages`, `office_notices`, `office_ticker`, `transition_cast`, `transition_backgrounds`, `transition_dialogue` |
-| Text and presentation | `strings` (**every sentence**), `how_to_play`, `lists`, `art`, `sounds` |
+| Text and presentation | `strings` (**every sentence**), `private_wordings` (what a line for a crowd becomes in a small room), `how_to_play`, `lists`, `art`, `sounds` |
 | Hand-written (the exporter never overwrites) | `art`, `sounds`, `staff_names`, `level_opponent_overrides`, `level_visitor_overrides`, `playtest_level`, `playtest_cards`, `test_starts` (where a test build can begin a run); each carries its own `_README`. (`rules`, `booster_standing` and `party_standing` moved into workbook tabs on 2026-11-16: the exporter writes them) |
 
 **Data rules**
@@ -118,7 +118,7 @@ Full text and enforcement in `design/INFORMATION_STANDARDS.md`.
 
 1. Say what a choice costs and gives **before** it is made, and what it did **after**.
 2. A button the player cannot press shows **why**.
-3. **One idea, one name**: the terms are fixed (Constituency support, Reputation, Funds in 円, Party support, organization, backing, Aye/Nay, Legislative Work, threshold, level and stage, Staff Rank); no internal IDs, romaji or code words on screen.
+3. **One idea, one name**: the terms are fixed (Constituency support, Reputation, Funds in 円, Party support, organization, backing, Aye/Nay, Legislative Work, threshold, gauntlet (an expedition abroad), arena for a card fight and meeting for the rest, gravitas for swaying votes, Staff Rank); no internal IDs, romaji or code words on screen.
 4. **No character mentions the machinery** (levels, stages, turns, energy, numbers); enforced by `test_spoken_no_game_terms.gd`.
 5. **Choices are honest**: sincere options of similar length, costs charged as promised, no option the only thoughtful one.
 6. English first, Japanese only as a muted accent beside it; American spelling; dates YY.MM.DD; thousands commas.
@@ -297,3 +297,4 @@ How the code is organised (autoloads, the rules-versus-screens split, the battle
 - The street games: Streetside Speech, Hitting the Pavement and Senkyokā Drive, with weather, times of day, sites and a box of gifts (2026-12-26, Cameron; branch `claude/clever-goodall-aagrc8`)
 - Last Call, the campaign freeze on bills, and halls where the host recalls how you voted (2026-12-26, Cameron; branch `claude/clever-goodall-aagrc8`)
 - Pledges, and the debate against the strongest rival with a moderator (2026-12-26, Cameron; branch `claude/clever-goodall-aagrc8`)
+- Arena language: arenas, meetings, gauntlets, expeditions abroad and gravitas; no crowd in small rooms (Private Wordings tab) (2026-12-26, Cameron; branch `claude/clever-goodall-aagrc8`)

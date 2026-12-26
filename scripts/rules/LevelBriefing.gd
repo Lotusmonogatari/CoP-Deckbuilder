@@ -16,6 +16,7 @@ extends RefCounted
 ##   level_id, title, tier (int), hours (total, hidden rooms and built-in travel included), hours_up_to (a room plays only on a condition, so the hours are a ceiling), room_count (shown rooms),
 ##   travel_hours (the built-in trips' hours, 0 for most levels), travel_trips, travel_mode (the mode id they are priced at),
 ##   travel_options ([ { mode, hours, owned, enough } ]: the ways to pay for the trips, for the briefing's row),
+##   stops { arenas, meetings, votes } (the shown rooms by kind), opens_with_arena (the first stop is a card fight),
 ##   lists_rooms (false for a level with one shown room: totals only),
 ##   anything_set (false when no shown room and no bonus has a reward),
 ##   purpose { text, speaker } ({} when the level has none; speaker "" is narration),
@@ -93,6 +94,8 @@ static func build(level: Dictionary, tier: String, base_balance: Dictionary, con
 		"travel_mode": str(context.get("travel_mode", "")),
 		"travel_options": context.get("travel_options", []),
 		"room_count": shown.size(),
+		"stops": stops_of(rooms),
+		"opens_with_arena": not stages.is_empty() and kind_of(stages[0]) == KIND_DEBATE,
 		"lists_rooms": BriefingSummary.lists_stages(shown),
 		"anything_set": any_reward,
 		"purpose": purpose_of(context.get("purpose", {})),
@@ -106,6 +109,15 @@ static func build(level: Dictionary, tier: String, base_balance: Dictionary, con
 		"refusal": str(context.get("refusal", "")),
 		"location": str(context.get("location", "")),
 	}
+
+
+## How many of the shown rooms are arenas (card fights), meetings (Office Hours, visits, trades) and votes (2026-12-26, Cameron: a meeting is
+## not an arena).
+static func stops_of(rooms: Array) -> Dictionary:
+	var out := {"arenas": 0, "meetings": 0, "votes": 0}
+	for room: Dictionary in rooms:
+		out["arenas" if str(room["kind"]) == KIND_DEBATE else ("votes" if str(room["kind"]) == KIND_VOTE else "meetings")] += 1
+	return out
 
 
 ## True unless the Stages tab's "Reveal In Briefing" cell is explicitly No. Blank (null) keeps every room

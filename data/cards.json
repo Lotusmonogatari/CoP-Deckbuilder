@@ -476,7 +476,7 @@
   },
   {
     "card_id": "C11",
-    "name_en": "Work the Room First",
+    "name_en": "Work the Crowd First",
     "name_jp": "事前に話を通す",
     "romaji": "Jizen ni Hanashi o Tōsu",
     "suit": "Appeal",
@@ -776,7 +776,7 @@
   },
   {
     "card_id": "C34",
-    "name_en": "Bring the Room to Its Feet",
+    "name_en": "Bring the Arena to Its Feet",
     "name_jp": "満場を沸かせる",
     "romaji": "Manjō o Wakaseru",
     "suit": "Emotional",
@@ -1326,7 +1326,7 @@
   },
   {
     "card_id": "C53",
-    "name_en": "Tell the Room What It Wants",
+    "name_en": "Tell the Crowd What It Wants",
     "name_jp": "相手によって話を変える",
     "romaji": "Aite ni Yotte Hanashi o Kaeru",
     "suit": "Duplicitous",

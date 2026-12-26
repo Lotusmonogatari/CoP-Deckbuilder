@@ -30,6 +30,7 @@ var _phrase: Phrase = null
 
 func _ready() -> void:
 	_phrase = Phrase.new(DataDB.strings)
+	_phrase.is_abroad = func() -> bool: return RunTrips.is_abroad(GameState)
 	for topic: Dictionary in DataDB.topics.values():
 		_phrase.more_without_the.append(str(topic.get("bill_name", topic.get("name", ""))))
 

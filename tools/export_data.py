@@ -1741,6 +1741,11 @@ SHEETS = {
             ("Speech New People", "speech_new", "int"), ("Hours", "hours", "int"),
         ],
     },
+    # What a line said for a crowd becomes in a small room (2026-12-26); which rooms are small is the Rules row private_room_types.
+    "Private Wordings": {
+        "out": "private_wordings.json", "key": "wording_id", "id_pattern": r"^PW\d+$", "optional_sheet": True, "optional": ["Note"],
+        "columns": [("Wording ID", "wording_id", "id"), ("In Public", "public", "str"), ("In A Private Room", "private", "str"), ("Note", "note", "str")],
+    },
     "Weather by Season": {
         "out": "weather_seasons.json", "key": "row_id", "id_pattern": r"^WX\d+$", "optional_sheet": True,
         "columns": [

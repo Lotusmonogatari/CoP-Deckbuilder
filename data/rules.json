@@ -563,5 +563,11 @@
     "options": "suits separated by semicolons",
     "question": "Which suits the moderator of the campaign's debate may ask for. Only those the player's deck holds are asked; with none of them, any suit it holds.",
     "notes": "The campaign (2026-12-26)."
+  },
+  "private_room_types": {
+    "value": "Lobbyist Meeting;Whip Meeting;Colleague Meeting;Policy Study;Party Steering Committee;Candidate Selection",
+    "options": "Stage Types separated by semicolons",
+    "question": "In which rooms is there no crowd? Lines said there use the Private Wordings tab.",
+    "notes": "Arena language (2026-12-26). Cameron."
   }
 }

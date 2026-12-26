@@ -405,3 +405,5 @@ Cameron approved removing superseded papers (and, later that day, the unreferenc
 | 23 old remote branches | Not files or rows: ask Cameron separately |
 
 **New candidates (nothing deleted):** Text rows `assign.office_has_it`, `assign.outcome_nothing`, `dayreport.attention_hint`, `dayreport.tasks_heading`, `staff.mentoring_body`, `stage.tag_listen`, `stage.tag_perform`, `trim.done`; the sealed look in `CodexViews.closed_scroll` with `codex.sealed`.
+
+**2026-12-26, nothing deleted:** Text row `briefing.meta.one` (the briefing now counts arenas, meetings and votes with rows of their own).

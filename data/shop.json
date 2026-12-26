@@ -2,7 +2,7 @@
   {
     "item_id": "SH01",
     "name": "Commission Policy Research",
-    "description": "Spend Funds to raise your standing with one randomly chosen Party Bodies organization. Once per Office visit; available again after your next level, won or lost.",
+    "description": "Spend Funds to raise your standing with one randomly chosen Party Bodies organization. Once per Office visit; available again after your next gauntlet, won or lost.",
     "cost_xp": 0,
     "cost_yen": 12000,
     "bonus_condition_1": "Policy Research Assistant is Rank 1: +1 to the selected Party Bodies booster group.",
@@ -61,7 +61,7 @@
   {
     "item_id": "SH02",
     "name": "Commission Press Engagement",
-    "description": "Spend Funds to raise your standing with one randomly chosen National organization. Once per Office visit; available again after your next level, won or lost.",
+    "description": "Spend Funds to raise your standing with one randomly chosen National organization. Once per Office visit; available again after your next gauntlet, won or lost.",
     "cost_xp": 0,
     "cost_yen": 24000,
     "bonus_condition_1": "Media Spokesperson is Rank 1: +2 to the selected National booster group.",
@@ -120,7 +120,7 @@
   {
     "item_id": "SH03",
     "name": "Commission District Engagement",
-    "description": "Spend Funds to raise your standing with one randomly chosen Constituency organization. Once per Office visit; available again after your next level, won or lost.",
+    "description": "Spend Funds to raise your standing with one randomly chosen Constituency organization. Once per Office visit; available again after your next gauntlet, won or lost.",
     "cost_xp": 0,
     "cost_yen": 24000,
     "bonus_condition_1": "District Representative is Rank 1: +2 to the selected Constituency booster group.",
@@ -179,7 +179,7 @@
   {
     "item_id": "SH04",
     "name": "“ね3” Coffee",
-    "description": "One-use item. +1 energy for your next stage, or the rest of this one if used mid-stage.",
+    "description": "One-use item. +1 energy for your next arena, or the rest of this one if used mid-fight.",
     "cost_xp": 0,
     "cost_yen": 10000,
     "bonus_condition_1": null,
@@ -238,7 +238,7 @@
   {
     "item_id": "SH05",
     "name": "“ミレニ姫” Tea",
-    "description": "One-use item. +1 to the gaffe limit for your next stage, or the rest of this one if used mid-stage.",
+    "description": "One-use item. +1 to the gaffe limit for your next arena, or the rest of this one if used mid-fight.",
     "cost_xp": 0,
     "cost_yen": 10000,
     "bonus_condition_1": null,
@@ -297,7 +297,7 @@
   {
     "item_id": "SH06",
     "name": "Paperwork Automation",
-    "description": "One-use item. +1 card drawn for your next stage, or the rest of this one if used mid-stage.",
+    "description": "One-use item. +1 card drawn for your next arena, or the rest of this one if used mid-fight.",
     "cost_xp": 0,
     "cost_yen": 10000,
     "bonus_condition_1": null,
@@ -356,7 +356,7 @@
   {
     "item_id": "SH07",
     "name": "Wristwatch",
-    "description": "One-use item. +1 turn for your next stage, or the rest of this one if used mid-stage.",
+    "description": "One-use item. +1 turn for your next arena, or the rest of this one if used mid-fight.",
     "cost_xp": 0,
     "cost_yen": 10000,
     "bonus_condition_1": null,
@@ -415,7 +415,7 @@
   {
     "item_id": "SH08",
     "name": "Personalized Dear Colleague Letter",
-    "description": "One-use item. +1 guard for your next stage, or the rest of this one if used mid-stage.",
+    "description": "One-use item. +1 guard for your next arena, or the rest of this one if used mid-fight.",
     "cost_xp": 0,
     "cost_yen": 10000,
     "bonus_condition_1": null,
@@ -744,10 +744,10 @@
   {
     "item_id": "SH14",
     "name": "Commission a Speech Trainer",
-    "description": "One-use item. Lasts for the whole of your next level: +1 card drawn.",
+    "description": "One-use item. Lasts for the whole of your next gauntlet: +1 card drawn.",
     "cost_xp": 50,
     "cost_yen": 0,
-    "bonus_condition_1": "Stackable up to +2 total per level; each additional stack costs another 50 PC.",
+    "bonus_condition_1": "Stackable up to +2 total per gauntlet; each additional stack costs another 50 PC.",
     "bonus_condition_2": null,
     "grants": [
       {
@@ -803,10 +803,10 @@
   {
     "item_id": "SH15",
     "name": "Kaiju-Sized “ね3” Coffee",
-    "description": "One-use item. Lasts for the whole of your next level: +1 energy. On the Staff Assignments screen, placed in the Office box, it adds 1 hour to every staff member's working day today.",
+    "description": "One-use item. Lasts for the whole of your next gauntlet: +1 energy. On the Staff Assignments screen, placed in the Office box, it adds 1 hour to every staff member's working day today.",
     "cost_xp": 60,
     "cost_yen": 0,
-    "bonus_condition_1": "Stackable up to +3 total per level; each additional stack costs another 60 PC.",
+    "bonus_condition_1": "Stackable up to +3 total per gauntlet; each additional stack costs another 60 PC.",
     "bonus_condition_2": null,
     "grants": [
       {
@@ -862,10 +862,10 @@
   {
     "item_id": "SH16",
     "name": "Automated Dear Colleague Letters",
-    "description": "One-use item. Lasts for the whole of your next level: +1 guard.",
+    "description": "One-use item. Lasts for the whole of your next gauntlet: +1 guard.",
     "cost_xp": 70,
     "cost_yen": 0,
-    "bonus_condition_1": "Stackable up to +5 total per level; each additional stack costs another 70 PC.",
+    "bonus_condition_1": "Stackable up to +5 total per gauntlet; each additional stack costs another 70 PC.",
     "bonus_condition_2": null,
     "grants": [
       {
@@ -921,10 +921,10 @@
   {
     "item_id": "SH17",
     "name": "Kaiju-Sized “ミレニ姫” Tea",
-    "description": "One-use item. Lasts for the whole of your next level: +1 to the gaffe limit. On the Staff Assignments screen, placed in the Office box, it adds 1 hour to every staff member's working day today.",
+    "description": "One-use item. Lasts for the whole of your next gauntlet: +1 to the gaffe limit. On the Staff Assignments screen, placed in the Office box, it adds 1 hour to every staff member's working day today.",
     "cost_xp": 80,
     "cost_yen": 0,
-    "bonus_condition_1": "Stackable up to +5 total per level; each additional stack costs another 80 PC.",
+    "bonus_condition_1": "Stackable up to +5 total per gauntlet; each additional stack costs another 80 PC.",
     "bonus_condition_2": null,
     "grants": [
       {
@@ -980,10 +980,10 @@
   {
     "item_id": "SH18",
     "name": "AI-Powered Clock",
-    "description": "One-use item. Lasts for the whole of your next level: +1 turn on the stage clock.",
+    "description": "One-use item. Lasts for the whole of your next gauntlet: +1 turn in every arena.",
     "cost_xp": 100,
     "cost_yen": 0,
-    "bonus_condition_1": "Stackable up to +3 total per level; each additional stack costs another 100 PC.",
+    "bonus_condition_1": "Stackable up to +3 total per gauntlet; each additional stack costs another 100 PC.",
     "bonus_condition_2": null,
     "grants": [
       {
@@ -1211,7 +1211,7 @@
   {
     "item_id": "SH22",
     "name": "Attacking Op-Ed",
-    "description": "Run a sharp op-ed against a National organization of your choice. Lowers their standing with you. Usable only in the Office, never during a stage.",
+    "description": "Run a sharp op-ed against a National organization of your choice. Lowers their standing with you. Usable only in the Office, never in the arena.",
     "cost_xp": 10,
     "cost_yen": 10000,
     "bonus_condition_1": "-3 standing with the chosen National organization.",
@@ -1270,7 +1270,7 @@
   {
     "item_id": "SH23",
     "name": "Leak a Memo",
-    "description": "Leak a damaging internal memo about a Constituency organization of your choice. Lowers their standing with you. Usable only in the Office, never during a stage.",
+    "description": "Leak a damaging internal memo about a Constituency organization of your choice. Lowers their standing with you. Usable only in the Office, never in the arena.",
     "cost_xp": 100,
     "cost_yen": 0,
     "bonus_condition_1": "-4 standing with the chosen Constituency organization.",
@@ -1329,7 +1329,7 @@
   {
     "item_id": "SH24",
     "name": "Public Rebuke",
-    "description": "Publicly rebuke one of your own party bodies. Lowers their standing with you. Usable only in the Office. Once per level.",
+    "description": "Publicly rebuke one of your own party bodies. Lowers their standing with you. Usable only in the Office. Once per gauntlet.",
     "cost_xp": 30,
     "cost_yen": 0,
     "bonus_condition_1": "-5 standing with the chosen party body.",
@@ -2347,7 +2347,7 @@
   {
     "item_id": "SH42",
     "name": "Paid Train Ticket",
-    "description": "A paid seat on the express, used for a trip or a mixed level's travel instead of the rail pass. The hours are the same. The Commuter Committee notices when a member pays their own fare: +1 standing with it on every use.",
+    "description": "A paid seat on the express, used for a trip or a mixed gauntlet's travel instead of the rail pass. The hours are the same. The Commuter Committee notices when a member pays their own fare: +1 standing with it on every use.",
     "cost_xp": 0,
     "cost_yen": 10000,
     "bonus_condition_1": null,

@@ -149,7 +149,7 @@ func _activities(office: Node) -> void:
 	_expect(shelves != null and not shelves.disabled, "Browse the Shelves is built now: it opens the Codex")
 	_expect(venue.find_child("DeskTab", true, false) == null and venue.find_child("CodexTab", true, false) == null, "the Library has no separate Codex tab: Browse the Shelves is the way in")
 	var card_text := _texts(venue.find_child("ActivityCard_VA14", true, false))
-	_expect(card_text.contains("Costs 2 h") and card_text.contains("Energy in your next stage +1") and card_text.contains("1 of 1 left today"),
+	_expect(card_text.contains("Costs 2 h") and card_text.contains(Text.say("venue.effect_energy", {"delta": "+1"})) and card_text.contains("1 of 1 left today"),
 		"the Nap says its cost, its gift and its limit before it is done (%s)" % card_text.replace("\n", " | "))
 	var hours := RunCalendar.work_hours_left(GameState)
 	(venue.find_child("Activity_VA14", true, false) as Button).pressed.emit()

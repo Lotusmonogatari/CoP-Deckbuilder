@@ -8,7 +8,7 @@
       "SG03"
     ],
     "trigger_min_pct": 0.65,
-    "effect": "+10 PC after successful completion of a level.",
+    "effect": "+10 PC after successful completion of a gauntlet.",
     "reputation_cost": 10,
     "jiban_cost": 0,
     "funds_cost": 0,
@@ -33,7 +33,7 @@
       "SG04"
     ],
     "trigger_min_pct": 0.65,
-    "effect": "Funds +1,500円 after successful completion of a level.",
+    "effect": "Funds +1,500円 after successful completion of a gauntlet.",
     "reputation_cost": 10,
     "jiban_cost": 0,
     "funds_cost": 0,
@@ -108,7 +108,7 @@
       "BO10"
     ],
     "trigger_min_pct": 15.0,
-    "effect": "Funds +8,000円 after successful completion of a level.",
+    "effect": "Funds +8,000円 after successful completion of a gauntlet.",
     "reputation_cost": 5,
     "jiban_cost": 5,
     "funds_cost": 0,
@@ -133,7 +133,7 @@
       "BO09"
     ],
     "trigger_min_pct": 20.0,
-    "effect": "+45 PC after successful completion of a level.",
+    "effect": "+45 PC after successful completion of a gauntlet.",
     "reputation_cost": 5,
     "jiban_cost": 0,
     "funds_cost": 0,
@@ -208,7 +208,7 @@
       "SG02"
     ],
     "trigger_min_pct": 0.6,
-    "effect": "+5 Party support after successful completion of a level.",
+    "effect": "+5 Party support after successful completion of a gauntlet.",
     "reputation_cost": 0,
     "jiban_cost": 10,
     "funds_cost": 0,
@@ -233,7 +233,7 @@
       "BO01"
     ],
     "trigger_min_pct": 20.0,
-    "effect": "+2 Constituency support after successful completion of a level.",
+    "effect": "+2 Constituency support after successful completion of a gauntlet.",
     "reputation_cost": 5,
     "jiban_cost": 0,
     "funds_cost": 0,
@@ -308,7 +308,7 @@
       "BO07"
     ],
     "trigger_min_pct": 25.0,
-    "effect": "Funds +15,000円 after successful completion of a level.",
+    "effect": "Funds +15,000円 after successful completion of a gauntlet.",
     "reputation_cost": 5,
     "jiban_cost": 0,
     "funds_cost": 0,
@@ -358,7 +358,7 @@
       "BO02"
     ],
     "trigger_min_pct": 30.0,
-    "effect": "+3 Party support after successful completion of a level.",
+    "effect": "+3 Party support after successful completion of a gauntlet.",
     "reputation_cost": 0,
     "jiban_cost": 15,
     "funds_cost": 0,
@@ -383,7 +383,7 @@
       "BO03"
     ],
     "trigger_min_pct": 15.0,
-    "effect": "+2 Constituency support after successful completion of a level.",
+    "effect": "+2 Constituency support after successful completion of a gauntlet.",
     "reputation_cost": 0,
     "jiban_cost": 0,
     "funds_cost": 5000,
@@ -433,7 +433,7 @@
       "BO05"
     ],
     "trigger_min_pct": 20.0,
-    "effect": "Funds +20,000円 after successful completion of a level.",
+    "effect": "Funds +20,000円 after successful completion of a gauntlet.",
     "reputation_cost": 10,
     "jiban_cost": 0,
     "funds_cost": 0,
@@ -633,7 +633,7 @@
       "BO13"
     ],
     "trigger_min_pct": 15.0,
-    "effect": "Funds +12,000円 after successful completion of a level.",
+    "effect": "Funds +12,000円 after successful completion of a gauntlet.",
     "reputation_cost": 5,
     "jiban_cost": 0,
     "funds_cost": 0,
@@ -683,7 +683,7 @@
       "BO15"
     ],
     "trigger_min_pct": 20.0,
-    "effect": "Funds +10,000円 and +15 PC after successful completion of a level.",
+    "effect": "Funds +10,000円 and +15 PC after successful completion of a gauntlet.",
     "reputation_cost": 10,
     "jiban_cost": 10,
     "funds_cost": 0,
@@ -758,7 +758,7 @@
       "BO20"
     ],
     "trigger_min_pct": 15.0,
-    "effect": "+2 Constituency support after successful completion of a level.",
+    "effect": "+2 Constituency support after successful completion of a gauntlet.",
     "reputation_cost": 5,
     "jiban_cost": 0,
     "funds_cost": 0,
@@ -858,7 +858,7 @@
       "BO24"
     ],
     "trigger_min_pct": 30.0,
-    "effect": "Funds +25,000円 after successful completion of a level.",
+    "effect": "Funds +25,000円 after successful completion of a gauntlet.",
     "reputation_cost": 15,
     "jiban_cost": 0,
     "funds_cost": 0,
@@ -983,7 +983,7 @@
       "BO29"
     ],
     "trigger_min_pct": 15.0,
-    "effect": "+30 PC after successful completion of a level.",
+    "effect": "+30 PC after successful completion of a gauntlet.",
     "reputation_cost": 5,
     "jiban_cost": 0,
     "funds_cost": 0,
@@ -1058,7 +1058,7 @@
       "BO18"
     ],
     "trigger_min_pct": 25.0,
-    "effect": "+3 Constituency support after successful completion of a level.",
+    "effect": "+3 Constituency support after successful completion of a gauntlet.",
     "reputation_cost": 10,
     "jiban_cost": 0,
     "funds_cost": 0,
@@ -1108,7 +1108,7 @@
       "BO32"
     ],
     "trigger_min_pct": 15.0,
-    "effect": "+5 Party support each time your influence turns a bill your party backs from failing to passing.",
+    "effect": "+5 Party support each time your gravitas turns a bill your party backs from failing to passing.",
     "reputation_cost": 10,
     "jiban_cost": 0,
     "funds_cost": 0,
@@ -1133,7 +1133,7 @@
       "BO07"
     ],
     "trigger_min_pct": 15.0,
-    "effect": "+1 Constituency support after successful completion of a level.",
+    "effect": "+1 Constituency support after successful completion of a gauntlet.",
     "reputation_cost": 0,
     "jiban_cost": 5,
     "funds_cost": 0,
@@ -1158,7 +1158,7 @@
       "BO23"
     ],
     "trigger_min_pct": 20.0,
-    "effect": "Funds +12,000円 after successful completion of a level.",
+    "effect": "Funds +12,000円 after successful completion of a gauntlet.",
     "reputation_cost": 5,
     "jiban_cost": 0,
     "funds_cost": 0,
@@ -1183,7 +1183,7 @@
       "BO30"
     ],
     "trigger_min_pct": 15.0,
-    "effect": "+1 Constituency support after successful completion of a level.",
+    "effect": "+1 Constituency support after successful completion of a gauntlet.",
     "reputation_cost": 0,
     "jiban_cost": 5,
     "funds_cost": 0,
@@ -1208,7 +1208,7 @@
       "BO06"
     ],
     "trigger_min_pct": 15.0,
-    "effect": "+1 Constituency support after successful completion of a level.",
+    "effect": "+1 Constituency support after successful completion of a gauntlet.",
     "reputation_cost": 0,
     "jiban_cost": 5,
     "funds_cost": 0,
@@ -1233,7 +1233,7 @@
       "BO14"
     ],
     "trigger_min_pct": 15.0,
-    "effect": "+1 Constituency support after successful completion of a level.",
+    "effect": "+1 Constituency support after successful completion of a gauntlet.",
     "reputation_cost": 0,
     "jiban_cost": 5,
     "funds_cost": 0,
@@ -1258,7 +1258,7 @@
       "BO22"
     ],
     "trigger_min_pct": 20.0,
-    "effect": "+25 PC after successful completion of a level.",
+    "effect": "+25 PC after successful completion of a gauntlet.",
     "reputation_cost": 5,
     "jiban_cost": 0,
     "funds_cost": 0,
@@ -1283,7 +1283,7 @@
       "BO15"
     ],
     "trigger_min_pct": 20.0,
-    "effect": "+1 Party support after successful completion of a level.",
+    "effect": "+1 Party support after successful completion of a gauntlet.",
     "reputation_cost": 0,
     "jiban_cost": 5,
     "funds_cost": 0,
@@ -1308,7 +1308,7 @@
       "BO28"
     ],
     "trigger_min_pct": 20.0,
-    "effect": "+20 PC after successful completion of a level.",
+    "effect": "+20 PC after successful completion of a gauntlet.",
     "reputation_cost": 5,
     "jiban_cost": 0,
     "funds_cost": 0,

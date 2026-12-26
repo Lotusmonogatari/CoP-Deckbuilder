@@ -245,7 +245,7 @@ func _show_done() -> void:
 	_outcome_body.text = Text.say("visit.done_body", {
 		"name": str(_visit.get("member_name", "")),
 		"rapport": ("%+d" % rapport), "bonus": ("%+d" % bonus)})
-	_outcome_close.text = Text.say("outcome.next_stage")
+	_outcome_close.text = OutcomePresenter.next_stop_label()
 	_outcome_panel.show()
 
 

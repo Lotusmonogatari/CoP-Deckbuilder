@@ -122,5 +122,5 @@ func test_the_guide_explains_the_two_offices() -> void:
 		if not by_id.has(id):
 			continue
 		var entry: Dictionary = by_id[id]
-		assert_eq(str(entry.get("group", "")), "Between Levels", "%s sits with the week and events entries" % id)
+		assert_eq(str(entry.get("group", "")), str((by_id["HT29"] as Dictionary).get("group", "")), "%s sits with the week and events entries" % id)
 		assert_string_contains(str(entry.get("body_en", "")) + str(entry.get("heading_en", "")), wanted[id], "%s says what it is about" % id)

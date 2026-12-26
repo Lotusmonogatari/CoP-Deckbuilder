@@ -69,7 +69,8 @@
 | **Legislative Work** | Statute book | The internal name stays in code |
 | **threshold** (the win line) | the line, win mark, target | |
 | **Support** (shared bar), **Seats** (a vote), **Tone** (a single bar), **Viewer Interest** (TV) | other bar names | |
-| **level** (the whole chain), **stage** (one encounter in it); **room** is allowed for the place where a stage happens (Cameron, 2026-11-09) | module, battle (as a heading) | Characters never say level or stage; see section 3 |
+| **gauntlet** (the whole chain; in a city abroad, **expedition**), **arena** (a card fight), **meeting** (Office Hours, a member visit, a lobbyist trade), **stop** (any of them, where both are counted), **vote** (Cameron, 2026-12-26; replaces level, stage and room) | level, stage, room, module, battle (as a heading) | Code, data and IDs still say level and stage. The swap to expedition is made by `Phrase` from the Text row `grammar.abroad_words`. "Room" stays for a real room and for "room for". Characters may say "arena" in heated lines, never gauntlet; see section 3 |
+| **gravitas** (the power to sway other parties in a Floor Vote; Cameron, 2026-12-26) | influence, for that power | Ordinary uses ("foreign influence") stay |
 | **Staff Rank** | staff tier | Card tier, level tier and column headers keep "Tier" |
 | **gaffe** | slip, failure | |
 | **Hours**, singular "1 Hour" | time units, ticks | |

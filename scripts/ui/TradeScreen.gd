@@ -414,7 +414,7 @@ func _show_deal_done(result: Dictionary) -> void:
 
 func _open_outcome() -> void:
 	_banner.clear()
-	_outcome_close.text = Text.say("outcome.next_stage")
+	_outcome_close.text = OutcomePresenter.next_stop_label()
 	_outcome_panel.show()
 
 

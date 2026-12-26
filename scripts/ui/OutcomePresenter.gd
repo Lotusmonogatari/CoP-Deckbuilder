@@ -328,8 +328,18 @@ static func next_step_label(state: BattleState) -> String:
 	# the level goes on to the next stage exactly like a win would.
 	if state.outcome == "loss" and LevelRunner.loss_ends_level(GameState.level_runner.current_stage()):
 		return Text.say("outcome.back_to_office")
-	return (Text.say("outcome.back_to_office") if is_last_stage_of_level()
-		else Text.say("outcome.next_stage"))
+	return Text.say("outcome.back_to_office") if is_last_stage_of_level() else next_stop_label()
+
+
+## "On to the next arena", or the next meeting or the vote, by what comes next (2026-12-26, Cameron: a meeting is not an arena).
+static func next_stop_label() -> String:
+	var runner := GameState.level_runner
+	if runner == null or runner.index + 1 >= runner.stage_count():
+		return Text.say("outcome.next_stage")
+	match LevelBriefing.kind_of(runner.stages[runner.index + 1]):
+		LevelBriefing.KIND_DEBATE: return Text.say("outcome.next_stage")
+		LevelBriefing.KIND_VOTE: return Text.say("outcome.next_vote")
+	return Text.say("outcome.next_meeting")
 
 
 ## Net standing change per organisation this stage, in the order they were

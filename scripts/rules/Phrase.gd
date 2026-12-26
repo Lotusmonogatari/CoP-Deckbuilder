@@ -39,6 +39,13 @@ var _lines: Dictionary = {}
 var _warned: Dictionary = {}
 
 
+## Answers whether the player is abroad, set by the Text autoload; an unset one means at home.
+var is_abroad: Callable = Callable()
+
+const ABROAD_KEY := "grammar.abroad_words"
+const ABROAD_KEEP_KEY := "grammar.abroad_keep"
+
+
 func _init(lines: Dictionary = {}) -> void:
 	_lines = lines
 
@@ -48,7 +55,20 @@ func say(key: String, values: Dictionary = {}) -> String:
 	var template := _template_for(key, values)
 	if template.is_empty():
 		return key
-	return _fill(template, values, key)
+	return _abroad(_fill(template, values, key), key)
+
+
+## A gauntlet in a city abroad is an expedition (2026-12-26, Cameron): the Text row above lists home=abroad pairs, the longer ones first.
+## The keys in the second row speak of home and keep its words.
+func _abroad(line: String, key: String) -> String:
+	if not is_abroad.is_valid() or not bool(is_abroad.call()):
+		return line
+	for kept: String in str(_lines.get(ABROAD_KEEP_KEY, "")).split(";", false):
+		if key.match(kept):
+			return line
+	for pair: String in str(_lines.get(ABROAD_KEY, "")).split(";", false):
+		line = line.replace(pair.get_slice("=", 0), pair.get_slice("=", 1))
+	return line
 
 
 ## True when the table has something to say for this key. Lets a caller leave

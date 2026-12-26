@@ -102,7 +102,9 @@ func _ready() -> void:
 	if CityLook.active():
 		_banner.set_centre(0.76)   # under the room's picture
 
-	_continue_button.text = Text.say("level_intro.continue")
+	# A gauntlet that opens with a meeting does not open in an arena (2026-12-26, Cameron).
+	var fight := RunLevel.is_in_level(GameState) and LevelBriefing.kind_of(GameState.level_runner.current_stage()) == LevelBriefing.KIND_DEBATE
+	_continue_button.text = Text.say("level_intro.continue_arena") if fight else Text.say("level_intro.continue")
 	_continue_button.pressed.connect(_on_continue)
 
 	_lean_row.visible = false

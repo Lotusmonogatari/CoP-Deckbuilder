@@ -1,0 +1,326 @@
+[
+  {
+    "wording_id": "PW01",
+    "public": "That will not play well with this crowd.",
+    "private": "That will not play well with the people I answer to.",
+    "note": "Draft"
+  },
+  {
+    "wording_id": "PW02",
+    "public": "The whole arena is listening.",
+    "private": "I am listening.",
+    "note": null
+  },
+  {
+    "wording_id": "PW03",
+    "public": "This crowd wants it said plainly.",
+    "private": "I want it said plainly.",
+    "note": null
+  },
+  {
+    "wording_id": "PW04",
+    "public": "The arena is waiting for the number.",
+    "private": "I am waiting for the number.",
+    "note": null
+  },
+  {
+    "wording_id": "PW05",
+    "public": "Nobody leaves this arena until it is said plainly.",
+    "private": "Nobody leaves this table until it is said plainly.",
+    "note": null
+  },
+  {
+    "wording_id": "PW06",
+    "public": "Say it loudly enough for the back row.",
+    "private": "You need not raise your voice. Just say it.",
+    "note": null
+  },
+  {
+    "wording_id": "PW07",
+    "public": "Look at this crowd! Some of them would live with",
+    "private": "Think of the people at home! Some of them would live with",
+    "note": null
+  },
+  {
+    "wording_id": "PW08",
+    "public": "Look around this arena! Who here would live with",
+    "private": "Think of your own street! Who there would live with",
+    "note": null
+  },
+  {
+    "wording_id": "PW09",
+    "public": "This arena deserves an honest answer.",
+    "private": "This question deserves an honest answer.",
+    "note": null
+  },
+  {
+    "wording_id": "PW10",
+    "public": "The crowd deserves an honest answer.",
+    "private": "The voters deserve an honest answer.",
+    "note": null
+  },
+  {
+    "wording_id": "PW11",
+    "public": "This crowd came for the number.",
+    "private": "I came for the number.",
+    "note": null
+  },
+  {
+    "wording_id": "PW12",
+    "public": "Put the number in front of the whole arena.",
+    "private": "Put the number on the table.",
+    "note": null
+  },
+  {
+    "wording_id": "PW13",
+    "public": "Answer it honestly, in front of everyone in this arena.",
+    "private": "Answer it honestly, while it is only us.",
+    "note": null
+  },
+  {
+    "wording_id": "PW14",
+    "public": "Some in this arena would live with",
+    "private": "Some of us would live with",
+    "note": null
+  },
+  {
+    "wording_id": "PW15",
+    "public": "this whole arena can stand behind",
+    "private": "we can both stand behind",
+    "note": null
+  },
+  {
+    "wording_id": "PW16",
+    "public": "every side of this arena can live with",
+    "private": "both sides can live with",
+    "note": null
+  },
+  {
+    "wording_id": "PW17",
+    "public": "I doubt the crowd is with you.",
+    "private": "I doubt anyone here is with you.",
+    "note": null
+  },
+  {
+    "wording_id": "PW18",
+    "public": "I do not think the crowd is with you.",
+    "private": "I do not think anyone here is with you.",
+    "note": null
+  },
+  {
+    "wording_id": "PW19",
+    "public": "The crowd is not with you.",
+    "private": "I am not with you.",
+    "note": null
+  },
+  {
+    "wording_id": "PW20",
+    "public": "You have lost the crowd.",
+    "private": "You have lost me.",
+    "note": null
+  },
+  {
+    "wording_id": "PW21",
+    "public": "Listen to the crowd, not",
+    "private": "Listen to me, not",
+    "note": null
+  },
+  {
+    "wording_id": "PW22",
+    "public": "Listen to the arena, not",
+    "private": "Listen to your voters, not",
+    "note": null
+  },
+  {
+    "wording_id": "PW23",
+    "public": "The crowd is speaking. Put down the rules.",
+    "private": "I am speaking. Put down the rules.",
+    "note": null
+  },
+  {
+    "wording_id": "PW24",
+    "public": "This arena is not yours.",
+    "private": "This meeting is not yours.",
+    "note": null
+  },
+  {
+    "wording_id": "PW25",
+    "public": "Listen to that crowd. It is not for you.",
+    "private": "You can see my face. It is not a yes.",
+    "note": null
+  },
+  {
+    "wording_id": "PW26",
+    "public": "This crowd warms my heart!",
+    "private": "This talk warms my heart!",
+    "note": null
+  },
+  {
+    "wording_id": "PW27",
+    "public": "Listen to this arena!",
+    "private": "Listen to us!",
+    "note": null
+  },
+  {
+    "wording_id": "PW28",
+    "public": "What a crowd!",
+    "private": "What a conversation!",
+    "note": null
+  },
+  {
+    "wording_id": "PW29",
+    "public": "The arena is speaking.",
+    "private": "I am speaking.",
+    "note": null
+  },
+  {
+    "wording_id": "PW30",
+    "public": "and so does this crowd!",
+    "private": "and so does everyone here!",
+    "note": null
+  },
+  {
+    "wording_id": "PW31",
+    "public": "We need you standing with the crowd.",
+    "private": "We need you standing with us.",
+    "note": null
+  },
+  {
+    "wording_id": "PW32",
+    "public": "This crowd knows exactly",
+    "private": "I know exactly",
+    "note": null
+  },
+  {
+    "wording_id": "PW33",
+    "public": "The whole arena can see where you stand.",
+    "private": "I can see where you stand.",
+    "note": null
+  },
+  {
+    "wording_id": "PW34",
+    "public": "This crowd agrees with me.",
+    "private": "My colleagues agree with me.",
+    "note": null
+  },
+  {
+    "wording_id": "PW35",
+    "public": "I have the crowd's ear.",
+    "private": "I have your ear.",
+    "note": null
+  },
+  {
+    "wording_id": "PW36",
+    "public": "This crowd has the spirit we need.",
+    "private": "This meeting has the spirit we need.",
+    "note": null
+  },
+  {
+    "wording_id": "PW37",
+    "public": "Tell this crowd plainly what",
+    "private": "Tell me plainly what",
+    "note": null
+  },
+  {
+    "wording_id": "PW38",
+    "public": "Tell this arena plainly what",
+    "private": "Tell me plainly what",
+    "note": null
+  },
+  {
+    "wording_id": "PW39",
+    "public": "I want this crowd to feel",
+    "private": "I want you to feel",
+    "note": null
+  },
+  {
+    "wording_id": "PW40",
+    "public": "Let this arena feel",
+    "private": "Let yourself feel",
+    "note": null
+  },
+  {
+    "wording_id": "PW41",
+    "public": "The crowd will separate with it.",
+    "private": "The votes will separate with it.",
+    "note": null
+  },
+  {
+    "wording_id": "PW42",
+    "public": "The crowd wants a gesture",
+    "private": "The voters want a gesture",
+    "note": null
+  },
+  {
+    "wording_id": "PW43",
+    "public": "Everyone in this crowd",
+    "private": "Everyone in this room",
+    "note": null
+  },
+  {
+    "wording_id": "PW44",
+    "public": "Ask the crowd.",
+    "private": "Ask anyone here.",
+    "note": null
+  },
+  {
+    "wording_id": "PW45",
+    "public": "Ask the stands.",
+    "private": "Ask anyone here.",
+    "note": null
+  },
+  {
+    "wording_id": "PW46",
+    "public": "in the stands",
+    "private": "in the room",
+    "note": null
+  },
+  {
+    "wording_id": "PW47",
+    "public": "If the crowd is tense",
+    "private": "If the room is tense",
+    "note": null
+  },
+  {
+    "wording_id": "PW48",
+    "public": "It calms the crowd.",
+    "private": "It calms the room.",
+    "note": null
+  },
+  {
+    "wording_id": "PW49",
+    "public": "when the crowd goes quiet",
+    "private": "when the room goes quiet",
+    "note": null
+  },
+  {
+    "wording_id": "PW50",
+    "public": "the style the crowd respects",
+    "private": "the style they respect",
+    "note": null
+  },
+  {
+    "wording_id": "PW51",
+    "public": "the ones that move the crowd",
+    "private": "the ones that move them",
+    "note": null
+  },
+  {
+    "wording_id": "PW52",
+    "public": "an arena",
+    "private": "a room",
+    "note": null
+  },
+  {
+    "wording_id": "PW53",
+    "public": "arenas",
+    "private": "rooms",
+    "note": null
+  },
+  {
+    "wording_id": "PW54",
+    "public": "arena",
+    "private": "room",
+    "note": null
+  }
+]

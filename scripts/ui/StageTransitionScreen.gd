@@ -105,6 +105,11 @@ func _ready() -> void:
 	_dress_city()
 
 	_speakers = result["speakers"]
+	# On the way to a small room, nobody talks of its crowd (PrivateWording; 2026-12-26, Cameron).
+	if PrivateWording.is_private(_stage, str(DataDB.get_rule("private_room_types", ""))):
+		for speaker: Dictionary in _speakers:
+			for part: String in ["character_line", "player_reply"]:
+				speaker[part] = PrivateWording.fit(str(speaker.get(part, "")), DataDB.private_wordings)
 	_banner = CueBanner.new()
 	_banner.name = "CueBanner"
 	add_child(_banner)

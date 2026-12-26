@@ -5,7 +5,7 @@
     "group": "The Goal",
     "heading_en": "You are a legislator",
     "heading_jp": null,
-    "body_en": "Play rhetorical stages in Yezo's parliament using a hand of argument cards. Stages chain into levels, many built around a single bill. Your standing carries from one level to the next.",
+    "body_en": "Step into the arenas of Yezo's parliament with a hand of argument cards. Arenas and meetings chain into gauntlets, many built around a single bill. Your standing carries from one gauntlet to the next.",
     "screenshot": null,
     "caption": null,
     "video": null
@@ -38,7 +38,7 @@
     "group": "Winning and Losing",
     "heading_en": "Losing a debate",
     "heading_jp": null,
-    "body_en": "You lose if your gaffe meter fills, if time runs out, or if your own support falls to nothing. Losing costs you standing, and usually ends the level.",
+    "body_en": "You lose if your gaffe meter fills, if time runs out, or if your own support falls to nothing. Losing costs you standing, and usually ends the gauntlet.",
     "screenshot": null,
     "caption": null,
     "video": null
@@ -60,7 +60,7 @@
     "group": "Winning and Losing",
     "heading_en": "TV debates",
     "heading_jp": null,
-    "body_en": "Stay at or above the threshold at the end of every turn. In some TV debates the threshold rises after each turn, and the stage screen announces the new number.",
+    "body_en": "Stay at or above the threshold at the end of every turn. In some TV debates the threshold rises after each turn, and the new number is announced.",
     "screenshot": null,
     "caption": null,
     "video": null
@@ -91,9 +91,9 @@
     "entry_id": "HT09",
     "order": 90.0,
     "group": "Cards",
-    "heading_en": "Rhetorical styles and rooms",
+    "heading_en": "Rhetorical styles and arenas",
     "heading_jp": null,
-    "body_en": "There are six rhetorical styles. Each room favors some styles and suppresses others. Tap a card to see how this room treats it.",
+    "body_en": "There are six rhetorical styles. Each arena favors some styles and suppresses others. Tap a card to see how this arena treats it.",
     "screenshot": null,
     "caption": null,
     "video": null
@@ -104,7 +104,7 @@
     "group": "Cards",
     "heading_en": "Gaffes",
     "heading_jp": null,
-    "body_en": "Some cards add to your gaffe meter. Fill it and the debate is lost. The limit changes from room to room, from {gaffe_min} to {gaffe_max}, and is shown on the stage screen.",
+    "body_en": "Some cards add to your gaffe meter. Fill it and the debate is lost. The limit changes from arena to arena, from {gaffe_min} to {gaffe_max}, and is always on screen.",
     "screenshot": null,
     "caption": null,
     "video": null
@@ -126,7 +126,7 @@
     "group": "Cards",
     "heading_en": "Answering questions",
     "heading_jp": null,
-    "body_en": "In rooms that ask questions, every card you play in a turn answers that turn's question. A card in the style the question invites gets a boost and pleases the organizations it concerns, while a weak answer reduces your card and annoys them. Lift a card, or tap it once, to preview what it would do to each organization before you play it.",
+    "body_en": "In arenas that ask questions, every card you play in a turn answers that turn's question. A card in the style the question invites gets a boost and pleases the organizations it concerns, while a weak answer reduces your card and annoys them. Lift a card, or tap it once, to preview what it would do to each organization before you play it.",
     "screenshot": null,
     "caption": null,
     "video": null
@@ -134,10 +134,10 @@
   {
     "entry_id": "HT13",
     "order": 130.0,
-    "group": "Between Levels",
+    "group": "Between Gauntlets",
     "heading_en": "Your four core numbers",
     "heading_jp": null,
-    "body_en": "Constituency support, Reputation, Funds, and Party support are your four core numbers, and stages move them. If Constituency support or Party support falls very low, an urgent level (a Town Hall or a Party Steering Committee check-in) appears at the top of the level list, and it is forced on you after your next level if you leave it. If Party support reaches zero, your Funds stop coming in.",
+    "body_en": "Constituency support, Reputation, Funds, and Party support are your four core numbers, and every arena and meeting moves them. If Constituency support or Party support falls very low, an urgent gauntlet (a Town Hall or a Party Steering Committee check-in) appears at the top of the gauntlet list, and it is forced on you after your next gauntlet if you leave it. If Party support reaches zero, your Funds stop coming in.",
     "screenshot": null,
     "caption": null,
     "video": null
@@ -145,7 +145,7 @@
   {
     "entry_id": "HT14",
     "order": 140.0,
-    "group": "Between Levels",
+    "group": "Between Gauntlets",
     "heading_en": "Important Stakeholders",
     "heading_jp": null,
     "body_en": "Every organization keeps a standing with you. Strong answers please the organizations a question concerns, weak ones annoy them, and some answers set rivals back; organizations you neglect drift back toward where they started. A high standing lets you take an organization's backing in Backers and may bring a sponsored bill.",
@@ -156,7 +156,7 @@
   {
     "entry_id": "HT15",
     "order": 150.0,
-    "group": "Between Levels",
+    "group": "Between Gauntlets",
     "heading_en": "Political Capital and cards",
     "heading_jp": null,
     "body_en": "Political Capital buys Rhetoric Training sessions, where you draw a card and decide whether to learn it. A Training Session Coupon gives you one draw free. Build your deck on the deck screen.",
@@ -167,10 +167,10 @@
   {
     "entry_id": "HT16",
     "order": 160.0,
-    "group": "Between Levels",
+    "group": "Between Gauntlets",
     "heading_en": "Market and staff",
     "heading_jp": null,
-    "body_en": "Spend Funds and Political Capital on supplies and hires that help you in a stage or across a whole level. Tap a staff member to see what each rank gives before you hire. Some supplies pressure organizations instead, so read an item before you use it.",
+    "body_en": "Spend Funds and Political Capital on supplies and hires that help you in one arena or across a whole gauntlet. Tap a staff member to see what each rank gives before you hire. Some supplies pressure organizations instead, so read an item before you use it.",
     "screenshot": null,
     "caption": null,
     "video": null
@@ -178,7 +178,7 @@
   {
     "entry_id": "HT17",
     "order": 170.0,
-    "group": "Between Levels",
+    "group": "Between Gauntlets",
     "heading_en": "Office Hours and Floor Votes",
     "heading_jp": null,
     "body_en": "Office Hours are conversations with visitors, and each answer can raise some organizations and lower others. A Floor Vote is a single Aye, Nay, or Abstain decision, and a bill passes only when its Aye votes reach a majority of the whole house ({majority} of {seats}). A bill that passes becomes law and is recorded in Your Record.",
@@ -192,7 +192,7 @@
     "group": "Saving",
     "heading_en": "Resume or abandon",
     "heading_jp": null,
-    "body_en": "The game saves after each stage. Reopen it mid-level and you can resume or abandon the level, and a stage in progress starts over. Administration lets you keep one separate backup to save to and load from.",
+    "body_en": "The game saves after each arena or meeting. Reopen it mid-gauntlet and you can resume or abandon the gauntlet, and a fight in progress starts over. Administration lets you keep one separate backup to save to and load from.",
     "screenshot": null,
     "caption": null,
     "video": null
@@ -203,7 +203,7 @@
     "group": "Cards",
     "heading_en": "Card numbers change as you play",
     "heading_jp": null,
-    "body_en": "The numbers on a card are worked out again after every card you play, so what a card shows is what it will do right now. Boosts and discounts from one card apply to your next card this turn only, and some cards give extra only while your gaffe meter is clean or while you are behind. Cards aimed at one audience can give extra as that audience grows in the room, and Room rules shows the mix.",
+    "body_en": "The numbers on a card are worked out again after every card you play, so what a card shows is what it will do right now. Boosts and discounts from one card apply to your next card this turn only, and some cards give extra only while your gaffe meter is clean or while you are behind. Cards aimed at one audience can give extra as that audience grows in the stands, and Arena rules shows the mix.",
     "screenshot": null,
     "caption": null,
     "video": null
@@ -214,7 +214,7 @@
     "group": "Cards",
     "heading_en": "Why a card is bigger or smaller",
     "heading_jp": null,
-    "body_en": "Two things scale a card's gain and how hard it hits your opponent: the room and the question. A room favors some rhetorical styles and holds others back, and a question boosts the style it invites and reduces a poor answer; guard, drawing, and gaffes are never scaled. Tap a card for a plain-words reading, and a grayed-out card does nothing here right now.",
+    "body_en": "Two things scale a card's gain and how hard it hits your opponent: the arena and the question. An arena favors some rhetorical styles and holds others back, and a question boosts the style it invites and reduces a poor answer; guard, drawing, and gaffes are never scaled. Tap a card for a plain-words reading, and a grayed-out card does nothing here right now.",
     "screenshot": null,
     "caption": null,
     "video": null
@@ -236,7 +236,7 @@
     "group": "Bills and Parties",
     "heading_en": "Taking a side on a bill",
     "heading_jp": null,
-    "body_en": "In a level about a bill you choose to lean Support or Oppose before it begins. Winning stages pushes your side's organizations up and the other side's down, and your vote then moves them again. Switching sides costs the side you abandon, and going against your party costs Party support.",
+    "body_en": "In a gauntlet about a bill you choose to lean Support or Oppose before it begins. Winning arenas pushes your side's organizations up and the other side's down, and your vote then moves them again. Switching sides costs the side you abandon, and going against your party costs Party support.",
     "screenshot": null,
     "caption": null,
     "video": null
@@ -247,7 +247,7 @@
     "group": "Bills and Parties",
     "heading_en": "Sponsored bills",
     "heading_jp": null,
-    "body_en": "When an organization thinks highly enough of you, it may ask you to carry a bill under Sponsored Bills in the level list. You can carry it, swap one of its parts, or decline at a cost to its standing. No sponsored bill passes on its own: you need enough influence to swing other parties.",
+    "body_en": "When an organization thinks highly enough of you, it may ask you to carry a bill under Sponsored Bills in the gauntlet list. You can carry it, swap one of its parts, or decline at a cost to its standing. No sponsored bill passes on its own: you need enough gravitas to sway other parties.",
     "screenshot": null,
     "caption": null,
     "video": null
@@ -258,7 +258,7 @@
     "group": "Bills and Parties",
     "heading_en": "Drafting and winning votes",
     "heading_jp": null,
-    "body_en": "Draft a Bill lets you combine two or three parts from any of the organizations into a bill of your own, for Political Capital and Funds. Optional stages before the vote let you visit a member to win a seat, and meet a lobbyist who may trade you help for dropping one part. You can carry only one drafted bill at a time.",
+    "body_en": "Draft a Bill lets you combine two or three parts from any of the organizations into a bill of your own, for Political Capital and Funds. Optional meetings before the vote let you visit a member to win a seat, and meet a lobbyist who may trade you help for dropping one part. You can carry only one drafted bill at a time.",
     "screenshot": null,
     "caption": null,
     "video": null
@@ -269,7 +269,7 @@
     "group": "Bills and Parties",
     "heading_en": "How the parties see you",
     "heading_jp": null,
-    "body_en": "Each of the six parties rates you from your votes and from how the organizations tied to it feel about you, and the Parties page shows its allies and rivals. Pleasing a rival organization can lower a party's opinion of you. Your own party's opinion drives the urgent levels and the influence you need to swing a vote.",
+    "body_en": "Each of the six parties rates you from your votes and from how the organizations tied to it feel about you, and the Parties page shows its allies and rivals. Pleasing a rival organization can lower a party's opinion of you. Your own party's opinion drives the urgent gauntlets and the gravitas you need to sway a vote.",
     "screenshot": null,
     "caption": null,
     "video": null
@@ -291,7 +291,7 @@
     "group": "Cards",
     "heading_en": "Discarding cards",
     "heading_jp": null,
-    "body_en": "Some Tier 1 and Tier 2 cards make you discard other cards from your hand, either to play them or to cycle your hand for new ones. You choose which cards to throw away, and you can cancel before you confirm. They cannot be played in a room that does not refill your hand.",
+    "body_en": "Some Tier 1 and Tier 2 cards make you discard other cards from your hand, either to play them or to cycle your hand for new ones. You choose which cards to throw away, and you can cancel before you confirm. They cannot be played in an arena that does not refill your hand.",
     "screenshot": null,
     "caption": null,
     "video": null
@@ -310,10 +310,10 @@
   {
     "entry_id": "HT29",
     "order": 161.0,
-    "group": "Between Levels",
+    "group": "Between Gauntlets",
     "heading_en": "The week and the calendar",
     "heading_jp": null,
-    "body_en": "Time passes in hours. A work week is five 8-hour days; the weekend is an optional two 4-hour days, and only short levels and events fit in it. On Friday you may end the work week early, and \"Pay Party Dues and Go Home\" ends the week.",
+    "body_en": "Time passes in hours. A work week is five 8-hour days; the weekend is an optional two 4-hour days, and only short gauntlets and events fit in it. On Friday you may end the work week early, and \"Pay Party Dues and Go Home\" ends the week.",
     "screenshot": null,
     "caption": null,
     "video": null
@@ -321,7 +321,7 @@
   {
     "entry_id": "HT30",
     "order": 162.0,
-    "group": "Between Levels",
+    "group": "Between Gauntlets",
     "heading_en": "Party dues",
     "heading_jp": null,
     "body_en": "At the end of every week you pay the party a base amount plus a share of what you earned from Monday through Friday. The base rises as your Party support does. Dues you cannot pay roll over, cost you Party support and standing, and the party withdraws its backings.",
@@ -332,10 +332,10 @@
   {
     "entry_id": "HT31",
     "order": 163.0,
-    "group": "Between Levels",
+    "group": "Between Gauntlets",
     "heading_en": "Name awareness",
     "heading_jp": null,
-    "body_en": "District and National Awareness measure how many people know your name. Winning rooms and carrying bills raises them, and gaffes left on your gaffe meter at the end of a room lower them. High awareness brings rewards and low awareness costs you each week.",
+    "body_en": "District and National Awareness measure how many people know your name. Winning arenas and carrying bills raises them, and gaffes left on your gaffe meter when an arena closes lower them. High awareness brings rewards and low awareness costs you each week.",
     "screenshot": null,
     "caption": null,
     "video": null
@@ -343,10 +343,10 @@
   {
     "entry_id": "HT32",
     "order": 164.0,
-    "group": "Between Levels",
+    "group": "Between Gauntlets",
     "heading_en": "Events",
     "heading_jp": null,
-    "body_en": "Arrange an event from the Events button; others turn up after a level or a week, or on a set date shown on the event. Each has a few choices with different payoffs and takes hours, and some can reveal a new bill level or lead straight into a stage. Some choices cost hours, Funds, or an item on the spot, or are promises you keep later from the Promises button (breaking one costs you), and some bring a follow-up event.",
+    "body_en": "Arrange an event from the Events button; others turn up after a gauntlet or a week, or on a set date shown on the event. Each has a few choices with different payoffs and takes hours, and some can reveal a new bill gauntlet or lead straight into the arena. Some choices cost hours, Funds, or an item on the spot, or are promises you keep later from the Promises button (breaking one costs you), and some bring a follow-up event.",
     "screenshot": null,
     "caption": null,
     "video": null
@@ -354,7 +354,7 @@
   {
     "entry_id": "HT33",
     "order": 165.0,
-    "group": "Between Levels",
+    "group": "Between Gauntlets",
     "heading_en": "Election Strength",
     "heading_jp": null,
     "body_en": "Election Strength shows how ready your campaign is. It grows slowly toward what your awareness, support, organizations, Funds, experience, laws, and Party support add up to. It decides how the selection committee sees you, and it is what you carry into Election Day against your rivals.",
@@ -365,7 +365,7 @@
   {
     "entry_id": "HT34",
     "order": 166.0,
-    "group": "Between Levels",
+    "group": "Between Gauntlets",
     "heading_en": "Hosting a dinner or a walking tour",
     "heading_jp": null,
     "body_en": "Buy an Outreach Dinner or a Walking Tour in the Market and use it on the organization you want to host. You choose what to do or eat, a topic, and a promise, and each guest reacts to every choice by what their organization likes. How the evening goes, not whom you picked, decides the standing and awareness you gain.",
@@ -376,10 +376,10 @@
   {
     "entry_id": "HT35",
     "order": 167.0,
-    "group": "Between Levels",
+    "group": "Between Gauntlets",
     "heading_en": "Two offices",
     "heading_jp": null,
-    "body_en": "You work from two places: the Capitol in Sapporo, where the Assembly sits, and your District office back home. Every level, event and visitor belongs to one office or the other, or to both, and the level list shows only what can start where you stand.",
+    "body_en": "You work from two places: the Capitol in Sapporo, where the Assembly sits, and your District office back home. Every gauntlet, event and visitor belongs to one office or the other, or to both, and the gauntlet list shows only what can start where you stand.",
     "screenshot": null,
     "caption": null,
     "video": null
@@ -387,10 +387,10 @@
   {
     "entry_id": "HT36",
     "order": 168.0,
-    "group": "Between Levels",
+    "group": "Between Gauntlets",
     "heading_en": "Taking the train",
     "heading_jp": null,
-    "body_en": "Trips leave from the stations: press Step out, then go to Sapporo Super Station at the Capitol, or to the station at your District office. At Sapporo Super Station a car or a plane opens its places right on the concourse, and the tracks have the rail pass and paid train tickets; choose where, then drag the train, car or plane along the track and let go, or tap it to confirm. A trip spends hours from the same week as a level, and it is refused at the weekend and in the middle of a level.",
+    "body_en": "Trips leave from the stations: press Step out, then go to Sapporo Super Station at the Capitol, or to the station at your District office. At Sapporo Super Station a car or a plane opens its places right on the concourse, and the tracks have the rail pass and paid train tickets; choose where, then drag the train, car or plane along the track and let go, or tap it to confirm. A trip spends hours from the same week as a gauntlet, and it is refused at the weekend and in the middle of a gauntlet.",
     "screenshot": null,
     "caption": null,
     "video": null
@@ -398,10 +398,10 @@
   {
     "entry_id": "HT37",
     "order": 169.0,
-    "group": "Between Levels",
-    "heading_en": "Tickets and trips inside levels",
+    "group": "Between Gauntlets",
+    "heading_en": "Tickets and trips inside gauntlets",
     "heading_jp": null,
-    "body_en": "Some levels have their trips built in: the briefing adds the travel to the level's hours and, if you own more than one way of going, lets you pick. The rail pass is free; a paid train ticket, a private car or a plane ticket from the Market costs Funds, and a car or plane leaves from the station concourse with no tracks and can save hours. On the rail pass or a paid ticket, now and then a fellow passenger starts a conversation that needs an answer; a car or plane never does.",
+    "body_en": "Some gauntlets have their trips built in: the briefing adds the travel to the gauntlet's hours and, if you own more than one way of going, lets you pick. The rail pass is free; a paid train ticket, a private car or a plane ticket from the Market costs Funds, and a car or plane leaves from the station concourse with no tracks and can save hours. On the rail pass or a paid ticket, now and then a fellow passenger starts a conversation that needs an answer; a car or plane never does.",
     "screenshot": null,
     "caption": null,
     "video": null
@@ -409,7 +409,7 @@
   {
     "entry_id": "HT38",
     "order": 170.0,
-    "group": "Between Levels",
+    "group": "Between Gauntlets",
     "heading_en": "Promises and staff across the two offices",
     "heading_jp": null,
     "body_en": "A promise is kept at the office it names, so look at the Promises button before you leave. Your staff work for you wherever you stand.",
@@ -489,7 +489,7 @@
     "group": "Bills and Parties",
     "heading_en": "Amending a bill",
     "heading_jp": null,
-    "body_en": "Before a bill's floor debate you may table an amendment to it, once in each level and for some of your work hours. Carry the Amendment Debate and the Assembly votes on the amended bill with no floor debate; lose it and the original bill goes ahead. The bill's supporters resent the delay and its opponents welcome it, but an amended law pleases and angers organizations less than the original would.",
+    "body_en": "Before a bill's floor debate you may table an amendment to it, once in each gauntlet and for some of your work hours. Carry the Amendment Debate and the Assembly votes on the amended bill with no floor debate; lose it and the original bill goes ahead. The bill's supporters resent the delay and its opponents welcome it, but an amended law pleases and angers organizations less than the original would.",
     "screenshot": null,
     "caption": null,
     "video": null
@@ -511,7 +511,7 @@
     "group": "Bills and Parties",
     "heading_en": "Where parties stand on a topic",
     "heading_jp": null,
-    "body_en": "Some levels argue a public topic instead of a bill, and before you choose a side each party's leader is shown with the party's position on it. A side your own party shares helps your Party support, and a side it opposes hurts it. Party members argue their own party's reasons in study sessions, hearings and TV debates.",
+    "body_en": "Some gauntlets argue a public topic instead of a bill, and before you choose a side each party's leader is shown with the party's position on it. A side your own party shares helps your Party support, and a side it opposes hurts it. Party members argue their own party's reasons in study sessions, hearings and TV debates.",
     "screenshot": null,
     "caption": null,
     "video": null
@@ -544,7 +544,7 @@
     "group": "International",
     "heading_en": "Traveling abroad",
     "heading_jp": null,
-    "body_en": "Your freshman delegation and your committee each pay for one ticket to Tokyo. After that you buy your own, and tickets to five more cities go on sale over the first winter. Flights leave on the weekend, each trip takes one full week, and what you say and do there moves that country's bar.",
+    "body_en": "Your freshman delegation and your committee each pay for one ticket to Tokyo. After that you buy your own, and tickets to five more cities go on sale over the first winter. Flights leave on the weekend, each trip takes one full week, and what you say and do on an expedition (a gauntlet abroad) moves that country's bar.",
     "screenshot": null,
     "caption": null,
     "video": null

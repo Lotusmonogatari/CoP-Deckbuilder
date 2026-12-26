@@ -75,6 +75,8 @@ Cameron wrote one line for each of eight situations on the coastal shoreline bil
 - **Questions: roughly half of the lines, not a hard rule.** This is for new attack lines; gains and blocks suit statements, and old lines are not rewritten for it (Cameron, 2026-12-25).
 - **Names for people on the other side:** the proponents, the opponents, the sponsors, the member.
 
+**Arena and crowd (Cameron, 2026-12-26).** Heated lines may say "arena" or "crowd", mixed; quiet lines do not. Write for a public place: in a small room (a lobbyist's office, a study session, a whip or party meeting) the Private Wordings tab changes the stock crowd sentences, so a new crowd sentence that may be said there needs a row in that tab. The power to sway votes is "gravitas", not "influence".
+
 ## How often (Cameron, 2026-12-17)
 
 His patterns are a seasoning, not a template. Taken together they describe about **half** of all lines; the other half is ordinary, varied speech that needs no special device. Of all lines in a bill:

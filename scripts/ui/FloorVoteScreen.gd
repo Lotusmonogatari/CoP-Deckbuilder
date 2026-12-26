@@ -903,7 +903,7 @@ func _show_outcome(result: Dictionary, stance_note: String = "") -> void:
 
 	_outcome_close.text = (Text.say("outcome.close") if not RunLevel.is_in_level(GameState)
 		else (Text.say("outcome.back_to_office") if OutcomePresenter.is_last_stage_of_level()
-			else Text.say("outcome.next_stage")))
+			else OutcomePresenter.next_stop_label()))
 
 	_outcome_panel.show()
 

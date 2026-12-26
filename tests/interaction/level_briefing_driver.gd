@@ -82,8 +82,10 @@ func _lv11(style: String) -> void:
 	var where := "LV11 in %s: " % style
 	_expect(panel.visible, where + "the briefing opens")
 	var texts := _labels(panel)
-	_expect(texts.has("Tier 1 · 3 rooms"), where + "the meta line says Tier 1 · 3 rooms")
-	_expect(texts.has("This week: 40 hours left") and texts.has("34 left after this level"), where + "the week's hours around the level")
+	var view := LevelBriefing.build(BattleSetup.expand_level(DataDB.get_level("LV11")), "", DataDB.balance_base, {})
+	var meta := Text.say("briefing.meta", {"tier": 1, "stops": LevelBriefingView.stops_line(view["stops"])})
+	_expect(texts.has(meta), where + "the meta line says " + meta)
+	_expect(texts.has("This week: 40 hours left") and texts.has(Text.say("briefing.week_after", {"count": 34})), where + "the week's hours around the level")
 	var title := panel.find_child("Title", true, false) as Label
 	_expect(title != null and title.text.to_lower() == "meeting with student organizers", where + "the title is the level's name")
 	_expect(panel.find_child("HoursBadge", true, false) != null, where + "the hours badge")
@@ -110,7 +112,7 @@ func _lv11(style: String) -> void:
 	# The buttons: named, big enough, and Go in carries the hours.
 	var go := panel.find_child("Confirm", true, false) as Button
 	var back := panel.find_child("Back", true, false) as Button
-	_expect(go != null and go.text == "Go in · 6 hours" and not go.disabled, where + "Go in · 6 hours")
+	_expect(go != null and go.text == _go_words("LV11", 6) and not go.disabled, where + "Go in · 6 hours")
 	_expect(back != null and back.size.y >= MIN_TARGET and go.size.y >= MIN_TARGET, where + "Back and Go in are 44 pt or more tall")
 	var link := panel.find_child("BackLink", true, false) as Button
 	_expect(link != null and link.size.y >= MIN_TARGET, where + "the Levels link is 44 pt or more tall")
@@ -144,7 +146,7 @@ func _mixed_level(style: String) -> void:
 	_expect(panel.find_child("TravelIncluded", true, false) != null, where + "named TravelIncluded")
 	_expect(texts.has("Capitol"), where + "the badge says where it starts")
 	var go := panel.find_child("Confirm", true, false) as Button
-	_expect(go != null and go.text == "Go in · %d hours" % RunOffices.level_total_hours(GameState, level), where + "Go in counts the trips (%s)" % [go.text if go != null else "none"])
+	_expect(go != null and go.text == _go_words(str(level["level_id"]), RunOffices.level_total_hours(GameState, level)), where + "Go in counts the trips (%s)" % [go.text if go != null else "none"])
 	_expect(RunOffices.level_total_hours(GameState, level) == RunCalendar.level_hours(GameState, level) + 14, where + "rooms plus 14")
 	panel.close()
 	await get_tree().process_frame
@@ -156,7 +158,7 @@ func _long_level(style: String) -> void:
 	var blocks := panel.find_children("TimelineBlock_*", "PanelContainer", true, false)
 	_expect(blocks.size() >= 8, where + "the longest level lists its rooms, got %d" % blocks.size())
 	var go := panel.find_child("Confirm", true, false) as Button
-	_expect(go != null and not go.disabled and go.text.begins_with("Go in"), where + "Go in is there")
+	_expect(go != null and not go.disabled and not go.text.is_empty(), where + "Go in is there")
 	var bar := panel.find_child("BottomBar", true, false) as Control
 	_expect(bar.global_position.y + bar.size.y <= get_viewport().get_visible_rect().size.y + 1.0, where + "the bottom bar is on screen")
 	panel.close()
@@ -212,7 +214,7 @@ func _does_not_fit(style: String) -> void:
 	_expect(not reason.is_empty(), where + "the game says the level does not fit")
 	_expect(go != null and go.disabled and go.text == reason, where + "Go in is greyed out and says why")
 	var texts := _labels(panel)
-	_expect(texts.has("This week: 2 hours left") and texts.has("0 left after this level"), where + "the week line shows what is left")
+	_expect(texts.has("This week: 2 hours left") and texts.has(Text.say("briefing.week_after", {"count": 0})), where + "the week line shows what is left")
 	panel.close()
 	await get_tree().process_frame
 	GameState.calendar = WeekCalendar.fresh()
@@ -244,7 +246,7 @@ func _hidden_and_one_room() -> void:
 			if not LevelBriefing.is_revealed(stage):
 				_expect(not _labels(panel).has(str(stage.get("name_en", "?"))), "%s: the hidden room %s is not named" % [hidden_id, stage.get("name_en")])
 		var go := panel.find_child("Confirm", true, false) as Button
-		_expect(go.text == "Go in · %d hours" % hours, "%s: the hours count the hidden room too (%s)" % [hidden_id, go.text])
+		_expect(go.text == _go_words(hidden_id, hours), "%s: the hours count the hidden room too (%s)" % [hidden_id, go.text])
 		panel.close()
 		await get_tree().process_frame
 	if not one_id.is_empty():
@@ -259,3 +261,9 @@ func _hidden_and_one_room() -> void:
 			_expect(note == PackedStringArray([Text.say("briefing.how_it_pays")]), "%s: a bonus, so the note names it (%s)" % [one_id, note])
 		panel.close()
 		await get_tree().process_frame
+
+
+## The start button's words: "Enter the arena" when the level opens with a card fight, "Go in" when it opens with a meeting (2026-12-26).
+func _go_words(level_id: String, hours: int) -> String:
+	var view := LevelBriefing.build(BattleSetup.expand_level(DataDB.get_level(level_id)), "", DataDB.balance_base, {})
+	return Text.say("briefing.enter_hours", {"count": hours}) if bool(view["opens_with_arena"]) else Text.say("briefing.go_in_hours", {"count": hours})
