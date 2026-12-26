@@ -290,3 +290,4 @@ How the code is organised (autoloads, the rules-versus-screens split, the battle
 - CB19 and CB33, and VI190 and VI191, had each other's picture: swapped, with their descriptions; CB37 cleaned and a new VEN54 (2026-12-26, Cameron; branch `claude/clever-goodall-aagrc8`)
 - Area Character genders that slipped to other people in the 2026-12-17 merge put back (34 rows, 16 of them blank for Cameron); merge workbooks by ID, never by row (2026-12-26, Cameron; branch `claude/clever-goodall-aagrc8`)
 - SF08 renamed Nesakyu Suzuki, 16 genders given by Cameron (and VI191 with DI21), new VEN19 (2026-12-26, Cameron; branch `claude/clever-goodall-aagrc8`)
+- Written ages follow the pictures: VI32 is a Youth Wing Officer, SF20 and SF21 have younger biographies; the art flags rewritten after Cameron's rulings (2026-12-26, Cameron; branch `claude/clever-goodall-aagrc8`)

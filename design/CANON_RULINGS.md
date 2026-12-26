@@ -419,3 +419,6 @@ A donor group is a group of businesses that gains from a law passed when an alig
 | Men | CB45 Sione Maivia, CB55 Teppei Māhoe, CB58 Jun Kishimoto, CB59 Ken Ogiwara, CB69 Jikai Doi, DI83 Shigeo Tabuchi, DI85 Soranari Chiba, DI86 Mitsumi Oda, VEN02 Marcus Yutonosona |
 | Women | CB46 Sumika Ueno, CB56 Raku Fukui, DI19 Usapte Kamei, DI21 Konrusan Mizushima (also VI191), DI50 Sachiko Wakabayashi, DI64 Noriko Sugita, DI84 Amami Sataka |
 | VI190 | The spelling is Meridith Tanner |
+| Money in Yezo | Yen and US dollars are both in use |
+| VI44, Katsu Mizuhara | Is a pastor who also keeps the campaign's money |
+| Ages | When a picture and a written age clearly differ, the picture decides |

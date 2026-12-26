@@ -4858,3 +4858,10 @@ The other five cities of "City looks abroad", built like Tokyo: the same facts, 
 - **SF08** is now Nesakyu Suzuki (name and biography). CA06 keeps the name Aoi Suzuki. The Japanese name, 鈴木ねさきゅ, is recorded in `design/CANON_RULINGS.md` section 28; the Staff tab has no column for Japanese names.
 - **Genders:** Cameron gave the 16 that were blank. VI191 Konrusan Mizushima is the same person as DI21 and got the same value.
 - **VEN19:** Cameron's third version, with the boot sole whole, cropped like the others.
+
+## Written ages follow the pictures; a shorter list of art flags (2026-12-26, Cameron)
+
+- **Cameron's rule:** when a picture and a written age clearly differ (an elder drawn as a young adult), the text changes, not the picture.
+- **Reworded, as drafts:** VI32 Yoshiko Tanabe is a Youth Wing Officer, not a Party Elder, with four lines changed (VQ71, VQ757, VQ758); the biographies of SF20 Haruka Kamikawa and SF21 Ari Inamu no longer need ten or more years of work. Script: `tools/workbook/archive/ages_match_the_pictures_2026-12-26.py`. The nine city people already described the picture. The gray-haired elders stay.
+- **Art flags:** `design/review/ART_FLAGS_2026-12-26.md` is rewritten: 4 to fix, 6 small faults, 8 to confirm, 13 names against the picture. Seven earlier flags are withdrawn (DI15, DI20, VI131, AC21, OP118, VI28, VI44).
+- **Canon:** yen and US dollars are both in use in Yezo; VI44 is a pastor (`design/CANON_RULINGS.md` section 28).
