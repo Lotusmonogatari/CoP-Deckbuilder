@@ -44,8 +44,9 @@ func _check_carried() -> void:
 		return
 	var screen := get_tree().current_scene
 	var card := screen.find_child("AmendmentCard", true, false) as Control
-	var shown := (screen.find_child("AmendmentParties", true, false) as Label).text
-	_expect(shown == CauseLines.join(StanceLines.party_changes(RunAmendment.reaction(GameState)["parties"])), "the card does not say how the parties react")
+	var shown := (screen.find_child("AmendmentParties", true, false) as Control).get_children().map(func(chip: Node) -> String: return str(chip.get_meta("target_id")))
+	for party_id: String in RunAmendment.reaction(GameState)["parties"]:
+		_expect(shown.has(party_id), "the card does not say how %s reacts" % party_id)
 	var table := screen.find_child("TableAmendment", true, false) as Button
 	_expect(card.get_global_rect().end.y <= table.get_global_rect().position.y, "the card covers the buttons")
 	_expect(card.get_global_rect().position.y > get_viewport().get_visible_rect().size.y * 0.5, "the card climbs over the characters")

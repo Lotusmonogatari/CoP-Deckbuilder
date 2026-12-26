@@ -197,19 +197,14 @@ static func donor_words(row: Dictionary) -> Dictionary:
 	return {"group": str(row["donor_group"]), "funds": SafeNum.to_int(row.get("weekly_funds")), "yen_campaign": SafeNum.to_int(row.get("weekly_campaign_fund"))}
 
 
-## What the vote on `bill_id` does to the bars, said before it is held (the briefing and the vote screen); [] for a bill that moves none.
-static func stakes(bill_id: String, amended: bool = false) -> Array[String]:
+## What else the vote on a bill at a bar's extreme does, said before it is held (the briefing and the vote screen); [] for any other
+## bill. How far a vote moves the bars is told in chips (StatuteBook.bar_chips).
+static func stakes(bill_id: String) -> Array[String]:
 	var lines: Array[String] = []
 	var row := BarExtremes.by_cell(DataDB.bar_extremes, "bill_id", bill_id)
-	for passed: bool in [true, false]:
-		var changes := PackedStringArray()
-		for change: Dictionary in StatuteBook.bar_effects(DataDB.law_effects, bill_id, passed, RunAmendment.law_size(amended)):
-			changes.append(RunBars.change_line(str(change["target"]), int(change["delta"])))
-		if not changes.is_empty():
-			lines.append(Text.say("extreme.if_passed" if passed else "extreme.if_failed", {"change": ", ".join(changes)}))
-		if passed and not row.is_empty():
-			lines.append(Text.say("extreme.stakes_drift", {"bar": bar_name(row)}))
-			lines.append(Text.say("extreme.stakes_donors", donor_words(row)))
+	if not row.is_empty():
+		lines.append(Text.say("extreme.stakes_drift", {"bar": bar_name(row)}))
+		lines.append(Text.say("extreme.stakes_donors", donor_words(row)))
 	var overturned := BarExtremes.by_cell(DataDB.bar_extremes, "overturn_bill_id", bill_id)
 	if not overturned.is_empty():
 		lines.append(Text.say("extreme.stakes_overturn", {"bill": bill_name(overturned), "bar": bar_name(overturned)}))

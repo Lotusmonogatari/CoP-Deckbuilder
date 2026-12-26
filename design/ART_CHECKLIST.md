@@ -16,7 +16,9 @@ stands in for every expression.
 | Area characters (open-world people: VEN = one venue, CA = Capital Area, CB = Capitol interior, DI = District) | 305 / 305 |
 | Organisation icons | 32 / 32 |
 | Audience icons (Boosters panel) | 5 / 5 |
-| Shop item icons | 46 / 58 |
+| Country icons | 0 / 6 |
+| Party icons | 0 / 6 |
+| Shop item icons | 49 / 61 |
 | Cosmetic package icons | 9 / 9 |
 | Venue backgrounds | 43 / 44 |
 | Offices abroad | 0 / 6 |
@@ -486,7 +488,7 @@ stands in for every expression.
 | C03.png | Formal Apology | ✓ |
 | C06.png | Tearful Appeal | ✓ |
 | C10.png | Voice of the Hometown | ✓ |
-| C11.png | Work the Room First | ✓ |
+| C11.png | Work the Crowd First | ✓ |
 | C12.png | Ask Who's With You | ✓ |
 | C13.png | Present the Stats | ✓ |
 | C15.png | Pursue the Contradiction | ✓ |
@@ -498,7 +500,7 @@ stands in for every expression.
 | C27.png | Appeal Across the Aisle | ✓ |
 | C31.png | Righteous Anger | ✓ |
 | C32.png | Raise Your Voice | ✓ |
-| C34.png | Bring the Room to Its Feet | ✓ |
+| C34.png | Bring the Arena to Its Feet | ✓ |
 | C35.png | Invoke Party Discipline | ✓ |
 | C36.png | Offer a Private Word | ✓ |
 | C40.png | Question the Funding | ✓ |
@@ -520,7 +522,7 @@ stands in for every expression.
 | C41.png | Set the Record Straight | ✓ |
 | C44.png | Demand an Outside Review | ✓ |
 | C49.png | Declare Them Unfit | ✓ |
-| C53.png | Tell the Room What It Wants | ✓ |
+| C53.png | Tell the Crowd What It Wants | ✓ |
 | C55.png | Trim the Appendix | ✓ |
 | C57.png | Burn the Draft | ✓ |
 | C59.png | Let It Go | ✓ |
@@ -958,6 +960,28 @@ stands in for every expression.
 | SG04.png | Boosters | ✓ |
 | SG05.png | Bureaucrats | ✓ |
 
+## Country icons — `assets/icons/`
+
+| File | For | Drawn |
+|---|---|---|
+| BR01.png | Japan | ☐ |
+| BR02.png | USA | ☐ |
+| BR03.png | Peru | ☐ |
+| BR04.png | Italy | ☐ |
+| BR05.png | China | ☐ |
+| BR06.png | Singapore | ☐ |
+
+## Party icons — `assets/icons/`
+
+| File | For | Drawn |
+|---|---|---|
+| PT01.png | Butsutou | ☐ |
+| PT02.png | Yezo Heritage Party | ☐ |
+| PT03.png | Frontier Party | ☐ |
+| PT04.png | Five Point Independents | ☐ |
+| PT05.png | Keizaijiyuutou | ☐ |
+| PT06.png | Country Initiative | ☐ |
+
 ## Shop item icons — `assets/icons/`
 
 | File | For | Drawn |
@@ -1020,6 +1044,9 @@ stands in for every expression.
 | SH80.png | Cloisonné Bird Box | ☐ |
 | SH81.png | Kaya Jam Jar | ☐ |
 | SH83.png | Orchid Brooch | ☐ |
+| CAMPAIGN_TISSUES.png | Campaign Tissues | ✓ |
+| CAMPAIGN_POSTERS.png | Campaign Posters | ✓ |
+| CAMPAIGN_HAND_WARMERS.png | Hand Warmers | ✓ |
 
 ## Cosmetic package icons — `assets/icons/`
 

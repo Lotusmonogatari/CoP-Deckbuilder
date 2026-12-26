@@ -4935,4 +4935,11 @@ The other five cities of "City looks abroad", built like Tokyo: the same facts, 
 - **Four emergency motions** (BI89, BI90, BI95, BI96) give the second country its points back.
 - **Two countries in one cell** are read correctly, and the briefing names them in one line: "If it passes: China–Yezo Alignment +4, USA–Yezo Alignment -2."
 - **Balance**, from a separate model of 26 weeks: a player who pushes the USA or China down reaches Friction about 8 to 10 times in 100, against 6 today.
-- **No effect until Cameron rules:** TP35, BI48, BI06, BI68, BI72. **Gaps for the content team:** foreign fishing boats, and dollar reserves.
+- **Waiting for a ruling that day, and given with the icons (next section):** TP35, BI48, BI06, BI68, BI72.
+
+## Icon chips for countries and parties (2026-12-26, Cameron)
+
+- **A country's change is now a chip beside the organizations' chips**, not a sentence: the result of an arena, the vote's result, an event's result, a law's page, and the vote screen before the vote ("If it passes"). The briefing's organizations card has a "Countries" part with what moves each.
+- **Parties have icons** on the Parties tab, a party's own page, the Reputation overview and the card that offers an amendment. The International page shows the country's icon.
+- **Twelve icons to draw**, on the Assets tab and in `design/review/ART_NEEDED_2026-12-26.md`: one famous building for each country (`BR01.png` to `BR06.png`), the initials on the party's color for each party (`PT01.png` to `PT06.png`). Until then a labelled square stands in.
+- **Five rulings applied:** the chip plant (TP35) moves the USA and China by 1 each, the camera bill (BI48) China +1 and USA -1, the three bills on workers from abroad (BI06, BI68, BI72) Singapore +1 and Peru +1. 18 home bills move a country now.

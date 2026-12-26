@@ -386,7 +386,16 @@
     "campaign_fund": null,
     "staff_loyalty": null,
     "staff_loyalty_who": null,
-    "bar_effects": null,
+    "bar_effects": [
+      {
+        "target": "BR06",
+        "delta": 1
+      },
+      {
+        "target": "BR03",
+        "delta": 1
+      }
+    ],
     "note": "Draft 2026-10-12: Employers gain workers; traditionalists and unions object. Rebalanced 2026-10-13 (draft): party-tier organizations now follow the player's party lean (Balance tab)."
   },
   {
@@ -3550,7 +3559,16 @@
     "campaign_fund": null,
     "staff_loyalty": null,
     "staff_loyalty_who": null,
-    "bar_effects": null,
+    "bar_effects": [
+      {
+        "target": "BR05",
+        "delta": 1
+      },
+      {
+        "target": "BR02",
+        "delta": -1
+      }
+    ],
     "note": "Draft 2026-10-13: Veterans, cities and tech gain; press, consumers and students object. Rebalanced 2026-10-13 (draft): party-tier organizations now follow the player's party lean (Balance tab)."
   },
   {
@@ -5016,7 +5034,16 @@
     "campaign_fund": null,
     "staff_loyalty": null,
     "staff_loyalty_who": null,
-    "bar_effects": null,
+    "bar_effects": [
+      {
+        "target": "BR06",
+        "delta": 1
+      },
+      {
+        "target": "BR03",
+        "delta": 1
+      }
+    ],
     "note": "Draft 2026-12-15: stake organizations BO10, BO30, BO25, BO09, BO15. XP 5 is my draft. No segment codes."
   },
   {
@@ -5508,7 +5535,16 @@
     "campaign_fund": null,
     "staff_loyalty": null,
     "staff_loyalty_who": null,
-    "bar_effects": null,
+    "bar_effects": [
+      {
+        "target": "BR06",
+        "delta": 1
+      },
+      {
+        "target": "BR03",
+        "delta": 1
+      }
+    ],
     "note": "Draft 26.12.23: Inn owners and the Chamber are pleased, while local wage earners and traditional-minded residents feel let down."
   },
   {

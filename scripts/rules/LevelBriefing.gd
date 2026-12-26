@@ -103,6 +103,7 @@ static func build(level: Dictionary, tier: String, base_balance: Dictionary, con
 			str(context.get("phase", "work"))),
 		"late_moves": LateMoves.any_stronger(level.get("stages", []), base_balance),
 		"bar_lines": context.get("bar_lines", []),
+		"countries": context.get("countries", []),
 		"totals": BriefingSummary.total_rewards(shown),
 		"bonus": bonus,
 		"rooms": rooms,

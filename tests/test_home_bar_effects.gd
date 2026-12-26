@@ -59,17 +59,25 @@ func test_the_levels_at_the_extremes_are_not_home_topics() -> void:
 		assert_false(RunBars.is_home_topic({"topic": row["topic_id"], "location": Offices.EITHER}), str(row["topic_id"]))
 
 
-func test_a_law_that_moves_two_countries_says_both_in_one_line_and_moves_both() -> void:
+func test_a_law_that_moves_two_countries_shows_both_and_moves_both() -> void:
 	var seen := 0
 	for row: Dictionary in DataDB.law_effects:
 		var changes: Array = row["bar_effects"] if row.get("bar_effects") is Array else []
 		if changes.size() < 2 or str(row["outcome"]) != "Passed":
 			continue
 		seen += 1
-		var words := PackedStringArray()
+		var shown := StatuteBook.effect_chips(DataDB.law_effects, str(row["bill_id"]), true, StatuteBook.ONCE)
+		var briefed: Array[Dictionary] = []
+		for level: Dictionary in DataDB.levels:
+			if str(DataDB.get_floor_vote(str(level["level_id"])).get("bill_id", "")) == str(row["bill_id"]):
+				briefed = InternationalModel.briefing_countries(BattleSetup.expand_level(level))
+				break
 		for change: Dictionary in changes:
-			words.append(RunBars.change_line(str(change["target"]), int(change["delta"])))
-		assert_has(RunExtremes.stakes(str(row["bill_id"])), Text.say("extreme.if_passed", {"change": ", ".join(words)}))
+			assert_has(shown, {"id": str(change["target"]), "delta": int(change["delta"])}, "the vote's result")
+			if not briefed.is_empty():   # an emergency motion has no level of its own
+				var entry: Array = briefed.filter(func(country: Dictionary) -> bool: return country["id"] == change["target"])
+				assert_eq(entry.size(), 1, "%s: the briefing" % row["bill_id"])
+				assert_has(entry[0]["values"], [Text.say("extreme.if_passed"), int(change["delta"])])
 		GameState.start_new_run(str(DataDB.protagonists[0]["player_id"]))
 		RunStance._apply_law_effect_rows(GameState, [row])
 		for change: Dictionary in changes:

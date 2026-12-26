@@ -228,15 +228,24 @@ func test_an_amended_bill_writes_a_smaller_law_and_your_record_remembers_it() ->
 			_to_the_floor_debate(entry[0], entry[1])
 			RunAmendment.table(GameState)
 			RunLevel.finish_stage(GameState, LevelRunner.WON if carries else LevelRunner.LOST)
-			var standing: Dictionary = GameState.booster_standing.duplicate()
+			var standing := _standing_and_bars()
 			GameState._links_suspended = true
 			RunParties.record_floor_vote(GameState, RunStance.level_bill(GameState), {"passed": true, "totals": {}}, "Yes")
 			GameState._links_suspended = false
 			assert_eq(bool((GameState.statute_book.back() as Dictionary).get("amended", false)), carries)
+			var now := _standing_and_bars()
 			for chip: Dictionary in StatuteBook.effect_chips(DataDB.law_effects, bill_id, true, StatuteBook.ONCE):
 				var written := int(chip["delta"])
 				var expected := signi(written) * mini(absi(written), size) if carries else written
-				assert_eq(int(GameState.booster_standing[chip["id"]]) - int(standing[chip["id"]]), expected, "%s %s" % [bill_id, chip["id"]])
+				assert_eq(int(now[chip["id"]]) - int(standing[chip["id"]]), expected, "%s %s" % [bill_id, chip["id"]])
+
+
+## Every organization's standing and every country's bar, by ID: what a law's chips can name.
+func _standing_and_bars() -> Dictionary:
+	var out: Dictionary = GameState.booster_standing.duplicate()
+	for bar: Dictionary in DataDB.bars:
+		out[str(bar["bar_id"])] = RunBars.value_of(GameState, str(bar["bar_id"]))
+	return out
 
 
 func test_the_result_panel_shows_only_what_the_result_moves() -> void:

@@ -2452,13 +2452,11 @@ func _open_factors(title_name: String, causes: Array, meta_name: String, lead: S
 func _with_booster_icon(booster_id: String, content: Control) -> Control:
 	var row := HBoxContainer.new()
 	row.add_theme_constant_override("separation", 14)
-	var icon := TextureRect.new()
-	icon.texture = ArtLoader.icon(booster_id)
-	icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-	icon.custom_minimum_size = Vector2(84, 84)
+	var icon := OrgChip.picture(booster_id, 84.0)
 	icon.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
 	row.add_child(icon)
+	content.custom_minimum_size.x = 0.0
+	content.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	content.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	row.add_child(content)
 	return row
@@ -3077,7 +3075,7 @@ func _party_cards(look: Dictionary) -> Array[Control]:
 		var heading := UiKit.heading(title)
 		heading.custom_minimum_size.x = 0.0
 		PartyLabel.apply(heading, party)
-		box.add_child(heading)
+		box.add_child(_with_booster_icon(party_id, heading))
 		var opinion := UiKit.line(Text.say("party_opinion.line", {
 			"score": detail["opinion"],
 			"band": _band_word(str(detail["band"])),
@@ -3131,8 +3129,8 @@ func _show_party_detail(party_id: String) -> void:
 	var leader_id := str(party.get("leader_opp_id", "")) if party.get("leader_opp_id") != null else ""
 	var leader := str(DataDB.get_opponent(leader_id).get("name", "")) if not leader_id.is_empty() else ""
 	var seats := int(party.get("seats", 0)) if party.get("seats") != null else 0
-	head_column.add_child(UiKit.line(Text.say("party_opinion.seats_line" if not leader.is_empty() else "party_opinion.seats_line_no_leader",
-		{"count": seats, "leader": leader}), "HeaderLabel"))
+	head_column.add_child(_with_booster_icon(party_id, UiKit.line(Text.say("party_opinion.seats_line" if not leader.is_empty()
+		else "party_opinion.seats_line_no_leader", {"count": seats, "leader": leader}), "HeaderLabel")))
 	var opinion := UiKit.line(Text.say("party_opinion.line", {"score": detail["opinion"], "band": _band_word(str(detail["band"]))}))
 	head_column.add_child(opinion)
 	var held := int(detail["stakeholder"])
@@ -5889,6 +5887,7 @@ func _show_briefing() -> void:
 		"travel_mode": _travel_mode,
 		"travel_options": RunOffices.level_travel_options(GameState, _chosen_level),
 		"room_tips": _room_tips(expanded),
+		"countries": InternationalModel.briefing_countries(expanded),
 		"bar_lines": InternationalModel.briefing_lines(expanded) + (CampaignNotices.terms_lines(RunHall.terms(GameState, str(_chosen_level["hall"]["host"]))) if _chosen_level.has("hall") else (CampaignNotices.debate_lines() if _chosen_level.has("debate") else [] as Array[String])),
 	}
 	_briefing_panel.open_brief(LevelBriefing.build(expanded, GameState.difficulty, DataDB.balance_base, context))

@@ -128,6 +128,8 @@ def main():
 
     flat("Audience icons (Boosters panel)", "icon",
          [(s["segment_id"], s.get("name_en", "")) for s in load("segments")])
+    flat("Country icons", "icon", [(b["bar_id"], b["country"]) for b in load("bars")])
+    flat("Party icons", "icon", [(p["party_id"], p["name"]) for p in load("parties")])
 
     # Shop items and cosmetic packages name their own icon file in an Icon
     # column (a blank cell falls back to the item's ID, the same rule the game

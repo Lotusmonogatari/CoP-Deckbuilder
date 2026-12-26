@@ -125,7 +125,7 @@ func test_the_law_moves_the_bar_stops_its_drift_and_pays_an_aye() -> void:
 	RunEvents.apply_event_choice(GameState, FOLDER, "A")
 	_vote(_bill, true)
 	assert_eq(RunBars.value_of(GameState, _bar), _edge() - 5)
-	assert_true(GameState.last_law_lines.has(RunBars.change_line(_bar, -5)))
+	assert_has(StatuteBook.effect_chips(DataDB.law_effects, _bill, true, StatuteBook.ONCE), {"id": _bar, "delta": -5}, "the result shows the country's chip")
 	GameState.meta["Funds"] = 0
 	var fund := GameState.campaign_fund
 	for week in 5:
@@ -250,7 +250,7 @@ func test_a_country_switched_off_never_opens() -> void:
 func test_the_player_reads_what_the_vote_does_before_and_after_it() -> void:
 	var before := "\n".join(PackedStringArray(RunExtremes.stakes(_bill)))
 	assert_string_contains(before, str(_row()["donor_group"]))
-	assert_string_contains(before, RunBars.change_line(_bar, -5))
+	assert_has(StatuteBook.bar_chips(DataDB.law_effects, _bill, true), {"id": _bar, "delta": -5})
 	assert_string_contains("\n".join(PackedStringArray(RunExtremes.stakes(MOTION))), RunExtremes.bill_name(_row()))
 	assert_eq(RunExtremes.stakes("BI_NONE"), [] as Array[String])
 	_to(_edge() + 1)

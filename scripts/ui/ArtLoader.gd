@@ -195,6 +195,11 @@ static func icon(icon_name: String) -> Texture2D:
 	return _load(_first_existing([folder("icon") + icon_name + ".png"]), icon_name)
 
 
+## Whether an icon's file is there (a country or a party without one shows a labelled square, OrgChip).
+static func icon_is_drawn(icon_name: String) -> bool:
+	return exists(folder("icon") + icon_name + ".png")
+
+
 ## A Cafeteria dish's picture (assets/icons/dish_vc20.png for choice VC20), or
 ## null when that dish is not drawn yet: a dish without a picture simply shows
 ## no picture, not a placeholder square.
@@ -395,15 +400,20 @@ static func _load(path: String, id_for_placeholder: String) -> Texture2D:
 
 
 const ITEM_ICON_FALLBACK := Color(0.2, 0.42, 0.85)
-static var _blue_icon: Texture2D = null
+static var _squares: Dictionary = {}
 
 
 static func _blue_square() -> Texture2D:
-	if _blue_icon == null:
+	return flat_square(ITEM_ICON_FALLBACK)
+
+
+## A plain square of one color, kept so each is made once.
+static func flat_square(color: Color) -> Texture2D:
+	if not _squares.has(color):
 		var image := Image.create(PLACEHOLDER_SIZE, PLACEHOLDER_SIZE, false, Image.FORMAT_RGBA8)
-		image.fill(ITEM_ICON_FALLBACK)
-		_blue_icon = ImageTexture.create_from_image(image)
-	return _blue_icon
+		image.fill(color)
+		_squares[color] = ImageTexture.create_from_image(image)
+	return _squares[color]
 
 
 ## A flat coloured square standing in for missing art.

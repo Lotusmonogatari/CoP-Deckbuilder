@@ -222,3 +222,18 @@ func test_a_long_stage_title_is_one_smaller_line_and_details_holds_the_full_name
 	assert_lt(title.get_combined_minimum_size().y, 1.6 * title.get_theme_font_size("font_size") * 1.6, "one line tall")
 	assert_eq(title.get_parent(), screen.get_node("%StageNameJP").get_parent().get_parent(), "the title sits above the row of Japanese name and turn counter")
 	assert_eq(screen.get_node("%TurnLabel").get_parent(), screen.get_node("%StageNameJP").get_parent(), "turn counter shares the row under it")
+
+
+## A won room about another country shows that country's chip beside the organizations' (2026-12-26).
+func test_a_won_topic_room_shows_the_country_it_moved() -> void:
+	for level: Dictionary in DataDB.levels:
+		for stage: Dictionary in BattleSetup.expand_level(level).get("stages", []):
+			var moves := AlignmentBars.stage_effects(stage, "Support")
+			if moves.is_empty():
+				continue
+			GameState.bar_rooms_counted.clear()
+			GameState.bill_stance = {"bill_id": str(level.get("topic", "")), "lean": "Support"}
+			assert_eq(OutcomePresenter.country_changes(stage), moves)
+			GameState.bill_stance = {}
+			return
+	fail_test("no room moves a country")

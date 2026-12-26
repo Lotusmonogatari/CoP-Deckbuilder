@@ -43,3 +43,14 @@ func test_side_chips_carry_no_number() -> void:
 	var row := OrgChip.side_row(["BO05"], true)
 	add_child_autofree(row)
 	assert_eq((row.find_child("Mark", true, false) as Label).text, "")
+
+
+func test_every_country_and_party_has_a_chip_and_a_stand_in_until_it_is_drawn() -> void:
+	for id: String in DataDB.bars.map(func(b: Dictionary) -> String: return str(b["bar_id"])) + DataDB.parties.map(func(p: Dictionary) -> String: return str(p["party_id"])):
+		assert_false(OrgChip.name_of(id).is_empty(), id)
+		for icon: Control in [OrgChip.make(id, 2), OrgChip.picture(id, 84.0)]:
+			add_child_autofree(icon)
+			assert_eq(icon.has_node("StandIn"), not ArtLoader.icon_is_drawn(id), "%s: words only while the icon is not drawn" % id)
+	var drawn := OrgChip.picture("BO05", 84.0)
+	add_child_autofree(drawn)
+	assert_false(drawn.has_node("StandIn"), "an organization keeps its own icon")

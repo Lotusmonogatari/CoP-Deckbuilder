@@ -15,7 +15,9 @@ Read from the data and the folders on disk. The opponents are in `op_art_priorit
 | 7 | The "defeated" face of the four protagonists | 4 | Their "damaged" face |
 | 7b | Portraits of the 20 rivals (`RV01_neutral.png` to `RV20_neutral.png`, in `assets/characters/`) | 20 | A green box with the file name, in the debate |
 | 7c | Icons for the street supplies (tissues, posters, hand warmers, megaphone) | 4 | Simple icons Claude drew |
-| | **Needed** | **40** | |
+| 7d | Icons for the six countries (`BR01.png` to `BR06.png`) | 6 | A blue square with the country's name |
+| 7e | Icons for the six parties (`PT01.png` to `PT06.png`) | 6 | A square in the party's color with its initials |
+| | **Needed** | **52** | |
 | 8 | Pictures for events that have none | up to 64 | The event shows without a picture |
 | 9 | Painted versions of the city drawings | 42, and 18 for Beijing's seasons | The drawings from the mock-ups |
 | | **Would be nice** | **up to 124** | |
@@ -122,6 +124,32 @@ Folder `assets/characters/protagonists/`, whole figure, transparent, like their 
 | PC02_defeated.png | Haru Yashi |
 | PC03_defeated.png | Arata Ran |
 | PC04_defeated.png | Jyurou Nishihara |
+
+## 7d. Country icons
+
+Folder `assets/icons/`, square, 1024 x 1024, transparent, in the look of the organization icons. One famous building for each country (Cameron, 2026-12-26); the building is a suggestion. The icon is shown small with a number over it, so a bold outline reads best.
+
+| File | Country | Suggested building |
+|---|---|---|
+| BR01.png | Japan | Tokyo Tower |
+| BR02.png | USA | The U.S. Capitol |
+| BR03.png | Peru | Machu Picchu |
+| BR04.png | Italy | The Colosseum |
+| BR05.png | China | The Temple of Heaven |
+| BR06.png | Singapore | Marina Bay Sands |
+
+## 7e. Party icons
+
+Folder `assets/icons/`, square, 1024 x 1024. The party's initials on its color (Cameron, 2026-12-26).
+
+| File | Party | Letters | Color (R, G, B) |
+|---|---|---|---|
+| PT01.png | Butsutou | BU | 255, 140, 0 |
+| PT02.png | Yezo Heritage Party | YHP | 0, 255, 255 |
+| PT03.png | Frontier Party | FP | 0, 128, 0 |
+| PT04.png | Five Point Independents | FPI | 128, 0, 255 |
+| PT05.png | Keizaijiyuutou | KJT | 255, 0, 0 |
+| PT06.png | Country Initiative | CI | 150, 75, 0 |
 
 ## 8. Events with no picture
 

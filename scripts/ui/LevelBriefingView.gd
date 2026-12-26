@@ -407,10 +407,12 @@ static func _note_cell(look: Dictionary, has_bonus: bool) -> Control:
 
 # --- the organizations card -----------------------------------------------------------------
 
-## "Organizations, if you win": each organization's icon (an OrgChip, so a tap names it), its name and its range.
+## "Organizations, if you win": each organization's icon (an OrgChip, so a tap names it), its name and its range; under them the
+## countries whose alignment the level moves, with what moves each (2026-12-26).
 static func _orgs_card(view: Dictionary, look: Dictionary) -> Control:
 	var orgs: Array = (view.get("bonus", {}) as Dictionary).get("orgs", [])
-	if orgs.is_empty():
+	var countries: Array = view.get("countries", [])
+	if orgs.is_empty() and countries.is_empty():
 		return null
 	var card := PanelContainer.new()
 	card.name = "OrgsCard"
@@ -418,26 +420,42 @@ static func _orgs_card(view: Dictionary, look: Dictionary) -> Control:
 	var column := VBoxContainer.new()
 	column.add_theme_constant_override("separation", int(LevelBriefingStyles.len_px(4.0)))
 	card.add_child(column)
-	column.add_child(_label(LevelBriefingStyles.title_text(look, Text.say("briefing.orgs_if_win")), LevelBriefingStyles.SIZE_HEADING, look["ink"], true))
-	for org: Dictionary in orgs:
-		column.add_child(_org_row(org, look))
+	for part: Array in [["briefing.orgs_if_win", orgs], ["briefing.countries", countries]]:
+		if (part[1] as Array).is_empty():
+			continue
+		column.add_child(_label(LevelBriefingStyles.title_text(look, Text.say(str(part[0]))), LevelBriefingStyles.SIZE_HEADING, look["ink"], true))
+		for entry: Dictionary in part[1]:
+			column.add_child(_country_row(entry, look) if entry.has("values")
+				else _target_row(str(entry["id"]), int(entry["max"]), org_range(int(entry["min"]), int(entry["max"])), look))
 	return card
 
 
-static func _org_row(org: Dictionary, look: Dictionary) -> Control:
-	var id := str(org["id"])
+## A country: its icon and name, and one line for each thing that moves it ("If it passes: +2").
+static func _country_row(country: Dictionary, look: Dictionary) -> Control:
+	var lines := PackedStringArray()
+	var lowest := 0
+	var highest := 0
+	for value: Array in country["values"]:
+		lines.append(Text.say("briefing.bar_effect", {"when": str(value[0]), "change": "%+d" % int(value[1])}))
+		lowest = mini(lowest, int(value[1]))
+		highest = maxi(highest, int(value[1]))
+	# Up one way and down the other: neither green nor red.
+	return _target_row(str(country["id"]), 0 if lowest < 0 and highest > 0 else lowest + highest, "\n".join(lines), look)
+
+
+static func _target_row(id: String, tint: int, amount: String, look: Dictionary) -> Control:
 	var row := HBoxContainer.new()
 	row.name = "OrgRow_" + id
 	row.add_theme_constant_override("separation", int(LevelBriefingStyles.len_px(10.0)))
 	row.custom_minimum_size = Vector2(0, LevelBriefingStyles.len_px(30.0))
-	var icon := OrgChip.make(id, int(org["max"]), false, LevelBriefingStyles.len_px(ORG_ICON), false)
+	var icon := OrgChip.make(id, tint, false, LevelBriefingStyles.len_px(ORG_ICON), false)
 	icon.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	row.add_child(icon)
 	var name := _label(OrgChip.name_of(id), LevelBriefingStyles.SIZE_BODY - 0.5, look["ink"], false)
 	name.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	name.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	row.add_child(name)
-	var range := _label(org_range(int(org["min"]), int(org["max"])), LevelBriefingStyles.SIZE_BODY - 0.5, look["ink"], false, false)
+	var range := _label(amount, LevelBriefingStyles.SIZE_BODY - 0.5, look["ink"], false, false)
 	range.name = "Range"
 	range.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 	range.size_flags_vertical = Control.SIZE_SHRINK_CENTER

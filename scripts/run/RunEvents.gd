@@ -139,6 +139,7 @@ static func apply_event_choice(gs: Node, event_id: String, letter: String, deleg
 	RunExtremes.scene_answered(gs, event_id)
 	if not scene.is_empty():
 		lines.append_array(RunCampaign._campaign_scene_answered(gs, scene, chosen, letter))
+	chips.append_array(RunBars.on_event_choice(gs, chosen))
 	lines.append_array(_apply_event_links(gs, chosen, delegate_id, str(gs.promise_scene.get("accuser_id", "")) if RunBrokenPromises.is_scene(event) else ""))
 	RunCrisis.check_crisis_triggers(gs)
 	return {"ok": true, "result_text": RunCampaign.fill_scene_text(gs, event_id, str(chosen.get("result_text", ""))), "lines": lines,
@@ -253,7 +254,7 @@ static func _log_event_fired(gs: Node, event: Dictionary, event_id: String) -> v
 ## What an answered event choice does through its link columns (2026-12-17): lodges its hand-made Rumor! or Scandal!, moves every
 ## hired person's Loyalty (2026-12-17). Returns the lines that tell the player.
 static func _apply_event_links(gs: Node, choice: Dictionary, delegate_id: String = "", accuser_id: String = "") -> Array[String]:
-	var lines: Array[String] = RunBars.on_event_choice(gs, choice)
+	var lines: Array[String] = []
 	var claim_id := EventLinks.accusation_of(choice)
 	if not claim_id.is_empty():
 		RunAccusations.queue_hand_made_accusation(gs, claim_id, accuser_id)

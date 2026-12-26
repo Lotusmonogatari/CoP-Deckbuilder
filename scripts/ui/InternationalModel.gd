@@ -102,14 +102,31 @@ static func latest_moment(bar_id: String) -> Dictionary:
 	return {}
 
 
-## The briefing's lines for a level about another country: how far winning every room moves its bar, for each side.
+## What a level does to other countries' bars, for the briefing's card: [ { "id": bar, "values": [ [when, points], ... ] } ]. A topic
+## moves them by the side argued (every room won); a bill by whether it passes.
+static func briefing_countries(level: Dictionary) -> Array[Dictionary]:
+	var bill_id := str(DataDB.get_floor_vote(str(level.get("level_id", ""))).get("bill_id", ""))
+	var sides: Array = [["briefing.if_support", RunBars.level_effects(GameState, level, "Support")],
+		["briefing.if_oppose", RunBars.level_effects(GameState, level, "Oppose")]]
+	for passed: bool in ([] if bill_id.is_empty() else [true, false]):
+		var moved := {}
+		for chip: Dictionary in StatuteBook.bar_chips(DataDB.law_effects, bill_id, passed):
+			moved[chip["id"]] = int(moved.get(chip["id"], 0)) + int(chip["delta"])
+		sides.append(["extreme.if_passed" if passed else "extreme.if_failed", moved])
+	var rows: Array[Dictionary] = []
+	for bar_id: String in bar_ids():
+		var values: Array = []
+		for side: Array in sides:
+			if int((side[1] as Dictionary).get(bar_id, 0)) != 0:
+				values.append([Text.say(str(side[0])), int(side[1][bar_id])])
+		if not values.is_empty():
+			rows.append({"id": bar_id, "values": values})
+	return rows
+
+
+## What else the briefing says about them, in words: a home topic that has already counted, and a bill at a bar's extreme.
 static func briefing_lines(level: Dictionary) -> Array[String]:
 	var lines: Array[String] = []
-	var for_it := RunBars.level_effects(GameState, level, "Support")
-	var against := RunBars.level_effects(GameState, level, "Oppose")
-	for bar_id: String in for_it:
-		lines.append(Text.say("briefing.bar_effect", {"bar": str(AlignmentBars.find(DataDB.bars, bar_id).get("name", bar_id)),
-			"support": "%+d" % int(for_it[bar_id]), "oppose": "%+d" % int(against.get(bar_id, 0))}))
 	for bar_id: String in RunBars.counted_bars(GameState, level):
 		lines.append(Text.say("briefing.bar_counted", {"bar": str(AlignmentBars.find(DataDB.bars, bar_id).get("name", bar_id))}))
 	var bill := DataDB.get_floor_vote(str(level.get("level_id", "")))

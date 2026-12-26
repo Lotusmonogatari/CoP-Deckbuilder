@@ -14,10 +14,12 @@ static func make(offer: Dictionary) -> PanelContainer:
 	var reaction: Dictionary = offer.get("reaction", {})
 	column.add_child(_words(Text.say("amendment.reaction"), "AmendmentReaction"))
 	column.add_child(OrgChip.row(StanceLines.chip_entries(reaction.get("orgs", {})), true, CHIP))
-	var parties := StanceLines.party_changes(reaction.get("parties", {}))
+	var parties := StanceLines.chip_entries(reaction.get("parties", {}))
 	if not parties.is_empty():
 		column.add_child(_words(Text.say("amendment.parties"), "AmendmentPartiesHead"))
-		column.add_child(_words(CauseLines.join(parties), "AmendmentParties"))
+		var party_row := OrgChip.row(parties, true, CHIP)
+		party_row.name = "AmendmentParties"
+		column.add_child(party_row)
 	var why := _refusal(offer)
 	if not why.is_empty():
 		var note := _words(why, "AmendmentRefusal")

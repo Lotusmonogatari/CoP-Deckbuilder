@@ -451,3 +451,11 @@ A donor group is a group of businesses that gains from a law passed when an alig
 | Haru Yashi | Yezo Heritage Party, Keizaijiyuutou, Country Initiative, Socialist Party, People's Democratic Hope Party |
 | Arata Ran | Frontier Party, Country Initiative, Butsutou, Yezo Heritage Party, Historical Revivalists |
 | Jyurou Nishihara | Butsutou, Frontier Party, Keizaijiyuutou, Yezo Heritage Party, Global Fraternity Association |
+
+## 30. What moves a country's bar (Cameron, 2026-12-26)
+
+| Subject | Ruling |
+|---|---|
+| The semiconductor plant (TP35) | It would make **advanced** chips, so both countries care: in support USA +1 and China -1, in opposition USA -1 and China +1 |
+| The surveillance cameras (BI48) | The cameras are by a **Chinese maker**: passed, China +1 and USA -1 |
+| Workers from abroad (BI06 visas, BI68 Towada pickers, BI72 inn staff) | They come from Singapore, Peru, and other countries in Southeast Asia and Africa: passed, Singapore +1 and Peru +1 |

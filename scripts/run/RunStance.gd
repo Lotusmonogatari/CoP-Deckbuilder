@@ -186,10 +186,8 @@ static func _apply_law_effect_rows(gs: Node, rows: Array) -> void:
 		if effects is Array:
 			RunMeta._apply_reward_entries(gs, effects)
 		for change: Variant in (row["bar_effects"] if row.get("bar_effects") is Array else []):
-			var bar_id := str((change as Dictionary).get("target", ""))
-			var moved := RunBars.move(gs, bar_id, SafeNum.to_int((change as Dictionary).get("delta")), RunBars.WHY_LAW, str(row.get("bill_id", "")))
-			if moved != 0:
-				gs.last_law_lines.append(RunBars.change_line(bar_id, moved))
+			# Told by the chips of the vote's result and of the law's record (StatuteBook.effect_chips).
+			RunBars.move(gs, str((change as Dictionary).get("target", "")), SafeNum.to_int((change as Dictionary).get("delta")), RunBars.WHY_LAW, str(row.get("bill_id", "")))
 		var deltas := StatuteBook.meta_deltas(row)
 		var bill_id := str(row.get("bill_id", ""))
 		gs._cause = Text.say("record.cause_law", {"bill": str(

@@ -59,6 +59,7 @@ static func bar_card(look: Dictionary, bar: Dictionary) -> Control:
 	value.name = "BarValue"
 	_one_line(value)
 	value.add_theme_font_size_override("font_size", OfficeFrameStyles.px(LevelBriefingStyles.SIZE_BIG + 6.0))
+	numbers.add_child(OrgChip.picture(str(bar["bar_id"]), 84.0))
 	numbers.add_child(value)
 	var band := _label(str(bar["band"]))
 	band.name = "BarBand"

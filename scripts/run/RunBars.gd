@@ -180,14 +180,14 @@ static func level_effects(gs: Node, level: Dictionary, side: String) -> Dictiona
 	return sum
 
 
-## A choice's Bar Effects cell (Event Choices, 2026-12-24) moves the bars. Returns what really moved, as lines.
-static func on_event_choice(gs: Node, choice: Dictionary) -> Array[String]:
-	var lines: Array[String] = []
+## A choice's Bar Effects cell (Event Choices, 2026-12-24) moves the bars. Returns what really moved, as chip entries.
+static func on_event_choice(gs: Node, choice: Dictionary) -> Array:
+	var chips: Array = []
 	for entry: Dictionary in (choice["bar_effects"] if choice.get("bar_effects") is Array else []):
 		var moved := move(gs, str(entry["target"]), int(entry["delta"]), WHY_EVENT, str(choice.get("event_id", "")))
 		if moved != 0:
-			lines.append(change_line(str(entry["target"]), moved))
-	return lines
+			chips.append({"id": str(entry["target"]), "delta": moved})
+	return chips
 
 
 ## "Peru–Yezo Alignment +2".

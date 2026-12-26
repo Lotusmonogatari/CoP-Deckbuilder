@@ -6,8 +6,9 @@ extends RefCounted
 ## fade. Tapping the chip opens a small overlay with the organization's name,
 ## so the name is one tap away without being printed beside every number.
 ##
-## A target can be an organization (BOxx) or an audience group (SGxx); both
-## have an icon and a name in the data. A preview (what a choice WOULD do)
+## A target can be an organization (BOxx), an audience group (SGxx), a country
+## (its alignment bar, BRxx) or a party (PTxx) (2026-12-26); all have a name in
+## the data, and one that is not drawn yet shows a labelled square. A preview (what a choice WOULD do)
 ## wears a white outline, so it never reads as something that already
 ## happened. Names come from the data, never from a script.
 
@@ -20,12 +21,63 @@ const LOSS := ListeningStrip.LOSS
 const NEUTRAL := ListeningStrip.NEUTRAL
 
 
-## The display name of a BOxx or SGxx target, "" when the data has none.
+## The display name of a target, "" when the data has none.
 static func name_of(target_id: String) -> String:
 	var found: Dictionary = DataDB.get_booster(target_id)
 	if found.is_empty():
 		found = DataDB.get_segment(target_id)
+	if found.is_empty():
+		return str(_country_or_party(target_id).get("name", ""))
 	return str(found.get("name_en", ""))
+
+
+static func _country_or_party(target_id: String) -> Dictionary:
+	var bar := AlignmentBars.find(DataDB.bars, target_id)
+	return DataDB.get_party_by_id(target_id) if bar.is_empty() else bar
+
+
+## A target's icon on its own, with no number (the Parties tab, the International page).
+static func picture(target_id: String, size: float) -> TextureRect:
+	var icon := TextureRect.new()
+	icon.name = "Icon_" + target_id
+	icon.texture = _texture(target_id)
+	icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	icon.custom_minimum_size = Vector2(size, size)
+	icon.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	icon.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_add_stand_in(icon, target_id, size, VERTICAL_ALIGNMENT_CENTER)
+	return icon
+
+
+## The drawn icon; until a party's is drawn, a square of its color, and a plain blue one for a country.
+static func _texture(target_id: String) -> Texture2D:
+	var found := _country_or_party(target_id)
+	if found.is_empty() or ArtLoader.icon_is_drawn(target_id):
+		return ArtLoader.icon(target_id)
+	return ArtLoader.flat_square(PartyDisplay.color_for(found) if found.has("party_id") else ArtLoader.ITEM_ICON_FALLBACK)
+
+
+## The words on a stand-in square: the country's name or the party's short name, sized to fit. Nothing once the icon is drawn.
+static func _add_stand_in(icon: Control, target_id: String, size: float, place: VerticalAlignment) -> void:
+	var found := _country_or_party(target_id)
+	if found.is_empty() or ArtLoader.icon_is_drawn(target_id):
+		return
+	var words := str(found.get("country", found.get("short_name", "")))
+	var label := Label.new()
+	label.name = "StandIn"
+	label.text = words
+	label.set_anchors_preset(Control.PRESET_FULL_RECT)
+	label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	label.vertical_alignment = place
+	label.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	label.add_theme_stylebox_override("normal", StyleBoxEmpty.new())
+	var letters := int(minf(size / 3.0, size * 1.35 / maxf(words.length(), 1.0)))
+	label.add_theme_font_size_override("font_size", letters)
+	label.add_theme_color_override("font_color", Color.WHITE)
+	label.add_theme_color_override("font_outline_color", Color.BLACK)
+	label.add_theme_constant_override("outline_size", maxi(2, letters / 7))   # a thick outline would fill small letters in
+	icon.add_child(label)
 
 
 ## One chip. `delta` is the signed change; `preview` marks a pending one. `label` (2026-11-19) replaces
@@ -34,7 +86,7 @@ static func make(target_id: String, delta: int, preview: bool = false, size: flo
 		numbered: bool = true, detail: String = "", label: String = "") -> Button:
 	var chip := Button.new()
 	chip.name = "OrgChip_%s" % target_id
-	chip.icon = ArtLoader.icon(target_id)
+	chip.icon = _texture(target_id)
 	chip.expand_icon = true
 	chip.custom_minimum_size = Vector2(size, size)
 	chip.focus_mode = Control.FOCUS_NONE
@@ -43,6 +95,8 @@ static func make(target_id: String, delta: int, preview: bool = false, size: flo
 	chip.set_meta("preview", preview)
 	chip.tooltip_text = name_of(target_id)
 	_dress(chip, delta, preview, size, numbered, label)
+	# With a number in the middle, a stand-in's name goes under it.
+	_add_stand_in(chip, target_id, size, VERTICAL_ALIGNMENT_BOTTOM if numbered else VERTICAL_ALIGNMENT_CENTER)
 	# `detail` (2026-11-02) is a second paragraph for the name pop-up: the
 	# styles this organization likes and dislikes, on the stage's Details screen.
 	var shown := name_of(target_id) if detail.is_empty() else "%s\n%s" % [name_of(target_id), detail]
@@ -93,7 +147,7 @@ static func sorted(entries: Array) -> Array:
 
 
 ## Folds repeated targets together (two effects on one organization read as
-## one chip) and drops anything that is not a BOxx/SGxx target.
+## one chip) and drops anything the data has no name for.
 static func merged(entries: Array) -> Array:
 	var order: Array[String] = []
 	var totals: Dictionary = {}

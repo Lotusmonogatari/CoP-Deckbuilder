@@ -295,8 +295,25 @@ func _add_bill_card(column: VBoxContainer, look: Dictionary) -> void:
 		"requirement": VoteWords.requirement_label(engine.requirement()),
 		"needed": engine.yes_needed_now(), "house": house})
 	bill_box.add_child(rule)
-	# What the result does to an alignment bar, said before the vote (2026-12-24).
-	for words: String in RunExtremes.stakes(str(engine.bill().get("bill_id", "")), bool(engine.bill().get("amended", false))):
+	# What the result does to another country's alignment bar, said before the vote (2026-12-24), as chips (2026-12-26).
+	var bill_id := str(engine.bill().get("bill_id", ""))
+	for passes: bool in [true, false]:
+		var countries := StatuteBook.bar_chips(DataDB.law_effects, bill_id, passes, RunAmendment.law_size(bool(engine.bill().get("amended", false))))
+		if countries.is_empty():
+			continue
+		var stake_row := HBoxContainer.new()
+		stake_row.name = "CountriesIfPassed" if passes else "CountriesIfFailed"
+		stake_row.add_theme_constant_override("separation", 16)
+		var when := UiKit.line(Text.say("extreme.if_passed" if passes else "extreme.if_failed"))
+		when.custom_minimum_size.x = 0.0
+		when.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		when.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		stake_row.add_child(when)
+		var chips := OrgChip.row(countries, true, 90.0)
+		chips.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		stake_row.add_child(chips)
+		bill_box.add_child(stake_row)
+	for words: String in RunExtremes.stakes(bill_id):
 		var stake := Label.new()
 		stake.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		stake.text = words

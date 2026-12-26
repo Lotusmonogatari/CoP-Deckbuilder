@@ -278,13 +278,6 @@ func _what_it_was_worth(stage: Dictionary, score: int, side: String = "win") -> 
 			changes.append(Text.say("reward.delta",
 				{"name": name, "amount": Phrase.meta_amount(name, int(moved[name]), true)}))
 
-	# A room about a topic also moves that country's alignment bar, for the side the player argued (2026-12-24).
-	if side == "win":
-		var bars := RunBars.stage_effects(GameState, stage)
-		for bar_id: String in bars:
-			if RunBars.is_running(bar_id):
-				changes.append(RunBars.change_line(bar_id, int(bars[bar_id])))
-
 	var xp := MetaRules.stage_delta(stage, side + "_delta_xp")
 	if xp > 0:
 		changes.append(Text.say("outcome.xp", {"count": xp}))
@@ -397,6 +390,9 @@ func _build_booster_icons(engine: BattleEngine, stage: Dictionary = {}) -> void:
 		return
 	var changes := booster_changes(engine)
 	changes = with_drift(changes, bill_changes(stage, engine.state.outcome))
+	# A room about a topic also moves that country's alignment bar, for the side the player argued (2026-12-24).
+	if engine.state.outcome == "win":
+		changes = with_drift(changes, country_changes(stage))
 	if changes.is_empty():
 		return
 	# Biggest gain first, biggest loss last (stable, so a tie keeps the order
@@ -415,6 +411,16 @@ func _build_booster_icons(engine: BattleEngine, stage: Dictionary = {}) -> void:
 		chip.name = "BoosterIcon_%s" % change["booster_id"]
 		row.add_child(chip)
 	_boosters_box.show()
+
+
+## { bar_id: points } a won room moves, before GameState applies it.
+static func country_changes(stage: Dictionary) -> Dictionary:
+	var out := {}
+	var bars := RunBars.stage_effects(GameState, stage)
+	for bar_id: String in bars:
+		if RunBars.is_running(bar_id):
+			out[bar_id] = int(bars[bar_id])
+	return out
 
 
 ## Highest net change first, lowest last; ties keep their incoming order.

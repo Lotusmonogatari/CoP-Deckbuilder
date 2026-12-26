@@ -168,7 +168,13 @@ static func effect_chips(law_effects: Array, bill_id: String, passed: bool, timi
 			for entry: Variant in entries:
 				if entry is Dictionary and RewardTargets.is_booster(str((entry as Dictionary).get("target", ""))):
 					chips.append({"id": str(entry.get("target", "")), "delta": SafeNum.to_int(entry.get("delta"))})
-	return chips
+	return chips + (bar_chips(law_effects, bill_id, passed, org_size) if timing == ONCE else [])
+
+
+## The countries a vote moves, as OrgChip entries (2026-12-26).
+static func bar_chips(law_effects: Array, bill_id: String, passed: bool, org_size: int = FULL_SIZE) -> Array:
+	return bar_effects(law_effects, bill_id, passed, org_size).map(func(entry: Dictionary) -> Dictionary:
+		return {"id": str(entry["target"]), "delta": SafeNum.to_int(entry.get("delta"))})
 
 
 ## The Law Effects rows for this bill and outcome, with this timing. `org_size` is for a bill that was amended (2026-12-23, Cameron): each

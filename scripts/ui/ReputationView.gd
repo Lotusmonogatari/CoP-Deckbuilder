@@ -151,7 +151,7 @@ static func bar(look: Dictionary, value: float) -> ProgressBar:
 	return bar
 
 
-## The parties' opinion of the player: a colour swatch, the name, the score, two to a row.
+## The parties' opinion of the player: its icon, the name, the score, two to a row.
 static func _parties_card(look: Dictionary, model: Dictionary, handlers: Dictionary) -> Control:
 	var card := OfficeFrameStyles.card(look, Text.say("office.parties"))
 	card.name = "OverviewParties"
@@ -172,14 +172,7 @@ static func _party_cell(party: Dictionary) -> Control:
 	cell.name = "Party_" + str(party["id"])
 	cell.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	cell.add_theme_constant_override("separation", int(OfficeFrameStyles.len_px(6.0)))
-	var swatch := PanelContainer.new()
-	var box := StyleBoxFlat.new()
-	box.bg_color = party["colour"]
-	box.set_corner_radius_all(20)
-	swatch.add_theme_stylebox_override("panel", box)
-	swatch.custom_minimum_size = Vector2(OfficeFrameStyles.len_px(11.0), OfficeFrameStyles.len_px(11.0))
-	swatch.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	cell.add_child(swatch)
+	cell.add_child(OrgChip.picture(str(party["id"]), OfficeFrameStyles.len_px(22.0)))
 	var name := Label.new()
 	name.text = str(party["name"])
 	name.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
