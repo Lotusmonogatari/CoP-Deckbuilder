@@ -31,6 +31,28 @@ Phase 2 does not wait for phase 1; either can go first.
 
 The fourteen rulings of 2026-12-25 in the content team's document stand (losing the seat ends the run without the net, never money, the freeze at Campaign Open, and the rest).
 
+## Measured: how strong is a player at the first Campaign Open?
+
+Four simulated runs of 165 weeks (`tools/strategy_playtest.gd`, `PLAYTEST_CAMPAIGN=1`), one seed each, so a guide and not a precise answer. The simulated player wins 82 to 98% of rooms.
+
+| Player | Strength | Committee score | Outcome |
+|---|---|---|---|
+| Kenshin Sako, never uses the Campaign Office | 58 | 61 | District |
+| Arata Ran, uses it, leaves dues unpaid | 63 | 44 | List |
+| Jyurou Nishihara, careless with gaffes, leaves dues unpaid | 58 | 42 | List |
+| Kenshin Sako, uses it, pays the dues | 77 | 77 | District with the net |
+
+- **Strength is settled after about a year** and moves only a few points in the two that follow. Rivals who move give those years a purpose.
+- **Dues decide the committee more than strength does:** the two on the list had Party support 0 and a committee standing of 3.
+- **The strongest rival should usually sit around 60 to 70.** A fixed line of 55 would seat a player of 63 or 77 who does nothing.
+- **Money is too small for its prices.** A fundraising call brings 40,000 yen; the players raised 1.2 to 2.2 million in three years. The fund's 10 points of strength need 25 million, and the van costs 500,000. Campaign Moment! scenes took most of what the best player raised.
+
+| Suggested number (Cameron's to decide) | Now | Suggested |
+|---|---|---|
+| Campaign fund for the full 10 points (Election War Chest Target) | 25,000,000 | 2,500,000 |
+| The van (Campaign Van Tier 0 Cost) | 500,000 | 200,000 |
+| The two upgrades | 1,500,000 and 3,000,000 | Decide when the drive can be played |
+
 ## Phase 1: The Count, with rivals
 
 **The rival bank.** A new tab, Rivals: name, party, the protagonist whose district or block they contest, and three numbers (lowest, usual and highest strength).
