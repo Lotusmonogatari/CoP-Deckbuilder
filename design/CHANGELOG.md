@@ -4844,6 +4844,7 @@ The other five cities of "City looks abroad", built like Tokyo: the same facts, 
 - **Meridith Tanner (VI190) and Konrusan Mizushima (VI191) too:** Meridith has the dog, Konrusan the cap, as on DI23 and DI21. Swapped the same way.
 - **CB37:** the stray line on the briefcase is gone; nothing else in the picture changed.
 - **VEN54:** Cameron's new picture (silver watch, gray wrist wrap, no gray shape by the apron tie), cropped like the others, with the description to match.
+- **VEN19:** Cameron's new picture, with the whole lunch tray in view, cropped the same way.
 
 ## Genders back on the right people (2026-12-26, Cameron)
 
