@@ -8492,5 +8492,137 @@
     ],
     "promise_kept_text": "You ask ten villages which of their own rules they'd never give up. Nine send you a rule, and one sends you a recipe. You take all ten to the committee, and send your guests the recipe.",
     "topic": "TP112"
+  },
+  {
+    "hosted_id": "HE01",
+    "step": 3,
+    "slot": null,
+    "option_id": "TC357",
+    "choice_text": "Send a patrol out every night of the season",
+    "tags": [
+      "fishing",
+      "security",
+      "seafood"
+    ],
+    "flavor": "A guest from the harbor nods at each word, as if counting nights.",
+    "commitment": [
+      {
+        "kind": "promise_hours",
+        "amount": 1,
+        "within": 48
+      }
+    ],
+    "promise_kept_text": "You ask the Coast Guard for a patrol off Nemuro and Kushiro every night of the season. The reply comes with a list of what it would need. You send your guests the list, and the harbor co-op adds a kettle.",
+    "topic": "TP113"
+  },
+  {
+    "hosted_id": "HE01",
+    "step": 3,
+    "slot": null,
+    "option_id": "TC358",
+    "choice_text": "Ask the owners' country for names first",
+    "tags": [
+      "foreign",
+      "humble",
+      "trade_open"
+    ],
+    "flavor": "An exporter on the tour looks relieved. The skipper beside them looks at the sea.",
+    "commitment": [
+      {
+        "kind": "promise_hours",
+        "amount": 1,
+        "within": 48
+      }
+    ],
+    "promise_kept_text": "You write to Beijing with six reports and four photographs, and ask for the names of the owners. You send your guests a copy, along with the date by which you expect an answer.",
+    "topic": "TP113"
+  },
+  {
+    "hosted_id": "HE01",
+    "step": 3,
+    "slot": null,
+    "option_id": "TC359",
+    "choice_text": "Repay the crews for their cut nets",
+    "tags": [
+      "fishing",
+      "welfare",
+      "family"
+    ],
+    "flavor": "A net mender on the walk tells you the price of twine. It is more than anyone expected.",
+    "commitment": [
+      {
+        "kind": "promise_hours",
+        "amount": 1,
+        "within": 48
+      }
+    ],
+    "promise_kept_text": "You propose a fund for cut nets and bring a mended one to the hearing, so that the members can count the knots. You send your guests the terms. The net goes home to Kushiro.",
+    "topic": "TP113"
+  },
+  {
+    "hosted_id": "HE01",
+    "step": 3,
+    "slot": null,
+    "option_id": "TC360",
+    "choice_text": "Hold a winter's fuel bill in dollars",
+    "tags": [
+      "finance",
+      "trade_open",
+      "modern"
+    ],
+    "flavor": "An importer on the walk starts to do the sum aloud. A neighbor finishes it.",
+    "commitment": [
+      {
+        "kind": "promise_hours",
+        "amount": 1,
+        "within": 48
+      }
+    ],
+    "promise_kept_text": "You propose holding enough dollars for one winter of fuel, and no more. You send your guests the sum on one page, with a drawing of a boiler.",
+    "topic": "TP114"
+  },
+  {
+    "hosted_id": "HE01",
+    "step": 3,
+    "slot": null,
+    "option_id": "TC361",
+    "choice_text": "Keep most of the reserve in yen",
+    "tags": [
+      "traditional",
+      "farm",
+      "local"
+    ],
+    "flavor": "The owner of a small shop takes your hand and gives you exact change for something you did not buy.",
+    "commitment": [
+      {
+        "kind": "promise_hours",
+        "amount": 1,
+        "within": 48
+      }
+    ],
+    "promise_kept_text": "You speak for a reserve that is mostly yen, and read out a pay slip in place of a chart. Your guests receive a copy of the speech and, by popular request, the pay slip.",
+    "topic": "TP114"
+  },
+  {
+    "hosted_id": "HE01",
+    "step": 3,
+    "slot": null,
+    "option_id": "TC362",
+    "choice_text": "Publish what the reserve holds each season",
+    "tags": [
+      "reform",
+      "finance",
+      "humble"
+    ],
+    "flavor": "Nobody on the walk knows what the reserve holds today. Two of them work in finance.",
+    "commitment": [
+      {
+        "kind": "promise_hours",
+        "amount": 1,
+        "within": 48
+      }
+    ],
+    "promise_kept_text": "You ask for the reserve's shares to be printed every season on a single line. It takes four meetings to agree on the line. You send it to your guests in large type.",
+    "topic": "TP114"
   }
 ]

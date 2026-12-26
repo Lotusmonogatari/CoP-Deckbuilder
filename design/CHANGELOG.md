@@ -4943,3 +4943,10 @@ The other five cities of "City looks abroad", built like Tokyo: the same facts, 
 - **Parties have icons** on the Parties tab, a party's own page, the Reputation overview and the card that offers an amendment. The International page shows the country's icon.
 - **Twelve icons to draw**, on the Assets tab and in `design/review/ART_NEEDED_2026-12-26.md`: one famous building for each country (`BR01.png` to `BR06.png`), the initials on the party's color for each party (`PT01.png` to `PT06.png`). Until then a labelled square stands in.
 - **Five rulings applied:** the chip plant (TP35) moves the USA and China by 1 each, the camera bill (BI48) China +1 and USA -1, the three bills on workers from abroad (BI06, BI68, BI72) Singapore +1 and Peru +1. 18 home bills move a country now.
+
+## Two home topics: boats without names, and dollars in the reserves (2026-12-26, Cameron asked for drafts)
+
+- **LV272 Boats Without Names (TP113):** nightly Coast Guard patrols off Nemuro and Kushiro, or talks with Beijing first. Town Hall, Press Conference, Committee on War. In support China -2, in opposition China +2.
+- **LV273 Dollars or Yen in the Reserves (TP114):** Policy Study, Lobbyist Meeting, Committee on Finance. In support USA +2 and Japan -2, in opposition the reverse.
+- **Everything in them is a draft for Cameron:** 468 spoken lines, 29 questions, news, hallway talk, tour answers, which organizations gain and lose, and where each party stands. The words are in `tools/topic_specs/home_patrols.py` and `home_reserves.py`.
+- **Not decided for him:** which office keeps the reserves and how large they are. No line says.

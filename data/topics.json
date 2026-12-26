@@ -4142,5 +4142,79 @@
         "disposition": "Opposed"
       }
     ]
+  },
+  {
+    "topic_id": "TP113",
+    "name": "Patrols off Nemuro and Kushiro",
+    "description": "Whether the Coast Guard should patrol the waters off Nemuro and Kushiro every night of the fishing season and hold the boats it catches, or whether Yezo should first take each case to the country the boat comes from.",
+    "room": "Hearing",
+    "stakeholders_override": "BO07+; BO22+; BO04+; BO05-; BO23-; BO09-",
+    "case_for": "Boats that hide their names cut about thirty nets a season, and only a patrol that is there every night can stop them.",
+    "case_against": "Nightly patrols are costly, a boat held by force can become a quarrel with China, and talks have already found one owner and settled the damage.",
+    "who_gains": "Fishing families off Nemuro and Kushiro, and the Coast Guard.",
+    "who_pays": "Taxpayers, exporters who sell to China, and the crews who would work the winter nights.",
+    "positions": [
+      {
+        "party_id": "PT01",
+        "disposition": "Opposed"
+      },
+      {
+        "party_id": "PT02",
+        "disposition": "Supportive"
+      },
+      {
+        "party_id": "PT03",
+        "disposition": "Supportive"
+      },
+      {
+        "party_id": "PT04",
+        "disposition": "Neutral"
+      },
+      {
+        "party_id": "PT05",
+        "disposition": "Opposed"
+      },
+      {
+        "party_id": "PT06",
+        "disposition": "Supportive"
+      }
+    ]
+  },
+  {
+    "topic_id": "TP114",
+    "name": "Yezo's Reserves in Dollars",
+    "description": "Whether Yezo should hold most of its currency reserves in US dollars, or keep most of them in yen, the money that wages and prices here are counted in.",
+    "room": "Hearing",
+    "stakeholders_override": "BO24+; BO05+; BO16+; BO10-; BO25-; BO26-",
+    "case_for": "Fuel and grain from abroad are paid for in dollars, so a reserve of dollars is ready on the day it is needed.",
+    "case_against": "Wages, rents and farm loans are in yen, and a reserve in another country's money ties Yezo to decisions made in Washington.",
+    "who_gains": "Importers, lenders with business abroad and firms that sell overseas.",
+    "who_pays": "Farm lenders, small shops and households that earn and spend in yen.",
+    "positions": [
+      {
+        "party_id": "PT01",
+        "disposition": "Opposed"
+      },
+      {
+        "party_id": "PT02",
+        "disposition": "Supportive"
+      },
+      {
+        "party_id": "PT03",
+        "disposition": "Neutral"
+      },
+      {
+        "party_id": "PT04",
+        "disposition": "Neutral"
+      },
+      {
+        "party_id": "PT05",
+        "disposition": "Supportive"
+      },
+      {
+        "party_id": "PT06",
+        "disposition": "Opposed"
+      }
+    ]
   }
 ]
