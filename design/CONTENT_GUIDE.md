@@ -642,7 +642,7 @@ A non-bill level can be about a **topic** (wildlife, a service, an industry). Ad
 | Row | How |
 |---|---|
 | Level | Location is the city's Zone; Needs Discovery `No` (the ticket is the key); no Visit Members unless a room is a member visit |
-| What moves the bar | On **Stages** only: `BR02 +1` in Bar Effects (Support), `BR02 -1` in Bar Effects (Oppose). The briefing adds up the rooms. **Event Choices** and **Venue Activities** have a Bar Effects column too |
+| What moves the bar | For a topic, on **Stages**: `BR02 +1` in Bar Effects (Support), `BR02 -1` in Bar Effects (Oppose); the briefing adds up the rooms. For a bill, on **Law Effects**, Timing Once. Two countries go in one cell: `BR05 +4; BR02 -2`. A home topic counts once a game. Sizes: 1 a side effect, 2 a clear interest, 3 or 4 when the subject is that country; a link the player could not guess gets none (Cameron, 2026-12-26). **Event Choices** and **Venue Activities** have a Bar Effects column too |
 | Office Hours in a topic level | Visitor Questions with the topic in the Bill ID column; the same visitor needs that room in their Stage ID cell. Nine people for a five-seat room (below) |
 | Place | Zone is the city; at least one activity, or the map shows it as Coming soon. One place in each city has an activity of Kind `shop` |
 | Gift | Two for each city. Shop: Region ID is the city's region (`RG02`), which is also what keeps it out of the Market at home |

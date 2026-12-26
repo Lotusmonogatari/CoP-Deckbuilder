@@ -309,6 +309,7 @@ Everything below lives in the autoload `GameState`. **Saved** means it is in `_S
 | `level_clock_started` | Clock when the current level began (−1 between levels); nothing is broken while it is set (a promise made in the level starts its clock when the level ends) | yes |
 | `office_location` | Where the player stands: Capitol or District (section 3.1). Its own field, because `WeekCalendar.normalized()` would drop it from `calendar`; a save without it loads at the Capitol | yes |
 | `alignment_bars`, `bar_moments_seen` | Each bar that has started: its value, the week it started and what moved it; and when each piece of news last came | yes |
+| `bar_rooms_counted` | The rooms on a home topic that have moved a bar; each does so once a game | yes |
 | `level_travel` | While a level with built-in trips is in progress: `{start, trips}`, so the level ends at the right office | yes |
 | `week_funds_earned`, `dues_balance` | Funds earned Monday to Friday this week; unpaid dues carried | yes |
 | `event_last_at`, `dated_events_done`, `scheduled_events`, `event_roll_due` | When events last happened, dated events played, follow-ups scheduled, whether a random event may arrive | yes (`event_roll_due` no) |
@@ -634,7 +635,8 @@ Optional **Event Choices** columns (Cameron, 2026-12-17; rules in `scripts/rules
 | Drift, a few points either way | Every week's end | Bars: Drift Min, Drift Max |
 | International news | One country every 3 weeks, taking turns, so each has news about every 18 weeks; the run's seed picks who is first (`AlignmentBars.news_turn`) | Balance `Bar: Moment Every Weeks`; Bar Moments |
 | Pay: Party support, Funds and standing, while the bar is in the player's party's range, once the player has been to the country | Every week's end, before the week's drift | Bar Goals |
-| Winning a room on a topic, by the side the player took | At the win | Stages: Bar Effects (Support), Bar Effects (Oppose). The level's briefing says the total for each side before it is played, and the win report says what moved |
+| Winning a room on a topic, by the side the player took | At the win | Stages: Bar Effects (Support), Bar Effects (Oppose). The level's briefing says the total for each side before it is played, and the win report says what moved. A topic argued **at home** (LV191, LV190, LV195) counts **once a game**, and the briefing says when it has (`RunBars.is_home_topic`); city levels and the levels at the extremes count every time |
+| The vote on a bill, passed or failed, however the player voted | At the vote | Law Effects: Bar Effects, for 14 home bills, the CPTPP and the strategic laws. A bill may move several countries; an amended one moves each by at most 1. The briefing and the vote screen say both results first |
 | An answer in a trip's story | When it is given | Event Choices: Bar Effects |
 | An activity abroad (the register and the tea, +1 each) | When it is done, once a week each (Cameron) | Venue Activities: Bar Effects, Per Week |
 

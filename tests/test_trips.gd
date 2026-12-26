@@ -292,7 +292,10 @@ func test_a_level_abroad_says_what_it_does_to_the_bar() -> void:
 			continue
 		found += 1
 		var expanded := BattleSetup.expand_level(level)
-		assert_eq(InternationalModel.briefing_lines(expanded).size(), 1, str(level["level_id"]))
+		# One line for each country it moves: the city's own, and since 2026-12-26 sometimes a second.
+		var moves := RunBars.level_effects(GameState, expanded, "Support")
+		assert_gt(moves.size(), 0, str(level["level_id"]))
+		assert_eq(InternationalModel.briefing_lines(expanded).size(), moves.size(), str(level["level_id"]))
 		assert_true(RunLevel.is_level_discovered(GameState, level), "%s can be found: nothing else would reveal it" % level["level_id"])
 	assert_gt(found, 0)
 

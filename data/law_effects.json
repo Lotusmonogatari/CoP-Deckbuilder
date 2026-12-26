@@ -727,7 +727,12 @@
     "campaign_fund": null,
     "staff_loyalty": null,
     "staff_loyalty_who": null,
-    "bar_effects": null,
+    "bar_effects": [
+      {
+        "target": "BR01",
+        "delta": 3
+      }
+    ],
     "note": "Draft 2026-10-12: Fishers and commuters gain; no organization loses standing. Rebalanced 2026-10-13 (draft): party-tier organizations now follow the player's party lean (Balance tab)."
   },
   {
@@ -753,7 +758,12 @@
     "campaign_fund": null,
     "staff_loyalty": null,
     "staff_loyalty_who": null,
-    "bar_effects": null,
+    "bar_effects": [
+      {
+        "target": "BR01",
+        "delta": -1
+      }
+    ],
     "note": "Draft 2026-10-12: supporters disappointed, opponents relieved."
   },
   {
@@ -1000,7 +1010,12 @@
     "campaign_fund": null,
     "staff_loyalty": null,
     "staff_loyalty_who": null,
-    "bar_effects": null,
+    "bar_effects": [
+      {
+        "target": "BR06",
+        "delta": -1
+      }
+    ],
     "note": "Draft 2026-10-12: Tech, students and business gain; artisans feel left behind. Rebalanced 2026-10-13 (draft): party-tier organizations now follow the player's party lean (Balance tab)."
   },
   {
@@ -1312,7 +1327,16 @@
     "campaign_fund": null,
     "staff_loyalty": null,
     "staff_loyalty_who": null,
-    "bar_effects": null,
+    "bar_effects": [
+      {
+        "target": "BR02",
+        "delta": 4
+      },
+      {
+        "target": "BR05",
+        "delta": -1
+      }
+    ],
     "note": "Draft 2026-10-12: Veterans gain; the Labor Federation objects. Rebalanced 2026-10-13 (draft): party-tier organizations now follow the player's party lean (Balance tab)."
   },
   {
@@ -1338,7 +1362,12 @@
     "campaign_fund": null,
     "staff_loyalty": null,
     "staff_loyalty_who": null,
-    "bar_effects": null,
+    "bar_effects": [
+      {
+        "target": "BR02",
+        "delta": -2
+      }
+    ],
     "note": "Draft 2026-10-12: supporters disappointed, opponents relieved."
   },
   {
@@ -1376,7 +1405,12 @@
     "campaign_fund": null,
     "staff_loyalty": null,
     "staff_loyalty_who": null,
-    "bar_effects": null,
+    "bar_effects": [
+      {
+        "target": "BR04",
+        "delta": 3
+      }
+    ],
     "note": "Draft 2026-10-12: Exporters gain; farmers face EU dairy and wine. Rebalanced 2026-10-13 (draft): party-tier organizations now follow the player's party lean (Balance tab)."
   },
   {
@@ -1414,7 +1448,12 @@
     "campaign_fund": null,
     "staff_loyalty": null,
     "staff_loyalty_who": null,
-    "bar_effects": null,
+    "bar_effects": [
+      {
+        "target": "BR04",
+        "delta": -1
+      }
+    ],
     "note": "Draft 2026-10-12: supporters disappointed, opponents relieved."
   },
   {
@@ -1452,7 +1491,12 @@
     "campaign_fund": null,
     "staff_loyalty": null,
     "staff_loyalty_who": null,
-    "bar_effects": null,
+    "bar_effects": [
+      {
+        "target": "BR05",
+        "delta": -2
+      }
+    ],
     "note": "Draft 2026-10-12: Security and coastal groups gain; finance loses deals. Rebalanced 2026-10-13 (draft): party-tier organizations now follow the player's party lean (Balance tab)."
   },
   {
@@ -1490,7 +1534,12 @@
     "campaign_fund": null,
     "staff_loyalty": null,
     "staff_loyalty_who": null,
-    "bar_effects": null,
+    "bar_effects": [
+      {
+        "target": "BR05",
+        "delta": 1
+      }
+    ],
     "note": "Draft 2026-10-12: supporters disappointed, opponents relieved."
   },
   {
@@ -1520,7 +1569,12 @@
     "campaign_fund": null,
     "staff_loyalty": null,
     "staff_loyalty_who": null,
-    "bar_effects": null,
+    "bar_effects": [
+      {
+        "target": "BR06",
+        "delta": 2
+      }
+    ],
     "note": "Draft 2026-10-12: Tourism businesses gain; traditionalists wary. Rebalanced 2026-10-13 (draft): party-tier organizations now follow the player's party lean (Balance tab)."
   },
   {
@@ -1550,7 +1604,12 @@
     "campaign_fund": null,
     "staff_loyalty": null,
     "staff_loyalty_who": null,
-    "bar_effects": null,
+    "bar_effects": [
+      {
+        "target": "BR06",
+        "delta": -1
+      }
+    ],
     "note": "Draft 2026-10-12: supporters disappointed, opponents relieved."
   },
   {
@@ -2801,7 +2860,12 @@
     "campaign_fund": null,
     "staff_loyalty": null,
     "staff_loyalty_who": null,
-    "bar_effects": null,
+    "bar_effects": [
+      {
+        "target": "BR02",
+        "delta": -1
+      }
+    ],
     "note": "Draft 2026-10-13: Veterans, industry and labor gain; taxpayers and consumers pay. Rebalanced 2026-10-13 (draft): party-tier organizations now follow the player's party lean (Balance tab)."
   },
   {
@@ -2925,7 +2989,12 @@
     "campaign_fund": null,
     "staff_loyalty": null,
     "staff_loyalty_who": null,
-    "bar_effects": null,
+    "bar_effects": [
+      {
+        "target": "BR01",
+        "delta": 4
+      }
+    ],
     "note": "Draft 2026-10-13: Business gains; traditionalists and Ainu groups wary of border sharing. Rebalanced 2026-10-13 (draft): party-tier organizations now follow the player's party lean (Balance tab)."
   },
   {
@@ -2955,7 +3024,12 @@
     "campaign_fund": null,
     "staff_loyalty": null,
     "staff_loyalty_who": null,
-    "bar_effects": null,
+    "bar_effects": [
+      {
+        "target": "BR01",
+        "delta": -2
+      }
+    ],
     "note": "Draft 2026-10-13: supporters disappointed, opponents relieved."
   },
   {
@@ -2993,7 +3067,12 @@
     "campaign_fund": null,
     "staff_loyalty": null,
     "staff_loyalty_who": null,
-    "bar_effects": null,
+    "bar_effects": [
+      {
+        "target": "BR05",
+        "delta": -1
+      }
+    ],
     "note": "Draft 2026-10-13: Industry gains; fishers and Ainu groups object to island development. Rebalanced 2026-10-13 (draft): party-tier organizations now follow the player's party lean (Balance tab)."
   },
   {
@@ -3077,7 +3156,16 @@
     "campaign_fund": null,
     "staff_loyalty": null,
     "staff_loyalty_who": null,
-    "bar_effects": null,
+    "bar_effects": [
+      {
+        "target": "BR05",
+        "delta": 4
+      },
+      {
+        "target": "BR02",
+        "delta": -2
+      }
+    ],
     "note": "Draft 2026-10-13: Business and consumers gain; farmers, labor and veterans object. Rebalanced 2026-10-13 (draft): party-tier organizations now follow the player's party lean (Balance tab)."
   },
   {
@@ -3123,7 +3211,16 @@
     "campaign_fund": null,
     "staff_loyalty": null,
     "staff_loyalty_who": null,
-    "bar_effects": null,
+    "bar_effects": [
+      {
+        "target": "BR05",
+        "delta": -2
+      },
+      {
+        "target": "BR02",
+        "delta": 1
+      }
+    ],
     "note": "Draft 2026-10-13: supporters disappointed, opponents relieved."
   },
   {
@@ -4189,7 +4286,12 @@
     "campaign_fund": null,
     "staff_loyalty": null,
     "staff_loyalty_who": null,
-    "bar_effects": null,
+    "bar_effects": [
+      {
+        "target": "BR02",
+        "delta": -2
+      }
+    ],
     "note": "Draft 2026-12-15: Consumer Advocacy Network, Small Business Owners' Association, and Rural Revitalization Council gain 2 each. The Labor Federation takes the atypical -10 and the Urban Neighborhood Alliance -5, as your answer asked. The brief also listed BO27 -2 under other effects; I applied the larger -5. No segment codes. XP 3 and the blank Campaign fund are my drafts."
   },
   {
@@ -4227,7 +4329,12 @@
     "campaign_fund": null,
     "staff_loyalty": null,
     "staff_loyalty_who": null,
-    "bar_effects": null,
+    "bar_effects": [
+      {
+        "target": "BR02",
+        "delta": 1
+      }
+    ],
     "note": "Draft 2026-12-15: mirrors the passed row at about a third of the size (BO09 +3, BO27 +2). All draft numbers."
   },
   {
@@ -4501,7 +4608,12 @@
     "campaign_fund": null,
     "staff_loyalty": null,
     "staff_loyalty_who": null,
-    "bar_effects": null,
+    "bar_effects": [
+      {
+        "target": "BR05",
+        "delta": -3
+      }
+    ],
     "note": "Draft 2026-12-15: stake organizations BO09, BO07, BO22, BO05, BO24. XP 5 is my draft. No segment codes."
   },
   {
@@ -4539,7 +4651,12 @@
     "campaign_fund": null,
     "staff_loyalty": null,
     "staff_loyalty_who": null,
-    "bar_effects": null,
+    "bar_effects": [
+      {
+        "target": "BR05",
+        "delta": 1
+      }
+    ],
     "note": "Draft 2026-12-15: mirrors the passed row at about a third of the size. Draft numbers."
   },
   {
@@ -4577,7 +4694,16 @@
     "campaign_fund": null,
     "staff_loyalty": null,
     "staff_loyalty_who": null,
-    "bar_effects": null,
+    "bar_effects": [
+      {
+        "target": "BR05",
+        "delta": 2
+      },
+      {
+        "target": "BR06",
+        "delta": 2
+      }
+    ],
     "note": "Draft 2026-12-15: stake organizations BO05, BO24, BO09, BO07, BO15. XP 5 is my draft. No segment codes."
   },
   {
@@ -4615,7 +4741,16 @@
     "campaign_fund": null,
     "staff_loyalty": null,
     "staff_loyalty_who": null,
-    "bar_effects": null,
+    "bar_effects": [
+      {
+        "target": "BR05",
+        "delta": -1
+      },
+      {
+        "target": "BR06",
+        "delta": -1
+      }
+    ],
     "note": "Draft 2026-12-15: mirrors the passed row at about a third of the size. Draft numbers."
   },
   {
@@ -5037,7 +5172,20 @@
     "campaign_fund": null,
     "staff_loyalty": null,
     "staff_loyalty_who": null,
-    "bar_effects": null,
+    "bar_effects": [
+      {
+        "target": "BR01",
+        "delta": 2
+      },
+      {
+        "target": "BR06",
+        "delta": 2
+      },
+      {
+        "target": "BR03",
+        "delta": 2
+      }
+    ],
     "note": "Draft 2026-12-16 (Claude, for Cameron): trade and finance groups gain; farm, fishing and traditionalist groups lose."
   },
   {
@@ -5079,7 +5227,20 @@
     "campaign_fund": null,
     "staff_loyalty": null,
     "staff_loyalty_who": null,
-    "bar_effects": null,
+    "bar_effects": [
+      {
+        "target": "BR01",
+        "delta": -1
+      },
+      {
+        "target": "BR06",
+        "delta": -1
+      },
+      {
+        "target": "BR03",
+        "delta": -1
+      }
+    ],
     "note": "Draft 2026-12-16: supporters disappointed, opponents relieved."
   },
   {
@@ -5185,7 +5346,12 @@
     "campaign_fund": null,
     "staff_loyalty": null,
     "staff_loyalty_who": null,
-    "bar_effects": null,
+    "bar_effects": [
+      {
+        "target": "BR03",
+        "delta": 3
+      }
+    ],
     "note": "Draft 26.12.21: merchants, shoppers and port towns gain; labor and traditionalists lose standing. Numbers are Cameron's."
   },
   {
@@ -5223,7 +5389,12 @@
     "campaign_fund": null,
     "staff_loyalty": null,
     "staff_loyalty_who": null,
-    "bar_effects": null,
+    "bar_effects": [
+      {
+        "target": "BR03",
+        "delta": -1
+      }
+    ],
     "note": "Draft 26.12.21: port towns and merchants disappointed; traditionalists and labor relieved."
   },
   {
@@ -5801,6 +5972,10 @@
       {
         "target": "BR02",
         "delta": -5
+      },
+      {
+        "target": "BR05",
+        "delta": 1
       }
     ],
     "note": "Draft 2026-12-24"
@@ -5899,6 +6074,10 @@
       {
         "target": "BR02",
         "delta": 5
+      },
+      {
+        "target": "BR05",
+        "delta": -1
       }
     ],
     "note": "Draft 2026-12-24"
@@ -6393,6 +6572,10 @@
       {
         "target": "BR05",
         "delta": -5
+      },
+      {
+        "target": "BR02",
+        "delta": 1
       }
     ],
     "note": "Draft 2026-12-24"
@@ -6495,6 +6678,10 @@
       {
         "target": "BR05",
         "delta": 5
+      },
+      {
+        "target": "BR02",
+        "delta": -2
       }
     ],
     "note": "Draft 2026-12-24"
@@ -6895,6 +7082,10 @@
       {
         "target": "BR02",
         "delta": 3
+      },
+      {
+        "target": "BR05",
+        "delta": -1
       }
     ],
     "note": "Base Drawdown and Supplier Choice Act ends: those it hurt breathe easier, and those it helped lose it. 2026-12-24"
@@ -6942,6 +7133,10 @@
       {
         "target": "BR02",
         "delta": -3
+      },
+      {
+        "target": "BR05",
+        "delta": 1
       }
     ],
     "note": "Yezo–USA Common Standards Act ends: those it hurt breathe easier, and those it helped lose it. 2026-12-24"
@@ -7177,6 +7372,10 @@
       {
         "target": "BR05",
         "delta": 3
+      },
+      {
+        "target": "BR02",
+        "delta": -1
       }
     ],
     "note": "China Exposure Reduction Act ends: those it hurt breathe easier, and those it helped lose it. 2026-12-24"
@@ -7224,6 +7423,10 @@
       {
         "target": "BR05",
         "delta": -3
+      },
+      {
+        "target": "BR02",
+        "delta": 2
       }
     ],
     "note": "Yezo–China Integrated Trade Act ends: those it hurt breathe easier, and those it helped lose it. 2026-12-24"

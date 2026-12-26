@@ -202,8 +202,11 @@ static func stakes(bill_id: String, amended: bool = false) -> Array[String]:
 	var lines: Array[String] = []
 	var row := BarExtremes.by_cell(DataDB.bar_extremes, "bill_id", bill_id)
 	for passed: bool in [true, false]:
+		var changes := PackedStringArray()
 		for change: Dictionary in StatuteBook.bar_effects(DataDB.law_effects, bill_id, passed, RunAmendment.law_size(amended)):
-			lines.append(Text.say("extreme.if_passed" if passed else "extreme.if_failed", {"change": RunBars.change_line(str(change["target"]), int(change["delta"]))}))
+			changes.append(RunBars.change_line(str(change["target"]), int(change["delta"])))
+		if not changes.is_empty():
+			lines.append(Text.say("extreme.if_passed" if passed else "extreme.if_failed", {"change": ", ".join(changes)}))
 		if passed and not row.is_empty():
 			lines.append(Text.say("extreme.stakes_drift", {"bar": bar_name(row)}))
 			lines.append(Text.say("extreme.stakes_donors", donor_words(row)))

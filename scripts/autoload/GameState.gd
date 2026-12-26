@@ -443,6 +443,8 @@ var office_location: String = Offices.CAPITOL
 ## The alignment bars the player has opened by landing abroad, and the week each international moment last happened (RunBars).
 var alignment_bars: Dictionary = {}
 var bar_moments_seen: Dictionary = {}
+## The rooms on a home topic that have moved a bar: each does so once a game (2026-12-26, Cameron).
+var bar_rooms_counted: Array[String] = []
 ## What waits at the bars' extremes (2026-12-24, Cameron; RunExtremes has its shape).
 var bar_extremes: Dictionary = {}
 ## While a level with built-in trips is in progress: { "start": office, "trips": n }. The trips' hours were spent
@@ -777,7 +779,7 @@ const _SAVED_FIELDS := [
 	"patron_requests", "enacted_components", "patron_runtime", "level_visits", "patron_composed", "patron_armed",
 	"bill_assist", "patron_news", "patron_drafts", "draft_counter", "last_draft_at",
 	"promises", "promises_broken_unseen", "promise_serial", "scheduled_events", "promise_scene",
-	"level_clock_started", "pending_trigger_alerts", "office_location", "level_travel", "alignment_bars", "bar_moments_seen", "bar_extremes",
+	"level_clock_started", "pending_trigger_alerts", "office_location", "level_travel", "alignment_bars", "bar_moments_seen", "bar_rooms_counted", "bar_extremes",
 ]
 
 
@@ -1029,6 +1031,7 @@ func _reset_calendar_and_campaign() -> void:
 	weekly_directive = {}
 	alignment_bars = {}
 	bar_moments_seen = {}
+	bar_rooms_counted.clear()
 	bar_extremes = {}
 	election_strength = 0.0
 	xp_earned_total = 0

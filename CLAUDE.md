@@ -298,3 +298,4 @@ How the code is organised (autoloads, the rules-versus-screens split, the battle
 - Last Call, the campaign freeze on bills, and halls where the host recalls how you voted (2026-12-26, Cameron; branch `claude/clever-goodall-aagrc8`)
 - Pledges, and the debate against the strongest rival with a moderator (2026-12-26, Cameron; branch `claude/clever-goodall-aagrc8`)
 - Arena language: arenas, meetings, gauntlets, expeditions abroad and gravitas; no crowd in small rooms (Private Wordings tab) (2026-12-26, Cameron; branch `claude/clever-goodall-aagrc8`)
+- Home laws and topics move a country's bar: 35 effects, four motions give points back, a home topic counts once a game (2026-12-26, Cameron; branch `claude/clever-goodall-aagrc8`)

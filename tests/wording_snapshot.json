@@ -327,6 +327,7 @@
   "briefing.badge_hours": "hours",
   "briefing.badge_hours.one": "hour",
   "briefing.badge_hours_up_to": "hours at most",
+  "briefing.bar_counted": "You have argued this at home before, so it no longer moves the {bar}.",
   "briefing.bar_effect": "{bar}: {support} if you win it all in support, {oppose} if you win it all opposed.",
   "briefing.bonus_fixed": "{amount} bonus",
   "briefing.bonus_range": "{low} to {high} bonus",

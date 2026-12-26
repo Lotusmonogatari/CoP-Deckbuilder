@@ -4927,3 +4927,12 @@ The other five cities of "City looks abroad", built like Tokyo: the same facts, 
 - **Influence is now gravitas** where it means swaying a vote.
 - **Reasons on the record** read "victory (Town Hall)", "defeat (Town Hall)" and "meeting (Office Hours)".
 - Code, data columns and IDs still say level and stage.
+
+## Home laws and topics that move a country's bar (2026-12-26, Cameron)
+
+- **35 effects** from `CoP_Level_Bar_Effects.xlsx`, its High and Medium rows: 14 home bills, three home topics (TP49, TP50, TP53), a second country for seven city topics and the four strategic laws, and the CPTPP vote. The 17 Low rows are left out (Cameron).
+- **A home topic counts once a game**, whichever side is argued; the briefing says when it has counted. City levels and the levels at the extremes count every time.
+- **Four emergency motions** (BI89, BI90, BI95, BI96) give the second country its points back.
+- **Two countries in one cell** are read correctly, and the briefing names them in one line: "If it passes: China–Yezo Alignment +4, USA–Yezo Alignment -2."
+- **Balance**, from a separate model of 26 weeks: a player who pushes the USA or China down reaches Friction about 8 to 10 times in 100, against 6 today.
+- **No effect until Cameron rules:** TP35, BI48, BI06, BI68, BI72. **Gaps for the content team:** foreign fishing boats, and dollar reserves.

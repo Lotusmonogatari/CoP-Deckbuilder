@@ -110,6 +110,8 @@ static func briefing_lines(level: Dictionary) -> Array[String]:
 	for bar_id: String in for_it:
 		lines.append(Text.say("briefing.bar_effect", {"bar": str(AlignmentBars.find(DataDB.bars, bar_id).get("name", bar_id)),
 			"support": "%+d" % int(for_it[bar_id]), "oppose": "%+d" % int(against.get(bar_id, 0))}))
+	for bar_id: String in RunBars.counted_bars(GameState, level):
+		lines.append(Text.say("briefing.bar_counted", {"bar": str(AlignmentBars.find(DataDB.bars, bar_id).get("name", bar_id))}))
 	var bill := DataDB.get_floor_vote(str(level.get("level_id", "")))
 	if not bill.is_empty():
 		lines.append_array(RunExtremes.stakes(str(bill["bill_id"])))

@@ -6,6 +6,7 @@ extends RefCounted
 ##   alignment_bars:   { bar_id: { "value", "opened" (the week of the first visit, NOT_VISITED before it), "history": [ { "week", "value",
 ##                       "change", "why", "id" } ] } }; a bar nothing has moved yet has no entry and stands at its Start
 ##   bar_moments_seen: { moment_id: the week it last happened }
+##   bar_rooms_counted: [ stage ids ] of the rooms on a home topic that have moved a bar; none of them does it twice
 
 const WHY_DRIFT := "drift"
 const WHY_MOMENT := "moment"
@@ -140,19 +141,39 @@ static func on_stage_won(gs: Node, stage: Dictionary) -> Dictionary:
 	var effects := stage_effects(gs, stage)
 	for bar_id: String in effects:
 		moved[bar_id] = move(gs, bar_id, int(effects[bar_id]), WHY_TOPIC, str(gs.bill_stance.get("bill_id", "")))
+	if not effects.is_empty() and gs.level_runner != null and is_home_topic(gs.level_runner.level):
+		gs.bar_rooms_counted.append(str(stage.get("stage_id", "")))
 	return moved
+
+
+## True for a level about a topic argued at home. Its rooms move a bar once a game, or it could be repeated to push one country (2026-12-26,
+## Cameron). The levels in the cities abroad, and the two at each bar's extremes, move it every time.
+static func is_home_topic(level: Dictionary) -> bool:
+	var topic := str(level.get("topic", "")) if level.get("topic") != null else ""
+	return not topic.is_empty() and not Offices.is_abroad(level.get("location")) and BarExtremes.by_cell(DataDB.bar_extremes, "topic_id", topic).is_empty()
+
+
+## The bars a home topic has already moved, and will not move again: what its counted rooms name.
+static func counted_bars(gs: Node, level: Dictionary) -> Array[String]:
+	var ids: Array[String] = []
+	for stage: Dictionary in level.get("stages", []):
+		if gs.bar_rooms_counted.has(str(stage.get("stage_id", ""))):
+			for bar_id: String in AlignmentBars.stage_effects(stage, "Support"):
+				if not ids.has(bar_id):
+					ids.append(bar_id)
+	return ids
 
 
 ## What winning `stage` would do to the bars now, for the side the player holds: {} when it moves none.
 static func stage_effects(gs: Node, stage: Dictionary) -> Dictionary:
-	return AlignmentBars.stage_effects(stage, RunStance.stance_lean(gs))
+	return {} if gs.bar_rooms_counted.has(str(stage.get("stage_id", ""))) else AlignmentBars.stage_effects(stage, RunStance.stance_lean(gs))
 
 
 ## What winning every room of `level` would do to the bars for a player on `side`: { bar_id: points }.
 static func level_effects(gs: Node, level: Dictionary, side: String) -> Dictionary:
 	var sum := {}
 	for stage: Dictionary in level.get("stages", []):
-		var effects := AlignmentBars.stage_effects(stage, side)
+		var effects := {} if gs.bar_rooms_counted.has(str(stage.get("stage_id", ""))) else AlignmentBars.stage_effects(stage, side)
 		for bar_id: String in effects:
 			if is_running(bar_id):
 				sum[bar_id] = int(sum.get(bar_id, 0)) + int(effects[bar_id])
