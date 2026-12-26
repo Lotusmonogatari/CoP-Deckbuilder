@@ -148,7 +148,7 @@ The game has a calendar, kept in hours.
 - **Two offices.** The player works from the Capitol (Sapporo) or a District office (Noheji, Akeno Shinmachi, Teine Ward or Daikoku, by protagonist). Levels, events, promises, notices and visitors belong to one office; moving between them is a trip by train, car or plane from a station and spends hours (the rail pass makes it cheap). Place names fill in from the chosen protagonist.
 - **The Capitol and its venues.** Between levels the player can step out to the Cafeteria, the Gardens, the Library (a Codex of laws, records, organizations, songs and a reference desk), the Speech Coach, the Sapporo Stage, and in the District an old shrine and a shotengai. Each venue has costed activities, area people who speak in passing, and milestone gifts.
 - **Decision! scenes.** Dated or optional scenes wrap an event with a speaker, follow-ups and consequences (a level, a stage, a named vote, an unlock): the Prime Minister's address, the CPTPP sequence with two whips and two votes, and Campaign Moment! scenes.
-- **Campaign and elections.** Election cycles bring the Candidate Selection card, polls, a Campaign Office (campaign fund, staff, van and Donate) and an end of the run for a player who is not selected or steps aside. **Political Capital** decays and buys a Media Spokesperson and other sinks. Election Day results for a selected player are still a stub (below).
+- **Campaign and elections.** Election cycles bring the Candidate Selection card, polls, a Campaign Office (campaign fund, staff, van and Donate) and an end of the run for a player who is not selected or steps aside. **Political Capital** decays and buys a Media Spokesperson and other sinks. Five rivals contest the player's seat all term; during the 12 campaign days the player works six areas of the district with stands and drives, makes pledges and debates the strongest rival, and The Count on Election Day can be lost (`design/GAME_SYSTEMS.md`, "The race and The Count" and "The street games").
 
 ## The Office loop
 
@@ -177,7 +177,7 @@ Every picture is found by ID with a fallback, so nothing blocks the game: a card
 
 ## What is designed but not yet doing anything
 
-- **Election Day results:** Election Strength drives the Candidate Selection card, the polls and the Campaign Office, and a player who is Not Selected, or reaches the cycle they step aside from, ends the run. For a selected player Election Day is still a stub that seats them; losing a district seat on low strength, the list-seat safety net and results feeding party and personal success through thresholds are decided in direction but have no numbers yet.
+- **Election Day results:** Election Strength drives the Candidate Selection card, the polls and the Campaign Office, and a player who is Not Selected, or reaches the cycle they step aside from, ends the run. Since 2026-12-26 a selected player is measured against five rivals on Election Day and can lose the seat, which ends the run. Whether an election also moves the parties' seats has no ruling yet.
 - **Audio:** the music playlist and sliders are built; effects, interface sounds and voices have no files (`design/proposals/AUDIO_PLAN_2026-10-26.md`).
 - **A real phone build** (iOS and Android) has not been done; layout has been checked only in desktop screenshots at several shapes and text sizes.
 - **Art:** most opponent, visitor and card art, 97 topic-room backgrounds, and the outside scenes not yet drawn.

@@ -357,7 +357,7 @@
     "group": "Between Levels",
     "heading_en": "Election Strength",
     "heading_jp": null,
-    "body_en": "Election Strength shows how ready your campaign is. It grows slowly toward what your awareness, support, organizations, Funds, experience, laws, and Party support add up to. Nothing is decided by it yet.",
+    "body_en": "Election Strength shows how ready your campaign is. It grows slowly toward what your awareness, support, organizations, Funds, experience, laws, and Party support add up to. It decides how the selection committee sees you, and it is what you carry into Election Day against your rivals.",
     "screenshot": null,
     "caption": null,
     "video": null
@@ -545,6 +545,72 @@
     "heading_en": "Traveling abroad",
     "heading_jp": null,
     "body_en": "Your freshman delegation and your committee each pay for one ticket to Tokyo. After that you buy your own, and tickets to five more cities go on sale over the first winter. Flights leave on the weekend, each trip takes one full week, and what you say and do there moves that country's bar.",
+    "screenshot": null,
+    "caption": null,
+    "video": null
+  },
+  {
+    "entry_id": "HT51",
+    "order": 194.1,
+    "group": "The Campaign",
+    "heading_en": "Your rivals",
+    "heading_jp": null,
+    "body_en": "Five candidates want the same seat. They grow stronger and weaker all through the term, and the Reputation page shows where each of them stands. On Election Day you are measured against them, not against a fixed number.",
+    "screenshot": null,
+    "caption": null,
+    "video": null
+  },
+  {
+    "entry_id": "HT52",
+    "order": 194.2,
+    "group": "The Campaign",
+    "heading_en": "The six areas",
+    "heading_jp": null,
+    "body_en": "Your district has six areas, and each one is somewhere between cold and hot toward you. During the campaign they cool a little every day. On Election Day each area reports, and a warm area lifts your result while a cold one pulls it down.",
+    "screenshot": null,
+    "caption": null,
+    "video": null
+  },
+  {
+    "entry_id": "HT53",
+    "order": 194.3,
+    "group": "The Campaign",
+    "heading_en": "Stands",
+    "heading_jp": null,
+    "body_en": "With a campaign van you can make one stand a day, all year. Choose a site, an hour and what to pack. Give a streetside speech and answer the crowd, or hit the pavement and meet people one by one before they lose patience.",
+    "screenshot": null,
+    "caption": null,
+    "video": null
+  },
+  {
+    "entry_id": "HT54",
+    "order": 194.4,
+    "group": "The Campaign",
+    "heading_en": "Senkyokā Drive",
+    "heading_jp": null,
+    "body_en": "During the campaign you can take the van out once a day. It stops at each site for a short time. Hand people what they like, and move on before the honking behind you turns the street against you.",
+    "screenshot": null,
+    "caption": null,
+    "video": null
+  },
+  {
+    "entry_id": "HT55",
+    "order": 194.5,
+    "group": "The Campaign",
+    "heading_en": "Last Call",
+    "heading_jp": null,
+    "body_en": "Before the campaign opens you can choose bills to push over the line. During the campaign the Assembly is closed: no bill can be started, and one already under way waits until after the election.",
+    "screenshot": null,
+    "caption": null,
+    "video": null
+  },
+  {
+    "entry_id": "HT56",
+    "order": 194.6,
+    "group": "The Campaign",
+    "heading_en": "Pledges and the debate",
+    "heading_jp": null,
+    "body_en": "When the campaign opens your party names a bill for you to promise, and you may add more. At the next election you are judged by which of them became law. Midway through the campaign you can debate your strongest rival on television, where the moderator names a style to answer in each turn.",
     "screenshot": null,
     "caption": null,
     "video": null

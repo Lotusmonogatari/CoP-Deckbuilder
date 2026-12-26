@@ -4894,3 +4894,25 @@ The other five cities of "City looks abroad", built like Tokyo: the same facts, 
 - **The Count.** On Sengoku no Hi the six areas report one by one with their reasons, and strength plus Momentum is measured against the rivals. A district lost without the safety net ends the run.
 - **Prices.** The van costs 200,000 yen (was 500,000), and 2,500,000 yen in the campaign fund earns its full 10 points of strength (was 25,000,000).
 - **Art.** Word Kept cards and icons, two office pictures each for the Capitol and the District (a scene wears either), and two activity icons.
+
+## The street games: Streetside Speech, Senkyokā Drive and Hitting the Pavement (2026-12-26, Cameron)
+
+- **Three games, two kinds of outing.** A stand (one a day, all year, one hour) is played as Streetside Speech or Hitting the Pavement; the van's drive goes out once a day during the campaign. Drives follow Cameron's lengths: two sites for each hour.
+- **From the content team's package:** 28 kinds of site, 245 street questions, times of day, and weather by season, each in its own tab. Three new items (tissues, posters, hand warmers) with placeholder icons.
+- **The van's tiers** decide the load and the longest drive. The first van does 1- and 2-hour drives.
+- **Measured with a simulated player:** a careful stand warms an area by about 10 to 17, a well-packed one by up to 25; a matched drive by 10 to 20.
+- **Setting:** More time on the street doubles every countdown.
+
+## Last Call, the freeze and The Host Remembers (2026-12-26, Cameron)
+
+- **Last Call:** from the Banners date the player can push up to three bills; one that becomes law before the campaign counts double in the halls.
+- **The freeze:** for the 12 campaign days no level built around a bill can start. One already open is set aside with half of its finished rooms and goes on after the election.
+- **Halls:** organizations invite the player and recall up to three laws, liked or disliked. A win warms an area at the next campaign. The hall has 10 turns, so it opens at 30: with 15 an opening deck never won in 20 trials.
+
+## Pledges and the debate (2026-12-26, Cameron)
+
+- **Pledges:** the party names a bill and the player may add two; each warms an area, and all are judged at the next election (+1 kept, -2 broken).
+- **The debate:** one evening from the middle of the campaign against the strongest rival, five turns, with a moderator who names a suit each turn. Worth -3 to +3 Momentum; a clear win costs the rival 3 strength.
+- **Rivals tab:** three suit columns, which decide the card art and lines of a rival in the debate. The twenty rivals have no portraits yet.
+- **How to Play** has six new pages about the campaign, and the Election Strength page says what it decides.
+- **Rule for the debate:** the moderator asks only for Earnest, Emotional, Appeal or Data Driven, and only for suits in the player's deck (Rules tab, `debate_moderator_suits`).

@@ -13,7 +13,9 @@ Read from the data and the folders on disk. The opponents are in `op_art_priorit
 | 5 | ~~Shared pictures for Decision! scenes~~ | Done | Cameron drew two for each office; a scene wears either |
 | 6 | ~~Activity icons~~ | Done | In the game since 2026-12-26 |
 | 7 | The "defeated" face of the four protagonists | 4 | Their "damaged" face |
-| | **Needed** | **16** | |
+| 7b | Portraits of the 20 rivals (`RV01_neutral.png` to `RV20_neutral.png`, in `assets/characters/`) | 20 | A green box with the file name, in the debate |
+| 7c | Icons for the street supplies (tissues, posters, hand warmers, megaphone) | 4 | Simple icons Claude drew |
+| | **Needed** | **40** | |
 | 8 | Pictures for events that have none | up to 64 | The event shows without a picture |
 | 9 | Painted versions of the city drawings | 42, and 18 for Beijing's seasons | The drawings from the mock-ups |
 | | **Would be nice** | **up to 124** | |

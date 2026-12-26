@@ -1,6 +1,6 @@
 # The campaign and the street: build outline
 
-2026-12-26 · written by Claude · **a draft for Cameron; Cameron said go for all phases on 2026-12-26.** Sources: the content team's five campaign proposals, the drive note (then called Hand It Out), the street games package, and Cameron's answers of 2026-12-26.
+2026-12-26 · written by Claude · **all six phases were built on 2026-12-26; how each works now is in `design/GAME_SYSTEMS.md`.** The text below is the outline as approved. Sources: the content team's five campaign proposals, the drive note (then called Hand It Out), the street games package, and Cameron's answers of 2026-12-26.
 
 ## Executive summary
 
