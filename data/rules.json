@@ -565,7 +565,7 @@
     "notes": "The campaign (2026-12-26)."
   },
   "private_room_types": {
-    "value": "Lobbyist Meeting;Whip Meeting;Colleague Meeting;Policy Study;Party Steering Committee;Candidate Selection",
+    "value": "Lobbyist Meeting;Whip Meeting;Colleague Meeting;Party Steering Committee;Candidate Selection",
     "options": "Stage Types separated by semicolons",
     "question": "In which rooms is there no crowd? Lines said there use the Private Wordings tab.",
     "notes": "Arena language (2026-12-26). Cameron."

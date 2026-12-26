@@ -4923,7 +4923,7 @@ The other five cities of "City looks abroad", built like Tokyo: the same facts, 
 - **Cameron's language pass is in** (`CoP_Arena_Language_Pass.xlsx`, matched by ID): room and stage became **arena** in the game's own words and in heated lines. Three cards are renamed: "Work the Crowd First", "Bring the Arena to Its Feet" and "Tell the Crowd What It Wants".
 - **Level is now gauntlet**, and in a city abroad **expedition**. Two Text rows (`grammar.abroad_words`, `grammar.abroad_keep`) say which words change abroad and which lines keep the home words.
 - **A meeting is not an arena.** The briefing counts "4 arenas, 1 meeting, 1 vote". The start button says "Enter the arena" only when the gauntlet opens with a card fight, and the button after a stop names what comes next.
-- **No crowd in small rooms.** The new Private Wordings tab lists what a line for a crowd becomes there; the Rules row `private_room_types` lists the small rooms. Used for opponent, player and transition lines.
+- **No crowd in small rooms.** The new Private Wordings tab lists what a line for a crowd becomes there; the Rules row `private_room_types` lists the small rooms. A Policy Study is not a small room (Cameron). Used for opponent, player and transition lines.
 - **Influence is now gravitas** where it means swaying a vote.
 - **Reasons on the record** read "victory (Town Hall)", "defeat (Town Hall)" and "meeting (Office Hours)".
 - Code, data columns and IDs still say level and stage.
