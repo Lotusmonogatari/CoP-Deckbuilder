@@ -52,6 +52,22 @@ func _take_a_stand(office: Node, area_id: String) -> void:
 	_expect(again != null and again.disabled, "one stand a day")
 
 
+## The party's pledge, announced in an area by real clicks (2026-12-26).
+func _make_a_pledge(office: Node, area_id: String) -> void:
+	var venue := office.get_node("VenuePanel") as Overlay
+	await _click(venue.find_child("ActionsTab", true, false))
+	await _press(venue.find_child("PledgeButton", true, false))
+	var panel := office.get_node("PledgePanel") as Overlay
+	var bill := str(RunPledges.unplaced(GameState).get("bill_id", ""))
+	_expect(panel.visible and not bill.is_empty(), "the pledges page shows the party's pledge")
+	var before := RunStreet.warmth(GameState, area_id)
+	await _click(panel.find_child("Place_" + bill, true, false))
+	await _click(panel.find_child("AreaPick_" + area_id, true, false))
+	_expect(RunStreet.warmth(GameState, area_id) > before, "the pledge warms the area")
+	await _click(panel.find_child("Back", true, false))
+	await _click(venue.find_child("AreasTab", true, false))
+
+
 ## Senkyokā Drive by real clicks: the route, the box, a tissue for someone, the megaphone, on to the end (2026-12-26).
 func _take_a_drive(office: Node) -> void:
 	GameState.campaign_van_tier = 0
@@ -211,6 +227,11 @@ func _run() -> void:
 	await _click(selection_card.find_child("Confirm", true, false))
 	await get_tree().create_timer(0.5).timeout
 	_expect(not selection_card.visible, "Continue closes it and the Office goes on")
+	# The campaign has opened, so the party's pledge is told next (2026-12-26).
+	var notice := office.get_node("CampaignNoticePanel") as Overlay
+	_expect(notice.visible, "the party's pledge is told when the campaign opens")
+	await _click(notice.find_child("Back", true, false))
+	_expect(not notice.visible, "Not now closes it")
 	# During the campaign an action asks which area it is for, and the area warms (2026-12-26).
 	await _click(office.find_child("StepOutButton", true, false))
 	map = office.get_node("VenueMapPanel") as Overlay
@@ -227,6 +248,7 @@ func _run() -> void:
 	await _press(venue.find_child("AreaPick_" + first_area, true, false))
 	_expect(RunStreet.warmth(GameState, first_area) > warmth, "the chosen area is warmer")
 	await _click((office.get_node("CampaignResultPanel") as Overlay).find_child("Back", true, false))
+	await _make_a_pledge(office, first_area)
 	await _take_a_stand(office, first_area)
 	await _take_a_drive(office)
 	await _hit_the_pavement(office, first_area)

@@ -1160,6 +1160,8 @@ func get_stage(stage_id: String) -> Dictionary:
 ## The row's own "intent_pattern" wins if a row somehow has one (a hand-built
 ## fixture in the old shape, say), so nothing here fights real data.
 func get_opponent(opp_id: String) -> Dictionary:
+	if _runtime_opponents.has(opp_id):
+		return _runtime_opponents[opp_id]
 	var opponent := _lookup(_opponents_by_id, opp_id, "opponent")
 	if opponent.is_empty() or opponent.get("intent_pattern") != null:
 		return opponent
@@ -1236,6 +1238,14 @@ func register_runtime_bill(bill: Dictionary, component_ids: Array) -> void:
 	_runtime_components[bill_id] = component_ids.duplicate()
 
 
+## Somebody who is not in the Opponents tab but sits across the table for one level (a rival candidate in the campaign's debate).
+var _runtime_opponents: Dictionary = {}
+
+
+func register_runtime_opponent(row: Dictionary) -> void:
+	_runtime_opponents[str(row["opp_id"])] = row
+
+
 func register_runtime_level(level: Dictionary) -> void:
 	var level_id := str(level.get("level_id", ""))
 	if not level_id.is_empty():
@@ -1247,6 +1257,7 @@ func clear_runtime() -> void:
 	for bill_id: String in _runtime_components.keys():
 		floor_votes.erase(bill_id)
 	_runtime_components.clear()
+	_runtime_opponents.clear()
 	_runtime_levels.clear()
 
 

@@ -138,4 +138,10 @@ static func end_config(kind: String) -> Dictionary:
 		return {"tag": Text.say("game_over.tag"), "tag_kind": PopupCardStyles.ALARM, "title": Text.say("game_over.lost.title"), "body": [_line(Text.say("game_over.lost.body"))]}
 	var title := Text.say("game_over.not_selected.title") if kind == "not_selected" else Text.say("run_end.stepped_aside.title")
 	var words := Text.say("game_over.not_selected.body") if kind == "not_selected" else Text.say("run_end.stepped_aside.body")
-	return {"tag": Text.say("game_over.tag"), "tag_kind": PopupCardStyles.ALARM, "title": title, "body": [_line(words)]}
+	var body: Array = [_line(words)]
+	if kind == "stepped_aside":
+		# The last campaign's pledges are judged here, on a copy: the run is over, and this card may be shown again after a reload.
+		var judged := Pledges.judge(RunPledges.all(GameState).duplicate(true), RunPledges.in_force(GameState))
+		for line: String in CampaignPledges.verdict_lines(judged[Pledges.KEPT], judged[Pledges.BROKEN], false):
+			body.append(_line(line, true))
+	return {"tag": Text.say("game_over.tag"), "tag_kind": PopupCardStyles.ALARM, "title": title, "body": body}

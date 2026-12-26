@@ -25,6 +25,8 @@ static func _break_overdue_promises(gs: Node) -> void:
 static func _break_promise(gs: Node, promise: Dictionary, how: String, announce: bool = true) -> void:
 	gs.promises.erase(promise)
 	RunStats.note_promise(gs.run_stats, false)
+	if not str(promise.get("for_org", "")).is_empty():
+		gs.street["broken_to"] = str(promise["for_org"])   # a rival will bring it up in the debate
 	_drop_followups_of(gs, promise)
 	var cause := Text.say("record.cause_promise_broken")
 	if Promises.has_own(promise, "broken"):

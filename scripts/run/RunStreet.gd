@@ -56,6 +56,7 @@ static func open_cycle(gs: Node, cycle: Dictionary) -> void:
 	for id: String in RunHall.spend_head_starts(gs):
 		note(gs, id, CAUSE_HALL)
 	gs.street["saved"] = {}
+	gs.street["extra"] = RunPledges.open_cycle(gs, str(cycle["id"]))
 
 
 static func _ready_for_today(gs: Node) -> bool:
@@ -115,7 +116,7 @@ static func main_cause(gs: Node, area_id: String) -> Dictionary:
 	return {"cause": "", "times": 0}
 
 
-## Momentum beside the areas': the debate's points and what became of the last campaign's pledges (phase 6 fills them in).
+## Momentum beside the areas': the debate's points (RunDebate) and what became of the last campaign's pledges (RunPledges).
 static func extra_momentum(gs: Node) -> int:
 	return int(gs.street.get("extra", 0))
 

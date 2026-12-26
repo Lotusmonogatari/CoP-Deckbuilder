@@ -489,6 +489,10 @@ func start_battle() -> void:
 	# anything — never reached the noticeboard at all.
 	EventBus.intent_revealed.emit(engine.current_intent())
 	_refresh()
+	# A rival in the campaign's debate has something to say to the player first (2026-12-26).
+	var opening := str(engine.current_opponent().get("opening_line", ""))
+	if not opening.is_empty():
+		_banner.say(CueBanner.OPPONENT, OpponentPresenter.display_name(engine), Text.say("battle.question_prompt", {"question": opening}))
 	# The opening question, the same way the opponent's own opening intent
 	# just was — the room's first word, before the player has done anything.
 	_announce_question()
@@ -1606,6 +1610,8 @@ func _turn_notices(result: Dictionary, asks_questions: bool) -> Array[String]:
 		else:
 			_messages.say(passed_text)
 
+	if bool(result.get("moderator_ignored", false)) and not engine.state.is_over():
+		lines.append(Text.say("battle.moderator_ignored", {"rise": Levers.whole("debate_ignored_rise")}))
 	# The TV debate's line rose: say so and by how much.
 	var rise := int(result.get("threshold_rise", 0))
 	if rise > 0 and not engine.state.is_over():
@@ -1850,6 +1856,7 @@ func _record_result_once() -> void:
 	if _result_recorded or not _ready_to_play or not RunLevel.is_in_level(GameState):
 		return
 	_result_recorded = true
+	RunDebate.note_close(GameState, engine.state.player_score() - (engine.state.bar.threshold if engine.state.bar != null else 0), engine.turn_limit() - engine.state.turn)
 	RunLevel.record_pending_stage_result(GameState, _stage_result_args())
 
 

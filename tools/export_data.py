@@ -1700,11 +1700,13 @@ SHEETS = {
     # Times of Day and the two weather tabs: the hour and the sky a street outing meets. Checked by check_street_campaign().
     "Rivals": {
         "out": "rivals.json", "key": "rival_id", "id_pattern": r"^RV\d+$", "optional_sheet": True, "optional": ["Party ID", "Name (JP)", "Note"],
+        # Suit 1 to 3: how the rival argues in the campaign's debate (the general opponent lines of those suits).
         "columns": [
             ("Rival ID", "rival_id", "id"), ("Name", "name", "str"), ("Name (JP)", "name_jp", "str"), ("Gender", "gender", "str"),
             ("Party", "party", "str"), ("Party ID", "party_id", "str"), ("Protagonist", "protagonist", "str"),
             ("Usual Strength", "usual", "int"), ("Lowest", "lowest", "int"), ("Highest", "highest", "int"),
             ("About", "about", "str"), ("Concedes", "concedes", "str"), ("Wins", "wins", "str"),
+            ("Suit 1", "suit_1", "str"), ("Suit 2", "suit_2", "str"), ("Suit 3", "suit_3", "str"),
         ],
     },
     "Drive Areas": {
@@ -5475,6 +5477,9 @@ def check_street_campaign(data, report):
             report.error(where, f"Party ID {row['party_id']} is not in the Parties tab")
         if row.get("gender") not in ("M", "F", "G"):
             report.error(where, "Gender must be M, F or G")
+        for number in (1, 2, 3):
+            if row.get(f"suit_{number}") not in {str(s.get("element")) for s in data.get("suits") or []}:
+                report.error(where, f"Suit {number} must be one of the six suits")
         if not (row.get("lowest") or 0) <= (row.get("usual") or 0) <= (row.get("highest") or 0) <= 100:
             report.error(where, "Lowest, Usual Strength and Highest must be in that order, at most 100")
     by_id = {str(s.get("site_id")): s for s in sites}

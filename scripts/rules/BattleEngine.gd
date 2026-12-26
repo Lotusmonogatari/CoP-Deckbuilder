@@ -410,6 +410,10 @@ func play_card(card_id: String, discard_ids: Array = []) -> Dictionary:
 	state.next_card_bonus = 0     # a carried bonus is spent by the card using it
 	state.next_card_discount = 0  # and so is a carried discount
 
+	var named := _answers_moderator(card)
+	if named:
+		effect["self_plus"] = int(effect.get("self_plus", 0)) + _moderator_bonus()
+		_moderator_answered = state.turn
 	var applied := _apply_effect(effect)
 
 	# Into the discard pile only AFTER its effects have resolved. Otherwise a
@@ -444,6 +448,8 @@ func play_card(card_id: String, discard_ids: Array = []) -> Dictionary:
 		"applied": applied,
 		"energy_left": state.energy,
 	}
+	if named:
+		result["moderator_bonus"] = _moderator_bonus()
 	if not discard_ids.is_empty():
 		result["discarded"] = discard_ids.duplicate()
 	if not question_answer.is_empty():
@@ -511,6 +517,30 @@ func _bout_won_since(was_facing: int, beaten: Dictionary) -> Dictionary:
 		"next": str(current_opponent().get("name", "")),
 		"remaining": state.opponent_count - state.opponent_index,
 	}
+
+
+# The campaign's debate (2026-12-26): a moderator names a suit each turn (the stage's `moderator_suits`). The first card of that suit played in the turn
+# is worth a little more; a turn that ignores it raises the line.
+var _moderator_answered := 0
+
+
+## The suit the moderator names this turn, or "".
+func moderator_suit() -> String:
+	var suits: Variant = _stage.get("moderator_suits")
+	return str(suits[state.turn - 1]) if suits is Array and state.turn <= (suits as Array).size() else ""
+
+
+## True while the suit named this turn has not been played yet.
+func moderator_waits() -> bool:
+	return not moderator_suit().is_empty() and _moderator_answered != state.turn
+
+
+func _answers_moderator(card: Dictionary) -> bool:
+	return moderator_waits() and str(card.get("suit", "")) == moderator_suit()
+
+
+func _moderator_bonus() -> int:
+	return Levers.whole("debate_suit_bonus")
 
 
 ## Applies a resolved card's numbers, in the order the brief sets out:
@@ -656,6 +686,7 @@ func end_turn() -> Dictionary:
 		state.bar.player_loses(_affinity_decay())
 
 	_clear_turn_counters()
+	var ignored := moderator_waits()
 
 	# Step 6: check, advance, redraw.
 	var was_facing := state.opponent_index
@@ -665,7 +696,7 @@ func end_turn() -> Dictionary:
 	# player sees next turn's number before spending any energy.
 	var threshold_rise := 0
 	if not state.is_over():
-		threshold_rise = _raise_threshold()
+		threshold_rise = _raise_threshold(Levers.whole("debate_ignored_rise") if ignored else 0)
 	var bout_won := _bout_won_since(was_facing, beaten)
 
 	# A committee bout won at the end of a turn has already been reset to
@@ -684,6 +715,7 @@ func end_turn() -> Dictionary:
 		"turn": state.turn,
 		"outcome": state.outcome,
 		"threshold_rise": threshold_rise,
+		"moderator_ignored": ignored,
 		"threshold": state.bar.threshold if state.bar != null else 0,
 	}
 
@@ -753,7 +785,7 @@ func _start_next_turn(passed: bool) -> void:
 ## generator), never past its Threshold Cap (blank = Bar max). Blank Min and
 ## Max, or any other kind of bar, leave the line alone. Returns how far it
 ## actually moved, which is less than the roll when the cap got in the way.
-func _raise_threshold() -> int:
+func _raise_threshold(more: int = 0) -> int:
 	if state.bar == null or state.bar.model != BarModel.Model.SURVIVAL:
 		return 0
 	var low = _stage.get("threshold_rise_min")
@@ -762,7 +794,7 @@ func _raise_threshold() -> int:
 		return 0
 	var lo := maxi(int(low), 0)
 	var hi := maxi(int(high), lo)
-	var roll := _rng.randi_range(lo, hi)
+	var roll := _rng.randi_range(lo, hi) + more
 	var cap_value = _stage.get("threshold_cap")
 	var cap := state.bar.maximum if cap_value == null else mini(int(cap_value), state.bar.maximum)
 	var raised := clampi(state.bar.threshold + roll, state.bar.threshold, maxi(cap, state.bar.threshold))
@@ -1286,6 +1318,9 @@ func preview(card: Dictionary) -> Dictionary:
 		"player_support": state.bar.player if state.bar != null else 0,
 		"opponent_support": state.bar.opponent if state.bar != null else 0,
 	})
+
+	if _answers_moderator(card):
+		effect["self_plus"] = int(effect.get("self_plus", 0)) + _moderator_bonus()
 
 	# A number the rules will refuse to use is worse than no number: it
 	# invites the player to count on it.
@@ -2060,5 +2095,8 @@ func _apply_item_bonus(token: String, amount: int, now: bool) -> void:
 
 ## "Turn 3 of 8" for the header.
 func turn_caption() -> String:
+	if not moderator_suit().is_empty():
+		return _words.say("caption.moderator" if moderator_waits() else "caption.moderator_done", {
+			"turn": state.turn, "total": turn_limit(), "suit": moderator_suit()})
 	return _words.say("caption.turn", {
 		"turn": state.turn, "total": turn_limit()})

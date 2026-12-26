@@ -145,6 +145,10 @@ func _on_tab(tab_id: String) -> void:
 
 func _action_rows(look: Dictionary) -> Array[Control]:
 	var rows: Array[Control] = [CampaignViews.status_card(look)]
+	for button: Button in [notices.debate_button(), notices.pledges.button()]:   # what this campaign still asks of the player (2026-12-26)
+		if button != null:
+			OfficeFrameStyles.dress_card_button(button, look, true)
+			rows.append(button)
 	for kind: String in CampaignOffice.KINDS:
 		rows.append(CampaignViews.action_card(look, kind, RunCampaign.campaign_refusal(GameState, kind), _on_action))
 	rows.append(CampaignViews.donate_card(look, RunCampaign.campaign_donate_refusal(GameState), open_donate.bind("")))

@@ -557,5 +557,11 @@
       "full": "Whole figures, head to foot, standing in the room."
     },
     "notes": "City looks abroad (2026-12-25). Cameron wants to try both with the real character art."
+  },
+  "debate_moderator_suits": {
+    "value": "Earnest;Emotional;Appeal;Data Driven",
+    "options": "suits separated by semicolons",
+    "question": "Which suits the moderator of the campaign's debate may ask for. Only those the player's deck holds are asked; with none of them, any suit it holds.",
+    "notes": "The campaign (2026-12-26)."
   }
 }

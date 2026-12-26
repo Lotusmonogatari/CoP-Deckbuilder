@@ -248,3 +248,4 @@ static func _register_saved_patron_bills(gs: Node) -> void:
 	var scene_level: Variant = gs.scene_runtime.get("level")
 	if scene_level is Dictionary:
 		DataDB.register_runtime_level(scene_level as Dictionary)
+		RunDebate.on_load(scene_level as Dictionary)

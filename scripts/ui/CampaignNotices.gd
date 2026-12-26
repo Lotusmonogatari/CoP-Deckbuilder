@@ -8,6 +8,7 @@ var _page: Overlay
 var _card: Overlay
 var _chips: Callable
 var _on_begin_hall: Callable
+var pledges: CampaignPledges
 var _all_bills := false
 var _after := Callable()
 
@@ -20,6 +21,9 @@ func setup(office: Control, chips: Callable, on_begin_hall: Callable) -> void:
 	_on_begin_hall = on_begin_hall
 	_page = _panel("LastCallPanel")
 	_card = _panel("CampaignNoticePanel")
+	pledges = CampaignPledges.new()
+	add_child(pledges)
+	pledges.setup(office, chips, func() -> void: pass)
 	_card.confirmed.connect(func() -> void:
 		var then := _after
 		_after = Callable()
@@ -52,6 +56,18 @@ func show_due() -> bool:
 	var held := RunHall.take_result(GameState)
 	if not held.is_empty():
 		_tell_result(held)
+		return true
+	var debated := RunDebate.take_result(GameState)
+	if not debated.is_empty():
+		_tell_debate(debated)
+		return true
+	var news := RunPledges.take_news(GameState)
+	if not news.is_empty():
+		_show_pledge_news(news)
+		return true
+	if RunDebate.is_on(GameState) and not bool(RunStreet._part(GameState, "debate")["told"]):
+		RunStreet._part(GameState, "debate")["told"] = true
+		show_debate()
 		return true
 	if RunLastCall.warning_due(GameState):
 		RunLastCall.warned(GameState)
@@ -179,6 +195,81 @@ func aside_rows(on_resumed: Callable) -> Array[Control]:
 		box.add_child(button)
 		rows.append(box)
 	return rows
+
+
+# --- Pledges and the debate ---------------------------------------------------------------------------------------------------------
+
+## The campaign has opened: what became of the last pledges, and the one the party has just made.
+func _show_pledge_news(news: Dictionary) -> void:
+	var body: Array[Control] = []
+	for line: String in CampaignPledges.verdict_lines(news["kept"], news["broken"]):
+		body.append(UiKit.line(line))
+	if not str(news["party_bill"]).is_empty():
+		body.append(UiKit.line(Text.say("pledge.news_party", {"bill": str(DataDB.get_bill(str(news["party_bill"])).get("bill_name", ""))})))
+	if RunPledges.left(GameState) > 0:
+		body.append(UiKit.line(Text.say("pledge.news_more", {"count": RunPledges.left(GameState)}), "SmallLabel"))
+	_after = pledges.open
+	CampaignLook.begin()
+	_card.open_card({"tag": Text.say("pledge.tag"), "title": Text.say("pledge.title"), "body": body}, Text.say("pledge.news_go"), Text.say("hall.later"))
+	CampaignLook.end()
+
+
+## The way into the debate, for the level list and the Campaign Office, while it can be held.
+func debate_button() -> Button:
+	if not RunDebate.is_on(GameState):
+		return null
+	var button := UiKit.action_button(Text.say("debate.button", {"name": _rival_name(str(RunStreet._part(GameState, "debate")["rival"]))}), "", show_debate, 110.0)
+	button.name = "DebateButton"
+	return button
+
+
+func _rival_name(id: String) -> String:
+	return str(RunRivals.row(id).get("name", id))
+
+
+## The invitation to the debate: who, how it works, and what the rival will bring up.
+func show_debate() -> void:
+	if not RunDebate.is_on(GameState):
+		return
+	var rival := str(RunStreet._part(GameState, "debate")["rival"])
+	var words := {"name": _rival_name(rival), "party": str(RunRivals.row(rival).get("party", ""))}
+	var body: Array[Control] = [UiKit.line(Text.say("debate.invite", words))]
+	for line: String in debate_lines():
+		body.append(UiKit.line(line, "SmallLabel"))
+	var found := RunDebate.material(GameState)
+	if str(found["kind"]) != "none":
+		body.append(UiKit.line(_material_text(found), "SmallLabel"))
+	body.append(UiKit.line(Text.say("debate.terms_result"), "SmallLabel"))
+	_after = func() -> void: _on_begin_hall.call(RunDebate.level(GameState))
+	CampaignLook.begin()
+	_card.open_card({"tag": Text.say("debate.tag"), "title": Text.say("debate.level_name", words), "body": body}, Text.say("debate.go"), Text.say("hall.later"))
+	CampaignLook.end()
+	_office.move_child(_card, _office.get_child_count() - 1)
+
+
+## How the debate is played, for the invitation and the briefing.
+static func debate_lines() -> Array[String]:
+	return [Text.say("debate.terms_suit", {"bonus": Levers.whole("debate_suit_bonus"), "rise": Levers.whole("debate_ignored_rise")}), Text.say("debate.terms_turns", {"turns": Levers.whole("debate_turns"),
+		"hours": TimeClock.units_for_stage(DataDB.get_stage(RunDebate.STAGE))})]
+
+
+static func _material_text(found: Dictionary) -> String:
+	var words := {"bill": str(DataDB.get_bill(str(found["bill_id"])).get("bill_name", "")) if not str(found["bill_id"]).is_empty() else "",
+		"org": str(DataDB.get_booster(str(found["org"])).get("name_en", "")) if not str(found["org"]).is_empty() else ""}
+	match str(found["kind"]):
+		"pledge": return Text.say("debate.material_pledge", words)
+		"promise": return Text.say("debate.material_promise", words)
+	return Text.say("debate.material_law", words)
+
+
+func _tell_debate(result: Dictionary) -> void:
+	var points := int(result["points"])
+	var words := {"name": _rival_name(str(result["rival"])), "n": StreetViews.signed(points)}
+	var lines: Array = [Text.say("debate.result_big", words) if bool(result["big"]) else (Text.say("debate.result_won", words) if points > 0 else Text.say("debate.result_lost", words)),
+		Text.say("debate.result_momentum", words)]
+	if bool(result["big"]):
+		lines.append(Text.say("debate.result_rival", {"name": words["name"], "count": Levers.whole("debate_rival_loss")}))
+	_tell(Text.say("debate.tag"), Text.say("debate.level_name", words), lines)
 
 
 # --- The hosted halls -------------------------------------------------------------------------------------------------------------------

@@ -790,11 +790,12 @@ func _refresh_calendar() -> void:
 		_dress_docket()   # the docket's "hours left" line follows the calendar
 	DuesBox.refresh(_dues_box)
 	if _promises_button != null:
-		var none_owed := GameState.promises.is_empty()
+		var owed := GameState.promises.size() + RunPledges.still_open(GameState).size()   # the campaign's pledges are listed there too
+		var none_owed := owed == 0
 		# In the "show all" layout the Promises button stays and is greyed with its reason (Cameron, 2026-11-30).
 		_promises_button.visible = not none_owed or OfficeLayouts.shows_all()
 		_promises_button.disabled = none_owed
-		_promises_button.text = Text.say("office.promises_none" if none_owed else "office.promises", {"count": GameState.promises.size()})
+		_promises_button.text = Text.say("office.promises_none" if none_owed else "office.promises", {"count": owed})
 	if _week_button == null:
 		return
 	var mid_level := RunLevel.is_in_level(GameState)
@@ -2015,7 +2016,10 @@ func _dues_report_rows(report: Dictionary) -> Array[Control]:
 ## kept yet: the item is not held, or the hours are not there).
 func _show_promises() -> void:
 	var rows: Array[Control] = []
-	if GameState.promises.is_empty():
+	# The campaign's pledges stand beside the promises until an election judges them (2026-12-26).
+	for line: String in CampaignPledges.open_lines():
+		rows.append(UiKit.line(line))
+	if GameState.promises.is_empty() and rows.is_empty():
 		rows.append(UiKit.line(Text.say("promises.none")))
 	var look := OfficeFrameStyles.look()
 	for promise: Dictionary in GameState.promises:
@@ -5780,6 +5784,9 @@ func _level_row_plain(level: Dictionary) -> Control:
 		place_line = "%s · %s" % [place_line, Text.say("office.level_travel_line", {"count": trip_hours})]
 	if not CityLook.active() or trip_hours > 0:   # a city's list holds only its own levels, under its name
 		box.add_child(UiKit.line(place_line, "SmallLabel"))
+	var level_bill := str(DataDB.get_floor_vote(str(level.get("level_id", ""))).get("bill_id", ""))
+	if not level_bill.is_empty() and RunPledges.is_pledged(GameState, level_bill):
+		box.add_child(UiKit.line(Text.say("pledge.level_row"), "SmallLabel"))
 	# A sponsored bill with a deadline says by when it must be moved (2026-12-17).
 	var deadline_day := RunLevel.level_deadline_day(GameState, str(level.get("level_id", "")))
 	if deadline_day >= 0:
@@ -5882,7 +5889,7 @@ func _show_briefing() -> void:
 		"travel_mode": _travel_mode,
 		"travel_options": RunOffices.level_travel_options(GameState, _chosen_level),
 		"room_tips": _room_tips(expanded),
-		"bar_lines": InternationalModel.briefing_lines(expanded) + (CampaignNotices.terms_lines(RunHall.terms(GameState, str(_chosen_level["hall"]["host"]))) if _chosen_level.has("hall") else [] as Array[String]),
+		"bar_lines": InternationalModel.briefing_lines(expanded) + (CampaignNotices.terms_lines(RunHall.terms(GameState, str(_chosen_level["hall"]["host"]))) if _chosen_level.has("hall") else (CampaignNotices.debate_lines() if _chosen_level.has("debate") else [] as Array[String])),
 	}
 	_briefing_panel.open_brief(LevelBriefing.build(expanded, GameState.difficulty, DataDB.balance_base, context))
 

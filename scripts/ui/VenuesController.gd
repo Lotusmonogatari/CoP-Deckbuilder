@@ -441,7 +441,7 @@ func campaign_level_rows(on_resumed: Callable) -> Array[Control]:
 	var rows: Array[Control] = []
 	if _campaign == null:
 		return rows
-	for button: Button in [_campaign.notices.last_call_button(), _campaign.notices.hall_button()]:
+	for button: Button in [_campaign.notices.last_call_button(), _campaign.notices.debate_button(), _campaign.notices.pledges.button(), _campaign.notices.hall_button()]:
 		if button != null:
 			rows.append(button)
 	rows.append_array(_campaign.notices.aside_rows(on_resumed))

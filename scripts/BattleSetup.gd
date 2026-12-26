@@ -257,6 +257,8 @@ static func _fill_combat_stage(stage: Dictionary, level_id: String, stage_id: St
 	if bool(stage.get("member_fight", false)):
 		_seat_visiting_member(stage, level_id, stage_id, slot)
 	stage["moves_tier"] = _moves_tier(stage, DataDB.get_level(level_id))
+	if DataDB.get_level(level_id).has("debate"):
+		RunDebate.dress(stage, DataDB.get_level(level_id)["debate"])   # the campaign's debate (2026-12-26)
 	if DataDB.get_level(level_id).has("hall"):
 		RunHall.dress(stage, DataDB.get_level(level_id)["hall"])   # a hall an organization hosts (2026-12-26)
 
@@ -929,6 +931,11 @@ static func for_playtest_stage(stage: Dictionary, buffs: Dictionary = {},
 		"gaffe_limit_bonus": Difficulty.gaffe_limit_bonus(DataDB.balance_base, GameState.difficulty,
 			SafeNum.to_int(stage.get("gaffe_limit"), 0), int(bonus.get("gaffe_limit_bonus", 0))),
 	}
+
+	if stage.has("moderator_suits"):
+		# The campaign's debate: the moderator asks for a suit each turn, so the room's own questions stay out (2026-12-26).
+		for pool: String in ["question_pool", "question_pool_first", "question_pool_bill"]:
+			config[pool] = []
 
 	return config
 
