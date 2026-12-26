@@ -69,6 +69,9 @@
     "tools/art_checklist.py writes design/ART_CHECKLIST.md: every file the",
     "data asks for, and which are drawn.",
     "",
+    "PLACES ABROAD (2026-12-26): background_stand_ins below names the city's own room drawing a place shows until its picture is",
+    "painted. Drop TOKYO_PARLIAMENT.png (and so on) into backgrounds and it takes over by itself.",
+    "",
     "OUTSIDE BACKGROUNDS (2026-10-28): a Background ID or an Events Image of the form OUT_xxx",
     "names a generic outdoor scene (outdoor_scenes below). Until OUT_xxx.png is drawn it shows",
     "outdoor_background_fallback (the Town Hall, ST05), so nothing is ever blank.",
@@ -105,7 +108,17 @@
     "VI201": "OP162", "OP162": "VEN12",
     "VI202": "OP163", "OP163": "VEN13",
     "VI203": "OP164", "OP164": "VEN14",
-    "VI204": "OP165", "OP165": "VEN15"
+    "VI204": "OP165", "OP165": "VEN15",
+    "OP149": "DI39",
+    "OP151": "CB61"
+  },
+  "background_stand_ins": {
+    "TOKYO_PARLIAMENT": "CITY_TOKYO_HALL", "TOKYO_CORRESPONDENTS": "CITY_TOKYO_MEDIA", "TOKYO_CAUCUS": "CITY_TOKYO_CAUCUS",
+    "WASHINGTON_A": "CITY_WASHINGTON_HALL", "WASHINGTON_B": "CITY_WASHINGTON_MEDIA", "WASHINGTON_C": "CITY_WASHINGTON_CAUCUS",
+    "LIMA_A": "CITY_LIMA_HALL", "LIMA_B": "CITY_LIMA_MEDIA", "LIMA_C": "CITY_LIMA_CAUCUS",
+    "ROME_A": "CITY_ROME_HALL", "ROME_B": "CITY_ROME_MEDIA", "ROME_C": "CITY_ROME_CAUCUS",
+    "BEIJING_A": "CITY_BEIJING_HALL", "BEIJING_B": "CITY_BEIJING_MEDIA", "BEIJING_C": "CITY_BEIJING_CAUCUS",
+    "SINGAPORE_A": "CITY_SINGAPORE_HALL", "SINGAPORE_B": "CITY_SINGAPORE_MEDIA", "SINGAPORE_C": "CITY_SINGAPORE_CAUCUS"
   },
   "character_prefixes": {
     "PC": "protagonist",

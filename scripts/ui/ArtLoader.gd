@@ -128,6 +128,10 @@ static func background_path(stage_id: String) -> String:
 	if not prefix.is_empty() and not fallback.is_empty() \
 			and (stage_id.begins_with(prefix) or borrowed.begins_with(prefix)):
 		candidates.append(folder("background") + fallback + ".png")
+	# A place abroad that is not painted yet shows its city's drawing of that kind of room, in this season (art.json, 2026-12-26).
+	var stand_in := str((_art().get("background_stand_ins", {}) as Dictionary).get(stage_id, ""))
+	if not stand_in.is_empty():
+		candidates.append(folder("background") + CityLook.in_season(stand_in) + ".png")
 	return _first_existing(candidates)
 
 

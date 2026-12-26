@@ -1,12 +1,12 @@
 # Art still needed, without the VEN people and the opponents (2026-12-26)
 
-Read from the data and the folders on disk. The opponents are in `op_art_priority_2026-12-26.md`; the 28 VEN people (VEN30 to VEN57) are left out as asked. **Every visitor, staff member, accuser, campaign team member and District, Capital and Capitol person has a picture.**
+Read from the data and the folders on disk. The opponents are in `op_art_priority_2026-12-26.md`; the 28 VEN people (VEN30 to VEN57) are in the game since the same day. **Every visitor, staff member, accuser, campaign team member and District, Capital and Capitol person has a picture.**
 
 ## Summary
 
 | Section | What | Files | What the player sees today |
 |---|---|---|---|
-| 1 | The places in the six cities | 18 | A plain colored block at the top of the place's page |
+| 1 | The places in the six cities | 18 | The city's own drawing of a hall, media room or caucus room (since 2026-12-26) |
 | 2 | Word Kept cards | 6 | The temporary card picture |
 | 3 | Word Kept icons in the inventory | 6 | A colored square |
 | 4 | Gift icons from the six cities | 12 | A colored square |

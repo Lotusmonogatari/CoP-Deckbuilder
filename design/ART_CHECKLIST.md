@@ -13,7 +13,7 @@ stands in for every expression.
 | Visitors | 990 / 1135 |
 | Card art | 70 / 76 |
 | Backgrounds | 52 / 52 |
-| Area characters (open-world people: VEN = one venue, CA = Capital Area, CB = Capitol interior, DI = District) | 277 / 305 |
+| Area characters (open-world people: VEN = one venue, CA = Capital Area, CB = Capitol interior, DI = District) | 305 / 305 |
 | Organisation icons | 32 / 32 |
 | Audience icons (Boosters panel) | 5 / 5 |
 | Shop item icons | 40 / 58 |
@@ -882,34 +882,34 @@ stands in for every expression.
 | VEN27.png | Yolanda Whitaker (VN15; VN16; VN17; VN18) | ✓ |
 | VEN28.png | Caleb Thornbury (VN15; VN16; VN17; VN18) | ✓ |
 | VEN29.png | Josephine Baptiste (VN15; VN16; VN17; VN18) | ✓ |
-| VEN30.png | Rosa Quispe Mamani (VN19; VN20; VN21; VN22) | ☐ |
-| VEN31.png | Ernesto Villanueva Tello (VN19; VN20; VN21; VN22) | ☐ |
-| VEN32.png | Carmela Higa Rojas (VN19; VN20; VN21; VN22) | ☐ |
-| VEN33.png | Julio Sandoval Luna (VN19; VN20; VN21; VN22) | ☐ |
-| VEN34.png | Milagros Paredes Soto (VN19; VN20; VN21; VN22) | ☐ |
-| VEN35.png | Hernán Ugarte Vela (VN19; VN20; VN21; VN22) | ☐ |
-| VEN36.png | Luciana Tokeshi Campos (VN19; VN20; VN21; VN22) | ☐ |
-| VEN37.png | Ottavio Bellandi (VN23; VN24; VN25; VN26) | ☐ |
-| VEN38.png | Serafina Colucci (VN23; VN24; VN25; VN26) | ☐ |
-| VEN39.png | Tommaso Verrini (VN23; VN24; VN25; VN26) | ☐ |
-| VEN40.png | Ornella Pastore (VN23; VN24; VN25; VN26) | ☐ |
-| VEN41.png | Guido Santarelli (VN23; VN24; VN25; VN26) | ☐ |
-| VEN42.png | Caterina Lo Presti (VN23; VN24; VN25; VN26) | ☐ |
-| VEN43.png | Matteo Fontanari (VN23; VN24; VN25; VN26) | ☐ |
-| VEN44.png | Zhou Meilin (VN27; VN28; VN29; VN30) | ☐ |
-| VEN45.png | Gao Wenshu (VN27; VN28; VN29; VN30) | ☐ |
-| VEN46.png | Shen Ruolan (VN27; VN28; VN29; VN30) | ☐ |
-| VEN47.png | Ma Dehai (VN27; VN28; VN29; VN30) | ☐ |
-| VEN48.png | Tang Suyin (VN27; VN28; VN29; VN30) | ☐ |
-| VEN49.png | He Jianbo (VN27; VN28; VN29; VN30) | ☐ |
-| VEN50.png | Qiao Yutong (VN27; VN28; VN29; VN30) | ☐ |
-| VEN51.png | Gopal Ravindran (VN31; VN32; VN33; VN34) | ☐ |
-| VEN52.png | Nurul Aisyah Rahmat (VN31; VN32; VN33; VN34) | ☐ |
-| VEN53.png | Koh Wee Leong (VN31; VN32; VN33; VN34) | ☐ |
-| VEN54.png | Chua Siew Hoon (VN31; VN32; VN33; VN34) | ☐ |
-| VEN55.png | Dominic Pereira (VN31; VN32; VN33; VN34) | ☐ |
-| VEN56.png | Farid Iskandar (VN31; VN32; VN33; VN34) | ☐ |
-| VEN57.png | Leow Hui Shan (VN31; VN32; VN33; VN34) | ☐ |
+| VEN30.png | Rosa Quispe Mamani (VN19; VN20; VN21; VN22) | ✓ |
+| VEN31.png | Ernesto Villanueva Tello (VN19; VN20; VN21; VN22) | ✓ |
+| VEN32.png | Carmela Higa Rojas (VN19; VN20; VN21; VN22) | ✓ |
+| VEN33.png | Julio Sandoval Luna (VN19; VN20; VN21; VN22) | ✓ |
+| VEN34.png | Milagros Paredes Soto (VN19; VN20; VN21; VN22) | ✓ |
+| VEN35.png | Hernán Ugarte Vela (VN19; VN20; VN21; VN22) | ✓ |
+| VEN36.png | Luciana Tokeshi Campos (VN19; VN20; VN21; VN22) | ✓ |
+| VEN37.png | Ottavio Bellandi (VN23; VN24; VN25; VN26) | ✓ |
+| VEN38.png | Serafina Colucci (VN23; VN24; VN25; VN26) | ✓ |
+| VEN39.png | Tommaso Verrini (VN23; VN24; VN25; VN26) | ✓ |
+| VEN40.png | Ornella Pastore (VN23; VN24; VN25; VN26) | ✓ |
+| VEN41.png | Guido Santarelli (VN23; VN24; VN25; VN26) | ✓ |
+| VEN42.png | Caterina Lo Presti (VN23; VN24; VN25; VN26) | ✓ |
+| VEN43.png | Matteo Fontanari (VN23; VN24; VN25; VN26) | ✓ |
+| VEN44.png | Zhou Meilin (VN27; VN28; VN29; VN30) | ✓ |
+| VEN45.png | Gao Wenshu (VN27; VN28; VN29; VN30) | ✓ |
+| VEN46.png | Shen Ruolan (VN27; VN28; VN29; VN30) | ✓ |
+| VEN47.png | Ma Dehai (VN27; VN28; VN29; VN30) | ✓ |
+| VEN48.png | Tang Suyin (VN27; VN28; VN29; VN30) | ✓ |
+| VEN49.png | He Jianbo (VN27; VN28; VN29; VN30) | ✓ |
+| VEN50.png | Qiao Yutong (VN27; VN28; VN29; VN30) | ✓ |
+| VEN51.png | Gopal Ravindran (VN31; VN32; VN33; VN34) | ✓ |
+| VEN52.png | Nurul Aisyah Rahmat (VN31; VN32; VN33; VN34) | ✓ |
+| VEN53.png | Koh Wee Leong (VN31; VN32; VN33; VN34) | ✓ |
+| VEN54.png | Chua Siew Hoon (VN31; VN32; VN33; VN34) | ✓ |
+| VEN55.png | Dominic Pereira (VN31; VN32; VN33; VN34) | ✓ |
+| VEN56.png | Farid Iskandar (VN31; VN32; VN33; VN34) | ✓ |
+| VEN57.png | Leow Hui Shan (VN31; VN32; VN33; VN34) | ✓ |
 
 ## Organisation icons — `assets/icons/`
 

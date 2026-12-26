@@ -11,7 +11,7 @@ Five pictures each: neutral, attacking, guarding, gaining, damaged. PNG, transpa
 
 Rows 1 to 57 go by how many rooms can seat the opponent, most first. Rows 58 to 87 are your own group, in your order.
 
-**Two people already have a picture under another ID:** OP149 Kana Higuchi is also DI39, and OP151 Yuka Hattori is also CB61. Those pictures could stand in for them, and can guide the artist.
+**Two people already have a picture under another ID:** OP149 Kana Higuchi is also DI39, and OP151 Yuka Hattori is also CB61. Those pictures stand in for them since 2026-12-26 (Cameron), so 85 opponents still show a placeholder and 9 borrow a picture; their own five pictures are still wanted, and the borrowed ones can guide the artist.
 
 ## 1. Nothing drawn yet
 

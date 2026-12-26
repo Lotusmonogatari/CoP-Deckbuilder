@@ -33,8 +33,11 @@ func _follow() -> void:
 	if source == null:
 		return
 	var points := source.get_theme_font_size("font_size")
-	if text == source.text and get_theme_font_size("font_size") == points and get_theme_font("font") == source.get_theme_font("font"):
+	var spacing := source.get_theme_constant("line_spacing")
+	if text == source.text and get_theme_font_size("font_size") == points and get_theme_font("font") == source.get_theme_font("font") \
+			and autowrap_mode == source.autowrap_mode and get_theme_constant("line_spacing") == spacing:
 		return
+	add_theme_constant_override("line_spacing", spacing)
 	add_theme_font_override("font", source.get_theme_font("font"))
 	add_theme_font_size_override("font_size", points)
 	add_theme_constant_override("outline_size", int(points * _reach))

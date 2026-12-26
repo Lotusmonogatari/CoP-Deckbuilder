@@ -4817,3 +4817,11 @@ The other five cities of "City looks abroad", built like Tokyo: the same facts, 
 **Differences from the mock-ups:** Beijing's small panels are blue with cream words instead of cream, so gold and red words read on them; Washington, D.C.'s title takes two lines beside the dome.
 
 **Tests:** `tests/test_city_looks.gd` checks every ink against its paper in every city (4.5 to 1), and that snow lies only in its seasons.
+
+## The last 28 city people, pictures for the 18 places, and two opponents (2026-12-26, Cameron)
+
+- **VEN30 to VEN57 have their pictures**, so all 42 people of the six cities can now show. Each file was cropped to the figure (plus 2 pixels) and imported lossy at q90 like the other character art. Uploads carry faint see-through dust out to the edge of the canvas, so the game's own trim cannot find the figure: **crop every new character picture on import.**
+- **The 18 places abroad show their city's own room drawing** (hall, media room or caucus room) until they are painted, instead of a colored block: `background_stand_ins` in `data/art.json`, read by `ArtLoader.background_path`. A picture with the place's own name takes over by itself.
+- **OP149 Kana Higuchi and OP151 Yuka Hattori use DI39 and CB61** until their own pictures are drawn (`character_aliases`).
+- **Fixed:** in Tokyo the light behind a long title stayed on one line while the title took three (`NeonGlow` now copies the wrapping and the line spacing).
+- **Fixed in the tests:** `test_decision_scenes` and `test_events` start from a new game, because an alignment bar left at an extreme by an earlier test made its folder the event that was due.

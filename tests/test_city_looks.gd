@@ -151,3 +151,32 @@ func test_snow_lies_only_in_its_seasons() -> void:
 		assert_eq(seen.size(), table.size(), "every season was looked at")
 	GameState.calendar = calendar
 	assert_gt(snowy, 0, "a city has snow")
+
+
+func test_every_place_abroad_shows_a_picture_and_a_painted_one_wins() -> void:
+	var stand_ins: Dictionary = DataDB.art["background_stand_ins"]
+	for region: Dictionary in _cities():
+		for venue: Dictionary in DataDB.venues:
+			if str(venue.get("zone", "")) != str(region["zone"]):
+				continue
+			var id := str(venue["background"])
+			var path := ArtLoader.background_path(id)
+			assert_ne(path, "", "%s has a picture to show" % id)
+			var own := ArtLoader.folder("background") + id + ".png"
+			if ArtLoader.exists(own):
+				assert_eq(path, own, "its own picture wins")
+			else:
+				assert_true(path.contains(str(stand_ins[id])), "%s shows the city's own room" % id)
+
+
+func test_the_light_wraps_with_its_word() -> void:
+	var title := Label.new()
+	title.text = "A long name that wraps"
+	add_child_autofree(title)
+	NeonGlow.attach(title, Color.WHITE)
+	title.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	title.add_theme_constant_override("line_spacing", -7)
+	title.draw.emit()
+	for light: Node in title.get_children():
+		assert_eq((light as Label).autowrap_mode, title.autowrap_mode, "the light breaks its lines where the word does")
+		assert_eq((light as Label).get_theme_constant("line_spacing"), -7, "and sits on the same lines")
