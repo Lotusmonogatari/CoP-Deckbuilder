@@ -4779,3 +4779,41 @@ From the mock-ups "City looks abroad". During a visit the city's look replaces t
 **Picture files a painted version can replace** (`assets/backgrounds/`): `CITY_TOKYO_HALL.png`, `CITY_TOKYO_MEDIA.png`, `CITY_TOKYO_CAUCUS.png` (the three rooms), `CITY_TOKYO_SKYLINE.png` (the window), `CITY_TOKYO_MAP.png`, `CITY_TOKYO_GROUND.png` (behind every page) and `TOKYO_STATION.png`.
 
 **Differences from the mock-ups:** the ways back keep their words ("‹ Office", "‹ Map") instead of a bare arrow; the station does not show a free overheard line, because People Watching costs an hour for one; the menu stays inside Details; the opponent's move keeps their party's color.
+
+## Rome, Washington, D.C., Lima, Beijing and Singapore wear their own looks (2026-12-25, Cameron)
+
+The other five cities of "City looks abroad", built like Tokyo: the same facts, buttons and layout on every screen, each city in its own colors, fonts, frames and pictures. The player's style comes back in Sapporo.
+
+| City | Look | Support bar | Energy |
+|---|---|---|---|
+| Rome | Torn parchment on travertine, inscription capitals, Roman numerals | Bricks | Coins |
+| Washington, D.C. | Banknote green on cream, double lines, engraved rosettes | Engraved lines | Stars |
+| Lima | Cream cards on plum, gold and teal frames, woven bands | Woven diamonds | Woven diamonds |
+| Beijing | Red lacquer, gold and blue, door studs, snow on the frames | Gold studs | Lanterns |
+| Singapore | Pastel shophouses, thick green lines, Peranakan tiles | Tiles | Tiles |
+
+| Part | Change |
+|---|---|
+| Battles | The close-up (chest up) in every city: the Rules row `city_battle_figures` stays `chest_up` (Cameron) |
+| Beijing's seasons | No snow in summer or fall (Cameron): green hills and leaves in summer, golden hills, persimmons and ginkgo leaves in autumn, and no snow on the frames. Snow in winter and spring |
+| Passing messages | Abroad a line such as "this card does not discard anything" stands on a small panel, so it reads over a daylight picture |
+| Press conferences | The icons of the people listening have their room again when a question is shown (they were cut in Tokyo too) |
+| Long names | Take two lines before they shrink |
+
+**New rows:** about 610 in UI Styles (five looks), the look and room cells of five Regions rows. No rule, number, card or party color changed. Script: `tools/workbook/archive/five_city_looks_2026-12-25.py`.
+
+**Picture files a painted version can replace** (`assets/backgrounds/`, PNG), for each of `ROME`, `WASHINGTON`, `LIMA`, `BEIJING`, `SINGAPORE`:
+
+| File | What |
+|---|---|
+| `CITY_<CITY>_HALL`, `_MEDIA`, `_CAUCUS` | The three rooms: hearings and debates, press and TV, small meetings |
+| `CITY_<CITY>_SKYLINE` | The view on the Office page and the landing |
+| `CITY_<CITY>_MAP`, `_GROUND` | The city map; what lies behind every other page |
+| `<CITY>_D` | The gift hall or street |
+| `CITY_BEIJING_…_SUMMER`, `CITY_BEIJING_…_AUTUMN`, `BEIJING_D_SUMMER`, `BEIJING_D_AUTUMN` | Beijing without snow: media room, caucus room, skyline, map, ground and street. A `_SPRING` file would end the snow in spring the same way |
+
+**Fonts** (all free for commercial use, licenses beside them): Cinzel, Shippori Mincho B1, Playfair Display SC, Bungee, Noto Serif SC and Righteous, with their long vowels added by `tools/build_city_fonts.py`. Playfair Display SC and Righteous reserve their names, so our changed copies are called City Engraved and City Shophouse.
+
+**Differences from the mock-ups:** Beijing's small panels are blue with cream words instead of cream, so gold and red words read on them; Washington, D.C.'s title takes two lines beside the dome.
+
+**Tests:** `tests/test_city_looks.gd` checks every ink against its paper in every city (4.5 to 1), and that snow lies only in its seasons.
