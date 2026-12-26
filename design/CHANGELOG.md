@@ -4852,3 +4852,9 @@ The other five cities of "City looks abroad", built like Tokyo: the same facts, 
 - **Corrected by Character ID (34 rows):** 14 put back; CB70 is M, and DI06, DI09 and DI11 are F, as drawn; 16 cleared (CB45, CB46, CB55, CB56, CB58, CB59, CB69, DI19, DI21, DI50, DI64, DI83, DI84, DI85, DI86, VEN02), so the game says "they" until Cameron fills them in. Six that were right by chance stay. Script: `tools/workbook/archive/genders_put_back_2026-12-26.py`.
 - **Review of the whole picture work:** compared with the workbook from before it, only the Look, the Note (its Look) and the Gender cells changed. Of the 303 character pictures touched, 302 have the same visible figure pixel for pixel (VEN54 against Cameron's new upload), and CB37 differs only along the briefcase edge. Twenty-eight names are drawn more than once; none has a crossed picture now.
 - **Rule:** an uploaded workbook is merged by ID, never by row number.
+
+## Nesakyu Suzuki, 16 genders and a new VEN19 (2026-12-26, Cameron)
+
+- **SF08** is now Nesakyu Suzuki (name and biography). CA06 keeps the name Aoi Suzuki. The Japanese name, 鈴木ねさきゅ, is recorded in `design/CANON_RULINGS.md` section 28; the Staff tab has no column for Japanese names.
+- **Genders:** Cameron gave the 16 that were blank. VI191 Konrusan Mizushima is the same person as DI21 and got the same value.
+- **VEN19:** Cameron's third version, with the boot sole whole, cropped like the others.

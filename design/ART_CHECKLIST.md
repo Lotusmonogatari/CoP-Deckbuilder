@@ -213,7 +213,7 @@ stands in for every expression.
 | SF05 | Stephen Sato | ◆ | ◆ | ◆ | ◆ | ◆ |
 | SF06 | Hiromi Tanaka | ◆ | ◆ | ◆ | ◆ | ◆ |
 | SF07 | Ako Ban | ◆ | ◆ | ◆ | ◆ | ◆ |
-| SF08 | Aoi Suzuki | ◆ | ◆ | ◆ | ◆ | ◆ |
+| SF08 | Nesakyu Suzuki | ◆ | ◆ | ◆ | ◆ | ◆ |
 | SF09 | Isela Kobayashi | ◆ | ◆ | ◆ | ◆ | ◆ |
 | SF10 | Himari Sato | ◆ | ◆ | ◆ | ◆ | ◆ |
 | SF11 | Alejandro Uzeko | ◆ | ◆ | ◆ | ◆ | ◆ |

@@ -333,7 +333,7 @@
   {
     "staff_id": "SF08",
     "role": "Media Spokesperson",
-    "name": "Aoi Suzuki",
+    "name": "Nesakyu Suzuki",
     "starting_tier": 0,
     "highest_tier": 0,
     "hiring_cost_yen": 240000,
@@ -348,7 +348,7 @@
     ],
     "tier_1_reward": null,
     "tier_2_reward": null,
-    "biography": "Aoi ran her university’s campus radio show, and her interview with the official in charge of educational programming went viral among students.",
+    "biography": "Nesakyu ran her university’s campus radio show, and her interview with the official in charge of educational programming went viral among students.",
     "role_flavor": "Press aide for youth and student media.",
     "gift_likes": [
       "SH30",
