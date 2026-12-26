@@ -302,20 +302,17 @@ func _skin_for_style(side: int) -> void:
 	if CityLook.active():
 		# A city's cue is a lit frame on its dark ground, blue for the player's side and pink for the other.
 		var lit := CityLook.frame_box(1 if side == Side.OPPONENT else 0)
-		_band_box.bg_color = lit.bg_color
-		_band_box.border_color = lit.border_color
-		_band_box.set_border_width_all(lit.border_width_top)
-		_band_box.set_corner_radius_all(lit.corner_radius_top_left)
-		_band_box.shadow_color = lit.shadow_color
-		_band_box.shadow_size = lit.shadow_size
-		_band_box.skew = Vector2.ZERO
-		_line.add_theme_color_override("font_color", CityLook.colour("ink_on_dark"))
+		for edge: String in ["left", "right", "top", "bottom"]:
+			lit.set("content_margin_" + edge, _band_box.get("content_margin_" + edge))
+		_band.add_theme_stylebox_override("panel", lit)
+		_line.add_theme_color_override("font_color", CityLook.colour("brief_ink"))
 		_line.add_theme_font_size_override("font_size", LevelBriefingStyles.px(17.0))   # the mock-ups' spoken line, so both faces stay clear
 		_detail.add_theme_font_size_override("font_size", LevelBriefingStyles.px(13.5))
 		_speaker.add_theme_font_size_override("font_size", LevelBriefingStyles.px(13.5))
 		_line.add_theme_constant_override("outline_size", 0)
-		_detail.add_theme_color_override("font_color", CityLook.colour("ink_quiet"))
+		_detail.add_theme_color_override("font_color", CityLook.colour("brief_muted"))
 		return
+	_band.add_theme_stylebox_override("panel", _band_box)
 	if UiStyle.look_id() == UiStyles.LIVING_OFFICE:
 		_band_box.bg_color = UiStyle.colour("paper", Color(1, 0.97, 0.92))
 		_band_box.border_width_top = 0

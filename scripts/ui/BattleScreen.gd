@@ -1088,7 +1088,7 @@ func _style_guard_chip(label: Label) -> void:
 	box.content_margin_top = 6.0
 	box.content_margin_bottom = 6.0
 	if CityLook.active():
-		box = CityLook.quiet_box(5.0)
+		box = CityLook.plate_box(5.0)
 	label.add_theme_stylebox_override("normal", box)
 	label.autowrap_mode = TextServer.AUTOWRAP_OFF
 	label.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
@@ -1106,9 +1106,10 @@ func _style_intent_tag(label: Label) -> void:
 	_intent_box.content_margin_top = 6.0
 	_intent_box.content_margin_bottom = 6.0
 	if CityLook.active():   # the party's colour as everywhere, with the city's lit edge round it
-		var lit := CityLook.frame_box(1)
-		_intent_box.border_color = lit.border_color
-		_intent_box.set_border_width_all(lit.border_width_top)
+		var lit := CityLook.frame_box(1)   # its edge and light only
+		_intent_box.border_color = CityLook.colour("intent_edge")
+		_intent_box.set_border_width_all(lit.flat.border_width_top)
+		_intent_box.set_corner_radius_all(int(CityLook.px("intent_radius_px", 18.0)))
 		_intent_box.shadow_color = lit.shadow_color
 		_intent_box.shadow_size = lit.shadow_size
 		_intent_box.content_margin_top = 12.0
@@ -1180,7 +1181,7 @@ func _show_zoom_note(effect_text: String, cost: int) -> void:
 		%ZoomColumn.move_child(_zoom_note, 1)
 	var living := UiStyle.current() == UiStyles.LIVING_OFFICE
 	var fill := UiStyle.colour("paper", Color(1, 0.97, 0.92)) if living else UiStyle.plate_colour()
-	var ink := UiStyle.colour("ink_on_paper", Color(0.17, 0.11, 0.07)) if living else UiStyle.plate_ink()
+	var ink := UiStyle.colour("ink_on_paper", Color(0.17, 0.11, 0.07)) if living else (CityLook.colour("brief_ink") if CityLook.active() else UiStyle.plate_ink())
 	var style := StyleBoxFlat.new()
 	style.bg_color = fill
 	style.set_corner_radius_all(14)

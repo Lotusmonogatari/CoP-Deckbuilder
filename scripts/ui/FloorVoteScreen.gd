@@ -80,6 +80,8 @@ func _ready() -> void:
 	_background.show_label = false
 	_messages = MessagePresenter.new(_notice, get_tree())
 	_add_text_veil()
+	if CityLook.active():   # the room's name stands on the darkened picture, whatever ink the city writes in
+		(%StageName as Label).add_theme_color_override("font_color", Color.WHITE)
 
 	_banner = CueBanner.new()
 	_banner.name = "CueBanner"
@@ -750,6 +752,10 @@ func _show_parties(positions: Array) -> void:
 		name_label.add_theme_stylebox_override("normal", ConversationStyles.words_plate())
 		cue_label.add_theme_stylebox_override("normal", ConversationStyles.words_plate())
 		cue_label.text = str(position.get("cue_text", ""))
+		if CityLook.active():
+			# A city's wide letters: the longest party name keeps to one line, below the size other words stop at.
+			name_label.add_theme_font_size_override("font_size", maxi(WordFit.fit_size(name_label.text, name_label.get_theme_font("font"),
+				name_label.get_theme_font_size("font_size"), _CARD_WIDTH - name_label.get_theme_stylebox("normal").get_minimum_size().x - 4.0, 14), 14))
 	_fit_party_row.call_deferred()
 
 

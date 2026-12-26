@@ -72,7 +72,7 @@ static func faint_plate_theme() -> Theme:
 static func path_for(screen_id: String) -> String:
 	# Abroad the city's own ground lies under every screen (2026-12-25).
 	if CityLook.active():
-		return ArtLoader.background_path(CityLook.text("art", "ground"))
+		return ArtLoader.background_path(CityLook.art("ground"))
 	var folder := ArtLoader.folder("background")
 	for name: String in ["BASE_%s.png" % screen_id, "BASE.png"]:
 		if ArtLoader.exists(folder + name):

@@ -118,10 +118,11 @@ static func build(style: String, idx: Dictionary) -> Theme:
 		theme.set_type_variation(type_name, "Label")
 		theme.set_font("font", type_name, display)
 	if CityLooks.is_city(style):
-		# A city's title face is for its big names only; headings and cues take the body face's heavier cut (the mock-ups).
+		# A city's title face is for its big names only; cues take the body face's heavier cut and headings the face its rows name (the mock-ups).
 		var strong := face(city_font(style, "strong", idx))
-		for type_name: String in ["HeaderLabel", "CueBanner", "CueSpeaker"]:
+		for type_name: String in ["CueBanner", "CueSpeaker"]:
 			theme.set_font("font", type_name, strong)
+		theme.set_font("font", "HeaderLabel", face(city_font(style, "heading", idx)))
 	for type_name: String in ["Label", "SmallLabel", "TitleLabel", "HeaderLabel"]:
 		theme.set_color("font_color", type_name, ink)
 	theme.set_color("font_color", "JapaneseAccent", Color(ink.r, ink.g, ink.b, JP_ACCENT_ALPHA))

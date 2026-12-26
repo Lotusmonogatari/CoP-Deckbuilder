@@ -90,7 +90,7 @@ func _ready() -> void:
 	_background.art_id = "OFFICE"
 	_background.show_label = false
 	if CityLook.active():
-		_background.art_id = CityLooks.office_picture(RunTrips.region_here(GameState))
+		_background.art_id = CityLook.office_picture()
 		CityLook.fit_room(self, _background)
 
 	_portrait.kind = PlaceholderArt.Kind.CHARACTER

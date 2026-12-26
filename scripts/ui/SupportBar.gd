@@ -207,7 +207,7 @@ func _setup_city() -> void:
 		label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		label.add_theme_font_size_override("font_size", LevelBriefingStyles.px(12.5))
 		label.add_theme_font_override("font", CityLook.font("strong"))
-		label.add_theme_color_override("font_color", CityLook.colour("ink_on_dark"))
+		label.add_theme_color_override("font_color", CityLook.colour("brief_ink"))
 		label.add_theme_stylebox_override("normal", StyleBoxEmpty.new())
 	_caption.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 	_readout.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
@@ -237,36 +237,23 @@ static func _line_width(label: Label) -> float:
 
 func _draw_city(width: float) -> void:
 	var bar := Rect2(0.0, _city_top, width, LevelBriefingStyles.len_px(CITY_BAR))
-	_city_pill(bar, UiStyle.colour("bar_undecided"), UiStyle.colour("quiet_edge"))
+	CityBarPaint.track(self, bar)
 	var inner := bar.grow(-LevelBriefingStyles.len_px(1.0))
 	var whole := float(maxi(maximum, 1))
 	var mine := clampf(player / whole, 0.0, 1.0) * inner.size.x
-	_city_pill(Rect2(inner.position, Vector2(mine, inner.size.y)), UiStyle.colour("bar_player"))
+	CityBarPaint.fill(self, Rect2(inner.position, Vector2(mine, inner.size.y)), inner, "a")
 	if two_sided:
 		var theirs := clampf(opponent / whole, 0.0, 1.0) * inner.size.x
-		_city_pill(Rect2(Vector2(inner.end.x - theirs, inner.position.y), Vector2(theirs, inner.size.y)), UiStyle.colour("bar_opponent"))
+		CityBarPaint.fill(self, Rect2(Vector2(inner.end.x - theirs, inner.position.y), Vector2(theirs, inner.size.y)), inner, "b")
 	if not has_threshold:
 		return
 	var at := inner.position.x + inner.size.x * clampf(threshold / whole, 0.0, 1.0)
 	var line := LevelBriefingStyles.len_px(3.0)
-	var ink := UiStyle.colour("ink_on_dark")
+	var ink := UiStyle.colour("brief_ink")
 	var top := bar.position.y - LevelBriefingStyles.len_px(CITY_FLAG)
 	draw_rect(Rect2(at - line / 2.0, top, line, bar.end.y + LevelBriefingStyles.len_px(3.0) - top), ink)
 	draw_colored_polygon(PackedVector2Array([Vector2(at, top), Vector2(at, top + LevelBriefingStyles.len_px(8.0)),
 		Vector2(at - LevelBriefingStyles.len_px(9.0), top + LevelBriefingStyles.len_px(4.0))]), ink)
-
-
-func _city_pill(rect: Rect2, fill: Color, edge: Color = Color(0, 0, 0, 0)) -> void:
-	if rect.size.x < 1.0:
-		return
-	var box := StyleBoxFlat.new()
-	box.bg_color = fill
-	box.set_corner_radius_all(int(rect.size.y / 2.0))
-	box.anti_aliasing = true
-	if edge.a > 0.0:
-		box.border_color = edge
-		box.set_border_width_all(int(LevelBriefingStyles.len_px(1.0)))
-	draw_style_box(box, rect)
 
 
 ## Takes the numbers straight off a running battle.

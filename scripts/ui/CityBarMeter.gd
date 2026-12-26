@@ -19,11 +19,18 @@ func _draw() -> void:
 	var span := float(maxi(int(bar["max"]) - low, 1))
 	var height := LevelBriefingStyles.len_px(10.0)
 	var top := (size.y - height) / 2.0
-	_pill(Rect2(0, top, size.x, height), CityLook.colour("bar_undecided"))
+	var painted := CityBarPaint.pattern() != CityBarPaint.PLAIN
+	if painted:
+		CityBarPaint.track(self, Rect2(0, top, size.x, height))
+	else:
+		_pill(Rect2(0, top, size.x, height), CityLook.colour("bar_undecided"))
 	var inset := LevelBriefingStyles.len_px(2.0)
 	var light := CityLook.colour("glow_a")
 	var reach := size.x * (int(bar["value"]) - low) / span
-	if reach > height:
+	if painted:
+		var room := Rect2(0, top, size.x, height).grow(-LevelBriefingStyles.len_px(1.0))
+		CityBarPaint.fill(self, Rect2(room.position, Vector2(minf(reach, room.size.x), room.size.y)), room, "a")
+	elif reach > height:
 		var lit := Rect2(0, top + inset, reach, height - inset * 2.0)
 		for step: int in 3:
 			_pill(lit.grow(LevelBriefingStyles.len_px(1.5 * (step + 1))), Color(light.r, light.g, light.b, 0.13))
@@ -34,9 +41,9 @@ func _draw() -> void:
 		var right := size.x * (int(goal["max"]) - low) / span
 		var ring := StyleBoxFlat.new()
 		ring.draw_center = false
-		ring.border_color = CityLook.colour("button")
+		ring.border_color = CityLook.colour("goal_ring")
 		ring.set_border_width_all(int(inset))
-		ring.set_corner_radius_all(int(LevelBriefingStyles.len_px(8.0)))
+		ring.set_corner_radius_all(int(LevelBriefingStyles.len_px(minf(UiStyle.number("radius_px", "pill", 8.0), 8.0))))
 		draw_style_box(ring, Rect2(left, 0, right - left, size.y))
 
 

@@ -16,6 +16,8 @@ const PLAYER_MIDDLE := 78.0
 const OPPONENT_MIDDLE := 288.0
 const CHEST_UP_HEIGHT := 560.0
 const CHEST_UP_TOP := 118.0
+## The player stands this much lower in the chest-up layout, so the tallest pose stays clear of the opponent's move above it.
+const PLAYER_DROP := 12.0
 const FULL_TOP := 118.0
 const FULL_HEAD_ROOM := 6.0
 const FIGURE_WIDTH := 330.0
@@ -88,7 +90,7 @@ func place() -> void:
 	for index in _portraits.size():
 		var portrait := _portraits[index]
 		portrait.set_anchors_preset(Control.PRESET_TOP_LEFT)
-		portrait.position = Vector2(_px(float(middles[index]) - FIGURE_WIDTH / 2.0), top)
+		portrait.position = Vector2(_px(float(middles[index]) - FIGURE_WIDTH / 2.0), top + (_px(PLAYER_DROP) if index == 0 and not full else 0.0))
 		portrait.size = Vector2(_px(FIGURE_WIDTH), height)
 
 
@@ -98,7 +100,7 @@ func refresh(engine: BattleEngine, asks: bool) -> void:
 	_question.text = question
 	_question_box.visible = not question.is_empty() and not engine.state.is_over()
 	var state := engine.state
-	_table.custom_minimum_size.y = _px(LISTENERS if asks else HAND_LIFT)
+	_table.custom_minimum_size.y = _px(LISTENERS if asks or _question_box.visible else HAND_LIFT)
 	_energy_words.text = Text.say("city.energy", {"current": state.energy, "limit": state.energy_max})
 	_deck_line.text = Text.say("battle.deck_hand_discard", {"deck": state.deck.size(), "hand": state.hand.size(), "discard": state.discard.size()})
 
@@ -111,9 +113,12 @@ static func fill_energy(row: Control, energy: int, most: int) -> void:
 		last.queue_free()
 	while row.get_child_count() < maxi(most, 1):
 		row.add_child(CityLook.energy_mark(true))
-	# One line of lamps, or two for a pool of more than six.
+	# One line of lamps, or two for a pool of more than six. At the Large text size five or six are drawn smaller, so they keep to one line.
+	var share := 4.0 / most if _large() and most > 4 and most <= 6 else 1.0
+	for each: Control in row.get_children():
+		each.custom_minimum_size = Vector2.ONE * floorf(_px(CityEnergyMark.SIZE) * share)
 	var mark := row.get_child(0) as Control
-	row.custom_minimum_size.x = mini(row.get_child_count(), 4 if _large() else 6) * (mark.custom_minimum_size.x + _px(3.0))
+	row.custom_minimum_size.x = mini(row.get_child_count(), 4 if _large() and most > 6 else 6) * (mark.custom_minimum_size.x + _px(3.0))
 	for index in row.get_child_count():
 		(row.get_child(index) as CityEnergyMark).lit = index < energy
 
@@ -137,9 +142,10 @@ func _dress_header(column: Control) -> void:
 	_move(turn, row)
 	name.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	name.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	name.add_theme_font_override("font", CityLook.font("strong"))
+	name.add_theme_font_override("font", CityLook.font("strong"))   # a room's name is long: the narrower face
 	turn.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	turn.add_theme_color_override("font_color", CityLook.colour("label"))
+	name.add_theme_color_override("font_color", CityLook.colour("brief_ink"))
 	for label: Label in [name, turn]:
 		label.add_theme_stylebox_override("normal", StyleBoxEmpty.new())
 	japanese.get_parent().hide()   # its one other word, the Japanese accent, is on the city's signs
@@ -149,7 +155,7 @@ func _dress_header(column: Control) -> void:
 func _dress_figures(column: Control) -> void:
 	var row := column.get_node("OpponentRow") as VBoxContainer
 	_art_box = row.get_node("ArtBox")
-	_art_box.custom_minimum_size.y = _px(108.0 if _large() else 150.0)   # Large text on a short phone needs the room for the hand and its buttons
+	_art_box.custom_minimum_size.y = _px(108.0 if _large() else 130.0)   # it takes the spare height; a short phone needs the room for the hand and its buttons
 	_figures = Control.new()
 	_figures.name = "CityFigures"
 	_figures.clip_contents = true
@@ -172,6 +178,7 @@ func _dress_figures(column: Control) -> void:
 	var who := details.get_node("OpponentName") as Label
 	who.add_theme_stylebox_override("normal", CityLook.quiet_box(10.0))
 	who.add_theme_font_override("font", CityLook.font("strong"))
+	who.add_theme_color_override("font_color", CityLook.colour("brief_ink"))
 	if layout() == FULL and not _large():
 		# The whole player stands under the name: the opponent's move goes to their own side, over their head.
 		details.custom_minimum_size.x = _px(FULL_NAME_WIDTH)
@@ -181,13 +188,14 @@ func _dress_figures(column: Control) -> void:
 		move.grow_horizontal = Control.GROW_DIRECTION_BEGIN
 	var upcoming := details.get_node("UpcomingIntentLabel") as Label
 	upcoming.add_theme_stylebox_override("normal", CityLook.quiet_box(6.0))
+	upcoming.add_theme_color_override("font_color", CityLook.colour("brief_ink"))
 
 
 func _dress_question(column: VBoxContainer) -> void:
 	_question_box = PanelContainer.new()
 	_question_box.name = "QuestionBox"
 	_question_box.add_theme_stylebox_override("panel", CityLook.quiet_box(9.0))
-	_question = _small("", "ink_on_dark")
+	_question = _small("", "brief_ink")
 	_question.name = "QuestionText"
 	_question.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_question.add_theme_font_override("font", CityLook.font("strong"))
@@ -197,6 +205,7 @@ func _dress_question(column: VBoxContainer) -> void:
 	var notice := column.get_node("RoomNotice") as Label
 	column.move_child(notice, _question_box.get_index() + 1)
 	notice.add_theme_stylebox_override("normal", CityLook.quiet_box(8.0))
+	notice.add_theme_color_override("font_color", CityLook.colour("brief_ink"))
 
 
 func _dress_status(column: VBoxContainer) -> void:
@@ -204,7 +213,7 @@ func _dress_status(column: VBoxContainer) -> void:
 	var energy := status.get_node("EnergyRow") as HFlowContainer
 	energy.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
 	energy.add_theme_constant_override("h_separation", int(_px(3.0)))
-	_energy_words = _small("", "ink_on_dark")
+	_energy_words = _small("", "brief_ink")
 	_energy_words.name = "EnergyWords"
 	status.add_child(_energy_words)
 	status.move_child(_energy_words, energy.get_index() + 1)
@@ -219,6 +228,9 @@ func _dress_status(column: VBoxContainer) -> void:
 func _dress_foot(column: VBoxContainer) -> void:
 	_deck_line = _small("", "ink_on_dark")
 	_deck_line.name = "DeckLine"
+	if UiStyle.number("shape", "foot_plate") > 0.0:   # a patterned ground: the count of the piles needs a plate of its own
+		_deck_line.add_theme_stylebox_override("normal", CityLook.quiet_box(3.0))
+		_deck_line.add_theme_color_override("font_color", CityLook.colour("brief_ink"))
 	_deck_line.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	column.add_child(_deck_line)
 	var foot := HBoxContainer.new()
@@ -246,6 +258,7 @@ func _in_panel(content: Control, panel_name: String, margin: float) -> void:
 	var place_now := content.get_index()
 	var panel := PanelContainer.new()
 	panel.name = panel_name
+	panel.theme = CityLook.card_words()
 	panel.add_theme_stylebox_override("panel", CityLook.quiet_box(margin))
 	parent.add_child(panel)
 	parent.move_child(panel, place_now)

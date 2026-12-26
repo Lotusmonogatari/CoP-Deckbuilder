@@ -55,6 +55,7 @@ func setup(config: Dictionary) -> void:
 	if not banner.is_empty():
 		_add_banner(banner)
 	_title_px = float(config.get("title_px", OfficeFrameStyles.title_size(_look)))
+	_on_map = ground == "map"
 
 	var margin := MarginContainer.new()
 	margin.name = "FrameMargin"
@@ -75,6 +76,14 @@ func setup(config: Dictionary) -> void:
 		gap.custom_minimum_size.y = _banner_height() - OfficeFrameStyles.touch_height() - 40.0
 		gap.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		column.add_child(gap)
+	if _on_map:
+		# The city's name stands where its map paints a place for it (a stone slab, a roof beam).
+		var drop := Control.new()
+		drop.name = "TitleDrop"
+		drop.custom_minimum_size.y = CityLook.px("map_title_drop_px", 0.0)
+		drop.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		drop.visible = drop.custom_minimum_size.y > 0.0
+		column.add_child(drop)
 	column.add_child(_build_title(str(config.get("title", "")), str(config.get("subtitle", ""))))
 	var tabs: Array = config.get("tabs", [])
 	if not tabs.is_empty():
@@ -86,7 +95,7 @@ func setup(config: Dictionary) -> void:
 	_scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	# Drags and wheels still scroll it; no bar is drawn beside the cards (the mockups have none).
 	_scroll.vertical_scroll_mode = ScrollContainer.SCROLL_MODE_SHOW_NEVER
-	var glow := CityLook.px("glow_px", CityLook.GLOW) * 1.6 if LevelBriefingStyles.in_city(_look) else 0.0
+	var glow := CityLook.reach() if LevelBriefingStyles.in_city(_look) else 0.0
 	column.add_child(_scroll if glow <= 0.0 else _with_margin(_scroll, "GlowRoom", -glow, 0.0))
 	DragScroll.attach(_scroll)
 	_body = VBoxContainer.new()
@@ -111,6 +120,7 @@ func setup(config: Dictionary) -> void:
 		LevelBriefingStyles.dress_button(footer as Button, _look, true, not (footer as Button).disabled)
 		(footer as Button).custom_minimum_size.y = maxf((footer as Button).custom_minimum_size.y, OfficeFrameStyles.touch_height())
 		_footer_slot.add_child(footer as Button)
+		_fit_footer.call_deferred()
 
 
 static func _with_margin(content: Control, node_name: String, sides: float, ends: float) -> MarginContainer:
@@ -147,6 +157,7 @@ func attach_back(button: Button, text: String) -> void:
 	button.text = text
 	OfficeFrameStyles.dress_back(button, _look)
 	_back_slot.add_child(button)
+	_fit_top_bar.call_deferred()
 
 
 ## The column the cards go in, for a screen that adds to it after setup.
@@ -203,6 +214,7 @@ func set_chips(chips: Array) -> void:
 		_chips.remove_child(child)
 		child.queue_free()
 	_fill_chips(chips)
+	_fit_top_bar.call_deferred()
 
 
 ## Brings the column up to date with `new_rows` (the rows the screen would be drawn with now), changing only what differs
@@ -293,6 +305,7 @@ func sync_footer(footer: Button) -> void:
 		_footer_slot.remove_child(current)
 		current.queue_free()
 	_footer_slot.add_child(footer)
+	_fit_footer.call_deferred()
 
 
 ## What a row (or button) was drawn from, as one line of text: for every control in it, its kind, name, text, greyed state,
@@ -423,6 +436,36 @@ func _fill_chips(chips: Array) -> void:
 		_chips.add_child(OfficeFrameStyles.chip(_look, str(text)))
 
 
+## In a city's wide letters a long way back ("Back to the concourse") and the line of facts may not fit side by side: the facts then take
+## the row under it, as they do at the Large text size, instead of pushing the page wider than the phone.
+func _fit_top_bar() -> void:
+	var bar := _chips.get_parent() as HBoxContainer if is_instance_valid(_chips) else null
+	if bar == null or not LevelBriefingStyles.in_city(_look) or bar.get_combined_minimum_size().x <= _column_room():
+		return
+	var column := bar.get_parent()
+	_chips.reparent(column, false)
+	column.move_child(_chips, bar.get_index() + 1)
+
+
+## How wide the page's column may be: the phone less the margin at each side.
+func _column_room() -> float:
+	return get_viewport_rect().size.x - 80.0 if is_inside_tree() else INF
+
+
+## A city's wide letters again: a foot button's one line is set a little smaller when it would not fit the phone ("This level starts
+## elsewhere: the Capitol." at the Large text size).
+func _fit_footer() -> void:
+	if not is_instance_valid(_footer_slot) or not LevelBriefingStyles.in_city(_look):
+		return
+	for child: Node in _footer_slot.get_children():
+		var button := child as Button
+		if button == null or button.autowrap_mode != TextServer.AUTOWRAP_OFF:
+			continue
+		var wide := button.get_combined_minimum_size().x
+		if wide > _column_room():
+			button.add_theme_font_size_override("font_size", int(floorf(button.get_theme_font_size("font_size") * _column_room() / wide * 0.98)))
+
+
 ## How tall a banner is: its share of the screen, less at the Large text size, where the words need the room.
 func _banner_height() -> float:
 	var tall := get_viewport_rect().size.y if is_inside_tree() else float(ProjectSettings.get_setting("display/window/size/viewport_height"))
@@ -444,6 +487,7 @@ func _add_banner(picture_id: String) -> void:
 
 
 var _title_px := 0.0
+var _on_map := false
 
 
 func _build_title(title: String, subtitle: String) -> Control:
@@ -480,8 +524,35 @@ func _build_title(title: String, subtitle: String) -> Control:
 	if LevelBriefingStyles.in_city(_look):
 		_subtitle_label.add_theme_font_size_override("font_size", OfficeFrameStyles.px(15.0))
 		CityLook.glow(_subtitle_label, "sign", "sign", "sign_glow")
+	if _on_map:
+		_place_map_title(row as VBoxContainer)
 	_fit_title.call_deferred()
 	return row
+
+
+## The map's title as the city's rows ask: in the middle or at the left, on two lines when the name is long (Washington, D.C.), and with the
+## city's name in its own writing beside it instead of under it (Beijing 北京).
+func _place_map_title(row: VBoxContainer) -> void:
+	var middle := CityLook.text("shape", "map_title_align") == "center"
+	for label: Label in [_title_label, _subtitle_label]:
+		label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER if middle else HORIZONTAL_ALIGNMENT_LEFT
+	var width := CityLook.px("map_title_width_px", 0.0)
+	if width > 0.0:
+		_title_label.custom_minimum_size.x = width
+		_title_label.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
+		_title_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		_title_label.add_theme_constant_override("line_spacing", -int(OfficeFrameStyles.len_px(8.0)))
+	if CityLook.text("shape", "map_sign") != "beside" or _subtitle_label.text.is_empty():
+		return
+	var line := HBoxContainer.new()
+	line.name = "TitleLine"
+	line.alignment = BoxContainer.ALIGNMENT_CENTER if middle else BoxContainer.ALIGNMENT_BEGIN
+	line.add_theme_constant_override("separation", int(OfficeFrameStyles.len_px(10.0)))
+	row.add_child(line)
+	for label: Label in [_title_label, _subtitle_label]:
+		label.reparent(line, false)
+	_subtitle_label.add_theme_font_size_override("font_size", OfficeFrameStyles.px(_title_px * 0.84))
+	_subtitle_label.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 
 
 ## A long title ("National Assembly Library" at the large text size) steps down in size until it fits the screen's width, so it never
@@ -493,7 +564,12 @@ func _fit_title() -> void:
 	var width := _title_label.get_combined_minimum_size().x
 	if width <= limit or width <= 0.0:
 		return
-	var base := OfficeFrameStyles.px(OfficeFrameStyles.title_size(_look))
+	if LevelBriefingStyles.in_city(_look) and width > limit * 1.12:
+		# A long name in a city's wide letters takes two lines ("Levels in Washington, D.C.") instead of shrinking to a caption.
+		_title_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		_title_label.add_theme_constant_override("line_spacing", -int(OfficeFrameStyles.len_px(6.0)))
+		return
+	var base := OfficeFrameStyles.px(_title_px)
 	_title_label.add_theme_font_size_override("font_size", maxi(int(float(base) * limit / width), int(base * 0.5)))
 
 

@@ -148,6 +148,10 @@ static func middle(view: Dictionary, look: Dictionary, on_mode: Callable = Calla
 
 
 static func _title_row(view: Dictionary, look: Dictionary) -> Control:
+	# A city's title stands in a frame, so its words take the inks of a card.
+	var on_card := LevelBriefingStyles.in_city(look)
+	var ink: Color = look["ink"] if on_card else look["on_ground"]
+	var muted: Color = look["muted"] if on_card else look["on_ground_muted"]
 	var row := HBoxContainer.new()
 	row.name = "TitleRow"
 	row.add_theme_constant_override("separation", int(LevelBriefingStyles.len_px(12.0)))
@@ -163,7 +167,7 @@ static func _title_row(view: Dictionary, look: Dictionary) -> Control:
 		size = LevelBriefingStyles.SIZE_TITLE_BROADCAST
 	elif look["living"]:
 		size = LevelBriefingStyles.SIZE_TITLE_LIVING
-	var title := _label(LevelBriefingStyles.title_text(look, title_text), size, look["on_ground"], true)
+	var title := _label(LevelBriefingStyles.title_text(look, title_text), size, ink, true)
 	title.name = "Title"
 	if look["broadcast"]:
 		# Barlow Condensed's line is tall for a title that wraps.
@@ -171,7 +175,7 @@ static func _title_row(view: Dictionary, look: Dictionary) -> Control:
 	text.add_child(title)
 	var rooms := int(view.get("room_count", 0))
 	var meta := _label(Text.say("briefing.meta", {"tier": int(view.get("tier", 0)), "count": rooms}),
-		LevelBriefingStyles.SIZE_SMALL + 1.0, look["on_ground_muted"], false)
+		LevelBriefingStyles.SIZE_SMALL + 1.0, muted, false)
 	meta.name = "Meta"
 	text.add_child(meta)
 	# A mixed level says its trips are in the hours (Information Standard 1; two offices, 2026-11-20).
@@ -179,18 +183,18 @@ static func _title_row(view: Dictionary, look: Dictionary) -> Control:
 	if travel_hours > 0:
 		var travel := _label(Text.say("briefing.travel_included", {"count": travel_hours,
 			"mode": TravelText.mode_name(str(view.get("travel_mode", ""))).to_lower()}),
-			LevelBriefingStyles.SIZE_SMALL + 1.0, look["on_ground_muted"], false)
+			LevelBriefingStyles.SIZE_SMALL + 1.0, muted, false)
 		travel.name = "TravelIncluded"
 		text.add_child(travel)
 	# A higher-tier level warns that its opponents push harder before the player goes in (LateMoves, 2026-12-24; Cameron's wording, one
 	# for each tier).
 	if bool(view.get("late_moves", false)):
-		var line := _label(late_moves_text(int(view.get("tier", 0))), LevelBriefingStyles.SIZE_SMALL + 1.0, look["on_ground_muted"], false)
+		var line := _label(late_moves_text(int(view.get("tier", 0))), LevelBriefingStyles.SIZE_SMALL + 1.0, muted, false)
 		line.name = "LateMoves"
 		text.add_child(line)
 	# What a level about another country does to its alignment bar, for either side (2026-12-24).
 	for words: String in view.get("bar_lines", []):
-		var bar_line := _label(words, LevelBriefingStyles.SIZE_SMALL + 1.0, look["on_ground_muted"], false)
+		var bar_line := _label(words, LevelBriefingStyles.SIZE_SMALL + 1.0, muted, false)
 		bar_line.name = "BarLine"
 		text.add_child(bar_line)
 	var badge := LevelBriefingStyles.hours_badge(look, int(view.get("hours", 0)), bool(view.get("hours_up_to", false)))

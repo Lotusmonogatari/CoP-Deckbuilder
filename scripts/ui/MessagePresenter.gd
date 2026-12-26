@@ -52,6 +52,11 @@ func _init(label: Label, tree: SceneTree) -> void:
 	_tree = tree
 	if _label != null:
 		_label.hide()
+		if CityLook.active():
+			# Abroad a passing line stands on the city's quiet panel: an outline alone does not read over a daylight picture.
+			_label.add_theme_stylebox_override("normal", CityLook.quiet_box(8.0))
+			_label.add_theme_color_override("font_color", CityLook.colour("brief_ink"))
+			_label.add_theme_constant_override("outline_size", 0)
 
 
 ## Says something, after whatever is already being said.

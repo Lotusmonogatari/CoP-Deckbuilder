@@ -79,12 +79,12 @@ static func ground_box(look: Dictionary) -> StyleBox:
 
 ## A card that only informs (the totals card, the organizations card). Abroad it is a quiet panel, so the lit frames are left to what
 ## the player can choose or press.
-static func facts_box(look: Dictionary) -> StyleBoxFlat:
+static func facts_box(look: Dictionary) -> StyleBox:
 	return CityLook.quiet_box(10.0) if in_city(look) else card_box(look)
 
 
 ## A card (a room's block, a place, an activity, a pop-up).
-static func card_box(look: Dictionary) -> StyleBoxFlat:
+static func card_box(look: Dictionary) -> StyleBox:
 	if in_city(look):
 		look["turn"] = int(look["turn"]) + 1
 		return CityLook.frame_box(int(look["turn"]) - 1, 12.0)
@@ -144,7 +144,7 @@ static func number_box(look: Dictionary) -> StyleBoxFlat:
 
 
 ## A secondary button (Back): an outline in the style's edge colour.
-static func secondary_box(look: Dictionary) -> StyleBoxFlat:
+static func secondary_box(look: Dictionary) -> StyleBox:
 	if in_city(look):
 		return CityLook.button_box(false)
 	var box := StyleBoxFlat.new()
@@ -157,7 +157,7 @@ static func secondary_box(look: Dictionary) -> StyleBoxFlat:
 
 
 ## The primary button's fill (Go in): indigo plank, amber pill, gold bar. `enabled` false greys it.
-static func primary_box(look: Dictionary, enabled: bool) -> StyleBoxFlat:
+static func primary_box(look: Dictionary, enabled: bool) -> StyleBox:
 	if in_city(look):
 		return CityLook.button_box(true, enabled)
 	var box := StyleBoxFlat.new()
@@ -207,7 +207,7 @@ static func hours_badge(look: Dictionary, hours: int, up_to: bool = false) -> Co
 		plate.shape = BriefingPlate.Shape.RING
 		plate.edge = look["accent"]
 		plate.edge_width = len_px(4.0)
-		ink = look["on_ground"]
+		ink = look["ink"] if in_city(look) else look["on_ground"]
 		column.add_child(_badge_label(number, 20.0, ink, false))
 		column.add_child(_badge_label(word, 11.0, ink, false))
 	else:

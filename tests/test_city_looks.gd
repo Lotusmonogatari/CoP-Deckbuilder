@@ -52,6 +52,7 @@ func test_the_look_is_on_abroad_and_off_at_home() -> void:
 
 
 func test_a_city_without_a_look_leaves_the_players_own() -> void:
+	assert_eq(CityLooks.look_of({"look": null}), "", "an empty cell is no look")
 	for region: Dictionary in RunTrips.active_regions():
 		if CityLooks.look_of(region).is_empty():
 			GameState.office_location = str(region["zone"])
@@ -75,7 +76,7 @@ func test_every_picture_and_font_of_a_look_exists() -> void:
 		for token: String in ["ground", "map", "window"]:
 			var file := UiStyles.token(UiStyle.idx(), look, "art", token)
 			assert_true(ArtLoader.exists(ArtLoader.folder("background") + file + ".png"), "%s %s" % [region["city"], token])
-		for role: String in ["display", "body", "strong", "sign"]:
+		for role: String in ["display", "heading", "body", "strong", "sign"]:
 			var path := UiStyleTheme.city_font(look, role, UiStyle.idx())
 			assert_true(ResourceLoader.exists(path), path)
 
@@ -83,18 +84,20 @@ func test_every_picture_and_font_of_a_look_exists() -> void:
 ## Long vowels are the letters Yezo's names need most: they must be in the city's own fonts, not borrowed from another.
 func test_the_long_vowels_are_in_the_citys_own_fonts() -> void:
 	for region: Dictionary in _cities():
-		for role: String in ["display", "body", "strong"]:
+		for role: String in ["display", "heading", "body", "strong"]:
 			var path := UiStyleTheme.city_font(CityLooks.look_of(region), role, UiStyle.idx())
 			var font := load(path) as Font
 			for letter: String in "ōūŌŪāīēĀĪĒ":
 				assert_true(font.has_char(letter.unicode_at(0)), "%s has %s" % [path, letter])
 
 
-## Every place abroad can be written on its sign.
+## Every place abroad can be written on its sign, in the cities whose signs carry Japanese or Chinese.
 func test_the_signs_letters_are_in_the_sign_font() -> void:
 	for region: Dictionary in _cities():
 		var font := load(UiStyleTheme.city_font(CityLooks.look_of(region), "sign", UiStyle.idx())) as Font
 		var words := UiStyles.token(UiStyle.idx(), CityLooks.look_of(region), "art", "sign")
+		if words.is_empty():
+			continue   # its signs are in Latin letters; the small name beside one is the game's own Japanese font
 		for venue: Dictionary in DataDB.venues:
 			if str(venue.get("zone", "")) == str(region["zone"]):
 				words += UiKit.jp(venue)
@@ -104,3 +107,47 @@ func test_the_signs_letters_are_in_the_sign_font() -> void:
 
 func test_the_battle_figures_rule_is_one_the_screen_knows() -> void:
 	assert_has([CityBattle.CHEST_UP, CityBattle.FULL], CityBattle.layout())
+
+
+## Every pair of ink and paper a city draws with reads: 4.5 to 1, the usual mark for running words.
+func test_every_ink_reads_on_its_paper() -> void:
+	var pairs := [["ink_on_dark", "ground"], ["ink_quiet", "ground"], ["ink_on_dark", "panel"], ["ink_quiet", "panel"], ["warning", "panel"], ["label_ground", "ground"],
+		["brief_ink", "quiet_fill"], ["brief_muted", "quiet_fill"], ["label", "quiet_fill"], ["label_b", "quiet_fill"], ["frame_up", "quiet_fill"], ["frame_down", "quiet_fill"],
+		["button_ink", "button"], ["button_two_ink", "button_two"], ["blocked_ink", "blocked_fill"], ["letter_ink", "letter"], ["intent_ink", "intent"], ["brief_on_accent", "brief_accent"]]
+	for region: Dictionary in _cities():
+		var look := CityLooks.look_of(region)
+		var wanted := pairs.duplicate()
+		for turn: int in int(UiStyles.number(UiStyle.idx(), look, "shape", "sides", 2.0)):
+			for ink: String in ["brief_ink", "brief_muted", "label"]:
+				wanted.append([ink, "fill_" + CityLook.SIDES[turn]])
+		for pair: Array in wanted:
+			var ratio := IntentPill.contrast(UiStyles.colour(UiStyle.idx(), look, pair[0]), UiStyles.colour(UiStyle.idx(), look, pair[1]))
+			assert_gt(ratio, 4.5, "%s: %s on %s is %.1f to 1" % [region["city"], pair[0], pair[1], ratio])
+
+
+## A city whose rows list the seasons of its snow wears it only then, and has a picture without it for each of the others.
+func test_snow_lies_only_in_its_seasons() -> void:
+	var table: Dictionary = DataDB.rules.get("seasons", {})
+	var calendar := GameState.calendar.duplicate(true)
+	var snowy := 0
+	for region: Dictionary in _cities():
+		var look := CityLooks.look_of(region)
+		var listed := UiStyles.token(UiStyle.idx(), look, "shape", "lip_seasons")
+		if listed.is_empty():
+			continue
+		snowy += 1
+		GameState.office_location = str(region["zone"])
+		var seen := {}
+		for week: int in 53:
+			GameState.calendar["week"] = week + 1
+			var season := CityLook.season()
+			if seen.has(season):
+				continue
+			seen[season] = true
+			var snow := listed.contains(season)
+			assert_eq(CityLook.frame_box(0).lip_px != 0.0, snow, "%s in %s" % [region["city"], season])
+			for token: String in ["ground", "map", "window"]:
+				assert_eq(CityLook.art(token) == CityLook.text("art", token), snow, "%s: the %s in %s" % [region["city"], token, season])
+		assert_eq(seen.size(), table.size(), "every season was looked at")
+	GameState.calendar = calendar
+	assert_gt(snowy, 0, "a city has snow")

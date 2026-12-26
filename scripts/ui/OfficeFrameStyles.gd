@@ -99,9 +99,9 @@ static func danger_card(look: Dictionary, title: String) -> PanelContainer:
 	var box := card(look, title)
 	var base := LevelBriefingStyles.card_box(look)
 	var down: Color = look["down"]
-	base.bg_color = (look["card"] as Color).lerp(down, 0.12)
-	base.set_border_width_all(int(len_px(2.0)))
-	base.border_color = down
+	base.set("bg_color", (look["card"] as Color).lerp(down, 0.12))   # by name: a city's card is a CityBox
+	base.call("set_border_width_all", int(len_px(2.0)))
+	base.set("border_color", down)
 	box.add_theme_stylebox_override("panel", base)
 	var heading := box.find_child("CardTitle", true, false) as Label
 	if heading != null:
@@ -171,7 +171,7 @@ static func chip(look: Dictionary, text: String) -> Control:
 	if LevelBriefingStyles.in_city(look):
 		# A status is read, not pressed: a quiet pill, so it never looks like one of the lit buttons.
 		var quiet := CityLook.quiet_box(4.0)
-		quiet.set_corner_radius_all(int(len_px(14.0)))
+		quiet.set_corner_radius_all(int(len_px(minf(UiStyle.number("radius_px", "pill", 14.0), 14.0))))
 		quiet.content_margin_left = len_px(12.0)
 		quiet.content_margin_right = len_px(12.0)
 		label.add_theme_color_override("font_color", CityLook.colour("label"))

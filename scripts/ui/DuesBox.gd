@@ -36,7 +36,7 @@ static func make(on_tap: Callable = Callable()) -> PanelContainer:
 	box.set_border_width_all(CalendarSquare.EDGE_WIDTH)
 	box.set_corner_radius_all(10)
 	box.set_content_margin_all(14)
-	square.add_theme_stylebox_override("panel", CityLook.quiet_box(8.0) if CityLook.active() else box)
+	square.add_theme_stylebox_override("panel", CityLook.plate_box(8.0) if CityLook.active() else box)
 	var rows := VBoxContainer.new()
 	rows.name = "Rows"
 	rows.alignment = BoxContainer.ALIGNMENT_CENTER

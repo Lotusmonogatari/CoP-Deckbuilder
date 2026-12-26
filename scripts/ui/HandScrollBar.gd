@@ -42,7 +42,7 @@ func _connect() -> void:
 
 ## The bar's look: a faint gold track and a gold grabber, brighter when held.
 func _style() -> void:
-	var gold := CityLook.colour("accent") if CityLook.active() else GOLD   # a city's own light
+	var gold := CityLook.colour("label_ground") if CityLook.active() else GOLD   # a city's own light
 	var track := StyleBoxFlat.new()
 	track.bg_color = Color(gold.r, gold.g, gold.b, 0.16)
 	track.set_corner_radius_all(int(HEIGHT / 2))

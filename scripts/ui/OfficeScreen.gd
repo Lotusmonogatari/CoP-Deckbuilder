@@ -501,8 +501,8 @@ func _dress_docket() -> void:
 	_start_button.custom_minimum_size.y = 160.0
 	for state: String in ["normal", "hover", "pressed", "focus", "disabled"]:
 		var box := _start_button.get_theme_stylebox(state)
-		if box is StyleBoxFlat:
-			var padded := (box as StyleBoxFlat).duplicate() as StyleBoxFlat
+		if box is StyleBoxFlat or box is CityBox:
+			var padded := box.duplicate(true) as StyleBox
 			padded.content_margin_top = 14.0
 			padded.content_margin_bottom = 56.0
 			padded.content_margin_left = 130.0 if style == UiStyles.LIVING_OFFICE else 40.0
@@ -885,6 +885,21 @@ func _check_week_over() -> void:
 
 
 ## The work week ran out of hours: the player chooses the weekend or home.
+
+## The news strip at the foot wears the city's quiet panel abroad, and its own dark band at home.
+func _dress_ticker() -> void:
+	var band := get_node("Ticker/TickerBackground") as ColorRect
+	var line := get_node("Ticker/TickerLabel") as Label
+	if not band.has_meta("home"):
+		band.set_meta("home", band.color)
+	if CityLook.active():
+		band.color = CityLook.colour("quiet_fill")
+		line.add_theme_color_override("font_color", CityLook.colour("brief_ink"))
+	else:
+		band.color = band.get_meta("home")
+		line.remove_theme_color_override("font_color")
+
+
 ## The two translucent veils behind the title and the narration take the equipped UI style's
 ## plate colour (P9, 2026-11-17), so the text on them keeps its contrast in every style.
 func _apply_ui_style_veils() -> void:
@@ -892,9 +907,13 @@ func _apply_ui_style_veils() -> void:
 	var style := UiStyle.look_id()
 	var heading: Control = $Safe/Scroll/Column/HeadingBackdropMargin/HeadingBackdrop
 	var narration: Control = $Safe/Scroll/Column/TextBackdropMargin/TextBackdrop
+	_dress_ticker()
 	if CityLooks.is_city(style):
-		heading.add_theme_stylebox_override("panel", CityLook.quiet_box(12.0))
+		heading.add_theme_stylebox_override("panel", CityLook.plate_box(12.0))
 		narration.add_theme_stylebox_override("panel", CityLook.frame_box(0, 14.0))
+		if UiStyle.number("shape", "glow_px", CityLook.GLOW) <= 0.0:
+			(get_node("BackgroundScrim") as CanvasItem).hide()   # only the neon city's room is dimmed: the others are drawn by daylight
+		narration.theme = CityLook.card_words()
 		CityLook.glow(_title)
 		return
 	for node: Control in [heading, narration]:
@@ -1724,7 +1743,7 @@ func _pick_event_picture(event_id: String, event: Dictionary, scene: Dictionary,
 		var office := DecisionScenes.office(scene)
 		var place_picture := RunTrips.office_picture(office) if Offices.is_abroad(office) else "DEC_PLACE_" + office.to_upper()
 		if CityLook.active() and ArtLoader.background_path(place_picture).is_empty():
-			place_picture = CityLook.text("art", "window")   # the city through a window, until its office is drawn
+			place_picture = CityLook.art("window")   # the city through a window, until its office is drawn
 		if not ArtLoader.background_path(place_picture).is_empty():
 			picture_cell = place_picture
 	return str(_event_pictures.get(event_id, "")) if keep_picture else EventPicture.pick(picture_cell,
@@ -4843,8 +4862,8 @@ func _dress_profile_button(button: Button, look: Dictionary, danger: bool = fals
 		for state: String in ["font_color", "font_hover_color", "font_pressed_color", "font_focus_color"]:
 			button.add_theme_color_override(state, down)
 		for state: String in ["normal", "hover", "pressed", "focus"]:
-			var box := (button.get_theme_stylebox(state) as StyleBoxFlat).duplicate() as StyleBoxFlat
-			box.border_color = down
+			var box := button.get_theme_stylebox(state).duplicate(true) as StyleBox
+			box.set("border_color", down)
 			button.add_theme_stylebox_override(state, box)
 	return button
 

@@ -74,7 +74,8 @@ static func tag(look: Dictionary, text: String, kind: String) -> Control:
 	if look["living"]:
 		box.set_corner_radius_all(int(OfficeFrameStyles.len_px(14.0)))
 	if LevelBriefingStyles.in_city(look) and kind == ACCENT:
-		box.border_color = CityLook.colour("line_b")
+		box.border_color = CityLook.colour("intent_edge")
+		box.set_corner_radius_all(int(OfficeFrameStyles.len_px(minf(UiStyle.number("radius_px", "pill", 14.0), 14.0))))
 		box.set_border_width_all(int(OfficeFrameStyles.len_px(2.0)))
 	holder.add_theme_stylebox_override("panel", box)
 	holder.add_child(label)

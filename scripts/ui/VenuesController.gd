@@ -261,7 +261,7 @@ func show_map() -> void:
 func _show_city_map() -> void:
 	var region := RunTrips.region_here(GameState)
 	var frame := OfficeScreenFrame.new()
-	frame.setup({"title": str(region.get("city", "")), "subtitle": CityLook.text("art", "sign"), "title_px": 58.0, "ground": "map", "chips": _chips(),
+	frame.setup({"title": str(region.get("city", "")), "subtitle": CityLook.text("art", "sign"), "title_px": UiStyle.number("shape", "map_title_px", 58.0), "ground": "map", "chips": _chips(),
 		"rows": CityViews.map_rows(region, RunVenues.venues_here(GameState), _go_to),
 		"foot": CityViews.map_foot(func() -> void: (_trip_hooks["levels"] as Callable).call(), func() -> void: (_trip_hooks["fly_home"] as Callable).call())})
 	frame.set_meta("bars", _bars_now())

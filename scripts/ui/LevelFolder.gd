@@ -34,7 +34,7 @@ static func style_tier_heading(label: Label) -> Label:
 			ink = UiStyle.colour("ink_on_paper", Color(0.17, 0.11, 0.07))
 	if CityLook.active():
 		label.add_theme_stylebox_override("normal", StyleBoxEmpty.new())
-		label.add_theme_color_override("font_color", CityLook.colour("label"))
+		label.add_theme_color_override("font_color", CityLook.colour("label_ground"))
 		return label
 	label.add_theme_stylebox_override("normal", box)
 	label.add_theme_color_override("font_color", ink)

@@ -45,8 +45,8 @@ func _build(initial: String) -> void:
 		box.content_margin_left = OfficeFrameStyles.len_px(14.0)
 		for state: String in ["normal", "focus"]:
 			_box.add_theme_stylebox_override(state, box)
-		_box.add_theme_color_override("font_color", CityLook.colour("ink_on_dark"))
-		_box.add_theme_color_override("font_placeholder_color", CityLook.colour("ink_quiet"))
+		_box.add_theme_color_override("font_color", CityLook.colour("brief_ink"))
+		_box.add_theme_color_override("font_placeholder_color", CityLook.colour("brief_muted"))
 	line.add_child(_box)
 	_clear = Button.new()
 	_clear.name = "SearchClear"
