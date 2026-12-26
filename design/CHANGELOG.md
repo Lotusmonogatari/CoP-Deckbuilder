@@ -4825,3 +4825,9 @@ The other five cities of "City looks abroad", built like Tokyo: the same facts, 
 - **OP149 Kana Higuchi and OP151 Yuka Hattori use DI39 and CB61** until their own pictures are drawn (`character_aliases`).
 - **Fixed:** in Tokyo the light behind a long title stayed on one line while the title took three (`NeonGlow` now copies the wrapping and the line spacing).
 - **Fixed in the tests:** `test_decision_scenes` and `test_events` start from a new game, because an alignment bar left at an extreme by an earlier test made its folder the event that was due.
+
+## Older pictures cropped, and descriptions that match the pictures (2026-12-26, Cameron)
+
+- **270 pictures of 126 people cropped to the figure** (226 MB to 188 MB on disk): opponents added since 2026-12-20, VEN10 to VEN29, and some visitors, accusers and area people. The faint dust round each figure is cleared. Where a person has several poses, every pose keeps the same share of the canvas above and below, so nobody grows or shrinks from one pose to the next.
+- **Every drawn character has a description from the picture**: age, hair, clothes, what they carry (556 people). On Area Characters it is the "Look:" in the Note (187 people; Cameron's own short notes are untouched). Opponents, Visitors, Accusers, Staff, Campaign Staff and Player have a new last column, **Look**; a row that borrows a picture says whose. The column is for people: the exporter does not read it and the game never shows it. Script: `tools/workbook/archive/looks_from_pictures_2026-12-26.py`.
+- **73 pictures that disagree with a name, gender, title or age, or that have a drawing fault,** are listed for Cameron in `design/review/ART_FLAGS_2026-12-26.md`. Nothing was changed for them.
