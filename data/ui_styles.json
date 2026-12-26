@@ -3035,8 +3035,8 @@
     "token_id": "US381",
     "style": "city_tokyo",
     "group": "shape",
-    "token": "frame",
-    "value": "neon",
+    "token": "sides",
+    "value": "2",
     "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
   },
   {
@@ -3093,6 +3093,4886 @@
     "group": "art",
     "token": "sign",
     "value": "東京",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US389",
+    "style": "city_tokyo",
+    "group": "colour",
+    "token": "label_ground",
+    "value": "#7FDDFF",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US390",
+    "style": "city_tokyo",
+    "group": "colour",
+    "token": "blocked_fill",
+    "value": "#07070F",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US391",
+    "style": "city_tokyo",
+    "group": "colour",
+    "token": "blocked_edge",
+    "value": "#4A4F82",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US392",
+    "style": "city_tokyo",
+    "group": "colour",
+    "token": "blocked_ink",
+    "value": "#C3CBE4",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US393",
+    "style": "city_tokyo",
+    "group": "colour",
+    "token": "letter",
+    "value": "#6AD6FF",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US394",
+    "style": "city_tokyo",
+    "group": "colour",
+    "token": "letter_ink",
+    "value": "#04121A",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US395",
+    "style": "city_tokyo",
+    "group": "colour",
+    "token": "button_two_edge",
+    "value": "#A9E8FF",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US396",
+    "style": "city_tokyo",
+    "group": "colour",
+    "token": "picture_edge",
+    "value": "#A9E8FF",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US397",
+    "style": "city_tokyo",
+    "group": "colour",
+    "token": "bar_edge",
+    "value": "#4A4F82",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US398",
+    "style": "city_tokyo",
+    "group": "colour",
+    "token": "goal_ring",
+    "value": "#FF5CAB",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US399",
+    "style": "city_tokyo",
+    "group": "colour",
+    "token": "intent_edge",
+    "value": "#FFB4D6",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US400",
+    "style": "city_tokyo",
+    "group": "font",
+    "token": "heading",
+    "value": "ZenKakuGothicNew-Bold",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US401",
+    "style": "city_tokyo",
+    "group": "shape",
+    "token": "place",
+    "value": "sign",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US402",
+    "style": "city_tokyo",
+    "group": "shape",
+    "token": "bar",
+    "value": "neon",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US403",
+    "style": "city_rome",
+    "group": "colour",
+    "token": "ground",
+    "value": "#C9B48F",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US404",
+    "style": "city_rome",
+    "group": "colour",
+    "token": "panel",
+    "value": "#E9DDC3",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US405",
+    "style": "city_rome",
+    "group": "colour",
+    "token": "panel_edge",
+    "value": "#5E4A30",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US406",
+    "style": "city_rome",
+    "group": "colour",
+    "token": "paper",
+    "value": "#EFE5CF",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US407",
+    "style": "city_rome",
+    "group": "colour",
+    "token": "paper_alt",
+    "value": "#E9DDC3",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US408",
+    "style": "city_rome",
+    "group": "colour",
+    "token": "ink_on_dark",
+    "value": "#2E2114",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US409",
+    "style": "city_rome",
+    "group": "colour",
+    "token": "ink_on_paper",
+    "value": "#2E2114",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US410",
+    "style": "city_rome",
+    "group": "colour",
+    "token": "ink_quiet",
+    "value": "#4A3721",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US411",
+    "style": "city_rome",
+    "group": "colour",
+    "token": "accent",
+    "value": "#8E3A20",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US412",
+    "style": "city_rome",
+    "group": "colour",
+    "token": "warning",
+    "value": "#7A0E0E",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US413",
+    "style": "city_rome",
+    "group": "colour",
+    "token": "ok",
+    "value": "#33521A",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US414",
+    "style": "city_rome",
+    "group": "colour",
+    "token": "seat_player",
+    "value": "#8E3A20",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US415",
+    "style": "city_rome",
+    "group": "colour",
+    "token": "brief_ground",
+    "value": "#C9B48F",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US416",
+    "style": "city_rome",
+    "group": "colour",
+    "token": "brief_on_ground",
+    "value": "#2E2114",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US417",
+    "style": "city_rome",
+    "group": "colour",
+    "token": "brief_on_ground_muted",
+    "value": "#4A3721",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US418",
+    "style": "city_rome",
+    "group": "colour",
+    "token": "brief_card",
+    "value": "#EFE5CF",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US419",
+    "style": "city_rome",
+    "group": "colour",
+    "token": "brief_ink",
+    "value": "#2E2114",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US420",
+    "style": "city_rome",
+    "group": "colour",
+    "token": "brief_muted",
+    "value": "#4A3721",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US421",
+    "style": "city_rome",
+    "group": "colour",
+    "token": "brief_tile",
+    "value": "#E9DDC3",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US422",
+    "style": "city_rome",
+    "group": "colour",
+    "token": "brief_accent",
+    "value": "#8E3A20",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US423",
+    "style": "city_rome",
+    "group": "colour",
+    "token": "brief_on_accent",
+    "value": "#FFF6E4",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US424",
+    "style": "city_rome",
+    "group": "colour",
+    "token": "brief_hot",
+    "value": "#A3261A",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US425",
+    "style": "city_rome",
+    "group": "colour",
+    "token": "frame_up",
+    "value": "#3E5E1E",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US426",
+    "style": "city_rome",
+    "group": "colour",
+    "token": "frame_down",
+    "value": "#8A1414",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US427",
+    "style": "city_rome",
+    "group": "colour",
+    "token": "scrim",
+    "value": "#04040A",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US428",
+    "style": "city_rome",
+    "group": "colour",
+    "token": "alarm",
+    "value": "#A3261A",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US429",
+    "style": "city_rome",
+    "group": "colour",
+    "token": "scroll_paper",
+    "value": "#EFE5CF",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US430",
+    "style": "city_rome",
+    "group": "colour",
+    "token": "scroll_ink",
+    "value": "#2E2114",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US431",
+    "style": "city_rome",
+    "group": "colour",
+    "token": "scroll_muted",
+    "value": "#4A3721",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US432",
+    "style": "city_rome",
+    "group": "colour",
+    "token": "scroll_edge",
+    "value": "#5E4A30",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US433",
+    "style": "city_rome",
+    "group": "colour",
+    "token": "scroll_kicker",
+    "value": "#7A2F19",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US434",
+    "style": "city_rome",
+    "group": "colour",
+    "token": "scroll_rule_line",
+    "value": "#5E4A30",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US435",
+    "style": "city_rome",
+    "group": "colour",
+    "token": "scroll_dots",
+    "value": "#5E4A30",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US436",
+    "style": "city_rome",
+    "group": "colour",
+    "token": "scroll_fibre",
+    "value": "#E9DDC3",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US437",
+    "style": "city_rome",
+    "group": "colour",
+    "token": "scroll_roller_top",
+    "value": "#8E3A20",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US438",
+    "style": "city_rome",
+    "group": "colour",
+    "token": "scroll_roller_mid",
+    "value": "#8E3A20",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US439",
+    "style": "city_rome",
+    "group": "colour",
+    "token": "scroll_roller_bottom",
+    "value": "#8E3A20",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US440",
+    "style": "city_rome",
+    "group": "colour",
+    "token": "scroll_cap",
+    "value": "#6B563A",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US441",
+    "style": "city_rome",
+    "group": "colour",
+    "token": "scroll_seal",
+    "value": "#A3261A",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US442",
+    "style": "city_rome",
+    "group": "colour",
+    "token": "scroll_seal_ink",
+    "value": "#FFF6E4",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US443",
+    "style": "city_rome",
+    "group": "colour",
+    "token": "scroll_cord",
+    "value": "#A3261A",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US444",
+    "style": "city_rome",
+    "group": "colour",
+    "token": "scroll_row_shadow",
+    "value": "#04040A",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US445",
+    "style": "city_rome",
+    "group": "colour",
+    "token": "line_a",
+    "value": "#6B563A",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US446",
+    "style": "city_rome",
+    "group": "colour",
+    "token": "fill_a",
+    "value": "#EFE5CF",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US447",
+    "style": "city_rome",
+    "group": "colour",
+    "token": "line_b",
+    "value": "#6B563A",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US448",
+    "style": "city_rome",
+    "group": "colour",
+    "token": "fill_b",
+    "value": "#EFE5CF",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US449",
+    "style": "city_rome",
+    "group": "colour",
+    "token": "quiet_fill",
+    "value": "#E9DDC3",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US450",
+    "style": "city_rome",
+    "group": "colour",
+    "token": "quiet_edge",
+    "value": "#5E4A30",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US451",
+    "style": "city_rome",
+    "group": "colour",
+    "token": "label",
+    "value": "#7A2F19",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US452",
+    "style": "city_rome",
+    "group": "colour",
+    "token": "label_b",
+    "value": "#4A5A22",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US453",
+    "style": "city_rome",
+    "group": "colour",
+    "token": "label_ground",
+    "value": "#5E2412",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US454",
+    "style": "city_rome",
+    "group": "colour",
+    "token": "button",
+    "value": "#8E3A20",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US455",
+    "style": "city_rome",
+    "group": "colour",
+    "token": "button_ink",
+    "value": "#FFF6E4",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US456",
+    "style": "city_rome",
+    "group": "colour",
+    "token": "button_two",
+    "value": "#E9DDC3",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US457",
+    "style": "city_rome",
+    "group": "colour",
+    "token": "button_two_ink",
+    "value": "#2E2114",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US458",
+    "style": "city_rome",
+    "group": "colour",
+    "token": "button_two_edge",
+    "value": "#5E4A30",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US459",
+    "style": "city_rome",
+    "group": "colour",
+    "token": "letter",
+    "value": "#8E3A20",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US460",
+    "style": "city_rome",
+    "group": "colour",
+    "token": "letter_ink",
+    "value": "#FFF6E4",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US461",
+    "style": "city_rome",
+    "group": "colour",
+    "token": "picture_edge",
+    "value": "#6B563A",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US462",
+    "style": "city_rome",
+    "group": "colour",
+    "token": "intent_edge",
+    "value": "#FBF4E2",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US463",
+    "style": "city_rome",
+    "group": "colour",
+    "token": "goal_ring",
+    "value": "#A3261A",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US464",
+    "style": "city_rome",
+    "group": "colour",
+    "token": "title",
+    "value": "#4A3721",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US465",
+    "style": "city_rome",
+    "group": "colour",
+    "token": "title_shadow",
+    "value": "#FBF4E2",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US466",
+    "style": "city_rome",
+    "group": "colour",
+    "token": "sign",
+    "value": "#4A3721",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US467",
+    "style": "city_rome",
+    "group": "colour",
+    "token": "lip",
+    "value": "#6B563A",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US468",
+    "style": "city_rome",
+    "group": "colour",
+    "token": "button_edge",
+    "value": "#3F160A",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US469",
+    "style": "city_rome",
+    "group": "colour",
+    "token": "button_lip",
+    "value": "#3F160A",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US470",
+    "style": "city_rome",
+    "group": "colour",
+    "token": "button_two_lip",
+    "value": "#5E4A30",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US471",
+    "style": "city_rome",
+    "group": "colour",
+    "token": "blocked_fill",
+    "value": "#D6C7A6",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US472",
+    "style": "city_rome",
+    "group": "colour",
+    "token": "blocked_edge",
+    "value": "#84704F",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US473",
+    "style": "city_rome",
+    "group": "colour",
+    "token": "blocked_ink",
+    "value": "#4A3721",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US474",
+    "style": "city_rome",
+    "group": "colour",
+    "token": "energy_on",
+    "value": "#C98A2E",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US475",
+    "style": "city_rome",
+    "group": "colour",
+    "token": "energy_off",
+    "value": "#4A3721",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US476",
+    "style": "city_rome",
+    "group": "colour",
+    "token": "seat_undecided",
+    "value": "#8C7552",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US477",
+    "style": "city_rome",
+    "group": "colour",
+    "token": "bar_player",
+    "value": "#A34A2A",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US478",
+    "style": "city_rome",
+    "group": "colour",
+    "token": "bar_mark_a",
+    "value": "#5E2814",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US479",
+    "style": "city_rome",
+    "group": "colour",
+    "token": "bar_opponent",
+    "value": "#F0E5CC",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US480",
+    "style": "city_rome",
+    "group": "colour",
+    "token": "bar_mark_b",
+    "value": "#84704F",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US481",
+    "style": "city_rome",
+    "group": "colour",
+    "token": "bar_undecided",
+    "value": "#8C7552",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US482",
+    "style": "city_rome",
+    "group": "colour",
+    "token": "bar_edge",
+    "value": "#2E2114",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US483",
+    "style": "city_rome",
+    "group": "colour",
+    "token": "intent",
+    "value": "#6E0E0E",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US484",
+    "style": "city_rome",
+    "group": "colour",
+    "token": "intent_ink",
+    "value": "#FFF6E4",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US485",
+    "style": "city_rome",
+    "group": "font",
+    "token": "display",
+    "value": "Cinzel-Bold",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US486",
+    "style": "city_rome",
+    "group": "font",
+    "token": "heading",
+    "value": "Cinzel-Bold",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US487",
+    "style": "city_rome",
+    "group": "font",
+    "token": "body",
+    "value": "ShipporiMinchoB1-Medium",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US488",
+    "style": "city_rome",
+    "group": "font",
+    "token": "strong",
+    "value": "ShipporiMinchoB1-Bold",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US489",
+    "style": "city_rome",
+    "group": "font",
+    "token": "sign",
+    "value": "ShipporiMinchoB1-Bold",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US490",
+    "style": "city_rome",
+    "group": "radius_px",
+    "token": "panel",
+    "value": "4",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US491",
+    "style": "city_rome",
+    "group": "radius_px",
+    "token": "button",
+    "value": "3",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US492",
+    "style": "city_rome",
+    "group": "radius_px",
+    "token": "chip",
+    "value": "3",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US493",
+    "style": "city_rome",
+    "group": "shape",
+    "token": "place",
+    "value": "numeral",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US494",
+    "style": "city_rome",
+    "group": "shape",
+    "token": "place_px",
+    "value": "84",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US495",
+    "style": "city_rome",
+    "group": "shape",
+    "token": "energy",
+    "value": "coin",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US496",
+    "style": "city_rome",
+    "group": "shape",
+    "token": "bar",
+    "value": "bricks",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US497",
+    "style": "city_rome",
+    "group": "shape",
+    "token": "sides",
+    "value": "1",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US498",
+    "style": "city_rome",
+    "group": "shape",
+    "token": "slab",
+    "value": "1",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US499",
+    "style": "city_rome",
+    "group": "shape",
+    "token": "line_px",
+    "value": "2",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US500",
+    "style": "city_rome",
+    "group": "shape",
+    "token": "quiet_line_px",
+    "value": "2",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US501",
+    "style": "city_rome",
+    "group": "shape",
+    "token": "glow_px",
+    "value": "0",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US502",
+    "style": "city_rome",
+    "group": "shape",
+    "token": "lip_px",
+    "value": "5",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US503",
+    "style": "city_rome",
+    "group": "shape",
+    "token": "button_line_px",
+    "value": "2",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US504",
+    "style": "city_rome",
+    "group": "shape",
+    "token": "button_lip_px",
+    "value": "4",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US505",
+    "style": "city_rome",
+    "group": "shape",
+    "token": "button_two_lip_px",
+    "value": "4",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US506",
+    "style": "city_rome",
+    "group": "shape",
+    "token": "letter_radius_px",
+    "value": "3",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US507",
+    "style": "city_rome",
+    "group": "shape",
+    "token": "intent_radius_px",
+    "value": "3",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US508",
+    "style": "city_rome",
+    "group": "shape",
+    "token": "quiet_opacity",
+    "value": "1",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US509",
+    "style": "city_rome",
+    "group": "shape",
+    "token": "map_title_px",
+    "value": "50",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US510",
+    "style": "city_rome",
+    "group": "shape",
+    "token": "map_title_drop_px",
+    "value": "56",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US511",
+    "style": "city_rome",
+    "group": "shape",
+    "token": "map_title_align",
+    "value": "center",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US512",
+    "style": "city_rome",
+    "group": "shape",
+    "token": "title_shadow_x",
+    "value": "0",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US513",
+    "style": "city_rome",
+    "group": "shape",
+    "token": "title_shadow_y",
+    "value": "2",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US514",
+    "style": "city_rome",
+    "group": "shape",
+    "token": "map_top_px",
+    "value": "320",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US515",
+    "style": "city_rome",
+    "group": "shape",
+    "token": "ground_top_px",
+    "value": "40",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US516",
+    "style": "city_rome",
+    "group": "art",
+    "token": "grain",
+    "value": "CITY_ROME_GRAIN",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US517",
+    "style": "city_rome",
+    "group": "art",
+    "token": "ground",
+    "value": "CITY_ROME_GROUND",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US518",
+    "style": "city_rome",
+    "group": "art",
+    "token": "map",
+    "value": "CITY_ROME_MAP",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US519",
+    "style": "city_rome",
+    "group": "art",
+    "token": "window",
+    "value": "CITY_ROME_SKYLINE",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US520",
+    "style": "city_washington",
+    "group": "colour",
+    "token": "ground",
+    "value": "#EDEFDC",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US521",
+    "style": "city_washington",
+    "group": "colour",
+    "token": "panel",
+    "value": "#F6F7EA",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US522",
+    "style": "city_washington",
+    "group": "colour",
+    "token": "panel_edge",
+    "value": "#1F4A34",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US523",
+    "style": "city_washington",
+    "group": "colour",
+    "token": "paper",
+    "value": "#F6F7EA",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US524",
+    "style": "city_washington",
+    "group": "colour",
+    "token": "paper_alt",
+    "value": "#F6F7EA",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US525",
+    "style": "city_washington",
+    "group": "colour",
+    "token": "ink_on_dark",
+    "value": "#14301F",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US526",
+    "style": "city_washington",
+    "group": "colour",
+    "token": "ink_on_paper",
+    "value": "#14301F",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US527",
+    "style": "city_washington",
+    "group": "colour",
+    "token": "ink_quiet",
+    "value": "#2B4636",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US528",
+    "style": "city_washington",
+    "group": "colour",
+    "token": "accent",
+    "value": "#1F4A34",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US529",
+    "style": "city_washington",
+    "group": "colour",
+    "token": "warning",
+    "value": "#8E2323",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US530",
+    "style": "city_washington",
+    "group": "colour",
+    "token": "ok",
+    "value": "#1F6B3A",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US531",
+    "style": "city_washington",
+    "group": "colour",
+    "token": "seat_player",
+    "value": "#1F4A34",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US532",
+    "style": "city_washington",
+    "group": "colour",
+    "token": "brief_ground",
+    "value": "#EDEFDC",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US533",
+    "style": "city_washington",
+    "group": "colour",
+    "token": "brief_on_ground",
+    "value": "#14301F",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US534",
+    "style": "city_washington",
+    "group": "colour",
+    "token": "brief_on_ground_muted",
+    "value": "#2B4636",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US535",
+    "style": "city_washington",
+    "group": "colour",
+    "token": "brief_card",
+    "value": "#F6F7EA",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US536",
+    "style": "city_washington",
+    "group": "colour",
+    "token": "brief_ink",
+    "value": "#14301F",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US537",
+    "style": "city_washington",
+    "group": "colour",
+    "token": "brief_muted",
+    "value": "#2B4636",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US538",
+    "style": "city_washington",
+    "group": "colour",
+    "token": "brief_tile",
+    "value": "#F6F7EA",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US539",
+    "style": "city_washington",
+    "group": "colour",
+    "token": "brief_accent",
+    "value": "#1F4A34",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US540",
+    "style": "city_washington",
+    "group": "colour",
+    "token": "brief_on_accent",
+    "value": "#F6F7EA",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US541",
+    "style": "city_washington",
+    "group": "colour",
+    "token": "brief_hot",
+    "value": "#8E2323",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US542",
+    "style": "city_washington",
+    "group": "colour",
+    "token": "frame_up",
+    "value": "#1F6B3A",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US543",
+    "style": "city_washington",
+    "group": "colour",
+    "token": "frame_down",
+    "value": "#8E2323",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US544",
+    "style": "city_washington",
+    "group": "colour",
+    "token": "scrim",
+    "value": "#04040A",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US545",
+    "style": "city_washington",
+    "group": "colour",
+    "token": "alarm",
+    "value": "#8E2323",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US546",
+    "style": "city_washington",
+    "group": "colour",
+    "token": "scroll_paper",
+    "value": "#F6F7EA",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US547",
+    "style": "city_washington",
+    "group": "colour",
+    "token": "scroll_ink",
+    "value": "#14301F",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US548",
+    "style": "city_washington",
+    "group": "colour",
+    "token": "scroll_muted",
+    "value": "#2B4636",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US549",
+    "style": "city_washington",
+    "group": "colour",
+    "token": "scroll_edge",
+    "value": "#1F4A34",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US550",
+    "style": "city_washington",
+    "group": "colour",
+    "token": "scroll_kicker",
+    "value": "#8E2323",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US551",
+    "style": "city_washington",
+    "group": "colour",
+    "token": "scroll_rule_line",
+    "value": "#1F4A34",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US552",
+    "style": "city_washington",
+    "group": "colour",
+    "token": "scroll_dots",
+    "value": "#1F4A34",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US553",
+    "style": "city_washington",
+    "group": "colour",
+    "token": "scroll_fibre",
+    "value": "#F6F7EA",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US554",
+    "style": "city_washington",
+    "group": "colour",
+    "token": "scroll_roller_top",
+    "value": "#1F4A34",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US555",
+    "style": "city_washington",
+    "group": "colour",
+    "token": "scroll_roller_mid",
+    "value": "#1F4A34",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US556",
+    "style": "city_washington",
+    "group": "colour",
+    "token": "scroll_roller_bottom",
+    "value": "#1F4A34",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US557",
+    "style": "city_washington",
+    "group": "colour",
+    "token": "scroll_cap",
+    "value": "#1F4A34",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US558",
+    "style": "city_washington",
+    "group": "colour",
+    "token": "scroll_seal",
+    "value": "#8E2323",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US559",
+    "style": "city_washington",
+    "group": "colour",
+    "token": "scroll_seal_ink",
+    "value": "#FFF6E4",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US560",
+    "style": "city_washington",
+    "group": "colour",
+    "token": "scroll_cord",
+    "value": "#8E2323",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US561",
+    "style": "city_washington",
+    "group": "colour",
+    "token": "scroll_row_shadow",
+    "value": "#04040A",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US562",
+    "style": "city_washington",
+    "group": "colour",
+    "token": "line_a",
+    "value": "#1F4A34",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US563",
+    "style": "city_washington",
+    "group": "colour",
+    "token": "fill_a",
+    "value": "#F6F7EA",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US564",
+    "style": "city_washington",
+    "group": "colour",
+    "token": "line_b",
+    "value": "#8E2323",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US565",
+    "style": "city_washington",
+    "group": "colour",
+    "token": "fill_b",
+    "value": "#F6F7EA",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US566",
+    "style": "city_washington",
+    "group": "colour",
+    "token": "quiet_fill",
+    "value": "#F6F7EA",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US567",
+    "style": "city_washington",
+    "group": "colour",
+    "token": "quiet_edge",
+    "value": "#1F4A34",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US568",
+    "style": "city_washington",
+    "group": "colour",
+    "token": "label",
+    "value": "#8E2323",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US569",
+    "style": "city_washington",
+    "group": "colour",
+    "token": "label_b",
+    "value": "#1F4A34",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US570",
+    "style": "city_washington",
+    "group": "colour",
+    "token": "label_ground",
+    "value": "#1F4A34",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US571",
+    "style": "city_washington",
+    "group": "colour",
+    "token": "button",
+    "value": "#1F4A34",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US572",
+    "style": "city_washington",
+    "group": "colour",
+    "token": "button_ink",
+    "value": "#F6F7EA",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US573",
+    "style": "city_washington",
+    "group": "colour",
+    "token": "button_two",
+    "value": "#F6F7EA",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US574",
+    "style": "city_washington",
+    "group": "colour",
+    "token": "button_two_ink",
+    "value": "#14301F",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US575",
+    "style": "city_washington",
+    "group": "colour",
+    "token": "button_two_edge",
+    "value": "#1F4A34",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US576",
+    "style": "city_washington",
+    "group": "colour",
+    "token": "letter",
+    "value": "#1F4A34",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US577",
+    "style": "city_washington",
+    "group": "colour",
+    "token": "letter_ink",
+    "value": "#F6F7EA",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US578",
+    "style": "city_washington",
+    "group": "colour",
+    "token": "picture_edge",
+    "value": "#1F4A34",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US579",
+    "style": "city_washington",
+    "group": "colour",
+    "token": "intent_edge",
+    "value": "#8E2323",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US580",
+    "style": "city_washington",
+    "group": "colour",
+    "token": "goal_ring",
+    "value": "#8E2323",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US581",
+    "style": "city_washington",
+    "group": "colour",
+    "token": "title",
+    "value": "#14301F",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US582",
+    "style": "city_washington",
+    "group": "colour",
+    "token": "title_shadow",
+    "value": "#8FB29B",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US583",
+    "style": "city_washington",
+    "group": "colour",
+    "token": "sign",
+    "value": "#14301F",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US584",
+    "style": "city_washington",
+    "group": "colour",
+    "token": "inner",
+    "value": "#1F4A34",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US585",
+    "style": "city_washington",
+    "group": "colour",
+    "token": "button_edge",
+    "value": "#14301F",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US586",
+    "style": "city_washington",
+    "group": "colour",
+    "token": "button_inner",
+    "value": "#B9CDBB",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US587",
+    "style": "city_washington",
+    "group": "colour",
+    "token": "button_two_inner",
+    "value": "#1F4A34",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US588",
+    "style": "city_washington",
+    "group": "colour",
+    "token": "blocked_fill",
+    "value": "#DCE0CB",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US589",
+    "style": "city_washington",
+    "group": "colour",
+    "token": "blocked_edge",
+    "value": "#5E7A68",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US590",
+    "style": "city_washington",
+    "group": "colour",
+    "token": "blocked_ink",
+    "value": "#2B4636",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US591",
+    "style": "city_washington",
+    "group": "colour",
+    "token": "energy_on",
+    "value": "#1F4A34",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US592",
+    "style": "city_washington",
+    "group": "colour",
+    "token": "energy_off",
+    "value": "#1F4A34",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US593",
+    "style": "city_washington",
+    "group": "colour",
+    "token": "seat_undecided",
+    "value": "#C9D3BC",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US594",
+    "style": "city_washington",
+    "group": "colour",
+    "token": "bar_player",
+    "value": "#1F4A34",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US595",
+    "style": "city_washington",
+    "group": "colour",
+    "token": "bar_mark_a",
+    "value": "#7FA38C",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US596",
+    "style": "city_washington",
+    "group": "colour",
+    "token": "bar_opponent",
+    "value": "#F6F7EA",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US597",
+    "style": "city_washington",
+    "group": "colour",
+    "token": "bar_mark_b",
+    "value": "#8E2323",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US598",
+    "style": "city_washington",
+    "group": "colour",
+    "token": "bar_undecided",
+    "value": "#C9D3BC",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US599",
+    "style": "city_washington",
+    "group": "colour",
+    "token": "bar_edge",
+    "value": "#14301F",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US600",
+    "style": "city_washington",
+    "group": "colour",
+    "token": "intent",
+    "value": "#FFFFFF",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US601",
+    "style": "city_washington",
+    "group": "colour",
+    "token": "intent_ink",
+    "value": "#8E2323",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US602",
+    "style": "city_washington",
+    "group": "font",
+    "token": "display",
+    "value": "CityEngraved-Black",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US603",
+    "style": "city_washington",
+    "group": "font",
+    "token": "heading",
+    "value": "CityEngraved-Black",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US604",
+    "style": "city_washington",
+    "group": "font",
+    "token": "body",
+    "value": "ShipporiMinchoB1-Medium",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US605",
+    "style": "city_washington",
+    "group": "font",
+    "token": "strong",
+    "value": "ShipporiMinchoB1-Bold",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US606",
+    "style": "city_washington",
+    "group": "font",
+    "token": "sign",
+    "value": "ShipporiMinchoB1-Bold",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US607",
+    "style": "city_washington",
+    "group": "radius_px",
+    "token": "panel",
+    "value": "2",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US608",
+    "style": "city_washington",
+    "group": "radius_px",
+    "token": "button",
+    "value": "2",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US609",
+    "style": "city_washington",
+    "group": "radius_px",
+    "token": "chip",
+    "value": "2",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US610",
+    "style": "city_washington",
+    "group": "shape",
+    "token": "place",
+    "value": "rosette",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US611",
+    "style": "city_washington",
+    "group": "shape",
+    "token": "place_px",
+    "value": "84",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US612",
+    "style": "city_washington",
+    "group": "shape",
+    "token": "energy",
+    "value": "star",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US613",
+    "style": "city_washington",
+    "group": "shape",
+    "token": "bar",
+    "value": "engraved",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US614",
+    "style": "city_washington",
+    "group": "shape",
+    "token": "sides",
+    "value": "1",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US615",
+    "style": "city_washington",
+    "group": "shape",
+    "token": "line_px",
+    "value": "2",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US616",
+    "style": "city_washington",
+    "group": "shape",
+    "token": "quiet_line_px",
+    "value": "2",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US617",
+    "style": "city_washington",
+    "group": "shape",
+    "token": "glow_px",
+    "value": "0",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US618",
+    "style": "city_washington",
+    "group": "shape",
+    "token": "inner_px",
+    "value": "1",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US619",
+    "style": "city_washington",
+    "group": "shape",
+    "token": "inner_at",
+    "value": "3",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US620",
+    "style": "city_washington",
+    "group": "shape",
+    "token": "button_line_px",
+    "value": "2",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US621",
+    "style": "city_washington",
+    "group": "shape",
+    "token": "button_inner_px",
+    "value": "1",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US622",
+    "style": "city_washington",
+    "group": "shape",
+    "token": "button_two_inner_px",
+    "value": "1",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US623",
+    "style": "city_washington",
+    "group": "shape",
+    "token": "blocked_dash",
+    "value": "1",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US624",
+    "style": "city_washington",
+    "group": "shape",
+    "token": "letter_radius_px",
+    "value": "2",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US625",
+    "style": "city_washington",
+    "group": "shape",
+    "token": "intent_radius_px",
+    "value": "2",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US626",
+    "style": "city_washington",
+    "group": "shape",
+    "token": "quiet_opacity",
+    "value": "1",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US627",
+    "style": "city_washington",
+    "group": "shape",
+    "token": "map_title_px",
+    "value": "33",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US628",
+    "style": "city_washington",
+    "group": "shape",
+    "token": "map_title_width_px",
+    "value": "232",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US629",
+    "style": "city_washington",
+    "group": "shape",
+    "token": "title_shadow_x",
+    "value": "2",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US630",
+    "style": "city_washington",
+    "group": "shape",
+    "token": "title_shadow_y",
+    "value": "2",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US631",
+    "style": "city_washington",
+    "group": "shape",
+    "token": "map_top_px",
+    "value": "300",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US632",
+    "style": "city_washington",
+    "group": "shape",
+    "token": "ground_top_px",
+    "value": "40",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US633",
+    "style": "city_washington",
+    "group": "art",
+    "token": "ground",
+    "value": "CITY_WASHINGTON_GROUND",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US634",
+    "style": "city_washington",
+    "group": "art",
+    "token": "map",
+    "value": "CITY_WASHINGTON_MAP",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US635",
+    "style": "city_washington",
+    "group": "art",
+    "token": "window",
+    "value": "CITY_WASHINGTON_SKYLINE",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US636",
+    "style": "city_lima",
+    "group": "colour",
+    "token": "ground",
+    "value": "#4A0E28",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US637",
+    "style": "city_lima",
+    "group": "colour",
+    "token": "panel",
+    "value": "#4A0E28",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US638",
+    "style": "city_lima",
+    "group": "colour",
+    "token": "panel_edge",
+    "value": "#F4AE2A",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US639",
+    "style": "city_lima",
+    "group": "colour",
+    "token": "paper",
+    "value": "#FCEFD6",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US640",
+    "style": "city_lima",
+    "group": "colour",
+    "token": "paper_alt",
+    "value": "#FCEFD6",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US641",
+    "style": "city_lima",
+    "group": "colour",
+    "token": "ink_on_dark",
+    "value": "#FCEFD6",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US642",
+    "style": "city_lima",
+    "group": "colour",
+    "token": "ink_on_paper",
+    "value": "#2B0A18",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US643",
+    "style": "city_lima",
+    "group": "colour",
+    "token": "ink_quiet",
+    "value": "#F3D9B4",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US644",
+    "style": "city_lima",
+    "group": "colour",
+    "token": "accent",
+    "value": "#B0203E",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US645",
+    "style": "city_lima",
+    "group": "colour",
+    "token": "warning",
+    "value": "#FFC2B0",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US646",
+    "style": "city_lima",
+    "group": "colour",
+    "token": "ok",
+    "value": "#A9E5B8",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US647",
+    "style": "city_lima",
+    "group": "colour",
+    "token": "seat_player",
+    "value": "#B0203E",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US648",
+    "style": "city_lima",
+    "group": "colour",
+    "token": "brief_ground",
+    "value": "#4A0E28",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US649",
+    "style": "city_lima",
+    "group": "colour",
+    "token": "brief_on_ground",
+    "value": "#FCEFD6",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US650",
+    "style": "city_lima",
+    "group": "colour",
+    "token": "brief_on_ground_muted",
+    "value": "#F3D9B4",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US651",
+    "style": "city_lima",
+    "group": "colour",
+    "token": "brief_card",
+    "value": "#FCEFD6",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US652",
+    "style": "city_lima",
+    "group": "colour",
+    "token": "brief_ink",
+    "value": "#2B0A18",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US653",
+    "style": "city_lima",
+    "group": "colour",
+    "token": "brief_muted",
+    "value": "#54303F",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US654",
+    "style": "city_lima",
+    "group": "colour",
+    "token": "brief_tile",
+    "value": "#FCEFD6",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US655",
+    "style": "city_lima",
+    "group": "colour",
+    "token": "brief_accent",
+    "value": "#B0203E",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US656",
+    "style": "city_lima",
+    "group": "colour",
+    "token": "brief_on_accent",
+    "value": "#FFF6E4",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US657",
+    "style": "city_lima",
+    "group": "colour",
+    "token": "brief_hot",
+    "value": "#B0203E",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US658",
+    "style": "city_lima",
+    "group": "colour",
+    "token": "frame_up",
+    "value": "#1D5E3C",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US659",
+    "style": "city_lima",
+    "group": "colour",
+    "token": "frame_down",
+    "value": "#9A1734",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US660",
+    "style": "city_lima",
+    "group": "colour",
+    "token": "scrim",
+    "value": "#04040A",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US661",
+    "style": "city_lima",
+    "group": "colour",
+    "token": "alarm",
+    "value": "#B0203E",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US662",
+    "style": "city_lima",
+    "group": "colour",
+    "token": "scroll_paper",
+    "value": "#FCEFD6",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US663",
+    "style": "city_lima",
+    "group": "colour",
+    "token": "scroll_ink",
+    "value": "#2B0A18",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US664",
+    "style": "city_lima",
+    "group": "colour",
+    "token": "scroll_muted",
+    "value": "#54303F",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US665",
+    "style": "city_lima",
+    "group": "colour",
+    "token": "scroll_edge",
+    "value": "#F4AE2A",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US666",
+    "style": "city_lima",
+    "group": "colour",
+    "token": "scroll_kicker",
+    "value": "#9A1734",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US667",
+    "style": "city_lima",
+    "group": "colour",
+    "token": "scroll_rule_line",
+    "value": "#F4AE2A",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US668",
+    "style": "city_lima",
+    "group": "colour",
+    "token": "scroll_dots",
+    "value": "#F4AE2A",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US669",
+    "style": "city_lima",
+    "group": "colour",
+    "token": "scroll_fibre",
+    "value": "#FCEFD6",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US670",
+    "style": "city_lima",
+    "group": "colour",
+    "token": "scroll_roller_top",
+    "value": "#B0203E",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US671",
+    "style": "city_lima",
+    "group": "colour",
+    "token": "scroll_roller_mid",
+    "value": "#B0203E",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US672",
+    "style": "city_lima",
+    "group": "colour",
+    "token": "scroll_roller_bottom",
+    "value": "#B0203E",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US673",
+    "style": "city_lima",
+    "group": "colour",
+    "token": "scroll_cap",
+    "value": "#F4AE2A",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US674",
+    "style": "city_lima",
+    "group": "colour",
+    "token": "scroll_seal",
+    "value": "#B0203E",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US675",
+    "style": "city_lima",
+    "group": "colour",
+    "token": "scroll_seal_ink",
+    "value": "#FFF6E4",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US676",
+    "style": "city_lima",
+    "group": "colour",
+    "token": "scroll_cord",
+    "value": "#B0203E",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US677",
+    "style": "city_lima",
+    "group": "colour",
+    "token": "scroll_row_shadow",
+    "value": "#04040A",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US678",
+    "style": "city_lima",
+    "group": "colour",
+    "token": "line_a",
+    "value": "#F4AE2A",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US679",
+    "style": "city_lima",
+    "group": "colour",
+    "token": "fill_a",
+    "value": "#FCEFD6",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US680",
+    "style": "city_lima",
+    "group": "colour",
+    "token": "line_b",
+    "value": "#0F6F7A",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US681",
+    "style": "city_lima",
+    "group": "colour",
+    "token": "fill_b",
+    "value": "#FCEFD6",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US682",
+    "style": "city_lima",
+    "group": "colour",
+    "token": "quiet_fill",
+    "value": "#FCEFD6",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US683",
+    "style": "city_lima",
+    "group": "colour",
+    "token": "quiet_edge",
+    "value": "#F4AE2A",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US684",
+    "style": "city_lima",
+    "group": "colour",
+    "token": "label",
+    "value": "#9A1734",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US685",
+    "style": "city_lima",
+    "group": "colour",
+    "token": "label_b",
+    "value": "#0B5A63",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US686",
+    "style": "city_lima",
+    "group": "colour",
+    "token": "label_ground",
+    "value": "#F9C75A",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US687",
+    "style": "city_lima",
+    "group": "colour",
+    "token": "button",
+    "value": "#F4AE2A",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US688",
+    "style": "city_lima",
+    "group": "colour",
+    "token": "button_ink",
+    "value": "#2B0A18",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US689",
+    "style": "city_lima",
+    "group": "colour",
+    "token": "button_two",
+    "value": "#4A0E28",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US690",
+    "style": "city_lima",
+    "group": "colour",
+    "token": "button_two_ink",
+    "value": "#FCEFD6",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US691",
+    "style": "city_lima",
+    "group": "colour",
+    "token": "button_two_edge",
+    "value": "#F4AE2A",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US692",
+    "style": "city_lima",
+    "group": "colour",
+    "token": "letter",
+    "value": "#B0203E",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US693",
+    "style": "city_lima",
+    "group": "colour",
+    "token": "letter_ink",
+    "value": "#FFF6E4",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US694",
+    "style": "city_lima",
+    "group": "colour",
+    "token": "picture_edge",
+    "value": "#F4AE2A",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US695",
+    "style": "city_lima",
+    "group": "colour",
+    "token": "intent_edge",
+    "value": "#F4AE2A",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US696",
+    "style": "city_lima",
+    "group": "colour",
+    "token": "goal_ring",
+    "value": "#B0203E",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US697",
+    "style": "city_lima",
+    "group": "colour",
+    "token": "title",
+    "value": "#FCEFD6",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US698",
+    "style": "city_lima",
+    "group": "colour",
+    "token": "title_shadow",
+    "value": "#2B0A18",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US699",
+    "style": "city_lima",
+    "group": "colour",
+    "token": "sign",
+    "value": "#FCEFD6",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US700",
+    "style": "city_lima",
+    "group": "colour",
+    "token": "button_edge",
+    "value": "#FCEFD6",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US701",
+    "style": "city_lima",
+    "group": "colour",
+    "token": "blocked_fill",
+    "value": "#D9C6AE",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US702",
+    "style": "city_lima",
+    "group": "colour",
+    "token": "blocked_edge",
+    "value": "#7B2A3E",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US703",
+    "style": "city_lima",
+    "group": "colour",
+    "token": "blocked_ink",
+    "value": "#54303F",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US704",
+    "style": "city_lima",
+    "group": "colour",
+    "token": "energy_on",
+    "value": "#B0203E",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US705",
+    "style": "city_lima",
+    "group": "colour",
+    "token": "energy_off",
+    "value": "#2B0A18",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US706",
+    "style": "city_lima",
+    "group": "colour",
+    "token": "seat_undecided",
+    "value": "#D9BFA0",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US707",
+    "style": "city_lima",
+    "group": "colour",
+    "token": "bar_player",
+    "value": "#B0203E",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US708",
+    "style": "city_lima",
+    "group": "colour",
+    "token": "bar_mark_a",
+    "value": "#F4AE2A",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US709",
+    "style": "city_lima",
+    "group": "colour",
+    "token": "bar_opponent",
+    "value": "#0F6F7A",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US710",
+    "style": "city_lima",
+    "group": "colour",
+    "token": "bar_mark_b",
+    "value": "#FCEFD6",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US711",
+    "style": "city_lima",
+    "group": "colour",
+    "token": "bar_undecided",
+    "value": "#D9BFA0",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US712",
+    "style": "city_lima",
+    "group": "colour",
+    "token": "bar_edge",
+    "value": "#2B0A18",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US713",
+    "style": "city_lima",
+    "group": "colour",
+    "token": "intent",
+    "value": "#B0203E",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US714",
+    "style": "city_lima",
+    "group": "colour",
+    "token": "intent_ink",
+    "value": "#FFF6E4",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US715",
+    "style": "city_lima",
+    "group": "colour",
+    "token": "mark_a",
+    "value": "#B0203E",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US716",
+    "style": "city_lima",
+    "group": "colour",
+    "token": "mark_b",
+    "value": "#0F6F7A",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US717",
+    "style": "city_lima",
+    "group": "colour",
+    "token": "mark_c",
+    "value": "#C9800C",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US718",
+    "style": "city_lima",
+    "group": "colour",
+    "token": "mark_d",
+    "value": "#B0203E",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US719",
+    "style": "city_lima",
+    "group": "font",
+    "token": "display",
+    "value": "Bungee",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US720",
+    "style": "city_lima",
+    "group": "font",
+    "token": "heading",
+    "value": "ZenKakuGothicNew-Bold",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US721",
+    "style": "city_lima",
+    "group": "font",
+    "token": "body",
+    "value": "ZenKakuGothicNew-Medium",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US722",
+    "style": "city_lima",
+    "group": "font",
+    "token": "strong",
+    "value": "ZenKakuGothicNew-Bold",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US723",
+    "style": "city_lima",
+    "group": "font",
+    "token": "sign",
+    "value": "ZenKakuGothicNew-Bold",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US724",
+    "style": "city_lima",
+    "group": "radius_px",
+    "token": "panel",
+    "value": "0",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US725",
+    "style": "city_lima",
+    "group": "radius_px",
+    "token": "button",
+    "value": "0",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US726",
+    "style": "city_lima",
+    "group": "radius_px",
+    "token": "chip",
+    "value": "0",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US727",
+    "style": "city_lima",
+    "group": "shape",
+    "token": "place",
+    "value": "woven",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US728",
+    "style": "city_lima",
+    "group": "shape",
+    "token": "place_px",
+    "value": "88",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US729",
+    "style": "city_lima",
+    "group": "shape",
+    "token": "energy",
+    "value": "diamond",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US730",
+    "style": "city_lima",
+    "group": "shape",
+    "token": "bar",
+    "value": "woven",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US731",
+    "style": "city_lima",
+    "group": "shape",
+    "token": "sides",
+    "value": "2",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US732",
+    "style": "city_lima",
+    "group": "shape",
+    "token": "line_px",
+    "value": "3",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US733",
+    "style": "city_lima",
+    "group": "shape",
+    "token": "quiet_line_px",
+    "value": "3",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US734",
+    "style": "city_lima",
+    "group": "shape",
+    "token": "glow_px",
+    "value": "0",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US735",
+    "style": "city_lima",
+    "group": "shape",
+    "token": "button_line_px",
+    "value": "3",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US736",
+    "style": "city_lima",
+    "group": "shape",
+    "token": "blocked_dash",
+    "value": "1",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US737",
+    "style": "city_lima",
+    "group": "shape",
+    "token": "letter_radius_px",
+    "value": "0",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US738",
+    "style": "city_lima",
+    "group": "shape",
+    "token": "intent_radius_px",
+    "value": "0",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US739",
+    "style": "city_lima",
+    "group": "shape",
+    "token": "quiet_opacity",
+    "value": "1",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US740",
+    "style": "city_lima",
+    "group": "shape",
+    "token": "map_title_px",
+    "value": "56",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US741",
+    "style": "city_lima",
+    "group": "shape",
+    "token": "title_shadow_x",
+    "value": "4",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US742",
+    "style": "city_lima",
+    "group": "shape",
+    "token": "title_shadow_y",
+    "value": "4",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US743",
+    "style": "city_lima",
+    "group": "shape",
+    "token": "map_top_px",
+    "value": "280",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US744",
+    "style": "city_lima",
+    "group": "shape",
+    "token": "ground_top_px",
+    "value": "60",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US745",
+    "style": "city_lima",
+    "group": "art",
+    "token": "ground",
+    "value": "CITY_LIMA_GROUND",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US746",
+    "style": "city_lima",
+    "group": "art",
+    "token": "map",
+    "value": "CITY_LIMA_MAP",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US747",
+    "style": "city_lima",
+    "group": "art",
+    "token": "window",
+    "value": "CITY_LIMA_SKYLINE",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US748",
+    "style": "city_beijing",
+    "group": "colour",
+    "token": "ground",
+    "value": "#A8231B",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US749",
+    "style": "city_beijing",
+    "group": "colour",
+    "token": "panel",
+    "value": "#123E6B",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US750",
+    "style": "city_beijing",
+    "group": "colour",
+    "token": "panel_edge",
+    "value": "#EDC25A",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US751",
+    "style": "city_beijing",
+    "group": "colour",
+    "token": "paper",
+    "value": "#7A1512",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US752",
+    "style": "city_beijing",
+    "group": "colour",
+    "token": "paper_alt",
+    "value": "#123E6B",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US753",
+    "style": "city_beijing",
+    "group": "colour",
+    "token": "ink_on_dark",
+    "value": "#FFF3DC",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US754",
+    "style": "city_beijing",
+    "group": "colour",
+    "token": "ink_on_paper",
+    "value": "#FFF3DC",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US755",
+    "style": "city_beijing",
+    "group": "colour",
+    "token": "ink_quiet",
+    "value": "#FFE3BF",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US756",
+    "style": "city_beijing",
+    "group": "colour",
+    "token": "accent",
+    "value": "#EDC25A",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US757",
+    "style": "city_beijing",
+    "group": "colour",
+    "token": "warning",
+    "value": "#FFC2B0",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US758",
+    "style": "city_beijing",
+    "group": "colour",
+    "token": "ok",
+    "value": "#A9E5C4",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US759",
+    "style": "city_beijing",
+    "group": "colour",
+    "token": "seat_player",
+    "value": "#EDC25A",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US760",
+    "style": "city_beijing",
+    "group": "colour",
+    "token": "brief_ground",
+    "value": "#A8231B",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US761",
+    "style": "city_beijing",
+    "group": "colour",
+    "token": "brief_on_ground",
+    "value": "#FFF3DC",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US762",
+    "style": "city_beijing",
+    "group": "colour",
+    "token": "brief_on_ground_muted",
+    "value": "#FFE3BF",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US763",
+    "style": "city_beijing",
+    "group": "colour",
+    "token": "brief_card",
+    "value": "#7A1512",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US764",
+    "style": "city_beijing",
+    "group": "colour",
+    "token": "brief_ink",
+    "value": "#FFF3DC",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US765",
+    "style": "city_beijing",
+    "group": "colour",
+    "token": "brief_muted",
+    "value": "#F6DDB8",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US766",
+    "style": "city_beijing",
+    "group": "colour",
+    "token": "brief_tile",
+    "value": "#123E6B",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US767",
+    "style": "city_beijing",
+    "group": "colour",
+    "token": "brief_accent",
+    "value": "#EDC25A",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US768",
+    "style": "city_beijing",
+    "group": "colour",
+    "token": "brief_on_accent",
+    "value": "#2A1210",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US769",
+    "style": "city_beijing",
+    "group": "colour",
+    "token": "brief_hot",
+    "value": "#D8311F",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US770",
+    "style": "city_beijing",
+    "group": "colour",
+    "token": "frame_up",
+    "value": "#A9E5C4",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US771",
+    "style": "city_beijing",
+    "group": "colour",
+    "token": "frame_down",
+    "value": "#FFC2B0",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US772",
+    "style": "city_beijing",
+    "group": "colour",
+    "token": "scrim",
+    "value": "#04040A",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US773",
+    "style": "city_beijing",
+    "group": "colour",
+    "token": "alarm",
+    "value": "#D8311F",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US774",
+    "style": "city_beijing",
+    "group": "colour",
+    "token": "scroll_paper",
+    "value": "#7A1512",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US775",
+    "style": "city_beijing",
+    "group": "colour",
+    "token": "scroll_ink",
+    "value": "#FFF3DC",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US776",
+    "style": "city_beijing",
+    "group": "colour",
+    "token": "scroll_muted",
+    "value": "#F6DDB8",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US777",
+    "style": "city_beijing",
+    "group": "colour",
+    "token": "scroll_edge",
+    "value": "#EDC25A",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US778",
+    "style": "city_beijing",
+    "group": "colour",
+    "token": "scroll_kicker",
+    "value": "#FFD98A",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US779",
+    "style": "city_beijing",
+    "group": "colour",
+    "token": "scroll_rule_line",
+    "value": "#EDC25A",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US780",
+    "style": "city_beijing",
+    "group": "colour",
+    "token": "scroll_dots",
+    "value": "#EDC25A",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US781",
+    "style": "city_beijing",
+    "group": "colour",
+    "token": "scroll_fibre",
+    "value": "#123E6B",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US782",
+    "style": "city_beijing",
+    "group": "colour",
+    "token": "scroll_roller_top",
+    "value": "#EDC25A",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US783",
+    "style": "city_beijing",
+    "group": "colour",
+    "token": "scroll_roller_mid",
+    "value": "#EDC25A",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US784",
+    "style": "city_beijing",
+    "group": "colour",
+    "token": "scroll_roller_bottom",
+    "value": "#EDC25A",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US785",
+    "style": "city_beijing",
+    "group": "colour",
+    "token": "scroll_cap",
+    "value": "#EDC25A",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US786",
+    "style": "city_beijing",
+    "group": "colour",
+    "token": "scroll_seal",
+    "value": "#D8311F",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US787",
+    "style": "city_beijing",
+    "group": "colour",
+    "token": "scroll_seal_ink",
+    "value": "#FFF6E4",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US788",
+    "style": "city_beijing",
+    "group": "colour",
+    "token": "scroll_cord",
+    "value": "#D8311F",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US789",
+    "style": "city_beijing",
+    "group": "colour",
+    "token": "scroll_row_shadow",
+    "value": "#04040A",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US790",
+    "style": "city_beijing",
+    "group": "colour",
+    "token": "line_a",
+    "value": "#EDC25A",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US791",
+    "style": "city_beijing",
+    "group": "colour",
+    "token": "fill_a",
+    "value": "#7A1512",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US792",
+    "style": "city_beijing",
+    "group": "colour",
+    "token": "line_b",
+    "value": "#EDC25A",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US793",
+    "style": "city_beijing",
+    "group": "colour",
+    "token": "fill_b",
+    "value": "#7A1512",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US794",
+    "style": "city_beijing",
+    "group": "colour",
+    "token": "quiet_fill",
+    "value": "#123E6B",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US795",
+    "style": "city_beijing",
+    "group": "colour",
+    "token": "quiet_edge",
+    "value": "#EDC25A",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US796",
+    "style": "city_beijing",
+    "group": "colour",
+    "token": "label",
+    "value": "#FFD98A",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US797",
+    "style": "city_beijing",
+    "group": "colour",
+    "token": "label_b",
+    "value": "#BFE0D2",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US798",
+    "style": "city_beijing",
+    "group": "colour",
+    "token": "label_ground",
+    "value": "#FFE3A3",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US799",
+    "style": "city_beijing",
+    "group": "colour",
+    "token": "button",
+    "value": "#EDC25A",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US800",
+    "style": "city_beijing",
+    "group": "colour",
+    "token": "button_ink",
+    "value": "#2A1210",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US801",
+    "style": "city_beijing",
+    "group": "colour",
+    "token": "button_two",
+    "value": "#123E6B",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US802",
+    "style": "city_beijing",
+    "group": "colour",
+    "token": "button_two_ink",
+    "value": "#FFF3DC",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US803",
+    "style": "city_beijing",
+    "group": "colour",
+    "token": "button_two_edge",
+    "value": "#EDC25A",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US804",
+    "style": "city_beijing",
+    "group": "colour",
+    "token": "letter",
+    "value": "#EDC25A",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US805",
+    "style": "city_beijing",
+    "group": "colour",
+    "token": "letter_ink",
+    "value": "#2A1210",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US806",
+    "style": "city_beijing",
+    "group": "colour",
+    "token": "picture_edge",
+    "value": "#EDC25A",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US807",
+    "style": "city_beijing",
+    "group": "colour",
+    "token": "intent_edge",
+    "value": "#EDC25A",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US808",
+    "style": "city_beijing",
+    "group": "colour",
+    "token": "goal_ring",
+    "value": "#FFFFFF",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US809",
+    "style": "city_beijing",
+    "group": "colour",
+    "token": "title",
+    "value": "#EDC25A",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US810",
+    "style": "city_beijing",
+    "group": "colour",
+    "token": "title_shadow",
+    "value": "#071E36",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US811",
+    "style": "city_beijing",
+    "group": "colour",
+    "token": "sign",
+    "value": "#EDC25A",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US812",
+    "style": "city_beijing",
+    "group": "colour",
+    "token": "lip",
+    "value": "#F5F7F9",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US813",
+    "style": "city_beijing",
+    "group": "colour",
+    "token": "button_edge",
+    "value": "#FFF0C2",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US814",
+    "style": "city_beijing",
+    "group": "colour",
+    "token": "blocked_fill",
+    "value": "#3A2A3A",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US815",
+    "style": "city_beijing",
+    "group": "colour",
+    "token": "blocked_edge",
+    "value": "#9A8A72",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US816",
+    "style": "city_beijing",
+    "group": "colour",
+    "token": "blocked_ink",
+    "value": "#EADBC2",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US817",
+    "style": "city_beijing",
+    "group": "colour",
+    "token": "energy_on",
+    "value": "#D8311F",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US818",
+    "style": "city_beijing",
+    "group": "colour",
+    "token": "energy_off",
+    "value": "#EDC25A",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US819",
+    "style": "city_beijing",
+    "group": "colour",
+    "token": "seat_undecided",
+    "value": "#0A2542",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US820",
+    "style": "city_beijing",
+    "group": "colour",
+    "token": "bar_player",
+    "value": "#EDC25A",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US821",
+    "style": "city_beijing",
+    "group": "colour",
+    "token": "bar_mark_a",
+    "value": "#FFF6DC",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US822",
+    "style": "city_beijing",
+    "group": "colour",
+    "token": "bar_opponent",
+    "value": "#17695A",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US823",
+    "style": "city_beijing",
+    "group": "colour",
+    "token": "bar_mark_b",
+    "value": "#BFE0D2",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US824",
+    "style": "city_beijing",
+    "group": "colour",
+    "token": "bar_undecided",
+    "value": "#0A2542",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US825",
+    "style": "city_beijing",
+    "group": "colour",
+    "token": "bar_edge",
+    "value": "#EDC25A",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US826",
+    "style": "city_beijing",
+    "group": "colour",
+    "token": "intent",
+    "value": "#7A1512",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US827",
+    "style": "city_beijing",
+    "group": "colour",
+    "token": "intent_ink",
+    "value": "#FFF3DC",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US828",
+    "style": "city_beijing",
+    "group": "font",
+    "token": "display",
+    "value": "NotoSerifSC-Black",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US829",
+    "style": "city_beijing",
+    "group": "font",
+    "token": "heading",
+    "value": "NotoSerifSC-Bold",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US830",
+    "style": "city_beijing",
+    "group": "font",
+    "token": "body",
+    "value": "ZenKakuGothicNew-Medium",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US831",
+    "style": "city_beijing",
+    "group": "font",
+    "token": "strong",
+    "value": "ZenKakuGothicNew-Bold",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US832",
+    "style": "city_beijing",
+    "group": "font",
+    "token": "sign",
+    "value": "NotoSerifSC-Black",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US833",
+    "style": "city_beijing",
+    "group": "radius_px",
+    "token": "panel",
+    "value": "3",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US834",
+    "style": "city_beijing",
+    "group": "radius_px",
+    "token": "button",
+    "value": "6",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US835",
+    "style": "city_beijing",
+    "group": "radius_px",
+    "token": "chip",
+    "value": "3",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US836",
+    "style": "city_beijing",
+    "group": "shape",
+    "token": "place",
+    "value": "studs",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US837",
+    "style": "city_beijing",
+    "group": "shape",
+    "token": "place_px",
+    "value": "84",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US838",
+    "style": "city_beijing",
+    "group": "shape",
+    "token": "energy",
+    "value": "lantern",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US839",
+    "style": "city_beijing",
+    "group": "shape",
+    "token": "bar",
+    "value": "studs",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US840",
+    "style": "city_beijing",
+    "group": "shape",
+    "token": "sides",
+    "value": "1",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US841",
+    "style": "city_beijing",
+    "group": "shape",
+    "token": "line_px",
+    "value": "2",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US842",
+    "style": "city_beijing",
+    "group": "shape",
+    "token": "quiet_line_px",
+    "value": "2",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US843",
+    "style": "city_beijing",
+    "group": "shape",
+    "token": "glow_px",
+    "value": "0",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US844",
+    "style": "city_beijing",
+    "group": "shape",
+    "token": "lip_px",
+    "value": "-4",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US845",
+    "style": "city_beijing",
+    "group": "shape",
+    "token": "lip_seasons",
+    "value": "Winter, Spring",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US846",
+    "style": "city_beijing",
+    "group": "shape",
+    "token": "button_line_px",
+    "value": "2",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US847",
+    "style": "city_beijing",
+    "group": "shape",
+    "token": "letter_radius_px",
+    "value": "15",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US848",
+    "style": "city_beijing",
+    "group": "shape",
+    "token": "intent_radius_px",
+    "value": "6",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US849",
+    "style": "city_beijing",
+    "group": "shape",
+    "token": "quiet_opacity",
+    "value": "1",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US850",
+    "style": "city_beijing",
+    "group": "shape",
+    "token": "map_title_px",
+    "value": "32",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US851",
+    "style": "city_beijing",
+    "group": "shape",
+    "token": "map_title_drop_px",
+    "value": "69",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US852",
+    "style": "city_beijing",
+    "group": "shape",
+    "token": "map_title_align",
+    "value": "center",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US853",
+    "style": "city_beijing",
+    "group": "shape",
+    "token": "map_sign",
+    "value": "beside",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US854",
+    "style": "city_beijing",
+    "group": "shape",
+    "token": "title_shadow_x",
+    "value": "0",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US855",
+    "style": "city_beijing",
+    "group": "shape",
+    "token": "title_shadow_y",
+    "value": "2",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US856",
+    "style": "city_beijing",
+    "group": "shape",
+    "token": "map_top_px",
+    "value": "190",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US857",
+    "style": "city_beijing",
+    "group": "shape",
+    "token": "map_bottom_px",
+    "value": "160",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US858",
+    "style": "city_beijing",
+    "group": "shape",
+    "token": "ground_bottom_px",
+    "value": "60",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US859",
+    "style": "city_beijing",
+    "group": "art",
+    "token": "sign",
+    "value": "北京",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US860",
+    "style": "city_beijing",
+    "group": "art",
+    "token": "ground",
+    "value": "CITY_BEIJING_GROUND",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US861",
+    "style": "city_beijing",
+    "group": "art",
+    "token": "map",
+    "value": "CITY_BEIJING_MAP",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US862",
+    "style": "city_beijing",
+    "group": "art",
+    "token": "window",
+    "value": "CITY_BEIJING_SKYLINE",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US863",
+    "style": "city_singapore",
+    "group": "colour",
+    "token": "ground",
+    "value": "#E5F4EE",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US864",
+    "style": "city_singapore",
+    "group": "colour",
+    "token": "panel",
+    "value": "#FFFDF6",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US865",
+    "style": "city_singapore",
+    "group": "colour",
+    "token": "panel_edge",
+    "value": "#0E4747",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US866",
+    "style": "city_singapore",
+    "group": "colour",
+    "token": "paper",
+    "value": "#FFFDF6",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US867",
+    "style": "city_singapore",
+    "group": "colour",
+    "token": "paper_alt",
+    "value": "#FFFDF6",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US868",
+    "style": "city_singapore",
+    "group": "colour",
+    "token": "ink_on_dark",
+    "value": "#0E4747",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US869",
+    "style": "city_singapore",
+    "group": "colour",
+    "token": "ink_on_paper",
+    "value": "#0E4747",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US870",
+    "style": "city_singapore",
+    "group": "colour",
+    "token": "ink_quiet",
+    "value": "#24544F",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US871",
+    "style": "city_singapore",
+    "group": "colour",
+    "token": "accent",
+    "value": "#0E4747",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US872",
+    "style": "city_singapore",
+    "group": "colour",
+    "token": "warning",
+    "value": "#94290F",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US873",
+    "style": "city_singapore",
+    "group": "colour",
+    "token": "ok",
+    "value": "#14583E",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US874",
+    "style": "city_singapore",
+    "group": "colour",
+    "token": "seat_player",
+    "value": "#0E4747",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US875",
+    "style": "city_singapore",
+    "group": "colour",
+    "token": "brief_ground",
+    "value": "#E5F4EE",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US876",
+    "style": "city_singapore",
+    "group": "colour",
+    "token": "brief_on_ground",
+    "value": "#0E4747",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US877",
+    "style": "city_singapore",
+    "group": "colour",
+    "token": "brief_on_ground_muted",
+    "value": "#24544F",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US878",
+    "style": "city_singapore",
+    "group": "colour",
+    "token": "brief_card",
+    "value": "#FFFDF6",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US879",
+    "style": "city_singapore",
+    "group": "colour",
+    "token": "brief_ink",
+    "value": "#0E4747",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US880",
+    "style": "city_singapore",
+    "group": "colour",
+    "token": "brief_muted",
+    "value": "#24544F",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US881",
+    "style": "city_singapore",
+    "group": "colour",
+    "token": "brief_tile",
+    "value": "#FFFDF6",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US882",
+    "style": "city_singapore",
+    "group": "colour",
+    "token": "brief_accent",
+    "value": "#0E4747",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US883",
+    "style": "city_singapore",
+    "group": "colour",
+    "token": "brief_on_accent",
+    "value": "#FFFDF6",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US884",
+    "style": "city_singapore",
+    "group": "colour",
+    "token": "brief_hot",
+    "value": "#A93A1C",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US885",
+    "style": "city_singapore",
+    "group": "colour",
+    "token": "frame_up",
+    "value": "#14583E",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US886",
+    "style": "city_singapore",
+    "group": "colour",
+    "token": "frame_down",
+    "value": "#94290F",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US887",
+    "style": "city_singapore",
+    "group": "colour",
+    "token": "scrim",
+    "value": "#04040A",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US888",
+    "style": "city_singapore",
+    "group": "colour",
+    "token": "alarm",
+    "value": "#A93A1C",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US889",
+    "style": "city_singapore",
+    "group": "colour",
+    "token": "scroll_paper",
+    "value": "#FFFDF6",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US890",
+    "style": "city_singapore",
+    "group": "colour",
+    "token": "scroll_ink",
+    "value": "#0E4747",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US891",
+    "style": "city_singapore",
+    "group": "colour",
+    "token": "scroll_muted",
+    "value": "#24544F",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US892",
+    "style": "city_singapore",
+    "group": "colour",
+    "token": "scroll_edge",
+    "value": "#0E4747",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US893",
+    "style": "city_singapore",
+    "group": "colour",
+    "token": "scroll_kicker",
+    "value": "#8C2B10",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US894",
+    "style": "city_singapore",
+    "group": "colour",
+    "token": "scroll_rule_line",
+    "value": "#0E4747",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US895",
+    "style": "city_singapore",
+    "group": "colour",
+    "token": "scroll_dots",
+    "value": "#0E4747",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US896",
+    "style": "city_singapore",
+    "group": "colour",
+    "token": "scroll_fibre",
+    "value": "#FFFDF6",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US897",
+    "style": "city_singapore",
+    "group": "colour",
+    "token": "scroll_roller_top",
+    "value": "#0E4747",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US898",
+    "style": "city_singapore",
+    "group": "colour",
+    "token": "scroll_roller_mid",
+    "value": "#0E4747",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US899",
+    "style": "city_singapore",
+    "group": "colour",
+    "token": "scroll_roller_bottom",
+    "value": "#0E4747",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US900",
+    "style": "city_singapore",
+    "group": "colour",
+    "token": "scroll_cap",
+    "value": "#FFFDF6",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US901",
+    "style": "city_singapore",
+    "group": "colour",
+    "token": "scroll_seal",
+    "value": "#A93A1C",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US902",
+    "style": "city_singapore",
+    "group": "colour",
+    "token": "scroll_seal_ink",
+    "value": "#FFF6E4",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US903",
+    "style": "city_singapore",
+    "group": "colour",
+    "token": "scroll_cord",
+    "value": "#A93A1C",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US904",
+    "style": "city_singapore",
+    "group": "colour",
+    "token": "scroll_row_shadow",
+    "value": "#04040A",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US905",
+    "style": "city_singapore",
+    "group": "colour",
+    "token": "line_a",
+    "value": "#FFFDF6",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US906",
+    "style": "city_singapore",
+    "group": "colour",
+    "token": "fill_a",
+    "value": "#BDE6D6",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US907",
+    "style": "city_singapore",
+    "group": "colour",
+    "token": "line_b",
+    "value": "#FFFDF6",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US908",
+    "style": "city_singapore",
+    "group": "colour",
+    "token": "fill_b",
+    "value": "#F7B0A2",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US909",
+    "style": "city_singapore",
+    "group": "colour",
+    "token": "quiet_fill",
+    "value": "#FFFDF6",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US910",
+    "style": "city_singapore",
+    "group": "colour",
+    "token": "quiet_edge",
+    "value": "#0E4747",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US911",
+    "style": "city_singapore",
+    "group": "colour",
+    "token": "label",
+    "value": "#8C2B10",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US912",
+    "style": "city_singapore",
+    "group": "colour",
+    "token": "label_b",
+    "value": "#1B5F57",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US913",
+    "style": "city_singapore",
+    "group": "colour",
+    "token": "label_ground",
+    "value": "#A93A1C",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US914",
+    "style": "city_singapore",
+    "group": "colour",
+    "token": "button",
+    "value": "#A93A1C",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US915",
+    "style": "city_singapore",
+    "group": "colour",
+    "token": "button_ink",
+    "value": "#FFFFFF",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US916",
+    "style": "city_singapore",
+    "group": "colour",
+    "token": "button_two",
+    "value": "#FFFDF6",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US917",
+    "style": "city_singapore",
+    "group": "colour",
+    "token": "button_two_ink",
+    "value": "#0E4747",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US918",
+    "style": "city_singapore",
+    "group": "colour",
+    "token": "button_two_edge",
+    "value": "#0E4747",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US919",
+    "style": "city_singapore",
+    "group": "colour",
+    "token": "letter",
+    "value": "#0E4747",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US920",
+    "style": "city_singapore",
+    "group": "colour",
+    "token": "letter_ink",
+    "value": "#FFFDF6",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US921",
+    "style": "city_singapore",
+    "group": "colour",
+    "token": "picture_edge",
+    "value": "#0E4747",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US922",
+    "style": "city_singapore",
+    "group": "colour",
+    "token": "intent_edge",
+    "value": "#FFFDF6",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US923",
+    "style": "city_singapore",
+    "group": "colour",
+    "token": "goal_ring",
+    "value": "#A93A1C",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US924",
+    "style": "city_singapore",
+    "group": "colour",
+    "token": "title",
+    "value": "#0E4747",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US925",
+    "style": "city_singapore",
+    "group": "colour",
+    "token": "title_shadow",
+    "value": "#FFFDF6",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US926",
+    "style": "city_singapore",
+    "group": "colour",
+    "token": "sign",
+    "value": "#0E4747",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US927",
+    "style": "city_singapore",
+    "group": "colour",
+    "token": "fill_c",
+    "value": "#FFE39C",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US928",
+    "style": "city_singapore",
+    "group": "colour",
+    "token": "fill_d",
+    "value": "#BFE3F2",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US929",
+    "style": "city_singapore",
+    "group": "colour",
+    "token": "line_c",
+    "value": "#FFFDF6",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US930",
+    "style": "city_singapore",
+    "group": "colour",
+    "token": "line_d",
+    "value": "#FFFDF6",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US931",
+    "style": "city_singapore",
+    "group": "colour",
+    "token": "lip",
+    "value": "#0E4747",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US932",
+    "style": "city_singapore",
+    "group": "colour",
+    "token": "ring",
+    "value": "#0E4747",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US933",
+    "style": "city_singapore",
+    "group": "colour",
+    "token": "button_edge",
+    "value": "#FFFDF6",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US934",
+    "style": "city_singapore",
+    "group": "colour",
+    "token": "button_ring",
+    "value": "#A93A1C",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US935",
+    "style": "city_singapore",
+    "group": "colour",
+    "token": "blocked_fill",
+    "value": "#DCE4E0",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US936",
+    "style": "city_singapore",
+    "group": "colour",
+    "token": "blocked_edge",
+    "value": "#5E7D79",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US937",
+    "style": "city_singapore",
+    "group": "colour",
+    "token": "blocked_ink",
+    "value": "#24544F",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US938",
+    "style": "city_singapore",
+    "group": "colour",
+    "token": "energy_on",
+    "value": "#2A8C82",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US939",
+    "style": "city_singapore",
+    "group": "colour",
+    "token": "energy_off",
+    "value": "#0E4747",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US940",
+    "style": "city_singapore",
+    "group": "colour",
+    "token": "energy_core",
+    "value": "#FFE39C",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US941",
+    "style": "city_singapore",
+    "group": "colour",
+    "token": "seat_undecided",
+    "value": "#D5E6E0",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US942",
+    "style": "city_singapore",
+    "group": "colour",
+    "token": "bar_player",
+    "value": "#2A8C82",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US943",
+    "style": "city_singapore",
+    "group": "colour",
+    "token": "bar_mark_a",
+    "value": "#BDE6D6",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US944",
+    "style": "city_singapore",
+    "group": "colour",
+    "token": "bar_opponent",
+    "value": "#E77F6E",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US945",
+    "style": "city_singapore",
+    "group": "colour",
+    "token": "bar_mark_b",
+    "value": "#FFE39C",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US946",
+    "style": "city_singapore",
+    "group": "colour",
+    "token": "bar_undecided",
+    "value": "#D5E6E0",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US947",
+    "style": "city_singapore",
+    "group": "colour",
+    "token": "bar_edge",
+    "value": "#0E4747",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US948",
+    "style": "city_singapore",
+    "group": "colour",
+    "token": "intent",
+    "value": "#A93A1C",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US949",
+    "style": "city_singapore",
+    "group": "colour",
+    "token": "intent_ink",
+    "value": "#FFFFFF",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US950",
+    "style": "city_singapore",
+    "group": "colour",
+    "token": "mark_a",
+    "value": "#1F7A70",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US951",
+    "style": "city_singapore",
+    "group": "colour",
+    "token": "mark_b",
+    "value": "#B0432C",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US952",
+    "style": "city_singapore",
+    "group": "colour",
+    "token": "mark_c",
+    "value": "#3B7F4C",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US953",
+    "style": "city_singapore",
+    "group": "colour",
+    "token": "mark_d",
+    "value": "#2F6C93",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US954",
+    "style": "city_singapore",
+    "group": "font",
+    "token": "display",
+    "value": "CityShophouse",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US955",
+    "style": "city_singapore",
+    "group": "font",
+    "token": "heading",
+    "value": "ZenKakuGothicNew-Bold",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US956",
+    "style": "city_singapore",
+    "group": "font",
+    "token": "body",
+    "value": "ZenKakuGothicNew-Medium",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US957",
+    "style": "city_singapore",
+    "group": "font",
+    "token": "strong",
+    "value": "ZenKakuGothicNew-Bold",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US958",
+    "style": "city_singapore",
+    "group": "font",
+    "token": "sign",
+    "value": "ZenKakuGothicNew-Bold",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US959",
+    "style": "city_singapore",
+    "group": "radius_px",
+    "token": "panel",
+    "value": "8",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US960",
+    "style": "city_singapore",
+    "group": "radius_px",
+    "token": "button",
+    "value": "26",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US961",
+    "style": "city_singapore",
+    "group": "radius_px",
+    "token": "chip",
+    "value": "12",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US962",
+    "style": "city_singapore",
+    "group": "shape",
+    "token": "place",
+    "value": "shutter",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US963",
+    "style": "city_singapore",
+    "group": "shape",
+    "token": "place_px",
+    "value": "88",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US964",
+    "style": "city_singapore",
+    "group": "shape",
+    "token": "energy",
+    "value": "tile",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US965",
+    "style": "city_singapore",
+    "group": "shape",
+    "token": "bar",
+    "value": "tiles",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US966",
+    "style": "city_singapore",
+    "group": "shape",
+    "token": "sides",
+    "value": "4",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US967",
+    "style": "city_singapore",
+    "group": "shape",
+    "token": "line_px",
+    "value": "3",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US968",
+    "style": "city_singapore",
+    "group": "shape",
+    "token": "quiet_line_px",
+    "value": "2",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US969",
+    "style": "city_singapore",
+    "group": "shape",
+    "token": "glow_px",
+    "value": "0",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US970",
+    "style": "city_singapore",
+    "group": "shape",
+    "token": "lip_px",
+    "value": "5",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US971",
+    "style": "city_singapore",
+    "group": "shape",
+    "token": "lip_opacity",
+    "value": "0.35",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US972",
+    "style": "city_singapore",
+    "group": "shape",
+    "token": "ring_px",
+    "value": "2",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US973",
+    "style": "city_singapore",
+    "group": "shape",
+    "token": "button_line_px",
+    "value": "3",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US974",
+    "style": "city_singapore",
+    "group": "shape",
+    "token": "button_ring_px",
+    "value": "2",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US975",
+    "style": "city_singapore",
+    "group": "shape",
+    "token": "button_two_line_px",
+    "value": "2",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US976",
+    "style": "city_singapore",
+    "group": "shape",
+    "token": "blocked_dash",
+    "value": "1",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US977",
+    "style": "city_singapore",
+    "group": "shape",
+    "token": "letter_radius_px",
+    "value": "15",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US978",
+    "style": "city_singapore",
+    "group": "shape",
+    "token": "intent_radius_px",
+    "value": "18",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US979",
+    "style": "city_singapore",
+    "group": "shape",
+    "token": "quiet_opacity",
+    "value": "1",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US980",
+    "style": "city_singapore",
+    "group": "shape",
+    "token": "map_title_px",
+    "value": "50",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US981",
+    "style": "city_singapore",
+    "group": "shape",
+    "token": "title_shadow_x",
+    "value": "0",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US982",
+    "style": "city_singapore",
+    "group": "shape",
+    "token": "title_shadow_y",
+    "value": "3",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US983",
+    "style": "city_singapore",
+    "group": "shape",
+    "token": "map_top_px",
+    "value": "280",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US984",
+    "style": "city_singapore",
+    "group": "shape",
+    "token": "ground_top_px",
+    "value": "60",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US985",
+    "style": "city_singapore",
+    "group": "art",
+    "token": "ground",
+    "value": "CITY_SINGAPORE_GROUND",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US986",
+    "style": "city_singapore",
+    "group": "art",
+    "token": "map",
+    "value": "CITY_SINGAPORE_MAP",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US987",
+    "style": "city_singapore",
+    "group": "art",
+    "token": "window",
+    "value": "CITY_SINGAPORE_SKYLINE",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US988",
+    "style": "city_tokyo",
+    "group": "radius_px",
+    "token": "pill",
+    "value": "18",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US989",
+    "style": "city_rome",
+    "group": "radius_px",
+    "token": "pill",
+    "value": "3",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US990",
+    "style": "city_rome",
+    "group": "shape",
+    "token": "place_inset_px",
+    "value": "20",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US991",
+    "style": "city_rome",
+    "group": "shape",
+    "token": "place_name_px",
+    "value": "15.5",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US992",
+    "style": "city_washington",
+    "group": "radius_px",
+    "token": "pill",
+    "value": "2",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US993",
+    "style": "city_washington",
+    "group": "shape",
+    "token": "place_name_px",
+    "value": "15",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US994",
+    "style": "city_lima",
+    "group": "radius_px",
+    "token": "pill",
+    "value": "0",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US995",
+    "style": "city_beijing",
+    "group": "radius_px",
+    "token": "pill",
+    "value": "6",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US996",
+    "style": "city_beijing",
+    "group": "shape",
+    "token": "place_name_px",
+    "value": "15.5",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US997",
+    "style": "city_singapore",
+    "group": "radius_px",
+    "token": "pill",
+    "value": "16",
+    "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US998",
+    "style": "city_singapore",
+    "group": "shape",
+    "token": "foot_plate",
+    "value": "1",
     "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
   }
 ]

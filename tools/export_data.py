@@ -6753,10 +6753,51 @@ def fold_questions(data, report):
 # What a city's look must say for itself (2026-12-25); anything else it leaves out is Living Office's.
 CITY_TOKENS = {
     "colour": ["ground", "panel", "ink_on_dark", "paper", "ink_on_paper", "ink_quiet", "brief_ground", "brief_on_ground", "brief_on_ground_muted", "brief_card", "brief_ink",
-               "brief_muted", "brief_tile", "brief_accent", "brief_on_accent", "brief_hot", "frame_up", "frame_down", "line_a", "glow_a", "fill_a", "line_b", "glow_b", "fill_b",
-               "quiet_fill", "quiet_edge", "label", "label_b", "title", "title_glow", "sign", "sign_glow", "button", "button_ink", "button_glow", "button_two", "button_two_ink",
-               "energy_on", "energy_off", "bar_player", "bar_undecided", "bar_opponent", "intent", "intent_ink"],
-    "font": ["display", "body", "strong", "sign"], "shape": ["frame", "energy", "line_px", "glow_px"], "art": ["ground", "map", "window", "sign"]}
+               "brief_muted", "brief_tile", "brief_accent", "brief_on_accent", "brief_hot", "frame_up", "frame_down", "line_a", "fill_a", "line_b", "fill_b",
+               "quiet_fill", "quiet_edge", "label", "label_b", "title", "sign", "button", "button_ink", "button_two", "button_two_ink", "button_two_edge", "label_ground",
+               "blocked_fill", "blocked_edge", "blocked_ink", "letter", "letter_ink", "picture_edge", "goal_ring", "intent_edge",
+               "energy_on", "energy_off", "bar_player", "bar_undecided", "bar_opponent", "bar_edge", "intent", "intent_ink"],
+    "font": ["display", "heading", "body", "strong", "sign"], "shape": ["place", "energy", "bar", "line_px", "glow_px"], "art": ["ground", "map", "window"]}
+
+# What a city's row must bring with it: the light of a neon city, the colour of an extra (a lip, an inner line, a ring), the second colour of
+# a patterned bar and the marks of its places. Without them the game would draw a missing colour in magenta.
+CITY_NEEDS = {
+    "glow_px": ["glow_a", "glow_b", "title_glow", "sign_glow", "button_glow"], "lip_px": ["lip"], "inner_px": ["inner"], "ring_px": ["ring"],
+    "button_lip_px": ["button_lip"], "button_inner_px": ["button_inner"], "button_ring_px": ["button_ring"], "button_line_px": ["button_edge"],
+    "button_two_lip_px": ["button_two_lip"], "button_two_inner_px": ["button_two_inner"], "button_two_ring_px": ["button_two_ring"]}
+CITY_SHAPES = {"place": ("sign", "numeral", "rosette", "woven", "studs", "shutter"), "energy": ("lamp", "coin", "star", "diamond", "lantern", "tile"),
+               "bar": ("neon", "bricks", "engraved", "woven", "studs", "tiles")}
+
+
+def _city_number(text):
+    try:
+        return float(text)
+    except ValueError:
+        return 0.0
+
+
+def check_city_shapes(look, rows, report):
+    """The names in a city's shape rows are ones the game can draw, and every colour a shape needs is there."""
+    shape = {token: value for (group, token), value in rows.items() if group == "shape"}
+    needed = [colour for token, colours in CITY_NEEDS.items() if _city_number(shape.get(token, "")) for colour in colours]
+    if shape.get("glow_px", "0") == "0":
+        needed.append("title_shadow")
+    if shape.get("bar", "neon") != "neon":
+        needed += ["bar_mark_a", "bar_mark_b"]
+    if shape.get("place") in ("woven", "shutter"):
+        needed += ["mark_a", "mark_b", "mark_c", "mark_d"]
+    if shape.get("energy") == "tile":
+        needed.append("energy_core")
+    sides = int(_city_number(shape.get("sides", "2")))
+    if not 1 <= sides <= 4:
+        report.error("UI Styles", f"{look}: shape sides must be 1 to 4")
+    needed += [f"{kind}_{side}" for side in "abcd"[:max(min(sides, 4), 0)] for kind in ("fill", "line")]
+    for colour in needed:
+        if ("colour", colour) not in rows:
+            report.error("UI Styles", f"{look} lacks the colour token '{colour}', which its shape rows ask for")
+    for token, names in CITY_SHAPES.items():
+        if shape.get(token) and shape[token] not in names:
+            report.error("UI Styles", f"{look}: shape {token} is '{shape[token]}', not one of {', '.join(names)}")
 
 
 def check_city_looks(data, report, city_styles):
@@ -6776,6 +6817,7 @@ def check_city_looks(data, report, city_styles):
             for token in tokens:
                 if (group, token) not in rows:
                     report.error("UI Styles", f"{look} lacks the {group} token '{token}'")
+        check_city_shapes(str(look), rows, report)
         for (group, token), value in rows.items():
             if group == "font" and not (REPO_ROOT / "assets/fonts/city" / f"{value}.ttf").exists():
                 report.error("UI Styles", f"{look}: the font '{value}' ({token}) has no file in assets/fonts/city")

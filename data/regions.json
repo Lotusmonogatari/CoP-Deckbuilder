@@ -22,10 +22,10 @@
     "zone": "Washington, D.C.",
     "active": "Yes",
     "tickets_from": "18.11.26",
-    "look": null,
-    "hall_picture": null,
-    "media_picture": null,
-    "caucus_picture": null
+    "look": "city_washington",
+    "hall_picture": "CITY_WASHINGTON_HALL",
+    "media_picture": "CITY_WASHINGTON_MEDIA",
+    "caucus_picture": "CITY_WASHINGTON_CAUCUS"
   },
   {
     "region_id": "RG03",
@@ -36,10 +36,10 @@
     "zone": "Lima",
     "active": "Yes",
     "tickets_from": "18.12.10",
-    "look": null,
-    "hall_picture": null,
-    "media_picture": null,
-    "caucus_picture": null
+    "look": "city_lima",
+    "hall_picture": "CITY_LIMA_HALL",
+    "media_picture": "CITY_LIMA_MEDIA",
+    "caucus_picture": "CITY_LIMA_CAUCUS"
   },
   {
     "region_id": "RG04",
@@ -50,10 +50,10 @@
     "zone": "Rome",
     "active": "Yes",
     "tickets_from": "19.01.07",
-    "look": null,
-    "hall_picture": null,
-    "media_picture": null,
-    "caucus_picture": null
+    "look": "city_rome",
+    "hall_picture": "CITY_ROME_HALL",
+    "media_picture": "CITY_ROME_MEDIA",
+    "caucus_picture": "CITY_ROME_CAUCUS"
   },
   {
     "region_id": "RG05",
@@ -64,10 +64,10 @@
     "zone": "Beijing",
     "active": "Yes",
     "tickets_from": "19.01.21",
-    "look": null,
-    "hall_picture": null,
-    "media_picture": null,
-    "caucus_picture": null
+    "look": "city_beijing",
+    "hall_picture": "CITY_BEIJING_HALL",
+    "media_picture": "CITY_BEIJING_MEDIA",
+    "caucus_picture": "CITY_BEIJING_CAUCUS"
   },
   {
     "region_id": "RG06",
@@ -78,9 +78,9 @@
     "zone": "Singapore",
     "active": "Yes",
     "tickets_from": "18.12.24",
-    "look": null,
-    "hall_picture": null,
-    "media_picture": null,
-    "caucus_picture": null
+    "look": "city_singapore",
+    "hall_picture": "CITY_SINGAPORE_HALL",
+    "media_picture": "CITY_SINGAPORE_MEDIA",
+    "caucus_picture": "CITY_SINGAPORE_CAUCUS"
   }
 ]
