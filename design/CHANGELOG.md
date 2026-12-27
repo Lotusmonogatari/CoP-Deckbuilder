@@ -5005,6 +5005,6 @@ The other five cities of "City looks abroad", built like Tokyo: the same facts, 
 
 ## Fixes from the full gate and from Godot 4.8 (2026-12-27)
 
-- Cameron opened the project in Godot 4.8. One script used only for testing (`audit/tests/staff_rubric_run.gd`) did not parse; it does now. All 1,011 scripts load in 4.8 and in 4.5.1.
+- Cameron opened the project in Godot 4.8. One script used only for testing (`audit/tests/staff_rubric_run.gd`) did not parse; it does now. All 1,011 scripts now load in 4.8. (Our checks run in 4.5.1, where four files of the GUT test add-on do not load; the game does not use them.)
 - The full gate found LV273's XP bonus at 15 where the rule for Tier 1 levels gives 14 (fixed), the economy tables out of date (refreshed), and a test that still expected long arena names to be cut (they scroll since 2026-12-26; the test asks for that now).
 - Clearer names for 62 arenas are proposed in `design/review/ARENA_NAMES_2026-12-27.md`; nothing is changed yet.
