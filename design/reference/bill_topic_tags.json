@@ -1,0 +1,1104 @@
+{
+"_about": "Policy tags behind design/review/NEW_PARTY_SIDES_2026-12-27.xlsx. BI01 to BI50 as first built; the rest drafted by Claude from the descriptions (2026-12-27). BI87 to BI98 are not tagged.",
+"tags": {
+"BI01": {
+"Ainu Enhancement": 1,
+"Ethnic Pluralism": 0.6,
+"Minority Rights": 0.5
+},
+"BI02": {
+"Agrarianism": 1,
+"Rural Focus": 0.6,
+"Federal Spending": 0.5,
+"Regulation": 0.4
+},
+"BI03": {
+"Economic Liberalization": 1,
+"Industrialism": 0.5,
+"Regulation": -0.5,
+"Globalism": 0.4
+},
+"BI04": {
+"Federal Spending": 0.6,
+"Industrialism": 0.5,
+"Rural Focus": 0.5,
+"Localism": 0.3
+},
+"BI05": {
+"Militarism": 1,
+"Federal Spending": 0.5,
+"Localism": 0.2
+},
+"BI06": {
+"Immigration": 1,
+"Economic Liberalization": 0.5,
+"Ethnic Pluralism": 0.4
+},
+"BI07": {
+"Environmentalism": 0.8,
+"Federal Spending": 0.6,
+"Technocratic": 0.5,
+"Industrialism": 0.3
+},
+"BI08": {
+"Taxation": 0.8,
+"Federal Spending": 0.4
+},
+"BI09": {
+"Localism": 1,
+"Federal Spending": -0.4,
+"Rural Focus": 0.3
+},
+"BI10": {
+"Gender Equality": 1,
+"Regulation": 0.5,
+"Liberal Rights": 0.4
+},
+"BI11": {
+"Japan Alignment": 0.8,
+"Unification with Japan Desire": 0.4,
+"Globalism": 0.4,
+"Localism": 0.3
+},
+"BI12": {
+"Judicial Independence": 1,
+"Democratic Norms": 0.6
+},
+"BI13": {
+"Religious Traditionalism": 1,
+"Traditional Values": 0.6,
+"Federal Spending": 0.3
+},
+"BI14": {
+"Clientelism": 1,
+"Federal Spending": 0.7,
+"Localism": 0.5
+},
+"BI15": {
+"Technocratic": 0.7,
+"Post-Industrialism": 0.8,
+"Economic Liberalization": 0.5
+},
+"BI16": {
+"Civil Liberties": -0.8,
+"Regulation": 0.4,
+"Militarism": 0.2
+},
+"BI17": {
+"Liberal Rights": 1,
+"Minority Rights": 0.7,
+"Traditional Values": -0.7
+},
+"BI18": {
+"Civil Liberties": -1,
+"Democratic Norms": -0.6,
+"Militarism": 0.4
+},
+"BI19": {
+"USA Alignment": 1,
+"Militarism": 0.6,
+"Japan Alignment": 0.3
+},
+"BI20": {
+"Europe Alignment": 1,
+"Globalism": 0.7,
+"Economic Liberalization": 0.5
+},
+"BI21": {
+"Militarism": 0.5,
+"Globalism": -0.6,
+"Regulation": 0.5,
+"Economic Liberalization": -0.4
+},
+"BI22": {
+"Globalism": 0.7,
+"Immigration": 0.4,
+"Economic Liberalization": 0.4
+},
+"BI23": {
+"Modern Russia Alignment": 0.8,
+"Globalism": 0.4,
+"Industrialism": 0.4
+},
+"BI24": {
+"Industrialism": 0.8,
+"Environmentalism": -0.6,
+"Technocratic": 0.4
+},
+"BI25": {
+"Economic Liberalization": 0.8,
+"Traditional Values": -0.6,
+"Industrialism": 0.3
+},
+"BI26": {
+"Technocratic": 1,
+"Clientelism": -0.8,
+"Democratic Norms": 0.4
+},
+"BI27": {
+"Regulation": 0.8,
+"Federal Spending": 0.3,
+"Localism": 0.4
+},
+"BI28": {
+"Democratic Norms": 1,
+"Leadership Interest": -0.6,
+"Judicial Independence": 0.3
+},
+"BI29": {
+"Traditional Values": 1,
+"Religious Traditionalism": 0.5,
+"Liberal Rights": -0.5
+},
+"BI30": {
+"Immigration": 0.7,
+"Ethnic Pluralism": 0.6,
+"Liberal Rights": 0.6,
+"Democratic Norms": 0.3
+},
+"BI51": {
+"Globalism": -0.6,
+"Economic Liberalization": -0.4,
+"Agrarianism": 0.2
+},
+"BI52": {
+"Globalism": 1.0,
+"Economic Liberalization": 0.8,
+"Non-China Asia Alignment": 0.3
+},
+"BI53": {
+"Taxation": -0.7,
+"Economic Liberalization": 0.4,
+"Rural Focus": 0.2,
+"Environmentalism": -0.2
+},
+"BI54": {
+"Democratic Norms": 0.6,
+"Regulation": 0.5,
+"Technocratic": 0.3,
+"Federal Spending": 0.2
+},
+"BI55": {
+"Localism": -0.8,
+"Technocratic": 0.3,
+"Regulation": 0.2
+},
+"BI56": {
+"Traditional Values": 0.8,
+"Religious Traditionalism": 0.4,
+"Localism": -0.4,
+"Federal Spending": -0.2
+},
+"BI57": {
+"Localism": -0.8,
+"Regulation": 0.3,
+"Environmentalism": -0.3,
+"Economic Liberalization": 0.4,
+"Industrialism": 0.2
+},
+"BI58": {
+"Regulation": -0.7,
+"Economic Liberalization": 0.4,
+"Traditional Values": -0.3
+},
+"BI59": {
+"USA Alignment": -0.4,
+"Regulation": 0.4,
+"Globalism": -0.2,
+"Localism": 0.1
+},
+"BI60": {
+"Minority Rights": 0.7,
+"Regulation": 0.3,
+"Liberal Rights": 0.3
+},
+"BI61": {
+"Rural Focus": 0.7,
+"Federal Spending": 0.6,
+"Localism": 0.2
+},
+"BI62": {
+"Agrarianism": 0.4,
+"Environmentalism": -1.0,
+"Economic Liberalization": 0.4,
+"Ainu Enhancement": -0.2
+},
+"BI63": {
+"Regulation": 0.4,
+"Militarism": 0.2,
+"Globalism": -0.4,
+"Localism": 0.2
+},
+"BI64": {
+"Economic Liberalization": 0.7,
+"Globalism": 0.6,
+"Localism": -0.3,
+"Industrialism": 0.1
+},
+"BI65": {
+"Economic Liberalization": 0.7,
+"Agrarianism": -0.4,
+"Rural Focus": -0.2,
+"Localism": -0.2
+},
+"BI66": {
+"Regulation": 0.6,
+"Federal Spending": 0.4,
+"Economic Liberalization": -0.6,
+"Clientelism": 0.2
+},
+"BI67": {
+"Federal Spending": 0.4,
+"Rural Focus": 0.3,
+"Localism": 0.2,
+"Clientelism": 0.2
+},
+"BI68": {
+"Immigration": 0.8,
+"Agrarianism": 0.4,
+"Economic Liberalization": 0.3,
+"Regulation": 0.2
+},
+"BI69": {
+"Environmentalism": 0.8,
+"Federal Spending": 0.4,
+"Localism": 0.3
+},
+"BI70": {
+"Immigration": 0.7,
+"Japan Alignment": 0.6,
+"Ethnic Pluralism": 0.3,
+"Industrialism": 0.2
+},
+"BI71": {
+"Technocratic": 0.5,
+"Rural Focus": 0.3,
+"Federal Spending": 0.2
+},
+"BI72": {
+"Immigration": 0.7,
+"Economic Liberalization": 0.4,
+"Rural Focus": 0.2
+},
+"BI73": {
+"Federal Spending": 0.4,
+"Regulation": 0.5,
+"Minority Rights": 0.2
+},
+"BI74": {
+"Regulation": 0.5,
+"Federal Spending": 0.4,
+"Economic Liberalization": -0.4,
+"Minority Rights": 0.1
+},
+"BI75": {
+"Japan Alignment": -1.0,
+"Unification with Japan Desire": -0.5,
+"Globalism": -0.2
+},
+"BI76": {
+"Japan Alignment": 1.0,
+"Unification with Japan Desire": 0.5,
+"Technocratic": 0.2
+},
+"BI77": {
+"USA Alignment": -1.0,
+"Militarism": -0.3,
+"Regulation": 0.2
+},
+"BI78": {
+"USA Alignment": 1.0,
+"Globalism": 0.4,
+"Economic Liberalization": 0.3
+},
+"BI79": {
+"Globalism": -0.5,
+"Industrialism": 0.2,
+"Environmentalism": 0.2,
+"Economic Liberalization": -0.3
+},
+"BI80": {
+"Globalism": 0.6,
+"Economic Liberalization": 0.3,
+"Immigration": 0.2,
+"Localism": -0.1
+},
+"BI81": {
+"Europe Alignment": -1.0,
+"Globalism": -0.4,
+"Democratic Norms": 0.1
+},
+"BI82": {
+"Europe Alignment": 1.0,
+"Globalism": 0.4,
+"Regulation": 0.3
+},
+"BI83": {
+"China Alignment": -1.0,
+"Economic Liberalization": -0.2,
+"Militarism": 0.2,
+"Industrialism": 0.2
+},
+"BI84": {
+"China Alignment": 1.0,
+"Globalism": 0.4,
+"Economic Liberalization": 0.3
+},
+"BI85": {
+"Non-China Asia Alignment": -0.6,
+"Globalism": -0.5,
+"Regulation": 0.3,
+"Federal Spending": 0.2
+},
+"BI86": {
+"Non-China Asia Alignment": 0.6,
+"Globalism": 0.5,
+"Economic Liberalization": 0.4,
+"Judicial Independence": 0.2
+},
+"TP01": {
+"Environmentalism": -0.5,
+"Rural Focus": 0.6,
+"Agrarianism": 0.3,
+"Localism": 0.2
+},
+"TP06": {
+"Economic Liberalization": 0.6,
+"Clientelism": 0.4,
+"Regulation": -0.4,
+"Environmentalism": -0.2,
+"Democratic Norms": -0.1
+},
+"TP02": {
+"Liberal Rights": 0.3,
+"Localism": 0.2,
+"Regulation": -0.2,
+"Traditional Values": -0.2
+},
+"TP03": {
+"Regulation": 0.3,
+"Industrialism": 0.2,
+"Rural Focus": 0.5,
+"Globalism": -0.4,
+"Economic Liberalization": -0.3
+},
+"TP04": {
+"Post-Industrialism": 0.6,
+"Federal Spending": 0.3,
+"Technocratic": 0.2,
+"Traditional Values": -0.1
+},
+"TP05": {
+"Agrarianism": 0.6,
+"Rural Focus": 0.4,
+"Federal Spending": 0.3,
+"Environmentalism": -0.3
+},
+"TP07": {
+"Agrarianism": 0.7,
+"Rural Focus": 0.4,
+"Federal Spending": 0.4
+},
+"TP08": {
+"Industrialism": 0.6,
+"Economic Liberalization": 0.4,
+"Environmentalism": -0.6,
+"Localism": -0.2,
+"Rural Focus": -0.1
+},
+"TP09": {
+"Federal Spending": 0.3,
+"Environmentalism": -0.4,
+"Rural Focus": 0.3,
+"Clientelism": 0.2
+},
+"TP10": {
+"Localism": -0.4,
+"Regulation": 0.2,
+"Clientelism": -0.3,
+"Traditional Values": -0.3
+},
+"TP11": {
+"Regulation": 0.5,
+"Localism": 0.4,
+"Economic Liberalization": -0.5
+},
+"TP12": {
+"Federal Spending": 0.6,
+"Regulation": 0.2,
+"Minority Rights": 0.1
+},
+"TP13": {
+"Federal Spending": 0.8,
+"Minority Rights": 0.2
+},
+"TP14": {
+"Taxation": -0.6,
+"Traditional Values": 0.2,
+"Economic Liberalization": 0.1
+},
+"TP15": {
+"Industrialism": 0.8,
+"Federal Spending": 0.2,
+"Environmentalism": -0.2,
+"Agrarianism": -0.1
+},
+"TP16": {
+"Religious Traditionalism": 0.7,
+"Traditional Values": 0.4,
+"Federal Spending": 0.3
+},
+"TP17": {
+"Democratic Norms": 0.8,
+"Technocratic": 0.1,
+"Leadership Interest": -0.4
+},
+"TP18": {
+"Rural Focus": 0.6,
+"Federal Spending": 0.5,
+"Post-Industrialism": 0.2
+},
+"TP19": {
+"Environmentalism": 0.6,
+"Regulation": 0.3,
+"Localism": 0.2,
+"Industrialism": -0.3
+},
+"TP20": {
+"Technocratic": 0.5,
+"Post-Industrialism": 0.5,
+"Traditional Values": -0.2,
+"Rural Focus": -0.1
+},
+"TP21": {
+"Regulation": 0.7,
+"Minority Rights": 0.3,
+"Economic Liberalization": -0.2
+},
+"TP22": {
+"Localism": 0.3,
+"Minority Rights": 0.4,
+"Liberal Rights": 0.2,
+"Federal Spending": 0.1
+},
+"TP23": {
+"Economic Liberalization": 0.6,
+"Regulation": -0.4,
+"Traditional Values": -0.1
+},
+"TP24": {
+"Taxation": 0.5,
+"Environmentalism": 0.6,
+"Rural Focus": -0.3,
+"Regulation": 0.2
+},
+"TP25": {
+"Traditional Values": 0.6,
+"Regulation": 0.4,
+"Religious Traditionalism": 0.2,
+"Economic Liberalization": -0.3
+},
+"TP26": {
+"Regulation": -0.7,
+"Economic Liberalization": 0.5,
+"Environmentalism": -0.2
+},
+"TP27": {
+"Federal Spending": 0.6,
+"Localism": 0.3,
+"Rural Focus": 0.4
+},
+"TP28": {
+"Rural Focus": 0.5,
+"Federal Spending": 0.5,
+"Agrarianism": 0.2
+},
+"TP29": {
+"Regulation": 0.3,
+"Localism": 0.5,
+"Federal Spending": 0.3,
+"Traditional Values": 0.2,
+"Economic Liberalization": -0.2
+},
+"TP30": {
+"Federal Spending": 0.8,
+"Localism": 0.2
+},
+"TP31": {
+"Federal Spending": 0.4,
+"Rural Focus": 0.4,
+"Agrarianism": 0.3,
+"Clientelism": 0.2
+},
+"TP32": {
+"Federal Spending": 0.7,
+"Regulation": 0.3,
+"Environmentalism": 0.2
+},
+"TP33": {
+"Environmentalism": 0.8,
+"Regulation": 0.4,
+"Agrarianism": -0.1
+},
+"TP34": {
+"Federal Spending": 0.4,
+"Clientelism": 0.3,
+"Post-Industrialism": 0.1
+},
+"TP35": {
+"Industrialism": 0.6,
+"Agrarianism": -0.5,
+"Economic Liberalization": 0.3,
+"Technocratic": 0.1,
+"Localism": -0.1
+},
+"TP36": {
+"Localism": 0.3,
+"Federal Spending": 0.3,
+"Minority Rights": 0.2,
+"Environmentalism": 0.1
+},
+"TP37": {
+"Post-Industrialism": 0.5,
+"Industrialism": 0.3,
+"Federal Spending": 0.2,
+"Technocratic": 0.2,
+"Economic Liberalization": 0.2
+},
+"TP38": {
+"Federal Spending": 0.4,
+"Regulation": 0.3,
+"Industrialism": 0.4,
+"Economic Liberalization": -0.2
+},
+"TP39": {
+"Regulation": -0.5,
+"Economic Liberalization": 0.3,
+"Liberal Rights": 0.3,
+"Traditional Values": -0.3
+},
+"TP40": {
+"Taxation": -0.6,
+"Environmentalism": -0.4,
+"Rural Focus": 0.3
+},
+"TP41": {
+"Federal Spending": 0.6,
+"Rural Focus": 0.3,
+"Agrarianism": 0.2
+},
+"TP42": {
+"Regulation": 0.7,
+"Economic Liberalization": -0.3,
+"Minority Rights": 0.2
+},
+"TP43": {
+"Federal Spending": 0.6,
+"Rural Focus": 0.6,
+"Localism": 0.2
+},
+"TP44": {
+"Federal Spending": 0.4,
+"Rural Focus": 0.4,
+"Localism": 0.2
+},
+"TP45": {
+"Industrialism": 0.6,
+"Environmentalism": -0.6,
+"Localism": -0.4,
+"Technocratic": 0.3
+},
+"TP46": {
+"Economic Liberalization": 0.6,
+"Clientelism": 0.4,
+"Religious Traditionalism": -0.5,
+"Traditional Values": -0.2,
+"Environmentalism": -0.3
+},
+"TP47": {
+"Environmentalism": 0.4,
+"Economic Liberalization": 0.3,
+"Industrialism": 0.1,
+"Technocratic": 0.2,
+"Post-Industrialism": 0.3
+},
+"TP48": {
+"Federal Spending": 0.6,
+"Industrialism": 0.2,
+"Technocratic": 0.2
+},
+"TP49": {
+"Industrialism": 0.6,
+"Environmentalism": -0.7,
+"Technocratic": 0.2
+},
+"TP50": {
+"Rural Focus": 0.3,
+"Environmentalism": -0.7,
+"Economic Liberalization": 0.3,
+"Agrarianism": 0.2
+},
+"TP51": {
+"Federal Spending": 0.5,
+"Regulation": 0.3,
+"Immigration": 0.2,
+"Minority Rights": 0.1
+},
+"TP52": {
+"Federal Spending": 0.9,
+"Technocratic": 0.1
+},
+"TP53": {
+"Immigration": 0.7,
+"Japan Alignment": 0.6,
+"Ethnic Pluralism": 0.3,
+"Industrialism": 0.2
+},
+"TP54": {
+"Federal Spending": 0.6,
+"Minority Rights": 0.3,
+"Rural Focus": 0.3
+},
+"TP55": {
+"Environmentalism": 0.5,
+"Regulation": 0.2,
+"Localism": 0.3,
+"Rural Focus": 0.2
+},
+"TP56": {
+"Environmentalism": 0.6,
+"Federal Spending": 0.4,
+"Rural Focus": 0.3
+},
+"TP57": {
+"Federal Spending": 0.5,
+"Rural Focus": 0.4,
+"Gender Equality": 0.1
+},
+"TP58": {
+"Localism": 0.4,
+"Environmentalism": 0.2,
+"Federal Spending": 0.3,
+"Regulation": 0.1
+},
+"TP59": {
+"Federal Spending": 0.5,
+"Gender Equality": 0.6,
+"Regulation": 0.2
+},
+"TP60": {
+"Federal Spending": 0.5,
+"Regulation": 0.4,
+"Minority Rights": 0.1
+},
+"TP61": {
+"Federal Spending": 0.4,
+"Traditional Values": 0.2,
+"Industrialism": 0.2,
+"Localism": 0.2,
+"Clientelism": 0.2
+},
+"TP62": {
+"Agrarianism": 0.7,
+"Rural Focus": 0.4,
+"Federal Spending": 0.2,
+"Immigration": 0.1
+},
+"TP63": {
+"Agrarianism": 0.7,
+"Taxation": -0.3,
+"Federal Spending": 0.3,
+"Rural Focus": 0.3
+},
+"TP64": {
+"Agrarianism": 0.6,
+"Localism": 0.5,
+"Regulation": 0.2,
+"Federal Spending": 0.2
+},
+"TP65": {
+"Agrarianism": 0.6,
+"Federal Spending": 0.5,
+"Rural Focus": 0.2
+},
+"TP66": {
+"Rural Focus": 0.4,
+"Localism": 0.4,
+"Regulation": 0.2
+},
+"TP67": {
+"Ainu Enhancement": 0.8,
+"Ethnic Pluralism": 0.4,
+"Minority Rights": 0.2,
+"Localism": 0.3
+},
+"TP68": {
+"Ainu Enhancement": 0.6,
+"Ethnic Pluralism": 0.3,
+"Environmentalism": 0.3,
+"Federal Spending": 0.2
+},
+"TP69": {
+"Ainu Enhancement": 0.6,
+"Ethnic Pluralism": 0.3,
+"Regulation": 0.4,
+"Traditional Values": 0.2
+},
+"TP70": {
+"Ainu Enhancement": 0.7,
+"Ethnic Pluralism": 0.4,
+"Federal Spending": 0.3
+},
+"TP88": {
+"USA Alignment": 1.0,
+"Militarism": 0.4,
+"Judicial Independence": 0.2
+},
+"TP89": {
+"USA Alignment": 0.8,
+"China Alignment": -0.5,
+"Post-Industrialism": 0.3,
+"Globalism": 0.2
+},
+"TP90": {
+"USA Alignment": 0.7,
+"Regulation": -0.3,
+"Globalism": 0.4
+},
+"TP93": {
+"Globalism": 0.3,
+"Minority Rights": 0.3,
+"Regulation": 0.2,
+"Environmentalism": 0.3
+},
+"TP94": {
+"China Alignment": -0.6,
+"Federal Spending": 0.4,
+"Globalism": 0.2
+},
+"TP95": {
+"Democratic Norms": 0.6,
+"Regulation": 0.5,
+"Clientelism": -0.1
+},
+"TP98": {
+"Agrarianism": 0.5,
+"Localism": 0.4,
+"Regulation": 0.3,
+"Traditional Values": 0.2
+},
+"TP99": {
+"Localism": 0.3,
+"Federal Spending": 0.3,
+"Minority Rights": 0.2,
+"Democratic Norms": 0.2
+},
+"TP100": {
+"Europe Alignment": 0.6,
+"Post-Industrialism": 0.4,
+"Federal Spending": 0.3,
+"Globalism": 0.2
+},
+"TP103": {
+"China Alignment": 0.8,
+"Globalism": 0.3,
+"Industrialism": 0.3,
+"Environmentalism": -0.2
+},
+"TP104": {
+"China Alignment": 0.4,
+"Globalism": 0.4,
+"Economic Liberalization": 0.4,
+"USA Alignment": -0.3
+},
+"TP105": {
+"China Alignment": 0.3,
+"Globalism": 0.2,
+"Rural Focus": 0.3,
+"Agrarianism": 0.2,
+"Militarism": -0.4,
+"Regulation": 0.2
+},
+"TP108": {
+"Judicial Independence": 0.6,
+"Democratic Norms": 0.4,
+"Leadership Interest": -0.3,
+"Civil Liberties": 0.1
+},
+"TP109": {
+"Non-China Asia Alignment": 0.5,
+"Globalism": 0.5,
+"Economic Liberalization": 0.5,
+"Regulation": -0.2
+},
+"TP110": {
+"Non-China Asia Alignment": 0.5,
+"Globalism": 0.4,
+"Federal Spending": 0.2,
+"Post-Industrialism": 0.3
+},
+"TP71": {
+"Unification with Japan Desire": 1.0,
+"Japan Alignment": 0.6
+},
+"TP72": {
+"Japan Alignment": 0.7,
+"Unification with Japan Desire": 0.3,
+"Judicial Independence": -0.4,
+"Globalism": 0.2
+},
+"TP73": {
+"Japan Alignment": 0.6,
+"Traditional Values": 0.3,
+"Ethnic Pluralism": -0.5,
+"Ainu Enhancement": -0.3
+},
+"TP74": {
+"Japan Alignment": 0.5,
+"Civil Liberties": -0.7
+},
+"TP75": {
+"Japan Alignment": 0.5,
+"Democratic Norms": 0.4,
+"Regulation": 0.3
+},
+"TP76": {
+"Japan Alignment": 0.6,
+"Globalism": 0.2,
+"Minority Rights": 0.3,
+"Liberal Rights": 0.2
+},
+"TP77": {
+"Japan Alignment": 0.7,
+"Globalism": 0.2,
+"Technocratic": 0.1
+},
+"TP78": {
+"Japan Alignment": 0.6,
+"Militarism": -0.3,
+"Globalism": 0.2
+},
+"TP79": {
+"Japan Alignment": 0.7,
+"Globalism": 0.1,
+"Unification with Japan Desire": 0.2
+},
+"TP80": {
+"Japan Alignment": 0.6,
+"Globalism": 0.4,
+"Economic Liberalization": 0.4,
+"Agrarianism": -0.2
+},
+"TP81": {
+"Japan Alignment": 0.6,
+"Agrarianism": 0.4,
+"Rural Focus": 0.1
+},
+"TP82": {
+"Economic Liberalization": 0.4,
+"Federal Spending": -0.4,
+"Rural Focus": 0.2,
+"Japan Alignment": 0.2
+},
+"TP83": {
+"Democratic Norms": 0.6,
+"Leadership Interest": -0.4,
+"Japan Alignment": 0.3
+},
+"TP84": {
+"Democratic Norms": 0.6,
+"Regulation": 0.3,
+"Leadership Interest": -0.3,
+"Japan Alignment": 0.2
+},
+"TP85": {
+"Regulation": 0.4,
+"Japan Alignment": 0.4,
+"Religious Traditionalism": -0.4,
+"Democratic Norms": 0.2
+},
+"TP86": {
+"Japan Alignment": -1.0,
+"Unification with Japan Desire": -0.5,
+"Globalism": -0.2
+},
+"TP87": {
+"Japan Alignment": 1.0,
+"Unification with Japan Desire": 0.5,
+"Technocratic": 0.2
+},
+"TP91": {
+"USA Alignment": -1.0,
+"Militarism": -0.3,
+"Regulation": 0.2
+},
+"TP92": {
+"USA Alignment": 1.0,
+"Globalism": 0.4,
+"Economic Liberalization": 0.3
+},
+"TP96": {
+"Globalism": -0.5,
+"Industrialism": 0.2,
+"Environmentalism": 0.2,
+"Economic Liberalization": -0.3
+},
+"TP97": {
+"Globalism": 0.6,
+"Economic Liberalization": 0.3,
+"Immigration": 0.2
+},
+"TP101": {
+"Europe Alignment": -1.0,
+"Globalism": -0.4
+},
+"TP102": {
+"Europe Alignment": 1.0,
+"Globalism": 0.4,
+"Regulation": 0.3
+},
+"TP106": {
+"China Alignment": -1.0,
+"Economic Liberalization": -0.2,
+"Militarism": 0.2,
+"Industrialism": 0.2
+},
+"TP107": {
+"China Alignment": 1.0,
+"Globalism": 0.4,
+"Economic Liberalization": 0.3
+},
+"TP111": {
+"Non-China Asia Alignment": -0.6,
+"Globalism": -0.5,
+"Regulation": 0.3,
+"Federal Spending": 0.2
+},
+"TP112": {
+"Non-China Asia Alignment": 0.6,
+"Globalism": 0.5,
+"Economic Liberalization": 0.4,
+"Judicial Independence": 0.2
+},
+"TP113": {
+"Militarism": 0.6,
+"Regulation": 0.3,
+"Rural Focus": 0.3,
+"Agrarianism": 0.3,
+"Globalism": -0.3
+},
+"TP114": {
+"Japan Alignment": 0.7,
+"USA Alignment": -0.4,
+"Unification with Japan Desire": 0.3
+},
+"BI31": {
+"Environmentalism": 1,
+"Industrialism": -0.5,
+"Rural Focus": -0.3,
+"Regulation": 0.5
+},
+"BI32": {
+"Federal Spending": 1,
+"Rural Focus": 1,
+"Localism": 0.3
+},
+"BI33": {
+"Civil Liberties": -1,
+"Technocratic": 0.7,
+"Regulation": 0.3
+},
+"BI34": {
+"Democratic Norms": 1,
+"Civil Liberties": 0.5,
+"Leadership Interest": -0.5
+},
+"BI35": {
+"Clientelism": -1,
+"Democratic Norms": 0.5,
+"Leadership Interest": -0.3
+},
+"BI36": {
+"Taxation": -1,
+"Economic Liberalization": 0.7,
+"Federal Spending": -0.3
+},
+"BI37": {
+"Environmentalism": 1,
+"Taxation": 0.7,
+"Regulation": 0.5,
+"Industrialism": -0.5
+},
+"BI38": {
+"Rural Focus": 0.7,
+"Regulation": 0.5,
+"Localism": 0.3,
+"Environmentalism": 0.3
+},
+"BI39": {
+"Militarism": 1,
+"Industrialism": 0.8,
+"Federal Spending": 0.5
+},
+"BI40": {
+"Democratic Norms": 0.7,
+"Judicial Independence": 0.3,
+"Leadership Interest": 0.3
+},
+"BI41": {
+"Japan Alignment": 1,
+"Unification with Japan Desire": 0.5,
+"Globalism": 0.5
+},
+"BI42": {
+"Non-China Asia Alignment": 1,
+"Industrialism": 0.5,
+"Globalism": 0.5
+},
+"BI43": {
+"China Alignment": 1,
+"Economic Liberalization": 0.6,
+"Globalism": 0.6,
+"USA Alignment": -0.3
+},
+"BI44": {
+"Agrarianism": 1,
+"Rural Focus": 0.6,
+"Federal Spending": 0.5,
+"Post-Industrialism": -0.2
+},
+"BI45": {
+"Post-Industrialism": 0.8,
+"Technocratic": 0.5,
+"Federal Spending": 0.6,
+"Liberal Rights": 0.3
+},
+"BI46": {
+"Minority Rights": 1,
+"Gender Equality": 0.8,
+"Ethnic Pluralism": 0.5,
+"Regulation": 0.5
+},
+"BI47": {
+"Gender Equality": 0.7,
+"Federal Spending": 0.7,
+"Regulation": 0.4,
+"Traditional Values": -0.3
+},
+"BI48": {
+"Civil Liberties": -1,
+"Militarism": 0.2,
+"Technocratic": 0.4,
+"Traditional Values": 0.2
+},
+"BI49": {
+"Localism": -1,
+"Technocratic": 0.7,
+"Federal Spending": -0.3
+},
+"BI50": {
+"Democratic Norms": 0.6,
+"Leadership Interest": -0.8
+}
+}
+}

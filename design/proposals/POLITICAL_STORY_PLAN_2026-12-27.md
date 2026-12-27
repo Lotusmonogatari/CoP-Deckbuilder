@@ -210,3 +210,26 @@ Nine parties: the Heritage split (6, 4 and 4), three members crossing from Keiza
 - **The new parties alone**, before any seat changes hands, move 14 bills and lift the bills that pass alone from 35 to 47.
 - **Swaying small parties matters.** With today's resistance for the three small new parties, a Frontier Party player can decide 61 bills; with at least one seat each, 72.
 - **Twenty changed seats** with shared candidates give almost the same picture (20 bills change sides under Cameron's steps, 14 to 26).
+
+## 10. The new parties' own values (2026-12-27)
+
+Cameron sent values for all twenty parties (`design/reference/party_values_all.tsv`). They replace the borrowed votes of rules 5 and 6 and the random votes of Yezo Vitality: every bill and topic has policy tags, and a party's side is its values times the tags, the method the first 50 bills were built with. On the six parties of today it gives the approved side 62% of the time and the opposite side 5%. The drafted sides are in `design/review/NEW_PARTY_SIDES_2026-12-27.xlsx` for Cameron to change; the tags are in `design/reference/bill_topic_tags.json`.
+
+| Party | Bills: for, neutral, against | Topics: for, neutral, against |
+|---|---|---|
+| First Heritage Alliance | 46, 8, 44 | 50, 12, 52 |
+| Democracy Reform Club | 45, 39, 14 | 54, 52, 8 |
+| Yezo Vitality | 65, 14, 19 | 79, 20, 15 |
+
+The same 1,000 elections as in section 9, with these sides:
+
+| Rule | Bills that change sides | Pass if the player does nothing (35 today) | A Frontier Party player can decide (61 today) | Bills whose result depends on who wins |
+|---|---|---|---|---|
+| In proportion, no limit | 20 (16 to 24) | 50 (47 to 55) | 71 (63 to 77) | 24 |
+| **Cameron's steps for new seats, lost seats in proportion, no limit** | 22 (16 to 26) | 53 (47 to 59) | 69 (60 to 76) | 29 |
+| 10% limit, Cameron's rule only | 29 (23 to 33) | 62 (56 to 66) | 72 (60 to 78) | 32 |
+| 10% limit, proportions only | 32 (28 to 35) | 65 (60 to 68) | 73 (66 to 78) | 16 |
+| 10% limit, both rules | 31 (27 to 34) | 64 (60 to 68) | 72 (63 to 78) | 16 |
+| 25% limit, both rules | 25 (21 to 29) | 58 (53 to 62) | 72 (64 to 78) | 24 |
+
+Before any seat changes hands, the new parties and the three who crossed over move 16 bills, and 49 pass alone.
