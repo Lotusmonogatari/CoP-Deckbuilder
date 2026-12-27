@@ -599,6 +599,8 @@ func _apply_effect(effect: Dictionary) -> Dictionary:
 		gaffe *= _gaffe_multiplier()
 	state.gaffe = maxi(state.gaffe + gaffe, 0)
 	applied["gaffe"] = state.gaffe - before_gaffe
+	if gaffe > 0:
+		state.gaffe_added_this_turn = true
 
 	applied["drawn"] = _draw(int(effect.get("draw", 0)))
 
@@ -664,6 +666,10 @@ func end_turn() -> Dictionary:
 	if passed:
 		_pass_penalty()
 
+	# A clean turn cools the gaffe meter, before the opponent answers.
+	var cooled := cool_off_due()
+	state.gaffe -= cooled
+
 	_discard_rest_of_hand()
 
 	# Step 5: the opponent acts — if there is one. In a press conference the
@@ -709,6 +715,7 @@ func end_turn() -> Dictionary:
 	return {
 		"ok": true,
 		"passed": passed,
+		"cooled_off": cooled,
 		"intent": intent,
 		"opponent": opponent_result,
 		"bout_won": bout_won,
@@ -718,6 +725,14 @@ func end_turn() -> Dictionary:
 		"moderator_ignored": ignored,
 		"threshold": state.bar.threshold if state.bar != null else 0,
 	}
+
+
+## How far the gaffe meter drops if the turn ended now (Cool Off, 2026-12-27, Cameron). A clean turn is one with at least one card played and
+## none that added a gaffe; passing does not cool. Never more than is on the meter. The amount is a Balance row, and 0 turns the rule off.
+func cool_off_due() -> int:
+	if state.is_over() or state.cards_played_this_turn == 0 or state.gaffe_added_this_turn:
+		return 0
+	return clampi(Levers.whole("cool_off_per_clean_turn"), 0, state.gaffe)
 
 
 ## Step 4: the rest of the hand goes, unless the switch says otherwise.
@@ -752,6 +767,7 @@ func _clear_turn_counters() -> void:
 	state.next_card_discount = 0
 	state.next_intent_revealed = false
 	state.cards_played_this_turn = 0
+	state.gaffe_added_this_turn = false
 	state.items_used_this_turn = {}
 	state.questions_answered_this_turn = 0
 
@@ -1629,7 +1645,7 @@ func _grade_of(card: Dictionary, question: Dictionary) -> String:
 const CHECKPOINT_FIELDS := [
 	"deck", "hand", "discard", "turn", "energy", "energy_max", "block",
 	"opponent_block", "next_card_bonus", "next_card_discount",
-	"cards_played_this_turn", "questions_answered_this_turn",
+	"cards_played_this_turn", "gaffe_added_this_turn", "questions_answered_this_turn",
 	"items_used_this_turn", "turn_limit_bonus", "gaffe", "opponent_gaffe",
 	"next_intent_revealed", "question_index", "declined_questions",
 	"weak_answers", "pleased_boosters", "displeased_boosters",
@@ -1869,6 +1885,7 @@ func _reset_for_new_bout() -> void:
 	# A fresh bout is a fresh turn: what was played against the last opponent
 	# must not hide a pass against this one.
 	state.cards_played_this_turn = 0
+	state.gaffe_added_this_turn = false
 	state.items_used_this_turn = {}
 	state.questions_answered_this_turn = 0
 

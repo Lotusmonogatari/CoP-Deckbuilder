@@ -537,7 +537,7 @@ stands in for every expression.
 | C62.png | Lose the Evidence | ✓ |
 | C64.png | The Full Audit | ✓ |
 | C66.png | No Quarter | ✓ |
-| C68.png | Words from the Soul | ✓ |
+| C68.png | Let Your Voice Break | ✓ |
 | C70.png | Back-Room Bargain | ✓ |
 | C71.png | Word Kept | ✓ |
 | C72.png | Word Kept | ✓ |

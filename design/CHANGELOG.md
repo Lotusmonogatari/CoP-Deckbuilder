@@ -5069,3 +5069,13 @@ The smallest version that shows it, for test builds only. A fifth test start, "N
 Every line before and after, and a verdict on each of the 100 ideas, is in `design/review/CASEWORK_AND_IDEAS_2026-12-27.xlsx`. None of the 100 ideas is built.
 
 **Fix.** Niamh Gallagher (CA52, a tourist) was listed as "on stage today" at the Sapporo Stage beside Akahime (VEN05), and Watch the Performance could pick the tourist. The code took anyone with days and months at the Stage for a performer. Now only the VEN people perform; Niamh is in the audience and can still be overheard.
+
+## Cards, first batch: Cool Off, six repairs, and opponents tuned to match (2026-12-27, Cameron)
+
+- **Cool Off.** A turn with at least one card played, and none that adds a gaffe, lowers the gaffe meter by 1 when it ends. The End turn button says so before, a notice after, and How to Play explains it (HT10).
+- **Six cards:** C01 gains 5 (was 4); C03 costs 2 (was 3); C11 costs 0 (was 1); C12 also gains 1; C52 and C54 no longer add a gaffe.
+- **Seven cards** (C09, C18, C30, C38, C47, C48, C51) pay their audience bonus from 30% of the arena, not 50%.
+- **Fifteen cards** no longer name an audience they never used. A test keeps it so.
+- **C68 is Let Your Voice Break** (was Words from the Soul).
+- **Opponents** attack and gain 2 more in every tier: one Balance row, Opponent Move Bonus. The opening deck wins 82% of the bot's fights (80% before the batch), and gaffe-heavy decks win far more than they did.
+- **Not done, at Cameron's word:** the seven trims, any change to attack cards, and The Law You Carried. Answer the Accusation is an outline only (`design/proposals/ANSWER_THE_ACCUSATION_2026-12-27.md`). The measurements are in `design/review/CARD_REVIEW_2026-12-27.md`.

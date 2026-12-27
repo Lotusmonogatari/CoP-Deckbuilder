@@ -1,6 +1,6 @@
 # Card mechanics: the panel's proposals, tested (2026-12-27)
 
-A draft for Cameron. **No card or rule has changed.** Sources: `CoP_Card_Panel_Report.md` and `CoP_Card_Panel_Review.xlsx`. The earlier look is in `HELD_DOCUMENTS_2026-12-27.md`.
+Tested before any card changed; **section 7 says what was then approved and built.** Sources: `CoP_Card_Panel_Report.md` and `CoP_Card_Panel_Review.xlsx`. The earlier look is in `HELD_DOCUMENTS_2026-12-27.md`.
 
 ## Executive summary
 
@@ -118,3 +118,59 @@ Points added to or taken from the opening deck's win rate by three copies, with 
 2. What an attack should be worth: leave it, let attack cards win over a few people too, or move points on the six weak cards only.
 3. Skip the seven trims.
 4. Whether to outline The Law You Carried next.
+
+## 7. What was built (2026-12-27, Cameron's answers)
+
+| Question | Answer |
+|---|---|
+| First batch | Build it, without the trims |
+| Attacks | Leave them alone. The six cards that stay weak stay as they are |
+| Answer the Accusation | Outline a redesign: `design/proposals/ANSWER_THE_ACCUSATION_2026-12-27.md` |
+| The Law You Carried | No. The Word Kept cards already do this |
+
+**Tuning the opponents.** The batch alone took the opening deck from 79% to 92% of fights won. Tried on the same 300 fights:
+
+| Change to the opponents | Opening deck | Tier 2 deck | Divisive and Duplicitous |
+|---|---|---|---|
+| None | 92 | 85 | 37 |
+| Start with 4 more support | 91 | 83 | 35 |
+| Attacks and gains 1 bigger | 85 | 83 | 34 |
+| **Attacks and gains 2 bigger (built)** | **82** | **78** | **31** |
+| The player starts 5 lower | 85 | 78 | 34 |
+| One turn fewer | 87 | 80 | 35 |
+
+**Checked on 480 other fights**, before and after everything:
+
+| Deck | Before | After |
+|---|---|---|
+| Opening deck | 80 | 82 |
+| Earnest and Appeal | 92 | 92 |
+| All Tier 2 | 62 | 73 |
+| Emotional and Duplicitous | 38 | 77 |
+| Data Driven and Divisive | 59 | 56 |
+| Divisive and Duplicitous | 16 | 31 |
+| All Tier 2, in Tier 2 rooms (240 fights) | 40 | 51 |
+| Leftover gaffes per fight, opening deck | 3.3 | 2.6 |
+
+Data Driven and Divisive is the one pair that gained nothing: its trouble is attack, not gaffes. The bonus is one Balance row, **Opponent Move Bonus**.
+
+## 8. Do the suits have an identity?
+
+Measured over the 70 cards with the batch in. Points are per energy spent.
+
+| Suit | Gain | Attack | Guard | Cards that add a gaffe | Identity |
+|---|---|---|---|---|---|
+| Earnest | 1.9 | 0.2 | 0.2 | 0 of 9 | Clear: steady, lowers gaffes, rewards a clean record |
+| Emotional | 3.2 | 0.3 | 0 | 8 of 13 | Half: the biggest gains, no trick of its own |
+| Appeal | 2.3 | 0.3 | 0 | 0 of 9 | Weak: a smaller, safer Emotional with three set-up cards. Its strength is the rooms (1.22 on average) |
+| Data Driven | 0.4 | 2.7 | 0.1 | 0 of 13 | Strong: tears down cleanly, cuts through Guard |
+| Divisive | 0.9 | 2.9 | 0 | 10 of 13 | Strong, but close to Data Driven with a gaffe price |
+| Duplicitous | 2.9 | 0.5 | 1.3 | 11 of 13 | Strong: Guard and gains, paid for in gaffes |
+
+**Ideas that use only effects the game already has (not approved, not tested):**
+
+| Suit | Idea |
+|---|---|
+| Appeal | The set-up suit: two or three plain gain cards also help the next card, as Work the Crowd First does |
+| Emotional | The comeback suit: two or three cards gain more while you are behind, as one does now |
+| Divisive | The crowd suit: it already has five cards that grow with an audience. Lean on that so it differs from Data Driven |
