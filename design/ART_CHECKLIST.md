@@ -16,10 +16,10 @@ stands in for every expression.
 | Area characters (open-world people: VEN = one venue, CA = Capital Area, CB = Capitol interior, DI = District) | 305 / 305 |
 | Organisation icons | 32 / 32 |
 | Audience icons (Boosters panel) | 5 / 5 |
-| Country icons | 0 / 6 |
+| Country icons | 6 / 6 |
 | Party icons | 6 / 6 |
 | Shop item icons | 49 / 61 |
-| Cosmetic package icons | 9 / 9 |
+| Cosmetic package icons | 15 / 15 |
 | Venue backgrounds | 43 / 44 |
 | Offices abroad | 0 / 6 |
 | Venue activity icons | 59 / 59 |
@@ -964,12 +964,12 @@ stands in for every expression.
 
 | File | For | Drawn |
 |---|---|---|
-| BR01.png | Japan | ☐ |
-| BR02.png | USA | ☐ |
-| BR03.png | Peru | ☐ |
-| BR04.png | Italy | ☐ |
-| BR05.png | China | ☐ |
-| BR06.png | Singapore | ☐ |
+| BR01.png | Japan | ✓ |
+| BR02.png | USA | ✓ |
+| BR03.png | Peru | ✓ |
+| BR04.png | Italy | ✓ |
+| BR05.png | China | ✓ |
+| BR06.png | Singapore | ✓ |
 
 ## Party icons — `assets/icons/`
 
@@ -1061,6 +1061,12 @@ stands in for every expression.
 | CP07.png | Broadcast | ✓ |
 | CP08.png | Woodblock | ✓ |
 | CP09.png | Yezo Office | ✓ |
+| CP10.png | Tokyo | ✓ |
+| CP11.png | Washington, D.C. | ✓ |
+| CP12.png | Lima | ✓ |
+| CP13.png | Rome | ✓ |
+| CP14.png | Beijing | ✓ |
+| CP15.png | Singapore | ✓ |
 
 ## Venue backgrounds — `assets/backgrounds/`
 

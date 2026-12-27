@@ -15,9 +15,9 @@ Read from the data and the folders on disk. The opponents are in `op_art_priorit
 | 7 | The "defeated" face of the four protagonists | 4 | Their "damaged" face |
 | 7b | Portraits of the 20 rivals (`RV01_neutral.png` to `RV20_neutral.png`, in `assets/characters/`) | 20 | A green box with the file name, in the debate |
 | 7c | Icons for the street supplies (tissues, posters, hand warmers, megaphone) | 4 | Simple icons Claude drew |
-| 7d | Icons for the six countries (`BR01.png` to `BR06.png`) | 6 | A blue square with the country's name |
+| 7d | ~~Icons for the six countries~~ | Done | In the game since 2026-12-27 |
 | 7e | ~~Icons for the six parties~~ | Done | In the game since 2026-12-27 |
-| | **Needed** | **46** | |
+| | **Needed** | **40** | |
 | Optional | Paintings of Sapporo behind Step out in each city's look (`CITY_TOKYO_HOME.png` and so on, 1080 × 2337; Beijing has four, one a season) | 9 | Drawn by Claude and in the game; a painted file of the same name replaces one |
 | Optional | Icons for the six cities' looks (`CP10.png` to `CP15.png`, 512 × 512) | 6 | Cut from each city's own drawing and in the game |
 | 8 | Pictures for events that have none | up to 64 | The event shows without a picture |
@@ -129,16 +129,16 @@ Folder `assets/characters/protagonists/`, whole figure, transparent, like their 
 
 ## 7d. Country icons
 
-Folder `assets/icons/`, square, 1024 x 1024, transparent, in the look of the organization icons. One famous building for each country (Cameron, 2026-12-26); the building is a suggestion. The icon is shown small with a number over it, so a bold outline reads best.
+**Done (2026-12-27).** Cameron drew an animal or emblem for each country in place of the famous buildings first asked for.
 
-| File | Country | Suggested building |
+| File | Country | Drawing |
 |---|---|---|
-| BR01.png | Japan | Tokyo Tower |
-| BR02.png | USA | The U.S. Capitol |
-| BR03.png | Peru | Machu Picchu |
-| BR04.png | Italy | The Colosseum |
-| BR05.png | China | The Temple of Heaven |
-| BR06.png | Singapore | Marina Bay Sands |
+| BR01.png | Japan | Crane |
+| BR02.png | USA | Eagle |
+| BR03.png | Peru | Vicuña |
+| BR04.png | Italy | Wolf |
+| BR05.png | China | Panda |
+| BR06.png | Singapore | Merlion |
 
 ## 7e. Party icons
 

@@ -4984,3 +4984,7 @@ The other five cities of "City looks abroad", built like Tokyo: the same facts, 
 - **At home it reads as home:** no city name, no Fly Home, home places on the map, every home place name in the sign fonts, and the usual corridor between arenas. Words keep clear of the glowing or heavy edges of buttons, and a party name that falls to a second line loses its leading dot.
 - **Battle view:** Administration, Display, has a button between Close up and Full view. It works in all nine looks, at home and abroad, and is remembered on the device. Until it is pressed the cities' looks use close up and the other three full view, as before.
 - **Fixed on the way:** the two-finger hold that changes the look now says the look's name (it was blank).
+
+## The six country icons (2026-12-27, Cameron)
+
+- Cameron's drawings `BR01.png` to `BR06.png` replace the blue squares wherever a country's alignment is shown: a crane for Japan, an eagle for the USA, a vicuña for Peru, a wolf for Italy, a panda for China and the Merlion for Singapore. They take the place of the famous buildings first planned. Forty pictures are left on the list of what is needed (`design/review/ART_NEEDED_2026-12-26.md`).
