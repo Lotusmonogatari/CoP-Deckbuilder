@@ -255,3 +255,21 @@ Turns are counted over 240 fights with the opening deck, and with decks of seven
 - **Size.** A condition that is on a quarter of the time is worth a quarter of its bonus: +4 adds about 1 a play. Such a card starts about 1 below a plain one.
 - **Appeal keeps its three set-up cards** (C11, C12, C36) as a second trick.
 - **Press and Boosters belong to no suit.** The few cards that use them would be breakers. The Boosters card (C24) almost never gets its full bonus.
+
+## 12. The draft of all 70 cards (2026-12-27; nothing built)
+
+Cameron approved the signatures in section 11, with fewer breakers. The draft is `CARD_DRAFT_2026-12-27.xlsx`: every card with its picture, today's text, the draft, yellow cells to edit, and its test. Nine cards are breakers.
+
+| Deck with seven cards of the suit | Fights won, today | Draft | Press Conference, today | Draft |
+|---|---|---|---|---|
+| Earnest | 81 | 85 | 72 | 70 |
+| Appeal | 88 | 88 | 82 | 74 |
+| Data Driven | 71 | 84 | 27 | 37 |
+| Divisive | 54 | 78 | 26 | 62 |
+| Duplicitous | 76 | 77 | 49 | 30 |
+| Emotional | 84 | 91 | 92 | 77 |
+| Opening deck | 82 | 89 | | |
+
+- **Still open:** Duplicitous is the weakest suit, and its Guard-cutting cards score lowest. The game gets easier, and raising every opponent by 1 more brings the opening deck back to 82% but makes the Press Conference much harder. Leftover gaffes fall from 2.6 to 1.7 a fight.
+- **New code:** one effect, an attack that grows when the gaffe meter is 0.
+- **A card's bonus is not multiplied by the room**, so a signature pays in full where the suit is weak.
