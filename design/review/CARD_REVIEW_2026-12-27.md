@@ -1,0 +1,120 @@
+# Card mechanics: the panel's proposals, tested (2026-12-27)
+
+A draft for Cameron. **No card or rule has changed.** Sources: `CoP_Card_Panel_Report.md` and `CoP_Card_Panel_Review.xlsx`. The earlier look is in `HELD_DOCUMENTS_2026-12-27.md`.
+
+## Executive summary
+
+| Question | Answer |
+|---|---|
+| Is the panel right about what is wrong? | Partly. Gaffes do hold decks down. It missed the larger cause: **a point taken from the opponent is worth much less than a point gained** |
+| Is Cool off a good rule? | **Yes.** It helps gaffe decks and leaves clean ones alone |
+| Do the card repairs work? | **Six of twelve do** (C01, C03, C11, C12, C52, C54). The other six stay bad cards |
+| Do the seven trims matter? | **No.** Players would notice the cuts, and the results barely move |
+| Is "Answer the Accusation" ready to build? | **No.** As written, a mixed deck clears a Rumor! free about nine times in ten |
+
+## How it was tested
+
+The game's own engine, 300 fights for each line, drawn from the 786 card fights in live levels. Each comparison uses the same decks, opponents, and dice. A card was tested with **three copies** in the opening deck, so one copy moves results by about a third as much. The key results were repeated with a second test player that values attack less, and they held.
+
+**Limits:** the player is a simple bot, the opponents are the usual ones without the late-level bonuses, and a gap under about 5 points may be chance. The bot judges draw and "next card" effects poorly, so C11 and C12 are less certain.
+
+## 1. The cause the panel missed
+
+| Same card, same cost (C17, 1 energy) | Fights won |
+|---|---|
+| As it is: Opponent −3 | 68% |
+| If it read: Gain 3 | 87% |
+
+- In every shared-pool arena except the committees, there are enough undecided people to win on gains alone. Taking support from the opponent mostly frees people you do not need.
+- In 78 of the 786 fights (press conferences), it does nothing at all.
+- Divisive puts 77% of its points into attack, and Data Driven 88%. No other suit passes 14%.
+- The rooms add to it: the average room bonus is 1.22 for Appeal and 1.10 for Earnest, and 0.92 or 0.93 for the four others.
+
+## 2. The packages
+
+Fights won by 15-card decks, in percent.
+
+| Deck | Today | Panel's package and Cool off | My alternative and Cool off |
+|---|---|---|---|
+| Opening deck | 79 | 91 | 96 |
+| All Tier 1 | 89 | 94 | 98 |
+| All Tier 2 | 68 | 86 | 89 |
+| Earnest and Appeal | 92 | 95 | 95 |
+| Emotional and Duplicitous | 41 | 80 | 83 |
+| Data Driven and Divisive | 64 | 66 | 73 |
+| Divisive and Duplicitous | 15 | 38 | 41 |
+
+**My alternative:** the repairs that work, no trims, and every card that takes 3 or more also gains 1 for each 3 points. It is a little better for attack decks, and not clearly better anywhere else. It also makes the game easier still. So the honest reading is that **Cool off and a few repairs do most of the work**, and attack is a separate question for you (section 6).
+
+Both packages make the game easier, and opponents would have to be raised after either.
+
+## 3. Card by card
+
+Points added to or taken from the opening deck's win rate by three copies, with Cool off on. Zero is an ordinary card.
+
+| Card | Proposed | Today | As proposed | Verdict |
+|---|---|---|---|---|
+| C12 Ask Who's With You | Gain 0 to 1 | −31 | −9 | **Approve.** The largest gain of all |
+| C11 Work the Crowd First | Cost 1 to 0 | −7 | +3 | **Approve** |
+| C03 Formal Apology | Cost 3 to 2 | −11 | −4 | **Approve** |
+| C01 Record of Service | Gain 4 to 5 | +1 | +6 | **Approve** |
+| C54 Off the Record | Gaffe 1 to 0 | −1 | +5 | **Approve** |
+| C52 Drown Them in Detail | Gaffe 1 to 0 | −3 | −1 | **Approve.** Small with Cool off, larger without it |
+| C18 Drawing Battle Lines | Opponent −3 to −4 | −5 | −4 | **Does not repair it.** Gain 3 to 5 with it does (+1) |
+| C20 Loyalty Test | Gaffe 2 to 1 | −11 | −7 | **Not enough.** Gain 1 to 3 with it: −4 |
+| C31 Righteous Anger | Gaffe 2 to 1 | −10 | −11 | **Does not repair it.** Gain 1 to 4 with it does (−1) |
+| C47 Question Their Loyalty | Gaffe 3 to 2 | −10 | −8 | **Not enough.** Gain 2 to 4 with it: −2 |
+| C49 Declare Them Unfit | Gaffe 3 to 2 | −10 | −14 | **Does not repair it.** Gain 0 to 4 with it: −7, still weak for Tier 3 |
+| C51 Feed the Press a Line | Opponent −4 to −5 | −8 | −4 | **Not enough.** Gain 1 to 3 with it: −3 |
+| C29 Appeal to Conscience | Opponent −2 to −1 | +11 | +11 | **Skip the trim.** No effect |
+| C37 Call for Common Cause | Opponent −2 to −1 | +13 | +10 | **Skip the trim** |
+| C39 We Have the Votes | Gain 9 to 8 | +13 | +11 | **Skip the trim** |
+| C67 Give Everything | Gain 8 to 7 | +9 | +7 | **Skip the trim** |
+| C68 Words from the Soul | Gain 12 to 10 | +9 | +6 | **Skip the trim.** The new name is good: Let Your Voice Break |
+| C63 Compile the Dossier | Opponent −6 to −5 | +1 | 0 | **Skip.** Not a runaway card in the real engine |
+| C64 The Full Audit | Opponent −9 to −8 | −5 | −5 | **Skip.** Below average already |
+| C15, C43 | New rule: more if the opponent is about to gain | | | **Hold.** Not tested, and a new rule. It adds more attack, which is the weak kind of point |
+| C44 | Delete a leftover number | | | **Approve.** Clean-up; it does nothing |
+| 7 cards | Audience "50%" to "30%" | | | **Approve.** Party Members reach 50% in 17% of fights and 30% in 31%; Press 17% and 22% |
+| 15 cards | Remove an audience label that does nothing | | | **Approve.** Confirmed in the code |
+
+"With it" means that the panel's change and the extra Gain were tested together, on the same 300 fights.
+
+## 4. Cool off
+
+*A turn in which you play at least one card, and none that adds gaffes, lowers your gaffe meter by 1.*
+
+| Check | Result |
+|---|---|
+| Opening deck | 79% to 84% of fights won |
+| Divisive and Duplicitous | 15% to 24% |
+| Earnest and Appeal | No gaffes to cool, so no change |
+| Leftover gaffes, which feed Blunders!, Rumors!, and Scandals! | 14% fewer for the opening deck, 7% fewer for the gaffe deck. **Small**, so that system keeps working |
+| Can a player stall with it? | Not tested. A cheap clean card each turn cools for free, and the turn limit is the only brake |
+
+**Verdict: approve**, with the wording on screen before the turn ends.
+
+## 5. The other rules and ideas
+
+| Idea | Verdict | Why |
+|---|---|---|
+| Raise opponents by 40% | **Not as a flat number** | Most opponents' moves are 1 to 3, so 40% is mostly rounding. Set it by measurement after the cards are in |
+| Vary the Floor Debate's favored suit | **Agree, after the cards** | All 172 share one table: Appeal 1.5, Duplicitous 0.5 |
+| Let players aim their training | **Hold** | Earnest and Appeal wins 92%. Aiming would only send players there faster |
+| Retire the Power Score | **Agree** | It did not predict these results either |
+| Answer the Accusation | **Redesign first** | It grades your suit by what the organization likes, and 30 of 32 like Earnest. A mixed deck holds a liked suit 89% of the time, and a Divisive and Duplicitous deck 3%. That is a free pass for clean players, and no help for the ones who get accused |
+| The Law You Carried | **The best next build** | It uses parts that exist (Word Kept cards, the halls that remember your votes). Outline first |
+| Last Word | **Hold** | Gravitas and whipping already move votes |
+| The Rival Has Your Number | **Later** | The debate it changes is built and has not been played yet |
+| The Local Phrase | **Later** | A good small extra |
+| Signature Card, Staff Coach, Opening Statement | **Hold all three** | A chosen opening card helps the strongest decks most |
+| Kin Follow-Up, Trade a Line, Bill Pitch, Toast, Office Hours Hand | **Agree with the panel: hold or drop** | |
+
+**A better Answer the Accusation (draft):** let the *claim* choose the right suit. Receipts and money ask for Data Driven, a broken promise for Earnest, a rumor about conduct for Emotional or Appeal. The right suit halves the damage and never clears it for free. That needs one new column on the Claims tab, so it is your decision.
+
+## 6. Decisions for Cameron
+
+1. Approve the first batch: Cool off, the six repairs that work, the 30% conditions, the label clean-up, and C68's name.
+2. What an attack should be worth: leave it, let attack cards win over a few people too, or move points on the six weak cards only.
+3. Skip the seven trims.
+4. Whether to outline The Law You Carried next.
