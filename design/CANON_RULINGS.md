@@ -459,3 +459,5 @@ A donor group is a group of businesses that gains from a law passed when an alig
 | The semiconductor plant (TP35) | It would make **advanced** chips, so both countries care: in support USA +1 and China -1, in opposition USA -1 and China +1 |
 | The surveillance cameras (BI48) | The cameras are by a **Chinese maker**: passed, China +1 and USA -1 |
 | Workers from abroad (BI06 visas, BI68 Towada pickers, BI72 inn staff) | They come from Singapore, Peru, and other countries in Southeast Asia and Africa: passed, Singapore +1 and Peru +1 |
+| The currency reserves (TP114, 2026-12-26) | They are held in **US dollars** today. The proposal requires **at least half in yen**. Butsutou, Country Initiative and the Five Point Independents support it; Yezo Heritage Party and Frontier Party are neutral; Keizaijiyuutou opposes it. Their size has no ruling |
+| Word for the semiconductor plant (TP35) | **Fabricator**, not plant (2026-12-26) |

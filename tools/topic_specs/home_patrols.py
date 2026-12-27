@@ -32,7 +32,7 @@ SPEC = {
             ("What does one night of patrol cost, in fuel and in wages?", "Cost", "fact"),
             ("Which waters go without a patrol while the ships are off Nemuro?", "Priority", "dodge"),
             ("Who decides when a boat may be boarded?", "Limits", "fact"),
-            ("Would you accept talks first and patrols if they fail?", "Compromise", "unite"),
+            ("Would you accept talks first and patrols if they fail?", "Small-state diplomacy", "unite"),
             ("Who answers for it if a boarding goes wrong?", "Accountability", "blame")]},
     ],
     # suit: verb: (For, For, Against, Against, Ally For, Ally Against)

@@ -4947,6 +4947,13 @@ The other five cities of "City looks abroad", built like Tokyo: the same facts, 
 ## Two home topics: boats without names, and dollars in the reserves (2026-12-26, Cameron asked for drafts)
 
 - **LV272 Boats Without Names (TP113):** nightly Coast Guard patrols off Nemuro and Kushiro, or talks with Beijing first. Town Hall, Press Conference, Committee on War. In support China -2, in opposition China +2.
-- **LV273 Dollars or Yen in the Reserves (TP114):** Policy Study, Lobbyist Meeting, Committee on Finance. In support USA +2 and Japan -2, in opposition the reverse.
+- **LV273 (TP114):** the currency reserves; turned around the same day on Cameron's ruling (next section).
 - **Everything in them is a draft for Cameron:** 468 spoken lines, 29 questions, news, hallway talk, tour answers, which organizations gain and lose, and where each party stands. The words are in `tools/topic_specs/home_patrols.py` and `home_reserves.py`.
-- **Not decided for him:** which office keeps the reserves and how large they are. No line says.
+- **Not decided for him:** how large the reserves are. No line says.
+
+## Half the reserves in yen, and "fabricator" (2026-12-26, Cameron)
+
+- **LV273 is now Half the Reserves in Yen (TP114).** Cameron's ruling: the reserves are in US dollars today, and the proposal requires at least half in yen. In support USA -2 and Japan +2, in opposition the reverse. The party positions are his. All 234 lines, the questions and the tour answers were rewritten for it; the organizations changed sides with the proposal and wait for his review.
+- **The semiconductor plant is a fabricator** in everything written for TP35 (65 cells). LV176 is now "Siting a Semiconductor Fabricator", its arenas "Hearing on the Semiconductor Fabricator Site" and "Town Hall on the Semiconductor Fabricator".
+- **For the next voice and tone check:** arena names shortened until they read oddly (`design/VOICE_AND_TONE_GUIDE.md`, "To do at the next check").
+- **A slip from the first draft of the two topics, put right:** three of their questions carried the theme "Compromise", which only Party Activists like, and one "Position". Together they changed two organizations' favorite styles (Party Activists stopped liking Duplicitous, and BO01 stopped liking Earnest). The four questions have other themes and both organizations are as they were. `tools/content_tests.sh` now also runs the tests about parties, which it had skipped.

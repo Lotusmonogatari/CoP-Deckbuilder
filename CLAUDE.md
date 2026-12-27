@@ -300,4 +300,5 @@ How the code is organised (autoloads, the rules-versus-screens split, the battle
 - Arena language: arenas, meetings, gauntlets, expeditions abroad and gravitas; no crowd in small rooms (Private Wordings tab) (2026-12-26, Cameron; branch `claude/clever-goodall-aagrc8`)
 - Home laws and topics move a country's bar: 35 effects, four motions give points back, a home topic counts once a game (2026-12-26, Cameron; branch `claude/clever-goodall-aagrc8`)
 - Icon chips for countries and parties (labelled squares until twelve icons are drawn), and five rulings on what moves a country's bar (2026-12-26, Cameron; branch `claude/clever-goodall-aagrc8`)
-- Two home topics drafted: boats without names (LV272) and dollars in the reserves (LV273) (2026-12-26, Cameron; branch `claude/clever-goodall-aagrc8`)
+- Two home topics drafted: boats without names (LV272) and the currency reserves (LV273) (2026-12-26, Cameron; branch `claude/clever-goodall-aagrc8`)
+- The reserves topic is now "at least half in yen" (Cameron's ruling), and the semiconductor plant is a fabricator (2026-12-26, Cameron; branch `claude/clever-goodall-aagrc8`)

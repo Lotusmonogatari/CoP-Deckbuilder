@@ -313,3 +313,25 @@ Status: paused at Cameron’s direction. Full spec in generic-floor-debate-spec.
 | 2026-12-17 | Cameron's eight sample lines | Draft 1.2: new section 2A (how Cameron writes, what to avoid), Appeal and Data Driven resolved, question share about half, uneven line length, staff and transition tone. The audit tools still check the 1.1 rules. |
 | 2026-12-17 | Non-combat answers | Draft 1.2: new section 2B. Events warmer and more human, flavor, choice and result as one conversation, visitor replies respond rather than restate and give a reason, accusers and outlets by manner. |
 | 2026-12-25 | "Friends," wording | The suits table and the two party leaders (OP27, OP83) still said every Appeal line opens “Friends,”. They now follow the 2026-12-17 ruling: most lines, not all. |
+
+# 10. To do at the next check (Cameron, 2026-12-26)
+
+**Arena names cut too short.** Cameron asked for a review of names that make no sense to a player who has not read the topic, such as "Town Hall on the Plant" (now "Town Hall on the Semiconductor Fabricator"). A name should say what it is about by itself. First candidates, not changed:
+
+| Gauntlet | Name now | Why it is on the list |
+|---|---|---|
+| LV165 | Town Hall in the Core | Which core? |
+| LV165 | Lobbyist Meeting on Core Traffic | The same |
+| LV179 | Town Hall at the Plant Gate | An electronics plant; the name does not say so |
+| LV179 | Lobbyist Meeting with the Owners | Owners of what? |
+| LV181 | Lobbyist Meeting on Fuel | The topic is gasoline prices |
+| LV183 | Lobbyist Meeting with Shop Owners | The topic is student work hours |
+| LV184 | Town Hall at the Last Station | Which line? |
+| LV167 | Lobbyist Meeting with Builders | The topic is permits |
+| LV187 | Town Hall by the Lake; Lobbyist Meeting with the Developer | The topic is a casino |
+| LV190 | Hearing on Rokkasho; Town Hall near the Facility | The topic is nuclear fuel |
+| LV193 | Hearing on Preparedness | For what? |
+| LV195 | Office Hours: Nikkei Worker Permits | Reads differently from the other names |
+| LV269 | Press Conference on Borrowed Rules | Whose rules? |
+
+Look at the names of all gauntlets and arenas, not only these. **"Plant" for a semiconductor factory** also stands in the chip topics about other countries (LV238, LV253, LV259), a few ticker lines and one news headline; decide there whether "fabricator" fits.

@@ -21,7 +21,7 @@ if [ "${1:-}" != "--force" ] && [ -f .tools/content_tests.pass ] && [ "$(cat .to
   exit 0
 fi
 
-PATTERN="bill|level|stage|cue|transition|visit|opponent|question|floor|vote|affinity|decision|battle|setup|intro|content|workbook|data|rival|people|committee|lean|whip|wording|balance|spoken|genderless|font|assist|ticker|law|library|player|visitor|room|cast|import|gated"
+PATTERN="party|bill|level|stage|cue|transition|visit|opponent|question|floor|vote|affinity|decision|battle|setup|intro|content|workbook|data|rival|people|committee|lean|whip|wording|balance|spoken|genderless|font|assist|ticker|law|library|player|visitor|room|cast|import|gated"
 TESTS=$(ls tests/test_*.gd | grep -E "$PATTERN" | sed 's#^#res://#' | paste -sd,)
 .tools/godot --headless --path . -s addons/gut/gut_cmdln.gd -gtest="$TESTS" -gexit > .tools/content_tests.log 2>&1
 grep -E "^\S*\s*\[Failed\]|Failed\]|^res://tests/.*\.gd$" .tools/content_tests.log | grep -B1 "Failed\]" | grep -vE "^--$" | head -40

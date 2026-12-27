@@ -4993,14 +4993,14 @@
     "step": 3,
     "slot": null,
     "option_id": "TC187",
-    "choice_text": "Bring the semiconductor plant and its jobs here",
+    "choice_text": "Bring the semiconductor fabricator and its jobs here",
     "tags": [
       "tech",
       "industry",
       "labor",
       "modern"
     ],
-    "flavor": "A technician who moved away for work and came back shakes your hand. The dairy farmer behind you asks how much water a plant like that uses.",
+    "flavor": "A technician who moved away for work and came back shakes your hand. The dairy farmer behind you asks how much water a fabricator like that uses.",
     "commitment": [
       {
         "kind": "promise_hours",
@@ -5008,7 +5008,7 @@
         "within": 48
       }
     ],
-    "promise_kept_text": "You support siting the plant near the town and send your guests the hiring forecast.",
+    "promise_kept_text": "You support siting the fabricator near the town and send your guests the hiring forecast.",
     "topic": "TP35"
   },
   {
@@ -5016,7 +5016,7 @@
     "step": 3,
     "slot": null,
     "option_id": "TC188",
-    "choice_text": "Keep the semiconductor plant off the farmland",
+    "choice_text": "Keep the semiconductor fabricator off the farmland",
     "tags": [
       "farm",
       "protect",
@@ -5030,7 +5030,7 @@
         "within": 48
       }
     ],
-    "promise_kept_text": "You propose closing good farmland to the plant and send your guests the soil map.",
+    "promise_kept_text": "You propose closing good farmland to the fabricator and send your guests the soil map.",
     "topic": "TP35"
   },
   {
@@ -8564,29 +8564,7 @@
     "step": 3,
     "slot": null,
     "option_id": "TC360",
-    "choice_text": "Hold a winter's fuel bill in dollars",
-    "tags": [
-      "finance",
-      "trade_open",
-      "modern"
-    ],
-    "flavor": "An importer on the walk starts to do the sum aloud. A neighbor finishes it.",
-    "commitment": [
-      {
-        "kind": "promise_hours",
-        "amount": 1,
-        "within": 48
-      }
-    ],
-    "promise_kept_text": "You propose holding enough dollars for one winter of fuel, and no more. You send your guests the sum on one page, with a drawing of a boiler.",
-    "topic": "TP114"
-  },
-  {
-    "hosted_id": "HE01",
-    "step": 3,
-    "slot": null,
-    "option_id": "TC361",
-    "choice_text": "Keep most of the reserve in yen",
+    "choice_text": "Put at least half of the reserves in yen",
     "tags": [
       "traditional",
       "farm",
@@ -8600,7 +8578,29 @@
         "within": 48
       }
     ],
-    "promise_kept_text": "You speak for a reserve that is mostly yen, and read out a pay slip in place of a chart. Your guests receive a copy of the speech and, by popular request, the pay slip.",
+    "promise_kept_text": "You speak for a reserve that is half in yen, and read out a pay slip in place of a chart. Your guests receive a copy of the speech and, by popular request, the pay slip.",
+    "topic": "TP114"
+  },
+  {
+    "hosted_id": "HE01",
+    "step": 3,
+    "slot": null,
+    "option_id": "TC361",
+    "choice_text": "Keep the reserves in dollars",
+    "tags": [
+      "finance",
+      "trade_open",
+      "modern"
+    ],
+    "flavor": "An importer on the walk starts to do the sum aloud. A neighbor finishes it.",
+    "commitment": [
+      {
+        "kind": "promise_hours",
+        "amount": 1,
+        "within": 48
+      }
+    ],
+    "promise_kept_text": "You explain what a winter of fuel costs in dollars and ask that the reserve stay as it is. You send your guests the sum on one page, with a drawing of a boiler.",
     "topic": "TP114"
   },
   {
@@ -8608,13 +8608,13 @@
     "step": 3,
     "slot": null,
     "option_id": "TC362",
-    "choice_text": "Publish what the reserve holds each season",
+    "choice_text": "Publish what the reserves hold each season",
     "tags": [
       "reform",
       "finance",
       "humble"
     ],
-    "flavor": "Nobody on the walk knows what the reserve holds today. Two of them work in finance.",
+    "flavor": "Nobody on the walk knew that the reserves are in dollars. Two of them work in finance.",
     "commitment": [
       {
         "kind": "promise_hours",

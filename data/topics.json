@@ -1259,12 +1259,12 @@
   },
   {
     "topic_id": "TP35",
-    "name": "Siting a Semiconductor Plant",
-    "description": "Whether a large semiconductor plant should be built on farmland near the town, or sited elsewhere.",
+    "name": "Siting a Semiconductor Fabricator",
+    "description": "Whether a large semiconductor fabricator should be built on farmland near the town, or sited elsewhere.",
     "room": "Hearing",
     "stakeholders_override": "BO16+; BO05+; BO10-; BO06-",
-    "case_for": "A plant brings jobs, tax revenue and a place in a strategic industry.",
-    "case_against": "The plant would take farmland and strain water and roads, and neighbors would carry the burden.",
+    "case_for": "A fabricator brings jobs, tax revenue and a place in a strategic industry.",
+    "case_against": "The fabricator would take farmland and strain water and roads, and neighbors would carry the burden.",
     "who_gains": "Firms, workers and the region that wants the jobs.",
     "who_pays": "Farmers and neighbors who live beside the site.",
     "positions": [
@@ -4182,22 +4182,22 @@
   },
   {
     "topic_id": "TP114",
-    "name": "Yezo's Reserves in Dollars",
-    "description": "Whether Yezo should hold most of its currency reserves in US dollars, or keep most of them in yen, the money that wages and prices here are counted in.",
+    "name": "Half the Reserves in Yen",
+    "description": "Yezo's currency reserves are held in US dollars. Whether at least half of them should be held in yen, the money that wages and prices here are counted in, or whether they should stay in dollars.",
     "room": "Hearing",
-    "stakeholders_override": "BO24+; BO05+; BO16+; BO10-; BO25-; BO26-",
-    "case_for": "Fuel and grain from abroad are paid for in dollars, so a reserve of dollars is ready on the day it is needed.",
-    "case_against": "Wages, rents and farm loans are in yen, and a reserve in another country's money ties Yezo to decisions made in Washington.",
-    "who_gains": "Importers, lenders with business abroad and firms that sell overseas.",
-    "who_pays": "Farm lenders, small shops and households that earn and spend in yen.",
+    "stakeholders_override": "BO10+; BO25+; BO26+; BO24-; BO05-; BO16-",
+    "case_for": "Wages, rents and farm loans are in yen, and a reserve held only in dollars ties Yezo to decisions made in Washington.",
+    "case_against": "Fuel and grain from abroad are paid for in dollars, and a reserve that is already in dollars is ready on the day it is needed.",
+    "who_gains": "Farm lenders, small shops and households that earn and spend in yen.",
+    "who_pays": "Importers, lenders with business abroad and firms that sell overseas.",
     "positions": [
       {
         "party_id": "PT01",
-        "disposition": "Opposed"
+        "disposition": "Supportive"
       },
       {
         "party_id": "PT02",
-        "disposition": "Supportive"
+        "disposition": "Neutral"
       },
       {
         "party_id": "PT03",
@@ -4205,15 +4205,15 @@
       },
       {
         "party_id": "PT04",
-        "disposition": "Neutral"
-      },
-      {
-        "party_id": "PT05",
         "disposition": "Supportive"
       },
       {
-        "party_id": "PT06",
+        "party_id": "PT05",
         "disposition": "Opposed"
+      },
+      {
+        "party_id": "PT06",
+        "disposition": "Supportive"
       }
     ]
   }
