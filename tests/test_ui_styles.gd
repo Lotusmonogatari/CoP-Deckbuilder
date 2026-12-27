@@ -28,6 +28,22 @@ func test_owned_styles_are_the_owned_packages_styles_once() -> void:
 	assert_eq(UiStyles.owned_styles(["CP01", "CP08", "CP07", "CP08"], lookup), [UiStyles.WOODBLOCK, UiStyles.BROADCAST])
 
 
+## The two-finger hold goes round the three sold looks, then the cities' looks the player has earned.
+func test_the_hold_goes_round_every_owned_look() -> void:
+	var packages := DataDB.cosmetic_packages
+	var cities := UiStyles.city_styles(packages)
+	assert_gt(cities.size(), 0)
+	var owned: Array = UiStyles.ALL.duplicate()
+	owned.append_array(cities)
+	var at: String = UiStyles.ALL[0]
+	var seen := {}
+	for step in owned.size():
+		at = UiStyles.next_style(at, owned)
+		seen[at] = true
+	assert_eq(at, UiStyles.ALL[0], "and comes back")
+	assert_eq(seen.size(), owned.size(), "having shown each once")
+
+
 func test_ui_style_is_a_cosmetic_slot() -> void:
 	assert_true(CosmeticPieces.SLOTS.has(CosmeticPieces.UI_STYLE))
 	assert_true(CosmeticPieces.has_piece(_packages()["CP07"], CosmeticPieces.UI_STYLE))

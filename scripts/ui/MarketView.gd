@@ -39,7 +39,7 @@ static func item_card(look: Dictionary, item: Dictionary, on_buy: Callable) -> C
 	line.add_child(tile)
 
 	var box := UiKit.tight_column()
-	box.add_theme_constant_override("separation", int(OfficeFrameStyles.len_px(3.0)))
+	box.add_theme_constant_override("separation", int(OfficeFrameStyles.len_px(6.0 if CityLook.active() else 3.0)))
 	box.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	line.add_child(box)
 	var title := UiKit.line(str(item["title"]))

@@ -17,6 +17,8 @@ const LIVING_OFFICE := "living_office"
 const BROADCAST := "broadcast"
 const WOODBLOCK := "woodblock"
 const ALL := [LIVING_OFFICE, BROADCAST, WOODBLOCK]
+## A city's look (CityLooks) can be worn at home too, once it is earned (2026-12-27, Cameron). It is not in ALL: New Game and the Market sell
+## only these three.
 ## The style rows that apply to all of them.
 const SHARED := "shared"
 
@@ -24,7 +26,17 @@ const SHARED := "shared"
 ## The style a package unlocks: "" for a package with no UI Style piece.
 static func style_of(package: Dictionary) -> String:
 	var style := CosmeticPieces.field(package, "ui_style")
-	return style if style in ALL else ""
+	return style if style in ALL or CityLooks.is_city(style) else ""
+
+
+## The city looks the packages carry, in the workbook's order.
+static func city_styles(packages: Array) -> Array[String]:
+	var out: Array[String] = []
+	for package: Dictionary in packages:
+		var style := style_of(package)
+		if CityLooks.is_city(style) and not out.has(style):
+			out.append(style)
+	return out
 
 
 ## The style in use: the equipped package's, else `default_style`.
@@ -46,11 +58,13 @@ static func owned_styles(owned_package_ids: Array, packages_by_id: Callable) -> 
 
 
 ## The look the two-finger hold changes to (2026-12-04, Cameron): the next one the player owns, in the order Living Office, Broadcast, Woodblock
-## and back round to Living Office. The one in use always counts as owned. "" when there is no other look to change to.
+## then the cities' looks as they were earned, and back round to Living Office. The one in use always counts as owned. "" when there is no
+## other look to change to.
 static func next_style(current: String, owned: Array) -> String:
-	var start := ALL.find(current)
-	for step in range(1, ALL.size() + 1):
-		var style: String = ALL[(start + step) % ALL.size()]
+	var order: Array = ALL + owned.filter(func(style: String) -> bool: return not ALL.has(style))
+	var start := order.find(current)
+	for step in range(1, order.size() + 1):
+		var style: String = order[(start + step) % order.size()]
 		if style == current:
 			return ""
 		if owned.has(style):

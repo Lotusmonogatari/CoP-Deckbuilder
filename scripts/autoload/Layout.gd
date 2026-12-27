@@ -213,6 +213,17 @@ func cycle_text_size() -> String:
 	return text_size_setting
 
 
+## The battle view the player picked: CLOSE_UP or FULL (BattleFigures), or "" while they never have (each look then shows its own).
+var battle_view := ""
+
+
+## Flips battles between close up and full view, from whichever is showing now, and remembers it.
+func flip_battle_view() -> String:
+	battle_view = BattleFigures.FULL if BattleFigures.view() == BattleFigures.CLOSE_UP else BattleFigures.CLOSE_UP
+	_save_settings()
+	return battle_view
+
+
 ## Turns Image Scroll on or off and remembers it.
 func toggle_image_scroll() -> bool:
 	image_scroll_enabled = not image_scroll_enabled
@@ -325,6 +336,8 @@ func _load_settings() -> void:
 		return
 	if str(parsed.get("text_size", "")) in TextScale.ORDER:
 		text_size_setting = str(parsed["text_size"])
+	if str(parsed.get("battle_view", "")) in [BattleFigures.CLOSE_UP, BattleFigures.FULL]:
+		battle_view = str(parsed["battle_view"])
 	if parsed.get("image_scroll") is bool:
 		image_scroll_enabled = parsed["image_scroll"]
 	if parsed.get("image_pan") is bool:
@@ -349,7 +362,7 @@ func _load_settings() -> void:
 func _save_settings() -> void:
 	var file := FileAccess.open(SETTINGS_PATH, FileAccess.WRITE)
 	if file != null:
-		file.store_string(JSON.stringify({"text_size": text_size_setting,
+		file.store_string(JSON.stringify({"text_size": text_size_setting, "battle_view": battle_view,
 			"image_scroll": image_scroll_enabled, "image_pan": image_pan_enabled,
 			"haptics": haptics_enabled, "street_slow": street_slow_enabled, "scroll_speed": scroll_speed_level, "volumes": volume_levels,
 			"music_off": music_off}))

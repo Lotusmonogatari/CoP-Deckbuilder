@@ -123,7 +123,7 @@ func _refresh_map_chips() -> void:
 	var frame := _map_panel.current_frame()
 	if frame == null:
 		return
-	if CityLook.active() and _map_panel.visible and str(frame.get_meta("bars", "")) != _bars_now():
+	if CityLook.abroad() and _map_panel.visible and str(frame.get_meta("bars", "")) != _bars_now():
 		_show_city_map.call_deferred()   # an alignment bar on the map has moved
 		return
 	frame.set_chips(_chips())
@@ -234,10 +234,13 @@ func _paperwork_confirmed() -> void:
 # --- The place map -----------------------------------------------------------------------------------------------------------------
 
 func show_map() -> void:
-	if CityLook.active():
+	if CityLook.abroad():
 		_show_city_map()
 		return
 	if not RunVenues.step_out_refusal(GameState).is_empty():
+		return
+	if CityLook.active():
+		_show_home_map()
 		return
 	var look := OfficeFrameStyles.look()
 	var rows: Array[Control] = [UiKit.line(Text.say("venue.map_blurb"))]
@@ -268,9 +271,18 @@ func _show_city_map() -> void:
 	_map_panel.open_frame(frame, Text.say("ui.back_office"))
 
 
+## Step out at home in a city's look (2026-12-27, Cameron): that city's cards and signs under a skyline of Sapporo drawn its way. The places are
+## in the workbook's order, those in one part of town together.
+func _show_home_map() -> void:
+	var frame := OfficeScreenFrame.new()
+	frame.setup({"title": Text.say("venue.map_title"), "subtitle": Text.say("venue.map_subtitle_jp"), "title_px": UiStyle.number("shape", "map_title_px", 58.0),
+		"ground": "map", "picture": "home", "chips": _chips(), "rows": CityViews.places(RunVenues.venues_here(GameState), _go_to)})
+	_map_panel.open_frame(frame, Text.say("ui.back_office"))
+
+
 ## True for the city map: it is a page the player stands on, not a pop-up in the way of what is due.
 func is_standing_page(panel: Node) -> bool:
-	return panel == _map_panel and CityLook.active()
+	return panel == _map_panel and CityLook.abroad()
 
 
 func map_is_open() -> bool:
@@ -279,7 +291,7 @@ func map_is_open() -> bool:
 
 ## Under the Levels list and everything that opens over it (the city map only: elsewhere Step out is opened from the Office itself).
 func seat_map_under(panel: Node) -> void:
-	if CityLook.active() and _map_panel.get_index() > panel.get_index():
+	if CityLook.abroad() and _map_panel.get_index() > panel.get_index():
 		_office.move_child(_map_panel, panel.get_index())
 
 

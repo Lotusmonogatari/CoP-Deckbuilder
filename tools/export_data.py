@@ -6907,7 +6907,7 @@ CITY_TOKENS = {
                "quiet_fill", "quiet_edge", "label", "label_b", "title", "sign", "button", "button_ink", "button_two", "button_two_ink", "button_two_edge", "label_ground",
                "blocked_fill", "blocked_edge", "blocked_ink", "letter", "letter_ink", "picture_edge", "goal_ring", "intent_edge",
                "energy_on", "energy_off", "bar_player", "bar_undecided", "bar_opponent", "bar_edge", "intent", "intent_ink"],
-    "font": ["display", "heading", "body", "strong", "sign"], "shape": ["place", "energy", "bar", "line_px", "glow_px"], "art": ["ground", "map", "window"]}
+    "font": ["display", "heading", "body", "strong", "sign"], "shape": ["place", "energy", "bar", "line_px", "glow_px"], "art": ["ground", "map", "window", "home"]}
 
 # What a city's row must bring with it: the light of a neon city, the colour of an extra (a lip, an inner line, a ring), the second colour of
 # a patterned bar and the marks of its places. Without them the game would draw a missing colour in magenta.
@@ -6978,7 +6978,7 @@ def check_ui_styles(data, report):
     and every UI Style a package names must be a style with tokens."""
     # The two campaign skins (P22, 2026-11-26) are styles with tokens but never a choice: no package carries them and the player cannot pick them.
     campaign_styles = {"campaign_samurai", "campaign_gladiator"}
-    # A city's look (2026-12-25) is named by a row of the Regions tab, and like a campaign skin it is never a package.
+    # A city's look (2026-12-25) is named by a row of the Regions tab. Its package (2026-12-27) is earned at the top of its country's bar.
     city_styles = {str(r.get("look")) for r in data.get("regions", []) if r.get("look")}
     styles = {"living_office", "broadcast", "woodblock", "shared"} | campaign_styles | city_styles
     seen = set()
@@ -6995,8 +6995,10 @@ def check_ui_styles(data, report):
             report.error("UI Styles", f"{tid}: colour '{value}' must be #RRGGBB or 'party colour'")
     for package in data.get("cosmetic_packages", []):
         style = package.get("ui_style")
-        if style not in (None, "") and style not in styles - {"shared"} - campaign_styles - city_styles:
-            report.error("Cosmetic Packages", f"{package.get('package_id')}: UI Style '{style}' must be living_office, broadcast or woodblock")
+        if style not in (None, "") and style not in styles - {"shared"} - campaign_styles:
+            report.error("Cosmetic Packages", f"{package.get('package_id')}: UI Style '{style}' must be living_office, broadcast, woodblock or a Look of the Regions tab")
+        if style in city_styles and (package.get("cost_xp") or package.get("cost_yen")):
+            report.error("Cosmetic Packages", f"{package.get('package_id')}: a city's look is earned, never sold: leave its costs blank")
     # Each campaign skin carries every token of the design spec (P22): colours are #RRGGBB, the party family names real colour tokens.
     required = {
         "colour": ["ground", "paper", "ink", "ink_quiet", "accent", "on_accent", "tab_on", "button", "button_ink", "shadow", "bar_fill", "bar_track", "phase_bar",
@@ -7016,7 +7018,7 @@ def check_ui_styles(data, report):
     check_city_looks(data, report, city_styles)
     # Every style is a package now (2026-11-21): the default is the Rules tab's default_ui_style, and each style has exactly one.
     carried = [str(p.get("ui_style")) for p in data.get("cosmetic_packages", []) if p.get("ui_style")]
-    for style in sorted(styles - {"shared"} - campaign_styles - city_styles):
+    for style in sorted(styles - {"shared"} - campaign_styles):
         if carried.count(style) != 1:
             report.error("Cosmetic Packages", f"UI style '{style}' must be carried by exactly one package; it is carried by {carried.count(style)}")
     default_style = (data.get("rules") or {}).get("default_ui_style")

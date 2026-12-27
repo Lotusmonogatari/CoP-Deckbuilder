@@ -14,6 +14,12 @@ static func active() -> bool:
 	return not UiStyle.city().is_empty()
 
 
+## True while the player is in a city whose look is on: only then are its map, its rooms and its name what the pages are about. At home a
+## city's look is a coat of paint.
+static func abroad() -> bool:
+	return active() and Offices.is_abroad(GameState.office_location)
+
+
 static func colour(token: String) -> Color:
 	return UiStyle.colour(token)
 
@@ -312,8 +318,9 @@ static func art(token: String) -> String:
 
 ## The city's ground behind a page: its picture, or its colour while none is drawn. The parts that must keep their shape on a shorter or
 ## longer phone (a painted roof at the top, snow or paving at the foot) are the rows top_px and bottom_px (map_top_px ... for the map).
-static func ground_box(token: String = "ground") -> StyleBox:
-	var picture := ArtLoader.background_path(art(token))
+## `picture_token` is another of the city's pictures laid out the same way (the skyline of home on the map's page).
+static func ground_box(token: String = "ground", picture_token: String = "") -> StyleBox:
+	var picture := ArtLoader.background_path(art(picture_token if not picture_token.is_empty() else token))
 	if picture.is_empty():
 		var flat := StyleBoxFlat.new()
 		flat.bg_color = UiStyle.ground_colour()
@@ -328,7 +335,7 @@ static func ground_box(token: String = "ground") -> StyleBox:
 
 ## The picture of the room a stage is held in here, or "" at home or when the region names none.
 static func room_picture(stage_id: String) -> String:
-	if not active():
+	if not abroad():
 		return ""
 	var stage: Variant = DataDB._stages_by_id.get(stage_id)
 	return in_season(CityLooks.room_picture(RunTrips.region_here(GameState), stage as Dictionary)) if stage is Dictionary else ""
@@ -336,7 +343,7 @@ static func room_picture(stage_id: String) -> String:
 
 ## Where callers are met in this city.
 static func office_picture() -> String:
-	return in_season(CityLooks.office_picture(RunTrips.region_here(GameState)))
+	return in_season(CityLooks.office_picture(RunTrips.region_here(GameState))) if abroad() else "OFFICE"
 
 
 ## How much of a talking screen the room takes, from the top (the mock-up's 520 of 844); the ground shows under it.

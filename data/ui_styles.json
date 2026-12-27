@@ -7974,5 +7974,53 @@
     "token": "foot_plate",
     "value": "1",
     "notes": "City looks abroad (2026-12-25, Cameron's mockups). Claude's draft."
+  },
+  {
+    "token_id": "US999",
+    "style": "city_tokyo",
+    "group": "art",
+    "token": "home",
+    "value": "CITY_TOKYO_HOME",
+    "notes": "Sapporo in this city's style, behind Step out while the look is worn at home (2026-12-27, Cameron). Drawn by Claude."
+  },
+  {
+    "token_id": "US1000",
+    "style": "city_washington",
+    "group": "art",
+    "token": "home",
+    "value": "CITY_WASHINGTON_HOME",
+    "notes": "Sapporo in this city's style, behind Step out while the look is worn at home (2026-12-27, Cameron). Drawn by Claude."
+  },
+  {
+    "token_id": "US1001",
+    "style": "city_lima",
+    "group": "art",
+    "token": "home",
+    "value": "CITY_LIMA_HOME",
+    "notes": "Sapporo in this city's style, behind Step out while the look is worn at home (2026-12-27, Cameron). Drawn by Claude."
+  },
+  {
+    "token_id": "US1002",
+    "style": "city_rome",
+    "group": "art",
+    "token": "home",
+    "value": "CITY_ROME_HOME",
+    "notes": "Sapporo in this city's style, behind Step out while the look is worn at home (2026-12-27, Cameron). Drawn by Claude."
+  },
+  {
+    "token_id": "US1003",
+    "style": "city_beijing",
+    "group": "art",
+    "token": "home",
+    "value": "CITY_BEIJING_HOME",
+    "notes": "Sapporo in this city's style, behind Step out while the look is worn at home (2026-12-27, Cameron). Drawn by Claude."
+  },
+  {
+    "token_id": "US1004",
+    "style": "city_singapore",
+    "group": "art",
+    "token": "home",
+    "value": "CITY_SINGAPORE_HOME",
+    "notes": "Sapporo in this city's style, behind Step out while the look is worn at home (2026-12-27, Cameron). Drawn by Claude."
   }
 ]

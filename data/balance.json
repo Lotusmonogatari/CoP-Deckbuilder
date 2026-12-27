@@ -641,5 +641,6 @@
   "stage_title_gap": 120,
   "party_name_wash": 0.38,
   "party_name_blur": 40,
+  "city_look_alignment_needed": 100,
   "xp_tiers": {}
 }

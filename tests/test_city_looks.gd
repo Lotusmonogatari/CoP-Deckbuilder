@@ -2,15 +2,23 @@ extends GutTest
 ## A city abroad wears its own look (2026-12-25, Cameron): which look and which room come from the workbook, the look goes over the player's
 ## own style only while they are there, and everything it needs is in the workbook and on disk.
 
-var _where: String
+const CHANGED: Array[String] = ["office_location", "owned_cosmetic_packages", "active_cosmetics", "pending_trigger_alerts", "alignment_bars", "xp"]
+
+var _kept := {}
+var _view := ""
 
 
 func before_each() -> void:
-	_where = GameState.office_location
+	for field in CHANGED:
+		var value: Variant = GameState.get(field)
+		_kept[field] = value.duplicate(true) if value is Array or value is Dictionary else value
+	_view = Layout.battle_view
 
 
 func after_each() -> void:
-	GameState.office_location = _where
+	for field: String in _kept:
+		GameState.set(field, _kept[field])
+	Layout.battle_view = _view
 
 
 func _cities() -> Array:
@@ -49,6 +57,74 @@ func test_the_look_is_on_abroad_and_off_at_home() -> void:
 		GameState.office_location = Offices.CAPITOL
 		assert_eq(UiStyle.city(), "", "none at home")
 		assert_eq(UiStyle.look_id(), own, "the player's own style is back")
+
+
+func _package(region: Dictionary) -> Dictionary:
+	return UiStyles.package_for(CityLooks.look_of(region), DataDB.cosmetic_packages)
+
+
+func _bar(region: Dictionary) -> String:
+	return CityLooks.bar_of(CityLooks.look_of(region), DataDB.regions, DataDB.region_bars)
+
+
+func _wear(region: Dictionary) -> void:
+	var package_id := str(_package(region)["package_id"])
+	GameState.owned_cosmetic_packages.append(package_id)
+	RunPurchases.equip_cosmetic(GameState, CosmeticPieces.UI_STYLE, package_id)
+
+
+## Worn at home (2026-12-27, Cameron): the look dresses the Office, but the player is not in the city.
+func test_a_look_worn_at_home_is_on_without_being_abroad() -> void:
+	for region: Dictionary in _cities():
+		GameState.office_location = Offices.CAPITOL
+		_wear(region)
+		assert_eq(UiStyle.look_id(), CityLooks.look_of(region))
+		assert_true(CityLook.active())
+		assert_false(CityLook.abroad())
+		assert_eq(CityLook.office_picture(), "OFFICE", "the office is still the player's own")
+		assert_ne(CityLook.art("home"), "", "%s has a skyline of home" % region["city"])
+		assert_ne(CityLook.art("home"), CityLook.art("map"), "which is not the city's own")
+
+
+func test_abroad_the_city_always_takes_over() -> void:
+	var cities := _cities()
+	for i in cities.size():
+		_wear(cities[i])
+		var visited: Dictionary = cities[(i + 1) % cities.size()]
+		GameState.office_location = str(visited["zone"])
+		assert_eq(UiStyle.look_id(), CityLooks.look_of(visited), "%s, whatever is worn at home" % visited["city"])
+		assert_true(CityLook.abroad())
+
+
+func test_a_look_is_earned_once_at_the_top_of_its_countrys_bar() -> void:
+	var need := Levers.whole("city_look_alignment_needed")
+	for region: Dictionary in _cities():
+		var package_id := str(_package(region)["package_id"])
+		GameState.owned_cosmetic_packages = []
+		GameState.pending_trigger_alerts = []
+		GameState.xp = 99999
+		RunPurchases.earn_city_look(GameState, _bar(region), need - 1)
+		assert_does_not_have(GameState.owned_cosmetic_packages, package_id, "one short is not there")
+		assert_ne(RunPurchases.buy_cosmetic_package(GameState, package_id), "", "and it cannot be bought")
+		assert_eq(GameState.xp, 99999, "nothing was charged")
+		RunPurchases.earn_city_look(GameState, _bar(region), need)
+		RunPurchases.earn_city_look(GameState, _bar(region), need)
+		assert_eq(GameState.owned_cosmetic_packages.count(package_id), 1)
+		assert_eq(GameState.pending_trigger_alerts.size(), 1, "told once")
+		RunPurchases.earn_city_look(GameState, _bar(region), 0)
+		assert_has(GameState.owned_cosmetic_packages, package_id, "kept when the number falls")
+
+
+## A game saved before the looks could be earned gets the one its bar already stands high enough for, and no other.
+func test_an_older_save_gets_the_look_its_bar_has_earned() -> void:
+	var cities := _cities()
+	GameState.owned_cosmetic_packages = []
+	GameState.alignment_bars = {}
+	RunBars.move(GameState, _bar(cities[0]), 100, "event")
+	RunBars.move(GameState, _bar(cities[1]), 1, "event")
+	GameState.owned_cosmetic_packages = []
+	RunPurchases.earn_past_city_looks(GameState)
+	assert_eq(GameState.owned_cosmetic_packages, [str(_package(cities[0])["package_id"])])
 
 
 func test_a_city_without_a_look_leaves_the_players_own() -> void:
@@ -99,14 +175,26 @@ func test_the_signs_letters_are_in_the_sign_font() -> void:
 		if words.is_empty():
 			continue   # its signs are in Latin letters; the small name beside one is the game's own Japanese font
 		for venue: Dictionary in DataDB.venues:
-			if str(venue.get("zone", "")) == str(region["zone"]):
-				words += UiKit.jp(venue)
+			words += UiKit.jp(venue)   # the places at home too: the look can be worn there
 		for letter: String in words:
 			assert_true(font.has_char(letter.unicode_at(0)) or letter == " ", "the sign font has %s" % letter)
 
 
 func test_the_battle_figures_rule_is_one_the_screen_knows() -> void:
-	assert_has([CityBattle.CHEST_UP, CityBattle.FULL], CityBattle.layout())
+	assert_has([BattleFigures.CLOSE_UP, BattleFigures.FULL], str(DataDB.get_rule(BattleFigures.RULE, "")))
+
+
+## Administration's Battle view (2026-12-27, Cameron): the player's pick wins in every look; until then each look has its own.
+func test_the_battle_view_is_the_players_to_pick() -> void:
+	GameState.office_location = Offices.CAPITOL
+	RunPurchases.equip_cosmetic(GameState, CosmeticPieces.UI_STYLE, "")
+	Layout.battle_view = ""
+	assert_eq(BattleFigures.view(), BattleFigures.FULL)
+	_wear(_cities()[0])
+	assert_eq(BattleFigures.view(), str(DataDB.get_rule(BattleFigures.RULE, "")))
+	for pick: String in [BattleFigures.FULL, BattleFigures.CLOSE_UP]:
+		Layout.battle_view = pick
+		assert_eq(BattleFigures.view(), pick)
 
 
 ## Every pair of ink and paper a city draws with reads: 4.5 to 1, the usual mark for running words.
@@ -146,7 +234,7 @@ func test_snow_lies_only_in_its_seasons() -> void:
 			seen[season] = true
 			var snow := listed.contains(season)
 			assert_eq(CityLook.frame_box(0).lip_px != 0.0, snow, "%s in %s" % [region["city"], season])
-			for token: String in ["ground", "map", "window"]:
+			for token: String in ["ground", "map", "window", "home"]:
 				assert_eq(CityLook.art(token) == CityLook.text("art", token), snow, "%s: the %s in %s" % [region["city"], token, season])
 		assert_eq(seen.size(), table.size(), "every season was looked at")
 	GameState.calendar = calendar

@@ -57,7 +57,7 @@ func test_the_office_changes_to_the_next_owned_look() -> void:
 	assert_eq(UiStyle.current(), LO)
 	var said: String = office.cycle_look()
 	assert_eq(UiStyle.current(), BC, "Living Office goes to Broadcast")
-	assert_eq(said, Text.say("look.changed", {"name": str(DataDB.get_cosmetic_package("CP07").get("name", ""))}))
+	assert_eq(said, Text.say("look.changed", {"name": str(DataDB.get_cosmetic_package("CP07").get("name_en", ""))}))
 	RunPurchases.equip_cosmetic(GameState, CosmeticPieces.UI_STYLE, "CP08")
 	office.cycle_look()
 	assert_eq(UiStyle.current(), LO, "Woodblock goes round to Living Office")

@@ -25,16 +25,21 @@ static var scope_accent := Color(0, 0, 0, 0)
 static func current() -> String:
 	if not scope.is_empty():
 		return UiStyles.WOODBLOCK
-	if not trying.is_empty():
-		return trying
-	return equipped() if city().is_empty() else UiStyles.LIVING_OFFICE
+	if not city().is_empty():
+		return UiStyles.LIVING_OFFICE
+	return trying if not trying.is_empty() else equipped()
 
 
-## The look a city abroad puts over everything while the player is there (2026-12-25, Cameron), or "" at home.
+## The city's look on every screen now, or "". Abroad it is always the look of the city the player is in, whatever they wear at home; at home
+## it is a city's look they have earned and put on (2026-12-25 and 2026-12-27, Cameron). CityLook.abroad() tells the two apart.
 static func city() -> String:
-	if not scope.is_empty() or not trying.is_empty() or not Offices.is_abroad(GameState.office_location):
+	if not scope.is_empty():
 		return ""
-	return CityLooks.look_of(RunTrips.region_here(GameState))
+	var worn := trying
+	if trying.is_empty():
+		var here := CityLooks.look_of(RunTrips.region_here(GameState)) if Offices.is_abroad(GameState.office_location) else ""
+		worn = here if not here.is_empty() else equipped()
+	return worn if CityLooks.is_city(worn) else ""
 
 
 ## The style the tokens, fonts and theme are read from: the city's look abroad, else the style in use.

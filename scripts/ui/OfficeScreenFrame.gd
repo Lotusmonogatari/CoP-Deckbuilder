@@ -41,6 +41,7 @@ var _subtitle_label: Label
 ##   footer     a Button for the fixed footer, or null
 ## A city's pages (2026-12-25) may also give:
 ##   ground     String, the UI Styles picture behind the page instead of the plain ground ("map")
+##   picture    String, with "ground": the UI Styles picture drawn in that one's place ("home")
 ##   banner     String, the id of a picture across the top of the page, under the top bar
 ##   title_px   float, the title's size in the mock-ups' pixels
 ##   foot       a Control for the fixed footer that is dressed already
@@ -50,7 +51,7 @@ func setup(config: Dictionary) -> void:
 	name = "OfficeScreenFrame"
 	theme = OfficeFrameStyles.frame_theme()
 	var ground := str(config.get("ground", ""))
-	add_theme_stylebox_override("panel", LevelBriefingStyles.ground_box(_look) if ground.is_empty() else CityLook.ground_box(ground))
+	add_theme_stylebox_override("panel", LevelBriefingStyles.ground_box(_look) if ground.is_empty() else CityLook.ground_box(ground, str(config.get("picture", ""))))
 	var banner := str(config.get("banner", ""))
 	if not banner.is_empty():
 		_add_banner(banner)

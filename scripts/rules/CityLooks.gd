@@ -27,6 +27,17 @@ static func is_city(style: String) -> bool:
 	return style.begins_with(PREFIX)
 
 
+## The alignment bar whose top earns this look for the player's own Office ("" when none): the bar the look's city feeds.
+static func bar_of(look: String, regions: Array, region_bars: Array) -> String:
+	for region: Dictionary in regions:
+		if look_of(region) != look or look.is_empty():
+			continue
+		for link: Dictionary in region_bars:
+			if str(link.get("region_id", "")) == str(region.get("region_id", "")):
+				return str(link.get("bar_id", ""))
+	return ""
+
+
 ## Which of the three rooms a stage is held in.
 static func room_kind(stage: Dictionary) -> String:
 	if str(stage.get("mode", COMBAT)) != COMBAT:

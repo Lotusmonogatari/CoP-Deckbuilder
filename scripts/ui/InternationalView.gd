@@ -26,6 +26,14 @@ static func detail_cards(look: Dictionary, bar_id: String, flights: Callable = C
 	var extremes := InternationalModel.extremes(bar_id)
 	if not extremes.is_empty():
 		rows.append(_extremes_card(look, extremes))
+	var reward := RunPurchases.city_look_package(bar_id)
+	if not reward.is_empty():
+		var card := OfficeFrameStyles.card(look, Text.say("bars.look_heading"))
+		card.name = "BarLook"
+		var owned: bool = GameState.owned_cosmetic_packages.has(str(reward["package_id"]))
+		_add_line(card, Text.say("bars.look_owned" if owned else "bars.look_waits", {"name": CosmeticPieces.field(reward, "name_en"),
+			"count": Levers.whole("city_look_alignment_needed")}))
+		rows.append(card)
 	rows.append(_wishes_card(look, "BarParties", Text.say("bars.parties_heading"), InternationalModel.wishes(bar_id, AlignmentBars.PARTY)))
 	rows.append(_wishes_card(look, "BarOrganizations", Text.say("bars.organizations_heading"), InternationalModel.wishes(bar_id, AlignmentBars.ORGANIZATION)))
 	var latest := InternationalModel.latest_moment(bar_id)

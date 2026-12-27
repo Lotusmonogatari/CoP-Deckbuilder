@@ -849,6 +849,7 @@ func load_save(saved: Dictionary) -> void:
 		patron_runtime = {}
 	drop_stale_ids()
 	grant_default_ui_style()
+	RunPurchases.earn_past_city_looks(self)
 	sanitize_loaded_run()
 
 

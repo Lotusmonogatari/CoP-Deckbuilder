@@ -348,6 +348,7 @@ func _build_notices_and_party_labels() -> void:
 	var heading := _title.get_parent()
 	heading.add_child(_title_party)
 	heading.move_child(_title_party, _title.get_index() + 1)
+	heading.sort_children.connect(_tidy_title)
 
 
 ## Lets the portrait give way to the text, and re-fits it whenever the page or its scroll box changes size.
@@ -624,7 +625,7 @@ func _build() -> void:
 		if not _week_report_open and _venues != null:
 			_venues.show_campaign_banner_if_due()
 	_install_room_objects()
-	if _city_map_due and CityLook.active() and not RunLevel.is_in_level(GameState):
+	if _city_map_due and CityLook.abroad() and not RunLevel.is_in_level(GameState):
 		_city_map_due = false
 		_venues.show_map()
 	_building = false
@@ -1337,7 +1338,7 @@ func _play_flight(words: String, on_midpoint: Callable) -> void:
 func _on_landed(result: Dictionary) -> void:
 	_venues.close_all()
 	_reputation_menu.close()
-	if UiStyle.look_changed():
+	if UiStyle.look_changed() or CityLook.active():   # the look worn at home may be this very city's: its map still has to open
 		# A city's look goes on when the plane lands there and comes off when it lands at home (2026-12-25): like a style from the
 		# Marketplace it is read as a screen builds, so the Office is built again and the report opens on it.
 		SaveManager.autosave()
@@ -1753,7 +1754,7 @@ func _pick_event_picture(event_id: String, event: Dictionary, scene: Dictionary,
 		# A scene in a city abroad wears that city's office (OFFICE_TOKYO), so one picture serves both.
 		var office := DecisionScenes.office(scene)
 		var place_picture := RunTrips.office_picture(office) if Offices.is_abroad(office) else "; ".join(ArtLoader.shared_office_pictures(office))
-		if CityLook.active() and ArtLoader.background_path(place_picture).is_empty():
+		if CityLook.abroad() and ArtLoader.background_path(place_picture).is_empty():
 			place_picture = CityLook.art("window")   # the city through a window, until its office is drawn
 		if place_picture.contains(";") or not ArtLoader.background_path(place_picture).is_empty():
 			picture_cell = place_picture
@@ -2115,6 +2116,7 @@ func _show_broken_promises_if_any() -> void:
 ## each one exists (QC audit 2026-11-03: the key used to be built at runtime).
 const TRIGGER_ALERT_KEYS := {
 	"backing_lapsed": {"entered": "office.trigger.backing_lapsed.entered"},
+	"city_look": {"entered": "office.trigger.city_look.entered"},   # a country's bar reached the top (2026-12-27)
 	"funding_freeze": {"entered": "office.trigger.funding_freeze.entered", "left": "office.trigger.funding_freeze.left"},
 	"gaffe_penalty": {"entered": "office.trigger.gaffe_penalty.entered"},
 	"steering_committee": {"entered": "office.trigger.steering_committee.entered", "left": "office.trigger.steering_committee.left"},
@@ -2695,7 +2697,12 @@ func _style_package(style: String) -> Dictionary:
 ## The style this New Game screen is showing (and the new run will start in): one being tried, else the
 ## one already equipped.
 func _chosen_style() -> String:
-	return UiStyle.chosen()
+	return _sold_style(UiStyle.chosen())
+
+
+## A new run starts in one of the three styles: a city's look is earned in each game (2026-12-27, Cameron), so from one it is the default.
+static func _sold_style(style: String) -> String:
+	return style if style in UiStyles.ALL else UiStyle.default_style()
 
 
 
@@ -2718,8 +2725,7 @@ func _on_theme_picked(style: String, first_run: bool) -> void:
 func _adopt_chosen_style() -> void:
 	var style: String = UiStyle.trying
 	UiStyle.trying = ""
-	if style.is_empty():
-		style = UiStyle.chosen()
+	style = _sold_style(style if not style.is_empty() else UiStyle.chosen())
 	var package_id := str(_style_package(style).get("package_id", ""))
 	GameState.owned_cosmetic_packages.assign(GameState.owned_cosmetic_packages.filter(
 		func(owned: String) -> bool: return UiStyles.style_of(DataDB.get_cosmetic_package(owned)).is_empty()))
@@ -4078,63 +4084,73 @@ const STYLES_TAB := "Styles"
 func _style_cards(look: Dictionary) -> Array[Control]:
 	var rows: Array[Control] = []
 	rows.append(_ground_line(Text.say("shop.styles_blurb"), look))
-	if CityLook.active():
+	if CityLook.abroad():
 		var locked := _ground_line(Text.say("city.look_locked", {"city": str(RunTrips.region_here(GameState).get("city", ""))}), look)
 		locked.name = "CityLookNote"
 		rows.append(locked)
-	var in_use := UiStyle.equipped()
 	for style: String in UiStyles.ALL:
-		var package := UiStyles.package_for(style, DataDB.cosmetic_packages)
-		var package_id := str(package.get("package_id", ""))
-		var frame_card := OfficeFrameStyles.card(look)
-		var card := VBoxContainer.new()
-		card.name = "StyleCard_" + style
-		card.add_theme_constant_override("separation", 8)
-		frame_card.get_node("Column").add_child(card)
-		card.add_child(_style_swatch(style))
-		var name := CosmeticPieces.field(package, "name_en")
-		# The style's icon (assets/icons/CP07 to CP09) beside its name.
-		var title_row := HBoxContainer.new()
-		title_row.add_theme_constant_override("separation", 12)
-		var icon := TextureRect.new()
-		icon.name = "StyleIcon_" + style
-		icon.texture = ArtLoader.item_icon(CosmeticPieces.field(package, "icon"))
-		icon.custom_minimum_size = Vector2(96, 96)
-		icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-		icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-		title_row.add_child(icon)
-		var heading := UiKit.heading(name)
-		heading.custom_minimum_size.x = 0.0
-		heading.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		title_row.add_child(heading)
-		card.add_child(title_row)
-		var desc := UiKit.line(CosmeticPieces.field(package, "description"), "SmallLabel")
-		desc.custom_minimum_size.x = 0.0
-		card.add_child(desc)
-		if style == in_use:
-			var state := UiKit.line(Text.say("shop.style_in_use"))
-			state.name = "StyleState_" + style
-			state.custom_minimum_size.x = 0.0
-			card.add_child(state)
-		elif GameState.owned_cosmetic_packages.has(package_id):
-			var use := UiKit.action_button(Text.say("shop.style_use"), "", _on_use_style.bind(package_id))
-			use.name = "StyleUse_" + style
-			OfficeFrameStyles.dress_card_button(use, look)
-			use.custom_minimum_size.y = OfficeFrameStyles.touch_height()
-			card.add_child(use)
-		else:
-			var refusal := CosmeticPieces.buy_refusal(package, GameState.owned_cosmetic_packages, GameState.xp,
-				int(GameState.meta.get("Funds", 0)), Text.phrase())
-			var unlock := UiKit.action_button(Text.say("shop.style_unlock", {"price": _price_text(package)}),
-				refusal, _on_buy_style.bind(package_id))
-			unlock.name = "StyleUnlock_" + style
-			OfficeFrameStyles.dress_card_button(unlock, look, refusal.is_empty())
-			unlock.custom_minimum_size.y = OfficeFrameStyles.touch_height()
-			card.add_child(unlock)
-		rows.append(frame_card)
+		rows.append(_style_card(style, look))
+	# The cities' looks (2026-12-27, Cameron): earned at the top of a country's bar, never sold.
+	rows.append(_ground_line(Text.say("shop.styles_city_blurb", {"count": Levers.whole("city_look_alignment_needed")}), look))
+	for style: String in UiStyles.city_styles(DataDB.cosmetic_packages):
+		rows.append(_style_card(style, look))
 	var footer := _ground_line(Text.say("shop.style_footer"), look)
 	rows.append(footer)
 	return rows
+
+
+## One style: its picture, its icon and name, what it is, and its state: in use, a button to use it, its price, or what earns it.
+func _style_card(style: String, look: Dictionary) -> Control:
+	var package := UiStyles.package_for(style, DataDB.cosmetic_packages)
+	var package_id := str(package.get("package_id", ""))
+	var frame_card := OfficeFrameStyles.card(look)
+	var card := VBoxContainer.new()
+	card.name = "StyleCard_" + style
+	card.add_theme_constant_override("separation", 8)
+	frame_card.get_node("Column").add_child(card)
+	card.add_child(_style_swatch(style))
+	card.add_child(_style_title(style, package))
+	var desc := UiKit.line(CosmeticPieces.field(package, "description"), "SmallLabel")
+	desc.custom_minimum_size.x = 0.0
+	card.add_child(desc)
+	if style == UiStyle.equipped():
+		var state := UiKit.line(Text.say("shop.style_in_use"))
+		state.name = "StyleState_" + style
+		state.custom_minimum_size.x = 0.0
+		card.add_child(state)
+		return frame_card
+	var button: Button
+	if GameState.owned_cosmetic_packages.has(package_id):
+		button = UiKit.action_button(Text.say("shop.style_use"), "", _on_use_style.bind(package_id))
+		button.name = "StyleUse_" + style
+		OfficeFrameStyles.dress_card_button(button, look)
+	else:
+		var refusal := Text.say("shop.style_city_locked", RunPurchases.city_look_words(GameState, package)) if CityLooks.is_city(style) \
+			else CosmeticPieces.buy_refusal(package, GameState.owned_cosmetic_packages, GameState.xp, int(GameState.meta.get("Funds", 0)), Text.phrase())
+		button = UiKit.action_button(Text.say("shop.style_unlock", {"price": _price_text(package)}), refusal, _on_buy_style.bind(package_id))
+		button.name = "StyleUnlock_" + style
+		OfficeFrameStyles.dress_card_button(button, look, refusal.is_empty())
+	button.custom_minimum_size.y = OfficeFrameStyles.touch_height()
+	card.add_child(button)
+	return frame_card
+
+
+## The style's icon (assets/icons/, by its package) beside its name.
+func _style_title(style: String, package: Dictionary) -> Control:
+	var row := HBoxContainer.new()
+	row.add_theme_constant_override("separation", 12)
+	var icon := TextureRect.new()
+	icon.name = "StyleIcon_" + style
+	icon.texture = ArtLoader.item_icon(CosmeticPieces.field(package, "icon"))
+	icon.custom_minimum_size = Vector2(96, 96)
+	icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	row.add_child(icon)
+	var heading := UiKit.heading(CosmeticPieces.field(package, "name_en"))
+	heading.custom_minimum_size.x = 0.0
+	heading.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	row.add_child(heading)
+	return row
 
 
 ## The style's preview: a screenshot of the Office in that style, or, when none is drawn, a strip of
@@ -4186,7 +4202,7 @@ func _on_use_style(package_id: String) -> void:
 func cycle_look() -> String:
 	if GameState.awaiting_new_game or not UiStyle.trying.is_empty():
 		return Text.say("look.office_only")
-	if CityLook.active():
+	if CityLook.abroad():
 		return Text.say("city.look_locked", {"city": str(RunTrips.region_here(GameState).get("city", ""))})
 	var owned := UiStyles.owned_styles(GameState.owned_cosmetic_packages, DataDB.get_cosmetic_package)
 	var next := UiStyles.next_style(UiStyle.equipped(), owned)
@@ -4194,7 +4210,7 @@ func cycle_look() -> String:
 		return Text.say("look.only_one")
 	var package := _style_package(next)
 	_on_use_style(str(package.get("package_id", "")))
-	return Text.say("look.changed", {"name": str(package.get("name", ""))})
+	return Text.say("look.changed", {"name": CosmeticPieces.field(package, "name_en")})
 
 
 ## A Marketplace tab button: rebuild the page for that tab.
@@ -5142,6 +5158,12 @@ func _on_fire_staff_confirmed() -> void:
 # ---------------------------------------------------------------------------
 # Two offices (2026-11-20, Cameron): where the player stands and the trip between.
 
+## A party that fell to a line of its own (a city's wide letters) starts with its name, not with the dot that joins it to the player's.
+func _tidy_title() -> void:
+	if CityLook.active() and _title_party.position.y > _title.position.y + _title.size.y * 0.5:
+		_title_party.text = _title_party.text.trim_prefix("· ")
+
+
 ## The picture behind the Office: the Capitol's, or this protagonist's District office (a labelled placeholder
 ## until it is drawn). Called when the screen opens and after every trip.
 func _apply_office_look() -> void:
@@ -5428,7 +5450,7 @@ func _show_levels() -> void:
 	if CityLook.active():
 		CityViews.light_levels(rows)
 		var frame := OfficeScreenFrame.new()
-		frame.setup({"title": Text.say("city.levels_title", {"city": str(RunTrips.region_here(GameState).get("city", ""))}),
+		frame.setup({"title": Text.say("city.levels_title", {"city": str(RunTrips.region_here(GameState).get("city", ""))}) if CityLook.abroad() else Text.say("office.levels_title"),
 			"title_px": 32.0, "chips": CityViews.status_chips(), "rows": rows})
 		_levels_panel.open_frame(frame, Text.say("city.map_back") if _venues.map_is_open() else Text.say("ui.back_office"))
 	else:
@@ -5780,7 +5802,7 @@ func _level_row_plain(level: Dictionary) -> Control:
 	var trip_hours := RunOffices.level_trip_hours(GameState, level)
 	if trip_hours > 0:
 		place_line = "%s · %s" % [place_line, Text.say("office.level_travel_line", {"count": trip_hours})]
-	if not CityLook.active() or trip_hours > 0:   # a city's list holds only its own levels, under its name
+	if not CityLook.abroad() or trip_hours > 0:   # a city's list holds only its own levels, under its name
 		box.add_child(UiKit.line(place_line, "SmallLabel"))
 	var level_bill := str(DataDB.get_floor_vote(str(level.get("level_id", ""))).get("bill_id", ""))
 	if not level_bill.is_empty() and RunPledges.is_pledged(GameState, level_bill):

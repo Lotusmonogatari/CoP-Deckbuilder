@@ -124,13 +124,11 @@ def rename(font: TTFont, family: str) -> None:
 
 
 def sign_characters() -> str:
-    """The Japanese and Chinese on the cities' signs: every place and city name abroad."""
+    """The Japanese and Chinese on the cities' signs: every place's name, abroad and at home (a city's look can be worn at home, 2026-12-27)."""
     out = set()
-    regions = json.loads((ROOT / "data/regions.json").read_text(encoding="utf-8"))
-    zones = {row["zone"] for row in regions}
     for venue in json.loads((ROOT / "data/venues.json").read_text(encoding="utf-8")):
-        if venue.get("zone") in zones:
-            out.update(venue.get("name_jp") or "")
+        out.update(venue.get("name_jp") or "")
+    out.update("外出")   # Step out's own accent (venue.map_subtitle_jp)
     for row in json.loads((ROOT / "data/ui_styles.json").read_text(encoding="utf-8")):
         if str(row.get("style", "")).startswith("city_") and row.get("token") == "sign" and row.get("group") == "art":
             out.update(row.get("value") or "")

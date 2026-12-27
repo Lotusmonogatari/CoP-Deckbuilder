@@ -143,7 +143,7 @@ static func effect_button(title: String, effect: String, refusal: String, on_pre
 ## button, read as one thing.
 static func tight_column() -> VBoxContainer:
 	var box := VBoxContainer.new()
-	box.add_theme_constant_override("separation", 2)
+	box.add_theme_constant_override("separation", 10 if CityLook.active() else 2)   # a city's edges glow or stand out: words keep clear of them
 	return box
 
 

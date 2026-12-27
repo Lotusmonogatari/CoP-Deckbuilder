@@ -169,7 +169,8 @@ func _set_the_room(rng: RandomNumberGenerator) -> void:
 func _dress_city() -> void:
 	if not CityLook.active():
 		return
-	_background.art_id = str(_stage.get("stage_id", ""))
+	if CityLook.abroad():   # at home the corridor on the way stays, dressed in the look the player wears (2026-12-27)
+		_background.art_id = str(_stage.get("stage_id", ""))
 	CityLook.fit_room(self, _background)
 
 

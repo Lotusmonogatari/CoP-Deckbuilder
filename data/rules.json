@@ -551,7 +551,7 @@
       "chest_up",
       "full"
     ],
-    "question": "In a battle abroad, how are the two people drawn over the city's room?",
+    "question": "In a city's look, how are the two people in a battle drawn until the player picks a Battle view in Administration?",
     "means": {
       "chest_up": "Large, from the chest up, with the speech box over their lower half (the mockup).",
       "full": "Whole figures, head to foot, standing in the room."

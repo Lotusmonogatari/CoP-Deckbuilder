@@ -177,6 +177,8 @@ func _ready() -> void:
 	if CityLook.active():
 		_city = CityBattle.new()
 		_city.setup(self)
+	elif BattleFigures.view() == BattleFigures.CLOSE_UP:
+		BattleFigures.frame_close_up($Safe/Column/OpponentRow/ArtBox as Control, %PlayerPortrait as Control, %Portrait as Control)
 	start_battle()
 
 

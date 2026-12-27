@@ -4975,3 +4975,12 @@ The other five cities of "City looks abroad", built like Tokyo: the same facts, 
 - **Party names** stand on a see-through wash of the party's color with blurred edges, in place of the near-black or near-white plate: the Parties tab, the Office header, the new-game picker and the battle's Details. The letters are in the page's ordinary ink, because letters in the party's own color could not be read on a wash of the same color. `PartyLabel`; the strength and the blur are "Party Name: Wash" and "Party Name: Blur" in the Balance tab.
 - **No tag for your own party:** "(your party)" on the Parties tab, ", your party" on a country's page and "(yours)" on the leaders' strip are gone, with their three Text rows. Your own party's leader still stands first in the strip.
 - **Reputation, Overview:** the International card shows each country's icon beside its name (a labelled blue square until it is drawn).
+
+## The six cities' looks at home, and a battle view button (2026-12-27, Cameron)
+
+- **Earned, never sold:** the looks of Tokyo, Washington, D.C., Lima, Rome, Beijing and Singapore can be worn at home. Each is free once alignment with its country reaches 100 ("City Look: Alignment Needed" in the Balance tab), and is kept for the rest of that game even if the number falls. The Office says when one is earned; the country's page and the Market's Office styles say what is still needed. An older save whose bar has already reached 100 gets its look when it is loaded. New Game does not offer them.
+- **A city always takes over:** during a visit the visited city's look replaces whatever is worn at home, another city's look included.
+- **Sapporo's skyline in each look:** Step out at home shows the Coliseum of Parliament, the tower and the Super Station in each city's style (`design/home_skylines/`). Beijing has one for each season. Claude's drawings; a painting can replace any of them.
+- **At home it reads as home:** no city name, no Fly Home, home places on the map, every home place name in the sign fonts, and the usual corridor between arenas. Words keep clear of the glowing or heavy edges of buttons, and a party name that falls to a second line loses its leading dot.
+- **Battle view:** Administration, Display, has a button between Close up and Full view. It works in all nine looks, at home and abroad, and is remembered on the device. Until it is pressed the cities' looks use close up and the other three full view, as before.
+- **Fixed on the way:** the two-finger hold that changes the look now says the look's name (it was blank).

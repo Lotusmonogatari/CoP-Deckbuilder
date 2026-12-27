@@ -97,6 +97,7 @@ static func move(gs: Node, bar_id: String, delta: int, why: String, id: String =
 		while history.size() > Levers.whole("bar_history_kept"):
 			history.pop_front()
 		RunExtremes.on_moved(gs, bar_id, before, after)
+		RunPurchases.earn_city_look(gs, bar_id, after)
 	return after - before
 
 

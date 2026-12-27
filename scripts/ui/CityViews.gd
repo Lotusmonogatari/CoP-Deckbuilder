@@ -53,6 +53,12 @@ static func map_rows(region: Dictionary, venues: Array, go: Callable) -> Array[C
 	for link: Dictionary in DataDB.region_bars:
 		if str(link.get("region_id", "")) == str(region.get("region_id", "")) and RunBars.is_running(str(link["bar_id"])):
 			rows.append(bar_card(InternationalModel.bar(str(link["bar_id"]))))
+	rows.append_array(places(venues, go))
+	return rows
+
+
+static func places(venues: Array, go: Callable) -> Array[Control]:
+	var rows: Array[Control] = []
 	for index in venues.size():
 		rows.append(place(venues[index], index, go))
 	return rows

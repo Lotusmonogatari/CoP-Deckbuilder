@@ -4,12 +4,11 @@ extends RefCounted
 ## the two people in it, the name and the move over the picture, the question, the support bar and the energy in quiet panels, the hand, and
 ## the buttons side by side at the foot. The nodes are the battle's own, moved and dressed: every number, name and button is the same one.
 ##
-## THE FIGURES HAVE TWO LAYOUTS TO COMPARE (Cameron, 2026-12-25), the Rules tab's city_battle_figures: "chest_up" (large, cut off by the
-## panels as in the mock-up) and "full" (the whole figure stands in the picture).
+## The figures have two layouts (BattleFigures): "chest_up" (large, cut off by the panels as in the mock-up) and "full" (the whole figure
+## stands in the picture). The player flips between them in Administration.
 
-const CHEST_UP := "chest_up"
-const FULL := "full"
-const RULE := "city_battle_figures"
+const CHEST_UP := BattleFigures.CLOSE_UP
+const FULL := BattleFigures.FULL
 
 ## In the mock-ups' 390 px wide screen: where each figure's middle is, and how tall a chest-up figure would be from head to foot.
 const PLAYER_MIDDLE := 78.0
@@ -69,7 +68,7 @@ func banner_centre() -> float:
 
 
 static func layout() -> String:
-	return str(DataDB.get_rule(RULE, CHEST_UP))
+	return BattleFigures.view()
 
 
 ## Puts the picture's edge at the foot of the art box and the two figures in it.
