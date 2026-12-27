@@ -507,3 +507,13 @@ These replace the older note in section 1 that no minister changes after October
 | The Coast Guard and foreign boats | It boards them **at sea under authorized circumstances, and otherwise mainly at port** |
 
 **Open:** whether Rokkasho ran over its budget. The pages leave it out.
+
+## 33. District casework (Cameron, 2026-12-27)
+
+| Subject | Ruling |
+|---|---|
+| Gifts and paying for constituents' events | Lawful and ordinary for families, clubs, schools, and community groups. **Only paying for a private business's event is potentially unlawful** (the Chamber of Commerce, or a company that asks for a gift or money for a private event), so only those choices can bring claim H15 |
+| Recall | The rule against recall and early elections covers **the National Assembly only**. A mayor may be recalled, and a town council may vote no confidence in one |
+| Prices and frequency | Casework asks for 30,000円 at most, and is about one in three of the chance events at the District office |
+
+**Open:** whether the wartime memorial (T17, I01) and the harassment stories (B20, D12) belong in the game. The 100 ideas are sorted in `design/review/CASEWORK_AND_IDEAS_2026-12-27.xlsx`; none is approved to build.

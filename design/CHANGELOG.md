@@ -5052,3 +5052,20 @@ The smallest version that shows it, for test builds only. A fifth test start, "N
 - **2,268 commas in 2,188 workbook cells**, Cameron's own lines included at his word: cues, bills, topics, events, news, Library pages, choices, and buttons. A grammar parser found the candidates and each one was read before it was changed. Pairs ("the pay and the pension"), names (Committee on Ethics and Prosecution), and phrases such as "won or lost" are untouched. Working notes and picture descriptions that players never see were left alone.
 - The one list the code builds itself (the organizations a staff member is close to) takes the comma too when it has three or more.
 - **The Coast Guard** boards foreign boats at sea under authorized circumstances, and otherwise mainly at port (`design/CANON_RULINGS.md` section 32; LD345).
+
+## District casework: 55 events, and a tourist who is no longer on stage (2026-12-27, Cameron)
+
+**EV870 to EV924** are in the game: 47 chance events about the ordinary requests that reach a district office (noise, chairs, snow, a lost cat), and 8 follow-ups. They come from Cameron's casework package, revised around his edits to its Overview tab.
+
+| Part | What changed from the package |
+|---|---|
+| Cameron's edits | Carried through choices, results, prices, and follow-ups. "Ask for pictures" gives District awareness |
+| Prices | 30,000円 at most (the package went to 60,000円). The Taxpayers' Alliance minds spending above 10,000円 |
+| Frequency | Weight 4, about one in three of the chance events early in a game |
+| Places and seasons | Each district's own town hall, harbor, and hospital. No month or season that could be wrong |
+| Organizations | A lead is named in the story or left blank. Penalties for organizations outside the scene removed or explained |
+| Claims | H15 (office funds paid a private business's bill) from EV883, EV884, and EV889; H16 (a call about a job) from EV914. Family parties and youth teams bring no claim (Cameron's ruling, `CANON_RULINGS.md` section 33) |
+
+Every line before and after, and a verdict on each of the 100 ideas, is in `design/review/CASEWORK_AND_IDEAS_2026-12-27.xlsx`. None of the 100 ideas is built.
+
+**Fix.** Niamh Gallagher (CA52, a tourist) was listed as "on stage today" at the Sapporo Stage beside Akahime (VEN05), and Watch the Performance could pick the tourist. The code took anyone with days and months at the Stage for a performer. Now only the VEN people perform; Niamh is in the audience and can still be overheard.

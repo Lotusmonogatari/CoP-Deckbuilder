@@ -983,5 +983,29 @@
     "source": "Hand-made",
     "note": "Claude's draft 2026-12-24; fired by EV155 and EV156 choice B. Accuser blank: the person in the scene says it.",
     "accuser": null
+  },
+  {
+    "claim_id": "H15",
+    "kind": "Scandal!",
+    "claim_en": "{accuser_full} has a receipt showing that {player}'s office funds paid a private business's bill.",
+    "fits": [
+      "any"
+    ],
+    "target": "Player",
+    "source": "Hand-made",
+    "note": "Claude's draft 2026-12-26",
+    "accuser": null
+  },
+  {
+    "claim_id": "H16",
+    "kind": "Scandal!",
+    "claim_en": "{accuser_full} has the date of a telephone call from {player} about a job opening, and the marks of the applicant who was passed over for a supporter's grandchild.",
+    "fits": [
+      "any"
+    ],
+    "target": "Player",
+    "source": "Hand-made",
+    "note": "Claude's draft 2026-12-26",
+    "accuser": null
   }
 ]
