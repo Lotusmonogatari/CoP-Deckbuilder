@@ -4968,3 +4968,4 @@ The other five cities of "City looks abroad", built like Tokyo: the same facts, 
 - **LV272 (TP113):** Butsutou is neutral on the patrols and has three new lines for it. The other party positions, and the organizations of LV272 and LV273, stand as drafted.
 - **The reserves:** five lines about Japan and the USA (TP79, TP91, BI77) now say that the reserves are in dollars today. The amounts are in flux, so characters may argue about how much is held, and no line gives a fixed size.
 - **Rivals:** RV05 is Tadahiko Horinouchi (was Kimihito Saionji), RV14 is Shigemasa Tachikawa (was Masamune Kitabatake), RV20 is Wataru Sakuraba (was Wataru Amamiya). The other 17 names stay.
+- **Party icons:** Cameron's six badges (`PT01.png` to `PT06.png`) replace the lettered squares on the Parties tab, the party pages, Your Record and the amendment card. Forty-six pictures are left on the list of what is needed (`design/review/ART_NEEDED_2026-12-26.md`).

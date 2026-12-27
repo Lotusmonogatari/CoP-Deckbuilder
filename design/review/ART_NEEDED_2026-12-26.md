@@ -16,8 +16,8 @@ Read from the data and the folders on disk. The opponents are in `op_art_priorit
 | 7b | Portraits of the 20 rivals (`RV01_neutral.png` to `RV20_neutral.png`, in `assets/characters/`) | 20 | A green box with the file name, in the debate |
 | 7c | Icons for the street supplies (tissues, posters, hand warmers, megaphone) | 4 | Simple icons Claude drew |
 | 7d | Icons for the six countries (`BR01.png` to `BR06.png`) | 6 | A blue square with the country's name |
-| 7e | Icons for the six parties (`PT01.png` to `PT06.png`) | 6 | A square in the party's color with its initials |
-| | **Needed** | **52** | |
+| 7e | ~~Icons for the six parties~~ | Done | In the game since 2026-12-27 |
+| | **Needed** | **46** | |
 | 8 | Pictures for events that have none | up to 64 | The event shows without a picture |
 | 9 | Painted versions of the city drawings | 42, and 18 for Beijing's seasons | The drawings from the mock-ups |
 | | **Would be nice** | **up to 124** | |
@@ -140,7 +140,7 @@ Folder `assets/icons/`, square, 1024 x 1024, transparent, in the look of the org
 
 ## 7e. Party icons
 
-Folder `assets/icons/`, square, 1024 x 1024. The party's initials on its color (Cameron, 2026-12-26).
+**Done (2026-12-27).** Cameron drew six badges with each party's Japanese name on its color. The table is what was asked for.
 
 | File | Party | Letters | Color (R, G, B) |
 |---|---|---|---|

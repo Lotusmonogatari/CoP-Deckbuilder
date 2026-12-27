@@ -17,7 +17,7 @@ stands in for every expression.
 | Organisation icons | 32 / 32 |
 | Audience icons (Boosters panel) | 5 / 5 |
 | Country icons | 0 / 6 |
-| Party icons | 0 / 6 |
+| Party icons | 6 / 6 |
 | Shop item icons | 49 / 61 |
 | Cosmetic package icons | 9 / 9 |
 | Venue backgrounds | 43 / 44 |
@@ -975,12 +975,12 @@ stands in for every expression.
 
 | File | For | Drawn |
 |---|---|---|
-| PT01.png | Butsutou | ☐ |
-| PT02.png | Yezo Heritage Party | ☐ |
-| PT03.png | Frontier Party | ☐ |
-| PT04.png | Five Point Independents | ☐ |
-| PT05.png | Keizaijiyuutou | ☐ |
-| PT06.png | Country Initiative | ☐ |
+| PT01.png | Butsutou | ✓ |
+| PT02.png | Yezo Heritage Party | ✓ |
+| PT03.png | Frontier Party | ✓ |
+| PT04.png | Five Point Independents | ✓ |
+| PT05.png | Keizaijiyuutou | ✓ |
+| PT06.png | Country Initiative | ✓ |
 
 ## Shop item icons — `assets/icons/`
 
