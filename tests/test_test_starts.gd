@@ -34,6 +34,8 @@ func test_every_start_opens_on_its_date_with_its_numbers() -> void:
 func test_the_morning_of_campaign_open_waits_for_the_player() -> void:
 	var outcomes := {"behind": Selection.LIST, "close": Selection.SMD, "ahead": Selection.SMD_SAFETY_NET}
 	for start: Dictionary in RunTestStart.rows():
+		if str(ElectionCycle.phase_on(WeekCalendar.parse_date(str(start["date"])), DataDB.election_cycles)["phase"]) != ElectionCycle.CAMPAIGN:
+			continue   # a start after the election (the next test)
 		for protagonist: Dictionary in DataDB.protagonists:
 			GameState.start_new_run(str(protagonist["player_id"]))
 			RunTestStart.apply(GameState, start)
@@ -49,6 +51,16 @@ func test_the_morning_of_campaign_open_waits_for_the_player() -> void:
 			var result := RunCampaign.take_selection(GameState, cycle)
 			if outcomes.has(str(start["id"])):
 				assert_eq(str(result["outcome"]), str(outcomes[str(start["id"])]), "%s: %s" % [who, result])
+
+
+## The election behind the start is over: no committee, no count, and the player still has the seat.
+func test_a_start_after_an_election_does_not_hold_it_again() -> void:
+	for protagonist: Dictionary in DataDB.protagonists:
+		var who := str(protagonist["player_id"])
+		GameState.start_new_run(who)
+		assert_true(RunTestStart.apply(GameState, RunTestStart.row("new_seats")), who)
+		assert_true(RunCampaign.election_due(GameState).is_empty(), who + ": no Election Day is owed")
+		assert_true(RunCampaign.selection_due(GameState).is_empty(), who + ": no committee is owed")
 
 
 func test_a_start_that_is_no_workday_changes_nothing() -> void:

@@ -33,6 +33,12 @@ static func apply(gs: Node, start: Dictionary) -> bool:
 		return false
 	# The votes first: each applies its law's effects, and the row's own numbers then have the last word.
 	_cast_votes(gs, int(start.get("votes", 0)), days)
+	# Then the new Assembly, if an election changed it: laws already voted on keep the count they passed with.
+	var seats: Dictionary = start.get("seats", {})
+	if DataDB.seat_the_assembly(seats):
+		gs.assembly_seats = seats.duplicate()
+	else:
+		push_error("Test start %s: its seats do not add up to the House" % start.get("id", ""))
 	gs.calendar = {"week": days / 7, "phase": WeekCalendar.WORK, "hours": days % 7 * int(cfg["workday_hours"])}
 	var week_hours := WeekCalendar.pool_hours(WeekCalendar.WORK, cfg) + WeekCalendar.pool_hours(WeekCalendar.WEEKEND, cfg)
 	gs.time_units = days / 7 * week_hours + int(gs.calendar["hours"])
@@ -125,6 +131,11 @@ static func _close_the_past(gs: Node) -> void:
 	behind.append_array(DecisionScenes.due_follow_ups(RunScenes.scenes(gs), gs.decision_log, today, RunCampaign.challenge_outcomes(gs), RunStance.law_facts(gs)))
 	for scene: Dictionary in behind:
 		gs.decision_log[str(scene.get("scene_id", ""))] = {"day": today, "choice": gs.WHIP_SKIPPED_LETTER}
+	# An election already behind the start was held and won, or the Office would hold it now.
+	for cycle: Dictionary in ElectionCycle.normalized(DataDB.election_cycles):
+		if int(cycle["day"]) < today:
+			gs.selection_results.append({"cycle_id": cycle["id"], "outcome": Selection.SMD})
+			gs.election_results.append({"cycle_id": cycle["id"], "kind": "seated", "seated": true})
 	var info: Dictionary = gs.election_phase()
 	if str(info["phase"]) == ElectionCycle.CAMPAIGN:
 		RunCampaign.campaign_banner_shown(gs, "%s:%s" % [info["cycle_id"], ElectionCycle.ANNOUNCEMENT])

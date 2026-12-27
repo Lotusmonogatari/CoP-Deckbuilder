@@ -17,7 +17,9 @@
     "  fund, capital     the campaign fund (yen) and campaign capital",
     "  van               -1 none, 0 to 2 the van's tier",
     "  campaign_staff    campaign staff ID and tier",
-    "  items             item ID and how many"
+    "  items             item ID and how many",
+    "  seats             parties whose seats the election changed, by ID (PT01 Butsutou, PT02 Yezo Heritage, PT03 Frontier, PT04 Five Point,",
+    "                    PT05 Keizaijiyuutou, PT06 Country Initiative). All six must still add up to 101. Every bill's votes follow."
   ],
   "starts": [
     {
@@ -40,6 +42,14 @@
       "pc": 3000, "awareness": {"district": 85, "national": 80}, "standing": 70, "standing_with": {"BO32": 80},
       "strength": 72, "votes": 25, "cards": 70, "fund": 6000000, "capital": 2500, "van": 2,
       "campaign_staff": {"CS02": 2, "CS03": 1, "CS05": 1}, "items": {"SH25": 3, "SH27": 3, "SH30": 3, "SH31": 3, "SH59": 2}
+    },
+    {
+      "id": "new_seats", "label": "New Assembly", "date": "21.12.13", "office": "Capitol",
+      "meta": {"Constituency support": 85, "Reputation": 80, "Funds": 500000, "Party support": 90},
+      "pc": 5000, "awareness": {"district": 85, "national": 80}, "standing": 80, "standing_with": {"BO32": 80},
+      "strength": 72, "votes": 10, "cards": 70, "fund": 1000000, "capital": 500, "van": 1,
+      "campaign_staff": {}, "items": {"SH25": 3, "SH27": 3},
+      "seats": {"PT03": 22, "PT05": 28, "PT01": 21}
     }
   ]
 }

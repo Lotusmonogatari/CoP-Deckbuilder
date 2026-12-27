@@ -1253,6 +1253,37 @@ func register_runtime_bill(bill: Dictionary, component_ids: Array) -> void:
 	_runtime_components[bill_id] = component_ids.duplicate()
 
 
+# ---------------------------------------------------------------------------
+# The Assembly's seats (test version, 2026-12-27, Cameron)
+# ---------------------------------------------------------------------------
+# The seats and votes as the workbook types them, kept the first time a run changes them so that every change starts from them.
+var _typed_seats: Dictionary = {}        ## party_id -> seats
+var _typed_positions: Dictionary = {}    ## bill_id -> its positions
+
+
+## Seats the Assembly: `changed` ({party_id: seats}) replaces those parties' typed seats, and every workbook bill's votes follow in the same
+## proportions (SeatChange). {} puts back what the workbook types. Bills composed during the run read the parties' seats when they are made.
+## False, with the typed seats in place, when `changed` is no Assembly (its total is not the House's, or it names a party nobody knows).
+func seat_the_assembly(changed: Dictionary) -> bool:
+	if _typed_seats.is_empty():
+		if changed.is_empty():
+			return true   # nothing was ever changed
+		for party: Dictionary in parties:
+			_typed_seats[str(party.get("party_id", ""))] = SafeNum.to_int(party.get("seats"))
+		for bill_id: String in floor_votes:
+			if not _runtime_components.has(bill_id):
+				_typed_positions[bill_id] = (floor_votes[bill_id] as Dictionary).get("positions", [])
+	var seats := SeatChange.assembly(_typed_seats, changed)
+	var real := not seats.is_empty()
+	if not real:
+		seats = _typed_seats
+	for party: Dictionary in parties:
+		party["seats"] = int(seats[str(party.get("party_id", ""))])
+	for bill_id: String in _typed_positions:
+		floor_votes[bill_id]["positions"] = SeatChange.positions(_typed_positions[bill_id], seats)
+	return real
+
+
 ## Somebody who is not in the Opponents tab but sits across the table for one level (a rival candidate in the campaign's debate).
 var _runtime_opponents: Dictionary = {}
 

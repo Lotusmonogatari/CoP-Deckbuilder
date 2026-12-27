@@ -638,6 +638,10 @@ var last_patron_outcome: Dictionary = {}
 var last_promise_line := ""
 ## What the bill just decided did to the alignment bars and the donor groups, for the vote's result.
 var last_law_lines: Array[String] = []
+## The parties whose seats an election changed, {party_id: seats}; {} is the Assembly of 2018 (test version, 2026-12-27). Saved.
+## Only a test start fills it so far (RunTestStart, "seats"); DataDB.seat_the_assembly puts it into the parties and the bills.
+var assembly_seats: Dictionary = {}
+
 ## Draft a Bill (2026-10-19): the player's own bills as runtime patron rows
 ## ({id: row}), how many have been drafted, and the clock when the last was
 ## (-1 for never). Saved.
@@ -721,6 +725,8 @@ func start_new_run(player_id: String, pressure: String = "standard") -> bool:
 	bill_stance = {}
 	bill_amendment = {}
 	level_visits = {}
+	assembly_seats = {}
+	DataDB.seat_the_assembly(assembly_seats)
 	reset_meta()
 	reset_booster_standing()
 	RunWeekEnd.reset_segment_favorability(self)
@@ -780,6 +786,7 @@ const _SAVED_FIELDS := [
 	"bill_assist", "patron_news", "patron_drafts", "draft_counter", "last_draft_at",
 	"promises", "promises_broken_unseen", "promise_serial", "scheduled_events", "promise_scene",
 	"level_clock_started", "pending_trigger_alerts", "office_location", "level_travel", "alignment_bars", "bar_moments_seen", "bar_rooms_counted", "bar_extremes",
+	"assembly_seats",
 ]
 
 
@@ -824,6 +831,8 @@ func load_save(saved: Dictionary) -> void:
 					(current as Dictionary)[key] = saved_value
 		elif typeof(current) == typeof(value):
 			set(field, value)
+	if not DataDB.seat_the_assembly(assembly_seats):
+		assembly_seats = {}   # seats that no longer fit the parties: the workbook's
 	calendar = WeekCalendar.normalized(calendar)
 	run_stats = RunStats.normalized(run_stats)
 	if not Difficulty.is_tier(difficulty):
