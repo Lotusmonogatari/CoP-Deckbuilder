@@ -270,6 +270,6 @@ Cameron approved the signatures in section 11, with fewer breakers. The draft is
 | Emotional | 84 | 91 | 92 | 77 |
 | Opening deck | 82 | 89 | | |
 
-- **Still open:** Duplicitous is the weakest suit, and its Guard-cutting cards score lowest. The game gets easier, and raising every opponent by 1 more brings the opening deck back to 82% but makes the Press Conference much harder. Leftover gaffes fall from 2.6 to 1.7 a fight.
+- **Still open:** Duplicitous is the weakest suit, and its Guard-cutting cards score lowest. The game gets easier, and the opponents would need tuning again. Raising them all by 1 brought an earlier version of the draft back to 82%, but it made the Press Conference much harder. Leftover gaffes fall from 2.6 to 1.7 a fight.
 - **New code:** one effect, an attack that grows when the gaffe meter is 0.
 - **A card's bonus is not multiplied by the room**, so a signature pays in full where the suit is weak.
