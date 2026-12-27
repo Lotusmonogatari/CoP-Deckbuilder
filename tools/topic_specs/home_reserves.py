@@ -1,7 +1,7 @@
 """TP114 Half the Reserves in Yen (2026-12-26, turned around the same day on Cameron's ruling). DRAFT for Cameron, except what he ruled:
 the reserves are in US dollars today; the proposal requires at least half of them in yen; Butsutou, Country Initiative and the Five Point
-Independents support it, Yezo Heritage Party and Frontier Party are neutral, Keizaijiyuutou opposes it. The organizations are still a
-guess (he will review them). No line says how large the reserves are: that has no ruling."""
+Independents support it, Yezo Heritage Party and Frontier Party are neutral, Keizaijiyuutou opposes it. He confirmed the
+organizations on 2026-12-27. No line says how large the reserves are: the amounts are in flux."""
 SPEC = {
     "topic": "TP114", "level": "LV273", "tier": 1, "location": "Capitol",
     "topic_name": "Half the Reserves in Yen",

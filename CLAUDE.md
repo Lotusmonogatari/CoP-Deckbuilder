@@ -303,3 +303,4 @@ How the code is organised (autoloads, the rules-versus-screens split, the battle
 - Two home topics drafted: boats without names (LV272) and the currency reserves (LV273) (2026-12-26, Cameron; branch `claude/clever-goodall-aagrc8`)
 - The reserves topic is now "at least half in yen" (Cameron's ruling), and the semiconductor plant is a fabricator (2026-12-26, Cameron; branch `claude/clever-goodall-aagrc8`)
 - Long arena names scroll inside their plate above a fight, and the Office news strip stands still while its words move (2026-12-26, Cameron; branch `claude/clever-goodall-aagrc8`)
+- Butsutou neutral on the patrols (LV272), five older lines say the reserves are in dollars today, three rivals renamed (2026-12-27, Cameron; branch `claude/clever-goodall-aagrc8`)

@@ -73,8 +73,8 @@
   },
   {
     "rival_id": "RV05",
-    "name": "Kimihito Saionji",
-    "name_jp": "西園寺公仁",
+    "name": "Tadahiko Horinouchi",
+    "name_jp": "堀之内忠彦",
     "gender": "M",
     "party": "Liberal Democratic Monarchist Prosperity Party",
     "party_id": null,
@@ -235,8 +235,8 @@
   },
   {
     "rival_id": "RV14",
-    "name": "Masamune Kitabatake",
-    "name_jp": "北畠正宗",
+    "name": "Shigemasa Tachikawa",
+    "name_jp": "立川重正",
     "gender": "M",
     "party": "Yezo Heritage Party",
     "party_id": "PT02",
@@ -343,8 +343,8 @@
   },
   {
     "rival_id": "RV20",
-    "name": "Wataru Amamiya",
-    "name_jp": "雨宮渉",
+    "name": "Wataru Sakuraba",
+    "name_jp": "桜庭渉",
     "gender": "M",
     "party": "Global Fraternity Association",
     "party_id": null,

@@ -13,7 +13,7 @@ SPEC = {
     "gains": "Fishing families off Nemuro and Kushiro, and the Coast Guard.",
     "pays": "Taxpayers, exporters who sell to China, and the crews who would work the winter nights.",
     "purpose": "Foreign boats with no names cut nets off Nemuro and Kushiro. Some want them held; others want to talk to Beijing first. Pick a side, then hear the harbor.",
-    "positions": ["Opposed", "Supportive", "Supportive", "Neutral", "Opposed", "Supportive"],
+    "positions": ["Neutral", "Supportive", "Supportive", "Neutral", "Opposed", "Supportive"],
     "effects": ("BR05 -2", "BR05 +2"),
     "stages": [
         {"base": "ST05", "name": "Town Hall with the Fishing Harbors", "questions": [
@@ -283,9 +283,9 @@ SPEC = {
     },
     # party: (side, attack, gain, block)
     "party": {
-        "PT01": ("Against", "The proposal has rules for holding a boat and none for the crew aboard it. How would they be treated?",
-                 "We ask that the owner's country be given a fair chance to answer before a single deck is boarded.",
-                 "The harbors have been wronged, and we would repay their nets. Force is a poor first remedy."),
+        "PT01": ("Undecided", "One side would board a boat in the dark, and the other would send a letter. Which of them has a plan for the crew?",
+                 "Repay the nets first. The families cannot wait while we settle how each boat should be met.",
+                 "We feel for the harbors, and we are wary of force. Our members have not yet chosen between them."),
         "PT02": ("For", "Ainu families have fished these grounds longer than there have been patrols. Would the opponents leave them unguarded?",
                  "These are ancestral waters, and we endorse a patrol that keeps them safe through the season.",
                  "We respect careful diplomacy, and we see no reason that it should require empty waters."),

@@ -4962,3 +4962,9 @@ The other five cities of "City looks abroad", built like Tokyo: the same facts, 
 
 - **A long arena name scrolls above a fight** instead of ending in "...". The plate stands still and only the words move: they rest two seconds so the beginning can be read, slide at the news ticker's speed, and come round again. A name that fits does not move. `TitleScroll`; the rest and the gap are "Stage Title: Rest Seconds" and "Stage Title: Gap" in the Balance tab. Office Hours, visits, trades and the Floor Vote put a long name on a second line, as before.
 - **The Office news strip:** in Woodblock the paper block travelled with the words over a dark band. The strip itself is the paper now. The other styles and the cities already stood still.
+
+## Butsutou neutral on the patrols, the reserves in dollars in five older lines, three rivals renamed (2026-12-27, Cameron)
+
+- **LV272 (TP113):** Butsutou is neutral on the patrols and has three new lines for it. The other party positions, and the organizations of LV272 and LV273, stand as drafted.
+- **The reserves:** five lines about Japan and the USA (TP79, TP91, BI77) now say that the reserves are in dollars today. The amounts are in flux, so characters may argue about how much is held, and no line gives a fixed size.
+- **Rivals:** RV05 is Tadahiko Horinouchi (was Kimihito Saionji), RV14 is Shigemasa Tachikawa (was Masamune Kitabatake), RV20 is Wataru Sakuraba (was Wataru Amamiya). The other 17 names stay.
