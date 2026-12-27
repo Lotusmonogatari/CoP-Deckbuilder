@@ -468,3 +468,17 @@ A donor group is a group of businesses that gains from a law passed when an alig
 | Organizations on TP113 and TP114 (2026-12-27) | Confirmed as drafted. Patrols: the Fisheries Cooperative, Veterans' Association and Mayors' Network for; the Chamber of Commerce, Taxpayers' Alliance and Labor Federation against. Yen: the Agricultural Cooperatives, Small Business Owners' Association and Consumer Advocacy Network for; the Financial Industry Association, Chamber of Commerce and Innovation Society against |
 | Word for the semiconductor plant (TP35) | **Fabricator**, not plant (2026-12-26) |
 | Three rivals' names (2026-12-27) | RV05 Tadahiko Horinouchi, RV14 Shigemasa Tachikawa, RV20 Wataru Sakuraba, chosen by Cameron. The other 17 stay as drafted |
+
+## 31. The political story, 2018 to 2024 (Cameron, 2026-12-27)
+
+These replace the older note in section 1 that no minister changes after October 2018 are canon. Not in the game yet: `design/proposals/POLITICAL_STORY_PLAN_2026-12-27.md` is the plan, with the open questions.
+
+| When | Ruling |
+|---|---|
+| November 2018 | Prime Minister Rono is taken down by a scandal: an Indonesian conglomerate, illegal donations, and Yezo funds funneled to certain beneficiaries. It is part of the manga, and Cameron will say more. It becomes events and decisions |
+| Until a date in 2019 | Ichizaki Namu, leader of the Frontier Party, is Acting Prime Minister |
+| A date in 2019 | Finance Minister Kitahime Haibi becomes Prime Minister of a coalition of the Frontier Party, Butsutou and the Five Point Independents. Kaya Ukor becomes Minister of Finance and Soma Umehori Minister of Government Administration. This lasts until the 2021 election |
+| During the 2018 parliament | The Yezo Heritage Party splits into three parties. Members of Keizaijiyuutou defect to the Frontier Party |
+| From the 2021 election | Results are decided in the game, by a new system tied to the election, the parties' strengths and popular sentiment |
+| After the 2021 election | Ayala Taiyounokage forms a party called Yezo Vitality. Kagami Taiyounokage, former Finance Minister and member of the Five Point Independents, re-enters parliament. More geopolitical and Unification story beats follow, but none forces a change to the roster |
+| New members | Up to 20 in total, cycled in at the 2021 and 2024 elections |

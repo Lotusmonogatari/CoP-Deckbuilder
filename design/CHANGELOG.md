@@ -5019,3 +5019,7 @@ Cameron found the drafts too generic ("the town", "the lake") and asked for name
 - **Reserves:** "held primarily in dollars" replaces his ruling of December 24. Eleven spoken lines that said "only", "none" or "the whole reserve" follow it.
 - **Fabricator** replaces "plant" in 12 written texts about semiconductors.
 - **Political changes:** models and dependencies are outlined in `design/proposals/POLITICAL_CHANGES_2026-12-27.md` (proposal only).
+
+## The political story assessed (2026-12-27, Cameron)
+
+Documents only. Cameron's story baseline for 2018 to 2024 is recorded in `design/CANON_RULINGS.md` and checked against the data in `design/proposals/POLITICAL_STORY_PLAN_2026-12-27.md`: what fits, what clashes, how votes would follow members who change party, a sketch of the election system, six phases and sixteen questions. The earlier outline said the four protagonists were not among the 101 named members; they are, and it is corrected.

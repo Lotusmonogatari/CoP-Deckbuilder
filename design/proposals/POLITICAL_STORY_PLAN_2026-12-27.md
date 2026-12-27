@@ -1,0 +1,133 @@
+# The political story, 2018 to 2024: assessment and plan (2026-12-27)
+
+Cameron's story baseline (recorded in `design/CANON_RULINGS.md`) checked against the game's data. **A plan only: nothing here is built.** It replaces the models and phases in `POLITICAL_CHANGES_2026-12-27.md`.
+
+## Summary
+
+| Question | Answer |
+|---|---|
+| Does the story fit? | Yes. The handover fills exactly the posts that the Yezo Heritage Party holds, with people who already sit on the right committees |
+| Which model? | A fixed story until the election of 21.12.12, then results decided in the game |
+| Largest job? | The Yezo Heritage Party's split: 98 bills, 114 topics, 336 party lines and the party screens all know one Heritage party |
+| Most urgent art? | Kitahime Haibi, the next Prime Minister, and Kaya Ukor have no pictures |
+| Tightest point? | The new coalition holds 51 of 101 seats, the smallest majority there is |
+
+## 1. The story against the data
+
+| Story beat | What the data says | Verdict |
+|---|---|---|
+| Rono falls in November 2018 | He is the subject of two Decision! scenes in October. The Tokyo freshman trip is on 18.11.12 | Fits. Late November leaves the trip room |
+| Namu is Acting Prime Minister | Namu is already Speaker, President of the National Assembly and party leader. Yezo has had acting Prime Ministers before (LD33, LD38) | Fits, but who chairs the Assembly meanwhile? |
+| Haibi becomes Prime Minister in 2019 | Member of the smallest party, 5 seats. In 2012 and 2015 the Prime Minister also came from a smaller party | Fits |
+| Ukor takes Finance | Frontier Party, already on the Committee on Finance | Fits |
+| Umehori takes Government Administration | Leader of the Five Point Independents, already on that committee. Replaces Siatuy Sanota (Yezo Heritage Party) | Fits |
+| Coalition of FP, BU and FPI | 27 + 19 + 5 = **51** | A majority with nobody to spare, until members of Keizaijiyuutou cross over |
+| Defectors from Keizaijiyuutou to the Frontier Party | 25 members, one of them the protagonist Arata Ran | Fits. Who, how many and when are open |
+| Yezo Heritage Party splits in three | 14 members, eight of them in Ainu quota blocks. The data does not say which eight | Fits. Everything about the three parties is open |
+| Ayala Taiyounokage founds Yezo Vitality | Sits for the Five Point Independents today, Committee on the Environment | Fits. It takes at least one seat from a party of five |
+| Kagami Taiyounokage returns | Minister of Finance until September 2018, founder of the Five Point Independents (LD17, LD97). No row in the Opponents tab | Fits. A new person for the game |
+| Up to 20 new members | 101 seats, all named | Fits, and it limits how far an election can go (section 4) |
+
+### The posts, before and after
+
+| Post | Today | Late 2018 | From 2019 |
+|---|---|---|---|
+| Prime Minister, chair of the Cabinet committee | Rono (YHP) | Namu (FP), acting | Haibi (FPI) |
+| Finance | Haibi (FPI) | Haibi | Ukor (FP) |
+| Government Administration | Sanota (YHP) | *open: Sanota until 2019?* | Umehori (FPI) |
+| National Assembly | Namu (FP) | *open: who chairs it?* | Namu |
+| Agriculture, Foreign Affairs | Resu, Tsujikono (FP) | same | same |
+| Ethics, the Environment, War | Naizen, Kasumu, Shizugata (BU) | same | same |
+| Construction and Development | Sato (FPI) | same | same |
+
+## 2. What clashes with what is already there
+
+| Clash | Where | Suggestion |
+|---|---|---|
+| Two older rulings: no minister changes after October 2018 are canon, and later plot stays out of the Codex | `CANON_RULINGS.md` section 1 | The new story replaces the first. The second is a question for Cameron |
+| Rono moves all twelve emergency motions | 12 scenes, 14 events, some with details of him (a bad knee, a friendship) | They nearly always come after November 2018. The Prime Minister of the day moves them, with new openings for Haibi |
+| A Decision! scene's speaker is one fixed person | Decision Scenes tab | The speaker may also be a post ("the Prime Minister") |
+| Hand-set votes on 98 bills, each party's adding up to its seats today | Party Positions tab | A rule deals them out again when seats move (section 3) |
+| Four election rivals run for the Yezo Heritage Party in 2021 | Rivals tab | Each joins one of the three successors |
+| The Library calls Rono Prime Minister and gives seat counts for 2018 | LD15 to LD18 | They stay as records of 2018; new pages tell what came later |
+| "Coalition" is only a word today | No rule uses it | Fine until 2021. The 2021 government needs a rule |
+
+## 3. How votes follow the members
+
+| Change | Rule proposed | Effect today |
+|---|---|---|
+| A member crosses to another party | Each party's Ayes, Nays and abstentions keep their proportions at the new size | With 3 to 8 crossing from Keizaijiyuutou to the Frontier Party, about 5 to 8 of the 98 bills would start on the other side of 51 |
+| The Yezo Heritage Party splits | The 14 votes on each bill are dealt out to the three new parties, by what each one cares about | The total stays the same on the day of the split. Afterwards each party is persuaded, whipped and thanked separately |
+| Topics | The three parties begin with the old party's side; Cameron marks the exceptions | 114 rows, few changes expected |
+
+The estimate in the first row is simple arithmetic on the bills as they start, before the player does anything.
+
+## 4. The election system from 2021
+
+| Part | Proposal |
+|---|---|
+| **Party strength** | One slow number for each party, saved with the game. It moves with that party's bills (won or lost), the laws passed and how its supporters took them, and scandals |
+| **Popular sentiment** | The organizations' opinion of the laws in force, which the game already keeps |
+| **Election night** | Seats move by strength from the last result, and always add up to 101. The player's own seat stays with The Count |
+| **Government** | The largest group of willing parties that reaches 51 forms it. The largest partner names the Prime Minister, unless a smaller one is stronger with the public |
+| **Limit** | Every seat has a named person, so a seat can change party only if a new member arrives. Twenty new members mean 20 changed seats over both elections: for example **12 in 2021 and 8 in 2024** |
+| **The new members' parties** | Decided by the result, not written in advance. Otherwise a party that wins may have nobody to send. Their lines never name a party, which is already the rule |
+| **Never lose their seats** | Party leaders and the player. Whether ministers can is for Cameron |
+
+## 5. Phases
+
+| Phase | What the player sees | Size | Waits for |
+|---|---|---|---|
+| **0. The record** | Nothing yet. The game keeps who holds each post, who sits for which party, and who governs. A new workbook tab, Political Timeline, lists each dated change | Medium code | Go |
+| **1. The scandal, November 2018** | A chain of events and decisions, Rono's fall, Namu as Acting Prime Minister | Small code, much writing | Phase 0, manga details |
+| **2. The new government, 2019** | Haibi, Ukor and Umehori sworn in; the motions change hands | Small code, writing | Phase 0, a date, art for Haibi and Ukor |
+| **3. Crossings and the split** | Members cross to the Frontier Party; three parties where there was one | Large | Phase 0, names and members |
+| **4. Election night 2021** | Seats move and a government forms | Large code | Phase 3 |
+| **5. New faces** | Yezo Vitality, Kagami Taiyounokage, new members in 2021 and 2024 | Large, mostly art and writing | Phase 4 |
+
+Phases 1 and 3 can be written side by side. Each phase leaves a working game.
+
+**How the scandal's choices stay honest.** Rono falls whatever the player does, so no choice may promise to save him. The choices decide what it means for the player: whom they stand beside, whether they return a donation, whether they speak first or wait, and what it does to their Reputation, Funds, party and organizations.
+
+## 6. Rulings needed
+
+### For phases 1 and 2
+
+| # | Question | Recommendation |
+|---|---|---|
+| 1 | The date Rono falls | The week of 18.11.19 or 18.11.26, after the freshman trip |
+| 2 | The conglomerate's name, and who received the funds | Cameron's, from the manga. It must be an invented company |
+| 3 | Rono afterwards: keeps the seat? Leads a successor party? | Keeps the seat until 2021. No by-elections exist in the game |
+| 4 | When does the Yezo Heritage Party leave the coalition, and does Sanota stay until 2019? | It leaves when Haibi takes office, so Sanota stays until then |
+| 5 | Who runs the National Assembly while Namu is Acting Prime Minister? | Namu keeps the Speaker's chair; the acting post is added to it |
+| 6 | The 2019 date for Haibi | Early April: clear of the February and March events, and before Reiwa begins on 19.05.01 |
+| 7 | May the Library tell of events after October 2018? | Yes, each page appearing once it has happened in the game |
+
+### For phase 3
+
+| # | Question | Recommendation |
+|---|---|---|
+| 8 | The three parties: names, leaders, colors, and does one keep the old name? | Cameron's. One keeping the name and most quota blocks saves the most work |
+| 9 | Which of the 14 members go where, and which eight hold quota blocks? | Cameron's, on a table that Claude prepares |
+| 10 | The date of the split | After Haibi takes office |
+| 11 | Who crosses from Keizaijiyuutou, how many, and when? | 3 to 5, soon after Haibi takes office, because 51 leaves nobody to spare |
+| 12 | Is Arata Ran invited to cross when the player is Ran? | An invitation that can be declined; crossing would change the player's own party, which is a large job, so the first version only asks |
+
+### For phases 4 and 5
+
+| # | Question | Recommendation |
+|---|---|---|
+| 13 | Which parties would never govern together? | Cameron's list |
+| 14 | Can a minister lose a seat? | Yes, but not a party leader |
+| 15 | Do Kagami Taiyounokage and Yezo Vitality's members count among the 20? | Yes |
+| 16 | Who joins Yezo Vitality with Ayala Taiyounokage, and when? | Early 2022, with one or two others |
+
+## 7. Art this calls for
+
+| Who | Pictures | When |
+|---|---|---|
+| Kitahime Haibi (OP47) | A full set with faces: neutral, attacking, gaining, guarding, damaged, defeated | Phase 2 |
+| Kaya Ukor (OP39) | The same | Phase 2 |
+| Leaders of the three successor parties | Depends on who. Rono, Sanota, Tsuki, Masayoshi, Kurasno, Okirasnunipa and Sapanipa have pictures; the other seven members have none | Phase 3 |
+| Three party icons, and one for Yezo Vitality | One each | Phases 3 and 5 |
+| Up to 20 new members | One set each | Phase 5 |

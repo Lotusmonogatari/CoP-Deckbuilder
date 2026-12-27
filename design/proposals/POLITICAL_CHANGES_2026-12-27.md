@@ -1,6 +1,6 @@
 # Political changes: models and dependencies (2026-12-27)
 
-Asked for by Cameron. **An outline only. Nothing here is built or decided.**
+Asked for by Cameron. **An outline only. Nothing here is built or decided.** Cameron answered it with a story baseline: `POLITICAL_STORY_PLAN_2026-12-27.md` has the current models, phases and rulings. This paper is kept for its lists of what each change touches.
 
 ## Summary
 
@@ -71,7 +71,7 @@ Read down: each step needs every step above it, except where the last column say
 
 **Three things already follow the title by themselves.** Fourteen events are spoken by "the Speaker" and two by "the Prime Minister", whoever holds the post. The name plate reads the title. The party screens read the leader from the Parties tab.
 
-**One count to settle.** The Opponents tab names 101 members, which is the whole Assembly. The four protagonists are not among them, so a game today has 102 members or more.
+**One count to settle.** The Opponents tab names 101 members, which is the whole Assembly, and the four protagonists are among them (OP40, OP22, OP06, OP35). An earlier version of this paper said that they were not.
 
 ## 5. Suggested phases
 
@@ -98,4 +98,4 @@ Each phase can be the last one: the game works after any of them.
 | 7 | Do elections move the parties' seats? (open since 2026-12-26) | Phase 3 | Yes, by at most 6 for one party in one election |
 | 8 | What moves them? | Phase 3 | The laws passed since the last election, and how each party's supporters took them |
 | 9 | Which coalitions are impossible? | Phase 3 | Cameron's list |
-| 10 | Is the player one of the 101? | Phases 3 and 5 | Yes: one named member gives up a seat in each protagonist's game |
+| 10 | Is the player one of the 101? | Phases 3 and 5 | Settled: yes, the data already has it so |
