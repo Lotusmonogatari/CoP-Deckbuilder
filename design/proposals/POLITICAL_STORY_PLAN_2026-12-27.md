@@ -236,7 +236,7 @@ Before any seat changes hands, the new parties and the three who crossed over mo
 
 ## 11. Cameron's list of members (2026-12-27)
 
-All 101 names, parties and committees agree with the game (`design/reference/members_story.tsv`). It answers questions 8 and 9 (names and members; leaders of the two new parties, colors and quota blocks are still open) and most of 11 (who crosses; the date is open).
+All 101 names, parties and committees agree with the game (`design/reference/members_story.tsv`). It answers questions 8 and 9 (Siatuy Sanota leads First Heritage Alliance and Koyki Kurasno Democracy Reform Club; colors and quota blocks are still open; Hamasaki's Rebels stay in Keizaijiyuutou as a faction) and most of 11 (who crosses; the date is open).
 
 | Party | 2018 | When the 2021 Assembly is elected, before any seat changes hands |
 |---|---|---|
