@@ -174,3 +174,21 @@ Measured over the 70 cards with the batch in. Points are per energy spent.
 | Appeal | The set-up suit: two or three plain gain cards also help the next card, as Work the Crowd First does |
 | Emotional | The comeback suit: two or three cards gain more while you are behind, as one does now |
 | Divisive | The crowd suit: it already has five cards that grow with an audience. Lean on that so it differs from Data Driven |
+
+## 9. Cameron's identities, roughly tested (2026-12-27; nothing built)
+
+Cameron's map: Earnest attacks. Appeal gains. Data Driven has low gain and attack, and manages cards and gaffes. Divisive gains strongly with gaffes and manages them. Duplicitous attacks strongly, and manages gaffes and cards. Emotional was not named.
+
+**The rough version:** gain and attack swapped on Earnest, Divisive, and Duplicitous; Data Driven's numbers cut to 70% and split evenly, with one more card drawn and a gaffe removed on its larger cards; Appeal and Emotional as they are. Decks hold seven cards of the suit and eight others. 300 fights each, so gaps under about 5 points may be chance.
+
+| Suit | Today (this branch) | Cameron's map | Map, Earnest and Duplicitous attacks 50% bigger |
+|---|---|---|---|
+| Earnest | 84 | 70 | 78 |
+| Appeal | 90 | 83 | 89 |
+| Data Driven | 68 | 71 | 74 |
+| Divisive | 61 | 78 | 85 |
+| Duplicitous | 71 | 68 | 78 |
+| Emotional | 83 | 83 | 86 |
+| **Strongest to weakest** | **29 points** | **15 points** | **15 points** |
+
+**Open:** what Emotional is, and who holds Guard (8 of its 11 cards are Duplicitous today). About 45 of the 70 cards would change numbers.
