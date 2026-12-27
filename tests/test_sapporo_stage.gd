@@ -87,6 +87,20 @@ func test_the_performers_follow_the_schedule_and_an_event_adds_its_performer() -
 	assert_eq(RunVenues.stage_events_today(GameState).size(), 1)
 
 
+## A tourist with days and months of their own was listed as "on stage today" beside the musician (CA52 beside VEN05, 2026-12-27).
+func test_a_visitor_in_the_audience_is_never_on_stage() -> void:
+	_fresh_run()
+	DataDB.stage_events = []
+	var stage := RunVenues.venue_row(GameState, "VN05")
+	for weekday in range(0, 7):
+		for month in range(1, 13):
+			for person: Dictionary in StageEvents.performers([], 0, DataDB.area_characters, stage, weekday, month):
+				assert_true(str(person["character_id"]).begins_with("VEN"), "%s performs on weekday %d, month %d" % [person["character_id"], weekday, month])
+	assert_true(_go_to_day(5, 10))
+	assert_eq(RunVenues.stage_performers(GameState, "VN05").map(func(p: Dictionary) -> String: return str(p["character_id"])), ["VEN05"], "a Friday in October: the musician alone")
+	assert_true(AreaCharacters.pool_present(DataDB.area_characters, stage, 5, 10).any(func(p: Dictionary) -> bool: return str(p["character_id"]) == "CA52"), "the tourist is still about to be overheard")
+
+
 func test_sit_and_listen_takes_an_hour_three_times_a_day_and_draws_a_line() -> void:
 	_fresh_run()
 	DataDB.stage_events = []

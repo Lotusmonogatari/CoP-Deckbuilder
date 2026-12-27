@@ -39,8 +39,9 @@ static func performers(events: Array, today: int, characters: Array, venue: Dict
 	for person: Variant in AreaCharacters.pool_present(characters, venue, weekday, month):
 		var row := person as Dictionary
 		# Sited at the venue means named in the Site cell: a zone person with Days or Months (the people of the Capitol and District keep
-		# schedules for their own sake, 2026-11-29) is about the zone, not on this stage.
-		if AreaCharacters.is_scheduled(row) and AreaCharacters.sites(row).has(str(venue.get("venue_id", ""))) and not seen.has(str(row.get("character_id", ""))):
+		# schedules for their own sake, 2026-11-29) is about the zone, not on this stage. A zone person sited here (CA52, a tourist) is in the
+		# audience: only the VEN people perform (2026-12-27).
+		if str(row.get("character_id", "")).begins_with("VEN") and AreaCharacters.is_scheduled(row) and AreaCharacters.sites(row).has(str(venue.get("venue_id", ""))) and not seen.has(str(row.get("character_id", ""))):
 			seen[str(row.get("character_id", ""))] = true
 			out.append(row)
 	return out
