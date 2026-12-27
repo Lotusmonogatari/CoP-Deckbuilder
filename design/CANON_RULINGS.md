@@ -482,3 +482,6 @@ These replace the older note in section 1 that no minister changes after October
 | From the 2021 election | Results are decided in the game, by a new system tied to the election, the parties' strengths and popular sentiment |
 | After the 2021 election | Ayala Taiyounokage forms a party called Yezo Vitality. Kagami Taiyounokage, former Finance Minister and member of the Five Point Independents, re-enters parliament. More geopolitical and Unification story beats follow, but none forces a change to the roster |
 | New members | Up to 20 in total, cycled in at the 2021 and 2024 elections |
+| The three Heritage parties | A **rump Yezo Heritage Party led by Rono**; a more **Ainu nationalist, conservative** party, in effect a parallel to Country Initiative; and a more **egalitarian Ainu interests** party, in effect a parallel to the Frontier Party. None of the three is naturally the same as another on the issues |
+| Yezo Vitality | New and of a different type: a more modernist, progressive party, not a copy of the Five Point Independents |
+| How seats are won | Single-member districts, then a proportional allotment to match the nationwide party vote. Capping how far each party can grow can make sense in that system (LD21: 57 district seats, 34 proportional, 10 Ainu quota) |

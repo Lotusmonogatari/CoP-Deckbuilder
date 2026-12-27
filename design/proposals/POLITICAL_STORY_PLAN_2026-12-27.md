@@ -131,3 +131,63 @@ Phases 1 and 3 can be written side by side. Each phase leaves a working game.
 | Leaders of the three successor parties | Depends on who. Rono, Sanota, Tsuki, Masayoshi, Kurasno, Okirasnunipa and Sapanipa have pictures; the other seven members have none | Phase 3 |
 | Three party icons, and one for Yezo Vitality | One each | Phases 3 and 5 |
 | Up to 20 new members | One set each | Phase 5 |
+
+## 8. Locking the numbers first (2026-12-27, after Cameron's questions)
+
+Cameron asked to settle whatever could break the game before anything is built. This section replaces the parts of sections 3, 4 and 5 that it disagrees with.
+
+### The rules
+
+| # | Rule | Status |
+|---|---|---|
+| 1 | Seats and parties change only when a new Assembly opens, after 21.12.12 and after 24.12.08. The story may announce the split and the crossings earlier. Changes of minister or Prime Minister keep their own dates, because they move no votes | **Assumed** (Cameron asked whether it would be easier; it is) |
+| 2 | Votes follow the seats, not the date. Each party keeps its typed proportions on every bill, applied to its seats now; one bill can be given exact numbers by hand | **Assumed** |
+| 3 | A bill in progress when a new Assembly opens carries on with the new count, and a staff member says what changed | **Assumed** |
+| 4 | A law already passed keeps the vote as it was cast | True today |
+| 5 | The rump keeps the old Heritage votes. The nationalist party starts from Country Initiative's proportions, the egalitarian party from the Frontier Party's | From Cameron's description |
+| 6 | On matters of the Ainu and of Japan, both new Heritage parties start from the old Heritage votes instead | **Proposed.** Country Initiative wants unification most and scores against Ainu enhancement; the Frontier Party scores against it too |
+| 7 | Every party can be swayed by at least one seat | **Proposed.** At today's Heritage resistance (82), a party of five or fewer could never be moved |
+| 8 | A party's growth is capped by its bench of new people | From Cameron's note |
+
+### What the split does to the 98 bills (6 for the rump, 4 and 4; rules 5 and 6)
+
+| Votes borrowed from Country Initiative and the Frontier Party | Largest change in Ayes | Bills that start on the other side | Bills where the three Heritage parties disagree |
+|---|---|---|---|
+| None | 1 | 4 | 5 |
+| Half | 3 | 6 | 38 |
+| **In full (recommended)** | 5 | 11 | 66 |
+
+Nine bills fall under rule 6: BI01, BI11, BI41, BI56, BI70, BI75, BI76, BI87, BI88 (a word search, for Cameron to correct).
+
+### How many new people growth costs
+
+Nine parties after 2021. A party needs new people only to grow **beyond its present size**: a member who loses can win the seat back later.
+
+| Every party may grow by | New people if each belongs to one party | If each could stand for either of two neighboring parties |
+|---|---|---|
+| 1 | 9 | 5 |
+| 2 | 18 | 9 |
+| 3 | 27 | 14 |
+| 4 | 36 | 18 |
+| 6 | 54 | 27 |
+
+### A cap for each party, within the 20 (a draft)
+
+| Party | Before the 2021 vote | New people | Most seats, by 2024 |
+|---|---|---|---|
+| Frontier Party (with 3 who crossed) | 30 | 2 | 32 |
+| Keizaijiyuutou | 22 | 2 | 24 |
+| Butsutou | 19 | 2 | 21 |
+| Country Initiative | 11 | 2 | 13 |
+| Yezo Heritage Party (Rono) | 6 | 1 | 7 |
+| Ainu nationalist party | 4 | 2 | 6 |
+| Egalitarian Ainu party | 4 | 2 | 6 |
+| Five Point Independents (without Ayala Taiyounokage) | 4 | 2, one of them Kagami Taiyounokage | 6 |
+| Yezo Vitality | Ayala Taiyounokage | 5 | 6 |
+| **Total** | **101** | **20** | |
+
+If the other 13 people (all but Yezo Vitality's five and the Five Point Independents' two) could each stand for either of two neighboring parties, most ceilings would rise to about 4 above today with the same 20.
+
+### Yezo Vitality's opinions
+
+No party in the data is like it, so nothing can be borrowed: 98 bills and 114 topics need a side of their own. Claude can draft all 212 from a short profile by Cameron.
