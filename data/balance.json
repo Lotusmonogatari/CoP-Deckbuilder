@@ -639,5 +639,7 @@
   "debate_no_show_momentum": 1,
   "stage_title_rest_seconds": 2,
   "stage_title_gap": 120,
+  "party_name_wash": 0.38,
+  "party_name_blur": 40,
   "xp_tiers": {}
 }

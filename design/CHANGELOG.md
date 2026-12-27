@@ -4969,3 +4969,9 @@ The other five cities of "City looks abroad", built like Tokyo: the same facts, 
 - **The reserves:** five lines about Japan and the USA (TP79, TP91, BI77) now say that the reserves are in dollars today. The amounts are in flux, so characters may argue about how much is held, and no line gives a fixed size.
 - **Rivals:** RV05 is Tadahiko Horinouchi (was Kimihito Saionji), RV14 is Shigemasa Tachikawa (was Masamune Kitabatake), RV20 is Wataru Sakuraba (was Wataru Amamiya). The other 17 names stay.
 - **Party icons:** Cameron's six badges (`PT01.png` to `PT06.png`) replace the lettered squares on the Parties tab, the party pages, Your Record and the amendment card. Forty-six pictures are left on the list of what is needed (`design/review/ART_NEEDED_2026-12-26.md`).
+
+## Party names on a wash of their color, no "(your party)" tag, country icons on Reputation (2026-12-27, Cameron)
+
+- **Party names** stand on a see-through wash of the party's color with blurred edges, in place of the near-black or near-white plate: the Parties tab, the Office header, the new-game picker and the battle's Details. The letters are in the page's ordinary ink, because letters in the party's own color could not be read on a wash of the same color. `PartyLabel`; the strength and the blur are "Party Name: Wash" and "Party Name: Blur" in the Balance tab.
+- **No tag for your own party:** "(your party)" on the Parties tab, ", your party" on a country's page and "(yours)" on the leaders' strip are gone, with their three Text rows. Your own party's leader still stands first in the strip.
+- **Reputation, Overview:** the International card shows each country's icon beside its name (a labelled blue square until it is drawn).

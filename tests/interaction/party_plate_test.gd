@@ -1,6 +1,6 @@
 extends Node
-## Pixel check of panel P4 item 4: party names in party colours reach 4.5 to 1 on their plates
-## (the Parties page), and the Scrutiny, Pleased and Annoyed organization icons in the stage
+## Pixel check of panel P4 item 4: party names reach 4.5 to 1 on the wash of their party's colour
+## (the Parties page; PartyLabel, 2026-12-27), and the Scrutiny, Pleased and Annoyed organization icons in the stage
 ## Details reach 3 to 1 against their light plate. Measured from the rendered picture.
 ##
 ##     xvfb-run .tools/godot --path . tests/interaction/party_plate_test.tscn
@@ -51,12 +51,10 @@ func _run() -> void:
 		var label := node as Label
 		if not label.is_visible_in_tree() or label.text.is_empty() or not _under_overlay(label) or _clipped(label):
 			continue
-		for party: Dictionary in DataDB.parties:
-			var colour := PartyDisplay.color_for(party)
-			if label.get_theme_color("font_color") == colour and label.get_theme_stylebox("normal") is StyleBoxFlat:
-				seen += 1
-				_check_party(label, colour, image)
-	_expect(seen >= 3, "the Parties page shows party names on plates (saw %d)" % seen)
+		if label.has_meta(PartyLabel.META):
+			seen += 1
+			_check_party(label, label.get_theme_color("font_color"), image)
+	_expect(seen >= 3, "the Parties page shows party names on their wash (saw %d)" % seen)
 	vp.queue_free()
 	await get_tree().process_frame
 
@@ -131,9 +129,8 @@ func _check_party(label: Label, colour: Color, image: Image) -> void:
 	var plate_lum := lums[lums.size() / 2]
 	var ratio := (maxf(plate_lum, ink_lum) + 0.05) / (minf(plate_lum, ink_lum) + 0.05)
 	_report.append("%-34s %.1f : 1 (text colour found within %.2f)" % [label.text.strip_edges(), ratio, best])
-	_expect(best < 0.35, "%s: no pixel near the party colour (closest %.2f)" % [label.text, best])
-	# A light plate needs 3 to 1 (large text), a dark one 4.5 to 1 (Cameron, 2026-11-18: red on black was harder to read).
-	_expect(ratio >= (3.0 if plate_lum > 0.5 else 4.5), "%s on its plate is %.1f : 1" % [label.text, ratio])
+	_expect(best < 0.35, "%s: no pixel near the letters' colour (closest %.2f)" % [label.text, best])
+	_expect(ratio >= 4.5, "%s on its wash is %.1f : 1" % [label.text, ratio])
 
 
 func _check_icon(chip: Button, image: Image) -> void:

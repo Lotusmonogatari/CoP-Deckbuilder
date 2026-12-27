@@ -3057,7 +3057,7 @@ func _build_record() -> void:
 
 ## How each of the six parties sees the player (PartyOpinion.gd): the party's
 ## mood from votes and rewards blended with how its stakeholder organisations
-## feel. Your own party is tagged; every party is in its own official colour.
+## feel. Every name stands on a wash of its party's official colour (PartyLabel).
 func _show_parties() -> void:
 	_show_reputation("parties")
 
@@ -3066,17 +3066,13 @@ func _show_parties() -> void:
 ## opens its allies and rivals.
 func _party_cards(look: Dictionary) -> Array[Control]:
 	var rows: Array[Control] = [_ground_line(Text.say("party_opinion.blurb"), look)]
-	var own := RunParties.own_party_id(GameState)
 	for party: Dictionary in DataDB.parties:
 		var party_id := str(party.get("party_id", ""))
 		var detail := RunParties.party_opinion_detail(GameState, party_id)
 		var card := OfficeFrameStyles.card(look)
 		card.name = "PartyCard_" + party_id
 		var box := card.get_node("Column") as VBoxContainer
-		var title := str(party.get("name", party_id))
-		if party_id == own:
-			title += " " + Text.say("party_opinion.own_tag")
-		var heading := UiKit.heading(title)
+		var heading := UiKit.heading(str(party.get("name", party_id)))
 		heading.custom_minimum_size.x = 0.0
 		PartyLabel.apply(heading, party)
 		box.add_child(_with_booster_icon(party_id, heading))

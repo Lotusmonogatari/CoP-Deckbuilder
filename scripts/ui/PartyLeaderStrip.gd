@@ -112,4 +112,4 @@ static func position_text(entry: Dictionary) -> String:
 			line = Text.say("level_intro.leader_opposes_topic") if bool(entry["topic"]) else Text.say("level_intro.leader_opposes")
 		_:
 			line = Text.say("level_intro.leader_undecided")
-	return "%s\n%s" % [Text.say("level_intro.leader_own", words) if bool(entry["own"]) else Text.say("level_intro.leader_party", words), line]
+	return "%s\n%s" % [Text.say("level_intro.leader_party", words), line]

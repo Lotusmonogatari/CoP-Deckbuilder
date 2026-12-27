@@ -148,8 +148,7 @@ static func _wishes_card(look: Dictionary, node: String, heading: String, wishes
 	card.name = node
 	_add_line(card, Text.say("bars.parties_hint" if node == "BarParties" else "bars.organizations_hint"), true)
 	for wish: Dictionary in wishes:
-		var shown := Text.say("bars.own_party", {"name": str(wish["name"])}) if bool(wish["own"]) else str(wish["name"])
-		var row := _pair(shown, Text.say("bars.range", {"min": int(wish["min"]), "max": int(wish["max"])}), look, bool(wish["in_range"]))
+		var row := _pair(str(wish["name"]), Text.say("bars.range", {"min": int(wish["min"]), "max": int(wish["max"])}), look, bool(wish["in_range"]))
 		row.name = "Wish_" + str(wish["id"])
 		card.get_node("Column").add_child(row)
 	return card
@@ -230,6 +229,10 @@ static func link_card(look: Dictionary, on_press: Callable) -> Control:
 	card.name = "OverviewInternational"
 	for bar_id: String in ids:
 		var bar := InternationalModel.bar(bar_id)
-		card.get_node("Column").add_child(_pair(str(bar["name"]), Text.say("bars.value_band", {"value": int(bar["value"]), "band": str(bar["band"])}), look, false))
+		var row := _pair(str(bar["name"]), Text.say("bars.value_band", {"value": int(bar["value"]), "band": str(bar["band"])}), look, false)
+		row.name = "Country_" + bar_id
+		row.add_child(OrgChip.picture(bar_id, OfficeFrameStyles.len_px(22.0)))   # beside its name, like the parties above it (2026-12-27)
+		row.move_child(row.get_child(-1), 0)
+		card.get_node("Column").add_child(row)
 	card.get_node("Column").add_child(_button(look, "OpenInternational", Text.say("bars.open"), on_press))
 	return card

@@ -54,23 +54,3 @@ static func contrast(a: Color, b: Color) -> float:
 	var la := luminance(a)
 	var lb := luminance(b)
 	return (maxf(la, lb) + 0.05) / (minf(la, lb) + 0.05)
-
-
-## The plate a party's name is set on (panel P4, item 4, 2026-11-17; Cameron chose a plate per
-## party). The party colour is canon and never changes: the plate is near-white or near-black,
-## whichever reads better against it (every party in the data reaches 4.5 to 1).
-const PLATE_LIGHT := Color(0.96, 0.95, 0.92)
-const PLATE_DARK := Color(0.05, 0.05, 0.07)
-
-
-## Large, heavy party names only need 3 to 1 (WCAG's large-text level), so a colour that reads that well on the
-## light plate keeps it: pure red (Keizaijiyuutou) is 3.6 to 1 on light, and on the near-black plate it was
-## harder to read (Cameron, 2026-11-18). A colour that fails even 3 to 1 on light goes to whichever plate is better.
-const LARGE_TEXT_CONTRAST := 3.0
-
-
-static func plate_for(party_colour: Color) -> Color:
-	var on_light := contrast(party_colour, PLATE_LIGHT)
-	if on_light >= LARGE_TEXT_CONTRAST:
-		return PLATE_LIGHT
-	return PLATE_LIGHT if on_light >= contrast(party_colour, PLATE_DARK) else PLATE_DARK
