@@ -192,3 +192,27 @@ Cameron's map: Earnest attacks. Appeal gains. Data Driven has low gain and attac
 | **Strongest to weakest** | **29 points** | **15 points** | **15 points** |
 
 **Open:** what Emotional is, and who holds Guard (8 of its 11 cards are Duplicitous today). About 45 of the 70 cards would change numbers.
+
+## 10. Sample cards for the new identities (2026-12-27; nothing built)
+
+Cameron's answers: Emotional is the comeback suit, and the other suits get rooms and conditions too. Guard goes to Earnest (more) and Divisive (less). A card's name and picture are linked, so cards keep both, and some may break their suit to give a small edge to players who use only a few suits. Show a few samples first.
+
+The 18 samples are in `SUIT_SAMPLES_2026-12-27.png`, three for each suit, one of them a breaker.
+
+| Suit | Job | Condition | Home rooms (draft, not tested) |
+|---|---|---|---|
+| Earnest | Attack, Guard | A gaffe meter at 0 | Town Hall, Policy Study (as today) |
+| Appeal | Gain | Party Members at 30% or more | Floor Debate, Caucus (as today); lower its bonus in the Press Conference, TV Debate, and Lobbyist Meeting |
+| Data Driven | Cards, fewer gaffes, small numbers | The opponent's Guard, which it cuts through | Committee, Policy Study (as today) |
+| Divisive | Big gains with gaffes, a little Guard | A crowd of Constituents | Caucus (as today), TV Debate |
+| Duplicitous | Big attacks, cards, fewer gaffes | Bureaucrats in the stands | Lobbyist Meeting (as today), Committee |
+| Emotional | Gains while behind | Trailing the opponent | Media Ambush, Town Hall (as today) |
+
+**What the tests showed**
+
+- **An attack has to be about 8 to 10 for 2 energy** to equal a gain of about 5.
+- **The breakers work once their gaffes go.** Righteous Anger goes from the worst card tested (−17) to ordinary (0).
+- **"Trailing" is true at the start of 84% of fights**, because the player usually begins with less support. As written, Emotional starts strong and fades once the player leads. A true comeback needs a stricter condition, such as trailing by 10 or more.
+- **Trailing never happens in a Press Conference or a TV Debate**, which have no opponent's support to trail.
+- **Attack does nothing in a Press Conference** (10% of fights), so Earnest and Duplicitous would be weak there.
+- An attack that grows with a condition needs a small new effect (about 10 lines). Today's conditions add only to gains.
