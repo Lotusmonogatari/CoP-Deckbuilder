@@ -309,3 +309,4 @@ How the code is organised (autoloads, the rules-versus-screens split, the battle
 - The six country icons are in: crane, eagle, vicuña, wolf, panda and Merlion (2026-12-27, Cameron; branch `claude/clever-goodall-aagrc8`)
 - City looks checked at the District office and at hosted dinners: a District skyline in each, one way back from every place (2026-12-27, Cameron; branch `claude/clever-goodall-aagrc8`)
 - An earned city look is a surprise (nothing tells of it before), and Cameron's own cases for LV272 and LV273: three hundred nets, reserves primarily in dollars (2026-12-27, Cameron; branch `claude/clever-goodall-aagrc8`)
+- Fixes from the full gate and from Godot 4.8: a test script, LV273's XP bonus, economy tables; 62 clearer arena names proposed (2026-12-27, Cameron; branch `claude/clever-goodall-aagrc8`)

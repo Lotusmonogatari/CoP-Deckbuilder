@@ -241,7 +241,7 @@ func _play(policy: String, week: int, visits: int, level_hours: Array = [], staf
 		RunStaffDay.staff_day_sync(GameState, friday_full)   # the week's end settles the day it leaves
 		var after := _meta_snapshot()
 		var delta := _diff(after, before)
-		var resolved := not GameState.staff_report_pending.is_empty()
+		var resolved: bool = not GameState.staff_report_pending.is_empty()
 		GameState.staff_report_pending = {}
 		stats["elapsed_days"] += maxi(1, _today() - day_before) if not friday_full else 1
 		# Skipped by a long level: nothing may change.

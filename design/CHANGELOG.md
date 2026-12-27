@@ -5002,3 +5002,9 @@ The other five cities of "City looks abroad", built like Tokyo: the same facts, 
 - **LV272 (patrols):** both cases are Cameron's own. About **three hundred** nets are cut a season (it was thirty), also in the cues and in the Beijing trip's two choices. No line says any more that one owner was found and paid; four lines that leaned on that case argue from due diligence and proof.
 - **LV273 (reserves):** both cases are Cameron's own. The reserves are held **primarily** in dollars, not only.
 - The travel click test read the old "Go in" wording for a briefing whose button says "Enter the arena"; it reads the Text tab now.
+
+## Fixes from the full gate and from Godot 4.8 (2026-12-27)
+
+- Cameron opened the project in Godot 4.8. One script used only for testing (`audit/tests/staff_rubric_run.gd`) did not parse; it does now. All 1,011 scripts load in 4.8 and in 4.5.1.
+- The full gate found LV273's XP bonus at 15 where the rule for Tier 1 levels gives 14 (fixed), the economy tables out of date (refreshed), and a test that still expected long arena names to be cut (they scroll since 2026-12-26; the test asks for that now).
+- Clearer names for 62 arenas are proposed in `design/review/ARENA_NAMES_2026-12-27.md`; nothing is changed yet.
