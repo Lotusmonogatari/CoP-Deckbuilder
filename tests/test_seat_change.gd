@@ -1,5 +1,5 @@
 extends GutTest
-## A new Assembly (test version, 2026-12-27, Cameron): the parties' seats change and every bill's votes follow in the same proportions.
+## A new Assembly (test version, 2026-12-27, Cameron): the parties' seats change and every bill's votes follow.
 
 var _saved: Dictionary
 
@@ -35,6 +35,38 @@ func test_votes_keep_their_shares_and_add_up() -> void:
 		for part: int in SeatChange.scaled([11, 13, 3], seats):
 			sum += part
 		assert_eq(sum, seats)
+
+
+func test_new_members_take_a_side_and_never_abstain() -> void:
+	assert_eq(SeatChange.dealt([3, 9, 13], 28, "Supportive"), [6, 9, 13], "the party's side comes first, whatever its members say")
+	assert_eq(SeatChange.dealt([9, 3, 13], 28, "Opposed"), [9, 6, 13])
+	assert_eq(SeatChange.dealt([9, 8, 8], 28, "Neutral"), [12, 8, 8], "no side: more Ayes than Nays")
+	assert_eq(SeatChange.dealt([8, 9, 8], 28, "Neutral"), [8, 12, 8], "no side: more Nays than Ayes")
+	assert_eq(SeatChange.dealt([6, 6, 13], 28, "Neutral"), [8, 7, 13], "level: Aye, Nay, Aye")
+	assert_eq(SeatChange.dealt([0, 0, 25], 27, "Neutral"), [1, 1, 25])
+	assert_eq(SeatChange.dealt([10, 5, 10], 25, "Supportive"), [10, 5, 10], "no change of seats, no change of votes")
+	assert_eq(SeatChange.dealt([9, 9, 9], 22, "Neutral"), [8, 7, 7], "lost seats come off in proportion")
+
+
+func test_no_party_that_grew_abstains_more_in_the_game() -> void:
+	GameState.start_new_run("PC01")
+	var before := {}
+	for bill_id: String in DataDB.floor_votes:
+		before[bill_id] = DataDB.floor_votes[bill_id]["positions"]
+	RunTestStart.apply(GameState, _start())
+	var grew: Array = _start()["seats"].keys().filter(func(id: String) -> bool: return int(_start()["seats"][id]) > int(DataDB._typed_seats[id]))
+	assert_gt(grew.size(), 0)
+	var bad: Array[String] = []
+	for bill_id: String in before:
+		for index in (before[bill_id] as Array).size():
+			var old: Dictionary = before[bill_id][index]
+			var now: Dictionary = DataDB.floor_votes[bill_id]["positions"][index]
+			if not str(old["party_id"]) in grew:
+				continue
+			for keys: Array in SeatChange.VOTES:
+				if old.get(keys[0]) != null and (int(now[keys[2]]) != int(old[keys[2]]) or int(now[keys[0]]) < int(old[keys[0]]) or int(now[keys[1]]) < int(old[keys[1]])):
+					bad.append("%s %s %s" % [bill_id, old["party_id"], keys[0]])
+	assert_eq(bad, [] as Array[String])
 
 
 func test_only_a_whole_assembly_is_seated() -> void:

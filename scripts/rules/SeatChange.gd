@@ -1,10 +1,12 @@
 class_name SeatChange
 extends RefCounted
 ## What a new Assembly does to the bills (test version, 2026-12-27, Cameron): the workbook types every bill's votes for the seats of 2018.
-## When a party holds another number of seats, it keeps its typed proportions: 20 Ayes of 25 become 24 of 30. Pure and UI-free.
+## A party that lost seats keeps its typed proportions: 20 Ayes of 25 become 16 of 20. A party that won seats keeps every typed vote, and its new
+## members take a side, never abstaining (Cameron's rule, `dealt`). Nothing limits how many of the old members abstain. Pure and UI-free.
 
 ## The two sets of typed votes a party position carries: the bill as written, and as amended (blank when the bill has no amendment).
-const VOTES := [["votes_yes", "votes_no", "votes_abstain"], ["amended_yes", "amended_no", "amended_abstain"]]
+## The fourth key is the party's side on that version.
+const VOTES := [["votes_yes", "votes_no", "votes_abstain", "disposition"], ["amended_yes", "amended_no", "amended_abstain", "amended_disposition"]]
 
 
 ## `counts` (whole votes) dealt out again over `seats`, each part keeping its share. Always adds up to `seats`: what rounding leaves over goes
@@ -30,6 +32,25 @@ static func scaled(counts: Array, seats: int) -> Array:
 	return out
 
 
+## A party's votes ([Ayes, Nays, abstentions]) at `seats`. Fewer seats: the same proportions. More: each new member votes Aye or Nay, by the
+## party's side; with no side, as the larger of the party's Ayes and Nays; with those equal, Aye, then Nay, and so on.
+static func dealt(counts: Array, seats: int, side: String) -> Array:
+	var added := seats
+	for count: Variant in counts:
+		added -= int(count)
+	if added <= 0:
+		return scaled(counts, seats)
+	var out: Array = [int(counts[0]), int(counts[1]), int(counts[2])]
+	if side == "Supportive" or (side != "Opposed" and out[0] > out[1]):
+		out[0] += added
+	elif side == "Opposed" or out[1] > out[0]:
+		out[1] += added
+	else:
+		out[0] += ceili(added / 2.0)
+		out[1] += floori(added / 2.0)
+	return out
+
+
 ## A bill's typed positions with every party at its size in `seats` ({party_id: seats}); a party not named keeps its typed votes. The list
 ## given is not changed.
 static func positions(typed: Array, seats: Dictionary) -> Array:
@@ -41,8 +62,8 @@ static func positions(typed: Array, seats: Dictionary) -> Array:
 		for keys: Array in VOTES:
 			if position.get(keys[0]) == null or position.get(keys[1]) == null or position.get(keys[2]) == null:
 				continue
-			var votes := scaled([position[keys[0]], position[keys[1]], position[keys[2]]], int(seats[party_id]))
-			for index in keys.size():
+			var votes := dealt([position[keys[0]], position[keys[1]], position[keys[2]]], int(seats[party_id]), str(position.get(keys[3], "")))
+			for index in votes.size():
 				position[keys[index]] = votes[index]
 	return out
 

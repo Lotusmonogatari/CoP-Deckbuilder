@@ -349,7 +349,7 @@ Everything below lives in the autoload `GameState`. **Saved** means it is in `_S
 | `weekly_directive` | The party whip's Directive for this week: week, party, organization, starting standing, target, cue, reward, penalty, whether it has been read; `{ "week", "none": true }` for a week with nothing to give | yes |
 | `bill_assist` | Seats won over or worked against for the vote in front of the player | yes |
 | `statute_book` | One entry per bill voted on (Legislative Work) | yes |
-| `assembly_seats` | Parties whose seats an election changed, `{party_id: seats}`; `{}` is the Assembly of 2018. `DataDB.seat_the_assembly` puts it into the parties and deals every bill's typed votes out again in the same proportions (`SeatChange`). **Test version (2026-12-27):** only the "New Assembly" test start fills it; no election does yet | yes |
+| `assembly_seats` | Parties whose seats an election changed, `{party_id: seats}`; `{}` is the Assembly of 2018. `DataDB.seat_the_assembly` puts it into the parties and deals every bill's typed votes out again (`SeatChange`): a party that lost seats keeps its proportions; one that won seats keeps every old vote, and its new members vote Aye or Nay, never abstaining, by the party's side, else the larger of its Ayes and Nays, else Aye and Nay in turn. **Test version (2026-12-27):** only the "New Assembly" test start fills it; no election does yet | yes |
 | `bills_flipped_by_influence` | Bills the influence swing turned | yes |
 | `patron_requests`, `enacted_components` | Each request's status; every bill part that has become law | yes |
 | `patron_runtime`, `patron_composed`, `patron_armed` | The sponsored or drafted level in play and its composed bill; countdown starts | yes |

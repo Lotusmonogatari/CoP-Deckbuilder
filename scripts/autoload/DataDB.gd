@@ -1261,8 +1261,8 @@ var _typed_seats: Dictionary = {}        ## party_id -> seats
 var _typed_positions: Dictionary = {}    ## bill_id -> its positions
 
 
-## Seats the Assembly: `changed` ({party_id: seats}) replaces those parties' typed seats, and every workbook bill's votes follow in the same
-## proportions (SeatChange). {} puts back what the workbook types. Bills composed during the run read the parties' seats when they are made.
+## Seats the Assembly: `changed` ({party_id: seats}) replaces those parties' typed seats, and every workbook bill's votes follow
+## (SeatChange). {} puts back what the workbook types. Bills composed during the run read the parties' seats when they are made.
 ## False, with the typed seats in place, when `changed` is no Assembly (its total is not the House's, or it names a party nobody knows).
 func seat_the_assembly(changed: Dictionary) -> bool:
 	if _typed_seats.is_empty():

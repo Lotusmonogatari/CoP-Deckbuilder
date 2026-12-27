@@ -23,7 +23,7 @@ Cameron's story baseline (recorded in `design/CANON_RULINGS.md`) checked against
 | Umehori takes Government Administration | Leader of the Five Point Independents, already on that committee. Replaces Siatuy Sanota (Yezo Heritage Party) | Fits |
 | Coalition of FP, BU and FPI | 27 + 19 + 5 = **51** | A majority with nobody to spare, until members of Keizaijiyuutou cross over |
 | Defectors from Keizaijiyuutou to the Frontier Party | 25 members, one of them the protagonist Arata Ran | Fits. Who, how many and when are open |
-| Yezo Heritage Party splits in three | 14 members, eight of them in Ainu quota blocks. The data does not say which eight | Fits. Everything about the three parties is open |
+| Yezo Heritage Party splits in three (members: section 11) | 14 members, eight of them in Ainu quota blocks. The data does not say which eight | Fits. Everything about the three parties is open |
 | Ayala Taiyounokage founds Yezo Vitality | Sits for the Five Point Independents today, Committee on the Environment | Fits. It takes at least one seat from a party of five |
 | Kagami Taiyounokage returns | Minister of Finance until September 2018, founder of the Five Point Independents (LD17, LD97). No row in the Opponents tab | Fits. A new person for the game |
 | Up to 20 new members | 101 seats, all named | Fits, and it limits how far an election can go (section 4) |
@@ -233,3 +233,36 @@ The same 1,000 elections as in section 9, with these sides:
 | 25% limit, both rules | 25 (21 to 29) | 58 (53 to 62) | 72 (64 to 78) | 24 |
 
 Before any seat changes hands, the new parties and the three who crossed over move 16 bills, and 49 pass alone.
+
+## 11. Cameron's list of members (2026-12-27)
+
+All 101 names, parties and committees agree with the game (`design/reference/members_story.tsv`). It answers questions 8 and 9 (names and members; leaders of the two new parties, colors and quota blocks are still open) and most of 11 (who crosses; the date is open).
+
+| Party | 2018 | When the 2021 Assembly is elected, before any seat changes hands |
+|---|---|---|
+| Frontier Party | 27 | 35 |
+| Keizaijiyuutou | 25 | 17 (six of them "Hamasaki's Rebels") |
+| Butsutou | 19 | 19 |
+| Country Initiative | 11 | 11 |
+| Yezo Heritage Party | 14 | 6 |
+| First Heritage Alliance | | 4 |
+| Democracy Reform Club | | 4 |
+| Five Point Independents | 5 | 4 |
+| Yezo Vitality | | 1 (Ayala Taiyounokage) |
+
+**Eight cross, where sections 8 to 10 assumed three.** Measured again: Cameron's steps for new seats, lost seats in proportion, no limit on abstentions; every party swayable by at least one seat; the drafted sides; 1,000 elections of 12 changed seats.
+
+| | Today | Three cross | **Eight cross** | Eight cross and the six rebels follow |
+|---|---|---|---|---|
+| Frontier Party, Butsutou and Five Point Independents together, before the vote | 51 | 53 | **58** | 64 |
+| The same three after it | | 51 (43 to 59) | **55 (48 to 64)** | 61 (54 to 67) |
+| Bills that change sides | | 21 (16 to 26) | **23 (18 to 26)** | 24 (21 to 26) |
+| Pass if the player does nothing | 35 | 53 (47 to 59) | **55 (48 to 59)** | 57 (52 to 59) |
+| A Frontier Party player can decide | 61 | 70 (60 to 77) | **66 (56 to 73)** | 59 (49 to 64) |
+| Bills whose result depends on who wins | | 29 | **18** | 11 |
+
+**Two committees change character.** All three Keizaijiyuutou members of the Committee on the National Assembly cross, so that party has nobody left on it and the Frontier Party has six of the eleven. On Ethics and Prosecution the Frontier Party grows from three to five of thirteen.
+
+**The draft caps of section 8 change:** the Frontier Party starts from 35 and Keizaijiyuutou from 17. The 20 new people are enough as before, since those who cross are already named.
+
+**In the test version now:** Cameron's rule for new seats, with lost seats in proportion and no limit on abstentions, for today's six parties only. The one-seat rule for small parties is not in it: it matters once the small parties exist.
