@@ -4957,3 +4957,8 @@ The other five cities of "City looks abroad", built like Tokyo: the same facts, 
 - **The semiconductor plant is a fabricator** in everything written for TP35 (65 cells). LV176 is now "Siting a Semiconductor Fabricator", its arenas "Hearing on the Semiconductor Fabricator Site" and "Town Hall on the Semiconductor Fabricator".
 - **For the next voice and tone check:** arena names shortened until they read oddly (`design/VOICE_AND_TONE_GUIDE.md`, "To do at the next check").
 - **A slip from the first draft of the two topics, put right:** three of their questions carried the theme "Compromise", which only Party Activists like, and one "Position". Together they changed two organizations' favorite styles (Party Activists stopped liking Duplicitous, and BO01 stopped liking Earnest). The four questions have other themes and both organizations are as they were. `tools/content_tests.sh` now also runs the tests about parties, which it had skipped.
+
+## Long arena names scroll, and the news strip stands still (2026-12-26, Cameron)
+
+- **A long arena name scrolls above a fight** instead of ending in "...". The plate stands still and only the words move: they rest two seconds so the beginning can be read, slide at the news ticker's speed, and come round again. A name that fits does not move. `TitleScroll`; the rest and the gap are "Stage Title: Rest Seconds" and "Stage Title: Gap" in the Balance tab. Office Hours, visits, trades and the Floor Vote put a long name on a second line, as before.
+- **The Office news strip:** in Woodblock the paper block travelled with the words over a dark band. The strip itself is the paper now. The other styles and the cities already stood still.

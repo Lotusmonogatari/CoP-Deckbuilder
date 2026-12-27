@@ -302,3 +302,4 @@ How the code is organised (autoloads, the rules-versus-screens split, the battle
 - Icon chips for countries and parties (labelled squares until twelve icons are drawn), and five rulings on what moves a country's bar (2026-12-26, Cameron; branch `claude/clever-goodall-aagrc8`)
 - Two home topics drafted: boats without names (LV272) and the currency reserves (LV273) (2026-12-26, Cameron; branch `claude/clever-goodall-aagrc8`)
 - The reserves topic is now "at least half in yen" (Cameron's ruling), and the semiconductor plant is a fabricator (2026-12-26, Cameron; branch `claude/clever-goodall-aagrc8`)
+- Long arena names scroll inside their plate above a fight, and the Office news strip stands still while its words move (2026-12-26, Cameron; branch `claude/clever-goodall-aagrc8`)

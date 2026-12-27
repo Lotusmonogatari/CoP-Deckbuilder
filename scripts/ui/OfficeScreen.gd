@@ -887,7 +887,8 @@ func _check_week_over() -> void:
 
 ## The work week ran out of hours: the player chooses the weekend or home.
 
-## The news strip at the foot wears the city's quiet panel abroad, and its own dark band at home.
+## The news strip at the foot wears the city's quiet panel abroad, and its own dark band at home. In a style that puts a plaque behind every
+## label (Woodblock's paper) the strip itself is that paper, so the block stands still and only the words move (Cameron, 2026-12-26).
 func _dress_ticker() -> void:
 	var band := get_node("Ticker/TickerBackground") as ColorRect
 	var line := get_node("Ticker/TickerLabel") as Label
@@ -897,8 +898,11 @@ func _dress_ticker() -> void:
 		band.color = CityLook.colour("quiet_fill")
 		line.add_theme_color_override("font_color", CityLook.colour("brief_ink"))
 	else:
-		band.color = band.get_meta("home")
+		line.remove_theme_stylebox_override("normal")
+		var plaque := line.get_theme_stylebox("normal") as StyleBoxFlat
+		band.color = plaque.bg_color if plaque != null and plaque.bg_color.a > 0.0 else band.get_meta("home")
 		line.remove_theme_color_override("font_color")
+	line.add_theme_stylebox_override("normal", StyleBoxEmpty.new())
 
 
 ## The two translucent veils behind the title and the narration take the equipped UI style's

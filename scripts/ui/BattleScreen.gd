@@ -682,8 +682,8 @@ func _show_room_notice(text: String) -> void:
 
 ## Energy as pips rather than a number: three small marks are quicker to
 ## count than "3 / 3" is to read.
-## The stage title is one line across the whole width of the screen, a step smaller than a heading, with "..." where a long name is
-## cut (Cameron, 2026-12-07, a tester's report: "Committee on Government Administration: Specified Skilled Worker Visa" took five
+## The stage title is one line across the whole width of the screen, a step smaller than a heading; a longer name scrolls inside its plate
+## (TitleScroll, 2026-12-26; it was cut with "..." before) (Cameron, 2026-12-07, a tester's report: "Committee on Government Administration: Specified Skilled Worker Visa" took five
 ## lines beside the Japanese name and the turn counter and crowded the battle). The Japanese accent and the turn counter share the
 ## thin row under it; the full name is the first line of the Details panel. The size is taken from the theme each time, so the
 ## player's text-size setting still applies.
@@ -691,6 +691,7 @@ func _fit_stage_name() -> void:
 	_stage_name.remove_theme_font_size_override("font_size")
 	var base := _stage_name.get_theme_font_size("font_size")
 	_stage_name.add_theme_font_size_override("font_size", maxi(1, roundi(float(base) * Levers.num("stage_title_scale"))))
+	TitleScroll.attach(_stage_name)
 
 
 func _refresh_energy(state: BattleState) -> void:
@@ -781,7 +782,7 @@ func _refresh_details(state: BattleState) -> void:
 	# The turns and how to win now open the Room rules section instead
 	# (Cameron's playtest, 2026-10-31); the top keeps only the bill stance.
 	var lines: Array[String] = []
-	# The title above the battle is cut to one line, so the whole name is the first thing the Details panel says.
+	# The title above the battle is one line that scrolls when it is long, so the whole name is the first thing the Details panel says.
 	lines.append(Text.say("battle.stage_full_name", {"name": _stage_name.text}))
 	if not _lean().is_empty():
 		lines.append(Text.say("battle.stance_head", {

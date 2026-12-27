@@ -637,5 +637,7 @@
   "debate_rival_guard_low": 1,
   "debate_rival_guard_high": 3,
   "debate_no_show_momentum": 1,
+  "stage_title_rest_seconds": 2,
+  "stage_title_gap": 120,
   "xp_tiers": {}
 }
