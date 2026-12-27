@@ -19,6 +19,7 @@ Read from the data and the folders on disk. The opponents are in `op_art_priorit
 | 7e | ~~Icons for the six parties~~ | Done | In the game since 2026-12-27 |
 | | **Needed** | **40** | |
 | Optional | Paintings of Sapporo behind Step out in each city's look (`CITY_TOKYO_HOME.png` and so on, 1080 × 2337; Beijing has four, one a season) | 9 | Drawn by Claude and in the game; a painted file of the same name replaces one |
+| Optional | The same for the District office (`CITY_TOKYO_DISTRICT.png` and so on) | 9 | Drawn by Claude and in the game |
 | Optional | Icons for the six cities' looks (`CP10.png` to `CP15.png`, 512 × 512) | 6 | Cut from each city's own drawing and in the game |
 | 8 | Pictures for events that have none | up to 64 | The event shows without a picture |
 | 9 | Painted versions of the city drawings | 42, and 18 for Beijing's seasons | The drawings from the mock-ups |

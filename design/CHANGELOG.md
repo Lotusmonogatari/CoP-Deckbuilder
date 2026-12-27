@@ -4988,3 +4988,10 @@ The other five cities of "City looks abroad", built like Tokyo: the same facts, 
 ## The six country icons (2026-12-27, Cameron)
 
 - Cameron's drawings `BR01.png` to `BR06.png` replace the blue squares wherever a country's alignment is shown: a crane for Japan, an eagle for the USA, a vicuña for Peru, a wolf for Italy, a panda for China and the Merlion for Singapore. They take the place of the famous buildings first planned. Forty pictures are left on the list of what is needed (`design/review/ART_NEEDED_2026-12-26.md`).
+
+## City looks at the District office and at hosted dinners (2026-12-27, Cameron)
+
+- **Step out at the District office** shows hills, low roofs and a shrine gate in the look the player wears, not Sapporo's landmarks (nine more drawings in `design/home_skylines/`).
+- **One way back:** the station, the Library, the campaign office and the meal choice use the same short "Map" button as every other place while a city's look is worn.
+- **The dinner's list of organizations** fills the width of the page in every style.
+- Hosted dinners were checked from the invitation to the result in all six looks and needed nothing else.

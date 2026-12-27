@@ -170,7 +170,7 @@ func _open_choice_frame(venue_id: String, rows: Array[Control]) -> void:
 	var venue := RunVenues.venue_row(GameState, venue_id)
 	var frame := OfficeScreenFrame.new()
 	frame.setup({"title": str(venue.get("name", venue_id)), "subtitle": UiKit.jp(venue), "chips": _chips(), "rows": rows})
-	_venue_panel.open_frame(frame, Text.say("venue.screen_back"))
+	_venue_panel.open_frame(frame, place_back())
 
 
 func _on_meal(meal_id: String, venue_id: String, seat_id: String) -> void:
@@ -276,7 +276,7 @@ func _show_city_map() -> void:
 func _show_home_map() -> void:
 	var frame := OfficeScreenFrame.new()
 	frame.setup({"title": Text.say("venue.map_title"), "subtitle": Text.say("venue.map_subtitle_jp"), "title_px": UiStyle.number("shape", "map_title_px", 58.0),
-		"ground": "map", "picture": "home", "chips": _chips(), "rows": CityViews.places(RunVenues.venues_here(GameState), _go_to)})
+		"ground": "map", "picture": "district" if GameState.office_location == Offices.DISTRICT else "home", "chips": _chips(), "rows": CityViews.places(RunVenues.venues_here(GameState), _go_to)})
 	_map_panel.open_frame(frame, Text.say("ui.back_office"))
 
 
@@ -307,8 +307,8 @@ func _city_page(config: Dictionary, picture: String) -> Dictionary:
 	return config
 
 
-## The words of the way back from a place: to the map, in a city.
-func _place_back() -> String:
+## The words of the way back from a place: to the map, short in a city's look, whose top bar holds the day and the Funds beside it.
+static func place_back() -> String:
 	return Text.say("city.map_back") if CityLook.active() else Text.say("venue.screen_back")
 
 
@@ -440,7 +440,7 @@ func show_venue(venue_id: String) -> void:
 		picture.free()
 	var frame := OfficeScreenFrame.new()
 	frame.setup(_city_page({"title": str(venue.get("name", venue_id)), "subtitle": UiKit.jp(venue), "chips": _chips(), "rows": rows}, _venue_picture_id(venue)))
-	_venue_panel.open_frame(frame, _place_back())
+	_venue_panel.open_frame(frame, place_back())
 
 
 ## The phase banner that is due, if any (the Office asks when it opens and after the new week's report). True when one went up.
@@ -518,7 +518,7 @@ func _show_activities(venue: Dictionary) -> void:
 		rows.append(VenueActivityViews.card(look, activity, _on_do_activity, _on_activity))
 	var frame := OfficeScreenFrame.new()
 	frame.setup(_city_page({"title": str(venue.get("name", venue_id)), "subtitle": UiKit.jp(venue), "chips": _chips(), "rows": rows}, _venue_picture_id(venue)))
-	_venue_panel.open_frame(frame, _place_back())
+	_venue_panel.open_frame(frame, place_back())
 
 
 ## The Stage's header: the events on today (name and blurb) and who is on stage; "Nothing is on today" when neither. Other venues add nothing.
@@ -779,7 +779,7 @@ func _show_station(venue: Dictionary, activity: Dictionary) -> void:
 		rows.append((_trip_hooks["flights"] as Callable).call(look, hooks, _station_mode))
 	var frame := OfficeScreenFrame.new()
 	frame.setup({"title": str(venue.get("name", venue_id)), "subtitle": UiKit.jp(venue), "chips": _chips(), "rows": rows})
-	_venue_panel.open_frame(frame, Text.say("venue.screen_back"))
+	_venue_panel.open_frame(frame, place_back())
 
 
 ## The tracks: the station's second picture, the rail pass or paid ticket switch and the train slider.

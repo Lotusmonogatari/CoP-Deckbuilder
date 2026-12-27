@@ -307,3 +307,4 @@ How the code is organised (autoloads, the rules-versus-screens split, the battle
 - Party names on a see-through wash of their color, no "(your party)" tag, country icons on the Reputation overview (2026-12-27, Cameron; branch `claude/clever-goodall-aagrc8`)
 - The six cities' looks can be worn at home once alignment reaches 100, Sapporo skylines in each, and a Battle view button in Administration (2026-12-27, Cameron; branch `claude/clever-goodall-aagrc8`)
 - The six country icons are in: crane, eagle, vicuña, wolf, panda and Merlion (2026-12-27, Cameron; branch `claude/clever-goodall-aagrc8`)
+- City looks checked at the District office and at hosted dinners: a District skyline in each, one way back from every place (2026-12-27, Cameron; branch `claude/clever-goodall-aagrc8`)

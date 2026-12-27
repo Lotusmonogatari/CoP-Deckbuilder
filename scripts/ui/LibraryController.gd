@@ -94,7 +94,7 @@ func _draw() -> void:
 		"title": str(venue.get("name", _venue_id)), "subtitle": UiKit.jp(venue), "chips": _chips.call(),
 		"active_tab": _tab, "rows": rows, "footer": footer,
 	})
-	_venue_panel.open_frame(frame, Text.say("venue.screen_back"))
+	_venue_panel.open_frame(frame, VenuesController.place_back())
 	if _tab == TAB_CODEX and _codex_search != null:
 		_codex_search.bind([frame.body()])
 

@@ -223,7 +223,7 @@ func _choice_button(item_id: String, booster: Dictionary) -> Button:
 	# so there is no later layout pass to correct a minimum this wrong. A
 	# real width, the same way _item_button() already gives its own grid
 	# cells one, is what keeps this from happening again.
-	button.custom_minimum_size = Vector2(340, 100)
+	button.custom_minimum_size = Vector2(488, 100)
 	button.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	var standing := int(GameState.booster_standing.get(booster_id, 50))
 	button.text = "%s  —  %d" % [booster.get("name_en", booster_id), standing]

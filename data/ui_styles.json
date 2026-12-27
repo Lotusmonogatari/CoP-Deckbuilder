@@ -8022,5 +8022,53 @@
     "token": "home",
     "value": "CITY_SINGAPORE_HOME",
     "notes": "Sapporo in this city's style, behind Step out while the look is worn at home (2026-12-27, Cameron). Drawn by Claude."
+  },
+  {
+    "token_id": "US1005",
+    "style": "city_tokyo",
+    "group": "art",
+    "token": "district",
+    "value": "CITY_TOKYO_DISTRICT",
+    "notes": "The District in this city's style, behind Step out while the look is worn at the District office (2026-12-27). Drawn by Claude."
+  },
+  {
+    "token_id": "US1006",
+    "style": "city_washington",
+    "group": "art",
+    "token": "district",
+    "value": "CITY_WASHINGTON_DISTRICT",
+    "notes": "The District in this city's style, behind Step out while the look is worn at the District office (2026-12-27). Drawn by Claude."
+  },
+  {
+    "token_id": "US1007",
+    "style": "city_lima",
+    "group": "art",
+    "token": "district",
+    "value": "CITY_LIMA_DISTRICT",
+    "notes": "The District in this city's style, behind Step out while the look is worn at the District office (2026-12-27). Drawn by Claude."
+  },
+  {
+    "token_id": "US1008",
+    "style": "city_rome",
+    "group": "art",
+    "token": "district",
+    "value": "CITY_ROME_DISTRICT",
+    "notes": "The District in this city's style, behind Step out while the look is worn at the District office (2026-12-27). Drawn by Claude."
+  },
+  {
+    "token_id": "US1009",
+    "style": "city_beijing",
+    "group": "art",
+    "token": "district",
+    "value": "CITY_BEIJING_DISTRICT",
+    "notes": "The District in this city's style, behind Step out while the look is worn at the District office (2026-12-27). Drawn by Claude."
+  },
+  {
+    "token_id": "US1010",
+    "style": "city_singapore",
+    "group": "art",
+    "token": "district",
+    "value": "CITY_SINGAPORE_DISTRICT",
+    "notes": "The District in this city's style, behind Step out while the look is worn at the District office (2026-12-27). Drawn by Claude."
   }
 ]

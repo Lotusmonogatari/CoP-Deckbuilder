@@ -84,6 +84,7 @@ func test_a_look_worn_at_home_is_on_without_being_abroad() -> void:
 		assert_eq(CityLook.office_picture(), "OFFICE", "the office is still the player's own")
 		assert_ne(CityLook.art("home"), "", "%s has a skyline of home" % region["city"])
 		assert_ne(CityLook.art("home"), CityLook.art("map"), "which is not the city's own")
+		assert_false(CityLook.art("district") in ["", CityLook.art("home")], "and the District has one of its own")
 
 
 func test_abroad_the_city_always_takes_over() -> void:
@@ -234,7 +235,7 @@ func test_snow_lies_only_in_its_seasons() -> void:
 			seen[season] = true
 			var snow := listed.contains(season)
 			assert_eq(CityLook.frame_box(0).lip_px != 0.0, snow, "%s in %s" % [region["city"], season])
-			for token: String in ["ground", "map", "window", "home"]:
+			for token: String in ["ground", "map", "window", "home", "district"]:
 				assert_eq(CityLook.art(token) == CityLook.text("art", token), snow, "%s: the %s in %s" % [region["city"], token, season])
 		assert_eq(seen.size(), table.size(), "every season was looked at")
 	GameState.calendar = calendar

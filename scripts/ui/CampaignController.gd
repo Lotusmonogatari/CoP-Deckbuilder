@@ -132,7 +132,7 @@ func _draw() -> void:
 		"active_tab": _tab, "rows": rows,
 	})
 	frame.tab_chosen.connect(_on_tab)
-	_venue_panel.open_frame(frame, Text.say("venue.screen_back"))
+	_venue_panel.open_frame(frame, VenuesController.place_back())
 	CampaignLook.end()
 
 

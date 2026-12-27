@@ -6907,7 +6907,7 @@ CITY_TOKENS = {
                "quiet_fill", "quiet_edge", "label", "label_b", "title", "sign", "button", "button_ink", "button_two", "button_two_ink", "button_two_edge", "label_ground",
                "blocked_fill", "blocked_edge", "blocked_ink", "letter", "letter_ink", "picture_edge", "goal_ring", "intent_edge",
                "energy_on", "energy_off", "bar_player", "bar_undecided", "bar_opponent", "bar_edge", "intent", "intent_ink"],
-    "font": ["display", "heading", "body", "strong", "sign"], "shape": ["place", "energy", "bar", "line_px", "glow_px"], "art": ["ground", "map", "window", "home"]}
+    "font": ["display", "heading", "body", "strong", "sign"], "shape": ["place", "energy", "bar", "line_px", "glow_px"], "art": ["ground", "map", "window", "home", "district"]}
 
 # What a city's row must bring with it: the light of a neon city, the colour of an extra (a lip, an inner line, a ring), the second colour of
 # a patterned bar and the marks of its places. Without them the game would draw a missing colour in magenta.
