@@ -83,7 +83,7 @@
 | **The Whip's Directive** (tag DIRECTIVE) | weekly target, goal | The Party Weekly Targets tab's player-facing name |
 | **Work Hours** ("N Work Hours Left Today"); **hours** for a week or a trip | work time, AP | |
 
-**Spelling is American** everywhere (favor, neighbor, defense, organization, harbor). **Exclamation marks** appear only in the system names above, never in a line a person says in a venue. A part that is zero reads **None** (see standard 11): a list never mixes "0円" and "None" for the same kind of thing. **Dates are YY.MM.DD** everywhere (calendar square, Events "On Date", ticker dates); `WeekCalendar.parse_date()` is the one parser. **Placeholders that hold money** are named `cost`, `price`, `count` or `yen_…` so they get commas. No stat, ID, key or file name may appear on screen (the raw-ID leak fixes of 2026-09-30 are the precedent); a missing picture shows a labelled placeholder only in development.
+**The Oxford comma** is used in every list of three or more (Cameron, 2026-12-27). **Spelling is American** everywhere (favor, neighbor, defense, organization, harbor). **Exclamation marks** appear only in the system names above, never in a line a person says in a venue. A part that is zero reads **None** (see standard 11): a list never mixes "0円" and "None" for the same kind of thing. **Dates are YY.MM.DD** everywhere (calendar square, Events "On Date", ticker dates); `WeekCalendar.parse_date()` is the one parser. **Placeholders that hold money** are named `cost`, `price`, `count` or `yen_…` so they get commas. No stat, ID, key or file name may appear on screen (the raw-ID leak fixes of 2026-09-30 are the precedent); a missing picture shows a labelled placeholder only in development.
 
 ## 3. Who may say what
 

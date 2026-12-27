@@ -5032,3 +5032,10 @@ The smallest version that shows it, for test builds only. A fifth test start, "N
 
 - **Votes after an election (test builds only).** A party that wins seats keeps every old vote, and each new member votes Aye or Nay, never abstaining: by the party's side; with no side, as the larger of its Ayes and Nays; with those equal, Aye, then Nay, and so on. A party that loses seats keeps its proportions. Nothing limits how many old members abstain. With the "New Assembly" seats, 9 of 98 bills start on the other side (6 before this change) and 38 pass by themselves (35 with today's seats).
 - **Recorded, not in the game:** the values of twenty parties, drafted sides for First Heritage Alliance, Democracy Reform Club and Yezo Vitality (`design/review/NEW_PARTY_SIDES_2026-12-27.xlsx`), and Cameron's list of who moves to which party (`design/reference/members_story.tsv`, `design/CANON_RULINGS.md` section 31). The plan's section 11 measures the elections again with eight members crossing to the Frontier Party.
+
+## Tsujikonō, the Oxford comma, and the pending story beats (2026-12-27, Cameron)
+
+- **Tsujikonō** with the macron, for Tama and Yunan: 19 workbook cells. It corrects the ruling of 2026-12-07, and `test_canon_names.gd` now fails the build on "Tsujikono" and "Tsujikonou".
+- **The Oxford comma** is a rule for all content (voice guide section 2, information standards). `tools/voice_audit.py` has a new code, OXFORD, for floor, whip, and card lines. Older lines are not changed yet.
+- **Story beats** wait in `design/STORY_BEATS_PENDING.md`: the change of government and the parties, and six more from Cameron. None is in the game.
+- **Elections:** the rule for how votes follow a party's seats goes to `main` with the "New Assembly" test start. An election in a normal game still moves no party's seats.

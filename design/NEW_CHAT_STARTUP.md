@@ -95,7 +95,7 @@ The code-level ones are in `design/ARCHITECTURE.md` section 8. Workbook and cont
 15. **Redraw in place when you can** (`OfficeScreenFrame.sync_rows`, `OfficeScreen._sync_frame`): Market, Staff Assignments, Office Management and Events update only what changed; other frame screens still redraw.
 16. **Words come from the workbook, including button names** (`OfficeScreen._build` sets them); a test compares against `Text.say(...)`, never a typed name.
 17. **File names are plain ASCII**; accents belong in display names. The exporter refuses an accent in an icon or background field.
-18. **Romaji follows the Japanese name order** (family first) in Visitors, Area Characters and Campaign Staff; the English Name column stays given-first. Cameron's rulings on spellings: Ōma has its macron; Tsujikono has no macron and no "ou"; Daikoku and Akeno Shinmachi.
+18. **Romaji follows the Japanese name order** (family first) in Visitors, Area Characters and Campaign Staff; the English Name column stays given-first. Cameron's rulings on spellings: Ōma has its macron; Tsujikonō has its macron too (2026-12-27); Daikoku and Akeno Shinmachi.
 19. **Do not change the Area Character rows** in the workbook unless Cameron uploads them. VI177 to VI194 and the area visitors are the same people as Area Characters rows: a name change has to be made in both tabs.
 20. **Python tools install themselves** (`tools/requirements.txt`); re-cut the Japanese font whenever new names add characters.
 

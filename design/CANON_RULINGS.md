@@ -71,9 +71,9 @@
 | Department of Health | Health Bureau | Under Government Administration |
 | Ministry of the National Assembly (国会管理省) | Ministry of Parliament | Run by the President of the National Assembly; "Ministry of Parliament" is outdated or colloquial |
 | Cabinet Legislation Bureau | | On paper under the Ministry of the National Assembly; works under the Cabinet Office in 2018 |
-| Tsujikono (Tama Tsujikono, Yunan Tsujikono) | Tsujikonō, Tsujikonou | Cameron, 2026-12-07, after checking the source data: no macron and no "ou"; the earlier note that it was Tsujikonou was wrong |
+| Tsujikonō (Tama Tsujikonō, Yunan Tsujikonō) | Tsujikono, Tsujikonou | Cameron, 2026-12-27: with the macron. It corrects his ruling of 2026-12-07 |
 
-`tests/test_canon_names.gd` fails the build if one of the "Not" names appears anywhere in the game data (Tsujikonō and Tsujikonou are retired for both Tama and Yunan; the right spelling is Tsujikono).
+`tests/test_canon_names.gd` fails the build if one of the "Not" names appears anywhere in the game data (Tsujikono and Tsujikonou are retired for both Tama and Yunan; the right spelling is Tsujikonō).
 
 ### Ministries and bodies
 
@@ -81,7 +81,7 @@
 |---|---|---|
 | Prime Minister and Cabinet Office | Aki Rono (YHP) | Chairs the Committee on the Cabinet |
 | Finance | Kitahime Haibi (FPI) | Budget Bureau; Banking Supervision Bureau |
-| Foreign Affairs (leads on trade ports) | Tama Tsujikono (FP) | Trade Ports and Customs Bureau; Visa and Immigration Bureau; Cultural Exchange Office |
+| Foreign Affairs (leads on trade ports) | Tama Tsujikonō (FP) | Trade Ports and Customs Bureau; Visa and Immigration Bureau; Cultural Exchange Office |
 | War | Masanori Shizugata (BU) | Veterans' Affairs Bureau; Coast Guard; Army, Navy and Air Force |
 | Agriculture (leads on fisheries harbors) | Imekanu Resu (FP) | Fisheries Harbors Bureau; Fisheries Agency; Farm Prices Office |
 | The Environment | Juba Kasumu (BU) | Wildlife Office; Parks Office |
@@ -471,6 +471,8 @@ A donor group is a group of businesses that gains from a law passed when an alig
 
 ## 31. The political story, 2018 to 2024 (Cameron, 2026-12-27)
 
+**Pending: none of it is in the game, by Cameron's ruling.** The list to work from, with six more beats, is `design/STORY_BEATS_PENDING.md`.
+
 These replace the older note in section 1 that no minister changes after October 2018 are canon. Not in the game yet: `design/proposals/POLITICAL_STORY_PLAN_2026-12-27.md` is the plan, with the open questions.
 
 | When | Ruling |
@@ -490,6 +492,6 @@ These replace the older note in section 1 that no minister changes after October
 | Stay in the Yezo Heritage Party (6) | Aki Rono (leader), Ani Aman, Aptoas Ahun, Kina Kewtum, Keu Shibatani, Tsukuhito Keri |
 | From Keizaijiyuutou to the Frontier Party (8) | Walter Peard, Isoroku Adams, Yoshida Cho, Barclay Brigham, Donald Shibata, Kiyabu Waritai, Shiba Momoe, Yoshimura Hideko |
 | "Hamasaki's Rebels" (6, Keizaijiyuutou) | Kenta Hamasaki, Masayoshi Sera, Gavin Ronaldson, Gorou Kon, Miho Shingumi, Namgung Ryung. They stay in the party as a faction that can break with its leader |
-| The old Liberal Party | Tama Tsujikono led it before it merged with the Frontier Party; Tae-jun Jung was a member |
+| The old Liberal Party | Tama Tsujikonō led it before it merged with the Frontier Party; Tae-jun Jung was a member |
 | Yezo Vitality | New and of a different type: a more modernist, progressive party, not a copy of the Five Point Independents |
 | How seats are won | Single-member districts, then a proportional allotment to match the nationwide party vote. Capping how far each party can grow can make sense in that system (LD21: 57 district seats, 34 proportional, 10 Ainu quota) |

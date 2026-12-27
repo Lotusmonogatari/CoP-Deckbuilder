@@ -36,7 +36,7 @@ Cameron's story baseline (recorded in `design/CANON_RULINGS.md`) checked against
 | Finance | Haibi (FPI) | Haibi | Ukor (FP) |
 | Government Administration | Sanota (YHP) | *open: Sanota until 2019?* | Umehori (FPI) |
 | National Assembly | Namu (FP) | *open: who chairs it?* | Namu |
-| Agriculture, Foreign Affairs | Resu, Tsujikono (FP) | same | same |
+| Agriculture, Foreign Affairs | Resu, Tsujikonō (FP) | same | same |
 | Ethics, the Environment, War | Naizen, Kasumu, Shizugata (BU) | same | same |
 | Construction and Development | Sato (FPI) | same | same |
 

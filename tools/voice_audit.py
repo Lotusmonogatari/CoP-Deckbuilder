@@ -58,6 +58,9 @@ RULES = {
     # ("your own mother") are no longer flagged; pronouns for unnamed people still are.
     "GENDER": re.compile(r"\b(he|she|his|her|hers|him|himself|herself)\b", re.I),
     "ELLIPSIS": re.compile(r"\.\.\.|…"),
+    # The Oxford comma (2026-12-27, Cameron): "clean water, sewers and safety" lacks one. A guess from the shape of the sentence: an opening
+    # such as "Friends," before a pair, or a second clause, also looks like a list.
+    "OXFORD": re.compile(r"\b(?!(?:Friends|Neighbors|Colleagues),)[\w'’-]+, [\w'’-]+(?: [\w'’-]+){0,3} (?:and|or) [\w'’-]+"),
 }
 FLAVOR_TIME = re.compile(r"\b(now|today|again|already|still|before|always|never|tomorrow|tonight|this morning)\b", re.I)
 FLAVOR_SETTING = re.compile(r"\b(minister|colleagues|floor|cameras?|show of hands)\b", re.I)

@@ -56,6 +56,7 @@ You are the sole programmer on a solo-developer mobile game. The designer (Camer
 | `design/ARCHITECTURE.md` | How the code is organised; pitfalls |
 | `design/GAME_DESIGN.md` | The game as a story |
 | `design/CANON_RULINGS.md` | **Cameron's lore rulings** and the open canon questions |
+| `design/STORY_BEATS_PENDING.md` | Cameron's story beats for later: **do not build one without his go** |
 | `design/CONTENT_GUIDE.md`, `design/EDITING_TEXT.md` | Writing content and reworded text |
 | `design/NEW_CHAT_STARTUP.md` | State of the project and working rules for a new session |
 | `design/CHANGELOG.md` | Summary of Sept–Oct 2026, then every dated change |
@@ -109,7 +110,7 @@ The meta numbers, stage rewards, crisis triggers (Town Hall, Steering Committee,
 **Unresolved: ask, don't guess.**
 
 - **Party post titles:** which real-world post titles Yezo's parties use (`opponents.json`'s Title column overrides Role for display).
-- **What an election does to the parties:** The Count (2026-12-26) decides the player's own seat against five rivals (`ElectionOutcome`, `design/GAME_SYSTEMS.md`). Whether results also move the parties' seats in the Assembly has **no ruling yet**: ask before adding it.
+- **What an election does to the parties:** The Count (2026-12-26) decides the player's own seat against five rivals (`ElectionOutcome`, `design/GAME_SYSTEMS.md`). How votes follow a party's seats is ruled (2026-12-27, `SeatChange`) and runs only in the "New Assembly" test start. **How an election decides the seats is not built and has no go yet**; the story beats wait in `design/STORY_BEATS_PENDING.md`.
 - **Audio:** the plan and brief exist (`design/proposals/AUDIO_PLAN_2026-10-26.md`). The background-music files are in (`assets/audio/music/`, the playlist in `data/sounds.json`); effects, button sounds and voice lines have no files yet.
 
 ## 10. Information standards (the short version)
@@ -121,7 +122,7 @@ Full text and enforcement in `design/INFORMATION_STANDARDS.md`.
 3. **One idea, one name**: the terms are fixed (Constituency support, Reputation, Funds in 円, Party support, organization, backing, Aye/Nay, Legislative Work, threshold, gauntlet (an expedition abroad), arena for a card fight and meeting for the rest, gravitas for swaying votes, Staff Rank); no internal IDs, romaji or code words on screen.
 4. **No character mentions the machinery** (levels, stages, turns, energy, numbers); enforced by `test_spoken_no_game_terms.gd`.
 5. **Choices are honest**: sincere options of similar length, costs charged as promised, no option the only thoughtful one.
-6. English first, Japanese only as a muted accent beside it; American spelling; dates YY.MM.DD; thousands commas.
+6. English first, Japanese only as a muted accent beside it; American spelling; the Oxford comma; dates YY.MM.DD; thousands commas.
 7. The hidden clock stays hidden. Portrait, safe areas, wrapping, a text-size setting, touch-sized controls.
 8. All of Claude's writing is a **draft** for Cameron.
 9. **The character art is the hero of the scene** (Cameron, 2026-12-07): keep people unobstructed; put cards, bars and cues in the lower third, where they may cover the art only while a cue speaks. Models: Office Hours and the venue visitor screens.
@@ -314,3 +315,4 @@ How the code is organised (autoloads, the rules-versus-screens split, the battle
 - The political story of 2018 to 2024 recorded as rulings and assessed: Rono, Namu, Haibi, the Heritage split, elections from 2021 (documents and proposal only) (2026-12-27, Cameron; branch `claude/clever-goodall-aagrc8`)
 - Test version of seats after an election: a "New Assembly" test start (Frontier Party 22, Keizaijiyuutou 28, Butsutou 21) and every bill's votes in proportion; test builds only (2026-12-27, Cameron; branch `claude/clever-goodall-aagrc8`)
 - Test version: members who win new seats vote Aye or Nay, never abstaining (Cameron's rule); values of twenty parties, drafted sides for three new ones, and who moves where recorded (2026-12-27, Cameron; branch `claude/clever-goodall-aagrc8`)
+- Tama and Yunan Tsujikonō spelled with the macron, the Oxford comma as a voice rule, and a list of pending story beats (2026-12-27, Cameron; branch `claude/clever-goodall-aagrc8`)
