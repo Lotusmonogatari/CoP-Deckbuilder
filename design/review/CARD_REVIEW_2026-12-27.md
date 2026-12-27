@@ -212,7 +212,46 @@ The 18 samples are in `SUIT_SAMPLES_2026-12-27.png`, three for each suit, one of
 
 - **An attack has to be about 8 to 10 for 2 energy** to equal a gain of about 5.
 - **The breakers work once their gaffes go.** Righteous Anger goes from the worst card tested (−17) to ordinary (0).
-- **"Trailing" is true at the start of 84% of fights**, because the player usually begins with less support. As written, Emotional starts strong and fades once the player leads. A true comeback needs a stricter condition, such as trailing by 10 or more.
+- **"Trailing" is true at the start of 84% of fights but in only 26% of all turns** (measured in section 11), so it needs no stricter rule. Cameron: any time you trail.
 - **Trailing never happens in a Press Conference or a TV Debate**, which have no opponent's support to trail.
 - **Attack does nothing in a Press Conference** (10% of fights), so Earnest and Duplicitous would be weak there.
 - An attack that grows with a condition needs a small new effect (about 10 lines). Today's conditions add only to gains.
+
+## 11. How the conditions line up (2026-12-27; nothing built)
+
+Cameron's answers to section 10: Emotional is stronger any time you trail. Cards first, rooms later. Earnest and Duplicitous get a few gains for the Press Conference.
+
+**Today, 27 of the 70 cards have a special effect, and they are scattered.**
+
+| Condition or effect | Turns it is on | Cards today |
+|---|---|---|
+| Party Members at 30% | 31% | Appeal C09, C38; Emotional C30; Divisive C18, C47 |
+| Party Members at 50% | 17% | Appeal C39 |
+| Constituents at 30% or 50% (the same turns) | 28% | Earnest C04; Divisive C19, C46; Emotional C34, C06 (doubles) |
+| Grows with Constituents | | Earnest C28; Appeal C10 |
+| Press at 30% | 21% | Divisive C48; Duplicitous C51 |
+| Grows with Bureaucrats | 20% at 30% or more | Duplicitous C52 |
+| Grows with Boosters | 6% at 30% or more | Duplicitous C24 |
+| Gaffe meter at 0 | 26%; 53% with an Earnest deck | Earnest C25, C29 |
+| Trailing | 26% | Emotional C33; Duplicitous C53 |
+| Ignores the opponent's Guard | Opponent has Guard 25% of turns, 2.4 on average | Data Driven C16, C42; Divisive C49 |
+| Next card stronger, next card cheaper, see the next move | Always | Appeal C11, C36, C12 |
+
+Turns are counted over 240 fights with the opening deck, and with decks of seven cards from one suit.
+
+**Proposed: one signature condition for each suit.**
+
+| Suit | Signature | Adds to | On | Known before the fight? |
+|---|---|---|---|---|
+| Earnest | Gaffe meter at 0 | Attack, 3 to 4 | 53% with an Earnest deck | No: you earn it |
+| Appeal | Party Members at 30% | Gain, 2 to 3 | 31% | Yes |
+| Data Driven | Bureaucrats at 30% | Gain, 2 | 20% | Yes |
+| Divisive | Constituents at 30% | Gain, 2 to 3 | 28% | Yes |
+| Duplicitous | Ignores 2 to 3 Guard | Attack | 25% | No: watch the opponent |
+| Emotional | Trailing | Gain, 4 to 5 | 26% | No: it fades once you lead |
+
+- **Guard-cutting moves from Data Driven to Duplicitous.** It only helps attacks, and Data Driven's attacks become small. It also suits slipping past a defense. This changes the samples in section 10, which gave Duplicitous the Bureaucrats.
+- **About half of each suit carries its signature.** The rest stay plain, or are breakers.
+- **Size.** A condition that is on a quarter of the time is worth a quarter of its bonus: +4 adds about 1 a play. Such a card starts about 1 below a plain one.
+- **Appeal keeps its three set-up cards** (C11, C12, C36) as a second trick.
+- **Press and Boosters belong to no suit.** The few cards that use them would be breakers. The Boosters card (C24) almost never gets its full bonus.
