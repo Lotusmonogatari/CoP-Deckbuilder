@@ -646,7 +646,7 @@ The **International page** (Reputation, Overview) shows the number, what each pa
 
 | Step | Rule |
 |---|---|
-| A bar reaches 100 | The look of that country's city is the player's to wear at home for the rest of the game, free (2026-12-27; `RunPurchases.earn_city_look`). The Office says so, and the country's page and the Market say how far it is |
+| A bar reaches 100 | The look of that country's city is the player's to wear at home for the rest of the game, free (2026-12-27; `RunPurchases.earn_city_look`). The Office says so then; nothing tells of it before, because it is a surprise |
 | A bar enters Friction or Conformity | A folder waits for the player: a Mandatory scene at the Capitol, one a week if several wait, never while they are abroad. The first visit is not needed. Drift or the player may have moved the bar. Nothing else changes |
 | Taking it up | The topic level and the bill level open (Activates on the folder's scene) and stay open if the bar drifts back |
 | Leaving it closed | Its way-back scene follows. After that the folder returns when the bar next enters the extreme, at least 8 weeks after the last one (Balance `Bar: Folder Gap Weeks`) |

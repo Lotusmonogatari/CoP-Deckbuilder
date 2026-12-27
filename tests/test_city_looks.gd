@@ -97,6 +97,18 @@ func test_abroad_the_city_always_takes_over() -> void:
 		assert_true(CityLook.abroad())
 
 
+## Earning a look is a surprise (2026-12-27, Cameron): the Market lists only the looks the player has.
+func test_nothing_tells_of_a_look_before_it_is_earned() -> void:
+	GameState.owned_cosmetic_packages = []
+	assert_eq(UiStyles.city_styles(RunPurchases.owned_packages(GameState)), [] as Array[String])
+	var bar_page := InternationalView.detail_cards(OfficeFrameStyles.look(), _bar(_cities()[0]))
+	assert_false(bar_page.any(func(card: Control) -> bool: return card.name == "BarLook"), "nor does the country's page")
+	for card: Control in bar_page:
+		card.free()
+	_wear(_cities()[0])
+	assert_eq(UiStyles.city_styles(RunPurchases.owned_packages(GameState)), [CityLooks.look_of(_cities()[0])] as Array[String])
+
+
 func test_a_look_is_earned_once_at_the_top_of_its_countrys_bar() -> void:
 	var need := Levers.whole("city_look_alignment_needed")
 	for region: Dictionary in _cities():

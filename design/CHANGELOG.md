@@ -4995,3 +4995,10 @@ The other five cities of "City looks abroad", built like Tokyo: the same facts, 
 - **One way back:** the station, the Library, the campaign office and the meal choice use the same short "Map" button as every other place while a city's look is worn.
 - **The dinner's list of organizations** fills the width of the page in every style.
 - Hosted dinners were checked from the invitation to the result in all six looks and needed nothing else.
+
+## Cameron's wording for the city looks and two topics (2026-12-27)
+
+- **An earned look is a surprise.** The Market lists a city's look only once the player has it, and a country's page says nothing of it before. The Office tells the player when one is earned, in Cameron's words. The six descriptions are short moods ("Neon and rain.").
+- **LV272 (patrols):** both cases are Cameron's own. About **three hundred** nets are cut a season (it was thirty), also in the cues and in the Beijing trip's two choices. No line says any more that one owner was found and paid; four lines that leaned on that case argue from due diligence and proof.
+- **LV273 (reserves):** both cases are Cameron's own. The reserves are held **primarily** in dollars, not only.
+- The travel click test read the old "Go in" wording for a briefing whose button says "Enter the arena"; it reads the Text tab now.

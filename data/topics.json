@@ -4149,8 +4149,8 @@
     "description": "Whether the Coast Guard should patrol the waters off Nemuro and Kushiro every night of the fishing season and hold the boats it catches, or whether Yezo should first take each case to the country the boat comes from.",
     "room": "Hearing",
     "stakeholders_override": "BO07+; BO22+; BO04+; BO05-; BO23-; BO09-",
-    "case_for": "Boats that hide their names cut about thirty nets a season, and only a patrol that is there every night can stop them.",
-    "case_against": "Nightly patrols are costly, a boat held by force can become a quarrel with China, and talks have already found one owner and settled the damage.",
+    "case_for": "Boats flying no flag and hiding their ship's name cut about three hundred fishing nets a season. Each loss is food off our table and money stolen from our fishing families. A nightly patrol can stop these bandits in the act.",
+    "case_against": "Nightly patrols for black ships on the dark seas are too costly. Surely, there is another solution. Furthermore, we know which giant will beat their chest and cry injustice if we apprehend these ships without due diligence.",
     "who_gains": "Fishing families off Nemuro and Kushiro, and the Coast Guard.",
     "who_pays": "Taxpayers, exporters who sell to China, and the crews who would work the winter nights.",
     "positions": [
@@ -4183,11 +4183,11 @@
   {
     "topic_id": "TP114",
     "name": "Half the Reserves in Yen",
-    "description": "Yezo's currency reserves are held in US dollars. Whether at least half of them should be held in yen, the money that wages and prices here are counted in, or whether they should stay in dollars.",
+    "description": "Yezo's currency reserves are held primarily in US dollars. Whether at least half of them should be held in yen, the money that wages and prices here are counted in, or whether they should stay in dollars.",
     "room": "Hearing",
     "stakeholders_override": "BO10+; BO25+; BO26+; BO24-; BO05-; BO16-",
-    "case_for": "Wages, rents and farm loans are in yen, and a reserve held only in dollars ties Yezo to decisions made in Washington.",
-    "case_against": "Fuel and grain from abroad are paid for in dollars, and a reserve that is already in dollars is ready on the day it is needed.",
+    "case_for": "Wages, rents, and farm loans are often taken out in yen. Yet, a reserve held primarily in dollars chains Yezo to decisions made in Washington.",
+    "case_against": "Digital services, fuel, and grain from abroad are paid for in dollars. A reserve that is already in dollars is ready for our citizens on the day it is needed should the yen drop.",
     "who_gains": "Farm lenders, small shops and households that earn and spend in yen.",
     "who_pays": "Importers, lenders with business abroad and firms that sell overseas.",
     "positions": [

@@ -10,7 +10,7 @@ extends RefCounted
 static func buy_cosmetic_package(gs: Node, package_id: String) -> String:
 	var package := DataDB.get_cosmetic_package(package_id)
 	if CityLooks.is_city(UiStyles.style_of(package)) and not gs.owned_cosmetic_packages.has(package_id):
-		return Text.say("shop.style_city_locked", city_look_words(gs, package))   # earned, never sold
+		return Text.say("shop.not_for_sale")   # earned, never sold
 	var refusal := CosmeticPieces.buy_refusal(
 		package, gs.owned_cosmetic_packages, gs.xp, int(gs.meta.get("Funds", 0)), Text.phrase())
 	if not refusal.is_empty():
@@ -32,15 +32,14 @@ static func city_look_package(bar_id: String) -> Dictionary:
 	return {}
 
 
-## What a card says about a look still to be earned: { "bar", "count" (the points needed), "value" (where the bar stands) }.
-static func city_look_words(gs: Node, package: Dictionary) -> Dictionary:
-	var bar_id := CityLooks.bar_of(UiStyles.style_of(package), DataDB.regions, DataDB.region_bars)
-	return {"bar": str(AlignmentBars.find(DataDB.bars, bar_id).get("name", bar_id)), "count": Levers.whole("city_look_alignment_needed"),
-		"value": RunBars.value_of(gs, bar_id)}
+## The rows of the packages the player has.
+static func owned_packages(gs: Node) -> Array:
+	return DataDB.cosmetic_packages.filter(func(package: Dictionary) -> bool: return gs.owned_cosmetic_packages.has(str(package.get("package_id", ""))))
 
 
 ## A country's bar stands at `value`: at the top of it (Balance "City Look: Alignment Needed") the look of its city is the player's for the
-## rest of the game, free, even if the bar falls again (2026-12-27, Cameron). The Office says so on the next visit.
+## rest of the game, free, even if the bar falls again (2026-12-27, Cameron). The Office says so on the next visit; nothing tells of it before,
+## because earning one is a surprise.
 static func earn_city_look(gs: Node, bar_id: String, value: int) -> void:
 	if value < Levers.whole("city_look_alignment_needed"):
 		return
@@ -49,8 +48,7 @@ static func earn_city_look(gs: Node, bar_id: String, value: int) -> void:
 	if package_id.is_empty() or gs.owned_cosmetic_packages.has(package_id):
 		return
 	gs.owned_cosmetic_packages.append(package_id)
-	gs.pending_trigger_alerts.append({"kind": "city_look", "edge": "entered", "name": CosmeticPieces.field(package, "name_en"),
-		"count": Levers.whole("city_look_alignment_needed")})
+	gs.pending_trigger_alerts.append({"kind": "city_look", "edge": "entered", "name": CosmeticPieces.field(package, "name_en")})
 
 
 ## A game saved before the looks could be earned: a bar that stands at the top, or did in what is remembered of it, counts.

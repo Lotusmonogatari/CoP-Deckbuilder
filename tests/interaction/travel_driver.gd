@@ -321,7 +321,7 @@ func _tickets(style: String) -> void:
 	await get_tree().create_timer(0.5).timeout
 	briefing = office.get_node("BriefingPanel") as LevelBriefingPanel
 	go_in = briefing.find_child("Confirm", true, false) as Button
-	_expect(go_in != null and not go_in.disabled and go_in.text == "Go in · 31 hours", where + "by plane the briefing says 31 hours and Go in is open (%s)" % [go_in.text if go_in != null else "none"])
+	_expect(go_in != null and not go_in.disabled and go_in.text == Text.say("briefing.enter_hours.other", {"count": 31}), where + "by plane the briefing says 31 hours and Go in is open (%s)" % [go_in.text if go_in != null else "none"])
 	briefing.close()
 	await get_tree().process_frame
 

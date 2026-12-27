@@ -4090,16 +4090,19 @@ func _style_cards(look: Dictionary) -> Array[Control]:
 		rows.append(locked)
 	for style: String in UiStyles.ALL:
 		rows.append(_style_card(style, look))
-	# The cities' looks (2026-12-27, Cameron): earned at the top of a country's bar, never sold.
-	rows.append(_ground_line(Text.say("shop.styles_city_blurb", {"count": Levers.whole("city_look_alignment_needed")}), look))
-	for style: String in UiStyles.city_styles(DataDB.cosmetic_packages):
+	# The cities' looks (2026-12-27, Cameron): earned at the top of a country's bar, never sold. Earning one is a surprise: only the
+	# looks the player has are listed, and nothing says that there are others.
+	var earned := UiStyles.city_styles(RunPurchases.owned_packages(GameState))
+	if not earned.is_empty():
+		rows.append(_ground_line(Text.say("shop.styles_city_blurb"), look))
+	for style: String in earned:
 		rows.append(_style_card(style, look))
 	var footer := _ground_line(Text.say("shop.style_footer"), look)
 	rows.append(footer)
 	return rows
 
 
-## One style: its picture, its icon and name, what it is, and its state: in use, a button to use it, its price, or what earns it.
+## One style: its picture, its icon and name, what it is, and its state: in use, a button to use it, or its price.
 func _style_card(style: String, look: Dictionary) -> Control:
 	var package := UiStyles.package_for(style, DataDB.cosmetic_packages)
 	var package_id := str(package.get("package_id", ""))
@@ -4125,8 +4128,7 @@ func _style_card(style: String, look: Dictionary) -> Control:
 		button.name = "StyleUse_" + style
 		OfficeFrameStyles.dress_card_button(button, look)
 	else:
-		var refusal := Text.say("shop.style_city_locked", RunPurchases.city_look_words(GameState, package)) if CityLooks.is_city(style) \
-			else CosmeticPieces.buy_refusal(package, GameState.owned_cosmetic_packages, GameState.xp, int(GameState.meta.get("Funds", 0)), Text.phrase())
+		var refusal := CosmeticPieces.buy_refusal(package, GameState.owned_cosmetic_packages, GameState.xp, int(GameState.meta.get("Funds", 0)), Text.phrase())
 		button = UiKit.action_button(Text.say("shop.style_unlock", {"price": _price_text(package)}), refusal, _on_buy_style.bind(package_id))
 		button.name = "StyleUnlock_" + style
 		OfficeFrameStyles.dress_card_button(button, look, refusal.is_empty())

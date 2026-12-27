@@ -405,7 +405,7 @@ A donor group is a group of businesses that gains from a law passed when an alig
 | Subject | Ruling |
 |---|---|
 | During a visit | The city's look fully replaces the player's own style, on every screen. The player's style comes back in Sapporo |
-| A city's look at home (2026-12-27) | Free, once alignment with its country reaches 100. During any visit the visited city's look still takes over |
+| A city's look at home (2026-12-27) | Free, once alignment with its country reaches 100. A surprise: nothing tells of it before it is earned (Cameron, 2026-12-27). During any visit the visited city's look still takes over |
 | What it never changes | Card fronts and backs, rules, numbers, wording, party colors, which facts a screen shows |
 | Home base | The city map |
 | Signs | Large Japanese or Chinese signs are allowed in the cities only (a place's own name beside its English one) |
