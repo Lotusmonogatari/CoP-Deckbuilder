@@ -843,7 +843,7 @@
   {
     "claim_id": "H09",
     "kind": "Rumor!",
-    "claim_en": "{accuser_full} says people in the coastal towns are repeating that {player} sat through the Coalition's meeting, took the folder and walked away from the shoreline bill.",
+    "claim_en": "{accuser_full} says people in the coastal towns are repeating that {player} sat through the Coalition's meeting, took the folder, and walked away from the shoreline bill.",
     "fits": [
       "any"
     ],

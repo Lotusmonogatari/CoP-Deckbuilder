@@ -317,3 +317,4 @@ How the code is organised (autoloads, the rules-versus-screens split, the battle
 - Test version: members who win new seats vote Aye or Nay, never abstaining (Cameron's rule); values of twenty parties, drafted sides for three new ones, and who moves where recorded (2026-12-27, Cameron; branch `claude/clever-goodall-aagrc8`)
 - Tama and Yunan Tsujikonō spelled with the macron, the Oxford comma as a voice rule, and a list of pending story beats (2026-12-27, Cameron; branch `claude/clever-goodall-aagrc8`)
 - 29 Library pages on Yezo in October 2018, the CPTPP signed but not ratified, the Iburi earthquake dated, and the card panel tested (no card changed) (2026-12-27, Cameron; branch `claude/clever-goodall-aagrc8`)
+- The Oxford comma in every line players read (2,268 commas, Cameron's lines included), and where the Coast Guard may board foreign boats (2026-12-27, Cameron; branch `claude/clever-goodall-aagrc8`)

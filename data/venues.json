@@ -64,7 +64,7 @@
     "order": 5,
     "icon": "VEN_STAGE",
     "background": "AREA_SAPPORO_STAGE",
-    "blurb": "Concerts, team days and festivals under the open sky.",
+    "blurb": "Concerts, team days, and festivals under the open sky.",
     "open_days": "Any",
     "unlock": null,
     "overheard_every": null
@@ -134,7 +134,7 @@
     "order": 10,
     "icon": "VEN_CAMPAIGN_OFFICE",
     "background": "AREA_CAMPAIGN_OFFICE",
-    "blurb": "A folding table, a telephone and a stack of blank banners.",
+    "blurb": "A folding table, a telephone, and a stack of blank banners.",
     "open_days": "Any",
     "unlock": "scene",
     "overheard_every": null
@@ -148,7 +148,7 @@
     "order": 11,
     "icon": "VEN_JP_PARLIAMENT",
     "background": "TOKYO_PARLIAMENT",
-    "blurb": "Red carpet, quiet shoes and a clock everyone obeys.",
+    "blurb": "Red carpet, quiet shoes, and a clock everyone obeys.",
     "open_days": "Any",
     "unlock": null,
     "overheard_every": null
@@ -190,7 +190,7 @@
     "order": 14,
     "icon": "VEN_STATION",
     "background": "TOKYO_STATION",
-    "blurb": "Red brick, white trains and a gift for everyone you forgot.",
+    "blurb": "Red brick, white trains, and a gift for everyone you forgot.",
     "open_days": "Any",
     "unlock": null,
     "overheard_every": null
@@ -204,7 +204,7 @@
     "order": 15,
     "icon": "VEN_JP_PARLIAMENT",
     "background": "WASHINGTON_A",
-    "blurb": "Marble, microphones and a water glass for every opinion.",
+    "blurb": "Marble, microphones, and a water glass for every opinion.",
     "open_days": "Any",
     "unlock": null,
     "overheard_every": null
@@ -232,7 +232,7 @@
     "order": 17,
     "icon": "VEN_JP_CAUCUS",
     "background": "WASHINGTON_C",
-    "blurb": "A townhouse with two flags, one kettle and very good pie.",
+    "blurb": "A townhouse with two flags, one kettle, and very good pie.",
     "open_days": "Any",
     "unlock": null,
     "overheard_every": null
@@ -260,7 +260,7 @@
     "order": 19,
     "icon": "VEN_JP_PARLIAMENT",
     "background": "LIMA_A",
-    "blurb": "Tall doors, taller speeches and a gallery that answers back.",
+    "blurb": "Tall doors, taller speeches, and a gallery that answers back.",
     "open_days": "Any",
     "unlock": null,
     "overheard_every": null
@@ -288,7 +288,7 @@
     "order": 21,
     "icon": "VEN_JP_CAUCUS",
     "background": "LIMA_C",
-    "blurb": "Paper lanterns, football banners and four generations at one table.",
+    "blurb": "Paper lanterns, football banners, and four generations at one table.",
     "open_days": "Any",
     "unlock": null,
     "overheard_every": null
@@ -302,7 +302,7 @@
     "order": 22,
     "icon": "VEN_SHOTENGAI",
     "background": "LIMA_D",
-    "blurb": "Mangoes, mackerel, forty kinds of potato and advice on all of them.",
+    "blurb": "Mangoes, mackerel, forty kinds of potato, and advice on all of them.",
     "open_days": "Any",
     "unlock": null,
     "overheard_every": null
@@ -316,7 +316,7 @@
     "order": 23,
     "icon": "VEN_JP_PARLIAMENT",
     "background": "ROME_A",
-    "blurb": "Curved benches, wooden walls and opinions that carry.",
+    "blurb": "Curved benches, wooden walls, and opinions that carry.",
     "open_days": "Any",
     "unlock": null,
     "overheard_every": null
@@ -330,7 +330,7 @@
     "order": 24,
     "icon": "VEN_JP_PRESS",
     "background": "ROME_B",
-    "blurb": "Espresso at the counter, news at the tables and scandal by the coats.",
+    "blurb": "Espresso at the counter, news at the tables, and scandal by the coats.",
     "open_days": "Any",
     "unlock": null,
     "overheard_every": null
@@ -372,7 +372,7 @@
     "order": 27,
     "icon": "VEN_JP_PARLIAMENT",
     "background": "BEIJING_A",
-    "blurb": "Long corridors, longer agendas and tea that is never allowed to run out.",
+    "blurb": "Long corridors, longer agendas, and tea that is never allowed to run out.",
     "open_days": "Any",
     "unlock": null,
     "overheard_every": null
@@ -386,7 +386,7 @@
     "order": 28,
     "icon": "VEN_JP_PRESS",
     "background": "BEIJING_B",
-    "blurb": "Assigned seats, numbered questions and one window with a view of the kites.",
+    "blurb": "Assigned seats, numbered questions, and one window with a view of the kites.",
     "open_days": "Any",
     "unlock": null,
     "overheard_every": null
@@ -414,7 +414,7 @@
     "order": 30,
     "icon": "VEN_SHOTENGAI",
     "background": "BEIJING_D",
-    "blurb": "Bookshops, tea shops and a great many people going the other way.",
+    "blurb": "Bookshops, tea shops, and a great many people going the other way.",
     "open_days": "Any",
     "unlock": null,
     "overheard_every": null
@@ -428,7 +428,7 @@
     "order": 31,
     "icon": "VEN_JP_PARLIAMENT",
     "background": "SINGAPORE_A",
-    "blurb": "Cool stone, brisk clerks and a clock that has never been wrong.",
+    "blurb": "Cool stone, brisk clerks, and a clock that has never been wrong.",
     "open_days": "Any",
     "unlock": null,
     "overheard_every": null
@@ -442,7 +442,7 @@
     "order": 32,
     "icon": "VEN_JP_PRESS",
     "background": "SINGAPORE_B",
-    "blurb": "Four languages, three studios and one very cold green tea.",
+    "blurb": "Four languages, three studios, and one very cold green tea.",
     "open_days": "Any",
     "unlock": null,
     "overheard_every": null
@@ -456,7 +456,7 @@
     "order": 33,
     "icon": "VEN_JP_CAUCUS",
     "background": "SINGAPORE_C",
-    "blurb": "Glass walls, open minutes and no private corners to speak of.",
+    "blurb": "Glass walls, open minutes, and no private corners to speak of.",
     "open_days": "Any",
     "unlock": null,
     "overheard_every": null
@@ -470,7 +470,7 @@
     "order": 34,
     "icon": "VEN_CAFETERIA",
     "background": "SINGAPORE_D",
-    "blurb": "Two hundred stalls, one breeze and no empty tables until you stop looking.",
+    "blurb": "Two hundred stalls, one breeze, and no empty tables until you stop looking.",
     "open_days": "Any",
     "unlock": null,
     "overheard_every": null

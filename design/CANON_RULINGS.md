@@ -504,5 +504,6 @@ These replace the older note in section 1 that no minister changes after October
 | The Iburi earthquake | **September 2018.** An ongoing political issue in Tomakomai and Sapporo; the story for Haru Yashi and Arata Ran waits in `design/STORY_BEATS_PENDING.md` |
 | Port leases | The four leases held by firms controlled from China are for single berths or yards. Running a whole terminal, for up to thirty years, is what the Foreign Port Operator Lease Act (BI64) would allow |
 | The compendium's Library pages (LD340 to LD368) | All are found by overhearing a line; none is open from the start. Their text is still a draft |
+| The Coast Guard and foreign boats | It boards them **at sea under authorized circumstances, and otherwise mainly at port** |
 
-**Open:** what the Coast Guard may do with a foreign boat at sea. The pages speak only of ships in port. Whether Rokkasho ran over its budget is left out.
+**Open:** whether Rokkasho ran over its budget. The pages leave it out.

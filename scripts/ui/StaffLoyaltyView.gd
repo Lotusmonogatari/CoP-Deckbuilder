@@ -94,7 +94,9 @@ static func close_to_line(staff_id: String) -> String:
 	if names.size() == 1:
 		return Text.say("staff.close_to_one", {"name": person, "organization": names[0]})
 	var last: String = names.pop_back()
-	return Text.say("staff.close_to_many", {"name": person, "organizations": ", ".join(PackedStringArray(names)), "last": last})
+	# Three or more take the Oxford comma ("A, B, and C"); two do not ("A and B").
+	var others := ", ".join(PackedStringArray(names)) + ("," if names.size() > 1 else "")
+	return Text.say("staff.close_to_many", {"name": person, "organizations": others, "last": last})
 
 
 ## Item names for a list of item ids ("none" when empty).

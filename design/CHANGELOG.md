@@ -5046,3 +5046,9 @@ The smallest version that shows it, for test builds only. A fifth test start, "N
 - **The CPTPP is signed and not ratified.** Eleven lines that spoke of declining to sign now speak of ratifying (BI51, LD314, EV728 and one choice, five news lines, VL2514, and one vote cue).
 - **The Iburi earthquake was in September 2018.** The news line that said "years since the quake" is reworded.
 - **The card panel** was checked in the game's own fight engine: `design/review/HELD_DOCUMENTS_2026-12-27.md`. No card has changed.
+
+## The Oxford comma in every line, and where the Coast Guard may board (2026-12-27, Cameron)
+
+- **2,268 commas in 2,188 workbook cells**, Cameron's own lines included at his word: cues, bills, topics, events, news, Library pages, choices, and buttons. A grammar parser found the candidates and each one was read before it was changed. Pairs ("the pay and the pension"), names (Committee on Ethics and Prosecution), and phrases such as "won or lost" are untouched. Working notes and picture descriptions that players never see were left alone.
+- The one list the code builds itself (the organizations a staff member is close to) takes the comma too when it has three or more.
+- **The Coast Guard** boards foreign boats at sea under authorized circumstances, and otherwise mainly at port (`design/CANON_RULINGS.md` section 32; LD345).

@@ -13,7 +13,7 @@
     "poor_penalty": "Constituency support:-1",
     "due_penalty": null,
     "context": "Letters from the district are stacking up on the desk.",
-    "work": "Reads each letter, drafts a reply for your signature and files the case.",
+    "work": "Reads each letter, drafts a reply for your signature, and files the case.",
     "weight": 3,
     "family": "Correspondence"
   },
@@ -103,7 +103,7 @@
     "poor_penalty": "Funds:-5000",
     "due_penalty": null,
     "context": "A conference on a current policy issue is open to staff.",
-    "work": "Sits in the sessions, takes notes and collects contacts.",
+    "work": "Sits in the sessions, takes notes, and collects contacts.",
     "weight": 1,
     "family": "Meetings"
   },
@@ -175,7 +175,7 @@
     "poor_penalty": "Constituency support:-1",
     "due_penalty": null,
     "context": "Visitors are queueing at the district office door.",
-    "work": "Welcomes each visitor, offers tea and takes down what they came for.",
+    "work": "Welcomes each visitor, offers tea, and takes down what they came for.",
     "weight": 3,
     "family": "Constituents"
   },
@@ -193,7 +193,7 @@
     "poor_penalty": "Constituency support:-2",
     "due_penalty": "Constituency support:-1",
     "context": "Several local cases are waiting for someone to chase them.",
-    "work": "Phones the agencies, fills in the forms and reports back to each household.",
+    "work": "Phones the agencies, fills in the forms, and reports back to each household.",
     "weight": 3,
     "family": "Constituents"
   },
@@ -247,7 +247,7 @@
     "poor_penalty": "Reputation:-1",
     "due_penalty": "Reputation:-1",
     "context": "The calendar has clashes next week.",
-    "work": "Rings round, moves appointments and sends the revised list.",
+    "work": "Rings round, moves appointments, and sends the revised list.",
     "weight": 2,
     "family": "Administration"
   },
@@ -283,7 +283,7 @@
     "poor_penalty": "Reputation:-1",
     "due_penalty": null,
     "context": "Something has exploded in it again.",
-    "work": "Scrubs, airs the room and leaves a note on the door.",
+    "work": "Scrubs, airs the room, and leaves a note on the door.",
     "weight": 1,
     "family": "Chores"
   },
@@ -337,7 +337,7 @@
     "poor_penalty": "Constituency support:-1; Reputation:-1",
     "due_penalty": null,
     "context": "A petition with hundreds of names has come in.",
-    "work": "Reads it, drafts an answer and sends each signer a copy.",
+    "work": "Reads it, drafts an answer, and sends each signer a copy.",
     "weight": 2,
     "family": "Correspondence"
   },
@@ -355,7 +355,7 @@
     "poor_penalty": "Reputation:-1",
     "due_penalty": null,
     "context": "A ministry has written asking for the office's position.",
-    "work": "Checks the facts, drafts a careful reply and sends it back.",
+    "work": "Checks the facts, drafts a careful reply, and sends it back.",
     "weight": 2,
     "family": "Correspondence"
   },
@@ -463,7 +463,7 @@
     "poor_penalty": "Reputation:-1",
     "due_penalty": "Reputation:-1",
     "context": "A reporter has called twice and is waiting.",
-    "work": "Calls back, gives a clear answer and keeps it short.",
+    "work": "Calls back, gives a clear answer, and keeps it short.",
     "weight": 3,
     "family": "Press"
   },
@@ -661,7 +661,7 @@
     "poor_penalty": "Constituency support:-1",
     "due_penalty": null,
     "context": "The town council is sitting on something that affects the district.",
-    "work": "Sits in the gallery, takes notes and speaks to members at the break.",
+    "work": "Sits in the gallery, takes notes, and speaks to members at the break.",
     "weight": 2,
     "family": "Meetings"
   },
@@ -679,7 +679,7 @@
     "poor_penalty": "Funds:-3000",
     "due_penalty": null,
     "context": "A trade fair has opened in the prefecture.",
-    "work": "Walks the stands, shakes hands and collects business cards.",
+    "work": "Walks the stands, shakes hands, and collects business cards.",
     "weight": 1,
     "family": "Meetings"
   },
@@ -715,7 +715,7 @@
     "poor_penalty": "Standing:-1",
     "due_penalty": null,
     "context": "{target} has asked to meet someone from the office.",
-    "work": "Calls in person, listens to the concerns and takes notes.",
+    "work": "Calls in person, listens to the concerns, and takes notes.",
     "weight": 2,
     "family": "Meetings"
   },
@@ -751,7 +751,7 @@
     "poor_penalty": "Constituency support:-1",
     "due_penalty": null,
     "context": "A shop on the main street has invited the office to drop in.",
-    "work": "Chats with the owner, buys something small and listens.",
+    "work": "Chats with the owner, buys something small, and listens.",
     "weight": 2,
     "family": "Constituents"
   },
@@ -769,7 +769,7 @@
     "poor_penalty": "Constituency support:-2",
     "due_penalty": "Constituency support:-1",
     "context": "A resident left an angry message yesterday.",
-    "work": "Calls back, apologises for the wait and takes down the problem.",
+    "work": "Calls back, apologises for the wait, and takes down the problem.",
     "weight": 3,
     "family": "Constituents"
   },
@@ -895,7 +895,7 @@
     "poor_penalty": "Funds:-2000",
     "due_penalty": null,
     "context": "A promised payment has not arrived.",
-    "work": "Writes, phones and waits at the counter until it is settled.",
+    "work": "Writes, phones, and waits at the counter until it is settled.",
     "weight": 1,
     "family": "Administration"
   },
@@ -949,7 +949,7 @@
     "poor_penalty": "Reputation:-1",
     "due_penalty": null,
     "context": "The printer is jammed again.",
-    "work": "Pulls out the paper, finds the cause and fixes it.",
+    "work": "Pulls out the paper, finds the cause, and fixes it.",
     "weight": 1,
     "family": "Chores"
   },
@@ -985,7 +985,7 @@
     "poor_penalty": "Constituency support:-1",
     "due_penalty": null,
     "context": "Two days of mail are in a heap by the door.",
-    "work": "Opens, sorts and passes each letter to the right desk.",
+    "work": "Opens, sorts, and passes each letter to the right desk.",
     "weight": 1,
     "family": "Chores"
   },
@@ -1111,7 +1111,7 @@
     "poor_penalty": null,
     "due_penalty": null,
     "context": "It is a slow afternoon.",
-    "work": "Reads, drinks tea and answers nothing.",
+    "work": "Reads, drinks tea, and answers nothing.",
     "weight": 1,
     "family": "Rest"
   },

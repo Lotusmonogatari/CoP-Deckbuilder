@@ -379,7 +379,7 @@
     "group": "Between Gauntlets",
     "heading_en": "Two offices",
     "heading_jp": null,
-    "body_en": "You work from two places: the Capitol in Sapporo, where the Assembly sits, and your District office back home. Every gauntlet, event and visitor belongs to one office or the other, or to both, and the gauntlet list shows only what can start where you stand.",
+    "body_en": "You work from two places: the Capitol in Sapporo, where the Assembly sits, and your District office back home. Every gauntlet, event, and visitor belongs to one office or the other, or to both, and the gauntlet list shows only what can start where you stand.",
     "screenshot": null,
     "caption": null,
     "video": null
@@ -390,7 +390,7 @@
     "group": "Between Gauntlets",
     "heading_en": "Taking the train",
     "heading_jp": null,
-    "body_en": "Trips leave from the stations: press Step out, then go to Sapporo Super Station at the Capitol, or to the station at your District office. At Sapporo Super Station a car or a plane opens its places right on the concourse, and the tracks have the rail pass and paid train tickets; choose where, then drag the train, car or plane along the track and let go, or tap it to confirm. A trip spends hours from the same week as a gauntlet, and it is refused at the weekend and in the middle of a gauntlet.",
+    "body_en": "Trips leave from the stations: press Step out, then go to Sapporo Super Station at the Capitol, or to the station at your District office. At Sapporo Super Station a car or a plane opens its places right on the concourse, and the tracks have the rail pass and paid train tickets; choose where, then drag the train, car, or plane along the track and let go, or tap it to confirm. A trip spends hours from the same week as a gauntlet, and it is refused at the weekend and in the middle of a gauntlet.",
     "screenshot": null,
     "caption": null,
     "video": null
@@ -401,7 +401,7 @@
     "group": "Between Gauntlets",
     "heading_en": "Tickets and trips inside gauntlets",
     "heading_jp": null,
-    "body_en": "Some gauntlets have their trips built in: the briefing adds the travel to the gauntlet's hours and, if you own more than one way of going, lets you pick. The rail pass is free; a paid train ticket, a private car or a plane ticket from the Market costs Funds, and a car or plane leaves from the station concourse with no tracks and can save hours. On the rail pass or a paid ticket, now and then a fellow passenger starts a conversation that needs an answer; a car or plane never does.",
+    "body_en": "Some gauntlets have their trips built in: the briefing adds the travel to the gauntlet's hours and, if you own more than one way of going, lets you pick. The rail pass is free; a paid train ticket, a private car, or a plane ticket from the Market costs Funds, and a car or plane leaves from the station concourse with no tracks and can save hours. On the rail pass or a paid ticket, now and then a fellow passenger starts a conversation that needs an answer; a car or plane never does.",
     "screenshot": null,
     "caption": null,
     "video": null
@@ -500,7 +500,7 @@
     "group": "Bills and Parties",
     "heading_en": "Promising your vote",
     "heading_jp": null,
-    "body_en": "A visitor or a dinner guest may ask how you will vote on a bill, and some answers promise that vote to an organization. Vote as you promised and the organization thinks better of you and gives you a Word Kept card, an item to use in a later debate. Vote the other way, abstain or never bring the bill to a vote, and you lose standing and Reputation and may face an accusation.",
+    "body_en": "A visitor or a dinner guest may ask how you will vote on a bill, and some answers promise that vote to an organization. Vote as you promised and the organization thinks better of you and gives you a Word Kept card, an item to use in a later debate. Vote the other way, abstain, or never bring the bill to a vote, and you lose standing and Reputation and may face an accusation.",
     "screenshot": null,
     "caption": null,
     "video": null
@@ -511,7 +511,7 @@
     "group": "Bills and Parties",
     "heading_en": "Where parties stand on a topic",
     "heading_jp": null,
-    "body_en": "Some gauntlets argue a public topic instead of a bill, and before you choose a side each party's leader is shown with the party's position on it. A side your own party shares helps your Party support, and a side it opposes hurts it. Party members argue their own party's reasons in study sessions, hearings and TV debates.",
+    "body_en": "Some gauntlets argue a public topic instead of a bill, and before you choose a side each party's leader is shown with the party's position on it. A side your own party shares helps your Party support, and a side it opposes hurts it. Party members argue their own party's reasons in study sessions, hearings, and TV debates.",
     "screenshot": null,
     "caption": null,
     "video": null
@@ -577,7 +577,7 @@
     "group": "The Campaign",
     "heading_en": "Stands",
     "heading_jp": null,
-    "body_en": "With a campaign van you can make one stand a day, all year. Choose a site, an hour and what to pack. Give a streetside speech and answer the crowd, or hit the pavement and meet people one by one before they lose patience.",
+    "body_en": "With a campaign van you can make one stand a day, all year. Choose a site, an hour, and what to pack. Give a streetside speech and answer the crowd, or hit the pavement and meet people one by one before they lose patience.",
     "screenshot": null,
     "caption": null,
     "video": null

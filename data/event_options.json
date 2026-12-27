@@ -154,7 +154,7 @@
     "step": 2,
     "slot": null,
     "option_id": "TP4",
-    "choice_text": "Heritage, shrines and festivals",
+    "choice_text": "Heritage, shrines, and festivals",
     "tags": [
       "heritage",
       "traditional",
@@ -699,7 +699,7 @@
     "step": 2,
     "slot": null,
     "option_id": "DP4",
-    "choice_text": "Heritage, shrines and festivals",
+    "choice_text": "Heritage, shrines, and festivals",
     "tags": [
       "heritage",
       "traditional",
@@ -4310,7 +4310,7 @@
       "media",
       "humble"
     ],
-    "flavor": "The guests compare how long they have waited, for a garage, a shop sign and a second floor. The shop sign took the longest.",
+    "flavor": "The guests compare how long they have waited, for a garage, a shop sign, and a second floor. The shop sign took the longest.",
     "commitment": [
       {
         "kind": "promise_hours",
@@ -5828,7 +5828,7 @@
         "within": 48
       }
     ],
-    "promise_kept_text": "You write to the Ministry of Foreign Affairs and ask for the list, the reasons and the name of the office that keeps it. The reply encloses the reasons and the name. It says that the list is under review. You send the reply to the student, who underlines the word review and sends it back.",
+    "promise_kept_text": "You write to the Ministry of Foreign Affairs and ask for the list, the reasons, and the name of the office that keeps it. The reply encloses the reasons and the name. It says that the list is under review. You send the reply to the student, who underlines the word review and sends it back.",
     "topic": "TP89"
   },
   {
@@ -6004,7 +6004,7 @@
         "within": 48
       }
     ],
-    "promise_kept_text": "You collect a single crate from the district: pickles, a carved bear, two jars of honey and a tractor belt. You ask what it would cost to send. The answer is long. You send your guests the answer, and the crate goes on the next ship that will have it.",
+    "promise_kept_text": "You collect a single crate from the district: pickles, a carved bear, two jars of honey, and a tractor belt. You ask what it would cost to send. The answer is long. You send your guests the answer, and the crate goes on the next ship that will have it.",
     "topic": "TP94"
   },
   {
@@ -6202,7 +6202,7 @@
         "within": 48
       }
     ],
-    "promise_kept_text": "You sit with the neighbors on folding chairs in front of the gate. They would like a clinic, a laundromat and a bench. You write to the ministry with the list. The answer takes a month, and it includes the key.",
+    "promise_kept_text": "You sit with the neighbors on folding chairs in front of the gate. They would like a clinic, a laundromat, and a bench. You write to the ministry with the list. The answer takes a month, and it includes the key.",
     "topic": "TP99"
   },
   {
@@ -6334,7 +6334,7 @@
         "within": 48
       }
     ],
-    "promise_kept_text": "You spend an evening in a union hall in Muroran with the contract on the table and a pencil beside it. The workers write in the margins. By the end there is a reserve, a training school and a request for a better canteen, and you send your guests a copy with the coffee rings on it.",
+    "promise_kept_text": "You spend an evening in a union hall in Muroran with the contract on the table and a pencil beside it. The workers write in the margins. By the end there is a reserve, a training school, and a request for a better canteen, and you send your guests a copy with the coffee rings on it.",
     "topic": "TP103"
   },
   {
@@ -6576,7 +6576,7 @@
         "within": 48
       }
     ],
-    "promise_kept_text": "You ask for the footbridge's papers. There are six signatures, three prices and one bridge. You send your guests a copy with the arithmetic done, and a note on which of the signatures has agreed to meet them on the bridge.",
+    "promise_kept_text": "You ask for the footbridge's papers. There are six signatures, three prices, and one bridge. You send your guests a copy with the arithmetic done, and a note on which of the signatures has agreed to meet them on the bridge.",
     "topic": "TP108"
   },
   {
@@ -6642,7 +6642,7 @@
         "within": 48
       }
     ],
-    "promise_kept_text": "You sit down with three co-op lenders and ask what they would need to offer the same service. The list is short: one program, one engineer and a telephone line that works in the snow. You send your guests the list and the name of the engineer.",
+    "promise_kept_text": "You sit down with three co-op lenders and ask what they would need to offer the same service. The list is short: one program, one engineer, and a telephone line that works in the snow. You send your guests the list and the name of the engineer.",
     "topic": "TP109"
   },
   {
@@ -6708,7 +6708,7 @@
         "within": 48
       }
     ],
-    "promise_kept_text": "You walk the two sites with the farmer, the mayor and a surveyor. The mill has a road, a roof of sorts and a cat. The field has potatoes. You write down which of them the neighbors prefer, and send your guests the note with a potato.",
+    "promise_kept_text": "You walk the two sites with the farmer, the mayor, and a surveyor. The mill has a road, a roof of sorts, and a cat. The field has potatoes. You write down which of them the neighbors prefer, and send your guests the note with a potato.",
     "topic": "TP110"
   },
   {
@@ -7074,7 +7074,7 @@
       "small_business",
       "family"
     ],
-    "flavor": "A baker in the group explains flour, butter and the yen in the time that it takes to cross the street.",
+    "flavor": "A baker in the group explains flour, butter, and the yen in the time that it takes to cross the street.",
     "commitment": [
       {
         "kind": "promise_hours",
@@ -7566,7 +7566,7 @@
         "within": 48
       }
     ],
-    "promise_kept_text": "You ask one co-op in your district to print its stores for one month, as a trial of the form. It lists seed, feed, ice and a mouse. You send your guests the page.",
+    "promise_kept_text": "You ask one co-op in your district to print its stores for one month, as a trial of the form. It lists seed, feed, ice, and a mouse. You send your guests the page.",
     "topic": "TP81"
   },
   {
@@ -7580,7 +7580,7 @@
       "local",
       "spending"
     ],
-    "flavor": "A farmer in the group once found a bicycle, two boots and a bell in a village pond. They rang the bell for years.",
+    "flavor": "A farmer in the group once found a bicycle, two boots, and a bell in a village pond. They rang the bell for years.",
     "commitment": [
       {
         "kind": "promise_hours",
@@ -8160,7 +8160,7 @@
         "within": 48
       }
     ],
-    "promise_kept_text": "You ask for a list of the rules that protect a hand, an eye or a child, and you mark them: keep. You send your guests the list. The carpenter signs it with the hand.",
+    "promise_kept_text": "You ask for a list of the rules that protect a hand, an eye, or a child, and you mark them: keep. You send your guests the list. The carpenter signs it with the hand.",
     "topic": "TP101"
   },
   {
@@ -8402,7 +8402,7 @@
         "within": 48
       }
     ],
-    "promise_kept_text": "You ask three cold towns what they could offer. One sends a map, one sends a power bill and one sends a jar of pickles with a key taped to the lid. You send your guests the list.",
+    "promise_kept_text": "You ask three cold towns what they could offer. One sends a map, one sends a power bill, and one sends a jar of pickles with a key taped to the lid. You send your guests the list.",
     "topic": "TP111"
   },
   {

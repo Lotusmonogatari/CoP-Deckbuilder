@@ -2,11 +2,11 @@
   {
     "topic_id": "TP01",
     "name": "A Regulated Bear Cull Near Towns",
-    "description": "Whether towns should be allowed a regulated cull of bears that keep entering streets, or should rely on fences, patrols and patience.",
+    "description": "Whether towns should be allowed a regulated cull of bears that keep entering streets, or should rely on fences, patrols, and patience.",
     "room": "Town hall",
     "stakeholders_override": "BO30+; BO10+; BO04+; BO06+; BO12+; BO11-; BO27-; BO26-",
     "case_for": "Bears at the edge of town are a danger now; a regulated cull is the quickest way to protect residents.",
-    "case_against": "A cull is cruel and short-lived; fences, patrols and food management fix the cause.",
+    "case_against": "A cull is cruel and short-lived; fences, patrols, and food management fix the cause.",
     "who_gains": "Residents near the forest edge; farmers; mayors who want a clear tool.",
     "who_pays": "Wildlife groups; taxpayers who fund the permits; the bears.",
     "positions": [
@@ -116,9 +116,9 @@
     "description": "Whether public buyers should prefer timber from Yezo's own forests over cheaper imported lumber.",
     "room": "Lobbyist meeting",
     "stakeholders_override": "BO30+; BO10+; BO05-; BO26-",
-    "case_for": "Buying local timber keeps mills, forest jobs and rural towns alive.",
+    "case_for": "Buying local timber keeps mills, forest jobs, and rural towns alive.",
     "case_against": "Preferring domestic timber raises building costs for everyone and shuts out cheaper supply.",
-    "who_gains": "Forest towns, mills and loggers.",
+    "who_gains": "Forest towns, mills, and loggers.",
     "who_pays": "Builders and buyers who pay more for lumber.",
     "positions": [
       {
@@ -155,7 +155,7 @@
     "stakeholders_override": "BO16+; BO11+; BO23-; BO26-",
     "case_for": "Games are a growing export and a first job for young creators; public support helps studios stay in Yezo.",
     "case_against": "Public money for a private industry is a gamble, and the studios that need it least ask for it first.",
-    "who_gains": "Studios, young developers and students.",
+    "who_gains": "Studios, young developers, and students.",
     "who_pays": "Taxpayers who fund the support.",
     "positions": [
       {
@@ -264,9 +264,9 @@
     "description": "Whether to expand commercial ports next to coastal towns, or to protect the towns' coastline and fishing from industrial growth.",
     "room": "Hearing",
     "stakeholders_override": "BO05+; BO04+; BO07-; BO06-",
-    "case_for": "A bigger port brings ships, trade and jobs that the whole region needs.",
-    "case_against": "The expansion crowds out fishing, noise and traffic fall on the town, and the coastline is changed for good.",
-    "who_gains": "Shippers, port workers and the businesses that serve them.",
+    "case_for": "A bigger port brings ships, trade, and jobs that the whole region needs.",
+    "case_against": "The expansion crowds out fishing, noise, and traffic fall on the town, and the coastline is changed for good.",
+    "who_gains": "Shippers, port workers, and the businesses that serve them.",
     "who_pays": "Fishers and neighbors who live beside the port.",
     "positions": [
       {
@@ -298,12 +298,12 @@
   {
     "topic_id": "TP09",
     "name": "Public Support for the Ski Industry",
-    "description": "Whether the government should help ski resorts with lift upgrades, snow-making and promotion.",
+    "description": "Whether the government should help ski resorts with lift upgrades, snow-making, and promotion.",
     "room": "Lobbyist meeting",
     "stakeholders_override": "BO25+; BO04+; BO23-; BO11-",
     "case_for": "Skiing fills inns and shops through the winter; upgrades keep resorts competitive.",
     "case_against": "Resorts are private businesses and a warming climate makes the support a poor long-term bet.",
-    "who_gains": "Resort towns, inns and seasonal workers.",
+    "who_gains": "Resort towns, inns, and seasonal workers.",
     "who_pays": "Taxpayers and the climate.",
     "positions": [
       {
@@ -451,7 +451,7 @@
     "stakeholders_override": "BO12+; BO21+; BO23-; BO04-",
     "case_for": "A free lunch ends hunger at school and removes any stigma for children who need help.",
     "case_against": "Universal lunches cost the public a great deal and spend on families that can pay.",
-    "who_gains": "Children, parents and school staff.",
+    "who_gains": "Children, parents, and school staff.",
     "who_pays": "Taxpayers and town budgets that share the cost.",
     "positions": [
       {
@@ -525,7 +525,7 @@
     "stakeholders_override": "BO09+; BO05+; BO26-; BO16-",
     "case_for": "Car plants employ thousands; support keeps skills and supply chains in Yezo.",
     "case_against": "Subsidies keep an old industry alive at consumers' expense and slow the move to better products.",
-    "who_gains": "Plant workers, parts makers and the towns around the plants.",
+    "who_gains": "Plant workers, parts makers, and the towns around the plants.",
     "who_pays": "Car buyers and taxpayers.",
     "positions": [
       {
@@ -557,12 +557,12 @@
   {
     "topic_id": "TP16",
     "name": "Funding the Old Festival or Modernizing It",
-    "description": "Whether the public should fund the traditional shrine festival as it is, or help the festival modernize with new crowds, safety and costs.",
+    "description": "Whether the public should fund the traditional shrine festival as it is, or help the festival modernize with new crowds, safety, and costs.",
     "room": "Town hall",
     "stakeholders_override": "BO20+; BO15+; BO16-; BO23-",
     "case_for": "The festival carries a community's identity; public money keeps it as it has always been.",
     "case_against": "The festival must change to survive, and public money should not freeze it.",
-    "who_gains": "Shrines, festival groups and the families who carry the floats.",
+    "who_gains": "Shrines, festival groups, and the families who carry the floats.",
     "who_pays": "Taxpayers and the festival's newer participants who want change.",
     "positions": [
       {
@@ -594,12 +594,12 @@
   {
     "topic_id": "TP17",
     "name": "Publishing the Assembly's Data in Open Form",
-    "description": "Whether the Assembly should publish its votes, spending and committee records as open data anyone can search and reuse.",
+    "description": "Whether the Assembly should publish its votes, spending, and committee records as open data anyone can search and reuse.",
     "room": "Hearing",
     "stakeholders_override": "BO08+; BO16+; BO17-; BO02-",
     "case_for": "Open data lets voters and reporters see how members vote and spend, and holds everyone to account.",
     "case_against": "Raw data can be misread and used against members, and it costs the Assembly staff time to clean and publish.",
-    "who_gains": "Voters, reporters and researchers.",
+    "who_gains": "Voters, reporters, and researchers.",
     "who_pays": "Members who prefer less scrutiny; the Assembly's staff time.",
     "positions": [
       {
@@ -631,11 +631,11 @@
   {
     "topic_id": "TP18",
     "name": "Remote-Work Support for Rural Towns",
-    "description": "Whether the government should fund broadband, shared offices and moving grants so city workers can work from rural towns.",
+    "description": "Whether the government should fund broadband, shared offices, and moving grants so city workers can work from rural towns.",
     "room": "Policy study",
     "stakeholders_override": "BO30+; BO16+; BO14-; BO05-",
     "case_for": "Remote workers bring income and young families to shrinking towns.",
-    "case_against": "Subsidies attract few workers and the money would do more good in schools, clinics and buses.",
+    "case_against": "Subsidies attract few workers and the money would do more good in schools, clinics, and buses.",
     "who_gains": "Rural towns and people who can work from anywhere.",
     "who_pays": "Taxpayers and the commuter and city businesses that lose out.",
     "positions": [
@@ -674,7 +674,7 @@
     "case_for": "Walkers spend more and linger; a car-free street makes the town center a place people want to be.",
     "case_against": "Closing the street cuts deliveries and customers who drive, and pushes traffic into side streets.",
     "who_gains": "Shops that depend on foot traffic; residents who want quiet.",
-    "who_pays": "Drivers, delivery firms and merchants who rely on cars.",
+    "who_pays": "Drivers, delivery firms, and merchants who rely on cars.",
     "positions": [
       {
         "party_id": "PT01",
@@ -784,7 +784,7 @@
     "stakeholders_override": "BO12+; BO21+; BO06-; BO23-",
     "case_for": "A shared park brings generations together and makes one good park out of two thin ones.",
     "case_against": "Seniors need quiet and children need space; mixing them costs more in fixes than separate areas would.",
-    "who_gains": "Families, children and older residents who want company.",
+    "who_gains": "Families, children, and older residents who want company.",
     "who_pays": "Neighbors who want quiet; taxpayers who pay for redesign.",
     "positions": [
       {
@@ -821,7 +821,7 @@
     "stakeholders_override": "BO25+; BO11+; BO06-; BO09-",
     "case_for": "Late hours bring customers and jobs, and students and night workers have no other time to shop.",
     "case_against": "Late hours mean worse jobs for staff and noise for neighbors.",
-    "who_gains": "Shop owners, students and night workers.",
+    "who_gains": "Shop owners, students, and night workers.",
     "who_pays": "Neighbors and shop workers who do the late shifts.",
     "positions": [
       {
@@ -856,7 +856,7 @@
     "description": "Whether drivers should pay a toll to enter Chūō Ward in Sapporo and the streets around Aomori Station in Aomori City.",
     "room": "Hearing",
     "stakeholders_override": "BO14+; BO27+; BO25-; BO05-",
-    "case_for": "A toll clears the roads, speeds buses and pays for transit.",
+    "case_for": "A toll clears the roads, speeds buses, and pays for transit.",
     "case_against": "A toll taxes shoppers and workers who have no other way to travel, and hurts the shops it drives away.",
     "who_gains": "Commuters on trains and buses; residents of the core.",
     "who_pays": "Drivers and shops that rely on car customers.",
@@ -932,7 +932,7 @@
     "stakeholders_override": "BO16+; BO05+; BO06-; BO26-",
     "case_for": "Slow permits raise costs and delay homes; a deadline makes approvals fair and predictable.",
     "case_against": "A short deadline cuts corners on safety and leaves neighbors with no time to object.",
-    "who_gains": "Builders, firms and applicants waiting on a decision.",
+    "who_gains": "Builders, firms, and applicants waiting on a decision.",
     "who_pays": "Neighbors and buyers who rely on careful review.",
     "positions": [
       {
@@ -1117,7 +1117,7 @@
     "stakeholders_override": "BO07+; BO30+; BO23-; BO26-",
     "case_for": "Seafood plants employ whole coast towns, and a package gives them a way through the lean years.",
     "case_against": "A package favors one industry, and its cost falls on taxpayers and on shoppers who pay more for fish.",
-    "who_gains": "Coast towns, fishers and the workers in the plants.",
+    "who_gains": "Coast towns, fishers, and the workers in the plants.",
     "who_pays": "Taxpayers and shoppers.",
     "positions": [
       {
@@ -1226,9 +1226,9 @@
     "description": "Whether the national government should subsidize film made in Yezo, or leave film to private money.",
     "room": "Lobbyist meeting",
     "stakeholders_override": "BO13+; BO16+; BO23-; BO26-",
-    "case_for": "Film brings tourism, jobs and the country's stories to a world audience.",
+    "case_for": "Film brings tourism, jobs, and the country's stories to a world audience.",
     "case_against": "Subsidies pay for films that private money would not back, and few earn their cost back.",
-    "who_gains": "Filmmakers, crews and the towns that host a shoot.",
+    "who_gains": "Filmmakers, crews, and the towns that host a shoot.",
     "who_pays": "Taxpayers and viewers who pay for films they do not watch.",
     "positions": [
       {
@@ -1263,9 +1263,9 @@
     "description": "Whether a large semiconductor fabricator should be built on farmland near the town, or sited elsewhere.",
     "room": "Hearing",
     "stakeholders_override": "BO16+; BO05+; BO10-; BO06-",
-    "case_for": "A fabricator brings jobs, tax revenue and a place in a strategic industry.",
+    "case_for": "A fabricator brings jobs, tax revenue, and a place in a strategic industry.",
     "case_against": "The fabricator would take farmland and strain water and roads, and neighbors would carry the burden.",
-    "who_gains": "Firms, workers and the region that wants the jobs.",
+    "who_gains": "Firms, workers, and the region that wants the jobs.",
     "who_pays": "Farmers and neighbors who live beside the site.",
     "positions": [
       {
@@ -1297,7 +1297,7 @@
   {
     "topic_id": "TP36",
     "name": "Stray Dogs and Cats in Town",
-    "description": "Whether the town should fund a program to catch, neuter and rehome stray animals, or leave the strays to neighbors and shelters.",
+    "description": "Whether the town should fund a program to catch, neuter, and rehome stray animals, or leave the strays to neighbors and shelters.",
     "room": "Town hall",
     "stakeholders_override": "BO06+; BO12+; BO23-; BO04-",
     "case_for": "Strays are a safety and health problem, and a program is cheaper than the damage they do.",
@@ -1339,7 +1339,7 @@
     "stakeholders_override": "BO16+; BO21+; BO23-; BO26-",
     "case_for": "Home health devices help care workers and patients, and Yezo should make them.",
     "case_against": "Incentives favor a few firms and push up costs for the patients who need the devices.",
-    "who_gains": "Device makers, patients and the care workers who use the devices.",
+    "who_gains": "Device makers, patients, and the care workers who use the devices.",
     "who_pays": "Taxpayers and patients who pay the prices.",
     "positions": [
       {
@@ -1413,7 +1413,7 @@
     "stakeholders_override": "BO13+; BO11+; BO06-; BO05-",
     "case_for": "Small venues are where musicians start, and the license rules treat them like large clubs.",
     "case_against": "Venues are noisy and crowded late at night, and the rules protect neighbors and safety.",
-    "who_gains": "Musicians, students and the fans of small venues.",
+    "who_gains": "Musicians, students, and the fans of small venues.",
     "who_pays": "Neighbors and the owners who follow the current rules.",
     "positions": [
       {
@@ -1449,8 +1449,8 @@
     "room": "Press conference",
     "stakeholders_override": "BO26+; BO14+; BO05-; BO23-",
     "case_for": "Drivers in rural areas have no other way to travel, and a price cap protects their budget.",
-    "case_against": "Holding prices down costs the national government revenue, encourages driving and helps drivers who can afford more.",
-    "who_gains": "Drivers, households and delivery workers.",
+    "case_against": "Holding prices down costs the national government revenue, encourages driving, and helps drivers who can afford more.",
+    "who_gains": "Drivers, households, and delivery workers.",
     "who_pays": "Taxpayers and the budget that pays for roads and transit.",
     "positions": [
       {
@@ -1487,7 +1487,7 @@
     "stakeholders_override": "BO07+; BO04+; BO23-; BO26-",
     "case_for": "A silted harbor stops boats and trade, and the cost is too high for a small town.",
     "case_against": "Dredging mostly serves the shipping firms and the cost should fall on them, not the public.",
-    "who_gains": "Fishers, harbor towns and their mayors.",
+    "who_gains": "Fishers, harbor towns, and their mayors.",
     "who_pays": "Taxpayers and shoppers.",
     "positions": [
       {
@@ -1596,7 +1596,7 @@
     "description": "Whether the national government should fund a regular passenger ferry to Kunashiri Island.",
     "room": "Hearing",
     "stakeholders_override": "BO04+; BO07+; BO22-; BO23-",
-    "case_for": "A regular ferry ties the island to the mainland for work, care and trade.",
+    "case_for": "A regular ferry ties the island to the mainland for work, care, and trade.",
     "case_against": "A ferry is costly and carries few riders, and an island link is a matter of security as well as money.",
     "who_gains": "Island and port towns, and the fishers who sail the route.",
     "who_pays": "Taxpayers and those who raise security concerns.",
@@ -1670,8 +1670,8 @@
     "description": "Whether a casino resort should be allowed on a lake shore. Several lakes have been proposed, and Lake Utonai in Tomakomai leads the list.",
     "room": "Town hall",
     "stakeholders_override": "BO05+; BO25+; BO06-; BO19-",
-    "case_for": "A resort brings visitors, jobs and tax revenue to a lakeside town in decline.",
-    "case_against": "A casino brings crowds, debt and crime, and the lake belongs to the neighbors, not an investor.",
+    "case_for": "A resort brings visitors, jobs, and tax revenue to a lakeside town in decline.",
+    "case_against": "A casino brings crowds, debt, and crime, and the lake belongs to the neighbors, not an investor.",
     "who_gains": "Business owners and workers who want the jobs.",
     "who_pays": "Neighbors, temples and families who fear the harm.",
     "positions": [
@@ -1889,12 +1889,12 @@
   {
     "topic_id": "TP52",
     "name": "Disaster-Preparedness Funding",
-    "description": "Whether the national government should fund a large preparedness program for earthquakes, snow and floods, or leave it to the towns.",
+    "description": "Whether the national government should fund a large preparedness program for earthquakes, snow, and floods, or leave it to the towns.",
     "room": "Hearing",
     "stakeholders_override": "BO04+; BO21+; BO23-; BO05-",
     "case_for": "Preparing costs less than recovering, and small towns cannot afford it alone.",
     "case_against": "A large program spends today's money on a risk that may not arrive, and towns know their own needs.",
-    "who_gains": "Mayors, care workers and families who live with the risk.",
+    "who_gains": "Mayors, care workers, and families who live with the risk.",
     "who_pays": "Taxpayers and firms that pay for the program.",
     "positions": [
       {
@@ -1926,12 +1926,12 @@
   {
     "topic_id": "TP53",
     "name": "Work Permits for Nikkei Workers",
-    "description": "Whether Yezo should give faster work permits and a road to permanent residency to Nikkei and other Japanese-descent workers from Latin America who fill key jobs in copper refining, maritime logistics and imported foods.",
+    "description": "Whether Yezo should give faster work permits and a road to permanent residency to Nikkei and other Japanese-descent workers from Latin America who fill key jobs in copper refining, maritime logistics, and imported foods.",
     "room": "Town Hall",
     "stakeholders_override": "BO05+; BO25+; BO26+; BO27+; BO15-; BO28-; BO09-",
-    "case_for": "Refineries, harbor yards and food importers cannot fill their posted openings, and workers who share the language and ties to Yezo can start quickly.",
+    "case_for": "Refineries, harbor yards, and food importers cannot fill their posted openings, and workers who share the language and ties to Yezo can start quickly.",
     "case_against": "A permit by ancestry sits uneasily with equal treatment, crowds the same shifts and rents that wage-earners already carry, and a new preference touches what is settled for others.",
-    "who_gains": "Refiners, shippers and importers, port and factory towns, and shoppers who buy goods the country does not grow.",
+    "who_gains": "Refiners, shippers, and importers, port and factory towns, and shoppers who buy goods the country does not grow.",
     "who_pays": "Wage-earners who compete for the same shifts, the port-town housing budget, and the permit office that must run a second lane.",
     "positions": [
       {
@@ -1963,12 +1963,12 @@
   {
     "topic_id": "TP54",
     "name": "Winter Heating Allowance for Seniors",
-    "description": "Seniors on fixed pensions in Asahikawa, Nayoro and Horokanai stretch every oil tank through the frost, and a seasonal heating allowance with a simple form would help them keep the stove lit.",
+    "description": "Seniors on fixed pensions in Asahikawa, Nayoro, and Horokanai stretch every oil tank through the frost, and a seasonal heating allowance with a simple form would help them keep the stove lit.",
     "room": "Town hall",
     "stakeholders_override": "BO21+; BO06+; BO04+; BO23-",
     "case_for": "Seniors on fixed pensions should not have to choose between heat and food, and a simple seasonal allowance with a short form eases the strain fast.",
     "case_against": "An allowance paid every winter costs taxpayers whatever oil costs, may reach households that need it less, and does nothing about old homes that leak heat.",
-    "who_gains": "Seniors on fixed pensions, care workers and small snow towns.",
+    "who_gains": "Seniors on fixed pensions, care workers, and small snow towns.",
     "who_pays": "Taxpayers and the national budget, every winter.",
     "positions": [
       {
@@ -1999,13 +1999,13 @@
   },
   {
     "topic_id": "TP55",
-    "name": "Fees for Trails, Huts and Rescue",
-    "description": "Hikers use the Daisetsuzan trails while rescue costs fall on the village, so the Assembly weighs a visitor fee for trails, huts, rescue and rangers.",
+    "name": "Fees for Trails, Huts, and Rescue",
+    "description": "Hikers use the Daisetsuzan trails while rescue costs fall on the village, so the Assembly weighs a visitor fee for trails, huts, rescue, and rangers.",
     "room": "Lobbyist meeting",
     "stakeholders_override": "BO30+; BO04+; BO26-; BO11-",
     "case_for": "Visitors who use trails and huts should help pay for rescue and upkeep, so small villages are not left carrying the cost alone.",
     "case_against": "A fee keeps out students and modest families, hikers already spend in town, and nothing guarantees the money reaches the trail.",
-    "who_gains": "Hut keepers, rescue volunteers and villages with small budgets.",
+    "who_gains": "Hut keepers, rescue volunteers, and villages with small budgets.",
     "who_pays": "Hikers, especially young and modest travelers.",
     "positions": [
       {
@@ -2037,7 +2037,7 @@
   {
     "topic_id": "TP56",
     "name": "Greener Winter Resorts",
-    "description": "Public grants would help winter resorts adopt storage ponds, efficient heating and snow-saving practices, tied to environmental standards, so snowmaking and fuel use strain streams less.",
+    "description": "Public grants would help winter resorts adopt storage ponds, efficient heating, and snow-saving practices, tied to environmental standards, so snowmaking and fuel use strain streams less.",
     "room": "Lobbyist meeting",
     "stakeholders_override": "BO16+; BO10+; BO30+; BO05-; BO23-",
     "case_for": "Grants for cleaner technology and better practices let resorts keep winter jobs while easing the strain on streams and fuel.",
@@ -2080,7 +2080,7 @@
     "case_for": "Families should be able to see a pediatrician near home on weekends and evenings instead of waiting out a fever or driving an hour.",
     "case_against": "Clinic staff are already stretched, weekend pay costs money, and an hours rule could push small clinics to close.",
     "who_gains": "Parents and young children in small towns.",
-    "who_pays": "Clinics, town budgets and the staff who work the extra shifts.",
+    "who_pays": "Clinics, town budgets, and the staff who work the extra shifts.",
     "positions": [
       {
         "party_id": "PT01",
@@ -2116,7 +2116,7 @@
     "stakeholders_override": "BO25+; BO14+; BO06+; BO23-; BO10-",
     "case_for": "Shoppers can ride in from the station while residents get their own streets back on market days, so stalls keep customers and neighbors keep driveways.",
     "case_against": "A shuttle costs money every market day, permits make neighbors into gatekeepers, and drivers will simply park farther out.",
-    "who_gains": "Market stall owners, residents of the side streets and commuters.",
+    "who_gains": "Market stall owners, residents of the side streets, and commuters.",
     "who_pays": "The town budget and drivers who lose free parking.",
     "positions": [
       {
@@ -2190,7 +2190,7 @@
     "stakeholders_override": "BO09+; BO12+; BO15+; BO23-; BO05-",
     "case_for": "Teachers should be paid for the hours they work, and retired teachers can carry some of the load as part-time tutors so classrooms are not stretched thin.",
     "case_against": "Paid overtime for every hour could become a large open-ended bill, background checks for tutors exist for children's safety, and schools could simply reduce the load.",
-    "who_gains": "Teachers, pupils who fall behind and retired teachers who want to help.",
+    "who_gains": "Teachers, pupils who fall behind, and retired teachers who want to help.",
     "who_pays": "Taxpayers through the education budget and local school boards.",
     "positions": [
       {
@@ -2222,12 +2222,12 @@
   {
     "topic_id": "TP61",
     "name": "Stipends for Craft and Trade Apprentices",
-    "description": "Apprentices in the crafts and trades of Muroran and Otaru cannot live on what workshops can pay, and a public stipend would let them eat, rent a flat and keep learning at the bench.",
+    "description": "Apprentices in the crafts and trades of Muroran and Otaru cannot live on what workshops can pay, and a public stipend would let them eat, rent a flat, and keep learning at the bench.",
     "room": "Policy study",
     "stakeholders_override": "BO13+; BO11+; BO09+; BO23-; BO16-",
     "case_for": "Apprentices who cannot live on a workshop wage give up, and a stipend keeps crafts and trades from dying with their last masters.",
     "case_against": "Stipends spend public money on private workshops, may attract people who leave once paid, and automation or the trade itself could pay for training.",
-    "who_gains": "Apprentices, aging masters and workshops, and towns that keep their trades.",
+    "who_gains": "Apprentices, aging masters, and workshops, and towns that keep their trades.",
     "who_pays": "Taxpayers, and workshops that must match or supervise.",
     "positions": [
       {
@@ -2264,7 +2264,7 @@
     "stakeholders_override": "BO10+; BO30+; BO04+; BO09-; BO23-",
     "case_for": "A trained shared crew and a farm-stay program with written rules put hands in the field at harvest without every farm hiring alone.",
     "case_against": "Crews paid from public money can undercut local wages, farm-stay can blur into cheap labor, and each farm should find its own workers.",
-    "who_gains": "Farms short of hands, newcomers and students who want a season in the country, and villages like Pippu.",
+    "who_gains": "Farms short of hands, newcomers, and students who want a season in the country, and villages like Pippu.",
     "who_pays": "The prefecture and its taxpayers, plus the farms that host workers.",
     "positions": [
       {
@@ -2296,12 +2296,12 @@
   {
     "topic_id": "TP63",
     "name": "Farm Succession Grants and Farmland Tax Relief",
-    "description": "Families on the Tokachi plain struggle to hand a farm to a child, and a successor grant, lighter farmland tax and a small retirement envelope are proposed to ease the handover.",
+    "description": "Families on the Tokachi plain struggle to hand a farm to a child, and a successor grant, lighter farmland tax, and a small retirement envelope are proposed to ease the handover.",
     "room": "Hearing",
     "stakeholders_override": "BO10+; BO30+; BO18+; BO23-; BO05-",
     "case_for": "A successor grant and lighter farmland tax on a handover keep a family farm working instead of sold off, and a small retirement fund lets the older farmer step aside.",
     "case_against": "Tax relief and grants for farm families cost the budget every year, favor those who own land to begin with, and a loan against the farm is the ordinary route.",
-    "who_gains": "Young successors, aging farmers and farm towns around Obihiro.",
+    "who_gains": "Young successors, aging farmers, and farm towns around Obihiro.",
     "who_pays": "Taxpayers, and the budget that gives up farmland tax.",
     "positions": [
       {
@@ -2333,12 +2333,12 @@
   {
     "topic_id": "TP64",
     "name": "Local Food for School Lunches and Public Kitchens",
-    "description": "Schools and public kitchens in Nakashibetsu and Eniwa buy by lowest bid, so milk, rice and vegetables from farms ten minutes away lose to a big supplier, and a local-purchase rule with a price allowance would change that.",
+    "description": "Schools and public kitchens in Nakashibetsu and Eniwa buy by lowest bid, so milk, rice, and vegetables from farms ten minutes away lose to a big supplier, and a local-purchase rule with a price allowance would change that.",
     "room": "Town hall",
     "stakeholders_override": "BO10+; BO12+; BO30+; BO23-; BO26-",
     "case_for": "When prices are close, public kitchens should buy from the farm down the road, so lunch money stays in town and children eat what grows nearby.",
     "case_against": "A local-purchase rule with a price allowance raises the cost of every lunch, shuts out cheaper bidders, and the lowest bid protects the budget.",
-    "who_gains": "Nearby farms and creameries, school kitchens and the children who eat from the tray.",
+    "who_gains": "Nearby farms and creameries, school kitchens, and the children who eat from the tray.",
     "who_pays": "Taxpayers and parents if costs rise, and the lowest-bid suppliers who lose contracts.",
     "positions": [
       {
@@ -2449,7 +2449,7 @@
     "stakeholders_override": "BO28+; BO29+; BO30+; BO15-; BO23-",
     "case_for": "People who have lived with the forest know it best, and a joint board gives them a seat and the range better care.",
     "case_against": "A seat for one group on a public board raises questions of equal treatment and the constitution, and the ministry answers to everyone as it is.",
-    "who_gains": "Ainu communities, the range and the towns that depend on it.",
+    "who_gains": "Ainu communities, the range, and the towns that depend on it.",
     "who_pays": "The ministry's budget and its sole authority.",
     "positions": [
       {
@@ -2523,7 +2523,7 @@
     "stakeholders_override": "BO28+; BO29+; BO13+; BO26+; BO23-",
     "case_for": "A certified label tells a buyer the work is genuine and keeps the makers' price from being undercut by fakes.",
     "case_against": "A certificate needs an office and inspectors, favors one group's goods, and the market and ordinary labels might do the job.",
-    "who_gains": "Makers of genuine work, honest shops and buyers.",
+    "who_gains": "Makers of genuine work, honest shops, and buyers.",
     "who_pays": "The certifying office and the makers who must register.",
     "positions": [
       {
@@ -2560,7 +2560,7 @@
     "stakeholders_override": "BO28+; BO29+; BO08+; BO23-; BO15-",
     "case_for": "The hosts cannot carry the program forever, and reporters who speak the language would keep it on the air and bring it news of its own.",
     "case_against": "Training a handful of reporters for a small audience spends public money, and broadcasters could train their own staff.",
-    "who_gains": "Ainu-speaking trainees, listeners and the newsroom.",
+    "who_gains": "Ainu-speaking trainees, listeners, and the newsroom.",
     "who_pays": "Taxpayers and the broadcaster's training budget.",
     "positions": [
       {
@@ -2634,7 +2634,7 @@
     "stakeholders_override": "BO16+; BO05+; BO24+; BO09-; BO23-",
     "case_for": "No fabricator in Yezo can make advanced chips without tools that the USA controls, and a pact would make a yearly permission a standing right.",
     "case_against": "The pact would close Yezo's largest neighboring market to its own factories and place Yezo inside a rivalry between the USA and China that it did not choose.",
-    "who_gains": "Semiconductor fabricators, engineers, universities and lenders who need certainty about tools.",
+    "who_gains": "Semiconductor fabricators, engineers, universities, and lenders who need certainty about tools.",
     "who_pays": "Suppliers with customers in China, and workers on the lines that serve them.",
     "positions": [
       {
@@ -2672,7 +2672,7 @@
     "case_for": "A patient in Kushiro should not wait years for a medicine that patients in Ohio can already buy, when a short review could check the label and the supply.",
     "case_against": "Approval is the one moment when Yezo can say no, and the USA's reviewers do not answer to Yezo's patients when a product fails.",
     "who_gains": "Patients with rare conditions, hospitals, and makers who sell in both countries.",
-    "who_pays": "The Department of Health's own reviewers, local makers and anyone harmed by a mistake made elsewhere.",
+    "who_pays": "The Department of Health's own reviewers, local makers, and anyone harmed by a mistake made elsewhere.",
     "positions": [
       {
         "party_id": "PT01",
@@ -2777,7 +2777,7 @@
   {
     "topic_id": "TP95",
     "name": "Open Books for Mining Contracts",
-    "description": "Whether firms from Yezo should publish every payment they make to officials, agents and communities abroad, starting with mining in Peru, or report them only to the Ministry of Ethics and Prosecution.",
+    "description": "Whether firms from Yezo should publish every payment they make to officials, agents, and communities abroad, starting with mining in Peru, or report them only to the Ministry of Ethics and Prosecution.",
     "room": "Press conference",
     "stakeholders_override": "BO23+; BO26+; BO08+; BO05-; BO02-",
     "case_for": "An agent's fee that nobody may ask about is how an honest contract becomes a dishonest one, and publication would protect the firms that do not pay.",
@@ -2819,7 +2819,7 @@
     "stakeholders_override": "BO10+; BO13+; BO25+; BO26-; BO05-",
     "case_for": "A name that took a valley three centuries to earn should not be printed on a packet by a factory that has never seen the valley.",
     "case_against": "Shoppers already know the names as kinds of food, and makers in Yezo would have to rename products that they have sold honestly for years.",
-    "who_gains": "Dairies, orchards, fishing harbors and craft makers with a place to name.",
+    "who_gains": "Dairies, orchards, fishing harbors, and craft makers with a place to name.",
     "who_pays": "Food factories that use a foreign name, and shoppers who pay for the relabeling.",
     "positions": [
       {
@@ -2851,12 +2851,12 @@
   {
     "topic_id": "TP99",
     "name": "Seized Property for Public Use",
-    "description": "Whether Yezo should follow Italy in giving houses, land and shops seized from organized crime to schools, clinics and cooperatives, or sell them and return the money to the treasury.",
+    "description": "Whether Yezo should follow Italy in giving houses, land, and shops seized from organized crime to schools, clinics, and cooperatives, or sell them and return the money to the treasury.",
     "room": "Policy study",
     "stakeholders_override": "BO21+; BO23+; BO06+; BO24-; BO05-",
     "case_for": "A clinic in a house that a crime boss once owned tells a street who is in charge now, and an auction only tells it the price.",
     "case_against": "The government of Yezo would become the landlord of hundreds of awkward buildings, and an auction pays victims sooner.",
-    "who_gains": "Neighborhoods, clinics, schools and cooperatives that need a building.",
+    "who_gains": "Neighborhoods, clinics, schools, and cooperatives that need a building.",
     "who_pays": "The treasury, which loses the sale, and owners who must prove that a property is honestly theirs.",
     "positions": [
       {
@@ -2888,7 +2888,7 @@
   {
     "topic_id": "TP100",
     "name": "A Power-Chip Line with Catania",
-    "description": "Whether Yezo should pay part of the cost of a joint line with engineers in Catania to make power chips for trains, cars and wind turbines, or leave the investment to private firms.",
+    "description": "Whether Yezo should pay part of the cost of a joint line with engineers in Catania to make power chips for trains, cars, and wind turbines, or leave the investment to private firms.",
     "room": "Office Hours",
     "stakeholders_override": "BO16+; BO09+; BO05+; BO23-; BO26-",
     "case_for": "Power chips need patience more than size, and a shared line with Catania would give Yezo a part of the trade that neither the USA nor China controls.",
@@ -2928,9 +2928,9 @@
     "description": "Whether Yezo should sign a ten-year contract for processed rare earths from China, with a finishing plant built in Muroran, or pay more to gather supplies from several countries.",
     "room": "Policy study",
     "stakeholders_override": "BO05+; BO16+; BO09+; BO22-; BO15-",
-    "case_for": "Magnets, motors and wind turbines all need these metals, and China processes most of them, so a long contract would keep Yezo's factories running at a known price.",
+    "case_for": "Magnets, motors, and wind turbines all need these metals, and China processes most of them, so a long contract would keep Yezo's factories running at a known price.",
     "case_against": "A single supplier with a ten-year hold on Yezo's motors could set its terms in any quarrel, and a finishing plant does not change who owns the ore.",
-    "who_gains": "Motor makers, the port and furnaces of Muroran, and buyers who want a steady price.",
+    "who_gains": "Motor makers, the port, and furnaces of Muroran, and buyers who want a steady price.",
     "who_pays": "Firms trying to open other sources, and planners who worry about a sudden stop.",
     "positions": [
       {
@@ -2962,12 +2962,12 @@
   {
     "topic_id": "TP104",
     "name": "Selling Everyday Chips to China",
-    "description": "Whether Yezo's semiconductor fabricators should go on selling ordinary chips for cars, meters and washing machines to China, while the USA presses its partners to stop, or should withdraw from that market.",
+    "description": "Whether Yezo's semiconductor fabricators should go on selling ordinary chips for cars, meters, and washing machines to China, while the USA presses its partners to stop, or should withdraw from that market.",
     "room": "Press conference",
     "stakeholders_override": "BO05+; BO09+; BO24+; BO22-; BO16-",
     "case_for": "An ordinary chip in a washing machine threatens nobody, and the lines in Chitose and Tomakomai run on orders from China.",
     "case_against": "Ordinary chips also guide drones and radios, and Yezo risks losing American tools for the sake of its lowest-priced product.",
-    "who_gains": "Workers on the older lines, freight firms and lenders who financed the fabricators.",
+    "who_gains": "Workers on the older lines, freight firms, and lenders who financed the fabricators.",
     "who_pays": "Fabricators that depend on American tools, and forces that worry about where the chips go.",
     "positions": [
       {
@@ -3002,7 +3002,7 @@
     "description": "Whether Yezo and China should share one register of fishing vessels and a hotline between their patrols, or whether Yezo should patrol its waters alone and seize boats that hide their names.",
     "room": "Office Hours",
     "stakeholders_override": "BO07+; BO22+; BO26+; BO15-; BO23-",
-    "case_for": "A boat that must show its name, owner and position to both countries can be called home by either one, and that would do more than a chase.",
+    "case_for": "A boat that must show its name, owner, and position to both countries can be called home by either one, and that would do more than a chase.",
     "case_against": "The boats that cause the harm are the ones that hide, and a shared register would tell them where Yezo's patrols are looking.",
     "who_gains": "Harbors that lose catch and nets, the Coast Guard, and honest crews from both countries.",
     "who_pays": "Owners of unregistered boats, and members who want seizures and not telephone calls.",
@@ -3041,7 +3041,7 @@
     "stakeholders_override": "BO23+; BO26+; BO08+; BO02-; BO03-; BO17-",
     "case_for": "An office that reports to a minister cannot easily investigate a minister, and an independent bureau would remove that awkwardness for both of them.",
     "case_against": "A bureau that needs nobody's permission also answers to nobody, and its critics say that more staff for the Ethics Office would do the same work.",
-    "who_gains": "Voters, honest officials and firms that lose contracts to better-connected rivals.",
+    "who_gains": "Voters, honest officials, and firms that lose contracts to better-connected rivals.",
     "who_pays": "Members and officials under investigation, and the Ministry of Ethics and Prosecution, which would lose its lead.",
     "positions": [
       {
@@ -3115,7 +3115,7 @@
     "stakeholders_override": "BO21+; BO16+; BO05+; BO09+; BO23-; BO06-",
     "case_for": "A small maker in Eniwa cannot afford two inspections, and one shared approval would let Yezo build the machines that its hospitals now import.",
     "case_against": "Public loans for clean factories would favor a few firms, and a shared approval ties Yezo's hospitals to an inspector they cannot summon.",
-    "who_gains": "Device makers, hospitals, engineers and towns that would host the plants.",
+    "who_gains": "Device makers, hospitals, engineers, and towns that would host the plants.",
     "who_pays": "Taxpayers who back the loans, and neighbors of the new factories.",
     "positions": [
       {
@@ -3150,10 +3150,10 @@
     "description": "Whether Yezo should favor unification with Japan by a vote of both peoples, or remain its own country beside a close neighbor.",
     "room": "Delegation debate",
     "stakeholders_override": "BO15+; BO22+; BO07+; BO28-; BO29-; BO10-",
-    "case_for": "Two peoples share a language, families and a strait, and a careful union approved by both would end a border neither of them drew.",
-    "case_against": "Yezo built its own constitution, Assembly and Ainu guarantees, and a larger parliament in Tokyo would outvote all three.",
+    "case_for": "Two peoples share a language, families, and a strait, and a careful union approved by both would end a border neither of them drew.",
+    "case_against": "Yezo built its own constitution, Assembly, and Ainu guarantees, and a larger parliament in Tokyo would outvote all three.",
     "who_gains": "Families on both shores; cross-strait firms; parties that want closer ties.",
-    "who_pays": "Yezo's Assembly, the Ainu reserved seats and anyone whose rights rest on Yezo's own constitution.",
+    "who_pays": "Yezo's Assembly, the Ainu reserved seats, and anyone whose rights rest on Yezo's own constitution.",
     "positions": [
       {
         "party_id": "PT01",
@@ -3187,9 +3187,9 @@
     "description": "Whether Yezo and Japan should create one Unified Court of Appeals, seated with members of both supreme courts, for cases that cross the strait.",
     "room": "Policy study",
     "stakeholders_override": "BO05+; BO12+; BO24+; BO15+; BO28-; BO29-; BO23-",
-    "case_for": "Families, ships and contracts that cross the strait can receive two verdicts, and one shared bench of equals would give them a single answer.",
+    "case_for": "Families, ships, and contracts that cross the strait can receive two verdicts, and one shared bench of equals would give them a single answer.",
     "case_against": "Yezo's constitution gives the last word to Yezo's own supreme court, and a treaty on enforcing judgments could fix most delays without a new bench.",
-    "who_gains": "Split families, ferry crews and firms with cases on both shores; the judges who would sit together.",
+    "who_gains": "Split families, ferry crews, and firms with cases on both shores; the judges who would sit together.",
     "who_pays": "Yezo's supreme court, which gives up the last word in some cases; both treasuries, for a second registry.",
     "positions": [
       {
@@ -3261,10 +3261,10 @@
     "description": "Whether Yezo should adopt a common detention standard with Japan for cross-strait cases, accepting a longer hold before charge in return for recording and a lawyer present, or keep its own short clock.",
     "room": "Committee delegation",
     "stakeholders_override": "BO15+; BO25+; BO07+; BO16-; BO11-; BO21-",
-    "case_for": "Cases that cross the strait collapse when two sets of rules meet, and one standard with a judge, a recording and a lawyer would protect victims and suspects alike.",
+    "case_for": "Cases that cross the strait collapse when two sets of rules meet, and one standard with a judge, a recording, and a lawyer would protect victims and suspects alike.",
     "case_against": "Holding a person for a long time without a charge invites false confessions, and better staffing would speed cases without lengthening the cell.",
-    "who_gains": "Harbor police, prosecutors with cross-strait cases and victims of smuggling and violence.",
-    "who_pays": "Suspects held longer before charge, their families and the defenders who must reach them.",
+    "who_gains": "Harbor police, prosecutors with cross-strait cases, and victims of smuggling and violence.",
+    "who_pays": "Suspects held longer before charge, their families, and the defenders who must reach them.",
     "positions": [
       {
         "party_id": "PT01",
@@ -3300,8 +3300,8 @@
     "stakeholders_override": "BO26+; BO23+; BO08+; BO03-; BO02-; BO05-",
     "case_for": "Money crosses the strait and disclosure does not, so one form with one deadline would close the gap between two registers.",
     "case_against": "Donors gave their names to Yezo's law and no other, and a ban on foreign gifts with more auditors at home would do the job without a shared list.",
-    "who_gains": "Voters, investigators and members with clean books.",
-    "who_pays": "Donors who value privacy, party clerks and anyone with a late filing.",
+    "who_gains": "Voters, investigators, and members with clean books.",
+    "who_pays": "Donors who value privacy, party clerks, and anyone with a late filing.",
     "positions": [
       {
         "party_id": "PT01",
@@ -3335,10 +3335,10 @@
     "description": "Whether Yezo and Japan should recognize each other's parole so a released person can live near family with work and housing arranged, or whether each country should first staff and house its own.",
     "room": "Office Hours",
     "stakeholders_override": "BO21+; BO09+; BO19+; BO06-; BO04-; BO23-",
-    "case_for": "People who leave prison to a family, a bed and a job are less likely to return, and for some of them all three are across the strait.",
+    "case_for": "People who leave prison to a family, a bed, and a job are less likely to return, and for some of them all three are across the strait.",
     "case_against": "Yezo is short of beds and parole officers for its own released prisoners, and small towns and victims would carry the risk of a plan nobody has staffed.",
-    "who_gains": "Released people with family across the strait, their children and employers short of workers.",
-    "who_pays": "Small towns, parole offices and victims who must be notified and protected.",
+    "who_gains": "Released people with family across the strait, their children, and employers short of workers.",
+    "who_pays": "Small towns, parole offices, and victims who must be notified and protected.",
     "positions": [
       {
         "party_id": "PT01",
@@ -3369,12 +3369,12 @@
   {
     "topic_id": "TP77",
     "name": "One Cargo Tag for Two Transport Systems",
-    "description": "Whether Yezo should adopt one cargo tag and matching rail, truck and port systems with Japan, or build its own open system that any partner can connect to.",
+    "description": "Whether Yezo should adopt one cargo tag and matching rail, truck, and port systems with Japan, or build its own open system that any partner can connect to.",
     "room": "Committee delegation",
     "stakeholders_override": "BO05+; BO07+; BO25+; BO24+; BO09-; BO23-; BO15-",
-    "case_for": "Goods crossing the strait are scanned and retyped by systems that cannot talk to each other, and one tag would cut delay, spoilage and error.",
+    "case_for": "Goods crossing the strait are scanned and retyped by systems that cannot talk to each other, and one tag would cut delay, spoilage, and error.",
     "case_against": "Matching one neighbor's systems gives that neighbor a hand on the controls, while an open standard and better piers would help Yezo's trade everywhere.",
-    "who_gains": "Truckers, small shippers, cold storage and shops waiting on deliveries.",
+    "who_gains": "Truckers, small shippers, cold storage, and shops waiting on deliveries.",
     "who_pays": "Port operators who must keep pace with upgrades, and dock crews who must learn a second system.",
     "positions": [
       {
@@ -3411,7 +3411,7 @@
     "stakeholders_override": "BO16+; BO09+; BO05+; BO07-; BO15-; BO22-",
     "case_for": "The nearest ship should answer a call, and one honest count of the fish would serve the harbors on both shores better than two that disagree.",
     "case_against": "Yezo's waters and catch rules belong to Yezo's law and its harbor co-ops, and more cutters would save more crews than a shared pennant.",
-    "who_gains": "Crews in distress, fish scientists and harbors that need a trusted stock count.",
+    "who_gains": "Crews in distress, fish scientists, and harbors that need a trusted stock count.",
     "who_pays": "Harbor co-ops that set their own catch rules, and a Coast Guard that would answer to two logs.",
     "positions": [
       {
@@ -3448,8 +3448,8 @@
     "stakeholders_override": "BO24+; BO05+; BO26+; BO10-; BO23-; BO25-",
     "case_for": "Yezo lives with decisions about the yen that it has no part in, and a seat with shared bank inspections would give early warning and a voice.",
     "case_against": "Yezo is steady because it leans on neither currency, and matching Japan's bank rules would import Japan's trouble along with its advice.",
-    "who_gains": "Yen wage earners, shops, cross-strait banks and inspectors.",
-    "who_pays": "Small farm lenders, dollar account holders and the Banking Supervision Bureau's independence.",
+    "who_gains": "Yen wage earners, shops, cross-strait banks, and inspectors.",
+    "who_pays": "Small farm lenders, dollar account holders, and the Banking Supervision Bureau's independence.",
     "positions": [
       {
         "party_id": "PT01",
@@ -3485,7 +3485,7 @@
     "stakeholders_override": "BO05+; BO26+; BO13+; BO10-; BO30-; BO15-",
     "case_for": "A crop inspected twice is a week older and no safer, and one grade would let small growers sell together to buyers across Japan.",
     "case_against": "Most of Yezo's farms sell close to home, and a flood of cheaper produce in harvest week would close them before any review could help.",
-    "who_gains": "Dairy, bean and root crop growers with something to ship; shoppers and cooks on both shores.",
+    "who_gains": "Dairy, bean, and root crop growers with something to ship; shoppers and cooks on both shores.",
     "who_pays": "Small orchards and growers who sell locally, and cooperatives that lose their hold on price.",
     "positions": [
       {
@@ -3517,7 +3517,7 @@
   {
     "topic_id": "TP81",
     "name": "One Reserve for Farms and Fisheries",
-    "description": "Whether farm and fishing cooperatives in Yezo and Japan should share one reserve of seed, feed, ice and machines, or whether Yezo should fill and keep its own.",
+    "description": "Whether farm and fishing cooperatives in Yezo and Japan should share one reserve of seed, feed, ice, and machines, or whether Yezo should fill and keep its own.",
     "room": "Office Hours",
     "stakeholders_override": "BO07+; BO30+; BO16+; BO10-; BO23-",
     "case_for": "Bad harvests rarely strike both shores in the same season, and a pool run by the cooperatives would give each side more safety for less stock.",
@@ -3559,7 +3559,7 @@
     "stakeholders_override": "BO24+; BO05+; BO30+; BO10-; BO23-; BO09-",
     "case_for": "Farm valleys lose their snowmelt every spring because no lender will take the first risk, and a capped public guarantee would get reservoirs built.",
     "case_against": "A guarantee gives lenders the profit and the public the losses, and public works or cooperative loans would keep the water and its price in local hands.",
-    "who_gains": "Valleys short of summer water, engineers, builders and lenders.",
+    "who_gains": "Valleys short of summer water, engineers, builders, and lenders.",
     "who_pays": "Taxpayers if a project fails, and farmers if the price of water climbs.",
     "positions": [
       {
@@ -3627,13 +3627,13 @@
   },
   {
     "topic_id": "TP84",
-    "name": "Rail Passes, Expenses and One Honest Page",
+    "name": "Rail Passes, Expenses, and One Honest Page",
     "description": "Whether members of Yezo's Assembly and the Japanese Parliament should publish expenses and perks such as free rail passes in one shared format, or whether Yezo should cap and audit its own.",
     "room": "Press conference",
     "stakeholders_override": "BO23+; BO26+; BO08+; BO17-; BO01-",
     "case_for": "A perk that helps the work can be explained in a line, and one plain page for both chambers would end the suspicion that surrounds the rest.",
     "case_against": "Yezo's own auditors can do this with a cap and random checks, while printed routes risk safety and punish members from distant districts.",
-    "who_gains": "Voters, honest members and auditors who lack a purpose field.",
+    "who_gains": "Voters, honest members, and auditors who lack a purpose field.",
     "who_pays": "Members from distant districts who will look costly, and aides who will fill in the log.",
     "positions": [
       {
@@ -3664,8 +3664,8 @@
   },
   {
     "topic_id": "TP85",
-    "name": "Rallies, Rites and the Member's Pin",
-    "description": "Whether members of both chambers should follow one code on joining rallies, parades and religious ceremonies while on duty, barring pledges to another power, or whether disclosure and voters should judge.",
+    "name": "Rallies, Rites, and the Member's Pin",
+    "description": "Whether members of both chambers should follow one code on joining rallies, parades, and religious ceremonies while on duty, barring pledges to another power, or whether disclosure and voters should judge.",
     "room": "Committee delegation",
     "stakeholders_override": "BO08+; BO16+; BO27+; BO15-; BO20-; BO06-",
     "case_for": "A member on duty carries the public's name, and a short code that allows festivals and bars oaths to another power would keep that name from being borrowed.",
@@ -3705,10 +3705,10 @@
     "description": "With alignment at Friction, whether Yezo should plan its strategic disentanglement from Japan by finding second suppliers and bringing key systems home, or repair the relationship first.",
     "room": "Hearing",
     "stakeholders_override": "BO10+; BO28+; BO29+; BO09+; BO05-; BO24-; BO22-; BO15-",
-    "case_for": "Yezo's grid, payments and ferries lean on one neighbor, and a country that can stand on its own is safer and easier to like.",
+    "case_for": "Yezo's grid, payments, and ferries lean on one neighbor, and a country that can stand on its own is safer and easier to like.",
     "case_against": "Japan is Yezo's nearest and most reliable partner, and leaving a good supplier over a cold season would cost border towns their trade and families their ease.",
-    "who_gains": "Home workshops, new trading partners and planners who worry about winter.",
-    "who_pays": "Border towns, ratepayers who would fund second suppliers and firms with cross-strait customers.",
+    "who_gains": "Home workshops, new trading partners, and planners who worry about winter.",
+    "who_pays": "Border towns, ratepayers who would fund second suppliers, and firms with cross-strait customers.",
     "positions": [
       {
         "party_id": "PT01",
@@ -3742,10 +3742,10 @@
     "description": "With alignment at Conformity, whether Yezo should adopt strategic conformity by matching Japan's rules unless there is a reason to differ, or keep writing its own.",
     "room": "Hearing",
     "stakeholders_override": "BO05+; BO15+; BO22+; BO07+; BO28-; BO29-; BO10-",
-    "case_for": "Yezo and Japan agree on most rules, and matching the dull ones would free workers, licenses and goods while rights, languages and reserved seats stay outside.",
+    "case_for": "Yezo and Japan agree on most rules, and matching the dull ones would free workers, licenses, and goods while rights, languages, and reserved seats stay outside.",
     "case_against": "A default to copy moves the burden from the rule to the objector, and a country that stops writing its own rules forgets how.",
-    "who_gains": "Licensed workers, exporters and anyone who fills out the same form twice.",
-    "who_pays": "Yezo's own drafting offices, local customs written into rules and anyone who relies on Yezo being different.",
+    "who_gains": "Licensed workers, exporters, and anyone who fills out the same form twice.",
+    "who_pays": "Yezo's own drafting offices, local customs written into rules, and anyone who relies on Yezo being different.",
     "positions": [
       {
         "party_id": "PT01",
@@ -3776,12 +3776,12 @@
   {
     "topic_id": "TP91",
     "name": "Strategic Disentanglement from the USA",
-    "description": "With alignment at Friction, whether Yezo should ask the USA to reduce its bases in stages and widen its choice of currencies, software and arms, or repair the alliance first.",
+    "description": "With alignment at Friction, whether Yezo should ask the USA to reduce its bases in stages and widen its choice of currencies, software, and arms, or repair the alliance first.",
     "room": "Hearing",
     "stakeholders_override": "BO15+; BO06+; BO09+; BO05-; BO24-; BO22-",
-    "case_for": "Yezo's defense, its dollar accounts and its software all depend on decisions made in Washington, and a country that cannot say no has not really agreed.",
+    "case_for": "Yezo's defense, its dollar accounts, and its software all depend on decisions made in Washington, and a country that cannot say no has not really agreed.",
     "case_against": "The bases and the dollar have kept Yezo steady beside larger neighbors, and leaving them during a quarrel would cost more than the quarrel.",
-    "who_gains": "Communities that host US military bases and want land returned, home suppliers and members who want a neutral Yezo.",
+    "who_gains": "Communities that host US military bases and want land returned, home suppliers, and members who want a neutral Yezo.",
     "who_pays": "Veterans, lenders who work in dollars, and workers employed at the bases.",
     "positions": [
       {
@@ -3813,13 +3813,13 @@
   {
     "topic_id": "TP92",
     "name": "Strategic Conformity with the USA",
-    "description": "With alignment at Conformity, whether Yezo should adopt American standards for goods, finance and security by default, or keep writing its own beside a close ally.",
+    "description": "With alignment at Conformity, whether Yezo should adopt American standards for goods, finance, and security by default, or keep writing its own beside a close ally.",
     "room": "Hearing",
     "stakeholders_override": "BO05+; BO24+; BO22+; BO16+; BO15-; BO09-; BO26-",
     "case_for": "Most of Yezo's exporters already build to American standards, and adopting them once would open the market without a second inspection.",
-    "case_against": "American rules are written for America's courts, farms and firms, and a country of Yezo's size would live with every change and vote on none.",
-    "who_gains": "Exporters, lenders, chip makers and forces that train together.",
-    "who_pays": "Craftspeople who must retool, consumer groups and anyone protected by a stricter Yezo rule.",
+    "case_against": "American rules are written for America's courts, farms, and firms, and a country of Yezo's size would live with every change and vote on none.",
+    "who_gains": "Exporters, lenders, chip makers, and forces that train together.",
+    "who_pays": "Craftspeople who must retool, consumer groups, and anyone protected by a stricter Yezo rule.",
     "positions": [
       {
         "party_id": "PT01",
@@ -3855,8 +3855,8 @@
     "stakeholders_override": "BO23+; BO15+; BO09-; BO05-; BO27-",
     "case_for": "Two blocked roads in the Andes can close a refinery in Yezo, and old wire from Yezo's own buildings could replace part of that ore.",
     "case_against": "No recycling plant replaces a mountain, and the families that came to Yezo from Peru would read the change as a remark about them.",
-    "who_gains": "Recyclers, scrap dealers and other copper sellers.",
-    "who_pays": "Refinery workers, food importers and Nikkei families with ties to both countries.",
+    "who_gains": "Recyclers, scrap dealers, and other copper sellers.",
+    "who_pays": "Refinery workers, food importers, and Nikkei families with ties to both countries.",
     "positions": [
       {
         "party_id": "PT01",
@@ -3887,12 +3887,12 @@
   {
     "topic_id": "TP97",
     "name": "Strategic Conformity with Peru",
-    "description": "With alignment at Conformity, whether Yezo and Peru should join their mining, fishing and work permit rules as one Pacific partnership, or stay close under separate rules.",
+    "description": "With alignment at Conformity, whether Yezo and Peru should join their mining, fishing, and work permit rules as one Pacific partnership, or stay close under separate rules.",
     "room": "Hearing",
     "stakeholders_override": "BO05+; BO09+; BO27+; BO16+; BO10-; BO23-; BO15-",
-    "case_for": "Two Pacific countries of similar needs could set fair rules for copper, fish and workers together and stop waiting for larger neighbors to set them.",
+    "case_for": "Two Pacific countries of similar needs could set fair rules for copper, fish, and workers together and stop waiting for larger neighbors to set them.",
     "case_against": "The two countries are an ocean apart and governed very differently, and Yezo's farmers would meet Peru's harvest in every shop.",
-    "who_gains": "Refineries, food importers, Nikkei families and fishing scientists.",
+    "who_gains": "Refineries, food importers, Nikkei families, and fishing scientists.",
     "who_pays": "Farmers who compete with imports, and taxpayers who fund a joint office.",
     "positions": [
       {
@@ -3924,13 +3924,13 @@
   {
     "topic_id": "TP101",
     "name": "Strategic Disentanglement from Italy",
-    "description": "With alignment at Friction, whether Yezo should step back from European rules on food, data and machinery that it follows for Italy's sake, or repair the friendship and keep them.",
+    "description": "With alignment at Friction, whether Yezo should step back from European rules on food, data, and machinery that it follows for Italy's sake, or repair the friendship and keep them.",
     "room": "Hearing",
     "stakeholders_override": "BO15+; BO25+; BO05-; BO16-; BO13-",
-    "case_for": "Yezo's craftspeople follow European rules on labels, data and machine guards that nobody in Yezo ever voted for, and most of what they make is sold at home.",
+    "case_for": "Yezo's craftspeople follow European rules on labels, data, and machine guards that nobody in Yezo ever voted for, and most of what they make is sold at home.",
     "case_against": "Those rules opened a market that pays well for quality, and Yezo's craftspeople would lose it for the pleasure of a shorter form.",
     "who_gains": "Craftspeople who sell only at home, and offices that write Yezo's own rules.",
-    "who_pays": "Exporters to Europe, craftspeople and engineers on shared projects.",
+    "who_pays": "Exporters to Europe, craftspeople, and engineers on shared projects.",
     "positions": [
       {
         "party_id": "PT01",
@@ -3961,12 +3961,12 @@
   {
     "topic_id": "TP102",
     "name": "Strategic Conformity with Italy",
-    "description": "With alignment at Conformity, whether Yezo should adopt the European rules that Italy follows on food, data, work and machinery as its own, or choose among them one at a time.",
+    "description": "With alignment at Conformity, whether Yezo should adopt the European rules that Italy follows on food, data, work, and machinery as its own, or choose among them one at a time.",
     "room": "Hearing",
     "stakeholders_override": "BO05+; BO26+; BO16+; BO21+; BO15-; BO25-; BO23-",
-    "case_for": "European rules protect the shopper, the worker and the patient, and adopting them together would open a rich market and raise standards at home.",
+    "case_for": "European rules protect the shopper, the worker, and the patient, and adopting them together would open a rich market and raise standards at home.",
     "case_against": "The rules run to thousands of pages, change without asking Yezo, and would fall hardest on workshops with three employees.",
-    "who_gains": "Shoppers, workers, patients and exporters to Europe.",
+    "who_gains": "Shoppers, workers, patients, and exporters to Europe.",
     "who_pays": "Small workshops, and the offices that would have to enforce it all.",
     "positions": [
       {
@@ -3998,12 +3998,12 @@
   {
     "topic_id": "TP106",
     "name": "Strategic Disentanglement from China",
-    "description": "With alignment at Friction, whether Yezo should cut its dependence on China in metals, ports and payments under a fixed schedule, or lower the temperature and keep trading.",
+    "description": "With alignment at Friction, whether Yezo should cut its dependence on China in metals, ports, and payments under a fixed schedule, or lower the temperature and keep trading.",
     "room": "Hearing",
     "stakeholders_override": "BO22+; BO15+; BO09+; BO13+; BO05-; BO26-; BO25-",
     "case_for": "A country that can stop Yezo's factories by closing a gate already has a vote in Yezo's Assembly, whether or not it uses it.",
     "case_against": "China is the largest neighboring market, and leaving it on a schedule would raise prices at home and punish exporters for a quarrel between governments.",
-    "who_gains": "Workshops that compete with imports, other suppliers and planners at the Ministry of War.",
+    "who_gains": "Workshops that compete with imports, other suppliers, and planners at the Ministry of War.",
     "who_pays": "Shoppers, exporters, and small shops that stock goods from China.",
     "positions": [
       {
@@ -4035,12 +4035,12 @@
   {
     "topic_id": "TP107",
     "name": "Strategic Conformity with China",
-    "description": "With alignment at Conformity, whether Yezo should join China's port, payment and technical systems as a full partner, or keep the trade and leave the systems alone.",
+    "description": "With alignment at Conformity, whether Yezo should join China's port, payment, and technical systems as a full partner, or keep the trade and leave the systems alone.",
     "room": "Hearing",
     "stakeholders_override": "BO05+; BO26+; BO25+; BO09-; BO22-; BO15-; BO07-",
-    "case_for": "Goods, payments and paperwork between the two countries would move in one system, and Yezo's exporters would reach the largest neighboring market in a day.",
+    "case_for": "Goods, payments, and paperwork between the two countries would move in one system, and Yezo's exporters would reach the largest neighboring market in a day.",
     "case_against": "A system that carries every payment and container can also watch them and stop them, and Yezo would not hold the switch.",
-    "who_gains": "Exporters, importers, shoppers and port operators.",
+    "who_gains": "Exporters, importers, shoppers, and port operators.",
     "who_pays": "Home makers, the armed forces, and anyone whose business depends on privacy.",
     "positions": [
       {
@@ -4072,13 +4072,13 @@
   {
     "topic_id": "TP111",
     "name": "Strategic Disentanglement from Singapore",
-    "description": "With alignment at Friction, whether Yezo should bring its data, shipping insurance and trading accounts home from Singapore, or mend the partnership and leave them where they are.",
+    "description": "With alignment at Friction, whether Yezo should bring its data, shipping insurance, and trading accounts home from Singapore, or mend the partnership and leave them where they are.",
     "room": "Hearing",
     "stakeholders_override": "BO15+; BO10+; BO25+; BO24-; BO16-; BO05-",
-    "case_for": "Yezo's cargo is insured, its data stored and its trades settled in one city far to the south, and a quarrel there can hold up a harbor here.",
+    "case_for": "Yezo's cargo is insured, its data stored, and its trades settled in one city far to the south, and a quarrel there can hold up a harbor here.",
     "case_against": "Singapore does that work because it does it well, and building the same offices at home would cost years and customers.",
     "who_gains": "Home insurers, data centers in cold towns, and local lenders.",
-    "who_pays": "Exporters, lenders and technology firms that settle abroad.",
+    "who_pays": "Exporters, lenders, and technology firms that settle abroad.",
     "positions": [
       {
         "party_id": "PT01",
@@ -4109,13 +4109,13 @@
   {
     "topic_id": "TP112",
     "name": "Strategic Conformity with Singapore",
-    "description": "With alignment at Conformity, whether Yezo should adopt Singapore's rules on finance, data and public service by default, or borrow the good ones and vote on each.",
+    "description": "With alignment at Conformity, whether Yezo should adopt Singapore's rules on finance, data, and public service by default, or borrow the good ones and vote on each.",
     "room": "Hearing",
     "stakeholders_override": "BO24+; BO05+; BO16+; BO23+; BO15-; BO06-; BO09-",
-    "case_for": "Singapore's rules are short, clear and enforced, and adopting them together would give Yezo in a year what it has not managed in ten.",
-    "case_against": "Rules made for one dense city do not fit three prefectures of snow, villages and fishing harbors, however neatly they are printed.",
-    "who_gains": "Lenders, technology firms and members who want strict public service rules.",
-    "who_pays": "Unions, neighborhood groups and offices that write Yezo's own rules.",
+    "case_for": "Singapore's rules are short, clear, and enforced, and adopting them together would give Yezo in a year what it has not managed in ten.",
+    "case_against": "Rules made for one dense city do not fit three prefectures of snow, villages, and fishing harbors, however neatly they are printed.",
+    "who_gains": "Lenders, technology firms, and members who want strict public service rules.",
+    "who_pays": "Unions, neighborhood groups, and offices that write Yezo's own rules.",
     "positions": [
       {
         "party_id": "PT01",
@@ -4188,8 +4188,8 @@
     "stakeholders_override": "BO10+; BO25+; BO26+; BO24-; BO05-; BO16-",
     "case_for": "Wages, rents, and farm loans are often taken out in yen. Yet, a reserve held primarily in dollars chains Yezo to decisions made in Washington.",
     "case_against": "Digital services, fuel, and grain from abroad are paid for in dollars. A reserve that is already in dollars is ready for our citizens on the day it is needed should the yen drop.",
-    "who_gains": "Farm lenders, small shops and households that earn and spend in yen.",
-    "who_pays": "Importers, lenders with business abroad and firms that sell overseas.",
+    "who_gains": "Farm lenders, small shops, and households that earn and spend in yen.",
+    "who_pays": "Importers, lenders with business abroad, and firms that sell overseas.",
     "positions": [
       {
         "party_id": "PT01",

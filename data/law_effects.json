@@ -175,7 +175,7 @@
     "staff_loyalty": null,
     "staff_loyalty_who": null,
     "bar_effects": null,
-    "note": "Draft 2026-10-12: Business, innovators and finance gain; labor, artisans and city neighborhoods lose protections. Rebalanced 2026-10-13 (draft): party-tier organizations now follow the player's party lean (Balance tab)."
+    "note": "Draft 2026-10-12: Business, innovators, and finance gain; labor, artisans, and city neighborhoods lose protections. Rebalanced 2026-10-13 (draft): party-tier organizations now follow the player's party lean (Balance tab)."
   },
   {
     "law_id": "LW06",
@@ -251,7 +251,7 @@
     "staff_loyalty": null,
     "staff_loyalty_who": null,
     "bar_effects": null,
-    "note": "Draft 2026-10-12: Commuters, mayors and business gain; taxpayers pay. Rebalanced 2026-10-13 (draft): party-tier organizations now follow the player's party lean (Balance tab)."
+    "note": "Draft 2026-10-12: Commuters, mayors, and business gain; taxpayers pay. Rebalanced 2026-10-13 (draft): party-tier organizations now follow the player's party lean (Balance tab)."
   },
   {
     "law_id": "LW08",
@@ -319,7 +319,7 @@
     "staff_loyalty": null,
     "staff_loyalty_who": null,
     "bar_effects": null,
-    "note": "Draft 2026-10-12: Veterans, fishing towns and Our Traditional Society gain; taxpayers pay. Rebalanced 2026-10-13 (draft): party-tier organizations now follow the player's party lean (Balance tab)."
+    "note": "Draft 2026-10-12: Veterans, fishing towns, and Our Traditional Society gain; taxpayers pay. Rebalanced 2026-10-13 (draft): party-tier organizations now follow the player's party lean (Balance tab)."
   },
   {
     "law_id": "LW10",
@@ -468,7 +468,7 @@
     "staff_loyalty": null,
     "staff_loyalty_who": null,
     "bar_effects": null,
-    "note": "Draft 2026-10-12: Innovators, rural towns and mayors gain; business and taxpayers pay. Rebalanced 2026-10-13 (draft): party-tier organizations now follow the player's party lean (Balance tab)."
+    "note": "Draft 2026-10-12: Innovators, rural towns, and mayors gain; business and taxpayers pay. Rebalanced 2026-10-13 (draft): party-tier organizations now follow the player's party lean (Balance tab)."
   },
   {
     "law_id": "LW14",
@@ -565,7 +565,7 @@
     "staff_loyalty": null,
     "staff_loyalty_who": null,
     "bar_effects": null,
-    "note": "Draft 2026-10-12: Care sector gains; commuters, voters, consumers, small business and taxpayers pay. Rebalanced 2026-10-13 (draft): party-tier organizations now follow the player's party lean (Balance tab)."
+    "note": "Draft 2026-10-12: Care sector gains; commuters, voters, consumers, small business, and taxpayers pay. Rebalanced 2026-10-13 (draft): party-tier organizations now follow the player's party lean (Balance tab)."
   },
   {
     "law_id": "LW17",
@@ -637,7 +637,7 @@
     "staff_loyalty": null,
     "staff_loyalty_who": null,
     "bar_effects": null,
-    "note": "Draft 2026-10-12: Mayors, local Kōenkai and taxpayers gain; no organization loses standing. Rebalanced 2026-10-13 (draft): party-tier organizations now follow the player's party lean (Balance tab)."
+    "note": "Draft 2026-10-12: Mayors, local Kōenkai, and taxpayers gain; no organization loses standing. Rebalanced 2026-10-13 (draft): party-tier organizations now follow the player's party lean (Balance tab)."
   },
   {
     "law_id": "LW19",
@@ -855,7 +855,7 @@
     "staff_loyalty": null,
     "staff_loyalty_who": null,
     "bar_effects": null,
-    "note": "Draft 2026-10-12: Temples, shrines and traditionalists gain; no organization loses standing. Rebalanced 2026-10-13 (draft): party-tier organizations now follow the player's party lean (Balance tab)."
+    "note": "Draft 2026-10-12: Temples, shrines, and traditionalists gain; no organization loses standing. Rebalanced 2026-10-13 (draft): party-tier organizations now follow the player's party lean (Balance tab)."
   },
   {
     "law_id": "LW27",
@@ -1025,7 +1025,7 @@
         "delta": -1
       }
     ],
-    "note": "Draft 2026-10-12: Tech, students and business gain; artisans feel left behind. Rebalanced 2026-10-13 (draft): party-tier organizations now follow the player's party lean (Balance tab)."
+    "note": "Draft 2026-10-12: Tech, students, and business gain; artisans feel left behind. Rebalanced 2026-10-13 (draft): party-tier organizations now follow the player's party lean (Balance tab)."
   },
   {
     "law_id": "LW32",
@@ -1097,7 +1097,7 @@
     "staff_loyalty": null,
     "staff_loyalty_who": null,
     "bar_effects": null,
-    "note": "Draft 2026-10-12: Security-minded groups gain; press, finance and consumer groups object. Rebalanced 2026-10-13 (draft): party-tier organizations now follow the player's party lean (Balance tab)."
+    "note": "Draft 2026-10-12: Security-minded groups gain; press, finance, and consumer groups object. Rebalanced 2026-10-13 (draft): party-tier organizations now follow the player's party lean (Balance tab)."
   },
   {
     "law_id": "LW34",
@@ -1173,7 +1173,7 @@
     "staff_loyalty": null,
     "staff_loyalty_who": null,
     "bar_effects": null,
-    "note": "Draft 2026-10-12: Students and city voters gain; families, traditionalists and shrines object. Rebalanced 2026-10-13 (draft): party-tier organizations now follow the player's party lean (Balance tab)."
+    "note": "Draft 2026-10-12: Students and city voters gain; families, traditionalists, and shrines object. Rebalanced 2026-10-13 (draft): party-tier organizations now follow the player's party lean (Balance tab)."
   },
   {
     "law_id": "LW36",
@@ -1261,7 +1261,7 @@
     "staff_loyalty": null,
     "staff_loyalty_who": null,
     "bar_effects": null,
-    "note": "Draft 2026-10-12: Veterans and traditionalists gain; mayors, press, students, innovators, voters and consumer watchdogs lose. Rebalanced 2026-10-13 (draft): party-tier organizations now follow the player's party lean (Balance tab)."
+    "note": "Draft 2026-10-12: Veterans and traditionalists gain; mayors, press, students, innovators, voters, and consumer watchdogs lose. Rebalanced 2026-10-13 (draft): party-tier organizations now follow the player's party lean (Balance tab)."
   },
   {
     "law_id": "LW38",
@@ -2338,7 +2338,7 @@
     "staff_loyalty": null,
     "staff_loyalty_who": null,
     "bar_effects": null,
-    "note": "Draft 2026-10-13: Rural towns, care and mayors gain; taxpayers pay. Rebalanced 2026-10-13 (draft): party-tier organizations now follow the player's party lean (Balance tab)."
+    "note": "Draft 2026-10-13: Rural towns, care, and mayors gain; taxpayers pay. Rebalanced 2026-10-13 (draft): party-tier organizations now follow the player's party lean (Balance tab)."
   },
   {
     "law_id": "LW67",
@@ -2522,7 +2522,7 @@
     "staff_loyalty": null,
     "staff_loyalty_who": null,
     "bar_effects": null,
-    "note": "Draft 2026-10-13: Watchdogs, press and taxpayers gain; business and Members of Parliament lose fundraising freedom. Rebalanced 2026-10-13 (draft): party-tier organizations now follow the player's party lean (Balance tab)."
+    "note": "Draft 2026-10-13: Watchdogs, press, and taxpayers gain; business and Members of Parliament lose fundraising freedom. Rebalanced 2026-10-13 (draft): party-tier organizations now follow the player's party lean (Balance tab)."
   },
   {
     "law_id": "LW73",
@@ -2606,7 +2606,7 @@
     "staff_loyalty": null,
     "staff_loyalty_who": null,
     "bar_effects": null,
-    "note": "Draft 2026-10-13: Business and taxpayers gain; mayors, students and care lose. Rebalanced 2026-10-13 (draft): party-tier organizations now follow the player's party lean (Balance tab)."
+    "note": "Draft 2026-10-13: Business and taxpayers gain; mayors, students, and care lose. Rebalanced 2026-10-13 (draft): party-tier organizations now follow the player's party lean (Balance tab)."
   },
   {
     "law_id": "LW75",
@@ -2706,7 +2706,7 @@
     "staff_loyalty": null,
     "staff_loyalty_who": null,
     "bar_effects": null,
-    "note": "Draft 2026-10-13: Innovators, students and cities gain; business, farmers and taxpayers pay. Rebalanced 2026-10-13 (draft): party-tier organizations now follow the player's party lean (Balance tab)."
+    "note": "Draft 2026-10-13: Innovators, students, and cities gain; business, farmers, and taxpayers pay. Rebalanced 2026-10-13 (draft): party-tier organizations now follow the player's party lean (Balance tab)."
   },
   {
     "law_id": "LW77",
@@ -2875,7 +2875,7 @@
         "delta": -1
       }
     ],
-    "note": "Draft 2026-10-13: Veterans, industry and labor gain; taxpayers and consumers pay. Rebalanced 2026-10-13 (draft): party-tier organizations now follow the player's party lean (Balance tab)."
+    "note": "Draft 2026-10-13: Veterans, industry, and labor gain; taxpayers and consumers pay. Rebalanced 2026-10-13 (draft): party-tier organizations now follow the player's party lean (Balance tab)."
   },
   {
     "law_id": "LW81",
@@ -3175,7 +3175,7 @@
         "delta": -2
       }
     ],
-    "note": "Draft 2026-10-13: Business and consumers gain; farmers, labor and veterans object. Rebalanced 2026-10-13 (draft): party-tier organizations now follow the player's party lean (Balance tab)."
+    "note": "Draft 2026-10-13: Business and consumers gain; farmers, labor, and veterans object. Rebalanced 2026-10-13 (draft): party-tier organizations now follow the player's party lean (Balance tab)."
   },
   {
     "law_id": "LW89",
@@ -3264,7 +3264,7 @@
     "staff_loyalty": null,
     "staff_loyalty_who": null,
     "bar_effects": null,
-    "note": "Draft 2026-10-13: Farmers, traditionalists and rural towns gain; taxpayers pay. Rebalanced 2026-10-13 (draft): party-tier organizations now follow the player's party lean (Balance tab)."
+    "note": "Draft 2026-10-13: Farmers, traditionalists, and rural towns gain; taxpayers pay. Rebalanced 2026-10-13 (draft): party-tier organizations now follow the player's party lean (Balance tab)."
   },
   {
     "law_id": "LW91",
@@ -3392,7 +3392,7 @@
     "staff_loyalty": null,
     "staff_loyalty_who": null,
     "bar_effects": null,
-    "note": "Draft 2026-10-13: Labor, students and Ainu groups gain; business and small employers object. Rebalanced 2026-10-13 (draft): party-tier organizations now follow the player's party lean (Balance tab)."
+    "note": "Draft 2026-10-13: Labor, students, and Ainu groups gain; business and small employers object. Rebalanced 2026-10-13 (draft): party-tier organizations now follow the player's party lean (Balance tab)."
   },
   {
     "law_id": "LW95",
@@ -3476,7 +3476,7 @@
     "staff_loyalty": null,
     "staff_loyalty_who": null,
     "bar_effects": null,
-    "note": "Draft 2026-10-13: Families, labor and care gain; employers pay. Rebalanced 2026-10-13 (draft): party-tier organizations now follow the player's party lean (Balance tab)."
+    "note": "Draft 2026-10-13: Families, labor, and care gain; employers pay. Rebalanced 2026-10-13 (draft): party-tier organizations now follow the player's party lean (Balance tab)."
   },
   {
     "law_id": "LW97",
@@ -3569,7 +3569,7 @@
         "delta": -1
       }
     ],
-    "note": "Draft 2026-10-13: Veterans, cities and tech gain; press, consumers and students object. Rebalanced 2026-10-13 (draft): party-tier organizations now follow the player's party lean (Balance tab)."
+    "note": "Draft 2026-10-13: Veterans, cities, and tech gain; press, consumers, and students object. Rebalanced 2026-10-13 (draft): party-tier organizations now follow the player's party lean (Balance tab)."
   },
   {
     "law_id": "LW99",
@@ -3653,7 +3653,7 @@
     "staff_loyalty": null,
     "staff_loyalty_who": null,
     "bar_effects": null,
-    "note": "Draft 2026-10-13: Taxpayers and business gain; mayors, neighborhoods and rural towns lose. Rebalanced 2026-10-13 (draft): party-tier organizations now follow the player's party lean (Balance tab)."
+    "note": "Draft 2026-10-13: Taxpayers and business gain; mayors, neighborhoods, and rural towns lose. Rebalanced 2026-10-13 (draft): party-tier organizations now follow the player's party lean (Balance tab)."
   },
   {
     "law_id": "LW101",
@@ -3729,7 +3729,7 @@
     "staff_loyalty": null,
     "staff_loyalty_who": null,
     "bar_effects": null,
-    "note": "Draft 2026-10-13: Students, press and voters gain; Members of Parliament lose control. Rebalanced 2026-10-13 (draft): party-tier organizations now follow the player's party lean (Balance tab)."
+    "note": "Draft 2026-10-13: Students, press, and voters gain; Members of Parliament lose control. Rebalanced 2026-10-13 (draft): party-tier organizations now follow the player's party lean (Balance tab)."
   },
   {
     "law_id": "LW103",
@@ -3809,7 +3809,7 @@
     "staff_loyalty": null,
     "staff_loyalty_who": null,
     "bar_effects": null,
-    "note": "Draft 2026-12-14: Harbors, shops and shoppers gain; mayors, neighborhoods and care services lose the revenue."
+    "note": "Draft 2026-12-14: Harbors, shops, and shoppers gain; mayors, neighborhoods, and care services lose the revenue."
   },
   {
     "law_id": "LW105",
@@ -3893,7 +3893,7 @@
     "staff_loyalty": null,
     "staff_loyalty_who": null,
     "bar_effects": null,
-    "note": "Draft 2026-12-14: Media, consumers and innovators gain; taxpayers and unions carry the cost."
+    "note": "Draft 2026-12-14: Media, consumers, and innovators gain; taxpayers and unions carry the cost."
   },
   {
     "law_id": "LW107",
@@ -3977,7 +3977,7 @@
     "staff_loyalty": null,
     "staff_loyalty_who": null,
     "bar_effects": null,
-    "note": "Draft 2026-12-14: Chambers, innovators, taxpayers and rural revitalization gain; mayors, small businesses and unions carry the cost."
+    "note": "Draft 2026-12-14: Chambers, innovators, taxpayers, and rural revitalization gain; mayors, small businesses, and unions carry the cost."
   },
   {
     "law_id": "LW109",
@@ -4023,7 +4023,7 @@
     "staff_loyalty": null,
     "staff_loyalty_who": null,
     "bar_effects": null,
-    "note": "Draft 2026-12-14: reformers disappointed, mayors, small haulers and unions relieved."
+    "note": "Draft 2026-12-14: reformers disappointed, mayors, small haulers, and unions relieved."
   },
   {
     "law_id": "LW110",
@@ -4065,7 +4065,7 @@
     "staff_loyalty": null,
     "staff_loyalty_who": null,
     "bar_effects": null,
-    "note": "Draft 2026-12-14: Traditional-values groups and neighborhood associations gain; taxpayers, unions, students and mayors carry the cost."
+    "note": "Draft 2026-12-14: Traditional-values groups and neighborhood associations gain; taxpayers, unions, students, and mayors carry the cost."
   },
   {
     "law_id": "LW111",
@@ -4107,7 +4107,7 @@
     "staff_loyalty": null,
     "staff_loyalty_who": null,
     "bar_effects": null,
-    "note": "Draft 2026-12-14: traditionalists disappointed; taxpayers, unions, students and mayors relieved."
+    "note": "Draft 2026-12-14: traditionalists disappointed; taxpayers, unions, students, and mayors relieved."
   },
   {
     "law_id": "LW112",
@@ -4153,7 +4153,7 @@
     "staff_loyalty": null,
     "staff_loyalty_who": null,
     "bar_effects": null,
-    "note": "Draft 2026-12-14: no segment codes in Effects (not compatible with the code). The SG03 -5 and SG04 +5 asks are dropped from the data and held as README question 2. Political Capital +3 is XP; campaign fund +500000 yen in its own column. Renters, urban groups and builders gain; mayors, shop owners and families lose."
+    "note": "Draft 2026-12-14: no segment codes in Effects (not compatible with the code). The SG03 -5 and SG04 +5 asks are dropped from the data and held as README question 2. Political Capital +3 is XP; campaign fund +500000 yen in its own column. Renters, urban groups, and builders gain; mayors, shop owners, and families lose."
   },
   {
     "law_id": "LW113",
@@ -4233,7 +4233,7 @@
     "staff_loyalty": null,
     "staff_loyalty_who": null,
     "bar_effects": null,
-    "note": "Draft 2026-12-15: Chamber of Commerce and Innovation Society gain; the Artisans Guild loses 2. The Labor Federation takes the atypical -15 hit your answer asked for, and the level's intro cues, questions, transitions and floor lines telegraph it. No segment codes. XP 3 and the blank Campaign fund are my drafts."
+    "note": "Draft 2026-12-15: Chamber of Commerce and Innovation Society gain; the Artisans Guild loses 2. The Labor Federation takes the atypical -15 hit your answer asked for, and the level's intro cues, questions, transitions, and floor lines telegraph it. No segment codes. XP 3 and the blank Campaign fund are my drafts."
   },
   {
     "law_id": "LW115",
@@ -5120,7 +5120,7 @@
     "staff_loyalty": null,
     "staff_loyalty_who": null,
     "bar_effects": null,
-    "note": "Draft 2026-12-16 (Claude, for Cameron): farm, fishing and traditionalist groups gain a safeguard; trade groups object."
+    "note": "Draft 2026-12-16 (Claude, for Cameron): farm, fishing, and traditionalist groups gain a safeguard; trade groups object."
   },
   {
     "law_id": "LW137",
@@ -5213,7 +5213,7 @@
         "delta": 2
       }
     ],
-    "note": "Draft 2026-12-16 (Claude, for Cameron): trade and finance groups gain; farm, fishing and traditionalist groups lose."
+    "note": "Draft 2026-12-16 (Claude, for Cameron): trade and finance groups gain; farm, fishing, and traditionalist groups lose."
   },
   {
     "law_id": "LW139",
@@ -5379,7 +5379,7 @@
         "delta": 3
       }
     ],
-    "note": "Draft 26.12.21: merchants, shoppers and port towns gain; labor and traditionalists lose standing. Numbers are Cameron's."
+    "note": "Draft 26.12.21: merchants, shoppers, and port towns gain; labor and traditionalists lose standing. Numbers are Cameron's."
   },
   {
     "law_id": "LW143",
@@ -5460,7 +5460,7 @@
     "staff_loyalty": null,
     "staff_loyalty_who": null,
     "bar_effects": null,
-    "note": "Draft 26.12.23: Village clinics, rural families and care workers are pleased, while consumer advocates and taxpayer groups fear thin staffing and a hidden equipment bill."
+    "note": "Draft 26.12.23: Village clinics, rural families, and care workers are pleased, while consumer advocates and taxpayer groups fear thin staffing and a hidden equipment bill."
   },
   {
     "law_id": "LW145",
@@ -5498,7 +5498,7 @@
     "staff_loyalty": null,
     "staff_loyalty_who": null,
     "bar_effects": null,
-    "note": "Draft 26.12.23: Consumer advocates and taxpayer groups are relieved, while rural families, village clinics and care workers are let down."
+    "note": "Draft 26.12.23: Consumer advocates and taxpayer groups are relieved, while rural families, village clinics, and care workers are let down."
   },
   {
     "law_id": "LW146",
@@ -5621,7 +5621,7 @@
     "staff_loyalty": null,
     "staff_loyalty_who": null,
     "bar_effects": null,
-    "note": "Draft 26.12.23: Labor, care and small-inn groups are pleased, while employer and taxpayer groups worry about the premium."
+    "note": "Draft 26.12.23: Labor, care, and small-inn groups are pleased, while employer and taxpayer groups worry about the premium."
   },
   {
     "law_id": "LW149",
@@ -5659,7 +5659,7 @@
     "staff_loyalty": null,
     "staff_loyalty_who": null,
     "bar_effects": null,
-    "note": "Draft 26.12.23: Labor, care and small-inn groups are let down, while employer and taxpayer groups welcome the relief."
+    "note": "Draft 26.12.23: Labor, care, and small-inn groups are let down, while employer and taxpayer groups welcome the relief."
   },
   {
     "law_id": "LW150",
@@ -5697,7 +5697,7 @@
     "staff_loyalty": null,
     "staff_loyalty_who": null,
     "bar_effects": null,
-    "note": "Draft 26.12.23: Hospital cleaners, families and care advocates are pleased, while contractors and taxpayer groups warn about the cost."
+    "note": "Draft 26.12.23: Hospital cleaners, families, and care advocates are pleased, while contractors and taxpayer groups warn about the cost."
   },
   {
     "law_id": "LW151",
@@ -5794,7 +5794,7 @@
         "delta": -5
       }
     ],
-    "note": "Draft 2026-12-24: Growers, labor and the Ainu organizations are pleased, while traders, lenders and veterans who value the tie with Japan are let down."
+    "note": "Draft 2026-12-24: Growers, labor, and the Ainu organizations are pleased, while traders, lenders, and veterans who value the tie with Japan are let down."
   },
   {
     "law_id": "LW153",
@@ -5853,7 +5853,7 @@
         "delta": 2
       }
     ],
-    "note": "Draft 2026-12-24: Traders, lenders and veterans are relieved, while growers, labor and the Ainu organizations wanted more distance."
+    "note": "Draft 2026-12-24: Traders, lenders, and veterans are relieved, while growers, labor, and the Ainu organizations wanted more distance."
   },
   {
     "law_id": "LW154",
@@ -5908,7 +5908,7 @@
         "delta": 5
       }
     ],
-    "note": "Draft 2026-12-24: Traders, traditionalists, veterans and the fisheries are pleased, while the Ainu organizations and growers fear Yezo is being edited away."
+    "note": "Draft 2026-12-24: Traders, traditionalists, veterans, and the fisheries are pleased, while the Ainu organizations and growers fear Yezo is being edited away."
   },
   {
     "law_id": "LW155",
@@ -5963,7 +5963,7 @@
         "delta": -2
       }
     ],
-    "note": "Draft 2026-12-24: The Ainu organizations and growers are relieved, while traders, traditionalists and veterans are let down."
+    "note": "Draft 2026-12-24: The Ainu organizations and growers are relieved, while traders, traditionalists, and veterans are let down."
   },
   {
     "law_id": "LW156",
