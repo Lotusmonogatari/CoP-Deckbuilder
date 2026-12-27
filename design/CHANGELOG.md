@@ -5008,3 +5008,14 @@ The other five cities of "City looks abroad", built like Tokyo: the same facts, 
 - Cameron opened the project in Godot 4.8. One script used only for testing (`audit/tests/staff_rubric_run.gd`) did not parse; it does now. All 1,011 scripts now load in 4.8. (Our checks run in 4.5.1, where four files of the GUT test add-on do not load; the game does not use them.)
 - The full gate found LV273's XP bonus at 15 where the rule for Tier 1 levels gives 14 (fixed), the economy tables out of date (refreshed), and a test that still expected long arena names to be cut (they scroll since 2026-12-26; the test asks for that now).
 - Clearer names for 62 arenas are proposed in `design/review/ARENA_NAMES_2026-12-27.md`; nothing is changed yet.
+
+## Arena names say what and where (2026-12-27, Cameron)
+
+Cameron found the drafts too generic ("the town", "the lake") and asked for names that are specific.
+
+- **Town halls** are "Town Hall on <the subject>, <the place>". The place is a real one that the topic is about ("Rokkasho Village Office"), or one in the player's own district from the Places tab ("Port of Wakkanai" for one protagonist, "Ishikari Bay New Port" for another). `{place:harbor}` in a Stages name does this; `DataDB` fills it and the exporter checks that every protagonist has that kind of place.
+- **Every other arena** names its subject in full. "Study Session on", "Policy Study Session on" and "Policy Study on" are all "Policy Study on".
+- **His rulings:** the casino (LV187) has several lakeside candidates with Lake Utonai in Tomakomai leading, also in BI25; carbon storage (LV186) is under Yezo's harbors, the player's own among them; the congestion toll (LV165) is for Chūō Ward in Sapporo and the streets around Aomori Station.
+- **Reserves:** "held primarily in dollars" replaces his ruling of December 24. Eleven spoken lines that said "only", "none" or "the whole reserve" follow it.
+- **Fabricator** replaces "plant" in 12 written texts about semiconductors.
+- **Political changes:** models and dependencies are outlined in `design/proposals/POLITICAL_CHANGES_2026-12-27.md` (proposal only).

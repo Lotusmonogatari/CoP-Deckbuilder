@@ -836,6 +836,18 @@ func _fill_place_tokens() -> void:
 					else:
 						continue
 				row[field] = PlaceTokens.fill(str(_place_templates[key]), names, town, str(row.get(entry[1], "")))
+	_fill_arena_names(names, town)
+
+
+## An arena's name may end with a place in the player's own district ("Town Hall on Harbor Dredging, Port of Wakkanai"; 2026-12-27, Cameron).
+func _fill_arena_names(names: Dictionary, town: String) -> void:
+	var titles := PlaceTokens.title_names(names)
+	for stage: Dictionary in stages:
+		var id := str(stage.get("stage_id", ""))
+		if not _place_templates.has(id) and str(stage.get("name_en", "")).contains("{place:"):
+			_place_templates[id] = str(stage["name_en"])
+		if _place_templates.has(id):
+			stage["name_en"] = PlaceTokens.fill(str(_place_templates[id]), titles, town, id)
 
 
 ## The place types this protagonist's district has (the Places tab), for Needs Place.

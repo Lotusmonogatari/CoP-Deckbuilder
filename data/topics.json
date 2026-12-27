@@ -260,8 +260,8 @@
   },
   {
     "topic_id": "TP08",
-    "name": "Port Expansion Beside a Coastal Town",
-    "description": "Whether to expand the commercial port next to a coastal town, or to protect the town's coastline and fishing from industrial growth.",
+    "name": "Commercial Port Expansion Beside Coastal Towns",
+    "description": "Whether to expand commercial ports next to coastal towns, or to protect the towns' coastline and fishing from industrial growth.",
     "room": "Hearing",
     "stakeholders_override": "BO05+; BO04+; BO07-; BO06-",
     "case_for": "A bigger port brings ships, trade and jobs that the whole region needs.",
@@ -852,8 +852,8 @@
   },
   {
     "topic_id": "TP24",
-    "name": "A Toll to Drive in the Metro Core",
-    "description": "Whether drivers should pay a toll to enter the busiest part of the metro core.",
+    "name": "A Toll to Drive in Central Sapporo and Aomori",
+    "description": "Whether drivers should pay a toll to enter Chūō Ward in Sapporo and the streets around Aomori Station in Aomori City.",
     "room": "Hearing",
     "stakeholders_override": "BO14+; BO27+; BO25-; BO05-",
     "case_for": "A toll clears the roads, speeds buses and pays for transit.",
@@ -1629,8 +1629,8 @@
   },
   {
     "topic_id": "TP45",
-    "name": "Carbon Storage Under the Harbor",
-    "description": "Whether carbon dioxide from industry should be stored in rock under the harbor.",
+    "name": "Carbon Storage Under Yezo's Harbors",
+    "description": "Whether carbon dioxide from industry should be stored in rock under Yezo's harbors.",
     "room": "Policy study",
     "stakeholders_override": "BO16+; BO05+; BO07-; BO06-",
     "case_for": "Storage keeps industry running and cuts emissions, and the rock under the harbor is suited to it.",
@@ -1666,8 +1666,8 @@
   },
   {
     "topic_id": "TP46",
-    "name": "A Casino Resort by the Lake",
-    "description": "Whether a casino resort should be allowed on the shore of the lake.",
+    "name": "A Casino Resort at Lake Utonai",
+    "description": "Whether a casino resort should be allowed on a lake shore. Several lakes have been proposed, and Lake Utonai in Tomakomai leads the list.",
     "room": "Town hall",
     "stakeholders_override": "BO05+; BO25+; BO06-; BO19-",
     "case_for": "A resort brings visitors, jobs and tax revenue to a lakeside town in decline.",
@@ -2632,9 +2632,9 @@
     "description": "Whether Yezo's chip makers should join a supply pact with the USA, gaining American design software and tools for advanced fabrication in return for refusing to sell advanced chips and equipment to China.",
     "room": "Policy study",
     "stakeholders_override": "BO16+; BO05+; BO24+; BO09-; BO23-",
-    "case_for": "No plant in Yezo can make advanced chips without tools that the USA controls, and a pact would make a yearly permission a standing right.",
+    "case_for": "No fabricator in Yezo can make advanced chips without tools that the USA controls, and a pact would make a yearly permission a standing right.",
     "case_against": "The pact would close Yezo's largest neighboring market to its own factories and place Yezo inside a rivalry between the USA and China that it did not choose.",
-    "who_gains": "Fabrication plants, engineers, universities and lenders who need certainty about tools.",
+    "who_gains": "Semiconductor fabricators, engineers, universities and lenders who need certainty about tools.",
     "who_pays": "Suppliers with customers in China, and workers on the lines that serve them.",
     "positions": [
       {
@@ -2962,13 +2962,13 @@
   {
     "topic_id": "TP104",
     "name": "Selling Everyday Chips to China",
-    "description": "Whether Yezo's plants should go on selling ordinary chips for cars, meters and washing machines to China, while the USA presses its partners to stop, or should withdraw from that market.",
+    "description": "Whether Yezo's semiconductor fabricators should go on selling ordinary chips for cars, meters and washing machines to China, while the USA presses its partners to stop, or should withdraw from that market.",
     "room": "Press conference",
     "stakeholders_override": "BO05+; BO09+; BO24+; BO22-; BO16-",
     "case_for": "An ordinary chip in a washing machine threatens nobody, and the lines in Chitose and Tomakomai run on orders from China.",
     "case_against": "Ordinary chips also guide drones and radios, and Yezo risks losing American tools for the sake of its lowest-priced product.",
-    "who_gains": "Workers on the older lines, freight firms and lenders who financed the plants.",
-    "who_pays": "Plants that depend on American tools, and forces that worry about where the chips go.",
+    "who_gains": "Workers on the older lines, freight firms and lenders who financed the fabricators.",
+    "who_pays": "Fabricators that depend on American tools, and forces that worry about where the chips go.",
     "positions": [
       {
         "party_id": "PT01",

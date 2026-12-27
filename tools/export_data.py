@@ -4845,6 +4845,12 @@ def check_places(data, report):
                 for pid in who:
                     if kind not in have.get(pid, set()):
                         report.error(f"Levels {level.get('level_id')}", f"Level Purpose uses {{place:{kind}}} but {pid} has no '{kind}' in the Places tab")
+    # An arena's name may end with a place in the player's district (2026-12-27): any protagonist may play it, so each needs that type.
+    for stage in data.get("stages", []):
+        for kind in {m for m in PLACE_TOKEN.findall(str(stage.get("name_en") or ""))}:
+            lacking = sorted(str(pid) for pid in pids if kind not in have.get(pid, set()))
+            if lacking:
+                report.error(f"Stages {stage.get('stage_id')}", f"its name uses {{place:{kind}}} but {', '.join(lacking)} has no '{kind}' in the Places tab")
     for event in data.get("events", []):
         eid = event.get("event_id")
         texts = [str(event.get("title") or ""), str(event.get("flavor") or "")]

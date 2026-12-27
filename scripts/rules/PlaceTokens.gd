@@ -24,6 +24,17 @@ static func names_by_type(places: Array, protagonist_id: String) -> Dictionary:
 	return found
 
 
+## The same names as a title writes them: no "the" in front, a capital first, and no explanation after a comma
+## ("Tarumae Onsen, at the Tarumae Foothill Baths" is "Tarumae Onsen").
+static func title_names(names: Dictionary) -> Dictionary:
+	var found := {}
+	for kind: String in names:
+		found[kind] = (names[kind] as Array).map(func(name: String) -> String:
+			var short := name.get_slice(",", 0).trim_prefix("The ").trim_prefix("the ")
+			return short.left(1).to_upper() + short.substr(1))
+	return found
+
+
 ## The place types a text asks for, each once.
 static func types_in(text: String) -> Array[String]:
 	var found: Array[String] = []

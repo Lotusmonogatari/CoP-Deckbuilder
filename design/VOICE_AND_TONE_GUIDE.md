@@ -316,6 +316,8 @@ Status: paused at Cameron’s direction. Full spec in generic-floor-debate-spec.
 
 # 10. To do at the next check (Cameron, 2026-12-26)
 
+**Done on 2026-12-27.** The rule since then: a town hall is "Town Hall on <the subject>, <the place>", with a real place or a place in the player's own district (`{place:harbor}` and the other kinds in the Places tab). Every other arena names its subject in full, and its country when there is one. Never "the town", "the lake" or "the harbor". All names: `design/review/ARENA_NAMES_2026-12-27.md`. What follows is the list as it stood before.
+
 **Arena names cut too short.** Cameron asked for a review of names that make no sense to a player who has not read the topic, such as "Town Hall on the Plant" (now "Town Hall on the Semiconductor Fabricator"). A name should say what it is about by itself. First candidates, not changed:
 
 | Gauntlet | Name now | Why it is on the list |

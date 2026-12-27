@@ -106,6 +106,18 @@ func test_aomori_block_3_names_misawa_tohoku_and_shichinohe() -> void:
 	assert_true((names["town_hall"] as Array).has("Tohoku Town Office"))
 
 
+## An arena's name ends with a place in the player's own district (2026-12-27, Cameron), written as a title.
+func test_arena_names_carry_a_place_of_the_players_district() -> void:
+	assert_eq(PlaceTokens.title_names({"a": ["The Soya Hills", "the west harbor", "Old Baths, at the shore"]}), {"a": ["Soya Hills", "West harbor", "Old Baths"]})
+	var seen := {}
+	for pid: String in ["PC01", "PC02", "PC03", "PC04"]:
+		DataDB.use_protagonist(pid)
+		for stage: Dictionary in DataDB.stages:
+			assert_false(str(stage["name_en"]).contains("{"), "%s for %s" % [stage["stage_id"], pid])
+		seen[str(DataDB.get_stage("ST568")["name_en"])] = true
+	assert_eq(seen.size(), 4, "each protagonist's own harbor")
+
+
 func test_a_name_starting_with_the_is_lower_cased_mid_sentence_only() -> void:
 	var names := {"mountain": ["The Soya Hills"]}
 	assert_eq(PlaceTokens.fill("The wind blows at {place:mountain} today.", names, "", "k"), "The wind blows at the Soya Hills today.")
