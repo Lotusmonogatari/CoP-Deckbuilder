@@ -1,6 +1,6 @@
 # Arena names: what changed (2026-12-27)
 
-Asked for by Cameron: no generic "the town" or "the lake". **These names are in the game as drafts.** Change any of them in the Stages tab, column B.
+Asked for by Cameron: no generic "the town" or "the lake". **Approved by Cameron on 2026-12-27.** Change any of them in the Stages tab, column B.
 
 ## The rule
 
