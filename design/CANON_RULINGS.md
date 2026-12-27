@@ -495,3 +495,14 @@ These replace the older note in section 1 that no minister changes after October
 | The old Liberal Party | Tama Tsujikonō led it before it merged with the Frontier Party; Tae-jun Jung was a member |
 | Yezo Vitality | New and of a different type: a more modernist, progressive party, not a copy of the Five Point Independents |
 | How seats are won | Single-member districts, then a proportional allotment to match the nationwide party vote. Capping how far each party can grow can make sense in that system (LD21: 57 district seats, 34 proportional, 10 Ainu quota) |
+
+## 32. Yezo in October 2018 (Cameron, 2026-12-27)
+
+| Subject | Ruling |
+|---|---|
+| The CPTPP | **Signed in March 2018, not ratified.** The amendment (BI51) lets the Prime Minister decline to *ratify* if Australia ratifies first |
+| The Iburi earthquake | **September 2018.** An ongoing political issue in Tomakomai and Sapporo; the story for Haru Yashi and Arata Ran waits in `design/STORY_BEATS_PENDING.md` |
+| Port leases | The four leases held by firms controlled from China are for single berths or yards. Running a whole terminal, for up to thirty years, is what the Foreign Port Operator Lease Act (BI64) would allow |
+| The compendium's Library pages (LD340 to LD368) | All are found by overhearing a line; none is open from the start. Their text is still a draft |
+
+**Open:** what the Coast Guard may do with a foreign boat at sea. The pages speak only of ships in port. Whether Rokkasho ran over its budget is left out.

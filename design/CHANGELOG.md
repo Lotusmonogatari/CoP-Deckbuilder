@@ -5039,3 +5039,10 @@ The smallest version that shows it, for test builds only. A fifth test start, "N
 - **The Oxford comma** is a rule for all content (voice guide section 2, information standards). `tools/voice_audit.py` has a new code, OXFORD, for floor, whip, and card lines. Older lines are not changed yet.
 - **Story beats** wait in `design/STORY_BEATS_PENDING.md`: the change of government and the parties, and six more from Cameron. None is in the game.
 - **Elections:** the rule for how votes follow a party's seats goes to `main` with the "New Assembly" test start. An election in a normal game still moves no party's seats.
+
+## Yezo in October 2018: 29 Library pages (2026-12-27, Cameron)
+
+- **LD340 to LD368** say how Yezo stood before the new Assembly's first vote, subject by subject. Each opens when the player overhears its line (VL3517 to VL3545, drafts). Corrected on the way in: three hundred nets, reserves held primarily in US dollars, fabricators, no word on carbon storage, and Cameron's rulings on the earthquake and the port leases.
+- **The CPTPP is signed and not ratified.** Eleven lines that spoke of declining to sign now speak of ratifying (BI51, LD314, EV728 and one choice, five news lines, VL2514, and one vote cue).
+- **The Iburi earthquake was in September 2018.** The news line that said "years since the quake" is reworded.
+- **The card panel** was checked in the game's own fight engine: `design/review/HELD_DOCUMENTS_2026-12-27.md`. No card has changed.

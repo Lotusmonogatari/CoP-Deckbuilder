@@ -1,6 +1,6 @@
 # The held documents, examined (2026-12-27)
 
-Five files Cameron set aside until the merge: the Yezo compendium (one workbook and two copies of its text) and the card panel (a report and its workbook). **Nothing from them is in the game.**
+Five files Cameron set aside until the merge: the Yezo compendium (one workbook and two copies of its text) and the card panel (a report and its workbook). **Update, the same day:** Cameron ruled on the trade pact, the earthquake, the port leases, and how players find the pages (`design/CANON_RULINGS.md` section 32), and the 29 pages are in the workbook with the changes below. Nothing from the card panel is in the game.
 
 ## 1. The compendium: Yezo in October 2018
 
