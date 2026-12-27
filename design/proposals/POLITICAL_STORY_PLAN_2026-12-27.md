@@ -191,3 +191,22 @@ If the other 13 people (all but Yezo Vitality's five and the Five Point Independ
 ### Yezo Vitality's opinions
 
 No party in the data is like it, so nothing can be borrowed: 98 bills and 114 topics need a side of their own. Claude can draft all 212 from a short profile by Cameron.
+
+## 9. Vote rules measured on the full 2021 change (2026-12-27)
+
+Nine parties: the Heritage split (6, 4 and 4), three members crossing from Keizaijiyuutou to the Frontier Party, Yezo Vitality, every party swayable by at least one seat, then 1,000 made-up elections of 12 changed seats inside the draft caps. The arithmetic was checked against the game's vote engine on the six-party test. Yezo Vitality's sides are drawn at random, as it has no opinions yet. Middle result, with nine elections in ten inside the brackets.
+
+| Rule | Bills that change sides | Pass if the player does nothing (35 today) | A Frontier Party player can decide (61 today) | Bills whose result depends on who wins |
+|---|---|---|---|---|
+| In proportion, no limit | 16 (11 to 20) | 46 (42 to 51) | 68 (62 to 74) | 36 |
+| **Cameron's steps for new seats, lost seats in proportion, no limit** | 18 (13 to 23) | 49 (43 to 55) | 68 (60 to 75) | 37 |
+| 10% limit on abstentions, Cameron's rule only | 26 (21 to 31) | 59 (54 to 64) | 72 (62 to 78) | 39 |
+| 10% limit, proportions only | 28 (23 to 32) | 61 (57 to 66) | 74 (68 to 80) | 28 |
+| 10% limit, both rules | 27 (22 to 31) | 61 (56 to 65) | 72 (66 to 78) | 27 |
+| 25% limit, both rules | 21 (16 to 25) | 54 (48 to 58) | 70 (63 to 77) | 30 |
+
+"Depends on who wins": the bill passes by itself in more than one election in ten and fails in more than one in ten.
+
+- **The new parties alone**, before any seat changes hands, move 14 bills and lift the bills that pass alone from 35 to 47.
+- **Swaying small parties matters.** With today's resistance for the three small new parties, a Frontier Party player can decide 61 bills; with at least one seat each, 72.
+- **Twenty changed seats** with shared candidates give almost the same picture (20 bills change sides under Cameron's steps, 14 to 26).
