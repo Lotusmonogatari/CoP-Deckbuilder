@@ -40,6 +40,7 @@
 | Foreign fishing boats | **Chinese boats may be named outright**, and opponents sometimes say "shadow fleet" (Cameron, 2026-12-14). | BI53's Floor Debate and transition lines use it (the uni act's worry about foreign boats landing cheap uni). |
 | Capitol | In Sapporo; never placed more exactly. | |
 | Armed forces | A regular conventional military under the Ministry of War: Army, Navy and Air Force, plus the Coast Guard. Yezo has no American-mandated pacifism. | |
+| Misawa | **Both US forces and Yezo's own Air Force are at Misawa** (Cameron, 2026-12-28). | A veterans' group there may speak for Yezo's Air Force. |
 | Foreign forces | US forces are stationed in Yezo (for example Misawa). BI19 adds consultations and exercises with **no new** permanent bases. | BI19's description, Case For and "Flipped to Pass" cue say "no new permanent bases", "without adding permanent bases" and "hosting more bases" (Batch Q). Stage Questions S11 and S2585 and the Base Burden theme already assume bases exist. |
 
 ## 4. Economy

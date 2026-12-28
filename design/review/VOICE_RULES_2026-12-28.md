@@ -2,7 +2,7 @@
 
 *2026-12-28, for Cameron. Nothing in the game has changed. The scenes themselves are in `VOICE_PILOT_2026-12-28_v3.md`.*
 
-> **Update, the same day.** Cameron ruled on rules 1 to 4 (section 2, last column). `VOICE_PILOT_2026-12-28_v4.md` applies them and replaces version 3. Rules 5 and 6 are still open.
+> **Update, the same day.** Cameron ruled on rules 1 to 4 (section 2, last column). `VOICE_PILOT_2026-12-28_v4.md` applies them and replaces version 3. Rules 5 and 6 followed later that day, so none is open.
 
 ## Executive summary
 
@@ -49,8 +49,8 @@ I will ask these as popups. This table is the record.
 | **2** | **Humor in results** | Keep your ruling: setups only. A funny *event* may stay if it is what happened, such as the two neighbors waiting with their shovels (EV903 A). A funny *remark* at the end may not. | The second pass wants to loosen your ruling. This is the narrow version. | **As recommended**: only if it is what happened |
 | **3** | **Length** | 45 to 70 words for ordinary results, 70 to 100 for Decision! scenes, and 25 to 45 for declining. **No special cap** for quiet choices, but no padding either. | "Carry a box" would have to lose a quarter of its words. | **His earlier answer stands**: a scene, about 60 words |
 | **4** | **The 72 proposed names** | Wait. Use only names already in your workbook until you have marked the list. | They are canon, so they are yours to approve. | **Put all 72 into the new pilot for his decision** (version 4) |
-| **5** | **What comes next** | You mark version 3. Then I write six more scenes, each together with its follow-up. Wave 1 starts if no more than one of the six needs a rewrite. | I agree with the second pilot, but it teaches us nothing until version 3 has your marks. | Open |
-| **6** | **VQ475 D, "Press the city to restore daily pickup"** | Make it a promise: 2 hours within 48, for the Small Business Owners' Association. | It costs nothing today. You ruled on 2026.12.21 that a choice like this needs a cost. | Open |
+| **5** | **What comes next** | You mark version 3. Then I write six more scenes, each together with its follow-up. Wave 1 starts if no more than one of the six needs a rewrite. | I agree with the second pilot, but it teaches us nothing until version 3 has your marks. | **As recommended**: his marks, then six more scenes, then wave 1 |
+| **6** | **VQ475 D, "Press the city to restore daily pickup"** | Make it a promise: 2 hours within 48, for the Small Business Owners' Association. | It costs nothing today. You ruled on 2026.12.21 that a choice like this needs a cost. | **As recommended.** In the workbook since 2026.12.28 |
 
 ## 3. Rules I will follow unless you object
 

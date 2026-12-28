@@ -297,7 +297,7 @@ The story sits under the claim on the card. It tells what people say, never that
 - *Version 4:* Thank you. When the bins were emptied every day, people stopped to look in the windows. Now they hold their breath and walk faster, and I cannot blame them.
 - *Unchanged since version 1.*
 
-**If D becomes a promise (rule 6 in the rules document), the text when you keep it:**
+**D is now a promise in the workbook (your ruling): 2 hours within 48. The draft text when you keep it:**
 
 - *Draft:* You told the improvement club that you would press the city about the bins, and you spend two hours at the office that plans the pickup routes. Yui Sato brings two shopkeepers. The clerk explains the savings, and the shopkeepers ask the clerk to stand on their street at noon. The clerk comes, and the bins are emptied every day again.
 
@@ -333,7 +333,7 @@ The story sits under the claim on the card. It tells what people say, never that
 
 Each sentence shows the name at work. The sentences are samples, not scenes, and would be written again for a real event. "Anywhere" means that the group may appear in any district.
 
-**63 fit as they are, and 9 need a second look:**
+**64 fit as they are, and 8 need a second look.** (You ruled on 2026.12.28 that Yezo's own Air Force is at Misawa, too, so Misawa Flight Line Veterans now fits.)
 
 | Name | Why |
 |---|---|
@@ -342,7 +342,6 @@ Each sentence shows the name at work. The sentences are samples, not scenes, and
 | Tanabu Lantern Street Association | Three proposed names use "lantern." |
 | Northern Light Home Care | Close to each other, and to the Harbor Light train. |
 | Hillside Lamp Home Care | Close to each other, and to the Harbor Light train. |
-| Misawa Flight Line Veterans | **Your canon.** You ruled that US forces are at Misawa. Was Yezo's own Air Force there, too? |
 | Lantern Arcade Shopkeepers' Club | Three proposed names use "lantern." |
 | Station South Tenants' Circle | The game has no place by this name. |
 | Teine Towers Residents' Forum | The game has no place by this name. |
