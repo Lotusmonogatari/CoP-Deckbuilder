@@ -49,3 +49,20 @@ func test_a_blank_affiliation_resolves_to_nothing() -> void:
 func test_an_affiliation_with_no_matching_booster_resolves_to_nothing() -> void:
 	var opponent := {"affiliation": "BO99"}
 	assert_eq(OpponentDisplay.affiliation_name_for(opponent, [{"booster_id": "BO08", "name_en": "National Media"}]), "")
+
+
+func test_a_person_with_several_posts_shows_the_one_the_event_names() -> void:
+	GameState.start_new_run("PC02")
+	var checked := 0
+	for scene: Dictionary in DataDB.decision_scenes:
+		var event_id := str(scene.get("event_id", ""))
+		var named: Variant = RunScenes.get_event(GameState, event_id).get("speaker_title")
+		var speaker := RunScenes.event_speaker(GameState, event_id)
+		if named == null or not OpponentDisplay.holds_post(speaker, str(named)):
+			continue
+		checked += 1
+		assert_eq(str(RunScenes.event_speakers(GameState, event_id)[0]["title"]), str(named), event_id)
+	assert_gt(checked, 0, "the floor votes name the Speaker")
+	var post := Text.say("transition.floor_chair_post")
+	assert_true(DataDB.opponents.any(func(row: Dictionary) -> bool: return OpponentDisplay.holds_post(row, post)), "someone holds the post a floor vote shows")
+	assert_eq(OpponentDisplay.title_in({"title": null, "role": "Journalist"}, post), "Journalist")

@@ -334,12 +334,14 @@ static func event_speakers(gs: Node, event_id: String) -> Array:
 	if RunBrokenPromises.is_scene(get_event(gs, event_id)):
 		return RunBrokenPromises.speakers(gs)
 	var scene := decision_scene_of(gs, event_id)
+	var named: Variant = get_event(gs, event_id).get("speaker_title")
+	var post := "" if named == null else str(named)   # the post they speak from here, when they hold several
 	var out: Array = []
 	if scene.is_empty():
 		var lone := event_speaker(gs, event_id)
 		if not lone.is_empty():
 			out.append({"id": str(lone.get("opp_id", "")), "name": str(lone.get("name", "")),
-				"title": OpponentDisplay.title_for(lone), "face": "neutral"})
+				"title": OpponentDisplay.title_in(lone, post), "face": "neutral"})
 		return out
 	var ids := DecisionScenes.speaker_ids(scene)
 	# A whip scene with no Speaker is spoken by the whip the player's Party support picks (P15).
@@ -361,7 +363,7 @@ static func event_speakers(gs: Node, event_id: String) -> Array:
 		var staff := DataDB.get_staff(id) if kind == "staff" else {}
 		var visitor := DataDB.get_visitor(id) if kind == "visitor" else {}
 		var name := str(opponent.get("name", staff.get("name", visitor.get("name_en", ""))))
-		var title := OpponentDisplay.title_for(opponent) if not opponent.is_empty() \
+		var title := OpponentDisplay.title_in(opponent, post) if not opponent.is_empty() \
 			else str(staff.get("role", visitor.get("title", "")))
 		out.append({"id": id, "name": name, "title": title, "face": DecisionScenes.face(scene)})
 	return out

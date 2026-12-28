@@ -35,6 +35,19 @@ static func title_for(opponent: Dictionary) -> String:
 	return _first_part(opponent.get("role"))
 
 
+## The title an opponent holds in this context: `post` when it is one of their titles (Namu presides over a floor vote as the Speaker,
+## whatever title comes first: Cameron, 2026-12-28), else the usual first title.
+static func title_in(opponent: Dictionary, post: String) -> String:
+	return post if holds_post(opponent, post) else title_for(opponent)
+
+
+static func holds_post(opponent: Dictionary, post: String) -> bool:
+	var titles: Variant = opponent.get("title")
+	if titles == null or post.strip_edges().is_empty():
+		return false
+	return Array(str(titles).split(";")).any(func(part: String) -> bool: return part.strip_edges() == post)
+
+
 ## The party-leader title among an opponent's titles ("Leader of the Butsutou"),
 ## or "" when they do not lead a party (2026-11-02). title_for() shows only the
 ## first title, so a leader whose first post is a ministry or the Speakership

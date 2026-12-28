@@ -371,6 +371,9 @@ func _label_for(character_id: String) -> String:
 		var post := str(DataDB.get_opponent(character_id).get("title", ""))
 		return name if post.is_empty() else Text.say("battle.name_and_title", {"name": name, "title": post})
 	var leader_title := OpponentDisplay.party_leader_title(DataDB.get_opponent(character_id))
+	var chair := Text.say("transition.floor_chair_post")
+	if str(_stage.get("mode", "")) == "Vote" and OpponentDisplay.holds_post(DataDB.get_opponent(character_id), chair):
+		leader_title = chair   # before a floor vote the one who presides is the Speaker (Cameron, 2026-12-28)
 	return name if leader_title.is_empty() else Text.say("battle.name_and_title", {"name": name, "title": leader_title})
 
 

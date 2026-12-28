@@ -2895,6 +2895,7 @@
   "trade.reward_party_favor": "A party's favor (cost {cost})",
   "trade.reward_sentiment": "Better standing with them (cost {cost})",
   "trade.walk_away": "Walk away",
+  "transition.floor_chair_post": "Speaker of the National Assembly",
   "travel.after_line": "You will have {count} h left this week.",
   "travel.all_trips": "All trips",
   "travel.button": "To {place} · {count} h · {mode}",

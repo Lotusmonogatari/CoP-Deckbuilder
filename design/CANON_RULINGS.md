@@ -520,4 +520,4 @@ These replace the older note in section 1 that no minister changes after October
 
 ## 34. What the legislature is called (Cameron, 2026-12-28)
 
-The two approved terms are **Parliament** and **(the) National Assembly**. Never "the House" or "this House". The short form "the Assembly" (about 900 places) stays (Cameron, 2026-12-28).
+The two approved terms are **Parliament** and **(the) National Assembly**. Never "the House" or "this House". The short form "the Assembly" (about 900 places) stays (Cameron, 2026-12-28). **On the floor, Ichizaki Namu is "Speaker Namu"**: the Speaker leads the floor proceedings of Parliament, so a floor vote shows that post and not President of the National Assembly (Cameron, 2026-12-28).
