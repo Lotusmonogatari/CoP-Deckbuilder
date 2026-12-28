@@ -742,6 +742,8 @@ func _refresh_gaffe(state: BattleState) -> void:
 		plate.content_margin_top = 2
 		plate.content_margin_bottom = 2
 		_gaffe_label.add_theme_stylebox_override("normal", plate)
+	elif UiStyle.current() == UiStyles.WOODBLOCK:
+		_gaffe_label.add_theme_stylebox_override("normal", %GuardLabel.get_theme_stylebox("normal"))   # the same small card as Guard beside it
 	else:
 		_gaffe_label.remove_theme_stylebox_override("normal")
 
@@ -1191,6 +1193,7 @@ func _show_zoom_note(effect_text: String, cost: int) -> void:
 	var ink := UiStyle.colour("ink_on_paper", Color(0.17, 0.11, 0.07)) if living else (CityLook.colour("brief_ink") if CityLook.active() else UiStyle.plate_ink())
 	var style := StyleBoxFlat.new()
 	style.bg_color = fill
+	style.draw_center = UiStyle.current() != UiStyles.WOODBLOCK   # paper on paper was a white block (2026-12-28, Cameron)
 	style.set_corner_radius_all(14)
 	style.set_content_margin_all(16)
 	_zoom_note.add_theme_stylebox_override("panel", CityLook.frame_box(0, 12.0) if CityLook.active() else style)
@@ -1401,9 +1404,7 @@ func _count_of(list: Array, value: String) -> int:
 
 
 func _update_pick() -> void:
-	var prompt := Text.say("discard.prompt_one" if _pick_need == 1 else "discard.prompt_many",
-		{"count": _pick_need})
-	_pick_label.text = "%s %s" % [prompt, Text.say("discard.chosen", {"have": _picks.size(), "need": _pick_need})]
+	_pick_label.text = Text.say("discard.prompt_one" if _pick_need == 1 else "discard.prompt_many", {"have": _picks.size(), "need": _pick_need})
 	_pick_confirm.disabled = _picks.size() != _pick_need
 	_hand.set_picks(_pick_card_id, _picks)
 

@@ -46,6 +46,8 @@ static func plate_theme() -> Theme:
 		plate.content_margin_top = 4.0
 		plate.content_margin_bottom = 4.0
 		_plate_theme.set_stylebox("normal", "Label", plate)
+		if UiStyle.current() == UiStyles.WOODBLOCK:
+			TextHalo.dress(_plate_theme, "Label", UiStyle.plate_colour())   # paper on paper was a white block (2026-12-28, Cameron)
 		_plate_theme.set_color("font_color", "Label", UiStyle.plate_ink())
 	return _plate_theme
 
@@ -64,6 +66,8 @@ static func faint_plate_theme() -> Theme:
 		plate.content_margin_top = 4.0
 		plate.content_margin_bottom = 4.0
 		_faint_plate_theme.set_stylebox("normal", "Label", plate)
+		if UiStyle.current() == UiStyles.WOODBLOCK:
+			TextHalo.dress(_faint_plate_theme, "Label", UiStyle.plate_colour())
 		_faint_plate_theme.set_color("font_color", "Label", UiStyle.plate_ink())
 	return _faint_plate_theme
 

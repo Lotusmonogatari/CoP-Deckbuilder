@@ -46,12 +46,16 @@ static func level_trips(level: Dictionary) -> int:
 	return maxi(0, int(value)) if value != null else 0
 
 
-## The hours a level's built-in trips add at `mode` (0 for a level with none, or a mode the protagonist lacks).
-static func level_hours(level: Dictionary, balance: Dictionary, protagonist_id: String, mode: String) -> int:
-	var trips := level_trips(level)
-	if trips == 0:
-		return 0
-	return trips * maxi(0, hours(balance, protagonist_id, mode))
+## How many of a level's trips `mode` pays for with `held` tickets: as many as there are tickets, and the rail pass takes the rest
+## (2026-12-28, Cameron: a ticket the player holds can always be used).
+static func trips_covered(level: Dictionary, mode: String, held: int) -> int:
+	return level_trips(level) if mode == PASS else mini(level_trips(level), maxi(0, held))
+
+
+## The hours a level's built-in trips add when `mode` pays for `held` of them (0 for a level with none).
+static func level_hours(level: Dictionary, balance: Dictionary, protagonist_id: String, mode: String, held: int = 0) -> int:
+	var covered := trips_covered(level, mode, held)
+	return covered * maxi(0, hours(balance, protagonist_id, mode)) + (level_trips(level) - covered) * maxi(0, hours(balance, protagonist_id, PASS))
 
 
 ## Why a trip cannot be taken now: a REFUSE_ code, or "" when it can. `state`: in_level, weekend,

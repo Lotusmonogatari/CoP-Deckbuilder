@@ -18,7 +18,7 @@ const BLOCK_MAX := 150.0
 const RULER_WIDTH := 40.0
 const RAIL_WIDTH := 3.0
 const TILE_COLUMNS := 3
-const ORG_ICON := 26.0
+const ORG_ICON := 46.0
 
 
 # --- the fixed pieces ---------------------------------------------------------------------
@@ -183,8 +183,10 @@ static func _title_row(view: Dictionary, look: Dictionary) -> Control:
 	# A mixed level says its trips are in the hours (Information Standard 1; two offices, 2026-11-20).
 	var travel_hours := int(view.get("travel_hours", 0))
 	if travel_hours > 0:
-		var travel := _label(Text.say("briefing.travel_included", {"count": travel_hours,
-			"mode": TravelText.mode_name(str(view.get("travel_mode", ""))).to_lower()}),
+		var covered := int(view.get("travel_covered", 0))
+		var trips := int(view.get("travel_trips", 0))
+		var travel := _label(Text.say("briefing.travel_included" if covered >= trips else "briefing.travel_included_part", {"count": travel_hours,
+			"mode": TravelText.mode_name(str(view.get("travel_mode", ""))).to_lower(), "covered": covered, "trips": trips}),
 			LevelBriefingStyles.SIZE_SMALL + 1.0, muted, false)
 		travel.name = "TravelIncluded"
 		text.add_child(travel)
@@ -241,6 +243,10 @@ static func _travel_row(view: Dictionary, look: Dictionary, on_mode: Callable) -
 		button.focus_mode = Control.FOCUS_NONE
 		LevelBriefingStyles.dress_button(button, look, chosen, not button.disabled)
 		TravelText.dress_mode_icon(button, mode, LevelBriefingStyles.len_px(34.0))
+		# Picture over words: beside them, three to a row, the words were cut off (2026-12-28).
+		button.icon_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		button.vertical_icon_alignment = VERTICAL_ALIGNMENT_TOP
+		button.custom_minimum_size.y = LevelBriefingStyles.len_px(96.0)
 		if on_mode.is_valid():
 			button.pressed.connect(on_mode.bind(mode))
 		row.add_child(button)
@@ -426,29 +432,25 @@ static func _orgs_card(view: Dictionary, look: Dictionary) -> Control:
 		column.add_child(_label(LevelBriefingStyles.title_text(look, Text.say(str(part[0]))), LevelBriefingStyles.SIZE_HEADING, look["ink"], true))
 		for entry: Dictionary in part[1]:
 			column.add_child(_country_row(entry, look) if entry.has("values")
-				else _target_row(str(entry["id"]), int(entry["max"]), org_range(int(entry["min"]), int(entry["max"])), look))
+				else _target_row(str(entry["id"]), org_range(int(entry["min"]), int(entry["max"])), look))
 	return card
 
 
 ## A country: its icon and name, and one line for each thing that moves it ("If it passes: +2").
 static func _country_row(country: Dictionary, look: Dictionary) -> Control:
 	var lines := PackedStringArray()
-	var lowest := 0
-	var highest := 0
 	for value: Array in country["values"]:
 		lines.append(Text.say("briefing.bar_effect", {"when": str(value[0]), "change": "%+d" % int(value[1])}))
-		lowest = mini(lowest, int(value[1]))
-		highest = maxi(highest, int(value[1]))
-	# Up one way and down the other: neither green nor red.
-	return _target_row(str(country["id"]), 0 if lowest < 0 and highest > 0 else lowest + highest, "\n".join(lines), look)
+	return _target_row(str(country["id"]), "\n".join(lines), look)
 
 
-static func _target_row(id: String, tint: int, amount: String, look: Dictionary) -> Control:
+## Its picture, uncovered (the amount is written beside it), its name, and what it may gain or lose.
+static func _target_row(id: String, amount: String, look: Dictionary) -> Control:
 	var row := HBoxContainer.new()
 	row.name = "OrgRow_" + id
 	row.add_theme_constant_override("separation", int(LevelBriefingStyles.len_px(10.0)))
 	row.custom_minimum_size = Vector2(0, LevelBriefingStyles.len_px(30.0))
-	var icon := OrgChip.make(id, tint, false, LevelBriefingStyles.len_px(ORG_ICON), false)
+	var icon := OrgChip.make(id, 0, false, LevelBriefingStyles.len_px(ORG_ICON), false)
 	icon.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	row.add_child(icon)
 	var name := _label(OrgChip.name_of(id), LevelBriefingStyles.SIZE_BODY - 0.5, look["ink"], false)

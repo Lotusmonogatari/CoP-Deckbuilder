@@ -202,10 +202,7 @@ func _show_journalist(question: Dictionary, resting := NEUTRAL) -> void:
 	_last_asker = asker
 	_portrait.show()
 	_name_label.show()
-	var who := _named_with_title(asker)
-	var org := OpponentDisplay.affiliation_name_for(asker, DataDB.boosters)
-	_name_label.text = who if org.is_empty() else Text.say("battle.speaker_and_org",
-		{"who": who, "org": org})
+	_name_label.text = _named_with_title(asker)   # the title says who they speak for, so the organization is not repeated (Cameron, 2026-12-28)
 	LineFit.fit.call_deferred(_name_label, 2)   # two lines at most, as for an opponent (a long title shrinks the font)
 	# Asking a question is doing their job, not emoting at you.
 	_wear(str(asker.get("opp_id", "")), NEUTRAL)

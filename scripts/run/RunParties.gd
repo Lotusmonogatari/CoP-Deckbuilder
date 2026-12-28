@@ -50,6 +50,28 @@ static func party_opinion(gs: Node, party_id: String) -> int:
 	return int(party_opinion_detail(gs, party_id)["opinion"])
 
 
+## Every party's opinion of the player now, { party id: opinion }.
+static func opinions(gs: Node) -> Dictionary:
+	var now := {}
+	for party: Dictionary in DataDB.parties:
+		now[str(party["party_id"])] = party_opinion(gs, str(party["party_id"]))
+	return now
+
+
+## The parties whose opinion moved since the week began, [ { id, change } ], biggest gain first; the next week is counted from here. A save made
+## before this was recorded reports none the first time.
+static func settle_week(gs: Node) -> Array:
+	var now := opinions(gs)
+	var changes: Array = []
+	for id: String in now:
+		var change := int(now[id]) - int(gs.party_opinion_week.get(id, now[id]))
+		if change != 0:
+			changes.append({"id": id, "change": change})
+	changes.sort_custom(func(a: Dictionary, b: Dictionary) -> bool: return int(a["change"]) > int(b["change"]))
+	gs.party_opinion_week = now
+	return changes
+
+
 ## What every "Party support" rule reads for the player's own party (Option A,
 ## Cameron 2026-10-10): the blended opinion, so organisations matter. Stage
 ## rewards, votes and leans still add to the stored meta number. With no

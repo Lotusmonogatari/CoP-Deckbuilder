@@ -192,6 +192,9 @@ var last_segment_change: Dictionary = {}
 ## parties actually live in this dictionary.
 var party_standing: Dictionary = {}
 
+## How each party saw the player when this week began, { party id: opinion }: the new week's report shows what moved since (2026-12-28).
+var party_opinion_week: Dictionary = {}
+
 ## What the last Floor Vote did to those, e.g. { "Keizaijiyuutou": -3 }.
 var last_party_change: Dictionary = {}
 
@@ -741,6 +744,7 @@ func start_new_run(player_id: String, pressure: String = "standard") -> bool:
 	level_travel = {}
 	awaiting_new_game = false
 	run_is_live = true
+	party_opinion_week = RunParties.opinions(self)
 	grant_default_ui_style()
 	RunCodex._codex_start(self)
 	return true
@@ -775,7 +779,7 @@ const _SAVED_FIELDS := [
 	"owned_cosmetic_packages", "active_cosmetics",
 	"inventory", "item_uses", "shop_bought_this_level", "card_draw",
 	"pending_stage_bonuses", "pending_level_bonuses", "level_bonuses", "week_overtime", "exhausted",
-	"booster_standing", "segment_favorability", "party_standing", "staff_hired", "staff_extra", "staff_slot_buys", "staff_fired", "staff_loyalty", "staff_invested", "staff_weeks", "staff_quit", "staff_raise_pay", "staff_thanked", "staff_item_gifts", "staff_week_tasks", "staff_last_week", "staff_day_key", "staff_day_blocks_total", "staff_day_pool", "staff_day_plan", "staff_day_confirmed", "staff_day_delegated", "staff_full_days", "staff_week_work", "staff_week_bills", "staff_bill_leans", "staff_day_items", "staff_pool_mods", "staff_office_items", "staff_day_reasons", "staff_day_max", "staff_day_adds", "staff_day_shuffles", "staff_taste_known", "vote_read",
+	"booster_standing", "segment_favorability", "party_standing", "party_opinion_week", "staff_hired", "staff_extra", "staff_slot_buys", "staff_fired", "staff_loyalty", "staff_invested", "staff_weeks", "staff_quit", "staff_raise_pay", "staff_thanked", "staff_item_gifts", "staff_week_tasks", "staff_last_week", "staff_day_key", "staff_day_blocks_total", "staff_day_pool", "staff_day_plan", "staff_day_confirmed", "staff_day_delegated", "staff_full_days", "staff_week_work", "staff_week_bills", "staff_bill_leans", "staff_day_items", "staff_pool_mods", "staff_office_items", "staff_day_reasons", "staff_day_max", "staff_day_adds", "staff_day_shuffles", "staff_taste_known", "vote_read",
 	"levels_unlocked", "levels_completed_count", "level_last_completed_at", "levels_cleared", "level_cleared_units", "timed_bonuses", "modifier_expires", "last_decay_at", "booster_moved_in_period",
 	"staff_recruitment_tier", "funds_cap_bonus", "deck_size_bonus", "deck_expansions",
 	"town_hall_active", "steering_committee_active", "funding_frozen_active", "time_units", "calendar", "week_funds_earned", "dues_balance", "awareness", "awareness_streaks", "election_strength", "xp_earned_total", "campaign_fund", "campaign_capital", "venues_opened", "campaign_staff_hired", "campaign_staff_unlocked", "campaign_van_tier", "campaign_actions_week", "campaign_staff_weeks", "campaign_howto_seen", "campaign_banners_shown", "campaign_moments_week", "campaign_moment_open", "campaign_draw_day", "scene_cooldowns", "scene_colleagues", "campaign_challenges", "campaign_favors", "van_speech_done", "trims_done", "staff_mentored", "mentoring_uses", "pep_talk_uses", "staff_pepped", "rush_day", "suit_plays", "segment_debits", "decay_holds", "hold_streaks", "cap_calls_done", "awareness_paid_months", "funds_cap_petitions", "selection_results", "campaign_polls", "campaign_last_poll", "campaign_poll_parts", "campaign_poll_late", "campaign_office_opened_on", "rivals", "street", "election_results", "event_last_at", "event_fire_log", "discovered_levels", "dated_events_done", "decision_log", "pending_activations", "scene_runtime", "whip_picks", "whip_locks", "run_seed", "venue_days", "venue_heard_once", "venue_activity_log", "venue_activity_totals", "staff_activity_hours", "overheard_moves", "overheard_fired", "overheard_recent", "venue_choice_rolls", "codex_found", "room_files", "held_tips", "special_levels", "special_forced",
@@ -1545,7 +1549,8 @@ func go_home() -> Dictionary:
 	# Exhaustion: a week that ran over makes the next week's stages start with less energy; a week that did not clears it.
 	exhausted = week_overtime >= Levers.whole("exhaustion_overtime_hours")
 	week_overtime = 0
-	return {"date": RunCalendar.calendar_date_text(self), "exhausted": exhausted, "dues": dues, "awareness": awareness_lines, "staff": staff_report, "campaign": campaign_lines, "decay": decay_lines, "directive": directive_lines, "bars": bar_reports,
+	var party_changes := RunParties.settle_week(self)
+	return {"date": RunCalendar.calendar_date_text(self), "exhausted": exhausted, "dues": dues, "awareness": awareness_lines, "staff": staff_report, "campaign": campaign_lines, "decay": decay_lines, "directive": directive_lines, "bars": bar_reports, "parties": party_changes,
 		"awareness_standing": awareness_standing_report.duplicate(true)}
 
 

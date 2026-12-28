@@ -37,7 +37,8 @@ static func _country_or_party(target_id: String) -> Dictionary:
 
 
 ## A target's icon on its own, with no number (the Parties tab, the International page).
-static func picture(target_id: String, size: float) -> TextureRect:
+static func picture(target_id: String, wanted: float) -> TextureRect:
+	var size := IconSize.px(wanted)
 	var icon := TextureRect.new()
 	icon.name = "Icon_" + target_id
 	icon.texture = _texture(target_id)
@@ -82,8 +83,9 @@ static func _add_stand_in(icon: Control, target_id: String, size: float, place: 
 
 ## One chip. `delta` is the signed change; `preview` marks a pending one. `label` (2026-11-19) replaces
 ## the number with other text, in a smaller font so it fits: the level briefing's range ("0-3").
-static func make(target_id: String, delta: int, preview: bool = false, size: float = CHIP_SIZE,
+static func make(target_id: String, delta: int, preview: bool = false, wanted: float = CHIP_SIZE,
 		numbered: bool = true, detail: String = "", label: String = "") -> Button:
+	var size := IconSize.px(wanted)
 	var chip := Button.new()
 	chip.name = "OrgChip_%s" % target_id
 	chip.icon = _texture(target_id)
@@ -106,7 +108,8 @@ static func make(target_id: String, delta: int, preview: bool = false, size: flo
 
 ## A chip whose picture nothing covers (2026-12-28, Cameron): no fade over the icon, and the change under it in the look's own green or red.
 ## Tapping it still names the organization or party.
-static func clear(target_id: String, delta: int, size: float, look: Dictionary) -> VBoxContainer:
+## With `value`, where it now stands is written there too, "48 (-2)".
+static func clear(target_id: String, delta: int, size: float, look: Dictionary, value: int = -1) -> VBoxContainer:
 	var cell := VBoxContainer.new()
 	cell.name = "Clear_%s" % target_id
 	cell.set_meta("target_id", target_id)
@@ -116,9 +119,10 @@ static func clear(target_id: String, delta: int, size: float, look: Dictionary) 
 	cell.add_child(chip)
 	var mark := Label.new()
 	mark.name = "Change"
-	mark.text = "%+d" % delta
+	mark.text = "%+d" % delta if value < 0 else str(value) if delta == 0 else Text.say("chip.value_change", {"value": value, "change": "%+d" % delta})
 	mark.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	mark.add_theme_color_override("font_color", look["up"] if delta > 0 else look["down"])
+	if delta != 0:
+		mark.add_theme_color_override("font_color", look["up"] if delta > 0 else look["down"])
 	cell.add_child(mark)
 	return cell
 
@@ -210,8 +214,10 @@ static func _dress(chip: Button, delta: int, preview: bool, size: float, numbere
 	mark.add_theme_color_override("font_outline_color", Color.BLACK)
 	mark.add_theme_constant_override("outline_size", 8)
 	chip.add_child(mark)
-	if CityLook.active() and not preview:
-		# The theme's button is a wide lit pill in a city: its margins would squeeze the icon to nothing.
+	# With no number and no change to show, nothing lies over the picture (2026-12-28).
+	shade.visible = numbered or delta != 0
+	if not preview:
+		# The theme's button margins squeezed the icon to half its size (2026-12-28; in a city, to nothing).
 		var plain := StyleBoxFlat.new()
 		plain.bg_color = Color(0, 0, 0, 0)
 		plain.set_content_margin_all(4.0)

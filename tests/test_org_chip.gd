@@ -54,3 +54,17 @@ func test_every_country_and_party_has_a_chip_and_a_stand_in_until_it_is_drawn() 
 	var drawn := OrgChip.picture("BO05", 84.0)
 	add_child_autofree(drawn)
 	assert_false(drawn.has_node("StandIn"), "an organization keeps its own icon")
+
+
+func test_an_icon_is_never_smaller_than_the_smallest_and_follows_the_text_size() -> void:
+	assert_eq(IconSize.scaled(40.0, 96.0, 1.0), 96.0)
+	assert_eq(IconSize.scaled(120.0, 96.0, 1.0), 120.0)
+	assert_eq(IconSize.scaled(120.0, 96.0, 1.2), 144.0)
+	var icon: Control = autofree(OrgChip.picture("BO04", 10.0))
+	assert_eq(icon.custom_minimum_size.x, IconSize.px(10.0))
+
+
+func test_a_clear_chip_has_nothing_over_its_picture() -> void:
+	var cell: Control = autofree(OrgChip.clear("BO04", -3, 140.0, OfficeFrameStyles.look()))
+	assert_null(cell.find_child("Shade", true, false))
+	assert_eq((cell.find_child("Change", true, false) as Label).text, "-3")

@@ -20,7 +20,6 @@ func test_in_play_the_opponents_actually_dealt_decide() -> void:
 	assert_false(StageBrief.details({"opponent_count": {"min": 2, "max": 2}}, state).has(Text.say("brief.opponents_reset")))
 
 
-func test_the_next_up_card_names_who_is_finished_and_says_the_bar_starts_again() -> void:
+func test_the_next_up_card_names_who_is_finished() -> void:
 	var line := Text.say("battle.next_up.detail", {"who": "Someone"})
 	assert_string_contains(line, "Someone", "it names who is finished")
-	assert_true(line.length() > ("Someone".length() + 14), "and says more than that they are finished: %s" % line)

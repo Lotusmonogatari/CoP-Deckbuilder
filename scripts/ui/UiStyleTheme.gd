@@ -77,6 +77,9 @@ static func face(path: String) -> Font:
 	return variation
 
 
+const PLAIN_TYPES := ["Label", "SmallLabel", "TitleLabel", "HeaderLabel", "JapaneseAccent", "GaffeWarning"]
+
+
 ## The fill, border and radius of an ordinary button in this style, per state.
 static func button_box(style: String, state: String, idx: Dictionary) -> StyleBoxFlat:
 	if CityLooks.is_city(style):
@@ -131,29 +134,19 @@ static func build(style: String, idx: Dictionary) -> Theme:
 			"font_focus_color", "font_hover_pressed_color"]:
 		theme.set_color(key, "Button", ink)
 	theme.set_color("font_disabled_color", "Button", Color(ink.r, ink.g, ink.b, 0.85))
-	# Woodblock's ink is dark, for paper. Text that sits straight on a room picture (the battle, the
-	# visits) would be dark on dark, so in Woodblock every label carries its own light paper plaque
-	# (measured from pixels: 1.2 to 1 on the battle without one). The other styles' ink is light and
-	# their labels carry none; every style sets the same items so a switch leaves nothing behind.
-	var plaque: StyleBox = StyleBoxEmpty.new()
-	if style == UiStyles.WOODBLOCK:
-		var paper_box := StyleBoxFlat.new()
-		var base := UiStyles.plate_colour(idx, style)
-		paper_box.bg_color = Color(base.r, base.g, base.b, 0.94)
-		paper_box.set_corner_radius_all(4)
-		paper_box.content_margin_left = 5.0
-		paper_box.content_margin_right = 5.0
-		paper_box.content_margin_top = 3.0
-		paper_box.content_margin_bottom = 3.0
-		plaque = paper_box
-	for type_name: String in ["Label", "SmallLabel", "TitleLabel", "HeaderLabel", "JapaneseAccent", "GaffeWarning"]:
-		theme.set_stylebox("normal", type_name, plaque)
+	# No label carries a block of its own (2026-12-28, Cameron). Woodblock's ink is dark, for paper, so over a room picture its letters
+	# get a thin edge in the paper's color (TextHalo). Every style sets the same items so a switch leaves nothing behind.
+	for type_name: String in PLAIN_TYPES:
+		theme.set_stylebox("normal", type_name, StyleBoxEmpty.new())
 	# The cue's own labels sit on a band or a coloured tag: no plaque of their own.
 	for type_name: String in ["CueBanner", "CueSpeaker"]:
 		theme.set_stylebox("normal", type_name, StyleBoxEmpty.new())
 	for type_name: String in ["Label", "SmallLabel", "TitleLabel", "HeaderLabel", "JapaneseAccent", "GaffeWarning", "CueBanner", "CueSpeaker"]:
 		theme.set_color("font_outline_color", type_name, Color(0, 0, 0, 0))
 		theme.set_constant("outline_size", type_name, 0)
+	if style == UiStyles.WOODBLOCK:
+		for type_name: String in PLAIN_TYPES:
+			TextHalo.dress(theme, type_name, UiStyles.plate_colour(idx, style))
 	# The speaker's tag is a coloured chip: its name is light in every style.
 	theme.set_color("font_color", "CueSpeaker", Color(1, 0.97, 0.92))
 	for state: String in BUTTON_STATES:

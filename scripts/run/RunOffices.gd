@@ -135,7 +135,7 @@ static func level_office_refusal(gs: Node, level: Dictionary) -> String:
 
 ## The hours a level's built-in trips add at `mode` (0 when it has none).
 static func level_trip_hours(gs: Node, level: Dictionary, mode: String = Travel.PASS) -> int:
-	return Travel.level_hours(level, DataDB.balance, gs.protagonist_id, mode)
+	return Travel.level_hours(level, DataDB.balance, gs.protagonist_id, mode, travel_tickets(gs, mode))
 
 
 ## A level's own hours plus its built-in trips at `mode`: what it takes from the week.
@@ -143,12 +143,11 @@ static func level_total_hours(gs: Node, level: Dictionary, mode: String = Travel
 	return RunCalendar.level_hours(gs, level) + level_trip_hours(gs, level, mode)
 
 
-## Why a level's trips cannot be paid by `mode`: fewer tickets than trips. "" for the rail pass or enough tickets.
+## Why a level's trips cannot be paid by `mode`: no ticket at all. One ticket is enough for one trip; the rail pass takes the others.
 static func level_travel_refusal(gs: Node, level: Dictionary, mode: String) -> String:
-	var trips := Travel.level_trips(level)
-	if trips == 0 or mode == Travel.PASS or travel_tickets(gs, mode) >= trips:
+	if Travel.level_trips(level) == 0 or mode == Travel.PASS or travel_tickets(gs, mode) > 0:
 		return ""
-	return Text.say("briefing.refuse_tickets", {"count": trips, "mode": TravelText.mode_name(mode).to_lower()})
+	return Text.say("travel.refuse_no_ticket", {"mode": TravelText.mode_name(mode).to_lower()})
 
 
 ## The ways to pay for a mixed level's trips, for the briefing's row: [ { mode, hours, enough } ].

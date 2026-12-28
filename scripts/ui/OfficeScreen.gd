@@ -5908,6 +5908,7 @@ func _show_briefing() -> void:
 		"location": TravelText.level_badge(_chosen_level.get("location")) if Offices.normalize(_chosen_level.get("location")) != Offices.EITHER else "",
 		"travel_hours": RunOffices.level_trip_hours(GameState, _chosen_level, _travel_mode),
 		"travel_trips": Travel.level_trips(_chosen_level),
+		"travel_covered": Travel.trips_covered(_chosen_level, _travel_mode, RunOffices.travel_tickets(GameState, _travel_mode)),
 		"travel_mode": _travel_mode,
 		"travel_options": RunOffices.level_travel_options(GameState, _chosen_level),
 		"room_tips": _room_tips(expanded),

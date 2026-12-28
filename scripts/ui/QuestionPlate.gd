@@ -7,6 +7,9 @@ extends RefCounted
 
 
 static func apply(label: Label) -> void:
+	if UiStyle.current() == UiStyles.WOODBLOCK:
+		label.add_theme_stylebox_override("normal", StyleBoxEmpty.new())   # dark ink on a paper panel needs no block (2026-12-28, Cameron)
+		return
 	var plate := UiStyle.plate_colour()
 	var box := StyleBoxFlat.new()
 	box.bg_color = Color(plate.r, plate.g, plate.b, 0.94)

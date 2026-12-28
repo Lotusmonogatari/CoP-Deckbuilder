@@ -47,8 +47,9 @@ func test_a_mixed_levels_trips_add_their_hours() -> void:
 	assert_eq(Travel.level_hours(level, DataDB.balance, "PC04", Travel.PASS), 14, "a round trip from Noheji")
 	assert_eq(Travel.level_hours(level, DataDB.balance, "PC01", Travel.PASS), 12)
 	assert_eq(Travel.level_hours(level, DataDB.balance, "PC03", Travel.PASS), 2)
-	assert_eq(Travel.level_hours(level, DataDB.balance, "PC04", Travel.PLANE), 4)
-	assert_eq(Travel.level_hours({"travel_trips": 1}, DataDB.balance, "PC01", Travel.CAR), 4)
+	assert_eq(Travel.level_hours(level, DataDB.balance, "PC04", Travel.PLANE, 2), 4)
+	assert_eq(Travel.level_hours(level, DataDB.balance, "PC04", Travel.PLANE, 1), 9, "one plane ticket: two hours one way, seven by rail the other")
+	assert_eq(Travel.level_hours({"travel_trips": 1}, DataDB.balance, "PC01", Travel.CAR, 1), 4)
 	assert_eq(Travel.level_hours({}, DataDB.balance, "PC04", Travel.PASS), 0, "no trips, no hours")
 	assert_eq(Travel.level_hours({"travel_trips": null}, DataDB.balance, "PC04", Travel.PASS), 0)
 

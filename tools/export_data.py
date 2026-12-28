@@ -4675,6 +4675,22 @@ def check_rooms(data, report):
             report.error("Stages", f"{sid} Background ID '{pic}' is not a stage, an outside scene or a picture in assets/backgrounds")
 
 
+def check_yen_sign(data, report):
+    """Yen is written 30,000円, never with the yen sign (Cameron, 2026-12-28)."""
+    def walk(value, where):
+        if isinstance(value, dict):
+            name = next((str(value[k]) for k in value if k == "key" or k.endswith("_id")), where)
+            for item in value.values():
+                walk(item, name)
+        elif isinstance(value, list):
+            for item in value:
+                walk(item, where)
+        elif isinstance(value, str) and ("\u00a5" in value or "\uffe5" in value):
+            report.error(where, "write yen as 30,000円, not with the yen sign: %s" % value[:80])
+    for name, rows in data.items():
+        walk(rows, name)
+
+
 def check_text_keys(data, report):
     """Every key the code asks for must be a row in the Text tab.
 
@@ -7587,6 +7603,7 @@ def main():
     check_followups(data, report)
     check_the_state(data, report)
     check_text_keys(data, report)
+    check_yen_sign(data, report)
     check_standing_names(data, report)
     check_move_flashes(data, report)
     check_ui_styles(data, report)

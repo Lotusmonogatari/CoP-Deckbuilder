@@ -105,7 +105,7 @@ static func _move_row(look: Dictionary, move: Dictionary, handlers: Dictionary) 
 	icon.texture = ArtLoader.icon(str(move["id"]))
 	icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-	icon.custom_minimum_size = Vector2(84, 84)
+	icon.custom_minimum_size = Vector2.ONE * IconSize.px(84.0)
 	icon.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	row.add_child(icon)
 	var middle := VBoxContainer.new()

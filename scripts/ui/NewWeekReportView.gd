@@ -4,6 +4,9 @@ extends RefCounted
 ## screens: "Needs your attention" first (dues still owed, the penalty and withdrawn backings, unpaid or lost staff), then the whip's
 ## directive result, then what else changed, then the staff's week (their work, and how the week's bills moved their Loyalty). Draws what GameState.go_home reported; decides nothing.
 
+## How large an icon with its change under it is drawn.
+const CHIP := 132.0
+
 
 ## `result` is what GameState.go_home returned; `staff_week` the staff's week (or {}) and `staff_bills` how bills moved them; `go` the Button at the foot.
 static func frame(result: Dictionary, staff_week: Dictionary, staff_bills: Array, go: Button) -> OfficeScreenFrame:
@@ -45,21 +48,20 @@ static func frame(result: Dictionary, staff_week: Dictionary, staff_bills: Array
 			directive.get_node("Column").add_child(UiKit.line(line))
 		rows.append(directive)
 
-	var changed := OfficeFrameStyles.card(look, Text.say("newweek.changed_heading"))
-	changed.name = "WeekChanged"
-	var column := changed.get_node("Column") as VBoxContainer
-	if not dues.is_empty():
-		if int(dues.get("total", 0)) <= 0:
-			column.add_child(UiKit.line(Text.say("dues.none_line")))
-		else:
-			column.add_child(UiKit.line(Text.say("dues.paid_line", {"yen_paid": int(dues.get("paid", 0))})))
-	# Name recognition's standing moves are blocked by amount, each organization shown by its icon (Cameron, 2026-12-20), not listed by name.
+	rows.append(_parties_card(result.get("parties", []), dues, look))
+	# Name recognition's standing moves: each organization's icon with its change under it (Cameron, 2026-12-28).
 	var standing: Array = result.get("awareness_standing", [])
 	var standing_lines: Array = []
 	for entry: Dictionary in standing:
 		standing_lines.append(str(entry["line"]))
-	for block: Control in _standing_blocks(standing):
-		column.add_child(block)
+	if not standing.is_empty():
+		var drift := OfficeFrameStyles.card(look, Text.say("newweek.drift_heading"))
+		drift.name = "WeekDrift"
+		_add_standing(drift.get_node("Column"), standing, Text.say("newweek.standing_block"), look)
+		rows.append(drift)
+	var changed := OfficeFrameStyles.card(look, Text.say("newweek.changed_heading"))
+	changed.name = "WeekChanged"
+	var column := changed.get_node("Column") as VBoxContainer
 	var more: Array = []
 	for line: Variant in result.get("awareness", []):
 		if not standing_lines.has(str(line)):
@@ -67,7 +69,7 @@ static func frame(result: Dictionary, staff_week: Dictionary, staff_bills: Array
 	more.append_array(result.get("campaign", []))
 	for line: String in more:
 		column.add_child(UiKit.line(line))
-	if column.get_child_count() > 0:
+	if not more.is_empty():
 		rows.append(changed)
 	else:
 		changed.free()
@@ -90,41 +92,44 @@ static func frame(result: Dictionary, staff_week: Dictionary, staff_bills: Array
 	return screen
 
 
-## One block for each amount (largest drop first): the words "standing with these organizations changes by -5" and the organizations' icons
-## in a wrapping row, the name on each icon's tooltip. An organization named by two effects of the same amount shows once.
-static func _standing_blocks(entries: Array, wording: Callable = _by_name_recognition) -> Array[Control]:
-	var by_amount := {}
+## The parties whose opinion of the player moved over the week, each party's icon with the change under it, and what became of the dues.
+static func _parties_card(changes: Array, dues: Dictionary, look: Dictionary) -> Control:
+	var card := OfficeFrameStyles.card(look, Text.say("newweek.party_heading"))
+	card.name = "WeekParties"
+	var column := card.get_node("Column") as VBoxContainer
+	if not dues.is_empty():
+		column.add_child(UiKit.line(Text.say("dues.none_line") if int(dues.get("total", 0)) <= 0 else Text.say("dues.paid_line", {"yen_paid": int(dues.get("paid", 0))})))
+	if changes.is_empty():
+		column.add_child(UiKit.line(Text.say("newweek.party_none")))
+		return card
+	column.add_child(UiKit.line(Text.say("newweek.party_line")))
+	var icons := _icon_row("PartyIcons")
+	for change: Dictionary in changes:
+		icons.add_child(OrgChip.clear(str(change["id"]), int(change["change"]), CHIP, look))
+	column.add_child(icons)
+	return card
+
+
+static func _icon_row(node_name: String) -> HFlowContainer:
+	var icons := HFlowContainer.new()
+	icons.name = node_name
+	icons.add_theme_constant_override("h_separation", int(OfficeFrameStyles.len_px(10.0)))
+	icons.add_theme_constant_override("v_separation", int(OfficeFrameStyles.len_px(8.0)))
+	return icons
+
+
+## A line, then the icons of the organizations that moved, the change under each. One moved by two effects shows once, with the sum.
+static func _add_standing(column: Node, entries: Array, words: String, look: Dictionary) -> void:
+	var by_id := {}
 	for entry: Dictionary in entries:
-		var amount := int(entry["amount"])
-		if not by_amount.has(amount):
-			by_amount[amount] = []
 		for id: Variant in entry["ids"]:
-			if not (by_amount[amount] as Array).has(str(id)):
-				(by_amount[amount] as Array).append(str(id))
-	var amounts: Array = by_amount.keys()
-	amounts.sort()
-	var out: Array[Control] = []
-	for amount: int in amounts:
-		var block := VBoxContainer.new()
-		block.name = "StandingBlock_%d" % amount
-		block.add_theme_constant_override("separation", int(OfficeFrameStyles.len_px(6.0)))
-		block.add_child(UiKit.line(wording.call("%+d" % amount)))
-		var icons := HFlowContainer.new()
-		icons.name = "StandingIcons"
-		icons.add_theme_constant_override("h_separation", int(OfficeFrameStyles.len_px(8.0)))
-		icons.add_theme_constant_override("v_separation", int(OfficeFrameStyles.len_px(8.0)))
-		for id: String in by_amount[amount]:
-			var icon := TextureRect.new()
-			icon.name = "StandingIcon_" + id
-			icon.texture = ArtLoader.icon(id)
-			icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-			icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-			icon.custom_minimum_size = Vector2(OfficeFrameStyles.len_px(30.0), OfficeFrameStyles.len_px(30.0))
-			icon.tooltip_text = str(DataDB.get_booster(id).get("name_en", id))
-			icons.add_child(icon)
-		block.add_child(icons)
-		out.append(block)
-	return out
+			by_id[str(id)] = int(by_id.get(str(id), 0)) + int(entry["amount"])
+	column.add_child(UiKit.line(words))
+	var icons := _icon_row("StandingIcons")
+	for id: String in by_id:
+		if by_id[id] != 0:
+			icons.add_child(OrgChip.clear(id, by_id[id], CHIP, look))
+	column.add_child(icons)
 
 
 ## What the donor groups gave this week (RunExtremes.pay_donors), or null when none did.
@@ -146,10 +151,10 @@ static func _donors_card(reports: Array, look: Dictionary) -> Control:
 static func _other_bars_card(reports: Array, look: Dictionary) -> Control:
 	var card := OfficeFrameStyles.card(look, Text.say("newweek.bars_elsewhere"))
 	card.name = "WeekBarsElsewhere"
+	var icons := _icon_row("CountryIcons")
 	for report: Dictionary in reports:
-		var change := int(report["after"]) - int(report["before"])
-		card.get_node("Column").add_child(UiKit.line(Text.say("newweek.bar_line" if change != 0 else "newweek.bar_line_still", {
-			"bar": str(AlignmentBars.find(DataDB.bars, str(report["bar_id"])).get("name", "")), "value": int(report["after"]), "change": "%+d" % change})))
+		icons.add_child(OrgChip.clear(str(report["bar_id"]), int(report["after"]) - int(report["before"]), CHIP, look, int(report["after"])))
+	card.get_node("Column").add_child(icons)
 	return card
 
 
@@ -170,13 +175,9 @@ static func _bar_card(report: Dictionary, look: Dictionary) -> Control:
 	var paid: Array = []
 	for id: String in report["organizations"]:
 		paid.append({"amount": int(report["organizations"][id]), "ids": [id]})
-	for block: Control in _standing_blocks(paid, func(count: String) -> String: return Text.say("newweek.bar_standing", {"count": count})):
-		column.add_child(block)
+	if not paid.is_empty():
+		_add_standing(column, paid, Text.say("newweek.bar_standing"), look)
 	return card
-
-
-static func _by_name_recognition(count: String) -> String:
-	return Text.say("newweek.standing_block", {"count": count})
 
 
 static func moment_title(moment_id: String) -> String:

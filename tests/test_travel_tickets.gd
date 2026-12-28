@@ -69,7 +69,8 @@ func test_a_plane_takes_two_hours_from_noheji() -> void:
 func test_a_mixed_level_uses_one_ticket_for_each_trip() -> void:
 	var level := DataDB.get_level("LV10")   # 27 hours, two trips: out and back
 	RunInventory.add_item(GameState, "SH44")
-	assert_eq(RunOffices.level_travel_refusal(GameState, level, Travel.PLANE), Text.say("briefing.refuse_tickets", {"count": 2, "mode": "plane ticket"}), "one ticket is not enough for two trips")
+	assert_eq(RunOffices.level_travel_refusal(GameState, level, Travel.PLANE), "", "one ticket pays for one trip (Cameron, 2026-12-28)")
+	assert_eq(RunOffices.level_trip_hours(GameState, level, Travel.PLANE), 9, "and the rail pass takes the other")
 	assert_eq(RunOffices.level_travel_refusal(GameState, level, Travel.PASS), "")
 	RunInventory.add_item(GameState, "SH44")
 	assert_eq(RunOffices.level_travel_refusal(GameState, level, Travel.PLANE), "")
@@ -77,9 +78,9 @@ func test_a_mixed_level_uses_one_ticket_for_each_trip() -> void:
 	assert_eq(options.map(func(o: Dictionary) -> String: return o["mode"]), ["train", "plane"])
 	assert_eq(options[0]["hours"], 14)
 	assert_eq(options[1]["hours"], 4)
+	assert_eq(RunCalendar.level_calendar_refusal(GameState, level, Travel.PLANE), "", "LV10 fits the week by plane (31 hours)")
 	RunOffices.pay_level_travel(GameState, level, Travel.PLANE)
 	assert_eq(RunInventory.item_count(GameState, "SH44"), 0, "two trips, two tickets")
-	assert_eq(RunCalendar.level_calendar_refusal(GameState, level, Travel.PLANE), "", "LV10 fits the week by plane (31 hours)")
 
 
 func test_the_marketplace_sells_a_ticket_only_to_who_it_is_for() -> void:
@@ -140,3 +141,23 @@ func test_only_pc04_starts_with_plane_tickets() -> void:
 		for item: String in ["SH42", "SH43", "SH44"]:
 			assert_eq(RunInventory.item_count(GameState, item), 0, "%s starts with no %s" % [pid, item])
 	GameState.start_new_run("PC04")
+
+
+func test_every_way_to_travel_the_briefing_shows_can_be_pressed() -> void:
+	# A player held one ticket and one car for a gauntlet with two trips, and both buttons were gray (problem report, 2026-12-28).
+	GameState.start_new_run("PC02")
+	RunInventory.add_item(GameState, "SH42")
+	RunInventory.add_item(GameState, "SH43")
+	var tried := 0
+	for level: Dictionary in DataDB.levels:
+		for option: Dictionary in RunOffices.level_travel_options(GameState, level):
+			tried += 1
+			assert_true(bool(option["enough"]), "%s by %s" % [level["level_id"], option["mode"]])
+	assert_gt(tried, 0)
+
+
+func test_a_part_paid_round_trip_uses_the_one_ticket() -> void:
+	GameState.start_new_run("PC02")
+	RunInventory.add_item(GameState, "SH43")
+	RunOffices.pay_level_travel(GameState, {"level_id": "X", "travel_trips": 2}, Travel.CAR)
+	assert_eq(RunInventory.item_count(GameState, "SH43"), 0)
