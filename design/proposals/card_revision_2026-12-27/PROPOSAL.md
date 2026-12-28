@@ -8,7 +8,7 @@
 |---|---|
 | Suit identities, one signature condition each | **Approved by Cameron** |
 | All 70 cards redrafted to fit them | **Draft, waiting for Cameron's edits.** Not in the game |
-| First card batch (Cool Off, six repairs, opponents +2) | **Built on the branch, not merged** (commit `4cced799`). Not in `main` |
+| First card batch (Cool Off, six repairs, opponents +2) | **Built, tested, then set aside** (2026-12-28, Cameron). Whole in commit `4cced799`; its code and data are in `test_kit/first_batch.patch` |
 | Favored rooms for each suit | Later, at Cameron's word |
 | Answer an accusation with a card | Outline only, "not now" |
 | The Law You Carried | Dropped: the Word Kept cards already do it |
@@ -50,7 +50,7 @@ Fights won in percent, in decks with seven cards of the suit. Gaps under about 5
 | Emotional | 84 | 91 |
 | Opening deck | 82 | 89 |
 
-"Today" is the branch with the first batch in it, not `main`.
+"Today" here means the game **with the first batch in it**. The game itself no longer has the batch: its opening deck wins about 80.
 
 ## Still to solve
 
@@ -62,6 +62,7 @@ Fights won in percent, in decks with seven cards of the suit. Gaps under about 5
 
 ## To pick it up again
 
+0. Bring the first batch back from commit `4cced799`: the code, and its workbook rows by ID (never the whole workbook file, which will have moved on). The draft and its tests stand on it.
 1. Take Cameron's edits from the yellow cells of the workbook, **matching cards by ID**.
 2. Fix the Duplicitous cards, test, and tune the opponents. Show the numbers.
 3. After a "go": add the one new effect (`test_kit/attack_condition.patch`, about 10 lines, with a test and the card-back wording), put the cards in the workbook, and update How to Play and `GAME_SYSTEMS.md`.

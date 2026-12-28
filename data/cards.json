@@ -64,12 +64,12 @@
     "draw": 0,
     "gaffe": 0,
     "target_segment": "Party Members",
-    "effect_text": "Gain 4; +2 more if Party Members ≥ 30%.",
+    "effect_text": "Gain 4; +2 more if Party Members ≥ 50%.",
     "tier": "0",
     "xp_to_unlock": 5,
-    "special": "bonus_if_target_segment_ge_30",
+    "special": "bonus_if_target_segment_ge_50",
     "special_value": 2.0,
-    "special_note": "+2 if Party Members >= 30% (reads Target segment)",
+    "special_note": "+2 if Party Members >= 50% (reads Target segment)",
     "discard_to_play": null,
     "discard_for_draw": null,
     "target_segment_id": "SG02"
@@ -88,7 +88,7 @@
     "guard": 0,
     "draw": 1,
     "gaffe": 0,
-    "target_segment": "Any",
+    "target_segment": "Bureaucrats",
     "effect_text": "Opponent −1. Draw 1.",
     "tier": "0",
     "xp_to_unlock": 5,
@@ -97,7 +97,7 @@
     "special_note": null,
     "discard_to_play": null,
     "discard_for_draw": null,
-    "target_segment_id": null
+    "target_segment_id": "SG05"
   },
   {
     "card_id": "C19",
@@ -138,7 +138,7 @@
     "guard": 0,
     "draw": 0,
     "gaffe": 1,
-    "target_segment": "Any",
+    "target_segment": "Press",
     "effect_text": "Gain 2. Opponent −3. Gaffe +1.",
     "tier": "0",
     "xp_to_unlock": 5,
@@ -147,7 +147,7 @@
     "special_note": null,
     "discard_to_play": null,
     "discard_for_draw": null,
-    "target_segment_id": null
+    "target_segment_id": "SG01"
   },
   {
     "card_id": "C07",
@@ -213,7 +213,7 @@
     "guard": 5,
     "draw": 1,
     "gaffe": 2,
-    "target_segment": "Any",
+    "target_segment": "Press",
     "effect_text": "Guard 5. Draw 1. Gaffe +2.",
     "tier": "1",
     "xp_to_unlock": 5,
@@ -222,7 +222,7 @@
     "special_note": null,
     "discard_to_play": null,
     "discard_for_draw": null,
-    "target_segment_id": null
+    "target_segment_id": "SG01"
   },
   {
     "card_id": "C26",
@@ -289,12 +289,12 @@
     "draw": 0,
     "gaffe": 1,
     "target_segment": "Party Members",
-    "effect_text": "Gain 4. Gaffe +1. +2 more to gain if Party Members ≥ 30%.",
+    "effect_text": "Gain 4. Gaffe +1. +2 more to gain if Party Members ≥ 50%.",
     "tier": "1",
     "xp_to_unlock": 5,
-    "special": "bonus_if_target_segment_ge_30",
+    "special": "bonus_if_target_segment_ge_50",
     "special_value": 2.0,
-    "special_note": "+2 if Party Members >= 30% (reads Target segment)",
+    "special_note": "+2 if Party Members >= 50% (reads Target segment)",
     "discard_to_play": null,
     "discard_for_draw": null,
     "target_segment_id": "SG02"
@@ -339,12 +339,12 @@
     "draw": 0,
     "gaffe": 0,
     "target_segment": "Party Members",
-    "effect_text": "Gain 2. +2 more to gain if Party Members ≥ 30%.",
+    "effect_text": "Gain 2. +2 more to gain if Party Members ≥ 50%.",
     "tier": "1",
     "xp_to_unlock": 5,
-    "special": "bonus_if_target_segment_ge_30",
+    "special": "bonus_if_target_segment_ge_50",
     "special_value": 2.0,
-    "special_note": "+2 if Party Members >= 30% (reads Target segment)",
+    "special_note": "+2 if Party Members >= 50% (reads Target segment)",
     "discard_to_play": null,
     "discard_for_draw": null,
     "target_segment_id": "SG02"
@@ -363,7 +363,7 @@
     "guard": 1,
     "draw": 0,
     "gaffe": 0,
-    "target_segment": "Any",
+    "target_segment": "Press",
     "effect_text": "Opponent −2. Guard 1.",
     "tier": "1",
     "xp_to_unlock": 5,
@@ -372,7 +372,7 @@
     "special_note": null,
     "discard_to_play": null,
     "discard_for_draw": null,
-    "target_segment_id": null
+    "target_segment_id": "SG01"
   },
   {
     "card_id": "C01",
@@ -383,13 +383,13 @@
     "suit_jp": "誠実",
     "type": "Gain",
     "cost": 2,
-    "self_plus": 5,
+    "self_plus": 4,
     "opp_minus": 0,
     "guard": 0,
     "draw": 0,
     "gaffe": 0,
     "target_segment": "Any",
-    "effect_text": "Gain 5.",
+    "effect_text": "Gain 4.",
     "tier": "2",
     "xp_to_unlock": 10,
     "special": null,
@@ -407,7 +407,7 @@
     "suit": "Earnest",
     "suit_jp": "誠実",
     "type": "Gain",
-    "cost": 2,
+    "cost": 3,
     "self_plus": 2,
     "opp_minus": 0,
     "guard": 0,
@@ -482,7 +482,7 @@
     "suit": "Appeal",
     "suit_jp": "求心",
     "type": "Buff",
-    "cost": 0,
+    "cost": 1,
     "self_plus": 0,
     "opp_minus": 0,
     "guard": 0,
@@ -508,13 +508,13 @@
     "suit_jp": "求心",
     "type": "Buff",
     "cost": 1,
-    "self_plus": 1,
+    "self_plus": 0,
     "opp_minus": 0,
     "guard": 0,
     "draw": 2,
     "gaffe": 0,
     "target_segment": "Any",
-    "effect_text": "Gain 1. Draw 2. Reveal the opponent's move after this one.",
+    "effect_text": "Draw 2. Reveal the opponent's move after this one.",
     "tier": "2",
     "xp_to_unlock": 10,
     "special": "reveal_next_intent",
@@ -589,12 +589,12 @@
     "draw": 0,
     "gaffe": 1,
     "target_segment": "Party Members",
-    "effect_text": "Gain 3. Opponent −3. Gaffe +1. +2 more to gain if Party Members ≥ 30%.",
+    "effect_text": "Gain 3. Opponent −3. Gaffe +1. +2 more to gain if Party Members ≥ 50%.",
     "tier": "2",
     "xp_to_unlock": 10,
-    "special": "bonus_if_target_segment_ge_30",
+    "special": "bonus_if_target_segment_ge_50",
     "special_value": 2.0,
-    "special_note": "+2 if Party Members >= 30% (reads Target segment)",
+    "special_note": "+2 if Party Members >= 50% (reads Target segment)",
     "discard_to_play": null,
     "discard_for_draw": null,
     "target_segment_id": "SG02"
@@ -613,7 +613,7 @@
     "guard": 0,
     "draw": 0,
     "gaffe": 2,
-    "target_segment": "Any",
+    "target_segment": "Party Members",
     "effect_text": "Gain 1. Opponent −7. Gaffe +2.",
     "tier": "2",
     "xp_to_unlock": 10,
@@ -622,7 +622,7 @@
     "special_note": null,
     "discard_to_play": null,
     "discard_for_draw": null,
-    "target_segment_id": null
+    "target_segment_id": "SG02"
   },
   {
     "card_id": "C21",
@@ -638,7 +638,7 @@
     "guard": 4,
     "draw": 0,
     "gaffe": 2,
-    "target_segment": "Any",
+    "target_segment": "Press",
     "effect_text": "Gain 3. Guard 4. Gaffe +2.",
     "tier": "2",
     "xp_to_unlock": 10,
@@ -647,7 +647,7 @@
     "special_note": null,
     "discard_to_play": null,
     "discard_for_draw": null,
-    "target_segment_id": null
+    "target_segment_id": "SG01"
   },
   {
     "card_id": "C24",
@@ -813,7 +813,7 @@
     "guard": 0,
     "draw": 0,
     "gaffe": 0,
-    "target_segment": "Any",
+    "target_segment": "Party Members",
     "effect_text": "Gain 4. Opponent −1.",
     "tier": "2",
     "xp_to_unlock": 10,
@@ -822,7 +822,7 @@
     "special_note": null,
     "discard_to_play": null,
     "discard_for_draw": null,
-    "target_segment_id": null
+    "target_segment_id": "SG02"
   },
   {
     "card_id": "C36",
@@ -838,7 +838,7 @@
     "guard": 0,
     "draw": 0,
     "gaffe": 0,
-    "target_segment": "Any",
+    "target_segment": "Boosters",
     "effect_text": "Gain 2. Your next card this turn costs 1 less.",
     "tier": "2",
     "xp_to_unlock": 10,
@@ -847,7 +847,7 @@
     "special_note": "Next card played this turn costs 1 less (minimum 0)",
     "discard_to_play": null,
     "discard_for_draw": null,
-    "target_segment_id": null
+    "target_segment_id": "SG04"
   },
   {
     "card_id": "C40",
@@ -863,7 +863,7 @@
     "guard": 0,
     "draw": 0,
     "gaffe": 0,
-    "target_segment": "Any",
+    "target_segment": "Boosters",
     "effect_text": "Gain 1. Opponent −4.",
     "tier": "2",
     "xp_to_unlock": 10,
@@ -872,7 +872,7 @@
     "special_note": null,
     "discard_to_play": null,
     "discard_for_draw": null,
-    "target_segment_id": null
+    "target_segment_id": "SG04"
   },
   {
     "card_id": "C42",
@@ -888,7 +888,7 @@
     "guard": 0,
     "draw": 1,
     "gaffe": 0,
-    "target_segment": "Any",
+    "target_segment": "Bureaucrats",
     "effect_text": "Opponent −4. Draw 1. Ignores 2 of the opponent's Guard.",
     "tier": "2",
     "xp_to_unlock": 10,
@@ -897,7 +897,7 @@
     "special_note": "Subtract 2 from the opponent's active Guard before applying Opp −",
     "discard_to_play": null,
     "discard_for_draw": null,
-    "target_segment_id": null
+    "target_segment_id": "SG05"
   },
   {
     "card_id": "C45",
@@ -964,12 +964,12 @@
     "draw": 0,
     "gaffe": 3,
     "target_segment": "Party Members",
-    "effect_text": "Gain 2. Opponent −5. Gaffe +3. +3 more to gain if Party Members ≥ 30%.",
+    "effect_text": "Gain 2. Opponent −5. Gaffe +3. +3 more to gain if Party Members ≥ 50%.",
     "tier": "2",
     "xp_to_unlock": 10,
-    "special": "bonus_if_target_segment_ge_30",
+    "special": "bonus_if_target_segment_ge_50",
     "special_value": 3.0,
-    "special_note": "+3 if Party Members >= 30% (reads Target segment)",
+    "special_note": "+3 if Party Members >= 50% (reads Target segment)",
     "discard_to_play": null,
     "discard_for_draw": null,
     "target_segment_id": "SG02"
@@ -989,12 +989,12 @@
     "draw": 1,
     "gaffe": 0,
     "target_segment": "Press",
-    "effect_text": "Gain 3. Opponent −2. Draw 1. +2 more to gain if Press ≥ 30%.",
+    "effect_text": "Gain 3. Opponent −2. Draw 1. +2 more to gain if Press ≥ 50%.",
     "tier": "2",
     "xp_to_unlock": 10,
-    "special": "bonus_if_target_segment_ge_30",
+    "special": "bonus_if_target_segment_ge_50",
     "special_value": 2.0,
-    "special_note": "+2 if Press >= 30% (reads Target segment)",
+    "special_note": "+2 if Press >= 50% (reads Target segment)",
     "discard_to_play": null,
     "discard_for_draw": null,
     "target_segment_id": "SG01"
@@ -1013,7 +1013,7 @@
     "guard": 3,
     "draw": 0,
     "gaffe": 1,
-    "target_segment": "Any",
+    "target_segment": "Press",
     "effect_text": "Gain 1. Opponent −2. Guard 3. Gaffe +1.",
     "tier": "2",
     "xp_to_unlock": 10,
@@ -1022,7 +1022,7 @@
     "special_note": null,
     "discard_to_play": null,
     "discard_for_draw": null,
-    "target_segment_id": null
+    "target_segment_id": "SG01"
   },
   {
     "card_id": "C51",
@@ -1039,12 +1039,12 @@
     "draw": 0,
     "gaffe": 1,
     "target_segment": "Press",
-    "effect_text": "Gain 1. Opponent −4. Gaffe +1. +2 more to gain if Press ≥ 30%.",
+    "effect_text": "Gain 1. Opponent −4. Gaffe +1. +2 more to gain if Press ≥ 50%.",
     "tier": "2",
     "xp_to_unlock": 10,
-    "special": "bonus_if_target_segment_ge_30",
+    "special": "bonus_if_target_segment_ge_50",
     "special_value": 2.0,
-    "special_note": "+2 if Press >= 30% (reads Target segment)",
+    "special_note": "+2 if Press >= 50% (reads Target segment)",
     "discard_to_play": null,
     "discard_for_draw": null,
     "target_segment_id": "SG01"
@@ -1062,9 +1062,9 @@
     "opp_minus": 0,
     "guard": 0,
     "draw": 1,
-    "gaffe": 0,
+    "gaffe": 1,
     "target_segment": "Bureaucrats",
-    "effect_text": "Gain 4. Draw 1. +1 more to gain for every 20% Bureaucrats (up to +5).",
+    "effect_text": "Gain 4. Draw 1. Gaffe +1. +1 more to gain for every 20% Bureaucrats (up to +5).",
     "tier": "2",
     "xp_to_unlock": 10,
     "special": "scale_per_20_target_segment",
@@ -1087,9 +1087,9 @@
     "opp_minus": 0,
     "guard": 2,
     "draw": 0,
-    "gaffe": 0,
-    "target_segment": "Any",
-    "effect_text": "Gain 5. Guard 2.",
+    "gaffe": 1,
+    "target_segment": "Press",
+    "effect_text": "Gain 5. Guard 2. Gaffe +1.",
     "tier": "2",
     "xp_to_unlock": 10,
     "special": null,
@@ -1097,7 +1097,7 @@
     "special_note": null,
     "discard_to_play": null,
     "discard_for_draw": null,
-    "target_segment_id": null
+    "target_segment_id": "SG01"
   },
   {
     "card_id": "C04",
@@ -1163,7 +1163,7 @@
     "guard": 0,
     "draw": 0,
     "gaffe": 0,
-    "target_segment": "Any",
+    "target_segment": "Bureaucrats",
     "effect_text": "Opponent −8. Ignores 3 of the opponent's Guard.",
     "tier": "3",
     "xp_to_unlock": 15,
@@ -1172,7 +1172,7 @@
     "special_note": "Subtract 3 from the opponent's active Guard before applying Opp −",
     "discard_to_play": null,
     "discard_for_draw": null,
-    "target_segment_id": null
+    "target_segment_id": "SG05"
   },
   {
     "card_id": "C29",
@@ -1263,7 +1263,7 @@
     "guard": 0,
     "draw": 1,
     "gaffe": -1,
-    "target_segment": "Any",
+    "target_segment": "Press",
     "effect_text": "Gain 1. Draw 1. Reduce your gaffe meter by 1.",
     "tier": "3",
     "xp_to_unlock": 15,
@@ -1272,7 +1272,7 @@
     "special_note": null,
     "discard_to_play": null,
     "discard_for_draw": null,
-    "target_segment_id": null
+    "target_segment_id": "SG01"
   },
   {
     "card_id": "C44",
@@ -1288,7 +1288,7 @@
     "guard": 0,
     "draw": 0,
     "gaffe": -1,
-    "target_segment": "Any",
+    "target_segment": "Bureaucrats",
     "effect_text": "Gain 1. Opponent −7. Reduce your gaffe meter by 1.",
     "tier": "3",
     "xp_to_unlock": 15,
@@ -1297,7 +1297,7 @@
     "special_note": null,
     "discard_to_play": null,
     "discard_for_draw": null,
-    "target_segment_id": null
+    "target_segment_id": "SG05"
   },
   {
     "card_id": "C49",
@@ -1701,7 +1701,7 @@
   },
   {
     "card_id": "C68",
-    "name_en": "Let Your Voice Break",
+    "name_en": "Words from the Soul",
     "name_jp": "魂の訴え",
     "romaji": "Tamashii no Uttae",
     "suit": "Emotional",

@@ -642,7 +642,5 @@
   "party_name_wash": 0.38,
   "party_name_blur": 40,
   "city_look_alignment_needed": 100,
-  "cool_off_per_clean_turn": 1,
-  "opponent_move_bonus": 2,
   "xp_tiers": {}
 }

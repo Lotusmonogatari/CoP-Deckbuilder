@@ -1208,9 +1208,7 @@ func _intent_pattern_from_ranges(opponent: Dictionary) -> Array:
 	]:
 		var range_value: Variant = opponent.get(pair[1])
 		if range_value is Dictionary and (range_value as Dictionary).has("min"):
-			# One Balance number makes every attack and gain bigger (Opponent Move Bonus, 2026-12-27); a move worth nothing stays that way.
-			var more := Levers.whole("opponent_move_bonus") if pair[0] != "block" and int(range_value["max"]) > 0 else 0
-			pattern.append([pair[0], int(range_value["min"]) + more, int(range_value["max"]) + more])
+			pattern.append([pair[0], int(range_value["min"]), int(range_value["max"])])
 	return pattern
 
 

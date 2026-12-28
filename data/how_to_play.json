@@ -104,7 +104,7 @@
     "group": "Cards",
     "heading_en": "Gaffes",
     "heading_jp": null,
-    "body_en": "Some cards add to your gaffe meter, and filling it loses the debate. The limit changes from arena to arena, from {gaffe_min} to {gaffe_max}, and is always on screen. A turn with at least one card played, and none that adds a gaffe, lowers the meter by {cool_off}.",
+    "body_en": "Some cards add to your gaffe meter. Fill it and the debate is lost. The limit changes from arena to arena, from {gaffe_min} to {gaffe_max}, and is always on screen.",
     "screenshot": null,
     "caption": null,
     "video": null

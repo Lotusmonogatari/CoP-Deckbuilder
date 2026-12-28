@@ -21,11 +21,10 @@ extends RefCounted
 ##   {pass_penalty}  rules.json: energy lost next turn for passing
 ##   {gaffe_min}     lowest gaffe limit of any Combat room
 ##   {gaffe_max}     highest gaffe limit of any Combat room
-##   {cool_off}      how far a clean turn lowers the gaffe meter (a Balance row, filled in by HowToPlayPanel.data_tokens())
 ##   {pleasing_table} one line per suit: the organisations it tends to please
 ##                   (BoosterSuitTendency, read from the questions)
 const TOKEN_NAMES := ["majority", "seats", "guard_cap", "pass_penalty", "gaffe_min", "gaffe_max",
-		"pleasing_table", "cool_off"]
+		"pleasing_table"]
 
 ## The room the {majority} and {seats} tokens describe.
 const FLOOR_DEBATE_ID := "ST02"

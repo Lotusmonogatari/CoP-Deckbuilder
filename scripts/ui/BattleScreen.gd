@@ -548,10 +548,6 @@ func _refresh() -> void:
 		_refresh_details(state)
 
 	_end_turn_button.disabled = state.is_over()
-	# While the turn so far is a clean one, the button says what ending it does to the gaffe meter. (Not the counter: longer words there push
-	# the row off the side of the screen.)
-	var cooling := engine.cool_off_due()
-	_end_turn_button.text = Text.say("battle.end_turn_cooling", {"amount": cooling}) if cooling > 0 else Text.say("battle.end_turn")
 	_finish_meeting_button.visible = engine.can_finish_meeting()
 
 	if state.is_over():
@@ -1623,15 +1619,6 @@ func _turn_notices(result: Dictionary, asks_questions: bool) -> Array[String]:
 			lines.append(passed_text)
 		else:
 			_messages.say(passed_text)
-
-	# A clean turn lowered the gaffe meter. Not said when a new opponent has just stepped up, whose fresh start may have emptied it anyway.
-	var cooled := int(result.get("cooled_off", 0))
-	if cooled > 0 and not engine.state.is_over() and (result.get("bout_won", {}) as Dictionary).is_empty():
-		var cooled_text := Text.say("battle.cooled_off", {"amount": cooled})
-		if asks_questions:
-			lines.append(cooled_text)
-		else:
-			_messages.say(cooled_text)
 
 	if bool(result.get("moderator_ignored", false)) and not engine.state.is_over():
 		lines.append(Text.say("battle.moderator_ignored", {"rise": Levers.whole("debate_ignored_rise")}))

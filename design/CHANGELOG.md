@@ -5072,6 +5072,8 @@ Every line before and after, and a verdict on each of the 100 ideas, is in `desi
 
 ## Cards, first batch: Cool Off, six repairs, and opponents tuned to match (2026-12-27, Cameron)
 
+**Set aside on 2026-12-28: none of this is in the game.** It waits with the card revision proposal.
+
 - **Cool Off.** A turn with at least one card played, and none that adds a gaffe, lowers the gaffe meter by 1 when it ends. The End turn button says so before, a notice after, and How to Play explains it (HT10).
 - **Six cards:** C01 gains 5 (was 4); C03 costs 2 (was 3); C11 costs 0 (was 1); C12 also gains 1; C52 and C54 no longer add a gaffe.
 - **Seven cards** (C09, C18, C30, C38, C47, C48, C51) pay their audience bonus from 30% of the arena, not 50%.

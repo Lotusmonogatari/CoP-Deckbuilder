@@ -109,7 +109,7 @@ The dues limit (`dues_limit_cap_percent` of the Funds cap: 90,000円 at the star
 
 Balance and Rules rows whose key is named in no catalog row's Amount, Caps, Inputs, Source or Difficulty (a warning, not a failure). 81 presentation levers (images, scrolling, cue timing, colours and the like) are left out of this list.
 
-479 levers in 100 groups (by the first word of the key):
+477 levers in 99 groups (by the first word of the key):
 
 - **accusation** (1): `accusation_triggers`
 - **amendment** (4): `amendment_carried_organization_move`, `amendment_law_effect`, `amendment_reaction`, `amendment_tabled_organization_move`
@@ -128,7 +128,6 @@ Balance and Rules rows whose key is named in no catalog row's Amount, Caps, Inpu
 - **city** (2): `city_look_alignment_needed`, `city_battle_figures`
 - **claim** (1): `claim_repeat_weeks`
 - **colleague** (2): `colleague_lend_reward_scandal`, `colleague_lend_segment`
-- **cool** (1): `cool_off_per_clean_turn`
 - **count** (1): `count_list_places`
 - **credibility** (1): `credibility_debit_recovery_percent`
 - **custom** (1): `custom_law_scale_percent`
@@ -160,7 +159,7 @@ Balance and Rules rows whose key is named in no catalog row's Amount, Caps, Inpu
 - **momentum** (5): `momentum_cold`, `momentum_cool`, `momentum_hot`, `momentum_limit`, `momentum_warm`
 - **mp** (8): `mp_visit_briefing_staff_rank`, `mp_visit_committee_member_percent`, `mp_visit_medium_points`, `mp_visit_questions`, `mp_visit_rapport_start_per_point`, `mp_visit_seats_won`, `mp_visit_strong_points`, `mp_visit_weak_points`
 - **open** (1): `open_card_collection`
-- **opponent** (3): `opponent_move_bonus`, `opponent_can_win_by_threshold`, `opponent_engine`
+- **opponent** (2): `opponent_can_win_by_threshold`, `opponent_engine`
 - **overheard** (4): `overheard_every`, `overheard_no_repeat`, `overheard_specific_boost`, `overheard_wobble`
 - **party** (4): `party_name_blur`, `party_name_wash`, `party_dues_hq_organization`, `party_dues_selection_organization`
 - **pass** (1): `pass_energy_penalty`
