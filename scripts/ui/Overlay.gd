@@ -62,11 +62,11 @@ const PANEL_MARGIN := 40
 var _title: Label
 var _back: Button
 var _confirm: Button
-## The foot: Confirm above Back, pinned to the bottom of the panel and outside the scrolling column, so a long list can never carry the
+## The foot: Back on the left and Confirm on the right (one way back, 2026-12-28, Cameron; Confirm used to sit above Back), pinned to the bottom of the panel and outside the scrolling column, so a long list can never carry the
 ## way out off the screen (a tester's report, 2026-11-28: the Levels list is thousands of pixels long and Back was at its end). The
 ## spacer at the end of the column keeps the last rows clear of the foot.
 var _foot: PanelContainer
-var _foot_column: VBoxContainer
+var _foot_column: HBoxContainer
 var _foot_plate: StyleBoxFlat
 ## The panel's own box, kept so the Office frame can recolour it and give it back (P13, 2026-11-20).
 var _backdrop: StyleBoxFlat
@@ -94,6 +94,7 @@ func _ready() -> void:
 	z_index = POPUP_Z
 	hide()
 	_build()
+	get_viewport().size_changed.connect(_update_foot)
 
 
 func _build() -> void:
@@ -129,10 +130,10 @@ func _build() -> void:
 	_foot_plate.content_margin_top = 14.0
 	_foot.add_theme_stylebox_override("panel", _foot_plate)
 	add_child(_foot)   # a child of the panel, not of the margin: the margin's own bottom edge is what keeps the list clear of it
-	_foot_column = VBoxContainer.new()
+	_foot_column = HBoxContainer.new()
 	_foot_column.name = "FootColumn"
 	_foot_column.add_theme_constant_override("separation", 14)
-	_foot_column.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+	_foot_column.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN   # _update_foot centres it on the screen
 	_foot_column.custom_minimum_size = Vector2(COLUMN_WIDTH, 0)
 	_foot.add_child(_foot_column)
 	_foot_column.minimum_size_changed.connect(_update_foot.call_deferred)
@@ -175,11 +176,9 @@ func _build() -> void:
 	# the Office's, most visits) used to leave these two buttons floating
 	# outside the tree, and nothing ever freed them: about 6 objects and
 	# 0.4 MB of text-layout memory per Office load (stress test, 2026-10-14).
-	# open() takes them out and puts them back at the bottom of the column.
 	_foot_column.add_child(_back)
 
-	# Hidden unless a caller asks for it. It sits ABOVE Back so the action
-	# the player most likely wants is the one under their thumb.
+	# Hidden unless a caller asks for it. It takes the rest of the row, to the right of Back, as on every framed page.
 	_confirm = Button.new()
 	_confirm.name = "Confirm"
 	_confirm.custom_minimum_size = Vector2(0, 110)
@@ -187,7 +186,6 @@ func _build() -> void:
 	_confirm.pressed.connect(Haptics.confirm)
 	_confirm.pressed.connect(_on_confirmed)
 	_foot_column.add_child(_confirm)
-	_foot_column.move_child(_confirm, 0)   # Confirm above Back
 	_back.visibility_changed.connect(_update_foot)
 	_confirm.visibility_changed.connect(_update_foot)
 
@@ -222,6 +220,7 @@ func open(heading: String, rows: Array[Control], confirm_text: String = "",
 	_confirm.disabled = not confirm_enabled
 	_confirm.visible = not confirm_text.is_empty()
 	_back.visible = show_back
+	_dress_foot()
 	_update_foot()
 
 	show()
@@ -232,8 +231,21 @@ func open(heading: String, rows: Array[Control], confirm_text: String = "",
 		_pin_to_top.call_deferred()
 
 
+## The same Back and main button as a framed page's bar (one way back, 2026-12-28): Back is narrow and outlined at the left, the main
+## button takes the rest of the row and wraps a long label. Done at every opening, because a card or a frame dresses them its own way.
+func _dress_foot() -> void:
+	var look := OfficeFrameStyles.look()
+	_foot_column.move_child(_back, 0)
+	OfficeFrameStyles.dress_back(_back, look)
+	PopupCardStyles.undress(_confirm)
+	LevelBriefingStyles.dress_button(_confirm, look, true, not _confirm.disabled)
+	_confirm.custom_minimum_size.y = OfficeFrameStyles.touch_height()
+	_confirm.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_confirm.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+
+
 ## Opens it as an Office screen on the shared frame (P13, 2026-11-20). The frame takes the whole panel, and this
-## panel's own Back button moves into its top bar as the "‹ Office" control, so Back, the escape key and the way
+## panel's own Back button moves into the bar at its foot, so Back, the escape key and the way
 ## out are exactly what they were. Opening anything else with `open` puts the plain column and Back back.
 func open_frame(frame: OfficeScreenFrame) -> void:
 	_build()
@@ -309,7 +321,6 @@ func _leave_frame() -> void:
 				lent.get_parent().remove_child(lent)
 				_foot_column.add_child(lent)
 			PopupCardStyles.undress(lent)
-		_foot_column.move_child(_confirm, 0)
 		remove_child(_card_host)
 		_card_host.queue_free()
 		_card_host = null
@@ -410,6 +421,15 @@ func content_rect() -> Rect2:
 	return _body.get_global_rect().merge(_foot.get_global_rect()) if _foot != null and _foot.visible else _body.get_global_rect()
 
 
+## The plate behind the buttons at a panel's foot. It matches the plates behind the labels (paper in Woodblock, dark in the others), so the
+## foot reads as part of the screen. The arena's Details page uses it too.
+static func foot_plate() -> StyleBoxFlat:
+	var box := StyleBoxFlat.new()
+	var plate := UiStyle.plate_colour()
+	box.bg_color = Color(plate.r, plate.g, plate.b, 0.94)
+	return box
+
+
 ## The foot shows only on the plain column and only while it holds a visible button. The list's own bottom margin is raised by the foot's
 ## height, so the scroll area ends where the foot begins: a row scrolled to the bottom edge is fully visible, not under the foot.
 func _update_foot() -> void:
@@ -418,12 +438,15 @@ func _update_foot() -> void:
 	var margin := get_node_or_null("Margin") as MarginContainer
 	var plain := margin != null and margin.visible and _card_host == null and _frame == null
 	var any := plain and ((_confirm != null and _confirm.visible) or (_back != null and _back.visible))
-	# The plate matches the plates behind the labels (paper in Woodblock, dark in the others) so the foot reads as part of the screen.
-	var plate := UiStyle.plate_colour()
-	_foot_plate.bg_color = Color(plate.r, plate.g, plate.b, 0.94)
+	_foot_plate.bg_color = foot_plate().bg_color
+	# Centred on the screen, not on the panel: a list's scroll bar makes the panel wider than the screen, and Back stood 18 px too far right.
+	if is_inside_tree():
+		_foot_plate.content_margin_left = maxf(0.0, (get_viewport_rect().size.x - COLUMN_WIDTH) / 2.0)
+	# As far from the bottom edge as a framed page's bar, and clear of a phone's own bar.
+	_foot_plate.content_margin_bottom = float(SafeArea.margin_for(PANEL_MARGIN, float(Layout.insets["bottom"])))
 	_foot.visible = any
 	if margin != null:
-		Layout.set_designed_margin(margin, "bottom", PANEL_MARGIN + (int(ceilf(_foot.get_combined_minimum_size().y)) if any else 0))
+		Layout.set_designed_margin(margin, "bottom", int(ceilf(_foot.get_combined_minimum_size().y)) + 14 if any else PANEL_MARGIN)
 
 
 func _input(event: InputEvent) -> void:

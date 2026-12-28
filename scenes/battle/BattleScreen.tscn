@@ -276,9 +276,21 @@ layout_mode = 2
 theme_type_variation = &"SmallLabel"
 autowrap_mode = 3
 
-[node name="DetailsClose" type="Button" parent="DetailsPanel/Margin/Scroll/Centre/Column"]
+[node name="Foot" type="PanelContainer" parent="DetailsPanel"]
+layout_mode = 2
+size_flags_vertical = 8
+
+[node name="Safe" type="MarginContainer" parent="DetailsPanel/Foot"]
+layout_mode = 2
+theme_override_constants/margin_top = 14
+theme_override_constants/margin_left = 40
+theme_override_constants/margin_right = 40
+theme_override_constants/margin_bottom = 40
+
+[node name="DetailsClose" type="Button" parent="DetailsPanel/Foot/Safe"]
 unique_name_in_owner = true
 layout_mode = 2
+size_flags_horizontal = 0
 text = "Back"
 
 [node name="CardZoom" type="PanelContainer" parent="."]

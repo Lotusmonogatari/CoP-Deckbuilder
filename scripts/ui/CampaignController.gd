@@ -132,6 +132,8 @@ func _draw() -> void:
 		"active_tab": _tab, "rows": rows,
 	})
 	frame.tab_chosen.connect(_on_tab)
+	if _tab == TAB_ACTIONS and (_picking or not _area_for.is_empty()):
+		frame.on_back = _on_picker_back   # choosing who or where: Back returns to the actions, not to the map
 	_venue_panel.open_frame(frame)
 	CampaignLook.end()
 
@@ -168,7 +170,6 @@ func _picker_rows(look: Dictionary) -> Array[Control]:
 	for booster: Dictionary in DataDB.boosters:
 		var id := str(booster.get("booster_id", ""))
 		rows.append(CampaignViews.org_row(look, booster, int(GameState.booster_standing.get(id, 0)), _on_org_picked))
-	rows.append(_back_button(look, "LettersBack"))
 	return rows
 
 
@@ -180,19 +181,7 @@ func _on_picker_back() -> void:
 
 ## The six areas, to choose which one an action is for (only during the campaign).
 func _area_picker_rows(look: Dictionary) -> Array[Control]:
-	var rows := StreetViews.area_picker(look, _on_area_picked)
-	rows.append(_back_button(look, "AreaPickBack"))
-	return rows
-
-
-func _back_button(look: Dictionary, node_name: String) -> Button:
-	var back := Button.new()
-	back.name = node_name
-	back.custom_minimum_size = Vector2(0, OfficeFrameStyles.touch_height())
-	back.text = Text.say("ui.back")
-	OfficeFrameStyles.dress_card_button(back, look, true)
-	back.pressed.connect(_on_picker_back)
-	return back
+	return StreetViews.area_picker(look, _on_area_picked)
 
 
 func _on_area_picked(area_id: String) -> void:

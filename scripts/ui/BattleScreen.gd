@@ -299,6 +299,11 @@ func _prepare_panels() -> void:
 	# The scrolling-screen picture behind the two full-screen panels (2026-11-13).
 	BaseImage.install_behind_panel(_details_panel)
 	BaseImage.install_behind_panel(_card_zoom)
+	# Details has the same Back as every page: bottom left, always in view, with the text ending above it (one way back, 2026-12-28).
+	%DetailsClose.text = Text.say("ui.back")
+	OfficeFrameStyles.dress_back(%DetailsClose, OfficeFrameStyles.look())
+	(_details_panel.get_node("Foot") as PanelContainer).add_theme_stylebox_override("panel", Overlay.foot_plate())
+	Layout.set_designed_margin(_details_panel.get_node("Margin") as MarginContainer, "bottom", int(OfficeFrameStyles.touch_height()) + 80)
 	for panel: Control in [_details_panel, _card_zoom, %OutcomePanel]:
 		# Above a raised or selected card in the hand (z 2 to 4), below the cue banner (Overlay.POPUP_Z).
 		panel.z_index = Overlay.POPUP_Z
@@ -1722,9 +1727,9 @@ func _say_opponent_turn(acting_opponent: Dictionary, speaker: String, move_cue: 
 var _menu_panel: Overlay = null
 var _how_to_play_panel: Overlay = null
 
-## Abandon Level, Settings and How to Play, added above the panel's Close.
+## Abandon Level, Settings and How to Play, added at the end of the Details panel.
 func _build_stage_menu() -> void:
-	var column := %DetailsClose.get_parent() as Control
+	var column := _details_text.get_parent() as Control
 	var rows: Array[Control] = [
 		UiKit.action_button(Text.say("stage_menu.abandon"), "", _ask_abandon, 100.0),
 		UiKit.action_button(Text.say("stage_menu.settings"), "", _show_stage_settings, 100.0),
@@ -1733,7 +1738,6 @@ func _build_stage_menu() -> void:
 	for index in rows.size():
 		rows[index].name = names[index]
 		column.add_child(rows[index])
-		column.move_child(rows[index], %DetailsClose.get_index())
 	# Abandoning only means something inside a level.
 	rows[0].visible = RunLevel.is_in_level(GameState)
 

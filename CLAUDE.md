@@ -326,3 +326,4 @@ How the code is organised (autoloads, the rules-versus-screens split, the battle
 - Station slider: the destination is the heading and an idle train hops; Namu is the Speaker wherever a floor vote is shown (2026-12-28, Cameron; branch `claude/clever-goodall-aagrc8`)
 - Quality of life, first batch: no small print, fuller pages, the Directive after the CPTPP vote, an energy warning, list filters, figures for undrawn people; outline for one way back and a wording table (2026-12-28, Cameron; branch `claude/clever-goodall-aagrc8`)
 - Sixty approved wordings, one "‹ Back" at the bottom left of every framed page, and dates with four-digit years (2026-12-28, Cameron; branch `claude/clever-goodall-aagrc8`)
+- "‹ Back" at the bottom left on the Gauntlets list, the older windows, the arena's Details page, and the Campaign Office's choosing pages (2026-12-28, Cameron; branch `claude/clever-goodall-aagrc8`)

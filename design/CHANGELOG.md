@@ -5151,3 +5151,13 @@ New Text rows are drafts for Cameron. "This office" was planned as a filter and 
 | Living Office pins | A long name keeps to one line and widens its pin; "Office Management" used to sit on top of the words "Front desk" |
 
 New Text rows are drafts for Cameron.
+
+
+## Back at the bottom left on the older windows too (2026-12-28, Cameron)
+
+| Item | What changed |
+|---|---|
+| Older windows | The Gauntlets list, End of Week Payments, Fire, New game, Abandon, the whip's details, and every other window on the plain panel: "‹ Back" at the bottom left, the main button to its right (it used to sit above Back), in the same place and look as the framed pages (`Overlay._dress_foot`) |
+| The arena's Details page | Its Back was at the end of the text; it stays in view at the bottom left now |
+| Campaign Office | Choosing an organization or an area had a second Back inside the page; the one at the bottom left does that job now, and returns to the actions |
+| Gauntlets list | Its scroll bar made the page wider than the screen, so its Back stood a little too far right; the foot is lined up with the screen |

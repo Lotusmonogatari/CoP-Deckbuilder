@@ -1,6 +1,6 @@
 # One way back (outline, 2026-12-28)
 
-*Item 10 of the quality-of-life checklist. Cameron said "go" on 2026-12-28: bottom left, and only the word "‹ Back". **Built:** every page that shares one frame, the briefing, the places, the station, the Library, and the pages abroad. **Not yet:** the Gauntlets list at home and the older small windows. They wait for his look at the first pictures.*
+*Item 10 of the quality-of-life checklist. Cameron said "go" on 2026-12-28: bottom left, and only the word "‹ Back". **Built:** every page that shares one frame, the briefing, the places, the station, the Library, and the pages abroad. The Gauntlets list at home, the older windows, the arena's Details page, and the Campaign Office's two choosing pages followed on his second "go" the same day. **Kept as they were:** pop-up cards, and "Roll up" on a Library document.*
 
 ## In short
 

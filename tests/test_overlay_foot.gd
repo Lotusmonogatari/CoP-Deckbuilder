@@ -29,12 +29,25 @@ func test_back_is_in_the_foot_not_in_the_scrolling_column() -> void:
 	assert_true(back.is_visible_in_tree())
 
 
-func test_confirm_sits_above_back_in_the_foot() -> void:
-	_panel.open("A choice", _long_rows(3), "Do it")
-	var foot := _panel.get_node("Foot/FootColumn")
-	assert_eq(foot.get_child(0).name, "Confirm")
-	assert_eq(foot.get_child(1).name, "Back")
-	assert_true((foot.get_child(0) as Button).visible)
+## One way back (2026-12-28, Cameron): Back at the bottom left, the main button to its right, also after a card or a frame borrowed them.
+func test_back_stands_left_of_confirm_in_the_foot() -> void:
+	for before: String in ["nothing", "a card", "a frame"]:
+		if before == "a card":
+			_panel.open_card({"title": "Card"}, "Yes", "No")
+		elif before == "a frame":
+			var frame := OfficeScreenFrame.new()
+			frame.setup({"title": "Page", "rows": []})
+			_panel.open_frame(frame)
+		_panel.open("A choice", _long_rows(3), "Do it")
+		await get_tree().process_frame
+		await get_tree().process_frame
+		var foot := _panel.get_node("Foot/FootColumn")
+		var back := foot.get_node("Back") as Button
+		var confirm := foot.get_node("Confirm") as Button
+		assert_true(confirm.visible)
+		assert_lt(back.get_global_rect().end.x, confirm.global_position.x + 1.0, "Back is left of the main button after " + before)
+		assert_almost_eq(back.global_position.y, confirm.global_position.y, 1.0, "on one row after " + before)
+		assert_gt(confirm.size.x, back.size.x, "the main button is the wide one after " + before)
 
 
 func test_the_foot_is_not_drawn_when_there_is_no_button_to_show() -> void:
