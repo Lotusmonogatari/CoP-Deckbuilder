@@ -20,3 +20,10 @@ func test_factor_reads_the_balance_levers_and_defaults_to_no_change() -> void:
 func test_scaled_sizes_round_and_never_vanish() -> void:
 	assert_eq(TextScale.scaled(40, 1.2), 48)
 	assert_eq(TextScale.scaled(10, 0.5), 8)
+
+
+func test_readable_text_has_a_floor_that_grows_with_large_and_never_shrinks() -> void:
+	assert_eq(TextScale.readable(20, 1.0, 32.0), 32, "small print is raised to the least size")
+	assert_eq(TextScale.readable(20, 0.9, 32.0), 32, "Small never goes under it")
+	assert_eq(TextScale.readable(20, 1.2, 32.0), 38, "Large raises it")
+	assert_eq(TextScale.readable(50, 1.2, 32.0), 60, "anything bigger is scaled as before")

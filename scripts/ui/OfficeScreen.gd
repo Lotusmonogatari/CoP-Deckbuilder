@@ -5389,7 +5389,7 @@ func _show_levels() -> void:
 	# A search box narrows the list below it by level name (2026-12-20).
 	var level_search := ListSearch.make(_levels_query)
 	level_search.query_changed.connect(_on_levels_query)
-	level_search.add_filters([["fits", Text.say("levels.filter_fits")], ["here", Text.say("levels.filter_here")], ["bill", Text.say("levels.filter_bill")],
+	level_search.add_filters([["fits", Text.say("levels.filter_fits")], ["bill", Text.say("levels.filter_bill")],
 		["topic", Text.say("levels.filter_topic")], ["new", Text.say("levels.filter_new")]], Layout.level_filters)
 	level_search.filters_changed.connect(Layout.set_level_filters)
 	rows.append(level_search)
@@ -5494,8 +5494,6 @@ func _level_filters(level: Dictionary) -> Array:
 	var out: Array = []
 	if RunCalendar.level_calendar_refusal(GameState, level).is_empty():
 		out.append("fits")
-	if Offices.is_here(level.get("location"), GameState.office_location):
-		out.append("here")
 	if not DataDB.get_floor_vote(level_id).is_empty():
 		out.append("bill")
 	if level.get("topic") != null:

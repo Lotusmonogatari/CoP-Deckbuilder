@@ -5120,3 +5120,21 @@ Suit identities with one signature condition each are approved, and all 70 cards
 | The Office behind a card | The page kept its plain list of buttons behind the whip's Directive and other cards. It is dressed first now. Each refresh also left an empty grid that pushed the page up; it is removed |
 | The news strip | Removing the white blocks had left Woodblock's strip with words the color of the strip; the strip is paper again |
 
+
+## Quality of life, first batch (2026-12-28, Cameron)
+
+Cameron chose the ten "do first" items of `design/review/QUALITY_OF_LIFE_CHECKLIST_2026-12-28.xlsx`. Eight are built; two wait for his word.
+
+| Item | What changed |
+|---|---|
+| Text size | The default stays Normal; only the smallest print grew (Balance `text_size_smallest`, 32) |
+| Cut-off words | A pop-up card is the right height from its first frames, and text longer than the screen fades with an arrow (`EdgeFade`) |
+| Blank screens | Text grows, then the page's pictures take what is left (`RoomFill`): places, station, and tracks. A short briefing shows its first arena. Who Goes and the Inventory are pages of cards with portraits and descriptions |
+| The whip's Directive | Starts on the first Monday at least 7 days after the CPTPP vote (Rules `directive_after_scene`, Balance `directive_wait_days`) |
+| End turn | Names the energy left and asks once before wasting it; a switch in Administration |
+| Gauntlets list | Filters: Fits my hours, Bills, Topics, Not yet won. The search box is paper with dark words. "27 hours" stays on one line |
+| People not drawn yet | A dark figure in the party's color with the name (`StandInFigure`), in place of a file name |
+| One way back | Outline only: `design/proposals/ONE_WAY_BACK_2026-12-28.md` |
+| Wording | Before-and-after table for approval, nothing changed: `design/review/WORDING_REVIEW_2026-12-28.xlsx` |
+
+New Text rows are drafts for Cameron. "This office" was planned as a filter and left out: the list already shows only the office the player is at.
