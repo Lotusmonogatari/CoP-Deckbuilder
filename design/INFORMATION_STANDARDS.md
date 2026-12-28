@@ -141,6 +141,8 @@
 
 **One deliberate exception to "Japanese only beside English":** the Characters list (Administration) labels a person the player has not met yet with **誰ですか。** alone, Cameron's own wording (Text row `characters.unmet_name`).
 
+**Icons, blocks, and yen (Cameron, 2026-12-28).** An icon for an organization, party, audience, or country is drawn at a size a player can read (`IconSize`: the Balance row Icon Size: Smallest, times the text-size setting), with nothing over the picture: a change is written **under** it (`OrgChip.clear`). Text has **no white block** behind it; a see-through card behind a group of lines is fine. Yen is **30,000円**, never with the yen sign. A way to pay or travel that is shown can be used, or says why not.
+
 ## 6. Wording is data
 
 - **Every sentence the game says is a row in the workbook's Text tab**, asked for by a literal key (`Text.say("a.b")`, never a built-up key). The exporter errors for a key the code asks for and the tab lacks, and notes a row nothing asks for. `design/EDITING_TEXT.md` is the guide to changing each kind of prose.

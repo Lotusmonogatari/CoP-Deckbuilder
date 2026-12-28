@@ -108,18 +108,18 @@ static func make(target_id: String, delta: int, preview: bool = false, wanted: f
 
 ## A chip whose picture nothing covers (2026-12-28, Cameron): no fade over the icon, and the change under it in the look's own green or red.
 ## Tapping it still names the organization or party.
-## With `value`, where it now stands is written there too, "48 (-2)".
+## With `value`, the pop-up also says where it now stands.
 static func clear(target_id: String, delta: int, size: float, look: Dictionary, value: int = -1) -> VBoxContainer:
 	var cell := VBoxContainer.new()
 	cell.name = "Clear_%s" % target_id
 	cell.set_meta("target_id", target_id)
 	cell.add_theme_constant_override("separation", 0)
-	var chip := make(target_id, delta, true, size, false)
+	var chip := make(target_id, delta, true, size, false, "" if value < 0 else Text.say("chip.now_at", {"value": value}))
 	chip.get_node("Shade").free()
 	cell.add_child(chip)
 	var mark := Label.new()
 	mark.name = "Change"
-	mark.text = "%+d" % delta if value < 0 else str(value) if delta == 0 else Text.say("chip.value_change", {"value": value, "change": "%+d" % delta})
+	mark.text = "%+d" % delta if delta != 0 else "0"
 	mark.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	if delta != 0:
 		mark.add_theme_color_override("font_color", look["up"] if delta > 0 else look["down"])

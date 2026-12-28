@@ -58,7 +58,7 @@ static func opinions(gs: Node) -> Dictionary:
 	return now
 
 
-## The parties whose opinion moved since the week began, [ { id, change } ], biggest gain first; the next week is counted from here. A save made
+## The parties whose opinion moved since the week began, [ { id, change, now } ], biggest gain first; the next week is counted from here. A save made
 ## before this was recorded reports none the first time.
 static func settle_week(gs: Node) -> Array:
 	var now := opinions(gs)
@@ -66,7 +66,7 @@ static func settle_week(gs: Node) -> Array:
 	for id: String in now:
 		var change := int(now[id]) - int(gs.party_opinion_week.get(id, now[id]))
 		if change != 0:
-			changes.append({"id": id, "change": change})
+			changes.append({"id": id, "change": change, "now": int(now[id])})
 	changes.sort_custom(func(a: Dictionary, b: Dictionary) -> bool: return int(a["change"]) > int(b["change"]))
 	gs.party_opinion_week = now
 	return changes

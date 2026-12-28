@@ -609,7 +609,7 @@
   "characters.unmet_detail": "You have not met this person yet.",
   "characters.unmet_name": "誰ですか。",
   "characters.visitors_heading": "Those in the community.",
-  "chip.value_change": "{value} ({change})",
+  "chip.now_at": "Now at {value}",
   "choice.chance": "1 in {count}: {list}",
   "choice.gives": "Gives: {list}",
   "choice.gives_nothing": "Nothing extra: you hear what is said around you.",

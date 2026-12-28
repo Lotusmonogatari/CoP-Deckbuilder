@@ -407,3 +407,5 @@ Cameron approved removing superseded papers (and, later that day, the unreferenc
 **New candidates (nothing deleted):** Text rows `assign.office_has_it`, `assign.outcome_nothing`, `dayreport.attention_hint`, `dayreport.tasks_heading`, `staff.mentoring_body`, `stage.tag_listen`, `stage.tag_perform`, `trim.done`; the sealed look in `CodexViews.closed_scroll` with `codex.sealed`.
 
 **2026-12-26, nothing deleted:** Text row `briefing.meta.one` (the briefing now counts arenas, meetings and votes with rows of their own).
+
+**2026-12-28, nothing deleted:** Text rows no code asks for any more: `amendment.heading` and `amendment.parties`, `briefing.refuse_tickets`, `newweek.bar_line`, `newweek.bar_line_still`, `discard.chosen`, and `battle.speaker_and_org`.

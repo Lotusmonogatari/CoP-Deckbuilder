@@ -155,7 +155,8 @@ func test_the_debate_hears_its_own_lines_and_other_rooms_never_do() -> void:
 		var bill_id := str(entry[1]["bill_id"])
 		var debate := ""
 		for i in range(1, 12):
-			var id := str(DataDB.get_level(entry[0]).get("stage_%d" % i, ""))
+			var slot: Variant = DataDB.get_level(entry[0]).get("stage_%d" % i)   # an empty slot is null: looking it up only prints warnings
+			var id := str(slot) if slot != null else ""
 			if not id.is_empty() and str(DataDB.get_stage(id).get("stage_type", "")) == "Floor Debate":
 				debate = id
 		for suit: Dictionary in DataDB.suits:

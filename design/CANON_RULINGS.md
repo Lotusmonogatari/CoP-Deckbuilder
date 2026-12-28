@@ -517,3 +517,7 @@ These replace the older note in section 1 that no minister changes after October
 | Prices and frequency | Casework asks for 30,000円 at most, and is about one in three of the chance events at the District office |
 
 **Open:** whether the wartime memorial (T17, I01) and the harassment stories (B20, D12) belong in the game. The 100 ideas are sorted in `design/review/CASEWORK_AND_IDEAS_2026-12-27.xlsx`; none is approved to build.
+
+## 34. What the legislature is called (Cameron, 2026-12-28)
+
+The two approved terms are **Parliament** and **(the) National Assembly**. Never "the House" or "this House". **Open:** whether the short form "the Assembly" (about 900 places) may stay.

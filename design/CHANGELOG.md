@@ -5085,3 +5085,25 @@ Every line before and after, and a verdict on each of the 100 ideas, is in `desi
 ## The card revision saved as a proposal (2026-12-28, Cameron)
 
 Suit identities with one signature condition each are approved, and all 70 cards are drafted to fit them. The work is **on hold** behind Cameron's playtest issues, and none of the draft is in the game. Everything needed to pick it up is in `design/proposals/card_revision_2026-12-27/PROPOSAL.md`.
+
+## Playtest batches 1 to 8 (2026-12-28, Cameron)
+
+| Batch | What was reported | What changed |
+|---|---|---|
+| 1 | A cue said "Null" | 42 opponent lines have no written reply; the other person now has the last word (`StageTransition._reply`) |
+| 1 | `{staff}` shown with nobody hired | It was never filled in. It is now the first hired person's name, or "a National Assembly staffer" at the Capitol and "a party staffer" elsewhere |
+| 2 | "The House" for the National Assembly | 139 lines say Parliament or the National Assembly; the two voice guides say so too |
+| 2 | Floor votes without the floor | The 14 "Floor Vote:" scenes show the National Assembly floor |
+| 3 | Amendment icons hidden by the color | One line of text, then clear icons with the change under each (`OrgChip.clear`) |
+| 3 | Party names on the vote screen | Removed under the leaders |
+| 4 | Icons too small | One rule for every organization, party, audience, and country icon (`IconSize`): never under the Balance row Icon Size: Smallest (96), and they follow the text-size setting. Nothing lies over an icon that has no change to show |
+| 4 | A ticket and a car that could not be pressed | A gauntlet with two trips asked for two tickets. One ticket now pays for one trip and the rail pass takes the other; the briefing says which. The words on the buttons no longer run out of them |
+| 4 | "From the opening split" | Removed from both lines that said it |
+| 5 | The Credibility card | Suggestions only: `design/review/credibility_mockups_2026-12-28.png` |
+| 6 | White blocks behind text | Gone in Woodblock. Ink on paper is plain; words straight on a room picture are light with a thin dark edge (`TextHalo`). The see-through cards stay |
+| 7 | The yen sign | 84 visitor choices now say 30,000円, and the exporter refuses the yen sign |
+| 7 | The new week report | "Party Opinion Changes" (party icons, changes, and the dues line), "Drift in Organizations' Opinion", and the countries as icons. Every icon shows only the change; a tap gives the name and where it now stands. New saved field: `party_opinion_week` |
+| 8 | The discard line | "Selected 0 of 1 card to discard." |
+| 8 | The reporter's organization shown twice | Only the name and title now |
+
+**Not changed, for Cameron:** an event's hour and its choice's hours are still shown apart (EV178 costs 1 + 2 hours), and the check against the hours left ignores the event's own hour.

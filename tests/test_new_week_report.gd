@@ -24,7 +24,7 @@ func _marks(root: Node, row: String) -> Array:
 
 
 func test_parties_that_moved_show_with_their_change_and_the_dues_line() -> void:
-	var view := _frame({"dues": {"total": 0}, "parties": [{"id": "PT02", "change": 3}, {"id": "PT04", "change": -2}]})
+	var view := _frame({"dues": {"total": 0}, "parties": [{"id": "PT02", "change": 3, "now": 53}, {"id": "PT04", "change": -2, "now": 40}]})
 	var card := view.find_child("WeekParties", true, false)
 	assert_eq(_marks(card, "PartyIcons"), [["PT02", "+3"], ["PT04", "-2"]])
 	var words := card.find_children("*", "Label", true, false).map(func(l: Label) -> String: return l.text)
@@ -38,7 +38,7 @@ func test_an_organization_moved_twice_shows_once_with_the_sum() -> void:
 	assert_null(view.find_child("WeekChanged", true, false), "nothing else changed, so no empty card")
 
 
-func test_countries_are_icons_with_where_they_stand() -> void:
+func test_countries_are_icons_with_the_change_alone() -> void:
 	var bars := RunBars.settle_week(GameState)
 	for bar: Dictionary in bars:
 		bar["visited"] = false
@@ -47,7 +47,19 @@ func test_countries_are_icons_with_where_they_stand() -> void:
 		bar["after"] = 48
 	var marks := _marks(_frame({"bars": bars}).find_child("WeekBarsElsewhere", true, false), "CountryIcons")
 	assert_eq(marks.size(), bars.size())
-	assert_eq(marks[0][1], Text.say("chip.value_change", {"value": 48, "change": "-2"}))
+	assert_eq(marks[0][1], "-2", "the change, as for parties and organizations")
+
+
+func test_a_tapped_icon_says_its_name_and_where_it_stands() -> void:
+	var cell: Control = autofree(OrgChip.clear("BO04", -5, 132.0, OfficeFrameStyles.look(), 31))
+	add_child(cell)
+	var chip := cell.get_child(0) as Button
+	chip.pressed.emit()
+	await wait_frames(2)
+	var words := ""
+	for label: Label in get_tree().root.find_children("*", "Label", true, false):
+		words += label.text + "|"
+	assert_string_contains(words, OrgChip.name_of("BO04") + "\n" + Text.say("chip.now_at", {"value": 31}))
 
 
 func test_the_week_counts_party_changes_from_its_start() -> void:

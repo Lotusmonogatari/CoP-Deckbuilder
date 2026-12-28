@@ -105,7 +105,7 @@ static func _parties_card(changes: Array, dues: Dictionary, look: Dictionary) ->
 	column.add_child(UiKit.line(Text.say("newweek.party_line")))
 	var icons := _icon_row("PartyIcons")
 	for change: Dictionary in changes:
-		icons.add_child(OrgChip.clear(str(change["id"]), int(change["change"]), CHIP, look))
+		icons.add_child(OrgChip.clear(str(change["id"]), int(change["change"]), CHIP, look, int(change["now"])))
 	column.add_child(icons)
 	return card
 
@@ -128,7 +128,7 @@ static func _add_standing(column: Node, entries: Array, words: String, look: Dic
 	var icons := _icon_row("StandingIcons")
 	for id: String in by_id:
 		if by_id[id] != 0:
-			icons.add_child(OrgChip.clear(id, by_id[id], CHIP, look))
+			icons.add_child(OrgChip.clear(id, by_id[id], CHIP, look, int(GameState.booster_standing.get(id, 0))))
 	column.add_child(icons)
 
 
