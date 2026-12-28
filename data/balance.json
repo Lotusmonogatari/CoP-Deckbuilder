@@ -643,5 +643,6 @@
   "party_name_blur": 40,
   "city_look_alignment_needed": 100,
   "icon_size_smallest": 96,
+  "travel_swipe_hint_seconds": 3,
   "xp_tiers": {}
 }

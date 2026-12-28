@@ -109,7 +109,7 @@ The dues limit (`dues_limit_cap_percent` of the Funds cap: 90,000円 at the star
 
 Balance and Rules rows whose key is named in no catalog row's Amount, Caps, Inputs, Source or Difficulty (a warning, not a failure). 81 presentation levers (images, scrolling, cue timing, colours and the like) are left out of this list.
 
-478 levers in 100 groups (by the first word of the key):
+479 levers in 100 groups (by the first word of the key):
 
 - **accusation** (1): `accusation_triggers`
 - **amendment** (4): `amendment_carried_organization_move`, `amendment_law_effect`, `amendment_reaction`, `amendment_tabled_organization_move`
@@ -198,7 +198,7 @@ Balance and Rules rows whose key is named in no catalog row's Amount, Caps, Inpu
 - **topic** (1): `topic_opposing_draw_percent`
 - **trade** (19): `trade_ally_cost`, `trade_cost_donation`, `trade_cost_help`, `trade_cost_party_favor`, `trade_cost_sentiment`, `trade_favor_no_deal_seats`, `trade_favor_refuse_seats`, `trade_flagship_no_deal_seats`, `trade_flagship_refuse_seats`, `trade_help_seats`, `trade_leverage_asked_bonus`, `trade_leverage_other_bonus`, `trade_leverage_standing_percent`, `trade_medium_points`, `trade_party_favor`, `trade_patron_cost`, `trade_sentiment_standing`, `trade_strong_points`, `trade_weak_points`
 - **training** (1): `training_coupon_item`
-- **travel** (13): `travel_encounter_one_in`, `travel_forced_hours`, `travel_hours_car_pc01`, `travel_hours_car_pc02`, `travel_hours_car_pc03`, `travel_hours_plane_pc04`, `travel_hours_train_pc01`, `travel_hours_train_pc02`, `travel_hours_train_pc03`, `travel_hours_train_pc04`, `travel_promise_warning_hours`, `travel_swipe_commit_percent`, `travel_at_weekend`
+- **travel** (14): `travel_encounter_one_in`, `travel_forced_hours`, `travel_hours_car_pc01`, `travel_hours_car_pc02`, `travel_hours_car_pc03`, `travel_hours_plane_pc04`, `travel_hours_train_pc01`, `travel_hours_train_pc02`, `travel_hours_train_pc03`, `travel_hours_train_pc04`, `travel_promise_warning_hours`, `travel_swipe_commit_percent`, `travel_swipe_hint_seconds`, `travel_at_weekend`
 - **trip** (1): `trip_flight_hours`
 - **turn** (1): `turn_limit_outcome`
 - **ui** (2): `ui_style_seat_count`, `ui_style_seat_outer_row_percent`

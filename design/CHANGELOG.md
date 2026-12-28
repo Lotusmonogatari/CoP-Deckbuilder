@@ -5112,7 +5112,7 @@ Suit identities with one signature condition each are approved, and all 70 cards
 |---|---|
 | Travel in a gauntlet's briefing | One row for each direction ("To Akeno Shinmachi", "Back to the Capitol") with the rail pass and every kind of ticket held, and how many are left. Each is chosen on its own (`Travel.trip_modes`, `RunOffices.level_travel_rows`). The line about travel at the top shows only when there is no ticket to choose |
 | Credibility (Upkeep) | One bar with a mark where a Rumor! and a Scandal! can be answered, then a bar for each group beside its suit. A tap opens the group: the cards played, and its organizations as icons (`CredibilityCards`). Slips and Blunders! sits directly above and no longer says when the next check comes |
-| The travel slider | No words in the box with the train, car, or plane: the card around it says where, how long, and by what. A flight that cannot be taken says why on a line under the slider |
+| The travel slider | No words in the box with the train, car, or plane: the card around it says where, how long, and by what. A flight that cannot be taken says why on a line under the slider. The card's heading is the destination ("To Akeno Shinmachi"). Left alone for 3 seconds (Balance row Travel Swipe Hint Seconds), the train hops along its track and bounces back |
 | Suit colors | Taken from the card templates: Earnest straw gold, Emotional cherry pink, Appeal wave blue, Data Driven shoji wood, Divisive castle stone, Duplicitous ninja night. The venue screens' suit names use the same colors |
 | Hours | A choice that costs hours needs room for the event's own hours too; the button still shows only the choice's |
 | Missing replies | All 42 opponent lines have a player reply (drafts for Cameron) |

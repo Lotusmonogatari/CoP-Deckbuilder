@@ -22,6 +22,10 @@ const PLANE_NOSE := 34.0
 const MARGIN := 18.0
 const TAP_SLOP := 14.0
 const SPRING_TIME := 0.25
+## The hop that shows the strip can be pulled (2026-12-28, Cameron): from the box's edge to the right edge of the train's first window.
+const HOP := MARGIN + 18.0 + 48.0
+const HOP_OUT := 0.3
+const HOP_BACK := 0.6
 
 var text: String = ""
 ## A greyed strip ignores drags and taps.
@@ -45,11 +49,34 @@ var _pressing := false
 var _dragging := false
 var _press_x := 0.0
 var _spring: Tween
+var _idle := 0.0   # seconds on screen since the last touch or hop
 
 
 func _ready() -> void:
 	custom_minimum_size = Vector2(0, HEIGHT)
 	mouse_filter = Control.MOUSE_FILTER_STOP
+
+
+## Left alone for the Balance row's seconds, the vehicle hops the way it travels and bounces back; again after each such wait.
+func _process(delta: float) -> void:
+	if disabled or _pressing or not is_visible_in_tree():
+		_idle = 0.0
+		return
+	_idle += delta
+	var wait := Levers.num("travel_swipe_hint_seconds")
+	if wait > 0.0 and _idle >= wait:
+		_idle = 0.0
+		hop()
+
+
+func hop() -> void:
+	if track_length() <= 0.0:
+		return
+	if _spring != null:
+		_spring.kill()
+	_spring = create_tween()
+	_spring.tween_method(_set_progress, 0.0, minf(1.0, HOP / track_length()), HOP_OUT).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+	_spring.tween_method(_set_progress, minf(1.0, HOP / track_length()), 0.0, HOP_BACK).set_trans(Tween.TRANS_BOUNCE).set_ease(Tween.EASE_OUT)
 
 
 ## The length the train can travel.
@@ -170,6 +197,7 @@ func _gui_input(event: InputEvent) -> void:
 func _begin(x: float) -> void:
 	if _spring != null:
 		_spring.kill()
+	_set_progress(0.0)   # it may have been caught in the middle of a hop
 	_pressing = true
 	_dragging = false
 	_press_x = x

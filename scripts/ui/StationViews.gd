@@ -125,16 +125,12 @@ static func tracks_card(look: Dictionary, hooks: Dictionary) -> PanelContainer:
 
 
 ## The areas one can go to by `mode`, each with the slider that takes the trip, and what is left of the week after it. For now the only
-## area is the other office's town (the District office's town from the Capitol, the Capitol from the District).
+## area is the other office's town, and it is the card's heading (the District office's town from the Capitol, the Capitol from the District).
 static func areas_card(look: Dictionary, mode: String, hooks: Dictionary) -> PanelContainer:
 	var destination := Offices.other(GameState.office_location)
-	var card := OfficeFrameStyles.card(look, Text.say("station.where_title", {"mode": TravelText.mode_name(mode)}))
+	var card := OfficeFrameStyles.card(look, Text.say("travel.destination", {"place": TravelText.place_name(destination)}))
 	card.name = "AreasCard"
 	var column := card.get_node("Column") as VBoxContainer
-	var area := UiKit.line(Text.say("travel.destination", {"place": TravelText.place_name(destination)}), "SmallLabel")
-	area.name = "AreaName"
-	area.custom_minimum_size.x = 0.0
-	column.add_child(area)
 	column.add_child(train_strip(hooks, mode))
 	var why := RunOffices.travel_refusal(GameState, mode)
 	var after := UiKit.line(why if not why.is_empty() else Text.say("travel.after_line", {"count": maxi(0, RunCalendar.work_hours_left(GameState) - RunOffices.trip_hours(GameState, mode))}), "SmallLabel")

@@ -109,3 +109,25 @@ func test_the_slider_draws_each_vehicle_and_keeps_its_track_inside_the_width() -
 		assert_lt(strip.track_length(), 900.0 - 2.0 * TravelStrip.MARGIN, "and it is shorter than the whole width")
 		widths[mode] = strip.track_length()
 	assert_gt(float(widths[Travel.CAR]), float(widths[Travel.PASS]), "the shorter car has a longer track than the train")
+
+
+func test_the_destination_is_the_heading_and_an_idle_train_hops() -> void:
+	var office := await _office()
+	office._venues.show_venue("VN06")
+	var card := StationViews.areas_card(OfficeFrameStyles.look(), Travel.PASS, {"mode": func() -> String: return Travel.PASS,
+		"confirm": func(_m: String) -> void: pass, "go": func(_m: String) -> void: pass})
+	add_child_autofree(card)
+	card.size = Vector2(900, 400)
+	await get_tree().process_frame
+	var place := {"place": TravelText.place_name(Offices.other(GameState.office_location))}
+	assert_eq((card.find_child("CardTitle", true, false) as Label).text, LevelBriefingStyles.title_text(OfficeFrameStyles.look(), Text.say("travel.destination", place)))
+	var strip := card.find_child("TravelButton", true, false) as TravelStrip
+	assert_eq(strip.progress(), 0.0)
+	strip._process(Levers.num("travel_swipe_hint_seconds"))
+	await get_tree().create_timer(TravelStrip.HOP_OUT).timeout
+	assert_gt(strip.progress(), 0.0, "it hops the way it travels")
+	assert_lt(strip.progress(), Levers.num("travel_swipe_commit_percent") / 100.0, "and never far enough to take the trip")
+	strip._begin(40.0)
+	assert_eq(strip.progress(), 0.0, "a finger on it stops the hop")
+	strip._end()
+	assert_eq(GameState.office_location, Offices.CAPITOL, "no trip was taken")
