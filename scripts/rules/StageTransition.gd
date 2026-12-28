@@ -58,9 +58,25 @@ static func briefing_exchange(rows: Array, kind: String, bill_id: String, lean: 
 		return not heard.has(line_key(kind, str(row.get("character_line_en", "")))))
 	var choices: Array = fresh if not fresh.is_empty() else mine
 	var row: Dictionary = choices[rng.randi_range(0, choices.size() - 1)]
-	var reply: Variant = row.get("player_reply_en")   # a blank cell is JSON null: a line the player answers another way
-	return {"character_line": str(row.get("character_line_en", "")), "player_reply": "" if reply == null else str(reply),
+	return {"character_line": str(row.get("character_line_en", "")), "player_reply": _reply(row),
 		"line_key": line_key(kind, str(row.get("character_line_en", "")))}
+
+
+## Whose turn it is when line `line` (from 0) is on the banner: each speaker has their own line and then the player's reply, if one is
+## written. -1 once everyone has spoken.
+static func speaker_at_line(speakers: Array, line: int) -> int:
+	for index in speakers.size():
+		line -= 1 if str((speakers[index] as Dictionary).get("player_reply", "")).is_empty() else 2
+		if line < 0:
+			return index
+	return -1
+
+
+## The player's reply in a Transition Dialogue row, "" when its cell is blank (JSON null): the other person has the last word. Read as text a
+## null is "<null>", which a player saw on screen (problem report, 2026-12-28).
+static func _reply(row: Dictionary) -> String:
+	var reply: Variant = row.get("player_reply_en")
+	return "" if reply == null else str(reply)
 
 
 ## "opponent" for an OPxx Character ID, "staff" for an SFxx one, "" for
@@ -184,7 +200,7 @@ static func pick_speakers(cast_rows: Array, dialogue_rows: Array, stage_id: Stri
 		speakers.append({
 			"character_id": character_id,
 			"character_line": str(exchange.get("character_line_en", "")),
-			"player_reply": str(exchange.get("player_reply_en", "")),
+			"player_reply": _reply(exchange),
 			"line_key": line_key(_heard_id(exchange, character_id), str(exchange.get("character_line_en", ""))),
 		})
 

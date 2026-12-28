@@ -1514,6 +1514,8 @@
   "event.scene_note_mandatory": "Mandatory. It opens on its date, wherever you are.",
   "event.scene_note_optional": "Optional. You chose to open this one.",
   "event.speaker_line": "{name}, {title}",
+  "event.staff_nobody_capitol": "a National Assembly staffer",
+  "event.staff_nobody_party": "a party staffer",
   "event.tab_coming": "Coming up",
   "event.tab_here": "Arrange here",
   "extreme.donors_missed": "The {group} gives only to members who voted Aye.",

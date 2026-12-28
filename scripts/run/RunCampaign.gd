@@ -509,6 +509,28 @@ static func fill_scene_text(gs: Node, event_id: String, text: String) -> String:
 	if out.contains("{campaign_staffer}"):
 		var member := CampaignStaff.best_free(gs.campaign_staff_hired, campaign_today(gs))
 		out = out.replace("{campaign_staffer}", str(_campaign_row(gs, str(member.get("staff_id", ""))).get("name", Text.say("campaign.staffer_unknown"))))
+	return _fill_staff(gs, event_id, out)
+
+
+## "{staff}" in an event's words: the first person hired, else, with nobody hired, a member of the National Assembly's staff at the Capitol
+## and of the party's staff anywhere else (Cameron's playtest report, 2026-12-28). A capital where the name opens a sentence.
+static func _fill_staff(gs: Node, event_id: String, text: String) -> String:
+	const TOKEN := "{staff}"
+	if not text.contains(TOKEN):
+		return text
+	var who := ""
+	for staff_id: String in RunStaffHire.all_hired_staff_ids(gs):
+		who = str(DataDB.get_staff(staff_id).get("name", ""))
+		if not who.is_empty():
+			return text.replace(TOKEN, who)
+	var at_the_capitol := RunEvents.event_office(gs, RunScenes.get_event(gs, event_id)) == Offices.CAPITOL
+	who = Text.say("event.staff_nobody_capitol" if at_the_capitol else "event.staff_nobody_party")
+	var opening := who.left(1).to_upper() + who.substr(1)
+	var parts := text.split(TOKEN)
+	var out := parts[0]
+	for i in range(1, parts.size()):
+		var before := out.strip_edges(false, true)
+		out += (opening if before.is_empty() or before.right(1) in [".", "!", "?"] else who) + parts[i]
 	return out
 
 

@@ -143,7 +143,8 @@ func _ready() -> void:
 		# (Cameron, 2026-12-07).
 		var staff_speaks := StageTransition.character_kind(str(speaker["character_id"])) != "opponent"
 		_banner.say(side, name, str(speaker["character_line"]), "", Color(0.0, 0.0, 0.0, 0.0), staff_speaks)
-		_banner.say(CueBanner.PLAYER, str(DataDB.player.get("name_en", "")), str(speaker["player_reply"]))
+		if not str(speaker["player_reply"]).is_empty():
+			_banner.say(CueBanner.PLAYER, str(DataDB.player.get("name_en", "")), str(speaker["player_reply"]))
 
 
 ## The briefing on where the vote stands (2026-12-07, Cameron): the presenter says their line in front of the room, the player replies, and a card shows
@@ -311,11 +312,8 @@ func _process(_delta: float) -> void:
 	var spoken := _lines_accounted_for - _lead_lines
 	if spoken < 0:
 		return
-	var total_lines := _speakers.size() * 2
-	if spoken >= total_lines:
-		return
-	var next_index: int = spoken / 2
-	if next_index != _current_speaker_index:
+	var next_index := StageTransition.speaker_at_line(_speakers, spoken)
+	if next_index >= 0 and next_index != _current_speaker_index:
 		_show_speaker(next_index)
 
 
