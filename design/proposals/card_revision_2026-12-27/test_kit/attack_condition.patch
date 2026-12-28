@@ -1,0 +1,29 @@
+--- a/scripts/rules/SpecialEffects.gd
++++ b/scripts/rules/SpecialEffects.gd
+@@ -84,7 +84,7 @@
+ 		return result
+ 
+ 	var special_key := str(key)
+-	if not KNOWN_KEYS.has(special_key):
++	if not KNOWN_KEYS.has(special_key.trim_prefix("attack_")):
+ 		push_warning("SpecialEffects: no effect called '%s'. The card will play as its plain numbers." % special_key)
+ 		return result
+ 
+@@ -92,6 +92,17 @@
+ 	var amount := 0 if value == null else int(value)
+ 	var share := float(context.get("segment_share", 0.0))
+ 
++	if special_key.begins_with("attack_"):
++		var gain := int(result.get("self_plus", 0))
++		result["self_plus"] = int(result.get("opp_minus", 0))
++		special_key = special_key.trim_prefix("attack_")
++		if special_key.begins_with(TARGET_SEGMENT_BONUS_PREFIX):
++			_add_target_segment_bonus(special_key, amount, share, result)
++		else:
++			_apply_named(special_key, amount, share, result, context)
++		result["opp_minus"] = int(result["self_plus"])
++		result["self_plus"] = gain
++		return result
+ 	if special_key.begins_with(TARGET_SEGMENT_BONUS_PREFIX):
+ 		_add_target_segment_bonus(special_key, amount, share, result)
+ 	else:

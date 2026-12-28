@@ -5079,3 +5079,7 @@ Every line before and after, and a verdict on each of the 100 ideas, is in `desi
 - **C68 is Let Your Voice Break** (was Words from the Soul).
 - **Opponents** attack and gain 2 more in every tier: one Balance row, Opponent Move Bonus. The opening deck wins 82% of the bot's fights (80% before the batch), and gaffe-heavy decks win far more than they did.
 - **Not done, at Cameron's word:** the seven trims, any change to attack cards, and The Law You Carried. Answer the Accusation is an outline only (`design/proposals/ANSWER_THE_ACCUSATION_2026-12-27.md`). The measurements are in `design/review/CARD_REVIEW_2026-12-27.md`.
+
+## The card revision saved as a proposal (2026-12-28, Cameron)
+
+Suit identities with one signature condition each are approved, and all 70 cards are drafted to fit them. The work is **on hold** behind Cameron's playtest issues, and none of the draft is in the game. Everything needed to pick it up is in `design/proposals/card_revision_2026-12-27/PROPOSAL.md`.

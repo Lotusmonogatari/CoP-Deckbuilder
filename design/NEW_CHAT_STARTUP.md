@@ -30,6 +30,7 @@ Point the assistant at this file at the start of a new session. The brief and th
 | `design/CHANGELOG.md` | A summary of September and October, then every dated change |
 | `design/CLEANUP_CANDIDATES.md` | Things that look removable. Nothing is deleted without Cameron's say-so |
 | `design/economy/` | The economy map (`tools/economy_map.py`) |
+| `design/proposals/card_revision_2026-12-27/PROPOSAL.md` | **On hold:** the card revision (suit identities approved, 70 cards drafted), its rulings, and how to pick it up |
 
 Working papers (finished plans, specs, reports) are in `design/proposals/`, `design/review/` and `design/bench/`; read one only when a code comment or the change log points at it. Many of the older ones were removed on 2026-12-16 and are in git history.
 

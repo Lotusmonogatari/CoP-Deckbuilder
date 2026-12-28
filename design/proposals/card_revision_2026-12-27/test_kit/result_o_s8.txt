@@ -1,0 +1,7 @@
+v8 none/-/0 268 525
+v8 leanAppeal/-/0 263 550
+v8 leanEarnest/-/0 256 354
+v8 leanData_Driven/-/0 252 309
+v8 leanDuplicitous/-/0 231 774
+v8 leanDivisive/-/0 233 739
+v8 leanEmotional/-/0 273 738
