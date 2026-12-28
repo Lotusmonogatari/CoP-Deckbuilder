@@ -67,7 +67,7 @@
   "amendment.locked": "The whip holds your vote on this bill, so you cannot table an amendment.",
   "amendment.no_hours": "Not enough work hours left this week: this needs {hours}, and only {left} are free.",
   "amendment.parties": "The parties will also react to the amendment accordingly:",
-  "amendment.reaction": "If you table an amendment, each side will have softer feelings moving forward. However, both sides will have a one-time reaction:",
+  "amendment.reaction": "The amendment will shift the following opinions:",
   "areas.band.cold": "Cold",
   "areas.band.cool": "Cool",
   "areas.band.hot": "Hot",

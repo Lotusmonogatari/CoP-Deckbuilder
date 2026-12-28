@@ -104,6 +104,25 @@ static func make(target_id: String, delta: int, preview: bool = false, size: flo
 	return chip
 
 
+## A chip whose picture nothing covers (2026-12-28, Cameron): no fade over the icon, and the change under it in the look's own green or red.
+## Tapping it still names the organization or party.
+static func clear(target_id: String, delta: int, size: float, look: Dictionary) -> VBoxContainer:
+	var cell := VBoxContainer.new()
+	cell.name = "Clear_%s" % target_id
+	cell.set_meta("target_id", target_id)
+	cell.add_theme_constant_override("separation", 0)
+	var chip := make(target_id, delta, true, size, false)
+	chip.get_node("Shade").free()
+	cell.add_child(chip)
+	var mark := Label.new()
+	mark.name = "Change"
+	mark.text = "%+d" % delta
+	mark.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	mark.add_theme_color_override("font_color", look["up"] if delta > 0 else look["down"])
+	cell.add_child(mark)
+	return cell
+
+
 ## A row of side chips: no numbers, green for "with" and red for "against".
 static func side_row(ids: Array, supports: bool, size: float = 90.0) -> HFlowContainer:
 	var flow := HFlowContainer.new()

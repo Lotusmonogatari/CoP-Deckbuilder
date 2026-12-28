@@ -761,18 +761,12 @@ func _show_parties(positions: Array) -> void:
 		var color := _party_color(position)
 		_show_disc_if_no_portrait(card, portrait, leader_id, color, DataDB.get_party_by_id(str(position.get("party_id", ""))))
 		swatch.color = color
-		name_label.text = str(position.get("party_name", ""))
-		# The party's colour stays in its disc and the line under it (Cameron, 2026-11-20); the name and the blurb are white on a
-		# dark plate so they read on any room picture.
-		name_label.add_theme_color_override("font_color", Color.WHITE)
+		name_label.visible = false   # the leader and the color say which party it is (Cameron, 2026-12-28)
+		# The party's colour stays in its disc and the line under it (Cameron, 2026-11-20); the blurb is white on a
+		# dark plate so it reads on any room picture.
 		cue_label.add_theme_color_override("font_color", Color.WHITE)
-		name_label.add_theme_stylebox_override("normal", ConversationStyles.words_plate())
 		cue_label.add_theme_stylebox_override("normal", ConversationStyles.words_plate())
 		cue_label.text = str(position.get("cue_text", ""))
-		if CityLook.active():
-			# A city's wide letters: the longest party name keeps to one line, below the size other words stop at.
-			name_label.add_theme_font_size_override("font_size", maxi(WordFit.fit_size(name_label.text, name_label.get_theme_font("font"),
-				name_label.get_theme_font_size("font_size"), _CARD_WIDTH - name_label.get_theme_stylebox("normal").get_minimum_size().x - 4.0, 14), 14))
 	_fit_party_row.call_deferred()
 
 

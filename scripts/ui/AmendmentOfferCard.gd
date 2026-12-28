@@ -1,25 +1,28 @@
 class_name AmendmentOfferCard
 extends RefCounted
-## The card on the offer to amend a bill (2026-12-23, worded by Cameron): feelings soften from here on, and how each organization and
-## party reacts to the tabling. Draws what RunAmendment.offer() hands it; it decides nothing.
+## The card on the offer to amend a bill: one line, and how each organization and then each party reacts to the tabling (2026-12-28, Cameron:
+## no other words, and icons large and uncovered enough to recognize). Draws what RunAmendment.offer() hands it; it decides nothing.
 
-const CHIP := 84.0
+const CHIP := 144.0
+const GAP := 12
 
 
 static func make(offer: Dictionary) -> PanelContainer:
 	var look := OfficeFrameStyles.look()
-	var card := OfficeFrameStyles.card(look, Text.say("amendment.heading"))
+	var card := OfficeFrameStyles.card(look)
 	card.name = "AmendmentCard"
 	var column := card.get_node("Column") as VBoxContainer
 	var reaction: Dictionary = offer.get("reaction", {})
 	column.add_child(_words(Text.say("amendment.reaction"), "AmendmentReaction"))
-	column.add_child(OrgChip.row(StanceLines.chip_entries(reaction.get("orgs", {})), true, CHIP))
-	var parties := StanceLines.chip_entries(reaction.get("parties", {}))
-	if not parties.is_empty():
-		column.add_child(_words(Text.say("amendment.parties"), "AmendmentPartiesHead"))
-		var party_row := OrgChip.row(parties, true, CHIP)
-		party_row.name = "AmendmentParties"
-		column.add_child(party_row)
+	var shifts := HFlowContainer.new()
+	shifts.name = "AmendmentShifts"
+	shifts.add_theme_constant_override("h_separation", GAP)
+	shifts.add_theme_constant_override("v_separation", GAP)
+	for group: String in ["orgs", "parties"]:
+		for entry: Dictionary in OrgChip.sorted(StanceLines.chip_entries(reaction.get(group, {}))):
+			shifts.add_child(OrgChip.clear(str(entry["id"]), int(entry["delta"]), CHIP, look))
+	column.add_child(shifts)
+	# Only when it cannot be tabled: a button that cannot be pressed says why (Information Standard 2).
 	var why := _refusal(offer)
 	if not why.is_empty():
 		var note := _words(why, "AmendmentRefusal")
@@ -38,8 +41,8 @@ static func _refusal(offer: Dictionary) -> String:
 	return ""
 
 
-static func _words(text: String, node: String, variation: StringName = &"") -> Label:
-	var label := UiKit.line(text, variation)
+static func _words(text: String, node: String) -> Label:
+	var label := UiKit.line(text)
 	label.name = node
 	label.custom_minimum_size.x = 0.0
 	return label
