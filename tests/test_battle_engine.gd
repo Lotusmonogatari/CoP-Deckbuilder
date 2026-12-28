@@ -726,6 +726,24 @@ func test_the_turn_limit_switch_does_not_override_a_scored_stage() -> void:
 #   "continuous"  the floor debate. Five opponents sharing one seat count
 #                 and one clock. Beat one and the next inherits the room.
 
+func test_ending_a_turn_wastes_energy_only_while_a_card_could_still_be_played() -> void:
+	var engine := _start()
+	engine.state.energy_mode = "per_turn"
+	var id := str(engine.state.hand[0])
+	var cost := engine.card_cost(engine._cards[id])
+	engine.state.hand.assign([id])
+	engine.state.energy = cost + 1
+	assert_true(engine.would_waste_energy(), "energy and a card to spend it on")
+	engine.state.energy = 0
+	assert_false(engine.would_waste_energy(), "no energy left")
+	engine.state.energy = cost + 1
+	engine.state.hand.clear()
+	assert_false(engine.would_waste_energy(), "no card left")
+	engine.state.hand.assign([id])
+	engine.state.energy_mode = "pool"
+	assert_false(engine.would_waste_energy(), "one pool for the whole fight carries over")
+
+
 func _three_in_a_row(overrides: Dictionary = {}) -> Dictionary:
 	var base := {
 		"stage": TestFixtures.stage({

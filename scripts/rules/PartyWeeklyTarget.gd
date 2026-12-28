@@ -12,6 +12,12 @@ extends RefCounted
 ## Pure and UI-free (CLAUDE.md section 12): standing comes in as a Dictionary, and the random roll comes in as a number from 0 to 1.
 
 
+## Whether the whip has begun giving Directives on `today`: the first comes at the first week's start at least `wait_days` after the vote it waits
+## for (2026-12-28, Cameron). `vote_day` is the day of that vote, or -1 while it has not been held.
+static func has_begun(vote_day: int, today: int, wait_days: int) -> bool:
+	return vote_day >= 0 and today - vote_day >= wait_days
+
+
 ## The row's range as { ok, low, high }. A range that does not look like "low-high" is not ok.
 static func parse_range(text: String) -> Dictionary:
 	var parts := text.strip_edges().split("-")

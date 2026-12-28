@@ -569,5 +569,11 @@
     "options": "Stage Types separated by semicolons",
     "question": "In which rooms is there no crowd? Lines said there use the Private Wordings tab.",
     "notes": "Arena language (2026-12-26). Cameron."
+  },
+  "directive_after_scene": {
+    "value": "DS09",
+    "options": "a Decision Scene ID, or blank",
+    "question": "Which vote does the party whip wait for before the first weekly Directive? DS09 is the vote on joining the CPTPP. Blank: Directives come from the first week.",
+    "notes": "2026-12-28, Cameron. The wait after it is the Balance row \"Directive Wait Days\"."
   }
 }

@@ -24,6 +24,8 @@ var text_size_setting := TextScale.NORMAL
 var image_scroll_enabled := true
 ## Haptic buzz on confirming buttons (2026-11-11). Saved with the other settings.
 var haptics_enabled := true
+## Whether End turn asks twice while energy could still be used (2026-12-28, Cameron).
+var energy_warning_enabled := true
 ## More time on the street (2026-12-26): doubles every countdown of the drive and the pavement, for slower hands.
 var street_slow_enabled := false
 var image_pan_enabled := true
@@ -247,6 +249,13 @@ func toggle_haptics() -> bool:
 	return haptics_enabled
 
 
+## Turns the warning before unused energy is lost on or off and remembers it.
+func toggle_energy_warning() -> bool:
+	energy_warning_enabled = not energy_warning_enabled
+	_save_settings()
+	return energy_warning_enabled
+
+
 func toggle_street_slow() -> bool:
 	street_slow_enabled = not street_slow_enabled
 	_save_settings()
@@ -346,6 +355,8 @@ func _load_settings() -> void:
 		image_pan_enabled = parsed["image_pan"]
 	if parsed.get("haptics") is bool:
 		haptics_enabled = parsed["haptics"]
+	if parsed.get("energy_warning") is bool:
+		energy_warning_enabled = parsed["energy_warning"]
 	if parsed.get("street_slow") is bool:
 		street_slow_enabled = parsed["street_slow"]
 	scroll_speed_level = ScrollSpeed.clean(parsed.get("scroll_speed"))
@@ -366,7 +377,7 @@ func _save_settings() -> void:
 	if file != null:
 		file.store_string(JSON.stringify({"text_size": text_size_setting, "battle_view": battle_view,
 			"image_scroll": image_scroll_enabled, "image_pan": image_pan_enabled,
-			"haptics": haptics_enabled, "street_slow": street_slow_enabled, "scroll_speed": scroll_speed_level, "volumes": volume_levels,
+			"haptics": haptics_enabled, "energy_warning": energy_warning_enabled, "street_slow": street_slow_enabled, "scroll_speed": scroll_speed_level, "volumes": volume_levels,
 			"music_off": music_off}))
 
 

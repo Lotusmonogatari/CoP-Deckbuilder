@@ -397,7 +397,13 @@ func _found_path() -> String:
 ## to name the file.
 func _label_text() -> String:
 	if kind == Kind.CHARACTER:
-		return ArtLoader.expected_character_path(art_id, expression).get_file()
+		var file := ArtLoader.expected_character_path(art_id, expression).get_file()
+		if Engine.is_editor_hint():
+			return file
+		var person := StandInFigure.name_of(art_id)
+		if person.is_empty():
+			return file
+		return person + "\n" + file if OS.is_debug_build() else person   # players see the name alone (2026-12-28, Cameron)
 	return art_id
 
 

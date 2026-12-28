@@ -67,7 +67,12 @@ static var _placeholder_cache: Dictionary = {}
 ## pick one up by accident. See character_path()/_outfit_variant().
 static func character(character_id: String, expression: String = NEUTRAL,
 		stage_id: String = "") -> Texture2D:
-	return _load(character_path(character_id, expression, stage_id), character_id)
+	var path := character_path(character_id, expression, stage_id)
+	if path.is_empty() and not Engine.is_editor_hint():
+		var figure := StandInFigure.texture(character_id)   # nobody has drawn this person yet
+		if figure != null:
+			return figure
+	return _load(path, character_id)
 
 
 ## A head shot (the floor vote's square portrait, 1024 x 1024, 2026-12-01, Cameron): {ID}_head_{expression}.png in the character's folder, the

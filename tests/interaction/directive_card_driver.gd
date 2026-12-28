@@ -22,6 +22,7 @@ func _run() -> void:
 	GameState.booster_standing["BO10"] = 40
 	GameState.booster_standing["BO01"] = 50
 	GameState.weekly_directive = {}
+	GameState.decision_log[str(DataDB.get_rule("directive_after_scene", ""))] = {"day": 0, "choice": "A"}   # the vote the whip waits for is long past
 	OS.unset_environment("COP_NO_RANDOM_EVENTS")
 	OS.unset_environment("COP_NO_DIRECTIVE_CARD")
 	await _open_office()

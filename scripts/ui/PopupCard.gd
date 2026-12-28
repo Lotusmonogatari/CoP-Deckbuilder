@@ -17,6 +17,8 @@ var _fit_passes := 0
 var _scroll: ScrollContainer
 var _body: VBoxContainer
 var _foot: Container
+## Shows that there is more to read when the body is taller than its room.
+var _fade: EdgeFade
 
 
 ## `config`:
@@ -110,7 +112,18 @@ func setup(config: Dictionary) -> void:
 	var buttons: Array = config.get("buttons", [])
 	for i in buttons.size():
 		add_foot(buttons[i] as Control, i == int(config.get("primary", -1)))
+	# Words that wrap again after the card has measured itself (a font shrunk to fit, a longer button) ask for more height: the card
+	# follows, so a line is never cut in half (2026-12-28, Cameron).
+	_body.minimum_size_changed.connect(_follow.call_deferred)
+	_foot.minimum_size_changed.connect(_follow.call_deferred)
+	_fade = EdgeFade.attach(_scroll, _look)
 	_fit.call_deferred()
+
+
+## The body changed height after the card settled: give it the new one.
+func _follow() -> void:
+	if is_inside_tree() and _fit_passes <= 0:
+		_comfort_settle()
 
 
 ## Adds a control to the foot. A Button is dressed as a choice (outlined in the card's ink).

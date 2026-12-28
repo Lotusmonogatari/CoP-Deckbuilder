@@ -627,6 +627,18 @@ func play_block(card: Dictionary) -> String:
 	return ""
 
 
+## True when ending the turn now would waste energy: energy is left that does not carry over, and a card in hand could still be played with it
+## (2026-12-28, Cameron). A room with one pool of energy for the whole fight wastes nothing.
+func would_waste_energy() -> bool:
+	if state.is_over() or state.energy <= 0 or state.energy_mode == "pool":
+		return false
+	for card_id: Variant in state.hand:
+		var card: Dictionary = _cards.get(str(card_id), {})
+		if not card.is_empty() and card_cost(card) <= state.energy and play_block(card).is_empty():
+			return true
+	return false
+
+
 func _refused(reason: String) -> Dictionary:
 	return {"ok": false, "reason": reason}
 

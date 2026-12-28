@@ -67,6 +67,8 @@ var _intent_label_node: Label = null
 ## the engine checks this first, so a stage that failed to start shows its
 ## reason instead of crashing on the next click.
 var _ready_to_play := false
+## True after the first press of End turn with energy left: the next press ends it (2026-12-28).
+var _end_turn_asked := false
 
 ## The gaffe count and warning state last announced on the noticeboard, so a
 ## refresh that changed nothing says nothing. Reset when a stage opens.
@@ -548,6 +550,8 @@ func _refresh() -> void:
 		_refresh_details(state)
 
 	_end_turn_button.disabled = state.is_over()
+	_end_turn_asked = false
+	_word_end_turn()
 	_finish_meeting_button.visible = engine.can_finish_meeting()
 
 	if state.is_over():
@@ -1540,9 +1544,29 @@ func _on_finish_meeting() -> void:
 	_refresh()
 
 
+## Whether End turn should ask twice: the setting is on and energy a card in hand could use would be lost. The real-click tests switch it off
+## with COP_NO_END_TURN_CHECK; end_turn_check_test turns it on.
+func _warns_of_waste() -> bool:
+	return Layout.energy_warning_enabled and not OS.has_environment("COP_NO_END_TURN_CHECK") and engine.would_waste_energy()
+
+
+## End turn's words: how much energy would be lost, then the question, else its plain name.
+func _word_end_turn() -> void:
+	if not _warns_of_waste():
+		_end_turn_button.text = Text.say("battle.end_turn")
+	elif _end_turn_asked:
+		_end_turn_button.text = Text.say("battle.end_turn_sure")
+	else:
+		_end_turn_button.text = Text.say("battle.end_turn_left", {"count": engine.state.energy})
+
+
 func _on_end_turn() -> void:
 	Haptics.confirm()
 	if not _ready_to_play:
+		return
+	if _warns_of_waste() and not _end_turn_asked:
+		_end_turn_asked = true
+		_word_end_turn()
 		return
 	_end_pick()
 	# In a press conference the reporter who pressed the tone is the one who

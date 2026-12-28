@@ -285,3 +285,31 @@ func test_a_full_body_fallback_is_not_given_the_head_frame() -> void:
 	art.head_ring = Color(1, 0, 0)
 	add_child_autofree(art)
 	assert_null(art.get_node("TextureRect").material if art.has_node("TextureRect") else null, "no head shot is drawn, so no round frame")
+
+
+func test_somebody_undrawn_is_a_figure_with_a_name_in_the_party_color() -> void:
+	var person: Dictionary = {}
+	for row: Dictionary in DataDB.opponents:
+		if ArtLoader.character_path(str(row["opp_id"])).is_empty() and row.get("party") != null:
+			person = row
+			break
+	if person.is_empty():
+		pass_test("everybody is drawn")
+		return
+	var id := str(person["opp_id"])
+	assert_eq(StandInFigure.name_of(id), str(person["name"]))
+	assert_eq(StandInFigure.colour_of(id), PartyDisplay.color_for(DataDB.get_party(str(person["party"]))))
+	var picture := ArtLoader.character(id)
+	assert_gt(picture.get_height(), picture.get_width(), "a standing figure, not a square")
+	assert_eq(picture, ArtLoader.character(id), "drawn once")
+	var art := PlaceholderArt.new()
+	art.kind = PlaceholderArt.Kind.CHARACTER
+	art.art_id = id
+	add_child_autofree(art)
+	assert_true(art.is_placeholder())
+	assert_true(art._label.text.begins_with(str(person["name"])), "the name comes first")
+
+
+func test_an_id_nobody_has_still_gets_a_plain_figure() -> void:
+	assert_eq(StandInFigure.name_of("ZZ99"), "")
+	assert_eq(StandInFigure.colour_of("ZZ99"), StandInFigure.PLAIN)

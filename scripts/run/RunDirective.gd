@@ -12,6 +12,8 @@ static func ensure_weekly_directive(gs: Node) -> void:
 	if not gs.weekly_directive.is_empty() and int(gs.weekly_directive.get("week", -1)) == week:
 		return
 	gs.weekly_directive = {"week": week, "none": true}
+	if not _has_begun(gs):
+		return
 	var party_id: String = RunVenues._player_party_id(gs)
 	if party_id.is_empty():
 		return
@@ -19,6 +21,17 @@ static func ensure_weekly_directive(gs: Node) -> void:
 	if row.is_empty():
 		return
 	gs.weekly_directive = PartyWeeklyTarget.make(row, week, int(gs.booster_standing.get(str(row["booster_id"]), 0)))
+
+
+## The whip waits for the vote the Rules tab names (`directive_after_scene`, a Decision Scene) and then for Balance `directive_wait_days`, counted
+## at the week's start. A blank rule means from the first week.
+static func _has_begun(gs: Node) -> bool:
+	var scene_id := str(DataDB.get_rule("directive_after_scene", ""))
+	if scene_id.is_empty():
+		return true
+	var voted: Dictionary = gs.decision_log.get(scene_id, {})
+	var monday := WeekCalendar.today_number({"week": int(gs.calendar.get("week", 0)), "phase": WeekCalendar.WORK, "hours": 0}, RunCalendar.calendar_config(gs))
+	return PartyWeeklyTarget.has_begun(int(voted.get("day", -1)), monday, Levers.whole("directive_wait_days"))
 
 
 static func weekly_directive_active(gs: Node) -> bool:

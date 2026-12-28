@@ -6,6 +6,12 @@ func before_each() -> void:
 	DataDB.clear_runtime()
 	GameState.start_new_run("PC01")
 	GameState.awaiting_new_game = false
+	_vote_held_days_ago(100)   # the whip waits for this vote (2026-12-28); the tests about the wait set their own
+
+
+## Puts the vote the whip waits for in the log, that many days before today.
+func _vote_held_days_ago(days: int) -> void:
+	GameState.decision_log[str(DataDB.get_rule("directive_after_scene", ""))] = {"day": WeekCalendar.today_number(GameState.calendar, RunCalendar.calendar_config(GameState)) - days, "choice": "A"}
 
 
 # --- The rules --------------------------------------------------------------
@@ -112,6 +118,44 @@ func test_a_directive_reaches_the_player_in_two_steps_cue_then_information() -> 
 	RunDirective.mark_weekly_directive_seen(GameState)
 	assert_false(RunDirective.weekly_directive_unseen(GameState))
 	assert_eq(str(RunDirective.weekly_directive_view(GameState)["whip_id"]), str(DataDB.get_party_by_id(RunVenues._player_party_id(GameState))["chief_whip_opp_id"]), "the whip is the party's Chief Whip")
+
+
+func test_the_vote_the_whip_waits_for_is_a_real_scene() -> void:
+	var id := str(DataDB.get_rule("directive_after_scene", ""))
+	assert_true(id.is_empty() or DataDB.decision_scenes.any(func(scene: Dictionary) -> bool: return str(scene.get("scene_id", "")) == id), id)
+
+
+func test_no_directive_comes_before_the_vote_or_within_the_wait_after_it() -> void:
+	DataDB.party_weekly_targets = [_row("BO10", 0, 100, 10)]
+	GameState.booster_standing["BO10"] = 40
+	var wait := Levers.whole("directive_wait_days")
+	GameState.decision_log.clear()
+	RunDirective.ensure_weekly_directive(GameState)
+	assert_false(RunDirective.weekly_directive_active(GameState), "the vote has not been held")
+	GameState.weekly_directive = {}
+	_vote_held_days_ago(wait - 1)
+	RunDirective.ensure_weekly_directive(GameState)
+	assert_false(RunDirective.weekly_directive_active(GameState), "held, but too lately")
+	GameState.weekly_directive = {}
+	_vote_held_days_ago(wait)
+	RunDirective.ensure_weekly_directive(GameState)
+	assert_true(RunDirective.weekly_directive_active(GameState), "the wait is over at this week's start")
+
+
+func test_a_vote_in_midweek_waits_for_the_monday_after_the_wait() -> void:
+	DataDB.party_weekly_targets = [_row("BO10", 0, 100, 10)]
+	GameState.booster_standing["BO10"] = 40
+	var cfg := RunCalendar.calendar_config(GameState)
+	GameState.calendar = {"week": 4, "phase": WeekCalendar.WORK, "hours": 2 * int(cfg["workday_hours"])}   # a Wednesday
+	_vote_held_days_ago(0)
+	var began := -1
+	for week in range(5, 9):
+		GameState.calendar = {"week": week, "phase": WeekCalendar.WORK, "hours": 0}
+		RunDirective.ensure_weekly_directive(GameState)
+		if RunDirective.weekly_directive_active(GameState):
+			began = week
+			break
+	assert_eq(began, 4 + ceili((2 + Levers.num("directive_wait_days")) / 7.0))
 
 
 func test_a_week_with_no_matching_row_has_no_directive_and_is_not_rolled_again() -> void:
