@@ -1756,10 +1756,7 @@ func _ask_abandon() -> void:
 		return
 	var panel := _stage_menu_panel()
 	var rows: Array[Control] = [UiKit.line(Text.say("stage_menu.abandon_warning"))]
-	for connection: Dictionary in panel.confirmed.get_connections():
-		panel.confirmed.disconnect(connection["callable"])
-	panel.confirmed.connect(_abandon_level, CONNECT_ONE_SHOT)
-	panel.open(Text.say("stage_menu.abandon_title"), rows, Text.say("stage_menu.abandon"))
+	panel.ask(Text.say("stage_menu.abandon_title"), rows, Text.say("stage_menu.abandon"), _abandon_level)
 
 
 ## The stage is lost on the spot with its ordinary penalties, and that loss

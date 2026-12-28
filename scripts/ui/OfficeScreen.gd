@@ -291,7 +291,6 @@ func _build_staff_panels() -> void:
 	_fire_staff_panel = Overlay.new()
 	_fire_staff_panel.name = "FireStaffPanel"
 	add_child(_fire_staff_panel)
-	_fire_staff_panel.confirmed.connect(_on_fire_staff_confirmed)
 	_trigger_alert_panel = Overlay.new()
 	_trigger_alert_panel.name = "TriggerAlertPanel"
 	add_child(_trigger_alert_panel)
@@ -729,9 +728,9 @@ func _build_week_panels() -> void:
 	_week_confirm_panel = Overlay.new()
 	_week_confirm_panel.name = "WeekConfirmPanel"
 	add_child(_week_confirm_panel)
-	_week_confirm_panel.confirmed.connect(_on_end_work_week_confirmed)
 	_payments_panel = Overlay.new()
 	_payments_panel.name = "PaymentsPanel"
+	_payments_panel.dismissable = true   # only read: a tap outside the card closes it
 	add_child(_payments_panel)
 	_week_over_panel = Overlay.new()
 	_week_over_panel.name = "WeekOverPanel"
@@ -833,8 +832,7 @@ func _on_week_button_pressed() -> void:
 		return
 	var rows: Array[Control] = [UiKit.line(Text.say("office.end_work_week_body",
 		{"hours": RunCalendar.work_hours_left(GameState), "count": RunCalendar.work_hours_left(GameState)}))]
-	_week_confirm_panel.open(Text.say("office.end_work_week_title"), rows,
-		Text.say("office.end_work_week_yes"))
+	_week_confirm_panel.ask(Text.say("office.end_work_week_title"), rows, Text.say("office.end_work_week_yes"), _on_end_work_week_confirmed)
 
 
 func _on_end_work_week_confirmed() -> void:
@@ -1056,7 +1054,7 @@ func _week_decision_lines() -> Array[Control]:
 func _show_week_payments() -> void:
 	Haptics.confirm()
 	var rows := WeekPaymentsView.rows(RunWeekEnd.week_end_preview(GameState), false)
-	_payments_panel.open(Text.say("office.week_payments_title"), rows)
+	_payments_panel.open_card({"title": Text.say("office.week_payments_title"), "body": rows}, "", Text.say("item.close"))
 
 
 func _on_work_weekend() -> void:
@@ -2641,15 +2639,12 @@ func _after_spending(refusal: String, reopen: Callable) -> void:
 
 ## Starting over throws the run away, so it asks first.
 func _confirm_new_game() -> void:
-	_new_game_panel.open(Text.say("office.new_game"),
+	_new_game_panel.ask(Text.say("office.new_game"),
 		[UiKit.line(Text.say("office.new_game_warning"))],
-		Text.say("office.new_game_confirm"))
-	if not _new_game_panel.confirmed.is_connected(_on_new_game_confirmed):
-		_new_game_panel.confirmed.connect(_on_new_game_confirmed)
+		Text.say("office.new_game_confirm"), _on_new_game_confirmed)
 
 
 func _on_new_game_confirmed() -> void:
-	_new_game_panel.confirmed.disconnect(_on_new_game_confirmed)
 	_show_new_game.call_deferred(false)
 
 
@@ -3666,7 +3661,7 @@ func _next_pressure_tier() -> String:
 	return Difficulty.HARDER if GameState.difficulty == Difficulty.STANDARD else Difficulty.STANDARD
 
 
-## "15 Oct 14:32 · Last level cleared: ... · Inventory: 3 items · XP: 340 · Funds: 80,000".
+## "2026.10.15 14:32 · Last level cleared: ... · Inventory: 3 items · XP: 340 · Funds: 80,000".
 func _summary_label(summary: Dictionary) -> String:
 	if summary.is_empty():
 		return Text.say("office.backup_none")
@@ -3674,7 +3669,7 @@ func _summary_label(summary: Dictionary) -> String:
 	var level := (str(DataDB.get_level(level_id).get("description", level_id))
 		if not level_id.is_empty() else Text.say("office.backup_no_level"))
 	return Text.say("office.backup_label", {
-		"when": str(summary.get("when", "")) if not str(summary.get("when", "")).is_empty()
+		"when": AdministrationModel.stamp_text(str(summary.get("when", ""))) if not str(summary.get("when", "")).is_empty()
 			else Text.say("office.backup_current_when"),
 		"level": level,
 		"items": Text.say("office.backup_items", {"count": int(summary.get("items", 0))}),
@@ -3694,24 +3689,21 @@ func _confirm_backup_action(kind: String) -> void:
 	_backup_action = kind
 	match kind:
 		"undo":
-			_new_game_panel.open(Text.say("office.backup_undo"),
+			_new_game_panel.ask(Text.say("office.backup_undo"),
 				[UiKit.line(Text.say("office.backup_undo_warning", {
 					"saved": _summary_label(SaveManager.summary_of(SaveManager.UNDO_PATH))}))],
-				Text.say("office.backup_undo_confirm"))
+				Text.say("office.backup_undo_confirm"), _on_backup_confirmed)
 		_:
 			var main := kind == "main"
 			var saved := SaveManager.summary_of(SaveManager.save_path if main else SaveManager.second_path())
-			_new_game_panel.open(Text.say("office.slot_load_main" if main else "office.slot_load_second"),
+			_new_game_panel.ask(Text.say("office.slot_load_main" if main else "office.slot_load_second"),
 				[UiKit.line(Text.say("office.backup_compare", {
 					"backup": _summary_label(saved),
 					"current": _summary_label(_current_summary())}))],
-				Text.say("office.backup_restore_confirm"))
-	if not _new_game_panel.confirmed.is_connected(_on_backup_confirmed):
-		_new_game_panel.confirmed.connect(_on_backup_confirmed)
+				Text.say("office.backup_restore_confirm"), _on_backup_confirmed)
 
 
 func _on_backup_confirmed() -> void:
-	_new_game_panel.confirmed.disconnect(_on_backup_confirmed)
 	var loaded := false
 	match _backup_action:
 		"main":
@@ -5123,7 +5115,7 @@ func _confirm_fire_staff(staff_id: String, candidate: Dictionary) -> void:
 		ally_names.append(str(DataDB.get_booster(organization).get("name_en", organization)))
 	if not ally_names.is_empty():
 		fire_rows.append(UiKit.line(Text.say("staff.fire_ally_note", {"names": ", ".join(PackedStringArray(ally_names))})))
-	_fire_staff_panel.open(Text.say("office.fire_staff"), fire_rows, Text.say("office.fire_staff_confirm"))
+	_fire_staff_panel.ask(Text.say("office.fire_staff"), fire_rows, Text.say("office.fire_staff_confirm"), _on_fire_staff_confirmed)
 
 
 func _on_fire_staff_confirmed() -> void:

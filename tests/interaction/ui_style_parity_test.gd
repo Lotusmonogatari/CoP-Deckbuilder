@@ -47,10 +47,11 @@ func _report(screen_name: String, style: String, reference: Array, texts: Array)
 		# Promises tile reads "Promises · none owed" there while Living Office hides it: the one difference the arrangement makes.
 		if text == Text.say("office.promises_none"):
 			continue
-		if not reference.has(text):
+		# Broadcast draws a card's title in capitals (LevelBriefingStyles): the same words, so case is not compared.
+		if not reference.any(func(other: String) -> bool: return other.nocasecmp_to(text) == 0):
 			_failures.append("%s: %s shows '%s', which %s does not" % [screen_name, style, text, UiStyles.ALL[0]])
 	for text: String in reference:
-		if not texts.has(text):
+		if not texts.any(func(other: String) -> bool: return other.nocasecmp_to(text) == 0):
 			_failures.append("%s: %s lacks '%s'" % [screen_name, style, text])
 
 

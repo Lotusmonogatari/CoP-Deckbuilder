@@ -59,14 +59,12 @@ func _ready() -> void:
 	_overwrite_warning = Overlay.new()
 	_overwrite_warning.name = "OverwriteWarning"
 	add_child(_overwrite_warning)
-	_overwrite_warning.confirmed.connect(_start_new_game)
 
 	# Shown when Continue cannot read the save (2026-10-14): before this the
 	# game silently began a new run, and the next autosave overwrote the file.
 	_save_problem = Overlay.new()
 	_save_problem.name = "SaveProblem"
 	add_child(_save_problem)
-	_save_problem.confirmed.connect(_start_new_game)
 
 	resized.connect(_layout)
 	_layout.call_deferred()
@@ -199,18 +197,18 @@ func _on_continue_pressed() -> void:
 		if SaveManager.last_problem.is_empty():
 			_start_new_game()
 			return
-		_save_problem.open(Text.say("save.problem_title"),
+		_save_problem.ask(Text.say("save.problem_title"),
 			[UiKit.line(Text.say("save.newer_body") if newer else Text.say("save.unreadable_body"))],
-			Text.say("save.start_new"))
+			Text.say("save.start_new"), _start_new_game)
 		return
 	SceneChange.to(get_tree(), OFFICE_SCENE)
 
 
 func _on_new_game_pressed() -> void:
 	if SaveManager.has_save():
-		_overwrite_warning.open(Text.say("office.new_game"),
+		_overwrite_warning.ask(Text.say("office.new_game"),
 			[UiKit.line(Text.say("office.new_game_warning"))],
-			Text.say("office.new_game_confirm"))
+			Text.say("office.new_game_confirm"), _start_new_game)
 	else:
 		_start_new_game()
 

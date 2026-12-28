@@ -235,3 +235,8 @@ func test_the_view_draws_a_slider_for_each_key_and_moving_it_sets_the_level() ->
 	for key in VolumeMath.KEYS:
 		assert_not_null(get_tree().root.find_child("VolumeSlider_" + key, true, false), key)
 	_restore_volumes(saved)
+
+
+func test_a_save_time_uses_the_games_date_style() -> void:
+	assert_eq(AdministrationModel.stamp_text("2026-11-25 07:37:12"), "2026.11.25 07:37")
+	assert_eq(AdministrationModel.stamp_text(""), "-")

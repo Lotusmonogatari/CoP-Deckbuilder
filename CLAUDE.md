@@ -327,3 +327,4 @@ How the code is organised (autoloads, the rules-versus-screens split, the battle
 - Quality of life, first batch: no small print, fuller pages, the Directive after the CPTPP vote, an energy warning, list filters, figures for undrawn people; outline for one way back and a wording table (2026-12-28, Cameron; branch `claude/clever-goodall-aagrc8`)
 - Sixty approved wordings, one "‹ Back" at the bottom left of every framed page, and dates with four-digit years (2026-12-28, Cameron; branch `claude/clever-goodall-aagrc8`)
 - "‹ Back" at the bottom left on the Gauntlets list, the older windows, the arena's Details page, and the Campaign Office's choosing pages (2026-12-28, Cameron; branch `claude/clever-goodall-aagrc8`)
+- Short questions (Payments, Fire, New game, Load a save, Abandon, End the work week) are pop-up cards, and only the question on screen is answered (2026-12-28, Cameron; branch `claude/clever-goodall-aagrc8`)

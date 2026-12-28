@@ -102,7 +102,11 @@ static func build(actions: Dictionary) -> Dictionary:
 
 ## When a save file was written, as "YYYY.MM.DD HH:MM" (the game's date style), or a dash when it cannot be read.
 static func _stamp(path: String) -> String:
-	var written := str(SaveManager.summary_of(path).get("when", ""))   # "2026-11-25 07:37:12"
+	return stamp_text(str(SaveManager.summary_of(path).get("when", "")))
+
+
+## The same for the clock's own text, "2026-11-25 07:37:12". The question before a save is loaded uses it too.
+static func stamp_text(written: String) -> String:
 	if written.length() < 16:
 		return "-"
 	return "%s.%s.%s %s" % [written.substr(0, 4), written.substr(5, 2), written.substr(8, 2), written.substr(11, 5)]

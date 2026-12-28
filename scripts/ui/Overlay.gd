@@ -308,6 +308,15 @@ func open_card(config: Dictionary, confirm_text: String = "", back_text: String 
 	show()
 
 
+## A short question as a card over the room (2026-12-28, Cameron: Fire, New game, Abandon, and the like were a few lines on an empty page).
+## `yes` runs once if the player confirms. An earlier question the player backed out of is forgotten, so its answer can never run too.
+func ask(title: String, lines: Array[Control], yes_text: String, yes: Callable) -> void:
+	for connection: Dictionary in confirmed.get_connections():
+		confirmed.disconnect(connection["callable"])
+	confirmed.connect(yes, CONNECT_ONE_SHOT)
+	open_card({"title": title, "body": lines}, yes_text)
+
+
 ## True while a pop-up card is showing.
 func has_card() -> bool:
 	return _card_host != null

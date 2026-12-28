@@ -5161,3 +5161,12 @@ New Text rows are drafts for Cameron.
 | The arena's Details page | Its Back was at the end of the text; it stays in view at the bottom left now |
 | Campaign Office | Choosing an organization or an area had a second Back inside the page; the one at the bottom left does that job now, and returns to the actions |
 | Gauntlets list | Its scroll bar made the page wider than the screen, so its Back stood a little too far right; the foot is lined up with the screen |
+
+
+## Short questions are pop-up cards (2026-12-28, Cameron)
+
+| Item | What changed |
+|---|---|
+| Cards | End of Week Payments, Fire, New game (in Administration and on the title screen), Load a save, Undo, Abandon, End the work week, and "Saved game" (a save that cannot be read) are cards over the room (`Overlay.ask`); each was a few lines on an empty page. A tap outside closes the payments card, which is only read |
+| Two answers at once | Backing out of "New game" and then loading a save (or the other way round) used to run both answers. Only the question on screen is answered now (`test_overlay_foot.gd`) |
+| Dates | The question before a save is loaded wrote 2026-12-28 17:56:11; it is 2026.12.28 17:56 now, as in Administration |

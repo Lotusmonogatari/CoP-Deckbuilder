@@ -79,3 +79,16 @@ func test_a_tap_on_the_foot_is_not_a_tap_outside() -> void:
 	await get_tree().process_frame
 	var back := _panel.find_child("Back", true, false) as Button
 	assert_true(_panel.content_rect().has_point(back.get_global_rect().get_center()), "Back is inside the panel's content")
+
+
+## A question the player backed out of must not be answered by the next one (2026-12-28: New game, Back, then Load a save ran both).
+func test_only_the_question_on_screen_is_answered() -> void:
+	var answered: Array[String] = []
+	_panel.ask("First", _long_rows(1), "Yes", func() -> void: answered.append("first"))
+	assert_true(_panel.has_card(), "a question is a card")
+	_panel.go_back()
+	assert_eq(answered.size(), 0, "Back answers nothing")
+	_panel.ask("Second", _long_rows(1), "Yes", func() -> void: answered.append("second"))
+	(_panel.find_child("Confirm", true, false) as Button).pressed.emit()
+	assert_eq(answered, ["second"] as Array[String])
+	assert_false(_panel.visible)
