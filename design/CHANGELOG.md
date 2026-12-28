@@ -5138,3 +5138,16 @@ Cameron chose the ten "do first" items of `design/review/QUALITY_OF_LIFE_CHECKLI
 | Wording | Before-and-after table for approval, nothing changed: `design/review/WORDING_REVIEW_2026-12-28.xlsx` |
 
 New Text rows are drafts for Cameron. "This office" was planned as a filter and left out: the list already shows only the office the player is at.
+
+
+## Sixty wordings, one way back, and four-digit years (2026-12-28, Cameron)
+
+| Item | What changed |
+|---|---|
+| Wording | All 60 rows of `design/review/WORDING_REVIEW_2026-12-28.xlsx` are in the workbook (about 167 Text rows): hours written out, refusals without a final period, "Not enough work hours", three How To Play pages corrected and one added (HT57, the whip's Directive) |
+| One way back | "‹ Back" at the bottom left and the main button at the bottom right on every page of the shared frame (`FrameBar`). It goes back one step. The top line holds only the title and the numbers. The Gauntlets list at home and the older small windows are not changed yet |
+| Dates | YYYY.MM.DD everywhere a date is shown (`WeekCalendar.date_label` writes them all, the Library's found dates and the saves included). `parse_date` and the exporter read both 2018.10.15 and the workbook's older 18.10.15, so no cell had to change |
+| Staff Assignments | The first quality-of-life batch had squeezed the pictures in the task boxes; the words there are 28 (Balance `text_size_office_box`) and the pictures are back to their size |
+| Living Office pins | A long name keeps to one line and widens its pin; "Office Management" used to sit on top of the words "Front desk" |
+
+New Text rows are drafts for Cameron.

@@ -185,7 +185,7 @@ func _check_files() -> void:
 	_expect(marked != null and plain != null and marked.get_size() == plain.get_size(), "the two pictures are the same size")
 	if marked != null and plain != null:
 		var differing := 0
-		for step in range(0, marked.get_width() * marked.get_height(), 997):
+		for step in range(0, marked.get_width() * marked.get_height(), 7):   # every 997th pixel could miss the thin circle
 			var at := Vector2i(step % marked.get_width(), step / marked.get_width())
 			if marked.get_pixelv(at) != plain.get_pixelv(at):
 				differing += 1

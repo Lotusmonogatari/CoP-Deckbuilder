@@ -13,6 +13,7 @@ extends RefCounted
 
 const PIN_SIZE := Vector2(380, 122)
 const LAMP := 38.0
+const CAPTION_TOP := 8.0
 const LAYER_NAME := "RoomObjects"
 
 
@@ -84,6 +85,7 @@ static func refresh(office: Control) -> void:
 			var place: Variant = places.get(str(child.get_meta("pin_key")))
 			if place is Array and (place as Array).size() >= 2:
 				_place(child as Button, float((place as Array)[0]), float((place as Array)[1]))
+				_clear_caption(child as Button)
 
 
 ## The room object a pin sits on ("Phone", "Bookshelf"...) as a small word above the destination, as
@@ -101,10 +103,23 @@ static func _add_object_word(button: Button, key: String) -> void:
 	label.add_theme_color_override("font_color", UiStyle.colour("accent", Color(1.0, 0.84, 0.54)))
 	label.set_anchors_preset(Control.PRESET_TOP_WIDE)
 	label.offset_left = LAMP + 44.0
-	label.offset_top = 12.0
+	label.offset_top = CAPTION_TOP
 	label.offset_right = -24.0
-	label.offset_bottom = 46.0
 	button.add_child(label)
+	_clear_caption(button)
+
+
+## The destination starts where the small caption ends, at whatever text size the player reads in.
+static func _clear_caption(button: Button) -> void:
+	var label := button.get_node_or_null("ObjectWord") as Label
+	if label == null:
+		return
+	var caption_height := label.get_minimum_size().y
+	label.offset_bottom = CAPTION_TOP + caption_height
+	for state: String in ["normal", "hover", "pressed", "focus"]:
+		var box := button.get_theme_stylebox(state) as StyleBoxFlat
+		if box != null:
+			box.content_margin_top = CAPTION_TOP + caption_height * 0.92
 
 
 ## The Text key for a pin's object word, one literal key each (the exporter checks them).
@@ -128,10 +143,15 @@ static func _place(button: Button, x: float, y: float) -> void:
 	button.offset_right = PIN_SIZE.x * 0.5
 	button.offset_top = -PIN_SIZE.y * 0.5
 	button.offset_bottom = PIN_SIZE.y * 0.5
+	# A long name keeps to one line and widens the pin toward the middle of the screen (2026-12-28): a second line used to land on the caption.
 	button.grow_horizontal = Control.GROW_DIRECTION_BOTH
+	if x < 0.4:
+		button.grow_horizontal = Control.GROW_DIRECTION_END
+	elif x > 0.6:
+		button.grow_horizontal = Control.GROW_DIRECTION_BEGIN
 	button.grow_vertical = Control.GROW_DIRECTION_BOTH
 	button.alignment = HORIZONTAL_ALIGNMENT_LEFT
-	button.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	button.autowrap_mode = TextServer.AUTOWRAP_OFF
 	var plate := UiStyle.plate_colour()
 	var accent := UiStyle.colour("accent", Color(1.0, 0.84, 0.54))
 	var box := StyleBoxFlat.new()

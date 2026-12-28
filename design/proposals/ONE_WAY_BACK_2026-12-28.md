@@ -1,6 +1,6 @@
 # One way back (outline, 2026-12-28)
 
-*Item 10 of the quality-of-life checklist. Nothing here is built. It waits for Cameron's "go".*
+*Item 10 of the quality-of-life checklist. Cameron said "go" on 2026-12-28: bottom left, and only the word "‹ Back". **Built:** every page that shares one frame, the briefing, the places, the station, the Library, and the pages abroad. **Not yet:** the Gauntlets list at home and the older small windows. They wait for his look at the first pictures.*
 
 ## In short
 

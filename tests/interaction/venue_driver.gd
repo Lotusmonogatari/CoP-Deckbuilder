@@ -94,8 +94,10 @@ func _run() -> void:
 	_expect(confirm != null and confirm.disabled and confirm.text == Text.say("venue.come_back"), "Keep listening is greyed: Come back tomorrow")
 	# Out, and to the Levels list.
 	await _click(line.find_child("Back", true, false))
-	await _click((office.get_node("VenuePanel") as Overlay).find_child("Back", true, false))
-	await _click((office.get_node("VenueMapPanel") as Overlay).find_child("Back", true, false))
+	# Ordering the meal closed the Cafeteria's page, so the map is next; every page's Back is in the same place, so a hidden one is not pressed.
+	for page: String in ["VenuePanel", "VenueMapPanel"]:
+		if (office.get_node(page) as Overlay).visible:
+			await _click((office.get_node(page) as Overlay).find_child("Back", true, false))
 	var held := RunVenues.tips_held(GameState).size()
 	_expect(held >= 1, "the tip is held (%d: the day's other hints are held too)" % held)
 	await _click(office.get_node("%StartButton"))
