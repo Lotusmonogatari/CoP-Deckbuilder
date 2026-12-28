@@ -5106,4 +5106,16 @@ Suit identities with one signature condition each are approved, and all 70 cards
 | 8 | The discard line | "Selected 0 of 1 card to discard." |
 | 8 | The reporter's organization shown twice | Only the name and title now |
 
-**Not changed, for Cameron:** an event's hour and its choice's hours are still shown apart (EV178 costs 1 + 2 hours), and the check against the hours left ignores the event's own hour.
+## Travel by direction, Credibility as bars, and the 42 replies (2026-12-28, Cameron)
+
+| What | How it works now |
+|---|---|
+| Travel in a gauntlet's briefing | One row for each direction ("To Akeno Shinmachi", "Back to the Capitol") with the rail pass and every kind of ticket held, and how many are left. Each is chosen on its own (`Travel.trip_modes`, `RunOffices.level_travel_rows`). The line about travel at the top shows only when there is no ticket to choose |
+| Credibility (Upkeep) | One bar with a mark where a Rumor! and a Scandal! can be answered, then a bar for each group beside its suit. A tap opens the group: the cards played, and its organizations as icons (`CredibilityCards`). Slips and Blunders! sits directly above and no longer says when the next check comes |
+| The travel slider | No words in the box with the train, car, or plane: the card around it says where, how long, and by what. A flight that cannot be taken says why on a line under the slider |
+| Suit colors | Taken from the card templates: Earnest straw gold, Emotional cherry pink, Appeal wave blue, Data Driven shoji wood, Divisive castle stone, Duplicitous ninja night. The venue screens' suit names use the same colors |
+| Hours | A choice that costs hours needs room for the event's own hours too; the button still shows only the choice's |
+| Missing replies | All 42 opponent lines have a player reply (drafts for Cameron) |
+| The Office behind a card | The page kept its plain list of buttons behind the whip's Directive and other cards. It is dressed first now. Each refresh also left an empty grid that pushed the page up; it is removed |
+| The news strip | Removing the white blocks had left Woodblock's strip with words the color of the strip; the strip is paper again |
+

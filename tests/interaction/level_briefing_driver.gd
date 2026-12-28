@@ -138,8 +138,14 @@ func _lv11(style: String) -> void:
 ## A mixed level's trips are in its hours and the briefing says so (two offices, 2026-11-20): LV05 is a Capitol level with a
 ## town hall in it, so PC04 (seven hours by rail from Noheji) goes out and back: 14 hours on top of its rooms.
 func _mixed_level(style: String) -> void:
-	var panel := await _brief("LV05")
 	var where := "LV05 in %s: " % style
+	var held: Dictionary = GameState.inventory
+	RunInventory.add_item(GameState, "SH44")
+	var with_ticket := await _brief("LV05")
+	_expect(with_ticket.find_child("TravelIncluded", true, false) == null and with_ticket.find_child("Trip_1", true, false) != null, where + "with a ticket in hand, a row for each direction in place of the line")
+	GameState.inventory = {}
+	var panel := await _brief("LV05")
+	GameState.inventory = held
 	var level := DataDB.get_level("LV05")
 	var texts := _labels(panel)
 	_expect(texts.has("Includes 14 h of travel by rail pass"), where + "the travel line (%s)" % [texts])

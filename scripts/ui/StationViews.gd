@@ -145,7 +145,7 @@ static func areas_card(look: Dictionary, mode: String, hooks: Dictionary) -> Pan
 
 
 ## The slider for `mode`, as it was on the Office (the same drag-or-tap component): a train for the rail pass and a paid ticket, a car or a
-## plane for those; where, how long and by what on its face, greyed with the reason when the trip cannot be taken. A tap opens the confirm.
+## plane for those; greyed when the trip cannot be taken (the line under it says why). A tap opens the confirm.
 static func train_strip(hooks: Dictionary, mode: String = "") -> TravelStrip:
 	var by := mode if not mode.is_empty() else (hooks["mode"] as Callable).call() as String
 	var destination := Offices.other(GameState.office_location)

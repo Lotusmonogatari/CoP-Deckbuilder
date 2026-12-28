@@ -408,4 +408,4 @@ Cameron approved removing superseded papers (and, later that day, the unreferenc
 
 **2026-12-26, nothing deleted:** Text row `briefing.meta.one` (the briefing now counts arenas, meetings and votes with rows of their own).
 
-**2026-12-28, nothing deleted:** Text rows no code asks for any more: `amendment.heading` and `amendment.parties`, `briefing.refuse_tickets`, `newweek.bar_line`, `newweek.bar_line_still`, `discard.chosen`, and `battle.speaker_and_org`.
+**2026-12-28, nothing deleted:** Text rows no code asks for any more: `amendment.heading` and `amendment.parties`, `briefing.refuse_tickets`, `newweek.bar_line`, `newweek.bar_line_still`, `discard.chosen`, `battle.speaker_and_org`, `briefing.travel_by`, `briefing.travel_included_part`, `blunder.counter`, `blunder.progress`, `credibility.body`, `credibility.value`, `segments.line`, `segments.suit`, `segments.plays`, and `segments.orgs`.

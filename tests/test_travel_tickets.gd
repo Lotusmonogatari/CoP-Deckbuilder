@@ -66,21 +66,40 @@ func test_a_plane_takes_two_hours_from_noheji() -> void:
 	assert_eq(RunInventory.item_count(GameState, "SH44"), 0)
 
 
-func test_a_mixed_level_uses_one_ticket_for_each_trip() -> void:
+func test_each_direction_of_a_mixed_level_is_paid_on_its_own() -> void:
 	var level := DataDB.get_level("LV10")   # 27 hours, two trips: out and back
+	assert_eq(RunOffices.level_travel_rows(GameState, level, []), [], "no ticket, no choice")
 	RunInventory.add_item(GameState, "SH44")
-	assert_eq(RunOffices.level_travel_refusal(GameState, level, Travel.PLANE), "", "one ticket pays for one trip (Cameron, 2026-12-28)")
-	assert_eq(RunOffices.level_trip_hours(GameState, level, Travel.PLANE), 9, "and the rail pass takes the other")
-	assert_eq(RunOffices.level_travel_refusal(GameState, level, Travel.PASS), "")
+	var one_way := [Travel.PLANE, Travel.PASS]
+	assert_eq(RunOffices.level_travel_refusal(GameState, level, one_way), "")
+	assert_eq(RunOffices.level_trip_hours(GameState, level, one_way), 9, "two by plane, seven by rail")
+	assert_ne(RunOffices.level_travel_refusal(GameState, level, [Travel.PLANE, Travel.PLANE]), "", "one ticket is not two")
 	RunInventory.add_item(GameState, "SH44")
-	assert_eq(RunOffices.level_travel_refusal(GameState, level, Travel.PLANE), "")
-	var options := RunOffices.level_travel_options(GameState, level)
-	assert_eq(options.map(func(o: Dictionary) -> String: return o["mode"]), ["train", "plane"])
-	assert_eq(options[0]["hours"], 14)
-	assert_eq(options[1]["hours"], 4)
-	assert_eq(RunCalendar.level_calendar_refusal(GameState, level, Travel.PLANE), "", "LV10 fits the week by plane (31 hours)")
-	RunOffices.pay_level_travel(GameState, level, Travel.PLANE)
-	assert_eq(RunInventory.item_count(GameState, "SH44"), 0, "two trips, two tickets")
+	var both := [Travel.PLANE, Travel.PLANE]
+	assert_eq(RunOffices.level_travel_refusal(GameState, level, both), "")
+	assert_eq(RunOffices.level_trip_hours(GameState, level, both), 4)
+	assert_eq(RunCalendar.level_calendar_refusal(GameState, level, both), "", "LV10 fits the week by plane (31 hours)")
+	RunOffices.pay_level_travel(GameState, level, one_way)
+	assert_eq(RunInventory.item_count(GameState, "SH44"), 1, "one trip by plane, one ticket: the other is saved")
+
+
+func test_the_briefing_has_a_row_for_each_direction_and_counts_the_tickets_left() -> void:
+	var level := DataDB.get_level("LV10")
+	RunInventory.add_item(GameState, "SH44")
+	var rows := RunOffices.level_travel_rows(GameState, level, [])
+	assert_eq(rows.map(func(r: Dictionary) -> Array: return [r["to"], r["back"]]), [[Offices.DISTRICT, false], [Offices.CAPITOL, true]])
+	for row: Dictionary in rows:
+		var by_mode := {}
+		for option: Dictionary in row["options"]:
+			by_mode[option["mode"]] = option
+		assert_true(by_mode[Travel.PASS]["chosen"], "the rail pass until something else is picked")
+		assert_eq(by_mode[Travel.PLANE]["left"], 1)
+		assert_true(by_mode[Travel.PLANE]["enough"])
+	rows = RunOffices.level_travel_rows(GameState, level, [Travel.PLANE])
+	var out: Dictionary = rows[0]["options"][1]
+	var back: Dictionary = rows[1]["options"][1]
+	assert_true(out["chosen"] and out["enough"] and int(out["left"]) == 0, "the ticket is spent on the way out")
+	assert_false(back["enough"], "so it cannot pay for the way back")
 
 
 func test_the_marketplace_sells_a_ticket_only_to_who_it_is_for() -> void:
@@ -143,21 +162,24 @@ func test_only_pc04_starts_with_plane_tickets() -> void:
 	GameState.start_new_run("PC04")
 
 
-func test_every_way_to_travel_the_briefing_shows_can_be_pressed() -> void:
+func test_every_ticket_the_briefing_shows_can_be_used() -> void:
 	# A player held one ticket and one car for a gauntlet with two trips, and both buttons were gray (problem report, 2026-12-28).
 	GameState.start_new_run("PC02")
 	RunInventory.add_item(GameState, "SH42")
 	RunInventory.add_item(GameState, "SH43")
 	var tried := 0
 	for level: Dictionary in DataDB.levels:
-		for option: Dictionary in RunOffices.level_travel_options(GameState, level):
-			tried += 1
-			assert_true(bool(option["enough"]), "%s by %s" % [level["level_id"], option["mode"]])
+		for row: Dictionary in RunOffices.level_travel_rows(GameState, level, []):
+			for option: Dictionary in row["options"]:
+				tried += 1
+				assert_true(bool(option["enough"]), "%s by %s" % [level["level_id"], option["mode"]])
 	assert_gt(tried, 0)
 
 
-func test_a_part_paid_round_trip_uses_the_one_ticket() -> void:
+func test_a_ticket_out_and_a_car_back_uses_one_of_each() -> void:
 	GameState.start_new_run("PC02")
+	RunInventory.add_item(GameState, "SH42")
 	RunInventory.add_item(GameState, "SH43")
-	RunOffices.pay_level_travel(GameState, {"level_id": "X", "travel_trips": 2}, Travel.CAR)
+	RunOffices.pay_level_travel(GameState, {"level_id": "X", "travel_trips": 2}, [Travel.TICKET, Travel.CAR])
+	assert_eq(RunInventory.item_count(GameState, "SH42"), 0)
 	assert_eq(RunInventory.item_count(GameState, "SH43"), 0)

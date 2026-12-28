@@ -109,7 +109,7 @@ The dues limit (`dues_limit_cap_percent` of the Funds cap: 90,000円 at the star
 
 Balance and Rules rows whose key is named in no catalog row's Amount, Caps, Inputs, Source or Difficulty (a warning, not a failure). 81 presentation levers (images, scrolling, cue timing, colours and the like) are left out of this list.
 
-477 levers in 99 groups (by the first word of the key):
+478 levers in 100 groups (by the first word of the key):
 
 - **accusation** (1): `accusation_triggers`
 - **amendment** (4): `amendment_carried_organization_move`, `amendment_law_effect`, `amendment_reaction`, `amendment_tabled_organization_move`
@@ -148,6 +148,7 @@ Balance and Rules rows whose key is named in no catalog row's Amount, Caps, Inpu
 - **hall** (12): `hall_area_warmth`, `hall_every_days`, `hall_first_after_days`, `hall_hostile_moves`, `hall_hostile_pay_percent`, `hall_laws_recalled`, `hall_mustering_every_days`, `hall_open_days`, `hall_player_start`, `hall_support_most`, `hall_support_per_law`, `hall_turns`
 - **hand** (1): `hand_card_overlap_percent`
 - **hosted** (12): `hosted_awareness_divisor`, `hosted_awareness_max`, `hosted_awareness_min`, `hosted_bad_evening_net`, `hosted_event_own_organization_guest_percent`, `hosted_event_promise_subjects_shown`, `hosted_event_vote_promise_reaction`, `hosted_good_evening_net`, `hosted_org_standing_cap`, `hosted_patron_weight`, `hosted_promises_shown`, `hosted_roster_size`
+- **icon** (1): `icon_size_smallest`
 - **keep** (1): `keep_in_touch_step_xp`
 - **last** (4): `last_call_bills`, `last_call_bills_shown`, `last_call_kept_percent`, `last_call_warning_days`
 - **late** (3): `late_level_moves_caucus_percent`, `late_level_moves_press_room_percent`, `late_level_moves_survival_room_percent`

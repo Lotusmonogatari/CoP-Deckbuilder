@@ -71,6 +71,12 @@ static func roll_random_event(gs: Node) -> String:
 	return str(EventEngine.pick_weighted(pool, randf()).get("event_id", ""))
 
 
+## The work hours an event itself takes with this choice, before what the choice adds: fewer when the job is handed to staff.
+static func own_hours(gs: Node, event: Dictionary, choice: Dictionary) -> int:
+	var hours := EventEngine.hours_of(event)
+	return hours if gs.event_delegate_role(choice).is_empty() else StaffTasks.delegate_hours(hours)
+
+
 ## The player's choice: pays any choice price, rolls and applies every reward,
 ## reveals a level, spends the event's hours and starts its cooldown.
 ## Returns { ok, result_text, lines: [String], chips: [..], revealed: level name }.
@@ -100,7 +106,7 @@ static func apply_event_choice(gs: Node, event_id: String, letter: String, deleg
 	if price > 0 and int(gs.meta.get("Funds", 0)) < price:
 		return {"ok": false}
 	var commitments := [] if lapse else RunBrokenPromises.commitments(gs, chosen)
-	if not RunInventory.commitment_refusal(gs, commitments).is_empty():
+	if not RunInventory.commitment_refusal(gs, commitments, own_hours(gs, event, chosen)).is_empty():
 		return {"ok": false}
 
 	var lines: Array[String] = []

@@ -3,9 +3,14 @@ extends RefCounted
 ## The pieces the Capitol venues screens are drawn from (P16, 2026-11-23): a suit chip, a venue card, the speaker row and tip box of a
 ## line pop-up, a tip row. They draw what they are given; nothing here reads a rule. The sentences are Text rows.
 
-## The colour of each suit's chip (a drawing choice, not content).
-const SUIT_COLORS := {"Earnest": Color("2f5f8f"), "Emotional": Color("b03a2e"), "Appeal": Color("9c5a1a"), "Data Driven": Color("3a7d5a"),
-	"Divisive": Color("5b3a8c"), "Duplicitous": Color("5a5a5a")}
+## Each suit's color, taken from its card template (2026-12-28, Cameron): the straw rope of the sumo ring, the cherry blossom, the wave
+## print's blue, the shoji frame's wood, the castle's stone, and the ninja's night. A drawing choice, not content.
+const SUIT_COLORS := {"Earnest": Color("c9a545"), "Emotional": Color("c2557a"), "Appeal": Color("2f5488"), "Data Driven": Color("a06f3b"),
+	"Divisive": Color("6f726e"), "Duplicitous": Color("2a2a3c")}
+
+
+static func suit_color(suit: String) -> Color:
+	return SUIT_COLORS.get(suit, Color("444444"))
 
 
 ## A small coloured plate holding the suit's name.
@@ -13,7 +18,7 @@ static func suit_chip(suit: String) -> Control:
 	var holder := PanelContainer.new()
 	holder.name = "SuitChip_" + suit.replace(" ", "")
 	var box := StyleBoxFlat.new()
-	box.bg_color = SUIT_COLORS.get(suit, Color("444444"))
+	box.bg_color = suit_color(suit)
 	box.content_margin_left = 14.0
 	box.content_margin_right = 14.0
 	box.content_margin_top = 4.0
@@ -21,7 +26,7 @@ static func suit_chip(suit: String) -> Control:
 	holder.add_theme_stylebox_override("panel", box)
 	var label := Label.new()
 	label.text = suit
-	label.add_theme_color_override("font_color", Color.WHITE)
+	label.add_theme_color_override("font_color", Color("2b1e12") if box.bg_color.get_luminance() > 0.55 else Color.WHITE)   # dark letters on straw
 	label.add_theme_stylebox_override("normal", StyleBoxEmpty.new())   # no plate behind the name on a scroll's paper
 	label.autowrap_mode = TextServer.AUTOWRAP_OFF
 	label.set_meta(UiKit.ONE_LINE_META, true)   # the popup wrapper must not break a chip's name into letters

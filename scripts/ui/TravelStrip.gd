@@ -1,12 +1,12 @@
 class_name TravelStrip
 extends Control
 ## The strip along the bottom of the Office that takes a trip (two offices, slice 2, 2026-11-20): a train on a track.
-## Its words (where, how long, by what, and what it costs) are on the strip before anything is pressed. Drag the
+## It carries no words (2026-12-28, Cameron): the card around it says where, how long, and by what, or why not. Drag the
 ## train along the track past the Balance row's share (about 60%) and let go to travel; short of that it springs
 ## back. A tap opens the same confirm instead, so the drag is the fast path and not the only one.
 ##
 ## The train is drawn here, in code, and is the main icon for now (Cameron, 2026-11-20: he likes it, so no TRAIN_STRIP
-## picture is needed). `text` and `disabled` behave like a Button's, so a greyed strip says why it cannot be used.
+## picture is needed). `text` is the trip in words, or why it cannot be taken; it is not drawn.
 ## The station's private car and plane use the same slider with their own vehicle (2026-12-04, Cameron): set `vehicle`.
 
 signal tapped
@@ -23,11 +23,7 @@ const MARGIN := 18.0
 const TAP_SLOP := 14.0
 const SPRING_TIME := 0.25
 
-var text: String = "":
-	set(value):
-		text = value
-		if _label != null:
-			_label.text = value
+var text: String = ""
 ## A greyed strip ignores drags and taps.
 var disabled: bool = false:
 	set(value):
@@ -37,16 +33,13 @@ var disabled: bool = false:
 var vehicle: String = Travel.PASS:
 	set(value):
 		vehicle = value
-		_layout_label()
 		queue_redraw()
 ## +1: the train sits at the left and is pulled to the right (Capitol to District); -1 the reverse.
 var direction: int = 1:
 	set(value):
 		direction = 1 if value >= 0 else -1
-		_layout_label()
 		queue_redraw()
 
-var _label: Label
 var _progress := 0.0
 var _pressing := false
 var _dragging := false
@@ -57,32 +50,6 @@ var _spring: Tween
 func _ready() -> void:
 	custom_minimum_size = Vector2(0, HEIGHT)
 	mouse_filter = Control.MOUSE_FILTER_STOP
-	_label = Label.new()
-	_label.name = "Words"
-	_label.text = text
-	_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_label.add_theme_stylebox_override("normal", StyleBoxEmpty.new())
-	_label.add_theme_color_override("font_color", UiStyle.colour("brief_ink", Color(0.1, 0.1, 0.1)))
-	add_child(_label)
-	resized.connect(_layout_label)
-	_layout_label()
-
-
-## The words keep to the side of the track the train is not on.
-func _layout_label() -> void:
-	if _label == null:
-		return
-	_label.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	var train_side := _body_width() + _nose() + MARGIN
-	if direction > 0:
-		_label.offset_left = train_side
-		_label.offset_right = -MARGIN
-	else:
-		_label.offset_left = MARGIN
-		_label.offset_right = -train_side
 
 
 ## The length the train can travel.

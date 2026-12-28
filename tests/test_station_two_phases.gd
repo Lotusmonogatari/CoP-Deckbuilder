@@ -104,6 +104,7 @@ func test_the_slider_draws_each_vehicle_and_keeps_its_track_inside_the_width() -
 		strip.size = Vector2(900, 120)
 		add_child_autofree(strip)
 		await get_tree().process_frame
+		assert_eq(strip.find_children("*", "Label", true, false).size(), 0, "no words in the box with the %s (Cameron, 2026-12-28)" % mode)
 		assert_gt(strip.track_length(), 200.0, "%s leaves a track to pull along" % mode)
 		assert_lt(strip.track_length(), 900.0 - 2.0 * TravelStrip.MARGIN, "and it is shorter than the whole width")
 		widths[mode] = strip.track_length()

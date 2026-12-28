@@ -180,13 +180,11 @@ static func _title_row(view: Dictionary, look: Dictionary) -> Control:
 		LevelBriefingStyles.SIZE_SMALL + 1.0, muted, false)
 	meta.name = "Meta"
 	text.add_child(meta)
-	# A mixed level says its trips are in the hours (Information Standard 1; two offices, 2026-11-20).
+	# A mixed level says its trips are in the hours (Information Standard 1; two offices, 2026-11-20). With tickets in hand the rows of
+	# ways to travel below say it, trip by trip (2026-12-28, Cameron).
 	var travel_hours := int(view.get("travel_hours", 0))
-	if travel_hours > 0:
-		var covered := int(view.get("travel_covered", 0))
-		var trips := int(view.get("travel_trips", 0))
-		var travel := _label(Text.say("briefing.travel_included" if covered >= trips else "briefing.travel_included_part", {"count": travel_hours,
-			"mode": TravelText.mode_name(str(view.get("travel_mode", ""))).to_lower(), "covered": covered, "trips": trips}),
+	if travel_hours > 0 and (view.get("travel_rows", []) as Array).is_empty():
+		var travel := _label(Text.say("briefing.travel_included", {"count": travel_hours, "mode": TravelText.mode_name(Travel.PASS).to_lower()}),
 			LevelBriefingStyles.SIZE_SMALL + 1.0, muted, false)
 		travel.name = "TravelIncluded"
 		text.add_child(travel)
@@ -217,40 +215,51 @@ static func late_moves_text(tier: int) -> String:
 	return Text.say("briefing.late_moves_tier_1") if tier == 1 else Text.say("briefing.late_moves_tier_2")
 
 
-## "Travel by": one button for each way to pay for a mixed level's trips (the rail pass, a paid ticket, this
-## protagonist's fast mode), with the hours each takes; the chosen one is filled. Only when there is a choice.
+## A mixed level's trips, one row of buttons for each direction ("To Noheji", "Back to the Capitol"): the rail pass, and each kind of ticket
+## with its hours and how many are left. The chosen one is filled, so a ticket can be used one way and saved the other (2026-12-28,
+## Cameron). Only when there is a choice.
 static func _travel_row(view: Dictionary, look: Dictionary, on_mode: Callable) -> Control:
-	var options: Array = view.get("travel_options", [])
-	if options.size() < 2 or int(view.get("travel_trips", 0)) == 0:
+	var trips: Array = view.get("travel_rows", [])
+	if trips.is_empty():
 		return null
 	var box := VBoxContainer.new()
 	box.name = "TravelModes"
 	box.add_theme_constant_override("separation", int(LevelBriefingStyles.len_px(5.0)))
-	box.add_child(_label(Text.say("briefing.travel_by"), LevelBriefingStyles.SIZE_SMALL + 1.0, look["on_ground_muted"], false))
-	var row := HBoxContainer.new()
-	row.add_theme_constant_override("separation", int(LevelBriefingStyles.len_px(6.0)))
-	box.add_child(row)
-	for option: Dictionary in options:
-		var mode := str(option["mode"])
-		var chosen := mode == str(view.get("travel_mode", ""))
-		var button := Button.new()
-		button.name = "TravelMode_" + mode
-		button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		button.custom_minimum_size = Vector2(0, LevelBriefingStyles.len_px(46.0))
-		button.text = Text.say("travel.mode_button", {"mode": TravelText.mode_name(mode), "count": int(option["hours"])})
-		button.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-		button.disabled = not bool(option.get("enough", true))
-		button.focus_mode = Control.FOCUS_NONE
-		LevelBriefingStyles.dress_button(button, look, chosen, not button.disabled)
-		TravelText.dress_mode_icon(button, mode, LevelBriefingStyles.len_px(34.0))
-		# Picture over words: beside them, three to a row, the words were cut off (2026-12-28).
-		button.icon_alignment = HORIZONTAL_ALIGNMENT_CENTER
-		button.vertical_icon_alignment = VERTICAL_ALIGNMENT_TOP
-		button.custom_minimum_size.y = LevelBriefingStyles.len_px(96.0)
-		if on_mode.is_valid():
-			button.pressed.connect(on_mode.bind(mode))
-		row.add_child(button)
+	for number in trips.size():
+		var trip: Dictionary = trips[number]
+		var place := {"place": TravelText.place_name(str(trip["to"]))}
+		box.add_child(_label(Text.say("briefing.travel_back", place) if bool(trip["back"]) else Text.say("travel.destination", place),
+			LevelBriefingStyles.SIZE_SMALL + 1.0, look["on_ground"], false))
+		var row := HBoxContainer.new()
+		row.name = "Trip_%d" % number
+		row.add_theme_constant_override("separation", int(LevelBriefingStyles.len_px(6.0)))
+		box.add_child(row)
+		for option: Dictionary in trip["options"]:
+			row.add_child(_travel_button(option, look, on_mode.bind(number, str(option["mode"])) if on_mode.is_valid() else Callable()))
 	return box
+
+
+static func _travel_button(option: Dictionary, look: Dictionary, pressed: Callable) -> Button:
+	var mode := str(option["mode"])
+	var hours := int(option["hours"])
+	var button := Button.new()
+	button.name = "TravelMode_" + mode
+	button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	button.text = "%s\n%s" % [TravelText.mode_name(mode), Text.say("briefing.travel_option", {"count": hours}) if mode == Travel.PASS
+		else Text.say("briefing.travel_option_left", {"count": hours, "owned": int(option["left"])})]
+	button.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	button.disabled = not bool(option["enough"])
+	button.focus_mode = Control.FOCUS_NONE
+	LevelBriefingStyles.dress_button(button, look, bool(option["chosen"]), not button.disabled)
+	button.add_theme_font_size_override("font_size", LevelBriefingStyles.px(LevelBriefingStyles.SIZE_SMALL))
+	TravelText.dress_mode_icon(button, mode, LevelBriefingStyles.len_px(34.0))
+	# Picture over words: beside them, three to a row, the words were cut off (2026-12-28).
+	button.icon_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	button.vertical_icon_alignment = VERTICAL_ALIGNMENT_TOP
+	button.custom_minimum_size.y = LevelBriefingStyles.len_px(96.0)
+	if pressed.is_valid():
+		button.pressed.connect(pressed)
+	return button
 
 
 static func _purpose(view: Dictionary, look: Dictionary) -> Control:

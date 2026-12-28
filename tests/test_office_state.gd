@@ -84,7 +84,7 @@ func test_a_mixed_levels_trips_are_in_its_hours() -> void:
 	assert_eq(Travel.level_trips(level), 2)
 	assert_eq(RunOffices.level_trip_hours(GameState, level), 14, "two seven-hour trips")
 	assert_eq(RunOffices.level_total_hours(GameState, level), RunCalendar.level_hours(GameState, level) + 14)
-	assert_eq(RunOffices.level_trip_hours(GameState, level, Travel.PLANE), 4, "PC04's fast mode is a plane ticket")
+	assert_eq(RunOffices.level_trip_hours(GameState, level, [Travel.PLANE, Travel.PLANE]), 4, "PC04's fast mode is a plane ticket")
 	assert_eq(RunOffices.level_trip_hours(GameState, DataDB.get_level("LV01")), 0, "an ordinary level has none")
 
 
@@ -162,7 +162,7 @@ func test_the_calendar_refusal_counts_a_mixed_levels_trips() -> void:
 	# LV10 is 27 hours; PC04 by rail adds 14 (41): too long for any week. With the plane it is 31.
 	var level := DataDB.get_level("LV10")
 	assert_eq(RunCalendar.level_calendar_refusal(GameState, level), Text.say("calendar.refuse_too_long"))
-	assert_eq(RunCalendar.level_calendar_refusal(GameState, level, Travel.PLANE), "")
+	assert_eq(RunCalendar.level_calendar_refusal(GameState, level, [Travel.PLANE, Travel.PLANE]), "")
 
 
 func test_the_district_offices_share_one_pin_set() -> void:

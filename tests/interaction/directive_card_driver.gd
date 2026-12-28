@@ -27,6 +27,8 @@ func _run() -> void:
 	await _open_office()
 	var office := get_tree().current_scene
 	var panel := office.get_node("DirectivePanel") as Overlay
+	# The page behind the card keeps its own look (it showed the plain list of buttons, 2026-12-28).
+	_expect(not OfficeLayouts.shows_all() or office.find_child(OfficeLayouts.GRID_NAME, true, false) != null, "the Office behind the card is dressed")
 	# Step one: the whip's picture and the cue.
 	var shown := _texts(panel)
 	_expect(panel.visible, "the whip's cue card is up when the Office opens")

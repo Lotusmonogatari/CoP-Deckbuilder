@@ -133,6 +133,8 @@ func _flight_area(look: Dictionary, row: Dictionary) -> Control:
 		_region_id = region_id
 		_fly())
 	column.add_child(strip)
+	if not refusal.is_empty():
+		column.add_child(_line("FlightRefusal", refusal, true, "SmallLabel"))
 	return card
 
 

@@ -42,8 +42,8 @@ var _venues: VenuesController
 ## P15 (2026-11-23): the card that warns a level would outlast an Optional Decision!'s window, and whether the player said to go on.
 var _clash_panel: Overlay
 var _clash_accepted := false
-## How a level's built-in trips are priced in the briefing (the member's rail pass until tickets exist).
-var _travel_mode: String = Travel.PASS
+## How each of a level's built-in trips is paid, in order (the rail pass where nothing is chosen yet).
+var _travel_modes: Array[String] = []
 @onready var _resources: Label = %Resources
 
 ## The Office's own dynamic flavor line(s) — data/office_notices.json,
@@ -611,6 +611,7 @@ func _build() -> void:
 	# when a theme is tried there): the whip's Directive appeared over "Choose your champion" before this check (tester report, 2026-11-30).
 	var choosing_champion := GameState.awaiting_new_game or not _resume_new_game.is_empty()
 	if not _week_report_open and not choosing_champion and (_show_campaign_card_if_due() or _show_blunder_if_any() or _show_accusation_if_any() or _show_directive_if_unseen()):
+		_install_room_objects()   # the page behind the card is dressed too: it showed the plain list of buttons (playtest, 2026-12-28)
 		_building = false
 		return
 	if not choosing_champion:
@@ -888,8 +889,8 @@ func _check_week_over() -> void:
 
 ## The work week ran out of hours: the player chooses the weekend or home.
 
-## The news strip at the foot wears the city's quiet panel abroad, and its own dark band at home. In a style that puts a plaque behind every
-## label (Woodblock's paper) the strip itself is that paper, so the block stands still and only the words move (Cameron, 2026-12-26).
+## The news strip at the foot wears the city's quiet panel abroad, and its own dark band at home. In Woodblock, whose ink is dark, the
+## strip itself is paper, so it stands still and only the words move (Cameron, 2026-12-26).
 func _dress_ticker() -> void:
 	var band := get_node("Ticker/TickerBackground") as ColorRect
 	var line := get_node("Ticker/TickerLabel") as Label
@@ -899,9 +900,7 @@ func _dress_ticker() -> void:
 		band.color = CityLook.colour("quiet_fill")
 		line.add_theme_color_override("font_color", CityLook.colour("brief_ink"))
 	else:
-		line.remove_theme_stylebox_override("normal")
-		var plaque := line.get_theme_stylebox("normal") as StyleBoxFlat
-		band.color = plaque.bg_color if plaque != null and plaque.bg_color.a > 0.0 else band.get_meta("home")
+		band.color = Color(UiStyle.plate_colour(), 0.94) if UiStyle.look_id() == UiStyles.WOODBLOCK else band.get_meta("home")
 		line.remove_theme_color_override("font_color")
 	line.add_theme_stylebox_override("normal", StyleBoxEmpty.new())
 
@@ -1864,7 +1863,7 @@ func _event_choice_button(event_id: String, event: Dictionary, choice: Dictionar
 	var commitments := RunBrokenPromises.commitments(GameState, choice)
 	label = RunInventory.commitment_label(GameState, label, commitments)
 	if refusal.is_empty():
-		refusal = RunInventory.commitment_refusal(GameState, commitments)
+		refusal = RunInventory.commitment_refusal(GameState, commitments, RunEvents.own_hours(GameState, event, choice))
 	var letter := str(choice.get("choice", ""))
 	# A choice that starts a level opens that level's briefing first.
 	var pressed := _on_event_level_choice.bind(event_id, letter, arrived) \
@@ -5229,9 +5228,10 @@ func _set_strip_mode(mode: String) -> void:
 	_strip_mode = mode
 
 
-## Picking another way to pay in a mixed level's briefing: the same briefing again, with the hours for that way.
-func _on_briefing_travel_mode(mode: String) -> void:
-	_travel_mode = mode
+## Picking another way to pay for one trip in a mixed level's briefing: the same briefing again, with the hours for that way.
+func _on_briefing_travel_mode(trip: int, mode: String) -> void:
+	_travel_modes = Travel.trip_modes(_chosen_level, _travel_modes)
+	_travel_modes[trip] = mode
 	_show_briefing()
 
 
@@ -5365,10 +5365,10 @@ func _level_refusal(level: Dictionary) -> String:
 	var elsewhere := RunOffices.level_office_refusal(GameState, level)
 	if not elsewhere.is_empty():
 		return elsewhere
-	var tickets := RunOffices.level_travel_refusal(GameState, level, _travel_mode)
+	var tickets := RunOffices.level_travel_refusal(GameState, level, _travel_modes)
 	if not tickets.is_empty():
 		return tickets
-	return RunCalendar.level_calendar_refusal(GameState, level, _travel_mode)
+	return RunCalendar.level_calendar_refusal(GameState, level, _travel_modes)
 
 
 func _show_levels() -> void:
@@ -5877,7 +5877,7 @@ func open_level_briefing(level: Dictionary) -> void:
 
 func _on_level_chosen(level: Dictionary) -> void:
 	_chosen_level = level
-	_travel_mode = Travel.PASS
+	_travel_modes = []
 	_levels_panel.close()
 	_show_briefing()
 
@@ -5906,11 +5906,9 @@ func _show_briefing() -> void:
 		"purpose": LevelPurpose.resolve(_chosen_level, GameState.staff_hired, DataDB.staff),
 		"refusal": _level_refusal(_chosen_level),
 		"location": TravelText.level_badge(_chosen_level.get("location")) if Offices.normalize(_chosen_level.get("location")) != Offices.EITHER else "",
-		"travel_hours": RunOffices.level_trip_hours(GameState, _chosen_level, _travel_mode),
+		"travel_hours": RunOffices.level_trip_hours(GameState, _chosen_level, _travel_modes),
 		"travel_trips": Travel.level_trips(_chosen_level),
-		"travel_covered": Travel.trips_covered(_chosen_level, _travel_mode, RunOffices.travel_tickets(GameState, _travel_mode)),
-		"travel_mode": _travel_mode,
-		"travel_options": RunOffices.level_travel_options(GameState, _chosen_level),
+		"travel_rows": RunOffices.level_travel_rows(GameState, _chosen_level, _travel_modes),
 		"room_tips": _room_tips(expanded),
 		"countries": InternationalModel.briefing_countries(expanded),
 		"bar_lines": InternationalModel.briefing_lines(expanded) + (CampaignNotices.terms_lines(RunHall.terms(GameState, str(_chosen_level["hall"]["host"]))) if _chosen_level.has("hall") else (CampaignNotices.debate_lines() if _chosen_level.has("debate") else [] as Array[String])),
@@ -5978,7 +5976,7 @@ func _on_start() -> void:
 	# A level that would still be running when an Optional Decision!'s window closes asks first (P15, 2026-11-23, Cameron): the
 	# player may still go on. (A Mandatory Decision! refuses the level in the list before this point.)
 	if not _clash_accepted:
-		var clash := RunCalendar.optional_decision_clash(GameState, RunOffices.level_total_hours(GameState, _chosen_level, _travel_mode))
+		var clash := RunCalendar.optional_decision_clash(GameState, RunOffices.level_total_hours(GameState, _chosen_level, _travel_modes))
 		if not clash.is_empty():
 			_show_clash_card(clash)
 			return
@@ -5990,10 +5988,10 @@ func _on_start() -> void:
 		_report.text = Text.say("office.level_cannot_start", {"problems": "\n• ".join(Array(runner.problems()))})
 		return
 
-	# A mixed level's trips may bring an encounter on the train (one roll, by the rail pass or a paid ticket): it is
+	# A mixed level's trips may bring an encounter on the train (one roll, when any of them is by rail): it is
 	# shown first, and the level begins when the player has dealt with it (two offices, slice 4, 2026-11-20).
 	if Travel.level_trips(_chosen_level) > 0 and not _encounter_cleared:
-		var encounter := RunOffices.roll_travel_encounter(GameState, _travel_mode)
+		var encounter := RunOffices.roll_level_encounter(GameState, _chosen_level, _travel_modes)
 		if not encounter.is_empty():
 			_start_after_encounter = true
 			_event_panel.closed.connect(_after_encounter_closed, CONNECT_ONE_SHOT)
@@ -6008,7 +6006,7 @@ func _on_start() -> void:
 		_event_launch = {}
 
 	# A mixed level's trips between the offices come off the week as it begins (two offices, 2026-11-20).
-	RunOffices.pay_level_travel(GameState, _chosen_level, _travel_mode)
+	RunOffices.pay_level_travel(GameState, _chosen_level, _travel_modes)
 	# A level a Decision! scene started is no longer waiting (phase 3).
 	RunScenes.finish_activation(GameState, str(_chosen_level.get("level_id", "")))
 

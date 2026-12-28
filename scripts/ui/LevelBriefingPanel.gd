@@ -8,8 +8,8 @@ extends Overlay
 ## It draws what LevelBriefing hands it (open_brief); the look comes from LevelBriefingStyles and the pieces from
 ## LevelBriefingView. Opening it again rebuilds everything, so a changed style or text size shows at once.
 
-## The player picked another way to pay for a mixed level's trips (two offices, slice 4).
-signal travel_mode_chosen(mode: String)
+## The player picked another way to pay for one of a mixed level's trips (the trip's number, from 0).
+signal travel_mode_chosen(trip: int, mode: String)
 
 var _root: VBoxContainer
 var _scroll: ScrollContainer

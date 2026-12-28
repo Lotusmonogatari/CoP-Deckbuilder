@@ -315,10 +315,12 @@ func _tickets(style: String) -> void:
 	_expect(modes != null, where + "LV10's briefing has the row of travel modes")
 	var go_in := briefing.find_child("Confirm", true, false) as Button
 	_expect(go_in != null and go_in.disabled, where + "by rail pass LV10 is too long for the week (%s)" % [go_in.text if go_in != null else "none"])
-	var by_plane := briefing.find_child("TravelMode_plane", true, false) as Button
-	_expect(by_plane != null and by_plane.text == "Plane ticket · 4 h" and not by_plane.disabled, where + "the plane row says 4 h")
-	by_plane.pressed.emit()
-	await get_tree().create_timer(0.5).timeout
+	for trip: String in ["Trip_0", "Trip_1"]:   # one row for each direction; each is chosen on its own
+		var by_plane := briefing.find_child(trip, true, false).get_node("TravelMode_plane") as Button
+		var left := 2 if trip == "Trip_0" else 1
+		_expect(by_plane.text.ends_with(Text.say("briefing.travel_option_left", {"count": 2, "owned": left})) and not by_plane.disabled, where + "%s offers the plane (%s)" % [trip, by_plane.text])
+		by_plane.pressed.emit()
+		await get_tree().create_timer(0.5).timeout
 	briefing = office.get_node("BriefingPanel") as LevelBriefingPanel
 	go_in = briefing.find_child("Confirm", true, false) as Button
 	_expect(go_in != null and not go_in.disabled and go_in.text == Text.say("briefing.enter_hours.other", {"count": 31}), where + "by plane the briefing says 31 hours and Go in is open (%s)" % [go_in.text if go_in != null else "none"])

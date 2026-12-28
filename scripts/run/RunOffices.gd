@@ -134,43 +134,64 @@ static func level_office_refusal(gs: Node, level: Dictionary) -> String:
 
 
 ## The hours a level's built-in trips add at `mode` (0 when it has none).
-static func level_trip_hours(gs: Node, level: Dictionary, mode: String = Travel.PASS) -> int:
-	return Travel.level_hours(level, DataDB.balance, gs.protagonist_id, mode, travel_tickets(gs, mode))
+static func level_trip_hours(gs: Node, level: Dictionary, modes: Array = []) -> int:
+	return Travel.level_hours(level, DataDB.balance, gs.protagonist_id, modes)
 
 
-## A level's own hours plus its built-in trips at `mode`: what it takes from the week.
-static func level_total_hours(gs: Node, level: Dictionary, mode: String = Travel.PASS) -> int:
-	return RunCalendar.level_hours(gs, level) + level_trip_hours(gs, level, mode)
+## A level's own hours plus its built-in trips, each by its mode in `modes`: what it takes from the week.
+static func level_total_hours(gs: Node, level: Dictionary, modes: Array = []) -> int:
+	return RunCalendar.level_hours(gs, level) + level_trip_hours(gs, level, modes)
 
 
-## Why a level's trips cannot be paid by `mode`: no ticket at all. One ticket is enough for one trip; the rail pass takes the others.
-static func level_travel_refusal(gs: Node, level: Dictionary, mode: String) -> String:
-	if Travel.level_trips(level) == 0 or mode == Travel.PASS or travel_tickets(gs, mode) > 0:
-		return ""
-	return Text.say("travel.refuse_no_ticket", {"mode": TravelText.mode_name(mode).to_lower()})
+## Why a level's trips cannot be paid as chosen: a kind of ticket picked for more trips than are held.
+static func level_travel_refusal(gs: Node, level: Dictionary, modes: Array) -> String:
+	var picked := Travel.trip_modes(level, modes)
+	for mode: String in picked:
+		if mode != Travel.PASS and picked.count(mode) > travel_tickets(gs, mode):
+			return Text.say("travel.refuse_no_ticket", {"mode": TravelText.mode_name(mode).to_lower()})
+	return ""
 
 
-## The ways to pay for a mixed level's trips, for the briefing's row: [ { mode, hours, enough } ].
-static func level_travel_options(gs: Node, level: Dictionary) -> Array:
-	var options: Array = []
-	if Travel.level_trips(level) == 0:
-		return options
-	for mode: String in travel_modes(gs):
-		options.append({"mode": mode, "hours": level_trip_hours(gs, level, mode), "owned": travel_tickets(gs, mode),
-			"enough": level_travel_refusal(gs, level, mode).is_empty()})
-	return options
+## The choice for each of a mixed level's trips, for the briefing: [ { to (the office it arrives at), back (it returns to where the level
+## began), options: [ { mode, hours, left (tickets left once every trip is paid as chosen), chosen, enough } ] } ]. Empty when the rail
+## pass is all there is.
+static func level_travel_rows(gs: Node, level: Dictionary, modes: Array) -> Array:
+	var rows: Array = []
+	var ways := travel_modes(gs)
+	if ways.size() < 2:
+		return rows
+	var picked := Travel.trip_modes(level, modes)
+	var at: String = gs.office_location
+	for trip in picked.size():
+		at = Offices.other(at)
+		var options: Array = []
+		for mode: String in ways:
+			var left := travel_tickets(gs, mode) - picked.count(mode)
+			options.append({"mode": mode, "hours": trip_hours(gs, mode), "left": left, "chosen": picked[trip] == mode,
+				"enough": mode == Travel.PASS or picked[trip] == mode or left > 0})
+		rows.append({"to": at, "back": at == gs.office_location, "options": options})
+	return rows
 
 
-## Charges a level's built-in trips as it begins: their hours come off the week, and the level remembers where
-## the player started and how many trips it has, so it can end them at the right office. Call before begin_level.
-static func pay_level_travel(gs: Node, level: Dictionary, mode: String = Travel.PASS) -> void:
+## Charges a level's built-in trips as it begins: their hours come off the week, a ticket is used for each trip that was given one, and
+## the level remembers where the player started and how many trips it has, so it can end them at the right office. Call before begin_level.
+static func pay_level_travel(gs: Node, level: Dictionary, modes: Array = []) -> void:
 	var trips := Travel.level_trips(level)
 	if trips == 0:
 		gs.level_travel = {}
 		return
-	gs.spend_hours(level_trip_hours(gs, level, mode))
-	_use_travel_tickets(gs, mode, trips)
+	gs.spend_hours(level_trip_hours(gs, level, modes))
+	for mode: String in Travel.trip_modes(level, modes):
+		_use_travel_tickets(gs, mode, 1)
 	gs.level_travel = {"start": gs.office_location, "trips": trips}
+
+
+## The encounter a mixed level's trips bring ("" for none): one roll, when any of them is by train.
+static func roll_level_encounter(gs: Node, level: Dictionary, modes: Array) -> String:
+	for mode: String in Travel.trip_modes(level, modes):
+		if mode == Travel.PASS or mode == Travel.TICKET:
+			return roll_travel_encounter(gs, mode)
+	return ""
 
 
 ## A level that had built-in trips is over (or abandoned): the player is where its trips left them.

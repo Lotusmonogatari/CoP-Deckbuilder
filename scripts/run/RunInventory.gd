@@ -639,12 +639,14 @@ static func take_item_bonuses_for_stage(gs: Node) -> Dictionary:
 
 
 ## Why a choice's commitments (Commitments.gd) cannot be paid now, in words,
-## or "" when they can (2026-10-31).
-static func commitment_refusal(gs: Node, list: Array) -> String:
+## or "" when they can (2026-10-31). `with_hours` is what the event itself takes: a choice that costs hours needs room for both.
+static func commitment_refusal(gs: Node, list: Array, with_hours: int = 0) -> String:
 	if list.is_empty():
 		return ""
 	var cfg: Dictionary = RunCalendar.calendar_config(gs)
 	var hours_left := 0 if WeekCalendar.is_full(gs.calendar, cfg) else WeekCalendar.hours_left(gs.calendar, cfg)
+	if Commitments.hours(list) > 0:
+		hours_left -= with_hours   # 2026-12-28, Cameron: three hours went by on a choice that said two
 	var why := Commitments.refusal(list, hours_left, int(gs.meta.get("Funds", 0)), gs.inventory)
 	match why:
 		"":

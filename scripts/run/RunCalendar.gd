@@ -163,19 +163,19 @@ static func levels_on_offer(gs: Node, any_office: bool = false) -> Array:
 
 ## Why this level cannot be started on the calendar right now, as a sentence;
 ## "" when it can.
-static func level_calendar_refusal(gs: Node, level: Dictionary, mode: String = Travel.PASS) -> String:
+static func level_calendar_refusal(gs: Node, level: Dictionary, modes: Array = []) -> String:
 	var frozen := RunLastCall.refusal(gs, level)   # the Assembly is closed while the player campaigns
 	if not frozen.is_empty():
 		return frozen
 	var weekend_ok := str(level.get("weekend_ok", "")).strip_edges().to_lower() == "yes"
-	match WeekCalendar.level_refusal(gs.calendar, calendar_config(gs), RunOffices.level_total_hours(gs, level, mode), weekend_ok):
+	match WeekCalendar.level_refusal(gs.calendar, calendar_config(gs), RunOffices.level_total_hours(gs, level, modes), weekend_ok):
 		WeekCalendar.REFUSE_WEEK_OVER:
 			return Text.say("calendar.refuse_week_over")
 		WeekCalendar.REFUSE_NOT_WEEKEND:
 			return Text.say("calendar.refuse_not_weekend")
 		WeekCalendar.REFUSE_TOO_LONG:
 			return Text.say("calendar.refuse_too_long")
-	return decision_clash_refusal(gs, RunOffices.level_total_hours(gs, level, mode))
+	return decision_clash_refusal(gs, RunOffices.level_total_hours(gs, level, modes))
 
 
 ## A level that would still be running when a Mandatory Decision! opens is refused (P15, 2026-11-23, Cameron): the sentence saying

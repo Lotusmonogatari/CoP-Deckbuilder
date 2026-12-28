@@ -175,7 +175,7 @@ static func segment_rows(gs: Node) -> Array:
 		var suit := str(row.get("suit", ""))
 		var plays := Segments.plays_in_window(gs.suit_plays, week, Levers.whole("segment_suit_use_weeks"), suit)
 		var debit := int(gs.segment_debits.get(id, 0))
-		out.append({"segment_id": id, "name": str(DataDB.get_segment(id).get("name_en", id)), "suit": suit, "orgs": names, "plays": plays,
+		out.append({"segment_id": id, "name": str(DataDB.get_segment(id).get("name_en", id)), "suit": suit, "orgs": names, "org_ids": row.get("organizations", []), "plays": plays,
 			"favorability": Segments.favorability(Segments.average_standing(standings), plays, debit), "debit": debit})
 	return out
 

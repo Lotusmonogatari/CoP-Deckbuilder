@@ -14,6 +14,7 @@ extends RefCounted
 
 const TILE_HEIGHT := 122.0
 const GRID_NAME := "StyleTiles"
+const BAR_NAME := "ResultsBar"
 
 ## Step out, Catch Up on Paperwork and End the Work Week are tiles in the same grid as the others, so a missing one only shortens the last row; and
 ## every button that is unlocked stays on the screen, greyed with its reason when it cannot be used (Promises too). Cameron chose this from four
@@ -31,6 +32,12 @@ static func install(office: Control, buttons: Dictionary) -> void:
 	var column := start.get_parent()
 	if column == null:
 		return
+	# A refresh lays the tiles out again: the containers they leave go, or each one would push the page up a little (2026-12-28).
+	var before: Array[Node] = []
+	for made: String in [GRID_NAME, BAR_NAME]:
+		if column.has_node(made):
+			before.append(column.get_node(made))
+			before.back().name = made + "Before"
 	var grid := GridContainer.new()
 	grid.name = GRID_NAME
 	grid.columns = 2 if style == UiStyles.BROADCAST else 3
@@ -52,7 +59,7 @@ static func install(office: Control, buttons: Dictionary) -> void:
 	if style == UiStyles.BROADCAST:
 		# Reputation and Results is a wide bar with Administration beside it.
 		var bar := HBoxContainer.new()
-		bar.name = "ResultsBar"
+		bar.name = BAR_NAME
 		bar.add_theme_constant_override("separation", 14)
 		bar.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		column.add_child(bar)
@@ -65,6 +72,10 @@ static func install(office: Control, buttons: Dictionary) -> void:
 		if admin != null:
 			admin.size_flags_horizontal = 0
 			admin.custom_minimum_size.x = 300.0
+	for left_behind: Node in before:
+		if left_behind.get_child_count() == 0:
+			column.remove_child(left_behind)
+			left_behind.queue_free()
 	_style_start(start, style)
 	resort_later(grid)
 

@@ -44,14 +44,14 @@ func test_each_protagonist_has_one_fast_mode() -> void:
 
 func test_a_mixed_levels_trips_add_their_hours() -> void:
 	var level := {"travel_trips": 2}
-	assert_eq(Travel.level_hours(level, DataDB.balance, "PC04", Travel.PASS), 14, "a round trip from Noheji")
-	assert_eq(Travel.level_hours(level, DataDB.balance, "PC01", Travel.PASS), 12)
-	assert_eq(Travel.level_hours(level, DataDB.balance, "PC03", Travel.PASS), 2)
-	assert_eq(Travel.level_hours(level, DataDB.balance, "PC04", Travel.PLANE, 2), 4)
-	assert_eq(Travel.level_hours(level, DataDB.balance, "PC04", Travel.PLANE, 1), 9, "one plane ticket: two hours one way, seven by rail the other")
-	assert_eq(Travel.level_hours({"travel_trips": 1}, DataDB.balance, "PC01", Travel.CAR, 1), 4)
-	assert_eq(Travel.level_hours({}, DataDB.balance, "PC04", Travel.PASS), 0, "no trips, no hours")
-	assert_eq(Travel.level_hours({"travel_trips": null}, DataDB.balance, "PC04", Travel.PASS), 0)
+	assert_eq(Travel.level_hours(level, DataDB.balance, "PC04"), 14, "a round trip from Noheji")
+	assert_eq(Travel.level_hours(level, DataDB.balance, "PC01"), 12)
+	assert_eq(Travel.level_hours(level, DataDB.balance, "PC03"), 2)
+	assert_eq(Travel.level_hours(level, DataDB.balance, "PC04", [Travel.PLANE, Travel.PLANE]), 4)
+	assert_eq(Travel.level_hours(level, DataDB.balance, "PC04", [Travel.PASS, Travel.PLANE]), 9, "one plane ticket: two hours one way, seven by rail the other")
+	assert_eq(Travel.level_hours({"travel_trips": 1}, DataDB.balance, "PC01", [Travel.CAR]), 4)
+	assert_eq(Travel.level_hours({}, DataDB.balance, "PC04"), 0, "no trips, no hours")
+	assert_eq(Travel.level_hours({"travel_trips": null}, DataDB.balance, "PC04"), 0)
 
 
 func test_the_levels_are_tagged_and_the_trips_make_sense() -> void:
@@ -91,7 +91,7 @@ func test_no_mixed_level_passes_forty_hours_with_its_trips() -> void:
 	for level: Dictionary in DataDB.levels:
 		for pid: String in ["PC04", "PC01"]:
 			var rooms := RunCalendar.level_hours(GameState, level)
-			var total := rooms + Travel.level_hours(level, DataDB.balance, pid, Travel.PASS)
+			var total := rooms + Travel.level_hours(level, DataDB.balance, pid)
 			if total > 40:
 				over.append("%s %s %d" % [pid, level["level_id"], total])
 	# LV10 (27 hours) with a 14-hour round trip is 41 for PC04 by train: it needs the plane ticket (4 hours).

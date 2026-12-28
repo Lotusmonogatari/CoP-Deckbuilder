@@ -520,4 +520,4 @@ These replace the older note in section 1 that no minister changes after October
 
 ## 34. What the legislature is called (Cameron, 2026-12-28)
 
-The two approved terms are **Parliament** and **(the) National Assembly**. Never "the House" or "this House". **Open:** whether the short form "the Assembly" (about 900 places) may stay.
+The two approved terms are **Parliament** and **(the) National Assembly**. Never "the House" or "this House". The short form "the Assembly" (about 900 places) stays (Cameron, 2026-12-28).
