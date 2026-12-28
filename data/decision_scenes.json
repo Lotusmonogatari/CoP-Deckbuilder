@@ -237,7 +237,9 @@
     "speaker": "OP27",
     "second_speaker": null,
     "speaker_face": "neutral",
-    "scene_picture": null,
+    "scene_picture": [
+      "ST02"
+    ],
     "follows": "DS02",
     "delay": 7,
     "follow_if": null,
@@ -269,7 +271,9 @@
     "speaker": "OP27",
     "second_speaker": null,
     "speaker_face": "neutral",
-    "scene_picture": null,
+    "scene_picture": [
+      "ST02"
+    ],
     "follows": "DS08",
     "delay": 0,
     "follow_if": null,
@@ -5099,7 +5103,9 @@
     "speaker": "OP27",
     "second_speaker": null,
     "speaker_face": "neutral",
-    "scene_picture": null,
+    "scene_picture": [
+      "ST02"
+    ],
     "follows": "DS181",
     "delay": 4,
     "follow_if": null,
@@ -5195,7 +5201,9 @@
     "speaker": "OP27",
     "second_speaker": null,
     "speaker_face": "neutral",
-    "scene_picture": null,
+    "scene_picture": [
+      "ST02"
+    ],
     "follows": "DS184",
     "delay": 4,
     "follow_if": null,
@@ -5291,7 +5299,9 @@
     "speaker": "OP27",
     "second_speaker": null,
     "speaker_face": "neutral",
-    "scene_picture": null,
+    "scene_picture": [
+      "ST02"
+    ],
     "follows": "DS187",
     "delay": 4,
     "follow_if": null,
@@ -5387,7 +5397,9 @@
     "speaker": "OP27",
     "second_speaker": null,
     "speaker_face": "neutral",
-    "scene_picture": null,
+    "scene_picture": [
+      "ST02"
+    ],
     "follows": "DS190",
     "delay": 4,
     "follow_if": null,
@@ -5483,7 +5495,9 @@
     "speaker": "OP27",
     "second_speaker": null,
     "speaker_face": "neutral",
-    "scene_picture": null,
+    "scene_picture": [
+      "ST02"
+    ],
     "follows": "DS193",
     "delay": 4,
     "follow_if": null,
@@ -5579,7 +5593,9 @@
     "speaker": "OP27",
     "second_speaker": null,
     "speaker_face": "neutral",
-    "scene_picture": null,
+    "scene_picture": [
+      "ST02"
+    ],
     "follows": "DS196",
     "delay": 4,
     "follow_if": null,
@@ -5675,7 +5691,9 @@
     "speaker": "OP27",
     "second_speaker": null,
     "speaker_face": "neutral",
-    "scene_picture": null,
+    "scene_picture": [
+      "ST02"
+    ],
     "follows": "DS199",
     "delay": 4,
     "follow_if": null,
@@ -5771,7 +5789,9 @@
     "speaker": "OP27",
     "second_speaker": null,
     "speaker_face": "neutral",
-    "scene_picture": null,
+    "scene_picture": [
+      "ST02"
+    ],
     "follows": "DS202",
     "delay": 4,
     "follow_if": null,
@@ -5867,7 +5887,9 @@
     "speaker": "OP27",
     "second_speaker": null,
     "speaker_face": "neutral",
-    "scene_picture": null,
+    "scene_picture": [
+      "ST02"
+    ],
     "follows": "DS205",
     "delay": 4,
     "follow_if": null,
@@ -5963,7 +5985,9 @@
     "speaker": "OP27",
     "second_speaker": null,
     "speaker_face": "neutral",
-    "scene_picture": null,
+    "scene_picture": [
+      "ST02"
+    ],
     "follows": "DS208",
     "delay": 4,
     "follow_if": null,
@@ -6059,7 +6083,9 @@
     "speaker": "OP27",
     "second_speaker": null,
     "speaker_face": "neutral",
-    "scene_picture": null,
+    "scene_picture": [
+      "ST02"
+    ],
     "follows": "DS211",
     "delay": 4,
     "follow_if": null,
@@ -6155,7 +6181,9 @@
     "speaker": "OP27",
     "second_speaker": null,
     "speaker_face": "neutral",
-    "scene_picture": null,
+    "scene_picture": [
+      "ST02"
+    ],
     "follows": "DS214",
     "delay": 4,
     "follow_if": null,

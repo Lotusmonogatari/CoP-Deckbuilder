@@ -84,7 +84,7 @@
     "strong_reward": "XP:3",
     "poor_penalty": "Reputation:-1",
     "due_penalty": null,
-    "context": "A think tank has circulated a long paper on a bill before the house.",
+    "context": "A think tank has circulated a long paper on a bill before the National Assembly.",
     "work": "Reads the paper line by line and writes a one-page summary.",
     "weight": 2,
     "family": "Analysis"

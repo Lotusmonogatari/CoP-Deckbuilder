@@ -60,7 +60,7 @@ Transition lines about 18 words, no digits; staff replies two to six words, neve
 
 ## Voice rules
 
-- Chamber words: the Assembly, not the house; sides and my party, not benches.
+- Chamber words: Parliament or the National Assembly, never "the house" or "this house" (Cameron, 2026-12-28); sides and my party, not benches.
 - Never name FP, KJT or CI. Butsutou, YHP and the Five Point Independents may be named.
 - One debate, one set of specifics; section numbers consistent within a bill.
 - Government names: canon only (Finance; Foreign Affairs for trade; War; Agriculture and the Fisheries Agency; the Environment; Government Administration for labor, transport, welfare, police, the Department of Health and the Education Bureau; Construction and Development; Ethics and Prosecution). Committees are “Committee on …”. Possessive “Ministry of Foreign Affairs’”. No invented ministries.
