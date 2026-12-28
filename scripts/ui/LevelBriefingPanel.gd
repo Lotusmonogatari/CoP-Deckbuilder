@@ -74,6 +74,33 @@ func open_brief(view: Dictionary) -> void:
 	_back = bar.find_child("Back", true, false) as Button
 	_confirm = bar.find_child("Confirm", true, false) as Button
 	show()
+	if banner <= 0.0:
+		ComfortFit.after_frames(self, 2, _fill_room.bind(view, padding))
+
+
+## A short briefing (one arena, no list of them) leaves the page half empty: the picture of the arena fills it, above the title, so the cards sit nearer the
+## buttons (2026-12-28, Cameron). A page with little to spare shows none, and a gauntlet of several shows only its first, as the list does.
+func _fill_room(view: Dictionary, padding: MarginContainer) -> void:
+	if not is_instance_valid(padding) or padding.get_parent() != _scroll:
+		return
+	var rooms: Array = view.get("rooms", [])
+	var column := padding.get_child(0) as VBoxContainer
+	var spare := _scroll.size.y - padding.get_combined_minimum_size().y - column.get_theme_constant("separation")
+	if rooms.is_empty() or spare < Levers.num("briefing_picture_shortest"):
+		return
+	var stage_id := str((rooms[0] as Dictionary).get("stage_id", ""))
+	if ArtLoader.background_path(stage_id).is_empty():
+		return
+	var art := PlaceholderArt.new()
+	art.name = "RoomPicture"
+	art.kind = PlaceholderArt.Kind.BACKGROUND
+	art.art_id = stage_id
+	art.show_label = false
+	art.fade_all_sides = true
+	art.custom_minimum_size.y = minf(spare, Levers.num("page_picture_tallest"))
+	art.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	column.add_child(art)
+	column.move_child(art, 0)
 
 
 ## In a city the first room's picture lies across the top, and the title's card over its foot (2026-12-25). Returns the picture's height, 0

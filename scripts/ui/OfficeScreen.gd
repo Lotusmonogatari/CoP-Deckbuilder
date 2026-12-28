@@ -1937,6 +1937,7 @@ func _on_event_delegate(event_id: String, letter: String) -> void:
 	if event.is_empty() or choice.is_empty():
 		return
 	var rows: Array[Control] = []
+	var look := OfficeFrameStyles.look()
 	var candidates := RunEvents.event_delegates(GameState, event, choice)
 	var blocks := RunEvents.event_delegate_blocks(GameState, event, choice)
 	rows.append(UiKit.line(Text.say("event.delegate_intro_one" if blocks == 1 else "event.delegate_intro",
@@ -1946,9 +1947,10 @@ func _on_event_delegate(event_id: String, letter: String) -> void:
 			"fit": StaffAssignmentsView.fit_label(str(candidate["fit"])), "left": int(candidate["left"])}),
 			str(candidate["refusal"]), _on_delegate_picked.bind(event_id, letter, str(candidate["staff_id"])), 100.0, true)
 		button.name = "Delegate_" + str(candidate["staff_id"])
-		rows.append(button)
-	_delegate_panel.top_aligned = true
-	_delegate_panel.open(Text.say("event.delegate_title"), rows)
+		rows.append(StaffRosterView.who_goes_card(look, candidate, button))
+	var frame := OfficeScreenFrame.new()
+	frame.setup({"title": Text.say("event.delegate_title"), "rows": rows})
+	_delegate_panel.open_frame(frame, Text.say("ui.back"))
 
 
 func _on_delegate_picked(event_id: String, letter: String, staff_id: String) -> void:
@@ -5387,6 +5389,9 @@ func _show_levels() -> void:
 	# A search box narrows the list below it by level name (2026-12-20).
 	var level_search := ListSearch.make(_levels_query)
 	level_search.query_changed.connect(_on_levels_query)
+	level_search.add_filters([["fits", Text.say("levels.filter_fits")], ["here", Text.say("levels.filter_here")], ["bill", Text.say("levels.filter_bill")],
+		["topic", Text.say("levels.filter_topic")], ["new", Text.say("levels.filter_new")]], Layout.level_filters)
+	level_search.filters_changed.connect(Layout.set_level_filters)
 	rows.append(level_search)
 
 	# Sponsored and custom bills are carried at the Capitol only (Cameron, 2026-11-21): elsewhere the list says so instead.
@@ -5444,10 +5449,10 @@ func _show_levels() -> void:
 		var battles: Array = []
 		for level: Dictionary in by_tier[tier]:
 			(calm if Ledger.level_is_non_combat(level, stages_by_id) else battles).append(level)
-		for level: Dictionary in calm:
-			rows.append(_level_row_found(level))
-		for level: Dictionary in battles:
-			rows.append(_level_row_found(level))
+		for level: Dictionary in calm + battles:
+			var found := _level_row_found(level)
+			found.set_meta(ListSearch.FILTER_META, _level_filters(level))
+			rows.append(found)
 
 	if CityLook.active():
 		CityViews.light_levels(rows)
@@ -5480,6 +5485,24 @@ func _level_row_found(level: Dictionary) -> Control:
 	var row := _level_row(level)
 	row.set_meta(ListSearch.TEXT_META, str(level.get("description", "")))
 	return row
+
+
+## Which of the list's filter buttons a level belongs to (2026-12-28, Cameron). What is due, and what an organization asks, carries none: a filter
+## never hides it.
+func _level_filters(level: Dictionary) -> Array:
+	var level_id := str(level.get("level_id", ""))
+	var out: Array = []
+	if RunCalendar.level_calendar_refusal(GameState, level).is_empty():
+		out.append("fits")
+	if Offices.is_here(level.get("location"), GameState.office_location):
+		out.append("here")
+	if not DataDB.get_floor_vote(level_id).is_empty():
+		out.append("bill")
+	if level.get("topic") != null:
+		out.append("topic")
+	if int(GameState.levels_cleared.get(level_id, 0)) == 0:
+		out.append("new")
+	return out
 
 
 ## One request in the Requests block: the organization's icon and a button.

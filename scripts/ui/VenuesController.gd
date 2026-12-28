@@ -410,7 +410,7 @@ func show_venue(venue_id: String) -> void:
 	picture.art_id = _venue_picture_id(venue)
 	picture.custom_minimum_size = Vector2(0, 460)
 	picture.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	rows.append(picture)
+	rows.append(RoomFill.mark(picture))
 	rows.append(UiKit.line(str(venue.get("blurb", ""))))
 	var card := OfficeFrameStyles.card(look)
 	card.name = "ActivityCard"
@@ -512,7 +512,7 @@ func _show_activities(venue: Dictionary) -> void:
 	var look := OfficeFrameStyles.look()
 	var rows: Array[Control] = [UiKit.line(str(venue.get("blurb", "")))]
 	if not CityLook.active():
-		rows.push_front(_picture(_venue_picture_id(venue), 460))
+		rows.push_front(RoomFill.mark(_picture(_venue_picture_id(venue), 460)))
 	rows.append_array(_stage_rows(venue_id))
 	for activity: Dictionary in RunVenues.venue_activities_of(GameState, venue_id):
 		rows.append(VenueActivityViews.card(look, activity, _on_do_activity, _on_activity))
@@ -759,7 +759,7 @@ func _show_station(venue: Dictionary, activity: Dictionary) -> void:
 	# Two phases (2026-12-04, Cameron): the ways to go, and under the one pressed its areas with the slider that takes the trip. The Capitol's
 	# concourse leaves the trains to the tracks screen; a District station lists all four ways on its one screen.
 	var at_district := str(venue.get("zone", "")) == VenueRules.ZONE_DISTRICT
-	var rows: Array[Control] = [_picture(str(venue.get("background", "")), 460), UiKit.line(str(venue.get("blurb", "")))]
+	var rows: Array[Control] = [RoomFill.mark(_picture(str(venue.get("background", "")), 460)), UiKit.line(str(venue.get("blurb", "")))]
 	if not at_district:
 		var tracks := Button.new()
 		tracks.name = "ToTracksButton"
@@ -791,7 +791,7 @@ func _show_tracks(venue_id: String) -> void:
 	var hooks := _hooks()
 	var picture_id := VenueRules.tracks_background(str(venue.get("background", "")),
 		func(id: String) -> bool: return ArtLoader.exists(ArtLoader.folder("background") + id + ".png"))
-	var rows: Array[Control] = [_picture(picture_id if not picture_id.is_empty() else str(venue.get("background", "")), 460),
+	var rows: Array[Control] = [RoomFill.mark(_picture(picture_id if not picture_id.is_empty() else str(venue.get("background", "")), 460)),
 		UiKit.line(Text.say("station.tracks_blurb")), StationViews.tracks_card(look, hooks)]
 	var frame := OfficeScreenFrame.new()
 	frame.setup({"title": Text.say("station.tracks_title"), "subtitle": Text.say("station.tracks_title_jp"), "chips": _chips(), "rows": rows})

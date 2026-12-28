@@ -91,7 +91,40 @@ func inventory_rows(tab: String = "") -> Array[Control]:
 
 ## The grid of everything held.
 func show_inventory() -> void:
-	open(Text.say("inventory.title"), inventory_rows())
+	var look := OfficeFrameStyles.look()
+	var rows: Array[Control] = []
+	for row: Control in inventory_rows():
+		if row.name != "ItemsScroll":
+			rows.append(row)
+			continue
+		row.free()
+		for item_id: String in _held_items():
+			rows.append(_item_card(look, item_id))
+	var frame := OfficeScreenFrame.new()
+	frame.setup({"title": Text.say("inventory.title"), "rows": rows})
+	open_frame(frame, Text.say("ui.back"))
+
+
+## One item held, on a page of its own: its icon and count (a tap opens it, as in the strip), its name, and what it does.
+func _item_card(look: Dictionary, item_id: String) -> Control:
+	var item := DataDB.get_shop_item(item_id)
+	var card := OfficeFrameStyles.card(look)
+	card.name = "Held_" + item_id
+	var line := HBoxContainer.new()
+	line.add_theme_constant_override("separation", int(OfficeFrameStyles.len_px(10.0)))
+	card.get_node("Column").add_child(line)
+	line.add_child(_item_button(item_id))
+	var words := UiKit.tight_column()
+	words.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	words.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	line.add_child(words)
+	var title := UiKit.line(str(item.get("name", item_id)), "HeaderLabel")
+	title.custom_minimum_size.x = 0.0
+	words.add_child(title)
+	var what := UiKit.line(str(item.get("description", "")))
+	what.custom_minimum_size.x = 0.0
+	words.add_child(what)
+	return card
 
 
 ## One item's pop-up: what it is, how many, and Use or Close.

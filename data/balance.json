@@ -645,5 +645,8 @@
   "icon_size_smallest": 96,
   "travel_swipe_hint_seconds": 3,
   "directive_wait_days": 7,
+  "text_size_smallest": 32,
+  "page_picture_tallest": 1200,
+  "briefing_picture_shortest": 260,
   "xp_tiers": {}
 }

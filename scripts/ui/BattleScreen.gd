@@ -196,6 +196,11 @@ func _dress_the_table() -> void:
 		%UpcomingIntentLabel)
 	_style_intent_tag(%IntentLabel)
 	_style_guard_chip(%OpponentGuardLabel)
+	# Energy, Guard, Gaffes, Inventory, and Details share one row: these two keep one readable size at every text setting, or Large pushes
+	# Details and End turn off the screen, or stacks the energy dots (2026-12-28).
+	(%GuardLabel.get_parent() as HBoxContainer).add_theme_constant_override("separation", 6)
+	for label: Label in [%GuardLabel, _gaffe_label]:
+		label.add_theme_font_size_override("font_size", Levers.whole("text_size_smallest"))
 	_style_chrome()
 	# Your side of the bar is your party's colour (none: the usual blue).
 	var own_party := PartyDisplay.party_name(DataDB.player)

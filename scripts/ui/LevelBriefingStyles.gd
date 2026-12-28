@@ -51,7 +51,7 @@ static func look() -> Dictionary:
 ## A font size in base pixels, from a size in mockup pixels, with the text-size setting applied.
 static func px(mockup_px: float) -> int:
 	var factor := TextScale.factor(Layout.text_size_setting, DataDB.balance)
-	return TextScale.scaled(int(roundf(mockup_px * S)), factor)
+	return TextScale.readable(int(roundf(mockup_px * S)), factor, Levers.num("text_size_smallest"))
 
 
 ## A length in base pixels, from mockup pixels (not scaled by the text-size setting).

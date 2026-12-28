@@ -40,7 +40,7 @@ static func scale() -> float:
 ## A label in the brand: font, size (before the text-size setting) and colour, with no plate behind it.
 static func style_label(label: Label, size: int, colour: Color, bold: bool, spacing: float = 0.0) -> void:
 	label.add_theme_font_override("font", font(bold))
-	label.add_theme_font_size_override("font_size", TextScale.scaled(size, scale()))
+	label.add_theme_font_size_override("font_size", TextScale.readable(size, scale(), Levers.num("text_size_smallest")))
 	label.add_theme_color_override("font_color", colour)
 	label.add_theme_stylebox_override("normal", StyleBoxEmpty.new())
 	if spacing != 0.0:

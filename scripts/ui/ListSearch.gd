@@ -7,8 +7,12 @@ extends VBoxContainer
 
 ## The query changed (text as typed).
 signal query_changed(query: String)
+## A filter button was switched: the ids of all that are on now.
+signal filters_changed(chosen: Array)
 
 const TEXT_META := "search_text"
+## On a row: the ids of the filters it belongs to (an Array). A row without it is never hidden by a filter button.
+const FILTER_META := "search_filters"
 const HEADING_META := "search_heading"
 ## On a container: the card (or other Control) to hide together with it when none of its rows match.
 const CARD_META := "search_card"
@@ -17,6 +21,7 @@ var _box: LineEdit
 var _clear: Button
 var _empty: Label
 var _targets: Array[Node] = []
+var _filters: Array[String] = []
 
 
 ## `initial` is the text already typed (a list drawn again keeps it).
@@ -40,7 +45,20 @@ func _build(initial: String) -> void:
 	_box.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_box.text = initial
 	_box.text_changed.connect(_on_text_changed)
-	if CityLook.active():
+	if not CityLook.active():
+		# Paper with dark words, in place of the plain gray bar (2026-12-28).
+		var look := OfficeFrameStyles.look()
+		for state: String in ["normal", "focus"]:
+			var plate := LevelBriefingStyles.tile_box(look, 4.0).duplicate() as StyleBox
+			plate.content_margin_left = OfficeFrameStyles.len_px(10.0)
+			if plate is StyleBoxFlat:
+				(plate as StyleBoxFlat).border_color = look["ink"]
+				(plate as StyleBoxFlat).set_border_width_all(3 if state == "normal" else 5)
+			_box.add_theme_stylebox_override(state, plate)
+		_box.add_theme_color_override("font_color", look["ink"])
+		_box.add_theme_color_override("caret_color", look["ink"])
+		_box.add_theme_color_override("font_placeholder_color", look["muted"])
+	else:
 		var box := CityLook.quiet_box(8.0)
 		box.content_margin_left = OfficeFrameStyles.len_px(14.0)
 		for state: String in ["normal", "focus"]:
@@ -61,6 +79,50 @@ func _build(initial: String) -> void:
 	_empty.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_empty.visible = false
 	add_child(_empty)
+
+
+## Adds a row of on and off buttons under the box (2026-12-28, Cameron): `options` is [[id, words], ...], `chosen` the ids switched on. With
+## several on, a row must belong to all of them.
+func add_filters(options: Array, chosen: Array) -> void:
+	var look := OfficeFrameStyles.look()
+	var row := HFlowContainer.new()
+	row.name = "Filters"
+	row.add_theme_constant_override("h_separation", 12)
+	row.add_theme_constant_override("v_separation", 12)
+	add_child(row)
+	move_child(row, _empty.get_index())
+	for option: Array in options:
+		var id := str(option[0])
+		var button := Button.new()
+		button.name = "Filter_" + id
+		button.text = str(option[1])
+		button.toggle_mode = true
+		button.button_pressed = chosen.has(id)
+		if button.button_pressed:
+			_filters.append(id)
+		ConversationStyles.dress_button(button, look, button.button_pressed)
+		button.autowrap_mode = TextServer.AUTOWRAP_OFF
+		button.set_meta(UiKit.ONE_LINE_META, true)
+		button.custom_minimum_size.y = OfficeFrameStyles.touch_height()
+		button.pressed.connect(Haptics.confirm)
+		button.toggled.connect(_on_filter.bind(id, button, look))
+		row.add_child(button)
+
+
+func _on_filter(on: bool, id: String, button: Button, look: Dictionary) -> void:
+	_filters.erase(id)
+	if on:
+		_filters.append(id)
+	ConversationStyles.dress_button(button, look, on)
+	apply()
+	filters_changed.emit(_filters.duplicate())
+
+
+func _passes_filters(row: Control) -> bool:
+	if not row.has_meta(FILTER_META):
+		return true
+	var belongs: Array = row.get_meta(FILTER_META)
+	return _filters.all(func(id: String) -> bool: return belongs.has(id))
 
 
 func _enter_tree() -> void:
@@ -103,6 +165,7 @@ func _on_text_changed(text: String) -> void:
 ## Safe to call again after rows were replaced.
 func apply() -> void:
 	var text := query()
+	var whole := text.is_empty() and _filters.is_empty()
 	var any_row := false
 	var any_shown := false
 	for target: Node in _targets:
@@ -117,21 +180,21 @@ func apply() -> void:
 				continue
 			if control.has_meta(HEADING_META):
 				if heading != null:
-					heading.visible = text.is_empty() or heading_shown > 0
+					heading.visible = whole or heading_shown > 0
 				heading = control
 				heading_shown = 0
 			elif control.has_meta(TEXT_META):
 				any_row = true
-				var hit := ListFilter.matches(str(control.get_meta(TEXT_META)), text)
+				var hit := ListFilter.matches(str(control.get_meta(TEXT_META)), text) and _passes_filters(control)
 				control.visible = hit
 				if hit:
 					shown_here += 1
 					heading_shown += 1
 					any_shown = true
 		if heading != null:
-			heading.visible = text.is_empty() or heading_shown > 0
+			heading.visible = whole or heading_shown > 0
 		if target.has_meta(CARD_META):
 			var card := target.get_meta(CARD_META) as Control
 			if is_instance_valid(card):
-				card.visible = text.is_empty() or shown_here > 0
-	_empty.visible = not text.is_empty() and any_row and not any_shown
+				card.visible = whole or shown_here > 0
+	_empty.visible = not whole and any_row and not any_shown

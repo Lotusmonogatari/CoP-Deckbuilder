@@ -141,7 +141,7 @@ static func _print_card(row: Control, level: Dictionary) -> Control:
 	var column := VBoxContainer.new()
 	column.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	line.add_child(column)
-	var seal := _chip(row, UiStyle.colour("vermilion", Color(0.76, 0.23, 0.13)), UiStyle.colour("paper", Color(0.97, 0.94, 0.88)), 1)
+	var seal := _chip(row, UiStyle.colour("vermilion", Color(0.76, 0.23, 0.13)), UiStyle.colour("paper", Color(0.97, 0.94, 0.88)), 1, 190.0)   # "27 hours" on one line
 	_narrow(row)
 	row.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	column.add_child(row)

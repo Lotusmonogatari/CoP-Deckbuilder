@@ -109,7 +109,7 @@ The dues limit (`dues_limit_cap_percent` of the Funds cap: 90,000円 at the star
 
 Balance and Rules rows whose key is named in no catalog row's Amount, Caps, Inputs, Source or Difficulty (a warning, not a failure). 81 presentation levers (images, scrolling, cue timing, colours and the like) are left out of this list.
 
-479 levers in 100 groups (by the first word of the key):
+484 levers in 103 groups (by the first word of the key):
 
 - **accusation** (1): `accusation_triggers`
 - **amendment** (4): `amendment_carried_organization_move`, `amendment_law_effect`, `amendment_reaction`, `amendment_tabled_organization_move`
@@ -121,6 +121,7 @@ Balance and Rules rows whose key is named in no catalog row's Amount, Caps, Inpu
 - **bill** (3): `bill_position_lean_threshold`, `bill_question_share_percent`, `bill_vote_stage`
 - **blunder** (3): `blunder_cancel_xp_tier_1`, `blunder_cancel_xp_tier_2`, `blunder_cancelled_chance_factor`
 - **brief** (2): `brief_standard_energy`, `brief_standard_hand`
+- **briefing** (1): `briefing_picture_shortest`
 - **calendar** (1): `calendar_eras`
 - **campaign** (25): `campaign_announcer_district_bonus`, `campaign_announcer_voters_bonus`, `campaign_area_warmth_fundraise`, `campaign_area_warmth_letters`, `campaign_area_warmth_mailings`, `campaign_area_warmth_van`, `campaign_fundraise_yield`, `campaign_fundraiser_multiplier_tier_0`, `campaign_fundraiser_multiplier_tier_1`, `campaign_fundraiser_multiplier_tier_2`, `campaign_moments_per_week_late`, `campaign_organizer_letters_bonus`, `campaign_organizer_mailings_national`, `campaign_staff_hire_capital`, `campaign_staff_hire_yen`, `campaign_van_tier_0_cost`, `campaign_van_tier_1_cost`, `campaign_van_tier_2_cost`, `campaign_banner_parties`, `campaign_banner_spare_party`, `campaign_committee_org`, `campaign_office_open_date`, `campaign_skin`, `campaign_van_speech_penalty_orgs`, `campaign_van_voters_org`
 - **cap** (9): `cap_call_finance_min_standing`, `cap_call_finance_standing`, `cap_call_finance_xp`, `cap_call_finance_yen`, `cap_call_min_support`, `cap_call_party_support`, `cap_call_xp`, `cap_call_yen`, `cap_call_finance_org`
@@ -136,6 +137,7 @@ Balance and Rules rows whose key is named in no catalog row's Amount, Caps, Inpu
 - **decision** (2): `decision_speaker_height_one_speaker`, `decision_speaker_height_two_speakers`
 - **default** (2): `default_intent_pattern`, `default_ui_style`
 - **difficulty** (14): `difficulty_harder_dues_holiday_weeks`, `difficulty_harder_election_fall_per_week`, `difficulty_harder_election_gain_per_week_mustering`, `difficulty_harder_gaffe_limit`, `difficulty_harder_opponent_start`, `difficulty_harder_promise_broken_standing`, `difficulty_harder_promise_deadline_percent`, `difficulty_relaxed_dues_holiday_weeks`, `difficulty_relaxed_election_fall_per_week`, `difficulty_relaxed_election_gain_per_week_mustering`, `difficulty_relaxed_gaffe_limit`, `difficulty_relaxed_opponent_start`, `difficulty_relaxed_promise_broken_standing`, `difficulty_relaxed_promise_deadline_percent`
+- **directive** (2): `directive_wait_days`, `directive_after_scene`
 - **discard** (1): `discard_hand_end_of_turn`
 - **draft** (1): `draft_bill_extra_visit_xp_cost`
 - **drive** (6): `drive_first_van_hours`, `drive_honk_seconds`, `drive_megaphone_noise`, `drive_quiet_limit`, `drive_seconds_per_visitor`, `drive_sites_per_hour`
@@ -162,6 +164,7 @@ Balance and Rules rows whose key is named in no catalog row's Amount, Caps, Inpu
 - **open** (1): `open_card_collection`
 - **opponent** (2): `opponent_can_win_by_threshold`, `opponent_engine`
 - **overheard** (4): `overheard_every`, `overheard_no_repeat`, `overheard_specific_boost`, `overheard_wobble`
+- **page** (1): `page_picture_tallest`
 - **party** (4): `party_name_blur`, `party_name_wash`, `party_dues_hq_organization`, `party_dues_selection_organization`
 - **pass** (1): `pass_energy_penalty`
 - **patron** (32): `patron_ally_fail_standing`, `patron_ally_pass_standing`, `patron_amend_reward_percent`, `patron_default_margin`, `patron_default_yes_floor`, `patron_fail_standing`, `patron_favor_decline_cost`, `patron_favor_pass_standing`, `patron_favor_rival_penalty`, `patron_favor_threshold`, `patron_flagship_decline_cost`, `patron_flagship_default_yes_floor`, `patron_flagship_discount_after_failed_favor`, `patron_flagship_pass_standing`, `patron_flagship_rival_penalty`, `patron_flagship_threshold`, `patron_free_backing_units`, `patron_request_tries`, `patron_requests_waiting_at_once`, `patron_rival_fail_standing`, `patron_visit_friend_a`, `patron_visit_friend_b`, `patron_visit_friend_c`, `patron_visit_friend_d`, `patron_visit_patron_a`, `patron_visit_patron_b`, `patron_visit_patron_c`, `patron_visit_patron_d`, `patron_visit_rival_a`, `patron_visit_rival_b`, `patron_visit_rival_c`, `patron_visit_rival_d`
@@ -194,7 +197,7 @@ Balance and Rules rows whose key is named in no catalog row's Amount, Caps, Inpu
 - **street** (31): `street_area_gain_divisor`, `street_area_gain_max`, `street_area_gain_min`, `street_awareness_max`, `street_dear_gift_yen`, `street_grade_medium`, `street_grade_strong`, `street_grade_weak`, `street_heard_per_awareness`, `street_load_gifts_on_foot`, `street_load_gifts_per_fundraiser`, `street_load_gifts_per_tier`, `street_load_kinds_on_foot`, `street_load_posters_on_foot`, `street_load_posters_per_tier`, `street_load_tissues_on_foot`, `street_load_tissues_per_tier`, `street_offpeak_percent`, `street_offseason_max`, `street_offseason_warmth`, `street_organizer_orgs_per_rank`, `street_poster_disliked_below`, `street_poster_liked_from`, `street_questions_remembered`, `street_standing_cap`, `street_walker_percent`, `street_warmers_cold`, `street_warmers_mild`, `street_warmth_disliked`, `street_warmth_fine`, `street_warmth_liked`
 - **supermajority** (1): `supermajority_percent_of_house`
 - **talk** (2): `talk_bills_per_day`, `talk_topics_per_day`
-- **text** (1): `text_fit_minimum_font_size`
+- **text** (2): `text_fit_minimum_font_size`, `text_size_smallest`
 - **topic** (1): `topic_opposing_draw_percent`
 - **trade** (19): `trade_ally_cost`, `trade_cost_donation`, `trade_cost_help`, `trade_cost_party_favor`, `trade_cost_sentiment`, `trade_favor_no_deal_seats`, `trade_favor_refuse_seats`, `trade_flagship_no_deal_seats`, `trade_flagship_refuse_seats`, `trade_help_seats`, `trade_leverage_asked_bonus`, `trade_leverage_other_bonus`, `trade_leverage_standing_percent`, `trade_medium_points`, `trade_party_favor`, `trade_patron_cost`, `trade_sentiment_standing`, `trade_strong_points`, `trade_weak_points`
 - **training** (1): `training_coupon_item`

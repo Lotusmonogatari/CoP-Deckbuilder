@@ -50,12 +50,16 @@ static func _row(character_id: String) -> Dictionary:
 
 
 static func _svg(colour: Color) -> String:
-	var line := "#" + colour.to_html(false)
+	var body := "#" + colour.lerp(Color(0.1, 0.11, 0.14), 0.78).to_html(false)
+	var line := "#" + colour.lerp(Color(0.9, 0.88, 0.84), 0.3).to_html(false)
 	return """<svg xmlns="http://www.w3.org/2000/svg" width="560" height="1400" viewBox="0 0 560 1400">
-<g fill="#1d1f27" stroke="%s" stroke-width="12" stroke-linejoin="round">
-<path d="M196 800 L176 1330 Q176 1372 216 1372 L262 1372 L280 960 L298 1372 L344 1372 Q384 1372 384 1330 L364 800 Z"/>
-<path d="M232 262 L232 318 Q118 340 104 432 L76 800 Q74 842 110 844 Q142 846 146 806 L168 560 L176 860 L384 860 L392 560 L414 806 Q418 846 450 844 Q486 842 484 800 L456 432 Q442 340 328 318 L328 262 Z"/>
-<ellipse cx="280" cy="172" rx="88" ry="112"/>
-</g>
-<path d="M280 520 L232 326 M280 520 L328 326" fill="none" stroke="%s" stroke-width="7" stroke-opacity="0.6"/>
-</svg>""" % [line, line]
+<path fill="%s" stroke="%s" stroke-width="5" stroke-linejoin="round" d="
+M280 44 C334 44 366 88 364 150 C362 208 340 250 322 268 L324 314 C350 334 424 346 446 384
+C470 430 480 560 486 660 C490 730 490 790 482 836 C474 872 436 870 432 834 C430 770 422 690 406 600
+C402 690 404 760 408 830 C412 960 402 1130 392 1290 C396 1322 422 1346 414 1366 L318 1366
+C308 1340 306 1310 306 1286 L288 930 L272 930 L254 1286 C254 1310 252 1340 242 1366 L146 1366
+C138 1346 164 1322 168 1290 C158 1130 148 960 152 830 C156 760 158 690 154 600
+C138 690 130 770 128 834 C124 870 86 872 78 836 C70 790 70 730 74 660 C80 560 90 430 114 384
+C136 346 210 334 236 314 L238 268 C220 250 198 208 196 150 C194 88 226 44 280 44 Z"/>
+<path fill="none" stroke="%s" stroke-width="4" stroke-opacity="0.45" d="M236 316 L280 560 L324 316 M280 560 L280 800"/>
+</svg>""" % [body, line, line]

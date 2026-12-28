@@ -189,3 +189,27 @@ static func _hire_row(look: Dictionary, role: String, index: int, handlers: Dict
 	dashes.width = OfficeFrameStyles.len_px(1.0)
 	button.add_child(dashes)
 	return button
+
+
+## One person who could go to an event (2026-12-28): their picture, which grows on a page with room to spare, their role, and the button that
+## names them, how well it suits them, and the hours they have.
+static func who_goes_card(look: Dictionary, candidate: Dictionary, button: Button) -> Control:
+	var card := OfficeFrameStyles.card(look)
+	card.name = "WhoGoes_" + str(candidate["staff_id"])
+	var column := card.get_node("Column") as VBoxContainer
+	var picture := PlaceholderArt.new()
+	picture.name = "StaffPicture"
+	picture.kind = PlaceholderArt.Kind.CHARACTER
+	picture.art_id = str(candidate["staff_id"])
+	picture.custom_minimum_size = Vector2(0, 260)
+	picture.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	column.add_child(RoomFill.mark(picture))
+	var role := UiKit.line(str(candidate["role"]))
+	role.custom_minimum_size.x = 0.0
+	role.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	column.add_child(role)
+	button.custom_minimum_size.y = maxf(button.custom_minimum_size.y, OfficeFrameStyles.touch_height())
+	button.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	OfficeFrameStyles.dress_card_button(button, look, not button.disabled)
+	column.add_child(button)
+	return card

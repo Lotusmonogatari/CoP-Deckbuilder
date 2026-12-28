@@ -161,6 +161,9 @@ func _load(path: String, size: Vector2i) -> Control:
 func _settle(seconds: float = 0.45) -> void:
 	await get_tree().process_frame
 	await get_tree().create_timer(seconds).timeout
+	# A page fits its text and then its pictures over several frames; on a busy machine the time above is only two or three of them.
+	for i in 16:
+		await get_tree().process_frame
 
 
 func _close_all(root: Node) -> void:

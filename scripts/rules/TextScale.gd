@@ -27,6 +27,12 @@ static func factor(setting: String, balance: Dictionary) -> float:
 	return maxf(percent, 50.0) / 100.0
 
 
+## A font size under a factor that is never small print (2026-12-28, Cameron): `smallest` (Balance `text_size_smallest`) is the least size at the
+## Normal and Small settings, and grows with Large.
+static func readable(size: int, factor_value: float, smallest: float) -> int:
+	return maxi(scaled(size, factor_value), roundi(smallest * maxf(factor_value, 1.0)))
+
+
 ## A font size under a factor, never below 8 px.
 static func scaled(size: int, factor_value: float) -> int:
 	return maxi(8, roundi(float(size) * factor_value))

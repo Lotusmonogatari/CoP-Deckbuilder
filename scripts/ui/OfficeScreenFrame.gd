@@ -254,6 +254,7 @@ func _comfort_fit() -> void:
 	if _scroll == null or not is_inside_tree():
 		return
 	ComfortFit.reset(_body)
+	RoomFill.reset(_body)
 	ComfortFit.after_frames(self, 2, _comfort_start.bind(_comfort_pass))
 
 
@@ -262,6 +263,7 @@ func _comfort_start(pass_id: int) -> void:
 		return
 	var room := _scroll.size.y
 	if room <= 0.0 or _body.get_combined_minimum_size().y > room * ComfortFit.SPARE_LIMIT:
+		_fill_room()
 		return
 	_comfort_try(0, pass_id)
 
@@ -271,6 +273,7 @@ func _comfort_try(index: int, pass_id: int) -> void:
 		return
 	if index >= ComfortFit.FACTORS.size():
 		ComfortFit.reset(_body)
+		ComfortFit.after_frames(self, 2, _fill_room)
 		return
 	ComfortFit.boost(_body, ComfortFit.FACTORS[index])
 	ComfortFit.after_frames(self, 2, _comfort_check.bind(index, pass_id))
@@ -281,6 +284,14 @@ func _comfort_check(index: int, pass_id: int) -> void:
 		return
 	if _body.get_combined_minimum_size().y > _scroll.size.y:
 		_comfort_try(index + 1, pass_id)
+	else:
+		_fill_room()
+
+
+## What the text leaves empty goes to the page's pictures (RoomFill).
+func _fill_room() -> void:
+	if _scroll != null and is_inside_tree():
+		RoomFill.share(_body, _scroll.size.y - _body.get_combined_minimum_size().y)
 
 
 ## The foot button the same way: the new one is used only when it reads or acts differently (text, greyed, the reason).
