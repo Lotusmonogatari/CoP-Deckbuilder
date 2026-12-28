@@ -1,9 +1,23 @@
+<!-- v1.3 DRAFT 2026-12-28: scenes instead of one-line results, section 2C (fixed, set shape, free) and the eight review questions; evidence in design/VOICE_EVIDENCE.md. -->
 <!-- Cameron's Master Voice and Tone Guide v1.2 DRAFT (2026-12-17: section 2A added from Cameron's own sample lines; awaiting his review), v1.1 2026-12-08 converted from the uploaded .docx. It supersedes FLOOR_DEBATE_VOICE.md v1.0 notes. Checked by tools/voice_audit.py. -->
 # Coliseum of Parliament: Master Voice and Tone Guide
 
-Version 1.2 (draft for Cameron) · December 17, 2026 (1.1: December 8, 2026) · Supersedes floor-debate-voice.md (Batches R, S, T) and consolidates flavor-text.md and generic-floor-debate-spec.md.
+Version 1.3 (draft for Cameron) · December 28, 2026 (1.2: December 17, 2026; 1.1: December 8, 2026) · Supersedes floor-debate-voice.md (Batches R, S, T) and consolidates flavor-text.md and generic-floor-debate-spec.md.
 
 # Executive summary
+
+**v1.3 draft (2026-12-28), what is new:**
+
+| Topic | Rule now | Where |
+|---|---|---|
+| Event results | A short scene of about 60 words, and 70 to 100 for Decision! scenes; not "one to three sentences" | 2B |
+| Humor in events | In the setup only; a result ends on what happened to people | 2B |
+| What to follow exactly | Three levels: fixed, set shape, and free | 2C |
+| How to review | Eight questions, asked in context; no single word fails a non-combat text | 2C |
+| Staff lines before a debate | Name the attack to expect, then the exact thing to say or offer | 2A |
+| Rumors and scandals | The claim, and a short story of how it spread (new column approved, not built) | 2B |
+
+Cameron's own edits, rejections, and approvals are collected in `design/VOICE_EVIDENCE.md`. **When this guide and a line there disagree, the line wins.**
 
 **v1.2 draft (2026-12-17):** section 2A records how Cameron writes, from eight sample lines he wrote himself. Where it conflicts with an older rule below (the 20-word target, Appeal opening every line, leader templates), **2A and the Interim voice decisions win once Cameron confirms**. `tools/voice_audit.py` and `tools/bill_voice_audit.py` follow 1.2 since 2026-12-17: the Appeal opener is no longer flagged and the length limit is about 30 words; every other 1.1 check is unchanged.
 
@@ -38,9 +52,9 @@ This version adds five rules learned while writing the 47 remaining regular bill
 | Spelling                   | American English                                                                                                                                                                                                                                                                                                                                                                                                                                              |
 | People (revised 1.1)       | Gendered words are banned only when they point to a specific character or individual. General references are fine: “Think of your own mother” is allowed.                                                                                                                                                                                                                                                                                                     |
 | The government (2026-12-24) | Never "the state". Say "the national government" or "the government of Yezo"; "the government" on a second mention.                                                   |
-| Game words (revised 1.1)   | Banned when they could read as game mechanics: win, won (“won’t” is fine), turn, turns, level, stage, energy, threshold. Judged by context: “points” is banned as a game reference or tax shorthand, but “talking points” is fine; “room” is banned as a place word but fine as space (“room at the table”).                                                                                                                                                  |
-| Vague people (revised 1.1) | No someone or somebody. “Anyone” is allowed. Prefer the role: a member, a constituent, a farmer.                                                                                                                                                                                                                                                                                                                                                              |
-| Time                       | No tomorrow, tonight or this morning. “Today” is allowed on the floor only. Flavor cues use no time words at all.                                                                                                                                                                                                                                                                                                                                             |
+| Game words (revised 1.3) | **Judged by context.** A word is wrong when it reads as the game's rules: win, turn, level, stage, energy, threshold, points, and room for the place where you fight (say arena). It is right when it means what it says: "win the election", "the river turns", "talking points", "room for one more", a hotel room. |
+| Vague people (revised 1.3) | Prefer the role: a member, a constituent, a farmer. In debate lines, no someone or somebody (“anyone” is allowed). In a scene, "someone" is fine only when the person really is unknown. |
+| Time (revised 1.3) | Debate and transition lines: no tomorrow, tonight, or this morning, because they can play on any day; “today” is allowed on the floor. Flavor cues use no time words at all. **Events may use them** when the scene is about that day. |
 | Chamber words              | Say "Parliament" or "the National Assembly", never "the house" or "this house" (Cameron, 2026-12-28); sides, my party, my fellow members, not benches.                                                                                                                                                                                                                                                                                                                                                                                 |
 | Party names                | Never name FP, KJT or CI. Say the sponsors, the members opposite, this side, my party. Butsutou, YHP and the Five Point Independents may be named.                                                                                                                                                                                                                                                                                                            |
 | Ellipses (NEW)             | No self-correction (“sold his... sold the herd”). Duplicitous flavor cues may end on “...”. Floor lines use a comma or full stop instead.                                                                                                                                                                                                                                                                                                                     |
@@ -106,7 +120,7 @@ The shares are a guide for a batch, not a per-line test. A bill whose lines all 
 ## Staff and transition lines
 
 - They set up the next room and are **toned down** compared with combat lines.
-- **Staff** (SF01, SF08): reassuring and helpful. They tell the player what to expect and what to say, never press or taunt.
+- **Staff** (SF01, SF08): reassuring and helpful. They tell the player what to expect and what to say, never press or taunt. **Name the attack, then the exact answer or offer (1.3):** "A no will be called hostile to peace. Offer a fishing agreement without tourism." Not "offer something better". About 10 to 18 words.
 - **Whips** (OP132 to OP134): procedural pressure only, calm and short, ending in a clear question. "The party does not want a surprise today. Are you going to flip or remain steady?" is the model.
 - "Today" is allowed in whip lines (Cameron used it); the time-word rule in section 2 still bans tomorrow, tonight and this morning.
 
@@ -128,22 +142,27 @@ Covers event titles, flavor, choices and results (Events, Event Choices, Decisio
 | Voice | Warmer and more human than the earlier dry, wry narrator. Second person. The people in the scene want something and feel something; small details are welcome but the narrator does not wink at the reader. |
 | One conversation | The flavor (the opening cue), the choice and the result read as one exchange. The result answers what the flavor set up and what the choice did, in the same cast of people and the same place. |
 | Choice Text | The plain action and its cost, in the same wording style every time ("Give the paper the story"). No flavor and no moral before the choice. Stakes (what happens if the player declines or ignores it) are said plainly here. |
-| Result Text | What other people do in response: a reply, a look, an action, a consequence. Not the player's feelings, and not a lesson. One to three sentences. |
+| Result Text (1.3) | **A short scene that answers this choice:** what the player does, who answers and how, what is different now, and what stays behind (a cost, a debt, a person who will remember). A small moment may answer only the first two. Not the player's feelings, not a lesson, and **not a joke at the end**. |
+| Length (1.3) | Ordinary events and follow-ups about 60 words (45 to 70). Decision! scenes 70 to 100. Declining 25 to 45: it has a consequence, too. |
+| Humor (1.3) | A light touch may open a scene. The result ends on what happened to people. A death, a serious illness, or a scandal has none. |
+| Effects (1.3) | Every organization whose standing moves is seen in the setup or the result, or a member of it is, so the player can tell why it moved. Put it inside the scene; do not end every scene with an organization calling to complain. |
+| Setup (1.3) | Says who wants what, and why each side minds. Two neighborhoods "refuse the station" is not enough; one has trucks passing its school. |
 | Genderless | Unnamed people get no he, she, mother, grandmother and the like. |
 
-Draft examples (existing text, with a proposed reading; for Cameron to rewrite):
+Model (approved by Cameron, 2026-12-28), EV903 B, *Take a shovel, and move it to the park*:
 
-| **Where** | **Now** | **Proposed** |
-|---|---|---|
-| EV121 C result | The person nods and keeps carrying. The van pulls away an hour later. | Keep. It is a concrete beat and people reacting. |
-| EV75 A result | The story runs with your photograph. Some readers ask why their own forms are still waiting. | Keep. Other people respond, and the cost is felt. |
-| EV151 D result | You say you need a moment. The statement is read without you. | Keep. Short, consequence follows the choice. |
+> You start with the end nearest the road and get very little of it moved. One neighbor comes over to show you how to lift, and the other brings a better shovel. The three of you pull four loads to the park. By the last one they are planning where next week's snow will go, and the Neighborhood Associations have their sidewalk back.
+
+The three short models that stood here in 1.2 (EV121 C, EV75 A, EV151 D) are retired as models of length. They were approved on 2026-12-17, before the ruling above.
 
 ## Visitors (Office Hours dilemmas)
 
 - **Talk in their own trade and worry, by role.** Ordinary residents talk plainly about one concrete problem (a greenhouse, rent, a road) and then ask the question. Lobbyists, officials and people who speak for groups are more formal. (Cameron, 2026-12-17: both of these, "can vary by their description but the sentences should be human".)
 - **The reply must respond to the choice, not repeat it.** A visitor never restates the player's words as a short label ("Cash. That's useful."). The reply either answers what the choice means or weaves it into a larger sentence that says why it matters, good or bad.
 - **Show the reason.** The reply gives the visitor's reason in their own terms, such as the reason cash is useful: "At least cash doesn't have technical issues or lose power."
+- **Length (1.3):** 15 to 35 words, in sentences that lead into each other. A long enough reply that already gives its reason is left alone.
+- **A choice that promises an action has a cost (Cameron, 2026-12-21):** "Press the city to restore daily pickup" needs hours, a promise, or Funds beside it.
+- **Kept promises (Cameron, 2026-12-19), 45 to 65 words, five parts:** restate the promise; say who is there, by the organization's name or its local branch; show the tension in a new way; describe what the player does; then the payoff.
 - **Reactions** (the short beat, "Nods.", "Frowns.") show mood and may stay short. They are not the place for the reasoning.
 
 Draft examples (existing, with a proposed reply; for Cameron to rewrite):
@@ -157,8 +176,50 @@ Draft examples (existing, with a proposed reply; for Cameron to rewrite):
 ## Accusers, claims, outlets and the ticker
 
 - **By outlet.** Each outlet and each accuser writes in its own manner; the Accusers tab's Manner column already holds the manner for accusers ("Dry and quick; asks the question twice"). A national paper is dry and factual, a local station is chattier. Write each claim, headline or ticker line in the voice of the outlet or accuser who says it.
+- **The story behind a claim (1.3; column approved, not built):** about 60 to 80 words. Who saw it, how it spread, and how the player's staff heard. It stays what people *say*: it never states that the player did it.
 - **Specific and checkable.** A claim names the document, the signature, the date or the place ("has the road closure order with the player's signature"). No name-calling.
 - **Outlet manners (resolved 2026-12-17, Cameron):** the Outlets tab has a Manner column (column F), like Accusers. The seven drafts are Claude's, for Cameron to correct: PR01 dry and well-sourced; PR02 plain broadcast; PR03 cautious and official; PR04 fast and online; PR05 chatty and warm; PR06 plain local daily; PR07 upbeat radio with a good-humored edge. Cameron approved the visitor-reply and event-result examples in this section as models.
+
+# 2C. What is fixed, what is free, and how to judge it (v1.3 draft, 2026-12-28)
+
+## Three levels
+
+| Level | What it means | Where it applies |
+|---|---|---|
+| **Fixed** | The exact words, every time | Resource and system names, costs and rewards, amounts (30,000円), dates (YYYY.MM.DD), names of people, parties, organizations, and ministries, what a law says, button names, and **any line Cameron wrote** |
+| **Set shape** | The parts are required; the wording is free | Choices (the player's own step, who it goes to, and what it asks for), claims (who says it, what proof they hold), kept promises (five parts), whip lines (what leadership wants, then a clear question), staff tips (the attack, then the answer) |
+| **Free** | Only the purpose is set | Scene setups, results, visitor questions and replies, small talk, hallway lines, and the news strip, each in its speaker's manner |
+
+## The eight questions
+
+Read a text in its place, with the setup, the choice, and the effects beside it.
+
+| # | Question | Fails when |
+|---|---|---|
+| 1 | **What happens?** Could you retell it? | There is a mood or a joke, but no event |
+| 2 | **Does it answer this choice?** | The result would fit another choice as well |
+| 3 | **Do the sentences lead into each other?** | They could be shuffled |
+| 4 | **Is the reason there?** | Someone reacts, and we never learn why |
+| 5 | **Does the story match the effects?** | An organization's standing moves, and it is nowhere in the scene |
+| 6 | **Does it sound like this speaker, here, on this day?** | A farmer, a lobbyist, and a clerk could swap lines |
+| 7 | **Is the detail doing work?** | It is there to be charming, or a number decorates instead of measuring |
+| 8 | **Does the ending land on a person or a consequence?** | It ends on a punchline, a riddle, or a moral |
+
+Failing 1 or 2 is a rewrite. Failing one or two of the others is a touch-up. Text that passes is left alone.
+
+**Short on purpose:** overheard lines, visitor reactions, staff notices, card cues, and button notes are glimpses. Do not lengthen them.
+
+## What Cameron's edits do
+
+| He takes out | He puts in |
+|---|---|
+| Riddles and aphorisms ("Is a permit that can be paid for still a permit?") | The real question, and who is responsible |
+| Vague harm ("costs us another season") | What exactly is harmed ("pushes out planning beyond the next building season") |
+| The clever second half of a sentence | Nothing; the sentence stops |
+| Slogans ("Our own path.") | What it does and why, joined by "however", "instead", and "therefore" |
+| Storybook phrases ("asked for you by name") | Plain speech ("asked for time with you") |
+| A charming detail | A deed with its size ("to thirty houses during a blizzard") |
+| A bare action ("Pay for the tables") | The action and its motive ("and ask for pictures") |
 
 # 3. Suits
 
@@ -315,6 +376,7 @@ Status: paused at Cameron’s direction. Full spec in generic-floor-debate-spec.
 | 2026-12-17 | Non-combat answers | Draft 1.2: new section 2B. Events warmer and more human, flavor, choice and result as one conversation, visitor replies respond rather than restate and give a reason, accusers and outlets by manner. |
 | 2026-12-25 | "Friends," wording | The suits table and the two party leaders (OP27, OP83) still said every Appeal line opens “Friends,”. They now follow the 2026-12-17 ruling: most lines, not all. |
 | 2026-12-27 | Cameron | The Oxford comma is a rule for all content. `tools/voice_audit.py --show OXFORD` lists floor, whip, and card lines that may lack it. |
+| 2026-12-28 | Cameron's edits and popup answers | Draft 1.3: event results are scenes (about 60 words; 70 to 100 in Decision! scenes), humor in the setup only, three levels of wording, the eight review questions, word bans judged by context outside debate and card lines, staff lines name the exact answer. The short event models are retired. |
 
 # 10. To do at the next check (Cameron, 2026-12-26)
 

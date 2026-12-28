@@ -57,6 +57,7 @@ You are the sole programmer on a solo-developer mobile game. The designer (Camer
 | `design/GAME_DESIGN.md` | The game as a story |
 | `design/CANON_RULINGS.md` | **Cameron's lore rulings** and the open canon questions |
 | `design/STORY_BEATS_PENDING.md` | Cameron's story beats for later: **do not build one without his go** |
+| `design/VOICE_AND_TONE_GUIDE.md`, `design/VOICE_EVIDENCE.md` | How lines and scenes should sound; Cameron's own lines, edits, and rejections (add one whenever he corrects wording) |
 | `design/CONTENT_GUIDE.md`, `design/EDITING_TEXT.md` | Writing content and reworded text |
 | `design/NEW_CHAT_STARTUP.md` | State of the project and working rules for a new session |
 | `design/CHANGELOG.md` | Summary of Sept–Oct 2026, then every dated change |
@@ -328,3 +329,4 @@ How the code is organised (autoloads, the rules-versus-screens split, the battle
 - Sixty approved wordings, one "‹ Back" at the bottom left of every framed page, and dates with four-digit years (2026-12-28, Cameron; branch `claude/clever-goodall-aagrc8`)
 - "‹ Back" at the bottom left on the Gauntlets list, the older windows, the arena's Details page, and the Campaign Office's choosing pages (2026-12-28, Cameron; branch `claude/clever-goodall-aagrc8`)
 - Short questions (Payments, Fire, New game, Load a save, Abandon, End the work week) are pop-up cards, and only the question on screen is answered (2026-12-28, Cameron; branch `claude/clever-goodall-aagrc8`)
+- Voice review started: evidence file, voice guide 1.3 draft, and 12 pilot pieces on paper for Cameron's marks (documents only) (2026-12-28, Cameron; branch `claude/clever-goodall-aagrc8`)

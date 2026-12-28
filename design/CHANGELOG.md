@@ -5170,3 +5170,16 @@ New Text rows are drafts for Cameron.
 | Cards | End of Week Payments, Fire, New game (in Administration and on the title screen), Load a save, Undo, Abandon, End the work week, and "Saved game" (a save that cannot be read) are cards over the room (`Overlay.ask`); each was a few lines on an empty page. A tap outside closes the payments card, which is only read |
 | Two answers at once | Backing out of "New game" and then loading a save (or the other way round) used to run both answers. Only the question on screen is answered now (`test_overlay_foot.gd`) |
 | Dates | The question before a save is loaded wrote 2026-12-28 17:56:11; it is 2026.12.28 17:56 now, as in Administration |
+
+## Voice review started: evidence file, guide 1.3 draft, and 12 pilot pieces (2026-12-28, Cameron)
+
+Cameron asked for a plan to review the tone of all content, because many events, decisions, rumors, and Office Hours replies are too short to tell a story. Documents only: no game text, data, or code changed.
+
+| Item | What it holds |
+|---|---|
+| `design/proposals/VOICE_REVIEW_PLAN_2026-12-28.md` | The plan, the counts (half of 3,070 results are 19 words or fewer), eight waves, and Cameron's four answers |
+| `design/VOICE_EVIDENCE.md` | Cameron's own lines, his edits beside the drafts they replaced, his rejections, what he kept, and a test of the guide |
+| `design/VOICE_AND_TONE_GUIDE.md` 1.3 draft | Results are scenes of about 60 words (70 to 100 in Decision! scenes), humor in the setup only, three levels of wording (fixed, set shape, free), eight review questions, and word bans judged by context outside debate and card lines. The three short event models are retired |
+| `design/review/VOICE_PILOT_2026-12-28.md` and `VOICE_PILOT_MARKS_2026-12-28.xlsx` | Eight events, a rumor, a scandal, and two Office Hours questions, rewritten on paper for Cameron's marks |
+
+Approved but not built: a story column on the Claims tab. Nothing goes into the game until Cameron has marked the pilot.

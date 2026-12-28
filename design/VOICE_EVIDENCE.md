@@ -1,0 +1,96 @@
+# Voice evidence: Cameron's own lines, edits, and rejections
+
+*Started 2026-12-28. The source for `VOICE_AND_TONE_GUIDE.md`: when the two disagree, a line here wins. Add a row whenever Cameron corrects or approves wording. Dates are when he said it.*
+
+## 1. Lines he wrote
+
+| Date | For | Line |
+|---|---|---|
+| 2026-12-17 | Earnest | The Section Five provisions do not line up with the promise to cap local cost sharing. |
+| 2026-12-17 | Emotional | I cannot guarantee the beaches we lost will return but, please listen, we can hold the sea back for beaches that remain. |
+| 2026-12-17 | Duplicitous | For a bill about habitat protection, why were the proponents speaking behind closed doors with beachside developers? |
+| 2026-12-17 | Duplicitous | Sand and eelgrass are nice for fish who do not pay for groceries. Surely, you think this bill can help with grocery costs for those living on land, too? |
+| 2026-12-17 | Data Driven | Looking closely at the figures opponents raise we see Section Two ignored and a presumption that every town must opt-in and absorb costs. |
+| 2026-12-17 | Divisive | You put your name to this today and you endorse draining towns of their money for clean water, sewers, and safety. |
+| 2026-12-17 | Appeal | Friends and colleagues, we have time to entertain an amendment ensuring balance and care to manage costs. |
+| 2026-12-17 | Appeal | Listening across the aisle we can yet connect habitat strength to healthy fisheries that feed our people. |
+| 2026-12-17 | Whip | The party does not want a surprise today. Are you going to flip or remain steady? |
+| 2026-12-17 | A visitor | At least cash doesn't have technical issues or lose power. |
+| 2026-12-20 | Divisive | The other side is thinking about their election, not our country. |
+| 2026-12-20 | Divisive | Did lobbyists pay for your opinion today? |
+| 2026-12-23 | Staff page | You sat down with Suiko Yutaka. If you miss this week's pay, it will not lower their loyalty or hamper their professional development. |
+| 2026-12-24 | Amendment Debate | Let us move forward. Each day delayed is care denied! |
+| 2026-12-24 | Amendment Debate | They will ask what you are cutting. Tell them first what stays whole, starting with the nurses. |
+| 2026-12-24 | Briefing | Your colleagues, and those outside parliament, fighting in this arena are more determined than usual. Prepare yourself well before you step into this arena. |
+| 2026-12-21 | Weekend | You worked too much and are now exhausted. Therefore, levels will start with one fewer energy available. |
+| 2026-11-18 | Title screen | Gladiators of Politics, Enter the Arena! |
+
+He also drafted about 560 overheard lines (Venue Lines, note "Cameron's draft"), such as "I saw two ministers share an umbrella." Median 8 words: a glimpse, not a story.
+
+## 2. His edits beside the drafts they replaced
+
+| Date | Where | Draft | His version | What changed |
+|---|---|---|---|---|
+| 2026-12-20 | Bears | How many bears live in the district, and who counted them? | How many bears roam the area, and who counted them? | The livelier verb |
+| 2026-12-20 | Bears | Is the prefecture ready to fund patrols in every town? | Will the national government fund patrols in every town? | Asks the body the player belongs to, with a direct verb |
+| 2026-12-20 | Permits | Is a permit that can be paid for still a permit? | Who is the authority doing the permitting? The civil service or the private company paying for special treatment? | A riddle becomes the real question |
+| 2026-12-20 | Bears | That is the kind of answer that costs us another season. | These replies are not answers, you deny and delay answers and action! | Attacks the conduct |
+| 2026-12-20 | Permits | That is the kind of answer that costs us another season. | That is the kind of answer that pushes out planning beyond the next building season. | Names the harm |
+| 2026-12-20 | Permits | Applicants deserve a straight answer on the fast-track permit idea, and this is the plain one. | Applicants deserve transparency about the fast-track permit idea. | Cuts the clever second half |
+| 2026-12-27 | EV914 | The supporter carried your posters in the rain. | This supporter carried your election posters to thirty houses during a blizzard. | A deed with its size |
+| 2026-12-27 | EV904 | The list wants the plot. The gardener's family has asked for one more season. | The list wants to open the plot. The gardener's family has asked for one more season of patience. | Says what each side asks for |
+| 2026-12-27 | EV903 | The pile has not grown smaller since New Year, and both have asked for you by name. | The pile has not grown smaller since the first snow flurries. Now, both asked for time with you. | Plain speech |
+| 2026-12-27 | EV882 | ...is holding a potluck, and nine countries are cooking. | ...is holding a potluck featuring flavors of nine countries. | Literal over cute |
+| 2026-12-27 | EV879 A | Pay for the tables and chairs | Pay for the tables and chairs, and ask for pictures | The choice has a motive (four events) |
+| 2026-12-27 | EV924 | There is one question: what the grandchild had that the applicant did not. | There is one question in the air concerning what the grandchild had that the applicant did not. | Softer, less clipped |
+| 2026-12-08 | LD109 | ...until the election of Apr 1991, which left them with no seats. | ...until the election of Apr 1991. The party merged into the larger Butsutou through a series of negotiations and electoral pacts. | Cause and effect |
+| 2026-12-08 | LD16 | Build the frontier. Roads, rail, ports, power and broadband must reach every corner of Yezo, or the country is not whole. | The FP is a voice for their connectivity through the force of government to muster roads, rail, ports, power, and, more recently, broadband. | A slogan becomes an explanation |
+| 2026-12-08 | LD17 | No permanent elites. We are skeptical of big systems, and of the arrangements made inside them. | FPI is a set of individuals that use an amalgamation of systems and elites to, ultimately, weaken their control of the machinery of government. | The same, with the irony stated plainly |
+
+## 3. What he rejected, in his words
+
+| Date | About | What he said |
+|---|---|---|
+| 2026-12-17 | What reads as AI | Matched pairs and triples; too polished; two short sentences that don't connect clearly to the context |
+| 2026-12-17 | Visitors | The response "should not restate the choice plainly but either respond to it or weave the choice into a bigger sentence" |
+| 2026-12-17 | Events | "The initial cue, the choice, and the result should feel like a cohesive interaction or conversation"; warmer and more human |
+| 2026-12-18 | Visitor replies | "Focus on short sentences to make them a longer cohesive" thought and response |
+| 2026-12-19 | "Fund..." choices | They sound as if the player, the government, or the visitor pays. Name the active step, with a time commitment |
+| 2026-12-19 | Event promises | "Too minimal." Restate the commitment, say who is involved, "reflect the tension at issue in a new way," then the player's actions and the payoff |
+| 2026-12-20 | New cues | "Too stale and generic"; some opposing cues sounded like support |
+| 2026-12-20 | Divisive | Should sound "slightly more like they are attacking the opponent" |
+| 2026-12-20 | Word bans | "Check those banned words flags to see if the words are appropriate to the use cases and context" |
+| 2026-12-21 | Choices that state an action | They need a promise or a time commitment |
+| 2026-12-24 | The state | "We don't use the phrase"; the national government, or the government of Yezo |
+| 2026-12-26 | Rooms | Generic; more action and coliseum phrasing, such as arena |
+| 2026-12-27 | Arena names | "I want specificity or a clear categorization", not [the town] or [the lake] |
+| 2026-12-27 | City looks | Descriptions "shorter, mood only" |
+| 2026-12-28 | Repeated travel text | "Says the same thing in a row" |
+
+## 4. What he approved or kept
+
+| Date | What | Why it helps |
+|---|---|---|
+| 2026-12-24 | "Harvests and fishing seasons do not follow a school timetable, and the proponents have made no allowance for the students who work them." | The approved voice for party members on topics |
+| 2026-12-27 | 46 of the 55 casework setups, unedited, such as "The students have sent a petition, by phone." | Dry humor is welcome in a setup |
+| 2026-12-28 | EV903 B at about 60 words (guide section 2B) | The length and shape of an ordinary result |
+| 2026-12-28 | Humor in the setup only; a story column for rumors and scandals | Popup answers |
+
+## 5. Test of the guide on lines I had not seen (2026-12-28)
+
+Eight staff lines were drawn at random from the 283 in Cameron's workbook of 2026-12-08. I saw only the old line and the bill, wrote my own from the guide, and then compared.
+
+| Line | Mine, from the guide | His workbook |
+|---|---|---|
+| TD3242 (BI25, Oppose) | The press will ask why you would refuse hotel jobs to a town that needs them. Say what a casino lives on: the losses of its own neighbors. | A no will look anti-jobs. Offer a resort with no casino floor. |
+| TD3279 (BI31, Support) | If we set this land aside now, the people who hunt and guide there will still have it in fifty years. Will the logging districts listen? | The wilderness bill comes up. Forests don't grow back on a member's term. |
+| TD3208 (BI19, Oppose) | Consultations every year, exercises every year, and no word on who decides when to stop. I want that answered before we sign. | The security agreement is up. Exercises by annex mean wars by annex. |
+| TD3230 (BI23, Oppose) | Island families are in the gallery today. They will want to hear that sharing the water does not mean sharing the claim. | A no will be called hostile to peace. Offer a fishing agreement without tourism. |
+| TD3205 (BI19, Support) | They will call it a new base. Tell them the agreement allows none, and then tell them what the exercises are for. | Defense correspondents are in the gallery. Give them a sentence about deterrence without new bases. |
+| TD3165 (BI12, Support) | A court should not owe its seats to whoever sits in the Cabinet. That is the case, and I can make it to both sides. | The judges bill is coming. A court picked by the government it judges isn't free. |
+| TD3262 (BI28, Oppose) | Voters can remove a mapmaker they elected. Who removes the commission? | The election commission is up. Mapmakers should answer to voters. |
+| TD3356 (BI44, Oppose) | They will say you have turned your back on young farmers. Offer something better than a grant they can take and then leave. | A no will be called abandoning family farms. Offer inheritance relief and mentoring this session. |
+
+**Result: partly.** The subject and the stance matched. Mine ran longer (median 22.5 words against 13.5). When staff tell the player what to offer, the workbook names it ("a resort with no casino floor") and mine stayed vague ("something better"). Both lessons are in guide 1.3, section 2A.
+
+**Limits.** Eight lines are a small sample, and they are staff lines, not scenes. I cannot tell which lines in that workbook Cameron wrote by hand. Some end on the kind of aphorism he ruled out nine days later ("Exercises by annex mean wars by annex."). The 12 pilot scenes are the real test.
