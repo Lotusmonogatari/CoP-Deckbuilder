@@ -1,5 +1,7 @@
 # Voice review pilot, version 3: 12 pieces to mark
 
+> **Replaced by `VOICE_PILOT_2026-12-28_v4.md`.**
+
 *2026-12-28. On paper only: nothing in the game has changed. Everything rewritten here is a draft for Cameron. The rules behind it, and what I made of the second pass, are in `VOICE_RULES_2026-12-28.md`.*
 
 **How to answer:** reply with the code and one word, *keep*, *change*, or *wrong* ("EV38 B: change, too neat"), or type over a line in the spreadsheet. Your own wording teaches the guide the most.

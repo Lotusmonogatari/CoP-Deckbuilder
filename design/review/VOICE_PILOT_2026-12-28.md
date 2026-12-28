@@ -1,6 +1,6 @@
 # Voice review pilot: 12 pieces to mark
 
-> **Replaced by `VOICE_PILOT_2026-12-28_v3.md`.** One mistake below: the Ethics Office **is** a canon body and must not be replaced (EV914 A).
+> **Replaced by `VOICE_PILOT_2026-12-28_v4.md`.** One mistake below: the Ethics Office **is** a canon body and must not be replaced (EV914 A).
 
 *2026-12-28. On paper only: nothing in the game has changed. Every rewrite is a draft for Cameron.*
 

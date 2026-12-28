@@ -5200,3 +5200,7 @@ Text sweep: 0 off-screen or letter-stacked texts in all three styles. After the 
 ## Voice pilot, version 3, and the rules to rule on (2026-12-28, Cameron; documents only)
 
 Cameron sent a second pass on the voice pilot (not his final word) with a list of in-universe names. It was checked line by line against the game: `design/review/VOICE_RULES_2026-12-28.md` says what was right, what was wrong, and which six rules wait for him. `design/review/VOICE_PILOT_2026-12-28_v3.md` and its marks spreadsheet hold the 40 pieces: 15 unchanged, 13 in the second pass's wording, and 12 new. The first pilot's mistake about the Ethics Office (it is canon) is noted at its top. None of the 72 proposed names is used. Nothing in the game changed.
+
+## Voice pilot, version 4: Cameron's rulings applied, and the 72 proposed names in context (2026-12-28, Cameron; documents only)
+
+Cameron ruled in popups: a person comes from a local group and the national name is used when the organization itself acts or the setup or follow-up names it; a funny event may stay in a result when it is what happened; his earlier length (about 60 words) stands; and all 72 proposed names go into a new pilot for his decision. `design/review/VOICE_PILOT_2026-12-28_v4.md` uses four of them in the scenes and shows the rest in a sentence each (63 fit, 9 need a second look). The spreadsheet has a tab for the pieces and one for the names. **No proposed name is canon until he marks it Yes.** The guide (section 2B) and the evidence file hold the rulings. Nothing in the game changed.

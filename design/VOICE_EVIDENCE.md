@@ -75,6 +75,10 @@ He also drafted about 560 overheard lines (Venue Lines, note "Cameron's draft"),
 | 2026-12-27 | 46 of the 55 casework setups, unedited, such as "The students have sent a petition, by phone." | Dry humor is welcome in a setup |
 | 2026-12-28 | EV903 B at about 60 words (guide section 2B) | The length and shape of an ordinary result |
 | 2026-12-28 | Humor in the setup only; a story column for rumors and scandals | Popup answers |
+| 2026-12-28 | A funny event may stay in a result when it is what happened; a funny remark may not | Popup answer, later the same day; refines the row above |
+| 2026-12-28 | A person comes from a local group; the national name when the organization itself acts, or the setup or follow-up names it | Popup answer |
+| 2026-12-28 | Length: his earlier answer stands (a scene of about 60 words). No special limit for quiet choices was asked for | Popup answer |
+| 2026-12-28 | The 72 proposed names go into the pilot document **for his decision**. They are not canon until he marks each one | Popup answer |
 
 ## 5. Test of the guide on lines I had not seen (2026-12-28)
 

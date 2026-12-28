@@ -332,3 +332,4 @@ How the code is organised (autoloads, the rules-versus-screens split, the battle
 - Voice review started: evidence file, voice guide 1.3 draft, and 12 pilot pieces on paper for Cameron's marks (documents only) (2026-12-28, Cameron; branch `claude/clever-goodall-aagrc8`)
 - Full gate on the day's changes: four failures fixed (one label color, three tests), and a text sweep four times faster (2026-12-28, Cameron; branch `claude/clever-goodall-aagrc8`)
 - Voice pilot version 3 after a second pass, with six rules waiting for Cameron (documents only) (2026-12-28, Cameron; branch `claude/clever-goodall-aagrc8`)
+- Voice pilot version 4: rulings on group names, humor, and length applied, and 72 proposed names in context for Cameron's yes or no (documents only) (2026-12-28, Cameron; branch `claude/clever-goodall-aagrc8`)

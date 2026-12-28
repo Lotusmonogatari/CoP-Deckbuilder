@@ -11,7 +11,7 @@ Version 1.3 (draft for Cameron) · December 28, 2026 (1.2: December 17, 2026; 1.
 | Topic | Rule now | Where |
 |---|---|---|
 | Event results | A short scene of about 60 words, and 70 to 100 for Decision! scenes; not "one to three sentences" | 2B |
-| Humor in events | In the setup only; a result ends on what happened to people | 2B |
+| Humor in events | In the setup; a funny event may stay in a result when it is what happened, a funny remark may not | 2B |
 | What to follow exactly | Three levels: fixed, set shape, and free | 2C |
 | How to review | Eight questions, asked in context; no single word fails a non-combat text | 2C |
 | Staff lines before a debate | Name the attack to expect, then the exact thing to say or offer | 2A |
@@ -144,7 +144,9 @@ Covers event titles, flavor, choices and results (Events, Event Choices, Decisio
 | Choice Text | The plain action and its cost, in the same wording style every time ("Give the paper the story"). No flavor and no moral before the choice. Stakes (what happens if the player declines or ignores it) are said plainly here. |
 | Result Text (1.3) | **A short scene that answers this choice:** what the player does, who answers and how, what is different now, and what stays behind (a cost, a debt, a person who will remember). A small moment may answer only the first two. Not the player's feelings, not a lesson, and **not a joke at the end**. |
 | Length (1.3) | Ordinary events and follow-ups about 60 words (45 to 70). Decision! scenes 70 to 100. Declining 25 to 45: it has a consequence, too. |
-| Humor (1.3) | A light touch may open a scene. The result ends on what happened to people. A death, a serious illness, or a scandal has none. |
+| Humor (1.3) | A light touch may open a scene. **A funny event may stay in a result when it is what happened** (EV903 A: it snows again, and the two neighbors wait to see who will move first). A funny remark added at the end may not (Cameron, 2026-12-28). A death, a serious illness, or a scandal has none. |
+| Group names (1.3) | **A person who walks in comes from a local group** ("a parent from the Shitamachi Alliance"). The national name is used when the organization itself acts, such as writing a letter, or when the setup or the follow-up already names it (Cameron, 2026-12-28). Only names in the workbook, or names Cameron has approved. |
+| Follow-ups (1.3 draft) | Read a result with the event it leads to. The two may not play the same moment, contradict each other, or call the same people by different names. |
 | Effects (1.3) | Every organization whose standing moves is seen in the setup or the result, or a member of it is, so the player can tell why it moved. Put it inside the scene; do not end every scene with an organization calling to complain. |
 | Setup (1.3) | Says who wants what, and why each side minds. Two neighborhoods "refuse the station" is not enough; one has trucks passing its school. |
 | Genderless | Unnamed people get no he, she, mother, grandmother and the like. |
