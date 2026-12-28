@@ -5196,3 +5196,7 @@ Approved but not built: a story column on the Claims tab. Nothing goes into the 
 `OrgChip` no longer looks up an organization's ID among the parties, which filled the log with warnings. `tools/text_sweep.gd` does not draw the frames it only waits through: a style takes about 3.5 minutes instead of 13 to 18, and finds the same things. The 16 extra frames had been added earlier the same day.
 
 Text sweep: 0 off-screen or letter-stacked texts in all three styles. After the fixes the failed tests and the screens they touch were run again, not the whole gate.
+
+## Voice pilot, version 3, and the rules to rule on (2026-12-28, Cameron; documents only)
+
+Cameron sent a second pass on the voice pilot (not his final word) with a list of in-universe names. It was checked line by line against the game: `design/review/VOICE_RULES_2026-12-28.md` says what was right, what was wrong, and which six rules wait for him. `design/review/VOICE_PILOT_2026-12-28_v3.md` and its marks spreadsheet hold the 40 pieces: 15 unchanged, 13 in the second pass's wording, and 12 new. The first pilot's mistake about the Ethics Office (it is canon) is noted at its top. None of the 72 proposed names is used. Nothing in the game changed.
