@@ -5208,3 +5208,18 @@ Cameron ruled in popups: a person comes from a local group and the national name
 ## The bin-pickup answer is a promise, and Yezo's Air Force is at Misawa (2026-12-28, Cameron)
 
 "Press the city to restore daily pickup" (VQ475 D) cost nothing. It is now a promise: 2 hours within 48, for the Small Business Owners' Association, with a drafted text for when it is kept. Misawa holds both US forces and Yezo's own Air Force (`design/CANON_RULINGS.md`). Cameron also ruled on what follows the voice pilot: his marks, then six more scenes with their follow-ups, and the large rewrite only if no more than one of the six needs a rewrite.
+
+## Story follow-ups no longer stop a trip abroad (2026-12-28, Cameron)
+
+Cameron accepted the freshman delegation to Tokyo and could not fly: Dan's visit, the third scene of a campaign chain, was due that Friday. The review found the same cause behind 79 follow-ups at home (campaign chains, topic follow-ups, the chains at a bar's extremes, and each trip's own letter three weeks later); after the first tickets go on sale only the committee delegation's invitation (19.02.11), one dated event in 2027, and the Election Days have a real date.
+
+| Clash | Cameron's ruling | Built |
+|---|---|---|
+| A follow-up stops a flight | It waits until the player is home | `RunTrips.needed_at_home` counts real dates only |
+| The player is not told | Say who will wait | `RunTrips.waiting_at_home`; the flight card names each one |
+| A follow-up stops a long level | Keep the ruling of 2026-11-23 | Nothing changed (`DecisionClash.mandatory_clash`) |
+| A flight on the eve of the campaign costs six of its twelve days without a word | Warn, but allow it | `RunTrips.campaign_days_missed`, on the flight card |
+| "A Mayor Asks Where You Stand on Housing" was open for five days | Two weeks | DS26 closes 19.03.17 |
+| "A Test From Lumina" ran on while no call could be made | The clock stops abroad | `CampaignMoments.paused` |
+
+Text rows `trip.waits_line`, `trip.challenge_line`, and `trip.campaign_warning` are drafts. The refusal spilling out of the plane's box in Cameron's photo was already gone: since earlier the same day that box holds no words.

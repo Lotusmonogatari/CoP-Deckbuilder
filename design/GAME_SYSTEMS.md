@@ -667,7 +667,9 @@ The International page warns within 5 points of an extreme (`Bar: Extreme Warnin
 | The week's end | Dues, wages, decay and the bar settle as usual before landing |
 | There | Monday, with a full work week. The staff keep working at home |
 | Coming home | The next weekend, which that flight uses up; Monday at the Capitol. The way home is offered all week, and hours left unused pass |
-| Refused when | A dated event, a Decision! that opens by itself or an Election Day at home falls in the week away. The card also lists promises that fall due and optional scenes that close |
+| Refused when | A dated event at home (a scene with a date of its own among them) or an Election Day falls in the week away |
+| What waits at home | A Decision! follow-up has no date of its own, so it never stops a flight: it opens once the player is home (2026-12-28, Cameron), and the card names it. A donor's test (three calls in 14 days) stops its clock from the flight to the Monday at home. **Levels keep the older rule:** one that would still be running when any Decision! opens by itself is refused |
+| What the card warns about | Promises that fall due, optional scenes that close, and how many days of the player's own campaign the trip would cost (allowed; only the week of Election Day is refused) |
 | What reaches the player there | Only what is tagged with that city (Location on levels and events, Zone on venues). Either means the two offices at home. A scene tagged with a city never opens at home and never costs anything if the player was not there. News is told everywhere |
 
 **A trip's story.** One scene opens by itself on the first landing in the city; others follow on the Wednesday and the Friday, on the Monday at home (one of two, by the answer on Friday) and three weeks later. It is told once a run. If the player asks to fly home while a scene still waits, the card leads to that scene first and lets the hours pass (`RunTrips.waiting_here`), so leaving early never skips it.

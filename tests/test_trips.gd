@@ -103,6 +103,81 @@ func test_a_scene_that_needs_the_player_keeps_them_home() -> void:
 	assert_string_contains(RunTrips.fly_refusal(GameState, str(_region["region_id"])), str(dated["title"]))
 
 
+## Answers the scene `scene` follows so that it comes due in the middle of the week abroad, and returns its event's title.
+func _due_while_away(scene: Dictionary) -> String:
+	var letter := "A"
+	for word: String in DecisionScenes.follow_if(scene):
+		if word.length() == 1:
+			letter = word
+			break
+	GameState.decision_log[str(scene["follows"])] = {"choice": letter, "day": RunTrips.landing_day(GameState) + 2 - int(scene["delay"])}
+	return str(RunScenes.get_event(GameState, str(scene["event_id"])).get("title", ""))
+
+
+func test_a_follow_up_waits_at_home_and_never_stops_a_flight() -> void:
+	# The case Cameron met (2026-12-28): a campaign chain's next visit fell in the week of the freshman delegation.
+	var tried := 0
+	for scene: Dictionary in DataDB.decision_scenes:
+		if not DecisionScenes.is_follow_up(scene) or not DecisionScenes.is_mandatory(scene) or scene.get("delay") == null or scene.get("protagonist") != null \
+				or Offices.is_abroad(DecisionScenes.office(scene)) or DecisionScenes.is_whip(scene) or not scene.get("card") in ["Campaign", "Decision"] \
+				or RunScenes.get_event(GameState, str(scene["event_id"])).get("after_law") != null:
+			continue
+		if DecisionScenes.follow_if(scene).any(func(word: String) -> bool: return word.length() > 1):
+			continue   # it hangs on a challenge, a vote, or a level, not on the day alone
+		GameState.start_new_run(str(DataDB.protagonists[0]["player_id"]))
+		_weekend_before("18.11.19")
+		_ticket()
+		var title := _due_while_away(scene)
+		assert_true(RunTrips.needed_at_home(GameState).is_empty(), title)
+		assert_eq(RunTrips.fly_refusal(GameState, str(_region["region_id"])), "", title)
+		assert_true(RunTrips.notes(GameState).has(Text.say("trip.waits_line", {"title": title})), "the card names it: " + title)
+		RunTrips.fly_out(GameState, str(_region["region_id"]))
+		GameState.spend_hours(RunCalendar.work_hours_left(GameState) - 1)
+		assert_ne(RunScenes.due_dated_event(GameState), str(scene["event_id"]), "never abroad: " + title)
+		RunTrips.fly_home(GameState)
+		assert_true(DecisionScenes.due_follow_ups(RunScenes.scenes(GameState), GameState.decision_log, RunTrips._today(GameState)).has(scene), "still due at home: " + title)
+		tried += 1
+		if tried >= 12:
+			break
+	assert_gt(tried, 0, "the data has follow-ups to try")
+
+
+func test_a_donors_test_stands_still_while_the_player_is_away() -> void:
+	_weekend_before("18.11.19")
+	_ticket()
+	var scene_id := ""
+	for scene: Dictionary in DataDB.decision_scenes:
+		if str(scene.get("activates", "")).contains("challenge:"):
+			scene_id = str(scene["scene_id"])
+			break
+	var today := RunTrips._today(GameState)
+	var home := RunTrips.return_day(GameState)
+	GameState.campaign_challenges = [CampaignMoments.start_challenge(scene_id, {"activity": "CM01", "count": 3, "days": 14}, today)]
+	var title := str(RunScenes.get_event(GameState, str(DecisionScenes.find(DataDB.decision_scenes, scene_id)["event_id"])).get("title", ""))
+	assert_true(RunTrips.notes(GameState).has(Text.say("trip.challenge_line", {"title": title})))
+	RunTrips.fly_out(GameState, str(_region["region_id"]))
+	RunTrips.fly_home(GameState)
+	assert_eq(RunTrips._today(GameState), home)
+	assert_eq(CampaignMoments.verdict(GameState.campaign_challenges[0], home + 13), "", "all fourteen days are left at home")
+	assert_eq(CampaignMoments.verdict(GameState.campaign_challenges[0], home + 14), CampaignMoments.CHALLENGE_FAILED)
+	var lost := CampaignMoments.start_challenge(scene_id, {"activity": "CM01", "count": 3, "days": 1}, today - 5)
+	assert_eq(CampaignMoments.paused(lost, today, home), lost, "one already lost stays lost")
+
+
+func test_the_card_says_how_many_campaign_days_a_flight_costs() -> void:
+	var cycle: Dictionary = ElectionCycle.normalized(DataDB.election_cycles).filter(func(row: Dictionary) -> bool: return bool(row["player_runs"]))[0]
+	_weekend_before("18.11.19")
+	assert_true(RunTrips.campaign_days_missed(GameState).is_empty(), "years away")
+	_weekend_before(WeekCalendar.date_label(int(cycle["open"]) - 6))
+	_ticket()
+	var missed := RunTrips.campaign_days_missed(GameState)
+	assert_eq(int(missed["count"]), RunTrips.return_day(GameState) - int(cycle["open"]))
+	assert_eq(int(missed["total"]), int(cycle["day"]) - int(cycle["open"]))
+	assert_true(RunTrips.warnings(GameState).has(Text.say("trip.campaign_warning", {"count": missed["count"], "total": missed["total"],
+		"date": WeekCalendar.date_label(int(cycle["open"]))})))
+	assert_eq(RunTrips.fly_refusal(GameState, str(_region["region_id"])), "", "a warning, not a refusal")
+
+
 func test_nothing_from_home_reaches_the_player_abroad() -> void:
 	_fly()
 	var zone := GameState.office_location

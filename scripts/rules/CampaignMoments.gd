@@ -192,6 +192,16 @@ static func counted(challenge: Dictionary, activity: String, today: int) -> Dict
 	return next
 
 
+## The challenge with its clock stopped from `from_day` to `to_day` (a week abroad, 2026-12-28, Cameron): the window ends that many days later.
+## A challenge already decided is not changed.
+static func paused(challenge: Dictionary, from_day: int, to_day: int) -> Dictionary:
+	if not verdict(challenge, from_day).is_empty() or to_day <= from_day:
+		return challenge
+	var next := challenge.duplicate()
+	next["days"] = int(challenge.get("days", 0)) + to_day - from_day
+	return next
+
+
 ## "challenge_met" once the count is reached, "challenge_failed" once the window has closed short of it, "" while it is open.
 static func verdict(challenge: Dictionary, today: int) -> String:
 	if int(challenge.get("done", 0)) >= int(challenge.get("count", 0)):

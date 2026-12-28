@@ -48,6 +48,8 @@ func ask_out(region_id: String) -> void:
 	body.append(_line("TripHome", Text.say("trip.plan_home")))
 	for warning: String in RunTrips.warnings(GameState):
 		body.append(_line("TripWarning", warning, true))
+	for note: String in RunTrips.notes(GameState):
+		body.append(_line("TripNote", note))
 	if refusal.is_empty():
 		body.append_array(_payment_rows.call())
 	_open(Text.say("trip.plan_title", {"city": city}), body, Text.say("trip.go"), refusal.is_empty())
@@ -119,6 +121,8 @@ func _flight_area(look: Dictionary, row: Dictionary) -> Control:
 	column.add_child(_line("TripBack", Text.say("trip.plan_back", {"date": WeekCalendar.date_label(RunTrips.return_day(GameState))}), false, "SmallLabel"))
 	for warning: String in RunTrips.warnings(GameState):
 		column.add_child(_line("TripWarning", warning, true, "SmallLabel"))
+	for note: String in RunTrips.notes(GameState):
+		column.add_child(_line("TripNote", note, false, "SmallLabel"))
 	var preview := RunWeekEnd.week_end_preview(GameState)
 	column.add_child(_line("TripPayments", Text.say("trip.area_payments", {
 		"yen": int(preview["dues"]["total"]) + int(preview["staff"]["wages"])}), false, "SmallLabel"))

@@ -105,8 +105,9 @@ static func _monday_after(gs: Node, weeks: int) -> int:
 	return WeekCalendar.today_number({"week": int(gs.calendar["week"]) + weeks, "phase": WeekCalendar.WORK, "hours": 0}, RunCalendar.calendar_config(gs))
 
 
-## What needs the player at home during the week abroad: {"title", "day"}, the earliest; {} when nothing does. A dated event, a
-## Decision! scene that opens by itself, and an Election Day count.
+## What needs the player at home during the week abroad: {"title", "day"}, the earliest; {} when nothing does. Only a real date counts:
+## a dated event (a scene that opens by itself on its date among them) and an Election Day. A follow-up has no date of its own, so it
+## waits until the player is home (2026-12-28, Cameron: a campaign visit had stopped the freshman delegation); see `waiting_at_home`.
 static func needed_at_home(gs: Node) -> Dictionary:
 	var first := _today(gs)
 	var last := return_day(gs) - 1
@@ -117,18 +118,35 @@ static func needed_at_home(gs: Node) -> Dictionary:
 		if not Offices.is_abroad(RunEvents.event_office(gs, event)) and LawGate.met(event.get("after_law"), laws) \
 				and (scene.is_empty() or DecisionScenes.is_mandatory(scene)):
 			found.append({"title": str(event.get("title", "")), "day": WeekCalendar.parse_date(str(event.get("on_date", "")))})
-	for entry: Dictionary in DecisionClash.mandatory_ahead(RunScenes.scenes(gs), gs.decision_log, first):
-		var scene: Dictionary = entry["scene"]
-		if int(entry["day"]) <= last and DecisionScenes.is_follow_up(scene) and not Offices.is_abroad(DecisionScenes.office(scene)) \
-				and LawGate.met(RunScenes.get_event(gs, str(scene.get("event_id", ""))).get("after_law"), laws) \
-				and not (DecisionScenes.whip_is_banded(scene) and RunScenes.whip_line(gs, scene).is_empty()):
-			found.append({"title": str(RunScenes.get_event(gs, str(scene.get("event_id", ""))).get("title", "")), "day": int(entry["day"])})
 	var done: Array = gs.election_results.map(func(r: Dictionary) -> String: return str(r.get("cycle_id", "")))
 	var election := ElectionCycle.election_owed(last, DataDB.election_cycles, done)
 	if not election.is_empty():
 		found.append({"title": Text.say("trip.election_day"), "day": int(election["day"])})
 	found.sort_custom(func(a: Dictionary, b: Dictionary) -> bool: return int(a["day"]) < int(b["day"]))
 	return found[0] if not found.is_empty() else {}
+
+
+## The scenes at home that come due while the player is away, as titles, the earliest first. None is lost: RunScenes.due_dated_event
+## holds them back abroad and opens them once the player is home.
+static func waiting_at_home(gs: Node) -> Array[String]:
+	var out: Array[String] = []
+	var laws := RunStance.law_facts(gs)
+	for scene: Dictionary in DecisionScenes.due_follow_ups(RunScenes.scenes(gs), gs.decision_log, return_day(gs) - 1, RunCampaign.challenge_outcomes(gs), laws):
+		var event := RunScenes.get_event(gs, str(scene.get("event_id", "")))
+		if Offices.is_abroad(DecisionScenes.office(scene)) or not LawGate.met(event.get("after_law"), laws) \
+				or (DecisionScenes.whip_is_banded(scene) and RunScenes.whip_line(gs, scene).is_empty()):
+			continue
+		out.append(str(event.get("title", "")))
+	return out
+
+
+## The days of the player's own election campaign that a flight taken now would cost: {"count", "total", "open"}; {} when it costs none.
+static func campaign_days_missed(gs: Node) -> Dictionary:
+	var cycle := ElectionCycle.cycle_ahead(_today(gs), DataDB.election_cycles)
+	if cycle.is_empty() or not bool(cycle["player_runs"]) or not RunCampaign.campaign_locked(gs).is_empty():
+		return {}
+	var missed := mini(return_day(gs), int(cycle["day"])) - maxi(_today(gs), int(cycle["open"]))
+	return {"count": missed, "total": int(cycle["day"]) - int(cycle["open"]), "open": int(cycle["open"])} if missed > 0 else {}
 
 
 ## Why the player cannot fly to `region_id` now, as a sentence; "" when they can.
@@ -157,13 +175,17 @@ static func fly_refusal(gs: Node, region_id: String) -> String:
 	return REFUSE_NONE
 
 
-## What the player would miss at home, as sentences for the card that asks before a flight: promises that fall due and optional scenes
-## that close before they are back.
+## What a flight costs at home, as sentences for the card that asks before it: campaign days, promises that fall due, and optional
+## scenes that close before the player is back.
 static func warnings(gs: Node) -> Array[String]:
 	var out: Array[String] = []
 	var cfg := RunCalendar.calendar_config(gs)
 	var away := WeekCalendar.pool_hours(WeekCalendar.WORK, cfg) + WeekCalendar.pool_hours(WeekCalendar.WEEKEND, cfg)
 	away += RunCalendar.work_hours_left(gs) if RunCalendar.in_weekend(gs) else WeekCalendar.pool_hours(WeekCalendar.WEEKEND, cfg)
+	var campaign := campaign_days_missed(gs)
+	if not campaign.is_empty():
+		out.append(Text.say("trip.campaign_warning", {"count": int(campaign["count"]), "total": int(campaign["total"]),
+			"date": WeekCalendar.date_label(int(campaign["open"]))}))
 	for promise: Dictionary in gs.promises:
 		if not Promises.is_vote(promise) and Promises.hours_left(promise, gs.time_units) < away:
 			out.append(Text.say("trip.promise_warning", {"what": RunPromises.promise_what(gs, promise)}))
@@ -177,6 +199,18 @@ static func warnings(gs: Node) -> Array[String]:
 	return out
 
 
+## What a flight does not cost, for the same card: the scenes that wait for the player, and a donor's test whose clock stops.
+static func notes(gs: Node) -> Array[String]:
+	var out: Array[String] = []
+	for title: String in waiting_at_home(gs):
+		out.append(Text.say("trip.waits_line", {"title": title}))
+	for challenge: Dictionary in gs.campaign_challenges:
+		if CampaignMoments.verdict(challenge, _today(gs)).is_empty():
+			var scene := DecisionScenes.find(RunScenes.scenes(gs), str(challenge.get("scene_id", "")))
+			out.append(Text.say("trip.challenge_line", {"title": str(RunScenes.get_event(gs, str(scene.get("event_id", ""))).get("title", ""))}))
+	return out
+
+
 ## Flies to `region_id`: the ticket is handed over, the week settles, and the player lands on Monday. From the first landing on, the
 ## bars that city feeds pay. Returns what GameState.go_home returns, with "trip" (the words for the new week's report); {} when it is refused.
 static func fly_out(gs: Node, region_id: String) -> Dictionary:
@@ -184,6 +218,9 @@ static func fly_out(gs: Node, region_id: String) -> Dictionary:
 		return {}
 	var row := region(region_id)
 	RunInventory._take_item(gs, str(row["ticket_item"]))
+	# A donor's test ("three calls in two weeks") cannot be worked on abroad, so its clock stands still until the player is home.
+	for i in gs.campaign_challenges.size():
+		gs.campaign_challenges[i] = CampaignMoments.paused(gs.campaign_challenges[i], _today(gs), return_day(gs))
 	var result: Dictionary = gs.go_home()
 	gs.office_location = Offices.normalize(row["zone"])
 	var lines: Array[String] = [Text.say("trip.landed", {"city": str(row["city"]), "date": WeekCalendar.date_label(_today(gs))})]
