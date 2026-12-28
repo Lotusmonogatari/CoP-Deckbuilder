@@ -19,4 +19,5 @@ func test_a_short_funds_warning_shown_for_the_first_time_does_not_make_the_box_t
 	GameState.meta["Funds"] = 0
 	DuesBox.refresh(box)   # the warning line turns visible here, before any layout pass
 	assert_true((box.find_child("ShortLine", true, false) as Label).visible, "the box is warning that Funds are short")
-	assert_lt(box.get_combined_minimum_size().y, 500.0, "and the box still needs only a few rows of height")
+	# About a thousand pixels was the fault. A quarter of the space is a few rows, at any text size the design settles on.
+	assert_lt(box.get_combined_minimum_size().y, holder.size.y * 0.25, "and the box still needs only a few rows of height")

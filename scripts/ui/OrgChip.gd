@@ -33,7 +33,10 @@ static func name_of(target_id: String) -> String:
 
 static func _country_or_party(target_id: String) -> Dictionary:
 	var bar := AlignmentBars.find(DataDB.bars, target_id)
-	return DataDB.get_party_by_id(target_id) if bar.is_empty() else bar
+	if not bar.is_empty():
+		return bar
+	# Only a party's own ID is looked up as a party: asking with an organization's fills the log with warnings.
+	return DataDB.get_party_by_id(target_id) if target_id.begins_with("PT") else {}
 
 
 ## A target's icon on its own, with no number (the Parties tab, the International page).

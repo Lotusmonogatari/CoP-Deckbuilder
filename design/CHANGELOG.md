@@ -5183,3 +5183,16 @@ Cameron asked for a plan to review the tone of all content, because many events,
 | `design/review/VOICE_PILOT_2026-12-28.md` and `VOICE_PILOT_MARKS_2026-12-28.xlsx` | Eight events, a rumor, a scandal, and two Office Hours questions, rewritten on paper for Cameron's marks |
 
 Approved but not built: a story column on the Claims tab. Nothing goes into the game until Cameron has marked the pilot.
+
+## Full gate on the 2026-12-28 changes: four failures fixed, and a faster text sweep (2026-12-28, Cameron)
+
+| Found | Cause | Fix |
+|---|---|---|
+| `draft_test` (click test) | It pressed the "Back" inside the Draft a Bill page, which the one-Back change replaced | It presses the one Back at the bottom left. The screen itself worked |
+| Suit labels on venue tips | Emotional and Data Driven read at 4.3 to 1 in white since the suits took their card colors; our standard is 4.5 | `VenueViews.chip_colors` darkens those two labels a little; the Credibility bars keep the card colors. The test measures the letters really used |
+| End of Week Payments box | Exactly 500 px tall since small print grew, against a limit of "under 500" | The limit is a quarter of the space (the old fault was about a thousand pixels) |
+| TV debate test | On about 2 run seeds in 60 the moderator names a suit whose only card asks for a discard, which the test did not give | The test gives the discard. The game was right |
+
+`OrgChip` no longer looks up an organization's ID among the parties, which filled the log with warnings. `tools/text_sweep.gd` does not draw the frames it only waits through: a style takes about 3.5 minutes instead of 13 to 18, and finds the same things. The 16 extra frames had been added earlier the same day.
+
+Text sweep: 0 off-screen or letter-stacked texts in all three styles. After the fixes the failed tests and the screens they touch were run again, not the whole gate.

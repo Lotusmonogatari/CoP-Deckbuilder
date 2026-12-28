@@ -159,10 +159,13 @@ func test_the_hint_targets_are_only_rooms_and_people_in_levels_on_offer() -> voi
 		assert_true(stage.get("favored_suit") != null and str(stage["favored_suit"]) != "—", "%s has a Favored Suit" % target["id"])
 
 
-func test_every_suit_chip_reads_at_4_5_to_1_against_its_white_name() -> void:
+func test_every_suit_chip_reads_at_4_5_to_1_against_its_name() -> void:
 	for suit: String in VenueViews.SUIT_COLORS:
-		var color: Color = VenueViews.SUIT_COLORS[suit]
-		assert_gte(PartyDisplay.contrast(Color.WHITE, color), 4.5, "%s chip contrast" % suit)
+		var chip := VenueViews.suit_chip(suit)
+		autofree(chip)
+		var plate := (chip.get_theme_stylebox("panel") as StyleBoxFlat).bg_color
+		var letters := (chip.get_child(0) as Label).get_theme_color("font_color")
+		assert_gte(PartyDisplay.contrast(letters, plate), 4.5, "%s chip contrast" % suit)
 
 
 func _suit_phrases() -> Dictionary:

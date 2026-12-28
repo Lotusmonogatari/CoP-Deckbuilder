@@ -38,10 +38,10 @@ func _run() -> void:
 	# One part from the Chamber of Commerce, one from the Fisheries Cooperative.
 	await _click(get_tree().current_scene.find_child("DraftOrg_BO05", true, false) as Button)
 	await _click(get_tree().current_scene.find_child("DraftPart_CB051", true, false) as Button)
-	await _click(get_tree().current_scene.find_child("DraftOrgsBack", true, false) as Button)
+	await _click(panel.find_child("Back", true, false) as Button)   # the one Back, at the bottom left
 	await _click(get_tree().current_scene.find_child("DraftOrg_BO07", true, false) as Button)
 	await _click(get_tree().current_scene.find_child("DraftPart_CB071", true, false) as Button)
-	await _click(get_tree().current_scene.find_child("DraftOrgsBack", true, false) as Button)
+	await _click(panel.find_child("Back", true, false) as Button)   # the one Back, at the bottom left
 	if not _has_prefix(panel, "As things stand the vote runs"):
 		_failures.append("the panel did not preview the vote")
 	go = get_tree().current_scene.find_child("DraftGoButton", true, false) as Button

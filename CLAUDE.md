@@ -330,3 +330,4 @@ How the code is organised (autoloads, the rules-versus-screens split, the battle
 - "‹ Back" at the bottom left on the Gauntlets list, the older windows, the arena's Details page, and the Campaign Office's choosing pages (2026-12-28, Cameron; branch `claude/clever-goodall-aagrc8`)
 - Short questions (Payments, Fire, New game, Load a save, Abandon, End the work week) are pop-up cards, and only the question on screen is answered (2026-12-28, Cameron; branch `claude/clever-goodall-aagrc8`)
 - Voice review started: evidence file, voice guide 1.3 draft, and 12 pilot pieces on paper for Cameron's marks (documents only) (2026-12-28, Cameron; branch `claude/clever-goodall-aagrc8`)
+- Full gate on the day's changes: four failures fixed (one label color, three tests), and a text sweep four times faster (2026-12-28, Cameron; branch `claude/clever-goodall-aagrc8`)

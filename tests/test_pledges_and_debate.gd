@@ -99,15 +99,18 @@ func test_the_moderators_suit_pays_and_ignoring_it_raises_the_line() -> void:
 	var suit := engine.moderator_suit()
 	assert_ne(suit, "")
 	assert_string_contains(engine.turn_caption(), suit)
+	# The moderator only names a suit the deck holds, but its only card may ask for a discard (which one depends on the run's seed).
 	var id := ""
 	for card: String in GameState.deck:
-		if str(DataDB.get_card(card)["suit"]) == suit and engine.discard_required(DataDB.get_card(card)) == 0:
+		if str(DataDB.get_card(card)["suit"]) == suit and (id.is_empty() or engine.discard_required(DataDB.get_card(card)) == 0):
 			id = card
-			break
-	engine.state.hand = [id, id] as Array[String]
+	var spare: Array = GameState.deck.filter(func(card: String) -> bool: return card != id).slice(0, engine.discard_required(DataDB.get_card(id)))
+	var hand: Array[String] = [id, id]
+	hand.append_array(spare)
+	engine.state.hand = hand
 	engine.state.energy = 20
 	var first := int(engine.preview(DataDB.get_card(id))["self_plus"])
-	assert_eq(int(engine.play_card(id)["moderator_bonus"]), Levers.whole("debate_suit_bonus"))
+	assert_eq(int(engine.play_card(id, spare)["moderator_bonus"]), Levers.whole("debate_suit_bonus"))
 	assert_eq(int(engine.preview(DataDB.get_card(id))["self_plus"]), first - Levers.whole("debate_suit_bonus"), "once a turn")
 	engine.state.bar.player = 95
 	var line := engine.state.bar.threshold

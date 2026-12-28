@@ -162,8 +162,12 @@ func _settle(seconds: float = 0.45) -> void:
 	await get_tree().process_frame
 	await get_tree().create_timer(seconds).timeout
 	# A page fits its text and then its pictures over several frames; on a busy machine the time above is only two or three of them.
+	# Nothing looks at the picture meanwhile, so it is not drawn: on a machine without a graphics card a drawn frame takes a fifth of a second
+	# (2026-12-28: the sweep had grown from 2 to 13 minutes a style). The layout still runs every frame.
+	_vp.render_target_update_mode = SubViewport.UPDATE_DISABLED
 	for i in 16:
 		await get_tree().process_frame
+	_vp.render_target_update_mode = SubViewport.UPDATE_ALWAYS
 
 
 func _close_all(root: Node) -> void:
@@ -586,6 +590,8 @@ func _check(screen_id: String, root: Node) -> void:
 	var always := OS.get_environment("SWEEP_ALWAYS").split(",", false)
 	if (found > 0 or screen_id in always) and not _shots.is_empty():
 		DirAccess.make_dir_recursive_absolute(_shots)
+		for i in 2:
+			await RenderingServer.frame_post_draw   # the settled page, drawn
 		_vp.get_texture().get_image().save_png("%s/%s_%s_%s.png" % [_shots, screen_id, _shape, _text])
 
 

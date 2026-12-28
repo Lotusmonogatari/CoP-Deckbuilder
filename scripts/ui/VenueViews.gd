@@ -13,12 +13,24 @@ static func suit_color(suit: String) -> Color:
 	return SUIT_COLORS.get(suit, Color("444444"))
 
 
+## The letters and the plate of a suit's chip. Dark letters on the straw color; white on the rest, and a plate white cannot quite be read on
+## is darkened a little until it can (4.5 to 1). The bars keep the card's own color.
+static func chip_colors(suit: String) -> Dictionary:
+	var plate := suit_color(suit)
+	if plate.get_luminance() > 0.55:
+		return {"plate": plate, "letters": Color("2b1e12")}
+	while PartyDisplay.contrast(Color.WHITE, plate) < 4.5:
+		plate = plate.darkened(0.02)
+	return {"plate": plate, "letters": Color.WHITE}
+
+
 ## A small coloured plate holding the suit's name.
 static func suit_chip(suit: String) -> Control:
 	var holder := PanelContainer.new()
 	holder.name = "SuitChip_" + suit.replace(" ", "")
 	var box := StyleBoxFlat.new()
-	box.bg_color = suit_color(suit)
+	var colors := chip_colors(suit)
+	box.bg_color = colors["plate"]
 	box.content_margin_left = 14.0
 	box.content_margin_right = 14.0
 	box.content_margin_top = 4.0
@@ -26,7 +38,7 @@ static func suit_chip(suit: String) -> Control:
 	holder.add_theme_stylebox_override("panel", box)
 	var label := Label.new()
 	label.text = suit
-	label.add_theme_color_override("font_color", Color("2b1e12") if box.bg_color.get_luminance() > 0.55 else Color.WHITE)   # dark letters on straw
+	label.add_theme_color_override("font_color", colors["letters"])
 	label.add_theme_stylebox_override("normal", StyleBoxEmpty.new())   # no plate behind the name on a scroll's paper
 	label.autowrap_mode = TextServer.AUTOWRAP_OFF
 	label.set_meta(UiKit.ONE_LINE_META, true)   # the popup wrapper must not break a chip's name into letters
