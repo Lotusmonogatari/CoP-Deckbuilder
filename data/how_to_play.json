@@ -170,7 +170,7 @@
     "group": "Between Gauntlets",
     "heading_en": "Market and staff",
     "heading_jp": null,
-    "body_en": "Spend Funds and Political Capital on supplies and hires that help you in one arena or across a whole gauntlet. Tap a staff member to see what each rank gives before you hire. Some supplies pressure organizations instead, so read an item before you use it.",
+    "body_en": "Spend Funds and Political Capital on items and hires that help you in one arena or across a whole gauntlet. Tap a staff member to see what each rank gives before you hire. Some supplies pressure organizations instead, so read an item before you use it.",
     "screenshot": null,
     "caption": null,
     "video": null
@@ -192,7 +192,7 @@
     "group": "Saving",
     "heading_en": "Resume or abandon",
     "heading_jp": null,
-    "body_en": "The game saves after each arena or meeting. Reopen it mid-gauntlet and you can resume or abandon the gauntlet, and a fight in progress starts over. Administration lets you keep one separate backup to save to and load from.",
+    "body_en": "The game saves after each arena or meeting. Reopen it mid-gauntlet and you can resume or abandon the gauntlet, and a fight in progress starts over. The game keeps two saves by itself, the main save and a second one that may be one step behind, and Administration lets you load either.",
     "screenshot": null,
     "caption": null,
     "video": null
@@ -390,7 +390,7 @@
     "group": "Between Gauntlets",
     "heading_en": "Taking the train",
     "heading_jp": null,
-    "body_en": "Trips leave from the stations: press Step out, then go to Sapporo Super Station at the Capitol, or to the station at your District office. At Sapporo Super Station a car or a plane opens its places right on the concourse, and the tracks have the rail pass and paid train tickets; choose where, then drag the train, car, or plane along the track and let go, or tap it to confirm. A trip spends hours from the same week as a gauntlet, and it is refused at the weekend and in the middle of a gauntlet.",
+    "body_en": "Trips leave from the stations: press Step out, then go to Sapporo Super Station at the Capitol, or to the station at your District office. At Sapporo Super Station a car or a plane opens its places right on the concourse, and the tracks have the rail pass and paid train tickets; choose where, then drag the train, car, or plane along the track and let go, or tap it to confirm. A trip spends hours from the same week as a gauntlet, and it is refused in the middle of a gauntlet.",
     "screenshot": null,
     "caption": null,
     "video": null
@@ -611,6 +611,17 @@
     "heading_en": "Pledges and the debate",
     "heading_jp": null,
     "body_en": "When the campaign opens your party names a bill for you to promise, and you may add more. At the next election you are judged by which of them became law. Midway through the campaign you can debate your strongest rival on television, where the moderator names a style to answer in each turn.",
+    "screenshot": null,
+    "caption": null,
+    "video": null
+  },
+  {
+    "entry_id": "HT57",
+    "order": 164.5,
+    "group": "Between Gauntlets",
+    "heading_en": "The whip's Directive",
+    "heading_jp": null,
+    "body_en": "From soon after your first big vote, your party's whip opens each week with a Directive: one organization, and how far its standing with you should move by the end of the week. Meet it and Party Headquarters thinks better of you; miss it and Headquarters thinks less of you.",
     "screenshot": null,
     "caption": null,
     "video": null

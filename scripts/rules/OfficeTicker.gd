@@ -45,7 +45,7 @@ const DAY_CODES := ["sun", "mon", "tue", "wed", "thu", "fri", "sat"]
 
 
 ## The optional calendar gates on a row (2026-10-27): "weekdays" (Mon, Tue, ...,
-## semicolon list), "from_date" and "to_date" (YY.MM.DD, inclusive). Blank means
+## semicolon list), "from_date" and "to_date" (YYYY.MM.DD, inclusive). Blank means
 ## no limit. `facts` carries "today" (a WeekCalendar day number) and "weekday"
 ## (0 = Sunday); a row with a gate and no calendar facts does not show.
 static func calendar_met(row: Dictionary, facts: Dictionary) -> bool:

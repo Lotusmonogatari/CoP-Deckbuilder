@@ -255,7 +255,7 @@ A sentence the game says is in the Text tab **unless it belongs to one row of a 
 Four rules hold everywhere:
 
 - **Say "None", not "0",** for a part that costs or gives nothing, and write an amount as "12,000円" (thousands commas, 円). A Text row may say just "None" (the export treats the Text tab's English column as a sentence column; in other tabs "None", "N/A" and "TBD" mean an empty cell).
-- **American spelling.** Dates YY.MM.DD. No exclamation mark except in the system names Blunder!, Rumor!, Scandal!, Decision! and Campaign Moment!.
+- **American spelling.** Dates YYYY.MM.DD. No exclamation mark except in the system names Blunder!, Rumor!, Scandal!, Decision! and Campaign Moment!.
 - **A person who is not named gets no he or she, no man or woman.** (`tests/test_events_genderless.gd` catches it.)
 - **Mark Claude's drafts.** A batch written by Claude carries "Claude's draft YYYY-MM-DD" in the row's Note, so Cameron can find his rewrites.
 

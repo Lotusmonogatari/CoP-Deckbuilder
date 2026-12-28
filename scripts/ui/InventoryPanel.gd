@@ -102,7 +102,7 @@ func show_inventory() -> void:
 			rows.append(_item_card(look, item_id))
 	var frame := OfficeScreenFrame.new()
 	frame.setup({"title": Text.say("inventory.title"), "rows": rows})
-	open_frame(frame, Text.say("ui.back"))
+	open_frame(frame)
 
 
 ## One item held, on a page of its own: its icon and count (a tap opens it, as in the strip), its name, and what it does.

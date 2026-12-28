@@ -100,12 +100,12 @@ static func build(actions: Dictionary) -> Dictionary:
 	}
 
 
-## When a save file was written, as "YY.MM.DD HH:MM" (the game's date style), or a dash when it cannot be read.
+## When a save file was written, as "YYYY.MM.DD HH:MM" (the game's date style), or a dash when it cannot be read.
 static func _stamp(path: String) -> String:
 	var written := str(SaveManager.summary_of(path).get("when", ""))   # "2026-11-25 07:37:12"
 	if written.length() < 16:
 		return "-"
-	return "%s.%s.%s %s" % [written.substr(2, 2), written.substr(5, 2), written.substr(8, 2), written.substr(11, 5)]
+	return "%s.%s.%s %s" % [written.substr(0, 4), written.substr(5, 2), written.substr(8, 2), written.substr(11, 5)]
 
 
 ## Flips a setting, then redraws the screen (the old menu's buttons did exactly this).

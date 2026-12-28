@@ -22,7 +22,7 @@ func _ticket() -> void:
 	RunInventory.add_item(GameState, str(_region["ticket_item"]), 1)
 
 
-## Puts the run on the weekend before `landing` (YY.MM.DD, a Monday).
+## Puts the run on the weekend before `landing` (YYYY.MM.DD, a Monday).
 func _weekend_before(landing: String) -> void:
 	var cfg := RunCalendar.calendar_config(GameState)
 	GameState.calendar = {"week": 0, "phase": WeekCalendar.WEEKEND, "hours": 0}

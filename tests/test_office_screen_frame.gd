@@ -47,7 +47,7 @@ func test_the_frame_has_its_parts_in_every_style() -> void:
 		var overlay := _overlay()
 		var footer := Button.new()
 		footer.text = "Staff Assignments"
-		overlay.open_frame(_frame([{"id": "a", "text": "First"}, {"id": "b", "text": "Second"}], footer), "‹ Office")
+		overlay.open_frame(_frame([{"id": "a", "text": "First"}, {"id": "b", "text": "Second"}], footer))
 		var frame := overlay.find_child("OfficeScreenFrame", true, false) as OfficeScreenFrame
 		assert_not_null(frame, style + ": frame is there")
 		var title := frame.find_child("FrameTitle", true, false) as Label
@@ -62,17 +62,17 @@ func test_the_frame_has_its_parts_in_every_style() -> void:
 
 func test_a_frame_without_tabs_or_footer_shows_neither() -> void:
 	var overlay := _overlay()
-	overlay.open_frame(_frame(), "‹ Office")
+	overlay.open_frame(_frame())
 	assert_null(overlay.find_child("FrameTabs", true, false))
 	assert_eq(overlay.find_child("FrameFooter", true, false).get_child_count(), 0)
 
 
 func test_back_is_the_overlays_own_button_in_the_top_bar_and_closes() -> void:
 	var overlay := _overlay()
-	overlay.open_frame(_frame(), "‹ Office")
+	overlay.open_frame(_frame())
 	var back := overlay.find_child("Back", true, false) as Button
 	assert_not_null(back)
-	assert_eq(back.text, "‹ Office")
+	assert_eq(back.text, Text.say("ui.back"))
 	assert_eq(back.get_parent().name, "FrameBackSlot")
 	assert_gte(back.custom_minimum_size.y, OfficeFrameStyles.touch_height() - 0.5, "as tall as a touch target")
 	back.pressed.emit()
@@ -82,7 +82,7 @@ func test_back_is_the_overlays_own_button_in_the_top_bar_and_closes() -> void:
 
 func test_escape_still_closes_a_frame() -> void:
 	var overlay := _overlay()
-	overlay.open_frame(_frame(), "‹ Office")
+	overlay.open_frame(_frame())
 	var event := InputEventAction.new()
 	event.action = "ui_cancel"
 	event.pressed = true
@@ -94,7 +94,7 @@ func test_escape_still_closes_a_frame() -> void:
 func test_a_tap_on_a_tab_says_which_one() -> void:
 	var overlay := _overlay()
 	var frame := _frame([{"id": "a", "text": "First"}, {"id": "b", "text": "Second"}])
-	overlay.open_frame(frame, "‹ Office")
+	overlay.open_frame(frame)
 	watch_signals(frame)
 	(frame.find_child("FrameTab_b", true, false) as Button).pressed.emit()
 	assert_signal_emitted_with_parameters(frame, "tab_chosen", ["b"])
@@ -102,7 +102,7 @@ func test_a_tap_on_a_tab_says_which_one() -> void:
 
 func test_opening_an_ordinary_panel_after_a_frame_restores_the_plain_column() -> void:
 	var overlay := _overlay()
-	overlay.open_frame(_frame(), "‹ Office")
+	overlay.open_frame(_frame())
 	assert_true(overlay.has_frame())
 	var rows: Array[Control] = [UiKit.line("Plain")]
 	overlay.open("Plain heading", rows)
@@ -120,8 +120,8 @@ func test_opening_an_ordinary_panel_after_a_frame_restores_the_plain_column() ->
 
 func test_a_second_frame_replaces_the_first_and_keeps_one_back_button() -> void:
 	var overlay := _overlay()
-	overlay.open_frame(_frame(), "‹ Office")
-	overlay.open_frame(_frame(), "‹ Office")
+	overlay.open_frame(_frame())
+	overlay.open_frame(_frame())
 	await get_tree().process_frame
 	assert_eq(overlay.find_children("Back", "Button", true, false).size(), 1, "one Back button, never two")
 	assert_eq(overlay.find_children("OfficeScreenFrame", "", true, false).size(), 1, "one frame")
@@ -148,3 +148,35 @@ func test_a_card_takes_its_own_ink_not_the_rooms() -> void:
 		add_child_autofree(card)
 		assert_eq(card.theme.get_color("font_color", "Label"), look["ink"], style + ": a card's labels use the card ink")
 		assert_not_null(card.find_child("CardTitle", true, false))
+
+
+## One way back (2026-12-28, Cameron): Back is at the bottom left on every page, before the main button, and a step inside a page goes back first.
+func test_back_stands_left_of_the_main_button_at_the_foot() -> void:
+	var overlay := _overlay()
+	var footer := Button.new()
+	overlay.open_frame(_frame([], footer))
+	var bar := overlay.find_child("FrameBar", true, false)
+	assert_eq(bar.get_child(0).name, "FrameBackSlot")
+	assert_eq(bar.get_child(1).name, "FrameFooter")
+	assert_eq(bar.get_index(), bar.get_parent().get_child_count() - 1, "the bar is the page's last line")
+
+
+func test_a_step_inside_a_page_goes_back_before_the_page_closes() -> void:
+	var overlay := _overlay()
+	var frame := _frame()
+	var steps: Array = []
+	frame.on_back = func() -> void: steps.append(1)
+	overlay.open_frame(frame)
+	(overlay.find_child("Back", true, false) as Button).pressed.emit()
+	assert_eq(steps.size(), 1)
+	assert_true(overlay.visible, "the page stays")
+	frame.on_back = Callable()
+	(overlay.find_child("Back", true, false) as Button).pressed.emit()
+	assert_false(overlay.visible)
+
+
+func test_a_page_that_must_be_answered_has_no_back() -> void:
+	var overlay := _overlay()
+	overlay.show_back = false
+	overlay.open_frame(_frame())
+	assert_false((overlay.find_child("FrameBackSlot", true, false) as Control).visible)

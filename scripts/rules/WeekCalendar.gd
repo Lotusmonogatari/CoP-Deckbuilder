@@ -184,14 +184,14 @@ static func today_number(state: Dictionary, cfg: Dictionary) -> int:
 	return start + day_offset(state, cfg)
 
 
-## "YY.MM.DD" as a day number; -1 when it is not a real date. This is the one
-## date format everywhere: the calendar square, the Events tab's On Date column
-## and the Office Ticker's date columns. Two-digit years are 20xx.
+## "YYYY.MM.DD" as a day number; -1 when it is not a real date. This is the one date format everywhere: the calendar square, the Events tab's
+## On Date column and the Office Ticker's date columns (four-digit years since 2026-12-28, Cameron). An older cell with a two-digit year
+## ("18.10.15") is still read, as 20xx.
 static func parse_date(text: String) -> int:
 	var parts := text.strip_edges().split(".")
 	if parts.size() != 3 or not (parts[0].is_valid_int() and parts[1].is_valid_int() and parts[2].is_valid_int()):
 		return -1
-	var year := 2000 + int(parts[0])
+	var year := int(parts[0]) + (2000 if int(parts[0]) < 100 else 0)
 	var month := int(parts[1])
 	var day := int(parts[2])
 	if month < 1 or month > 12 or day < 1 or day > 31:
@@ -201,17 +201,16 @@ static func parse_date(text: String) -> int:
 	return number if int(back[0]) == year and int(back[1]) == month and int(back[2]) == day else -1
 
 
-## A day number as the calendar square writes it, "YY.MM.DD".
+## A day number as the calendar square writes it, "YYYY.MM.DD".
 static func date_label(number: int) -> String:
 	var date := civil_from_days(number)
-	return "%02d.%02d.%02d" % [int(date[0]) % 100, int(date[1]), int(date[2])]
+	return "%04d.%02d.%02d" % [int(date[0]), int(date[1]), int(date[2])]
 
 
-## "YY.MM.DD", for the calendar square (Cameron, 2026-10-26). The Events tab's
+## "YYYY.MM.DD", for the calendar square (Cameron, 2026-10-26). The Events tab's
 static func date_text(state: Dictionary, cfg: Dictionary) -> String:
 	var start := days_from_civil(int(cfg["start_year"]), int(cfg["start_month"]), int(cfg["start_day"]))
-	var date := civil_from_days(start + day_offset(state, cfg))
-	return "%02d.%02d.%02d" % [int(date[0]) % 100, int(date[1]), int(date[2])]
+	return date_label(start + day_offset(state, cfg))
 
 
 ## Today's day of the week, 0 = Sunday ... 6 = Saturday.

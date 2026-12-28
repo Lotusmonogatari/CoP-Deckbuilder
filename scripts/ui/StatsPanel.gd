@@ -25,7 +25,7 @@ func open() -> void:
 	rows.append(_export_card(look))
 	var frame := OfficeScreenFrame.new()
 	frame.setup({"title": Text.say("stats.title"), "subtitle": "", "chips": [], "rows": rows})
-	_panel.open_frame(frame, Text.say("ui.back"))
+	_panel.open_frame(frame)
 
 
 func _sections() -> Array:

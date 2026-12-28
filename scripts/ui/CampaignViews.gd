@@ -147,7 +147,7 @@ static func _skinned_status(column: VBoxContainer, look: Dictionary) -> void:
 
 ## What an action costs, as one line: hours, Political Capital (XP) and the campaign fund.
 static func cost_line(result: Dictionary) -> String:
-	var parts: Array[String] = [Text.say("campaign.action.hours", {"hours": int(result["hours"])})]
+	var parts: Array[String] = [Text.say("campaign.action.hours", {"count": int(result["hours"])})]
 	if int(result["xp_spent"]) > 0:
 		parts.append(Text.say("campaign.action.cost_xp", {"xp": int(result["xp_spent"])}))
 	if int(result["fund_spent"]) > 0:
@@ -205,7 +205,7 @@ static func action_card(look: Dictionary, kind: String, why: String, on_press: C
 	column.add_child(_small("ActionCost", cost_line(result)))
 	for line: String in preview_lines(kind, result):
 		column.add_child(_small("ActionGives", line))
-	var button := _button("Do_" + kind, Text.say("campaign.action.button", {"name": action_name(kind), "hours": int(result["hours"])}) if why.is_empty() else why,
+	var button := _button("Do_" + kind, Text.say("campaign.action.button", {"name": action_name(kind), "count": int(result["hours"])}) if why.is_empty() else why,
 		why.is_empty(), look)
 	if why.is_empty():
 		button.pressed.connect(on_press.bind(kind))

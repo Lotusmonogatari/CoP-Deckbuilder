@@ -1,7 +1,7 @@
 class_name CalendarSquare
 extends RefCounted
 ## The Office's small calendar square (2026-10-23, Cameron): the date on the top
-## row (YY.MM.DD since 2026-10-26), the hours left today in the middle, and the
+## row (YYYY.MM.DD since 2026-10-26), the hours left today in the middle, and the
 ## day of the week in English and Japanese on a third row, in a gold-edged box
 ## (the same gold as the title screen's buttons and the cue banner).
 ##

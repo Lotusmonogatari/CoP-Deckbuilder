@@ -1,12 +1,12 @@
 class_name OfficeScreenFrame
 extends PanelContainer
-## The one frame the Office screens share (P13, 2026-11-20): a "‹ Office" control and status chips on top, the screen's
-## title with its Japanese subtitle, an optional row of tabs, a scrolling column of cards, and an optional fixed button
-## at the foot. The top bar, title, tabs and footer stay put; only the column scrolls.
+## The one frame the Office screens share (P13, 2026-11-20): status chips on top, the screen's title with its Japanese subtitle, an
+## optional row of tabs, a scrolling column of cards, and a bar at the foot. The top, the title, the tabs and the bar stay put; only the
+## column scrolls. **The bar is the same on every page (2026-12-28, Cameron): "‹ Back" at the bottom left, the page's main button, when it has
+## one, to its right.**
 ##
-## It lives inside an Overlay (Overlay.open_frame), never instead of one: the Overlay still owns the way out (the
-## "‹ Office" control IS the Overlay's own Back button, moved into the top bar; the escape key still closes it), so no
-## screen drawn on this frame can trap the player.
+## It lives inside an Overlay (Overlay.open_frame), never instead of one: the Overlay still owns the way out (the "‹ Back" control IS the
+## Overlay's own Back button, moved into the bar; the escape key still closes it), so no screen drawn on this frame can trap the player.
 ##
 ## It draws what it is given. A screen hands it plain data (a title, chips as text, tabs as ids and text, rows as
 ## nodes) and reacts to `tab_chosen`; nothing here reads GameState or knows a rule. How it looks in each of the three
@@ -19,6 +19,8 @@ signal tab_chosen(tab_id: String)
 signal scrolled(value: int)
 
 var _look: Dictionary
+## Set by a page with a step inside it (a reading, an opened organization): Back takes that step back instead of closing the page.
+var on_back := Callable()
 ## Which screen this is: its title and chosen tab. A frame drawn again in place of one with the same identity keeps the player's scroll place.
 var _identity := ""
 var _back_slot: HBoxContainer
@@ -57,6 +59,7 @@ func setup(config: Dictionary) -> void:
 		_add_banner(banner)
 	_title_px = float(config.get("title_px", OfficeFrameStyles.title_size(_look)))
 	_on_map = ground == "map"
+	_has_banner = not banner.is_empty()
 
 	var margin := MarginContainer.new()
 	margin.name = "FrameMargin"
@@ -110,9 +113,18 @@ func setup(config: Dictionary) -> void:
 	_scroll.get_v_scroll_bar().value_changed.connect(_on_scroll_value_changed)
 	_comfort_fit.call_deferred()
 
+	var bar := HBoxContainer.new()
+	bar.name = "FrameBar"
+	bar.add_theme_constant_override("separation", int(OfficeFrameStyles.len_px(10.0)))
+	column.add_child(bar)
+	_back_slot = HBoxContainer.new()
+	_back_slot.name = "FrameBackSlot"
+	_back_slot.hide()   # until the Overlay lends its Back button
+	bar.add_child(_back_slot)
 	_footer_slot = VBoxContainer.new()
 	_footer_slot.name = "FrameFooter"
-	column.add_child(_footer_slot)
+	_footer_slot.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	bar.add_child(_footer_slot)
 	var footer: Variant = config.get("footer")
 	if config.get("foot") is Control:
 		_footer_slot.add_child(config["foot"] as Control)
@@ -120,8 +132,9 @@ func setup(config: Dictionary) -> void:
 		(footer as Button).set_meta(SIGNATURE_META, signature(footer as Node))
 		LevelBriefingStyles.dress_button(footer as Button, _look, true, not (footer as Button).disabled)
 		(footer as Button).custom_minimum_size.y = maxf((footer as Button).custom_minimum_size.y, OfficeFrameStyles.touch_height())
+		(footer as Button).autowrap_mode = TextServer.AUTOWRAP_WORD_SMART   # it shares the row with Back, so a long reason takes two lines
+		(footer as Button).size_flags_vertical = Control.SIZE_EXPAND_FILL
 		_footer_slot.add_child(footer as Button)
-		_fit_footer.call_deferred()
 
 
 static func _with_margin(content: Control, node_name: String, sides: float, ends: float) -> MarginContainer:
@@ -150,15 +163,16 @@ static func release_fixed_widths(root: Node) -> void:
 			control.custom_minimum_size.x = 0.0
 
 
-## Takes the Overlay's own Back button into the top bar as the "‹ Office" control. Its node, its name and its wiring
-## (a tap closes the Overlay) stay as they were, so a test or a player that presses Back still does.
-func attach_back(button: Button, text: String) -> void:
+## Takes the Overlay's own Back button into the bar at the foot. Its node, its name and its wiring stay as they were, so a test or a player
+## that presses Back still does. `shown` is false on a page that must be answered.
+func attach_back(button: Button, shown: bool) -> void:
 	if button.get_parent() != null:
 		button.get_parent().remove_child(button)
-	button.text = text
+	button.text = Text.say("ui.back")
+	button.visible = shown
 	OfficeFrameStyles.dress_back(button, _look)
 	_back_slot.add_child(button)
-	_fit_top_bar.call_deferred()
+	_back_slot.visible = shown
 
 
 ## The column the cards go in, for a screen that adds to it after setup.
@@ -215,7 +229,6 @@ func set_chips(chips: Array) -> void:
 		_chips.remove_child(child)
 		child.queue_free()
 	_fill_chips(chips)
-	_fit_top_bar.call_deferred()
 
 
 ## Brings the column up to date with `new_rows` (the rows the screen would be drawn with now), changing only what differs
@@ -316,8 +329,9 @@ func sync_footer(footer: Button) -> void:
 	if current != null:
 		_footer_slot.remove_child(current)
 		current.queue_free()
+	footer.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	footer.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	_footer_slot.add_child(footer)
-	_fit_footer.call_deferred()
 
 
 ## What a row (or button) was drawn from, as one line of text: for every control in it, its kind, name, text, greyed state,
@@ -410,72 +424,26 @@ func scroll_to_top() -> void:
 		_scroll.scroll_vertical = 0
 
 
+## The chips, right-aligned on a line of their own; they wrap onto a second line only when they do not fit the page.
 func _build_top_bar(chips: Array) -> Control:
-	# The chips are a flow row, right-aligned: they wrap onto a second line when they do not fit. At the Large text
-	# size a long chip (Funds against the limit) no longer fits beside the back control, so the chips take their own
-	# row under it; anything wider than the column would otherwise widen the whole screen past the phone.
-	_back_slot = HBoxContainer.new()
-	_back_slot.name = "FrameBackSlot"
 	_chips = HFlowContainer.new()
 	_chips.name = "FrameChips"
 	_chips.alignment = FlowContainer.ALIGNMENT_END
 	_chips.add_theme_constant_override("h_separation", int(OfficeFrameStyles.len_px(6.0)))
 	_chips.add_theme_constant_override("v_separation", int(OfficeFrameStyles.len_px(6.0)))
-	_chips.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	_chips.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	if _on_map or _has_banner:
+		_chips.custom_minimum_size.y = OfficeFrameStyles.touch_height()   # the painted place for the title is measured from under this line
 	_fill_chips(chips)
-	var large := TextScale.factor(Layout.text_size_setting, DataDB.balance) > 1.05
-	if large:
-		var stacked := VBoxContainer.new()
-		stacked.name = "FrameTopBar"
-		stacked.add_theme_constant_override("separation", int(OfficeFrameStyles.len_px(4.0)))
-		stacked.add_child(_back_slot)
-		stacked.add_child(_chips)
-		return stacked
-	var bar := HBoxContainer.new()
-	bar.name = "FrameTopBar"
-	bar.add_theme_constant_override("separation", int(OfficeFrameStyles.len_px(8.0)))
-	bar.add_child(_back_slot)
-	bar.add_child(_chips)
-	return bar
+	return _chips
 
 
 func _fill_chips(chips: Array) -> void:
+	_chips.visible = not chips.is_empty() or _chips.custom_minimum_size.y > 0.0
 	if LevelBriefingStyles.in_city(_look) and chips.size() > 1:
 		_chips.add_child(CityViews.status_pill(chips))   # one pill, as the mock-ups draw it
 		return
 	for text: Variant in chips:
 		_chips.add_child(OfficeFrameStyles.chip(_look, str(text)))
-
-
-## In a city's wide letters a long way back ("Back to the concourse") and the line of facts may not fit side by side: the facts then take
-## the row under it, as they do at the Large text size, instead of pushing the page wider than the phone.
-func _fit_top_bar() -> void:
-	var bar := _chips.get_parent() as HBoxContainer if is_instance_valid(_chips) else null
-	if bar == null or not LevelBriefingStyles.in_city(_look) or bar.get_combined_minimum_size().x <= _column_room():
-		return
-	var column := bar.get_parent()
-	_chips.reparent(column, false)
-	column.move_child(_chips, bar.get_index() + 1)
-
-
-## How wide the page's column may be: the phone less the margin at each side.
-func _column_room() -> float:
-	return get_viewport_rect().size.x - 80.0 if is_inside_tree() else INF
-
-
-## A city's wide letters again: a foot button's one line is set a little smaller when it would not fit the phone ("This level starts
-## elsewhere: the Capitol." at the Large text size).
-func _fit_footer() -> void:
-	if not is_instance_valid(_footer_slot) or not LevelBriefingStyles.in_city(_look):
-		return
-	for child: Node in _footer_slot.get_children():
-		var button := child as Button
-		if button == null or button.autowrap_mode != TextServer.AUTOWRAP_OFF:
-			continue
-		var wide := button.get_combined_minimum_size().x
-		if wide > _column_room():
-			button.add_theme_font_size_override("font_size", int(floorf(button.get_theme_font_size("font_size") * _column_room() / wide * 0.98)))
 
 
 ## How tall a banner is: its share of the screen, less at the Large text size, where the words need the room.
@@ -500,6 +468,7 @@ func _add_banner(picture_id: String) -> void:
 
 var _title_px := 0.0
 var _on_map := false
+var _has_banner := false
 
 
 func _build_title(title: String, subtitle: String) -> Control:

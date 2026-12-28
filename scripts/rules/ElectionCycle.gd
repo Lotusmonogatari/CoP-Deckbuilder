@@ -11,7 +11,7 @@ extends RefCounted
 ##   campaign      Campaign Open to the day before Election Day
 ##   election_day  Election Day itself
 ##
-## A date is a day number on WeekCalendar's scale (WeekCalendar.parse_date turns "YY.MM.DD" into one). Pure and UI-free (CLAUDE.md section 12).
+## A date is a day number on WeekCalendar's scale (WeekCalendar.parse_date turns "YYYY.MM.DD" into one). Pure and UI-free (CLAUDE.md section 12).
 
 const BUILDING := "building"
 const ANNOUNCEMENT := "announcement"

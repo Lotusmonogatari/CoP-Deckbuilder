@@ -173,7 +173,7 @@ static func _speaker_facts(speaker_id: String) -> Dictionary:
 			var party_name := PartyDisplay.party_name(opponent)
 			var party := DataDB.get_party(party_name) if not party_name.is_empty() else {}
 			var title := OpponentDisplay.title_for(opponent)
-			return {"name": str(opponent.get("name", speaker_id)), "detail": title if party_name.is_empty() else "%s · %s" % [party_name, title],
+			return {"name": str(opponent.get("name", speaker_id)), "detail": title if party_name.is_empty() or title.contains(party_name) else "%s · %s" % [party_name, title],
 				"color": PartyDisplay.color_for(party) if not party.is_empty() else null, "colleague": false}
 		"staff":
 			var staff := DataDB.get_staff(speaker_id)

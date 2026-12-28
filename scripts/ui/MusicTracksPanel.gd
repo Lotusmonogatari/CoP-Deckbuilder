@@ -48,7 +48,7 @@ func open() -> void:
 		rows.append(_group_card(look, group))
 	var frame := OfficeScreenFrame.new()
 	frame.setup({"title": Text.say("music.title"), "subtitle": "", "chips": [], "rows": rows})
-	_panel.open_frame(frame, Text.say("ui.back"))
+	_panel.open_frame(frame)
 	_refresh()
 
 

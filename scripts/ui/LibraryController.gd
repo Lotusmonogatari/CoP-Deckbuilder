@@ -70,31 +70,27 @@ func _draw() -> void:
 	var venue := RunVenues.venue_row(GameState, _venue_id)
 	var look := OfficeFrameStyles.look()
 	var rows: Array[Control] = []
-	var footer: Button = null
+	var on_back := Callable()   # Back from the Codex, the list of arenas, or a reading leads to the desk; from the desk, to the map
 	if _tab == TAB_CODEX:
 		rows = _codex_rows(look)
-		footer = Button.new()
-		footer.name = "CodexBack"
-		footer.text = Text.say("codex.back_to_desk")
-		footer.pressed.connect(_on_tab.bind(TAB_DESK))
+		on_back = _on_tab.bind(TAB_DESK)
 	else:
 		match _mode:
 			MODE_PICK:
 				rows = _pick_rows(look)
+				on_back = _on_pick_back
 			MODE_RESULT:
 				rows = _result_rows(look)
-				footer = Button.new()
-				footer.name = "DeskBack"   # with the tabs gone, the reading's way back to the desk (2026-12-07)
-				footer.text = Text.say("desk.back")
-				footer.pressed.connect(_on_pick_back)
+				on_back = _on_pick_back   # the reading's way back to the desk
 			_:
 				rows = _desk_rows(look)
 	var frame := OfficeScreenFrame.new()
 	frame.setup({
 		"title": str(venue.get("name", _venue_id)), "subtitle": UiKit.jp(venue), "chips": _chips.call(),
-		"active_tab": _tab, "rows": rows, "footer": footer,
+		"active_tab": _tab, "rows": rows,
 	})
-	_venue_panel.open_frame(frame, VenuesController.place_back())
+	frame.on_back = on_back
+	_venue_panel.open_frame(frame)
 	if _tab == TAB_CODEX and _codex_search != null:
 		_codex_search.bind([frame.body()])
 
@@ -182,13 +178,6 @@ func _pick_rows(look: Dictionary) -> Array[Control]:
 		OfficeFrameStyles.dress_card_button(button, look, true)
 		button.pressed.connect(_on_pick.bind(str(room["stage_id"]), str(room["level_id"])))
 		rows.append(button)
-	var back := Button.new()
-	back.name = "DeskBack"
-	back.custom_minimum_size = Vector2(0, OfficeFrameStyles.touch_height())
-	back.text = Text.say("desk.back")
-	OfficeFrameStyles.dress_card_button(back, look, true)
-	back.pressed.connect(_on_pick_back)
-	rows.append(back)
 	return rows
 
 
@@ -234,7 +223,7 @@ func _result_rows(look: Dictionary) -> Array[Control]:
 	var tag_label := CodexViews.ink_label(Text.say("desk.tag").to_upper(), 11.0, look["on_accent"], true, "", true)
 	tag.add_child(tag_label)
 	top.add_child(tag)
-	var spent := CodexViews.ink_label(Text.say("desk.spent", {"hours": _desk_hours(), "limit": _desk_limit()}), 12.0, look["muted"])
+	var spent := CodexViews.ink_label(Text.say("desk.spent", {"count": _desk_hours(), "limit": _desk_limit()}), 12.0, look["muted"])
 	spent.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	spent.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 	top.add_child(spent)

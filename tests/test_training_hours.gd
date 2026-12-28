@@ -89,5 +89,5 @@ func test_a_coupon_session_takes_the_tier_hours_too() -> void:
 
 
 func test_the_session_row_names_its_hours() -> void:
-	assert_eq(Text.say("rhetoric.session_one", {"tier": 1, "price": "250 XP"}), "Tier 1 session  —  250 XP  —  1 hour")
-	assert_eq(Text.say("rhetoric.session", {"tier": 2, "price": "500 XP", "hours": 2}), "Tier 2 session  —  500 XP  —  2 hours")
+	assert_eq(Text.say("rhetoric.session_one", {"tier": 1, "price": "250 XP"}), "Tier 1 session · 250 XP · 1 hour")
+	assert_eq(Text.say("rhetoric.session", {"tier": 2, "price": "500 XP", "hours": 2}), "Tier 2 session · 500 XP · 2 hours")

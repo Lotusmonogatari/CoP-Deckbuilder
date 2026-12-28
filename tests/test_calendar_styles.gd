@@ -63,7 +63,7 @@ func test_the_two_calendars_cost_what_the_workbook_says_and_can_be_switched_back
 	assert_eq(RunCalendar.calendar_date_text(GameState), "平成30年10月1日")
 	assert_eq(RunCalendar.calendar_weekday_text(GameState), "月曜日", "kanji only")
 	RunPurchases.equip_cosmetic(GameState, CosmeticPieces.CALENDAR, "")
-	assert_eq(RunCalendar.calendar_date_text(GameState), "18.10.01", "back to the plain calendar")
+	assert_eq(RunCalendar.calendar_date_text(GameState), "2018.10.01", "back to the plain calendar")
 	assert_eq(RunPurchases.buy_cosmetic_package(GameState, "CP06"), "")
 	RunPurchases.equip_cosmetic(GameState, CosmeticPieces.CALENDAR, "CP06")
 	assert_eq(RunCalendar.calendar_date_text(GameState), "2018.ウレポク.01")

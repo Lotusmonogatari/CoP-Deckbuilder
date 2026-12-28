@@ -171,7 +171,7 @@ static func find(lines: Array, line_id: String) -> Dictionary:
 	return {}
 
 
-## YY.MM.DD as a day number; -1 for a blank cell.
+## YYYY.MM.DD as a day number; -1 for a blank cell.
 static func _date(raw: Variant) -> int:
 	if raw == null or str(raw).strip_edges().is_empty():
 		return -1

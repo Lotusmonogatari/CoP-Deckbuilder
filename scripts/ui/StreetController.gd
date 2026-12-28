@@ -92,7 +92,7 @@ func _draw() -> void:
 	var title := Text.say("street.choose.title") if _mode == RunOuting.STAND else StreetViews.area_name(_area_id)
 	var frame := OfficeScreenFrame.new()
 	frame.setup({"title": Text.say("street.pack.title") if _packing else title, "subtitle": "", "chips": _chips.call(), "rows": rows, "foot": go})
-	_panel.open_frame(frame, Text.say("ui.back"))
+	_panel.open_frame(frame)
 	CampaignLook.end()
 
 
@@ -223,7 +223,7 @@ func _on_finished(record: Dictionary) -> void:
 	var frame := OfficeScreenFrame.new()
 	frame.setup({"title": str(RunStreet.site(str(record["site"]))["name"]) if record.has("site") else StreetViews.area_name(str(record["area"])), "subtitle": "",
 		"chips": _chips.call(), "rows": StreetEnd.rows(look, record)})
-	_panel.open_frame(frame, Text.say("ui.back"))
+	_panel.open_frame(frame)
 	CampaignLook.end()
 
 

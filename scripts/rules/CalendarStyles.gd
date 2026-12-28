@@ -8,7 +8,7 @@ extends RefCounted
 ## comes from data/rules.json's "calendar_eras".
 ##
 ## The styles are cosmetic packages with a "Calendar Style" piece:
-##   ""     the plain YY.MM.DD calendar (always available)
+##   ""     the plain YYYY.MM.DD calendar (always available)
 ##   "era"  Japanese era years: 平成30年10月1日, with the weekday in kanji
 ##   "ainu" 2018.イノミチュㇷ゚.01, in two levels (date and hours), no weekday
 

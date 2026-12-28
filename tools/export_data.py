@@ -166,7 +166,7 @@ SHEETS = {
             ("Ticket Item ID", "ticket_item", "str"),
             ("Zone", "zone", "str"),
             ("Active", "active", "str"),
-            ("Tickets From", "tickets_from", "str"),   # the first day the city's tickets are sold, YY.MM.DD
+            ("Tickets From", "tickets_from", "str"),   # the first day the city's tickets are sold, YYYY.MM.DD
             # The city's own look (2026-12-25, Cameron): a style in the UI Styles tab that replaces the player's while they are there, and the
             # three pictures every room in that city is held in. Blank keeps the player's own look and the usual rooms.
             ("Look", "look", "str"),
@@ -1486,7 +1486,7 @@ SHEETS = {
             # 2026-12-15 (Version C): "BI58 passed" or "BI58 failed": the event is offered only once the statute book holds that result.
             ("After Law", "after_law", "str"),
             # 2026-12-20 (Cameron): "No" or a number of repeats (blank = once for a Random event, unlimited otherwise); the dates
-            # "YY.MM.DD to YY.MM.DD" between which it can arrive; the weeks that must pass between showings.
+            # "YYYY.MM.DD to YYYY.MM.DD" between which it can arrive; the weeks that must pass between showings.
             ("Is Repeatable", "is_repeatable", "str"),
             ("Activation Duration", "activation_duration", "str"),
             ("Repeat Duration Gap", "repeat_gap_weeks", "int"),
@@ -1610,7 +1610,7 @@ SHEETS = {
         "optional": ["Protagonist", "Whip Bill", "Whip Line", "Minister", "Vote Bill", "Max Follow-Ups", "Must End By",
                      "Card", "Weight", "Weight Late", "Repeat", "Cooldown Weeks", "Phase", "Needs", "After Law"],
     },
-    # P20 (2026-11-26, Cameron): the election cycles. Banners < Campaign Open < Election Day (YY.MM.DD). Exactly one cycle may have Player Runs N,
+    # P20 (2026-11-26, Cameron): the election cycles. Banners < Campaign Open < Election Day (YYYY.MM.DD). Exactly one cycle may have Player Runs N,
     # and it is the last: the player steps aside and the run ends on its Election Day.
     # P21 phase C (2026-11-26, Cameron): which organizations each segment is made of and the suit that moves it. An organization may be in several segments.
     # Party Weekly Targets (2026-11-29, Cameron): at each week's start the party whip sets one Directive, a target opinion movement for one
@@ -2407,7 +2407,7 @@ SHEETS = {
             # 2026-12-20 (Cameron): the Topic (TPxx) a non-bill level is about, and Retired = Yes to keep a level's row but never offer it.
             ("Topic", "topic", "str"),
             ("Retired", "retired", "str"),
-            # 2026-12-24 (Cameron): "YY.MM.DD to YY.MM.DD": the level is offered only on those days (blank = always). The same cell as on Events.
+            # 2026-12-24 (Cameron): "YYYY.MM.DD to YYYY.MM.DD": the level is offered only on those days (blank = always). The same cell as on Events.
             ("Activation Duration", "activation_duration", "str"),
         ],
         "optional": ["Seasons", "Event Only (Yes/No)", "Level Purpose", "Purpose Speaker", "Location", "Travel Trips", "Protagonist", "After Law", "Visit Members", "Visit Topic", "Topic", "Retired", "Activation Duration"],
@@ -3486,7 +3486,7 @@ def check_alignment_bars(data, report):
         if ticket is None or ticket.get("travel_mode") != "region" or ticket.get("region_id") != region.get("region_id"):
             report.error(where, f"Ticket Item ID {region.get('ticket_item')!r} must be a Shop row with Travel Mode region and this Region ID")
         if region.get("tickets_from") and not _real_date(region["tickets_from"]):
-            report.error(where, f"Tickets From {region['tickets_from']!r} is not a real YY.MM.DD date")
+            report.error(where, f"Tickets From {region['tickets_from']!r} is not a real YYYY.MM.DD date")
     for item in shop.values():
         if item.get("region_id") and item["region_id"] not in regions:
             report.error(f"Shop {item.get('item_id')}", f"Region ID {item['region_id']!r} is not in the Regions tab")
@@ -3912,7 +3912,7 @@ def validate(data, report):
                 report.warn(table, f"{row.get('notice_id') or row.get('ticker_id')} names the staff role "
                             f"'{row.get('condition_target')}', which is not in the Staff tab "
                             f"({', '.join(sorted(known_roles))}), so it can never be hired")
-    # Ticker calendar gates (2026-10-27): weekday names and YY.MM.DD dates.
+    # Ticker calendar gates (2026-10-27): weekday names and YYYY.MM.DD dates.
     day_names = {"mon", "tue", "wed", "thu", "fri", "sat", "sun"}
     for row in data.get("office_ticker", []):
         tid = row.get("ticker_id")
@@ -3928,11 +3928,11 @@ def validate(data, report):
             ok = len(parts) == 3 and all(part.isdigit() for part in parts)
             if ok:
                 try:
-                    bounds.append(datetime.date(2000 + int(parts[0]), int(parts[1]), int(parts[2])))
+                    bounds.append(datetime.date(_full_year(int(parts[0])), int(parts[1]), int(parts[2])))
                 except ValueError:
                     ok = False
             if not ok:
-                report.error("office_ticker", f"{tid}'s {column} '{text}' is not a real date written YY.MM.DD")
+                report.error("office_ticker", f"{tid}'s {column} '{text}' is not a real date written YYYY.MM.DD")
         yearly = str(row.get("yearly") or "").strip().lower()
         if yearly not in ("", "yes", "no"):
             report.error("office_ticker", f"{tid}'s yearly is '{row.get('yearly')}'; use Yes, No or leave it blank")
@@ -4328,12 +4328,12 @@ def validate(data, report):
             ok_date = False
             try:
                 y, m, d = (int(x) for x in str(row.get("on_date") or "").split("."))
-                datetime.date(2000 + y, m, d)
+                datetime.date(_full_year(y), m, d)
                 ok_date = True
             except ValueError:
                 pass
             if not ok_date:
-                report.error("Events", f"{eid} is Dated but its On Date '{row.get('on_date')}' is not a real YY.MM.DD date")
+                report.error("Events", f"{eid} is Dated but its On Date '{row.get('on_date')}' is not a real YYYY.MM.DD date")
         if row.get("speaker_title"):
             wanted = str(row["speaker_title"]).strip().lower()
             titles = {t.strip().lower() for o in data.get("opponents", []) for t in str(o.get("title") or "").split(";")}
@@ -4924,19 +4924,30 @@ SCENE_FACES = ("neutral", "attacking", "gaining")
 
 
 def check_date_window(cell, where, who, report):
-    """An Activation Duration cell: two real dates, "YY.MM.DD to YY.MM.DD", the first not after the last (DateWindow.gd reads it)."""
+    """An Activation Duration cell: two real dates, "YYYY.MM.DD to YYYY.MM.DD", the first not after the last (DateWindow.gd reads it)."""
     span = [part.strip() for part in str(cell).split(" to ")]
     if len(span) != 2 or not all(_real_date(part) for part in span):
-        report.error(where, f"{who} has Activation Duration '{cell}' — expected 'YY.MM.DD to YY.MM.DD'")
-    elif [int(n) for n in span[0].split(".")] > [int(n) for n in span[1].split(".")]:
+        report.error(where, f"{who} has Activation Duration '{cell}' — expected 'YYYY.MM.DD to YYYY.MM.DD'")
+    elif _day_number(span[0]) > _day_number(span[1]):
         report.error(where, f"{who} has an Activation Duration that ends before it starts")
 
 
+def _full_year(year):
+    """2018 for 2018 and for the older two-digit 18 (dates are YYYY.MM.DD since 2026-12-28)."""
+    return year if year >= 100 else 2000 + year
+
+
+def _day_number(text):
+    """A real date's place on the calendar, so a four-digit year compares with an older two-digit one."""
+    y, m, d = (int(x) for x in str(text).split("."))
+    return datetime.date(_full_year(y), m, d).toordinal()
+
+
 def _real_date(text):
-    """True when text is a real YY.MM.DD date."""
+    """True when text is a real YYYY.MM.DD date."""
     try:
         y, m, d = (int(x) for x in str(text or "").split("."))
-        datetime.date(2000 + y, m, d)
+        datetime.date(_full_year(y), m, d)
         return True
     except ValueError:
         return False
@@ -5107,7 +5118,7 @@ def check_decision_scenes(data, report):
             report.warn(where, "A follow-up with no Delay comes due the day the earlier scene is answered")
         if not scene.get("follows") and not scene.get("after_law") and scene.get("kind") != "Random" and sid not in landings and sid not in at_extremes \
                 and not _real_date(scene.get("opens")):
-            report.error(where, f"Opens {scene.get('opens')!r} is not a real YY.MM.DD date")
+            report.error(where, f"Opens {scene.get('opens')!r} is not a real YYYY.MM.DD date")
         # P20 columns: the card, the Random draw (Weight, Weight Late, Repeat, Cooldown Weeks), the phases it may appear in and what it needs.
         if scene.get("card") not in (None, "") and scene["card"] not in SCENE_CARDS:
             report.error(where, f"Card is {scene.get('card')!r}; it must be Decision or Campaign")
@@ -5132,7 +5143,7 @@ def check_decision_scenes(data, report):
         if scene.get("kind") == "Optional":
             if not _real_date(scene.get("closes")):
                 report.error(where, f"An Optional scene needs a real Closes date; it has {scene.get('closes')!r}")
-            elif _real_date(scene.get("opens")) and str(scene.get("closes")) < str(scene.get("opens")):
+            elif _real_date(scene.get("opens")) and _day_number(scene["closes"]) < _day_number(scene["opens"]):
                 report.error(where, "Closes is before Opens")
         elif scene.get("closes"):
             report.warn(where, "Closes is only used by Optional scenes")
@@ -5244,10 +5255,8 @@ def check_decision_scenes(data, report):
 
 
 def _scene_days(by_id, root):
-    """Day of each scene in a chain if the player answers each on the day it opens (YY.MM.DD strings compare in order)."""
-    def number(text):
-        y, m, d = (int(x) for x in str(text).split("."))
-        return datetime.date(2000 + y, m, d).toordinal()
+    """Day of each scene in a chain if the player answers each on the day it opens."""
+    number = _day_number
     days = {}
     first = by_id[root]
     if not _real_date(first.get("opens")):
@@ -5339,11 +5348,10 @@ def check_whip_and_vote_scenes(data, report, by_id, roots):
         if not deadline:
             continue
         if not _real_date(deadline):
-            report.error(f"Decision Scenes {root}", f"Must End By {deadline!r} is not a real YY.MM.DD date")
+            report.error(f"Decision Scenes {root}", f"Must End By {deadline!r} is not a real YYYY.MM.DD date")
             continue
         days = _scene_days(by_id, root)
-        y, m, d = (int(x) for x in str(deadline).split("."))
-        limit = datetime.date(2000 + y, m, d).toordinal()
+        limit = _day_number(deadline)
         for sid, day in days.items():
             if by_id[sid].get("vote_bill") and day > limit:
                 report.error(f"Decision Scenes {sid}", f"is a vote on {datetime.date.fromordinal(day).strftime('%y.%m.%d')}, after {root}'s Must End By {deadline}")
@@ -5463,9 +5471,9 @@ def check_election_cycles(data, report):
         dates = []
         for column, label in (("banners_date", "Banners Date"), ("campaign_open_date", "Campaign Open Date"), ("election_day", "Election Day")):
             if not _real_date(row.get(column)):
-                report.error(where, f"{label} {row.get(column)!r} is not a real YY.MM.DD date")
+                report.error(where, f"{label} {row.get(column)!r} is not a real YYYY.MM.DD date")
             dates.append(str(row.get(column)))
-        if all(_real_date(d) for d in dates) and not (dates[0] < dates[1] < dates[2]):
+        if all(_real_date(d) for d in dates) and not (_day_number(dates[0]) < _day_number(dates[1]) < _day_number(dates[2])):
             report.error(where, "Banners Date, Campaign Open Date and Election Day must be in that order")
         if row.get("player_runs") not in ("Y", "N"):
             report.error(where, f"Player Runs is {row.get('player_runs')!r}; it must be Y or N")
@@ -5765,7 +5773,7 @@ def check_campaign_choices(data, report):
 
 
 def check_stage_events(data, report):
-    """Stage Events (2026-11-25): an ID, a Kind (event or performance), real dates (YY.MM.DD, Date From not after Date To) and a Performer that is an
+    """Stage Events (2026-11-25): an ID, a Kind (event or performance), real dates (YYYY.MM.DD, Date From not after Date To) and a Performer that is an
     Area Characters VEN ID; a DRAFT row is reported as a warning."""
     people = {str(c.get("character_id")) for c in data.get("area_characters", [])}
     for row in data.get("stage_events", []):
@@ -5778,9 +5786,9 @@ def check_stage_events(data, report):
         for field in ("date_from", "date_to"):
             if row.get(field):
                 if not _real_date(str(row[field])):
-                    report.error(where, f"{field.replace('_', ' ').title()} '{row[field]}' must be a date as YY.MM.DD")
+                    report.error(where, f"{field.replace('_', ' ').title()} '{row[field]}' must be a date as YYYY.MM.DD")
                 else:
-                    days.append(tuple(int(x) for x in str(row[field]).split(".")))
+                    days.append(_day_number(row[field]))
         if len(days) == 2 and days[0] > days[1]:
             report.error(where, "Date From is after Date To")
         if row.get("performer") and str(row["performer"]) not in people:
@@ -5936,7 +5944,7 @@ def check_overheard_line(line, where, venues, activities, area_characters, repor
 
 def check_venues(data, report):
     """Capitol venues (P16, 2026-11-23): IDs, kinds and zones; an activity names a real venue and a pool that has lines; a line's Pool,
-    Speaker (opponent, staff, visitor, a Capital Area ID, 'colleague' or blank, never a protagonist), dates (YY.MM.DD, From not after
+    Speaker (opponent, staff, visitor, a Capital Area ID, 'colleague' or blank, never a protagonist), dates (YYYY.MM.DD, From not after
     To), Seasons, After Law (BIxx passed or failed), condition and hint columns; and every hint Text row keeps its token."""
     venues = {str(v.get("venue_id")): v for v in data.get("venues", [])}
     activities = data.get("venue_activities", [])
@@ -6057,9 +6065,9 @@ def check_venues(data, report):
         for column in ("on_date", "date_from", "date_to"):
             if line.get(column):
                 if not _real_date(line[column]):
-                    report.error(where, f"{column.replace('_', ' ').title()} {line[column]!r} is not a real YY.MM.DD date")
+                    report.error(where, f"{column.replace('_', ' ').title()} {line[column]!r} is not a real YYYY.MM.DD date")
                 else:
-                    parsed[column] = str(line[column])
+                    parsed[column] = _day_number(line[column])
         if "date_from" in parsed and "date_to" in parsed and parsed["date_from"] > parsed["date_to"]:
             report.error(where, "Date From is after Date To")
         for season in line.get("seasons") or []:

@@ -43,7 +43,7 @@ static func card(look: Dictionary, activity: Dictionary, on_do: Callable, on_ope
 	var button := Button.new()
 	button.name = "Activity_" + id
 	button.custom_minimum_size = Vector2(0, OfficeFrameStyles.touch_height())
-	button.text = Text.say("venue.act_do") if why.is_empty() else why
+	button.text = _do_words(activity, LevelBriefingStyles.in_city(look)) if why.is_empty() else why
 	button.disabled = not why.is_empty()
 	OfficeFrameStyles.dress_card_button(button, look, why.is_empty())
 	if why.is_empty():
@@ -72,7 +72,16 @@ static func _beside(card: PanelContainer, column: VBoxContainer, button: Button,
 	button.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 
 
-## "2 h · 15,000円", or "" for an activity that is free.
+## The button names the activity and its price; the narrow one beside a city's card, only the price.
+static func _do_words(activity: Dictionary, narrow: bool) -> String:
+	var cost := cost_text(activity)
+	if not narrow and not cost.is_empty() and str(activity.get("name", "")).contains(cost):
+		return str(activity["name"])   # "Place 1,000円 in the saisenbako" has said it
+	var words := {"activity": str(activity.get("name", "")), "cost": cost if not cost.is_empty() else Text.say("venue.activity_free")}
+	return Text.say("venue.act_do_short", words) if narrow else Text.say("venue.act_do", words)
+
+
+## "2 hours · 15,000円", or "" for an activity that is free.
 static func cost_text(activity: Dictionary) -> String:
 	var cost := VenueRules.visit_cost(activity)
 	var parts: Array[String] = []

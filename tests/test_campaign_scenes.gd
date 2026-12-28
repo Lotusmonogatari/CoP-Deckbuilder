@@ -31,12 +31,12 @@ func _go_to(phase: String) -> bool:
 	return false
 
 
-## Puts the calendar on a date ("YY.MM.DD") by trying each week and each working day.
+## Puts the calendar on a date ("YYYY.MM.DD") by trying each week and each working day.
 func _go_to_date(label: String) -> void:
 	for week in range(1, 60):
 		for hours in [0, 8, 16, 24, 32]:
 			GameState.calendar = {"week": week, "phase": "work", "hours": hours}
-			if WeekCalendar.date_label(RunCampaign.campaign_today(GameState)) == label:
+			if RunCampaign.campaign_today(GameState) == WeekCalendar.parse_date(label):
 				return
 
 
@@ -55,7 +55,7 @@ func test_ds11_is_mandatory_on_18_11_01_and_opens_the_office() -> void:
 	assert_eq(str(scene["scene_id"]), "DS11")
 	assert_eq(str(scene["card"]), "Campaign")
 	_go_to_date("18.11.01")
-	assert_eq(WeekCalendar.date_label(RunCampaign.campaign_today(GameState)), "18.11.01")
+	assert_eq(WeekCalendar.date_label(RunCampaign.campaign_today(GameState)), "2018.11.01")
 	# The earlier dated scenes (the opening address, the CPTPP motion) are behind the player.
 	for event: Dictionary in DataDB.events:
 		if str(event.get("trigger", "")) == "Dated" and str(event["event_id"]) != "EV120":

@@ -170,7 +170,7 @@ func _build() -> void:
 	_back.text = Text.say("ui.back")
 	_back.custom_minimum_size = Vector2(0, 110)
 	_back.pressed.connect(Haptics.confirm)
-	_back.pressed.connect(close)
+	_back.pressed.connect(go_back)
 	# Parented straight away. A panel that is built and never opened (most of
 	# the Office's, most visits) used to leave these two buttons floating
 	# outside the tree, and nothing ever freed them: about 6 objects and
@@ -235,7 +235,7 @@ func open(heading: String, rows: Array[Control], confirm_text: String = "",
 ## Opens it as an Office screen on the shared frame (P13, 2026-11-20). The frame takes the whole panel, and this
 ## panel's own Back button moves into its top bar as the "‹ Office" control, so Back, the escape key and the way
 ## out are exactly what they were. Opening anything else with `open` puts the plain column and Back back.
-func open_frame(frame: OfficeScreenFrame, back_text: String) -> void:
+func open_frame(frame: OfficeScreenFrame) -> void:
 	_build()
 	# Drawn again while it is on screen, as the same screen (same title and tab): the player keeps their place instead of being thrown
 	# to the top (a tester's report, 2026-11-29). A screen opened afresh, or on another tab, starts at the top.
@@ -254,8 +254,7 @@ func open_frame(frame: OfficeScreenFrame, back_text: String) -> void:
 	theme = null
 	add_child(frame)
 	frame.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	frame.attach_back(_back, back_text)
-	_back.visible = show_back
+	frame.attach_back(_back, show_back)
 	_frame = frame
 	show()
 	if keep_scroll > 0:
@@ -383,6 +382,14 @@ func _on_confirmed() -> void:
 	confirmed.emit()
 
 
+## What Back does: a page with a step inside it goes back that step, any other closes.
+func go_back() -> void:
+	if visible and _frame != null and _frame.on_back.is_valid():
+		_frame.on_back.call()
+		return
+	close()
+
+
 func close() -> void:
 	if not visible:
 		return
@@ -444,7 +451,7 @@ func _input(event: InputEvent) -> void:
 				return
 
 	if event.is_action_pressed("ui_cancel"):
-		close()
+		go_back()
 		get_viewport().set_input_as_handled()
 		return
 

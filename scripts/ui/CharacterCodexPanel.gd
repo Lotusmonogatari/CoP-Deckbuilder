@@ -44,7 +44,7 @@ func open() -> void:
 		rows.append(card)
 	var frame := OfficeScreenFrame.new()
 	frame.setup({"title": Text.say("office.characters"), "subtitle": "", "chips": [], "rows": rows})
-	_list.open_frame(frame, Text.say("ui.back"))
+	_list.open_frame(frame)
 	search.bind(grids)
 
 

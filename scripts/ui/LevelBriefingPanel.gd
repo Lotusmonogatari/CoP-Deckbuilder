@@ -43,7 +43,9 @@ func open_brief(view: Dictionary) -> void:
 	top.add_theme_constant_override("margin_left", 40)
 	top.add_theme_constant_override("margin_right", 40)
 	top.add_theme_constant_override("margin_top", 24)
-	top.add_child(LevelBriefingView.top_bar(view, look, close))
+	var line := LevelBriefingView.top_bar(view, look)
+	if line != null:
+		top.add_child(line)
 	_root.add_child(top)
 	if banner > 0.0:
 		var gap := Control.new()

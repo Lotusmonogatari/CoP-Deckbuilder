@@ -118,7 +118,7 @@ func test_resign_is_not_on_the_administration_screen() -> void:
 	add_child_autofree(overlay)
 	var frame := OfficeScreenFrame.new()
 	frame.setup({"title": "Administration", "rows": AdministrationView.cards(AdministrationModel.build(_actions()))})
-	overlay.open_frame(frame, "‹ Office")
+	overlay.open_frame(frame)
 	for node: Node in overlay.find_children("*", "", true, false):
 		assert_false(str(node.name).to_lower().contains("resign"), str(node.name) + " is not a Resign control")
 
@@ -128,7 +128,7 @@ func test_a_tap_on_a_row_runs_its_action_and_the_chip_shows_the_value() -> void:
 	add_child_autofree(overlay)
 	var frame := OfficeScreenFrame.new()
 	frame.setup({"title": "Administration", "rows": AdministrationView.cards(AdministrationModel.build(_actions()))})
-	overlay.open_frame(frame, "‹ Office")
+	overlay.open_frame(frame)
 	var button := overlay.find_child("HowToPlayButton", true, false) as Button
 	assert_not_null(button)
 	assert_eq((button.find_child("RowValue", true, false) as Label).text, Text.say("admin.chip_open"))
@@ -144,7 +144,7 @@ func test_a_value_chip_never_wraps() -> void:
 	add_child_autofree(overlay)
 	var frame := OfficeScreenFrame.new()
 	frame.setup({"title": "Administration", "rows": AdministrationView.cards(AdministrationModel.build(_actions()))})
-	overlay.open_frame(frame, "‹ Office")
+	overlay.open_frame(frame)
 	for chip: Node in overlay.find_children("RowValue", "Label", true, false):
 		assert_eq((chip as Label).autowrap_mode, TextServer.AUTOWRAP_OFF, "a value chip stays on one line")
 
@@ -156,7 +156,7 @@ func test_the_pressure_box_has_one_button_and_the_tier_in_force() -> void:
 	add_child_autofree(overlay)
 	var frame := OfficeScreenFrame.new()
 	frame.setup({"title": "Administration", "rows": AdministrationView.cards(model)})
-	overlay.open_frame(frame, "‹ Office")
+	overlay.open_frame(frame)
 	var box := overlay.find_child("AdminPressure", true, false)
 	assert_not_null(box)
 	assert_eq(box.find_children("*", "Button", true, false).size(), 1, "one button in the Political Pressure box")

@@ -109,7 +109,7 @@ The dues limit (`dues_limit_cap_percent` of the Funds cap: 90,000円 at the star
 
 Balance and Rules rows whose key is named in no catalog row's Amount, Caps, Inputs, Source or Difficulty (a warning, not a failure). 81 presentation levers (images, scrolling, cue timing, colours and the like) are left out of this list.
 
-484 levers in 103 groups (by the first word of the key):
+485 levers in 103 groups (by the first word of the key):
 
 - **accusation** (1): `accusation_triggers`
 - **amendment** (4): `amendment_carried_organization_move`, `amendment_law_effect`, `amendment_reaction`, `amendment_tabled_organization_move`
@@ -197,7 +197,7 @@ Balance and Rules rows whose key is named in no catalog row's Amount, Caps, Inpu
 - **street** (31): `street_area_gain_divisor`, `street_area_gain_max`, `street_area_gain_min`, `street_awareness_max`, `street_dear_gift_yen`, `street_grade_medium`, `street_grade_strong`, `street_grade_weak`, `street_heard_per_awareness`, `street_load_gifts_on_foot`, `street_load_gifts_per_fundraiser`, `street_load_gifts_per_tier`, `street_load_kinds_on_foot`, `street_load_posters_on_foot`, `street_load_posters_per_tier`, `street_load_tissues_on_foot`, `street_load_tissues_per_tier`, `street_offpeak_percent`, `street_offseason_max`, `street_offseason_warmth`, `street_organizer_orgs_per_rank`, `street_poster_disliked_below`, `street_poster_liked_from`, `street_questions_remembered`, `street_standing_cap`, `street_walker_percent`, `street_warmers_cold`, `street_warmers_mild`, `street_warmth_disliked`, `street_warmth_fine`, `street_warmth_liked`
 - **supermajority** (1): `supermajority_percent_of_house`
 - **talk** (2): `talk_bills_per_day`, `talk_topics_per_day`
-- **text** (2): `text_fit_minimum_font_size`, `text_size_smallest`
+- **text** (3): `text_fit_minimum_font_size`, `text_size_office_box`, `text_size_smallest`
 - **topic** (1): `topic_opposing_draw_percent`
 - **trade** (19): `trade_ally_cost`, `trade_cost_donation`, `trade_cost_help`, `trade_cost_party_favor`, `trade_cost_sentiment`, `trade_favor_no_deal_seats`, `trade_favor_refuse_seats`, `trade_flagship_no_deal_seats`, `trade_flagship_refuse_seats`, `trade_help_seats`, `trade_leverage_asked_bonus`, `trade_leverage_other_bonus`, `trade_leverage_standing_percent`, `trade_medium_points`, `trade_party_favor`, `trade_patron_cost`, `trade_sentiment_standing`, `trade_strong_points`, `trade_weak_points`
 - **training** (1): `training_coupon_item`

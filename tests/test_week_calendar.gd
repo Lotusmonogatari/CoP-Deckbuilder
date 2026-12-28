@@ -6,14 +6,14 @@ var _cfg := WeekCalendar.settings({})
 
 
 func test_the_run_starts_on_monday_the_first_of_october_2018() -> void:
-	assert_eq(WeekCalendar.date_text(WeekCalendar.fresh(), _cfg), "18.10.01")
+	assert_eq(WeekCalendar.date_text(WeekCalendar.fresh(), _cfg), "2018.10.01")
 
 
 func test_hours_pool_across_the_work_week() -> void:
 	var state := WeekCalendar.advance(WeekCalendar.fresh(), 10, _cfg)
 	assert_eq(WeekCalendar.day_index(state, _cfg), 1, "10 hours reaches Tuesday")
 	assert_eq(WeekCalendar.hours_left_today(state, _cfg), 6)
-	assert_eq(WeekCalendar.date_text(state, _cfg), "18.10.02")
+	assert_eq(WeekCalendar.date_text(state, _cfg), "2018.10.02")
 
 
 func test_a_stage_that_runs_past_a_day_spills_into_the_next() -> void:
@@ -28,7 +28,7 @@ func test_hours_past_the_work_week_are_lost() -> void:
 	assert_eq(int(state["hours"]), 40)
 	assert_true(WeekCalendar.is_full(state, _cfg))
 	assert_eq(WeekCalendar.hours_left_today(state, _cfg), 0)
-	assert_eq(WeekCalendar.date_text(state, _cfg), "18.10.05", "stays on Friday")
+	assert_eq(WeekCalendar.date_text(state, _cfg), "2018.10.05", "stays on Friday")
 
 
 func test_the_week_can_be_ended_early_only_on_friday() -> void:
@@ -46,14 +46,14 @@ func test_ending_the_work_week_starts_the_weekend_and_reports_skipped_hours() ->
 	assert_eq(int(moved["skipped"]), 6)
 	var weekend: Dictionary = moved["state"]
 	assert_eq(str(weekend["phase"]), WeekCalendar.WEEKEND)
-	assert_eq(WeekCalendar.date_text(weekend, _cfg), "18.10.06", "Saturday")
+	assert_eq(WeekCalendar.date_text(weekend, _cfg), "2018.10.06", "Saturday")
 	assert_eq(WeekCalendar.hours_left_today(weekend, _cfg), 4)
 
 
 func test_sunday_is_the_second_weekend_day() -> void:
 	var weekend: Dictionary = WeekCalendar.end_work_week(WeekCalendar.fresh(), _cfg)["state"]
 	weekend = WeekCalendar.advance(weekend, 5, _cfg)
-	assert_eq(WeekCalendar.date_text(weekend, _cfg), "18.10.07")
+	assert_eq(WeekCalendar.date_text(weekend, _cfg), "2018.10.07")
 	assert_eq(WeekCalendar.hours_left_today(weekend, _cfg), 3)
 
 
@@ -61,7 +61,7 @@ func test_going_home_starts_next_monday() -> void:
 	var weekend: Dictionary = WeekCalendar.end_work_week(WeekCalendar.fresh(), _cfg)["state"]
 	var moved := WeekCalendar.go_home(weekend, _cfg)
 	assert_eq(int(moved["skipped"]), 8, "an unplayed weekend still passes")
-	assert_eq(WeekCalendar.date_text(moved["state"], _cfg), "18.10.08")
+	assert_eq(WeekCalendar.date_text(moved["state"], _cfg), "2018.10.08")
 	assert_eq(str((moved["state"] as Dictionary)["phase"]), WeekCalendar.WORK)
 
 
@@ -89,7 +89,7 @@ func test_weekdays_take_only_levels_that_end_within_the_week() -> void:
 func test_a_year_boundary_rolls_the_date_over() -> void:
 	var cfg := WeekCalendar.settings({"calendar_start_year": 2018, "calendar_start_month": 12, "calendar_start_day": 31})
 	var state := WeekCalendar.advance(WeekCalendar.fresh(), 8, cfg)
-	assert_eq(WeekCalendar.date_text(state, cfg), "19.01.01")
+	assert_eq(WeekCalendar.date_text(state, cfg), "2019.01.01")
 
 
 func test_a_save_without_a_calendar_starts_a_fresh_week() -> void:
@@ -126,5 +126,6 @@ func test_exactly_one_hour_is_written_in_the_singular() -> void:
 func test_ymd_dates_parse_the_way_the_square_writes_them() -> void:
 	var start := WeekCalendar.today_number(WeekCalendar.fresh(), _cfg)
 	assert_eq(WeekCalendar.parse_date("18.10.01"), start)
+	assert_eq(WeekCalendar.parse_date("2018.10.01"), start, "four digits, the standard since 2026-12-28; two are still read")
 	assert_eq(WeekCalendar.parse_date("18.10.32"), -1)
 	assert_eq(WeekCalendar.parse_date("nonsense"), -1)

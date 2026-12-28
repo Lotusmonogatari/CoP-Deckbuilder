@@ -142,7 +142,7 @@ func _refresh_paperwork() -> void:
 		return
 	var why := RunVenues.activity_refusal(GameState, str(activity["activity_id"]))
 	_paperwork_button.disabled = not why.is_empty()
-	_paperwork_button.text = Text.say("paperwork.button", {"hours": int(VenueRules.visit_cost(activity)["hours"])})
+	_paperwork_button.text = Text.say("paperwork.button", {"count": int(VenueRules.visit_cost(activity)["hours"])})
 	_paperwork_button.tooltip_text = why
 
 
@@ -170,7 +170,7 @@ func _open_choice_frame(venue_id: String, rows: Array[Control]) -> void:
 	var venue := RunVenues.venue_row(GameState, venue_id)
 	var frame := OfficeScreenFrame.new()
 	frame.setup({"title": str(venue.get("name", venue_id)), "subtitle": UiKit.jp(venue), "chips": _chips(), "rows": rows})
-	_venue_panel.open_frame(frame, place_back())
+	_venue_panel.open_frame(frame)
 
 
 func _on_meal(meal_id: String, venue_id: String, seat_id: String) -> void:
@@ -256,7 +256,7 @@ func show_map() -> void:
 		rows.append(_venue_card(look, venue))
 	var frame := OfficeScreenFrame.new()
 	frame.setup({"title": Text.say("venue.map_title"), "subtitle": Text.say("venue.map_subtitle_jp"), "chips": _chips(), "rows": rows})
-	_map_panel.open_frame(frame, Text.say("ui.back_office"))
+	_map_panel.open_frame(frame)
 
 
 ## The city map (2026-12-25): where a visit is lived from. It is there from landing to the flight home, whatever hours are left; its way back
@@ -268,7 +268,7 @@ func _show_city_map() -> void:
 		"rows": CityViews.map_rows(region, RunVenues.venues_here(GameState), _go_to),
 		"foot": CityViews.map_foot(func() -> void: (_trip_hooks["levels"] as Callable).call(), func() -> void: (_trip_hooks["fly_home"] as Callable).call())})
 	frame.set_meta("bars", _bars_now())
-	_map_panel.open_frame(frame, Text.say("ui.back_office"))
+	_map_panel.open_frame(frame)
 
 
 ## Step out at home in a city's look (2026-12-27, Cameron): that city's cards and signs under a skyline of Sapporo drawn its way. The places are
@@ -277,7 +277,7 @@ func _show_home_map() -> void:
 	var frame := OfficeScreenFrame.new()
 	frame.setup({"title": Text.say("venue.map_title"), "subtitle": Text.say("venue.map_subtitle_jp"), "title_px": UiStyle.number("shape", "map_title_px", 58.0),
 		"ground": "map", "picture": "district" if GameState.office_location == Offices.DISTRICT else "home", "chips": _chips(), "rows": CityViews.places(RunVenues.venues_here(GameState), _go_to)})
-	_map_panel.open_frame(frame, Text.say("ui.back_office"))
+	_map_panel.open_frame(frame)
 
 
 ## True for the city map: it is a page the player stands on, not a pop-up in the way of what is due.
@@ -295,21 +295,13 @@ func seat_map_under(panel: Node) -> void:
 		_office.move_child(_map_panel, panel.get_index())
 
 
-## What a page in a city adds to its frame: the place's picture across the top and a button back to the map under the thumb.
+## What a page in a city adds to its frame: the place's picture across the top.
 func _city_page(config: Dictionary, picture: String) -> Dictionary:
 	if not CityLook.active():
 		return config
 	config["banner"] = picture
 	config["title_px"] = 34.0
-	var back := CityViews.foot_button("CityBackToMap", Text.say("city.back_to_map"), false)
-	back.pressed.connect(func() -> void: _venue_panel.close())
-	config["foot"] = back
 	return config
-
-
-## The words of the way back from a place: to the map, short in a city's look, whose top bar holds the day and the Funds beside it.
-static func place_back() -> String:
-	return Text.say("city.map_back") if CityLook.active() else Text.say("venue.screen_back")
 
 
 func _zone_heading(zone: String) -> String:
@@ -416,7 +408,7 @@ func show_venue(venue_id: String) -> void:
 	card.name = "ActivityCard"
 	var column := card.get_node("Column") as VBoxContainer
 	var cost := VenueRules.visit_cost(activity)
-	var cost_text := Text.say("venue.activity_cost", {"hours": int(cost["hours"])}) if int(cost["hours"]) > 0 else Text.say("venue.activity_free")
+	var cost_text := Text.say("venue.activity_cost", {"count": int(cost["hours"])}) if int(cost["hours"]) > 0 else Text.say("venue.activity_free")
 	var why := RunVenues.venue_visit_refusal(GameState, venue_id)
 	var button := Button.new()
 	button.name = "Activity_" + venue_id
@@ -440,7 +432,7 @@ func show_venue(venue_id: String) -> void:
 		picture.free()
 	var frame := OfficeScreenFrame.new()
 	frame.setup(_city_page({"title": str(venue.get("name", venue_id)), "subtitle": UiKit.jp(venue), "chips": _chips(), "rows": rows}, _venue_picture_id(venue)))
-	_venue_panel.open_frame(frame, place_back())
+	_venue_panel.open_frame(frame)
 
 
 ## The phase banner that is due, if any (the Office asks when it opens and after the new week's report). True when one went up.
@@ -518,7 +510,7 @@ func _show_activities(venue: Dictionary) -> void:
 		rows.append(VenueActivityViews.card(look, activity, _on_do_activity, _on_activity))
 	var frame := OfficeScreenFrame.new()
 	frame.setup(_city_page({"title": str(venue.get("name", venue_id)), "subtitle": UiKit.jp(venue), "chips": _chips(), "rows": rows}, _venue_picture_id(venue)))
-	_venue_panel.open_frame(frame, place_back())
+	_venue_panel.open_frame(frame)
 
 
 ## The Stage's header: the events on today (name and blurb) and who is on stage; "Nothing is on today" when neither. Other venues add nothing.
@@ -608,7 +600,7 @@ func _show_goods(venue_id: String) -> void:
 		config["title_px"] = 34.0
 		config["subtitle"] = UiKit.jp(venue)
 	frame.setup(config)
-	_goods_panel.open_frame(frame, Text.say("ui.back"))   # keeps its scroll place when drawn again
+	_goods_panel.open_frame(frame)   # keeps its scroll place when drawn again
 
 
 func _yen_price(item: Dictionary) -> String:
@@ -779,7 +771,7 @@ func _show_station(venue: Dictionary, activity: Dictionary) -> void:
 		rows.append((_trip_hooks["flights"] as Callable).call(look, hooks, _station_mode))
 	var frame := OfficeScreenFrame.new()
 	frame.setup({"title": str(venue.get("name", venue_id)), "subtitle": UiKit.jp(venue), "chips": _chips(), "rows": rows})
-	_venue_panel.open_frame(frame, place_back())
+	_venue_panel.open_frame(frame)
 
 
 ## The tracks: the station's second picture, the rail pass or paid ticket switch and the train slider.
@@ -795,7 +787,7 @@ func _show_tracks(venue_id: String) -> void:
 		UiKit.line(Text.say("station.tracks_blurb")), StationViews.tracks_card(look, hooks)]
 	var frame := OfficeScreenFrame.new()
 	frame.setup({"title": Text.say("station.tracks_title"), "subtitle": Text.say("station.tracks_title_jp"), "chips": _chips(), "rows": rows})
-	_tracks_panel.open_frame(frame, Text.say("station.back_concourse"))
+	_tracks_panel.open_frame(frame)
 
 
 ## Every venue screen closed: the Office calls this when a trip begins, so the other office is what shows when the card fades.

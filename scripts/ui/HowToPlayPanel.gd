@@ -42,7 +42,7 @@ static func open(panel: Overlay) -> void:
 	# On the shared frame (P14b, 2026-11-20): one numbered card for each entry, the group names between them.
 	var frame := OfficeScreenFrame.new()
 	frame.setup({"title": Text.say("how_to_play.title"), "subtitle": "", "chips": [], "rows": cards(OfficeFrameStyles.look())})
-	panel.open_frame(frame, Text.say("ui.back"))
+	panel.open_frame(frame)
 
 
 ## The guide as cards: a muted heading for each group, then one card for each entry with its position in the guide.

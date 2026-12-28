@@ -23,6 +23,6 @@ func test_back_stays_one_line_after_a_card_then_the_frame_again() -> void:
 	await get_tree().process_frame
 	await get_tree().process_frame
 	var back := _back_of(office)
-	assert_eq(back.text, Text.say("ui.back_office"))
+	assert_eq(back.text, Text.say("ui.back"))
 	assert_gt(back.size.x, 100.0, "still as wide as its text after the card")
 	assert_lt(back.size.y, 200.0, "and one line tall, not stacked letter by letter")

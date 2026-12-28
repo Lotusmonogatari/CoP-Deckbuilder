@@ -122,7 +122,7 @@ func _trip(style: String) -> void:
 	_expect(button != null, where + "the rail pass's areas have the train slider")
 	if button == null:
 		return
-	_expect(button.text == "To Noheji · 7 h · Rail pass" and not button.disabled, where + "the strip says where, how long and how (%s)" % button.text)
+	_expect(button.text == Text.say("travel.button", {"place": "Noheji", "count": 7, "mode": Text.say("travel.mode_pass")}) and not button.disabled, where + "the strip says where, how long and how (%s)" % button.text)
 	_expect(button.size.y >= 100.0 and button.get_global_rect().end.x <= 1081.0, where + "it is big enough and on screen")
 	_expect(button.direction == 1, where + "from the Capitol the train is pulled to the right")
 
@@ -150,8 +150,8 @@ func _trip(style: String) -> void:
 	var panel := office.get_node("TravelPanel") as Overlay
 	var words := _texts(panel)
 	_expect(panel.visible, where + "the trip popup opens")
-	_expect(words.has("Go to Noheji: 7 h by rail pass. Free on the member's rail pass."), where + "it states the trip (%s)" % [words])
-	_expect(words.has("You will have 33 h left this week."), where + "and what is left")
+	_expect(words.has(Text.say("travel.confirm_line", {"place": "Noheji", "count": 7, "mode": Text.say("travel.mode_pass").to_lower(), "cost": Text.say("travel.cost_free")})), where + "it states the trip (%s)" % [words])
+	_expect(words.has(Text.say("travel.after_line", {"count": 33})), where + "and what is left")
 	_expect(GameState.office_location == Offices.CAPITOL and _left() == 40, where + "nothing is spent until the trip is taken")
 	var stay := _find_button(panel, "Stay here")
 	_expect(stay != null, where + "there is a way to stay")
@@ -173,7 +173,7 @@ func _trip(style: String) -> void:
 	_expect(not office.get_node("VenuePanel").visible and not office.get_node("StationTracksPanel").visible, where + "the station screens closed behind the trip")
 	_expect(_left() == 33, where + "seven hours were spent (%d left)" % _left())
 	button = await _strip_here()
-	_expect(button != null and button.text == "To the Capitol · 7 h · Rail pass", where + "the District station's strip now goes back (%s)" % [button.text if button != null else "none"])
+	_expect(button != null and button.text == Text.say("travel.button", {"place": Text.say("travel.place_capitol"), "count": 7, "mode": Text.say("travel.mode_pass")}), where + "the District station's strip now goes back (%s)" % [button.text if button != null else "none"])
 	_expect(button != null and button.direction == -1, where + "from the District office the train is pulled to the left")
 	_expect(report.text.begins_with("You are at your District office in Noheji."), where + "the Office says so (%s)" % report.text)
 	var background: Variant = office.get("_background")
@@ -192,18 +192,18 @@ func _trip(style: String) -> void:
 	# A trip that cannot be taken says why (Information Standard 2): the slider is greyed with the reason, at either station.
 	GameState.calendar = {"week": 0, "phase": WeekCalendar.WORK, "hours": 36}
 	button = await _strip_here()
-	_expect(button != null and button.disabled and button.text == "The trip takes 7 h and the week has less left.", where + "too few hours: greyed, with the reason (%s)" % [button.text if button != null else "none"])
+	_expect(button != null and button.disabled and button.text == Text.say("travel.refuse_hours", {"count": 7}), where + "too few hours: greyed, with the reason (%s)" % [button.text if button != null else "none"])
 	GameState.calendar = {"week": 0, "phase": WeekCalendar.WEEKEND, "hours": 0}
 	button = await _strip_here()
 	# 2026-12-20, Cameron: trips are allowed at the weekend (Rules: travel_at_weekend on); they spend weekend hours like any hours.
 	_expect(button != null and not button.disabled, where + "at the weekend with the hours: the slider is open (%s)" % [button.text if button != null else "none"])
 	GameState.calendar = {"week": 0, "phase": WeekCalendar.WEEKEND, "hours": 4}
 	button = await _strip_here()
-	_expect(button != null and button.disabled and button.text == "The trip takes 7 h and the week has less left.", where + "at the weekend with too few hours: greyed, with the reason (%s)" % [button.text if button != null else "none"])
+	_expect(button != null and button.disabled and button.text == Text.say("travel.refuse_hours", {"count": 7}), where + "at the weekend with too few hours: greyed, with the reason (%s)" % [button.text if button != null else "none"])
 	GameState.office_location = Offices.CAPITOL
 	GameState.calendar = {"week": 0, "phase": WeekCalendar.WORK, "hours": 36}
 	var why := await _strip_here()
-	_expect(why != null and why.disabled and why.text == "The trip takes 7 h and the week has less left.", where + "at the Capitol the slider is greyed too, and says why (%s)" % [why.text if why != null else "none"])
+	_expect(why != null and why.disabled and why.text == Text.say("travel.refuse_hours", {"count": 7}), where + "at the Capitol the slider is greyed too, and says why (%s)" % [why.text if why != null else "none"])
 	GameState.calendar = WeekCalendar.fresh()
 
 	# The drag takes the trip (the far side of the track), and back again.
@@ -253,7 +253,7 @@ func _promise(style: String) -> void:
 	office.call("_show_promises")
 	await get_tree().create_timer(0.3).timeout
 	keep = (office.get("_promises_panel") as Overlay).find_child("Keep_*", true, false) as Button
-	_expect(keep != null and keep.disabled and keep.text == "Keep it at Noheji.", where + "at the Capitol the Keep button says where to go (%s)" % [keep.text if keep != null else "none"])
+	_expect(keep != null and keep.disabled and keep.text == Text.say("promises.refuse_elsewhere", {"place": "Noheji"}), where + "at the Capitol the Keep button says where to go (%s)" % [keep.text if keep != null else "none"])
 	(office.get("_promises_panel") as Overlay).close()
 	GameState.promises = []
 	GameState.office_location = Offices.CAPITOL
@@ -285,7 +285,7 @@ func _tickets(style: String) -> void:
 	RunInventory.add_item(GameState, "SH44")
 	var standing := int(GameState.booster_standing.get("BO14", 0))
 	var strip := await _strip_here(Travel.TICKET)
-	_expect(strip != null and strip.text == "To Noheji · 7 h · Paid train ticket", where + "the strip is set to the ticket (%s)" % [strip.text if strip != null else "none"])
+	_expect(strip != null and strip.text == Text.say("travel.button", {"place": "Noheji", "count": 7, "mode": Text.say("travel.mode_ticket")}), where + "the strip is set to the ticket (%s)" % [strip.text if strip != null else "none"])
 	await _drag(strip, 0.9)
 	_expect(GameState.office_location == Offices.DISTRICT and RunInventory.item_count(GameState, "SH42") == 0, where + "the ticket was handed over")
 	_expect(int(GameState.booster_standing.get("BO14", 0)) == standing + 1, where + "and the Commuter Committee noticed (+1 since P17)")
@@ -301,7 +301,7 @@ func _tickets(style: String) -> void:
 	plane_strip.tapped.emit()
 	await get_tree().create_timer(0.3).timeout
 	var panel := office.get_node("TravelPanel") as Overlay
-	_expect(_texts(panel).has("Go to the Capitol: 2 h by plane ticket. Uses one plane ticket."), where + "the plane's confirm (%s)" % [_texts(panel)])
+	_expect(_texts(panel).has(Text.say("travel.confirm_line", {"place": Text.say("travel.place_capitol"), "count": 2, "mode": Text.say("travel.mode_plane").to_lower(), "cost": Text.say("travel.cost_ticket", {"mode": Text.say("travel.mode_plane").to_lower()})})), where + "the plane's confirm (%s)" % [_texts(panel)])
 	var go := _find_button(panel, Text.say("travel.confirm_go"))
 	go.pressed.emit()
 	await get_tree().create_timer(0.4).timeout

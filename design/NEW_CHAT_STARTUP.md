@@ -42,7 +42,7 @@ Working papers (finished plans, specs, reports) are in `design/proposals/`, `des
 - No sentence lives in a script and no design number lives in a script (workbook Text and Balance tabs; `tests/test_balance_keys.gd` enforces the second).
 - Rules code (`scripts/rules/`) is pure, with no UI or scene access. Every rules bug fix gets a test.
 - Commits: small, plain-English messages, ending with the `Co-Authored-By:` and `Claude-Session:` lines the session reminder gives. Do not open pull requests unless asked.
-- Dates are YY.MM.DD everywhere. `WeekCalendar.parse_date()` is the one parser.
+- Dates are YYYY.MM.DD everywhere. `WeekCalendar.parse_date()` is the one parser.
 - Cameron may upload workbooks or art straight to `main`: `git fetch` and look at `origin/main` before editing the workbook.
 
 ## 4. Commands

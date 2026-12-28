@@ -114,8 +114,7 @@ func _lv11(style: String) -> void:
 	var back := panel.find_child("Back", true, false) as Button
 	_expect(go != null and go.text == _go_words("LV11", 6) and not go.disabled, where + "Go in · 6 hours")
 	_expect(back != null and back.size.y >= MIN_TARGET and go.size.y >= MIN_TARGET, where + "Back and Go in are 44 pt or more tall")
-	var link := panel.find_child("BackLink", true, false) as Button
-	_expect(link != null and link.size.y >= MIN_TARGET, where + "the Levels link is 44 pt or more tall")
+	_expect(panel.find_children("Back*", "Button", true, false).size() == 1, where + "one way back, not two")
 
 	# Only the middle scrolls: the back row and the bottom bar do not move.
 	var scroll := panel.find_child("Scroll", true, false) as ScrollContainer
@@ -148,7 +147,7 @@ func _mixed_level(style: String) -> void:
 	GameState.inventory = held
 	var level := DataDB.get_level("LV05")
 	var texts := _labels(panel)
-	_expect(texts.has("Includes 14 h of travel by rail pass"), where + "the travel line (%s)" % [texts])
+	_expect(texts.has(Text.say("briefing.travel_included", {"count": 14, "mode": Text.say("travel.mode_pass").to_lower()})), where + "the travel line (%s)" % [texts])
 	_expect(panel.find_child("TravelIncluded", true, false) != null, where + "named TravelIncluded")
 	_expect(texts.has("Capitol"), where + "the badge says where it starts")
 	var go := panel.find_child("Confirm", true, false) as Button

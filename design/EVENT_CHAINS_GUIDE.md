@@ -72,7 +72,7 @@ Out of scope until Cameron decides: levels started or unlocked by a chain (the l
 | # | Question | Answer |
 |---|---|---|
 | D1 | Any real-world post, party position or Yezo canon assumed? (List for Cameron.) | |
-| D2 | Voice: dry and observational, no machinery words, American spelling, dates YY.MM.DD? | |
+| D2 | Voice: dry and observational, no machinery words, American spelling, dates YYYY.MM.DD? | |
 | D3 | Does it start a level or touch Rumor!/Scandal!? (If yes, stop and ask.) | |
 | D4 | Do text keys, place tokens and organization IDs resolve? Image IDs exist or fall back? | |
 | D5 | Which tests apply (`python3 tools/export_data.py`, then `tools/content_tests.sh`)? | |

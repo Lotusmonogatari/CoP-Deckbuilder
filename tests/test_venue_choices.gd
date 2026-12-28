@@ -265,7 +265,7 @@ func test_with_no_hours_left_step_out_and_paperwork_are_greyed_and_keep_their_pl
 	for button: Button in [step, paperwork]:
 		assert_true(button.disabled, "%s is greyed" % button.name)
 	assert_eq(step.text, Text.say("venue.step_out"), "Step out keeps its plain label")
-	assert_eq(paperwork.text, Text.say("paperwork.button", {"hours": 1}), "Paperwork keeps its plain label")
+	assert_eq(paperwork.text, Text.say("paperwork.button", {"count": 1}), "Paperwork keeps its plain label")
 	assert_false(step.tooltip_text.is_empty(), "the reason is still there as a tooltip")
 
 
@@ -277,8 +277,8 @@ func test_the_paperwork_button_shares_a_row_with_step_out_and_asks_before_it_doe
 	var button := office.find_child("PaperworkButton", true, false) as Button
 	assert_not_null(button)
 	assert_eq(button.get_parent(), (office.find_child("StepOutButton", true, false) as Button).get_parent(), "beside Step out")
-	assert_eq(button.text, Text.say("paperwork.button", {"hours": 1}), "the words come from the workbook")
-	assert_true(button.text.contains("\u00a0h"), "the hour mark is glued to its number, so the h never hangs alone on a line")
+	assert_eq(button.text, Text.say("paperwork.button", {"count": 1}), "the words come from the workbook")
+	assert_true(button.text.contains("\u00a0h"), "the hours are glued to their number, so the word never hangs alone on a line")
 	button.pressed.emit()
 	await get_tree().process_frame
 	var card := office.get_node("PaperworkPanel") as Overlay

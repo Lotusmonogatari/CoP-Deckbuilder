@@ -55,8 +55,7 @@ static func coming() -> Array:
 		if tag != Offices.normalize(GameState.office_location) and tag != Offices.EITHER:
 			line = Text.say("event.decision_moves_you", {"place": TravelText.place_name(tag)})
 		out.append({"event_id": str(event.get("event_id", "")), "title": str(event.get("title", "")),
-			"meta": Text.say("event.coming_meta", {"day": _weekday(when), "office": TravelText.level_badge(RunEvents.event_office(GameState, event)),
-				"hours": RunEvents.event_hours_text(GameState, event)}),
+			"meta": coming_meta(_weekday(when), RunEvents.event_office(GameState, event), RunEvents.event_hours_text(GameState, event)),
 			"flavor": _story(event), "moves": line})
 	# Follow-up scenes whose earlier scene is answered and whose Delay is still running (Decision! scenes, phase 2).
 	for scene: Dictionary in DecisionScenes.upcoming_follow_ups(RunTrips.scenes_in_reach(GameState), GameState.decision_log, today, Levers.whole("events_coming_up_days")):
@@ -65,8 +64,7 @@ static func coming() -> Array:
 			continue
 		var tag := RunEvents.event_office(GameState, event)
 		out.append({"event_id": str(event.get("event_id", "")), "title": str(event.get("title", "")),
-			"meta": Text.say("event.coming_meta", {"day": _weekday(DecisionScenes.due_day(scene, GameState.decision_log)),
-				"office": TravelText.level_badge(tag), "hours": RunEvents.event_hours_text(GameState, event)}),
+			"meta": coming_meta(_weekday(DecisionScenes.due_day(scene, GameState.decision_log)), tag, RunEvents.event_hours_text(GameState, event)),
 			"flavor": _story(event),
 			"moves": Text.say("event.decision_moves_you", {"place": TravelText.place_name(tag)}) \
 				if tag != Offices.normalize(GameState.office_location) and tag != Offices.EITHER else ""})
@@ -96,8 +94,12 @@ static func pop_meta(event: Dictionary) -> String:
 		var dated := WeekCalendar.parse_date(str(event.get("on_date", "")))
 		if dated >= 0:
 			day = dated
-	return Text.say("event.coming_meta", {"day": _weekday(day), "office": TravelText.level_badge(RunEvents.event_office(GameState, event)),
-		"hours": RunEvents.event_hours_text(GameState, event)})
+	return coming_meta(_weekday(day), RunEvents.event_office(GameState, event), RunEvents.event_hours_text(GameState, event))
+
+
+## "Monday · Capitol · 2 hours"; `hours` is words already, since some events take a range ("1 to 3").
+static func coming_meta(day: String, office: String, hours: String) -> String:
+	return Text.say("event.coming_meta", {"day": day, "office": TravelText.level_badge(office), "hours": hours, "count": 1 if hours == "1" else 2})
 
 
 ## The weekday of a day number ("Monday"), from the calendar's own rows.

@@ -648,5 +648,6 @@
   "text_size_smallest": 32,
   "page_picture_tallest": 1200,
   "briefing_picture_shortest": 260,
+  "text_size_office_box": 28,
   "xp_tiers": {}
 }

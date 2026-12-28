@@ -1376,7 +1376,7 @@ func _show_new_week(result: Dictionary) -> void:
 	go.text = Text.say("office.new_week_go")
 	go.pressed.connect(_new_week_panel.close)
 	_new_week_panel.open_frame(NewWeekReportView.frame(result, RunStaffDay.take_staff_report(GameState),
-		RunStaffBills.take_week(GameState), go), Text.say("ui.back"))
+		RunStaffBills.take_week(GameState), go))
 
 
 # ---------------------------------------------------------------------------
@@ -1436,7 +1436,7 @@ func _show_events(tab: String) -> void:
 		"rows": rows,
 	})
 	frame.tab_chosen.connect(_show_events)
-	_events_panel.open_frame(frame, Text.say("ui.back_office"))
+	_events_panel.open_frame(frame)
 
 
 ## An Optional Decision! scene is opened from the Events screen: nothing is charged to open it, and it shows like any scene.
@@ -1626,8 +1626,8 @@ func _show_moved_card(event_id: String) -> void:
 	go.text = Text.say("event.continue")
 	go.pressed.connect(_on_moved_continue.bind(event_id))
 	var foot: Array[Control] = [go]
-	var meta := Text.say("event.coming_meta", {"day": EventsModel.weekday_name(WeekCalendar.today_number(GameState.calendar,
-		RunCalendar.calendar_config(GameState))), "office": TravelText.level_badge(GameState.office_location), "hours": 0})
+	var meta := EventsModel.coming_meta(EventsModel.weekday_name(WeekCalendar.today_number(GameState.calendar,
+		RunCalendar.calendar_config(GameState))), GameState.office_location, "0")
 	_moved_panel.open_card({"tag": Text.say("popup.tag_moved"), "tag_kind": PopupCardStyles.ALARM, "meta": meta,
 		"title": TravelText.here_line(), "body": rows, "buttons": foot, "primary": 0})
 
@@ -1728,7 +1728,7 @@ func _present_event(event_id: String, arrived: bool, keep_picture: bool = false)
 	var is_dated_or_scene := str(event.get("trigger", "")) == "Dated" or not scene.is_empty()
 	var speakers := RunScenes.event_speakers(GameState, event_id) if is_dated_or_scene or RunBrokenPromises.is_scene(event) else []
 	var stage_set := _add_event_picture(rows, picture, speakers)
-	_add_event_heading(rows, event, speakers, stage_set, is_dated_or_scene, arrived)
+	_add_event_heading(rows, event, speakers, stage_set, is_dated_or_scene)
 	rows.append(UiKit.line(RunCampaign.fill_scene_text(GameState, event_id, str(event.get("flavor", "")))))
 	_add_event_facts(rows, event_id, event, scene)
 	for choice: Dictionary in EventEngine.choices_for(DataDB.event_choices, event_id):
@@ -1781,7 +1781,7 @@ func _add_event_picture(rows: Array[Control], picture: String, speakers: Array) 
 
 ## The small line over the story: the date, a follow-up, a train or an arrival; and a scene's speakers.
 func _add_event_heading(rows: Array[Control], event: Dictionary, speakers: Array, stage_set: Control,
-		is_dated_or_scene: bool, arrived: bool) -> void:
+		is_dated_or_scene: bool) -> void:
 	if RunBrokenPromises.is_scene(event):
 		_add_event_speakers(rows, speakers, stage_set)
 	elif is_dated_or_scene:
@@ -1793,8 +1793,6 @@ func _add_event_heading(rows: Array[Control], event: Dictionary, speakers: Array
 		rows.append(UiKit.line(Text.say("event.heading_followup"), "SmallLabel"))
 	elif str(event.get("trigger", "")) == "Train":
 		rows.append(UiKit.line(Text.say("event.heading_train"), "SmallLabel"))
-	elif arrived:
-		rows.append(UiKit.line(Text.say("event.heading_arrives"), "SmallLabel"))
 
 
 ## The speakers' figures, on the picture when there is one, and a line naming each.
@@ -1950,7 +1948,7 @@ func _on_event_delegate(event_id: String, letter: String) -> void:
 		rows.append(StaffRosterView.who_goes_card(look, candidate, button))
 	var frame := OfficeScreenFrame.new()
 	frame.setup({"title": Text.say("event.delegate_title"), "rows": rows})
-	_delegate_panel.open_frame(frame, Text.say("ui.back"))
+	_delegate_panel.open_frame(frame)
 
 
 func _on_delegate_picked(event_id: String, letter: String, staff_id: String) -> void:
@@ -2335,7 +2333,7 @@ func _show_management_tab(tab: String) -> void:
 		"footer": footer,
 	})
 	frame.tab_chosen.connect(_on_management_tab)
-	_management_panel.open_frame(frame, Text.say("ui.back_office"))
+	_management_panel.open_frame(frame)
 
 
 ## The organizations, and where the player stands with each.
@@ -2511,7 +2509,7 @@ func _show_speech_coach_page() -> void:
 			Text.say("office.deck_count", {"count": GameState.deck.size(), "size": RunInventory.deck_size(GameState)})],
 		"rows": rows,
 	})
-	_management_panel.open_frame(frame, Text.say("ui.back_office"))
+	_management_panel.open_frame(frame)
 
 
 ## The Rhetoric Training tab: the blurb, then one card for each training session. (XP and Funds are chips now.)
@@ -2792,7 +2790,7 @@ func _show_new_game(first_run: bool) -> void:
 	ConversationStyles.dress_button(play, look, true)
 	var frame := OfficeScreenFrame.new()
 	frame.setup({"title": Text.say("new_game.title"), "subtitle": "", "chips": [], "rows": rows, "footer": play})
-	_new_game_panel.open_frame(frame, Text.say("ui.back"))
+	_new_game_panel.open_frame(frame)
 	if first_run and not _new_game_panel.closed.is_connected(_on_first_run_closed):
 		_new_game_panel.closed.connect(_on_first_run_closed)
 	if not first_run and not _new_game_panel.closed.is_connected(_on_new_game_dismissed):
@@ -3168,7 +3166,7 @@ func _show_party_detail(party_id: String) -> void:
 		"chips": [],
 		"rows": rows,
 	})
-	_party_detail_panel.open_frame(frame, Text.say("ui.back"))
+	_party_detail_panel.open_frame(frame)
 	# Panels draw in the order they were added, and the Parties page was just moved to the front by its menu: put this above it.
 	move_child(_party_detail_panel, get_child_count() - 1)
 
@@ -3305,7 +3303,7 @@ func _show_international(tab: String = "all") -> void:
 		"rows": InternationalView.overview_cards(look, _show_international) if tab == "all" else InternationalView.detail_cards(look, tab, _trips.flights_card.bind(InternationalModel.region_of(tab))),
 	})
 	frame.tab_chosen.connect(_show_international)
-	_reputation_menu.open_frame(frame, Text.say("ui.back_office"))
+	_reputation_menu.open_frame(frame)
 
 
 ## The Upkeep tab's buttons (P21 phase A): each buys, then draws the tab again.
@@ -3598,7 +3596,7 @@ func _show_reputation(tab: String) -> void:
 		"rows": rows,
 	})
 	frame.tab_chosen.connect(_show_reputation)
-	_reputation_menu.open_frame(frame, Text.say("ui.back_office"))
+	_reputation_menu.open_frame(frame)
 
 
 ## Campaign Pressure can be raised during a run, never lowered.
@@ -3652,7 +3650,7 @@ func _show_administration_menu() -> void:
 		"chips": [Text.say("save.saved")],
 		"rows": AdministrationView.cards(AdministrationModel.build(actions)),
 	})
-	_administration_menu.open_frame(frame, Text.say("ui.back_office"))
+	_administration_menu.open_frame(frame)
 
 
 ## Runs `opener` (which opens `panel`) and then brings `panel` to the front. Panels are drawn in the order they were
@@ -3769,7 +3767,7 @@ func _show_cosmetics() -> void:
 		"chips": [Text.say("office.funds", {"count": int(GameState.meta.get("Funds", 0))}), Text.say("office.xp", {"count": GameState.xp})],
 		"rows": rows,
 	})
-	_cosmetics_panel.open_frame(frame, Text.say("ui.back_office"))
+	_cosmetics_panel.open_frame(frame)
 
 
 ## An option button of a card: outlined in the card's ink; the equipped one (disabled, with its name and "Equipped") is filled.
@@ -3977,7 +3975,7 @@ func _show_marketplace() -> void:
 	frame.scrolled.connect(_on_market_scrolled)
 	if _market_tab != STYLES_TAB:
 		_market_search.bind([frame.body()])
-	_inventory_panel.open_frame(frame, Text.say("ui.back_office"))
+	_inventory_panel.open_frame(frame)
 	_market_drawn_tab = _market_tab
 	frame.restore_scroll(keep_scroll)
 
@@ -4750,7 +4748,7 @@ func _show_staff_profile(staff_id: String) -> void:
 		"chips": [Text.say("office.funds", {"count": funds})],
 		"rows": rows,
 	})
-	_staff_profile_panel.open_frame(frame, Text.say("ui.back"))
+	_staff_profile_panel.open_frame(frame)
 	# Above the candidates pop-up or the management screen it was opened from.
 	move_child(_staff_profile_panel, get_child_count() - 1)
 
@@ -4966,7 +4964,7 @@ func _show_staff_assignments() -> void:
 		"rows": rows,
 		"footer": confirm,
 	})
-	_assignments_panel.open_frame(frame, Text.say("ui.back_office"))
+	_assignments_panel.open_frame(frame)
 
 
 ## A frame screen drawn again where it stands (Cameron, 2026-11-29: true in-place updates, as the Market does). When `panel` is
@@ -5325,7 +5323,7 @@ func _show_travel_page() -> void:
 		"chips": EventsModel.chips(),
 		"rows": rows,
 	})
-	_travel_page_panel.open_frame(frame, Text.say("ui.back_office"))
+	_travel_page_panel.open_frame(frame)
 
 
 func _on_travel_confirmed() -> void:
@@ -5459,7 +5457,7 @@ func _show_levels() -> void:
 		var frame := OfficeScreenFrame.new()
 		frame.setup({"title": Text.say("city.levels_title", {"city": str(RunTrips.region_here(GameState).get("city", ""))}) if CityLook.abroad() else Text.say("office.levels_title"),
 			"title_px": 32.0, "chips": CityViews.status_chips(), "rows": rows})
-		_levels_panel.open_frame(frame, Text.say("city.map_back") if _venues.map_is_open() else Text.say("ui.back_office"))
+		_levels_panel.open_frame(frame)
 	else:
 		_levels_panel.open(Text.say("office.levels_title"), rows)
 	if level_search.get_parent() != null:
@@ -5620,7 +5618,9 @@ func _open_draft(fresh: bool = false) -> void:
 		"rows": rows,
 		"footer": go,
 	})
-	_draft_panel.open_frame(frame, Text.say("ui.back"))
+	if not _draft_org.is_empty():
+		frame.on_back = _draft_open_org.bind("")
+	_draft_panel.open_frame(frame)
 
 
 ## The draft screen's first card: the parts chosen so far.
@@ -5718,11 +5718,8 @@ func _add_draft_organizations(parts: VBoxContainer, look: Dictionary) -> void:
 		parts.add_child(_with_booster_icon(org_id, _dress_profile_button(button, look)))
 
 
-## The open organization's parts, under a button back to the list of organizations.
+## The open organization's parts; Back leads to the list of organizations.
 func _add_draft_components(parts: VBoxContainer, look: Dictionary) -> void:
-	var back := UiKit.action_button(Text.say("draft.back_to_orgs"), "", _draft_open_org.bind(""), 90.0)
-	back.name = "DraftOrgsBack"
-	parts.add_child(_dress_profile_button(back, look))
 	for component: Dictionary in DataDB.bill_components:
 		if str(component.get("owner", "")) != _draft_org:
 			continue
@@ -6053,7 +6050,7 @@ func _on_start() -> void:
 		SceneChange.to(get_tree(), StageRouting.LEVEL_INTRO_SCENE)
 
 
-## An event's typed date (YY.MM.DD in the workbook) as the calendar square shows it.
+## An event's typed date (YYYY.MM.DD in the workbook) as the calendar square shows it.
 func _event_date_label(typed: String) -> String:
 	var number := WeekCalendar.parse_date(typed)
 	return typed if number < 0 else WeekCalendar.date_label(number)

@@ -149,7 +149,7 @@ func _activities(office: Node) -> void:
 	_expect(shelves != null and not shelves.disabled, "Browse the Shelves is built now: it opens the Codex")
 	_expect(venue.find_child("DeskTab", true, false) == null and venue.find_child("CodexTab", true, false) == null, "the Library has no separate Codex tab: Browse the Shelves is the way in")
 	var card_text := _texts(venue.find_child("ActivityCard_VA14", true, false))
-	_expect(card_text.contains("Costs 2 h") and card_text.contains(Text.say("venue.effect_energy", {"delta": "+1"})) and card_text.contains("1 of 1 left today"),
+	_expect(card_text.contains(Text.say("venue.act_costs", {"list": Text.say("venue.cost_hours", {"count": 2})})) and card_text.contains(Text.say("venue.effect_energy", {"delta": "+1"})) and card_text.contains("1 of 1 left today"),
 		"the Nap says its cost, its gift and its limit before it is done (%s)" % card_text.replace("\n", " | "))
 	var hours := RunCalendar.work_hours_left(GameState)
 	(venue.find_child("Activity_VA14", true, false) as Button).pressed.emit()
@@ -176,7 +176,7 @@ func _activities(office: Node) -> void:
 	_expect(library.find_child("DeskResult", true, false) != null and library.find_child("DeskTipBox", true, false) != null, "the reading and the tip box show")
 	_expect(library.find_children("Reading_*", "", true, false).size() == 6, "all six styles are read")
 	_expect(RunCalendar.work_hours_left(GameState) == hours_before_desk - 2, "the desk took two hours")
-	await _click(library.find_child("DeskBack", true, false))   # the reading's way back to the desk
+	await _click(library.find_child("Back", true, false))   # the reading's way back to the desk
 	await get_tree().create_timer(0.3).timeout
 	var third: Dictionary = DataDB.venue_milestones.filter(func(m: Dictionary) -> bool: return str(m["activity_id"]) == "VA02")[0]
 	GameState.venue_activity_totals["VA02"] = int(third["count"]) - 1

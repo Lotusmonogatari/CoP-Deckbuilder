@@ -206,6 +206,9 @@ func setup_item_fill(item_id: String, title: String, icon_name: String, caption:
 		uses.modulate = Color(1, 1, 1, 0.8)
 		uses.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		words.add_child(uses)
+	# The one place under the least text size: at 32 the words push the picture out of its half of the square.
+	for line: Node in words.get_children():
+		(line as Label).add_theme_font_size_override("font_size", TextScale.scaled(Levers.whole("text_size_office_box"), TextScale.factor(Layout.text_size_setting, DataDB.balance)))
 
 
 func _gui_input(event: InputEvent) -> void:

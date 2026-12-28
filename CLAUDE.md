@@ -122,7 +122,7 @@ Full text and enforcement in `design/INFORMATION_STANDARDS.md`.
 3. **One idea, one name**: the terms are fixed (Constituency support, Reputation, Funds in 円, Party support, organization, backing, Aye/Nay, Legislative Work, threshold, gauntlet (an expedition abroad), arena for a card fight and meeting for the rest, gravitas for swaying votes, Staff Rank); no internal IDs, romaji or code words on screen.
 4. **No character mentions the machinery** (levels, stages, turns, energy, numbers); enforced by `test_spoken_no_game_terms.gd`.
 5. **Choices are honest**: sincere options of similar length, costs charged as promised, no option the only thoughtful one.
-6. English first, Japanese only as a muted accent beside it; American spelling; the Oxford comma; dates YY.MM.DD; thousands commas.
+6. English first, Japanese only as a muted accent beside it; American spelling; the Oxford comma; dates YYYY.MM.DD; thousands commas.
 7. The hidden clock stays hidden. Portrait, safe areas, wrapping, a text-size setting, touch-sized controls.
 8. All of Claude's writing is a **draft** for Cameron.
 9. **The character art is the hero of the scene** (Cameron, 2026-12-07): keep people unobstructed; put cards, bars and cues in the lower third, where they may cover the art only while a cue speaks. Models: Office Hours and the venue visitor screens.

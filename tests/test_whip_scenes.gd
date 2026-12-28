@@ -200,7 +200,7 @@ func test_an_optional_scene_asks_before_a_level_that_outlasts_its_window() -> vo
 	assert_true(RunCalendar.optional_decision_clash(GameState, 32).is_empty(), "32 hours end Thursday evening, the last day")
 	var clash := RunCalendar.optional_decision_clash(GameState, 33)
 	assert_false(clash.is_empty(), "one more hour runs into Friday, after the window closed")
-	assert_eq(clash["closes"], "18.10.25")
+	assert_eq(clash["closes"], "2018.10.25")
 	assert_true(str(clash["title"]).contains("Home Front"))
 
 

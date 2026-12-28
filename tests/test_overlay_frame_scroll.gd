@@ -27,12 +27,12 @@ func _scroll_of(frame: OfficeScreenFrame) -> ScrollContainer:
 
 
 func test_the_same_screen_drawn_again_keeps_its_place() -> void:
-	_panel.open_frame(_frame("Staff", "a"), "Back")
+	_panel.open_frame(_frame("Staff", "a"))
 	await get_tree().process_frame
 	await get_tree().process_frame
 	_scroll_of(_panel.current_frame()).scroll_vertical = 700
 	await get_tree().process_frame
-	_panel.open_frame(_frame("Staff", "a"), "Back")
+	_panel.open_frame(_frame("Staff", "a"))
 	await get_tree().process_frame
 	await get_tree().process_frame
 	await get_tree().process_frame
@@ -41,29 +41,29 @@ func test_the_same_screen_drawn_again_keeps_its_place() -> void:
 
 
 func test_another_tab_or_screen_starts_at_the_top() -> void:
-	_panel.open_frame(_frame("Staff", "a"), "Back")
+	_panel.open_frame(_frame("Staff", "a"))
 	await get_tree().process_frame
 	await get_tree().process_frame
 	_scroll_of(_panel.current_frame()).scroll_vertical = 700
 	await get_tree().process_frame
-	_panel.open_frame(_frame("Staff", "b"), "Back")
+	_panel.open_frame(_frame("Staff", "b"))
 	await get_tree().process_frame
 	await get_tree().process_frame
 	assert_eq(_scroll_of(_panel.current_frame()).scroll_vertical, 0, "a new tab starts at the top")
-	_panel.open_frame(_frame("Deck", "b"), "Back")
+	_panel.open_frame(_frame("Deck", "b"))
 	await get_tree().process_frame
 	await get_tree().process_frame
 	assert_eq(_scroll_of(_panel.current_frame()).scroll_vertical, 0, "another screen starts at the top")
 
 
 func test_a_screen_opened_after_the_panel_was_closed_starts_at_the_top() -> void:
-	_panel.open_frame(_frame("Staff", "a"), "Back")
+	_panel.open_frame(_frame("Staff", "a"))
 	await get_tree().process_frame
 	await get_tree().process_frame
 	_scroll_of(_panel.current_frame()).scroll_vertical = 700
 	await get_tree().process_frame
 	_panel.close()
-	_panel.open_frame(_frame("Staff", "a"), "Back")
+	_panel.open_frame(_frame("Staff", "a"))
 	await get_tree().process_frame
 	await get_tree().process_frame
 	assert_eq(_scroll_of(_panel.current_frame()).scroll_vertical, 0, "opened afresh after a close")

@@ -38,7 +38,7 @@ func test_mustering_and_campaign_polls_come_every_two_weeks() -> void:
 
 func test_a_final_poll_on_the_last_workday_before_election_day() -> void:
 	var day := CampaignPolls.final_poll_day(_d("21.12.12"))
-	assert_eq(WeekCalendar.date_label(day), "21.12.10", "21.12.12 is a Sunday: the Friday before")
+	assert_eq(WeekCalendar.date_label(day), "2021.12.10", "21.12.12 is a Sunday: the Friday before")
 	assert_true(_due("21.12.10", "21.12.06"), "even a few days after the last poll")
 	assert_false(CampaignPolls.due(day, day, _d("18.11.01"), DataDB.election_cycles), "not twice on the same day")
 	assert_false(_due("21.12.12", ""), "none on Election Day")

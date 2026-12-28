@@ -51,13 +51,11 @@ func _draw() -> void:
 	else:
 		rows.append(UiKit.line(Text.say("pledge.where", {"bill": _bill_name(_bill), "n": RunPledges.warmth_of(GameState, _bill)}), "HeaderLabel"))
 		rows.append_array(StreetViews.area_picker(look, _on_area))
-		var back := UiKit.action_button(Text.say("ui.back"), "", open, 100.0)
-		back.name = "PledgeAreaBack"
-		OfficeFrameStyles.dress_card_button(back, look, true)
-		rows.append(back)
 	var frame := OfficeScreenFrame.new()
 	frame.setup({"title": Text.say("pledge.title"), "subtitle": "", "chips": _chips.call(), "rows": rows})
-	_page.open_frame(frame, Text.say("ui.back"))
+	if not _bill.is_empty():
+		frame.on_back = open   # from the areas to the list of pledges
+	_page.open_frame(frame)
 	_office.move_child(_page, _office.get_child_count() - 1)
 	CampaignLook.end()
 

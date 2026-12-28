@@ -229,15 +229,11 @@ static func dress_back(button: Button, look: Dictionary) -> void:
 	for state: String in _BACK_COLOURS:
 		button.add_theme_color_override(state, look["on_ground"])
 	button.add_theme_font_size_override("font_size", px(LevelBriefingStyles.SIZE_BUTTON))
-	var empty: StyleBox = StyleBoxEmpty.new()
-	empty.content_margin_left = len_px(4.0)
-	empty.content_margin_right = len_px(12.0)
-	if LevelBriefingStyles.in_city(look):
-		empty = CityLook.button_box(false)   # a lit button like every other
+	var box := LevelBriefingStyles.secondary_box(look)   # the same Back as the briefing's bar
 	for state: String in _STATES:
-		button.add_theme_stylebox_override(state, empty)
-	button.alignment = HORIZONTAL_ALIGNMENT_LEFT
-	button.custom_minimum_size = Vector2(0.0, touch_height())
+		button.add_theme_stylebox_override(state, box)
+	button.alignment = HORIZONTAL_ALIGNMENT_CENTER
+	button.custom_minimum_size = Vector2(len_px(96.0), touch_height())
 	button.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
 	# One line, whatever the Back button did before: a pop-up card wraps the buttons it borrows, and a wrapping Back shrinks to one letter
 	# wide and tall (a tester's report, 2026-11-24: the Marketplace's "‹ Office" disappeared after an event result over it).

@@ -141,7 +141,7 @@ func _draw_last_call() -> void:
 		rows.append(more)
 	var frame := OfficeScreenFrame.new()
 	frame.setup({"title": Text.say("lastcall.title"), "subtitle": "", "chips": _chips.call(), "rows": rows})
-	_page.open_frame(frame, Text.say("ui.back"))
+	_page.open_frame(frame)
 	_office.move_child(_page, _office.get_child_count() - 1)
 	CampaignLook.end()
 

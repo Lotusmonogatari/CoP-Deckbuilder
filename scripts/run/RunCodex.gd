@@ -89,10 +89,9 @@ static func room_file_days_left(gs: Node, stage_id: String) -> int:
 	return 0
 
 
-## A day number as the plain date, "YY.MM.DD".
-static func day_date_text(gs: Node, day: int) -> String:
-	var date := WeekCalendar.civil_from_days(day)
-	return "%02d.%02d.%02d" % [int(date[0]) % 100, int(date[1]), int(date[2])]
+## A day number as the plain date, "YYYY.MM.DD".
+static func day_date_text(_gs: Node, day: int) -> String:
+	return WeekCalendar.date_label(day)
 
 
 ## Reading a Room file clears its NEW mark (it never pays XP: it is a receipt for the reference desk's hours).

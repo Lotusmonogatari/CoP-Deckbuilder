@@ -23,54 +23,18 @@ const ORG_ICON := 46.0
 
 # --- the fixed pieces ---------------------------------------------------------------------
 
-## The back row: "Levels" (a left chevron and the word) and, once the two-offices plan has a Location, its badge.
-static func top_bar(view: Dictionary, look: Dictionary, on_back: Callable) -> Control:
+## The top line: where the gauntlet starts; in a city, the day, hours and Funds as on every other page there. The way back is in the bottom bar
+## (one Back, 2026-12-28, Cameron). Null when there is nothing to say.
+static func top_bar(view: Dictionary, look: Dictionary) -> Control:
+	var where := str(view.get("location", ""))
+	if where.is_empty() and not CityLook.active():
+		return null
 	var row := HBoxContainer.new()
 	row.name = "TopBar"
-	row.add_theme_constant_override("separation", int(LevelBriefingStyles.len_px(8.0)))
-	var back := Button.new()
-	back.name = "BackLink"
-	back.flat = true
-	back.text = Text.say("briefing.back_levels")
-	back.alignment = HORIZONTAL_ALIGNMENT_LEFT
-	back.custom_minimum_size = Vector2(LevelBriefingStyles.len_px(96.0), LevelBriefingStyles.len_px(46.0))
-	back.focus_mode = Control.FOCUS_NONE
-	LevelBriefingStyles.dress_button(back, look, false)
-	back.add_theme_stylebox_override("normal", StyleBoxEmpty.new())
-	back.add_theme_color_override("font_color", look["on_ground"])
-	back.pressed.connect(on_back)
-	if CityLook.active():
-		# Over the room's picture: a lit pill, and the day, hours and Funds as on every other page there.
-		back.flat = false
-		back.text = "‹ " + back.text
-		back.alignment = HORIZONTAL_ALIGNMENT_CENTER
-		CityLook.dress_button(back, false, 14.0)
-		row.add_child(back)
-		var gap := Control.new()
-		gap.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		row.add_child(gap)
-		var pill := CityViews.status_pill(CityViews.status_chips())
-		pill.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-		row.add_child(pill)
-		return row
-	# A left-pointing chevron: the shared chevron points right, so it is flipped inside a plain holder (a container
-	# resets a child's scale and rotation).
-	var chevron := StyleMarks.make(StyleMarks.Kind.CHEVRON, look["on_ground"], Vector2(LevelBriefingStyles.len_px(22.0), LevelBriefingStyles.len_px(40.0)))
-	chevron.size = chevron.custom_minimum_size
-	chevron.scale = Vector2(-1, 1)
-	chevron.position = Vector2(chevron.custom_minimum_size.x, 0)
-	var chevron_holder := Control.new()
-	chevron_holder.custom_minimum_size = chevron.custom_minimum_size
-	chevron_holder.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	chevron_holder.add_child(chevron)
-	row.add_child(chevron_holder)
-	row.add_child(back)
-	var spacer := Control.new()
-	spacer.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	row.add_child(spacer)
-	var where := str(view.get("location", ""))
-	if not where.is_empty():
-		row.add_child(_plate_label(where, look, LevelBriefingStyles.SIZE_SMALL))
+	row.alignment = BoxContainer.ALIGNMENT_END
+	row.custom_minimum_size.y = LevelBriefingStyles.len_px(46.0) if CityLook.active() else 0.0
+	row.add_child(CityViews.status_pill(CityViews.status_chips()) if CityLook.active() else _plate_label(where, look, LevelBriefingStyles.SIZE_SMALL))
+	(row.get_child(0) as Control).size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	return row
 
 

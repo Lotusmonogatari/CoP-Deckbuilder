@@ -59,12 +59,12 @@ func test_a_card_you_can_afford_is_yours_to_buy() -> void:
 func test_a_card_you_cannot_afford_says_how_short_you_are() -> void:
 	# The number matters: "60 XP" tells you nothing you did not know, and
 	# "17 PC short" tells you whether the next stage will cover it.
-	assert_eq(Ledger.card_refusal(_card(), [], 43, _words()), "17 PC short.")
+	assert_eq(Ledger.card_refusal(_card(), [], 43, _words()), "17 PC short")
 	assert_false(Ledger.can_buy_card(_card(), [], 43, _words()))
 
 
 func test_a_card_you_already_own_cannot_be_bought_twice() -> void:
-	assert_eq(Ledger.card_refusal(_card(), ["C99"], 999, _words()), "Already yours.")
+	assert_eq(Ledger.card_refusal(_card(), ["C99"], 999, _words()), "Already yours")
 
 
 func test_exactly_enough_xp_is_enough() -> void:
@@ -91,7 +91,7 @@ func test_standing_is_checked_before_the_price() -> void:
 	# than being told why you cannot buy it.
 	var refusal := Ledger.modifier_refusal(
 		_modifier(), [], {"Funds": 0}, {"BO03": 10}, SETTINGS, BOOSTERS, _words())
-	assert_eq(refusal, "Standing 10 of 60 needed.",
+	assert_eq(refusal, "Standing 10 of 60 needed",
 		"the gate, not the empty wallet")
 
 
@@ -105,7 +105,7 @@ func test_standing_short_of_the_threshold_refuses() -> void:
 
 func test_funds_short_says_how_short() -> void:
 	assert_eq(Ledger.modifier_refusal(
-		_modifier(), [], {"Funds": 12}, {"BO03": 99}, SETTINGS, BOOSTERS, _words()), "8円 short.")
+		_modifier(), [], {"Funds": 12}, {"BO03": 99}, SETTINGS, BOOSTERS, _words()), "8円 short")
 
 
 func test_a_reputation_cost_is_checked_too() -> void:
@@ -113,7 +113,7 @@ func test_a_reputation_cost_is_checked_too() -> void:
 	# support as well as Funds, all three checked the same way.
 	var m := _modifier({"funds_cost": 0, "reputation_cost": 10})
 	assert_eq(Ledger.modifier_refusal(
-		m, [], {"Reputation": 4}, {"BO03": 99}, SETTINGS, BOOSTERS, _words()), "6 short.")
+		m, [], {"Reputation": 4}, {"BO03": 99}, SETTINGS, BOOSTERS, _words()), "6 short")
 	assert_eq(Ledger.modifier_refusal(
 		m, [], {"Reputation": 10}, {"BO03": 99}, SETTINGS, BOOSTERS, _words()), "")
 
@@ -149,7 +149,7 @@ func test_a_threshold_can_be_set_per_modifier() -> void:
 func test_a_modifier_you_own_cannot_be_bought_twice() -> void:
 	assert_eq(Ledger.modifier_refusal(
 		_modifier(), ["M01"], RICH_META, {"BO03": 99}, SETTINGS, BOOSTERS, _words()),
-		"Already yours.")
+		"Already yours")
 
 
 # ---------------------------------------------------------------------------
@@ -241,12 +241,12 @@ func test_a_vacant_role_can_be_hired_if_affordable() -> void:
 
 
 func test_hiring_says_how_many_yen_short() -> void:
-	assert_eq(Ledger.staff_hire_refusal(_candidate(), {}, false, 40000, 2, _words()), "10,000円 short.")
+	assert_eq(Ledger.staff_hire_refusal(_candidate(), {}, false, 40000, 2, _words()), "10,000円 short")
 
 
 func test_a_filled_role_cannot_be_hired_into_again() -> void:
 	var hired := {"staff_id": "SF03", "tier": 0}
-	assert_eq(Ledger.staff_hire_refusal(_candidate(), hired, false, 999999, 2, _words()), "Already yours.")
+	assert_eq(Ledger.staff_hire_refusal(_candidate(), hired, false, 999999, 2, _words()), "Already yours")
 
 
 func test_a_fired_candidate_can_never_be_hired_again() -> void:
@@ -292,7 +292,7 @@ func test_a_candidate_who_starts_above_tier_zero_has_no_0_to_1_step() -> void:
 
 
 func test_an_upgrade_you_cannot_afford_says_how_short_you_are() -> void:
-	assert_eq(Ledger.staff_upgrade_refusal(_candidate(), 0, 10000, _words()), "20,000円 short.")
+	assert_eq(Ledger.staff_upgrade_refusal(_candidate(), 0, 10000, _words()), "20,000円 short")
 
 
 func test_an_affordable_upgrade_is_allowed() -> void:
@@ -319,7 +319,7 @@ func test_an_affordable_firing_is_allowed() -> void:
 
 func test_firing_says_how_many_yen_short() -> void:
 	var candidate := _candidate({"firing_cost_yen": 5000})
-	assert_eq(Ledger.staff_fire_refusal(candidate, 1000, _words()), "4,000円 short.")
+	assert_eq(Ledger.staff_fire_refusal(candidate, 1000, _words()), "4,000円 short")
 
 
 func test_the_modifiers_own_required_standing_wins() -> void:

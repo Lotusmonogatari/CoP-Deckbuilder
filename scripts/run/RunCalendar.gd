@@ -10,7 +10,7 @@ static func calendar_config(gs: Node) -> Dictionary:
 
 
 ## The Office calendar's date row, in the equipped calendar style
-## (CalendarStyles): plain "YY.MM.DD", Japanese era years, or the Ainu form.
+## (CalendarStyles): plain "YYYY.MM.DD", Japanese era years, or the Ainu form.
 static func calendar_date_text(gs: Node) -> String:
 	var style := calendar_style(gs)
 	if style == CalendarStyles.GREGORIAN:
