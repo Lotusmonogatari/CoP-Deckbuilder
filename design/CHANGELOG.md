@@ -5312,4 +5312,6 @@ After "Merge and proceed with the visitor replies", every Office Hours question 
 
 **The rules for a reply** (`design/VOICE_AND_TONE_GUIDE.md`, 2B): two or three connected sentences from the visitor's own trade and worry, with a concrete detail that explains why the visitor is pleased or annoyed. A reply never repeats the choice back, unnamed people have no gender, and Claude writes no jokes. A kept promise tells what was in the way, what the player does, what comes of it, and who is still waiting.
 
+**After Cameron's answers the same day.** Yezo has no counties: one choice (VQ460) and four debate lines now say sub-prefecture, town, or village. Seven questions about the port had the visitor quoting themselves by name ("Mr. Kikuchi says", asked by Kikuchi: VQ1322, VQ1326 to VQ1329, VQ1332, and VQ1333); they now quote the harbor master, the crew, or a supplier.
+
 The texts are kept in `design/review/voice_replies/`, and `tools/reply_batch.py` checks and applies them. All of it is a draft. The claim stories and the dinner and tour answers come next.

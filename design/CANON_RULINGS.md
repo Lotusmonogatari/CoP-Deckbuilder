@@ -556,3 +556,7 @@ Names he approved or wrote in the voice pilot. A person who walks in may come fr
 | Financial Industry Association | Overnight Exchange Traders' Alliance |
 
 **Turned down:** Three Bells Neighborhood Association and Elevator Neighbors' Forum. Yezo Rail is the public corporation already in the workbook, not a new company.
+
+## 37. No counties (Cameron, 2026-12-29)
+
+Yezo has no counties. Write prefecture, sub-prefecture, city, town, or village. "District" is for a political geography, such as the constituency a member stands for. The Library page on the Mayors' Network (LD136) keeps its "leagues of cities and counties", because it speaks of the United States.

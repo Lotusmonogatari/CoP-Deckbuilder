@@ -140,3 +140,5 @@ Eight staff lines were drawn at random from the 283 in Cameron's workbook of 202
 | EV872 B | "three evenings considering every loophole"; the rule covers "teachers and parents, too"; "No distractions from class. That applies to teachers and our parents tracking our every move"; "A dozen angry-faced parents want you to tell their children "no" but the principal sighs in relief." | A quote that states a principle; a reaction that can be seen; one person is relieved while another is not |
 | EV627 B | Never "your assistant": staff member, and only when one is hired. Never "Constituency Voters" as one group. Check subject and verb | Added to the checker |
 | EV861 A | "Health cover" is unclear: "is this a health tax, health insurance, health plan?" | Name the thing in full |
+| VQ460 A, 2026-12-29 | "no counties. use prefecture, sub-prefecture, city, town, or village. use district if it is relevant to say a political geography" | `CANON_RULINGS.md` section 37 |
+| VQ1332, 2026-12-29 | "fix the Mr. Kikuchi conflict to address someone else" | A visitor never quotes themselves by name; six more questions had it |
