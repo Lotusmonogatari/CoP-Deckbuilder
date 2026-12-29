@@ -386,6 +386,7 @@ func test_a_reputation_of_five_or_more_queues_nothing() -> void:
 
 
 func test_a_claims_story_is_told_with_its_names_filled_and_a_blank_one_is_not() -> void:
+	(DataDB.claims[2] as Dictionary)["story"] = null
 	_queue("scandal")
 	assert_eq(str(RunAccusations.accusation_view(GameState)["story"]), "", "no story on this claim")
 	GameState.accusation_card = {}
