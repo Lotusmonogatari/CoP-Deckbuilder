@@ -58,6 +58,19 @@ He also drafted about 560 overheard lines (Venue Lines, note "Cameron's draft"),
 | EV693 A | asks who will pay for the assistant | asks if a tax-funded staff member will be "retired early to help a special interest group" | A group may be sharp |
 | EV693 C | the professor holds on to the box a little longer than the others | the professor leafs through old photos stored inside | No quiet last image |
 
+**2026-12-29, his marks on version 5** (`design/review/VOICE_PILOT_MARKS_2026-12-29_v5_CMG.xlsx`):
+
+| Where | Draft | His version | What changed |
+|---|---|---|---|
+| EV14 B | "I cannot speak for the rest of the lunch table." | "But parliament loves a rumor mill." | A common saying, made local |
+| EV14 setup | three of your staff have been asked about a remark | Assembly staff roaming the hallways share their version of a remark | Active, and true with no staff hired |
+| EV903 C | not from forty people in boots | not from forty frustrated people tracking in snow to our office | Says why the mayor's office minds |
+| EV903 A, D | before breakfast; by six in the morning | before the crows wake | An image instead of a clock time |
+| EV782 C | that is where people decide | where people decide by sight and assumptions rather than decency and kindness | Names the prejudice |
+| S22 | "And whose building is that?" | "Under what legal authority are you issuing road closures? Did a donor pressure you?" | The question a reporter would ask |
+| VQ309 C | The people who could fill my tables | The people who could move my shop from surviving to thriving | What is at stake |
+| VQ475 kept | the bins are emptied every day again | the schedule waits for funds, and the shopkeeper leaves "with the putrid trash bag" | A kept promise may still not solve it |
+
 ## 3. What he rejected, in his words
 
 | Date | About | What he said |
@@ -89,6 +102,9 @@ He also drafted about 560 overheard lines (Venue Lines, note "Cameron's draft"),
 | 2026-12-28 | A funny event may stay in a result when it is what happened; a funny remark may not | Popup answer, later the same day; refines the row above |
 | 2026-12-28 | A person comes from a local group; the national name when the organization itself acts, or the setup or follow-up names it | Popup answer |
 | 2026-12-29 | People and groups in a result may be funny or sharp; the narrator may not. Pastimes when declining: now and then. This replaces "humor in the setup only" | Popup answers |
+| 2026-12-29 | Version 5 of the pilot: 13 kept, 14 changed (and 1 approved earlier), and his 13 cleaned scenes accepted. All 12 names approved | His marked spreadsheet, v5 |
+| 2026-12-29 | Six notes: time that matches the game, no assumed staff, active language, local groups over national names, only people who are certain to appear, and titles, choices, and name lines in the same voice | His marked spreadsheet, v5 |
+| 2026-12-29 | Time: the player's part fits the hours, and news may follow | Popup answer |
 | 2026-12-28 | Length: his earlier answer stands (a scene of about 60 words). No special limit for quiet choices was asked for | Popup answer |
 | 2026-12-28 | The 72 proposed names go into the pilot document **for his decision**. They are not canon until he marks each one | Popup answer |
 

@@ -273,7 +273,9 @@ func _show_next() -> void:
 	# Reading time, plus a fixed extra hold while the line sits centered
 	# (Balance "Cue: Extra Hold Seconds", Cameron 2026-11-08); the slides in
 	# and out are untouched.
-	var hold := (clampf(HOLD_MIN + HOLD_PER_CHAR * text_length, HOLD_MIN, HOLD_MAX) \
+	# A whole reply (a visitor's answer, 2026-12-29) gets the reading time it needs; only shorter cues have the ceiling.
+	var ceiling := HOLD_MAX if text_length <= Levers.whole("cue_long_line_characters") else INF
+	var hold := (clampf(HOLD_MIN + HOLD_PER_CHAR * text_length, HOLD_MIN, ceiling) \
 		+ Levers.num("cue_extra_hold_seconds")) * Levers.num("cue_hold_multiplier")
 	_step_timer.start(maxf(hold * speed, 0.001))
 
@@ -362,6 +364,7 @@ func _present(entry: Dictionary) -> void:
 	# SlantBar.SLANT is the same angle, so the score bars always match.
 	_band_box.skew = Vector2(0.0 if entry["side"] == PHASE
 		else (SlantBar.SLANT if entry["side"] == PLAYER else -SlantBar.SLANT), 0.0)
+	_line.remove_theme_font_size_override("font_size")   # a long line before this one may have been set smaller
 	_skin_for_style(int(entry["side"]))
 	_speaker.text = str(entry["speaker"])
 	_limit_tag_width()
@@ -386,7 +389,29 @@ func _fit_band(width: float) -> void:
 	for label: Label in [_line, _detail]:
 		label.custom_minimum_size.x = text_width
 		label.size = Vector2(text_width, 0.0)   # a wrap is measured at its current width
+	_shrink_long_line(text_width)
 	_fit_height()
+
+
+## A long line is set smaller, down to the size of ordinary text, until its words take no more than their share of the screen's height
+## (Balance "Cue: Largest Text Height Share", 2026-12-29: a visitor's 45-word answer ran off the bottom). Measured with the font, because
+## a wrapped label only knows its own height a frame later.
+func _shrink_long_line(text_width: float) -> void:
+	var tallest := get_viewport_rect().size.y * Levers.num("cue_largest_text_height_share")
+	var smallest := get_theme_font_size("font_size", "Label")   # asked of the banner: the line itself would answer with its own size
+	var font := _line.get_theme_font("font")
+	var normal := _line.get_theme_font_size("font_size")
+	var gap := _line.get_theme_constant("line_spacing")
+	var font_size := normal
+	while font_size > smallest:
+		var words := font.get_multiline_string_size(_line.text, HORIZONTAL_ALIGNMENT_CENTER, text_width, font_size).y
+		var lines := roundf(words / font.get_string_size("A", HORIZONTAL_ALIGNMENT_LEFT, -1.0, font_size).y)
+		if lines * (font.get_height(font_size) + gap) <= tallest:   # a label sets every line at the font's full height
+			break
+		font_size = maxi(font_size - 2, smallest)
+	if font_size < normal:
+		_line.add_theme_font_size_override("font_size", font_size)
+		_line.size = Vector2(text_width, 0.0)
 
 
 ## The width the band's text may take, set by _fit_band().

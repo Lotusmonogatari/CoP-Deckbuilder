@@ -23,12 +23,14 @@ func test_every_lead_in_the_data_exists_and_is_named_in_its_events_text() -> voi
 		known[str(booster.get("booster_id", ""))] = str(booster.get("name_en", ""))
 	var with_leads := 0
 	for event: Dictionary in DataDB.events:
+		var event_id := str(event.get("event_id", ""))
 		var raw: Variant = event.get("lead_organizations")
 		var count := (raw as Array).size() if raw is Array else 0
 		assert_lte(count, EventLeads.MAX, str(event.get("event_id", "")) + ": at most two leads")
 		for id: String in EventLeads.of(event):
 			assert_true(known.has(id), "%s: %s is an organization" % [event.get("event_id", ""), id])
-			assert_true(EventLeads.names_in_text(event, str(known.get(id, ""))), "%s: %s is named in its own text" % [event.get("event_id", ""), id])
+			var group := DataDB.event_group(event_id, id)   # a local group speaks for its organization (2026-12-29)
+			assert_true(EventLeads.names_in_text(event, str(known.get(id, "")) if group.is_empty() else group), "%s: %s is named in its own text" % [event_id, id])
 			with_leads += 1
 	assert_gt(with_leads, 0, "some events have leads")
 

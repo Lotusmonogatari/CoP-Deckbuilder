@@ -5231,3 +5231,19 @@ Text rows `trip.waits_line`, `trip.challenge_line`, and `trip.campaign_warning` 
 ## Voice pilot, version 5: Cameron's 13 rewrites read, the other 28 redone his way (2026-12-29, Cameron; documents only)
 
 Cameron rewrote all 13 results he marked. `design/review/VOICE_PILOT_2026-12-29_v5.md` lists what his edits have in common, gives his scenes with only typos and grammar repaired, rewrites 27 of the 28 he left unmarked (EV903 B was already approved), and proposes 10 new names for the 12 he left blank. 58 local groups are canon (`design/CANON_RULINGS.md` section 36) and two were turned down. The humor rule changed: people in a scene may be funny, the narrator may not. Guide and evidence file updated. Nothing in the game changed.
+
+## The voice pilot is in the game, local group names by district, and The Boss as a plot idea (2026-12-29, Cameron)
+
+Cameron marked version 5 and gave six notes, now rules in `design/VOICE_AND_TONE_GUIDE.md` section 2B.
+
+| What | Built |
+|---|---|
+| The pilot's 41 pieces | 8 events, 8 visitor replies, one kept promise, and the stories of R21 and S22, with typos repaired and the notes applied (`tools/workbook/archive/voice_pilot_2026-12-29.py` lists every change to his wording) |
+| Their setups and follow-ups | EV923, EV783, EV694, EV924, and EV62 name the same people and groups |
+| Local groups | A **Local Groups** tab (70 approved names) and the chip `{group:BO06}`; Text row `event.lead_group` (draft) on the event card |
+| Rumors and scandals | A **Story (EN)** column on the Claims tab, shown under the claim |
+| Titles and choices | 3 titles and 9 choices reworded (drafts) |
+| EV14 | Arrives at the Capitol only: its elevator, lounge, and Assembly staff are there |
+| The Boss | Beat 17 in `design/STORY_BEATS_PENDING.md`; one hint in EV782 D, by his choice. Not built |
+
+**Two things the screenshots showed.** A 45-word visitor reply ran off the bottom of the screen and closed after four seconds: a long spoken line is now set smaller and stays up for its reading time (two Balance rows, drafts). The tag on every ordinary event read "SOMETHING COMES UP (the tag only)": a note from the wording table of 2026-12-28 that was copied in by mistake, now removed.

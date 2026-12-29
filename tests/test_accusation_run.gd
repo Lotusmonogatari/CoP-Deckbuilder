@@ -383,3 +383,14 @@ func test_a_reputation_of_five_or_more_queues_nothing() -> void:
 	GameState.meta["Reputation"] = 5
 	RunAccusations._fire_accusation_triggers(GameState)
 	assert_true(GameState.accusations_pending.is_empty())
+
+
+func test_a_claims_story_is_told_with_its_names_filled_and_a_blank_one_is_not() -> void:
+	_queue("scandal")
+	assert_eq(str(RunAccusations.accusation_view(GameState)["story"]), "", "no story on this claim")
+	GameState.accusation_card = {}
+	GameState.accusations_pending = []
+	GameState.claim_history = {}   # the same claim may be drawn again
+	(DataDB.claims[2] as Dictionary)["story"] = "A driver told {accuser}."
+	_queue("scandal")
+	assert_eq(str(RunAccusations.accusation_view(GameState)["story"]), "A driver told Rep A.")

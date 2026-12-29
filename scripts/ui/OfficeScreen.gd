@@ -1232,6 +1232,11 @@ func _show_accusation_if_any() -> bool:
 		body.append(UiKit.line(Text.say("colleague.accused", {"colleague": str(view["colleague"])}), "SmallLabel"))
 	body.append(UiKit.line(Text.say("accusation.lodged", {"outlet": str(view["outlet"])}), "SmallLabel"))
 	body.append(UiKit.line(str(view["text"])))
+	# How the claim spread (the Claims tab's Story column, 2026-12-29).
+	if not str(view.get("story", "")).is_empty():
+		var story := UiKit.line(str(view["story"]))
+		story.name = "AccusationStory"
+		body.append(story)
 	if str(view["target"]) == Accusations.TARGET_PLAYER and not bool(view["reopened"]):
 		var penalty: Dictionary = view["penalty"]
 		var slots := {"constituency": int(penalty["constituency"]), "reputation": int(penalty["reputation"]), "standing": int(penalty["standing"]),
@@ -1833,6 +1838,10 @@ func _add_event_facts(rows: Array[Control], event_id: String, event: Dictionary,
 	for lead_id: String in ([str(GameState.promise_scene.get("org", ""))] if RunBrokenPromises.is_scene(event) else EventLeads.of(event)):
 		var lead_name := str(DataDB.get_booster(lead_id).get("name_en", ""))
 		if not lead_name.is_empty():
+			# A story that names a local group says here whom it speaks for, so the standing that moves is no surprise (2026-12-29).
+			var group := DataDB.event_group(event_id, lead_id)
+			if not group.is_empty():
+				lead_name = Text.say("event.lead_group", {"group": group, "organization": lead_name})
 			var lead_row := _with_booster_icon(lead_id, UiKit.line(lead_name))
 			lead_row.name = "EventLead_" + lead_id
 			rows.append(lead_row)

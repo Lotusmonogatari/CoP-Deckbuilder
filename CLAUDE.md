@@ -70,7 +70,7 @@ You are the sole programmer on a solo-developer mobile game. The designer (Camer
 
 | Group | Files (`data/`) |
 |---|---|
-| Numbers and switches | `balance` (every design number), `sanban` (the four meta numbers' ranges, starts, decay), `rules` (the switches, below; from the Rules tab), `booster_standing` (Standing Rules tab), `party_standing` (Party Start Standing tab), `awareness_effects`, `standing_links`, `vote_influence_triggers` |
+| Numbers and switches | `balance` (every design number), `sanban` (the four meta numbers' ranges, starts, decay), `rules` (the switches, below; from the Rules tab), `booster_standing` (Standing Rules tab), `party_standing` (Party Start Standing tab), `awareness_effects`, `standing_links`, `vote_influence_triggers`, `local_groups` (the names that speak for an organization, by district) |
 | Cards and rooms | `cards`, `suits`, `affinity` (suit multipliers per room), `stages`, `segments`, `modifiers` (backings), `questions` (the room question pools and Stage Questions), `opponents`, `opponent_cues`, `player_cues`, `card_cues` |
 | Levels and people | `levels`, `level_intros`, `level_intro_thoughts`, `level_opponent_overrides`, `level_visitor_overrides`, `visitors`, `visitor_questions`, `staff`, `staff_names`, `staff_tasks` (the Staff Assignments tab), `staff_task_families`, `staff_task_ramp`, `staff_task_drivers`, `staff_roles` (what each role does beyond the other tabs), `player` (the four protagonists) |
 | Standing and parties | `boosters` (organizations), `parties`, `party_stakeholders`, `party_values`, `organization_tastes` |
@@ -337,3 +337,4 @@ How the code is organised (autoloads, the rules-versus-screens split, the battle
 - Story follow-ups wait at home and no longer stop a trip abroad; the flight card names who waits and the campaign days a trip costs, Lumina's clock stops abroad, and the mayor's housing question is open two weeks (2026-12-28, Cameron; branch `claude/clever-goodall-aagrc8`)
 - A shōtengai is a "shōtengai" or a "shopping street", never an "arcade": 82 cells reworded (2026-12-29, Cameron; branch `claude/clever-goodall-aagrc8`)
 - Voice pilot version 5: Cameron's 13 rewrites read and cleaned, 27 more redone his way, 58 local group names approved, and people in a result may be funny while the narrator may not (documents only) (2026-12-29, Cameron; branch `claude/clever-goodall-aagrc8`)
+- The voice pilot is in the game (8 events, 8 replies, 2 claim stories), a Local Groups tab with the `{group:BO06}` chip, a Story column on Claims, six voice rules, and The Boss as a plot idea (2026-12-29, Cameron; branch `claude/clever-goodall-aagrc8`)

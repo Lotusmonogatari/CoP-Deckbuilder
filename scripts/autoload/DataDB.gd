@@ -34,7 +34,7 @@ const DATA_PATH := "res://data/"
 const REQUIRED_FILES := [
 	"affinity", "art", "balance", "booster_standing", "boosters", "cards",
 	"bill_components", "bill_level_templates", "patron_bills", "party_values",
-	"visit_questions", "visit_answers", "trade_questions", "lobbyist_lines", "places", "venues", "venue_activities", "venue_milestones", "library_documents", "area_characters", "stage_events", "election_cycles", "segment_map", "party_weekly_targets", "accusers", "claims", "outlets", "campaign_staff", "venue_choices", "venue_lines",
+	"visit_questions", "visit_answers", "trade_questions", "lobbyist_lines", "places", "local_groups", "venues", "venue_activities", "venue_milestones", "library_documents", "area_characters", "stage_events", "election_cycles", "segment_map", "party_weekly_targets", "accusers", "claims", "outlets", "campaign_staff", "venue_choices", "venue_lines",
 	"rivals", "drive_areas", "drive_sites", "times_of_day", "weather_seasons", "weather_effects", "site_kinds", "street_questions", "private_wordings",
 	"floor_votes", "how_to_play", "law_effects", "level_intro_thoughts", "level_intros", "level_opponent_overrides",
 	"level_visitor_overrides", "levels",
@@ -374,6 +374,9 @@ var patron_bills: Array = []
 var bill_level_templates: Array = []
 ## The named places of each protagonist's district, by type (two offices, slice 5): see PlaceTokens.
 var places: Array = []
+## The local groups that speak for an organization, by district (2026-12-29): see LocalGroups.
+var local_groups: Array = []
+var _event_chain_starts: Dictionary = {}
 ## Capitol venues (P16, 2026-11-23): the places on the map, what you do there, and the daily gossip lines.
 var venues: Array = []
 var venue_activities: Array = []
@@ -655,6 +658,7 @@ func _store_bills_places_or_shop_file(file_name: String, content: Variant) -> vo
 		"trade_questions": trade_questions = content if content is Array else []
 		"lobbyist_lines": lobbyist_lines = content if content is Array else []
 		"places": places = content if content is Array else []
+		"local_groups": local_groups = content if content is Array else []
 		"regions":
 			regions = content if content is Array else []
 			Offices.abroad.assign(regions.map(func(row: Dictionary) -> String: return str(row.get("zone", ""))))
@@ -817,13 +821,17 @@ func _finish_heavy() -> void:
 ## already does elsewhere, not presentation.
 ## Fills the place tokens ("{place:harbor}", "{office_city}") in the text of events and their choices with the
 ## protagonist's own names (two offices, slice 5). The unfilled text is kept, like _fill_name_tokens(), so choosing a
-## different protagonist refills it.
+## different protagonist refills it. The local groups ("{group:BO06}", 2026-12-29) are filled in the same pass.
 func _fill_place_tokens() -> void:
 	var names := PlaceTokens.names_by_type(places, str(player.get("player_id", "")))
 	var town := str(player.get("district_office", ""))
+	var org_names := {}
+	for booster: Dictionary in boosters:
+		org_names[str(booster.get("booster_id", ""))] = str(booster.get("name_en", ""))
+	_event_chain_starts = LocalGroups.chain_starts(event_choices)
 	for entry: Array in [[events, "event_id", ["title", "flavor"]],
 			[event_choices, "event_id", ["choice_text", "result_text", "promise_kept_text"]],
-			[levels, "level_id", ["purpose"]]]:
+			[levels, "level_id", ["purpose"]], [claims, "claim_id", ["story"]]]:
 		var rows: Array = entry[0]
 		for index in rows.size():
 			var row: Dictionary = rows[index]
@@ -831,12 +839,24 @@ func _fill_place_tokens() -> void:
 				var key := "%s|%d|%s" % [entry[1], index, field]
 				if not _place_templates.has(key):
 					var raw: Variant = row.get(field)
-					if raw is String and ((raw as String).contains("{place:") or (raw as String).contains(PlaceTokens.OFFICE_CITY)):
+					if raw is String and ((raw as String).contains("{place:") or (raw as String).contains(PlaceTokens.OFFICE_CITY) or (raw as String).contains(LocalGroups.OPENS)):
 						_place_templates[key] = raw
 					else:
 						continue
-				row[field] = PlaceTokens.fill(str(_place_templates[key]), names, town, str(row.get(entry[1], "")))
+				var id := str(row.get(entry[1], ""))
+				row[field] = LocalGroups.fill(PlaceTokens.fill(str(_place_templates[key]), names, town, id), local_groups, org_names,
+					str(player.get("player_id", "")), str(_event_chain_starts.get(id, id)))
 	_fill_arena_names(names, town)
+
+
+## The local group that speaks for `org_id` in this event's own words, or "" when its words name none.
+func event_group(event_id: String, org_id: String) -> String:
+	for index in events.size():
+		if str((events[index] as Dictionary).get("event_id", "")) == event_id:
+			for field: String in ["title", "flavor"]:
+				if str(_place_templates.get("event_id|%d|%s" % [index, field], "")).contains("%s%s}" % [LocalGroups.OPENS, org_id]):
+					return LocalGroups.pick(local_groups, org_id, str(player.get("player_id", "")), str(_event_chain_starts.get(event_id, event_id)))
+	return ""
 
 
 ## An arena's name may end with a place in the player's own district ("Town Hall on Harbor Dredging, Port of Wakkanai"; 2026-12-27, Cameron).

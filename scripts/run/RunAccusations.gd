@@ -116,7 +116,8 @@ static func accusation_text(gs: Node, card: Dictionary) -> Dictionary:
 		forms = Text.say("accusation.pronouns_female")
 	slots.merge(Accusations.pronoun_slots(forms))
 	var text := Accusations.fill(str(claim.get("claim_en", "")), slots)
-	return {"accuser_id": str(card.get("accuser_id", "")), "text": text, "outlet": str(outlet.get("outlet", "")), "colleague": colleague, "organization": str(DataDB.get_booster(str(card.get("org_id", ""))).get("name_en", ""))}
+	var story := "" if claim.get("story") == null else Accusations.fill(str(claim["story"]), slots)
+	return {"accuser_id": str(card.get("accuser_id", "")), "text": text, "story": story, "outlet": str(outlet.get("outlet", "")), "colleague": colleague, "organization": str(DataDB.get_booster(str(card.get("org_id", ""))).get("name_en", ""))}
 
 
 ## The Media Spokesperson's price for an answer: {name, tier, price} with the difficulty's price change, or {} when none can be asked.
@@ -158,7 +159,7 @@ static func accusation_view(gs: Node) -> Dictionary:
 			var owed_by := str(DataDB.get_opponent(str((gs.campaign_favors[0] as Dictionary).get("colleague_id", ""))).get("name", Text.say("campaign.colleague_unknown")))
 			options.append({"id": "favor", "colleague": owed_by, "refusal": ""})
 		options.append({"id": "stand", "refusal": ""})
-	return {"kind": kind, "target": str(card["target"]), "tag": Text.say("rumor.title") if kind == Accusations.RUMOR else Text.say("scandal.title"), "accuser_id": str(words["accuser_id"]), "text": str(words["text"]), "outlet": str(words["outlet"]),
+	return {"kind": kind, "target": str(card["target"]), "tag": Text.say("rumor.title") if kind == Accusations.RUMOR else Text.say("scandal.title"), "accuser_id": str(words["accuser_id"]), "text": str(words["text"]), "story": str(words["story"]), "outlet": str(words["outlet"]),
 		"colleague": str(words["colleague"]), "organization": str(words["organization"]), "penalty": Accusations.penalty(kind), "staff_hired": not RunStaffPay.staff_members(gs).is_empty(), "options": options,
 		"reopened": bool(card.get("reopened", false)), "grew": bool(card.get("grew", false)),
 		"days_left": Accusations.days_left(card, RunCampaign.campaign_today(gs)) if int(card.get("grow_at", -1)) >= 0 else -1}

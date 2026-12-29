@@ -649,5 +649,7 @@
   "page_picture_tallest": 1200,
   "briefing_picture_shortest": 260,
   "text_size_office_box": 28,
+  "cue_largest_text_height_share": 0.3,
+  "cue_long_line_characters": 140,
   "xp_tiers": {}
 }

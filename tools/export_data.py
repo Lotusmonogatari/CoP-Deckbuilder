@@ -312,6 +312,20 @@ SHEETS = {
             ("Note", "note", "str"),
         ],
     },
+    # 2026-12-29 (Cameron): the local groups that speak for an organization. Text asks for one with "{group:BO06}" and gets a name from the
+    # protagonist's district, or one with no Protagonist, which may appear anywhere. See LocalGroups.gd.
+    "Local Groups": {
+        "out": "local_groups.json",
+        "optional_sheet": True,
+        "optional": ["Protagonist", "Town", "Note"],
+        "columns": [
+            ("Organization ID", "organization", "str"),
+            ("Name (EN)", "name", "str"),
+            ("Protagonist", "protagonist", "str"),
+            ("Town", "town", "str"),
+            ("Note", "note", "str"),
+        ],
+    },
     "Office Notices": {
         "out": "office_notices.json",
         "key": "notice_id",
@@ -1656,7 +1670,7 @@ SHEETS = {
         "key": "claim_id",
         "id_pattern": r"^[RSH]\d+$",
         "optional_sheet": True,
-        "optional": ["Claim (EN)", "Fits", "Target", "Source", "Note", "Accuser"],
+        "optional": ["Claim (EN)", "Fits", "Target", "Source", "Note", "Accuser", "Story (EN)"],
         "columns": [
             ("ID", "claim_id", "id"),
             ("Kind", "kind", "str"),
@@ -1667,6 +1681,8 @@ SHEETS = {
             ("Note", "note", "str"),
             # 2026-12-15: an Accusers ID (AC17). A Hand-made claim with one is always spoken by that person, not drawn from the pool.
             ("Accuser", "accuser", "str"),
+            # 2026-12-29: how the claim spread, 60 to 80 words, with the same slots as the claim. Blank = the card shows the claim alone.
+            ("Story (EN)", "story", "str"),
         ],
     },
     "Outlets": {
@@ -4886,6 +4902,34 @@ def check_places(data, report):
                 report.error(f"Events {eid}", f"needs '{kind}', which no protagonist has in the Places tab")
 
 
+GROUP_TOKEN = re.compile(r"\{group:([^}]*)\}")
+
+
+def check_local_groups(data, report):
+    """Local Groups (2026-12-29): every row names a real organization and a real protagonist (or none), and every {group:BO06} chip asks for
+    an organization that has a group for every protagonist, so no player reads the national name by accident."""
+    orgs = {str(b.get("booster_id")) for b in data.get("boosters", [])}
+    pids = {str(p.get("player_id")) for p in data.get("player", {}).get("protagonists", [])}
+    reach, names = {}, set()
+    for row in data.get("local_groups", []):
+        where, home = f"Local Groups {row.get('name')}", row.get("protagonist")
+        if row.get("organization") not in orgs:
+            report.error(where, f"Organization ID '{row.get('organization')}' is not an organization")
+        if home and home not in pids:
+            report.error(where, f"Protagonist '{home}' is not in the Player tab")
+        if not row.get("name") or row["name"] in names:
+            report.error(where, "has no name, or one that is used twice")
+        names.add(row.get("name"))
+        reach.setdefault(row.get("organization"), set()).update([home] if home else pids)
+    for table, key, fields in (("events", "event_id", ("title", "flavor")), ("event_choices", "event_id", ("choice_text", "result_text", "promise_kept_text")),
+                               ("levels", "level_id", ("purpose",)), ("claims", "claim_id", ("story",))):
+        for row in data.get(table, []):
+            for org in {m for field in fields for m in GROUP_TOKEN.findall(str(row.get(field) or ""))}:
+                lacking = sorted(pids - reach.get(org, set()))
+                if lacking:
+                    report.error(f"{table} {row.get(key)}", f"uses {{group:{org}}} but the Local Groups tab has none for {', '.join(lacking)}")
+
+
 MAX_EVENT_LEADS = 2
 
 
@@ -4902,7 +4946,7 @@ def check_event_leads(data, report):
         for lead in leads:
             if lead not in names:
                 report.error(f"Events {eid}", f"Lead Organizations names '{lead}', which is not an organization")
-            elif names[lead] and names[lead].lower() not in own_text:
+            elif names[lead] and names[lead].lower() not in own_text and "{group:%s}" % lead.lower() not in own_text:
                 report.warn(f"Events {eid}", f"lead {lead} ({names[lead]}) is not named in the event's own title or flavor text")
 
 
@@ -5620,7 +5664,7 @@ def check_accusation_pool(data, report):
             if tag != "any" and tag not in tags:
                 report.error("Claims", f"{cid} Fits '{tag}', which no organization likes or dislikes (Organization Tastes) and is not 'any'")
         text = str(row.get("claim_en") or "")
-        used = set(re.findall(r"\{([A-Za-z_]+)\}", text))
+        used = set(re.findall(r"\{([A-Za-z_]+)\}", text + " " + str(row.get("story") or "")))
         for slot in sorted(used - CLAIM_SLOTS):
             report.error("Claims", f"{cid} text uses {{{slot}}}, which the game does not fill")
         if "colleague" in used and row.get("target") not in ("Colleague", "Either"):
@@ -7608,6 +7652,7 @@ def main():
     check_venues(data, report)
     check_library_documents(data, report)
     check_places(data, report)
+    check_local_groups(data, report)
     check_followups(data, report)
     check_the_state(data, report)
     check_text_keys(data, report)

@@ -15,7 +15,7 @@ Version 1.3 (draft for Cameron) · December 28, 2026 (1.2: December 17, 2026; 1.
 | What to follow exactly | Three levels: fixed, set shape, and free | 2C |
 | How to review | Eight questions, asked in context; no single word fails a non-combat text | 2C |
 | Staff lines before a debate | Name the attack to expect, then the exact thing to say or offer | 2A |
-| Rumors and scandals | The claim, and a short story of how it spread (new column approved, not built) | 2B |
+| Rumors and scandals | The claim, and a short story of how it spread (Story column on the Claims tab) | 2B |
 
 Cameron's own edits, rejections, and approvals are collected in `design/VOICE_EVIDENCE.md`. **When this guide and a line there disagree, the line wins.**
 
@@ -146,9 +146,14 @@ Covers event titles, flavor, choices and results (Events, Event Choices, Decisio
 | Result Text (1.3) | **A short scene that answers this choice:** what the player does, who answers and how, what is different now, and what stays behind (a cost, a debt, a person who will remember). A small moment may answer only the first two. Not the player's feelings, not a lesson, and **not a joke from the narrator**. |
 | Length (1.3) | Ordinary events and follow-ups about 60 to 80 words (Cameron's own 13 results of 2026-12-29 have a median of 78). Decision! scenes 70 to 100. Declining 25 to 45: it has a consequence, too. |
 | Humor (1.3, revised 2026-12-29) | A light touch may open a scene. **A person or group in a result may say or do something funny or sharp** ("Lobbyist dinners?"). The narrator makes no jokes of its own, and none are added after the event is over (Cameron, 2026-12-29). A death, a serious illness, or a scandal has none. |
-| Group names (1.3) | **A person who walks in comes from a local group** ("a parent from the Shitamachi Alliance"). The national name is used when the organization itself acts, such as writing a letter, or when the setup or the follow-up already names it (Cameron, 2026-12-28). Only names in the workbook, or names Cameron has approved. |
+| Group names (revised 2026-12-29) | **A local group speaks, not the national organization.** Write the chip `{group:BO06}` and the game picks a name from the player's district, the same one in the event and its follow-ups. The national name stays only in the pattern "the Veterans' Association's Dogs of Service Collaborative", or for something only the organization can do. Some names are plural, so write a verb that fits both: "members of the {group:BO06} put up a sign", or the past tense. Only names in the workbook, or names Cameron has approved. |
 | Quoted speech (2026-12-29) | Let the person with something at stake say it in quotation marks, in about half of the results. From Cameron's 13 rewrites, 6 of which quote someone. |
 | Policy words (2026-12-29) | Name the real issue ("cost sharing, liability, and coordination"), and give the cause before the effect ("which is why the towns ask for..."). |
+| Time (Cameron, 2026-12-29) | **What the player does fits the hours the event costs** (most cost 1): a one-hour event never says "you spend the afternoon calling". One short look at what came after is fine ("By noon the street is clear"), as long as it falls before the follow-up event. No exact clock times, and nothing that is wrong on a weekend when the event can arrive on one. |
+| Staff (Cameron, 2026-12-29) | Never a number of staff, and never "your staff" as if there must be some. Write "Assembly staff", or the chip `{staff}`, which gives a hired person's name or "a National Assembly staffer". "Your staff member" is right only after a choice that sends one. |
+| Active voice (Cameron, 2026-12-29) | Someone does it: "You tape your name across the glass", not "Your name is placed across the glass". |
+| People and groups named (Cameron, 2026-12-29) | Only someone who is certain to be there: the visitor who asked, a person in the setup, or a group. If a name cannot be guaranteed, use the role. |
+| Titles, choices, and name lines (Cameron, 2026-12-29) | They follow this guide, too. A title names the thing in dispute ("A Dog at the Restaurant Door", not "The Grace Period"). A choice says who the player speaks to and what they ask for ("Tell reporters which words are yours"). |
 | Declining (2026-12-29) | Mostly what happens to the people who asked. **Now and then** the player enjoys something instead (a hockey match), for a smaller request, and never the same pastime twice. Used so far: ice hockey with a bento (EV914), a martial arts live stream (EV693). |
 | New group names (2026-12-29) | Cameron prefers Alliance, Collective, Association, Society, or Network to Table, Circle, or Club, and a Japanese word where it carries the idea (okami, akiya, shokunin). The scene explains the word once: "an innkeeper from the Okami Association". |
 | Follow-ups (1.3 draft) | Read a result with the event it leads to. The two may not play the same moment, contradict each other, or call the same people by different names. |
@@ -156,9 +161,9 @@ Covers event titles, flavor, choices and results (Events, Event Choices, Decisio
 | Setup (1.3) | Says who wants what, and why each side minds. Two neighborhoods "refuse the station" is not enough; one has trucks passing its school. |
 | Genderless | Unnamed people get no he, she, mother, grandmother and the like. |
 
-Model (approved by Cameron, 2026-12-28), EV903 B, *Take a shovel, and move it to the park*:
+Model (approved by Cameron, 2026-12-28; the last group became a local one on 2026-12-29), EV903 B, *Take a shovel, and move it to the park*:
 
-> You start with the end nearest the road and get very little of it moved. One neighbor comes over to show you how to lift, and the other brings a better shovel. The three of you pull four loads to the park. By the last one they are planning where next week's snow will go, and the Neighborhood Associations have their sidewalk back.
+> You start with the end nearest the road and get very little of it moved. One neighbor comes over to show you how to lift, and the other brings a better shovel. The three of you pull four loads to the park. By the last one they are planning where next week's snow will go, and members of the Snow and Lantern Committee have their sidewalk back.
 
 The three short models that stood here in 1.2 (EV121 C, EV75 A, EV151 D) are retired as models of length. They were approved on 2026-12-17, before the ruling above.
 
@@ -183,7 +188,7 @@ Draft examples (existing, with a proposed reply; for Cameron to rewrite):
 ## Accusers, claims, outlets and the ticker
 
 - **By outlet.** Each outlet and each accuser writes in its own manner; the Accusers tab's Manner column already holds the manner for accusers ("Dry and quick; asks the question twice"). A national paper is dry and factual, a local station is chattier. Write each claim, headline or ticker line in the voice of the outlet or accuser who says it.
-- **The story behind a claim (1.3; column approved, not built):** about 60 to 80 words. Who saw it, how it spread, and how the player's staff heard. It stays what people *say*: it never states that the player did it.
+- **The story behind a claim (1.3; the Claims tab's Story column since 2026-12-29):** about 60 to 80 words. Who saw it, how it spread, and how it reached the Assembly. It stays what people *say*: it never states that the player did it.
 - **Specific and checkable.** A claim names the document, the signature, the date or the place ("has the road closure order with the player's signature"). No name-calling.
 - **Outlet manners (resolved 2026-12-17, Cameron):** the Outlets tab has a Manner column (column F), like Accusers. The seven drafts are Claude's, for Cameron to correct: PR01 dry and well-sourced; PR02 plain broadcast; PR03 cautious and official; PR04 fast and online; PR05 chatty and warm; PR06 plain local daily; PR07 upbeat radio with a good-humored edge. Cameron approved the visitor-reply and event-result examples in this section as models.
 

@@ -529,13 +529,13 @@ A shōtengai is called a **shōtengai** or a **shopping street**, never an "arca
 
 ## 36. Local groups (Cameron, 2026-12-29)
 
-Names he approved or wrote in the voice pilot. A person who walks in may come from one of these. A place in brackets is where the group belongs; the others may appear anywhere. Not in the workbook yet.
+Names he approved or wrote in the voice pilot. A person who walks in may come from one of these. A place in brackets is where the group belongs; the others may appear anywhere. All 70 are in the workbook's **Local Groups** tab (2026-12-29).
 
 | Speaks for | Local groups |
 |---|---|
 | Mayors' Network | Vibrant Villages Alliance; Ryūhyō Mayors Collective (Wakkanai); Shimokita Mayors' Association (Mutsu) |
 | Neighborhood Associations | Snow and Lantern Committee; Early Sun Neighbors (Wakkanai); Pacific Winds Neighbors (Tomakomai); Zenibako Shore Neighborhood Association (Teine); Tanabu Lantern Street Association (Mutsu) |
-| Fisheries Cooperative | Hokki Boats Co-op (Tomakomai); Ishikari Salmon Run Co-op (Ishikari); Ōma Tuna Boats Circle (Ōma) |
+| Fisheries Cooperative | Hokki Boats Co-op (Tomakomai); Ishikari Salmon Run Co-op (Ishikari); Ōma Tuna Boats Circle (Ōma); Tairyō Banner Fishers' Co-op; Sōya Kombu and Scallop Collective (Wakkanai) |
 | Labor Federation | Dawn Breakers Work Club; Yezo Rail Station Workers' Local 14 (Wakkanai); Dock and Paper Workers' Local 54 (Tomakomai); Warehouse Workers' Local 4 (Ishikari); Temporary Site Workers' Local 24 (Rokkasho) |
 | Agricultural Cooperatives | First Furrow Growers' Circle; Yūfutsu Plain Growers' Co-op (Tomakomai); Teine Market Gardeners' Co-op (Teine); Towada Garlic and Nagaimo Growers (Towada) |
 | Students United | Wakkanai Northern College Student Council (Wakkanai); Tomakomai Pacific University Student Council (Tomakomai); Teine Institute of Technology Student Council (Teine); Towada Veterinary College Student Council (Towada) |
@@ -546,11 +546,13 @@ Names he approved or wrote in the voice pilot. A person who walks in may come fr
 | Innovation Society | Sapporo Innovation Space |
 | Buddhist Temples Association | Dharma Bell Relief Kitchen |
 | Shrine Association | Shrine Volunteers Community |
-| Care and Welfare Council | Ochazuke Meal Club; Gentle Hands and Warm Miso Caregivers (Wakkanai); Cityside Health and Welfare Support Group (Teine) |
-| Veterans' Association | Dogs of Service Collaborative; Cape Sōya Veterans' Hall Committee (Wakkanai); Misawa Flight Line Veterans (Misawa) |
-| Small Business Owners' Association | Shōtengai Shopkeepers Society; Okami Association; Tomakomai Tides Market Shopkeepers (Tomakomai); Benten Street Shopkeepers' Club (Ishikari) |
-| Consumer Advocacy Network | Label Transparency Collective |
+| Care and Welfare Council | Ochazuke Meal Club; Gentle Hands and Warm Miso Caregivers (Wakkanai); Cityside Health and Welfare Support Group (Teine); Barrier-Free Living Network; Seaside Engawa Day Center (Tomakomai); Shimokita Kotatsu Care Network (Mutsu) |
+| Veterans' Association | Dogs of Service Collaborative; Cape Sōya Veterans' Hall Committee (Wakkanai); Misawa Flight Line Veterans (Misawa); Mess Hall Curry Society |
+| Small Business Owners' Association | Shōtengai Shopkeepers Society; Okami Association; Tomakomai Tides Market Shopkeepers (Tomakomai); Benten Street Shopkeepers' Club (Ishikari); Wakkanai Central Shōtengai Association (Wakkanai); Towada Asaichi Vendors' Association (Towada) |
+| Consumer Advocacy Network | Label Transparency Collective; Fine Print Readers' Circle |
 | Urban Neighborhood Alliance | Seven Colors Kitchens; Shirakabacho Tenants' Association (Tomakomai); Shin River Residents (Teine) |
 | Rural Revitalization Council | Akiya Revival Association; Cape and Islands Revival Network (Wakkanai); Tarumae Foothill Revival Club (Tomakomai); Sapporo Boundary Hills Network (Ishikari); Shimokita Homecoming Club (Mutsu) |
+| Taxpayers' Alliance | Red Pencil Committee; Soroban Ledger Society |
+| Financial Industry Association | Overnight Exchange Traders' Alliance |
 
-**Turned down:** Three Bells Neighborhood Association and Elevator Neighbors' Forum. **Waiting for his yes:** the 12 in `design/review/VOICE_PILOT_2026-12-29_v5.md`, part 4. Yezo Rail is the public corporation already in the workbook, not a new company.
+**Turned down:** Three Bells Neighborhood Association and Elevator Neighbors' Forum. Yezo Rail is the public corporation already in the workbook, not a new company.

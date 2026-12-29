@@ -1,0 +1,492 @@
+[
+  {
+    "organization": "BO04",
+    "name": "Vibrant Villages Alliance",
+    "protagonist": null,
+    "town": null,
+    "note": "Speaks for: Mayors' Network"
+  },
+  {
+    "organization": "BO04",
+    "name": "Ryūhyō Mayors Collective",
+    "protagonist": "PC01",
+    "town": "Wakkanai",
+    "note": "Speaks for: Mayors' Network"
+  },
+  {
+    "organization": "BO04",
+    "name": "Shimokita Mayors' Association",
+    "protagonist": "PC04",
+    "town": "Mutsu",
+    "note": "Speaks for: Mayors' Network"
+  },
+  {
+    "organization": "BO06",
+    "name": "Snow and Lantern Committee",
+    "protagonist": null,
+    "town": null,
+    "note": "Speaks for: Neighborhood Associations"
+  },
+  {
+    "organization": "BO06",
+    "name": "Early Sun Neighbors",
+    "protagonist": "PC01",
+    "town": "Wakkanai",
+    "note": "Speaks for: Neighborhood Associations"
+  },
+  {
+    "organization": "BO06",
+    "name": "Pacific Winds Neighbors",
+    "protagonist": "PC02",
+    "town": "Tomakomai",
+    "note": "Speaks for: Neighborhood Associations"
+  },
+  {
+    "organization": "BO06",
+    "name": "Tanabu Lantern Street Association",
+    "protagonist": "PC04",
+    "town": "Mutsu",
+    "note": "Speaks for: Neighborhood Associations"
+  },
+  {
+    "organization": "BO06",
+    "name": "Zenibako Shore Neighborhood Association",
+    "protagonist": "PC03",
+    "town": "Teine",
+    "note": "Speaks for: Neighborhood Associations"
+  },
+  {
+    "organization": "BO07",
+    "name": "Tairyō Banner Fishers' Co-op",
+    "protagonist": null,
+    "town": null,
+    "note": "Speaks for: Fisheries Cooperative"
+  },
+  {
+    "organization": "BO07",
+    "name": "Hokki Boats Co-op",
+    "protagonist": "PC02",
+    "town": "Tomakomai",
+    "note": "Speaks for: Fisheries Cooperative"
+  },
+  {
+    "organization": "BO07",
+    "name": "Ishikari Salmon Run Co-op",
+    "protagonist": "PC03",
+    "town": "Ishikari",
+    "note": "Speaks for: Fisheries Cooperative"
+  },
+  {
+    "organization": "BO07",
+    "name": "Sōya Kombu and Scallop Collective",
+    "protagonist": "PC01",
+    "town": "Wakkanai",
+    "note": "Speaks for: Fisheries Cooperative"
+  },
+  {
+    "organization": "BO07",
+    "name": "Ōma Tuna Boats Circle",
+    "protagonist": "PC04",
+    "town": "Ōma",
+    "note": "Speaks for: Fisheries Cooperative"
+  },
+  {
+    "organization": "BO09",
+    "name": "Dawn Breakers Work Club",
+    "protagonist": null,
+    "town": null,
+    "note": "Speaks for: Labor Federation"
+  },
+  {
+    "organization": "BO09",
+    "name": "Dock and Paper Workers' Local 54",
+    "protagonist": "PC02",
+    "town": "Tomakomai",
+    "note": "Speaks for: Labor Federation"
+  },
+  {
+    "organization": "BO09",
+    "name": "Temporary Site Workers' Local 24",
+    "protagonist": "PC04",
+    "town": "Rokkasho",
+    "note": "Speaks for: Labor Federation"
+  },
+  {
+    "organization": "BO09",
+    "name": "Warehouse Workers' Local 4",
+    "protagonist": "PC03",
+    "town": "Ishikari",
+    "note": "Speaks for: Labor Federation"
+  },
+  {
+    "organization": "BO09",
+    "name": "Yezo Rail Station Workers' Local 14",
+    "protagonist": "PC01",
+    "town": "Wakkanai",
+    "note": "Speaks for: Labor Federation"
+  },
+  {
+    "organization": "BO10",
+    "name": "First Furrow Growers' Circle",
+    "protagonist": null,
+    "town": null,
+    "note": "Speaks for: Agricultural Cooperatives"
+  },
+  {
+    "organization": "BO10",
+    "name": "Teine Market Gardeners' Co-op",
+    "protagonist": "PC03",
+    "town": "Teine",
+    "note": "Speaks for: Agricultural Cooperatives"
+  },
+  {
+    "organization": "BO10",
+    "name": "Towada Garlic and Nagaimo Growers",
+    "protagonist": "PC04",
+    "town": "Towada",
+    "note": "Speaks for: Agricultural Cooperatives"
+  },
+  {
+    "organization": "BO10",
+    "name": "Yūfutsu Plain Growers' Co-op",
+    "protagonist": "PC02",
+    "town": "Tomakomai",
+    "note": "Speaks for: Agricultural Cooperatives"
+  },
+  {
+    "organization": "BO11",
+    "name": "Teine Institute of Technology Student Council",
+    "protagonist": "PC03",
+    "town": "Teine",
+    "note": "Speaks for: Students United"
+  },
+  {
+    "organization": "BO11",
+    "name": "Tomakomai Pacific University Student Council",
+    "protagonist": "PC02",
+    "town": "Tomakomai",
+    "note": "Speaks for: Students United"
+  },
+  {
+    "organization": "BO11",
+    "name": "Towada Veterinary College Student Council",
+    "protagonist": "PC04",
+    "town": "Towada",
+    "note": "Speaks for: Students United"
+  },
+  {
+    "organization": "BO11",
+    "name": "Wakkanai Northern College Student Council",
+    "protagonist": "PC01",
+    "town": "Wakkanai",
+    "note": "Speaks for: Students United"
+  },
+  {
+    "organization": "BO12",
+    "name": "First Snow Parents' Club",
+    "protagonist": null,
+    "town": null,
+    "note": "Speaks for: Family Network"
+  },
+  {
+    "organization": "BO12",
+    "name": "Bay Winds Family Club",
+    "protagonist": "PC04",
+    "town": "Mutsu",
+    "note": "Speaks for: Family Network"
+  },
+  {
+    "organization": "BO12",
+    "name": "Cape Winds Family Club",
+    "protagonist": "PC01",
+    "town": "Wakkanai",
+    "note": "Speaks for: Family Network"
+  },
+  {
+    "organization": "BO12",
+    "name": "Harbor Winds Family Club",
+    "protagonist": "PC02",
+    "town": "Tomakomai",
+    "note": "Speaks for: Family Network"
+  },
+  {
+    "organization": "BO12",
+    "name": "Hillside Winds Family Club",
+    "protagonist": "PC03",
+    "town": "Teine",
+    "note": "Speaks for: Family Network"
+  },
+  {
+    "organization": "BO13",
+    "name": "Shōwa Shokunin Society",
+    "protagonist": null,
+    "town": null,
+    "note": "Speaks for: Yezo Artisans Guild"
+  },
+  {
+    "organization": "BO14",
+    "name": "Midnight Train Riders' Club",
+    "protagonist": null,
+    "town": null,
+    "note": "Speaks for: Commuter Committee"
+  },
+  {
+    "organization": "BO14",
+    "name": "Harbor Light Riders' Club",
+    "protagonist": "PC02",
+    "town": "Tomakomai",
+    "note": "Speaks for: Commuter Committee"
+  },
+  {
+    "organization": "BO14",
+    "name": "Sōya Line Riders' Club",
+    "protagonist": "PC01",
+    "town": "Wakkanai",
+    "note": "Speaks for: Commuter Committee"
+  },
+  {
+    "organization": "BO14",
+    "name": "Zenibako Platform Riders' Club",
+    "protagonist": "PC03",
+    "town": "Teine",
+    "note": "Speaks for: Commuter Committee"
+  },
+  {
+    "organization": "BO14",
+    "name": "Ōminato Line Riders' Club",
+    "protagonist": "PC04",
+    "town": "Mutsu",
+    "note": "Speaks for: Commuter Committee"
+  },
+  {
+    "organization": "BO15",
+    "name": "Winter Hearth Society",
+    "protagonist": null,
+    "town": null,
+    "note": "Speaks for: Our Traditional Society"
+  },
+  {
+    "organization": "BO16",
+    "name": "Sapporo Innovation Space",
+    "protagonist": null,
+    "town": null,
+    "note": "Speaks for: Innovation Society"
+  },
+  {
+    "organization": "BO19",
+    "name": "Dharma Bell Relief Kitchen",
+    "protagonist": null,
+    "town": null,
+    "note": "Speaks for: Buddhist Temples Association"
+  },
+  {
+    "organization": "BO20",
+    "name": "Shrine Volunteers Community",
+    "protagonist": null,
+    "town": null,
+    "note": "Speaks for: Shrine Association"
+  },
+  {
+    "organization": "BO21",
+    "name": "Barrier-Free Living Network",
+    "protagonist": null,
+    "town": null,
+    "note": "Speaks for: Care and Welfare Council"
+  },
+  {
+    "organization": "BO21",
+    "name": "Ochazuke Meal Club",
+    "protagonist": null,
+    "town": null,
+    "note": "Speaks for: Care and Welfare Council"
+  },
+  {
+    "organization": "BO21",
+    "name": "Cityside Health and Welfare Support Group",
+    "protagonist": "PC03",
+    "town": "Teine",
+    "note": "Speaks for: Care and Welfare Council"
+  },
+  {
+    "organization": "BO21",
+    "name": "Gentle Hands and Warm Miso Caregivers",
+    "protagonist": "PC01",
+    "town": "Wakkanai",
+    "note": "Speaks for: Care and Welfare Council"
+  },
+  {
+    "organization": "BO21",
+    "name": "Seaside Engawa Day Center",
+    "protagonist": "PC02",
+    "town": "Tomakomai",
+    "note": "Speaks for: Care and Welfare Council"
+  },
+  {
+    "organization": "BO21",
+    "name": "Shimokita Kotatsu Care Network",
+    "protagonist": "PC04",
+    "town": "Mutsu",
+    "note": "Speaks for: Care and Welfare Council"
+  },
+  {
+    "organization": "BO22",
+    "name": "Dogs of Service Collaborative",
+    "protagonist": null,
+    "town": null,
+    "note": "Speaks for: Veterans' Association"
+  },
+  {
+    "organization": "BO22",
+    "name": "Mess Hall Curry Society",
+    "protagonist": null,
+    "town": null,
+    "note": "Speaks for: Veterans' Association"
+  },
+  {
+    "organization": "BO22",
+    "name": "Cape Sōya Veterans' Hall Committee",
+    "protagonist": "PC01",
+    "town": "Wakkanai",
+    "note": "Speaks for: Veterans' Association"
+  },
+  {
+    "organization": "BO22",
+    "name": "Misawa Flight Line Veterans",
+    "protagonist": "PC04",
+    "town": "Misawa",
+    "note": "Speaks for: Veterans' Association"
+  },
+  {
+    "organization": "BO23",
+    "name": "Red Pencil Committee",
+    "protagonist": null,
+    "town": null,
+    "note": "Speaks for: Taxpayers' Alliance"
+  },
+  {
+    "organization": "BO23",
+    "name": "Soroban Ledger Society",
+    "protagonist": null,
+    "town": null,
+    "note": "Speaks for: Taxpayers' Alliance"
+  },
+  {
+    "organization": "BO24",
+    "name": "Overnight Exchange Traders' Alliance",
+    "protagonist": null,
+    "town": null,
+    "note": "Speaks for: Financial Industry Association"
+  },
+  {
+    "organization": "BO25",
+    "name": "Okami Association",
+    "protagonist": null,
+    "town": null,
+    "note": "Speaks for: Small Business Owners' Association"
+  },
+  {
+    "organization": "BO25",
+    "name": "Shōtengai Shopkeepers Society",
+    "protagonist": null,
+    "town": null,
+    "note": "Speaks for: Small Business Owners' Association"
+  },
+  {
+    "organization": "BO25",
+    "name": "Benten Street Shopkeepers' Club",
+    "protagonist": "PC03",
+    "town": "Ishikari",
+    "note": "Speaks for: Small Business Owners' Association"
+  },
+  {
+    "organization": "BO25",
+    "name": "Tomakomai Tides Market Shopkeepers",
+    "protagonist": "PC02",
+    "town": "Tomakomai",
+    "note": "Speaks for: Small Business Owners' Association"
+  },
+  {
+    "organization": "BO25",
+    "name": "Towada Asaichi Vendors' Association",
+    "protagonist": "PC04",
+    "town": "Towada",
+    "note": "Speaks for: Small Business Owners' Association"
+  },
+  {
+    "organization": "BO25",
+    "name": "Wakkanai Central Shōtengai Association",
+    "protagonist": "PC01",
+    "town": "Wakkanai",
+    "note": "Speaks for: Small Business Owners' Association"
+  },
+  {
+    "organization": "BO26",
+    "name": "Fine Print Readers' Circle",
+    "protagonist": null,
+    "town": null,
+    "note": "Speaks for: Consumer Advocacy Network"
+  },
+  {
+    "organization": "BO26",
+    "name": "Label Transparency Collective",
+    "protagonist": null,
+    "town": null,
+    "note": "Speaks for: Consumer Advocacy Network"
+  },
+  {
+    "organization": "BO27",
+    "name": "Seven Colors Kitchens",
+    "protagonist": null,
+    "town": null,
+    "note": "Speaks for: Urban Neighborhood Alliance"
+  },
+  {
+    "organization": "BO27",
+    "name": "Shin River Residents",
+    "protagonist": "PC03",
+    "town": "Teine",
+    "note": "Speaks for: Urban Neighborhood Alliance"
+  },
+  {
+    "organization": "BO27",
+    "name": "Shirakabacho Tenants' Association",
+    "protagonist": "PC02",
+    "town": "Tomakomai",
+    "note": "Speaks for: Urban Neighborhood Alliance"
+  },
+  {
+    "organization": "BO30",
+    "name": "Akiya Revival Association",
+    "protagonist": null,
+    "town": null,
+    "note": "Speaks for: Rural Revitalization Council"
+  },
+  {
+    "organization": "BO30",
+    "name": "Cape and Islands Revival Network",
+    "protagonist": "PC01",
+    "town": "Wakkanai",
+    "note": "Speaks for: Rural Revitalization Council"
+  },
+  {
+    "organization": "BO30",
+    "name": "Sapporo Boundary Hills Network",
+    "protagonist": "PC03",
+    "town": "Ishikari",
+    "note": "Speaks for: Rural Revitalization Council"
+  },
+  {
+    "organization": "BO30",
+    "name": "Shimokita Homecoming Club",
+    "protagonist": "PC04",
+    "town": "Mutsu",
+    "note": "Speaks for: Rural Revitalization Council"
+  },
+  {
+    "organization": "BO30",
+    "name": "Tarumae Foothill Revival Club",
+    "protagonist": "PC02",
+    "town": "Tomakomai",
+    "note": "Speaks for: Rural Revitalization Council"
+  }
+]

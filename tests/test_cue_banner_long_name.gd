@@ -44,3 +44,30 @@ func test_a_short_name_keeps_its_own_width() -> void:
 	var natural := speaker.get_theme_font("font").get_string_size(
 		"Visitor A", HORIZONTAL_ALIGNMENT_LEFT, -1.0, speaker.get_theme_font_size("font_size")).x
 	assert_lte(speaker.custom_minimum_size.x, natural + 5.0, "no wider than the name needs")
+
+
+## The longest answer a visitor gives (2026-12-29: a 45-word answer ran off the bottom of the screen) is set smaller until its band fits,
+## and the next short line is back to its own size.
+func test_the_longest_visitor_answer_fits_and_the_next_line_is_normal_size() -> void:
+	DataDB.ensure_heavy()
+	var longest := ""
+	for question: Dictionary in DataDB.visitor_questions:
+		for letter: String in ["a", "b", "c", "d"]:
+			var reply := str(question.get("response_" + letter, ""))
+			if reply.length() > longest.length():
+				longest = reply
+	var banner := _phone_banner()
+	await wait_frames(2)
+	var line: Label = banner.get_node("Band").find_child("Line", true, false)
+	var normal := line.get_theme_font_size("font_size")
+	banner.say(CueBanner.OPPONENT, "Visitor A", longest, "Nods.")
+	await wait_frames(4)
+	var band: PanelContainer = banner.get_node("Band")
+	assert_lte(line.size.y, 2340.0 * Levers.num("cue_largest_text_height_share"), "the words keep to their share of the screen")
+	assert_lte(band.position.y + band.size.y, 2340.0, "and the band ends on the screen")
+	assert_lt(line.get_theme_font_size("font_size"), normal, "in smaller type")
+	assert_gte(line.get_theme_font_size("font_size"), banner.get_theme_font_size("font_size", "Label"), "but never smaller than ordinary text")
+	banner.clear()
+	banner.say(CueBanner.OPPONENT, "Visitor A", "Hello.", "")
+	await wait_frames(4)
+	assert_eq(line.get_theme_font_size("font_size"), normal)
