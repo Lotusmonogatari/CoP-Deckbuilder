@@ -159,7 +159,9 @@ Covers event titles, flavor, choices and results (Events, Event Choices, Decisio
 | Follow-ups (1.3 draft) | Read a result with the event it leads to. The two may not play the same moment, contradict each other, or call the same people by different names. |
 | Effects (1.3) | Every organization whose standing moves is seen in the setup or the result, or a member of it is, so the player can tell why it moved. Put it inside the scene; do not end every scene with an organization calling to complain. |
 | Setup (1.3) | Says who wants what, and why each side minds. Two neighborhoods "refuse the station" is not enough; one has trucks passing its school. |
+| Endings (draft, 2026-12-29) | Vary them. Ending on an organization that "asks" or "would like to know" becomes a habit quickly; more often, end on what a person does about it. |
 | Genderless | Unnamed people get no he, she, mother, grandmother and the like. |
+| Tool | `python3 tools/voice_batch.py` shows an event with its costs and effects, checks a batch of new texts against this table, writes them into the workbook, and lists what is left. |
 
 Model (approved by Cameron, 2026-12-28; the last group became a local one on 2026-12-29), EV903 B, *Take a shovel, and move it to the park*:
 

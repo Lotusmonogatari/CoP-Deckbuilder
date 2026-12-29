@@ -162,10 +162,10 @@ def check(batch):
     ends = sum(t.endswith('"') for _, t in texts)
     if ends > 0.3 * len(texts) and len(texts) > 9:
         notes.append(f"{ends} results end on a quotation")
-    print("\n".join(notes))
     asking = sum(bool(re.search(r"\b(asks?|asking|like to know|want to know|wants to know|wonders?)\b", re.split(r'(?<=[.?!"]) (?=[A-Z"{])', t)[-1])) for _, t in texts)
     if asking > 0.15 * len(texts) and len(texts) > 9:
         notes.append(f"{asking} results end with somebody asking or wondering: end some on what a person does")
+    print("\n".join(notes))
     print(f"{len(texts)} results, median {sorted(len(t.split()) for _, t in texts)[len(texts) // 2] if texts else 0} words, {quoted} quote someone")
     return not any("!!" in n for n in notes)
 

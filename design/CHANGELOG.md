@@ -5249,3 +5249,21 @@ Cameron marked version 5 and gave six notes, now rules in `design/VOICE_AND_TONE
 **Two things the screenshots showed.** A 45-word visitor reply ran off the bottom of the screen and closed after four seconds: a long spoken line is now set smaller and stays up for its reading time (two Balance rows, drafts). The tag on every ordinary event read "SOMETHING COMES UP (the tag only)": a note from the wording table of 2026-12-28 that was copied in by mistake, now removed.
 
 **The transfer station is in the player's own district (Cameron).** EV38 and EV62 no longer name Kitami, which is in no protagonist's district: the player's own town hall needs the site. A follow-up event now also names the same place as the event before it, as it already did with local groups.
+
+## Voice review, wave 1: the Decision! scenes, broken promises, and six follow-up chains (2026-12-29, Cameron)
+
+The first of the eight waves in `design/proposals/VOICE_REVIEW_PLAN_2026-12-28.md`. All of it is a draft for Cameron.
+
+| What | Amount |
+|---|---|
+| Events with new results | 236 |
+| Results rewritten as short scenes | 692 (median 19 words before, 87 now) |
+| Setups reworded | 215 |
+| Choice texts reworded | 383 |
+| Left as they were | EV120 and EV149 (Cameron's own texts), and 17 broken-promise events already written as scenes on 2026-12-24 |
+
+**The six chains** rewritten as whole stories: EV895 and EV921, EV579 and EV580, EV838 and EV839, EV711 and EV712, EV506 and EV507, and EV879 and EV922.
+
+**Two things found on the way.** Too many scenes ended with an organization asking a question, so 39 endings now land on something a person does. And shorter choice texts had dropped the hint of who will mind, so 82 choices say it again ("..., though the growers will want to know why"). Hours are printed on the button by the game and are not repeated in the words.
+
+**The tool:** `tools/voice_batch.py` shows, checks, and applies a batch of texts, and lists the events still to do. The batches are kept in `design/review/voice_waves/`. **For Cameron to mark:** 16 results in `design/review/VOICE_WAVE_1_MARKS_2026-12-29.xlsx`.
