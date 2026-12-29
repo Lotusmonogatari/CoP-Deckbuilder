@@ -5267,3 +5267,16 @@ The first of the eight waves in `design/proposals/VOICE_REVIEW_PLAN_2026-12-28.m
 **Two things found on the way.** Too many scenes ended with an organization asking a question, so 39 endings now land on something a person does. And shorter choice texts had dropped the hint of who will mind, so 87 choices say it again ("..., though the growers will want to know why"). Hours are printed on the button by the game and are not repeated in the words.
 
 **The tool:** `tools/voice_batch.py` shows, checks, and applies a batch of texts, and lists the events still to do. The batches are kept in `design/review/voice_waves/`. **For Cameron to mark:** 16 results in `design/review/VOICE_WAVE_1_MARKS_2026-12-29.xlsx`.
+
+## Voice review: the remaining 593 events rewritten (2026-12-29, Cameron)
+
+Every event that wave 1 had not reached is rewritten in batches 16 to 45 of `design/review/voice_waves/`: everyday events and train rides, the follow-ups of every law, the district casework, and the last long chains. All of it is a draft.
+
+| What | How it stands |
+|---|---|
+| Results over 100 words | 115 cut by one to four sentences; 24 are left, all in the scene chains of wave 1 |
+| Results still longer than the 60 to 80 words Cameron approved | Most of them: the middle length is 87 words, and 434 run over 95 |
+| Voice | The later batches drift toward a whimsical narrator, stock last lines ("The Taxpayers' Alliance has asked..."), and favorite words (eleven, quite, rather). To be corrected from Cameron's marks |
+| Leading organizations | 171 setups had lost the name of the group whose icon stands on the card; it is named again (`tests/test_event_leads.gd`) |
+
+**For Cameron to mark:** `design/review/VOICE_ALL_EVENTS_MARKS_2026-12-29.xlsx`, ten results as they stand beside a plainer, shorter version. The visitor replies wait for those marks.
