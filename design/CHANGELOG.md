@@ -5264,6 +5264,6 @@ The first of the eight waves in `design/proposals/VOICE_REVIEW_PLAN_2026-12-28.m
 
 **The six chains** rewritten as whole stories: EV895 and EV921, EV579 and EV580, EV838 and EV839, EV711 and EV712, EV506 and EV507, and EV879 and EV922.
 
-**Two things found on the way.** Too many scenes ended with an organization asking a question, so 39 endings now land on something a person does. And shorter choice texts had dropped the hint of who will mind, so 82 choices say it again ("..., though the growers will want to know why"). Hours are printed on the button by the game and are not repeated in the words.
+**Two things found on the way.** Too many scenes ended with an organization asking a question, so 39 endings now land on something a person does. And shorter choice texts had dropped the hint of who will mind, so 87 choices say it again ("..., though the growers will want to know why"). Hours are printed on the button by the game and are not repeated in the words.
 
 **The tool:** `tools/voice_batch.py` shows, checks, and applies a batch of texts, and lists the events still to do. The batches are kept in `design/review/voice_waves/`. **For Cameron to mark:** 16 results in `design/review/VOICE_WAVE_1_MARKS_2026-12-29.xlsx`.
