@@ -98,3 +98,5 @@ Eight staff lines were drawn at random from the 283 in Cameron's workbook of 202
 **Result: partly.** The subject and the stance matched. Mine ran longer (median 22.5 words against 13.5). When staff tell the player what to offer, the workbook names it ("a resort with no casino floor") and mine stayed vague ("something better"). Both lessons are in guide 1.3, section 2A.
 
 **Limits.** Eight lines are a small sample, and they are staff lines, not scenes. I cannot tell which lines in that workbook Cameron wrote by hand. Some end on the kind of aphorism he ruled out nine days later ("Exercises by annex mean wars by annex."). The 12 pilot scenes are the real test.
+
+**Word ruling (Cameron, 2026-12-29):** a shōtengai is a "shōtengai" or a "shopping street", never an "arcade". Use either; vary them within a scene so that neither repeats.

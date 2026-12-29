@@ -129,7 +129,7 @@ Cameron's answers to the per-organization questions. Officers and wants come fro
 | Students United | A federation of each university's student council; quiet and practical. |
 | Family Network | Childcare campaigners (parents' groups founded in the 2000s over day-care waiting lists; behind BI47); young-parent clubs (ward-level clubs that joined into one national network); a formalization of the loose groups of parents who gathered at children's playgrounds in the 1970s. |
 | Commuter Committee | Internet-empowered groups of public transit riders who came together to push ridership-quality reforms and policies; prefer to reduce reliance on private cars. |
-| Small Business Owners' Association | Shōtengai merchants (founded in the 1950s by shopping-street merchants; strongest in the old arcades); onsen and ryokan, i.e. domestic tourism, but not foreign tourism. |
+| Small Business Owners' Association | Shōtengai merchants (founded in the 1950s by shopping-street merchants; strongest in the old shōtengai); onsen and ryokan, i.e. domestic tourism, but not foreign tourism. |
 | Consumer Advocacy Network | Started in the free-market years (1973–1991) as a counterweight to the flood of cheap goods, planned obsolescence and lightly regulated goods from China and America. |
 
 ## 8. Open items
@@ -522,3 +522,7 @@ These replace the older note in section 1 that no minister changes after October
 ## 34. What the legislature is called (Cameron, 2026-12-28)
 
 The two approved terms are **Parliament** and **(the) National Assembly**. Never "the House" or "this House". The short form "the Assembly" (about 900 places) stays (Cameron, 2026-12-28). **On the floor, Ichizaki Namu is "Speaker Namu"**: the Speaker leads the floor proceedings of Parliament, so a floor vote shows that post and not President of the National Assembly (Cameron, 2026-12-28).
+
+## 35. Shōtengai (Cameron, 2026-12-29)
+
+A shōtengai is called a **shōtengai** or a **shopping street**, never an "arcade". The rule is for Yezo; the shops in a foreign train station are not a shōtengai.

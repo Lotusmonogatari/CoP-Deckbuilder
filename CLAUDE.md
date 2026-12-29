@@ -334,3 +334,4 @@ How the code is organised (autoloads, the rules-versus-screens split, the battle
 - Voice pilot version 3 after a second pass, with six rules waiting for Cameron (documents only) (2026-12-28, Cameron; branch `claude/clever-goodall-aagrc8`)
 - Voice pilot version 4: rulings on group names, humor, and length applied, and 72 proposed names in context for Cameron's yes or no (documents only) (2026-12-28, Cameron; branch `claude/clever-goodall-aagrc8`)
 - The bin-pickup answer (VQ475 D) is a promise of 2 hours, and Yezo's Air Force is at Misawa beside US forces (2026-12-28, Cameron; branch `claude/clever-goodall-aagrc8`)
+- A shōtengai is a "shōtengai" or a "shopping street", never an "arcade": 82 cells reworded (2026-12-29, Cameron; branch `claude/clever-goodall-aagrc8`)

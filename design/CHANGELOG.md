@@ -5208,3 +5208,7 @@ Cameron ruled in popups: a person comes from a local group and the national name
 ## The bin-pickup answer is a promise, and Yezo's Air Force is at Misawa (2026-12-28, Cameron)
 
 "Press the city to restore daily pickup" (VQ475 D) cost nothing. It is now a promise: 2 hours within 48, for the Small Business Owners' Association, with a drafted text for when it is kept. Misawa holds both US forces and Yezo's own Air Force (`design/CANON_RULINGS.md`). Cameron also ruled on what follows the voice pilot: his marks, then six more scenes with their follow-ups, and the large rewrite only if no more than one of the six needs a rewrite.
+
+## "Shōtengai" or "shopping street", never "arcade" (2026-12-29, Cameron)
+
+82 cells reworded in the workbook: 67 player and opponent lines, five cells of one visitor question (VQ1300), and ten in events, a level's purpose, transitions, a Stage Question, a dinner option, and a Library page. "Browse the station arcade" (VA42) stays: it is Termini Station in Rome. The ruling is in `design/CANON_RULINGS.md` section 35 and `design/VOICE_EVIDENCE.md`. In the voice pilot the proposed name became Lantern Shōtengai Shopkeepers' Club, and the note on the three "lantern" names says what it means: they are easy to mix up.
