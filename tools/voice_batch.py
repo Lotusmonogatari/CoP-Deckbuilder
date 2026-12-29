@@ -72,7 +72,7 @@ def amounts(row):
             out.append(f"{short} {value['min']}..{value['max']}" if isinstance(value, dict) and "min" in value else f"{short} {value}")
     for gain in row.get("rewards") or []:
         delta = gain["delta"]
-        delta = f"{delta['min']}..{delta['max']}" if isinstance(delta, dict) else f"{delta:+d}"
+        delta = f"{delta['min']}..{delta['max']}" if isinstance(delta, dict) else f"{delta:+d}" if isinstance(delta, int) else str(delta)
         out.append(f"{ORGS.get(gain['target'], gain['target'])}{'(' + gain['target'] + ')' if gain['target'] in ORGS else ''} {delta}")
     for owed in row.get("commitment") or []:
         out.append("then " + " ".join(str(v) for k, v in owed.items()))
