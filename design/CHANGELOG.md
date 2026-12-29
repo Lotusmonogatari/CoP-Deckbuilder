@@ -5315,3 +5315,20 @@ After "Merge and proceed with the visitor replies", every Office Hours question 
 **After Cameron's answers the same day.** Yezo has no counties: one choice (VQ460) and four debate lines now say sub-prefecture, town, or village. Seven questions about the port had the visitor quoting themselves by name ("Mr. Kikuchi says", asked by Kikuchi: VQ1322, VQ1326 to VQ1329, VQ1332, and VQ1333); they now quote the harbor master, the crew, or a supplier.
 
 The texts are kept in `design/review/voice_replies/`, and `tools/reply_batch.py` checks and applies them. All of it is a draft. The claim stories and the dinner and tour answers come next.
+
+## Voice review: claim stories, and dinner and tour answers (2026-12-29, Cameron)
+
+After "continue with the claim stories and dinner and district tour answers", the last long texts of the review were gone through in the same plain voice. The choices, their costs, and what they change are as before.
+
+| What | How it stands |
+|---|---|
+| Claim stories | 79 rewritten (R21 and S22, which Cameron approved, were left out) |
+| Dinner and tour answers | all 401: the answer at the table or on the walk, and for 358 of them the kept promise |
+| Middle length of an answer | about 40 words |
+| Middle length of a kept promise | about 78 words |
+
+**Two rules.** A claim story tells what people say and never states that the player did it. An answer at a dinner or on a tour names no guest by organization, because the player picks the guests and that person may not have been invited: residents, shop owners, servers, and "one guest" speak in place of them.
+
+The texts are kept in `design/review/voice_hosted/`, and `tools/story_batch.py` checks and applies them. All of it is a draft. A test about a claim without a story now makes its own (`tests/test_accusation_run.gd`).
+
+**Art lists refreshed.** `design/review/op_art_priority_2026-12-29.md` (opponents: 85 with nothing drawn, 9 with one borrowed picture) and `design/review/ART_NEEDED_2026-12-29.md` (40 other pictures needed, and what would be nice).

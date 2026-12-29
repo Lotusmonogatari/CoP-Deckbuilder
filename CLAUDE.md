@@ -342,3 +342,4 @@ How the code is organised (autoloads, the rules-versus-screens split, the battle
 - Voice review: the remaining 593 events rewritten, the leading group named again in 171 setups, and ten results in two versions for Cameron to mark (2026-12-29, Cameron; branch `claude/clever-goodall-aagrc8`)
 - Voice review: all 822 events gone through again in the plain voice of Cameron's marks, 2,986 results, no humor written by Claude (2026-12-29, Cameron; branch `claude/clever-goodall-aagrc8`)
 - Voice review: every visitor reply in the plain voice, 1,632 Office Hours questions and their kept promises, `tools/reply_batch.py` (2026-12-29, Cameron; branch `claude/clever-goodall-aagrc8`)
+- Voice review: 79 claim stories and all 401 dinner and tour answers in the plain voice, `tools/story_batch.py`, and refreshed art lists (2026-12-29, Cameron; branch `claude/clever-goodall-aagrc8`)

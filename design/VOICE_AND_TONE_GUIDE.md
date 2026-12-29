@@ -178,7 +178,9 @@ Covers event titles, flavor, choices and results (Events, Event Choices, Decisio
 | Setup (1.3) | Says who wants what, and why each side minds. Two neighborhoods "refuse the station" is not enough; one has trucks passing its school. |
 | Endings (draft, 2026-12-29) | Vary them. Ending on an organization that "asks" or "would like to know" becomes a habit quickly; more often, end on what a person does about it. |
 | Genderless | Unnamed people get no he, she, mother, grandmother and the like. |
-| Tool | `python3 tools/voice_batch.py` shows an event with its costs and effects, checks a batch of new texts against this table, writes them into the workbook, and lists what is left. `python3 tools/reply_batch.py` does the same for the visitor replies, by batches of 50 questions. |
+| Tool | `python3 tools/voice_batch.py` shows an event with its costs and effects, checks a batch of new texts against this table, writes them into the workbook, and lists what is left. `python3 tools/reply_batch.py` does the same for the visitor replies, by batches of 50 questions, and `python3 tools/story_batch.py` for the claim stories and the dinner and tour answers. |
+| Dinner and tour answers | What happens at the table or on the walk: 28 to 55 words, with somebody who is sure to be there (a resident, a shop owner, a server) and a second side that minds. Never "the guest from the" and an organization: the player picks the guests, so that person may not have been invited. A kept promise: 55 to 80 words, with what stood in the way, what the player did, what the guests receive, and what is still open. |
+| Claim stories | 60 to 80 words of what people say about the player. The story never says that it is true. |
 
 Model (approved by Cameron, 2026-12-28; the last group became a local one on 2026-12-29), EV903 B, *Take a shovel, and move it to the park*:
 
