@@ -5247,3 +5247,5 @@ Cameron marked version 5 and gave six notes, now rules in `design/VOICE_AND_TONE
 | The Boss | Beat 17 in `design/STORY_BEATS_PENDING.md`; one hint in EV782 D, by his choice. Not built |
 
 **Two things the screenshots showed.** A 45-word visitor reply ran off the bottom of the screen and closed after four seconds: a long spoken line is now set smaller and stays up for its reading time (two Balance rows, drafts). The tag on every ordinary event read "SOMETHING COMES UP (the tag only)": a note from the wording table of 2026-12-28 that was copied in by mistake, now removed.
+
+**The transfer station is in the player's own district (Cameron).** EV38 and EV62 no longer name Kitami, which is in no protagonist's district: the player's own town hall needs the site. A follow-up event now also names the same place as the event before it, as it already did with local groups.

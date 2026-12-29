@@ -51,5 +51,20 @@ func test_an_event_its_results_and_its_follow_up_name_the_same_group() -> void:
 				assert_string_contains(str(choice["result_text"]), group)
 
 
+func test_a_follow_up_names_the_same_place_as_the_event_before_it() -> void:
+	DataDB.use_protagonist("PC04")   # Block 3 has several town halls
+	var names := PlaceTokens.names_by_type(DataDB.places, "PC04")
+	var starts := LocalGroups.chain_starts(DataDB.event_choices)
+	var checked := 0
+	for index in DataDB.events.size():
+		var event: Dictionary = DataDB.events[index]
+		var id := str(event.get("event_id", ""))
+		var template := str(DataDB._place_templates.get("event_id|%d|flavor" % index, ""))
+		if starts.has(id) and template.contains("{place:town_hall}"):
+			assert_string_contains(str(event["flavor"]), PlaceTokens.fill("{place:town_hall}", names, "", str(starts[id])))
+			checked += 1
+	assert_gt(checked, 0, "some follow-up names a town hall")
+
+
 func test_an_event_that_names_no_group_says_so() -> void:
 	assert_eq(DataDB.event_group("EV38", "BO06"), "")

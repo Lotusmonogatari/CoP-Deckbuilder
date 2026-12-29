@@ -844,8 +844,9 @@ func _fill_place_tokens() -> void:
 					else:
 						continue
 				var id := str(row.get(entry[1], ""))
-				row[field] = LocalGroups.fill(PlaceTokens.fill(str(_place_templates[key]), names, town, id), local_groups, org_names,
-					str(player.get("player_id", "")), str(_event_chain_starts.get(id, id)))
+				var first := str(_event_chain_starts.get(id, id))   # a follow-up names the same place and group as the event before it
+				row[field] = LocalGroups.fill(PlaceTokens.fill(str(_place_templates[key]), names, town, first), local_groups, org_names,
+					str(player.get("player_id", "")), first)
 	_fill_arena_names(names, town)
 
 
