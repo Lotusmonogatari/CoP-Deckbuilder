@@ -46,7 +46,11 @@ for eid, rows in CHOICES.items():
 # Organizations that a scene may show by the people in them, since they have no local groups.
 SEEN_AS = {"BO01": r"\bparty\b|\bwhip", "BO02": r"\bfaction\b", "BO03": r"\bsupporters?\b|\bk.enkai\b", "BO05": r"\bChamber\b", "BO08": r"\breporters?\b|\bpaper\b|\bnews",
            "BO17": r"\bcolleagues?\b|\bmembers?\b|\bminister\b", "BO18": r"\bvoters?\b|\bresidents?\b|\btown\b|\bdistrict\b", "BO31": r"\bactivists?\b|\bvolunteers?\b",
-           "BO32": r"\bcommittee\b"}
+           "BO32": r"\bcommittee\b", "BO04": r"\bmayors?\b", "BO06": r"\bneighbors?\b|\btowns?\b|\bcouncil\b", "BO07": r"\bfish\w*|\bcrews?\b|\bharbor\b", "BO09": r"\bworkers?\b|\bforeman\b|\bunion\b",
+           "BO10": r"\bgrowers?\b|\bdair(y|ies)\b|\bfarm\w*", "BO11": r"\bstudents?\b", "BO12": r"\bfamil(y|ies)\b|\bparents?\b|\bchild(ren)?\b", "BO13": r"\bGuild\b|\bpotters?\b",
+           "BO16": r"\bengineers?\b|\blaborator\w+|\bresearch\w*", "BO21": r"\bcare\b|\bcaregivers?\b|\bnurses?\b|\bclinic\b", "BO22": r"\bveterans?\b|\bsoldiers?\b",
+           "BO24": r"\bbank(s|er|ers)?\b|\binvestors?\b", "BO25": r"\bshop(s|keepers?)?\b|\bshop owners?\b", "BO30": r"\bvalley\b|\bvillages?\b"}
+SEEN_AS["BO05"] += r"|\bexporters?\b|\bcompan(y|ies)\b|\brefiner(y|ies)\b|\bbusiness\w*"
 QUESTIONED = [(r"\bthe state\b", "the state"), (r"\barcades?\b", "arcade"), (r"\bmakers\b", "makers"), (r"¥", "yen sign"), (r"\bthe house\b", "the house?"),
               (r"\b(two|three|four|five|both|all|half) of your staff\b|\byour staff (are|have|is|answer|ask|hear|heard)\b", "assumes staff"),
               (r"\breceptionist\b", "assumes a receptionist"), (r"\b(he|she|his|her|him|hers|grandmother|grandfather|mother|father|man|woman|husband|wife)\b", "gendered?"),
