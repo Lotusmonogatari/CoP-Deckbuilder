@@ -136,6 +136,23 @@ The shares are a guide for a batch, not a per-line test. A bill whose lines all 
 
 Covers event titles, flavor, choices and results (Events, Event Choices, Decision Scenes), visitor questions and replies (Visitor Questions), accusers, claims, outlets and the Office ticker. Sections 1 to 6 are about combat lines and do not apply here, except the universal rules in section 2 that are about words (spelling, no game words, canon names). The information standards still bind: stakes before a choice, results after, and text about an unnamed person is genderless.
 
+## The voice in two sentences (Cameron's marks, 2026-12-29)
+
+> Plain, active accounts in which every sentence names who acts and what they want, the policy problem is stated outright, and each side answers with one clear, sometimes sharp complaint. No riddles, clever last clauses, or narrator jokes; results stay realistic and unfinished: a request is filed, money starts to be raised, somebody is still unhappy.
+
+**Claude does not write humor.** ("Don't try to write humor or jokes. I can punch up the lines later.") This replaces every line below that allows a light touch: write the plain version, and leave the wit to Cameron.
+
+| Rule from the ten marks | Not this | This |
+|---|---|---|
+| A quote says plainly who speaks and what they mean | "The driver asked if I had done this before," says the one who never had | "The parents asked if I had done this before," says the ambulance driver |
+| No second half that tries to be clever | "Half an hour is long enough to put the armor on, and to take it off again" | "Half an hour is long enough to put the armor on" |
+| The player starts something; it is seldom finished on the spot | You get a second ambulance. They raise the money | You file a request for a second ambulance. They start to raise the money |
+| Say the thing, not a short name for it | health cover, the cover | health insurance |
+| A sharp quote states the principle and who it applies to | "If it is bad for us, it is bad for you" | "No distractions from class. That applies to teachers and our parents tracking our every move" |
+| People react in a way that can be seen | Some parents had wanted an adult to say no | A dozen angry-faced parents want you to tell their children "no", but the principal sighs in relief |
+| Voters are not a club | Constituency Voters have been reading | your constituents, the voters in your constituency |
+| Staff are staff | your assistant | your staff member, `{staff}` (only after a choice that sends one) |
+
 ## Events and Decision! scenes
 
 | **Part** | **Rule** |
@@ -144,8 +161,8 @@ Covers event titles, flavor, choices and results (Events, Event Choices, Decisio
 | One conversation | The flavor (the opening cue), the choice and the result read as one exchange. The result answers what the flavor set up and what the choice did, in the same cast of people and the same place. |
 | Choice Text | The plain action and its cost, in the same wording style every time ("Give the paper the story"). No flavor and no moral before the choice. Stakes (what happens if the player declines or ignores it) are said plainly here. |
 | Result Text (1.3) | **A short scene that answers this choice:** what the player does, who answers and how, what is different now, and what stays behind (a cost, a debt, a person who will remember). A small moment may answer only the first two. Not the player's feelings, not a lesson, and **not a joke from the narrator**. |
-| Length (1.3) | Ordinary events and follow-ups about 60 to 80 words (Cameron's own 13 results of 2026-12-29 have a median of 78). Decision! scenes 70 to 100. Declining 25 to 45: it has a consequence, too. |
-| Humor (1.3, revised 2026-12-29) | A light touch may open a scene. **A person or group in a result may say or do something funny or sharp** ("Lobbyist dinners?"). The narrator makes no jokes of its own, and none are added after the event is over (Cameron, 2026-12-29). A death, a serious illness, or a scandal has none. |
+| Length (1.3) | Ordinary events and follow-ups 60 to 80 words (Cameron's own 13 results of 2026-12-29 have a median of 78). Decision! scenes 70 to 95. Declining 25 to 45: it has a consequence, too. |
+| Humor (1.3; **replaced by the box above for anything Claude writes**) | A light touch may open a scene. **A person or group in a result may say or do something funny or sharp** ("Lobbyist dinners?"). The narrator makes no jokes of its own, and none are added after the event is over (Cameron, 2026-12-29). A death, a serious illness, or a scandal has none. |
 | Group names (revised 2026-12-29) | **A local group speaks, not the national organization.** Write the chip `{group:BO06}` and the game picks a name from the player's district, the same one in the event and its follow-ups. The national name stays only in the pattern "the Veterans' Association's Dogs of Service Collaborative", or for something only the organization can do. Some names are plural, so write a verb that fits both: "members of the {group:BO06} put up a sign", or the past tense. Only names in the workbook, or names Cameron has approved. |
 | Quoted speech (2026-12-29) | Let the person with something at stake say it in quotation marks, in about half of the results. From Cameron's 13 rewrites, 6 of which quote someone. |
 | Policy words (2026-12-29) | Name the real issue ("cost sharing, liability, and coordination"), and give the cause before the effect ("which is why the towns ask for..."). |

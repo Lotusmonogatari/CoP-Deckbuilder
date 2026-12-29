@@ -18,7 +18,7 @@ import sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "tools" / "workbook"))
-WAVES = ROOT / "design" / "review" / "voice_waves"
+WAVES = ROOT / "design" / "review" / "voice_plain"   # the second pass, in version B (2026-12-29); the first is in voice_waves
 
 
 def load(name):
@@ -62,7 +62,10 @@ SEEN_AS["BO22"] += r"|\bofficers\b"
 SEEN_AS["BO11"] += r"|\bschool\b|\bhockey\b|\bcollege\b"
 SEEN_AS.update({"BO26": r"\bConsumer\b|\bshoppers?\b", "BO23": r"\bTaxpayers\b|\btax office\b|\bauditor\b", "BO19": r"\bpriest\b|\babbot\b|\btemple\b", "BO20": r"\bcaretaker\b|\bshrine\b|\bpriest\b", "BO15": r"\bTraditional Society\b|\bfolk\b|\btradition\w*", "BO14": r"\bcommuters?\b|\bpassengers?\b|\bCommuter Committee\b|\bdrivers?\b",
                 "BO27": r"\bresidents?\b|\bapartments?\b|\btenants?\b|\bneighbors?\b|\bcoach\b", "BO28": r"\belders?\b|\bAinu\b", "BO29": r"\bAinu\b|\bguide\b"})
-QUESTIONED = [(r"\bthe state\b", "the state"), (r"\barcades?\b", "arcade"), (r"\bmakers\b", "makers"), (r"¥", "yen sign"), (r"\bthe house\b", "the house?"),
+QUESTIONED = [(r"\bassistants?\b", "say staff member"), (r"Constituency Voters", "voters are not a group: your constituents"), (r"\b(health|the|its|their) cover\b", "say health insurance"),
+              (r"\bone (can|could|might|may)\b|\b(quite|rather|astonishingly|a good (deal|many)|a great many)\b", "narrator's manner"), (r"\bIt (turns|comes) out\b", "narrator's manner"),
+              (r"\beleven\b", "favorite number"), (r"\b(nobody|somebody)\b[^.]*\bnobody\b", "riddle?"), (r"\bas if\b|\blike an? \w+", "simile?"),
+              (r"\bthe state\b", "the state"), (r"\barcades?\b", "arcade"), (r"\bmakers\b", "makers"), (r"¥", "yen sign"), (r"\bthe house\b", "the house?"),
               (r"\b(two|three|four|five|both|all|half) of your staff\b|\byour staff (are|have|is|answer|ask|hear|heard)\b", "assumes staff"),
               (r"\breceptionist\b", "assumes a receptionist"), (r"\b(he|she|his|her|him|hers|grandmother|grandfather|mother|father|man|woman|husband|wife)\b", "gendered?"),
               (r"\ball (afternoon|day|morning|evening|night)\b|\bspend the (afternoon|day|morning)\b", "longer than the hours?"),
@@ -147,7 +150,7 @@ def check(batch):
             continue
         row, words = CHOICES[eid][part], len(text.split())
         decline = row["choice_text"] == "Decline" or part == "L"
-        low, high = (22, 50) if decline else (60, 115) if eid in SCENES else (48, 95)
+        low, high = (20, 45) if decline else (60, 98) if eid in SCENES else (50, 84)   # Cameron, 2026-12-29: version B
         if not low <= words <= high:
             note(f"{words} words")
         setup = new.get((eid, "S"), event["flavor"] or "")

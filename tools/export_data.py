@@ -4946,7 +4946,7 @@ def check_event_leads(data, report):
         for lead in leads:
             if lead not in names:
                 report.error(f"Events {eid}", f"Lead Organizations names '{lead}', which is not an organization")
-            elif names[lead] and names[lead].lower() not in own_text and "{group:%s}" % lead.lower() not in own_text:
+            elif names[lead] and ("constituen" if lead == "BO18" else names[lead].lower()) not in own_text and "{group:%s}" % lead.lower() not in own_text:
                 report.warn(f"Events {eid}", f"lead {lead} ({names[lead]}) is not named in the event's own title or flavor text")
 
 

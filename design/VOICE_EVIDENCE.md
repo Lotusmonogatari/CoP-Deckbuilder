@@ -128,3 +128,15 @@ Eight staff lines were drawn at random from the 283 in Cameron's workbook of 202
 **Limits.** Eight lines are a small sample, and they are staff lines, not scenes. I cannot tell which lines in that workbook Cameron wrote by hand. Some end on the kind of aphorism he ruled out nine days later ("Exercises by annex mean wars by annex."). The 12 pilot scenes are the real test.
 
 **Word ruling (Cameron, 2026-12-29):** a shōtengai is a "shōtengai" or a "shopping street", never an "arcade". Use either; vary them within a scene so that neither repeats.
+
+## Ten results in two versions (Cameron, 2026-12-29)
+
+`design/review/VOICE_ALL_EVENTS_MARKS_2026-12-29_CMG.xlsx`. **He took version B (plain, 60 to 80 words) in every case**: seven as they stood, three with his own changes, and none of version A. "Don't try to write humor or jokes or version A type lines. Lean towards version B, with my notes, and I can punch up the lines later."
+
+| Code | His change or note | What it teaches |
+|---|---|---|
+| EV609 A | "The parents asked if I had done this before," says the ambulance driver, "I simply shrug and move on knowing I will be back under that light soon." You file a request for a second ambulance. ... "for the road eager to break their axles." | "Says the one who never had" was "a meaningless line": no clear subject, several readings. The player files a request and is not handed the ambulance |
+| EV757 A | The students "start to raise the money for a piano tuner"; the elder's quote stops at "long enough to put the armor on" | "And to take it off again" is unclear, "if its a joke it makes no sense either" |
+| EV872 B | "three evenings considering every loophole"; the rule covers "teachers and parents, too"; "No distractions from class. That applies to teachers and our parents tracking our every move"; "A dozen angry-faced parents want you to tell their children "no" but the principal sighs in relief." | A quote that states a principle; a reaction that can be seen; one person is relieved while another is not |
+| EV627 B | Never "your assistant": staff member, and only when one is hired. Never "Constituency Voters" as one group. Check subject and verb | Added to the checker |
+| EV861 A | "Health cover" is unclear: "is this a health tax, health insurance, health plan?" | Name the thing in full |

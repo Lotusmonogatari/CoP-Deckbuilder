@@ -30,7 +30,10 @@ func test_every_lead_in_the_data_exists_and_is_named_in_its_events_text() -> voi
 		for id: String in EventLeads.of(event):
 			assert_true(known.has(id), "%s: %s is an organization" % [event.get("event_id", ""), id])
 			var group := DataDB.event_group(event_id, id)   # a local group speaks for its organization (2026-12-29)
-			assert_true(EventLeads.names_in_text(event, str(known.get(id, "")) if group.is_empty() else group), "%s: %s is named in its own text" % [event_id, id])
+			var spoken := str(known.get(id, "")) if group.is_empty() else group
+			if id == "BO18":   # voters are not a club (Cameron, 2026-12-29): "your constituents", "the voters in your constituency"
+				spoken = "constituen"
+			assert_true(EventLeads.names_in_text(event, spoken), "%s: %s is named in its own text" % [event_id, id])
 			with_leads += 1
 	assert_gt(with_leads, 0, "some events have leads")
 
