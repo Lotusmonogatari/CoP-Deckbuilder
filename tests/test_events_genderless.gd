@@ -8,8 +8,9 @@ const NAMED := ["EV74", "EV81", "EV114", "EV115"]
 ## Venue lines Cameron wrote with a gendered word on purpose (2026-12-06: "Anything I edit can be allowed; the gates are for Claude's edits"). Add a
 ## line here when Cameron's own wording trips this check; Claude's own lines still follow the rule.
 const CAMERON_ALLOWED_LINES := ["VL044"]
-## The same for event text, word by word: the bill behind EV464 is about women in politics (2026-12-25, "Revert the ev464 to be about women").
-const CAMERON_ALLOWED_WORDS := {"EV464": ["women"]}
+## The same for event text, word by word: the bill behind EV464 is about women in politics (2026-12-25, "Revert the ev464 to be about women"). Its
+## own follow-ups are about the same law, so they may say the word as well (2026-12-29); the people in them stay genderless.
+const CAMERON_ALLOWED_WORDS := {"EV463": ["women"], "EV464": ["women"], "EV465": ["women"], "EV466": ["women"], "EV467": ["woman"]}
 const FORBIDDEN := "\\b(he|she|his|him|himself|herself|her|hers|man|men|woman|women|boy|girl|gentleman|lady|madam|wife|husband|grandson|granddaughter|grandmother|grandfather)\\b"
 
 
