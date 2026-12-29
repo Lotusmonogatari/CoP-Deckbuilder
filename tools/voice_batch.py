@@ -52,11 +52,15 @@ SEEN_AS = {"BO01": r"\bparty\b|\bwhip", "BO02": r"\bfaction\b", "BO03": r"\bsupp
            "BO24": r"\bbank(s|er|ers)?\b|\binvestors?\b", "BO25": r"\bshop(s|keepers?)?\b|\bshop owners?\b", "BO30": r"\bvalley\b|\bvillages?\b"}
 SEEN_AS["BO05"] += r"|\bexporters?\b|\bcompan(y|ies)\b|\brefiner(y|ies)\b|\bbusiness\w*"
 SEEN_AS["BO25"] += r"|\bhotel\b|\btraders?\b|\bowners?\b|\binn(keeper)?\b|\bbutcher\b"
+SEEN_AS["BO01"] += r"|\bHeadquarters\b"
+SEEN_AS["BO05"] += r"|\bemployers?\b|\bfirms?\b"
+SEEN_AS["BO25"] += r"|\bteahouse\b|\bcaf\w|\bstall(s|holders?)?\b"
 SEEN_AS["BO06"] += r"|\bassociations?\b|\bresidents?\b"
-SEEN_AS["BO09"] += r"|\bcleaners?\b|\bclerk\b|\bLabor Federation\b"
+SEEN_AS["BO09"] += r"|\bdockhands?\b|\bsteelworkers?\b|\btypists?\b|\bcleaners?\b|\bclerk\b|\bLabor Federation\b"
 SEEN_AS["BO16"] += r"|\bfounder\b|\bInnovation Society\b"
 SEEN_AS["BO22"] += r"|\bofficers\b"
-SEEN_AS.update({"BO19": r"\bpriest\b|\babbot\b|\btemple\b", "BO20": r"\bcaretaker\b|\bshrine\b|\bpriest\b", "BO15": r"\bTraditional Society\b|\bfolk\b|\btradition\w*", "BO14": r"\bcommuters?\b|\bpassengers?\b|\bCommuter Committee\b|\bdrivers?\b",
+SEEN_AS["BO11"] += r"|\bschool\b|\bhockey\b|\bcollege\b"
+SEEN_AS.update({"BO26": r"\bConsumer\b|\bshoppers?\b", "BO23": r"\bTaxpayers\b|\btax office\b|\bauditor\b", "BO19": r"\bpriest\b|\babbot\b|\btemple\b", "BO20": r"\bcaretaker\b|\bshrine\b|\bpriest\b", "BO15": r"\bTraditional Society\b|\bfolk\b|\btradition\w*", "BO14": r"\bcommuters?\b|\bpassengers?\b|\bCommuter Committee\b|\bdrivers?\b",
                 "BO27": r"\bresidents?\b|\bapartments?\b|\btenants?\b|\bneighbors?\b|\bcoach\b", "BO28": r"\belders?\b|\bAinu\b", "BO29": r"\bAinu\b|\bguide\b"})
 QUESTIONED = [(r"\bthe state\b", "the state"), (r"\barcades?\b", "arcade"), (r"\bmakers\b", "makers"), (r"¥", "yen sign"), (r"\bthe house\b", "the house?"),
               (r"\b(two|three|four|five|both|all|half) of your staff\b|\byour staff (are|have|is|answer|ask|hear|heard)\b", "assumes staff"),
