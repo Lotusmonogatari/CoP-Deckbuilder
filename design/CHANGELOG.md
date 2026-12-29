@@ -5280,3 +5280,21 @@ Every event that wave 1 had not reached is rewritten in batches 16 to 45 of `des
 | Leading organizations | 171 setups had lost the name of the group whose icon stands on the card; it is named again (`tests/test_event_leads.gd`) |
 
 **For Cameron to mark:** `design/review/VOICE_ALL_EVENTS_MARKS_2026-12-29.xlsx`, ten results as they stand beside a plainer, shorter version. The visitor replies wait for those marks.
+
+## Voice review: every event in the plain voice of Cameron's marks (2026-12-29, Cameron)
+
+Cameron marked ten results in two versions and took the plainer one ten times out of ten: "Don't try to write humor or jokes ... Lean towards version B, with my notes, and I can punch up the lines later." All events were gone through again in 17 batches of 50, with the rules read again before each batch.
+
+| What | Amount |
+|---|---|
+| Events gone through | 822 |
+| Results rewritten | 2,986 |
+| Setups made plain | 669 |
+| Middle length of a result (declining aside) | 82 words (it was 23 in `main`, and 89 after the first pass) |
+| Left as they were | EV120 and EV149, 17 broken promises, his marked pilot, and the results in his own words (`design/review/voice_plain/LEAVE.md`) |
+
+**The voice in short** (`design/VOICE_AND_TONE_GUIDE.md`, 2B): every sentence names who acts and what they want, the problem is stated outright, each side answers with one clear complaint, and the outcome stays unfinished. Claude writes no humor in it; Cameron adds that himself.
+
+**Two rules in the checks.** An event led by the voters says "your constituents" or "the voters in your constituency" and never "Constituency Voters". The follow-ups of the candidates' law (EV463, EV465 to EV467) may say "women", as EV464 does, and the people in them stay genderless.
+
+The texts are kept in `design/review/voice_plain/`, and `tools/voice_batch.py` checks and applies them. All of it is a draft. The visitor replies, the claim stories, and the dinner and tour answers come next.
