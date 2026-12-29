@@ -11,7 +11,7 @@ Version 1.3 (draft for Cameron) · December 28, 2026 (1.2: December 17, 2026; 1.
 | Topic | Rule now | Where |
 |---|---|---|
 | Event results | A short scene of about 60 words, and 70 to 100 for Decision! scenes; not "one to three sentences" | 2B |
-| Humor in events | In the setup; a funny event may stay in a result when it is what happened, a funny remark may not | 2B |
+| Humor in events | In the setup, and in what a person or group in the scene says or does. The narrator makes no jokes of its own (Cameron, 2026-12-29) | 2B |
 | What to follow exactly | Three levels: fixed, set shape, and free | 2C |
 | How to review | Eight questions, asked in context; no single word fails a non-combat text | 2C |
 | Staff lines before a debate | Name the attack to expect, then the exact thing to say or offer | 2A |
@@ -143,10 +143,14 @@ Covers event titles, flavor, choices and results (Events, Event Choices, Decisio
 | Voice | Warmer and more human than the earlier dry, wry narrator. Second person. The people in the scene want something and feel something; small details are welcome but the narrator does not wink at the reader. |
 | One conversation | The flavor (the opening cue), the choice and the result read as one exchange. The result answers what the flavor set up and what the choice did, in the same cast of people and the same place. |
 | Choice Text | The plain action and its cost, in the same wording style every time ("Give the paper the story"). No flavor and no moral before the choice. Stakes (what happens if the player declines or ignores it) are said plainly here. |
-| Result Text (1.3) | **A short scene that answers this choice:** what the player does, who answers and how, what is different now, and what stays behind (a cost, a debt, a person who will remember). A small moment may answer only the first two. Not the player's feelings, not a lesson, and **not a joke at the end**. |
-| Length (1.3) | Ordinary events and follow-ups about 60 words (45 to 70). Decision! scenes 70 to 100. Declining 25 to 45: it has a consequence, too. |
-| Humor (1.3) | A light touch may open a scene. **A funny event may stay in a result when it is what happened** (EV903 A: it snows again, and the two neighbors wait to see who will move first). A funny remark added at the end may not (Cameron, 2026-12-28). A death, a serious illness, or a scandal has none. |
+| Result Text (1.3) | **A short scene that answers this choice:** what the player does, who answers and how, what is different now, and what stays behind (a cost, a debt, a person who will remember). A small moment may answer only the first two. Not the player's feelings, not a lesson, and **not a joke from the narrator**. |
+| Length (1.3) | Ordinary events and follow-ups about 60 to 80 words (Cameron's own 13 results of 2026-12-29 have a median of 78). Decision! scenes 70 to 100. Declining 25 to 45: it has a consequence, too. |
+| Humor (1.3, revised 2026-12-29) | A light touch may open a scene. **A person or group in a result may say or do something funny or sharp** ("Lobbyist dinners?"). The narrator makes no jokes of its own, and none are added after the event is over (Cameron, 2026-12-29). A death, a serious illness, or a scandal has none. |
 | Group names (1.3) | **A person who walks in comes from a local group** ("a parent from the Shitamachi Alliance"). The national name is used when the organization itself acts, such as writing a letter, or when the setup or the follow-up already names it (Cameron, 2026-12-28). Only names in the workbook, or names Cameron has approved. |
+| Quoted speech (2026-12-29) | Let the person with something at stake say it in quotation marks, in about half of the results. From Cameron's 13 rewrites, 6 of which quote someone. |
+| Policy words (2026-12-29) | Name the real issue ("cost sharing, liability, and coordination"), and give the cause before the effect ("which is why the towns ask for..."). |
+| Declining (2026-12-29) | Mostly what happens to the people who asked. **Now and then** the player enjoys something instead (a hockey match), for a smaller request, and never the same pastime twice. Used so far: ice hockey with a bento (EV914), a martial arts live stream (EV693). |
+| New group names (2026-12-29) | Cameron prefers Alliance, Collective, Association, Society, or Network to Table, Circle, or Club, and a Japanese word where it carries the idea (okami, akiya, shokunin). The scene explains the word once: "an innkeeper from the Okami Association". |
 | Follow-ups (1.3 draft) | Read a result with the event it leads to. The two may not play the same moment, contradict each other, or call the same people by different names. |
 | Effects (1.3) | Every organization whose standing moves is seen in the setup or the result, or a member of it is, so the player can tell why it moved. Put it inside the scene; do not end every scene with an organization calling to complain. |
 | Setup (1.3) | Says who wants what, and why each side minds. Two neighborhoods "refuse the station" is not enough; one has trucks passing its school. |

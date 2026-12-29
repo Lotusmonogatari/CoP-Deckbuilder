@@ -47,6 +47,17 @@ He also drafted about 560 overheard lines (Venue Lines, note "Cameron's draft"),
 | 2026-12-08 | LD16 | Build the frontier. Roads, rail, ports, power and broadband must reach every corner of Yezo, or the country is not whole. | The FP is a voice for their connectivity through the force of government to muster roads, rail, ports, power, and, more recently, broadband. | A slogan becomes an explanation |
 | 2026-12-08 | LD17 | No permanent elites. We are skeptical of big systems, and of the arrangements made inside them. | FPI is a set of individuals that use an amalgamation of systems and elites to, ultimately, weaken their control of the machinery of government. | The same, with the irony stated plainly |
 
+**2026-12-29, the voice pilot (13 results).** His full wording is in `design/review/VOICE_PILOT_MARKS_2026-12-28_v4_CMG.xlsx`, and cleaned in `VOICE_PILOT_2026-12-29_v5.md`. The clearest differences:
+
+| Where | Draft | His version | What changed |
+|---|---|---|---|
+| EV120 B | one asks what you mean to do with the money | "If we donate to your campaign, where will the money go? Lobbyist dinners?" | The neighbor speaks, with an edge |
+| EV149 B | signed its letter because it expected one | signed its letter expecting a fierce debate over cost sharing, liability, and coordination | The policy is named |
+| EV914 A | tells the whole Kōenkai what you did for the family | promises to tell the whole kōenkai of your "generous intervention" | The irony sits in someone's words |
+| EV914 D | you do nothing; your supporter waits by the telephone | you enjoy a bento lunch and an ice hockey match; the supporter complains to the kōenkai | The player does something |
+| EV693 A | asks who will pay for the assistant | asks if a tax-funded staff member will be "retired early to help a special interest group" | A group may be sharp |
+| EV693 C | the professor holds on to the box a little longer than the others | the professor leafs through old photos stored inside | No quiet last image |
+
 ## 3. What he rejected, in his words
 
 | Date | About | What he said |
@@ -77,6 +88,7 @@ He also drafted about 560 overheard lines (Venue Lines, note "Cameron's draft"),
 | 2026-12-28 | Humor in the setup only; a story column for rumors and scandals | Popup answers |
 | 2026-12-28 | A funny event may stay in a result when it is what happened; a funny remark may not | Popup answer, later the same day; refines the row above |
 | 2026-12-28 | A person comes from a local group; the national name when the organization itself acts, or the setup or follow-up names it | Popup answer |
+| 2026-12-29 | People and groups in a result may be funny or sharp; the narrator may not. Pastimes when declining: now and then. This replaces "humor in the setup only" | Popup answers |
 | 2026-12-28 | Length: his earlier answer stands (a scene of about 60 words). No special limit for quiet choices was asked for | Popup answer |
 | 2026-12-28 | The 72 proposed names go into the pilot document **for his decision**. They are not canon until he marks each one | Popup answer |
 

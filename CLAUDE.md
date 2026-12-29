@@ -336,3 +336,4 @@ How the code is organised (autoloads, the rules-versus-screens split, the battle
 - The bin-pickup answer (VQ475 D) is a promise of 2 hours, and Yezo's Air Force is at Misawa beside US forces (2026-12-28, Cameron; branch `claude/clever-goodall-aagrc8`)
 - Story follow-ups wait at home and no longer stop a trip abroad; the flight card names who waits and the campaign days a trip costs, Lumina's clock stops abroad, and the mayor's housing question is open two weeks (2026-12-28, Cameron; branch `claude/clever-goodall-aagrc8`)
 - A shōtengai is a "shōtengai" or a "shopping street", never an "arcade": 82 cells reworded (2026-12-29, Cameron; branch `claude/clever-goodall-aagrc8`)
+- Voice pilot version 5: Cameron's 13 rewrites read and cleaned, 27 more redone his way, 58 local group names approved, and people in a result may be funny while the narrator may not (documents only) (2026-12-29, Cameron; branch `claude/clever-goodall-aagrc8`)

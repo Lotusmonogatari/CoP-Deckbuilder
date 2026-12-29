@@ -1,5 +1,7 @@
 # Voice review pilot, version 4: 12 pieces and 72 names to mark
 
+> **Replaced by `VOICE_PILOT_2026-12-29_v5.md`.** Cameron's marks on this version are in `VOICE_PILOT_MARKS_2026-12-28_v4_CMG.xlsx`.
+
 *2026-12-28, for Cameron. On paper only: nothing in the game has changed. Everything rewritten here is a draft. The proposed names are used here so that you can judge them in a scene. **None of them is canon until you say yes.***
 
 ## Executive summary

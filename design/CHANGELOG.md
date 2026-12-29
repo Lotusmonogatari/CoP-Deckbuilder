@@ -5227,3 +5227,7 @@ Text rows `trip.waits_line`, `trip.challenge_line`, and `trip.campaign_warning` 
 ## "Shōtengai" or "shopping street", never "arcade" (2026-12-29, Cameron)
 
 82 cells reworded in the workbook: 67 player and opponent lines, five cells of one visitor question (VQ1300), and ten in events, a level's purpose, transitions, a Stage Question, a dinner option, and a Library page. "Browse the station arcade" (VA42) stays: it is Termini Station in Rome. The ruling is in `design/CANON_RULINGS.md` section 35 and `design/VOICE_EVIDENCE.md`. In the voice pilot the proposed name became Lantern Shōtengai Shopkeepers' Club, and the note on the three "lantern" names says what it means: they are easy to mix up.
+
+## Voice pilot, version 5: Cameron's 13 rewrites read, the other 28 redone his way (2026-12-29, Cameron; documents only)
+
+Cameron rewrote all 13 results he marked. `design/review/VOICE_PILOT_2026-12-29_v5.md` lists what his edits have in common, gives his scenes with only typos and grammar repaired, rewrites 27 of the 28 he left unmarked (EV903 B was already approved), and proposes 10 new names for the 12 he left blank. 58 local groups are canon (`design/CANON_RULINGS.md` section 36) and two were turned down. The humor rule changed: people in a scene may be funny, the narrator may not. Guide and evidence file updated. Nothing in the game changed.
