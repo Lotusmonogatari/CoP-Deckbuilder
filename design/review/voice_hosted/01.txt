@@ -1,0 +1,287 @@
+## T1
+F: You walk under the old gate, and nobody talks for a while. The caretaker shows your guests where the roof has begun to leak, and names the two carpenters who could still repair it. One of the two is over eighty.
+## T2
+F: The path between the trees is muddy, and the farmer has put out boots for everybody. Your guests try an apple from the tree. "The store wants them larger," the farmer says. "These are the ones that we eat ourselves."
+## T3
+F: It is loud on the floor, and everybody is given a helmet. The supervisor knows each machine and how long it has been running. A worker shows your guests the oldest one and says that the parts for it are no longer made.
+## T4
+F: Shop owners step out to greet you as the group goes by. The croquette shop hands everybody a croquette. Across from it three shutters are down, and the owner tells your guests who used to be behind each of them.
+## T5
+F: Laundry is hanging on the balconies, and children ride past on bicycles. The chair of the block association is waiting at the corner with a list. It is about the trash collection, and your guests hear all seven points.
+## T6
+F: The boats are back, and the crates are being filled with ice. A captain explains which boats went out this morning and which of them stayed in port. "Fuel cost more than the fish would have brought," says the captain.
+## TP1
+F: A farmer at a roadside stand hears what you are talking about and joins in. The stand sells cabbages for less than the seed and the diesel cost. "Ask the store what it charges for that one," the farmer says to your guests.
+## TP2
+F: You stop in front of a small shop, and the owner comes out with the rent bill. The increase is underlined, and it begins next month. One guest asks what would help, and the owner says, "Two years without another one."
+## TP3
+F: You talk about who comes here and what they spend. An innkeeper on the street says that every room is taken for the festival, and that most of them are empty from November on. The staff have to live from both.
+## TP4
+F: The group stands in front of the oldest house on the street. You talk about what should be kept and who would pay for that. A neighbor says that the owner would like to sell it, and has been waiting for an answer from the city.
+## TP5
+F: You talk about shifts, and somebody in work clothes at the bus stop has heard you. That person has come from a night shift and has another job in the afternoon. Your guests ask how long this has been going on, and the answer is six years.
+## TP6
+F: Half of the group would like to know whom the new firms would hire. Two students who are passing by say that they would apply. A repair shop owner across the street asks if anybody will still need a person who can use a screwdriver.
+## TP7
+F: Two parents with strollers have stopped beside you. One of them has been on the waiting list for daycare since spring, and the other cares for a parent at home as well. They say that the two offices do not know about each other.
+## TP8
+F: You talk about the debt and what it costs each year. A resident points to the new fountain and asks how much it was. Nobody in the group knows, and you write the question down. Another one asks what you would not have built.
+## TP9
+F: You talk about what the public is allowed to read. A resident asked the city for the plan of this street and received a page with most of the lines blacked out. The resident has brought it along and hands it around.
+## TP10
+F: At the next corner a veteran is sitting on a bench and gets up when you mention the coast. The old battery stood on the hill behind the school. The veteran served there for two winters, and the nearest clinic for veterans is two hours away.
+## DE1
+F: The scallops are from Hakodate and come in butter with a little salt. The cook has bought them from the same boat for years and tells your guests about it. This year there were fewer of them, and they were smaller.
+## DE2
+F: The tuna is sliced thick and lies on ice. One guest takes the first piece and nods to the chef. Another asks what a fish like that costs now, and the chef gives the price and says that it has doubled.
+## DE3
+F: The steak is from Australia, and it is very good. While they are eating, two guests talk about what a farmer here would have been paid for it. "I like it," says one of them. "I would not have ordered it in my own town."
+## DE4
+F: The pork cutlet is plain and crisp, and the miso was made two streets away. A guest asks for the name of the farm. The server has it written down, because the farmer comes here to eat on Sundays.
+## DE5
+F: The vegetables were braised with apples from Aomori, and they are a little sweet. A guest remembers the dish from a grandparent's kitchen and says that there was more apple in it. The cook comes out to ask how it was done.
+## DD1
+F: The wine is French, and the server reads the name aloud. Several guests enjoy it and ask for the year. One of them turns the bottle around to see what it cost to bring it here, and that is not on the label.
+## DD2
+F: The sake is poured into a small cedar cup until it runs over the edge. One guest knows the brewery from the first sip. It has four people working in it, and the server says that they are looking for a fifth.
+## DD3
+F: The apple juice comes from an orchard in Aomori, and it is cold. The guests who have to drive home are glad about it. A bottle stands on the table, and somebody copies down the address of the orchard.
+## DD4
+F: The beer was brewed on Hokkaidō, and the name of the brewer is on the glass. A younger guest has visited the place and tells the others about it. An older one would have preferred the kind that has always been served here.
+## DD5
+F: The barley tea is hot, and the cups are filled again without anybody asking. It costs almost nothing. One guest says that this is what they drink at home, and another looks at the bar for a moment and then takes a cup as well.
+## DS1
+F: The pickles are served in small dishes, and each kind was made by the cook's family. A guest asks how long the radish was in the barrel. It was there all winter, and the cook goes to get the last jar for the table.
+## DS2
+F: There are three kinds of cheese on the board, all of them from abroad. The guests try them one after another, and two of them would like more of the blue one. Another asks if there is no good cheese from Yezo.
+## DS3
+F: The salad is cold and a little sour. The seaweed was dried on a beach in the north, and the server can say on which one. One guest knows the families who gather it and says that their children have moved away.
+## DS4
+F: The tofu was made this morning from soybeans that grew nearby. It is served with nothing but a little salt. A guest who usually leaves it on the plate has finished it, and asks the cook why it tastes different.
+## DS5
+F: The potatoes for the salad came from a farm two valleys away. The cook could have bought them for less and says so. A guest takes a second spoonful, and the talk turns to what a farmer is paid for a sack.
+## DP1
+F: You ask what a farm needs to get through a bad year. One guest thinks that the price has to be protected. Another says that families in the city would pay for that at the store. They both ask what you would do about it.
+## DP2
+F: You bring up rents, taxes, and the hours that small shops keep. The owner of the restaurant is standing beside the table and has heard it. "I closed on Mondays to save the electricity," the owner says. "Now I am thinking about Tuesdays."
+## DP3
+F: You ask how the towns could have visitors in the quiet months. One guest would build something new, and another would first repair the road. The server comes from a hot spring town and says that the last train now leaves at seven.
+## DP4
+F: You talk about old buildings and who should pay for them. There is a scroll on the wall that is older than the restaurant. One guest would like the public to pay, and another asks what would have to be given up for it.
+## DP5
+F: You ask about pay and about shifts. The table is quiet for a moment, because the server is standing there. "You may ask me," the server says, and tells your guests how long the day has been and when the last bus leaves.
+## DP6
+F: Several guests take out their phones to show you what they use. One of them has moved a whole business onto the internet. Another says that a parent at home could no longer pay a bill after the bank had closed its counter.
+## DP7
+F: One guest speaks about a parent who can no longer live alone. After that two others tell you about the same thing. They have waited months for a place in a home, and they do not know how long they can still go on.
+## DP8
+F: You ask what the public should stop paying for. Everybody has an answer, and no two of them are the same. One guest wants to begin with the salaries of the members, and looks at you to see what you will say.
+## DP9
+F: You ask if people can find out how a decision was made. A guest once requested a file and waited for a year. Another thinks that officials need to speak freely without having every word printed. They ask which of the two you agree with.
+## DP10
+F: You talk about the coast and about those who guarded it. One guest spent a winter on a patrol boat and tells the table what it was like. Another asks if there was any help afterward, and the answer is that there was a letter.
+## DC1
+F: One guest works out on a napkin what the tax cut would mean for a small firm. Another asks which service would be paid for with less money. You promise to put forward a proposal, and both of them want to read it.
+K: You promised your guests that you would do something about the taxes on business. The finance office fears that the money will be missing at the hospitals. You write a proposal for a small cut and say where the money would come from. Your guests each receive a copy. One of them thinks that it is too little and says so, and the finance committee puts it on its list for the spring.
+## DC2
+F: The table becomes quiet, and the server fills the water glasses. Then one guest asks how it would work, and another asks who would pay if it went wrong. You promise to raise it with the finance officials, and nobody asks you to hurry.
+K: You promised your guests that you would raise the idea of a crypto-yen. At a finance briefing you explain it, and the officials write down their questions. They want to know what happens to the pensions if the price falls by half. You do not have an answer to that yet. The officials agree to write a short report on the risks, and you send it to your guests when it comes.
+## DC3
+F: One guest puts down the cup so hard that the tea spills. Another says that somebody has to be able to talk about it. You promise to put your reasons in writing, and the guests at the end of the table have stopped speaking to each other.
+K: You promised your guests that you would explain why Yezo should leave its alliances. You write a short paper about what they cost and what they ask of the country. The defense ministry answers in two pages, and most of it is a list of dangers. Veterans write to you as well, some of them for the first time. Your guests receive all of it. Nobody has changed their mind, but the two sides have read each other.
+## DC4
+F: One guest sells abroad and can name the two countries that matter most. Another asks what would happen to the farms when their products come in. You promise to speak about it in the National Assembly, and you write down both of the countries.
+K: You promised your guests that you would speak for more trade agreements. At a committee hearing you name two countries that would like to buy more from Yezo. A member from a farming district asks what they would sell in return, and you read out the list. The committee asks the ministry for the figures before it goes on. You send your guests the record, and one of them has already marked the line about the rice.
+## DC5
+F: One guest thanks you with a small bow. Another asks how you would choose, because there are more roofs than money. You promise to put forward the funding, and the table begins to name the shrines that cannot wait another winter.
+K: You promised your guests money for shrines and festivals. The culture office has a list with 340 roofs on it and enough for about twenty. You ask that the ones with water coming in be taken first, and you put that into your proposal. Your guests receive a copy. A caretaker calls to say that the bucket in the main hall has been emptied twice today and asks how long the committee will need.
+## DC6
+F: One guest knows of a field that was sold to a developer last year, and it is now a parking lot. Another asks if a farmer who wants to sell should be stopped. You promise a measure that protects the land, and you say that you will answer that question in it.
+K: You promised your guests that you would protect farmland from being sold. You introduce a measure that gives other farmers the first chance to buy it. Some of the older farmers are against that, because the developers pay more, and the field is their pension. You add a year in which they may look for a fair price. Your guests get a copy. The committee will hear both sides before it decides.
+## DC7
+F: One guest says that it is a beginning. Another employs nine people and works out how much more that would be each month. You promise to propose a modest increase, and the server, who has heard it, refills your cup first.
+K: You promised your guests a modest increase in the minimum wage. You propose 25円 an hour more, and send them the figures. A cook writes that this would pay for the bus. The owner of a small restaurant writes that it is a month's rent over the year. Both of the letters go into the file for the committee. It has asked for a list of the trades that would find it hardest to pay.
+## DC8
+F: One guest holds up a phone and tells the table about a village where a call only goes through beside the cemetery. Another asks how many people live there. You promise to put forward the funding, and you ask for the name of the village.
+K: You promised your guests that you would speak for better internet in the countryside. The ministry has a map, and on it all of the villages are covered. You ask for one that shows where it works in the snow, and there are 61 gaps. Your proposal begins with the ones that have a school. You send your guests the map. The villages further down would like to know when it is their turn.
+## DC9
+F: You say that you would like to think about it before you promise anything. One guest finds that honest, and another had hoped for more. The tea is finished, and your guests put on their coats and go home in pairs.
+## TC1
+F: A shop owner in a doorway hears it and wants to know if it would apply to a place with two employees. You say that this is the kind you mean. Another resident asks what the city would then do without, and you promise to put both into a proposal.
+K: You promised your guests that you would do something about the taxes on local business. The district office fears that the library would have to close earlier. You write a proposal for shops with fewer than ten employees and say how much money would be missing. Your guests receive a copy. The owner of a stationery store calls to thank you, and a librarian calls to ask what will happen in the evenings.
+## TC2
+F: The group slows down, and nobody wants to be the first to speak. Then a retiree who has been listening asks what a crypto-yen is. You explain it twice. You promise to raise it with the finance officials, and the retiree asks you to mention the pensions.
+K: You promised your guests that you would raise the idea of a crypto-yen. At a finance briefing you explain it, and the officials would like to know who is responsible when the price falls. You tell them that a retiree on the street asked the same question. They write it at the top of the page. A report on the risks is to be ready in the fall, and you let your guests know.
+## TC3
+F: You say it, and one guest leaves the group at the next corner. A resident with a flag on the balcony calls down to ask if you are serious. You promise to put your reasons in writing, so that people can answer them.
+K: You promised your guests that you would explain why Yezo should leave its alliances. Your paper says what they cost, and what the country might be asked to do. Then you hold an hour for people who disagree, and the chairs are not enough. A veteran speaks first and for a long time. You send your guests the paper and the notes from that hour. The defense ministry has asked for the notes as well.
+## TC4
+F: Somebody who packs fish for export has joined the walk and would like to have fewer forms. A vegetable seller asks what would then come in from the other side. You promise to speak for the agreements, and you name the two countries that you have in mind.
+K: You promised your guests that you would speak for more trade agreements. At a committee hearing you talk about the packer who has to fill in nine forms for one box. A member from a farming district asks about the vegetables. You say that the agreements must have a limit for those, and the member wants to see it in writing. Your guests receive the record. The growers have asked to be heard as well.
+## TC5
+F: The caretaker of a small shrine has heard you and comes out to show the group a bucket under the roof. A resident asks if the school does not have a roof as well. You promise to put forward the funding, and to say what it would cost.
+K: You promised your guests money for shrines and for the festival. The culture office asks for an estimate, and a carpenter climbs up and finds that half of the beams are sound. That makes it cheaper than anybody had thought. You put the amount into your proposal and send your guests a copy. The parents at the school have read it, too. They have sent you a photograph of their own roof, with a ruler beside the crack.
+## TC6
+F: You are standing beside a field, and a sign says that it is for sale. The neighbor would like to buy it and cannot pay what the developer offers. You promise a measure that protects the land, and the neighbor asks how long that will take.
+K: You promised your guests that you would protect farmland from being sold. You introduce a measure that gives a neighbor six months to match an offer. The owners of the land fear that nobody will bid any longer. You talk with four of them and add that the price has to be checked by somebody from outside. Your guests get a copy. One field has been sold in the meantime, and the sign has come down.
+## TC7
+F: A cashier on a break is standing at the side door and has heard you. A bakery owner across the street has heard it, too, and says that it would cost one of the two jobs there. You promise a modest increase, and both of them would like to know how much.
+K: You promised your guests a modest increase in the minimum wage. You propose 25円 an hour more. The cashier has worked out that it would be a winter coat every year. The owner of the bakery has worked it out as well and would have to open one hour later. You send both sums to your guests together with the proposal. The committee has asked for a slower start in small shops.
+## TC8
+F: A person at the bus stop comes from a village where the internet stops when it rains. Another says that there are twelve households there and that a cable is expensive. You promise to put forward the funding, and you write down the name of the village.
+K: You promised your guests that you would speak for better internet in the countryside. The company says that it does not pay to lay a cable to so few houses. You ask what it would cost if the road were opened anyway for the water pipe, and it is a third. Your proposal says that the two should be done together. Your guests get the first map. The water office has moved its work to May.
+## TC9
+F: You say that you would like to listen before you promise anything. A resident says, "That is what the last one said, too," and shakes your hand all the same. The walk ends at the station a little earlier than planned.
+## TC10
+F: Somebody with two shopping bags sits down on the curb where the bus stop would be. The nearest one is nine minutes away, and there is no bench. A shop owner is worried about the two parking spaces. You promise to file a request for it.
+K: You promised your guests a bus stop on the old shopping street. The bus company says that it would lose two minutes on each trip. You walk the route with one of the planners and find a stop that nobody has used since the school moved. It can be given up. You file the request and send your guests the plan. The owner of the shop with the two parking spaces has written a letter against it.
+## TC11
+F: A neighbor shows the group a line on a fence post, and it is as high as your shoulder. That was the spring before last. The person who owns the field behind it would lose a strip of land. You promise to press for it before the snow melts.
+K: You promised your guests that the river bank would be reinforced. The prefecture has it on a list, and it is number fourteen. You send a photograph of the fence post with the line on it, and somebody comes to measure. The bank is lower there than on the map. It moves up to number three, and your guests receive the survey. For this spring there are sandbags, and the neighbors have been shown where they are kept.
+## TC12
+F: While you are talking, a truck drives over the crossing without slowing down. A parent has been standing there each morning with a flag that was made at home. You promise to ask for a crossing guard, and the parent shows you the hour that matters.
+K: You promised your guests a crossing guard for the school road. The city says that there has not been an accident there. You ask the parent with the flag, who has written down nineteen near ones, with the date. The city pays somebody for the morning from next month on. For the afternoon there is no money yet. You send your guests the request, and two of them have signed up to stand there until then.
+## TC13
+F: The chair of the block association names three people who did not leave the house for a week last winter. A bus driver says that the main road has to come first. You promise a plan that begins with the back streets, and the driver asks to see it.
+K: You promised your guests that the back streets would be cleared of snow first. The city says that the plows do not fit into them. You ask what would fit, and there are two small ones that are only used in the parks. Your plan sends those out at five in the morning. You send your guests a copy, and the park office would like its plows back by noon.
+## TC14
+F: Water is dripping from the gutter onto the sign of a shop, and the owner moves the vegetables to one side. The roof belongs to all of the shops together, and two of them do not want to pay. You promise to ask for funds.
+K: You promised your guests that you would ask for money for the roofs of the shopping street. The city pays half when all of the owners agree, and two of them have not. You visit both. One cannot afford it, and the other is about to retire. The association lets them pay later, and all of them sign. Your guests receive the estimate. It is good until the end of the year.
+## TC15
+F: Somebody in rubber boots steps on a plank of the loading dock, and it moves. A buyer broke an ankle there last month. The market's manager says that the dock is older than the regulations. You promise to press for the money.
+K: You promised your guests that you would ask for a new loading dock at the fish market. The city wants to wait until the whole market is renovated, and nobody can say when that will be. You bring the quote for the dock alone, and a list of six accidents. The city agrees to pay for the worst half of it. Your guests get the quote. The other half is roped off for now.
+## TC16
+F: A shop owner asks how large is too large. A young parent says that the large store is the only one that is open in the evening. You promise to put forward a limit, and the group begins to guess how wide the old cinema is.
+K: You promised your guests a limit on the size of stores near the station. The chain that owns the lot sends a lawyer, who is polite and has brought a folder. You ask the shop owners what they could offer in the evening, and four of them will stay open until eight. That goes into your draft, together with the limit. You send it to your guests. The lawyer has asked for a meeting, and so have the young parents.
+## TC17
+F: You count six closed shutters between here and the corner. A neighbor knows who has the keys to four of them. One of the owners would sooner leave it empty than let it for less. You promise to propose cheap leases for people who are starting out.
+K: You promised your guests that you would fill the empty shops. Most of the owners live upstairs and do not want strangers below them. You suggest a lease for six months, so that both sides can try it out. Three owners agree, and the city pays the insurance. Your guests receive the addresses. Fourteen people have applied for them, and one wants to repair umbrellas. The owner of the largest shop is still thinking about it.
+## TC18
+F: Somebody who has carried the shrine for years shows the group the stone steps where a carrier fell last summer. The festival committee has one box with bandages. An older neighbor does not want fences around the shrine. You promise to ask for the money.
+K: You promised your guests that you would ask for money for first aid at the festival. The committee fears that it will have to put up fences. You go along the route with a nurse and one of the carriers, and they agree on two places. A lamp and a rail at the steps are enough. The city pays for those and for two nurses. Your guests receive the plan. The committee still needs somebody who can speak to visitors in English.
+## TC19
+F: One guest imagines a banner over the gate and does not say anything. The festival's treasurer has joined you and says that there is money for one more year. You promise to draft rules for sponsors, and an older resident asks that the gate be left alone.
+K: You promised your guests rules for sponsors at the festival. The treasurer would take money from anybody, and the priest would like to be asked first. You write that no name may hang on the gate or on the shrine itself. A brewery and a bank have said that they would pay for lanterns under those rules. You send your guests a copy. The priest has read it twice and would like to add the steps.
+## TC20
+F: The clock on the school has stopped, and there is a chain on the door. A neighbor says that the roof is good and the heating is not. Some of the parents still hope that the school will open again. You promise to ask for the building.
+K: You promised your guests that the closed school would be used again. The education office does not want to give it up, in case there are children one day. You suggest a lease for five years, and that the gym stays open for everybody. The office agrees to two rooms as a beginning. Your guests receive the floor plan. Nine people have asked for a desk, and somebody has to look at the heating before the winter.
+## TC21
+F: A neighbor tells the group about a family that looked at the house on the corner in the spring. They liked it, and they could not pay for the move. Another neighbor asks if those who have always lived here will get something, too. You promise to propose a grant.
+K: You promised your guests that you would help families who want to move here. The finance office asks what happens if they leave again after a year. You suggest that the grant be paid in three parts, one each year. There is also a small amount for families from here who repair a house. Your guests get the figures. The family from the spring has called and asked if the house on the corner is still empty.
+## TC22
+F: Two residents agree that it would save money. They do not agree on which town would be cleared first. A snowplow driver at the gas station says that the border runs through the middle of a street. You promise to draft an agreement.
+K: You promised your guests that you would ask the next town to share its plows. Both of the towns want to be first. You sit down with the two drivers, and they draw a route that follows the hill and not the border. It takes forty minutes less. You send your guests the map. The mayors have accepted it for one winter, and they have agreed to count which streets were still white at seven.
+## TC23
+F: A farmer whom you meet at the crossing already clears the road past the shrine and has never sent a bill. The company that has the contract would lose part of its work. You promise to propose a payment for farmers who do it.
+K: You promised your guests that farmers would be paid for clearing the roads between the fields. The company with the contract is against it, until you ask which roads it likes least. It is those. You propose a rate for each hour and an insurance for the tractors, and send it to your guests. Twelve farmers have signed up. The insurance company would like to see the brakes of all the tractors first.
+## TC24
+F: A resident slept in that gym during a blackout and remembers how cold the floor was. There were forty blankets for two hundred people. The principal needs the storage room for the sports equipment. You promise to ask for blankets and stoves.
+K: You promised your guests blankets and stoves for the school gym. The city has them in a warehouse on the other side of the river, where nobody could reach them if the bridge were closed. The principal has no room for them. You find a place under the bleachers, and the students carry everything in. Your guests get the list. There are enough blankets for 150 people now, and the city has promised the rest for the fall.
+## TC25
+F: The chair of the block association says that they already do this and would like to have a radio. Another neighbor does not want strangers to know that somebody lives alone. You promise a plan, and the first question in it will be who may see the list.
+K: You promised your guests a plan for volunteers who check on every block. The city would like one list for everybody, and some of the older people do not want to be on it. You suggest that each block keep its own, on paper. A firefighter gives the first training on a Saturday, and 23 people come. Your guests receive the dates. Four blocks have nobody yet, and the firefighter has offered to come there in person.
+## TC26
+F: A farmer's child tells the group that the tax letter came in the same week as the funeral. For a moment nobody walks on. A resident asks why a field should be treated differently from a house. You promise to propose a lower tax.
+K: You promised your guests a lower land tax when a farm is handed on. The tax office says that people with a second home would use it as well. You write that it is only for land that is still being farmed ten years later. Two families whom you ask can live with that. Your guests receive the draft. The tax office would like to know who will go and look at the fields, and that has not been settled.
+## TC27
+F: An older farmer asks how much it would be, and from when. The farmer's hands are bad, and there is somebody who would like to take over the land. A younger resident asks who pays for it. You promise to put forward a small pension.
+K: You promised your guests a small pension for farmers who hand on their land. The finance office works it out and is worried. You suggest that it be paid only when a younger person really takes over. An older farmer and that farmer's neighbor explain to the committee how they would do it. Your guests receive the sums. The committee wants to try it in two districts, and it has not said yet which two.
+## TC28
+F: Two residents who live at the edge of the forest thank you at once. A student asks what will happen to the cubs. A hunter who has joined the group says that this is the first question that hunters ask, too. You promise a rule with conditions.
+K: You promised your guests a rule for a regulated bear cull. The towns want to decide quickly, and the wildlife office wants to decide itself. You write that a town may ask for it, and that the office has to answer within two days. Animals with cubs are left out. The student from the walk has corrected the draft in one place. Your guests get the conditions. The hunters would still like to know who pays for the ammunition.
+## TC29
+F: You talk about posts and wire. An apple grower at the edge of the road asks who will repair the fence when a tree falls on it in the snow. Another resident does not want to live behind a fence. You promise to ask for the money.
+K: You promised your guests a fence along the edge of the forest. The city would pay for the wire and not for the repairs. You ask the growers, and they will look after it if somebody gives them the material. A wildlife officer shows you where the animals have to be able to get through to the river. Your guests receive a map of the first two kilometers. Nobody has decided yet what happens where it ends.
+## TC30
+F: The garbage station on the corner has a net over it, with a brick on top. The chair of the block association lifts it with one finger. A resident asks who would get up at dawn for a patrol. You promise a plan for both.
+K: You promised your guests closed garbage stations and a patrol at dawn. The city has money for twelve metal boxes, and there are forty corners. You put them where the bears were seen, along the forest. For the patrol nine people have signed up, and most of them walk a dog at that hour anyway. Your guests get the plan with their own corners marked. The other 28 corners still have a net and a brick.
+## TC31
+F: Children are on the swings, and one of the parents waves to them. An older neighbor says that it is loud, and that it was loud when their own children were small, too. You promise to put forward a rule against quiet hours in the parks.
+K: You promised your guests that children may play in the parks all day. The park office has had 41 complaints, and you ask to see them. They come from five households. You visit three of these with somebody from the parents' group, and one of them is satisfied with a bench that is moved. You send your guests the words for the new sign. The other two households have written to the newspaper.
+## TC32
+F: An older neighbor thanks you, because somebody in that household works at night. The parents begin to ask each other where the children would go between one and three. You promise quiet hours for the parks beside the homes for seniors, and no others.
+K: You promised your guests quiet hours in some of the parks. The parents' group is angry until it sees the list, and there are only four parks on it. The homes for seniors offer their own yard to small children in the morning. You show your guests the sign with the hours. The director of one of the homes has received a letter from a resident, who would like to have the noise back.
+## TC33
+F: A resident who helps at the school says that the field is empty by the middle of the afternoon. Only the vice principal has a key to the gate, and is worried about the windows. You promise to ask the school to open it.
+K: You promised your guests that the children could play ball on the school field. The vice principal shows you a drawer with four bills for broken windows. You ask the city for a net, and a retired teacher offers to unlock the gate and to stay there. The field is open on three afternoons a week from now on. Your guests receive the letter from the school. It asks that nobody climb over the fence on the other two days.
+## TC34
+F: A carpenter in the group knocks on the handrail of the footbridge and says that this wood came on a ship. A resident asks how much more the wood from here would have cost. You promise a rule that public buyers look at Yezo timber first.
+K: You promised your guests that public buildings would use Yezo timber first. The builders say that they cannot get enough dry wood by the date that is in the contract. You visit a sawmill, and it could deliver if it knew the orders a year before. You write that into the proposal. Your guests get a list of the buildings, and the first is a kindergarten. It would cost 4 percent more, and the finance office has underlined that.
+## TC35
+F: A builder in the group says that this would let the school be finished on time. Somebody with family in a logging town falls back and walks alone for a while. You promise to argue for open bidding, and you wait for that person at the bridge.
+K: You promised your guests that public buyers could take the cheapest sound wood. You file a paper for it with a comparison of the prices. The logging towns answer that a forest without work is not looked after, and that the cheap wood does not pay for landslides. You add a page about that. Your guests receive both. The committee has asked for the price of a wet summer, and nobody has worked it out yet.
+## TC36
+F: It would be a small order, and the group begins to plan it at once. A carpenter prefers larch, and a retired forester prefers pine. Another resident only wants to know when there will be a roof over the bus stop. You promise to ask for it.
+K: You promised your guests benches and bus shelters made from local wood. The city has a catalog and always orders from it. You ask a carpenter to build one bench for the same price, and it is put up in front of the town hall. The city orders eight. You invite your guests to try the first one. The carpenter has asked for somebody to help with the other seven.
+## TC37
+F: A student asks if two friends and one computer are a studio. An accountant in the group says that it depends on what they have sold. A resident asks why games should pay less than bread. You promise to put forward a tax break.
+K: You promised your guests a tax break for small game studios. The tax office wants to know what a studio is. You visit one, and it is a room above a dry cleaner's with four people in it. Your proposal is for firms with fewer than ten employees, and only for the first five years. Your guests receive the rules. The baker below asked if there is something like that for bakers, and you have written it down.
+## TC38
+F: Some of the group agree with you, because the budget is tight. A parent has a child who draws characters for a studio and asks what will happen if it moves abroad. You promise to put your reasons in writing.
+K: You promised your guests that you would explain why game studios should find their own investors. You write a short note with the figures of three other countries. A studio answers that it has found an investor, and that the investor would like it to move to Seoul. You send your guests your note and the letter from the studio. Two banks have asked for the address of the studio, and it is waiting to hear from them.
+## TC39
+F: You can see a row of old computers through the window of the school. A student says that three of them work. A teacher in the group would like to have lessons first and machines afterward. You promise to ask for equipment that schools can borrow.
+K: You promised your guests that schools could borrow computers for teaching game design. The education office has 60 of them in a storeroom, because nobody knew how to set them up. A teacher and two students do that in an afternoon. They are lent out for one term each. You send your guests the list. Seven schools have asked for them, and four can have them now. The teacher is training a colleague for the others.
+## TC40
+F: A potato farmer shows the group photographs of a field that was eaten in one night. The money for the last one came after ten months. A resident asks how anybody can prove that it was deer. You promise to push for faster payment.
+K: You promised your guests that farmers would be paid quickly for what the deer eat. The office needs three signatures for each claim, and one of the three is on sick leave. You propose that a photograph and a neighbor's word be enough for small amounts. The office agrees to try that until the harvest. Your guests receive the form, which has two pages. Larger claims still take as long as before.
+## TC41
+F: The farmers have tried a radio, and it helped for a week. A student has read about a scent that drives the animals away. A hunter in the group doubts it. You promise to put forward a trial before anybody decides about hunting.
+K: You promised your guests a trial with scents and noise before there is more hunting. The farmers would like to have it before the potatoes are ripe. A university sends two students, who put up nine boxes on four farms. In the first month the deer keep away from three of them. Your guests see the list of the farms. The fourth farmer says that the deer have moved over to the neighbor, who was not part of the trial.
+## TC42
+F: The farmers say that they could pay half, if the other half comes in the spring. By then the money from the harvest is gone. A resident asks if the fence will also keep people off the path. You promise to propose it.
+K: You promised your guests that the public would pay half of the deer fences. The office pays in the fall, and the fences have to stand in the spring. You ask the cooperative bank for a loan until then, and it agrees without interest. A gate for walkers is part of the plan. Your guests receive the price for each field. The first fences have been ordered, and the farmers with the smallest fields would like to share one.
+## TC43
+F: The owner of an orchard says that the youngest person who picks there is a grandparent. A student had not known that it takes years to learn the pruning. A resident asks what happens if they give up. You promise to propose a payment.
+K: You promised your guests that you would help young growers to take over old orchards. The finance office wants to pay when the land changes hands. The growers say that this is too late, because somebody has to learn the pruning first. You propose a payment for two years beside the old owner. Your guests get the outline. Three pairs have already come forward, and in one of them the two do not agree yet about the ladder.
+## TC44
+F: The group stops at an orchard, and the owner has listened. "My children will not take it," the owner says. "I would like somebody to tell me who will." A taxpayer beside you says that it is not a matter for the public. You promise to give your reasons.
+K: You promised your guests that you would explain why the orchards are a matter for the families. You write a short paper with the figures and send it to them. An orchard owner answers with a list of twelve neighbors who have stopped. Next to seven of them it says "nobody." You add the list to your paper. The growers' association now wants to look for people itself.
+## TC45
+F: A grower takes an apple out of a coat pocket and asks if it is large enough for people abroad. Another would like to have a better price at the store here first. You promise to ask for a booth at a trade fair.
+K: You promised your guests that Yezo's apples would be shown abroad. The trade office has a booth, and it has been full of machines for years. You ask for one table, and get it. Four growers agree on a label after a long evening. You send your guests a sample. A buyer has ordered two crates to try, and the growers are working out if the freight will leave them anything.
+## TC46
+F: A skier tells the group about a lift that stopped with forty people on it. The mechanic who repairs it says that the parts come from a lift that was taken down. A resident asks why the resort does not pay for that. You promise to put forward some help.
+K: You promised your guests that you would ask for help with the oldest ski lifts. The resorts would all like to have a new one. You ask the inspectors which of them worry them, and there are three. Your proposal pays for a part of those, and the resorts pay for the rest. Your guests receive the list with the year of each lift. The oldest is from 1971, and it will not run this winter.
+## TC47
+F: A ski instructor asks who will sleep in the inns when the lifts stand still. A taxpayer in the group answers that the resort made a profit two years ago. You promise to put your reasons in writing, with the figures of the resorts.
+K: You promised your guests that you would explain why the ski resorts should pay for their own snow. You read their accounts, and two of them could. The third could not, and the whole village works there. You write that down as well. Your guests get the figures. The third resort has invited you to come and see it. The mayor would pick you up at the train, which has not gone there since October.
+## TC48
+F: Somebody suggests mountain bikes, and somebody else a festival for the flowers. An innkeeper says that in June there are nine guests in the whole town. A farmer does not want bicycles in the meadow. You promise to propose a small fund.
+K: You promised your guests a small fund for the summer in the ski towns. The tourism office would like one large event. The towns would like several small ones, so that somebody comes every week. You propose that each town may apply for one, on a form with two pages. Your guests receive it. Six towns have an idea, and in one of them the farmer has drawn a path around the meadow.
+## TC49
+F: Somebody who works at an inn bows. A farmer beside that person does not, and asks how deep the newest well is. The farmer's own well has gone lower every year. You promise to put forward a rule that protects the rights of the old inns.
+K: You promised your guests that the old inns would keep their rights to the spring water. The inns have papers from 1892, and nobody knows if they are still valid. You write that they are, for as much as the inns used ten years ago and not more. The farmers can live with that number. Your guests receive a copy with the wells marked on it. Two inns have drilled since then, and they have asked for a talk.
+## TC50
+F: Steam is rising from the gutter, and the warm water runs into the drain. A farmer shakes your hand. An innkeeper says that the family has looked after the spring for five generations. You promise to propose a plan for the whole town.
+K: You promised your guests a plan for the hot spring water. The inns do not want the town to decide about it. You begin with what nobody uses, and that is the water that runs into the drain at night. It could heat two greenhouses and the school. The inns agree to that part. You send your guests the first draft. How much each inn may take is still an empty column, and they will meet again about it.
+## TC51
+F: The innkeepers ask who would read the meters, and the farmers ask the same thing. Neither of them would trust the other to do it. You promise to ask for one on every well, and that somebody from outside will read them.
+K: You promised your guests a meter on every hot spring well. The inns fear that the numbers will be used against them. You suggest that they all be published on the same day and that nobody see them before. A teacher and a class offer to read them each month. Your guests receive the sheet. After the first month it is clear that one of the pipes leaks, and nobody knows yet whose pipe it is.
+## TC52
+F: A student adds up the rent and the evening shifts, and there are six hours left to sleep. The owner of an apartment building asks if the rents will not simply go up. You promise to propose some help for students who live away from home.
+K: You promised your guests that you would help students with the rent. The finance office fears that the landlords will ask for more. You propose that the help is only paid for rooms whose rent has not gone up in two years. Several landlords think that this is fair. Your guests get the table with the amounts for each town. In Sapporo it would cover about a third, and the students have pointed that out.
+## TC53
+F: The owner of a small apartment building talks about the new boiler and what it cost. Behind you two students look at a listing on a phone and put it away again. You promise to give your reasons in writing.
+K: You promised your guests that you would explain why the student rents should be left to the market. You write that help from the public would make them rise. A student answers with a rent bill and asks what to do until more rooms are built. You print both. Your guests receive the statement. A landlord has read it and offers two rooms at last year's price, and there are ninety names on the list for them.
+## TC54
+F: Some of the older neighbors have a room that nobody uses. One of them says that it is full of boxes, and a student offers to carry them. Another would like to know who will be standing at the door. You promise a plan.
+K: You promised your guests that students could live with older people who have a room. Both sides are careful. You ask a social worker to visit each home first and to write down what everybody expects. For most of them it is the bathroom. The first six students move in for a month on trial. Your guests receive the sheet for signing up. Two of the students have moved out again, and the social worker is asking why.
+## TC55
+F: A parent tells the group that the money is brought in an envelope, and that everybody sees who has none. A resident without children asks why the public should pay for families who can afford it. You promise to put forward free lunches in every school.
+K: You promised your guests free lunches in every school. The finance office needs an amount, and you ask the cooks. They know it to the gram. You also ask what it costs today to collect the money, and it is more than anybody had thought. That goes into the proposal. Your guests get the price of each meal. The committee likes the second number, and it still has to find the first one.
+## TC56
+F: A teacher asks how the other children would be kept from finding out. You talk about it for the length of a block. A parent says that some families would never fill in the form. You promise a waiver that nobody at the table can see.
+K: You promised your guests that families in need would not have to pay for the school lunch. The school board has a form with six pages, and the class teacher collects it. You propose one page that is mailed to the office. All of the children get the same card for the lunch. Your guests receive the form. In the first week there are 31 of them, and the teachers believe that there should be about fifty.
+## TC57
+F: A shop owner offers rice for what it costs. A school cook who has joined you asks who will light the stove at six. A teacher would like the parents to give their children breakfast at home. You promise to ask for a stand at the gate.
+K: You promised your guests a free breakfast at the school gate. The school asks who will be responsible. Four retirees say that they are awake at five in any case. The school lends them the kitchen until half past seven. Your guests receive the menu, which is rice, soup, and an egg. On the first morning there are twelve children, and on the Friday there are forty. The eggs are paid for until the end of the month.
+## TC58
+F: An apprentice from a brewery stops to listen and has to run after the group. A shop owner who makes miso asks why it should only be sake. You promise to propose a lower tax for the small breweries.
+K: You promised your guests a lower tax on small sake breweries. The finance office asks how many of them there are, and nobody has counted for years. You find 47, and nine of them have closed since the last list. Your proposal is for those that make less than a certain amount. Your guests receive the new rate. The miso makers have written to you, and they have counted themselves.
+## TC59
+F: The noodle maker and the printer are for it. A brewer says that a printer does not have to buy the rice for the whole winter in advance. You promise one rule for all small trades, and you ask the brewer to write that down for you.
+K: You promised your guests one tax rule for all of the small trades. Each of them tells you why theirs is different. You write a list, and most of it is about when the money comes in and not about how much. Your proposal has the same tax for everybody and lets them choose the month. Your guests get a table that shows who pays what. The brewers would still pay more than today, and they have told you so.
+## TC60
+F: A rice farmer asks that the menu say where the rice was grown. A neighbor who does not drink would like something else to be served as well. You promise to ask that public receptions pour sake from here, and you add the apple juice.
+K: You promised your guests that public receptions would serve local sake. The protocol office has had a contract with one large brewery for years. It ends in the spring, and you ask that the small ones may bid after that. The office suggests a different brewery each month. Your guests receive the list. There are 23 names on it, and the first one has asked how many bottles a reception needs, because it only makes four hundred a week.

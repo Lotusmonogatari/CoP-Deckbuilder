@@ -18,7 +18,7 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "tools" / "workbook"))
 FOLDER = ROOT / "design" / "review" / "voice_hosted"
 CAMERON = {"R21", "S22"}   # approved in his marked pilot (2026-12-29): never rewritten
-LENGTH = {"S": (55, 85), "F": (28, 55), "K": (42, 72)}
+LENGTH = {"S": (55, 85), "F": (28, 55), "K": (42, 80)}
 WHERE = {"S": ("Claims", "J"), "F": ("Event Options", "G"), "K": ("Event Options", "I")}
 SLOTS = {"player", "accuser", "accuser_title", "group", "accuser_full", "outlet", "colleague", "they", "their", "them", "They", "Their", "Them"}
 HABITS = {"gendered": r"\b(he|she|his|him|her|hers|himself|herself|man|men|woman|women|wife|husband|mother|father|son|daughter|grandmother|grandfather)\b",
