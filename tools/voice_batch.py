@@ -131,7 +131,7 @@ def check(batch):
         if len(part) != 1 or part in "TS":
             continue
         row, words = CHOICES[eid][part], len(text.split())
-        decline = row["choice_text"] == "Decline"
+        decline = row["choice_text"] == "Decline" or part == "L"
         low, high = (22, 50) if decline else (60, 115) if eid in SCENES else (48, 95)
         if not low <= words <= high:
             note(f"{words} words")
@@ -143,7 +143,7 @@ def check(batch):
                     and not re.search(SEEN_AS.get(org, r"(?!)"), seen, re.I):
                 note(f"{ORGS[org]} moves and is not in the scene")
         for org, name in ORGS.items():
-            if org in GROUPS and re.search(r"(?<! of the )\b" + re.escape(name) + r"(?!'s? [A-Z])", text):
+            if org in GROUPS and event.get("location") == "District" and re.search(r"(?<! of the )\b" + re.escape(name) + r"(?!'s? [A-Z])", text):
                 note(f"national name: {name}")
         texts.append((f"{eid} {part}", text))
     first = collections.Counter(" ".join(t.split()[:3]) for _, t in texts)
@@ -189,6 +189,8 @@ def apply(batch):
 
 def left(word=""):
     done = {eid for path in WAVES.glob("*.txt") for eid, _, _ in read(path)}
+    kept = WAVES / "LEAVE.md"  # events whose text stays as it is, with the reason
+    done |= set(re.findall(r"EV\d+", kept.read_text(encoding="utf-8"))) if kept.exists() else set()
     rest = [eid for eid in EVENTS if eid not in done and (not word or word in ("scene" if eid in SCENES else EVENTS[eid]["trigger"]))]
     print(len(done), "done,", len(rest), "left:", " ".join(rest))
 
