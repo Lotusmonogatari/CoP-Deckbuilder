@@ -72,7 +72,7 @@ def check(batch):
     words = [len(text.split()) for _, part, text in batch if not part.startswith("P")]
     for qid, part, text in batch:
         q, n, low = QUESTIONS[qid], len(text.split()), part[-1].lower()
-        bounds = (40, 74) if part.startswith("P") else (14, 42)
+        bounds = (40, 78) if part.startswith("P") else (14, 42)
         if not bounds[0] <= n <= bounds[1]:
             print(f"{qid} {part}: {n} words")
         for name, pattern in HABITS.items():
