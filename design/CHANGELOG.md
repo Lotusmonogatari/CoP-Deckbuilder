@@ -5223,3 +5223,7 @@ Cameron accepted the freshman delegation to Tokyo and could not fly: Dan's visit
 | "A Test From Lumina" ran on while no call could be made | The clock stops abroad | `CampaignMoments.paused` |
 
 Text rows `trip.waits_line`, `trip.challenge_line`, and `trip.campaign_warning` are drafts. The refusal spilling out of the plane's box in Cameron's photo was already gone: since earlier the same day that box holds no words.
+
+## "Shōtengai" or "shopping street", never "arcade" (2026-12-29, Cameron)
+
+82 cells reworded in the workbook: 67 player and opponent lines, five cells of one visitor question (VQ1300), and ten in events, a level's purpose, transitions, a Stage Question, a dinner option, and a Library page. "Browse the station arcade" (VA42) stays: it is Termini Station in Rome. The ruling is in `design/CANON_RULINGS.md` section 35 and `design/VOICE_EVIDENCE.md`. In the voice pilot the proposed name became Lantern Shōtengai Shopkeepers' Club, and the note on the three "lantern" names says what it means: they are easy to mix up.

@@ -337,12 +337,12 @@ Each sentence shows the name at work. The sentences are samples, not scenes, and
 
 | Name | Why |
 |---|---|
-| Snow and Lantern Committee | Three proposed names use "lantern." |
+| Snow and Lantern Committee | Nothing is wrong with the word. Three of the 72 names use "lantern," so a player could mix them up. |
 | Harbor Hill Neighborhood Association | The game has no place by this name. |
-| Tanabu Lantern Street Association | Three proposed names use "lantern." |
+| Tanabu Lantern Street Association | Nothing is wrong with the word. Three of the 72 names use "lantern," so a player could mix them up. |
 | Northern Light Home Care | Close to each other, and to the Harbor Light train. |
 | Hillside Lamp Home Care | Close to each other, and to the Harbor Light train. |
-| Lantern Arcade Shopkeepers' Club | Three proposed names use "lantern." |
+| Lantern Shōtengai Shopkeepers' Club | Nothing is wrong with the word. Three of the 72 names use "lantern," so a player could mix them up. |
 | Station South Tenants' Circle | The game has no place by this name. |
 | Teine Towers Residents' Forum | The game has no place by this name. |
 
@@ -492,7 +492,7 @@ Each sentence shows the name at work. The sentences are samples, not scenes, and
 
 | Name | Where | In a sentence |
 |---|---|---|
-| **Lantern Arcade Shopkeepers' Club** | Anywhere | The Lantern Arcade Shopkeepers' Club takes down the paper on one empty shop, and asks you to help with the next three. |
+| **Lantern Shōtengai Shopkeepers' Club** | Anywhere | The Lantern Shōtengai Shopkeepers' Club takes down the paper on one empty shop, and asks you to help with the next three. |
 | **Innkeepers' Table** | Anywhere | The Innkeepers' Table has rooms, baths, and breakfast ready, and no late train to bring the guests. |
 | **Wakkanai Central Shopkeepers' Club** | Wakkanai | The Wakkanai Central Shopkeepers' Club opens on the ferry's schedule, and the ferry has changed it again. |
 | **Port Fish Market Stallholders' Club** | Tomakomai | A stallholder from the Port Fish Market Stallholders' Club wraps the last fish while telling you why it was the last. |
