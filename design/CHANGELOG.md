@@ -5298,3 +5298,18 @@ Cameron marked ten results in two versions and took the plainer one ten times ou
 **Two rules in the checks.** An event led by the voters says "your constituents" or "the voters in your constituency" and never "Constituency Voters". The follow-ups of the candidates' law (EV463, EV465 to EV467) may say "women", as EV464 does, and the people in them stay genderless.
 
 The texts are kept in `design/review/voice_plain/`, and `tools/voice_batch.py` checks and applies them. All of it is a draft. The visitor replies, the claim stories, and the dinner and tour answers come next.
+
+## Voice review: every visitor reply in the plain voice (2026-12-29, Cameron)
+
+After "Merge and proceed with the visitor replies", every Office Hours question was gone through in 33 batches of 50, with the rules read again before each batch. The questions, the choices, and what each choice costs and gives are unchanged, apart from one wording (below).
+
+| What | How it stands |
+|---|---|
+| Questions gone through | 1,632 (Cameron's two approved ones, VQ309 and VQ475, were left out) |
+| Middle length of a reply | 32 words (it was 8) |
+| Kept promises | rewritten as short scenes; the middle length for the third choice is 77 words (it was 9) |
+| Choice wording corrected | VQ456 B says "the National Assembly" and no longer "Diet" |
+
+**The rules for a reply** (`design/VOICE_AND_TONE_GUIDE.md`, 2B): two or three connected sentences from the visitor's own trade and worry, with a concrete detail that explains why the visitor is pleased or annoyed. A reply never repeats the choice back, unnamed people have no gender, and Claude writes no jokes. A kept promise tells what was in the way, what the player does, what comes of it, and who is still waiting.
+
+The texts are kept in `design/review/voice_replies/`, and `tools/reply_batch.py` checks and applies them. All of it is a draft. The claim stories and the dinner and tour answers come next.
