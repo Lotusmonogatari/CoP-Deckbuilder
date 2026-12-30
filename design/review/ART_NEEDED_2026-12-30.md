@@ -1,4 +1,4 @@
-# Other art still needed, without the opponents (2026-12-29)
+# Other art still needed, without the opponents (2026-12-30)
 
 Read from the data and the folders on disk. The opponents are in `op_art_priority_2026-12-30.md`. **Every visitor, staff member, accuser, campaign team member, area character, card, venue, organization, country, party, and activity has a picture.** (The six city hosts share one picture between their visitor, opponent, and area versions.)
 
@@ -7,15 +7,14 @@ Read from the data and the folders on disk. The opponents are in `op_art_priorit
 | # | What | Files | What the player sees today |
 |---|---|---|---|
 | 1 | Portraits of the campaign rivals | 20 | A green box with the file name, in the debate |
-| 2 | Gift icons from the six cities | 12 | A colored square |
-| 3 | The "defeated" face of the four protagonists | 4 | Their "damaged" face |
-| 4 | Icons for the street supplies | 4 | Simple icons Claude drew |
-| | **Needed** | **40** | |
-| 5 | Pictures for events that have none | up to 64 | The event shows without a picture |
-| 6 | Painted versions of the city drawings | 42, and 18 for Beijing's seasons | The drawings from the mock-ups |
-| 7 | Painted skylines behind the city looks at home | 18 | Drawn by Claude |
-| 8 | Painted icons for the six cities' looks | 6 | Cut from each city's drawing |
+| | **Needed** | **20** | |
+| 2 | Pictures for events that have none | up to 64 | The event shows without a picture |
+| 3 | Painted versions of the city drawings | 42, and 18 for Beijing's seasons | The drawings from the mock-ups |
+| 4 | Painted skylines behind the city looks at home | 18 | Drawn by Claude |
+| 5 | Painted icons for the six cities' looks | 6 | Cut from each city's drawing |
 | | **Would be nice** | **up to 148** | |
+
+Done on 2026-12-30: the twelve gift icons, the four street supplies, and the "defeated" pictures of the four protagonists in both outfits.
 
 PNG files. A file with the right name in the right folder appears in the game by itself.
 
@@ -46,48 +45,7 @@ Folder `assets/characters/`, 1024 x 1536, whole figure, transparent background. 
 | RV19_neutral.png | Tsuruko Nanbu | F | Yezo Heritage Party | Jyurou Nishihara | Taught half the district to write, and still corrects its letters. |
 | RV20_neutral.png | Wataru Sakuraba | M | Global Fraternity Association | Jyurou Nishihara | Speaks five languages, and is misunderstood in all of them. |
 
-## 2. Gift icons
-
-Folder `assets/icons/`, square, 1024 x 1024, transparent.
-
-| File | Gift | City | What it is |
-|---|---|---|---|
-| SH57.png | Edo Kiriko Glass | Tokyo | A cut-glass cup in deep blue. It makes plain water look like an occasion. |
-| SH59.png | Ningyō-yaki | Tokyo | Little cakes filled with red bean paste, molded into cheerful faces. Nobody agrees on whether to start with the ears. |
-| SH67.png | Cherry Blossom Mug | Washington, D.C. | A mug painted with the Tidal Basin in spring. The trees will be familiar. |
-| SH68.png | Brass Desk Eagle | Washington, D.C. | A small, stern bird for a small, stern desk. |
-| SH69.png | Alpaca Scarf | Lima | Soft enough to end an argument. Suitable for a Sapporo winter and most coalition talks. |
-| SH71.png | Purple Corn Mix | Lima | A packet for making a sweet dark drink. It stains with great conviction. |
-| SH74.png | Moka Pot | Rome | A small eight-sided coffee pot. It hisses when it is ready, like a whip. |
-| SH76.png | Lemon Pastilles | Rome | A yellow tin of sharp lemon sweets. Good for the voice before a debate. |
-| SH77.png | Tin of Jasmine Tea | Beijing | A round tin that smells of an evening garden. It improves any drawer. |
-| SH80.png | Cloisonné Bird Box | Beijing | A small enameled box with a bird on the lid. Too fine for paper clips, and used for paper clips. |
-| SH81.png | Kaya Jam Jar | Singapore | Coconut and egg jam, green and faintly mysterious. Excellent on toast and in negotiations. |
-| SH83.png | Orchid Brooch | Singapore | A real orchid sealed in gold. It will outlast several cabinets. |
-
-## 3. The "defeated" face
-
-Folder `assets/characters/protagonists/`, whole figure, transparent, like their other pictures: slumped, eyes down.
-
-| File | Who |
-|---|---|
-| PC01_defeated.png | Kenshin Sako |
-| PC02_defeated.png | Haru Yashi |
-| PC03_defeated.png | Arata Ran |
-| PC04_defeated.png | Jyurou Nishihara |
-
-## 4. Street supplies
-
-Folder `assets/icons/`, square, 1024 x 1024, transparent. A file with the same name replaces the simple icon.
-
-| File | What |
-|---|---|
-| CAMPAIGN_TISSUES.png | Pocket tissues |
-| CAMPAIGN_POSTERS.png | Posters |
-| CAMPAIGN_HAND_WARMERS.png | Hand warmers |
-| CAMPAIGN_MEGAPHONE.png | Megaphone |
-
-## 5. Events with no picture
+## 2. Events with no picture
 
 They work without one. An existing picture can be named in the event's Image cell, so many of these need no new drawing.
 
@@ -158,7 +116,7 @@ They work without one. An existing picture can be named in the event's Image cel
 | Follow-up | EV148 | The Route Sheet Comes Back | District |
 | Random | EV152 | The Minister's Remark Reaches the Press | Capitol |
 
-## 6. Painted versions of the city drawings
+## 3. Painted versions of the city drawings
 
 Folder `assets/backgrounds/`. The drawings from the mock-ups are in the game now; a painted file with the same name replaces one.
 
@@ -174,7 +132,7 @@ Folder `assets/backgrounds/`. The drawings from the mock-ups are in the game now
 
 Beijing changes with the season. The plain names show winter; `_SPRING`, `_SUMMER` and `_AUTUMN` at the end are the other three, for MEDIA, CAUCUS, SKYLINE, MAP, GROUND and BEIJING_D. A painted Beijing needs all four, or snow would come and go between two styles.
 
-## 7 and 8. The city looks at home
+## 4 and 5. The city looks at home
 
 | File | What | Size |
 |---|---|---|

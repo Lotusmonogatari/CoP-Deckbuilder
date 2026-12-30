@@ -5331,11 +5331,20 @@ After "continue with the claim stories and dinner and district tour answers", th
 
 The texts are kept in `design/review/voice_hosted/`, and `tools/story_batch.py` checks and applies them. All of it is a draft. A test about a claim without a story now makes its own (`tests/test_accusation_run.gd`).
 
-**Art lists refreshed.** `design/review/op_art_priority_2026-12-30.md` (opponents: 85 with nothing drawn, 9 with one borrowed picture) and `design/review/ART_NEEDED_2026-12-29.md` (40 other pictures needed, and what would be nice).
+**Art lists refreshed.** `design/review/op_art_priority_2026-12-30.md` (opponents: 85 with nothing drawn, 9 with one borrowed picture) and `design/review/ART_NEEDED_2026-12-30.md` (40 other pictures needed, and what would be nice).
 
 ## Twelve more opponents drawn, and two of them in the District (2026-12-30, Cameron)
 
 - **Art.** Cameron uploaded all six pictures for OP55, OP58, OP61, OP66, OP90, OP112, OP116, OP121, OP125, OP136, OP141, and OP143. Each was cropped to the figure and imported lossy at q90 like the rest. Bowed, kneeling, and fallen poses (OP58, OP66, OP90, OP116, OP121) keep empty space above them, so nobody turns into a giant when they lose. 83 of 165 opponents are now drawn in full.
-- **DI89 Umiko Sagawatari and DI90 Aiko Fujikawa** (rows from Cameron's workbook) are met in the District in everyday clothes and poses of their own. They are the same people as OP121 and OP143, who keep their arena pictures. DI90's gender is filled in from OP143.
+- **DI89 Umiko Sagawatari and DI90 Aiko Fujiwara** (rows from Cameron's workbook) are met in the District in everyday clothes and poses of their own. They are the same people as OP121 and OP143, who keep their arena pictures. DI90's gender is filled in from OP143.
 - **Look** descriptions written from the pictures for the twelve opponents and DI90 (drafts).
 - The uploaded workbook differed from ours only in these two rows. The opponent list is `design/review/op_art_priority_2026-12-30.md`.
+
+## Defeated pictures for the protagonists, sixteen icons, and two names (2026-12-30, Cameron)
+
+- **The four protagonists have a "defeated" picture** in both outfits (`PC0#_defeated.png`, `PC0#_RED_defeated.png`), shown when an arena is lost; before, the game used the "damaged" one. Each was cropped to the figure, and the bowed and kneeling ones keep empty space above them, so the head stays the size it has in the neutral picture.
+- **Icons** for the twelve gifts from the six cities (SH57 to SH83) and painted ones for the four street supplies, centered on a 512 x 512 square. The Shop tab's Icon column names the twelve.
+- **SH76 is "Pastiglie al Limone"** (was Lemon Pastilles).
+- **Aiko Fujiwara** (Cameron's ruling): DI90 and OP143 had the English surname Fujikawa; the Japanese name 冨地原愛顧 stays, and the reading is "Fujiwara Aiko" like the other rows.
+- OP55's guarding and damaged pictures stay as uploaded (Cameron).
+- The list of art still wanted is `design/review/ART_NEEDED_2026-12-30.md`.

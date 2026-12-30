@@ -7,7 +7,7 @@ stands in for every expression.
 
 | Kind | Drawn |
 |---|---|
-| Protagonists | 24 / 28 |
+| Protagonists | 28 / 28 |
 | Opponents | 415 / 825 |
 | Staff | 120 / 120 |
 | Visitors | 990 / 1135 |
@@ -18,7 +18,7 @@ stands in for every expression.
 | Audience icons (Boosters panel) | 5 / 5 |
 | Country icons | 6 / 6 |
 | Party icons | 6 / 6 |
-| Shop item icons | 49 / 61 |
+| Shop item icons | 61 / 61 |
 | Cosmetic package icons | 15 / 15 |
 | Venue backgrounds | 43 / 44 |
 | Offices abroad | 0 / 6 |
@@ -29,10 +29,10 @@ stands in for every expression.
 
 | ID | Name | neutral | attacking | guarding | gaining | damaged | defeated | victory |
 |---|---|---|---|---|---|---|---|---|
-| PC01 | Kenshin Sako | ✓ | ✓ | ✓ | ✓ | ✓ | ☐ | ✓ |
-| PC02 | Haru Yashi | ✓ | ✓ | ✓ | ✓ | ✓ | ☐ | ✓ |
-| PC03 | Arata Ran | ✓ | ✓ | ✓ | ✓ | ✓ | ☐ | ✓ |
-| PC04 | Jyurou Nishihara | ✓ | ✓ | ✓ | ✓ | ✓ | ☐ | ✓ |
+| PC01 | Kenshin Sako | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| PC02 | Haru Yashi | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| PC03 | Arata Ran | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| PC04 | Jyurou Nishihara | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 
 ## Opponents — `assets/characters/opponents/`
 
@@ -180,7 +180,7 @@ stands in for every expression.
 | OP140 | Eriko Tsunoda | ✓ | ✓ | ✓ | ✓ | ✓ |
 | OP141 | Ryo Sakaguchi | ✓ | ✓ | ✓ | ✓ | ✓ |
 | OP142 | Kenji Inamura | ☐ | ☐ | ☐ | ☐ | ☐ |
-| OP143 | Aiko Fujikawa | ✓ | ✓ | ✓ | ✓ | ✓ |
+| OP143 | Aiko Fujiwara | ✓ | ✓ | ✓ | ✓ | ✓ |
 | OP144 | Hisako Ogimura | ✓ | ✓ | ✓ | ✓ | ✓ |
 | OP145 | Reiji Kanbara | ✓ | ✓ | ✓ | ✓ | ✓ |
 | OP146 | Tadashi Mizusawa | ✓ | ✓ | ✓ | ✓ | ✓ |
@@ -856,7 +856,7 @@ stands in for every expression.
 | DI87.png | Sashia Takena (whole zone) | ✓ |
 | DI88.png | Sumika Fujii, Ren Suzuki, and Riku Ishii (whole zone) | ✓ |
 | DI89.png | Umiko Sagawatari (whole zone) | ✓ |
-| DI90.png | Aiko Fujikawa (whole zone) | ✓ |
+| DI90.png | Aiko Fujiwara (whole zone) | ✓ |
 | VEN01.png | Masayuki Katō (VN04) | ✓ |
 | VEN02.png | Marcus Yutonosona (VN06; VN07) | ✓ |
 | VEN03.png | Ume Oho (VN05) | ✓ |
@@ -1034,18 +1034,18 @@ stands in for every expression.
 | SH48.png | Word Kept (Data Driven) | ✓ |
 | SH49.png | Word Kept (Divisive) | ✓ |
 | SH50.png | Word Kept (Duplicitous) | ✓ |
-| SH57.png | Edo Kiriko Glass | ☐ |
-| SH59.png | Ningyō-yaki | ☐ |
-| SH67.png | Cherry Blossom Mug | ☐ |
-| SH68.png | Brass Desk Eagle | ☐ |
-| SH69.png | Alpaca Scarf | ☐ |
-| SH71.png | Purple Corn Mix | ☐ |
-| SH74.png | Moka Pot | ☐ |
-| SH76.png | Lemon Pastilles | ☐ |
-| SH77.png | Tin of Jasmine Tea | ☐ |
-| SH80.png | Cloisonné Bird Box | ☐ |
-| SH81.png | Kaya Jam Jar | ☐ |
-| SH83.png | Orchid Brooch | ☐ |
+| SH57.png | Edo Kiriko Glass | ✓ |
+| SH59.png | Ningyō-yaki | ✓ |
+| SH67.png | Cherry Blossom Mug | ✓ |
+| SH68.png | Brass Desk Eagle | ✓ |
+| SH69.png | Alpaca Scarf | ✓ |
+| SH71.png | Purple Corn Mix | ✓ |
+| SH74.png | Moka Pot | ✓ |
+| SH76.png | Pastiglie al Limone | ✓ |
+| SH77.png | Tin of Jasmine Tea | ✓ |
+| SH80.png | Cloisonné Bird Box | ✓ |
+| SH81.png | Kaya Jam Jar | ✓ |
+| SH83.png | Orchid Brooch | ✓ |
 | CAMPAIGN_TISSUES.png | Campaign Tissues | ✓ |
 | CAMPAIGN_POSTERS.png | Campaign Posters | ✓ |
 | CAMPAIGN_HAND_WARMERS.png | Hand Warmers | ✓ |
