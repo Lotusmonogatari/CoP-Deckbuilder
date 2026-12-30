@@ -30,7 +30,5 @@ func test_the_moved_line_follows_the_tab() -> void:
 
 func test_the_blunder_handler_is_the_role_the_tab_names() -> void:
 	var role := DataDB.staff_role_for(DataDB.JOB_BLUNDERS)
-	for staff_row: Dictionary in DataDB.staff:
-		if str(staff_row.get("role", "")) == role:
-			return
-	assert_true(role.is_empty(), "a named blunder role has staff to hire")
+	var has_staff := DataDB.staff.any(func(staff_row: Dictionary) -> bool: return str(staff_row.get("role", "")) == role)
+	assert_true(role.is_empty() or has_staff, "a named blunder role has staff to hire")

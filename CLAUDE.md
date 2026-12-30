@@ -347,3 +347,4 @@ How the code is organised (autoloads, the rules-versus-screens split, the battle
 - Defeated pictures for the four protagonists in both outfits, icons for the twelve city gifts and the street supplies, SH76 is Pastiglie al Limone, and Aiko Fujiwara (2026-12-30, Cameron; branch `claude/clever-goodall-aagrc8`)
 - News strip, hallway lines, places, and milestones in the plain voice from Cameron's 54 marks (about 3,400 texts), `tools/line_batch.py`, and slips fixed in 143 debate lines (2026-12-30, Cameron; branch `claude/clever-goodall-aagrc8`)
 - The stiffest stock debate lines of BI01 to BI50 rewritten for their own bill: 1,090 lines, `tools/stock_batch.py` (2026-12-30, Cameron; branch `claude/clever-goodall-aagrc8`)
+- Full gate after the voice review: committees and ministries named the canon way in 11 texts, two click tests corrected, and the canon-name test added to `tools/content_tests.sh` (2026-12-30, Cameron; branch `claude/clever-goodall-aagrc8`)

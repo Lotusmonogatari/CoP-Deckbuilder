@@ -913,7 +913,7 @@
   "event.decision_moves_you": "Your staff will move you to {place} for this.",
   "event.decision_note": "This is set by the calendar, not bought.",
   "event.decline": "Decline",
-  "event.decline.EV100": "You send your regrets and do not give a reason. \"Then we will decide without you,\" says the secretary. The faction chooses its candidate for the budget committee, and you hear about it from Headquarters.",
+  "event.decline.EV100": "You send your regrets and do not give a reason. \"Then we will decide without you,\" says the secretary. The faction chooses its candidate for the Committee on Finance, and you hear about it from Headquarters.",
   "event.decline.EV101": "You send it back unread. \"Two members asked questions about these tables,\" says the Taxpayers' Alliance in its newsletter, \"and ours was not one of them.\"",
   "event.decline.EV102": "You are in a meeting when the bus leaves. \"Members are very busy,\" the teacher tells the students, and leaves an envelope for you at the front desk. There are thirty questions in it.",
   "event.decline.EV103": "You say that you are late for a meeting. The aide knows your schedule and knows that you are not. \"Somebody else will talk to me,\" says the aide, and by evening somebody has told the aide about you.",

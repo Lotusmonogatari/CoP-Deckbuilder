@@ -179,9 +179,10 @@ func _reach(scene_name: String, otherwise: String) -> bool:
 	return arrived
 
 
-## Waits for the presenter's cue to finish.
+## Waits for the presenter's cue to finish. A line of 140 characters or more is held for as long as it takes to read (about 13 seconds for
+## the longest offer; CueBanner, 2026-12-29), so the wait is longer than that.
 func _quiet(screen: Node) -> void:
-	await UiWait.until(get_tree(), func() -> bool: return screen._banner == null or not screen._banner.visible, 12.0)
+	await UiWait.until(get_tree(), func() -> bool: return screen._banner == null or not screen._banner.visible, 25.0)
 	await _settle(0.3)
 
 

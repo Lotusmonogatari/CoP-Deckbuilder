@@ -49,7 +49,7 @@
     "source": "Blunder!",
     "note": "Claude's draft 2026-11-29",
     "accuser": null,
-    "story": "The bartender at the members' club does not repeat what is said there, but two guests at the next table do. They say that you asked a bank officer how easily a friend could get a loan. {accuser} has spoken with one of them. The bank says that no such loan has been applied for. In the finance committee somebody has asked that members report every private conversation with a bank, and has looked in your direction."
+    "story": "The bartender at the members' club does not repeat what is said there, but two guests at the next table do. They say that you asked a bank officer how easily a friend could get a loan. {accuser} has spoken with one of them. The bank says that no such loan has been applied for. In the Committee on Finance somebody has asked that members report every private conversation with a bank, and has looked in your direction."
   },
   {
     "claim_id": "R05",
@@ -63,7 +63,7 @@
     "source": "Blunder!",
     "note": "Claude's draft 2026-11-29",
     "accuser": null,
-    "story": "Somebody left a page of a draft budget in the copy room. There are initials beside one of the lines, and they are said to be yours. It is the spending that you had told voters would not go up. {accuser} has a copy of the page and a copy of the speech, and shows them side by side. The budget office says that drafts are changed every day. \"Then who wanted this change?\" asks a member of the finance committee."
+    "story": "Somebody left a page of a draft budget in the copy room. There are initials beside one of the lines, and they are said to be yours. It is the spending that you had told voters would not go up. {accuser} has a copy of the page and a copy of the speech, and shows them side by side. The budget office says that drafts are changed every day. \"Then who wanted this change?\" asks a member of the Committee on Finance."
   },
   {
     "claim_id": "R06",

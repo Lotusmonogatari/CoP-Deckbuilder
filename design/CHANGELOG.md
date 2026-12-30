@@ -5382,3 +5382,15 @@ Cameron's choice: "Fix only the stiffest". The lines stay in play, and only the 
 - The other stock lines stay as they are (about 8,100 cells whose first five words are on 20 bills or more).
 - `tools/stock_batch.py` checks and applies them; the lines are in `design/review/voice_debate/`.
 - All of it is a draft.
+
+## Full gate after the voice review: bodies named the canon way, and two click tests (2026-12-30, Cameron; branch `claude/clever-goodall-aagrc8`)
+
+The full gate ran 377 unit-test files, every click test, and the text sweep (184 screens, three text sizes, three looks, nothing off screen). Three checks failed.
+
+| Failure | Cause | Fix |
+|---|---|---|
+| Twelve rewritten texts named a body by its topic ("budget committee", "defense ministry") | Claude's wording in the voice review | Committee on Finance, Committee on Government Administration, and Ministry of War, in 11 cells |
+| `amendment_test` | Long spoken lines have been held for longer since 2026-12-29 (about 13 seconds), and the test waited 12 | The test waits 25 seconds. The game was right: a tap moves the line along |
+| `party_plate_test` | It judged an icon by its middle shade, for whichever organizations the drawn opponent has, so gold icons with dark outlines failed on some runs | It now measures all 32 organization icons every time, and asks how much of each stands out from its plate |
+
+`tools/content_tests.sh` now runs `test_canon_names.gd` too, so wording of this kind is caught before a merge.
